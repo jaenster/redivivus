@@ -12,7 +12,6 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Headers/D2Arch.h"
 
@@ -223,7 +222,7 @@ void __stdcall SetOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // 1.14d mac: 0018b2c5
 BOOL __stdcall CheckUnitIfOwner(D2UnitStrc * pMissile, D2UnitStrc * pUnit) {
     int nClassId;
@@ -233,7 +232,7 @@ BOOL __stdcall CheckUnitIfOwner(D2UnitStrc * pMissile, D2UnitStrc * pUnit) {
       D2MissilesTxt* pMissilesTxt;
       if ((pMissilesTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMissilesSize ? ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
         pMissileData = pMissile->pUnitData.pUnitDataMissile;
-        if (pMissileData && pMissileData->eOwnerType == GetType(pUnit) && pMissileData->nOwnerGUID == GetGUIDInline(pUnit)) {
+        if (pMissileData && pMissileData->eOwnerType == GetType(pUnit) && pMissileData->nOwnerGUID == GetGUID(pUnit)) {
           return 1;
         }
       }

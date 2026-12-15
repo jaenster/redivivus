@@ -142,7 +142,6 @@
 #include "Source/D2Client/Unit/Missile.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -573,7 +572,7 @@ static void __stdcall sApplyPointLight(int nQuality, D2LightMapStrc * pLightMap)
       switch (pLightMap->eUnitType) {
         case UNIT_PLAYER: {
           D2UnitStrc* pPlayerUnit = UNIT::Player::UnitGetControlUnit();
-          if (pLightMap->nUnitGUID != D2Common::Units::GetGUIDInline(pPlayerUnit) && nLightRadius >= 0x10) {
+          if (pLightMap->nUnitGUID != D2Common::Units::GetGUID(pPlayerUnit) && nLightRadius >= 0x10) {
             nLightRadius = 0x10;
           }
           break;

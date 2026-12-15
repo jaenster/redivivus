@@ -35,11 +35,8 @@ inline uint32_t __fastcall CheckFlags(D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4)
 }
 
 inline int32_t __fastcall GetGUID(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      return -1;
-    }
-
-    return pUnit->nUnitGUID;
+    const uint32_t nGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    return nGUID;
 }
 
 inline int32_t __fastcall GetClassId(D2UnitStrc * pUnit) {

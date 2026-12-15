@@ -117,7 +117,6 @@
 #include "Source/D2Client/Unit/PlrSkills.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Headers/D2MinMax.h"
@@ -593,7 +592,7 @@ void __fastcall PlayerSendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * p
 #if D2_HARDENED
       memset(&sPacket, 0, sizeof(sPacket));
 #endif
-      sPacket.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
+      sPacket.nUnitGUID = D2Common::Units::GetGUID(pUnit);
       const eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
       sPacket.nPacketId = 0x26;
       sPacket.nMsgSubType = (uint8_t)eUnitType;
@@ -764,12 +763,12 @@ void __fastcall SendUnitMessagePacket(D2UnitStrc * pUnit, D2UnitStrc * pTarget, 
     pMsg->uArgs.sA3.nSkillId = wArg1;
     pMsg->uArgs.sA3.nSkillLevel = wArg2;
     pMsg->uArgs.sA3.eUnitType = D2Common::Units::GetType(pUnit);
-    pMsg->uArgs.sA3.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
+    pMsg->uArgs.sA3.nUnitGUID = D2Common::Units::GetGUID(pUnit);
     pMsg->uArgs.sA3.dwParam1 = dwParam1;
     pMsg->uArgs.sA3.dwParam2 = dwParam2;
     if (pTarget) {
       pMsg->uArgs.sA3.eTargetType = D2Common::Units::GetType(pTarget);
-      pMsg->uArgs.sA3.nTargetGUID = D2Common::Units::GetGUIDInline(pTarget);
+      pMsg->uArgs.sA3.nTargetGUID = D2Common::Units::GetGUID(pTarget);
     } else {
       pMsg->uArgs.sA3.nTargetGUID = -1;
     }
@@ -951,7 +950,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
               nOwnerGUID = UnitGetId(pOwner);
             }
 
-            const int32_t nPortalGUID = D2Common::Units::GetGUIDInline(pUnit);
+            const int32_t nPortalGUID = D2Common::Units::GetGUID(pUnit);
             GAME::SCmd::SendPortalOwnership(pGame, pClient, nPortalGUID, nOwnerGUID);
           }
         }

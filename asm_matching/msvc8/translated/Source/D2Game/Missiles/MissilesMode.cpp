@@ -147,7 +147,6 @@
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Missiles/MissilesMode.data.h"
 #include "Source/D2Game/Skills/SkillEMonst.h"
 #include "Source/Fog/Src/Safesock.h"
@@ -155,7 +154,7 @@
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -1678,7 +1677,7 @@ BOOL __fastcall SrvHitFuncChainPierceWithBounce(::SGAMEDATA * pGame, D2UnitStrc 
     }
 
     D2UnitStrc* pPrevTarget = pTarget;
-    pTarget = SKILLS::SkillsServer::FindNextUnitInAreaByGUID(pGame, pOwner, nX, nY, nRange, 0x88583, D2Common::Units::GetGUIDInline(pTarget), nullptr);
+    pTarget = SKILLS::SkillsServer::FindNextUnitInAreaByGUID(pGame, pOwner, nX, nY, nRange, 0x88583, D2Common::Units::GetGUID(pTarget), nullptr);
     if (!pTarget || pTarget == pPrevTarget) {
       return 3;
     }
@@ -1967,7 +1966,7 @@ BOOL __fastcall SrvHitFuncApplyAuraStateToTarget(::SGAMEDATA * pGame, D2UnitStrc
 
     D2StatListExStrc* pExistingStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, (int)pSkillTxt->auratargetstate);
     if (!pExistingStatList) {
-      D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nDuration + pGame->dwGameFrame, D2Common::Units::GetType(pOwnerUnit), GetGUIDInline(pOwnerUnit));
+      D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nDuration + pGame->dwGameFrame, D2Common::Units::GetType(pOwnerUnit), GetGUID(pOwnerUnit));
       if (!pStatsEx) {
         return 1;
       }

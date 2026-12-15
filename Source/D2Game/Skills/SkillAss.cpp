@@ -23,7 +23,6 @@
 #include "Source/D2Game/Unit/SUnitMsg.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Skills/SkillsServer.data.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
@@ -1833,7 +1832,7 @@ BOOL __fastcall SrvStFuncBladeFury(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
       }
 
       int32_t nExpireFrame = pGame->dwGameFrame + 21;
-      int32_t nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
+      int32_t nUnitGUID = D2Common::Units::GetGUID(pUnit);
       eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
       pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, eUnitType, nUnitGUID);
       if (!pStatList) {

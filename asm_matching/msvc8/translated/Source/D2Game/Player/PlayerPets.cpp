@@ -114,7 +114,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/ItemTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Game/Player/PlayerPets.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -483,7 +482,7 @@ BOOL __fastcall PetsResummonPetByUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
           sPetArgs.nPetType = nPetType;
           sPetArgs.nPetGUID = pPet->nPetGUID;
           sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassId(pPetUnit);
-          sPetArgs.nOwnerGUID = D2Common::Units::GetGUIDInline(pUnit);
+          sPetArgs.nOwnerGUID = D2Common::Units::GetGUID(pUnit);
           sPetArgs.nSeed = pPet->pPetData.nSeed;
           sPetArgs.nNameId = pPet->pPetData.nNameId;
           UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SendPetUpdateCallback, &sPetArgs);
@@ -1371,7 +1370,7 @@ void __fastcall SkillResummonPet(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2Uni
       D2PetArgStrc sPetArgs;
       memset(&sPetArgs, 0, sizeof(sPetArgs));
       sPetArgs.nPetType = nPetTypeId;
-      sPetArgs.nPetGUID = D2Common::Units::GetGUIDInline(pPet);
+      sPetArgs.nPetGUID = D2Common::Units::GetGUID(pPet);
       sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassId(pPet);
       sPetArgs.nOwnerGUID = UnitGetId(pOwner);
       UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SendPetUpdateCallback, &sPetArgs);

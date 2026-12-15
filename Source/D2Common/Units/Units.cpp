@@ -19,7 +19,6 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Waypoints.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include <limits.h>
@@ -1792,7 +1791,7 @@ void __stdcall StoreOwnerInfo(D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t
 // 1.14d mac: 00190e08
 void __stdcall StoreOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
     if (pOwner) {
-      sStoreOwnerTypeAndGUID(pUnit, UnitGetType(pOwner), GetGUIDInline(pOwner));
+      sStoreOwnerTypeAndGUID(pUnit, UnitGetType(pOwner), GetGUID(pOwner));
       return;
     }
 

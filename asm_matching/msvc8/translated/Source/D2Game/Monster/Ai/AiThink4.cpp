@@ -6,7 +6,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Client/Unit/Monster.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Chat/Chat.h"
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Common/D2BitBufferStrc.h"
@@ -181,7 +181,6 @@
 #include "Source/D2Common/Monsters/MONSTERS.inline.h"
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
-#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Monster/Ai/Baal.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
@@ -244,7 +243,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 namespace D2Game { namespace Monster { namespace AI {
 
 using ::D2Common::Units::GetClassId;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnit;
 using ::D2Common::Units::GetYPosFromDynamicPathUnit;
@@ -2451,7 +2450,7 @@ void __fastcall PetThinkCastSkillAndFollow(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return;
     }
 
-    pAiGeneral->nArgs[2] = D2Common::Units::GetGUIDInline(pOwner);
+    pAiGeneral->nArgs[2] = D2Common::Units::GetGUID(pOwner);
     AI::GetDistance(pUnit, pOwner);
     int32_t nOwnerTargetDistance;
     BOOL bOwnerCombat;
@@ -4520,17 +4519,17 @@ void __fastcall InitSpecialTerror(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     switch (eTargetType) {
       case UNIT_PLAYER:
         {
-          MonsterAI::AiSetSwitchAiTargetParams(pUnit, 1, GetGUIDInline(pTarget));
+          MonsterAI::AiSetSwitchAiTargetParams(pUnit, 1, GetGUID(pTarget));
           break;
         }
       case UNIT_MONSTER:
         {
-          MonsterAI::AiSetSwitchAiTargetParams(pUnit, 2, GetGUIDInline(pTarget));
+          MonsterAI::AiSetSwitchAiTargetParams(pUnit, 2, GetGUID(pTarget));
           return;
         }
       case UNIT_MISSILE:
         {
-          MonsterAI::AiSetSwitchAiTargetParams(pUnit, 4, GetGUIDInline(pTarget));
+          MonsterAI::AiSetSwitchAiTargetParams(pUnit, 4, GetGUID(pTarget));
           return;
         }
     }
@@ -6122,12 +6121,12 @@ void __fastcall ThinkDeathSentry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
     D2UnitStrc* pCorpse = SKILLS::SkillsServer::FindNearbyCorpse(pUnit, pNearTarget, eSkill, nSkillLevel);
     const int32_t nLastCorpseGUID = pAiParam->pMonsterAiGeneral->nArgs[0];
     const int32_t nRange = D2Common::Skills::MissileGetBoltSpeed(eSkill, nSkillLevel) / 2;
-    if (pCorpse && D2Common::Units::GetGUIDInline(pCorpse) != nLastCorpseGUID && D2Common::Collision::GetCollisionDistance(pNearTarget, pCorpse) < nRange) {
+    if (pCorpse && D2Common::Units::GetGUID(pCorpse) != nLastCorpseGUID && D2Common::Collision::GetCollisionDistance(pNearTarget, pCorpse) < nRange) {
       if (SummonCheckSkillCooldownTimer(pGame, pUnit, pAiParam, 1)) {
         return;
       }
 
-      pAiParam->pMonsterAiGeneral->nArgs[0] = D2Common::Units::GetGUIDInline(pCorpse);
+      pAiParam->pMonsterAiGeneral->nArgs[0] = D2Common::Units::GetGUID(pCorpse);
       UnitCastSkill(pGame, pUnit, eD2MonsterAnimMode_ns::Skill2, eSkill, pCorpse, 0, 0);
       return;
     }
@@ -7470,7 +7469,7 @@ void __fastcall ThinkDruidWolfSpiritWolf(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return;
     }
 
-    pAiGeneral->nArgs[2] = D2Common::Units::GetGUIDInline(pOwner);
+    pAiGeneral->nArgs[2] = D2Common::Units::GetGUID(pOwner);
     if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
       if (!PetEvaluateMovementPriority(pGame, pUnit, nullptr, pOwner, 0, pAiParam, 0, 6)) {
         PlanNextAiMove(pGame, pUnit, 33);
@@ -7585,7 +7584,7 @@ void __fastcall ThinkDruidWolfFenris(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       return;
     }
 
-    pAiGeneral->nArgs[2] = GetGUIDInline(pOwner);
+    pAiGeneral->nArgs[2] = GetGUID(pOwner);
     if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
       if (!PetEvaluateMovementPriority(pGame, pUnit, nullptr, pOwner, 0, pAiParam, 0, 6)) {
         PlanNextAiMove(pGame, pUnit, 33);
@@ -7662,7 +7661,7 @@ void __fastcall ThinkDruidWolfFenris(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
         if (!bInMeleeRange) {
           CommandRunToUnitDirect(pGame, pUnit, pCorpse);
           pAiParam->pMonsterAiGeneral->nArgs[0] = 1;
-          pAiParam->pMonsterAiGeneral->nArgs[1] = GetGUIDInline(pCorpse);
+          pAiParam->pMonsterAiGeneral->nArgs[1] = GetGUID(pCorpse);
           return;
         }
       }
@@ -7718,7 +7717,7 @@ void __fastcall ThinkDruidBear(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
       return;
     }
 
-    pAiGeneral->nArgs[2] = GetGUIDInline(pOwner);
+    pAiGeneral->nArgs[2] = GetGUID(pOwner);
     const int nDistance = AI::GetDistance(pUnit, pOwner);
     const eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -8079,7 +8078,7 @@ void __fastcall ThinkWussie(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
             D2SCmdNpcHailStartStrc tPacket;
             tPacket.nPacketId = 0x8a;
             tPacket.nUnitType = 1;
-            tPacket.nUnitGUID = GetGUIDInline(pUnit);
+            tPacket.nUnitGUID = GetGUID(pUnit);
             GAME::SCmd::SendNpcWantsInteract(UNIT::SUnit::UnitGetClient(pNearestPlayer, ".\\Ai\\AiThink4.cpp", 0x14ff), &tPacket);
           }
         }
@@ -8562,7 +8561,7 @@ void __fastcall ThinkBaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
         TransformMonsterClass(pGame, pUnit, 0x22f, 1);
         AttachCorrectAiFuncToMonster(pGame, pUnit, UNIT::Monster::GetAiGeneral(pUnit), 0);
         D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_changeclass, 1);
-        D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, GetType(pUnit), GetGUIDInline(pUnit));
+        D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, GetType(pUnit), GetGUID(pUnit));
         if (pStatsEx) {
           D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
           D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_changeclass);

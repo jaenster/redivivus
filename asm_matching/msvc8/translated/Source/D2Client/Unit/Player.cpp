@@ -190,7 +190,6 @@
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/D2AiGeneralStrc.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Monster/Monsters.h"
@@ -779,7 +778,7 @@ static void __stdcall sExecuteModeBasedAction(int32_t nActionContext, D2UnderMou
 
     if (nActionContext == 1) {
       eD2UnitType eTargetType = D2Common::Units::GetType(pUnderMouse->pTarget);
-      int32_t nTargetGUID = D2Common::Units::GetGUIDInline(pUnderMouse->pTarget);
+      int32_t nTargetGUID = D2Common::Units::GetGUID(pUnderMouse->pTarget);
       if (pUnderMouse->flags & 1) {
         if (pUnderMouse->flags & 0x20) {
           if (pUnderMouse->flags & 8) {
@@ -2099,7 +2098,7 @@ static void sCancelRunAndWalk(D2UnitStrc * pUnit) {
     D2UnitStrc* pTargetUnit = CUnit::GetConfirmedTargetUnit(pUnit);
     if (D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath)) {
       tMessage.nSkillId = D2Common::Units::GetType(pTargetUnit);
-      tMessage.nItemId = D2Common::Units::GetGUIDInline(pTargetUnit);
+      tMessage.nItemId = D2Common::Units::GetGUID(pTargetUnit);
       PlayerMessage(0, pUnit, &tMessage, 0);
       return;
     }

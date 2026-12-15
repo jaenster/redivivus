@@ -30,7 +30,7 @@
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/D2Lang/Unicode/UnicodeChar.h"
@@ -5024,7 +5024,7 @@ int __fastcall ShopAction(D2UnitStrc * pUnit, D2UnitStrc * pItem, DWORD dwSell, 
       }
 
       gbNpcMenuTransactionPending = 1;
-      gnNpcMenuTransactionItemGUID = D2Common::Units::GetGUIDInline(pItem);
+      gnNpcMenuTransactionItemGUID = D2Common::Units::GetGUID(pItem);
       gbNpcMenuTransactionConfirmed = D2Common::Units::GetClassId(pItem);
       GAME::Select::UpdateUnitSelection(nullptr);
       if (!((gNpcMenuState.nTransactionType == 2 && _2) || (gNpcMenuState.nTransactionType == 1 && _2))) {
@@ -6743,7 +6743,7 @@ static void __stdcall sHandleMenuSelection(D2UnitStrc * pUnit, int32_t bReopenMe
     if (!ui::SetUIFlag(UI_NPCMENU, UI_SET, 0)) {
       SetUiState(NPCUI_NONE);
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
-      GAME::Msg::D2GSSendIntInt(0x30, 1, D2Common::Units::GetGUIDInline(pUnit));
+      GAME::Msg::D2GSSendIntInt(0x30, 1, D2Common::Units::GetGUID(pUnit));
       gNpcMenuState.bInteractingWithNpc = 0;
       ClearHireListAndStopNpcSound(UnitGetId(pUnit));
       return;

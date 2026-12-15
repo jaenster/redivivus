@@ -29,13 +29,12 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Game/GameType.h"
 
 using ::D2Common::Units::GetType;
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
@@ -645,7 +644,7 @@ BOOL __fastcall SrvDoFuncCastCorpseSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     sCorpseEventArg.nSkillLvl = nSkillLvl;
     sCorpseEventArg.nDuration = nLength;
     sCorpseEventArg.nCorpseUnitType = D2Common::Units::GetType(pCorpse);
-    sCorpseEventArg.nCorpseGUID = D2Common::Units::GetGUIDInline(pCorpse);
+    sCorpseEventArg.nCorpseGUID = D2Common::Units::GetGUID(pCorpse);
     SkillsServer::ApplyEffectToUnitsInRange(pGame, pSkillsTxt->aurafilter, pUnit, nRadius, (pfnSkillRangeCb)CorpseTargetCheckAndScheduleEvent, &sCorpseEventArg);
     D2StateExArgStrc sStateExArg;
     memset(&sStateExArg, 0, sizeof(sStateExArg));
@@ -1704,7 +1703,7 @@ BOOL __fastcall SrvDoFuncBonePrison(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
           pFirstMinion = pMinion;
           Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetType(pUnit), 0, 1);
         } else {
-          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, GetGUIDInline(pFirstMinion), GetType(pFirstMinion), 0, 0);
+          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, GetGUID(pFirstMinion), GetType(pFirstMinion), 0, 0);
           Ai::AiGeneral::AddMinionToList(pGame, pFirstMinion, pMinion);
         }
 

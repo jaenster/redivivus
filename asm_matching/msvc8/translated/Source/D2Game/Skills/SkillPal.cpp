@@ -24,7 +24,6 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -609,7 +608,7 @@ BOOL __fastcall SrvDoFuncConviction(::SGAMEDATA * pGame, D2UnitStrc * pCaster, e
     return 0;
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // Server start-func 31 for a Paladin charge-style movement skill. Validates the skill row and the unit's current skill/static path. If a target is in melee range it just force-attacks (players) or switches the monster into its attack anim and dispatches a monster AI lifecycle transition. Otherwise it stores the target's unit type/GUID into skill Param1/Param2 (or 6/0 when none), computes a charge velocity from the unit's RunVelocity (CharStats) or monster Run (MonStats) scaled by the velocity-percent stat and the skill's mana-cost multiplier, writes it onto the dynamic path, calculates the path, sets skill flags 0x1001 and applies STATE_skill_move. Returns TRUE.
 // 1.14d mac: 00273930
 BOOL __fastcall SrvStFuncCharge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -653,7 +652,7 @@ BOOL __fastcall SrvStFuncCharge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
 
       if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_uninterruptable)) {
         D2Common::Skills::SetParam1(pSkill, GetType(pTarget));
-        D2Common::Skills::SetParam2(pSkill, GetGUIDInline(pTarget));
+        D2Common::Skills::SetParam2(pSkill, GetGUID(pTarget));
       } else {
         D2Common::Skills::SetParam1(pSkill, 6);
         D2Common::Skills::SetParam2(pSkill, 0);
@@ -761,7 +760,7 @@ BOOL __fastcall SrvDoFuncCharge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
         pHitTarget = FindChargeTarget(pGame, pUnit, nTargetGUID);
         if (pHitTarget && D2Common::Units::IsInMeleeRange(pUnit, pHitTarget, 0)) {
           D2Common::Skills::SetParam1(pSkill, GetType(pHitTarget));
-          D2Common::Skills::SetParam2(pSkill, GetGUIDInline(pHitTarget));
+          D2Common::Skills::SetParam2(pSkill, GetGUID(pHitTarget));
         } else {
           if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit)) != 0x1b4 || D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit)) != 0x1b9) {
             GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
@@ -1141,7 +1140,7 @@ ProcessCombatQueue:
 
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, (int)pSkillsTxt->auratargetstate);
     if (!pStatList) {
-      const int32_t nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
+      const int32_t nUnitGUID = D2Common::Units::GetGUID(pUnit);
       const eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
       pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0x802, nExpireFrame, eUnitType, nUnitGUID);
       if (!pStatList) {
@@ -1195,7 +1194,6 @@ ProcessCombatQueue:
     return 1;
 }
 
-using ::D2Common::Units::GetGUIDInline;
 // Server do-function for skill 80 (Smite). Gets the current attack target, spawns the Smite missile via CreatingMissile aimed at the target's position, sets the missile's target unit type/GUID, and applies the skill's srvoverlay to the target unit. Returns 1 on success, 0 on invalid skill, no missile ID, or no target.
 // 1.14d mac: 00275706
 BOOL __fastcall SrvDoFuncFistOfTheHeavens(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -1229,7 +1227,7 @@ BOOL __fastcall SrvDoFuncFistOfTheHeavens(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     D2Common::Units::Missile::SetTargetX(pUnit_01, GetType(pUnit_00));
-    D2Common::Units::Missile::SetTargetY(pUnit_01, GetGUIDInline(pUnit_00));
+    D2Common::Units::Missile::SetTargetY(pUnit_01, GetGUID(pUnit_00));
     short int nOverlayId = pSkillsTxt->srvoverlay;
     if (nOverlayId >= 0 && (int)nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
       D2Common::Units::SetOverlay(pUnit_00, (int)nOverlayId, 0);

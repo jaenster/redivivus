@@ -133,7 +133,6 @@
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Player/PlayerModes.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -275,10 +274,10 @@ void __fastcall LinkServerPlayerUnitToClient(D2ClientStrc * pClient, D2UnitStrc 
     pClient->pPlayer = 0;
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 static void __stdcall sSendHandshakePacket0x0B(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    SCmd::SendCmdByteInt(pClient, 0xb, !pUnit ? 6 : UnitGetType(pUnit), GetGUIDInline(pUnit));
+    SCmd::SendCmdByteInt(pClient, 0xb, !pUnit ? 6 : UnitGetType(pUnit), GetGUID(pUnit));
 }
 
 // 1.14d mac: 001a8442
@@ -2160,7 +2159,7 @@ void __fastcall ClientJoinGame2(::SGAMEDATA * pGame, D2ClientStrc * pClient, uin
     pClient->nClass = bActNo;
     int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), GetType(pUnit), GetGUIDInline(pUnit));
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), GetType(pUnit), GetGUID(pUnit));
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
     LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
     PlacePlayerInRoom(pClient, pClient->pPlayer, pGame, pRoom, nSpawnX, nSpawnY);

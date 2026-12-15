@@ -11,7 +11,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -600,7 +600,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, eD2ObjectAnimMode_ns::Operating);
     pQuestSpecific->nViperAmuletUpdateFlag = 2;
     pQuestSpecific->bViperAmuletInitialized = true;
-    pQuestSpecific->nViperAmuletUnitGUID = D2Common::Units::GetGUIDInline(pOperation->sArg.pVictim);
+    pQuestSpecific->nViperAmuletUnitGUID = D2Common::Units::GetGUID(pOperation->sArg.pVictim);
     pQuestSpecific->bTaintedSunStartedFailed = true;
     if (pQuestData->bIsNotIntroduction) {
       EndTaintedSun(pQuestData, pQuestData->pGame);
@@ -754,7 +754,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       if (D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits)) {
         D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_TheTaintedSun, QUESTSTATE_Completed);
         D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
-        AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
+        AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUID(pQuestArgs->pPlayer));
         if (!pQuestData->bIsNotIntroduction) {
           SetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
         }

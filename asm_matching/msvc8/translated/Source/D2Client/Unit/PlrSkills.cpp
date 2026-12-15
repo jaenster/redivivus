@@ -25,7 +25,6 @@
 #include "Source/D2gfx/D2gfx.public.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -1069,7 +1068,7 @@ void __fastcall RemoveStateFromUnit(D2UnitStrc * pUnit, eD2States eState) {
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // @sourcefile .\UNIT\PlrSkills.cpp
 // 1.14d mac: 00126a61
 D2StatListExStrc * __fastcall D2GSHandleAddSTatUnit(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, eD2States eState, eD2UnitStat eUnitStat, eD2Skills eSkill, uint32_t nLayer) {
@@ -1085,7 +1084,7 @@ D2StatListExStrc * __fastcall D2GSHandleAddSTatUnit(D2UnitStrc * pUnit, D2StatLi
       int nBaseStatVal;
       pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
       if (!pStatList) {
-        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetType(pUnit), GetGUIDInline(pUnit));
+        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetType(pUnit), GetGUID(pUnit));
         D2Common::Stats::StatsEx::SetState(pStatList, eState);
         D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
       } else {

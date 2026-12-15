@@ -30,15 +30,12 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Game/GameType.h"
 
 using ::D2Common::Units::GetType;
-
-using ::D2Common::Units::GetGUIDInline;
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
@@ -3232,7 +3229,7 @@ void __fastcall DamageSetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
       return;
     }
 
-    D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwnerUnit, D2Common::Units::GetGUIDInline(pUnit));
+    D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwnerUnit, D2Common::Units::GetGUID(pUnit));
     if (!pPetData) {
       return;
     }

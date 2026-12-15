@@ -160,7 +160,6 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/A1Q3.h"
 #include "Source/D2Game/Quests/A1Q4.h"
 #include "Source/D2Game/Quests/A1Q5.h"
@@ -182,7 +181,7 @@
 
 using ::D2Common::Units::GetType;
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 using ::D2Common::Units::GetClassId;
 
@@ -666,7 +665,7 @@ void __fastcall QuestDispatchObjectActivation(::SGAMEDATA * pGame, D2UnitStrc * 
 
 // Sends the current server-side object state to a single client. Emits SCMD 0x0E (ObjectState) with the object's GUID, active flag (bit 1 of eUnitFlags), and current anim mode. For shrine-subclass objects in Neutral mode also sends SCMD 0x4D (UnitCastSkill) carrying the shrine code and the last activating player GUID. For portal-subclass objects sends SCMD 0x60 (TownPortalState).
 void __fastcall SendStateToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    GAME::SCmd::SendUnitChangeID(pClient, '\x0e', '\x02', GetGUIDInline(pUnit), '\x03', D2Common::Units::CheckFlags(pUnit, UNITFLAG_TARGETABLE), (uint16_t)UnitGetMode(pUnit));
+    GAME::SCmd::SendUnitChangeID(pClient, '\x0e', '\x02', GetGUID(pUnit), '\x03', D2Common::Units::CheckFlags(pUnit, UNITFLAG_TARGETABLE), (uint16_t)UnitGetMode(pUnit));
 
     const uint8_t bySubClass = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassId(pUnit))->SubClass;
     if (bySubClass) {
@@ -681,7 +680,7 @@ void __fastcall SendStateToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
 
         int nActivatingGUID = pUnit->pUnitData.pUnitDataObject->nActivatingPlayerGUID;
         if (nActivatingGUID) {
-          GAME::SCmd::SendSkillXY(pClient, 2, GetGUIDInline(pUnit), 0, 0, nActivatingGUID - 1, 0, nCode, 0);
+          GAME::SCmd::SendSkillXY(pClient, 2, GetGUID(pUnit), 0, 0, nActivatingGUID - 1, 0, nCode, 0);
         }
       }
     }
@@ -2874,11 +2873,11 @@ BOOL __fastcall OperateFuncActivateWaypoint(D2ObjectOperateFnArg * pOperation) {
       if (!PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker)) {
         D2SCmdWaypointListStrc sPacket;
         sPacket.nPacketId = 0x63;
-        sPacket.nUnitGUID = GetGUIDInline(pOperation->sArg.pVictim);
+        sPacket.nUnitGUID = GetGUID(pOperation->sArg.pVictim);
         D2Common::Waypoints::CopyWaypoint(pWaypoint, &sPacket.sWaypoints);
         D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, ".\\OBJECTS\\ObjMode.cpp", 0x101e);
         GAME::SCmd::SendWaypointList(pClient, &sPacket);
-        UNIT::SUnit::SetInteractInfo(pOperation->pAttacker, UNIT_OBJECT, GetGUIDInline(pOperation->sArg.pVictim));
+        UNIT::SUnit::SetInteractInfo(pOperation->pAttacker, UNIT_OBJECT, GetGUID(pOperation->sArg.pVictim));
       }
     }
 

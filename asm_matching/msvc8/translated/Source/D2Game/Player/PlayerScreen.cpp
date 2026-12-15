@@ -14,7 +14,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -432,7 +432,7 @@ void __fastcall PartyScreenToggleHostile(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       Player::DestroyPortalPair(pGame, pUnit);
     } else {
       PartyScreenClearHostileRelation(pGame, pUnit, pTarget);
-      vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::UnitGetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x216), D2Common::Units::GetGUIDInline(pUnit), 4);
+      vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::UnitGetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x216), D2Common::Units::GetGUID(pUnit), 4);
     }
 
     uint16_t nPartyId;

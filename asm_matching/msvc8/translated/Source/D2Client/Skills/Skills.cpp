@@ -191,7 +191,6 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -847,7 +846,7 @@ uint32_t __fastcall GetTargetTypeForSkill(D2UnitStrc * pUnit, D2UnitStrc * pTarg
 
 using ::D2Common::Units::GetType;
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // Tests whether pUnit2 is a legal skill target for caster pUnit under the skill's target-flags bitmask (nTargetFlags). Switches on the target's unit type, requiring the matching allow-bit (player/monster/object/missile/item) and checking liveness/anim-mode (e.g. dead/death rejected unless the corpse-target bit 0x1000 is set). Applies optional filters per bit: undead-only (0x4), exclude-boss (0x4000), monster-stat flag (0x40000), not-in-town (0x100), skill-target-type & non-NPC (0x10000), CanInteractWith (0x8000), in-melee-range (0x20000), not just-hit (0x80000), and line-of-sight wall collision (0x200). Returns 1 if the target passes all applicable checks, 0 otherwise.
 // 1.14d mac: 000814d1 D2Client::SKILLS::Skills::CheckTarget
@@ -1729,7 +1728,7 @@ void __fastcall ExecuteClientProgressWithAura(D2UnitStrc * pUnit, D2UnitStrc * p
 
     D2StatListExStrc* pAuraStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)nAuraState);
     if (!pAuraStatList) {
-      pAuraStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetType(pUnit), GetGUIDInline(pUnit));
+      pAuraStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetType(pUnit), GetGUID(pUnit));
       if (!pAuraStatList) {
         return;
       }

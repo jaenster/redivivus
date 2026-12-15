@@ -25,7 +25,6 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Game/GameType.h"
 
@@ -1865,7 +1864,7 @@ void __fastcall RemoveTradeItemMabye(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
       return;
     }
 
-    GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x84f), 0x92, 0, D2Common::Units::GetGUIDInline(pUnit));
+    GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x84f), 0x92, 0, D2Common::Units::GetGUID(pUnit));
     UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SendRemoveItemDisplayPacket0x92, pUnit);
     D2UnitStrc* pNext;
     for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pNode; pNode = pNext) {
@@ -2330,7 +2329,7 @@ void __fastcall PlrTradeAddItemToTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     D2Common::Units::ChangeAnimMode(pClonedItem, 4);
     D2Common::ITEMS::Items::SetItemDataPage(pClonedItem, INVPAGE_TRADEGRID1);
 
-    if (!ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0xcad, pGame, pTradePartner, D2Common::Units::GetGUIDInline(pClonedItem), nClonePosX, nClonePosY, 0, 1, nullptr)) {
+    if (!ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0xcad, pGame, pTradePartner, D2Common::Units::GetGUID(pClonedItem), nClonePosX, nClonePosY, 0, 1, nullptr)) {
       ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pClonedItem);
       D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
       D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::GetPlayerData(pTradePartner);
@@ -2342,8 +2341,8 @@ void __fastcall PlrTradeAddItemToTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       ITEMS::ItemMode::ProcessCorpsePickup(pGame, pTradePartner, pItem, pClonedItem, 1);
     }
 
-    const int32_t nCloneGUID = D2Common::Units::GetGUIDInline(pClonedItem);
-    sCreateStructure0xc(pGame, D2Common::Units::GetGUIDInline(pItem), nCloneGUID, pUnit);
+    const int32_t nCloneGUID = D2Common::Units::GetGUID(pClonedItem);
+    sCreateStructure0xc(pGame, D2Common::Units::GetGUID(pItem), nCloneGUID, pUnit);
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::GetPlayerData(pTradePartner);
     if (pPlayerData->dwTradeState == 4 || pPartnerData->dwTradeState == 4) {

@@ -23,7 +23,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Headers/D2Abs.h"
@@ -1627,7 +1626,7 @@ BOOL __fastcall SrvDoFuncFireRandomMultiMissile(::SGAMEDATA * pGame, D2UnitStrc 
     return 1;
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 using ::D2Common::Units::GetType;
 
@@ -1647,7 +1646,7 @@ BOOL __fastcall SrvStFuncDiabRun(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ski
     }
 
     D2Common::Skills::SetFlags(pSkill, 0);
-    D2Common::Skills::SetParam1(pSkill, GetGUIDInline(pTarget));
+    D2Common::Skills::SetParam1(pSkill, GetGUID(pTarget));
     D2Common::Skills::SetParam2(pSkill, GetType(pTarget));
     D2Common::PATH::DynamicPath::SetTarget(pUnit->pPath.pDynamicPath, nullptr);
     eD2UnitType eUnitType = UnitGetType(pTarget);

@@ -231,7 +231,6 @@
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Game/Arena.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
@@ -1935,7 +1934,7 @@ void __fastcall SCmdGameQuestRecord(D2SCmdGameQuestRecordStrc * pBytes) {
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // Constructs a fake S2C 0x47 packet from a unit's type/GUID and feeds it directly to CltRecalcAllEquippedItems. Used client-side when stat changes are detected locally (e.g., level-up via sHandleStatChangeEffect) without waiting for the server packet.
 // 1.14d mac: 0007ab03
 static void sItemCltRecalcEquippedFromUnit(D2UnitStrc * pUnit) {
@@ -1946,7 +1945,7 @@ static void sItemCltRecalcEquippedFromUnit(D2UnitStrc * pUnit) {
 
     sFakePacket.eUnitType = (uint8_t)GetType(pUnit);
     sFakePacket.nPacketId = 0x47;
-    sFakePacket.nUnitGUID = GetGUIDInline(pUnit);
+    sFakePacket.nUnitGUID = GetGUID(pUnit);
     UNIT::CltRecalcAllEquippedItems(&sFakePacket, 0);
 }
 

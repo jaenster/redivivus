@@ -169,7 +169,6 @@
 #include "Source/D2Common/D2MagicAffixTxt.h"
 #include "Source/D2Common/D2UnitDataItemStrc.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Game/SCmd.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
@@ -1631,7 +1630,7 @@ void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
 
     UI::ui::SendMouseMoveMessage();
     RemoveUninterruptableState(pItem);
-    UI::npcmenu::OnItemPutInContainer(D2Common::Units::GetGUIDInline(pItem));
+    UI::npcmenu::OnItemPutInContainer(D2Common::Units::GetGUID(pItem));
 }
 
 

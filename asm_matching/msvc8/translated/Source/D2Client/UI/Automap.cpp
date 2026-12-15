@@ -196,7 +196,6 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Drlg/D2DrlgCoordsStrc.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Headers/D2Abs.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -2019,7 +2018,7 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
             return 1;
           }
 
-          switch (GAME::RosterPets::GetPetOwnershipRelation(D2Common::Units::GetGUIDInline(pUnit))) {
+          switch (GAME::RosterPets::GetPetOwnershipRelation(D2Common::Units::GetGUID(pUnit))) {
             case 0:
             case 3:
               return 0;

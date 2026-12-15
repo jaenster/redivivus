@@ -28,7 +28,6 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -592,10 +591,10 @@ BOOL __fastcall SrvDoFuncTelekenis(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
           return 1;
         }
 
-        ITEMS::ItemMode::PickToInventory(pGame, pUnit, D2Common::Units::GetGUIDInline(pTarget), &nPickupFlags);
+        ITEMS::ItemMode::PickToInventory(pGame, pUnit, D2Common::Units::GetGUID(pTarget), &nPickupFlags);
         return 1;
       case UNIT_OBJECT:
-        Objects::ObjectsMode::InteractWithObject(pGame, pUnit, D2Common::Units::GetType(pTarget), D2Common::Units::GetGUIDInline(pTarget), &nInteractResult);
+        Objects::ObjectsMode::InteractWithObject(pGame, pUnit, D2Common::Units::GetType(pTarget), D2Common::Units::GetGUID(pTarget), &nInteractResult);
         break;
     }
 
@@ -1029,7 +1028,7 @@ BOOL __fastcall SrvDoFuncThunderStorm(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
           UNIT::SUnitMsg::SendUnitMessagePacket(pUnit, pTarget, (uint16_t)eSkill, (uint16_t)nSkillLvl, 0, 0, 0);
         }
 
-        D2Common::Skills::SetParam1(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+        D2Common::Skills::SetParam1(pSkill, D2Common::Units::GetGUID(pTarget));
       } else {
         D2Common::Skills::SetParam1(pSkill, -1);
       }

@@ -25,7 +25,7 @@
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Common/Inventory/Inventory.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Common/Merc.h"
@@ -65,7 +65,6 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Unit.h"
-#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -1714,7 +1713,7 @@ void __stdcall InitSkillSequence(D2UnitStrc * pUnit, int32_t bIsPlayerUnit, int3
     D2SkillStrc* pSeqEntry = GetSkillByIdAndOwner(pUnit, (eD2Skills)nSeqId, -1);
     int nPosSeed;
     if (bIsPlayerUnit) {
-      nPosSeed = (UnitGetType(pUnit) << 16) + Units::GetGUIDInline(pUnit);
+      nPosSeed = (UnitGetType(pUnit) << 16) + (uint32_t)Units::GetGUID(pUnit);
     } else {
       const int nX = PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
       const int nY = PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);

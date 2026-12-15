@@ -19,7 +19,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/UI/npcmenu.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -187,7 +186,7 @@ int __stdcall ShowMercResurrectDialog() {
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 void __fastcall ClearHireInventory(D2UnitStrc * pUnit) {
     D2UnitStrc* pCarried;
     gNpcMenuState.aMercForHire[0].bActive = 0;
@@ -215,7 +214,7 @@ void __fastcall ClearHireInventory(D2UnitStrc * pUnit) {
       pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurrentItem);
       pCarried = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurrentItem);
       if (pCarried) {
-        UNIT::CUnit::RemoveObjectFromServerObjectTable(GetGUIDInline(pCarried), GetType(pCarried));
+        UNIT::CUnit::RemoveObjectFromServerObjectTable(GetGUID(pCarried), GetType(pCarried));
       }
 
       pCurrentItem = pNextItem;

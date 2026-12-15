@@ -148,7 +148,6 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Monster.data.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Game/Skills/SkillItem.data.h"
@@ -2272,7 +2271,7 @@ BOOL __fastcall ItemEventSetRestInPeace(::SGAMEDATA * pGame, uint32_t nUnitEvent
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // Item reanimate event callback (not the Necromancer Revive skill): validates the corpse (consumable check, MonStats bounds), removes its collision, spawns a monster of class nMonsterClassId in a nearby room, sets ISREVIVE flags and STATE_revive, attaches minion AI, assigns the owner (GUID in nOwnerGUID) and schedules AI-think and expiry events. Returns 1 on success, 0 on any validation failure.
 // 1.14d mac: 0025a83e
 BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pAttacker, D2UnitStrc * pTarget, D2DamageStrc * pDamage, int32_t nMonsterClassId, int32_t nOwnerGUID) {
@@ -2319,7 +2318,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     pRevived->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     Monster::AI::AttachCorrectAiFuncToMonster(pGame, pRevived, UNIT::Monster::GetAiGeneral(pRevived), 0);
     Monster::RescheduleThink(pGame, pRevived);
-    Ai::AiGeneral::AssignMinionOwner(pGame, pRevived, GetGUIDInline(pOwnerUnit), GetType(pOwnerUnit), 0, 0);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pRevived, GetGUID(pOwnerUnit), GetType(pOwnerUnit), 0, 0);
     Monster::AI::SetOwnerGUIDAndType(pRevived, pOwnerUnit);
     GAME::Event::RemoveUnitTimersByType(pGame, pRevived, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pRevived, 2, pGame->dwGameFrame + 0x19, 0, 0);

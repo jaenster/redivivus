@@ -12,7 +12,6 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A2Q5.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -124,7 +123,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       return;
     }
 
-    if (HasPlayerParticipated(pQuestData, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer))) {
+    if (HasPlayerParticipated(pQuestData, D2Common::Units::GetGUID(pQuestArgs->pPlayer))) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 4);
       return;
     }

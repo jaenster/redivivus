@@ -23,7 +23,6 @@
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -129,7 +128,7 @@ BOOL __fastcall CltDoFuncPalBlessedHammer(D2UnitStrc * pUnit, eD2Skills eSkill, 
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // 1.14d mac: 00091172
 BOOL __fastcall CltDoFuncPalFistOfHeavens(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
@@ -168,7 +167,7 @@ BOOL __fastcall CltDoFuncPalFistOfHeavens(D2UnitStrc * pUnit, eD2Skills eSkill, 
     }
 
     D2Common::Units::Missile::SetTargetX(pMissileUnit, GetType(pTarget));
-    D2Common::Units::Missile::SetTargetY(pMissileUnit, GetGUIDInline(pTarget));
+    D2Common::Units::Missile::SetTargetY(pMissileUnit, GetGUID(pTarget));
     return 1;
 }
 
@@ -342,7 +341,7 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(D2UnitStrc * pUnit, eD2Skills eS
     if (pTarget) {
       if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_uninterruptable)) {
         D2Common::Skills::SetParam1(pSkill, D2Common::Units::GetType(pTarget));
-        D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+        D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetGUID(pTarget));
       } else {
         D2Common::Skills::SetParam1(pSkill, UNIT_COUNT);
         D2Common::Skills::SetParam2(pSkill, 0);
@@ -462,7 +461,7 @@ BOOL __fastcall CltDoFuncPalCharge(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t
           if (bInMeleeRange) {
             D2Common::Skills::SetFlags(pSkill, 0);
             D2Common::Skills::SetParam1(pSkill, GetType(pFindResult));
-            D2Common::Skills::SetParam2(pSkill, GetGUIDInline(pFindResult));
+            D2Common::Skills::SetParam2(pSkill, GetGUID(pFindResult));
             return 1;
           }
         }

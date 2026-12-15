@@ -155,7 +155,6 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Skills/SkillsServer.inline.h"
 #include "Source/D2Game/Skills/SkillAma.h"
 #include "Source/D2Game/Skills/SkillBar.h"
@@ -1614,7 +1613,7 @@ BOOL __fastcall SrvStFuncKick(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // 1.14d mac: 0026aa6e
 BOOL __fastcall SrvStFuncUnsummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
@@ -1647,7 +1646,7 @@ BOOL __fastcall SrvStFuncUnsummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Sk
       return 0;
     }
 
-    D2Common::Skills::SetParam1(pSkill, GetGUIDInline(pTarget));
+    D2Common::Skills::SetParam1(pSkill, GetGUID(pTarget));
     return 1;
 }
 
@@ -2732,8 +2731,6 @@ void __fastcall InitAnimTimerPercent(D2UnitStrc * pUnit, int32_t nPercent) {
 
 using ::D2Common::Units::GetType;
 
-using ::D2Common::Units::GetGUIDInline;
-
 // 1.14d mac: 0026e624
 BOOL __fastcall ForceAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     D2SkillStrc* pSkill;
@@ -2756,7 +2753,7 @@ BOOL __fastcall ForceAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
           {
-            PLAYER::PlayerModes::StartModeID(pGame, pUnit, pSkill, 7, GetType(pTarget), GetGUIDInline(pTarget), 1);
+            PLAYER::PlayerModes::StartModeID(pGame, pUnit, pSkill, 7, GetType(pTarget), GetGUID(pTarget), 1);
             break;
           }
         case UNIT_MONSTER:
@@ -3468,7 +3465,7 @@ static void __stdcall sSetTimeoutEffect(::SGAMEDATA * pGame, int32_t timeoutFram
 
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_skilldelay);
     if (!pStatsEx) {
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nFrame, GetType(pUnit), GetGUIDInline(pUnit));
+      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nFrame, GetType(pUnit), GetGUID(pUnit));
       if (!pStatsEx) {
         return;
       }
@@ -3601,7 +3598,7 @@ BOOL __fastcall SrvDoFuncGenericMeleeHit(::SGAMEDATA * pGame, D2UnitStrc * pAtta
         int nExpireFrame = pGame->dwGameFrame + (nAuraLength < 1 ? 1 : nAuraLength);
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, pSkillsTxt->auratargetstate);
         if (!pStatList) {
-          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetType(pTarget), GetGUIDInline(pTarget));
+          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetType(pTarget), GetGUID(pTarget));
           if (!pStatList) {
             return 1;
           }
@@ -3619,7 +3616,7 @@ BOOL __fastcall SrvDoFuncGenericMeleeHit(::SGAMEDATA * pGame, D2UnitStrc * pAtta
     if (pSkillsTxt->aurastate > 0 && pSkillsTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pAttacker, pSkillsTxt->aurastate);
       if (!pStatList) {
-        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 4, 0, GetType(pAttacker), GetGUIDInline(pAttacker));
+        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 4, 0, GetType(pAttacker), GetGUID(pAttacker));
         if (!pStatList) {
           return 1;
         }
@@ -4187,7 +4184,7 @@ void __fastcall SelectSkill(D2UnitStrc * pUnit, int32_t leftOrRight, eD2Skills e
     ownerId = -1;
     D2Common::Skills::GetSkillData(pSkill, (int32_t*)&ownerId, nullptr, nullptr, nullptr);
     if (GetType(pUnit) == UNIT_PLAYER) {
-      dwPlayerGUID = GetGUIDInline(pUnit);
+      dwPlayerGUID = GetGUID(pUnit);
       nHandedness = leftOrRight;
       ePrevSkillId = eSkill;
       dwSkillOwnerId = ownerId;
@@ -4282,7 +4279,7 @@ void __fastcall ApplyStunState(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2Un
     if (!pStatListEx) {
       uint32_t dwStunExpireFrame;
       dwStunExpireFrame = pGame->dwGameFrame + 100;
-      pStatListEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, dwStunExpireFrame, GetType(pUnit), GetGUIDInline(pUnit));
+      pStatListEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, dwStunExpireFrame, GetType(pUnit), GetGUID(pUnit));
       pGame = pGameSaved;
       if (pStatListEx) {
         GAME::Event::SetEvent(pGameSaved, pUnit, 0xc, dwStunExpireFrame, 0, 0);

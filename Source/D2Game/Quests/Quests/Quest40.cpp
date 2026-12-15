@@ -13,7 +13,6 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -159,7 +158,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->fpActiveFilter = ActiveFilter;
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // Object init callback for Quest 40 (Prison of Ice, A5Q3). Records the initialized object's GUID and coords into the A5Q3 quest-specific data. If the trigger count reaches 2, fires SequenceFilter; if the Tristram portal has not yet been initialized, spawns a monster near the object's coords and transfers its DRLG map AI file. Also fires a timed event if the BetrayalOfHaggorath quest completion flag is set.
 // 1.14d mac: 0023e614
@@ -190,7 +189,7 @@ void __fastcall InitFuncDrehyaStartInTown(D2ObjectInitFnArg * pInitArg) {
             if (!pQuestSpecificA1Q4->bFrozenAnyaSpawned) {
               pSpawnedUnit = SpawnMonsterNearCoords(pInitArg->pGame, pInitArg->nX, pInitArg->nY, pInitArg->pRoom, 1, 0x200);
               if (pSpawnedUnit) {
-                pQuestSpecificA1Q4->nFrozenAnyaGUID = GetGUIDInline(pSpawnedUnit);
+                pQuestSpecificA1Q4->nFrozenAnyaGUID = GetGUID(pSpawnedUnit);
                 pQuestSpecificA1Q4->bFrozenAnyaSpawned = 1;
                 ppDrlgMapAi = Ai::AiGeneral::GetMonsterMapAi(pSpawnedUnit);
                 pDrlgFile = (D2DrlgFileStrc*)pQuestSpecificA1Q4->pDrlgMap;

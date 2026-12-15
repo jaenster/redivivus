@@ -11,10 +11,9 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A3Q4.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -557,7 +556,7 @@ void __fastcall TrackCouncilKill(::SGAMEDATA * pGame, D2UnitStrc * pKillerUnit) 
       return;
     }
 
-    int nKillerGUID = GetGUIDInline(pKillerUnit);
+    int nKillerGUID = GetGUID(pKillerUnit);
     for (int i = 0; i < pQuestSpecificData->nCouncilKillCount; ++i) {
       if (pQuestSpecificData->anCouncilKillerGUIDs[i] == nKillerGUID) {
         return;

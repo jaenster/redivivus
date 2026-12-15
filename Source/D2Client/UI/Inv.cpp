@@ -5899,9 +5899,9 @@ void __stdcall HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
             Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pCursorItem), nullptr, 0, 0, 0);
             GAME::Msg::D2GSSendShort('a', 0);
           } else if (D2Common::ITEMS::Items::CheckBodyLocationFit(pCursorItem, i) && sCanHirelingEquipItem(pMercUnit, pCursorItem, &bSlotMatch) && bSlotMatch) {
-            UNIT::UnitSnd::PlaySoundForMercenary(D2Common::Units::GetGUIDInline(pMercUnit), 1, 0x56);
+            UNIT::UnitSnd::PlaySoundForMercenary(D2Common::Units::GetGUID(pMercUnit), 1, 0x56);
           } else {
-            UNIT::UnitSnd::PlaySoundForMercenary(D2Common::Units::GetGUIDInline(pMercUnit), 1, 0x55);
+            UNIT::UnitSnd::PlaySoundForMercenary(D2Common::Units::GetGUID(pMercUnit), 1, 0x55);
           }
 
           pMsg->bHandled = 1;
@@ -8019,13 +8019,13 @@ uint32_t __fastcall EquipItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInvent
     if (Cursor::GetItemType() == 6) {
       D2UnitStrc* pCursorItem = Cursor::GetCursorItem();
       if (pCursorItem && pRightArmItem && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && CheckActionThrottle()) {
-        GAME::Msg::D2GSSendIntInt(0x27, D2Common::Units::GetGUIDInline(pRightArmItem), D2Common::Units::GetGUIDInline(pCursorItem));
+        GAME::Msg::D2GSSendIntInt(0x27, D2Common::Units::GetGUID(pRightArmItem), D2Common::Units::GetGUID(pCursorItem));
         UNIT::RemoveClientSide(pRightArmItem);
         bResult = 1;
       }
     } else if (Cursor::GetItemType() == 8) {
       if (pRightArmItem && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && CheckActionThrottle()) {
-        GAME::Msg::D2GSSendInt(0x4c, D2Common::Units::GetGUIDInline(pRightArmItem));
+        GAME::Msg::D2GSSendInt(0x4c, D2Common::Units::GetGUID(pRightArmItem));
         UNIT::RemoveClientSide(pRightArmItem);
         bResult = 1;
       }
@@ -8046,7 +8046,7 @@ uint32_t __fastcall EquipItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInvent
         return 1;
       case 1:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-          GAME::Msg::D2GSSendIntInt(0x1a, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          GAME::Msg::D2GSSendIntInt(0x1a, D2Common::Units::GetGUID(pItem), BODYLOC_R_ARM);
           UNIT::RemoveClientSide(pItem);
           Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
@@ -8054,7 +8054,7 @@ uint32_t __fastcall EquipItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInvent
         break;
       case 2:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-          GAME::Msg::D2GSSendIntInt(0x1b, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          GAME::Msg::D2GSSendIntInt(0x1b, D2Common::Units::GetGUID(pItem), BODYLOC_R_ARM);
           UNIT::RemoveClientSide(pLeftArmItem);
           UNIT::RemoveClientSide(pItem);
           Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
@@ -8086,7 +8086,7 @@ uint32_t __fastcall EquipItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInvent
         break;
       case 5:
         if (!UNIT::PlayerIsUnInterruptable(pRightArmItem) && CheckActionThrottle()) {
-          GAME::Msg::D2GSSendIntInt(0x1d, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          GAME::Msg::D2GSSendIntInt(0x1d, D2Common::Units::GetGUID(pItem), BODYLOC_R_ARM);
           UNIT::RemoveClientSide(pItem);
           Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
@@ -8094,7 +8094,7 @@ uint32_t __fastcall EquipItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInvent
         break;
       case 7:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-          GAME::Msg::D2GSSendIntInt(0x1e, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          GAME::Msg::D2GSSendIntInt(0x1e, D2Common::Units::GetGUID(pItem), BODYLOC_R_ARM);
           UNIT::RemoveClientSide(pItem);
           UNIT::RemoveClientSide(pRightArmItem);
           UNIT::RemoveClientSide(pLeftArmItem);
@@ -8103,7 +8103,7 @@ uint32_t __fastcall EquipItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInvent
         break;
       case 6:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle() && g_nCurrentInventoryPage != 0xb) {
-          GAME::Msg::D2GSSendIntInt(0x21, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(pRightArmItem));
+          GAME::Msg::D2GSSendIntInt(0x21, D2Common::Units::GetGUID(pItem), D2Common::Units::GetGUID(pRightArmItem));
           UNIT::RemoveClientSide(pItem);
           Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
@@ -8124,13 +8124,13 @@ uint32_t __fastcall EquipItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInvento
     if (Cursor::GetItemType() == 6) {
       D2UnitStrc* pCursorItem = Cursor::GetCursorItem();
       if (pCursorItem && pLeftArmItem && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-        GAME::Msg::D2GSSendIntInt(0x27, D2Common::Units::GetGUIDInline(pLeftArmItem), D2Common::Units::GetGUIDInline(pCursorItem));
+        GAME::Msg::D2GSSendIntInt(0x27, D2Common::Units::GetGUID(pLeftArmItem), D2Common::Units::GetGUID(pCursorItem));
         UNIT::RemoveClientSide(pLeftArmItem);
         bResult = 1;
       }
     } else if (Cursor::GetItemType() == 8) {
       if (pLeftArmItem && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-        GAME::Msg::D2GSSendInt(0x4c, D2Common::Units::GetGUIDInline(pLeftArmItem));
+        GAME::Msg::D2GSSendInt(0x4c, D2Common::Units::GetGUID(pLeftArmItem));
         UNIT::RemoveClientSide(pLeftArmItem);
         bResult = 1;
       }
@@ -8151,7 +8151,7 @@ uint32_t __fastcall EquipItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInvento
         return 1;
       case 1:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-          GAME::Msg::D2GSSendIntInt(0x1a, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          GAME::Msg::D2GSSendIntInt(0x1a, D2Common::Units::GetGUID(pItem), BODYLOC_L_ARM);
           UNIT::RemoveClientSide(pItem);
           Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
@@ -8159,7 +8159,7 @@ uint32_t __fastcall EquipItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInvento
         break;
       case 2:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && CheckActionThrottle()) {
-          GAME::Msg::D2GSSendIntInt(0x1b, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          GAME::Msg::D2GSSendIntInt(0x1b, D2Common::Units::GetGUID(pItem), BODYLOC_L_ARM);
           UNIT::RemoveClientSide(pRightArmItem);
           UNIT::RemoveClientSide(pItem);
           Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
@@ -8191,7 +8191,7 @@ uint32_t __fastcall EquipItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInvento
         break;
       case 5:
         if (!UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-          GAME::Msg::D2GSSendIntInt(0x1d, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          GAME::Msg::D2GSSendIntInt(0x1d, D2Common::Units::GetGUID(pItem), BODYLOC_L_ARM);
           UNIT::RemoveClientSide(pItem);
           Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
@@ -8199,7 +8199,7 @@ uint32_t __fastcall EquipItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInvento
         break;
       case 7:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-          GAME::Msg::D2GSSendIntInt(0x1e, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          GAME::Msg::D2GSSendIntInt(0x1e, D2Common::Units::GetGUID(pItem), BODYLOC_L_ARM);
           UNIT::RemoveClientSide(pItem);
           UNIT::RemoveClientSide(pRightArmItem);
           UNIT::RemoveClientSide(pLeftArmItem);
@@ -8208,7 +8208,7 @@ uint32_t __fastcall EquipItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInvento
         break;
       case 6:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle() && g_nCurrentInventoryPage != 0xb) {
-          GAME::Msg::D2GSSendIntInt(0x21, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(pLeftArmItem));
+          GAME::Msg::D2GSSendIntInt(0x21, D2Common::Units::GetGUID(pItem), D2Common::Units::GetGUID(pLeftArmItem));
           UNIT::RemoveClientSide(pItem);
           Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
@@ -8227,7 +8227,7 @@ uint32_t __fastcall EquipItemDefault(D2UnitStrc * pUnit, D2InventoryStrc * pInve
       D2UnitStrc* pCursorItem = Cursor::GetCursorItem();
       pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, bodyLocation);
       if (pCursorItem && pItem && !UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-        GAME::Msg::D2GSSendIntInt(0x27, UnitGetId(pItem), D2Common::Units::GetGUIDInline(pCursorItem));
+        GAME::Msg::D2GSSendIntInt(0x27, UnitGetId(pItem), D2Common::Units::GetGUID(pCursorItem));
         UNIT::RemoveClientSide(pItem);
         bResult = 1;
       }
@@ -8254,7 +8254,7 @@ uint32_t __fastcall EquipItemDefault(D2UnitStrc * pUnit, D2InventoryStrc * pInve
           return 1;
         case 1:
           if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-            GAME::Msg::D2GSSendIntInt(0x1a, D2Common::Units::GetGUIDInline(pItem), (uint16_t)bodyLocation);
+            GAME::Msg::D2GSSendIntInt(0x1a, D2Common::Units::GetGUID(pItem), (uint16_t)bodyLocation);
             UNIT::RemoveClientSide(pItem);
             Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
             DrawShopRelated = 1;
@@ -8275,7 +8275,7 @@ uint32_t __fastcall EquipItemDefault(D2UnitStrc * pUnit, D2InventoryStrc * pInve
           break;
         case 5:
           if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-            GAME::Msg::D2GSSendIntInt(0x1d, D2Common::Units::GetGUIDInline(pItem), (uint16_t)bodyLocation);
+            GAME::Msg::D2GSSendIntInt(0x1d, D2Common::Units::GetGUID(pItem), (uint16_t)bodyLocation);
             UNIT::RemoveClientSide(pItem);
             Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
             bResult = 1;

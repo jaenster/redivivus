@@ -166,7 +166,6 @@
 #include "Source/D2Client/UI/Automap.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -218,7 +217,7 @@ int __stdcall GetConstant13Y() {
 
 using ::D2Common::Units::GetType;
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // Client-side unit-selection setter (__fastcall via EAX:pUnit). Updates D2Client::_Selection state to the hovered/clicked pUnit. Handles NPC overhead-text menu selection, deselect of a previously selected warp (UpdateWarpRoomDeselect), and per-type selection effects: monster (caches attackable non-NPC monster class into gnSelectConstant13_X/Y), object door (debounced 500ms, sends 'AoF'/0x3d highlight-door packet to GS via D2GSSendInt), and warp (UpdateWarpRoomSelect + view dirty flag). No return; mutates global selection state and may emit a network message.
 // 1.14d mac: 0007b052
@@ -265,7 +264,7 @@ static void sSetSelectedUnitI(D2UnitStrc * pUnit) {
     }
 
     eUnitType = UnitGetType(pUnit);
-    nUnitGUID = GetGUIDInline(pUnit);
+    nUnitGUID = GetGUID(pUnit);
     _Selection::eSelectedUnitType = eUnitType;
     _Selection::nSelectedUnitGUID = nUnitGUID;
     _Selection::bHasSelectedUnit = 1;

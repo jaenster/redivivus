@@ -16,7 +16,6 @@
 #include "Source/D2Game/Unit/SUnitDmg.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -599,9 +598,9 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
     if (pClone) {
       pClone->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
       RestartAiThink(pGame, pClone, 15);
-      Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetType(pUnit), 1, 0);
+      Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetType(pUnit), 1, 0);
       Ai::AiGeneral::AddMinionToList(pGame, pUnit, pClone);
-      Ai::AiGeneral::AssignMinionOwner(pGame, pClone, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetType(pUnit), 1, 0);
+      Ai::AiGeneral::AssignMinionOwner(pGame, pClone, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetType(pUnit), 1, 0);
       D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_maxhp, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) / 3, 0);
       D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / 3, 0);
       D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_hpregen, 0, 0);

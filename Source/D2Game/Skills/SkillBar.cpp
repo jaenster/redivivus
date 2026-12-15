@@ -27,7 +27,6 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -1200,7 +1199,7 @@ static BOOL __stdcall sCanTargetPosition(D2UnitStrc * pUnit, int32_t nX, int32_t
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // Server-side skill StFunc 40: start/setup handler for a charge-leap movement skill (e.g. Leap/Charge). Validates the skill id and the unit's current skill. For player units it resolves the target/cursor position and validates it (sCanTargetPosition / sFindValidLeapTarget). For monster units it derives a leap-past destination from the target's position (or cursor) and finds free collision coordinates. It then reserves the destination room, adds a COLLIDE_PLAYER collision marker at the landing point, sets the unit uninterruptible + STATE_skill_move, and stores the destination X/Y (and target type/GUID for monsters) into the skill params with flag 0x80. Returns TRUE on success, FALSE if validation fails (clearing the current skill).
 // 1.14d mac: 00251552
 BOOL __fastcall SrvStFuncLeap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -1295,7 +1294,7 @@ BOOL __fastcall SrvStFuncLeap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
       pTarget = UNIT::SUnit::GetTargetEx(pGame2, pUnit);
       if (pTarget) {
         D2Common::Skills::SetParam3(pSkill, GetType(pTarget));
-        D2Common::Skills::SetParam4(pSkill, GetGUIDInline(pTarget));
+        D2Common::Skills::SetParam4(pSkill, GetGUID(pTarget));
       }
     }
 
@@ -1580,7 +1579,7 @@ BOOL __fastcall SrvStFuncLeapAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
     D2Common::Skills::SetParam2(pSkill, nDestY);
     if (pTarget) {
       D2Common::Skills::SetParam3(pSkill, GetType(pTarget));
-      D2Common::Skills::SetParam4(pSkill, GetGUIDInline(pTarget));
+      D2Common::Skills::SetParam4(pSkill, GetGUID(pTarget));
     } else {
       D2Common::Skills::SetParam3(pSkill, 6);
     }

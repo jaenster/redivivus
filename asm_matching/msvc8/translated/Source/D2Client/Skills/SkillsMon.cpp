@@ -12,7 +12,6 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -1511,7 +1510,7 @@ BOOL __fastcall CltStFuncSetRandomParamFromCalcRange(D2UnitStrc * pUnit, eD2Skil
 
     D2SeedStrc sSeed;
     D2Common::Seed::InitDefault(&sSeed);
-    D2Common::Seed::InitSeedParam666(&sSeed, D2Common::Units::GetGUIDInline(pUnit) + D2Common::Units::GetGUIDInline(pTarget));
+    D2Common::Seed::InitSeedParam666(&sSeed, (uint32_t)D2Common::Units::GetGUID(pUnit) + (uint32_t)D2Common::Units::GetGUID(pTarget));
     int32_t nCalcMin = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     int32_t nCalcMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
     int32_t nValue = D2Common::Seed::RandomRandomNumberSelector(&sSeed, nCalcMax - nCalcMin) + nCalcMin;
@@ -1520,7 +1519,7 @@ BOOL __fastcall CltStFuncSetRandomParamFromCalcRange(D2UnitStrc * pUnit, eD2Skil
     }
 
     D2Common::Skills::SetParam1(pSkill, nValue);
-    D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+    D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetGUID(pTarget));
     D2Common::Skills::SetParam3(pSkill, UnitGetType(pTarget));
     return 1;
 }

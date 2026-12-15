@@ -14,7 +14,6 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -205,7 +204,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             pA1Q4Data->sSub.bScrollDecipheredTalkPending = 1;
             pA1Q4Data->sSub.bScrollItemGUIDSet = 1;
             pA1Q4Data->sSub.bScrollDeciphered = 1;
-            pA1Q4Data->sSub.nScrollItemGUID = D2Common::Units::GetGUIDInline(pScroll);
+            pA1Q4Data->sSub.nScrollItemGUID = D2Common::Units::GetGUID(pScroll);
             DebugPrint(pQuestData->pGame, "deciphered scroll", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x15f);
             SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x160);
             pQuestData->nQuestPacketFlags = 0;
@@ -223,7 +222,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
       D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_TheSearchForCain, QUESTSTATE_Completed);
       D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
-      AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
+      AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUID(pQuestArgs->pPlayer));
       SendQuestInfoToUnit(pQuestData->pGame, pQuestArgs->pPlayer);
 
       int32_t nItemLevel = 7;
@@ -269,11 +268,11 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       return;
     } else if (nNpcClassId == 0x109) {
       if (nMessageIndex == 0x7d) {
-        AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
-        QUESTS::RemovePlayerFromList(&pA1Q4Data->sQuestGUID1, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
+        AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUID(pQuestArgs->pPlayer));
+        QUESTS::RemovePlayerFromList(&pA1Q4Data->sQuestGUID1, D2Common::Units::GetGUID(pQuestArgs->pPlayer));
         SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
       } else if (nMessageIndex == 0x7e || nMessageIndex == 0x7b) {
-        AddPlayerToList(&pA1Q4Data->sQuestGUID2, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
+        AddPlayerToList(&pA1Q4Data->sQuestGUID2, D2Common::Units::GetGUID(pQuestArgs->pPlayer));
         SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
       }
     }
@@ -442,7 +441,7 @@ BOOL __fastcall RemoveCainFromTristram(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 1;
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // A1Q4 — SpawnDeckardCainNpc: spawns the rescued Deckard Cain NPC unit
 // (monster classId 0x109) at/near a given room tile. Validates the requested tile
 // is inside the room, then retries FindSpawnableLocation + SpawnMonster up to ~0x14
@@ -524,7 +523,7 @@ static void __stdcall SpawnDeckardCainNpc(::SGAMEDATA * pGame, D2RoomStrc * pRoo
     pSpawnedCain->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
     pA1Q4Specific->sSub.bCairnMonsterSaved = '\x01';
     pA1Q4Specific->sSub.bPendingCairnActivation = '\0';
-    pA1Q4Specific->sSub.nCainMonsterGUID = GetGUIDInline(pSpawnedCain);
+    pA1Q4Specific->sSub.nCainMonsterGUID = GetGUID(pSpawnedCain);
 }
 
 // A1Q4 — MarkCannotComplete (per-player iterate callback).
@@ -1104,7 +1103,7 @@ void __fastcall InitFuncCairnStone(D2ObjectInitFnArg * pInitArg) {
 
       pA1Q4Data->sSub.bStonesRestorePending = 0;
       if (!*((uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount + 1) && nClassId == 0x11) {
-        pA1Q4Data->sSub.nPortalGUID = GetGUIDInline(pInitArg->pObject);
+        pA1Q4Data->sSub.nPortalGUID = GetGUID(pInitArg->pObject);
         if (!*(uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount) {
           *(uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount = 1;
           AddQuestTimer(pQuestData, SpawnTristramPortal, 1);
@@ -1230,7 +1229,7 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
       return 0;
     }
 
-    pSubData->nStoneGUIDs[pSubData->nStoneIndex] = GetGUIDInline(pOperation->sArg.pVictim);
+    pSubData->nStoneGUIDs[pSubData->nStoneIndex] = GetGUID(pOperation->sArg.pVictim);
     pSubData->nStoneIndex++;
     if (pOperation->sArg.pVictim && UnitGetMode(pOperation->sArg.pVictim) != eD2ObjectAnimMode_ns::Neutral) {
       return 0;
@@ -1361,7 +1360,7 @@ BOOL __fastcall OperateFuncActivateInifussTree(D2ObjectOperateFnArg * pOperation
       pQuestData->nQuestPacketFlags = 0;
       SetStateAndBroadcast(pQuestData, 2, pOperation->pAttacker, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 1);
       pA1Q4->sSub.bScrollItemGUIDSet = 1;
-      pA1Q4->sSub.nScrollItemGUID = GetGUIDInline(pScrollItem);
+      pA1Q4->sSub.nScrollItemGUID = GetGUID(pScrollItem);
       pA1Q4->sSub.nStonesUnitGUID = 1;
       pA1Q4->sSub.bScrollOfInifussFound = 1;
       pA1Q4->sSub.nRewardRetryCount++;
@@ -1369,7 +1368,7 @@ BOOL __fastcall OperateFuncActivateInifussTree(D2ObjectOperateFnArg * pOperation
     }
 
     pA1Q4->sSub.bTreeObjectSaved = 1;
-    pA1Q4->sSub.nTreeObjectGUID = GetGUIDInline(pOperation->sArg.pVictim);
+    pA1Q4->sSub.nTreeObjectGUID = GetGUID(pOperation->sArg.pVictim);
     return 0;
 }
 
