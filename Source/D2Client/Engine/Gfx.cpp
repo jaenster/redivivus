@@ -1013,18 +1013,21 @@ static inline uint32_t sLoadGenericModeCof(D2UnitStrc * pUnit, uint32_t nCompone
     return 1;
 }
 
-// Clears the loaded flag of each of a player's twenty component modes.
-static inline void ClearPlayerGfxComponents(D2UnitStrc * pUnit) {
-    for (uint32_t nComponent = 0; nComponent < 0x14; nComponent++) {
+template <class T>
+static inline void sClearGfxComponents(D2UnitStrc * pUnit, T nCount) {
+    for (T nComponent = 0; nComponent < nCount; nComponent++) {
       GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\0');
     }
 }
 
-// The same for a monster's sixteen modes.
-static D2_FORCEINLINE void ClearMonsterGfxComponents(D2UnitStrc * pUnit) {
-    for (int nComponent = 0; nComponent < 0x10; nComponent++) {
-      GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\0');
-    }
+// Clears the loaded flags for the player's twenty animation modes.
+static inline void ClearPlayerGfxComponents(D2UnitStrc * pUnit) {
+    sClearGfxComponents(pUnit, 0x14u);
+}
+
+// Clears the loaded flags for the monster's sixteen animation modes.
+static inline void ClearMonsterGfxComponents(D2UnitStrc * pUnit) {
+    sClearGfxComponents(pUnit, 0x10);
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
@@ -1038,7 +1041,7 @@ static void __stdcall sFreeAllGfxInfoEntries(int32_t nComponentCount, D2UnitStrc
 
     {
       D2GfxInfoStrc* pGfxInfo;
-      ClearMonsterGfxComponents(pUnit);
+      sClearGfxComponents(pUnit, 0x10);
       pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
       if (!pGfxInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x668);
@@ -1057,11 +1060,9 @@ static void __stdcall sFreeAllGfxInfoEntries(int32_t nComponentCount, D2UnitStrc
     }
 }
 
-// The same for an object's eight modes.
+// Clears the loaded flags for the object's eight animation modes.
 static inline void ClearObjectGfxComponents(D2UnitStrc * pUnit) {
-    for (int nComponent = 0; nComponent < 8; nComponent++) {
-      GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\0');
-    }
+    sClearGfxComponents(pUnit, 8);
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
