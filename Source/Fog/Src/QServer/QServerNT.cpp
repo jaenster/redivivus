@@ -256,17 +256,17 @@ static int __stdcall BeginAsyncWriteForClient(D2QServerStrc * pQServer, D2QServe
     return 1;
 }
 
-static int __stdcall PopAndFreeCompletedSendPacket(D2QServerClientConnectionStrc * pClient) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pClient->clientLock);
-    D2QServerClientPacketStrc* pMemoryToFree = pClient->pSendQueueHead;
-    if (pMemoryToFree) {
-      pClient->pSendQueueHead = pMemoryToFree->pQServerClientPacketNext;
+static inline int __stdcall PopAndFreeCompletedSendPacket(D2QServerClientConnectionStrc * pClient) {
+    EnterCriticalSection(&pClient->clientLock);
+    D2QServerClientPacketStrc* pPacket = pClient->pSendQueueHead;
+    if (pPacket) {
+      pClient->pSendQueueHead = pPacket->pQServerClientPacketNext;
     }
 
     pClient->dwWriteFlags &= ~QSRV_WRITEFLAG_PENDING_IO;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pClient->clientLock);
-    if (pMemoryToFree) {
-      D2_FREE_AT(pMemoryToFree, ".\\Src\\QServer\\QServerNT.cpp", 0x578);
+    LeaveCriticalSection(&pClient->clientLock);
+    if (pPacket) {
+      D2_FREE_AT(pPacket, ".\\Src\\QServer\\QServerNT.cpp", 0x578);
     }
 
     return 1;
@@ -418,7 +418,7 @@ int __fastcall NTRdQ(D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTime
     LPOVERLAPPED pOverlapped;
     int bReceivedData = 0;
     DWORD dwTickStart = GetTickCount();
-    for (;; dwTimeoutMs = 0) {
+    for (;;) {
       if (dwTickStart - GetTickCount() > 100) {
         break;
       }
@@ -430,6 +430,7 @@ int __fastcall NTRdQ(D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTime
       if (bGqcsResult || pOverlapped) {
         pClient = FindClientByClientId(pQServer, ulCompletionKey);
         if (!pClient) {
+          dwTimeoutMs = 0;
           continue;
         }
 
@@ -457,17 +458,7 @@ int __fastcall NTRdQ(D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTime
 
           RemoveClientAndClearLog(pQServer, pClient);
         } else if (bIsWrite) {
-          EnterCriticalSection(&pClient->clientLock);
-          D2QServerClientPacketStrc* pPacket = pClient->pSendQueueHead;
-          if (pPacket) {
-            pClient->pSendQueueHead = pPacket->pQServerClientPacketNext;
-          }
-
-          pClient->dwWriteFlags &= ~QSRV_WRITEFLAG_PENDING_IO;
-          LeaveCriticalSection(&pClient->clientLock);
-          if (pPacket) {
-            D2_FREE_AT(pPacket, ".\\Src\\QServer\\QServerNT.cpp", 0x578);
-          }
+          PopAndFreeCompletedSendPacket(pClient);
 
           EnterCriticalSection(&pClient->clientLock);
           if (!pClient->bClosePending) {
@@ -505,6 +496,8 @@ int __fastcall NTRdQ(D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTime
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x3c8);
         exit(-1);
       }
+
+      dwTimeoutMs = 0;
     }
 
     return bReceivedData;
@@ -651,8 +644,6 @@ SOCKET __fastcall CreateSocketLocal(D2QServerStrc * pQServer, int nPort) {
     SOCKET hSocket = QServerNT::QSNTInit(pQServer, nPort);
     return hSocket;
 }
-
-static void * keep_006c2810 = (0 ? (PopAndFreeCompletedSendPacket(*(D2QServerClientConnectionStrc * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_MAC_CARBON
 // The Mac binary's wait loop of the NT server file: it runs for 100 ms unless the last error is
