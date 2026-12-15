@@ -2650,6 +2650,11 @@ D2_INLINE void __fastcall ObjmodeClearObjectUnitLink(::SGAMEDATA * pGame, D2Unit
     }
 }
 
+static inline BOOL sRejectPortalUse(D2UnitStrc* pAttacker) {
+    UNIT::SUnit::InitUpdateEventAttachEventSound(pAttacker, 0x13, pAttacker);
+    return FALSE;
+}
+
 // Object operate-handler #15: a player activating a town/level portal object. Validates the attacker (not trading/busy, hostility/party checks vs portal owner, 5s hostile-attack cooldown). For a blue town portal (objclass 0x3b) it spawns/locates the destination level via Dungeon::SpawnUnit and checks the matching quest-completion flag; otherwise teleports to the linked portal unit's position. Finds free destination coordinates (GetFreeCoordinatesWithNeighboorRooms), relocates the attacker (RelocateUnit) and broadcasts a 0x0D PlayerStop. For a red portal (objclass 0x3c) consumes/frees both portal endpoints (Arreat-summit special-case) or schedules a close event. Sets STATE_just_portaled and a 0x4b-frame stat-list cooldown. Halts with an unrecoverable error if relocation fails. Always returns FALSE.
 // @sourcefile .\OBJECTS\ObjMode.cpp
 // 1.14d mac: 001f18a3
@@ -2658,27 +2663,24 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pOperation) {
       return 0;
     }
 
-    if (PLAYER::Player::HasHostilePlayer(pOperation->sArg.pGame, pOperation->pAttacker) && GetGUIDInline(pOperation->pAttacker) != GetUnitGUIDFromUnitTimerArg(pOperation->sArg.pVictim)) {
+    if (PLAYER::Player::HasHostilePlayer(pOperation->sArg.pGame, pOperation->pAttacker) && D2Common::Units::GetGUID(pOperation->pAttacker) != GetUnitGUIDFromUnitTimerArg(pOperation->sArg.pVictim)) {
       return 0;
     }
 
     if (UNIT::PlayerList::GetHostileDelay(pOperation->pAttacker, nullptr) + 5000 > GetTickCount()) {
-      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
-      return 0;
+      return sRejectPortalUse(pOperation->pAttacker);
     }
 
     int32_t nPortalOwnerGUID = GetUnitGUIDFromUnitTimerArg(pOperation->sArg.pVictim);
     D2UnitStrc* pPlayer = pOperation->pAttacker;
-    if (nPortalOwnerGUID != -1 && nPortalOwnerGUID != GetGUIDInline(pPlayer)) {
+    if (nPortalOwnerGUID != -1 && nPortalOwnerGUID != D2Common::Units::GetGUID(pPlayer)) {
       if (UNIT::SUnit::GetPartyId(pPlayer) == 0xffff) {
-        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
-        return 0;
+        return sRejectPortalUse(pOperation->pAttacker);
       }
 
       D2UnitStrc* pPortalOwner = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_PLAYER, nPortalOwnerGUID);
       if (pPortalOwner && UNIT::SUnit::GetPartyId(pPlayer) != UNIT::SUnit::GetPartyId(pPortalOwner)) {
-        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
-        return 0;
+        return sRejectPortalUse(pOperation->pAttacker);
       }
     }
 
@@ -2695,31 +2697,39 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pOperation) {
     if (D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim)) {
       D2BitBufferStrc* pQuestRecord = Quests::QUESTS::GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker);
       if (!pQuestRecord) {
-        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
-        return 0;
+        return sRejectPortalUse(pOperation->pAttacker);
       }
 
       eD2LevelId eLevelId = (eD2LevelId)pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId;
       D2LevelDefsTxt* pTxtLevelDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(eLevelId);
       if (!pTxtLevelDefs) {
-        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
-        return 0;
+        return sRejectPortalUse(pOperation->pAttacker);
       }
 
-      if (pOperation->nObjectClassId == 0x3b) {
-        int32_t nPlayerPortalGUID = PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker);
-        if (nPlayerPortalGUID != GetGUIDInline(pOperation->sArg.pVictim) && pPairedPortal && nPlayerPortalGUID != D2Common::Units::GetGUID(pPairedPortal)) {
-          if (pOperation->sArg.pGame->bExpansion) {
-            if (pTxtLevelDefs->QuestFlagEx > 0 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, (eD2Quests)pTxtLevelDefs->QuestFlagEx, QUESTSTATE_Completed)) {
-              UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
-              return 0;
-            }
-          } else if (pTxtLevelDefs->QuestFlag > 0 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, (eD2Quests)pTxtLevelDefs->QuestFlag, QUESTSTATE_Completed)) {
-            UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
-            return 0;
-          }
+      // Skip the quest check for other objects, an unpaired portal or either end of the player's own portal.
+      do {
+        if (pOperation->nObjectClassId != 0x3b) {
+          break;
         }
-      }
+        const int32_t nPlayerPortalGUID = PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker);
+        if (nPlayerPortalGUID == D2Common::Units::GetGUID(pOperation->sArg.pVictim)) {
+          break;
+        }
+        if (!pPairedPortal) {
+          break;
+        }
+        if (nPlayerPortalGUID == D2Common::Units::GetGUID(pPairedPortal)) {
+          break;
+        }
+
+        if (pOperation->sArg.pGame->bExpansion) {
+          if (pTxtLevelDefs->QuestFlagEx > 0 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, (eD2Quests)pTxtLevelDefs->QuestFlagEx, QUESTSTATE_Completed)) {
+            return sRejectPortalUse(pOperation->pAttacker);
+          }
+        } else if (pTxtLevelDefs->QuestFlag > 0 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, (eD2Quests)pTxtLevelDefs->QuestFlag, QUESTSTATE_Completed)) {
+          return sRejectPortalUse(pOperation->pAttacker);
+        }
+      } while (false);
     }
 
     D2RoomStrc* pRoom;
@@ -2758,13 +2768,13 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pOperation) {
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, ".\\OBJECTS\\ObjMode.cpp", 0xf54);
     UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, UNITEVENTCALLBACK_PERIODICSKILLS, nullptr);
     PLAYER::PlayerModes::PlrModesMoveToLocation(pOperation->sArg.pGame, pOperation->pAttacker, nullptr, 2, nDestX + 5, nDestY + 5, 0);
-    GAME::SCmd::SendUnitChangeXY(pClient, 0x0d, GetType(pOperation->pAttacker), GetGUIDInline(pOperation->pAttacker), 1, (short int)(nDestX + 5), (short int)(nDestY + 5), 0, 0);
+    GAME::SCmd::SendUnitChangeXY(pClient, 0x0d, GetType(pOperation->pAttacker), D2Common::Units::GetGUID(pOperation->pAttacker), 1, (short int)(nDestX + 5), (short int)(nDestY + 5), 0, 0);
     int32_t nPortalClassId = GetClassId(pOperation->sArg.pVictim);
     if (pPairedPortal && (uint16_t)nPortalClassId != 0x3c) {
       if (PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker) == UnitGetId(pPairedPortal)) {
         D2UnitStrc* pPortal = pOperation->sArg.pVictim;
         pRoom = D2Common::Units::UnitGetRoom(pPortal);
-        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, GetGUIDInline(pOperation->sArg.pVictim));
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, D2Common::Units::GetGUID(pOperation->sArg.pVictim));
         UNIT::SUnit::FreeServerUnit(pOperation->sArg.pGame, pOperation->sArg.pVictim);
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
         Quests::QUESTS::A5Q5::OnPlayerLeaveArreatSummit(pOperation->sArg.pGame, pPairedPortal);

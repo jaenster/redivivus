@@ -34,7 +34,7 @@ inline uint32_t __fastcall CheckFlags(D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4)
     return (uint32_t)((pUnit->eUnitFlags & nFlagsC4) != 0);
 }
 
-__declspec(noinline) inline int32_t __fastcall GetGUID(D2UnitStrc * pUnit) {
+inline int32_t __fastcall GetGUID(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return -1;
     }
