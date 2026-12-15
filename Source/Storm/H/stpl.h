@@ -71,6 +71,9 @@ struct WNDREC;
 class HASHKEY_NONE {
 public:
     /* 0x00 */ uint8_t field_0x0;
+
+    // Handle tables use the hash value itself as the key.
+    bool Equals(const HASHKEY_NONE*) const { return true; }
 };
 
 class HASHKEY_STRI {
@@ -127,6 +130,9 @@ public:
          (intptr_t)node > 0; \
          node = node##ToDelete ? (remove) : (next), node##ToDelete = nullptr)
 #define STORM_DELETE_CURRENT(node) (node##ToDelete = (node))
+
+#define STORM_ITERATE_EXPLICIT_LIST(type, node, list) \
+    STORM_ITERATE_LIST(type, node, (list).Head(), (list).RawNext(node), (list).DeleteNode(node))
 
 template<class T, int OFFSET>
 class TSExplicitList {
@@ -360,6 +366,17 @@ inline T* TSExplicitList<T, OFFSET>::RawNext(T* pNode) {
 
 inline int32_t HASHKEY_STRI::Equals(::HASHKEY_STRI * pOther) {
     return Storm::Source::SSTR::SStrCmpI(this->szString, pOther->szString, 0x7fffffff) == 0;
+}
+
+template<class T, class TKey>
+inline T* TSHashTable<T, TKey>::Ptr(uint32_t dwHashVal, TKey* pKey) {
+    STORM_ITERATE_EXPLICIT_LIST(T, pNode, this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]) {
+      if (pNode->m_hashval == dwHashVal && pNode->m_key.Equals(pKey)) {
+        return pNode;
+      }
+    }
+
+    return nullptr;
 }
 
 // Sets the link offset and resets the terminator to empty: it links to itself and its next
@@ -770,7 +787,6 @@ template<> uint32_t TSHashTable<CELLIST, HASHKEY_NONE>::CalcSlot(uint32_t dwHash
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Unlink(::CELLIST * pNode);
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Delete(::CELLIST * pNode);
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear(int32_t bUnlinkOnly);
-template<> __attribute__((noinline)) inline ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey);
 template<> TSHashTable<CELLIST, HASHKEY_NONE>::~TSHashTable();
 // @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::InternalNew (STORM.H)
 template<> ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::InternalNew(TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
@@ -793,7 +809,6 @@ template<> uint32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::CalcSlot(uint32
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Next(::MappingEntryNode * pNode);
 template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear(int32_t bUnlinkOnly);
 template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear();
-template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey);
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr2(char * szKey);
 template<> TSHashTable<MappingEntryNode, HASHKEY_STRI>::~TSHashTable();
 // @sourcefile .\Chat\Ignorelist.cpp
@@ -824,8 +839,6 @@ template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Clear();
 // Unlinks a SGAMEDATA from up to two intrusive hash-table chains (pHashLink1/pHashLink2 with their corresponding nHashLinkOffset fields). For each non-null link, computes the back-pointer using the stored offset, patches the predecessor's next pointer to skip this node, then zeroes the game's own link field and offset. Called during game teardown to remove the game from name/token lookup tables before freeing memory.
 template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Unlink(::SGAMEDATA * pNode);
 template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Delete(::SGAMEDATA * pNode);
-// Register arguments: only this (ECX, the hash table); EDX is first written at 0052e653 from [ECX+0x1c] (1.14d asm).
-template<> __attribute__((noinline)) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey);
 // QServer game-token hash-table resize/rehash. Grows the game-token bucket array (pGameTokenHashBuckets) to 2*(old mask+1) entries via TSExplicitListArray_EnsureCount, detaching all existing intrusive list nodes into a temporary pending list, re-initializing every new bucket as an empty self-linked intrusive list, updating nGameTokenHashMask, then re-inserting each pending node into its new bucket by (token & newMask). Operates on the QServer (game-gateway) token->game lookup map using the engine's TSIntrusiveList helpers; the heavy negated-pointer arithmetic is the intrusive-list back-link idiom. Internal hash-map maintenance; no network I/O.
 template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray();
 template<> int32_t TSHashTable<SGAMEDATA, HASHKEY_NONE>::MonitorFullness(uint32_t nSlot);
@@ -841,7 +854,6 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Next(
 template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalClear(int32_t bUnlinkOnly);
 template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Clear();
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::DeleteNode(::StringEntryNode * pNode);
-template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey);
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr2(char * szKey);
 template<> TSHashTable<StringEntryNode, HASHKEY_STRI>::~TSHashTable();
 // @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI>::InternalNew (STORM.H)

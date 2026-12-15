@@ -28,27 +28,6 @@ struct IgnoreSlotListStorage {
     TSLink<T> m_terminator;
 };
 
-// The link's next element, or 0 at the end.
-template<class T>
-static inline intptr_t IgnoreSlotLinkNext(TSLink<T>* pLink) {
-    const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
-    return nNext;
-}
-
-// The list's first node, or 0 when it is empty.
-template<class T>
-static inline intptr_t IgnoreSlotListHead(TSExplicitList<T, -572662307>* pList) {
-    return IgnoreSlotLinkNext(&pList->m_terminator);
-}
-
-// The link after nNode's in pList (the terminator's when nNode is 0).
-// codegen-chosen: forced inline with the null test written out, Ptr steps through it
-template<class T>
-static inline intptr_t IgnoreSlotListRawNext(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
-    TSLink<T>* pLink = nNode ? (TSLink<T>*)(nNode + pList->m_linkoffset) : &pList->m_terminator;
-    return pLink->m_next;
-}
-
 // Links nNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
 // codegen-chosen: forced inline, GrowListArray expands it at both call sites
 template<class T>
@@ -329,24 +308,7 @@ template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear() {
 
 template void TSExplicitList<MappingEntryNode, -572662307>::Destructor();
 
-template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey) {
-    // codegen-chosen: the head read through the terminator's address, the next element through the slot list's link
-    ::MappingEntryNode* pEntry = (::MappingEntryNode*)IgnoreSlotListHead(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]);
-    while (true) {
-      if ((intptr_t)pEntry <= 0) {
-        return nullptr;
-      }
-      if (pEntry->m_hashval == dwHashVal) {
-        if (pEntry->m_key.Equals(pKey)) {
-          break;
-        }
-      }
-
-      pEntry = (::MappingEntryNode*)IgnoreSlotListRawNext(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask], (intptr_t)pEntry);
-    }
-
-    return pEntry;
-}
+template ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey);
 
 template TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::Constructor();
 
@@ -436,24 +398,7 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr
     return this->Ptr(Storm::Source::SSTR::SStrHash(szKey, 0, 0), &key);
 }
 
-template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey) {
-    // codegen-chosen: the head read through the terminator's address, the next element through the slot list's link
-    ::StringEntryNode* pEntry = (::StringEntryNode*)IgnoreSlotListHead(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]);
-    while (true) {
-      if ((intptr_t)pEntry <= 0) {
-        return nullptr;
-      }
-      if (pEntry->m_hashval == dwHashVal) {
-        if (pEntry->m_key.Equals(pKey)) {
-          break;
-        }
-      }
-
-      pEntry = (::StringEntryNode*)IgnoreSlotListRawNext(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask], (intptr_t)pEntry);
-    }
-
-    return pEntry;
-}
+template ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey);
 
 template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Destructor() {
     TSExplicitList<::StringEntryNode, -572662307>* pBucket;

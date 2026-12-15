@@ -96,37 +96,7 @@ template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::DeleteNode(::SGA
 }
 
 // Register arguments: only this (ECX, the hash table); EDX is first written at 0052e653 from [ECX+0x1c] (1.14d asm).
-#if defined(_MSC_VER)
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-#define SGAMEDATA_HASH_BARRIER() _ReadWriteBarrier()
-#else
-static inline void SGAMEDATA_HashBarrier() { __asm__ __volatile__("" ::: "memory"); }
-#define SGAMEDATA_HASH_BARRIER() SGAMEDATA_HashBarrier()
-#endif
-
-// codegen-chosen: the bucket list's head and raw next as the original inlines them, through a pointer to the list
-static inline ::SGAMEDATA * SGAMEDATA_ListHead(TSExplicitList<SGAMEDATA, -572662307> * pList) {
-    TSLink<::SGAMEDATA>* pTerminator = &pList->m_terminator;
-    return (intptr_t)pTerminator->m_next <= 0 ? nullptr : (::SGAMEDATA*)pTerminator->m_next;
-}
-
-static inline ::SGAMEDATA * SGAMEDATA_ListRawNext(TSExplicitList<SGAMEDATA, -572662307> * pList, ::SGAMEDATA * pNode) {
-    TSLink<::SGAMEDATA>* pLink = pNode ? (TSLink<::SGAMEDATA>*)((char*)pNode + pList->m_linkoffset) : &pList->m_terminator;
-    return (::SGAMEDATA*)pLink->m_next;
-}
-
-template<> __attribute__((noinline)) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey) {
-    // codegen-chosen: a compiler barrier in the loop test makes each step re-read the bucket, as the original does
-    for (::SGAMEDATA* pGame = SGAMEDATA_ListHead(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]); SGAMEDATA_HASH_BARRIER(), (intptr_t)pGame > 0;
-         pGame = SGAMEDATA_ListRawNext(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask], pGame)) {
-      if (pGame->m_hashval == dwHashVal) {
-        return pGame;
-      }
-    }
-
-    return nullptr;
-}
+template ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey);
 
 // Looks up a game by 32-bit token in the hash-map without acquiring locks. Calls QSERVER_HashMapLookup with token as both key and unused parameter. Returns SGAMEDATA pointer if found, otherwise NULL. Caller must hold appropriate critical section.
 template<> ::SGAMEDATA * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Ptr(uint32_t nHandle) {
