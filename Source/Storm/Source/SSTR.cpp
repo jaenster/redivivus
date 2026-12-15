@@ -1506,10 +1506,12 @@ uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_Vsnprintf
 uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_list vaArgs) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szOutput);
-    D2_CHECK(szFormatString);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szOutput);
+    STORM_CHECK(nArgsValid, szFormatString);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     uint32_t nWritten = ISStrVPrintf(szFormatString, nSize, szOutput, vaArgs);
     return nWritten;
 }
