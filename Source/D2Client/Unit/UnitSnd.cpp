@@ -21,7 +21,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Unit/UnitSnd.data.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -2574,18 +2574,10 @@ D2_INLINE int __fastcall GetLevelsTxtCount() {
 
 // 1.14d mac: 00128cfe
 static DWORD sGetSndUnitClassId(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType;
-    int nClassId;
-    int32_t nAnimMode;
-    eD2UnitType eTypeValue = UNIT_COUNT;
-    if (pUnit) {
-      eTypeValue = UnitGetType(pUnit);
-    }
-    eUnitType = eTypeValue;
-    const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
-    nClassId = nClassValue;
-    nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    if (!eUnitType) {
+    eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
+    int nClassId = D2Common::Units::GetClassId(pUnit);
+    int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    if (eUnitType == UNIT_PLAYER) {
       D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb01);
     }
     return nClassId;
