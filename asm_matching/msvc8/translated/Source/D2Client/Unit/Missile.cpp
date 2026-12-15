@@ -1668,8 +1668,8 @@ void __fastcall CreateSubWithSound(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, eMis
     Missile::CreateMissile(&sSkillArg);
 }
 
-// codegen-chosen: the roll between two missile ids as a forced-inline helper with its own range test, as the original expands it
-static D2_FORCEINLINE int32_t MISSILE_RollIdInRange(D2SeedStrc* pSeed, int32_t nMin, int32_t nMax) {
+// codegen-chosen: the roll between two missile ids as an inline helper with its own range test, as the original expands it
+static inline int32_t MISSILE_RollIdInRange(D2SeedStrc* pSeed, int32_t nMin, int32_t nMax) {
     if (nMin < nMax) {
       return nMin + D2Common::Seed::RandomRandomNumberSelector(pSeed, nMax - nMin + 1);
     }
