@@ -3542,17 +3542,18 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
     // Static local variables (originally global data)
     static uint32_t gbSFileStreamCallbackPending; D2_STATIC_GUARD_BSS(gbSFileStreamCallbackPending, "Storm::Source::SFile::SFileOpenFileEx::gbSFileStreamCallbackPending");
 
-    D2_CHECKS_BEGIN;
+    int nArgsValid = -1;
     if (!phFile) {
-      d2Checks_ = 0;
+      nArgsValid = 0;
     } else {
       *phFile = 0;
     }
-    D2_CHECK(szFileName);
+    STORM_CHECK(nArgsValid, szFileName);
     D2_CHECKS_ASSUME_(szFileName);
-    D2_CHECK(*szFileName != '\0');
-    D2_CHECKS_ASSUME_(*szFileName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, *szFileName != '\0');
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     EnterCriticalSection(&gSFileCritSect);
     Initialize();
