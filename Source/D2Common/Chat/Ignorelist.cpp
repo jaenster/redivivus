@@ -522,7 +522,7 @@ template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Re
     this->ReallocData(nCount);
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ReallocData(uint32_t nAlloc) {
+template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ReallocData(uint32_t nAlloc) {
     TSExplicitList<::MappingEntryNode, -572662307>* pOldData = this->m_data;
     for (uint32_t i = nAlloc; i < this->m_count; i++) {
       pOldData[i].Destructor();
