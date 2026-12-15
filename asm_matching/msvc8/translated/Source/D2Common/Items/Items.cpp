@@ -5511,7 +5511,7 @@ static D2_FORCEINLINE uint32_t ITEMS_CheckItemFlagInline(D2UnitStrc * pUnit, uin
     return 0;
 }
 
-static D2_FORCEINLINE int ITEMS_GetQualityByTypeInline(D2UnitStrc * pUnit) {
+static inline int ITEMS_GetQualityByTypeInline(D2UnitStrc * pUnit) {
     if (D2UnitDataItemStrc* pItemData = ITEMS_GetItemDataByTypeInline(pUnit)) {
       return pItemData->eQuality;
     }
