@@ -909,9 +909,6 @@ template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::NewNode(uint32
 template<> void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Clear();
 template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::DeleteNode(::TCELENTRY * ptr);
 
-// TSList<WNDREC, TSGetLink<WNDREC>>
-template<> __declspec(noinline) inline void TSList<WNDREC, TSGetLink<WNDREC>>::UnlinkAll();
-
 // COMDAT copies no member owns
 // stpl-orphan: a COMDAT copy in TSLink<SGAMEDATA> that no member owns
 // Unreferenced copy of NextLink: the link after this one.
