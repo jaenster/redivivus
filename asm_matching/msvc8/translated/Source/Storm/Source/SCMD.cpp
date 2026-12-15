@@ -9,6 +9,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/Storm/Source/SCMD.data.h"
+#include "Source/Storm/ParameterChecks.h"
 static_assert(sizeof(void*) != 4 || sizeof(CMDDEF) == 0x40, "SMemAlloc(sizeof(CMDDEF)): the 32-bit layout must be the 0x40 bytes 1.14d allocates");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -375,13 +376,15 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
     }
 
     int32_t nTextLen = SSTR::SStrLen(szText);
-    D2_CHECKS_BEGIN;
-    D2_CHECK(nTextLen < 0x10);
-    D2_CHECK(!dwVariableBytes || pVariable);
-    D2_CHECK((dwFlags & 0x3000000) != 0x2000000 || !gbScmdHasPriorityCommand);
-    D2_CHECK((dwFlags & 0x3000000) || nTextLen > 0);
-    D2_CHECK((dwFlags & 0x30000) || !pVariable || dwVariableBytes == 4);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, nTextLen < 0x10);
+    STORM_CHECK(nArgsValid, !dwVariableBytes || pVariable);
+    STORM_CHECK(nArgsValid, (dwFlags & 0x3000000) != 0x2000000 || !gbScmdHasPriorityCommand);
+    STORM_CHECK(nArgsValid, (dwFlags & 0x3000000) || nTextLen > 0);
+    STORM_CHECK(nArgsValid, (dwFlags & 0x30000) || !pVariable || dwVariableBytes == 4);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     if (!(dwFlags & 0x3000000)) {
       CMDDEF* pNewNode;
