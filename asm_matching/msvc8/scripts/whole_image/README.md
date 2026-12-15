@@ -697,13 +697,12 @@ Neither step copies the original Rich block or supplies product IDs.
   import libraries supply descriptors and thunks. The Bink library
   needs seven name hints recalculated from the project's sorted DEF
   names. Only a private copy changes. The Smacker hints already agree.
-* [historical_groups.py](historical_groups.py) rebuilds two of the three
-  whole-program logging fragments as one translation unit. That leaves
-  the twelve whole-program objects of the record. LIB creates four
-  indexed archives. The builder checks each member against the input
-  and excludes 20 units with no live
-  payload. [owners.tsv](owners.tsv) groups 17 global data fragments and
-  16 template fragments with units in the same modules. The link has the
+* [historical_groups.py](historical_groups.py) takes all twelve
+  whole-program objects directly from the crash reporter build.
+  LIB creates four indexed archives. The builder checks each member
+  against the input and excludes 20 units with no live payload.
+  [owners.tsv](owners.tsv) groups 17 global data fragments and 16
+  template fragments with units in the same modules. The link has the
   512 C++ objects of the record. Nine additional sections or groups from
   earlier layout steps go with their data owners.
 * [contributions.py](contributions.py) updates section and symbol indices,

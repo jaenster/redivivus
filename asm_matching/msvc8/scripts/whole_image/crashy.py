@@ -12,9 +12,7 @@ import coff
 
 # Out-of-line copies left by /OPT:NOREF, even though all their uses were
 # inlined. A global /OPT:REF would discard dozens of real game functions.
-INLINE = (
-    "??0CDbgHelpLock@NDebugHelp@crashy@@QAE@P",
-)
+INLINE = ("??0CDbgHelpLock@NDebugHelp@crashy@@QAE@P",)
 
 
 def removed_copies(objects):
