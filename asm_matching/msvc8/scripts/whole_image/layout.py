@@ -19,7 +19,6 @@ import exception_order
 import import_order
 import initialized as data
 import metadata
-import palette
 import pkware
 import records
 import regions
@@ -580,7 +579,6 @@ def verify_result(result, original, image):
 
 
 def main():
-    scratch = palette.shared_palette(PROBES / "palette")
     replacements = pkware.probe(PROBES / "pkware")
     replacements[d2hell.UNIT] = CACHE / "obj" / (d2hell.UNIT + ".obj")
     targets = {
@@ -590,7 +588,7 @@ def main():
     }
     targets.update(d2hell.PRIVATE)
     paths, _ = coff.game_objects(list(replacements.items()), targets, PROBES / "support-order")
-    scratch.update(dict(zip(replacements, paths, strict=True)))
+    scratch = dict(zip(replacements, paths, strict=True))
     trim = Link(ORDERED, PROBES / "trim", scratch)
     trim.order = [pkware.wide(name) for name in trim.order]
     d2hell.order(trim)

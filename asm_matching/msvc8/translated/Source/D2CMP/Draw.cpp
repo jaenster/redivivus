@@ -52,11 +52,11 @@ static inline double DRAW_MinChannel(double a, double b) {
     return a < b ? a : b;
 }
 
-void __fastcall ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * pRGBIn) {
+static void ConvertPaletteRGBtoHSL(const tagPALETTEENTRY* pRGBIn, D2HSLColorStrc* pHSLOut) {
     for (uint32_t i = 0; i < 256; ++i) {
-      const double dRed = pRGBIn[0] / 255.0;
-      const double dGreen = pRGBIn[1] / 255.0;
-      const double dBlue = pRGBIn[2] / 255.0;
+      const double dRed = pRGBIn->peRed / 255.0;
+      const double dGreen = pRGBIn->peGreen / 255.0;
+      const double dBlue = pRGBIn->peBlue / 255.0;
       const double dMax = DRAW_MaxChannel(dRed, DRAW_MaxChannel(dGreen, dBlue));
       const double dMin = DRAW_MinChannel(dRed, DRAW_MinChannel(dGreen, dBlue));
       const double dLightness = (dMax + dMin) / 2.0;
@@ -69,100 +69,43 @@ void __fastcall ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * pRGBI
         pHSLOut->dHue = 0.0;
         pHSLOut->dSaturation = 0.0;
         pHSLOut->dLightness = dLightness;
-      } else {
-        const double dDelta = dMax - dMin;
-        double dSaturation;
-        if (dLightness <= 0.5) {
-          dSaturation = dDelta / (dMax + dMin);
-        } else {
-          dSaturation = dDelta / (2.0 - (dMax + dMin));
-        }
-        if (!(dSaturation >= 0.0 && dSaturation <= 1.0)) {
-          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
-          exit(-1);
-        }
-
-        double dHue;
-        if (dRed == dMax) {
-          dHue = (dGreen - dBlue) / dDelta;
-        } else if (dGreen == dMax) {
-          dHue = 2.0 + (dBlue - dRed) / dDelta;
-        } else {
-          dHue = 4.0 + (dRed - dGreen) / dDelta;
-        }
-        dHue *= 60.0;
-        if (dHue < 0.0) {
-          dHue += 360.0;
-        }
-        if (!(dHue >= 0.0 && dHue < 360.0)) {
-          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
-          exit(-1);
-        }
-        pHSLOut->dHue = dHue;
-        pHSLOut->dSaturation = dSaturation;
-        pHSLOut->dLightness = dLightness;
+        ++pRGBIn;
+        ++pHSLOut;
+        continue;
       }
 
-      pRGBIn += 4;
-      ++pHSLOut;
-    }
-}
-
-// ConvertPaletteRGBtoHSL for BuildAllPaletteTables alone: the same conversion, RGB first.
-// codegen-chosen: a file-local copy whose register convention VC8 picks (HSL in ECX, RGB in EDX, the
-// count in ESI) gives the caller the original's argument order; the counter runs down, same 256 steps.
-static __declspec(noinline) void DRAW_ConvertPaletteRGBtoHSLLocal(uint8_t * pRGBIn, D2HSLColorStrc * pHSLOut) {
-    for (uint32_t i = 256; i; --i) {
-      const double dRed = pRGBIn[0] / 255.0;
-      const double dGreen = pRGBIn[1] / 255.0;
-      const double dBlue = pRGBIn[2] / 255.0;
-      const double dMax = DRAW_MaxChannel(dRed, DRAW_MaxChannel(dGreen, dBlue));
-      const double dMin = DRAW_MinChannel(dRed, DRAW_MinChannel(dGreen, dBlue));
-      const double dLightness = (dMax + dMin) / 2.0;
-      if (!(dLightness >= 0.0 && dLightness <= 1.0)) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
+      const double dDelta = dMax - dMin;
+      double dSaturation;
+      if (dLightness <= 0.5) {
+        dSaturation = dDelta / (dMax + dMin);
+      } else {
+        dSaturation = dDelta / (2.0 - (dMax + dMin));
+      }
+      if (!(dSaturation >= 0.0 && dSaturation <= 1.0)) {
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
         exit(-1);
       }
 
-      if (dMax == dMin) {
-        pHSLOut->dHue = 0.0;
-        pHSLOut->dSaturation = 0.0;
-        pHSLOut->dLightness = dLightness;
+      double dHue;
+      if (dRed == dMax) {
+        dHue = (dGreen - dBlue) / dDelta;
+      } else if (dGreen == dMax) {
+        dHue = 2.0 + (dBlue - dRed) / dDelta;
       } else {
-        const double dDelta = dMax - dMin;
-        double dSaturation;
-        if (dLightness <= 0.5) {
-          dSaturation = dDelta / (dMax + dMin);
-        } else {
-          dSaturation = dDelta / (2.0 - (dMax + dMin));
-        }
-        if (!(dSaturation >= 0.0 && dSaturation <= 1.0)) {
-          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
-          exit(-1);
-        }
-
-        double dHue;
-        if (dRed == dMax) {
-          dHue = (dGreen - dBlue) / dDelta;
-        } else if (dGreen == dMax) {
-          dHue = 2.0 + (dBlue - dRed) / dDelta;
-        } else {
-          dHue = 4.0 + (dRed - dGreen) / dDelta;
-        }
-        dHue *= 60.0;
-        if (dHue < 0.0) {
-          dHue += 360.0;
-        }
-        if (!(dHue >= 0.0 && dHue < 360.0)) {
-          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
-          exit(-1);
-        }
-        pHSLOut->dHue = dHue;
-        pHSLOut->dSaturation = dSaturation;
-        pHSLOut->dLightness = dLightness;
+        dHue = 4.0 + (dRed - dGreen) / dDelta;
       }
-
-      pRGBIn += 4;
+      dHue *= 60.0;
+      if (dHue < 0.0) {
+        dHue += 360.0;
+      }
+      if (!(dHue >= 0.0 && dHue < 360.0)) {
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
+        exit(-1);
+      }
+      pHSLOut->dHue = dHue;
+      pHSLOut->dSaturation = dSaturation;
+      pHSLOut->dLightness = dLightness;
+      ++pRGBIn;
       ++pHSLOut;
     }
 }
@@ -893,7 +836,7 @@ LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry) 
 
     LPPALETTEENTRY pPaletteData = (LPPALETTEENTRY)D2Hell::D2MemVirtualAlloc(0x6c327);
     memcpy(pPaletteData, pPaletteEntry, 256 * sizeof(tagPALETTEENTRY));
-    DRAW_ConvertPaletteRGBtoHSLLocal(&pPaletteData->peRed, ahslColors);
+    ConvertPaletteRGBtoHSL(pPaletteData, ahslColors);
     BuildAlphaBlendTables(pPaletteData);
     BuildDarkenTable(pPaletteData);
     BuildBrightenTable(pPaletteData);
