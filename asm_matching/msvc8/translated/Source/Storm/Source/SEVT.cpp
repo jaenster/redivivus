@@ -982,14 +982,12 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
 
     /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&nDispatchesInProgress);
     if (SEVT_LinkNext(&gpSevtBreakCmdListHead.head)) {
-      BREAKCMD* nNode;
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSevtCritSect);
-      BREAKCMD* iterate_delete;
-      for (nNode = (BREAKCMD*)STORMLIST_Head(&gpSevtBreakCmdListHead), iterate_delete = nullptr;
-           (intptr_t)nNode > 0;
-           iterate_delete ? (nNode = vc8_thiscall(LinkedListUnlinkFreeAndGetCount)(&gpSevtBreakCmdListHead, &nNode->m_link), iterate_delete = nullptr, nNode) : nNode = (BREAKCMD*)vc8_thiscall(LinkedListGetValueAtIndex)(&gpSevtBreakCmdListHead, &nNode->m_link)) {
+      STORM_ITERATE_LIST(BREAKCMD, nNode, (BREAKCMD*)STORMLIST_Head(&gpSevtBreakCmdListHead),
+                         (BREAKCMD*)vc8_thiscall(LinkedListGetValueAtIndex)(&gpSevtBreakCmdListHead, &nNode->m_link),
+                         vc8_thiscall(LinkedListUnlinkFreeAndGetCount)(&gpSevtBreakCmdListHead, &nNode->m_link)) {
         if (nNode->pData == pData) {
-          iterate_delete = nNode;
+          STORM_DELETE_CURRENT(nNode);
         }
       }
 
