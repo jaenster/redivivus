@@ -802,12 +802,11 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
 // @oracle-basis Callee set {EnterCriticalSection, <free>, LeaveCriticalSection} with arity 1, operating on the same list SErrRegisterHandler 0041c900 builds. The oracle calls SMemFree directly; MSVC factored the unlink+free into SSystemListRemoveAndFree 0041ca10, which calls SMemFree - the same operation one level down. SSystemListRemoveAndFree has this function as its only caller.
 void __stdcall SErrUnregisterHandler(pfnSErrDisplayCallback nCallbackId) {
     InternalEnterCriticalSection();
-    // ITERATELIST: the macro's second loop variable iterate_delete marks the node to delete before the step.
-    for (::HANDLER *piEntry = (::HANDLER*)STORMLIST_Head(&gnStormErrorCallbackCount), *iterate_delete = nullptr;
-         (intptr_t)piEntry > 0;
-         iterate_delete ? (piEntry = vc8_thiscall(SSystemListRemoveAndFree)(&gnStormErrorCallbackCount, &piEntry->m_link), iterate_delete = nullptr, piEntry) : piEntry = (::HANDLER*)piEntry->m_link.pNext) {
+    STORM_ITERATE_LIST(::HANDLER, piEntry, (::HANDLER*)STORMLIST_Head(&gnStormErrorCallbackCount),
+                       (::HANDLER*)piEntry->m_link.pNext,
+                       vc8_thiscall(SSystemListRemoveAndFree)(&gnStormErrorCallbackCount, &piEntry->m_link)) {
       if (piEntry->pfnHandler == nCallbackId) {
-        iterate_delete = piEntry;
+        STORM_DELETE_CURRENT(piEntry);
       }
     }
 

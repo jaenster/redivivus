@@ -119,6 +119,14 @@ public:
     T* DeleteNode(T* ptr);
 };
 
+// Storm lists have a nonpositive end marker. A walk can request deletion of the
+// current node before the next step. The remove operation returns its successor.
+#define STORM_ITERATE_LIST(type, node, first, next, remove) \
+    for (type *node = (first), *node##ToDelete = nullptr; \
+         (intptr_t)node > 0; \
+         node = node##ToDelete ? (remove) : (next), node##ToDelete = nullptr)
+#define STORM_DELETE_CURRENT(node) (node##ToDelete = (node))
+
 template<class T, int OFFSET>
 class TSExplicitList {
 public:
