@@ -266,7 +266,7 @@ static D2_INLINE D2UnitStrc * __stdcall UnitGetFromClientId(D2UnitStrc * * ppUni
 }
 
 // 1.14d mac: 000fc5ec
-inline D2UnitStrc * __fastcall UnitGetFromId(int32_t nUnitGUID, eD2UnitType eUnitType) {
+D2_INLINE D2UnitStrc * __fastcall UnitGetFromId(int32_t nUnitGUID, eD2UnitType eUnitType) {
     D2UnitStrc* pUnit = UnitGetFromClientId(GetServerSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
     return pUnit;
 }
