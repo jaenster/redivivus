@@ -1259,9 +1259,15 @@ int __stdcall SFileGetFileName(D2MPQFileStrc * pFile, char * szText, int32_t nBu
 int __stdcall CopyFileRecordNameOrAlias(D2MPQFileStrc * pArchive, char * szOutName, int32_t nBufferOutputLength) {
     char* szBufferInput;
     char* szOutNameSlot;
-    D2_CHECKS_BEGIN;
-    D2_CHECK_BLANK(szOutName, *szOutName = '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    if (szOutName) {
+      *szOutName = '\0';
+    } else {
+      nArgsValid = 0;
+    }
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pArchive, (D2MPQFileStrc**)&szOutNameSlot);
     if (!bIsValidHandle) {
