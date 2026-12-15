@@ -562,46 +562,44 @@ void __stdcall DrlgRoomExUpdateClientRoomExActivation(D2DrlgStrc * pDrlg) {
     }
 }
 
-// eLevel in ESI: returns 0 when LevelCheckIfLevelIsTown(eLevel), else eLevel != LEVEL_ArreatSummit (0x78).
-// Provenance: asm 0061ba10..0061ba26 (RET), aligned entry after padding; unreferenced in 1.14d.
-static BOOL __stdcall LevelIsNotTownAndNotArreatSummit(eD2LevelId eLevel) {
-    BOOL bIsTown = Drlg::LevelCheckIfLevelIsTown(eLevel);
-    if (bIsTown) {
-      return 0;
+// Towns and the Arreat Summit keep their tiles while any room is active.
+static inline BOOL __stdcall LevelIsNotTownAndNotArreatSummit(eD2LevelId eLevel) {
+    if (Drlg::LevelCheckIfLevelIsTown(eLevel)) {
+      return FALSE;
     }
 
-    return (uint32_t)(eLevel != LEVEL_ArreatSummit);
+    if (eLevel == LEVEL_ArreatSummit) {
+      return FALSE;
+    }
+
+    return TRUE;
 }
 
 BOOL __fastcall DrlgRoomExTestCanUntile(D2RoomExStrc * pRoomEx) {
-    D2RoomExStrc* pRoomExIter;
     if (pRoomEx->eRoomExFlags & 0x400000U) {
-      return 0;
+      return FALSE;
     }
 
     D2DrlgStrc* pDrlg = Drlg::DrlgRoom::GetDrlgFromRoomEx(pRoomEx);
-    BOOL bIsFlagSet = Drlg::CheckFlag0x1(pDrlg);
-    if (bIsFlagSet) {
+    if (Drlg::CheckFlag0x1(pDrlg)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e7);
       exit(-1);
     }
     if (pRoomEx->fRoomStatus <= 1) {
-      return 0;
+      return FALSE;
     }
 
-    eD2LevelId eLevelId = pRoomEx->pLevel->eD2LevelId;
-    bIsFlagSet = Drlg::LevelCheckIfLevelIsTown(eLevelId);
-    if (!(bIsFlagSet || eLevelId == LEVEL_ArreatSummit)) {
-      return 1;
+    if (LevelIsNotTownAndNotArreatSummit(pRoomEx->pLevel->eD2LevelId)) {
+      return TRUE;
     }
 
-    for (pRoomExIter = pRoomEx->pLevel->pRoomExFirst; pRoomExIter; pRoomExIter = pRoomExIter->pRoomExNext) {
+    for (D2RoomExStrc* pRoomExIter = pRoomEx->pLevel->pRoomExFirst; pRoomExIter; pRoomExIter = pRoomExIter->pRoomExNext) {
       if (pRoomExIter->fRoomStatus <= 1) {
-        return 0;
+        return FALSE;
       }
     }
 
-    return 1;
+    return TRUE;
 }
 
 // 1.14d mac: 0014bfe5
@@ -637,12 +635,5 @@ void __fastcall DrlgRoomExDemoteIfReady(D2RoomExStrc * pRoomEx) {
 
     sDrlgRoomExDemoteAndActivate(pRoomEx);
 }
-
-} // namespace D2Common::DUNGEON::Dungeon
-
-
-namespace D2Common::DUNGEON::Dungeon {
-
-static void * keep_0061ba10 = (0 ? (LevelIsNotTownAndNotArreatSummit(*(eD2LevelId *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::DUNGEON::Dungeon
