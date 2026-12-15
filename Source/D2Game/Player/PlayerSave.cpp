@@ -1830,10 +1830,6 @@ int32_t __fastcall OldSaveGameLoadingPart7(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return 0;
 }
 
-int __fastcall Unknown2(int nArg1, int nArg2) {
-    return (nArg1 + 1) * nArg1 * nArg2 * 3;
-}
-
 // Lookup table function: given a character class index (wParam, 0x00–0x1b) and a character level (nParam), returns the base experience-point threshold (or similar save-load scalar) for that class/level bracket. All paths return a constant or one of two bracket constants selected by level comparison. Part of the old save-game loading path (PlayerSave), used when reconstructing character progression data from .d2s files.
 // 1.14d mac: 00209b60
 int32_t __fastcall OldSaveGameLoadingPart8Part1Part1(uint16_t wHirelingId, int32_t nLevel) {
@@ -1920,10 +1916,10 @@ int32_t __fastcall OldSaveGameLoadingPart8Part1Part1(uint16_t wHirelingId, int32
 // 1.14d mac: 00209cf4
 uint32_t __fastcall OldSaveGameLoadingPart8Part1(::SGAMEDATA * pGame, uint16_t wHirelingId, uint32_t dwExperience) {
     int nMercLevel = 1;
-    uint32_t nExpThreshold = OldSaveGameLoadingPart8Part1Part1(wHirelingId, nMercLevel + 1) * (nMercLevel + 2) * (nMercLevel + 1) * 3;
+    uint32_t nExpThreshold = Unknown2(nMercLevel + 1, OldSaveGameLoadingPart8Part1Part1(wHirelingId, nMercLevel + 1));
     while (nExpThreshold <= dwExperience && nMercLevel + 1 < 99) {
       nMercLevel++;
-      nExpThreshold = OldSaveGameLoadingPart8Part1Part1(wHirelingId, nMercLevel + 1) * (nMercLevel + 2) * (nMercLevel + 1) * 3;
+      nExpThreshold = Unknown2(nMercLevel + 1, OldSaveGameLoadingPart8Part1Part1(wHirelingId, nMercLevel + 1));
     }
 
     D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint32_t)wHirelingId, nMercLevel);
