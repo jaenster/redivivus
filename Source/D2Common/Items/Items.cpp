@@ -5537,7 +5537,7 @@ static inline uint16_t ITEMS_GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nI
     return pItemData ? pItemData->wMagicPrefix[nIndex] : 0;
 }
 
-static D2_FORCEINLINE uint8_t ITEMS_GetEarLevelInline(D2UnitStrc * pUnit) {
+static inline uint8_t ITEMS_GetEarLevelInline(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
       if (!pItemData) {
