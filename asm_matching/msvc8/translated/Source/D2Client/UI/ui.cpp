@@ -5895,11 +5895,7 @@ void __stdcall FreeDraw() {
 // 1.14d mac: 000f76ce
 void __fastcall DrawUI(D2GameViewStrc * pGameView) {
     uint32_t eBorderType;
-    int bIsActive;
     eD2GSGameType eGameType;
-    eD2UIvars eUIIndex;
-    int32_t nInteractGuid;
-    BOOL bWasHelpOpen;
     if (GFX_bShowUIFlag.StatusArea) {
       return;
     }
@@ -6021,72 +6017,24 @@ void __fastcall DrawUI(D2GameViewStrc * pGameView) {
       Chat::DrawChatInput();
     }
     if (GFX_bShowUIFlag.HelpMenu) {
-      BOOL bIsExpansion;
       ui::CloseActivePanels(0, 0);
-      bWasHelpOpen = GFX_bShowUIFlag.HelpMenu;
-      bIsExpansion = Fog::D2CheckExpansionGame();
-      if (bIsExpansion) {
+      const BOOL bWasHelpOpen = GFX_bShowUIFlag.HelpMenu;
+      if (Fog::D2CheckExpansionGame()) {
         GAME::Game::CheckExpansion();
       }
-      if (gnUIFlagCount != 0x26) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
-        exit(-1);
-      }
-      if (!GFX_bShowUIFlag.HelpMenu) {
-        eBorderType = Text::IsScrollingTextActive();
-        if (!eBorderType) {
-          eUIIndex = UI_GAME;
-          if (gnUIFlagCount > 0) {
-            do {
-              if ((&GFX_bShowUIFlag.Game)[eUIIndex] == 1) {
-                switch (gUIFlagDismissModeTable[eUIIndex]->anDismissMode[0x21]) {
-                  case 0:
-                    break;
-                  case 4:
-                    bIsExpansion = npcmenu::GetInteractedUnitGuid(&nInteractGuid);
-                  if (bIsExpansion) {
-                    npcmenu::CloseNpcInteraction(nInteractGuid);
-                  }
-
-                  break;
-                  case 1:
-                    ui::SetUIFlag(eUIIndex, UI_RESET, 0);
-                  break;
-                  case 2:
-                    goto draw_help_menu;
-                  case 3:
-                    goto draw_help_menu;
-                  default:
-                    goto draw_help_menu;
-                }
-              }
-
-              eUIIndex += UI_INVENTORY;
-            } while ((int)eUIIndex < gnUIFlagCount);
-          }
-
-          goto toggle_help_menu;
-        }
-      } else {
-        toggle_help_menu:
-        pUnit = UNIT::Player::GetPlayerUnitUI();
-        if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pUnit) , !bIsActive)) {
+      if (ui::sHandleKeyInputAndDismiss(UI_TOGGLE, UI_HELPSCREEN)) {
+        if (sCanChangePanel()) {
           GFX_bShowUIFlag.HelpMenu = (BOOL)!GFX_bShowUIFlag.HelpMenu;
         }
-        if (!bWasHelpOpen) {
-          if (GFX_bShowUIFlag.HelpMenu) {
-            _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDrawFlagInit0, 5);
-          }
-        } else if (!GFX_bShowUIFlag.HelpMenu) {
-          Help::HideMiniPanel();
-          _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDrawFlagInit0, 5);
+        if (!bWasHelpOpen && GFX_bShowUIFlag.HelpMenu) {
+          ui::SetUiFlagInit(UI_HELPSCREEN);
+        } else if (bWasHelpOpen && !GFX_bShowUIFlag.HelpMenu) {
+          ui::UnregisterHandlersForPanel(UI_HELPSCREEN);
         }
 
         Cursor::GetMouseX();
         Cursor::GetMouseY();
       }
-
-      draw_help_menu:
       Help::DrawBackgroundHelpMenu();
     }
     if (GFX_bShowUIFlag.AltShowItems) {
