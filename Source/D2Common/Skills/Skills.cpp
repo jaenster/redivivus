@@ -3085,17 +3085,11 @@ void __stdcall AddOrRemoveItemSkill(D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2S
     pNewSkill->pRecord = pSkillTxt;
     switch (pSkillTxt->anim) {
       case 7:
-        pNewSkill->nMode = pSkillTxt->anim;
-        break;
-
       case 8:
         pNewSkill->nMode = pSkillTxt->anim;
         break;
 
       case 10:
-        pNewSkill->nMode = pSkillTxt->anim;
-        break;
-
       case 11:
         pNewSkill->nMode = pSkillTxt->anim;
         break;
