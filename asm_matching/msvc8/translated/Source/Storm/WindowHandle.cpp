@@ -407,10 +407,8 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
 
 // @blizzard FindWindow (SMSG.CPP)
 StormWndRecStrc * __fastcall FindWindow(HWND nHandle) {
-    // ITERATELIST(WNDREC, s_wndlist, curr): the macro's second loop variable iterate_delete is never set here.
-    for (StormWndRecStrc *nRecord = (StormWndRecStrc*)STORMLIST_Head(&gpWndTrackingListHead), *iterate_delete = nullptr;
-         (intptr_t)nRecord > 0;
-         iterate_delete ? (nRecord = nullptr, iterate_delete = nullptr, nRecord) : nRecord = (StormWndRecStrc*)nRecord->link.pNext) {
+    STORM_ITERATE_LIST(StormWndRecStrc, nRecord, (StormWndRecStrc*)STORMLIST_Head(&gpWndTrackingListHead),
+                       (StormWndRecStrc*)nRecord->link.pNext, (StormWndRecStrc*)vc8_thiscall(WndRemoveAndFreeRecord)(&gpWndTrackingListHead, nRecord)) {
       if (nRecord->hWnd == nHandle) {
         return nRecord;
       }
