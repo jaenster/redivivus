@@ -1161,33 +1161,18 @@ static BOOL __stdcall sCalcWeaponDamageRange(int * pnMinDamage, int * pnMaxDamag
     return 1;
 }
 
-// codegen-chosen: the poison sum is a forced-inline helper taking the maximum before the minimum, which orders the reloads after it
-static D2_FORCEINLINE void SKILLDESC_AddPoisonDamage(D2UnitStrc * pUnit, int * pnMaxDamage, int * pnMinDamage, uint32_t * pnColor) {
-    int nPoisonMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
-    int nPoisonMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
-    if (nPoisonMax) {
-      int nMasteryPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_pois_mastery, 0);
-      if (nMasteryPct) {
-        nPoisonMin += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nPoisonMin, nMasteryPct, 100);
-        nPoisonMax += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nPoisonMax, nMasteryPct, 100);
-      }
-
-      int nPoisonLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
-      if (nPoisonLength <= 0) {
-        int nPoisonCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
-        if (nPoisonCount <= 1) {
-          nPoisonCount = 1;
-        }
-
-        nPoisonLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonlength, 0) / nPoisonCount;
-      }
-
-      nPoisonMax = nPoisonLength * nPoisonMax >> 8;
-      nPoisonMin = nPoisonLength * nPoisonMin >> 8;
-      *pnColor = 2;
-      *pnMinDamage += nPoisonMin;
-      *pnMaxDamage += nPoisonMax;
+static inline int SKILLDESC_GetPoisonLength(D2UnitStrc * pUnit) {
+    const int nPoisonLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
+    if (nPoisonLength > 0) {
+      return nPoisonLength;
     }
+
+    int nPoisonCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+    if (nPoisonCount <= 1) {
+      nPoisonCount = 1;
+    }
+
+    return D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonlength, 0) / nPoisonCount;
 }
 
 // 1.14d mac: 000e7e82
@@ -1243,7 +1228,23 @@ int __stdcall CalcElemDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * p
       pElemDmgTypeTable++;
     } while ((intptr_t)pElemStatTable < (intptr_t)((char*)&gaSkillElemDamageStatTriples + sizeof(gaSkillElemDamageStatTriples) + 8));
 
-    SKILLDESC_AddPoisonDamage(pUnit, pnMaxDamage, pnMinDamage, pnColor);
+    int nPoisonMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
+    int nPoisonMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
+    if (nPoisonMax) {
+      int nMasteryPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_pois_mastery, 0);
+      if (nMasteryPct) {
+        nPoisonMin += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nPoisonMin, nMasteryPct, 100);
+        nPoisonMax += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nPoisonMax, nMasteryPct, 100);
+      }
+
+      const int nPoisonLength = SKILLDESC_GetPoisonLength(pUnit);
+      nPoisonMax = nPoisonLength * nPoisonMax >> 8;
+      nPoisonMin = nPoisonLength * nPoisonMin >> 8;
+      *pnColor = 2;
+      *pnMinDamage += nPoisonMin;
+      *pnMaxDamage += nPoisonMax;
+    }
+
     if (*pnMaxDamage > 0) {
       *pnMinDamage = *pnMinDamage < 1 ? 1 : *pnMinDamage;
       *pnMaxDamage = *pnMinDamage + 1 > *pnMaxDamage ? *pnMinDamage + 1 : *pnMaxDamage;
