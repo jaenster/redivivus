@@ -1079,14 +1079,6 @@ static void __stdcall sAppendChatWithUser(char * szUsername, char * szMessage, i
     ChatDlg::AppendTextToTextBoxForComCallback(wszMain, nColor);
 }
 
-#if defined(_MSC_VER)
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-#define COMCALLBACK_COMPILER_BARRIER() _ReadWriteBarrier()
-#else
-#define COMCALLBACK_COMPILER_BARRIER() __asm__ __volatile__("" ::: "memory")
-#endif
-
 // Sets or clears bit nBit of dwState by bCondition, through the shared bit tables.
 #define COMCALLBACK_SET_STATE_BIT(dwState, nBit, bCondition) if (bCondition) dwState |= Fog::BitBuffer::gadwBitMasks[nBit]; else dwState &= Fog::BitBuffer::gadwInvBitMasks[nBit]
 
@@ -1116,22 +1108,19 @@ static inline int COMCALLBACK_GetTitleTier(D2ChannelUserStrc * pUser) {
 void __stdcall UpdateChannelUserList() {
     int nIndex;
     if (gpChannelUserListHead) {
-      // Insertion sort by status rank, highest first.
+      // The global head holds the unsorted suffix until all users have been inserted by rank.
       D2ChannelUserStrc* pSorted = gpChannelUserListHead;
-      D2ChannelUserStrc** ppNext = &gpChannelUserListHead->pNext;
-      D2ChannelUserStrc* pPending = *ppNext;
-      // codegen-chosen: a compiler barrier between reading the rest of the list and cutting it off
-      COMCALLBACK_COMPILER_BARRIER();
-      *ppNext = 0;
-      while (pPending) {
-        nIndex = GetUserSortRank(pPending);
-        D2ChannelUserStrc* pPrev = 0;
+      gpChannelUserListHead = pSorted->pNext;
+      pSorted->pNext = nullptr;
+      while (gpChannelUserListHead) {
+        nIndex = GetUserSortRank(gpChannelUserListHead);
+        D2ChannelUserStrc* pPrev = nullptr;
         BOOL bInserted = 0;
         D2ChannelUserStrc* pScan = pSorted;
         while (pScan && !bInserted) {
           if (nIndex > GetUserSortRank(pScan)) {
-            D2ChannelUserStrc* pInsert = pPending;
-            pPending = pInsert->pNext;
+            D2ChannelUserStrc* pInsert = gpChannelUserListHead;
+            gpChannelUserListHead = pInsert->pNext;
             pInsert->pNext = pScan;
             if (pPrev) {
               pPrev->pNext = pInsert;
@@ -1147,10 +1136,10 @@ void __stdcall UpdateChannelUserList() {
         }
 
         if (!bInserted) {
-          pPrev->pNext = pPending;
-          D2ChannelUserStrc* pLast = pPending;
-          pPending = pLast->pNext;
-          pLast->pNext = 0;
+          pPrev->pNext = gpChannelUserListHead;
+          D2ChannelUserStrc* pLast = gpChannelUserListHead;
+          gpChannelUserListHead = pLast->pNext;
+          pLast->pNext = nullptr;
         }
       }
       gpChannelUserListHead = pSorted;
