@@ -2,11 +2,47 @@
 
 #include "Source/D2Client/UI/Inv.h"
 #include "Source/globals/globals.h"
+#include "Source/D2Client/Core/Archive.h"
+#include "Source/D2Client/Engine/Cursor.h"
+#include "Source/D2Client/D2ClientRoot.h"
+#include "Source/D2Client/D2GfxDataStrc.h"
+#include "Source/D2Client/Engine/Gfx.h"
+#include "Source/D2Client/Engine/GfxUtil.h"
+#include "Source/D2Client/Game/Game.h"
+#include "Source/D2Client/Game/Msg.h"
+#include "Source/D2Client/Game/Roster.h"
+#include "Source/D2Client/Game/RosterPets.h"
+#include "Source/D2Client/Sound/Sound.h"
+#include "Source/D2Client/UI/CmdTbl.h"
+#include "Source/D2Client/UI/EscMenu.h"
+#include "Source/D2Client/UI/Panel.h"
+#include "Source/D2Client/UI/Path.h"
+#include "Source/D2Client/UI/SkillDesc.h"
+#include "Source/D2Client/UI/SpellSel.h"
+#include "Source/D2Client/UI/Text.h"
+#include "Source/D2Client/UI/Trade.h"
+#include "Source/D2Client/UI/npcmenu.h"
+#include "Source/D2Client/UI/ui.h"
+#include "Source/D2Client/Unit/CUnit.h"
+#include "Source/D2Client/Unit/Item.h"
+#include "Source/D2Client/Unit/Player.h"
+#include "Source/D2Client/Unit/UnitMode.h"
+#include "Source/D2Client/Unit/UnitSnd.h"
+#include "Source/D2Common/D2Common.h"
+#include "Source/D2Common/D2CharStatsTxt.h"
+#include "Source/D2Common/D2UnitStrc.h"
+#include "Source/D2Lang/D2Lang.h"
+#include "Source/D2Win/D2Win.h"
+#include "Source/D2gfx/D2gfx.public.h"
+#include "Source/D2Client/D2Client.globals.h"
+#include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Client/UI/Help.data.h"
+#include "Source/D2Client/UI/Inv.data.h"
+#include "Source/D2Client/UI/Panel.data.h"
+#include "Source/D2Client/UI/npcmenu.data.h"
+#include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
-// The shop tab and button data come first, then D2Lang.h: VC8 breaks operand ties in
-// HandleShopLeftClick and LoadItemDesc by the places of gaNpcShopButtons and of D2Lang's
-// declarations among the unit's, so this keeps them apart from what the other headers declare.
-// codegen-chosen: shop data and D2Lang.h ahead of the other includes
 static uint32_t gnInventoryActiveUnitId = 0x1; D2_STATIC_GUARD(gnInventoryActiveUnitId, "gnInventoryActiveUnitId");
 static int gnItemDescTitleMaxWidth = 0x1; D2_STATIC_GUARD(gnItemDescTitleMaxWidth, "gnItemDescTitleMaxWidth");
 static int gaInventoryItemSlots = -0x1; D2_STATIC_GUARD(gaInventoryItemSlots, "gaInventoryItemSlots");
@@ -77,61 +113,6 @@ static int NPCButtonArray[16] = {
     0xdd,
     0x111
 }; D2_STATIC_GUARD(NPCButtonArray, "NPCButtonArray");
-static D2NpcShopButtonStrc gaNpcShopButtons[4] = {0}; D2_STATIC_GUARD(gaNpcShopButtons, "gaNpcShopButtons");
-static D2NpcShopButtonStrc DRAW_UI_NPC_BUTTONS[4] = { {} }; D2_STATIC_GUARD(DRAW_UI_NPC_BUTTONS, "DRAW_UI_NPC_BUTTONS");
-static D2NpcShopButtonStrc gaNpcShopButtonStringIds[4] = { {} }; D2_STATIC_GUARD(gaNpcShopButtonStringIds, "gaNpcShopButtonStringIds");
-static D2NpcShopButtonStrc gnNpcShopButtonActionType[4] = { {} }; D2_STATIC_GUARD(gnNpcShopButtonActionType, "gnNpcShopButtonActionType");
-static D2NpcShopButtonStrc gnCurrentNpcButtonSelection[4] = { {} }; D2_STATIC_GUARD(gnCurrentNpcButtonSelection, "gnCurrentNpcButtonSelection");
-static D2NpcShopButtonStrc gnNpcShopButtonActionType_b[4] = { {} }; D2_STATIC_GUARD(gnNpcShopButtonActionType_b, "gnNpcShopButtonActionType_b");
-static D2NpcShopButtonStrc gnSomeUIOffset1[4] = { {} }; D2_STATIC_GUARD(gnSomeUIOffset1, "gnSomeUIOffset1");
-static D2NpcShopButtonStrc gnCurrentShopNpcButtonState[4] = { {} }; D2_STATIC_GUARD(gnCurrentShopNpcButtonState, "gnCurrentShopNpcButtonState");
-static D2NpcShopButtonStrc NpcButtonFirst[4] = { {} }; D2_STATIC_GUARD(NpcButtonFirst, "NpcButtonFirst");
-static D2NpcShopButtonStrc NpcButtonThird[4] = { {} }; D2_STATIC_GUARD(NpcButtonThird, "NpcButtonThird");
-static D2NpcShopButtonStrc gwInvNpcButton1TextId[4] = { {} }; D2_STATIC_GUARD(gwInvNpcButton1TextId, "gwInvNpcButton1TextId");
-static D2NpcShopButtonStrc gbInvNpcButtonState[4] = { {} }; D2_STATIC_GUARD(gbInvNpcButtonState, "gbInvNpcButtonState");
-static D2NpcShopButtonStrc gwInvNpcButton4TextId[4] = { {} }; D2_STATIC_GUARD(gwInvNpcButton4TextId, "gwInvNpcButton4TextId");
-
-#include "Source/D2Lang/D2Lang.h"
-#include "Source/D2Client/Core/Archive.h"
-#include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2ClientRoot.h"
-#include "Source/D2Client/D2GfxDataStrc.h"
-#include "Source/D2Client/Engine/Gfx.h"
-#include "Source/D2Client/Engine/GfxUtil.h"
-#include "Source/D2Client/Game/Game.h"
-#include "Source/D2Client/Game/Msg.h"
-#include "Source/D2Client/Game/Roster.h"
-#include "Source/D2Client/Game/RosterPets.h"
-#include "Source/D2Client/Sound/Sound.h"
-#include "Source/D2Client/UI/CmdTbl.h"
-#include "Source/D2Client/UI/EscMenu.h"
-#include "Source/D2Client/UI/Panel.h"
-#include "Source/D2Client/UI/Path.h"
-#include "Source/D2Client/UI/SkillDesc.h"
-#include "Source/D2Client/UI/SpellSel.h"
-#include "Source/D2Client/UI/Text.h"
-#include "Source/D2Client/UI/Trade.h"
-#include "Source/D2Client/UI/npcmenu.h"
-#include "Source/D2Client/UI/ui.h"
-#include "Source/D2Client/Unit/CUnit.h"
-#include "Source/D2Client/Unit/Item.h"
-#include "Source/D2Client/Unit/Player.h"
-#include "Source/D2Client/Unit/UnitMode.h"
-#include "Source/D2Client/Unit/UnitSnd.h"
-#include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2CharStatsTxt.h"
-#include "Source/D2Common/D2UnitStrc.h"
-#include "Source/D2Game/D2Game.h"
-#include "Source/D2Win/D2Win.h"
-#include "Source/D2gfx/D2gfx.public.h"
-#include "Source/D2Client/D2Client.globals.h"
-#include "Source/D2Headers/d2_platform.h"
-#include "Source/D2Client/UI/Help.data.h"
-#include "Source/D2Client/UI/Inv.data.h"
-#include "Source/D2Client/UI/Panel.data.h"
-#include "Source/D2Client/UI/npcmenu.data.h"
-#include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Headers/D2UnitAccess.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -141,20 +122,9 @@ static D2NpcShopButtonStrc gwInvNpcButton4TextId[4] = { {} }; D2_STATIC_GUARD(gw
 #define max(a, b) (((a) > (b)) ? (a) : (b))
 #endif
 
-#define DEFAULT_SECURITY_COOKIE 0xBB40E64E
-
-#ifndef RECON_FPTD_fnUnitIterCallback
-#define RECON_FPTD_fnUnitIterCallback
-typedef void (__fastcall *fnUnitIterCallback)(void * pUnit);
-#endif
-
 namespace D2Client { namespace UI { namespace Inv {
 D2GridScreenCoordinates pTradePage2GridScreenCoordinates = {0}; D2_GLOBAL_GUARD(pTradePage2GridScreenCoordinates, "D2Client::UI::Inv::pTradePage2GridScreenCoordinates");
 }}} // namespace D2Client::UI::Inv
-static D2GridScreenCoordinates gnTradePage2ScreenTop = {0}; D2_STATIC_GUARD(gnTradePage2ScreenTop, "gnTradePage2ScreenTop");
-static D2GridScreenCoordinates gnTradePage2ScreenBottom = {0}; D2_STATIC_GUARD(gnTradePage2ScreenBottom, "gnTradePage2ScreenBottom");
-static D2GridScreenCoordinates gnTradePage2ScreenLeft = {0}; D2_STATIC_GUARD(gnTradePage2ScreenLeft, "gnTradePage2ScreenLeft");
-static D2GridScreenCoordinates gnTradePage2ScreenRight = {0}; D2_STATIC_GUARD(gnTradePage2ScreenRight, "gnTradePage2ScreenRight");
 static unsigned int gdwInvLastActionTickCount = {0}; D2_STATIC_GUARD(gdwInvLastActionTickCount, "gdwInvLastActionTickCount");
 static int gnInvMouseX = 0; D2_STATIC_GUARD(gnInvMouseX, "gnInvMouseX");
 namespace D2Client { namespace UI { namespace Inv {
@@ -197,6 +167,7 @@ static DC6 * gpInvCubeBgImage = 0; D2_STATIC_GUARD(gpInvCubeBgImage, "gpInvCubeB
 static DC6 * gpInvGoldCoinImage = 0; D2_STATIC_GUARD(gpInvGoldCoinImage, "gpInvGoldCoinImage");
 static DC6 * gpInvShopTab2Image = 0; D2_STATIC_GUARD(gpInvShopTab2Image, "gpInvShopTab2Image");
 static DC6 * gpInvStashImage2 = 0; D2_STATIC_GUARD(gpInvStashImage2, "gpInvStashImage2");
+static D2NpcShopButtonStrc gaNpcShopButtons[4] = {0}; D2_STATIC_GUARD(gaNpcShopButtons, "gaNpcShopButtons");
 static int gnInvShopButton = 0; D2_STATIC_GUARD(gnInvShopButton, "gnInvShopButton");
 static uint32_t gnInvShopButton2 = 0; D2_STATIC_GUARD(gnInvShopButton2, "gnInvShopButton2");
 static uint32_t gbInvGambleMode = 0; D2_STATIC_GUARD(gbInvGambleMode, "gbInvGambleMode");
@@ -2873,10 +2844,6 @@ int __stdcall InvIsCurrentInventoryPage1Or2() {
 }
 
 }}} // namespace D2Client::UI::ui
-
-// The shared unit getters, included beside their only users: the header's own note explains why
-// its unused statics stay out of the rest of the TU.
-#include "Source/D2Common/Units/Units.twin.inline.h"
 
 namespace D2Client { namespace UI { namespace Inv {
 
