@@ -473,8 +473,9 @@ def finish(root=OUTPUT):
     pkware.place(final)
     records.atl(final)
     records.unplaced(final)
-    crashy.rebuild(final)
-    debug_directory.place(final)
+    names, objects = debug_directory.inputs(final)
+    crashy.discard_inlines(final, objects)
+    debug_directory.place(final, names, objects)
     final.args.insert(final.objects[0][0], str(final.out / "storage.obj"))
     # LINK consumes Game.res directly. The Win32 resource update in the
     # packaging step supplies the final packing and directory sizes.

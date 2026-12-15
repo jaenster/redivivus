@@ -1,58 +1,13 @@
-"""Rebuild the crashy translation units in the combined VC8 link.
+"""Discard out-of-line copies of crashy functions that VC8 expanded at every call.
 
-The four units are compiled from their sources as the oracle has them,
-in both forms: the IL for the link and an ordinary object, from which
-removed_copies takes the out-of-line inline copies. No source text is
-changed. CL supplies every byte of every function. The live code is
-checked as one contiguous range, including the inter-function alignment
-and the error paths.
+The ordinary objects also supply the LTCG literals. Leave the IL inputs
+of the link intact and check the linked code as one contiguous range,
+including inter-function alignment and the error paths.
 """
 
-import os
 import struct
-from pathlib import Path
 
 import coff
-from build import CACHE, run
-
-
-def copies(link):
-    sources = {}
-    args = {}
-    work = link.out / "crashy"
-    work.mkdir(exist_ok=True)
-    for i, unit in link.objects:
-        if not unit.name.endswith(".il.obj"):
-            continue
-        stem = unit.name.removesuffix(".il.obj")
-        if stem not in ("inspectorreport", "DebugHelp", "Module", "Logging_StackTrace"):
-            continue
-        tu = "3rdparty/crashy/src/" + ("" if stem == "inspectorreport" else "win/") + stem
-        src = Path(link.args[i])
-        cpp = (
-            CACHE / "src" / (tu + ".cpp") if CACHE in src.parents else src.with_suffix("").with_suffix(".cpp")
-        )
-        opts = (CACHE / "obj" / (tu + ".flags")).read_text().split()
-        if "/GL" not in opts or "/Y-" not in opts or stem in sources:
-            raise ValueError(f"Ambiguous crashy unit {tu}")
-        args[stem] = i, opts
-        sources[stem] = cpp.read_bytes().decode("latin1")
-    for stem, text in sources.items():
-        idx, flags = args[stem]
-        path = work / (stem + ".cpp")
-        path.write_bytes(text.encode("latin1"))
-        native = [k for k in flags if k != "/GL"] + ["/GL-", "/Gy"]
-        for suffix, opts in ((".il.obj", flags), (".obj", native)):
-            obj = path.with_suffix(suffix)
-            run(
-                [os.environ["VC8_NATIVE_CL"], "@" + str(CACHE / "cl.rsp"), *opts, "/Fo" + str(obj), path],
-                obj.with_suffix(".log"),
-                cwd=work,
-            )
-            if suffix == ".il.obj":
-                link.args[idx] = str(obj)
-            else:
-                yield coff.Object(obj.read_bytes())
 
 
 # Out-of-line copies left by /OPT:NOREF, even though all their uses were
@@ -107,7 +62,7 @@ def removed_copies(objects):
     return header + heads + sections + symbols + struct.pack("<I", 4 + len(strings)) + strings
 
 
-def rebuild(link):
+def discard_inlines(link, objects):
     obj = link.out / "crashy-inline.obj"
-    obj.write_bytes(removed_copies(copies(link)))
+    obj.write_bytes(removed_copies(objects))
     link.args.append(str(obj))

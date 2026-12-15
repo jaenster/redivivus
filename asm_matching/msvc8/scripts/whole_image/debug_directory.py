@@ -110,10 +110,6 @@ def ordinary(link, sources):
             continue
         if not tu.startswith("3rdparty/crashy/src/") or not path.name.endswith(".il.obj"):
             raise ValueError(f"Unexpected LTCG source {tu}")
-        # crashy.rebuild already compiles both forms for these five units.
-        if path.parent == link.out / "crashy":
-            yield coff.Object(path.with_suffix("").with_suffix(".obj").read_bytes())
-            continue
         src = (
             CACHE / "src" / (tu + ".cpp")
             if CACHE in path.parents
@@ -122,6 +118,8 @@ def ordinary(link, sources):
         obj = link.out / "literals" / (tu + ".obj")
         obj.parent.mkdir(parents=True, exist_ok=True)
         opts = (CACHE / "obj" / (tu + ".flags")).read_text().split()
+        if "/GL" not in opts or "/Y-" not in opts:
+            raise ValueError(f"Unexpected crashy options for {tu}")
         opts.remove("/GL")
         run(
             [
@@ -144,15 +142,20 @@ def ordinary(link, sources):
     yield coff.Object(Path(next(a for a in link.args if str(a).endswith("CrashStorage.obj"))).read_bytes())
 
 
-def literals(link):
-    """Give the compiler's 106 strings and one vftable orderable sections."""
+def inputs(link):
+    """Share the ordinary VC8 objects between the inline and literal passes."""
     pairs = re.findall(r"^ 0002:\w+ +(\?\?_[C7]\S+) +\w+ +(\S+\.il\.obj)\s*$", link.map, re.M)
     names = {name for name, _ in pairs}
     if len(names) != 107 or not {REPORT, EMPTY} <= names:
         raise ValueError("Review LTCG read-only data")
+    return names, list(ordinary(link, {p for _, p in pairs}))
+
+
+def literals(link, names, objects):
+    """Give the compiler's 106 strings and one vftable orderable sections."""
     records = {}
     flags = {}
-    for obj in ordinary(link, {p for _, p in pairs}):
+    for obj in objects:
         for at, offset, sec, _, storage, aux in obj.symbols():
             if sec <= 0 or storage != 2 or aux:
                 continue
@@ -262,13 +265,13 @@ def runtime(link, work):
     link.args[idx] = str(lib)
 
 
-def place(link):
+def place(link, names, objects):
     work = link.out / "rdata"
     work.mkdir(exist_ok=True)
     link.args[link.args.index("/PDB:D2.pdb")] = "/PDB:" + str(PDB)
     link.args[link.args.index("/PDBALTPATH:D2.pdb")] = "/PDBALTPATH:" + str(SYMBOL_LOCATION)
     link.order.remove(FIRST)
-    data = literals(link)
+    data = literals(link, names, objects)
     if not group(data):
         raise ValueError("Empty compiler literal object")
     extra = work / "literals.obj"
