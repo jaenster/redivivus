@@ -156,6 +156,7 @@ public:
     static uint32_t* __fastcall Unknown1(uint32_t* pData);
     static uint32_t* __fastcall Unknown2(uint32_t* pData);
     T* NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags);
+    T* Head();
     T* RawNext(T* pNode);
     T* Next(T* pNode);
     T* DeleteNode(T* pNode);
@@ -341,6 +342,13 @@ inline void TSLink<T>::Unlink() {
       this->m_prevlink = 0;
       this->m_next = 0;
     }
+}
+
+// Head returns null for an empty list. RawNext leaves the end marker for the loop test.
+template<class T, int OFFSET>
+inline T* TSExplicitList<T, OFFSET>::Head() {
+    TSLink<T>* pTerminator = &this->m_terminator;
+    return pTerminator->m_next > 0 ? (T*)pTerminator->m_next : nullptr;
 }
 
 template<class T, int OFFSET>

@@ -969,7 +969,7 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray() {
       // codegen-chosen: the slot's address taken into a local before its head is read
       for (;;) {
         TSExplicitList<::StringEntryNode, -572662307>* pSlot = &this->tSlotListArray.m_data[i];
-        nNode = IgnoreSlotListHead(pSlot);
+        nNode = (intptr_t)pSlot->Head();
         if (!nNode) {
           break;
         }
@@ -984,7 +984,7 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray() {
     this->nSlotMask = nNewCount - 1;
 
     intptr_t nNode;
-    while ((nNode = IgnoreSlotListHead(pTempList)) != 0) {
+    while ((nNode = (intptr_t)pTempList->Head()) != 0) {
       IgnoreSlotListLinkToTail(&this->tSlotListArray.m_data[*(uint32_t*)nNode & this->nSlotMask], nNode);
     }
 
@@ -1192,7 +1192,7 @@ template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray() {
       // codegen-chosen: the slot's address taken into a local before its head is read
       for (;;) {
         TSExplicitList<::MappingEntryNode, -572662307>* pSlot = &this->tSlotListArray.m_data[i];
-        nNode = IgnoreSlotListHead(pSlot);
+        nNode = (intptr_t)pSlot->Head();
         if (!nNode) {
           break;
         }
@@ -1207,7 +1207,7 @@ template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray() {
     this->nSlotMask = nNewCount - 1;
 
     intptr_t nNode;
-    while ((nNode = IgnoreSlotListHead(pTempList)) != 0) {
+    while ((nNode = (intptr_t)pTempList->Head()) != 0) {
       IgnoreSlotListLinkToTail(&this->tSlotListArray.m_data[*(uint32_t*)nNode & this->nSlotMask], nNode);
     }
 
