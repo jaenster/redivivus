@@ -1145,9 +1145,15 @@ int32_t __stdcall SFileGetBasePath(char * szText, int32_t nMaxLength) {
 
 int32_t __stdcall SFileGetFileTime(D2MPQFileStrc * pArchive, void * pFileTime) {
     D2MPQFileStrc* pFileTimeSlot;
-    D2_CHECKS_BEGIN;
-    D2_CHECK_BLANK(pFileTime, *(D2ArchiveStrc**)pFileTime = 0);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    if (pFileTime) {
+      *(D2ArchiveStrc**)pFileTime = 0;
+    } else {
+      nArgsValid = 0;
+    }
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pArchive, &pFileTimeSlot);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (!bIsValidHandle) {
