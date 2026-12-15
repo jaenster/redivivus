@@ -993,10 +993,13 @@ void InitGroundTileVertices() {
     }
 }
 
-// Expanded at each vertex of DrawGroundTile.
-static D2_FORCEINLINE void RENDERER_GLIDE_SetGroundVertex(const D2GfxLightExStrc* pSource, D2GlideVertexStrc* pVertex) {
-    const uint8_t* pLightRow = &gpGlideLightingTable[pSource->sLight.nIntensity << 8];
-    pVertex->dwColor = (((-1 << 8 | pLightRow[pSource->sLight.nRed]) << 8 | pLightRow[pSource->sLight.nGreen]) << 8) | pLightRow[pSource->sLight.nBlue];
+static inline uint32_t GetGroundVertexColor(const D2GfxLightStrc& tLight) {
+    const uint8_t* pRow = &gpGlideLightingTable[tLight.nIntensity << 8];
+    return 0xff000000u | (pRow[tLight.nRed] << 16) | (pRow[tLight.nGreen] << 8) | pRow[tLight.nBlue];
+}
+
+static inline void SetGroundVertex(D2GlideVertexStrc* pVertex, const D2GfxLightExStrc* pSource, uint32_t dwColor) {
+    pVertex->dwColor = dwColor;
     pVertex->fX = (float)pSource->nX;
     pVertex->fY = (float)pSource->nY;
 }
@@ -1022,10 +1025,10 @@ void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc 
     }
 
     if (pD2GFXRenderedDataStrc->bLowQuality) {
-        RENDERER_GLIDE_SetGroundVertex(&pLight[0], &gaGlideGroundTileVertices[0]);
-        RENDERER_GLIDE_SetGroundVertex(&pLight[5], &gaGlideGroundTileVertices[5]);
-        RENDERER_GLIDE_SetGroundVertex(&pLight[35], &gaGlideGroundTileVertices[35]);
-        RENDERER_GLIDE_SetGroundVertex(&pLight[30], &gaGlideGroundTileVertices[30]);
+        SetGroundVertex(&gaGlideGroundTileVertices[0], &pLight[0], GetGroundVertexColor(pLight[0].sLight));
+        SetGroundVertex(&gaGlideGroundTileVertices[5], &pLight[5], GetGroundVertexColor(pLight[5].sLight));
+        SetGroundVertex(&gaGlideGroundTileVertices[35], &pLight[35], GetGroundVertexColor(pLight[35].sLight));
+        SetGroundVertex(&gaGlideGroundTileVertices[30], &pLight[30], GetGroundVertexColor(pLight[30].sLight));
         (*GLIDEDLL_grDrawVertexArray_12)(5, 4, gapGlideGroundQuadCornerPtrs);
         return;
     }
@@ -1033,7 +1036,7 @@ void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc 
     D2GfxLightExStrc* pSource = pLight;
     D2GlideVertexStrc* pVertex = gaGlideGroundTileVertices;
     for (uint32_t i = 0; i < 36; i++, pSource++, pVertex++) {
-        RENDERER_GLIDE_SetGroundVertex(pSource, pVertex);
+        SetGroundVertex(pVertex, pSource, GetGroundVertexColor(pSource->sLight));
     }
 
     for (int i = 0; i < 5; i++) {
