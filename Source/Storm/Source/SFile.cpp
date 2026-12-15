@@ -2966,31 +2966,6 @@ template<> __attribute__((noinline)) inline void TSList<FILEREC, TSGetLink<FILER
     }
 }
 
-namespace Storm::Source::SFile {
-
-} // namespace Storm::Source::SFile
-
-template<> __attribute__((noinline)) inline void TSList<EVENTREC, TSGetLink<EVENTREC>>::UnlinkAll() {
-    TSLink<::EVENTREC>** ppPrevSlot;
-    TSLink<::EVENTREC>* pNode;
-    while (true) {
-      TSLink<::EVENTREC>* pNextNode;
-      pNode = (intptr_t)(TSLink<::EVENTREC>*)this->m_terminator.m_next > 0 ? (TSLink<::EVENTREC>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<::EVENTREC>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
 struct AUDIOSTREAM;
 
 // TSList<AUDIOSTREAM>::UnlinkAll on the audio stream list. T from the 1997 SFILE.CPP list
