@@ -2454,16 +2454,11 @@ void __thiscall CopyBigNumToTemp(BigStack * pStack, BigBuffer * pDest, BigBuffer
     }
 }
 
-// The used count of a BigBuffer held in a one-field struct, so it is copied before the offset is read.
-struct SBigCountCopy {
-    uint32_t nCount;
-};
-
-// BigBuffer::IsUsed reading the count through its struct copy.
-// codegen-chosen: the count copied into a one-field struct first
+// codegen-chosen: copy the count before reading the start word, as in 00425350.
 static inline BOOL SBigIsUsedCopied(BigBuffer * pBig, uint32_t nIndex) {
-    const SBigCountCopy tCount = *(const SBigCountCopy*)&pBig->nCount;
-    return nIndex + pBig->nStartWord < tCount.nCount;
+    uint32_t nCount;
+    memcpy(&nCount, &pBig->nCount, sizeof(nCount));
+    return nIndex + pBig->nStartWord < nCount;
 }
 
 // BigBuffer's digit nIndex past the offset, 0 beyond the stored digits, through the copied count.
@@ -3148,10 +3143,7 @@ static int32_t __stdcall BigBufferIsPrime(BigStack * pStack, BigBuffer * pnCandi
     if (BigBufferIsZero(pnCandidate)) {
       bIsProbablePrime = 0;
     } else {
-      // codegen-chosen: the low limb read through a {count, start} range temporary, count loaded first
-      const uint32_t nCount = *(const volatile uint32_t*)&pnCandidate->nCount;
-      const uint32_t nStart = pnCandidate->nStartWord;
-      if (!((nStart < nCount ? pnCandidate->pData[nStart] : 0) & 1)) {
+      if (!(SBigGetCopied(pnCandidate, 0) & 1)) {
         bIsProbablePrime = 0;
       }
     }
