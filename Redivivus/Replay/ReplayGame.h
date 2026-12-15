@@ -106,6 +106,25 @@ constexpr const char * kCallbackTableKey = "callbacks";
 constexpr const char * kFrameTimeKey = "Frames_TimeBetweenFrames";
 std::string FrameTime();
 
+// The character saves, as a recording or a replay stands in for the disk: while a SaveFiles lives,
+// every save the server writes through SaveToFile (single player and LAN games with no realm:
+// SaveGameAllGameTypes's file path) is one record, named kSaveFileName as Charon logs the fwrite at
+// 0x5322f3, and no file is written. One at a time; on the game thread.
+constexpr const char * kSaveFileName = "save.d2s";
+class SaveFiles {
+public:
+    SaveFiles();
+    ~SaveFiles();
+    SaveFiles(const SaveFiles &) = delete;
+    SaveFiles & operator=(const SaveFiles &) = delete;
+    // The saves since the last Take, in the order they were written.
+    std::vector<FileOut> Take();
+
+private:
+    friend void SaveFileWrite(const char *, const void *, uint32_t);
+    std::vector<FileOut> m_aWritten;
+};
+
 // Builds the game in pGame (EmptyForRestore'd) from the player's frame zero (Player::Open, before
 // the first NextFrame). pFunctions: the log's function IDs (null: this tree's table).
 RestoreReport RestoreFrameZero(Player & tPlayer, ::SGAMEDATA * pGame, const FunctionTable * pFunctions = nullptr);

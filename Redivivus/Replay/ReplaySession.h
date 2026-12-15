@@ -67,6 +67,30 @@ struct PacketOut {
     std::vector<uint8_t> aBytes;
 };
 
+// A file the server wrote (kFileWrite): the name the host logged it under (Replay::Game::
+// kSaveFileName for the character save SaveToFile writes) and the bytes.
+struct FileOut {
+    std::string sName;
+    std::vector<uint8_t> aBytes;
+};
+
+// A recorded file write against one the replay's server made.
+struct FileCompare {
+    bool bEqual = false;
+    size_t nFirstDiff = 0;    // the first byte that differs (the shorter size when one is a prefix)
+    uint32_t nDiffer = 0;     // bytes that differ where both have one
+    std::string Text() const; // "equal", or where and how they differ
+};
+FileCompare CompareFile(const FileOut & tRecorded, const FileOut & tWritten);
+
+// The logs of a session folder, in the order they were written: a recorder that plays several
+// games in one process writes one log per game (Charon: <seconds>-<n>.d2rplay, n counting the
+// process's logs from 1). Ordered by the leading number, then the one after the dash, both as
+// numbers (so -10 follows -9), then by name. Full paths; files that do not end in .d2rplay are not
+// logs.
+std::vector<std::string> SessionLogs(const std::string & sFolder);
+bool SessionLogBefore(const std::string & sA, const std::string & sB);
+
 // A recorded outgoing batch against a sent one. The batch is split into packets by the host
 // (HostEnv::pfnServerPacketSize); where both split into the same opcodes and sizes, the bytes the
 // schema marks as never written by 1.14d (ReplaySchema.h PacketMask) are counted, not compared.
@@ -215,6 +239,10 @@ public:
     // Changes one recorded scalar of the current frame's expected state (for tests of the compare).
     std::vector<std::vector<uint8_t>> & ExpectedBlobs() { return m_aBlobs; }
     const std::vector<Object> & ExpectedObjects() const { return m_aObjects; }
+    // The files the recording wrote in the frame NextFrame returned (kFileWrite: the character
+    // saves), in order. Not part of the frame's compare: the host compares them with what its
+    // server wrote (Replay::Game::SaveFiles).
+    const std::vector<FileOut> & ExpectedFiles() const { return m_aExpectedFiles; }
 
     CompareOptions tOptions;
 
@@ -239,6 +267,7 @@ private:
     std::vector<std::vector<uint8_t>> m_aBlobs;
     SharedValues m_aShared;
     std::vector<PacketOut> m_aExpectedOut;
+    std::vector<FileOut> m_aExpectedFiles;
     std::deque<std::pair<uint32_t, uint64_t>> m_aClock;
     uint32_t m_nClockMismatches = 0;
     std::string m_sClockFirst;

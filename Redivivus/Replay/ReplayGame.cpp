@@ -67,6 +67,9 @@ D2ClientStrc ** HostClientBucketByName(CRITICAL_SECTION ** ppLock);
 namespace D2Game::PLAYER::Player {
 int32_t * HostPlayerCountOverride();
 }  // namespace D2Game::PLAYER::Player
+namespace D2Game::PLAYER::PlayerSave {
+extern void (*gpfnSaveFileHook)(const char * szPath, const void * pBytes, uint32_t nSize);
+}  // namespace D2Game::PLAYER::PlayerSave
 namespace D2Common::Drlg {
 unsigned int * HostDrlgLevelPlacementFlags();
 }  // namespace D2Common::Drlg
@@ -340,6 +343,30 @@ Network::~Network() {
 std::vector<PacketOut> Network::Take() {
     std::vector<PacketOut> a;
     a.swap(m_aSent);
+    return a;
+}
+
+namespace {
+SaveFiles * gpSaveFiles = nullptr;
+}  // namespace
+
+void SaveFileWrite(const char *, const void * pBytes, uint32_t nSize) {
+    gpSaveFiles->m_aWritten.push_back(FileOut{kSaveFileName, std::vector<uint8_t>((const uint8_t *)pBytes, (const uint8_t *)pBytes + nSize)});
+}
+
+SaveFiles::SaveFiles() {
+    gpSaveFiles = this;
+    D2Game::PLAYER::PlayerSave::gpfnSaveFileHook = SaveFileWrite;
+}
+
+SaveFiles::~SaveFiles() {
+    D2Game::PLAYER::PlayerSave::gpfnSaveFileHook = nullptr;
+    gpSaveFiles = nullptr;
+}
+
+std::vector<FileOut> SaveFiles::Take() {
+    std::vector<FileOut> a;
+    a.swap(m_aWritten);
     return a;
 }
 

@@ -157,6 +157,14 @@ int __fastcall CreateSaveFile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, ui
 
 namespace D2Game::PLAYER::PlayerSave {
 
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// Host builds only: a replay takes the save SaveToFile would write (Redivivus/Replay/ReplayGame.cpp,
+// Replay::Game::SaveFiles). Null by default; when set, SaveToFile hands it the path and the bytes it
+// made and writes no file. A recording of the original logs the same bytes at its fwrite. The VC8
+// build never sees it.
+void (*gpfnSaveFileHook)(const char * szPath, const void * pBytes, uint32_t nSize) = nullptr;
+#endif
+
 // Reconstructs a D2UnitStrc item from a D2UnknownItemRelatedStruct loaded out of a save file. Fills a D2ItemGenContextStrc (format, level, classId, position, quality, seeds, flags, item code string) and calls CreateItemInstance, then sets the item's file index and page. Called during player load to restore inventory items.
 // 1.14d mac: 00206d88
 static D2UnitStrc * sPlrSaveCreateItemFromSaveData(::SGAMEDATA * pGame, D2UnknownItemRelatedStruct * pItemRelated) {
@@ -955,6 +963,12 @@ static void __fastcall SaveToFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int n
       nSize = 0;
       PlayerSave2::CreateSaveFile(pGame, pUnit, saveFileBuffer, (int*)&nSize, 0x2000, nParam, nParamExtra);
       nBytesWritten = nSize;
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+      if ((int)nSize > 0 && gpfnSaveFileHook) {
+        gpfnSaveFileHook(szFilePath, saveFileBuffer, nBytesWritten);
+        return;
+      }
+#endif
       if ((int)nSize > 0) {
         pFile = fopen(szFilePath, "wb");
         if (pFile) {

@@ -6,8 +6,15 @@
 #include <stdio.h>
 #include <string.h>
 
+#include <algorithm>
 #include <map>
 #include <tuple>
+
+#if defined(_WIN32)
+#include <windows.h>
+#else
+#include <dirent.h>
+#endif
 
 #include "Redivivus/Replay/ReplayClock.h"
 #include "Redivivus/Replay/ReplayHost.h"
@@ -383,6 +390,97 @@ bool PacketByteMasked(const uint8_t * p, uint32_t nSize, uint32_t nAt) {
     return false;
 }
 
+FileCompare CompareFile(const FileOut & tRecorded, const FileOut & tWritten) {
+    FileCompare r;
+    const std::vector<uint8_t> & a = tRecorded.aBytes;
+    const std::vector<uint8_t> & b = tWritten.aBytes;
+    const size_t n = a.size() < b.size() ? a.size() : b.size();
+    r.nFirstDiff = n;
+    for (size_t i = 0; i < n; i++) {
+        if (a[i] != b[i]) {
+            r.nFirstDiff = r.nDiffer ? r.nFirstDiff : i;
+            r.nDiffer++;
+        }
+    }
+    r.bEqual = !r.nDiffer && a.size() == b.size() && tRecorded.sName == tWritten.sName;
+    return r;
+}
+
+std::string FileCompare::Text() const {
+    if (bEqual) {
+        return "equal";
+    }
+    char sz[96];
+    snprintf(sz, sizeof(sz), "differs from byte %zu (0x%zx), %u bytes differ", nFirstDiff, nFirstDiff, nDiffer);
+    return sz;
+}
+
+namespace {
+
+// The leading number of a log's file name and the number after its first dash (0 when none).
+std::tuple<uint64_t, uint64_t> LogOrder(const std::string & sPath) {
+    const size_t k = sPath.find_last_of("/\\");
+    const char * p = sPath.c_str() + (k == std::string::npos ? 0 : k + 1);
+    uint64_t nFirst = 0, nSecond = 0;
+    for (; *p >= '0' && *p <= '9'; p++) {
+        nFirst = nFirst * 10 + (uint64_t)(*p - '0');
+    }
+    if (*p == '-') {
+        for (p++; *p >= '0' && *p <= '9'; p++) {
+            nSecond = nSecond * 10 + (uint64_t)(*p - '0');
+        }
+    }
+    return {nFirst, nSecond};
+}
+
+}  // namespace
+
+bool SessionLogBefore(const std::string & sA, const std::string & sB) {
+    const auto a = LogOrder(sA), b = LogOrder(sB);
+    return a != b ? a < b : sA < sB;
+}
+
+std::vector<std::string> SessionLogs(const std::string & sFolder) {
+    std::vector<std::string> a;
+    std::string sDir = sFolder;
+    if (sDir.empty()) {
+        return a;
+    }
+    static const std::string kExt = ".d2rplay";
+    auto Take = [&](const std::string & sName) {
+        if (sName.size() > kExt.size() && sName.compare(sName.size() - kExt.size(), kExt.size(), kExt) == 0) {
+            a.push_back(sDir + sName);
+        }
+    };
+#if defined(_WIN32)
+    if (sDir.back() != '\\' && sDir.back() != '/') {
+        sDir += '\\';
+    }
+    WIN32_FIND_DATAA tFind;
+    HANDLE h = FindFirstFileA((sDir + "*").c_str(), &tFind);
+    if (h != INVALID_HANDLE_VALUE) {
+        do {
+            if (!(tFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) {
+                Take(tFind.cFileName);
+            }
+        } while (FindNextFileA(h, &tFind));
+        FindClose(h);
+    }
+#else
+    if (sDir.back() != '/') {
+        sDir += '/';
+    }
+    if (DIR * d = opendir(sDir.c_str())) {
+        while (const dirent * e = readdir(d)) {
+            Take(e->d_name);
+        }
+        closedir(d);
+    }
+#endif
+    std::sort(a.begin(), a.end(), SessionLogBefore);
+    return a;
+}
+
 OutgoingCompare CompareOutgoing(const PacketOut & tRecorded, const PacketOut & tSent) {
     OutgoingCompare r;
     const std::vector<uint8_t> & a = tRecorded.aBytes;
@@ -611,6 +709,7 @@ bool Player::NextFrame(FrameInputs * pInputs) {
     OutsideWrites aOutside;
     m_aClockCallers.clear();
     m_aExpectedOut.clear();
+    m_aExpectedFiles.clear();
     m_aClock.clear();
     m_nClockMismatches = 0;
     m_pDelta = nullptr;
@@ -682,6 +781,17 @@ bool Player::NextFrame(FrameInputs * pInputs) {
                 p.aBytes.assign(b, b + n);
             }
             m_aExpectedOut.push_back(std::move(p));
+            break;
+        }
+        case Tag::FileWrite: {
+            FileOut f;
+            f.sName = r.Str();
+            const uint32_t n = r.U32();
+            const uint8_t * b = r.Raw(n);
+            if (b) {
+                f.aBytes.assign(b, b + n);
+            }
+            m_aExpectedFiles.push_back(std::move(f));
             break;
         }
         case Tag::Delta:

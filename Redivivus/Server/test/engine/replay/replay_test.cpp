@@ -70,6 +70,8 @@
 #include <windows.h>
 #else
 #include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
 #endif
 
 namespace {
@@ -125,8 +127,11 @@ struct Session {
     D2UnitStrc * pUnit = nullptr;
     std::unique_ptr<EngineTest::WildernessScope> pWild;
     uint8_t aReceive[Replay::kPacketBufferSize] = {};
+    uint32_t nClientId = kClientId;
 
-    bool Join(const char * szGame) {
+    // nId: the client's ID (single player's is 0, D2Net's default token).
+    bool Join(const char * szGame, uint32_t nId = kClientId) {
+        nClientId = nId;
         // A forced game seed (the -seed path of RollSeed): the game seed, and the monster region's
         // seed rolled from it while the game is made, would otherwise come from the clock, and the
         // two games would spawn different monsters before frame zero.
@@ -139,7 +144,7 @@ struct Session {
         PickQuestSet(pGame);
         char szChar[16] = "Replayer";
         char szAccount[16] = "test";
-        pClient = Clients::CreateClient(pGame, kClientId, 1, szChar, szAccount, 0, 0, 0, 0);
+        pClient = Clients::CreateClient(pGame, nClientId, 1, szChar, szAccount, 0, 0, 0, 0);
         if (!pClient) {
             return false;
         }
@@ -183,7 +188,7 @@ struct Session {
         (void)pWild.release();
         Drain();
         D2GamePlayersTest::ClearUnitCollision(pUnit);
-        Clients::CleanUpClient(pGame, kClientId, 0);
+        Clients::CleanUpClient(pGame, nClientId, 0);
         pClient = nullptr;
         const bool bClosed = EngineTest::CloseGame(pGame);
         pGame = nullptr;
@@ -1917,11 +1922,9 @@ void Count(std::map<std::string, Cause> & t, const std::string & sKey, uint32_t 
     c.nLastFrame = nFrame;
 }
 
-}  // namespace
 
-// A log recorded from the original 1.14d Game.exe (Charon's replay recorder), named by
-// REDIVIVUS_ORIGINAL_REPLAY; skipped without it. Such logs hold Blizzard's game state and live
-// outside this repository (docs/analysis/integration-phase0/recordings in the workspace).
+// One log recorded from the original 1.14d Game.exe (Charon's replay recorder), replayed as single
+// player ran it.
 //
 // The game is restored from frame zero and every frame is replayed and compared, state and
 // outgoing packets, with no resync: a field that goes wrong stays wrong, and the first frame it
@@ -1938,23 +1941,48 @@ void Count(std::map<std::string, Cause> & t, const std::string & sKey, uint32_t 
 // input is the packet bytes 1.14d's senders never write and ours zero: the schema's packet masks
 // leave exactly those out, counted in the totals (game.schema, "packet ... unwritten"). Every other
 // byte of every packet, and every state field not labelled unread, is compared.
-// REDIVIVUS_ORIGINAL_REPLAY_FRAMES limits the frames; REDIVIVUS_ORIGINAL_REPLAY_REPORT names a file
-// for the full report (the mismatches by cause, the first frames in full).
-TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Game.exe") {
-    TreeHostScope tHost;
-    const char * szLog = getenv("REDIVIVUS_ORIGINAL_REPLAY");
-    if (!szLog || !*szLog) {
-        MESSAGE("REDIVIVUS_ORIGINAL_REPLAY not set: skipped");
-        return;
+//
+// Saves. The recording logs each character save the original wrote (SaveToFile's fwrite, 0x5322f3,
+// as kFileWrite "save.d2s"); the replay's server writes its saves into Replay::Game::SaveFiles in
+// place of the disk, and each frame's saves are compared with the frame's recorded ones, in order,
+// byte for byte. A save is what the next game of a session loads, so this is the compare at each
+// game transition (the leave saves twice: SaveAllPlayers, then the client's clean-up). Saves are
+// reported apart from the frames: a frame whose state and packets are equal is green whatever its
+// save. A recording made with no host callback table (Game.exe's own single player: "callbacks"
+// none) is replayed with none too (NoBattleNetScope), as with a table the save would go to the
+// realm (SaveToFileBnet) and not to SaveToFile.
+struct OriginalGame {
+    std::string sLog;
+    std::string sReport;   // in full: the restore, frame zero, the causes, the first red frames
+    std::string sSummary;  // the totals and the causes
+    uint32_t nFrames = 0;
+    uint32_t nGreen = 0;
+    uint32_t nFirstRed = 0;
+    bool bFrameZeroGreen = false;
+    uint32_t nSavesRecorded = 0;
+    uint32_t nSavesWritten = 0;
+    uint32_t nSavesEqual = 0;
+    std::string sSaves;    // a line per save that differs, is missing or extra
+    bool bClosed = false;
+    bool SavesEqual() const { return nSavesEqual == nSavesRecorded && nSavesEqual == nSavesWritten; }
+    std::string Line() const {
+        char sz[256];
+        snprintf(sz, sizeof(sz), "frames %u, green %u, first red %u; saves recorded %u, written %u, equal %u", nFrames, nGreen,
+            nFirstRed, nSavesRecorded, nSavesWritten, nSavesEqual);
+        return sz;
     }
-    const char * szLimit = getenv("REDIVIVUS_ORIGINAL_REPLAY_FRAMES");
-    const uint32_t nLimit = szLimit && *szLimit ? (uint32_t)strtoul(szLimit, nullptr, 10) : 0xffffffffu;
+};
+
+// nLimit: at most that many frames.
+OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
+    OriginalGame g;
+    g.sLog = sLog;
     Replay::Player p;
     std::string sError;
     // Every mismatch is reported, not the first 50 of a frame: one cause must not hide the others.
     p.tOptions.nMaxReport = 0xffffffffu;
-    REQUIRE_MESSAGE(p.Open(szLog, &sError), sError);
-    std::string sOut = "log " + std::string(szLog) + (p.Truncated() ? " (truncated)" : "") + "\n";
+    REQUIRE_MESSAGE(p.Open(sLog, &sError), sError);
+    std::string sOut = "log " + sLog + (p.Truncated() ? " (truncated)" : "") + "\n";
     if (p.Migrated()) {
         sOut += p.Migration().Text();
         MESSAGE(p.Migration().Text());
@@ -1963,8 +1991,14 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
         sOut += p.Width().Text() + "\n";
         MESSAGE(p.Width().Text());
     }
-    sOut += "callbacks: recorded '" + p.Header().Get(Replay::Game::kCallbackTableKey) + "', this build '" +
-        Replay::Game::CallbackTableSlots() + "'\n";
+    const std::string sCallbacks = p.Header().Get(Replay::Game::kCallbackTableKey);
+    std::unique_ptr<EngineTest::NoBattleNetScope> pNoRealm;
+    if (sCallbacks == "none") {
+        pNoRealm.reset(new EngineTest::NoBattleNetScope());
+    }
+    sOut += "callbacks: recorded '" + sCallbacks + "', replayed with '" + Replay::Game::CallbackTableSlots() + "'\n";
+    const std::string sFrameTime = p.Header().Get(Replay::Game::kFrameTimeKey);
+    sOut += "frame period: " + (sFrameTime.empty() ? std::string("not logged") : sFrameTime + " ms") + "\n";
 
     // The restore points the client's ID at the restored game in D2Net's table (the join's
     // AssignClientToToken); single player's ID 0 is D2Net's default token, put back at the end.
@@ -1988,6 +2022,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
     }
 
     const Replay::FrameResult tZero = p.FrameZero(s.pGame, false);
+    g.bFrameZeroGreen = tZero.Green();
     sOut += "frame zero against the recording: " + std::to_string(tZero.tState.nFields) + " fields differ" +
         (tZero.tState.bShape ? ", shape: " + tZero.tState.sShape : std::string()) + "\n" + tZero.Report(40);
 
@@ -1995,13 +2030,14 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
     std::vector<std::string> aFirst;
     const std::vector<Replay::SharedGlobal> aShared = Replay::Game::FrameGlobals();
     Replay::FrameInputs in;
-    uint32_t nFrames = 0, nGreen = 0, nPackets = 0, nSkipped = 0, nFirstRed = 0;
+    Replay::Game::SaveFiles tSaves;
+    uint32_t nPackets = 0, nSkipped = 0;
     // Totals over all frames: differing state fields (of them, cells of a grid), outgoing batches
     // that differ, clock reads not served in order, logged reads not made.
     uint64_t nFields = 0, nGridFields = 0, nPacketsOut = 0, nClockOrder = 0, nClockLeft = 0;
     uint64_t nPacketMasked = 0, nUnread = 0;  // bytes and fields 1.14d never writes that differ (not compared)
     uint32_t nOutside = 0;  // outside writes the log carries, written into the game
-    while (nFrames < nLimit && p.NextFrame(&in)) {
+    while (g.nFrames < nLimit && p.NextFrame(&in)) {
         Replay::Game::Network tNet;
         Replay::Player::SetShared(in.aShared, aShared);
         nOutside += p.ApplyOutside(in.aOutside);
@@ -2029,18 +2065,42 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
         D2Game::GAME::Server::ServerGameLoop(s.pGame);
         const std::vector<Replay::PacketOut> aOut = s.Flush(tNet);
         const Replay::FrameResult r = p.EndFrame(s.pGame, aOut, false);
-        nFrames++;
+        g.nFrames++;
         nPacketMasked += r.nPacketMasked;
         nUnread += r.tState.nUnread;
-        if (nFrames % 500 == 0) {
-            fprintf(stderr, "replay: %u frames, %u green\n", nFrames, nGreen);
+
+        // The frame's saves against the recorded ones, in order.
+        const std::vector<Replay::FileOut> aWritten = tSaves.Take();
+        const std::vector<Replay::FileOut> & aRecorded = p.ExpectedFiles();
+        g.nSavesRecorded += (uint32_t)aRecorded.size();
+        g.nSavesWritten += (uint32_t)aWritten.size();
+        for (size_t i = 0; i < aRecorded.size() || i < aWritten.size(); i++) {
+            std::string sWhat;
+            if (i < aRecorded.size() && i < aWritten.size()) {
+                const Replay::FileCompare c = Replay::CompareFile(aRecorded[i], aWritten[i]);
+                if (c.bEqual) {
+                    g.nSavesEqual++;
+                    continue;
+                }
+                sWhat = aRecorded[i].sName + " " + std::to_string(aRecorded[i].aBytes.size()) + " bytes recorded, " +
+                    std::to_string(aWritten[i].aBytes.size()) + " written: " + c.Text();
+            } else if (i < aRecorded.size()) {
+                sWhat = aRecorded[i].sName + " " + std::to_string(aRecorded[i].aBytes.size()) + " bytes recorded, not written";
+            } else {
+                sWhat = aWritten[i].sName + " " + std::to_string(aWritten[i].aBytes.size()) + " bytes written, not recorded";
+            }
+            g.sSaves += "  game frame " + std::to_string(r.nGameFrame) + ", file " + std::to_string(i) + ": " + sWhat + "\n";
+        }
+
+        if (g.nFrames % 500 == 0) {
+            fprintf(stderr, "replay: %u frames, %u green\n", g.nFrames, g.nGreen);
         }
         if (r.Green()) {
-            nGreen++;
+            g.nGreen++;
             continue;
         }
-        if (!nFirstRed) {
-            nFirstRed = r.nGameFrame;
+        if (!g.nFirstRed) {
+            g.nFirstRed = r.nGameFrame;
         }
         nFields += r.tState.nFields;
         nPacketsOut += r.nPacketMismatches;
@@ -2073,8 +2133,8 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
         return a.second.nFirstFrame != b.second.nFirstFrame ? a.second.nFirstFrame < b.second.nFirstFrame : a.first < b.first;
     });
     char szLine[256];
-    snprintf(szLine, sizeof(szLine), "frames %u, green %u, first red game frame %u, packets fed %u, not fed %u\n", nFrames, nGreen,
-        nFirstRed, nPackets, nSkipped);
+    snprintf(szLine, sizeof(szLine), "frames %u, green %u, first red game frame %u, packets fed %u, not fed %u\n", g.nFrames, g.nGreen,
+        g.nFirstRed, nPackets, nSkipped);
     std::string sSummary = szLine;
     snprintf(szLine, sizeof(szLine), "log version %u%s, outside writes applied %u (not found %u)\n", p.Header().nVersion,
         p.LinearWindows() ? ", windows written as the elements after their start (compared where they overlap)" : "", nOutside,
@@ -2089,6 +2149,8 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
     snprintf(szLine, sizeof(szLine), "not compared: %llu outgoing packet bytes 1.14d never writes (%u packet masks), %llu fields labelled unread\n",
         (unsigned long long)nPacketMasked, nMasks, (unsigned long long)nUnread);
     sSummary += szLine;
+    snprintf(szLine, sizeof(szLine), "saves: recorded %u, written %u, equal %u\n", g.nSavesRecorded, g.nSavesWritten, g.nSavesEqual);
+    sSummary += szLine + g.sSaves;
     sSummary += "causes (first frame, frames, cause, first example):\n";
     for (const auto & kv : aCauses) {
         snprintf(szLine, sizeof(szLine), "  %6u %6u  ", kv.second.nFirstFrame, kv.second.nFrames);
@@ -2098,28 +2160,359 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
     for (const std::string & sFrame : aFirst) {
         sOut += sFrame;
     }
-    const char * szReport = getenv("REDIVIVUS_ORIGINAL_REPLAY_REPORT");
+    g.sSummary = sSummary;
+    g.sReport = sOut;
+    // The player leaves as Session::Leave has it, by the recorded client ID, when the log ended
+    // with it in the game (a log that ends at the leave has freed it); after the report, so a fault
+    // in the leave does not take the report with it. Its saves there have no recorded counterpart.
+    s.pClient = nullptr;
+    for (D2ClientStrc * pc = s.pGame->pClient; pc; pc = pc->pNext) {
+        if (pc->nClientNo == nClientId) {
+            s.pClient = pc;
+        }
+    }
+    if (s.pClient) {
+        if (D2UnitStrc * pUnit = Clients::ClientGetControlUnit(s.pClient, 1)) {
+            D2GamePlayersTest::ClearUnitCollision(pUnit);
+        }
+        Clients::CleanUpClient(s.pGame, nClientId, 0);
+        s.pClient = nullptr;
+    }
+    g.bClosed = EngineTest::CloseGame(s.pGame);
+    s.pGame = nullptr;
+    D2Net::Game::Server::AssignClientToToken(0, nDefaultToken);
+    return g;
+}
+
+void WriteReport(const char * szEnv, const std::string & sText) {
+    const char * szReport = getenv(szEnv);
     if (szReport && *szReport) {
         if (FILE * f = fopen(szReport, "w")) {
-            fwrite(sOut.data(), 1, sOut.size(), f);
+            fwrite(sText.data(), 1, sText.size(), f);
             fclose(f);
         }
     }
-    MESSAGE(sSummary);
-    fprintf(stderr, "%s", sSummary.c_str());
-    // The player leaves as Session::Leave has it, by the recorded client ID; after the report,
-    // so a fault in the leave does not take the report with it.
-    if (D2UnitStrc * pUnit = Clients::ClientGetControlUnit(s.pClient, 1)) {
-        D2GamePlayersTest::ClearUnitCollision(pUnit);
+}
+
+// A session folder replayed log by log, in the order they were written (Replay::SessionLogs).
+struct SessionRun {
+    std::vector<OriginalGame> aGames;
+    std::string sReport;   // a line per game, the session's totals, then each game's report
+    std::string sSummary;  // a line per game and the totals
+};
+
+SessionRun ReplaySession(const std::string & sFolder, uint32_t nLimit) {
+    SessionRun out;
+    const std::vector<std::string> aLogs = Replay::SessionLogs(sFolder);
+    uint32_t nFrames = 0, nGreen = 0, nRecorded = 0, nWritten = 0, nEqual = 0, nGamesEqual = 0;
+    std::string sGames;
+    for (size_t i = 0; i < aLogs.size(); i++) {
+        fprintf(stderr, "replay session: game %zu of %zu, %s\n", i + 1, aLogs.size(), aLogs[i].c_str());
+        out.aGames.push_back(ReplayOriginal(aLogs[i], nLimit));
+        const OriginalGame & g = out.aGames.back();
+        nFrames += g.nFrames;
+        nGreen += g.nGreen;
+        nRecorded += g.nSavesRecorded;
+        nWritten += g.nSavesWritten;
+        nEqual += g.nSavesEqual;
+        nGamesEqual += g.SavesEqual();
+        sGames += "game " + std::to_string(i + 1) + " " + g.sLog + ": " + g.Line() + "\n" + g.sSaves;
     }
-    Clients::CleanUpClient(s.pGame, nClientId, 0);
-    s.pClient = nullptr;
-    const bool bClosed = EngineTest::CloseGame(s.pGame);
-    s.pGame = nullptr;
+    char sz[256];
+    snprintf(sz, sizeof(sz), "session: %zu games, frames %u, green %u; saves recorded %u, written %u, equal %u; games with every save equal %u\n",
+        aLogs.size(), nFrames, nGreen, nRecorded, nWritten, nEqual, nGamesEqual);
+    out.sSummary = sGames + sz;
+    out.sReport = out.sSummary;
+    for (size_t i = 0; i < out.aGames.size(); i++) {
+        out.sReport += "\n== game " + std::to_string(i + 1) + "\n" + out.aGames[i].sReport;
+    }
+    return out;
+}
+
+uint32_t FrameLimit() {
+    const char * szLimit = getenv("REDIVIVUS_ORIGINAL_REPLAY_FRAMES");
+    return szLimit && *szLimit ? (uint32_t)strtoul(szLimit, nullptr, 10) : 0xffffffffu;
+}
+
+}  // namespace
+
+// A log recorded from the original Game.exe, named by REDIVIVUS_ORIGINAL_REPLAY; skipped without
+// it. Such logs hold Blizzard's game state and live outside this repository
+// (docs/analysis/integration-phase0/recordings in the workspace). REDIVIVUS_ORIGINAL_REPLAY_FRAMES
+// limits the frames; REDIVIVUS_ORIGINAL_REPLAY_REPORT names a file for the full report (the
+// mismatches by cause, the saves, the first frames in full).
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Game.exe") {
+    TreeHostScope tHost;
+    const char * szLog = getenv("REDIVIVUS_ORIGINAL_REPLAY");
+    if (!szLog || !*szLog) {
+        MESSAGE("REDIVIVUS_ORIGINAL_REPLAY not set: skipped");
+        return;
+    }
+    const OriginalGame g = ReplayOriginal(szLog, FrameLimit());
+    WriteReport("REDIVIVUS_ORIGINAL_REPLAY_REPORT", g.sReport);
+    MESSAGE(g.sSummary);
+    fprintf(stderr, "%s", g.sSummary.c_str());
+    CHECK(g.bClosed);
+    CHECK_MESSAGE(g.bFrameZeroGreen, "frame zero differs from the recording after the restore");
+    CHECK_MESSAGE(g.nGreen == g.nFrames, "frames that differ from the recording: " << g.nFrames - g.nGreen);
+    CHECK_MESSAGE(g.SavesEqual(), "saves: " << g.Line());
+}
+
+// A session recorded from the original Game.exe: the folder REDIVIVUS_ORIGINAL_SESSION names, whose
+// logs one process wrote one per game as Charon's bot left a game and made the next. Skipped
+// without it. Each log is replayed as the case above replays one, in the order they were written;
+// the report gives each game's frames and saves and the session's totals.
+// REDIVIVUS_ORIGINAL_SESSION_REPORT names a file for it (each game's full report after it);
+// REDIVIVUS_ORIGINAL_REPLAY_FRAMES limits each game's frames.
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a session of logs recorded from the original Game.exe") {
+    TreeHostScope tHost;
+    const char * szFolder = getenv("REDIVIVUS_ORIGINAL_SESSION");
+    if (!szFolder || !*szFolder) {
+        MESSAGE("REDIVIVUS_ORIGINAL_SESSION not set: skipped");
+        return;
+    }
+    const SessionRun t = ReplaySession(szFolder, FrameLimit());
+    WriteReport("REDIVIVUS_ORIGINAL_SESSION_REPORT", t.sReport);
+    MESSAGE(t.sSummary);
+    fprintf(stderr, "%s", t.sSummary.c_str());
+    REQUIRE_MESSAGE(!t.aGames.empty(), "no .d2rplay logs in " << szFolder);
+    for (const OriginalGame & g : t.aGames) {
+        CHECK(g.bClosed);
+        CHECK_MESSAGE(g.bFrameZeroGreen, g.sLog << ": frame zero differs from the recording after the restore");
+        CHECK_MESSAGE(g.nGreen == g.nFrames, g.sLog << ": frames that differ from the recording: " << g.nFrames - g.nGreen);
+        CHECK_MESSAGE(g.SavesEqual(), g.sLog << ": saves: " << g.Line());
+    }
+}
+
+namespace {
+
+// A folder of the temp directory, made and removed by the case.
+std::string MakeFolder(const char * szName) {
+    std::string s = LogPath(szName);
+    s.resize(s.size() - 4);  // no ".log"
+#ifdef _WIN32
+    CreateDirectoryA(s.c_str(), nullptr);
+    return s + "\\";
+#else
+    mkdir(s.c_str(), 0755);
+    return s + "/";
+#endif
+}
+
+void RemoveFolder(const std::string & sFolder, const std::vector<std::string> & aFiles) {
+    for (const std::string & f : aFiles) {
+        remove((sFolder + f).c_str());
+    }
+    std::string s = sFolder;
+    s.pop_back();
+#ifdef _WIN32
+    RemoveDirectoryA(s.c_str());
+#else
+    rmdir(s.c_str());
+#endif
+}
+
+std::vector<uint8_t> ReadBytes(const std::string & sPath) {
+    std::vector<uint8_t> a;
+    if (FILE * f = fopen(sPath.c_str(), "rb")) {
+        uint8_t b[65536];
+        size_t n;
+        while ((n = fread(b, 1, sizeof(b), f)) > 0) {
+            a.insert(a.end(), b, b + n);
+        }
+        fclose(f);
+    }
+    return a;
+}
+
+// The .d2s checksum as the format defines it (server_test.c has the same rule): every byte added
+// to the sum rotated left by one, the checksum field itself (0x0c..0x0f) taken as zero.
+uint32_t D2sChecksum(const std::vector<uint8_t> & a) {
+    uint32_t n = 0;
+    for (size_t i = 0; i < a.size(); i++) {
+        n = ((n << 1) | (n >> 31)) + (i >= 0x0c && i < 0x10 ? 0 : a[i]);
+    }
+    return n;
+}
+
+uint32_t U32At(const std::vector<uint8_t> & a, size_t n) {
+    return (uint32_t)a[n] | (uint32_t)a[n + 1] << 8 | (uint32_t)a[n + 2] << 16 | (uint32_t)a[n + 3] << 24;
+}
+
+// The dequeue buffer HandleAnyIncomingPacket hands on (ReplayLog.h, form 1 + mode): the client ID,
+// then the packet.
+std::vector<uint8_t> Dequeued(uint32_t nClientId, const std::vector<uint8_t> & aPacket) {
+    std::vector<uint8_t> a(Replay::kPacketBufferSize, 0);
+    memcpy(a.data(), &nClientId, 4);
+    memcpy(a.data() + 4, aPacket.data(), aPacket.size());
+    return a;
+}
+
+// One game of a single-player session as Game.exe's own runs it, recorded by this tree's recorder
+// the way Charon records the original: no host callback table, single player's client 0 on D2Net's
+// default token, each packet fed where HandleAnyIncomingPacket hands it on (in game: mode 1,
+// CCmd::ProcessClientMessage; the leave: mode 0, ProcessClientMessageGameSetup) and logged with its
+// form, each frame as SrvProcessAllGames runs it, then the flush. The last frame takes the leave
+// (D2GS_LEAVEGAME, 'i'): LeaveServer2 saves the character and frees the client, and each save
+// SaveToFile writes is logged as the recorded file write (Replay::Game::SaveFiles stands in for the
+// disk, as Charon logs the fwrite). nWalk: the frame the walk goes in; nFrames: frames after frame
+// zero, the leave in the last.
+bool RecordGameOfSession(const std::string & sPath, const char * szGame, int nWalk, int nFrames, int32_t nDx) {
+    EngineTest::NoBattleNetScope tNoRealm;
+    const uint32_t nDefaultToken = D2Net::Game::Server::QServerGetClientGameToken(0);
+    Session s;
+    if (!s.Join(szGame, 0)) {
+        return false;
+    }
+    s.pGame->nGameType = SGAMETYPE_SINGLEPLAYER;
+    D2Net::Game::Server::AssignClientToToken(0, s.pGame->m_hashval);
+    TreeRecorder r;
+    if (!r.Open(sPath)) {
+        return false;
+    }
+    r.FrameZero(s.pGame);
+    Replay::Game::SaveFiles tSaves;
+    const uint32_t x = (uint32_t)(s.X() + nDx), y = (uint32_t)s.Y();
+    for (int f = 0; f < nFrames; f++) {
+        Replay::Game::Network tNet;
+        r.BeginFrame(s.pGame);
+        if (f == nWalk) {
+            const std::vector<uint8_t> a = Dequeued(0, Pkt(0x01).U16(x).U16(y + 2).a);
+            memcpy(s.aReceive, a.data(), a.size());
+            r.r.Packet(0, s.aReceive, 5, 2);
+            D2Game::GAME::CCmd::ProcessClientMessage((char *)s.aReceive, 5);
+        }
+        if (f == nFrames - 1) {
+            (void)s.pWild.release();  // the leave frees the player the scope would move back
+            const std::vector<uint8_t> a = Dequeued(0, {(uint8_t)'i'});
+            memcpy(s.aReceive, a.data(), a.size());
+            r.r.Packet(0, s.aReceive, 1, 1);
+            D2Game::GAME::CCmd::ProcessClientMessageGameSetup((D2GSClientMsgEnvelopeStrc *)s.aReceive, 1);
+            s.pClient = nullptr;
+            s.pUnit = nullptr;
+        }
+        s.pGame->dwStatsTick = 0x400;
+        D2Game::GAME::Server::ServerGameLoop(s.pGame);
+        r.Outgoing(s.Flush(tNet));
+        for (const Replay::FileOut & w : tSaves.Take()) {
+            r.r.FileWrite(w.sName, w.aBytes.data(), (uint32_t)w.aBytes.size());
+        }
+        r.EndFrame(s.pGame);
+    }
+    uint32_t nLogFrames = 0;
+    uint64_t nBytes = 0;
+    r.End(&nLogFrames, &nBytes);
+    const bool bLeft = s.pGame->pClient == nullptr;
+    const bool bClosed = s.Leave();
     D2Net::Game::Server::AssignClientToToken(0, nDefaultToken);
-    CHECK(bClosed);
-    CHECK_MESSAGE(tZero.Green(), "frame zero differs from the recording after the restore");
-    CHECK_MESSAGE(nGreen == nFrames, "frames that differ from the recording: " << nFrames - nGreen);
+    return bLeft && bClosed && nLogFrames == (uint32_t)nFrames;
+}
+
+// The file writes a log carries: where each payload's bytes start in the file, and the bytes.
+std::vector<std::pair<size_t, std::vector<uint8_t>>> LoggedFiles(const std::vector<uint8_t> & aLog) {
+    std::vector<std::pair<size_t, std::vector<uint8_t>>> out;
+    size_t nHeader = 0;
+    const auto aEnds = RecordEnds(aLog, &nHeader);
+    size_t nStart = nHeader;
+    for (const auto & e : aEnds) {
+        if (e.first == Replay::Tag::FileWrite) {
+            Replay::Reader rd(aLog.data() + nStart + 5, e.second - nStart - 5);
+            rd.Str();
+            const uint32_t n = rd.U32();
+            const size_t nAt = nStart + 5 + rd.At();
+            out.emplace_back(nAt, std::vector<uint8_t>(aLog.begin() + (long)nAt, aLog.begin() + (long)(nAt + n)));
+        }
+        nStart = e.second;
+    }
+    return out;
+}
+
+}  // namespace
+
+TEST_CASE("replay: a session's logs are taken in the order they were written") {
+    std::vector<std::string> a = {"/s/1797000001-1.d2rplay", "/s/1797000000-10.d2rplay", "/s/1797000000-9.d2rplay",
+                                  "/s/1797000000-2.d2rplay"};
+    std::sort(a.begin(), a.end(), Replay::SessionLogBefore);
+    CHECK(a == std::vector<std::string>{"/s/1797000000-2.d2rplay", "/s/1797000000-9.d2rplay", "/s/1797000000-10.d2rplay",
+                                        "/s/1797000001-1.d2rplay"});
+}
+
+// Two games of one session, as Charon's bot plays them: one log each, named as Charon names them,
+// replayed log by log. Each game's frames compare green, and each save the replay's server writes
+// at the leave equals the recorded one. What the saves are compared with is what the log holds,
+// checked here against the .d2s format alone (signature, version, size, checksum, name), never
+// made again by this tree's code; a byte of one recorded save changed in a copy of the session is
+// found at that byte, in that game only.
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a session replays log by log, and each game's saves compare with the recorded ones") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    const std::string sFolder = MakeFolder("session");
+    // Charon's names: <seconds>-<n>.d2rplay. -10 after -9 only by number. The notes file is no log.
+    const std::vector<std::string> aNames = {"1797000000-9.d2rplay", "1797000000-10.d2rplay", "recorder.txt"};
+    REQUIRE(RecordGameOfSession(sFolder + aNames[0], "replay-sess-1", 4, 30, 6));
+    REQUIRE(RecordGameOfSession(sFolder + aNames[1], "replay-sess-2", 6, 40, -6));
+    if (FILE * f = fopen((sFolder + aNames[2]).c_str(), "w")) {
+        fputs("recording to this folder\n", f);
+        fclose(f);
+    }
+    CHECK(Replay::SessionLogs(sFolder) == std::vector<std::string>{sFolder + aNames[0], sFolder + aNames[1]});
+
+    // The recorded saves: two per game (SaveAllPlayers, then the client's clean-up), each a .d2s.
+    std::vector<std::vector<uint8_t>> aLogs;
+    for (int i = 0; i < 2; i++) {
+        aLogs.push_back(ReadBytes(sFolder + aNames[i]));
+        const auto aFiles = LoggedFiles(aLogs.back());
+        REQUIRE(aFiles.size() == 2);
+        for (const auto & t : aFiles) {
+            const std::vector<uint8_t> & d = t.second;
+            REQUIRE(d.size() > 0x30);
+            CHECK(U32At(d, 0) == 0xaa55aa55u);
+            CHECK(U32At(d, 4) == 0x60u);
+            CHECK(U32At(d, 8) == d.size());
+            CHECK(U32At(d, 0x0c) == D2sChecksum(d));
+            CHECK(memcmp(&d[0x14], "Replayer", 9) == 0);
+        }
+    }
+
+    const SessionRun t = ReplaySession(sFolder, 0xffffffffu);
+    MESSAGE(t.sSummary);
+    REQUIRE(t.aGames.size() == 2);
+    CHECK(t.aGames[0].sLog == sFolder + aNames[0]);
+    for (const OriginalGame & g : t.aGames) {
+        CHECK(g.bClosed);
+        CHECK(g.bFrameZeroGreen);
+        CHECK(g.nGreen == g.nFrames);
+        CHECK(g.nSavesRecorded == 2);
+        CHECK(g.nSavesWritten == 2);
+        CHECK(g.nSavesEqual == 2);
+    }
+    CHECK(t.aGames[0].nFrames == 30);
+    CHECK(t.aGames[1].nFrames == 40);
+
+    // The same session with byte 0x2b (the character's level) of game 2's first recorded save
+    // changed: game 2's first save differs there, one byte, and nothing else does.
+    const std::string sChanged = MakeFolder("session-changed");
+    {
+        std::vector<uint8_t> a = aLogs[1];
+        const auto aFiles = LoggedFiles(a);
+        a[aFiles[0].first + 0x2b] ^= 0x40;
+        REQUIRE(WriteBytes(sChanged + aNames[1], a, a.size()));
+        REQUIRE(WriteBytes(sChanged + aNames[0], aLogs[0], aLogs[0].size()));
+    }
+    const SessionRun c = ReplaySession(sChanged, 0xffffffffu);
+    MESSAGE(c.sSummary);
+    REQUIRE(c.aGames.size() == 2);
+    CHECK(c.aGames[0].SavesEqual());
+    CHECK(c.aGames[1].nSavesEqual == 1);
+    CHECK(c.aGames[1].nGreen == c.aGames[1].nFrames);
+    CHECK(c.aGames[1].sSaves.find("file 0: save.d2s") != std::string::npos);
+    CHECK(c.aGames[1].sSaves.find("differs from byte 43 (0x2b), 1 bytes differ") != std::string::npos);
+    CHECK(c.sSummary.find("saves recorded 4, written 4, equal 3; games with every save equal 1") != std::string::npos);
+
+    if (!getenv("REPLAY_KEEP_LOG")) {
+        RemoveFolder(sFolder, aNames);
+        RemoveFolder(sChanged, {aNames[0], aNames[1]});
+    }
 }
 
 // The frame period (Frames_TimeBetweenFrames, 1.14d 0x883d60) is in the log's header and in frame
