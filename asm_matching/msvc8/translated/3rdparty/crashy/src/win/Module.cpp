@@ -74,7 +74,7 @@ inline bool CheckNtHeaders(IMAGE_NT_HEADERS32 * pNtHeader) {
 
 // codegen-chosen: the entry copied whole, both stores volatile so the size is stored first and read back
 // through its pointer, as the original does without knowing the caller's two slots apart
-__forceinline bool DEBUG_ReadDebugDirectoryEntry(IMAGE_DATA_DIRECTORY * pDir, uint32_t * pnRVA, uint32_t * pnSize) {
+inline bool DEBUG_ReadDebugDirectoryEntry(IMAGE_DATA_DIRECTORY * pDir, uint32_t * pnRVA, uint32_t * pnSize) {
     IMAGE_DATA_DIRECTORY tDir = *pDir;
     *(volatile uint32_t*)pnSize = tDir.Size;
     *(volatile uint32_t*)pnRVA = tDir.VirtualAddress;
