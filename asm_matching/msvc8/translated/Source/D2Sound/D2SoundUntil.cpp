@@ -47,9 +47,8 @@ float LogToLinearNoParam(float fValue) {
 }
 
 // The volume calculation expands it; 005165d0 is the out-of-line copy, unreferenced in 1.14d.
-inline float LinearToLogNoParam(float fValue, float fValue2) {
-    long double dResult = pow((double)fValue, (double)fValue2);
-    return (float)dResult;
+D2_INLINE float LinearToLogNoParam(float fValue, float fValue2) {
+    return (float)pow((double)fValue, (double)fValue2);
 }
 
 // No register arguments: EAX is first written by FNSTSW AX at 00516607 and only carries the x87 status word (1.14d asm).
