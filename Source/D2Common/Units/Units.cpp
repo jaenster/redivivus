@@ -22,6 +22,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Waypoints.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include <limits.h>
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -978,6 +979,10 @@ void __stdcall SetTargetUnitForPlayerOrMonster(D2UnitStrc * pUnit, D2UnitStrc * 
     }
 }
 
+static inline int32_t sClampNonNegative(int32_t nValue, int32_t nMaximum) {
+    return min(max(nValue, 0), nMaximum); // steer-ok: windef.h min/max macros
+}
+
 void __stdcall SetAnimSpeedForMonster(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return;
@@ -1008,8 +1013,7 @@ void __stdcall SetAnimSpeedForMonster(D2UnitStrc * pUnit) {
             nBaseAnimSpeed = pMonStatsTxt->wWalkAnimSpeed;
           }
 
-          int nAnimSpeed = nBaseAnimSpeed * nVelocityPct / 100; // steer-ok: the windef.h min/max macros evaluate their argument more than once
-          pUnit->nAnimSpeed = (short int)min(max(nAnimSpeed, 0), 0x7fff); // steer-ok: windef.h min/max macros
+          pUnit->nAnimSpeed = sClampNonNegative(nBaseAnimSpeed * nVelocityPct / 100, SHRT_MAX);
           break;
         }
     }
@@ -1522,11 +1526,8 @@ static int32_t sGetDiminishedStat(D2UnitStrc * pUnit, int32_t nIndex) {
 }
 
 // 1.14d mac: 00190750
-// Forced inline: UpdateAnimSpeed expands it at every site on both builds (the Mac calls it only from other
-// modules), under more dominating conditions than plain /Ob1 inline expands a two-branch clamp at.
-D2_FORCEINLINE_EXPORTED void __stdcall SetAnimationSpeed(D2UnitStrc * pUnit, int32_t nSpeed) {
-    uint32_t nClampedSpeed = nSpeed <= 0 ? 0 : nSpeed;
-    pUnit->nAnimSpeed = (int)nClampedSpeed < 0x7fff ? nClampedSpeed : 0x7fff;
+void __stdcall SetAnimationSpeed(D2UnitStrc * pUnit, int32_t nSpeed) {
+    pUnit->nAnimSpeed = sClampNonNegative(nSpeed, SHRT_MAX);
 }
 
 // 1.14d mac: 00190773
@@ -3689,7 +3690,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
         nRate = 0xaf;
       }
 
-      SetAnimationSpeed(pUnit, nRate * pAnimData->nAnimSpeed / 100);
+      pUnit->nAnimSpeed = sClampNonNegative(nRate * pAnimData->nAnimSpeed / 100, SHRT_MAX);
       pUnit->nSeqAnimSpeed = pUnit->nAnimSpeed;
       return;
     }
@@ -3702,18 +3703,18 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       }
 
       nBlockRate += nFasterBlockRate;
-      SetAnimationSpeed(pUnit, max(1u, (uint32_t)(pAnimData->nAnimSpeed * nBlockRate) / 100)); // steer-ok: windef.h max, the original's form
+      pUnit->nAnimSpeed = sClampNonNegative(max(1u, (uint32_t)(pAnimData->nAnimSpeed * nBlockRate) / 100), SHRT_MAX); // steer-ok: windef.h max, the original's form
       return;
     }
 
     if (IsGetHitMode(eUnitType, nAnimMode)) {
       int32_t nRate = sGetDiminishedStat(pUnit, 1) + 50;
-      SetAnimationSpeed(pUnit, nRate * pAnimData->nAnimSpeed / 100);
+      pUnit->nAnimSpeed = sClampNonNegative(nRate * pAnimData->nAnimSpeed / 100, SHRT_MAX);
       return;
     }
 
     if (IsKnockbackMode(eUnitType, nAnimMode)) {
-      SetAnimationSpeed(pUnit, sGetAnimFrameTime(eUnitType, nClassId, nAnimMode));
+      pUnit->nAnimSpeed = sClampNonNegative(sGetAnimFrameTime(eUnitType, nClassId, nAnimMode), SHRT_MAX);
       PATH::DynamicPath::SetVelocities(pUnit->pPath.pDynamicPath, 0x1000, ".\\UNITS\\Units.cpp", 0xce9);
       return;
     }
@@ -3726,7 +3727,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
           nVelocityPercent = 25;
         }
 
-        SetAnimationSpeed(pUnit, nVelocityPercent * sGetAnimFrameTime(eUnitType, nClassId, nAnimMode) / 100);
+        pUnit->nAnimSpeed = sClampNonNegative(nVelocityPercent * sGetAnimFrameTime(eUnitType, nClassId, nAnimMode) / 100, SHRT_MAX);
         PATH::DynamicPath::SetVelocities(pUnit->pPath.pDynamicPath, nVelocityPercent * sGetBaseWalkVelocity(eUnitType, nClassId) / 100, ".\\UNITS\\Units.cpp", 0xd0a);
       }
       return;
@@ -3773,13 +3774,13 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
         nFrameTime = pAnimData->nAnimSpeed;
       }
 
-      SetAnimationSpeed(pUnit, nRate * nFrameTime / 100);
+      pUnit->nAnimSpeed = sClampNonNegative(nRate * nFrameTime / 100, SHRT_MAX);
       pUnit->nSeqAnimSpeed = pUnit->nAnimSpeed;
       return;
     }
 
     if (sIsAnimModeSpeedFixed(eUnitType, nAnimMode, nClassId)) {
-      SetAnimationSpeed(pUnit, pAnimData->nAnimSpeed);
+      pUnit->nAnimSpeed = sClampNonNegative(pAnimData->nAnimSpeed, SHRT_MAX);
       return;
     }
 
@@ -3790,7 +3791,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       nOtherAnimRate = 0xaf;
     }
 
-    SetAnimationSpeed(pUnit, nOtherAnimRate * pAnimData->nAnimSpeed / 100);
+    pUnit->nAnimSpeed = sClampNonNegative(nOtherAnimRate * pAnimData->nAnimSpeed / 100, SHRT_MAX);
 }
 
 // Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
@@ -3860,12 +3861,7 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
 
         int nFrameDelta = wFrameDelta;
         int nAnimSpeed = nFrameDelta - (wFrameDelta >> 4) + Seed::RandomRandomNumberSelector(&pUnitArg->sSeed, nFrameDelta >> 3);
-        nAnimSpeed = nAnimSpeed <= 0 ? 0 : nAnimSpeed;
-        if (nAnimSpeed >= 0x7fff) {
-          nAnimSpeed = 0x7fff;
-        }
-
-        pUnitArg->nAnimSpeed = nAnimSpeed;
+        pUnitArg->nAnimSpeed = sClampNonNegative(nAnimSpeed, SHRT_MAX);
         return 1;
       }
       case UNIT_ITEM:
