@@ -890,9 +890,6 @@ template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::NewNode(uint32_t nLinkTyp
 template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::Clear();
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::DeleteNode(CMDDEF * ptr);
 
-// TSList<FILEREC, TSGetLink<FILEREC>>
-template<> __declspec(noinline) inline void TSList<FILEREC, TSGetLink<FILEREC>>::UnlinkAll();
-
 // TSList<TCELENTRY, TSGetLink<TCELENTRY>>
 template<> TSLink<::TCELENTRY>* TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Link(::TCELENTRY * ptr);
 template<> void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::LinkNode(::TCELENTRY * ptr, uint32_t nLinkType, ::TCELENTRY * pExisting);

@@ -2945,27 +2945,6 @@ template<> __declspec(noinline) inline void TSList<REQUEST, TSGetLink<REQUEST>>:
     }
 }
 
-template<> __declspec(noinline) inline void TSList<FILEREC, TSGetLink<FILEREC>>::UnlinkAll() {
-    TSLink<::FILEREC>** ppPrevSlot;
-    TSLink<::FILEREC>* pNode;
-    while (true) {
-      TSLink<::FILEREC>* pNextNode;
-      pNode = (intptr_t)(TSLink<::FILEREC>*)this->m_terminator.m_next > 0 ? (TSLink<::FILEREC>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<::FILEREC>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
 struct AUDIOSTREAM;
 
 // TSList<AUDIOSTREAM>::UnlinkAll on the audio stream list. T from the 1997 SFILE.CPP list
