@@ -771,9 +771,11 @@ uint32_t __stdcall SCmdGetString(int dwCmdId, char * szText, int dwBufferSize) {
 // @former-name FOG_AppendToBuffer (invented, and in the wrong module - it is not Fog and it appends to nothing)
 // @namespace-fix moved Global -> Storm::Source::SCMD
 BOOL __stdcall SCmdRegisterArgList(ARGLIST * pArgList, uint32_t nCount) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pArgList);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pArgList);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     uint32_t nIndex = 0;
     if (nCount <= 0) {
       return 1;
