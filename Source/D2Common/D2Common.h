@@ -5798,23 +5798,7 @@ __attribute__((noinline)) inline uint32_t __fastcall UnitGetModuloFromSeed(D2See
 #ifndef D2_DEFINED_INLINE_0045c3e0
 #define D2_DEFINED_INLINE_0045c3e0
 __attribute__((noinline)) inline uint32_t __fastcall RandomRandomNumberSelector(D2SeedStrc * pSeed, uint32_t nModulo) {
-#ifdef D2_SEED_SELECTOR_LIMITED_ROLL
-    // codegen-chosen: the forced-inline limited roll keeps a multiply in each arm, as the copy at
-    // 0045c3e0 has; only the TU that copy comes from selects it, so no other TU's symbol phase moves
-    return D2_SeedRollLimited(pSeed, (int)nModulo);
-#else
-    uint32_t nSeedRoll;
-    if ((int)nModulo <= 0) {
-      return 0;
-    }
-    if (nModulo & nModulo - 1) {
-      nSeedRoll = D2_SeedRoll(pSeed);
-      return (uint32_t)(nSeedRoll % nModulo);
-    }
-
-    nSeedRoll = D2_SeedRoll(pSeed);
-    return nModulo - 1 & nSeedRoll;
-#endif
+    return D2_SeedRollLimited(pSeed, nModulo);
 }
 #endif // D2_DEFINED_INLINE_0045c3e0
 } // namespace D2Common::Seed
