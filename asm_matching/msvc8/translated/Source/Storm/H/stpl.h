@@ -420,6 +420,19 @@ inline TSList<T, TGetLink>* TSList<T, TGetLink>::CopyConstructor(TSList<T, TGetL
     return this;
 }
 
+// These nodes start with their link. A nonpositive next value marks the end of the list.
+template<class T, class TGetLink>
+inline void TSList<T, TGetLink>::UnlinkAll() {
+    while (true) {
+      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
+      if (!nNode) {
+        break;
+      }
+
+      ((TSLink<T>*)nNode)->Unlink();
+    }
+}
+
 // Destructor: unlinks every node, then the terminator unlinks itself (TSLink's destructor).
 template<class T, class TGetLink>
 inline void TSList<T, TGetLink>::Destructor() {
@@ -879,7 +892,6 @@ template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::LinkNode(CMDDEF * ptr, uint32
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::Next(CMDDEF * ptr);
 template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::UnlinkNode(CMDDEF * ptr);
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::RawNext(CMDDEF * ptr);
-template<> __declspec(noinline) inline void TSList<CMDDEF, TSGetLink<CMDDEF>>::UnlinkAll();
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags);
 template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::Clear();
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::DeleteNode(CMDDEF * ptr);
