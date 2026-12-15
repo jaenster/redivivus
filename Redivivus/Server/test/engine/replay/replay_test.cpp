@@ -45,6 +45,7 @@
 #include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Net/D2Net.h"
+#include "Source/D2Net/Src/Server.h"
 #include "Source/Fog/Src/LogManager.h"
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
@@ -546,9 +547,38 @@ void PerturbPlayer(Session & s) {
     s.pUnit->eUnitFlagsEx = (eD2UnitFlagsEx)((uint32_t)s.pUnit->eUnitFlagsEx ^ kPerturbValue);
 }
 
+// What a replay case changes outside its own games, given back when the case ends, so the cases
+// after it run as they would without it, in any order:
+//   - the shared globals (Replay::Game::SharedGlobals): the log sets the counters and the timer
+//     base before each frame and packet, and the case's games advance the game-token counter
+//     (QServerNextToken). With that counter left on, the next game made takes the second token
+//     slot while the first stays empty, and QServerGetFirstActiveGame, which reads the first
+//     slot only, finds no game. The token slots themselves are left as they are: a game frees
+//     its slot when it closes, and a game a failed case left open keeps it.
+//   - the send hook (Replay::Game::Network) and the clock capture (Replay::Clock), each released
+//     by its owner, released here too when a failed check ends the case first.
+struct ReplayIsolation {
+    ReplayIsolation() : m_pfnSend(D2Net::Game::Server::gpfnSendPacketHook) {
+        for (const Replay::SharedGlobal & g : Replay::Game::SharedGlobals()) {
+            if (g.sName != "gaQServerGameTokens") {
+                m_aSaved.emplace_back(g, std::vector<uint8_t>((const uint8_t *)g.pAddr, (const uint8_t *)g.pAddr + g.nSize));
+            }
+        }
+    }
+    ~ReplayIsolation() {
+        Replay::Clock::Stop();
+        D2Net::Game::Server::gpfnSendPacketHook = m_pfnSend;
+        for (const auto & t : m_aSaved) {
+            memcpy(t.first.pAddr, t.second.data(), t.first.nSize);
+        }
+    }
+    D2Net::Game::Server::SendPacketHook m_pfnSend;
+    std::vector<std::pair<Replay::SharedGlobal, std::vector<uint8_t>>> m_aSaved;
+};
+
 }  // namespace
 
-TEST_CASE("replay: the serializer's layout agrees with 1.14d") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: the serializer's layout agrees with 1.14d") {
     const Replay::Schema & S = Replay::GeneratedSchema();
     REQUIRE(S.nRoot >= 0);
     const Replay::RecordDesc & G = S.pRecords[S.nRoot];
@@ -584,7 +614,7 @@ TEST_CASE("replay: the serializer's layout agrees with 1.14d") {
 
 // The i686 layout the schema carries for reading a 32-bit log on another width (ReplayWidth.h):
 // the 1.14d offsets on every build, and on a 32-bit build the very layout the build itself has.
-TEST_CASE("replay: the schema's i686 layout is the 1.14d layout") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: the schema's i686 layout is the 1.14d layout") {
     const Replay::Schema & S = Replay::GeneratedSchema();
     REQUIRE(S.nRoot >= 0);
     const Replay::RecordDesc & G = S.pRecords[S.nRoot];
@@ -645,7 +675,7 @@ struct TreeHostScope {
 };
 
 // A function ID is the function's 1.14d Game.exe address: both ways through the generated table.
-TEST_CASE("replay: function IDs are 1.14d addresses") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: function IDs are 1.14d addresses") {
     TreeHostScope tHost;
     uint32_t n = 0;
     const Replay::FunctionName * a = Replay::Functions(&n);
@@ -666,7 +696,7 @@ TEST_CASE("replay: function IDs are 1.14d addresses") {
     CHECK(Replay::FunctionNameAt(0) == nullptr);
 }
 
-TEST_CASE("replay: a recorded session replays clean, and a changed field is reported and restored") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a recorded session replays clean, and a changed field is reported and restored") {
     ENGINE_TEST_REQUIRE_DATA();
     TreeHostScope tHost;
     uint32_t nFrames = 0;
@@ -748,7 +778,7 @@ TEST_CASE("replay: a recorded session replays clean, and a changed field is repo
     }
 }
 
-TEST_CASE("replay: a game restored from a log runs on with live input, and saves") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a game restored from a log runs on with live input, and saves") {
     ENGINE_TEST_REQUIRE_DATA();
     TreeHostScope tHost;
     uint32_t nFrames = 0;
@@ -852,7 +882,7 @@ static bool WriteBytes(const std::string & sPath, const std::vector<uint8_t> & a
 
 // A recorder whose process exits without closing the log, or is killed, leaves no end record: the
 // log is read to its last whole record, marked truncated, and replays to its last whole frame.
-TEST_CASE("replay: a log cut short is read as truncated and replays to its last whole frame") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log cut short is read as truncated and replays to its last whole frame") {
     ENGINE_TEST_REQUIRE_DATA();
     TreeHostScope tHost;
     uint32_t nFrames = 0;
@@ -1013,7 +1043,7 @@ struct OutsideRecorder : TreeRecorder {
 // is logged as an input before the next turn (kOutside) and written into the replay's game there:
 // the replay is green. A replay that leaves the outside writes out differs from the frame of the
 // first one on, in that cell.
-TEST_CASE("replay: a write from outside the server between frames is logged and replayed") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a write from outside the server between frames is logged and replayed") {
     ENGINE_TEST_REQUIRE_DATA();
     TreeHostScope tHost;
     uint32_t nFrames = 0;
@@ -1220,7 +1250,7 @@ struct StaleRecorder : TreeRecorder {
 // A turn that takes packets and runs no frame may free what the last snapshot holds: its end walks
 // the game again instead of reading the snapshot's windows, stops checking the one that is gone, and
 // the turns after it read only live memory. Read through the snapshot, the freed pages fault.
-TEST_CASE("replay: a turn of packets only that frees a window is walked again, not read") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a turn of packets only that frees a window is walked again, not read") {
     ENGINE_TEST_REQUIRE_DATA();
     TreeHostScope tHost;
     gtStale = StaleStats();
@@ -1252,7 +1282,7 @@ TEST_CASE("replay: a turn of packets only that frees a window is walked again, n
 // tiles without filling the tail. The fourth recording of the original stopped on such a value:
 // the walk followed it as a link. A roof tile grown the same way and left holding an address
 // nothing maps is written as a pointer to nothing found, not read.
-TEST_CASE("replay: a roof tile's coord-list pointer is written, not followed") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a roof tile's coord-list pointer is written, not followed") {
     ENGINE_TEST_REQUIRE_DATA();
     TreeHostScope tHost;
     Session s;
@@ -1285,7 +1315,7 @@ TEST_CASE("replay: a roof tile's coord-list pointer is written, not followed") {
 
 // The flush after a frame sends each queued list; a send that fails is not sent (no outgoing
 // record), the game keeps the list and counts the failure, and its next flush sends it.
-TEST_CASE("replay: a send that fails is no outgoing packet, and the next flush sends the list") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a send that fails is no outgoing packet, and the next flush sends the list") {
     ENGINE_TEST_REQUIRE_DATA();
     TreeHostScope tHost;
     Session s;
@@ -1326,7 +1356,7 @@ TEST_CASE("replay: a send that fails is no outgoing packet, and the next flush s
 
 // The clock reads a recording logs and a replay serves are server code's (ReplayClock.h): the
 // same set the 1.14d recorder logs from Game.exe.
-TEST_CASE("replay: only the clock reads of server code are captured") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: only the clock reads of server code are captured") {
     if (!Replay::Clock::Available()) {
         MESSAGE("replay: no clock capture in this build");
         return;
@@ -1499,7 +1529,7 @@ struct DllRecorder {
 // same records in the same order (the shared globals and the clock reads aside), the same inputs
 // and the same frame-zero objects, and the DLL's log replays clean (with no clock capture, but for
 // the fields the live clock fed).
-TEST_CASE("replay: the recorder DLL records what the tree's recorder records") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: the recorder DLL records what the tree's recorder records") {
     ENGINE_TEST_REQUIRE_DATA();
     TreeHostScope tHost;
     uint32_t nFrames = 0, nDllFrames = 0;
@@ -1589,7 +1619,7 @@ TEST_CASE("replay: the recorder DLL records what the tree's recorder records") {
 // Charon takes frame zero at the end of a server turn, before it has marked any turn start; the
 // client's act load that follows reads the clock through D2Common. A turn end marks the host as
 // one that marks turns: those reads are counted, not logged, and the next turn's are logged.
-TEST_CASE("replay: the recorder DLL logs no clock read after a turn end, before the first turn start") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: the recorder DLL logs no clock read after a turn end, before the first turn start") {
     ENGINE_TEST_REQUIRE_DATA();
     TreeHostScope tHost;
     const std::string sPath = LogPath("dll-turn-end");
@@ -1687,7 +1717,7 @@ void Count(std::map<std::string, Cause> & t, const std::string & sKey, uint32_t 
 // (ReplayWidth.h).
 // REDIVIVUS_ORIGINAL_REPLAY_FRAMES limits the frames; REDIVIVUS_ORIGINAL_REPLAY_REPORT names a file
 // for the full report (the mismatches by cause, the first frames in full).
-TEST_CASE("replay: a log recorded from the original Game.exe") {
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Game.exe") {
     TreeHostScope tHost;
     const char * szLog = getenv("REDIVIVUS_ORIGINAL_REPLAY");
     if (!szLog || !*szLog) {
