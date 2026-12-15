@@ -289,18 +289,19 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t * pnOut) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pTree);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pTree);
     D2_CHECKS_ASSUME_(pTree);
-    D2_CHECK(*pTree != '\0');
+    STORM_CHECK(nArgsValid, *pTree != '\0');
     D2_CHECKS_ASSUME_(*pTree != '\0');
-    D2_CHECK(pKey);
+    STORM_CHECK(nArgsValid, pKey);
     D2_CHECKS_ASSUME_(pKey);
-    D2_CHECK(*pKey != '\0');
+    STORM_CHECK(nArgsValid, *pKey != '\0');
     D2_CHECKS_ASSUME_(*pKey != '\0');
-    D2_CHECK(pnOut);
-    D2_CHECKS_ASSUME_(pnOut);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, pnOut);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     DWORD dwType;
     char szBuffer[256];
     DWORD dwDataLen;
