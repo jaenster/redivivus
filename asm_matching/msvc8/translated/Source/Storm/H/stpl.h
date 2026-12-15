@@ -780,7 +780,7 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New
 
 // TSHashTable<SGAMEDATA, HASHKEY_NONE>
 template<> inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::InternalClear(int32_t bUnlinkOnly);
-template<> __declspec(noinline) inline TSHashTable<SGAMEDATA, HASHKEY_NONE>::~TSHashTable();
+template<> inline TSHashTable<SGAMEDATA, HASHKEY_NONE>::~TSHashTable();
 // @blizzard TSHashTable<SGAMEDATA,HASHKEY_NONE>::InternalDelete (STORM.H)
 template<> inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::InternalDelete(::SGAMEDATA * pNode);
 // @blizzard TSHashTable<SGAMEDATA,HASHKEY_NONE>::InternalNew (STORM.H)
