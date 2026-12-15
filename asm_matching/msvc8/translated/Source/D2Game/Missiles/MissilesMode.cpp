@@ -5126,7 +5126,6 @@ int __fastcall SrvDoFuncFrozenOrb(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Per-tick server update: implements a spiral/curving path. While remainingFrames &lt; Param1, every Param2 ticks it adds (TargetX−TargetY)/2 and (TargetX+TargetY)/2 offsets to the missile's current position, recalculates the dynamic path to the new SP1, and reduces the stored direction deltas. Delegates to SrvDoFunc_001 each tick.
 // 1.14d mac: 001ce22f
 int __fastcall SrvDoFuncFrozenOrbNova(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int nMissileClassId;
     D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissilesTxt) {
       return 2;
