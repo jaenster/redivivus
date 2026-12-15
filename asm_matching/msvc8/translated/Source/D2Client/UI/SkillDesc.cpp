@@ -2826,17 +2826,15 @@ static int __stdcall sFormatMissileDamage(uint16_t wDmgTypeStringId, uint16_t * 
       wszNumBuf[iFill] = L'\0';
     }
 
-    if (!nMinDamage) {
-      if (!nMaxDamage) {
-        return 0;
-      }
-    } else if (nMinDamage == nMaxDamage) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormattedA, "%d", nMinDamage);
-      goto append_damage_line;
+    if (!nMinDamage && !nMaxDamage) {
+      return 0;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormattedA, "%d-%d", nMinDamage, nMaxDamage);
-    append_damage_line:
+    if (nMinDamage == nMaxDamage) {
+      wsprintfA(szFormattedA, "%d", nMinDamage);
+    } else {
+      wsprintfA(szFormattedA, "%d-%d", nMinDamage, nMaxDamage);
+    }
     D2Lang::toUnicode(wszNumBuf, szFormattedA, _countof(wszNumBuf));
     uint16_t* pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x10e2);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
