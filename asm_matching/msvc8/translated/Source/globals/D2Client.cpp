@@ -1387,10 +1387,6 @@ D2UnitStrc * ServerSideUnitHashTables[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideU
 // Initialized scalars
 // =============================================================================
 
-D2UnitStrc * ClientSideUnitHashTables_1__0_[6][128] = {0}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_1__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_1__0_");
-D2UnitStrc * ClientSideUnitHashTables_1__1_[6][128] = {0}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_1__1_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_1__1_");
-D2UnitStrc * ClientSideUnitHashTables_2__0_[6][128] = {0}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_2__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_2__0_");
-D2UnitStrc * ClientSideUnitHashTables_3__0_[6][128] = {0}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_3__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_3__0_");
 D2UnitStrc * ServerSideUnitHashTables_0__1_[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_0__1_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_0__1_");
 D2UnitStrc * ServerSideUnitHashTables_1__0_[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_1__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_1__0_");
 D2UnitStrc * ServerSideUnitHashTables_1__1_[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_1__1_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_1__1_");
