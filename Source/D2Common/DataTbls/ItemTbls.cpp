@@ -621,14 +621,14 @@ void __fastcall AllocTxtRareAffixes(D2PoolManagerStrc * pMemory) {
       {"etype4", FIELDTYPE_CODE_SHORT, 0, 0x24, &MonsterTbls::sgtDataTable.pTxtItemTypesLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    void* pTxtRareSuffixTmp = DataTbls::CompileTxt(pMemory, "raresuffix", rareaffixes, &nTxtRareSuffixSize, 0x48);
-    void* pTxtRarePrefixTmp = DataTbls::CompileTxt(pMemory, "rareprefix", rareaffixes, &nTxtRarePrefixSize, 0x48);
+    void* pTxtRareSuffixTmp = DataTbls::CompileTxt(pMemory, "raresuffix", rareaffixes, &nTxtRareSuffixSize, sizeof(D2RareAffixTxt));
+    void* pTxtRarePrefixTmp = DataTbls::CompileTxt(pMemory, "rareprefix", rareaffixes, &nTxtRarePrefixSize, sizeof(D2RareAffixTxt));
     gsRareAffixTable.nSize = nTxtRareSuffixSize + nTxtRarePrefixSize;
-    gsRareAffixTable.pTable = (D2RareAffixTxt*)D2_ALLOC_POOL_AT(nullptr, gsRareAffixTable.nSize * 0x48, ".\\DATATBLS\\ItemTbls.cpp", 0x2f4);
+    gsRareAffixTable.pTable = (D2RareAffixTxt*)D2_ALLOC_POOL_AT(nullptr, gsRareAffixTable.nSize * sizeof(D2RareAffixTxt), ".\\DATATBLS\\ItemTbls.cpp", 0x2f4);
     gsRareAffixTable.pSuffixStart = gsRareAffixTable.pTable;
-    memcpy(gsRareAffixTable.pTable, pTxtRareSuffixTmp, nTxtRareSuffixSize * 0x48);
+    memcpy(gsRareAffixTable.pTable, pTxtRareSuffixTmp, nTxtRareSuffixSize * sizeof(D2RareAffixTxt));
     gsRareAffixTable.pPrefixStart = gsRareAffixTable.pSuffixStart + nTxtRareSuffixSize;
-    memcpy(gsRareAffixTable.pPrefixStart, pTxtRarePrefixTmp, nTxtRarePrefixSize * 0x48);
+    memcpy(gsRareAffixTable.pPrefixStart, pTxtRarePrefixTmp, nTxtRarePrefixSize * sizeof(D2RareAffixTxt));
     DataTbls::UnloadBin(pTxtRareSuffixTmp);
     DataTbls::UnloadBin(pTxtRarePrefixTmp);
     uint16_t* pStringOut = 0;
@@ -636,10 +636,6 @@ void __fastcall AllocTxtRareAffixes(D2PoolManagerStrc * pMemory) {
       gsRareAffixTable.pTable[nIdx].wNameStrId = D2Lang::StrTable::strtable::FindString((uint8_t*)&gsRareAffixTable.pTable[nIdx].name[0], &pStringOut);
     }
 }
-
-// codegen-chosen: 16 more declarations bring the symbol phase back to where it was ahead of the loaders,
-// so the functions below compile as before
-enum ItemTblsSymbolPhaseRestore { ITEMTBLS_PHASE_RESTORE_0, ITEMTBLS_PHASE_RESTORE_1, ITEMTBLS_PHASE_RESTORE_2, ITEMTBLS_PHASE_RESTORE_3, ITEMTBLS_PHASE_RESTORE_4, ITEMTBLS_PHASE_RESTORE_5, ITEMTBLS_PHASE_RESTORE_6, ITEMTBLS_PHASE_RESTORE_7, ITEMTBLS_PHASE_RESTORE_8, ITEMTBLS_PHASE_RESTORE_9, ITEMTBLS_PHASE_RESTORE_10, ITEMTBLS_PHASE_RESTORE_11, ITEMTBLS_PHASE_RESTORE_12, ITEMTBLS_PHASE_RESTORE_13, ITEMTBLS_PHASE_RESTORE_14 };
 
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00143209
