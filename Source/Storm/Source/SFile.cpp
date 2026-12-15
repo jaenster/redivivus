@@ -2918,35 +2918,6 @@ void __fastcall CloseAllOpenFiles1I(D2ArchiveStrc * pArchive) {
     pArchive->pNext = 0;
 }
 
-} // namespace Storm::Source::SFile
-
-struct AUDIOSTREAM;
-
-// TSList<AUDIOSTREAM>::UnlinkAll on the audio stream list. T from the 1997 SFILE.CPP list
-// LIST(AUDIOSTREAM) s_streamlist and the 1.14d delete tag .?AUAUDIOSTREAM@@.
-template<> __attribute__((noinline)) inline void TSList<AUDIOSTREAM, TSGetLink<AUDIOSTREAM>>::UnlinkAll() {
-    TSLink<::AUDIOSTREAM>** ppPrevSlot;
-    TSLink<::AUDIOSTREAM>* pNode;
-    while (true) {
-      TSLink<::AUDIOSTREAM>* pNextNode;
-      pNode = (intptr_t)(TSLink<::AUDIOSTREAM>*)this->m_terminator.m_next > 0 ? (TSLink<::AUDIOSTREAM>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<::AUDIOSTREAM>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-namespace Storm::Source::SFile {
-
 StormLinkStrc * __fastcall TSLinkConstruct8(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
@@ -3065,6 +3036,8 @@ struct TSLinkedNode {
     }
 };
 
+// The 1997 SFILE.CPP list LIST(AUDIOSTREAM) s_streamlist and the 1.14d delete tag
+// .?AUAUDIOSTREAM@@ identify the audio stream list's element.
 // AUDIOSTREAM: same layout as D2StormAudioStreamRec, which the rest of Storm uses.
 struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM> {
     D2MPQFileStrc* pMpqFile;
