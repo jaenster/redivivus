@@ -1091,9 +1091,11 @@ char * __stdcall SStrChr(char * szText, char cTarget) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_FindLastChar
 char * __stdcall SStrChrR(char * szText, char cTarget) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     char* pLastMatch = 0;
     char cCur = *szText;
     while (cCur != '\0') {
