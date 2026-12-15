@@ -473,7 +473,7 @@ static inline uint32_t sFormatDamageRangeWithCalc(int32_t bPrefixSign, int32_t n
     return 1;
 }
 
-static void __stdcall FormatDecimalRange(uint16_t * wszText, int32_t bPrefixSign, int32_t nMinInt, int32_t nMinFrac, int32_t nMaxInt, int32_t nMaxFrac) {
+static inline void __stdcall FormatDecimalRange(uint16_t * wszText, int32_t bPrefixSign, int32_t nMinInt, int32_t nMinFrac, int32_t nMaxInt, int32_t nMaxFrac) {
     char szBuf[32];
     if (bPrefixSign) {
       wsprintfA(szBuf, "+%d.%d-%d.%d", nMinInt, nMinFrac, nMaxInt, nMaxFrac);
@@ -532,34 +532,25 @@ static BOOL __stdcall sFormatRangeWithStrings(uint16_t * wszText, uint16_t nStat
 static int __stdcall sFormatRangeDivided(uint16_t * wszText, uint16_t nMinLabel, uint16_t nMaxLabel, uint32_t nMinValue, int32_t nDivisor, uint32_t nMaxValue) {
     uint16_t* pWszLabel;
     uint16_t wszNumBuf[32];
-    char szBuf[32];
     for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
-    int nMaxInt;
-    nMaxInt = (int)nMaxValue / 256;
-    uint32_t nFrac;
-    nFrac = (int)nMaxValue % 256;
-    int nMaxFrac;
-    nMaxFrac = (int)(nFrac * nDivisor) / 256;
-    int nMinInt;
-    nMinInt = (int)nMinValue / 256;
+    const int nMaxInt = (int)nMaxValue / 256;
+    uint32_t nFrac = (int)nMaxValue % 256;
+    const int nMaxFrac = (int)(nFrac * nDivisor) / 256;
+    const int nMinInt = (int)nMinValue / 256;
     nFrac = (int)nMinValue % 256;
-    int nMinFrac;
-    nMinFrac = (int)(nFrac * nDivisor) / 256;
-    if (!nMaxInt && !nMinInt) {
-      if (!nMaxFrac && !nMinFrac) {
-        return 0;
-      }
-    } else if (!nMaxFrac && !nMinFrac) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuf, "%d-%d", nMaxInt, nMinInt);
-      goto append_range_line;
+    const int nMinFrac = (int)(nFrac * nDivisor) / 256;
+    if (!nMaxInt && !nMinInt && !nMaxFrac && !nMinFrac) {
+      return 0;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuf, "%d.%d-%d.%d", nMaxInt, nMaxFrac, nMinInt, nMinFrac);
-    append_range_line:
-    D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
+    if (nMaxFrac || nMinFrac) {
+      FormatDecimalRange(wszNumBuf, FALSE, nMaxInt, nMaxFrac, nMinInt, nMinFrac);
+    } else {
+      sFormatDamageRange(FALSE, wszNumBuf, FALSE, nMaxInt, nMinInt);
+    }
     if (nMinLabel != 0x1506) {
       pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nMinLabel);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
@@ -4416,7 +4407,6 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, nParam1, 0);
 }
 
-static void * keep_004e7610 = (0 ? (FormatDecimalRange(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004e83b0 = (0 ? (AppendLongDescription(*(eD2Skills *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004ed530 = (0 ? (IsSkillGrantedOnly(*(D2UnitStrc * *)0, *(eD2Skills *)0), (void *)0) : (void *)0);
 
