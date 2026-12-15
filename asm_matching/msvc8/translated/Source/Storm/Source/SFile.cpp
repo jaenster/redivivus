@@ -4606,10 +4606,16 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
 // @sourcefile .\SOURCE\SFILE.CPP
 // 1.14d mac: 00013c35
 uint32_t __stdcall SFileLoadFileEx2(D2ArchiveStrc * pArchive, char * pFileHandle, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nExtraPadBytes, uint32_t nSearchScope, LPOVERLAPPED nReadCtx, int nReadFlags) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pFileHandle);
-    D2_CHECK_BLANK(ppOutBuffer, *ppOutBuffer = 0);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pFileHandle);
+    if (ppOutBuffer) {
+      *ppOutBuffer = 0;
+    } else {
+      nArgsValid = 0;
+    }
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (pdwOutSize) {
       *pdwOutSize = 0;
     }
