@@ -4605,7 +4605,7 @@ void __stdcall ResetFecharPalette() {
 }
 
 // 1.14d mac: 002c42a3
-inline D2ControlStrc * __fastcall FormsCreateAnyFormFromList(int32_t nFormIndex) {
+D2_INLINE D2ControlStrc * __fastcall FormsCreateAnyFormFromList(int32_t nFormIndex) {
     if (FORMS_nListCount >= 0x40) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
       exit(-1);
