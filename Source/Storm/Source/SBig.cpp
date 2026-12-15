@@ -65,7 +65,7 @@ namespace Storm::Source::SBig {
 // @module-history Pass 5 established the module (contiguous SBig.cpp COMDAT run 00420eb0-00421d80, moved out of D2Client::WindowHandle with a mechanical WND_ -> SBIG_ prefix swap, tail unverified). Pass 6 bound 35 of the 45 tails to oracle template methods; this one is among the 10 it did not.
 // @oracle-negative Pass 6 examined this and found NO oracle counterpart and no usable fingerprint. The oracle emits no matching symbol. Name left exactly as pass 5 left it; the tail is unverified. Do not upgrade it to a TS* method name without new evidence.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer, not a bitset. Chunk cap = 256/sizeof(element).
-__attribute__((noinline)) static uint32_t __stdcall AccumulatorAddWithCarry(ULONGLONG ullAddend, uint64_t * pnAccum) {
+static uint32_t __stdcall AccumulatorAddWithCarry(ULONGLONG ullAddend, uint64_t * pnAccum) {
     *pnAccum += ullAddend;
     const uint64_t ullCarry = *pnAccum < ullAddend ? 1ULL : 0ULL;
     const uint32_t uLow = (uint32_t)*pnAccum;
