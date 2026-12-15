@@ -381,21 +381,16 @@ union D2CofTokenStrc {
     char szToken[4];
 };
 
-// Blanks the padding spaces of the three tokens into szType, szMode and szWeapon and writes the
-// COF name (or, with bBuildFullPath, its path under szDir) into szOutCofPath.
-static D2_FORCEINLINE void COMPOSIT_WriteCofPath(LPSTR szOutCofPath, D2CofTokenStrc tType, D2CofTokenStrc tMode, const D2CofTokenStrc* pWeapon, const char* szDir, int32_t bBuildFullPath, char* szWeapon, char* szType, char* szMode) {
-    szWeapon[0] = pWeapon->szToken[0] == ' ' ? 0 : pWeapon->szToken[0];
-    szWeapon[1] = pWeapon->szToken[1] == ' ' ? 0 : pWeapon->szToken[1];
-    szWeapon[2] = pWeapon->szToken[2] == ' ' ? 0 : pWeapon->szToken[2];
-    szWeapon[3] = '\0';
-    szType[0] = tType.szToken[0] == ' ' ? 0 : tType.szToken[0];
-    szType[1] = tType.szToken[1] == ' ' ? 0 : tType.szToken[1];
-    szType[2] = tType.szToken[2] == ' ' ? 0 : tType.szToken[2];
-    szType[3] = '\0';
-    szMode[0] = tMode.szToken[0] == ' ' ? 0 : tMode.szToken[0];
-    szMode[1] = tMode.szToken[1] == ' ' ? 0 : tMode.szToken[1];
-    szMode[2] = tMode.szToken[2] == ' ' ? 0 : tMode.szToken[2];
-    szMode[3] = '\0';
+// Turn the first three bytes of a space-padded COF token into a string.
+static inline void sCopyCofToken(char (&szText)[4], const char* szToken) {
+    szText[0] = szToken[0] == ' ' ? '\0' : szToken[0];
+    szText[1] = szToken[1] == ' ' ? '\0' : szToken[1];
+    szText[2] = szToken[2] == ' ' ? '\0' : szToken[2];
+    szText[3] = '\0';
+}
+
+// Writes the COF name alone or its full path in the unit's directory.
+static inline void sWriteCofPath(LPSTR szOutCofPath, const char* szDir, int32_t bBuildFullPath, const char* szType, const char* szMode, const char* szWeapon) {
     if (bBuildFullPath) {
       wsprintfA(szOutCofPath, "%s\\%s\\COF\\%s%s%s.COF", szDir, szType, szType, szMode, szWeapon);
     } else {
@@ -403,7 +398,7 @@ static D2_FORCEINLINE void COMPOSIT_WriteCofPath(LPSTR szOutCofPath, D2CofTokenS
     }
 }
 
-// Builds the .COF animation filename for a composite-rendered unit (player/monster/object) into szOutCofPath via wsprintfA. Selects the type token, mode token and weapon-class token based on nCompType: 0=player (plrtype/plrmode txt tokens, plus weapon-class resolution and player composite overrides), 1=monster (monstats Code + monmode token, compositeDeath flag handling, monster overrides), 2=object (objtype/objmode tokens). Each 4-char token is space-stripped (0x20 bytes blanked). Calls ResolveWeaponClass to fill *pOutWeaponClass (the hth/1hs/2hs etc. weapon-class code). bBuildFullPath selects a directory-prefixed format string vs a bare one. pInventory supplies equipped-weapon info for class resolution. Writes the path string; no return.
+// Builds the .COF animation filename for a composite-rendered unit (player/monster/object) into szOutCofPath via wsprintfA. Selects the type token, mode token and weapon-class token based on nCompType: 0=player (plrtype/plrmode txt tokens, plus weapon-class resolution and player composite overrides), 1=monster (monstats Code + monmode token, compositeDeath flag handling, monster overrides), 2=object (objtype/objmode tokens). The first three characters of each token supply the name. Calls ResolveWeaponClass to fill *pOutWeaponClass (the hth/1hs/2hs etc. weapon-class code). bBuildFullPath selects a directory-prefixed format string vs a bare one. pInventory supplies equipped-weapon info for class resolution. Writes the path string; no return.
 // 1.14d mac: 00138fd4
 void __stdcall BuildCofPath(D2UnitStrc * pUnit, uint32_t nPlrClass, uint32_t nItemCode, uint32_t nCompType, D2InventoryStrc * pInventory, LPSTR szOutCofPath, int32_t * pOutWeaponClass, int32_t bBuildFullPath, uint32_t bSpecialHandling) {
     // Static local variables (originally global data)
@@ -457,7 +452,10 @@ void __stdcall BuildCofPath(D2UnitStrc * pUnit, uint32_t nPlrClass, uint32_t nIt
           *pOutWeaponClass = 0x20687468;
         }
 
-        COMPOSIT_WriteCofPath(szOutCofPath, tType, tMode, (const D2CofTokenStrc*)pOutWeaponClass, "DATA\\GLOBAL\\CHARS", bBuildFullPath, szWeapon, szType, szMode);
+        sCopyCofToken(szWeapon, (const char*)pOutWeaponClass);
+        sCopyCofToken(szType, tType.szToken);
+        sCopyCofToken(szMode, tMode.szToken);
+        sWriteCofPath(szOutCofPath, "DATA\\GLOBAL\\CHARS", bBuildFullPath, szType, szMode, szWeapon);
         return;
       }
       case UNIT_MONSTER: {
@@ -487,7 +485,10 @@ void __stdcall BuildCofPath(D2UnitStrc * pUnit, uint32_t nPlrClass, uint32_t nIt
           }
         }
 
-        COMPOSIT_WriteCofPath(szOutCofPath, tType, tMode, (const D2CofTokenStrc*)pOutWeaponClass, "DATA\\GLOBAL\\MONSTERS", bBuildFullPath, szWeapon, szType, szMode);
+        sCopyCofToken(szWeapon, (const char*)pOutWeaponClass);
+        sCopyCofToken(szType, tType.szToken);
+        sCopyCofToken(szMode, tMode.szToken);
+        sWriteCofPath(szOutCofPath, "DATA\\GLOBAL\\MONSTERS", bBuildFullPath, szType, szMode, szWeapon);
         return;
       }
       case UNIT_OBJECT: {
@@ -501,7 +502,10 @@ void __stdcall BuildCofPath(D2UnitStrc * pUnit, uint32_t nPlrClass, uint32_t nIt
         return;
     }
 
-    COMPOSIT_WriteCofPath(szOutCofPath, tType, tMode, (const D2CofTokenStrc*)pOutWeaponClass, "DATA\\GLOBAL\\OBJECTS", bBuildFullPath, szObjWeapon, szObjType, szObjMode);
+    sCopyCofToken(szObjWeapon, (const char*)pOutWeaponClass);
+    sCopyCofToken(szObjType, tType.szToken);
+    sCopyCofToken(szObjMode, tMode.szToken);
+    sWriteCofPath(szOutCofPath, "DATA\\GLOBAL\\OBJECTS", bBuildFullPath, szObjType, szObjMode, szObjWeapon);
 }
 
 // @sourcefile .\COMPOSIT\Composit.cpp
