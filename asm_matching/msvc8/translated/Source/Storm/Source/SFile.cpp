@@ -3706,9 +3706,11 @@ static inline void ReleaseFileRecord(D2MPQFileStrc * pFile) {
 
 // @blizzard IssueRequest (SFILE.CPP)
 static D2StormAsyncOpStrc * __stdcall IssueRequest(D2MPQFileStrc * pMPQFile, uint32_t nFileOffset, void * pChunkWritePtr, void * pReadBufferBase, IDirectSoundBuffer * pStream, uint32_t pUserCtx2, D2StormAudioStreamRec * pParentStream, uint32_t nChunkSize, int32_t nTimeoutMs, uint32_t bUrgent, HANDLE hCompletionEvent, uint32_t bQueueImmediately, int32_t bIsLastChunk, D2StormAsyncCompletionStrc * pCompletion) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pChunkWritePtr || pStream);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pChunkWritePtr || pStream);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     D2StormAsyncOpStrc* pRequest;
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
