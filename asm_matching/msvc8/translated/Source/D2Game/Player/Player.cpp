@@ -203,8 +203,6 @@ void __fastcall MoveToLocationWithTimeout(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // @sourcefile .\PLAYER\Player.cpp
 // 1.14d mac: 001f763d
 static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t nParam, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    int32_t nErrorLine;
-    int bItemPlaced;
     if (!pUnit2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
       exit(-1);
@@ -216,9 +214,9 @@ static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t nPa
 
     if (pUnit2) {
       D2Common::ITEMS::Items::SetItemDataPage(pUnit2, INVPAGE_INVENTORY);
-      nErrorLine = UnitGetId(pUnit2);
-      bItemPlaced = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, nErrorLine, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2), nParam, 1, 0);
-      return (uint32_t)(bItemPlaced != 0);
+      return ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit2),
+          D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2),
+          nParam, 1, 0) != 0;
     }
 
     return 0;
