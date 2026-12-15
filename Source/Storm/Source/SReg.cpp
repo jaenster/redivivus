@@ -4,6 +4,7 @@
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SSTR.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/Storm/ParameterChecks.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -17,12 +18,13 @@ namespace Storm::Source::SReg {
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 BOOL __stdcall SRegGetBaseKey(uint8_t byFlags, char * szText, int32_t nBufSize) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
     D2_CHECKS_ASSUME_(szText);
-    D2_CHECK(nBufSize);
-    D2_CHECKS_ASSUME_(nBufSize);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, nBufSize);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (byFlags & 2) {
       SSTR::SStrCopy(szText, "Software\\Battle.net\\", nBufSize);
     } else {

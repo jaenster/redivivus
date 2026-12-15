@@ -802,25 +802,23 @@ static inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset)
 #define D2_CONTEXT_X87_AREA(c) ((c).FloatSave.RegisterArea)
 #endif
 
-// A parameter-check block (see param-check-block.ts): every D2_CHECK ANDs an all-ones or zero
-// mask into one accumulator, all checks are evaluated, and one test of it runs the failure arm.
-// VC8 compiles a check to neg/sbb and the accumulation to and; with the assumption after the block
-// it lays the block out as the original does. Other compilers need no assumption.
-#if defined(_MSC_VER)
+// Only VC8 needs the range information for the original instruction order.
+// An optimizer that propagates it backwards can discard the error path.
+#if defined(_MSC_VER) && _MSC_VER == 1400
 #define D2_CHECKS_ASSUME_(c) __assume(c)
-#else
-#define D2_CHECKS_ASSUME_(c) ((void)0)
-#endif
-
-// A value-range fact for the optimiser, where VC8 needs it to lay a function out as the original.
-// Other compilers need no assumption.
-#if defined(_MSC_VER)
 #define D2_ASSUME(c) __assume(c)
 #else
+#define D2_CHECKS_ASSUME_(c) ((void)0)
 #define D2_ASSUME(c) ((void)0)
 #endif
+
+#if defined(_MSC_VER) && _MSC_VER == 1400
 #define D2_CHECKS_BEGIN do { int d2Checks_ = -1
 #define D2_CHECK(c) d2Checks_ &= (c) ? -1 : 0
+#else
+#define D2_CHECKS_BEGIN do { bool d2Checks_ = true
+#define D2_CHECK(c) d2Checks_ = d2Checks_ && (c)
+#endif
 #define D2_CHECKS_END(fail, r) if (!d2Checks_) { fail; return r; } D2_CHECKS_ASSUME_(d2Checks_); } while (0)
 #define D2_CHECKS_END_VOID(fail) if (!d2Checks_) { fail; return; } D2_CHECKS_ASSUME_(d2Checks_); } while (0)
 // The end without the assumption. VC8 then tests the last mask against the accumulator (test, not and),
