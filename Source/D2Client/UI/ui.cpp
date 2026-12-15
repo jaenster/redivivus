@@ -5821,20 +5821,15 @@ void __stdcall InitUI() {
 
 // 1.14d mac: 000f5410
 void __stdcall FreeDraw() {
-    BOOL bWasGameUiOpen = GFX_bShowUIFlag.Game;
-    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    if (bIsExpansion) {
+    const BOOL bWasGameUiOpen = GFX_bShowUIFlag.Game;
+    if (Fog::D2CheckExpansionGame()) {
       GAME::Game::CheckExpansion();
     }
-    if (gnUIFlagCount != 0x26) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
-      exit(-1);
-    }
-
+    ui::sHandleKeyInputAndDismiss(UI_RESET, UI_GAME);
     UNIT::Player::GetPlayerUnitUI();
     GFX_bShowUIFlag.Game = 0;
     if (bWasGameUiOpen) {
-      _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitDrawMouseDown, 4);
+      ui::UnregisterHandlersForPanel(UI_GAME);
     }
 
     Cursor::GetMouseX();
