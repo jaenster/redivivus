@@ -17,7 +17,6 @@ INLINE = (
     "?DEBUG_ReadDebugDirectoryEntry@",
     "?StackTraceSymbolsReady@",
     "??0CDbgHelpLock@NDebugHelp@crashy@@QAE@P",
-    "?DebuggerAttached@",
 )
 
 

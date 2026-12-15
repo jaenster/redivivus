@@ -1,15 +1,10 @@
 // crashy src/win/BlizzardError.cpp: the process and thread queries of the error path.
-// 1.14d 004013a0-00401685; the functions are in 1.14d address order.
+// 1.14d 004013c0-00401685; the functions are in 1.14d address order.
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
 #if defined(_WIN32)
 namespace crashy {
-
-uint32_t __stdcall IsDebuggerPresent() {
-    BOOL bPresent = ::IsDebuggerPresent();
-    return (uint32_t)(bPresent == 1);
-}
 
 // @wasnamed TerminateProcess - named after the Win32 API it calls; the body read as infinite recursion.
 // @evidence PUSH ECX; CALL GetCurrentProcess [0x006cc13c]; PUSH EAX; CALL TerminateProcess [0x006cc274].

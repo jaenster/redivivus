@@ -1,5 +1,6 @@
 // crashy src/win/DebugHelp.cpp: the dbghelp wrappers (NDebugHelp) and the minidump writer.
-// 1.14d 00401a70-00402b55 (00401a40 and 00401a60 are the lock of src/win/DbgHelpLock.h), and the unwind handlers at 006ca570-006ca6ea; the functions are in 1.14d address order.
+// Debugger query (004013a0), lock and dbghelp calls (00401a40-00402b55)
+// and their exception handlers (006ca570-006ca6ea).
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
@@ -69,6 +70,14 @@ static HANDLE hDebugThread; D2_STATIC_GUARD_BSS(hDebugThread, "hDebugThread");
 static DWORD dwDebugThreadId; D2_STATIC_GUARD_BSS(dwDebugThreadId, "dwDebugThreadId");
 
 #if defined(_WIN32)
+namespace crashy {
+
+D2_INLINE uint32_t __stdcall IsDebuggerPresent() {
+    return ::IsDebuggerPresent() == 1;
+}
+
+} // namespace crashy
+
 // 00401a30 is not a crashy function: it is <string.h>'s inline C++ overload
 // strrchr(char *, int), the COMDAT every object that calls strrchr on a char * emits.
 // crashy is built /GL, and link.exe takes the copy of an ordinary object over the code
@@ -77,15 +86,9 @@ static DWORD dwDebugThreadId; D2_STATIC_GUARD_BSS(dwDebugThreadId, "dwDebugThrea
 
 namespace crashy::NDebugHelp {
 
-// Whether a debugger is attached to the process; DebuggerSetThreadName and Initialize ask it.
-// codegen-chosen: one helper for the two queries, which puts DebuggerSetThreadName's SEH scope
-// table (00702290) after the lock holders' EH records, as the original's /LTCG link orders them
-inline BOOL DebuggerAttached() { return ::IsDebuggerPresent(); }
-
 void __stdcall DebuggerSetThreadName() {
     void* pSavedEsp;
-    BOOL bDebuggerPresent = DebuggerAttached();
-    if (bDebuggerPresent == 1) {
+    if (crashy::IsDebuggerPresent()) {
       THREADNAME_INFO tThreadNameInfo;
       tThreadNameInfo.dwType = 0x1000;
       tThreadNameInfo.szName = "MiniDump Thread";
@@ -540,8 +543,7 @@ void __stdcall Initialize() {
     /* LPCWSTR lpName for CreateEventW */ /* BOOL bInitialState for CreateEventW */ /* BOOL bManualReset for CreateEventW */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventW */ hCrashDumpRequestEvent = CreateEventW((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCWSTR)0x0);
     /* LPCWSTR lpName for CreateEventW */ /* BOOL bInitialState for CreateEventW */ /* BOOL bManualReset for CreateEventW */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventW */ hCrashDumpCompleteEvent = CreateEventW((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCWSTR)0x0);
     /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hDebugThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0x40000, (LPTHREAD_START_ROUTINE)MiniDumpThreadProc, (LPVOID)0x0, 0x10000, &dwDebugThreadId);
-    BOOL bDebuggerPresent = DebuggerAttached();
-    bEnableCrashDumps = bDebuggerPresent != 1;
+    bEnableCrashDumps = !crashy::IsDebuggerPresent();
 }
 
 // Undoes Initialize: wakes and joins the crash-dump request thread, closes its events, deletes the
