@@ -763,7 +763,7 @@ template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear(int32
 template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear();
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey);
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr2(char * szKey);
-template<> __attribute__((noinline)) inline TSHashTable<MappingEntryNode, HASHKEY_STRI>::~TSHashTable();
+template<> TSHashTable<MappingEntryNode, HASHKEY_STRI>::~TSHashTable();
 // @sourcefile .\Chat\Ignorelist.cpp
 // @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI>::InternalDelete (STORM.H)
 template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalDelete(::MappingEntryNode * pNode);
