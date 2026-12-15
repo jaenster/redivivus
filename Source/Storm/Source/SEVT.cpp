@@ -737,31 +737,6 @@ void __fastcall LinkedListUnlinkSelf8(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-} // namespace Storm::Source::SEVT
-
-template<> __attribute__((noinline)) inline void TSList<BREAKCMD, TSGetLink<BREAKCMD>>::UnlinkAll() {
-    TSLink<BREAKCMD>** pLinkSlot;
-    TSLink<BREAKCMD>* pNode;
-    while (true) {
-      TSLink<BREAKCMD>* nPrevLink;
-      pNode = (intptr_t)(TSLink<BREAKCMD>*)this->m_terminator.m_next > 0 ? (TSLink<BREAKCMD>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      nPrevLink = pNode->m_prevlink;
-      if (nPrevLink) {
-        pLinkSlot = (TSLink<BREAKCMD>**)D2_StormNextLink(pNode, -1);
-        *pLinkSlot = nPrevLink;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-namespace Storm::Source::SEVT {
-
 void __fastcall LinkedListInsertHead(StormLinkedListStrc * pList) {
     StormLinkStrc** pLinkSlot;
     ((TSList<BREAKCMD, TSGetLink<BREAKCMD>>*)pList)->UnlinkAll();
