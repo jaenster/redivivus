@@ -2431,13 +2431,6 @@ D2_INLINE int __fastcall Unknown1(int nValue) {
     return 0x70 - ((uint32_t)nValue >> 10);
 }
 
-// codegen-chosen: a forced-inline draw taking the crop as arguments, which the original computes ahead of the visibility test
-static D2_FORCEINLINE void TEXT_DrawCroppedScrollLine(D2TextLineStrc * pLine, int nY, int nColor, int nCropStart, int nCropHeight) {
-    if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
-      D2Win::Src::D2WinFont::DrawVerticalCroppedText(pLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, nColor, nCropStart, nCropHeight);
-    }
-}
-
 static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
     // Static local variables (originally global data)
     static uint32_t gnTextScrollBoxLineHeight; D2_STATIC_GUARD_BSS(gnTextScrollBoxLineHeight, "D2Client::UI::Text::sDrawScrollingTextBox::gnTextScrollBoxLineHeight");
@@ -2525,7 +2518,10 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
         if (pPrevLine) {
           int nY = Unknown1(nFirstPos) - 0x12;
           int nHeight = nY < 0x12 ? nY : 0x12;
-          TEXT_DrawCroppedScrollLine(pPrevLine, nY, 3, 0, nHeight);
+          if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
+            D2Win::Src::D2WinFont::DrawVerticalCroppedText(pPrevLine->wszLine,
+                gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 3, 0, nHeight);
+          }
         }
       }
 
@@ -2538,7 +2534,10 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
           if (nCropStart < nFontHeight) {
             const int nCropFirst = nCropStart;
             nCropStart = nFontHeight - nCropStart;
-            TEXT_DrawCroppedScrollLine(pNextLine, nY + 0x13, 0, nCropFirst, nCropStart);
+            if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
+              D2Win::Src::D2WinFont::DrawVerticalCroppedText(pNextLine->wszLine,
+                  gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + (nY + 0x13), 0, nCropFirst, nCropStart);
+            }
           }
         }
       }
