@@ -1282,7 +1282,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(u
 }
 
 // Check load factor and rehash the mapping entry hash table if chain length exceeds threshold
-template<> __declspec(noinline) inline int32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot) {
+template<> int32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot) {
     if (this->nSlotMask >= 0x3ff) {
       return 0;
     }

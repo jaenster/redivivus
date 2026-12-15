@@ -774,7 +774,7 @@ template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destroy();
 template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray();
 template<> TSHashTable<MappingEntryNode, HASHKEY_STRI>::TSHashTable();
 // Check load factor and rehash the mapping entry hash table if chain length exceeds threshold
-template<> __declspec(noinline) inline int32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot);
+template<> int32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot);
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New(uint32_t dwHashVal, ::HASHKEY_STRI * pKey, uint32_t nExtraBytes, uint32_t dwFlags);
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New2(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags);
 
