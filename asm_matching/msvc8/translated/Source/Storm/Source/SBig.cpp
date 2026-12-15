@@ -2417,11 +2417,8 @@ static void __stdcall BigBufferDiv(BigBuffer * pQuotient, BigBuffer * pRemainder
       vc8_thiscall(GrowToIndexNoZero)(pRemainder, 1);
       return;
     }
-    D2_ASSUME(pStack->nUsed < 16);
     BigBuffer* pnRem = &pStack->aBuffers[pStack->nUsed++];
-    D2_ASSUME(pStack->nUsed < 16);
     BigBuffer* pnDiv = &pStack->aBuffers[pStack->nUsed++];
-    D2_ASSUME(pStack->nUsed < 16);
     BigBuffer* pnProduct = &pStack->aBuffers[pStack->nUsed++];
     uint32_t nShift = 31 - (BigBufferFindHighestBit(pDivisor) & 31);
     BigBufferShl(pnRem, pDividend, nShift);
@@ -2617,7 +2614,6 @@ void __stdcall BigBufferRand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBuf
 void __stdcall BigBufferSquare(BigBuffer * pnResult, BigBuffer * pnInput, BigStack * pStack) {
     BigBuffer* pnAcc;
     if (pnResult == pnInput) {
-      D2_ASSUME(pStack->nUsed < 16);
       pnAcc = &pStack->aBuffers[pStack->nUsed++];
     } else {
       pnAcc = pnResult;
