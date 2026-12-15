@@ -2036,6 +2036,7 @@ OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
     // that differ, clock reads not served in order, logged reads not made.
     uint64_t nFields = 0, nGridFields = 0, nPacketsOut = 0, nClockOrder = 0, nClockLeft = 0;
     uint64_t nPacketMasked = 0, nUnread = 0;  // bytes and fields 1.14d never writes that differ (not compared)
+    uint64_t nIdentityCells = 0, nIdentityCellsSkipped = 0;  // grid cells holding pointers: compared as identities, or not (64-bit)
     uint32_t nOutside = 0;  // outside writes the log carries, written into the game
     // Pointers the recording wrote unresolved, by field (the frames they are in), and those of the
     // last frame replayed: what the recorder's close line counts.
@@ -2073,6 +2074,8 @@ OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
         g.nFrames++;
         nPacketMasked += r.nPacketMasked;
         nUnread += r.tState.nUnread;
+        nIdentityCells += r.tState.nIdentityCells;
+        nIdentityCellsSkipped += r.tState.nIdentityCellsSkipped;
         for (const std::string & sPath : r.tState.aUnresolved) {
             Count(tUnresolved, CauseOf(sPath), r.nGameFrame, sPath);
         }
@@ -2158,6 +2161,9 @@ OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
     Replay::PacketMasks(&nMasks);
     snprintf(szLine, sizeof(szLine), "not compared: %llu outgoing packet bytes 1.14d never writes (%u packet masks), %llu fields labelled unread\n",
         (unsigned long long)nPacketMasked, nMasks, (unsigned long long)nUnread);
+    sSummary += szLine;
+    snprintf(szLine, sizeof(szLine), "grid cells holding pointers: %llu compared as identities, %llu not compared (pointer-sized on this target)\n",
+        (unsigned long long)nIdentityCells, (unsigned long long)nIdentityCellsSkipped);
     sSummary += szLine;
     snprintf(szLine, sizeof(szLine), "saves: recorded %u, written %u, equal %u\n", g.nSavesRecorded, g.nSavesWritten, g.nSavesEqual);
     sSummary += szLine + g.sSaves;

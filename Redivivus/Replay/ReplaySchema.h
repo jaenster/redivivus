@@ -104,7 +104,9 @@ struct FieldDesc {
     // differing one is counted in CompareResult::nUnread rather than compared (the schema's
     // `<label> unread`). Scalars say this with Label::Unread. 2: only in a record whose scalar at
     // nUnreadIfOffset (nUnreadIfSize bytes, the live one), masked by nUnreadIfMask, equals
-    // nUnreadIfValue (the schema's `unread_if=`: a pool slot that is free).
+    // nUnreadIfValue (the schema's `unread_if=`: a pool slot that is free). 3, on an embedded
+    // record: its own_array cells hold pointers stored as ints (the schema's `identities`),
+    // compared as identities (Object::bIdentities).
     uint8_t bUnread;
     // OwnArray of pointers (not walked): only the first tUsed elements hold state; the slots past
     // it keep what removals left there. Those are written as null and not compared. Unset: all.

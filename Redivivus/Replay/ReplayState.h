@@ -74,6 +74,10 @@ struct Object {
     // Not in the log either: an array of pointers whose field has used= (FieldDesc::tUsed) holds
     // state in its first nUsed elements only; the rest are written as null and not compared.
     uint32_t nUsed = 0xFFFFFFFFu;
+    // Not in the log either: the cells of a grid embedded at a field labelled `identities`
+    // (FieldDesc::bUnread 3): each cell holds a pointer as an int, so the compare takes them as
+    // identities (which cells name the same thing), not as values.
+    bool bIdentities = false;
 };
 
 // The address of element k of a live object (a window's rows taken into account).
@@ -136,6 +140,8 @@ struct CompareResult {
     uint32_t nRestored = 0;        // of those, written back
     uint32_t nUnread = 0;          // fields labelled unread that differ: not compared, not in nFields
     uint32_t nAbsent = 0;          // fields the recording has no value for (CompareOptions::pAbsent), skipped
+    uint32_t nIdentityCells = 0;   // cells compared as identities (Object::bIdentities)
+    uint32_t nIdentityCellsSkipped = 0;  // such cells not compared: a 64-bit target keeps them pointer-sized
     bool bShape = false;           // the object set or a pointer differs
     std::string sShape;            // what differs in the object set
     std::vector<Mismatch> aMismatches;  // the first nMaxReport

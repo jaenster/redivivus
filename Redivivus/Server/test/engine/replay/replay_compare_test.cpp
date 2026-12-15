@@ -4,7 +4,8 @@
 // pointer labelled unread is written and never followed, and a differing one is counted, not a
 // shape error; an own_array of pointers with used= holds state only below its count, the slots
 // past it written as null and skipped by the compare whatever a recording holds there; a pointer
-// with unread_if= is left out only in a record whose condition holds (a free pool slot).
+// with unread_if= is left out only in a record whose condition holds (a free pool slot); the cells
+// of a grid embedded at a field labelled identities compare by which cells hold the same value.
 #include "Redivivus/Replay/ReplaySchema.h"
 #include "Redivivus/Replay/ReplayState.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
@@ -198,4 +199,98 @@ TEST_CASE("replay: a pointer unread in a free slot is compared in a used one") {
     CHECK(!r.bShape);
     CHECK(r.nFields == 1);  // nState
     CHECK(r.nUnread == 1);
+}
+
+namespace {
+
+// A grid embedded twice: once labelled identities (its int cells hold pointers, as the coord-index
+// grid's region nodes), once plain (flags).
+struct GGrid {
+    uint32_t * pCells;  // own_array len=nCells
+    uint32_t nCells;
+};
+
+struct GRoot {
+    GGrid sNodes;  // identities
+    GGrid sFlags;
+};
+
+FieldDesc Cells() {
+    FieldDesc f = Fd("pCells", offsetof(GGrid, pCells), sizeof(void *), FieldKind::Pointer, Label::OwnArray, -1, 4);
+    f.tLen = FieldLen(offsetof(GGrid, nCells));
+    return f;
+}
+
+FieldDesc Embedded(const char * szName, size_t nOffset, bool bIdentities) {
+    FieldDesc f = Fd(szName, nOffset, sizeof(GGrid), FieldKind::Struct, Label::None, 1);
+    f.bUnread = bIdentities ? 3 : 0;
+    return f;
+}
+
+const FieldDesc kGRoot[] = {
+    Embedded("sNodes", offsetof(GRoot, sNodes), true),
+    Embedded("sFlags", offsetof(GRoot, sFlags), false),
+};
+const FieldDesc kGGrid[] = {
+    Cells(),
+    Fd("nCells", offsetof(GGrid, nCells), 4, FieldKind::Scalar, Label::None),
+};
+Replay::FieldLayout32 kGRoot32[2], kGGrid32[2];
+const Replay::RecordDesc kGRecords[] = {
+    {"GRoot", (uint32_t)sizeof(GRoot), kGRoot, 2, 0, kGRoot32, (uint32_t)sizeof(GRoot)},
+    {"GGrid", (uint32_t)sizeof(GGrid), kGGrid, 2, 0, kGGrid32, (uint32_t)sizeof(GGrid)},
+};
+
+const Replay::Schema & GridSchema() {
+    static const Replay::Schema s = {kGRecords, 2, nullptr, 0, nullptr, 0, 0, -1, 0x5151777733338888ull, nullptr, nullptr, nullptr, nullptr, 0, 0};
+    return s;
+}
+
+Replay::CompareResult GridDiff(const Replay::Snapshot & tRec, const GRoot & tLive) {
+    Replay::WalkOptions o;
+    o.bPaths = true;
+    const Replay::Snapshot tNow = Replay::Take(GridSchema(), &tLive, o);
+    return Replay::Compare(GridSchema(), tRec.aObjects, tRec.aBlobs, tNow, Replay::CompareOptions());
+}
+
+}  // namespace
+
+TEST_CASE("replay: the cells of a grid of region nodes compare by which cells hold the same node") {
+    // Recorded: cells 0-1 one node, 2 another, 3 none (1.14d heap addresses).
+    uint32_t aRecNodes[4] = {0x06442240, 0x06442240, 0x05f2bb40, 0};
+    uint32_t aFlags[2] = {1, 2};
+    GRoot tRoot{{aRecNodes, 4}, {aFlags, 2}};
+    const Replay::Snapshot tRec = Replay::Take(GridSchema(), &tRoot, Replay::WalkOptions());
+    REQUIRE(tRec.aObjects.size() == 3);
+
+    // Live: the same regions under other addresses.
+    uint32_t aLiveNodes[4] = {0x20280b00, 0x20280b00, 0x20287ac0, 0};
+    tRoot.sNodes.pCells = aLiveNodes;
+    Replay::CompareResult r = GridDiff(tRec, tRoot);
+    CHECK(!r.bShape);
+    CHECK(r.nFields == 0);
+    if (sizeof(void *) == 4) {
+        CHECK(r.nIdentityCells == 4);
+        // Cell 1 now names the node of cell 2: another region. Both differ: cell 1 is no longer
+        // with cell 0, and cell 2's node is now first held by cell 1.
+        aLiveNodes[1] = 0x20287ac0;
+        r = GridDiff(tRec, tRoot);
+        CHECK(r.bShape);
+        CHECK(r.nFields == 2);
+        // A cell no region claims where the recording has one.
+        aLiveNodes[1] = 0x20280b00;
+        aLiveNodes[2] = 0;
+        r = GridDiff(tRec, tRoot);
+        CHECK(r.nFields == 1);
+    } else {
+        // A 64-bit target keeps such cells pointer-sized: counted, not compared.
+        CHECK(r.nIdentityCellsSkipped == 4);
+        CHECK(r.nIdentityCells == 0);
+    }
+
+    // The plain grid's cells are values.
+    aFlags[1] = 3;
+    aLiveNodes[2] = 0x20287ac0;
+    r = GridDiff(tRec, tRoot);
+    CHECK(r.nFields == 1);
 }

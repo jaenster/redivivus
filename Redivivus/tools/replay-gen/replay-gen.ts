@@ -27,7 +27,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { buildModel, evalConsts, TARGETS, type Field, type Rec } from "./layout.ts";
 import { takenFunctions } from "./functions.ts";
-import { parseSchema, normName, SchemaError, WALK_LABELS, SKIP_LABELS, SCALAR_LABELS, type Label, type Len, type Schema, type When } from "./schema.ts";
+import { parseSchema, normName, SchemaError, WALK_LABELS, SKIP_LABELS, SCALAR_LABELS, COMPARE_LABELS, type Label, type Len, type Schema, type When } from "./schema.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -145,8 +145,11 @@ for (let i = 0; i < reach.length; i++) {
     if (f.kind === "base" || k === "struct" || k === "union") {
       if (!f.target || !recs.has(f.target)) { problems.push(`${where}: embedded record ${f.target} has no layout`); continue; }
       if (/\((anonymous|unnamed)/.test(f.target)) { problems.push(`${where}: array of an unnamed record`); continue; }
-      const L = labelOf(n, f);
-      if (L && !SKIP_LABELS.includes(L.kind)) { problems.push(`${where}: an embedded record takes only a skip label`); continue; }
+      const L0 = labelOf(n, f);
+      if (L0 && !SKIP_LABELS.includes(L0.kind) && !COMPARE_LABELS.includes(L0.kind)) { problems.push(`${where}: an embedded record takes only a skip label or identities`); continue; }
+      if (L0 && COMPARE_LABELS.includes(L0.kind) && (k !== "struct" || !recs.get(f.target)!.fields.some(g => elem(g) === "pointer" && labelOf(f.target!, g)?.kind === "own_array" && !isRecTarget(g))))
+        { problems.push(`${where}: identities needs an embedded record with an own_array of scalars`); continue; }
+      const L = L0 && COMPARE_LABELS.includes(L0.kind) ? undefined : L0;
       if (L) continue;
       if (k === "union" && holdsPtr(f.target)) {
         const w = S.whens.get(where);
@@ -238,7 +241,8 @@ function fnv(s: string): bigint {
 }
 // Scalar labels (unread) are left out: they change the compare, not what a log holds, so a log
 // recorded before one was added is read as before.
-const scalarLabelLine = (l: string) => { const w = l.split(/\s+/); return /^[^.\s]+\.\S+$/.test(w[0]) && SCALAR_LABELS.includes(w[1] as Label["kind"]); };
+// So are compare-only labels of an embedded record (identities).
+const scalarLabelLine = (l: string) => { const w = l.split(/\s+/); return /^[^.\s]+\.\S+$/.test(w[0]) && (SCALAR_LABELS.includes(w[1] as Label["kind"]) || COMPARE_LABELS.includes(w[1] as Label["kind"])); };
 // Packet masks (packet ... unwritten) likewise change only the compare of the outgoing packets.
 const packetLine = (l: string) => /^packet\s/.test(l);
 // So do 'unread' after a pointer's label (written as before, not compared) and used= on an own_array
@@ -337,7 +341,8 @@ reach.forEach((n, ri) => {
     if (f.kind === "vfptr") { kind = "kSkip"; label = "Label::Infra"; }
     else if (f.kind === "base" || k === "struct" || k === "union") {
       const L = S.labels.get(`${normName(n)}.${f.name}`);
-      if (L) { kind = "kSkip"; label = labelCxxAll[L.kind]; bump(L.kind); }
+      if (L && COMPARE_LABELS.includes(L.kind)) { unread = 3; bump(L.kind); }
+      if (L && !COMPARE_LABELS.includes(L.kind)) { kind = "kSkip"; label = labelCxxAll[L.kind]; bump(L.kind); }
       else {
         kind = k === "union" ? "kUnion" : "kStruct";
         target = index.get(f.target!)!;

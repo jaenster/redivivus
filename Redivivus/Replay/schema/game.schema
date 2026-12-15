@@ -60,6 +60,13 @@
 #                        mask's bits set, or equals the value: a pool slot that is free, whose
 #                        pointers keep what they held when it was in use.
 #
+#   <Record>.<field> identities
+#                        an embedded record whose own_array of int cells holds pointers stored as
+#                        ints (a grid of region nodes): written as it is, compared as identities (a
+#                        cell differs when the cells holding the same value are not the same ones in
+#                        both), never restored by value; a 64-bit target that keeps such cells
+#                        pointer-sized counts them, not compared. Not part of the schema hash.
+#
 #   packet <opcode> unwritten <offsets> | after_nul=<first>-<last>
 #                        bytes of an outgoing (server-to-client) packet 1.14d never writes before it
 #                        sends it: a stack buffer queued at a size larger than what its sender
@@ -500,6 +507,7 @@ D2PresetUnitStrc.pPresetUnitNext link # preset list owned by RoomEx / DrlgMap / 
 D2PresetUnitStrc.pMapAI own # alloc Preset.cpp:856 / free Preset.cpp:2184 FreeDrlgMapList (D2MapAIStrc)
 
 # == D2DrlgCoordListStrc ==
+D2DrlgCoordListStrc.sCoordIndexGrid identities # each cell holds the D2RoomCoordListStrc* of the region that claimed it (0: none): BuildCoordRegions 0x66ca50 inits the grid (InitGridCells on +0x1C), reads a cell only for != 0, and for each region stores the new node into its cells: 0x66cbe0 ECX = pCoordList + 0x1C, PUSH 3 (OverwriteFlag 0x67c420, MOV [ECX],EDX through the table at 0x749bac), PUSH ESI (the node), CALL AlterGridFlag 0x67c4f0 at 0x66cbec. The values are 1.14d heap addresses in a recording and ours live: compared by which cells hold the same node
 D2DrlgCoordListStrc.pCoord own # array of nListSize (DrlgLogic.cpp:229/628) or pushed node list (DrlgLogic.cpp:387); one object + pNext chain is the safe walk; free DrlgLogic.cpp:256
 
 # == D2GroundSubTileStrc ==

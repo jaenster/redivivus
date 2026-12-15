@@ -499,11 +499,15 @@ private:
     void VisitField(const FieldDesc & f, uintptr_t nOwner, const std::string & sPath) {
         const uintptr_t p = nOwner + f.nOffset;
         switch (f.eKind) {
-        case FieldKind::Struct:
+        case FieldKind::Struct: {
+            const bool bIdentities = m_bIdentities;
+            m_bIdentities = m_bIdentities || f.bUnread == 3;
             for (uint32_t i = 0; i < f.nCount; i++) {
                 VisitRecord((uint16_t)f.nTarget, p + (uintptr_t)i * f.nElemSize, O.bPaths ? Join(sPath, f, i) : std::string());
             }
+            m_bIdentities = bIdentities;
             break;
+        }
         case FieldKind::Union:
             for (uint32_t i = 0; i < f.nCount; i++) {
                 int nLast = 0;
@@ -566,9 +570,12 @@ private:
                 if (O.bPaths) {
                     sChild = Join(sPath, f, i);
                 }
-                if (Add(q, nRecord, n, nElem, std::move(sChild), nCap, bArray, nRowLen, nRowStarts) && bArray && f.tUsed.nTerms) {
-                    const uint64_t u = EvalLen(S, f.tUsed, nOwner, i);
-                    m_tSnap.aObjects.back().nUsed = u < n ? (uint32_t)u : n;
+                if (Add(q, nRecord, n, nElem, std::move(sChild), nCap, bArray, nRowLen, nRowStarts)) {
+                    if (bArray && f.tUsed.nTerms) {
+                        const uint64_t u = EvalLen(S, f.tUsed, nOwner, i);
+                        m_tSnap.aObjects.back().nUsed = u < n ? (uint32_t)u : n;
+                    }
+                    m_tSnap.aObjects.back().bIdentities = m_bIdentities && bArray && nRecord == kBytesRecord;
                 }
             }
             break;
@@ -829,6 +836,7 @@ private:
     std::unordered_map<uintptr_t, std::vector<uint32_t>> m_tPages;   // the objects on each page
     std::vector<uint32_t> m_aHuge;   // the objects spanning kHugePages and more
     std::vector<bool> m_aCurrent;   // whether an object is still the one found at its start
+    bool m_bIdentities = false;     // inside a record embedded at a field labelled identities
 };
 
 // ---------- compare ----------
@@ -930,6 +938,10 @@ public:
             if (aRec.size() != aLive.size()) {
                 Shape(sPath, "length " + std::to_string(aRec.size()), "length " + std::to_string(aLive.size()));
                 return false;
+            }
+            if (tLive.bIdentities) {
+                Identities(tLive, aRec, aLive);
+                return true;
             }
             for (size_t i = 0; i < aRec.size(); i += nElemSize) {
                 if (memcmp(m_pRec + i, m_pLive + i, nElemSize) != 0) {
@@ -1142,6 +1154,36 @@ private:
         }
         }
         return true;
+    }
+
+    // Cells that hold pointers as ints (Object::bIdentities): a recording's values are 1.14d
+    // addresses, ours are this process's, so a cell is compared by which cells name the same
+    // thing: each value stands for the first cell that holds it (0 for none), and a cell differs
+    // when that cell is not the same in both. Never restored: the recorded addresses mean nothing
+    // here. A 64-bit target keeps the cells pointer-sized (DrlgLogic.cpp's coord-index grid), so the
+    // walk's 4-byte elements are not its cells: counted, not compared.
+    void Identities(const Replay::Object & tLive, const std::vector<uint8_t> & aRec, const std::vector<uint8_t> & aLive) {
+        const uint32_t nElemSize = tLive.nElemSize;
+        const uint32_t n = nElemSize ? (uint32_t)(aRec.size() / nElemSize) : 0;
+        if (sizeof(void *) != 4 || nElemSize != 4) {
+            m_tR.nIdentityCellsSkipped += n;
+            return;
+        }
+        m_tR.nIdentityCells += n;
+        std::unordered_map<uint32_t, uint32_t> tRec, tLiveFirst;
+        for (uint32_t k = 0; k < n; k++) {
+            uint32_t a = 0, b = 0;
+            memcpy(&a, m_pRec + (size_t)k * 4, 4);
+            memcpy(&b, m_pLive + (size_t)k * 4, 4);
+            const uint32_t ra = a ? tRec.emplace(a, k + 1).first->second : 0;
+            const uint32_t rb = b ? tLiveFirst.emplace(b, k + 1).first->second : 0;
+            if (ra != rb) {
+                const std::string sIx = tLive.nRowLen ? "[" + std::to_string(k / tLive.nRowLen) + "][" + std::to_string(k % tLive.nRowLen) + "]"
+                                                      : "[" + std::to_string(k) + "]";
+                const auto Name = [](uint32_t r) { return r ? "as cell " + std::to_string(r - 1) : std::string("null"); };
+                Shape(tLive.sPath + sIx, Name(ra), Name(rb));
+            }
+        }
     }
 
     void Scalar(const std::string & sPath, uintptr_t nAddr, const uint8_t * a, const uint8_t * b, uint32_t nSize) {
