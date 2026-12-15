@@ -794,17 +794,12 @@ static BOOL __stdcall SaveToFileBnet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ch
       return 0;
     }
 
-    int nPacketSize;
-    {
-      int nSaveSize = 0;
-      PlayerSave2::CreateSaveFile(pGame, pUnit, pPacket + sizeof(uint16_t), &nSaveSize, sizeof(pPacket), bIsInteracting, nUnused2);
-      if (nSaveSize <= 0) {
-        return 0;
-      }
-
-      nPacketSize = nSaveSize + sizeof(uint16_t);
+    const int nSaveSize = sPlrSaveCreateSaveFileReturnBuffer(bIsInteracting, sizeof(pPacket), pGame, pUnit, pPacket + sizeof(uint16_t), nUnused2);
+    if (nSaveSize <= 0) {
+      return 0;
     }
 
+    const int nPacketSize = nSaveSize + sizeof(uint16_t);
     *(uint16_t*)pPacket = (uint16_t)nPacketSize;
     D2SaveFileHeaderStrc* pNewHeader = (D2SaveFileHeaderStrc*)(pPacket + sizeof(uint16_t));
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave.cpp", 0xa3b);
