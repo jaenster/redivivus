@@ -404,20 +404,7 @@ void __fastcall TSFixedArrayUcReallocData(TSGrowableArray_Uc * pBuffer, int, uin
 // @oracle-method CONFIRMED. Identical to TSGrowableArrayUcCalcChunkSize 00421160, K = 0x100. Distinguished only by its SMem tag, 0x70888c - the second byte-array instantiation. The Alt infix marks that second instantiation, it is not an oracle token.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 uint32_t __fastcall TSGrowableArrayUcAltCalcChunkSize(BigBuffer * pThis, int, uint32_t nValue) {
-    if (nValue < 0x100) {
-      while (nValue & nValue - 1) {
-        nValue &= nValue - 1;
-      }
-
-      if (nValue < 1) {
-        return 1;
-      }
-    } else {
-      pThis->nGrowStep = 0x100;
-      nValue = 0x100;
-    }
-
-    return nValue;
+    return ArrayChunkSize<uint8_t>(pThis, nValue);
 }
 
 // @was SBIG_AlignUpToMultipleC (pass 6, 2026.08.28)
