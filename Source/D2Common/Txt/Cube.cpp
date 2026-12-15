@@ -133,42 +133,14 @@ static inline char * StripQuotesInline(char * szText) {
     return szText;
 }
 
+static inline int sFindNamedItem(D2TxtLinkStrc * pLink, char * szText) {
+    return pLink ? Fog::Src::Excel::GetLinkNodeIndex(pLink, szText, 0) : -1;
+}
+
 static inline uint32_t CUBE_StringToCode(char * szText) {
     uint32_t dwCode;
     sPadItemCodeString(szText, (char*)&dwCode);
     return dwCode;
-}
-
-static D2_FORCEINLINE BOOL CUBE_FindUniqueOrSetInputItem(D2CubeInputStrc * pInput, char * szText, int * pnItemClassId) {
-    int nLinkIndex = -1;
-    if (DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink) {
-      nLinkIndex = Fog::Src::Excel::GetLinkNodeIndex(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink, szText, 0);
-    }
-
-    if (nLinkIndex >= 0) {
-      DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].dwItemCode, pnItemClassId);
-      pInput->wFlagsAndUpgrade |= 0x41;
-      pInput->nQuality = QUALITY_UNIQUE;
-      pInput->nUniqueItemId = nLinkIndex + 1;
-      pInput->nItemClassId = *pnItemClassId;
-      return TRUE;
-    }
-
-    int nSetIndex = -1;
-    if (DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink) {
-      nSetIndex = Fog::Src::Excel::GetLinkNodeIndex(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink, szText, 0);
-    }
-
-    if (nSetIndex < 0) {
-      return FALSE;
-    }
-
-    DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nSetIndex].dwItemCode, pnItemClassId);
-    pInput->wFlagsAndUpgrade |= 0x41;
-    pInput->nQuality = QUALITY_SET;
-    pInput->nUniqueItemId = nSetIndex + 1;
-    pInput->nItemClassId = *pnItemClassId;
-    return TRUE;
 }
 
 // Parses one cube-recipe input-item token from cubemain.txt into a D2CubeInputStrc. Strips quotes, splits the leading code on the type-flag delimiters, and resolves it in order: "any" (wildcard, classid 0xffff), an item-type via GetClassIdFromName, an item code via ConvertItemCodeToClassIdAndGetItemsTxtLine, else a unique/set item by link-table lookup (sets quality 7/5 and nUniqueItemId). Then iterates the remaining comma/flag-separated tokens setting nQuality (low/nor/hiq/mag/set/rar/uni/crf/tmp = 1..9), quantity ("qty"=N), and the wFlagsAndUpgrade bitmask (nos/sock/noe/eth/upg/bas/exc/eli/nru). Returns 1 on success, 0 if the code cannot be resolved. Custom convention: pszField in EAX, pInput on stack.
@@ -200,15 +172,34 @@ static BOOL __stdcall sParseInputItem(char * pszField, D2CubeInputStrc * pInput)
       if (strlen(pszField) <= 4) {
         nItemTypeId = Fog::Src::Excel::GetClassIdFromName(DATATBLS::MonsterTbls::sgtDataTable.pTxtItemTypesLink, CUBE_StringToCode(pszField), 0);
       }
-
       if (nItemTypeId >= 0) {
         pInput->wFlagsAndUpgrade |= 2;
         pInput->nItemClassId = nItemTypeId;
       } else if (strlen(pszField) <= 4 && DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(CUBE_StringToCode(pszField), &nItemClassId)) {
         pInput->wFlagsAndUpgrade |= 1;
         pInput->nItemClassId = nItemClassId;
-      } else if (!CUBE_FindUniqueOrSetInputItem(pInput, pszField, &nItemClassId)) {
-        return FALSE;
+      } else {
+        int nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink, pszField);
+        if (nLinkIndex >= 0) {
+          DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].dwItemCode, &nItemClassId);
+          pInput->wFlagsAndUpgrade |= 0x41;
+          pInput->nQuality = QUALITY_UNIQUE;
+          pInput->nUniqueItemId = nLinkIndex + 1;
+          pInput->nItemClassId = nItemClassId;
+        } else {
+          nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink, pszField);
+          if (nLinkIndex >= 0) {
+            DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].dwItemCode, &nItemClassId);
+            pInput->wFlagsAndUpgrade |= 0x41;
+            pInput->nQuality = QUALITY_SET;
+            pInput->nUniqueItemId = nLinkIndex + 1;
+            pInput->nItemClassId = nItemClassId;
+          }
+        }
+
+        if (nLinkIndex < 0) {
+          return FALSE;
+        }
       }
     }
 
