@@ -2498,7 +2498,7 @@ static inline void SBigSetLengthBoth(BigBuffer * pBig, uint32_t nLength) {
 }
 
 // TSGrowableArray<unsigned int>::CalcChunkSize written out where Square expands it.
-static D2_FORCEINLINE uint32_t SBigUiChunkSizeInline(BigBuffer * pBig, uint32_t nCount) {
+static inline uint32_t SBigUiChunkSizeInline(BigBuffer * pBig, uint32_t nCount) {
     uint32_t nResult = nCount;
     if (nCount < 0x40) {
       while (nResult & (nResult - 1)) {
