@@ -606,7 +606,7 @@ template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChun
     }
 }
 
-template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662307>::Clear() {
+template<> void TSExplicitList<CELLIST, -572662307>::Clear() {
     while (true) {
       ::CELLIST* pObject = (intptr_t)this->m_terminator.m_next > 0 ? (::CELLIST*)this->m_terminator.m_next : nullptr;
       if (!pObject) {

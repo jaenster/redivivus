@@ -526,7 +526,7 @@ template<> uint32_t * __fastcall TSExplicitList<CELLIST, -572662307>::InitLink(u
 template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LinkedListUnlinkSelf3(StormLinkStrc * pNode);
 template<> void TSExplicitList<CELLIST, -572662307>::ConstructInPlace();
 template<> TSExplicitList<::CELLIST, -572662307>* TSExplicitList<CELLIST, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags);
-template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662307>::Clear();
+template<> void TSExplicitList<CELLIST, -572662307>::Clear();
 template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::DeleteNode(::CELLIST * pNode);
 template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags);
 
