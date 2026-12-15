@@ -776,7 +776,7 @@ static inline void d2_store24(void* p, uint32_t v) { uint32_t t = v; std::memcpy
 // The link is { prev link, next item }; a negative next is ~&terminator.
 // The words are intptr_t, which is int on the 32-bit target: an address or its complement.
 struct D2StormLinkWords { D2StormLinkWords* m_prevlink; intptr_t m_next; };
-static inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset) {
+inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset) {
   const D2StormLinkWords* pThis = (const D2StormLinkWords*)pLink;
   if (pThis->m_next < 0) return ~pThis->m_next;
   if (nLinkOffset < 0) nLinkOffset = (intptr_t)pThis - pThis->m_prevlink->m_next;
