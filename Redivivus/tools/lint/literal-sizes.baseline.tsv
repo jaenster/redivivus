@@ -2,6 +2,7 @@
 8	3rdparty/crashy/src/win/Logging.cpp
 1	3rdparty/crashy/src/win/Logging_ModuleInfo.cpp
 3	3rdparty/zlib/crc32.c
+4	Redivivus/Replay/ReplayClockWin32.cpp
 1	Redivivus/Replay/ReplayGame.cpp
 6	Redivivus/Replay/ReplayState.cpp
 5	Redivivus/Server/test/engine/cmp3/d2cmp_spritecache_test.cpp
