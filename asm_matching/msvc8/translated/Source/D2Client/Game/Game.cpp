@@ -205,7 +205,6 @@ int ServerLoadingComplete = 0; D2_GLOBAL_GUARD(ServerLoadingComplete, "D2Client:
 BOOL D2CLIENT_ExitVar3 = 0; D2_GLOBAL_GUARD(D2CLIENT_ExitVar3, "D2CLIENT_ExitVar3");
 BOOL gLevelLoadInProgress = 0; D2_GLOBAL_GUARD(gLevelLoadInProgress, "gLevelLoadInProgress");
 static D2ExitCutsceneState gExitCutsceneState = {0}; D2_STATIC_GUARD(gExitCutsceneState, "gExitCutsceneState");
-static D2ExitCutsceneState gExitCutscenePlayed = {0}; D2_STATIC_GUARD(gExitCutscenePlayed, "gExitCutscenePlayed");
 uint32_t ExitingGame = 0; D2_GLOBAL_GUARD(ExitingGame, "ExitingGame");
 uint32_t EnteringGame = 0; D2_GLOBAL_GUARD(EnteringGame, "EnteringGame");
 static uint32_t gQueuedPrimaryClick = 0; D2_STATIC_GUARD(gQueuedPrimaryClick, "gQueuedPrimaryClick");
@@ -1435,7 +1434,7 @@ void __stdcall DrawLoadingScreenText() {
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ec), nTextX, nTextWidth, 4, 0);
 }
 
-// Set gExitCutscenePlayed flag.
+// Record that the exit cutscene has played.
 // 1.14d mac: 00070e55
 void __stdcall SetExitCutscenePlayed() {
     gExitCutsceneState.cutscenePlayed = 1;

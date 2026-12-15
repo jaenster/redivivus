@@ -235,7 +235,7 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused);
 void __stdcall CongratzSetOkClicked(struct D2UIMouseMsgStrc * pMsg);
 int32_t __fastcall GetCenteredTextX(uint16_t nStringId, int32_t nCenterX);
 void __stdcall DrawLoadingScreenText();
-// Set gExitCutscenePlayed flag.
+// Record that the exit cutscene has played.
 void __stdcall SetExitCutscenePlayed();
 void __stdcall SetExitVar3ToTrue();
 // Set pending exit cutscene id (quest/cutscene).
