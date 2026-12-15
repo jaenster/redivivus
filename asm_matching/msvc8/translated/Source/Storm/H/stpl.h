@@ -698,7 +698,7 @@ template<> inline uint32_t TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>
 // Byte-identical to 0060e2e0; T by adjacency to this instantiation's CalcChunkSize 0044df30 (no xrefs).
 template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple);
 template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::ReallocData(uint32_t nAlloc);
-template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor();
+template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor();
 template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::GrowableArrayDestructorThunk();
 template<> void __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::UnlinkAndDestroy(TSGrowableArray<::SGAMEDATA>* pArray);
 template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Constructor2(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * pArray);
