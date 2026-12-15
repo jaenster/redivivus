@@ -4375,9 +4375,11 @@ static void SetRequestUrgentByBuffer(void * pReadBuffer, BOOL bUrgent) {
 // Cancels async request without returning status. Validates handle (sets 0x57 if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by Free to silently cancel pending I/O during cleanup.
 // 1.14d mac: 00012264
 void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(nAsyncHandle);
-    D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, nAsyncHandle);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return;
+    }
     CancelRequest(nAsyncHandle, nullptr);
 }
 
