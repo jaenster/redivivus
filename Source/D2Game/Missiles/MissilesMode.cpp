@@ -371,7 +371,6 @@ static int32_t __stdcall sRollElementalDamage(D2UnitStrc * pUnit, eD2UnitStat eU
 void __fastcall SetDamage(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage) {
     int nPhysDamage;
     uint32_t dwTmp;
-    int nUnused;
     D2StatStrc aStatBonusValues[128];
     int nMonType;
     int nDamage;
