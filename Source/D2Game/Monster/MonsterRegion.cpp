@@ -38,7 +38,7 @@ namespace D2Game::Monster::MonsterRegion {
 // codegen-chosen: this function's own seed roll and flag test; the 64-bit sum high + low * multiplier,
 // the limited roll masking the 64-bit value, and the flag byte tested against the mask's low byte
 // steer the register and spill choices the original makes.
-static D2_FORCEINLINE uint64_t MONREGION_RollSeed(D2SeedStrc * pSeed) {
+static inline uint64_t MONREGION_RollSeed(D2SeedStrc * pSeed) {
     uint64_t lSeed = pSeed->nSeedHigh + (int64_t)0x6ac690c5 * pSeed->nSeedLow;
     pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
     pSeed->nSeedLow = (uint32_t)lSeed;
