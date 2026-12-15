@@ -771,7 +771,7 @@ template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalDelete(::Ma
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalNew(TSExplicitList<::MappingEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
 // @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI>::Destroy (STORM.H)
 template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destroy();
-template<> __declspec(noinline) inline void TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray();
+template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray();
 template<> TSHashTable<MappingEntryNode, HASHKEY_STRI>::TSHashTable();
 // Check load factor and rehash the mapping entry hash table if chain length exceeds threshold
 template<> __declspec(noinline) inline int32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot);

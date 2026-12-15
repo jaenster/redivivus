@@ -1176,7 +1176,7 @@ template<> __attribute__((noinline)) inline int32_t TSHashTable<StringEntryNode,
 }
 
 // [override: patch]
-template<> __attribute__((noinline)) inline void TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray() {
+template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray() {
     uint32_t nOldCount = this->nSlotMask + 1;
     uint32_t nNewCount = 2 * nOldCount;
     // codegen-chosen: the temporary list built in raw storage and destroyed explicitly
