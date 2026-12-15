@@ -1033,6 +1033,15 @@ struct SBigOutBytes {
         Reserve<ChunkSize>(1);
         return &tArray.pData[tArray.nLen++];
     }
+
+    void Append(const uint8_t& nByte) {
+        Reserve<ArrayChunkSize<uint8_t, TSGrowableArray_Uc> >(1);
+        uint8_t * pSlot = &tArray.pData[tArray.nLen];
+        if (pSlot) {
+          *pSlot = nByte;
+        }
+        ++tArray.nLen;
+    }
 };
 
 // @oracle 2026-08-28 pass 5. MODULE FILING FIX. This function was filed under D2Client::WindowHandle with a WND_ name. It is not window code: it sits in the contiguous run 00420eb0-00421d80, and every function in that run that has any caller at all is called only from Storm::Source::SBig (BigBuffer_*, SBIG_*, SBig* wrappers). The run is address-adjacent to SBIG_Constructor 00421e10 and is MSVC's COMDAT block for the template containers that SBig.cpp instantiates. The PPC oracle names those templates: TSGrowableArray<Ui,TSCD<Ui>> for the limb array (.SetCount__29TSGrowableArray<Ui,8TSCD<Ui>>FUi @1009b120), TSBaseArray<Ui> for element access (.__vc__15TSBaseArray<Ui>FUi @1009b390, .Top__15TSBaseArray<Ui>Fv @1009c580), TSGrowableArray<Uc,TSCD<Uc>> for the byte output arrays, plus TSFixedArray/TSCD, with methods Reserve(Ui,i), SetCount(Ui), ReallocData(Ui), RoundToChunk(Ui,Ui) const, CalcChunkSize(Ui), operator[](Ui), Top(), New(), NewElement(). Moved to Storm::Source::SBig and re-prefixed SBIG_. THE DESCRIPTIVE TAIL OF THE NAME IS UNCHANGED AND UNVERIFIED - only the module claim was corrected. Mapping the tails onto the TS* method names above is the obvious next pass.
@@ -2027,72 +2036,15 @@ static void BigBufferToBinary(BigBuffer * pBigNum, TSGrowableArray_Uc * pOutBuff
 // @renamed-from SBIG_ExportDecimalString (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .ToStr__FR29TSGrowableArray<Uc,8TSCD<Uc>>RC9BigBufferR8BigStack @1009a330 -- the target of all three SBigToStr* forms; callee set {Div_Ux, Compare_Ui} matches .ToStr exactly. Was SBIG_ExportDecimalString.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
-// The byte array's append, inlined into the decimal export as the original has it: grow to the
-// rounded chunk, construct each byte in place, then bump the length.
-// codegen-chosen: the array template's growth rule and append operation
-static inline uint32_t DigitBuffer_ChunkFor(TSGrowableArray_Uc * pArray, uint32_t nCount) {
-    if (nCount < 0x100) {
-      while (nCount & (nCount - 1)) {
-        nCount &= nCount - 1;
-      }
-
-      return nCount < 1 ? 1 : nCount;
-    }
-
-    pArray->nGrowStep = 0x100;
-    return 0x100;
-}
-
-static inline uint32_t DigitBuffer_RoundUp(uint32_t nValue, uint32_t nChunk) {
-    const uint32_t nRemainder = nValue % nChunk;
-    if (nRemainder) {
-      nValue += nChunk - nRemainder;
-    }
-
-    return nValue;
-}
-
-static inline void DigitBuffer_Append(TSGrowableArray_Uc * pArray, uint32_t nCount, const uint8_t * pSrc) {
-    uint32_t nNeeded = nCount + pArray->nLen;
-    if (nNeeded > pArray->nCapacity) {
-      const uint32_t nChunk = pArray->nGrowStep ? pArray->nGrowStep : DigitBuffer_ChunkFor(pArray, nNeeded);
-      nNeeded = DigitBuffer_RoundUp(nNeeded, nChunk);
-      TSFixedArrayUcReallocData(pArray, nNeeded);
-    }
-
-    for (uint32_t nIndex = 0; nIndex < nCount; nIndex++, pSrc++) {
-      uint8_t* pSlot = &pArray->pData[pArray->nLen + nIndex];
-      if (pSlot) {
-        *pSlot = *pSrc;
-      }
-    }
-
-    pArray->nLen += nCount;
-}
-
-static inline uint8_t * DigitBuffer_New(TSGrowableArray_Uc * pArray) {
-    uint32_t nNeeded = pArray->nLen + 1;
-    if (nNeeded > pArray->nCapacity) {
-      const uint32_t nChunk = pArray->nGrowStep ? pArray->nGrowStep : TSGrowableArrayUcCalcChunkSize((BigBuffer*)pArray, nNeeded);
-      nNeeded = DigitBuffer_RoundUp(nNeeded, nChunk);
-      TSFixedArrayUcReallocData(pArray, nNeeded);
-    }
-
-    return &pArray->pData[pArray->nLen++];
-}
-
 static void __stdcall BigBufferToStr(BigStack * pStack, BigBuffer * pValue, TSGrowableArray_Uc * pOutBuffer) {
     BigBuffer* pDividend = &pStack->aBuffers[pStack->nUsed++];
     BigBuffer_AssignView(pDividend, pValue);
     pOutBuffer->nLen = 0;
+    SBigOutBytes tOut(pOutBuffer);
     do {
       uint32_t nDigit;
       BigBufferDivUx(&nDigit, pDividend, 10, pDividend);
-      // codegen-chosen: the digit character written through a pointer, which keeps it in a frame slot
-      uint8_t cDigitChar;
-      uint8_t* pDigitChar = &cDigitChar;
-      *pDigitChar = (uint8_t)(nDigit + '0');
-      DigitBuffer_Append(pOutBuffer, 1, pDigitChar);
+      tOut.Append((uint8_t)(nDigit + '0'));
     } while (BigBufferCompareUi(0, pDividend));
 
     const uint32_t nCount = pOutBuffer->nLen;
@@ -2104,7 +2056,7 @@ static void __stdcall BigBufferToStr(BigStack * pStack, BigBuffer * pValue, TSGr
       cFar = cSwap;
     }
 
-    *DigitBuffer_New(pOutBuffer) = '\0';
+    *tOut.New<ByteChunkSize>() = '\0';
     pStack->nUsed--;
 }
 
