@@ -620,7 +620,7 @@ template<> void TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Delete(::SGAME
 // Looks up a game by 32-bit token in the hash-map without acquiring locks. Calls QSERVER_HashMapLookup with token as both key and unused parameter. Returns SGAMEDATA pointer if found, otherwise NULL. Caller must hold appropriate critical section.
 template<> ::SGAMEDATA * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Ptr(uint32_t nHandle);
 // Generates a unique 32-bit game token by incrementing nNextGameToken monotonic counter. If counter wraps to zero, sets nTokenCounterWrapped flag and validates uniqueness via hash-map lookup. Returns token only when confirmed not to collide with any existing game in the hash map.
-template<> __attribute__((noinline)) inline uint32_t TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::GenerateUniqueHandle();
+template<> uint32_t TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::GenerateUniqueHandle();
 template<> ::SGAMEDATA * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::New(uint32_t * pHandle);
 
 // TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>
