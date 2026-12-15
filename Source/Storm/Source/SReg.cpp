@@ -196,16 +196,17 @@ static int __stdcall InternalSaveEntry(char * pszSubKey, LPCSTR szValueName, uin
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFlags) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pszSubKey);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pszSubKey);
     D2_CHECKS_ASSUME_(pszSubKey);
-    D2_CHECK(*pszSubKey != '\0');
+    STORM_CHECK(nArgsValid, *pszSubKey != '\0');
     D2_CHECKS_ASSUME_(*pszSubKey != '\0');
-    D2_CHECK(szValueName);
+    STORM_CHECK(nArgsValid, szValueName);
     D2_CHECKS_ASSUME_(szValueName);
-    D2_CHECK(*szValueName != '\0');
-    D2_CHECKS_ASSUME_(*szValueName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, *szValueName != '\0');
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     int nResult = InternalDeleteEntry(byFlags, pszSubKey, szValueName);
     return nResult;
 }
