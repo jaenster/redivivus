@@ -2693,7 +2693,7 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A1Q2 {
 void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 }}}} // namespace D2Game::Quests::QUESTS::A1Q2
 namespace D2Game { namespace Seed {
-__declspec(noinline) inline int32_t __fastcall RollBetweenMinAndMax(struct D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax);
+inline int32_t __fastcall RollBetweenMinAndMax(struct D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax);
 inline int32_t __fastcall RollRange(struct D2SeedStrc * pSeed, int32_t nMin, int32_t nMax);
 __declspec(noinline) inline int32_t __fastcall RollRangeInclusive(struct D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue);
 }} // namespace D2Game::Seed
@@ -2705,7 +2705,7 @@ BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker,
 namespace D2Game { namespace Seed {
 #ifndef D2_DEFINED_INLINE_00472280
 #define D2_DEFINED_INLINE_00472280
-__declspec(noinline) inline int32_t __fastcall RollBetweenMinAndMax(D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax) {
+inline int32_t __fastcall RollBetweenMinAndMax(D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax) {
     return D2_SeedRollLimited(pSeed, nMax) + nMin;
 }
 #endif // D2_DEFINED_INLINE_00472280
