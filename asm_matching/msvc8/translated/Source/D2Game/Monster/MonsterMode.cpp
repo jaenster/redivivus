@@ -224,16 +224,22 @@ void __fastcall SetPathOverrides(D2MonsterPathParamStrc * pPathParam, int32_t nP
     pPathParam->nStepsOverride = nSteps;
 }
 
+static inline void GetPathTargetCoords(D2DynamicPathStrc* pDynamicPath, int* pTargetX, int* pTargetY) {
+    *pTargetX = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
+    *pTargetY = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
+}
+
 // Initiates pathfinding for a monster along ePathType with nDistance as the step limit. Detects target-change by comparing current dynamic-path target/coords to pPathParam's cached values and resets the cache on mismatch. Calls CalcPath; if no path points result, retries with fallback path type PATHTYPE_TOWARD_FALLBACK for movement types. Marks unit for update and returns the effective path type used.
 static eD2PathTypes __stdcall sGetPathCount(eD2PathTypes ePathType, uint8_t nDistance, D2UnitStrc * pUnit, D2MonsterPathParamStrc * pPathParam) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, nDistance);
     D2UnitStrc* pTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath);
-    uint32_t pTargetUnitSP1 = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
-    uint32_t nTargetY = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
-    if (pTargetUnit != pPathParam->pLastTarget || pTargetUnitSP1 != pPathParam->nLastTargetX || nTargetY != pPathParam->nLastTargetY) {
+    int nTargetX;
+    int nTargetY;
+    GetPathTargetCoords(pDynamicPath, &nTargetX, &nTargetY);
+    if (pTargetUnit != pPathParam->pLastTarget || nTargetX != pPathParam->nLastTargetX || nTargetY != pPathParam->nLastTargetY) {
       pPathParam->pLastTarget = pTargetUnit;
-      pPathParam->nLastTargetX = pTargetUnitSP1;
+      pPathParam->nLastTargetX = nTargetX;
       pPathParam->nLastTargetY = nTargetY;
       pPathParam->bPathFlag0 = '\0';
       pPathParam->bPathFlag1 = '\0';
