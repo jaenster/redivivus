@@ -165,7 +165,7 @@ static BOOL __stdcall sAttachToUnit(::SGAMEDATA * pGame, D2QuestDataStrc * pQues
 using ::D2Common::DATATBLS::MonsterTbls::MonStatsGetLine;
 
 // 1.14d mac: 0021326f
-inline D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
+D2_INLINE D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
     D2QuestDataStrc* pQuestData;
     struct D2QuestControlStrc* t2_c0 = pGame->pQuestControl;
     if ((int)eQuestNoInternal < 0) {
