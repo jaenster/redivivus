@@ -3633,11 +3633,8 @@ void __fastcall D2GSPacketHandleTo0xAF(char * pBytes, uint32_t nSize) {
             break;
           }
           case 0xd: {
-            // codegen-chosen: the unit id is read before the type test, held there by an assumption on it
-            const int32_t nUnitGUID = *(int32_t*)(pPacket + 2);
-#if defined(_MSC_VER)
-            __assume((nUnitGUID | 1) != 0);
-#endif
+            int32_t nUnitGUID;
+            std::memcpy(&nUnitGUID, pPacket + 2, sizeof(nUnitGUID));
             if (pPacket[1] == UNIT_MONSTER) {
               UNIT::CUnit::UnitGetFromId(nUnitGUID, UNIT_MONSTER);
             }
