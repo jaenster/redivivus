@@ -3,7 +3,6 @@
 #include "Source/D2Common/DataTbls/MissileTbls.h"
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/DataTbls/DataTbls.h"
-#include "Source/D2Common/Skills/Skills.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Common/D2Common.globals.h"
 #include "Source/D2Headers/d2_platform.h"
@@ -201,20 +200,20 @@ static __inline int __stdcall sCheckAndClampField(uint32_t eFieldType, int nMinV
 void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc missiles[147] = {
       {"Missile", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"LastCollide", FIELDTYPE_BIT, 0, 4, 0},
-      {"Explosion", FIELDTYPE_BIT, 1, 4, 0},
-      {"Pierce", FIELDTYPE_BIT, 2, 4, 0},
-      {"CanSlow", FIELDTYPE_BIT, 3, 4, 0},
-      {"CanDestroy", FIELDTYPE_BIT, 4, 4, 0},
-      {"NoMultiShot", FIELDTYPE_BIT, 0xc, 4, 0},
-      {"NoUniqueMod", FIELDTYPE_BIT, 0xd, 4, 0},
-      {"ClientSend", FIELDTYPE_BIT, 5, 4, 0},
-      {"GetHit", FIELDTYPE_BIT, 6, 4, 0},
-      {"SoftHit", FIELDTYPE_BIT, 7, 4, 0},
-      {"ApplyMastery", FIELDTYPE_BIT, 8, 4, 0},
-      {"ReturnFire", FIELDTYPE_BIT, 9, 4, 0},
-      {"Town", FIELDTYPE_BIT, 10, 4, 0},
-      {"SrcTown", FIELDTYPE_BIT, 0xb, 4, 0},
+      {"LastCollide", FIELDTYPE_BIT, 0, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"Explosion", FIELDTYPE_BIT, 1, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"Pierce", FIELDTYPE_BIT, 2, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"CanSlow", FIELDTYPE_BIT, 3, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"CanDestroy", FIELDTYPE_BIT, 4, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"NoMultiShot", FIELDTYPE_BIT, 12, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"NoUniqueMod", FIELDTYPE_BIT, 13, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"ClientSend", FIELDTYPE_BIT, 5, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"GetHit", FIELDTYPE_BIT, 6, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"SoftHit", FIELDTYPE_BIT, 7, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"ApplyMastery", FIELDTYPE_BIT, 8, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"ReturnFire", FIELDTYPE_BIT, 9, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"Town", FIELDTYPE_BIT, 10, offsetof(D2MissilesTxt, aFlagBytes), 0},
+      {"SrcTown", FIELDTYPE_BIT, 11, offsetof(D2MissilesTxt, aFlagBytes), 0},
       {"pCltDoFunc", FIELDTYPE_SHORT, 0, 8, 0},
       {"pCltHitFunc", FIELDTYPE_SHORT, 0, 10, 0},
       {"pSrvDoFunc", FIELDTYPE_SHORT, 0, 0xc, 0},
@@ -272,7 +271,7 @@ void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
       {"xoffset", FIELDTYPE_SHORT, 0, 0xa2, 0},
       {"yoffset", FIELDTYPE_SHORT, 0, 0xa4, 0},
       {"zoffset", FIELDTYPE_SHORT, 0, 0xa6, 0},
-      {"MissileSkill", FIELDTYPE_BIT, 0xf, 4, 0},
+      {"MissileSkill", FIELDTYPE_BIT, 15, offsetof(D2MissilesTxt, aFlagBytes), 0},
       {"Skill", FIELDTYPE_NAME_SHORT, 0, 0x194, &MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink},
       {"MinDamage", FIELDTYPE_INT, 0, 0xb0, 0},
       {"MinLevDam1", FIELDTYPE_INT, 0, 0xb8, 0},
@@ -308,7 +307,7 @@ void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
       {"CltSrcTown", FIELDTYPE_CHAR, 0, 300, 0},
       {"SrcDamage", FIELDTYPE_CHAR, 0, 0x12d, 0},
       {"SrcMissDmg", FIELDTYPE_CHAR, 0, 0x12e, 0},
-      {"Half2HSrc", FIELDTYPE_BIT, 0xe, 4, 0},
+      {"Half2HSrc", FIELDTYPE_BIT, 14, offsetof(D2MissilesTxt, aFlagBytes), 0},
       {"Vel", FIELDTYPE_CHAR, 0, 0x9a, 0},
       {"VelLev", FIELDTYPE_CHAR, 0, 0x9b, 0},
       {"MaxVel", FIELDTYPE_CHAR, 0, 0x9c, 0},
@@ -328,7 +327,7 @@ void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
       {"SubLoop", FIELDTYPE_CHAR, 0, 0x180, 0},
       {"SubStart", FIELDTYPE_CHAR, 0, 0x181, 0},
       {"SubStop", FIELDTYPE_CHAR, 0, 0x182, 0},
-      {"CollideType", FIELDTYPE_CHAR, 0, 0x183, 0},
+      {"CollideType", FIELDTYPE_CHAR, 0, offsetof(D2MissilesTxt, CollideType), 0},
       {"CollideKill", FIELDTYPE_CHAR, 0, 0x186, 0},
       {"CollideFriend", FIELDTYPE_CHAR, 0, 0x187, 0},
       {"Collision", FIELDTYPE_CHAR, 0, 0x184, 0},
@@ -349,9 +348,9 @@ void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     MonsterTbls::sgtDataTable.pTxtMissilesLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MissileTbls.cpp", 0x189);
-    MonsterTbls::sgtDataTable.pTxtMissiles = (D2MissilesTxt*)DataTbls::CompileTxt(pMemory, "missiles", missiles, &MonsterTbls::sgtDataTable.nTxtMissilesSize, 0x1a4);
+    MonsterTbls::sgtDataTable.pTxtMissiles = (D2MissilesTxt*)DataTbls::CompileTxt(pMemory, "missiles", missiles, &MonsterTbls::sgtDataTable.nTxtMissilesSize, sizeof(D2MissilesTxt));
     for (int nMissileIdx = 0; nMissileIdx < MonsterTbls::sgtDataTable.nTxtMissilesSize; nMissileIdx++) {
-      sCheckAndClampField(1, 0, 8, 0x183, missiles, nMissileIdx);
+      sCheckAndClampField(1, 0, 8, offsetof(D2MissilesTxt, CollideType), missiles, nMissileIdx);
     }
 
     DataTbls::SaveTableToBinFile(pMemory, "misscode", (D2ArchiveStrc**)&MonsterTbls::sgtDataTable.pMissCode, &MonsterTbls::sgtDataTable.nMissCodeSize, &MonsterTbls::sgtDataTable.nMissCodeCapacity);
