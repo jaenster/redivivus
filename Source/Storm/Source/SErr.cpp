@@ -12,6 +12,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SErr.data.h"
 #include "Source/Storm/Source/SFile.data.h"
+#include "Source/Storm/ParameterChecks.h"
 static_assert(sizeof(void*) != 4 || sizeof(::HANDLER) == 0xc, "SMemAlloc(sizeof(HANDLER)): the 32-bit layout must be the 0xc bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(SErrAppFatalContextStrc) == 0xc, "SMemZero(sizeof(SErrAppFatalContextStrc)): the 32-bit layout must be the 0xc bytes 1.14d clears");
 
@@ -258,10 +259,12 @@ void __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
 // @corroboration Also called from Lng::FormatErrorMessageWithFallback, i.e. from D2 code outside the Storm module - the caller profile of an export.
 // 1.14d mac: 0001071c
 uint32_t __stdcall SErrGetErrorStr(DWORD dwMessageId, LPSTR szText, DWORD nBufferSize) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECK(nBufferSize);
-    D2_CHECKS_END(SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    STORM_CHECK(nArgsValid, nBufferSize);
+    if (!CheckParameters(nArgsValid)) {
+      return 0;
+    }
     InternalEnterCriticalSection();
     if (!gbFormatErrorModulesInitialized) {
       gbFormatErrorModulesInitialized = 1;
