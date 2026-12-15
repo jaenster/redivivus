@@ -1024,8 +1024,8 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, D2UnitStrc
     return bApplied;
 }
 
-// codegen-chosen: a forced-inline itemstatcost.txt lookup with the bounds tested as two early returns, as the original's accessor writes it.
-static D2_FORCEINLINE D2ItemStatCostTxt * SKILLITEM_GetItemStatCostLine(int nStat) {
+// codegen-chosen: test the two itemstatcost.txt bounds in separate early returns
+static inline D2ItemStatCostTxt * SKILLITEM_GetItemStatCostLine(int nStat) {
     if (nStat < 0) {
       return nullptr;
     }
@@ -1076,8 +1076,7 @@ BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * pU
             case UNITSTAT_hitpoints:
               bHpModified = TRUE;
             case UNITSTAT_hpregen:
-              // codegen-chosen: the player tests written as the original's zero tests of the unit type.
-              if (!D2Common::Units::GetType(pUnit)) {
+              if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
                 nAddValue = SkillNec::BloodGolemLifeLeech(pGame, pUnit, nAddValue);
               }
               break;
@@ -1101,7 +1100,7 @@ BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * pU
 
               D2Common::Stats::StatsEx::SetState(pStatList, eState);
               D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
-              if (D2Common::Units::GetType(pUnit)) {
+              if (D2Common::Units::GetType(pUnit) != UNIT_PLAYER) {
                 GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN, 0);
                 GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 1, 0, 0);
               }
