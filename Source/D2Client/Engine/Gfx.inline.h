@@ -12,7 +12,7 @@
 namespace D2Client::Engine::Gfx {
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t GFX_UnitFlagsEx3Bit(D2UnitStrc * p) {
+static inline uint32_t GFX_UnitFlagsEx3Bit(D2UnitStrc * p) {
     if (!p) {
         return 0;
     }
