@@ -108,7 +108,7 @@ inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLe
 
 #ifndef D2_DEFINED_INLINE_004e6ca0
 #define D2_DEFINED_INLINE_004e6ca0
-__attribute__((noinline)) inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel) {
+inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel) {
     D2SkillsTxt* pSkillsTxtLine = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxtLine) {
       return 0;
