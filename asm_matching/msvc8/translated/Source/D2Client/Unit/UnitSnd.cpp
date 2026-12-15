@@ -2585,18 +2585,10 @@ static DWORD sGetSndUnitClassId(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00128c80
 static eD2UnitType sGetSndUnitType(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType;
-    int nClassId;
-    int32_t nAnimMode;
-    eD2UnitType eTypeValue = UNIT_COUNT;
-    if (pUnit) {
-      eTypeValue = UnitGetType(pUnit);
-    }
-    eUnitType = eTypeValue;
-    const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
-    nClassId = nClassValue;
-    nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    if (!eUnitType) {
+    eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
+    int nClassId = D2Common::Units::GetClassId(pUnit);
+    int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    if (eUnitType == UNIT_PLAYER) {
       D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb0d);
     }
     return eUnitType;
