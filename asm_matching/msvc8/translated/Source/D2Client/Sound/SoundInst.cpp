@@ -610,7 +610,7 @@ D2_INLINE void PlayRandomSound() {
 }
 
 // 1.14d mac: 0009647a
-inline void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int32_t nFadeDelay, uint32_t nFadeDuration) {
+D2_INLINE void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int32_t nFadeDelay, uint32_t nFadeDuration) {
     if (!nSoundId) {
       return;
     }
