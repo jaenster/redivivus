@@ -615,13 +615,6 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
     }
 }
 
-static inline uint32_t CreateMonster_RollSeed(D2SeedStrc * pSeed) {
-    const uint64_t lSeed = (uint64_t)pSeed->nSeedHigh + (uint64_t)0x6ac690c5 * (uint32_t)pSeed->nSeedLow;
-    pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
-    pSeed->nSeedLow = (uint32_t)lSeed;
-    return (uint32_t)lSeed;
-}
-
 // Server-side monster spawner. Validates classId against MonStats/MonStats2 tables, derives the spawn collision mask from MonStats2.spawnCol, and computes the legal spawn rectangle (from the supplied coord-list rect or the room's own coords, transformed room->world). Searches outward in a spiraling ring (radius step 3, up to nSpawnRadius*3), advancing a walk cursor via the room RNG, testing each candidate with PtInRect, optional grid-zone match, CanSpawnMonsterAt and a width collision check; certain class ranges use FindDiagonalNonCollisionCoords instead. On finding a free tile it creates the UNIT_MONSTER (unless flag bit0 set), bumps the region spawn count, assigns AI param, sets alignment from MonStats.Align, applies special umods (unless bit1), attaches quest hooks (OnCreateAttachQuests) and spawns the minion group (unless bit6). Returns the new unit, a sentinel (flag bit0), or NULL on failure.
 // 1.14d mac: 001e103f
 D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawnData) {
@@ -704,7 +697,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
         int nStepX;
         int nStepY;
         // Both arms of each inner test are the same roll; the split only shapes the code.
-        if (CreateMonster_RollSeed(pSeed) & 1) {
+        if (D2_SeedRoll(pSeed) & 1) {
           nOffsetX = nRadius;
           if (nX) {
             nOffsetY = D2Common::Seed::RandomRandomNumberSelector(pSeed, nDiameter >> 1);
@@ -723,10 +716,10 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
           nStepX = 1;
           nStepY = 0;
         }
-        if (CreateMonster_RollSeed(pSeed) & 1) {
+        if (D2_SeedRoll(pSeed) & 1) {
           nOffsetX = -nOffsetX;
         }
-        if (CreateMonster_RollSeed(pSeed) & 1) {
+        if (D2_SeedRoll(pSeed) & 1) {
           nOffsetY = -nOffsetY;
         }
         nX += nOffsetX;
