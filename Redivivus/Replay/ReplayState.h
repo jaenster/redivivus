@@ -130,6 +130,7 @@ struct CompareResult {
     uint32_t nFields = 0;          // scalar fields that differ (all of them, not only the reported)
     uint32_t nRestored = 0;        // of those, written back
     uint32_t nUnread = 0;          // fields labelled unread that differ: not compared, not in nFields
+    uint32_t nAbsent = 0;          // fields the recording has no value for (CompareOptions::pAbsent), skipped
     bool bShape = false;           // the object set or a pointer differs
     std::string sShape;            // what differs in the object set
     std::vector<Mismatch> aMismatches;  // the first nMaxReport
@@ -138,6 +139,9 @@ struct CompareResult {
 struct CompareOptions {
     uint32_t nMaxReport = 50;
     bool bResync = false;          // write the recorded scalars into the live objects
+    // [record][field]: 1 for a field the recording has no value for (a log of another schema,
+    // ReplayMigrate.h): not compared, not restored, counted in CompareResult::nAbsent.
+    const std::vector<std::vector<uint8_t>> * pAbsent = nullptr;
 };
 
 // Compares recorded (aObjects + aBlobs as written at record time) with live (a Snapshot just

@@ -36,6 +36,7 @@
 #include <vector>
 
 #include "Redivivus/Replay/ReplayLog.h"
+#include "Redivivus/Replay/ReplayMigrate.h"
 #include "Redivivus/Replay/ReplayState.h"
 #include "Redivivus/Replay/ReplayWidth.h"
 
@@ -171,6 +172,11 @@ public:
     // The log was written by a recorder of another width (a 32-bit one, read by a 64-bit build):
     // Open rewrote its writings into this build's layout (ReplayWidth.h), and Width() says how.
     bool Widened() const { return m_bWidened; }
+    // The log was recorded with another schema: Open matched its records and fields to this tree's
+    // by name (ReplayMigrate.h); Migration() says what differs (a warning, not a refusal). Fields
+    // the log has no value for are left out of every compare.
+    bool Migrated() const { return m_bMigrated; }
+    const MigrateStats & Migration() const { return m_tMigration; }
     const WidthStats & Width() const { return m_tWidth; }
     uint32_t RecordedFrameZeroGameFrame() const { return m_nFrameZeroGameFrame; }
     // Writes the frame-zero values of the shared globals back (those named in aShared).
@@ -182,9 +188,9 @@ public:
     // state already: a replay that does not apply them differs there.
     uint32_t ApplyOutside(const OutsideWrites & aWrites);
     uint32_t OutsideFailed() const { return m_nOutsideFailed; }  // writes that found no such live object
-    // The log is from before windows were written by rows (Schema::nHashBeforeRows): its windows
-    // hold the elements that followed their start. The compare takes those of a window's cells
-    // (the cells the window shares with that run) and leaves the others out.
+    // The log is from before windows were written by rows (its schema has no rows= where this one
+    // has): its windows hold the elements that followed their start. The compare takes those of a
+    // window's cells (the cells the window shares with that run) and leaves the others out.
     bool LinearWindows() const { return m_bLinearWindows; }
     // Compares the fresh game with frame zero; with bResync restores the recorded scalars.
     FrameResult FrameZero(const void * pGame, bool bResync);
@@ -205,6 +211,9 @@ private:
 
     LogHeader m_tHeader;
     bool m_bWidened = false;
+    bool m_bMigrated = false;
+    MigrateStats m_tMigration;
+    AbsentFields m_aAbsent;
     bool m_bLinearWindows = false;
     Snapshot m_tLive;  // the last live snapshot (for ApplyOutside)
     uint32_t m_nOutsideFailed = 0;

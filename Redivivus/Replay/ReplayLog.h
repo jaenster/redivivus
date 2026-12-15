@@ -4,7 +4,10 @@
 //
 //   header   "D2RPLAY\0", u32 format version, u64 schema hash,
 //            u32 records, per record: str name (the schema's record table, for dump tools),
-//            u32 pairs, per pair: str key, str value (game version, recording build, config)
+//            u32 pairs, per pair: str key, str value (game version, recording build, config),
+//            (version 4) u32 length, the schema description: every record and field the writings
+//            follow, by name, in the recorder's layout (ReplaySchemaDesc.h), so a reader of another
+//            schema can match them by name (ReplayMigrate.h)
 //   record   u8 tag, u32 payload length, payload
 //   str      u16 length, bytes
 //
@@ -55,9 +58,10 @@
 
 namespace Replay {
 
-// 3: kOutside records and the clock's caller. 2: function IDs are 1.14d addresses (ReplayHost.h);
-// 1 had distances from an anchor. Readers take 2 and 3.
-constexpr uint32_t kLogVersion = 3;
+// 4: the schema description in the header. 3: kOutside records and the clock's caller. 2: function
+// IDs are 1.14d addresses (ReplayHost.h); 1 had distances from an anchor. Readers take 2 to 4: a log
+// of 2 or 3 is described by the schemas of earlier commits (ReplaySchemaDesc.h, HistoricalSchemas).
+constexpr uint32_t kLogVersion = 4;
 constexpr uint32_t kLogVersionOldest = 2;
 constexpr uint32_t kPacketBufferSize = 512;
 constexpr uint8_t kClockTime32 = 7;
@@ -81,6 +85,8 @@ struct LogHeader {
     uint64_t nSchemaHash = 0;
     std::vector<std::string> aRecordNames;
     std::vector<std::pair<std::string, std::string>> aConfig;
+    // The schema description (version 4; empty in older logs).
+    std::string sSchemaDesc;
     // No end record: the log stops after its last whole record (sTruncated says where and how).
     bool bTruncated = false;
     std::string sTruncated;

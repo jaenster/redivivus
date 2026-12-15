@@ -39,6 +39,8 @@ bool LogWriter::Open(const std::string & sPath, const LogHeader & tHeader) {
         b.Str(kv.first);
         b.Str(kv.second);
     }
+    b.U32((uint32_t)tHeader.sSchemaDesc.size());
+    b.Raw(tHeader.sSchemaDesc.data(), tHeader.sSchemaDesc.size());
     fwrite(b.a.data(), 1, b.a.size(), m_pFile);
     m_nSize = b.a.size();
     return true;
@@ -106,6 +108,11 @@ bool ReadLog(const std::string & sPath, LogHeader * pHeader, std::vector<LogReco
     for (uint32_t i = 0; i < nPairs && !r.Bad(); i++) {
         std::string k = r.Str();
         pHeader->aConfig.emplace_back(k, r.Str());
+    }
+    if (nVersion >= 4) {
+        const uint32_t nDesc = r.U32();
+        const uint8_t * p = r.Raw(nDesc);
+        pHeader->sSchemaDesc = p ? std::string((const char *)p, nDesc) : std::string();
     }
     if (r.Bad()) {
         *psError = sPath + ": the header is cut short";

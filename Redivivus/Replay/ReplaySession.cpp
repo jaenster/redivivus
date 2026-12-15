@@ -10,6 +10,7 @@
 #include <tuple>
 
 #include "Redivivus/Replay/ReplayClock.h"
+#include "Redivivus/Replay/ReplaySchemaDesc.h"
 
 namespace Replay {
 
@@ -91,6 +92,8 @@ LogHeader MakeHeader(const std::vector<std::pair<std::string, std::string>> & aC
         h.aRecordNames.push_back(S.pRecords[i].szName);
     }
     h.aConfig = aConfig;
+    // In this build's layout, which is the one the recorder writes in.
+    h.sSchemaDesc = FormatDesc(Describe(S, sizeof(void *) == 4));
     return h;
 }
 
@@ -375,10 +378,22 @@ bool Player::Open(const std::string & sPath, std::string * psError) {
     if (!ReadLog(sPath, &m_tHeader, &m_aRecords, psError)) {
         return false;
     }
-    m_bLinearWindows = m_tHeader.nSchemaHash == GeneratedSchema().nHashBeforeRows && m_tHeader.nSchemaHash != GeneratedSchema().nHash;
-    if (m_tHeader.nSchemaHash != GeneratedSchema().nHash && !m_bLinearWindows) {
-        *psError = sPath + ": recorded with another schema (regenerate or replay with the build that recorded it)";
-        return false;
+    if (m_tHeader.nSchemaHash != GeneratedSchema().nHash) {
+        // Another schema: its records and fields by name (ReplayMigrate.h), in the recorder's layout,
+        // before any widening.
+        SchemaDesc tLog;
+        std::string sDesc;
+        if (!LogSchemaDesc(m_tHeader, &tLog, &sDesc)) {
+            *psError = sPath + ": recorded with another schema, and " + sDesc;
+            return false;
+        }
+        m_tMigration.bFromHeader = !m_tHeader.sSchemaDesc.empty();
+        if (!Migrate(tLog, GeneratedSchema(), m_aRecords, &m_aAbsent, &m_tMigration, &sDesc)) {
+            *psError = sPath + ": recorded with another schema, which its writings do not follow: " + sDesc;
+            return false;
+        }
+        m_bMigrated = true;
+        m_bLinearWindows = m_tMigration.bLinearWindows;
     }
     std::string sWidth;
     if (NeedsWidening(m_tHeader, &sWidth)) {
@@ -460,6 +475,7 @@ uint32_t Player::ApplyOutside(const OutsideWrites & aWrites) {
 CompareResult Player::CompareLive(const Snapshot & s, bool bResync) {
     CompareOptions o = tOptions;
     o.bResync = bResync;
+    o.pAbsent = m_bMigrated ? &m_aAbsent : nullptr;
     if (!m_bLinearWindows) {
         return Compare(GeneratedSchema(), m_aObjects, m_aBlobs, s, o);
     }

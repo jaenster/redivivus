@@ -242,10 +242,13 @@ if(D2_SERVER_LIB_SETUP)
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayClockWin32.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayHost.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayLog.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayMigrate.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplaySchemaDesc.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplaySession.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayState.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayWidth.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/generated/ReplaySchema.gen.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/generated/ReplaySchemaHistory.gen.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/generated/ReplayFunctions.gen.cpp")
         cmake_language(CALL ${D2_SERVER_LIB_SETUP} redivivus_recorder)
         target_include_directories(redivivus_recorder PRIVATE "${CMAKE_SOURCE_DIR}")
@@ -271,6 +274,13 @@ if(D2_SERVER_LIB_SETUP)
                 "${CMAKE_SOURCE_DIR}/Redivivus/tools/replay-gen/replay-gen.ts" --check --src "${CMAKE_SOURCE_DIR}"
             WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
         set_tests_properties(replay_gen_check PROPERTIES SKIP_RETURN_CODE 77 LABELS unit)
+        # The descriptions of the schemas older logs were recorded with, read from those commits
+        # (Redivivus/tools/replay-gen/schema-history.ts); skipped without the git history.
+        add_test(NAME replay_schema_history_check
+            COMMAND "${REDIVIVUS_NODE}" --experimental-strip-types --no-warnings
+                "${CMAKE_SOURCE_DIR}/Redivivus/tools/replay-gen/schema-history.ts" --check
+            WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+        set_tests_properties(replay_schema_history_check PROPERTIES SKIP_RETURN_CODE 77 LABELS unit)
     endif()
 endif()
 # The C test against each library. Without the MPQs it checks the API contract only. With them

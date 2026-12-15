@@ -799,14 +799,77 @@ private:
     bool Record(uint16_t nRecord, uintptr_t p, const std::string & sPath, const char * szSep = "->") {
         const RecordDesc & R = S.pRecords[nRecord];
         for (uint32_t i = 0; i < R.nFields; i++) {
-            if (!Field(R.pFields[i], p, sPath, szSep)) {
+            if (!Field(R.pFields[i], p, sPath, szSep, IsAbsent(nRecord, i))) {
                 return false;
             }
         }
         return true;
     }
 
-    bool Field(const FieldDesc & f, uintptr_t nOwner, const std::string & sPath, const char * szSep) {
+    bool IsAbsent(uint32_t nRecord, uint32_t nField) const {
+        return O.pAbsent && nRecord < O.pAbsent->size() && nField < (*O.pAbsent)[nRecord].size() && (*O.pAbsent)[nRecord][nField];
+    }
+
+    // Steps over one field's writing in one of the two streams (a field the recording has no value for).
+    bool Step(const FieldDesc & f, const uint8_t * b, size_t & at, size_t end) {
+        switch (f.eKind) {
+        case FieldKind::Scalar:
+            at += (size_t)f.nElemSize * f.nCount;
+            return at <= end;
+        case FieldKind::Skip:
+            return true;
+        case FieldKind::Struct:
+            for (uint32_t i = 0; i < f.nCount; i++) {
+                const RecordDesc & R = S.pRecords[f.nTarget];
+                for (uint32_t j = 0; j < R.nFields; j++) {
+                    if (!Step(R.pFields[j], b, at, end)) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        case FieldKind::Union:
+            for (uint32_t i = 0; i < f.nCount; i++) {
+                if (at >= end) {
+                    return false;
+                }
+                const uint8_t m = b[at++];
+                if (m == 0xFF) {
+                    at += f.nElemSize;
+                } else if (m != 0xFE) {
+                    const RecordDesc & U = S.pRecords[f.nTarget];
+                    int nLast = m;
+                    for (uint32_t c = 0; f.nRule >= 0 && c < S.pRules[f.nRule].nCases; c++) {
+                        if (S.pRules[f.nRule].pCases[c].nFirst == m) {
+                            nLast = S.pRules[f.nRule].pCases[c].nLast;
+                        }
+                    }
+                    for (int j = m; j <= nLast && j < (int)U.nFields; j++) {
+                        if (!Step(U.pFields[j], b, at, end)) {
+                            return false;
+                        }
+                    }
+                }
+            }
+            return at <= end;
+        case FieldKind::Func:
+        case FieldKind::Pointer:
+            for (uint32_t i = 0; i < f.nCount; i++) {
+                if (at >= end) {
+                    return false;
+                }
+                at += 1 + RefSize(b + at, end - at);
+            }
+            return at <= end;
+        }
+        return true;
+    }
+
+    bool Field(const FieldDesc & f, uintptr_t nOwner, const std::string & sPath, const char * szSep, bool bAbsent = false) {
+        if (bAbsent) {
+            m_tR.nAbsent++;
+            return Step(f, m_pRec, m_nRecAt, m_nRecEnd) && Step(f, m_pLive, m_nLiveAt, m_nLiveEnd);
+        }
         const uintptr_t p = nOwner + f.nOffset;
         const std::string sField = sPath + (sPath.empty() ? "" : szSep) + f.szName;
         switch (f.eKind) {
@@ -871,7 +934,7 @@ private:
                         }
                     }
                     for (int j = a; j <= nLast; j++) {
-                        if (!Field(U.pFields[j], u, sU, ".")) {
+                        if (!Field(U.pFields[j], u, sU, ".", IsAbsent((uint32_t)f.nTarget, (uint32_t)j))) {
                             return false;
                         }
                     }
@@ -1041,6 +1104,10 @@ std::string FormatReport(const CompareResult & r, uint32_t nFrame, uint32_t nMax
     if (r.nFields > n) {
         snprintf(sz, sizeof(sz), "frame %u: note: %u more differing fields in %u objects not shown\n", nFrame, r.nFields - n,
             r.nObjectsDiffering);
+        s += sz;
+    }
+    if (r.nAbsent) {
+        snprintf(sz, sizeof(sz), "frame %u: note: %u fields the recording has no value for (not compared)\n", nFrame, r.nAbsent);
         s += sz;
     }
     if (r.nUnread) {

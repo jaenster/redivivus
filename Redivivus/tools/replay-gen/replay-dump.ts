@@ -52,12 +52,15 @@ const r = new R(buf);
 const magic = r.raw(8).toString("latin1");
 if (magic !== "D2RPLAY\0") { process.stderr.write(`${args[0]}: not a replay log\n`); process.exit(1); }
 const version = r.u32();
-if (version !== 2 && version !== 3) { process.stderr.write(`${args[0]}: log format ${version}, this tool reads 2 and 3\n`); process.exit(1); }
+if (version < 2 || version > 4) { process.stderr.write(`${args[0]}: log format ${version}, this tool reads 2 to 4\n`); process.exit(1); }
 const hash = r.u64();
 const names: string[] = [];
 for (let i = 0, n = r.u32(); i < n; i++) names.push(r.str());
 const config: [string, string][] = [];
 for (let i = 0, n = r.u32(); i < n; i++) config.push([r.str(), r.str()]);
+// Version 4: the schema description (ReplaySchemaDesc.h), one item per line.
+let schemaDesc = "";
+if (version >= 4) { const n = r.u32(); schemaDesc = r.raw(n).toString("latin1"); }
 
 const recs: Rec[] = [];
 let wholeEnd = r.at;      // the end of the last whole record
@@ -111,6 +114,7 @@ if (!mode || mode === "--objects") {
   console.log(`log        ${args[0]} (${buf.length} bytes)`);
   console.log(`format     ${version}, schema hash ${hash.toString(16).padStart(16, "0")}, ${names.length} record types`);
   for (const [k, v] of config) console.log(`config     ${k} = ${v}`);
+  if (schemaDesc) console.log(`schema     described in the log: ${schemaDesc.split("\n").filter((l) => l.startsWith("f ")).length} fields`);
   const byTag = new Map<number, number>();
   for (const x of recs) byTag.set(x.tag, (byTag.get(x.tag) ?? 0) + 1);
   console.log(`records    ${[...byTag].map(([t, n]) => `${TAGS[t] ?? t} ${n}`).join(", ")}`);

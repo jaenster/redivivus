@@ -169,8 +169,9 @@ struct Schema {
     uint32_t (*pfnExpr)(uint32_t nExpr, uint32_t nIndex, const void * pOwner);
     const char * const * pAssetKinds;  // the asset kinds, by FieldDesc::nTxt of an Asset pointer
     uint32_t nAssetKinds;
-    // The hash this schema had before own arrays could be laid out in rows: a log of that hash wrote
-    // each window as the elements that follow its start (read so, ReplaySession.h).
+    // The hash this schema would have without rows= (own arrays laid out in rows). A reader no longer
+    // needs it: a log of another schema says in its description which windows it wrote as runs
+    // (ReplayMigrate.h, MigrateStats::bLinearWindows).
     uint64_t nHashBeforeRows;
 };
 

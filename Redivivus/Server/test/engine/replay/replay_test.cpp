@@ -17,7 +17,9 @@
 #include "Redivivus/Replay/ReplayClock.h"
 #include "Redivivus/Replay/ReplayGame.h"
 #include "Redivivus/Replay/ReplayHost.h"
+#include "Redivivus/Replay/ReplayMigrate.h"
 #include "Redivivus/Replay/ReplaySchema.h"
+#include "Redivivus/Replay/ReplaySchemaDesc.h"
 #include "Redivivus/Replay/ReplaySession.h"
 #include "Redivivus/Replay/ReplayState.h"
 #include "Redivivus/Replay/ReplayTreeHost.h"
@@ -720,6 +722,33 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a recorded session replays clean, an
     CHECK(t.nVitalFrames > 0);
     // Every code pointer of frame zero has its 1.14d address in the function table.
     CHECK(t.nUnknownFunctions == 0);
+    {
+        // This schema's walk over the log's object graph numbers the objects as the recorder's walk
+        // did (ReplayMigrate.h): a log of this schema, walked again, comes out byte for byte.
+        Replay::LogHeader h;
+        std::vector<Replay::LogRecord> aRecords;
+        std::string sError;
+        REQUIRE_MESSAGE(Replay::ReadLog(sLog, &h, &aRecords, &sError), sError);
+        CHECK(!h.sSchemaDesc.empty());
+        const std::vector<Replay::LogRecord> aBefore = aRecords;
+        Replay::SchemaDesc d;
+        REQUIRE_MESSAGE(Replay::LogSchemaDesc(h, &d, &sError), sError);
+        Replay::AbsentFields tAbsent;
+        Replay::MigrateStats st;
+        REQUIRE_MESSAGE(Replay::Migrate(d, Replay::GeneratedSchema(), aRecords, &tAbsent, &st, &sError, true), sError);
+        CHECK(st.bRenumbered);
+        CHECK(st.nFieldsAbsent == 0);
+        CHECK(st.aNotes.empty());
+        size_t nSame = 0, nFirst = aRecords.size();
+        for (size_t i = 0; i < aRecords.size(); i++) {
+            if (aRecords[i].aPayload == aBefore[i].aPayload) {
+                nSame++;
+            } else if (nFirst == aRecords.size()) {
+                nFirst = i;
+            }
+        }
+        CHECK_MESSAGE(nSame == aRecords.size(), "record " << nFirst << " of " << aRecords.size() << " differs after the walk");
+    }
     constexpr int kAt = 150;
     ReplayRun r = Play(sLog, "replay-play", kAt, PerturbPlayer);
     MESSAGE(r.sRestore);
@@ -849,7 +878,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a game restored from a log runs on w
 static std::vector<std::pair<Replay::Tag, size_t>> RecordEnds(const std::vector<uint8_t> & a, size_t * pnHeader) {
     Replay::Reader r(a);
     r.Raw(8);
-    r.U32();
+    const uint32_t nVersion = r.U32();
     r.U64();
     for (uint32_t i = 0, n = r.U32(); i < n; i++) {
         r.Str();
@@ -857,6 +886,9 @@ static std::vector<std::pair<Replay::Tag, size_t>> RecordEnds(const std::vector<
     for (uint32_t i = 0, n = r.U32(); i < n; i++) {
         r.Str();
         r.Str();
+    }
+    if (nVersion >= 4) {
+        r.Raw(r.U32());  // the schema description
     }
     *pnHeader = r.At();
     std::vector<std::pair<Replay::Tag, size_t>> out;
@@ -1732,6 +1764,10 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
     p.tOptions.nMaxReport = 0xffffffffu;
     REQUIRE_MESSAGE(p.Open(szLog, &sError), sError);
     std::string sOut = "log " + std::string(szLog) + (p.Truncated() ? " (truncated)" : "") + "\n";
+    if (p.Migrated()) {
+        sOut += p.Migration().Text();
+        MESSAGE(p.Migration().Text());
+    }
     if (p.Widened()) {
         sOut += p.Width().Text() + "\n";
         MESSAGE(p.Width().Text());
