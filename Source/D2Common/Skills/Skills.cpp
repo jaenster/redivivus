@@ -164,24 +164,31 @@ void __fastcall StoreLastSkillHit(eSkillEType pSkill, D2UnitStrc * pUnit, eD2Uni
     pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nUid;
 }
 
-static D2_FORCEINLINE int32_t __stdcall D2GetSkillCalcInline(D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl) {
+// Skill calculations use a byte offset into the supplied tables. A missing
+// program or an offset outside the code buffer evaluates to zero.
+// codegen-chosen: pass the table pointer by reference. VC8 can then expand
+// the evaluator in the damage calculations and in the public entry point.
+static inline int32_t sEvaluateSkillCalc(D2DataTableTxtStrc * const& pTables, D2UnitStrc * pUnit, uint32_t nCalcOffset,
+                                        eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillCalcContextStrc sCalcCtx;
-    if (!ITEMS::Items::sgptDataTable->pSkillsCode) {
+    if (!pTables->pSkillsCode) {
       return 0;
     }
-    if (!((uint32_t)calc < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize)) {
+    if (nCalcOffset >= (uint32_t)pTables->nSkillsCodeSize) {
       return 0;
     }
 
     sCalcCtx.pUnit = pUnit;
     sCalcCtx.nSkillId = eSkill;
     sCalcCtx.nSkillLevel = nSkillLvl;
-    return Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + calc), ITEMS::Items::sgptDataTable->nSkillsCodeSize - calc, (fnSkillCalcMethod)DescCalcCallbackEval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+    return Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)pTables->pSkillsCode + nCalcOffset),
+        pTables->nSkillsCodeSize - nCalcOffset, (fnSkillCalcMethod)DescCalcCallbackEval,
+        gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
 }
 
 // 1.14d mac: 001860eb
 int32_t __stdcall D2GetSkillCalc(D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl) {
-    return D2GetSkillCalcInline(pUnit, calc, eSkill, nSkillLvl);
+    return sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, calc, eSkill, nSkillLvl);
 }
 
 // Calculates a skill parameter value using Param[6] and Param[7] from SkillsTxt. Formula: (level - 1) * Param[7] + Param[6]. Returns 0 if skill ID or level is invalid.
@@ -1314,7 +1321,7 @@ uint32_t __stdcall CalcToHit(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkil
       return 0;
     }
     if (pSkillTxt->ToHitCalc != -1) {
-      return D2GetSkillCalcInline(pUnit, pSkillTxt->ToHitCalc, eSkill, nSkillLevel);
+      return sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->ToHitCalc, eSkill, nSkillLevel);
     }
 
     return (nSkillLevel - 1) * pSkillTxt->LevToHit + pSkillTxt->ToHit;
@@ -1465,7 +1472,7 @@ int32_t __stdcall MinDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkill
     nDamage = nDamage + pSkillTxt->EMin << D2_SHIFT_COUNT(pSkillTxt->HitShift);
     uint32_t uCalcResult = pSkillTxt->EDmgSymPerCalc;
     if (uCalcResult != -1 && (nDamage > 0x100 || pSkillTxt->EMinLev[0])) {
-      uCalcResult = D2GetSkillCalcInline(pUnit, uCalcResult, (eD2Skills)eSkillId, nSkillLevel);
+      uCalcResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, uCalcResult, (eD2Skills)eSkillId, nSkillLevel);
       if (uCalcResult) {
         nElemMasteryBonus = DATATBLS::DataTbls::D2ApplyPercent(nDamage, uCalcResult, 100);
         nDamage += nElemMasteryBonus;
@@ -1494,7 +1501,7 @@ int32_t __stdcall MaxDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkill
     nDamage = nDamage + pSkillTxt->EMax << D2_SHIFT_COUNT(pSkillTxt->HitShift);
     uint32_t uCalcResult = pSkillTxt->EDmgSymPerCalc;
     if (uCalcResult != -1) {
-      uCalcResult = D2GetSkillCalcInline(pUnit, uCalcResult, (eD2Skills)eSkillId, nSkillLevel);
+      uCalcResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, uCalcResult, (eD2Skills)eSkillId, nSkillLevel);
       if (uCalcResult) {
         nElemMasteryBonus = DATATBLS::DataTbls::D2ApplyPercent(nDamage, uCalcResult, 100);
         nDamage += nElemMasteryBonus;
@@ -1529,7 +1536,7 @@ int32_t __stdcall GetElementalLength(D2UnitStrc * pUnit, int32_t eSkillId, int32
 
     int32_t nLength = pSkillTxt->ELen + nLevelLength;
     if (pSkillTxt->ELenSymPerCalc != -1) {
-      int32_t nPercent = D2GetSkillCalcInline(pUnit, pSkillTxt->ELenSymPerCalc, (eD2Skills)eSkillId, nSkillLevel);
+      int32_t nPercent = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->ELenSymPerCalc, (eD2Skills)eSkillId, nSkillLevel);
       if (nPercent) {
         nLength += DATATBLS::DataTbls::D2ApplyPercent(nLength, nPercent, 100);
       }
@@ -2644,61 +2651,61 @@ uint32_t __stdcall EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCalcType, eD2
         nResult = MaxDamage(pUnit, eSkill, nSkillLevel, 1);
         break;
       case 0x36:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->auralencalc, eSkill, nSkillLevel);
         break;
       case 0x37:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[0], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->calc[0], eSkill, nSkillLevel);
         break;
       case 0x38:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[1], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->calc[1], eSkill, nSkillLevel);
         break;
       case 0x39:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[2], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->calc[2], eSkill, nSkillLevel);
         break;
       case 0x3a:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[3], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->calc[3], eSkill, nSkillLevel);
         break;
       case 0x3b:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
         break;
       case 0x3c:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[0], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[0], eSkill, nSkillLevel);
         break;
       case 0x3d:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[1], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[1], eSkill, nSkillLevel);
         break;
       case 0x3e:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[2], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[2], eSkill, nSkillLevel);
         break;
       case 0x3f:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[3], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[3], eSkill, nSkillLevel);
         break;
       case 0x40:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[4], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[4], eSkill, nSkillLevel);
         break;
       case 0x41:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[5], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[5], eSkill, nSkillLevel);
         break;
       case 0x42:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[0], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->passivecalc[0], eSkill, nSkillLevel);
         break;
       case 0x43:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[1], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->passivecalc[1], eSkill, nSkillLevel);
         break;
       case 0x44:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[2], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->passivecalc[2], eSkill, nSkillLevel);
         break;
       case 0x45:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[3], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->passivecalc[3], eSkill, nSkillLevel);
         break;
       case 0x46:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[4], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->passivecalc[4], eSkill, nSkillLevel);
         break;
       case 0x47:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->petmax, eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->petmax, eSkill, nSkillLevel);
         break;
       case 0x48:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->skpoints, eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->skpoints, eSkill, nSkillLevel);
         break;
       default:
         nResult = 0;
