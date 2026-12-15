@@ -499,10 +499,6 @@ void __fastcall ParseSkillMonTypeOrStateId(char * szValue, char * pRecord, int32
     *pIdField = nId;
 }
 
-// codegen-chosen: 47 declarations ahead of the two affix loaders set VC8's symbol phase (evidence/flags.md
-// "Symbol phase"); at this count both pick the original's registers for the record-count sums
-enum ItemTblsSymbolPhase { ITEMTBLS_PHASE_0, ITEMTBLS_PHASE_1, ITEMTBLS_PHASE_2, ITEMTBLS_PHASE_3, ITEMTBLS_PHASE_4, ITEMTBLS_PHASE_5, ITEMTBLS_PHASE_6, ITEMTBLS_PHASE_7, ITEMTBLS_PHASE_8, ITEMTBLS_PHASE_9, ITEMTBLS_PHASE_10, ITEMTBLS_PHASE_11, ITEMTBLS_PHASE_12, ITEMTBLS_PHASE_13, ITEMTBLS_PHASE_14, ITEMTBLS_PHASE_15, ITEMTBLS_PHASE_16, ITEMTBLS_PHASE_17, ITEMTBLS_PHASE_18, ITEMTBLS_PHASE_19, ITEMTBLS_PHASE_20, ITEMTBLS_PHASE_21, ITEMTBLS_PHASE_22, ITEMTBLS_PHASE_23, ITEMTBLS_PHASE_24, ITEMTBLS_PHASE_25, ITEMTBLS_PHASE_26, ITEMTBLS_PHASE_27, ITEMTBLS_PHASE_28, ITEMTBLS_PHASE_29, ITEMTBLS_PHASE_30, ITEMTBLS_PHASE_31, ITEMTBLS_PHASE_32, ITEMTBLS_PHASE_33, ITEMTBLS_PHASE_34, ITEMTBLS_PHASE_35, ITEMTBLS_PHASE_36, ITEMTBLS_PHASE_37, ITEMTBLS_PHASE_38, ITEMTBLS_PHASE_39, ITEMTBLS_PHASE_40, ITEMTBLS_PHASE_41, ITEMTBLS_PHASE_42, ITEMTBLS_PHASE_43, ITEMTBLS_PHASE_44, ITEMTBLS_PHASE_45 };
-
 // Loads and concatenates the magicsuffix/magicprefix/automagic .txt files into a single pTxtMagicAffixes table. Builds a D2BinFieldInputStrc descriptor array (name/spawnable/level/itypeN/etypeN/modNcode..max, etc.), calls DataTbls::CompileTxt for each of the three files (0x90-byte rows), allocates one combined server buffer (count*0x90), memcpys the three blocks in order (suffix, prefix, automagic), frees the temporaries, then resolves each row's display-name string id via FindString. Sets global nTxtMagicAffixesSize/pTxtMagicAffixes. Part of D2Common item-data table initialization.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00142d63
@@ -553,17 +549,17 @@ void __fastcall AllocTxtMagicAffixes(D2PoolManagerStrc * pMemory) {
       {"mod3max", FIELDTYPE_INT, 0, 0x50, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    void* pTxtMagicSuffixTmp = DataTbls::CompileTxt(pMemory, "magicsuffix", affixes, &nTxtMagicSuffixSize, 0x90);
-    void* pTxtMagicPrefixTmp = DataTbls::CompileTxt(pMemory, "magicprefix", affixes, &nTxtMagicPrefixSize, 0x90);
-    void* pTxtAutoMagicTmp = DataTbls::CompileTxt(pMemory, "automagic", affixes, &nTxtAutoMagicSize, 0x90);
+    void* pTxtMagicSuffixTmp = DataTbls::CompileTxt(pMemory, "magicsuffix", affixes, &nTxtMagicSuffixSize, sizeof(D2MagicAffixTxt));
+    void* pTxtMagicPrefixTmp = DataTbls::CompileTxt(pMemory, "magicprefix", affixes, &nTxtMagicPrefixSize, sizeof(D2MagicAffixTxt));
+    void* pTxtAutoMagicTmp = DataTbls::CompileTxt(pMemory, "automagic", affixes, &nTxtAutoMagicSize, sizeof(D2MagicAffixTxt));
     gsMagicAffixTable.nSize = nTxtMagicSuffixSize + nTxtMagicPrefixSize + nTxtAutoMagicSize;
-    gsMagicAffixTable.pTable = (D2MagicAffixTxt*)D2_ALLOC_POOL_AT(nullptr, gsMagicAffixTable.nSize * 0x90, ".\\DATATBLS\\ItemTbls.cpp", 0x297);
+    gsMagicAffixTable.pTable = (D2MagicAffixTxt*)D2_ALLOC_POOL_AT(nullptr, gsMagicAffixTable.nSize * sizeof(D2MagicAffixTxt), ".\\DATATBLS\\ItemTbls.cpp", 0x297);
     gsMagicAffixTable.pSuffixStart = gsMagicAffixTable.pTable;
-    memcpy(gsMagicAffixTable.pTable, pTxtMagicSuffixTmp, nTxtMagicSuffixSize * 0x90);
+    memcpy(gsMagicAffixTable.pTable, pTxtMagicSuffixTmp, nTxtMagicSuffixSize * sizeof(D2MagicAffixTxt));
     gsMagicAffixTable.pPrefixStart = gsMagicAffixTable.pSuffixStart + nTxtMagicSuffixSize;
-    memcpy(gsMagicAffixTable.pPrefixStart, pTxtMagicPrefixTmp, nTxtMagicPrefixSize * 0x90);
+    memcpy(gsMagicAffixTable.pPrefixStart, pTxtMagicPrefixTmp, nTxtMagicPrefixSize * sizeof(D2MagicAffixTxt));
     gsMagicAffixTable.pAutoMagicStart = gsMagicAffixTable.pPrefixStart + nTxtMagicPrefixSize;
-    memcpy(gsMagicAffixTable.pAutoMagicStart, pTxtAutoMagicTmp, nTxtAutoMagicSize * 0x90);
+    memcpy(gsMagicAffixTable.pAutoMagicStart, pTxtAutoMagicTmp, nTxtAutoMagicSize * sizeof(D2MagicAffixTxt));
     DataTbls::UnloadBin(pTxtMagicSuffixTmp);
     DataTbls::UnloadBin(pTxtMagicPrefixTmp);
     DataTbls::UnloadBin(pTxtAutoMagicTmp);
