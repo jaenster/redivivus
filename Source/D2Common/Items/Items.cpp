@@ -2755,7 +2755,7 @@ uint32_t __stdcall CheckAndGetClass(D2UnitStrc * pUnit) {
     }
 }
 
-static uint16_t ITEMS_GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex);
+static inline uint16_t ITEMS_GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex);
 static inline uint16_t ITEMS_GetMagicSuffixLocalInline(D2UnitStrc * pUnit, int nIndex);
 
 // Computes the effective required character level to use an item (pUnit), optionally relative to a player (pUnit2) for class-specific affix requirements. Takes the max over: the item-quality contribution (magic prefix/suffix/automagic, set/unique/crafted lvlReq, rare affix level requirements using classlevelreq when the affix is class-restricted and matches the player class), the base Items.txt level requirement, the requirements of all socketed/contained items (recursive), the reqlevel of any +skill stats on the item (stat 0x6b) and +skilltab stats (stat 0x61, +6 unless the tab matches the player's class), plus the item_levelreq stat bonus. Returns the clamped (>=0) result. __fastcall, recursive over inventory contents.
@@ -5532,7 +5532,7 @@ static inline uint8_t ITEMS_GetInvPageInline(D2UnitStrc * pUnit) {
     return INVPAGE_None;
 }
 
-static D2_FORCEINLINE uint16_t ITEMS_GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex) {
+static inline uint16_t ITEMS_GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex) {
     D2UnitDataItemStrc* pItemData = pUnit && UnitGetType(pUnit) == UNIT_ITEM ? pUnit->pUnitData.pUnitDataItem : nullptr;
     return pItemData ? pItemData->wMagicPrefix[nIndex] : 0;
 }
