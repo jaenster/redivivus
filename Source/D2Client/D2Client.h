@@ -3402,7 +3402,7 @@ namespace D2Client::_Message {
 LRESULT __stdcall WndProcB(HWND hWnd, uint32_t uMsg, WPARAM wParam, LPARAM lParam);
 } // namespace D2Client::_Message
 namespace D2Client::Archive {
-__attribute__((noinline)) inline void __fastcall ClearList(struct StormLinkedListStrc * nList);
+inline void __fastcall ClearList(struct StormLinkedListStrc * nList);
 } // namespace D2Client::Archive
 namespace D2Client::ClientModeInGame {
 fnAppModeRun * (__fastcall AppModeClientInit)(HMODULE hModule);
@@ -3482,7 +3482,7 @@ extern D2WaypointStrc * pWaypoint;
 namespace D2Client::Archive {
 #ifndef D2_DEFINED_INLINE_0045bd00
 #define D2_DEFINED_INLINE_0045bd00
-__attribute__((noinline)) inline void __fastcall ClearList(StormLinkedListStrc * nList) {
+inline void __fastcall ClearList(StormLinkedListStrc * nList) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pNode;
     while (true) {

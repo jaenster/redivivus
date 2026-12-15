@@ -59,7 +59,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) TALLOCREC {
 namespace D2Client::Archive {
 
 // Function declarations
-__attribute__((noinline)) inline void __fastcall ClearList(struct StormLinkedListStrc * nList);
+inline void __fastcall ClearList(struct StormLinkedListStrc * nList);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 // Writes formatted text to a file handle using wvsprintfA. Variadic printf-style format arguments follow pFormat on the stack. Epilogue is a bare RET (no stack cleanup by callee), so the convention is __cdecl, not __stdcall.
