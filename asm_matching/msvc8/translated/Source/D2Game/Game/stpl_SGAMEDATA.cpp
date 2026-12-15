@@ -205,7 +205,7 @@ struct SGameSlotListStorage {
     TSLink<::SGAMEDATA> m_terminator;
 };
 
-template<> __declspec(noinline) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray() {
+template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray() {
     uint32_t nOldCount = this->nSlotMask + 1;
     uint32_t nNewCount = 2 * nOldCount;
     // codegen-chosen: the temporary list built in raw storage and destroyed explicitly
