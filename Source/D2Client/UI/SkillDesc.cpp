@@ -3274,13 +3274,13 @@ int __stdcall HasAnyClassSkill(D2UnitStrc * pUnit) {
 }
 
 // The unit has the skill only through bonuses: a level with them and none of its own.
-static BOOL IsSkillGrantedOnly(D2UnitStrc * pUnit, eD2Skills eSkill) {
+static inline BOOL IsSkillGrantedOnly(D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-    if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0)) {
-      return TRUE;
+    if (!pSkill) {
+      return FALSE;
     }
 
-    return FALSE;
+    return D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
 }
 
 // Draws skill tooltip info panel with 3 sections: skill name, damage description (via gSkillDamageDescFuncTable dispatch), and attack rating text (via gpSkillDescAttackFuncTable dispatch). Layout positions from int32_t_ARRAY_ARRAY_0072d840. Validates descdam/descatt indices (<144/<72) and checks CanUseSkill result (0/1/6/8) to enable/disable sections.
@@ -4044,17 +4044,7 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
       return;
     }
 
-    D2SkillStrc* pBonusSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-    BOOL bBonusOnly;
-    if (pBonusSkill) {
-      if (D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 0)) {
-        bBonusOnly = 1;
-      } else {
-        bBonusOnly = 0;
-      }
-    } else {
-      bBonusOnly = 0;
-    }
+    const BOOL bBonusOnly = IsSkillGrantedOnly(pUnit, eSkill);
 
     uint16_t wszTooltip[1024];
     for (int i = 0; i < (int)_countof(wszTooltip); i++) {
@@ -4217,17 +4207,7 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
     }
 
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-    D2SkillStrc* pBonusSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-    BOOL bBonusOnly;
-    if (pBonusSkill) {
-      if (D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 0)) {
-        bBonusOnly = 1;
-      } else {
-        bBonusOnly = 0;
-      }
-    } else {
-      bBonusOnly = 0;
-    }
+    const BOOL bBonusOnly = IsSkillGrantedOnly(pUnit, eSkill);
 
     uint16_t wszTooltip[1024];
     for (int i = 0; i < (int)_countof(wszTooltip); i++) {
@@ -4395,6 +4375,5 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
 }
 
 static void * keep_004e83b0 = (0 ? (AppendLongDescription(*(eD2Skills *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
-static void * keep_004ed530 = (0 ? (IsSkillGrantedOnly(*(D2UnitStrc * *)0, *(eD2Skills *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::SkillDesc
