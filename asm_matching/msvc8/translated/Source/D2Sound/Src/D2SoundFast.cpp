@@ -30,7 +30,6 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2SoundWavCacheEntryStrc) == 0x60, 
 
 static _RTL_CRITICAL_SECTION gSoundEffectCritSect = {0}; D2_STATIC_GUARD(gSoundEffectCritSect, "gSoundEffectCritSect");
 static D2SoundSmpStrc * gpaSoundEffectBuffers[8] = {0}; D2_STATIC_GUARD(gpaSoundEffectBuffers, "gpaSoundEffectBuffers");
-static D2SoundSmpStrc * nSoundEffectIndexValue[8] = { 0 }; D2_STATIC_GUARD(nSoundEffectIndexValue, "nSoundEffectIndexValue");
 static uint32_t gnSoundEffectSampleCount = 0; D2_STATIC_GUARD(gnSoundEffectSampleCount, "gnSoundEffectSampleCount");
 static D2SoundWavCacheEntryStrc * gpWavFileCacheListHead = 0; D2_STATIC_GUARD(gpWavFileCacheListHead, "gpWavFileCacheListHead");
 
