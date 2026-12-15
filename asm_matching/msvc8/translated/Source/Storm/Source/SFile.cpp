@@ -1226,9 +1226,15 @@ int __stdcall GetFileMD5(D2MPQFileStrc * hFile, uint32_t * pMD5Out) {
 // 1.14d mac: 00013adb
 int __stdcall SFileGetFileName(D2MPQFileStrc * pFile, char * szText, int32_t nBufferSize) {
     D2MPQFileStrc* pFileRecord;
-    D2_CHECKS_BEGIN;
-    D2_CHECK_BLANK(szText, *szText = '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    if (szText) {
+      *szText = '\0';
+    } else {
+      nArgsValid = 0;
+    }
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pFile, &pFileRecord);
     if (!bIsValidHandle) {
