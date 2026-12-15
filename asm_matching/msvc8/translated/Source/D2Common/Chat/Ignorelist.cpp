@@ -459,7 +459,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(u
     return pEntry;
 }
 
-template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Destructor() {
+template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Destructor() {
     TSExplicitList<::StringEntryNode, -572662307>* pBucket;
     TSLink<::StringEntryNode>* nHead;
     uint32_t nBucketIdx = 0;
