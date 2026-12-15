@@ -59,7 +59,6 @@ def copies(link):
 # inlined. A global /OPT:REF would discard dozens of real game functions.
 INLINE = (
     "?ReportCopyFixed@",
-    "?ReportCopyBounded@",
     "?DEBUG_ReadDebugDirectoryEntry@",
     "?StackTraceSymbolsReady@",
     "??0CDbgHelpLock@NDebugHelp@crashy@@QAE@P",

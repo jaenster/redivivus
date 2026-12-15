@@ -19,29 +19,33 @@ __time64_t __cdecl time() {
     return _time64(nullptr);
 }
 
-bool __stdcall Report::set_errors_directory(char * pSrc) {
-    char cCh;
-    char* pDst = gszCrashLogTempDir;
-    char* pSrcCur = pSrc;
-    int nRemaining = 0x3ff;
+// Copy a report path, always terminating the destination. Return the source pointer
+// just past its terminator so callers can detect truncation from the full length.
+__forceinline const char * ReportCopyFixed(char (&szBuffer)[1024], const char * szSrc) {
+    char* szDest = szBuffer;
+    const char* pSrc = szSrc;
+    uint32_t nLeft = sizeof(szBuffer) - 1;
     do {
-      cCh = *pSrcCur;
-      *pDst = cCh;
-      ++pDst;
-      ++pSrcCur;
-      if (cCh == '\0') {
-        if (nRemaining) {
-          goto test_source_length;
-        }
+      const char c = *pSrc;
+      *szDest++ = c;
+      pSrc++;
+      if (!c) {
         break;
       }
-      --nRemaining;
-    } while (nRemaining);
-    *pDst = '\0';
-    while (*pSrcCur++) {
+    } while (--nLeft);
+    if (nLeft) {
+      return pSrc;
     }
-    test_source_length:
-    return (size_t)(pSrcCur - pSrc - 1) < 0x400 ? true : false;
+
+    *szDest = '\0';
+    while (*pSrc++) {
+    }
+    return pSrc;
+}
+
+bool __stdcall Report::set_errors_directory(char * pSrc) {
+    // codegen-chosen: the conditional yields SETB for the unsigned length comparison.
+    return (size_t)(ReportCopyFixed(gszCrashLogTempDir, pSrc) - pSrc - 1) < sizeof(gszCrashLogTempDir) ? true : false;
 }
 
 Report::Report() {
@@ -106,52 +110,6 @@ bool Report::is_open() {
     return pFile != 0;
 }
 
-// Bounded copies as the attachment code inlines them; each returns the end of the source string.
-// codegen-chosen: forceinline copy helpers with a separate fixed-size form for the directory prefix
-__forceinline const char * ReportCopyFixed(char * szDest, const char * szSrc) {
-    const char* pSrc = szSrc;
-    uint32_t nLeft = 0x3ff;
-    do {
-      const char c = *pSrc;
-      *szDest++ = c;
-      pSrc++;
-      if (!c) {
-        break;
-      }
-    } while (--nLeft);
-    if (nLeft) {
-      return pSrc;
-    }
-
-    *szDest = '\0';
-    while (*pSrc++) {
-    }
-    return pSrc;
-}
-
-__forceinline void ReportCopyBounded(char * szDest, const char * szSrc, uint32_t nSize) {
-    const char* pSrc = szSrc;
-    if (nSize) {
-      if (--nSize) {
-        do {
-          const char c = *pSrc;
-          *szDest++ = c;
-          pSrc++;
-          if (!c) {
-            break;
-          }
-        } while (--nSize);
-      }
-      if (nSize) {
-        return;
-      }
-
-      *szDest = '\0';
-    }
-    while (*pSrc++) {
-    }
-}
-
 int8_t Report::add_attachment(char * szPath, int8_t bCopyToReportDir) {
     if (nAttachmentCount >= 16) {
       return false;
@@ -186,7 +144,7 @@ int8_t Report::add_attachment(char * szPath, int8_t bCopyToReportDir) {
       szSource = szPath;
     }
 
-    ReportCopyBounded(aszAttachmentPaths[nAttachmentCount], szSource, sizeof(aszAttachmentPaths[0]));
+    ReportCopyFixed(aszAttachmentPaths[nAttachmentCount], szSource);
     nAttachmentCount++;
     return true;
 }
