@@ -5170,7 +5170,7 @@ inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill);
 __attribute__((noinline)) inline int32_t __fastcall GetSkilParam2(eD2Skills eSkill);
 inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill);
 inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel);
-__attribute__((noinline)) inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId);
+inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId);
 // Returns the passivestate field from D2SkillsTxt for the given skill ID. Returns 0 if invalid or no passive state.
 int __stdcall GetPassiveState(int nSkillId);
 int __stdcall GetSkillMode(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
@@ -5974,7 +5974,7 @@ inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) 
 #endif // D2_DEFINED_INLINE_004efcb0
 #ifndef D2_DEFINED_INLINE_004f4110
 #define D2_DEFINED_INLINE_004f4110
-__attribute__((noinline)) inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId) {
+inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;

@@ -174,7 +174,7 @@ inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) 
 
 #ifndef D2_DEFINED_INLINE_004f4110
 #define D2_DEFINED_INLINE_004f4110
-__attribute__((noinline)) inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId) {
+inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;

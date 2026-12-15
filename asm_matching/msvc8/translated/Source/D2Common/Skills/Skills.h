@@ -1297,7 +1297,7 @@ inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill);
 __declspec(noinline) inline int32_t __fastcall GetSkilParam2(eD2Skills eSkill);
 inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill);
 inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel);
-__declspec(noinline) inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId);
+inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId);
 // Returns the passivestate field from D2SkillsTxt for the given skill ID. Returns 0 if invalid or no passive state.
 int __stdcall GetPassiveState(int nSkillId);
 int __stdcall GetSkillMode(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
