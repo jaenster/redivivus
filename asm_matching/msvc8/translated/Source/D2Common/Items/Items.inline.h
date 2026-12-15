@@ -45,7 +45,7 @@ static inline void ITEM_GetItemsTxt_nWidthAndHeightInline(D2UnitStrc * pUnit, ui
     *pHeight = pItemsTxt->bInvHeight;
 }
 
-static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc * pUnit) {
+static inline eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->dwItemFlags;
     }
