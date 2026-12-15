@@ -1134,13 +1134,15 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
       *pnBpp = 0;
     }
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pszPath);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pszPath);
     D2_CHECKS_ASSUME_(pszPath);
-    D2_CHECK(*pszPath);
-    D2_CHECKS_ASSUME_(*pszPath);
-    D2_CHECK(nPixelBufferSize || !pPixels);
-    D2_CHECKS_END_NO_ASSUME(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, *pszPath);
+    STORM_CHECK(nArgsValid, nPixelBufferSize || !pPixels);
+    if (!nArgsValid) {
+      SErr::SErrSetLastError(0x57);
+      return 0;
+    }
     D2MPQFileStrc* pFile;
     if (!SFile::SFileOpenFile(pszPath, &pFile)) {
       return 0;
