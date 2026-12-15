@@ -1049,7 +1049,7 @@ void __stdcall ClearUnknown1(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187e1a
-int32_t __stdcall GetParam1(D2SkillStrc * pSkill) {
+D2_INLINE int32_t __stdcall GetParam1(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa52);
       exit(-1);
@@ -1059,7 +1059,7 @@ int32_t __stdcall GetParam1(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187e58
-int32_t __stdcall GetParam2(D2SkillStrc * pSkill) {
+D2_INLINE int32_t __stdcall GetParam2(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5b);
       exit(-1);
@@ -1089,7 +1089,7 @@ int32_t __stdcall GetParam4(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187f12
-void __stdcall SetParam1(D2SkillStrc * pSkill, int32_t nPar1) {
+D2_INLINE void __stdcall SetParam1(D2SkillStrc * pSkill, int32_t nPar1) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa76);
       exit(-1);
@@ -1099,7 +1099,7 @@ void __stdcall SetParam1(D2SkillStrc * pSkill, int32_t nPar1) {
 }
 
 // 1.14d mac: 00187f55
-void __stdcall SetParam2(D2SkillStrc * pSkill, int32_t nPar2) {
+D2_INLINE void __stdcall SetParam2(D2SkillStrc * pSkill, int32_t nPar2) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa7f);
       exit(-1);
@@ -1709,49 +1709,27 @@ void __stdcall GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUnitType,
     }
 }
 
-// Initialises or advances a skill sequence entry for a unit. Searches the unit's sequence list for the entry matching nSeqId that has not yet been committed (pSeqEntry[0xd] == -1). Derives a position seed from the unit's dynamic path sub-positions (or player-specific fields). If the seed matches the stored seed, advances the sequence frame by 7; otherwise resets both seed and frame to the new value. Writes the resulting frame and constant 0x29A into the unit param array. Halts fatally if no matching sequence entry is found.
-#if defined(_MSC_VER)
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-#define SKILLS_COMPILER_BARRIER() _ReadWriteBarrier()
-#else
-#define SKILLS_COMPILER_BARRIER() __asm__ __volatile__("" ::: "memory")
-#endif
-
+// Parameter 1 records the last position or player seed. Repeating it advances
+// parameter 2 by seven. A different seed restarts the sequence there.
 void __stdcall InitSkillSequence(D2UnitStrc * pUnit, int32_t bIsPlayerUnit, int32_t nSeqId) {
-    // codegen-chosen: compiler barriers pin the original's load and store order
-    D2SkillStrc* pSeqEntry = FindSkillByIdAndOwner(pUnit, (eD2Skills)nSeqId, -1);
+    D2SkillStrc* pSeqEntry = GetSkillByIdAndOwner(pUnit, (eD2Skills)nSeqId, -1);
     int nPosSeed;
     if (bIsPlayerUnit) {
-      const int nType = UnitGetType(pUnit);
-      const int nId = UnitGetId(pUnit);
-      SKILLS_COMPILER_BARRIER();
-      nPosSeed = (nType << 0x10) + nId;
+      nPosSeed = (UnitGetType(pUnit) << 16) + Units::GetGUIDInline(pUnit);
     } else {
       const int nX = PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
       const int nY = PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
       nPosSeed = nX + 3 * nY;
     }
 
-    if (!pSeqEntry) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa52);
-      exit(-1);
-    }
-    if (pSeqEntry->nPar1 == nPosSeed) {
-      const int nInitSeed = pSeqEntry->nPar2 + 7;
-      pSeqEntry->nPar1 = nPosSeed;
-      SKILLS_COMPILER_BARRIER();
-      pSeqEntry->nPar2 = nInitSeed;
+    if (GetParam1(pSeqEntry) == nPosSeed) {
+      SetParam2(pSeqEntry, GetParam2(pSeqEntry) + 7);
     } else {
-      SKILLS_COMPILER_BARRIER();
-      pSeqEntry->nPar2 = nPosSeed;
-      pSeqEntry->nPar1 = nPosSeed;
+      SetParam2(pSeqEntry, nPosSeed);
     }
-
-    Seed::InitSeedParam666(&pUnit->sSeed, pSeqEntry->nPar2);
+    SetParam1(pSeqEntry, nPosSeed);
+    Seed::InitSeedParam666(&pUnit->sSeed, GetParam2(pSeqEntry));
 }
-
-#undef SKILLS_COMPILER_BARRIER
 
 // 1.14d mac: 00188f1e
 int32_t __stdcall GetSkillWeaponClass(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
