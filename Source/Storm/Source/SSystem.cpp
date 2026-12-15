@@ -95,9 +95,11 @@ BOOL __stdcall GetSystemOption(uint32_t nOptionId, uint32_t * pOutValue, uint32_
 
 // 1.14d mac: 0000973c
 BOOL __stdcall SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nValueSize) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pValue);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pValue);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     SErr::SErrSetLastError(0x57);
     switch (nOptionId) {
       case 1:
