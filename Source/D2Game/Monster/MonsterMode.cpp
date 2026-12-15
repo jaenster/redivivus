@@ -757,21 +757,9 @@ static inline uint32_t sHasAnimModeSequence(D2UnitStrc * pUnit, int32_t eAnimMod
     return 0;
 }
 
-// codegen-chosen: the target point is written through pointers by a forced-inline helper, which keeps both coordinates in frame slots as the original does.
-static D2_FORCEINLINE void MISSILE_GetMaggotTargetCoords(D2UnitStrc * pTarget, D2DynamicPathStrc * pDynamicPath, int * pX, int * pY) {
-    if (!pTarget) {
-      *pX = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
-      *pY = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
-    } else {
-      *pX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-      *pY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-    }
-}
-
-// Spawns a burst of missiles from a Sand Maggot (BaseId 0x3f) monster. Temporarily clears the unit's path target, seeds an RNG from the unit GUID, then fires a number of missiles (from MonStats TreasureClass field scaled by difficulty) each at a randomly perturbed ±5-tile offset around the target or saved path SP1 position. Restores the original path target after the loop.
+// A quill rat fires at offsets around its target or, without a target, around the saved path point.
 void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eMissilesId eMissileId) {
-    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit);
-    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != 0x3f) {
+    if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit) != MonsterUnitQuillRat1) {
       return;
     }
 
@@ -779,7 +767,12 @@ void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int nTargetX;
     int nTargetY;
-    MISSILE_GetMaggotTargetCoords(pTarget, pDynamicPath, &nTargetX, &nTargetY);
+    if (!pTarget) {
+      GetPathTargetCoords(pDynamicPath, &nTargetX, &nTargetY);
+    } else {
+      nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+      nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    }
 
     int nSpreadX = 5;
     int nSpreadY = 5;
