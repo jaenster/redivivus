@@ -45,7 +45,7 @@ static inline uint64_t MONREGION_RollSeed(D2SeedStrc * pSeed) {
     return lSeed;
 }
 
-static D2_FORCEINLINE uint32_t MONREGION_RollSeedLimited(D2SeedStrc * pSeed, int nMax) {
+static inline uint32_t MONREGION_RollSeedLimited(D2SeedStrc * pSeed, int nMax) {
     if (nMax <= 0) {
       return 0;
     }
