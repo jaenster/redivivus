@@ -518,29 +518,6 @@ template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCrit
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&this->tSync.m_critsect);
 }
 
-// Walk the chunk list and free all CelList object chunks
-// 1.14d mac: 0012bf30 TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkAll
-template<> __attribute__((noinline)) inline void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkAll() {
-    TSLink<::TCELENTRY>** pBackLink;
-    TSLink<::TCELENTRY>* pNext;
-    while (true) {
-      TSLink<::TCELENTRY>* pNode;
-      pNode = (intptr_t)(TSLink<::TCELENTRY>*)this->m_terminator.m_next > 0 ? (TSLink<::TCELENTRY>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNext = pNode->m_prevlink;
-      if (pNext) {
-        pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pNode, -1);
-        *pBackLink = pNext;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
 template<> void TSGrowableArray<CELLIST>::Destructor() {
     for (uint32_t nIdx = 0; nIdx < this->m_count; nIdx++) {
       this->m_data[nIdx].Destructor();
