@@ -1206,9 +1206,9 @@ public:
     HRESULT m_hr;
 };
 #if defined(_MSC_VER)
-__declspec(noinline) __declspec(noreturn) inline void __stdcall AtlThrowImpl(HRESULT hr) { throw CAtlException(hr); }
+__declspec(noreturn) inline void __stdcall AtlThrowImpl(HRESULT hr) { throw CAtlException(hr); }
 #else
-[[noreturn]] __attribute__((noinline)) inline void __stdcall AtlThrowImpl(HRESULT hr) { throw CAtlException(hr); }
+[[noreturn]] inline void __stdcall AtlThrowImpl(HRESULT hr) { throw CAtlException(hr); }
 #endif
 }  // namespace ATL
 #define AtlThrow ATL::AtlThrowImpl
