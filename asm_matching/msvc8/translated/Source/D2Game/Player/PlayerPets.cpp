@@ -1065,8 +1065,8 @@ void __fastcall SendAllyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // The body of GetUnitPetByTypeId, expanded where the original expands it.
-// codegen-chosen: forced-inline twin of an out-of-line function
-static D2_FORCEINLINE D2UnitStrc * PLAYERPETS_GetFirstPetInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ePetType nePetType, int32_t bIncludeDead) {
+// codegen-chosen: inline copy of GetUnitPetByTypeId for the pet group check
+static inline D2UnitStrc * PLAYERPETS_GetFirstPetInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ePetType nePetType, int32_t bIncludeDead) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     if (!(pPlayerData && (int)nePetType >= 0 && (int)nePetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize && pPlayerData->pPets)) {
       return nullptr;
