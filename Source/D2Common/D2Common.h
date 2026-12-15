@@ -4349,7 +4349,7 @@ void __stdcall GetBeltsLine(int32_t nIndex, int32_t bHigherRes, struct D2BeltsTx
 void __stdcall GetInvRectFromBeltsTxt(int32_t nIndex, int32_t bHigherRes, int32_t * pInvRect, int32_t nBoxId);
 } // namespace D2Common::DATATBLS::BeltsTbls
 namespace D2Common::DATATBLS::DataTbls {
-__attribute__((noinline)) inline struct D2StatesTxt * __fastcall StatesGetLine(eD2States eState);
+struct D2StatesTxt * __fastcall StatesGetLine(eD2States eState);
 __attribute__((noinline)) inline int32_t __fastcall D2ApplyPercent(int32_t nValue, int32_t nPercent, int32_t n100Percent);
 inline struct D2CharStatsTxt * __fastcall InvGetCharStatsTxtLine(int32_t nClassId);
 inline int32_t __fastcall GetSkillParam4(eD2Skills eSkill);
@@ -5645,16 +5645,6 @@ extern D2DataTableTxtStrc * sgptDataTable;
 
 // Inline functions: the module compiled these into each caller
 namespace D2Common::DATATBLS::DataTbls {
-#ifndef D2_DEFINED_INLINE_00452040
-#define D2_DEFINED_INLINE_00452040
-__attribute__((noinline)) inline D2StatesTxt * __fastcall StatesGetLine(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      return ITEMS::Items::sgptDataTable->pTxtStates + eState;
-    }
-
-    return nullptr;
-}
-#endif // D2_DEFINED_INLINE_00452040
 #ifndef D2_DEFINED_INLINE_00483360
 #define D2_DEFINED_INLINE_00483360
 __attribute__((noinline)) inline int32_t __fastcall D2ApplyPercent(int32_t nValue, int32_t nPercent, int32_t n100Percent) {

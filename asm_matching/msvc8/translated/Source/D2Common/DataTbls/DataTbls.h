@@ -62,7 +62,7 @@ struct D2DifficultyLevelsTxt {
 namespace D2Common { namespace DATATBLS { namespace DataTbls {
 
 // Function declarations
-__declspec(noinline) inline struct D2StatesTxt * __fastcall StatesGetLine(eD2States eState);
+struct D2StatesTxt * __fastcall StatesGetLine(eD2States eState);
 __declspec(noinline) inline int32_t __fastcall D2ApplyPercent(int32_t nValue, int32_t nPercent, int32_t n100Percent);
 inline struct D2CharStatsTxt * __fastcall InvGetCharStatsTxtLine(int32_t nClassId);
 inline int32_t __fastcall GetSkillParam4(eD2Skills eSkill);
