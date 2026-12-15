@@ -204,10 +204,10 @@ struct TSGrowableArray {
     uint32_t CalcChunkSize(uint32_t nValue);
 };
 
-template<class T>
-uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t nValue) {
+template<class T, class Array>
+inline uint32_t ArrayChunkSize(Array * pArray, uint32_t nValue) {
     if (nValue < 0x100 / sizeof(T)) {
-      while (nValue & nValue - 1) {
+      while (nValue & (nValue - 1)) {
         nValue &= nValue - 1;
       }
 
@@ -215,11 +215,16 @@ uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t nValue) {
         return 1;
       }
     } else {
-      nGrowStep = 0x100 / sizeof(T);
+      pArray->nGrowStep = 0x100 / sizeof(T);
       nValue = 0x100 / sizeof(T);
     }
 
     return nValue;
+}
+
+template<class T>
+uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t nValue) {
+    return ArrayChunkSize<T>(this, nValue);
 }
 
 // D2_RoundUp, rounding up to a granularity, as its callers inlined it: the parameter changed and returned.
@@ -269,37 +274,51 @@ static inline BOOL BigBuffer_IsUsed(BigBuffer * pBig, uint32_t nIndex) {
 static inline uint32_t BigBuffer_Get(BigBuffer * pBig, uint32_t nIndex) {
     return BigBuffer_IsUsed(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
 }
-static inline void BigBuffer_Reserve(BigBuffer * pBig, uint32_t nAdditional) {
-    nAdditional += pBig->nCount;
-    if (nAdditional > pBig->nCapacity) {
-      uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : ((TSGrowableArray<uint32_t>*)pBig)->CalcChunkSize(nAdditional);
-      TSFixedArrayUiReallocData(pBig, D2_RoundUp(nAdditional, nChunk));
-    }
-}
-static inline void BigBuffer_GrowToFit(BigBuffer * pBig, uint32_t nIndex) {
-    if (nIndex < pBig->nCount) {
-      return;
-    }
-    BigBuffer_Reserve(pBig, nIndex - pBig->nCount + 1);
-    SMem::SMemZero(&pBig->pData[pBig->nCount], (nIndex - pBig->nCount + 1) * sizeof(uint32_t));
-    pBig->nCount = nIndex + 1;
-}
-static inline uint32_t * BigBuffer_At(BigBuffer * pBig, uint32_t nIndex) {
-    BigBuffer_GrowToFit(pBig, pBig->nStartWord + nIndex);
-    return &pBig->pData[pBig->nStartWord + nIndex];
-}
-// The array's own SetCount: grow (rounded to the chunk) when needed, then set the used length.
-static inline void BigBuffer_SetLength(BigBuffer * pBig, uint32_t nLength) {
-    if (nLength > pBig->nCount) {
-      BigBuffer_Reserve(pBig, nLength - pBig->nCount);
-    }
-    pBig->nCount = nLength;
-}
-// SetCount counts limbs from the offset.
-static inline void BigBuffer_SetCount(BigBuffer * pBig, uint32_t nCount) {
-    BigBuffer_SetLength(pBig, pBig->nStartWord + nCount);
+
+inline uint32_t BigBuffer_ChunkSize(BigBuffer * pBig, uint32_t nCount) {
+    return ((TSGrowableArray<uint32_t>*)pBig)->CalcChunkSize(nCount);
 }
 
+template<uint32_t (*ChunkSize)(BigBuffer *, uint32_t)>
+struct BigBufferDigits {
+    static void Reserve(BigBuffer * pBig, uint32_t nAdditional) {
+        nAdditional += pBig->nCount;
+        if (nAdditional > pBig->nCapacity) {
+          uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : ChunkSize(pBig, nAdditional);
+          TSFixedArrayUiReallocData(pBig, D2_RoundUp(nAdditional, nChunk));
+        }
+    }
+
+    static void GrowToFit(BigBuffer * pBig, uint32_t nIndex) {
+        if (nIndex < pBig->nCount) {
+          return;
+        }
+        Reserve(pBig, nIndex - pBig->nCount + 1);
+        SMem::SMemZero(&pBig->pData[pBig->nCount], (nIndex - pBig->nCount + 1) * sizeof(uint32_t));
+        pBig->nCount = nIndex + 1;
+    }
+
+    static uint32_t& At(BigBuffer * pBig, uint32_t nIndex) {
+        GrowToFit(pBig, pBig->nStartWord + nIndex);
+        return pBig->pData[pBig->nStartWord + nIndex];
+    }
+
+    static void SetLength(BigBuffer * pBig, uint32_t nLength) {
+        if (nLength > pBig->nCount) {
+          Reserve(pBig, nLength - pBig->nCount);
+        }
+        pBig->nCount = nLength;
+    }
+
+    static void SetCount(BigBuffer * pBig, uint32_t nCount) {
+        SetLength(pBig, pBig->nStartWord + nCount);
+    }
+};
+
+// codegen-chosen: addition and short division call CalcChunkSize at 004210a0.
+// Long division, square and random digits expand the same chunk calculation.
+typedef BigBufferDigits<BigBuffer_ChunkSize> BigBufferArray;
+typedef BigBufferDigits<ArrayChunkSize<uint32_t, BigBuffer> > DirectDigits;
 
 // @was SBIG_AlignUpToMultiple (pass 6, 2026.08.28)
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
@@ -1245,7 +1264,7 @@ void __fastcall TrimToOffset(BigBuffer * pDwordArray) {
 }
 
 void __thiscall GrowToIndexNoZero(BigBuffer * pDwordArray, int32_t nIndex) {
-    BigBuffer_SetCount(pDwordArray, nIndex);
+    BigBufferArray::SetCount(pDwordArray, nIndex);
 }
 
 void __thiscall SetOffset(BigBuffer * pBigNum, int32_t nOffset) {
@@ -1295,9 +1314,9 @@ static void __stdcall BigBufferAddUi(BigBuffer * pDest, BigBuffer * pSource, uin
     uint32_t i = 0;
     for (; nCarry || BigBuffer_IsUsed(pSource, i); i++) {
       nCarry += BigBuffer_Get(pSource, i);
-      *BigBuffer_At(pDest, i) = ExtractLowPart(&nCarry);
+      BigBufferArray::At(pDest, i) = ExtractLowPart(&nCarry);
     }
-    BigBuffer_SetCount(pDest, i);
+    BigBufferArray::SetCount(pDest, i);
 }
 
 // @renamed-from SBIG_Add (2026-08-28, Storm PowerPC oracle pass 4)
@@ -1308,7 +1327,7 @@ static void __stdcall BigBufferAdd(BigBuffer * pSourceA, BigBuffer * pSourceB, B
     uint32_t i = 0;
     for (; nCarry || BigBuffer_IsUsed(pSourceA, i) || BigBuffer_IsUsed(pSourceB, i); i++) {
       nCarry += (uint64_t)BigBuffer_Get(pSourceA, i) + BigBuffer_Get(pSourceB, i);
-      *BigBuffer_At(pDest, i) = ExtractLowPart(&nCarry);
+      BigBufferArray::At(pDest, i) = ExtractLowPart(&nCarry);
     }
 
     uint32_t nNewCount = pDest->nStartWord + i;
@@ -1402,13 +1421,13 @@ static int32_t __stdcall BigBufferCompareUi(uint32_t nValue, BigBuffer * pBigInt
 // @oracle Mac PPC 1.10b Storm mangled symbol .Div__FR9BigBufferPUiRC9BigBufferUx @1009fdd0 -- scalar divide with a uint* remainder out-param and a 64-bit divisor; called by .ToStr, .IsPrime and .Div in the PPC exactly where 1.14d ToStr/IsPrime/Div call this. Was SBIG_DivModValue64.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferDivUx(uint32_t * pRemainderOut, BigBuffer * pDividend, uint64_t nDivisor, BigBuffer * pQuotient) {
-    BigBuffer_SetLength(pQuotient, (int)pQuotient->nStartWord - (int)pDividend->nStartWord + pDividend->nCount);
+    BigBufferArray::SetLength(pQuotient, (int)pQuotient->nStartWord - (int)pDividend->nStartWord + pDividend->nCount);
     uint64_t nRem = 0;
     uint32_t nWordIndex = BigBuffer_Count(pDividend);
     while (nWordIndex) {
       nWordIndex--;
       AccumulatorMulAndAdd((uint32_t*)&nRem, BigBuffer_Get(pDividend, nWordIndex));
-      *BigBuffer_At(pQuotient, nWordIndex) = (uint32_t)(nRem / nDivisor);
+      BigBufferArray::At(pQuotient, nWordIndex) = (uint32_t)(nRem / nDivisor);
       nRem %= nDivisor;
     }
 
@@ -1465,9 +1484,9 @@ static void __stdcall BigBufferMulUx(BigBuffer * pDest, BigBuffer * pSource, uin
     uint32_t i = 0;
     for (; nCarry || BigBuffer_IsUsed(pSource, i); i++) {
       nCarry += BigBuffer_Get(pSource, i) * nMultiplier;
-      *BigBuffer_At(pDest, i) = ExtractLowPart(&nCarry);
+      BigBufferArray::At(pDest, i) = ExtractLowPart(&nCarry);
     }
-    BigBuffer_SetCount(pDest, i);
+    BigBufferArray::SetCount(pDest, i);
 }
 
 // @renamed-from SBIG_BitwiseNot (2026-08-28, Storm PowerPC oracle pass 4)
@@ -1709,9 +1728,9 @@ static void __stdcall BigBufferShl(BigBuffer * pResult, BigBuffer * pSrc, uint32
       if (i > nWordShift && nBitShift) {
         dwWord += BigBuffer_Get(pSrc, i - nWordShift - 1) >> (32 - nBitShift);
       }
-      *BigBuffer_At(pResult, i) = dwWord;
+      BigBufferArray::At(pResult, i) = dwWord;
     }
-    BigBuffer_SetCount(pResult, nResultCount);
+    BigBufferArray::SetCount(pResult, nResultCount);
     TrimLeadingZeros(pResult);
 }
 
@@ -1727,9 +1746,9 @@ static void __stdcall BigBufferShr(BigBuffer * pResult, BigBuffer * pSrc, uint32
       if (nBitShift) {
         dwWord += BigBuffer_Get(pSrc, i + nWordShift + 1) << (32 - nBitShift);
       }
-      *BigBuffer_At(pResult, i) = dwWord;
+      BigBufferArray::At(pResult, i) = dwWord;
     }
-    BigBuffer_SetCount(pResult, i);
+    BigBufferArray::SetCount(pResult, i);
 }
 
 // @renamed-from SBIG_Negate (2026-08-28, Storm PowerPC oracle pass 4)
@@ -2478,42 +2497,6 @@ static inline void SBigSetLengthBoth(BigBuffer * pBig, uint32_t nLength) {
     pBig->nCount = nLength;
 }
 
-// TSGrowableArray<unsigned int>::CalcChunkSize written out where Square expands it.
-static inline uint32_t SBigUiChunkSizeInline(BigBuffer * pBig, uint32_t nCount) {
-    uint32_t nResult = nCount;
-    if (nCount < 0x40) {
-      while (nResult & (nResult - 1)) {
-        nResult &= nResult - 1;
-      }
-      return nResult < 1 ? 1 : nResult;
-    }
-    pBig->nGrowStep = 0x40;
-    return 0x40;
-}
-
-// Reserve space for nCount more digits without changing the length.
-static inline void SBigReserveDigits(BigBuffer * pBig, uint32_t nCount) {
-    nCount += pBig->nCount;
-    if (nCount > pBig->nCapacity) {
-      const uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : SBigUiChunkSizeInline(pBig, nCount);
-      TSFixedArrayUiReallocData(pBig, D2_RoundUp(nCount, nChunk));
-    }
-}
-
-static inline void SBigGrowToFit(BigBuffer * pBig, uint32_t nPosition) {
-    if (nPosition >= pBig->nCount) {
-      SBigReserveDigits(pBig, nPosition - pBig->nCount + 1);
-      SMem::SMemZero(&pBig->pData[pBig->nCount], (nPosition - pBig->nCount + 1) * sizeof(uint32_t));
-      pBig->nCount = nPosition + 1;
-    }
-}
-
-// A writable digit relative to the start word. Growth uses an absolute array index.
-static inline uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nIndex) {
-    SBigGrowToFit(pBig, pBig->nStartWord + nIndex);
-    return pBig->pData[pBig->nStartWord + nIndex];
-}
-
 // BigBuffer's digit nIndex for writing, grown through the out-of-line GrowToIndex.
 static inline uint32_t & SBigRef(BigBuffer * pBig, int nIndex) {
     GrowToIndex(pBig, nIndex);
@@ -2576,8 +2559,8 @@ static void __stdcall BigBufferDiv(BigBuffer * pQuotient, BigBuffer * pRemainder
         BigBufferMulUx(pnProduct, pnDiv, SBigRef(pQuotient, 0));
         BigBufferSub(pnRem, pnRem, pnProduct);
       }
-      while (SBigAtExpanded(pnRem, nDivisorLen) || BigBufferCompare(pnRem, pnDiv) >= 0) {
-        SBigAtExpanded(pQuotient, 0)++;
+      while (DirectDigits::At(pnRem, nDivisorLen) || BigBufferCompare(pnRem, pnDiv) >= 0) {
+        DirectDigits::At(pQuotient, 0)++;
         BigBufferSub(pnRem, pnRem, pnDiv);
       }
     }
@@ -2646,14 +2629,6 @@ static void __stdcall BigBufferPow(BigBuffer * pnResult, BigBuffer * pnBase, uin
     }
 }
 
-static inline void SBigSetCountExpanded(BigBuffer * pBig, uint32_t nCount) {
-    const uint32_t nLength = pBig->nStartWord + nCount;
-    if (nLength > pBig->nCount) {
-      SBigReserveDigits(pBig, nLength - pBig->nCount);
-    }
-    pBig->nCount = nLength;
-}
-
 // BigBuffer::SetCount with the chunk size read first and computed only when the array has none.
 static inline void SBigSetCountChunked(BigBuffer * pBig, uint32_t nCount) {
     uint32_t nLength = pBig->nStartWord + nCount;
@@ -2709,7 +2684,7 @@ void __stdcall BigBufferRand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBuf
 
     SBigSetCountChunked(pnMul, 2);
     for (uint32_t i = 0; i < _countof(gbSBigMontgomeryConstant2); i++) {
-      ((uint8_t*)&SBigAtExpanded(pnMul, 0))[i] = gbSBigMontgomeryConstant2[i];
+      ((uint8_t*)&DirectDigits::At(pnMul, 0))[i] = gbSBigMontgomeryConstant2[i];
     }
 
     // codegen-chosen: duplicated arms
@@ -2718,7 +2693,7 @@ void __stdcall BigBufferRand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBuf
     } else {
       TrimLeadingZeros(pnModulus);
     }
-    SBigSetCountExpanded(pnQuotient, 0);
+    DirectDigits::SetCount(pnQuotient, 0);
     uint32_t nBits;
     // codegen-chosen: duplicated arms
     if (pStack) {
@@ -2730,7 +2705,7 @@ void __stdcall BigBufferRand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBuf
       BigBufferMul(&tWork, &tWork, pnMul, pStack);
       BigBufferShr(pnShiftTmp, &tWork, 0x10);
       BigBufferAdd(pnShiftTmp, &tWork, &tWork);
-      SBigSetCountExpanded(&tWork, 2);
+      DirectDigits::SetCount(&tWork, 2);
       BigBufferShl(pnQuotient, pnQuotient, 0x20);
       BigBufferAdd(pnQuotient, &tWork, pnQuotient);
       BigBufferShr(pnShiftTmp, &tWork, 0x20);
@@ -2769,13 +2744,13 @@ void __stdcall BigBufferSquare(BigBuffer * pnResult, BigBuffer * pnInput, BigSta
         const uint32_t nDigit = SBigGetCopied(pnInput, j);
         const uint64_t nProduct = (uint64_t)BigBufferGetWord(pnInput, i) * nDigit;
         const uint32_t k = i + j;
-        const uint64_t nSum = SBigAtExpanded(pnAcc, i + j) + nProduct;
+        const uint64_t nSum = DirectDigits::At(pnAcc, i + j) + nProduct;
         if (j < i) {
           nCarry += nProduct;
         }
-        SBigAtExpanded(pnAcc, k) = AccumulatorAddWithCarry(nSum, &nCarry);
+        DirectDigits::At(pnAcc, k) = AccumulatorAddWithCarry(nSum, &nCarry);
       }
-      SBigAtExpanded(pnAcc, j + i) = (uint32_t)nCarry;
+      DirectDigits::At(pnAcc, j + i) = (uint32_t)nCarry;
     }
 
     if (pnResult != pnAcc) {
