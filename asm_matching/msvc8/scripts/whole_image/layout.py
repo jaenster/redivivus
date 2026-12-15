@@ -124,23 +124,40 @@ def discard_unused_text(obj, candidates):
     return removed
 
 
+def shared_references(objects):
+    """Keep referenced names that cross an object boundary or have multiple definitions.
+
+    A reference to a function defined only in the same object belongs to
+    discard_unused_text. That caller may itself be removed.
+    """
+    defined = set()
+    shared = set()
+    referenced = set()
+    for obj in objects:
+        used = obj.references()
+        for at, _, section, _, storage, _ in obj.symbols():
+            if storage != 2:
+                continue
+            name = obj.name(at)
+            if section <= 0 or name in defined:
+                shared.add(name)
+            if section > 0:
+                defined.add(name)
+            if (at - obj.table) // 18 in used:
+                referenced.add(name)
+    return shared & referenced
+
+
 def discard_unused(link):
     """Prune out-of-line copies left over by /OPT:NOREF.
 
-    Keep the game order keys and all non-debug COFF references. LINK checks
-    undefined externals, including those from the IL and the libraries.
+    Keep the game order keys and all non-debug COFF references from
+    retained sections. LINK checks undefined externals, including those
+    from the IL and the libraries.
     """
-    live = set()
-    for _, path in link.objects:
-        if path.name.endswith(".il.obj"):
-            continue
-        obj = coff.Object(path.read_bytes())
-        used = obj.references()
-        live.update(
-            obj.name(at)
-            for at, _, _, _, cls, _ in obj.symbols()
-            if cls == 2 and (at - obj.table) // 18 in used
-        )
+    live = shared_references(
+        coff.Object(path.read_bytes()) for _, path in link.objects if not path.name.endswith(".il.obj")
+    )
     candidates = {
         name
         for _, name, src in tail_symbols(link.map, link.order)

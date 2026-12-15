@@ -819,36 +819,56 @@ class CompareTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No room"):
             compare.at_reference_headers(ref, bytes(full))
 
-    def test_unused_inline_chain(self):
-        # The uncalled outer routine calls inner, which in turn calls leaf.
-        # A live data reference to a label inside inner must retain both callees.
-        def fixture(root):
-            sections = [b".text", b".text", b".text", b".data", b".debug$S"]
-            relocations = [1, 2, None, root, 0]
-            raw = bytearray(20 + 40 * len(sections))
-            for j, (name, index) in enumerate(zip(sections, relocations, strict=True)):
-                h = 20 + 40 * j
-                struct.pack_into("<8s", raw, h, name)
-                struct.pack_into("<III", raw, h + 16, 4, len(raw), len(raw) + 4)
-                struct.pack_into("<H", raw, h + 32, int(index is not None))
-                struct.pack_into("<I", raw, h + 36, 0x20 if name == b".text" else 0x40)
-                raw.extend(bytes(4))
-                if index is not None:
-                    raw.extend(struct.pack("<IIH", 0, index, 6))
-            struct.pack_into("<HHIIIHH", raw, 0, 0x14C, len(sections), 0, len(raw), 4, 0, 0)
-            for sec, name in enumerate((b"outer", b"inner", b"leaf"), 1):
-                raw.extend(struct.pack("<8sIhHBB", name, 0, sec, 32, 3, 0))
+    @staticmethod
+    def inline_chain(root, storage, imported=None):
+        sections = [b".text", b".text", b".text", b".data", b".debug$S"]
+        relocations = [1, 2, None, root, 0]
+        raw = bytearray(20 + 40 * len(sections))
+        for j, (name, index) in enumerate(zip(sections, relocations, strict=True)):
+            h = 20 + 40 * j
+            struct.pack_into("<8s", raw, h, name)
+            struct.pack_into("<III", raw, h + 16, 4, len(raw), len(raw) + 4)
+            struct.pack_into("<H", raw, h + 32, int(index is not None))
+            struct.pack_into("<I", raw, h + 36, 0x20 if name == b".text" else 0x40)
+            raw.extend(bytes(4))
+            if index is not None:
+                raw.extend(struct.pack("<IIH", 0, index, 6))
+        struct.pack_into("<HHIIIHH", raw, 0, 0x14C, len(sections), 0, len(raw), 4, 0, 0)
+        for sec, name in enumerate((b"outer", b"inner", b"leaf"), 1):
+            raw.extend(struct.pack("<8sIhHBB", name, 0, sec, 32, storage, 0))
+        if imported is None:
             raw.extend(struct.pack("<8sIhHBB", b"label", 2, 2, 0, 3, 0))
-            raw.extend(struct.pack("<I", 4))
-            return coff.Object(raw)
+        else:
+            raw.extend(struct.pack("<8sIhHBB", imported, 0, 0, 32, 2, 0))
+        raw.extend(struct.pack("<I", 4))
+        return coff.Object(raw)
 
+    def test_unused_inline_chain(self):
+        # outer calls inner, which calls leaf. A live reference to a label
+        # inside inner must retain both callees even after outer disappears.
         for root, count in ((None, 3), (0, 0), (3, 1)):
-            with self.subTest(root=root):
-                obj = fixture(root)
-                self.assertEqual(layout.discard_unused_text(obj, set()), count)
-                discarded = [s for s, h in obj.text.items() if obj.uint(h + 36) & 0x800]
-                self.assertEqual(discarded, list(range(1, count + 1)))
-                self.assertEqual(obj.code(), obj.original)
+            for storage in (2, 3):
+                with self.subTest(root=root, storage=storage):
+                    obj = self.inline_chain(root, storage)
+                    candidates = {"outer", "inner", "leaf"} if storage == 2 else set()
+                    candidates -= layout.shared_references([obj])
+                    self.assertEqual(layout.discard_unused_text(obj, candidates), count)
+                    discarded = [s for s, h in obj.text.items() if obj.uint(h + 36) & 0x800]
+                    self.assertEqual(discarded, list(range(1, count + 1)))
+                    self.assertEqual(obj.code(), obj.original)
+
+    def test_shared_inline_references(self):
+        obj = self.inline_chain(None, 2)
+        caller = self.inline_chain(3, 3, b"inner")
+        roots = layout.shared_references([obj, caller])
+        self.assertEqual(roots, {"inner"})
+        self.assertEqual(layout.shared_references([caller, obj]), roots)
+        self.assertEqual(layout.discard_unused_text(obj, {"outer", "inner", "leaf"} - roots), 1)
+        self.assertEqual(obj.code(), obj.original)
+
+        # A duplicate definition can win COMDAT selection in either object.
+        pair = [self.inline_chain(None, 2), self.inline_chain(None, 2)]
+        self.assertEqual(layout.shared_references(pair), {"inner", "leaf"})
 
     def test_tail_uses_the_probe_address(self):
         for shift in (0, 512):
