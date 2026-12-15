@@ -604,7 +604,7 @@ D2ClientStrc.pRoom link # "Current room of player": Clients.cpp:453,708,2177
 D2ClientStrc.pDispatchList infra # queued wire packets: Clients.cpp:1468-1496
 D2ClientStrc.pPacketList infra # queued wire packets: Clients.cpp:1473-1492
 D2ClientStrc.pEmpty infra # "Free packet list pool"
-D2ClientStrc.pPlayerBasicsData data # not a pointer: Clients.cpp:1539 returns &pClient->pPlayerBasicsData (data stored in place)
+# D2ClientStrc.tPlayerBasics is embedded (0x1C bytes at 0x48C, no pointers): walked inline, needs no label
 D2ClientStrc.pNext link # "Next in game client list"; list freed by FreeClientList Clients.cpp:337
 D2ClientStrc.pServerNext infra # "Next in server bucket by ID": server-wide bucket, crosses games (Clients.cpp:1846)
 D2ClientStrc.pNextInListByName infra # "Next in server bucket by name hash": server-wide (Clients.cpp:1852)

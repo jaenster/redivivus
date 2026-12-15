@@ -1539,6 +1539,14 @@ void __fastcall SetRealm(D2ClientStrc * pClient, uint32_t dwRealm) {
     pClient->pRealm = dwRealm;
 }
 
+// The client keeps its last-sent vitals in place at +0x48C (LEA EAX,[ECX+0x48C] at 0x539353),
+// 0x1C bytes up to pNext at +0x4A8.
+static_assert(sizeof(D2PlayerBasicsData) == 0x1C, "D2PlayerBasicsData: SendLifeManaStaminaLocationUpdate reads 0x1C bytes");
+#if !(defined(_WIN64) || defined(__LP64__))
+static_assert(offsetof(D2ClientStrc, tPlayerBasics) == 0x48C, "D2ClientStrc: the player basics sit in place at 0x48C");
+static_assert(offsetof(D2ClientStrc, pNext) == 0x4A8, "D2ClientStrc: pNext follows the player basics at 0x4A8");
+#endif
+
 // 1.14d mac: 001aab6b
 D2PlayerBasicsData * __fastcall GetPlayerBasicsData(D2ClientStrc * pClient) {
     if (!pClient) {
@@ -1546,7 +1554,7 @@ D2PlayerBasicsData * __fastcall GetPlayerBasicsData(D2ClientStrc * pClient) {
       exit(-1);
     }
 
-    return (D2PlayerBasicsData*)&pClient->pPlayerBasicsData;
+    return &pClient->tPlayerBasics;
 }
 
 using ::D2Common::Units::GetTypeInline;

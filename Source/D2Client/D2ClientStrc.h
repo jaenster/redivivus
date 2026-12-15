@@ -141,18 +141,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x483 */ uint8_t nGuildInfoPad;
     /* 0x484 */ int dwGolemGUID; // Iron Golem item GUID
     /* 0x488 */ int dwCreateTime; // Character creation timestamp
-    /* 0x48C */ struct D2PlayerBasicsData * pPlayerBasicsData;
-    /* 0x490 */ short wCurrentLife;
-    /* 0x492 */ short wCurrentMana;
-    /* 0x494 */ short wCurrentStamina;
-    /* 0x496 */ uint8_t nLifePotionPercent;
-    /* 0x497 */ uint8_t nManaPotionPercent;
-    /* 0x498 */ short wXpos;
-    /* 0x49A */ short wYpos;
-    /* 0x49C */ short wTargetXOffset;
-    /* 0x49E */ short wTargetYOffset;
-    /* 0x4A0 */ int dwPlayerGold; // Gold carried by the player
-    /* 0x4A4 */ int dwCurrentExp;
+    /* 0x48C */ D2PlayerBasicsData tPlayerBasics; // held in place: GetPlayerBasicsData returns pClient + 0x48C (LEA 0x539353); 0x1C bytes, pNext follows
     /* 0x4A8 */ struct D2ClientStrc * pNext; // Next in game client list
     /* 0x4AC */ struct D2ClientStrc * pServerNext; // Next in server bucket by ID
     /* 0x4B0 */ struct D2ClientStrc * pNextInListByName; // Next in server bucket by name hash
