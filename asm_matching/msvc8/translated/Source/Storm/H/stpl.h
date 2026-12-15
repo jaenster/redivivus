@@ -650,7 +650,7 @@ template<> ::CELLIST * TSGrowableArray<CELLIST>::New();
 template<> void TSGrowableArray<CELLIST>::ReserveNoRound(uint32_t nCount);
 
 // TSGrowableArray<SGAMEDATA>
-template<> __declspec(noinline) inline void TSGrowableArray<SGAMEDATA>::Destructor();
+template<> void TSGrowableArray<SGAMEDATA>::Destructor();
 template<> uint32_t TSGrowableArray<SGAMEDATA>::CalcChunkSize(uint32_t nCount);
 // Static: rounds nValue up to a multiple of nMultiple.
 // Byte-identical to 0060e2e0; T by adjacency to this instantiation's CalcChunkSize 00450810 (no xrefs).
