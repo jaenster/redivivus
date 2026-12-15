@@ -1108,9 +1108,15 @@ int __stdcall SFileGetArchiveInfo(D2ArchiveStrc * pArchive, int * pnArchiveType,
 // Copies an open archive's name into the caller's buffer, bounded by nBufferSize.
 int __stdcall SFileGetArchiveName(D2ArchiveStrc * pArchive, char * szOutBuffer, int32_t nBufferSize) {
     D2ArchiveStrc* pArchiveRecord;
-    D2_CHECKS_BEGIN;
-    D2_CHECK_BLANK(szOutBuffer, *szOutBuffer = '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    if (szOutBuffer) {
+      *szOutBuffer = '\0';
+    } else {
+      nArgsValid = 0;
+    }
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     EnterCriticalSection(&gSFileCritSect);
     int bValid = CheckArchiveHandle(pArchive, &pArchiveRecord);
     if (!bValid) {
