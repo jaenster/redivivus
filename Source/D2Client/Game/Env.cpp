@@ -40,7 +40,6 @@ int gnWeatherRngRangeMaxAct5 = 0; D2_GLOBAL_GUARD(gnWeatherRngRangeMaxAct5, "D2C
 static float gnWeatherTransitionInitialized = 0; D2_STATIC_GUARD(gnWeatherTransitionInitialized, "gnWeatherTransitionInitialized");
 static char gWeatherPaletteMudDuskColors[12] = {}; D2_STATIC_GUARD(gWeatherPaletteMudDuskColors, "gWeatherPaletteMudDuskColors");
 static DC6 * DC6_UncompOverlays_Rain[4] = {}; D2_STATIC_GUARD(DC6_UncompOverlays_Rain, "DC6_UncompOverlays_Rain");
-static DC6 * DC6_UncompOverlays_Rain2[4] = { 0 }; D2_STATIC_GUARD(DC6_UncompOverlays_Rain2, "DC6_UncompOverlays_Rain2");
 namespace D2Client::Draw::Weather {
 int gnWeatherOffsetXModulo = 0; D2_GLOBAL_GUARD(gnWeatherOffsetXModulo, "D2Client::Draw::Weather::gnWeatherOffsetXModulo");
 int gnWeatherParticleOffsetYModulo = 0; D2_GLOBAL_GUARD(gnWeatherParticleOffsetYModulo, "D2Client::Draw::Weather::gnWeatherParticleOffsetYModulo");
