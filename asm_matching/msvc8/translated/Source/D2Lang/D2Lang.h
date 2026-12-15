@@ -95,7 +95,7 @@ void __stdcall FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32
 int __fastcall TablesLoadStrings(struct D2PoolManagerStrc * pPoolManager, char * szText, int32_t isXpac);
 }}} // namespace D2Lang::StrTable::strtable
 namespace D2Lang { namespace Unicode { namespace UNISYS {
-__declspec(noinline) inline void __fastcall StringZeroOneWCHAR(void * pBuffer);
+inline void __fastcall StringZeroOneWCHAR(void * pBuffer);
 int32_t __fastcall StringCompareWideStrings(uint16_t * wszText1, uint16_t * wszText2);
 int32_t __fastcall CompareWideStringsN(uint16_t * wszFirst, uint16_t * wszSecond, int32_t nMaxChars);
 int32_t __fastcall CompareWideStringsNoCase(uint16_t * pwszText1, uint16_t * pwszText2);
@@ -124,7 +124,7 @@ extern uint16_t CharacterLookupTable[256];
 namespace D2Lang { namespace Unicode { namespace UNISYS {
 #ifndef D2_DEFINED_INLINE_0042f530
 #define D2_DEFINED_INLINE_0042f530
-__declspec(noinline) inline void __fastcall StringZeroOneWCHAR(void * pBuffer) {
+inline void __fastcall StringZeroOneWCHAR(void * pBuffer) {
     *(uint16_t*)pBuffer = 0;
 }
 #endif // D2_DEFINED_INLINE_0042f530
