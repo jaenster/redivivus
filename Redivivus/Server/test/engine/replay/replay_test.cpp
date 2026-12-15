@@ -28,6 +28,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgGridStrc.h"
+#include "Source/D2Common/Drlg/RoomTile.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Common/Seed.h"
@@ -1244,6 +1245,42 @@ TEST_CASE("replay: a turn of packets only that frees a window is walked again, n
     if (!getenv("REPLAY_KEEP_LOG")) {
         remove(sLog.c_str());
     }
+}
+
+// 1.14d writes a tile's coord-list pointer for wall tiles only (FillTileGridFlags 0x66c9c0); a
+// roof tile keeps what the pool left there, and GrowTileDataArray 0x66efb0 reallocs the roof
+// tiles without filling the tail. The fourth recording of the original stopped on such a value:
+// the walk followed it as a link. A roof tile grown the same way and left holding an address
+// nothing maps is written as a pointer to nothing found, not read.
+TEST_CASE("replay: a roof tile's coord-list pointer is written, not followed") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    Session s;
+    REQUIRE(s.Join("rooftile"));
+    D2RoomExStrc * pRoomEx = nullptr;
+    for (D2RoomStrc * pRoom = s.pGame->pAct[0] ? s.pGame->pAct[0]->pRoom : nullptr; pRoom && !pRoomEx; pRoom = pRoom->pDrlgRoomNext) {
+        if (pRoom->pRoomEx && pRoom->pRoomEx->pRoomTiles && pRoom->pRoomTiles == &pRoom->pRoomEx->pRoomTiles->sRoomTiles) {
+            pRoomEx = pRoom->pRoomEx;
+        }
+    }
+    REQUIRE(pRoomEx);
+    D2DrlgTileGridStrc * pTileGrid = pRoomEx->pRoomTiles;
+    const Replay::Snapshot tBefore = Replay::Take(Replay::GeneratedSchema(), s.pGame);
+    D2Common::Drlg::RoomTile::GrowTileDataArray(pRoomEx->pLevel->pDrlg->pMemoryPool, pTileGrid, 1);
+    D2DrlgTileDataStrc * pTail = &pTileGrid->sRoomTiles.pRoofTiles[pTileGrid->sRoomTiles.nRoofTilesCount - 1];
+    memset(pTail, 0, sizeof(*pTail));
+    // Inside the first 64 KiB (never mapped on Windows) and under __PAGEZERO on the Mac.
+    constexpr uintptr_t kNothing = 0x1123;
+    pTail->pRoomCoordList = (D2RoomCoordListStrc *)kNothing;
+    const Replay::Snapshot tAfter = Replay::Take(Replay::GeneratedSchema(), s.pGame);
+    pTail->pRoomCoordList = nullptr;
+    bool bObject = false;
+    for (const Replay::Object & o : tAfter.aObjects) {
+        bObject |= o.nAddr <= kNothing && kNothing < o.nAddr + (uintptr_t)o.nCount * o.nElemSize;
+    }
+    CHECK_FALSE(bObject);
+    CHECK(tAfter.tStats.nUnresolved == tBefore.tStats.nUnresolved + 1);
+    CHECK(s.Leave());
 }
 
 // The flush after a frame sends each queued list; a send that fails is not sent (no outgoing

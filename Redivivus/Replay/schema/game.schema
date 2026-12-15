@@ -383,7 +383,7 @@ D2RoomStrc.pUnitList unit # room unit list head
 D2RoomStrc.pDrlgRoomNext link # next room in D2DrlgActStrc.pRoom list (Dungeon.cpp:327)
 
 # == D2DrlgTileDataStrc ==
-D2DrlgTileDataStrc.pRoomCoordList link # entry of the room's D2DrlgCoordListStrc.pCoord list (header comment)
+D2DrlgTileDataStrc.pRoomCoordList ref # a node of the room's D2DrlgCoordListStrc.pCoord chain (walked from there). Written for wall tiles only: FillTileGridFlags 0x66c9c0 loops pWallTiles (+0x14/+0x18 of the tile grid) and stores +0x10 at 0x66ca05/0x66ca0f/0x66ca29; CreateShadowTileData 0x66df40 writes every field of a roof tile but +0x10 and +0x2b, and GrowTileDataArray 0x66efb0 reallocs pRoofTiles leaving the tail as the pool had it, so a roof tile's value is whatever was there (the fourth original recording faulted following one). Read only for walls (client sIsTileOccludingPlayer 0x4dd060). Not walked: never dereferenced
 D2DrlgTileDataStrc.pTileLibraryEntry asset dt1 # DT1 tile library entry: a tile of a process-wide loaded tile project (TileProjects::Alloc), never freed by a game
 D2DrlgTileDataStrc.nIntensity unread # +0x2B: the only byte accesses at [reg+0x2b] in 1.14d are 0x53f152 ProcessClientMessageGameSetup, 0x59e9d6 PlayerJoinedGameCallback, 0x59ea64/0x59eae1/0x59eaed PlayerDroppedWithQuestItemCallback, 0x64f79a BuildCofPath (none on a tile); the tile initialisers write +0x28..+0x2a only, and roof tiles come from a realloc (RoomTile.cpp 0x25f/0x561) whose tail nothing fills
 D2DrlgTileDataStrc.pNext link # next tile in list / array, tiles owned by D2DrlgRoomTilesStrc arrays
