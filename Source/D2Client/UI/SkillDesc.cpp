@@ -188,12 +188,7 @@ static inline uint16_t GetSkillNameDescription(eD2Skills eSkill) {
 }
 
 static inline int16_t GetSkillShortDescription(eD2Skills eSkill) {
-    D2SkillDescTxt* pSkillDescTxt = nullptr;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (pSkillsTxt) {
-      int nSkillDescId = (int)pSkillsTxt->skilldesc;
-      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
-    }
+    D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescription(eSkill);
 
     if (!pSkillDescTxt) {
       return 0x1506;
