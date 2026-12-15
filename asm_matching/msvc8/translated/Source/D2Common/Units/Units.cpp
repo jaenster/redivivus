@@ -3043,7 +3043,6 @@ BOOL __stdcall CanDualWield(D2UnitStrc * pUnit) {
       case UNIT_PLAYER:
         switch (nClassId) {
           case CLASS_BARBARIAN:
-            return 1;
           case CLASS_ASSASSIN:
             return 1;
         }
