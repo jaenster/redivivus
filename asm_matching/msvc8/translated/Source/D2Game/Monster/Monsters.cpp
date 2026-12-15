@@ -854,20 +854,25 @@ int32_t __fastcall GetBossNo2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     return nBossNo;
 }
 
-// Checks whether a MonUMod.txt unique modifier entry is eligible to be applied to pUnit. Rejects if disabled or version &gt; 99 in non-expansion mode. Rejects if the monster has any excluded monster type (exclude1/exclude2). Respects the fpick field: 1=boss-only, 2=excludes melee/no-multishot monsters, 3=requires a different boss flag. Returns 1 if eligible, 0 otherwise.
-// A MonStats flag test by class id as this function expands it: the bit mask is read before the record lookup
-// (`mov edx, [gadwBitMasks + ...]` ahead of the sgptDataTable load). Forced inline for the reason
-// MonsterTbls.twin.inline.h gives: the lookup halts on a bad id, and VC8 then refuses plain inline.
-static D2_FORCEINLINE uint32_t MONSTER_TestMonStatsFlagInline(int32_t nClassId, TxtMonStatsField0x0c nFlag) {
-    const uint32_t dwMask = Fog::BitBuffer::gadwBitMasks[nFlag & 7]; // steer-ok: the asm loads the mask before the record
-    const D2MonStatsTxt * pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
-    if (!pMonStatsTxt) {
-      return 0;
+// Resolve the flag byte and bit before looking up the monster record.
+// A class with no record has neither exclusion.
+struct MonStatsFlag {
+    int32_t nByte;
+    uint32_t dwMask;
+
+    explicit MonStatsFlag(TxtMonStatsField0x0c nFlag)
+        : nByte(nFlag >> 3), dwMask(Fog::BitBuffer::gadwBitMasks[nFlag & 7]) {}
+
+    uint32_t Test(const D2MonStatsTxt * pMonStatsTxt) const {
+        if (!pMonStatsTxt) {
+          return 0;
+        }
+
+        return (uint32_t)pMonStatsTxt->aFlagBytes[nByte] & dwMask;
     }
+};
 
-    return (uint32_t)pMonStatsTxt->aFlagBytes[(int)nFlag >> 3] & dwMask;
-}
-
+// Checks whether a MonUMod.txt unique modifier entry is eligible to be applied to pUnit. Rejects if disabled or version &gt; 99 in non-expansion mode. Rejects if the monster has any excluded monster type (exclude1/exclude2). Respects the fpick field: 1=boss-only, 2=excludes melee/no-multishot monsters, 3=requires a different boss flag. Returns 1 if eligible, 0 otherwise.
 // 1.14d mac: 001e6acb
 static BOOL __stdcall sCanApplyUniqueModifier(D2MonUModTxt * pD2MonUModTxt, int32_t bExpansion, D2UnitStrc * pUnit) {
     if (!pD2MonUModTxt->enabled) {
@@ -897,10 +902,10 @@ static BOOL __stdcall sCanApplyUniqueModifier(D2MonUModTxt * pD2MonUModTxt, int3
 
       case 2:
         if (pUnit) {
-          if (MONSTER_TestMonStatsFlagInline(UnitGetClass(pUnit), isMelee)) {
-            return 0;
-          }
-          if (MONSTER_TestMonStatsFlagInline(UnitGetClass(pUnit), nomultishot)) {
+          const MonStatsFlag tMelee(isMelee);
+          const MonStatsFlag tNoMultiShot(nomultishot);
+          if (tMelee.Test(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit))) ||
+              tNoMultiShot.Test(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit)))) {
             return 0;
           }
         }
