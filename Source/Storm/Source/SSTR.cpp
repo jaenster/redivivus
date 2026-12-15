@@ -2079,9 +2079,11 @@ double __stdcall SStrToDouble(char * pStr) {
 // returned in ST(0), never in EAX. That explicit 4-byte round-trip is also the evidence that its twin
 // SStrToDouble @004144c0, which has no such narrowing, returns a double.
 float __stdcall SStrToFloat(char * pStr) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pStr);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pStr);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0.0;
+    }
     if (!gbSStrConversionTablesInitialized) {
       SStrInitialize();
     }
