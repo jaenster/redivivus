@@ -336,7 +336,7 @@ def place_initializers(link):
             struct.pack_into("<8s", obj.data, defs[s], key)
         if sections:
             link.save(i, tu, obj)
-    if set(order) - done != {"?StaticInitS_mainThread@crashy@@YGXXZ"}:
+    if set(order) != done:
         raise ValueError("Changed exception or startup subsections")
     # Leave the support library's vector destructor after the handlers.
     # Its 0x45 bytes otherwise displace the first ordered group by 0x50.
@@ -383,59 +383,6 @@ def tag_bss(link):
             link.save(i, tu, b)
 
 
-def split_initializer(link):
-    """Compile one existing initializer separately so its order is expressible.
-
-    LINK generates all /GL routines in .text. The first startup routine
-    has to be after .text$x, next to the other .text$y subsections.
-    Use the same source prologue, namespace and body in the companion TU.
-    """
-    src = next(v for v in link.args if v.endswith(r"win\BlizzardError.il.obj"))
-    raw = (CACHE / "src/3rdparty/crashy/src/win/BlizzardError.cpp").read_bytes()
-    a = raw.index(b"void __stdcall StaticInitS_mainThread() {")
-    z = raw.index(b"\n}", a) + 2
-    intro = raw.index(b"uint32_t __stdcall IsDebuggerPresent()")
-    outro = raw.index(b"} // namespace crashy", z)
-    work = link.out / "init"
-    work.mkdir(exist_ok=True)
-    vc = Path(os.environ["VC8_NATIVE_CL"])
-    flags = (CACHE / "obj/3rdparty/crashy/src/win/BlizzardError.flags").read_text().split()
-    for name, text, opts in [
-        ("BlizzardError", raw[:a] + raw[z:], flags),
-        (
-            "ThreadInit",
-            raw[:intro] + raw[a:z] + b"\n" + raw[outro:],
-            [k for k in flags if k != "/GL"] + ["/GL-", "/Gy"],
-        ),
-    ]:
-        path = work / (name + ".cpp")
-        path.write_bytes(text)
-        obj = path.with_suffix(".il.obj" if name == "BlizzardError" else ".obj")
-        run(
-            [vc, "@" + str(CACHE / "cl.rsp"), *opts, "/Fo" + str(obj), path],
-            path.with_suffix(".log"),
-            cwd=work,
-        )
-        if name == "BlizzardError":
-            link.args[link.args.index(src)] = str(obj)
-            continue
-        b = coff.Object(obj.read_bytes())
-        s = next(
-            s
-            for at, _, s, ty, _, _ in b.symbols()
-            if b.name(at).startswith("?StaticInitS_mainThread@") and ty == 32
-        )
-        h = b.text[s]
-        if len(b.text) != 1 or b.uint(h + 16) != 12:
-            raise ValueError("Thread initializer code changed")
-        struct.pack_into("<8s", b.data, h, b".text$y0")
-        for at, _, sec, _, _, aux in b.symbols():
-            if aux and s == sec:
-                struct.pack_into("<8s", b.data, at, b".text$y0")
-        b.write(obj)
-        link.args.append(str(obj))
-
-
 def align_imports(original, pilot, out):
     """Keep .idata at its reference RVA without manufacturing missing RTTI.
 
@@ -464,7 +411,6 @@ def finish(root=OUTPUT):
     final.order.extend(metadata.type_order(original, probe, final.map))
     planned = zerofill.place(final)
     fold_equal(final, final=True)
-    split_initializer(final)
     exception_order.game(final)
     supplement.runtime(final)
     unwind.share(final)

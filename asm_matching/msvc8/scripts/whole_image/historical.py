@@ -97,7 +97,6 @@ def relink(root, compiler_inputs, crt):
     sdk.vendor_libraries(args, compiler_inputs, dest)
     sdk.sdk_libraries(args, compiler_inputs, dest)
     historical_crt.restore_alias(args, dest, crt)
-    groups.combine_il(args, dest)
     archives = groups.packages(args, dest)
     groups.recover_units(args, dest, units)
     print(f"Linking {sum(k.endswith('.obj') for k in args)} objects and grouped libraries")

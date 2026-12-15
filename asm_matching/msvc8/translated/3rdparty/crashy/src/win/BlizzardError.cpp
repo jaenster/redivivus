@@ -1,5 +1,5 @@
 // crashy src/win/BlizzardError.cpp: the process and thread queries of the error path.
-// 1.14d 004013a0-00401685, and the static initializer at 006ca6f0; the functions are in 1.14d address order.
+// 1.14d 004013a0-00401685; the functions are in 1.14d address order.
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
@@ -136,10 +136,6 @@ DWORD __stdcall GetMainThreadId() {
 // JMP thunk
 DWORD __stdcall GetCurrentThreadId() {
     return ::GetCurrentThreadId();
-}
-
-void __stdcall StaticInitS_mainThread() {
-    dwCurrentThreadId = ::GetCurrentThreadId();
 }
 
 } // namespace crashy

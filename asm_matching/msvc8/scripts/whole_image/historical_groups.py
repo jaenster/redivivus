@@ -79,37 +79,6 @@ def skip_empty(args, units):
     return sorted(p.name for p in skipped)
 
 
-def combine_il(args, dest):
-    compiler = os.environ["VC8_NATIVE_CL"]
-    response = "@" + str(build.CACHE / "cl.rsp")
-    # The image records twelve objects of this kind and the oracle has thirteen.
-    # These two parts of Logging.cpp are compiled as one file again.
-    names = ("Logging", "Logging_ModuleDump")
-    sources = []
-    options = set()
-    for name in names:
-        units = build.CACHE / "obj/3rdparty/crashy/src/win"
-        options.add(tuple((units / (name + ".flags")).read_text().split()))
-        obj = Path(select(args, name + ".il.obj")[1])
-        # An object that layout.py did not recompile has its source in the cache.
-        if build.CACHE in obj.parents:
-            path = build.CACHE / "src/3rdparty/crashy/src/win" / (name + ".cpp")
-        else:
-            path = obj.with_suffix("").with_suffix(".cpp")
-        sources.append(path.read_bytes())
-    (flags,) = options
-    src = dest / "Logging.cpp"
-    src.write_bytes(b"\n".join(sources))
-    output = src.with_suffix(".il.obj")
-    build.run([compiler, response, *flags, "/Fo" + str(output), src], dest / "Logging.log", cwd=dest)
-    for name in names:
-        index, _ = select(args, name + ".il.obj")
-        if name == "Logging":
-            args[index] = str(output)
-        else:
-            args.pop(index)
-
-
 def archive(dest, name, items):
     """Ask VC8 LIB to build an indexed archive. Check the index and each member."""
     folder = dest / "groups" / name
