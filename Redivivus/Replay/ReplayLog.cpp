@@ -9,6 +9,32 @@ namespace Replay {
 
 namespace {
 const char kMagic[8] = {'D', '2', 'R', 'P', 'L', 'A', 'Y', 0};
+
+// Reader's little-endian reads, from a file. At() counts the bytes read, those of a short read too.
+class FileReader {
+public:
+    explicit FileReader(FILE * f) : m_f(f) {}
+    uint8_t U8() { uint8_t v = 0; Raw(&v, 1); return v; }
+    uint16_t U16() { uint16_t v = U8(); return (uint16_t)(v | (U8() << 8)); }
+    uint32_t U32() { uint32_t v = 0; for (int i = 0; i < 4; i++) v |= (uint32_t)U8() << (8 * i); return v; }
+    uint64_t U64() { uint64_t v = 0; for (int i = 0; i < 8; i++) v |= (uint64_t)U8() << (8 * i); return v; }
+    std::string Str() { const uint16_t n = U16(); std::string s(n, '\0'); return Raw(s.data(), n) ? s : std::string(); }
+    bool Raw(void * p, size_t n) {
+        if (m_bBad) return false;
+        const size_t k = n ? fread(p, 1, n, m_f) : 0;
+        m_at += k;
+        if (k < n) m_bBad = true;
+        return !m_bBad;
+    }
+    void Skip(size_t n) { m_at += n; }
+    bool Bad() const { return m_bBad; }
+    uint64_t At() const { return m_at; }
+
+private:
+    FILE * m_f;
+    uint64_t m_at = 0;
+    bool m_bBad = false;
+};
 }
 
 std::string LogHeader::Get(const std::string & sKey) const {
@@ -72,27 +98,25 @@ void LogWriter::Close() {
     }
 }
 
+// Reads the file as it goes, a record at a time: a log is held once, as its records, never also as
+// one buffer of the whole file (a long game's log is gigabytes, more than a 32-bit test can hold
+// twice).
 bool ReadLog(const std::string & sPath, LogHeader * pHeader, std::vector<LogRecord> * pRecords, std::string * psError) {
     FILE * f = fopen(sPath.c_str(), "rb");
     if (!f) {
         *psError = "cannot open " + sPath;
         return false;
     }
-    std::vector<uint8_t> a;
-    uint8_t buf[65536];
-    size_t n;
-    while ((n = fread(buf, 1, sizeof(buf), f)) > 0) {
-        a.insert(a.end(), buf, buf + n);
-    }
-    fclose(f);
-    Reader r(a);
-    const uint8_t * pMagic = r.Raw(sizeof(kMagic));
-    if (!pMagic || memcmp(pMagic, kMagic, sizeof(kMagic)) != 0) {
+    FileReader r(f);
+    uint8_t aMagic[sizeof(kMagic)];
+    if (!r.Raw(aMagic, sizeof(aMagic)) || memcmp(aMagic, kMagic, sizeof(kMagic)) != 0) {
+        fclose(f);
         *psError = sPath + " is not a replay log";
         return false;
     }
     const uint32_t nVersion = r.U32();
     if (nVersion < kLogVersionOldest || nVersion > kLogVersion) {
+        fclose(f);
         *psError = sPath + ": unknown log version";
         return false;
     }
@@ -111,36 +135,44 @@ bool ReadLog(const std::string & sPath, LogHeader * pHeader, std::vector<LogReco
     }
     if (nVersion >= 4) {
         const uint32_t nDesc = r.U32();
-        const uint8_t * p = r.Raw(nDesc);
-        pHeader->sSchemaDesc = p ? std::string((const char *)p, nDesc) : std::string();
+        std::string sDesc(nDesc, '\0');
+        pHeader->sSchemaDesc = r.Raw(sDesc.data(), nDesc) ? sDesc : std::string();
     }
     if (r.Bad()) {
+        fclose(f);
         *psError = sPath + ": the header is cut short";
         return false;
     }
     bool bEnd = false;
-    size_t nWhole = r.At();  // the end of the last whole record
-    while (!r.Done() && !r.Bad()) {
+    uint64_t nWhole = r.At();  // the end of the last whole record
+    for (;;) {
+        uint8_t aHead[5];
+        const size_t nHead = fread(aHead, 1, sizeof(aHead), f);
+        if (nHead < sizeof(aHead)) {
+            r.Skip(nHead);
+            break;
+        }
         LogRecord rec;
-        rec.eTag = (Tag)r.U8();
-        const uint32_t nLen = r.U32();
-        const uint8_t * p = r.Raw(nLen);
-        if (!p) {
+        rec.eTag = (Tag)aHead[0];
+        const uint32_t nLen = (uint32_t)aHead[1] | (uint32_t)aHead[2] << 8 | (uint32_t)aHead[3] << 16 | (uint32_t)aHead[4] << 24;
+        r.Skip(sizeof(aHead));
+        rec.aPayload.resize(nLen);
+        if (!r.Raw(rec.aPayload.data(), nLen)) {
             break;
         }
         nWhole = r.At();
-        rec.aPayload.assign(p, p + nLen);
         if (rec.eTag == Tag::End) {
             bEnd = true;
             break;
         }
         pRecords->push_back(std::move(rec));
     }
+    fclose(f);
     if (!bEnd) {
         pHeader->bTruncated = true;
         pHeader->sTruncated = "no end record: " + std::to_string(pRecords->size()) + " whole records to byte " + std::to_string(nWhole);
-        if (nWhole < a.size()) {
-            pHeader->sTruncated += ", then " + std::to_string(a.size() - nWhole) + " bytes of a record cut short (left out)";
+        if (nWhole < r.At()) {
+            pHeader->sTruncated += ", then " + std::to_string(r.At() - nWhole) + " bytes of a record cut short (left out)";
         }
     }
     return true;
