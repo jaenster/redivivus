@@ -674,7 +674,7 @@ Neither step copies the original Rich block or supplies product IDs.
 * [historical_crt.py](historical_crt.py) gives 101 symbols in 43
   uninitialized data blocks back to their KB971090 library members.
   It requires contiguous placement with the original alignment and
-  verifies 2,424 symbol addresses in the resulting map. Compiling four
+  verifies 2,361 symbol addresses in the resulting map. Compiling four
   users with the project compatibility macro for `vsnprintf` removed
   preserves all 217 code blocks. The ordered objects use that public
   spelling at the same eight calls. VC8 resolves the weak alias through
@@ -817,8 +817,10 @@ contributions move to read-only sections or share literal storage.
 In `EquipFromClassTable`, the 96-byte table begins 540 eight-byte
 entries beyond the base encoded in the instruction.
 
-[zerofill.py](zerofill.py) groups actual zero-initialized storage and uses
-interior labels on documented arrays and fields. It compiles crashy data
+[zerofill.py](zerofill.py) groups actual zero-initialized storage. Each
+array or structure owns its fields. The inventory image offsets at
+007220b0 are ten signed coordinate pairs in one initialized object.
+The script requires distinct storage addresses. It compiles crashy data
 declarations separately from their temporary IL users. It checks the map
 and the seven zero-initialized symbols with read-only addresses.
 The planner rejects any retained group without a valid, non-overlapping

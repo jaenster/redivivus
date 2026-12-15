@@ -411,50 +411,6 @@ def place_commons(b):
     return out
 
 
-def coalesce(files, link):
-    """Retain unreferenced interior labels as offsets into the audited array.
-
-    Do this only within a single input section, and only when there is
-    exactly one containing object. Keep separately referenced arrays.
-    """
-    live = set()
-    for _, path in link.objects:
-        if path.name.endswith(".il.obj"):
-            continue
-        obj = coff.Object(path.read_bytes())
-        used = obj.references()
-        live.update(obj.name(at) for at, _, _, _, _, _ in obj.symbols() if (at - obj.table) // 18 in used)
-    merged = []
-    for _, tu, _, pieces in files:
-        for child in pieces[:]:
-            if (
-                child.kind != "interior"
-                or not child.addr
-                or any(n in live for _, n, _, _, _ in child.symbols)
-            ):
-                continue
-            owners = [
-                p
-                for p in pieces
-                if p.sec == child.sec
-                and p.kind == "data"
-                and p.addr
-                and p.addr <= child.addr < p.addr + p.size
-            ]
-            if len(owners) != 1:
-                continue
-            owner = owners[0]
-            offset = child.addr - owner.addr
-            for v, n, at, va, kind in child.symbols:
-                owner.symbols.append((owner.start + offset + v - child.start, n, at, va, kind))
-            pieces.remove(child)
-            merged.append((tu, child.symbol, owner.symbol, offset))
-    with (link.out / "aliases.tsv").open("w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f, delimiter="\t", lineterminator="\n")
-        writer.writerow(["tu", "label", "owner", "offset"])
-        writer.writerows(merged)
-
-
 def place(link):
     rows = compare.data_symbols()
     bytu = defaultdict(list)
@@ -502,7 +458,6 @@ def place(link):
             continue
         if extent[0] == extent[1] and 0 < item.size - extent[0] < 16 and extent[0] > 0:
             item.size = extent[0]
-    coalesce(files, link)
     predictions(link, [p for _, _, _, pieces in files for p in pieces])
     paths = crt_storage(link, files)
     files.extend(crash_storage(link))

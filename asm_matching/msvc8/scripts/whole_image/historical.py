@@ -72,7 +72,7 @@ def check_link(dest, addresses):
         raise ValueError(f"Unexpected residual differences {changes}")
     if changes.get("Certificate table") != 6120 or packaged["linked_certificate_bytes"]:
         raise ValueError("Expected unsigned output and the exact reference certificate length")
-    print("Verified full code, 14 tool entries, 2,424 variable addresses and all relocations")
+    print(f"Verified full code, 14 tool entries, {len(addresses):,} variable addresses and all relocations")
     print("Whole-file differences", changes)
     return packaged, [
         {"product": f"0x{tool >> 16:04x}", "build": tool & 65535, "count": count}
