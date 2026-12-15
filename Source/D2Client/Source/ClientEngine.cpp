@@ -1681,7 +1681,7 @@ static void __stdcall sMonsterAiIdleWanderBehavior(D2UnitStrc * pTarget, uint32_
 
 // codegen-chosen: the unit's seed rolled as high + a signed 64-bit multiplier * low, which
 // keeps the new high half in a register between the rolls as the original does
-static __forceinline uint32_t CLIENT_RollUnitSeed(D2UnitStrc * pUnit) {
+static inline uint32_t CLIENT_RollUnitSeed(D2UnitStrc * pUnit) {
     const uint64_t lNext = pUnit->sSeed.nSeedHigh + (int64_t)0x6ac690c5 * pUnit->sSeed.nSeedLow;
     pUnit->sSeed.nSeedHigh = (uint32_t)(lNext >> 32);
     pUnit->sSeed.nSeedLow = (uint32_t)lNext;
