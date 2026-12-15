@@ -1283,12 +1283,7 @@ void __fastcall TrimLeadingZeros(BigBuffer * pDwordArray) {
 }
 
 void * __fastcall CopyAssign(BigBuffer * pDest, int, BigBuffer * pSource) {
-    if (pDest != pSource) {
-      vc8_thiscall(TSBaseArrayUiCopy)((TSGrowableArray_Ui*)pDest, pSource->nCount, pSource->pData);
-    }
-
-    pDest->nGrowStep = pSource->nGrowStep;
-    pDest->nStartWord = pSource->nStartWord;
+    BigBuffer_Assign(pDest, pSource);
     return pDest;
 }
 
