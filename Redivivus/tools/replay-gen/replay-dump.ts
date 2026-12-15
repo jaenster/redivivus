@@ -13,7 +13,7 @@
 // A log with no end record (the recorder's process exited or was killed) is read to its last whole
 // record and reported as truncated; a frame it cut off before its delta is left out.
 
-import { readFileSync } from "node:fs";
+import { closeSync, fstatSync, openSync, readSync } from "node:fs";
 
 const TAGS: Record<number, string> = {
   1: "frame-zero", 2: "tick", 3: "packet-in", 4: "clock", 5: "file-read", 6: "shared",
@@ -47,7 +47,21 @@ function usage(): never {
 
 const args = process.argv.slice(2);
 if (!args.length || args[0].startsWith("--")) usage();
-const buf = readFileSync(args[0]);
+// Read in pieces: readFileSync refuses files over 2 GiB, and a long session writes larger logs.
+function readAll(path: string): Buffer {
+  const fd = openSync(path, "r");
+  try {
+    const size = fstatSync(fd).size;
+    const b = Buffer.allocUnsafe(size);
+    for (let at = 0; at < size;) {
+      const n = readSync(fd, b, at, Math.min(size - at, 1 << 30), at);
+      if (n <= 0) throw new Error(`${path}: read stopped at ${at} of ${size}`);
+      at += n;
+    }
+    return b;
+  } finally { closeSync(fd); }
+}
+const buf = readAll(args[0]);
 const r = new R(buf);
 const magic = r.raw(8).toString("latin1");
 if (magic !== "D2RPLAY\0") { process.stderr.write(`${args[0]}: not a replay log\n`); process.exit(1); }
