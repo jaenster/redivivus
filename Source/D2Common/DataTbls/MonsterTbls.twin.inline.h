@@ -11,12 +11,12 @@
 
 // MonStats lookups as their callers expand them. They live here, in a header only those callers
 // include, because unused statics in MonsterTbls.inline.h shift VC8's symbol phase in every TU
-// that includes it. Forced inline: the callers halt (exit), and VC8 then refuses plain inline.
+// that includes it.
 
 namespace D2Common::DATATBLS::MonsterTbls {
 
 // The BaseId of a MonStats line; a class id without a line is its own base.
-static D2_FORCEINLINE int32_t TXT_MonStats_GetBaseIdInline(int32_t nClassId) {
+static inline int32_t TXT_MonStats_GetBaseIdInline(int32_t nClassId) {
     D2MonStatsTxt* pMonStatsTxt = MonStatsGetLine(nClassId);
     if (!pMonStatsTxt) {
       return nClassId;
@@ -26,6 +26,7 @@ static D2_FORCEINLINE int32_t TXT_MonStats_GetBaseIdInline(int32_t nClassId) {
 }
 
 // A monster unit's base class id, -1 for other units and for a base outside the MonStats table.
+// VC8 needs forced inlining here to expand this check in sPlaySkillSound (004c8970).
 static D2_FORCEINLINE int32_t TXT_MonStats_GetUnitBaseIdInline(D2UnitStrc * pUnit) {
     if (Units::GetType(pUnit) == UNIT_MONSTER) {
       const int32_t nBaseId = TXT_MonStats_GetBaseIdInline(pUnit->nClassId);
