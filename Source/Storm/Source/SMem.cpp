@@ -878,13 +878,14 @@ int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, SMe
       }
     }
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pnNextHeapId);
-    D2_CHECKS_ASSUME_(pnNextHeapId);
-    D2_CHECK(pHeapDetails);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pnNextHeapId);
+    STORM_CHECK(nArgsValid, pHeapDetails);
     D2_CHECKS_ASSUME_(pHeapDetails);
-    D2_CHECK(pHeapDetails->dwSize == 0x128);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, pHeapDetails->dwSize == 0x128);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     SMemZero(&pHeapDetails->hHeap, pHeapDetails->dwSize - offsetof(SMemHeapDetailsStrc, hHeap));
 
