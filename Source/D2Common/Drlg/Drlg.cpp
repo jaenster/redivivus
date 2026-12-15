@@ -956,23 +956,14 @@ D2_INLINE D2DrlgLevelStrc * __stdcall GetLevelAndAlloc(D2DrlgStrc * pDrlg, int e
 }
 
 int32_t __fastcall ActMiscCountLevelRooms(D2DrlgStrc * pDrlg, eD2LevelId eLevel) {
-    D2DrlgLevelStrc* pLevel;
-    D2RoomExStrc* pRoomEx;
-    int nRoomCount;
-    nRoomCount = 0;
-    for (pLevel = pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
-      if (pLevel->eD2LevelId == eLevel) {
-        goto count_rooms;
-      }
-    }
-
-    pLevel = AllocDrlgLevel(pDrlg, eLevel);
-    count_rooms:
-    for (pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+    int nRoomCount = 0;
+    D2DrlgLevelStrc* pLevel = GetLevelAndAlloc(pDrlg, eLevel);
+    for (D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (!(pRoomEx->eRoomExFlags & 0x800000U)) {
         nRoomCount++;
       }
     }
+
     return nRoomCount;
 }
 
