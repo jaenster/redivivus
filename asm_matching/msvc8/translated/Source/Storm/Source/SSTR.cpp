@@ -1907,9 +1907,11 @@ void __stdcall InitializeFloatDigits() {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_Strdup
 char * __stdcall SStrDup(char * szText) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     uint32_t nSize = SStrLen(szText) + 1;
     char* pCopy = (char*)SMem::SMemAlloc(nSize, ".\\SOURCE\\SSTR.CPP", 0x1f2, 0);
     SMem::SMemCopy(pCopy, szText, nSize);
