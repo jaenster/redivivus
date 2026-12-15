@@ -2879,25 +2879,6 @@ void __fastcall InitLevel(D2DrlgLevelStrc * pLevel) {
     SetLevelSizeAndAlignVsDependentLevel(pLevel->pDrlg, pLevel);
 }
 
-static inline void DRLGMAZE_SetRoomPreset(D2RoomExStrc * pRoomEx, int nLevelPrest, int nPickedFile) {
-    D2DrlgPresetRoomStrc* pPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
-    pPreset->nFlags |= 2;
-    pPreset->nLevelPrest = nLevelPrest;
-    pPreset->nPickedFile = nPickedFile;
-}
-
-static D2_FORCEINLINE D2RoomExStrc * DRLGMAZE_ReplaceRoomPreset(D2DrlgLevelStrc * pLevel, int nLevelPrest, int nNewLevelPrest, int nPickedFile) {
-    for (D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
-      D2DrlgPresetRoomStrc* pPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
-      if (~(pPreset->nFlags >> 1) & 1 && pPreset->nLevelPrest == nLevelPrest) {
-        DRLGMAZE_SetRoomPreset(pRoomEx, nNewLevelPrest, nPickedFile);
-        return pRoomEx;
-      }
-    }
-
-    return nullptr;
-}
-
 // Top-level DRLG maze-level generator: builds the room layout for a maze-type D2 level. Allocates the level's root RoomEx (size/position from the level's preset DRLG data, centered in the level world rect) and adds it, then dispatches on nLevelType (and sometimes eD2LevelId) to the act/area-specific generator chain - e.g. Act1 Caves/Crypt/Jail/Catacombs, Act2 Sewer/Lair/Arcane/Tombs, Act3 Kurast/Durance/Sewers, Act5 Temple/IceCaves/Worldstone, Baal chamber - typically calling sBuildRoomGrid + ActualLevelGeneration then a per-area Replace/Roll pass. Patches fixed special rooms (e.g. Act3 sewer entry rooms 0x2c5..0x2ca to 0x2df.., ice-cave Frozen River/Drifter Cavern/Icy Cellar variants) by id. Applies barracks/river-of-flames/coordinate adjustment, then InitAllRoomsEx over every room. Halts via Fog ErrorManager on missing expected rooms or unknown level type. Returns a BOOL.
 // 1.14d mac: 00151497
 void __fastcall GenerateLevel(D2DrlgLevelStrc * pLevel) {
@@ -2941,7 +2922,7 @@ void __fastcall GenerateLevel(D2DrlgLevelStrc * pLevel) {
         break;
       case 17:
         if (pLevel->eD2LevelId == LEVEL_ClawViperTempleLevel2) {
-          DRLGMAZE_SetRoomPreset(pRoomEx, 0x1e0, -1);
+          sSetRoomPresetDirect(pRoomEx, 0x1e0, -1, FALSE);
         } else {
           GenerateWolrdstoneAndTombs(pLevel);
           ActualLevelGeneration(pLevel);
@@ -2970,22 +2951,22 @@ void __fastcall GenerateLevel(D2DrlgLevelStrc * pLevel) {
       case 25:
         if (pLevel->eD2LevelId == LEVEL_A3SewersLevel1) {
           sBuildRoomGrid(5, pLevel);
-          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c5, 0x2df, -1)) {
+          if (!sFindAndReplacePreset(pLevel, 0x2c5, 0x2df, -1, FALSE)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x849);
             exit(-1);
           }
 
-          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c6, 0x2e0, -1)) {
+          if (!sFindAndReplacePreset(pLevel, 0x2c6, 0x2e0, -1, FALSE)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84a);
             exit(-1);
           }
 
-          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c9, 0x2e1, -1)) {
+          if (!sFindAndReplacePreset(pLevel, 0x2c9, 0x2e1, -1, FALSE)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84b);
             exit(-1);
           }
 
-          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2ca, 0x2e2, -1)) {
+          if (!sFindAndReplacePreset(pLevel, 0x2ca, 0x2e2, -1, FALSE)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84c);
             exit(-1);
           }
@@ -3009,13 +2990,13 @@ void __fastcall GenerateLevel(D2DrlgLevelStrc * pLevel) {
               exit(-1);
             }
 
-            DRLGMAZE_SetRoomPreset(pLevel->pRoomExFirst, Seed::UnitGetModuloFromSeed(&pRoomEx->pLevel->sSeed, 2) ? 0x40e : 0x40f, -1);
+            sSetRoomPresetDirect(pLevel->pRoomExFirst, Seed::UnitGetModuloFromSeed(&pRoomEx->pLevel->sSeed, 2) ? 0x40e : 0x40f, -1, FALSE);
             break;
           case LEVEL_DrifterCavern:
-            DRLGMAZE_SetRoomPreset(pLevel->pRoomExFirst, 0x410, -1);
+            sSetRoomPresetDirect(pLevel->pRoomExFirst, 0x410, -1, FALSE);
             break;
           case LEVEL_IcyCellar:
-            DRLGMAZE_SetRoomPreset(pLevel->pRoomExFirst, 0x411, -1);
+            sSetRoomPresetDirect(pLevel->pRoomExFirst, 0x411, -1, FALSE);
             break;
           default:
             sBuildRoomGrid(2, pLevel);
