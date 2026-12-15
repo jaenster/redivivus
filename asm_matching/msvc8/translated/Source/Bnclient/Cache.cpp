@@ -5,6 +5,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Bnclient/Cache.data.h"
+#include "Source/Storm/ParameterChecks.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2BnCacheEntryHeaderStrc) == 0x144, "D2BnCacheEntryHeaderStrc is 0x144 bytes on x86");
 static_assert(sizeof(void*) != 4 || sizeof(D2BnCacheFileHeaderStrc) == 0x2c, "D2BnCacheFileHeaderStrc is 0x2c bytes on x86");
 
@@ -293,13 +294,15 @@ static inline uint32_t CACHE_Crc32(uint8_t * pbData, uint32_t nByteLen) {
 }
 
 static uint32_t sCalcCRC32(uint8_t * pbData, uint32_t nByteLen) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pbData || !nByteLen);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pbData || !nByteLen);
     if (!pbData && nByteLen) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
       exit(-1);
     }
-    D2_CHECKS_END(Storm::Source::SErr::SErrSetLastError(0x57), 0);
+    if (!Storm::Source::SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     uint32_t dwCrc = 0xffffffff;
     for (; nByteLen; --nByteLen, ++pbData) {
