@@ -48,7 +48,7 @@ int __stdcall GetThreadCount() {
     return -1;
 }
 
-static uint8_t __stdcall GetStackAddresses(LPCVOID * ppStackBase, LPCVOID pAddress, LPCVOID * ppStackTop) {
+uint8_t __stdcall GetStackAddresses(LPCVOID * ppStackBase, LPCVOID pAddress, LPCVOID * ppStackTop) {
     _MEMORY_BASIC_INFORMATION mbi;
     SIZE_T pVqResult = VirtualQuery(pAddress, &mbi, 0x1c);
     if (!(pVqResult && mbi.State == 0x1000 && mbi.Type == 0x20000 && mbi.Protect == 4)) {
@@ -80,7 +80,6 @@ static uint8_t __stdcall GetStackAddresses(LPCVOID * ppStackBase, LPCVOID pAddre
     return 0;
 }
 
-// NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
 char __stdcall GetThreadStackInfo(int * pStackSize, DWORD dwThreadId, LPCVOID * pnStackTop, LPCVOID * ppEsp) {
     // codegen-chosen: the size first and the top third, the original's parameter order
     CONTEXT ctx;

@@ -193,60 +193,6 @@ def ctor_table(f, out):
     return p
 
 
-def expose_il(link):
-    """Make private crashy routines eligible for /ORDER in a separate IL build.
-
-    As with private COFF symbols only the linkage changes. No such function
-    is exported or forced into the image via /INCLUDE. VC8 remains free to
-    choose each internal calling convention during whole-program optimization.
-    """
-    private = {n for n, _, _ in FUNCTION.findall(link.map.split(" Static symbols")[1])}
-    names = {
-        row["symbol"]
-        for row in evidence("funcmap")
-        if int(row["start"], 16) < HEAD_END and row["symbol"] in private
-    }
-    tags = {n[1:].split("@")[0] for n in names}
-    if len(names) != 16 or len(tags) != 15:
-        raise ValueError("Review the set of private LTCG functions")
-    rx = re.compile(r"^static +(?=[^=;\r\n{}]*\b(" + "|".join(sorted(map(re.escape, tags))) + r")\()", re.M)
-    vc = Path(os.environ["VC8_NATIVE_CL"])
-    seen = []
-    for i, f in link.objects:
-        if not f.name.endswith(".il.obj") or CACHE not in f.parents:
-            continue
-        tu = f.relative_to(CACHE / "obj").as_posix().removesuffix(".il.obj")
-        if not tu.startswith("3rdparty/crashy/src/"):
-            continue
-        src = CACHE / "src" / (tu + ".cpp")
-        text = src.read_bytes().decode("latin1")
-        hits = rx.findall(text)
-        if not hits:
-            continue
-        if tu.endswith("/Logging_StackTrace"):
-            # In the combined link both copies of the stack walk belong
-            # to the same module. Call the already declared public pair.
-            a = text.index("static uint8_t __stdcall StackTraceStackRegion(")
-            z = text.index("\n}", text.index("static char __stdcall StackTraceThreadStack(")) + 2
-            text = (text[:a] + text[z:]).replace("NDebugHelp::StackTraceThreadStack(", "GetThreadStackInfo(")
-        target = link.out / "il" / (tu + ".cpp")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        obj = target.with_suffix(".il.obj")
-        target.write_bytes(rx.sub("", text).encode("latin1"))
-        opts = f.with_suffix("").with_suffix(".flags").read_text().split()
-        if "/GL" not in opts or "/Y-" not in opts:
-            raise ValueError(f"Unexpected compiler options for {tu}")
-        run(
-            [vc, "@" + str(CACHE / "cl.rsp"), *opts, "/Fo" + str(obj), target],
-            target.with_suffix(".log"),
-            cwd=link.out,
-        )
-        link.args[i] = str(obj)
-        seen.extend(hits)
-    if set(seen) != tags or len(seen) != 20:
-        raise ValueError("Unexpected number of declarations")
-
-
 def place_head(link):
     names = compare.function_map(link.map)
     early = {int(r["start"], 16): r["symbol"] for r in evidence("funcmap") if int(r["start"], 16) < HEAD_END}
@@ -445,8 +391,7 @@ def split_initializer(link):
     Use the same source prologue, namespace and body in the companion TU.
     """
     src = next(v for v in link.args if v.endswith(r"win\BlizzardError.il.obj"))
-    base = Path(src).with_suffix("").with_suffix(".cpp")
-    raw = base.read_bytes()
+    raw = (CACHE / "src/3rdparty/crashy/src/win/BlizzardError.cpp").read_bytes()
     a = raw.index(b"void __stdcall StaticInitS_mainThread() {")
     z = raw.index(b"\n}", a) + 2
     intro = raw.index(b"uint32_t __stdcall IsDebuggerPresent()")
@@ -594,7 +539,6 @@ def main():
     d2hell.order(trim)
     discard_unused(trim)
     d2hell.align_root(trim)
-    expose_il(trim)
     trim.link()
     grouped = Link(trim.out, PROBES / "startup")
     place_head(grouped)

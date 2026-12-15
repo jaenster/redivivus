@@ -7,9 +7,9 @@ HMODULE gaEnumProcessModuleHandles[1024] = {0}; D2_GLOBAL_GUARD(gaEnumProcessMod
 
 namespace crashy {
 
-static uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo);
+uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo);
 
-static uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo);
+uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo);
 
 } // namespace crashy
 
@@ -24,7 +24,7 @@ namespace Fog { namespace Engine { namespace Application {
 
 namespace crashy {
 
-static uint32_t CheckPE32(short * nMagic) {
+uint32_t CheckPE32(short * nMagic) {
     if (*nMagic == 0x10b) {
       return 1;
     }
@@ -82,7 +82,7 @@ inline bool DEBUG_ReadDebugDirectoryEntry(IMAGE_DATA_DIRECTORY * pDir, uint32_t 
 }
 
 // codegen-chosen: the header first and the size last, the order /LTCG gives EAX, ESI and EDX as the original
-static bool GetDebugDirectoryRVA(short * pOptHeader, int * pnRVA, uint32_t * pnSize) {
+bool GetDebugDirectoryRVA(short * pOptHeader, int * pnRVA, uint32_t * pnSize) {
     int nDirRVA;
     // codegen-chosen: the image kind as one value, 1 or 2 or 0, tested apart, as the original's ECX holds it
     int nKind;
@@ -162,7 +162,7 @@ uint8_t __fastcall GetDebugInfo(uint32_t nDataSize, uint32_t * pDebugData, D2Fog
     return 0;
 }
 
-static uint8_t __stdcall GetFirstDebugInfo(uint32_t nCount, uint8_t * nBaseAddress, uint8_t * pDirEntries, D2FogDebugModuleEntryStrc * pOutput) {
+uint8_t __stdcall GetFirstDebugInfo(uint32_t nCount, uint8_t * nBaseAddress, uint8_t * pDirEntries, D2FogDebugModuleEntryStrc * pOutput) {
     uint32_t nEntries = nCount / 0x1c;
     uint32_t nIter = 0;
     if (nEntries) {
@@ -196,7 +196,7 @@ static uint8_t __stdcall GetFirstDebugInfo(uint32_t nCount, uint8_t * nBaseAddre
 #if defined(_WIN32)
 namespace crashy {
 
-static uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModuleBase, short * pModuleBase) {
+uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModuleBase, short * pModuleBase) {
     ppModuleBase->pImageBase = pModuleBase;
     if (!CheckDosHeader((IMAGE_DOS_HEADER*)pModuleBase)) {
       return 0;
@@ -424,7 +424,7 @@ void __stdcall GetDebugDirectoryDetails(uint32_t dwUnused, uint32_t * pnRVA, uin
 #if defined(_WIN32)
 namespace crashy {
 
-static uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo) {
+uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo) {
     BOOL bIsBadPtr = IsBadReadPtr(pDebugRecord, 0x14);
     if (bIsBadPtr) {
       return 0;
@@ -442,7 +442,7 @@ static uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEn
     return 1;
 }
 
-static uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo) {
+uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo) {
     if (IsBadReadPtr(pDebugRecord, 0x1c)) {
       return 0;
     }

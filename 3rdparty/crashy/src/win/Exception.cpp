@@ -10,7 +10,7 @@ void * gpCurrentExceptionContext = 0; D2_GLOBAL_GUARD(gpCurrentExceptionContext,
 #if defined(_WIN32)
 namespace crashy {
 
-static void GetExceptionNameWin32(char * szText, DWORD dwExceptionCode) {
+void GetExceptionNameWin32(char * szText, DWORD dwExceptionCode) {
     DWORD nMsgLen;
     const char* pszName;
     HMODULE hNtdll;

@@ -5,7 +5,7 @@
 
 namespace crashy::internal {
 
-static size_t strlcpy(char * szDest, char * szSrc, int32_t nDestSize);
+size_t strlcpy(char * szDest, char * szSrc, int32_t nDestSize);
 
 bool __stdcall FileDirname(char * szDest, uint32_t nDestSize, char * szSrcPath) {
     char* pLastSep = 0;
@@ -101,7 +101,7 @@ bool PathAppend(char * szPath) {
 
 namespace crashy::internal {
 
-static size_t strlcpy(char * szDest, char * szSrc, int32_t nDestSize) {
+size_t strlcpy(char * szDest, char * szSrc, int32_t nDestSize) {
     char* pSrcScan = szSrc;
     if (nDestSize != 0) {
       uint32_t nRemaining = static_cast<uint32_t>(nDestSize) - 1;

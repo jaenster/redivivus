@@ -1,21 +1,7 @@
-// The stack trace printer (00403100) with the symbol lookups and the line formatter it calls,
-// built as the original code-generated them: an /LTCG link of their own
-// (asm_matching/msvc8/flags.tsv, group stacktrace) in which only the printer is a root, so the
-// address describer (00405250), the module, symbol-name and source-line lookups (00401df0,
-// 00401f10, 004020d0) and the formatter (00402d60) take the conventions LTCG gives them there.
-// crashy's module link cannot: in it the symbol-name lookup takes its address on the stack and its
-// name in ESI. The thread-stack helpers are file-local copies of GetStackAddresses and
-// GetThreadStackInfo (00401480, 00401540, in src/win/BlizzardError.cpp), which the unwinder
-// (src/win/StackTrace.cpp) calls too.
-// This unit holds functions of src/win/Logging.cpp (the printer and the formatter),
-// src/win/DebugHelp.cpp (the three lookups) and src/win/Symbol.cpp (the describer): the link of
-// its own is what keeps them out of those files.
+// Stack trace printer (00403100), address lookups (00401df0, 00401f10, 004020d0),
+// address description (00405250) and line formatter (00402d60). LogStackFrames and
+// the unwinder in StackTrace.cpp share GetThreadStackInfo (00401540).
 
-// codegen-chosen: the describer and the line formatter are file-local, as the original's link has
-// them (a public function of the group is a root and keeps its declared convention), so the
-// headers' declarations of them are renamed away for this unit.
-#define GetSymbol DEBUG_FormatAddressInfo_DeclaredPublic
-#define FormatFunctionInfo FormatAddressDebugString_DeclaredPublic
 #include "3rdparty/crashy/src/Utils.h"
 #include "3rdparty/crashy/src/win/WinUtils.h"
 #include "Source/Fog/Fog.h"
@@ -39,8 +25,6 @@
 #endif
 #include "Source/Storm/Storm.h"
 #include "3rdparty/crashy/src/win/WinUtils.h"
-#undef GetSymbol
-#undef FormatFunctionInfo
 
 #if defined(_WIN32)
 // The dbghelp entry points as this unit calls them: the address one 64-bit argument.
@@ -92,76 +76,6 @@ static _RTL_CRITICAL_SECTION & lpStackTraceLockEnter = gDbgHelpCritSect;
 
 namespace crashy::NDebugHelp {
 
-static uint8_t __stdcall StackTraceStackRegion(LPCVOID * ppStackBase, LPCVOID pAddress, LPCVOID * ppStackTop) {
-    _MEMORY_BASIC_INFORMATION mbi;
-    SIZE_T pVqResult = VirtualQuery(pAddress, &mbi, 0x1c);
-    if (!(pVqResult && mbi.State == 0x1000 && mbi.Type == 0x20000 && mbi.Protect == 4)) {
-      return 0;
-    }
-
-    *ppStackTop = (LPCVOID)(mbi.RegionSize + (char*)mbi.BaseAddress);
-    if ((LPCVOID)(mbi.RegionSize + (char*)mbi.BaseAddress) <= pAddress) {
-      return 0;
-    }
-
-    *ppStackBase = mbi.AllocationBase;
-    pVqResult = VirtualQuery(mbi.AllocationBase, &mbi, 0x1c);
-    if (!(pVqResult && mbi.Type == 0x20000 && mbi.BaseAddress == *ppStackBase)) {
-      return 0;
-    }
-
-    LPCVOID pvVar1 = (LPCVOID)((char*)*ppStackBase + mbi.RegionSize);
-    if (mbi.State == 0x1000) {
-      if (pvVar1 == *ppStackTop) {
-        *ppStackBase = mbi.AllocationBase;
-        return 1;
-      }
-    } else if (mbi.State == 0x2000 && pvVar1 < *ppStackTop) {
-      *ppStackBase = mbi.AllocationBase;
-      return 1;
-    }
-
-    return 0;
-}
-
-static char __stdcall StackTraceThreadStack(int * pStackSize, DWORD dwThreadId, LPCVOID * pnStackTop, LPCVOID * ppEsp) {
-    // codegen-chosen: the size first and the top third, the original's parameter order
-    CONTEXT ctx;
-    HANDLE hThread = (HANDLE)0x0;
-    ctx.ContextFlags = 0x10001;
-    if (::GetCurrentThreadId() == dwThreadId) {
-      RtlCaptureContext(&ctx);
-    } else {
-      hThread = OpenThread(0x4a, 0, dwThreadId);
-      if (!hThread) {
-        return '\0';
-      }
-      if (SuspendThread(hThread) == (DWORD)-1) {
-        return '\0';
-      }
-      if (!::GetThreadContext(hThread, &ctx)) {
-        ResumeThread(hThread);
-        CloseHandle(hThread);
-        return '\0';
-      }
-    }
-
-    *ppEsp = (LPCVOID)D2_CONTEXT_FIELD(ctx, Esp);
-    LPCVOID pStackBase;
-    LPCVOID pStackTop;
-    const uint8_t bResult = StackTraceStackRegion(&pStackBase, (LPCVOID)D2_CONTEXT_FIELD(ctx, Esp), &pStackTop);
-    if (bResult) {
-      *pnStackTop = pStackTop;
-      *pStackSize = (int)((intptr_t)pStackTop - (intptr_t)pStackBase);
-    }
-    if (hThread) {
-      ResumeThread(hThread);
-      CloseHandle(hThread);
-    }
-
-    return bResult;
-}
-
 // dbghelp loaded and its symbol handler initialised, loading and initialising as needed.
 inline bool StackTraceSymbolsReady() {
     if (!Fog::Debug::hDbgHelpDll && !LoadLibrary()) {
@@ -174,7 +88,7 @@ inline bool StackTraceSymbolsReady() {
 }
 
 // codegen-chosen: the name second and the base third, the parameter order of the original's caller
-static __attribute__((noinline)) bool __stdcall GetAddressModule(uintptr_t dwQueryAddr, char * szModuleName, uintptr_t * pdwModuleBase) {
+bool __stdcall GetAddressModule(uintptr_t dwQueryAddr, char * szModuleName, uintptr_t * pdwModuleBase) {
     szModuleName[0] = '\0';
     *pdwModuleBase = 0;
     CDbgHelpLock tLock;
@@ -198,7 +112,7 @@ static __attribute__((noinline)) bool __stdcall GetAddressModule(uintptr_t dwQue
 
 // codegen-chosen: the lock entered through its second name and the module info read through its
 // second name, which give this function the original's registers
-static __attribute__((noinline)) bool __stdcall GetAddressSymbol(char * szSymbolName, DWORD_PTR dwQueryAddr, uint32_t * pdwSymDisplacement) {
+bool __stdcall GetAddressSymbol(char * szSymbolName, DWORD_PTR dwQueryAddr, uint32_t * pdwSymDisplacement) {
     szSymbolName[0] = '\0';
     *pdwSymDisplacement = 0;
     CDbgHelpLock tLock(&lpStackTraceLockEnter);
@@ -228,7 +142,7 @@ static __attribute__((noinline)) bool __stdcall GetAddressSymbol(char * szSymbol
     return false;
 }
 
-static __attribute__((noinline)) bool __stdcall GetAddressFileAndLine(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber) {
+bool __stdcall GetAddressFileAndLine(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber) {
     DWORD dwDisplacement;
     szFileName[0] = '\0';
     *pdwLineNumber = 0;
@@ -252,7 +166,7 @@ static __attribute__((noinline)) bool __stdcall GetAddressFileAndLine(uintptr_t 
 } // namespace crashy::NDebugHelp
 
 namespace crashy {
-static __attribute__((noinline)) bool __stdcall GetSymbol(uintptr_t nAddress, D2FogAddressInfoStrc * pOutput) {
+bool __stdcall GetSymbol(uintptr_t nAddress, D2FogAddressInfoStrc * pOutput) {
     char szPath[0x100];
     uintptr_t nModuleBase;
     pOutput->dwSymbolDisplacement = 0;
@@ -273,7 +187,7 @@ static __attribute__((noinline)) bool __stdcall GetSymbol(uintptr_t nAddress, D2
     return true;
 }
 
-static __attribute__((noinline)) void __fastcall FormatFunctionInfo(D2CrashFrameStrc * pAddrInfo, D2FogAddressInfoStrc * pSymInfo, char * szOutput) {
+void __fastcall FormatFunctionInfo(D2CrashFrameStrc * pAddrInfo, D2FogAddressInfoStrc * pSymInfo, char * szOutput) {
     char szParamDetail[80];
     szOutput[0] = '\0';
     szParamDetail[0] = '\0';
@@ -312,7 +226,7 @@ void __fastcall LogStackFrames(DWORD dwThreadId, D2CrashFrameStrc * aFrameAddrs,
       int nStackSize;
       LPCVOID pStackTop;
       LPCVOID pStackEsp;
-      const char bStack = NDebugHelp::StackTraceThreadStack(&nStackSize, dwThreadId, &pStackTop, &pStackEsp);
+      const char bStack = GetThreadStackInfo(&nStackSize, dwThreadId, &pStackTop, &pStackEsp);
       int nWritten = __snprintf_s(szLine, 0x400, -1, "Thread 0x%08x", dwThreadId);
       if (szThreadName[0]) {
         nWritten += __snprintf_s(szLine + nWritten, 0x400 - nWritten, -1, " \"%s\"", szThreadName);

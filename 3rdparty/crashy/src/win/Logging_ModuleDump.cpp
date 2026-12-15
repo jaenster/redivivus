@@ -5,7 +5,7 @@
 
 #if defined(_WIN32)
 namespace crashy {
-static bool EnumModuleDebugInfo_TH32(int * pModuleList);
+bool EnumModuleDebugInfo_TH32(int * pModuleList);
 
 struct EnumModuleData : D2FogDebugModuleTableStrc {
   EnumModuleData() {
@@ -30,7 +30,7 @@ struct EnumModuleData : D2FogDebugModuleTableStrc {
   }
 };
 
-static void FormatModuleDebugInfo(char * szText, D2FogDebugModuleEntryStrc * pModule) {
+void FormatModuleDebugInfo(char * szText, D2FogDebugModuleEntryStrc * pModule) {
     char szGuidStr[40];
     char szTimeStampSuffix[16];
     *szText = '\0';
@@ -110,7 +110,7 @@ bool __stdcall EnumModuleDebugInfo_PSAPI(int * pModuleList) {
     return false;
 }
 
-static bool EnumModuleDebugInfo_TH32(int * pModuleList) {
+bool EnumModuleDebugInfo_TH32(int * pModuleList) {
     int bHasModule;
     MODULEENTRY32W moduleEntry;
     HANDLE hSnapshot = (HANDLE)CreateToolhelp32Snapshot(8, 0);
