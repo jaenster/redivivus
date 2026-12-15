@@ -297,6 +297,7 @@ static void sApplySpecialUmods(D2UnitStrc * pUnit, D2UnknownCreateMonsterStrc * 
       case 0x148:
       case 0x149:
       case 0x14a:
+      case 0x162:
         Monsters::InitUmods(pGame, pUnit, 0xe, 0);
         return;
       case 0x154:
@@ -304,9 +305,6 @@ static void sApplySpecialUmods(D2UnitStrc * pUnit, D2UnknownCreateMonsterStrc * 
       case 0x156:
       case 0x157:
         Monsters::InitUmods(pGame, pUnit, 0xf, 0);
-        return;
-      case 0x162:
-        Monsters::InitUmods(pGame, pUnit, 0xe, 0);
         return;
       case 0x1cd:
         Monsters::InitUmods(pGame, pUnit, 0x21, 0);
