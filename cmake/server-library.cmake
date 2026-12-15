@@ -191,6 +191,11 @@ if(D2_SERVER_LIB_SETUP)
     if(WIN32)
         target_link_options(redivivus_drlg_test PRIVATE -static -static-libgcc -static-libstdc++)
         target_link_options(redivivus_engine_test PRIVATE -static -static-libgcc -static-libstdc++)
+        if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+            # 4 GB instead of 2 under WoW64 and Wine: a replayed session of long games holds
+            # gigabytes of log records.
+            target_link_options(redivivus_engine_test PRIVATE "LINKER:--large-address-aware")
+        endif()
     endif()
     # Optional: libd2's item port, compared with this tree by the "libd2:" case. LIBD2_DIR is a
     # built libd2 packages/item for this host (zig build: zig-out/include/d2item.h and
