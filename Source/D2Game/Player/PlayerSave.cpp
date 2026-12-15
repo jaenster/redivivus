@@ -928,21 +928,19 @@ static void __fastcall SaveToFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int n
 
 static void __stdcall sSaveToBuffer(::SGAMEDATA * pGame, int32_t nSaveParam, D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     uint8_t charSaveBuffer[8192];
-    uint32_t nSecurityCookie;
     D2SaveFileHeaderStrc* pExistingSave = GAME::Clients::GetSaveGame(pClient);
     if (pExistingSave) {
       GAME::Clients::DeleteCurrentSave(pClient);
     }
 
-    uint32_t nSaveSize = sPlrSaveCreateSaveFileReturnBuffer(nSaveParam, 0x2000, pGame, pUnit, charSaveBuffer, 0);
-    uint32_t nSizeSave = nSaveSize;
-    if ((int)nSaveSize <= 0) {
+    const int nSaveSize = sPlrSaveCreateSaveFileReturnBuffer(nSaveParam, sizeof(charSaveBuffer), pGame, pUnit, charSaveBuffer, 0);
+    if (nSaveSize <= 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xb32);
       exit(-1);
     }
 
     uint32_t nClientId = GAME::Clients::GetClientNo(pClient);
-    GAME::Clients::AccumulateSaveData(nClientId, charSaveBuffer, nSizeSave, nSizeSave, 0, 0, 0);
+    GAME::Clients::AccumulateSaveData(nClientId, charSaveBuffer, nSaveSize, nSaveSize, 0, 0, 0);
     GAME::Clients::ResetSaveTransferState(pClient);
 }
 
