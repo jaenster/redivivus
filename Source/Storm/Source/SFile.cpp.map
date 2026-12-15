@@ -3182,7 +3182,7 @@
       ]
     },
     {
-      "name": "Unknown7",
+      "name": "CanProcessRequest",
       "address": "00417ee0",
       "lines": [
         {

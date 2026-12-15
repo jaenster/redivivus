@@ -2399,19 +2399,16 @@ void __fastcall TSListUnlinkNode(StormLinkedListStrc * pThis, int, StormLinkStrc
     pLink->pNext = 0;
 }
 
-// The first node of a Storm list, or null when the head link holds the end marker (a non-positive value).
-static inline uint32_t * SFILE_ListFirstNode(StormLinkStrc * pHead) {
-    return (uint32_t*)(pHead->pNext <= 0 ? 0 : pHead->pNext);
+// TSLink<T>::Prev() on a request: the request queued before it, or NULL at the head.
+static inline D2StormAsyncOpStrc* SFILE_GetPrevRequest(D2StormAsyncOpStrc* pRequest) {
+    StormLinkStrc* pPrevLink = pRequest->pPrevLink->pPrevLink;
+    return pPrevLink->pNext > 0 ? (D2StormAsyncOpStrc*)pPrevLink->pNext : nullptr;
 }
 
-// Whether a record's key at +0x24 is unset or differs from the key of the first node of the list
-// its first field leads to. Unreferenced in 1.14d (keep_ below).
-static BOOL Unknown7(uint32_t * pRecord) {
-    // codegen-chosen: the first node is fetched twice through the helper, as the test and as the key source
-    if (pRecord[9] && SFILE_ListFirstNode(**(StormLinkStrc***)pRecord) && pRecord[9] == SFILE_ListFirstNode(**(StormLinkStrc***)pRecord)[9]) {
-      return 0;
-    }
-    return 1;
+// A request reading into the same buffer as the request before it has to wait.
+static inline BOOL CanProcessRequest(D2StormAsyncOpStrc* pRequest) {
+    return !pRequest->pReadBufferBase || !SFILE_GetPrevRequest(pRequest) ||
+           pRequest->pReadBufferBase != SFILE_GetPrevRequest(pRequest)->pReadBufferBase;
 }
 
 static int __stdcall GetFileBlockEntry(D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwSearchFlags, D2ArchiveStrc * * ppArchiveOut, D2MPQBlockEntryStrc * * ppBlockEntryOut, char * szDiskPathOut) {
@@ -4157,12 +4154,6 @@ int __stdcall CancelRequest(void * hFileHandle, D2MPQFileStrc * pMPQFile) {
     return nCancelled;
 }
 
-// TSLink<T>::Prev() on a request: the request queued before it, or NULL at the head.
-static inline D2StormAsyncOpStrc* SFILE_GetPrevRequest(D2StormAsyncOpStrc* pRequest) {
-    StormLinkStrc* pPrevLink = pRequest->pPrevLink->pPrevLink;
-    return pPrevLink->pNext > 0 ? (D2StormAsyncOpStrc*)pPrevLink->pNext : nullptr;
-}
-
 void __stdcall CheckRequests(D2ArchiveStrc * nFileHandle, uint32_t nCurrentFilePos, D2StormAsyncOpStrc * * ppReadyRequest, D2StormAsyncOpStrc * * ppTimeoutRequest, int32_t * ppMinTimeout) {
     *ppReadyRequest = nullptr;
     *ppTimeoutRequest = nullptr;
@@ -4173,8 +4164,7 @@ void __stdcall CheckRequests(D2ArchiveStrc * nFileHandle, uint32_t nCurrentFileP
     D2StormAsyncOpStrc* iterate_delete;
     // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
     for (pRequest = (D2StormAsyncOpStrc*)STORMLIST_Head(&gSFileAsyncReqQueue), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->pNext) {
-      // A request reading into the same buffer as the one queued before it waits for that one.
-      if (pRequest->pReadBufferBase && SFILE_GetPrevRequest(pRequest) && pRequest->pReadBufferBase == SFILE_GetPrevRequest(pRequest)->pReadBufferBase) {
+      if (!CanProcessRequest(pRequest)) {
         continue;
       }
 
@@ -5208,7 +5198,5 @@ void StaticFiniGSFileStreamRecordList() {
     gSFileStreamRecordList.head.pPrevLink = 0;
     gSFileStreamRecordList.head.pNext = 0;
 }
-
-static void * keep_00417ee0 = (0 ? (Unknown7(*(uint32_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace Storm::Source::SFile
