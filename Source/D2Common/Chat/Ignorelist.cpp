@@ -330,7 +330,6 @@ template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear() {
 template void TSExplicitList<MappingEntryNode, -572662307>::Destructor();
 
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey) {
-    int32_t nCmpResult;
     // codegen-chosen: the head read through the terminator's address, the next element through the slot list's link
     ::MappingEntryNode* pEntry = (::MappingEntryNode*)IgnoreSlotListHead(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]);
     while (true) {
@@ -338,8 +337,7 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr
         return nullptr;
       }
       if (pEntry->m_hashval == dwHashVal) {
-        nCmpResult = Storm::Source::SSTR::SStrCmpI(pEntry->m_key.szString, pKey->szString, 0x7fffffff);
-        if (!nCmpResult) {
+        if (pEntry->m_key.Equals(pKey)) {
           break;
         }
       }
@@ -439,7 +437,6 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr
 }
 
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey) {
-    int32_t nCmpResult;
     // codegen-chosen: the head read through the terminator's address, the next element through the slot list's link
     ::StringEntryNode* pEntry = (::StringEntryNode*)IgnoreSlotListHead(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]);
     while (true) {
@@ -447,8 +444,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(u
         return nullptr;
       }
       if (pEntry->m_hashval == dwHashVal) {
-        nCmpResult = Storm::Source::SSTR::SStrCmpI(pEntry->m_key.szString, pKey->szString, 0x7fffffff);
-        if (!nCmpResult) {
+        if (pEntry->m_key.Equals(pKey)) {
           break;
         }
       }

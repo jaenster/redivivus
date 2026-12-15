@@ -15,6 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 #include "Source/Storm/H/CCritSect.h"
+#include "Source/Storm/Source/SSTR.h"
 
 // The hash table's operator delete frees through Storm (declared as Storm.h does).
 namespace Storm { namespace Source { namespace SMem {
@@ -355,6 +356,10 @@ template<class T, int OFFSET>
 inline T* TSExplicitList<T, OFFSET>::RawNext(T* pNode) {
     TSLink<T>* pLink = pNode ? (TSLink<T>*)((char*)pNode + this->m_linkoffset) : &this->m_terminator;
     return (T*)pLink->m_next;
+}
+
+inline int32_t HASHKEY_STRI::Equals(::HASHKEY_STRI * pOther) {
+    return Storm::Source::SSTR::SStrCmpI(this->szString, pOther->szString, 0x7fffffff) == 0;
 }
 
 // Sets the link offset and resets the terminator to empty: it links to itself and its next
