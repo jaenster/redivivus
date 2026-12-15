@@ -428,14 +428,14 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
 static const char gszSpriteCacheItemsFormat[] = "%s\\items\\%s.dc6";
 
 // Writes the flat path of a missile or overlay sprite, as .dcc when compressed data is in use.
-static D2_FORCEINLINE BOOL SPRITECACHE_BuildFlatPath(LPSTR szOut, const char* szDir, const char* szName, D2GfxDataStrc * pGfxData) {
+static inline void SPRITECACHE_BuildFlatPath(LPSTR szOut, eD2UnitType eType, const char* szName, D2GfxDataStrc * pGfxData) {
+    const char* szDir = eType == UNIT_MISSILE ? "DATA\\GLOBAL\\MISSILES" : "DATA\\GLOBAL\\OVERLAYS";
     if (gbUseCompressedData) {
       wsprintfA(szOut, "%s\\%s.dcc", szDir, szName);
       pGfxData->dwRenderFlags |= 1;
     } else {
       wsprintfA(szOut, "%s\\%s.dc6", szDir, szName);
     }
-    return 1;
 }
 
 static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR szText2) {
@@ -449,7 +449,8 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
         if (!pGfxData->szFilename) {
           break;
         }
-        return SPRITECACHE_BuildFlatPath(szText2, "DATA\\GLOBAL\\MISSILES", pGfxData->szFilename, pGfxData);
+        SPRITECACHE_BuildFlatPath(szText2, UNIT_MISSILE, pGfxData->szFilename, pGfxData);
+        return 1;
 
       case UNIT_ITEM:
         {
@@ -481,7 +482,8 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
           wsprintfA(szText2, "%s\\%s.dc6", "DATA\\GLOBAL\\OVERLAYS", szText);
           return 1;
         }
-        return SPRITECACHE_BuildFlatPath(szText2, "DATA\\GLOBAL\\OVERLAYS", szText, pGfxData);
+        SPRITECACHE_BuildFlatPath(szText2, UNIT_COUNT, szText, pGfxData);
+        return 1;
 
       default:
         {
