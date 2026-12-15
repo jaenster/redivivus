@@ -669,44 +669,32 @@ static void __stdcall sDrawPalettedQuad(int32_t nPosX, int32_t nPosY, uint32_t d
 }
 
 static void sSetDrawMode(int32_t nDrawMode) {
-    if (false) {
-      default_case:
-      SetAlphaBlendMode(4);
-      (*GLIDEDLL_grDitherMode_4)(0);
-      if (!nDrawMode) {
-        (*GLIDEDLL_grConstantColorValue_4)(0x40);
-        return;
-      }
-      if (nDrawMode == 1) {
-        (*GLIDEDLL_grConstantColorValue_4)(0x80);
-        return;
-      }
-      if (nDrawMode != 2) {
-        return;
-      }
-
-      (*GLIDEDLL_grConstantColorValue_4)(0xc0);
-      return;
-    }
-
     switch (nDrawMode) {
       case 5:
-
       case 7:
         SetAlphaBlendMode(1);
-      return;
-      default:
-        goto default_case;
+        break;
       case 3:
         SetAlphaBlendMode(2);
-      (*GLIDEDLL_grConstantColorValue_4)(0xff);
-      (*GLIDEDLL_grDitherMode_4)(0);
-      return;
+        (*GLIDEDLL_grConstantColorValue_4)(0xff);
+        (*GLIDEDLL_grDitherMode_4)(0);
+        break;
       case 4:
         SetAlphaBlendMode(3);
-      (*GLIDEDLL_grConstantColorValue_4)(0xff);
-      (*GLIDEDLL_grDitherMode_4)(0);
-      return;
+        (*GLIDEDLL_grConstantColorValue_4)(0xff);
+        (*GLIDEDLL_grDitherMode_4)(0);
+        break;
+      default:
+        SetAlphaBlendMode(4);
+        (*GLIDEDLL_grDitherMode_4)(0);
+        if (nDrawMode == 0) {
+          (*GLIDEDLL_grConstantColorValue_4)(0x40);
+        } else if (nDrawMode == 1) {
+          (*GLIDEDLL_grConstantColorValue_4)(0x80);
+        } else if (nDrawMode == 2) {
+          (*GLIDEDLL_grConstantColorValue_4)(0xc0);
+        }
+        break;
     }
 }
 
