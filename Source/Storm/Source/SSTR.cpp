@@ -1523,9 +1523,11 @@ uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_AtoiSigned
 int32_t __stdcall SStrToInt(char * szText) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     int bNegative = *szText == '-';
     if (bNegative) {
       szText++;
