@@ -1180,20 +1180,19 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
 // @rename-basis The PPC export vector for SBmpSaveImage points past this function to an 80-byte wrapper at 10004a90 that calls .SaveImageEx with a zero seventh argument, so the seven-argument extension-dispatching writer is the Ex, not the export. 1.14d has the identical pair: this function plus the six-argument forwarder at 006c7000, which is SBmpSaveImage.
 // @former-name SBMP_SaveImageToFile
 int __stdcall SaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPixels, int32_t nWidth, int nHeight, int nBpp, DWORD dwStride) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
     D2_CHECKS_ASSUME_(szText);
-    D2_CHECK(*szText);
-    D2_CHECKS_ASSUME_(*szText);
-    D2_CHECK(nBpp != 8 || nPalette);
-    D2_CHECKS_ASSUME_(nBpp != 8 || nPalette);
-    D2_CHECK(pbPixels);
+    STORM_CHECK(nArgsValid, *szText);
+    STORM_CHECK(nArgsValid, nBpp != 8 || nPalette);
+    STORM_CHECK(nArgsValid, pbPixels);
     D2_CHECKS_ASSUME_(pbPixels);
-    D2_CHECK(nWidth > 0);
+    STORM_CHECK(nArgsValid, nWidth > 0);
     D2_CHECKS_ASSUME_(nWidth > 0);
-    D2_CHECK(nHeight > 0);
-    D2_CHECKS_ASSUME_(nHeight > 0);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, nHeight > 0);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     // Only TGA takes 24- and 32-bit pixels; every other format is 256-color.
     char* szExt = FindExtension((char*)szText);
