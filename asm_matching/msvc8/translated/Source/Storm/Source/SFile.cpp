@@ -1494,9 +1494,11 @@ void __stdcall SFileSetPlatform(uint8_t byPlatform) {
 // @blizzard SFileUnloadFile (Storm 1.10b PPC)
 // 1.14d mac: 0001558c
 int32_t __stdcall SFileUnloadFile(void * pFile) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pFile);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pFile);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     SMem::SMemFree(pFile, ".\\SOURCE\\SFILE.CPP", 0x1407, 0);
     return 1;
 }
