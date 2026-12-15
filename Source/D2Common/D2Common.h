@@ -4415,7 +4415,7 @@ BOOL __stdcall StatesHasGreenFlagState(struct D2UnitStrc * pUnit);
 BOOL __stdcall CheckUnitHasStateFlagIndex(struct D2UnitStrc * pUnit, uint32_t nFlagArrayIdx);
 } // namespace D2Common::DATATBLS::ItemStats
 namespace D2Common::DATATBLS::ItemTbls {
-__attribute__((noinline)) inline struct D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId);
+struct D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId);
 __attribute__((noinline)) inline struct D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId);
 inline struct D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFileIndex);
 // Returns the items.txt table record - the 32 bytes at 0096ca58 holding {nSize, pItems, pWeapons, nWeaponsSize, pArmor, nArmorSize, pMisc, nMiscSize}, not a lone int.
@@ -5691,16 +5691,6 @@ inline D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat)
 #endif // D2_DEFINED_INLINE_0045c4f0
 } // namespace D2Common::DATATBLS::ItemStats
 namespace D2Common::DATATBLS::ItemTbls {
-#ifndef D2_DEFINED_INLINE_00483410
-#define D2_DEFINED_INLINE_00483410
-__attribute__((noinline)) inline D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId) {
-    if (nSetId >= 0 && nSetId < ITEMS::Items::sgptDataTable->nTxtSetsSize) {
-      return ITEMS::Items::sgptDataTable->pTxtSets + nSetId;
-    }
-
-    return nullptr;
-}
-#endif // D2_DEFINED_INLINE_00483410
 #ifndef D2_DEFINED_INLINE_00483440
 #define D2_DEFINED_INLINE_00483440
 __attribute__((noinline)) inline D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId) {

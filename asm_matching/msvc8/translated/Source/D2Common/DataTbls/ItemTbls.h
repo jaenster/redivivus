@@ -206,7 +206,7 @@ union TXT_AllocTxt_itemstatcost_Slotm8 {
 namespace D2Common { namespace DATATBLS { namespace ItemTbls {
 
 // Function declarations
-__declspec(noinline) inline struct D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId);
+struct D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId);
 __declspec(noinline) inline struct D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId);
 inline struct D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFileIndex);
 // Returns the items.txt table record - the 32 bytes at 0096ca58 holding {nSize, pItems, pWeapons, nWeaponsSize, pArmor, nArmorSize, pMisc, nMiscSize}, not a lone int.

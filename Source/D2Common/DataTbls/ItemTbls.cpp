@@ -64,6 +64,14 @@ static D2BooksTableStrc pTxtBooks = {}; D2_STATIC_GUARD(pTxtBooks, "pTxtBooks");
 
 namespace D2Common::DATATBLS::ItemTbls {
 
+D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId) {
+    if (nSetId >= 0 && nSetId < ITEMS::Items::sgptDataTable->nTxtSetsSize) {
+      return ITEMS::Items::sgptDataTable->pTxtSets + nSetId;
+    }
+
+    return nullptr;
+}
+
 // 1.14d mac: 001425b6
 int32_t __fastcall ParseItemStatCostOrBase(char * szFieldValue, int32_t * pResultType, int32_t nFieldType, int32_t nTableId) {
     int32_t nStatId;
