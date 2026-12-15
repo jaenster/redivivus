@@ -31,7 +31,7 @@ template<> TSLink<CMDDEF> * TSList<CMDDEF, TSGetLink<CMDDEF>>::Link(CMDDEF * ptr
     return (TSLink<CMDDEF>*)ptr;
 }
 
-template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF>>::LinkNode(CMDDEF * ptr, uint32_t nLinkType, CMDDEF * pExisting) {
+template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::LinkNode(CMDDEF * ptr, uint32_t nLinkType, CMDDEF * pExisting) {
     CMDDEF* pPrevLink = ptr;
     if (!ptr) {
       pPrevLink = (CMDDEF*)&this->m_terminator;
