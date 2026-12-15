@@ -63,6 +63,9 @@ uint32_t * HostQServerGameTokens(uint32_t * pnCount);
 namespace D2Game::GAME::Clients {
 D2ClientStrc ** HostClientBucketByName(CRITICAL_SECTION ** ppLock);
 }  // namespace D2Game::GAME::Clients
+namespace D2Game::PLAYER::Player {
+int32_t * HostPlayerCountOverride();
+}  // namespace D2Game::PLAYER::Player
 namespace D2Common::Drlg {
 unsigned int * HostDrlgLevelPlacementFlags();
 }  // namespace D2Common::Drlg
@@ -288,6 +291,8 @@ std::vector<SharedGlobal> SharedGlobals() {
         {"gaQServerGameTokens", pTokens, nTokens * (uint32_t)sizeof(uint32_t)},
         {"gdwDrlgLevelPlacementFlags", D2Common::Drlg::HostDrlgLevelPlacementFlags(), (uint32_t)sizeof(unsigned int)},
         {"gHighResTimerInitTimestamp", &gHighResTimerInitTimestamp, (uint32_t)sizeof(gHighResTimerInitTimestamp)},
+        // The /players count (1.14d 0x883d70): single player's client writes it between turns.
+        {"PlayerCountOverride", D2Game::PLAYER::Player::HostPlayerCountOverride(), (uint32_t)sizeof(int32_t)},
     };
 }
 

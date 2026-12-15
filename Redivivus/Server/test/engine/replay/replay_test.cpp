@@ -41,6 +41,7 @@
 #include "Source/D2Game/Game/SCmd.h"
 #include "Source/D2Game/Game/Server.h"
 #include "Source/D2Game/Items/ItemMode.h"
+#include "Source/D2Game/Player/Player.h"
 #include "Source/D2Game/Player/PlayerMsg.h"
 #include "Source/D2Game/Player/PlayerSave.h"
 #include "Source/D2Game/Unit/PlayerList.h"
@@ -1152,6 +1153,105 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a write from outside the server betw
     REQUIRE_FALSE(aMiss.empty());
     CHECK_MESSAGE(aMiss[0].sPath.find("->pCellsFlags[1][1]") != std::string::npos, aMiss[0].sPath);
     CHECK(aMiss[0].nObject == aWritten[0]);
+    if (!getenv("REPLAY_KEEP_LOG")) {
+        remove(sLog.c_str());
+    }
+}
+
+namespace D2Game::PLAYER::Player {
+int32_t * HostPlayerCountOverride();
+}  // namespace D2Game::PLAYER::Player
+
+namespace {
+
+// The tree's recorder with single player's client typing "/players 8" before frame kPlayersAt's
+// turn: ChatCommandProcessor (0x47c4fa) calls CommandPlayersX, which writes the count CountPlayers
+// reads for monster hit points, experience and drops, from outside the server.
+constexpr int kPlayersAt = 90;
+struct PlayersRecorder : TreeRecorder {
+    int nFrame = 0;
+    void BeginFrame(const ::SGAMEDATA * pGame) {
+        if (nFrame++ == kPlayersAt) {
+            D2Game::PLAYER::Player::CommandPlayersX(8);
+        }
+        TreeRecorder::BeginFrame(pGame);
+    }
+    ~PlayersRecorder() { D2Game::PLAYER::Player::CommandPlayersX(0); }
+};
+
+}  // namespace
+
+// The /players count is a shared global: frame zero holds it, a change made between turns is
+// logged before the next turn, and the replay sets it there (the fifth original recording ran
+// with "/players 8": its monsters had 4.5 times the hit points of a replay that left it out).
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: the /players count set between turns is logged and replayed") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    int32_t * pnPlayers = D2Game::PLAYER::Player::HostPlayerCountOverride();
+    REQUIRE(*pnPlayers == 0);
+    bool bListed = false;
+    for (const Replay::SharedGlobal & g : Replay::Game::SharedGlobals()) {
+        bListed |= g.sName == "PlayerCountOverride" && g.pAddr == pnPlayers && g.nSize == sizeof(int32_t);
+    }
+    REQUIRE(bListed);
+    uint32_t nFrames = 0;
+    uint64_t nBytes = 0;
+    SessionTrace t;
+    const std::string sLog = Record<PlayersRecorder>(&nFrames, &nBytes, &t, "players");
+    REQUIRE_MESSAGE(!sLog.empty(), "the session could not be recorded");
+    REQUIRE(*pnPlayers == 0);
+    Replay::LogHeader h;
+    std::vector<Replay::LogRecord> aRecords;
+    std::string sError;
+    REQUIRE_MESSAGE(Replay::ReadLog(sLog, &h, &aRecords, &sError), sError);
+    // Every value as frame zero saw it (0), then 8 before the tick of the frame it was typed before.
+    std::vector<std::pair<int32_t, uint32_t>> aLogged;  // value, the game frame of the next tick
+    for (size_t i = 0; i < aRecords.size(); i++) {
+        if (aRecords[i].eTag != Replay::Tag::Shared) {
+            continue;
+        }
+        Replay::Reader rd(aRecords[i].aPayload);
+        for (uint32_t k = 0, n = rd.U32(); k < n && !rd.Bad(); k++) {
+            const std::string sName = rd.Str();
+            const uint32_t nSize = rd.U32();
+            const uint8_t * p = rd.Raw(nSize);
+            if (sName != "PlayerCountOverride" || !p || nSize != sizeof(int32_t)) {
+                continue;
+            }
+            int32_t v;
+            memcpy(&v, p, sizeof(v));
+            uint32_t nTick = 0;
+            for (size_t j = i + 1; j < aRecords.size(); j++) {
+                if (aRecords[j].eTag == Replay::Tag::Tick) {
+                    nTick = Replay::Reader(aRecords[j].aPayload).U32();
+                    break;
+                }
+            }
+            aLogged.emplace_back(v, nTick);
+        }
+    }
+    REQUIRE(aLogged.size() == 2);
+    CHECK(aLogged[0].first == 0);
+    CHECK(aLogged[1].first == 8);
+    CHECK(aLogged[1].second == aLogged[0].second + (uint32_t)kPlayersAt);
+    // Replayed: every frame clean, and the replay set the count from the log.
+    ReplayRun r = Play(sLog, "replay-players", -1, nullptr);
+    const int32_t nReplayed = *pnPlayers;
+    D2Game::PLAYER::Player::CommandPlayersX(0);
+    CHECK(nReplayed == 8);
+    CHECK(r.nSharedSet >= 1);
+    REQUIRE(r.aResults.size() == (size_t)kFrames);
+    const bool bClock = Replay::Clock::Available();
+    uint32_t nClean = 0;
+    std::string sFirst;
+    for (const Replay::FrameResult & x : r.aResults) {
+        if (bClock ? x.Green() : (!x.tState.bShape && !x.nPacketMismatches && Others(x).empty())) {
+            nClean++;
+        } else if (sFirst.empty()) {
+            sFirst = x.Report(20);
+        }
+    }
+    CHECK_MESSAGE(nClean == (uint32_t)kFrames, sFirst);
     if (!getenv("REPLAY_KEEP_LOG")) {
         remove(sLog.c_str());
     }

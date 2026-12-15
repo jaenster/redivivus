@@ -53,6 +53,16 @@ static int32_t PlayerCountOverride = 0; D2_STATIC_GUARD(PlayerCountOverride, "Pl
 
 namespace D2Game::PLAYER::Player {
 
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// Host builds only: the replay sets this before each frame and packet (Redivivus/Replay/ReplayGame.cpp).
+// In single player the client's /players command writes it from outside the server
+// (ChatCommandProcessor 0x47c4fa calls CommandPlayersX), so a recording logs it as a shared global.
+// The VC8 build never sees it.
+int32_t * HostPlayerCountOverride() {
+    return &PlayerCountOverride;
+}
+#endif
+
 // 1.14d mac: 001f6df0
 void __fastcall AllocPlayerInteractedArray(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
