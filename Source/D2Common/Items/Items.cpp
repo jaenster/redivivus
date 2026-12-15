@@ -5478,7 +5478,7 @@ static D2_FORCEINLINE D2UnitDataItemStrc * ITEMS_GetItemDataByTypeInline(D2UnitS
     return nullptr;
 }
 
-static D2_FORCEINLINE uint16_t ITEMS_GetItemVersionInline(D2UnitStrc * pUnit) {
+static inline uint16_t ITEMS_GetItemVersionInline(D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1504);
       exit(-1);
