@@ -418,7 +418,6 @@ static void __stdcall FlipImage(void * dst, uint8_t * src, int dstSize, int rowW
     STORM_CHECK(nArgsValid, dstSize);
     STORM_CHECK(nArgsValid, rowWidth);
     STORM_CHECK(nArgsValid, srcStride);
-    D2_CHECKS_ASSUME_(srcStride);
     STORM_CHECK(nArgsValid, numRows);
     if (!SErr::CheckParameters(nArgsValid)) {
       return;
@@ -1136,7 +1135,6 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
 
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, pszPath);
-    D2_CHECKS_ASSUME_(pszPath);
     STORM_CHECK(nArgsValid, *pszPath);
     STORM_CHECK(nArgsValid, nPixelBufferSize || !pPixels);
     if (!nArgsValid) {
@@ -1182,13 +1180,10 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
 int __stdcall SaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPixels, int32_t nWidth, int nHeight, int nBpp, DWORD dwStride) {
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, szText);
-    D2_CHECKS_ASSUME_(szText);
     STORM_CHECK(nArgsValid, *szText);
     STORM_CHECK(nArgsValid, nBpp != 8 || nPalette);
     STORM_CHECK(nArgsValid, pbPixels);
-    D2_CHECKS_ASSUME_(pbPixels);
     STORM_CHECK(nArgsValid, nWidth > 0);
-    D2_CHECKS_ASSUME_(nWidth > 0);
     STORM_CHECK(nArgsValid, nHeight > 0);
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -1267,9 +1262,7 @@ BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOut
 
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, szText);
-    D2_CHECKS_ASSUME_(szText);
     STORM_CHECK(nArgsValid, *szText != '\0');
-    D2_CHECKS_ASSUME_(*szText != '\0');
     STORM_CHECK(nArgsValid, ppOutputBuf);
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
