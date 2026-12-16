@@ -4,7 +4,7 @@
 3	3rdparty/zlib/crc32.c
 4	Redivivus/Replay/ReplayClockWin32.cpp
 1	Redivivus/Replay/ReplayGame.cpp
-6	Redivivus/Replay/ReplayState.cpp
+8	Redivivus/Replay/ReplayState.cpp
 5	Redivivus/Server/test/engine/cmp3/d2cmp_spritecache_test.cpp
 5	Redivivus/Server/test/engine/cmp3/d2cmp_tiles_test.cpp
 3	Redivivus/Server/test/engine/cmp4/cmp4_mpq.h
