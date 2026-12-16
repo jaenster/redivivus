@@ -174,10 +174,10 @@ void __fastcall CloseGame(uint32_t nGameId, uint32_t nProduct, uint32_t nSpawned
 }
 
 // 0x04, CleanUpClient: a client left. The engine's arguments: &pClient->pRealm, the game id,
-// class, level, experience (low dword, then its sign), the character status, the character
+// class, level, experience (64-bit, two stack slots), the character status, the character
 // name, the appearance block, pClient->dwSave, 0, 0, the account, pClient->dwPlayerData,
 // five zeros, &pClient->ftFileTime.
-void __fastcall LeaveGame(uint32_t *, int nGameId, int nClass, int nLevel, int nExperience, int, int nStatus,
+void __fastcall LeaveGame(uint32_t *, int nGameId, int nClass, int nLevel, int64_t nExperience, int nStatus,
                           void * pCharName, void *, int, int, int, void * pAccount, int nPlayerData,
                           int, int, int, int, int, void *) {
     const char * szCharName = Str((const char *)pCharName);
