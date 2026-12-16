@@ -1590,7 +1590,6 @@ uint32_t __stdcall SStrToUnsigned(char * szText) {
 void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMaxLen, char * szDelimiters, uint32_t * pbWasQuoted) {
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, ppszCursor);
-    D2_CHECKS_ASSUME_(ppszCursor);
     STORM_CHECK(nArgsValid, *ppszCursor);
     STORM_CHECK(nArgsValid, szTokenOut || !nMaxLen);
     STORM_CHECK(nArgsValid, szDelimiters);
