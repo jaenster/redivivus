@@ -953,7 +953,6 @@ uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName) {
     LPCSTR szFileNameLocal = szFileName;
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, szFileName);
-    D2_CHECKS_ASSUME_(szFileName);
     STORM_CHECK(nArgsValid, *szFileName != '\0');
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -2645,7 +2644,6 @@ BOOL __stdcall SFileDdaSetVolume(D2MPQFileStrc * hFile, int32_t lVolume, int32_t
 int __stdcall SFileFileExistsEx(D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwSearchFlags) {
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, szFileName);
-    D2_CHECKS_ASSUME_(szFileName);
     STORM_CHECK(nArgsValid, *szFileName != '\0');
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -3548,7 +3546,6 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
       *phFile = 0;
     }
     STORM_CHECK(nArgsValid, szFileName);
-    D2_CHECKS_ASSUME_(szFileName);
     STORM_CHECK(nArgsValid, *szFileName != '\0');
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -5010,7 +5007,6 @@ int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_
       *ppArchive = 0;
     }
     STORM_CHECK(nArgsValid, szArchiveName);
-    D2_CHECKS_ASSUME_(szArchiveName);
     STORM_CHECK(nArgsValid, *szArchiveName != '\0');
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
