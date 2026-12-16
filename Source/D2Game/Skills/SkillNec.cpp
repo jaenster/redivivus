@@ -27,6 +27,7 @@
 #include "Source/D2Game/Unit/SUnitEvent.h"
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -945,24 +946,6 @@ void __fastcall DispatchSummonMastery(D2UnitStrc * pUnit, int * pSummon, int32_t
 
 // Server-side: applies a summon skill's full buff package onto a newly created pet/summon. Reads the skill's passivestat/passivecalc (5 entries) and aurastat/aurastatcalc (6 entries) from SkillsTxt, computing each value via D2GetSkillCalc and adding it to the summon's stat lists; for stats with itemevents it registers aura unit-events (D2SetAuraEvent). Sets the aurastate, scales the summon's max/current HP by the skill's calc[0] percentage, grants sumskill skills (auto-selecting flagged ones), wires auraevent callbacks, applies sumumod monster mods and sumoverlay. Finally calls EquipSummonItems. pUnit=summoner, pSummonStatList/pSummon=the summon, eSkill=summon skill, nParam1=skill level, nParam2=item level (auto-derived from summoner level if 0). Returns 1 on success, 0 if skill is Attack or stat-list alloc fails.
 // 1.14d mac: 00263ec0
-// D2ApplyPercent as ApplySummonBuffs expanded it in place.
-// steer-ok: 005c4470 expands the ratio in place (cmp 0x100000, and -16, cmp 0x640, __alldiv) and has no call to 00483360
-static D2_INLINE int32_t D2ApplyPercentInline(int32_t nValue, int32_t nPercent, int32_t n100Percent) {
-    if (nValue > 0x100000) {
-      if (nValue >> 4 < n100Percent) {
-        return (int32_t)((int64_t)nPercent * (int64_t)nValue / n100Percent);
-      }
-      return nValue / n100Percent * nPercent;
-    }
-    if (nPercent > 0x10000) {
-      if (nPercent >> 4 < n100Percent) {
-        return (int32_t)((int64_t)nPercent * (int64_t)nValue / n100Percent);
-      }
-      return nPercent / n100Percent * nValue;
-    }
-    return nPercent * nValue / n100Percent;
-}
-
 BOOL __fastcall ApplySummonBuffs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pSummonStatList, eD2Skills eSkill, int32_t nSkillLvl, int32_t nItemLevel) {
     D2UnitStrc* pSummon = pSummonStatList;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -1025,7 +1008,7 @@ BOOL __fastcall ApplySummonBuffs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
 
     int32_t nHpPercent = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
     int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pSummon);
-    nMaxHp += D2ApplyPercentInline(nMaxHp, nHpPercent, 100);
+    nMaxHp += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMaxHp, nHpPercent, 100);
     D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_maxhp, nMaxHp, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_hitpoints, nMaxHp, 0);
 
