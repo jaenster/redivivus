@@ -2,7 +2,9 @@
 //
 // The replay log: one file per game. A header, then tagged records, byte-aligned, little-endian.
 //
-//   header   "D2RPLAY\0", u32 format version, u64 schema hash,
+//   header   "D2RPLAY\0", u32 format version, (5) u32 records version: the version whose records the
+//            log holds once read (5 for a log written as 5; 2 to 4 for one converted from that
+//            version, ConvertLog), u64 schema hash,
 //            u32 records, per record: str name (the schema's record table, for dump tools),
 //            u32 pairs, per pair: str key, str value (game version, recording build, config),
 //            (version 4) u32 length, the schema description: every record and field the writings
@@ -10,6 +12,14 @@
 //            schema can match them by name (ReplayMigrate.h)
 //   record   u8 tag, u32 payload length, payload
 //   str      u16 length, bytes
+//   var      unsigned LEB128 (7 bits a byte, low first, the top bit set on every byte but the last)
+//   zz       a signed number as a var: (n << 1) ^ (n >> 63)
+//
+// Format 5: after the header, the records are one zstd stream (one or more frames), and a delta is
+// stored as its changes (kDelta, format 5, below). The writer compresses each frame's records with
+// a zstd flush at the frame's end, so a killed recorder still leaves every whole frame decodable.
+// ReadLog gives the records of every format as format 4 lays them out: a delta with its writings
+// whole and its whole table, so nothing past the reader knows the difference.
 //
 // Payloads:
 //   kFrameZero  u32 game frame, the object table, the writings (ReplayState.h)
@@ -34,7 +44,24 @@
 //   kFileWrite  str name, u32 length, bytes
 //   kDelta      u32 game frame, u8 table follows, [the object table], u32 writings, per writing:
 //               u32 object ID, u32 length, bytes (every object whose writing changed, and every
-//               object of an `always` record)
+//               object of an `always` record; every object when the table changed)
+//   kDelta      (format 5) u32 game frame, u8 table: 0 unchanged, 1 the whole table as above, 2 its
+//               changes against the last table (from kFrameZero or a delta):
+//                 var objects, var runs, per run var h: h & 1: h >> 1 new entries follow, each
+//                 var record, var count, var capacity, var (parent + 1) (0: none), var offset;
+//                 else h >> 1 entries copied from the last table, from zz (start - the end of the
+//                 previous copied run, 0 at first) on.
+//               Then var writings, per writing: zz (ID - the previous writing's ID - 1; the first:
+//               ID), u8 form, and
+//                 form 0: var length, bytes (the whole writing)
+//                 form 1: var length, var runs, per run var kept, var n, n bytes: the writing is
+//                   its base, cut or padded with zeros to the length, with each run's n bytes
+//                   put in kept bytes after the end of the previous run (the start at first).
+//               An object's base is its last writing: in kFrameZero, a delta or a kOutside. After
+//               a table change by runs, an object copied from the last table has the base of the
+//               object it was copied from, and a new one the base of the last table's object of
+//               its ID; after a whole table every object keeps the base of its ID. An ID past the
+//               table has no base and is written whole.
 //   kEnd        nothing
 //   kOutside    u32 entries, per entry: u32 object ID, u32 length, bytes (the object's whole writing):
 //               memory of the state that something other than the server wrote between two
@@ -52,7 +79,8 @@
 //
 // A log ends with kEnd. One without it was cut short (the process exited without closing it, or
 // was killed): it is read up to its last whole record and marked truncated. The writer flushes
-// after every frame's delta, so a killed recorder leaves every frame up to the last one whole.
+// after every frame's delta (format 5: a zstd flush), so a killed recorder leaves every frame up to
+// the last one whole.
 #pragma once
 
 #include <stdint.h>
@@ -64,10 +92,11 @@
 
 namespace Replay {
 
+// 5: the records zstd-compressed, deltas as their changes, the records version in the header.
 // 4: the schema description in the header. 3: kOutside records and the clock's caller. 2: function
-// IDs are 1.14d addresses (ReplayHost.h); 1 had distances from an anchor. Readers take 2 to 4: a log
+// IDs are 1.14d addresses (ReplayHost.h); 1 had distances from an anchor. Readers take 2 to 5: a log
 // of 2 or 3 is described by the schemas of earlier commits (ReplaySchemaDesc.h, HistoricalSchemas).
-constexpr uint32_t kLogVersion = 4;
+constexpr uint32_t kLogVersion = 5;
 constexpr uint32_t kLogVersionOldest = 2;
 constexpr uint32_t kPacketBufferSize = 512;
 constexpr uint8_t kClockTime32 = 7;
@@ -88,7 +117,10 @@ enum class Tag : uint8_t {
 };
 
 struct LogHeader {
+    // The version the records follow (what a reader of them goes by), and the file's format: the
+    // same but for a log converted to a later format (ConvertLog), which keeps its records version.
     uint32_t nVersion = kLogVersion;
+    uint32_t nFormat = kLogVersion;
     uint64_t nSchemaHash = 0;
     std::vector<std::string> aRecordNames;
     std::vector<std::pair<std::string, std::string>> aConfig;
@@ -110,6 +142,8 @@ public:
     void U64(uint64_t v) { for (int i = 0; i < 8; i++) U8((uint8_t)(v >> (8 * i))); }
     void Str(const std::string & s) { U16((uint16_t)s.size()); Raw(s.data(), s.size()); }
     void Raw(const void * p, size_t n) { a.insert(a.end(), (const uint8_t *)p, (const uint8_t *)p + n); }
+    void Var(uint64_t v) { while (v >= 0x80) { U8((uint8_t)(v | 0x80)); v >>= 7; } U8((uint8_t)v); }
+    void Zz(int64_t v) { Var(((uint64_t)v << 1) ^ (uint64_t)(v >> 63)); }
     std::vector<uint8_t> a;
 };
 
@@ -124,6 +158,17 @@ public:
     uint64_t U64() { uint64_t v = 0; for (int i = 0; i < 8; i++) v |= (uint64_t)U8() << (8 * i); return v; }
     std::string Str() { const uint16_t n = U16(); const uint8_t * p = Raw(n); return p ? std::string((const char *)p, n) : std::string(); }
     const uint8_t * Raw(size_t n) { if (!Take(n)) return nullptr; return m_p + m_at - n; }
+    uint64_t Var() {
+        uint64_t v = 0;
+        for (int s = 0; s < 64; s += 7) {
+            const uint8_t b = U8();
+            v |= (uint64_t)(b & 0x7F) << s;
+            if (!(b & 0x80) || m_bBad) return v;
+        }
+        m_bBad = true;
+        return 0;
+    }
+    int64_t Zz() { const uint64_t v = Var(); return (int64_t)(v >> 1) ^ -(int64_t)(v & 1); }
     bool Bad() const { return m_bBad; }
     bool Done() const { return m_at >= m_n; }
     size_t At() const { return m_at; }
@@ -140,20 +185,43 @@ private:
     bool m_bBad = false;
 };
 
+// The objects' table and last writings as a log has them so far: what a format 5 delta is written
+// against (ReplayLog.cpp).
+struct LogState;
+
+// Writes a log in the current format. Records are given as format 4 lays them out (whole writings,
+// a delta's whole table); the writer stores deltas as their changes and compresses.
 class LogWriter {
 public:
-    ~LogWriter() { Close(); }
+    LogWriter();
+    ~LogWriter();
+    LogWriter(const LogWriter &) = delete;
+    LogWriter & operator=(const LogWriter &) = delete;
+    // tHeader.nVersion is the records version written (kLogVersion but for a converted log).
     bool Open(const std::string & sPath, const LogHeader & tHeader);
     void Write(Tag eTag, const Bytes & tPayload);
+    void Write(Tag eTag, const uint8_t * pPayload, size_t nPayload);
     // Puts what was written so far in the file (the frame boundary a killed process keeps).
     void Flush();
+    // Writes the end record and closes. CloseCut leaves the end record out (a log converted from
+    // one that was cut short stays cut short).
     void Close();
+    void CloseCut();
     bool IsOpen() const { return m_pFile != nullptr; }
+    // Bytes in the file so far (compressed), and records' bytes given (as format 4 lays them out).
     uint64_t Size() const { return m_nSize; }
+    uint64_t RecordBytes() const { return m_nRecordBytes; }
 
 private:
+    void Compress(bool bEnd);
     FILE * m_pFile = nullptr;
     uint64_t m_nSize = 0;
+    uint64_t m_nRecordBytes = 0;
+    void * m_pZstd = nullptr;
+    std::vector<uint8_t> m_aPending;   // records not yet compressed
+    std::vector<uint8_t> m_aOut;       // compressed bytes
+    Bytes m_tDelta;                    // a delta being stored
+    LogState * m_pState = nullptr;
 };
 
 struct LogRecord {
@@ -164,5 +232,10 @@ struct LogRecord {
 // Reads a whole log. False (with sError) when it is not a log or its header is cut short; a log with
 // no end record is read up to its last whole record and marked truncated (pHeader->bTruncated).
 bool ReadLog(const std::string & sPath, LogHeader * pHeader, std::vector<LogRecord> * pRecords, std::string * psError);
+
+// Rewrites a log of any format the reader takes in the current one, keeping its records version and
+// its records; a log cut short stays cut short. Then reads the new log back and checks that it
+// holds the same header and records, byte for byte. psReport: sizes and what was checked.
+bool ConvertLog(const std::string & sFrom, const std::string & sTo, std::string * psReport, std::string * psError);
 
 }  // namespace Replay

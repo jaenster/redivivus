@@ -151,8 +151,9 @@ RR_API void rr_file_write(rr_recorder * r, const char * name, const void * bytes
 RR_API void rr_unwritten(rr_recorder * r, uint32_t site, const void * bytes, uint32_t size);
 RR_API void rr_close(rr_recorder * r);
 
-/* What has been written: frames (deltas), bytes, and the last walk's objects and unresolved
- * pointers (functions the host did not know included). */
+/* What has been written: frames (deltas), bytes in the log file so far (compressed, up to the
+ * last frame's flush), and the last walk's objects and unresolved pointers (functions the host
+ * did not know included). */
 typedef struct rr_stats {
     uint32_t frames;
     uint64_t bytes;

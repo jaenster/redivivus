@@ -884,7 +884,8 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a game restored from a log runs on w
     }
 }
 
-// The byte offsets where each record of a log ends (the header first), read as ReplayLog.h lays it out.
+// The byte offsets where each record of a format 4 log ends (the header first), read as
+// ReplayLog.h lays it out.
 static std::vector<std::pair<Replay::Tag, size_t>> RecordEnds(const std::vector<uint8_t> & a, size_t * pnHeader) {
     Replay::Reader r(a);
     r.Raw(8);
@@ -912,6 +913,33 @@ static std::vector<std::pair<Replay::Tag, size_t>> RecordEnds(const std::vector<
     return out;
 }
 
+// A log's header and records as a format 4 writer laid them out (the format before compression).
+static std::vector<uint8_t> Format4(const Replay::LogHeader & h, const std::vector<Replay::LogRecord> & a) {
+    Replay::Bytes b;
+    b.Raw("D2RPLAY", 8);
+    b.U32(4);
+    b.U64(h.nSchemaHash);
+    b.U32((uint32_t)h.aRecordNames.size());
+    for (const std::string & s : h.aRecordNames) {
+        b.Str(s);
+    }
+    b.U32((uint32_t)h.aConfig.size());
+    for (const auto & kv : h.aConfig) {
+        b.Str(kv.first);
+        b.Str(kv.second);
+    }
+    b.U32((uint32_t)h.sSchemaDesc.size());
+    b.Raw(h.sSchemaDesc.data(), h.sSchemaDesc.size());
+    for (const Replay::LogRecord & r : a) {
+        b.U8((uint8_t)r.eTag);
+        b.U32((uint32_t)r.aPayload.size());
+        b.Raw(r.aPayload.data(), r.aPayload.size());
+    }
+    b.U8((uint8_t)Replay::Tag::End);
+    b.U32(0);
+    return b.a;
+}
+
 static bool WriteBytes(const std::string & sPath, const std::vector<uint8_t> & a, size_t n) {
     FILE * f = fopen(sPath.c_str(), "wb");
     if (!f) {
@@ -922,20 +950,10 @@ static bool WriteBytes(const std::string & sPath, const std::vector<uint8_t> & a
     return bOk;
 }
 
-// A recorder whose process exits without closing the log, or is killed, leaves no end record: the
-// log is read to its last whole record, marked truncated, and replays to its last whole frame.
-TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log cut short is read as truncated and replays to its last whole frame") {
-    ENGINE_TEST_REQUIRE_DATA();
-    TreeHostScope tHost;
-    uint32_t nFrames = 0;
-    uint64_t nBytes = 0;
-    SessionTrace t;
-    const std::string sLog = Record(&nFrames, &nBytes, &t, "whole");
-    REQUIRE(!sLog.empty());
+static std::vector<uint8_t> ReadBytes(const std::string & sPath) {
     std::vector<uint8_t> a;
-    {
-        FILE * f = fopen(sLog.c_str(), "rb");
-        REQUIRE(f != nullptr);
+    FILE * f = fopen(sPath.c_str(), "rb");
+    if (f) {
         uint8_t buf[65536];
         size_t n;
         while ((n = fread(buf, 1, sizeof(buf), f)) > 0) {
@@ -943,77 +961,151 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log cut short is read as truncated
         }
         fclose(f);
     }
-    size_t nHeader = 0;
-    const auto aEnds = RecordEnds(a, &nHeader);
-    REQUIRE(!aEnds.empty());
-    CHECK(aEnds.back().first == Replay::Tag::End);
-    CHECK(aEnds.back().second == a.size());
-    // The end of the 100th frame (its delta), and of the records of the 101st before its delta.
+    return a;
+}
+
+namespace {
+// The log's size after each frame's flush, kept past the recorder's end (it lives inside Record).
+std::vector<uint64_t> gaFlushedAt;
+struct FlushSizeRecorder : TreeRecorder {
+    bool Open(const std::string & sPath) {
+        gaFlushedAt.clear();
+        return TreeRecorder::Open(sPath);
+    }
+    void EndFrame(const ::SGAMEDATA * pGame) {
+        TreeRecorder::EndFrame(pGame);
+        gaFlushedAt.push_back(r.LogBytes());
+    }
+};
+
+uint32_t PlayerFrames(const std::string & sLog) {
+    Replay::Player p;
+    std::string sError;
+    REQUIRE_MESSAGE(p.Open(sLog, &sError), sError);
+    CHECK(p.Truncated());
+    MESSAGE("replay: " << p.Header().sTruncated);
+    Replay::FrameInputs in;
+    uint32_t n = 0;
+    while (p.NextFrame(&in)) {
+        n++;
+    }
+    return n;
+}
+}  // namespace
+
+// A recorder whose process exits without closing the log, or is killed, leaves no end record: the
+// log is read to its last whole record, marked truncated, and replays to its last whole frame. The
+// current format is compressed with a flush at each frame's end, so a cut leaves the frames up to
+// the last flush; a log of format 4 (written here from the same records) can be cut anywhere.
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log cut short is read as truncated and replays to its last whole frame") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    uint32_t nFrames = 0;
+    uint64_t nBytes = 0;
+    SessionTrace t;
+    const std::string sLog = Record<FlushSizeRecorder>(&nFrames, &nBytes, &t, "whole");
+    REQUIRE(!sLog.empty());
+    Replay::LogHeader hWhole;
+    std::vector<Replay::LogRecord> aWhole;
+    {
+        std::string sError;
+        REQUIRE_MESSAGE(Replay::ReadLog(sLog, &hWhole, &aWhole, &sError), sError);
+        CHECK_FALSE(hWhole.bTruncated);
+        CHECK(hWhole.nFormat == Replay::kLogVersion);
+    }
+    const std::vector<uint8_t> a = ReadBytes(sLog);
+    REQUIRE(gaFlushedAt.size() == (size_t)kFrames);
+    CHECK(gaFlushedAt.back() < a.size());
+    // The 100th frame's delta.
     constexpr uint32_t kWhole = 100;
-    size_t nDelta = 0, nAt = 0, nCut = 0;
-    for (size_t i = 0; i < aEnds.size(); i++) {
-        if (aEnds[i].first == Replay::Tag::Delta && ++nDelta == kWhole) {
+    size_t nDelta = 0, nAt = 0;
+    for (size_t i = 0; i < aWhole.size(); i++) {
+        if (aWhole[i].eTag == Replay::Tag::Delta && ++nDelta == kWhole) {
             nAt = i;
             break;
         }
     }
     REQUIRE(nAt > 0);
+    auto CheckPrefix = [&](const std::vector<Replay::LogRecord> & b) {
+        REQUIRE(b.size() == nAt + 1);
+        for (size_t i = 0; i < b.size(); i++) {
+            if (b[i].eTag != aWhole[i].eTag || b[i].aPayload != aWhole[i].aPayload) {
+                FAIL_CHECK("record " << i << " differs from the whole log's");
+                break;
+            }
+        }
+    };
+    // The current format, cut at the 100th frame's flush and 3 bytes into the next frame's.
+    const std::string sFlush = LogPath("cut-flush"), sFlushInside = LogPath("cut-flush-inside");
+    REQUIRE(WriteBytes(sFlush, a, (size_t)gaFlushedAt[kWhole - 1]));
+    REQUIRE(WriteBytes(sFlushInside, a, (size_t)gaFlushedAt[kWhole - 1] + 3));
+    for (const std::string & s : {sFlush, sFlushInside}) {
+        Replay::LogHeader h;
+        std::vector<Replay::LogRecord> aRecords;
+        std::string sError;
+        REQUIRE_MESSAGE(Replay::ReadLog(s, &h, &aRecords, &sError), sError);
+        CHECK(h.bTruncated);
+        CHECK_MESSAGE(h.sTruncated.find("cut short") != std::string::npos, h.sTruncated);
+        CheckPrefix(aRecords);
+    }
+    CHECK(PlayerFrames(sFlush) == kWhole);
+    // Format 4: the end of the 100th frame (its delta), and of the records of the 101st before its
+    // delta.
+    const std::vector<uint8_t> a4 = Format4(hWhole, aWhole);
+    size_t nHeader = 0;
+    const auto aEnds = RecordEnds(a4, &nHeader);
+    REQUIRE(aEnds.size() == aWhole.size() + 1);
+    CHECK(aEnds.back().first == Replay::Tag::End);
+    CHECK(aEnds.back().second == a4.size());
+    CHECK(aEnds[nAt].first == Replay::Tag::Delta);
+    size_t nCut = 0;
     for (size_t i = nAt + 1; i < aEnds.size() && aEnds[i].first != Replay::Tag::Delta; i++) {
         nCut = aEnds[i].second;
     }
     REQUIRE(nCut > aEnds[nAt].second);
     const std::string sBoundary = LogPath("cut-boundary"), sInside = LogPath("cut-inside");
     // At a record boundary inside frame 101 (its tick and inputs, no delta), and inside a record.
-    REQUIRE(WriteBytes(sBoundary, a, nCut));
-    REQUIRE(WriteBytes(sInside, a, aEnds[nAt].second + 3));
+    REQUIRE(WriteBytes(sBoundary, a4, nCut));
+    REQUIRE(WriteBytes(sInside, a4, aEnds[nAt].second + 3));
     {
         Replay::LogHeader h;
         std::vector<Replay::LogRecord> aRecords;
         std::string sError;
-        REQUIRE_MESSAGE(Replay::ReadLog(sLog, &h, &aRecords, &sError), sError);
-        CHECK_FALSE(h.bTruncated);
-        aRecords.clear();
         REQUIRE_MESSAGE(Replay::ReadLog(sInside, &h, &aRecords, &sError), sError);
+        CHECK(h.nFormat == 4);
         CHECK(h.bTruncated);
         CHECK_MESSAGE(h.sTruncated.find("cut short") != std::string::npos, h.sTruncated);
-        CHECK(aRecords.size() == nAt + 1);
-        // Not a log at all, or a header cut short: still an error.
+        CheckPrefix(aRecords);
+        // Not a log at all, or a header cut short: still an error, in either format.
+        REQUIRE(WriteBytes(sInside + ".h", a4, nHeader - 2));
+        CHECK_FALSE(Replay::ReadLog(sInside + ".h", &h, &aRecords, &sError));
         REQUIRE(WriteBytes(sInside + ".h", a, nHeader - 2));
         CHECK_FALSE(Replay::ReadLog(sInside + ".h", &h, &aRecords, &sError));
         remove((sInside + ".h").c_str());
     }
-    // The cut at a record boundary: the player stops after frame 100.
-    {
-        Replay::Player p;
-        std::string sError;
-        REQUIRE_MESSAGE(p.Open(sBoundary, &sError), sError);
-        CHECK(p.Truncated());
-        MESSAGE("replay: " << p.Header().sTruncated);
-        Replay::FrameInputs in;
-        uint32_t n = 0;
-        while (p.NextFrame(&in)) {
-            n++;
+    // The format 4 cut at a record boundary: the player stops after frame 100.
+    CHECK(PlayerFrames(sBoundary) == kWhole);
+    // The cuts inside a record: replayed in a restored game, 100 frames, each as clean as the whole log's.
+    for (const std::string & s : {sInside, sFlushInside}) {
+        CAPTURE(s);
+        ReplayRun x = Play(s, "replay-cut", -1, nullptr);
+        CHECK(x.aResults.size() == (size_t)kWhole);
+        uint32_t nClean = 0;
+        std::string sFirst;
+        for (const Replay::FrameResult & y : x.aResults) {
+            const bool bClean = Replay::Clock::Available() ? y.Green() : (!y.tState.bShape && !y.nPacketMismatches && Others(y).empty());
+            if (bClean) {
+                nClean++;
+            } else if (sFirst.empty()) {
+                sFirst = y.Report(20);
+            }
         }
-        CHECK(n == kWhole);
+        CHECK_MESSAGE(nClean == kWhole, sFirst);
+        CHECK(x.bClosed);
     }
-    // The cut inside a record: replayed in a restored game, 100 frames, each as clean as the whole log's.
-    ReplayRun x = Play(sInside, "replay-cut", -1, nullptr);
-    CHECK(x.aResults.size() == (size_t)kWhole);
-    uint32_t nClean = 0;
-    std::string sFirst;
-    for (const Replay::FrameResult & y : x.aResults) {
-        const bool bClean = Replay::Clock::Available() ? y.Green() : (!y.tState.bShape && !y.nPacketMismatches && Others(y).empty());
-        if (bClean) {
-            nClean++;
-        } else if (sFirst.empty()) {
-            sFirst = y.Report(20);
-        }
+    for (const std::string & s : {sBoundary, sInside, sFlush, sFlushInside, sLog}) {
+        remove(s.c_str());
     }
-    CHECK_MESSAGE(nClean == kWhole, sFirst);
-    CHECK(x.bClosed);
-    remove(sBoundary.c_str());
-    remove(sInside.c_str());
-    remove(sLog.c_str());
 }
 
 namespace {

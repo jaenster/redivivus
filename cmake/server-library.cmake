@@ -160,6 +160,27 @@ if(D2_SERVER_LIB_SETUP)
         target_link_options(redivivus_drlg_test PRIVATE "LINKER:-no_fixup_chains")
     endif()
 
+    # zstd (3rdparty/zstd, BSD licence): the replay log's compression (Redivivus/Replay/ReplayLog.h).
+    # Optimised whatever the build type: an unoptimised zstd makes reading a long log slow.
+    file(GLOB _zstd_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false
+        "${CMAKE_SOURCE_DIR}/3rdparty/zstd/common/*.c"
+        "${CMAKE_SOURCE_DIR}/3rdparty/zstd/compress/*.c"
+        "${CMAKE_SOURCE_DIR}/3rdparty/zstd/decompress/*.c")
+    add_library(redivivus_zstd STATIC EXCLUDE_FROM_ALL ${_zstd_sources})
+    target_compile_definitions(redivivus_zstd PRIVATE ZSTD_DISABLE_ASM=1 XXH_NAMESPACE=ZSTD_)
+    target_compile_options(redivivus_zstd PRIVATE -O2 -w)
+    # Rewrites a replay log in the current format and checks it reads back the same
+    # (Replay::ConvertLog): redivivus_replay_convert <from> <to>.
+    add_executable(redivivus_replay_convert EXCLUDE_FROM_ALL
+        "${CMAKE_SOURCE_DIR}/Redivivus/Replay/convert/ReplayConvert.cpp"
+        "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayLog.cpp")
+    target_compile_features(redivivus_replay_convert PRIVATE cxx_std_17)
+    target_include_directories(redivivus_replay_convert PRIVATE "${CMAKE_SOURCE_DIR}")
+    target_link_libraries(redivivus_replay_convert PRIVATE redivivus_zstd)
+    if(WIN32)
+        target_link_options(redivivus_replay_convert PRIVATE -static -static-libgcc -static-libstdc++)
+    endif()
+
     # ---- the engine tests: doctest cases on the engine's own tables (test/engine) ----
     # The cases sit in test/engine and, filed by the module they test, its subdirectories.
     file(GLOB_RECURSE _engine_test_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SERVER_LIB_DIR}/test/engine/*.cpp")
@@ -182,7 +203,7 @@ if(D2_SERVER_LIB_SETUP)
             "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
         set_property(TARGET redivivus_engine_test PROPERTY COMPILE_OPTIONS "${_engine_test_opts}")
     endif()
-    target_link_libraries(redivivus_engine_test PRIVATE redivivus_server_a)
+    target_link_libraries(redivivus_engine_test PRIVATE redivivus_server_a redivivus_zstd)
     if(APPLE)
         target_link_options(redivivus_engine_test PRIVATE "LINKER:-no_fixup_chains")
     elseif(NOT WIN32)
@@ -257,6 +278,7 @@ if(D2_SERVER_LIB_SETUP)
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/generated/ReplayFunctions.gen.cpp")
         cmake_language(CALL ${D2_SERVER_LIB_SETUP} redivivus_recorder)
         target_include_directories(redivivus_recorder PRIVATE "${CMAKE_SOURCE_DIR}")
+        target_link_libraries(redivivus_recorder PRIVATE redivivus_zstd)
         set_target_properties(redivivus_recorder PROPERTIES PREFIX "" OUTPUT_NAME redivivus_recorder)
         target_link_options(redivivus_recorder PRIVATE -static -static-libgcc -static-libstdc++)
         # The engine test records a session through it too (replay_test.cpp), from beside the exe.
