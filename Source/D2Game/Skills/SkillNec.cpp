@@ -776,7 +776,7 @@ BOOL __fastcall SrvDoFuncCastConvertAoE(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       pGameArg.eSkill = eSkill;
       pGameArg.nSkillLvl = nSkillLvl;
       pGameArg.bUpdateAnimRate = 0;
-      for (iAuraStatIdx = 1; iAuraStatIdx < 6; iAuraStatIdx++) {
+      for (iAuraStatIdx = 1; iAuraStatIdx < (int)_countof(pSkillsTxt->aurastat); iAuraStatIdx++) {
         wCurAuraStatId = pSkillsTxt->aurastat[iAuraStatIdx];
         if (wCurAuraStatId < 0 || (int)wCurAuraStatId >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
           pGameArg.anStatIds[iAuraStatIdx] = -1;
