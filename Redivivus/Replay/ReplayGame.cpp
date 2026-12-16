@@ -3,6 +3,7 @@
 // The game's side of a replay (ReplayGame.h): the asset keys of the process-wide data a game
 // points into, emptying a new game, and building one from frame zero.
 #include "Redivivus/Replay/ReplayGame.h"
+#include "Redivivus/Replay/ReplayStale.h"
 #include "Redivivus/Replay/ReplayTreeHost.h"
 #include "Redivivus/Replay/ReplayUnwritten.h"
 
@@ -23,6 +24,7 @@
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
+#include "Source/D2Common/StaleRead.h"
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Game/Game/Arena.h"
 #include "Source/D2Game/Game/Clients.data.h"
@@ -88,6 +90,10 @@ namespace {
 // The game's unwritten-memory hook, which the recorder and the player point at themselves
 // (ReplayUnwritten.h): given to them when this file is linked, which every build with the game is.
 [[maybe_unused]] const bool gbUnwrittenSlot = (Unwritten::gppfnSlot = &D2Game::gpfnUnwrittenHook, true);
+
+// The game's unit lifetime and stale-read hooks, which the player points at itself (ReplayStale.h).
+[[maybe_unused]] const bool gbStaleSlots =
+    (Stale::gppfnLifetimeSlot = &D2Common::gpfnUnitLifetimeHook, Stale::gppfnReadSlot = &D2Common::gpfnStaleReadHook, true);
 
 // ---------- assets ----------
 

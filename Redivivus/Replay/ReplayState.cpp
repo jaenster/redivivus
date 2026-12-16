@@ -1353,6 +1353,7 @@ CompareResult Compare(const Schema & tSchema, const std::vector<Object> & aRecOb
         if (x.nId == kStaleNowhereId) {
             const uintptr_t v = (uintptr_t)StaleNowhere();
             memcpy((void *)x.nAddr, &v, sizeof(v));
+            r.aStaleWrites.emplace_back(x.nAddr, v);
         } else if (x.nId == kStaleUnitId) {
             // The live unit of that type and GUID: the walk reached every unit in the game's table.
             uintptr_t v = 0;
@@ -1369,12 +1370,14 @@ CompareResult Compare(const Schema & tSchema, const std::vector<Object> & aRecOb
             }
             if (v) {
                 memcpy((void *)x.nAddr, &v, sizeof(v));
+                r.aStaleWrites.emplace_back(x.nAddr, v);
             } else {
                 r.nStaleNotFound++;
             }
         } else if (x.nId < nUpTo) {
             const uintptr_t v = tLive.aObjects[x.nId].nAddr + x.nOffset;
             memcpy((void *)x.nAddr, &v, sizeof(v));
+            r.aStaleWrites.emplace_back(x.nAddr, v);
         } else {
             r.nStaleNotFound++;
         }

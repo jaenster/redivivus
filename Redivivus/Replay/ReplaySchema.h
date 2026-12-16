@@ -114,7 +114,9 @@ struct FieldDesc {
     // GUID the recording names) and counted in CompareResult::nStale,
     // not compared. Where the recording names nothing and ours an object (ours reused the address,
     // 1.14d did not), the live pointer is pointed at an address no object has (Replay::StaleNowhere),
-    // which the address compare finds nowhere, as 1.14d's did; counted too. A scalar with Label::Unread takes 2 as well
+    // which the address compare finds nowhere, as 1.14d's did; counted too. That holds only while
+    // nothing reads through the pointer: a reader that does is marked in the game and a replay
+    // reports its read as red where the pointer holds a freed or another object (ReplayStale.h). A scalar with Label::Unread takes 2 as well
     // (`unread unread_if=`): left out only in a record whose condition holds.
     uint8_t bUnread;
     // OwnArray of pointers (not walked): only the first tUsed elements hold state; the slots past

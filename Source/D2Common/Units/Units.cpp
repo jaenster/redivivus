@@ -22,6 +22,14 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Waypoints.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Common/StaleRead.h"
+
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// Host builds only (Source/D2Common/StaleRead.h): null unless a replay runs.
+void (*D2Common::gpfnUnitLifetimeHook)(const void * pUnit, int bAlive) = nullptr;
+void (*D2Common::gpfnStaleReadHook)(const char * szField, const char * szReader, const void * pOwner, const void * const * ppSlot,
+    uint32_t nType, uint32_t nGuid) = nullptr;
+#endif
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -420,6 +428,7 @@ D2UnitStrc * __stdcall AllocUnit(D2PoolManagerStrc * pMemory, eD2UnitType eUnitT
         }
     }
 
+    D2_UNIT_LIFETIME(pUnit, 1);
     return pUnit;
 }
 
@@ -429,6 +438,7 @@ void __stdcall Free(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return;
     }
+    D2_UNIT_LIFETIME(pUnit, 0);
 
     Stats::StatsEx::FreeStatListMemory(pUnit);
     Skills::FreeSkillList(pUnit);

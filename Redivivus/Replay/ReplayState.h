@@ -42,6 +42,7 @@
 #include <stdint.h>
 
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "Redivivus/Replay/ReplaySchema.h"
@@ -156,6 +157,9 @@ struct CompareResult {
     uint32_t nStaleOther = 0;
     uint32_t nStaleDangling = 0;
     uint32_t nStaleNotFound = 0;
+    // The stale pointers so pointed: the slot and the address written there (ReplayStale.h tells a
+    // read through one of them from a read through ours).
+    std::vector<std::pair<uintptr_t, uintptr_t>> aStaleWrites;
     bool bShape = false;           // the object set or a pointer differs
     std::string sShape;            // what differs in the object set
     std::vector<Mismatch> aMismatches;  // the first nMaxReport

@@ -237,6 +237,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Common/StaleRead.h"
 
 namespace D2Game::Monster::AI {
 
@@ -1342,6 +1343,7 @@ static BOOL __stdcall sCheckSwitchTarget(D2UnitStrc * * ppUnit, int * pDistance,
         pDynamicPath = pUnit->pPath.pDynamicPath;
         nSavedPathType = D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);
         pPrevTarget = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath);
+        D2_STALE_TARGET_READ("sCheckSwitchTarget", pDynamicPath);  // the restore below reads its type and GUID
         nPathSP1X = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
         nPathSP1Y = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
         D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pSwitchTarget);

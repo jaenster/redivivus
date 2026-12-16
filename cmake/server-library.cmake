@@ -271,6 +271,7 @@ if(D2_SERVER_LIB_SETUP)
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayMigrate.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplaySchemaDesc.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplaySession.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayStale.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayState.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayWidth.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/generated/ReplaySchema.gen.cpp"

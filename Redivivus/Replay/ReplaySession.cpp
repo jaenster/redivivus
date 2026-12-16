@@ -93,6 +93,21 @@ void RecordUnwritten(uint32_t nSite, void * pBase, uint32_t nSize, uint32_t, uin
     }
 }
 
+Player * gpStalePlayer = nullptr;
+
+void StaleLifetimeHook(const void * pUnit, int bAlive) {
+    if (gpStalePlayer && pUnit) {
+        gpStalePlayer->Stale().Lifetime(pUnit, bAlive != 0);
+    }
+}
+
+void StaleReadHook(const char * szField, const char * szReader, const void * pOwner, const void * const * ppSlot, uint32_t nType,
+    uint32_t nGuid) {
+    if (gpStalePlayer && ppSlot) {
+        gpStalePlayer->Stale().Read(szField, szReader, pOwner, ppSlot, nType, nGuid);
+    }
+}
+
 void ServeUnwrittenHook(uint32_t nSite, void * pBase, uint32_t nSize, uint32_t nFrom, uint32_t nTo) {
     if (gpUnwrittenPlayer && pBase) {
         gpUnwrittenPlayer->ServeUnwritten(nSite, pBase, nSize, nFrom, nTo);
@@ -409,6 +424,22 @@ void Recorder::End() {
 Player::~Player() {
     StopClock();
     StopUnwritten();
+    StopStale();
+}
+
+void Player::StopStale() {
+    if (m_bStaleHooks) {
+        if (Stale::gppfnLifetimeSlot && *Stale::gppfnLifetimeSlot == StaleLifetimeHook) {
+            *Stale::gppfnLifetimeSlot = nullptr;
+        }
+        if (Stale::gppfnReadSlot && *Stale::gppfnReadSlot == StaleReadHook) {
+            *Stale::gppfnReadSlot = nullptr;
+        }
+        if (gpStalePlayer == this) {
+            gpStalePlayer = nullptr;
+        }
+        m_bStaleHooks = false;
+    }
 }
 
 void Player::StopUnwritten() {
@@ -635,6 +666,9 @@ std::string FrameResult::Report(uint32_t nMax) const {
             s += "frame " + std::to_string(nGameFrame) + ": note: the reads not made returned to " + sClockLeftCallers + "\n";
         }
     }
+    for (const StaleRead & x : aStaleReads) {
+        s += "frame " + std::to_string(x.nFrame) + ": error: stale read: " + x.Text() + "\n";
+    }
     if (nUnwrittenMismatches || nUnwrittenLeft) {
         snprintf(sz, sizeof(sz), "frame %u: error: unwritten memory asked for out of order %u, logged and not asked for %u\n", nGameFrame,
             nUnwrittenMismatches, nUnwrittenLeft);
@@ -802,6 +836,17 @@ FrameResult Player::FrameZero(const void * pGame, bool bResync) {
     FrameResult r;
     r.nGameFrame = m_nFrameZeroGameFrame;
     r.tState = CompareLive(m_tLive, bResync);
+    // From here on the game reports its reads through stale pointers (ReplayStale.h).
+    StopStale();
+    m_tStale = StaleReads(GeneratedSchema().pfnUnitKey);
+    m_tStale.Frame(m_nFrameZeroGameFrame);
+    m_tStale.Compared(r.tState.aStaleWrites);
+    if (Stale::gppfnLifetimeSlot && Stale::gppfnReadSlot) {
+        m_bStaleHooks = true;
+        gpStalePlayer = this;
+        *Stale::gppfnLifetimeSlot = StaleLifetimeHook;
+        *Stale::gppfnReadSlot = StaleReadHook;
+    }
     return r;
 }
 
@@ -833,6 +878,7 @@ bool Player::NextFrame(FrameInputs * pInputs) {
             }
             bTick = true;
             m_nFrame = pInputs->nGameFrame = r.U32();
+            m_tStale.Frame(m_nFrame);
             pInputs->aShared = std::move(aShared);
             aShared.clear();
             pInputs->aOutside = std::move(aOutside);
@@ -944,6 +990,7 @@ FrameResult Player::EndFrame(const void * pGame, const std::vector<PacketOut> & 
     res.nClockMismatches = m_nClockMismatches;
     res.nClockLeft = (uint32_t)m_aClock.size();
     res.sClockFirst = m_sClockFirst;
+    res.aStaleReads = m_tStale.Take();
     // The reads not made are the last ones logged (the log serves them in order).
     char szCaller[16];
     for (size_t i = m_aClockCallers.size() - (m_aClock.size() < m_aClockCallers.size() ? m_aClock.size() : m_aClockCallers.size());
@@ -974,6 +1021,7 @@ FrameResult Player::EndFrame(const void * pGame, const std::vector<PacketOut> & 
     w.bPaths = true;
     m_tLive = Take(GeneratedSchema(), pGame, w);
     res.tState = CompareLive(m_tLive, bResync);
+    m_tStale.Compared(res.tState.aStaleWrites);
     // Outgoing packets, in order.
     char sz[200];
     const size_t nOut = aOutgoing.size() > m_aExpectedOut.size() ? aOutgoing.size() : m_aExpectedOut.size();

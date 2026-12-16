@@ -54,6 +54,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Common/StaleRead.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2DynamicPathStrc) == 0x200, "D2DynamicPathStrc is 0x200 bytes on x86");
 
 #ifndef RECON_FPTD_D2PathTypeFunc
@@ -1489,6 +1490,7 @@ static uint32_t sBuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
 
     pDynamicPath->nPathPointIndex = 0;
 
+    D2_STALE_TARGET_READ("sBuildDirectPathToTarget", pDynamicPath);
     if (pDynamicPath->pTargetUnit) {
       pDynamicPath->tTargetCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
       pDynamicPath->tTargetCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
@@ -1649,6 +1651,7 @@ static int32_t sCalcMissilePath(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * p
 static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
+    D2_STALE_TARGET_READ("AimAtDoorSide", pDynamicPath);
     if (!Units::IsDoor(pTargetUnit)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x215);
       exit(-1);
@@ -1677,6 +1680,7 @@ static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
 static uint8_t sResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t nDistMax) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
+    D2_STALE_TARGET_READ("sResolveTargetPosition", pDynamicPath);
     if (!pTargetUnit) {
       return 1;
     }
@@ -1745,6 +1749,7 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit
     }
 
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
+    D2_STALE_TARGET_READ("CalcPath", pDynamicPath);
     pDynamicPath->eCollisionFlag = 0;
     if (pTargetUnit) {
       if (!Units::GetXPosFromDynamicPathUnit(pTargetUnit) || !Units::GetYPosFromDynamicPathUnit(pTargetUnit)) {

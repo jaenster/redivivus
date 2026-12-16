@@ -37,6 +37,7 @@
 
 #include "Redivivus/Replay/ReplayLog.h"
 #include "Redivivus/Replay/ReplayMigrate.h"
+#include "Redivivus/Replay/ReplayStale.h"
 #include "Redivivus/Replay/ReplayState.h"
 #include "Redivivus/Replay/ReplayWidth.h"
 
@@ -205,9 +206,12 @@ struct FrameResult {
     uint32_t nUnwrittenMismatches = 0;  // the game asked at a site or size the next record is not for
     uint32_t nUnwrittenLeft = 0;        // logged records the game never asked for
     std::string sUnwrittenFirst;        // the first mismatch, and what was logged next
+    // Reads through a stale-labelled pointer that held a freed or another object (ReplayStale.h),
+    // since the last frame's compare.
+    std::vector<StaleRead> aStaleReads;
     bool Green() const {
         return tState.nFields == 0 && !tState.bShape && !nPacketMismatches && !nClockMismatches && !nClockLeft && !nUnwrittenMismatches &&
-            !nUnwrittenLeft;
+            !nUnwrittenLeft && aStaleReads.empty();
     }
     std::string Report(uint32_t nMax) const;
 };
@@ -261,6 +265,9 @@ public:
     bool ServesUnwritten() const { return m_bServeUnwritten; }
     // The game's hook asking for the next record (ReplayUnwritten.h).
     void ServeUnwritten(uint32_t nSite, void * pBase, uint32_t nSize, uint32_t nFrom, uint32_t nTo);
+    // The reads through stale pointers (ReplayStale.h): the game's hooks report here from FrameZero
+    // until this player is destroyed, in a build with the game.
+    StaleReads & Stale() { return m_tStale; }
 
     // The files the recording wrote in the frame NextFrame returned (kFileWrite: the character
     // saves), in order. Not part of the frame's compare: the host compares them with what its
@@ -272,6 +279,7 @@ public:
 private:
     void StopClock();
     void StopUnwritten();
+    void StopStale();
     CompareResult CompareLive(const Snapshot & tLive, bool bResync);
 
     LogHeader m_tHeader;
@@ -303,6 +311,8 @@ private:
     std::string m_sClockFirst;
     uint32_t m_nFrame = 0;
     uint32_t m_nFrameZeroGameFrame = 0;
+    StaleReads m_tStale{nullptr};
+    bool m_bStaleHooks = false;
     const LogRecord * m_pDelta = nullptr;
 };
 

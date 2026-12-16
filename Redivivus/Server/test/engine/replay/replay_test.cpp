@@ -30,12 +30,14 @@
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
+#include "Source/D2Common/Drlg/Path.h"
 #include "Source/D2Common/Drlg/D2DrlgGridStrc.h"
 #include "Source/D2Common/Drlg/RoomTile.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Common/Seed.h"
 #include "Source/D2Common/Stats/StatsEx.h"
+#include "Source/D2Common/StaleRead.h"
 #include "Source/D2Common/Units/Units.h"
 #include "Source/D2Game/Game/CCmd.h"
 #include "Source/D2Game/Game/Clients.h"
@@ -2076,6 +2078,7 @@ struct OriginalGame {
     uint32_t nFrames = 0;
     uint32_t nGreen = 0;
     uint32_t nFirstRed = 0;
+    uint32_t nStaleReads = 0;  // reads through a stale-labelled pointer (Replay::StaleRead), each red
     bool bFrameZeroGreen = false;
     uint32_t nSavesRecorded = 0;
     uint32_t nSavesWritten = 0;
@@ -2190,6 +2193,7 @@ OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
         const std::vector<Replay::PacketOut> aOut = s.Flush(tNet);
         const Replay::FrameResult r = p.EndFrame(s.pGame, aOut, false);
         g.nFrames++;
+        g.nStaleReads += (uint32_t)r.aStaleReads.size();
         nPacketMasked += r.nPacketMasked;
         nUnread += r.tState.nUnread;
         nIdentityCells += r.tState.nIdentityCells;
@@ -2244,6 +2248,9 @@ OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
         if (r.tState.bShape) {
             Count(tCauses, "shape: object set or pointer", r.nGameFrame, r.tState.sShape.substr(0, 300));
         }
+        for (const Replay::StaleRead & x : r.aStaleReads) {
+            Count(tCauses, "stale read: " + x.sField + " by " + x.sReader, x.nFrame, x.Text());
+        }
         if (r.nPacketMismatches) {
             Count(tCauses, "packets out", r.nGameFrame, r.sPacketReport.substr(0, 300));
         }
@@ -2282,6 +2289,8 @@ OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
     sSummary += szLine;
     snprintf(szLine, sizeof(szLine), "grid cells holding pointers: %llu compared as identities, %llu not compared (pointer-sized on this target)\n",
         (unsigned long long)nIdentityCells, (unsigned long long)nIdentityCellsSkipped);
+    sSummary += szLine;
+    snprintf(szLine, sizeof(szLine), "stale reads: %u reads through a pointer labelled stale that held a freed or another object\n", g.nStaleReads);
     sSummary += szLine;
     snprintf(szLine, sizeof(szLine), "saves: recorded %u, written %u, equal %u\n", g.nSavesRecorded, g.nSavesWritten, g.nSavesEqual);
     sSummary += szLine + g.sSaves;
@@ -2349,7 +2358,7 @@ struct SessionRun {
 SessionRun ReplaySession(const std::string & sFolder, uint32_t nLimit) {
     SessionRun out;
     const std::vector<std::string> aLogs = Replay::SessionLogs(sFolder);
-    uint32_t nFrames = 0, nGreen = 0, nRecorded = 0, nWritten = 0, nEqual = 0, nGamesEqual = 0;
+    uint32_t nFrames = 0, nGreen = 0, nRecorded = 0, nWritten = 0, nEqual = 0, nGamesEqual = 0, nStaleReads = 0;
     std::string sGames;
     for (size_t i = 0; i < aLogs.size(); i++) {
         fprintf(stderr, "replay session: game %zu of %zu, %s\n", i + 1, aLogs.size(), aLogs[i].c_str());
@@ -2357,6 +2366,7 @@ SessionRun ReplaySession(const std::string & sFolder, uint32_t nLimit) {
         const OriginalGame & g = out.aGames.back();
         nFrames += g.nFrames;
         nGreen += g.nGreen;
+        nStaleReads += g.nStaleReads;
         nRecorded += g.nSavesRecorded;
         nWritten += g.nSavesWritten;
         nEqual += g.nSavesEqual;
@@ -2364,8 +2374,8 @@ SessionRun ReplaySession(const std::string & sFolder, uint32_t nLimit) {
         sGames += "game " + std::to_string(i + 1) + " " + g.sLog + ": " + g.Line() + "\n" + g.sSaves;
     }
     char sz[256];
-    snprintf(sz, sizeof(sz), "session: %zu games, frames %u, green %u; saves recorded %u, written %u, equal %u; games with every save equal %u\n",
-        aLogs.size(), nFrames, nGreen, nRecorded, nWritten, nEqual, nGamesEqual);
+    snprintf(sz, sizeof(sz), "session: %zu games, frames %u, green %u; saves recorded %u, written %u, equal %u; games with every save equal %u; stale reads %u\n",
+        aLogs.size(), nFrames, nGreen, nRecorded, nWritten, nEqual, nGamesEqual, nStaleReads);
     out.sSummary = sGames + sz;
     out.sReport = out.sSummary;
     for (size_t i = 0; i < out.aGames.size(); i++) {
@@ -2903,4 +2913,119 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: memory 1.14d never wrote is logged w
     CHECK(t.t.nCmdArg[1] == 0x7a7a0001);
     CHECK(t.aNode[0] == 0xEE);
     remove(sPath.c_str());
+}
+
+// A read through a pointer the schema labels stale (Redivivus/Replay/ReplayStale.h) is a red finding
+// of its frame. A replay of a short game, and in its first frame a monster's path aims at a unit
+// (type 1, GUID 68) that is then freed, then reallocated as another unit (1/76), and pointed at an
+// address no unit has (where a recording's held none). The game's real reader
+// GetMissileTargetPosition reads through it; the read through the stored unit is no finding, each
+// of the others one, with the field, the reader and the frame. The values are the case's own.
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: a read through a stale pointer is red, with the field, the reader and the frame") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    const std::string sPath = LogPath("stale-read");
+    {
+        Replay::Recorder r;
+        REQUIRE(r.Open(sPath, Config()));
+        Session s;
+        REQUIRE(s.Join("replay-stale"));
+        r.FrameZero(s.pGame, (uint32_t)s.pGame->dwGameFrame, Replay::Game::SharedGlobals());
+        for (int f = 0; f < 2; f++) {
+            r.BeginFrame((uint32_t)s.pGame->dwGameFrame);
+            s.Frame();
+            r.EndFrame(s.pGame, (uint32_t)s.pGame->dwGameFrame);
+        }
+        r.End();
+        CHECK(s.Leave());
+    }
+
+    // A monster at subtile (5000, 4000) and the missile whose path aims at it.
+    D2DynamicPathStrc tTargetPath{};
+    tTargetPath.Coords.tSubtile.nPosX = 5000;
+    tTargetPath.Coords.tSubtile.nPosY = 4000;
+    D2UnitStrc tTarget{};
+    tTarget.eUnitType = UNIT_MONSTER;
+    tTarget.nUnitGUID = 68;
+    tTarget.pPath.pDynamicPath = &tTargetPath;
+    D2UnitStrc tMissile{};
+    tMissile.eUnitType = UNIT_MISSILE;
+    tMissile.nUnitGUID = 900;
+    D2DynamicPathStrc tPath{};
+    tPath.pOwner = &tMissile;
+    tPath.pTargetUnit = &tTarget;
+    tPath.eTargetType = UNIT_MONSTER;
+    tPath.nTargetGUID = 68;
+    D2PathPointStrc tAt{};
+
+    Replay::Player p;
+    std::string sError;
+    REQUIRE_MESSAGE(p.Open(sPath, &sError), sError);
+    Session s;
+    REQUIRE(s.Join("replay-stale2"));
+    CHECK(D2Common::gpfnStaleReadHook == nullptr);
+    p.FrameZero(s.pGame, false);
+    REQUIRE(D2Common::gpfnStaleReadHook != nullptr);
+    REQUIRE(D2Common::gpfnUnitLifetimeHook != nullptr);
+
+    // The game's allocator tells the player: a unit freed by Free is known freed until reallocated.
+    D2UnitStrc * pReal = D2Common::Units::AllocUnit(s.pGame->pMemoryPool, UNIT_OBJECT);
+    REQUIRE(pReal);
+    CHECK(!p.Stale().Freed(pReal));
+    D2Common::Units::Free(pReal);
+    CHECK(p.Stale().Freed(pReal));
+
+    Replay::FrameInputs in;
+    REQUIRE(p.NextFrame(&in));
+    const uint32_t nFrame1 = in.nGameFrame;
+    // The stored unit: no finding.
+    D2Common::Drlg::Path::GetMissileTargetPosition(&tAt, &tPath);
+    CHECK(tAt.nX == 5000);
+    CHECK(tAt.nY == 4000);
+    // Freed: a finding, once a frame however often it is read.
+    D2_UNIT_LIFETIME(&tTarget, 0);
+    D2Common::Drlg::Path::GetMissileTargetPosition(&tAt, &tPath);
+    D2Common::Drlg::Path::GetMissileTargetPosition(&tAt, &tPath);
+    Replay::FrameResult r = p.EndFrame(s.pGame, {}, false);
+    REQUIRE(r.aStaleReads.size() == 1);
+    CHECK(r.aStaleReads[0].nFrame == nFrame1);
+    CHECK(r.aStaleReads[0].sField == "D2DynamicPathStrc.pTargetUnit");
+    CHECK(r.aStaleReads[0].sReader == "GetMissileTargetPosition");
+    CHECK(r.aStaleReads[0].sWhat == "it holds a freed unit (ours); owner unit 3/900");
+    CHECK(!r.Green());
+    CHECK(r.Report(0).find("frame " + std::to_string(nFrame1) +
+                           ": error: stale read: D2DynamicPathStrc.pTargetUnit read through by GetMissileTargetPosition: it holds a freed "
+                           "unit (ours); owner unit 3/900\n") != std::string::npos);
+
+    REQUIRE(p.NextFrame(&in));
+    const uint32_t nFrame2 = in.nGameFrame;
+    // Reallocated at the address as another unit: ours, and then as the recording's (as if this
+    // frame's compare had pointed the slot there; Frame starts the once-a-frame count again).
+    D2_UNIT_LIFETIME(&tTarget, 1);
+    tTarget.nUnitGUID = 76;
+    D2Common::Drlg::Path::GetMissileTargetPosition(&tAt, &tPath);
+    p.Stale().Frame(nFrame2);
+    p.Stale().Compared({{(uintptr_t)&tPath.pTargetUnit, (uintptr_t)&tTarget}});
+    D2Common::Drlg::Path::GetMissileTargetPosition(&tAt, &tPath);
+    // No unit at the address: where the recording's held none (only the hook; nothing to read there).
+    tPath.pTargetUnit = (D2UnitStrc *)Replay::StaleNowhere();
+    D2_STALE_TARGET_READ("CalcPath", &tPath);
+    // A null target is no read.
+    tPath.pTargetUnit = nullptr;
+    D2_STALE_TARGET_READ("CalcPath", &tPath);
+    r = p.EndFrame(s.pGame, {}, false);
+    REQUIRE(r.aStaleReads.size() == 3);
+    CHECK(r.aStaleReads[0].nFrame == nFrame2);
+    CHECK(r.aStaleReads[0].sWhat == "it holds unit 1/76, the record stored 1/68 (ours); owner unit 3/900");
+    CHECK(r.aStaleReads[1].sWhat == "it holds unit 1/76, the record stored 1/68 (the recording's: 1.14d's address held another unit); owner unit 3/900");
+    CHECK(r.aStaleReads[2].sReader == "CalcPath");
+    CHECK(r.aStaleReads[2].sWhat == "the recording's address held no object (1.14d read freed memory); owner unit 3/900");
+    CHECK(!r.Green());
+    CHECK(s.Leave());
+}
+
+// Nothing after the player: the hooks are null again.
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: the stale-read hooks are null outside a replay") {
+    CHECK(D2Common::gpfnStaleReadHook == nullptr);
+    CHECK(D2Common::gpfnUnitLifetimeHook == nullptr);
 }
