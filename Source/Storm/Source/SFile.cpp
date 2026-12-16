@@ -3494,8 +3494,7 @@ int __stdcall EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPr
       *ppArchive = nullptr;
     }
     STORM_CHECK(nArgsValid, szText);
-    // VC8 loads the first byte at +1a and still tests the pointer at +1e.
-    STORM_CHECK(nArgsValid, *(const volatile char*)szText);
+    STORM_CHECK(nArgsValid, *szText);
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
     }
