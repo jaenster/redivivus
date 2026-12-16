@@ -187,6 +187,10 @@ static inline uint32_t _rotr(uint32_t dwValue, int nShift) {
     return (dwValue >> (nShift & 31)) | (dwValue << ((32 - nShift) & 31));
 }
 #endif
+// USER's character step in a single-byte code page: the next byte, or the terminator itself.
+static inline LPSTR CharNextA(LPCSTR lpsz) {
+    return (LPSTR)(*lpsz ? lpsz + 1 : lpsz);
+}
 
 // ---- records (the SDK's layouts) ----
 struct tagPOINT {
