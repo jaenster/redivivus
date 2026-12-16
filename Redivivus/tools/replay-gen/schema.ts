@@ -221,7 +221,7 @@ export function parseSchema(path: string): Schema {
     if ((L.unread || (L.unreadIf && kind !== "unread")) && (WALK_LABELS.includes(kind) || SKIP_LABELS.includes(kind) || kind === "data" || kind === "unread"))
       throw new SchemaError(`line ${line}: unread after a label needs a pointer that is written and not walked (ref, unit, txt, asset, func)`);
     if (L.bytes !== undefined && kind !== "unread") throw new SchemaError(`line ${line}: bytes= needs the scalar label unread`);
-    if (L.stale && (kind !== "ref" || L.unread || L.unreadIf)) throw new SchemaError(`line ${line}: stale needs a ref, without unread`);
+    if (L.stale && ((kind !== "ref" && kind !== "unit") || L.unread || L.unreadIf)) throw new SchemaError(`line ${line}: stale needs a ref or a unit, without unread`);
     if (!note && !SKIP_LABELS.includes(kind)) throw new SchemaError(`line ${line}: ${key} needs its evidence after '#'`);
     s.labels.set(key, L);
   });

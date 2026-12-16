@@ -918,10 +918,12 @@ struct Restore {
 // A stale pointer to point at the recording's object: where the live pointer is, and the object.
 struct Stale {
     uintptr_t nAddr;
-    uint32_t nId;  // kStaleNowhereId: point at StaleNowhere()
+    uint32_t nId;  // kStaleNowhereId: point at StaleNowhere(); kStaleUnitId: the unit nType, nOffset (its GUID)
     uint32_t nOffset;
+    uint32_t nType = 0;
 };
 constexpr uint32_t kStaleNowhereId = 0xFFFFFFFFu;
+constexpr uint32_t kStaleUnitId = 0xFFFFFFFEu;
 const uint8_t kStaleNowhere = 0;
 
 class Differ {
@@ -1173,7 +1175,16 @@ private:
                         memcpy(&nOff, a + 5, sizeof(nOff));
                         m_aStale.push_back(Stale{p + (uintptr_t)i * f.nElemSize, nId, nOff});
                         m_tR.nStale++;
-                    } else if (f.bUnread == 4 && *a == 5 && *b == 1) {
+                    } else if (f.bUnread == 4 && *a == 2 && (*b == 5 || *b == 2) && na >= 9) {
+                        // The same for a unit pointer: the recording names the unit (type, GUID)
+                        // 1.14d's allocator put at the freed address.
+                        m_tR.nStaleOther += *b == 2;
+                        uint32_t nType = 0, nGuid = 0;
+                        memcpy(&nType, a + 1, sizeof(nType));
+                        memcpy(&nGuid, a + 5, sizeof(nGuid));
+                        m_aStale.push_back(Stale{p + (uintptr_t)i * f.nElemSize, kStaleUnitId, nGuid, nType});
+                        m_tR.nStale++;
+                    } else if (f.bUnread == 4 && *a == 5 && (*b == 1 || *b == 2)) {
                         // Stale the other way: 1.14d's address held no object, ours reused it.
                         m_aStale.push_back(Stale{p + (uintptr_t)i * f.nElemSize, kStaleNowhereId, 0});
                         m_tR.nStale++;
@@ -1342,6 +1353,25 @@ CompareResult Compare(const Schema & tSchema, const std::vector<Object> & aRecOb
         if (x.nId == kStaleNowhereId) {
             const uintptr_t v = (uintptr_t)StaleNowhere();
             memcpy((void *)x.nAddr, &v, sizeof(v));
+        } else if (x.nId == kStaleUnitId) {
+            // The live unit of that type and GUID: the walk reached every unit in the game's table.
+            uintptr_t v = 0;
+            for (const Object & o : tLive.aObjects) {
+                uint32_t nType = 0, nGuid = 0;
+                if (tSchema.nUnitRecord < 0 || o.nRecord != (uint16_t)tSchema.nUnitRecord || !tSchema.pfnUnitKey) {
+                    continue;
+                }
+                tSchema.pfnUnitKey((const void *)o.nAddr, &nType, &nGuid);
+                if (nType == x.nType && nGuid == x.nOffset) {
+                    v = o.nAddr;
+                    break;
+                }
+            }
+            if (v) {
+                memcpy((void *)x.nAddr, &v, sizeof(v));
+            } else {
+                r.nStaleNotFound++;
+            }
         } else if (x.nId < nUpTo) {
             const uintptr_t v = tLive.aObjects[x.nId].nAddr + x.nOffset;
             memcpy((void *)x.nAddr, &v, sizeof(v));

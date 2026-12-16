@@ -417,6 +417,106 @@ TEST_CASE("replay: a stale pointer takes the object the recording names") {
     CHECK(r.nStale == 0);
 }
 
+namespace {
+
+// A stale unit pointer: a unit is written as (type, GUID), not as an object index.
+struct UUnit {
+    uint32_t nType;
+    uint32_t nGuid;
+};
+
+struct URoot {
+    UUnit * pUnitA;       // own
+    UUnit * pUnitB;       // own
+    UUnit * pLastTarget;  // unit stale
+};
+
+void UnitKey(const void * p, uint32_t * pnType, uint32_t * pnGuid) {
+    *pnType = static_cast<const UUnit *>(p)->nType;
+    *pnGuid = static_cast<const UUnit *>(p)->nGuid;
+}
+
+// Records: 0 URoot, 1 UUnit (the unit record).
+const FieldDesc kURoot[] = {
+    Fd("pUnitA", offsetof(URoot, pUnitA), sizeof(void *), FieldKind::Pointer, Label::Own, 1, sizeof(UUnit)),
+    Fd("pUnitB", offsetof(URoot, pUnitB), sizeof(void *), FieldKind::Pointer, Label::Own, 1, sizeof(UUnit)),
+    StaleRef(Fd("pLastTarget", offsetof(URoot, pLastTarget), sizeof(void *), FieldKind::Pointer, Label::Unit)),
+};
+const FieldDesc kUUnit[] = {
+    Fd("nType", offsetof(UUnit, nType), 4, FieldKind::Scalar, Label::None),
+    Fd("nGuid", offsetof(UUnit, nGuid), 4, FieldKind::Scalar, Label::None),
+};
+Replay::FieldLayout32 kURoot32[3], kUUnit32[2];
+const Replay::RecordDesc kURecords[] = {
+    {"URoot", (uint32_t)sizeof(URoot), kURoot, 3, 0, kURoot32, (uint32_t)sizeof(URoot)},
+    {"UUnit", (uint32_t)sizeof(UUnit), kUUnit, 2, 0, kUUnit32, (uint32_t)sizeof(UUnit)},
+};
+
+const Replay::Schema & UnitStaleSchema() {
+    static const Replay::Schema s = {kURecords, 2, nullptr, 0, nullptr, 0, 0, 1, 0x5151777733338888ull, nullptr, UnitKey, nullptr, nullptr, 0, 0};
+    return s;
+}
+
+Replay::CompareResult UnitStaleDiff(const Replay::Snapshot & tRec, const URoot & tLive) {
+    const Replay::Snapshot tNow = Replay::Take(UnitStaleSchema(), &tLive, Replay::WalkOptions());
+    return Replay::Compare(UnitStaleSchema(), tRec.aObjects, tRec.aBlobs, tNow, Replay::CompareOptions());
+}
+
+}  // namespace
+
+// The monster path cache keeps its last target's address after that unit is freed (1.14d:
+// sGetPathCount 0x5a6290 compares it by address at 0x5a62bc and never reads through it). The
+// recording names the unit 1.14d's allocator put at the freed address, by type and GUID: the
+// live pointer is pointed at our unit of that type and GUID. A recording that names nothing
+// where ours names a unit takes an address no object has.
+TEST_CASE("replay: a stale unit pointer takes the unit the recording names") {
+    UUnit tA{2, 63}, tB{2, 66};
+    URoot tRoot{&tA, &tB, &tB};
+    const Replay::Snapshot tRec = Replay::Take(UnitStaleSchema(), &tRoot, Replay::WalkOptions());
+    REQUIRE(tRec.aObjects.size() == 3);
+
+    // Live dangling where the recording names unit (2, 66).
+    tRoot.pLastTarget = (UUnit *)(uintptr_t)0x10;
+    Replay::CompareResult r = UnitStaleDiff(tRec, tRoot);
+    CHECK(!r.bShape);
+    CHECK(r.nFields == 0);
+    CHECK(r.nStale == 1);
+    CHECK(r.nStaleNotFound == 0);
+    CHECK(tRoot.pLastTarget == &tB);
+
+    // Live names unit (2, 63): pointed at (2, 66), counted as another unit.
+    tRoot.pLastTarget = &tA;
+    r = UnitStaleDiff(tRec, tRoot);
+    CHECK(!r.bShape);
+    CHECK(r.nStale == 1);
+    CHECK(r.nStaleOther == 1);
+    CHECK(tRoot.pLastTarget == &tB);
+
+    // The recording names a unit no longer in the live game: left as it is, counted not found.
+    tB.nGuid = 67;
+    tRoot.pLastTarget = &tA;
+    r = UnitStaleDiff(tRec, tRoot);
+    CHECK(r.nStale == 1);
+    CHECK(r.nStaleNotFound == 1);
+    CHECK(tRoot.pLastTarget == &tA);
+    tB.nGuid = 66;
+
+    // Recorded dangling, live a unit: pointed at an address that is neither unit.
+    tRoot.pLastTarget = (UUnit *)(uintptr_t)0x10;
+    const Replay::Snapshot tRecDangling = Replay::Take(UnitStaleSchema(), &tRoot, Replay::WalkOptions());
+    tRoot.pLastTarget = &tA;
+    r = UnitStaleDiff(tRecDangling, tRoot);
+    CHECK(!r.bShape);
+    CHECK(r.nStale == 1);
+    CHECK(r.nStaleDangling == 1);
+    CHECK(tRoot.pLastTarget != &tA);
+    CHECK(tRoot.pLastTarget != &tB);
+    CHECK(tRoot.pLastTarget != nullptr);
+    r = UnitStaleDiff(tRecDangling, tRoot);
+    CHECK(!r.bShape);
+    CHECK(r.nStale == 0);
+}
+
 // NPC pool memory 1.14d never writes: bytes 1..3 of bGambling (every access is byte-wide), and
 // nAction of a node of type 1 (its readers are behind the type). The rest is compared.
 TEST_CASE("replay: an unread scalar leaves out only its unread bytes, and only where its condition holds") {

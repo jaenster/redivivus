@@ -106,11 +106,12 @@ struct FieldDesc {
     // nUnreadIfOffset (nUnreadIfSize bytes, the live one), masked by nUnreadIfMask, equals
     // nUnreadIfValue (the schema's `unread_if=`: a pool slot that is free). 3, on an embedded
     // record: its own_array cells hold pointers stored as ints (the schema's `identities`),
-    // compared as identities (Object::bIdentities). 4, on a ref: a pointer 1.14d keeps after its
+    // compared as identities (Object::bIdentities). 4, on a ref or a unit pointer: a pointer 1.14d keeps after its
     // pointee is freed and compares only by address (the schema's `stale`): where the recording
     // names an object and the live pointer points at nothing the walk found, or at another object
     // (ours put a different one at the freed address), the live pointer is pointed at the
-    // recording's object (the one its allocator put there) and counted in CompareResult::nStale,
+    // recording's object (the one its allocator put there; for a unit, the live unit of the type and
+    // GUID the recording names) and counted in CompareResult::nStale,
     // not compared. Where the recording names nothing and ours an object (ours reused the address,
     // 1.14d did not), the live pointer is pointed at an address no object has (Replay::StaleNowhere),
     // which the address compare finds nowhere, as 1.14d's did; counted too. A scalar with Label::Unread takes 2 as well

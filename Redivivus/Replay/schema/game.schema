@@ -382,7 +382,7 @@ D2AiGeneralStrc.pMinionList own # alloc AiGeneral.cpp:460 / free AiGeneral.cpp:7
 D2AiGeneralStrc.pMapAi own # CopyMapAI Preset.cpp:929 / free Preset::FreeSpawnPointList AiGeneral.cpp:728
 
 # == D2MonsterPathParamStrc ==
-D2MonsterPathParamStrc.pLastTarget unit # cached path target unit
+D2MonsterPathParamStrc.pLastTarget unit stale # +0x4, the path target sGetPathCount 0x5a6290 last saw. Its only reader and writer: 0x5a62bc CMP ECX,[EDI+0x4] (the target GetTargetUnit 0x648bf0 returns, by address) and 0x5a62ce MOV [EDI+0x4],ECX when it differs; AllocAiParam zeroes the node. Never read through, and nothing clears it when the target unit is freed, so it keeps a freed unit's address; a unit allocated there later compares equal (the target change is then not seen and bPathFlag0/1 are kept). The recording names the unit 1.14d's allocator put there, ours dangles or names another (rec7: Mac and i686 differ on the same frames)
 
 # == D2MonsterAiSubStrc ==
 D2MonsterAiSubStrc.pUnit unit # unit tracked by the AI
