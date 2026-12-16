@@ -90,10 +90,11 @@
 #                        of the record). Walked, written and compared row by row; a window that
 #                        lies in no walked object (a DS1 layer) is memory others write too, checked
 #                        for outside writes before each frame (ReplaySession.h)
-#     used=<field>       of an own_array of pointers that are not walked (of ref, of unit, ...): only
-#                        the first <field> elements hold state, the slots past it keep whatever a
-#                        removal left there (1.14d reads only below the count). Those are written as
-#                        null and not compared. Not part of the schema hash: a reader skips them
+#     used=<field>       of an own_array of pointers that are not walked (of ref, of unit, ...) or
+#                        of records: only the first <field> elements hold state, the slots past it
+#                        keep whatever a removal or the allocator left there (1.14d reads only below
+#                        the count). Those are written as null (a record's scalars as zeros) and not
+#                        compared or walked. Not part of the schema hash: a reader skips them
 #                        whatever a log holds there.
 #     first=<n> limit=<len>
 #                        of an array of pointers, only elements first..limit-1 are pointers
@@ -553,7 +554,7 @@ D2DrlgOutdoorRoomStrc.pVertex own_array len=1 as D2DrlgVertexStrc # header: D2Dr
 # == D2DrlgPresetRoomStrc ==
 D2DrlgPresetRoomStrc.pMap link # map in the level's pDrlgMapFirst list (Preset.cpp:1137)
 D2DrlgPresetRoomStrc.pMazeGrid ref # mistyped: holds the parent D2DrlgMapStrc*, not a grid (Preset.cpp:1144); the map is in the level's list
-D2DrlgPresetRoomStrc.pNavigationPoints own_array len=6 # alloc Preset.cpp:1245 (6 POINTs) / free Preset.cpp:1104
+D2DrlgPresetRoomStrc.pNavigationPoints own_array len=6 used=nNavigationPointsCount # alloc Preset.cpp:1245 (6 POINTs) / free Preset.cpp:1104. Only the first nNavigationPointsCount POINTs are state: sAllocRoomExDataWorldPointsBurialGrounds 0x666990 takes 0x30 bytes from the server pool (AllocServerMemory 0x40b430 -> Fog Alloc, no clear; nothing memsets it after 0x6669bf), stores x/y only for the matching wall tiles (up to 6) and the count at +0xF4; the rest is what the pool left. The only reader, GetTombStoneTileCoords 0x666a80 (via the D2Common export 0x61ad10, which nothing in Game.exe calls), hands out the pointer with the count
 
 # == D2DrlgTileLinkStrc ==
 D2DrlgTileLinkStrc.pTileData link # head of a tile list inside the room tile arrays

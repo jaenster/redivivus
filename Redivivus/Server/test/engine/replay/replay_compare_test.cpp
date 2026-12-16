@@ -549,3 +549,92 @@ TEST_CASE("replay: an unread scalar leaves out only its unread bytes, and only w
     CHECK(r.nFields == 2);
     CHECK(r.nUnread == 0);
 }
+
+namespace {
+
+struct CPoint {
+    int32_t x;
+    int32_t y;
+};
+
+struct CPointRoot {
+    CPoint * pPoints;   // own_array len=6 used=nPoints (a preset room's navigation points)
+    int32_t nPoints;
+};
+
+FieldDesc Points() {
+    FieldDesc f = Fd("pPoints", offsetof(CPointRoot, pPoints), sizeof(void *), FieldKind::Pointer, Label::OwnArray, 1, sizeof(CPoint));
+    Replay::LenDesc l{};
+    l.nTerms = 1;
+    l.aTerms[0] = Replay::LenTerm{Replay::kLenConst, 0, 6};
+    f.tLen = l;
+    f.tUsed = FieldLen(offsetof(CPointRoot, nPoints));
+    return f;
+}
+
+// Records: 0 CPointRoot, 1 CPoint.
+const FieldDesc kPointRoot[] = {
+    Points(),
+    Fd("nPoints", offsetof(CPointRoot, nPoints), 4, FieldKind::Scalar, Label::None),
+};
+const FieldDesc kPoint[] = {
+    Fd("x", offsetof(CPoint, x), 4, FieldKind::Scalar, Label::None),
+    Fd("y", offsetof(CPoint, y), 4, FieldKind::Scalar, Label::None),
+};
+Replay::FieldLayout32 kPointRoot32[2], kPoint32[2];
+const Replay::RecordDesc kPointRecords[] = {
+    {"CPointRoot", (uint32_t)sizeof(CPointRoot), kPointRoot, 2, 0, kPointRoot32, (uint32_t)sizeof(CPointRoot)},
+    {"CPoint", (uint32_t)sizeof(CPoint), kPoint, 2, 0, kPoint32, (uint32_t)sizeof(CPoint)},
+};
+
+const Replay::Schema & PointSchema() {
+    static const Replay::Schema s = {kPointRecords, 2, nullptr, 0, nullptr, 0, 0, -1, 0x5151777733338888ull, nullptr, nullptr, nullptr, nullptr, 0, 0};
+    return s;
+}
+
+Replay::CompareResult PointDiff(const Replay::Snapshot & tRec, const CPointRoot & tLive) {
+    Replay::WalkOptions o;
+    o.bPaths = true;
+    const Replay::Snapshot tNow = Replay::Take(PointSchema(), &tLive, o);
+    return Replay::Compare(PointSchema(), tRec.aObjects, tRec.aBlobs, tNow, Replay::CompareOptions());
+}
+
+}  // namespace
+
+TEST_CASE("replay: the records of an array past its used count are no state") {
+    // One point stored; the other five are what the pool left in the block.
+    CPoint aPoints[6] = {{0x1d6a, 0x1428}, {4, 9}, {0, 0x5f02c0}, {1, 73}, {-1, -1}, {0x1405, 0x1642}};
+    CPointRoot tRoot{aPoints, 1};
+    const Replay::Snapshot tRec = Replay::Take(PointSchema(), &tRoot, Replay::WalkOptions());
+    REQUIRE(tRec.aObjects.size() == 2);
+    // Point 0 as stored, little-endian; points 1..5 written as zeros.
+    const std::vector<uint8_t> & aBlob = tRec.aBlobs[1];
+    REQUIRE(aBlob.size() == 48);
+    const uint8_t aFirst[8] = {0x6a, 0x1d, 0x00, 0x00, 0x28, 0x14, 0x00, 0x00};
+    CHECK(memcmp(aBlob.data(), aFirst, 8) == 0);
+    for (size_t i = 8; i < 48; i++) {
+        CHECK(aBlob[i] == 0);
+    }
+
+    // A recording that holds the pool's bytes past the count (a log of the original) compares
+    // clean with other bytes there.
+    Replay::Snapshot tOld = tRec;
+    tOld.aBlobs[1][8] = 4;
+    tOld.aBlobs[1][12] = 9;
+    aPoints[1] = CPoint{0x260062, 0x4d0004};
+    aPoints[5] = CPoint{0, 0};
+    Replay::CompareResult r = PointDiff(tOld, tRoot);
+    CHECK(!r.bShape);
+    CHECK(r.nFields == 0);
+
+    // Below the count every point is compared: point 0 changed.
+    aPoints[0].y = 0x1429;
+    r = PointDiff(tRec, tRoot);
+    CHECK(r.nFields == 1);
+
+    // The count grows to 2: nPoints and both coordinates of point 1 (recorded as zeros) differ.
+    aPoints[0].y = 0x1428;
+    tRoot.nPoints = 2;
+    r = PointDiff(tRec, tRoot);
+    CHECK(r.nFields == 3);
+}

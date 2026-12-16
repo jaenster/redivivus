@@ -214,8 +214,8 @@ export function parseSchema(path: string): Schema {
     }
     if (kind === "own_array" && !L.len) throw new SchemaError(`line ${line}: own_array needs len=`);
     if (L.rows && kind !== "own_array") throw new SchemaError(`line ${line}: rows= needs own_array`);
-    if (L.used && (kind !== "own_array" || !L.of || WALK_LABELS.includes(L.of.kind)))
-      throw new SchemaError(`line ${line}: used= needs an own_array of pointers that are not walked`);
+    if (L.used && (kind !== "own_array" || (L.of && WALK_LABELS.includes(L.of.kind)) || L.rows))
+      throw new SchemaError(`line ${line}: used= needs an own_array of records or of pointers that are not walked`);
     if (L.unread && L.unreadIf) throw new SchemaError(`line ${line}: unread or unread_if=, not both`);
     if (kind === "unread" && L.unread) throw new SchemaError(`line ${line}: unread twice`);
     if ((L.unread || (L.unreadIf && kind !== "unread")) && (WALK_LABELS.includes(kind) || SKIP_LABELS.includes(kind) || kind === "data" || kind === "unread"))

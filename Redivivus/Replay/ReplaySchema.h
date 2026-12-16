@@ -119,8 +119,9 @@ struct FieldDesc {
     // reports its read as red where the pointer holds a freed or another object (ReplayStale.h). A scalar with Label::Unread takes 2 as well
     // (`unread unread_if=`): left out only in a record whose condition holds.
     uint8_t bUnread;
-    // OwnArray of pointers (not walked): only the first tUsed elements hold state; the slots past
-    // it keep what removals left there. Those are written as null and not compared. Unset: all.
+    // OwnArray of pointers (not walked) or of records: only the first tUsed elements hold state;
+    // the slots past it keep what removals or the allocator left there. Those are written as null
+    // and not compared. Unset: all.
     LenDesc tUsed;
     uint32_t nUnreadIfOffset;
     uint8_t nUnreadIfSize;

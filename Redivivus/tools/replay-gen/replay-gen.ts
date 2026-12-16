@@ -201,6 +201,10 @@ for (let i = 0; i < reach.length; i++) {
         else if (f.target === "void") problems.push(`${where}: void * walked needs 'as <type>'`);
         if (L.kind === "own_array") for (const t of L.len!.terms) if ("field" in t && !(t.indexed ? arrayPath(n, t.field) : scalarPath(n, t.field)))
           problems.push(`${where}: length field '${t.field}' is not a scalar field of ${n}`);
+        if (L.used) {
+          if (!recs.has(L.as ?? f.target ?? "")) problems.push(`${where}: used= on an own_array of scalars (only records or pointers)`);
+          for (const tt of L.used.terms) if (!("field" in tt) || tt.indexed || !scalarPath(n, tt.field)) problems.push(`${where}: used= takes a scalar field of ${n}`);
+        }
         if (L.rows) {
           const g = R.fields.find(x => x.name === L.rows!.field);
           if (!g || g.kind !== "pointer" || !/^(int|unsigned int|int32_t|uint32_t)$/.test(stripCv(g.target ?? ""))) problems.push(`${where}: rows field '${L.rows.field}' is not a pointer to int of ${n}`);

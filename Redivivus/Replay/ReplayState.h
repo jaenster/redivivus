@@ -33,8 +33,9 @@
 //   6 asset: u16 kind, u16 name length, name, u32 index, u32 byte offset (ReplaySchema.h AssetKey)
 // A slot of a pointer array outside its first= / limit= range is no state and writes 0 (logs
 // written before that wrote 5 when the slot held something; readers treat either as null). So is
-// an element of an own_array of pointers past its used= count (Object::nUsed): written as null,
-// skipped by the compare whatever a log holds there. A
+// an element of an own_array of pointers or records past its used= count (Object::nUsed): written
+// as null (a record's scalars as zeros), not walked, skipped by the compare whatever a log holds
+// there. A
 // union writes one byte first: the member index the rule picked, 0xFE for none, 0xFF for raw
 // bytes. Skipped fields write nothing.
 #pragma once
@@ -72,8 +73,9 @@ struct Object {
     uint32_t nRowLen = 0;
     uintptr_t nRowStarts = 0;
     bool bOutside = false;
-    // Not in the log either: an array of pointers whose field has used= (FieldDesc::tUsed) holds
-    // state in its first nUsed elements only; the rest are written as null and not compared.
+    // Not in the log either: an array of pointers or records whose field has used=
+    // (FieldDesc::tUsed) holds state in its first nUsed elements only; the rest are written as null
+    // and not compared.
     uint32_t nUsed = 0xFFFFFFFFu;
     // Not in the log either: the cells of a grid embedded at a field labelled `identities`
     // (FieldDesc::bUnread 3): each cell holds a pointer as an int, so the compare takes them as
