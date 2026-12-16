@@ -373,7 +373,7 @@ void __stdcall ApplyChargeUpDamage(D2UnitStrc * pUnit, D2StatListExStrc * pStatL
     pDamage->wResultFlags |= 0x4000;
 }
 
-// Applies Assassin charge-up damage conversion to pDamage. Resolves the charge-up skill and level from pStatList, upgrades to the unit's current skill level if higher, validates the skill's aurastat[0], then calls SetDamageOnEvent. For Cold element at charge level 3, adds freeze duration from dwColdLength/calc[0]. Converts a portion of dwPhysDamage to the skill's element type via AppendDamageToUnitEvent using calc[0] as the conversion percentage (clamped to 100%). Sets result flag 0x4000.
+// Applies Assassin charge-up damage conversion to pDamage. Resolves the charge-up skill and level from pStatList, upgrades to the unit's current skill level if higher, validates the skill's aurastat[0], then calls SetDamageOnEvent. For Cold element at charge level 3, adds freeze duration from dwColdLength / GetSkillParam4(eSkill). Converts a portion of dwPhysDamage to the skill's element type via AppendDamageToUnitEvent using calc[0] as the conversion percentage (clamped to 100%). Sets result flag 0x4000.
 static void __stdcall sApplyChargeUpConvertDamage(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, D2DamageStrc * pDamage) {
     int32_t nPhysConvertPct;
     int32_t nValue;
