@@ -2457,6 +2457,18 @@ void RemoveFolder(const std::string & sFolder, const std::vector<std::string> & 
 #endif
 }
 
+// A log as a format 4 writer lays it out, whatever format it was written in: its records' bytes then
+// stand in the file as they are, so a save's bytes can be found and changed there.
+std::vector<uint8_t> LogAsFormat4(const std::string & sPath) {
+    Replay::LogHeader h;
+    std::vector<Replay::LogRecord> a;
+    std::string sError;
+    if (!Replay::ReadLog(sPath, &h, &a, &sError)) {
+        return {};
+    }
+    return Format4(h, a);
+}
+
 std::vector<uint8_t> ReadBytes(const std::string & sPath) {
     std::vector<uint8_t> a;
     if (FILE * f = fopen(sPath.c_str(), "rb")) {
@@ -2605,7 +2617,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a session replays log by log, and ea
     // The recorded saves: two per game (SaveAllPlayers, then the client's clean-up), each a .d2s.
     std::vector<std::vector<uint8_t>> aLogs;
     for (int i = 0; i < 2; i++) {
-        aLogs.push_back(ReadBytes(sFolder + aNames[i]));
+        aLogs.push_back(LogAsFormat4(sFolder + aNames[i]));
         const auto aFiles = LoggedFiles(aLogs.back());
         REQUIRE(aFiles.size() == 2);
         for (const auto & t : aFiles) {
@@ -2635,7 +2647,8 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a session replays log by log, and ea
     CHECK(t.aGames[1].nFrames == 40);
 
     // The same session with byte 0x2b (the character's level) of game 2's first recorded save
-    // changed: game 2's first save differs there, one byte, and nothing else does.
+    // changed: game 2's first save differs there, one byte, and nothing else does. Both logs of
+    // this copy are format 4, as an older recorder wrote them.
     const std::string sChanged = MakeFolder("session-changed");
     {
         std::vector<uint8_t> a = aLogs[1];
