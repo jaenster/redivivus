@@ -856,9 +856,7 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, pDst);
     STORM_CHECK(nArgsValid, pnDstLen);
-    D2_CHECKS_ASSUME_(pnDstLen);
     STORM_CHECK(nArgsValid, *pnDstLen >= nSrcLen);
-    D2_CHECKS_ASSUME_(*pnDstLen >= nSrcLen);
     STORM_CHECK(nArgsValid, pSrc);
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -930,11 +928,8 @@ BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t *
     uint32_t nDestSize = *pnDstSize;
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, pDst);
-    D2_CHECKS_ASSUME_(pDst);
     STORM_CHECK(nArgsValid, nDestSize >= nSrcSizeIn);
-    D2_CHECKS_ASSUME_(nDestSize >= nSrcSizeIn);
     STORM_CHECK(nArgsValid, pSrc);
-    D2_CHECKS_ASSUME_(pSrc);
     STORM_CHECK(nArgsValid, nSrcSizeIn >= sizeof(uint8_t));
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
