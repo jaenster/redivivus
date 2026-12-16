@@ -14,7 +14,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -45,8 +45,6 @@ void __thiscall SendPlayerEvent(D2ClientStrc * pThis, uint32_t pUnitGid, uint8_t
     sEventPacket.nArgTypes = nEventCode;
     switch (nEventCode) {
       case 1:
-        sEventPacket.nColor = '\x04';
-        break;
       case 2:
         sEventPacket.nColor = '\x04';
         break;
@@ -57,23 +55,15 @@ void __thiscall SendPlayerEvent(D2ClientStrc * pThis, uint32_t pUnitGid, uint8_t
         sEventPacket.nColor = '\0';
         break;
       case 5:
+      case 7:
+      case 8:
         sEventPacket.nColor = '\x02';
         break;
       case 6:
         sEventPacket.nColor = '\t';
         break;
-      case 7:
-        sEventPacket.nColor = '\x02';
-        break;
-      case 8:
-        sEventPacket.nColor = '\x02';
-        break;
       case 9:
-        sEventPacket.nColor = '\t';
-        break;
       case 10:
-        sEventPacket.nColor = '\t';
-        break;
       case 11:
         sEventPacket.nColor = '\t';
         break;
@@ -442,7 +432,7 @@ void __fastcall PartyScreenToggleHostile(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       Player::DestroyPortalPair(pGame, pUnit);
     } else {
       PartyScreenClearHostileRelation(pGame, pUnit, pTarget);
-      SendPlayerEvent(UNIT::SUnit::UnitGetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x216), D2Common::Units::GetGUIDInline(pUnit), 4);
+      SendPlayerEvent(UNIT::SUnit::UnitGetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x216), D2Common::Units::GetGUID(pUnit), 4);
     }
 
     uint16_t nPartyId;

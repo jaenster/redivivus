@@ -19,7 +19,6 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -397,7 +396,7 @@ BOOL __fastcall CltStFuncInitLeapTeleportDest(D2UnitStrc * pUnit, eD2Skills eSki
       D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
       if (pTarget) {
         D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetType(pTarget));
-        D2Common::Skills::SetParam4(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+        D2Common::Skills::SetParam4(pSkill, D2Common::Units::GetGUID(pTarget));
       }
     }
 
@@ -678,7 +677,7 @@ BOOL __fastcall CltDoFuncBarLeapArcParticle(D2UnitStrc * pUnit, eD2Skills eSkill
 
 using ::D2Common::Units::GetType;
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // Client-side state function for Barbarian Leap Attack teleport targeting. For the local player, checks that the unit is not in an uninterruptable state and the skill is not already flagged active. Calls FindTeleportPosition to locate a valid destination near the confirmed target; on success, registers the collision tile, stores destination coords in skill params 1-2, stores target type/GUID in params 3-4, sets skill flags 0x1080, and creates the active skill stat list. If already in melee range, triggers the melee hit message instead. Plays sound 0x13 when no position is found.
 // @sourcefile .\SKILLS\SkillsBar.cpp
@@ -736,7 +735,7 @@ BOOL __fastcall CltStFuncFindTeleportPositionForTarget(D2UnitStrc * pUnit, eD2Sk
         D2Common::Skills::SetParam2(pSkill, nTeleportY);
         if (pPlayerUnit_lcl) {
           D2Common::Skills::SetParam3(pSkill, GetType(pPlayerUnit_lcl));
-          D2Common::Skills::SetParam4(pSkill, GetGUIDInline(pPlayerUnit_lcl));
+          D2Common::Skills::SetParam4(pSkill, GetGUID(pPlayerUnit_lcl));
         } else {
           D2Common::Skills::SetParam3(pSkill, 6);
         }

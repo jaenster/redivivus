@@ -15,7 +15,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -576,7 +575,7 @@ BOOL __fastcall RemoveItemFromInventory(D2UnitStrc * pItem) {
       if (pInventory->pOwner) {
         Stats::StatsEx::RemoveFromOwnerAndRecalc(pInventory->pOwner, pItem);
       }
-      if (pInventory->dwPrimaryWeaponGUID == Units::GetGUIDInline(pItem)) {
+      if (pInventory->dwPrimaryWeaponGUID == Units::GetGUID(pItem)) {
         pInventory->dwPrimaryWeaponGUID = -1;
       }
 
@@ -586,7 +585,7 @@ BOOL __fastcall RemoveItemFromInventory(D2UnitStrc * pItem) {
     return 0;
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // 1.14d mac: 0016737f
 D2_INLINE D2InventoryStrc * __stdcall CreatePlayerInventory(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
@@ -605,7 +604,7 @@ D2_INLINE D2InventoryStrc * __stdcall CreatePlayerInventory(D2PoolManagerStrc * 
     pInventoryStrc->pOwner = pUnit;
     if (pUnit) {
       pUnit->pInventory = pInventoryStrc;
-      pInventoryStrc->nOwnerGUID = GetGUIDInline(pUnit);
+      pInventoryStrc->nOwnerGUID = GetGUID(pUnit);
     }
 
     return pInventoryStrc;
@@ -871,7 +870,7 @@ static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc 
 
     if (Units::GetAnimMode(pUnit) == eD2ItemAnimMode_ns::Ground && Units::UnitGetRoom(pUnit)) {
       if (Units::CheckFlagWithMask(pUnit, UNITFLAGEX_SERVERUNIT)) {
-        DUNGEON::Dungeon::AllocDrlgDelete(Units::UnitGetRoom(pUnit), Units::GetType(pUnit), Units::GetGUIDInline(pUnit));
+        DUNGEON::Dungeon::AllocDrlgDelete(Units::UnitGetRoom(pUnit), Units::GetType(pUnit), Units::GetGUID(pUnit));
       }
 
       Units::RemoveCollisionVector(pUnit);
@@ -890,7 +889,7 @@ static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc 
     Units::SetYForStaticUnit(pUnit, nY);
 
     if (pInventory->pOwner && UnitGetType(pInventory->pOwner) == UNIT_PLAYER) {
-      ITEMS::Items::SetItemDataPlayerGUID(pUnit, Units::GetGUIDInline(pInventory->pOwner));
+      ITEMS::Items::SetItemDataPlayerGUID(pUnit, Units::GetGUID(pInventory->pOwner));
     } else {
       ITEMS::Items::SetItemDataPlayerGUID(pUnit, -1);
     }
@@ -1512,7 +1511,7 @@ D2UnitStrc * __stdcall GetEquipedWeapon(D2InventoryStrc * pInventory) {
     pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
     if (pGridInfo) {
       pUnit = pGridInfo->pGridCells[5];
-      if (pUnit && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon) && GetGUIDInline(pUnit) == pInventory->dwPrimaryWeaponGUID) {
+      if (pUnit && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon) && GetGUID(pUnit) == pInventory->dwPrimaryWeaponGUID) {
         return pUnit;
       }
     }
@@ -1521,7 +1520,7 @@ D2UnitStrc * __stdcall GetEquipedWeapon(D2InventoryStrc * pInventory) {
       pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (pGridInfo) {
         pUnit = pGridInfo->pGridCells[4];
-        if (pUnit && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon) && GetGUIDInline(pUnit) == pInventory->dwPrimaryWeaponGUID) {
+        if (pUnit && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon) && GetGUID(pUnit) == pInventory->dwPrimaryWeaponGUID) {
           return pUnit;
         }
       }
@@ -1557,10 +1556,10 @@ D2UnitStrc * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
     if (!pRightItem || !ITEMS::Items::ITEMSIsA(pRightItem, ITEMTYPE_Weapon)) {
       pRightItem = nullptr;
     }
-    if (pLeftItem && Units::GetGUIDInline(pLeftItem) == pInventory->dwPrimaryWeaponGUID) {
+    if (pLeftItem && Units::GetGUID(pLeftItem) == pInventory->dwPrimaryWeaponGUID) {
       return pRightItem;
     }
-    if (pRightItem && Units::GetGUIDInline(pRightItem) == pInventory->dwPrimaryWeaponGUID) {
+    if (pRightItem && Units::GetGUID(pRightItem) == pInventory->dwPrimaryWeaponGUID) {
       return pLeftItem;
     }
 
@@ -2770,7 +2769,7 @@ int32_t __stdcall CountEquippedSetItems(D2InventoryStrc * pInventory, int32_t nI
 
 D2_INLINE void __fastcall SetOrClearCursorItem(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, BOOL bSet) {
     if (pInventory && pInventory->nSignatureMagic == 0x1020304 && pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      int32_t nUnitGUID = GetGUIDInline(pUnit);
+      int32_t nUnitGUID = GetGUID(pUnit);
       if (bSet) {
         pInventory->dwPrimaryWeaponGUID = nUnitGUID;
       } else if (pInventory->dwPrimaryWeaponGUID == nUnitGUID) {
@@ -2825,7 +2824,7 @@ void __stdcall SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, D2UnitSt
       return;
     }
 
-    if (pInventory->nSignatureMagic == 0x1020304 && UnitGetType(pUnit) == UNIT_ITEM && pInventory->dwPrimaryWeaponGUID == GetGUIDInline(pUnit)) {
+    if (pInventory->nSignatureMagic == 0x1020304 && UnitGetType(pUnit) == UNIT_ITEM && pInventory->dwPrimaryWeaponGUID == GetGUID(pUnit)) {
       pInventory->dwPrimaryWeaponGUID = -1;
     }
 
@@ -2848,7 +2847,7 @@ void __stdcall SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, D2UnitSt
       return;
     }
 
-    pInventory->dwPrimaryWeaponGUID = GetGUIDInline(pOtherArmWeapon);
+    pInventory->dwPrimaryWeaponGUID = GetGUID(pOtherArmWeapon);
 }
 
 // Determines the equipped-weapon handedness for a unit. Returns -1 (no weapon), 1 (dual-wield / Barbarian dual-handed), or 2 (two-handed weapon). Reads the left-arm (slot 5) and right-arm (slot 4) body-location cells from the equipment grid, checks IsTwoHanded and BARBARIAN_CheckItemData for each combination.

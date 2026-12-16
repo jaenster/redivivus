@@ -173,7 +173,6 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -320,7 +319,7 @@ void __stdcall QuestEventPlaceHoradricStaff() {
     Engine::Gfx::PrecacheMonsterAllModes(0xd3, 1);
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // 1.14d mac: 00080565
 void __stdcall QuestEventRestoreTaintedSun() {
@@ -360,7 +359,7 @@ void __stdcall QuestEventRestoreTaintedSun() {
       return;
     }
 
-    D2Common::Units::Missile::SetTargetY(pPlayer, GetGUIDInline(pObject));
+    D2Common::Units::Missile::SetTargetY(pPlayer, GetGUID(pObject));
 }
 
 // 1.14d mac: 00080640
@@ -413,7 +412,7 @@ void __stdcall QuestEventHoradricForge() {
       return;
     }
 
-    D2Common::Units::Missile::SetTargetX(pPlayer, GetGUIDInline(pUnit));
+    D2Common::Units::Missile::SetTargetX(pPlayer, GetGUID(pUnit));
     D2Common::Units::Missile::SetTargetY(pPlayer, 0);
 }
 
@@ -584,7 +583,7 @@ void __fastcall SpawnAncientDeathMissile(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2Common::Units::Missile::SetTargetX(pMissile, GetGUIDInline(pTarget));
+    D2Common::Units::Missile::SetTargetX(pMissile, GetGUID(pTarget));
 }
 
 void __fastcall DispatchQuestEvent(int32_t nEventId) {
@@ -840,7 +839,7 @@ void __fastcall BossDeathIzual(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0007f92a
 void __fastcall StoreUnitGuidForQuestTracking(D2UnitStrc * pUnit) {
-    gnQuestMonsterUnitId = !pUnit ? -1 : GetGUIDInline(pUnit);
+    gnQuestMonsterUnitId = GetGUID(pUnit);
 }
 
 // 1.14d mac: 0007f94a
@@ -1711,7 +1710,7 @@ static void sMonsterIdleApproach(D2UnitStrc * pUnit) {
     pTarget = UNIT::Player::GetPlayerUnitUI();
     nDist = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
     if (*pnAiData && nDist > 25) {
-      UNIT::CUnit::RemoveFromClientHashTable(GetGUIDInline(pUnit), 1);
+      UNIT::CUnit::RemoveFromClientHashTable(GetGUID(pUnit), 1);
       return;
     }
 

@@ -34,7 +34,6 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Objects/Objects.data.h"
@@ -42,7 +41,7 @@
 
 using ::D2Common::Units::GetType;
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1694,7 +1693,7 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       }
 
       if (pUnitRoom == pRoom) {
-        SCmd::SendRemoveUnit(pClient, 10, GetType(pUnit), GetGUIDInline(pUnit));
+        SCmd::SendRemoveUnit(pClient, 10, GetType(pUnit), GetGUID(pUnit));
         return;
       }
     }

@@ -18,12 +18,6 @@
 
 #include <cmath>
 
-// Siblings of BitStreamAdvanceBits with no caller and no header declaration (0060b1d0, 0060b1f0).
-namespace D2CMP::SRC::CelCmp {
-void __fastcall BitStreamAlignToByte(D2CodecBitStateStrc * pBitState);
-int __fastcall BitStreamGetBitPosition(D2CodecBitStateStrc * pBitState);
-}  // namespace D2CMP::SRC::CelCmp
-
 namespace d2cmp_tables {
 
 namespace CelCmp = D2CMP::SRC::CelCmp;
@@ -212,9 +206,10 @@ TEST_CASE("d2cmp: the bit stream helpers advance by bits and round to bytes") {
     CelCmp::BitStreamAdvanceBits(&tState, 30);
     CHECK(tState.pCurWord == aWords + 1);
     CHECK(tState.nBitOffset == 3);
-    CHECK(D2CMP::SRC::CelCmp::BitStreamGetBitPosition(&tState) == 35);
-    D2CMP::SRC::CelCmp::BitStreamAlignToByte(&tState);
-    CHECK(D2CMP::SRC::CelCmp::BitStreamGetBitPosition(&tState) == 40);
+    // BitStreamGetBitPosition and BitStreamAlignToByte are inline in Codec.cpp: step to bit 40 here.
+    CelCmp::BitStreamAdvanceBits(&tState, 5);
+    CHECK(tState.pCurWord == aWords + 1);
+    CHECK(tState.nBitOffset == 8);
     CelCmp::BitStreamAdvanceBits(&tState, 24);
     CHECK(tState.pCurWord == aWords + 2);
     CHECK(tState.nBitOffset == 0);

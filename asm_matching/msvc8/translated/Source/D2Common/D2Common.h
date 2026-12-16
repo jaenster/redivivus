@@ -989,8 +989,12 @@ struct D2DrlgLevelLinkNodeStrc {
 #define D2_DEFINED_D2SeedStrc
 struct D2SeedStrc {
     D2SeedStrc() {}
-    D2SeedStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
-    operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
+    D2SeedStrc(uint64_t v) { std::memcpy(this, &v, sizeof(uint64_t)); }
+    operator uint64_t() const {
+        uint64_t v;
+        std::memcpy(&v, this, sizeof(v));
+        return v;
+    }
     D2SeedStrc(uint32_t a0, uint32_t a1) : nSeedLow(a0), nSeedHigh(a1) {}
 
     /* 0x00 */ uint32_t nSeedLow;
@@ -5159,7 +5163,7 @@ void __fastcall SetSeed(struct D2SeedStrc * pSeed, uint32_t nSeedLow, uint32_t n
 void __fastcall GetSeed(struct D2SeedStrc * pSeed, uint32_t * nSeedLow, uint32_t * nSeedHigh);
 }} // namespace D2Common::Seed
 namespace D2Common { namespace Skills {
-__declspec(noinline) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
+inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
 void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
 int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);
@@ -5405,7 +5409,7 @@ void __stdcall DrlgRoomClearUnitRoomLink(struct D2UnitStrc * pUnit);
 namespace D2Common { namespace Units {
 inline eD2UnitType __fastcall GetType(struct D2UnitStrc * pUnit);
 inline uint32_t __fastcall CheckFlags(struct D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4);
-__declspec(noinline) inline int32_t __fastcall GetGUID(struct D2UnitStrc * pUnit);
+inline int32_t __fastcall GetGUID(struct D2UnitStrc * pUnit);
 inline int32_t __fastcall GetClassId(struct D2UnitStrc * pUnit);
 inline eD2PlayerAnimMode __fastcall GetAnimMode(struct D2UnitStrc * pUnit);
 inline int32_t __fastcall GetXPosFromDynamicPathUnit(struct D2UnitStrc * pUnit);
@@ -5805,7 +5809,7 @@ __declspec(noinline) inline uint32_t __fastcall RandomRandomNumberSelector(D2See
 namespace D2Common { namespace Skills {
 #ifndef D2_DEFINED_INLINE_0045c4b0
 #define D2_DEFINED_INLINE_0045c4b0
-__declspec(noinline) inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill) {
+inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill) {
     if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       return ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
     }

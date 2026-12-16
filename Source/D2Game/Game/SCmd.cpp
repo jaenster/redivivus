@@ -148,13 +148,12 @@
 #include "Source/D2Client/UI/Automap.h"
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 static_assert(sizeof(void*) != 4 || sizeof(D2SCmdSystemMsgStrc) == 0x28, "the 0x5A system message packet is 0x28 bytes");
 
@@ -755,19 +754,19 @@ void __fastcall SendMercAttribute(D2ClientStrc * pClient, D2UnitStrc * pUnit, ui
     if (dwMercGUID < 0xff) {
       aPacket.nPacketId = 0x9e;
       aPacket.nStatId = (uint8_t)nValue;
-      aPacket.dwMercGUID = GetGUIDInline(pUnit);
+      aPacket.dwMercGUID = GetGUID(pUnit);
       aPacket.uValue.nValue8 = (uint8_t)dwMercGUID;
       sQueuePacketForClient(pClient, &aPacket.nPacketId, 7);
     } else if (bFitsWord) {
       aPacket.nPacketId = 0x9f;
       aPacket.nStatId = (uint8_t)nValue;
-      aPacket.dwMercGUID = GetGUIDInline(pUnit);
+      aPacket.dwMercGUID = GetGUID(pUnit);
       aPacket.uValue.nValue16 = (uint16_t)dwMercGUID;
       sQueuePacketForClient(pClient, &aPacket.nPacketId, 8);
     } else {
       aPacket.nPacketId = 0xa0;
       aPacket.nStatId = (uint8_t)nValue;
-      aPacket.dwMercGUID = GetGUIDInline(pUnit);
+      aPacket.dwMercGUID = GetGUID(pUnit);
       aPacket.uValue.nValue32 = dwMercGUID;
       sQueuePacketForClient(pClient, &aPacket.nPacketId, 10);
     }
@@ -787,19 +786,19 @@ void __fastcall SendMercExperience(D2ClientStrc * pClient, D2UnitStrc * pUnit, u
     if (nMaxExp < 0xff) {
       aPacket.nPacketId = 0xa1;
       aPacket.nStatId = (uint8_t)nExp;
-      aPacket.dwMercGUID = GetGUIDInline(pUnit);
+      aPacket.dwMercGUID = GetGUID(pUnit);
       aPacket.uValue.nValue8 = (uint8_t)nMaxExp;
       sQueuePacketForClient(pClient, &aPacket.nPacketId, 7);
     } else if (bWordDelta) {
       aPacket.nPacketId = 0xa2;
       aPacket.nStatId = (uint8_t)nExp;
-      aPacket.dwMercGUID = GetGUIDInline(pUnit);
+      aPacket.dwMercGUID = GetGUID(pUnit);
       aPacket.uValue.nValue16 = (uint16_t)nMaxExp;
       sQueuePacketForClient(pClient, &aPacket.nPacketId, 8);
     } else {
       aPacket.nPacketId = 0xa0;
       aPacket.nStatId = (uint8_t)nExp;
-      aPacket.dwMercGUID = GetGUIDInline(pUnit);
+      aPacket.dwMercGUID = GetGUID(pUnit);
       aPacket.uValue.nValue32 = nMercGUID;
       sQueuePacketForClient(pClient, &aPacket.nPacketId, 10);
     }
@@ -983,8 +982,6 @@ void __fastcall SendSetSkill(D2ClientStrc * pClient, uint8_t nUnitType, uint32_t
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 0xd);
 }
 
-using ::D2Common::Units::GetGUIDInline;
-
 // Sends opcode 0x94 skills-list packet to pClient for pUnit. Walks the unit's skill list twice: first to count skills, then to serialise each entry as 3 bytes (skill ID + level) into a game-pool-allocated buffer. Halts if pUnit/skills null or skill count >= 256.
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b1ad9
@@ -1027,7 +1024,7 @@ void __fastcall SendSetAllSkills(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       }
 
       pPktBuf[1] = (uint8_t)nSkillCountIter;
-      *(int*)(pPktBuf + 2) = GetGUIDInline(pUnit);
+      *(int*)(pPktBuf + 2) = GetGUID(pUnit);
       pSkill = D2Common::Skills::GetFirstSkill(pSkillsList);
       while (pSkill) {
         nSkillCountIter = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
@@ -1286,7 +1283,7 @@ static BOOL __stdcall sShouldSendPartyLifeUpdate(D2UnitStrc * pTarget, int32_t n
     }
 
     D2PartyDataStrc* pPartyData = pPlayerData->pPartyData;
-    int nUnitGUID = GetGUIDInline(pTarget);
+    int nUnitGUID = GetGUID(pTarget);
     BOOL bFound = FALSE;
     while (!bFound) {
       if (!pPartyData) {

@@ -155,7 +155,6 @@
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Player/PlayerMsg.data.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Skills/SkillAss.h"
@@ -163,7 +162,7 @@
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Headers/D2PacketIds.h"
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -698,7 +697,6 @@ static uint32_t g_bWhisperDelivered = 0; D2_STATIC_GUARD(g_bWhisperDelivered, "g
 
 namespace D2Game { namespace PLAYER { namespace PlayerMsg {
 
-using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 001fed6c
 void __fastcall UpgradeLifeAndHitClass(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     uint32_t wPosY;
@@ -723,10 +721,8 @@ void __fastcall UpgradeLifeAndHitClass(D2UnitStrc * pUnit, D2ClientStrc * pClien
       wPosX = 0;
     }
 
-    GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', GetGUIDInline(pUnit), '\x13', (uint16_t)wPosX, (uint16_t)wPosY, (uint8_t)dwLastHitClass, (uint8_t)nPlayerLife);
+    GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', GetGUID(pUnit), '\x13', (uint16_t)wPosX, (uint16_t)wPosY, (uint8_t)dwLastHitClass, (uint8_t)nPlayerLife);
 }
-
-using ::D2Common::Units::GetGUIDInline;
 
 using ::D2Common::Units::GetType;
 
@@ -752,7 +748,7 @@ void __fastcall SendReassignPlayer(D2UnitStrc * pUnitStrc, D2ClientStrc * pClien
       wPosX = 0;
     }
 
-    GAME::SCmd::SendWarpXY(pClient, '\x15', GetType(pUnitStrc), GetGUIDInline(pUnitStrc), (uint16_t)wPosX, (uint16_t)wPosY, bWarpFade);
+    GAME::SCmd::SendWarpXY(pClient, '\x15', GetType(pUnitStrc), GetGUID(pUnitStrc), (uint16_t)wPosX, (uint16_t)wPosY, bWarpFade);
 }
 
 // Broadcasts the player's current skill cast to nearby clients. If the skill has a valid target unit visible to the client, sends packet 0x4C (target-entity cast). Otherwise sends packet 0x4D (XY cast) using the caster's SP1 path coordinates. Skips if the skill has flag bit 2 set and the caster is the client's own player unit.
@@ -791,7 +787,7 @@ void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
         int nTargetGUID = UnitGetId(pTarget);
         eD2UnitType eTargetType = UnitGetType(pTarget);
-        int nUnitGUID = GetGUIDInline(pUnit);
+        int nUnitGUID = GetGUID(pUnit);
         GAME::SCmd::SendUnitChangeIDPos(pClient, '\x10', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nObjModeByte, (uint8_t)eTargetType, nTargetGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
       } else {
         D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
@@ -818,7 +814,7 @@ void __fastcall SendPlayerStop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Client
     int32_t nMoveMode = gaPlayerModeNetMsgTable[eAnimMode].nMoveModeByte;
     uint8_t nLastHitClass = (uint8_t)pUnit->dwLastHitClass;
     uint8_t nLifePct = (uint8_t)D2Common::Units::GetCurrentLifePercentage(pUnit);
-    GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', D2Common::Units::GetGUIDInline(pUnit), (uint8_t)nMoveMode, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), nLastHitClass, nLifePct);
+    GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', D2Common::Units::GetGUID(pUnit), (uint8_t)nMoveMode, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), nLastHitClass, nLifePct);
 }
 
 // 1.14d mac: 00206421
@@ -831,7 +827,7 @@ void __fastcall PlrMsgSendPlayerStopToOtherClient(::SGAMEDATA * pGame, D2UnitStr
     int32_t dwMoveMode = gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte;
     int32_t wPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     int32_t wPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', GetGUIDInline(pUnit), (uint8_t)dwMoveMode, wPosX, wPosY, '\0', nLifePct);
+    GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', GetGUID(pUnit), (uint8_t)dwMoveMode, wPosX, wPosY, '\0', nLifePct);
 }
 
 // Reads pUnit->eAnimMode.ePlayerMode and indexes gaPlayerModeNetMsgTable @0x007319e8 (D2PlayerModeNetMsgStrc, stride 12, 20 entries - one per eD2PlayerAnimMode value), then calls that mode's pfnSend to push the matching network message to nearby clients when a player's animation state changes.

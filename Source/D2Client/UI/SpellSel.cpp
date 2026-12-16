@@ -24,7 +24,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Game/Game.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Skills/Skills.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -1945,7 +1944,7 @@ void __stdcall DrawSkillSkillsWithAvailableSkills() {
     int32_t nNewSkillPoints = D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_newskills, 0);
     for (int i = 0; i < D2Common::Skills::AmountOfSkillsByClassId(nClassId); i++) {
       eD2Skills eSkill = D2Common::Skills::GetClassSkillByIndex(nClassId, i);
-      D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
       if (!pSkillTxt) {
         continue;
       }
@@ -2034,7 +2033,7 @@ void __stdcall SkilltreeDrawAllSkillNodes() {
 
     for (int nSkillIdx = 0; nSkillIdx < D2Common::Skills::AmountOfSkillsByClassId(D2Common::Units::GetClassId(pUnit)); ++nSkillIdx) {
       eD2Skills eSkill = D2Common::Skills::GetClassSkillByIndex(D2Common::Units::GetClassId(pUnit), nSkillIdx);
-      D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
       if (!pSkillTxt) {
         continue;
       }

@@ -18,7 +18,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Client/Skills/SkillsMon.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
@@ -85,7 +84,7 @@ BOOL __fastcall CltDoFuncEMonFallingMissileWithZ(D2UnitStrc * pUnit, eD2Skills e
     static uint32_t gnSkillEMonFallingMissileZ[6] = { 0xfffffffe, 0xffffffff, 0x0, 0x1, 0x2, 0x0 }; D2_STATIC_GUARD(gnSkillEMonFallingMissileZ, "D2Client::SKILLS::SkillsEMon::CltDoFuncEMonFallingMissileWithZ::gnSkillEMonFallingMissileZ");
 
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (pSkillsTxt) {
       int32_t nMissile = pSkillsTxt->cltmissile[1];
       int32_t nMissilesCount;
@@ -156,7 +155,7 @@ BOOL __fastcall CltDoFuncEMonFallingMissileWithZ(D2UnitStrc * pUnit, eD2Skills e
 // Client DoFunc for EMon skills that fire a missile at the owner's coordinates with a Z-axis arc. Resolves missile ID via aura level, creates the missile at owner coords, then sets its initial Z position (cltcalc[1] + particle Z offset) and a per-frame Z decrement so the projectile arcs down over its flight. Returns TRUE on success.
 // 1.14d mac: 0008ab5f
 BOOL __fastcall CltDoFuncEMonMissileAtOwnerWithZ(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -450,7 +449,7 @@ BOOL __fastcall CltDoFuncEMonScreenShake(D2UnitStrc * pUnit, eD2Skills eSkill, i
 // Client-side enchant/event-monster skill DoFunc that spawns a delayed chain of missiles along the line from the caster to its target coordinates. Validates the skill and its cltmissileb missile record, gets the target coords (GetCooordinates) and line distance, then steps along the line at Param1 spacing casting cltmissileb missiles (CastAttack), each given an increasing total/current-frame delay (Param2 step) and set NODRAW so they activate sequentially. Finally fires the primary cltmissilea missile (CastAttackWithDistanceCheck), offsetting its activation frame by the accumulated chain delay so it lands after the line. Returns TRUE on success.
 // 1.14d mac: 0008b5ae
 BOOL __fastcall CltDoFuncEMonDelayedLineMissileChain(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -770,7 +769,7 @@ BOOL __fastcall CltDoFuncEMonVineAttack(D2UnitStrc * pUnit, eD2Skills eSkill, in
     sVine.nTargetX = D2Common::Skills::GetParam2(pVineSkill);
     sVine.nTargetY = D2Common::Skills::GetParam3(pVineSkill);
     BOOL bFire = FALSE;
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eVineSkillId);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eVineSkillId);
     if (!pSkillTxt) {
       return 0;
     }

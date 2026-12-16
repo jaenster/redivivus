@@ -27,7 +27,6 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Skills/SkillSor.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
@@ -250,12 +249,12 @@ BOOL __fastcall SrvStFuncSuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Skills::TXT_Skills_GetLineInline;
+using ::D2Common::Skills::GetLine;
 
 // Server skill handler for Nihlathak's Corpse Explosion (skill 127). Finds the target unit via GetTargetEx, sets UNITFLAG_SKSRVDOFUNC, then checks for an existing combat entry. If the kill flag (bit 0 of entry+4) is set, heals the owner (or Nihlathak himself if no owner) by calc[0]% of the damage dealt, clamped to [1, max-hp]. Then processes the combat queue entry to apply the actual explosion damage. Returns TRUE if the combat entry existed.
 // 1.14d mac: 00256595
 BOOL __fastcall SrvDoFuncSuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTable = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTable = GetLine(eSkill);
     if (!pSkillTable) {
       return 0;
     }
@@ -1174,15 +1173,13 @@ BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2Unit
     return _bResult;
 }
 
-using ::D2Common::Skills::TXT_Skills_GetLineInline;
-
 
 using ::D2Common::Units::GetXPosFromDynamicPathUnit;
 
 using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 
 static inline int GetLinearParam56Inline(eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }

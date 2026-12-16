@@ -19,6 +19,7 @@
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/Storm/Source/SFile.data.h"
 #include "Source/Storm/Source/SList.inline.h"
+#include "Source/Storm/ParameterChecks.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(D2StormCryptApiStrc) == 0x24, "SMemAlloc(sizeof(D2StormCryptApiStrc)): the 32-bit layout must be the 0x24 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(D2MPQFileStrc) == 0x158, "SMemAlloc(sizeof(D2MPQFileStrc)): the 32-bit layout must be the 0x158 bytes 1.14d allocates");
@@ -455,8 +456,6 @@ static int32_t GetStreamPosition(D2StormAudioStreamRec * pStream) {
 
 static void HandleAsyncReadError(D2StormAsyncOpStrc * pAsyncOp) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
-    // codegen-chosen: assumed range facts the original's code relies on, and an early leave on a failed lock
-    D2_ASSUME(pAsyncOp->pParentStream->nBufferSize - pAsyncOp->nStreamPos >= gnSFileWaveStreamBufferSize);
     DWORD nBytesRead;
     void** const ppLockedBuffer = &pAsyncOp->pChunkWritePtr;
     if (pAsyncOp->pStream->Lock(pAsyncOp->nStreamPos, gnSFileWaveStreamBufferSize, ppLockedBuffer, &nBytesRead, nullptr, nullptr, 0) < 0
@@ -476,8 +475,8 @@ static void HandleAsyncReadError(D2StormAsyncOpStrc * pAsyncOp) {
     }
 
     pAsyncOp->pStream->Unlock(*ppLockedBuffer, nBytesRead, nullptr, 0);
-    D2_ASSUME(pAsyncOp->nFilePos - pAsyncOp->pParentStream->nDataChunkOffset == 0 || pAsyncOp->pParentStream->nBytePos <= pAsyncOp->nFilePos - pAsyncOp->pParentStream->nDataChunkOffset + nBytesRead);
-    pAsyncOp->pParentStream->nBytePos = pAsyncOp->nFilePos - pAsyncOp->pParentStream->nDataChunkOffset + nBytesRead;
+    pAsyncOp->pParentStream->nBytePos =
+        (uint32_t)((uint64_t)pAsyncOp->nFilePos + nBytesRead - pAsyncOp->pParentStream->nDataChunkOffset);
     if (pAsyncOp->pParentStream->nBytePos > pAsyncOp->pParentStream->nDataChunkSize) {
       pAsyncOp->pParentStream->nBytesPastEnd = pAsyncOp->pParentStream->nBytePos - pAsyncOp->pParentStream->nDataChunkSize;
     }
@@ -952,12 +951,12 @@ uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName) {
     uint32_t nChunkSize;
     DWORD nBytesRead;
     LPCSTR szFileNameLocal = szFileName;
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szFileName);
-    D2_CHECKS_ASSUME_(szFileName);
-    D2_CHECK(*szFileName != '\0');
-    D2_CHECKS_ASSUME_(*szFileName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szFileName);
+    STORM_CHECK(nArgsValid, *szFileName != '\0');
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     HANDLE hFileResult = CreateFileA(szFileNameLocal, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
     if (hFileResult == (HANDLE)-1) {
@@ -1012,9 +1011,11 @@ void __stdcall SFileRegisterLoadNotifyProc(pfnSFileOpenCallback pfnCallback, voi
 
 // Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(0x57) and otherwise stores it in g_pDirectSound. Counterpart of SFileDdaDestroy, which clears the same global.
 BOOL __stdcall SFileDdaInitialize(IDirectSound * lpDS) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(lpDS);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, lpDS);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     g_pDirectSound = lpDS;
     return 1;
 }
@@ -1106,9 +1107,15 @@ int __stdcall SFileGetArchiveInfo(D2ArchiveStrc * pArchive, int * pnArchiveType,
 // Copies an open archive's name into the caller's buffer, bounded by nBufferSize.
 int __stdcall SFileGetArchiveName(D2ArchiveStrc * pArchive, char * szOutBuffer, int32_t nBufferSize) {
     D2ArchiveStrc* pArchiveRecord;
-    D2_CHECKS_BEGIN;
-    D2_CHECK_BLANK(szOutBuffer, *szOutBuffer = '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    if (szOutBuffer) {
+      *szOutBuffer = '\0';
+    } else {
+      nArgsValid = 0;
+    }
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     EnterCriticalSection(&gSFileCritSect);
     int bValid = CheckArchiveHandle(pArchive, &pArchiveRecord);
     if (!bValid) {
@@ -1137,9 +1144,15 @@ int32_t __stdcall SFileGetBasePath(char * szText, int32_t nMaxLength) {
 
 int32_t __stdcall SFileGetFileTime(D2MPQFileStrc * pArchive, void * pFileTime) {
     D2MPQFileStrc* pFileTimeSlot;
-    D2_CHECKS_BEGIN;
-    D2_CHECK_BLANK(pFileTime, *(D2ArchiveStrc**)pFileTime = 0);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    if (pFileTime) {
+      *(D2ArchiveStrc**)pFileTime = 0;
+    } else {
+      nArgsValid = 0;
+    }
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pArchive, &pFileTimeSlot);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (!bIsValidHandle) {
@@ -1212,9 +1225,15 @@ int __stdcall GetFileMD5(D2MPQFileStrc * hFile, uint32_t * pMD5Out) {
 // 1.14d mac: 00013adb
 int __stdcall SFileGetFileName(D2MPQFileStrc * pFile, char * szText, int32_t nBufferSize) {
     D2MPQFileStrc* pFileRecord;
-    D2_CHECKS_BEGIN;
-    D2_CHECK_BLANK(szText, *szText = '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    if (szText) {
+      *szText = '\0';
+    } else {
+      nArgsValid = 0;
+    }
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pFile, &pFileRecord);
     if (!bIsValidHandle) {
@@ -1239,9 +1258,15 @@ int __stdcall SFileGetFileName(D2MPQFileStrc * pFile, char * szText, int32_t nBu
 int __stdcall CopyFileRecordNameOrAlias(D2MPQFileStrc * pArchive, char * szOutName, int32_t nBufferOutputLength) {
     char* szBufferInput;
     char* szOutNameSlot;
-    D2_CHECKS_BEGIN;
-    D2_CHECK_BLANK(szOutName, *szOutName = '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    if (szOutName) {
+      *szOutName = '\0';
+    } else {
+      nArgsValid = 0;
+    }
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pArchive, (D2MPQFileStrc**)&szOutNameSlot);
     if (!bIsValidHandle) {
@@ -1314,9 +1339,11 @@ DWORD __stdcall SFileGetFileSize(D2MPQFileStrc * pMPQFile, LPDWORD pdwFileSizeHi
 
 int __stdcall GetFileTimestamp(D2MPQFileStrc * pArchive, LPFILETIME pFileTime) {
     D2MPQFileStrc * pFileSlot;
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pFileTime);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pFileTime);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pArchive, &pFileSlot);
     if (!bIsValidHandle) {
@@ -1357,9 +1384,11 @@ void __stdcall SFileSetAsyncBudget(uint32_t nBudgetBytesPerSec) {
 // @basis behaviour-confirmed, and a hard contradiction of the old name. The single parameter is a PATH STRING, not a handle count: it is length-checked against MAX_PATH (0x104, SetLastError(0xa1) = ERROR_BAD_PATHNAME on overflow), copied into the global base-path buffer lpFilename_00778f28, and a trailing backslash is appended if absent. An empty string clears the base path. Nothing in the body touches a handle table. Counterpart of SFileGetBasePath (004160a0).
 // 1.14d mac: 00015471
 int32_t __stdcall SFileSetBasePath(char * szText) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (!*szText) {
       szSFileBasePath[0] = '\0';
     } else {
@@ -1386,9 +1415,11 @@ int32_t __stdcall SFileSetBasePath(char * szText) {
 // @basis behaviour-confirmed, and a hard contradiction of the old name in BOTH halves. It is a setter, not a getter - it writes its argument into the global. And the value is a chunk size, not a handle count: the argument is rejected unless it is a power of two ((n-1) & n == 0), and downstream the global is used as the read granularity in SFILE_ReadFile (nChunkCount = <global>) and as a byte-rate numerator in SFILE_AsyncIOWorkerThread (<global> * 1000 / gnSFileAsyncIOPriority). A maximum-file-handle count would need neither a power-of-two constraint nor a role in the read loop. NOTE: the global itself is still named gnSFileMaxFileHandles and inherits the same error; it should read gnSFileDataChunkSize.
 // 1.14d mac: 0001553b
 void __stdcall SFileSetDataChunkSize(uint32_t nChunkSize) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(!(nChunkSize - 1 & nChunkSize));
-    D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, !(nChunkSize - 1 & nChunkSize));
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return;
+    }
     gnSFileDataChunkSize = nChunkSize;
 }
 
@@ -1462,9 +1493,11 @@ void __stdcall SFileSetPlatform(uint8_t byPlatform) {
 // @blizzard SFileUnloadFile (Storm 1.10b PPC)
 // 1.14d mac: 0001558c
 int32_t __stdcall SFileUnloadFile(void * pFile) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pFile);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pFile);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     SMem::SMemFree(pFile, ".\\SOURCE\\SFILE.CPP", 0x1407, 0);
     return 1;
 }
@@ -1641,9 +1674,11 @@ int __fastcall CheckArchiveDontCloseHandle2(intptr_t pArchive) {
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard InternalReadAligned (SFILE.CPP)
 uint32_t __stdcall InternalReadAligned(D2MPQFileStrc * pMPQFile, uint32_t nFileOffset, uint32_t * pDstBuf, uint32_t nReadLen) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(!((pMPQFile->pArchive->nSectorSize - 1) & nFileOffset));
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, !((pMPQFile->pArchive->nSectorSize - 1) & nFileOffset));
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     if (!nReadLen) {
       return 0;
@@ -2607,12 +2642,12 @@ BOOL __stdcall SFileDdaSetVolume(D2MPQFileStrc * hFile, int32_t lVolume, int32_t
 }
 
 int __stdcall SFileFileExistsEx(D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwSearchFlags) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szFileName);
-    D2_CHECKS_ASSUME_(szFileName);
-    D2_CHECK(*szFileName != '\0');
-    D2_CHECKS_ASSUME_(*szFileName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szFileName);
+    STORM_CHECK(nArgsValid, *szFileName != '\0');
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     Initialize();
     int nResult = GetFileBlockEntry(pArchive, szFileName, dwSearchFlags, nullptr, nullptr, nullptr);
@@ -3452,17 +3487,15 @@ static inline char* SFILE_LinkNext(const StormLinkStrc* pLink) {
 }
 
 int __stdcall EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPriority, int nParam, D2ArchiveStrc * * ppArchive) {
-    // codegen-chosen: the argument checks accumulate into one flag, the prefix's first byte read as volatile
-    int nValid = -1;
+    int nArgsValid = -1;
     if (!ppArchive) {
-      nValid = 0;
+      nArgsValid = 0;
     } else {
-      *ppArchive = 0;
+      *ppArchive = nullptr;
     }
-    nValid &= szText ? -1 : 0;
-    nValid &= *(const volatile char*)szText ? -1 : 0;
-    if (!nValid) {
-      SErr::SErrSetLastError(0x57);
+    STORM_CHECK(nArgsValid, szText);
+    STORM_CHECK(nArgsValid, *szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
     }
 
@@ -3505,17 +3538,17 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
     // Static local variables (originally global data)
     static uint32_t gbSFileStreamCallbackPending; D2_STATIC_GUARD_BSS(gbSFileStreamCallbackPending, "Storm::Source::SFile::SFileOpenFileEx::gbSFileStreamCallbackPending");
 
-    D2_CHECKS_BEGIN;
+    int nArgsValid = -1;
     if (!phFile) {
-      d2Checks_ = 0;
+      nArgsValid = 0;
     } else {
       *phFile = 0;
     }
-    D2_CHECK(szFileName);
-    D2_CHECKS_ASSUME_(szFileName);
-    D2_CHECK(*szFileName != '\0');
-    D2_CHECKS_ASSUME_(*szFileName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, szFileName);
+    STORM_CHECK(nArgsValid, *szFileName != '\0');
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     EnterCriticalSection(&gSFileCritSect);
     Initialize();
@@ -3668,9 +3701,11 @@ static inline void ReleaseFileRecord(D2MPQFileStrc * pFile) {
 
 // @blizzard IssueRequest (SFILE.CPP)
 static D2StormAsyncOpStrc * __stdcall IssueRequest(D2MPQFileStrc * pMPQFile, uint32_t nFileOffset, void * pChunkWritePtr, void * pReadBufferBase, IDirectSoundBuffer * pStream, uint32_t pUserCtx2, D2StormAudioStreamRec * pParentStream, uint32_t nChunkSize, int32_t nTimeoutMs, uint32_t bUrgent, HANDLE hCompletionEvent, uint32_t bQueueImmediately, int32_t bIsLastChunk, D2StormAsyncCompletionStrc * pCompletion) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pChunkWritePtr || pStream);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pChunkWritePtr || pStream);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     D2StormAsyncOpStrc* pRequest;
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
@@ -4335,17 +4370,21 @@ static void SetRequestUrgentByBuffer(void * pReadBuffer, BOOL bUrgent) {
 // Cancels async request without returning status. Validates handle (sets 0x57 if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by Free to silently cancel pending I/O during cleanup.
 // 1.14d mac: 00012264
 void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(nAsyncHandle);
-    D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, nAsyncHandle);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return;
+    }
     CancelRequest(nAsyncHandle, nullptr);
 }
 
 // Cancels async request and returns status. Validates handle (returns 0 + 0x57 if zero), then calls SFILE_CancelAsyncRequest(param1, 0) and returns its result (1=success, 0=failure).
 int __stdcall CancelAsyncRequestWithStatus(void * nRequestHandle) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(nRequestHandle);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, nRequestHandle);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     int nResult = CancelRequest(nRequestHandle, nullptr);
     return nResult;
 }
@@ -4403,9 +4442,11 @@ BOOL __stdcall SFileDdaEnd(D2MPQFileStrc * hFile) {
 
 // Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals ghAsyncIOEvent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.pReadBuffer (+0x3c).
 void __stdcall SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pReadBuffer);
-    D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pReadBuffer);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return;
+    }
     SetRequestUrgentByBuffer(pReadBuffer, (uint32_t)(nPriority > 0));
     if (nPriority < 1) {
       return;
@@ -4422,10 +4463,11 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
       *pBytesRead = 0;
     }
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pOutputBuffer);
-    D2_CHECKS_ASSUME_(pOutputBuffer);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pOutputBuffer);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     EnterCriticalSection(&gSFileCritSect);
     D2MPQFileStrc* pFile;
     if (!CheckFileHandle(pFileHandle, &pFile)) {
@@ -4559,10 +4601,16 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
 // @sourcefile .\SOURCE\SFILE.CPP
 // 1.14d mac: 00013c35
 uint32_t __stdcall SFileLoadFileEx2(D2ArchiveStrc * pArchive, char * pFileHandle, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nExtraPadBytes, uint32_t nSearchScope, LPOVERLAPPED nReadCtx, int nReadFlags) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pFileHandle);
-    D2_CHECK_BLANK(ppOutBuffer, *ppOutBuffer = 0);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pFileHandle);
+    if (ppOutBuffer) {
+      *ppOutBuffer = 0;
+    } else {
+      nArgsValid = 0;
+    }
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (pdwOutSize) {
       *pdwOutSize = 0;
     }
@@ -4709,10 +4757,11 @@ struct SFileWaveRiffHeader {
 };
 
 BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos, int32_t lVolume, int32_t lPan, IDirectSoundBuffer * lpDSB) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(dwBufferBytes);
-    D2_CHECKS_ASSUME_(dwBufferBytes);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, dwBufferBytes);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (!g_pDirectSound) {
       SErr::SErrSetLastError(0x85100071);
       return 0;
@@ -4950,13 +4999,17 @@ int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_
     int bOpened;
     D2ArchiveStrc* pArchive;
     char szFullPath[260];
-    D2_CHECKS_BEGIN;
-    D2_CHECK_ELSE_BLANK(ppArchive, *ppArchive = 0);
-    D2_CHECK(szArchiveName);
-    D2_CHECKS_ASSUME_(szArchiveName);
-    D2_CHECK(*szArchiveName != '\0');
-    D2_CHECKS_ASSUME_(*szArchiveName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    if (!ppArchive) {
+      nArgsValid = 0;
+    } else {
+      *ppArchive = 0;
+    }
+    STORM_CHECK(nArgsValid, szArchiveName);
+    STORM_CHECK(nArgsValid, *szArchiveName != '\0');
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     Initialize();

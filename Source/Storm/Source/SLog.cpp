@@ -6,6 +6,7 @@
 #include "Source/Storm/Source/SSTR.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SFile.data.h"
+#include "Source/Storm/ParameterChecks.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -168,13 +169,17 @@ BOOL __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOu
     // Static local variables (originally global data)
     static uint32_t gnSLogSequence; D2_STATIC_GUARD_BSS(gnSLogSequence, "Storm::Source::SLog::SLogCreate::gnSLogSequence");
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szFileName);
-    D2_CHECKS_ASSUME_(szFileName);
-    D2_CHECK(*szFileName != '\0');
-    D2_CHECKS_ASSUME_(*szFileName != '\0');
-    D2_CHECK_BLANK(pnHandleOut, *pnHandleOut = 0);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szFileName);
+    STORM_CHECK(nArgsValid, *szFileName != '\0');
+    if (pnHandleOut) {
+      *pnHandleOut = 0;
+    } else {
+      nArgsValid = 0;
+    }
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     HANDLE hFile = CreateFileA(szFileName, 0x40000000, 3, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
     if (hFile == (HANDLE)-1) {
       return 0;

@@ -6,7 +6,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Client/Unit/Monster.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Chat/Chat.h"
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Common/D2BitBufferStrc.h"
@@ -180,7 +180,6 @@
 #include "Source/D2Common/Monsters/MONSTERS.inline.h"
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
-#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Monster/Ai/Baal.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
@@ -242,7 +241,6 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 namespace D2Game::Monster::AI {
 
 using ::D2Common::Units::GetClassId;
-using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnit;
 using ::D2Common::Units::GetYPosFromDynamicPathUnit;

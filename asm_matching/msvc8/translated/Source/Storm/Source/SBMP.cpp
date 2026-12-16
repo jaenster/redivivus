@@ -5,6 +5,7 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Source/SSTR.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/Storm/ParameterChecks.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2GifLzwEncoderStrc) == 0x134, "SMemZero(sizeof(D2GifLzwEncoderStrc)): the 32-bit layout must be the 0x134 bytes 1.14d clears");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -411,20 +412,16 @@ static int __stdcall WriteTGA(HANDLE hFile, uint8_t * pPixels, PALETTEENTRY * pP
 
 // @blizzard FlipImage (SBMP.CPP)
 static void __stdcall FlipImage(void * dst, uint8_t * src, int dstSize, int rowWidth, int srcStride, int numRows) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(dst);
-    D2_CHECKS_ASSUME_(dst);
-    D2_CHECK(src);
-    D2_CHECKS_ASSUME_(src);
-    D2_CHECK(dstSize);
-    D2_CHECKS_ASSUME_(dstSize);
-    D2_CHECK(rowWidth);
-    D2_CHECKS_ASSUME_(rowWidth);
-    D2_CHECK(srcStride);
-    D2_CHECKS_ASSUME_(srcStride);
-    D2_CHECK(numRows);
-    D2_CHECKS_ASSUME_(numRows);
-    D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, dst);
+    STORM_CHECK(nArgsValid, src);
+    STORM_CHECK(nArgsValid, dstSize);
+    STORM_CHECK(nArgsValid, rowWidth);
+    STORM_CHECK(nArgsValid, srcStride);
+    STORM_CHECK(nArgsValid, numRows);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return;
+    }
     src += (numRows - 1) * srcStride;
     uint8_t* pDstEnd = (uint8_t*)dst + dstSize;
     do {
@@ -1136,13 +1133,14 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
       *pnBpp = 0;
     }
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pszPath);
-    D2_CHECKS_ASSUME_(pszPath);
-    D2_CHECK(*pszPath);
-    D2_CHECKS_ASSUME_(*pszPath);
-    D2_CHECK(nPixelBufferSize || !pPixels);
-    D2_CHECKS_END_NO_ASSUME(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pszPath);
+    STORM_CHECK(nArgsValid, *pszPath);
+    STORM_CHECK(nArgsValid, nPixelBufferSize || !pPixels);
+    if (!nArgsValid) {
+      SErr::SErrSetLastError(0x57);
+      return 0;
+    }
     D2MPQFileStrc* pFile;
     if (!SFile::SFileOpenFile(pszPath, &pFile)) {
       return 0;
@@ -1180,20 +1178,16 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
 // @rename-basis The PPC export vector for SBmpSaveImage points past this function to an 80-byte wrapper at 10004a90 that calls .SaveImageEx with a zero seventh argument, so the seven-argument extension-dispatching writer is the Ex, not the export. 1.14d has the identical pair: this function plus the six-argument forwarder at 006c7000, which is SBmpSaveImage.
 // @former-name SBMP_SaveImageToFile
 int __stdcall SaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPixels, int32_t nWidth, int nHeight, int nBpp, DWORD dwStride) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_ASSUME_(szText);
-    D2_CHECK(*szText);
-    D2_CHECKS_ASSUME_(*szText);
-    D2_CHECK(nBpp != 8 || nPalette);
-    D2_CHECKS_ASSUME_(nBpp != 8 || nPalette);
-    D2_CHECK(pbPixels);
-    D2_CHECKS_ASSUME_(pbPixels);
-    D2_CHECK(nWidth > 0);
-    D2_CHECKS_ASSUME_(nWidth > 0);
-    D2_CHECK(nHeight > 0);
-    D2_CHECKS_ASSUME_(nHeight > 0);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    STORM_CHECK(nArgsValid, *szText);
+    STORM_CHECK(nArgsValid, nBpp != 8 || nPalette);
+    STORM_CHECK(nArgsValid, pbPixels);
+    STORM_CHECK(nArgsValid, nWidth > 0);
+    STORM_CHECK(nArgsValid, nHeight > 0);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     // Only TGA takes 24- and 32-bit pixels; every other format is 256-color.
     char* szExt = FindExtension((char*)szText);
@@ -1266,14 +1260,13 @@ BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOut
       *pnBpp = 0;
     }
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_ASSUME_(szText);
-    D2_CHECK(*szText != '\0');
-    D2_CHECKS_ASSUME_(*szText != '\0');
-    D2_CHECK(ppOutputBuf);
-    D2_CHECKS_ASSUME_(ppOutputBuf);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    STORM_CHECK(nArgsValid, *szText != '\0');
+    STORM_CHECK(nArgsValid, ppOutputBuf);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     int32_t iOpenResult;
     iOpenResult = SFile::SFileOpenFile(szText, &hArchiveFile);
     if (iOpenResult) {

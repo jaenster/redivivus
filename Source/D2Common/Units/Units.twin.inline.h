@@ -46,13 +46,4 @@ static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(D2UnitStrc * pUni
   return 0;
 }
 
-// GetGUID as the game inlines it at its call sites.
-static inline uint32_t GetGUIDInline(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      return -1;
-    }
-
-    return pUnit->nUnitGUID;
-}
-
 } // namespace D2Common::Units

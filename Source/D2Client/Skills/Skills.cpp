@@ -186,12 +186,10 @@
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Items/ItemMods.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -847,7 +845,7 @@ uint32_t __fastcall GetTargetTypeForSkill(D2UnitStrc * pUnit, D2UnitStrc * pTarg
 
 using ::D2Common::Units::GetType;
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // Tests whether pUnit2 is a legal skill target for caster pUnit under the skill's target-flags bitmask (nTargetFlags). Switches on the target's unit type, requiring the matching allow-bit (player/monster/object/missile/item) and checking liveness/anim-mode (e.g. dead/death rejected unless the corpse-target bit 0x1000 is set). Applies optional filters per bit: undead-only (0x4), exclude-boss (0x4000), monster-stat flag (0x40000), not-in-town (0x100), skill-target-type & non-NPC (0x10000), CanInteractWith (0x8000), in-melee-range (0x20000), not just-hit (0x80000), and line-of-sight wall collision (0x200). Returns 1 if the target passes all applicable checks, 0 otherwise.
 // 1.14d mac: 000814d1 D2Client::SKILLS::Skills::CheckTarget
@@ -1318,7 +1316,7 @@ static int32_t __stdcall sCastSkillClient(D2UnitStrc * pUnit, eD2Skills eSkill, 
     nullptr
 }; D2_STATIC_GUARD(SKILLCLTSTFUNCS, "D2Client::SKILLS::Skills::sCastSkillClient::SKILLCLTSTFUNCS");
 
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1517,7 +1515,7 @@ int32_t __fastcall CastSkillClientArgsReversed(D2UnitStrc * pUnit, eD2Skills eSk
 
 // Runs the client-side visual/audio presentation for a cast skill. Validates eSkill against Skills.txt and its cltdofunc index. If the skill has a cltmissile, spawns that client missile from the unit toward the target coords (resolved via GetCooordinates when bHasTarget, offset from the unit's path position) using either MakeMissile or CreateFromUnitWithOffset depending on skill flag bit1. Then invokes the skill's client DoFunc from the SKILLCLTDOFUNCS dispatch table (or ItemCltEffect override when targeted); both paths set the unit's SKSRVDOFUNC flag. Frees/swaps the skill light map. On success plays dosound on the caster and tgtsound/tgtoverlay on the confirmed target unit, and for the local player applies the skill's cast delay to the game data timer (clamped to 0xC, anim-mode guarded). Returns 1 if anything fired (missile/dofunc), else 0. Pure client effect, no gameplay state.
 uint32_t __fastcall ExecuteClientDoFunc(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bHasTarget) {
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1729,7 +1727,7 @@ void __fastcall ExecuteClientProgressWithAura(D2UnitStrc * pUnit, D2UnitStrc * p
 
     D2StatListExStrc* pAuraStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)nAuraState);
     if (!pAuraStatList) {
-      pAuraStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetType(pUnit), GetGUIDInline(pUnit));
+      pAuraStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetType(pUnit), GetGUID(pUnit));
       if (!pAuraStatList) {
         return;
       }
@@ -2308,7 +2306,7 @@ void __fastcall CltAdjustSkillTabBonuses(D2UnitStrc * pUnit, int32_t nBonusDelta
     while (pSkill) {
       D2SkillStrc* pSkillNext = D2Common::Skills::GetNext(pSkill);
       eD2Skills eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x974);
-      D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
       if (!pSkillsTxt) {
         continue;
       }

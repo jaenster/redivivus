@@ -16,12 +16,9 @@
 #define strcasecmp _stricmp
 #define strncasecmp _strnicmp
 
-// The C99 names VC8's CRT lacks, as the functions they stand for. (vc8_translate
-// drops d2_platform.h's reverse `#define _snprintf snprintf`, which would loop.
-// A wrapper function would not do: a variadic one cannot be inlined, and every
-// call site would call it instead of the CRT.)
+// vc8_translate drops d2_platform.h's reverse definition of _snprintf.
+// VC8 provides vsnprintf through its own weak alias in libcmt.lib.
 #define snprintf _snprintf
-#define vsnprintf _vsnprintf
 
 // A typedef the Windows Server 2003 SDK predates (winreg.h gained it later).
 typedef LONG LSTATUS;

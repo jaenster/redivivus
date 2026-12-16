@@ -21,7 +21,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Seed.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -297,6 +296,7 @@ static void sApplySpecialUmods(D2UnitStrc * pUnit, D2UnknownCreateMonsterStrc * 
       case 0x148:
       case 0x149:
       case 0x14a:
+      case 0x162:
         Monsters::InitUmods(pGame, pUnit, 0xe, 0);
         return;
       case 0x154:
@@ -304,9 +304,6 @@ static void sApplySpecialUmods(D2UnitStrc * pUnit, D2UnknownCreateMonsterStrc * 
       case 0x156:
       case 0x157:
         Monsters::InitUmods(pGame, pUnit, 0xf, 0);
-        return;
-      case 0x162:
-        Monsters::InitUmods(pGame, pUnit, 0xe, 0);
         return;
       case 0x1cd:
         Monsters::InitUmods(pGame, pUnit, 0x21, 0);
@@ -942,7 +939,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtRoomPosGuid(::SGAMEDATA * pGame, D2RoomStr
     return pMonster;
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // 1.14d mac: 001e2a6e
 D2UnitStrc * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, BOOL bTransferBoss, int16_t wFlags) {
@@ -959,7 +956,7 @@ D2UnitStrc * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, D2RoomStrc 
     sCreateParams.nY = nY;
     D2UnitStrc* pUnit = CreateMonster(&sCreateParams);
     if (pUnit) {
-      Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, GetGUIDInline(pUnit), UNIT_MONSTER, 1, bTransferBoss);
+      Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, GetGUID(pUnit), UNIT_MONSTER, 1, bTransferBoss);
     }
 
     return pUnit;

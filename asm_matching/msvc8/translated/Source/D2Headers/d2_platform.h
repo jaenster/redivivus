@@ -776,7 +776,7 @@ static inline void d2_store24(void* p, uint32_t v) { uint32_t t = v; std::memcpy
 // The link is { prev link, next item }; a negative next is ~&terminator.
 // The words are intptr_t, which is int on the 32-bit target: an address or its complement.
 struct D2StormLinkWords { D2StormLinkWords* m_prevlink; intptr_t m_next; };
-static inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset) {
+inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset) {
   const D2StormLinkWords* pThis = (const D2StormLinkWords*)pLink;
   if (pThis->m_next < 0) return ~pThis->m_next;
   if (nLinkOffset < 0) nLinkOffset = (intptr_t)pThis - pThis->m_prevlink->m_next;
@@ -803,33 +803,15 @@ static inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset)
 #define D2_CONTEXT_X87_AREA(c) ((c).FloatSave.RegisterArea)
 #endif
 
-// A parameter-check block (see param-check-block.ts): every D2_CHECK ANDs an all-ones or zero
-// mask into one accumulator, all checks are evaluated, and one test of it runs the failure arm.
-// VC8 compiles a check to neg/sbb and the accumulation to and; with the assumption after the block
-// it lays the block out as the original does. Other compilers need no assumption.
-#if defined(_MSC_VER)
+// Only VC8 needs the range information for the original instruction order.
+// An optimizer that propagates it backwards can discard the error path.
+#if defined(_MSC_VER) && _MSC_VER == 1400
 #define D2_CHECKS_ASSUME_(c) __assume(c)
-#else
-#define D2_CHECKS_ASSUME_(c) ((void)0)
-#endif
-
-// A value-range fact for the optimiser, where VC8 needs it to lay a function out as the original.
-// Other compilers need no assumption.
-#if defined(_MSC_VER)
 #define D2_ASSUME(c) __assume(c)
 #else
+#define D2_CHECKS_ASSUME_(c) ((void)0)
 #define D2_ASSUME(c) ((void)0)
 #endif
-#define D2_CHECKS_BEGIN do { int d2Checks_ = -1
-#define D2_CHECK(c) d2Checks_ &= (c) ? -1 : 0
-#define D2_CHECKS_END(fail, r) if (!d2Checks_) { fail; return r; } D2_CHECKS_ASSUME_(d2Checks_); } while (0)
-#define D2_CHECKS_END_VOID(fail) if (!d2Checks_) { fail; return; } D2_CHECKS_ASSUME_(d2Checks_); } while (0)
-// The end without the assumption. VC8 then tests the last mask against the accumulator (test, not and),
-// as SBmpLoadImage does where its last check is a branch.
-#define D2_CHECKS_END_NO_ASSUME(fail, r) if (!d2Checks_) { fail; return r; } } while (0)
-#define D2_CHECK_BLANK(c, blank) if (c) blank; else d2Checks_ = 0
-// The same check with the failing test first, as some Storm entry points lay it out.
-#define D2_CHECK_ELSE_BLANK(c, blank) if (!(c)) d2Checks_ = 0; else blank
 
 #ifndef D2_FORCEINLINE
 #if defined(_MSC_VER)
@@ -843,13 +825,13 @@ static inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset)
 #define D2_SEED_NEXT(seed) ((D2SeedStrc)((uint64_t)(uint32_t)(seed).nSeedLow * 0x6ac690c5u + (uint64_t)(uint32_t)(seed).nSeedHigh))
 #define D2_SEED_NEXT_VAL(sv) ((D2SeedStrc)((uint64_t)(uint32_t)(sv) * 0x6ac690c5u + ((uint64_t)(sv) >> 32)))
 
-template <class TSeed> static inline uint32_t D2_SeedRoll(TSeed* pSeed) {
+template <class TSeed> inline uint32_t D2_SeedRoll(TSeed* pSeed) {
     uint64_t lNext = (uint64_t)(uint32_t)pSeed->nSeedLow * 0x6ac690c5u + (uint64_t)(uint32_t)pSeed->nSeedHigh;
     pSeed->nSeedHigh = (uint32_t)(lNext >> 32);
     pSeed->nSeedLow = (uint32_t)lNext;
     return (uint32_t)lNext;
 }
-template <class TSeed> static D2_FORCEINLINE uint32_t D2_SeedRollLimited(TSeed* pSeed, int nMax) {
+template <class TSeed> D2_FORCEINLINE uint32_t D2_SeedRollLimited(TSeed* pSeed, int nMax) {
     if (nMax <= 0) return 0;
     if ((nMax - 1) & nMax) return D2_SeedRoll(pSeed) % (uint32_t)nMax;
     return D2_SeedRoll(pSeed) & (uint32_t)(nMax - 1);
@@ -896,13 +878,6 @@ template <class TSeed> static D2_FORCEINLINE uint32_t D2_SeedRollLimited(TSeed* 
 #else
 #define D2_VC8_OPTIMIZE(list, onoff)
 #define D2_VC8_OPTIMIZE_END
-#endif
-
-// An 8-byte aligned local: VC8 realigns the frame (and esp, -8) and addresses the frame through ESP.
-#if defined(_MSC_VER)
-#define D2_ALIGN8 __declspec(align(8))
-#else
-#define D2_ALIGN8 __attribute__((aligned(8)))
 #endif
 
 // A shift count as x86 takes it: SHL/SHR/SAR by CL use its low five bits. The decompiler

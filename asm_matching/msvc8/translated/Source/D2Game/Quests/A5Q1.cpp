@@ -11,7 +11,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -596,7 +595,7 @@ void __fastcall InitFuncLarzukGreeting(D2ObjectInitFnArg * pInitArg) {
 
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // A5Q1 object init fn 71: spawns Shenk the Overseer (monstats 0x1ff) once per quest at a valid location in the room, records his unit GUID + spawn-guard flags, and copies the preset DRLG map file for his AI. Guards via per-quest "already spawned" byte. No quest-record bit changes.
 // 1.14d mac: 0023ae11
 void __fastcall InitFuncLarzukStandard(D2ObjectInitFnArg * pInitArg) {
@@ -626,7 +625,7 @@ void __fastcall InitFuncLarzukStandard(D2ObjectInitFnArg * pInitArg) {
     }
 
     ppSrcMapAI->bShenkSpawned = 1;
-    ppSrcMapAI->nShenkMonsterGUID = GetGUIDInline(pSpawnedUnit);
+    ppSrcMapAI->nShenkMonsterGUID = GetGUID(pSpawnedUnit);
     pSpawnedUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
     if (!(ppSrcMapAI->pPresetDrlgFile && ppSrcMapAI->pPresetDrlgFile->pPosition && !ppSrcMapAI->bDrlgMapTaken)) {
       return;

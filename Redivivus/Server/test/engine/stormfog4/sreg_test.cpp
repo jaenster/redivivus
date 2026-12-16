@@ -165,8 +165,19 @@ TEST_CASE("storm: SRegDeleteValue opens the key read-only and fails on a missing
     CHECK(R::SRegDeleteValue(gszKey, gszMissing, 0) == 0);
 }
 
-// Null names are not tried: the guard evaluates every condition (D2_CHECK, no short circuit, as
-// the 1.14d guards do), so a null name is dereferenced by the "not empty" test after it.
+// The VC8 build keeps 1.14d's eager evaluation of both the pointer and
+// its first byte. Other builds can reject null names before reading them.
+#if !defined(_MSC_VER) || _MSC_VER != 1400
+TEST_CASE("storm: SRegLoadValue rejects null names before reading them") {
+    int32_t n = 123;
+    CHECK(R::SRegLoadValue(nullptr, gszNumber, kUserOnly, &n) == 0);
+    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(R::SRegLoadValue(gszKey, nullptr, kUserOnly, &n) == 0);
+    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(n == 123);
+}
+#endif
+
 TEST_CASE("storm: the SReg calls refuse empty key and value names") {
     char szEmpty[] = "";
     char sz[8] = "x";

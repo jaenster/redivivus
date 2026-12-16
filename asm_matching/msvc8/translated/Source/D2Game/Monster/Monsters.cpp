@@ -143,7 +143,6 @@
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Units/Missile.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Monster/Monsters.data.h"
@@ -3693,7 +3692,7 @@ D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, D2RoomStrc * pRo
         Quests::QUESTS::OnUniqueMonsterSpawned(pGame, pUnit);
         break;
       case 0x3c:
-        Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), UNIT_MONSTER, 1, 0);
+        Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUID(pUnit), UNIT_MONSTER, 1, 0);
         nUModCount = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UnitGetRoom(pUnit), 0x1c5);
         Monster::Create::SpawnMinionsBySlot(pGame, pUnit, nUModCount, eD2MonsterAnimMode_ns::Neutral, 10, 0x14, 0x40);
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pUnit, QUESTINT_BetrayalOfHaggorath);

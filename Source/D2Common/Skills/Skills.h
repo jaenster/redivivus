@@ -1286,7 +1286,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
 namespace D2Common::Skills {
 
 // Function declarations
-__attribute__((noinline)) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
+inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
 void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
 int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);

@@ -19,7 +19,6 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Waypoints.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include <limits.h>
@@ -1792,7 +1791,7 @@ void __stdcall StoreOwnerInfo(D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t
 // 1.14d mac: 00190e08
 void __stdcall StoreOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
     if (pOwner) {
-      sStoreOwnerTypeAndGUID(pUnit, UnitGetType(pOwner), GetGUIDInline(pOwner));
+      sStoreOwnerTypeAndGUID(pUnit, UnitGetType(pOwner), GetGUID(pOwner));
       return;
     }
 
@@ -1919,42 +1918,37 @@ BOOL __stdcall IsSoftMonster(D2UnitStrc * pUnit) {
     return (uint32_t)(bResult != 0);
 }
 
-// Allocates and zero-initialises a D2UnitDataPlayerStrc (0x16C bytes) for pUnit if not already present. For each of the 3 acts, allocates a quest-bit buffer and a waypoint record. Sets the initial portal flags to the Rogue Encampment default and zeroes the trade tick. Halts if pUnit is null or player data already exists. Calls FIELDTBLS_AllocPlayerData_STUB for cube/recipe table setup.
+// Allocate the player's quest records and waypoints for each difficulty,
+// then set the initial portal flags and clear the pending cutscene.
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 00191141
 void __stdcall AllocPlayerData(D2UnitStrc * pUnit) {
-    D2BitBufferStrc* pQuestBuf;
-    D2WaypointStrc* pWaypoint;
-    int iActIdx;
-    int32_t nLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf4f);
       exit(-1);
-    } else {
-      D2UnitDataPlayerStrc* pUnitDataPlayer;
-      if (pUnit->pUnitData.pUnitDataPlayer) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf51);
-        exit(-1);
-      }
-
-      pUnitDataPlayer = D2_NEW_POOL_AT(pUnit->pMemory, D2UnitDataPlayerStrc, ".\\UNITS\\Units.cpp", 0xf52);
-      pUnit->pUnitData.pUnitDataPlayer = pUnitDataPlayer;
-      memset(pUnitDataPlayer, 0, sizeof(D2UnitDataPlayerStrc));
-      pUnit->pUnitData.pUnitDataPlayer->szCharName[0] = '\0';
-      for (iActIdx = 0; iActIdx < (int)_countof(pUnit->pUnitData.pUnitDataPlayer->pQuestRecord); iActIdx++) {
-        pQuestBuf = (D2BitBufferStrc*)QuestRecord::CreateBitBuffer(GetMemPool(pUnit));
-        // codegen-chosen: a volatile read makes the player data reload for the quest store
-        (*(D2UnitDataPlayerStrc* volatile*)&pUnit->pUnitData.pUnitDataPlayer)->pQuestRecord[iActIdx] = pQuestBuf;
-        pWaypoint = (D2WaypointStrc*)Waypoints::Alloc(GetMemPool(pUnit));
-        pUnit->pUnitData.pUnitDataPlayer->pWaypoint[iActIdx] = pWaypoint;
-      }
-
-      nLine = DUNGEON::Dungeon::GetPortalFlagFromLevelId(LEVEL_RogueEncampment);
-      pUnit->pUnitData.pUnitDataPlayer->nPortalFlags = nLine;
-      pUnit->pUnitData.pUnitDataPlayer->bCutscenePending = 0;
-      Txt::Cube::FieldTblsAllocPlayerData2(pUnit);
-      return;
     }
+
+    if (pUnit->pUnitData.pUnitDataPlayer) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf51);
+      exit(-1);
+    } else {
+      D2UnitDataPlayerStrc*& pPlayerData = pUnit->pUnitData.pUnitDataPlayer;
+      pPlayerData = D2_NEW_POOL_AT(pUnit->pMemory, D2UnitDataPlayerStrc, ".\\UNITS\\Units.cpp", 0xf52);
+      memset(pPlayerData, 0, sizeof(*pPlayerData));
+      pPlayerData->szCharName[0] = '\0';
+
+      for (int nDifficulty = 0; nDifficulty < (int)_countof(pPlayerData->pQuestRecord); ++nDifficulty) {
+        D2BitBufferStrc* pQuestBuf = QuestRecord::CreateBitBuffer(GetMemPool(pUnit));
+        pPlayerData->pQuestRecord[nDifficulty] = pQuestBuf;
+        D2WaypointStrc* pWaypoint = Waypoints::Alloc(GetMemPool(pUnit));
+        pPlayerData->pWaypoint[nDifficulty] = pWaypoint;
+      }
+    }
+
+    const int32_t nPortalFlags = DUNGEON::Dungeon::GetPortalFlagFromLevelId(LEVEL_RogueEncampment);
+    pUnit->pUnitData.pUnitDataPlayer->nPortalFlags = nPortalFlags;
+    pUnit->pUnitData.pUnitDataPlayer->bCutscenePending = 0;
+    Txt::Cube::FieldTblsAllocPlayerData2(pUnit);
 }
 
 // @sourcefile .\UNITS\Units.cpp
@@ -3043,7 +3037,6 @@ BOOL __stdcall CanDualWield(D2UnitStrc * pUnit) {
       case UNIT_PLAYER:
         switch (nClassId) {
           case CLASS_BARBARIAN:
-            return 1;
           case CLASS_ASSASSIN:
             return 1;
         }

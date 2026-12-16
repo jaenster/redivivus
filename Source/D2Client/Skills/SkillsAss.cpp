@@ -11,7 +11,6 @@
 #include "Source/D2Client/Unit/Missile.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
@@ -269,7 +268,7 @@ BOOL __fastcall CltStFuncSetChargeUpState(D2UnitStrc * pUnit, eD2Skills eSkill, 
 // 1.14d mac: 0008622f
 BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileCharge(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }

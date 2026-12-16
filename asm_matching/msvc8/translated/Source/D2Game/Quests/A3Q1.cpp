@@ -10,7 +10,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -82,7 +81,7 @@ BOOL __fastcall GetHratliCoords(::SGAMEDATA * pGame, int32_t * pnCoords) {
     return 0;
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // Objects_InitFn50 — (QUEST_SpokeToHratli helper, not Lam Esen). Second-stage init for the Q17 monster: records Charsi-notified flag + monster GUIDs, then — only if record state 0xd (JustCompleted) IS set and the monster was not yet taken — spawns the unique monster (monstats 0xfd), flags it ISRESURRECT|ISINIT, and transplants the DRLG preset map-AI file onto it. Reads SpokeToHratli record state; writes only the quest-specific struct, not the player quest record.
 // 1.14d mac: 0022c18d
@@ -115,7 +114,7 @@ void __fastcall InitFuncHratliEnd(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    pA1Q3Data->nHratliGUID = GetGUIDInline(pMonster);
+    pA1Q3Data->nHratliGUID = GetGUID(pMonster);
     pA1Q3Data->bHratliMapAiSet = true;
     pMonster->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
     if (!(pA1Q3Data->pDrlgMap && pA1Q3Data->pDrlgMap->pPosition && !pA1Q3Data->bDrlgMapTaken)) {

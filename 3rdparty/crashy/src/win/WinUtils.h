@@ -26,17 +26,10 @@
 #include "Source/Storm/Storm.h"
 #include "Source/Fog/Engine/Application.data.h"
 
-// internal::snprintf and internal::vsnprintf are attested names that the VC8 shim defines as macros
-// (snprintf -> _snprintf): dropped for this file, so the functions keep their names. The C runtime's
-// formatter is called as ::_vsnprintf.
+// Keep the name of internal::snprintf when the VC8 shim maps snprintf to _snprintf.
 #ifdef snprintf
 #undef snprintf
 #endif
-#ifdef vsnprintf
-#undef vsnprintf
-#endif
-
-
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 

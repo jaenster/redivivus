@@ -9,6 +9,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/Storm/Source/SCMD.data.h"
+#include "Source/Storm/ParameterChecks.h"
 static_assert(sizeof(void*) != 4 || sizeof(CMDDEF) == 0x40, "SMemAlloc(sizeof(CMDDEF)): the 32-bit layout must be the 0x40 bytes 1.14d allocates");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -375,13 +376,15 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
     }
 
     int32_t nTextLen = SSTR::SStrLen(szText);
-    D2_CHECKS_BEGIN;
-    D2_CHECK(nTextLen < 0x10);
-    D2_CHECK(!dwVariableBytes || pVariable);
-    D2_CHECK((dwFlags & 0x3000000) != 0x2000000 || !gbScmdHasPriorityCommand);
-    D2_CHECK((dwFlags & 0x3000000) || nTextLen > 0);
-    D2_CHECK((dwFlags & 0x30000) || !pVariable || dwVariableBytes == 4);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, nTextLen < 0x10);
+    STORM_CHECK(nArgsValid, !dwVariableBytes || pVariable);
+    STORM_CHECK(nArgsValid, (dwFlags & 0x3000000) != 0x2000000 || !gbScmdHasPriorityCommand);
+    STORM_CHECK(nArgsValid, (dwFlags & 0x3000000) || nTextLen > 0);
+    STORM_CHECK(nArgsValid, (dwFlags & 0x30000) || !pVariable || dwVariableBytes == 4);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     if (!(dwFlags & 0x3000000)) {
       CMDDEF* pNewNode;
@@ -731,10 +734,12 @@ uint32_t __stdcall SCmdGetString(int dwCmdId, char * szText, int dwBufferSize) {
       *szText = '\0';
     }
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECK(dwBufferSize);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    STORM_CHECK(nArgsValid, dwBufferSize);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     int nListIndex = 0;
     do {
       StormLinkedListStrc* pListHead;
@@ -766,9 +771,11 @@ uint32_t __stdcall SCmdGetString(int dwCmdId, char * szText, int dwBufferSize) {
 // @former-name FOG_AppendToBuffer (invented, and in the wrong module - it is not Fog and it appends to nothing)
 // @namespace-fix moved Global -> Storm::Source::SCMD
 BOOL __stdcall SCmdRegisterArgList(ARGLIST * pArgList, uint32_t nCount) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pArgList);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pArgList);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     uint32_t nIndex = 0;
     if (nCount <= 0) {
       return 1;
@@ -820,9 +827,11 @@ BOOL __stdcall SCmdGetBool(int nCmdId) {
 // @former-name SCMD_ParseCommandLine (also resolves a duplicate-name collision: 006c4a00 carried the same name)
 // 1.14d mac: 0000d532
 int __stdcall SCmdProcess(char * szCommandLine, int bSkipFirstToken, pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szCommandLine);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szCommandLine);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (bSkipFirstToken) {
       SSTR::SStrTokenize(&szCommandLine, nullptr, 0, " ,;\"\t\n\r\x1a", nullptr);
     }

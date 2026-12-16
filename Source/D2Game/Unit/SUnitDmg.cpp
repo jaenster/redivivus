@@ -30,15 +30,12 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Game/GameType.h"
 
 using ::D2Common::Units::GetType;
-
-using ::D2Common::Units::GetGUIDInline;
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
@@ -1647,20 +1644,12 @@ static BOOL __stdcall DamageShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageSt
     int32_t nKbDivisor;
     switch (nHitClass) {
       case 2:
-        nKbDivisor = 8;
-        break;
       case 6:
-        nKbDivisor = 8;
-        break;
       case 10:
-        nKbDivisor = 8;
-        break;
       case 11:
         nKbDivisor = 8;
         break;
       case 4:
-        nKbDivisor = 0x20;
-        break;
       case 8:
         nKbDivisor = 0x20;
         break;
@@ -1668,14 +1657,10 @@ static BOOL __stdcall DamageShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageSt
         nKbDivisor = 0x40;
         break;
       case 1:
-        nKbDivisor = 0x10;
-        break;
       case 3:
         nKbDivisor = 0x10;
         break;
       case 7:
-        nKbDivisor = 0x10;
-        break;
       case 9:
         nKbDivisor = 0x10;
         break;
@@ -3244,7 +3229,7 @@ void __fastcall DamageSetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
       return;
     }
 
-    D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwnerUnit, D2Common::Units::GetGUIDInline(pUnit));
+    D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwnerUnit, D2Common::Units::GetGUID(pUnit));
     if (!pPetData) {
       return;
     }

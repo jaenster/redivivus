@@ -179,7 +179,6 @@
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Monsters/MONSTERS.inline.h"
 #include "Source/D2Common/Seed.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Monster/Ai/Baal.h"
@@ -242,7 +241,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 namespace D2Game { namespace Monster { namespace AI {
 
 using ::D2Common::Units::GetClassId;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnit;
 using ::D2Common::Units::GetYPosFromDynamicPathUnit;
@@ -2330,7 +2329,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
       PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
       if (pTarget && UnitGetType(pTarget) == UNIT_PLAYER && !UnitIsDead(pTarget)) {
         int32_t nExpireFrame = pGame->dwGameFrame + 1728000;
-        D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetType(pTarget), GetGUIDInline(pTarget));
+        D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetType(pTarget), GetGUID(pTarget));
         if (pStatList) {
           D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_item_magicbonus, 50 * (pGame->nDifficulty + 1), 0);
           D2Common::Stats::StatsEx::SetStatListTimeout(pStatList, nExpireFrame);
@@ -5007,7 +5006,7 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       if (!eInfernoState) {
         D2MonsterAiCmdStrc aiCmdArgs;
         aiCmdArgs.nCmdArg[0] = 1;
-        aiCmdArgs.nCmdArg[1] = GetGUIDInline(pTarget);
+        aiCmdArgs.nCmdArg[1] = GetGUID(pTarget);
         aiCmdArgs.nCmdArg[2] = GetType(pTarget);
 
         Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
@@ -5416,7 +5415,7 @@ void __fastcall ThinkRegurgitator(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     pCorpse = searchParams.pBestUnit;
     if (pAiGeneral->nArgs[0] == 1) {
       if (pCorpse) {
-        pAiGeneral->nArgs[1] = D2Common::Units::GetGUIDInline(pCorpse);
+        pAiGeneral->nArgs[1] = D2Common::Units::GetGUID(pCorpse);
         if (GetDistanceBetween(pUnit, pCorpse) > 2) {
           CommandWalkToUnitMinStep(pGame, pUnit, pCorpse, 1);
           pAiGeneral->nArgs[0] = 2;
@@ -5445,7 +5444,7 @@ void __fastcall ThinkRegurgitator(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       if (GetDistanceBetween(pUnit, pCorpse) < 9 && (int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[1][pGame->nDifficulty]) {
         CommandWalkToUnitMinStep(pGame, pUnit, pCorpse, 1);
         pAiGeneral->nArgs[0] = 2;
-        pAiGeneral->nArgs[1] = D2Common::Units::GetGUIDInline(pCorpse);
+        pAiGeneral->nArgs[1] = D2Common::Units::GetGUID(pCorpse);
         pAiGeneral->nArgs[2] = 0;
         return;
       }
@@ -5453,7 +5452,7 @@ void __fastcall ThinkRegurgitator(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       if ((int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[4][pGame->nDifficulty]) {
         CommandWalkToUnitMinStep(pGame, pUnit, pCorpse, 1);
         pAiGeneral->nArgs[0] = 2;
-        pAiGeneral->nArgs[1] = D2Common::Units::GetGUIDInline(pCorpse);
+        pAiGeneral->nArgs[1] = D2Common::Units::GetGUID(pCorpse);
         pAiGeneral->nArgs[2] = 0;
         return;
       }
@@ -5478,7 +5477,7 @@ void __fastcall ThinkRegurgitator(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     if (pCorpse && (int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[3][pGame->nDifficulty]) {
       CommandWalkToUnitMinStep(pGame, pUnit, pCorpse, 1);
       pAiGeneral->nArgs[0] = 2;
-      pAiGeneral->nArgs[1] = D2Common::Units::GetGUIDInline(pCorpse);
+      pAiGeneral->nArgs[1] = D2Common::Units::GetGUID(pCorpse);
       pAiGeneral->nArgs[2] = 0;
       return;
     }
@@ -5671,7 +5670,7 @@ void __fastcall ThinkOblivionKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     D2UnitStrc* pBloodLord = sBloodLordScan.pNearestBloodLord;
     if (nDistanceToTarget < pMonStatsTxt->aip[0][pGame->nDifficulty]) {
       if (pMonStatsTxt->aSkill[3] > 0) {
-        D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(pMonStatsTxt->aSkill[3]);
+        D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(pMonStatsTxt->aSkill[3]);
         if (pSkillsTxt && pSkillsTxt->auratargetstate > 0 && !D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, pSkillsTxt->auratargetstate)) {
           UnitCastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[3], pMonStatsTxt->aSkill[3], pTarget, 0, 0);
           pAiGeneral->nArgs[0] = pGame->dwGameFrame + pMonStatsTxt->aip[2][pGame->nDifficulty];
@@ -5737,7 +5736,7 @@ void __fastcall ThinkQuillMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
         eTargetType = UnitGetType(pTarget);
       }
       aiCmdArgs.nCmdArg[1] = eTargetType;
-      aiCmdArgs.nCmdArg[2] = D2Common::Units::GetGUIDInline(pTarget);
+      aiCmdArgs.nCmdArg[2] = D2Common::Units::GetGUID(pTarget);
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
       if (bInCombat) {
         ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);

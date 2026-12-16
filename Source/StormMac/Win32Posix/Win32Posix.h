@@ -171,6 +171,11 @@ typedef long long __int64;
 #ifndef __forceinline
 #define __forceinline inline __attribute__((always_inline))
 #endif
+// The exports Game.exe names in its own export table. Other spellings stay errors.
+#ifndef __declspec
+#define __declspec(x) D2_POSIX_DECLSPEC_##x
+#define D2_POSIX_DECLSPEC_dllexport __attribute__((visibility("default")))
+#endif
 // <x86intrin.h> (read by d2_platform.h on x86-64) has both as macros.
 #ifndef _rotl
 static inline uint32_t _rotl(uint32_t dwValue, int nShift) {
@@ -182,6 +187,10 @@ static inline uint32_t _rotr(uint32_t dwValue, int nShift) {
     return (dwValue >> (nShift & 31)) | (dwValue << ((32 - nShift) & 31));
 }
 #endif
+// USER's character step in a single-byte code page: the next byte, or the terminator itself.
+static inline LPSTR CharNextA(LPCSTR lpsz) {
+    return (LPSTR)(*lpsz ? lpsz + 1 : lpsz);
+}
 
 // ---- records (the SDK's layouts) ----
 struct tagPOINT {

@@ -15,9 +15,8 @@
 #include "Source/D2Game/Unit/SUnitMsg.h"
 #include "Source/D2Game/Unit/sunitproxy.h"
 #include "Source/D2Headers/d2_platform.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
-#include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -323,7 +322,7 @@ static void __stdcall sMonsterSendNpcEnchantsToClient(D2ClientStrc * pClient, D2
     GAME::SCmd::SendChangeMonsterUnit(pClient, nUnitGUID, '\x01', wNameSeed, wEnchant1, wEnchant2, wIsChampion);
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 static void __stdcall sMonsterSendNpcHealthUpdate(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     uint8_t nHitClass = (uint8_t)pUnit->dwLastHitClass;
@@ -338,7 +337,7 @@ static void __stdcall sMonsterSendNpcHealthUpdate(D2ClientStrc * pClient, D2Unit
       byHpPct |= 0x80;
     }
 
-    GAME::SCmd::SendUnitChange(pClient, '\f', '\x01', GetGUIDInline(pUnit), '\x13', nHitClass, byHpPct);
+    GAME::SCmd::SendUnitChange(pClient, '\f', '\x01', GetGUID(pUnit), '\x13', nHitClass, byHpPct);
 }
 
 using ::D2Common::Units::GetType;
@@ -357,7 +356,7 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_TELEPORTED)) {
         wPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
         wPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        GAME::SCmd::SendWarpXY(pClient, '\x15', GetType(pUnit), GetGUIDInline(pUnit), wPosX, wPosY, '\x01');
+        GAME::SCmd::SendWarpXY(pClient, '\x15', GetType(pUnit), GetGUID(pUnit), wPosX, wPosY, '\x01');
         SUnit::UpdateRoomClientVisibility(pGame, pUnit, nullptr);
       }
       if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_DOUPDATE)) {

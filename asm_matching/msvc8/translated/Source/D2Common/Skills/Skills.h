@@ -1286,7 +1286,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2DataTableTxtStrc {
 namespace D2Common { namespace Skills {
 
 // Function declarations
-__declspec(noinline) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
+inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
 void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
 int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);

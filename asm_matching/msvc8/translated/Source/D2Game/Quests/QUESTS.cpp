@@ -65,7 +65,6 @@
 #include "Source/D2Game/Quests/Quests/Quest40.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/A2Q7.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -1710,7 +1709,7 @@ void __fastcall SendNpcGossipPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
     sQuestArgsBuf.pPlayer = pUnit;
     sDispatchBroadcast(true, '\x01', &sQuestArgsBuf);
     sPacket0x27Buf.nId = 0x27;
-    sPacket0x27Buf.nUnitGUID = D2Common::Units::GetGUIDInline(pTarget);
+    sPacket0x27Buf.nUnitGUID = D2Common::Units::GetGUID(pTarget);
     sPacket0x27Buf.eUnitType = (uint8_t)D2Common::Units::GetType(pTarget);
     D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &sPacket0x27Buf.nMessageCount);
     GAME::SCmd::SendNpcInfo(pClient, &sPacket0x27Buf);
@@ -2320,7 +2319,7 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
     }
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // Quest reward delivery: creates an item from a 4-char item code at the given level and quality, sets full durability, and attempts to place it directly into the player's inventory. If inventory is full and bMustDrop is set, finds a nearby spawnable floor tile and drops it there instead; otherwise deletes the item. Returns the created item unit, or null on failure.
 // @sourcefile .\QUESTS\QUESTS.CPP
@@ -2351,7 +2350,7 @@ D2UnitStrc * __fastcall ItemRewardItemInInventory(::SGAMEDATA * pGame, D2UnitStr
       }
 
       D2Common::ITEMS::Items::SetItemDataPage(pRewardItem, INVPAGE_INVENTORY);
-      _bInventoryPlaced = ITEMS::ItemMode::ItemToInventory(".\\QUESTS\\QUESTS.CPP", 0x9cf, pGame, pUnit, GetGUIDInline(pRewardItem), 0, 0, 1, 1, nullptr);
+      _bInventoryPlaced = ITEMS::ItemMode::ItemToInventory(".\\QUESTS\\QUESTS.CPP", 0x9cf, pGame, pUnit, GetGUID(pRewardItem), 0, 0, 1, 1, nullptr);
       if (_bInventoryPlaced) {
         BOOL bIsIdentified;
         bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pRewardItem, ITEMFLAG_IDENTIFIED, 0x9d2, ".\\QUESTS\\QUESTS.CPP");

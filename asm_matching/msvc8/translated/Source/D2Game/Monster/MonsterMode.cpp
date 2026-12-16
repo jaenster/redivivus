@@ -138,7 +138,6 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Game/Event/Dispatch/Monster.h"
 #include "Source/D2Game/Quests/Quests/Quest40.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -920,7 +919,7 @@ BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonster
     sOnDeath(pMonsterKill->nAnimatedMode1, pGame, pUnit);
     TryDropTreasure(pGame, pMonsterKill, 0);
     MonsterRegion::IncreaseMonKillCount(pGame->pMonsterRegion, pUnit);
-    D2Common::DUNGEON::Dungeon::SaveKilledUnitGUID(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetGUIDInline(pUnit));
+    D2Common::DUNGEON::Dungeon::SaveKilledUnitGUID(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetGUID(pUnit));
     D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(D2Common::Units::GetClassId(pUnit));
     if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStats, TxtMonStatsField0x0c_ns::deathDmg)) {
       return 1;

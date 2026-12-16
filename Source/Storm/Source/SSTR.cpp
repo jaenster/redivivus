@@ -6,6 +6,7 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SSTR.data.h"
+#include "Source/Storm/ParameterChecks.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1061,9 +1062,11 @@ namespace Storm::Source::SSTR {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CutStringBeginingTillFoundString
 char * __stdcall SStrChr(char * szText, char cTarget) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     char cCur = *szText;
     while (true) {
       if (cCur == '\0') {
@@ -1088,9 +1091,11 @@ char * __stdcall SStrChr(char * szText, char cTarget) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_FindLastChar
 char * __stdcall SStrChrR(char * szText, char cTarget) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     char* pLastMatch = 0;
     char cCur = *szText;
     while (cCur != '\0') {
@@ -1109,9 +1114,11 @@ char * __stdcall SStrChrR(char * szText, char cTarget) {
 
 char * __stdcall FindChar(char * szText, char cTarget, int32_t bFromEnd) {
     char* pResult;
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     if (bFromEnd) {
       pResult = SStrChrR(szText, cTarget);
       return pResult;
@@ -1128,10 +1135,12 @@ char * __stdcall FindChar(char * szText, char cTarget, int32_t bFromEnd) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CompareTwoStringCaseSensitive
 int32_t __stdcall SStrCmp(char * str_1, char * str_2, uint32_t nMaxCount) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(str_1);
-    D2_CHECK(str_2);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), (int32_t)(str_1 - str_2));
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, str_1);
+    STORM_CHECK(nArgsValid, str_2);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return (int32_t)(str_1 - str_2);
+    }
     int nResult = strncmp(str_1, str_2, nMaxCount);
     return nResult;
 }
@@ -1142,10 +1151,12 @@ int32_t __stdcall SStrCmp(char * str_1, char * str_2, uint32_t nMaxCount) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CompareTwoStringNoCaseSensitive
 int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(str_1);
-    D2_CHECK(str_2);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), (int32_t)(str_1 - str_2));
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, str_1);
+    STORM_CHECK(nArgsValid, str_2);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return (int32_t)(str_1 - str_2);
+    }
     int nResult = _strnicmp(str_1, str_2, nMaxCount);
     return nResult;
 }
@@ -1160,10 +1171,12 @@ int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount) {
 // Control flow as in the 1997 Storm source (SOURCE/SSTR.CPP:254 SStrCopy, built from the
 // COPYLEADINGBYTES/COPYALIGNEDDWORDS/COPYTRAILINGBYTES macros at :164-226): the gotos are the original's.
 uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t nBufferOutputLength) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szBufferOutput);
-    D2_CHECK(szBufferInput);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szBufferOutput);
+    STORM_CHECK(nArgsValid, szBufferInput);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (!nBufferOutputLength) {
       return 0;
     }
@@ -1259,9 +1272,11 @@ copy_done:
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed GetStringLength
 uint32_t __stdcall SStrLen(char * szText) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     uint32_t dwCarry = -1;
     char* pScan;
     for (pScan = szText; (uintptr_t)pScan & 3; pScan++) {
@@ -1474,10 +1489,12 @@ static uint32_t ISStrVPrintf(char * szFormat, size_t nSize, char * pBuffer, va_l
 uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...) {
     va_list __va;
     va_start(__va, Format);
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szOutput);
-    D2_CHECK(Format);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szOutput);
+    STORM_CHECK(nArgsValid, Format);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     uint32_t nWritten = ISStrVPrintf(Format, nSize, szOutput, __va);
     return nWritten;
 }
@@ -1489,10 +1506,12 @@ uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_Vsnprintf
 uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_list vaArgs) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szOutput);
-    D2_CHECK(szFormatString);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szOutput);
+    STORM_CHECK(nArgsValid, szFormatString);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     uint32_t nWritten = ISStrVPrintf(szFormatString, nSize, szOutput, vaArgs);
     return nWritten;
 }
@@ -1504,9 +1523,11 @@ uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_AtoiSigned
 int32_t __stdcall SStrToInt(char * szText) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     int bNegative = *szText == '-';
     if (bNegative) {
       szText++;
@@ -1538,9 +1559,11 @@ int32_t __stdcall SStrToInt(char * szText) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_AtoiUnsigned
 uint32_t __stdcall SStrToUnsigned(char * szText) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     uint32_t nValue = (int)*szText - 0x30;
     if (nValue < 10) {
       uint32_t nDigit = (int)*++szText - 0x30;
@@ -1565,14 +1588,14 @@ uint32_t __stdcall SStrToUnsigned(char * szText) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_ExtractQuotedToken
 void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMaxLen, char * szDelimiters, uint32_t * pbWasQuoted) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(ppszCursor);
-    D2_CHECKS_ASSUME_(ppszCursor);
-    D2_CHECK(*ppszCursor);
-    D2_CHECKS_ASSUME_(*ppszCursor);
-    D2_CHECK(szTokenOut || !nMaxLen);
-    D2_CHECK(szDelimiters);
-    D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, ppszCursor);
+    STORM_CHECK(nArgsValid, *ppszCursor);
+    STORM_CHECK(nArgsValid, szTokenOut || !nMaxLen);
+    STORM_CHECK(nArgsValid, szDelimiters);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return;
+    }
 
     BOOL bHasQuoteDelim = SStrChr(szDelimiters, '\"') != nullptr;
     char* pRead = *ppszCursor;
@@ -1647,9 +1670,11 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
     0xe4444563
 }; D2_STATIC_GUARD(gnHashLowTable, "Storm::Source::SSTR::SStrHash::gnHashLowTable");
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pszText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pszText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (!nSeed) {
       nSeed = 0x7fed7fed;
     }
@@ -1705,9 +1730,11 @@ ULONGLONG __stdcall SStrHash64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGL
         0x6f4893ca61636542,
     }; D2_STATIC_GUARD(gaHashSeedTable, "Storm::Source::SSTR::SStrHash64::gaHashSeedTable");
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pszText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pszText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     uint64_t qwResult = qwSeed ? qwSeed : 0x7fed7fed7fed7fed;
     uint64_t qwAdjust = 0xeeeeeeeeeeeeeeee;
@@ -1879,9 +1906,11 @@ void __stdcall InitializeFloatDigits() {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_Strdup
 char * __stdcall SStrDup(char * szText) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     uint32_t nSize = SStrLen(szText) + 1;
     char* pCopy = (char*)SMem::SMemAlloc(nSize, ".\\SOURCE\\SSTR.CPP", 0x1f2, 0);
     SMem::SMemCopy(pCopy, szText, nSize);
@@ -1912,9 +1941,11 @@ void __stdcall SStrInitialize() {
 // @caveat PPC SStrToInt64 @10048440 is a 36-byte delegation to an MSL routine whereas 1.14d hand-rolls
 // the parse; the implementations diverge even though the contract does not.
 int64_t __stdcall SStrToInt64(char * pStr) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pStr);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pStr);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     BOOL bNegative = *pStr == '-';
     if (bNegative) {
       pStr++;
@@ -1973,9 +2004,11 @@ void __stdcall EnsureInitialized() {
 // (923 tvect + 13 data) and the build carries 1999 traceback names. An earlier note here cited a
 // "337-name TVector export table" and 1228 names; both were wrong.
 double __stdcall SStrToDouble(char * pStr) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pStr);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pStr);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0.0;
+    }
     if (!gbSStrConversionTablesInitialized) {
       SStrInitialize();
     }
@@ -2045,9 +2078,11 @@ double __stdcall SStrToDouble(char * pStr) {
 // returned in ST(0), never in EAX. That explicit 4-byte round-trip is also the evidence that its twin
 // SStrToDouble @004144c0, which has no such narrowing, returns a double.
 float __stdcall SStrToFloat(char * pStr) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pStr);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pStr);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0.0;
+    }
     if (!gbSStrConversionTablesInitialized) {
       SStrInitialize();
     }

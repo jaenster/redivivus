@@ -144,7 +144,6 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
     alignas(16) unsigned char id[256] = {};
 
 UNI_TEST_UNREACHED(UniTestUnreached0, "_ZN11TSHashTableI7CELLIST12HASHKEY_NONEE3PtrEjPS1_")
-UNI_TEST_UNREACHED(UniTestUnreached1, "_ZN11TSHashTableI7CELLIST12HASHKEY_NONEE6UnlinkEPS0_")
 UNI_TEST_UNREACHED(UniTestUnreached2, "_ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EE10DestructorEv")
 UNI_TEST_UNREACHED(UniTestUnreached3, "_ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EE11ConstructorEv")
 UNI_TEST_UNREACHED(UniTestUnreached4, "_ZN3Fog6Memory16FreeClientMemoryEPvPcii")
@@ -154,6 +153,7 @@ UNI_TEST_UNREACHED(UniTestUnreached7, "_ZN5D2CMP14CountRunLengthEPcS0_iPiPj")
 UNI_TEST_UNREACHED(UniTestUnreached8, "_ZN5D2CMP28SubtileCountRunLengthForByteEPcS0_ciPiPj")
 UNI_TEST_UNREACHED(UniTestUnreached9, "_ZN5D2CMP3SRC11SpriteCache20SetFreeEntryCallbackEPFvPvE")
 UNI_TEST_UNREACHED(UniTestUnreached10, "_ZN5D2CMP3SRC3Raw15CreateCelFramesEP7CELLISTP3DC6")
+UNI_TEST_UNREACHED(UniTestUnreached35, "_ZN5D2CMP3SRC6CelCmp24ApplyColorKeyToAllPixelsEPvPFvjEj")
 UNI_TEST_UNREACHED(UniTestUnreached11, "_ZN5D2Win3Src9D2WinFont20SetAndReturnLastFontEi")
 UNI_TEST_UNREACHED(UniTestUnreached12, "_ZN5D2Win3Src9D2WinFont17D2WinFontDrawTextEPtiiii")
 UNI_TEST_UNREACHED(UniTestUnreached13, "_ZN5Storm6Source4SBMP15SBmpDecodeImageEiPvjS2_PhiPjS4_S4_")

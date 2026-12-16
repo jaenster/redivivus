@@ -12,7 +12,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Skills/SkillsMon.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -83,7 +82,7 @@ BOOL __fastcall CltStFuncCheckAmmoFindClosestTarget(D2UnitStrc * pUnit, eD2Skill
     D2Common::Skills::SetParam1(pSkill, pFoundTarget);
     if (pConfirmedTarget) {
       D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetType(pConfirmedTarget));
-      D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUIDInline(pConfirmedTarget));
+      D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUID(pConfirmedTarget));
     } else {
       D2Common::Skills::SetParam2(pSkill, 1);
       D2Common::Skills::SetParam3(pSkill, -1);
@@ -97,7 +96,7 @@ BOOL __fastcall CltStFuncCheckAmmoFindClosestTarget(D2UnitStrc * pUnit, eD2Skill
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // Client Start handler for Amazon melee skills. Finds the closest valid melee target within GetMeleeRangePlusFour: uses the confirmed target if available, otherwise FindClosestTargetWithStats. Caps the travel distance to the skill's calc[0] value, sets SKILL param1 (distance), then writes the target's position into the path direction and stores the target type/GUID into SKILL param2/param3. Returns TRUE on success.
 // 1.14d mac: 000847c8
 BOOL __fastcall CltStFuncFindClosestMeleeTargetSetParams(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -151,7 +150,7 @@ BOOL __fastcall CltStFuncFindClosestMeleeTargetSetParams(D2UnitStrc * pUnit, eD2
 
     D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nSkillLvl, 0);
     D2Common::Skills::SetParam2(pSkill, GetType(pConfirmedTarget));
-    D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pConfirmedTarget));
+    D2Common::Skills::SetParam3(pSkill, GetGUID(pConfirmedTarget));
     return 1;
 }
 
@@ -203,7 +202,7 @@ BOOL __fastcall CltStFuncFindMeleeTargetSetCalcParam(D2UnitStrc * pUnit, eD2Skil
 
     D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nSkillLvl, 0);
     D2Common::Skills::SetParam2(pSkill, GetType(pConfirmedTarget));
-    D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pConfirmedTarget));
+    D2Common::Skills::SetParam3(pSkill, GetGUID(pConfirmedTarget));
     return 1;
 }
 
@@ -386,7 +385,6 @@ BOOL __fastcall CltDoFuncAmaLinearMissileSpray(D2UnitStrc * pUnit, eD2Skills eSk
     return 0;
 }
 
-using ::D2Common::Units::GetGUIDInline;
 // Client-side do-function for the Amazon Strafe skill. Each call fires one missile (cltmissilea or cltmissileb based on weapon class) toward the current or nearest valid target within aura range, decrements the remaining shot counter (GetParam1), and if shots remain, finds the next closest target (excluding the one just shot), redirects the unit's dynamic path toward it, and updates the stored target GUID/type in skill params 2/3. Returns FALSE when no target or no shots left.
 // 1.14d mac: 00085297
 BOOL __fastcall CltDoFuncAmaStrafe(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -462,7 +460,7 @@ BOOL __fastcall CltDoFuncAmaStrafe(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t
 
     D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pNextTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pNextTarget), 0);
     D2Common::Skills::SetParam2(pSkill, UnitGetType(pNextTarget));
-    D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
+    D2Common::Skills::SetParam3(pSkill, GetGUID(pNextTarget));
     nShotsLeft = D2Common::Skills::GetTxtSkillParam5(eCurrentSkill);
     Skills::ApplyDamageReduction(pUnit, nShotsLeft);
     return 1;
@@ -515,7 +513,7 @@ BOOL __fastcall CltDoFuncAmaFend(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t n
 
     D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pNextTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pNextTarget), 0);
     D2Common::Skills::SetParam2(pSkill, GetType(pNextTarget));
-    D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
+    D2Common::Skills::SetParam3(pSkill, GetGUID(pNextTarget));
     eD2Skills eCurrentSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillsAma.cpp", 0x250);
     nShotsLeft = D2Common::Skills::GetSkilParam1(eCurrentSkill);
     Skills::ApplyDamageReduction(pUnit, nShotsLeft);

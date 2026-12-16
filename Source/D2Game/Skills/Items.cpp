@@ -7,7 +7,6 @@
 #include "Source/D2Game/Seed.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Headers/D2MinMax.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Seed.inline.h"
@@ -173,7 +172,7 @@ void __stdcall StaffModRollStaffModSkills(D2UnitStrc * pUnit, int32_t nItemLevel
       do {
         const int nSkillRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 5;
         nPickedSkill = nSkillRoll + 5 * (nTier - 1) + nClassFirstSkill;
-        D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nPickedSkill);
+        D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine((eD2Skills)nPickedSkill);
         if (!pSkillsTxt || pSkillsTxt->itypea1 <= 0 || D2Common::ITEMS::Items::ITEMSIsA(pUnit, pSkillsTxt->itypea1)) {
           if (nPickedSkill != anSkillIds[0] && nPickedSkill != anSkillIds[1] && nPickedSkill != anSkillIds[2]) {
             anSkillIds[nSlot] = nPickedSkill;

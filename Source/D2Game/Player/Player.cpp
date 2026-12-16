@@ -28,7 +28,6 @@
 #include "Source/D2Game/Unit/sunitproxy.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -128,7 +127,7 @@ void __fastcall FillPlayerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
     UNIT::SUnit::SetAlignment(pUnit, '\x02', 1);
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 static void sFreeAllCorpseUnits(D2UnitStrc * pPlayer, ::SGAMEDATA * pGame) {
     D2CorpseStrc* pRoomCorpse;
@@ -141,7 +140,7 @@ static void sFreeAllCorpseUnits(D2UnitStrc * pPlayer, ::SGAMEDATA * pGame) {
       if (pUnit) {
         pRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (pRoom) {
-          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pUnit), GetGUIDInline(pUnit));
+          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pUnit), GetGUID(pUnit));
         }
 
         UNIT::SUnit::FreeServerUnit(pGame, pUnit);
@@ -214,7 +213,7 @@ static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t nPa
 
     if (pUnit2) {
       D2Common::ITEMS::Items::SetItemDataPage(pUnit2, INVPAGE_INVENTORY);
-      return ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit2),
+      return ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, D2Common::Units::GetGUID(pUnit2),
           D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2),
           nParam, 1, 0) != 0;
     }
@@ -233,7 +232,7 @@ static BOOL __stdcall sEquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     BOOL bBadParams;
-    return ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit2),
+    return ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, D2Common::Units::GetGUID(pUnit2),
         D2Common::ITEMS::Items::GetBodyLocation(pUnit2), 1, &bBadParams) != 0;
 }
 
@@ -249,7 +248,7 @@ static inline uint32_t __stdcall sPlaceItemInBelt(::SGAMEDATA * pGame, int32_t b
 
     BOOL bBadParams;
     return pUnit2 && ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit,
-        D2Common::Units::GetGUIDInline(pUnit2), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2),
+        D2Common::Units::GetGUID(pUnit2), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2),
         bAutoPlace, &bBadParams);
 }
 
@@ -271,7 +270,7 @@ static D2UnitStrc * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t 
         pStatList = D2Common::Stats::StatsEx::GetStatList(pCreatedItem, STATE_none, 0x40);
         if (!pStatList) {
           pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(D2Common::Units::GetMemPool(pCreatedItem), 0x40, 0,
-            UNIT_ITEM, D2Common::Units::GetGUIDInline(pCreatedItem));
+            UNIT_ITEM, D2Common::Units::GetGUID(pCreatedItem));
           D2Common::Stats::StatsEx::AttachStatListToUnit(pCreatedItem, pStatList, 1);
         }
 
@@ -462,11 +461,11 @@ void __fastcall CancelInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         switch (eInteractUnitType) {
           case UNIT_MONSTER:
             UNIT::SUNITNPC::CloseNpcInteraction(pGame, pUnit, pInteractUnit);
-            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x202), 'b', UNIT_MONSTER, GetGUIDInline(pInteractUnit), 0);
+            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x202), 'b', UNIT_MONSTER, GetGUID(pInteractUnit), 0);
             return;
           case UNIT_OBJECT:
             Objects::ObjectsMode::ObjmodeHandleObjectDeactivation(pGame, pUnit, pInteractUnit);
-            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x206), 'b', UNIT_OBJECT, GetGUIDInline(pInteractUnit), 0);
+            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x206), 'b', UNIT_OBJECT, GetGUID(pInteractUnit), 0);
             return;
           case UNIT_PLAYER:
             PlayerTrade::ClickButton(pGame, pUnit, 6, 0);
@@ -477,7 +476,7 @@ void __fastcall CancelInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
             }
 
             PlayerTrade::CubeOnCubeInteractionEnd(pGame, pUnit);
-            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x211), 'b', UNIT_ITEM, GetGUIDInline(pInteractUnit), 0);
+            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x211), 'b', UNIT_ITEM, GetGUID(pInteractUnit), 0);
             return;
         }
       }
@@ -578,7 +577,7 @@ void __fastcall DestroyPortalPair(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       pPairedPortal = UNIT::SUnit::FindPortalOwnerUnit(pGame, pPortal);
       pRoom = D2Common::Units::UnitGetRoom(pPortal);
       if (pRoom) {
-        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, GetGUIDInline(pPortal));
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, GetGUID(pPortal));
       }
 
       UNIT::SUnit::FreeServerUnit(pGame, pPortal);
@@ -590,7 +589,7 @@ void __fastcall DestroyPortalPair(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       Quests::QUESTS::A5Q5::OnPlayerLeaveArreatSummit(pGame, pPairedPortal);
       pRoom = D2Common::Units::UnitGetRoom(pPairedPortal);
       if (pRoom) {
-        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, GetGUIDInline(pPairedPortal));
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, GetGUID(pPairedPortal));
       }
 
       UNIT::SUnit::FreeServerUnit(pGame, pPairedPortal);
@@ -805,11 +804,11 @@ static void __stdcall sApplyGoldPenaltyOnDeath(::SGAMEDATA * pGame, D2UnitStrc *
         }
       }
 
-      GoldDropGoldFromInventory(pGame, pUnit2, D2Common::Units::GetGUIDInline(pUnit2), nGoldLost);
+      GoldDropGoldFromInventory(pGame, pUnit2, D2Common::Units::GetGUID(pUnit2), nGoldLost);
     } else {
       if (nGoldLost <= nGold) {
         const int nDropGold = nGold - nGoldLost; // steer-ok: the asm subtracts before the GUID null test
-        GoldDropGoldFromInventory(pGame, pUnit2, D2Common::Units::GetGUIDInline(pUnit2), nDropGold);
+        GoldDropGoldFromInventory(pGame, pUnit2, D2Common::Units::GetGUID(pUnit2), nDropGold);
       } else if (pGame->nGameType != SGAMETYPE_SINGLEPLAYER) {
         int nNewBankGold = nBankGold - nGoldLost + nGold;
         if (!pUnit2) {

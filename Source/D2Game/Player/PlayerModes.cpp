@@ -137,7 +137,6 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
@@ -559,7 +558,7 @@ static void sPlrModesClearCursorAndDeleteItem(D2UnitStrc * pUnit2, D2UnitStrc * 
     D2Common::Units::RefreshInventory(pUnit, 1);
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // Drops all equipped items (body locations -1 through 12) and all carried gold from pUnit onto the ground, typically called on player death. Cursor item (body loc -1) is cleared from inventory and deleted before dropping. Each body-loc item is unequipped via sPlrModesUnequipAndPrepareItemForDrop, cloned from serialised data, and placed at the nearest free ground spot via FindBestSpotToSpawnItem/DropItem. After equipment, drains UNITSTAT_gold to 0 and calls GoldDropGoldFromInventory.
 // @sourcefile .\PLAYER\PlrModes.cpp
 static void __stdcall sPlrModesDropAllEquipmentAndGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
@@ -605,7 +604,7 @@ static void __stdcall sPlrModesDropAllEquipmentAndGold(::SGAMEDATA * pGame, D2Un
     }
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
-    Player::GoldDropGoldFromInventory(pGame, pUnit, GetGUIDInline(pUnit), nGoldAmount);
+    Player::GoldDropGoldFromInventory(pGame, pUnit, GetGUID(pUnit), nGoldAmount);
 }
 
 static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, D2UnitStrc * pUnitRaw) {
@@ -677,14 +676,14 @@ D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc *
     int nExperience = D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(GAME::Clients::GetExperienceLoss(pClient), 75, 100);
     GAME::Clients::SetExperienceLoss(pClient, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pCorpse, UNITSTAT_experience, nExperience, 0);
-    D2Common::INVENTORY::Inventory::AddCorpse(pInventory, GetGUIDInline(pCorpse), 0, UNIT_MONSTER);
+    D2Common::INVENTORY::Inventory::AddCorpse(pInventory, GetGUID(pCorpse), 0, UNIT_MONSTER);
     D2InventoryStrc* pCorpseInventory = pCorpse->pInventory;
-    if (GetGUIDInline(pCorpse) == GetGUIDInline(pUnit)) {
+    if (GetGUID(pCorpse) == GetGUID(pUnit)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31a);
       exit(-1);
     }
 
-    D2Common::INVENTORY::Inventory::SetOwnerGUID(pCorpseInventory, GetGUIDInline(pUnit));
+    D2Common::INVENTORY::Inventory::SetOwnerGUID(pCorpseInventory, GetGUID(pUnit));
     // -1 is the cursor item, then every body location.
     for (int nBodyLoc = -1; nBodyLoc < 0xd; nBodyLoc++) {
       D2UnitStrc* pItem;
@@ -770,7 +769,7 @@ D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc *
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
     ServerUnitGoldAmmountForDeadBody(pGame, pUnit, pCorpse, nGold, 1);
-    GAME::SCmd::SendCorpseAssignSender(pGame, GetGUIDInline(pUnit), GetGUIDInline(pCorpse), true);
+    GAME::SCmd::SendCorpseAssignSender(pGame, GetGUID(pUnit), GetGUID(pCorpse), true);
     return pCorpse;
 }
 
@@ -820,7 +819,7 @@ void __fastcall PlrModesPickupCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
     D2InventoryStrc* pCorpseInventory = pCorpseUnit->pInventory;
     int32_t nCorpseOwnerGUID = D2Common::INVENTORY::Inventory::GetOwnerGUID(pCorpseInventory);
-    if (D2Common::Units::GetGUIDInline(pUnit) == nCorpseOwnerGUID) {
+    if (D2Common::Units::GetGUID(pUnit) == nCorpseOwnerGUID) {
       int nPendingExperience = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCorpseUnit, UNITSTAT_experience, 0);
       if (nPendingExperience) {
         D2Common::Stats::StatsEx::SetUnitStat(pCorpseUnit, UNITSTAT_experience, 0, 0);
@@ -829,9 +828,9 @@ void __fastcall PlrModesPickupCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     }
 
     if (ITEMS::ItemMode::EquipCorpseItems(pGame, pUnit, pCorpseUnit)) {
-      D2Common::INVENTORY::Inventory::RemoveCorpse(pUnit->pInventory, D2Common::Units::GetGUIDInline(pCorpseUnit), 1);
-      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pCorpseUnit), D2Common::Units::GetType(pCorpseUnit), D2Common::Units::GetGUIDInline(pCorpseUnit));
-      GAME::SCmd::SendCorpseAssignSender(pGame, UnitGetId(pUnit), D2Common::Units::GetGUIDInline(pCorpseUnit), false);
+      D2Common::INVENTORY::Inventory::RemoveCorpse(pUnit->pInventory, D2Common::Units::GetGUID(pCorpseUnit), 1);
+      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pCorpseUnit), D2Common::Units::GetType(pCorpseUnit), D2Common::Units::GetGUID(pCorpseUnit));
+      GAME::SCmd::SendCorpseAssignSender(pGame, UnitGetId(pUnit), D2Common::Units::GetGUID(pCorpseUnit), false);
       D2Common::Units::RemoveCollisionVector(pCorpseUnit);
       UNIT::SUnit::FreeServerUnit(pGame, pCorpseUnit);
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x5d, pUnit);
@@ -1039,7 +1038,7 @@ static void __stdcall sPlrModesHandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame
         }
 
         if (pReloadItem) {
-          if (D2Common::Units::GetClassId(pUnit) == UnitGetClass(pReloadItem) && !D2Common::INVENTORY::Inventory::GetItemByGridOffset(pWeaponOwner->pInventory, nBodyLoc) && ITEMS::ItemMode::EquipStoredItem(pGame, pWeaponOwner, D2Common::Units::GetGUIDInline(pReloadItem), nBodyLoc)) {
+          if (D2Common::Units::GetClassId(pUnit) == UnitGetClass(pReloadItem) && !D2Common::INVENTORY::Inventory::GetItemByGridOffset(pWeaponOwner->pInventory, nBodyLoc) && ITEMS::ItemMode::EquipStoredItem(pGame, pWeaponOwner, D2Common::Units::GetGUID(pReloadItem), nBodyLoc)) {
             return;
           }
         }

@@ -28,8 +28,6 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -592,10 +590,10 @@ BOOL __fastcall SrvDoFuncTelekenis(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
           return 1;
         }
 
-        ITEMS::ItemMode::PickToInventory(pGame, pUnit, D2Common::Units::GetGUIDInline(pTarget), &nPickupFlags);
+        ITEMS::ItemMode::PickToInventory(pGame, pUnit, D2Common::Units::GetGUID(pTarget), &nPickupFlags);
         return 1;
       case UNIT_OBJECT:
-        Objects::ObjectsMode::InteractWithObject(pGame, pUnit, D2Common::Units::GetType(pTarget), D2Common::Units::GetGUIDInline(pTarget), &nInteractResult);
+        Objects::ObjectsMode::InteractWithObject(pGame, pUnit, D2Common::Units::GetType(pTarget), D2Common::Units::GetGUID(pTarget), &nInteractResult);
         break;
     }
 
@@ -735,7 +733,7 @@ void __fastcall BlazePath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Server SrvDoFunc for Fire Wall (skill 024). Resolves the target position (cursor or locked target), checks the target room is not a town tile, then spawns three missiles: two perpendicular flanking segments offset left/right of the aim vector (srvmissilea), and a central anchor missile (srvmissileb). Returns FALSE if the target is in town or missile collision check fails.
 // 1.14d mac: 00270936
 BOOL __fastcall SrvDoFuncFireWall(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1002,7 +1000,7 @@ static D2UnitStrc * __stdcall sCreateMissileAtTarget(::SGAMEDATA * pGame, eMissi
 // Server-side do-function for the Sorceress Thunder Storm skill. On first cast (param2==0 or no active state), applies the aura state with a timed stat list (modifierlist_skill + modifierlist_level). On subsequent ticks (param2!=0), searches the area for a target via FindNextUnitInAreaByGUID, fires sCreateMissileAtTarget toward it, immediately processes the missile hit, frees the missile unit, and sends a unit-message packet. Stores the last target GUID in skill param1; clears param2 each tick. Returns 0 if skill/missile/state data is invalid.
 // 1.14d mac: 00271298
 BOOL __fastcall SrvDoFuncThunderStorm(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -1029,7 +1027,7 @@ BOOL __fastcall SrvDoFuncThunderStorm(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
           UNIT::SUnitMsg::SendUnitMessagePacket(pUnit, pTarget, (uint16_t)eSkill, (uint16_t)nSkillLvl, 0, 0, 0);
         }
 
-        D2Common::Skills::SetParam1(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+        D2Common::Skills::SetParam1(pSkill, D2Common::Units::GetGUID(pTarget));
       } else {
         D2Common::Skills::SetParam1(pSkill, -1);
       }
@@ -1101,7 +1099,7 @@ BOOL __fastcall ItemEventSorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEv
       return 0;
     }
 
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }

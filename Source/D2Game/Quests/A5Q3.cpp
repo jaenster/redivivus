@@ -16,7 +16,6 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -263,7 +262,7 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
       return;
     }
 
-    pA5Q3->nFrozenAnyaGUID = D2Common::Units::GetGUIDInline(pAnya);
+    pA5Q3->nFrozenAnyaGUID = D2Common::Units::GetGUID(pAnya);
     pA5Q3->bFrozenAnyaSpawned = 1;
     D2MapAIStrc** ppMapAi = Ai::AiGeneral::GetMonsterMapAi(pAnya);
     if (pA5Q3->pDrlgMap && ((D2DrlgFileStrc*)pA5Q3->pDrlgMap)->pDS1File && !pA5Q3->bDrlgMapTaken) {
@@ -278,7 +277,7 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
       D2UnitStrc* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sCoords.x, sCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
       if (pPortal) {
         pA5Q3->bPortalSpawned = 1;
-        pA5Q3->nPortalGUID = D2Common::Units::GetGUIDInline(pPortal);
+        pA5Q3->nPortalGUID = D2Common::Units::GetGUID(pPortal);
       }
     }
 
@@ -1211,7 +1210,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestSpecificData->nAnyaStateExtra = 0;
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // SpawnFrozenAnya (PrisonOfIce): creates the frozen-Anya OBJECT (classId 0x22e) at the unit's coords once, marking it
 // resurrect/init and storing its GUID. On failure retries via a +0x19-frame timer event. This is the ice-block Anya.
@@ -1231,7 +1230,7 @@ void __fastcall SpawnFrozenAnya(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (pFrozenAnya) {
       pFrozenAnya->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
       pQuestSpecificData->bFrozenAnyaSpawning = '\x01';
-      pQuestSpecificData->nFrozenAnyaObjectGUID = GetGUIDInline(pFrozenAnya);
+      pQuestSpecificData->nFrozenAnyaObjectGUID = GetGUID(pFrozenAnya);
       return;
     }
 
@@ -1292,7 +1291,7 @@ void __fastcall InitFuncNihlathakStartInTown(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    pvTmp->nAnyaCorpseGUID = GetGUIDInline(pSpawnedMonster);
+    pvTmp->nAnyaCorpseGUID = GetGUID(pSpawnedMonster);
     pvTmp->bAnyaMonsterAlive = 1;
     D2MapAIStrc** ppDrlgMapAi = Ai::AiGeneral::GetMonsterMapAi(pSpawnedMonster);
     if (!(pvTmp->pAnyaRescuedDrlgMap && pvTmp->pAnyaRescuedDrlgMap->pPosition && !pvTmp->bAnyaRescuedMapTaken)) {
@@ -1593,7 +1592,7 @@ uint8_t __fastcall TransformFrozenAnya(::SGAMEDATA * pGame, D2QuestDataStrc * pQ
             pA1Q4Specific->bDrlgMapTaken = 1;
           }
 
-          pA1Q4Specific->nAnyaMonsterGUID = GetGUIDInline(pAnyaMonster);
+          pA1Q4Specific->nAnyaMonsterGUID = GetGUID(pAnyaMonster);
           pA1Q4Specific->bAnyaTransformed = 1;
           SequenceFilter(pQuestData);
           pA1Q4Specific->bTransformComplete = 0;

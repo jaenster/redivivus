@@ -12,8 +12,6 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -289,7 +287,7 @@ BOOL __fastcall CltDoFuncMonCompositeDirMissile(D2UnitStrc * pUnit, eD2Skills eS
 }; D2_STATIC_GUARD(gaSkillCompositeDirectionalMissileConst, "D2Client::SKILLS::SkillsMon::CltDoFuncMonCompositeDirMissile::gaSkillCompositeDirectionalMissileConst");
     static uint8_t gaSkillCompositeDirMissileData[8] = { 0x1d, 0x1c, 0x1b, 0x1a, 0x19, 0x18, 0x1f, 0x1e }; D2_STATIC_GUARD(gaSkillCompositeDirMissileData, "D2Client::SKILLS::SkillsMon::CltDoFuncMonCompositeDirMissile::gaSkillCompositeDirMissileData");
 
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -516,7 +514,7 @@ BOOL __fastcall CltDoFuncMonJumpMissileTowardTarget(D2UnitStrc * pUnit, eD2Skill
     0x0
 }; D2_STATIC_GUARD(gaSkillJumpMissileData1, "D2Client::SKILLS::SkillsMon::CltDoFuncMonJumpMissileTowardTarget::gaSkillJumpMissileData1");
 
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -862,7 +860,7 @@ BOOL __fastcall CltDoFuncMonRingMissileSpray(D2UnitStrc * pUnit, eD2Skills eSkil
 }; D2_STATIC_GUARD(gaSkillRingMissileSpreadConstY, "D2Client::SKILLS::SkillsMon::CltDoFuncMonRingMissileSpray::gaSkillRingMissileSpreadConstY");
 
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1025,7 +1023,7 @@ BOOL __fastcall CltDoFuncMonPeriodicMissile(D2UnitStrc * pUnit, eD2Skills eSkill
 // 1.14d mac: 0008e0f0
 BOOL __fastcall CltDoFuncMonDirectionalBeam(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1229,7 +1227,7 @@ BOOL __fastcall CltDoFuncMonChargeAnim(D2UnitStrc * pUnit, eD2Skills eSkill, int
 // Monster client-side skill DoFunc (eSkill, nSkillLvl) firing a line/spread of missiles. Validates the skill index and its cltmissilea against the data-table bounds, sets UNITFLAG_SKSRVDOFUNC on pUnit, and gets the target coords. Computes the cast direction (relative to the unit's tile) into 8-way step deltas (nStepX/nStepY), uses skill calc[0] as the missile count N, then walks an N-step line perpendicular to the aim direction, calling MakeMissile for each via a D2SkillArgStrc (flags=3, owner=pUnit, per-step x/y). Returns TRUE if missiles were spawned, FALSE on bad skill/missile id or no direction.
 // 1.14d mac: 0008e91b
 BOOL __fastcall CltDoFuncMonLineMissileSpread(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1494,7 +1492,7 @@ BOOL __fastcall CltDoFuncMonRadialMissileExplosion(D2UnitStrc * pUnit, eD2Skills
 // Client start-func that seeds a deterministic RNG from (pUnit->GUID + target->GUID), picks a random value in [calc[0], calc[1]), and writes it into skill Param1 (clamped to min 1). Also stores target GUID in Param2 and target unit type in Param3. Used to synchronize a pseudo-random parameter between client and server via the unit-pair seed.
 // 1.14d mac: 0008eddf
 BOOL __fastcall CltStFuncSetRandomParamFromCalcRange(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1511,7 +1509,7 @@ BOOL __fastcall CltStFuncSetRandomParamFromCalcRange(D2UnitStrc * pUnit, eD2Skil
 
     D2SeedStrc sSeed;
     D2Common::Seed::InitDefault(&sSeed);
-    D2Common::Seed::InitSeedParam666(&sSeed, D2Common::Units::GetGUIDInline(pUnit) + D2Common::Units::GetGUIDInline(pTarget));
+    D2Common::Seed::InitSeedParam666(&sSeed, (uint32_t)D2Common::Units::GetGUID(pUnit) + (uint32_t)D2Common::Units::GetGUID(pTarget));
     int32_t nCalcMin = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     int32_t nCalcMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
     int32_t nValue = D2Common::Seed::RandomRandomNumberSelector(&sSeed, nCalcMax - nCalcMin) + nCalcMin;
@@ -1520,7 +1518,7 @@ BOOL __fastcall CltStFuncSetRandomParamFromCalcRange(D2UnitStrc * pUnit, eD2Skil
     }
 
     D2Common::Skills::SetParam1(pSkill, nValue);
-    D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+    D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetGUID(pTarget));
     D2Common::Skills::SetParam3(pSkill, UnitGetType(pTarget));
     return 1;
 }
@@ -1878,7 +1876,7 @@ BOOL __fastcall CltDoFuncMonComponentOffsetMissileB(D2UnitStrc * pUnit, eD2Skill
 
 // 1.14d mac: 0008fa3a
 BOOL __fastcall CltDoFuncMonArrowModifierCreateMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }

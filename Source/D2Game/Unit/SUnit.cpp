@@ -144,7 +144,6 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Unit/SUnit.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
@@ -1292,7 +1291,7 @@ uint32_t __fastcall CheckIfCanAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // 1.14d mac: 0027af78
 BOOL __fastcall CheckSkillTargetAlignment(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2Skills eSkill) {
     if (pUnit && pTarget && (GetType(pUnit) == UNIT_PLAYER || GetType(pTarget) == UNIT_MONSTER)) {
@@ -1300,7 +1299,7 @@ BOOL __fastcall CheckSkillTargetAlignment(::SGAMEDATA * pGameStrc, D2UnitStrc * 
       if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         // The owner type is written as an int into the low half of the pTarget slot; test only that half.
         Ai::AiGeneral::GetOwnerData(pTarget, &eSkill, (int*)&pTarget);
-        if (!(int)(intptr_t)pTarget && eSkill == GetGUIDInline(pUnit)) {
+        if (!(int)(intptr_t)pTarget && eSkill == GetGUID(pUnit)) {
           return 1;
         }
       }
@@ -2017,7 +2016,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc *
     bRelocOk = sD2SUnitStairs.pRoomEx->ExitWalkY + bQuestCondMet;
     PLAYER::PlayerModes::PlrModesMoveToLocation(sD2SUnitStairs.pGame, pUnit, nullptr, 2, nFinalX, bRelocOk, 0);
     nLifePct = D2Common::Units::GetCurrentLifePercentage(pUnit);
-    GAME::SCmd::SendUnitChangeXY((D2ClientStrc*)sD2SUnitStairs.pRoom, '\r', GetType(pUnit), GetGUIDInline(pUnit), '\x01', (uint16_t)nFinalX, (uint16_t)bRelocOk, '\0', nLifePct);
+    GAME::SCmd::SendUnitChangeXY((D2ClientStrc*)sD2SUnitStairs.pRoom, '\r', GetType(pUnit), GetGUID(pUnit), '\x01', (uint16_t)nFinalX, (uint16_t)bRelocOk, '\0', nLifePct);
     return;
 }
 
@@ -2225,14 +2224,11 @@ void __fastcall UnlinkUnitFromRoom(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int3
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         sClearInteractOnFreePlayer(pUnit, pGame);
-        D2Common::PATH::DynamicPath::RemoveCollision(pUnit);
-        break;
+        // fall through
       case UNIT_MONSTER:
         D2Common::PATH::DynamicPath::RemoveCollision(pUnit);
         break;
       case UNIT_OBJECT:
-        D2Common::PATH::DynamicPath::RemoveCollision(pUnit);
-        break;
       case UNIT_MISSILE:
         D2Common::PATH::DynamicPath::RemoveCollision(pUnit);
         break;

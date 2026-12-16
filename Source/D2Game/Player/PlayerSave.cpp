@@ -144,7 +144,6 @@
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Game::PLAYER::PlayerSave {
@@ -216,7 +215,7 @@ int __fastcall PlrSaveRestoreItemFromSaveData(::SGAMEDATA * pGame, D2UnitStrc * 
       case Equipment: {
         D2Common::Units::ChangeAnimMode(pItem, Cursor);
         BOOL bUnused;
-        if (!ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, D2Common::Units::GetGUIDInline(pItem), (eD2BodyLoc)(uint8_t)pItemUnknownStructure->nEquipLoc, 1, &bUnused)) {
+        if (!ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, D2Common::Units::GetGUID(pItem), (eD2BodyLoc)(uint8_t)pItemUnknownStructure->nEquipLoc, 1, &bUnused)) {
           return 0xc;
         }
         break;
@@ -226,7 +225,7 @@ int __fastcall PlrSaveRestoreItemFromSaveData(::SGAMEDATA * pGame, D2UnitStrc * 
         D2Common::Units::SetXForStaticUnit(pItem, pItemUnknownStructure->nPosX);
         D2Common::Units::SetYForStaticUnit(pItem, pItemUnknownStructure->nPosY);
         BOOL bUnused;
-        if (!ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit, D2Common::Units::GetGUIDInline(pItem), pItemUnknownStructure->nPosX, 0, &bUnused)) {
+        if (!ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit, D2Common::Units::GetGUID(pItem), pItemUnknownStructure->nPosX, 0, &bUnused)) {
           return 0xc;
         }
         break;
@@ -242,7 +241,7 @@ int __fastcall PlrSaveRestoreItemFromSaveData(::SGAMEDATA * pGame, D2UnitStrc * 
       case InItem: {
         D2Common::Units::ChangeAnimMode(pItem, Cursor);
         int32_t nUnused;
-        if (!*ppItemOut || !ITEMS::ItemMode::PutItemInItem(pGame, pUnit, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(*ppItemOut), &nUnused, 0, 1, 0, 0)) {
+        if (!*ppItemOut || !ITEMS::ItemMode::PutItemInItem(pGame, pUnit, D2Common::Units::GetGUID(pItem), D2Common::Units::GetGUID(*ppItemOut), &nUnused, 0, 1, 0, 0)) {
           return 0xc;
         }
         break;
@@ -385,7 +384,7 @@ static int __stdcall sPlrSaveRestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
 
         D2Common::Units::ChangeAnimMode(pItem, Cursor);
         int32_t nUnused;
-        if (!ITEMS::ItemMode::PutItemInItem(pGame, pUnit, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(*pGame2), &nUnused, 0, 1, 0, 0)) {
+        if (!ITEMS::ItemMode::PutItemInItem(pGame, pUnit, D2Common::Units::GetGUID(pItem), D2Common::Units::GetGUID(*pGame2), &nUnused, 0, 1, 0, 0)) {
           return 0xd;
         }
         break;
@@ -412,7 +411,7 @@ static int __stdcall sPlrSaveRestoreItemToBodyLoc(D2UnitStrc * pUnit, ::SGAMEDAT
           D2Common::Units::ChangeAnimMode(pUnit, Cursor);
           int32_t nParentGUID = UnitGetId(pParentItem);
           int32_t nUnused;
-          if (ITEMS::ItemMode::PutItemInItem(pGame, pUnit2, D2Common::Units::GetGUIDInline(pUnit), nParentGUID, &nUnused, 0, 1, 0, 0)) {
+          if (ITEMS::ItemMode::PutItemInItem(pGame, pUnit2, D2Common::Units::GetGUID(pUnit), nParentGUID, &nUnused, 0, 1, 0, 0)) {
             break;
           }
         }
@@ -1959,7 +1958,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(D2UnitStrc * pUnit, uint8_t * 
           sPetData.nSeed = pMercSave->dwSeed;
           sPetData.nNameId = pMercSave->wNameIndex;
           sPetData.nType = pMercSave->wHirelingId;
-          PlayerPets::PetsUpdatePetData(pUnit, PETTYPE_hireable, D2Common::Units::GetGUIDInline(pMerc), &sPetData);
+          PlayerPets::PetsUpdatePetData(pUnit, PETTYPE_hireable, D2Common::Units::GetGUID(pMerc), &sPetData);
           D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
           const int32_t nMaxLevel = D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(0);
           int32_t nLevel = 1;

@@ -9,10 +9,9 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 using ::D2Common::Units::GetAnimMode;
 
@@ -254,7 +253,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 3);
       return;
     }
-    if (HasPlayerParticipated(pQuestData, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer)) == 1) {
+    if (HasPlayerParticipated(pQuestData, D2Common::Units::GetGUID(pQuestArgs->pPlayer)) == 1) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 4);
       return;
     }
@@ -380,7 +379,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
 int32_t __fastcall FindBarricadeGroup(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     int32_t* pPrisonerGUIDSlot;
     D2QuestDataA5Q2Strc* pA5Q2 = pQuestData->pQuestSpecificData.pA5Q2;
-    int nUnitGUID = GetGUIDInline(pUnit);
+    int nUnitGUID = GetGUID(pUnit);
     int nBarricadeGroupIdx = 0;
     int32_t* pGroupGUIDRow = pA5Q2->anBarricadeGUIDs;
     do {
@@ -441,7 +440,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         for (uint32_t i = 0; i < (uint32_t)nAdjacentRooms; ++i) {
           for (D2UnitStrc* pUnit = ppAdjacentRooms[i]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
             if (D2Common::Units::GetType(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == MonsterUnitPOW && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Dead && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Death && D2Common::Collision::GetCollisionDistance(pUnit, pQuestArgs->pTarget) < 15) {
-              pA5Q2Data->anWussieMonsterGUIDs[pA5Q2Data->nWussieMonsterCount] = D2Common::Units::GetGUIDInline(pUnit);
+              pA5Q2Data->anWussieMonsterGUIDs[pA5Q2Data->nWussieMonsterCount] = D2Common::Units::GetGUID(pUnit);
               pA5Q2Data->nWussieMonsterCount++;
               pA5Q2Data->nPrisonersFreed++;
             }
@@ -450,7 +449,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
     } else {
       for (int i = 0; i < pA5Q2Data->nWussieMonsterCount; ++i) {
-        if (D2Common::Units::GetGUIDInline(pQuestArgs->pTarget) == pA5Q2Data->anWussieMonsterGUIDs[i]) {
+        if (D2Common::Units::GetGUID(pQuestArgs->pTarget) == pA5Q2Data->anWussieMonsterGUIDs[i]) {
           IncrementBarricadeGroupKills(pQuestData, pQuestArgs->pTarget);
           return;
         }
@@ -695,7 +694,7 @@ int32_t __fastcall SpawnBarricadePrisoners(D2QuestDataStrc * pQuestData, D2Objec
         if (pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
           D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
-          pA5Q2Data->anBarricadeGUIDs[nBarricadeGroupIdx * 5 + nSpawned] = GetGUIDInline(pUnit);
+          pA5Q2Data->anBarricadeGUIDs[nBarricadeGroupIdx * 5 + nSpawned] = GetGUID(pUnit);
           ++nSpawned;
           AttachToUnitByQuestId(pQuestData->pGame, pUnit, QUESTINT_RescueOnMountArreat);
           if (nSpawned >= 5) {
@@ -898,7 +897,7 @@ void __fastcall OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
       if (pPortal) {
         pA5Q2Data->abBarricadePortalSpawned[nGroupIndex] = 1;
-        pA5Q2Data->anBarricadePortalGUID[nGroupIndex] = D2Common::Units::GetGUIDInline(pPortal);
+        pA5Q2Data->anBarricadePortalGUID[nGroupIndex] = D2Common::Units::GetGUID(pPortal);
         GAME::Event::SetEvent(pQuestData->pGame, pPortal, 7, pQuestData->pGame->dwGameFrame + 25, 0, 0);
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pPortal), 0);
       }
@@ -971,7 +970,7 @@ int32_t __fastcall GetRemainingPrisonersCount(D2QuestDataStrc * pQuestData) {
 // (SetEvent +0x19 frames) until the prisoner reaches the portal. No QuestRecord access.
 // 1.14d mac: 0023ca14
 void __fastcall PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
-    int nUnitGUID = GetGUIDInline(pUnit);
+    int nUnitGUID = GetGUID(pUnit);
     int nPrisonerGroupIdx = 0;
     D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
     for (; nPrisonerGroupIdx < (int)_countof(pA5Q2Data->anBarricadePortalGUID); ++nPrisonerGroupIdx) {

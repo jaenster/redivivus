@@ -42,9 +42,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Common/Stats/SkillDesc.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #ifndef RECON_FPTD_pfnSkillCalcOp
@@ -1069,7 +1067,7 @@ int32_t __fastcall CalcChargedSkillPriceModifier(D2UnitStrc * pUnit, int32_t nMu
         int nMaxCharges = aStats[i].nStatValue >> 8;
         int nCharges = aStats[i].nStatValue & 0xff;
         if (nCharges < nMaxCharges) {
-          D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
+          D2SkillsTxt* pSkillsTxt = Skills::GetLine((eD2Skills)nSkillId);
           if (pSkillsTxt) {
             int nChargeCost;
             if ((nSkillLevel + 2 * (pSkillsTxt->reqlevel / 6) + 2) * nMultiplier > 0xffff && pSkillsTxt->costmult) {
@@ -1145,7 +1143,7 @@ void __fastcall AddStatCostsToPrices(D2UnitStrc * pItem, int * pnSellPrice, int 
 
       switch (pStatCostTxt->encode) {
         case 1: {
-          D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline((eD2Skills)(uint16_t)aStatBuf[tLoop.nStatIdx].uKey.sKey.wSubIndex);
+          D2SkillsTxt* pSkillsTxt = Skills::GetLine((eD2Skills)(uint16_t)aStatBuf[tLoop.nStatIdx].uKey.sKey.wSubIndex);
           if (pSkillsTxt) {
             ITEM_ADD_STAT_COST(pSkillsTxt->costmult, pSkillsTxt->costadd, nStatVal, 4096);
           }
@@ -1156,7 +1154,7 @@ void __fastcall AddStatCostsToPrices(D2UnitStrc * pItem, int * pnSellPrice, int 
           const int nLayer = (uint16_t)aStatBuf[tLoop.nStatIdx].uKey.sKey.wSubIndex;
           const int nSkillId = nLayer >> D2_SHIFT_COUNT(sgptDataTable->nChargedSkillLevelBits);
           const int nSkillLevel = nLayer & sgptDataTable->dwChargedSkillLevelMask;
-          D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
+          D2SkillsTxt* pSkillsTxt = Skills::GetLine((eD2Skills)nSkillId);
           ITEM_ADD_STAT_COST(pSkillsTxt->costmult, pSkillsTxt->costadd, nSkillLevel, 4096);
           break;
         }
@@ -2845,7 +2843,7 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     D2StatStrc aStats[64];
     const int nSingleSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, UNITSTAT_item_singleskill, aStats, _countof(aStats));
     for (int i = 0; i < nSingleSkillCount; i++) {
-      D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline(aStats[i].uKey.sKey.wSubIndex);
+      D2SkillsTxt* pSkillsTxt = Skills::GetLine(aStats[i].uKey.sKey.wSubIndex);
       if (pSkillsTxt && pSkillsTxt->reqlevel > nMaxLvlReq) {
         nMaxLvlReq = pSkillsTxt->reqlevel;
       }
@@ -2853,7 +2851,7 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
 
     const int nNonClassSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, UNITSTAT_item_nonclassskill, aStats, _countof(aStats));
     for (int i = 0; i < nNonClassSkillCount; i++) {
-      D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline(aStats[i].uKey.sKey.wSubIndex);
+      D2SkillsTxt* pSkillsTxt = Skills::GetLine(aStats[i].uKey.sKey.wSubIndex);
       if (!pSkillsTxt) {
         continue;
       }
@@ -4924,7 +4922,7 @@ static void __stdcall sCalcStaffModsPriceModifier(D2UnitStrc * pItem, int * pSel
       for (int i = 0; i < nStats; i++) {
         const int nSkillId = (uint16_t)aStats[i].uKey.sKey.wSubIndex;
         const int nSkillLevel = aStats[i].nStatValue;
-        D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline(nSkillId);
+        D2SkillsTxt* pSkillsTxt = Skills::GetLine(nSkillId);
         if (pSkillsTxt) {
           const int nFactor = 2 * nSkillLevel - 1;
           if (*pSellPrice > 0xffff && pSkillsTxt->costmult) {
@@ -5522,9 +5520,9 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     ITEMS_WriteBitsInline(pBitBuffer, Units::GetAnimMode(pItemUnit), 3);
     if (Units::GetAnimMode(pItemUnit) != Ground && Units::GetAnimMode(pItemUnit) != Dropped) {
       ITEMS_WriteBitsInline(pBitBuffer, GetBodyLocation(pItemUnit), 4);
-      // min(max(x, 0), 15) with the first of its four reads expanded and the others called.
-      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
-      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
+      // The min/max macros keep the original four reads per axis. VC8 inlines the first.
+      ITEMS_WriteBitsInline(pBitBuffer, min(max((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit), 0u), 15u), 4);
+      ITEMS_WriteBitsInline(pBitBuffer, min(max((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit), 0u), 15u), 4);
       ITEMS_WriteBitsInline(pBitBuffer, (char)(ITEMS_GetInvPageInline(pItemUnit) + 1), 3);
     } else {
       ITEMS_WriteBitsInline(pBitBuffer, Units::GetXPosFromDynamicPathUnit(pItemUnit), 16);

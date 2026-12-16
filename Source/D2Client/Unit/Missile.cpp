@@ -185,13 +185,11 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Common/Seed.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Skills/Skills.twin.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Game/Seed.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -747,7 +745,7 @@ static void sUpdateLightFlicker(D2UnitStrc * pUnitRaw) {
     Draw::LightMap::SetRadiusY(pLightMap, nRadius);
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 // 1.14d mac: 00114eb3
 int32_t __fastcall CltHitFuncHealingBolt(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     if (!pTarget) {
@@ -766,7 +764,7 @@ int32_t __fastcall CltHitFuncHealingBolt(D2UnitStrc * pUnit, D2UnitStrc * pTarge
     }
 
     DWORD nRosterOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(UnitGetId(pTarget));
-    return nRosterOwnerGUID == GetGUIDInline(pOwner);
+    return nRosterOwnerGUID == GetGUID(pOwner);
 }
 
 // The Hellfire spirit speeds up when 35 frames remain and slows down again when eight remain.
@@ -2279,7 +2277,7 @@ int32_t __fastcall CltHitFuncChainLightning(D2UnitStrc * pUnit, D2UnitStrc * pTa
     }
 
     D2UnitStrc* pPrevTarget = pTarget;
-    pTarget = SKILLS::Skills::FindClosestTargetWithStats(pOwner, nCenterX, nCenterY, nRange, 0x88583, D2Common::Units::GetGUIDInline(pTarget), nullptr);
+    pTarget = SKILLS::Skills::FindClosestTargetWithStats(pOwner, nCenterX, nCenterY, nRange, 0x88583, D2Common::Units::GetGUID(pTarget), nullptr);
     if (!pTarget) {
       return 1;
     }
@@ -2363,7 +2361,7 @@ int32_t __fastcall CltHitFuncMeteorCenter(D2UnitStrc * pUnit, D2UnitStrc * pTarg
 
     const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
     const int32_t nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    if (!D2Common::Skills::TXT_Skills_GetLineInline(eSkill)) {
+    if (!D2Common::Skills::GetLine(eSkill)) {
       return 1;
     }
 
@@ -4040,8 +4038,6 @@ int32_t __fastcall CltHitFuncRadamentHandOfGod(D2UnitStrc * pUnit, D2UnitStrc * 
     return 1;
 }
 
-using ::D2Common::Units::GetGUIDInline;
-
 // Client missile hit callback for missile index 0x38 (Tainted Sun Ball chain). When pTarget is null (terrain hit): looks up the orbiting sun-ball missile by GUID stored in TargetX, builds a D2SkillArgStrc from the triggering missile's position/level/frame, spawns a new MISSILE_Taintedsunball, and stores the sun-ball GUID in the new missile's TargetX for tracking.
 // 1.14d mac: 00114c88
 int32_t __fastcall CltHitFuncTaintedSunFlash(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
@@ -4108,7 +4104,7 @@ int32_t __fastcall CltHitFuncTaintedSunFlash(D2UnitStrc * pUnit, D2UnitStrc * pT
       sSkillArg.nUnitY = nUnitYValue;
       pNewMissile = Missile::CreateMissile(&sSkillArg);
       if (pNewMissile) {
-        D2Common::Units::Missile::SetTargetX(pNewMissile, GetGUIDInline(pSunBallMissile));
+        D2Common::Units::Missile::SetTargetX(pNewMissile, GetGUID(pSunBallMissile));
       }
     }
 
@@ -4761,7 +4757,7 @@ D2UnitStrc * __fastcall ClientHitExplode(D2UnitStrc * pUnit, D2UnitStrc * pTarge
 
       if ((pTarget || bForceExplode || pMissileTxt->AlwaysExplode) && (nPierceResult & 2)) {
         if (pMissileTxt->NextHit && pTarget) {
-          D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, (uint32_t)pMissileTxt->NextDelay, D2Common::Units::GetType(pTarget), D2Common::Units::GetGUIDInline(pTarget));
+          D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, (uint32_t)pMissileTxt->NextDelay, D2Common::Units::GetType(pTarget), D2Common::Units::GetGUID(pTarget));
           if (pStatsEx) {
             D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_justhit);
             D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, MissilesStatExpireCallbackClearState);
@@ -5248,7 +5244,7 @@ void __fastcall CltDoFuncMeteorCenter(D2UnitStrc * pUnit) {
     }
 
     const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       RemoveClientSide(pUnit);
       return;
@@ -6098,7 +6094,7 @@ void __fastcall CltDoFuncCairnStones(D2UnitStrc * pUnit) {
             const int32_t nTargetGUID = D2Common::Units::Missile::GetTargetX(pUnit);
             D2UnitStrc* pTarget = nTargetGUID ? CUnit::UnitGetFromId(nTargetGUID, UNIT_OBJECT) : nullptr;
             if (!pTarget) {
-              D2Common::Units::Missile::SetTargetX(pUnit, D2Common::Units::GetGUIDInline(pStone));
+              D2Common::Units::Missile::SetTargetX(pUnit, D2Common::Units::GetGUID(pStone));
             } else {
               D2SkillArgStrc sSkillArg;
               memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -6113,7 +6109,7 @@ void __fastcall CltDoFuncCairnStones(D2UnitStrc * pUnit) {
               sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
               Missile::CreateMissile(&sSkillArg);
               if (!D2Common::Seed::UnitGetModuloFromSeed(&pTarget->sSeed, 4)) {
-                D2Common::Units::Missile::SetTargetX(pUnit, D2Common::Units::GetGUIDInline(pStone));
+                D2Common::Units::Missile::SetTargetX(pUnit, D2Common::Units::GetGUID(pStone));
               }
             }
           }
@@ -7773,7 +7769,7 @@ static D2BaalFxSpiritSpawnStrc gaBaalFxSpiritSpawnSchedule[5] = {
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       D2UnitStrc* pSpawnedMissile = Missile::CreateMissile(&sSkillArg);
       if (pSpawnedMissile) {
-        D2Common::Units::Missile::SetTargetX(pSpawnedMissile, D2Common::Units::GetGUIDInline(pUnit));
+        D2Common::Units::Missile::SetTargetX(pSpawnedMissile, D2Common::Units::GetGUID(pUnit));
       }
     }
 

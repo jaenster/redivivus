@@ -215,7 +215,6 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -1247,7 +1246,7 @@ void __fastcall UnitDoOverlay(D2UnitStrc * pUnit, eOverlayId eOverlay, uint32_t 
     PlayOverlaySound(pUnit, eOverlay);
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // @sourcefile .\UNIT\CUnit.cpp
 // 1.14d mac: 000ff2f2
@@ -1277,7 +1276,7 @@ uint32_t __fastcall SkillIsTargetOwnedPet(D2UnitStrc * pUnit, D2UnitStrc * pTarg
     }
 
     DWORD nOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(pTarget->nUnitGUID); // steer-ok: the original calls GetRosterOwnerGUID before it reads the unit GUID
-    return nOwnerGUID == GetGUIDInline(pUnit);
+    return nOwnerGUID == GetGUID(pUnit);
 }
 // Returns 1 if pUnit has an allied-targeting skill (flags4 bit 2 set in skills.txt) equipped in either hand AND the skill target (pnSkillParams[3]) is in the same party/owned-by the caster. Returns 0 for non-player units unless pnSkillParams[1] matches. Used by skill targeting logic to allow friendly-fire bypass.
 // @sourcefile .\UNIT\CUnit.cpp

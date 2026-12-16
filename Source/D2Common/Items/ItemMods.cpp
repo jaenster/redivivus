@@ -13,7 +13,6 @@
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #ifndef RECON_FPTD_fpProperties
@@ -314,14 +313,14 @@ static D2StatListExStrc * __stdcall sGetOrCreateStatList(D2UnitStrc * pUnit, D2U
     if (pUnit) {
       pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, nState, nFlags);
       if (!pStatList) {
-        pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(Units::GetMemPool(pUnit), nFlags, 0, UNIT_ITEM, Units::GetGUIDInline(pUnit));
+        pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(Units::GetMemPool(pUnit), nFlags, 0, UNIT_ITEM, Units::GetGUID(pUnit));
         Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
         Stats::StatsEx::SetState(pStatList, nState);
       }
     } else {
       pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pItem, nState, nFlags);
       if (!pStatList) {
-        pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(Units::GetMemPool(pItem), nFlags, 0, UNIT_ITEM, Units::GetGUIDInline(pItem));
+        pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(Units::GetMemPool(pItem), nFlags, 0, UNIT_ITEM, Units::GetGUID(pItem));
         Stats::StatsEx::AttachStatListToUnit(pItem, pStatList, 1);
         Stats::StatsEx::SetState(pStatList, nState);
       }

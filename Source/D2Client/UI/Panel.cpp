@@ -36,7 +36,6 @@
 #include "Source/D2Client/UI/Panel.data.h"
 #include "Source/D2Client/UI/Party.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -1372,7 +1371,7 @@ static void __stdcall sClickBelt(D2InventoryStrc * pInventory, int32_t nMouseX, 
       BOOL bUninterruptable = UNIT::PlayerIsUnInterruptable(pCursorItem);
       if (pBeltItem) {
         if (!bUninterruptable) {
-          GAME::Msg::D2GSSendIntInt(0x25, UnitGetId(pCursorItem), D2Common::Units::GetGUIDInline(pBeltItem));
+          GAME::Msg::D2GSSendIntInt(0x25, UnitGetId(pCursorItem), D2Common::Units::GetGUID(pBeltItem));
           UNIT::RemoveClientSide(pCursorItem);
         }
       } else if (!bUninterruptable) {
@@ -1385,7 +1384,7 @@ static void __stdcall sClickBelt(D2InventoryStrc * pInventory, int32_t nMouseX, 
     }
 
     if (pBeltItem && !pCursorItem && !UNIT::PlayerIsUnInterruptable(pBeltItem)) {
-      GAME::Msg::D2GSSendInt(0x24, D2Common::Units::GetGUIDInline(pBeltItem));
+      GAME::Msg::D2GSSendInt(0x24, D2Common::Units::GetGUID(pBeltItem));
       UNIT::RemoveClientSide(pBeltItem);
     }
 }

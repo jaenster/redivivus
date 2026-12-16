@@ -1108,8 +1108,8 @@ int __fastcall PlrSaveLoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUn
         return 0x15;
       }
 
-      D2Common::INVENTORY::Inventory::AddCorpse(pUnit->pInventory, D2Common::Units::GetGUIDInline(pCorpseUnit), 0, UNIT_MONSTER);
-      GAME::SCmd::SendCorpseAssignSender(pGame, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetGUIDInline(pCorpseUnit), true);
+      D2Common::INVENTORY::Inventory::AddCorpse(pUnit->pInventory, D2Common::Units::GetGUID(pCorpseUnit), 0, UNIT_MONSTER);
+      GAME::SCmd::SendCorpseAssignSender(pGame, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetGUID(pCorpseUnit), true);
     }
 
     *ppCorpseList = pReadPtr;
@@ -1151,7 +1151,7 @@ D2UnitStrc * __fastcall LoadMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Merc
     sPetData.nSeed = sMercSave.dwSeed;
     sPetData.nNameId = sMercSave.wNameIndex;
     sPetData.nType = sMercSave.wHirelingId;
-    PlayerPets::PetsUpdatePetData(pUnit, PETTYPE_hireable, D2Common::Units::GetGUIDInline(pMerc), &sPetData);
+    PlayerPets::PetsUpdatePetData(pUnit, PETTYPE_hireable, D2Common::Units::GetGUID(pMerc), &sPetData);
     D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     int32_t nMaxLevel = D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(0);
     int32_t nLevel = 1;

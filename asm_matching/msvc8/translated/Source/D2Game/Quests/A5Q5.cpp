@@ -11,7 +11,6 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A2Q6.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -229,7 +228,7 @@ static void __stdcall sResetAncientsArena(::SGAMEDATA * pGame, D2QuestDataStrc *
     D2Common::Units::ChangeAnimMode(pStatue, 0);
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // A5Q5 (Rite of Passage) timer that summons the three Ancients one per call. Maps statue classId to super-unique and slot: 0x1da→Madawc (superunique 0x2d, slot 1), 0x1db→Talic (0x2b, slot 0), 0x1dc→Korlic (0x2c, slot 2). If a player is already on the summit, resets the arena. On spawn failure reschedules the event 10 frames later. Tracks spawned GUIDs and increments alive/spawned counters; sets bFightActive on first spawn.
 // 1.14d mac: 00240a75
@@ -291,7 +290,7 @@ void __fastcall SpawnAncientTimer(D2QuestDataStrc * pQuestData, D2UnitStrc * pUn
     }
 
     pQuestSpecificData->abAncientSpawned[pQuestSpecificData->nSpawnedAncientCount] = 1;
-    pQuestSpecificData->anAncientMonsterGUID[pQuestSpecificData->nSpawnedAncientCount] = GetGUIDInline(pSpawnedAncient);
+    pQuestSpecificData->anAncientMonsterGUID[pQuestSpecificData->nSpawnedAncientCount] = GetGUID(pSpawnedAncient);
     pQuestSpecificData->nSpawnedAncientCount++;
     pQuestSpecificData->nAncientsAlive++;
     pQuestSpecificData->bAncientsSpawned = 1;

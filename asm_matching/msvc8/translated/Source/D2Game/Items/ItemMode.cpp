@@ -140,7 +140,6 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
@@ -953,7 +952,7 @@ static void __stdcall sPickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
       }
     }
 
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetType(pUnit), D2Common::Units::GetGUIDInline(pUnit));
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetType(pUnit), D2Common::Units::GetGUID(pUnit));
     D2Common::Units::RemoveCollisionVector(pUnit);
     D2Common::Unit::RemoveUnitFromRoom(pUnit);
     if (pUnit) {
@@ -1323,7 +1322,7 @@ static BOOL __stdcall sAutoStackItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
           D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
           if (pRoom) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, D2Common::Units::GetType(pUnit2), D2Common::Units::GetGUIDInline(pUnit2));
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, D2Common::Units::GetType(pUnit2), D2Common::Units::GetGUID(pUnit2));
             D2Common::Units::RemoveCollisionVector(pUnit2);
             D2Common::Unit::RemoveUnitFromRoom(pUnit2);
           }
@@ -4715,7 +4714,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t n
 
     if (D2Common::ITEMS::Items::GetItemDataType(pScrollItem) == ITEMTYPE_Book && D2Common::Stats::StatsEx::StatsGetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) <= 0) {
       SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1023);
-      const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
+      const uint32_t nScrollGUIDOut = D2Common::Units::GetGUID(pScrollItem);
       const eD2UnitType eScrollType = D2Common::Units::GetType(pScrollItem);
       GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1024), 0x7c, eScrollType, nScrollGUIDOut);
       return 0;
@@ -4728,7 +4727,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t n
           sDecrementBookSkillQuantity(eSkillId, pUnit);
           ConsumeItemAndRemove(pGame, pUnit, pScrollItem);
         } else {
-          const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
+          const uint32_t nScrollGUIDOut = D2Common::Units::GetGUID(pScrollItem);
           const eD2UnitType eScrollType = D2Common::Units::GetType(pScrollItem);
           GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1032), 0x7c, eScrollType, nScrollGUIDOut);
         }
@@ -4746,7 +4745,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t n
             D2Common::Stats::StatsEx::AddUnitStat(pScrollItem, UNITSTAT_quantity, -1, 0);
             GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x103c), pScrollItem, true, UNITSTAT_quantity, D2Common::Stats::StatsEx::StatsGetCurrentStat(pScrollItem, UNITSTAT_quantity, 0), 0);
             sDecrementBookSkillQuantity(eSkillId, pUnit);
-            const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
+            const uint32_t nScrollGUIDOut = D2Common::Units::GetGUID(pScrollItem);
             const eD2UnitType eScrollType = D2Common::Units::GetType(pScrollItem);
             GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x104a), 0x7c, eScrollType, nScrollGUIDOut);
             SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x104c);
@@ -5042,7 +5041,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
     exit(-1);
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // Server-side item-repair interaction handler. Given a cursor item and a Horadric Cube (nCubeGUID), validates that the cube is open and in the player's inventory (not while trading), then moves the cursor item into the cube page via ItemToInventory. Sets *eResult=1 on soft failure (item not found, wrong mode). Returns 1 on successful placement, 0 otherwise. Halts fatally on null pGame/pUnit.
 // @sourcefile .\ITEMS\ItemMode.cpp
@@ -5098,7 +5097,7 @@ BOOL __fastcall PlaceItemInCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
       }
 
       D2Common::ITEMS::Items::SetItemDataPage(pCursorItem, INVPAGE_CUBE);
-      ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x14ec, pGame, pUnit, GetGUIDInline(pCursorItem), 0, 0, 1, 1, nullptr);
+      ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x14ec, pGame, pUnit, GetGUID(pCursorItem), 0, 0, 1, 1, nullptr);
       return 1;
     }
 
@@ -5634,7 +5633,7 @@ BOOL __fastcall PickToInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD i
 
           D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pItem);
           if (pRoom) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, GetType(pItem), GetGUIDInline(pItem));
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, GetType(pItem), GetGUID(pItem));
             D2Common::Units::RemoveCollisionVector(pItem);
             D2Common::Unit::RemoveUnitFromRoom(pItem);
           }
@@ -5645,7 +5644,7 @@ BOOL __fastcall PickToInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD i
           }
         } else if (D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pItem) && D2Common::ITEMS::Items::InventoryCheckIfItemCanBeAutoBelted(pPlayerInv, pItem) && D2Common::INVENTORY::Inventory::PlacePotionInBelt(pPlayerInv, pItem)) {
           if (D2Common::Units::UnitGetRoom(pItem)) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pItem), GetType(pItem), GetGUIDInline(pItem));
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pItem), GetType(pItem), GetGUID(pItem));
             D2Common::Units::RemoveCollisionVector(pItem);
             D2Common::Unit::RemoveUnitFromRoom(pItem);
           }
@@ -5983,7 +5982,7 @@ BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
           return 1;
         }
 
-        DropItemFromPlayer(pGame, pUnit, D2Common::Units::GetGUIDInline(pNewItem));
+        DropItemFromPlayer(pGame, pUnit, D2Common::Units::GetGUID(pNewItem));
         return 1;
       }
     }

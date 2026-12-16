@@ -22,8 +22,6 @@
 #include "Source/D2Game/Unit/SUnitDmg.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Skills/SkillSor.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -187,7 +185,7 @@ BOOL __fastcall SrvStFuncImpale(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
 // Server state-start function for the Amazon Strafe skill (SrvStFunc index 8). Checks throwable ammo availability; if present, computes aura range, finds or area-sweeps for a target, clamps the hit count to calc[0]/calc[2] bounds, stores the result and target identity in skill params 1-3, and consumes one ammo unit. If no ammo, triggers weapon durability/break checks and returns FALSE.
 // 1.14d mac: 00246364
 BOOL __fastcall SrvStFuncStrafe(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -222,7 +220,7 @@ BOOL __fastcall SrvStFuncStrafe(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
     D2Common::Skills::SetParam1(pSkill, nTargetCount);
     if (pTarget) {
       D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetType(pTarget));
-      D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+      D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUID(pTarget));
     } else {
       D2Common::Skills::SetParam2(pSkill, 1);
       D2Common::Skills::SetParam3(pSkill, -1);
@@ -234,7 +232,7 @@ BOOL __fastcall SrvStFuncStrafe(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
 
 using ::D2Common::Units::GetType;
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // Amazon melee area-hit strike-step. Computes melee range, tries the explicit target first; if none, sweeps an area for victims via FindNextUnitInAreaByGUID. Stores hit-count in skill param1 and the primary target's type/GUID in param2/param3 for subsequent do-func processing. Returns 1 if skill struct is valid.
 // 1.14d mac: 00246563
@@ -269,7 +267,7 @@ BOOL __fastcall SrvStFuncFend(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
 
     D2Common::Skills::SetParam1(pSkill, nHitCount);
     D2Common::Skills::SetParam2(pSkill, GetType(pTarget));
-    D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pTarget));
+    D2Common::Skills::SetParam3(pSkill, GetGUID(pTarget));
     return 1;
 }
 
@@ -688,7 +686,7 @@ BOOL __fastcall SrvDoFuncChargedStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // Server do-function continuation for the Amazon Strafe skill (func 012). Each invocation fires one strafe arrow missile toward the current or nearest valid target in the strafe radius, decrements the remaining arrow count (param1), and picks the next target via FindNextUnitInAreaByGUID. Applies AmazonDamagePercentCallback for per-arrow damage scaling. Returns 0 when arrows are exhausted or no target is found.
 // 1.14d mac: 0024769d
 BOOL __fastcall SrvDoFuncStrafeContinue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -746,10 +744,10 @@ BOOL __fastcall SrvDoFuncStrafeContinue(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return 0;
     }
 
-    D2UnitStrc* pNextTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nRange, 3, D2Common::Units::GetGUIDInline(pTarget), nullptr);
+    D2UnitStrc* pNextTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nRange, 3, D2Common::Units::GetGUID(pTarget), nullptr);
     if (pNextTarget) {
       D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetType(pNextTarget));
-      D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUIDInline(pNextTarget));
+      D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUID(pNextTarget));
       SkillsServer::InitAnimTimerPercent(pUnit, D2Common::Skills::GetTxtSkillParam5(eSkill));
     }
 
@@ -810,7 +808,7 @@ BOOL __fastcall SrvDoFuncMultiHitAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
         pNextTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeSearchRange, 0x20003, nHitResult, nullptr);
         if (pNextTarget) {
           D2Common::Skills::SetParam2(pSkill, GetType(pNextTarget));
-          D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
+          D2Common::Skills::SetParam3(pSkill, GetGUID(pNextTarget));
           nMeleeSearchRange = D2Common::Skills::GetSkilParam1(eSkill);
           SkillsServer::InitAnimTimerPercent(pUnit, nMeleeSearchRange);
         }

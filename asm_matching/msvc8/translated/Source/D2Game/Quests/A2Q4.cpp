@@ -15,7 +15,6 @@
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/A2Q7.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -561,7 +560,7 @@ BOOL __fastcall CheckJerhynGateOpen(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     return 0;
 }
 
-using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetGUID;
 
 // A2Q4 - BlockHaremRoomForPlayerAccess. Spawns a blocking object (classId 0x13e) just in front of the player to wall off the harem/palace room until the quest opens it. Tries player-pos offset, then a fallback offset; on success marks the substruct occupied and records the object GUID.
 // 1.14d mac: 00226cdd
@@ -593,7 +592,7 @@ void __fastcall BlockHaremRoomForPlayerAccess(D2QuestDataStrc * pQuestData, D2Un
 
     pBlockerUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
     pA2Q4Specific->bPortalJerhynSpawned = '\x01';
-    pA2Q4Specific->nJerhynObjectGUID = GetGUIDInline(pBlockerUnit);
+    pA2Q4Specific->nJerhynObjectGUID = GetGUID(pBlockerUnit);
 }
 
 // A2Q4 - Objects_InitFn30. Object init fn: syncs a quest object's visual/update flag to the portal substate (sSub.nPortalGUID), records its GUID, and removes its collision once the portal substate == 2 (portal active). No quest-record writes.

@@ -9,6 +9,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SErr.data.h"
 #include "Source/Storm/WindowHandle.data.h"
+#include "Source/Storm/ParameterChecks.h"
 static_assert(sizeof(void*) != 4 || sizeof(StormWndRecStrc) == 0xc, "SMemAlloc(sizeof(StormWndRecStrc)): the 32-bit layout must be the 0xc bytes 1.14d allocates");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -437,9 +438,11 @@ static void DeleteWindow(HWND hWnd) {
 
 // @blizzard InternalRegister (SMSG.CPP)
 static int __stdcall InternalRegister(HWND hWnd, pfnSEvtHandler pCallback, uint32_t dwEventTag, uint32_t dwContext) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pCallback);
-    D2_CHECKS_END(Source::SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pCallback);
+    if (!Source::SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     StormWndRecStrc* nRecord = FindWindow(hWnd);
     if (!nRecord) {
       AddWindow(hWnd);
@@ -583,9 +586,11 @@ LRESULT __stdcall GenericWndProc(HWND hWnd, uint32_t nMsg, WPARAM nWParam, LPARA
 }
 
 uint8_t * __stdcall WndGetWndProc(int32_t nResourceId) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(!nResourceId);
-    D2_CHECKS_END(Source::SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, !nResourceId);
+    if (!Source::SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     return (uint8_t*)GenericWndProc;
 }
 
