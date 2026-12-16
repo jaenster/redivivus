@@ -90,6 +90,8 @@ if (!mode || mode === "--objects") {
   if (schemaDesc) console.log(`schema     described in the log: ${schemaDesc.split("\n").filter((l) => l.startsWith("f ")).length} fields`);
   const byTag = new Map<number, number>();
   for (const x of recs) byTag.set(x.tag, (byTag.get(x.tag) ?? 0) + 1);
+  // The reader stops at the end record and keeps it out of recs; count it here so the line still shows it.
+  if (ended) byTag.set(10, 1);
   console.log(`records    ${[...byTag].map(([t, n]) => `${TAGS[t] ?? t} ${n}`).join(", ")}`);
   console.log(`frame zero game frame ${zeroFrame}, ${zeroTable.length} objects`);
   if (frames.length) console.log(`frames     ${frames.length}, game frames ${frames[0].game}..${frames[frames.length - 1].game}`);
