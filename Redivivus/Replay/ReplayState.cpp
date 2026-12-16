@@ -1390,7 +1390,7 @@ CompareResult Compare(const Schema & tSchema, const std::vector<Object> & aRecOb
 
 std::string FormatReport(const CompareResult & r, uint32_t nFrame, uint32_t nMax) {
     std::string s;
-    char sz[96];
+    char sz[192];
     if (!r.sShape.empty()) {
         snprintf(sz, sizeof(sz), "frame %u: error: object set differs: ", nFrame);
         s += sz + r.sShape + "\n";

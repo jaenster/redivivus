@@ -499,6 +499,10 @@ TEST_CASE("replay: a stale unit pointer takes the unit the recording names") {
     CHECK(r.nStale == 1);
     CHECK(r.nStaleNotFound == 1);
     CHECK(tRoot.pLastTarget == &tA);
+    // The report's note is whole, its line ended.
+    const std::string sReport = Replay::FormatReport(r, 4294967295u, 10);
+    CHECK(sReport.find("frame 4294967295: note: 1 stale pointers pointed at the object the recording names "
+                       "(1 held another object, 0 dangling in the recording, 1 not found)\n") != std::string::npos);
     tB.nGuid = 66;
 
     // Recorded dangling, live a unit: pointed at an address that is neither unit.
