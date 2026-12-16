@@ -879,13 +879,6 @@ template <class TSeed> D2_FORCEINLINE uint32_t D2_SeedRollLimited(TSeed* pSeed, 
 #define D2_VC8_OPTIMIZE_END
 #endif
 
-// An 8-byte aligned local: VC8 realigns the frame (and esp, -8) and addresses the frame through ESP.
-#if defined(_MSC_VER)
-#define D2_ALIGN8 __declspec(align(8))
-#else
-#define D2_ALIGN8 __attribute__((aligned(8)))
-#endif
-
 // A shift count as x86 takes it: SHL/SHR/SAR by CL use its low five bits. The decompiler
 // prints such a shift as `x << (n & 0x1f)`; the source shifted by n, and VC8 compiles the
 // mask into code the original does not have (an AND, or a MOVZX of a byte count where the
