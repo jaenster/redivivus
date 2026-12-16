@@ -27,6 +27,7 @@
 #include "Source/D2Game/Unit/SUnitEvent.h"
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
@@ -1074,7 +1075,7 @@ BOOL __fastcall SetSummonBaseStats(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2U
       return 0;
     }
 
-    const uint32_t nDifficultyIndex = min(max(pGame->nDifficulty, 0), 2);
+    const uint32_t nDifficultyIndex = D2_MIN(D2_MAX(pGame->nDifficulty, 0), 2);
     int nExpansion;
     if (GAME_IsSinglePlayer(pGame)) {
       nExpansion = 0;
