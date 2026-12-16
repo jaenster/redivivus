@@ -186,6 +186,8 @@ foreach(list D2_SOURCES D2_HEADERS)
     # Mac link dependencies (zlib, blast, MoreFiles, the link stubs): built by cmake/mac.cmake only,
     # and the modern build's (modernstubs) by cmake/mac-modern.cmake only.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/3rdparty/(zlib|blast|MoreFiles|macstubs|modernstubs)/")
+    # zstd: the replay log's compression, its own target (cmake/server-library.cmake).
+    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/3rdparty/zstd/")
     # Node packages hold no game code.
     list(FILTER ${list} EXCLUDE REGEX "/node_modules/")
     list(FILTER ${list} EXCLUDE REGEX "^${CMAKE_BINARY_DIR}/")
