@@ -2316,14 +2316,12 @@ void __fastcall DrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_
           pDst += nSkip;
           if (nRowY >= gnMinTileScreenY_b) {
             uint8_t* pNextSrc = pTileData + nRunLen;
-            int nColumn = pDst - pRowDst + nScreenX;
+            const int& nColumn = pDst - pRowDst + nScreenX;
+            const int nOffset = -nColumn; // steer-ok: +18e negates the screen column once for both clip bounds
             uint8_t* pNextDst = pDst + nRunLen;
-            // codegen-chosen: the column is never INT_MIN, which lets the negation fold as the original's
-            D2_CHECKS_ASSUME_(nColumn != (int)0x80000000);
-            nColumn = -nColumn;
-            int nClipLeft = gnTileClipLeft + nColumn;
+            int nClipLeft = gnTileClipLeft + nOffset;
             nClipLeft = nClipLeft > 0 ? nClipLeft : 0;
-            int nClipRight = gnTileClipRight + nColumn;
+            int nClipRight = gnTileClipRight + nOffset;
             nClipRight = nClipRight > 0 ? nClipRight : 0;
             if (nClipRight >= nRunLen) {
               nClipRight = nRunLen;
