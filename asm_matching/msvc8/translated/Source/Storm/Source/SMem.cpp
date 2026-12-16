@@ -791,7 +791,6 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_
     STORM_CHECK(nArgsValid, nHeapId);
     STORM_CHECK(nArgsValid, ppOutBlock);
     STORM_CHECK(nArgsValid, pnInfo);
-    D2_CHECKS_ASSUME_(pnInfo);
     STORM_CHECK(nArgsValid, *pnInfo == sizeof(SMemBlockDetailsStrc));
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -881,7 +880,6 @@ int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, SMe
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, pnNextHeapId);
     STORM_CHECK(nArgsValid, pHeapDetails);
-    D2_CHECKS_ASSUME_(pHeapDetails);
     STORM_CHECK(nArgsValid, pHeapDetails->dwSize == 0x128);
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
