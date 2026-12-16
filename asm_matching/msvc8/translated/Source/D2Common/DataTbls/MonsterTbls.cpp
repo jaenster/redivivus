@@ -108,31 +108,22 @@ void __stdcall AllocTransformArrays(int32_t nMonStatsSize) {
 }
 
 void __stdcall FreeTransformArrays() {
-    for (short int nMonIdx = 0; nMonIdx < sgtDataTable.nTxtMonStatsSize; nMonIdx++) {
-      // codegen-chosen: the class member is carried zero-extended in a 32-bit temporary
-      uint16_t nNextInClass = sgtDataTable.pTxtMonStats[nMonIdx].BaseId;
+    for (short nMonIdx = 0; nMonIdx < sgtDataTable.nTxtMonStatsSize; ++nMonIdx) {
+      const uint16_t& nBaseId = sgtDataTable.pTxtMonStats[nMonIdx].BaseId; // steer-ok: +1c reads the base word before +21 clears the chain count
       int nChainId = 0;
-      uint32_t nClassMember = nNextInClass;
-#if defined(_MSC_VER)
-      // codegen-chosen: an impossible value excluded so the compare keeps its zero-extension
-      __assume(nClassMember != 0x10000);
-#endif
+      uint32_t nClassMember = nBaseId;
       do {
-        if ((short int)nClassMember == nMonIdx) {
+        if ((short)nClassMember == nMonIdx) {
           sgtDataTable.pTxtMonStats[nMonIdx].nChainId = (uint8_t)nChainId;
         }
 
-        nNextInClass = sgtDataTable.pTxtMonStats[(short int)nClassMember].NextInClass;
-        nChainId++;
-        if ((short int)nClassMember == (short int)nNextInClass) {
+        const uint16_t nNextInClass = sgtDataTable.pTxtMonStats[(short)nClassMember].NextInClass;
+        ++nChainId;
+        if ((short)nClassMember == (short)nNextInClass) {
           break;
         }
-
         nClassMember = nNextInClass;
-        if (nChainId > 0xff) {
-          break;
-        }
-      } while ((short int)nClassMember >= 0);
+      } while (nChainId <= 0xff && (short)nClassMember >= 0);
 
       sgtDataTable.pTxtMonStats[nMonIdx].nMaxChainId = (uint8_t)nChainId;
     }
