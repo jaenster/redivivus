@@ -171,7 +171,6 @@ BOOL __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOu
 
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, szFileName);
-    D2_CHECKS_ASSUME_(szFileName);
     STORM_CHECK(nArgsValid, *szFileName != '\0');
     if (pnHandleOut) {
       *pnHandleOut = 0;
