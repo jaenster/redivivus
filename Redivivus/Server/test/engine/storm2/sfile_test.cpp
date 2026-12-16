@@ -545,6 +545,19 @@ TEST_CASE("storm: EnumFilesInternal opens a prefixed view of an archive") {
     CHECK(!F::EnumFilesInternal(nullptr, "x", 1, 0, &pView));
     CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
     CHECK(!F::EnumFilesInternal(a.p, "x", 1, 0, nullptr));
+    pView = a.p;
+    Storm::Source::SErr::SErrSetLastError(0);
+    CHECK(!F::EnumFilesInternal(a.p, "", 1, 0, &pView));
+    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(pView == nullptr);
+#if !defined(_MSC_VER) || _MSC_VER != 1400
+    // VC8 retains the original eager read of the first byte.
+    pView = a.p;
+    Storm::Source::SErr::SErrSetLastError(0);
+    CHECK(!F::EnumFilesInternal(a.p, nullptr, 1, 0, &pView));
+    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(pView == nullptr);
+#endif
 }
 
 TEST_CASE("storm: SFile opens a loose disk file in place of an archive entry") {

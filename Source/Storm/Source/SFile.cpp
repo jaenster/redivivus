@@ -3489,17 +3489,16 @@ static inline char* SFILE_LinkNext(const StormLinkStrc* pLink) {
 }
 
 int __stdcall EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPriority, int nParam, D2ArchiveStrc * * ppArchive) {
-    // codegen-chosen: the argument checks accumulate into one flag, the prefix's first byte read as volatile
-    int nValid = -1;
+    int nArgsValid = -1;
     if (!ppArchive) {
-      nValid = 0;
+      nArgsValid = 0;
     } else {
-      *ppArchive = 0;
+      *ppArchive = nullptr;
     }
-    nValid &= szText ? -1 : 0;
-    nValid &= *(const volatile char*)szText ? -1 : 0;
-    if (!nValid) {
-      SErr::SErrSetLastError(0x57);
+    STORM_CHECK(nArgsValid, szText);
+    // VC8 loads the first byte at +1a and still tests the pointer at +1e.
+    STORM_CHECK(nArgsValid, *(const volatile char*)szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
     }
 
