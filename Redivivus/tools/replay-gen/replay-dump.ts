@@ -11,11 +11,16 @@
 //               it), with how many reads and in how many frames
 //   --unwritten every site of memory 1.14d took that nothing wrote (Redivivus/Replay/
 //               ReplayUnwritten.h), with how many records and in how many frames
+//   --same <log> whether two logs hold the same header and records (as format 4 lays them out),
+//               whatever format each is in: a log converted to the current format against its
+//               original (exit 1 when they differ)
+//
+// Every format is read (replay-log.ts); format 5 is decompressed and its deltas rebuilt whole.
 //
 // A log with no end record (the recorder's process exited or was killed) is read to its last whole
 // record and reported as truncated; a frame it cut off before its delta is left out.
 
-import { closeSync, fstatSync, openSync, readSync } from "node:fs";
+import { R, readLog, sameLog, type Rec } from "./replay-log.ts";
 
 const TAGS: Record<number, string> = {
   1: "frame-zero", 2: "tick", 3: "packet-in", 4: "clock", 5: "file-read", 6: "shared",
@@ -25,75 +30,27 @@ const CLOCKS: Record<number, string> = {
   1: "GetTickCount", 2: "timeGetTime", 3: "QueryPerformanceCounter", 5: "GetSystemTime", 6: "GetLocalTime", 7: "_time32",
 };
 
-class R {
-  at = 0;
-  b: Buffer;
-  end: number;
-  constructor(b: Buffer, end = b.length) { this.b = b; this.end = end; }
-  need(n: number) { if (this.at + n > this.end) throw new Error(`cut short at ${this.at}`); }
-  u8() { this.need(1); return this.b[this.at++]; }
-  u16() { this.need(2); const v = this.b.readUInt16LE(this.at); this.at += 2; return v; }
-  u32() { this.need(4); const v = this.b.readUInt32LE(this.at); this.at += 4; return v; }
-  u64() { this.need(8); const v = this.b.readBigUInt64LE(this.at); this.at += 8; return v; }
-  str() { const n = this.u16(); this.need(n); const s = this.b.toString("latin1", this.at, this.at + n); this.at += n; return s; }
-  raw(n: number) { this.need(n); const s = this.b.subarray(this.at, this.at + n); this.at += n; return s; }
-}
-
-interface Rec { tag: number; off: number; len: number }
 interface Frame { game: number; recs: Rec[] }
 
 function usage(): never {
-  process.stderr.write("usage: replay-dump.ts <log> [--frames | --frame <n> | --objects | --clocks | --unwritten]\n");
+  process.stderr.write("usage: replay-dump.ts <log> [--frames | --frame <n> | --objects | --clocks | --unwritten | --same <log>]\n");
   process.exit(2);
 }
 
 const args = process.argv.slice(2);
 if (!args.length || args[0].startsWith("--")) usage();
-// Read in pieces: readFileSync refuses files over 2 GiB, and a long session writes larger logs.
-function readAll(path: string): Buffer {
-  const fd = openSync(path, "r");
-  try {
-    const size = fstatSync(fd).size;
-    const b = Buffer.allocUnsafe(size);
-    for (let at = 0; at < size;) {
-      const n = readSync(fd, b, at, Math.min(size - at, 1 << 30), at);
-      if (n <= 0) throw new Error(`${path}: read stopped at ${at} of ${size}`);
-      at += n;
-    }
-    return b;
-  } finally { closeSync(fd); }
+let log;
+try { log = readLog(args[0]); } catch (e) { process.stderr.write(`${(e as Error).message}\n`); process.exit(1); }
+if (args[1] === "--same") {
+  const other = readLog(args[2] ?? usage());
+  const d = sameLog(log, other);
+  if (d) { console.log(`differ: ${d}`); process.exit(1); }
+  console.log(`same: ${log.recs.length} records, records version ${log.version}${log.ended ? "" : ", both cut short"} (format ${log.format}, ${log.fileSize} bytes; format ${other.format}, ${other.fileSize} bytes)`);
+  process.exit(0);
 }
-const buf = readAll(args[0]);
-const r = new R(buf);
-const magic = r.raw(8).toString("latin1");
-if (magic !== "D2RPLAY\0") { process.stderr.write(`${args[0]}: not a replay log\n`); process.exit(1); }
-const version = r.u32();
-if (version < 2 || version > 4) { process.stderr.write(`${args[0]}: log format ${version}, this tool reads 2 to 4\n`); process.exit(1); }
-const hash = r.u64();
-const names: string[] = [];
-for (let i = 0, n = r.u32(); i < n; i++) names.push(r.str());
-const config: [string, string][] = [];
-for (let i = 0, n = r.u32(); i < n; i++) config.push([r.str(), r.str()]);
-// Version 4: the schema description (ReplaySchemaDesc.h), one item per line.
-let schemaDesc = "";
-if (version >= 4) { const n = r.u32(); schemaDesc = r.raw(n).toString("latin1"); }
+const { format, version, hash, names, config, schemaDesc, recs, ended } = log;
 
-const recs: Rec[] = [];
-let wholeEnd = r.at;      // the end of the last whole record
-let cutShort = false;     // bytes of a record cut short follow it
-while (r.at < buf.length) {
-  if (r.at + 5 > buf.length) { cutShort = true; break; }
-  const tag = r.u8();
-  const len = r.u32();
-  if (r.at + len > buf.length) { cutShort = true; break; }
-  recs.push({ tag, off: r.at, len });
-  r.at += len;
-  wholeEnd = r.at;
-  if (tag === 10) break;
-}
-const ended = recs.some(x => x.tag === 10);
-
-const at = (x: Rec) => Object.assign(new R(buf, x.off + x.len), { at: x.off });
+const at = (x: Rec) => new R(x.p);
 
 // Frames: a tick opens one, its delta closes it. Outside writes and shared globals logged before a
 // tick are that frame's (they are set before its packets).
@@ -127,8 +84,8 @@ if (fz) { const p = at(fz); zeroFrame = p.u32(); zeroTable = table(p); }
 
 const mode = args[1];
 if (!mode || mode === "--objects") {
-  console.log(`log        ${args[0]} (${buf.length} bytes)`);
-  console.log(`format     ${version}, schema hash ${hash.toString(16).padStart(16, "0")}, ${names.length} record types`);
+  console.log(`log        ${args[0]} (${log.fileSize} bytes)`);
+  console.log(`format     ${format}${format !== version ? ` (records version ${version})` : ""}, schema hash ${hash.toString(16).padStart(16, "0")}, ${names.length} record types`);
   for (const [k, v] of config) console.log(`config     ${k} = ${v}`);
   if (schemaDesc) console.log(`schema     described in the log: ${schemaDesc.split("\n").filter((l) => l.startsWith("f ")).length} fields`);
   const byTag = new Map<number, number>();
@@ -144,7 +101,7 @@ if (!mode || mode === "--objects") {
     console.log(`gaps       ${gaps.length}${gaps.length ? ` (${gaps.slice(0, 8).join(", ")}${gaps.length > 8 ? ", ..." : ""})` : ""}; frames with no delta ${open.length}${open.length ? ` (${open.slice(0, 8).join(", ")})` : ""}`);
   }
   if (!ended) {
-    console.log(`truncated  no end record: ${recs.length} whole records to byte ${wholeEnd}${cutShort ? `, then ${buf.length - wholeEnd} bytes of a record cut short (left out)` : ""}; ${frames.length} whole frames${cutFrame ? `, frame ${cutFrame.game} cut off before its delta (left out)` : ""}`);
+    console.log(`truncated  ${log.truncated}; ${frames.length} whole frames${cutFrame ? `, frame ${cutFrame.game} cut off before its delta (left out)` : ""}`);
   }
   if (mode === "--objects") {
     const per = new Map<number, { objs: number; elems: number }>();
