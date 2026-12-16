@@ -30,7 +30,10 @@ static char gWeatherPaletteRain1Colors[12] = {}; D2_STATIC_GUARD(gWeatherPalette
 static int gnWeatherRainTimingMin[4] = {}; D2_STATIC_GUARD(gnWeatherRainTimingMin, "gnWeatherRainTimingMin");
 static int gnWeatherTransitionCountdown = 0; D2_STATIC_GUARD(gnWeatherTransitionCountdown, "gnWeatherTransitionCountdown");
 static int gnWeatherTransitionState = 0; D2_STATIC_GUARD(gnWeatherTransitionState, "gnWeatherTransitionState");
-static int gnWeatherRainParticleTimingMs[2] = {}; D2_STATIC_GUARD(gnWeatherRainParticleTimingMs, "gnWeatherRainParticleTimingMs");
+// Four dwords at 007a8970: the shortest length of each rain phase, read [state] by UpdateTransition
+// (00473e50) as [esi*4+0x7a8970]. PrepareWeatherOverlay (00472890) writes all four; [2] triples in
+// Acts III and V.
+static int gnWeatherRainParticleTimingMs[4] = {}; D2_STATIC_GUARD(gnWeatherRainParticleTimingMs, "gnWeatherRainParticleTimingMs");
 static char gWeatherPaletteDayColors[12] = {}; D2_STATIC_GUARD(gWeatherPaletteDayColors, "gWeatherPaletteDayColors");
 static char gWeatherPaletteLightingNightColors[12] = {}; D2_STATIC_GUARD(gWeatherPaletteLightingNightColors, "gWeatherPaletteLightingNightColors");
 namespace D2Client::Draw::Weather {
@@ -270,8 +273,6 @@ static int __stdcall UpdateStateAct5(int bForceDisable) {
 // 1.14d mac: 0006c774
 void __fastcall PrepareWeatherOverlay(eD2LevelId eLevel) {
     // Static local variables (originally global data)
-    static int gnWeatherSplashSpawnIntervalMs; D2_STATIC_GUARD_BSS(gnWeatherSplashSpawnIntervalMs, "D2Client::Draw::Weather::PrepareWeatherOverlay::gnWeatherSplashSpawnIntervalMs");
-    static uint32_t gnWeatherSplashMaxCount; D2_STATIC_GUARD_BSS(gnWeatherSplashMaxCount, "D2Client::Draw::Weather::PrepareWeatherOverlay::gnWeatherSplashMaxCount");
     static int gbWeatherInitialized; D2_STATIC_GUARD_BSS(gbWeatherInitialized, "D2Client::Draw::Weather::PrepareWeatherOverlay::gbWeatherInitialized");
 
     UpdateStateAct5(1);
@@ -282,13 +283,13 @@ void __fastcall PrepareWeatherOverlay(eD2LevelId eLevel) {
 
     gnWeatherRainParticleTimingMs[0] = 0x1d4c;
     gnWeatherRainParticleTimingMs[1] = 0xfa;
-    gnWeatherSplashSpawnIntervalMs = 3000;
-    gnWeatherSplashMaxCount = 0x7d;
+    gnWeatherRainParticleTimingMs[2] = 3000;
+    gnWeatherRainParticleTimingMs[3] = 0x7d;
     if (D2Common::Drlg::GetActNoFromLevelNumber(eLevel) == ACT_III) {
-      gnWeatherSplashSpawnIntervalMs *= 3;
+      gnWeatherRainParticleTimingMs[2] *= 3;
     }
     if (D2Common::Drlg::GetActNoFromLevelNumber(eLevel) == ACT_V) {
-      gnWeatherSplashSpawnIntervalMs *= 3;
+      gnWeatherRainParticleTimingMs[2] *= 3;
     }
 
     gnWeatherRainTimingMin[0] = 0x1d4c;
