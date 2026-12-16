@@ -239,8 +239,12 @@ struct D2ChatMessage {
 #define D2_DEFINED_D2CoordStrc
 struct D2CoordStrc {
     D2CoordStrc() {}
-    D2CoordStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
-    operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
+    D2CoordStrc(uint64_t v) { std::memcpy(this, &v, sizeof(uint64_t)); }
+    operator uint64_t() const {
+        uint64_t v;
+        std::memcpy(&v, this, sizeof(v));
+        return v;
+    }
     D2CoordStrc(int a0, int a1) : nX(a0), nY(a1) {}
 
     /* 0x00 */ int nX;
