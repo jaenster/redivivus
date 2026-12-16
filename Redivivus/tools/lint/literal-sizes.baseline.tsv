@@ -136,6 +136,7 @@
 3	Redivivus/Server/test/engine/msg4/npc_menu_more_test.cpp
 3	Redivivus/Server/test/engine/msg4/save_parse_test.cpp
 2	Redivivus/Server/test/engine/quest_test.cpp
+1	Redivivus/Server/test/engine/replay/replay_compare_test.cpp
 5	Redivivus/Server/test/engine/replay/replay_test.cpp
 1	Redivivus/Server/test/engine/skills4/missile_sweep_test.cpp
 1	Redivivus/Server/test/engine/storm/sstr_test.cpp
