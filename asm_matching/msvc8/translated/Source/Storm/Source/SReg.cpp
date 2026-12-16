@@ -20,7 +20,6 @@ namespace Storm { namespace Source { namespace SReg {
 BOOL __stdcall SRegGetBaseKey(uint8_t byFlags, char * szText, int32_t nBufSize) {
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, szText);
-    D2_CHECKS_ASSUME_(szText);
     STORM_CHECK(nArgsValid, nBufSize);
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -198,11 +197,8 @@ static int __stdcall InternalSaveEntry(char * pszSubKey, LPCSTR szValueName, uin
 BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFlags) {
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, pszSubKey);
-    D2_CHECKS_ASSUME_(pszSubKey);
     STORM_CHECK(nArgsValid, *pszSubKey != '\0');
-    D2_CHECKS_ASSUME_(*pszSubKey != '\0');
     STORM_CHECK(nArgsValid, szValueName);
-    D2_CHECKS_ASSUME_(szValueName);
     STORM_CHECK(nArgsValid, *szValueName != '\0');
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -220,11 +216,8 @@ BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFla
 int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFlags, LPBYTE pbData, DWORD dwBufSize, LPDWORD pdwDataLen) {
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, pszSubKey);
-    D2_CHECKS_ASSUME_(pszSubKey);
     STORM_CHECK(nArgsValid, *pszSubKey != '\0');
-    D2_CHECKS_ASSUME_(*pszSubKey != '\0');
     STORM_CHECK(nArgsValid, szValueName);
-    D2_CHECKS_ASSUME_(szValueName);
     STORM_CHECK(nArgsValid, *szValueName != '\0');
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -249,15 +242,10 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
     DWORD dwDataLen;
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, szSubKey);
-    D2_CHECKS_ASSUME_(szSubKey);
     STORM_CHECK(nArgsValid, *szSubKey != '\0');
-    D2_CHECKS_ASSUME_(*szSubKey != '\0');
     STORM_CHECK(nArgsValid, szValueName);
-    D2_CHECKS_ASSUME_(szValueName);
     STORM_CHECK(nArgsValid, *szValueName != '\0');
-    D2_CHECKS_ASSUME_(*szValueName != '\0');
     STORM_CHECK(nArgsValid, szOutBuf);
-    D2_CHECKS_ASSUME_(szOutBuf);
     STORM_CHECK(nArgsValid, dwOutBufSize);
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -291,13 +279,9 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
 BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t * pnOut) {
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, pTree);
-    D2_CHECKS_ASSUME_(pTree);
     STORM_CHECK(nArgsValid, *pTree != '\0');
-    D2_CHECKS_ASSUME_(*pTree != '\0');
     STORM_CHECK(nArgsValid, pKey);
-    D2_CHECKS_ASSUME_(pKey);
     STORM_CHECK(nArgsValid, *pKey != '\0');
-    D2_CHECKS_ASSUME_(*pKey != '\0');
     STORM_CHECK(nArgsValid, pnOut);
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -332,11 +316,8 @@ BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t
 BOOL __stdcall SRegSaveData(char * pszSubKey, LPCSTR szValueName, uint32_t nFlags, BYTE * pbData, DWORD dwDataLen) {
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, pszSubKey);
-    D2_CHECKS_ASSUME_(pszSubKey);
     STORM_CHECK(nArgsValid, *pszSubKey != '\0');
-    D2_CHECKS_ASSUME_(*pszSubKey != '\0');
     STORM_CHECK(nArgsValid, szValueName);
-    D2_CHECKS_ASSUME_(szValueName);
     STORM_CHECK(nArgsValid, *szValueName != '\0');
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -358,13 +339,9 @@ BOOL __stdcall SRegSaveData(char * pszSubKey, LPCSTR szValueName, uint32_t nFlag
 BOOL __stdcall SRegSaveString(char * pszSubKey, LPCSTR szValueName, int32_t nFlags, char * pszValue) {
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, pszSubKey);
-    D2_CHECKS_ASSUME_(pszSubKey);
     STORM_CHECK(nArgsValid, *pszSubKey != '\0');
-    D2_CHECKS_ASSUME_(*pszSubKey != '\0');
     STORM_CHECK(nArgsValid, szValueName);
-    D2_CHECKS_ASSUME_(szValueName);
     STORM_CHECK(nArgsValid, *szValueName != '\0');
-    D2_CHECKS_ASSUME_(*szValueName != '\0');
     STORM_CHECK(nArgsValid, pszValue);
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
@@ -381,11 +358,8 @@ BOOL __stdcall SRegSaveString(char * pszSubKey, LPCSTR szValueName, int32_t nFla
 BOOL __stdcall SRegSaveValue(char * szRegistry, LPCSTR szRegistryKey, int32_t nFlags, int32_t nValue) {
     int nArgsValid = -1;
     STORM_CHECK(nArgsValid, szRegistry);
-    D2_CHECKS_ASSUME_(szRegistry);
     STORM_CHECK(nArgsValid, *szRegistry != '\0');
-    D2_CHECKS_ASSUME_(*szRegistry != '\0');
     STORM_CHECK(nArgsValid, szRegistryKey);
-    D2_CHECKS_ASSUME_(szRegistryKey);
     STORM_CHECK(nArgsValid, *szRegistryKey != '\0');
     if (!SErr::CheckParameters(nArgsValid)) {
       return 0;
