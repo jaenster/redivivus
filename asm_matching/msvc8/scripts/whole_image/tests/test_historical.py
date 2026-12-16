@@ -5,11 +5,13 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coff
 import contributions
+import historical_crt
 import historical_sdk
 import historical_zlib
 import recover_archive
@@ -71,7 +73,56 @@ def object_file(
     return head + desc + data + rel + symbols + strings
 
 
+def alias_member(index=2):
+    """A VC8 machine-independent weak external and its undefined fallback."""
+    header = struct.pack("<HHIIIHH", 0, 1, 0, 60, 3, 0, 0)
+    section = struct.pack("<8s28xI", b".drectve", 0xA00)
+    weak = struct.pack("<8sIhHBB", b"_f", 0, 0, 0, 105, 1)
+    aux = struct.pack("<II10x", index, 3)
+    target = struct.pack("<8sIhHBB", b"__f", 0, 0, 0, 2, 0)
+    return header + section + weak + aux + target + struct.pack("<I", 4)
+
+
 class Tests(unittest.TestCase):
+    def test_only_linked_weak_aliases_enter_the_crt(self):
+        raw = alias_member()
+        self.assertTrue(coff.directive_member(raw))
+        self.assertTrue(coff.linked_alias(raw, {"_f": 17, "__f": 17}))
+        for symbols in ({}, {"_f": 17}, {"__f": 17}, {"_f": 17, "__f": 18}):
+            self.assertFalse(coff.linked_alias(raw, symbols))
+
+    def test_weak_alias_rejects_bad_indices_and_machine_independent_code(self):
+        with self.assertRaisesRegex(ValueError, "weak fallback index"):
+            coff.linked_alias(alias_member(3), {"_f": 17})
+        with self.assertRaises(ValueError):
+            coff.Object(b"\0\0" + object_file(code=True)[2:])
+
+    def test_crt_format_calls_keep_their_positions_and_kind(self):
+        with TemporaryDirectory() as tmp, patch.object(historical_crt, "FORMAT_USERS", {"Fog/log": 1}):
+            cache = Path(tmp)
+            before = cache / "obj/Fog/log.obj"
+            before.parent.mkdir(parents=True)
+            ordered = cache / "log.obj"
+            other = cache / "other/log.obj"
+            other.parent.mkdir()
+            other.write_bytes(object_file(code=True))
+            raw = object_file(code=True, data=bytes(8), reference="_vsnprintf", kind=0x14)
+            before.write_bytes(raw)
+            ordered.write_bytes(raw)
+            historical_crt.verify_format_users([other, ordered], cache)
+            with self.assertRaisesRegex(ValueError, "call sites"):
+                historical_crt.verify_format_users([other], cache)
+            obj = coff.Object(raw)
+            obj.put(obj.uint(obj.text[1] + 24), 4)
+            ordered.write_bytes(obj.data)
+            with self.assertRaisesRegex(ValueError, "call sites"):
+                historical_crt.verify_format_users([ordered], cache)
+            wrong_kind = object_file(code=True, reference="_vsnprintf", kind=6)
+            before.write_bytes(wrong_kind)
+            ordered.write_bytes(wrong_kind)
+            with self.assertRaisesRegex(ValueError, "call sites"):
+                historical_crt.verify_format_users([ordered], cache)
+
     def test_archive_output_refuses_invalid_data_and_preserves_existing_files(self):
         with TemporaryDirectory() as folder:
             directory = Path(folder)

@@ -677,11 +677,12 @@ Neither step copies the original Rich block or supplies product IDs.
 * [historical_crt.py](historical_crt.py) gives 101 symbols in 43
   uninitialized data blocks back to their KB971090 library members.
   It requires contiguous placement with the original alignment and
-  verifies 2,361 symbol addresses in the resulting map. Compiling four
-  users with the project compatibility macro for `vsnprintf` removed
-  preserves all 217 code blocks. The ordered objects use that public
-  spelling at the same eight calls. VC8 resolves the weak alias through
-  its own `vsnprintf.obj`.
+  verifies 2,361 symbol addresses in the resulting map. All four users
+  compile against VC8's public `vsnprintf` declaration. The native map
+  lists both names at the address of `_vsnprintf` in `vsnprint.obj`.
+  The ordered CRT library keeps the original weak alias member
+  `vsnprintf.obj`. The eight calls retain their relocation type and
+  position in the compiler objects and the ordered copies.
 * [historical_zlib.py](historical_zlib.py) checks all 16 project C and
   header files against the zlib 1.2.8 release. The archive also has
   `deflate.c`, `trees.c` and their two headers. VC8 compiles nine C
@@ -722,8 +723,11 @@ and it reads the objects on its command line before any library member.
 The whole-program entry stands between the C objects and the older
 import libraries, so the first object of that kind came from a library.
 The block ends with one to three zero quadwords:
-`8 * ((checksum >> 5) % 3 + 1)` bytes. A link with other object counts
-can therefore start its PE header at `0x110`, `0x118` or `0x120`.
+`8 * ((checksum >> 5) % 3 + 1)` bytes. Each distinct product adds eight
+bytes before that padding. The reference has 14 products. The intermediate
+link now has 15 with the CRT's `vsnprintf.obj`, so its PE header can start
+at `0x118`, `0x120` or `0x128`. The comparison reports the eight bytes of
+its longer record in the reference padding separately.
 [compare.py](compare.py) compares such an intermediate link with its
 headers moved to the reference offset, and [tests/verify.py](tests/verify.py)
 does the same with its own code for the two controls it reads. The final

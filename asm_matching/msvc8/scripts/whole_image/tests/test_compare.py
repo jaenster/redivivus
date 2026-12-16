@@ -294,6 +294,31 @@ class CompareTests(unittest.TestCase):
             if pos in (0x138 + 116, 0x138 + 224 + 8, 0x138 + 224 + 39):
                 self.assertFalse(accepts(altered, image))
 
+    def test_longer_control_record_does_not_exempt_its_padding(self):
+        reference, control = self.sample_release()
+        control[0x100:0x108] = bytes(8)
+        struct.pack_into("<4sI", control, 0x108, b"Rich", 32)
+        delta = verify.packaging_delta(reference, control)
+        self.assertEqual(delta["Toolchain record"], 9)
+        with self.assertRaisesRegex(ValueError, "file position 0x100"):
+            verify.packaging_delta(reference, control, require_toolchain=True)
+
+        def record(data, end):
+            return SimpleNamespace(
+                DOS_HEADER=SimpleNamespace(e_lfanew=0x120),
+                parse_rich_header=lambda: {"raw_data": data[0x80:end], "key": data[end + 4 : end + 8]},
+            )
+
+        reference[0x80] = control[0x80] = 1
+        ranges = regions.toolchain_regions(
+            record(reference, 0x100), reference, record(control, 0x108), control
+        )
+        self.assertEqual(next(ranges)[:3], (0x80, 0x108, "Rich header"))
+        self.assertEqual(next(ranges)[:3], (0x108, 0x110, "Rich header"))
+        control[0x110] = 1
+        with self.assertRaisesRegex(ValueError, "file position 0x110"):
+            verify.packaging_delta(reference, control)
+
     def test_unsigned_file_has_only_declared_differences(self):
         reference, linked = self.sample_release()
         for i in (0x80, 0x104, 0x128, 0x178, 0x1004, 0x1104, 0x1204, 0x1213):
@@ -579,21 +604,31 @@ class CompareTests(unittest.TestCase):
             control = Path(tmp)
             dest = control / "archive"
             dest.mkdir()
-            (control / "Game.exe").write_bytes(b"12345")
-            (dest / "Game.exe").write_bytes(b"1A34B")
+            _, image = self.sample_release()
+            before = image.copy()
+            before[0x100:0x108] = bytes(8)
+            struct.pack_into("<4sI", before, 0x108, b"Rich", 32)
+            (control / "Game.exe").write_bytes(before)
+            image[0x1001] = image[0x1004] = 1
+            (dest / "Game.exe").write_bytes(image)
             (dest / "regions.tsv").write_text(
                 "file_start\tfile_end_exclusive\tregion\n"
-                "0\t2\tPKWARE\n2\t4\tEmbedded data\n4\t5\tRelocations\n",
+                "80\t108\tRich header\n108\t128\tOutside named ranges\n"
+                "1000\t1002\tPKWARE\n1002\t1004\tEmbedded data\n1004\t1005\tRelocations\n",
                 encoding="utf-8",
             )
             changes = verify.compare_control(dest, control)
             self.assertEqual(changes["PKWARE"], 1)
             self.assertEqual(changes["Relocations"], 1)
-            self.assertEqual(sum(changes.values()), 2)
-            (dest / "Game.exe").write_bytes(b"1A3xB")
-            with self.assertRaisesRegex(ValueError, "Embedded data"):
-                verify.compare_control(dest, control)
-            (dest / "Game.exe").write_bytes(b"1A34")
+            self.assertEqual(changes["Rich header"], 9)
+            self.assertEqual(sum(changes.values()), 11)
+            for pos in (0x110, 0x1003, 0x1005):
+                bad = image.copy()
+                bad[pos] = 1
+                (dest / "Game.exe").write_bytes(bad)
+                with self.subTest(pos=pos), self.assertRaisesRegex(ValueError, f"file position {pos:#x}"):
+                    verify.compare_control(dest, control)
+            (dest / "Game.exe").write_bytes(image[:-1])
             with self.assertRaisesRegex(ValueError, "different lengths"):
                 verify.compare_control(dest, control)
 
@@ -818,6 +853,15 @@ class CompareTests(unittest.TestCase):
         full[0xFFF] = 1
         with self.assertRaisesRegex(ValueError, "No room"):
             compare.at_reference_headers(ref, bytes(full))
+
+    def test_pe_header_cannot_truncate_a_longer_product_block(self):
+        reference, control = self.sample_release()
+        struct.pack_into("<I", reference, 60, 0x110)
+        control[0x100:0x108] = bytes(8)
+        struct.pack_into("<4sI", control, 0x110, b"Rich", 1)
+        for module in (compare, verify):
+            with self.subTest(module=module), self.assertRaisesRegex(ValueError, "No room"):
+                module.at_reference_headers(reference, control)
 
     @staticmethod
     def inline_chain(root, storage, imported=None):

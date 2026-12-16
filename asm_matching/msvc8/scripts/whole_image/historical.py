@@ -80,7 +80,7 @@ def check_link(dest, addresses):
     ]
 
 
-def relink(root, compiler_inputs, crt):
+def relink(root, compiler_inputs):
     base = root / "with-archive"
     out = root / "historical"
     dest = out / "layout"
@@ -96,7 +96,7 @@ def relink(root, compiler_inputs, crt):
     totals = zlib.replace(args, dest, compiler_inputs)
     sdk.vendor_libraries(args, compiler_inputs, dest)
     sdk.sdk_libraries(args, compiler_inputs, dest)
-    historical_crt.restore_alias(args, dest, crt)
+    historical_crt.verify_format_users(args, build.CACHE)
     archives = groups.packages(args, dest)
     groups.recover_units(args, dest, units)
     print(f"Linking {sum(k.endswith('.obj') for k in args)} objects and grouped libraries")
@@ -123,9 +123,10 @@ def main():
     parser.add_argument("--inputs", type=Path, required=True, help="Historical libraries and zlib release")
     parser.add_argument("--crt-dir", type=Path, required=True, help="KB971090 CRT directory")
     opts = parser.parse_args()
-    paths = opts.root.resolve(), opts.inputs.resolve(), opts.crt_dir.resolve()
-    inputs(*paths)
-    relink(*paths)
+    root = opts.root.resolve()
+    compiler_inputs = opts.inputs.resolve()
+    inputs(root, compiler_inputs, opts.crt_dir.resolve())
+    relink(root, compiler_inputs)
 
 
 if __name__ == "__main__":

@@ -158,7 +158,7 @@ def at_reference_headers(ref, raw):
     """Return the image with its PE header at the reference offset.
 
     A link with other objects than the original's has another product
-    checksum, so its headers can start 8 or 16 bytes away. Only such a link
+    checksum and possibly a different number of products. Only such a link
     is adjusted. The original's own product block fixes the offset.
     """
     key, header = product_block(raw)
@@ -175,6 +175,8 @@ def at_reference_headers(ref, raw):
             raise ValueError("No room to move the PE header")
         moved = raw[:header] + bytes(shift) + body[:-shift]
     else:
+        if raw.rfind(b"Rich", 0x80, header) + 8 > target:
+            raise ValueError("No room for the product block before the reference PE header")
         moved = raw[: header + shift] + body + bytes(-shift)
     return moved[:0x3C] + struct.pack("<I", target) + moved[0x40:] + raw[end:]
 
@@ -553,7 +555,7 @@ def compare(directory):
     counts = file_differences(directory, ref, raw, original)
     if sum(counts.values()) != max(len(ref), len(raw)) - same:
         raise ValueError("Inconsistent file difference totals")
-    spans = regions.regions(original, ref, evidence("audit"), evidence("prebuilt"))
+    spans = regions.regions(original, ref, built, raw, evidence("audit"), evidence("prebuilt"))
     details = regions.write(directory / "regions.tsv", ref, raw, spans)
     if sum(details.values()) != sum(counts.values()):
         raise ValueError("Inconsistent range totals")

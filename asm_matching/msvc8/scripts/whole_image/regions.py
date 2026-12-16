@@ -1,8 +1,8 @@
 """Account for residuals at physical offsets in the verified 1.14d file.
 
-The names say which reference ranges contain each difference. They are
-not replacements, masks, or proof that a difference has a specific cause.
-Always include the gaps between named ranges and both file tails.
+The names say which reference ranges contain each difference. An intermediate
+link's product record can extend into the reference's zero padding. The report
+includes the gaps between named ranges and both file tails.
 """
 
 import csv
@@ -28,17 +28,31 @@ def resource_sizes(pe):
     )
 
 
-def regions(original, ref, audit, prebuilt):
+def toolchain_extent(pe, data):
+    """Include the end marker and XOR checksum, leaving LINK's padding out."""
+    rich = pe.parse_rich_header()
+    header = pe.DOS_HEADER.e_lfanew
+    start = data.index(rich["raw_data"], 0, header)
+    end = start + len(rich["raw_data"]) + 8
+    if end > header or data[end - 8 : end] != b"Rich" + rich["key"]:
+        raise ValueError("Unexpected end of the toolchain record")
+    return start, end
+
+
+def toolchain_regions(original, ref, built, raw):
+    start, end = toolchain_extent(original, ref)
+    linked_start, linked_end = toolchain_extent(built, raw)
+    if linked_start != start:
+        raise ValueError("Different DOS stub lengths")
+    yield start, end, "Rich header", ""
+    if linked_end > end:
+        yield end, linked_end, "Rich header", "Linked record in reference padding"
+
+
+def regions(original, ref, built, raw, audit, prebuilt):
     """Yield (file start, exclusive end, group, detail) for disjoint ranges."""
     header = original.OPTIONAL_HEADER
-    # Locate the Rich block in the verified file, including its end marker
-    # and XOR checksum. Linker version counts and padding affect this record.
-    rich = original.parse_rich_header()
-    start = ref.index(rich["raw_data"], 0, original.DOS_HEADER.e_lfanew)
-    marker = start + len(rich["raw_data"])
-    if ref[marker : marker + 4] != b"Rich":
-        raise ValueError("Unexpected end of the toolchain record")
-    yield start, marker + 8, "Rich header", ""
+    yield from toolchain_regions(original, ref, built, raw)
     for field, name, size in [
         (original.FILE_HEADER, "TimeDateStamp", 4),
         (header, INIT_SIZE, 4),

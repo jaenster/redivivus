@@ -147,8 +147,7 @@ def packages(args, dest):
                 pending.append("/INCLUDE:" + anchor)
     at = next(i for i, x in enumerate(args) if x.endswith("binkw32.lib"))
     args[at:at] = [inserts["Dcl"], inserts["Direct"]]
-    at = select(args, "format.lib")[0]
-    args[at:at] = [inserts["Crash"], inserts["Z"], crt]
+    args.extend([inserts["Crash"], inserts["Z"], crt])
     args[include:include] = [*pending, "/INCLUDE:__NULL_IMPORT_DESCRIPTOR"]
     return {k: [p.name for p in items] for k, items in groups.items()}
 

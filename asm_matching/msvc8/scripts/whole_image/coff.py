@@ -61,11 +61,23 @@ EXTRA_MEMBERS = {
 }
 
 
+def directive_member(raw):
+    """VC8 uses machine-independent, empty .drectve sections for weak aliases."""
+    return (
+        raw[:4] == b"\0\0\x01\0"
+        and raw[20:28] == b".drectve"
+        and raw[36:56] == bytes(20)
+        and raw[56:60] == struct.pack("<I", 0xA00)
+    )
+
+
 class Object:
     def __init__(self, raw):
         self.data = bytearray(raw)
         machine, count, _, self.table, self.count, opt, _ = struct.unpack_from("<HHIIIHH", raw)
-        if machine != 0x14C or opt or not self.table or self.table + 18 * self.count > len(raw):
+        if machine != 0x14C and not directive_member(raw):
+            raise ValueError("Expected an x86 object or a VC8 weak alias")
+        if opt or not self.table or self.table + 18 * self.count > len(raw):
             raise ValueError("Expected an ordinary x86 COFF object")
         self.headers = range(20, 20 + count * 40, 40)
         self.text = {
@@ -305,18 +317,41 @@ def archive(path):
             yield Path(name.rstrip("/")).name.lower(), data
 
 
+def linked_alias(raw, addresses):
+    """LINK lists a resolved weak name under the fallback's member in the map."""
+    obj = Object(raw)
+    for at, _, section, _, storage, aux in obj.symbols():
+        if storage != 105 or section or aux != 1 or obj.uint(at + 22) != 3:
+            continue
+        alias = obj.name(at)
+        index = obj.uint(at + 18)
+        if index >= obj.count:
+            raise ValueError(f"Invalid weak fallback index for {alias}")
+        target = obj.name(obj.table + 18 * index)
+        if alias in addresses and addresses[alias] == addresses.get(target):
+            return True
+    return False
+
+
 def runtime_objects(lib, native_map, libmap, directory, extended=False):
     """Use members actually selected by the native link. Prefer the order in libmap."""
     linked = list(dict.fromkeys(re.findall(r"\blibcmt:(\w+\.obj)", native_map.lower())))
+    addresses = dict(
+        re.findall(r"^ 0001:\w+\s+(\S+)\s+(\w+)\s+f\s+libcmt:\w+\.obj\s*$", native_map, re.I | re.M)
+    )
+    aliases = []
     members = defaultdict(list)
     for name, raw in archive(lib):
+        if directive_member(raw) and linked_alias(raw, addresses):
+            aliases.append(name)
+            members[name].append(raw)
         if name in linked and raw[:2] == b"L\x01" and struct.unpack_from("<H", raw, 2)[0]:
             members[name].append(raw)
     known = (row["tu"].split("/")[-1].lower() + ".obj" for row in libmap)
     order = list(dict.fromkeys([name for name in known if name in linked] + linked))
     paths, names = [], []
     by_member = defaultdict(list)
-    for number, name in enumerate(order):
+    for number, name in enumerate(order + aliases):
         variants = members[name]
         # Some VC8 archives also hold tiny directive-only members of the same name.
         if len(variants) > 1:

@@ -71,6 +71,8 @@ def at_reference_headers(reference, image):
             raise ValueError("No room to move the PE header")
         moved = image[:header] + bytes(shift) + body[:-shift]
     else:
+        if image.rfind(b"Rich", 0x80, header) + 8 > target:
+            raise ValueError("No room for the toolchain record before the reference PE header")
         moved = image[: header + shift] + body + bytes(-shift)
     return moved[:60] + struct.pack("<I", target) + moved[64:] + image[end:]
 
@@ -193,6 +195,15 @@ def product_records(reference, image):
     return hashlib.sha256(table).hexdigest()
 
 
+def toolchain_field(reference, control):
+    """Count the entire record of either link, up to and including its checksum."""
+    header = struct.unpack_from("<I", reference, 60)[0]
+    markers = [data.rfind(b"Rich", 0x80, header) for data in (reference, control)]
+    if any(pos < 0x90 or pos % 8 or pos + 8 > header for pos in markers):
+        raise ValueError("Invalid toolchain record")
+    return "Toolchain record", 0x80, max(markers) + 8 - 0x80
+
+
 def packaging_delta(reference, built, *, require_toolchain=False):
     """For the complete input set, require every non-metadata byte to match in place."""
     opt, _ = image_sections(reference)
@@ -206,7 +217,7 @@ def packaging_delta(reference, built, *, require_toolchain=False):
         raise ValueError("Unexpected toolchain record in the reference")
     fields = link_fields(reference) + [("Certificate directory", security, 8)]
     if not require_toolchain:
-        fields.append(("Toolchain record", 0x80, 136))
+        fields.append(toolchain_field(reference, built))
     changes = changed_fields(reference[:start], built, fields)
     changes["Certificate table"] = length
     return changes
@@ -463,18 +474,18 @@ def compare_control(directory, control):
     before = at_reference_headers(after, (control / "Game.exe").read_bytes())
     if len(before) != len(after):
         raise ValueError("Compression control and archive link have different lengths")
-    allowed = {"PKWARE", "Relocations", "Rich header", "TimeDateStamp", "PDB identity", "CheckSum"}
-    changed = dict.fromkeys(allowed, 0)
+    # The archive's report describes its own record, which can be shorter
+    # than the control's. Measure both, as in the whole-file comparison.
+    _, start, size = toolchain_field(after, before)
+    fields = [("Rich header", start, size)]
+    allowed = {"PKWARE", "Relocations", "TimeDateStamp", "PDB identity", "CheckSum"}
     with (directory / "regions.tsv").open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
-            lo, hi = int(row["file_start"], 16), int(row["file_end_exclusive"], 16)
-            if before[lo:hi] == after[lo:hi]:
-                continue
             name = row["region"]
-            if name not in allowed:
-                raise ValueError(f"Replacing the compression library changed {name}")
-            changed[name] += sum(x != y for x, y in zip(before[lo:hi], after[lo:hi], strict=True))
-    return changed
+            if name in allowed:
+                lo, hi = int(row["file_start"], 16), int(row["file_end_exclusive"], 16)
+                fields.append((name, lo, hi - lo))
+    return dict.fromkeys(allowed | {"Rich header"}, 0) | changed_fields(before, after, fields)
 
 
 def build_root(directory):
@@ -498,7 +509,7 @@ def check_historical_input(directory, reference, built):
         raise ValueError("The historical build inventory belongs to different files")
     if built[:0x120] != reference[:0x120] or built[0x100:0x104] != b"Rich":
         raise ValueError("Historical link changed the DOS stub or toolchain record")
-    fields = link_fields(reference) + [("Toolchain record", 0x80, 136)]
+    fields = link_fields(reference) + [toolchain_field(reference, before)]
     changes = changed_fields(before, built, fields)
     packaging_delta(reference, built, require_toolchain=True)
     return changes
