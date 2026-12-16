@@ -735,14 +735,14 @@ void __fastcall Personalize(uint16_t * wszText1, uint16_t * wszText2, uint16_t *
         wszChar[1] = L'\0';
         char szChar[2];
         ::strcpy(szChar, "(");
-        win2Unicode(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, _countof(wszChar));
         strcpy(wszText1, wszChar);
         toUnicode(wszText1, wszText2);
         ::strcpy(szChar, ")");
-        win2Unicode(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, _countof(wszChar));
         toUnicode(wszText1, wszChar);
         ::strcpy(szChar, " ");
-        win2Unicode(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, _countof(wszChar));
         toUnicode(wszText1, wszChar);
         toUnicode(wszText1, wszSuffix);
         break;
