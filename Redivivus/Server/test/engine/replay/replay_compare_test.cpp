@@ -294,3 +294,154 @@ TEST_CASE("replay: the cells of a grid of region nodes compare by which cells ho
     r = GridDiff(tRec, tRoot);
     CHECK(r.nFields == 1);
 }
+
+namespace {
+
+// A stale room pointer and two pool fields 1.14d leaves part of unwritten.
+struct SRoom {
+    int32_t nId;
+};
+
+struct SProxy {
+    uint32_t bGambling;  // unread bytes=1-3
+    int32_t nAction;     // unread unread_if=nEntryType=1
+    int32_t nEntryType;
+};
+
+struct SRoot {
+    SRoom * pRoomA;     // own
+    SRoom * pRoomB;     // own
+    SRoom * pRoomNext;  // ref stale
+    SProxy * pProxy;    // own
+};
+
+FieldDesc StaleRef(FieldDesc f) {
+    f.bUnread = 4;
+    return f;
+}
+
+FieldDesc UnreadBytes(FieldDesc f, uint8_t nMask) {
+    f.nUnreadBytes = nMask;
+    return f;
+}
+
+FieldDesc UnreadIfType1(FieldDesc f) {
+    f.bUnread = 2;
+    f.nUnreadIfOffset = (uint32_t)offsetof(SProxy, nEntryType);
+    f.nUnreadIfSize = 4;
+    f.nUnreadIfMask = 0xffffffffu;
+    f.nUnreadIfValue = 1;
+    return f;
+}
+
+// Records: 0 SRoot, 1 SRoom, 2 SProxy.
+const FieldDesc kSRoot[] = {
+    Fd("pRoomA", offsetof(SRoot, pRoomA), sizeof(void *), FieldKind::Pointer, Label::Own, 1, sizeof(SRoom)),
+    Fd("pRoomB", offsetof(SRoot, pRoomB), sizeof(void *), FieldKind::Pointer, Label::Own, 1, sizeof(SRoom)),
+    StaleRef(Fd("pRoomNext", offsetof(SRoot, pRoomNext), sizeof(void *), FieldKind::Pointer, Label::Ref)),
+    Fd("pProxy", offsetof(SRoot, pProxy), sizeof(void *), FieldKind::Pointer, Label::Own, 2, sizeof(SProxy)),
+};
+const FieldDesc kSRoom[] = {
+    Fd("nId", offsetof(SRoom, nId), 4, FieldKind::Scalar, Label::None),
+};
+const FieldDesc kSProxy[] = {
+    UnreadBytes(Fd("bGambling", offsetof(SProxy, bGambling), 4, FieldKind::Scalar, Label::Unread), 0x0e),
+    UnreadIfType1(Fd("nAction", offsetof(SProxy, nAction), 4, FieldKind::Scalar, Label::Unread)),
+    Fd("nEntryType", offsetof(SProxy, nEntryType), 4, FieldKind::Scalar, Label::None),
+};
+Replay::FieldLayout32 kSRoot32[4], kSRoom32[1], kSProxy32[3];
+const Replay::RecordDesc kSRecords[] = {
+    {"SRoot", (uint32_t)sizeof(SRoot), kSRoot, 4, 0, kSRoot32, (uint32_t)sizeof(SRoot)},
+    {"SRoom", (uint32_t)sizeof(SRoom), kSRoom, 1, 0, kSRoom32, (uint32_t)sizeof(SRoom)},
+    {"SProxy", (uint32_t)sizeof(SProxy), kSProxy, 3, 0, kSProxy32, (uint32_t)sizeof(SProxy)},
+};
+
+const Replay::Schema & StaleSchema() {
+    static const Replay::Schema s = {kSRecords, 3, nullptr, 0, nullptr, 0, 0, -1, 0x5151777733337777ull, nullptr, nullptr, nullptr, nullptr, 0, 0};
+    return s;
+}
+
+Replay::CompareResult StaleDiff(const Replay::Snapshot & tRec, const SRoot & tLive) {
+    Replay::WalkOptions o;
+    o.bPaths = true;
+    const Replay::Snapshot tNow = Replay::Take(StaleSchema(), &tLive, o);
+    return Replay::Compare(StaleSchema(), tRec.aObjects, tRec.aBlobs, tNow, Replay::CompareOptions());
+}
+
+}  // namespace
+
+// The room a unit left stays in its path after the room is freed (1.14d: FreeRoom 0x61a840 leaves
+// it, GetTargetRoom 0x5545c0 compares only the address). In the recording a new room took the
+// freed address, so the recording names that room; ours points at freed memory. The compare
+// takes the recording's room and points the live pointer at it, as 1.14d's address compare sees
+// it; so does a live pointer at another room (our allocator put that one at the freed address).
+// A recording that names nothing where ours names a room takes an address no object has.
+TEST_CASE("replay: a stale pointer takes the object the recording names") {
+    SRoom tA{1}, tB{2};
+    SProxy tProxy{0, 0, 1};
+    SRoot tRoot{&tA, &tB, &tB, &tProxy};
+    const Replay::Snapshot tRec = Replay::Take(StaleSchema(), &tRoot, Replay::WalkOptions());
+    REQUIRE(tRec.aObjects.size() == 4);  // root, room A, room B, proxy
+
+    // Live: the pointer holds an address no walked object has (the freed room).
+    tRoot.pRoomNext = (SRoom *)(uintptr_t)0x10;
+    Replay::CompareResult r = StaleDiff(tRec, tRoot);
+    CHECK(!r.bShape);
+    CHECK(r.nFields == 0);
+    CHECK(r.nStale == 1);
+    CHECK(r.nStaleNotFound == 0);
+    CHECK(tRoot.pRoomNext == &tB);
+
+    // Live names room A where the recording names room B: pointed at B, counted as another object.
+    tRoot.pRoomNext = &tA;
+    r = StaleDiff(tRec, tRoot);
+    CHECK(!r.bShape);
+    CHECK(r.nStale == 1);
+    CHECK(r.nStaleOther == 1);
+    CHECK(tRoot.pRoomNext == &tB);
+
+    // Recorded dangling, live a room: pointed at an address that is neither room.
+    tRoot.pRoomNext = (SRoom *)(uintptr_t)0x10;
+    const Replay::Snapshot tRecDangling = Replay::Take(StaleSchema(), &tRoot, Replay::WalkOptions());
+    tRoot.pRoomNext = &tB;
+    r = StaleDiff(tRecDangling, tRoot);
+    CHECK(!r.bShape);
+    CHECK(r.nStale == 1);
+    CHECK(r.nStaleDangling == 1);
+    CHECK(tRoot.pRoomNext != &tA);
+    CHECK(tRoot.pRoomNext != &tB);
+    CHECK(tRoot.pRoomNext != nullptr);
+    // The next frame compares it as dangling against a dangling recording: equal.
+    r = StaleDiff(tRecDangling, tRoot);
+    CHECK(!r.bShape);
+    CHECK(r.nStale == 0);
+}
+
+// NPC pool memory 1.14d never writes: bytes 1..3 of bGambling (every access is byte-wide), and
+// nAction of a node of type 1 (its readers are behind the type). The rest is compared.
+TEST_CASE("replay: an unread scalar leaves out only its unread bytes, and only where its condition holds") {
+    SRoom tA{1}, tB{2};
+    SProxy tProxy{0x062f4000u, 0x341, 1};
+    SRoot tRoot{&tA, &tB, nullptr, &tProxy};
+    const Replay::Snapshot tRec = Replay::Take(StaleSchema(), &tRoot, Replay::WalkOptions());
+
+    // Bytes 1..3 and nAction in a type 1 node differ: counted, not compared.
+    tProxy.bGambling = 0;
+    tProxy.nAction = 0x140000;
+    Replay::CompareResult r = StaleDiff(tRec, tRoot);
+    CHECK(r.nFields == 0);
+    CHECK(r.nUnread == 2);
+
+    // Byte 0 is read: a difference there is one.
+    tProxy.bGambling = 1;
+    r = StaleDiff(tRec, tRoot);
+    CHECK(r.nFields == 1);
+    CHECK(r.nUnread == 1);
+
+    // In a node of type 0 nAction is read: compared (and the type itself differs).
+    tProxy.bGambling = 0x062f4000u;
+    tProxy.nEntryType = 0;
+    r = StaleDiff(tRec, tRoot);
+    CHECK(r.nFields == 2);
+    CHECK(r.nUnread == 0);
+}

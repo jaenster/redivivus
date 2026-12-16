@@ -159,6 +159,10 @@ for (let i = 0; i < reach.length; i++) {
       need(f.target);
       continue;
     }
+    if (!(k === "pointer" || k === "funcptr" || intPtr(f))) {
+      const L = labelOf(n, f);
+      if (L && L.kind === "unread" && L.unreadIf && !scalarPath(n, L.unreadIf.field)) problems.push(`${where}: unread_if field '${L.unreadIf.field}' is not a scalar field of ${n}`);
+    }
     if (k === "pointer" || k === "funcptr" || intPtr(f)) {
       const L = labelOf(n, f);
       if (!L) { problems.push(`${where}: ${f.type}: no label`); continue; }
@@ -248,7 +252,7 @@ const packetLine = (l: string) => /^packet\s/.test(l);
 // So do 'unread' after a pointer's label (written as before, not compared) and used= on an own_array
 // of pointers that are not walked (the slots past it are no state: a reader skips them whatever a
 // log holds there, null or the stale pointer an older recorder wrote).
-const compareOnly = (l: string) => /^[^.\s]+\.\S+\s/.test(l) ? l.replace(/\s+used=\S+/, "").replace(/\s+unread_if=\S+/, "").replace(/\s+unread$/, "") : l;
+const compareOnly = (l: string) => /^[^.\s]+\.\S+\s/.test(l) ? l.replace(/\s+used=\S+/, "").replace(/\s+unread_if=\S+/, "").replace(/\s+unread$/, "").replace(/\s+stale$/, "") : l;
 const normSchema = S.text.split("\n").map(l => l.replace(/#.*$/, "").trim()).filter(Boolean).filter(l => !scalarLabelLine(l) && !packetLine(l)).map(compareOnly).join("\n");
 
 const rules: { w: When; owner: string; text: string }[] = [];
@@ -336,7 +340,7 @@ reach.forEach((n, ri) => {
     const off = f.kind === "base" ? "0" : `RP_OFF(${T}, ${f.name})`;
     const size = f.kind === "base" ? `(uint32_t)sizeof(${cxx(f.target!)})` : `RP_SIZE(${T}, ${f.name}) / ${count}`;
     let kind = "kScalar", label = "Label::None", target = -1, tsize = "0", rule = -1, txt = -1, len = NOLEN;
-    let poly = "-1, 0, 0, 0", first = 0, limit = NOLEN, cap = NOLEN, rowsAt = "0", rowLen = NOLEN, unread = 0, used = NOLEN, unreadIf = "";
+    let poly = "-1, 0, 0, 0", first = 0, limit = NOLEN, cap = NOLEN, rowsAt = "0", rowLen = NOLEN, unread = 0, used = NOLEN, unreadIf = "", unreadBytes = 0;
     if (f.kind === "base" && (f.off.i686 !== 0 || f.off.x86_64 !== 0)) fail(`${n}: base ${f.target} not at offset 0`);
     if (f.kind === "vfptr") { kind = "kSkip"; label = "Label::Infra"; }
     else if (f.kind === "base" || k === "struct" || k === "union") {
@@ -353,6 +357,11 @@ reach.forEach((n, ri) => {
     } else if (!(k === "pointer" || k === "funcptr" || intPtr(f))) {
       const L = S.labels.get(`${normName(n)}.${f.name}`);
       if (L) { kind = SCALAR_LABELS.includes(L.kind) ? "kScalar" : "kSkip"; label = labelCxxAll[L.kind]; bump(L.kind); }
+      if (L && L.kind === "unread" && L.unreadIf) {
+        unread = 2;
+        unreadIf = `, RP_OFF(${T}, ${L.unreadIf.field}), (uint8_t)RP_SIZE(${T}, ${L.unreadIf.field}), ${L.unreadIf.mask >>> 0}u, ${L.unreadIf.value >>> 0}u`;
+      }
+      if (L && L.kind === "unread" && L.bytes) unreadBytes = L.bytes;
     } else {
       const L = S.labels.get(`${normName(n)}.${f.name}`)!;
       label = labelCxxAll[L.kind];
@@ -386,11 +395,12 @@ reach.forEach((n, ri) => {
           unreadIf = `, RP_OFF(${T}, ${L.unreadIf.field}), (uint8_t)RP_SIZE(${T}, ${L.unreadIf.field}), ${L.unreadIf.mask >>> 0}u, ${L.unreadIf.value >>> 0}u`;
         }
         if (L.used) used = lenCxx(T, L.used, `${n}.${f.name}`);
+        if (L.stale) { unread = 4; bump("stale"); }
       }
     }
     lay.push({ at: probe.length, signed: kind === "kScalar" && label !== "Label::Data" && SIGNED.test(stripCv(f.kind === "array" ? classifyElem(f) : (f.target ?? ""))) });
     probe.push(off, size, tsize);
-    rows.push(`    {"${name}", ${off}, ${size}, ${count}, {${dims.join(", ")}}, ${kind}, ${label}, ${target}, ${tsize}, ${rule}, ${txt}, ${len}, ${poly}, ${first}, ${limit}, ${cap}, ${rowsAt}, ${rowLen}${unread || used !== NOLEN ? `, ${unread}, ${used}${unreadIf}` : ""}},`);
+    rows.push(`    {"${name}", ${off}, ${size}, ${count}, {${dims.join(", ")}}, ${kind}, ${label}, ${target}, ${tsize}, ${rule}, ${txt}, ${len}, ${poly}, ${first}, ${limit}, ${cap}, ${rowsAt}, ${rowLen}${unread || used !== NOLEN || unreadBytes ? `, ${unread}, ${used}${unreadIf || (unreadBytes ? ", 0, 0, 0u, 0u" : "")}${unreadBytes ? `, ${unreadBytes}` : ""}` : ""}},`);
     // A scalar label changes the compare, not what is written: the shape (and the hash a log is
     // read by) names such a field as a plain scalar.
     shape.push(`${n}.${f.name}:${kind}:${label === "Label::Unread" ? "Label::None" : label}:${target}:${count}`);

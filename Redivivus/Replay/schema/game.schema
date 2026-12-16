@@ -253,7 +253,7 @@ D2StaticPathStrc.pRoom backref # room the static unit is in
 
 # == D2DynamicPathStrc ==
 D2DynamicPathStrc.pRoom backref # room the unit occupies
-D2DynamicPathStrc.pRoomNext ref # previous room during a transition (Step.cpp:68); not shown to stay valid after the unit leaves it
+D2DynamicPathStrc.pRoomNext ref stale # the room the unit left (+0x20; written 0x64faa9, 0x64fb5c, 0x64fc4b with the old pRoom, cleared only by ResetNextRoom 0x648ab6 from GetTargetRoom). FreeRoom 0x61a840 leaves it in units that left the room before, so it keeps a freed room's address; GetTargetRoom 0x5545c0 only compares it with the act's rooms (0x554601-0x55460d) and never reads through it. A room allocated at that address later is the one 1.14d then finds (UpdateRoomClientVisibility 0x5546a1, InitUnitForClient 0x53843a): the recording names it, ours dangles or names the room our allocator put there; where 1.14d's dangles and ours names a room, ours is pointed at an address no room has
 D2DynamicPathStrc.pServerPath client # header: server path copy synced by SyncPathFromServer (client)
 D2DynamicPathStrc.pOwner unit # unit that owns this path
 D2DynamicPathStrc.pTargetUnit unit # targeted unit
@@ -365,6 +365,7 @@ D2SUnitEventStrc.pNext link # list owned through D2UnitDataServerSide.pSrvUnitEv
 # == D2SUnitProxyStrc_Line0x85 ==
 D2SUnitProxyStrc_Line0x85.pUnit unit # item/unit held for the NPC
 D2SUnitProxyStrc_Line0x85.pNext link # header: NPC proxy singly-linked list, freed by sFreeNpc
+D2SUnitProxyStrc_Line0x85.nAction unread unread_if=nEntryType=1 # +0x4: AddItemToNpcProxy 0x535f30 allocates the node (AllocServerMemory, not zeroed) and writes +0, +8, +0xC=1 (0x535f80), +0x10, never +4 (sAddTradeQueueEntry 0x536797 writes it for type 0). Its readers in ProcessNpcItemQueue are behind the type: 0x536942 CMP [EAX+0x4],4 after 0x53693a CMP [EAX+0xc] (type 0), 0x536a99 MOV EAX,[ESI+0x4] after 0x5369b4 CMP [ESI+0xc],1 / JNZ; sFreeNpcProxyData 0x5365f6 never reads it. Left out in a node of type 1
 
 # == D2PetListStrc ==
 D2PetListStrc.pPets own # pet list head: alloc PlayerPets.cpp:240 / free PlayerPets.cpp:372
@@ -807,6 +808,7 @@ D2NpcProxyInventoryStrc.pInventory own # FreeInventory sunitproxy.cpp:657-660
 D2NpcProxyInventoryStrc.pNext link # list-owned chain: alloc SUNITNPC.cpp:1711 / free sunitproxy.cpp:663
 # == D2NpcPlayerInteractionStrc ==
 D2NpcPlayerInteractionStrc.pNext link # list-owned chain: alloc sunitproxy.cpp:1037 / free :704,997
+D2NpcPlayerInteractionStrc.bGambling unread bytes=1-3 # +0x4: AddPlayerInteraction 0x536cb0 allocates the node (AllocServerMemory at 0x536cef, not zeroed) and writes +0 and +8 only; every other access is byte-wide: stores 0x578b83 MOV byte ptr [EAX+0x4],1 and 0x578bb8 ...,0 (ProcessNpcAction), reads 0x57939a CMP byte ptr [EAX+0x4],0 (OpenTradeScreen) and 0x57970e (SellItem). Bytes 1..3 are never written or read. Byte 0 is read and is pool memory until a store: served at the allocation (a recording logs it, Replay::Unwritten)
 # == D2UnitPartyControl ==
 D2UnitPartyControl.pSub own # alloc Party.cpp:180 / free Party.cpp:135
 # == D2UnitPartyControlSub ==

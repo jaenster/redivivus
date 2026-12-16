@@ -27,7 +27,7 @@ export interface Poly { field: string; mask: number; ifSet: string }
 // rows: an own_array laid out in rows (a window into a larger grid): field is the record's array of
 // row starts (element offsets from the pointer, one per row), len the elements of one row.
 export interface Rows { field: string; len: Len }
-export interface Label { kind: LabelKind; asset?: string; len?: Len; as?: string; of?: { kind: LabelKind; target?: string }; poly?: Poly; first?: number; limit?: Len; cap?: Len; rows?: Rows; used?: Len; unread?: boolean; unreadIf?: { field: string; mask: number; value: number }; line: number; note: string }
+export interface Label { kind: LabelKind; asset?: string; len?: Len; as?: string; of?: { kind: LabelKind; target?: string }; poly?: Poly; first?: number; limit?: Len; cap?: Len; rows?: Rows; used?: Len; unread?: boolean; stale?: boolean; bytes?: number; unreadIf?: { field: string; mask: number; value: number }; line: number; note: string }
 export interface Case { values: number[]; members: string[] }
 // packet <opcode> [when <offset>=<value>] unwritten <spec>: bytes of an outgoing packet 1.14d never
 // writes before it sends it (a stack buffer queued at a fixed size larger than what it fills), for
@@ -171,13 +171,23 @@ export function parseSchema(path: string): Schema {
       L.asset = words[2];
       words.splice(2, 1);
     }
-    const rest = words.slice(2).join(" ").split(/\s+(?=(?:len|limit|first|poly|cap|rows|used|unread_if)=|of\s|as\s|unread$)/);
+    const rest = words.slice(2).join(" ").split(/\s+(?=(?:len|limit|first|poly|cap|rows|used|unread_if|bytes)=|of\s|as\s|unread$|stale$)/);
     for (const w of rest.filter(Boolean)) {
       if (w.startsWith("len=")) L.len = parseLen(w.slice(4), line);
       else if (w.startsWith("limit=")) L.limit = parseLen(w.slice(6), line);
       else if (w.startsWith("cap=")) L.cap = parseLen(w.slice(4), line);
       else if (w.startsWith("used=")) L.used = parseLen(w.slice(5), line);
       else if (w === "unread") L.unread = true;
+      else if (w === "stale") L.stale = true;
+      else if (w.startsWith("bytes=")) {
+        // bytes=<first>-<last> (or one byte): of each element of a scalar labelled unread.
+        const m = w.slice(6).match(/^(\d)(?:-(\d))?$/);
+        if (!m) throw new SchemaError(`line ${line}: bytes=<first>-<last>`);
+        const a = Number(m[1]), b = m[2] === undefined ? a : Number(m[2]);
+        if (b < a || b > 7) throw new SchemaError(`line ${line}: bytes=<first>-<last>, 0..7`);
+        L.bytes = 0;
+        for (let i = a; i <= b; i++) L.bytes |= 1 << i;
+      }
       else if (w.startsWith("unread_if=")) {
         // <field>&<mask>: those bits set; <field>=<value>: the whole field equal.
         const m = w.slice(10).match(/^([A-Za-z_]\w*)([&=])(0x[0-9a-fA-F]+|\d+)$/);
@@ -207,8 +217,11 @@ export function parseSchema(path: string): Schema {
     if (L.used && (kind !== "own_array" || !L.of || WALK_LABELS.includes(L.of.kind)))
       throw new SchemaError(`line ${line}: used= needs an own_array of pointers that are not walked`);
     if (L.unread && L.unreadIf) throw new SchemaError(`line ${line}: unread or unread_if=, not both`);
-    if ((L.unread || L.unreadIf) && (WALK_LABELS.includes(kind) || SKIP_LABELS.includes(kind) || kind === "data" || kind === "unread"))
+    if (kind === "unread" && L.unread) throw new SchemaError(`line ${line}: unread twice`);
+    if ((L.unread || (L.unreadIf && kind !== "unread")) && (WALK_LABELS.includes(kind) || SKIP_LABELS.includes(kind) || kind === "data" || kind === "unread"))
       throw new SchemaError(`line ${line}: unread after a label needs a pointer that is written and not walked (ref, unit, txt, asset, func)`);
+    if (L.bytes !== undefined && kind !== "unread") throw new SchemaError(`line ${line}: bytes= needs the scalar label unread`);
+    if (L.stale && (kind !== "ref" || L.unread || L.unreadIf)) throw new SchemaError(`line ${line}: stale needs a ref, without unread`);
     if (!note && !SKIP_LABELS.includes(kind)) throw new SchemaError(`line ${line}: ${key} needs its evidence after '#'`);
     s.labels.set(key, L);
   });

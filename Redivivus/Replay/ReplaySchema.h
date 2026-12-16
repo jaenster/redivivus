@@ -106,7 +106,15 @@ struct FieldDesc {
     // nUnreadIfOffset (nUnreadIfSize bytes, the live one), masked by nUnreadIfMask, equals
     // nUnreadIfValue (the schema's `unread_if=`: a pool slot that is free). 3, on an embedded
     // record: its own_array cells hold pointers stored as ints (the schema's `identities`),
-    // compared as identities (Object::bIdentities).
+    // compared as identities (Object::bIdentities). 4, on a ref: a pointer 1.14d keeps after its
+    // pointee is freed and compares only by address (the schema's `stale`): where the recording
+    // names an object and the live pointer points at nothing the walk found, or at another object
+    // (ours put a different one at the freed address), the live pointer is pointed at the
+    // recording's object (the one its allocator put there) and counted in CompareResult::nStale,
+    // not compared. Where the recording names nothing and ours an object (ours reused the address,
+    // 1.14d did not), the live pointer is pointed at an address no object has (Replay::StaleNowhere),
+    // which the address compare finds nowhere, as 1.14d's did; counted too. A scalar with Label::Unread takes 2 as well
+    // (`unread unread_if=`): left out only in a record whose condition holds.
     uint8_t bUnread;
     // OwnArray of pointers (not walked): only the first tUsed elements hold state; the slots past
     // it keep what removals left there. Those are written as null and not compared. Unset: all.
@@ -115,6 +123,9 @@ struct FieldDesc {
     uint8_t nUnreadIfSize;
     uint32_t nUnreadIfMask;
     uint32_t nUnreadIfValue;
+    // A scalar with Label::Unread: the bytes of each element left out of the compare, bit k for
+    // byte k (the schema's `unread bytes=`); 0: all of them. The other bytes are compared.
+    uint8_t nUnreadBytes;
 };
 
 struct UnionCase {

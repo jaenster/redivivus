@@ -915,10 +915,19 @@ struct Restore {
     size_t nSize;
 };
 
+// A stale pointer to point at the recording's object: where the live pointer is, and the object.
+struct Stale {
+    uintptr_t nAddr;
+    uint32_t nId;  // kStaleNowhereId: point at StaleNowhere()
+    uint32_t nOffset;
+};
+constexpr uint32_t kStaleNowhereId = 0xFFFFFFFFu;
+const uint8_t kStaleNowhere = 0;
+
 class Differ {
 public:
-    Differ(const Schema & s, const CompareOptions & o, CompareResult & r, std::vector<Restore> & aRestore)
-        : S(s), O(o), m_tR(r), m_aRestore(aRestore) {}
+    Differ(const Schema & s, const CompareOptions & o, CompareResult & r, std::vector<Restore> & aRestore, std::vector<Stale> & aStale)
+        : S(s), O(o), m_tR(r), m_aRestore(aRestore), m_aStale(aStale) {}
 
     // false when the writings stop matching in layout (a union member or a pointer tag differs).
     bool Object(uint32_t nId, const Replay::Object & tLive, const std::vector<uint8_t> & aRec, const std::vector<uint8_t> & aLive) {
@@ -1054,10 +1063,24 @@ private:
             }
             const uint8_t * a = m_pRec + m_nRecAt;
             const uint8_t * b = m_pLive + m_nLiveAt;
-            if (f.eLabel == Label::Unread) {
-                // What the allocator left there (ReplaySchema.h): counted, never a mismatch.
+            if (f.eLabel == Label::Unread &&
+                (f.bUnread != 2 || (ReadUnsigned(nOwner + f.nUnreadIfOffset, f.nUnreadIfSize) & f.nUnreadIfMask) == f.nUnreadIfValue)) {
+                // What the allocator left there (ReplaySchema.h): counted, never a mismatch. With a
+                // byte mask only those bytes; a difference in the others is one.
                 for (uint32_t i = 0; i < f.nCount; i++) {
-                    m_tR.nUnread += memcmp(a + (size_t)i * f.nElemSize, b + (size_t)i * f.nElemSize, f.nElemSize) != 0;
+                    const uint8_t * ae = a + (size_t)i * f.nElemSize;
+                    const uint8_t * be = b + (size_t)i * f.nElemSize;
+                    bool bUnread = false, bRead = false;
+                    for (uint32_t k = 0; k < f.nElemSize; k++) {
+                        if (ae[k] != be[k]) {
+                            (!f.nUnreadBytes || (k < 8 && (f.nUnreadBytes >> k) & 1) ? bUnread : bRead) = true;
+                        }
+                    }
+                    if (bRead) {
+                        Scalar(sField + Index(f, i), p + (uintptr_t)i * f.nElemSize, ae, be, f.nElemSize);
+                    } else {
+                        m_tR.nUnread += bUnread;
+                    }
                 }
             } else if (memcmp(a, b, n) != 0) {
                 for (uint32_t i = 0; i < f.nCount; i++) {
@@ -1139,7 +1162,23 @@ private:
                     m_tR.aUnresolved.push_back(sField + Index(f, i));
                 }
                 if (na != nb || memcmp(a, b, na) != 0) {
-                    if (f.bUnread == 1 ||
+                    if (f.bUnread == 4 && *a == 1 && (*b == 5 || *b == 1) && na >= 9) {
+                        // A stale pointer (ReplaySchema.h): the recording names the object its
+                        // allocator put at the freed address, ours points at freed memory or at
+                        // what our allocator put there. The live pointer is pointed at the
+                        // recording's object, as 1.14d's address compare sees it.
+                        m_tR.nStaleOther += *b == 1;
+                        uint32_t nId = 0, nOff = 0;
+                        memcpy(&nId, a + 1, sizeof(nId));
+                        memcpy(&nOff, a + 5, sizeof(nOff));
+                        m_aStale.push_back(Stale{p + (uintptr_t)i * f.nElemSize, nId, nOff});
+                        m_tR.nStale++;
+                    } else if (f.bUnread == 4 && *a == 5 && *b == 1) {
+                        // Stale the other way: 1.14d's address held no object, ours reused it.
+                        m_aStale.push_back(Stale{p + (uintptr_t)i * f.nElemSize, kStaleNowhereId, 0});
+                        m_tR.nStale++;
+                        m_tR.nStaleDangling++;
+                    } else if (f.bUnread == 1 ||
                         (f.bUnread == 2 && (ReadUnsigned(nOwner + f.nUnreadIfOffset, f.nUnreadIfSize) & f.nUnreadIfMask) == f.nUnreadIfValue)) {
                         // A pointer 1.14d never reads (ReplaySchema.h): counted, never a mismatch.
                         m_tR.nUnread++;
@@ -1225,6 +1264,7 @@ private:
     const CompareOptions & O;
     CompareResult & m_tR;
     std::vector<Restore> & m_aRestore;
+    std::vector<Stale> & m_aStale;
     uint32_t m_nId = 0;
     const uint8_t * m_pRec = nullptr;
     const uint8_t * m_pLive = nullptr;
@@ -1246,12 +1286,17 @@ Snapshot Take(const Schema & tSchema, const void * pRoot, const WalkOptions & tO
     return s;
 }
 
+const void * StaleNowhere() {
+    return &kStaleNowhere;
+}
+
 CompareResult Compare(const Schema & tSchema, const std::vector<Object> & aRecObjects, const std::vector<std::vector<uint8_t>> & aRecBlobs,
     const Snapshot & tLive, const CompareOptions & tOptions) {
     CompareResult r;
     r.nObjects = (uint32_t)tLive.aObjects.size();
     std::vector<Restore> aRestore;
-    Differ d(tSchema, tOptions, r, aRestore);
+    std::vector<Stale> aStale;
+    Differ d(tSchema, tOptions, r, aRestore, aStale);
     const size_t n = aRecObjects.size() < tLive.aObjects.size() ? aRecObjects.size() : tLive.aObjects.size();
     size_t nUpTo = n;
     for (size_t i = 0; i < n; i++) {
@@ -1290,6 +1335,20 @@ CompareResult Compare(const Schema & tSchema, const std::vector<Object> & aRecOb
             r.bShape = true;
         }
     }
+    // Stale pointers take the recording's object whether or not the scalars are restored: it is the
+    // allocator's doing, not a difference. The object is the live one of the same ID (the tables
+    // agree up to nUpTo).
+    for (const Stale & x : aStale) {
+        if (x.nId == kStaleNowhereId) {
+            const uintptr_t v = (uintptr_t)StaleNowhere();
+            memcpy((void *)x.nAddr, &v, sizeof(v));
+        } else if (x.nId < nUpTo) {
+            const uintptr_t v = tLive.aObjects[x.nId].nAddr + x.nOffset;
+            memcpy((void *)x.nAddr, &v, sizeof(v));
+        } else {
+            r.nStaleNotFound++;
+        }
+    }
     if (tOptions.bResync && !r.bShape) {
         for (const Restore & x : aRestore) {
             memcpy((void *)x.nAddr, x.pBytes, x.nSize);
@@ -1325,6 +1384,12 @@ std::string FormatReport(const CompareResult & r, uint32_t nFrame, uint32_t nMax
     }
     if (r.nUnread) {
         snprintf(sz, sizeof(sz), "frame %u: note: %u fields labelled unread differ (not compared)\n", nFrame, r.nUnread);
+        s += sz;
+    }
+    if (r.nStale) {
+        snprintf(sz, sizeof(sz),
+            "frame %u: note: %u stale pointers pointed at the object the recording names (%u held another object, %u dangling in the recording, %u not found)\n",
+            nFrame, r.nStale, r.nStaleOther, r.nStaleDangling, r.nStaleNotFound);
         s += sz;
     }
     if (r.bShape) {

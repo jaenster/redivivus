@@ -133,6 +133,11 @@ struct Mismatch {
     bool bShape = false;   // a pointer or a union member differs: not restorable by bytes
 };
 
+// The address a stale pointer (FieldDesc::bUnread 4) takes where the recording's is dangling: no
+// walked object is there, so an address compare against live objects finds nothing. Never read
+// through.
+const void * StaleNowhere();
+
 struct CompareResult {
     uint32_t nObjects = 0;
     uint32_t nObjectsDiffering = 0;
@@ -142,6 +147,15 @@ struct CompareResult {
     uint32_t nAbsent = 0;          // fields the recording has no value for (CompareOptions::pAbsent), skipped
     uint32_t nIdentityCells = 0;   // cells compared as identities (Object::bIdentities)
     uint32_t nIdentityCellsSkipped = 0;  // such cells not compared: a 64-bit target keeps them pointer-sized
+    // Stale pointers (FieldDesc::bUnread 4) the recording names an object for and the live game
+    // holds dangling or at another object: pointed at the live object of that ID, not compared.
+    // Other: of those, the ones ours had at another object. Dangling: the recording names nothing
+    // and ours an object: pointed at StaleNowhere(). NotFound: no such live object (left as it
+    // was; the shape or a later frame shows it).
+    uint32_t nStale = 0;
+    uint32_t nStaleOther = 0;
+    uint32_t nStaleDangling = 0;
+    uint32_t nStaleNotFound = 0;
     bool bShape = false;           // the object set or a pointer differs
     std::string sShape;            // what differs in the object set
     std::vector<Mismatch> aMismatches;  // the first nMaxReport
