@@ -29,6 +29,7 @@
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Unwritten.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
@@ -1472,6 +1473,7 @@ BOOL __fastcall SrvDoFuncSummonBladeSentinel(::SGAMEDATA * pGame, D2UnitStrc * p
     sAiCmdArgs.nCmdArg[2] = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     sAiCmdArgs.nCmdArg[3] = nTargetX;
     sAiCmdArgs.nCmdArg[4] = nTargetY;
+    D2_UNWRITTEN_CMD_ARGS(0x5d6133, sAiCmdArgs, 5, 4);  // SrvDoFuncSummonBladeSentinel: every arg stored
     Ai::AiGeneral::CreateAiCmdAndFill(pGame, pSummon, &sAiCmdArgs);
     GAME::Event::RemoveUnitTimersByType(pGame, pSummon, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pSummon, 2, pGame->dwGameFrame + 1, 0, 0);

@@ -22,6 +22,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Unwritten.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1035,6 +1036,7 @@ D2NpcPlayerInteractionStrc * __fastcall AddPlayerInteraction(::SGAMEDATA * pGame
     while (true) {
       if (!pInteractionEntry) {
         pInteractionEntry = D2_NEW_POOL_AT(pGame->pMemoryPool, D2NpcPlayerInteractionStrc, ".\\UNIT\\sunitproxy.cpp", 0x4ed);
+        D2_UNWRITTEN(0x536cf4, &pInteractionEntry->bGambling, 4u, 0u, 4u);  // pool memory: 1.14d writes +0 and +8 only
         pInteractionEntry->nPlayerGUID = nPlayerGuid;
         pInteractionEntry->pNext = pNpcProxy->pPlayerInteractions;
         pNpcProxy->pPlayerInteractions = pInteractionEntry;

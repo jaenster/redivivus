@@ -237,6 +237,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Unwritten.h"
 
 namespace D2Game::Monster::AI {
 
@@ -543,7 +544,9 @@ void __fastcall ThinkFallen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
         if (nDistanceToTarget < 0xf && Ai::AiGeneral::GetOwnerUnit(pUnit) == pUnit && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[0][pGame->nDifficulty]) {
           D2MonsterAiCmdStrc sAiCmdArgs;
           sAiCmdArgs.nCmdArg[0] = 1;
+          D2_UNWRITTEN_CMD_ARGS(0x5f04be, sAiCmdArgs, 1, 4);  // ThinkFallen: arg 0 stored (0x5f04b2)
           Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmdArgs);
+          D2_UNWRITTEN_CMD_ARGS(0x5f04cb, sAiCmdArgs, 1, 4);  // ThinkFallen: the same struct
           Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &sAiCmdArgs);
           ChangeModeAndTargetUnit(pGame, pUnit, 9, pTarget);
           return;
@@ -1069,6 +1072,7 @@ void __fastcall ThinkFallenShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     if ((int)(sNewSeed % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
       D2MonsterAiCmdStrc sAiCmdArgs;
       sAiCmdArgs.nCmdArg[0] = 1;
+      D2_UNWRITTEN_CMD_ARGS(0x5f1564, sAiCmdArgs, 1, 4);  // ThinkFallenShaman: arg 0 stored
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmdArgs);
     }
 
@@ -1544,7 +1548,9 @@ void __fastcall ThinkScarab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
       }
 
       aiCmdArgs.nCmdArg[0] = 1;
+      D2_UNWRITTEN_CMD_ARGS(0x5f25e9, aiCmdArgs, 1, 4);  // ThinkScarab: arg 0 stored
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
+      D2_UNWRITTEN_CMD_ARGS(0x5f25f6, aiCmdArgs, 1, 4);  // ThinkScarab: the same struct
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &aiCmdArgs);
       pAiCmd = &aiCmdArgs;
     }
@@ -5014,6 +5020,7 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
         aiCmdArgs.nCmdArg[1] = GetGUIDInline(pTarget);
         aiCmdArgs.nCmdArg[2] = GetTypeInline(pTarget);
 
+        D2_UNWRITTEN_CMD_ARGS(0x5f9b1e, aiCmdArgs, 3, 4);  // ThinkFetishShaman: args 0..2 stored
         Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTarget, 0, 0);
         return;
@@ -5040,6 +5047,7 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       aiCmdArgs.nCmdArg[0] = 0xe;
       aiCmdArgs.nCmdArg[1] = UnitGetId(pSummonTarget);
       aiCmdArgs.nCmdArg[2] = 1;
+      D2_UNWRITTEN_CMD_ARGS(0x5f9c38, aiCmdArgs, 3, 4);  // ThinkFetishShaman: args 0..2 stored
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
       if (!((int)DStack_54.nNearestCorpseDistance <= (int)pMonStats->aip[2][pGame->nDifficulty])) {
         WalkRandomOffsetAroundUnit(pGame, pUnit, pSummonTarget, 10);
@@ -5750,6 +5758,7 @@ void __fastcall ThinkQuillMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
       }
       aiCmdArgs.nCmdArg[1] = eTargetType;
       aiCmdArgs.nCmdArg[2] = D2Common::Units::GetGUIDInline(pTarget);
+      D2_UNWRITTEN_CMD_ARGS(0x5fb2fe, aiCmdArgs, 3, 4);  // ThinkQuillMother: args 0..2 stored
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
       if (bInCombat) {
         ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);

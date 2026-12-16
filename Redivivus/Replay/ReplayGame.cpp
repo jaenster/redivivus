@@ -4,6 +4,7 @@
 // points into, emptying a new game, and building one from frame zero.
 #include "Redivivus/Replay/ReplayGame.h"
 #include "Redivivus/Replay/ReplayTreeHost.h"
+#include "Redivivus/Replay/ReplayUnwritten.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -41,6 +42,7 @@
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Game/Server.h"
 #include "Source/D2Net/Src/Server.h"
+#include "Source/D2Game/Unwritten.h"
 
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"
 
@@ -82,6 +84,10 @@ D2DrlgFileCacheNodeStrc * DRLGPRESET_GetFileCacheHead();
 namespace Replay {
 
 namespace {
+
+// The game's unwritten-memory hook, which the recorder and the player point at themselves
+// (ReplayUnwritten.h): given to them when this file is linked, which every build with the game is.
+[[maybe_unused]] const bool gbUnwrittenSlot = (Unwritten::gppfnSlot = &D2Game::gpfnUnwrittenHook, true);
 
 // ---------- assets ----------
 

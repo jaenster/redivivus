@@ -29,6 +29,7 @@
 #include "Source/D2Game/Skills/SkillSor.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Unwritten.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -323,6 +324,7 @@ BOOL __fastcall SrvDoFuncMonsterCreateMinion(::SGAMEDATA * pGame, D2UnitStrc * p
     }
 
     sAiCmd.nCmdArg[3] = pGame->dwGameFrame + nDuration;
+    D2_UNWRITTEN_CMD_ARGS(0x5d18a7, sAiCmd, 4, 4);  // SrvDoFuncMonsterCreateMinion: args 0..3 stored, 4 is stack
     Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmd);
     short int nOverlayId = pSkillRecord->srvoverlay;
     if (nOverlayId > 0 && (int)nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {

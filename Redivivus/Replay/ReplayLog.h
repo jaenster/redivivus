@@ -43,6 +43,12 @@
 //               precedes (a kTick, a kPacketIn, or the kDelta of a frame whose turn took no
 //               packet); a replay writes it into the live game there and takes it as the
 //               recorded state of those objects.
+//   kUnwritten  u32 site, u32 length, bytes: memory 1.14d took that nothing wrote (a stack struct's
+//               unset fields a callee copies into game state, a pool node's field never
+//               initialised), as it held it there (ReplayUnwritten.h). The site is a 1.14d address
+//               (the return address of the copying call, or of the allocation). A replay hands the
+//               bytes to its game at the same site, in order, while the frame runs. Logged only by a
+//               recorder whose header has the key "unwritten"; a reader without them ignores them.
 //
 // A log ends with kEnd. One without it was cut short (the process exited without closing it, or
 // was killed): it is read up to its last whole record and marked truncated. The writer flushes
@@ -78,6 +84,7 @@ enum class Tag : uint8_t {
     Delta = 9,
     End = 10,
     Outside = 11,
+    Unwritten = 12,
 };
 
 struct LogHeader {

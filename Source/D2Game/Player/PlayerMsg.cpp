@@ -162,6 +162,7 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Headers/D2PacketIds.h"
+#include "Source/D2Game/Unwritten.h"
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -3978,6 +3979,7 @@ static eD2ServerIncomingStatus __stdcall sCanInteractWithMerc(::SGAMEDATA * pGam
     sAiCmdArgs.nCmdArg[0] = nCmdId;
     sAiCmdArgs.nCmdArg[1] = nCmdArg1;
     sAiCmdArgs.nCmdArg[2] = nCmdArg2;
+    D2_UNWRITTEN_CMD_ARGS(0x54c48f, sAiCmdArgs, 3, 4);  // sCanInteractWithMerc: args 0..2 stored
     Ai::AiGeneral::CreateAiCmdAndFill(pGame, pMercUnit, &sAiCmdArgs);
     UNIT::SUnit::InitUpdateEventAttachEventSound(pMercUnit, UNITEVENTCALLBACK_COUNT, pUnit);
     return SERVERSTATUS_OK;

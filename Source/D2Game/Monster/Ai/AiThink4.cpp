@@ -240,6 +240,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #include "Source/D2Game/Monster/MonsterAI.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Unwritten.h"
 
 namespace D2Game::Monster::AI {
 
@@ -3023,6 +3024,7 @@ void __fastcall Function1SummonMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
           sCmdArgs.nCmdArg[0] = 2;
           sCmdArgs.nCmdArg[1] = nX;
           sCmdArgs.nCmdArg[2] = nY;
+          D2_UNWRITTEN_CMD_ARGS(0x5e5a0d, sCmdArgs, 3, 4);  // Function1SummonMaster: args 0..2 stored
           Ai::AiGeneral::CreateMinion(pGame, pUnit, &sCmdArgs);
         } else {
           nPhase += 25;
@@ -3045,6 +3047,7 @@ void __fastcall Function1SummonMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     }
 
     sCmdArgs.nCmdArg[0] = 8;
+    D2_UNWRITTEN_CMD_ARGS(0x5e5a91, sCmdArgs, 1, 4);  // Function1SummonMaster: arg 0 stored
     Ai::AiGeneral::CreateMinion(pGame, pUnit, &sCmdArgs);
     Ai::AiGeneral::FreeAiOfMinions(pUnit);
     AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, 0);
@@ -3129,6 +3132,7 @@ void __fastcall ThinkSpecialCountess(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       sHomeCmdArgs.nCmdArg[0] = 10;
       sHomeCmdArgs.nCmdArg[1] = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       sHomeCmdArgs.nCmdArg[2] = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      D2_UNWRITTEN_CMD_ARGS(0x5e5cd0, sHomeCmdArgs, 3, 4);  // ThinkSpecialCountess: args 0..2 stored
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &sHomeCmdArgs);
       pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     }
@@ -3400,6 +3404,7 @@ void __fastcall ThinkBloodRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
       sHomeCmdArgs.nCmdArg[0] = 10;
       sHomeCmdArgs.nCmdArg[1] = GetXPosFromDynamicPathUnitInline(pUnit);
       sHomeCmdArgs.nCmdArg[2] = GetYPosFromDynamicPathUnitInline(pUnit);
+      D2_UNWRITTEN_CMD_ARGS(0x5e63ca, sHomeCmdArgs, 3, 4);  // ThinkBloodRaven: args 0..2 stored
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &sHomeCmdArgs);
       pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     }
@@ -4512,6 +4517,7 @@ void __fastcall ThinkMinionReset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
       Ai::AiGeneral::CallForEachMinion(pUnit, &bAnyDeadMinion, nullptr, (pfnMinionForEachCallback)MonsterAiFlagIfDeadOrNull);
       if (IsMonsterAttacking(pUnit) || bAnyDeadMinion || nDistToTarget < 0x14) {
         cmdArgs.nCmdArg[0] = 8;
+        D2_UNWRITTEN_CMD_ARGS(0x5e7ff7, cmdArgs, 1, 4);  // ThinkMinionReset: arg 0 stored
         Ai::AiGeneral::CreateMinion(pGame, pUnit, &cmdArgs);
         Ai::AiGeneral::FreeAiOfMinions(pUnit);
         AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, 0);
@@ -4710,6 +4716,7 @@ void __fastcall DiabloAiResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitStrc 
       cmdArgs.nCmdArg[0] = 10;
       cmdArgs.nCmdArg[1] = nHomePosX;
       cmdArgs.nCmdArg[2] = nHomePosY;
+      D2_UNWRITTEN_CMD_ARGS(0x5e8514, cmdArgs, 3, 4);  // DiabloAiResetInfernoAndReattach: args 0..2 stored
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &cmdArgs);
     }
 
@@ -5233,6 +5240,7 @@ void __fastcall ThinkDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
       }
 
       aiCmdArgs.nCmdArg[2] = nCmdArg2Value;
+      D2_UNWRITTEN_CMD_ARGS(0x5e9209, aiCmdArgs, 3, 4);  // ThinkDiablo: args 0..2 stored
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &aiCmdArgs);
       pMonAi = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     }

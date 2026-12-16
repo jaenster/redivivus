@@ -12,6 +12,12 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Unwritten.h"
+
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// Host builds only (Source/D2Game/Unwritten.h): null unless a replay records or serves.
+void (*D2Game::gpfnUnwrittenHook)(uint32_t nSite, void * pBase, uint32_t nSize, uint32_t nFrom, uint32_t nTo) = nullptr;
+#endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -339,6 +345,7 @@ D2MonsterAiCmdStrc * __fastcall CreateCmdIfNotExists(::SGAMEDATA * pGame, D2Unit
       aiCmdArgs.nCmdArg[2] = 0;
       aiCmdArgs.nCmdArg[3] = 0;
       aiCmdArgs.nCmdArg[4] = 0;
+      D2_UNWRITTEN_CMD_ARGS(0x58efdd, aiCmdArgs, 5, 4);  // CreateCmdIfNotExists: every arg stored
       CreateAiCmdAndFill(pGame, pUnit, &aiCmdArgs);
     }
 

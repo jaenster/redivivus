@@ -27,6 +27,10 @@
  *                  client writes) is checked at each turn start and its changes logged as an input
  *                  (kOutside, Redivivus/Replay/ReplaySession.h), and clock reads between turns
  *                  (the client's, through D2Common) are not logged.
+ *   rr_unwritten   where 1.14d takes memory nothing wrote (Redivivus/Replay/ReplayUnwritten.h; the
+ *                  sites are in Source/D2Game/Unwritten.h): the site and the whole region as the
+ *                  game holds it there. A host that logs them names them in a header pair
+ *                  "unwritten" (any value: the sites), which tells a replay to serve them.
  *   rr_close       at the end (or when the game goes away). A log the host never closes gets its
  *                  end record when the DLL is unloaded (FreeLibrary, process exit); one whose
  *                  process is killed stops after the last frame (each frame is flushed to the file)
@@ -142,6 +146,9 @@ RR_API uint32_t rr_outside_writes(const rr_recorder * r);
 RR_API uint32_t rr_clocks_between_turns(const rr_recorder * r);
 RR_API void rr_file_read(rr_recorder * r, const char * name, const void * bytes, uint32_t size);
 RR_API void rr_file_write(rr_recorder * r, const char * name, const void * bytes, uint32_t size);
+/* Memory 1.14d took that nothing wrote: site (a 1.14d address: the return address of the call that
+ * copies it, or of the allocation) and the whole region as the game holds it now. */
+RR_API void rr_unwritten(rr_recorder * r, uint32_t site, const void * bytes, uint32_t size);
 RR_API void rr_close(rr_recorder * r);
 
 /* What has been written: frames (deltas), bytes, and the last walk's objects and unresolved

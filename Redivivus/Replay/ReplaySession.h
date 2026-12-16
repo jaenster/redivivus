@@ -136,12 +136,20 @@ public:
     // A clock read the host captured itself (with bCaptureClock off): clock ID, value, and the
     // 1.14d address it returned to (0: not known).
     void ClockRead(uint32_t nClock, uint64_t nValue, uint32_t nCaller = 0);
+    // Bytes 1.14d took that nothing wrote (ReplayUnwritten.h): the site and the whole region as it
+    // holds it now. Logged by the game's hook while this recorder records (bCaptureUnwritten), or by
+    // a host that captures them itself.
+    void Unwritten(uint32_t nSite, const void * p, uint32_t n);
     // The state delta of the frame just run.
     void EndFrame(const void * pGame, uint32_t nGameFrame);
     void End();
 
     // Off: the host logs the clock with ClockRead (a process with no capture hook, e.g. 1.14d).
     bool bCaptureClock = true;
+    // Off: the game's unwritten-memory hook is left alone (the host logs with Unwritten, or not at
+    // all). On, in a build with the game, Open marks the header (Unwritten::kHeaderKey) and the hook
+    // logs from FrameZero to End. Set before Open.
+    bool bCaptureUnwritten = true;
 
     uint32_t Frames() const { return m_nFrames; }
     uint32_t OutsideLogged() const { return m_nOutsideWrites; }   // objects logged in kOutside records
@@ -153,6 +161,7 @@ public:
 
 private:
     void StopClock();
+    void StopUnwritten();
     void WriteShared(bool bAll);
     void TakeOutsideBase();
     void FindOutsideAgain();
@@ -171,6 +180,7 @@ private:
     std::vector<std::vector<uint8_t>> m_aSharedLast;
     uint32_t m_nFrames = 0;
     bool m_bClock = false;
+    bool m_bUnwritten = false;
 };
 
 struct FrameInputs {
@@ -191,7 +201,14 @@ struct FrameResult {
     uint32_t nClockLeft = 0;           // logged clock reads the replay did not make
     std::string sClockFirst;           // the first clock read the log could not serve, and from where
     std::string sClockLeftCallers;     // the 1.14d addresses the reads not made returned to, when logged
-    bool Green() const { return tState.nFields == 0 && !tState.bShape && !nPacketMismatches && !nClockMismatches && !nClockLeft; }
+    uint32_t nUnwrittenServed = 0;      // unwritten-memory records handed to the game (ReplayUnwritten.h)
+    uint32_t nUnwrittenMismatches = 0;  // the game asked at a site or size the next record is not for
+    uint32_t nUnwrittenLeft = 0;        // logged records the game never asked for
+    std::string sUnwrittenFirst;        // the first mismatch, and what was logged next
+    bool Green() const {
+        return tState.nFields == 0 && !tState.bShape && !nPacketMismatches && !nClockMismatches && !nClockLeft && !nUnwrittenMismatches &&
+            !nUnwrittenLeft;
+    }
     std::string Report(uint32_t nMax) const;
 };
 
@@ -239,6 +256,12 @@ public:
     // Changes one recorded scalar of the current frame's expected state (for tests of the compare).
     std::vector<std::vector<uint8_t>> & ExpectedBlobs() { return m_aBlobs; }
     const std::vector<Object> & ExpectedObjects() const { return m_aObjects; }
+    // The log carries unwritten-memory records (its header has Unwritten::kHeaderKey): NextFrame
+    // hands them to the game's hook while the frame runs. Without it the game keeps its own bytes.
+    bool ServesUnwritten() const { return m_bServeUnwritten; }
+    // The game's hook asking for the next record (ReplayUnwritten.h).
+    void ServeUnwritten(uint32_t nSite, void * pBase, uint32_t nSize, uint32_t nFrom, uint32_t nTo);
+
     // The files the recording wrote in the frame NextFrame returned (kFileWrite: the character
     // saves), in order. Not part of the frame's compare: the host compares them with what its
     // server wrote (Replay::Game::SaveFiles).
@@ -248,6 +271,7 @@ public:
 
 private:
     void StopClock();
+    void StopUnwritten();
     CompareResult CompareLive(const Snapshot & tLive, bool bResync);
 
     LogHeader m_tHeader;
@@ -269,6 +293,12 @@ private:
     std::vector<PacketOut> m_aExpectedOut;
     std::vector<FileOut> m_aExpectedFiles;
     std::deque<std::pair<uint32_t, uint64_t>> m_aClock;
+    bool m_bServeUnwritten = false;
+    bool m_bUnwrittenHook = false;
+    std::deque<std::pair<uint32_t, std::vector<uint8_t>>> m_aUnwritten;  // this frame's, in order
+    uint32_t m_nUnwrittenServed = 0;
+    uint32_t m_nUnwrittenMismatches = 0;
+    std::string m_sUnwrittenFirst;
     uint32_t m_nClockMismatches = 0;
     std::string m_sClockFirst;
     uint32_t m_nFrame = 0;

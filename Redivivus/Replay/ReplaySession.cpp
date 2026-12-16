@@ -20,8 +20,13 @@
 #include "Redivivus/Replay/ReplayHost.h"
 #include "Redivivus/Replay/ReplaySchema.h"
 #include "Redivivus/Replay/ReplaySchemaDesc.h"
+#include "Redivivus/Replay/ReplayUnwritten.h"
 
 namespace Replay {
+
+namespace Unwritten {
+Hook * gppfnSlot = nullptr;
+}  // namespace Unwritten
 
 namespace {
 
@@ -78,6 +83,22 @@ void PointCursor(const Object & o) {
     gtWalkCursor = WalkCursor{"<outside window>", "rows", o.nAddr};
 }
 
+// The recorder or player the game's unwritten-memory hook goes to (one at a time, on the game thread).
+Recorder * gpUnwrittenRecorder = nullptr;
+Player * gpUnwrittenPlayer = nullptr;
+
+void RecordUnwritten(uint32_t nSite, void * pBase, uint32_t nSize, uint32_t, uint32_t) {
+    if (gpUnwrittenRecorder && pBase) {
+        gpUnwrittenRecorder->Unwritten(nSite, pBase, nSize);
+    }
+}
+
+void ServeUnwrittenHook(uint32_t nSite, void * pBase, uint32_t nSize, uint32_t nFrom, uint32_t nTo) {
+    if (gpUnwrittenPlayer && pBase) {
+        gpUnwrittenPlayer->ServeUnwritten(nSite, pBase, nSize, nFrom, nTo);
+    }
+}
+
 bool SameTable(const std::vector<Object> & a, const std::vector<Object> & b) {
     if (a.size() != b.size()) {
         return false;
@@ -109,7 +130,11 @@ LogHeader MakeHeader(const std::vector<std::pair<std::string, std::string>> & aC
 // ---------- Recorder ----------
 
 bool Recorder::Open(const std::string & sPath, const std::vector<std::pair<std::string, std::string>> & aConfig) {
-    if (!m_tLog.Open(sPath, MakeHeader(aConfig))) {
+    std::vector<std::pair<std::string, std::string>> a = aConfig;
+    if (bCaptureUnwritten && Unwritten::gppfnSlot) {
+        a.emplace_back(Unwritten::kHeaderKey, "hook");
+    }
+    if (!m_tLog.Open(sPath, MakeHeader(a))) {
         return false;
     }
     return true;
@@ -249,6 +274,11 @@ void Recorder::FrameZero(const void * pGame, uint32_t nGameFrame, const std::vec
     }
     m_tLog.Write(Tag::FrameZero, b);
     TakeOutsideBase();
+    if (bCaptureUnwritten && Unwritten::gppfnSlot && m_tLog.IsOpen()) {
+        m_bUnwritten = true;
+        gpUnwrittenRecorder = this;
+        *Unwritten::gppfnSlot = RecordUnwritten;
+    }
     if (!bCaptureClock) {
         return;
     }
@@ -283,6 +313,14 @@ void Recorder::FileRead(const std::string & sName, const void * p, uint32_t n) {
     b.U32(n);
     b.Raw(p, n);
     m_tLog.Write(Tag::FileRead, b);
+}
+
+void Recorder::Unwritten(uint32_t nSite, const void * p, uint32_t n) {
+    Bytes b;
+    b.U32(nSite);
+    b.U32(n);
+    b.Raw(p, n);
+    m_tLog.Write(Tag::Unwritten, b);
 }
 
 void Recorder::FileWrite(const std::string & sName, const void * p, uint32_t n) {
@@ -348,8 +386,21 @@ void Recorder::StopClock() {
     }
 }
 
+void Recorder::StopUnwritten() {
+    if (m_bUnwritten) {
+        if (Unwritten::gppfnSlot && *Unwritten::gppfnSlot == RecordUnwritten) {
+            *Unwritten::gppfnSlot = nullptr;
+        }
+        if (gpUnwrittenRecorder == this) {
+            gpUnwrittenRecorder = nullptr;
+        }
+        m_bUnwritten = false;
+    }
+}
+
 void Recorder::End() {
     StopClock();
+    StopUnwritten();
     m_tLog.Close();
 }
 
@@ -357,6 +408,51 @@ void Recorder::End() {
 
 Player::~Player() {
     StopClock();
+    StopUnwritten();
+}
+
+void Player::StopUnwritten() {
+    if (m_bUnwrittenHook) {
+        if (Unwritten::gppfnSlot && *Unwritten::gppfnSlot == ServeUnwrittenHook) {
+            *Unwritten::gppfnSlot = nullptr;
+        }
+        if (gpUnwrittenPlayer == this) {
+            gpUnwrittenPlayer = nullptr;
+        }
+        m_bUnwrittenHook = false;
+    }
+}
+
+void Player::ServeUnwritten(uint32_t nSite, void * pBase, uint32_t nSize, uint32_t nFrom, uint32_t nTo) {
+    // The next record should be this site's; one further on is served too (the game skipped or
+    // added a call in between: a mismatch either way), none leaves the game's own bytes.
+    size_t k = 0;
+    while (k < m_aUnwritten.size() && (m_aUnwritten[k].first != nSite || m_aUnwritten[k].second.size() != nSize)) {
+        k++;
+    }
+    if (k) {
+        if (!m_nUnwrittenMismatches++) {
+            char sz[160];
+            if (m_aUnwritten.empty()) {
+                snprintf(sz, sizeof(sz), "unwritten memory at %08x (%u bytes) asked for, none logged after the last one served", nSite, nSize);
+            } else {
+                snprintf(sz, sizeof(sz), "unwritten memory at %08x (%u bytes) asked for, the next logged is at %08x (%zu bytes)", nSite, nSize,
+                    m_aUnwritten.front().first, m_aUnwritten.front().second.size());
+            }
+            m_sUnwrittenFirst = sz;
+        }
+        if (k == m_aUnwritten.size()) {
+            return;
+        }
+    }
+    if (nTo > nSize) {
+        nTo = nSize;
+    }
+    if (nFrom < nTo) {
+        memcpy((uint8_t *)pBase + nFrom, m_aUnwritten[k].second.data() + nFrom, nTo - nFrom);
+    }
+    m_aUnwritten.erase(m_aUnwritten.begin() + (long)k);
+    m_nUnwrittenServed++;
 }
 
 void Player::StopClock() {
@@ -539,6 +635,14 @@ std::string FrameResult::Report(uint32_t nMax) const {
             s += "frame " + std::to_string(nGameFrame) + ": note: the reads not made returned to " + sClockLeftCallers + "\n";
         }
     }
+    if (nUnwrittenMismatches || nUnwrittenLeft) {
+        snprintf(sz, sizeof(sz), "frame %u: error: unwritten memory asked for out of order %u, logged and not asked for %u\n", nGameFrame,
+            nUnwrittenMismatches, nUnwrittenLeft);
+        s += sz;
+        if (!sUnwrittenFirst.empty()) {
+            s += "frame " + std::to_string(nGameFrame) + ": error: " + sUnwrittenFirst + "\n";
+        }
+    }
     return s;
 }
 
@@ -546,6 +650,7 @@ bool Player::Open(const std::string & sPath, std::string * psError) {
     if (!ReadLog(sPath, &m_tHeader, &m_aRecords, psError)) {
         return false;
     }
+    m_bServeUnwritten = !m_tHeader.Get(Unwritten::kHeaderKey).empty();
     if (m_tHeader.nSchemaHash != GeneratedSchema().nHash) {
         // Another schema: its records and fields by name (ReplayMigrate.h), in the recorder's layout,
         // before any widening.
@@ -712,6 +817,10 @@ bool Player::NextFrame(FrameInputs * pInputs) {
     m_aExpectedFiles.clear();
     m_aClock.clear();
     m_nClockMismatches = 0;
+    m_aUnwritten.clear();
+    m_nUnwrittenServed = 0;
+    m_nUnwrittenMismatches = 0;
+    m_sUnwrittenFirst.clear();
     m_pDelta = nullptr;
     bool bTick = false;
     for (; m_nAt < m_aRecords.size(); m_nAt++) {
@@ -772,6 +881,15 @@ bool Player::NextFrame(FrameInputs * pInputs) {
             m_aClockCallers.push_back(r.Done() ? 0 : r.U32());
             break;
         }
+        case Tag::Unwritten: {
+            const uint32_t nSite = r.U32();
+            const uint32_t n = r.U32();
+            const uint8_t * b = r.Raw(n);
+            if (b) {
+                m_aUnwritten.emplace_back(nSite, std::vector<uint8_t>(b, b + n));
+            }
+            break;
+        }
         case Tag::PacketOut: {
             PacketOut p;
             p.nClientId = r.U32();
@@ -801,6 +919,11 @@ bool Player::NextFrame(FrameInputs * pInputs) {
             m_bClock = true;
             m_sClockFirst.clear();
             Clock::StartServing(&m_aClock, &m_nClockMismatches, &m_sClockFirst);
+            if (m_bServeUnwritten && Unwritten::gppfnSlot) {
+                m_bUnwrittenHook = true;
+                gpUnwrittenPlayer = this;
+                *Unwritten::gppfnSlot = ServeUnwrittenHook;
+            }
             return bTick;
         default:
             break;
@@ -811,8 +934,13 @@ bool Player::NextFrame(FrameInputs * pInputs) {
 
 FrameResult Player::EndFrame(const void * pGame, const std::vector<PacketOut> & aOutgoing, bool bResync) {
     StopClock();
+    StopUnwritten();
     FrameResult res;
     res.nGameFrame = m_nFrame;
+    res.nUnwrittenServed = m_nUnwrittenServed;
+    res.nUnwrittenMismatches = m_nUnwrittenMismatches;
+    res.nUnwrittenLeft = m_bServeUnwritten ? (uint32_t)m_aUnwritten.size() : 0;
+    res.sUnwrittenFirst = m_sUnwrittenFirst;
     res.nClockMismatches = m_nClockMismatches;
     res.nClockLeft = (uint32_t)m_aClock.size();
     res.sClockFirst = m_sClockFirst;

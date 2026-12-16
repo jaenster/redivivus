@@ -214,6 +214,7 @@ rr_recorder * rr_open(const char * path, const rr_host * host, const char * cons
     r->tHost = *host;
     r->sPath = path;
     r->tRecorder.bCaptureClock = false;
+    r->tRecorder.bCaptureUnwritten = false;
     std::vector<std::pair<std::string, std::string>> aConfig;
     for (uint32_t i = 0; i < pairs; i++) {
         aConfig.emplace_back(keys[i] ? keys[i] : "", values[i] ? values[i] : "");
@@ -345,6 +346,14 @@ void rr_file_write(rr_recorder * r, const char * name, const void * bytes, uint3
     }
     Tick(r);
     r->tRecorder.FileWrite(name ? name : "", bytes, size);
+}
+
+void rr_unwritten(rr_recorder * r, uint32_t site, const void * bytes, uint32_t size) {
+    if (!r || !r->bFrameZero || !bytes) {
+        return;
+    }
+    Tick(r);
+    r->tRecorder.Unwritten(site, bytes, size);
 }
 
 void rr_close(rr_recorder * r) {

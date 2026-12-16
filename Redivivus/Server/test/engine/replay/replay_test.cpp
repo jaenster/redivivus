@@ -23,6 +23,7 @@
 #include "Redivivus/Replay/ReplaySession.h"
 #include "Redivivus/Replay/ReplayState.h"
 #include "Redivivus/Replay/ReplayTreeHost.h"
+#include "Redivivus/Replay/ReplayUnwritten.h"
 #include "Redivivus/Replay/recorder/redivivus_recorder.h"
 
 #include "Source/globals/globals.h"
@@ -45,6 +46,7 @@
 #include "Source/D2Game/Player/PlayerMsg.h"
 #include "Source/D2Game/Player/PlayerSave.h"
 #include "Source/D2Game/Unit/PlayerList.h"
+#include "Source/D2Game/Unwritten.h"
 #include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Net/D2Net.h"
@@ -576,6 +578,7 @@ struct ReplayIsolation {
     }
     ~ReplayIsolation() {
         Replay::Clock::Stop();
+        D2Game::gpfnUnwrittenHook = nullptr;
         D2Net::Game::Server::gpfnSendPacketHook = m_pfnSend;
         for (const auto & t : m_aSaved) {
             memcpy(t.first.pAddr, t.second.data(), t.first.nSize);
@@ -1629,6 +1632,12 @@ struct DllRecorder {
     decltype(&rr_turn_end) pfnTurnEnd = nullptr;
     decltype(&rr_clock_from) pfnClockFrom = nullptr;
     decltype(&rr_clocks_between_turns) pfnClocksBetweenTurns = nullptr;
+    decltype(&rr_unwritten) pfnUnwritten = nullptr;
+    bool bUnwritten = true;  // log memory nothing wrote as Charon does (header pair "unwritten")
+    static DllRecorder * gpUnwritten;
+    static void Unwritten(uint32_t nSite, void * pBase, uint32_t nSize, uint32_t, uint32_t) {
+        gpUnwritten->pfnUnwritten(gpUnwritten->r, nSite, pBase, nSize);
+    }
     rr_stats tStats = {};
     bool bClock = false;
 
@@ -1670,6 +1679,7 @@ struct DllRecorder {
         Get(&pfnTurnEnd, "rr_turn_end");
         Get(&pfnClockFrom, "rr_clock_from");
         Get(&pfnClocksBetweenTurns, "rr_clocks_between_turns");
+        Get(&pfnUnwritten, "rr_unwritten");
         if (!pfnClockFrom || !pfnClocksBetweenTurns || !pfnTurnStart || !pfnTurnEnd || !pfnOpen || !pfnFrameZero || !pfnFrame ||
             !pfnPacketIn || !pfnPacketOut || !pfnStats || !pfnClose) {
             return false;
@@ -1683,6 +1693,13 @@ struct DllRecorder {
         for (const auto & kv : Config()) {
             aKeys.push_back(kv.first);
             aValues.push_back(kv.second);
+        }
+        if (bUnwritten) {
+            if (!pfnUnwritten) {
+                return false;
+            }
+            aKeys.push_back(Replay::Unwritten::kHeaderKey);
+            aValues.push_back("host");
         }
         std::vector<const char *> k, v;
         for (size_t i = 0; i < aKeys.size(); i++) {
@@ -1706,6 +1723,10 @@ struct DllRecorder {
             Replay::Clock::StartRecording([this](uint32_t nClock, uint64_t nValue) { pfnClockFrom(r, nClock, nValue, 0); });
             bClock = true;
         }
+        if (bUnwritten) {
+            gpUnwritten = this;
+            D2Game::gpfnUnwrittenHook = Unwritten;
+        }
     }
     // The turn as Charon marks it: HandleAnyIncomingPacket's start, and after the loop's flush.
     void BeginFrame(const ::SGAMEDATA *) { pfnTurnStart(r); }
@@ -1723,6 +1744,9 @@ struct DllRecorder {
     uint32_t UnknownFunctions() const { return tStats.unknown_functions; }
     size_t Objects() const { return tStats.objects; }
     void End(uint32_t * pnFrames, uint64_t * pnBytes) {
+        if (bUnwritten) {
+            D2Game::gpfnUnwrittenHook = nullptr;
+        }
         if (bClock) {
             Replay::Clock::Stop();
             bClock = false;
@@ -1747,11 +1771,13 @@ struct DllRecorder {
         }
     }
 };
+DllRecorder * DllRecorder::gpUnwritten = nullptr;
 
 // The DLL writes what the tree's recorder writes: the same session recorded both ways gives the
-// same records in the same order (the shared globals and the clock reads aside), the same inputs
-// and the same frame-zero objects, and the DLL's log replays clean (with no clock capture, but for
-// the fields the live clock fed).
+// same records in the same order (the shared globals and the clock reads aside; memory nothing
+// wrote goes through rr_unwritten, as Charon logs it), the same inputs and the same frame-zero
+// objects, and the DLL's log replays clean (with no clock capture, but for the fields the live
+// clock fed).
 TEST_CASE_FIXTURE(ReplayIsolation, "replay: the recorder DLL records what the tree's recorder records") {
     ENGINE_TEST_REQUIRE_DATA();
     TreeHostScope tHost;
@@ -2600,4 +2626,176 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: the frame period is logged in the he
     remove(sDll.c_str());
 #endif
     D2Game::GAME::Server::SetFrameRate(25);
+}
+
+// Memory 1.14d takes that nothing wrote (Redivivus/Replay/ReplayUnwritten.h) is an input. The
+// tree's recorder logs the region the game's hook hands it at a site; a replay writes the logged
+// bytes into the part the site says is never written, at the same site and in order, and leaves
+// the written part to its game. The values are a recording's: the stack an AI command struct held
+// past the argument ThinkFallen sets (rec6 game 1, frame 1579), and an NPC interaction node's pool
+// bytes. A log whose header does not say it logged them is replayed with the game's own bytes.
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: memory 1.14d never wrote is logged where it is taken and served there") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    const int32_t aStack[5] = {1, 0x0309007c, 0x032c1900, 0x0022f838, 0x0309007c};
+    const uint8_t aPool[4] = {0x00, 0x40, 0x2f, 0x06};
+    auto RecordTwo = [&](const std::string & sPath, bool bCapture) {
+        Replay::Recorder r;
+        r.bCaptureUnwritten = bCapture;
+        REQUIRE(r.Open(sPath, Config()));
+        Session s;
+        REQUIRE(s.Join("replay-unwr"));
+        r.FrameZero(s.pGame, (uint32_t)s.pGame->dwGameFrame, Replay::Game::SharedGlobals());
+        CHECK((D2Game::gpfnUnwrittenHook != nullptr) == bCapture);
+        for (int f = 0; f < 2; f++) {
+            r.BeginFrame((uint32_t)s.pGame->dwGameFrame);
+            if (f == 1) {
+                D2MonsterAiCmdStrc t;
+                memcpy(t.nCmdArg, aStack, sizeof(aStack));
+                D2_UNWRITTEN_CMD_ARGS(0x5f04be, t, 1, 4);
+                uint8_t aNode[4];
+                memcpy(aNode, aPool, sizeof(aNode));
+                D2_UNWRITTEN(0x536cf4, aNode, 4u, 0u, 4u);
+            }
+            s.Frame();
+            r.EndFrame(s.pGame, (uint32_t)s.pGame->dwGameFrame);
+        }
+        r.End();
+        CHECK(D2Game::gpfnUnwrittenHook == nullptr);
+        CHECK(s.Leave());
+    };
+    struct Asked {
+        D2MonsterAiCmdStrc t;
+        uint8_t aNode[4];
+    };
+    // Replays the log; in its second frame the game asks at the sites in aOrder (0: the command,
+    // 1: the node) with its own bytes in both. Returns that frame's result.
+    auto Replay2 = [&](const std::string & sPath, std::initializer_list<int> aOrder, Asked * pOut, bool * pbServes) {
+        Replay::Player p;
+        std::string sError;
+        REQUIRE_MESSAGE(p.Open(sPath, &sError), sError);
+        *pbServes = p.ServesUnwritten();
+        Session s;
+        REQUIRE(s.Join("replay-unwr2"));
+        Replay::FrameInputs in;
+        Replay::FrameResult r;
+        for (int f = 0; f < 2; f++) {
+            REQUIRE(p.NextFrame(&in));
+            if (f == 1) {
+                for (int k = 0; k < 4; k++) {
+                    pOut->t.nCmdArg[k] = 0x7a7a0000 + k;
+                }
+                pOut->t.nCmdArg[4] = 0x7a7a0004;
+                memset(pOut->aNode, 0xEE, sizeof(pOut->aNode));
+                for (int k : aOrder) {
+                    if (k == 0) {
+                        D2_UNWRITTEN_CMD_ARGS(0x5f04be, pOut->t, 1, 4);
+                    } else {
+                        D2_UNWRITTEN(0x536cf4, pOut->aNode, 4u, 0u, 4u);
+                    }
+                }
+            }
+            r = p.EndFrame(s.pGame, {}, false);
+            CHECK(D2Game::gpfnUnwrittenHook == nullptr);
+        }
+        CHECK(s.Leave());
+        return r;
+    };
+
+    const std::string sPath = LogPath("unwritten");
+    RecordTwo(sPath, true);
+    {
+        Replay::LogHeader h;
+        std::vector<Replay::LogRecord> a;
+        std::string sError;
+        REQUIRE_MESSAGE(Replay::ReadLog(sPath, &h, &a, &sError), sError);
+        CHECK(h.Get(Replay::Unwritten::kHeaderKey) == "hook");
+        std::vector<std::pair<uint32_t, uint32_t>> aSites;
+        for (const Replay::LogRecord & x : a) {
+            if (x.eTag == Replay::Tag::Unwritten) {
+                Replay::Reader rd(x.aPayload);
+                const uint32_t nSite = rd.U32();
+                aSites.emplace_back(nSite, rd.U32());
+            }
+        }
+        REQUIRE(aSites.size() == 2);
+        CHECK(aSites[0] == std::make_pair(0x5f04beu, 20u));
+        CHECK(aSites[1] == std::make_pair(0x536cf4u, 4u));
+    }
+
+    // In order: arguments 1..4 and the node take the recording's bytes, argument 0 stays the game's.
+    Asked t;
+    bool bServes = false;
+    Replay::FrameResult r = Replay2(sPath, {0, 1}, &t, &bServes);
+    CHECK(bServes);
+    CHECK(r.nUnwrittenServed == 2);
+    CHECK(r.nUnwrittenMismatches == 0);
+    CHECK(r.nUnwrittenLeft == 0);
+    CHECK(t.t.nCmdArg[0] == 0x7a7a0000);
+    for (int k = 1; k < (int)(sizeof(aStack) / sizeof(aStack[0])); k++) {
+        CHECK(t.t.nCmdArg[k] == aStack[k]);
+    }
+    CHECK(memcmp(t.aNode, aPool, sizeof(aPool)) == 0);
+
+    // The node asked for first and the command never: the node is served out of order, the command
+    // is left; both are errors of the frame.
+    r = Replay2(sPath, {1}, &t, &bServes);
+    CHECK(r.nUnwrittenServed == 1);
+    CHECK(r.nUnwrittenMismatches == 1);
+    CHECK(r.nUnwrittenLeft == 1);
+    CHECK(!r.Green());
+    CHECK(memcmp(t.aNode, aPool, sizeof(aPool)) == 0);
+    CHECK(r.Report(0).find("unwritten memory at 00536cf4") != std::string::npos);
+
+#if defined(_WIN32) && defined(__i386__)
+    // The recorder DLL as Charon drives it (rr_unwritten, the header pair from the host): the
+    // same records, served the same way.
+    remove(sPath.c_str());
+    {
+        DllRecorder d;
+        d.bUnwritten = true;
+        REQUIRE(d.Open(sPath));
+        Session s;
+        REQUIRE(s.Join("replay-unwr"));
+        d.FrameZero(s.pGame);
+        for (int f = 0; f < 2; f++) {
+            d.BeginFrame(s.pGame);
+            if (f == 1) {
+                D2MonsterAiCmdStrc t;
+                memcpy(t.nCmdArg, aStack, sizeof(aStack));
+                D2_UNWRITTEN_CMD_ARGS(0x5f04be, t, 1, 4);
+                uint8_t aNode[4];
+                memcpy(aNode, aPool, sizeof(aNode));
+                D2_UNWRITTEN(0x536cf4, aNode, 4u, 0u, 4u);
+            }
+            s.Frame();
+            d.EndFrame(s.pGame);
+        }
+        uint32_t nFrames = 0;
+        uint64_t nBytes = 0;
+        d.End(&nFrames, &nBytes);
+        CHECK(D2Game::gpfnUnwrittenHook == nullptr);
+        CHECK(s.Leave());
+    }
+    r = Replay2(sPath, {0, 1}, &t, &bServes);
+    CHECK(bServes);
+    CHECK(r.nUnwrittenServed == 2);
+    CHECK(r.nUnwrittenMismatches == 0);
+    CHECK(r.nUnwrittenLeft == 0);
+    CHECK(t.t.nCmdArg[0] == 0x7a7a0000);
+    CHECK(t.t.nCmdArg[1] == aStack[1]);
+    CHECK(t.t.nCmdArg[4] == aStack[4]);
+    CHECK(memcmp(t.aNode, aPool, sizeof(aPool)) == 0);
+#endif
+
+    // A recorder that logs none says so: nothing is served, the game keeps its bytes.
+    remove(sPath.c_str());
+    RecordTwo(sPath, false);
+    r = Replay2(sPath, {0, 1}, &t, &bServes);
+    CHECK(!bServes);
+    CHECK(r.nUnwrittenServed == 0);
+    CHECK(r.nUnwrittenLeft == 0);
+    CHECK(t.t.nCmdArg[1] == 0x7a7a0001);
+    CHECK(t.aNode[0] == 0xEE);
+    remove(sPath.c_str());
 }

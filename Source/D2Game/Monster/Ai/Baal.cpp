@@ -19,6 +19,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Unwritten.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -813,6 +814,7 @@ void __fastcall ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       cmdArgs.nCmdArg[0] = 10;
       cmdArgs.nCmdArg[1] = storedCommandArg1;
       cmdArgs.nCmdArg[2] = storedCommandArg2;
+      D2_UNWRITTEN_CMD_ARGS(0x5fcfc4, cmdArgs, 3, 4);  // ResetInfernoAndReattach: args 0..2 stored
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &cmdArgs);
     }
 
@@ -853,6 +855,7 @@ void __fastcall ThinkBaalCrab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
       }
 
       anchorCmdArgs.nCmdArg[2] = nCmdArg2Value;
+      D2_UNWRITTEN_CMD_ARGS(0x5fd08e, anchorCmdArgs, 3, 4);  // ThinkBaalCrab: args 0..2 stored
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &anchorCmdArgs);
       pAnchorCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     }
@@ -956,6 +959,7 @@ void __fastcall ThinkBaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
           anchorCmdArgs.nCmdArg[0] = 10;
           anchorCmdArgs.nCmdArg[1] = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
           anchorCmdArgs.nCmdArg[2] = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+          D2_UNWRITTEN_CMD_ARGS(0x5fd2b1, anchorCmdArgs, 3, 4);  // ThinkBaalCrabClone: args 0..2 stored
           Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &anchorCmdArgs);
           pAiCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
         }

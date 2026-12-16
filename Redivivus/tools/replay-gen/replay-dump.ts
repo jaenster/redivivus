@@ -9,6 +9,8 @@
 //   --objects   with no --frame: the frame-zero object table, record by record
 //   --clocks    every clock read's caller (the 1.14d address it returned to, when the host logged
 //               it), with how many reads and in how many frames
+//   --unwritten every site of memory 1.14d took that nothing wrote (Redivivus/Replay/
+//               ReplayUnwritten.h), with how many records and in how many frames
 //
 // A log with no end record (the recorder's process exited or was killed) is read to its last whole
 // record and reported as truncated; a frame it cut off before its delta is left out.
@@ -17,7 +19,7 @@ import { closeSync, fstatSync, openSync, readSync } from "node:fs";
 
 const TAGS: Record<number, string> = {
   1: "frame-zero", 2: "tick", 3: "packet-in", 4: "clock", 5: "file-read", 6: "shared",
-  7: "packet-out", 8: "file-write", 9: "delta", 10: "end", 11: "outside",
+  7: "packet-out", 8: "file-write", 9: "delta", 10: "end", 11: "outside", 12: "unwritten",
 };
 const CLOCKS: Record<number, string> = {
   1: "GetTickCount", 2: "timeGetTime", 3: "QueryPerformanceCounter", 5: "GetSystemTime", 6: "GetLocalTime", 7: "_time32",
@@ -41,7 +43,7 @@ interface Rec { tag: number; off: number; len: number }
 interface Frame { game: number; recs: Rec[] }
 
 function usage(): never {
-  process.stderr.write("usage: replay-dump.ts <log> [--frames | --frame <n> | --objects | --clocks]\n");
+  process.stderr.write("usage: replay-dump.ts <log> [--frames | --frame <n> | --objects | --clocks | --unwritten]\n");
   process.exit(2);
 }
 
@@ -160,6 +162,17 @@ if (!mode || mode === "--objects") {
   }
   console.log("caller     reads  frames");
   for (const [c, e] of [...per].sort((a, b) => b[1].reads - a[1].reads)) console.log(`${c ? c.toString(16).padStart(8, "0") : "(none)  "} ${String(e.reads).padStart(7)} ${String(e.frames.size).padStart(7)}`);
+} else if (mode === "--unwritten") {
+  const per = new Map<number, { records: number; frames: Set<number>; size: number }>();
+  for (const f of frames) for (const x of f.recs) {
+    if (x.tag !== 12) continue;
+    const p = at(x);
+    const site = p.u32(), n = p.u32();
+    const e = per.get(site) ?? { records: 0, frames: new Set<number>(), size: n };
+    e.records++; e.frames.add(f.game); per.set(site, e);
+  }
+  console.log("site       bytes  records  frames");
+  for (const [s, e] of [...per].sort((a, b) => a[0] - b[0])) console.log(`${s.toString(16).padStart(8, "0")} ${String(e.size).padStart(6)} ${String(e.records).padStart(8)} ${String(e.frames.size).padStart(7)}`);
 } else if (mode === "--frames") {
   console.log("frame   in  clock  out  out-bytes  changed  table");
   for (const f of frames) {
@@ -192,6 +205,7 @@ if (!mode || mode === "--objects") {
     switch (x.tag) {
       case 3: { const c = p.u32(), n = p.u32(); const b = p.raw(512); const form = p.at < p.end ? p.u8() : 0; console.log(`  packet-in  client ${c.toString(16)} size ${n}${form ? ` (dequeue mode ${form - 1})` : ""}: ${hex(b, Math.min(n, 64))}`); break; }
       case 4: { const c = p.u8(); const v = p.u64(); const caller = p.at < p.end ? p.u32() : 0; console.log(`  clock      ${CLOCKS[c] ?? c} = ${v}${caller ? ` (returned to ${caller.toString(16).padStart(8, "0")})` : ""}`); break; }
+      case 12: { const s = p.u32(), n = p.u32(); console.log(`  unwritten  at ${s.toString(16).padStart(8, "0")}: ${hex(p.raw(n))}`); break; }
       case 11: { for (let i = 0, n = p.u32(); i < n; i++) { const id = p.u32(), k = p.u32(); p.raw(k); console.log(`  outside    object #${id} (${recName(objTable[id]?.rec ?? -1)}): ${k} bytes`); } break; }
       case 5: case 8: { const s = p.str(), n = p.u32(); console.log(`  ${TAGS[x.tag].padEnd(10)} ${s}: ${n} bytes`); break; }
       case 6: { for (let i = 0, n = p.u32(); i < n; i++) { const s = p.str(), k = p.u32(); console.log(`  shared     ${s}: ${hex(p.raw(k))}`); } break; }
