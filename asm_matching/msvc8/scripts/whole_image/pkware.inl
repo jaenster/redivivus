@@ -1,5 +1,5 @@
 // VC8 sources used only by the separate x86 layout measurement.
-// pkware.py supplies the original translated static tables at each marker.
+// pkware.ts supplies the original translated static tables at each marker.
 // No code from IMPLODE.LIB is included.
 
 // Both stream directions have this forward, word-at-a-time copy. Their

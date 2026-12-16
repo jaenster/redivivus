@@ -4,7 +4,7 @@ There are four different tests in this checkout.
 
 * The [object audit](../../README.md) identifies the function compiled
   from each source and allows relocatable operands to move.
-* The game check in [compare.py](compare.py) requires the same symbol
+* The game check in [compare.ts](compare.ts) requires the same symbol
   address, the same file position and every byte in the original function
   range, including absolute operands and call displacements.
 * The code check compares the entire on-disk `.text` section at its original
@@ -41,8 +41,9 @@ the compiler, Platform SDK and VC8 IDE DLLs. Put VC8 first in `LIB`. If
 the DirectX libraries are absent, append a Windows SDK x86 library
 directory with `dsound.lib`, `ddraw.lib` and `dxguid.lib`. The layout
 also reads `uuid.lib` from the Platform SDK and compiles the VC8 ATL
-headers under `VC/atlmfc/include`. Use Python
-3.10 or newer with `pefile`. Set `VC8_ORACLE` or pass `--oracle` if
+headers under `VC/atlmfc/include`. Use Node.js
+24 or newer, which runs the TypeScript tools directly with no packages to
+install. Set `VC8_ORACLE` or pass `--oracle` if
 `oracle-zig.exe` is outside the usual `zig/zig-out/bin` directory.
 
 Place your own verified 1.14d executable at
@@ -68,9 +69,9 @@ From the repository root in PowerShell, run
 ```powershell
 $tools = "asm_matching/msvc8/scripts/whole_image"
 $out = "asm_matching/msvc8/build-exe/whole-image"
-python -B "$tools/build.py" --crt-dir "$out/kb971090" --force
-python -B "$tools/compare.py" "$out/packaged" --require-game-identical
-python -B "$tools/compare.py" "$out/packaged" --require-identical
+node "$tools/build.ts" --crt-dir "$out/kb971090" --force
+node "$tools/compare.ts" "$out/packaged" --require-game-identical
+node "$tools/compare.ts" "$out/packaged" --require-identical
 ```
 
 The two comparison commands only regenerate reports. The first exits
@@ -96,9 +97,8 @@ compiler and reference. Investigate failed checks when any of these change.
 
 ### Run the complete experiment
 
-[reproduce.py](reproduce.py) runs the steps below in sequence in a native
-VC8 environment. Install Python with `pefile`, `lief` and `unicorn` for
-this route. It compiles and runs the console tests and emulates selected
+[reproduce.ts](reproduce.ts) runs the steps below in sequence in a native
+VC8 environment with Node.js as above. It compiles and runs the console tests and emulates selected
 routines. It never launches an installed or reconstructed game. Use a
 distinct name for each run. The compiler cache is shared, so finish one
 run before starting another.
@@ -122,8 +122,8 @@ parent of the four input directories.
 ```powershell
 $tools = "asm_matching/msvc8/scripts/whole_image"
 $inputs = "asm_matching/msvc8/build-exe/whole-image"
-python -B "$tools/reproduce.py" --run first --inputs "$inputs" --original "$game/Game.exe" --tables "$game/patch_d2.mpq"
-python -B "$tools/reproduce.py" --run second --inputs "$inputs" --original "$game/Game.exe" --tables "$game/patch_d2.mpq" --repeat first
+node "$tools/reproduce.ts" --run first --inputs "$inputs" --original "$game/Game.exe" --tables "$game/patch_d2.mpq"
+node "$tools/reproduce.ts" --run second --inputs "$inputs" --original "$game/Game.exe" --tables "$game/patch_d2.mpq" --repeat first
 ```
 
 Each command makes a clean build, checks the unsigned file and saves the
@@ -136,13 +136,13 @@ runs have an unsigned `historical/packaged/Game.exe` and separate
 the archival stream in memory and writes no release file. `--incremental`
 recompiles only the sources that changed since the last build of the
 shared cache. The optional `--from-layout` starts from an already
-finished `build.py` run with both inputs and the **same** precompiled
+finished `build.ts` run with both inputs and the **same** precompiled
 header cache. Keep all generated files, archived inputs, private
 libraries and checks local.
 
 ## Verification
 
-`build.py` maps and audits the functions of this checkout into
+`build.ts` maps and audits the functions of this checkout into
 `audit/funcmap.tsv` and `audit/current.tsv` of the run as soon as the
 oracle build ends. Every later step reads that map and the audit's
 `audit/datamap.tsv`, the address of each global that aligned code uses,
@@ -159,11 +159,11 @@ New-Item -ItemType Directory -Force "$out/audit" | Out-Null
 & $env:VC8_ORACLE map --root asm_matching/msvc8 --out "$out/audit/funcmap.tsv"
 & $env:VC8_ORACLE audit --root asm_matching/msvc8 --funcmap "$out/audit/funcmap.tsv" --out "$out/audit/current.tsv"
 & $env:VC8_ORACLE data audit --root asm_matching/msvc8 --obj asm_matching/msvc8/build/obj --obj "$out/globals/obj/Source/globals=Source/globals" --datamap "$out/audit/datamap.tsv" --out "$out/audit/data-audit.tsv"
-python -I -B "$tools/tests/verify.py" "$out/packaged" --audit "$out/audit/current.tsv" --summary
-python -I -B "$tools/tests/test_compare.py"
+node "$tools/tests/verify.ts" "$out/packaged" --audit "$out/audit/current.tsv" --summary
+node "$tools/tests/test_compare.ts"
 ```
 
-[verify.py](tests/verify.py) uses only the Python standard library by default. It
+[verify.ts](tests/verify.ts) uses only Node.js and its own PE reader by default. It
 derives the game ranges from the ordinary audit, reads the two PE images
 independently, verifies the digests of the original function sets and
 recounts the file differences. It checks every section header, recounts
@@ -175,12 +175,13 @@ and checks every relocation site, stored value and target count. Pass
 `--original` with the path of a second installation to check against it
 directly. The script fails on a changed game digest or an inconsistent
 report and prints the file result
-even when the whole file differs. [test_compare.py](tests/test_compare.py)
+even when the whole file differs. [test_compare.ts](tests/test_compare.ts)
 exercises malformed and truncated inputs, moved entries, changed pointers
 and unaccounted file ranges with small synthetic examples.
 
 For a separate read-only check, add `--authenticode` to the verification
-command above. This option uses LIEF (tested with 0.17.6). It verifies
+command above. This option uses the Authenticode reader in
+[authenticode.ts](tests/authenticode.ts) and `node:crypto`. It verifies
 the reference signature's recorded digest and both PE checksums. It
 also reports the SHA-256 hashes of the [Authenticode-covered content](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#process-for-generating-the-authenticode-pe-image-hash)
 and counts the differing bytes in that content. The strict whole-file
@@ -201,8 +202,8 @@ before forcing the next.
 
 ```powershell
 Copy-Item -LiteralPath "$out/packaged" -Destination "$out/first-run" -Recurse
-python -B "$tools/build.py" --crt-dir "$out/kb971090" --force
-python -I -B "$tools/tests/verify.py" "$out/packaged" --repeat "$out/first-run" --audit "$out/audit/current.tsv" --summary
+node "$tools/build.ts" --crt-dir "$out/kb971090" --force
+node "$tools/tests/verify.ts" "$out/packaged" --repeat "$out/first-run" --audit "$out/audit/current.tsv" --summary
 ```
 
 The checker verifies both files against 1.14d independently. It then counts
@@ -217,22 +218,22 @@ verified KB971090 directory first in `LIB` for the separate link steps.
 ```powershell
 $kb = (Resolve-Path "$out/kb971090").Path
 $env:LIB = "$kb;$env:LIB"
-python -I -B "$tools/tests/test_compare_bytes.py"
-python -I -B "$tools/tests/test_pkware.py"
-python -I -B "$tools/tests/test_archive.py"
+node "$tools/tests/test_compare_bytes.ts"
+node "$tools/tests/test_pkware.ts"
+node "$tools/tests/test_archive.ts"
 ```
 
-* [test_compare_bytes.py](tests/test_compare_bytes.py) compiles the
+* [test_compare_bytes.ts](tests/test_compare_bytes.ts) compiles the
   tree's byte comparison alone and compares its x86 form with all 133
   bytes in both the layout build and the reference. It then tests that
   form and the portable C++ form separately for equality, alignments,
   lengths and individual differences.
-* [test_pkware.py](tests/test_pkware.py) links the ordinary objects
+* [test_pkware.ts](tests/test_pkware.ts) links the ordinary objects
   and the actual layout objects into separate console programs. They
   exercise copy and fill, stable bucket sorting, decode tables, headers
   and 1,404 compression and decompression cases. The streams, sizes and callback counts must
   agree. These comparisons are against the project's VC8 implementation.
-* [test_archive.py](tests/test_archive.py) builds a two-member VC8 stand-in.
+* [test_archive.ts](tests/test_archive.ts) builds a two-member VC8 stand-in.
   It checks the functions, relocation sites and targets after linking a
   console program, tests the compressed streams, then requires the archive
   to fail the check for the retail code. A separate full-size link splits
@@ -244,19 +245,20 @@ python -I -B "$tools/tests/test_archive.py"
   1.14d, even when VC8 places those calls at different offsets.
 
 To compare the old and rebuilt compression libraries directly, run the
-optional [isolated x86 test](tests/emulate_pkware.py) after the native
-controls. It uses the Python package `unicorn` (tested with 2.1.4).
+optional [isolated x86 test](tests/emulate_pkware.ts) after the native
+controls. It runs the code in the small 32-bit x86 interpreter in
+[x86.ts](tests/x86.ts).
 
 ```powershell
-python -I -B "$tools/tests/emulate_pkware.py" --out "$out"
+node "$tools/tests/emulate_pkware.ts" --out "$out"
 ```
 
-Pass `--archive` to either `emulate_pkware.py` or `emulate_operands.py`
+Pass `--archive` to either `emulate_pkware.ts` or `emulate_operands.ts`
 to use the link in `with-archive/packaged`. The native controls are shared.
 
 The test loads just the two compression library ranges and their tables
 into separate emulators. Each emulator has private working memory,
-a stack, and Python stream callbacks. No game process is launched.
+a stack, and TypeScript stream callbacks. No game process is launched.
 The same synthetic inputs as the native controls exercise both modes,
 all three dictionary sizes, partial reads, empty streams and header
 errors. The test compares return values, every output byte, input
@@ -288,9 +290,9 @@ reports to `verification.previous.md`, `compression.previous.json` and
   identify the positions of compiled functions, strings, types, initialized
   data, import slots and zero-initialized storage. The build uses the
   reference for symbol ordering and layout, checks placement in the
-  resulting map, then compares raw output. See [layout.py](layout.py).
+  resulting map, then compares raw output. See [layout.ts](layout.ts).
 * **packaged/** measures a separate Windows packaging step.
-  [package_resources.py](package_resources.py) uses UpdateResourceW to
+  [package_resources.ts](package_resources.ts) uses UpdateResourceW to
   embed the link's own manifest again in a copy of the image. VC8
   EDITBIN `/RELEASE` recalculates the checksum. The Windows resource writer
   supplies directory versions, code pages and padding. The script checks
@@ -339,9 +341,9 @@ named files, their parts of the image are identical.
 | Input | Where it comes from |
 |---|---|
 | The sixteen compression routines | The builder's own `IMPLODE.LIB` from the PKWARE Data Compression Library. [pkware.inl](pkware.inl) and [pkware_writer.inl](pkware_writer.inl) are a C++ control only. |
-| C runtime, zlib and import libraries | The KB971090 runtime, the zlib 1.2.8 C release and the period SDK libraries, placed by the four `historical_*.py` modules. |
-| Four XACT class and interface IDs | They lie among `dxguid.lib`'s identifiers at `006ff628`, and the Windows 10 SDK's library lacks them. [tables.py](tables.py) supplies their public values. |
-| Six icon images | Blizzard's artwork, kept out of the tree. [Game.rc](../../../../Source/Game/Game.rc) names them `Game.ico`, `Diablo2.ico` and `Expansion.ico`. [release_interface.py](release_interface.py) writes those files from the three icon groups of the 1.14c update, or of the reference without `--interface-patch`. |
+| C runtime, zlib and import libraries | The KB971090 runtime, the zlib 1.2.8 C release and the period SDK libraries, placed by the four `historical_*.ts` modules. |
+| Four XACT class and interface IDs | They lie among `dxguid.lib`'s identifiers at `006ff628`, and the Windows 10 SDK's library lacks them. [tables.ts](tables.ts) supplies their public values. |
+| Six icon images | Blizzard's artwork, kept out of the tree. [Game.rc](../../../../Source/Game/Game.rc) names them `Game.ico`, `Diablo2.ico` and `Expansion.ico`. [release_interface.ts](release_interface.ts) writes those files from the three icon groups of the 1.14c update, or of the reference without `--interface-patch`. |
 | Link time, debug identifier, checksum and signature | Copied from the release by the optional [archival reconstruction](#archival-reconstruction). The count varies slightly between links because some bytes of the new timestamps, identifier or checksum can coincide with the original. The archival report lists the differences by field in `unsigned_build.differing_or_missing`. `--no-archive` leaves the step out, and the unsigned link is always kept. |
 
 ### Steps that stand in for missing source
@@ -350,22 +352,22 @@ Each row is a candidate for a later change to the tree.
 
 | Step | What it does now | What the tree would need |
 |---|---|---|
-| Copies of inline helpers | [layout.py](layout.py) removes unused function sections that the original lacks. Each build logs the count under `unreferenced text contributions removed from layout copies`. It repeats the reference check after removing unused callers, since their callees may now be unused too. [crashy.py](crashy.py) excludes the inlined lock overload from the whole-program units using the same ordinary object that supplies the literals. | The original link used `/OPT:NOREF` with identical COMDAT folding off. It keeps 367 unreferenced COMDAT functions of the C runtime and 337 unreferenced inline and template functions of the game. The remaining copies in our objects come from functions that the original expanded or code written directly at the call site. |
-| Data with no definition in the tree | [records.py](records.py) (ATL parser constants), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type descriptors that the sources name only through `typeid` or a template), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
+| Copies of inline helpers | [layout.ts](layout.ts) removes unused function sections that the original lacks. Each build logs the count under `unreferenced text contributions removed from layout copies`. It repeats the reference check after removing unused callers, since their callees may now be unused too. [crashy.ts](crashy.ts) excludes the inlined lock overload from the whole-program units using the same ordinary object that supplies the literals. | The original link used `/OPT:NOREF` with identical COMDAT folding off. It keeps 367 unreferenced COMDAT functions of the C runtime and 337 unreferenced inline and template functions of the game. The remaining copies in our objects come from functions that the original expanded or code written directly at the call site. |
+| Data with no definition in the tree | [records.ts](records.ts) (ATL parser constants), [metadata.ts](metadata.ts) and [types.cpp](types.cpp) (type descriptors that the sources name only through `typeid` or a template), and the repeated language name table in [initialized.ts](initialized.ts). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
 | Names and owners | [renames.tsv](renames.tsv) for 58 data symbols that no aligned code names, [owners.tsv](owners.tsv) for 33 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 38 definitions that neither data audit pairs at their address and size: newer definitions whose name the Ghidra export lacks, ranges it lists at another address or divides differently, and older decorated names. The run's own function map, datamap and data audit supply every other current name, and an external name such as `INT_0070cb84` gives its own address, as the data audit reads it. | Ghidra names and extents for these definitions. The run's data audit takes its names and extents from a Ghidra export, `evidence/dataextent.tsv`, so a definition that no aligned code uses, that the export does not name and whose name does not carry its address still needs a row. |
-| Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link matches about 8% of the original file positions. See `native/comparison.json` for the measured count. | The original's object and library order. The record cannot fully identify it. |
+| Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.ts](layout.ts), [coff.ts](coff.ts), [initialized.ts](initialized.ts), [zerofill.ts](zerofill.ts), [constants.ts](constants.ts), [exception_order.ts](exception_order.ts) and [import_order.ts](import_order.ts). The ordinary module-order link matches about 8% of the original file positions. See `native/comparison.json` for the measured count. | The original's object and library order. The record cannot fully identify it. |
 
 ## How to audit the layout
 
 ### Code and exceptions
 
-[coff.py](coff.py) checks that the instruction bytes in each object copy
+[coff.ts](coff.ts) checks that the instruction bytes in each object copy
 survive symbol and section edits. The crashy functions named by `/ORDER`
 have external linkage in the source. VC8 still chooses the conventions
 of functions called only within the LTCG module. The layout uses the
-same stack walkers as the oracle. [unwind.py](unwind.py) checks fingerprints
+same stack walkers as the oracle. [unwind.ts](unwind.ts) checks fingerprints
 before sharing cleanup functions and updates the unwind
-references. [exception_order.py](exception_order.py)
+references. [exception_order.ts](exception_order.ts)
 orders 60 game and 99 runtime records by COFF subsection name. It verifies
 all 159 addresses, the following import directory and every byte of the
 exception range from VA `00700a70` up to `0070244c`.
@@ -373,8 +375,8 @@ exception range from VA `00700a70` up to `0070244c`.
 `Source/D2Hell/D2HellRoot.cpp` defines the D2Hell functions outside the
 game census: the fault dialogs with their return values, the out-of-line
 list members and list initialization, the byte comparison, and ten text
-and path helpers after `StringLength` that no code calls. [d2hell.py](d2hell.py)
-gives them their link order. [supplement.py](supplement.py) substitutes
+and path helpers after `StringLength` that no code calls. [d2hell.ts](d2hell.ts)
+gives them their link order. [supplement.ts](supplement.ts) substitutes
 the CRT's own vector iterators.
 
 The directory helper at `005170e7` is a private inline function of the
@@ -419,11 +421,11 @@ Before the correction the source had the opposite selection destinations
 and clamped against `MouseX` at `007a6ab0`. Neither change has been
 tested in a running game.
 
-[emulate_operands.py](tests/emulate_operands.py) isolates those two
+[emulate_operands.ts](tests/emulate_operands.ts) isolates those two
 branches in the original, native and packaged files. With the corrections
 in the tree the native link agrees with the original as well. Run it with
-`python -I -B "$tools/tests/emulate_operands.py" --out "$out"` in the
-same Python environment as the compression emulator. The test identifies
+`node "$tools/tests/emulate_operands.ts" --out "$out"` with
+the same interpreter as the compression emulator. The test identifies
 the fields using the getters, cursor initializer and HIGHLOW records of
 each image. It checks all combinations of the four selection conditions,
 then varies cursor positions, offsets and clip bounds. It evaluates
@@ -439,10 +441,10 @@ For a check using installed monster data, optionally add the local
 `patch_d2.mpq` to the same command.
 
 ```powershell
-python -I -B "$tools/tests/emulate_operands.py" --out "$out" --patch "C:\path\to\patch_d2.mpq"
+node "$tools/tests/emulate_operands.ts" --out "$out" --patch "C:\path\to\patch_d2.mpq"
 ```
 
-[installed_tables.py](tests/installed_tables.py) checks the archive
+[installed_tables.ts](tests/installed_tables.ts) checks the archive
 digest before reading four unencrypted table members at known offsets.
 It requires the original and rebuilt codecs to reproduce every stored
 sector, including the bit stream, and to agree on callback behavior
@@ -458,15 +460,15 @@ the ordinary control.
 
 ### Libraries
 
-[import_order.py](import_order.py) follows four contiguous runs of import
+[import_order.ts](import_order.ts) follows four contiguous runs of import
 jumps. It rebuilds the indexes of private subsets of the SDK import
 libraries and restores the two DirectDraw hints for the
 [older export list](https://winexports.info/dlls/ddraw_dll/). LINK
 generates the jumps, name and lookup tables and import addresses.
-[runtime.py](runtime.py) orders the CRT data and C initializer arrays.
-[constants.py](constants.py) places compiler constants and strings.
+[runtime.ts](runtime.ts) orders the CRT data and C initializer arrays.
+[constants.ts](constants.ts) places compiler constants and strings.
 
-[pkware.py](pkware.py) recompiles the 16 library functions in five groups,
+[pkware.ts](pkware.ts) recompiles the 16 library functions in five groups,
 keeping each private copy routine and all 15 compiled tables. It changes
 the return type of `explode` in the scratch declarations and callers to
 the full 32-bit status. It verifies that both callers retain their
@@ -497,21 +499,21 @@ In the same VC8 environment, the following command does both builds.
 
 ```powershell
 $lib = "$out/pkware-dcl-1.11/IMPLODE.LIB"
-python -B "$tools/build.py" --crt-dir "$out/kb971090" --force --pkware "$lib"
+node "$tools/build.ts" --crt-dir "$out/kb971090" --force --pkware "$lib"
 ```
 
 For an existing layout built with the current PCH, use
-`python -B "$tools/dcl_archive.py" "$lib" --out "$out"` instead. Keep the
+`node "$tools/dcl_archive.ts" "$lib" --out "$out"` instead. Keep the
 same KB971090 directory first in `LIB` for this standalone command. Run
 the [ordinary audit](#verification) on the same checkout, then verify
 the generated files.
 
 ```powershell
 $checked = "$out/with-archive/packaged"
-python -I -B "$tools/tests/verify_library.py" "$lib"
-python -B "$tools/compare.py" "$checked" --require-code-identical
-python -I -B "$tools/tests/verify.py" "$checked" --library "$lib" --control "$out/packaged" --audit "$out/audit/current.tsv" --summary
-python -B "$tools/compare.py" "$checked" --require-identical
+node "$tools/tests/verify_library.ts" "$lib"
+node "$tools/compare.ts" "$checked" --require-code-identical
+node "$tools/tests/verify.ts" "$checked" --library "$lib" --control "$out/packaged" --audit "$out/audit/current.tsv" --summary
+node "$tools/compare.ts" "$checked" --require-identical
 ```
 
 The code check passes. The final command still exits 1 for the entire
@@ -521,12 +523,12 @@ the corresponding relocations and build metadata. To repeat the same
 archive link with `--library`, save the sibling
 `archive.sha256` next to the first `packaged` directory as well.
 
-[verify_library.py](tests/verify_library.py) checks both unmodified COFF
+[verify_library.ts](tests/verify_library.ts) checks both unmodified COFF
 members against the reference before any symbol renaming. It resolves 46
 relative calls and 20 absolute addresses in memory. The 4,397 instruction
 bytes and both initialized data sections (2,307 bytes) agree.
 
-[dcl_archive.py](dcl_archive.py) binds the two members' code to the
+[dcl_archive.ts](dcl_archive.ts) binds the two members' code to the
 project's 15 tables, using the two VC8 objects from the initialized
 probe. It retains their data definitions and discards their code. This
 keeps the compiler records of the two original translation units in the
@@ -538,7 +540,7 @@ all 4,500 bytes in the library span, including 103 bytes of padding.
 
 ### Earlier release input
 
-[release_data.py](release_data.py) accepts a local copy of the
+[release_data.ts](release_data.ts) accepts a local copy of the
 [Blizzard 1.14c LoD update](http://ftp.blizzard.com/pub/diablo2exp/patches/PC/LODPatch_114c.exe).
 Verify the file before use. The legacy download URL uses HTTP. Check
 the SHA-256 below and use Windows to check the publisher. The script
@@ -558,7 +560,7 @@ is compiled from the array in
 Earlier versions of this experiment took its last 4,601 bytes from
 1.14c, because the source array stopped after 185 bytes.
 
-[release_interface.py](release_interface.py) compiles
+[release_interface.ts](release_interface.ts) compiles
 [Game.rc](../../../../Source/Game/Game.rc) with the VC8 `rc.exe` tool
 and passes [Game.def](../../../../Source/Game/Game.def) to LINK. The
 resource script holds the version record and refers to
@@ -600,7 +602,7 @@ $lib = "$out/pkware-dcl-1.11/IMPLODE.LIB"
 $update = "$out/patch-inputs/LODPatch_114c.exe"
 Get-FileHash -Algorithm SHA256 -LiteralPath $update
 Get-AuthenticodeSignature -LiteralPath $update
-python -B "$tools/build.py" --crt-dir "$out/kb971090" --force --pkware "$lib" --interface-patch "$update"
+node "$tools/build.ts" --crt-dir "$out/kb971090" --force --pkware "$lib" --interface-patch "$update"
 ```
 
 Run the [ordinary object audit](#verification) on this build. For the
@@ -611,21 +613,21 @@ verifier as well as the builder when the oracle lives elsewhere.
 
 ```powershell
 $checked = "$out/with-archive/packaged"
-python -B "$tools/compare.py" "$checked" --require-game-identical --require-code-identical
-python -I -B "$tools/tests/verify.py" "$checked" --library "$lib" --control "$out/packaged" --interface-patch "$update" --audit "$out/audit/current.tsv" --summary --authenticode
-python -B "$tools/compare.py" "$checked" --require-identical
+node "$tools/compare.ts" "$checked" --require-game-identical --require-code-identical
+node "$tools/tests/verify.ts" "$checked" --library "$lib" --control "$out/packaged" --interface-patch "$update" --audit "$out/audit/current.tsv" --summary --authenticode
+node "$tools/compare.ts" "$checked" --require-identical
 ```
 
 The control isolates the library. With the update the verifier also
 checks the resources and exports and rejects any difference outside
 the compiler and linker record, three timestamps, the PDB GUID, checksum,
-certificate directory and certificate table. The oracle and pefile
+certificate directory and certificate table. The oracle and [pe.ts](pe.ts)
 independently decode the toolchain record. The strict whole-file test
 still checks every field and returns 1 for any difference.
 
 ### Historical linker inputs
 
-[historical.py](historical.py) links the archive build once more with
+[historical.ts](historical.ts) links the archive build once more with
 the original compiler family and older SDK inputs. Use it after the
 [earlier release build](#earlier-release-input), before changing the
 oracle cache. Keep the ordinary and archive results as controls. Set
@@ -653,12 +655,12 @@ the verified CRT files.
 ```powershell
 $inputs = "$out/compiler-inputs"
 $crt = "$out/kb971090"
-python -B "$tools/historical.py" --root "$out" --inputs "$inputs" --crt-dir "$crt"
+node "$tools/historical.ts" --root "$out" --inputs "$inputs" --crt-dir "$crt"
 $checked = "$out/historical/packaged"
-python -B "$tools/compare.py" "$checked" --require-game-identical --require-code-identical
-python -I -B "$tools/tests/test_historical.py"
-python -I -B "$tools/tests/verify.py" "$checked" --library "$lib" --control "$out/packaged" --interface-patch "$update" --audit "$out/audit/current.tsv" --summary --authenticode
-python -B "$tools/compare.py" "$checked" --require-identical
+node "$tools/compare.ts" "$checked" --require-game-identical --require-code-identical
+node "$tools/tests/test_historical.ts"
+node "$tools/tests/verify.ts" "$checked" --library "$lib" --control "$out/packaged" --interface-patch "$update" --audit "$out/audit/current.tsv" --summary --authenticode
+node "$tools/compare.ts" "$checked" --require-identical
 ```
 
 The last command is deliberately strict. It returns 1 on an unsigned
@@ -674,7 +676,7 @@ All changes to the linker inputs precede the final VC8 link. The
 packaging pass still uses the Win32 resource writer and EDITBIN.
 Neither step copies the original Rich block or supplies product IDs.
 
-* [historical_crt.py](historical_crt.py) gives 101 symbols in 43
+* [historical_crt.ts](historical_crt.ts) gives 101 symbols in 43
   uninitialized data blocks back to their KB971090 library members.
   It requires contiguous placement with the original alignment and
   verifies 2,361 symbol addresses in the resulting map. All four users
@@ -683,7 +685,7 @@ Neither step copies the original Rich block or supplies product IDs.
   The ordered CRT library keeps the original weak alias member
   `vsnprintf.obj`. The eight calls retain their relocation type and
   position in the compiler objects and the ordered copies.
-* [historical_zlib.py](historical_zlib.py) checks all 16 project C and
+* [historical_zlib.ts](historical_zlib.ts) checks all 16 project C and
   header files against the zlib 1.2.8 release. The archive also has
   `deflate.c`, `trees.c` and their two headers. VC8 compiles nine C
   files with `/Gr`. The script checks 87 functions against the project
@@ -692,13 +694,13 @@ Neither step copies the original Rich block or supplies product IDs.
   code relocation must have the same position and kind. The project
   supplies the ordered data and five additional one-byte functions in
   `trees`. All final code bytes, including addresses, must agree.
-* [historical_sdk.py](historical_sdk.py) verifies the GUID definitions
+* [historical_sdk.ts](historical_sdk.ts) verifies the GUID definitions
   in the SDK and DDK against the layout inputs. It keeps 70 DirectX
   definitions and compiles 14 from the Windows headers. The older
   import libraries supply descriptors and thunks. The Bink library
   needs seven name hints recalculated from the project's sorted DEF
   names. Only a private copy changes. The Smacker hints already agree.
-* [historical_groups.py](historical_groups.py) takes all twelve
+* [historical_groups.ts](historical_groups.ts) takes all twelve
   whole-program objects directly from the crash reporter build.
   LIB creates four indexed archives. The builder checks each member
   against the input and excludes 20 units with no live payload.
@@ -706,7 +708,7 @@ Neither step copies the original Rich block or supplies product IDs.
   template fragments with units in the same modules. The link has the
   512 C++ objects of the record. Nine additional sections or groups from
   earlier layout steps go with their data owners.
-* [contributions.py](contributions.py) updates section and symbol indices,
+* [contributions.ts](contributions.ts) updates section and symbol indices,
   long names, weak aliases, auxiliary records and relocations. It rejects
   conflicting duplicate definitions and checks every retained code section.
   Three duplicated string or type records have different amounts of
@@ -728,8 +730,8 @@ bytes before that padding. The reference has 14 products. The intermediate
 link now has 15 with the CRT's `vsnprintf.obj`, so its PE header can start
 at `0x118`, `0x120` or `0x128`. The comparison reports the eight bytes of
 its longer record in the reference padding separately.
-[compare.py](compare.py) compares such an intermediate link with its
-headers moved to the reference offset, and [tests/verify.py](tests/verify.py)
+[compare.ts](compare.ts) compares such an intermediate link with its
+headers moved to the reference offset, and [tests/verify.ts](tests/verify.ts)
 does the same with its own code for the two controls it reads. The final
 link gets no such step. Its block must equal the original's.
 
@@ -743,7 +745,7 @@ isolates the 1.14c block while holding the toolchain record fixed.
 ### Archival reconstruction
 
 The release comparison is separate from the compiler experiment.
-[verify_release.py](tests/verify_release.py) first compares the fresh
+[verify_release.ts](tests/verify_release.ts) first compares the fresh
 unsigned file against an installed 1.14d copy. It checks the new local
 PDB, checksums, historical input control and unchanged bytes. It then
 validates the local [1.14d update](../fetch_reference.sh) with the patch
@@ -783,13 +785,13 @@ entire fields and the strict file comparison still counts those agreements.
 ```powershell
 $release = "$inputs/patch-inputs/LODPatch_114d.exe"
 $checked = "$out/historical/packaged"
-python -I -B "$tools/tests/verify_release.py" "$checked" --original "$game/Game.exe" --patch "$release"
+node "$tools/tests/verify_release.ts" "$checked" --original "$game/Game.exe" --patch "$release"
 ```
 
 The read-only command writes reports. It leaves both executables and
-the local PDB alone. [recover_archive.py](recover_archive.py) saves the
+the local PDB alone. [recover_archive.ts](recover_archive.ts) saves the
 completely checked image under a separate ignored folder, and
-`reproduce.py` runs it unless `--no-archive` is given. It accepts only
+`reproduce.ts` runs it unless `--no-archive` is given. It accepts only
 the published release length and SHA-256. It never signs a new file or
 overwrites a different executable. It also runs the address and code
 checks again with the fresh link's map. No original game bytes,
@@ -804,8 +806,8 @@ identifier belongs to Blizzard's release, whose own PDB was never
 published.
 
 ```powershell
-python -B "$tools/recover_archive.py" --root "$out" --original "$game/Game.exe" --patch "$release"
-python -B "$tools/compare.py" "$out/archival" --require-identical --require-code-identical --require-game-identical
+node "$tools/recover_archive.ts" --root "$out" --original "$game/Game.exe" --patch "$release"
+node "$tools/compare.ts" "$out/archival" --require-identical --require-code-identical --require-game-identical
 $rebuilt = (Get-Item -LiteralPath "$out/archival/Game.exe").FullName
 $installed = (Get-Item -LiteralPath "$game/Game.exe").FullName
 & "$env:SystemRoot/System32/fc.exe" /B $installed $rebuilt
@@ -814,7 +816,7 @@ Get-AuthenticodeSignature -LiteralPath $installed, $rebuilt, "$checked/Game.exe"
 
 ### Data and debug information
 
-[initialized.py](initialized.py) uses the data audit, [symbol renames](renames.tsv), the run's datamap,
+[initialized.ts](initialized.ts) uses the data audit, [symbol renames](renames.tsv), the run's datamap,
 data extents and common relocations to place globals. It splits
 contributions at symbols, checks relocation boundaries and identifies
 complete language tables from their strings and relocations. Additional
@@ -823,7 +825,7 @@ contributions move to read-only sections or share literal storage.
 In `EquipFromClassTable`, the 96-byte table begins 540 eight-byte
 entries beyond the base encoded in the instruction.
 
-[zerofill.py](zerofill.py) groups actual zero-initialized storage. Each
+[zerofill.ts](zerofill.ts) groups actual zero-initialized storage. Each
 array or structure owns its fields. The inventory image offsets at
 007220b0 are ten signed coordinate pairs in one initialized object.
 The script requires distinct storage addresses. The crash reporter's
@@ -840,12 +842,12 @@ build. The map must contain the named owners of shared storage at their
 expected locations. Matching addresses and initializers alone cannot
 prove what each label or alias means.
 
-[metadata.py](metadata.py) compiles [types.cpp](types.cpp) for type
+[metadata.ts](metadata.ts) compiles [types.cpp](types.cpp) for type
 information, follows class relationships in the probe and orders 144
 object locators, hierarchies, base arrays and descriptors.
 [sdk-guids.tsv](sdk-guids.tsv) identifies 84 GUIDs by library and symbol.
 Each comes from an installed SDK object and must match in all 16 bytes.
-[records.py](records.py) compiles ATL metadata. The explode copyright
+[records.ts](records.ts) compiles ATL metadata. The explode copyright
 notice at `0074b9e8` is a definition in the tree's explode unit, beside
 its tables. It differs from the implode notice at `0074be60` by one
 period.
@@ -853,9 +855,9 @@ period.
 The zlib units define the three zlib notices as the C release does: the
 deflate notice at `006d0238`, the version string at `006d02f8` after the
 configuration table, and the inflate notice at `006d3878`. No code reads
-them. [historical_zlib.py](historical_zlib.py) requires each to be the
+them. [historical_zlib.ts](historical_zlib.ts) requires each to be the
 bytes that VC8 emits for the zlib 1.2.8 C release.
-[tables.py](tables.py) writes four XACT identifiers, which belong to a
+[tables.ts](tables.ts) writes four XACT identifiers, which belong to a
 vendor library.
 
 The language name table is fifteen string pointers that end with
@@ -866,7 +868,7 @@ this. If the header came before a file's own data, each copy marks where
 the data of one original source file begins. The tree divides its sources differently: by the data audit, 21 copies
 fall inside the data of a single tree unit, and runs of up to fourteen
 copies have no data between them. The tree defines 33 copies under
-separate names, and [initialized.py](initialized.py) compiles the other
+separate names, and [initialized.ts](initialized.ts) compiles the other
 275 from the same initializer. A header definition would need the
 original's 308 source files.
 
@@ -895,7 +897,7 @@ Two are filled, with the tags D2DV and D2XP that the Bnclient sources
 also use. The field meanings are inferred. The size and pointer at
 `006d8d0c` refer to the 4,786-byte embedded module.
 
-[debug_directory.py](debug_directory.py) arranges compiler contributions
+[debug_directory.ts](debug_directory.ts) arranges compiler contributions
 around the LINK-generated debug directory. It gives the 106 strings and
 one vftable from the LTCG translation orderable counterparts. The PDB is
 a real local file at `../diablo2/Diablo2/Exe/Release/Game.pdb`, relative
