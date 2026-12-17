@@ -84,6 +84,10 @@ bool IsRequestPending(rd_request_id nRequestId);
 // Called once per pass after the engine's work. True: stop.
 bool HostTick();
 
+// The server row counts every pass: whether it ran a game frame, and what its work took
+// (rd_server_get_stats). A server row of a host's own calls it too, or its stats stay zero.
+void RecordPass(bool bBusy, uint32_t nMicroseconds);
+
 // True once a stop was requested.
 bool StopRequested();
 

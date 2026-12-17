@@ -83,7 +83,12 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
 #if defined(_WIN32)
     const bool bTimerPeriod = timeBeginPeriod(1) == TIMERR_NOERROR;
 #endif
+    LARGE_INTEGER tFrequency;
+    QueryPerformanceFrequency(&tFrequency);
     while (!StopRequested()) {
+        LARGE_INTEGER tPassStart;
+        LARGE_INTEGER tPassEnd;
+        QueryPerformanceCounter(&tPassStart);
         RunPendingWork();
         D2Game::GAME::Server::HandleAnyIncomingPacket();
         const int32_t bHasActiveGames = D2Game::GAME::Server::SrvProcessAllGames(1);
@@ -92,6 +97,10 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
             nBusyTicks++;
         }
         nTicks++;
+        QueryPerformanceCounter(&tPassEnd);
+        const long long nPassUs = tFrequency.QuadPart > 0
+            ? (tPassEnd.QuadPart - tPassStart.QuadPart) * 1000000LL / tFrequency.QuadPart : 0;
+        RecordPass(bHasActiveGames != 0, nPassUs > 0xffffffffLL ? 0xffffffffu : (uint32_t)(nPassUs < 0 ? 0 : nPassUs));
         Sleep(bHasActiveGames ? 30 : 10);
 
         const DWORD dwNow = GetTickCount();

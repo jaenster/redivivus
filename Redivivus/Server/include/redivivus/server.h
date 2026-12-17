@@ -425,6 +425,26 @@ RD_SERVER_API rd_result RD_CALL rd_server_post(rd_server * server, void (RD_CALL
  * slots shortens it, and lengthens it again when it has room. [server thread] */
 RD_SERVER_API rd_result RD_CALL rd_server_set_empty_game_idle(rd_server * server, uint32_t milliseconds);
 
+/* What the server loop and the engine's pools look like now. */
+typedef struct rd_server_stats {
+    uint32_t struct_size;          /* set by the caller: sizeof(rd_server_stats) */
+    uint64_t passes;               /* passes of the server loop since it started */
+    uint64_t busy_passes;          /* of those, the passes that ran a game frame (40 ms each) */
+    uint32_t last_pass_us;         /* what the last pass took, sleep and on_tick left out */
+    uint32_t max_pass_us;          /* the longest pass since the server started */
+    uint32_t pool_managers_in_use; /* Fog's memory-pool managers taken: the global one, and one per game */
+    uint32_t pool_managers_total;  /* how many Fog has (8); a game needs a free one */
+} rd_server_stats;
+
+/* The first release's size of rd_server_stats: the smallest struct_size accepted. */
+#define RD_SERVER_STATS_SIZE_V1 (sizeof(rd_server_stats))
+
+/* Fills *out (as far as out->struct_size, which the caller sets). A pass whose work nears
+ * 40 ms is a server at the end of its frame budget: every game on it falls below 25 frames
+ * a second. RD_ERR_INVALID_ARGUMENT for a struct_size below RD_SERVER_STATS_SIZE_V1.
+ * [server thread] */
+RD_SERVER_API rd_result RD_CALL rd_server_get_stats(rd_server * server, rd_server_stats * out);
+
 /* Frees the server. Call after rd_server_run returned, or instead of it. Queued posts and
  * deliveries are dropped. [any thread, once] */
 RD_SERVER_API void RD_CALL rd_server_destroy(rd_server * server);

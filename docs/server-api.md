@@ -90,6 +90,18 @@ lengthens it again when it has room. The same check also destroys at once an emp
 Both are set in the server build only (`D2_TARGET_SERVER`: `SetServerSaveIntervalFrames`,
 `SetServerEmptyGameIdleMs`); the game's own build keeps the constants, its objects unchanged.
 
+## Stats
+
+`rd_server_get_stats` [server thread] fills an `rd_server_stats` (the caller sets `struct_size`):
+the passes of the server loop and how many ran a game frame, what the last pass took and the
+longest one (the loop's own work: the host's posted work, the network and the games, without the
+sleep and `on_tick`), and Fog's memory-pool managers in use out of 8. The engine steps every game
+of the process on that one thread at 25 frames a second, so a pass that nears 40 ms is the frame
+budget spent: the CPU, not the pool, is then what caps the games per process. Each game holds a
+pool manager and Fog keeps one for itself, so `pool_managers_in_use` is the number of games plus
+one and reaches 8 at `RD_ENGINE_MAX_GAMES`. The passes are counted by the default server row
+(`ServerHost.cpp`); a host's own row (`REDIVIVUS_SERVER_HOST`) calls `RecordPass` for them.
+
 ## The realm contract
 
 | Engine event | Callback | The host answers |
@@ -193,7 +205,8 @@ own (the test renames the character for every client, two characters per account
 | refuse | 2, 2 | `raw_stream`, no limit | a logon for a game that does not exist reaches `on_join_refused` as 0x105 with no account; an expansion character admitted into a classic game is refused after its load with 0xB4 0x18, which the client receives and `on_join_refused` reports with its account; no other scenario has a refusal |
 
 Every client of `two` and `seven` must enter both its games and leave them with a save, none
-dropped, none released. The test passes the same way against the static and the shared library.
+dropped, none released. Every scenario reads `rd_server_get_stats`: creating its games takes one
+pool manager each (all 8 with `seven`'s 7 games), and passes with a frame were counted. The test passes the same way against the static and the shared library.
 
 ## A Zig host
 

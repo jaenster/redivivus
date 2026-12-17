@@ -1047,6 +1047,11 @@ static int32_t RD_CALL ScnTick(void * pUser) {
         rd_game_params p;
         char szName[16];
         rd_game_id nExtra = 0;
+        rd_server_stats tBefore, tAfter;
+        memset(&tBefore, 0, sizeof(tBefore));
+        tBefore.struct_size = sizeof(tBefore);
+        tAfter = tBefore;
+        CHECK_EQ(rd_server_get_stats(gpScnServer, &tBefore), RD_OK);
         memset(&p, 0, sizeof(p));
         p.expansion = (gRealm.nCharStatus & RD_STATUS_EXPANSION) ? 1 : 0;
         p.hardcore = (gRealm.nCharStatus & RD_STATUS_HARDCORE) ? 1 : 0;
@@ -1065,6 +1070,17 @@ static int32_t RD_CALL ScnTick(void * pUser) {
             p.name = "scnidle";
             CHECK_EQ(rd_game_create(gpScnServer, &p, &gnScnIdleGame), RD_OK);
             gfScnIdleCreated = NowMs();
+        }
+        /* Every game takes one of Fog's pool managers. */
+        CHECK_EQ(rd_server_get_stats(gpScnServer, &tAfter), RD_OK);
+        CHECK_EQ(tAfter.pool_managers_total, 8);
+        CHECK(tBefore.passes >= 1);
+        CHECK(tAfter.passes == tBefore.passes);
+        CHECK_EQ(tAfter.pool_managers_in_use,
+            tBefore.pool_managers_in_use + rd_game_list(gpScnServer, NULL, 0));
+        if (gpScn->nGames == RD_ENGINE_MAX_GAMES) {
+            /* the library's limit is the engine's: the global manager and one per game */
+            CHECK_EQ(tAfter.pool_managers_in_use, tAfter.pool_managers_total);
         }
         if (gpScn->nPort && gpScn->nPort != 4000) {
             /* the listener moved: nothing answers on the default port */
@@ -1085,6 +1101,19 @@ static int32_t RD_CALL ScnTick(void * pUser) {
     }
     if (!bDone) {
         return 0;
+    }
+    if (!gbScnIdleSet) {
+        rd_server_stats t;
+        memset(&t, 0, sizeof(t));
+        t.struct_size = sizeof(t);
+        CHECK_EQ(rd_server_get_stats(gpScnServer, &t), RD_OK);
+        CHECK(t.busy_passes > 0 && t.busy_passes <= t.passes);
+        CHECK(t.max_pass_us > 0 && t.max_pass_us >= t.last_pass_us);
+        printf("[%s] %llu passes, %llu with a frame; the last took %u us, the longest %u us; %u of %u pool managers\n",
+            gpScn->szName, (unsigned long long)t.passes, (unsigned long long)t.busy_passes, (unsigned)t.last_pass_us,
+            (unsigned)t.max_pass_us, (unsigned)t.pool_managers_in_use, (unsigned)t.pool_managers_total);
+        t.struct_size = 4;
+        CHECK_EQ(rd_server_get_stats(gpScnServer, &t), RD_ERR_INVALID_ARGUMENT);
     }
     if (gpScn->nIdleMs) {
         /* The played games are empty now: they close by themselves, after the idle time set
@@ -1465,6 +1494,12 @@ int main(void) {
     CHECK_EQ(rd_game_list(pServer, NULL, 0), 0);
     CHECK_EQ(rd_player_kick(pServer, "Nobody"), RD_ERR_WRONG_THREAD);
     CHECK_EQ(rd_server_set_empty_game_idle(pServer, 1000), RD_ERR_WRONG_THREAD);
+    {
+        rd_server_stats tStats;
+        memset(&tStats, 0, sizeof(tStats));
+        tStats.struct_size = sizeof(tStats);
+        CHECK_EQ(rd_server_get_stats(pServer, &tStats), RD_ERR_WRONG_THREAD);
+    }
     CHECK_EQ(rd_character_deliver(pServer, 12345, gRealm.aSave, 1), RD_ERR_NOT_FOUND);
     CHECK_EQ(rd_character_refuse(pServer, 12345), RD_ERR_NOT_FOUND);
     CHECK_EQ(rd_server_post(pServer, NULL, NULL), RD_ERR_INVALID_ARGUMENT);

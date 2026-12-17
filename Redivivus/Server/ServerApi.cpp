@@ -27,6 +27,7 @@
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Game/Game/Server.h"
+#include "Source/Fog/Fog.h"  // D2MemoryManagerStrc
 #include "Redivivus/Server/ServerInternal.h"
 #include "Redivivus/Server/ServerListen6.h"
 
@@ -39,6 +40,9 @@ namespace Game::Main { void __fastcall PreInitApplication(int32_t argc, char * *
 struct rd_server {
     int nUnused;
 };
+
+// Fog's pool managers (Fog/Memory.cpp; its Memory.data.h is Fog's own to include).
+namespace Fog::Memory { extern D2MemoryManagerStrc pGlobalPoolSystem; }
 
 namespace Redivivus::Server {
 namespace {
@@ -137,6 +141,10 @@ struct ServerState {
 
     GameEntry aGames[RD_ENGINE_MAX_GAMES];  // server thread only
     uint32_t nGames = 0;
+    uint64_t nPasses = 0;                   // server thread only, as the three below
+    uint64_t nBusyPasses = 0;
+    uint32_t nLastPassUs = 0;
+    uint32_t nMaxPassUs = 0;
     rd_result nRunResult = RD_ERR_ENGINE;
 };
 
@@ -284,6 +292,18 @@ bool HostTick() {
         InterlockedExchange(&State().bStop, 1);
     }
     return StopRequested();
+}
+
+void RecordPass(bool bBusy, uint32_t nMicroseconds) {
+    ServerState & s = State();
+    s.nPasses++;
+    if (bBusy) {
+        s.nBusyPasses++;
+    }
+    s.nLastPassUs = nMicroseconds;
+    if (nMicroseconds > s.nMaxPassUs) {
+        s.nMaxPassUs = nMicroseconds;
+    }
 }
 
 void RegisterGame(rd_game_id nGameId, uint32_t nHashToken) {
@@ -569,6 +589,32 @@ RD_SERVER_API rd_result RD_CALL rd_server_set_empty_game_idle(rd_server * pServe
         return RD_ERR_WRONG_THREAD;
     }
     GS::SetServerEmptyGameIdleMs(nMilliseconds);
+    return RD_OK;
+}
+
+RD_SERVER_API rd_result RD_CALL rd_server_get_stats(rd_server * pServer, rd_server_stats * pOut) {
+    if (!IsServer(pServer) || !pOut || pOut->struct_size < RD_SERVER_STATS_SIZE_V1) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (!OnServerThread()) {
+        return RD_ERR_WRONG_THREAD;
+    }
+    const ServerState & s = State();
+    rd_server_stats t;
+    memset(&t, 0, sizeof(t));
+    t.struct_size = pOut->struct_size;
+    t.passes = s.nPasses;
+    t.busy_passes = s.nBusyPasses;
+    t.last_pass_us = s.nLastPassUs;
+    t.max_pass_us = s.nMaxPassUs;
+    // Taken: every manager Fog handed out, less the ones on its free list. Games come and go on
+    // this thread, so the two agree here.
+    const D2MemoryManagerStrc & tPools = Fog::Memory::pGlobalPoolSystem;
+    t.pool_managers_total = (uint32_t)(sizeof(tPools.pManagers) / sizeof(tPools.pManagers[0]));
+    if (tPools.bInit) {
+        t.pool_managers_in_use = (uint32_t)(tPools.nManagers - (int)tPools.nFreeManagerIndex);
+    }
+    memcpy(pOut, &t, pOut->struct_size < sizeof(t) ? pOut->struct_size : sizeof(t));
     return RD_OK;
 }
 
