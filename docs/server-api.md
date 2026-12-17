@@ -17,14 +17,16 @@ The header documents every function, the threading rules and the lifecycle. In s
 - `rd_server_post`, `rd_character_deliver`, `rd_character_refuse` and
   `rd_server_request_stop` are safe from any thread, so a host's realm connection can live on
   its own thread.
-- The engine listens on every interface, on TCP 4000 or the config's `listen_port`.
+- The engine listens on every interface, on TCP 4000 or the config's `listen_port`; with
+  `listen_address` `"::"` on IPv6 as well.
 
 ## The listener
 
-Three fields of `rd_server_config` shape what clients meet:
+These fields of `rd_server_config` shape what clients meet:
 
 | Field | Default (0) | What it does |
 |-|-|-|
+| `listen_address` | NULL: every IPv4 interface | `"::"`: IPv6 as well, on the same port. Anything but NULL, `""`, `"0.0.0.0"` and `"::"` is `RD_ERR_UNSUPPORTED`. |
 | `listen_port` | 4000 | The TCP port the engine listens on, every interface. |
 | `connections_per_ip` | the engine's 1 | Connections accepted from one address at once; negative is no limit. |
 | `raw_stream` | the compressed stream | 1: greet with `0xAF00` and send every packet uncompressed and unframed. |
@@ -46,7 +48,17 @@ which puts a stock client in its unframed receive path. With `raw_stream` every 
 that path and each accepted client is greeted with `0xAF00`. The default is the Battle.net
 stream: `0xAF01`, then every packet Huffman-compressed behind a one- or two-byte length.
 
-The fields came after the first release of `RD_SERVER_API_VERSION` 1, appended to the struct: a
+**IPv6** (`"::"`) is the library's, not the engine's: Fog's QServer binds IPv4 only and keeps every
+client as an IPv4 address. The library listens on `[::]` on the same port (`IPV6_V6ONLY`, so the
+two binds share it; `Redivivus/Server/ServerListen6.c`, plain C on the system's socket headers)
+and passes each IPv6 connection through, byte for byte, to the engine at 127.0.0.1. IPv4 clients
+reach the engine directly. The engine sees every IPv6 client as 127.0.0.1: its per-address
+limit, reconnect ban and hack list treat them as one address, so a dual-stack host sets
+`connections_per_ip` to -1, and a refused IPv6 client the engine hack-lists can hold back the
+other IPv6 clients while that entry lasts. Without IPv6 on the machine the server logs it and
+runs on IPv4.
+
+`connections_per_ip`, `raw_stream` and the fields below came after the first release of `RD_SERVER_API_VERSION` 1, appended to the struct: a
 host built against the earlier header passes a smaller `struct_size` (at least
 `RD_SERVER_CONFIG_SIZE_V1`) and gets the defaults, so the version did not change. A library
 older than the header ignores them; `rd_server_config_size()` says how much of the struct the
@@ -177,7 +189,7 @@ own (the test renames the character for every client, two characters per account
 | limit | 1, 2 | defaults | a second connection from one address is closed before its logon is asked about |
 | two | 2, 4 | `connections_per_ip` -1 | every account has a character in each game at once; every client then hops to the other game while its account's other character still plays there |
 | seven | 7, 14 | port 4123, `raw_stream`, no limit | an 8th game is refused, nothing listens on 4000, the same hop, the `0xAF00` greeting and the packets unframed |
-| tuned | 1, 2 | `save_interval_frames` 25, `empty_game_idle_ms` 4000, no limit | each client is saved (or found unchanged) about once a second while it plays (the other scenarios, on the engine's 8192 frames, never save mid-game); a game nobody joins closes 4 s after its creation, and the played one 1 s after its last leave, by `rd_server_set_empty_game_idle(1000)` |
+| tuned | 1, 2 | `listen_address` `"::"`, `save_interval_frames` 25, `empty_game_idle_ms` 4000, no limit | the second client joins over IPv6 (::1); each client is saved (or found unchanged) about once a second while it plays (the other scenarios, on the engine's 8192 frames, never save mid-game); a game nobody joins closes 4 s after its creation, and the played one 1 s after its last leave, by `rd_server_set_empty_game_idle(1000)` |
 | refuse | 2, 2 | `raw_stream`, no limit | a logon for a game that does not exist reaches `on_join_refused` as 0x105 with no account; an expansion character admitted into a classic game is refused after its load with 0xB4 0x18, which the client receives and `on_join_refused` reports with its account; no other scenario has a refusal |
 
 Every client of `two` and `seven` must enter both its games and leave them with a save, none

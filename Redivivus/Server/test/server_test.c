@@ -568,6 +568,7 @@ typedef struct Scenario {
                               * the played games are left to close by themselves */
     uint32_t nIdleAfterMs;   /* rd_server_set_empty_game_idle once every client left */
     int bRefuseProbe;        /* the refuse scenario (RefuseTick) */
+    const char * szListen;   /* the config's listen_address; "::": the odd clients come over IPv6 */
 } Scenario;
 
 static const Scenario * gpScn;
@@ -801,10 +802,12 @@ static void RD_CALL ScnGameClose(void * pUser, const rd_game_closed * g) {
     }
 }
 
-static int ScnConnect(uint16_t nPort) {
+/* A connection to the server on 127.0.0.1, or with bV6 on ::1. */
+static int ScnConnectTo(uint16_t nPort, int bV6) {
     struct sockaddr_in tAddr;
+    struct sockaddr_in6 tAddr6;
     int nOne = 1;
-    int s = socket(AF_INET, SOCK_STREAM, 0);
+    int s = socket(bV6 ? AF_INET6 : AF_INET, SOCK_STREAM, 0);
     if (s < 0) {
         return -1;
     }
@@ -812,13 +815,25 @@ static int ScnConnect(uint16_t nPort) {
     tAddr.sin_family = AF_INET;
     tAddr.sin_port = htons(nPort);
     tAddr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-    if (connect(s, (struct sockaddr *)&tAddr, sizeof(tAddr)) != 0) {
+    memset(&tAddr6, 0, sizeof(tAddr6));
+    tAddr6.sin6_family = AF_INET6;
+    tAddr6.sin6_port = htons(nPort);
+    tAddr6.sin6_addr = in6addr_loopback;
+    if (bV6 ? connect(s, (struct sockaddr *)&tAddr6, sizeof(tAddr6)) : connect(s, (struct sockaddr *)&tAddr, sizeof(tAddr))) {
         close(s);
         return -1;
     }
     setsockopt(s, IPPROTO_TCP, TCP_NODELAY, &nOne, sizeof(nOne));
     fcntl(s, F_SETFL, fcntl(s, F_GETFL) | O_NONBLOCK);
     return s;
+}
+
+static int ScnConnect(uint16_t nPort) {
+    return ScnConnectTo(nPort, 0);
+}
+
+static int ScnIsV6Client(int nIndex) {
+    return gpScn->szListen && strcmp(gpScn->szListen, "::") == 0 && (nIndex & 1);
 }
 
 static void ScnSend(TestClient * c, const uint8_t * p, size_t n) {
@@ -924,9 +939,10 @@ static void ScnStepClient(TestClient * c, int nIndex) {
                 return;  /* the second client comes when the first one plays */
             }
             if (c->nTicks >= c->nDelay) {
-                c->nSocket = ScnConnect(nPort);
+                c->nSocket = ScnConnectTo(nPort, ScnIsV6Client(nIndex));
                 if (c->nSocket < 0) {
-                    fprintf(stderr, "FAIL [%s] connect to %u: %s\n", gpScn->szName, (unsigned)nPort, strerror(errno));
+                    fprintf(stderr, "FAIL [%s] connect to %s port %u: %s\n", gpScn->szName,
+                        ScnIsV6Client(nIndex) ? "::1" : "127.0.0.1", (unsigned)nPort, strerror(errno));
                     gnFailures++;
                     c->eState = CS_DONE;
                     return;
@@ -1212,6 +1228,7 @@ static int RunScenario(const Scenario * pScn) {
     tConfig.raw_stream = pScn->bRaw;
     tConfig.save_interval_frames = pScn->nSaveFrames;
     tConfig.empty_game_idle_ms = pScn->nIdleMs;
+    tConfig.listen_address = pScn->szListen;
     memset(&tRealm, 0, sizeof(tRealm));
     tRealm.validate_join = ScnValidate;
     tRealm.load_character = ScnLoad;
@@ -1299,6 +1316,12 @@ static int RunScenario(const Scenario * pScn) {
                "times in %.1f s of play\n", pScn->szName, pScn->nGames, pScn->nClients, nEntered,
             pScn->nClients * pScn->nRounds, (unsigned)(pScn->nPort ? pScn->nPort : 4000), pScn->bRaw ? "raw" : "compressed",
             gaClients[0].nMidGameSaves, gaClients[0].fPlayedMs / 1000.0);
+        for (i = 0; i < pScn->nClients; i++) {
+            if (ScnIsV6Client(i)) {
+                printf("[%s] %s came over IPv6 (::1) and entered %d time(s)\n", pScn->szName, gaClients[i].szName,
+                    gaClients[i].nEnter);
+            }
+        }
     }
     return gnFailures ? 1 : 0;
 }
@@ -1339,7 +1362,7 @@ static void RunScenarios(void) {
     static const Scenario kTwo = {"two", 2, 4, 2, 0, -1, 0, 0};
     static const Scenario kSeven = {"seven", 7, 14, 2, 4123, -1, 1, 0};
     /* tuned: the config's settings past the first release, each one checked by what it changes */
-    static const Scenario kTuned = {"tuned", 1, 2, 1, 0, -1, 0, 0, 25, 150, 4000, 1000};
+    static const Scenario kTuned = {"tuned", 1, 2, 1, 0, -1, 0, 0, 25, 150, 4000, 1000, 0, "::"};
     RunScenarioChild(&kLimit);
     RunScenarioChild(&kTwo);
     RunScenarioChild(&kSeven);
@@ -1388,6 +1411,8 @@ int main(void) {
     rd_server_config_init(&tConfig);
     tConfig.listen_port = 4000;
     tConfig.listen_address = "127.0.0.1";
+    CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_UNSUPPORTED);
+    tConfig.listen_address = "::1";
     CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_UNSUPPORTED);
     rd_server_config_init(&tConfig);
     tConfig.raw_stream = 2;

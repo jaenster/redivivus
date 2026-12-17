@@ -11,6 +11,7 @@
 #
 # Targets:
 #   redivivus_server_objs     the library's own units (the API, the realm bridge, the server row)
+#   redivivus_server_native   its plain C units on the system's own headers (the IPv6 front)
 #   redivivus_server          the shared library (.so, .dll + import library)
 #   redivivus_server_static   libredivivus_server.a: the units as one object, then every module
 #                             archive's members, in one archive
@@ -40,11 +41,19 @@ set_target_properties(redivivus_server_objs PROPERTIES POSITION_INDEPENDENT_CODE
 target_compile_definitions(redivivus_server_objs PRIVATE RD_SERVER_BUILD=1)
 target_include_directories(redivivus_server_objs PRIVATE "${CMAKE_SOURCE_DIR}")
 
+# The library's C units: built on the system's own headers, without the Win32 surface the other
+# units are compiled against (the IPv6 front needs the system's IPv6 socket records).
+file(GLOB _srvlib_native_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SERVER_LIB_DIR}/*.c")
+add_library(redivivus_server_native OBJECT EXCLUDE_FROM_ALL ${_srvlib_native_sources})
+set_target_properties(redivivus_server_native PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(redivivus_server_native PRIVATE "${CMAKE_SOURCE_DIR}")
+
 # The exported names, one per line, for the linkers' export lists.
 file(STRINGS "${D2_SERVER_LIB_SYMBOLS}" _srvlib_exports REGEX "^rd_")
 
 # ---- the shared library ----
-add_library(redivivus_server SHARED EXCLUDE_FROM_ALL $<TARGET_OBJECTS:redivivus_server_objs>)
+add_library(redivivus_server SHARED EXCLUDE_FROM_ALL $<TARGET_OBJECTS:redivivus_server_objs>
+    $<TARGET_OBJECTS:redivivus_server_native>)
 set_target_properties(redivivus_server PROPERTIES OUTPUT_NAME redivivus_server LINKER_LANGUAGE CXX
     VERSION 1 SOVERSION 1)
 # A name added to the list re-runs the configure, which writes the export lists from it, and
@@ -111,11 +120,13 @@ endif()
 add_custom_command(OUTPUT "${_srvlib_archive}"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${_srvlib_static_dir}"
     COMMAND "${CMAKE_CXX_COMPILER}" -r -nostdlib -o "${_srvlib_core}" "$<TARGET_OBJECTS:redivivus_server_objs>"
+        "$<TARGET_OBJECTS:redivivus_server_native>"
     COMMAND "${CMAKE_COMMAND}" -E rm -f "${_srvlib_archive}"
     COMMAND ${_srvlib_combine}
     # The objects themselves, not only the target: an object library has no file of its own,
     # so naming it alone would not rebuild the archive when one of its units changes.
-    DEPENDS redivivus_server_objs "$<TARGET_OBJECTS:redivivus_server_objs>" ${D2_SERVER_LIB_GROUP}
+    DEPENDS redivivus_server_objs "$<TARGET_OBJECTS:redivivus_server_objs>" redivivus_server_native
+        "$<TARGET_OBJECTS:redivivus_server_native>" ${D2_SERVER_LIB_GROUP}
     COMMAND_EXPAND_LISTS
     COMMENT "Linking the static server library")
 add_custom_target(redivivus_server_static DEPENDS "${_srvlib_archive}")

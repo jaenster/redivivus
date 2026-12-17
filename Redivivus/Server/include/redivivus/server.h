@@ -313,11 +313,14 @@ typedef struct rd_server_config {
      * Windows the library makes it the process's current directory for the data load. */
     const char * data_dir;
 
-    /* Where game clients connect. The engine's listener binds every interface, on TCP
-     * listen_port; 0 is 4000, the port the client expects. listen_address must be NULL or
-     * "0.0.0.0" (the engine binds no single address), anything else is RD_ERR_UNSUPPORTED.
-     * A port already taken shows as no client ever connecting: the engine logs it, the
-     * library cannot tell. */
+    /* Where game clients connect. The engine's listener binds every IPv4 interface, on TCP
+     * listen_port; 0 is 4000, the port the client expects. listen_address NULL, "" or
+     * "0.0.0.0": that alone. "::": IPv6 as well, on the same port (dual stack): the library
+     * listens on [::] and passes each IPv6 connection to the engine over 127.0.0.1, so the
+     * engine sees every IPv6 client as 127.0.0.1 and its per-address limit and ban list treat
+     * them as one address (set connections_per_ip negative). Anything else (the engine binds
+     * no single address) is RD_ERR_UNSUPPORTED. A port already taken shows as no client ever
+     * connecting: the engine logs it, the library cannot tell. */
     const char * listen_address;
     uint16_t listen_port;
 

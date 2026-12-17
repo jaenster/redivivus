@@ -28,6 +28,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Game/Game/Server.h"
 #include "Redivivus/Server/ServerInternal.h"
+#include "Redivivus/Server/ServerListen6.h"
 
 #if defined(_WIN32)
 extern "C" int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd);
@@ -125,6 +126,7 @@ struct ServerState {
     ListenerConfig tListener = {4000, 0, false};
     uint32_t nSaveIntervalFrames = 0;  // 0: the engine's own
     uint32_t nEmptyGameIdleMs = 0;     // 0: the engine's own
+    bool bListen6 = false;             // listen_address "::": the IPv6 front too
     rd_log_fn pfnLog = nullptr;
     void * pLogUser = nullptr;
     rd_realm_callbacks tRealm = {};
@@ -406,7 +408,10 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     memset(&tConfig, 0, sizeof(tConfig));
     memcpy(&tConfig, pConfig, pConfig->struct_size < sizeof(tConfig) ? pConfig->struct_size : sizeof(tConfig));
     pConfig = &tConfig;
-    if (pConfig->listen_address && *pConfig->listen_address && strcmp(pConfig->listen_address, "0.0.0.0") != 0) {
+    // Every interface, IPv4 (the engine's own listener), or with "::" IPv6 as well.
+    const bool bListen6 = pConfig->listen_address && strcmp(pConfig->listen_address, "::") == 0;
+    if (pConfig->listen_address && *pConfig->listen_address && !bListen6 &&
+        strcmp(pConfig->listen_address, "0.0.0.0") != 0) {
         return RD_ERR_UNSUPPORTED;
     }
     if (pConfig->raw_stream > 1 || pConfig->save_interval_frames > 0x7fffffff ||
@@ -428,6 +433,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     s.tListener.bRawStream = pConfig->raw_stream != 0;
     s.nSaveIntervalFrames = pConfig->save_interval_frames;
     s.nEmptyGameIdleMs = pConfig->empty_game_idle_ms;
+    s.bListen6 = bListen6;
     // The realm table as far as the host has it: a host built against an earlier header has a
     // shorter one, and the callbacks past its end are NULL.
     memset(&s.tRealm, 0, sizeof(s.tRealm));
@@ -478,6 +484,16 @@ RD_SERVER_API rd_result RD_CALL rd_server_run(rd_server * pServer) {
     // What the config sets of what the engine has as constants, before the engine runs.
     GS::SetServerSaveIntervalFrames(s.nSaveIntervalFrames);
     GS::SetServerEmptyGameIdleMs(s.nEmptyGameIdleMs);
+    // The IPv6 front, which splices to the engine's IPv4 listener once that is up. Without IPv6
+    // the server still runs, on IPv4.
+    if (s.bListen6) {
+        char szError[128];
+        if (RedivivusServer_Listen6Start(s.tListener.nPort, szError, sizeof(szError)) == 0) {
+            Log(RD_LOG_INFO, "listening on [::]:%u too (IPv6 clients reach the engine as 127.0.0.1)", (unsigned)s.tListener.nPort);
+        } else {
+            Log(RD_LOG_ERROR, "listen_address \"::\": %s; IPv4 only", szError);
+        }
+    }
 #if defined(_WIN32)
     // The engine may write into the line it parses: it gets a copy.
     char * szCmdLine = CopyString(s.szCommandLine);
@@ -491,6 +507,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_run(rd_server * pServer) {
     Game::Main::PreInitApplication(2, aszArgv);
     free(szCmdLine);
 #endif
+    RedivivusServer_Listen6Stop();
     SetStage(kStageStopped);
     ForgetAllGames();
     ResetRealmState();
