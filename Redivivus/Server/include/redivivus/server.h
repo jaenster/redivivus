@@ -294,6 +294,16 @@ typedef struct rd_realm_callbacks {
     /* The engine refused a join: every refusal, whatever stage it came at, the game logon's
      * checks (which tell the client nothing) and the 0xB4 refusals (which the client shows). */
     void (RD_CALL * on_join_refused)(void * user, const rd_join_refusal * refusal);
+
+    /* A client's game logon asks for a character whose name another client still holds, and
+     * that client's connection is gone: the seat a player leaves outlives its socket by a
+     * second or two, so a character coming straight back is refused (NAME_IN_USE) until the
+     * engine's timeout ends it. Return 1 when the join is one the realm issued: the old seat
+     * is ended as that timeout ends it (saved first, the others told) and the logon goes on.
+     * 0, or no callback: refused, as the engine always did. Not asked when the holder's
+     * connection is still open: that is the character being played, and its second login is
+     * refused. Server thread, during the logon: answer from what the host knows. */
+    int32_t (RD_CALL * release_stale_seat)(void * user, const char * char_name);
 } rd_realm_callbacks;
 
 /* The size of rd_realm_callbacks as the first release of RD_SERVER_API_VERSION 1 had it,
@@ -371,8 +381,9 @@ typedef struct rd_server_config {
     /* How long a game nobody plays in is kept, in milliseconds, before the engine destroys it
      * (on_game_close tells): from the moment it was found empty, so a player who left can come
      * back to it as it was. 0: the engine's own 300000, five minutes. The engine also destroys
-     * at once an empty game 1500 to 7500 frames old (one to five minutes); that rule stays.
-     * rd_server_set_empty_game_idle changes it while the server runs. */
+     * at once an empty game 1500 to 7500 frames old (one to five minutes), unless
+     * keep_young_games says otherwise. rd_server_set_empty_game_idle changes it while the
+     * server runs. */
     uint32_t empty_game_idle_ms;
 
     /* sizeof(rd_realm_callbacks) as the host was built, which rd_server_config_init sets: the
@@ -389,6 +400,12 @@ typedef struct rd_server_config {
      * path shorter than 260 bytes, else RD_ERR_INVALID_ARGUMENT. The strings are copied. */
     const char * const * extra_archives;
     uint32_t extra_archive_count;
+
+    /* 1: an empty game of any age is kept for empty_game_idle_ms. 0: the engine's own rule
+     * stays as well, which destroys an empty game 1500 to 7500 frames old (one to five
+     * minutes) the moment its last player leaves, so a player who left such a game cannot
+     * come back to it. */
+    uint32_t keep_young_games;
 } rd_server_config;
 
 #define RD_MAX_EXTRA_ARCHIVES 16

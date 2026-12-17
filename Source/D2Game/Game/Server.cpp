@@ -109,13 +109,16 @@ static uint32_t Frames_TimeBetweenFrames = 0; D2_STATIC_GUARD(Frames_TimeBetween
 // other builds keep the constants.
 static int gnServerSaveIntervalFrames = 8192;
 static uint32_t gnServerEmptyGameIdleMs = 300000;
+static BOOL gbServerYoungGameRule = TRUE;
 #define SERVER_SAVE_INTERVAL_FRAMES gnServerSaveIntervalFrames
 #define SERVER_EMPTY_GAME_IDLE_MS gnServerEmptyGameIdleMs
+#define SERVER_YOUNG_GAME_RULE gbServerYoungGameRule
 // IsValidChecks tells the host's hook which of its checks refused a game logon.
 #define SERVER_JOIN_REFUSED(nReason) sReportLogonRefused(nClientID, nGameToken, pPlayerName, nReason)
 #else
 #define SERVER_SAVE_INTERVAL_FRAMES 8192
 #define SERVER_EMPTY_GAME_IDLE_MS 300000
+#define SERVER_YOUNG_GAME_RULE 1
 #define SERVER_JOIN_REFUSED(nReason) ((void)0)
 #endif
 
@@ -483,8 +486,14 @@ void __stdcall SetServerEmptyGameIdleMs(uint32_t nMilliseconds) {
     gnServerEmptyGameIdleMs = nMilliseconds ? nMilliseconds : 300000;
 }
 
+// Redivivus (Server.h).
+void __stdcall SetServerYoungGameRule(BOOL bOn) {
+    gbServerYoungGameRule = bOn ? TRUE : FALSE;
+}
+
 // Redivivus (Server.h): set by the dedicated server's host.
 ServerJoinRefusedHook gpfnServerJoinRefusedHook = nullptr;
+ServerStaleSeatHook gpfnServerStaleSeatHook = nullptr;
 
 // Redivivus (Server.h): SrvProcessAllGames' frame clock, which it keeps in a static of its own.
 static uint32_t * gpnServerLastUpdateTick = nullptr;
@@ -503,6 +512,39 @@ static void sReportLogonRefused(int32_t nClientId, uint16_t nGameToken, const ch
     if (gpfnServerJoinRefusedHook) {
       gpfnServerJoinRefusedHook(nClientId, nGameToken, szCharName, nReason);
     }
+}
+
+// Redivivus (Server.h).
+BOOL __fastcall ReleaseStaleSeat(const char * szCharName) {
+    int32_t nClientNo = 0;
+    uint32_t nGameToken = 0;
+    if (!Clients::FindSeatByName(szCharName, &nClientNo, &nGameToken) || !nGameToken) {
+      return 0;
+    }
+    // The connection, not the seat: a client whose connection is open is being played. One its
+    // peer closed stays listed, closed, until the game lets go of it.
+    if (D2Net::Game::Server::QServerIsClientConnectionOpen(nClientNo)) {
+      return 0;
+    }
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nGameToken);
+    if (!pGame) {
+      return 0;
+    }
+    // Found again under the game's lock: the client may have left on its own since.
+    D2ClientStrc* pClient = Clients::GetClientFromGmeByClientId(pGame, nClientNo);
+    if (pClient) {
+      DisconnectClient(pGame, pClient, 0);  // 0: the reason the engine's own timeout gives
+    }
+    Unlock(pGame);
+    return pClient != nullptr;
+}
+
+// IsValidChecks: whether the name a client holds was freed for this logon (Server.h).
+static BOOL sReleasedStaleSeat(char * szCharName, char * szCharNameOut) {
+    if (!gpfnServerStaleSeatHook || !gpfnServerStaleSeatHook(szCharName) || !ReleaseStaleSeat(szCharName)) {
+      return 0;
+    }
+    return Clients::IsCharacterNameFree(szCharName, szCharNameOut);
 }
 #endif
 
@@ -713,8 +755,14 @@ BOOL __fastcall IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t ch
       return 0;
     }
     if (!Clients::IsCharacterNameFree(pPlayerName, szExistingPlayerName)) {
-      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_NAME_IN_USE);
-      return 0;
+#if D2_TARGET_SERVER
+      // Redivivus: the seat of a character that just left, ended for a join the host vouches for.
+      if (!sReleasedStaleSeat(pPlayerName, szExistingPlayerName))
+#endif
+      {
+        SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_NAME_IN_USE);
+        return 0;
+      }
     }
     if (!IsTokenValid(nGameToken)) {
       SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_NO_GAME);
@@ -2880,7 +2928,7 @@ int32_t __stdcall QServerDispatchAndCleanup(uint32_t * pTokenCursor, int32_t bFo
             if (!pGame->dwLastUpdateTick) {
               pGame->dwLastUpdateTick = dwTickCount;
             }
-            if (dwTickCount - pGame->dwLastUpdateTick > SERVER_EMPTY_GAME_IDLE_MS || pGame->dwGameFrame > 0x5dc && pGame->dwGameFrame < 0x1d4c) {
+            if (dwTickCount - pGame->dwLastUpdateTick > SERVER_EMPTY_GAME_IDLE_MS || SERVER_YOUNG_GAME_RULE && pGame->dwGameFrame > 0x5dc && pGame->dwGameFrame < 0x1d4c) {
               Server::Unlock(pGame);
               QServerDestroyGameByToken(nToken);
               goto next_game;

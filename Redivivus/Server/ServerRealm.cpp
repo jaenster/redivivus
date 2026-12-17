@@ -544,6 +544,17 @@ static_assert(RD_JOIN_REFUSED_CLASS == GS::SERVER_JOIN_REFUSED_CLASS, "refusal c
 static_assert(RD_JOIN_REFUSED_NAME_CHARACTERS == GS::SERVER_JOIN_REFUSED_NAME_CHARACTERS, "refusal codes");
 static_assert(RD_JOIN_REFUSED_REALM == GS::SERVER_JOIN_REFUSED_REALM, "refusal codes");
 
+// The engine asks whether a seat whose connection is gone may be ended for this logon (Server.h).
+static int32_t __fastcall StaleSeat(const char * szCharName) {
+    const rd_realm_callbacks & r = Realm();
+    char szName[RD_CHAR_NAME_MAX];
+    CopyField(szName, sizeof(szName), szCharName);
+    const int32_t bRelease = r.release_stale_seat && r.release_stale_seat(r.user, szName) ? 1 : 0;
+    Log(RD_LOG_INFO, "%s is still seated with its connection gone: %s", szName,
+        bRelease ? "the seat is ended for the new logon" : "the logon is refused");
+    return bRelease;
+}
+
 void CloseRefusedLogons() {
     const uint32_t n = gnRefusedLogons;
     gnRefusedLogons = 0;
@@ -570,6 +581,7 @@ D2BattleNetEventCallbackTable * BuildRealmTable() {
     sTable.fpGetDatabaseFileTime = &GetDatabaseFileTime;
     // Not a slot of the table, but the realm's to hear: the engine's refusals.
     GS::gpfnServerJoinRefusedHook = &JoinRefused;
+    GS::gpfnServerStaleSeatHook = &StaleSeat;
     return &sTable;
 }
 

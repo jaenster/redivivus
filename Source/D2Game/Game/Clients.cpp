@@ -1225,6 +1225,26 @@ BOOL __fastcall IsCharacterNameFree(char * szCharName, char * szCharNameOut) {
     return bNotFound;
 }
 
+#if D2_TARGET_SERVER
+// Redivivus (Clients.h): the client holding szCharName, found as IsCharacterNameFree finds it.
+BOOL __fastcall FindSeatByName(const char * szCharName, int32_t * pnClientNo, uint32_t * pnGameToken) {
+    BOOL bFound = FALSE;
+    int nBucket = (uint16_t)Fog::SMem::HashForName((char *)szCharName) & 0xff;
+    EnterCriticalSection(&gQServerClientByNameCs);
+    for (D2ClientStrc* pClient = QServerClientBucketByName[nBucket]; pClient; pClient = pClient->pNextInListByName) {
+      if (!Storm::Source::SSTR::SStrCmpI(pClient->szCharName, (char *)szCharName, sizeof(pClient->szCharName))) {
+        *pnClientNo = pClient->nClientNo;
+        *pnGameToken = pClient->pGame ? pClient->pGame->m_hashval : 0;
+        bFound = TRUE;
+        break;
+      }
+    }
+
+    LeaveCriticalSection(&gQServerClientByNameCs);
+    return bFound;
+}
+#endif
+
 // Appends an incoming save-data chunk to the client's in-progress save buffer. Looks up the client by nClientId in the QServer bucket table (under critical section), allocates pSaveGame on the first chunk, memcpys the chunk, advances nSaveOpenSize. When nSaveOpenSize reaches nTotalSize the save is complete: sets fClientFlags bit 3, runs PLAYERSAVE_CRC32MissileTable, and returns 1. Returns 0 if the QServer tables are uninitialised or the client is not found.
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001aa430

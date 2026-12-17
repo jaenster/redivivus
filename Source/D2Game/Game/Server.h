@@ -263,9 +263,12 @@ void __stdcall SetForcedGameSeed(uint32_t dwForcedSeed);
 // five and a half minutes); 0 restores 8192.
 void __stdcall SetServerSaveIntervalFrames(uint32_t nFrames);
 // How long an empty game is kept before QServerDispatchAndCleanup destroys it, in milliseconds
-// (300000); 0 restores 300000. The engine's other rule, which destroys at once an empty game 1500
-// to 7500 frames old, stays.
+// (300000); 0 restores 300000.
 void __stdcall SetServerEmptyGameIdleMs(uint32_t nMilliseconds);
+// Whether QServerDispatchAndCleanup keeps its other rule, which destroys at once an empty game 1500
+// to 7500 frames old (one to five minutes): on, as 1.14d, until a host turns it off; off, the idle
+// time alone closes an empty game.
+void __stdcall SetServerYoungGameRule(BOOL bOn);
 // Why the engine refused a join, as the host's hook hears it: below 0x100 the reason of the 0xB4
 // the client was sent (ServerCmd::SendConnectionRefused); from 0x100 the game logon's check that
 // failed (IsValidChecks), after which the client is sent nothing.
@@ -283,6 +286,18 @@ enum eServerJoinRefusal {
 // the name it sent (null likewise) and the reason. Called on the thread that refused the join.
 typedef void (__fastcall * ServerJoinRefusedHook)(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason);
 extern ServerJoinRefusedHook gpfnServerJoinRefusedHook;
+// A game logon asks for a name a client still holds. In 1.14d it is refused (NAME_IN_USE), and a
+// character that just left (its connection closed) cannot come back until the engine's timeout
+// ends the seat it left behind, a second or two later. The host's hook says whether the join is
+// one it vouches for (the realm issued it); then a seat whose connection is gone is ended as that
+// timeout ends it (ReleaseStaleSeat) and the logon goes on. A seat whose connection is still open
+// is never ended: that is a second login of a character being played. Null: refused, as 1.14d.
+typedef int32_t (__fastcall * ServerStaleSeatHook)(const char * szCharName);
+extern ServerStaleSeatHook gpfnServerStaleSeatHook;
+// Ends the seat szCharName holds when its client's connection is gone: DisconnectClient under the
+// game's lock, which saves the character and tells the others it left. Returns 1 when a seat was
+// ended, 0 when nobody holds the name, its connection is open, or its game is gone.
+BOOL __fastcall ReleaseStaleSeat(const char * szCharName);
 // Milliseconds until SrvProcessAllGames runs its next frame (0: due now), -1 before its first
 // call: the dedicated server's loop sleeps that long instead of a fixed time.
 int32_t __stdcall ServerMsToNextFrame();

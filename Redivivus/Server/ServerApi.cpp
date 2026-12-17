@@ -132,6 +132,7 @@ struct ServerState {
     ListenerConfig tListener = {4000, 0, false};
     uint32_t nSaveIntervalFrames = 0;  // 0: the engine's own
     uint32_t nEmptyGameIdleMs = 0;     // 0: the engine's own
+    bool bKeepYoungGames = false;      // true: the engine's young-game rule off
     bool bListen6 = false;             // listen_address "::": the IPv6 front too
     char * aszExtraArchives[RD_MAX_EXTRA_ARCHIVES] = {};
     uint32_t nExtraArchives = 0;
@@ -491,7 +492,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
         strcmp(pConfig->listen_address, "0.0.0.0") != 0) {
         return RD_ERR_UNSUPPORTED;
     }
-    if (pConfig->raw_stream > 1 || pConfig->save_interval_frames > 0x7fffffff ||
+    if (pConfig->raw_stream > 1 || pConfig->keep_young_games > 1 || pConfig->save_interval_frames > 0x7fffffff ||
         (pConfig->realm_size && pConfig->realm_size < RD_REALM_CALLBACKS_SIZE_V1)) {
         return RD_ERR_INVALID_ARGUMENT;
     }
@@ -521,6 +522,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     s.tListener.bRawStream = pConfig->raw_stream != 0;
     s.nSaveIntervalFrames = pConfig->save_interval_frames;
     s.nEmptyGameIdleMs = pConfig->empty_game_idle_ms;
+    s.bKeepYoungGames = pConfig->keep_young_games != 0;
     s.bListen6 = bListen6;
     s.nExtraArchives = pConfig->extra_archive_count;
     for (uint32_t i = 0; i < s.nExtraArchives; i++) {
@@ -576,6 +578,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_run(rd_server * pServer) {
     // What the config sets of what the engine has as constants, before the engine runs.
     GS::SetServerSaveIntervalFrames(s.nSaveIntervalFrames);
     GS::SetServerEmptyGameIdleMs(s.nEmptyGameIdleMs);
+    GS::SetServerYoungGameRule(!s.bKeepYoungGames);
     // The IPv6 front, which splices to the engine's IPv4 listener once that is up. Without IPv6
     // the server still runs, on IPv4.
     if (s.bListen6) {

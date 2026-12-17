@@ -557,6 +557,10 @@ static void MakeNewCharacter(void) {
  *          enter it, one more is refused before the realm is asked.
  *   chosen 1 game its creator made for 3 players (rd_game_params.max_players): 3 clients enter,
  *          a 4th is refused.
+ *   rejoin 1 client plays, drops its connection without leaving and logs on again at once, 30
+ *          times: the seat it left is ended for each new logon (release_stale_seat), none is
+ *          refused. rejoin-retail: the same without the callback, as the engine always was: a
+ *          logon right after the drop is refused (NAME_IN_USE) until the seat times out.
  * ------------------------------------------------------------------------------------- */
 #if defined(RD_TEST_CLIENT)
 #include <signal.h>
@@ -630,6 +634,7 @@ typedef struct Scenario {
     int bNoData;             /* the extra archive is missing: rd_server_run fails with RD_ERR_DATA */
     uint32_t nSeed;          /* every game's rd_game_params.seed; with raw_stream each client must
                               * be sent it in its act's 0x03 */
+    int nRejoin;             /* the rejoin scenarios (RejoinTick): 1 with release_stale_seat, 2 without */
 } Scenario;
 
 static const Scenario * gpScn;
@@ -1376,6 +1381,127 @@ static int32_t RD_CALL RefuseTick(void * pUser) {
     }
 }
 
+/* rejoin: the realm vouches for a join it issued. */
+static int gnRejoinAsked = 0;
+static int gnRejoinRefusedRounds = 0;
+
+static int32_t RD_CALL ScnReleaseStaleSeat(void * pUser, const char * szChar) {
+    TestClient * c = ClientByName(szChar);
+    (void)pUser;
+    gnRejoinAsked++;
+    return c && c->bAuthorised ? 1 : 0;
+}
+
+/* One client, gpScn->nRounds rounds: log on, enter, then close the connection without a leave and
+ * log on again at once. A refused logon (the server closes the connection) waits and tries again. */
+static int32_t RD_CALL RejoinTick(void * pUser) {
+    TestClient * c = &gaClients[0];
+    static time_t tStart = 0;
+    static int nDoneTicks = 0;
+    (void)pUser;
+    if (ElapsedSeconds(&tStart) > 200) {
+        fprintf(stderr, "FAIL [%s] stuck in state %d, round %d (%d enter, %d leave, %d refused)\n", gpScn->szName,
+            (int)c->eState, c->nRound, c->nEnter, c->nLeave, gnRefusals);
+        gnFailures++;
+        return 1;
+    }
+    if (gnScnPhase == 0) {
+        rd_game_params p;
+        memset(&p, 0, sizeof(p));
+        p.expansion = (gRealm.nCharStatus & RD_STATUS_EXPANSION) ? 1 : 0;
+        p.hardcore = (gRealm.nCharStatus & RD_STATUS_HARDCORE) ? 1 : 0;
+        p.ladder = (gRealm.nCharStatus & RD_STATUS_LADDER) ? 1 : 0;
+        p.name = "rejoin";
+        CHECK_EQ(rd_game_create(gpScnServer, &p, &gaScnGames[0]), RD_OK);
+        c->nGameIndex = 0;
+        c->nDelay = 0;
+        gnScnPhase = 1;
+        return 0;
+    }
+    c->nTicks++;
+    if (c->nSocket >= 0 && !ScnRead(c)) {
+        close(c->nSocket);
+        c->nSocket = -1;
+        if (c->eState == CS_WAIT_LOAD) {
+            /* refused: try the same round again a little later */
+            gnRejoinRefusedRounds++;
+            c->eState = CS_WAIT;
+            c->nTicks = 0;
+            c->nDelay = 50;
+            return 0;
+        }
+        fprintf(stderr, "FAIL [%s] dropped in state %d, round %d\n", gpScn->szName, (int)c->eState, c->nRound);
+        gnFailures++;
+        return 1;
+    }
+    switch (c->eState) {
+        case CS_WAIT:
+            if (c->nTicks >= c->nDelay) {
+                c->nIn = 0;
+                c->nGreeting = -1;
+                c->nFirstPacket = -1;
+                c->nSocket = ScnConnect(4000);
+                if (c->nSocket < 0) {
+                    fprintf(stderr, "FAIL [%s] connect: %s\n", gpScn->szName, strerror(errno));
+                    gnFailures++;
+                    return 1;
+                }
+                c->eState = CS_LOGON;
+                c->nTicks = 0;
+            }
+            return 0;
+        case CS_LOGON:
+            if (c->nTicks == 3) {
+                c->bAuthorised = 1;
+                c->nLoadsSeen = c->nLoad;
+                ScnSendLogon(c);
+                c->eState = CS_WAIT_LOAD;
+                c->nTicks = 0;
+            }
+            return 0;
+        case CS_WAIT_LOAD:
+            if (c->nLoad > c->nLoadsSeen) {
+                c->eState = CS_WAIT_CHAR;
+                c->nTicks = 0;
+            }
+            return 0;
+        case CS_WAIT_CHAR:
+            if (c->nTicks >= 25) {
+                const uint8_t aJoin[1] = {0x6b};
+                ScnSend(c, aJoin, 1);
+                c->eState = CS_WAIT_ENTER;
+                c->nTicks = 0;
+            }
+            return 0;
+        case CS_WAIT_ENTER:
+            if (c->nEnter > c->nRound) {
+                c->eState = CS_IN;
+                c->nTicks = 0;
+            }
+            return 0;
+        case CS_IN:
+            if (c->nTicks >= 25) {
+                /* gone without a word, and straight back: the time a client takes to ask the
+                 * realm for the join again, a few ticks, long enough for the server to see the
+                 * connection end and short of the engine's timeout of the seat */
+                close(c->nSocket);
+                c->nSocket = -1;
+                c->nRound++;
+                c->eState = c->nRound < gpScn->nRounds ? CS_WAIT : CS_DONE;
+                c->nTicks = 0;
+                c->nDelay = 8;
+            }
+            return 0;
+        default:
+            /* the last seat ends by the engine's own timeout */
+            if (c->nLeave < gpScn->nRounds && ++nDoneTicks < 1500) {
+                return 0;
+            }
+            CHECK_EQ(rd_game_close(gpScnServer, gaScnGames[0]), RD_OK);
+            return 1;
+    }
+}
+
 /* True when the 5-byte 0xB4 refusal with nReason is in what the client was sent (raw stream). */
 static int SawRefusal(const TestClient * c, uint32_t nReason) {
     size_t i;
@@ -1432,8 +1558,12 @@ static int RunScenario(const Scenario * pScn) {
     tRealm.on_player_enter = ScnEnter;
     tRealm.on_player_leave = ScnLeave;
     tRealm.on_game_close = ScnGameClose;
-    tRealm.on_tick = pScn->bRefuseProbe ? RefuseTick : ScnTick;
+    tRealm.on_tick = pScn->bRefuseProbe ? RefuseTick : pScn->nRejoin ? RejoinTick : ScnTick;
     tRealm.on_join_refused = ScnRefused;
+    if (pScn->nRejoin == 1) {
+        tRealm.release_stale_seat = ScnReleaseStaleSeat;
+        tConfig.keep_young_games = 1;  /* 30 rounds outlive 1500 frames: the game must stay */
+    }
     CHECK_EQ(rd_server_create(&tConfig, &tRealm, &gpScnServer), RD_OK);
     nResult = rd_server_run(gpScnServer);
     if (pScn->bNoData) {
@@ -1460,6 +1590,27 @@ static int RunScenario(const Scenario * pScn) {
             (unsigned)pScn->nIdleAfterMs);
         CHECK(fIdle >= pScn->nIdleMs && fIdle < pScn->nIdleMs + 2000);
         CHECK(fPlayed >= pScn->nIdleAfterMs && fPlayed < pScn->nIdleAfterMs + 2000);
+    }
+    if (pScn->nRejoin) {
+        const TestClient * c = &gaClients[0];
+        printf("[%s] %d drops and logons again at once: %d entered, %d refused and tried again, %d leaves, "
+               "release_stale_seat asked %d times\n", pScn->szName, pScn->nRounds, c->nEnter, gnRejoinRefusedRounds,
+            c->nLeave, gnRejoinAsked);
+        CHECK_EQ(c->eState, CS_DONE);
+        CHECK_EQ(c->nEnter, pScn->nRounds);
+        CHECK_EQ(c->nLeave, pScn->nRounds);
+        CHECK_EQ(gnRefusals, gnRejoinRefusedRounds);
+        if (pScn->nRejoin == 1) {
+            /* every seat left behind was ended for the next logon, none refused */
+            CHECK_EQ(gnRefusals, 0);
+            CHECK(gnRejoinAsked >= 1);
+        } else {
+            /* the engine as it shipped: logons right after a drop are refused */
+            CHECK(gnRefusals >= 1);
+            CHECK_EQ(gnRejoinAsked, 0);
+            CHECK(gnRefusals < 1 || gaRefusals[0].nReason == RD_JOIN_REFUSED_NAME_IN_USE);
+        }
+        return gnFailures ? 1 : 0;
     }
     if (pScn->bRefuseProbe) {
         const TestClient * c = &gaClients[1];
@@ -1631,6 +1782,12 @@ static void RunScenarios(void) {
         static const Scenario kNoArchive = {"noarchive", 0, 0, 1, 0, -1, 0, 0, 0, 0, 0, 0, 0, NULL, 0, 0,
             "rd-no-such-archive.mpq", 1};
         RunScenarioChild(&kNoArchive);
+    }
+    {
+        static const Scenario kRejoin = {"rejoin", 1, 1, 30, 0, -1, 1, 0, .nRejoin = 1};
+        static const Scenario kRejoinRetail = {"rejoin-retail", 1, 1, 10, 0, -1, 1, 0, .nRejoin = 2};
+        RunScenarioChild(&kRejoin);
+        RunScenarioChild(&kRejoinRetail);
     }
 }
 #endif
