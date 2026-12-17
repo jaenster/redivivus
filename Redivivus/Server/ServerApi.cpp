@@ -225,8 +225,7 @@ void FillGameInfo(const D2QServerGameStatsStrc & tStats, rd_game_info * pOutSize
     pOut->ladder = tStats.nLadder ? 1 : 0;
     pOut->players = tStats.nClientCount > 0 ? (uint32_t)tStats.nClientCount : 0;
     pOut->game_seconds = tStats.nGameFrameDiv100 > 0 ? (uint32_t)tStats.nGameFrameDiv100 * 4 : 0;
-    const GameEntry * pEntry = FindGame(pOut->game_id);
-    pOut->max_players = pEntry ? pEntry->nMaxPlayers : D2_MAX_PLAYERS;
+    pOut->max_players = GameMaxPlayers(pOut->game_id);
     const uint32_t nKnown = nInfoSize < sizeof(tInfo) ? nInfoSize : (uint32_t)sizeof(tInfo);
     memcpy(pOutSized, &tInfo, nKnown);
     if (nInfoSize > nKnown) {
@@ -341,10 +340,14 @@ void RegisterGame(rd_game_id nGameId, uint32_t nHashToken, uint32_t nMaxPlayers)
     }
 }
 
-bool GameIsFull(rd_game_id nGameId, uint32_t * pPlayers, uint32_t * pMaxPlayers) {
+uint32_t GameMaxPlayers(rd_game_id nGameId) {
     const GameEntry * pEntry = FindGame(nGameId);
+    return pEntry ? pEntry->nMaxPlayers : D2_MAX_PLAYERS;
+}
+
+bool GameIsFull(rd_game_id nGameId, uint32_t * pPlayers, uint32_t * pMaxPlayers) {
     *pPlayers = 0;
-    *pMaxPlayers = pEntry ? pEntry->nMaxPlayers : D2_MAX_PLAYERS;
+    *pMaxPlayers = GameMaxPlayers(nGameId);
     if (nGameId == 0 || nGameId > kServerGameSlots) {
         return false;
     }
