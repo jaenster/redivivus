@@ -24,6 +24,7 @@
 #include "Source/D2Game/Monster/Monster.h"
 #include "Source/D2Game/Player/Player.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #include <memory>
 #include <vector>
@@ -112,7 +113,7 @@ struct Choice {
 Choice Select(::SGAMEDATA * pGame, D2UnitStrc * pBaal, const Anchor & a) {
     Choice c;
     const POINT tBaal = Coords(pBaal);
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < D2_MAX_PLAYERS; i++) {
         D2UnitNodeStrc * pNode = pGame->pUnitNodes[i];
         if (!pNode || !Baal::IsUnitInRange(pBaal, (int *)pNode->pUnit)) {
             continue;
@@ -134,7 +135,7 @@ Choice Select(::SGAMEDATA * pGame, D2UnitStrc * pBaal, const Anchor & a) {
             c.nCount++;
         }
     }
-    for (D2UnitNodeStrc * pNode = pGame->pUnitNodes[8]; pNode; pNode = pNode->pPrev) {
+    for (D2UnitNodeStrc * pNode = pGame->pUnitNodes[D2_UNIT_NODES_GOOD]; pNode; pNode = pNode->pPrev) {
         if (V(pNode->pUnit->nAct) == V(pBaal->nAct)) {
             const int n = Risk(pBaal, pNode->pUnit, a);
             if (c.nScore < n) {
@@ -144,7 +145,7 @@ Choice Select(::SGAMEDATA * pGame, D2UnitStrc * pBaal, const Anchor & a) {
             c.nCount++;
         }
     }
-    for (D2UnitNodeStrc * pNode = pGame->pUnitNodes[9]; pNode; pNode = pNode->pPrev) {
+    for (D2UnitNodeStrc * pNode = pGame->pUnitNodes[D2_UNIT_NODES_NEUTRAL]; pNode; pNode = pNode->pPrev) {
         if (V(pNode->pUnit->nAct) == V(pBaal->nAct)) {
             const int n = Risk(pBaal, pNode->pUnit, a);
             if (c.nAltScore < n) {
@@ -709,16 +710,16 @@ TEST_CASE("quests: Baal AI with four candidates and monsters in the node tables"
 
     // A monster in table 8 (same act) is one more candidate, and beside Baal it outscores the far
     // players; one in table 9 beside Baal is the secondary the path test may swap in.
-    REQUIRE(f.Game()->pUnitNodes[8] == nullptr);
-    REQUIRE(f.Game()->pUnitNodes[9] == nullptr);
+    REQUIRE(f.Game()->pUnitNodes[D2_UNIT_NODES_GOOD] == nullptr);
+    REQUIRE(f.Game()->pUnitNodes[D2_UNIT_NODES_NEUTRAL] == nullptr);
     s.nDx = 12;
     D2UnitStrc * pM8 = SpawnAt(f, MonsterUnitSkeleton1, 15, 0, 0x5a001);
     D2UnitStrc * pM9 = SpawnAt(f, MonsterUnitSkeleton1, 12, 3, 0x5a002);
     REQUIRE((pM8 && pM9));
-    D2Game::GAME::Targets::AddNodeToTable(f.Game(), pM8, nullptr, 8);
-    D2Game::GAME::Targets::AddNodeToTable(f.Game(), pM9, nullptr, 9);
-    CHECK(V(pM8->nNodeTableIndex) == 8);
-    CHECK(V(pM9->nNodeTableIndex) == 9);
+    D2Game::GAME::Targets::AddNodeToTable(f.Game(), pM8, nullptr, D2_UNIT_NODES_GOOD);
+    D2Game::GAME::Targets::AddNodeToTable(f.Game(), pM9, nullptr, D2_UNIT_NODES_NEUTRAL);
+    CHECK(V(pM8->nNodeTableIndex) == D2_UNIT_NODES_GOOD);
+    CHECK(V(pM9->nNodeTableIndex) == D2_UNIT_NODES_NEUTRAL);
     t = RunThinks(f, s, 0x5b000, 16);
     CHECK(t.nMisfits == 0);
     // only the secondary left: the players far off, the table-9 monster within 5 of Baal, so the
@@ -727,8 +728,8 @@ TEST_CASE("quests: Baal AI with four candidates and monsters in the node tables"
     t = RunThinks(f, s, 0x5c000, 12);
     CHECK(t.nMisfits == 0);
     D2Game::GAME::Targets::UnitFreeUnitNodes(f.Game(), pM9);
-    CHECK(f.Game()->pUnitNodes[8] == nullptr);
-    CHECK(f.Game()->pUnitNodes[9] == nullptr);
+    CHECK(f.Game()->pUnitNodes[D2_UNIT_NODES_GOOD] == nullptr);
+    CHECK(f.Game()->pUnitNodes[D2_UNIT_NODES_NEUTRAL] == nullptr);
     f.Free(pM8);
     f.Free(pM9);
 }

@@ -15,6 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/Storm/H/stpl.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 // Forward declarations
 struct D2BitBufferStrc;
@@ -179,7 +180,7 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x00F0 */ struct D2MonsterRegionStrc * pMonsterRegion[1024];
     /* 0x10F0 */ struct D2ObjectControlStrc * pObjectControl;
     /* 0x10F4 */ struct D2QuestControlStrc * pQuestControl;
-    /* 0x10F8 */ struct D2UnitNodeStrc * pUnitNodes[10];
+    /* 0x10F8 */ struct D2UnitNodeStrc * pUnitNodes[D2_UNIT_NODE_LISTS]; // the players' lists, then the good and the neutral units' (D2MaxPlayers.h); the offsets after it are those of D2_MAX_PLAYERS 8
     /* 0x1120 */ struct D2UnitStrc * pUnitList[5][128]; // per unit type (player, monster, object, missile, item), 128 GUID hash buckets each; asm: memset/lea per type at +0x1120+type*0x200
     /* 0x1B20 */ struct D2UnitStrc * pWarpTileList;
     /* 0x1B24 */ uint32_t fUniqueSpawn[128];
@@ -232,7 +233,7 @@ namespace D2Client::GAME::Game {
 
 } // namespace D2Client::GAME::Game
 
-static_assert(sizeof(void*) != 4 || sizeof(::SGAMEDATA) == 0x1df4, "SGAMEDATA: the 32-bit layout must be the 0x1df4 bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(::SGAMEDATA) == 0x1df4 + 4 * (D2_MAX_PLAYERS - 8), "SGAMEDATA: the 32-bit layout must be the 0x1df4 bytes 1.14d allocates (and a list more per player past eight)");
 static_assert(sizeof(void*) != 4 || offsetof(::SGAMEDATA, m_linktoslot) == 4, "SGAMEDATA: the slot link sits at 4, the reuse lists' link offset");
 static_assert(sizeof(void*) != 4 || offsetof(::SGAMEDATA, m_linktofull) == 0xc, "SGAMEDATA: the full-list link sits at 0xc");
 static_assert(sizeof(void*) != 4 || offsetof(::SGAMEDATA, bUpdateStatsTick) - offsetof(::SGAMEDATA, nPathCount) == 0x48, "SGAMEDATA: the path counters and their sample count are one 0x48-byte block");

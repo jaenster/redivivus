@@ -149,6 +149,7 @@
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -2116,7 +2117,7 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
     }
 
     pAllocUnit->eUnitFlags |= UNITFLAG_INITSEEDSET;
-    pAllocUnit->nNodeTableIndex = 0xb;
+    pAllocUnit->nNodeTableIndex = D2_UNIT_NODES_NONE;
     uint32_t nUnitGUID;
     if (eUnitType == UNIT_MONSTER && bPlaceInRoom & 2) {
       nUnitGUID = pMonsterData;

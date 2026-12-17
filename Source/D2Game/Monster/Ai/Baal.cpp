@@ -20,6 +20,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Unwritten.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -139,7 +140,7 @@ static D2UnitStrc * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBest
     const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit2);
     const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit2);
     const eAct eUnitAct = pUnit2->nAct;
-    for (int nNodeListIdx = 0; nNodeListIdx < 8; ++nNodeListIdx) {
+    for (int nNodeListIdx = 0; nNodeListIdx < D2_MAX_PLAYERS; ++nNodeListIdx) {
       if (pNode) {
         if (!pNode->pUnit || UnitGetType(pNode->pUnit) != UNIT_PLAYER) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb3);

@@ -50,7 +50,7 @@ void __fastcall CreateUnitNode(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, s
 void __fastcall AddNodeToTable(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2NodeUnkownStrc * pNodeUnknown, int32_t nNodeTableIndex);
 // @sourcefile .\GAME\Targets.cpp
 void __fastcall UnitFreeUnitNodes(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// Unlinks and frees the D2UnitNodeStrc entry for pUnit from the game's pUnitNodes target table. Walks the doubly-linked node list for the unit's current nNodeTableIndex, patches predecessor/successor pointers (and updates the list head for tail-anchored tables, index >= 8), frees the node via FogServerMemory, then sets nNodeTableIndex to 0xB (sentinel = not in table). No-ops if pGame/pUnit is null, the unit type is not PLAYER or MONSTER, or index is already 0xB.
+// Unlinks and frees the D2UnitNodeStrc entry for pUnit from the game's pUnitNodes target table. Walks the doubly-linked node list for the unit's current nNodeTableIndex, patches predecessor/successor pointers (and updates the list head for tail-anchored tables, index >= D2_MAX_PLAYERS), frees the node via FogServerMemory, then sets nNodeTableIndex to D2_UNIT_NODES_NONE (0xB at eight players: not in a table). No-ops if pGame/pUnit is null, the unit type is not PLAYER or MONSTER, or the unit is in no table already.
 // @sourcefile .\GAME\Targets.cpp
 void __fastcall MonsterFreeUnitNodes(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall FreeAllUnitNodes(::SGAMEDATA * pGame);
