@@ -635,6 +635,7 @@ typedef struct Scenario {
     uint32_t nSeed;          /* every game's rd_game_params.seed; with raw_stream each client must
                               * be sent it in its act's 0x03 */
     int nRejoin;             /* the rejoin scenarios (RejoinTick): 1 with release_stale_seat, 2 without */
+    int bChat;               /* the chat scenario (ChatTick) */
 } Scenario;
 
 static const Scenario * gpScn;
@@ -1502,6 +1503,195 @@ static int32_t RD_CALL RejoinTick(void * pUser) {
     }
 }
 
+/* chat: the realm hears the players' lines, takes some (on_player_chat) and answers
+ * (rd_player_message). */
+static int gnChatHeard = 0;
+static int gnChatTaken = 0;
+static rd_result gnChatAnswer = RD_ERR_ENGINE;  /* rd_player_message from inside on_player_chat */
+static rd_player_info gtChatPlayer;             /* the first line's speaker; its strings copied below */
+static char gszChatName[RD_CHAR_NAME_MAX];
+static char gszChatAccount[RD_ACCOUNT_NAME_MAX];
+static char gaszChatText[4][64];
+static char gaszChatTo[4][RD_CHAR_NAME_MAX];
+
+static int32_t RD_CALL ScnChat(void * pUser, const rd_player_info * p, const char * szText, const char * szTo) {
+    (void)pUser;
+    if (!ClientByName(p->char_name)) {
+        return 0;
+    }
+    if (gnChatHeard == 0) {
+        gtChatPlayer = *p;
+        CopyName(gszChatName, sizeof(gszChatName), p->char_name);
+        CopyName(gszChatAccount, sizeof(gszChatAccount), p->account_name);
+    }
+    if (gnChatHeard < 4) {
+        CopyName(gaszChatText[gnChatHeard], sizeof(gaszChatText[0]), szText);
+        CopyName(gaszChatTo[gnChatHeard], sizeof(gaszChatTo[0]), szTo);
+    }
+    gnChatHeard++;
+    if (strcmp(szTo, "rdvs") == 0 || strncmp(szText, "@rdvs", 5) == 0) {
+        gnChatTaken++;
+        gnChatAnswer = rd_player_message(gpScnServer, p->char_name, NULL, "the report is in");
+        return 1;
+    }
+    return 0;
+}
+
+/* The 0x26 carrying szText in what the client was sent (raw stream: [0x26][type][language]
+ * [subtype][unit id, 4][colour][name colour][name, NUL][text, NUL]): its type, -1 when none.
+ * szFrom (16 bytes) gets its name, pnColour its colour. */
+static int SawChat(const TestClient * c, const char * szText, char * szFrom, int * pnColour) {
+    const size_t nText = strlen(szText) + 1;
+    size_t j;
+    for (j = 0; j + 11 < c->nIn; j++) {
+        const uint8_t * p = c->aIn + j;
+        const size_t nRoom = c->nIn - j - 10;
+        const size_t nName = strnlen((const char *)p + 10, nRoom < 16 ? nRoom : 16);
+        if (p[0] != 0x26 || nName == 16 || j + 10 + nName + 1 + nText > c->nIn) {
+            continue;
+        }
+        if (memcmp(p + 10 + nName + 1, szText, nText) == 0) {
+            if (szFrom) {
+                memset(szFrom, 0, 16);
+                memcpy(szFrom, p + 10, nName);
+            }
+            if (pnColour) {
+                *pnColour = p[8];
+            }
+            return p[1];
+        }
+    }
+    return -1;
+}
+
+static int StreamHas(const TestClient * c, const char * sz) {
+    const size_t n = strlen(sz);
+    size_t j;
+    for (j = 0; j + n <= c->nIn; j++) {
+        if (memcmp(c->aIn + j, sz, n) == 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* A 0x15 chat line: [0x15][type 1][locale 0][text, NUL][whisper target, NUL][0] (the size rule
+ * reads a third byte: docs/packets.md). */
+static void SendChatLine(TestClient * c, const char * szText, const char * szTo) {
+    uint8_t a[300];
+    const size_t nText = strlen(szText) + 1, nTo = strlen(szTo) + 1;
+    a[0] = 0x15;
+    a[1] = 1;
+    a[2] = 0;
+    memcpy(a + 3, szText, nText);
+    memcpy(a + 3 + nText, szTo, nTo);
+    a[3 + nText + nTo] = 0;
+    ScnSend(c, a, 3 + nText + nTo + 1);
+}
+
+/* One client in one game: it says three lines (one to the game, a whisper to "rdvs", an @rdvs
+ * report), then the realm whispers to it; it leaves. */
+static int32_t RD_CALL ChatTick(void * pUser) {
+    TestClient * c = &gaClients[0];
+    static time_t tStart = 0;
+    static int nStage = 0;
+    (void)pUser;
+    if (ElapsedSeconds(&tStart) > 120) {
+        fprintf(stderr, "FAIL [%s] stuck in state %d, stage %d\n", gpScn->szName, (int)c->eState, nStage);
+        gnFailures++;
+        return 1;
+    }
+    if (gnScnPhase == 0) {
+        rd_game_params p;
+        memset(&p, 0, sizeof(p));
+        p.expansion = (gRealm.nCharStatus & RD_STATUS_EXPANSION) ? 1 : 0;
+        p.hardcore = (gRealm.nCharStatus & RD_STATUS_HARDCORE) ? 1 : 0;
+        p.ladder = (gRealm.nCharStatus & RD_STATUS_LADDER) ? 1 : 0;
+        p.name = "chat";
+        CHECK_EQ(rd_game_create(gpScnServer, &p, &gaScnGames[0]), RD_OK);
+        c->nGameIndex = 0;
+        gnScnPhase = 1;
+        return 0;
+    }
+    if (c->eState != CS_IN && c->eState != CS_WAIT_LEAVE) {
+        ScnStepClient(c, 0);
+        if (c->eState == CS_IN) {
+            c->nTicks = 0;
+        }
+        return 0;
+    }
+    c->nTicks++;
+    if (c->nSocket >= 0 && !ScnRead(c)) {
+        close(c->nSocket);
+        c->nSocket = -1;
+        if (c->eState != CS_WAIT_LEAVE) {  /* the leave closes it */
+            fprintf(stderr, "FAIL [%s] dropped at stage %d\n", gpScn->szName, nStage);
+            gnFailures++;
+            return 1;
+        }
+    }
+    if (c->eState == CS_WAIT_LEAVE) {
+        if (c->nLeave < 1) {
+            return 0;
+        }
+        CHECK_EQ(rd_game_close(gpScnServer, gaScnGames[0]), RD_OK);
+        return 1;
+    }
+    if (nStage == 0 && c->nTicks >= 25) {
+        /* what the client was sent from here on */
+        c->nIn = 0;
+        CHECK_EQ(rd_player_message(gpScnServer, c->szName, NULL, NULL), RD_ERR_INVALID_ARGUMENT);
+        CHECK_EQ(rd_player_message(gpScnServer, "Nobody", NULL, "x"), RD_ERR_NOT_FOUND);
+        CHECK_EQ(rd_player_message(gpScnServer, c->szName, "a name too long for one", "x"), RD_ERR_INVALID_ARGUMENT);
+        SendChatLine(c, "hello all", "");
+        SendChatLine(c, "a whisper for the team", "rdvs");
+        SendChatLine(c, "@rdvs the report", "");
+        nStage = 1;
+        c->nTicks = 0;
+    } else if (nStage == 1 && c->nTicks >= 25) {
+        char szFrom[17];
+        int nColour = -1;
+        CHECK_EQ(gnChatHeard, 3);
+        CHECK_EQ(gnChatTaken, 2);
+        CHECK_EQ(gnChatAnswer, RD_OK);
+        CHECK(strcmp(gszChatName, c->szName) == 0);
+        CHECK(strcmp(gszChatAccount, c->szAccount) == 0);
+        CHECK_EQ(gtChatPlayer.game_id, gaScnGames[0]);
+        CHECK_EQ(gtChatPlayer.char_class, gRealm.nCharClass);
+        CHECK(gtChatPlayer.char_level >= 1);
+        CHECK_EQ(gtChatPlayer.act, 0);
+        CHECK_EQ(gtChatPlayer.area, 1);  /* the Rogue Encampment */
+        CHECK(strcmp(gaszChatText[0], "hello all") == 0 && strcmp(gaszChatTo[0], "") == 0);
+        CHECK(strcmp(gaszChatText[1], "a whisper for the team") == 0 && strcmp(gaszChatTo[1], "rdvs") == 0);
+        CHECK(strcmp(gaszChatText[2], "@rdvs the report") == 0 && strcmp(gaszChatTo[2], "") == 0);
+        /* the line to the game came back as the game's chat; the taken ones never went out (no
+         * line, no "rdvs is not in game"), and their answer came as a gold game message */
+        CHECK_EQ(SawChat(c, "hello all", szFrom, NULL), 1);
+        CHECK(strcmp(szFrom, c->szName) == 0);
+        CHECK(!StreamHas(c, "the team"));
+        CHECK(!StreamHas(c, "rdvs"));
+        CHECK_EQ(SawChat(c, "the report is in", szFrom, &nColour), 4);
+        CHECK_EQ(nColour, 4);
+        CHECK(strcmp(szFrom, "") == 0);
+        CHECK_EQ(rd_player_message(gpScnServer, c->szName, "rdvs", "seen, thanks"), RD_OK);
+        nStage = 2;
+        c->nTicks = 0;
+    } else if (nStage == 2 && c->nTicks >= 25) {
+        char szFrom[17];
+        CHECK_EQ(SawChat(c, "seen, thanks", szFrom, NULL), 2);  /* a whisper */
+        CHECK(strcmp(szFrom, "rdvs") == 0);
+        printf("[%s] %d lines heard, %d taken and answered; area %u of act %u\n", gpScn->szName, gnChatHeard,
+            gnChatTaken, (unsigned)gtChatPlayer.area, (unsigned)gtChatPlayer.act);
+        {
+            const uint8_t aLeave[1] = {0x69};
+            ScnSend(c, aLeave, 1);
+        }
+        c->eState = CS_WAIT_LEAVE;
+        nStage = 3;
+    }
+    return 0;
+}
+
 /* True when the 5-byte 0xB4 refusal with nReason is in what the client was sent (raw stream). */
 static int SawRefusal(const TestClient * c, uint32_t nReason) {
     size_t i;
@@ -1558,8 +1748,11 @@ static int RunScenario(const Scenario * pScn) {
     tRealm.on_player_enter = ScnEnter;
     tRealm.on_player_leave = ScnLeave;
     tRealm.on_game_close = ScnGameClose;
-    tRealm.on_tick = pScn->bRefuseProbe ? RefuseTick : pScn->nRejoin ? RejoinTick : ScnTick;
+    tRealm.on_tick = pScn->bRefuseProbe ? RefuseTick : pScn->nRejoin ? RejoinTick : pScn->bChat ? ChatTick : ScnTick;
     tRealm.on_join_refused = ScnRefused;
+    if (pScn->bChat) {
+        tRealm.on_player_chat = ScnChat;
+    }
     if (pScn->nRejoin == 1) {
         tRealm.release_stale_seat = ScnReleaseStaleSeat;
         tConfig.keep_young_games = 1;  /* 30 rounds outlive 1500 frames: the game must stay */
@@ -1590,6 +1783,12 @@ static int RunScenario(const Scenario * pScn) {
             (unsigned)pScn->nIdleAfterMs);
         CHECK(fIdle >= pScn->nIdleMs && fIdle < pScn->nIdleMs + 2000);
         CHECK(fPlayed >= pScn->nIdleAfterMs && fPlayed < pScn->nIdleAfterMs + 2000);
+    }
+    if (pScn->bChat) {
+        CHECK_EQ(gaClients[0].nEnter, 1);
+        CHECK_EQ(gaClients[0].nLeave, 1);
+        CHECK_EQ(gnChatHeard, 3);
+        return gnFailures ? 1 : 0;
     }
     if (pScn->nRejoin) {
         const TestClient * c = &gaClients[0];
@@ -1789,6 +1988,11 @@ static void RunScenarios(void) {
         RunScenarioChild(&kRejoin);
         RunScenarioChild(&kRejoinRetail);
     }
+    {
+        /* chat: the realm hears and answers the players (a raw stream, read for its 0x26s) */
+        static const Scenario kChat = {"chat", 1, 1, 1, 0, -1, 1, 0, .bChat = 1};
+        RunScenarioChild(&kChat);
+    }
 }
 #endif
 
@@ -1915,6 +2119,7 @@ int main(void) {
     CHECK_EQ(rd_game_create_ex(pServer, &tParams, (uint32_t)RD_GAME_PARAMS_SIZE_V1 - 1, &nGame), RD_ERR_INVALID_ARGUMENT);
     CHECK_EQ(rd_game_list(pServer, NULL, 0), 0);
     CHECK_EQ(rd_player_kick(pServer, "Nobody"), RD_ERR_WRONG_THREAD);
+    CHECK_EQ(rd_player_message(pServer, "Nobody", NULL, "x"), RD_ERR_WRONG_THREAD);
     CHECK_EQ(rd_server_set_empty_game_idle(pServer, 1000), RD_ERR_WRONG_THREAD);
     {
         rd_server_stats tStats;

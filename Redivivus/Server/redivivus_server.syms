@@ -21,3 +21,4 @@ rd_game_get_ex
 rd_character_deliver
 rd_character_refuse
 rd_player_kick
+rd_player_message

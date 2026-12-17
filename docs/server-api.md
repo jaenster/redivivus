@@ -142,6 +142,7 @@ two players). Forced, none wait; 25.0 frames a second and CPU 0.2% either way.
 | A ladder standing after a save | `on_ladder_update` | |
 | A game ended (empty for `empty_game_idle_ms`, or `rd_game_close`) | `on_game_close` | |
 | The engine refused a join, at any stage | `on_join_refused` | |
+| A player's chat line, before anyone hears it | `on_player_chat` | 1 to take the line (nobody hears it), 0 to let it go on |
 | Every pass of the server loop (10-40 ms) | `on_tick` | nonzero to stop |
 
 A game's id is the engine's 16-bit server token: what `rd_game_create` returns, what the client
@@ -177,6 +178,15 @@ the config carries it. `realm_size` in `rd_server_config` is `sizeof(rd_realm_ca
 host was built (`rd_server_config_init` sets it); the library reads the table that far and takes
 the callbacks past it as NULL. A host built against the first header has no `realm_size` in its
 config, and gets the first release's table (`RD_REALM_CALLBACKS_SIZE_V1`, through `on_tick`).
+
+**Chat.** `on_player_chat` hears every line a player says, a line to the game (`whisper_to` "")
+or a whisper, once the engine checked it (D2Game `ReceiveChatMessage`) and before anyone hears it,
+with the player's act and area in `rd_player_info` (the other notifications leave them 0).
+Returning 1 takes the line: nobody hears it, and a whisper to a name nobody plays gets no "not in
+game". `rd_player_message(char_name, from, text)` shows a player a line, on the server thread
+(inside `on_player_chat` too): a game message in gold with `from` NULL, else a whisper from that
+name, which the player can answer with /w. The engine calls `gpfnServerChatHook`, declared in the
+server build only.
 
 A game takes the engine's limit of players (eight; a build with `D2_MAX_PLAYERS` set holds more,
 see `Source/D2Headers/D2MaxPlayers.h`) unless its creator chose fewer: `rd_game_create_ex` reads
@@ -252,6 +262,7 @@ waits for the first instead of joining its servers.
 | seven | 7, 14 | port 4123, `raw_stream`, no limit, every game of seed 0x5EED1234 | an 8th game is refused, nothing listens on 4000, the same hop, the `0xAF00` greeting and the packets unframed; `rd_game_info.seed` is the seed and every client is sent it in act 1's 0x03 (the other scenarios' games report a rolled seed) |
 | tuned | 1, 2 | `listen_address` `"::"`, `extra_archives` {d2char.mpq} (opened at 6000), `save_interval_frames` 25, `empty_game_idle_ms` 4000, no limit | the second client joins over IPv6 (::1); each client is saved (or found unchanged) about once a second while it plays (the other scenarios, on the engine's 8192 frames, never save mid-game); a game nobody joins closes 4 s after its creation, and the played one 1 s after its last leave, by `rd_server_set_empty_game_idle(1000)` |
 | refuse | 2, 2 | `raw_stream`, no limit | a logon for a game that does not exist reaches `on_join_refused` as 0x105 with no account, and the client is sent 0xB4 6 and disconnected; an expansion character admitted into a classic game is refused after its load with 0xB4 0x18, which the client receives and `on_join_refused` reports with its account; no other scenario has a refusal |
+| chat | 1, 1 | `raw_stream`, no limit | `on_player_chat` hears a line to the game, a whisper to "rdvs" and an "@rdvs" line with the speaker's account, act 0 and area 1; the realm takes the last two, which never reach the client (no "not in game" either), and answers from inside the callback with `rd_player_message`, which the client receives as a gold game message; a whisper from "rdvs" arrives as type 2 |
 | noarchive | 0, 0 | an extra archive that does not exist | `rd_server_run` returns `RD_ERR_DATA` |
 
 Every client of `two` and `seven` must enter both its games and leave them with a save, none

@@ -195,6 +195,13 @@ typedef struct rd_player_info {
     uint32_t char_level;       /* 0 when the player never got a unit (left while loading) */
     uint32_t char_status;      /* RD_STATUS_* bits */
     uint64_t experience;       /* 0 where the engine does not report it */
+    /* Where the player is: the act (0 for Act I) and the area (the level's id in Levels.txt,
+     * 1 the Rogue Encampment). Set in on_player_chat only; 0 in the other notifications. They
+     * came after the first release, so read them only there: a library older than this header
+     * never calls on_player_chat, and its other notifications pass a struct that ends before
+     * them. */
+    uint32_t act;
+    uint32_t area;
 } rd_player_info;
 
 /* A game ended: the engine destroyed it (it emptied and timed out, or rd_game_close). */
@@ -304,6 +311,14 @@ typedef struct rd_realm_callbacks {
      * connection is still open: that is the character being played, and its second login is
      * refused. Server thread, during the logon: answer from what the host knows. */
     int32_t (RD_CALL * release_stale_seat)(void * user, const char * char_name);
+
+    /* A player said something: a line to the game (whisper_to "") or a whisper to whisper_to,
+     * after the engine checked it and before anyone hears it. player carries the act and the
+     * area. Return 1 to take the line: nobody hears it, and a whisper to a name nobody plays
+     * gets no "not in game" (answer with rd_player_message). 0: the game delivers it as
+     * always. Server thread, inside the game's frame: no waiting here. */
+    int32_t (RD_CALL * on_player_chat)(void * user, const rd_player_info * player, const char * text,
+                                       const char * whisper_to);
 } rd_realm_callbacks;
 
 /* The size of rd_realm_callbacks as the first release of RD_SERVER_API_VERSION 1 had it,
@@ -603,6 +618,14 @@ RD_SERVER_API rd_result RD_CALL rd_character_refuse(rd_server * server, rd_reque
 /* Disconnects the player playing char_name, in whatever game it is (saving it first, as a
  * leave does). RD_ERR_NOT_FOUND when nobody plays it here. [server thread] */
 RD_SERVER_API rd_result RD_CALL rd_player_kick(rd_server * server, const char * char_name);
+
+/* Shows the player playing char_name one line in its chat. from NULL or "": a game message, in
+ * gold, with no name before it. Otherwise a whisper from that name (at most 15 characters),
+ * which the player can answer with /w (and on_player_chat hears the answer). text is cut at
+ * 255 bytes. RD_ERR_NOT_FOUND when nobody plays it here (or its client is not in a game yet).
+ * Allowed inside on_player_chat. [server thread] */
+RD_SERVER_API rd_result RD_CALL rd_player_message(rd_server * server, const char * char_name, const char * from,
+                                                  const char * text);
 
 #ifdef __cplusplus
 }  /* extern "C" */

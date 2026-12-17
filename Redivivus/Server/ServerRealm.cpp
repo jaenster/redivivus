@@ -24,9 +24,13 @@
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"  // the realm table, filed under D2Client
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
+#include "Source/D2Common/Dungeon/Dungeon.h"
+#include "Source/D2Common/Stats/StatsEx.h"
+#include "Source/D2Common/Units/Units.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/Server.h"
 #include "Source/D2Game/Game/Server/ServerCmd.h"
+#include "Source/D2Game/Unit/SUnit.h"
 #include "Source/D2Net/D2Net.h"
 #include "Redivivus/Server/ServerInternal.h"
 
@@ -555,6 +559,36 @@ static int32_t __fastcall StaleSeat(const char * szCharName) {
     return bRelease;
 }
 
+// The engine's chat hook (Server.h): a player's line, before anyone hears it.
+static int32_t __fastcall Chat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const char * szText, const char * szWhisperTo) {
+    const rd_realm_callbacks & r = Realm();
+    D2ClientStrc * pClient = r.on_player_chat ? D2Game::UNIT::SUnit::UnitGetClient(pUnit, (char *)__FILE__, __LINE__) : nullptr;
+    if (!pClient) {
+        return 0;
+    }
+    char szName[RD_CHAR_NAME_MAX];
+    CopyField(szName, sizeof(szName), pClient->szCharName);
+    const rd_game_id nGameId = pGame ? pGame->nServerToken : 0;
+    AccountName tAccount;
+    {
+        LockGuard tLock(gRealmLock);
+        const Session * s = FindSessionByCookie(pClient->dwPlayerData);
+        CopyField(tAccount.sz, sizeof(tAccount.sz), s ? s->szAccount : "");
+    }
+    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    rd_player_info t;
+    memset(&t, 0, sizeof(t));
+    t.game_id = nGameId;
+    t.char_name = szName;
+    t.account_name = tAccount.sz;
+    t.char_class = pClient->nClass;
+    t.char_level = (uint32_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    t.char_status = pClient->nCharacterStatus;
+    t.act = pClient->nAct;
+    t.area = pRoom ? (uint32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
+    return r.on_player_chat(r.user, &t, Str(szText), Str(szWhisperTo)) ? 1 : 0;
+}
+
 void CloseRefusedLogons() {
     const uint32_t n = gnRefusedLogons;
     gnRefusedLogons = 0;
@@ -582,6 +616,7 @@ D2BattleNetEventCallbackTable * BuildRealmTable() {
     // Not a slot of the table, but the realm's to hear: the engine's refusals.
     GS::gpfnServerJoinRefusedHook = &JoinRefused;
     GS::gpfnServerStaleSeatHook = &StaleSeat;
+    GS::gpfnServerChatHook = &Chat;
     return &sTable;
 }
 

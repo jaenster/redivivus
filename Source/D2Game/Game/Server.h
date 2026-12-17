@@ -298,6 +298,12 @@ extern ServerStaleSeatHook gpfnServerStaleSeatHook;
 // game's lock, which saves the character and tells the others it left. Returns 1 when a seat was
 // ended, 0 when nobody holds the name, its connection is open, or its game is gone.
 BOOL __fastcall ReleaseStaleSeat(const char * szCharName);
+// A player's chat line, as ReceiveChatMessage has checked it and before anyone hears it: the
+// game, the speaker's unit, the line and the whisper's target ("" for a line to the game).
+// Nonzero: the host took the line and nobody hears it. Null: every line goes on, as 1.14d.
+typedef int32_t (__fastcall * ServerChatHook)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const char * szText,
+                                              const char * szWhisperTo);
+extern ServerChatHook gpfnServerChatHook;
 // Milliseconds until SrvProcessAllGames runs its next frame (0: due now), -1 before its first
 // call: the dedicated server's loop sleeps that long instead of a fixed time.
 int32_t __stdcall ServerMsToNextFrame();

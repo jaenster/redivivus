@@ -26,7 +26,11 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
+#include "Source/D2Game/D2Game.h"  // D2SCmdChatStartStrc
+#include "Source/D2Game/Game/Clients.h"
+#include "Source/D2Game/Game/SCmd.h"
 #include "Source/D2Game/Game/Server.h"
+#include "Source/D2Net/D2Net.h"
 #include "Source/Fog/Fog.h"  // D2MemoryManagerStrc
 #include "Source/D2Headers/D2MaxPlayers.h"
 #include "Redivivus/Server/ServerInternal.h"
@@ -910,6 +914,50 @@ RD_SERVER_API rd_result RD_CALL rd_player_kick(rd_server * pServer, const char *
     char szName[RD_CHAR_NAME_MAX];
     CopyField(szName, sizeof(szName), szCharName);
     return GS::QServerDisconnectClientByName(szName, 0) ? RD_OK : RD_ERR_NOT_FOUND;
+}
+
+RD_SERVER_API rd_result RD_CALL rd_player_message(rd_server * pServer, const char * szCharName, const char * szFrom,
+                                                  const char * szText) {
+    if (!IsServer(pServer) || !szCharName || !*szCharName || strlen(szCharName) >= RD_CHAR_NAME_MAX || !szText ||
+        (szFrom && strlen(szFrom) >= RD_CHAR_NAME_MAX)) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (!OnServerThread()) {
+        return RD_ERR_WRONG_THREAD;
+    }
+    char szName[RD_CHAR_NAME_MAX];
+    CopyField(szName, sizeof(szName), szCharName);
+    const int32_t nClientId = D2Game::GAME::Clients::GetClientId(szName);
+    const uint32_t nToken = nClientId ? D2Net::Game::Server::QServerGetClientGameToken((uint32_t)nClientId) : 0;
+    // The game's lock is the engine's critical section, which the thread may hold already (a call
+    // from on_player_chat, inside the game's frame): it takes it again.
+    ::SGAMEDATA * pGame = nToken ? GS::QServerFindAndLockGame(nToken) : nullptr;
+    if (!pGame) {
+        return RD_ERR_NOT_FOUND;
+    }
+    D2ClientStrc * pClient = D2Game::GAME::Clients::GetClientFromGmeByClientId(pGame, nClientId);
+    if (!pClient || pClient->ConnectionState != 4) {  // 4: in the game, its unit placed
+        GS::Unlock(pGame);
+        return RD_ERR_NOT_FOUND;
+    }
+    // The 0x26 as the engine builds its own: a game message (type 4, here in gold) as
+    // ChatBroadcastMessageToAllClients sends one, a whisper (type 2) as ReceiveChatMessage
+    // passes one on.
+    D2SCmdChatStartStrc tPacket;
+    memset(&tPacket, 0, sizeof(tPacket));
+    tPacket.nPacketId = 0x26;
+    if (szFrom && *szFrom) {
+        tPacket.nMessageType = 2;
+        tPacket.nMsgSubType = 2;
+        CopyField(tPacket.szName, sizeof(tPacket.szName), szFrom);
+    } else {
+        tPacket.nMessageType = 4;
+        tPacket.nMessageColor = 4;  // gold
+    }
+    CopyField(tPacket.szMessage, sizeof(tPacket.szMessage), szText);
+    D2Game::GAME::SCmd::SendChatStart(pClient, &tPacket);
+    GS::Unlock(pGame);
+    return RD_OK;
 }
 
 }  // extern "C"

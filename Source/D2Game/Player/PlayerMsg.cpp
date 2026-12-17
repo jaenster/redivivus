@@ -2462,6 +2462,13 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, D2Uni
     } else {
       return SERVERSTATUS_OK;
     }
+#if D2_TARGET_SERVER
+    // Redivivus (Server.h): the host hears the line first, and may take it.
+    if (GAME::Server::gpfnServerChatHook &&
+        GAME::Server::gpfnServerChatHook(pGame, pUnit, sChatMsg.szMessage, bIsWhisper ? sChatMsg.szTarget : "")) {
+      return SERVERSTATUS_OK;
+    }
+#endif
 
     memcpy(sPacket.szMessage, sChatMsg.szMessage, sizeof(sPacket.szMessage));
     sPacket.nLanguage = sChatMsg.nLocale;
