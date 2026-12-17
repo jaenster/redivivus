@@ -609,6 +609,9 @@ typedef struct TestClient {
     int nGreeting;       /* the greeting's second byte, -1 before it came */
     int nFirstPacket;    /* the first packet's id after the greeting, -1 before it came */
     int bDropped;        /* the server closed the connection while the client was playing */
+    int bSawJoin;        /* a 0x5B announcing it came (raw stream); its guild below */
+    char szJoinTag[5];
+    unsigned nJoinFlags;
 } TestClient;
 
 typedef struct Scenario {
@@ -753,6 +756,11 @@ static int32_t RD_CALL ScnValidate(void * pUser, const rd_join_request * r, rd_j
     }
     c->bAuthorised = 0;
     CopyName(g->account_name, sizeof(g->account_name), c->szAccount);
+    if (gpScn->bChat) {
+        /* the realm's guild for it: four characters, no NUL */
+        memcpy(g->guild_tag, "RDVS", 4);
+        g->guild_flags = 0x1234;
+    }
     return 1;
 }
 
@@ -968,6 +976,22 @@ static int ScnRead(TestClient * c) {
                 if (q[0] == 0x03 && q[1] == 0 && q[2] == (uint8_t)gpScn->nSeed && q[3] == (uint8_t)(gpScn->nSeed >> 8) &&
                     q[4] == (uint8_t)(gpScn->nSeed >> 16) && q[5] == (uint8_t)(gpScn->nSeed >> 24)) {
                     c->bSawSeed = 1;
+                }
+            }
+        } else if (gpScn && gpScn->bRaw) {
+            /* 0x5B the player joined: [0x5B][size, 2][unit id, 4][class][name, 16][level, 2]
+             * [party, 2][2][2][guild flags, 2][guild tag, NUL][guild name, NUL] */
+            size_t i;
+            const size_t nName = strlen(c->szName) + 1;
+            const size_t nFrom = c->nIn >= 0x26 ? c->nIn - 0x26 : 0;
+            c->nIn += (size_t)n;
+            for (i = nFrom; i + 0x27 <= c->nIn; i++) {
+                const uint8_t * q = c->aIn + i;
+                if (q[0] == 0x5b && memcmp(q + 8, c->szName, nName) == 0) {
+                    c->bSawJoin = 1;
+                    c->nJoinFlags = (unsigned)q[0x20] | ((unsigned)q[0x21] << 8);
+                    memcpy(c->szJoinTag, q + 0x22, 4);
+                    c->szJoinTag[4] = '\0';
                 }
             }
         } else {
@@ -1662,6 +1686,10 @@ static int32_t RD_CALL ChatTick(void * pUser) {
         CHECK(gtChatPlayer.char_level >= 1);
         CHECK_EQ(gtChatPlayer.act, 0);
         CHECK_EQ(gtChatPlayer.area, 1);  /* the Rogue Encampment */
+        /* the realm's guild, as every player in the game is told of it */
+        CHECK(c->bSawJoin);
+        CHECK(strcmp(c->szJoinTag, "RDVS") == 0);
+        CHECK_EQ(c->nJoinFlags, 0x1234u);
         CHECK(strcmp(gaszChatText[0], "hello all") == 0 && strcmp(gaszChatTo[0], "") == 0);
         CHECK(strcmp(gaszChatText[1], "a whisper for the team") == 0 && strcmp(gaszChatTo[1], "rdvs") == 0);
         CHECK(strcmp(gaszChatText[2], "@rdvs the report") == 0 && strcmp(gaszChatTo[2], "") == 0);
@@ -1681,8 +1709,9 @@ static int32_t RD_CALL ChatTick(void * pUser) {
         char szFrom[17];
         CHECK_EQ(SawChat(c, "seen, thanks", szFrom, NULL), 2);  /* a whisper */
         CHECK(strcmp(szFrom, "rdvs") == 0);
-        printf("[%s] %d lines heard, %d taken and answered; area %u of act %u\n", gpScn->szName, gnChatHeard,
-            gnChatTaken, (unsigned)gtChatPlayer.area, (unsigned)gtChatPlayer.act);
+        printf("[%s] %d lines heard, %d taken and answered; area %u of act %u; guild {%s} flags 0x%x\n",
+            gpScn->szName, gnChatHeard, gnChatTaken, (unsigned)gtChatPlayer.area, (unsigned)gtChatPlayer.act,
+            c->szJoinTag, c->nJoinFlags);
         {
             const uint8_t aLeave[1] = {0x69};
             ScnSend(c, aLeave, 1);

@@ -304,6 +304,11 @@ BOOL __fastcall ReleaseStaleSeat(const char * szCharName);
 typedef int32_t (__fastcall * ServerChatHook)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const char * szText,
                                               const char * szWhisperTo);
 extern ServerChatHook gpfnServerChatHook;
+// A character from the realm loaded (LoadPlayerFromNetworkSave), before anyone in the game is told
+// of the player: the host may set the client's guild tag and flags. The save sets them only in the
+// format older than 1.10's (OldSaveGameLoadingPart); a 1.10+ save leaves them empty. Null: as 1.14d.
+typedef void (__fastcall * ServerGuildHook)(D2ClientStrc * pClient);
+extern ServerGuildHook gpfnServerGuildHook;
 // Milliseconds until SrvProcessAllGames runs its next frame (0: due now), -1 before its first
 // call: the dedicated server's loop sleeps that long instead of a fixed time.
 int32_t __stdcall ServerMsToNextFrame();

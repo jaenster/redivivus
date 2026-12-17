@@ -45,6 +45,8 @@ struct Session {
     uint32_t nAge;     // gnNextCookie when it was made: the oldest goes first when all are taken
     char szCharName[RD_CHAR_NAME_MAX];
     char szAccount[RD_ACCOUNT_NAME_MAX];
+    char aGuildTag[4];     // validate_join's guild_tag; all NUL: the save's
+    uint16_t nGuildFlags;  // validate_join's guild_flags; 0: the save's
 };
 
 // Joins in flight and players in games. Bounded: a join the engine drops before it creates
@@ -355,6 +357,8 @@ int __fastcall FindPlayerToken(char * szCharName, uint32_t nGameHash, int nGameT
         s->nGameId = tRequest.game_id;
         CopyField(s->szCharName, sizeof(s->szCharName), szCharName);
         CopyField(s->szAccount, sizeof(s->szAccount), tGrant.account_name);
+        memcpy(s->aGuildTag, tGrant.guild_tag, sizeof(s->aGuildTag));
+        s->nGuildFlags = tGrant.guild_flags;
     }
     if (pAccountOut) {
         memcpy(pAccountOut, tGrant.account_name, strlen(tGrant.account_name) + 1);
@@ -589,6 +593,28 @@ static int32_t __fastcall Chat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const ch
     return r.on_player_chat(r.user, &t, Str(szText), Str(szWhisperTo)) ? 1 : 0;
 }
 
+// The engine's guild hook (Server.h): the character loaded; the realm's tag and flags, if
+// validate_join gave them, go over what its save set.
+static void __fastcall Guild(D2ClientStrc * pClient) {
+    char aTag[4];
+    uint16_t nFlags = 0;
+    {
+        LockGuard tLock(gRealmLock);
+        const Session * s = pClient ? FindSessionByCookie(pClient->dwPlayerData) : nullptr;
+        if (!s) {
+            return;
+        }
+        memcpy(aTag, s->aGuildTag, sizeof(aTag));
+        nFlags = s->nGuildFlags;
+    }
+    if (aTag[0]) {
+        D2Game::GAME::Clients::SetGuildTag(pClient, aTag);
+    }
+    if (nFlags) {
+        D2Game::GAME::Clients::SetGuildFlags(pClient, (short)nFlags);
+    }
+}
+
 void CloseRefusedLogons() {
     const uint32_t n = gnRefusedLogons;
     gnRefusedLogons = 0;
@@ -617,6 +643,7 @@ D2BattleNetEventCallbackTable * BuildRealmTable() {
     GS::gpfnServerJoinRefusedHook = &JoinRefused;
     GS::gpfnServerStaleSeatHook = &StaleSeat;
     GS::gpfnServerChatHook = &Chat;
+    GS::gpfnServerGuildHook = &Guild;
     return &sTable;
 }
 

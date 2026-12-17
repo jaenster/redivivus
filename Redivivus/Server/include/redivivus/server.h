@@ -165,6 +165,17 @@ typedef struct rd_join_grant {
      * client and every later callback for this player (load, save, enter, leave) carries
      * it, so a host keys its characters by it. Zero-filled on entry. */
     char account_name[RD_ACCOUNT_NAME_MAX];
+
+    /* The character's guild as the realm knows it, which every player in the game is shown
+     * (the engine sends it with the player, 0x5B; the party screen draws "Name {TAG}"). Applied
+     * when the character loads, over what its save carries. guild_tag: up to 4 characters,
+     * NUL-padded; all NUL keeps the save's tag. guild_flags: the guild's flags word (which the
+     * 0x5B carries beside the tag); 0 keeps the save's. Zero-filled on entry.
+     * These came after the first release: the grant is the library's, so a host writes them
+     * only when rd_server_config_size() >= RD_SERVER_CONFIG_SIZE_V2 (an older library's grant
+     * ends at account_name). */
+    char guild_tag[4];
+    uint16_t guild_flags;
 } rd_join_grant;
 
 /* The engine wants a character's save: the client passed validate_join and is in the game,

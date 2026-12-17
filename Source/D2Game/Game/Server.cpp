@@ -495,6 +495,7 @@ void __stdcall SetServerYoungGameRule(BOOL bOn) {
 ServerJoinRefusedHook gpfnServerJoinRefusedHook = nullptr;
 ServerStaleSeatHook gpfnServerStaleSeatHook = nullptr;
 ServerChatHook gpfnServerChatHook = nullptr;
+ServerGuildHook gpfnServerGuildHook = nullptr;
 
 // Redivivus (Server.h): SrvProcessAllGames' frame clock, which it keeps in a static of its own.
 static uint32_t * gpnServerLastUpdateTick = nullptr;

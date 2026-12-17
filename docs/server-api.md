@@ -199,6 +199,15 @@ game". `rd_player_message(char_name, from, text)` shows a player a line, on the 
 name, which the player can answer with /w. The engine calls `gpfnServerChatHook`, declared in the
 server build only.
 
+**Guild.** `validate_join` may give the character's guild in `rd_join_grant` (`guild_tag`, up to
+four characters, and `guild_flags`): the library sets them on the client once the character
+loaded (D2Game `LoadPlayerFromNetworkSave`, `gpfnServerGuildHook`), before the game is told of the
+player, so the 0x5B every client gets carries them and the party screen shows `Name {TAG}`. All
+NUL and 0 keep what the save set; only a save older than 1.10's format sets any (1.14d's
+`OldSaveGameLoadingPart` is the one setter, so a guild hooked there never reaches a 1.10+
+character). The grant is the library's: a host writes these only when `rd_server_config_size()`
+is at least `RD_SERVER_CONFIG_SIZE_V2`.
+
 A game takes the engine's limit of players (eight; a build with `D2_MAX_PLAYERS` set holds more,
 see `Source/D2Headers/D2MaxPlayers.h`) unless its creator chose fewer: `rd_game_create_ex` reads
 `rd_game_params.max_players`, and a client that asks to join a game holding that many is refused
@@ -273,7 +282,7 @@ waits for the first instead of joining its servers.
 | seven | 7, 14 | port 4123, `raw_stream`, no limit, every game of seed 0x5EED1234 | an 8th game is refused, nothing listens on 4000, the same hop, the `0xAF00` greeting and the packets unframed; `rd_game_info.seed` is the seed and every client is sent it in act 1's 0x03 (the other scenarios' games report a rolled seed) |
 | tuned | 1, 2 | `listen_address` `"::"`, `extra_archives` {d2char.mpq} (opened at 6000), `save_interval_frames` 25, `empty_game_idle_ms` 4000, no limit | the second client joins over IPv6 (::1); each client is saved (or found unchanged) about once a second while it plays (the other scenarios, on the engine's 8192 frames, never save mid-game); a game nobody joins closes 4 s after its creation, and the played one 1 s after its last leave, by `rd_server_set_empty_game_idle(1000)` |
 | refuse | 2, 2 | `raw_stream`, no limit | a logon for a game that does not exist reaches `on_join_refused` as 0x105 with no account, and the client is sent 0xB4 6 and disconnected; an expansion character admitted into a classic game is refused after its load with 0xB4 0x18, which the client receives and `on_join_refused` reports with its account; no other scenario has a refusal |
-| chat | 1, 1 | `raw_stream`, no limit | `on_player_chat` hears a line to the game, a whisper to "rdvs" and an "@rdvs" line with the speaker's account, act 0 and area 1; the realm takes the last two, which never reach the client (no "not in game" either), and answers from inside the callback with `rd_player_message`, which the client receives as a gold game message; a whisper from "rdvs" arrives as type 2 |
+| chat | 1, 1 | `raw_stream`, no limit | `on_player_chat` hears a line to the game, a whisper to "rdvs" and an "@rdvs" line with the speaker's account, act 0 and area 1; the realm takes the last two, which never reach the client (no "not in game" either), and answers from inside the callback with `rd_player_message`, which the client receives as a gold game message; a whisper from "rdvs" arrives as type 2; the grant's guild "RDVS" and flags 0x1234 reach the client in its 0x5B |
 | halt | 0, 0 | `on_halt` | the engine's halt, called by the static test, reaches `on_halt` with its line, a report and where it came from (`redivivus_server_test+0x...`); the static library only |
 | noarchive | 0, 0 | an extra archive that does not exist | `rd_server_run` returns `RD_ERR_DATA` |
 
