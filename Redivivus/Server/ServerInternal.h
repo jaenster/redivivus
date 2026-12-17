@@ -95,6 +95,8 @@ void SetRunResult(rd_result nResult);
 void RegisterGame(rd_game_id nGameId, uint32_t nHashToken);
 void ForgetGame(rd_game_id nGameId);
 void ForgetAllGames();
+// The id of the game the engine keys by nHashToken, or 0.
+rd_game_id GameIdOfHashToken(uint32_t nHashToken);
 
 // The library's log, through the host's log callback (stdout without one). nLevel is RD_LOG_*;
 // LogInfo is Log(RD_LOG_INFO, ...).

@@ -266,6 +266,23 @@ void __stdcall SetServerSaveIntervalFrames(uint32_t nFrames);
 // (300000); 0 restores 300000. The engine's other rule, which destroys at once an empty game 1500
 // to 7500 frames old, stays.
 void __stdcall SetServerEmptyGameIdleMs(uint32_t nMilliseconds);
+// Why the engine refused a join, as the host's hook hears it: below 0x100 the reason of the 0xB4
+// the client was sent (ServerCmd::SendConnectionRefused); from 0x100 the game logon's check that
+// failed (IsValidChecks), after which the client is sent nothing.
+enum eServerJoinRefusal {
+    SERVER_JOIN_REFUSED_NAME_LENGTH = 0x101,       // the name is empty, or 16 characters or more
+    SERVER_JOIN_REFUSED_LANGUAGE = 0x102,          // a language code of 14 or more
+    SERVER_JOIN_REFUSED_CONNECTION_IN_USE = 0x103, // the connection already plays a character
+    SERVER_JOIN_REFUSED_NAME_IN_USE = 0x104,       // a character of that name is on the server
+    SERVER_JOIN_REFUSED_NO_GAME = 0x105,           // no game has the token
+    SERVER_JOIN_REFUSED_CLASS = 0x106,             // a class of 7 or more
+    SERVER_JOIN_REFUSED_NAME_CHARACTERS = 0x107,   // a character a name may not have
+    SERVER_JOIN_REFUSED_REALM = 0x108,             // the realm's fpFindPlayerToken said no
+};
+// The hook: the client, the game token it asked for (0 where the engine does not have it at hand),
+// the name it sent (null likewise) and the reason. Called on the thread that refused the join.
+typedef void (__fastcall * ServerJoinRefusedHook)(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason);
+extern ServerJoinRefusedHook gpfnServerJoinRefusedHook;
 #endif
 // PACKET RECEIVE ENTRY: Server processes incoming client packets.
 // Called from game loop (SP) or QServer thread (MP).

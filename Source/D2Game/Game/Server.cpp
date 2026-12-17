@@ -111,9 +111,12 @@ static int gnServerSaveIntervalFrames = 8192;
 static uint32_t gnServerEmptyGameIdleMs = 300000;
 #define SERVER_SAVE_INTERVAL_FRAMES gnServerSaveIntervalFrames
 #define SERVER_EMPTY_GAME_IDLE_MS gnServerEmptyGameIdleMs
+// IsValidChecks tells the host's hook which of its checks refused a game logon.
+#define SERVER_JOIN_REFUSED(nReason) sReportLogonRefused(nClientID, nGameToken, pPlayerName, nReason)
 #else
 #define SERVER_SAVE_INTERVAL_FRAMES 8192
 #define SERVER_EMPTY_GAME_IDLE_MS 300000
+#define SERVER_JOIN_REFUSED(nReason) ((void)0)
 #endif
 
 namespace D2Game::GAME::Server {
@@ -479,6 +482,15 @@ void __stdcall SetServerSaveIntervalFrames(uint32_t nFrames) {
 void __stdcall SetServerEmptyGameIdleMs(uint32_t nMilliseconds) {
     gnServerEmptyGameIdleMs = nMilliseconds ? nMilliseconds : 300000;
 }
+
+// Redivivus (Server.h): set by the dedicated server's host.
+ServerJoinRefusedHook gpfnServerJoinRefusedHook = nullptr;
+
+static void sReportLogonRefused(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason) {
+    if (gpfnServerJoinRefusedHook) {
+      gpfnServerJoinRefusedHook(nClientId, nGameToken, szCharName, nReason);
+    }
+}
 #endif
 
 // 1.14d mac: 001ac116
@@ -676,24 +688,31 @@ static uint32_t sStringCheckIfPlayerNameDoNotContainForbidenChars(char * szText,
 BOOL __fastcall IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t charClass, char * pPlayerName, uint32_t gameHash, char * byRef1, uint32_t * byRef2, uint8_t language, uint32_t * byRef3, uint32_t * byRef4, uint32_t * byRef5, uint32_t * byRef6, uint32_t dwParam) {
     char szExistingPlayerName[16];
     if (!SCmd::StringCheckIfStringLengthDoNotExceedSize(pPlayerName, 0x10)) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_NAME_LENGTH);
       return 0;
     }
     if (language >= 0xe) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_LANGUAGE);
       return 0;
     }
     if (!Clients::GetPlayerNameByClientId(nClientID, szExistingPlayerName)) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_CONNECTION_IN_USE);
       return 0;
     }
     if (!Clients::IsCharacterNameFree(pPlayerName, szExistingPlayerName)) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_NAME_IN_USE);
       return 0;
     }
     if (!IsTokenValid(nGameToken)) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_NO_GAME);
       return 0;
     }
     if (charClass >= 7) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_CLASS);
       return 0;
     }
     if (!sStringCheckIfPlayerNameDoNotContainForbidenChars(pPlayerName, 0x10)) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_NAME_CHARACTERS);
       return 0;
     }
     if (BattleNetServerService) {
@@ -704,6 +723,7 @@ BOOL __fastcall IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t ch
 
       /* Here is the bnetserver server asked how to see/find the players token */
       if (!BattleNetServerService->fpFindPlayerToken(pPlayerName, gameHash, (int)nGameToken, byRef1, (uint8_t*)byRef2, (uint8_t*)byRef3, (uint8_t*)byRef4, (uint8_t*)byRef5, (uint8_t*)byRef6)) {
+        SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_REALM);
         return 0;
       }
     }

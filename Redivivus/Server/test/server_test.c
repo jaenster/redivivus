@@ -567,6 +567,7 @@ typedef struct Scenario {
     uint32_t nIdleMs;        /* the config's empty_game_idle_ms; nonzero: a game nobody joins, and
                               * the played games are left to close by themselves */
     uint32_t nIdleAfterMs;   /* rd_server_set_empty_game_idle once every client left */
+    int bRefuseProbe;        /* the refuse scenario (RefuseTick) */
 } Scenario;
 
 static const Scenario * gpScn;
@@ -582,6 +583,17 @@ static rd_game_id gnScnIdleGame = 0;  /* the game nobody joins */
 static double gfScnIdleCreated = 0, gfScnIdleClosed = 0;
 static double gfScnLastLeave = 0, gfScnPlayedClosed = 0;
 static int gbScnIdleSet = 0;
+
+/* The refusals on_join_refused reported. */
+typedef struct Refusal {
+    rd_game_id nGame;
+    uint32_t nClient;
+    uint32_t nReason;
+    char szName[RD_CHAR_NAME_MAX];
+    char szAccount[RD_ACCOUNT_NAME_MAX];
+} Refusal;
+static Refusal gaRefusals[8];
+static int gnRefusals = 0;
 
 /* The game stream's Huffman code: Fog's table of code lengths, codes assigned longest first. */
 static const uint8_t kHuffLengths[256] = {
@@ -735,8 +747,25 @@ static void RD_CALL ScnRelease(void * pUser, rd_game_id nGame, const char * szCh
     (void)pUser;
     (void)szAccount;
     gnScnReleases++;
-    fprintf(stderr, "FAIL [%s] %s released from game %u\n", gpScn->szName, szChar, (unsigned)nGame);
-    gnFailures++;
+    if (!gpScn->bRefuseProbe) {
+        fprintf(stderr, "FAIL [%s] %s released from game %u\n", gpScn->szName, szChar, (unsigned)nGame);
+        gnFailures++;
+    }
+}
+
+static void RD_CALL ScnRefused(void * pUser, const rd_join_refusal * r) {
+    (void)pUser;
+    printf("[%s] refused: %s (account '%s') joining game %u, reason 0x%x\n", gpScn->szName, r->char_name,
+        r->account_name, (unsigned)r->game_id, (unsigned)r->reason);
+    if (gnRefusals < (int)(sizeof(gaRefusals) / sizeof(gaRefusals[0]))) {
+        Refusal * f = &gaRefusals[gnRefusals];
+        f->nGame = r->game_id;
+        f->nClient = r->client_id;
+        f->nReason = r->reason;
+        CopyName(f->szName, sizeof(f->szName), r->char_name);
+        CopyName(f->szAccount, sizeof(f->szAccount), r->account_name);
+    }
+    gnRefusals++;
 }
 
 static void RD_CALL ScnEnter(void * pUser, const rd_player_info * p) {
@@ -1056,6 +1085,104 @@ static int32_t RD_CALL ScnTick(void * pUser) {
     return 1;
 }
 
+/* refuse: a logon for a game that does not exist (refused by the logon's checks, which tell the
+ * client nothing), then an expansion character admitted by the realm into a classic game (refused
+ * after its load with a 0xB4). Both reach on_join_refused with the engine's reason. */
+static int gnRefuseStep = 0;
+
+static int32_t RD_CALL RefuseTick(void * pUser) {
+    TestClient * c;
+    static time_t tStart = 0;
+    (void)pUser;
+    if (ElapsedSeconds(&tStart) > 120) {
+        fprintf(stderr, "FAIL [%s] stuck at step %d (%d refusals)\n", gpScn->szName, gnRefuseStep, gnRefusals);
+        gnFailures++;
+        return 1;
+    }
+    if (gnScnPhase == 0) {
+        rd_game_params p;
+        memset(&p, 0, sizeof(p));
+        p.hardcore = (gRealm.nCharStatus & RD_STATUS_HARDCORE) ? 1 : 0;
+        p.ladder = (gRealm.nCharStatus & RD_STATUS_LADDER) ? 1 : 0;
+        p.name = "refusexp";
+        p.expansion = 1;
+        CHECK_EQ(rd_game_create(gpScnServer, &p, &gaScnGames[0]), RD_OK);
+        p.name = "refuseclassic";
+        p.expansion = 0;
+        CHECK_EQ(rd_game_create(gpScnServer, &p, &gaScnGames[1]), RD_OK);
+        gaScnGames[2] = gaScnGames[0] + 100;  /* no game has this id */
+        gaClients[0].nGameIndex = 2;
+        gaClients[1].nGameIndex = 1;
+        gnScnPhase = 1;
+        return 0;
+    }
+    c = &gaClients[gnRefuseStep < 3 ? 0 : 1];
+    c->nTicks++;
+    if (c->nSocket >= 0 && !ScnRead(c)) {
+        close(c->nSocket);
+        c->nSocket = -1;
+    }
+    switch (gnRefuseStep) {
+        case 0:
+        case 3:
+            c->nSocket = ScnConnect(4000);
+            CHECK(c->nSocket >= 0);
+            c->nTicks = 0;
+            gnRefuseStep++;
+            return 0;
+        case 1:
+        case 4:
+            if (c->nTicks == 3) {
+                c->bAuthorised = 1;
+                ScnSendLogon(c);
+                c->nTicks = 0;
+                gnRefuseStep++;
+            }
+            return 0;
+        case 2:
+            /* the logon's checks: no reply, the refusal is the only word of it */
+            if (gnRefusals >= 1 && c->nTicks > 10) {
+                close(c->nSocket);
+                c->nSocket = -1;
+                gnRefuseStep++;
+            }
+            return 0;
+        case 5:
+            if (c->nLoad && c->nTicks > 25) {
+                const uint8_t aJoin[1] = {0x6b};
+                ScnSend(c, aJoin, 1);
+                c->nTicks = 0;
+                gnRefuseStep++;
+            }
+            return 0;
+        case 6:
+            if (gnRefusals >= 2 && c->nTicks > 25) {
+                gnRefuseStep++;
+            }
+            return 0;
+        default:
+            if (c->nSocket >= 0) {
+                close(c->nSocket);
+                c->nSocket = -1;
+            }
+            CHECK_EQ(rd_game_close(gpScnServer, gaScnGames[0]), RD_OK);
+            CHECK_EQ(rd_game_close(gpScnServer, gaScnGames[1]), RD_OK);
+            return 1;
+    }
+}
+
+/* True when the 5-byte 0xB4 refusal with nReason is in what the client was sent (raw stream). */
+static int SawRefusal(const TestClient * c, uint32_t nReason) {
+    size_t i;
+    for (i = 0; i + 5 <= c->nIn; i++) {
+        if (c->aIn[i] == 0xb4 && c->aIn[i + 1] == (uint8_t)nReason && c->aIn[i + 2] == 0 && c->aIn[i + 3] == 0 &&
+            c->aIn[i + 4] == 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 static int RunScenario(const Scenario * pScn) {
     rd_server_config tConfig;
     rd_realm_callbacks tRealm;
@@ -1094,7 +1221,8 @@ static int RunScenario(const Scenario * pScn) {
     tRealm.on_player_enter = ScnEnter;
     tRealm.on_player_leave = ScnLeave;
     tRealm.on_game_close = ScnGameClose;
-    tRealm.on_tick = ScnTick;
+    tRealm.on_tick = pScn->bRefuseProbe ? RefuseTick : ScnTick;
+    tRealm.on_join_refused = ScnRefused;
     CHECK_EQ(rd_server_create(&tConfig, &tRealm, &gpScnServer), RD_OK);
     nResult = rd_server_run(gpScnServer);
     CHECK_EQ(nResult, RD_OK);
@@ -1112,6 +1240,29 @@ static int RunScenario(const Scenario * pScn) {
         CHECK(fIdle >= pScn->nIdleMs && fIdle < pScn->nIdleMs + 2000);
         CHECK(fPlayed >= pScn->nIdleAfterMs && fPlayed < pScn->nIdleAfterMs + 2000);
     }
+    if (pScn->bRefuseProbe) {
+        const TestClient * c = &gaClients[1];
+        CHECK_EQ(gnRefusals, 2);
+        CHECK_EQ(gaRefusals[0].nReason, RD_JOIN_REFUSED_NO_GAME);
+        CHECK_EQ(gaRefusals[0].nGame, gaScnGames[2]);
+        CHECK(strcmp(gaRefusals[0].szName, gaClients[0].szName) == 0);
+        CHECK(strcmp(gaRefusals[0].szAccount, "") == 0);
+        CHECK_EQ(gaClients[0].nValidate, 0);
+        CHECK_EQ(gaRefusals[1].nReason, RD_JOIN_REFUSED_EXPANSION_CHARACTER);
+        CHECK_EQ(gaRefusals[1].nGame, gaScnGames[1]);
+        CHECK(strcmp(gaRefusals[1].szName, c->szName) == 0);
+        CHECK(strcmp(gaRefusals[1].szAccount, c->szAccount) == 0);
+        CHECK_EQ(c->nValidate, 1);
+        CHECK_EQ(c->nEnter, 0);
+        /* the client was told, as the engine tells it */
+        CHECK(SawRefusal(c, RD_JOIN_REFUSED_EXPANSION_CHARACTER));
+        printf("[%s] after the 0xB4: %d leave, %d release, %d save, %d unchanged\n", pScn->szName, c->nLeave,
+            gnScnReleases, c->nSave, c->nUnchanged);
+        return gnFailures ? 1 : 0;
+    }
+    /* No join of the other scenarios is refused (the limit's second connection is closed before
+     * its logon is read). */
+    CHECK_EQ(gnRefusals, 0);
     if (pScn->bLimitProbe) {
         /* The second connection from the address was closed before its logon was asked about. */
         CHECK_EQ(gaClients[1].eState, CS_REFUSED);
@@ -1193,6 +1344,10 @@ static void RunScenarios(void) {
     RunScenarioChild(&kTwo);
     RunScenarioChild(&kSeven);
     RunScenarioChild(&kTuned);
+    {
+        static const Scenario kRefuse = {"refuse", 2, 2, 1, 0, -1, 1, 0, 0, 0, 0, 0, 1};
+        RunScenarioChild(&kRefuse);
+    }
 }
 #endif
 
@@ -1236,6 +1391,10 @@ int main(void) {
     CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_UNSUPPORTED);
     rd_server_config_init(&tConfig);
     tConfig.raw_stream = 2;
+    CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
+    rd_server_config_init(&tConfig);
+    CHECK_EQ(tConfig.realm_size, sizeof(rd_realm_callbacks));
+    tConfig.realm_size = (uint32_t)RD_REALM_CALLBACKS_SIZE_V1 - 1;
     CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
     CHECK_EQ(rd_server_create(NULL, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
     CHECK(pServer == NULL);

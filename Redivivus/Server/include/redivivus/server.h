@@ -205,6 +205,33 @@ typedef struct rd_game_closed {
     uint32_t seconds;          /* how long the game ran, in game time */
 } rd_game_closed;
 
+/* A join the engine refused. */
+typedef struct rd_join_refusal {
+    rd_game_id game_id;        /* the game the client asked for; 0 when not known */
+    uint32_t client_id;        /* the engine's connection id of the client */
+    const char * char_name;    /* the name the client sent (at most 15 characters); "" when none */
+    const char * account_name; /* as validate_join granted it; "" before the realm was asked */
+    uint32_t reason;           /* RD_JOIN_REFUSED_* */
+} rd_join_refusal;
+
+/* Why (rd_join_refusal.reason). Below 0x100: the reason of the 0xB4 the engine sent the client,
+ * which shows it as a message (after the character load: a character the game does not take). */
+#define RD_JOIN_REFUSED_SOFTCORE_CHARACTER 0x13  /* a softcore character in a hardcore game */
+#define RD_JOIN_REFUSED_HARDCORE_CHARACTER 0x14  /* a hardcore character in a softcore game */
+#define RD_JOIN_REFUSED_DEAD_CHARACTER     0x15  /* a dead hardcore character */
+#define RD_JOIN_REFUSED_CLASSIC_CHARACTER  0x17  /* a classic character in an expansion game */
+#define RD_JOIN_REFUSED_EXPANSION_CHARACTER 0x18 /* an expansion character (or class) in a classic game */
+/* Other values below 0x100 are the character load's own error (the .d2s did not load).
+ * From 0x100: the game logon's checks, which refuse without a word to the client. */
+#define RD_JOIN_REFUSED_NAME_LENGTH        0x101 /* the name is empty, or 16 characters or more */
+#define RD_JOIN_REFUSED_LANGUAGE           0x102 /* a language code of 14 or more */
+#define RD_JOIN_REFUSED_CONNECTION_IN_USE  0x103 /* the connection already plays a character */
+#define RD_JOIN_REFUSED_NAME_IN_USE        0x104 /* a character of that name is on the server */
+#define RD_JOIN_REFUSED_NO_GAME            0x105 /* no game has the id the client asked for */
+#define RD_JOIN_REFUSED_CLASS              0x106 /* not a character class */
+#define RD_JOIN_REFUSED_NAME_CHARACTERS    0x107 /* the name has a character a name may not have */
+#define RD_JOIN_REFUSED_REALM              0x108 /* validate_join said no (or there is none) */
+
 typedef struct rd_realm_callbacks {
     void * user;
 
@@ -258,7 +285,18 @@ typedef struct rd_realm_callbacks {
      * thread: the place to create and close games, deliver what the host prepared, and
      * publish presence. Return nonzero to ask the server to stop (as rd_server_request_stop). */
     int32_t (RD_CALL * on_tick)(void * user);
+
+    /* The fields below came after the first release of this version: the library reads them
+     * only from a host that says it has them, through rd_server_config.realm_size. */
+
+    /* The engine refused a join: every refusal, whatever stage it came at, the game logon's
+     * checks (which tell the client nothing) and the 0xB4 refusals (which the client shows). */
+    void (RD_CALL * on_join_refused)(void * user, const rd_join_refusal * refusal);
 } rd_realm_callbacks;
+
+/* The size of rd_realm_callbacks as the first release of RD_SERVER_API_VERSION 1 had it,
+ * through on_tick. */
+#define RD_REALM_CALLBACKS_SIZE_V1 (offsetof(rd_realm_callbacks, on_join_refused))
 
 /* ---------------------------------------------------------------------------------------
  * Configuration and lifecycle.
@@ -331,14 +369,20 @@ typedef struct rd_server_config {
      * at once an empty game 1500 to 7500 frames old (one to five minutes); that rule stays.
      * rd_server_set_empty_game_idle changes it while the server runs. */
     uint32_t empty_game_idle_ms;
+
+    /* sizeof(rd_realm_callbacks) as the host was built, which rd_server_config_init sets: the
+     * library reads the realm table this far and takes every callback past it as NULL. 0 (or
+     * a config too short to have this field): RD_REALM_CALLBACKS_SIZE_V1, the first release's
+     * table. A nonzero value below that: RD_ERR_INVALID_ARGUMENT. */
+    uint32_t realm_size;
 } rd_server_config;
 
 /* The size of rd_server_config as the first release of RD_SERVER_API_VERSION 1 had it,
  * through log_user: the smallest struct_size the library accepts. */
 #define RD_SERVER_CONFIG_SIZE_V1 (offsetof(rd_server_config, connections_per_ip))
 
-/* Fills *config with the defaults for this header's version (api_version and struct_size
- * set, everything else zero or NULL). [any thread] */
+/* Fills *config with the defaults for this header's version (api_version, struct_size and
+ * realm_size set, everything else zero or NULL). [any thread] */
 RD_SERVER_API void RD_CALL rd_server_config_init(rd_server_config * config);
 
 /* Returns sizeof(rd_server_config) as the library was built: every field that ends at or

@@ -92,12 +92,39 @@ Both are set in the server build only (`D2_TARGET_SERVER`: `SetServerSaveInterva
 | A level up | `on_player_update` | |
 | A ladder standing after a save | `on_ladder_update` | |
 | A game ended (empty for `empty_game_idle_ms`, or `rd_game_close`) | `on_game_close` | |
+| The engine refused a join, at any stage | `on_join_refused` | |
 | Every pass of the server loop (10-40 ms) | `on_tick` | nonzero to stop |
 
 A game's id is the engine's 16-bit server token: what `rd_game_create` returns, what the client
 puts in its game logon, and what every callback names the game by. The ladder flag of a game
 must match the joining character's, as the engine refuses a ladder character in a non-ladder
 game and the reverse.
+
+**Refused joins.** The engine refuses a join in two places, and `on_join_refused` hears both
+with the client, the game, the name, the account (once `validate_join` granted one) and the
+reason:
+
+- The game logon's checks (D2Game `IsValidChecks`, 1.14d 0x52c690), which send the client
+  nothing: it shows "Failed to join". Reasons from 0x100: the name's length (0x101), the language
+  (0x102), a connection that already plays a character (0x103), a character of that name already
+  on the server (0x104), no such game (0x105), not a class (0x106), a forbidden character in the
+  name (0x107), the realm (0x108: `validate_join` said no, which the host already knows).
+- After the character loaded, when the client asks for its act (`SrvJoinAct`, 0x5301f1): the
+  engine sends 0xB4 with a reason the client shows, and the realm hears `on_player_leave` (no
+  save). The reasons are the engine's: 0x13 a softcore character in a hardcore game, 0x14 a
+  hardcore character in a softcore game, 0x15 a dead hardcore character, 0x17 a classic character
+  in an expansion game, 0x18 an expansion character (or class) in a classic game; any other value
+  below 0x100 is the character load's own error.
+
+The engine calls a hook D2Game declares in the server build only (`D2_TARGET_SERVER`:
+`gpfnServerJoinRefusedHook`, from `IsValidChecks` and `ServerCmd::SendConnectionRefused`); the game's
+own build reports nothing, its objects unchanged.
+
+`on_join_refused` came after the first release, and `rd_realm_callbacks` has no size of its own:
+the config carries it. `realm_size` in `rd_server_config` is `sizeof(rd_realm_callbacks)` as the
+host was built (`rd_server_config_init` sets it); the library reads the table that far and takes
+the callbacks past it as NULL. A host built against the first header has no `realm_size` in its
+config, and gets the first release's table (`RD_REALM_CALLBACKS_SIZE_V1`, through `on_tick`).
 
 ## Getting it
 
@@ -142,7 +169,7 @@ next to the Outer Cloister with the retail engine, and that rooms on both sides 
 list each other as near rooms. Without the MPQs it says it skipped. It and the engine tests run under CTest:
 [testing.md](testing.md).
 
-With data and a character it also runs four scenarios on POSIX, each a server process of its
+With data and a character it also runs five scenarios on POSIX, each a server process of its
 own (the test renames the character for every client, two characters per account):
 
 | Scenario | Games, clients | Config | Checks |
@@ -151,6 +178,7 @@ own (the test renames the character for every client, two characters per account
 | two | 2, 4 | `connections_per_ip` -1 | every account has a character in each game at once; every client then hops to the other game while its account's other character still plays there |
 | seven | 7, 14 | port 4123, `raw_stream`, no limit | an 8th game is refused, nothing listens on 4000, the same hop, the `0xAF00` greeting and the packets unframed |
 | tuned | 1, 2 | `save_interval_frames` 25, `empty_game_idle_ms` 4000, no limit | each client is saved (or found unchanged) about once a second while it plays (the other scenarios, on the engine's 8192 frames, never save mid-game); a game nobody joins closes 4 s after its creation, and the played one 1 s after its last leave, by `rd_server_set_empty_game_idle(1000)` |
+| refuse | 2, 2 | `raw_stream`, no limit | a logon for a game that does not exist reaches `on_join_refused` as 0x105 with no account; an expansion character admitted into a classic game is refused after its load with 0xB4 0x18, which the client receives and `on_join_refused` reports with its account; no other scenario has a refusal |
 
 Every client of `two` and `seven` must enter both its games and leave them with a save, none
 dropped, none released. The test passes the same way against the static and the shared library.

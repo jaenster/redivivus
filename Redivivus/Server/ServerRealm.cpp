@@ -24,7 +24,9 @@
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"  // the realm table, filed under D2Client
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
+#include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/Server.h"
+#include "Source/D2Net/D2Net.h"
 #include "Redivivus/Server/ServerInternal.h"
 
 namespace Redivivus::Server {
@@ -442,7 +444,51 @@ void __fastcall GetDatabaseFileTime(FILETIME * pFileTime) {
     }
 }
 
+// The engine's refusal hook (Server.h): a join refused by the game logon's checks, with the
+// token and name the client sent, or by a 0xB4 (SendConnectionRefused), with neither: the
+// game is the one the connection was assigned to, the name the one its client record has.
+void __fastcall JoinRefused(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason) {
+    rd_game_id nGameId = nGameToken;
+    if (!nGameId) {
+        nGameId = GameIdOfHashToken(D2Net::Game::Server::QServerGetClientGameToken((uint32_t)nClientId));
+    }
+    char szName[RD_CHAR_NAME_MAX];
+    if (szCharName) {
+        CopyField(szName, sizeof(szName), szCharName);  // the client's bytes: cut at 15
+    } else {
+        char szFound[RD_CHAR_NAME_MAX];
+        memset(szFound, 0, sizeof(szFound));
+        // GetPlayerNameByClientId answers 0 when it found the client.
+        const bool bFound = !D2Game::GAME::Clients::GetPlayerNameByClientId(nClientId, szFound);
+        CopyField(szName, sizeof(szName), bFound ? szFound : "");
+    }
+    const AccountName tAccount = AccountFor(nGameId, szName);
+    Log(RD_LOG_INFO, "join of %s (account %s, client %d) to game %u refused: reason 0x%x", szName,
+        tAccount.sz[0] ? tAccount.sz : "-", (int)nClientId, (unsigned)nGameId, (unsigned)nReason);
+    const rd_realm_callbacks & r = Realm();
+    if (r.on_join_refused) {
+        rd_join_refusal t;
+        memset(&t, 0, sizeof(t));
+        t.game_id = nGameId;
+        t.client_id = (uint32_t)nClientId;
+        t.char_name = szName;
+        t.account_name = tAccount.sz;
+        t.reason = (uint32_t)nReason;
+        r.on_join_refused(r.user, &t);
+    }
+}
+
 }  // namespace
+
+// The engine's codes are the API's.
+static_assert(RD_JOIN_REFUSED_NAME_LENGTH == GS::SERVER_JOIN_REFUSED_NAME_LENGTH, "refusal codes");
+static_assert(RD_JOIN_REFUSED_LANGUAGE == GS::SERVER_JOIN_REFUSED_LANGUAGE, "refusal codes");
+static_assert(RD_JOIN_REFUSED_CONNECTION_IN_USE == GS::SERVER_JOIN_REFUSED_CONNECTION_IN_USE, "refusal codes");
+static_assert(RD_JOIN_REFUSED_NAME_IN_USE == GS::SERVER_JOIN_REFUSED_NAME_IN_USE, "refusal codes");
+static_assert(RD_JOIN_REFUSED_NO_GAME == GS::SERVER_JOIN_REFUSED_NO_GAME, "refusal codes");
+static_assert(RD_JOIN_REFUSED_CLASS == GS::SERVER_JOIN_REFUSED_CLASS, "refusal codes");
+static_assert(RD_JOIN_REFUSED_NAME_CHARACTERS == GS::SERVER_JOIN_REFUSED_NAME_CHARACTERS, "refusal codes");
+static_assert(RD_JOIN_REFUSED_REALM == GS::SERVER_JOIN_REFUSED_REALM, "refusal codes");
 
 D2BattleNetEventCallbackTable * BuildRealmTable() {
     static D2BattleNetEventCallbackTable sTable;
@@ -460,6 +506,8 @@ D2BattleNetEventCallbackTable * BuildRealmTable() {
     sTable.fpSetGameData = &SetGameData;
     sTable.fpRelockDatabaseCharacter = &RelockDatabaseCharacter;
     sTable.fpGetDatabaseFileTime = &GetDatabaseFileTime;
+    // Not a slot of the table, but the realm's to hear: the engine's refusals.
+    GS::gpfnServerJoinRefusedHook = &JoinRefused;
     return &sTable;
 }
 

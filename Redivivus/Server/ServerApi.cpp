@@ -308,6 +308,16 @@ void ForgetAllGames() {
     State().nGames = 0;
 }
 
+rd_game_id GameIdOfHashToken(uint32_t nHashToken) {
+    const ServerState & s = State();
+    for (uint32_t i = 0; nHashToken && i < s.nGames; i++) {
+        if (s.aGames[i].nHashToken == nHashToken) {
+            return s.aGames[i].nGameId;
+        }
+    }
+    return 0;
+}
+
 void LogV(int32_t nLevel, const char * szFormat, va_list args) {
     char szLine[1024];
     vsnprintf(szLine, sizeof(szLine), szFormat, args);
@@ -371,6 +381,7 @@ RD_SERVER_API void RD_CALL rd_server_config_init(rd_server_config * pConfig) {
     memset(pConfig, 0, sizeof(*pConfig));
     pConfig->api_version = RD_SERVER_API_VERSION;
     pConfig->struct_size = (uint32_t)sizeof(*pConfig);
+    pConfig->realm_size = (uint32_t)sizeof(rd_realm_callbacks);
 }
 
 RD_SERVER_API uint32_t RD_CALL rd_server_config_size(void) {
@@ -398,7 +409,8 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     if (pConfig->listen_address && *pConfig->listen_address && strcmp(pConfig->listen_address, "0.0.0.0") != 0) {
         return RD_ERR_UNSUPPORTED;
     }
-    if (pConfig->raw_stream > 1 || pConfig->save_interval_frames > 0x7fffffff) {
+    if (pConfig->raw_stream > 1 || pConfig->save_interval_frames > 0x7fffffff ||
+        (pConfig->realm_size && pConfig->realm_size < RD_REALM_CALLBACKS_SIZE_V1)) {
         return RD_ERR_INVALID_ARGUMENT;
     }
     ServerState & s = State();
@@ -416,10 +428,12 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     s.tListener.bRawStream = pConfig->raw_stream != 0;
     s.nSaveIntervalFrames = pConfig->save_interval_frames;
     s.nEmptyGameIdleMs = pConfig->empty_game_idle_ms;
+    // The realm table as far as the host has it: a host built against an earlier header has a
+    // shorter one, and the callbacks past its end are NULL.
+    memset(&s.tRealm, 0, sizeof(s.tRealm));
     if (pRealm) {
-        s.tRealm = *pRealm;
-    } else {
-        memset(&s.tRealm, 0, sizeof(s.tRealm));
+        const size_t nRealmSize = pConfig->realm_size ? pConfig->realm_size : RD_REALM_CALLBACKS_SIZE_V1;
+        memcpy(&s.tRealm, pRealm, nRealmSize < sizeof(s.tRealm) ? nRealmSize : sizeof(s.tRealm));
     }
     *ppOut = &s.tHandle;
     return RD_OK;
