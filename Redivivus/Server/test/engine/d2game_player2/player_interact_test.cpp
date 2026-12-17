@@ -15,6 +15,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #include <vector>
 
@@ -149,15 +150,15 @@ TEST_CASE("d2game player: the /players override counts only in hosted and single
     REQUIRE(nReal >= 1);
     REQUIRE(nReal < 8);
     // CountPlayers returns max(override, living players) for game types 1, 2 and 3 only; the
-    // override takes 0..8 and ignores anything larger.
-    Player::CommandPlayersX(8);
-    Player::CommandPlayersX(9);
+    // override takes 0..D2_MAX_PLAYERS (8) and ignores anything larger.
+    Player::CommandPlayersX(D2_MAX_PLAYERS);
+    Player::CommandPlayersX(D2_MAX_PLAYERS + 1);
     pGame->nGameType = SGAMETYPE_SINGLEPLAYER;
-    CHECK(Player::CountPlayers(pGame) == 8);
+    CHECK(Player::CountPlayers(pGame) == D2_MAX_PLAYERS);
     pGame->nGameType = SGAMETYPE_LAN_HOST;
-    CHECK(Player::CountPlayers(pGame) == 8);
+    CHECK(Player::CountPlayers(pGame) == D2_MAX_PLAYERS);
     pGame->nGameType = SGAMETYPE_OBNET_HOST;
-    CHECK(Player::CountPlayers(pGame) == 8);
+    CHECK(Player::CountPlayers(pGame) == D2_MAX_PLAYERS);
     pGame->nGameType = SGAMETYPE_BNET_HOST;
     CHECK(Player::CountPlayers(pGame) == nReal);
     pGame->nGameType = SGAMETYPE_SINGLEPLAYER;
