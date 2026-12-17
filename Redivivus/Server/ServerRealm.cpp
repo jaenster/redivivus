@@ -304,6 +304,10 @@ void __fastcall EnterGame(uint32_t nGameId, char * szCharName, uint16_t nClass, 
 // 0x18, IsValidChecks: (character name, the logon's game hash, the logon's
 // game token = the game id, then six out arguments: the account (a 52-byte buffer), the
 // client's player data, and four the engine passes on but never reads).
+// FindPlayerToken refused a join because the game was full; the engine reports it next, on this
+// thread, as a refusal of the realm.
+bool gbFullRefused = false;
+
 int __fastcall FindPlayerToken(char * szCharName, uint32_t nGameHash, int nGameToken, void * pAccountOut,
                                void * pPlayerDataOut, void *, void *, void *, void *) {
     const rd_realm_callbacks & r = Realm();
@@ -316,6 +320,18 @@ int __fastcall FindPlayerToken(char * szCharName, uint32_t nGameHash, int nGameT
     tRequest.game_id = (rd_game_id)(uint16_t)nGameToken;
     tRequest.game_hash = nGameHash;
     tRequest.char_name = Str(szCharName);
+    // A game full at the players its creator chose (rd_game_params.max_players). The engine's
+    // own full check (sIsTokenFirstGame) runs only without a realm, and CreateClient's limit is
+    // the engine's, so a chosen one is held here, before the realm takes the join.
+    uint32_t nPlayers = 0;
+    uint32_t nMaxPlayers = 0;
+    if (GameIsFull(tRequest.game_id, &nPlayers, &nMaxPlayers)) {
+        Log(RD_LOG_INFO, "join of %s to game %u refused, the game is full (%u of %u players)", Str(szCharName),
+            (unsigned)tRequest.game_id, (unsigned)nPlayers, (unsigned)nMaxPlayers);
+        // IsValidChecks reports this refusal as the realm's, right after (JoinRefused).
+        gbFullRefused = true;
+        return 0;
+    }
     rd_join_grant tGrant;
     memset(&tGrant, 0, sizeof(tGrant));
     if (!r.validate_join(r.user, &tRequest, &tGrant)) {
@@ -448,6 +464,12 @@ void __fastcall GetDatabaseFileTime(FILETIME * pFileTime) {
 // token and name the client sent, or by a 0xB4 (SendConnectionRefused), with neither: the
 // game is the one the connection was assigned to, the name the one its client record has.
 void __fastcall JoinRefused(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason) {
+    if (gbFullRefused) {
+        gbFullRefused = false;
+        if (nReason == GS::SERVER_JOIN_REFUSED_REALM) {
+            nReason = RD_JOIN_REFUSED_GAME_FULL;
+        }
+    }
     rd_game_id nGameId = nGameToken;
     if (!nGameId) {
         nGameId = GameIdOfHashToken(D2Net::Game::Server::QServerGetClientGameToken((uint32_t)nClientId));

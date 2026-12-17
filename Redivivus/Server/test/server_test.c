@@ -247,7 +247,9 @@ static void RD_CALL CreateGames(void * pUser) {
     tParams.name = "rdtest2";
     tParams.difficulty = 2;
     tParams.hardcore = 1;
-    CHECK_EQ(rd_game_create(gRealm.pServer, &tParams, &gnSecondGame), RD_OK);
+    /* More players than the engine holds: the engine's limit. */
+    tParams.max_players = 1000;
+    CHECK_EQ(rd_game_create_ex(gRealm.pServer, &tParams, (uint32_t)sizeof(tParams), &gnSecondGame), RD_OK);
     gRealm.nJoinGame = gnGame;
 }
 
@@ -336,6 +338,31 @@ static int32_t RD_CALL OnTick(void * pUser) {
             CHECK_EQ(tInfo.hardcore, 1);
             CHECK_EQ(tInfo.players, 0);
             CHECK_EQ(rd_game_get(r->pServer, 0xfff0, &tInfo), RD_ERR_NOT_FOUND);
+            {
+                /* The players a game takes: the engine's limit for a game created without a
+                 * choice (rd_game_create) and for one that asked for more than it holds. The
+                 * first release's calls leave the field alone. */
+                rd_game_info tFirst, aWide[3];
+                uint32_t nLimit;
+                memset(&tFirst, 0xee, sizeof(tFirst));
+                CHECK_EQ(rd_game_get(r->pServer, gnGame, &tFirst), RD_OK);
+                CHECK_EQ(tFirst.max_players, 0xeeeeeeeeu);
+                CHECK_EQ(rd_game_get_ex(r->pServer, gnGame, &tFirst, (uint32_t)sizeof(tFirst)), RD_OK);
+                nLimit = tFirst.max_players;
+                CHECK(nLimit >= 8);
+                printf("the engine takes %u players a game\n", (unsigned)nLimit);
+                CHECK_EQ(rd_game_get_ex(r->pServer, gnSecondGame, &tInfo, (uint32_t)sizeof(tInfo)), RD_OK);
+                CHECK_EQ(tInfo.max_players, nLimit);
+                CHECK_EQ(rd_game_get_ex(r->pServer, gnGame, &tInfo, (uint32_t)RD_GAME_INFO_SIZE_V1 - 1),
+                    RD_ERR_INVALID_ARGUMENT);
+                /* A host with a longer struct (a newer header): entries its size apart, the bytes
+                 * past what this library knows zeroed. */
+                memset(aWide, 0xee, sizeof(aWide));
+                CHECK_EQ(rd_game_list_ex(r->pServer, aWide, 2, (uint32_t)sizeof(rd_game_info) + 4), 2);
+                CHECK(((const uint8_t *)aWide)[sizeof(rd_game_info)] == 0);
+                CHECK_EQ(((const rd_game_info *)((const uint8_t *)aWide + sizeof(rd_game_info) + 4))->max_players, nLimit);
+                CHECK_EQ(rd_game_list_ex(r->pServer, aWide, 2, (uint32_t)RD_GAME_INFO_SIZE_V1 - 1), 0);
+            }
             /* Closing the second game now: its close is reported. */
             CHECK_EQ(rd_game_close(r->pServer, gnSecondGame), RD_OK);
             CHECK_EQ(r->nGameClose, 1);
@@ -507,6 +534,10 @@ static void MakeNewCharacter(void) {
  *          account's other character is still in a game. Port 4000, the compressed stream.
  *   seven  7 games (an 8th is refused), 14 clients, the same hop, on listen_port 4123 (nothing
  *          on 4000) with raw_stream: the 0xAF00 greeting and the packets unframed.
+ *   full   1 game of the engine's limit of players (rd_game_info.max_players): that many clients
+ *          enter it, one more is refused before the realm is asked.
+ *   chosen 1 game its creator made for 3 players (rd_game_params.max_players): 3 clients enter,
+ *          a 4th is refused.
  * ------------------------------------------------------------------------------------- */
 #if defined(RD_TEST_CLIENT)
 #include <signal.h>
@@ -518,7 +549,7 @@ static double NowMs(void) {
     return (double)t.tv_sec * 1000.0 + (double)t.tv_nsec / 1e6;
 }
 
-#define SCN_MAX_CLIENTS 14
+#define SCN_MAX_CLIENTS 26  /* one letter a name */
 #define SCN_MAX_GAMES RD_ENGINE_MAX_GAMES
 
 enum ClientState {
@@ -569,6 +600,9 @@ typedef struct Scenario {
     uint32_t nIdleAfterMs;   /* rd_server_set_empty_game_idle once every client left */
     int bRefuseProbe;        /* the refuse scenario (RefuseTick) */
     const char * szListen;   /* the config's listen_address; "::": the odd clients come over IPv6 */
+    uint32_t nMaxPlayers;    /* the games' rd_game_params.max_players */
+    int bOneOver;            /* the last client joins a full game and is refused; nClients 0:
+                                one more than the engine's limit */
 } Scenario;
 
 static const Scenario * gpScn;
@@ -595,6 +629,8 @@ typedef struct Refusal {
 } Refusal;
 static Refusal gaRefusals[8];
 static int gnRefusals = 0;
+static int gnScnClients = 0;    /* the clients that play: the scenario's, or the limit's + 1 */
+static int gbScnFullSeen = 0;   /* the game reported itself full while the last client waited */
 
 /* The game stream's Huffman code: Fog's table of code lengths, codes assigned longest first. */
 static const uint8_t kHuffLengths[256] = {
@@ -651,7 +687,7 @@ static int HuffFirstByte(const uint8_t * p, size_t n) {
 /* The .d2s checksum: each byte added to the sum rotated left by one, the field itself zero. */
 static TestClient * ClientByName(const char * szName) {
     int i;
-    for (i = 0; gpScn && i < gpScn->nClients; i++) {
+    for (i = 0; gpScn && i < gnScnClients; i++) {
         if (szName && strcmp(gaClients[i].szName, szName) == 0) {
             return &gaClients[i];
         }
@@ -671,6 +707,11 @@ static int32_t RD_CALL ScnValidate(void * pUser, const rd_join_request * r, rd_j
         return 0;
     }
     c->nValidate++;
+    if (gpScn->bOneOver && c == &gaClients[gnScnClients - 1]) {
+        fprintf(stderr, "FAIL [%s] the realm was asked about %s's join to a full game\n", gpScn->szName, c->szName);
+        gnFailures++;
+        return 0;
+    }
     if (!c->bAuthorised || r->game_id != ClientGame(c) || r->game_hash != TEST_GAME_HASH) {
         fprintf(stderr, "FAIL [%s] join of %s to game %u was not issued\n", gpScn->szName, c->szName, (unsigned)r->game_id);
         gnFailures++;
@@ -894,7 +935,7 @@ static int ScnRead(TestClient * c) {
 
 static int ScnAllInRound(int nRound) {
     int i;
-    for (i = 0; i < gpScn->nClients; i++) {
+    for (i = 0; i < gnScnClients; i++) {
         if (gaClients[i].nEnter < nRound + 1) {
             return 0;
         }
@@ -926,6 +967,10 @@ static void ScnStepClient(TestClient * c, int nIndex) {
                 c->eState = nIndex == 1 ? CS_REFUSED : CS_DONE;
                 return;
             }
+            if (gpScn->bOneOver && nIndex == gnScnClients - 1) {
+                c->eState = CS_REFUSED;
+                return;
+            }
             fprintf(stderr, "FAIL [%s] %s (round %d, game %u) dropped in state %d\n", gpScn->szName, c->szName,
                 c->nRound, (unsigned)ClientGame(c), (int)c->eState);
             gnFailures++;
@@ -937,6 +982,22 @@ static void ScnStepClient(TestClient * c, int nIndex) {
         case CS_WAIT:
             if (gpScn->bLimitProbe && nIndex == 1 && gaClients[0].eState != CS_IN) {
                 return;  /* the second client comes when the first one plays */
+            }
+            if (gpScn->bOneOver && nIndex == gnScnClients - 1) {
+                int j;
+                for (j = 0; j < nIndex; j++) {
+                    if (gaClients[j].eState != CS_IN) {
+                        return;  /* the last client comes when the game is full */
+                    }
+                }
+                if (!gbScnFullSeen) {
+                    rd_game_info tInfo;
+                    CHECK_EQ(rd_game_get_ex(gpScnServer, gaScnGames[0], &tInfo, (uint32_t)sizeof(tInfo)), RD_OK);
+                    CHECK_EQ(tInfo.players, (uint32_t)nIndex);
+                    CHECK_EQ(tInfo.max_players, (uint32_t)nIndex);
+                    gbScnFullSeen = 1;
+                    c->nTicks = 0;
+                }
             }
             if (c->nTicks >= c->nDelay) {
                 c->nSocket = ScnConnectTo(nPort, ScnIsV6Client(nIndex));
@@ -961,6 +1022,13 @@ static void ScnStepClient(TestClient * c, int nIndex) {
             }
             return;
         case CS_WAIT_LOAD:
+            if (gpScn->bOneOver && nIndex == gnScnClients - 1 && c->nTicks > 150) {
+                /* refused and still connected: the realm was never asked, nothing was loaded */
+                close(c->nSocket);
+                c->nSocket = -1;
+                c->eState = CS_REFUSED;
+                return;
+            }
             if (c->nLoad > c->nLoadsSeen) {
                 c->eState = CS_WAIT_CHAR;
                 c->nTicks = 0;
@@ -983,6 +1051,15 @@ static void ScnStepClient(TestClient * c, int nIndex) {
             }
             return;
         case CS_IN:
+            if (gpScn->bOneOver) {
+                if (gaClients[gnScnClients - 1].eState == CS_REFUSED && c->nTicks > 25) {
+                    const uint8_t aLeave[1] = {0x69};
+                    ScnSend(c, aLeave, 1);
+                    c->eState = CS_WAIT_LEAVE;
+                    c->nTicks = 0;
+                }
+                return;
+            }
             if (gpScn->bLimitProbe) {
                 if (gaClients[1].eState == CS_REFUSED && c->nTicks > 25) {
                     const uint8_t aLeave[1] = {0x69};
@@ -1035,7 +1112,7 @@ static int32_t RD_CALL ScnTick(void * pUser) {
     gnScnTicks++;
     if (ElapsedSeconds(&tStart) > 240) {
         fprintf(stderr, "FAIL [%s] the run took too long\n", gpScn->szName);
-        for (i = 0; i < gpScn->nClients; i++) {
+        for (i = 0; i < gnScnClients; i++) {
             fprintf(stderr, "  %s: state %d round %d game %d, %d validate %d load %d enter %d leave\n", gaClients[i].szName,
                 (int)gaClients[i].eState, gaClients[i].nRound, gaClients[i].nGameIndex, gaClients[i].nValidate,
                 gaClients[i].nLoad, gaClients[i].nEnter, gaClients[i].nLeave);
@@ -1057,9 +1134,27 @@ static int32_t RD_CALL ScnTick(void * pUser) {
         p.hardcore = (gRealm.nCharStatus & RD_STATUS_HARDCORE) ? 1 : 0;
         p.ladder = (gRealm.nCharStatus & RD_STATUS_LADDER) ? 1 : 0;
         p.name = szName;
+        p.max_players = gpScn->nMaxPlayers;
         for (i = 0; i < gpScn->nGames; i++) {
             snprintf(szName, sizeof(szName), "scn%d", i);
-            CHECK_EQ(rd_game_create(gpScnServer, &p, &gaScnGames[i]), RD_OK);
+            if (gpScn->nMaxPlayers) {
+                CHECK_EQ(rd_game_create_ex(gpScnServer, &p, (uint32_t)sizeof(p), &gaScnGames[i]), RD_OK);
+            } else {
+                CHECK_EQ(rd_game_create(gpScnServer, &p, &gaScnGames[i]), RD_OK);
+            }
+        }
+        if (gpScn->bOneOver && gpScn->nClients == 0) {
+            /* one more client than the engine takes */
+            rd_game_info tInfo;
+            CHECK_EQ(rd_game_get_ex(gpScnServer, gaScnGames[0], &tInfo, (uint32_t)sizeof(tInfo)), RD_OK);
+            gnScnClients = (int)tInfo.max_players + 1;
+            if (gnScnClients > SCN_MAX_CLIENTS) {
+                fprintf(stderr, "FAIL [%s] %d players a game is more than the test's %d clients\n", gpScn->szName,
+                    (int)tInfo.max_players, SCN_MAX_CLIENTS);
+                gnFailures++;
+                gnScnClients = 0;
+                return 1;
+            }
         }
         if (gpScn->nGames == RD_ENGINE_MAX_GAMES) {
             p.name = "scnfull";
@@ -1093,7 +1188,7 @@ static int32_t RD_CALL ScnTick(void * pUser) {
         gnScnPhase = 1;
         return 0;
     }
-    for (i = 0; i < gpScn->nClients; i++) {
+    for (i = 0; i < gnScnClients; i++) {
         ScnStepClient(&gaClients[i], i);
         if (gaClients[i].eState != CS_DONE && gaClients[i].eState != CS_REFUSED) {
             bDone = 0;
@@ -1234,8 +1329,9 @@ static int RunScenario(const Scenario * pScn) {
     rd_result nResult;
     int i, nEntered = 0;
     gpScn = pScn;
+    gnScnClients = pScn->nClients;
     BuildHuffman();
-    for (i = 0; i < pScn->nClients; i++) {
+    for (i = 0; i < SCN_MAX_CLIENTS; i++) {
         TestClient * c = &gaClients[i];
         memset(c, 0, sizeof(*c));
         /* Each client its own character: the tester's save, renamed. Two characters per account. */
@@ -1308,8 +1404,40 @@ static int RunScenario(const Scenario * pScn) {
     }
     /* No join of the other scenarios is refused (the limit's second connection is closed before
      * its logon is read). */
-    CHECK_EQ(gnRefusals, 0);
-    if (pScn->bLimitProbe) {
+    if (!pScn->bOneOver) {
+        CHECK_EQ(gnRefusals, 0);
+    }
+    if (pScn->bOneOver) {
+        /* The game took as many players as it holds, then refused one more before the realm
+         * was asked about it: no validate, no load, no release (ScnRelease fails the run). */
+        const TestClient * pLast = gnScnClients ? &gaClients[gnScnClients - 1] : NULL;
+        CHECK(gnScnClients >= 2);
+        CHECK(gbScnFullSeen);
+        for (i = 0; i + 1 < gnScnClients; i++) {
+            const TestClient * c = &gaClients[i];
+            CHECK_EQ(c->eState, CS_DONE);
+            CHECK_EQ(c->bDropped, 0);
+            CHECK_EQ(c->nEnter, 1);
+            CHECK_EQ(c->nLeave, 1);
+            nEntered += c->nEnter;
+        }
+        if (pLast) {
+            CHECK_EQ(pLast->eState, CS_REFUSED);
+            CHECK_EQ(pLast->nValidate, 0);
+            CHECK_EQ(pLast->nLoad, 0);
+            CHECK_EQ(pLast->nEnter, 0);
+        }
+        /* reported as a refusal of the game logon: the game is full */
+        CHECK_EQ(gnRefusals, 1);
+        if (gnRefusals == 1 && pLast) {
+            CHECK_EQ(gaRefusals[0].nReason, RD_JOIN_REFUSED_GAME_FULL);
+            CHECK_EQ(gaRefusals[0].nGame, gaScnGames[0]);
+            CHECK(strcmp(gaRefusals[0].szName, pLast->szName) == 0);
+            CHECK(strcmp(gaRefusals[0].szAccount, "") == 0);
+        }
+        printf("[%s] a game of %d players: %d entered, the next one was refused%s\n", pScn->szName,
+            gnScnClients - 1, nEntered, pLast && pLast->bDropped ? " and disconnected" : "");
+    } else if (pScn->bLimitProbe) {
         /* The second connection from the address was closed before its logon was asked about. */
         CHECK_EQ(gaClients[1].eState, CS_REFUSED);
         CHECK_EQ(gaClients[1].nValidate, 0);
@@ -1399,6 +1527,13 @@ static void RunScenarios(void) {
     {
         static const Scenario kRefuse = {"refuse", 2, 2, 1, 0, -1, 1, 0, 0, 0, 0, 0, 1};
         RunScenarioChild(&kRefuse);
+    }
+    {
+        /* full: the engine's limit of clients, then one more; chosen: a game made for three */
+        static const Scenario kFull = {"full", 1, 0, 1, 0, -1, 0, 0, 0, 0, 0, 0, 0, NULL, 0, 1};
+        static const Scenario kChosen = {"chosen", 1, 4, 1, 0, -1, 0, 0, 0, 0, 0, 0, 0, NULL, 3, 1};
+        RunScenarioChild(&kFull);
+        RunScenarioChild(&kChosen);
     }
 }
 #endif
@@ -1491,6 +1626,8 @@ int main(void) {
     memset(&tParams, 0, sizeof(tParams));
     tParams.name = "early";
     CHECK_EQ(rd_game_create(pServer, &tParams, &nGame), RD_ERR_WRONG_THREAD);
+    CHECK_EQ(rd_game_create_ex(pServer, &tParams, (uint32_t)sizeof(tParams), &nGame), RD_ERR_WRONG_THREAD);
+    CHECK_EQ(rd_game_create_ex(pServer, &tParams, (uint32_t)RD_GAME_PARAMS_SIZE_V1 - 1, &nGame), RD_ERR_INVALID_ARGUMENT);
     CHECK_EQ(rd_game_list(pServer, NULL, 0), 0);
     CHECK_EQ(rd_player_kick(pServer, "Nobody"), RD_ERR_WRONG_THREAD);
     CHECK_EQ(rd_server_set_empty_game_idle(pServer, 1000), RD_ERR_WRONG_THREAD);

@@ -150,6 +150,16 @@ host was built (`rd_server_config_init` sets it); the library reads the table th
 the callbacks past it as NULL. A host built against the first header has no `realm_size` in its
 config, and gets the first release's table (`RD_REALM_CALLBACKS_SIZE_V1`, through `on_tick`).
 
+A game takes the engine's limit of players (eight; a build with `D2_MAX_PLAYERS` set holds more,
+see `Source/D2Headers/D2MaxPlayers.h`) unless its creator chose fewer: `rd_game_create_ex` reads
+`rd_game_params.max_players`, and a client that asks to join a game holding that many is refused
+before `validate_join` is asked (`on_join_refused` hears it as `RD_JOIN_REFUSED_GAME_FULL`, 0x109,
+where the engine itself says 0x108). `rd_game_get_ex` and `rd_game_list_ex` report the limit in
+`rd_game_info.max_players`. The `_ex` functions take the size of the host's struct, so a host built
+against the first header keeps calling `rd_game_create`, `rd_game_get` and `rd_game_list`, which
+read and write the first release's fields only; a host built against this header calls the `_ex`
+ones with `sizeof`.
+
 ## Getting it
 
 The Linux release tarball (and the Windows server zip from CI) carries:

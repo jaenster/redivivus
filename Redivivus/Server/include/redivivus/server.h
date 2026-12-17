@@ -231,6 +231,8 @@ typedef struct rd_join_refusal {
 #define RD_JOIN_REFUSED_CLASS              0x106 /* not a character class */
 #define RD_JOIN_REFUSED_NAME_CHARACTERS    0x107 /* the name has a character a name may not have */
 #define RD_JOIN_REFUSED_REALM              0x108 /* validate_join said no (or there is none) */
+#define RD_JOIN_REFUSED_GAME_FULL          0x109 /* the game holds its max_players (validate_join
+                                                  * was not asked) */
 
 typedef struct rd_realm_callbacks {
     void * user;
@@ -461,14 +463,36 @@ typedef struct rd_game_params {
     uint32_t expansion;       /* 1: an expansion game (only expansion characters join) */
     uint32_t hardcore;        /* 1: hardcore */
     uint32_t ladder;          /* 1: a ladder game (only ladder characters join, and only these) */
+
+    /* The fields below came after the first release of this version. Only rd_game_create_ex
+     * reads them, up to the params_size the host passes; rd_game_create reads the fields
+     * above and nothing past them, as a host built against the first release has them. */
+
+    /* The most players the game takes. A client that asks to join it while it holds that many
+     * is refused before validate_join is asked (on_join_refused: RD_JOIN_REFUSED_GAME_FULL):
+     * the engine takes no further part in its join, as with a refusal of validate_join. 0, or more than the engine holds: the engine's own
+     * limit (eight players; a build of the engine may hold more), which rd_game_info reports in
+     * max_players. */
+    uint32_t max_players;
 } rd_game_params;
+
+/* The size of rd_game_params as the first release of RD_SERVER_API_VERSION 1 had it, through
+ * ladder: the smallest params_size rd_game_create_ex accepts. */
+#define RD_GAME_PARAMS_SIZE_V1 (offsetof(rd_game_params, max_players))
 
 /* Creates a game and stores its id in *out_game_id. Fails with RD_ERR_NAME_TAKEN when a
  * game of that name runs, RD_ERR_FULL at max_games or when the engine has no game slot,
  * RD_ERR_ENGINE when the engine refused. A game nobody joins is destroyed by the engine
- * after empty_game_idle_ms (on_game_close tells). [server thread] */
+ * after empty_game_idle_ms (on_game_close tells). Reads the first release's fields of *params
+ * (through ladder): the game takes the engine's limit of players. [server thread] */
 RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * server, const rd_game_params * params,
                                                rd_game_id * out_game_id);
+
+/* As rd_game_create, reading *params up to params_size bytes (sizeof(rd_game_params) for a
+ * host built against this header): the fields past it take their defaults. A params_size
+ * below RD_GAME_PARAMS_SIZE_V1 is RD_ERR_INVALID_ARGUMENT. [server thread] */
+RD_SERVER_API rd_result RD_CALL rd_game_create_ex(rd_server * server, const rd_game_params * params,
+                                                  uint32_t params_size, rd_game_id * out_game_id);
 
 /* Closes a game now: every player in it is saved (save_character) and disconnected, then
  * the game is destroyed (on_player_leave for each player, then on_game_close).
@@ -486,15 +510,41 @@ typedef struct rd_game_info {
     uint32_t ladder;
     uint32_t players;         /* clients in the game now */
     uint32_t game_seconds;    /* game time since the game was created, in 4-second steps */
+
+    /* The fields below came after the first release of this version: rd_game_list_ex and
+     * rd_game_get_ex write them, up to the info_size the host passes; rd_game_list and
+     * rd_game_get write the fields above and nothing past them. */
+
+    /* The most players the game takes (rd_game_params.max_players, or the engine's limit). */
+    uint32_t max_players;
 } rd_game_info;
+
+/* The size of rd_game_info as the first release of RD_SERVER_API_VERSION 1 had it, through
+ * game_seconds: what rd_game_list and rd_game_get write, and the smallest info_size the _ex
+ * functions accept. */
+#define RD_GAME_INFO_SIZE_V1 (offsetof(rd_game_info, max_players))
 
 /* Writes up to `capacity` running games to out[] and returns how many were written
  * (0 on a wrong thread or a NULL out with nonzero capacity). With out NULL and capacity 0
- * it returns how many games run. [server thread] */
+ * it returns how many games run. Each entry is the first release's rd_game_info
+ * (RD_GAME_INFO_SIZE_V1 bytes apart). [server thread] */
 RD_SERVER_API uint32_t RD_CALL rd_game_list(rd_server * server, rd_game_info * out, uint32_t capacity);
 
-/* Fills *out for one game. RD_ERR_NOT_FOUND when no such game runs. [server thread] */
+/* Fills *out for one game, its first release's fields only. RD_ERR_NOT_FOUND when no such
+ * game runs. [server thread] */
 RD_SERVER_API rd_result RD_CALL rd_game_get(rd_server * server, rd_game_id game_id, rd_game_info * out);
+
+/* As rd_game_list, with entries info_size bytes long and info_size bytes apart
+ * (sizeof(rd_game_info) for a host built against this header); the bytes of an entry past
+ * the fields this library knows are zeroed. An info_size below RD_GAME_INFO_SIZE_V1 writes
+ * nothing and returns 0. [server thread] */
+RD_SERVER_API uint32_t RD_CALL rd_game_list_ex(rd_server * server, rd_game_info * out, uint32_t capacity,
+                                               uint32_t info_size);
+
+/* As rd_game_get, filling info_size bytes at out. An info_size below RD_GAME_INFO_SIZE_V1 is
+ * RD_ERR_INVALID_ARGUMENT. [server thread] */
+RD_SERVER_API rd_result RD_CALL rd_game_get_ex(rd_server * server, rd_game_id game_id, rd_game_info * out,
+                                               uint32_t info_size);
 
 /* ---------------------------------------------------------------------------------------
  * Players and characters.

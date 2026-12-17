@@ -28,6 +28,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Game/Game/Server.h"
 #include "Source/Fog/Fog.h"  // D2MemoryManagerStrc
+#include "Source/D2Headers/D2MaxPlayers.h"
 #include "Redivivus/Server/ServerInternal.h"
 #include "Redivivus/Server/ServerListen6.h"
 
@@ -114,6 +115,7 @@ char * CopyString(const char * sz) {
 struct GameEntry {
     rd_game_id nGameId;
     uint32_t nHashToken;
+    uint32_t nMaxPlayers;  // 1..D2_MAX_PLAYERS
 };
 
 struct ServerState {
@@ -195,7 +197,22 @@ void CopyField(char * szOut, size_t nSize, const char * szIn) {
     memset(szOut + n, 0, nSize - n);
 }
 
-void FillGameInfo(const D2QServerGameStatsStrc & tStats, rd_game_info * pOut) {
+// The game's entry in the registry, null for a game the library did not create.
+const GameEntry * FindGame(rd_game_id nGameId) {
+    ServerState & s = State();
+    for (uint32_t i = 0; i < s.nGames; i++) {
+        if (s.aGames[i].nGameId == nGameId) {
+            return &s.aGames[i];
+        }
+    }
+    return nullptr;
+}
+
+// Fills info_size bytes at pOut (at least RD_GAME_INFO_SIZE_V1): the fields this library knows
+// that fit, zeros past them.
+void FillGameInfo(const D2QServerGameStatsStrc & tStats, rd_game_info * pOutSized, uint32_t nInfoSize) {
+    rd_game_info tInfo;
+    rd_game_info * pOut = &tInfo;
     memset(pOut, 0, sizeof(*pOut));
     pOut->game_id = (rd_game_id)(uint16_t)tStats.nServerToken;
     CopyField(pOut->name, sizeof(pOut->name), tStats.szGameName);
@@ -208,6 +225,13 @@ void FillGameInfo(const D2QServerGameStatsStrc & tStats, rd_game_info * pOut) {
     pOut->ladder = tStats.nLadder ? 1 : 0;
     pOut->players = tStats.nClientCount > 0 ? (uint32_t)tStats.nClientCount : 0;
     pOut->game_seconds = tStats.nGameFrameDiv100 > 0 ? (uint32_t)tStats.nGameFrameDiv100 * 4 : 0;
+    const GameEntry * pEntry = FindGame(pOut->game_id);
+    pOut->max_players = pEntry ? pEntry->nMaxPlayers : D2_MAX_PLAYERS;
+    const uint32_t nKnown = nInfoSize < sizeof(tInfo) ? nInfoSize : (uint32_t)sizeof(tInfo);
+    memcpy(pOutSized, &tInfo, nKnown);
+    if (nInfoSize > nKnown) {
+        memset((char *)pOutSized + nKnown, 0, nInfoSize - nKnown);
+    }
 }
 
 }  // namespace
@@ -306,14 +330,31 @@ void RecordPass(bool bBusy, uint32_t nMicroseconds) {
     }
 }
 
-void RegisterGame(rd_game_id nGameId, uint32_t nHashToken) {
+void RegisterGame(rd_game_id nGameId, uint32_t nHashToken, uint32_t nMaxPlayers) {
     ForgetGame(nGameId);
     ServerState & s = State();
     if (s.nGames < RD_ENGINE_MAX_GAMES) {
         s.aGames[s.nGames].nGameId = nGameId;
         s.aGames[s.nGames].nHashToken = nHashToken;
+        s.aGames[s.nGames].nMaxPlayers = nMaxPlayers;
         s.nGames++;
     }
+}
+
+bool GameIsFull(rd_game_id nGameId, uint32_t * pPlayers, uint32_t * pMaxPlayers) {
+    const GameEntry * pEntry = FindGame(nGameId);
+    *pPlayers = 0;
+    *pMaxPlayers = pEntry ? pEntry->nMaxPlayers : D2_MAX_PLAYERS;
+    if (nGameId == 0 || nGameId > kServerGameSlots) {
+        return false;
+    }
+    D2QServerGameStatsStrc tStats;
+    memset(&tStats, 0, sizeof(tStats));
+    if (!GS::QServerExportGameStats((uint16_t)nGameId, &tStats) || (uint16_t)tStats.nServerToken != (uint16_t)nGameId) {
+        return false;
+    }
+    *pPlayers = tStats.nClientCount > 0 ? (uint32_t)tStats.nClientCount : 0;
+    return *pPlayers >= *pMaxPlayers;
 }
 
 void ForgetGame(rd_game_id nGameId) {
@@ -619,7 +660,23 @@ RD_SERVER_API rd_result RD_CALL rd_server_get_stats(rd_server * pServer, rd_serv
 }
 
 RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * pServer, const rd_game_params * pParams, rd_game_id * pOutGameId) {
-    if (!IsServer(pServer) || !pParams || !pOutGameId || !pParams->name || !*pParams->name) {
+    return rd_game_create_ex(pServer, pParams, (uint32_t)RD_GAME_PARAMS_SIZE_V1, pOutGameId);
+}
+
+RD_SERVER_API rd_result RD_CALL rd_game_create_ex(rd_server * pServer, const rd_game_params * pParamsSized, uint32_t nParamsSize,
+                                                  rd_game_id * pOutGameId) {
+    if (pOutGameId) {
+        *pOutGameId = 0;
+    }
+    if (!IsServer(pServer) || !pParamsSized || !pOutGameId || nParamsSize < RD_GAME_PARAMS_SIZE_V1) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    // The host's struct as far as it reaches, the defaults past it.
+    rd_game_params tParams;
+    memset(&tParams, 0, sizeof(tParams));
+    memcpy(&tParams, pParamsSized, nParamsSize < sizeof(tParams) ? nParamsSize : sizeof(tParams));
+    const rd_game_params * pParams = &tParams;
+    if (!pParams->name || !*pParams->name) {
         return RD_ERR_INVALID_ARGUMENT;
     }
     *pOutGameId = 0;
@@ -668,9 +725,11 @@ RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * pServer, const rd_gam
         return RD_ERR_ENGINE;
     }
     const uint32_t nHashToken = GS::QServerFindGameTokenByName(szName);
-    RegisterGame(nServerToken, nHashToken);
+    const uint32_t nMaxPlayers = pParams->max_players && pParams->max_players < D2_MAX_PLAYERS ? pParams->max_players : D2_MAX_PLAYERS;
+    RegisterGame(nServerToken, nHashToken, nMaxPlayers);
     *pOutGameId = nServerToken;
-    Log(RD_LOG_INFO, "game %s created: id %u, flags 0x%x", szName, (unsigned)nServerToken, (unsigned)nFlags);
+    Log(RD_LOG_INFO, "game %s created: id %u, flags 0x%x, %u players", szName, (unsigned)nServerToken, (unsigned)nFlags,
+        (unsigned)nMaxPlayers);
     return RD_OK;
 }
 
@@ -711,7 +770,11 @@ RD_SERVER_API rd_result RD_CALL rd_game_close(rd_server * pServer, rd_game_id nG
 }
 
 RD_SERVER_API uint32_t RD_CALL rd_game_list(rd_server * pServer, rd_game_info * pOut, uint32_t nCapacity) {
-    if (!IsServer(pServer) || !OnServerThread() || (!pOut && nCapacity)) {
+    return rd_game_list_ex(pServer, pOut, nCapacity, (uint32_t)RD_GAME_INFO_SIZE_V1);
+}
+
+RD_SERVER_API uint32_t RD_CALL rd_game_list_ex(rd_server * pServer, rd_game_info * pOut, uint32_t nCapacity, uint32_t nInfoSize) {
+    if (!IsServer(pServer) || !OnServerThread() || (!pOut && nCapacity) || nInfoSize < RD_GAME_INFO_SIZE_V1) {
         return 0;
     }
     uint16_t aIds[1024];
@@ -724,14 +787,19 @@ RD_SERVER_API uint32_t RD_CALL rd_game_list(rd_server * pServer, rd_game_info * 
         D2QServerGameStatsStrc tStats;
         memset(&tStats, 0, sizeof(tStats));
         if (GS::QServerExportGameStats(aIds[i], &tStats)) {
-            FillGameInfo(tStats, &pOut[nWritten++]);
+            FillGameInfo(tStats, (rd_game_info *)((char *)pOut + (size_t)nWritten * nInfoSize), nInfoSize);
+            nWritten++;
         }
     }
     return nWritten;
 }
 
 RD_SERVER_API rd_result RD_CALL rd_game_get(rd_server * pServer, rd_game_id nGameId, rd_game_info * pOut) {
-    if (!IsServer(pServer) || !pOut || nGameId == 0 || nGameId > 0xffff) {
+    return rd_game_get_ex(pServer, nGameId, pOut, (uint32_t)RD_GAME_INFO_SIZE_V1);
+}
+
+RD_SERVER_API rd_result RD_CALL rd_game_get_ex(rd_server * pServer, rd_game_id nGameId, rd_game_info * pOut, uint32_t nInfoSize) {
+    if (!IsServer(pServer) || !pOut || nGameId == 0 || nGameId > 0xffff || nInfoSize < RD_GAME_INFO_SIZE_V1) {
         return RD_ERR_INVALID_ARGUMENT;
     }
     if (!OnServerThread()) {
@@ -747,7 +815,7 @@ RD_SERVER_API rd_result RD_CALL rd_game_get(rd_server * pServer, rd_game_id nGam
     if (!GS::QServerExportGameStats((uint16_t)nGameId, &tStats) || (uint16_t)tStats.nServerToken != (uint16_t)nGameId) {
         return RD_ERR_NOT_FOUND;
     }
-    FillGameInfo(tStats, pOut);
+    FillGameInfo(tStats, pOut, nInfoSize);
     return RD_OK;
 }
 

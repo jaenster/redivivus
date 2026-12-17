@@ -94,9 +94,12 @@ bool StopRequested();
 // The result rd_server_run returns, set by the server row.
 void SetRunResult(rd_result nResult);
 
-// The game registry: the hash token the engine keys a game by, for each game id the
-// library created. Server thread only.
-void RegisterGame(rd_game_id nGameId, uint32_t nHashToken);
+// The game registry: the hash token the engine keys a game by, and the most players the game
+// takes, for each game id the library created. Server thread only.
+void RegisterGame(rd_game_id nGameId, uint32_t nHashToken, uint32_t nMaxPlayers);
+// True when the game holds as many clients as it takes; *pPlayers and *pMaxPlayers say how
+// many (a game the library did not create takes the engine's limit).
+bool GameIsFull(rd_game_id nGameId, uint32_t * pPlayers, uint32_t * pMaxPlayers);
 void ForgetGame(rd_game_id nGameId);
 void ForgetAllGames();
 // The id of the game the engine keys by nHashToken, or 0.
