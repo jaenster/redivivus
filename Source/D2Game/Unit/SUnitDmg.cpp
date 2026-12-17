@@ -3032,7 +3032,7 @@ static void __stdcall sPlayerUpdateExperience(::SGAMEDATA * pGame, D2UnitStrc * 
     SUnitEvent::DispatchEventsByType(pGame, 0xc, pUnit, nullptr, nullptr);
 }
 
-// Iterator callback used when distributing kill experience to nearby party members. For each candidate player unit (pUnit), checks if dead (early-return), then tests whether the unit is within range of the victim (squared-distance threshold 0x1900). If in range, appends the unit and its level into the pPartyExp accumulator struct (max 8 players); halts fatally if the party array is full.
+// Iterator callback used when distributing kill experience to nearby party members. For each candidate player unit (pUnit), checks if dead (early-return), then tests whether the unit is within range of the victim (squared-distance threshold 0x1900). If in range, appends the unit and its level into the pPartyExp accumulator struct (max D2_MAX_PLAYERS players); halts fatally if the party array is full.
 void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2PartyExperienceStrc * pPartyExp) {
     if (UnitIsDead(pUnit)) {
       return;
@@ -3059,7 +3059,7 @@ void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, D2UnitStrc * pUni
         return;
       }
     }
-    if (pPartyExp->nPlayers >= 8) {
+    if (pPartyExp->nPlayers >= D2_MAX_PLAYERS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf25);
       exit(-1);
     }
@@ -3086,7 +3086,13 @@ static void __stdcall sPartyShareExperience(::SGAMEDATA * pGame, D2UnitStrc * pU
       return;
     }
 
+#if D2_MAX_PLAYERS > 8
+    // With more members the 32-bit product wraps for bases an eight-member party never reaches
+    // (above 1.6 million experience at sixteen members), so it is taken in 64 bits.
+    int nExperience = (int)(nBaseExperience + 89 * (int64_t)nBaseExperience * (sParty.nPlayers - 1) / 256);
+#else
     int nExperience = nBaseExperience + 89 * nBaseExperience * (sParty.nPlayers - 1) / 256;
+#endif
     float fMultiplier = (float)nExperience / (float)sParty.nPlayerLevelSum;
     for (int i = 0; i < sParty.nPlayers; ++i) {
       int32_t nPlayerLevel = sParty.nPlayerLevels[i];
