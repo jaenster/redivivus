@@ -596,6 +596,9 @@ typedef struct TestClient {
     int bSawSeed;            /* a 0x03 for act 1 with the scenario's seed came */
     size_t nIn;
     int nSavesAtEnter;   /* nSave + nUnchanged when it entered this round */
+    int nPeerLeaves;     /* leaves of other players from the game it was in (each saves it too) */
+    int nPeerLeavesAtEnter;
+    int nPeerSaves;      /* those leaves while it played: the most of nMidGameSaves they explain */
     int nMidGameSaves;   /* saves and unchanged checks while it played, before its leave */
     double fEnterMs;     /* when it entered this round */
     double fPlayedMs;    /* how long it played, over its rounds */
@@ -853,6 +856,17 @@ static void RD_CALL ScnLeave(void * pUser, const rd_player_info * p) {
     }
     c->nLeave++;
     CHECK_EQ(p->game_id, ClientGame(c));
+    /* A leave saves everyone still in the game as well (SavePlayerOnCleanUp's loop, 1.14d): that is
+     * a save of theirs while they play that is not the interval's. */
+    {
+        int i;
+        for (i = 0; i < gnScnClients; i++) {
+            TestClient * o = &gaClients[i];
+            if (o != c && o->eState == CS_IN && o->nEnter > o->nRound && ClientGame(o) == p->game_id) {
+                o->nPeerLeaves++;
+            }
+        }
+    }
     CHECK(strcmp(p->account_name, c->szAccount) == 0);
     gfScnLastLeave = NowMs();
 }
@@ -1087,6 +1101,7 @@ static void ScnStepClient(TestClient * c, int nIndex) {
                 c->eState = CS_IN;
                 c->nTicks = 0;
                 c->nSavesAtEnter = c->nSave + c->nUnchanged;
+                c->nPeerLeavesAtEnter = c->nPeerLeaves;
                 c->fEnterMs = NowMs();
             }
             return;
@@ -1120,6 +1135,7 @@ static void ScnStepClient(TestClient * c, int nIndex) {
                 CHECK_EQ(c->nGreeting, gpScn->bRaw ? 0 : 1);
                 CHECK_EQ(c->nFirstPacket, 0x01);
                 c->nMidGameSaves += c->nSave + c->nUnchanged - c->nSavesAtEnter;
+                c->nPeerSaves += c->nPeerLeaves - c->nPeerLeavesAtEnter;
                 c->fPlayedMs += NowMs() - c->fEnterMs;
                 ScnSend(c, aLeave, 1);
                 c->eState = CS_WAIT_LEAVE;
@@ -1532,8 +1548,14 @@ static int RunScenario(const Scenario * pScn) {
                     gnFailures++;
                 }
             } else {
-                /* The engine's interval, 8192 frames, never comes in a test this short. */
-                CHECK_EQ(c->nMidGameSaves, 0);
+                /* The engine's interval, 8192 frames, never comes in a test this short: what it
+                 * was saved while it played, other players' leaves saved (one each at most: a
+                 * leave whose own save finds its character unchanged saves nobody else). */
+                if (c->nMidGameSaves > c->nPeerSaves) {
+                    fprintf(stderr, "FAIL [%s] %s: %d saves while playing, %d leaves of others in its game\n",
+                        pScn->szName, c->szName, c->nMidGameSaves, c->nPeerSaves);
+                    gnFailures++;
+                }
             }
             nEntered += c->nEnter;
         }
