@@ -74,6 +74,9 @@ const ListenerConfig & Listener();
 // posted with rd_server_post, then the character deliveries that arrived since.
 void RunPendingWork();
 
+// Closes the connections whose game logon was refused on an earlier pass (RunPendingWork).
+void CloseRefusedLogons();
+
 // Hands one queued character answer to the engine (ServerRealm.cpp). bRefuse: no character.
 void DeliverCharacter(rd_request_id nRequestId, const uint8_t * pData, uint32_t nSize, bool bRefuse);
 

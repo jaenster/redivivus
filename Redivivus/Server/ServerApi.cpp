@@ -295,6 +295,7 @@ void SetRunResult(rd_result nResult) {
 
 void RunPendingWork() {
     ServerState & s = State();
+    CloseRefusedLogons();
     PostedWork * pPosted;
     Delivery * pDeliveries;
     {

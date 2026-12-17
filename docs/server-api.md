@@ -147,8 +147,11 @@ game and the reverse.
 with the client, the game, the name, the account (once `validate_join` granted one) and the
 reason:
 
-- The game logon's checks (D2Game `IsValidChecks`, 1.14d 0x52c690), which send the client
-  nothing: it shows "Failed to join". Reasons from 0x100: the name's length (0x101), the language
+- The game logon's checks (D2Game `IsValidChecks`, 1.14d 0x52c690). On a realm the engine sends
+  the client nothing and leaves its connection open; the library then tells the client as the
+  engine does without a realm (0xB4 0x0F for a full game, 0xB4 6 for any other) and closes the
+  connection on the next pass. A connection that already plays a character (0x103) stays open.
+  Reasons from 0x100: the name's length (0x101), the language
   (0x102), a connection that already plays a character (0x103), a character of that name already
   on the server (0x104), no such game (0x105), not a class (0x106), a forbidden character in the
   name (0x107), the realm (0x108: `validate_join` said no, which the host already knows).
@@ -230,8 +233,11 @@ next to the Outer Cloister with the retail engine, and that rooms on both sides 
 list each other as near rooms. Without the MPQs it says it skipped. It and the engine tests run under CTest:
 [testing.md](testing.md).
 
-With data and a character it also runs five scenarios on POSIX, each a server process of its
-own (the test renames the character for every client, two characters per account):
+With data and a character it also runs scenarios on POSIX, each a server process of its own (the
+test renames the character for every client, two characters per account; `RD_TEST_SCENARIO`
+runs one by name). The servers listen on fixed ports and the clients go by fixed names, so the
+test holds a lock (`/tmp/redivivus_server_test.lock`) for its run: a second run on the machine
+waits for the first instead of joining its servers.
 
 | Scenario | Games, clients | Config | Checks |
 |-|-|-|-|
@@ -239,11 +245,12 @@ own (the test renames the character for every client, two characters per account
 | two | 2, 4 | `connections_per_ip` -1 | every account has a character in each game at once; every client then hops to the other game while its account's other character still plays there |
 | seven | 7, 14 | port 4123, `raw_stream`, no limit, every game of seed 0x5EED1234 | an 8th game is refused, nothing listens on 4000, the same hop, the `0xAF00` greeting and the packets unframed; `rd_game_info.seed` is the seed and every client is sent it in act 1's 0x03 (the other scenarios' games report a rolled seed) |
 | tuned | 1, 2 | `listen_address` `"::"`, `extra_archives` {d2char.mpq} (opened at 6000), `save_interval_frames` 25, `empty_game_idle_ms` 4000, no limit | the second client joins over IPv6 (::1); each client is saved (or found unchanged) about once a second while it plays (the other scenarios, on the engine's 8192 frames, never save mid-game); a game nobody joins closes 4 s after its creation, and the played one 1 s after its last leave, by `rd_server_set_empty_game_idle(1000)` |
-| refuse | 2, 2 | `raw_stream`, no limit | a logon for a game that does not exist reaches `on_join_refused` as 0x105 with no account; an expansion character admitted into a classic game is refused after its load with 0xB4 0x18, which the client receives and `on_join_refused` reports with its account; no other scenario has a refusal |
+| refuse | 2, 2 | `raw_stream`, no limit | a logon for a game that does not exist reaches `on_join_refused` as 0x105 with no account, and the client is sent 0xB4 6 and disconnected; an expansion character admitted into a classic game is refused after its load with 0xB4 0x18, which the client receives and `on_join_refused` reports with its account; no other scenario has a refusal |
 | noarchive | 0, 0 | an extra archive that does not exist | `rd_server_run` returns `RD_ERR_DATA` |
 
 Every client of `two` and `seven` must enter both its games and leave them with a save, none
-dropped, none released. Every scenario reads `rd_server_get_stats`: creating its games takes one
+dropped, none released. In `full` and `chosen` (players per game) the client one over the limit
+is refused before `validate_join` and disconnected by the server. Every scenario reads `rd_server_get_stats`: creating its games takes one
 pool manager each (all 8 with `seven`'s 7 games), and passes with a frame were counted. The test passes the same way against the static and the shared library.
 
 ## A Zig host

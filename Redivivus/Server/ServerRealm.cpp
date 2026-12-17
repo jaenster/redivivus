@@ -26,6 +26,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/Server.h"
+#include "Source/D2Game/Game/Server/ServerCmd.h"
 #include "Source/D2Net/D2Net.h"
 #include "Redivivus/Server/ServerInternal.h"
 
@@ -463,7 +464,17 @@ void __fastcall GetDatabaseFileTime(FILETIME * pFileTime) {
 // The engine's refusal hook (Server.h): a join refused by the game logon's checks, with the
 // token and name the client sent, or by a 0xB4 (SendConnectionRefused), with neither: the
 // game is the one the connection was assigned to, the name the one its client record has.
+// The connections whose logon the checks refused, closed on the next pass (CloseRefusedLogons)
+// once the 0xB4 that tells the client why went out. gbTellingRefusal: that 0xB4 is passing
+// through the engine's hook, which reports every 0xB4; this one was reported already.
+int32_t gaRefusedLogons[64];
+uint32_t gnRefusedLogons = 0;
+bool gbTellingRefusal = false;
+
 void __fastcall JoinRefused(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason) {
+    if (gbTellingRefusal) {
+        return;
+    }
     if (gbFullRefused) {
         gbFullRefused = false;
         if (nReason == GS::SERVER_JOIN_REFUSED_REALM) {
@@ -498,6 +509,27 @@ void __fastcall JoinRefused(int32_t nClientId, uint16_t nGameToken, const char *
         t.reason = (uint32_t)nReason;
         r.on_join_refused(r.user, &t);
     }
+    // A refusal of the game logon's checks leaves the connection open in the engine: the realm
+    // path of D2GS_GAMELOGON (CCmd) answers nothing and drops nothing. The client is told as the
+    // engine tells it without a realm (sIsTokenFirstGame: 0x0F for a full game, 6 for any other
+    // refusal) and the connection is closed. CONNECTION_IN_USE is a connection already in a game:
+    // that one stays.
+    if (nReason > 0x100 && nReason != GS::SERVER_JOIN_REFUSED_CONNECTION_IN_USE) {
+        gbTellingRefusal = true;
+        GS::ServerCmd::SendConnectionRefused(nClientId, nReason == RD_JOIN_REFUSED_GAME_FULL ? 0x0f : 0x06);
+        gbTellingRefusal = false;
+        bool bQueued = false;
+        for (uint32_t i = 0; i < gnRefusedLogons; i++) {
+            bQueued = bQueued || gaRefusedLogons[i] == nClientId;
+        }
+        if (!bQueued) {
+            if (gnRefusedLogons == sizeof(gaRefusedLogons) / sizeof(gaRefusedLogons[0])) {
+                D2Net::Game::Server::QServerKillConnection(nClientId);  // a flood: no wait for the 0xB4
+            } else {
+                gaRefusedLogons[gnRefusedLogons++] = nClientId;
+            }
+        }
+    }
 }
 
 }  // namespace
@@ -511,6 +543,14 @@ static_assert(RD_JOIN_REFUSED_NO_GAME == GS::SERVER_JOIN_REFUSED_NO_GAME, "refus
 static_assert(RD_JOIN_REFUSED_CLASS == GS::SERVER_JOIN_REFUSED_CLASS, "refusal codes");
 static_assert(RD_JOIN_REFUSED_NAME_CHARACTERS == GS::SERVER_JOIN_REFUSED_NAME_CHARACTERS, "refusal codes");
 static_assert(RD_JOIN_REFUSED_REALM == GS::SERVER_JOIN_REFUSED_REALM, "refusal codes");
+
+void CloseRefusedLogons() {
+    const uint32_t n = gnRefusedLogons;
+    gnRefusedLogons = 0;
+    for (uint32_t i = 0; i < n; i++) {
+        D2Net::Game::Server::QServerKillConnection(gaRefusedLogons[i]);
+    }
+}
 
 D2BattleNetEventCallbackTable * BuildRealmTable() {
     static D2BattleNetEventCallbackTable sTable;

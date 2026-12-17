@@ -32,6 +32,7 @@
 #include <netinet/in.h>
 #include <netinet/tcp.h>
 #include <pthread.h>
+#include <sys/file.h>
 #include <sys/socket.h>
 #include <unistd.h>
 #define RD_TEST_CLIENT 1
@@ -1060,7 +1061,9 @@ static void ScnStepClient(TestClient * c, int nIndex) {
             return;
         case CS_WAIT_LOAD:
             if (gpScn->bOneOver && nIndex == gnScnClients - 1 && c->nTicks > 150) {
-                /* refused and still connected: the realm was never asked, nothing was loaded */
+                /* refused, and the server should have closed the connection by now */
+                fprintf(stderr, "FAIL [%s] %s was refused and is still connected\n", gpScn->szName, c->szName);
+                gnFailures++;
                 close(c->nSocket);
                 c->nSocket = -1;
                 c->eState = CS_REFUSED;
@@ -1327,10 +1330,9 @@ static int32_t RD_CALL RefuseTick(void * pUser) {
             }
             return 0;
         case 2:
-            /* the logon's checks: no reply, the refusal is the only word of it */
-            if (gnRefusals >= 1 && c->nTicks > 10) {
-                close(c->nSocket);
-                c->nSocket = -1;
+            /* the logon's checks refused it: the client is told (0xB4) and the server closes the
+             * connection (ScnRead above sees the end) */
+            if (gnRefusals >= 1 && c->nSocket < 0) {
                 gnRefuseStep++;
             }
             return 0;
@@ -1451,6 +1453,7 @@ static int RunScenario(const Scenario * pScn) {
         CHECK(strcmp(gaRefusals[0].szName, gaClients[0].szName) == 0);
         CHECK(strcmp(gaRefusals[0].szAccount, "") == 0);
         CHECK_EQ(gaClients[0].nValidate, 0);
+        CHECK(SawRefusal(&gaClients[0], 6));
         CHECK_EQ(gaRefusals[1].nReason, RD_JOIN_REFUSED_EXPANSION_CHARACTER);
         CHECK_EQ(gaRefusals[1].nGame, gaScnGames[1]);
         CHECK(strcmp(gaRefusals[1].szName, c->szName) == 0);
@@ -1484,6 +1487,7 @@ static int RunScenario(const Scenario * pScn) {
         }
         if (pLast) {
             CHECK_EQ(pLast->eState, CS_REFUSED);
+            CHECK_EQ(pLast->bDropped, 1);  /* the server closed it */
             CHECK_EQ(pLast->nValidate, 0);
             CHECK_EQ(pLast->nLoad, 0);
             CHECK_EQ(pLast->nEnter, 0);
@@ -1551,6 +1555,10 @@ static int RunScenario(const Scenario * pScn) {
 static void RunScenarioChild(const Scenario * pScn) {
     pid_t nPid;
     int nStatus = 0;
+    const char * szOnly = getenv("RD_TEST_SCENARIO");  /* run one scenario by name */
+    if (szOnly && *szOnly && strcmp(szOnly, pScn->szName) != 0) {
+        return;
+    }
     fflush(stdout);
     fflush(stderr);
     nPid = fork();
@@ -1615,6 +1623,20 @@ int main(void) {
     const char * szSave = getenv("RD_TEST_D2S");
     rd_game_params tParams;
     rd_game_id nGame = 0;
+
+#if !defined(_WIN32)
+    /* The servers listen on fixed ports (4000, 4123) and the clients go by fixed names, so two
+     * runs on one machine would join each other's servers. One run at a time; the lock goes
+     * with the process. */
+    {
+        const int nLock = open("/tmp/redivivus_server_test.lock", O_RDWR | O_CREAT, 0666);
+        if (nLock >= 0 && flock(nLock, LOCK_EX | LOCK_NB) != 0) {
+            printf("waiting for another redivivus_server_test on this machine\n");
+            fflush(stdout);
+            flock(nLock, LOCK_EX);
+        }
+    }
+#endif
 
     memset(&gRealm, 0, sizeof(gRealm));
     if (szSave && *szSave) {
