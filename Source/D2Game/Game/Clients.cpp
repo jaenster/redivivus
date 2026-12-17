@@ -135,6 +135,7 @@
 #include "Source/D2Game/Player/PlayerModes.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1815,7 +1816,7 @@ int32_t __fastcall LoadCharacterAndSendGameData(D2ClientStrc * pClient, ::SGAMED
     }
 }
 
-// Allocates and initializes D2ClientStrc (1304 bytes). Sets client ID, 180-second timeout, class (arena template override), char/account names, language. Initializes 16 hotkey slots to -1, zeroes packet lists. Inserts into game's client linked list and two hash tables (by ID and name). Max 8 clients per game. Returns new client or null if full.
+// Allocates and initializes D2ClientStrc (1304 bytes). Sets client ID, 180-second timeout, class (arena template override), char/account names, language. Initializes 16 hotkey slots to -1, zeroes packet lists. Inserts into game's client linked list and two hash tables (by ID and name). Max D2_MAX_PLAYERS (8) clients per game. Returns new client or null if full.
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001a88f5
 D2ClientStrc * __fastcall CreateClient(::SGAMEDATA * pGame, uint32_t nClientId, uint8_t nClass, char * pCharName, char * szAccountName, uint32_t dwPlayerData, uint8_t nLanguageId, uint32_t dwUnused1, uint32_t dwUnused2) {
@@ -1824,7 +1825,7 @@ D2ClientStrc * __fastcall CreateClient(::SGAMEDATA * pGame, uint32_t nClientId, 
     uint32_t bIsArenaMode;
     uint32_t nArenaClass;
     int nHotkeyIdx;
-    if (gQServerClientTablesInitialized && pGame && pGame->nClientsCount < 8) {
+    if (gQServerClientTablesInitialized && pGame && pGame->nClientsCount < D2_MAX_PLAYERS) {
       uint16_t wNameHash;
       pClient = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ClientStrc, ".\\GAME\\Clients.cpp", 0x347);
       memset(pClient, 0, sizeof(*pClient));
