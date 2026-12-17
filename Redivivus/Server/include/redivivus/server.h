@@ -421,6 +421,16 @@ typedef struct rd_server_config {
      * minutes) the moment its last player leaves, so a player who left such a game cannot
      * come back to it. */
     uint32_t keep_young_games;
+
+    /* The engine halted: one of its internal checks failed ("Unrecoverable internal error").
+     * Called once, on the halting thread, before the engine writes its own report and ends the
+     * process: a copy for the host to ship. where is the code that halted, "<file>+0x<offset>"
+     * (the program or library file it is in and its offset from that file's load address, for
+     * the build's map); line is the halt's line; report the engine's line about it (its address,
+     * its line, and what the code knew, if anything). The process ends when it returns. NULL: not
+     * called. halt_user is its first argument. */
+    void (RD_CALL * on_halt)(void * user, const char * where, int32_t line, const char * report);
+    void * halt_user;
 } rd_server_config;
 
 #define RD_MAX_EXTRA_ARCHIVES 16
@@ -429,6 +439,11 @@ typedef struct rd_server_config {
 /* The size of rd_server_config as the first release of RD_SERVER_API_VERSION 1 had it,
  * through log_user: the smallest struct_size the library accepts. */
 #define RD_SERVER_CONFIG_SIZE_V1 (offsetof(rd_server_config, connections_per_ip))
+
+/* The size of rd_server_config through halt_user. A library whose rd_server_config_size() is
+ * at least this has on_halt, and the other fields of the same release that a host cannot see
+ * being read (each says so where it is declared). */
+#define RD_SERVER_CONFIG_SIZE_V2 (offsetof(rd_server_config, halt_user) + sizeof(void *))
 
 /* Fills *config with the defaults for this header's version (api_version, struct_size and
  * realm_size set, everything else zero or NULL). [any thread] */

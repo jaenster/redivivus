@@ -636,6 +636,7 @@ typedef struct Scenario {
                               * be sent it in its act's 0x03 */
     int nRejoin;             /* the rejoin scenarios (RejoinTick): 1 with release_stale_seat, 2 without */
     int bChat;               /* the chat scenario (ChatTick) */
+    int bHalt;               /* the halt scenario (HaltTick) */
 } Scenario;
 
 static const Scenario * gpScn;
@@ -1692,6 +1693,38 @@ static int32_t RD_CALL ChatTick(void * pUser) {
     return 0;
 }
 
+#if defined(RD_TEST_STATIC_LIBRARY)
+/* The engine's halt (Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt), reached by its C++
+ * name in the static library: the test's way to make the engine halt. */
+extern void _ZN3Fog3Src12ErrorManager30UnrecoverableInternalErrorHaltEPcPvi(char * szMessage, void * pAddress,
+                                                                           int32_t nLine);
+#endif
+
+/* halt: the engine halts; on_halt hears it, and the process ends with the code the scenario
+ * expects (kHaltExit) only when it did. */
+enum { kHaltExit = 77, kHaltLine = 0x1234 };
+
+static void RD_CALL ScnHalt(void * pUser, const char * szWhere, int32_t nLine, const char * szReport) {
+    CHECK(pUser == &gpScn);
+    CHECK_EQ(nLine, kHaltLine);
+    CHECK(strncmp(szWhere, "redivivus_server_test+0x", 24) == 0);
+    CHECK(strstr(szReport, "Unrecoverable internal error") != NULL);
+    CHECK(strstr(szReport, "(line 4660)") != NULL);
+    printf("[%s] on_halt: %s, line %d: %s\n", gpScn->szName, szWhere, (int)nLine, szReport);
+    fflush(stdout);
+    _exit(gnFailures ? 1 : kHaltExit);
+}
+
+static int32_t RD_CALL HaltTick(void * pUser) {
+    (void)pUser;
+#if defined(RD_TEST_STATIC_LIBRARY)
+    _ZN3Fog3Src12ErrorManager30UnrecoverableInternalErrorHaltEPcPvi("", (void *)0x5ba, kHaltLine);
+#endif
+    fprintf(stderr, "FAIL [%s] the engine's halt came back\n", gpScn->szName);
+    gnFailures++;
+    return 1;
+}
+
 /* True when the 5-byte 0xB4 refusal with nReason is in what the client was sent (raw stream). */
 static int SawRefusal(const TestClient * c, uint32_t nReason) {
     size_t i;
@@ -1748,7 +1781,12 @@ static int RunScenario(const Scenario * pScn) {
     tRealm.on_player_enter = ScnEnter;
     tRealm.on_player_leave = ScnLeave;
     tRealm.on_game_close = ScnGameClose;
-    tRealm.on_tick = pScn->bRefuseProbe ? RefuseTick : pScn->nRejoin ? RejoinTick : pScn->bChat ? ChatTick : ScnTick;
+    tRealm.on_tick = pScn->bRefuseProbe ? RefuseTick : pScn->nRejoin ? RejoinTick : pScn->bChat ? ChatTick
+        : pScn->bHalt ? HaltTick : ScnTick;
+    if (pScn->bHalt) {
+        tConfig.on_halt = ScnHalt;
+        tConfig.halt_user = &gpScn;
+    }
     tRealm.on_join_refused = ScnRefused;
     if (pScn->bChat) {
         tRealm.on_player_chat = ScnChat;
@@ -1950,7 +1988,9 @@ static void RunScenarioChild(const Scenario * pScn) {
     } else if (WIFSIGNALED(nStatus)) {
         fprintf(stderr, "FAIL [%s] the server process died of signal %d\n", pScn->szName, WTERMSIG(nStatus));
         gnFailures++;
-    } else if (!WIFEXITED(nStatus) || WEXITSTATUS(nStatus) != 0) {
+    } else if (pScn->bHalt && WIFEXITED(nStatus) && WEXITSTATUS(nStatus) == kHaltExit) {
+        printf("PASS [%s]\n", pScn->szName);
+    } else if (pScn->bHalt || !WIFEXITED(nStatus) || WEXITSTATUS(nStatus) != 0) {
         fprintf(stderr, "FAIL [%s] the scenario failed (exit %d)\n", pScn->szName, WEXITSTATUS(nStatus));
         gnFailures++;
     } else {
@@ -1993,6 +2033,13 @@ static void RunScenarios(void) {
         static const Scenario kChat = {"chat", 1, 1, 1, 0, -1, 1, 0, .bChat = 1};
         RunScenarioChild(&kChat);
     }
+#if defined(RD_TEST_STATIC_LIBRARY)
+    {
+        /* halt: the engine halts while it runs, and the host hears it first */
+        static const Scenario kHalt = {"halt", 0, 0, 1, 0, -1, 0, 0, .bHalt = 1};
+        RunScenarioChild(&kHalt);
+    }
+#endif
 }
 #endif
 
@@ -2041,6 +2088,7 @@ int main(void) {
     CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_VERSION);
     CHECK(pServer == NULL);
     CHECK_EQ(rd_server_config_size(), sizeof(tConfig));
+    CHECK(rd_server_config_size() >= RD_SERVER_CONFIG_SIZE_V2);
     rd_server_config_init(&tConfig);
     tConfig.struct_size = (uint32_t)RD_SERVER_CONFIG_SIZE_V1 - 1;
     CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_VERSION);

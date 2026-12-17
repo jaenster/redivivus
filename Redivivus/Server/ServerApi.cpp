@@ -528,6 +528,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     s.nEmptyGameIdleMs = pConfig->empty_game_idle_ms;
     s.bKeepYoungGames = pConfig->keep_young_games != 0;
     s.bListen6 = bListen6;
+    SetHaltHandler(pConfig->on_halt, pConfig->halt_user);
     s.nExtraArchives = pConfig->extra_archive_count;
     for (uint32_t i = 0; i < s.nExtraArchives; i++) {
         s.aszExtraArchives[i] = CopyString(pConfig->extra_archives[i]);

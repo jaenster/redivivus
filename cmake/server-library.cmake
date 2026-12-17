@@ -153,6 +153,8 @@ endif()
 add_executable(redivivus_server_test EXCLUDE_FROM_ALL "${D2_SERVER_LIB_DIR}/test/server_test.c")
 set_target_properties(redivivus_server_test PROPERTIES LINKER_LANGUAGE CXX)
 target_link_libraries(redivivus_server_test PRIVATE redivivus_server_a)
+# The static test reaches an engine function by its C++ name (the halt scenario).
+target_compile_definitions(redivivus_server_test PRIVATE RD_TEST_STATIC_LIBRARY=1)
 add_executable(redivivus_server_test_shared EXCLUDE_FROM_ALL "${D2_SERVER_LIB_DIR}/test/server_test.c")
 target_include_directories(redivivus_server_test_shared PRIVATE "${D2_SERVER_LIB_DIR}/include")
 target_link_libraries(redivivus_server_test_shared PRIVATE redivivus_server)

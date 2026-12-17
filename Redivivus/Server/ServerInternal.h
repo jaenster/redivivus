@@ -128,4 +128,7 @@ void LogInfo(const char * szFormat, ...)
 #endif
     ;
 
+// The host's on_halt (ServerHalt.cpp): set before the engine runs; NULL tells nobody.
+void SetHaltHandler(void (RD_CALL * pfnOnHalt)(void *, const char *, int32_t, const char *), void * pUser);
+
 }  // namespace Redivivus::Server
