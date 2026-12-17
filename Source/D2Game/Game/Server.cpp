@@ -108,9 +108,12 @@ static uint32_t Frames_TimeBetweenFrames = 0; D2_STATIC_GUARD(Frames_TimeBetween
 // Redivivus: what the dedicated server's host sets of what 1.14d has as constants (Server.h). The
 // other builds keep the constants.
 static int gnServerSaveIntervalFrames = 8192;
+static uint32_t gnServerEmptyGameIdleMs = 300000;
 #define SERVER_SAVE_INTERVAL_FRAMES gnServerSaveIntervalFrames
+#define SERVER_EMPTY_GAME_IDLE_MS gnServerEmptyGameIdleMs
 #else
 #define SERVER_SAVE_INTERVAL_FRAMES 8192
+#define SERVER_EMPTY_GAME_IDLE_MS 300000
 #endif
 
 namespace D2Game::GAME::Server {
@@ -470,6 +473,11 @@ void __stdcall SetForcedGameSeed(uint32_t dwForcedSeed) {
 // Redivivus (Server.h).
 void __stdcall SetServerSaveIntervalFrames(uint32_t nFrames) {
     gnServerSaveIntervalFrames = (nFrames && nFrames <= 0x7fffffff) ? (int)nFrames : 8192;
+}
+
+// Redivivus (Server.h).
+void __stdcall SetServerEmptyGameIdleMs(uint32_t nMilliseconds) {
+    gnServerEmptyGameIdleMs = nMilliseconds ? nMilliseconds : 300000;
 }
 #endif
 
@@ -2836,7 +2844,7 @@ int32_t __stdcall QServerDispatchAndCleanup(uint32_t * pTokenCursor, int32_t bFo
             if (!pGame->dwLastUpdateTick) {
               pGame->dwLastUpdateTick = dwTickCount;
             }
-            if (dwTickCount - pGame->dwLastUpdateTick > 300000 || pGame->dwGameFrame > 0x5dc && pGame->dwGameFrame < 0x1d4c) {
+            if (dwTickCount - pGame->dwLastUpdateTick > SERVER_EMPTY_GAME_IDLE_MS || pGame->dwGameFrame > 0x5dc && pGame->dwGameFrame < 0x1d4c) {
               Server::Unlock(pGame);
               QServerDestroyGameByToken(nToken);
               goto next_game;

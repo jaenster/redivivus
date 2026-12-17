@@ -59,14 +59,24 @@ library reads.
 | Field | Default (0) | What it does |
 |-|-|-|
 | `save_interval_frames` | 8192 frames, about 5.5 minutes | How often every player of a game is saved while it plays, in game frames (25 a second, counted per game). |
+| `empty_game_idle_ms` | 300000, five minutes | How long a game nobody plays in is kept before the engine destroys it; `rd_server_set_empty_game_idle` changes it while the server runs. |
 
 **The save interval** is the `dwGameFrame % 8192` in D2Game's `sUpdateClients` (1.14d 0x52d45c),
 which is the only periodic path to `save_character`: a server that dies, or a client that drops
 without a leave, loses what changed since. The modulus reads the configured value, so any interval
 works, not only powers of two. A save is cheap when nothing changed: the engine compares the new
 save with the one the realm delivered and calls `character_unchanged` instead of `save_character`.
-In the server build only (`D2_TARGET_SERVER`, `SetServerSaveIntervalFrames`); the game's own build
-keeps the constant, its objects unchanged.
+
+**The empty-game idle time** is the `300000` in D2Game's `QServerDispatchAndCleanup` (1.14d
+0x52fe59), counted from the first pass that found the game empty, so the players who left can
+come back to the game as they left it. A game holds one of Fog's memory-pool managers until it is
+destroyed (`RD_ENGINE_MAX_GAMES`), so a host that runs short of game slots shortens it with
+`rd_server_set_empty_game_idle` [server thread], for every game including those empty now, and
+lengthens it again when it has room. The same check also destroys at once an empty game 1500 to
+7500 frames old (one to five minutes); that rule is the engine's and stays.
+
+Both are set in the server build only (`D2_TARGET_SERVER`: `SetServerSaveIntervalFrames`,
+`SetServerEmptyGameIdleMs`); the game's own build keeps the constants, its objects unchanged.
 
 ## The realm contract
 
@@ -81,7 +91,7 @@ keeps the constant, its objects unchanged.
 | The player left or dropped | `on_player_leave` | |
 | A level up | `on_player_update` | |
 | A ladder standing after a save | `on_ladder_update` | |
-| A game ended (emptied and timed out, or `rd_game_close`) | `on_game_close` | |
+| A game ended (empty for `empty_game_idle_ms`, or `rd_game_close`) | `on_game_close` | |
 | Every pass of the server loop (10-40 ms) | `on_tick` | nonzero to stop |
 
 A game's id is the engine's 16-bit server token: what `rd_game_create` returns, what the client
@@ -140,7 +150,7 @@ own (the test renames the character for every client, two characters per account
 | limit | 1, 2 | defaults | a second connection from one address is closed before its logon is asked about |
 | two | 2, 4 | `connections_per_ip` -1 | every account has a character in each game at once; every client then hops to the other game while its account's other character still plays there |
 | seven | 7, 14 | port 4123, `raw_stream`, no limit | an 8th game is refused, nothing listens on 4000, the same hop, the `0xAF00` greeting and the packets unframed |
-| tuned | 1, 2 | `save_interval_frames` 25, no limit | each client is saved (or found unchanged) about once a second while it plays; the other scenarios, on the engine's 8192 frames, never save mid-game |
+| tuned | 1, 2 | `save_interval_frames` 25, `empty_game_idle_ms` 4000, no limit | each client is saved (or found unchanged) about once a second while it plays (the other scenarios, on the engine's 8192 frames, never save mid-game); a game nobody joins closes 4 s after its creation, and the played one 1 s after its last leave, by `rd_server_set_empty_game_idle(1000)` |
 
 Every client of `two` and `seven` must enter both its games and leave them with a save, none
 dropped, none released. The test passes the same way against the static and the shared library.

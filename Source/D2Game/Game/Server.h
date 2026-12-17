@@ -262,6 +262,10 @@ void __stdcall SetForcedGameSeed(uint32_t dwForcedSeed);
 // The interval of the mid-game save (sUpdateClients: SaveAllPlayers every 8192 game frames, about
 // five and a half minutes); 0 restores 8192.
 void __stdcall SetServerSaveIntervalFrames(uint32_t nFrames);
+// How long an empty game is kept before QServerDispatchAndCleanup destroys it, in milliseconds
+// (300000); 0 restores 300000. The engine's other rule, which destroys at once an empty game 1500
+// to 7500 frames old, stays.
+void __stdcall SetServerEmptyGameIdleMs(uint32_t nMilliseconds);
 #endif
 // PACKET RECEIVE ENTRY: Server processes incoming client packets.
 // Called from game loop (SP) or QServer thread (MP).

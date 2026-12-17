@@ -124,6 +124,7 @@ struct ServerState {
     uint32_t nMaxGames = RD_ENGINE_MAX_GAMES;
     ListenerConfig tListener = {4000, 0, false};
     uint32_t nSaveIntervalFrames = 0;  // 0: the engine's own
+    uint32_t nEmptyGameIdleMs = 0;     // 0: the engine's own
     rd_log_fn pfnLog = nullptr;
     void * pLogUser = nullptr;
     rd_realm_callbacks tRealm = {};
@@ -414,6 +415,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     s.tListener.nConnectionsPerIp = pConfig->connections_per_ip;
     s.tListener.bRawStream = pConfig->raw_stream != 0;
     s.nSaveIntervalFrames = pConfig->save_interval_frames;
+    s.nEmptyGameIdleMs = pConfig->empty_game_idle_ms;
     if (pRealm) {
         s.tRealm = *pRealm;
     } else {
@@ -461,6 +463,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_run(rd_server * pServer) {
     s.nRunResult = RD_ERR_ENGINE;
     // What the config sets of what the engine has as constants, before the engine runs.
     GS::SetServerSaveIntervalFrames(s.nSaveIntervalFrames);
+    GS::SetServerEmptyGameIdleMs(s.nEmptyGameIdleMs);
 #if defined(_WIN32)
     // The engine may write into the line it parses: it gets a copy.
     char * szCmdLine = CopyString(s.szCommandLine);
@@ -525,6 +528,17 @@ RD_SERVER_API void RD_CALL rd_server_destroy(rd_server * pServer) {
     Queue<PostedWork>::FreeList(s.tPosted.TakeAll());
     Queue<Delivery>::FreeList(s.tDeliveries.TakeAll());
     SetStage(kStageDestroyed);
+}
+
+RD_SERVER_API rd_result RD_CALL rd_server_set_empty_game_idle(rd_server * pServer, uint32_t nMilliseconds) {
+    if (!IsServer(pServer)) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (!OnServerThread()) {
+        return RD_ERR_WRONG_THREAD;
+    }
+    GS::SetServerEmptyGameIdleMs(nMilliseconds);
+    return RD_OK;
 }
 
 RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * pServer, const rd_game_params * pParams, rd_game_id * pOutGameId) {

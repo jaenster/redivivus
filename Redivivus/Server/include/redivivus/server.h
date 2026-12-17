@@ -324,6 +324,13 @@ typedef struct rd_server_config {
      * on is taken as it is; saves are cheap when nothing changed, a few seconds is reasonable.
      * Leaving a game and the server's stop save as they always do. */
     uint32_t save_interval_frames;
+
+    /* How long a game nobody plays in is kept, in milliseconds, before the engine destroys it
+     * (on_game_close tells): from the moment it was found empty, so a player who left can come
+     * back to it as it was. 0: the engine's own 300000, five minutes. The engine also destroys
+     * at once an empty game 1500 to 7500 frames old (one to five minutes); that rule stays.
+     * rd_server_set_empty_game_idle changes it while the server runs. */
+    uint32_t empty_game_idle_ms;
 } rd_server_config;
 
 /* The size of rd_server_config as the first release of RD_SERVER_API_VERSION 1 had it,
@@ -366,6 +373,11 @@ RD_SERVER_API void RD_CALL rd_server_request_stop(rd_server * server);
 RD_SERVER_API rd_result RD_CALL rd_server_post(rd_server * server, void (RD_CALL * fn)(void * user),
                                                void * user);
 
+/* Sets how long an empty game is kept (rd_server_config.empty_game_idle_ms; 0 is the engine's
+ * five minutes) from now on, for every game, including those empty now: a host short of game
+ * slots shortens it, and lengthens it again when it has room. [server thread] */
+RD_SERVER_API rd_result RD_CALL rd_server_set_empty_game_idle(rd_server * server, uint32_t milliseconds);
+
 /* Frees the server. Call after rd_server_run returned, or instead of it. Queued posts and
  * deliveries are dropped. [any thread, once] */
 RD_SERVER_API void RD_CALL rd_server_destroy(rd_server * server);
@@ -387,7 +399,7 @@ typedef struct rd_game_params {
 /* Creates a game and stores its id in *out_game_id. Fails with RD_ERR_NAME_TAKEN when a
  * game of that name runs, RD_ERR_FULL at max_games or when the engine has no game slot,
  * RD_ERR_ENGINE when the engine refused. A game nobody joins is destroyed by the engine
- * after a few minutes (on_game_close tells). [server thread] */
+ * after empty_game_idle_ms (on_game_close tells). [server thread] */
 RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * server, const rd_game_params * params,
                                                rd_game_id * out_game_id);
 

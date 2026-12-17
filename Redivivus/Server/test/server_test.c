@@ -512,6 +512,12 @@ static void MakeNewCharacter(void) {
 #include <signal.h>
 #include <sys/wait.h>
 
+static double NowMs(void) {
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return (double)t.tv_sec * 1000.0 + (double)t.tv_nsec / 1e6;
+}
+
 #define SCN_MAX_CLIENTS 14
 #define SCN_MAX_GAMES RD_ENGINE_MAX_GAMES
 
@@ -558,6 +564,9 @@ typedef struct Scenario {
     int bLimitProbe;         /* the limit scenario */
     uint32_t nSaveFrames;    /* the config's save_interval_frames */
     int nHold;               /* extra ticks every client plays before it leaves */
+    uint32_t nIdleMs;        /* the config's empty_game_idle_ms; nonzero: a game nobody joins, and
+                              * the played games are left to close by themselves */
+    uint32_t nIdleAfterMs;   /* rd_server_set_empty_game_idle once every client left */
 } Scenario;
 
 static const Scenario * gpScn;
@@ -569,6 +578,10 @@ static int gnScnReleases = 0;
 static int gnScnStrangers = 0;  /* callbacks naming a character no client plays */
 static int gnScnTicks = 0;
 static int gnScnPhase = 0;      /* 0 create, 1 play, 2 close */
+static rd_game_id gnScnIdleGame = 0;  /* the game nobody joins */
+static double gfScnIdleCreated = 0, gfScnIdleClosed = 0;
+static double gfScnLastLeave = 0, gfScnPlayedClosed = 0;
+static int gbScnIdleSet = 0;
 
 /* The game stream's Huffman code: Fog's table of code lengths, codes assigned longest first. */
 static const uint8_t kHuffLengths[256] = {
@@ -746,12 +759,17 @@ static void RD_CALL ScnLeave(void * pUser, const rd_player_info * p) {
     c->nLeave++;
     CHECK_EQ(p->game_id, ClientGame(c));
     CHECK(strcmp(p->account_name, c->szAccount) == 0);
+    gfScnLastLeave = NowMs();
 }
 
 static void RD_CALL ScnGameClose(void * pUser, const rd_game_closed * g) {
     (void)pUser;
-    (void)g;
     gnScnGamesClosed++;
+    if (gnScnIdleGame && g->game_id == gnScnIdleGame) {
+        gfScnIdleClosed = NowMs();
+    } else if (g->game_id == gaScnGames[0]) {
+        gfScnPlayedClosed = NowMs();
+    }
 }
 
 static int ScnConnect(uint16_t nPort) {
@@ -828,12 +846,6 @@ static int ScnRead(TestClient * c) {
             }
         }
     }
-}
-
-static double NowMs(void) {
-    struct timespec t;
-    clock_gettime(CLOCK_MONOTONIC, &t);
-    return (double)t.tv_sec * 1000.0 + (double)t.tv_nsec / 1e6;
 }
 
 static int ScnAllInRound(int nRound) {
@@ -1004,6 +1016,11 @@ static int32_t RD_CALL ScnTick(void * pUser) {
             CHECK_EQ(rd_game_create(gpScnServer, &p, &nExtra), RD_ERR_FULL);
         }
         CHECK_EQ(rd_game_list(gpScnServer, NULL, 0), gpScn->nGames);
+        if (gpScn->nIdleMs) {
+            p.name = "scnidle";
+            CHECK_EQ(rd_game_create(gpScnServer, &p, &gnScnIdleGame), RD_OK);
+            gfScnIdleCreated = NowMs();
+        }
         if (gpScn->nPort && gpScn->nPort != 4000) {
             /* the listener moved: nothing answers on the default port */
             int s = ScnConnect(4000);
@@ -1023,6 +1040,15 @@ static int32_t RD_CALL ScnTick(void * pUser) {
     }
     if (!bDone) {
         return 0;
+    }
+    if (gpScn->nIdleMs) {
+        /* The played games are empty now: they close by themselves, after the idle time set
+         * from here on. */
+        if (!gbScnIdleSet) {
+            CHECK_EQ(rd_server_set_empty_game_idle(gpScnServer, gpScn->nIdleAfterMs), RD_OK);
+            gbScnIdleSet = 1;
+        }
+        return gnScnGamesClosed == gpScn->nGames + 1;
     }
     for (i = 0; i < gpScn->nGames; i++) {
         CHECK_EQ(rd_game_close(gpScnServer, gaScnGames[i]), RD_OK);
@@ -1058,6 +1084,7 @@ static int RunScenario(const Scenario * pScn) {
     tConfig.connections_per_ip = pScn->nPerIp;
     tConfig.raw_stream = pScn->bRaw;
     tConfig.save_interval_frames = pScn->nSaveFrames;
+    tConfig.empty_game_idle_ms = pScn->nIdleMs;
     memset(&tRealm, 0, sizeof(tRealm));
     tRealm.validate_join = ScnValidate;
     tRealm.load_character = ScnLoad;
@@ -1073,7 +1100,18 @@ static int RunScenario(const Scenario * pScn) {
     CHECK_EQ(nResult, RD_OK);
     rd_server_destroy(gpScnServer);
     CHECK_EQ(gnScnStrangers, 0);
-    CHECK_EQ(gnScnGamesClosed, pScn->nGames);
+    CHECK_EQ(gnScnGamesClosed, pScn->nGames + (pScn->nIdleMs ? 1 : 0));
+    if (pScn->nIdleMs) {
+        /* The game nobody joined closed after the config's idle time; the played one, after the
+         * idle time set once its players had left. The engine checks every 40 ms or so. */
+        const double fIdle = gfScnIdleClosed - gfScnIdleCreated;
+        const double fPlayed = gfScnPlayedClosed - gfScnLastLeave;
+        printf("[%s] the empty game closed after %.0f ms (empty_game_idle_ms %u), the played one %.0f ms after "
+               "its last leave (set to %u)\n", pScn->szName, fIdle, (unsigned)pScn->nIdleMs, fPlayed,
+            (unsigned)pScn->nIdleAfterMs);
+        CHECK(fIdle >= pScn->nIdleMs && fIdle < pScn->nIdleMs + 2000);
+        CHECK(fPlayed >= pScn->nIdleAfterMs && fPlayed < pScn->nIdleAfterMs + 2000);
+    }
     if (pScn->bLimitProbe) {
         /* The second connection from the address was closed before its logon was asked about. */
         CHECK_EQ(gaClients[1].eState, CS_REFUSED);
@@ -1150,7 +1188,7 @@ static void RunScenarios(void) {
     static const Scenario kTwo = {"two", 2, 4, 2, 0, -1, 0, 0};
     static const Scenario kSeven = {"seven", 7, 14, 2, 4123, -1, 1, 0};
     /* tuned: the config's settings past the first release, each one checked by what it changes */
-    static const Scenario kTuned = {"tuned", 1, 2, 1, 0, -1, 0, 0, 25, 150};
+    static const Scenario kTuned = {"tuned", 1, 2, 1, 0, -1, 0, 0, 25, 150, 4000, 1000};
     RunScenarioChild(&kLimit);
     RunScenarioChild(&kTwo);
     RunScenarioChild(&kSeven);
@@ -1242,6 +1280,7 @@ int main(void) {
     CHECK_EQ(rd_game_create(pServer, &tParams, &nGame), RD_ERR_WRONG_THREAD);
     CHECK_EQ(rd_game_list(pServer, NULL, 0), 0);
     CHECK_EQ(rd_player_kick(pServer, "Nobody"), RD_ERR_WRONG_THREAD);
+    CHECK_EQ(rd_server_set_empty_game_idle(pServer, 1000), RD_ERR_WRONG_THREAD);
     CHECK_EQ(rd_character_deliver(pServer, 12345, gRealm.aSave, 1), RD_ERR_NOT_FOUND);
     CHECK_EQ(rd_character_refuse(pServer, 12345), RD_ERR_NOT_FOUND);
     CHECK_EQ(rd_server_post(pServer, NULL, NULL), RD_ERR_INVALID_ARGUMENT);

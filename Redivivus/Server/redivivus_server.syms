@@ -8,6 +8,7 @@ rd_server_create
 rd_server_run
 rd_server_request_stop
 rd_server_post
+rd_server_set_empty_game_idle
 rd_server_destroy
 rd_game_create
 rd_game_close
