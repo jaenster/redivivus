@@ -90,6 +90,18 @@ lengthens it again when it has room. The same check also destroys at once an emp
 Both are set in the server build only (`D2_TARGET_SERVER`: `SetServerSaveIntervalFrames`,
 `SetServerEmptyGameIdleMs`); the game's own build keeps the constants, its objects unchanged.
 
+## Extra archives
+
+`extra_archives` (`extra_archive_count` of them, at most `RD_MAX_EXTRA_ARCHIVES` = 16) are MPQs
+the server opens after the game's own, each a file name in `data_dir` or a path, the way the
+game opens its own (`ArchiveLoadMPQ`: the name as given, then beside the executable). The first
+opens at priority 6000 (`RD_EXTRA_ARCHIVE_PRIORITY`), the next at 6001, and so on: above
+patch_d2.mpq's 5000, so Storm finds a file in them before the game's copy, and of two extra
+archives the later one's. This is how a mod's data reaches the server: a client that opens
+the same archive above its own sees the tables the server reads. An archive that
+does not open fails `rd_server_run` with `RD_ERR_DATA`; one past the limit, an empty name or a
+path of 260 bytes or more is `RD_ERR_INVALID_ARGUMENT` from `rd_server_create`.
+
 ## Stats
 
 `rd_server_get_stats` [server thread] fills an `rd_server_stats` (the caller sets `struct_size`):
@@ -218,8 +230,9 @@ own (the test renames the character for every client, two characters per account
 | limit | 1, 2 | defaults | a second connection from one address is closed before its logon is asked about |
 | two | 2, 4 | `connections_per_ip` -1 | every account has a character in each game at once; every client then hops to the other game while its account's other character still plays there |
 | seven | 7, 14 | port 4123, `raw_stream`, no limit | an 8th game is refused, nothing listens on 4000, the same hop, the `0xAF00` greeting and the packets unframed |
-| tuned | 1, 2 | `listen_address` `"::"`, `save_interval_frames` 25, `empty_game_idle_ms` 4000, no limit | the second client joins over IPv6 (::1); each client is saved (or found unchanged) about once a second while it plays (the other scenarios, on the engine's 8192 frames, never save mid-game); a game nobody joins closes 4 s after its creation, and the played one 1 s after its last leave, by `rd_server_set_empty_game_idle(1000)` |
+| tuned | 1, 2 | `listen_address` `"::"`, `extra_archives` {d2char.mpq} (opened at 6000), `save_interval_frames` 25, `empty_game_idle_ms` 4000, no limit | the second client joins over IPv6 (::1); each client is saved (or found unchanged) about once a second while it plays (the other scenarios, on the engine's 8192 frames, never save mid-game); a game nobody joins closes 4 s after its creation, and the played one 1 s after its last leave, by `rd_server_set_empty_game_idle(1000)` |
 | refuse | 2, 2 | `raw_stream`, no limit | a logon for a game that does not exist reaches `on_join_refused` as 0x105 with no account; an expansion character admitted into a classic game is refused after its load with 0xB4 0x18, which the client receives and `on_join_refused` reports with its account; no other scenario has a refusal |
+| noarchive | 0, 0 | an extra archive that does not exist | `rd_server_run` returns `RD_ERR_DATA` |
 
 Every client of `two` and `seven` must enter both its games and leave them with a save, none
 dropped, none released. Every scenario reads `rd_server_get_stats`: creating its games takes one

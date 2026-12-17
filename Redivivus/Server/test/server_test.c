@@ -464,8 +464,13 @@ static int32_t RD_CALL OnTick(void * pUser) {
     }
 }
 
+static int gbSawExtraArchive;  /* the scenario's extra archive was logged as open at 6000 */
+
 static void RD_CALL QuietLog(void * pUser, int32_t nLevel, const char * szMessage) {
     (void)pUser;
+    if (strstr(szMessage, "(priority 6000): open")) {
+        gbSawExtraArchive = 1;
+    }
     printf("  [%d] %s\n", (int)nLevel, szMessage);
     fflush(stdout);
 }
@@ -603,6 +608,8 @@ typedef struct Scenario {
     uint32_t nMaxPlayers;    /* the games' rd_game_params.max_players */
     int bOneOver;            /* the last client joins a full game and is refused; nClients 0:
                                 one more than the engine's limit */
+    const char * szExtraArchive; /* the config's one extra archive */
+    int bNoData;             /* the extra archive is missing: rd_server_run fails with RD_ERR_DATA */
 } Scenario;
 
 static const Scenario * gpScn;
@@ -1354,6 +1361,10 @@ static int RunScenario(const Scenario * pScn) {
     tConfig.save_interval_frames = pScn->nSaveFrames;
     tConfig.empty_game_idle_ms = pScn->nIdleMs;
     tConfig.listen_address = pScn->szListen;
+    if (pScn->szExtraArchive) {
+        tConfig.extra_archives = &pScn->szExtraArchive;
+        tConfig.extra_archive_count = 1;
+    }
     memset(&tRealm, 0, sizeof(tRealm));
     tRealm.validate_join = ScnValidate;
     tRealm.load_character = ScnLoad;
@@ -1367,7 +1378,17 @@ static int RunScenario(const Scenario * pScn) {
     tRealm.on_join_refused = ScnRefused;
     CHECK_EQ(rd_server_create(&tConfig, &tRealm, &gpScnServer), RD_OK);
     nResult = rd_server_run(gpScnServer);
-    CHECK_EQ(nResult, RD_OK);
+    if (pScn->bNoData) {
+        /* the archive was asked for and is not there: no data, no game */
+        CHECK_EQ(nResult, RD_ERR_DATA);
+        CHECK(!gbSawExtraArchive);
+        rd_server_destroy(gpScnServer);
+        printf("[%s] a missing extra archive: rd_server_run returned %d\n", pScn->szName, (int)nResult);
+        return gnFailures ? 1 : 0;
+    } else {
+        CHECK_EQ(nResult, RD_OK);
+        CHECK(gbSawExtraArchive == (pScn->szExtraArchive != NULL));
+    }
     rd_server_destroy(gpScnServer);
     CHECK_EQ(gnScnStrangers, 0);
     CHECK_EQ(gnScnGamesClosed, pScn->nGames + (pScn->nIdleMs ? 1 : 0));
@@ -1519,7 +1540,7 @@ static void RunScenarios(void) {
     static const Scenario kTwo = {"two", 2, 4, 2, 0, -1, 0, 0};
     static const Scenario kSeven = {"seven", 7, 14, 2, 4123, -1, 1, 0};
     /* tuned: the config's settings past the first release, each one checked by what it changes */
-    static const Scenario kTuned = {"tuned", 1, 2, 1, 0, -1, 0, 0, 25, 150, 4000, 1000, 0, "::"};
+    static const Scenario kTuned = {"tuned", 1, 2, 1, 0, -1, 0, 0, 25, 150, 4000, 1000, 0, "::", 0, 0, "d2char.mpq"};
     RunScenarioChild(&kLimit);
     RunScenarioChild(&kTwo);
     RunScenarioChild(&kSeven);
@@ -1534,6 +1555,9 @@ static void RunScenarios(void) {
         static const Scenario kChosen = {"chosen", 1, 4, 1, 0, -1, 0, 0, 0, 0, 0, 0, 0, NULL, 3, 1};
         RunScenarioChild(&kFull);
         RunScenarioChild(&kChosen);
+        static const Scenario kNoArchive = {"noarchive", 0, 0, 1, 0, -1, 0, 0, 0, 0, 0, 0, 0, NULL, 0, 0,
+            "rd-no-such-archive.mpq", 1};
+        RunScenarioChild(&kNoArchive);
     }
 }
 #endif
@@ -1586,6 +1610,23 @@ int main(void) {
     tConfig.realm_size = (uint32_t)RD_REALM_CALLBACKS_SIZE_V1 - 1;
     CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
     CHECK_EQ(rd_server_create(NULL, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
+    CHECK(pServer == NULL);
+    rd_server_config_init(&tConfig);
+    tConfig.extra_archive_count = 1;
+    CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
+    {
+        static const char * kMany[RD_MAX_EXTRA_ARCHIVES + 1];
+        int i;
+        for (i = 0; i <= RD_MAX_EXTRA_ARCHIVES; i++) {
+            kMany[i] = "extra.mpq";
+        }
+        tConfig.extra_archives = kMany;
+        tConfig.extra_archive_count = RD_MAX_EXTRA_ARCHIVES + 1;
+        CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
+        kMany[0] = "";
+        tConfig.extra_archive_count = 1;
+        CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
+    }
     CHECK(pServer == NULL);
 
 #if defined(RD_TEST_CLIENT)

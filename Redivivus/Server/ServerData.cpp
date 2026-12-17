@@ -50,6 +50,9 @@ ServerArchive gaServerArchives[] = {
     { "patch_d2.mpq", 5000, false, nullptr },
 };
 
+// The host's archives (rd_server_config.extra_archives), above the game's.
+D2FogArchiveStrc * gaExtraArchives[RD_MAX_EXTRA_ARCHIVES] = {};
+
 bool gbTablesLoaded = false;
 
 bool OpenDataArchives() {
@@ -70,10 +73,27 @@ bool OpenDataArchives() {
     D2Win::Src::D2WinArchive::MPQ_d2data = gaServerArchives[0].pArchive;
     D2Win::Src::D2WinArchive::MPQ_d2exp = gaServerArchives[1].pArchive;
     D2Win::Src::D2WinArchive::MPQ_patch_d2 = gaServerArchives[2].pArchive;
+    // The host's archives: after the game's, the way the game opens its own
+    // (ArchiveLoadMPQ: the name as given, then beside the executable).
+    for (uint32_t i = 0; i < ExtraArchiveCount() && i < RD_MAX_EXTRA_ARCHIVES; i++) {
+        const int32_t nPriority = RD_EXTRA_ARCHIVE_PRIORITY + (int32_t)i;
+        gaExtraArchives[i] = D2Hell::ArchiveLoadMPQ((char *)ExtraArchivePath(i), 0, nullptr, nPriority);
+        LogInfo("archive %s (priority %d): %s", ExtraArchivePath(i), (int)nPriority,
+            gaExtraArchives[i] ? "open" : "not found");
+        if (!gaExtraArchives[i]) {
+            return false;
+        }
+    }
     return true;
 }
 
 void CloseDataArchives() {
+    for (int i = RD_MAX_EXTRA_ARCHIVES - 1; i >= 0; i--) {
+        if (gaExtraArchives[i]) {
+            D2Hell::ArchiveFreeMpqFile(gaExtraArchives[i]);
+            gaExtraArchives[i] = nullptr;
+        }
+    }
     D2Win::Src::D2WinArchive::MPQ_d2data = nullptr;
     D2Win::Src::D2WinArchive::MPQ_d2exp = nullptr;
     D2Win::Src::D2WinArchive::MPQ_patch_d2 = nullptr;

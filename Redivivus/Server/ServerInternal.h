@@ -88,6 +88,10 @@ bool HostTick();
 // (rd_server_get_stats). A server row of a host's own calls it too, or its stats stay zero.
 void RecordPass(bool bBusy, uint32_t nMicroseconds);
 
+// The config's extra_archives, in order: the data load opens them after the game's own.
+uint32_t ExtraArchiveCount();
+const char * ExtraArchivePath(uint32_t nIndex);
+
 // True once a stop was requested.
 bool StopRequested();
 

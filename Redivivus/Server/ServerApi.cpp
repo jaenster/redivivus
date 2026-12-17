@@ -133,6 +133,8 @@ struct ServerState {
     uint32_t nSaveIntervalFrames = 0;  // 0: the engine's own
     uint32_t nEmptyGameIdleMs = 0;     // 0: the engine's own
     bool bListen6 = false;             // listen_address "::": the IPv6 front too
+    char * aszExtraArchives[RD_MAX_EXTRA_ARCHIVES] = {};
+    uint32_t nExtraArchives = 0;
     rd_log_fn pfnLog = nullptr;
     void * pLogUser = nullptr;
     rd_realm_callbacks tRealm = {};
@@ -317,6 +319,15 @@ bool HostTick() {
     return StopRequested();
 }
 
+uint32_t ExtraArchiveCount() {
+    return State().nExtraArchives;
+}
+
+const char * ExtraArchivePath(uint32_t nIndex) {
+    const ServerState & s = State();
+    return nIndex < s.nExtraArchives ? s.aszExtraArchives[nIndex] : nullptr;
+}
+
 void RecordPass(bool bBusy, uint32_t nMicroseconds) {
     ServerState & s = State();
     s.nPasses++;
@@ -482,6 +493,17 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
         (pConfig->realm_size && pConfig->realm_size < RD_REALM_CALLBACKS_SIZE_V1)) {
         return RD_ERR_INVALID_ARGUMENT;
     }
+    if (pConfig->extra_archive_count > RD_MAX_EXTRA_ARCHIVES ||
+        (pConfig->extra_archive_count && !pConfig->extra_archives)) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    for (uint32_t i = 0; i < pConfig->extra_archive_count; i++) {
+        // The engine keeps an archive's path in MAX_PATH bytes (D2FogArchiveStrc).
+        const char * sz = pConfig->extra_archives[i];
+        if (!sz || !*sz || strlen(sz) >= MAX_PATH) {
+            return RD_ERR_INVALID_ARGUMENT;
+        }
+    }
     ServerState & s = State();
     if (!MoveStage(kStageNone, kStageCreated)) {
         return RD_ERR_STATE;
@@ -498,6 +520,10 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     s.nSaveIntervalFrames = pConfig->save_interval_frames;
     s.nEmptyGameIdleMs = pConfig->empty_game_idle_ms;
     s.bListen6 = bListen6;
+    s.nExtraArchives = pConfig->extra_archive_count;
+    for (uint32_t i = 0; i < s.nExtraArchives; i++) {
+        s.aszExtraArchives[i] = CopyString(pConfig->extra_archives[i]);
+    }
     // The realm table as far as the host has it: a host built against an earlier header has a
     // shorter one, and the callbacks past its end are NULL.
     memset(&s.tRealm, 0, sizeof(s.tRealm));

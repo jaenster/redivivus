@@ -380,7 +380,19 @@ typedef struct rd_server_config {
      * a config too short to have this field): RD_REALM_CALLBACKS_SIZE_V1, the first release's
      * table. A nonzero value below that: RD_ERR_INVALID_ARGUMENT. */
     uint32_t realm_size;
+
+    /* Archives the server opens after the game's own (d2data.mpq, d2exp.mpq, patch_d2.mpq),
+     * each a file name in data_dir or a path, at priorities RD_EXTRA_ARCHIVE_PRIORITY,
+     * RD_EXTRA_ARCHIVE_PRIORITY + 1, ...: above patch_d2.mpq's 5000, so a file found in one is
+     * read from it rather than from the game's, and of two the later one wins. An archive that
+     * does not open fails rd_server_run with RD_ERR_DATA. At most RD_MAX_EXTRA_ARCHIVES, each
+     * path shorter than 260 bytes, else RD_ERR_INVALID_ARGUMENT. The strings are copied. */
+    const char * const * extra_archives;
+    uint32_t extra_archive_count;
 } rd_server_config;
+
+#define RD_MAX_EXTRA_ARCHIVES 16
+#define RD_EXTRA_ARCHIVE_PRIORITY 6000
 
 /* The size of rd_server_config as the first release of RD_SERVER_API_VERSION 1 had it,
  * through log_user: the smallest struct_size the library accepts. */
