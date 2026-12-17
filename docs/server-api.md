@@ -102,6 +102,13 @@ pool manager and Fog keeps one for itself, so `pool_managers_in_use` is the numb
 one and reaches 8 at `RD_ENGINE_MAX_GAMES`. The passes are counted by the default server row
 (`ServerHost.cpp`); a host's own row (`REDIVIVUS_SERVER_HOST`) calls `RecordPass` for them.
 
+The default server row sleeps between passes until the engine's next game frame is due
+(`ServerMsToNextFrame`, from `SrvProcessAllGames`' own frame clock), 10 ms while no game ran a
+frame yet. Measured on macOS arm64 with one and three empty games over 20 s: 25.0 frames a
+second either way; the interval between frames had a standard deviation of 6.3 ms (max 49.8 ms)
+with the earlier fixed sleeps (30 ms after a frame, 10 ms otherwise) and 2.2 to 2.5 ms (max
+45.6 to 47.5 ms) to the next frame; CPU stayed near 0.1% of a core both ways.
+
 ## The realm contract
 
 | Engine event | Callback | The host answers |

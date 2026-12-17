@@ -486,6 +486,19 @@ void __stdcall SetServerEmptyGameIdleMs(uint32_t nMilliseconds) {
 // Redivivus (Server.h): set by the dedicated server's host.
 ServerJoinRefusedHook gpfnServerJoinRefusedHook = nullptr;
 
+// Redivivus (Server.h): SrvProcessAllGames' frame clock, which it keeps in a static of its own.
+static uint32_t * gpnServerLastUpdateTick = nullptr;
+
+int32_t __stdcall ServerMsToNextFrame() {
+    if (!gpnServerLastUpdateTick || !*gpnServerLastUpdateTick || !Frames_TimeBetweenFrames) {
+      return -1;
+    }
+    // As SrvProcessAllGames reads its clock and gates on it.
+    const uint32_t nNow = timeGetTime() & 0x7fffffff;
+    const int nWait = (int)Frames_TimeBetweenFrames - (int)(nNow - *gpnServerLastUpdateTick);
+    return nWait > 0 ? nWait : 0;
+}
+
 static void sReportLogonRefused(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason) {
     if (gpfnServerJoinRefusedHook) {
       gpfnServerJoinRefusedHook(nClientId, nGameToken, szCharName, nReason);
@@ -2770,6 +2783,9 @@ int32_t __stdcall SrvProcessAllGames(int32_t bLimitFrameSkip) {
     // Static local variables (originally global data)
     static int gbQServerFixedStatsTick = 0x1; D2_STATIC_GUARD(gbQServerFixedStatsTick, "D2Game::GAME::Server::SrvProcessAllGames::gbQServerFixedStatsTick");
     static uint32_t LastUpdateTick; D2_STATIC_GUARD_BSS(LastUpdateTick, "D2Game::GAME::Server::SrvProcessAllGames::LastUpdateTick");
+#if D2_TARGET_SERVER
+    gpnServerLastUpdateTick = &LastUpdateTick;  // Redivivus: ServerMsToNextFrame reads it
+#endif
 
     LARGE_INTEGER qpcCounter[2];
     BOOL bTickedAnyGame = FALSE;

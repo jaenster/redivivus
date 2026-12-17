@@ -283,6 +283,9 @@ enum eServerJoinRefusal {
 // the name it sent (null likewise) and the reason. Called on the thread that refused the join.
 typedef void (__fastcall * ServerJoinRefusedHook)(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason);
 extern ServerJoinRefusedHook gpfnServerJoinRefusedHook;
+// Milliseconds until SrvProcessAllGames runs its next frame (0: due now), -1 before its first
+// call: the dedicated server's loop sleeps that long instead of a fixed time.
+int32_t __stdcall ServerMsToNextFrame();
 #endif
 // PACKET RECEIVE ENTRY: Server processes incoming client packets.
 // Called from game loop (SP) or QServer thread (MP).
