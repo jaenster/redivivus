@@ -153,6 +153,7 @@
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Game/GameType.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -3758,7 +3759,13 @@ int32_t __fastcall CalcCorpseBombDamage(::SGAMEDATA * pGame, int32_t nPlayerCoun
       return gnCorpseBombDamageScaleByDifficulty[nPlayerCount];
     }
 
+#if D2_MAX_PLAYERS > 8
+    // Past the table (eight players) the original's formula starts a step low; unreachable at
+    // eight players, a game of more continues the table, eight a player.
+    return (nPlayerCount - 1) * 8;
+#else
     return nPlayerCount * 8 - 0x10;
+#endif
 }
 
 // Recomputes a monster unit's combat damage/to-hit stats and elemental on-hit damage from monstats.txt, scaling by monster level, difficulty, multiplayer player-count, and the monster animation mode eMode (callers pass Attack1/Attack2/Skill1; it selects which damage/to-hit columns apply). Adds pet-skill damage bonuses, applies the classic (non-expansion) difficulty damage/to-hit penalty divisors, and an expansion corpse-bomb/playercount damage multiplier. Writes mindamage/maxdamage/tohit into the unit's flag-1 stat list, then iterates the three elemental damage slots (El1/El2/El3 mode/type/chance) rolling chance from the unit seed and adding the matching elemental min/max/length stats (fire, lightning, magic, cold, poison, drains, stun, burning). Server/common monster setup; no-op for non-monster units.
