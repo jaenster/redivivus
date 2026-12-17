@@ -257,6 +257,12 @@ void __stdcall ShutdownServer();
 int __stdcall FreeServer();
 void __stdcall QServerSetGlobalInstance(TSExportTableSync<::SGAMEDATA, struct HSGAMEDATA__*, struct HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * pInitState);
 void __stdcall SetForcedGameSeed(uint32_t dwForcedSeed);
+#if D2_TARGET_SERVER
+// Redivivus, for the dedicated server's host (Redivivus/Server): what 1.14d has as constants.
+// The interval of the mid-game save (sUpdateClients: SaveAllPlayers every 8192 game frames, about
+// five and a half minutes); 0 restores 8192.
+void __stdcall SetServerSaveIntervalFrames(uint32_t nFrames);
+#endif
 // PACKET RECEIVE ENTRY: Server processes incoming client packets.
 // Called from game loop (SP) or QServer thread (MP).
 // Dispatches to 3 modes:

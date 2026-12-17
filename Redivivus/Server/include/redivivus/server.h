@@ -222,9 +222,9 @@ typedef struct rd_realm_callbacks {
      * callback is allowed too: the answer is queued the same way. */
     void (RD_CALL * load_character)(void * user, const rd_character_request * request);
 
-    /* The engine saved a character: store save->data. Called on every change (about every
-     * five and a half minutes in a game, on leave and when the server stops) and only when
-     * the save changed. Synchronous: copy what you need before returning. */
+    /* The engine saved a character: store save->data. Called on every change (every
+     * save_interval_frames in a game, on leave and when the server stops) and only when the
+     * save changed. Synchronous: copy what you need before returning. */
     void (RD_CALL * save_character)(void * user, const rd_character_save * save);
 
     /* The engine checked a character it would have saved and found it unchanged: the
@@ -316,6 +316,14 @@ typedef struct rd_server_config {
      * as on a single-player connection). For a realm edge that greets the client itself and
      * passes the stream through unframed. 0: the Battle.net stream, compressed. */
     uint32_t raw_stream;
+
+    /* How often the engine saves every player of a game while it runs, in game frames (25 a
+     * second, counted per game from its creation): every save_interval_frames frames each
+     * player's character goes to save_character, or to character_unchanged when it did not
+     * change. 0: the engine's own 8192 frames, about five and a half minutes. Any value from 1
+     * on is taken as it is; saves are cheap when nothing changed, a few seconds is reasonable.
+     * Leaving a game and the server's stop save as they always do. */
+    uint32_t save_interval_frames;
 } rd_server_config;
 
 /* The size of rd_server_config as the first release of RD_SERVER_API_VERSION 1 had it,

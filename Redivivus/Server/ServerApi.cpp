@@ -123,6 +123,7 @@ struct ServerState {
     char * szCommandLine = nullptr;
     uint32_t nMaxGames = RD_ENGINE_MAX_GAMES;
     ListenerConfig tListener = {4000, 0, false};
+    uint32_t nSaveIntervalFrames = 0;  // 0: the engine's own
     rd_log_fn pfnLog = nullptr;
     void * pLogUser = nullptr;
     rd_realm_callbacks tRealm = {};
@@ -396,7 +397,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     if (pConfig->listen_address && *pConfig->listen_address && strcmp(pConfig->listen_address, "0.0.0.0") != 0) {
         return RD_ERR_UNSUPPORTED;
     }
-    if (pConfig->raw_stream > 1) {
+    if (pConfig->raw_stream > 1 || pConfig->save_interval_frames > 0x7fffffff) {
         return RD_ERR_INVALID_ARGUMENT;
     }
     ServerState & s = State();
@@ -412,6 +413,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     s.tListener.nPort = pConfig->listen_port ? pConfig->listen_port : 4000;
     s.tListener.nConnectionsPerIp = pConfig->connections_per_ip;
     s.tListener.bRawStream = pConfig->raw_stream != 0;
+    s.nSaveIntervalFrames = pConfig->save_interval_frames;
     if (pRealm) {
         s.tRealm = *pRealm;
     } else {
@@ -457,6 +459,8 @@ RD_SERVER_API rd_result RD_CALL rd_server_run(rd_server * pServer) {
         snprintf(s.szCommandLine, nSize, " %s -server", szArgs);
     }
     s.nRunResult = RD_ERR_ENGINE;
+    // What the config sets of what the engine has as constants, before the engine runs.
+    GS::SetServerSaveIntervalFrames(s.nSaveIntervalFrames);
 #if defined(_WIN32)
     // The engine may write into the line it parses: it gets a copy.
     char * szCmdLine = CopyString(s.szCommandLine);

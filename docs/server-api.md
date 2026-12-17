@@ -52,13 +52,29 @@ host built against the earlier header passes a smaller `struct_size` (at least
 older than the header ignores them; `rd_server_config_size()` says how much of the struct the
 library reads.
 
+## The engine's timings
+
+1.14d has these as constants; the config sets them for the server, and 0 keeps the engine's.
+
+| Field | Default (0) | What it does |
+|-|-|-|
+| `save_interval_frames` | 8192 frames, about 5.5 minutes | How often every player of a game is saved while it plays, in game frames (25 a second, counted per game). |
+
+**The save interval** is the `dwGameFrame % 8192` in D2Game's `sUpdateClients` (1.14d 0x52d45c),
+which is the only periodic path to `save_character`: a server that dies, or a client that drops
+without a leave, loses what changed since. The modulus reads the configured value, so any interval
+works, not only powers of two. A save is cheap when nothing changed: the engine compares the new
+save with the one the realm delivered and calls `character_unchanged` instead of `save_character`.
+In the server build only (`D2_TARGET_SERVER`, `SetServerSaveIntervalFrames`); the game's own build
+keeps the constant, its objects unchanged.
+
 ## The realm contract
 
 | Engine event | Callback | The host answers |
 |-|-|-|
 | A client's game logon (0x68) | `validate_join` | 1 and the account name, or 0 to refuse |
 | The client is in the game, waiting for its character | `load_character` | `rd_character_deliver(request_id, .d2s)` later, from any thread, or `rd_character_refuse` |
-| A save changed (every ~5.5 min, on leave, on stop) | `save_character` | stores the `.d2s` before returning |
+| A save changed (every `save_interval_frames`, on leave, on stop) | `save_character` | stores the `.d2s` before returning |
 | A save was checked and is unchanged | `character_unchanged` | may renew a character lock |
 | A join failed after it was admitted | `release_character` | may drop a character lock |
 | The player is in the game | `on_player_enter` | |
@@ -116,7 +132,7 @@ next to the Outer Cloister with the retail engine, and that rooms on both sides 
 list each other as near rooms. Without the MPQs it says it skipped. It and the engine tests run under CTest:
 [testing.md](testing.md).
 
-With data and a character it also runs three scenarios on POSIX, each a server process of its
+With data and a character it also runs four scenarios on POSIX, each a server process of its
 own (the test renames the character for every client, two characters per account):
 
 | Scenario | Games, clients | Config | Checks |
@@ -124,6 +140,7 @@ own (the test renames the character for every client, two characters per account
 | limit | 1, 2 | defaults | a second connection from one address is closed before its logon is asked about |
 | two | 2, 4 | `connections_per_ip` -1 | every account has a character in each game at once; every client then hops to the other game while its account's other character still plays there |
 | seven | 7, 14 | port 4123, `raw_stream`, no limit | an 8th game is refused, nothing listens on 4000, the same hop, the `0xAF00` greeting and the packets unframed |
+| tuned | 1, 2 | `save_interval_frames` 25, no limit | each client is saved (or found unchanged) about once a second while it plays; the other scenarios, on the engine's 8192 frames, never save mid-game |
 
 Every client of `two` and `seven` must enter both its games and leave them with a save, none
 dropped, none released. The test passes the same way against the static and the shared library.

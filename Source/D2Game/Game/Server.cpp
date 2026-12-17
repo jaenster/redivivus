@@ -104,6 +104,14 @@ static int gbQServerSendPlayerPos = 0; D2_STATIC_GUARD(gbQServerSendPlayerPos, "
 D2BattleNetEventCallbackTable * BattleNetServerService = 0; D2_GLOBAL_GUARD(BattleNetServerService, "BattleNetServerService");
 BOOL IsBattleNetServer = 0; D2_GLOBAL_GUARD(IsBattleNetServer, "IsBattleNetServer");
 static uint32_t Frames_TimeBetweenFrames = 0; D2_STATIC_GUARD(Frames_TimeBetweenFrames, "Frames_TimeBetweenFrames");
+#if D2_TARGET_SERVER
+// Redivivus: what the dedicated server's host sets of what 1.14d has as constants (Server.h). The
+// other builds keep the constants.
+static int gnServerSaveIntervalFrames = 8192;
+#define SERVER_SAVE_INTERVAL_FRAMES gnServerSaveIntervalFrames
+#else
+#define SERVER_SAVE_INTERVAL_FRAMES 8192
+#endif
 
 namespace D2Game::GAME::Server {
 
@@ -457,6 +465,13 @@ static void __stdcall RollSeed(::SGAMEDATA * pGamee) {
 void __stdcall SetForcedGameSeed(uint32_t dwForcedSeed) {
     GameSeed = dwForcedSeed;
 }
+
+#if D2_TARGET_SERVER
+// Redivivus (Server.h).
+void __stdcall SetServerSaveIntervalFrames(uint32_t nFrames) {
+    gnServerSaveIntervalFrames = (nFrames && nFrames <= 0x7fffffff) ? (int)nFrames : 8192;
+}
+#endif
 
 // 1.14d mac: 001ac116
 BOOL __fastcall InitGameChecks(int32_t nClientID2, D2GSMsg67GameLogonSPStrc * pMsg) {
@@ -1168,7 +1183,7 @@ static void sUpdateClients(::SGAMEDATA * pGame) {
     {
       BOOL bSaveFrame = FALSE;
       int bClientTimedOut = 0;
-      if (!(pGame->dwGameFrame % 8192)) {
+      if (!(pGame->dwGameFrame % SERVER_SAVE_INTERVAL_FRAMES)) {
         bSaveFrame = TRUE;
       }
 

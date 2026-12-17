@@ -538,6 +538,10 @@ typedef struct TestClient {
     /* the stream of the current connection */
     uint8_t aIn[8192];
     size_t nIn;
+    int nSavesAtEnter;   /* nSave + nUnchanged when it entered this round */
+    int nMidGameSaves;   /* saves and unchanged checks while it played, before its leave */
+    double fEnterMs;     /* when it entered this round */
+    double fPlayedMs;    /* how long it played, over its rounds */
     int nGreeting;       /* the greeting's second byte, -1 before it came */
     int nFirstPacket;    /* the first packet's id after the greeting, -1 before it came */
     int bDropped;        /* the server closed the connection while the client was playing */
@@ -552,6 +556,8 @@ typedef struct Scenario {
     int32_t nPerIp;          /* the config's connections_per_ip */
     uint32_t bRaw;           /* the config's raw_stream */
     int bLimitProbe;         /* the limit scenario */
+    uint32_t nSaveFrames;    /* the config's save_interval_frames */
+    int nHold;               /* extra ticks every client plays before it leaves */
 } Scenario;
 
 static const Scenario * gpScn;
@@ -824,6 +830,12 @@ static int ScnRead(TestClient * c) {
     }
 }
 
+static double NowMs(void) {
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return (double)t.tv_sec * 1000.0 + (double)t.tv_nsec / 1e6;
+}
+
 static int ScnAllInRound(int nRound) {
     int i;
     for (i = 0; i < gpScn->nClients; i++) {
@@ -909,6 +921,8 @@ static void ScnStepClient(TestClient * c, int nIndex) {
             if (c->nEnter > c->nRound) {
                 c->eState = CS_IN;
                 c->nTicks = 0;
+                c->nSavesAtEnter = c->nSave + c->nUnchanged;
+                c->fEnterMs = NowMs();
             }
             return;
         case CS_IN:
@@ -926,11 +940,13 @@ static void ScnStepClient(TestClient * c, int nIndex) {
             if (ScnAllInRound(c->nRound)) {
                 c->nHold++;
             }
-            if (c->nTicks > 25 && c->nHold > 25 + (c->nRound == 0 && (nIndex & 1) ? 150 : 0)) {
+            if (c->nTicks > 25 && c->nHold > 25 + gpScn->nHold + (c->nRound == 0 && (nIndex & 1) ? 150 : 0)) {
                 const uint8_t aLeave[1] = {0x69};
                 /* the stream as the config asked for it */
                 CHECK_EQ(c->nGreeting, gpScn->bRaw ? 0 : 1);
                 CHECK_EQ(c->nFirstPacket, 0x01);
+                c->nMidGameSaves += c->nSave + c->nUnchanged - c->nSavesAtEnter;
+                c->fPlayedMs += NowMs() - c->fEnterMs;
                 ScnSend(c, aLeave, 1);
                 c->eState = CS_WAIT_LEAVE;
                 c->nTicks = 0;
@@ -1041,6 +1057,7 @@ static int RunScenario(const Scenario * pScn) {
     tConfig.listen_port = pScn->nPort;
     tConfig.connections_per_ip = pScn->nPerIp;
     tConfig.raw_stream = pScn->bRaw;
+    tConfig.save_interval_frames = pScn->nSaveFrames;
     memset(&tRealm, 0, sizeof(tRealm));
     tRealm.validate_join = ScnValidate;
     tRealm.load_character = ScnLoad;
@@ -1074,11 +1091,25 @@ static int RunScenario(const Scenario * pScn) {
             CHECK_EQ(c->nLeave, pScn->nRounds);
             /* Every leave saves the character or reports it unchanged. */
             CHECK(c->nSave + c->nUnchanged >= pScn->nRounds);
+            if (pScn->nSaveFrames) {
+                /* A short save interval saves (or checks) every player while it plays: one save
+                 * every interval of 40 ms frames it played, less one for the edges. */
+                const int nExpected = (int)(c->fPlayedMs / 40.0) / (int)pScn->nSaveFrames - 1;
+                if (c->nMidGameSaves < nExpected || c->nMidGameSaves < 2) {
+                    fprintf(stderr, "FAIL [%s] %s: %d saves while playing, expected %d or more\n", pScn->szName,
+                        c->szName, c->nMidGameSaves, nExpected > 2 ? nExpected : 2);
+                    gnFailures++;
+                }
+            } else {
+                /* The engine's interval, 8192 frames, never comes in a test this short. */
+                CHECK_EQ(c->nMidGameSaves, 0);
+            }
             nEntered += c->nEnter;
         }
-        printf("[%s] %d games, %d clients: %d of %d joins entered (port %u, %s stream)\n", pScn->szName, pScn->nGames,
-            pScn->nClients, nEntered, pScn->nClients * pScn->nRounds, (unsigned)(pScn->nPort ? pScn->nPort : 4000),
-            pScn->bRaw ? "raw" : "compressed");
+        printf("[%s] %d games, %d clients: %d of %d joins entered (port %u, %s stream); the first client saved %d "
+               "times in %.1f s of play\n", pScn->szName, pScn->nGames, pScn->nClients, nEntered,
+            pScn->nClients * pScn->nRounds, (unsigned)(pScn->nPort ? pScn->nPort : 4000), pScn->bRaw ? "raw" : "compressed",
+            gaClients[0].nMidGameSaves, gaClients[0].fPlayedMs / 1000.0);
     }
     return gnFailures ? 1 : 0;
 }
@@ -1118,9 +1149,12 @@ static void RunScenarios(void) {
     static const Scenario kLimit = {"limit", 1, 2, 1, 0, 0, 0, 1};
     static const Scenario kTwo = {"two", 2, 4, 2, 0, -1, 0, 0};
     static const Scenario kSeven = {"seven", 7, 14, 2, 4123, -1, 1, 0};
+    /* tuned: the config's settings past the first release, each one checked by what it changes */
+    static const Scenario kTuned = {"tuned", 1, 2, 1, 0, -1, 0, 0, 25, 150};
     RunScenarioChild(&kLimit);
     RunScenarioChild(&kTwo);
     RunScenarioChild(&kSeven);
+    RunScenarioChild(&kTuned);
 }
 #endif
 
