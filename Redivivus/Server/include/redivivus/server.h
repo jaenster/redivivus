@@ -486,6 +486,12 @@ typedef struct rd_game_params {
      * limit (eight players; a build of the engine may hold more), which rd_game_info reports in
      * max_players. */
     uint32_t max_players;
+
+    /* The game's seed: its maps (every act is generated from it) and the start of its random
+     * numbers. Two games of one seed, difficulty and type have the same maps. 0: a random seed,
+     * as the engine rolls one for every game. 0xFFFFFFFF is RD_ERR_INVALID_ARGUMENT (the engine
+     * keeps it to mean "random"). rd_game_info reports the seed a game has in seed. */
+    uint32_t seed;
 } rd_game_params;
 
 /* The size of rd_game_params as the first release of RD_SERVER_API_VERSION 1 had it, through
@@ -529,6 +535,10 @@ typedef struct rd_game_info {
 
     /* The most players the game takes (rd_game_params.max_players, or the engine's limit). */
     uint32_t max_players;
+
+    /* The game's seed (rd_game_params.seed, or the one the engine rolled): what a host records
+     * to make the same maps again. */
+    uint32_t seed;
 } rd_game_info;
 
 /* The size of rd_game_info as the first release of RD_SERVER_API_VERSION 1 had it, through

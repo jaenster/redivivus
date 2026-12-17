@@ -177,7 +177,15 @@ where the engine itself says 0x108). `rd_game_get_ex` and `rd_game_list_ex` repo
 `rd_game_info.max_players`. The `_ex` functions take the size of the host's struct, so a host built
 against the first header keeps calling `rd_game_create`, `rd_game_get` and `rd_game_list`, which
 read and write the first release's fields only; a host built against this header calls the `_ex`
-ones with `sizeof`.
+ones with `sizeof`. `rd_game_list` keeps writing entries `RD_GAME_INFO_SIZE_V1` bytes apart, so
+an array a host built against the first header passes is filled as it expects.
+
+A game's seed is chosen by its creator too: `rd_game_params.seed` (through `rd_game_create_ex`;
+0 rolls one as the engine always did) is what the engine makes every act's maps from, and the
+start of the game's random numbers (D2Game `SetForcedGameSeed` around `CreateBattleNetGame`, for
+that game only). Two games of one seed, difficulty and type have the same maps. 0xFFFFFFFF is
+refused, the engine's own "roll one". `rd_game_info.seed` reports the seed of every game, rolled
+or chosen, from the `_ex` calls.
 
 ## Getting it
 
@@ -229,7 +237,7 @@ own (the test renames the character for every client, two characters per account
 |-|-|-|-|
 | limit | 1, 2 | defaults | a second connection from one address is closed before its logon is asked about |
 | two | 2, 4 | `connections_per_ip` -1 | every account has a character in each game at once; every client then hops to the other game while its account's other character still plays there |
-| seven | 7, 14 | port 4123, `raw_stream`, no limit | an 8th game is refused, nothing listens on 4000, the same hop, the `0xAF00` greeting and the packets unframed |
+| seven | 7, 14 | port 4123, `raw_stream`, no limit, every game of seed 0x5EED1234 | an 8th game is refused, nothing listens on 4000, the same hop, the `0xAF00` greeting and the packets unframed; `rd_game_info.seed` is the seed and every client is sent it in act 1's 0x03 (the other scenarios' games report a rolled seed) |
 | tuned | 1, 2 | `listen_address` `"::"`, `extra_archives` {d2char.mpq} (opened at 6000), `save_interval_frames` 25, `empty_game_idle_ms` 4000, no limit | the second client joins over IPv6 (::1); each client is saved (or found unchanged) about once a second while it plays (the other scenarios, on the engine's 8192 frames, never save mid-game); a game nobody joins closes 4 s after its creation, and the played one 1 s after its last leave, by `rd_server_set_empty_game_idle(1000)` |
 | refuse | 2, 2 | `raw_stream`, no limit | a logon for a game that does not exist reaches `on_join_refused` as 0x105 with no account; an expansion character admitted into a classic game is refused after its load with 0xB4 0x18, which the client receives and `on_join_refused` reports with its account; no other scenario has a refusal |
 | noarchive | 0, 0 | an extra archive that does not exist | `rd_server_run` returns `RD_ERR_DATA` |

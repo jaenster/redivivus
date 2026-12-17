@@ -228,6 +228,7 @@ void FillGameInfo(const D2QServerGameStatsStrc & tStats, rd_game_info * pOutSize
     pOut->players = tStats.nClientCount > 0 ? (uint32_t)tStats.nClientCount : 0;
     pOut->game_seconds = tStats.nGameFrameDiv100 > 0 ? (uint32_t)tStats.nGameFrameDiv100 * 4 : 0;
     pOut->max_players = GameMaxPlayers(pOut->game_id);
+    pOut->seed = (uint32_t)tStats.nSeedLow;
     const uint32_t nKnown = nInfoSize < sizeof(tInfo) ? nInfoSize : (uint32_t)sizeof(tInfo);
     memcpy(pOutSized, &tInfo, nKnown);
     if (nInfoSize > nKnown) {
@@ -714,7 +715,7 @@ RD_SERVER_API rd_result RD_CALL rd_game_create_ex(rd_server * pServer, const rd_
     }
     if (strlen(pParams->name) >= RD_GAME_NAME_MAX || pParams->difficulty > 2 ||
         (pParams->password && strlen(pParams->password) >= RD_GAME_PASSWORD_MAX) ||
-        (pParams->description && strlen(pParams->description) >= RD_GAME_DESC_MAX)) {
+        (pParams->description && strlen(pParams->description) >= RD_GAME_DESC_MAX) || pParams->seed == 0xffffffffu) {
         return RD_ERR_INVALID_ARGUMENT;
     }
     ServerState & s = State();
@@ -747,8 +748,16 @@ RD_SERVER_API rd_result RD_CALL rd_game_create_ex(rd_server * pServer, const rd_
         nFlags |= 0x200000;
     }
     uint16_t nServerToken = 0;
+    // The engine's forced seed (RollSeed takes it for the game it creates; -1 rolls one), for this
+    // game only.
+    if (pParams->seed) {
+        GS::SetForcedGameSeed(pParams->seed);
+    }
     const uint32_t bCreated = GS::CreateBattleNetGame(szName, szPassword, szDescription, (eD2ArenaFlags)nFlags,
         0, 0, pParams->ladder ? 1 : 0, &nServerToken);
+    if (pParams->seed) {
+        GS::SetForcedGameSeed(0xffffffffu);
+    }
     if (!bCreated || !nServerToken) {
         Log(RD_LOG_WARN, "game %s: the engine did not create it", szName);
         return RD_ERR_ENGINE;

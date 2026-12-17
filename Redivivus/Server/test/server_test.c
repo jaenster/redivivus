@@ -249,7 +249,19 @@ static void RD_CALL CreateGames(void * pUser) {
     tParams.hardcore = 1;
     /* More players than the engine holds: the engine's limit. */
     tParams.max_players = 1000;
+    /* 0xFFFFFFFF is the engine's "random", not a seed */
+    tParams.seed = 0xffffffffu;
+    CHECK_EQ(rd_game_create_ex(gRealm.pServer, &tParams, (uint32_t)sizeof(tParams), &gnSecondGame), RD_ERR_INVALID_ARGUMENT);
+    tParams.seed = 0x5eed1234u;
     CHECK_EQ(rd_game_create_ex(gRealm.pServer, &tParams, (uint32_t)sizeof(tParams), &gnSecondGame), RD_OK);
+    {
+        rd_game_info tFirst, tSecond;
+        CHECK_EQ(rd_game_get_ex(gRealm.pServer, gnSecondGame, &tSecond, (uint32_t)sizeof(tSecond)), RD_OK);
+        CHECK_EQ(tSecond.seed, 0x5eed1234u);
+        /* the first game, created before with no seed, has a rolled one */
+        CHECK_EQ(rd_game_get_ex(gRealm.pServer, gnGame, &tFirst, (uint32_t)sizeof(tFirst)), RD_OK);
+        CHECK(tFirst.seed != 0x5eed1234u);
+    }
     gRealm.nJoinGame = gnGame;
 }
 
@@ -347,6 +359,7 @@ static int32_t RD_CALL OnTick(void * pUser) {
                 memset(&tFirst, 0xee, sizeof(tFirst));
                 CHECK_EQ(rd_game_get(r->pServer, gnGame, &tFirst), RD_OK);
                 CHECK_EQ(tFirst.max_players, 0xeeeeeeeeu);
+                CHECK_EQ(tFirst.seed, 0xeeeeeeeeu);
                 CHECK_EQ(rd_game_get_ex(r->pServer, gnGame, &tFirst, (uint32_t)sizeof(tFirst)), RD_OK);
                 nLimit = tFirst.max_players;
                 CHECK(nLimit >= 8);
@@ -579,6 +592,7 @@ typedef struct TestClient {
     int nLoadsSeen;
     /* the stream of the current connection */
     uint8_t aIn[8192];
+    int bSawSeed;            /* a 0x03 for act 1 with the scenario's seed came */
     size_t nIn;
     int nSavesAtEnter;   /* nSave + nUnchanged when it entered this round */
     int nMidGameSaves;   /* saves and unchanged checks while it played, before its leave */
@@ -610,6 +624,8 @@ typedef struct Scenario {
                                 one more than the engine's limit */
     const char * szExtraArchive; /* the config's one extra archive */
     int bNoData;             /* the extra archive is missing: rd_server_run fails with RD_ERR_DATA */
+    uint32_t nSeed;          /* every game's rd_game_params.seed; with raw_stream each client must
+                              * be sent it in its act's 0x03 */
 } Scenario;
 
 static const Scenario * gpScn;
@@ -920,7 +936,21 @@ static int ScnRead(TestClient * c) {
         if (n < 0) {
             return errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR ? 1 : 0;
         }
-        c->nIn += (size_t)n;
+        if (gpScn && gpScn->nSeed && gpScn->bRaw) {
+            /* 0x03 act seed(4) area(2) ...: act 1's carries the game's seed */
+            size_t i;
+            const size_t nFrom = c->nIn >= 5 ? c->nIn - 5 : 0;
+            c->nIn += (size_t)n;
+            for (i = nFrom; i + 6 <= c->nIn; i++) {
+                const uint8_t * q = c->aIn + i;
+                if (q[0] == 0x03 && q[1] == 0 && q[2] == (uint8_t)gpScn->nSeed && q[3] == (uint8_t)(gpScn->nSeed >> 8) &&
+                    q[4] == (uint8_t)(gpScn->nSeed >> 16) && q[5] == (uint8_t)(gpScn->nSeed >> 24)) {
+                    c->bSawSeed = 1;
+                }
+            }
+        } else {
+            c->nIn += (size_t)n;
+        }
         if (c->nGreeting < 0 && c->nIn >= 2) {
             CHECK_EQ(c->aIn[0], 0xaf);
             c->nGreeting = c->aIn[1];
@@ -1142,9 +1172,10 @@ static int32_t RD_CALL ScnTick(void * pUser) {
         p.ladder = (gRealm.nCharStatus & RD_STATUS_LADDER) ? 1 : 0;
         p.name = szName;
         p.max_players = gpScn->nMaxPlayers;
+        p.seed = gpScn->nSeed;
         for (i = 0; i < gpScn->nGames; i++) {
             snprintf(szName, sizeof(szName), "scn%d", i);
-            if (gpScn->nMaxPlayers) {
+            if (gpScn->nMaxPlayers || gpScn->nSeed) {
                 CHECK_EQ(rd_game_create_ex(gpScnServer, &p, (uint32_t)sizeof(p), &gaScnGames[i]), RD_OK);
             } else {
                 CHECK_EQ(rd_game_create(gpScnServer, &p, &gaScnGames[i]), RD_OK);
@@ -1168,6 +1199,15 @@ static int32_t RD_CALL ScnTick(void * pUser) {
             CHECK_EQ(rd_game_create(gpScnServer, &p, &nExtra), RD_ERR_FULL);
         }
         CHECK_EQ(rd_game_list(gpScnServer, NULL, 0), gpScn->nGames);
+        for (i = 0; i < gpScn->nGames; i++) {
+            rd_game_info tInfo;
+            CHECK_EQ(rd_game_get_ex(gpScnServer, gaScnGames[i], &tInfo, (uint32_t)sizeof(tInfo)), RD_OK);
+            if (gpScn->nSeed) {
+                CHECK_EQ(tInfo.seed, gpScn->nSeed);
+            } else {
+                CHECK(tInfo.seed != 0);  /* rolled: 0 has odds of one in 2^32 */
+            }
+        }
         if (gpScn->nIdleMs) {
             p.name = "scnidle";
             CHECK_EQ(rd_game_create(gpScnServer, &p, &gnScnIdleGame), RD_OK);
@@ -1475,6 +1515,9 @@ static int RunScenario(const Scenario * pScn) {
             CHECK_EQ(c->nLeave, pScn->nRounds);
             /* Every leave saves the character or reports it unchanged. */
             CHECK(c->nSave + c->nUnchanged >= pScn->nRounds);
+            if (pScn->nSeed && pScn->bRaw) {
+                CHECK(c->bSawSeed);  /* its games' act 1 was made from the chosen seed */
+            }
             if (pScn->nSaveFrames) {
                 /* A short save interval saves (or checks) every player while it plays: one save
                  * every interval of 40 ms frames it played, less one for the edges. */
@@ -1538,7 +1581,7 @@ static void RunScenarioChild(const Scenario * pScn) {
 static void RunScenarios(void) {
     static const Scenario kLimit = {"limit", 1, 2, 1, 0, 0, 0, 1};
     static const Scenario kTwo = {"two", 2, 4, 2, 0, -1, 0, 0};
-    static const Scenario kSeven = {"seven", 7, 14, 2, 4123, -1, 1, 0};
+    static const Scenario kSeven = {"seven", 7, 14, 2, 4123, -1, 1, 0, .nSeed = 0x5eed1234u};
     /* tuned: the config's settings past the first release, each one checked by what it changes */
     static const Scenario kTuned = {"tuned", 1, 2, 1, 0, -1, 0, 0, 25, 150, 4000, 1000, 0, "::", 0, 0, "d2char.mpq"};
     RunScenarioChild(&kLimit);
