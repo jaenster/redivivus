@@ -1536,6 +1536,9 @@ static rd_result gnChatAnswer = RD_ERR_ENGINE;  /* rd_player_message from inside
 static rd_player_info gtChatPlayer;             /* the first line's speaker; its strings copied below */
 static char gszChatName[RD_CHAR_NAME_MAX];
 static char gszChatAccount[RD_ACCOUNT_NAME_MAX];
+static char gszChatArea[RD_AREA_NAME_MAX];
+static rd_result gnChatGame = RD_ERR_ENGINE;     /* rd_game_get from inside on_player_chat */
+static rd_game_info gtChatGame;
 static char gaszChatText[4][64];
 static char gaszChatTo[4][RD_CHAR_NAME_MAX];
 
@@ -1548,6 +1551,8 @@ static int32_t RD_CALL ScnChat(void * pUser, const rd_player_info * p, const cha
         gtChatPlayer = *p;
         CopyName(gszChatName, sizeof(gszChatName), p->char_name);
         CopyName(gszChatAccount, sizeof(gszChatAccount), p->account_name);
+        CopyName(gszChatArea, sizeof(gszChatArea), p->area_name);
+        gnChatGame = rd_game_get(gpScnServer, p->game_id, &gtChatGame);
     }
     if (gnChatHeard < 4) {
         CopyName(gaszChatText[gnChatHeard], sizeof(gaszChatText[0]), szText);
@@ -1686,6 +1691,10 @@ static int32_t RD_CALL ChatTick(void * pUser) {
         CHECK(gtChatPlayer.char_level >= 1);
         CHECK_EQ(gtChatPlayer.act, 0);
         CHECK_EQ(gtChatPlayer.area, 1);  /* the Rogue Encampment */
+        CHECK(strcmp(gszChatArea, "Rogue Encampment") == 0);
+        CHECK(gtChatPlayer.x > 0 && gtChatPlayer.y > 0);
+        CHECK_EQ(gnChatGame, RD_OK);
+        CHECK_EQ(gtChatGame.game_id, gaScnGames[0]);
         /* the realm's guild, as every player in the game is told of it */
         CHECK(c->bSawJoin);
         CHECK(strcmp(c->szJoinTag, "RDVS") == 0);
@@ -1709,8 +1718,9 @@ static int32_t RD_CALL ChatTick(void * pUser) {
         char szFrom[17];
         CHECK_EQ(SawChat(c, "seen, thanks", szFrom, NULL), 2);  /* a whisper */
         CHECK(strcmp(szFrom, "rdvs") == 0);
-        printf("[%s] %d lines heard, %d taken and answered; area %u of act %u; guild {%s} flags 0x%x\n",
-            gpScn->szName, gnChatHeard, gnChatTaken, (unsigned)gtChatPlayer.area, (unsigned)gtChatPlayer.act,
+        printf("[%s] %d lines heard, %d taken and answered; area %u (%s) of act %u at %d,%d in %s; guild {%s} flags 0x%x\n",
+            gpScn->szName, gnChatHeard, gnChatTaken, (unsigned)gtChatPlayer.area, gszChatArea, (unsigned)gtChatPlayer.act,
+            (int)gtChatPlayer.x, (int)gtChatPlayer.y, gtChatGame.name,
             c->szJoinTag, c->nJoinFlags);
         {
             const uint8_t aLeave[1] = {0x69};

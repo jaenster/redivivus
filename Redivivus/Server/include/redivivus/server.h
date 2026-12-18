@@ -115,6 +115,7 @@ typedef uint64_t rd_request_id;
 #define RD_GAME_DESC_MAX      32
 #define RD_CHAR_NAME_MAX      16
 #define RD_ACCOUNT_NAME_MAX   48
+#define RD_AREA_NAME_MAX      128 /* bytes of rd_player_info.area_name, including the NUL */
 #define RD_CHARACTER_SAVE_MAX 8192 /* bytes of .d2s the engine accepts for one character */
 
 /* Games one process can run at once. Fog keeps eight memory-pool managers, one of them the
@@ -213,6 +214,12 @@ typedef struct rd_player_info {
      * them. */
     uint32_t act;
     uint32_t area;
+    /* Where in the area, in the engine's map coordinates (subtiles), and the area's name in the
+     * game's language as UTF-8 ("" when the area is unknown). Set in on_player_chat only, with
+     * act and area, and read as they are. */
+    int32_t x;
+    int32_t y;
+    const char * area_name;
 } rd_player_info;
 
 /* A game ended: the engine destroyed it (it emptied and timed out, or rd_game_close). */

@@ -24,6 +24,8 @@
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"  // the realm table, filed under D2Client
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
+#include "Source/D2Common/D2Common.h"
+#include "Source/D2Common/DataTbls/LvlTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
 #include "Source/D2Common/Stats/StatsEx.h"
 #include "Source/D2Common/Units/Units.h"
@@ -563,6 +565,31 @@ static int32_t __fastcall StaleSeat(const char * szCharName) {
     return bRelease;
 }
 
+// A level's name in the game's language (Levels.txt's LevelName through the string table, as
+// the load converts it), UTF-8 for the host; "" for no level.
+static void AreaName(uint32_t nArea, char * szOut, size_t nCap) {
+    size_t n = 0;
+    const D2LevelsTxt * pRow = nArea != 0 ? D2Common::DATATBLS::LvlTbls::LevelsGetLine((eD2LevelId)nArea) : nullptr;
+    for (size_t i = 0; pRow && i < sizeof(pRow->wszLevelName) / sizeof(pRow->wszLevelName[0]); i++) {
+        const uint16_t w = pRow->wszLevelName[i];
+        const size_t nLen = w < 0x80 ? 1 : w < 0x800 ? 2 : 3;
+        if (w == 0 || n + nLen >= nCap) {
+            break;
+        }
+        if (nLen == 1) {
+            szOut[n++] = (char)w;
+        } else if (nLen == 2) {
+            szOut[n++] = (char)(0xC0 | (w >> 6));
+            szOut[n++] = (char)(0x80 | (w & 0x3F));
+        } else {
+            szOut[n++] = (char)(0xE0 | (w >> 12));
+            szOut[n++] = (char)(0x80 | ((w >> 6) & 0x3F));
+            szOut[n++] = (char)(0x80 | (w & 0x3F));
+        }
+    }
+    szOut[n] = 0;
+}
+
 // The engine's chat hook (Server.h): a player's line, before anyone hears it.
 static int32_t __fastcall Chat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const char * szText, const char * szWhisperTo) {
     const rd_realm_callbacks & r = Realm();
@@ -590,6 +617,11 @@ static int32_t __fastcall Chat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const ch
     t.char_status = pClient->nCharacterStatus;
     t.act = pClient->nAct;
     t.area = pRoom ? (uint32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
+    t.x = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    t.y = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    char szAreaName[RD_AREA_NAME_MAX];
+    AreaName(t.area, szAreaName, sizeof(szAreaName));
+    t.area_name = szAreaName;
     return r.on_player_chat(r.user, &t, Str(szText), Str(szWhisperTo)) ? 1 : 0;
 }
 
