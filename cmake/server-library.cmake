@@ -117,9 +117,15 @@ else()
         CONTENT "CREATE ${_srvlib_archive}\nADDMOD ${_srvlib_core}\n${_srvlib_mri_libs}SAVE\nEND\n")
     set(_srvlib_combine "${CMAKE_AR}" -M < "${_srvlib_mri}")
 endif()
+# A cross compiler needs its target and its linker for the partial link as well (the toolchain
+# file cmake/linux-cross-clang.cmake sets D2_CROSS_LINK_FLAGS).
+set(_srvlib_partial_flags ${D2_CROSS_LINK_FLAGS})
+if(CMAKE_CXX_COMPILER_TARGET)
+    list(PREPEND _srvlib_partial_flags "${CMAKE_CXX_COMPILE_OPTIONS_TARGET}${CMAKE_CXX_COMPILER_TARGET}")
+endif()
 add_custom_command(OUTPUT "${_srvlib_archive}"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${_srvlib_static_dir}"
-    COMMAND "${CMAKE_CXX_COMPILER}" -r -nostdlib -o "${_srvlib_core}" "$<TARGET_OBJECTS:redivivus_server_objs>"
+    COMMAND "${CMAKE_CXX_COMPILER}" ${_srvlib_partial_flags} -r -nostdlib -o "${_srvlib_core}" "$<TARGET_OBJECTS:redivivus_server_objs>"
         "$<TARGET_OBJECTS:redivivus_server_native>"
     COMMAND "${CMAKE_COMMAND}" -E rm -f "${_srvlib_archive}"
     COMMAND ${_srvlib_combine}
