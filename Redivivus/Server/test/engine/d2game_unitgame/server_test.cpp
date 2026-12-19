@@ -399,3 +399,38 @@ TEST_CASE("unitgame: the trivial server getters return what their asm returns") 
     CHECK(Srv::QServerHasActiveTaskQueue3(aObj) == 1);
     CHECK(Srv::RawNext(aObj) == 0x2211u);
 }
+
+namespace D2Game::GAME::Server {
+uint32_t * HostFramesTimeBetweenFrames();  // Server.cpp, host builds (as the replay declares it)
+}
+
+// The dedicated server's loop sleeps to the engine's next frame (d2gs runtime/framepace.zig,
+// sleepToNextFrame): the wait is the frame clock plus the period, less the clock.
+TEST_CASE("unitgame: the wait to the next frame is the period less the time since the frame clock") {
+    CHECK(Srv::ServerMsToFrame(1000, 1000, 40) == 40);
+    CHECK(Srv::ServerMsToFrame(1010, 1000, 40) == 30);
+    CHECK(Srv::ServerMsToFrame(1039, 1000, 40) == 1);
+    // due now, or late: no wait (the loop's floor of 1 ms is its own)
+    CHECK(Srv::ServerMsToFrame(1040, 1000, 40) == 0);
+    CHECK(Srv::ServerMsToFrame(1100, 1000, 40) == 0);
+    // another period: a 50 frames-a-second clock
+    CHECK(Srv::ServerMsToFrame(1005, 1000, 20) == 15);
+    // before the first frame there is nothing to aim at
+    CHECK(Srv::ServerMsToFrame(1000, 0, 40) == -1);
+    CHECK(Srv::ServerMsToFrame(1000, 1000, 0) == -1);
+}
+
+TEST_CASE("unitgame: the wait reads SrvProcessAllGames' own frame clock and its 40 ms period") {
+    ENGINE_TEST_REQUIRE_DATA();
+    REQUIRE(Shared() != nullptr);
+    CHECK(*Srv::HostFramesTimeBetweenFrames() == 40u);
+    if (Srv::ServerMsToNextFrame() < 0) {
+        // the first call only starts the clock: no game is ticked
+        const uint32_t nFrame = Shared()->dwGameFrame;
+        Srv::SrvProcessAllGames(TRUE);
+        CHECK(Shared()->dwGameFrame == nFrame);
+    }
+    const int32_t nWait = Srv::ServerMsToNextFrame();
+    CHECK(nWait >= 0);
+    CHECK(nWait <= 40);
+}

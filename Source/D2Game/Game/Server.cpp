@@ -500,14 +500,20 @@ ServerGuildHook gpfnServerGuildHook = nullptr;
 // Redivivus (Server.h): SrvProcessAllGames' frame clock, which it keeps in a static of its own.
 static uint32_t * gpnServerLastUpdateTick = nullptr;
 
+int32_t ServerMsToFrame(uint32_t nNow, uint32_t nLastUpdateTick, uint32_t nPeriod) {
+    if (!nLastUpdateTick || !nPeriod) {
+      return -1;
+    }
+    const int nWait = (int)nPeriod - (int)(nNow - nLastUpdateTick);
+    return nWait > 0 ? nWait : 0;
+}
+
 int32_t __stdcall ServerMsToNextFrame() {
-    if (!gpnServerLastUpdateTick || !*gpnServerLastUpdateTick || !Frames_TimeBetweenFrames) {
+    if (!gpnServerLastUpdateTick) {
       return -1;
     }
     // As SrvProcessAllGames reads its clock and gates on it.
-    const uint32_t nNow = timeGetTime() & 0x7fffffff;
-    const int nWait = (int)Frames_TimeBetweenFrames - (int)(nNow - *gpnServerLastUpdateTick);
-    return nWait > 0 ? nWait : 0;
+    return ServerMsToFrame(timeGetTime() & 0x7fffffff, *gpnServerLastUpdateTick, Frames_TimeBetweenFrames);
 }
 
 static void sReportLogonRefused(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason) {
