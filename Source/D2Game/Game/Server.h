@@ -314,7 +314,7 @@ extern ServerGuildHook gpfnServerGuildHook;
 int32_t __stdcall ServerMsToNextFrame();
 // ServerMsToNextFrame's answer for the clock nNow and the frame clock nLastUpdateTick, both in
 // SrvProcessAllGames' 31-bit milliseconds, and the frame period nPeriod: -1 while the clock or
-// the period is still 0.
+// the period is still 0, and never more than one period.
 int32_t ServerMsToFrame(uint32_t nNow, uint32_t nLastUpdateTick, uint32_t nPeriod);
 #endif
 // PACKET RECEIVE ENTRY: Server processes incoming client packets.

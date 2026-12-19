@@ -420,6 +420,19 @@ TEST_CASE("unitgame: the wait to the next frame is the period less the time sinc
     CHECK(Srv::ServerMsToFrame(1000, 1000, 0) == -1);
 }
 
+TEST_CASE("unitgame: the wait to the next frame is never longer than a period, across the clock's 31-bit wrap") {
+    // a frame clock ahead of the clock (the clock wrapped, or went back): one period at most, so a
+    // stalled accumulator cannot park the loop
+    CHECK(Srv::ServerMsToFrame(990, 1000, 40) == 40);
+    CHECK(Srv::ServerMsToFrame(5, 0x7fffff00u, 40) == 40);
+    // the frame falls due past the wrap: the engine masks its clock to 31 bits, so does the wait
+    CHECK(Srv::ServerMsToFrame(5, 0x7ffffff0u, 40) == 19);
+    // before the clock wraps too, a due time past the wrap reads as due (framepace.zig's arithmetic:
+    // the loop polls at its 1 ms floor for at most a period)
+    CHECK(Srv::ServerMsToFrame(0x7ffffff8u, 0x7ffffff0u, 40) == 0);
+    CHECK(Srv::ServerMsToFrame(0x18, 0x7ffffff0u, 40) == 0);
+}
+
 TEST_CASE("unitgame: the wait reads SrvProcessAllGames' own frame clock and its 40 ms period") {
     ENGINE_TEST_REQUIRE_DATA();
     REQUIRE(Shared() != nullptr);

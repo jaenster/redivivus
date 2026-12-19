@@ -504,8 +504,11 @@ int32_t ServerMsToFrame(uint32_t nNow, uint32_t nLastUpdateTick, uint32_t nPerio
     if (!nLastUpdateTick || !nPeriod) {
       return -1;
     }
-    const int nWait = (int)nPeriod - (int)(nNow - nLastUpdateTick);
-    return nWait > 0 ? nWait : 0;
+    // The frame falls due a period after the frame clock, in the engine's 31-bit milliseconds; a
+    // wait is at most one period, so a frame clock ahead of the clock cannot park the loop.
+    const uint32_t nDue = (nLastUpdateTick + nPeriod) & 0x7fffffff;
+    const uint32_t nWait = nDue > nNow ? nDue - nNow : 0;
+    return (int32_t)(nWait < nPeriod ? nWait : nPeriod);
 }
 
 int32_t __stdcall ServerMsToNextFrame() {
