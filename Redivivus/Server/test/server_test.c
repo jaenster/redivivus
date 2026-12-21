@@ -1483,7 +1483,7 @@ static int32_t RD_CALL RejoinTick(void * pUser) {
                 c->nIn = 0;
                 c->nGreeting = -1;
                 c->nFirstPacket = -1;
-                c->nSocket = ScnConnect(4000);
+                c->nSocket = ScnConnect(gpScn->nPort ? gpScn->nPort : 4000);
                 if (c->nSocket < 0) {
                     fprintf(stderr, "FAIL [%s] connect: %s\n", gpScn->szName, strerror(errno));
                     gnFailures++;
@@ -2024,28 +2024,75 @@ static int RunScenario(const Scenario * pScn) {
     return gnFailures ? 1 : 0;
 }
 
-/* Runs a scenario in a child process; its failures are counted here. */
-static void RunScenarioChild(const Scenario * pScn) {
-    pid_t nPid;
-    int nStatus = 0;
+/* A scenario running in a child process. */
+typedef struct ScenarioChild {
+    const Scenario * pScn;
+    pid_t nPid;         /* 0: not started (another scenario was asked for) */
+    char szOutput[256]; /* where its output goes while others run beside it; empty: to ours */
+} ScenarioChild;
+
+/* Starts a scenario in a child process. bBeside: other scenarios run while it does, so its
+ * output is kept in a file and printed whole when it is waited for. */
+static void StartScenarioChild(ScenarioChild * pChild, const Scenario * pScn, int bBeside) {
     const char * szOnly = getenv("RD_TEST_SCENARIO");  /* run one scenario by name */
+    int nOutput = -1;
+    memset(pChild, 0, sizeof(*pChild));
+    pChild->pScn = pScn;
     if (szOnly && *szOnly && strcmp(szOnly, pScn->szName) != 0) {
         return;
     }
+    if (bBeside) {
+        const char * szTmp = getenv("TMPDIR");
+        snprintf(pChild->szOutput, sizeof(pChild->szOutput), "%s/rd-server-test-XXXXXX", szTmp && *szTmp ? szTmp : "/tmp");
+        nOutput = mkstemp(pChild->szOutput);
+        if (nOutput < 0) {
+            pChild->szOutput[0] = 0;  /* its lines come between the others' then */
+        }
+    }
     fflush(stdout);
     fflush(stderr);
-    nPid = fork();
-    if (nPid < 0) {
+    pChild->nPid = fork();
+    if (pChild->nPid < 0) {
         fprintf(stderr, "FAIL [%s] fork: %s\n", pScn->szName, strerror(errno));
         gnFailures++;
-        return;
-    }
-    if (nPid == 0) {
+        pChild->nPid = 0;
+    } else if (pChild->nPid == 0) {
+        if (nOutput >= 0) {
+            dup2(nOutput, STDOUT_FILENO);
+            dup2(nOutput, STDERR_FILENO);
+        }
         gnFailures = 0;  /* the parent's are counted there */
         alarm(300);
         exit(RunScenario(pScn));
     }
-    if (waitpid(nPid, &nStatus, 0) != nPid) {
+    if (nOutput >= 0) {
+        close(nOutput);
+    }
+}
+
+/* Waits for a started scenario; its failures are counted here. */
+static void FinishScenarioChild(ScenarioChild * pChild) {
+    const Scenario * pScn = pChild->pScn;
+    int nStatus = 0;
+    int bWaited;
+    if (!pChild->nPid) {
+        return;
+    }
+    bWaited = waitpid(pChild->nPid, &nStatus, 0) == pChild->nPid;
+    if (pChild->szOutput[0]) {
+        FILE * f = fopen(pChild->szOutput, "rb");
+        char aLine[1024];
+        fflush(stderr);
+        while (f && fgets(aLine, sizeof(aLine), f)) {
+            fputs(aLine, stdout);
+        }
+        if (f) {
+            fclose(f);
+        }
+        fflush(stdout);
+        unlink(pChild->szOutput);
+    }
+    if (!bWaited) {
         fprintf(stderr, "FAIL [%s] waitpid: %s\n", pScn->szName, strerror(errno));
         gnFailures++;
     } else if (WIFSIGNALED(nStatus)) {
@@ -2061,12 +2108,27 @@ static void RunScenarioChild(const Scenario * pScn) {
     }
 }
 
+/* Runs a scenario in a child process, alone on its port. */
+static void RunScenarioChild(const Scenario * pScn) {
+    ScenarioChild tChild;
+    StartScenarioChild(&tChild, pScn, 0);
+    FinishScenarioChild(&tChild);
+}
+
 static void RunScenarios(void) {
     static const Scenario kLimit = {"limit", 1, 2, 1, 0, 0, 0, 1};
     static const Scenario kTwo = {"two", 2, 4, 2, 0, -1, 0, 0};
     static const Scenario kSeven = {"seven", 7, 14, 2, 4123, -1, 1, 0, .nSeed = 0x5eed1234u};
     /* tuned: the config's settings past the first release, each one checked by what it changes */
     static const Scenario kTuned = {"tuned", 1, 2, 1, 0, -1, 0, 0, 25, 150, 4000, 1000, 0, "::", 0, 0, "d2char.mpq"};
+    /* The two long ones, a client each and nearly all of it waiting, run on ports of their own
+     * beside the rest, which run one after another. */
+    static const Scenario kRejoin = {"rejoin", 1, 1, 30, 4001, -1, 1, 0, .nRejoin = 1};
+    static const Scenario kRejoinRetail = {"rejoin-retail", 1, 1, 10, 4002, -1, 1, 0, .nRejoin = 2};
+    ScenarioChild tRejoin;
+    ScenarioChild tRejoinRetail;
+    StartScenarioChild(&tRejoin, &kRejoin, 1);
+    StartScenarioChild(&tRejoinRetail, &kRejoinRetail, 1);
     RunScenarioChild(&kLimit);
     RunScenarioChild(&kTwo);
     RunScenarioChild(&kSeven);
@@ -2086,12 +2148,6 @@ static void RunScenarios(void) {
         RunScenarioChild(&kNoArchive);
     }
     {
-        static const Scenario kRejoin = {"rejoin", 1, 1, 30, 0, -1, 1, 0, .nRejoin = 1};
-        static const Scenario kRejoinRetail = {"rejoin-retail", 1, 1, 10, 0, -1, 1, 0, .nRejoin = 2};
-        RunScenarioChild(&kRejoin);
-        RunScenarioChild(&kRejoinRetail);
-    }
-    {
         /* chat: the realm hears and answers the players (a raw stream, read for its 0x26s) */
         static const Scenario kChat = {"chat", 1, 1, 1, 0, -1, 1, 0, .bChat = 1};
         RunScenarioChild(&kChat);
@@ -2103,6 +2159,8 @@ static void RunScenarios(void) {
         RunScenarioChild(&kHalt);
     }
 #endif
+    FinishScenarioChild(&tRejoin);
+    FinishScenarioChild(&tRejoinRetail);
 }
 #endif
 
@@ -2118,7 +2176,7 @@ int main(void) {
     rd_game_id nGame = 0;
 
 #if !defined(_WIN32)
-    /* The servers listen on fixed ports (4000, 4123) and the clients go by fixed names, so two
+    /* The servers listen on fixed ports (4000 to 4002, 4123) and the clients go by fixed names, so two
      * runs on one machine would join each other's servers. One run at a time; the lock goes
      * with the process. */
     {
