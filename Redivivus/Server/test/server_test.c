@@ -1038,7 +1038,8 @@ static int ScnAllInRound(int nRound) {
 }
 
 static void ScnStartRound(TestClient * c, int nIndex) {
-    c->nGameIndex = (nIndex + c->nRound) % gpScn->nGames;
+    /* a scenario without games (noarchive, halt) has no client that plays */
+    c->nGameIndex = gpScn->nGames ? (nIndex + c->nRound) % gpScn->nGames : 0;
     c->eState = CS_WAIT;
     c->nTicks = 0;
     c->nDelay = c->nRound == 0 ? nIndex * 2 : (nIndex % 4) * 3;
