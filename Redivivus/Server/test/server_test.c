@@ -606,6 +606,8 @@ typedef struct TestClient {
     int nMidGameSaves;   /* saves and unchanged checks while it played, before its leave */
     double fEnterMs;     /* when it entered this round */
     double fPlayedMs;    /* how long it played, over its rounds */
+    uint64_t nFramesAtEnter; /* the server's frames run when it entered this round */
+    uint64_t nFramesPlayed;  /* the frames the server ran while it played, over its rounds */
     int nGreeting;       /* the greeting's second byte, -1 before it came */
     int nFirstPacket;    /* the first packet's id after the greeting, -1 before it came */
     int bDropped;        /* the server closed the connection while the client was playing */
@@ -650,6 +652,7 @@ static int gnScnGamesClosed = 0;
 static int gnScnReleases = 0;
 static int gnScnStrangers = 0;  /* callbacks naming a character no client plays */
 static int gnScnTicks = 0;
+static double gfScnFirstTickMs = 0; /* when the server's first pass ended */
 static int gnScnPhase = 0;      /* 0 create, 1 play, 2 close */
 static rd_game_id gnScnIdleGame = 0;  /* the game nobody joins */
 static double gfScnIdleCreated = 0, gfScnIdleClosed = 0;
@@ -897,6 +900,14 @@ static void RD_CALL ScnGameClose(void * pUser, const rd_game_closed * g) {
 }
 
 /* A connection to the server on 127.0.0.1, or with bV6 on ::1. */
+/* The game frames the server has run: each pass with a frame runs one, in every game. */
+static uint64_t ScnFramesRun(void) {
+    rd_server_stats t;
+    memset(&t, 0, sizeof(t));
+    t.struct_size = sizeof(t);
+    return rd_server_get_stats(gpScnServer, &t) == RD_OK ? t.busy_passes : 0;
+}
+
 static int ScnConnectTo(uint16_t nPort, int bV6) {
     struct sockaddr_in tAddr;
     struct sockaddr_in6 tAddr6;
@@ -1134,6 +1145,7 @@ static void ScnStepClient(TestClient * c, int nIndex) {
                 c->nSavesAtEnter = c->nSave + c->nUnchanged;
                 c->nPeerLeavesAtEnter = c->nPeerLeaves;
                 c->fEnterMs = NowMs();
+                c->nFramesAtEnter = ScnFramesRun();
             }
             return;
         case CS_IN:
@@ -1168,6 +1180,7 @@ static void ScnStepClient(TestClient * c, int nIndex) {
                 c->nMidGameSaves += c->nSave + c->nUnchanged - c->nSavesAtEnter;
                 c->nPeerSaves += c->nPeerLeaves - c->nPeerLeavesAtEnter;
                 c->fPlayedMs += NowMs() - c->fEnterMs;
+                c->nFramesPlayed += ScnFramesRun() - c->nFramesAtEnter;
                 ScnSend(c, aLeave, 1);
                 c->eState = CS_WAIT_LEAVE;
                 c->nTicks = 0;
@@ -1197,6 +1210,9 @@ static int32_t RD_CALL ScnTick(void * pUser) {
     (void)pUser;
     static time_t tStart = 0;
     gnScnTicks++;
+    if (gnScnTicks == 1) {
+        gfScnFirstTickMs = NowMs();
+    }
     if (ElapsedSeconds(&tStart) > 240) {
         fprintf(stderr, "FAIL [%s] the run took too long\n", gpScn->szName);
         for (i = 0; i < gnScnClients; i++) {
@@ -1301,9 +1317,10 @@ static int32_t RD_CALL ScnTick(void * pUser) {
         CHECK_EQ(rd_server_get_stats(gpScnServer, &t), RD_OK);
         CHECK(t.busy_passes > 0 && t.busy_passes <= t.passes);
         CHECK(t.max_pass_us > 0 && t.max_pass_us >= t.last_pass_us);
-        printf("[%s] %llu passes, %llu with a frame; the last took %u us, the longest %u us; %u of %u pool managers\n",
-            gpScn->szName, (unsigned long long)t.passes, (unsigned long long)t.busy_passes, (unsigned)t.last_pass_us,
-            (unsigned)t.max_pass_us, (unsigned)t.pool_managers_in_use, (unsigned)t.pool_managers_total);
+        printf("[%s] %llu passes, %llu with a frame in %.1f s; the last took %u us, the longest %u us; %u of %u pool "
+               "managers\n", gpScn->szName, (unsigned long long)t.passes, (unsigned long long)t.busy_passes,
+            (NowMs() - gfScnFirstTickMs) / 1000.0, (unsigned)t.last_pass_us, (unsigned)t.max_pass_us,
+            (unsigned)t.pool_managers_in_use, (unsigned)t.pool_managers_total);
         t.struct_size = 4;
         CHECK_EQ(rd_server_get_stats(gpScnServer, &t), RD_ERR_INVALID_ARGUMENT);
     }
@@ -1967,11 +1984,18 @@ static int RunScenario(const Scenario * pScn) {
             }
             if (pScn->nSaveFrames) {
                 /* A short save interval saves (or checks) every player while it plays: one save
-                 * every interval of 40 ms frames it played, less one for the edges. */
-                const int nExpected = (int)(c->fPlayedMs / 40.0) / (int)pScn->nSaveFrames - 1;
-                if (c->nMidGameSaves < nExpected || c->nMidGameSaves < 2) {
-                    fprintf(stderr, "FAIL [%s] %s: %d saves while playing, expected %d or more\n", pScn->szName,
-                        c->szName, c->nMidGameSaves, nExpected > 2 ? nExpected : 2);
+                 * every interval of the frames the server ran meanwhile, one more or less for the
+                 * edges, and one more for each other player's leave. The frames are the server's
+                 * count, not the clock's: a machine too slow for 25 frames a second runs fewer of
+                 * them in a second, and the interval is in frames. */
+                const int nIntervals = (int)(c->nFramesPlayed / pScn->nSaveFrames);
+                printf("[%s] %s: %d saves in %llu frames of play (%.1f s), an interval of %u frames\n", pScn->szName,
+                    c->szName, c->nMidGameSaves, (unsigned long long)c->nFramesPlayed, c->fPlayedMs / 1000.0,
+                    (unsigned)pScn->nSaveFrames);
+                if (nIntervals < 3 || c->nMidGameSaves < nIntervals - 1 ||
+                    c->nMidGameSaves > nIntervals + 1 + c->nPeerSaves) {
+                    fprintf(stderr, "FAIL [%s] %s: %d saves while playing, expected %d to %d (3 intervals or more)\n",
+                        pScn->szName, c->szName, c->nMidGameSaves, nIntervals - 1, nIntervals + 1 + c->nPeerSaves);
                     gnFailures++;
                 }
             } else {
