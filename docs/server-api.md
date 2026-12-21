@@ -121,6 +121,12 @@ second either way; the interval between frames had a standard deviation of 6.3 m
 with the earlier fixed sleeps (30 ms after a frame, 10 ms otherwise) and 2.2 to 2.5 ms (max
 45.6 to 47.5 ms) to the next frame; CPU stayed near 0.1% of a core both ways.
 
+After a pass that ran a frame the row forces `QServerDispatchAndCleanup` (its `bForceDispatch`).
+Unforced, the dispatch keeps its own 40 ms gate by `GetTickCount` from its last run, with no
+remainder carried, so a pass that wakes on the frame's due time a millisecond early skips it and
+the frame's packets wait a frame: 193 of about 580 frames over 23 s with one game (idle, and with
+two players). Forced, none wait; 25.0 frames a second and CPU 0.2% either way.
+
 ## The realm contract
 
 | Engine event | Callback | The host answers |

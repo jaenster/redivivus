@@ -93,7 +93,10 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
         D2Game::GAME::Server::HandleAnyIncomingPacket();
         const int32_t bHasActiveGames = D2Game::GAME::Server::SrvProcessAllGames(1);
         if (bHasActiveGames) {
-            D2Game::GAME::Server::QServerDispatchAndCleanup(nullptr, 0);
+            // Forced. The frame just run queued its packets, and the dispatch's own gate (40 ms
+            // by GetTickCount since its last pass, no remainder carried) turns a pass that wakes on
+            // the frame's due time a millisecond early into a frame's delay for every packet.
+            D2Game::GAME::Server::QServerDispatchAndCleanup(nullptr, 1);
             nBusyTicks++;
         }
         nTicks++;
