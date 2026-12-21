@@ -348,6 +348,11 @@ int __stdcall FreeServer() {
 // 1.14d mac: 001abcff
 uint32_t __fastcall IsTokenValid(uint16_t nToken) {
     uint32_t nResult = 0;
+    // Redivivus: the token is the one a client's game logon carries. 1.14d indexes the table with
+    // it unchecked, so 0 reads the slot before the table and anything past its size reads beyond it.
+    if (nToken < 1 || nToken > _countof(gaQServerGameTokens)) {
+      return 0;
+    }
     EnterCriticalSection(&gQServerGameListCs);
     uint32_t nTokenSlotValue = gaQServerGameTokens[nToken - 1];
     if (nTokenSlotValue && nTokenSlotValue != 0xffffffff) {
