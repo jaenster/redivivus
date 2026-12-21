@@ -245,6 +245,15 @@ libstdc++ and libgcc_s, as Ubuntu 24.04 or Debian 13 has them, so it runs in a s
 pointing at them. On macOS it needs only the system's libc++ and libSystem; on Windows the DLL
 and d2host.exe have the C and C++ runtimes linked in.
 
+The Linux library also builds on a Mac, with clang and ld.lld against a Linux sysroot
+(`cmake/linux-cross-clang.cmake`):
+
+```sh
+cmake -S . -B build-cross -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/linux-cross-clang.cmake \
+      -DD2_LINUX_SYSROOT=<sysroot> -DD2_LINUX_CROSS_ARCH=aarch64 -DREDIVIVUS_SERVER=ON
+ninja -C build-cross redivivus_server redivivus_server_static
+```
+
 The static library is the library's units as one object plus every module of the engine, in
 one archive; the engine's names stay global in it, so prefer the shared library when the
 host has names of its own that could collide. Link the static one with the C++ runtime:
