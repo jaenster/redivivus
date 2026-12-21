@@ -758,7 +758,7 @@ static int32_t RD_CALL ScnValidate(void * pUser, const rd_join_request * r, rd_j
     CopyName(g->account_name, sizeof(g->account_name), c->szAccount);
     if (gpScn->bChat) {
         /* the realm's guild for it: four characters, no NUL */
-        memcpy(g->guild_tag, "RDVS", 4);
+        memcpy(g->guild_tag, "RDVS", sizeof(g->guild_tag));
         g->guild_flags = 0x1234;
     }
     return 1;
@@ -990,8 +990,8 @@ static int ScnRead(TestClient * c) {
                 if (q[0] == 0x5b && memcmp(q + 8, c->szName, nName) == 0) {
                     c->bSawJoin = 1;
                     c->nJoinFlags = (unsigned)q[0x20] | ((unsigned)q[0x21] << 8);
-                    memcpy(c->szJoinTag, q + 0x22, 4);
-                    c->szJoinTag[4] = '\0';
+                    memcpy(c->szJoinTag, q + 0x22, sizeof(c->szJoinTag) - 1);
+                    c->szJoinTag[sizeof(c->szJoinTag) - 1] = '\0';
                 }
             }
         } else {
@@ -1582,7 +1582,7 @@ static int SawChat(const TestClient * c, const char * szText, char * szFrom, int
         }
         if (memcmp(p + 10 + nName + 1, szText, nText) == 0) {
             if (szFrom) {
-                memset(szFrom, 0, 16);
+                memset(szFrom, 0, RD_CHAR_NAME_MAX);
                 memcpy(szFrom, p + 10, nName);
             }
             if (pnColour) {

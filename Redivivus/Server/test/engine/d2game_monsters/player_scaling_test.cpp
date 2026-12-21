@@ -22,7 +22,7 @@ int Experience(int n) { return D2Game::Monster::PlayerMultiplyer2(n); }
 
 TEST_CASE("monster scaling: life and experience by players, 0 to 8 as 1.14d's tables") {
     const int kTable[9] = {0, 0, 50, 100, 150, 200, 250, 300, 350};
-    for (int n = 0; n <= 8; n++) {
+    for (int n = 0; n < (int)(sizeof(kTable) / sizeof(kTable[0])); n++) {
         CHECK(Life(n) == kTable[n]);
         CHECK(Experience(n) == kTable[n]);
     }
@@ -35,7 +35,7 @@ TEST_CASE("monster scaling: corpse explosion damage by players, 0 to 8 as 1.14d'
     CHECK(D2Game::Monsters::CalcCorpseBombDamage(pGame, 8) == 0);
     pGame->nDifficulty = 1;
     const int kTable[9] = {0, 0, 8, 16, 24, 32, 40, 48, 56};
-    for (int n = 0; n <= 8; n++) {
+    for (int n = 0; n < (int)(sizeof(kTable) / sizeof(kTable[0])); n++) {
         CHECK(D2Game::Monsters::CalcCorpseBombDamage(pGame, n) == kTable[n]);
     }
 #if D2_MAX_PLAYERS > 8
