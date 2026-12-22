@@ -196,7 +196,7 @@ static uint32_t sDamageDrainStaminaFromUnit(uint32_t nStaminaDrain, D2UnitStrc *
     return nNewStamina ? nStaminaDrain : 0;
 }
 
-// Applies the STATE_stunned state to pUnit2 for nParam game-frames. Skips if nParam &lt; 1, if the target is a non-stunable monster (boss, zero-velocity, or rolls against a 90% stun-chance for monster-type 8), or clamps mercs to 13 frames and others to 250. Re-uses an existing stun stat-list if present (updates timeout + event), otherwise allocates a new one and attaches it.
+// Applies the STATE_stunned state to pUnit2 for nStunFrames game-frames. Skips if nStunFrames &lt; 1, if the target is a non-stunable monster (boss, zero-velocity, or rolls against a 90% stun-chance for monster-type 8), or clamps mercs to 13 frames and others to 250. Re-uses an existing stun stat-list if present (updates timeout + event), otherwise allocates a new one and attaches it.
 static void __stdcall sDamageApplyStun(D2UnitStrc * pUnit, int32_t nStunFrames, D2UnitStrc * pUnit2) {
     if (nStunFrames <= 0) {
       return;
@@ -236,7 +236,7 @@ static void __stdcall sDamageApplyStun(D2UnitStrc * pUnit, int32_t nStunFrames, 
     }
 }
 
-// Applies poison damage-over-time to pUnit2. nParam1=drain rate (UNITSTAT_hpregen penalty per frame), nParam2=duration in frames. If no existing STATE_poison stat list, allocates a new one and sets it up with the attacker's GUID/type and expiry event. If one already exists, extends duration and stacks rate if the new hit is stronger. Triggers STATREGEN timer for monster targets.
+// Applies poison damage-over-time to pUnit2. nPoisonRate=drain rate (UNITSTAT_hpregen penalty per frame), nPoisonFrames=duration in frames. If no existing STATE_poison stat list, allocates a new one and sets it up with the attacker's GUID/type and expiry event. If one already exists, extends duration and stacks rate if the new hit is stronger. Triggers STATREGEN timer for monster targets.
 static void __stdcall sDamageApplyPoison(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nPoisonRate, int32_t nPoisonFrames) {
     if (nPoisonFrames <= 0 || nPoisonRate <= 0) {
       return;
@@ -267,7 +267,7 @@ static void __stdcall sDamageApplyPoison(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
 
 // @sourcefile .\UNIT\SUnitDmg.cpp
 // 1.14d mac: 00281796
-void __fastcall DamageOnColdExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwParam) {
+void __fastcall DamageOnColdExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     BOOL bIsDead = UnitIsDead(pUnit);
     if (bIsDead) {
       uint32_t bStateActive;
@@ -286,7 +286,7 @@ void __fastcall DamageOnColdExpire(D2UnitStrc * pUnit, eD2States eState, D2StatL
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\UNIT\\SUnitDmg.cpp", 0x152);
 }
 
-// Applies burning (fire DoT) damage to pUnit2, mirroring sDamageApplyPoison logic but for STATE_burning. nParam1=HP drain rate, nParam2=duration frames. Allocates or updates a stat list on the target with hpregen penalty and expiry event; stacks rate/extends duration if new hit is stronger than current burn.
+// Applies burning (fire DoT) damage to pUnit2, mirroring sDamageApplyPoison logic but for STATE_burning. nBurnRate=HP drain rate, nBurnFrames=duration frames. Allocates or updates a stat list on the target with hpregen penalty and expiry event; stacks rate/extends duration if new hit is stronger than current burn.
 static void __stdcall sDamageApplyBurning(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nBurnRate, int32_t nBurnFrames) {
     if (nBurnFrames <= 0 || nBurnRate <= 0) {
       return;
@@ -339,7 +339,7 @@ int32_t __fastcall DamageGetMonsterColdEffect(::SGAMEDATA * pGame, D2UnitStrc * 
     return -0x32;
 }
 
-// Applies cold slow to pUnit2 for nParam frames, sourced from attacker pUnit. Looks up MonStats ColdEffect per difficulty; divides duration for cold-immune monsters. Creates or extends STATE_cold stat list (velocity/attack/anim rate penalties), schedules expiry event, and probabilistically sets STATE_shatter on eligible monsters.
+// Applies cold slow to pUnit2 for nColdLength frames, sourced from attacker pUnit. Looks up MonStats ColdEffect per difficulty; divides duration for cold-immune monsters. Creates or extends STATE_cold stat list (velocity/attack/anim rate penalties), schedules expiry event, and probabilistically sets STATE_shatter on eligible monsters.
 // @sourcefile .\UNIT\SUnitDmg.cpp
 // 1.14d mac: 0027e464
 static void __stdcall sDamageApplyCold(D2UnitStrc * pUnit, int32_t nColdLength, D2UnitStrc * pUnit2) {
@@ -437,7 +437,7 @@ void __fastcall StatExpireCallbackResumeAI(D2UnitStrc * pUnit, eD2States eState,
     return;
 }
 
-// Server-side application of the Freeze effect to a target (pUnit2) from attacker pUnit for nParam frames. Players and bosses/special/uninterruptable/merc monsters fall back to sDamageApplyCold instead of being frozen. For eligible monsters: bails if a monster delay-by-difficulty check passes, divides duration by the difficulty's MonsterFreezeDivisor, and computes an expire game-frame. Creates+attaches a STATE_freeze statlist with expire callback StatExpireCallbackResumeAI (or extends an existing freeze's timeout to the later expiry). Fires game events: event 0xc with the expire frame, an AITHINK timer trigger, and event 2 one frame after expiry to resume AI. Halts via Fog::ErrorManager on a zero freeze divisor or a non-monster reaching the event stage.
+// Server-side application of the Freeze effect to a target (pUnit2) from attacker pUnit for nFreezeFrames frames. Players and bosses/special/uninterruptable/merc monsters fall back to sDamageApplyCold instead of being frozen. For eligible monsters: bails if a monster delay-by-difficulty check passes, divides duration by the difficulty's MonsterFreezeDivisor, and computes an expire game-frame. Creates+attaches a STATE_freeze statlist with expire callback StatExpireCallbackResumeAI (or extends an existing freeze's timeout to the later expiry). Fires game events: event 0xc with the expire frame, an AITHINK timer trigger, and event 2 one frame after expiry to resume AI. Halts via Fog::ErrorManager on a zero freeze divisor or a non-monster reaching the event stage.
 static void __stdcall sDamageApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFrames, D2UnitStrc * pUnit2) {
     if (nFreezeFrames <= 0) {
       return;
@@ -509,7 +509,7 @@ static void __stdcall sDamageApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFram
     GAME::Event::SetEvent(pGame, pUnit2, 2, pGame->dwGameFrame + nFreezeFrames + 1, 0, 0);
 }
 
-// Computes the physical damage total in nParam throughout the body; the only caller (DamageCalcOffensiveDamage) assigns the never-set local nPhysDmgResult straight from this call's result into pDmgStrc->dwPhysDamage, proving the value is meant to flow back. The final D2ApplyPercent(nParam,...) call (when bParam!=0x80) also drops its own int32_t return, which is this function's true final value.
+// Computes the physical damage total in nDamage throughout the body; the only caller (DamageCalcOffensiveDamage) assigns the never-set local nPhysDmgResult straight from this call's result into pDmgStrc->dwPhysDamage, proving the value is meant to flow back. The final D2ApplyPercent(nDamage,...) call (when byScale!=0x80) also drops its own int32_t return, which is this function's true final value.
 // 1.14d mac: 0027b6e8
 uint32_t __fastcall DamageCalcPhysicalDamage(D2UnitStrc * pUnit, int32_t bUseWeaponStats, D2UnitStrc * pWeapon, int32_t nMinDmg, int32_t nMaxDmg, int32_t nBonusPercent, uint32_t nFlatDamage, uint8_t byScale) {
     if (bUseWeaponStats) {
@@ -672,7 +672,7 @@ static D2_FORCEINLINE void DamageApplyTargetArmorClassReduction(D2UnitStrc * pUn
     }
 }
 
-// Server-side computation of a unit's full outgoing attack damage into pDmgStrc. Recalcs dual-wield/equipped weapon stats for weapon slot nParam, then accumulates: target-AC penetration and demon/undead/monster-type bonus vs monster targets; physical damage with crit/deadly-strike/critical-strike rolls (doubles phys, sets wResultFlags 0x2000); per-element (fire/light/cold/magic) rolls scaled by the bParam attack-rating-percent (0x80=100%); life/mana/stamina leech, poison (+length), cold/stun/burn lengths; and damage-conversion (nConvType) reallocating phys into an element. Dispatches the on-attack unit event and applies monster crit. bParam defaults to 0x80 if 0.
+// Server-side computation of a unit's full outgoing attack damage into pDmgStrc. Recalcs dual-wield/equipped weapon stats for weapon slot bResetWeaponStats, then accumulates: target-AC penetration and demon/undead/monster-type bonus vs monster targets; physical damage with crit/deadly-strike/critical-strike rolls (doubles phys, sets wResultFlags 0x2000); per-element (fire/light/cold/magic) rolls scaled by the byScale attack-rating-percent (0x80=100%); life/mana/stamina leech, poison (+length), cold/stun/burn lengths; and damage-conversion (nConvType) reallocating phys into an element. Dispatches the on-attack unit event and applies monster crit. byScale defaults to 0x80 if 0.
 // 1.14d mac: 0027bbd0
 void __fastcall DamageCalcOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDmgStrc, int32_t bResetWeaponStats, uint8_t byScale) {
     if (!pUnit || !pTarget) {
@@ -1863,7 +1863,7 @@ uint8_t * HostElementalDamageTypeCallCount() {
 }
 #endif
 
-// Determines the elemental damage type flag for a unit's current attack by round-robining through up to 4 elemental damage types (indexed via gnElementalDamageTypeCallCount mod 4). Checks nParam2 damage ranges; if none are positive falls back to a fire-type flag (0x10 if bit 0x2000 set) or default type 0xD. Returns combined flags ORed with nParam.
+// Determines the elemental damage type flag for a unit's current attack by round-robining through up to 4 elemental damage types (indexed via gnElementalDamageTypeCallCount mod 4). Checks pDamage damage ranges; if none are positive falls back to a fire-type flag (0x10 if bit 0x2000 set) or default type 0xD. Returns combined flags ORed with pDamage.
 static uint32_t sDamageGetElementalDamageTypeFlags(uint32_t dwHitClass, D2DamageStrc * pDamage) {
     // Static local variables (originally global data)
     static int gaDamageTypeStatOffsets[16] = {
@@ -2243,7 +2243,7 @@ static void __stdcall sDamageReduceEquipmentDurability(::SGAMEDATA * pGame, D2Un
 
 // Resolves a pending deferred-hit combat queue entry between pUnit (attacker) and pVictim. Finds the matching D2CombatEntryStrc, verifies melee range, applies damage via DamageApplyDamageToUnit, dispatches hit/defend unit events, applies reflected damage, runs GetHitCalculation, and removes the entry from the queue. No-ops if either unit is null or out of range.
 // 1.14d mac: 0027f48b
-void __fastcall DamageProcessCombatQueueEntry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim, uint32_t dwParam) {
+void __fastcall DamageProcessCombatQueueEntry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim, uint32_t dwUnused) {
     BOOL _bInMeleeRange;
     bool bInMeleeRange;
     eD2UnitType eEntryAttackerType;
@@ -2419,7 +2419,7 @@ static void sDamageCheckPreventHealAndSetState(D2UnitStrc * pDefender, D2UnitStr
     SKILLS::SkillsServer::SetStateWithExpiryTime(&sStateArg);
 }
 
-// Applies three hit-chance modifiers from the attacker's (pUnit) stats to the in/out hit-chance (pnParam1) and armor-class (pnParam2) values. First, if the attacker has UNITSTAT_item_ignoretargetac and the defender is a non-boss, non-unique, non-merc monster, zeroes the AC. Second, reduces AC by the fractional-AC percent (halved vs. players/bosses/mercs, clamped 0-100). Third, adds demon/undead +to-hit bonuses to the attack rating.
+// Applies three hit-chance modifiers from the attacker's (pUnit) stats to the in/out hit-chance (pnHitChance) and armor-class (pnArmorClass) values. First, if the attacker has UNITSTAT_item_ignoretargetac and the defender is a non-boss, non-unique, non-merc monster, zeroes the AC. Second, reduces AC by the fractional-AC percent (halved vs. players/bosses/mercs, clamped 0-100). Third, adds demon/undead +to-hit bonuses to the attack rating.
 static void __stdcall sDamageApplyIgnoreAndFractionalAC(int * pnHitChance, int * pnArmorClass, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     uint32_t bIsBossOrUnique;
     int32_t nIgnoreACFlag;
@@ -2657,7 +2657,7 @@ static int32_t sDamageGetPassiveWeaponBlock(D2UnitStrc * pUnit) {
     return nBestBonus;
 }
 
-// Rolls a unit's passive defensive avoidance against an incoming attack. For players in Run/Walk mode (or matching monster mode) rolls passive_evade; otherwise checks dodge (passive_dodge) when nParam==0 or avoid (passive_avoid) when nParam!=0, plus a weapon-class-0xD parry/block path keyed on DAMAGE_GetSkillDamageBonus. Uses the unit RNG seed (advances pUnit->sSeed). Returns a result bitcode: 0x10 (block/parry), 8 (evade), 4 (dodge), 2 (avoid), or 0 (none). __fastcall with pUnit in ESI, attacker pUnit2 in EDI.
+// Rolls a unit's passive defensive avoidance against an incoming attack. For players in Run/Walk mode (or matching monster mode) rolls passive_evade; otherwise checks dodge (passive_dodge) when bIsMissile==0 or avoid (passive_avoid) when bIsMissile!=0, plus a weapon-class-0xD parry/block path keyed on DAMAGE_GetSkillDamageBonus. Uses the unit RNG seed (advances pUnit->sSeed). Returns a result bitcode: 0x10 (block/parry), 8 (evade), 4 (dodge), 2 (avoid), or 0 (none). __fastcall with pUnit in ESI, attacker pUnit2 in EDI.
 // 1.14d mac: 00280334
 static uint32_t __stdcall sDamageCheckDefenseEvasion(int32_t bIsMissile, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     uint32_t nResult = 0;
@@ -3294,7 +3294,7 @@ void __fastcall DamageSetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
 
 using ::D2Common::Units::GetTypeInline;
 
-// Server-side melee hit resolution between attacker pUnit and defender pUnit2. Validates both are player/monster, can attack each other, and are within melee range (range widened by nParam2 + the attacker's melee range; monster attackers get +2). Sets a "moving" flag if a player defender is running, then rolls the attack (DamageRollAttackHit using nParam1) and checks block/evasion (DamageCheckBlockAndEvasion), folding the resulting STATE_* flags into a packed uint16 result (hit / block / dodge / evade / parry bits, plus an uninterruptable-stun bit). Returns the packed hit-result word (0 = out of range / cannot attack).
+// Server-side melee hit resolution between attacker pUnit and defender pUnit2. Validates both are player/monster, can attack each other, and are within melee range (range widened by nExtraRange + the attacker's melee range; monster attackers get +2). Sets a "moving" flag if a player defender is running, then rolls the attack (DamageRollAttackHit using nToHitBonusExtra) and checks block/evasion (DamageCheckBlockAndEvasion), folding the resulting STATE_* flags into a packed uint16 result (hit / block / dodge / evade / parry bits, plus an uninterruptable-stun bit). Returns the packed hit-result word (0 = out of range / cannot attack).
 // Registers: pGame in ECX and pUnit in EDX (__fastcall); EAX is not an input.
 // 1.14d mac: 0027ff34
 uint16_t __fastcall DamageCalcHitCheck(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nToHitBonusExtra, int32_t nExtraRange) {

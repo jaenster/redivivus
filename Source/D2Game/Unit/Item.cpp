@@ -447,12 +447,12 @@ static void __stdcall ClearBodyLocForPendingCmd(D2UnitStrc * pItem) {
     if (!uResult) {
       uResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM);
       if (!uResult) {
-        goto LAB_00597ac3;
+        goto CheckExchange;
       }
     }
 
     D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
-    LAB_00597ac3:
+    CheckExchange:
     uResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM);
     if (!uResult) {
       return;
