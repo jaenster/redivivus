@@ -16,8 +16,8 @@ namespace Bnclient::SRP {
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 00527db0..00527db9; unreferenced in 1.14d.
 static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
+    __time32_t nTime = _time32(pTime);
+    return nTime;
 }
 
 // In-place constructor for the SRP context: zeroes bInitialized (+0) and nBytesAvailable (+0x48). It is MOV EAX,ECX / two stores / RET, i.e. the C++ ABI contract of returning `this` in EAX, and its sole caller CreateContext @005281c0 stores that return into *ppSrp. Typed void, the decompiler dropped EAX and emitted `*ppSrp = <uninitialised local>` - which put a stack address into the global g_pSrpContext and made the Battle.net teardown free garbage on the way into the main menu.

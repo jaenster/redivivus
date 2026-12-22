@@ -93,7 +93,7 @@ static void __stdcall sWriteFileWithTimestamp(LPCSTR pThis, LPCVOID pData, DWORD
 static BOOL __stdcall sCopyDllFromArchive(D2ArchiveStrc * pArchive, LPSTR szText, char * pszSrcFileName) {
     void* lpBuffer;
     HANDLE hFile;
-    char cTmp2;
+    char cUnused;
     BOOL pMpqFile = 0;
     D2MPQFileStrc* pMpqFileLocal = 0;
     char* pExtDot;

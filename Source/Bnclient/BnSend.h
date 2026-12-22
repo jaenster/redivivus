@@ -272,7 +272,7 @@ BOOL __stdcall D2CheckExpansionGame();
 void __fastcall SetConnectionState(int nConnectionState);
 // lpStartAddress parameter of CreateThread
 DWORD __stdcall GetDnsResults(void * lpThreadParam);
-void __fastcall GetDnsRecordSync(char * * ppszDnsOutput, char * nDnsThreadParam2);
+void __fastcall GetDnsRecordSync(char * * ppszDnsOutput, char * pszHost);
 void SendBnserverIniFileTimeRequest();
 struct D2BNetGatewayAccessStr * __stdcall BnetLoadAndReturn();
 void __fastcall GetBnetIp(char * szText, int32_t nBufferOutputLength);

@@ -88,8 +88,8 @@ void __fastcall IDEAExpandKey(uint16_t * pUserKey, uint16_t * pExpandedSubkeys) 
 // 1.14d mac: 0005b5ec
 void __fastcall IDEAInvertKey(uint16_t * pEncryptKey, uint16_t * pDecryptKey) {
     uint32_t t1, t2, t3;
-    uint16_t aTemp[52];
-    uint16_t* p = aTemp + 52;
+    uint16_t aInvertedKey[52];
+    uint16_t* p = aInvertedKey + 52;
     t1 = IDEAMultInverse(*pEncryptKey++);
     t2 = -*pEncryptKey++;
     t3 = -*pEncryptKey++;
@@ -120,7 +120,7 @@ void __fastcall IDEAInvertKey(uint16_t * pEncryptKey, uint16_t * pDecryptKey) {
     *--p = t3;
     *--p = t2;
     *--p = t1;
-    p = aTemp;
+    p = aInvertedKey;
     for (int i = 0; i < 52; i++) {
       *pDecryptKey++ = *p;
       *p++ = 0;
