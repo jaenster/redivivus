@@ -562,7 +562,7 @@ static uint32_t gaCelCmpDirectionLookupByDirectionAndFrame[512] = {
     0x3f
 }; D2_STATIC_GUARD(gaCelCmpDirectionLookupByDirectionAndFrame, "gaCelCmpDirectionLookupByDirectionAndFrame");
 static pfnCelPixelDataFree gpCelPixelDataFreeCallback = (pfnCelPixelDataFree)0; D2_STATIC_GUARD(gpCelPixelDataFreeCallback, "gpCelPixelDataFreeCallback");
-static LONG lpAddend_008f03e4 = 0; D2_STATIC_GUARD(lpAddend_008f03e4, "lpAddend_008f03e4");
+static LONG gnCelCritSectRefCount = 0; D2_STATIC_GUARD(gnCelCritSectRefCount, "gnCelCritSectRefCount"); // 1.14d: 008f03e4
 
 namespace D2CMP::SRC::CelCmp {
 
@@ -2644,7 +2644,7 @@ int __fastcall BitStreamGetBitPosition(D2CodecBitStateStrc * pBitState) {
 }
 
 void __stdcall GfxInitGlobalCriticalSection() {
-    LONG nRefCount = InterlockedIncrement(&lpAddend_008f03e4);
+    LONG nRefCount = InterlockedIncrement(&gnCelCritSectRefCount);
     if (nRefCount != 1) {
       return;
     }
@@ -2653,7 +2653,7 @@ void __stdcall GfxInitGlobalCriticalSection() {
 }
 
 void __stdcall GfxFreeGlobalCriticalSection() {
-    LONG nRefCount = InterlockedDecrement(&lpAddend_008f03e4);
+    LONG nRefCount = InterlockedDecrement(&gnCelCritSectRefCount);
     if (nRefCount) {
       return;
     }
