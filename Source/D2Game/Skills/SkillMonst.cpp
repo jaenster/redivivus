@@ -43,7 +43,7 @@
 typedef void (__fastcall *pfnSkillRangeCb)(D2UnitStrc * pUnit, void * pCtx);
 #endif
 
-static uint8_t BYTE_ARRAY_006e3138[80] = {
+static uint8_t gabySkillSprayDirections[80] = { // 1.14d: 006e3138
     0xa,
     0x8,
     0x16,
@@ -124,7 +124,7 @@ static uint8_t BYTE_ARRAY_006e3138[80] = {
     0x17,
     0x8,
     0x18
-}; D2_STATIC_GUARD(BYTE_ARRAY_006e3138, "BYTE_ARRAY_006e3138");
+}; D2_STATIC_GUARD(gabySkillSprayDirections, "gabySkillSprayDirections");
 
 namespace D2Game::SKILLS::SkillMonst {
 
@@ -404,7 +404,7 @@ BOOL __fastcall SrvDoFuncSpawnBehindTarget(::SGAMEDATA * pGame, D2UnitStrc * pUn
     uint8_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit));
     uint8_t byGfxIndex = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(nDirection);
     uint32_t nGfxDirMasked = (int)byGfxIndex % 8; // steer-ok: the original masks before the coordinate loads; folded, 005cb3c0 loses MATCH
-    D2Common::Monsters::MONSTERS::GetCompositeDimensions(BYTE_ARRAY_006e3138[(uint8_t)nGfxDirMasked], &nSkillLvl, &nOffsetY);
+    D2Common::Monsters::MONSTERS::GetCompositeDimensions(gabySkillSprayDirections[(uint8_t)nGfxDirMasked], &nSkillLvl, &nOffsetY);
     int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nSkillLvl;
     int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nOffsetY;
     pUnit->nActionFrame = 0;
@@ -504,7 +504,7 @@ BOOL __fastcall SrvDoFuncFireMissileFromBodyPart(::SGAMEDATA * pGame, D2UnitStrc
     const int nClampedFrame = nFrame > 0 ? nFrame : 0;
     nFrame = nClampedFrame < 8 ? nClampedFrame : 8;
 
-    const uint8_t nSprayDirection = (BYTE_ARRAY_006e3138 + 8)[9 * nIndex + nFrame];
+    const uint8_t nSprayDirection = (gabySkillSprayDirections + 8)[9 * nIndex + nFrame];
     if (nSprayDirection != 99) {
       D2Common::Monsters::MONSTERS::GetCompositeDimensions(nSprayDirection, &nOffsetX, &nOffsetY);
       nX += nOffsetX;

@@ -367,7 +367,7 @@ BOOL __fastcall SpawnMinionsBySlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int3
 // 1.14d mac: 001e3065
 BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nMinionCount, int32_t nSpawnX, int16_t wFlags) {
     // Static local variables (originally global data)
-    static POINT POINT_ARRAY_006e2cf0[12] = {
+    static POINT gaMinionSpawnOffsets[12] = { // 1.14d: 006e2cf0
     {
         /* .x = */ -0x1,
         /* .y = */ -0x4
@@ -416,7 +416,7 @@ BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
         /* .x = */ -0x1,
         /* .y = */ 0x0
     }
-}; D2_STATIC_GUARD(POINT_ARRAY_006e2cf0, "D2Game::Monster::Create::SpawnMinionsByPattern::POINT_ARRAY_006e2cf0");
+}; D2_STATIC_GUARD(gaMinionSpawnOffsets, "D2Game::Monster::Create::SpawnMinionsByPattern::gaMinionSpawnOffsets");
 
     if (!pUnit) {
       return 0;
@@ -450,8 +450,8 @@ BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
 
     int nDirection = D2_SeedRoll(&pUnit->sSeed) % 6;
     for (int i = 0; i < nMinionCount; i++) {
-      int nMinionX = nUnitX + POINT_ARRAY_006e2cf0[nSpawnX * 6 + nDirection].x;
-      int nMinionY = nUnitY + POINT_ARRAY_006e2cf0[nSpawnX * 6 + nDirection].y;
+      int nMinionX = nUnitX + gaMinionSpawnOffsets[nSpawnX * 6 + nDirection].x;
+      int nMinionY = nUnitY + gaMinionSpawnOffsets[nSpawnX * 6 + nDirection].y;
       nDirection = (nDirection + 5) % 6;
       D2UnknownCreateMonsterStrc sMonsterSpawnData;
       sMonsterSpawnData.nGUID = 0;
