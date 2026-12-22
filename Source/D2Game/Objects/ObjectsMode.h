@@ -35,7 +35,7 @@ typedef uint32_t eD2TimerTypeDWORD;
 typedef uint32_t eD2UnitStat;
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
-typedef void (__fastcall *PFN_StatExpireCallback)(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * nParam);
+typedef void (__fastcall *PFN_StatExpireCallback)(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 #endif
 
 // Data types
@@ -123,11 +123,11 @@ void __fastcall ShrinesExplodingShrineFunc(struct D2ObjectOperateFnArg * pArgume
 // Object operate handler for a Poison shrine. Using the shrine unit's seed, spawns dwArg0..dwArg1 random potion items ("gpm" item code) at the best free spot near the attacker via FindBestSpotToSpawnItem + CreateItemInstance (quantity 1, DOUPDATE). Then fires 6 poison missiles in a fixed offset spread (the aMissileOffsets ring) centered on the shrine, with skill level scaled by attacker level/5 (clamped 1..8). Side effect: advances the shrine seed.
 void __fastcall ShrinesPoisonShrineFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
 void __fastcall ShrinesCombatBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
-void __fastcall ShrineOnStaminaExpire(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * dwParam);
+void __fastcall ShrineOnStaminaExpire(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 void __fastcall ShrinesStaminaBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
 void __fastcall ShrinesStatBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
 void __fastcall SkillsUpdatePassivesAndPetsThunk(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall ShrineOnSkillExpire(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * dwParam);
+void __fastcall ShrineOnSkillExpire(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 void __fastcall ShrinesSkillBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
 // Object operate-handler invoked when a player activates a shrine. Guards against re-use (bails if already activated or wrong anim mode), records the activating player's GUID, marks the object dirty/update, and builds+attaches a floating hover-text label (shrine name string). Then looks up the shrine's D2ShrinesTxt record and dispatches its specific effect via OBJECTSHRINEFUNCTION[nCode].fpShrineHandler (falling back to ShrinesRefillFunc if none), validating the pointer with IsBadCodePtr. Schedules the shrine-reset event (nResetTimeInMins) and an object anim event. Returns Fog::GuardStack result (BOOL).
 BOOL __fastcall OperateFuncActivateShrine(struct D2ObjectOperateFnArg * pOperation);
@@ -166,9 +166,9 @@ uint32_t __fastcall ObjmodeShrineVitalityBoost(::SGAMEDATA * pGame, struct D2Uni
 uint32_t __fastcall ObjmodeShrineStrengthBoost(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nBoostAmount);
 uint32_t __fastcall ObjmodeShrineHealthRefill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nBoostAmount);
 uint32_t __fastcall ObjmodeShrineSkillPointBoost(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nBoostAmount);
-// Server-side handler for the 0x44 object-interaction packet (well/Horadric-orifice/quest container). Resolves the player, object and item units by GUID. For nParam==2 sends the 0x58 OpenUI response (result 1) and clears interaction. For nParam==3 it tries to consume an item: special-cases the Horadric Orifice object (classId 0x98) requiring the "tsh " (Horadric Staff) item code, otherwise moves the item to the player's cursor; on success dispatches the object's operate function (or the orifice's OnStaffUsedInOrifice for A2Q7), sends OpenUI result 5 and schedules the object anim event; on failure sends result 4. Returns 1.
+// Server-side handler for the 0x44 object-interaction packet (well/Horadric-orifice/quest container). Resolves the player, object and item units by GUID. For nAction==2 sends the 0x58 OpenUI response (result 1) and clears interaction. For nAction==3 it tries to consume an item: special-cases the Horadric Orifice object (classId 0x98) requiring the "tsh " (Horadric Staff) item code, otherwise moves the item to the player's cursor; on success dispatches the object's operate function (or the orifice's OnStaffUsedInOrifice for A2Q7), sends OpenUI result 5 and schedules the object anim event; on failure sends result 4. Returns 1.
 // @sourcefile .\OBJECTS\ObjMode.cpp
-int __fastcall ReceiveItemToObject(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD dwObjectGUID, DWORD dwItemGUID, uint16_t nParam);
+int __fastcall ReceiveItemToObject(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD dwObjectGUID, DWORD dwItemGUID, uint16_t nBoostValue);
 void __fastcall ObjmodeHandleObjectDeactivation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pObject);
 // NOTE: Register param types inferred (medium confidence): pGameStrc (ECX): SGAMEDATA *, pUnit (EDX): D2UnitStrc *
 void __fastcall ObjmodeOnWaypointFinish(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit);

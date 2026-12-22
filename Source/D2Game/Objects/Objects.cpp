@@ -1218,7 +1218,7 @@ void __fastcall InitFuncTrappedSoulPlaceholder(D2ObjectInitFnArg * pInitArg) {
     }
 }
 
-// Attempts to place an object unit at a pseudo-random position within a room, biased toward one edge/quarter depending on nParam4 (1=left half, 2=top quarter, else full random). Retries up to 5 times, checking collision via CheckCollisionVector and an optional validation callback (pfnProc); calls CreateUnit on the first valid candidate. Returns the spawned D2UnitStrc* or NULL on failure.
+// Attempts to place an object unit at a pseudo-random position within a room, biased toward one edge/quarter depending on nBiasMode (1=left half, 2=top quarter, else full random). Retries up to 5 times, checking collision via CheckCollisionVector and an optional validation callback (pfnProc); calls CreateUnit on the first valid candidate. Returns the spawned D2UnitStrc* or NULL on failure.
 D2UnitStrc * __stdcall PlaceAtBiasedPosition(::SGAMEDATA * pGame, int32_t nClassId, int32_t nSizeX, int32_t nSizeY, D2RoomStrc * pRoom, int32_t nBiasMode, uint32_t dwCallbackArg, pfnObjectPlaceTestCallback pfnProc) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);

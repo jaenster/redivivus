@@ -37,7 +37,7 @@ struct D2CoordStrc {
     D2CoordStrc() = default;
     D2CoordStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2CoordStrc(int a0, int a1) : nX(a0), nY(a1) {}
+    D2CoordStrc(int nInitX, int nInitY) : nX(nInitX), nY(nInitY) {}
 
     /* 0x00 */ int nX;
     /* 0x04 */ int nY;
@@ -223,7 +223,7 @@ struct D2UnitStrc * __stdcall PlaceAtRandomPosition(::SGAMEDATA * pGame, int32_t
 struct D2UnitStrc * __stdcall PlaceWithCallback(::SGAMEDATA * pGame, int32_t nObjClassId, int32_t nSizeX, int32_t nSizeY, struct D2RoomStrc * pRoom, uint32_t nUnused, pfnObjectPlaceTestCallback pfnProc);
 // Object init/spawn handler (OBJINIT slot 46): seeds a room with a population of monsters (classes 0x193/0x194, chosen 50/50 per object seed) scaled to room area ((Xsize*Ysize>>7)*0x1e>>8). Using the object-control seed it picks random in-room spawn points (modulo room width/height, power-of-2 fast path), validates each via sRoomCheckSpawnCollision, and spawns a monster there with SpawnMonster (Neutral); on success it flags the spawner object (SetupUpdateFlag 2) and decrements the remaining count. Then it walks outward in seeded random directions (via gnDirectionXOffsets/gnDirectionYOffsets) to chain additional spawns around the first, retrying up to a bounded iteration count. Only runs while the object unit is null or dead. No return value.
 void __fastcall InitFuncTrappedSoulPlaceholder(struct D2ObjectInitFnArg * pInitArg);
-// Attempts to place an object unit at a pseudo-random position within a room, biased toward one edge/quarter depending on nParam4 (1=left half, 2=top quarter, else full random). Retries up to 5 times, checking collision via CheckCollisionVector and an optional validation callback (pfnProc); calls CreateUnit on the first valid candidate. Returns the spawned D2UnitStrc* or NULL on failure.
+// Attempts to place an object unit at a pseudo-random position within a room, biased toward one edge/quarter depending on nBiasMode (1=left half, 2=top quarter, else full random). Retries up to 5 times, checking collision via CheckCollisionVector and an optional validation callback (pfnProc); calls CreateUnit on the first valid candidate. Returns the spawned D2UnitStrc* or NULL on failure.
 struct D2UnitStrc * __stdcall PlaceAtBiasedPosition(::SGAMEDATA * pGame, int32_t nClassId, int32_t nSizeX, int32_t nSizeY, struct D2RoomStrc * pRoom, int32_t nBiasMode, uint32_t dwCallbackArg, pfnObjectPlaceTestCallback pfnProc);
 // Level-generation object populator: randomly scatters a class of decorative/destructible objects (barrels id3, racks id0x59, light id4, urns id0xd0/0xd1, etc.) across a DRLG room. Rolls the per-room spawn chance (nChancePercent) off the object control seed; if it passes, computes a target count from room area * nDensity, then repeatedly picks random in-room tiles, checks sRoomCheckSpawnCollision, and CreateUnit(UNIT_OBJECT) the chosen class id from the per-type id table. Supports chaining/clustering extra objects around the first via direction-offset spread. Server-side, called during room realization. No return.
 struct D2UnitStrc * __fastcall PopulateFuncUrnsAndCaskets(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, uint8_t nDensity, int32_t nObjectClassId, uint16_t nChancePercent);
