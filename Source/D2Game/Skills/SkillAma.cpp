@@ -95,7 +95,7 @@ BOOL __fastcall SrvStFuncPowerStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
     return 1;
 }
 
-// Amazon skill helper that probabilistically consumes weapon quantity or durability on use. For stackable weapons: if the RNG roll (based on pUnit's seed vs. nParam1 threshold) triggers, removes one charge via RemoveQuanityOnUse. For non-stackable weapons with durability: on a trigger, decrements durability by nParam2 and sends stat update 0x3E to the client; if durability reaches zero, calls ITEMMODE_SendItemUpdate (item break). Returns non-zero if an action was taken.
+// Amazon skill helper that probabilistically consumes weapon quantity or durability on use. For stackable weapons: if the RNG roll (based on pUnit's seed vs. nChancePct threshold) triggers, removes one charge via RemoveQuanityOnUse. For non-stackable weapons with durability: on a trigger, decrements durability by nDurabilityLoss and sends stat update 0x3E to the client; if durability reaches zero, calls ITEMMODE_SendItemUpdate (item break). Returns non-zero if an action was taken.
 static void __stdcall sUseQuanityAndDurability(::SGAMEDATA * pGame, int32_t nChancePct, int32_t nDurabilityLoss, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     int nCurrentDurability;
     uint32_t sNewSeed;
@@ -236,7 +236,7 @@ using ::D2Common::Units::GetTypeInline;
 
 using ::D2Common::Units::GetGUIDInline;
 
-// Amazon melee area-hit strike-step. Computes melee range, tries the explicit target first; if none, sweeps an area for victims via FindNextUnitInAreaByGUID. Stores hit-count in skill param1 and the primary target's type/GUID in param2/param3 for subsequent do-func processing. Returns 1 if skill struct is valid.
+// Amazon melee area-hit strike-step. Computes melee range, tries the explicit target first; if none, sweeps an area for victims via FindNextUnitInAreaByGUID. Stores hit-count in skill nPar1 and the primary target's type/GUID in nPar2/nPar3 for subsequent do-func processing. Returns 1 if skill struct is valid.
 // 1.14d mac: 00246563
 BOOL __fastcall SrvStFuncFend(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -273,7 +273,7 @@ BOOL __fastcall SrvStFuncFend(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
     return 1;
 }
 
-// Amazon melee area-sweep strike-step (variant of SrvStFunc_09). Sweeps the melee range for a first victim via FindNextUnitInAreaByGUID; if none found, clears param1 and returns 0. On success: stores calc[0] value in param1 and the target's type/GUID in param2/param3 for the do-func stage.
+// Amazon melee area-sweep strike-step (variant of SrvStFunc_09). Sweeps the melee range for a first victim via FindNextUnitInAreaByGUID; if none found, clears nPar1 and returns 0. On success: stores calc[0] value in nPar1 and the target's type/GUID in nPar2/nPar3 for the do-func stage.
 // 1.14d mac: 00246701
 BOOL __fastcall SrvStFuncMultiStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nStoredGUID;
@@ -685,7 +685,7 @@ BOOL __fastcall SrvDoFuncChargedStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 1;
 }
 
-// Server do-function continuation for the Amazon Strafe skill (func 012). Each invocation fires one strafe arrow missile toward the current or nearest valid target in the strafe radius, decrements the remaining arrow count (param1), and picks the next target via FindNextUnitInAreaByGUID. Applies AmazonDamagePercentCallback for per-arrow damage scaling. Returns 0 when arrows are exhausted or no target is found.
+// Server do-function continuation for the Amazon Strafe skill (func 012). Each invocation fires one strafe arrow missile toward the current or nearest valid target in the strafe radius, decrements the remaining arrow count (nPar1), and picks the next target via FindNextUnitInAreaByGUID. Applies AmazonDamagePercentCallback for per-arrow damage scaling. Returns 0 when arrows are exhausted or no target is found.
 // 1.14d mac: 0024769d
 BOOL __fastcall SrvDoFuncStrafeContinue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
@@ -756,7 +756,7 @@ BOOL __fastcall SrvDoFuncStrafeContinue(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     return 1;
 }
 
-// Server-side hit handler for Amazon Impale/Fend multi-hit sequence. Locates the current target (by stored GUID or by melee-range area search), performs a to-hit/damage calculation with optional elemental conversion, decrements the remaining hit counter (skill param1), then searches for the next target in melee range and updates skill params 2/3 accordingly, scheduling the next swing via InitAnimTimerPercent. Always returns 0 (result communicated via damage queue).
+// Server-side hit handler for Amazon Impale/Fend multi-hit sequence. Locates the current target (by stored GUID or by melee-range area search), performs a to-hit/damage calculation with optional elemental conversion, decrements the remaining hit counter (skill nPar1), then searches for the next target in melee range and updates skill params 2/3 accordingly, scheduling the next swing via InitAnimTimerPercent. Always returns 0 (result communicated via damage queue).
 // 1.14d mac: 00247a0b
 BOOL __fastcall SrvDoFuncMultiHitAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL bInMeleeRange;

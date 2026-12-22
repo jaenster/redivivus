@@ -462,7 +462,7 @@ void __stdcall SeedRollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStrc
     }
 }
 
-// Selects a random monster type from a D2MonsterRegionStrc using weighted random selection on the region's rarity table. On Normal difficulty with nParam!=0, picks from the level's unique-monster (umon) list instead. Handles spawn-replacement: if the chosen monster has a spawn entry and placespawn!=0, probabilistically substitutes the spawn variant. Writes the chosen D2MonStatsTxt pointer to ppMonStatLine and returns the class index, or returns 0/NULL if the region is empty.
+// Selects a random monster type from a D2MonsterRegionStrc using weighted random selection on the region's rarity table. On Normal difficulty with bUseUMon!=0, picks from the level's unique-monster (umon) list instead. Handles spawn-replacement: if the chosen monster has a spawn entry and placespawn!=0, probabilistically substitutes the spawn variant. Writes the chosen D2MonStatsTxt pointer to ppMonStatLine and returns the class index, or returns 0/NULL if the region is empty.
 // 1.14d mac: 001d9914
 int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, D2MonsterRegionStrc * pMonsterRegion, D2RoomStrc * pRoom, D2MonStatsTxt * * ppMonStatLine, uint8_t byBaseClassChance, int32_t bUseUMon) {
     D2SeedStrc* pSeed = pRoom ? &pRoom->sSeed : nullptr;
@@ -1398,7 +1398,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
 // Body continues at 005bf3e9, the JNZ target of 005bf3e1 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'SKILL_UseScrollOrBookFromInventory'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'SKILL_UseScrollOrBookFromInventory':
-// Scans the player's inventory item list for a book or scroll whose spell (Books.txt spell column) matches the requested spell id at *(nParam+8). For scrolls matches at +8; for books matches at +0xc and requires quantity>0. On a hit, reads the item's inventory grid type: grid 1 routes to SpecialItemsBonuses, grid 2 routes to UseItemAtCoords (with the item's GUID and dynamic-path X/Y). Returns 1 if a matching item was used, 0 otherwise. Server-side helper for casting a spell from a scroll/tome in the inventory.
+// Scans the player's inventory item list for a book or scroll whose spell (Books.txt spell column) matches the requested spell id at eSkill. For scrolls matches at +8; for books matches at +0xc and requires quantity>0. On a hit, reads the item's inventory grid type: grid 1 routes to SpecialItemsBonuses, grid 2 routes to UseItemAtCoords (with the item's GUID and dynamic-path X/Y). Returns 1 if a matching item was used, 0 otherwise. Server-side helper for casting a spell from a scroll/tome in the inventory.
 // 1.14d mac: 00258d5a
 BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pItem;
@@ -1425,7 +1425,7 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit
           if (pBooksTxt && pBooksTxt->bookskill == eSkillWanted) {
             nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
             if (nQuantity > 0) {
-              LAB_005bf43c:
+              useSpellItem:
               if (!pInvItem) {
                 return 0;
               }
@@ -1468,7 +1468,7 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit
           if (bIsItemType) {
             pBooksTxt = D2Common::DATATBLS::ItemTbls::BooksGetLine(static_cast<uint16_t>(D2Common::ITEMS::Items::GetMagicSuffix(pItem, 0)));
             if (pBooksTxt && pBooksTxt->scrollskill == eSkillWanted) {
-              goto LAB_005bf43c;
+              goto useSpellItem;
             }
           }
         }
@@ -1693,7 +1693,7 @@ BOOL __fastcall ItemEventChanceToFear(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
     return 1;
 }
 
-// Item hit-event handler for "Chance to cast Dim Vision on striking". Only applies to monster targets. Reads the item's proc chance stat, computes an effective % from attacker/target levels, rolls the unit seed; on success calls ApplyDimVision with a duration scaled by how much the roll was beaten. Halves effective % when param1==6 (ranged hit). Returns 1 if Dim Vision was applied.
+// Item hit-event handler for "Chance to cast Dim Vision on striking". Only applies to monster targets. Reads the item's proc chance stat, computes an effective % from attacker/target levels, rolls the unit seed; on success calls ApplyDimVision with a duration scaled by how much the roll was beaten. Halves effective % when nUnitEvent==6 (ranged hit). Returns 1 if Dim Vision was applied.
 // 1.14d mac: 002596af
 BOOL __fastcall ItemEventChanceToDimVision(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     if ((pUnit && (pTarget ? UnitGetType(pTarget) : UNIT_COUNT) == UNIT_MONSTER) == 0) {
@@ -1757,7 +1757,7 @@ BOOL __fastcall ItemEventDamageToMana(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
     return 1;
 }
 
-// Item hit-event handler for "Freeze Target" modifier. Reads freeze level from the item stat, computes a chance % from attacker/target levels (reduced by 1/3 for ranged hits, param1==6). On a successful seed roll, calculates freeze duration (25–250 frames) proportional to the margin, fills a D2DamageStrc with dwFrzLength, and applies it via DamageApplyDamageToUnit. Returns 1 if freeze was applied.
+// Item hit-event handler for "Freeze Target" modifier. Reads freeze level from the item stat, computes a chance % from attacker/target levels (reduced by 1/3 for ranged hits, nUnitEvent==6). On a successful seed roll, calculates freeze duration (25–250 frames) proportional to the margin, fills a D2DamageStrc with dwFrzLength, and applies it via DamageApplyDamageToUnit. Returns 1 if freeze was applied.
 // 1.14d mac: 00259990
 BOOL __fastcall ItemEventFreezeTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
@@ -1865,7 +1865,7 @@ BOOL __fastcall ItemEventOpenWounds(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2
     return 1;
 }
 
-// Item-event handler that applies the Crushing Blow effect. Reads the chance from ITEM_GetMinimalStatValueShifted and rolls against the unit seed. Computes the divisor (1/4 vs monsters, 1/8 vs bosses/champions, 1/10 vs players/mercs) scaled by player-count multiplier; doubles for open wounds (param1==6). Reduces target HP by (current_HP / divisor) after subtracting physical resistance, clamped to 1 HP minimum. Sets an overlay (0x93) and marks the damage-result struct (pParam+4 |= 2) if the target would die.
+// Item-event handler that applies the Crushing Blow effect. Reads the chance from ITEM_GetMinimalStatValueShifted and rolls against the unit seed. Computes the divisor (1/4 vs monsters, 1/8 vs bosses/champions, 1/10 vs players/mercs) scaled by player-count multiplier; doubles for open wounds (nUnitEvent==6). Reduces target HP by (current_HP / divisor) after subtracting physical resistance, clamped to 1 HP minimum. Sets an overlay (0x93) and marks the damage-result struct (pDamage+4 |= 2) if the target would die.
 // 1.14d mac: 00259d2d
 BOOL __fastcall ItemEventCrushingBlow(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     uint32_t bIsBoss;
@@ -2093,7 +2093,7 @@ BOOL __fastcall ItemEventSlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2
     return 1;
 }
 
-// Item hit-event handler for "Cast on Attack" procs. Reads proc chance and proc skill/level from the item stat encoding. Only fires when pParam indicates an attack swing (bit 0x20 clear or pParam null). Rolls unit seed against chance; on success spawns the proc skill on the target unit via SkillCastOnTargetUnit, or at the caster's position via CastItemEffectSkill if no target. Self-targeted skills (flags4 bit 0x20) cast on pTarget instead.
+// Item hit-event handler for "Cast on Attack" procs. Reads proc chance and proc skill/level from the item stat encoding. Only fires when pDamage indicates an attack swing (bit 0x20 clear or pDamage null). Rolls unit seed against chance; on success spawns the proc skill on the target unit via SkillCastOnTargetUnit, or at the caster's position via CastItemEffectSkill if no target. Self-targeted skills (flags4 bit 0x20) cast on pTarget instead.
 // 1.14d mac: 0025a3f5
 BOOL __fastcall ItemEventCastOnAttack(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     uint32_t nCastX;
@@ -2139,7 +2139,7 @@ BOOL __fastcall ItemEventCastOnAttack(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
     return 1;
 }
 
-// Item hit-event handler for "Cast when Striking" procs. Reads proc chance and proc skill/level from the item stat encoding. Only fires when pParam bit 0x4 (striking flag) is set. Rolls unit seed against chance; on success casts the proc skill on pTarget via SkillCastOnTargetUnit, or at the caster's position via CastItemEffectSkill if no target. Returns 1 if the skill was cast.
+// Item hit-event handler for "Cast when Striking" procs. Reads proc chance and proc skill/level from the item stat encoding. Only fires when pDamage bit 0x4 (striking flag) is set. Rolls unit seed against chance; on success casts the proc skill on pTarget via SkillCastOnTargetUnit, or at the caster's position via CastItemEffectSkill if no target. Returns 1 if the skill was cast.
 // 1.14d mac: 0025a586
 BOOL __fastcall ItemEventSkillOnGetHit(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     if (!pUnit) {

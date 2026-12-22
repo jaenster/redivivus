@@ -564,13 +564,13 @@ static void __stdcall sApplyAuraBuff(D2UnitStrc * pUnit, D2UnitStrc * pTarget, e
 using ::D2Common::Units::GetClassIdInline;
 
 // Transforms a target monster into a new class derived from the skill's summon monster class (difficulty-scaled). Calls TransformMonsterClass, reattaches AI, fires lifecycle transition, applies STATE_changeclass, attaches a stat list (UNITSTAT_shortparam1 = new class id), and initialises sumumod umod slots on the target.
-static void __stdcall sTransformMonsterClass(D2UnitStrc * pUnit, DWORD dwParam, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2, int32_t nSkillId) {
+static void __stdcall sTransformMonsterClass(D2UnitStrc * pUnit, DWORD dwSkillLvlOrMode, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2, int32_t nSkillId) {
     D2SkillsTxt* pSkillRecord = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillRecord) {
       return;
     }
 
-    int32_t nNewClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, nSkillId, dwParam, (int*)&dwParam, nullptr, nullptr);
+    int32_t nNewClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, nSkillId, dwSkillLvlOrMode, (int*)&dwSkillLvlOrMode, nullptr, nullptr);
     if (nNewClassId < 0 || GetTypeInline(pUnit2) != UNIT_MONSTER) {
       return;
     }
@@ -578,7 +578,7 @@ static void __stdcall sTransformMonsterClass(D2UnitStrc * pUnit, DWORD dwParam, 
     int32_t nDifficulty;
     D2Common::DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(GetClassIdInline(pUnit2), nullptr, &nDifficulty);
     DWORD nUpgradedClassId = D2Common::Monsters::MONSTERS::GetMonsterClassByDifficulty(nNewClassId, nDifficulty);
-    Monster::TransformMonsterClass(pGame, pUnit2, nUpgradedClassId, dwParam);
+    Monster::TransformMonsterClass(pGame, pUnit2, nUpgradedClassId, dwSkillLvlOrMode);
     D2AiGeneralStrc* pMonsterAiGeneral;
     if (UnitGetType(pUnit2) == UNIT_MONSTER && pUnit2->pUnitData.pUnitDataMonster) {
       pMonsterAiGeneral = pUnit2->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
@@ -588,7 +588,7 @@ static void __stdcall sTransformMonsterClass(D2UnitStrc * pUnit, DWORD dwParam, 
 
     Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit2, pMonsterAiGeneral, 0xf);
     D2ModeChangeStrc sMonsterKill;
-    Monster::MonsterMode::MonmodeInitModeChange(pUnit2, dwParam, &sMonsterKill);
+    Monster::MonsterMode::MonmodeInitModeChange(pUnit2, dwSkillLvlOrMode, &sMonsterKill);
     Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
     D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_changeclass, 1);
     D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
@@ -1081,7 +1081,7 @@ static void __stdcall RemoveBloodManaStatList(D2UnitStrc * pUnit) {
     D2Common::Stats::StatsEx::FreeStatList(&pStatListEx->sStatList);
 }
 
-// Applies a Blood Mana HP cost of nParam to pUnit. If HP is sufficient, deducts it and removes the STATE_blood_mana stat list when remaining HP falls below the skill's Param[4] threshold (in fixed-point). If HP is insufficient, forces HP to 0x100 (minimum alive) and removes the stat list.
+// Applies a Blood Mana HP cost of nHpCost to pUnit. If HP is sufficient, deducts it and removes the STATE_blood_mana stat list when remaining HP falls below the skill's Param[4] threshold (in fixed-point). If HP is insufficient, forces HP to 0x100 (minimum alive) and removes the stat list.
 // 1.14d mac: 002583b3
 int __fastcall ProcessBloodMana(D2UnitStrc * pUnit, int32_t nHpCost) {
     D2SkillsTxt* pSkillRecord;
@@ -1177,7 +1177,7 @@ BOOL __fastcall SrvDoFuncBaalTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
 }
 
 // 1.14d mac: 0025890a
-BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t dwParam) {
+BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t dwUnused) {
     BOOL _bResult;
     bool bResult;
     D2Common::Units::SetTargetUnitForDynamicUnit(pAttacker, pUnit);

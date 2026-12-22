@@ -286,13 +286,13 @@ BOOL __fastcall SrvDoFuncWerewolf(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Sk
     return 0;
 }
 
-// Server helper that spawns nMissileCount missiles of type pMissileId from the caster toward the target/cursor position. If nParam2 is non-zero, fires one missile via SkillsServer::CreatingAMissile first and decrements the count. Remaining missiles are looped through D2Game::Missiles::CreatingMissile using InitChargedBoltPath as the path function. Used by Druid multi-projectile skills (e.g. Twister/Tornado variants).
+// Server helper that spawns nMissileCount missiles of type pMissileId from the caster toward the target/cursor position. If bFireDirectMissile is non-zero, fires one missile via SkillsServer::CreatingAMissile first and decrements the count. Remaining missiles are looped through D2Game::Missiles::CreatingMissile using InitChargedBoltPath as the path function. Used by Druid multi-projectile skills (e.g. Twister/Tornado variants).
 // 1.14d mac: 002535e5
-BOOL __fastcall CastMultiMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMissileCount, eMissilesId pMissileId, eD2Skills eSkill, int32_t nSkillLvl, int32_t nParam2) {
+BOOL __fastcall CastMultiMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMissileCount, eMissilesId pMissileId, eD2Skills eSkill, int32_t nSkillLvl, int32_t bFireDirectMissile) {
     BOOL _bHasTarget;
     bool bHasTarget;
     D2SkillArgStrc sSkillArg;
-    if (nParam2) {
+    if (bFireDirectMissile) {
       SkillsServer::CreatingAMissile(pGame, pMissileId, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
       nMissileCount--;
       if (nMissileCount <= 0) {
@@ -602,7 +602,7 @@ BOOL __fastcall SrvStFuncFeralRageMaul(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 1;
 }
 
-// Server DoFunc for Druid skill Feral Rage (skill 120). Validates the skill is active as the unit's current skill, marks the unit UNITFLAG_SKSRVDOFUNC, and processes any pending combat queue entry against the current target. If a hit occurred (nParam1 != 0): computes or retrieves the aura state stat-list, extends its timeout, increments the frenzy stack counter (UNITSTAT_skill_frenzy) up to the calc[1] cap, writes modifierlist_skill/level stats, and applies aura stats via D2SetAurastatsFromSkills. Refreshes the aura GFX toggle. Returns 1 on success, 0 if preconditions fail.
+// Server DoFunc for Druid skill Feral Rage (skill 120). Validates the skill is active as the unit's current skill, marks the unit UNITFLAG_SKSRVDOFUNC, and processes any pending combat queue entry against the current target. If a hit occurred (skill nPar1 != 0): computes or retrieves the aura state stat-list, extends its timeout, increments the frenzy stack counter (UNITSTAT_skill_frenzy) up to the calc[1] cap, writes modifierlist_skill/level stats, and applies aura stats via D2SetAurastatsFromSkills. Refreshes the aura GFX toggle. Returns 1 on success, 0 if preconditions fail.
 // @sourcefile .\SKILLS\SkillDruid.cpp
 // 1.14d mac: 00253d0e
 BOOL __fastcall SrvDoFuncFeralRage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -696,7 +696,7 @@ BOOL __fastcall SrvStFuncRabies(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
     return 1;
 }
 
-// Applies a timed aura state buff (auratargetstate from skills.txt) to pUnit2 on behalf of pUnit. Allocates a new stat list expiring at game frame + nParam1, sets the state, attaches it with DefaultExpireFunction, schedules a game event for expiry, and fills stats via D2SetAurastatsFromSkills. Skips if the unit already has the state. Used by Druid aura skills (Oak Sage, Heart of Wolverine, Spirit of Barbs).
+// Applies a timed aura state buff (auratargetstate from skills.txt) to pUnit2 on behalf of pUnit. Allocates a new stat list expiring at game frame + nDuration, sets the state, attaches it with DefaultExpireFunction, schedules a game event for expiry, and fills stats via D2SetAurastatsFromSkills. Skips if the unit already has the state. Used by Druid aura skills (Oak Sage, Heart of Wolverine, Spirit of Barbs).
 BOOL __stdcall ApplyTimedAuraBuff(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nDuration, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
@@ -1127,7 +1127,7 @@ static int32_t sGetSummonHealthBonus(int * pnAbsorb, int32_t nAbsorbDelta) {
     return nAbsorbDelta;
 }
 
-// Item-event / aura-tick callback for the Druid summon HP-sharing aura (Heart of Wolverine / Spirit of Barbs style). Reads the aura's stat list from the caster, sums health contributions from up to three summon slots in pParam via sGetSummonHealthBonus, converts the total to a percentage of the reference value (aurastat[1]), and compares against the previous cached percentage (UNITSTAT_unsentparam1). If the change exceeds 4 percentage points it refreshes the aura GFX and updates the cached value. If the computed absorption drops to zero, deactivates the state, removes and frees the stat list entirely. Returns 1 on any handled path, 0 on invalid inputs.
+// Item-event / aura-tick callback for the Druid summon HP-sharing aura (Heart of Wolverine / Spirit of Barbs style). Reads the aura's stat list from the caster, sums health contributions from up to three summon slots in pDamage via sGetSummonHealthBonus, converts the total to a percentage of the reference value (aurastat[1]), and compares against the previous cached percentage (UNITSTAT_unsentparam1). If the change exceeds 4 percentage points it refreshes the aura GFX and updates the cached value. If the computed absorption drops to zero, deactivates the state, removes and frees the stat list entirely. Returns 1 on any handled path, 0 on invalid inputs.
 // 1.14d mac: 00255a80
 BOOL __fastcall ItemEventCycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {
     if (!pUnit) {
@@ -1230,7 +1230,7 @@ BOOL __fastcall ApplyAccumulatedStateDamage(::SGAMEDATA * pGame, D2UnitStrc * pU
     return 1;
 }
 
-// Server DoFunc for Druid Fury (skill 121). Validates eSkill bounds, retrieves current target and skill. If skill param1 is non-zero (hit accumulator), resets it, applies accumulated state damage via ApplyAccumulatedStateDamage, processes the combat queue entry for the target, computes synergy bonus, applies aura+missile, and deals summon damage bonus. Returns 0 if no target or param1 is zero.
+// Server DoFunc for Druid Fury (skill 121). Validates eSkill bounds, retrieves current target and skill. If skill nPar1 is non-zero (hit accumulator), resets it, applies accumulated state damage via ApplyAccumulatedStateDamage, processes the combat queue entry for the target, computes synergy bonus, applies aura+missile, and deals summon damage bonus. Returns 0 if no target or nPar1 is zero.
 // @sourcefile .\SKILLS\SkillDruid.cpp
 // 1.14d mac: 002544a5
 BOOL __fastcall SrvDoFuncRabies(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {

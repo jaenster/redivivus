@@ -868,7 +868,7 @@ BOOL __fastcall RollRareAffixes(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItem
     return TRUE;
 }
 
-// Returns the book-table index for a scroll or tome item. Fetches the global book table via BooksGetTableInfo; looks up the item's class code in that table, matching either the book code (nParam==0) or the scroll code (nParam!=0). Returns the matched index, or the total book count if not found, or -1 if the table is null.
+// Returns the book-table index for a scroll or tome item. Fetches the global book table via BooksGetTableInfo; looks up the item's class code in that table, matching either the book code (bMatchScrollCode==0) or the scroll code (bMatchScrollCode!=0). Returns the matched index, or the total book count if not found, or -1 if the table is null.
 // 1.14d mac: 001c97d4
 int32_t __fastcall GetScrollBookIndex(D2UnitStrc * pUnit, int32_t bMatchScrollCode) {
     D2BooksTableStrc* pBookTableInfo = D2Common::DATATBLS::ItemTbls::BooksGetTableInfo();
