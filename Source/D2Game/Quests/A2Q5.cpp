@@ -241,7 +241,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
     ::D2Game::Quests::QUESTS::SetRewardAndFinishFlags(pQuestData, pQuestArgs);
 }
 
-// A2Q5 "The Summoner" - per-player completion-sound trigger. If this player's record has JustCompleted (0xd) set and the player is currently in the Arcane Sanctuary (level 0x4a), it attaches the quest-complete "Moo" update event/sound (event 0x33) to the player. Cosmetic feedback on Summoner kill. nParam is the quest data ptr; [nParam+0x6d] is the difficulty index into pQuestRecordPool.
+// A2Q5 "The Summoner" - per-player completion-sound trigger. If this player's record has JustCompleted (0xd) set and the player is currently in the Arcane Sanctuary (level 0x4a), it attaches the quest-complete "Moo" update event/sound (event 0x33) to the player. Cosmetic feedback on Summoner kill. pGame->nDifficulty (+0x6d) is the difficulty index into pQuestRecordPool.
 // 1.14d mac: 0022b37f
 BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     eD2LevelId eLevelId;
@@ -336,7 +336,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 0;
 }
 
-// A2Q5 "The Summoner" - "cannot complete in this game" marker (iterated over players when Summoner dies). For any player who did NOT earn the kill (record not Completed and not RewardAwaits), it sets CannotCompleteQuestInGame (0xe) and sends quest-state packet 0xc to that player. Tells absent players the Summoner is already dead so they can't complete the quest this session. nParam=quest data ptr; [nParam+0x6d]=difficulty index.
+// A2Q5 "The Summoner" - "cannot complete in this game" marker (iterated over players when Summoner dies). For any player who did NOT earn the kill (record not Completed and not RewardAwaits), it sets CannotCompleteQuestInGame (0xe) and sends quest-state packet 0xc to that player. Tells absent players the Summoner is already dead so they can't complete the quest this session. pGame->nDifficulty (+0x6d) = difficulty index.
 // 1.14d mac: 0022b2ee
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);

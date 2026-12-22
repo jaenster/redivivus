@@ -730,7 +730,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pDurielRoom->nDurielState = 2;
 }
 
-// A2Q6 "The Seven Tombs" — state-3 callback: level-transition handler keyed on level id (nIndex). Caches the Horadric-staff tomb level id (the randomly-chosen true tomb) on first use. When the player enters the staff tomb (iVar1==tomb id): if nStateFlag!=2 sets flag 2 and, if prev>1, advances the record (UpdateQuestRecordStep). Entering Duriel's Lair (0x2e): sets flag 2 + record step, then broadcasts state 1 (reward awaits) if prev==0. Entering Lut Gholein (0x49): sets flag 2 if flag<=1. Tail broadcasts state 2 (in-progress) + syncs record. Read/writes nStateFlag, not the bitbuffer record directly.
+// A2Q6 "The Seven Tombs" — state-3 callback: level-transition handler keyed on level id (nIndex). Caches the Horadric-staff tomb level id (the randomly-chosen true tomb) on first use. When the player enters the staff tomb (level id == tomb id): if nStateFlag!=2 sets flag 2 and, if prev>1, advances the record (UpdateQuestRecordStep). Entering Duriel's Lair (0x2e): sets flag 2 + record step, then broadcasts state 1 (reward awaits) if prev==0. Entering Lut Gholein (0x49): sets flag 2 if flag<=1. Tail broadcasts state 2 (in-progress) + syncs record. Read/writes nStateFlag, not the bitbuffer record directly.
 // 1.14d mac: 00228730
 void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nLevelId = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;

@@ -274,11 +274,11 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
     return 0;
 }
 
-// A1Q1 (Den of Evil) -- per-party-member reward grant (SetPartyMemberRewardStates), called via ExecuteFunctionForEveryPartyMember from PropagateRewardToParty. For each party member whose QUEST_DenOfEvil record is not yet Completed or RewardAwaits, and who is currently in an Act I level (so they share credit for the kill), sets QUESTSTATE_JustCompleted and QUESTSTATE_RewardAwaits -- this is how every nearby party member, not just the killer, gets credited for clearing the Den and earns the skill point from Akara. Note nParam is the game struct accessed as a byte blob ([0x6d] = nDifficulty).
+// A1Q1 (Den of Evil) -- per-party-member reward grant (SetPartyMemberRewardStates), called via ExecuteFunctionForEveryPartyMember from PropagateRewardToParty. For each party member whose QUEST_DenOfEvil record is not yet Completed or RewardAwaits, and who is currently in an Act I level (so they share credit for the kill), sets QUESTSTATE_JustCompleted and QUESTSTATE_RewardAwaits -- this is how every nearby party member, not just the killer, gets credited for clearing the Den and earns the skill point from Akara. Note pIterGame is the game struct accessed as a byte blob ([0x6d] = nDifficulty).
 // 1.14d mac: 0021775c
-void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * nParam, D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
+void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pIterGame, D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[nParam->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pIterGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;

@@ -76,7 +76,7 @@ BOOL __fastcall OperateFuncKhalimsRelicPortalDrop1(struct D2ObjectOperateFnArg *
 BOOL __fastcall OperateFuncKhalimsRelicPortalDrop2(struct D2ObjectOperateFnArg * pOperation);
 // Operate handler (OperateFn59) for a Khalim's Will relic super-chest/portal. Same flow as Drop1 but drops Khalim's Brain (0x20726271), counting eligible players via CheckPlayerHasKhalimsBrain. No QuestRecord state transitions.
 BOOL __fastcall OperateFuncKhalimsRelicPortalDrop3(struct D2ObjectOperateFnArg * pOperation);
-// UpdateOrbCount (Khalim's Will). Adds nParam to the quest's in-memory Khalim-relic/orb counter and flags it dirty. Bookkeeping only; no QuestRecord transitions.
+// UpdateOrbCount (Khalim's Will). Adds nCountDelta to the quest's in-memory Khalim-relic/orb counter and flags it dirty. Bookkeeping only; no QuestRecord transitions.
 void __fastcall UpdateOrbCount(::SGAMEDATA * pGame, int nCountDelta);
 // A3Q2 (Khalim's Will) active-dialog filter for Meshif (NPC 0xf5). Returns true if Meshif should offer quest dialog: checks if any Khalim body-part item (eye/brain/heart/flail/assembled flail) is held and the corresponding step-flag has not yet been set, or if all 4 parts are held without Step0x05. Also returns true if quest is in progress (nStateFlag!=0) and Step0x02 is unset. Returns false for all other NPCs.
 bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);

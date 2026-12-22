@@ -74,8 +74,8 @@ void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, st
 // SetCannotComplete (A5Q2 Rescue on Mount Arreat) -- per-player marker, iterated over players.
 // If the player's QuestRecord shows quest not Completed(0), not RewardAwaits(1) and not JustCompleted(0xd),
 // sets CannotCompleteQuestInGame(0xe) and pushes a 0x20 quest-state packet. Used when too many barbarian
-// prisoners were killed (>=5 lost) so the quest can no longer be completed this game session. nParam is the
-// player unit (byte[0x6d] = nDifficulty used to index pQuestRecordPool).
+// prisoners were killed (>=5 lost) so the quest can no longer be completed this game session. pGame is the
+// game struct (byte[0x6d] = nDifficulty used to index pQuestRecordPool).
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // FindBarricadeGroup (A5Q2 Rescue on Mount Arreat) -- pure lookup, no quest-state.
 // There are 3 barricade groups, each holding up to 5 caged barbarian-prisoner unit GUIDs (a 3x5 table at
@@ -147,10 +147,10 @@ void __fastcall InitFuncCagedWussie(struct D2ObjectInitFnArg * pInitArg);
 BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // PlayCompletionSound (A5Q2 Rescue on Mount Arreat) -- iterated over players.
 // If the player's QuestRecord shows JustCompleted(0xd), plays the quest-completion sound/event (event sound 0x51,
-// InitUpdateEventAttachEventSound) on that player. nParam = player unit (byte[0x6d]=nDifficulty for pQuestRecordPool index).
+// InitUpdateEventAttachEventSound) on that player. pGame: byte[0x6d]=nDifficulty (for pQuestRecordPool index).
 BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // CheckWussieBarricade (A5Q2 Rescue on Mount Arreat) -- query helper, no quest-state writes.
-// Returns 1 if the given unit (nParam) belongs to a barricade group whose 'all prisoners dead' kill-count byte
+// Returns 1 if the given unit (pUnit) belongs to a barricade group whose 'all prisoners dead' kill-count byte
 // (group[+0x18] / +0x54) is set, i.e. that group's barbarians were slaughtered. Used by barricade/AI logic to
 // detect a botched ("wussie") group. Quest must be in log (bIsNotIntroduction).
 BOOL __fastcall CheckWussieBarricade(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
@@ -182,7 +182,7 @@ int32_t __fastcall GetRemainingPrisonersCount(struct D2QuestDataStrc * pQuestDat
 // (SetEvent +0x19 frames) until the prisoner reaches the portal. No QuestRecord access.
 void __fastcall PrisonerTimerCallback(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
 // FindBarricadePortal (A5Q2 Rescue on Mount Arreat) -- lookup, no quest-state.
-// For the barricade group containing nParam, if its portal-spawned flag (group[+0x44]) is set, finds the escape
+// For the barricade group containing pUnit, if its portal-spawned flag (group[+0x44]) is set, finds the escape
 // portal unit by GUID (group[+0xe]) and returns it via ppPortalOut (returns 1). Else returns 0. Used to locate
 // the prisoner-escape town portal created by OnBarricadeDestroyed.
 BOOL __fastcall FindBarricadePortal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * * ppPortalOut);

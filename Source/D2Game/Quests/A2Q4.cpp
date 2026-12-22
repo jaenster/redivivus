@@ -343,7 +343,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 }
 
-// A2Q4 - SetCannotComplete. Per-player iterator callback (nParam = unit, byte[0x6d]=difficulty). If the Sanctuary is neither Completed(0) nor RewardAwaits(1), sets CannotCompleteQuestInGame(0xe) on that player's record - marks the quest unreachable this game (e.g. portal placed but reward not earned by this player).
+// A2Q4 - SetCannotComplete. Per-player iterator callback (pGame carries the difficulty at byte[0x6d]). If the Sanctuary is neither Completed(0) nor RewardAwaits(1), sets CannotCompleteQuestInGame(0xe) on that player's record - marks the quest unreachable this game (e.g. portal placed but reward not earned by this player).
 // 1.14d mac: 002275cf
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -663,7 +663,7 @@ BOOL __fastcall IsSanctuaryComplete(::SGAMEDATA * pGame) {
     return 1;
 }
 
-// A2Q4 - GetSummonerCoords. Outputs the Summoner location into pnParam[0/1]. If bSummonerKilled, returns exact (X,Y); if bSummonerCoordsFallback, returns (X, Y-4). Returns 1 if coords written, else 0. Used to place the Canyon-of-the-Magi portal near where the Summoner was.
+// A2Q4 - GetSummonerCoords. Outputs the Summoner location into pCoord[0/1]. If bSummonerKilled, returns exact (X,Y); if bSummonerCoordsFallback, returns (X, Y-4). Returns 1 if coords written, else 0. Used to place the Canyon-of-the-Magi portal near where the Summoner was.
 BOOL __fastcall GetSummonerCoords(::SGAMEDATA * pGame, D2CoordStrc * pCoord) {
     D2QuestDataStrc* pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
     if (pQuest) {
@@ -764,7 +764,7 @@ void __fastcall InitFuncArcaneSanctuaryPortal(D2ObjectInitFnArg * pInitArg) {
 
 }
 
-// A2Q4 - SetObjectOperateState. Toggles the two paired Sanctuary-portal substate fields when an object is operated. nParam 0x4a: if Cellar field unset, set it to 1 and mark portal substate 2. nParam 0x36: if portal substate unset, set portal 1 and Cellar field 2. Keeps the Cellar<->Sanctuary portal pair consistent. No quest-record writes.
+// A2Q4 - SetObjectOperateState. Toggles the two paired Sanctuary-portal substate fields when an object is operated. nFromLevelId 0x4a: if Cellar field unset, set it to 1 and mark portal substate 2. nFromLevelId 0x36: if portal substate unset, set portal 1 and Cellar field 2. Keeps the Cellar<->Sanctuary portal pair consistent. No quest-record writes.
 // 1.14d mac: 00227766
 void __fastcall SetObjectOperateState(::SGAMEDATA * pGame, int32_t nFromLevelId) {
     D2QuestDataStrc* pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
@@ -1050,7 +1050,7 @@ BOOL __fastcall ShouldBlockJerhyn(::SGAMEDATA * pGame) {
     return (uint32_t)(byShouldBlock == '\x01');
 }
 
-// A2Q7 server AI logic for the Jerhyn NPC, gating his movement to the palace and the Duriel reveal. Out-params *pdwParam1/*pdwParam2 tell the caller the desired idle/move outcome. Bails (idle: 1,0) unless the Arcane Sanctuary quest is in progress and Seven Tombs is appropriately staged. When conditions hold it walks Jerhyn toward the recorded target coords (WalkToCoords), and once close locates the Duriel-tomb portal object, finds free neighbouring-room coordinates and relocates Jerhyn there (RelocateUnit), updating the A2Q4 quest-specific data flag bytes that track his progress.
+// A2Q7 server AI logic for the Jerhyn NPC, gating his movement to the palace and the Duriel reveal. Out-params *pbRunDefaultAi/*pbDelayNextMove tell the caller the desired idle/move outcome. Bails (idle: 1,0) unless the Arcane Sanctuary quest is in progress and Seven Tombs is appropriately staged. When conditions hold it walks Jerhyn toward the recorded target coords (WalkToCoords), and once close locates the Duriel-tomb portal object, finds free neighbouring-room coordinates and relocates Jerhyn there (RelocateUnit), updating the A2Q4 quest-specific data flag bytes that track his progress.
 // 1.14d mac: 00226f57
 void __fastcall JerhynNpcAILogic(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbRunDefaultAi, BOOL * pbDelayNextMove) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);

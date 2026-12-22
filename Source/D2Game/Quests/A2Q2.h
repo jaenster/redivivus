@@ -103,7 +103,7 @@ void __fastcall InitFuncStaffOfKingsChest(struct D2ObjectInitFnArg * pInitArg);
 // Objects_InitFn32. Empty object init fn (no-op stub) for an A2Q2 quest object.
 void __fastcall InitFuncHoradricScrollChest(struct D2ObjectInitFnArg * pInitArg);
 // GetQuestInfo. Quest-info query callback. Reads A2Q2 quest-specific data but
-// effectively always returns *pdwParam=0 and *pbInfoPresent=true. Read-only;
+// effectively always returns *pdwBoxCount=0 and *pbInfoPresent=true. Read-only;
 // no QuestRecord access.
 void __fastcall GetQuestInfo(::SGAMEDATA * pGame, uint32_t * pdwBoxCount, bool * pbInfoPresent);
 // OnStaffAssembledViaCube. Invoked from the Horadric Cube cubing-result code

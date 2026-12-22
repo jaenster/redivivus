@@ -1065,7 +1065,7 @@ D2UnitStrc * __fastcall FindAncientByClassId(::SGAMEDATA * pGame, int32_t nClass
 }
 
 // [A5Q5 = Rite of Passage] CheckQuestNotStarted: predicate (returns BOOL in EAX) — true if quest is active but the Ancients fight hasn't been started yet. No quest-state writes.
-BOOL __fastcall CheckQuestNotStarted(::SGAMEDATA * pGame, D2UnitStrc * pUnitStrc, uint32_t dwParam) {
+BOOL __fastcall CheckQuestNotStarted(::SGAMEDATA * pGame, D2UnitStrc * pUnitStrc, uint32_t dwUnused) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
     if (pQuestData->bIsNotIntroduction == '\0') {
       return 0;

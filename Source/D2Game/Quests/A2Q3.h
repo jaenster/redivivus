@@ -40,7 +40,7 @@ void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, st
 // A2Q3 - per-unit iterator cb (SetCannotComplete): if a player has NOT finished the Tainted Sun
 // (neither Completed nor RewardAwaits), mark their record CannotCompleteQuestInGame and push quest-state
 // packet (quest 10). Run after the altar is destroyed so players who weren't present can't still finish it.
-// __fastcall: nParam=pUnit-like ptr carrying difficulty at +0x6d; selects pQuestRecordPool[diff+1].
+// __fastcall: pGame is read for the difficulty at +0x6d; selects pQuestRecordPool[diff+1].
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A2Q3 - per-unit iterator cb (PropagateRewardToParty): if THIS player's record is JustCompleted,
 // run SetTaintedSunRewardOnPartyMember across the player's whole party so partymates also get the

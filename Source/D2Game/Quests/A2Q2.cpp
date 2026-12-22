@@ -660,7 +660,7 @@ void __fastcall InitFuncHoradricScrollChest(D2ObjectInitFnArg * pInitArg) {
 }
 
 // GetQuestInfo. Quest-info query callback. Reads A2Q2 quest-specific data but
-// effectively always returns *pdwParam=0 and *pbInfoPresent=true. Read-only;
+// effectively always returns *pdwBoxCount=0 and *pbInfoPresent=true. Read-only;
 // no QuestRecord access.
 void __fastcall GetQuestInfo(::SGAMEDATA * pGame, uint32_t * pdwBoxCount, bool * pbInfoPresent) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheHoradricStaff);

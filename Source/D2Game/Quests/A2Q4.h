@@ -46,7 +46,7 @@ BOOL __fastcall CheckJournalState(::SGAMEDATA * pGame);
 void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArg);
 // A2Q4 - Callback_00 (gossip-text builder). Chooses which gossip line an NPC speaks. For Drognan(0x14b): advances the control RNG seed and picks one of 3 Summoner hint lines (8..10) if hint flag set, else line 7. Otherwise: if RewardAwaits(1) -> line 4; if player already participated -> line 5; else gate on stateFlag/intro/Completed(0)/JustCompleted(0xd) and index the gdwQ08QuestStateMessages table by stateFlag to pick the line.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-// A2Q4 - SetCannotComplete. Per-player iterator callback (nParam = unit, byte[0x6d]=difficulty). If the Sanctuary is neither Completed(0) nor RewardAwaits(1), sets CannotCompleteQuestInGame(0xe) on that player's record - marks the quest unreachable this game (e.g. portal placed but reward not earned by this player).
+// A2Q4 - SetCannotComplete. Per-player iterator callback (pGame carries the difficulty at byte[0x6d]). If the Sanctuary is neither Completed(0) nor RewardAwaits(1), sets CannotCompleteQuestInGame(0xe) on that player's record - marks the quest unreachable this game (e.g. portal placed but reward not earned by this player).
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A2Q4 - CheckArcaneAndReward. Per-player iterator callback: the actual quest-COMPLETE grant. If not already Completed(0)/RewardAwaits(1) and the player is standing in LEVEL_ArcaneSanctuary, sets the full completion bit set on the record: JustCompleted(0xd), RewardAwaits(1), Completed(0), clears all step bits, then re-sets Step0x08+Step0x07; finally propagates completion to every party member via SetArcaneCompleteOnPartyMember.
 BOOL __fastcall CheckArcaneAndReward(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
@@ -71,7 +71,7 @@ BOOL __fastcall CheckDistanceToHaremBlocker(::SGAMEDATA * pGame, struct D2UnitSt
 // A2Q4 - IsSanctuaryComplete. Returns true if the Sanctuary objective is "done enough": true if quest data missing; else if the Summoner is neither killed nor in coords-fallback, returns whether the portal-placed substate field (0x40/0x41) == 2. Used as a completion predicate.
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 BOOL __fastcall IsSanctuaryComplete(::SGAMEDATA * pGame);
-// A2Q4 - GetSummonerCoords. Outputs the Summoner location into pnParam[0/1]. If bSummonerKilled, returns exact (X,Y); if bSummonerCoordsFallback, returns (X, Y-4). Returns 1 if coords written, else 0. Used to place the Canyon-of-the-Magi portal near where the Summoner was.
+// A2Q4 - GetSummonerCoords. Outputs the Summoner location into pCoord[0/1]. If bSummonerKilled, returns exact (X,Y); if bSummonerCoordsFallback, returns (X, Y-4). Returns 1 if coords written, else 0. Used to place the Canyon-of-the-Magi portal near where the Summoner was.
 BOOL __fastcall GetSummonerCoords(::SGAMEDATA * pGame, struct D2CoordStrc * pCoord);
 // A2Q4 - CheckJustCompleted. Per-player iterator: reads (queries, does not write) the JustCompleted(0xd) bit of the Sanctuary record for each player. Side-effect-free probe used during the staff-altar operate flow alongside CheckArcaneAndReward/SetCannotComplete.
 BOOL __fastcall CheckJustCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
@@ -80,7 +80,7 @@ BOOL __fastcall CheckJustCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUni
 BOOL __fastcall OperateFuncReadHorazonsJournal(struct D2ObjectOperateFnArg * pOperation);
 // A2Q4 \"The Arcane Sanctuary\" — object init-fn for the Sanctuary portal and Palace Cellar Level 3 objects. Reads the A1Q4 quest-specific sSub to determine whether the object is in LEVEL_ArcaneSanctuary (syncs nPortalGUID[1] slot) or LEVEL_PalaceCellarLevel3 (syncs nObjectOperateState2 slot). Sets the object update flag and schedules its first activation event using the object's FrameCnt[1]. No quest-record state writes.
 void __fastcall InitFuncArcaneSanctuaryPortal(struct D2ObjectInitFnArg * pInitArg);
-// A2Q4 - SetObjectOperateState. Toggles the two paired Sanctuary-portal substate fields when an object is operated. nParam 0x4a: if Cellar field unset, set it to 1 and mark portal substate 2. nParam 0x36: if portal substate unset, set portal 1 and Cellar field 2. Keeps the Cellar<->Sanctuary portal pair consistent. No quest-record writes.
+// A2Q4 - SetObjectOperateState. Toggles the two paired Sanctuary-portal substate fields when an object is operated. nFromLevelId 0x4a: if Cellar field unset, set it to 1 and mark portal substate 2. nFromLevelId 0x36: if portal substate unset, set portal 1 and Cellar field 2. Keeps the Cellar<->Sanctuary portal pair consistent. No quest-record writes.
 void __fastcall SetObjectOperateState(::SGAMEDATA * pGame, int32_t nFromLevelId);
 #endif // D2_MODULE_D2Game
 // 2 internal functions (defined in .cpp)

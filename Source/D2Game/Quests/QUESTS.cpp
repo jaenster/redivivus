@@ -792,7 +792,7 @@ void __fastcall SetStateAndBroadcast(D2QuestDataStrc * pQuestData, int nPrevStat
 // 1.14d mac: 0021473e
 void __fastcall SetStateFlag(D2QuestDataStrc * pQuestData, int32_t nState, char * szSourceFile, uint32_t nSourceLine) {
     char szDebugMsg[128];
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ pQuestData->nStateFlag = (uint8_t)nState;
+    pQuestData->nStateFlag = (uint8_t)nState;
     wsprintfA(szDebugMsg, "changing state to %d\n", nState);
     if (DEBUGPRINT) {
       PLAYER::PlayerMsg::PrepareClientMessage(pQuestData->pGame, szDebugMsg, '\x04');

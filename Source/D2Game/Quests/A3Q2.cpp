@@ -614,7 +614,7 @@ BOOL __fastcall OperateFuncKhalimsRelicPortalDrop3(D2ObjectOperateFnArg * pOpera
     return 0;
 }
 
-// UpdateOrbCount (Khalim's Will). Adds nParam to the quest's in-memory Khalim-relic/orb counter and flags it dirty. Bookkeeping only; no QuestRecord transitions.
+// UpdateOrbCount (Khalim's Will). Adds nCountDelta to the quest's in-memory Khalim-relic/orb counter and flags it dirty. Bookkeeping only; no QuestRecord transitions.
 void __fastcall UpdateOrbCount(::SGAMEDATA * pGame, int nCountDelta) {
     D2QuestDataStrc* pKhalimsWillQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_KhalimsWill);
     if (!pKhalimsWillQuestData) {
