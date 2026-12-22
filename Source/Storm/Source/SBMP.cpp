@@ -1247,7 +1247,7 @@ BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOut
     void* pOutputBuffer;
     int iProbeResult;
     void* pvAllocResult;
-    uint32_t nSize_00;
+    uint32_t nImageSize;
     BOOL bSuccess;
     uint32_t nHeight;
     uint32_t nWidth;
@@ -1291,16 +1291,16 @@ BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOut
         }
 
         iProbeResult = nWidth * nHeight * nExpectedBpp;
-        nSize_00 = iProbeResult / 8;
+        nImageSize = iProbeResult / 8;
         if (pfnAlloc) {
-          pvAllocResult = (*pfnAlloc)(nSize_00);
+          pvAllocResult = (*pfnAlloc)(nImageSize);
           *ppOutputBuf = pvAllocResult;
         } else {
-          pvAllocResult = SMem::SMemAlloc(nSize_00, szText, -4, 0);
+          pvAllocResult = SMem::SMemAlloc(nImageSize, szText, -4, 0);
           *ppOutputBuf = pvAllocResult;
         }
         if (*ppOutputBuf) {
-          SBmpDecodeImage(0, pOutputBuffer, nSize, pPalette, (uint8_t*)*ppOutputBuf, nSize_00, nullptr, nullptr, nullptr);
+          SBmpDecodeImage(0, pOutputBuffer, nSize, pPalette, (uint8_t*)*ppOutputBuf, nImageSize, nullptr, nullptr, nullptr);
           if (pnWidth) {
             *pnWidth = nWidth;
           }

@@ -2645,10 +2645,10 @@ static void __stdcall BigBufferGcd(BigBuffer * pnA, BigStack * pStack, BigBuffer
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferMulMod(BigBuffer * pnB, BigBuffer * pnResult, BigBuffer * pnA, BigBuffer * pnModulus, BigStack * pStack) {
     uint32_t nStackBase = pStack->nUsed;
-    BigBuffer* pnTmp = pStack->aBuffers + nStackBase;
+    BigBuffer* pnProduct = pStack->aBuffers + nStackBase;
     pStack->nUsed = nStackBase + 1;
-    BigBufferMul(pnTmp, pnA, pnB, pStack);
-    BigBufferDiv(pnTmp, pnResult, pnModulus, pStack, pnTmp);
+    BigBufferMul(pnProduct, pnA, pnB, pStack);
+    BigBufferDiv(pnProduct, pnResult, pnModulus, pStack, pnProduct);
     pStack->nUsed--;
 }
 
