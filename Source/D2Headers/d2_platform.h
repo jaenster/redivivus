@@ -1052,8 +1052,8 @@ struct _s_FuncInfo;
 struct EHRegistrationNode;
 
 // Function-signature types from the excluded `_Wrappers` category (Ghidra: /_Wrappers)
-typedef uint32_t PFN_ExceptHandler4(int* pnParam, void* pParam, uint32_t dwParam);
-typedef void PFN_CrtExceptionFilter(EHExceptionRecord* pExceptionRecord, EHRegistrationNode* pRegistrationNode, CONTEXT* pContext, void* pParam);
+typedef uint32_t PFN_ExceptHandler4(int* pnUnused, void* pUnused, uint32_t dwUnused);
+typedef void PFN_CrtExceptionFilter(EHExceptionRecord* pExceptionRecord, EHRegistrationNode* pRegistrationNode, CONTEXT* pContext, void* pDispatcherContext);
 
 // MSVC SEH3 frame types (Ghidra /CRT/SEH; EXSUP.INC layout)
 typedef int32_t (*EH3_FILTER)(void);  // EXCEPTION_EXECUTE_HANDLER (1), CONTINUE_SEARCH (0) or CONTINUE_EXECUTION (-1)
@@ -1171,8 +1171,8 @@ extern "C" int32_t __stdcall BinkDoFrame(void* pBink);
 extern "C" void __stdcall BinkNextFrame(void* pBink);
 extern "C" int32_t __stdcall BinkWait(void* pBink);
 extern "C" int32_t __stdcall BinkCopyToBuffer(void* pBink, void* pDest, int32_t nDestPitch, uint32_t nDestHeight, uint32_t nDestX, uint32_t nDestY, uint32_t dwFlags);
-extern "C" int32_t __stdcall BinkSetSoundSystem(void* (__stdcall* pfnOpen)(uint32_t), uint32_t dwParam);
-extern "C" void* __stdcall BinkOpenDirectSound(uint32_t dwParam);
+extern "C" int32_t __stdcall BinkSetSoundSystem(void* (__stdcall* pfnOpen)(uint32_t), uint32_t dwDirectSound);
+extern "C" void* __stdcall BinkOpenDirectSound(uint32_t dwDirectSound);
 extern "C" uint32_t __stdcall BinkDDSurfaceType(void* pDDSurface);
 extern "C" int32_t __stdcall ijlInit(void* pJpegCoreProps);
 extern "C" int32_t __stdcall ijlFree(void* pJpegCoreProps);

@@ -205,7 +205,7 @@ void __stdcall LoadPentSpinCursor() {
       exit(-1);
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPentSpinCursorPath, "%s\\UI\\CURSOR\\Pentspin", "DATA\\GLOBAL");
+    wsprintfA(szPentSpinCursorPath, "%s\\UI\\CURSOR\\Pentspin", "DATA\\GLOBAL");
     gpPentSpinCursorDC6 = D2WinArchive::ImageLoadDC6(szPentSpinCursorPath, 0);
 }
 

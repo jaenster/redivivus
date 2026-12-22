@@ -1914,15 +1914,15 @@ extern "C" int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstanc
 int main(int argc, char** argv) {
     static char szCommandLine[0x400];
     size_t nUsed = 0;
-    for (int nArg = 1; nArg < argc; nArg++) {
-      size_t nLen = strlen(argv[nArg]);
+    for (int nArgIndex = 1; nArgIndex < argc; nArgIndex++) {
+      size_t nLen = strlen(argv[nArgIndex]);
       if (nUsed + nLen + 2 > sizeof(szCommandLine)) {
         break;
       }
       if (nUsed) {
         szCommandLine[nUsed++] = ' ';
       }
-      memcpy(szCommandLine + nUsed, argv[nArg], nLen);
+      memcpy(szCommandLine + nUsed, argv[nArgIndex], nLen);
       nUsed += nLen;
     }
     szCommandLine[nUsed] = '\0';

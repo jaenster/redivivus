@@ -77,7 +77,7 @@ namespace D2Win::Src::D2WinFont {
 static void __stdcall sBuildFontPath(char * szPathOut, int32_t nFontIndex, int32_t nBufferSize) {
     char szBasePath[260];
     char cCurChar;
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBasePath, "%s\\%s\\", "DATA\\LOCAL", "Font");
+    wsprintfA(szBasePath, "%s\\%s\\", "DATA\\LOCAL", "Font");
     char* pcScan = szBasePath;
     pcScan = pcScan + strlen(pcScan) + 1;
     if (nBufferSize <= (int)(pcScan - (szBasePath + 1) + 0x14)) {
@@ -85,21 +85,21 @@ static void __stdcall sBuildFontPath(char * szPathOut, int32_t nFontIndex, int32
       exit(-1);
     }
     if (gbFontIsKoreanChatMode == '\0') {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathOut, "%s%s%s", szBasePath, _FONT::sLanguageCode, _FONT::aFontNames[nFontIndex]);
+      wsprintfA(szPathOut, "%s%s%s", szBasePath, _FONT::sLanguageCode, _FONT::aFontNames[nFontIndex]);
       return;
     }
     if (nFontIndex == 0xd) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathOut, "%s%s%s", szBasePath, "KOR\\", _FONT::aFontNames[0xd]);
+      wsprintfA(szPathOut, "%s%s%s", szBasePath, "KOR\\", _FONT::aFontNames[0xd]);
       return;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathOut, "%s%s%s", szBasePath, _FONT::sLanguageCode, _FONT::aFontNames[nFontIndex]);
+    wsprintfA(szPathOut, "%s%s%s", szBasePath, _FONT::sLanguageCode, _FONT::aFontNames[nFontIndex]);
 }
 
 static void __stdcall sGetFontTablePath(int32_t nBufSize, int32_t nFontIndex, LPSTR szFontTablePath) {
     char szBasePath[260];
     char cCurChar;
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBasePath, "%s\\%s\\", "DATA\\LOCAL", "Font");
+    wsprintfA(szBasePath, "%s\\%s\\", "DATA\\LOCAL", "Font");
     char* pcScan = szBasePath;
     pcScan = pcScan + strlen(pcScan) + 1;
     if (nBufSize <= (int)(pcScan - (szBasePath + 1) + 0x14)) {
@@ -107,15 +107,15 @@ static void __stdcall sGetFontTablePath(int32_t nBufSize, int32_t nFontIndex, LP
       exit(-1);
     }
     if (gbFontIsKoreanChatMode == '\0') {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFontTablePath, "%s%s%s.tbl", szBasePath, _FONT::sLanguageCode, _FONT::aFontNames[nFontIndex]);
+      wsprintfA(szFontTablePath, "%s%s%s.tbl", szBasePath, _FONT::sLanguageCode, _FONT::aFontNames[nFontIndex]);
       return;
     }
     if (nFontIndex == 0xd) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFontTablePath, "%s%s%s.tbl", szBasePath, "KOR\\", _FONT::aFontNames[0xd]);
+      wsprintfA(szFontTablePath, "%s%s%s.tbl", szBasePath, "KOR\\", _FONT::aFontNames[0xd]);
       return;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFontTablePath, "%s%s%s.tbl", szBasePath, _FONT::sLanguageCode, _FONT::aFontNames[nFontIndex]);
+    wsprintfA(szFontTablePath, "%s%s%s.tbl", szBasePath, _FONT::sLanguageCode, _FONT::aFontNames[nFontIndex]);
 }
 
 // @sourcefile .\Src\D2WinFont.cpp
@@ -1120,7 +1120,7 @@ void __stdcall InitFontSystem() {
     }
     if (!gpMonsterIndicatorDC6) {
       char szMonsterIndicatorPath[260];
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szMonsterIndicatorPath, "%s\\UI\\Font\\MonsterIndicators", "DATA\\GLOBAL");
+      wsprintfA(szMonsterIndicatorPath, "%s\\UI\\Font\\MonsterIndicators", "DATA\\GLOBAL");
       gpMonsterIndicatorDC6 = D2WinArchive::ImageLoadDC6(szMonsterIndicatorPath, 0);
     }
 

@@ -2943,7 +2943,7 @@ void __stdcall FreeServerMemory(void * pMemory) {
 
 void * __stdcall LoadExcelTxtFile(D2PoolManagerStrc * pMemory, char * szFileBaseName, char * szFileExt, uint32_t * pnSize) {
     char szFilePath[260];
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szFileBaseName, szFileExt);
+    wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szFileBaseName, szFileExt);
     void* pFileData = D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, pnSize, ".\\Src\\D2Comp.cpp", 0x958);
     return pFileData;
 }
@@ -2960,7 +2960,7 @@ void * __stdcall LoadTxt(D2PoolManagerStrc * pMemory, char * szTxtName, D2BinFie
     char szFilePath[260];
     uint32_t nFileSize = 0;
     if (gbLoadBinFiles) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szTxtName, ".bin");
+      wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szTxtName, ".bin");
       pArchive = (uint32_t*)D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, &nFileSize, ".\\Src\\D2Comp.cpp", 0x958);
     } else {
       if (!_stricmp(szTxtName, "leveldefs")) {
@@ -3554,7 +3554,7 @@ void __stdcall LoadGuildEmblemIcon(D2CharSelCompStrc * pCompUnit, uint8_t byEmbl
       return;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szEmblemPath, "%s\\ui\\emblems\\icon%02dc", "DATA\\GLOBAL", byEmblemIcon - 1);
+    wsprintfA(szEmblemPath, "%s\\ui\\emblems\\icon%02dc", "DATA\\GLOBAL", byEmblemIcon - 1);
     DC6* pEmblemDC6 = D2WinArchive::ImageLoadDC6(szEmblemPath, 0);
     pCompUnit->pGuildEmblemImage = pEmblemDC6;
     uint8_t nGuildEmblemColor1Value;
