@@ -425,7 +425,7 @@ static void __stdcall sHandleEscapeKeyEvent(int32_t bInvokeDialogFunc, D2UIMouse
 // 1.14d mac: 000a4266
 void __stdcall InputDialogEscapeKey(D2UIMouseMsgStrc * pMsg) {
     D2DialogStrc* pDialogActual = gpDialogActual;
-    if (!gpDialogActual->dwExtraParam3) {
+    if (!gpDialogActual->bEscapeOverChat) {
       BOOL bChatBoxFlag;
       bChatBoxFlag = ui::GetUIFlag(UI_CHATBOX);
       if (bChatBoxFlag) {
@@ -433,7 +433,7 @@ void __stdcall InputDialogEscapeKey(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    sHandleEscapeKeyEvent((uint32_t)!pDialogActual->dwExtraParam2, pMsg);
+    sHandleEscapeKeyEvent((uint32_t)!pDialogActual->bIgnoreEscape, pMsg);
 }
 
 // 1.14d mac: 000a4132
@@ -629,7 +629,7 @@ void __stdcall InputDialogPageDown(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000a4b41
 static int sHandleEnterKeyEvent(void * pDialog, uint32_t nKeyCode) {
     uint32_t dwCmdBound;
-    if (!((D2DialogStrc*)pDialog)->dwExtraParam3) {
+    if (!((D2DialogStrc*)pDialog)->bEscapeOverChat) {
       uint16_t wKeyCode;
       dwCmdBound = CmdTbl::IsCommandBound(5, 1);
       if (dwCmdBound) {
@@ -719,7 +719,7 @@ void __stdcall InputDialogKeyHandler(D2UIMouseMsgStrc * pMsg) {
       InputDialogConfirm(pMsg);
       return;
     }
-    if (pDialog->dwExtraParam1 != 1) {
+    if (pDialog->bBlockKeys != 1) {
       return;
     }
 
@@ -803,7 +803,7 @@ void __stdcall RegisterHandler() {
 }
 
 // 1.14d mac: 000a3326
-D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, fpDialogFunc nfpDialogFunc, fpDialogFunc fpDialogFunc2, int32_t nBackgroundId, int32_t nExtraParam) {
+D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, fpDialogFunc nfpDialogFunc, fpDialogFunc fpDialogFunc2, int32_t nBackgroundId, int32_t bBlockKeys) {
     // Static local variables (originally global data)
     static char * gaszDialogBackgroundNames[1] = { s_dialogbackground_00727498 }; D2_STATIC_GUARD(gaszDialogBackgroundNames, "D2Client::UI::Dialog::AllocDialogStrcWithBackground::gaszDialogBackgroundNames");
 
@@ -841,7 +841,7 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     pDialog->nLayoutMode = 0;
     DWORD nTickcount = GetTickCount();
     pDialog->nTickcount = nTickcount;
-    pDialog->dwExtraParam1 = nExtraParam;
+    pDialog->bBlockKeys = bBlockKeys;
     pDialog->nHighlightFrame = -1;
     pDialog->nDrawMode = 0;
     pDialog->nDrawFrameCount = 0;
@@ -880,7 +880,7 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
 }
 
 // 1.14d mac: 000a364d
-D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc fpDialogFunc1, fpDialogFunc fpDialogFunc2, int32_t nExtraParam1, int32_t nLayoutMode, int32_t nAutoLayout, int32_t nWidth, int32_t nHeight, int32_t nExtraParam2, int32_t nExtraParam3) {
+D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc fpDialogFunc1, fpDialogFunc fpDialogFunc2, int32_t bBlockKeys, int32_t nLayoutMode, int32_t nAutoLayout, int32_t nWidth, int32_t nHeight, int32_t bIgnoreEscape, int32_t bEscapeOverChat) {
     ui::RegisterAutoMapEventHandlers(0);
     Inv::SetInventoryActive(0);
     GAME::Game::UIResetInputState();
@@ -908,7 +908,7 @@ D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc f
     pDialog->pCoords.y = nY;
     pDialog->pCoords2.y = nY;
     pDialog->nLayoutMode = nLayoutMode;
-    pDialog->dwExtraParam2 = nExtraParam2;
+    pDialog->bIgnoreEscape = bIgnoreEscape;
     pDialog->nBackgroundWidth = nWidth;
     DWORD nTick = GetTickCount();
     pDialog->nTickcount = nTick;
@@ -918,8 +918,8 @@ D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc f
     pDialog->pBackgroundDC6 = 0;
     pDialog->nBackgroundHeight = nHeight;
     pDialog->nHighlightFrame = -1;
-    pDialog->dwExtraParam1 = nExtraParam1;
-    pDialog->dwExtraParam3 = nExtraParam3;
+    pDialog->bBlockKeys = bBlockKeys;
+    pDialog->bEscapeOverChat = bEscapeOverChat;
     gnDialogStructAllocCount = 1;
     RegisterHandler();
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDialogFlagInit, 0xe);

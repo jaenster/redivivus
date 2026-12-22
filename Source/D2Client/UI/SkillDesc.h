@@ -169,7 +169,7 @@ int __stdcall HasAnyClassSkill(struct D2UnitStrc * pUnit);
 void __fastcall DrawSkillInfo(struct D2UnitStrc * pPlayerUnit, struct D2SkillStrc * pActiveSkill, int32_t nLayoutIndex);
 void __fastcall DrawStatDamage(struct D2UnitStrc * pUnit);
 BOOL __fastcall GetSkillBonusText(struct D2UnitStrc * pUnit, int32_t bLeftSkill);
-BOOL __fastcall ProcessDescLine(struct D2UnitStrc * pUnit, uint16_t * pwszOutput, struct D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nDescLineIndex, int cCharClass);
+BOOL __fastcall ProcessDescLine(struct D2UnitStrc * pUnit, uint16_t * pwszOutput, struct D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nDescLineIndex, int nColor);
 // ESI is not an argument: saved at 004eef12 PUSH ESI, then set from EDX.
 void __fastcall BuildSkillTooltip(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY);
 void __fastcall BuildSkillTooltipNoMaxLevelCheck(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY);

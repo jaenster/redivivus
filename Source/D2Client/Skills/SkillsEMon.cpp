@@ -662,19 +662,19 @@ BOOL __fastcall CltStFuncCheckReviveCorpseSetParams(D2UnitStrc * pUnit, eD2Skill
       return 0;
     }
 
-    D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (!pUnit_00) {
+    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    if (!pTarget) {
       return 0;
     }
 
-    uint32_t bIsValidCorpse = D2Common::Skills::IsCorpseValidForRevive(pUnit_00);
+    uint32_t bIsValidCorpse = D2Common::Skills::IsCorpseValidForRevive(pTarget);
     if (bIsValidCorpse) {
       int32_t nPos;
-      nPos = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit_00);
+      nPos = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
       D2Common::Skills::SetParam1(pSkill, nPos);
-      nPos = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit_00);
+      nPos = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
       D2Common::Skills::SetParam2(pSkill, nPos);
-      D2Common::Skills::SetParam3(pSkill, GetClassIdInline(pUnit_00));
+      D2Common::Skills::SetParam3(pSkill, GetClassIdInline(pTarget));
       return 1;
     }
 

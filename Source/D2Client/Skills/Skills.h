@@ -132,7 +132,7 @@ uint32_t __fastcall CheckMissileCollisionAtTarget(struct D2UnitStrc * pUnit, int
 int32_t __fastcall GetMeleeRangePlusFour(struct D2UnitStrc * pUnit);
 // @sourcefile .\SKILLS\Skills.cpp
 void __fastcall CltAllocStatListForSkill(struct D2UnitStrc * pUnit, int32_t nAttackRate);
-struct D2CUnitEventStrc * __fastcall AttachClientStateHandler(struct D2UnitStrc * pUnit, int nClientEvent, int32_t nMsgParam1, int32_t nMsgParam2, uint32_t nHandlerIdx, int32_t nEventType, int32_t nEventState);
+struct D2CUnitEventStrc * __fastcall AttachClientStateHandler(struct D2UnitStrc * pUnit, int nClientEvent, int32_t nSkillId, int32_t nSkillLevel, uint32_t nHandlerIdx, int32_t nEventType, int32_t nEventState);
 #endif // D2_MODULE_D2Client
 // 6 internal functions (defined in .cpp)
 

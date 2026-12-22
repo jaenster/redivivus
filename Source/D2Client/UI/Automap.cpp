@@ -2165,16 +2165,16 @@ void __stdcall DrawLevelName() {
 void __stdcall DrawVersion() {
     int i;
     uint16_t* pZeroFill;
-    uint16_t aWStack_130[100];
+    uint16_t wszVersion[100];
     char szVersionUtf8[100];
-    for (i = 0; i < (int)_countof(aWStack_130); i++) {
-      aWStack_130[i] = L'\0';
+    for (i = 0; i < (int)_countof(wszVersion); i++) {
+      wszVersion[i] = L'\0';
     }
 
     Storm::Source::SSTR::SStrPrintf(szVersionUtf8, sizeof(szVersionUtf8), "v %d.%d%c", 1, 0xe, 'd');
-    D2Lang::toUnicode(aWStack_130, szVersionUtf8, _countof(aWStack_130));
-    int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(aWStack_130);
-    D2Win::Src::D2WinFont::D2WinFontDrawText(aWStack_130, SpellSel::WindowSizeX - nTextWidth - 0x10, AUTOMAP_TextHeightOffset, 4, 0);
+    D2Lang::toUnicode(wszVersion, szVersionUtf8, _countof(wszVersion));
+    int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszVersion);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszVersion, SpellSel::WindowSizeX - nTextWidth - 0x10, AUTOMAP_TextHeightOffset, 4, 0);
     AUTOMAP_TextHeightOffset += 0x10;
 }
 

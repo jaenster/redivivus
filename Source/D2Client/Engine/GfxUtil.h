@@ -119,7 +119,7 @@ namespace D2Client::Engine::GfxUtil {
 uint8_t __fastcall GetCompositePaletteIndex(struct D2UnitStrc * pUnit, uint8_t byComponent);
 void __stdcall InitModeTokens();
 // @sourcefile .\ENGINE\GfxUtil.cpp
-void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwNodeData, uint32_t dwValue1, uint32_t dwValue2, int * pnNodeCount, int * pnBytesAllocated);
+void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwNodeData, uint32_t dwType, uint32_t dwId, int * pnNodeCount, int * pnBytesAllocated);
 struct D2GfxUtilNodeStrc * __fastcall FindGfxNodeByTypeAndId(struct D2GfxUtilNodeStrc * pNode, int32_t nType, int32_t nId);
 // @sourcefile .\ENGINE\GfxUtil.cpp
 void __fastcall FreeGfxNodeList(struct D2GfxUtilNodeStrc * * ppListHead, int * pnBytesAllocated);

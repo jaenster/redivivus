@@ -2885,7 +2885,7 @@ void __fastcall IterateUnitSfxData(D2UnitStrc * pUnit, int32_t bForceStop) {
 
 // 1.14d mac: 00128f7c
 void __fastcall UpdatePositionalAudio(D2UnitStrc * pUnit) {
-    int nSoundId_00;
+    int nSoundId;
     uint32_t nLoopFlag;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc2c);
@@ -2897,8 +2897,8 @@ void __fastcall UpdatePositionalAudio(D2UnitStrc * pUnit) {
       for (D2SoundListNodeStrc* pCurrent = pUnit->uSideData.pClientSide.pUnitSfxData; pCurrent; pCurrent = pNext) {
         const int32_t nChannelId = (int32_t)pCurrent->nItemKey;
         pNext = pCurrent->pNext;
-        nSoundId_00 = Sound::GetSoundIdByChannelHandle(nChannelId);
-        nLoopFlag = Sound::SoundHdr::GetSoundLoopFlag(nSoundId_00);
+        nSoundId = Sound::GetSoundIdByChannelHandle(nChannelId);
+        nLoopFlag = Sound::SoundHdr::GetSoundLoopFlag(nSoundId);
         if (nLoopFlag) {
           Sound::StopUnitSoundByIndex(nChannelId, pUnit, 0);
         }

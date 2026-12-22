@@ -569,9 +569,9 @@ struct D2ClientHotKeyStrc {
 #ifndef D2_DEFINED_D2ClientMonAnimModeEntryStrc
 #define D2_DEFINED_D2ClientMonAnimModeEntryStrc
 struct D2ClientMonAnimModeEntryStrc {
-    /* 0x00 */ int32_t nField0;
-    /* 0x04 */ int32_t nField4;
-    /* 0x08 */ int32_t nField8;
+    /* 0x00 */ int32_t nPathStepMode;
+    /* 0x04 */ int32_t nFrameAdvanceMode;
+    /* 0x08 */ int32_t nCompletionMode;
 };
 #endif // D2_DEFINED_D2ClientMonAnimModeEntryStrc
 #ifndef D2_DEFINED_D2SoundPositionStrc
@@ -816,9 +816,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DialogStrc {
     /* 0x00C */ BOOL bHasBackground;
     /* 0x010 */ int32_t nDrawMode; // Draw/render mode flag
     /* 0x014 */ int32_t nLayoutMode; // Layout behavior: controls AddStringData recalc
-    /* 0x018 */ int32_t dwExtraParam1; // Extra init param (nExtraParam / nExtraParam1)
-    /* 0x01C */ int32_t dwExtraParam2; // Extra init param (nExtraParam2)
-    /* 0x020 */ int32_t dwExtraParam3; // Extra init param (nExtraParam3)
+    /* 0x018 */ int32_t bBlockKeys; // Set: a key message the dialog did not use is still marked handled
+    /* 0x01C */ int32_t bIgnoreEscape; // Set: Escape is consumed without calling fpDialogFunc1
+    /* 0x020 */ int32_t bEscapeOverChat; // Clear: Escape is left alone while the chat box is open
     /* 0x024 */ POINT pCoords;
     /* 0x02C */ POINT pCoords2;
     /* 0x034 */ int32_t nBackgroundWidth;
@@ -1142,9 +1142,9 @@ struct D2GfxSettingsStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxUnknown_0xa8 {
     /* 0x00 */ int32_t nOverlayType; // From nOverlayType param of AddOverlayToUnit; later tested == 8 and == 2 / == 6.
     /* 0x04 */ eOverlayId neOverlayId; // From eOverlay param; indexes sgptDataTable->pTxtOverlay.
-    /* 0x08 */ uint32_t nValue0; // 0x8. = nValue0 param in the general case; forced to 1 when nOverlayType == 2.
-    /* 0x0C */ int32_t nValue1; // 0xc. = nValue1 param (general case only).
-    /* 0x10 */ int32_t nValue2; // 0x10. = nValue2 param (general case only).
+    /* 0x08 */ uint32_t nTypeValue; // 0x8. = nTypeValue param in the general case; forced to 1 when nOverlayType == 2.
+    /* 0x0C */ int32_t nSecondNextOverlayId; // 0xc. = nSecondNextOverlayId param (general case only).
+    /* 0x10 */ int32_t nChainStateId; // 0x10. = nChainStateId param (general case only).
     /* 0x14 */ int32_t nAnimRate; // 0x14. = pOverlayTxt->AnimRate << 4, then += RANDOM(nRandomMod << 4) when nRandomMod != 0.
     /* 0x18 */ uint32_t nRandomOffset; // 0x18. = RandomRandomNumberSelector(...) - set when nOverlayType == 6, and again from nColorScale << 8 when nColorScale != 0.
     /* 0x1C */ uint32_t nFrameDelay; // 0x1c. = GetOverlayFrameDelay(pUnit, pOverlay).
@@ -1160,7 +1160,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxUnknown_0xa8 {
     /* 0x32 */ uint8_t field_0x32;
     /* 0x33 */ uint8_t field_0x33;
     /* 0x34 */ uint32_t nPreDraw; // 0x34. = (uint)(byte)pOverlayTxt->PreDraw.
-    /* 0x38 */ uint32_t nStatePriorityValue; // 0x38. = nValue0, written only when nOverlayType == 8, just before sSyncStateOverlayPriority.
+    /* 0x38 */ uint32_t nStatePriorityValue; // 0x38. = nTypeValue, written only when nOverlayType == 8, just before sSyncStateOverlayPriority.
     /* 0x3C */ uint8_t bStateOverlayActive;
     /* 0x3D */ uint8_t field_0x3d;
     /* 0x3E */ uint8_t field_0x3e;
@@ -1878,11 +1878,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdProgressiveSkillStrc {
     /* 0x02 */ uint16_t wSkillId;
     /* 0x04 */ uint16_t wSkillLevel;
     /* 0x06 */ uint8_t nCasterType;
-    /* 0x07 */ uint32_t dwValue1;
+    /* 0x07 */ uint32_t dwCasterGUID;
     /* 0x0B */ uint8_t nTargetType;
-    /* 0x0C */ uint32_t dwValue2;
-    /* 0x10 */ uint32_t dwValue3;
-    /* 0x14 */ uint32_t dwValue4;
+    /* 0x0C */ uint32_t dwTargetGUID;
+    /* 0x10 */ uint32_t dwTargetX;
+    /* 0x14 */ uint32_t dwTargetY;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdProgressiveSkillStrc
 #ifndef D2_DEFINED_D2SCmdForceStopSkillStrc

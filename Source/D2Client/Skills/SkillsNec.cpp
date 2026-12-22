@@ -517,26 +517,26 @@ BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(D2UnitStrc * pUnit, eD
 }
 
 D2UnitStrc * __fastcall GetRevivableTarget(D2UnitStrc * pUnit) {
-    D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (!pUnit_00) {
+    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    if (!pTarget) {
       return nullptr;
     }
-    if (UnitGetType(pUnit_00) != UNIT_MONSTER) {
+    if (UnitGetType(pTarget) != UNIT_MONSTER) {
       return nullptr;
     }
 
-    BOOL bHasReviveFlag = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit_00), TXTMonStats2Field0x04DWORD_ns::revive);
+    BOOL bHasReviveFlag = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pTarget), TXTMonStats2Field0x04DWORD_ns::revive);
     if (!bHasReviveFlag) {
       return nullptr;
     }
 
-    uint32_t bConsumable = D2Common::Skills::D2CheckIfCorpseIsConsumable(pUnit_00, 0);
+    uint32_t bConsumable = D2Common::Skills::D2CheckIfCorpseIsConsumable(pTarget, 0);
     if (!bConsumable) {
       return nullptr;
     }
 
-    int bConvertible = UNIT::Monster::CanBeConverted(pUnit_00);
-    return bConvertible ? (D2UnitStrc*)pUnit_00 : nullptr;
+    int bConvertible = UNIT::Monster::CanBeConverted(pTarget);
+    return bConvertible ? (D2UnitStrc*)pTarget : nullptr;
 }
 
 // Client start-function for Necromancer Revive. Validates that the confirmed target is a revivable, consumable, convertible monster, then selects a missile type from the skill txt (cltmissilea/b/c) based on the monster's overlayHeight size class (1=medium, 3=large). Launches the selected missile with the corpse as target. Returns 1 on success, 0 if any check fails.

@@ -5523,8 +5523,8 @@ DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DW
       exit(-1);
     }
 
-    int nValue2;
-    nValue2 = (&Draw::GFX_bShowUIFlag.Game)[eUI];
+    int bWasShown;
+    bWasShown = (&Draw::GFX_bShowUIFlag.Game)[eUI];
     BOOL bIsExpansion;
     bIsExpansion = Fog::D2CheckExpansionGame();
     if ((!bIsExpansion || (bIsExpansion = GAME::Game::CheckExpansion() , !bIsExpansion)) && (eUI == UI_HIREICONS || eUI == UI_MERCINV || eUI == UI_RECIPESCROLL)) {
@@ -5570,7 +5570,7 @@ DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DW
     }
 
     nValue = (&Draw::GFX_bShowUIFlag.Game)[eUI];
-    if (!nValue2) {
+    if (!bWasShown) {
       if (nValue) {
         SetUiFlagInit(eUI);
         if (eUI == UI_CHATBOX) {
@@ -5581,7 +5581,7 @@ DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DW
       UnregisterHandlersForPanel(eUI);
     }
 
-    nValue2 = Cursor::GetMouseX();
+    bWasShown = Cursor::GetMouseX();
     int y;
     y = Cursor::GetMouseY();
     switch (eUI) {
@@ -5633,15 +5633,15 @@ DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DW
         Path::TypeOfUiOverlayOverWorld(1);
         if (bAdjustMouse) {
           nValue = ScreenSizeX / 4;
-          if (nValue2 > nValue) {
-            Cursor::SetMouseXY(nValue2 - nValue, y);
+          if (bWasShown > nValue) {
+            Cursor::SetMouseXY(bWasShown - nValue, y);
             break;
           }
         }
       } else {
         Path::TypeOfUiOverlayOverWorld(0);
-        if (bAdjustMouse && nValue2 < ScreenSizeX / 2) {
-          Cursor::SetMouseXY(ScreenSizeX / 4 + nValue2, y);
+        if (bAdjustMouse && bWasShown < ScreenSizeX / 2) {
+          Cursor::SetMouseXY(ScreenSizeX / 4 + bWasShown, y);
           break;
         }
       }
@@ -5668,11 +5668,11 @@ DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DW
             }
 
             nValue = ScreenSizeX / 4;
-            if (nValue2 >= ScreenSizeX - nValue) {
+            if (bWasShown >= ScreenSizeX - nValue) {
               break;
             }
 
-            Cursor::SetMouseXY(nValue + nValue2, y);
+            Cursor::SetMouseXY(nValue + bWasShown, y);
             break;
           }
 
@@ -5680,11 +5680,11 @@ DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DW
           if (!bAdjustMouse) {
             break;
           }
-          if (nValue2 <= ScreenSizeX / 2) {
+          if (bWasShown <= ScreenSizeX / 2) {
             break;
           }
 
-          Cursor::SetMouseXY(nValue2 - ScreenSizeX / 4, y);
+          Cursor::SetMouseXY(bWasShown - ScreenSizeX / 4, y);
           break;
         }
       if (nValue) {

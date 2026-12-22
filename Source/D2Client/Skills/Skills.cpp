@@ -1934,24 +1934,24 @@ int32_t __fastcall ProcessCastFromPacket(D2UnitStrc * pUnit, int * pnCastArgs) {
 
 // Spawns a full 360-degree ring of 64 missiles (one per 4-byte entry in ganMissileRingCosOffsets/ganMissileRingSinOffsets). When pSkillArg1 is NULL fires all from pSkillArg2 (toggling a flag for MISSILE_Diabfire). When pSkillArg1 is non-NULL, randomly assigns each missile to pSkillArg1 or pSkillArg2 using the owner's RNG seed (1-in-6 chance selects pSkillArg1). Used by Nova-style skills.
 // 1.14d mac: 00083876 D2Client::SKILLS::Skills::CreateMissileRing
-static void __stdcall CreateMissileRing(D2SkillArgStrc * pSkillArg1, D2SkillArgStrc * pSkillArg2) {
+static void __stdcall CreateMissileRing(D2SkillArgStrc * pAltMissileArg, D2SkillArgStrc * pMissileArg) {
     D2UnitStrc* pMissileUnit;
     uint32_t sRandSeed;
     int nTableOffset = 0;
-    if (pSkillArg1) {
+    if (pAltMissileArg) {
       int nRingTableOffset = 0;
       do {
         D2SkillArgStrc* pChosenArg;
-        pMissileUnit = pSkillArg2->pOwner;
+        pMissileUnit = pMissileArg->pOwner;
         sRandSeed = D2_SeedRoll(&pMissileUnit->sSeed);
         if (sRandSeed % 6 != 0) {
-          pSkillArg2->nUnitX = ganMissileRingCosOffsets[nRingTableOffset];
-          pSkillArg2->nUnitY = ganMissileRingSinOffsets[nRingTableOffset];
-          pChosenArg = pSkillArg2;
+          pMissileArg->nUnitX = ganMissileRingCosOffsets[nRingTableOffset];
+          pMissileArg->nUnitY = ganMissileRingSinOffsets[nRingTableOffset];
+          pChosenArg = pMissileArg;
         } else {
-          pSkillArg1->nUnitX = ganMissileRingCosOffsets[nRingTableOffset];
-          pSkillArg1->nUnitY = ganMissileRingSinOffsets[nRingTableOffset];
-          pChosenArg = pSkillArg1;
+          pAltMissileArg->nUnitX = ganMissileRingCosOffsets[nRingTableOffset];
+          pAltMissileArg->nUnitY = ganMissileRingSinOffsets[nRingTableOffset];
+          pChosenArg = pAltMissileArg;
         }
 
         UNIT::Missile::CreateMissile(pChosenArg);
@@ -1962,13 +1962,13 @@ static void __stdcall CreateMissileRing(D2SkillArgStrc * pSkillArg1, D2SkillArgS
     }
 
     do {
-      pSkillArg2->nUnitX = ganMissileRingCosOffsets[nTableOffset];
-      pSkillArg2->nUnitY = ganMissileRingSinOffsets[nTableOffset];
-      if (pSkillArg2->nMissileTxtNo == MISSILE_Diabfire) {
-        pSkillArg2->nFlags ^= 0x4000;
+      pMissileArg->nUnitX = ganMissileRingCosOffsets[nTableOffset];
+      pMissileArg->nUnitY = ganMissileRingSinOffsets[nTableOffset];
+      if (pMissileArg->nMissileTxtNo == MISSILE_Diabfire) {
+        pMissileArg->nFlags ^= 0x4000;
       }
 
-      UNIT::Missile::CreateMissile(pSkillArg2);
+      UNIT::Missile::CreateMissile(pMissileArg);
       nTableOffset++;
     } while (nTableOffset < 64);
 
@@ -2030,9 +2030,9 @@ void __fastcall SpawnMissilesAtTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, e
     }
 
     D2SkillArgStrc* pArgSrc = &sSkillArg;
-    D2SkillArgStrc sSkillArg2 = *pArgSrc;
-    sSkillArg2.nMissileTxtNo = eMissilesId2;
-    Skills::CreateMissileRing(&sSkillArg2, &sSkillArg);
+    D2SkillArgStrc sAltSkillArg = *pArgSrc;
+    sAltSkillArg.nMissileTxtNo = eMissilesId2;
+    Skills::CreateMissileRing(&sAltSkillArg, &sSkillArg);
 }
 
 // Emits a spiral grid pattern of missiles whose count is driven by nSkillLevel (each level adds 5 ring slots, capped at 8 rings or halts with error 0x848). Fires a fixed outer missile first, then iterates through gaSkillSpiralGridOffsets tables, spawning pairs of missiles per grid step and decrementing a remaining-count. Used for skills like Frozen Orb inner grid.
@@ -2399,13 +2399,13 @@ void __fastcall CltAllocStatListForSkill(D2UnitStrc * pUnit, int32_t nAttackRate
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\SKILLS\\Skills.cpp", 0x9e5);
 }
 
-D2CUnitEventStrc * __fastcall AttachClientStateHandler(D2UnitStrc * pUnit, int nClientEvent, int32_t nMsgParam1, int32_t nMsgParam2, uint32_t nHandlerIdx, int32_t nEventType, int32_t nEventState) {
+D2CUnitEventStrc * __fastcall AttachClientStateHandler(D2UnitStrc * pUnit, int nClientEvent, int32_t nSkillId, int32_t nSkillLevel, uint32_t nHandlerIdx, int32_t nEventType, int32_t nEventState) {
     // Static local variables (originally global data)
     static fnCUnitEventCallback STATESCLTEVENTFUNC[2] = { nullptr, (fnCUnitEventCallback)&D2Client::SKILLS::SkillsSor::CltEventFuncChillingArmor }; D2_STATIC_GUARD(STATESCLTEVENTFUNC, "D2Client::SKILLS::Skills::AttachClientStateHandler::STATESCLTEVENTFUNC");
 
     if (nHandlerIdx <= 1 && STATESCLTEVENTFUNC[nHandlerIdx]) {
       D2CUnitEventStrc* pCUnitEvent;
-      pCUnitEvent = UNIT::CUnitEvent::Alloc(pUnit, nClientEvent, nMsgParam1, nMsgParam2, STATESCLTEVENTFUNC[nHandlerIdx], nEventType, nEventState);
+      pCUnitEvent = UNIT::CUnitEvent::Alloc(pUnit, nClientEvent, nSkillId, nSkillLevel, STATESCLTEVENTFUNC[nHandlerIdx], nEventType, nEventState);
       return pCUnitEvent;
     }
 

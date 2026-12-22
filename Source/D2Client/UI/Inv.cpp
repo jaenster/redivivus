@@ -1357,27 +1357,27 @@ static uint16_t * sGetInventoryPageName(uint32_t nPageIndex) {
 
 // 1.14d mac: 000bd4a2
 static void __stdcall sFormatEtherealSocketedText(D2UnitStrc * pUnit, uint16_t * wszText) {
-    uint16_t wszTmp[16];
+    uint16_t wszLiteral[16];
     uint16_t wszCount[10];
     char szSocketCount[12];
     BOOL bIsEthereal = 0;
-    for (int i = 0; i < (int)_countof(wszTmp); i++) {
-      wszTmp[i] = 0;
+    for (int i = 0; i < (int)_countof(wszLiteral); i++) {
+      wszLiteral[i] = 0;
     }
 
     uint16_t* pwSuffixStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszTmp, "", _countof(wszTmp) - 1);
-    D2Lang::Unicode::UNISYS::strcpy(wszText, wszTmp);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszLiteral, "", _countof(wszLiteral) - 1);
+    D2Lang::Unicode::UNISYS::strcpy(wszText, wszLiteral);
     if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0x6c1, ".\\UI\\inv.cpp")) {
-      D2Lang::Unicode::UNISYS::win2Unicode(wszTmp, "Ethereal", _countof(wszTmp) - 1);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszLiteral, "Ethereal", _countof(wszLiteral) - 1);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x58d9));
       bIsEthereal = 1;
     }
 
     if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x6c9, ".\\UI\\inv.cpp")) {
       if (bIsEthereal) {
-        D2Lang::Unicode::UNISYS::win2Unicode(wszTmp, ", ", _countof(wszTmp) - 1);
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszTmp);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszLiteral, ", ", _countof(wszLiteral) - 1);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLiteral);
       }
 
       D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xd7d));
@@ -1950,8 +1950,8 @@ static void __stdcall sFormatBlockChanceText(uint16_t * wszText, D2ItemsTxt * pI
       ui::AppendAsWideChar(wszNumBuffer, 3);
     }
 
-    uint16_t* pwTmp = D2Lang::StrTable::strtable::GetLocaleString(0x2b0a);
-    D2Lang::Unicode::UNISYS::strcpy(wszLineBuffer, pwTmp);
+    uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b0a);
+    D2Lang::Unicode::UNISYS::strcpy(wszLineBuffer, pwszLabel);
     ui::AppendAsWideChar(wszLineBuffer, 0);
     D2Lang::Unicode::UNISYS::strcpy(wszText, wszLineBuffer);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuffer);
@@ -3371,12 +3371,12 @@ void __stdcall SetMercInventoryMode() {
 }
 
 // 1.14d mac: 000b6a8c
-static inline void __stdcall sHandleShopAction(DWORD nAction, D2UnitStrc * pTarget, D2UnitStrc * pUnit, DWORD dwSell, DWORD dwMouseX, DWORD bSkipConfirm, DWORD dwMode) {
+static inline void __stdcall sHandleShopAction(DWORD dwMouseY, D2UnitStrc * pTarget, D2UnitStrc * pUnit, DWORD dwSell, DWORD dwMouseX, DWORD bSkipConfirm, DWORD dwMode) {
     if (!pTarget) {
       return;
     }
 
-    int nShopResult = npcmenu::ShopAction(pUnit, pTarget, dwSell, dwMouseX, nAction, dwMode, bSkipConfirm, 0);
+    int nShopResult = npcmenu::ShopAction(pUnit, pTarget, dwSell, dwMouseX, dwMouseY, dwMode, bSkipConfirm, 0);
     if (!nShopResult) {
       return;
     }

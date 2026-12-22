@@ -2076,14 +2076,14 @@ void __fastcall SCmdUpdateMonsterStat(uint8_t * pBytes) {
 
 // 1.14d mac: 00079e3c
 void __fastcall SCmdProgressiveSkill(D2SCmdProgressiveSkillStrc * pBytes) {
-    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwValue1, (eD2UnitType)pBytes->nCasterType);
+    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwCasterGUID, (eD2UnitType)pBytes->nCasterType);
     if (!pUnit) {
       return;
     }
 
-    D2UnitStrc* pTargetUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwValue2, (eD2UnitType)pBytes->nTargetType);
-    const int nTargetX = pBytes->dwValue3;
-    const int nTargetY = pBytes->dwValue4;
+    D2UnitStrc* pTargetUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwTargetGUID, (eD2UnitType)pBytes->nTargetType);
+    const int nTargetX = pBytes->dwTargetX;
+    const int nTargetY = pBytes->dwTargetY;
     const short nSkillId = (short)pBytes->wSkillId;
     const short nSkillLevel = (short)pBytes->wSkillLevel;
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(nSkillId);
@@ -2453,9 +2453,9 @@ void __fastcall SCmdSetSkill(D2SCmdSetSkillStrc * pBytes) {
 // 1.14d mac: 0007998d
 void __fastcall SCmdSetSpawnerMonster(char * pBytes) {
     D2SCmdPayload_u32_u16_u8 sPayload;
-    sPayload.dwData0 = *(uint32_t*)pBytes;
-    sPayload.wData4 = *(uint16_t*)(pBytes + 4);
-    sPayload.nData6 = pBytes[6];
+    sPayload.dwPacketHead = *(uint32_t*)pBytes;
+    sPayload.wPacketBody = *(uint16_t*)(pBytes + 4);
+    sPayload.nPacketTail = pBytes[6];
     UNIT::Monster::CMonstersSetSpawnerMonsterClass((D2SCmdSetSpawnerMonsterStrc*)&sPayload);
 }
 
@@ -2620,8 +2620,8 @@ void __fastcall SCmdSetItemFlag(D2SCmdItemSetFlagStrc * pBytes) {
 // 1.14d mac: 00078715
 void __fastcall SCmdRemoveCursorItem(char * pBytes) {
     D2SCmdPayload_u32_u16 sPayload;
-    sPayload.dwData0 = *(uint32_t*)pBytes;
-    sPayload.wData4 = *(uint16_t*)(pBytes + 4);
+    sPayload.dwPacketHead = *(uint32_t*)pBytes;
+    sPayload.wPacketBody = *(uint16_t*)(pBytes + 4);
     UNIT::HandleCursorItemRemoval((D2SCmdDestroyHandItemStrc*)&sPayload);
 }
 
@@ -2727,9 +2727,9 @@ void __fastcall SCmdChangeMonsterUnit(D2SCmdChangeMonsterUnitStrc * pBytes) {
 // 1.14d mac: 00078a98
 void __fastcall SCmdHoradricCube(char * pBytes) {
     D2SCmdPayload_u32_u16_u8 sPayload;
-    sPayload.dwData0 = *(uint32_t*)pBytes;
-    sPayload.wData4 = *(uint16_t*)(pBytes + 4);
-    sPayload.nData6 = pBytes[6];
+    sPayload.dwPacketHead = *(uint32_t*)pBytes;
+    sPayload.wPacketBody = *(uint16_t*)(pBytes + 4);
+    sPayload.nPacketTail = pBytes[6];
     UI::ui::HandleHoradricCubePacket((uint8_t*)&sPayload);
 }
 
@@ -2786,22 +2786,22 @@ void __fastcall SCmdClearInventory(char * pBytes) {
 
 // 1.14d mac: 00078c35
 void __fastcall SCmdPortalFlags(D2SCmdPortalFlagsStrc * pBytes) {
-    uint32_t nPortalFlags_00 = pBytes->dwFlags;
+    uint32_t nPortalFlags = pBytes->dwFlags;
     D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd15);
       exit(-1);
     }
 
-    D2Common::Units::SetPlayerPortalFlags(pUnit, nPortalFlags_00);
+    D2Common::Units::SetPlayerPortalFlags(pUnit, nPortalFlags);
 }
 
 // 1.14d mac: 00078c88
 void __fastcall SCmdSetWarpDest(char * pBytes) {
     D2SCmdPayload_u32_u16_u8 sPayload;
-    sPayload.dwData0 = *(uint32_t*)pBytes;
-    sPayload.wData4 = *(uint16_t*)(pBytes + 4);
-    sPayload.nData6 = pBytes[6];
+    sPayload.dwPacketHead = *(uint32_t*)pBytes;
+    sPayload.wPacketBody = *(uint16_t*)(pBytes + 4);
+    sPayload.nPacketTail = pBytes[6];
     D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd21);
@@ -2825,7 +2825,7 @@ void __fastcall SCmdWaypointMenu(char * pBytes) {
     sPayload.aData[2] = *(uint32_t*)(pBytes + 8);
     sPayload.aData[3] = *(uint32_t*)(pBytes + 0xc);
     sPayload.aData[4] = *(uint32_t*)(pBytes + 0x10);
-    sPayload.nData14 = pBytes[0x14];
+    sPayload.nPacketTail = pBytes[0x14];
     UI::Waypoint::Init((uint8_t*)&sPayload);
 }
 
@@ -2908,7 +2908,7 @@ void __fastcall SCmdTradeName(char * pBytes) {
     sPayload.aData[2] = *(uint32_t*)(pBytes + 8);
     sPayload.aData[3] = *(uint32_t*)(pBytes + 0xc);
     sPayload.aData[4] = *(uint32_t*)(pBytes + 0x10);
-    sPayload.nData14 = pBytes[0x14];
+    sPayload.nPacketTail = pBytes[0x14];
     UI::Trade::HandleTradeGoldUpdate((uint8_t*)&sPayload);
 }
 
@@ -2952,8 +2952,8 @@ void __fastcall SCmdSyncHotkeys(D2SCmdSyncHotkeysStrc * pBytes) {
 // 1.14d mac: 000793bc
 void __fastcall SCmdSetItemUnused(char * pBytes) {
     D2SCmdPayload_u32_u16 sPayload;
-    sPayload.dwData0 = *(uint32_t*)pBytes;
-    sPayload.wData4 = *(uint16_t*)(pBytes + 4);
+    sPayload.dwPacketHead = *(uint32_t*)pBytes;
+    sPayload.wPacketBody = *(uint16_t*)(pBytes + 4);
     UNIT::HandleServerItemAction((D2SCmdSetItemUnusedStrc*)&sPayload);
 }
 
@@ -3021,8 +3021,8 @@ void __fastcall SCmdQuestEventTrigger(char * pBytes) {
 // 1.14d mac: 0007956d
 void __fastcall SCmdNpcInteract(char * pBytes) {
     D2SCmdPayload_u32_u16 sPayload;
-    sPayload.dwData0 = *(uint32_t*)pBytes;
-    sPayload.wData4 = *(uint16_t*)(pBytes + 4);
+    sPayload.dwPacketHead = *(uint32_t*)pBytes;
+    sPayload.wPacketBody = *(uint16_t*)(pBytes + 4);
     UI::npcmenu::Merc::HandleMercListPacket((D2SCmdNpcHailStartStrc*)&sPayload);
 }
 

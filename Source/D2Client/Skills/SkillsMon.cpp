@@ -180,16 +180,16 @@ BOOL __fastcall CltStFuncSetParamsFromTargetPosition(D2UnitStrc * pUnit, eD2Skil
 
     D2Common::Skills::SetParam1(pSkill, nTargetX);
     eTargetUnitType = UnitGetType(pTarget);
-    int32_t nPar2;
+    int32_t nTargetY;
     if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
-      nPar2 = pTarget->pPath.pStaticPath->nPosY;
+      nTargetY = pTarget->pPath.pStaticPath->nPosY;
     } else if (pTarget->pPath.pDynamicPath) {
-      nPar2 = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
+      nTargetY = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
     } else {
-      nPar2 = 0;
+      nTargetY = 0;
     }
 
-    D2Common::Skills::SetParam2(pSkill, nPar2);
+    D2Common::Skills::SetParam2(pSkill, nTargetY);
     return 1;
 }
 

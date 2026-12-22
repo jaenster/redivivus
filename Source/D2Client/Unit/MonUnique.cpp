@@ -537,8 +537,8 @@ void __fastcall ApplyModifierEffects(D2UnitStrc * pUnit) {
       return;
     }
 
-    uint8_t* pTmp = pMonData->MonUModList;
-    if (!(pTmp && *pTmp)) {
+    uint8_t* pUModList = pMonData->MonUModList;
+    if (!(pUModList && *pUModList)) {
       return;
     }
     bApply = MONUNIQUE_TestMonTypeFlag(pUnit, 8);
@@ -555,9 +555,9 @@ void __fastcall ApplyModifierEffects(D2UnitStrc * pUnit) {
 
     int i = 0;
     do {
-      pfnMonUniqueModInit pfnHandler2 = gapMonUniqueModInitFuncs[pTmp[i]];
+      pfnMonUniqueModInit pfnHandler2 = gapMonUniqueModInitFuncs[pUModList[i]];
       if (pfnHandler2) {
-        (*pfnHandler2)(pUnit, (uint32_t)pTmp[i], bApply);
+        (*pfnHandler2)(pUnit, (uint32_t)pUModList[i], bApply);
       }
 
       i++;

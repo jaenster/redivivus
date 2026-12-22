@@ -457,11 +457,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdProgressiveSkillStrc {
     /* 0x02 */ uint16_t wSkillId;
     /* 0x04 */ uint16_t wSkillLevel;
     /* 0x06 */ uint8_t nCasterType;
-    /* 0x07 */ uint32_t dwValue1;
+    /* 0x07 */ uint32_t dwCasterGUID;
     /* 0x0B */ uint8_t nTargetType;
-    /* 0x0C */ uint32_t dwValue2;
-    /* 0x10 */ uint32_t dwValue3;
-    /* 0x14 */ uint32_t dwValue4;
+    /* 0x0C */ uint32_t dwTargetGUID;
+    /* 0x10 */ uint32_t dwTargetX;
+    /* 0x14 */ uint32_t dwTargetY;
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SCmdProgressiveSkillStrc
@@ -563,7 +563,7 @@ struct D2RosterMercArg {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 struct D2SCmdPayload_5u32_u8 {
     /* 0x00 */ uint32_t aData[5];
-    /* 0x14 */ uint8_t nData14;
+    /* 0x14 */ uint8_t nPacketTail;
     /* 0x15 */ uint8_t field_0x15;
     /* 0x16 */ uint8_t field_0x16;
     /* 0x17 */ uint8_t field_0x17;
@@ -575,10 +575,10 @@ struct D2SCmdPayload_u32_u16 {
     D2SCmdPayload_u32_u16() = default;
     D2SCmdPayload_u32_u16(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdPayload_u32_u16(uint32_t dwData0, uint16_t wData4) : dwData0(dwData0), wData4(wData4) {}
+    D2SCmdPayload_u32_u16(uint32_t dwPacketHead, uint16_t wPacketBody) : dwPacketHead(dwPacketHead), wPacketBody(wPacketBody) {}
 
-    /* 0x00 */ uint32_t dwData0;
-    /* 0x04 */ uint16_t wData4;
+    /* 0x00 */ uint32_t dwPacketHead;
+    /* 0x04 */ uint16_t wPacketBody;
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
 };
@@ -589,11 +589,11 @@ struct D2SCmdPayload_u32_u16_u8 {
     D2SCmdPayload_u32_u16_u8() = default;
     D2SCmdPayload_u32_u16_u8(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdPayload_u32_u16_u8(uint32_t dwData0, uint16_t wData4, uint8_t nData6) : dwData0(dwData0), wData4(wData4), nData6(nData6) {}
+    D2SCmdPayload_u32_u16_u8(uint32_t dwPacketHead, uint16_t wPacketBody, uint8_t nPacketTail) : dwPacketHead(dwPacketHead), wPacketBody(wPacketBody), nPacketTail(nPacketTail) {}
 
-    /* 0x00 */ uint32_t dwData0;
-    /* 0x04 */ uint16_t wData4;
-    /* 0x06 */ uint8_t nData6;
+    /* 0x00 */ uint32_t dwPacketHead;
+    /* 0x04 */ uint16_t wPacketBody;
+    /* 0x06 */ uint8_t nPacketTail;
     /* 0x07 */ uint8_t field_0x7;
 };
 

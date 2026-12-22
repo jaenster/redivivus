@@ -29,7 +29,7 @@ struct SMemBlockDetailsStrc {
     /* 0x0C */ BOOL bValid;
     /* 0x10 */ int nBlockSize;
     /* 0x14 */ int nOverhead;
-    /* 0x18 */ uint32_t dwField18;
+    /* 0x18 */ uint32_t field_0x18;
 };
 
 #endif // D2_MODULE_D2Client

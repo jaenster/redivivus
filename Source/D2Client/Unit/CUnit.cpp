@@ -685,7 +685,7 @@ void __fastcall SetTargetByTypeAndGUID(D2UnitStrc * pUnit, eD2UnitType eUnitType
 
 void __fastcall FacePlayer(D2UnitStrc * pUnit) {
     int nTargetY;
-    int32_t nTargetX_00;
+    int32_t nTargetX;
     D2UnitStrc* pPlayer = pPlayerUnit;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
@@ -704,8 +704,8 @@ void __fastcall FacePlayer(D2UnitStrc * pUnit) {
     }
 
     eUnitType = UnitGetType(pPlayer);
-    nTargetX_00 = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer);
-    D2Common::PATH::DynamicPath::SetDirectionToTarget(pDynamicPath, nTargetX_00, nTargetY, 0);
+    nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer);
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pDynamicPath, nTargetX, nTargetY, 0);
 }
 
 // Rotates the local player unit to face pUnit when the player is in Neutral or TownNeutral anim mode. Reads pUnit's position (static or dynamic path) and calls SetDirectionToTarget on the player's dynamic path. No-ops if the player is moving or has no dynamic path (halts fatally on null path).
@@ -1877,7 +1877,7 @@ void __stdcall FreeAllUnits() {
 // Client-side per-frame graphics update: iterates all client unit hash tables (objects, missiles, players, items) calling UpdateUnitFrame, then clears changed-stat flags on selected units/items/players. In singleplayer, also syncs server-side path data to client for players and missiles.
 // 1.14d mac: 000fde8c
 void __stdcall UpdateUnitGfxState() {
-    D2UnitStrc* pTmp;
+    D2UnitStrc* pUnit;
     sIterateHashTableWithCallback(ServerSideUnitHashTables[3], (fnUnitIterCallback)Path::UpdateUnitFrame);
     Player::CUnitUpdateClientFramesAndAI(ClientSideUnitHashTables[3]);
     Player::CUnitUpdateClientFramesAndAI(ClientSideUnitHashTables[2]);
@@ -1888,28 +1888,28 @@ void __stdcall UpdateUnitGfxState() {
     Player::CUnitUpdateClientFramesAndAI(ClientSideUnitHashTables[1]);
     D2UnitStrc** ppBucket = ClientSideUnitHashTables[1];
     do {
-      for (pTmp = *ppBucket; pTmp; pTmp = pTmp->pListNext) {}
+      for (pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext) {}
 
       ppBucket++;
     } while ((intptr_t)ppBucket < (intptr_t)(ClientSideUnitHashTables[1] + _countof(ClientSideUnitHashTables[1])));
 
     ppBucket = ServerSideUnitHashTables[4];
     do {
-      for (pTmp = *ppBucket; pTmp; pTmp = pTmp->pListNext) {}
+      for (pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext) {}
 
       ppBucket++;
     } while ((intptr_t)ppBucket < (intptr_t)(ServerSideUnitHashTables[4] + _countof(ServerSideUnitHashTables[4])));
 
     ppBucket = ServerSideUnitHashTables[0];
     do {
-      for (pTmp = *ppBucket; pTmp; pTmp = pTmp->pListNext) {}
+      for (pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext) {}
 
       ppBucket++;
     } while ((intptr_t)ppBucket < (intptr_t)(ServerSideUnitHashTables[0] + _countof(ServerSideUnitHashTables[0])));
 
     ppBucket = ServerSideUnitHashTables[1];
     do {
-      for (pTmp = *ppBucket; pTmp; pTmp = pTmp->pListNext) {}
+      for (pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext) {}
 
       ppBucket++;
     } while ((intptr_t)ppBucket < (intptr_t)(ServerSideUnitHashTables[1] + _countof(ServerSideUnitHashTables[1])));
