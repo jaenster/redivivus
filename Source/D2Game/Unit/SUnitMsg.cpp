@@ -839,7 +839,7 @@ void __fastcall UnitQueuePacketSend(D2UnitStrc * pUnit, D2ClientStrc * pClient) 
     int32_t _byAttackerType;
     uint8_t byAttackerType;
     uint32_t dwSkillID;
-    uint32_t dwTmp;
+    uint32_t bUpgradedLife;
     D2UnitStrc* pUnitEx;
     eD2UnitType ePacketUnitType;
     uint32_t dwAttackerGUID;
@@ -884,8 +884,8 @@ void __fastcall UnitQueuePacketSend(D2UnitStrc * pUnit, D2ClientStrc * pClient) 
           GAME::SCmd::SendProgressiveSkill(pClient, pMsg->uArgs.sA3.nProgressParam, pMsg->uArgs.sA3.nSkillId, pMsg->uArgs.sA3.nSkillLevel, pMsg->uArgs.sA3.eUnitType, pMsg->uArgs.sA3.nUnitGUID, pMsg->uArgs.sA3.eTargetType, pMsg->uArgs.sA3.nTargetGUID, pMsg->uArgs.sA3.dwTargetX, pMsg->uArgs.sA3.dwTargetY);
         break;
         case 0xab:
-          dwTmp = D2Common::Units::CheckFlags(pUnit, UNITFLAG_UPGRLIFENHITCLASS);
-        if (!dwTmp) {
+          bUpgradedLife = D2Common::Units::CheckFlags(pUnit, UNITFLAG_UPGRLIFENHITCLASS);
+        if (!bUpgradedLife) {
           pUnitEx = GAME::Clients::ClientGetControlUnit(pClient, 0);
           if (pUnitEx) {
             dwTemp = SUnit::CheckIfCanAttackTarget(SUnit::GetGamePointer(pUnitEx), pUnitEx, pUnit);

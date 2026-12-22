@@ -358,7 +358,7 @@ static inline uint8_t GetItemStorePage(D2UnitStrc * pItem) {
 
 // Generates a single restocked NPC vendor item of a requested item code and stores it into the NPC's store inventory. Resolves the base item code, then on Nightmare/Hell difficulty (and high enough item level) may upgrade the code toward the item's uber/ultra/nightmare/hell upgrade variants via weighted RANDOM rolls against the NPC seed. Repeatedly calls CreateFromTemplate until the generated item matches the target code and is not a 'Cracked' low-quality item (rejected items are deleted). On success picks the item's store page, attaches it to the NPC inventory grid via ItemToInventory (falling back to the MERC page), or adds it to the NPC proxy if it doesn't fit. Returns the created item unit or NULL. Halts on null game/unit. Server-side D2Common SUnitNpc.
 // @sourcefile .\UNIT\SUNITNPC.CPP
-// Stack-slot reuse: the low byte of the eQuality slot holds eStorePage (ItemTypes storepage of the created item, 00576571); then the whole slot holds pCreatedItem->nUnitGUID (005765ea), passed as the item GUID to ItemToInventory.
+// Stack-slot reuse: the low byte of the nItemLevel slot ([ebp+0x14]) holds eStorePage (ItemTypes storepage of the created item, 00576571); then the whole slot holds pCreatedItem->nUnitGUID (005765ea), passed as the item GUID to ItemToInventory.
 // 1.14d mac: 00285707
 D2UnitStrc * __fastcall GenerateNpcItems(D2UnitStrc * pUnit, uint32_t dwItemCode, ::SGAMEDATA * pGame, int32_t bIsVendorItem, eD2ItemQuality eQuality, uint32_t nItemLevel, int32_t nPlayerLevel) {
     if (!pGame) {
@@ -692,19 +692,19 @@ void __fastcall RepairAllItems(D2UnitStrc * pPlayer, D2InventoryStrc * pInventor
     BOOL bHasSocketed;
     D2UnitStrc* pUnit = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (pUnit) {
-      D2UnitStrc* pUnit_00;
-      pUnit_00 = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnit);
+      D2UnitStrc* pCarriedItem;
+      pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnit);
       pUnit = D2Common::INVENTORY::Inventory::GetNextItem(pUnit);
-      if (pUnit_00) {
-        pUnit_00->eUnitFlagsEx |= UNITFLAGEX_ISVENDORITEM;
+      if (pCarriedItem) {
+        pCarriedItem->eUnitFlagsEx |= UNITFLAGEX_ISVENDORITEM;
       }
 
-      bHasSocketed = ITEMS::ItemMode::HasSocketedItems(pUnit_00, ".\\UNIT\\SUNITNPC.CPP", 0x2da);
+      bHasSocketed = ITEMS::ItemMode::HasSocketedItems(pCarriedItem, ".\\UNIT\\SUNITNPC.CPP", 0x2da);
       if (bHasSocketed) {
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit_00, ITEMFLAG_RELOAD, 1);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pCarriedItem, ITEMFLAG_RELOAD, 1);
       }
 
-      D2Common::INVENTORY::Inventory::UpsertToUpdateList(pPlayer->pInventory, pUnit_00);
+      D2Common::INVENTORY::Inventory::UpsertToUpdateList(pPlayer->pInventory, pCarriedItem);
     }
 }
 

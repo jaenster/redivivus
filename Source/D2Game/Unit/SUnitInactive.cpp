@@ -685,13 +685,13 @@ static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     D2MonsterDataMinionList* pMinionList;
     int nOwnerId;
     eD2UnitType nOwnerType;
-    BOOL bIsMinion;
+    BOOL bIsLeader;
     BOOL bIsSlave;
-    Ai::AiGeneral::GetAndRemoveMinionList(pUnit, &nOwnerId, &nOwnerType, (uint32_t*)&bIsMinion, (uint32_t*)&bIsSlave, &pMinionList);
+    Ai::AiGeneral::GetAndRemoveMinionList(pUnit, &nOwnerId, &nOwnerType, (uint32_t*)&bIsLeader, (uint32_t*)&bIsSlave, &pMinionList);
     if (nOwnerId != -1 && nOwnerType == UNIT_MONSTER) {
       pInactiveRec->nOwnerId = nOwnerId;
       pInactiveRec->pMinionList = pMinionList;
-      if (bIsMinion) {
+      if (bIsLeader) {
         pInactiveRec->nTypeFlags |= 8;
       }
 

@@ -233,8 +233,8 @@ void __fastcall SetSeed(D2UnitStrc * pUnit, D2SeedStrc * pSeed) {
       exit(-1);
     }
 
-    D2SeedStrc* pSeed_00 = &pUnit->sSeed;
-    D2Common::Seed::InitDefault(pSeed_00);
+    D2SeedStrc* pOwnSeed = &pUnit->sSeed;
+    D2Common::Seed::InitDefault(pOwnSeed);
     if (pSeed) {
       nSeedLow = D2_SeedRoll(pSeed);
     } else {
@@ -244,7 +244,7 @@ void __fastcall SetSeed(D2UnitStrc * pUnit, D2SeedStrc * pSeed) {
     }
 
     pUnit->nInitSeed = nSeedLow;
-    D2Common::Seed::InitSeedParam666(pSeed_00, nSeedLow);
+    D2Common::Seed::InitSeedParam666(pOwnSeed, nSeedLow);
 }
 
 // 1.14d mac: 00278800
@@ -618,7 +618,7 @@ void __fastcall InitAnimFrame(D2UnitStrc * pUnit) {
 // Validates and refreshes the target unit cached in pUnit's dynamic path. Re-looks up the target by type+GUID in the hash table; if the fresh pointer differs from the cached one the target is cleared. Also clears the target if it is an item in Walk or Neutral anim mode (i.e. already picked up / gone). Halts if pUnit, pGame, or the dynamic path is null.
 // 1.14d mac: 00279c5c
 void __fastcall GetTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2DynamicPathStrc* pDynamicPath_00;
+    D2DynamicPathStrc* pUnitDynamicPath;
     D2UnitStrc* pLookedUpUnit;
     D2UnitStrc* pFreshLookup;
     D2UnitStrc* pCachedTarget;
@@ -632,28 +632,28 @@ void __fastcall GetTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x701);
       exit(-1);
     } else {
-      pDynamicPath_00 = pUnit->pPath.pDynamicPath;
-      if (!pDynamicPath_00) {
+      pUnitDynamicPath = pUnit->pPath.pDynamicPath;
+      if (!pUnitDynamicPath) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x704);
         exit(-1);
       }
 
-      pLookedUpUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath_00);
+      pLookedUpUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pUnitDynamicPath);
       if (!pLookedUpUnit) {
         return;
       }
 
-      D2Common::PATH::DynamicPath::GetTargetTypeAndGUID(pDynamicPath_00, &eTargetType, (int*)&nTargetGUID);
+      D2Common::PATH::DynamicPath::GetTargetTypeAndGUID(pUnitDynamicPath, &eTargetType, (int*)&nTargetGUID);
       pFreshLookup = FindUnitFromTable(pGame, eTargetType, nTargetGUID);
-      pCachedTarget = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath_00);
+      pCachedTarget = D2Common::PATH::DynamicPath::GetTargetUnit(pUnitDynamicPath);
       if (pFreshLookup != pCachedTarget) {
-        D2Common::PATH::DynamicPath::SetTarget(pDynamicPath_00, nullptr);
+        D2Common::PATH::DynamicPath::SetTarget(pUnitDynamicPath, nullptr);
       }
       if (!(pFreshLookup && UnitGetType(pFreshLookup) == UNIT_ITEM && (UnitGetMode(pFreshLookup) == Walk || UnitGetMode(pFreshLookup) == eD2PlayerAnimMode_ns::Neutral))) {
         return;
       }
 
-      D2Common::PATH::DynamicPath::SetTarget(pDynamicPath_00, nullptr);
+      D2Common::PATH::DynamicPath::SetTarget(pUnitDynamicPath, nullptr);
       return;
     }
 }
@@ -675,7 +675,7 @@ void __fastcall FreeCombatAndChangeAnimMode(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Cross-links the world coordinates of two portal object units so each stores the other's position as its destination. Writes pUnit2's X/Y into pUnit->pUnitDataObject->nLinkedPortalX/Y and vice versa. Also records each portal's room tile-rect top-left corner into the counterpart's nX/nY fields for teleport destination look-up. Halts with an internal error if either unit pointer is null.
 void __fastcall LinkPortalCoords(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     D2RoomStrc* pRoom;
-    D2RoomStrc* pRoom_00;
+    D2RoomStrc* pUnitRoom;
     D2DrlgRoomCoordsStrc roomCoords;
     eD2UnitType eUnitType;
     eD2UnitType eUnitTypeTmp;
@@ -736,12 +736,12 @@ void __fastcall LinkPortalCoords(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
         pUnit->pUnitData.pUnitDataObject->nY = roomCoords.sTileRect.top;
       }
 
-      pRoom_00 = D2Common::Units::UnitGetRoom(pUnit);
-      if (!pRoom_00) {
+      pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+      if (!pUnitRoom) {
         return;
       }
 
-      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom_00, &roomCoords);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pUnitRoom, &roomCoords);
       pUnit2->pUnitData.pUnitDataObject->nX = roomCoords.sTileRect.left;
       pUnit2->pUnitData.pUnitDataObject->nY = roomCoords.sTileRect.top;
       return;
@@ -1387,18 +1387,18 @@ void __fastcall SetAlignment(D2UnitStrc * pUnit, uint8_t nAlignment, int32_t nOl
     uint32_t _bIsRevive;
     bool bIsRevive;
     uint32_t nValue;
-    uint32_t nValue_00 = (uint32_t)nAlignment;
+    uint32_t nNewAlignment = (uint32_t)nAlignment;
     int32_t nPrevAlignmentStat = 4;
     if (!pUnit) {
       return;
     }
-    if ((int32_t)nValue_00 >= 3) {
+    if ((int32_t)nNewAlignment >= 3) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbb2);
       exit(-1);
     }
 
     int nClassId = UnitGetClass(pUnit);
-    if (!(nClassId == 0x15f || nClassId == 0x160 || nClassId == 0x161 || nValue_00 != 0 || (_bIsRevive = D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISREVIVE) , !_bIsRevive))) {
+    if (!(nClassId == 0x15f || nClassId == 0x160 || nClassId == 0x161 || nNewAlignment != 0 || (_bIsRevive = D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISREVIVE) , !_bIsRevive))) {
       return;
     }
 
@@ -1417,9 +1417,9 @@ void __fastcall SetAlignment(D2UnitStrc * pUnit, uint8_t nAlignment, int32_t nOl
       nPrevAlignmentStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_alignment, 0);
     }
 
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_alignment, nValue_00, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_alignment, nNewAlignment, 0);
     D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, 0x69, 1);
-    sOnAlignmentChanged(nOldAlignment, nPrevAlignmentStat, pUnit, nValue_00);
+    sOnAlignmentChanged(nOldAlignment, nPrevAlignmentStat, pUnit, nNewAlignment);
 }
 
 // Applies or removes STATE_uninterruptable on pUnit (bSet=1 to set, 0 to clear). When clearing: if STATE_death_delay is active, it removes that state and immediately kills the unit (via KillMonster if no killer, or GetHitCalculation with the KILL result flag if a killer exists). Additionally triggers AITHINK for monster units to resume AI after the uninterruptable window closes.
