@@ -30,7 +30,7 @@ struct D2MonEquipEntryStrc {
     D2MonEquipEntryStrc() = default;
     D2MonEquipEntryStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2MonEquipEntryStrc(uint32_t a0, uint8_t a1, uint8_t a2, uint8_t a3, uint8_t a4) : dwItemCode(a0), nBodyLoc(a1), nFlag(a2), _pad06(a3), _pad07(a4) {}
+    D2MonEquipEntryStrc(uint32_t dwCode, uint8_t nLoc, uint8_t nFlagByte, uint8_t nPad6, uint8_t nPad7) : dwItemCode(dwCode), nBodyLoc(nLoc), nFlag(nFlagByte), _pad06(nPad6), _pad07(nPad7) {}
 
     /* 0x00 */ uint32_t dwItemCode;
     /* 0x04 */ uint8_t nBodyLoc;
@@ -73,7 +73,7 @@ eD2LevelId __fastcall GetMonsterArea(struct D2UnitStrc * pUnit);
 uint32_t __fastcall GetMonsterFlags(struct D2UnitStrc * pUnit, uint16_t eFlag);
 void __fastcall SetUnsetSummonerFlags(struct D2UnitStrc * pUnit, uint16_t nSummonerFlag, BOOL bSetUnset);
 // @sourcefile .\MONSTER\Monster.cpp
-void __fastcall SetVelocityAndTransition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY, uint32_t dwParam);
+void __fastcall SetVelocityAndTransition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY, uint32_t dwUnused);
 void __fastcall FreeMonsters(::SGAMEDATA * pGame);
 void __fastcall FreeAllResources(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall ClearTargetIfMatch(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);

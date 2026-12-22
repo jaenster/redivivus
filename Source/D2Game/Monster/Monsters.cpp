@@ -2010,7 +2010,7 @@ void __fastcall UmodDispatchInitFunc(D2UnitStrc * pUnit, int32_t nUModId, BOOL b
     (*Umod::aUmodInitTable[nUModId])(pUnit, nUModId, bApply);
 }
 
-// Applies all active MonUMod enchantment init functions to a monster unit. First, if nParam2 is nonzero, spawns minions via sSpawnMinionsForBoss. Then iterates the global gnEnchantmentEffectOffset table, calling each non-null aUmodInitTable entry and dispatching to minions via UmodDispatchInitFunc. Finally, iterates the unit's own MonUModList (up to 9 slots) repeating the same init + dispatch for each assigned enchantment ID.
+// Applies all active MonUMod enchantment init functions to a monster unit. First, if bSpawnMinions is nonzero, spawns minions via sSpawnMinionsForBoss. Then iterates the global gnEnchantmentEffectOffset table, calling each non-null aUmodInitTable entry and dispatching to minions via UmodDispatchInitFunc. Finally, iterates the unit's own MonUModList (up to 9 slots) repeating the same init + dispatch for each assigned enchantment ID.
 // 1.14d mac: 001e3dfd
 static void __stdcall sUmodApplyEnchantmentsToMonster(::SGAMEDATA * pGame, D2RoomCoordListStrc * pCoordList, D2UnitStrc * pUnit, int32_t bSpawnMinions, int32_t nMinionCountMin, int32_t nMinionCountMax) {
     // Static local variables (originally global data)
@@ -2057,7 +2057,7 @@ static void __stdcall sUmodApplyEnchantmentsToMonster(::SGAMEDATA * pGame, D2Roo
     } while (iUmod < 9);
 }
 
-// Computes a unit's elemental min/max damage from its level and writes it into the given stats. nParam points to a game/context struct supplying difficulty (offset 0x6d) and a hardcore/multiplayer flag (0x6a/0x74) used to index the MonLvl.DM damage column. Looks up the level-clamped MonLvl row, reads its base damage, scales min by MonUMod[0x1c].constants/100 and max by MonUMod[0x1f].constants/100, then stores them into stats eUnitStat (min) and eStat1 (max) — via SetUnitStat for non-monsters or D2AddStatToStatsListEx (base stats list) for monsters. If eStat2 is valid, adds the unit's current eStat2 value +0x28 the same way. Skips missiles whose missiles.txt flags2 bit 0x20 is set.
+// Computes a unit's elemental min/max damage from its level and writes it into the given stats. pGame points to a game/context struct supplying difficulty (offset 0x6d) and a hardcore/multiplayer flag (0x6a/0x74) used to index the MonLvl.DM damage column. Looks up the level-clamped MonLvl row, reads its base damage, scales min by MonUMod[0x1c].constants/100 and max by MonUMod[0x1f].constants/100, then stores them into stats eUnitStat (min) and eStat1 (max) — via SetUnitStat for non-monsters or D2AddStatToStatsListEx (base stats list) for monsters. If eStat2 is valid, adds the unit's current eStat2 value +0x28 the same way. Skips missiles whose missiles.txt flags2 bit 0x20 is set.
 static void __stdcall sSetElementalDamageFromLevel(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, eD2UnitStat eStat1, eD2UnitStat eStat2, ::SGAMEDATA * pGame) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
       const int nMissileId = UnitGetClass(pUnit);
@@ -2483,7 +2483,7 @@ void __fastcall DeathPoisonCloud(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
 }
 
 // 1.14d mac: 001e9590
-void __fastcall KillWithMinions(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, void * dwParam) {
+void __fastcall KillWithMinions(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, void * pUnused) {
     D2ModeChangeStrc sKillStrc;
     Ai::AiGeneral::FreeAiOfMinions(pUnit);
     Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, -1, UNIT_MONSTER, 0, 0);
@@ -3223,7 +3223,7 @@ void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     GAME::Event::SetEvent(pGame, pUnit, 7, pGame->dwGameFrame + 0x4b, 0, 0);
 }
 
-// Dispatches an event to all of a unique/champion monster's unique-modifier (MonUMod) handlers. Reads the monster's MonUModList (up to 9 mod slots) and, for each active mod, looks up g_MonsterUModHandlerTable[modId] and calls the handler for the requested event: nParam==5 invokes the per-mod init handler (pfnHandlerInit), otherwise invokes pfnHandlerN indexed by nParam (the event/phase). Passes the mod id and a champion flag (derived from the monster's quest-record byte) to each handler. No-op for non-monster units or units with no mod list. Drives unique-monster modifier behavior (e.g. extra-strong, fire-enchanted) at various lifecycle points.
+// Dispatches an event to all of a unique/champion monster's unique-modifier (MonUMod) handlers. Reads the monster's MonUModList (up to 9 mod slots) and, for each active mod, looks up g_MonsterUModHandlerTable[modId] and calls the handler for the requested event: nEvent==5 invokes the per-mod init handler (pfnHandlerInit), otherwise invokes pfnHandlerN indexed by nEvent (the event/phase). Passes the mod id and a champion flag (derived from the monster's quest-record byte) to each handler. No-op for non-monster units or units with no mod list. Drives unique-monster modifier behavior (e.g. extra-strong, fire-enchanted) at various lifecycle points.
 // 1.14d mac: 001e34fb
 static void __stdcall sDispatchUniqueModifiers(::SGAMEDATA * pGame, D2UnitStrc * pMissile, int32_t nEvent, D2UnitStrc * pUnit) {
     uint32_t bUnique;
@@ -3268,7 +3268,7 @@ void __fastcall DispatchUModModeChange(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
 }
 
 // 1.14d mac: 001e35fc
-void __fastcall DispatchUModEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall DispatchUModEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnused, int32_t nUnused2) {
     sDispatchUniqueModifiers(pGame, nullptr, 2, pUnit);
 }
 
@@ -3971,7 +3971,7 @@ void __fastcall SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, D2UnitStrc * pAt
     pDamage->wResultFlags |= 8;
 }
 
-// Rolls a critical-hit check for a monster attack using the monster's MonStats Crit percentage. If pnParam[0]==1, the class id in pnParam[1] is valid, and the RNG roll (stored in pnParam[8/9]) is below the Crit threshold, all damage fields in pEvent are doubled and the critical-hit overlay (0x36) is shown on pUnit.
+// Rolls a critical-hit check for a monster attack using the monster's MonStats Crit percentage. If pAttacker is a monster with a valid class id, and the RNG roll (stored in pAttacker->sSeed) is below the Crit threshold, all damage fields in pEvent are doubled and the critical-hit overlay (0x36) is shown on pUnit.
 void __fastcall ApplyDamageCritical(D2UnitStrc * pAttacker, D2UnitStrc * pUnit, D2DamageStrc * pEvent) {
     BOOL nClassId;
     if (!(pAttacker && UnitGetType(pAttacker) == UNIT_MONSTER)) {

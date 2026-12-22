@@ -314,8 +314,8 @@ BOOL __fastcall AcquireKillerAsTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
     return 1;
 }
 
-// Server-side helper that makes pUnit perform a skill's "ItemEffect" cast (eSkill/nSubSkill), used for item/charge-triggered monster skills. Looks up the SkillsTxt row; bails if Attack or the skill has no ItemEffect. Saves and temporarily overrides the unit's SP1 target coords/target unit (from pUnit2 or nParam1/nParam2), then per the skill's ItemTarget column selects a target: self(1), random walk point(2), corpse(3), or the unit's killer(4), writing the chosen unit type/GUID/coords through the optional out-params (peUnitType,pnParam,pnParam1,pnParam2). Optionally starts the skill and spawns its missile, then restores the original target/coords and the SKSRVDOFUNC unit flag. Returns the spawned missile/unit pointer cast to int32.
-int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, D2UnitStrc * pUnit2, int nTargetX, int nTargetY, eD2UnitType * peUnitType, int * pTargetGUID, uint32_t * pOutX, uint32_t * pOutY, int32_t nParam) {
+// Server-side helper that makes pUnit perform a skill's "ItemEffect" cast (eSkill/nSubSkill), used for item/charge-triggered monster skills. Looks up the SkillsTxt row; bails if Attack or the skill has no ItemEffect. Saves and temporarily overrides the unit's SP1 target coords/target unit (from pUnit2 or nTargetX/nTargetY), then per the skill's ItemTarget column selects a target: self(1), random walk point(2), corpse(3), or the unit's killer(4), writing the chosen unit type/GUID/coords through the optional out-params (peUnitType,pTargetGUID,pOutX,pOutY). Optionally starts the skill and spawns its missile, then restores the original target/coords and the SKSRVDOFUNC unit flag. Returns the spawned missile/unit pointer cast to int32.
+int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, D2UnitStrc * pUnit2, int nTargetX, int nTargetY, eD2UnitType * peUnitType, int * pTargetGUID, uint32_t * pOutX, uint32_t * pOutY, int32_t bUseItemEffect) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (eSkill == SKILL_Attack) {
       return 0;
@@ -381,7 +381,7 @@ int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStrc * 
       goto restore_target;
     }
 
-    nResult = SKILLS::SkillsServer::SpawnMissileFunc(pGame, pUnit, eSkill, nSubSkill, 0, 1, nParam);
+    nResult = SKILLS::SkillsServer::SpawnMissileFunc(pGame, pUnit, eSkill, nSubSkill, 0, 1, bUseItemEffect);
 restore_target:
     if (pOldTarget) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pOldTarget);
@@ -402,7 +402,7 @@ restore_target:
 // passes it through as its own result. p4 (pTarget, Stack[0x8]) is reused as the eD2UnitType
 // out-argument of MonsterCastItemEffectSkill once its value is copied to EBX.
 // 1.14d mac: 0025caf0
-BOOL __fastcall SkillCastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, D2UnitStrc * pTarget, int32_t nParam) {
+BOOL __fastcall SkillCastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, D2UnitStrc * pTarget, int32_t bUseItemEffect) {
     BOOL eUnitState;
     int32_t pSpawnedMissile;
     eD2UnitType nPacketUnitType;
@@ -428,7 +428,7 @@ BOOL __fastcall SkillCastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int3
 
       nTarget = (eD2UnitType)0x6;
       nOutGUID = -1;
-      pSpawnedMissile = MonsterCastItemEffectSkill(pGame, pUnit, eSavedSkill, nSubSkill, pTargetUnit, 0, 0, &nTarget, (int*)&nOutGUID, &nOutSP1X, &nOutSP1Y, nParam);
+      pSpawnedMissile = MonsterCastItemEffectSkill(pGame, pUnit, eSavedSkill, nSubSkill, pTargetUnit, 0, 0, &nTarget, (int*)&nOutGUID, &nOutSP1X, &nOutSP1Y, bUseItemEffect);
       if (!pSpawnedMissile) {
         return 0;
       }
@@ -441,7 +441,7 @@ BOOL __fastcall SkillCastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int3
         nTargetGUID = nOutGUID;
       }
 
-      UNIT::SUnitMsg::QueueUseSkillOnTarget(pUnit, eSavedSkill, (uint8_t)nSubSkill, (uint8_t)nPacketUnitType, nTargetGUID, (uint8_t)nParam);
+      UNIT::SUnitMsg::QueueUseSkillOnTarget(pUnit, eSavedSkill, (uint8_t)nSubSkill, (uint8_t)nPacketUnitType, nTargetGUID, (uint8_t)bUseItemEffect);
       return 1;
     }
 
@@ -449,7 +449,7 @@ BOOL __fastcall SkillCastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int3
 }
 
 // 1.14d mac: 0025cc00
-BOOL __fastcall CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, uint32_t nCoordX, uint32_t nCoordY, int32_t nParam2) {
+BOOL __fastcall CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, uint32_t nCoordX, uint32_t nCoordY, int32_t bUseItemEffect) {
     if (!pUnit) {
       return 0;
     }
@@ -467,7 +467,7 @@ BOOL __fastcall CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_
     int32_t nOutGUID;
     uint32_t nOutX = 0;
     uint32_t nOutY = 0;
-    if (!MonsterCastItemEffectSkill(pGame, pUnit, eSkill, nSubSkill, nullptr, nCoordX, nCoordY, &eOutUnitType, &nOutGUID, &nOutX, &nOutY, nParam2)) {
+    if (!MonsterCastItemEffectSkill(pGame, pUnit, eSkill, nSubSkill, nullptr, nCoordX, nCoordY, &eOutUnitType, &nOutGUID, &nOutX, &nOutY, bUseItemEffect)) {
       return 0;
     }
 
@@ -480,7 +480,7 @@ BOOL __fastcall CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_
       nEffectiveY = nOutY;
     }
 
-    UNIT::SUnitMsg::QueueUseSkillOnPoint(pUnit, eSkill, (uint8_t)nSubSkill, (uint16_t)nEffectiveX, (uint16_t)nEffectiveY, (uint8_t)nParam2);
+    UNIT::SUnitMsg::QueueUseSkillOnPoint(pUnit, eSkill, (uint8_t)nSubSkill, (uint16_t)nEffectiveX, (uint16_t)nEffectiveY, (uint8_t)bUseItemEffect);
     return 1;
 }
 

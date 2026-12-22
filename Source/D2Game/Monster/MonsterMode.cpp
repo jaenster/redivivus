@@ -522,7 +522,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_17(D2UnitStrc * p) 
 
 // Drops the dead monster's treasure: validates the victim unit from pUnitKill->pUnit, skips units with flag bit 0x11 set and classId 0x158 (bonewall), checks COLLISION_ITEMS at the victim's position, then calls ItemDecideDrops. Called once from OnDeathDispatch (0x005a7027).
 // 1.14d mac: 001da845
-void __fastcall TryDropTreasure(::SGAMEDATA * pGame, D2ModeChangeStrc * pUnitKill, uint32_t dwParam) {
+void __fastcall TryDropTreasure(::SGAMEDATA * pGame, D2ModeChangeStrc * pUnitKill, uint32_t dwUnused) {
     D2RoomStrc* pFreeCoordRoom;
     D2MonStatsTxt* pVictimMonStats;
     eCollisionFlags eCollisionFlag;
@@ -576,7 +576,7 @@ static void SetAiState(D2UnitStrc * pUnit, uint32_t nNewAiState) {
 
 // Periodic server HP-regen/poison-tick event handler for a unit (reschedules itself each game frame). Computes net HP regen (subtracting the server-side hpregen component when a progressive state applies); unless STATE_preventheal blocks healing, applies the delta to UNITSTAT_hitpoints clamped to TxtMaxHp. Town rooms skip damage so you don't die in town. When the HP% changes by more than the threshold it broadcasts packet 0xAB and updates last_sent_hp_pct. If HP reaches zero (and not already dying), it locates the poison/state attacker via GetStatsByState/owner-GUID lookup and either sets STATE_death_delay (if uninterruptable) or calls KillMonster and dispatches death (event 10) and kill-credit (event 9) events.
 // 1.14d mac: 001dba79
-void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnused, int32_t nUnused2) {
     D2RoomStrc* pUnitRoom;
     eD2States aPoisonStateSearch[2];
     int32_t nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hpregen, 0);
@@ -1317,7 +1317,7 @@ BOOL __fastcall MonmodeStartSequence(::SGAMEDATA * pGame, D2ModeChangeStrc * pMo
     return bResult;
 }
 
-// Looks up the death/drop event-dispatch callback record for a monster. Given a UNIT_MONSTER and an event index nParam (0..0xF), returns a pointer into the global DropHandlerArray. Returns NULL for non-monsters, out-of-range class ids, or nParam>0xF. Most monsters map directly (DropHandlerArray + nParam), but special bosses override specific events by class id: Diablo / DiabloClone / UberDiablo and Baal variants (Throne/Uber) redirect their death/drop events to dedicated handler slots (e.g. +7, +0x10, +0x11), TrappedSoul to +0x12/+0x13, and Warrior/Master act-boss minions event 0xB to +0x14. Used by the monster event dispatcher to pick the correct on-death behavior.
+// Looks up the death/drop event-dispatch callback record for a monster. Given a UNIT_MONSTER and an event index nAnimMode (0..0xF), returns a pointer into the global DropHandlerArray. Returns NULL for non-monsters, out-of-range class ids, or nAnimMode>0xF. Most monsters map directly (DropHandlerArray + nAnimMode), but special bosses override specific events by class id: Diablo / DiabloClone / UberDiablo and Baal variants (Throne/Uber) redirect their death/drop events to dedicated handler slots (e.g. +7, +0x10, +0x11), TrappedSoul to +0x12/+0x13, and Warrior/Master act-boss minions event 0xB to +0x14. Used by the monster event dispatcher to pick the correct on-death behavior.
 // 1.14d mac: 001dafc4
 D2MonModeTableRowStrc * __fastcall MonmodeGetModeTableRow(D2UnitStrc * pUnit, uint32_t nAnimMode) {
     // Static local variables (originally global data)
@@ -1530,7 +1530,7 @@ static BOOL __stdcall sMonmodeRequestNeutral(::SGAMEDATA * pGame, eD2MonsterAnim
 }
 
 // 1.14d mac: 001db128
-void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnused, int32_t nUnused2) {
     int nCurrentAnimMode = !pUnit ? 0 : UnitGetMode(pUnit);
     D2MonModeTableRowStrc* pDropHandler = MonmodeGetModeTableRow(pUnit, nCurrentAnimMode);
     if (!pDropHandler) {
@@ -1547,7 +1547,7 @@ void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 001db1da
-void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnused, int32_t nUnused2) {
     eD2MonsterAnimMode eUnitAnimMode = !pUnit ? Death : UnitGetMode(pUnit);
     D2MonModeTableRowStrc* pDropHandler = MonmodeGetModeTableRow(pUnit, eUnitAnimMode);
     if (!pDropHandler) {
@@ -1563,7 +1563,7 @@ void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return;
 }
 
-// Server-side monster mode/lifecycle transition driver. Given a D2MonsterKillStrc (victim, attacker/target, requested nUnitMode), validates the victim is a monster, halts on a stuck uninterruptable state, then for non-GetHit modes sets the dynamic-path target/SP and recomputes combat stats & UMod-on-spawn. Looks up the per-mode AI drop/death handler (GetDropHandler) and invokes its pFn1; on a 0 result clears the current skill and schedules execution (PlanExecutionOfMonster). Flags MONMODEISCHANGING, re-inits the anim frame, applies velocity%, dispatches UMod-on-death, then re-resolves the handler for the unit's actual anim mode to (re)arm or clear anim timer events. Returns pFn1's result, or 0 (falling through to MONSTER_InitiateDefaultDeath) when no actual-mode handler exists. __stdcall(pGame,pMonsterKill,nParam).
+// Server-side monster mode/lifecycle transition driver. Given a D2MonsterKillStrc (victim, attacker/target, requested nUnitMode), validates the victim is a monster, halts on a stuck uninterruptable state, then for non-GetHit modes sets the dynamic-path target/SP and recomputes combat stats & UMod-on-spawn. Looks up the per-mode AI drop/death handler (GetDropHandler) and invokes its pFn1; on a 0 result clears the current skill and schedules execution (PlanExecutionOfMonster). Flags MONMODEISCHANGING, re-inits the anim frame, applies velocity%, dispatches UMod-on-death, then re-resolves the handler for the unit's actual anim mode to (re)arm or clear anim timer events. Returns pFn1's result, or 0 (falling through to MONSTER_InitiateDefaultDeath) when no actual-mode handler exists. __stdcall(pGame,pMonsterKill,bResetSkillOnSameMode).
 // 1.14d mac: 001db226
 int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill, int32_t bResetSkillOnSameMode) {
     D2UnitStrc* pUnit = pMonsterKill->pUnit;

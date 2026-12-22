@@ -294,7 +294,7 @@ void __fastcall ThinkInvisoSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     PlanNextAiMove(pGame, pUnit, 15);
 }
 
-// AI tick for mosquito-nest spawner monsters. If target is in range and spawn count exceeds MonStats2 cap, idles. Otherwise, if spawn cooldown (dwArg0) has expired and a valid spawn tile exists, increments dwArg1, resets cooldown, and casts Skill1 to spawn a minion. Falls back to PlanNextAiMove(25).
+// AI tick for mosquito-nest spawner monsters. If target is in range and spawn count exceeds MonStats2 cap, idles. Otherwise, if spawn cooldown (nArgs[0]) has expired and a valid spawn tile exists, increments nArgs[1], resets cooldown, and casts Skill1 to spawn a minion. Falls back to PlanNextAiMove(25).
 // 1.14d mac: 0029c2ed
 void __fastcall ThinkMosquitoNest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2UnitStrc* pAttacker = pAiParam->pTarget;
@@ -380,7 +380,7 @@ D2UnitStrc * __fastcall FindAlliedMonsterToHeal(::SGAMEDATA * pGame, D2UnitStrc 
     return 0;
 }
 
-// Per-frame primary AI think routine for the High Priest / spellcaster boss class (monstats AI id 1 variant). Uses the unit's LCG seed for all probability rolls. When idle (dwArg0==0): if already in retreat (bEngagedInCombat) re-rolls to keep fleeing/walking; otherwise tries, in order, a heal cast (Skill2) on a wounded allied monster found via ForEach/FindAlliedMonsterToHeal, a ranged attack cast (Skill1) with positional jitter when target is in range, a missile attack (MissS1) when in missile range, then falls back to approach/walk. The post-idle block handles flee/reposition behaviour (WalkRandomOffset, CommandWalkToUnit, PlanNextAiMove) gated on seed rolls vs MonStats AI param columns (indexed off TreasureClass+difficulty). Ends each branch by scheduling the next move or CalledOnEndAiFunction1.
+// Per-frame primary AI think routine for the High Priest / spellcaster boss class (monstats AI id 1 variant). Uses the unit's LCG seed for all probability rolls. When idle (nArgs[0]==0): if already in retreat (bEngagedInCombat) re-rolls to keep fleeing/walking; otherwise tries, in order, a heal cast (Skill2) on a wounded allied monster found via ForEach/FindAlliedMonsterToHeal, a ranged attack cast (Skill1) with positional jitter when target is in range, a missile attack (MissS1) when in missile range, then falls back to approach/walk. The post-idle block handles flee/reposition behaviour (WalkRandomOffset, CommandWalkToUnit, PlanNextAiMove) gated on seed rolls vs MonStats AI param columns (indexed off TreasureClass+difficulty). Ends each branch by scheduling the next move or CalledOnEndAiFunction1.
 // 1.14d mac: 0029c5ec
 void __fastcall ThinkHighPriest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     // Static local variables (originally global data)
@@ -487,7 +487,7 @@ void __fastcall ThinkHighPriest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     WalkRandomOffset(pGame, pUnit, 0xc);
 }
 
-// Per-tick monster AI for a stationary turret-type monster (desert/turret). Fires its primary skill (Skill1/Sk1mode) at the current target when off cooldown (dwArg0 timer in D2AiGeneralStrc) and within range (MonStats.TreasureClass-relative range fields by difficulty). Computes target and self coordinates, picks a firing direction via gfx-offset/spawn-timer tables, validates the skill at the aim position, casts it, advances the burst counter (dwArg1) and reschedules dwArg0 cooldown; otherwise calls PlanNextAiMove to idle. No return.
+// Per-tick monster AI for a stationary turret-type monster (desert/turret). Fires its primary skill (Skill1/Sk1mode) at the current target when off cooldown (nArgs[0] timer in D2AiGeneralStrc) and within range (MonStats.TreasureClass-relative range fields by difficulty). Computes target and self coordinates, picks a firing direction via gfx-offset/spawn-timer tables, validates the skill at the aim position, casts it, advances the burst counter (nArgs[1]) and reschedules nArgs[0] cooldown; otherwise calls PlanNextAiMove to idle. No return.
 // 1.14d mac: 0029ccc8
 void __fastcall ThinkDesertTurret(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     // Static local variables (originally global data)
@@ -635,7 +635,7 @@ void __fastcall ThinkDesertTurret(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     PlanNextAiMove(pGame, pUnit, 10);
 }
 
-// Server AI tick for the Megademon monster. Uses Skill1 from MonStats as a breath/inferno skill. If the target is in range and the inferno state is not active, rolls a difficulty-scaled RNG chance to cast the skill and set a cooldown timer (dwArg0). Once engaged in melee, uses a second RNG tier to either cast the skill, walk toward the target, or retreat. Clears the inferno state when target is out of range.
+// Server AI tick for the Megademon monster. Uses Skill1 from MonStats as a breath/inferno skill. If the target is in range and the inferno state is not active, rolls a difficulty-scaled RNG chance to cast the skill and set a cooldown timer (nArgs[0]). Once engaged in melee, uses a second RNG tier to either cast the skill, walk toward the target, or retreat. Clears the inferno state when target is out of range.
 // 1.14d mac: 0029d080
 void __fastcall ThinkMegademon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int nDistanceToTarget = pAiParam->nDistanceToTarget;
@@ -766,7 +766,7 @@ void __fastcall ThinkPantherJavelin(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[4][pGame->nDifficulty]);
 }
 
-// Per-tick AI #1 for the Fetish Blowgun/Shaman ranged thrower (server-side). First drains any queued AI command (GetAiCmd): cmd type 1 ends the current attack on the referenced unit, cmd type 0xE re-targets and walks to it; otherwise frees the AI slot. Then runs a 3-state attack cycle held in pMonsterAiGeneral->nArgs[0]: state 0 counts ticks in dwArg1 (random 3..5) before advancing, ending attack on a found target or approaching; state 1 resets and engages at range 6; state 2 either melees (dist<0xD, WalkTowardsUnitOffset) or blow-darts (random gate, approach). Rolls the unit seed (UnitGetModuloFromSeed) against MonStats.TreasureClass AI parameter words. Side effects: casts/commands via ApplyCombatAndMonStats and the MONSTERAI helpers, schedules next think. No return.
+// Per-tick AI #1 for the Fetish Blowgun/Shaman ranged thrower (server-side). First drains any queued AI command (GetAiCmd): cmd type 1 ends the current attack on the referenced unit, cmd type 0xE re-targets and walks to it; otherwise frees the AI slot. Then runs a 3-state attack cycle held in pMonsterAiGeneral->nArgs[0]: state 0 counts ticks in nArgs[1] (random 3..5) before advancing, ending attack on a found target or approaching; state 1 resets and engages at range 6; state 2 either melees (dist<0xD, WalkTowardsUnitOffset) or blow-darts (random gate, approach). Rolls the unit seed (UnitGetModuloFromSeed) against MonStats.TreasureClass AI parameter words. Side effects: casts/commands via ApplyCombatAndMonStats and the MONSTERAI helpers, schedules next think. No return.
 // 1.14d mac: 0029d72b
 void __fastcall ThinkFetishBlowgun(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
@@ -912,7 +912,7 @@ void __fastcall ThinkReanimatedHorde(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[6][pGame->nDifficulty]);
 }
 
-// ForEach callback that finds the closest eligible neutral monster for reanimate-type AI. Accepts pCandidate only if it is a living monster of the Reanimatable base ID (0x1EC), allied with pUnit, alignment 0, has no owner, and has dwArg0==-1 (not already targeted). Returns pCandidate pointer if it is nearer than *pBestDist, else 0.
+// ForEach callback that finds the closest eligible neutral monster for reanimate-type AI. Accepts pCandidate only if it is a living monster of the Reanimatable base ID (0x1EC), allied with pUnit, alignment 0, has no owner, and has nArgs[0]==-1 (not already targeted). Returns pCandidate pointer if it is nearer than *pBestDist, else 0.
 // 1.14d mac: 0029dd58
 D2UnitStrc * __fastcall FindUnassignedImpInRange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiImpScanStrc * pBestDist) {
     if (pUnit == pCandidate) {
@@ -1138,7 +1138,7 @@ void __fastcall ThinkMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
     CommandWalkToUnit(pGame, pUnit, pTarget, 0);
 }
 
-// AI Function1 for suicide-charge minions (e.g. Fallen Shaman reanimates). Waits for a dwArg0 timer; on expiry executes CalledOnEndAiFunction1 (skill 0 = suicide charge). If not yet engaged in combat, RNG-decides to walk toward target or idle. Sets dwArg0 timer on first engagement.
+// AI Function1 for suicide-charge minions (e.g. Fallen Shaman reanimates). Waits for a nArgs[0] timer; on expiry executes CalledOnEndAiFunction1 (skill 0 = suicide charge). If not yet engaged in combat, RNG-decides to walk toward target or idle. Sets nArgs[0] timer on first engagement.
 // 1.14d mac: 0029e540
 void __fastcall ThinkSuicideMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -1508,7 +1508,7 @@ void __fastcall ThinkMinionSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     PlanNextAiMove(pGame, pSelf, (int)pMonStats->aip[1][pGame->nDifficulty]);
 }
 
-// Init function for Baal wave monster AI: selects a wave skill from gaBaalWaveSkillIndexTable via RNG and stores skill index + default state into pMonsterAiGeneral->nArgs[1]/dwArg2. Called as fpInit for BaalThrone entry.
+// Init function for Baal wave monster AI: selects a wave skill from gaBaalWaveSkillIndexTable via RNG and stores skill index + default state into pMonsterAiGeneral->nArgs[1]/nArgs[2]. Called as fpInit for BaalThrone entry.
 // 1.14d mac: 0029f6e9
 void __fastcall InitSpecialMounting(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     // Static local variables (originally global data)
@@ -1528,7 +1528,7 @@ void __fastcall InitSpecialMounting(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     pAiParam->pMonsterAiGeneral->nArgs[2] = 0;
 }
 
-// AI phase-1 tick for a monster that attaches to and casts spells at its owner's target (e.g. Iron Maiden-style attached caster). If the monster has lost its STATE_attached state or has no owner, falls back to its base AI via AttachCorrectAiFunctionToMonster. Otherwise: if target is farther than 24 units, casts a ranged spell at a random offset (MonStats row 0x1ec, Skill1). If target is near and owner is alive with dwArg1 set, rolls a chance to cast a close-range skill at the target using dwArg1/dwArg2 slot; otherwise 50% chance to reposition via CalledOnEndAiFunction1, else delays 20 ticks.
+// AI phase-1 tick for a monster that attaches to and casts spells at its owner's target (e.g. Iron Maiden-style attached caster). If the monster has lost its STATE_attached state or has no owner, falls back to its base AI via AttachCorrectAiFunctionToMonster. Otherwise: if target is farther than 24 units, casts a ranged spell at a random offset (MonStats row 0x1ec, Skill1). If target is near and owner is alive with nArgs[1] set, rolls a chance to cast a close-range skill at the target using nArgs[1]/nArgs[2] slot; otherwise 50% chance to reposition via CalledOnEndAiFunction1, else delays 20 ticks.
 // 1.14d mac: 0029f798
 void __fastcall ThinkSpecialMounting(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     const int nDistance = pAiParam->nDistanceToTarget;
@@ -1575,7 +1575,7 @@ void __fastcall InitImp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc *
     pAiParam->pMonsterAiGeneral->nArgs[0] = -1;
 }
 
-// Per-tick combat AI for the Imp monster family (fastcall pGame,pUnit,pAiParam). Reads distance/combat/target from pAiParam and four MonStats rows (indices 0x1ec-0x1ef, the imp/spawner variants). If the imp is a spawned minion (alignment 0) it tracks its summoner: walks to or casts Skill1 at it when in range, else clears the AI general's arg0. In combat it may cast Skill1 at a random offset when below a life-percent threshold, or retreat (WalkTowardsUnitOffset) on a seeded random roll. Otherwise rolls seeded chances to cast Skill1, retreat, or find a fresh target and cast Skill4 (two range bands). Falls back to walk-toward / idle-reschedule / random-wander based on final seed rolls. All randomness advances pUnit->sSeed (LCG *0x6ac690c5). No return.
+// Per-tick combat AI for the Imp monster family (fastcall pGame,pUnit,pAiParam). Reads distance/combat/target from pAiParam and four MonStats rows (indices 0x1ec-0x1ef, the imp/spawner variants). If the imp is a spawned minion (alignment 0) it tracks its summoner: walks to or casts Skill1 at it when in range, else clears the AI general's nArgs[0]. In combat it may cast Skill1 at a random offset when below a life-percent threshold, or retreat (WalkTowardsUnitOffset) on a seeded random roll. Otherwise rolls seeded chances to cast Skill1, retreat, or find a fresh target and cast Skill4 (two range bands). Falls back to walk-toward / idle-reschedule / random-wander based on final seed rolls. All randomness advances pUnit->sSeed (LCG *0x6ac690c5). No return.
 // 1.14d mac: 0029fafb
 void __fastcall ThinkImp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int32_t nDistToTarget = pAiParam->nDistanceToTarget;
@@ -2233,7 +2233,7 @@ int32_t __fastcall PetExecuteMovementBehavior(::SGAMEDATA * pGame, D2UnitStrc * 
 }
 
 // Pet/minion follow-AI helper: decides which movement behavior a pet should execute relative to its owner this tick, then dispatches it via PetExecuteMovementBehavior. Computes owner distance, owner anim mode, and a follow-distance cap scaled by total pet count (capped at 0x24). If close, owner idle, and not flagged -> behavior 5 (settle). On owner teleport, if pet is far and out of town -> behavior 3 (teleport-to-owner). Otherwise compares owner vs pet grid cells and owner path segments to pick behavior 0 (move, owner walking/running or path turned), 1 (reposition, different cell or beyond cap), or 3 (far). Near a revealed-map target may upgrade to behavior 4. Returns the executed behavior code (0 if it declines to move).
-int __fastcall PetEvaluateMovementPriority(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * bHasTeleported, D2UnitStrc * pOwner, int32_t bEngaged, D2AiParamStrc * pAiParam, int32_t nParam2, int32_t pUnitDataPlayerInteractedNPC) {
+int __fastcall PetEvaluateMovementPriority(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * bHasTeleported, D2UnitStrc * pOwner, int32_t bEngaged, D2AiParamStrc * pAiParam, int32_t bSkipIdle, int32_t pUnitDataPlayerInteractedNPC) {
     int32_t nOwnerGridCell;
     int32_t nPetGridCell;
     uint32_t nOwnerPathX1;
@@ -2329,7 +2329,7 @@ int __fastcall PetEvaluateMovementPriority(::SGAMEDATA * pGame, D2UnitStrc * pUn
       if (nDistToOwnerCoords < 0x1c && (nBehaviorMode_00 == 1 && nBehaviorMode < 0x1e || nBehaviorMode_00 == 2)) {
         nBehaviorMode_00 = 4;
       }
-      if (!nParam2 || nBehaviorMode_00 != 2) {
+      if (!bSkipIdle || nBehaviorMode_00 != 2) {
         return PetExecuteMovementBehavior(pGame, pOwner, pUnit, nBehaviorMode_00, 0, 0, pUnitDataPlayerInteractedNPC);
       }
     }
@@ -2539,7 +2539,7 @@ void __fastcall ThinkNecroPet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
     PetThinkCombatAndFollow(pGame, pUnit, pAiParam);
 }
 
-// Hireling (merc) AI: chooses and casts a skill from the hireling's level-appropriate Hireling.txt row. Validates nMonStatIdx against MonStats table. Looks up the row via GetHirelingText (expansion, type, merc level), then for each of up to 6 listed skills computes a weighted chance (defaultchance + per-level-diff scaling), skipping skills the unit lacks, aura skills whose state is already active, and Inferno when the target is out of range. Rolls the merc seed (*pnParam) modulo the cumulative chance and selects the matching skill; casts it via UnitCastSkill (or SelectSkill for flagged skills). If no weighted skill fires, falls back by MonStat id to a default skill cast, melee approach (CalledOnEndAiFunction1) when in range, or PlanNextAiMove otherwise.
+// Hireling (merc) AI: chooses and casts a skill from the hireling's level-appropriate Hireling.txt row. Validates nMonStatIdx against MonStats table. Looks up the row via GetHirelingText (expansion, type, merc level), then for each of up to 6 listed skills computes a weighted chance (defaultchance + per-level-diff scaling), skipping skills the unit lacks, aura skills whose state is already active, and Inferno when the target is out of range. Rolls the merc seed (pSeed) modulo the cumulative chance and selects the matching skill; casts it via UnitCastSkill (or SelectSkill for flagged skills). If no weighted skill fires, falls back by MonStat id to a default skill cast, melee approach (CalledOnEndAiFunction1) when in range, or PlanNextAiMove otherwise.
 // 1.14d mac: 002a244d
 void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonStatIdx, int nHirelingType, D2UnitStrc * pUnit2, D2SeedStrc * pSeed) {
     D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonStatIdx);
@@ -2894,7 +2894,7 @@ void __fastcall MonsterAiFlagIfDeadOrNull(D2UnitStrc * pUnit, uint32_t * pdwDead
 
 namespace D2Game::Monster::AI {
 
-// Init function for summoned caster/pet AI: computes offset vector (dx,dy) from owner position to self and stores into pMonsterAiGeneral->nArgs[0]/dwArg1. Owner must exist or function halts with fatal error 0xe17.
+// Init function for summoned caster/pet AI: computes offset vector (dx,dy) from owner position to self and stores into pMonsterAiGeneral->nArgs[0]/nArgs[1]. Owner must exist or function halts with fatal error 0xe17.
 // 1.14d mac: 002a30cd
 void __fastcall Function0AttachedCasterInit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int nSelfPosX;
@@ -2958,7 +2958,7 @@ void __fastcall Function0AttachedCasterInit(::SGAMEDATA * pGame, D2UnitStrc * pU
     return;
 }
 
-// Monster AI tick for a summoner/master archetype. Reads its current AI command (GetAiCmd); if a command of type 8 is pending it skips the active logic. Otherwise flags whether any minion is dead/missing (CallForEachMinion + MonsterAiFlagIfDeadOrNull) and checks if it is currently attacking. If neither attacking nor needing minions: when the master is owned by another unit it walks toward the saved command offset (or PlanNextAiMove), else it performs a circular patrol around itself — phase counter dwArg2 (0..99) drives offset direction/sign via RNG, then CommandWalkToCoords; on success advances the phase, on failure creates a walk minion command and resets. If attacking/minions-needed it issues a CreateMinion cmd-8, frees minion AIs and reattaches the correct AI. Always ends scheduling the next move.
+// Monster AI tick for a summoner/master archetype. Reads its current AI command (GetAiCmd); if a command of type 8 is pending it skips the active logic. Otherwise flags whether any minion is dead/missing (CallForEachMinion + MonsterAiFlagIfDeadOrNull) and checks if it is currently attacking. If neither attacking nor needing minions: when the master is owned by another unit it walks toward the saved command offset (or PlanNextAiMove), else it performs a circular patrol around itself — phase counter nArgs[2] (0..99) drives offset direction/sign via RNG, then CommandWalkToCoords; on success advances the phase, on failure creates a walk minion command and resets. If attacking/minions-needed it issues a CreateMinion cmd-8, frees minion AIs and reattaches the correct AI. Always ends scheduling the next move.
 // 1.14d mac: 002a3215
 void __fastcall Function1SummonMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2MonsterAiCmdStrc sCmdArgs;
@@ -3335,7 +3335,7 @@ void __fastcall InitGenericSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     pAiParam->pMonsterAiGeneral->nMinionSpawnClassId = -1;
 }
 
-// AI Function1 for generic nest/spawner monsters. On first tick picks a random level-appropriate monster class via GetRandomMonsterClassForLevel. While target is in range and spawn cap (dwArg1) not reached, fires SKILL_Nest on a cooldown (dwArg0) to spawn a minion. Idles if no target or cooldown active.
+// AI Function1 for generic nest/spawner monsters. On first tick picks a random level-appropriate monster class via GetRandomMonsterClassForLevel. While target is in range and spawn cap (nArgs[1]) not reached, fires SKILL_Nest on a cooldown (nArgs[0]) to spawn a minion. Idles if no target or cooldown active.
 // 1.14d mac: 002a3dfb
 void __fastcall ThinkGenericSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bCanSpawn;
@@ -3391,7 +3391,7 @@ void __fastcall InitBloodRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
     pAiParam->pMonsterAiGeneral->nArgs[2] = 0;
 }
 
-// Per-tick AI think handler for the Blood Raven boss (Burial Grounds, A1). Ensures a "home" AI command (cmd 10) exists at the unit's spawn position, then enforces a leash: if the target is too far (>0x2d) or the boss has strayed too far from home (>0x31/0x32) it runs back home and re-arms the AI-think timer. Within range it kites: randomly repositions near the target, and rolls (per-difficulty, gated by Skill1/combat state and dwArg counters) to cast Skill1 at an offset around the target (her bow/zombie-raise). Otherwise reacquires a target via FindTargetAndDistance, optionally casts Skill2 or melees, and runs away when cornered. Falls through to CalledOnEndAiFunction1 (mode 4). Uses pUnit->sSeed RNG throughout.
+// Per-tick AI think handler for the Blood Raven boss (Burial Grounds, A1). Ensures a "home" AI command (cmd 10) exists at the unit's spawn position, then enforces a leash: if the target is too far (>0x2d) or the boss has strayed too far from home (>0x31/0x32) it runs back home and re-arms the AI-think timer. Within range it kites: randomly repositions near the target, and rolls (per-difficulty, gated by Skill1/combat state and nArgs counters) to cast Skill1 at an offset around the target (her bow/zombie-raise). Otherwise reacquires a target via FindTargetAndDistance, optionally casts Skill2 or melees, and runs away when cornered. Falls through to CalledOnEndAiFunction1 (mode 4). Uses pUnit->sSeed RNG throughout.
 // 1.14d mac: 002a3fe7
 void __fastcall ThinkBloodRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2UnitStrc* pTarget = pAiParam->pTarget;
@@ -4434,7 +4434,7 @@ void __fastcall ThinkSpecialTownRogue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     PlanNextAiMove(pGame, pUnit, 0x32);
 }
 
-// Navigation AI tick for monsters using AI type 1 (e.g. town NPC wanderers). If the monster has an active AI sub-state, delegates immediately to PlanNextAiMove(10). Otherwise finds the nearest unit: if it is a non-trade-busy player and a random roll passes, plays an attach-sound event (0x12) and schedules move(0x14) with a 60-frame cooldown via dwArg1. If no player is close enough (distance >= 25 tiles), falls back to PlanNextAiMove(0x32). On proximity attack range, calls CalledOnEndAiFunction1 with mode 4.
+// Navigation AI tick for monsters using AI type 1 (e.g. town NPC wanderers). If the monster has an active AI sub-state, delegates immediately to PlanNextAiMove(10). Otherwise finds the nearest unit: if it is a non-trade-busy player and a random roll passes, plays an attach-sound event (0x12) and schedules move(0x14) with a 60-frame cooldown via nArgs[1]. If no player is close enough (distance >= 25 tiles), falls back to PlanNextAiMove(0x32). On proximity attack range, calls CalledOnEndAiFunction1 with mode 4.
 // 1.14d mac: 002a64fc
 void __fastcall ThinkNavi(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2MonsterAiStrc* pMonsterAi;
@@ -4570,7 +4570,7 @@ void __fastcall InitSpecialTerror(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     }
 }
 
-// Monster AI Function1 for a feared/terrified monster. If the STATE_terror state has expired, restores the normal AI function, fires an AITHINK timer trigger and schedules the next think on the following game frame, then returns. While still feared: if the target is beyond the flee range (dwArg0, default 0x1e) it just re-plans; otherwise it computes a run speed modifier from MonStats Run/Velocity and flees from pTarget (CommandRunAwayFromUnit or WalkTowardsUnitOffset depending on a monster flag), with a one-time setup branch (dwArg2), interact-flag handling, and a random-offset walk fallback if the flee move fails.
+// Monster AI Function1 for a feared/terrified monster. If the STATE_terror state has expired, restores the normal AI function, fires an AITHINK timer trigger and schedules the next think on the following game frame, then returns. While still feared: if the target is beyond the flee range (nArgs[0], default 0x1e) it just re-plans; otherwise it computes a run speed modifier from MonStats Run/Velocity and flees from pTarget (CommandRunAwayFromUnit or WalkTowardsUnitOffset depending on a monster flag), with a one-time setup branch (nArgs[2]), interact-flag handling, and a random-offset walk fallback if the flee move fails.
 // 1.14d mac: 002a691d
 void __fastcall ThinkSpecialTerror(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2UnitStrc* pTarget = pAiParam->pTarget;
@@ -4641,7 +4641,7 @@ void __fastcall ThinkSpecialTerror(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     }
 }
 
-// AI think-tick for monsters that pursue a target. If target is in town or unreachable, resets AI via AttachCorrectAiFunctionToMonster and reschedules. On first approach (dwArg0==0) flees from target; once in melee range triggers attack sequence (CalledOnEndAiFunction1 mode 4); otherwise wanders toward target. Side-effect: updates dwArg0 state and retriggers AITHINK timer.
+// AI think-tick for monsters that pursue a target. If target is in town or unreachable, resets AI via AttachCorrectAiFunctionToMonster and reschedules. On first approach (nArgs[0]==0) flees from target; once in melee range triggers attack sequence (CalledOnEndAiFunction1 mode 4); otherwise wanders toward target. Side-effect: updates nArgs[0] state and retriggers AITHINK timer.
 // 1.14d mac: 002a6d6b
 void __fastcall ThinkSpecialTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bIsInTown;
@@ -4812,7 +4812,7 @@ int32_t __fastcall CalcRiskAncientsAndDiablo(::SGAMEDATA * pGameStrc, D2UnitStrc
     return nRet;
 }
 
-// Server-side Diablo (act boss) AI action selector; structurally identical to the Baal variant. Builds a 17-slot skill-weight table selected by melee-range vs wall-collision vs ranged branch, then biases weights by target fire/light resist, life%, cold state, difficulty (nChaosArenaRadius), distance, whether the target casts a feared mass-spell (Blizzard/Meteor/FireWall/ImmolationArrow above level threshold) and Chaos-Sanctuary arena positioning (pChaosArenaData marker). Zeroes weights for actions Diablo can't cast at the position, sums and seed-RNG weighted-picks. Returns the chosen action index (0..16, mapping to spell/move helpers), 0x10 if path blocked with no target, 0xb fallback. Returns dwArg0 immediately if a queued decision override is set.
+// Server-side Diablo (act boss) AI action selector; structurally identical to the Baal variant. Builds a 17-slot skill-weight table selected by melee-range vs wall-collision vs ranged branch, then biases weights by target fire/light resist, life%, cold state, difficulty (nChaosArenaRadius), distance, whether the target casts a feared mass-spell (Blizzard/Meteor/FireWall/ImmolationArrow above level threshold) and Chaos-Sanctuary arena positioning (pChaosArenaData marker). Zeroes weights for actions Diablo can't cast at the position, sums and seed-RNG weighted-picks. Returns the chosen action index (0..16, mapping to spell/move helpers), 0x10 if path blocked with no target, 0xb fallback. Returns nArgs[0] immediately if a queued decision override is set.
 // Action weight slots (aActionWeights index): 5 melee skill mod, 6 lightning, 7 cold adjust, 8 fire adjust, 9 range bias, 10 fire, 12 skill, 13 cold, 14 teleport, 15 arena target. aActionWeightTemplate is built first and copied over aActionWeights with REP MOVSD (17 dwords).
 // 1.14d mac: 002a73ca
 int32_t __fastcall DiabloDecideAction(D2AiGeneralStrc * pDiabloAiCtx, D2UnitStrc * pDiabloUnit, D2UnitStrc * pTargetEnemyUnit, uint32_t nTargetDistance, int32_t nChaosArenaRadius, D2MonsterAiCmdStrc * pChaosArenaData) {
@@ -5733,7 +5733,7 @@ void __fastcall ThinkHydra(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
     PlanNextAiMove(pGame, pUnit, 10);
 }
 
-// AI tick for Trapped Soul monster. Sets UNITFLAG_NOTC (no collision). If target is absent or farther than 4 units, idles (mode 8/15). On first engage (dwArg0==0) performs a charge attack (mode 9) and records game frame in dwArg1. On subsequent ticks, compares target vs self position and selects left (mode 4), right (mode 5), or idle (mode 8) attack direction based on relative coords; resets cooldown (dwArg1) to ~35 or 5 frames accordingly.
+// AI tick for Trapped Soul monster. Sets UNITFLAG_NOTC (no collision). If target is absent or farther than 4 units, idles (mode 8/15). On first engage (nArgs[0]==0) performs a charge attack (mode 9) and records game frame in nArgs[1]. On subsequent ticks, compares target vs self position and selects left (mode 4), right (mode 5), or idle (mode 8) attack direction based on relative coords; resets cooldown (nArgs[1]) to ~35 or 5 frames accordingly.
 // 1.14d mac: 002a88d9
 void __fastcall ThinkTrappedSoul(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     POINT ptTargetPos;
@@ -5829,7 +5829,7 @@ void __fastcall Think7TIllusion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     pAiGeneral->nArgs[1] = 1;
 }
 
-// AI tick for the Dark Wanderer (Act 3 Q7 boss). Queries GetDarkWandererSpawnCoords; if coords unavailable or target too far (≥20 units) idles. State machine in dwArg0: 1=walk to spawn coords, 2=poll distance and cast BaalMonsterSpawn skill at position (mode 0) + start portal timer once within 2 units (retries up to 3 times via ApplyCombatAndMonStats before forcing cast). Directly tied to quest progression logic.
+// AI tick for the Dark Wanderer (Act 3 Q7 boss). Queries GetDarkWandererSpawnCoords; if coords unavailable or target too far (≥20 units) idles. State machine in nArgs[0]: 1=walk to spawn coords, 2=poll distance and cast BaalMonsterSpawn skill at position (mode 0) + start portal timer once within 2 units (retries up to 3 times via ApplyCombatAndMonStats before forcing cast). Directly tied to quest progression logic.
 // 1.14d mac: 002a8b26
 void __fastcall ThinkDarkWanderer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2CoordStrc sSpawnCoord;
@@ -5997,7 +5997,7 @@ void __fastcall InitBladeCreeper(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
     pAiGeneral->nArgs[2] = 0;
 }
 
-// AI combat tick (Function1) for Blade Creeper monsters. Uses MonStats.Skill1 as the primary skill. Initialises a frame timer (dwArg0) from SkillsTxt calc[3] on first call. While the timer has not expired: if dwArg2==0 and the skill has a server missile (srvmissilea), spawns it at the creeper's position, adds owner attack-rate/item-tohit bonuses to the missile, sets dwArg2=1. Then walks toward two AiCmd waypoints alternately (tracked by dwArg1), or wanders around owner on arrival. After the timer expires, issues CommandSkillAtPosition at origin (detonation/expire behaviour).
+// AI combat tick (Function1) for Blade Creeper monsters. Uses MonStats.Skill1 as the primary skill. Initialises a frame timer (nArgs[0]) from SkillsTxt calc[3] on first call. While the timer has not expired: if nArgs[2]==0 and the skill has a server missile (srvmissilea), spawns it at the creeper's position, adds owner attack-rate/item-tohit bonuses to the missile, sets nArgs[2]=1. Then walks toward two AiCmd waypoints alternately (tracked by nArgs[1]), or wanders around owner on arrival. After the timer expires, issues CommandSkillAtPosition at origin (detonation/expire behaviour).
 // 1.14d mac: 002a8fe7
 void __fastcall ThinkBladeCreeper(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
@@ -6082,7 +6082,7 @@ void __fastcall ThinkBladeCreeper(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     }
 }
 
-// AI tick for an invisible pet (InvisoPet) follower. Reads pAiParam range from MonStats TreasureClass fields scaled by difficulty; halves it when owner is Running. If the cooldown (dwArg0) has not expired and owner is not running and monster is not attacking, schedules the next move via PlanNextAiMove and returns. Otherwise picks a random position within ±range of the owner using the unit's internal seed (LCG), then casts SKILL_Teleport2 to that tile. Resets dwArg0 cooldown to current frame + move-interval. Key I/O: pGame, pUnit (the pet), pAiParam. Side-effect: mutates pUnit->sSeed and pAiGeneral->nArgs[0].
+// AI tick for an invisible pet (InvisoPet) follower. Reads pAiParam range from MonStats TreasureClass fields scaled by difficulty; halves it when owner is Running. If the cooldown (nArgs[0]) has not expired and owner is not running and monster is not attacking, schedules the next move via PlanNextAiMove and returns. Otherwise picks a random position within ±range of the owner using the unit's internal seed (LCG), then casts SKILL_Teleport2 to that tile. Resets nArgs[0] cooldown to current frame + move-interval. Key I/O: pGame, pUnit (the pet), pAiParam. Side-effect: mutates pUnit->sSeed and pAiGeneral->nArgs[0].
 // 1.14d mac: 002a937c
 void __fastcall ThinkInvisoPet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -6128,7 +6128,7 @@ void __fastcall ThinkInvisoPet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
     pAiGeneral->nArgs[0] = (int)pMonStats->aip[1][pGame->nDifficulty] + pGame->dwGameFrame;
 }
 
-// Combat AI tick for the Death Sentry trap monster (Act 5). Each tick: checks skill cooldown timer; if ready, finds nearest target and searches for a nearby corpse via FindNearbyCorpse. If a new corpse is within half the bolt-travel distance, casts Skill1 (corpse explosion) on it and records corpse GUID in dwArg0. Otherwise, if target is within melee range and a random roll passes, casts Skill2 (lightning sentry bolt) on target. Falls through to PlanNextAiMove if no action taken.
+// Combat AI tick for the Death Sentry trap monster (Act 5). Each tick: checks skill cooldown timer; if ready, finds nearest target and searches for a nearby corpse via FindNearbyCorpse. If a new corpse is within half the bolt-travel distance, casts Skill1 (corpse explosion) on it and records corpse GUID in nArgs[0]. Otherwise, if target is within melee range and a random roll passes, casts Skill2 (lightning sentry bolt) on target. Falls through to PlanNextAiMove if no action taken.
 // 1.14d mac: 002a9545
 void __fastcall ThinkDeathSentry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     if (SummonCheckSkillCooldownTimer(pGame, pUnit, pAiParam, 0)) {
@@ -6215,7 +6215,7 @@ BOOL __fastcall CanSummonPetType(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2Uni
     return 1;
 }
 
-// Validates whether a monster may cast a given skill at a candidate target right now; returns 1 if allowed, 0 otherwise. nParam points to a scan/context record (+0x18 = a mode/phase flag, +0x8 = a secondary unit). Bounds-checks nSkillId against the SkillsTxt table, confirms the pet-summon limit via CanSummonPetType, then branches on SkillsTxt.aitype: enforces that aura/buff types (4,0xD) only run when the context flag matches, rejects aura-type-1 skills whose aurastate is already active on the target (StatsGetState), and for aura-type-2 rejects when either the target's aurastate or the secondary unit's auratargetstate is set. Finally, for flagged skills it rejects if the target already has the aura at a stacked value (>2 via GetBaseStatValue). Pure predicate, no side effects. With no secondary unit (context +0x8 null) the jump table at 005eac93 rejects aitypes 2, 4, 5, 0xb, 0xc and 0xd (reject_skill, return 0); aitypes 3 and 6..0xa go on to the aura checks.
+// Validates whether a monster may cast a given skill at a candidate target right now; returns 1 if allowed, 0 otherwise. pAiParam points to a scan/context record (+0x18 = a mode/phase flag, +0x8 = a secondary unit). Bounds-checks nSkillId against the SkillsTxt table, confirms the pet-summon limit via CanSummonPetType, then branches on SkillsTxt.aitype: enforces that aura/buff types (4,0xD) only run when the context flag matches, rejects aura-type-1 skills whose aurastate is already active on the target (StatsGetState), and for aura-type-2 rejects when either the target's aurastate or the secondary unit's auratargetstate is set. Finally, for flagged skills it rejects if the target already has the aura at a stacked value (>2 via GetBaseStatValue). Pure predicate, no side effects. With no secondary unit (context +0x8 null) the jump table at 005eac93 rejects aitypes 2, 4, 5, 0xb, 0xc and 0xd (reject_skill, return 0); aitypes 3 and 6..0xa go on to the aura checks.
 // 1.14d mac: 002a9866
 int __fastcall CheckSkillConditions(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, int32_t nSkillId, D2AiParamStrc * pAiParam) {
     eD2States eAuraActiveState;
@@ -6271,7 +6271,7 @@ int __fastcall CheckSkillConditions(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
 }
 
 // Server-side predicate deciding whether a monster should cast a given skill this tick. Returns 0 (no) unless: skill/target/AI-state pointers are valid, the target's class matches the skill's owning character class (GetCharClassFromSkillId), CheckSkillConditions passes, and a mana-cost-weighted RNG roll succeeds. Then enforces a per-AI-state-block cooldown/budget (fields at +0x14/+0x18/+0x1c keyed off cast-frequency min/max columns at pAiParam[7]+0x82/+0x84 and game frame at pGame+0xa8), doing a second weighted RNG roll. On success updates the budget and returns 1. nSkillId 0 (the basic/attack skill) short-circuits to 1 after the class/condition checks.
-BOOL __fastcall ShouldCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2SkillStrc * pSkill, int32_t nSkillId, uint32_t dwParam, D2AiParamStrc * pAiParam) {
+BOOL __fastcall ShouldCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2SkillStrc * pSkill, int32_t nSkillId, uint32_t dwUnused, D2AiParamStrc * pAiParam) {
     if (pSkill && pTarget && pAiParam) {
       D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
       if (pAiGeneral) {
@@ -6348,7 +6348,7 @@ void __fastcall InitShadowWarrior(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     pAiGeneral->nArgs[2] = nSkillLevel;
 }
 
-// Per-tick monster AI for the Shadow Warrior / Shadow Master assassin minion. Fires the AITHINK timer event, finds its owner (the summoning player), then mirrors the owner's currently equipped left/right skills onto itself (copies skill ids/levels via AddSkill), randomly picks one to cast, gates casting on a per-difficulty cast-chance and combat state, and either casts the chosen skill at the target (UnitCastSkill, rescheduling dwArg0 cooldown by skill delay) or runs toward the target. Idles via PlanNextAiMove if no owner or skills unavailable. No return.
+// Per-tick monster AI for the Shadow Warrior / Shadow Master assassin minion. Fires the AITHINK timer event, finds its owner (the summoning player), then mirrors the owner's currently equipped left/right skills onto itself (copies skill ids/levels via AddSkill), randomly picks one to cast, gates casting on a per-difficulty cast-chance and combat state, and either casts the chosen skill at the target (UnitCastSkill, rescheduling nArgs[0] cooldown by skill delay) or runs toward the target. Idles via PlanNextAiMove if no owner or skills unavailable. No return.
 // 1.14d mac: 002a9cfe
 void __fastcall ThinkShadowWarrior(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -6473,7 +6473,7 @@ int32_t __fastcall CalcEffectiveSkillLevel(::SGAMEDATA * pGame, D2UnitStrc * pAi
     return 0x18;
 }
 
-// Initialisation AI tick (Function0) for the Shadow Master summon. Resets dwArg0/1 to 0 and dwArg2 to 1. Looks up the owner player's Shadow Master skill level (aip8) and stores it in dwArg2. Ensures SKILL_Attack is present on the shadow, selects it left-hand. Then iterates all class skills of the owner, calls CanSummonPetType to filter, and AddSkills each eligible skill to the shadow at a scaled level via CalcEffectiveSkillLevel. Side-effect: populates the shadow's skill list to mirror owner's class skills.
+// Initialisation AI tick (Function0) for the Shadow Master summon. Resets nArgs[0]/[1] to 0 and nArgs[2] to 1. Looks up the owner player's Shadow Master skill level (aip8) and stores it in nArgs[2]. Ensures SKILL_Attack is present on the shadow, selects it left-hand. Then iterates all class skills of the owner, calls CanSummonPetType to filter, and AddSkills each eligible skill to the shadow at a scaled level via CalcEffectiveSkillLevel. Side-effect: populates the shadow's skill list to mirror owner's class skills.
 // 1.14d mac: 002aa3a7
 void __fastcall InitShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     eD2Skills eSkill;
@@ -6723,7 +6723,7 @@ BOOL __fastcall HasConflictingStateInGroup(D2UnitStrc * pUnit, eD2States eState)
     return 0;
 }
 
-// Helper used by monster AIs to cast a skill on a target unit. Guards against self-targeting and invalid states. Resolves the skill struct via GetSkillByIdAndOwner; if the skill requires a melee weapon class and no pParam6 is provided, commands a run-to-unit approach instead. Otherwise calls UnitCastSkill with the skill's mode. Skips cast if caster is in town. Returns 1 on successful cast/approach command, 0 if aborted.
+// Helper used by monster AIs to cast a skill on a target unit. Guards against self-targeting and invalid states. Resolves the skill struct via GetSkillByIdAndOwner; if the skill requires a melee weapon class and bInMeleeRange is false, commands a run-to-unit approach instead. Otherwise calls UnitCastSkill with the skill's mode. Skips cast if caster is in town. Returns 1 on successful cast/approach command, 0 if aborted.
 // 1.14d mac: 002aa8fb
 int __fastcall CastSkillOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2Skills eSkill, int32_t bInMeleeRange, D2UnitStrc * pSkillTarget, int32_t nTargetX, int32_t nTargetY, D2AiParamStrc * pAiParam) {
     BOOL bIsInTown;
@@ -6763,7 +6763,7 @@ int __fastcall CastSkillOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
     }
 }
 
-// Per-frame primary AI for the Assassin Shadow Master/Warrior pet (the non-init/main tick). Handles owner-follow leashing (runs back if too far from owner via PetEvaluateMovementPriority), continues a queued multi-frame skill (dwArg0 countdown), and auto-applies passive/aura skills (aitype 1/6). Acquires a target (own target, owner's target, or a resurrectable corpse/minion found via AI_Baal_FindEnemyAndMinionCallback ForEach scan), then scores every owned skill by aitype/aibonus/reqlevel/resist/life% to build a candidate list, and casts the best one on the chosen target via CastSkillOnTarget. Falls back to PlanNextAiMove on no action. Pure server-side AI think; no return.
+// Per-frame primary AI for the Assassin Shadow Master/Warrior pet (the non-init/main tick). Handles owner-follow leashing (runs back if too far from owner via PetEvaluateMovementPriority), continues a queued multi-frame skill (nArgs[0] countdown), and auto-applies passive/aura skills (aitype 1/6). Acquires a target (own target, owner's target, or a resurrectable corpse/minion found via AI_Baal_FindEnemyAndMinionCallback ForEach scan), then scores every owned skill by aitype/aibonus/reqlevel/resist/life% to build a candidate list, and casts the best one on the chosen target via CastSkillOnTarget. Falls back to PlanNextAiMove on no action. Pure server-side AI think; no return.
 // 1.14d mac: 002aa9cf
 void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats;
@@ -7240,7 +7240,7 @@ void __fastcall InitVineInit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
     pAiParam->pMonsterAiGeneral->nArgs[0] = 0;
 }
 
-// Server AI tick for Vine-type pet monsters (e.g. Druid Vine minions). Requires a valid owner unit; if missing, idles via PlanNextAiMove. When within owner-follow range or unable to reposition via PetExecuteMovementBehavior, evaluates the combat situation outside town: finds the nearest target via FindTargetAndDistance, skips if beyond MonStats range, then evaluates movement priority. If no priority movement is needed and a target exists: walks toward already-poisoned targets or those with full poison resist; otherwise walks to engage or casts Skill1 if cooldown (dwArg1) has elapsed and the monster has melee range. In town, always defers to PetEvaluateMovementPriority with no target.
+// Server AI tick for Vine-type pet monsters (e.g. Druid Vine minions). Requires a valid owner unit; if missing, idles via PlanNextAiMove. When within owner-follow range or unable to reposition via PetExecuteMovementBehavior, evaluates the combat situation outside town: finds the nearest target via FindTargetAndDistance, skips if beyond MonStats range, then evaluates movement priority. If no priority movement is needed and a target exists: walks toward already-poisoned targets or those with full poison resist; otherwise walks to engage or casts Skill1 if cooldown (nArgs[1]) has elapsed and the monster has melee range. In town, always defers to PetEvaluateMovementPriority with no target.
 // 1.14d mac: 002ac18d
 void __fastcall ThinkVines(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int nMovePriority;
@@ -7402,7 +7402,7 @@ int32_t __fastcall CommandWalkToUnitWithCombat(::SGAMEDATA * pGame, D2UnitStrc *
     return nResult;
 }
 
-// Per-tick AI for the Druid Raven summon (pet). Requires an owner (GetOwnerUnit) and MonStats; missing either plans the next move and returns. Lazily initializes a remaining-attacks counter in pAiGeneral->nArgs[0] from the Raven skill's Param4 (SkillLevel of MonStats->Skill1); when it reaches 0 the raven self-kills (KillMonster). Pet-follow logic by distance to owner (teleport >0x32, run >0x1c using a Run/Velocity speed ratio). Within range it picks a target (FindBestTarget), and if able and the attack-cooldown (dwArg1) elapsed, fires an attack via CalledOnEndAiFunction1 (decrementing dwArg0, resetting cooldown) or walks to the target; otherwise does combat-walk toward the owner and partial-walks toward the average skill range. Difficulty-scaled ranges/cooldowns are read from MonStats->TreasureClass-relative shorts. __fastcall(pGame,pUnit,pAiParam).
+// Per-tick AI for the Druid Raven summon (pet). Requires an owner (GetOwnerUnit) and MonStats; missing either plans the next move and returns. Lazily initializes a remaining-attacks counter in pAiGeneral->nArgs[0] from the Raven skill's Param4 (SkillLevel of MonStats->Skill1); when it reaches 0 the raven self-kills (KillMonster). Pet-follow logic by distance to owner (teleport >0x32, run >0x1c using a Run/Velocity speed ratio). Within range it picks a target (FindBestTarget), and if able and the attack-cooldown (nArgs[1]) elapsed, fires an attack via CalledOnEndAiFunction1 (decrementing nArgs[0], resetting cooldown) or walks to the target; otherwise does combat-walk toward the owner and partial-walks toward the average skill range. Difficulty-scaled ranges/cooldowns are read from MonStats->TreasureClass-relative shorts. __fastcall(pGame,pUnit,pAiParam).
 // 1.14d mac: 002ac8ba
 void __fastcall ThinkRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
@@ -7878,14 +7878,14 @@ void __fastcall ThinkTotem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
     PlanNextAiMove(pGame, pUnit, 25);
 }
 
-void __fastcall SetStoredPosition(D2AiParamStrc * pAiParam, intptr_t nParam, int32_t nX, int32_t nY) {
-    if (!nParam) {
+void __fastcall SetStoredPosition(D2AiParamStrc * pAiParam, intptr_t pPositionDest, int32_t nX, int32_t nY) {
+    if (!pPositionDest) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b6);
       exit(-1);
     }
 
-    *(int32_t*)(nParam + 0x18) = nX;
-    *(int32_t*)(nParam + 0x1c) = nY;
+    *(int32_t*)(pPositionDest + 0x18) = nX;
+    *(int32_t*)(pPositionDest + 0x1c) = nY;
 }
 
 // 1.14d mac: 002ae162
@@ -7996,7 +7996,7 @@ int32_t __fastcall FindDeadMonsterNearby(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return bFound;
 }
 
-// Per-frame primary AI think routine for the catapult/siege "spotter" monster (monstats AI id 1 variant). On first activation it can scan for a nearby dead monster (FindDeadMonsterNearby) and end its AI if found. Otherwise, on a cooldown derived from MonStats AI columns (TreasureClass+difficulty offsets) and dwArg2 timestamp, it picks/holds a skill index (dwArg0, reused for dwArg1 frames), computes a randomized spawn point near the target, validates it with GetFreeCoordinatesWithIncrementValue (LOS), and casts the chosen monster skill (geSkillEnumMonsterDefault[idx]) at that point — i.e. lobbing a catapult-style projectile. If no valid spot, schedules PlanNextAiMove. Uses the unit seed for all rolls; updates dwArg2 to the current game frame after a successful cast.
+// Per-frame primary AI think routine for the catapult/siege "spotter" monster (monstats AI id 1 variant). On first activation it can scan for a nearby dead monster (FindDeadMonsterNearby) and end its AI if found. Otherwise, on a cooldown derived from MonStats AI columns (TreasureClass+difficulty offsets) and nArgs[2] timestamp, it picks/holds a skill index (nArgs[0], reused for nArgs[1] frames), computes a randomized spawn point near the target, validates it with GetFreeCoordinatesWithIncrementValue (LOS), and casts the chosen monster skill (geSkillEnumMonsterDefault[idx]) at that point — i.e. lobbing a catapult-style projectile. If no valid spot, schedules PlanNextAiMove. Uses the unit seed for all rolls; updates nArgs[2] to the current game frame after a successful cast.
 // 1.14d mac: 002ae586
 void __fastcall ThinkCatapultSpotter(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     // Static local variables (originally global data)
@@ -8500,7 +8500,7 @@ void __fastcall SetClearFlags(D2AiParamStrc * pAiParam, uint32_t nFlags, int32_t
     pAiParam->pMonsterAiGeneral->nArgs[1] &= ~nFlags;
 }
 
-// Callback invoked to spawn a Baal throne wave. Ensures SKILL_BaalMonsterSpawn is present on pUnit, sets its param1 to nParam (wave index), then fires UnitCastSkill in mode 10 at the unit's own position +13 Y (spawning monsters at that location). Increments pMonsterAiGeneral->nArgs[0] (wave counter), records next-wave frame in dwArg2 (currentFrame+100), and toggles dwArg1 bit-1 on then off (transient spawn-in-progress flag).
+// Callback invoked to spawn a Baal throne wave. Ensures SKILL_BaalMonsterSpawn is present on pUnit, sets its nPar1 to nMonsterPresetId, then fires UnitCastSkill in mode 10 at the unit's own position +13 Y (spawning monsters at that location). Increments pMonsterAiGeneral->nArgs[0] (wave counter), records next-wave frame in nArgs[2] (currentFrame+100), and toggles nArgs[1] bit-1 on then off (transient spawn-in-progress flag).
 // 1.14d mac: 002afe11
 void __fastcall BaalThroneClearFunc(D2UnitStrc * pUnit, int32_t nMonsterPresetId, D2AiParamStrc * pAiParam) {
     void* nPosX;
@@ -8554,7 +8554,7 @@ static D2_FORCEINLINE int32_t BaalThroneGetWaveClass(int32_t nSuperUnique) {
     return pSuperUniqTxt->Class;
 }
 
-// Server-side AI think for Baal's throne-room minion-wave controller (AI Function1). Gates on a per-monster next-wave frame counter (dwArg2) stored in the AiGeneral params; before that frame it just reschedules. Scans for nearby living monsters via ForEach(radius 0x40); while minions remain alive it idles. When the area is clear it advances the wave (dwArg0): for waves 0-4 it looks up the hardcoded SuperUnique for that wave (BAALWAVES_UniqueHardcodedIndex -> superuniques.txt), spawns/announces it (QueueBaalWave sound), casts BaalCorpseExplode, sets the wave-in-progress bit (dwArg1|1) and arms the next-wave timer (+0xfa frames). On the final wave (>4, with the bit set) it transforms Baal into his real fight class 0x22f, re-attaches the correct AI, applies STATE_changeclass and a fresh statlist carrying shortparam1=0x22f. Otherwise (waves done) it does normal skill-1 casting against the current target subject to aurastate/auratargetstate checks and a difficulty-scaled seed-RNG roll. Pure server-side AI; no return value.
+// Server-side AI think for Baal's throne-room minion-wave controller (AI Function1). Gates on a per-monster next-wave frame counter (nArgs[2]) stored in the AiGeneral params; before that frame it just reschedules. Scans for nearby living monsters via ForEach(radius 0x40); while minions remain alive it idles. When the area is clear it advances the wave (nArgs[0]): for waves 0-4 it looks up the hardcoded SuperUnique for that wave (BAALWAVES_UniqueHardcodedIndex -> superuniques.txt), spawns/announces it (QueueBaalWave sound), casts BaalCorpseExplode, sets the wave-in-progress bit (nArgs[1]|1) and arms the next-wave timer (+0xfa frames). On the final wave (>4, with the bit set) it transforms Baal into his real fight class 0x22f, re-attaches the correct AI, applies STATE_changeclass and a fresh statlist carrying shortparam1=0x22f. Otherwise (waves done) it does normal skill-1 casting against the current target subject to aurastate/auratargetstate checks and a difficulty-scaled seed-RNG roll. Pure server-side AI; no return value.
 // 1.14d mac: 002aff55
 void __fastcall ThinkBaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     // Static local variables (originally global data)
@@ -8695,7 +8695,7 @@ void __fastcall ThinkBaalToStairs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     return;
 }
 
-// Baal's taunt AI tick. If the target is in Neutral mode, increments dwArg0 and casts SKILL_BaalTaunt once the counter exceeds the MonStats TreasureClass threshold; then resets dwArg0. If the target is outside the outer range threshold, teleports Baal adjacent to the target via RelocateUnit. Falls back to ResetCombatTargetAndIdle if within a close band but no action triggered, otherwise calls PlanNextAiMove(0x19).
+// Baal's taunt AI tick. If the target is in Neutral mode, increments nArgs[0] and casts SKILL_BaalTaunt once the counter exceeds the MonStats TreasureClass threshold; then resets nArgs[0]. If the target is outside the outer range threshold, teleports Baal adjacent to the target via RelocateUnit. Falls back to ResetCombatTargetAndIdle if within a close band but no action triggered, otherwise calls PlanNextAiMove(0x19).
 // 1.14d mac: 002b050a
 void __fastcall ThinkBaalTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2UnitStrc* pTarget = pAiParam->pTarget;

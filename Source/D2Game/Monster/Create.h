@@ -30,7 +30,7 @@ namespace D2Game::Monster::Create {
 int32_t __fastcall MonStatsGetBaseIdNoChecks(int32_t nMonsterId);
 int * * __fastcall FindUnitInPartySlot(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
 void __fastcall SetClearPartyFlags(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwFlagMask, int32_t bSet);
-// Convenience wrapper that spawns a monster of nClassId at the position of an existing unit pUnit. Fills a D2UnknownCreateMonsterStrc (class, anim mode, flags nParam2, spawn radius nParam, owning room/game) and resolves pUnit's X/Y from its static path (objects/unit types 4-5) or dynamic path (otherwise 0 if none), then calls CreateMonster. Returns the newly created D2UnitStrc*.
+// Convenience wrapper that spawns a monster of nClassId at the position of an existing unit pUnit. Fills a D2UnknownCreateMonsterStrc (class, anim mode, flags nFlags, spawn radius nSpawnRadius, owning room/game) and resolves pUnit's X/Y from its static path (objects/unit types 4-5) or dynamic path (otherwise 0 if none), then calls CreateMonster. Returns the newly created D2UnitStrc*.
 struct D2UnitStrc * __fastcall SpawnMonsterAtUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags);
 struct D2UnitStrc * __fastcall SpawnMonsterBase(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nMonsterId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags);
 // Spawns nMinionCount minions of nClassId near pUnit, assigning each as a minion owned by pUnit's GUID. Calls SpawnMonster for each slot, then AssignMinionOwner + AddMinionToList. Returns 1 (true) if at least one minion spawned successfully, 0 if pUnit is null or none spawned.

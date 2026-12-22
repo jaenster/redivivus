@@ -431,7 +431,7 @@ void __fastcall ThinkBighead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
     }
 }
 
-// Blood Hawk AI tick (AI function 1). When not engaged, rolls against difficulty-scaled MonStats fields to decide: charge the target (sets dwArg0=1 and walks toward it), wander randomly, or stand still. When engaged (dwArg0==1 previously set), rolls again to decide whether to break off the charge via CalledOnEndAiFunction1 or continue walking toward the target. Uses the unit's seed RNG and pGame->nDifficulty to scale probabilities.
+// Blood Hawk AI tick (AI function 1). When not engaged, rolls against difficulty-scaled MonStats fields to decide: charge the target (sets nArgs[0]=1 and walks toward it), wander randomly, or stand still. When engaged (nArgs[0]==1 previously set), rolls again to decide whether to break off the charge via CalledOnEndAiFunction1 or continue walking toward the target. Uses the unit's seed RNG and pGame->nDifficulty to scale probabilities.
 // 1.14d mac: 0028d78c
 void __fastcall ThinkBloodHawk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -481,7 +481,7 @@ void __fastcall ThinkBloodHawk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
     }
 }
 
-// Server-side monster AI tick for the Fallen (and the shaman-revive interaction). Runs the AITHINK event timer, then scans the unit's room and adjacent rooms for a nearby (collision dist < 0xf) dead monster corpse; if found it flags the AI general (dwArg0=1), frees the current AI, applies combat/monstats, and walks toward the target — leading into a flee/revive reaction with a seeded sound chance. In Neutral mode, depending on whether already in combat and on per-difficulty MonStats columns (read off TreasureClass offsets) and seeded RNG rolls, it either spawns a minion + creates an AI command, commands a walk-to-target, does a random-offset walk, or selects an end action (CalledOnEndAiFunction1 codes 4/5/9) — including handling an existing AI command (cmd id 1). Falls through to PlanNextAiMove(10) to schedule the next think.
+// Server-side monster AI tick for the Fallen (and the shaman-revive interaction). Runs the AITHINK event timer, then scans the unit's room and adjacent rooms for a nearby (collision dist < 0xf) dead monster corpse; if found it flags the AI general (nArgs[0]=1), frees the current AI, applies combat/monstats, and walks toward the target — leading into a flee/revive reaction with a seeded sound chance. In Neutral mode, depending on whether already in combat and on per-difficulty MonStats columns (read off TreasureClass offsets) and seeded RNG rolls, it either spawns a minion + creates an AI command, commands a walk-to-target, does a random-offset walk, or selects an end action (CalledOnEndAiFunction1 codes 4/5/9) — including handling an existing AI command (cmd id 1). Falls through to PlanNextAiMove(10) to schedule the next think.
 // 1.14d mac: 0028da0d
 void __fastcall ThinkFallen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
@@ -628,7 +628,7 @@ D2UnitStrc * __fastcall FindNearestEvilMonster(::SGAMEDATA * dwUnused, D2UnitStr
     return 0;
 }
 
-// Per-frame server AI tick for the Sand Raider / Desert monster (the burrow-and-emerge attacker). Uses AiGeneral->nArgs[0] as a phase counter and dwArg1 as the emerged/submerged flag: while submerged it applies STATE_blue/red (invisibility/burrow), counts up to a per-difficulty threshold, plays the emerge overlay (0x96 or 0x2e) and re-plans; once over the threshold it sets the visible state and engages. When low on life it seeks the nearest evil monster (ForEach + FindNearestEvilMonster) to retreat toward. Uses the unit RNG (sSeed LCG, multiplier 0x6ac690c5) for probabilistic approach/cast decisions, casts Skill1 via UnitCastSkill when engaged, and ends the burrow cycle (CalledOnEndAiFunction1) probabilistically. Side effects: sets states/overlays, RNG advance, walk/cast commands, resets phase counters.
+// Per-frame server AI tick for the Sand Raider / Desert monster (the burrow-and-emerge attacker). Uses AiGeneral->nArgs[0] as a phase counter and nArgs[1] as the emerged/submerged flag: while submerged it applies STATE_blue/red (invisibility/burrow), counts up to a per-difficulty threshold, plays the emerge overlay (0x96 or 0x2e) and re-plans; once over the threshold it sets the visible state and engages. When low on life it seeks the nearest evil monster (ForEach + FindNearestEvilMonster) to retreat toward. Uses the unit RNG (sSeed LCG, multiplier 0x6ac690c5) for probabilistic approach/cast decisions, casts Skill1 via UnitCastSkill when engaged, and ends the burrow cycle (CalledOnEndAiFunction1) probabilistically. Side effects: sets states/overlays, RNG advance, walk/cast commands, resets phase counters.
 // Passes FindNearestEvilMonster by address.
 // 1.14d mac: 0028e06d
 void __fastcall ThinkSandRaider(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
@@ -819,7 +819,7 @@ void __fastcall ThinkCorruptRogue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     }
 }
 
-// Per-tick AI controller for the Baboon/Fetish-type monster (AiType 1). Reads engagement/distance/target/MonStats from D2AiParamStrc and computes a run-speed bonus from MonStats Run vs Velocity (capped at 0x78). dwArg0==0 is the normal engage branch (roll MonStats odds to attack, flee, or approach with combat speed); dwArg0!=0 counts down a leech/feeding timer that decrements hpregen by the stored dwArg2 leech amount. Uses the unit RNG seed and MONSTERAI helpers; mutates hpregen stat and AI scratch fields dwArg0/1/2. Server-side.
+// Per-tick AI controller for the Baboon/Fetish-type monster (AiType 1). Reads engagement/distance/target/MonStats from D2AiParamStrc and computes a run-speed bonus from MonStats Run vs Velocity (capped at 0x78). nArgs[0]==0 is the normal engage branch (roll MonStats odds to attack, flee, or approach with combat speed); nArgs[0]!=0 counts down a leech/feeding timer that decrements hpregen by the stored nArgs[2] leech amount. Uses the unit RNG seed and MONSTERAI helpers; mutates hpregen stat and AI scratch fields nArgs[0..2]. Server-side.
 // 1.14d mac: 0028e6d0
 void __fastcall ThinkBaboon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int nDistance = pAiParam->nDistanceToTarget;
@@ -1133,7 +1133,7 @@ void __fastcall SandMaggotAiCastDelayedSkill(::SGAMEDATA * pGame, D2UnitStrc * p
     ScheduleAiThink(pGame, pUnit, 1);
 }
 
-// Per-think server AI routine for the Sand Maggot monster (__fastcall: pGame, pUnit, pAiParam). Drives a 4-phase spawn/burrow state machine stored in pMonsterAiGeneral->nArgs[0] (0..3). Acquires nearest target via FindTargetAndDistance and uses the explicit pAiParam->pTarget. Casts Skill2 (burrow/spawn) when no target is engaged and a cooldown (dwArg1 vs game frame) has elapsed, Skill1 when in phase 3 with a target, and Skill3 (egg-laying, gated by dwArg2 counter and a difficulty-scaled MonStats chance) when in combat. Low life (<25%) with a near target triggers a 20%-chance Skill2 escape. Falls back to CalledOnEndAiFunction1 (engage) or SetCombatStateAndApproachTarget, scheduling the next think via ScheduleAiThink. Cooldowns/chances read from pMonStats->TreasureClass indexed by game difficulty.
+// Per-think server AI routine for the Sand Maggot monster (__fastcall: pGame, pUnit, pAiParam). Drives a 4-phase spawn/burrow state machine stored in pMonsterAiGeneral->nArgs[0] (0..3). Acquires nearest target via FindTargetAndDistance and uses the explicit pAiParam->pTarget. Casts Skill2 (burrow/spawn) when no target is engaged and a cooldown (nArgs[1] vs game frame) has elapsed, Skill1 when in phase 3 with a target, and Skill3 (egg-laying, gated by nArgs[2] counter and a difficulty-scaled MonStats chance) when in combat. Low life (<25%) with a near target triggers a 20%-chance Skill2 escape. Falls back to CalledOnEndAiFunction1 (engage) or SetCombatStateAndApproachTarget, scheduling the next think via ScheduleAiThink. Cooldowns/chances read from pMonStats->TreasureClass indexed by game difficulty.
 // 1.14d mac: 0028f4b6
 void __fastcall ThinkSandMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -1197,7 +1197,7 @@ void __fastcall ThinkSandMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     ScheduleAiThink(pGame, pUnit, 0xc);
 }
 
-// Claw Viper monster AI action phase (AI function 1). On entry, applies a color state (red/blue) to self if pMonsterAiGeneral->nArgs[0] is set and MonStats speed param != 0. Not engaged: if in range and rand% passes, validates and fires Skill1 (sets/clears color state, marks dwArg0=1); else 50% walk or PlanNextAiMove. Engaged: rand roll picks PlanNextAiMove, CalledOnEndAiFunction1 mode 4, or mode 5.
+// Claw Viper monster AI action phase (AI function 1). On entry, applies a color state (red/blue) to self if pMonsterAiGeneral->nArgs[0] is set and MonStats speed param != 0. Not engaged: if in range and rand% passes, validates and fires Skill1 (sets/clears color state, marks nArgs[0]=1); else 50% walk or PlanNextAiMove. Engaged: rand roll picks PlanNextAiMove, CalledOnEndAiFunction1 mode 4, or mode 5.
 // 1.14d mac: 0028f984
 void __fastcall ThinkClawViper(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2SeedStrc tSeed;
@@ -1514,7 +1514,7 @@ void __fastcall ThinkSwarm(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
     }
 }
 
-// Per-tick AI think handler (Function1) for the Scarab / Beetle monster family. If carrying a CmdId==1 minion-spawn command (created via CreateMinion when an unowned scarab rolls under its TreasureClass-based spawn chance), it either casts Skill1 when engaged or walks to the target. Otherwise runs the standard approach/skill loop: when not in combat it approaches the target (dwArg0 state toggles walk vs. charge); when engaged it rolls per-difficulty MonStats chances to retreat (PlanNextAiMove), cast Skill1 (UnitCastSkill via Sk1mode), or end the think via CalledOnEndAiFunction1 (mode 4/5). Uses the unit seed LCG for all probability rolls. Side effects: mutates pUnit->sSeed, AiGeneral->nArgs[0], issues walk/cast commands.
+// Per-tick AI think handler (Function1) for the Scarab / Beetle monster family. If carrying a CmdId==1 minion-spawn command (created via CreateMinion when an unowned scarab rolls under its TreasureClass-based spawn chance), it either casts Skill1 when engaged or walks to the target. Otherwise runs the standard approach/skill loop: when not in combat it approaches the target (nArgs[0] state toggles walk vs. charge); when engaged it rolls per-difficulty MonStats chances to retreat (PlanNextAiMove), cast Skill1 (UnitCastSkill via Sk1mode), or end the think via CalledOnEndAiFunction1 (mode 4/5). Uses the unit seed LCG for all probability rolls. Side effects: mutates pUnit->sSeed, AiGeneral->nArgs[0], issues walk/cast commands.
 // 1.14d mac: 0029051b
 void __fastcall ThinkScarab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2SeedStrc tSeed;
@@ -2118,7 +2118,7 @@ void __fastcall ThinkVulture(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
     RestartAiThink(pGame, pUnit, 12);
 }
 
-// Combat AI tick for the Mosquito-type monster (Act 3 swamp). Uses a 3-state machine in dwArg0/dwArg1: state 0=walk toward target; state 1=random wander with step counter; state 2=approach-offset walk that transitions back to state 1. When engaged in combat, rolls against Skill1 chance: on success casts Skill1 on target; otherwise calls CalledOnEndAiFunction1. Resets state machine if a 20% idle-retreat roll fires.
+// Combat AI tick for the Mosquito-type monster (Act 3 swamp). Uses a 3-state machine in nArgs[0]/nArgs[1]: state 0=walk toward target; state 1=random wander with step counter; state 2=approach-offset walk that transitions back to state 1. When engaged in combat, rolls against Skill1 chance: on success casts Skill1 on target; otherwise calls CalledOnEndAiFunction1. Resets state machine if a 20% idle-retreat roll fires.
 // 1.14d mac: 00291b18
 void __fastcall ThinkMosquito(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2UnitStrc* pAttacker = pAiParam->pTarget;
@@ -2206,7 +2206,7 @@ uint32_t __fastcall IsSpecificMonsterAlive(D2UnitStrc * pUnit, D2UnitFindArgStrc
     return 1;
 }
 
-// Per-frame primary AI for the Will-o-Wisp / Burning Soul monster, driven by a state machine in pMonsterAiGeneral->nArgs[0] plus a large hardcoded table of per-state X/Y move offsets (local_218). State 4: locates the group of 4-5 sibling wisps via FindAllMatchingUnitsInNeighboredRooms and synchronizes their AI args/timers so they teleport-strike in formation. Other states drive approach (CommandWalkToUnit), random offset moves, blink/skill casts at offset positions (CommandSkillAtPosition skill 7), and end-of-behavior transitions (CalledOnEndAiFunction1). On a successful melee window against a live player it attaches a timed mana-burn/magic stat (UNITSTAT_item_magicbonus) curse with a SetEvent timeout. Reschedules itself with PlanNextAiMove on a 0x151/0x43-frame cadence. Server-side AI think; no return.
+// Per-frame primary AI for the Will-o-Wisp / Burning Soul monster, driven by a state machine in pMonsterAiGeneral->nArgs[0] plus a large hardcoded table of per-state X/Y move offsets (anFormationPos / anFormationStrike). State 4: locates the group of 4-5 sibling wisps via FindAllMatchingUnitsInNeighboredRooms and synchronizes their AI args/timers so they teleport-strike in formation. Other states drive approach (CommandWalkToUnit), random offset moves, blink/skill casts at offset positions (CommandSkillAtPosition skill 7), and end-of-behavior transitions (CalledOnEndAiFunction1). On a successful melee window against a live player it attaches a timed mana-burn/magic stat (UNITSTAT_item_magicbonus) curse with a SetEvent timeout. Reschedules itself with PlanNextAiMove on a 0x151/0x43-frame cadence. Server-side AI think; no return.
 // 1.14d mac: 00291e67
 void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int32_t bEngagedInCombat = pAiParam->bEngagedInCombat;
@@ -2215,7 +2215,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2SeedStrc* pSeed = &pUnit->sSeed;
 
-    // Formation slots around the target, per formation (dwArg0 - 6) and wisp (dwArg2 - 1): where to stand, then where to strike.
+    // Formation slots around the target, per formation (nArgs[0] - 6) and wisp (nArgs[2] - 1): where to stand, then where to strike.
     int anFormationPos[7][4][2] = {
       { { -10, -3 }, { 1, -5 }, { 6, 0 }, { 4, 10 } },
       { { -9, -2 }, { -6, -11 }, { -2, -5 }, { 6, 1 } },
@@ -2234,7 +2234,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
       { { -8, -11 }, { -2, -6 }, { -2, -6 }, { -13, -6 } },
       { { -8, 1 }, { 1, -6 }, { 6, 9 }, { 0, 0 } },
     };
-    // The five-wisp circle (dwArg0 == 5).
+    // The five-wisp circle (nArgs[0] == 5).
     int anCirclePos[5][2] = { { -5, -5 }, { 3, -5 }, { 6, 3 }, { 3, 6 }, { -5, 3 } };
     int anCircleStrike[5][2] = { { 6, 3 }, { 3, 6 }, { -5, 3 }, { -5, -5 }, { 3, -5 } };
 
@@ -2567,7 +2567,7 @@ void __fastcall ThinkArach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
     return;
 }
 
-// ThornHulk ranged-burst AI tick (Function1 slot). If not engaged or no target, resets dwArg0 and flees. When engaged: if dwArg0 >= 1, fires Skill1 (thorn volley) immediately and decrements burst counter; on last burst resets dwArg1=3. If dwArg0 < 1, rolls RNG: above flee-threshold flees or uses SetCombatStateAndApproachTarget; below threshold and dwArg1 > 0 walks toward target; otherwise fires Skill1 and sets dwArg0 to the per-difficulty burst count (MonStats offset -0x12). Schedules RestartAiThink after animation end timer.
+// ThornHulk ranged-burst AI tick (Function1 slot). If not engaged or no target, resets nArgs[0] and flees. When engaged: if nArgs[0] >= 1, fires Skill1 (thorn volley) immediately and decrements burst counter; on last burst resets nArgs[1]=3. If nArgs[0] < 1, rolls RNG: above flee-threshold flees or uses SetCombatStateAndApproachTarget; below threshold and nArgs[1] > 0 walks toward target; otherwise fires Skill1 and sets nArgs[0] to the per-difficulty burst count (MonStats offset -0x12). Schedules RestartAiThink after animation end timer.
 // 1.14d mac: 00292ffe
 void __fastcall ThinkThornHulk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     uint32_t nRoll;
@@ -2632,7 +2632,7 @@ void __fastcall ThinkThornHulk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
     }
 }
 
-// Vampire-type monster AI tick. Reads target/distance/engagement from pAiParam and a per-difficulty MonStats flag word (skill availability bits 1/2/4). Maintains a skill-cooldown counter (dwArg2) and a phase/state in dwArg0 (1=normal, 2=fleeing/low-life). Finds a nearby secondary target (FindTargetAndDistance) for the vampiric special. Branches on whether it's attacking and on life percentage: at low life enters flee state and walks away; when engaged it rolls the seed to decide between melee (CalledOnEndAiFunction1), retreat/approach (SetCombatStateAndApproachTarget / WalkTowardsUnitOffset / CommandWalkToUnit) and casting one of skills 1-4 (UnitCastSkill, gated by RNG chances and ranges read from the MonStats AI-param shorts). Falls through to PlanNextAiMove when no action triggers.
+// Vampire-type monster AI tick. Reads target/distance/engagement from pAiParam and a per-difficulty MonStats flag word (skill availability bits 1/2/4). Maintains a skill-cooldown counter (nArgs[2]) and a phase/state in nArgs[0] (1=normal, 2=fleeing/low-life). Finds a nearby secondary target (FindTargetAndDistance) for the vampiric special. Branches on whether it's attacking and on life percentage: at low life enters flee state and walks away; when engaged it rolls the seed to decide between melee (CalledOnEndAiFunction1), retreat/approach (SetCombatStateAndApproachTarget / WalkTowardsUnitOffset / CommandWalkToUnit) and casting one of skills 1-4 (UnitCastSkill, gated by RNG chances and ranges read from the MonStats AI-param shorts). Falls through to PlanNextAiMove when no action triggers.
 // 1.14d mac: 00293314
 void __fastcall ThinkVampire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int32_t nDistanceToTarget = pAiParam->nDistanceToTarget;
@@ -3385,7 +3385,7 @@ void __fastcall ThinkMaggotLarva(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
     return;
 }
 
-// Pin Head (Death Mauler) AI decision tick. Out of combat: resets dwArg0 flag, RNG decides between walking toward target or idling. In combat with dwArg0 already set: RNG to idle (PlanNextAiMove). Otherwise sets dwArg0=1 and RNG-selects between Skill1, Skill2, or melee (CalledOnEndAiFunction1 mode 4) using cascading difficulty-scaled thresholds. dwArg0 prevents immediate skill re-cast.
+// Pin Head (Death Mauler) AI decision tick. Out of combat: resets nArgs[0] flag, RNG decides between walking toward target or idling. In combat with nArgs[0] already set: RNG to idle (PlanNextAiMove). Otherwise sets nArgs[0]=1 and RNG-selects between Skill1, Skill2, or melee (CalledOnEndAiFunction1 mode 4) using cascading difficulty-scaled thresholds. nArgs[0] prevents immediate skill re-cast.
 // 1.14d mac: 002954b4
 void __fastcall ThinkPinHead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     uint32_t sNewSeed;
@@ -3470,7 +3470,7 @@ void __fastcall InitSpawnTimerInit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     pAiGeneral->nArgs[1] = 0;
 }
 
-// Foul Crow Nest AI tick (stationary spawner). If target is beyond 20 tiles, idles. If spawn count (dwArg1) has hit the difficulty-scaled cap, sets UNITFLAG_NOTC and issues a null skill command. Otherwise, if Skill1 is valid and enough frames have elapsed since last spawn (dwArg0 tracks game frame), checks CanSpawnMonsterAt at the nest's position; if space is available, increments dwArg1 and casts Skill1 to spawn a Foul Crow. Falls through to randomized idle delay.
+// Foul Crow Nest AI tick (stationary spawner). If target is beyond 20 tiles, idles. If spawn count (nArgs[1]) has hit the difficulty-scaled cap, sets UNITFLAG_NOTC and issues a null skill command. Otherwise, if Skill1 is valid and enough frames have elapsed since last spawn (nArgs[0] tracks game frame), checks CanSpawnMonsterAt at the nest's position; if space is available, increments nArgs[1] and casts Skill1 to spawn a Foul Crow. Falls through to randomized idle delay.
 // 1.14d mac: 002957ff
 void __fastcall ThinkFoulCrowNest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2UnitStrc* pAttacker = pAiParam->pTarget;
@@ -3563,7 +3563,7 @@ void __fastcall ThinkDuriel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
     return;
 }
 
-// Sarcophagus AI tick (stationary mummy spawner). If target is beyond 25 tiles, idles. If spawn count (dwArg1) exceeds the difficulty-scaled cap, sets UNITFLAG_NOTC and issues null skill. Otherwise waits for spawn cooldown (dwArg0 = last frame), checks CanSpawnMonsterAt at its position; if valid, increments dwArg1, records current frame in dwArg0, and casts Skill1 to spawn a Mummy. Falls through to randomized idle delay. Nearly identical in structure to FoulCrowNest but with a larger spawn range check (0xE4 vs 0xCE).
+// Sarcophagus AI tick (stationary mummy spawner). If target is beyond 25 tiles, idles. If spawn count (nArgs[1]) exceeds the difficulty-scaled cap, sets UNITFLAG_NOTC and issues null skill. Otherwise waits for spawn cooldown (nArgs[0] = last frame), checks CanSpawnMonsterAt at its position; if valid, increments nArgs[1], records current frame in nArgs[0], and casts Skill1 to spawn a Mummy. Falls through to randomized idle delay. Nearly identical in structure to FoulCrowNest but with a larger spawn range check (0xE4 vs 0xCE).
 // 1.14d mac: 00295cc6
 void __fastcall ThinkSarcophagus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2UnitStrc* pAttacker = pAiParam->pTarget;
@@ -3888,7 +3888,7 @@ D2UnitStrc * __fastcall ZakarumPriestFindWoundedAllyCallback(::SGAMEDATA * pGame
     return 0;
 }
 
-// Per-think server AI for a Zakarum priest/caster monster (__fastcall: pGame, pUnit, pAiParam). When engaged or attacking and below ~33% life, casts Skill3 (a self-defense/blink skill) at a position reflected away from the target (doubling/quadrupling the target-to-self vector), gated by a difficulty-scaled cooldown in AiGeneral->nArgs[0] and validated by CheckSkillAtPosition. In combat it may also roll to disengage (CalledOnEndAiFunction1). Scans for a wounded ally hydra/golem via ForEach+MONSTERAI_FindWoundedHydraGolem and casts Skill1 (heal/buff) on it by chance. Then, depending on whether a wall blocks line to the target (CollisionWithWall), rolls difficulty-indexed MonStats chances to cast Skill4 or Skill2 (each with its own AiGeneral cooldown dwArg1/dwArg2), else SetCombatStateAndApproachTarget or PlanNextAiMove. All probabilities use the per-unit seed LCG.
+// Per-think server AI for a Zakarum priest/caster monster (__fastcall: pGame, pUnit, pAiParam). When engaged or attacking and below ~33% life, casts Skill3 (a self-defense/blink skill) at a position reflected away from the target (doubling/quadrupling the target-to-self vector), gated by a difficulty-scaled cooldown in AiGeneral->nArgs[0] and validated by CheckSkillAtPosition. In combat it may also roll to disengage (CalledOnEndAiFunction1). Scans for a wounded ally hydra/golem via ForEach+MONSTERAI_FindWoundedHydraGolem and casts Skill1 (heal/buff) on it by chance. Then, depending on whether a wall blocks line to the target (CollisionWithWall), rolls difficulty-indexed MonStats chances to cast Skill4 or Skill2 (each with its own AiGeneral cooldown nArgs[1]/nArgs[2]), else SetCombatStateAndApproachTarget or PlanNextAiMove. All probabilities use the per-unit seed LCG.
 // Takes the address of a function whose signature changed in the 1167 issue batch.
 // 1.14d mac: 002967ca
 void __fastcall ThinkZakarumPriest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
@@ -4062,7 +4062,7 @@ D2UnitStrc * __fastcall DecideMephistoAlternateTarget(::SGAMEDATA * pGame, D2Uni
     return fallback;
 }
 
-// Server-side primary AI think function for the Mephisto act boss. Reads its AI state (dwArg0/1/2 in the D2AiGeneralStrc passed via pAiParam) plus current life%, distance to target and difficulty to pick the next action: melee, teleport-on-collision/range, or weighted-random cast among MonStats Skill1..6 (Sk*mode). Uses the unit RNG seed for all rolls. Mutates dwArg0 (skill-rotation counter), dwArg1 (sub-phase) and dwArg2 (next skill-state); issues moves/casts and schedules the next think via PlanNextAiMove. No return value.
+// Server-side primary AI think function for the Mephisto act boss. Reads its AI state (nArgs[0..2] in the D2AiGeneralStrc passed via pAiParam) plus current life%, distance to target and difficulty to pick the next action: melee, teleport-on-collision/range, or weighted-random cast among MonStats Skill1..6 (Sk*mode). Uses the unit RNG seed for all rolls. Mutates nArgs[0] (skill-rotation counter), nArgs[1] (sub-phase) and nArgs[2] (next skill-state); issues moves/casts and schedules the next think via PlanNextAiMove. No return value.
 // 1.14d mac: 00296f68
 void __fastcall ThinkMephisto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int32_t nDistanceToTarget = pAiParam->nDistanceToTarget;
@@ -4328,7 +4328,7 @@ void __fastcall ThinkSecondaryFrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     RestartAiThink(pGame, pUnit, 1);
 }
 
-// Per-tick AI #1 for the Frog Demon / Swamp Dweller monster family (server-side). Driven by D2AiParamStrc (target, distance, MonStatsTxt). Uses pMonsterAiGeneral->nArgs[2] as a state machine: state 0 picks an opening attack (casts Skill1 spit at range >0xC, or attempts to shrink collision and reposition for Skill2/burrow), state 1 handles the burrow/Skill2 cast (re-checking distance and ShrinkCollisionSize), and the remaining branch runs the engaged-combat melee/leap decision tree, rolling UnitGetModuloFromSeed against MonStats.TreasureClass-relative AI parameter words to choose walk-to-target, approach (modes 3/4), or end the attack. Side effects: casts skills, schedules next think via RestartAiThink/PlanNextAiMove, mutates dwArg1/dwArg2. No return.
+// Per-tick AI #1 for the Frog Demon / Swamp Dweller monster family (server-side). Driven by D2AiParamStrc (target, distance, MonStatsTxt). Uses pMonsterAiGeneral->nArgs[2] as a state machine: state 0 picks an opening attack (casts Skill1 spit at range >0xC, or attempts to shrink collision and reposition for Skill2/burrow), state 1 handles the burrow/Skill2 cast (re-checking distance and ShrinkCollisionSize), and the remaining branch runs the engaged-combat melee/leap decision tree, rolling UnitGetModuloFromSeed against MonStats.TreasureClass-relative AI parameter words to choose walk-to-target, approach (modes 3/4), or end the attack. Side effects: casts skills, schedules next think via RestartAiThink/PlanNextAiMove, mutates nArgs[1]/nArgs[2]. No return.
 // 1.14d mac: 0029782a
 void __fastcall ThinkFrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -4432,7 +4432,7 @@ void __fastcall ThinkFrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
     CommandWalkToUnitMinStep(pGame, pUnit, pTarget, 4);
 }
 
-// Server-side per-tick AI mode-1 routine for the Summoner (A2Q6 boss). On first run invokes AICallbackSummoner (quest hook). Picks between cold/fire attack skills based on the target's cold vs fire resist, advances the monster RNG seed, resolves the target's X/Y (static or dynamic path), and via per-difficulty MonStats AI columns rolls to cast Skill1..Skill5 (UnitCastSkill) with cooldown bookkeeping in pMonsterAiGeneral->nArgs[1]/dwArg2, optionally retargeting via FindTargetAndDistance; falls back to WalkRandomOffset. Side-effecting, no return.
+// Server-side per-tick AI mode-1 routine for the Summoner (A2Q6 boss). On first run invokes AICallbackSummoner (quest hook). Picks between cold/fire attack skills based on the target's cold vs fire resist, advances the monster RNG seed, resolves the target's X/Y (static or dynamic path), and via per-difficulty MonStats AI columns rolls to cast Skill1..Skill5 (UnitCastSkill) with cooldown bookkeeping in pMonsterAiGeneral->nArgs[1]/nArgs[2], optionally retargeting via FindTargetAndDistance; falls back to WalkRandomOffset. Side-effecting, no return.
 // 1.14d mac: 00297d81
 void __fastcall ThinkSummoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -4503,7 +4503,7 @@ void __fastcall ThinkSummoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
     WalkRandomOffset(pGame, pUnit, 4);
 }
 
-// AI combat tick (Function1) for Izual (Act 4 unique). On first call sets dwArg0=1 and broadcasts the Q26 Izual-killed notification to all players. Respects a queued next-move in dwArg1. In melee range: rolls RNG vs MonStats to cast Skill1 (UnitCastSkill) with cooldown tracked in dwArg2, or falls back to melee attack (CalledOnEndAiFunction1 mode 4). Out of melee: rolls for a charge/walk-close move or random walk. dwArg2 throttles skill reuse.
+// AI combat tick (Function1) for Izual (Act 4 unique). On first call sets nArgs[0]=1 and broadcasts the Q26 Izual-killed notification to all players. Respects a queued next-move in nArgs[1]. In melee range: rolls RNG vs MonStats to cast Skill1 (UnitCastSkill) with cooldown tracked in nArgs[2], or falls back to melee attack (CalledOnEndAiFunction1 mode 4). Out of melee: rolls for a charge/walk-close move or random walk. nArgs[2] throttles skill reuse.
 // 1.14d mac: 002981ac
 void __fastcall ThinkIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -4665,7 +4665,7 @@ void __fastcall ThinkUberIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
     PlanNextAiMove(pGame, pUnit, (uint32_t)pMonStats->aidel[pGame->nDifficulty]);
 }
 
-// AI think phase-1 for the Tentacle monster (summoned appendage of Duriel-class bosses). Kills itself if its owner is gone. Has a 40% chance each tick to die when the owner is in Kick animation. Manages a two-state skill cycle (dwArg2 1/2): casts Skill1 when idle or when timer expires and range/combat/owner conditions require it; casts Skill2 (self-buff) when dwArg2==1 and the cooldown has elapsed. Falls back to PlanNextAiMove or CalledOnEndAiFunction1 if no skill fires.
+// AI think phase-1 for the Tentacle monster (summoned appendage of Duriel-class bosses). Kills itself if its owner is gone. Has a 40% chance each tick to die when the owner is in Kick animation. Manages a two-state skill cycle (nArgs[2] 1/2): casts Skill1 when idle or when timer expires and range/combat/owner conditions require it; casts Skill2 (self-buff) when nArgs[2]==1 and the cooldown has elapsed. Falls back to PlanNextAiMove or CalledOnEndAiFunction1 if no skill fires.
 // 1.14d mac: 0029897b
 void __fastcall ThinkTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2SeedStrc* pSeed = &pUnit->sSeed;
@@ -4718,7 +4718,7 @@ void __fastcall ThinkTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
     PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[4][pGame->nDifficulty]);
 }
 
-// Combat AI tick for the Tentacle Head monster (Act 3). Manages a 3-phase attack cycle via dwArg1/dwArg2: phase 0 casts Skill1 (tentacle strike) immediately then enters cooldown; phase 1 waits for cooldown then casts Skill2 (self-buff/anchor) if target is in range or combat engaged; phase 2 re-casts Skill1 after a longer cooldown when target is out of range or a random retreat roll fires. Falls through to CalledOnEndAiFunction1/PlanNextAiMove when neither skill applies.
+// Combat AI tick for the Tentacle Head monster (Act 3). Manages a 3-phase attack cycle via nArgs[1]/nArgs[2]: phase 0 casts Skill1 (tentacle strike) immediately then enters cooldown; phase 1 waits for cooldown then casts Skill2 (self-buff/anchor) if target is in range or combat engaged; phase 2 re-casts Skill1 after a longer cooldown when target is out of range or a random retreat roll fires. Falls through to CalledOnEndAiFunction1/PlanNextAiMove when neither skill applies.
 // 1.14d mac: 00298ce0
 void __fastcall ThinkTentacleHead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int32_t nDistance = pAiParam->nDistanceToTarget;
@@ -4771,7 +4771,7 @@ static D2_FORCEINLINE int GargoyleAbs(int nValue) {
     return nValue < 0 ? -nValue : nValue;
 }
 
-// Monster AI Function1 for a stationary gargoyle-trap monster. If a cooldown is pending (dwArg0>0) it just re-plans for that many frames and clears the cooldown. Otherwise it targets pAiParam->pTarget, computes target vs self tile coords, picks the dominant axis, and faces the target by mapping the direction through the gaGargoyleTrapDirToOctant/gaGargoyleTrapDirRemap lookup tables (SetDirectionAndNewDirection). If the target is within range (not both deltas >5) and within the MonStats range column, and an RNG roll passes, it casts Skill1 (Sk1mode) at the target and sets the next cooldown from the difficulty-indexed MonStats shorts; otherwise re-plans the next think.
+// Monster AI Function1 for a stationary gargoyle-trap monster. If a cooldown is pending (nArgs[0]>0) it just re-plans for that many frames and clears the cooldown. Otherwise it targets pAiParam->pTarget, computes target vs self tile coords, picks the dominant axis, and faces the target by mapping the direction through the gaGargoyleTrapDirToOctant/gaGargoyleTrapDirRemap lookup tables (SetDirectionAndNewDirection). If the target is within range (not both deltas >5) and within the MonStats range column, and an RNG roll passes, it casts Skill1 (Sk1mode) at the target and sets the next cooldown from the difficulty-indexed MonStats shorts; otherwise re-plans the next think.
 // 1.14d mac: 00298fa8
 void __fastcall ThinkGargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     // Static local variables (originally global data)
@@ -5067,7 +5067,7 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     return;
 }
 
-// Sand Maggot Queen AI tick. Periodically spawns larva minions (UNITFLAG_NOXP) near its own position via SpawnMonster using MonStats2 spawn parameters. Uses dwArg0/1/2 in AiGeneralStrc to track phase: arg1=0 burrow/wait, arg1=1 spawn, arg2=1 cooldown. Spawn count ceiling and cooldown duration are difficulty-scaled fields from MonStatsTxt.
+// Sand Maggot Queen AI tick. Periodically spawns larva minions (UNITFLAG_NOXP) near its own position via SpawnMonster using MonStats2 spawn parameters. Uses nArgs[0..2] in AiGeneralStrc to track phase: nArgs[1]=0 burrow/wait, nArgs[1]=1 spawn, nArgs[2]=1 cooldown. Spawn count ceiling and cooldown duration are difficulty-scaled fields from MonStatsTxt.
 // 1.14d mac: 00299a23
 void __fastcall ThinkSandMaggotQueen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     uint32_t nClassId;
@@ -5133,7 +5133,7 @@ BOOL __fastcall CastDirectionalSkillAtTarget(::SGAMEDATA * pGame, D2UnitStrc * p
     return 0;
 }
 
-// Vile Mother (Act-5 demon) AI tick: if spawn count is below the per-difficulty cap and the monster is neutral-aligned, rolls RNG against a spawn-chance threshold; if within range of the max-minion count, casts a directional skill at target and increments dwArg0. If in combat, rolls against an attack-chance threshold to call CalledOnEndAiFunction1 (charge/melee), otherwise plans a delay. If neither condition applies and below spawn cap, rolls to either approach the target or idle for 15 frames.
+// Vile Mother (Act-5 demon) AI tick: if spawn count is below the per-difficulty cap and the monster is neutral-aligned, rolls RNG against a spawn-chance threshold; if within range of the max-minion count, casts a directional skill at target and increments nArgs[0]. If in combat, rolls against an attack-chance threshold to call CalledOnEndAiFunction1 (charge/melee), otherwise plans a delay. If neither condition applies and below spawn cap, rolls to either approach the target or idle for 15 frames.
 // 1.14d mac: 00299e79
 void __fastcall ThinkVileMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int32_t nAlignment;
@@ -5240,7 +5240,7 @@ void __fastcall ThinkVileDog(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
     PlanNextAiMove(pGame, pUnit, 10);
 }
 
-// Server-side per-tick AI mode-1 routine for the Finger Mage / undead-mage monster. Computes a run-speed bonus from MonStats Run/Velocity. Tracks a hit-and-run state in pMonsterAiGeneral->nArgs[0]/dwArg1: when attacking it may retreat, when in retreat state it walks away from the target (with the run-speed bonus applied via ApplyCombatAndMonStats) for a limited number of ticks. Otherwise advances the RNG seed and uses per-difficulty MonStats AI % columns to decide between fleeing (CalledOnEndAiFunction1), approaching, planning a move, or casting Skill1 (e.g. fingermagecurse, gated by StatsGetState) via UnitCastSkill. No return; movement/skill side effects.
+// Server-side per-tick AI mode-1 routine for the Finger Mage / undead-mage monster. Computes a run-speed bonus from MonStats Run/Velocity. Tracks a hit-and-run state in pMonsterAiGeneral->nArgs[0]/nArgs[1]: when attacking it may retreat, when in retreat state it walks away from the target (with the run-speed bonus applied via ApplyCombatAndMonStats) for a limited number of ticks. Otherwise advances the RNG seed and uses per-difficulty MonStats AI % columns to decide between fleeing (CalledOnEndAiFunction1), approaching, planning a move, or casting Skill1 (e.g. fingermagecurse, gated by StatsGetState) via UnitCastSkill. No return; movement/skill side effects.
 // 1.14d mac: 0029a25a
 void __fastcall ThinkFingerMage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2SeedStrc* pSeed = &pUnit->sSeed;
@@ -5359,7 +5359,7 @@ D2UnitStrc * __fastcall FindCorpseForRaising(int pGame, D2UnitStrc * pUnit, D2Un
     return 0;
 }
 
-// Per-think server AI for the Regurgitator/corpse-eater monster (__fastcall: pGame, pUnit, pAiParam). Drives a state machine in AiGeneral->nArgs[0] with dwArg1=target-corpse GUID and dwArg2=approach-attempt counter. State 0/1: scans for a raisable corpse via ForEach+FindCorpseForRaising; if found, walks to it (min-step) -> state 2, or if already close schedules a think -> state 3. State 2: walks toward the swallowed/corpse unit (whose anim mode must be Kick), giving up after 5 attempts. State 3: casts Skill1 (devour/eat-corpse) on the corpse -> state 4. State 4: when out of combat ends the function (CalledOnEndAiFunction1) -> state 5, else closes distance. State 5: a final approach then resets to 0. Fallbacks roll difficulty-indexed MonStats chances to engage/walk/wander. Uses the per-unit seed RNG for rolls.
+// Per-think server AI for the Regurgitator/corpse-eater monster (__fastcall: pGame, pUnit, pAiParam). Drives a state machine in AiGeneral->nArgs[0] with nArgs[1]=target-corpse GUID and nArgs[2]=approach-attempt counter. State 0/1: scans for a raisable corpse via ForEach+FindCorpseForRaising; if found, walks to it (min-step) -> state 2, or if already close schedules a think -> state 3. State 2: walks toward the swallowed/corpse unit (whose anim mode must be Kick), giving up after 5 attempts. State 3: casts Skill1 (devour/eat-corpse) on the corpse -> state 4. State 4: when out of combat ends the function (CalledOnEndAiFunction1) -> state 5, else closes distance. State 5: a final approach then resets to 0. Fallbacks roll difficulty-indexed MonStats chances to engage/walk/wander. Uses the per-unit seed RNG for rolls.
 // 1.14d mac: 0029a74e
 void __fastcall ThinkRegurgitator(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     const BOOL bInCombat = pAiParam->bEngagedInCombat;
@@ -5533,7 +5533,7 @@ void __fastcall ThinkDoomKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     return;
 }
 
-// Server AI tick function for the Abyss Knight monster (Function1 slot). If Skill2 has an aura state and HP% is below the difficulty threshold and the aura is not active, rolls RNG to cast the aura self-buff. If already engaged in combat, rolls to either commit a melee attack (CalledOnEndAiFunction1) or plan next move. Out of combat: arms a cooldown counter (dwArg0) when target enters range, then if Skill1 is available and cooldown is zero, casts Skill1 and resets the cooldown. Decrements dwArg0 each tick. Otherwise rolls RNG to walk/wander or approach the target for melee.
+// Server AI tick function for the Abyss Knight monster (Function1 slot). If Skill2 has an aura state and HP% is below the difficulty threshold and the aura is not active, rolls RNG to cast the aura self-buff. If already engaged in combat, rolls to either commit a melee attack (CalledOnEndAiFunction1) or plan next move. Out of combat: arms a cooldown counter (nArgs[0]) when target enters range, then if Skill1 is available and cooldown is zero, casts Skill1 and resets the cooldown. Decrements nArgs[0] each tick. Otherwise rolls RNG to walk/wander or approach the target for melee.
 // 1.14d mac: 0029adc9
 void __fastcall ThinkAbyssKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2SeedStrc tSeed;
@@ -5787,7 +5787,7 @@ void __fastcall ThinkQuillMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
     PlanNextAiMove(pGame, pUnit, pMonStats->aip[3][pGame->nDifficulty]);
 }
 
-// AI tick function for Evil Hole / Uber-portal spawner monsters. In Neutral mode closes with the target or casts skill 10. In Cast mode casts skill 0xb. In Throw mode (the spawn phase): on each spawn interval reads D2MonStatsTxt timing fields (difficulty-scaled), calls GetSpawnParameters, finds a nearby room, spawns a monster flagged NOXP|NOTC, and for class 0x2c7 (Uber portal) additionally sets STATE_uberminion and overlay 0xca. dwArg0 = next spawn tick, dwArg1 = remaining spawn count.
+// AI tick function for Evil Hole / Uber-portal spawner monsters. In Neutral mode closes with the target or casts skill 10. In Cast mode casts skill 0xb. In Throw mode (the spawn phase): on each spawn interval reads D2MonStatsTxt timing fields (difficulty-scaled), calls GetSpawnParameters, finds a nearby room, spawns a monster flagged NOXP|NOTC, and for class 0x2c7 (Uber portal) additionally sets STATE_uberminion and overlay 0xca. nArgs[0] = next spawn tick, nArgs[1] = remaining spawn count.
 // 1.14d mac: 0029b81d
 void __fastcall ThinkEvilHole(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int32_t nDistance = pAiParam->nDistanceToTarget;

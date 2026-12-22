@@ -108,7 +108,7 @@ void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, struct D2UnitStrc 
 void __fastcall CastLightningUniqueBoltsIfNotGetHit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
 void __fastcall DeathMissileRing(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
 void __fastcall DeathPoisonCloud(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique);
-void __fastcall KillWithMinions(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, void * dwParam);
+void __fastcall KillWithMinions(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, void * pUnused);
 // Passes KillWithMinions by address.
 void __fastcall OnDeathKillOwnerAndMinions(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 void __fastcall UmodAddBaseDamageBonus(::SGAMEDATA * dwUnused1, struct D2UnitStrc * pUnit, uint32_t dwUnused2, int32_t dwUnused3);
@@ -146,7 +146,7 @@ void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit,
 void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique);
 void __fastcall DispatchUModModeStart(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall DispatchUModModeChange(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall DispatchUModEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+void __fastcall DispatchUModEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nUnused, int32_t nUnused2);
 void __fastcall DispatchUModOnAttack(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall DispatchUModDamaged(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMissile);
@@ -168,7 +168,7 @@ void __fastcall RecalculateCombatStats(struct D2UnitStrc * pUnit, int32_t eMode)
 void __fastcall CalcHitCheck(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nToHitBonusExtra, uint32_t dwUnused);
 void __fastcall AttackTarget(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
 void __fastcall SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, struct D2DamageStrc * pDamage);
-// Rolls a critical-hit check for a monster attack using the monster's MonStats Crit percentage. If pnParam[0]==1, the class id in pnParam[1] is valid, and the RNG roll (stored in pnParam[8/9]) is below the Crit threshold, all damage fields in pEvent are doubled and the critical-hit overlay (0x36) is shown on pUnit.
+// Rolls a critical-hit check for a monster attack using the monster's MonStats Crit percentage. If pAttacker is a monster with a valid class id, and the RNG roll (stored in pAttacker->sSeed) is below the Crit threshold, all damage fields in pEvent are doubled and the critical-hit overlay (0x36) is shown on pUnit.
 void __fastcall ApplyDamageCritical(struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, struct D2DamageStrc * pEvent);
 uint8_t __fastcall GetHpPercent128(struct D2UnitStrc * pUnit);
 #endif // D2_MODULE_D2Game

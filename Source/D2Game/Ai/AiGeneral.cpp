@@ -295,7 +295,7 @@ void __fastcall SetCurrentAiCommand(D2UnitStrc * pUnit, int32_t nStepDelta, D2Mo
     pAiGeneral->pCmdCurrent = pAiCmd;
 }
 
-// Searches a monster's AI command ring for a node whose first arg (nCmdArg[0]) matches nParam. Starts from pCmdCurrent->pNext and wraps around. If bSetCurrent is non-zero, advances pCmdCurrent to the found node. Returns the matching D2MonsterAiCmdStrc* or NULL if not found or unit invalid.
+// Searches a monster's AI command ring for a node whose first arg (nCmdArg[0]) matches nCmdArg0. Starts from pCmdCurrent->pNext and wraps around. If bSetCurrent is non-zero, advances pCmdCurrent to the found node. Returns the matching D2MonsterAiCmdStrc* or NULL if not found or unit invalid.
 // 1.14d mac: 001a18c3
 D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(D2UnitStrc * pUnit, int nCmdArg0, int32_t bSetCurrent) {
     D2AiGeneralStrc* pAiGeneral = pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
@@ -358,7 +358,7 @@ D2MapAIStrc * * __stdcall GetMonsterMapAi(D2UnitStrc * pMonster) {
 }
 
 // 1.14d mac: 001a1c58
-void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2UnitType eOwnerType, int32_t nParam, BOOL bTransferBoss) {
+void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2UnitType eOwnerType, int32_t bIsLeader, BOOL bTransferBoss) {
     if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -367,7 +367,7 @@ void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32
     if (bTransferBoss) {
       Monster::AI::SetUnsetAiFlag(pAiGeneral, 2, 1);
     }
-    if (nParam) {
+    if (bIsLeader) {
       Monster::AI::SetUnsetAiFlag(pAiGeneral, 1, 1);
     }
 
@@ -622,7 +622,7 @@ void __fastcall GetAndRemoveMinionList(D2UnitStrc * pUnit, int * pOwnerId, eD2Un
 }
 
 // 1.14d mac: 001a208c
-void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnitGUID, eD2UnitType eUnitType, int32_t nParam, BOOL bTransferBoss, D2MonsterDataMinionList * pMinionList) {
+void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnitGUID, eD2UnitType eUnitType, int32_t bIsLeader, BOOL bTransferBoss, D2MonsterDataMinionList * pMinionList) {
     // codegen-chosen: the type test through a null-guarded temporary
     const int nUnitType = !pUnit ? UNIT_COUNT : pUnit->eUnitType;
     if (nUnitType != UNIT_MONSTER) {
@@ -631,7 +631,7 @@ void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32
 
     D2AiGeneralStrc* pAiGeneral = GetAiGeneralFromMonsterInline(pUnit);
     ClearMinionList(pGame, pAiGeneral->pMinionList);
-    AssignMinionOwner(pGame, pUnit, nUnitGUID, eUnitType, nParam, bTransferBoss);
+    AssignMinionOwner(pGame, pUnit, nUnitGUID, eUnitType, bIsLeader, bTransferBoss);
     pAiGeneral->pMinionList = pMinionList;
 }
 

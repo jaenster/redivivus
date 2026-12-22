@@ -55,7 +55,7 @@ void __fastcall IncreaseMonsterSpawnCount(struct D2MonsterRegionStrc * * ppMonst
 void __fastcall DecreaseMonsterSpawnCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct D2UnitStrc * pUnit, int32_t nPrevMode, int32_t nCurrMode);
 void __fastcall IncreaseMonKillCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct D2UnitStrc * pUnit);
 void __fastcall DecreaseMonKillCount(struct D2MonsterRegionStrc * * ppMonsterRegion, struct D2UnitStrc * pUnit);
-void __fastcall UpdateMonsterRegion(struct D2MonsterRegionStrc * * ppMonsterRegion, eD2LevelId eLevel, eD2LevelId eLevel2, int32_t nMonFlags, BOOL bIsDead, int32_t nParam, struct D2UnitStrc * pUnit);
+void __fastcall UpdateMonsterRegion(struct D2MonsterRegionStrc * * ppMonsterRegion, eD2LevelId eLevel, eD2LevelId eLevel2, int32_t nMonFlags, BOOL bIsDead, int32_t bIsSummoner, struct D2UnitStrc * pUnit);
 #endif // D2_MODULE_D2Game
 // 1 internal function (defined in .cpp)
 

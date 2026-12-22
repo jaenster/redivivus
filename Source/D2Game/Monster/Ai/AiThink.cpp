@@ -250,8 +250,8 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
-uint32_t __fastcall ReturnFirstArgument2(uint32_t * pdwParam) {
-    return *pdwParam;
+uint32_t __fastcall ReturnFirstArgument2(uint32_t * pdwValue) {
+    return *pdwValue;
 }
 
 // Returns the squared Euclidean distance between two units' world positions. Reads static path coords for objects/items (unit types 2, 4-5) and dynamic path coords for monsters/players. Used by monster AI range checks.
@@ -302,31 +302,31 @@ D2UnitStrc * __fastcall FindClosestAllyOfSameType(int nUnusedCtx, D2UnitStrc * p
 }
 
 // 1.14d mac: 001a449c
-uint32_t __fastcall ReturnFirstArgument(uint32_t * pdwParam) {
-    return *pdwParam;
+uint32_t __fastcall ReturnFirstArgument(uint32_t * pdwValue) {
+    return *pdwValue;
 }
 
 // 1.14d mac: 001a44a6
-void __fastcall SetArgsIfNotNeg0x29a(D2AiGeneralStrc * pMonsterAi, int32_t dwArg0, int32_t dwArg1, int32_t dwArg2) {
+void __fastcall SetArgsIfNotNeg0x29a(D2AiGeneralStrc * pMonsterAi, int32_t nFirstArg, int32_t nSecondArg, int32_t nThirdArg) {
     if (!pMonsterAi) {
       return;
     }
-    if (dwArg0 != -0x29a) {
-      pMonsterAi->nArgs[0] = dwArg0;
+    if (nFirstArg != -0x29a) {
+      pMonsterAi->nArgs[0] = nFirstArg;
     }
-    if (dwArg1 != -0x29a) {
-      pMonsterAi->nArgs[1] = dwArg1;
+    if (nSecondArg != -0x29a) {
+      pMonsterAi->nArgs[1] = nSecondArg;
     }
-    if (dwArg2 == -0x29a) {
+    if (nThirdArg == -0x29a) {
       return;
     }
 
-    pMonsterAi->nArgs[2] = dwArg2;
+    pMonsterAi->nArgs[2] = nThirdArg;
 }
 
 // EDX pMonStatsTxtRecord: callers pass MonStatsGetLine(pUnit->dwClassId); not read here.
 // 1.14d mac: 001a44dc
-uint32_t __fastcall CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStatsTxtRecord, int32_t nAiSpecialState, int32_t nParam) {
+uint32_t __fastcall CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStatsTxtRecord, int32_t nAiSpecialState, int32_t bBlockSuperUnique) {
     uint32_t bCanSwitch;
     if (!nAiSpecialState) {
       return 1;
@@ -334,7 +334,7 @@ uint32_t __fastcall CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStatsTxt
     if (nAiSpecialState != 10 && nAiSpecialState != 0xb && nAiSpecialState != 0xc) {
       return 1;
     }
-    if (nParam) {
+    if (bBlockSuperUnique) {
       bCanSwitch = Monsters::CheckMonsterType(pUnit, 2);
       if (bCanSwitch) {
         return 0;
@@ -349,7 +349,7 @@ uint32_t __fastcall CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStatsTxt
     return bCanSwitch;
 }
 
-// Assigns or switches the active AI function for a monster unit. Validates pGame/pUnit/pMonsterAiGeneral and that nFunctionId < 0x12. If the monster is in STATE_uninterruptable, halts with an error. If the current fpFunction differs from the table entry or there is no secondary function, resets dwArg0/1/2, calls ResetAiGeneralStrc, looks up the new AI entry, runs its fpInit initializer (populating a scratch D2AiParamStrc), then sets fpFunction to fpMain (or AI_Function1_Idle if null). If a valid secondary function exists, installs it instead without reinitializing.
+// Assigns or switches the active AI function for a monster unit. Validates pGame/pUnit/pMonsterAiGeneral and that nFunctionId < 0x12. If the monster is in STATE_uninterruptable, halts with an error. If the current fpFunction differs from the table entry or there is no secondary function, resets nArgs[0..2], calls ResetAiGeneralStrc, looks up the new AI entry, runs its fpInit initializer (populating a scratch D2AiParamStrc), then sets fpFunction to fpMain (or AI_Function1_Idle if null). If a valid secondary function exists, installs it instead without reinitializing.
 // 1.14d mac: 001a41b8
 void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t nFunctionId) {
     if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
@@ -525,7 +525,7 @@ BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, D2UnitS
     return 0;
 }
 
-// Decides whether a boss monster should emergency-teleport. Returns 1 and triggers teleport if: unit is alive, AI flag 0x20 is set, a 40% seed roll passes, and either HP is below 30% or the monster is melee-type with its dwArg5 threshold exceeded — and a 15% secondary roll hits. Finds a valid non-town spawn position; if HP &lt; 30% and a 25% roll hits and STATE_preventheal is absent, heals the boss by level*256 HP (capped at max). Casts SKILL_MonTeleport to the new position. Returns 0 if any check fails.
+// Decides whether a boss monster should emergency-teleport. Returns 1 and triggers teleport if: unit is alive, AI flag 0x20 is set, a 40% seed roll passes, and either HP is below 30% or the monster is melee-type with nDistanceToTarget below 10 — and a 15% secondary roll hits. Finds a valid non-town spawn position; if HP &lt; 30% and a 25% roll hits and STATE_preventheal is absent, heals the boss by level*256 HP (capped at max). Casts SKILL_MonTeleport to the new position. Returns 0 if any check fails.
 // 1.14d mac: 001a4a78
 BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiGeneral) {
     if (UnitIsDead(pUnit)) {
@@ -1789,7 +1789,7 @@ uint32_t __fastcall AiDecideTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 // 4. Execute AI function pointer from MonStatsEx.pAiGeneral->fpFunction
 // Called every frame by EndOfFrameAiDispatch for active monsters
 // 1.14d mac: 001a5023
-void __fastcall ExecuteAiFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall ExecuteAiFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnused, int32_t nUnused2) {
     D2AiParamStrc aiParam;
     memset(&aiParam, 0, sizeof(aiParam));
     aiParam.pMonsterAiGeneral = Ai::AiGeneral::GetAiGeneralFromUnitInline(pUnit);
