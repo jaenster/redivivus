@@ -2084,7 +2084,7 @@ void __stdcall InvokeFormatSpecificCleanup(DC6 * pDC6, BYTE * pPaletteRemap) {
     }
 }
 
-void __stdcall DrawCelFrame(D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nDstHeight, uint32_t nDstPitch, BYTE * pRenderArg1, BYTE * pRenderArg2, BYTE * pPalette) {
+void __stdcall DrawCelFrame(D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nDstHeight, uint32_t nDstPitch, BYTE * pShadeTable, BYTE * pBlendTable, BYTE * pPalette) {
     DC6* pDC6 = pGfxData->pDC6;
     if (pDC6) {
       if (pDC6->nVersion != 6) {
@@ -2141,7 +2141,7 @@ void __stdcall DrawCelFrame(D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nD
       exit(-1);
     }
 
-    pfnDraw((uint8_t*)pBlock, pDst, nDrawX, nClipLeft, nClipRight, nDstPitch, nSkippedRows, nHeight, pRenderArg1, pRenderArg2, pPalette);
+    pfnDraw((uint8_t*)pBlock, pDst, nDrawX, nClipLeft, nClipRight, nDstPitch, nSkippedRows, nHeight, pShadeTable, pBlendTable, pPalette);
 }
 
 BOOL __stdcall CopyCelDataToBuffer(DC6 * pDC6, int32_t nDirection, int32_t nFrame, void * pDstBuffer) {
@@ -2644,8 +2644,8 @@ int __fastcall BitStreamGetBitPosition(D2CodecBitStateStrc * pBitState) {
 }
 
 void __stdcall GfxInitGlobalCriticalSection() {
-    LONG nTmp = InterlockedIncrement(&lpAddend_008f03e4);
-    if (nTmp != 1) {
+    LONG nRefCount = InterlockedIncrement(&lpAddend_008f03e4);
+    if (nRefCount != 1) {
       return;
     }
 
@@ -2653,8 +2653,8 @@ void __stdcall GfxInitGlobalCriticalSection() {
 }
 
 void __stdcall GfxFreeGlobalCriticalSection() {
-    LONG nTmp = InterlockedDecrement(&lpAddend_008f03e4);
-    if (nTmp) {
+    LONG nRefCount = InterlockedDecrement(&lpAddend_008f03e4);
+    if (nRefCount) {
       return;
     }
 

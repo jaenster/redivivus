@@ -55,7 +55,7 @@ D2TileLibraryHashStrc * __stdcall AllocHashTable() {
 
 // 1.14d mac: 00131244
 void __fastcall FreeHashTable(D2TileLibraryHashStrc * pHashTable) {
-    D2TileLibraryHashRefStrc* pMemoryToFree_00;
+    D2TileLibraryHashRefStrc* pRef;
     D2TileLibraryHashRefStrc* pNextChainNode;
     D2TileLibraryHashNodeStrc* pNextEntry;
     if (!pHashTable) {
@@ -68,11 +68,11 @@ void __fastcall FreeHashTable(D2TileLibraryHashStrc * pHashTable) {
       pMemoryToFree = pHashTable->pNodes[iBucket];
       while (pMemoryToFree) {
         pNextEntry = pMemoryToFree->pNext;
-        pMemoryToFree_00 = pMemoryToFree->pRef;
-        while (pMemoryToFree_00) {
-          pNextChainNode = pMemoryToFree_00->pNext;
-          D2_FREE_AT(pMemoryToFree_00, ".\\SRC\\FindTiles.cpp", 0x4c);
-          pMemoryToFree_00 = pNextChainNode;
+        pRef = pMemoryToFree->pRef;
+        while (pRef) {
+          pNextChainNode = pRef->pNext;
+          D2_FREE_AT(pRef, ".\\SRC\\FindTiles.cpp", 0x4c);
+          pRef = pNextChainNode;
         }
 
         pMemoryToFree->pRef = 0;
