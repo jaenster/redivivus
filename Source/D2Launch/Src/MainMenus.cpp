@@ -4307,36 +4307,36 @@ BOOL __stdcall GetMainMenuUIActive() {
 void __stdcall ImageLoadPredefinedImages() {
     char szPathBuffer[260];
     char* szFormatString;
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\blizno", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\blizno", "DATA\\GLOBAL");
     DC6_FrontEnd_blizno = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     if (bIsExpansion) {
       szFormatString = "%s\\UI\\FrontEnd\\trademarkscreenEXP";
       wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\trademarkscreenEXP", "DATA\\GLOBAL");
     } else {
-      /* LPCSTR param_2 for wsprintfA */ szFormatString = "%s\\UI\\FrontEnd\\trademark";
+      szFormatString = "%s\\UI\\FrontEnd\\trademark";
       wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\trademark", "DATA\\GLOBAL");
     }
 
     DC6_FrontEnd_trademark = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\UI\\CURSOR\\ohand", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\UI\\CURSOR\\ohand", "DATA\\GLOBAL");
     DC6_CURSOR_ohand = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\Diablo2", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\Diablo2", "DATA\\GLOBAL");
     DC6_FrontEnd_Diablo2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\D2logoBlackLeft", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\D2logoBlackLeft", "DATA\\GLOBAL");
     DC6_FrontEnd_D2logoBlackLeft = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\D2logoFireLeft", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\D2logoFireLeft", "DATA\\GLOBAL");
     DC6_FrontEnd_D2logoFireLeft = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\D2logoBlackRight", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\D2logoBlackRight", "DATA\\GLOBAL");
     DC6_FrontEnd_D2logoBlackRight = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\D2logoFireRight", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\D2logoFireRight", "DATA\\GLOBAL");
     DC6_FrontEnd_D2logoFireRight = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     bIsExpansion = Fog::D2CheckExpansionGame();
     if (bIsExpansion) {
       szFormatString = "%s\\ui\\FrontEnd\\gameselectscreenEXP";
       wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\gameselectscreenEXP", "DATA\\GLOBAL");
     } else {
-      /* LPCSTR param_2 for wsprintfA */ szFormatString = "%s\\ui\\FrontEnd\\TitleScreen";
+      szFormatString = "%s\\ui\\FrontEnd\\TitleScreen";
       wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\TitleScreen", "DATA\\GLOBAL");
     }
 
@@ -4346,81 +4346,81 @@ void __stdcall ImageLoadPredefinedImages() {
       szFormatString = "%s\\ui\\CharSelect\\creditsbckgexpand";
       wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\creditsbckgexpand", "DATA\\GLOBAL");
     } else {
-      /* LPCSTR param_2 for wsprintfA */ szFormatString = "%s\\ui\\CharSelect\\creditsbckg";
+      szFormatString = "%s\\ui\\CharSelect\\creditsbckg";
       wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\creditsbckg", "DATA\\GLOBAL");
     }
 
     DC6_CharSelect_creditsbckg = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\WideButtonBlank", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\WideButtonBlank", "DATA\\GLOBAL");
     DC6_FrontEnd_WideButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\WideButtonBlank02", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\WideButtonBlank02", "DATA\\GLOBAL");
     DC6_FrontEnd_WideButtonBlank02 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\NarrowButtonBlank", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\NarrowButtonBlank", "DATA\\GLOBAL");
     DC6_FrontEnd_NarrowButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\GWListBox", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\GWListBox", "DATA\\GLOBAL");
     DC6_FrontEnd_GWListBox = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     bIsExpansion = Fog::D2CheckExpansionGame();
     if (bIsExpansion) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\Realmselectbutton", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\Realmselectbutton", "DATA\\GLOBAL");
       DC6_CharSelect_Realmselectbutton = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\TallButtonBlank", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\TallButtonBlank", "DATA\\GLOBAL");
       DC6_CharSelect_TallButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\characterselectscreenEXP", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\characterselectscreenEXP", "DATA\\GLOBAL");
       DC6_CharSelect__characterselectscreenEXP = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\CinematicsSelectionEXP", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\CinematicsSelectionEXP", "DATA\\GLOBAL");
       DC6_FrontEnd_CinematicsSelectionEXP = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\MediumButtonBlank", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\MediumButtonBlank", "DATA\\GLOBAL");
     DC6_FrontEnd_MediumButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\ShortButtonBlank", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\ShortButtonBlank", "DATA\\GLOBAL");
     DC6_CharSelect_ShortButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\textbox2", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\textbox2", "DATA\\GLOBAL");
     DC6_FrontEnd_textbox2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\3WideButtonBlank", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\3WideButtonBlank", "DATA\\GLOBAL");
     DC6_FrontEnd_3WideButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\TermsofUseBckg", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\TermsofUseBckg", "DATA\\GLOBAL");
     DC6_FrontEnd_TermsofUseBckg = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\charselectbckg", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\charselectbckg", "DATA\\GLOBAL");
     DC6_CharSelect_charselectbckg = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\DifficultyLevels", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\DifficultyLevels", "DATA\\GLOBAL");
     DC6_CharSelect_DifficultyLevels = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\CinematicsSelection", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\CinematicsSelection", "DATA\\GLOBAL");
     DC6_FrontEnd_CinematicsSelection = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\charselectbox", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\charselectbox", "DATA\\GLOBAL");
     DC6_CharSelect_charselectbox = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\charselectboxgrey", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\charselectboxgrey", "DATA\\GLOBAL");
     DC6_CharSelect_charselectboxgrey = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\CreateNewCharImage", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\CreateNewCharImage", "DATA\\GLOBAL");
     DC6_CharSelect_CreateNewCharImage = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpOK", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpOK", "DATA\\GLOBAL");
     DC6_FrontEnd_PopUpOK = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUp_340x224", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUp_340x224", "DATA\\GLOBAL");
     DC6_FrontEnd_PopUp_340x224 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpWide", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpWide", "DATA\\GLOBAL");
     DC6_FrontEnd_PopUpWide = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpLargest", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpLargest", "DATA\\GLOBAL");
     DC6_FrontEnd_PopUpLargest = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\TileableDialog", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\TileableDialog", "DATA\\GLOBAL");
     DC6_FrontEnd_TileableDialog = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpOK2", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpOK2", "DATA\\GLOBAL");
     DC6_FrontEnd_PopUpOK2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpOKCancel", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpOKCancel", "DATA\\GLOBAL");
     DC6_FrontEnd_PopUpOKCancel = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpOKCancel2", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\PopUpOKCancel2", "DATA\\GLOBAL");
     DC6_FrontEnd_PopUpOKCancel2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\OkCancelButtonBlank", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\OkCancelButtonBlank", "DATA\\GLOBAL");
     DC6_FrontEnd_OkCancelButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\CancelButtonBlank", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\CancelButtonBlank", "DATA\\GLOBAL");
     DC6_FrontEnd_CancelButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\selectchararrows", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\selectchararrows", "DATA\\GLOBAL");
     DC6_CharSelect_selectchararrows = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     bIsExpansion = Fog::D2CheckExpansionGame();
     if (bIsExpansion) {
       szFormatString = "%s\\ui\\CharSelect\\Realmselect";
       wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\Realmselect", "DATA\\GLOBAL");
     } else {
-      /* LPCSTR param_2 for wsprintfA */ szFormatString = "%s\\ui\\FrontEnd\\CurRealm";
+      szFormatString = "%s\\ui\\FrontEnd\\CurRealm";
       wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\CurRealm", "DATA\\GLOBAL");
     }
 
@@ -4430,14 +4430,14 @@ void __stdcall ImageLoadPredefinedImages() {
       szFormatString = "%s\\ui\\CharSelect\\RealmSelectbuttonthin";
       wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\RealmSelectbuttonthin", "DATA\\GLOBAL");
     } else {
-      /* LPCSTR param_2 for wsprintfA */ szFormatString = "%s\\ui\\FrontEnd\\NarrowButtonBlank02";
+      szFormatString = "%s\\ui\\FrontEnd\\NarrowButtonBlank02";
       wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\NarrowButtonBlank02", "DATA\\GLOBAL");
     }
 
     DC6_FrontEnd_NarrowButtonBlank02_or_RealmSelectbuttonthin = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\password", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\CharSelect\\password", "DATA\\GLOBAL");
     DC6_CharSelect_password = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\realmbckg", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\realmbckg", "DATA\\GLOBAL");
     DC6_FrontEnd_realmbckg = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\FRONTEND\\joingamescrollbars", "DATA\\GLOBAL");
     DC6_FrontEnd_joingamescrollbars = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
@@ -4446,18 +4446,18 @@ void __stdcall ImageLoadPredefinedImages() {
       szFormatString = "%s\\UI\\FrontEnd\\tcpipscreen";
       wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\tcpipscreen", "DATA\\GLOBAL");
     } else {
-      /* LPCSTR param_2 for wsprintfA */ szFormatString = "%s\\UI\\FrontEnd\\tcpipbckg";
+      szFormatString = "%s\\UI\\FrontEnd\\tcpipbckg";
       wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\tcpipbckg", "DATA\\GLOBAL");
     }
 
     DC6_FrontEnd_tcpipbckg_or_tcpipscreen = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\IPAddressBox", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\IPAddressBox", "DATA\\GLOBAL");
     DC6_FrontEnd_IPAddressBox = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\downloadpatchbckg", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\downloadpatchbckg", "DATA\\GLOBAL");
     DC6_FrontEnd_downloadpatchbckg = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\downloadpatchball2", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\downloadpatchball2", "DATA\\GLOBAL");
     DC6_FrontEnd_downloadpatchball2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\EditTextBoxWide", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\UI\\FrontEnd\\EditTextBoxWide", "DATA\\GLOBAL");
     DC6_FrontEnd_EditTextBoxWide = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
 }
 
@@ -4599,9 +4599,9 @@ void __stdcall ImageFreePredefinedImages() {
 int __fastcall SetPaletteForDraw(char * szPaletteDat, char * szPalettePl2) {
     char szDatPath[260];
     char szPl2Path[260];
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ gnPaletteLoadedFlag = 1;
+    gnPaletteLoadedFlag = 1;
     wsprintfA(szDatPath, "%s\\%s", "DATA\\GLOBAL", szPaletteDat);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPl2Path, "%s\\%s", "DATA\\GLOBAL", szPalettePl2);
+    wsprintfA(szPl2Path, "%s\\%s", "DATA\\GLOBAL", szPalettePl2);
     bool bIsFecharPalette = !strcmp(szPaletteDat, "palette\\fechar\\pal.dat");
     gnIsFecharPalette = (uint32_t)bIsFecharPalette;
     D2Win::Src::D2WinPalette::LoadPalette(szDatPath, szPl2Path);
@@ -6418,15 +6418,15 @@ BOOL __stdcall OnPressGotoCharacterSelect2(D2ControlMsg * pControlMsg) {
 }
 
 BOOL __stdcall CheckCharacterSaveFileExists() {
-    char acStack_708[1024];
+    char szSavePath[1024];
     char szCharNameUtf8[256];
     char szFullFilePath[260];
     char szCharNameCopy[256];
-    Fog::Source::SFile::GetAndCreateSavePath(acStack_708, 0x400);
+    Fog::Source::SFile::GetAndCreateSavePath(szSavePath, 0x400);
     uint16_t* pwszCharName = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpaCharNameBuffers->sControl);
     D2Lang::WideCharToUTF8(szCharNameUtf8, (const UnicodeChar*)pwszCharName, 0x100);
     sprintf(szCharNameCopy, "%s", szCharNameUtf8);
-    sprintf(szFullFilePath, "%s%s.d2s", acStack_708, szCharNameCopy);
+    sprintf(szFullFilePath, "%s%s.d2s", szSavePath, szCharNameCopy);
     HANDLE hObject = Fog::Source::SFile::CreateFileAThunk(szFullFilePath, 0x80000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
     if (hObject != (HANDLE)-1) {
       Fog::Source::SFile::Win32CloseHandle(hObject);
@@ -6706,113 +6706,113 @@ void __stdcall ImageLoadPredefinedImagesEx() {
       return;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\MediumSelButtonBlank", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\MediumSelButtonBlank", "DATA\\GLOBAL");
     DC6_FrontEnd_MediumSelButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     if (bIsExpansion) {
       wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\charactercreationscreenEXP", "DATA\\GLOBAL");
     } else {
-      /* LPCSTR param_2 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\CharacterCreate", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\CharacterCreate", "DATA\\GLOBAL");
     }
 
     DC6_FrontEnd_CharacterCreate_or_charactercreationscreenEXP = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\fire", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\fire", "DATA\\GLOBAL");
     DC6_FrontEnd_fire = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\textbox", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\textbox", "DATA\\GLOBAL");
     DC6_FrontEnd_textbox = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\clickbox", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\clickbox", "DATA\\GLOBAL");
     DC6_FrontEnd_clickbox = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     bIsExpansion = Fog::D2CheckExpansionGame();
     if (bIsExpansion) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\joingameclickboxgrey", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\joingameclickboxgrey", "DATA\\GLOBAL");
       DC6_FrontEnd_joingameclickboxgrey = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\assassin\\asnu1", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\assassin\\asnu1", "DATA\\GLOBAL");
       gaDC6CharCreateAssassin[0] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\assassin\\asnu2", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\assassin\\asnu2", "DATA\\GLOBAL");
       gaDC6CharCreateAssassin[1] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\assassin\\asfw", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\assassin\\asfw", "DATA\\GLOBAL");
       gaDC6CharCreateAssassin[2] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\assassin\\asnu3", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\assassin\\asnu3", "DATA\\GLOBAL");
       gaDC6CharCreateAssassin[3] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\assassin\\asbw", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\assassin\\asbw", "DATA\\GLOBAL");
       gaDC6CharCreateAssassin[4] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\druid\\dznu1", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\druid\\dznu1", "DATA\\GLOBAL");
       gaDC6CharCreateDruid[0] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\druid\\dznu2", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\druid\\dznu2", "DATA\\GLOBAL");
       gaDC6CharCreateDruid[1] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\druid\\dzfw", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\druid\\dzfw", "DATA\\GLOBAL");
       gaDC6CharCreateDruid[2] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\druid\\dznu3", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\druid\\dznu3", "DATA\\GLOBAL");
       gaDC6CharCreateDruid[3] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\druid\\dzbw", "DATA\\GLOBAL");
+      wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\druid\\dzbw", "DATA\\GLOBAL");
       gaDC6CharCreateDruid[4] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\amazon\\amnu1", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\amazon\\amnu1", "DATA\\GLOBAL");
     gaDC6CharCreateAmazon[0] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\amazon\\amnu2", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\amazon\\amnu2", "DATA\\GLOBAL");
     gaDC6CharCreateAmazon[1] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\amazon\\amfw", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\amazon\\amfw", "DATA\\GLOBAL");
     gaDC6CharCreateAmazon[2] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\amazon\\amnu3", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\amazon\\amnu3", "DATA\\GLOBAL");
     gaDC6CharCreateAmazon[3] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\amazon\\ambw", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\amazon\\ambw", "DATA\\GLOBAL");
     gaDC6CharCreateAmazon[4] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nenu1", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nenu1", "DATA\\GLOBAL");
     gaDC6CharCreateNecromancer[0] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nenu2", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nenu2", "DATA\\GLOBAL");
     gaDC6CharCreateNecromancer[1] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nefw", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nefw", "DATA\\GLOBAL");
     gaDC6CharCreateNecromancer[2] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nenu3", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nenu3", "DATA\\GLOBAL");
     gaDC6CharCreateNecromancer[3] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nebw", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nebw", "DATA\\GLOBAL");
     gaDC6CharCreateNecromancer[4] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\banu1", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\banu1", "DATA\\GLOBAL");
     gaDC6CharCreateBarbarian[0] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\banu2", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\banu2", "DATA\\GLOBAL");
     gaDC6CharCreateBarbarian[1] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\bafw", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\bafw", "DATA\\GLOBAL");
     gaDC6CharCreateBarbarian[2] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\banu3", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\banu3", "DATA\\GLOBAL");
     gaDC6CharCreateBarbarian[3] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\babw", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\babw", "DATA\\GLOBAL");
     gaDC6CharCreateBarbarian[4] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sonu1", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sonu1", "DATA\\GLOBAL");
     gaDC6CharCreateSorceress[0] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sonu2", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sonu2", "DATA\\GLOBAL");
     gaDC6CharCreateSorceress[1] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sofw", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sofw", "DATA\\GLOBAL");
     gaDC6CharCreateSorceress[2] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sonu3", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sonu3", "DATA\\GLOBAL");
     gaDC6CharCreateSorceress[3] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sobw", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sobw", "DATA\\GLOBAL");
     gaDC6CharCreateSorceress[4] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\panu1", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\panu1", "DATA\\GLOBAL");
     gaDC6CharCreatePaladin[0] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\panu2", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\panu2", "DATA\\GLOBAL");
     gaDC6CharCreatePaladin[1] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\pafw", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\pafw", "DATA\\GLOBAL");
     gaDC6CharCreatePaladin[2] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\panu3", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\panu3", "DATA\\GLOBAL");
     gaDC6CharCreatePaladin[3] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\pabw", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\pabw", "DATA\\GLOBAL");
     gaDC6CharCreatePaladin[4] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sofws", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sofws", "DATA\\GLOBAL");
     gaDC6CharCreateSorceressSel[0] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sonu3s", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sonu3s", "DATA\\GLOBAL");
     gaDC6CharCreateSorceressSel[1] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sobws", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\sorceress\\sobws", "DATA\\GLOBAL");
     gaDC6CharCreateSorceressSel[2] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nefws", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nefws", "DATA\\GLOBAL");
     gaDC6CharCreateNecromancerSel[0] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nenu3s", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nenu3s", "DATA\\GLOBAL");
     gaDC6CharCreateNecromancerSel[1] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nebws", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\necromancer\\nebws", "DATA\\GLOBAL");
     gaDC6CharCreateNecromancerSel[2] = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\bafws", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\barbarian\\bafws", "DATA\\GLOBAL");
     DC6_FrontEnd_barbarian_bafws = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\pafws", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\FrontEnd\\paladin\\pafws", "DATA\\GLOBAL");
     DC6_FrontEnd_paladin_pafws = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
 }
 
@@ -7773,38 +7773,38 @@ BOOL __stdcall OnPressDestroyListsAndReturnToMainMenu(D2ControlMsg * pControlMsg
 // 1.14d mac: 002c3e2e
 BOOL __stdcall UIMenuConnectToServerCallback(D2ControlStrc * pUnusedArg) {
     char* pszResolvedIp;
-    char acStack_414[1024];
+    char szServerAddress[1024];
     int nOctet3;
     int nOctet1;
     int nOctet4;
     int nOctet2;
     uint16_t* pszEditValue = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpMainMenuFormPtrs->sControl);
-    D2Lang::WideCharToUTF8(acStack_414, (const UnicodeChar*)pszEditValue, 0x100);
-    if (acStack_414[0] == '\0') {
+    D2Lang::WideCharToUTF8(szServerAddress, (const UnicodeChar*)pszEditValue, 0x100);
+    if (szServerAddress[0] == '\0') {
       return 1;
     }
 
-    strncpy(gszLastTcpIpAddress, acStack_414, sizeof(gszLastTcpIpAddress) - 1);
+    strncpy(gszLastTcpIpAddress, szServerAddress, sizeof(gszLastTcpIpAddress) - 1);
     gszLastTcpIpAddress[0xff] = '\0';
     Storm::Source::SReg::SRegSaveString("Diablo II", "LastTcpIp", 0, gszLastTcpIpAddress);
-    int nParsed = sscanf(acStack_414, "%d.%d.%d.%d", &nOctet1, &nOctet2, &nOctet3, &nOctet4);
+    int nParsed = sscanf(szServerAddress, "%d.%d.%d.%d", &nOctet1, &nOctet2, &nOctet3, &nOctet4);
     if (nParsed != 4) {
-      pszResolvedIp = Fog::Src::Safesock::InetNameToIp(acStack_414);
+      pszResolvedIp = Fog::Src::Safesock::InetNameToIp(szServerAddress);
       if (pszResolvedIp) {
-        strcpy(acStack_414, pszResolvedIp);
+        strcpy(szServerAddress, pszResolvedIp);
       } else {
         D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpMainMenuFormPtrs, "");
         return 1;
       }
     }
 
-    pszResolvedIp = acStack_414;
+    pszResolvedIp = szServerAddress;
     char* pszServerIpDst = D2IniData_launcher->szSERVERIP;
-    strcpy(pszServerIpDst, acStack_414);
+    strcpy(pszServerIpDst, szServerAddress);
     UIMenuPleaseWaitWithCancelButton();
     D2Win::Src::D2WinMain::MessagePump(ClearLoopFlagPump);
     gnTcpIpConnectionSuccessFlag = 0;
-    D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SERVER, acStack_414);
+    D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SERVER, szServerAddress);
     D2Win::Src::D2WinMain::MessagePump(CreateGameServerThreadPump);
     if (!gnTcpIpConnectionSuccessFlag) {
       D2Net::SRC::Client::ShutdownConnection();
