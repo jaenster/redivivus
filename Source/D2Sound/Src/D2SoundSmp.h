@@ -91,11 +91,11 @@ void __fastcall SetFrequency(struct D2SoundSmpStrc * pSound, BOOL bLoop);
 void __fastcall SetMinDistance(struct D2SoundSmpStrc * pSound, uint32_t nMinBufSize);
 void __fastcall SetEaxObstruction(struct D2SoundSmpStrc * pSoundSmp, float fObstruction);
 // Set the EAX room-level obstruction on the 3D sound buffer; clamps to -10000 for DS3D or passes a float to the EAX property set
-void __fastcall SetEaxRoomLevel(struct D2SoundSmpStrc * pSoundSmp, float fParam);
+void __fastcall SetEaxRoomLevel(struct D2SoundSmpStrc * pSoundSmp, float fReverbLevel);
 uint32_t __fastcall IsStreaming(struct D2SoundSmpStrc * pSound);
 void __fastcall SetGlobalVolume(uint32_t nVolume);
 BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szText, int32_t nLooping, int32_t bIsLooping);
-void __fastcall Stop(struct D2SoundSmpStrc * ppnParam);
+void __fastcall Stop(struct D2SoundSmpStrc * pSoundSmp);
 void __fastcall FreeSoundBuffer(uint32_t nFadeTimeMs);
 // @sourcefile .\Src\D2SoundSmp.cpp
 void __fastcall Free(struct D2SoundSmpStrc * pSoundSmp);
@@ -111,8 +111,8 @@ BOOL __fastcall ClearBuffer(struct IDirectSoundBuffer * pSoundSmp, DWORD dwWrite
 int __fastcall GetVolume(struct D2SoundSmpStrc * pSoundSmp);
 void __fastcall StartFade(struct D2SoundSmpStrc * pSoundSmp, uint32_t dwTargetVolume, int32_t nFadeDuration);
 uint32_t __stdcall GetEffectiveVolume();
-void __fastcall CancelStream(struct D2SoundSmpStrc * ppnParam);
-BOOL __fastcall CheckBufferLost(struct D2SoundSmpStrc * ppnParam);
+void __fastcall CancelStream(struct D2SoundSmpStrc * pSoundSmp);
+BOOL __fastcall CheckBufferLost(struct D2SoundSmpStrc * pSoundSmp);
 // lpStartAddress parameter of CreateThread
 DWORD __stdcall SoundUpdateThreadProc(void * lpThreadParam);
 void __stdcall CreateSoundThread();
