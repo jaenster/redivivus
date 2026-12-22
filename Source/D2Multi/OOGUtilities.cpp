@@ -609,7 +609,7 @@ BOOL __stdcall OnPressLevelRestrictionDown(D2ControlMsg * pControlMsg) {
 }
 
 // 1.14d mac: 002d9d29
-BOOL __stdcall SendPasswordPacket(DWORD dwParam1, DWORD dwParam2, char * szText) {
+BOOL __stdcall SendPasswordPacket(DWORD dwEditBox, DWORD dwPosition, char * szText) {
     switch (*szText) {
       case ' ':
 
@@ -635,7 +635,7 @@ BOOL __stdcall SendPasswordPacket(DWORD dwParam1, DWORD dwParam2, char * szText)
 }
 
 // 1.14d mac: 002d9d8d
-BOOL __stdcall IsFirstCharPrintableAscii(DWORD dwParam1, DWORD dwParam2, char * szText) {
+BOOL __stdcall IsFirstCharPrintableAscii(DWORD dwEditBox, DWORD dwPosition, char * szText) {
     if (*szText >= ' ' && *szText < 0x80) {
       return 1;
     }
@@ -644,7 +644,7 @@ BOOL __stdcall IsFirstCharPrintableAscii(DWORD dwParam1, DWORD dwParam2, char * 
 }
 
 // 1.14d mac: 002d8084
-BOOL __stdcall FilterPrintableAsciiChar(DWORD dwParam1, DWORD dwParam2, char * szText) {
+BOOL __stdcall FilterPrintableAsciiChar(DWORD dwEditBox, DWORD dwPosition, char * szText) {
     if (*szText >= ' ' && *szText < 0x80) {
       return 1;
     }
@@ -1547,9 +1547,9 @@ void __stdcall RequestGameList() {
     RequestGameListFromServer();
 }
 
-BOOL __stdcall SendGamePassword(DWORD dwParam1, DWORD dwParam2, char * szText) {
+BOOL __stdcall SendGamePassword(DWORD dwEditBox, DWORD dwPosition, char * szText) {
     D2Win::Src::D2WinTextBox::SetSelectedLine(gpOOGGameListTextBox, -1);
-    BOOL bPasswordSent = SendPasswordPacket(dwParam1, dwParam2, szText);
+    BOOL bPasswordSent = SendPasswordPacket(dwEditBox, dwPosition, szText);
     return bPasswordSent;
 }
 
@@ -1738,7 +1738,7 @@ void __stdcall UIMenuWaitInLine() {
     D2Lang::Unicode::UNISYS::strcpy(wszMessageBuffer, pwszClearCursor);
     pwszClearCursor = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
     D2Lang::Unicode::UNISYS::toUnicode(wszMessageBuffer, pwszClearCursor);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wszSingleChar[0] = L'\0';
+    wszSingleChar[0] = L'\0';
     wszSingleChar[1] = L'\0';
     wszSingleChar[2] = L'\0';
     wsprintfA(szNumberBuffer, "%d", 0);
@@ -2469,7 +2469,7 @@ int __stdcall CheckUsername3(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-int __stdcall CheckUsername4(DWORD dwParam) {
+int __stdcall CheckUsername4(DWORD dwUnused) {
     uint8_t szMessage[256];
     DWORD dwTickNow = GetTickCount();
     if (!(dwTickNow >= gdwLastChatSendTick + 1000)) {

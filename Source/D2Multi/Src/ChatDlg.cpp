@@ -1725,7 +1725,7 @@ int __fastcall Unknown1(int nFlags) {
     return nFlags & 4;
 }
 
-// Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via ImageLoadDC6 and stores the pointers in global variables (PTR_0077bc*). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
+// Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via ImageLoadDC6 and stores the pointers in global variables (variables). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
 // 1.14d mac: 002ceb18
 void __stdcall ImageLoadPredefinedImagesExEx() {
     char szPathBuffer[260];
@@ -1789,9 +1789,9 @@ void __stdcall ImageLoadPredefinedImagesExEx() {
     gpLauncherImageResource2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\yesnobuttonblank", "DATA\\GLOBAL");
     gpDC6YesNoButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\D2logoBlackBnet", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\D2logoBlackBnet", "DATA\\GLOBAL");
     gpDC6D2LogoBlackBnet = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\D2logoBnet", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\D2logoBnet", "DATA\\GLOBAL");
     gpDC6D2LogoBnet = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\blankbckg2", "DATA\\GLOBAL");
     gpDC6BlankBckg2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
@@ -1811,29 +1811,29 @@ void __stdcall ImageLoadPredefinedImagesExEx() {
     gpDC6RadioButton = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\radiobuttonGrey", "DATA\\GLOBAL");
     gpDC6RadioButtonGrey = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\PopUpOK", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\PopUpOK", "DATA\\GLOBAL");
     gpDC6PopUpOk = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\CancelButtonBlank", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\CancelButtonBlank", "DATA\\GLOBAL");
     gpDC6CancelButtonBlankAlt = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\overalltab", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\overalltab", "DATA\\GLOBAL");
     gpDC6OverallTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\amazontab", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\amazontab", "DATA\\GLOBAL");
     gpDC6AmazonTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\sorceresstab", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\sorceresstab", "DATA\\GLOBAL");
     gpDC6SorceressTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\necromancertab", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\necromancertab", "DATA\\GLOBAL");
     gpDC6NecromancerTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\paladintab", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\paladintab", "DATA\\GLOBAL");
     gpDC6PaladinTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\barbariantab", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\barbariantab", "DATA\\GLOBAL");
     gpDC6BarbarianTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\druidtab", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\druidtab", "DATA\\GLOBAL");
     gpDC6DruidTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\assassintab", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\assassintab", "DATA\\GLOBAL");
     gpDC6AssassinTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\UncompOverlays\\SquelchAura", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\UncompOverlays\\SquelchAura", "DATA\\GLOBAL");
     gpDC6SquelchAura = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\UncompOverlays\\SelectAura", "DATA\\GLOBAL");
+    wsprintfA(szPathBuffer, "%s\\UncompOverlays\\SelectAura", "DATA\\GLOBAL");
     gpDC6SelectAura = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     D2Win::Src::D2Comp::SetSelectionAndAuraImages(gpDC6SquelchAura, gpDC6SelectAura);
 }
@@ -3305,7 +3305,7 @@ void __fastcall SetControlParent(D2ControlStrc * pControl) {
 namespace D2Multi::OOG::ChatDlg {
 
 // 1.14d mac: 002d4013
-int __stdcall PrintCallbackSetFlag(uint32_t dwParam) {
+int __stdcall PrintCallbackSetFlag(uint32_t dwUnused) {
     gbChatOptionButtonState = 1;
     return 1;
 }

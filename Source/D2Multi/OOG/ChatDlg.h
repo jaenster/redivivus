@@ -20,7 +20,7 @@ namespace D2Multi::OOG::ChatDlg {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Multi)
 void __stdcall GameListCallback();
-int __stdcall PrintCallbackSetFlag(uint32_t dwParam);
+int __stdcall PrintCallbackSetFlag(uint32_t dwUnused);
 #endif // D2_MODULE_D2Multi
 
 } // namespace D2Multi::OOG::ChatDlg

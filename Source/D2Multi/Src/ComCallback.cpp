@@ -837,7 +837,7 @@ void __fastcall FormatChatMessage(char * szText1, char * szText2, char * szForma
 }
 
 // 1.14d mac: 002d66da
-BOOL __fastcall HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szChannelName) {
+BOOL __fastcall HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szChannelName) {
     pNetworkUnknown->pfnSendJoinChannel(szChannelName, 1, 0);
     ChatDlg::ResetButtonsAndForms();
     return 1;
@@ -850,12 +850,12 @@ BOOL __fastcall IgnoreChatEvent(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szT
 
 static int32_t sCheckUserListFlags(uint32_t * pnEventData) {
     uint32_t nEventId = pnEventData[0];
-    uint32_t nArg1 = pnEventData[1];
-    uint32_t nArg2 = pnEventData[2];
+    uint32_t dwCbArg1 = pnEventData[1];
+    uint32_t dwCbArg2 = pnEventData[2];
     char* szText1 = (char*)(pnEventData + 6);
     char* szText2 = szText1 + strlen(szText1) + 1;
     if (nEventId < 0x18 && gaComCallbackDispatch[nEventId]) {
-      BOOL nHandlerResult = gaComCallbackDispatch[nEventId](nArg1, nArg2, szText1, szText2);
+      BOOL nHandlerResult = gaComCallbackDispatch[nEventId](dwCbArg1, dwCbArg2, szText1, szText2);
       if (nHandlerResult) {
         return nHandlerResult;
       }
@@ -927,7 +927,7 @@ void __fastcall FormatWhisperFrom(uint16_t * wszText, int szSenderName) {
     wszConverted[2] = 0;
     uint16_t* pStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
     D2Lang::Unicode::UNISYS::strcpy(wszBuffer, pStr);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormatted, "%d", szSenderName);
+    wsprintfA(szFormatted, "%d", szSenderName);
     D2Lang::toUnicode(wszConverted, szFormatted, 2);
     D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszConverted);
     if (*wszText == L'\0') {
@@ -959,7 +959,7 @@ void __fastcall FormatWhisperTo(uint16_t * wszText, int szTargetName) {
     wszConverted[2] = 0;
     uint16_t* pStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
     D2Lang::Unicode::UNISYS::strcpy(wszBuffer, pStr);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormatted, "%d", szTargetName);
+    wsprintfA(szFormatted, "%d", szTargetName);
     D2Lang::toUnicode(wszConverted, szFormatted, 2);
     D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszConverted);
     if (*wszText == L'\0') {
@@ -1275,7 +1275,7 @@ BOOL __fastcall HandleChannelJoin(uint32_t dwUnused, uint32_t dwCbArg2, char * s
     return 0;
 }
 
-BOOL __stdcall AppendServerMessage(uint32_t dwParam, char * szText) {
+BOOL __stdcall AppendServerMessage(uint32_t dwUnused, char * szText) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1290,10 +1290,10 @@ BOOL __stdcall AppendServerMessage(uint32_t dwParam, char * szText) {
 }
 
 // Formats and displays a Battle.net channel chat message with the username prefix in angle brackets, then forwards to the chat text display function.
-static void __stdcall sAppendChatWithColor(char * szUsername, int nColor, char * szMessage, int nParam) {
+static void __stdcall sAppendChatWithColor(char * szUsername, int nColor, char * szMessage, int nStatusRank) {
     char szPrefixed[256];
     sprintf(szPrefixed, "<%s> ", szUsername);
-    sAppendChatWithUser(szPrefixed, szMessage, nParam, nColor);
+    sAppendChatWithUser(szPrefixed, szMessage, nStatusRank, nColor);
 }
 
 // Broadcasts chat message from local player to Battle.net channel. Retrieves current username from network interface, finds matching user in channel list to determine status flags (operator/speaker/moderator), formats message with username and clan tag prefix, then dispatches to chat system with appropriate color based on user status (0=operator red, 3=speaker/moderator yellow, 4=normal white).
@@ -1407,7 +1407,7 @@ BOOL __fastcall HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, char 
 }
 
 // 1.14d mac: 002d65dc
-BOOL __fastcall AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText) {
+BOOL __fastcall AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szText) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1422,7 +1422,7 @@ BOOL __fastcall AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_
 }
 
 // 1.14d mac: 002d65f9
-BOOL __fastcall AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText) {
+BOOL __fastcall AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szText) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1437,7 +1437,7 @@ BOOL __fastcall AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t
 }
 
 // 1.14d mac: 002d6616
-BOOL __fastcall HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szInfoArg) {
+BOOL __fastcall HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szInfoArg) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
