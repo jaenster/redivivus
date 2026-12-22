@@ -980,11 +980,11 @@
       "dh": "35da34e0",
       "paramStorage": [
         [
-          "dwParam",
+          "dwUnused",
           "ECX:4"
         ],
         [
-          "pUnit",
+          "nRandomSeed",
           "EDX:4"
         ],
         [
@@ -992,7 +992,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pTarget",
+          "pOwner",
           "Stack[0x8]:4"
         ],
         [
@@ -2598,7 +2598,7 @@
           "EDX:4"
         ],
         [
-          "dwParam",
+          "pConversionStats",
           "Stack[0x4]:4"
         ]
       ]
@@ -2661,7 +2661,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nParam",
+          "pMindBlastArg",
           "EAX:4"
         ]
       ]

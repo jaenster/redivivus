@@ -135,7 +135,7 @@
           "EBX:4"
         ],
         [
-          "dwParam2",
+          "bClearFlag2",
           "Stack[0x4]:4"
         ]
       ]
@@ -172,7 +172,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nNewArg1",
+          "nNewPickedFile",
           "Stack[0x8]:4"
         ],
         [

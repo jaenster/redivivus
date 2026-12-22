@@ -1679,11 +1679,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "param_1",
+          "pnValue",
           "Stack[0x8]:4"
         ],
         [
-          "dwParam1",
+          "dwUnused",
           "Stack[0xc]:4"
         ],
         [
@@ -1695,7 +1695,7 @@
           "Stack[0x14]:4"
         ],
         [
-          "dwParam2",
+          "dwUnused2",
           "Stack[0x18]:4"
         ],
         [
@@ -1991,27 +1991,27 @@
           "EAX:4"
         ],
         [
-          "pdwParam1",
+          "pnSecondaryDamage",
           "Stack[0x4]:4"
         ],
         [
-          "pdwParam2",
+          "pnSecondaryColor",
           "Stack[0x8]:4"
         ],
         [
-          "dwParam1",
+          "pnSecondaryValue",
           "Stack[0xc]:4"
         ],
         [
-          "pdwParam3",
+          "pnPrimaryDamage",
           "Stack[0x10]:4"
         ],
         [
-          "pdwParam4",
+          "pnPrimaryColor",
           "Stack[0x14]:4"
         ],
         [
-          "dwParam2",
+          "pnPrimaryValue",
           "Stack[0x18]:4"
         ],
         [
@@ -2023,7 +2023,7 @@
           "Stack[0x20]:4"
         ],
         [
-          "dwParam3",
+          "nBonusPct",
           "Stack[0x24]:4"
         ],
         [
@@ -2058,7 +2058,7 @@
           "ECX:4"
         ],
         [
-          "param_1",
+          "pnValue",
           "EDX:4"
         ],
         [
@@ -2066,15 +2066,15 @@
           "Stack[0x4]:4"
         ],
         [
-          "pdwParam1",
+          "pnSecondaryDamage",
           "Stack[0x8]:4"
         ],
         [
-          "pdwParam2",
+          "pnSecondaryColor",
           "Stack[0xc]:4"
         ],
         [
-          "pdwParam3",
+          "pnPrimaryDamage",
           "Stack[0x10]:4"
         ],
         [
@@ -3014,7 +3014,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "dwParam1",
+          "dwUnused",
           "Stack[0x10]:4"
         ],
         [
@@ -3022,7 +3022,7 @@
           "Stack[0x14]:4"
         ],
         [
-          "dwParam2",
+          "dwUnused2",
           "Stack[0x18]:4"
         ],
         [
@@ -5564,7 +5564,7 @@
           "Stack[0x14]:4"
         ],
         [
-          "cCharClass",
+          "nColor",
           "Stack[0x18]:4"
         ]
       ]
@@ -5739,7 +5739,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nParam1",
+          "nColor",
           "Stack[0xc]:4"
         ],
         [

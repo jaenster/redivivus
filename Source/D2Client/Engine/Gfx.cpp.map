@@ -1657,7 +1657,7 @@
       "dh": "af69f5bd",
       "paramStorage": [
         [
-          "nParam",
+          "nUnused",
           "ECX:4"
         ]
       ]
@@ -2326,15 +2326,15 @@
           "Stack[0x8]:4"
         ],
         [
-          "nValue0",
+          "nTypeValue",
           "Stack[0xc]:4"
         ],
         [
-          "nValue1",
+          "nSecondNextOverlayId",
           "Stack[0x10]:4"
         ],
         [
-          "nValue2",
+          "nChainStateId",
           "Stack[0x14]:4"
         ],
         [

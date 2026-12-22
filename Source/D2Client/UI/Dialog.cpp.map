@@ -677,11 +677,11 @@
           "EDX:4"
         ],
         [
-          "nParam2",
+          "nUnused",
           "Stack[0x4]:4"
         ],
         [
-          "nParam3",
+          "nUnused2",
           "Stack[0x8]:4"
         ]
       ]
@@ -767,7 +767,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "nExtraParam",
+          "bBlockKeys",
           "Stack[0x10]:4"
         ]
       ]
@@ -821,7 +821,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nExtraParam1",
+          "bBlockKeys",
           "Stack[0xc]:4"
         ],
         [
@@ -841,11 +841,11 @@
           "Stack[0x1c]:4"
         ],
         [
-          "nExtraParam2",
+          "bIgnoreEscape",
           "Stack[0x20]:4"
         ],
         [
-          "nExtraParam3",
+          "bEscapeOverChat",
           "Stack[0x24]:4"
         ]
       ]

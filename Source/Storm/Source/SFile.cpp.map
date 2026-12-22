@@ -26,19 +26,19 @@
           "ECX:4"
         ],
         [
-          "pVal0",
+          "dwFirst",
           "Stack[0x4]:4"
         ],
         [
-          "pVal1",
+          "dwSecond",
           "Stack[0x8]:4"
         ],
         [
-          "pVal2",
+          "dwThird",
           "Stack[0xc]:4"
         ],
         [
-          "pVal3",
+          "dwFourth",
           "Stack[0x10]:4"
         ]
       ]
@@ -87,7 +87,7 @@
       "dh": "7b325499",
       "paramStorage": [
         [
-          "param_1",
+          "pArchive",
           "ECX:4"
         ]
       ]
@@ -108,7 +108,7 @@
       "dh": "14977e2a",
       "paramStorage": [
         [
-          "param_1",
+          "pArchive",
           "ECX:4"
         ]
       ]
@@ -517,7 +517,7 @@
       "dh": "711bc836",
       "paramStorage": [
         [
-          "param_1",
+          "pArchive",
           "ECX:4"
         ]
       ]
@@ -2126,7 +2126,7 @@
       "dh": "afd74813",
       "paramStorage": [
         [
-          "param_1",
+          "pArchive",
           "ECX:4"
         ]
       ]
@@ -2147,7 +2147,7 @@
       "dh": "fca8225a",
       "paramStorage": [
         [
-          "param_1",
+          "pArchive",
           "ECX:4"
         ]
       ]
@@ -4923,7 +4923,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "nParam",
+          "nUnused",
           "Stack[0x10]:4"
         ],
         [

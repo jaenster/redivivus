@@ -33,7 +33,7 @@
           "EAX:4"
         ],
         [
-          "dwParam2",
+          "pVictim",
           "EBX:4"
         ],
         [

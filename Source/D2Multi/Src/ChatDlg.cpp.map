@@ -92,7 +92,7 @@
       "dh": "1ab6f0f6",
       "paramStorage": [
         [
-          "param_1",
+          "nFlags",
           "ECX:4"
         ]
       ]
@@ -1954,7 +1954,7 @@
       "dh": "45d1321b",
       "paramStorage": [
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x4]:4"
         ]
       ]

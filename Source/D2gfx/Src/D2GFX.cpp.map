@@ -61,15 +61,15 @@
       "dh": "72e18788",
       "paramStorage": [
         [
-          "param_1",
+          "nUnused",
           "Stack[0x4]:4"
         ],
         [
-          "param_2",
+          "nUnused2",
           "Stack[0x8]:4"
         ],
         [
-          "param_3",
+          "nUnused3",
           "Stack[0xc]:4"
         ]
       ]
@@ -3289,7 +3289,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "a4",
+          "nCookie",
           "Stack[0x8]:4"
         ]
       ]

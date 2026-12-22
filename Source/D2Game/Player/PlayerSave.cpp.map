@@ -534,7 +534,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nParam",
+          "bCheckCanSave",
           "Stack[0xc]:4"
         ]
       ]
@@ -562,11 +562,11 @@
       "dh": "158c9a27",
       "paramStorage": [
         [
-          "nPlayerId",
+          "bUseTradeCopy",
           "ECX:4"
         ],
         [
-          "nExperiencePoints",
+          "nBufferSize",
           "EDX:4"
         ],
         [
@@ -582,7 +582,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "nParam",
+          "bCheckCanSave",
           "EAX:4"
         ]
       ]
@@ -791,11 +791,11 @@
           "EDX:4"
         ],
         [
-          "nParam",
+          "bUseTradeCopy",
           "Stack[0x4]:4"
         ],
         [
-          "nParamExtra",
+          "bCheckCanSave",
           "Stack[0x8]:4"
         ],
         [
@@ -1059,7 +1059,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "pdwParam",
+          "pbCreateNew",
           "Stack[0xc]:4"
         ],
         [
@@ -1721,11 +1721,11 @@
       "dh": "0ba28d33",
       "paramStorage": [
         [
-          "param_1",
+          "nBase",
           "ECX:4"
         ],
         [
-          "param_2",
+          "nMultiplier",
           "EDX:4"
         ]
       ]
@@ -1902,11 +1902,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pbParam",
+          "pData",
           "Stack[0x8]:4"
         ],
         [
-          "nParam",
+          "nDataSize",
           "Stack[0xc]:4"
         ],
         [
@@ -2153,7 +2153,7 @@
           "EDI:4"
         ],
         [
-          "dwParam1",
+          "nUnused",
           "ECX:4"
         ],
         [

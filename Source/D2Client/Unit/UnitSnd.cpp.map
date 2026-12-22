@@ -590,7 +590,7 @@
       "dh": "d63cfc78",
       "paramStorage": [
         [
-          "bParam",
+          "bUnitSfx",
           "Stack[0x4]:1"
         ],
         [
@@ -651,7 +651,7 @@
       "dh": "6b77bc0e",
       "paramStorage": [
         [
-          "dwParam",
+          "nSfxMode",
           "Stack[0x4]:4"
         ],
         [

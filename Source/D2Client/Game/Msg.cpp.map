@@ -417,7 +417,7 @@
           "CL:1"
         ],
         [
-          "nArg1",
+          "wValue",
           "DX:2"
         ]
       ]
@@ -522,19 +522,19 @@
           "CL:1"
         ],
         [
-          "nArg1",
+          "nFirst",
           "DX:2"
         ],
         [
-          "nArg2",
+          "nSecond",
           "Stack[0x4]:2"
         ],
         [
-          "nArg3",
+          "nThird",
           "Stack[0x8]:2"
         ],
         [
-          "nArg4",
+          "nFourth",
           "Stack[0xc]:2"
         ]
       ]
@@ -565,7 +565,7 @@
           "CL:1"
         ],
         [
-          "nArg1",
+          "nValue",
           "EDX:4"
         ]
       ]
@@ -596,11 +596,11 @@
           "CL:1"
         ],
         [
-          "nArg1",
+          "nFirst",
           "EDX:4"
         ],
         [
-          "nArg2",
+          "nSecond",
           "Stack[0x4]:4"
         ]
       ]
@@ -631,15 +631,15 @@
           "CL:1"
         ],
         [
-          "nArg1",
+          "nFirst",
           "EDX:4"
         ],
         [
-          "nArg2",
+          "nSecond",
           "Stack[0x4]:4"
         ],
         [
-          "nArg3",
+          "nThird",
           "Stack[0x8]:4"
         ]
       ]

@@ -729,11 +729,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "dwArg1",
+          "dwClassId",
           "Stack[0x8]:4"
         ],
         [
-          "dwArg2",
+          "dwStatus",
           "Stack[0xc]:4"
         ]
       ]
@@ -911,7 +911,7 @@
       "dh": "63e0afd9",
       "paramStorage": [
         [
-          "pnParam",
+          "pnStartupInfo",
           "Stack[0x4]:4"
         ]
       ]

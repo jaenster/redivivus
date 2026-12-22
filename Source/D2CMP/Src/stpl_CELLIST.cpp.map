@@ -1509,15 +1509,15 @@
       "dh": "ccd222df",
       "paramStorage": [
         [
-          "param_1",
+          "pBlock",
           "ECX:4"
         ],
         [
-          "param_2",
+          "nUnused",
           "EDX:4"
         ],
         [
-          "param_3",
+          "nUnused2",
           "Stack[0x4]:4"
         ]
       ]

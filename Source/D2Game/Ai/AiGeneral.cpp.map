@@ -308,7 +308,7 @@
           "ECX:4"
         ],
         [
-          "nCmdArg0",
+          "nCmdId",
           "EDX:4"
         ],
         [
@@ -461,7 +461,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nParam",
+          "bIsLeader",
           "Stack[0xc]:4"
         ],
         [
@@ -791,7 +791,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nParam",
+          "bIsLeader",
           "Stack[0xc]:4"
         ],
         [

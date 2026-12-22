@@ -591,7 +591,7 @@
           "ECX:4"
         ],
         [
-          "fParam",
+          "fReverbLevel",
           "Stack[0x4]:4"
         ]
       ]
@@ -751,7 +751,7 @@
           "EDX:4"
         ],
         [
-          "nLooping",
+          "nStreamStartPos",
           "Stack[0x4]:4"
         ],
         [
@@ -785,7 +785,7 @@
       "dh": "296e79ea",
       "paramStorage": [
         [
-          "ppnParam",
+          "pSoundSmp",
           "ECX:4"
         ]
       ]
@@ -814,7 +814,7 @@
       "dh": "ec837ec4",
       "paramStorage": [
         [
-          "ppnParam",
+          "pSoundSmp",
           "ECX:4"
         ]
       ]
@@ -874,7 +874,7 @@
       "dh": "a25fced6",
       "paramStorage": [
         [
-          "ppnParam",
+          "pSoundSmp",
           "ECX:4"
         ]
       ]
@@ -901,7 +901,7 @@
       "dh": "f1359d53",
       "paramStorage": [
         [
-          "ppnParam",
+          "pSoundSmp",
           "ESI:4"
         ]
       ]

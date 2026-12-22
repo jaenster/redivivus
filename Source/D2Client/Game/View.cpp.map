@@ -747,15 +747,15 @@
           "ECX:4"
         ],
         [
-          "nArg3",
+          "nFadeInMs",
           "EDX:4"
         ],
         [
-          "nArg1",
+          "nHoldMs",
           "Stack[0x4]:4"
         ],
         [
-          "nArg2",
+          "nFadeOutMs",
           "Stack[0x8]:4"
         ]
       ]

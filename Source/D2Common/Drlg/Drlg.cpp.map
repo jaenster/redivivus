@@ -1968,15 +1968,15 @@
       "dh": "df76f14e",
       "paramStorage": [
         [
-          "pint",
+          "pNode",
           "EAX:4"
         ],
         [
-          "dwParam2",
+          "nX",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam3",
+          "nY",
           "Stack[0x8]:4"
         ]
       ]

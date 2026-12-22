@@ -143,7 +143,7 @@
       "dh": "99a6da47",
       "paramStorage": [
         [
-          "param_1",
+          "nValue",
           "ECX:4"
         ]
       ]
@@ -560,7 +560,7 @@
           "EDX:4"
         ],
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x4]:4"
         ]
       ]
@@ -649,11 +649,11 @@
           "EDX:4"
         ],
         [
-          "nArg1",
+          "nUnused",
           "Stack[0x4]:4"
         ],
         [
-          "nArg2",
+          "nUnused2",
           "Stack[0x8]:4"
         ]
       ]
@@ -1601,11 +1601,11 @@
           "EDX:4"
         ],
         [
-          "nArg1",
+          "nUnused",
           "Stack[0x4]:4"
         ],
         [
-          "nArg2",
+          "nUnused2",
           "Stack[0x8]:4"
         ]
       ]
@@ -1643,11 +1643,11 @@
           "EDX:4"
         ],
         [
-          "nArg1",
+          "nUnused",
           "Stack[0x4]:4"
         ],
         [
-          "nArg2",
+          "nUnused2",
           "Stack[0x8]:4"
         ]
       ]

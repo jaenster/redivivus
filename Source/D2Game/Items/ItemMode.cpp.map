@@ -574,7 +574,7 @@
       "dh": "f85a73f2",
       "paramStorage": [
         [
-          "dwParam",
+          "pGame",
           "ECX:4"
         ],
         [
@@ -2199,11 +2199,11 @@
       "dh": "6e84c34f",
       "paramStorage": [
         [
-          "dwParam1",
+          "dwItemGUID",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "pnSize",
           "Stack[0x8]:4"
         ]
       ]
@@ -2787,7 +2787,7 @@
           "EDX:4"
         ],
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x4]:4"
         ]
       ]
@@ -3035,7 +3035,7 @@
       "dh": "37f7e614",
       "paramStorage": [
         [
-          "dwParam",
+          "dwUnused",
           "ECX:4"
         ],
         [
@@ -3303,7 +3303,7 @@
       "dh": "65300b92",
       "paramStorage": [
         [
-          "nParam",
+          "pGame",
           "ECX:4"
         ],
         [
@@ -3829,7 +3829,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nParam1",
+          "bFinalizeTake",
           "Stack[0xc]:4"
         ],
         [
@@ -5683,7 +5683,7 @@
           "EDX:4"
         ],
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x4]:4"
         ]
       ]
@@ -5734,11 +5734,11 @@
       "dh": "0cd2f79a",
       "paramStorage": [
         [
-          "dwParam1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "dwUnused2",
           "Stack[0x8]:4"
         ]
       ]

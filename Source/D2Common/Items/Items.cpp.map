@@ -3006,11 +3006,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pnParam1",
+          "pnRealmData0",
           "Stack[0x8]:4"
         ],
         [
-          "pnParam2",
+          "pnRealmData1",
           "Stack[0xc]:4"
         ]
       ]
@@ -5092,7 +5092,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nParam1",
+          "bSaveData",
           "Stack[0xc]:4"
         ],
         [

@@ -246,7 +246,7 @@
           "Stack[0x14]:1"
         ],
         [
-          "nParam6",
+          "bUseColorIndex",
           "Stack[0x18]:4"
         ]
       ]

@@ -37,11 +37,11 @@
       "dh": "d8421f90",
       "paramStorage": [
         [
-          "fParam1",
+          "fFirst",
           "Stack[0x4]:4"
         ],
         [
-          "fParam2",
+          "fSecond",
           "Stack[0x8]:4"
         ]
       ]
@@ -62,11 +62,11 @@
       "dh": "2508acbf",
       "paramStorage": [
         [
-          "fParam1",
+          "fFirst",
           "Stack[0x4]:4"
         ],
         [
-          "fParam2",
+          "fSecond",
           "Stack[0x8]:4"
         ]
       ]
@@ -87,15 +87,15 @@
       "dh": "94477875",
       "paramStorage": [
         [
-          "fParam1",
+          "fValue",
           "Stack[0x4]:4"
         ],
         [
-          "fParam2",
+          "fMin",
           "Stack[0x8]:4"
         ],
         [
-          "fParam3",
+          "fMax",
           "Stack[0xc]:4"
         ]
       ]

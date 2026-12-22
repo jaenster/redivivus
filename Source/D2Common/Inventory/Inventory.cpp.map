@@ -625,7 +625,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0xc]:4"
         ]
       ]
@@ -1399,19 +1399,19 @@
       "dh": "d6e5416b",
       "paramStorage": [
         [
-          "param_1",
+          "nUnused",
           "Stack[0x4]:4"
         ],
         [
-          "param_2",
+          "nUnused2",
           "Stack[0x8]:4"
         ],
         [
-          "param_3",
+          "nUnused3",
           "Stack[0xc]:4"
         ],
         [
-          "param_4",
+          "nUnused4",
           "Stack[0x10]:4"
         ]
       ]
@@ -1515,7 +1515,7 @@
           "Stack[0x18]:1"
         ],
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x1c]:4"
         ],
         [
@@ -2170,7 +2170,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "dwUnused",
           "Stack[0x8]:4"
         ]
       ]
@@ -3584,11 +3584,11 @@
       "dh": "80a30106",
       "paramStorage": [
         [
-          "nParam1",
+          "bHasNewItem",
           "Stack[0x4]:4"
         ],
         [
-          "nParam2",
+          "bHasCurrentItem",
           "EAX:4"
         ]
       ]

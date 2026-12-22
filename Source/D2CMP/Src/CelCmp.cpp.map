@@ -193,7 +193,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x8]:4"
         ]
       ]
@@ -232,11 +232,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "dwParam1",
+          "pPaletteRemapFunc",
           "Stack[0xc]:4"
         ],
         [
-          "dwParam2",
+          "dwColorKey",
           "Stack[0x10]:4"
         ]
       ]
@@ -522,11 +522,11 @@
           "Stack[0x20]:4"
         ],
         [
-          "pRenderArg1",
+          "pShadeTable",
           "Stack[0x24]:4"
         ],
         [
-          "pRenderArg2",
+          "pBlendTable",
           "Stack[0x28]:4"
         ],
         [
@@ -1209,7 +1209,7 @@
           "Stack[0x1c]:4"
         ],
         [
-          "nParam7",
+          "nFlip",
           "Stack[0x20]:4"
         ]
       ]

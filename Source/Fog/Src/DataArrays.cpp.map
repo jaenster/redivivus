@@ -272,7 +272,7 @@
           "EDX:4"
         ],
         [
-          "fParam",
+          "fLinearPercent",
           "Stack[0x4]:8"
         ],
         [

@@ -2065,7 +2065,7 @@
           "EDX:4"
         ],
         [
-          "dwParam",
+          "pStatList",
           "Stack[0x4]:4"
         ]
       ]
@@ -2207,7 +2207,7 @@
           "EDX:4"
         ],
         [
-          "dwParam",
+          "pStatList",
           "Stack[0x4]:4"
         ]
       ]

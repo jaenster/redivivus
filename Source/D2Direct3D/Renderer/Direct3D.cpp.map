@@ -375,7 +375,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "dwParam6",
+          "dwUnused",
           "Stack[0x10]:4"
         ]
       ]

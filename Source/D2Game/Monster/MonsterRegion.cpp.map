@@ -435,7 +435,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nMonFlags",
+          "nAlignment",
           "Stack[0x8]:4"
         ],
         [
@@ -443,7 +443,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "nParam",
+          "bIsSummoner",
           "Stack[0x10]:4"
         ],
         [

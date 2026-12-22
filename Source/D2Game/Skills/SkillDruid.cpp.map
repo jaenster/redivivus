@@ -385,7 +385,7 @@
           "Stack[0x10]:4"
         ],
         [
-          "nParam2",
+          "bFireDirectMissile",
           "Stack[0x14]:4"
         ]
       ]

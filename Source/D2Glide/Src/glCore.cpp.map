@@ -553,7 +553,7 @@
       "dh": "4aad1bf6",
       "paramStorage": [
         [
-          "nParam",
+          "nResolutionMode",
           "EAX:4"
         ],
         [

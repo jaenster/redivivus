@@ -97,7 +97,7 @@
           "EDI:4"
         ],
         [
-          "nParam1",
+          "bUsePanelOffset",
           "Stack[0x4]:4"
         ]
       ]
@@ -309,11 +309,11 @@
           "Stack[0xc]:4"
         ],
         [
-          "pTexColorTable",
+          "pLight",
           "Stack[0x10]:4"
         ],
         [
-          "nParam4",
+          "nAlpha",
           "Stack[0x14]:1"
         ]
       ]

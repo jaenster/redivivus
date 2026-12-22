@@ -718,11 +718,11 @@
           "DX:2"
         ],
         [
-          "byArg1",
+          "nSkillLevel",
           "Stack[0x4]:1"
         ],
         [
-          "byArg2",
+          "nTargetType",
           "Stack[0x8]:1"
         ],
         [
@@ -730,7 +730,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "bParam",
+          "byUnused",
           "Stack[0x10]:1"
         ]
       ]
@@ -769,11 +769,11 @@
           "DX:2"
         ],
         [
-          "byArg1",
+          "nSkillLevel",
           "Stack[0x4]:1"
         ],
         [
-          "wArg2",
+          "wTargetX",
           "Stack[0x8]:2"
         ],
         [
@@ -781,7 +781,7 @@
           "Stack[0xc]:2"
         ],
         [
-          "bParam",
+          "byUnused",
           "Stack[0x10]:1"
         ]
       ]
@@ -943,23 +943,23 @@
           "EDX:4"
         ],
         [
-          "wArg1",
+          "nSkillId",
           "Stack[0x4]:2"
         ],
         [
-          "wArg2",
+          "nSkillLevel",
           "Stack[0x8]:2"
         ],
         [
-          "dwParam1",
+          "dwTargetX",
           "Stack[0xc]:4"
         ],
         [
-          "dwParam2",
+          "dwTargetY",
           "Stack[0x10]:4"
         ],
         [
-          "byParam",
+          "nProgressParam",
           "Stack[0x14]:1"
         ]
       ]

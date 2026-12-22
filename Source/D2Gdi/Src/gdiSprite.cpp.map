@@ -44,7 +44,7 @@
       "dh": "331a45a6",
       "paramStorage": [
         [
-          "nParam",
+          "nResolutionMode",
           "ECX:4"
         ]
       ]

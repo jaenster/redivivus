@@ -629,7 +629,7 @@
           "EDX:4"
         ],
         [
-          "nParam",
+          "pAiGeneral",
           "Stack[0x4]:4"
         ],
         [

@@ -752,7 +752,7 @@
       "dh": "bfec597a",
       "paramStorage": [
         [
-          "param_1",
+          "nBase",
           "ECX:4"
         ]
       ]
@@ -773,7 +773,7 @@
       "dh": "cc07008c",
       "paramStorage": [
         [
-          "param_1",
+          "pBase",
           "ECX:4"
         ]
       ]

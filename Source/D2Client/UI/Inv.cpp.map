@@ -2264,7 +2264,7 @@
       "dh": "4b87f1cb",
       "paramStorage": [
         [
-          "nAction",
+          "dwMouseY",
           "ECX:4"
         ],
         [
@@ -2280,7 +2280,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "dwParam2",
+          "dwMouseX",
           "Stack[0xc]:4"
         ],
         [
@@ -3838,7 +3838,7 @@
       "dh": "ae4f392a",
       "paramStorage": [
         [
-          "nParam",
+          "nUnused",
           "ECX:4"
         ]
       ]

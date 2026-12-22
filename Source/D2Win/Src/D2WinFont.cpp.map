@@ -1347,7 +1347,7 @@
       "dh": "b0cb49ad",
       "paramStorage": [
         [
-          "param_1",
+          "pBuffer",
           "ECX:4"
         ]
       ]

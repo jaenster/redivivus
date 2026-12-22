@@ -841,7 +841,7 @@
       "dh": "9893273f",
       "paramStorage": [
         [
-          "nParam",
+          "nCompareValue",
           "Stack[0x4]:4"
         ]
       ]
@@ -1213,7 +1213,7 @@
           "ECX:4"
         ],
         [
-          "nArg",
+          "nGridOffset",
           "EAX:4"
         ]
       ]
@@ -1472,7 +1472,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nParam",
+          "nAction",
           "Stack[0x8]:2"
         ],
         [

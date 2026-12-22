@@ -127,7 +127,7 @@
       "dh": "1a1cbc3d",
       "paramStorage": [
         [
-          "param_1",
+          "dwMask",
           "ECX:4"
         ]
       ]

@@ -207,11 +207,11 @@
       "dh": "874a3b53",
       "paramStorage": [
         [
-          "param_1",
+          "pQuestGUID",
           "ECX:4"
         ],
         [
-          "param_2",
+          "nGuid",
           "EDX:4"
         ]
       ]
@@ -2219,7 +2219,7 @@
       "dh": "7926d4da",
       "paramStorage": [
         [
-          "param_1",
+          "pQuestGUID",
           "ECX:4"
         ]
       ]

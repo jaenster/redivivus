@@ -226,11 +226,11 @@
       "dh": "4201b340",
       "paramStorage": [
         [
-          "dwParam1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "dwValue",
           "Stack[0x8]:4"
         ]
       ]
@@ -266,7 +266,7 @@
       "dh": "97761594",
       "paramStorage": [
         [
-          "param_1",
+          "nBase",
           "ECX:4"
         ]
       ]

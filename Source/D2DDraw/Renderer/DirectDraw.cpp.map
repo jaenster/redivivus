@@ -1329,7 +1329,7 @@
           "ECX:4"
         ],
         [
-          "nParam",
+          "nResolutionMode",
           "EDX:4"
         ],
         [

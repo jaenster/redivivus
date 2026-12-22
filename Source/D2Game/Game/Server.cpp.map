@@ -270,7 +270,7 @@
       "dh": "91661229",
       "paramStorage": [
         [
-          "param_1",
+          "nValue",
           "ECX:4"
         ]
       ]
@@ -291,7 +291,7 @@
       "dh": "79530e5b",
       "paramStorage": [
         [
-          "param_1",
+          "nValue",
           "ECX:4"
         ]
       ]
@@ -387,11 +387,11 @@
           "Stack[0x20]:4"
         ],
         [
-          "dwArg9",
+          "dwUnused",
           "Stack[0x24]:4"
         ],
         [
-          "dwArg10",
+          "dwUnused2",
           "Stack[0x28]:4"
         ],
         [
@@ -407,19 +407,19 @@
           "Stack[0x34]:4"
         ],
         [
-          "dwArg14",
+          "dwUnused3",
           "Stack[0x38]:4"
         ],
         [
-          "dwArg15",
+          "dwUnused4",
           "Stack[0x3c]:4"
         ],
         [
-          "dwArg16",
+          "dwUnused5",
           "Stack[0x40]:4"
         ],
         [
-          "dwArg17",
+          "dwUnused6",
           "Stack[0x44]:4"
         ],
         [
@@ -558,19 +558,19 @@
           "Stack[0xc]:4"
         ],
         [
-          "dwArg4",
+          "dwUnused",
           "Stack[0x10]:4"
         ],
         [
-          "dwArg5",
+          "dwUnused2",
           "Stack[0x14]:4"
         ],
         [
-          "dwArg6",
+          "dwUnused3",
           "Stack[0x18]:4"
         ],
         [
-          "dwArg7",
+          "dwUnused4",
           "Stack[0x1c]:4"
         ]
       ]
@@ -591,7 +591,7 @@
       "dh": "77f752d9",
       "paramStorage": [
         [
-          "dwArg1",
+          "nLength",
           "Stack[0x4]:4"
         ]
       ]
@@ -633,11 +633,11 @@
       "dh": "4498bace",
       "paramStorage": [
         [
-          "dwArg1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "dwUnused2",
           "Stack[0x8]:4"
         ]
       ]
@@ -786,11 +786,11 @@
       "dh": "16ae0616",
       "paramStorage": [
         [
-          "dwArg1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "dwUnused2",
           "Stack[0x8]:4"
         ]
       ]
@@ -811,19 +811,19 @@
       "dh": "e111a21b",
       "paramStorage": [
         [
-          "dwArg1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "dwUnused2",
           "Stack[0x8]:4"
         ],
         [
-          "dwArg3",
+          "dwUnused3",
           "Stack[0xc]:4"
         ],
         [
-          "dwArg4",
+          "dwUnused4",
           "Stack[0x10]:4"
         ]
       ]
@@ -890,7 +890,7 @@
       "dh": "325ecf80",
       "paramStorage": [
         [
-          "pParam",
+          "pFileTime",
           "ECX:4"
         ]
       ]
@@ -941,19 +941,19 @@
       "dh": "07a9c932",
       "paramStorage": [
         [
-          "dwArg1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "dwUnused2",
           "Stack[0x8]:4"
         ],
         [
-          "dwArg3",
+          "dwUnused3",
           "Stack[0xc]:4"
         ],
         [
-          "dwArg4",
+          "dwUnused4",
           "Stack[0x10]:4"
         ]
       ]
@@ -1608,7 +1608,7 @@
           "Stack[0x28]:4"
         ],
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x2c]:4"
         ]
       ]
@@ -2628,7 +2628,7 @@
       "dh": "8865e43d",
       "paramStorage": [
         [
-          "dwParam",
+          "dwValue",
           "Stack[0x4]:4"
         ]
       ]
@@ -3072,7 +3072,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nParam",
+          "bSet",
           "Stack[0x8]:4"
         ]
       ]
@@ -3097,7 +3097,7 @@
       "dh": "0be72555",
       "paramStorage": [
         [
-          "nParam",
+          "nCompareValue",
           "Stack[0x4]:4"
         ]
       ]
@@ -4939,11 +4939,11 @@
           "Stack[0x28]:1"
         ],
         [
-          "arg11",
+          "dwUnused",
           "Stack[0x2c]:4"
         ],
         [
-          "arg12",
+          "dwUnused2",
           "Stack[0x30]:4"
         ]
       ]
@@ -5056,11 +5056,11 @@
       "dh": "b8d37839",
       "paramStorage": [
         [
-          "dwArg1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "dwUnused2",
           "Stack[0x8]:4"
         ]
       ]
@@ -5081,11 +5081,11 @@
       "dh": "516ae545",
       "paramStorage": [
         [
-          "dwArg1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "dwUnused2",
           "Stack[0x8]:4"
         ]
       ]
@@ -5106,11 +5106,11 @@
       "dh": "c1113b25",
       "paramStorage": [
         [
-          "dwArg1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "dwUnused2",
           "Stack[0x8]:4"
         ]
       ]
@@ -5131,11 +5131,11 @@
       "dh": "2488092e",
       "paramStorage": [
         [
-          "dwArg1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "dwUnused2",
           "Stack[0x8]:4"
         ]
       ]
@@ -5156,11 +5156,11 @@
       "dh": "14520d5a",
       "paramStorage": [
         [
-          "dwArg1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "dwUnused2",
           "Stack[0x8]:4"
         ]
       ]

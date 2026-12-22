@@ -1076,7 +1076,7 @@
           "EDX:4"
         ],
         [
-          "nParam",
+          "nUnused2",
           "Stack[0x4]:4"
         ]
       ]
@@ -1835,11 +1835,11 @@
           "Stack[0xc]:4"
         ],
         [
-          "dwParam1",
+          "dwUnused",
           "Stack[0x10]:4"
         ],
         [
-          "dwParam2",
+          "dwUnused2",
           "Stack[0x14]:4"
         ]
       ]
@@ -3626,7 +3626,7 @@
       "dh": "060c6e89",
       "paramStorage": [
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x4]:4"
         ]
       ]

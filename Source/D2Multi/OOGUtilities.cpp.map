@@ -510,11 +510,11 @@
       "dh": "26b50993",
       "paramStorage": [
         [
-          "dwParam1",
+          "dwEditBox",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "dwPosition",
           "Stack[0x8]:4"
         ],
         [
@@ -539,11 +539,11 @@
       "dh": "a7ed68db",
       "paramStorage": [
         [
-          "dwParam1",
+          "dwEditBox",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "dwPosition",
           "Stack[0x8]:4"
         ],
         [
@@ -568,11 +568,11 @@
       "dh": "ddff253d",
       "paramStorage": [
         [
-          "dwParam1",
+          "dwEditBox",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "dwPosition",
           "Stack[0x8]:4"
         ],
         [
@@ -1196,11 +1196,11 @@
       "dh": "34f001a4",
       "paramStorage": [
         [
-          "dwParam1",
+          "dwEditBox",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "dwPosition",
           "Stack[0x8]:4"
         ],
         [
@@ -1895,7 +1895,7 @@
       "dh": "026a5b2f",
       "paramStorage": [
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x4]:4"
         ]
       ]

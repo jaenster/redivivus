@@ -394,11 +394,11 @@
       "dh": "a6a117e0",
       "paramStorage": [
         [
-          "nParam1",
+          "nSkillId",
           "Stack[0x4]:4"
         ],
         [
-          "nParam2",
+          "nSkillLevel",
           "Stack[0x8]:4"
         ]
       ]
@@ -458,15 +458,15 @@
       "dh": "c8e31688",
       "paramStorage": [
         [
-          "nParam1",
+          "nSkillId",
           "Stack[0x4]:4"
         ],
         [
-          "nParam2",
+          "nSkillLevel",
           "Stack[0x8]:4"
         ],
         [
-          "nParam3",
+          "nChance",
           "Stack[0xc]:4"
         ]
       ]
@@ -978,7 +978,7 @@
           "ECX:4"
         ],
         [
-          "param_1",
+          "nStatValue",
           "EDX:4"
         ],
         [
@@ -3483,7 +3483,7 @@
       "dh": "076a2ca0",
       "paramStorage": [
         [
-          "dwParam1",
+          "nType",
           "ECX:4"
         ],
         [
@@ -4408,15 +4408,15 @@
           "Stack[0xc]:4"
         ],
         [
-          "dwParam2",
+          "pUnused",
           "Stack[0x10]:4"
         ],
         [
-          "dwParam3",
+          "dwUnused",
           "Stack[0x14]:4"
         ],
         [
-          "dwParam4",
+          "dwUnused2",
           "Stack[0x18]:4"
         ],
         [
@@ -4481,15 +4481,15 @@
           "ESI:4"
         ],
         [
-          "dwParam2",
+          "pMagicAffixLine",
           "Stack[0xc]:4"
         ],
         [
-          "dwParam3",
+          "nPropIndex",
           "Stack[0x10]:4"
         ],
         [
-          "dwParam4",
+          "nGemModType",
           "Stack[0x14]:4"
         ],
         [
@@ -4602,7 +4602,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0xc]:4"
         ]
       ]

@@ -234,7 +234,7 @@
           "Stack[0x24]:4"
         ],
         [
-          "nParam",
+          "bUseItemEffect",
           "Stack[0x28]:4"
         ]
       ]
@@ -283,7 +283,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nParam",
+          "bUseItemEffect",
           "Stack[0xc]:4"
         ]
       ]
@@ -336,7 +336,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "nParam2",
+          "bUseItemEffect",
           "Stack[0x10]:4"
         ]
       ]

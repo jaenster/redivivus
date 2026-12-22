@@ -300,7 +300,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nArg1",
+          "nEventKey",
           "Stack[0x8]:4"
         ]
       ]
@@ -769,11 +769,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "nArg1",
+          "nEventKey",
           "Stack[0x8]:4"
         ],
         [
-          "nArg2",
+          "nEventData",
           "Stack[0xc]:4"
         ],
         [
@@ -825,11 +825,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "nArg1",
+          "nEventKey",
           "Stack[0x8]:4"
         ],
         [
-          "nArg2",
+          "nEventData",
           "Stack[0xc]:4"
         ]
       ]
@@ -874,11 +874,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "nArg1",
+          "nEventKey",
           "Stack[0xc]:4"
         ],
         [
-          "nArg2",
+          "nEventData",
           "Stack[0x10]:4"
         ]
       ]
@@ -933,11 +933,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "nArg1",
+          "nEventKey",
           "Stack[0xc]:4"
         ],
         [
-          "nArg2",
+          "nEventData",
           "Stack[0x10]:4"
         ]
       ]
@@ -980,11 +980,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "nArg1",
+          "nEventKey",
           "Stack[0xc]:4"
         ],
         [
-          "nArg2",
+          "nEventData",
           "Stack[0x10]:4"
         ]
       ]
@@ -1033,11 +1033,11 @@
           "Stack[0xc]:4"
         ],
         [
-          "nArg1",
+          "nEventKey",
           "Stack[0x10]:4"
         ],
         [
-          "nArg2",
+          "nEventData",
           "Stack[0x14]:4"
         ]
       ]

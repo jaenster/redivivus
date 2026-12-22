@@ -1622,7 +1622,7 @@
       "dh": "b4891cba",
       "paramStorage": [
         [
-          "param_1",
+          "nUnused",
           "Stack[0x4]:4"
         ]
       ]
@@ -1895,7 +1895,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "dwParam4",
+          "dwEventArg",
           "Stack[0x8]:4"
         ]
       ]
@@ -2098,7 +2098,7 @@
           "EDX:4"
         ],
         [
-          "nParam",
+          "pStatList",
           "Stack[0x4]:4"
         ]
       ]

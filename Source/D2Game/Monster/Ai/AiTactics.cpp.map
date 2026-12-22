@@ -1618,7 +1618,7 @@
           "Stack[0x8]:1"
         ],
         [
-          "nParam",
+          "bCancelThinkOnFail",
           "Stack[0xc]:4"
         ]
       ]

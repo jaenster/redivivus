@@ -44,7 +44,7 @@
       "dh": "8adac66d",
       "paramStorage": [
         [
-          "nParam",
+          "nMemoryUsed",
           "ECX:4"
         ]
       ]

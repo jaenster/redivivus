@@ -2243,7 +2243,7 @@
           "EDX:4"
         ],
         [
-          "dwParam",
+          "pUnused",
           "Stack[0x4]:4"
         ]
       ]
@@ -3387,11 +3387,11 @@
           "EDX:4"
         ],
         [
-          "nArg1",
+          "nUnused",
           "Stack[0x4]:4"
         ],
         [
-          "nArg2",
+          "nUnused2",
           "Stack[0x8]:4"
         ]
       ]

@@ -1503,11 +1503,11 @@
       "dh": "95ca1093",
       "paramStorage": [
         [
-          "pSkillArg1",
+          "pAltMissileArg",
           "Stack[0x4]:4"
         ],
         [
-          "pSkillArg2",
+          "pMissileArg",
           "EDI:4"
         ]
       ]
@@ -2160,11 +2160,11 @@
           "EDX:4"
         ],
         [
-          "nMsgParam1",
+          "nSkillId",
           "Stack[0x4]:4"
         ],
         [
-          "nMsgParam2",
+          "nSkillLevel",
           "Stack[0x8]:4"
         ],
         [

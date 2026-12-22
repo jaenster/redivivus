@@ -100,11 +100,11 @@
           "Stack[0x10]:4"
         ],
         [
-          "dwArg1",
+          "dwClientToken",
           "Stack[0x14]:4"
         ],
         [
-          "dwArg2",
+          "dwServerToken",
           "Stack[0x18]:4"
         ],
         [
@@ -869,7 +869,7 @@
       "dh": "6ede9989",
       "paramStorage": [
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x4]:4"
         ]
       ]

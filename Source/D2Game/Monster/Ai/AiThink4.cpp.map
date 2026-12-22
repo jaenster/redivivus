@@ -1774,7 +1774,7 @@
           "Stack[0x10]:4"
         ],
         [
-          "nParam2",
+          "bSkipIdle",
           "Stack[0x14]:4"
         ],
         [
@@ -5068,7 +5068,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x10]:4"
         ],
         [
@@ -6204,7 +6204,7 @@
           "ECX:4"
         ],
         [
-          "nParam",
+          "pPositionDest",
           "EDX:4"
         ],
         [

@@ -353,7 +353,7 @@
           "ECX:4"
         ],
         [
-          "nParam",
+          "nUnused",
           "EDX:4"
         ]
       ]
@@ -912,7 +912,7 @@
           "EDX:4"
         ],
         [
-          "nParam",
+          "pStatList",
           "Stack[0x4]:4"
         ]
       ]

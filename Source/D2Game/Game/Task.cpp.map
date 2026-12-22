@@ -367,7 +367,7 @@
       "dh": "6f752917",
       "paramStorage": [
         [
-          "nParam",
+          "nQueueSlot",
           "Stack[0x4]:4"
         ],
         [
@@ -603,7 +603,7 @@
       "dh": "1ef8bcd0",
       "paramStorage": [
         [
-          "nParam",
+          "nQueueSlot",
           "ECX:4"
         ],
         [

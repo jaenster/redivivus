@@ -87,11 +87,11 @@
       "dh": "635f71ac",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
@@ -290,15 +290,15 @@
       "dh": "3c4b126f",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
-          "dwParam1",
+          "szUnused",
           "Stack[0x4]:4"
         ],
         [
@@ -326,11 +326,11 @@
       "dh": "0da61688",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
@@ -710,11 +710,11 @@
       "dh": "7c8d2a97",
       "paramStorage": [
         [
-          "dwUnused",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
@@ -749,7 +749,7 @@
       "dh": "6aa3f11e",
       "paramStorage": [
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
@@ -791,7 +791,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nParam",
+          "nStatusRank",
           "Stack[0x8]:4"
         ]
       ]
@@ -855,11 +855,11 @@
       "dh": "b7774bcb",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
@@ -895,15 +895,15 @@
       "dh": "6fa920fd",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
-          "dwParam",
+          "szUnused",
           "Stack[0x4]:4"
         ],
         [
@@ -935,15 +935,15 @@
       "dh": "7cf8be8b",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
-          "dwParam",
+          "szUnused",
           "Stack[0x4]:4"
         ],
         [
@@ -976,15 +976,15 @@
       "dh": "1ab13071",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
-          "dwParam1",
+          "szUnused",
           "Stack[0x4]:4"
         ],
         [
@@ -1017,11 +1017,11 @@
       "dh": "3108a57f",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
@@ -1090,11 +1090,11 @@
       "dh": "2ad69ed4",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
@@ -1171,11 +1171,11 @@
       "dh": "3ad6a77c",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
@@ -1243,11 +1243,11 @@
       "dh": "5c150216",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
@@ -1509,11 +1509,11 @@
       "dh": "9be44986",
       "paramStorage": [
         [
-          "dwStatusFlags",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
@@ -1553,7 +1553,7 @@
           "ECX:4"
         ],
         [
-          "dwStatusFlags",
+          "dwUserFlags",
           "EAX:4"
         ],
         [
@@ -1582,19 +1582,19 @@
       "dh": "0e58ae38",
       "paramStorage": [
         [
-          "dwStatusFlags",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
-          "pCharData",
+          "pszUsername",
           "Stack[0x4]:4"
         ],
         [
-          "pszUsername",
+          "pCharData",
           "Stack[0x8]:4"
         ]
       ]
@@ -1683,11 +1683,11 @@
       "dh": "ff9b17b1",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [
@@ -1729,11 +1729,11 @@
       "dh": "7c020d2e",
       "paramStorage": [
         [
-          "dwCbArg1",
+          "dwUserFlags",
           "ECX:4"
         ],
         [
-          "dwCbArg2",
+          "dwPing",
           "EDX:4"
         ],
         [

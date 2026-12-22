@@ -274,7 +274,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nParam",
+          "nUnused",
           "Stack[0x8]:4"
         ]
       ]
@@ -3839,7 +3839,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nParam",
+          "nUnused",
           "Stack[0x8]:4"
         ]
       ]
@@ -4707,7 +4707,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nParam",
+          "bCheckHand",
           "Stack[0x8]:4"
         ]
       ]
@@ -4832,7 +4832,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nParam",
+          "bCheckHand",
           "Stack[0x8]:4"
         ]
       ]

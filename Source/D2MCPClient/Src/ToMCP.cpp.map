@@ -666,11 +666,11 @@
           "ECX:4"
         ],
         [
-          "dwField1",
+          "bHardcore",
           "EDX:4"
         ],
         [
-          "dwField2",
+          "nLadderRequestMode",
           "Stack[0x4]:4"
         ]
       ]

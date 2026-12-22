@@ -184,7 +184,7 @@
       "dh": "0b0d7465",
       "paramStorage": [
         [
-          "ppnParam",
+          "pChannel",
           "ECX:4"
         ]
       ]
@@ -396,7 +396,7 @@
       "dh": "7d53e1f5",
       "paramStorage": [
         [
-          "ppnParam",
+          "ppSoundSmp",
           "ECX:4"
         ]
       ]

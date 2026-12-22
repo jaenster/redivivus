@@ -3796,11 +3796,11 @@
           "EDX:4"
         ],
         [
-          "dwParam1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "pUnused",
           "Stack[0x8]:4"
         ]
       ]

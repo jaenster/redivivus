@@ -3628,7 +3628,7 @@
           "EDX:4"
         ],
         [
-          "nParam",
+          "pStatList",
           "Stack[0x4]:4"
         ]
       ]
@@ -4374,11 +4374,11 @@
           "Stack[0xc]:4"
         ],
         [
-          "nParam2",
+          "bItemCast",
           "Stack[0x10]:4"
         ],
         [
-          "nParam3",
+          "bUseItemEffect",
           "Stack[0x14]:4"
         ]
       ]
@@ -4515,7 +4515,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nArg2",
+          "nUnused",
           "Stack[0x8]:4"
         ]
       ]

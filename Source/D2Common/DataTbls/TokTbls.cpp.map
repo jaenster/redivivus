@@ -389,11 +389,11 @@
       "dh": "29b59c2c",
       "paramStorage": [
         [
-          "nParam1",
+          "nRow",
           "EAX:4"
         ],
         [
-          "nParam2",
+          "nColumn",
           "Stack[0x4]:4"
         ]
       ]

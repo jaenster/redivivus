@@ -1096,7 +1096,7 @@
           "EDX:4"
         ],
         [
-          "dwParam",
+          "dwUnused",
           "Stack[0x4]:4"
         ]
       ]

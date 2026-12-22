@@ -227,11 +227,11 @@
       "dh": "3a07f86b",
       "paramStorage": [
         [
-          "param_1",
+          "nConnectionType",
           "ECX:4"
         ],
         [
-          "param_2",
+          "szAddress",
           "EDX:4"
         ]
       ]

@@ -461,7 +461,7 @@
           "EDX:4"
         ],
         [
-          "dwParam",
+          "pStatList",
           "Stack[0x4]:4"
         ]
       ]
@@ -482,7 +482,7 @@
       "dh": "74ef8cb2",
       "paramStorage": [
         [
-          "param_1",
+          "nValue",
           "ECX:4"
         ]
       ]

@@ -574,11 +574,11 @@
           "EDX:4"
         ],
         [
-          "dwParam1",
+          "dwUnused",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "dwUnused2",
           "Stack[0x8]:4"
         ]
       ]
@@ -1332,7 +1332,7 @@
           "ECX:4"
         ],
         [
-          "pParam",
+          "pbNoSpeech",
           "EDX:4"
         ],
         [

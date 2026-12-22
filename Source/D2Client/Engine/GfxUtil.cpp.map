@@ -147,15 +147,15 @@
           "ECX:4"
         ],
         [
-          "dwParam",
+          "dwNodeData",
           "EDX:4"
         ],
         [
-          "dwValue1",
+          "dwType",
           "Stack[0x4]:4"
         ],
         [
-          "dwValue2",
+          "dwId",
           "Stack[0x8]:4"
         ],
         [

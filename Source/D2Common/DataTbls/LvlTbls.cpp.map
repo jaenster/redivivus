@@ -783,7 +783,7 @@
           "ECX:4"
         ],
         [
-          "nParam",
+          "bLoadDrlgFiles",
           "EDX:4"
         ],
         [

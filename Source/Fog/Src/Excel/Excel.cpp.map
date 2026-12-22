@@ -238,7 +238,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "dwParam3",
+          "dwUnused",
           "Stack[0xc]:4"
         ]
       ]
@@ -369,7 +369,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nParam2",
+          "bReturnNotFoundString",
           "Stack[0xc]:4"
         ]
       ]
@@ -411,7 +411,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "dwParam3",
+          "dwUnused",
           "Stack[0xc]:4"
         ]
       ]

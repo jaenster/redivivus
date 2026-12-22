@@ -208,7 +208,7 @@
       "dh": "611bc381",
       "paramStorage": [
         [
-          "param_1",
+          "pModule",
           "ECX:4"
         ]
       ]
@@ -853,7 +853,7 @@
       "dh": "2edf18d6",
       "paramStorage": [
         [
-          "dwParam",
+          "bInitialized",
           "ECX:4"
         ]
       ]

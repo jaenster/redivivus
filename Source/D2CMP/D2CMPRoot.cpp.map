@@ -200,11 +200,11 @@
       "dh": "114b7cca",
       "paramStorage": [
         [
-          "fParam1",
+          "fLeft",
           "Stack[0x4]:8"
         ],
         [
-          "fParam2",
+          "fRight",
           "Stack[0xc]:8"
         ]
       ]
@@ -225,11 +225,11 @@
       "dh": "dc4a2cf3",
       "paramStorage": [
         [
-          "fParam1",
+          "fLeft",
           "Stack[0x4]:8"
         ],
         [
-          "fParam2",
+          "fRight",
           "Stack[0xc]:8"
         ]
       ]
