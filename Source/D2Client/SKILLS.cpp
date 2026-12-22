@@ -641,8 +641,8 @@ void __fastcall SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
     // Static local variables (originally global data)
     static int gnSkillSynergiesTableOffset[8] = { 0x0, 0x2, 0x2, 0x2, 0x0, -0x2, -0x2, -0x2 }; D2_STATIC_GUARD(gnSkillSynergiesTableOffset, "D2Client::SKILLS::SetMissilePathExtended::gnSkillSynergiesTableOffset");
     static int gnSkillSynergiesTableIndex[8] = { 0x2, 0x2, 0x0, -0x2, -0x2, -0x2, 0x0, 0x2 }; D2_STATIC_GUARD(gnSkillSynergiesTableIndex, "D2Client::SKILLS::SetMissilePathExtended::gnSkillSynergiesTableIndex");
-    static int32_t gnSkillDescLayoutPos_0072d98c = 0xf; D2_STATIC_GUARD(gnSkillDescLayoutPos_0072d98c, "D2Client::SKILLS::SetMissilePathExtended::gnSkillDescLayoutPos_0072d98c");
-    static int32_t gnSkillDescLayoutPos_0072d990 = 0x2; D2_STATIC_GUARD(gnSkillDescLayoutPos_0072d990, "D2Client::SKILLS::SetMissilePathExtended::gnSkillDescLayoutPos_0072d990");
+    static int32_t gnSerpentineFlipPeriod = 0xf; D2_STATIC_GUARD(gnSerpentineFlipPeriod, "D2Client::SKILLS::SetMissilePathExtended::gnSerpentineFlipPeriod"); // 1.14d: 0072d98c
+    static int32_t gnSerpentineAmplitudeBase = 0x2; D2_STATIC_GUARD(gnSerpentineAmplitudeBase, "D2Client::SKILLS::SetMissilePathExtended::gnSerpentineAmplitudeBase"); // 1.14d: 0072d990
 
     int nSerpentineSign;
     int nPathFrameIdx;
@@ -690,7 +690,7 @@ void __fastcall SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
     }
     pSeed->nSeedHigh = sSeedNext.nSeedHigh;
     pSeed->nSeedLow = sSeedNext.nSeedLow;
-    nSerpentineAmp = nRoll % 3 + *(volatile int32_t*)&gnSkillDescLayoutPos_0072d990;
+    nSerpentineAmp = nRoll % 3 + *(volatile int32_t*)&gnSerpentineAmplitudeBase;
     for (nPathFrameIdx = 0; nPathFrameIdx < nTotalFrames; nPathFrameIdx++) {
       uint8_t byDirIndex;
       nCurDir += nSerpentineAmp * nSerpentineSign;
@@ -699,9 +699,9 @@ void __fastcall SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
       nCurY += gnSkillSynergiesTableOffset[byDirIndex];
       pPathPoints[nPathFrameIdx].nX = (uint16_t)nCurX;
       pPathPoints[nPathFrameIdx].nY = (uint16_t)nCurY;
-      if (!(nPathFrameIdx % gnSkillDescLayoutPos_0072d98c)) {
+      if (!(nPathFrameIdx % gnSerpentineFlipPeriod)) {
         nSerpentineSign = -nSerpentineSign;
-        nSerpentineAmp = D2_SeedRoll(pSeed) % 3 + *(volatile int32_t*)&gnSkillDescLayoutPos_0072d990;
+        nSerpentineAmp = D2_SeedRoll(pSeed) % 3 + *(volatile int32_t*)&gnSerpentineAmplitudeBase;
       }
     }
 

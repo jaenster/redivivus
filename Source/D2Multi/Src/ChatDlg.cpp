@@ -1841,7 +1841,7 @@ void __stdcall ImageLoadPredefinedImagesExEx() {
 // 1.14d mac: 002cf49c
 void __stdcall LauncherFreeLauncherImages() {
     // Static local variables (originally global data)
-    static DC6 * gpDC6Unidentified_0077bc24; D2_STATIC_GUARD_BSS(gpDC6Unidentified_0077bc24, "D2Multi::ChatDlg::LauncherFreeLauncherImages::gpDC6Unidentified_0077bc24");
+    static DC6 * gpDC6LauncherImageNeverLoaded; D2_STATIC_GUARD_BSS(gpDC6LauncherImageNeverLoaded, "D2Multi::ChatDlg::LauncherFreeLauncherImages::gpDC6LauncherImageNeverLoaded"); // 1.14d: 0077bc24
 
     if (gpDC6PopUpLargest2) {
       D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6PopUpLargest2);
@@ -1951,9 +1951,9 @@ void __stdcall LauncherFreeLauncherImages() {
       D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6CreateGameButton);
       gpDC6CreateGameButton = 0;
     }
-    if (gpDC6Unidentified_0077bc24) {
-      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6Unidentified_0077bc24);
-      gpDC6Unidentified_0077bc24 = 0;
+    if (gpDC6LauncherImageNeverLoaded) {
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6LauncherImageNeverLoaded);
+      gpDC6LauncherImageNeverLoaded = 0;
     }
     if (gpDC6WideButtonBlank) {
       D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6WideButtonBlank);

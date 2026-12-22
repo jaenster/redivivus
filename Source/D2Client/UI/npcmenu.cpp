@@ -73,7 +73,7 @@ static uint32_t gNPCMenuSelectionPtrTable = 0x9; D2_STATIC_GUARD(gNPCMenuSelecti
 namespace D2Client::UI::npcmenu {
 uint16_t nMercNameId = 0xffff; D2_GLOBAL_GUARD(nMercNameId, "D2Client::UI::npcmenu::nMercNameId");
 } // namespace D2Client::UI::npcmenu
-D2SpeechBankStrc gaNpcSpeechData_725498[12] = {
+D2SpeechBankStrc gaNpcSpeechKashya[12] = { // 1.14d: 00725498
     {
         /* .wStringId = */ 0x18,
         /* .bQuestCondition = */ '\x00',
@@ -158,10 +158,10 @@ D2SpeechBankStrc gaNpcSpeechData_725498[12] = {
         /* .eQuest = */ QUEST_AbleGoToAct2,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcSpeechData_725498, "gaNpcSpeechData_725498");
+}; D2_GLOBAL_GUARD(gaNpcSpeechKashya, "gaNpcSpeechKashya");
 int D2NPCSpeechCount = 0x2e; D2_GLOBAL_GUARD(D2NPCSpeechCount, "D2NPCSpeechCount");
 // also labelled: gaWaypointActEntryTable
-D2SpeechBankStrc gaNpcSpeechBank_725550[11] = {
+D2SpeechBankStrc gaNpcSpeechWarrivAct1[11] = { // 1.14d: 00725550
     {
         /* .wStringId = */ 0x0,
         /* .bQuestCondition = */ '\x00',
@@ -239,8 +239,8 @@ D2SpeechBankStrc gaNpcSpeechBank_725550[11] = {
         /* .eQuest = */ QUEST_TheSearchForCain,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcSpeechBank_725550, "gaNpcSpeechBank_725550");
-D2SpeechBankStrc gaNpcDialogOptionData_7255f8[9] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechWarrivAct1, "gaNpcSpeechWarrivAct1");
+D2SpeechBankStrc gaNpcSpeechGheed[9] = { // 1.14d: 007255f8
     {
         /* .wStringId = */ 0x2d,
         /* .bQuestCondition = */ '\x00',
@@ -304,8 +304,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_7255f8[9] = {
         /* .eQuest = */ QUEST_AbleGoToAct2,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_7255f8, "gaNpcDialogOptionData_7255f8");
-D2SpeechBankStrc gaNpcDialogOptionData_725680[7] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechGheed, "gaNpcSpeechGheed");
+D2SpeechBankStrc gaNpcSpeechCainAct1[7] = { // 1.14d: 00725680
     {
         /* .wStringId = */ 0x36,
         /* .bQuestCondition = */ '\x00',
@@ -355,8 +355,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_725680[7] = {
         /* .eQuest = */ QUEST_AbleGoToAct2,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_725680, "gaNpcDialogOptionData_725680");
-D2SpeechBankStrc gaNpcDialogOptionData_7256f0[7] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechCainAct1, "gaNpcSpeechCainAct1");
+D2SpeechBankStrc gaNpcSpeechCainAct2[7] = { // 1.14d: 007256f0
     {
         /* .wStringId = */ 0x129,
         /* .bQuestCondition = */ '\x00',
@@ -406,8 +406,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_7256f0[7] = {
         /* .eQuest = */ QUEST_AbleGoToAct2,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_7256f0, "gaNpcDialogOptionData_7256f0");
-D2SpeechBankStrc gaNpcDialogOptionData_725760[8] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechCainAct2, "gaNpcSpeechCainAct2");
+D2SpeechBankStrc gaNpcSpeechCainAct3[8] = { // 1.14d: 00725760
     {
         /* .wStringId = */ 0x1ca,
         /* .bQuestCondition = */ '\x00',
@@ -464,8 +464,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_725760[8] = {
         /* .eQuest = */ QUEST_AbleGoToAct2,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_725760, "gaNpcDialogOptionData_725760");
-D2SpeechBankStrc gaNpcDialogOptionData_7257d8[9] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechCainAct3, "gaNpcSpeechCainAct3");
+D2SpeechBankStrc gaNpcSpeechCharsi[9] = { // 1.14d: 007257d8
     {
         /* .wStringId = */ 0x24,
         /* .bQuestCondition = */ '\x00',
@@ -529,8 +529,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_7257d8[9] = {
         /* .eQuest = */ QUEST_AbleGoToAct2,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_7257d8, "gaNpcDialogOptionData_7257d8");
-D2SpeechBankStrc gaNpcDialogOptionData_725860[13] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechCharsi, "gaNpcSpeechCharsi");
+D2SpeechBankStrc gaNpcSpeechAkara[13] = { // 1.14d: 00725860
     {
         /* .wStringId = */ 0xb,
         /* .bQuestCondition = */ '\x00',
@@ -622,8 +622,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_725860[13] = {
         /* .eQuest = */ QUEST_SistersToTheSlaughter,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_725860, "gaNpcDialogOptionData_725860");
-D2SpeechBankStrc gaNpcDialogOptionData_725928[10] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechAkara, "gaNpcSpeechAkara");
+D2SpeechBankStrc gaNpcSpeechAtma[10] = { // 1.14d: 00725928
     {
         /* .wStringId = */ 0xdd,
         /* .bQuestCondition = */ '\x00',
@@ -694,8 +694,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_725928[10] = {
         /* .eQuest = */ QUEST_AbleGoToAct3,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_725928, "gaNpcDialogOptionData_725928");
-D2SpeechBankStrc gaNpcDialogOptionData_7259c0[12] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechAtma, "gaNpcSpeechAtma");
+D2SpeechBankStrc gaNpcSpeechDrognan[12] = { // 1.14d: 007259c0
     {
         /* .wStringId = */ 0x11d,
         /* .bQuestCondition = */ '\x00',
@@ -780,11 +780,11 @@ D2SpeechBankStrc gaNpcDialogOptionData_7259c0[12] = {
         /* .eQuest = */ QUEST_AbleGoToAct3,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_7259c0, "gaNpcDialogOptionData_7259c0");
+}; D2_GLOBAL_GUARD(gaNpcSpeechDrognan, "gaNpcSpeechDrognan");
 namespace D2Client::NPC {
 int D2NpcMenuOptionsCount = 0x30; D2_GLOBAL_GUARD(D2NpcMenuOptionsCount, "D2Client::NPC::D2NpcMenuOptionsCount");
 } // namespace D2Client::NPC
-D2SpeechBankStrc gaNpcDialogOptionData_725a78[14] = {
+D2SpeechBankStrc gaNpcSpeechGreiz[14] = { // 1.14d: 00725a78
     {
         /* .wStringId = */ 0xbe,
         /* .bQuestCondition = */ '\x00',
@@ -883,8 +883,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_725a78[14] = {
         /* .eQuest = */ QUEST_AbleGoToAct3,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_725a78, "gaNpcDialogOptionData_725a78");
-D2SpeechBankStrc gaNpcDialogOptionData_725b50[12] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechGreiz, "gaNpcSpeechGreiz");
+D2SpeechBankStrc gaNpcSpeechElzix[12] = { // 1.14d: 00725b50
     {
         /* .wStringId = */ 0xcb,
         /* .bQuestCondition = */ '\x00',
@@ -969,8 +969,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_725b50[12] = {
         /* .eQuest = */ QUEST_AbleGoToAct3,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_725b50, "gaNpcDialogOptionData_725b50");
-D2SpeechBankStrc gaNpcDialogOptionData_725c08[11] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechElzix, "gaNpcSpeechElzix");
+D2SpeechBankStrc gaNpcSpeechGeglash[11] = { // 1.14d: 00725c08
     {
         /* .wStringId = */ 0xe6,
         /* .bQuestCondition = */ '\x00',
@@ -1048,9 +1048,9 @@ D2SpeechBankStrc gaNpcDialogOptionData_725c08[11] = {
         /* .eQuest = */ QUEST_AbleGoToAct3,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_725c08, "gaNpcDialogOptionData_725c08");
+}; D2_GLOBAL_GUARD(gaNpcSpeechGeglash, "gaNpcSpeechGeglash");
 // also labelled: gaNpcDialogOptionData_725cb0
-D2SpeechBankStrc gaNpcSpeechBank_725cb0[10] = {
+D2SpeechBankStrc gaNpcSpeechJerhyn[10] = { // 1.14d: 00725cb0
     {
         /* .wStringId = */ 0xfd,
         /* .bQuestCondition = */ '\x00',
@@ -1121,8 +1121,8 @@ D2SpeechBankStrc gaNpcSpeechBank_725cb0[10] = {
         /* .eQuest = */ QUEST_AbleGoToAct3,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcSpeechBank_725cb0, "gaNpcSpeechBank_725cb0");
-D2SpeechBankStrc gaNpcSpriteFrameData_725d48[12] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechJerhyn, "gaNpcSpeechJerhyn");
+D2SpeechBankStrc gaNpcSpeechLysander[12] = { // 1.14d: 00725d48
     {
         /* .wStringId = */ 0x112,
         /* .bQuestCondition = */ '\x00',
@@ -1207,8 +1207,8 @@ D2SpeechBankStrc gaNpcSpriteFrameData_725d48[12] = {
         /* .eQuest = */ QUEST_AbleGoToAct3,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcSpriteFrameData_725d48, "gaNpcSpriteFrameData_725d48");
-D2SpeechBankStrc gaNpcSpriteFrameData_725e00[11] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechLysander, "gaNpcSpeechLysander");
+D2SpeechBankStrc gaNpcSpeechFara[11] = { // 1.14d: 00725e00
     {
         /* .wStringId = */ 0x107,
         /* .bQuestCondition = */ '\x00',
@@ -1286,8 +1286,8 @@ D2SpeechBankStrc gaNpcSpriteFrameData_725e00[11] = {
         /* .eQuest = */ QUEST_AbleGoToAct3,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcSpriteFrameData_725e00, "gaNpcSpriteFrameData_725e00");
-D2SpeechBankStrc gaNpcDialogOptionData_725ea8[12] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechFara, "gaNpcSpeechFara");
+D2SpeechBankStrc gaNpcSpeechMeshifAct2[12] = { // 1.14d: 00725ea8
     {
         /* .wStringId = */ 0xf1,
         /* .bQuestCondition = */ '\x00',
@@ -1372,8 +1372,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_725ea8[12] = {
         /* .eQuest = */ QUEST_AbleGoToAct3,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_725ea8, "gaNpcDialogOptionData_725ea8");
-D2SpeechBankStrc gaNpcDialogOptionData_725f60[7] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechMeshifAct2, "gaNpcSpeechMeshifAct2");
+D2SpeechBankStrc gaNpcSpeechWarrivAct2[7] = { // 1.14d: 00725f60
     {
         /* .wStringId = */ 0xd7,
         /* .bQuestCondition = */ '\x00',
@@ -1423,8 +1423,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_725f60[7] = {
         /* .eQuest = */ QUEST_AbleGoToAct3,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_725f60, "gaNpcDialogOptionData_725f60");
-D2SpeechBankStrc gaNpcDialogOptionData_725fd0[11] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechWarrivAct2, "gaNpcSpeechWarrivAct2");
+D2SpeechBankStrc gaNpcSpeechMeshifAct3[11] = { // 1.14d: 00725fd0
     {
         /* .wStringId = */ 0x1de,
         /* .bQuestCondition = */ '\x00',
@@ -1502,8 +1502,8 @@ D2SpeechBankStrc gaNpcDialogOptionData_725fd0[11] = {
         /* .eQuest = */ QUEST_AbleGoToAct4,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcDialogOptionData_725fd0, "gaNpcDialogOptionData_725fd0");
-D2SpeechBankStrc D2SpeechBankStrc_ARRAY_00726078[12] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechMeshifAct3, "gaNpcSpeechMeshifAct3");
+D2SpeechBankStrc gaNpcSpeechHratli[12] = { // 1.14d: 00726078
     {
         /* .wStringId = */ 0x1d1,
         /* .bQuestCondition = */ '\x00',
@@ -1588,9 +1588,9 @@ D2SpeechBankStrc D2SpeechBankStrc_ARRAY_00726078[12] = {
         /* .eQuest = */ QUEST_UnknownDuplicate1,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(D2SpeechBankStrc_ARRAY_00726078, "D2SpeechBankStrc_ARRAY_00726078");
+}; D2_GLOBAL_GUARD(gaNpcSpeechHratli, "gaNpcSpeechHratli");
 // also labelled: gaNpcSpriteFrameData_726165
-D2SpeechBankStrc gaNpcSpeechBank_726130[9] = {
+D2SpeechBankStrc gaNpcSpeechAsheara[9] = { // 1.14d: 00726130
     {
         /* .wStringId = */ 0x1ea,
         /* .bQuestCondition = */ '\x00',
@@ -1654,8 +1654,8 @@ D2SpeechBankStrc gaNpcSpeechBank_726130[9] = {
         /* .eQuest = */ QUEST_AbleGoToAct4,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcSpeechBank_726130, "gaNpcSpeechBank_726130");
-D2SpeechBankStrc D2SpeechBankStrc_ARRAY_007261b8[11] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechAsheara, "gaNpcSpeechAsheara");
+D2SpeechBankStrc gaNpcSpeechAlkor[11] = { // 1.14d: 007261b8
     {
         /* .wStringId = */ 0x1f5,
         /* .bQuestCondition = */ '\x00',
@@ -1733,8 +1733,8 @@ D2SpeechBankStrc D2SpeechBankStrc_ARRAY_007261b8[11] = {
         /* .eQuest = */ QUEST_AbleGoToAct4,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(D2SpeechBankStrc_ARRAY_007261b8, "D2SpeechBankStrc_ARRAY_007261b8");
-D2SpeechBankStrc D2SpeechBankStrc_ARRAY_00726260[12] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechAlkor, "gaNpcSpeechAlkor");
+D2SpeechBankStrc gaNpcSpeechOrmus[12] = { // 1.14d: 00726260
     {
         /* .wStringId = */ 0x202,
         /* .bQuestCondition = */ '\x00',
@@ -1819,8 +1819,8 @@ D2SpeechBankStrc D2SpeechBankStrc_ARRAY_00726260[12] = {
         /* .eQuest = */ QUEST_AbleGoToAct4,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(D2SpeechBankStrc_ARRAY_00726260, "D2SpeechBankStrc_ARRAY_00726260");
-D2SpeechBankStrc gaNpcSpriteFrameData_726314[3] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechOrmus, "gaNpcSpeechOrmus");
+D2SpeechBankStrc gaNpcSpeechTyrael[3] = { // 1.14d: 00726314
     {
         /* .wStringId = */ 0x298,
         /* .bQuestCondition = */ '\x00',
@@ -1842,8 +1842,8 @@ D2SpeechBankStrc gaNpcSpriteFrameData_726314[3] = {
         /* .eQuest = */ QUEST_AbleGoToAct4,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcSpriteFrameData_726314, "gaNpcSpriteFrameData_726314");
-D2SpeechBankStrc D2SpeechBankStrc_ARRAY_00726344[3] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechTyrael, "gaNpcSpeechTyrael");
+D2SpeechBankStrc gaNpcSpeechCainAct4[3] = { // 1.14d: 00726344
     {
         /* .wStringId = */ 0x29a,
         /* .bQuestCondition = */ '\x00',
@@ -1865,8 +1865,8 @@ D2SpeechBankStrc D2SpeechBankStrc_ARRAY_00726344[3] = {
         /* .eQuest = */ QUEST_AbleGoToAct4,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(D2SpeechBankStrc_ARRAY_00726344, "D2SpeechBankStrc_ARRAY_00726344");
-D2SpeechBankStrc D2SpeechBankStrc_ARRAY_00726378[6] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechCainAct4, "gaNpcSpeechCainAct4");
+D2SpeechBankStrc gaNpcSpeechNatalya[6] = { // 1.14d: 00726378
     {
         /* .wStringId = */ 0x1c5,
         /* .bQuestCondition = */ '\x00',
@@ -1909,8 +1909,8 @@ D2SpeechBankStrc D2SpeechBankStrc_ARRAY_00726378[6] = {
         /* .eQuest = */ QUEST_AbleGoToAct4,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(D2SpeechBankStrc_ARRAY_00726378, "D2SpeechBankStrc_ARRAY_00726378");
-D2SpeechBankStrc D2SpeechBankStrc_ARRAY_007263d8[12] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechNatalya, "gaNpcSpeechNatalya");
+D2SpeechBankStrc gaNpcSpeechCainAct5[12] = { // 1.14d: 007263d8
     {
         /* .wStringId = */ 0x4e23,
         /* .bQuestCondition = */ '\x00',
@@ -1995,8 +1995,8 @@ D2SpeechBankStrc D2SpeechBankStrc_ARRAY_007263d8[12] = {
         /* .eQuest = */ QUEST_AbleGoToAct5,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(D2SpeechBankStrc_ARRAY_007263d8, "D2SpeechBankStrc_ARRAY_007263d8");
-D2SpeechBankStrc gaNpcSpriteFrameData_726490[12] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechCainAct5, "gaNpcSpeechCainAct5");
+D2SpeechBankStrc gaNpcSpeechAnya[12] = { // 1.14d: 00726490
     {
         /* .wStringId = */ 0x4e2e,
         /* .bQuestCondition = */ '\x00',
@@ -2081,9 +2081,9 @@ D2SpeechBankStrc gaNpcSpriteFrameData_726490[12] = {
         /* .eQuest = */ QUEST_AbleGoToAct5,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcSpriteFrameData_726490, "gaNpcSpriteFrameData_726490");
+}; D2_GLOBAL_GUARD(gaNpcSpeechAnya, "gaNpcSpeechAnya");
 // also labelled: gbyCharClassNameTableStart
-D2SpeechBankStrc gaNpcSpeechBank_726548[12] = {
+D2SpeechBankStrc gaNpcSpeechLarzuk[12] = { // 1.14d: 00726548
     {
         /* .wStringId = */ 0x4e39,
         /* .bQuestCondition = */ '\x00',
@@ -2168,8 +2168,8 @@ D2SpeechBankStrc gaNpcSpeechBank_726548[12] = {
         /* .eQuest = */ QUEST_AbleGoToAct5,
         /* .nPlayerClass = */ 0x7
     }
-}; D2_GLOBAL_GUARD(gaNpcSpeechBank_726548, "gaNpcSpeechBank_726548");
-D2SpeechBankStrc D2SpeechBankStrc_ARRAY_00726600[16] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechLarzuk, "gaNpcSpeechLarzuk");
+D2SpeechBankStrc gaNpcSpeechMalah[16] = { // 1.14d: 00726600
     {
         /* .wStringId = */ 0x4e45,
         /* .bQuestCondition = */ '\x00',
@@ -2282,8 +2282,8 @@ D2SpeechBankStrc D2SpeechBankStrc_ARRAY_00726600[16] = {
         /* .eQuest = */ QUEST_AbleGoToAct5,
         /* .nPlayerClass = */ 0x4
     }
-}; D2_GLOBAL_GUARD(D2SpeechBankStrc_ARRAY_00726600, "D2SpeechBankStrc_ARRAY_00726600");
-D2SpeechBankStrc D2SpeechBankStrc_ARRAY_007266f0[12] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechMalah, "gaNpcSpeechMalah");
+D2SpeechBankStrc gaNpcSpeechNihlathak[12] = { // 1.14d: 007266f0
     {
         /* .wStringId = */ 0x4e55,
         /* .bQuestCondition = */ '\x00',
@@ -2368,8 +2368,8 @@ D2SpeechBankStrc D2SpeechBankStrc_ARRAY_007266f0[12] = {
         /* .eQuest = */ QUEST_AbleGoToAct5,
         /* .nPlayerClass = */ 0x2
     }
-}; D2_GLOBAL_GUARD(D2SpeechBankStrc_ARRAY_007266f0, "D2SpeechBankStrc_ARRAY_007266f0");
-D2SpeechBankStrc D2SpeechBankStrc_ARRAY_007267a8[11] = {
+}; D2_GLOBAL_GUARD(gaNpcSpeechNihlathak, "gaNpcSpeechNihlathak");
+D2SpeechBankStrc gaNpcSpeechQualKehk[11] = { // 1.14d: 007267a8
     {
         /* .wStringId = */ 0x4e61,
         /* .bQuestCondition = */ '\x00',
@@ -2447,12 +2447,12 @@ D2SpeechBankStrc D2SpeechBankStrc_ARRAY_007267a8[11] = {
         /* .eQuest = */ QUEST_AbleGoToAct5,
         /* .nPlayerClass = */ 0x3
     }
-}; D2_GLOBAL_GUARD(D2SpeechBankStrc_ARRAY_007267a8, "D2SpeechBankStrc_ARRAY_007267a8");
+}; D2_GLOBAL_GUARD(gaNpcSpeechQualKehk, "gaNpcSpeechQualKehk");
 D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x94,
         /* .nAct = */ 0x0,
-        /* .pBank = */ gaNpcDialogOptionData_725860,
+        /* .pBank = */ gaNpcSpeechAkara,
         /* .nCount = */ 0xd,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2464,7 +2464,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x9a,
         /* .nAct = */ 0x0,
-        /* .pBank = */ gaNpcDialogOptionData_7257d8,
+        /* .pBank = */ gaNpcSpeechCharsi,
         /* .nCount = */ 0x9,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2476,7 +2476,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x92,
         /* .nAct = */ 0x0,
-        /* .pBank = */ gaNpcDialogOptionData_725680,
+        /* .pBank = */ gaNpcSpeechCainAct1,
         /* .nCount = */ 0x7,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2488,7 +2488,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x93,
         /* .nAct = */ 0x0,
-        /* .pBank = */ gaNpcDialogOptionData_7255f8,
+        /* .pBank = */ gaNpcSpeechGheed,
         /* .nCount = */ 0x9,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2500,7 +2500,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x96,
         /* .nAct = */ 0x0,
-        /* .pBank = */ gaNpcSpeechData_725498,
+        /* .pBank = */ gaNpcSpeechKashya,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2512,7 +2512,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x9b,
         /* .nAct = */ 0x0,
-        /* .pBank = */ gaNpcSpeechBank_725550,
+        /* .pBank = */ gaNpcSpeechWarrivAct1,
         /* .nCount = */ 0xb,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2524,7 +2524,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x14b,
         /* .nAct = */ 0x0,
-        /* .pBank = */ gaNpcSpeechBank_725550,
+        /* .pBank = */ gaNpcSpeechWarrivAct1,
         /* .nCount = */ 0x0,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2536,7 +2536,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x10a,
         /* .nAct = */ 0x0,
-        /* .pBank = */ gaNpcSpeechBank_725550,
+        /* .pBank = */ gaNpcSpeechWarrivAct1,
         /* .nCount = */ 0x0,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2548,7 +2548,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x198,
         /* .nAct = */ 0x3,
-        /* .pBank = */ gaNpcSpeechBank_725550,
+        /* .pBank = */ gaNpcSpeechWarrivAct1,
         /* .nCount = */ 0x0,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2560,7 +2560,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xaf,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcDialogOptionData_725f60,
+        /* .pBank = */ gaNpcSpeechWarrivAct2,
         /* .nCount = */ 0x7,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2572,7 +2572,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xb0,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcDialogOptionData_725928,
+        /* .pBank = */ gaNpcSpeechAtma,
         /* .nCount = */ 0xa,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2584,7 +2584,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xb1,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcDialogOptionData_7259c0,
+        /* .pBank = */ gaNpcSpeechDrognan,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2596,7 +2596,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xc7,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcDialogOptionData_725b50,
+        /* .pBank = */ gaNpcSpeechElzix,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2608,7 +2608,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xc8,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcDialogOptionData_725c08,
+        /* .pBank = */ gaNpcSpeechGeglash,
         /* .nCount = */ 0xb,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2620,7 +2620,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xc6,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcDialogOptionData_725a78,
+        /* .pBank = */ gaNpcSpeechGreiz,
         /* .nCount = */ 0xe,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2632,7 +2632,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xc9,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcSpeechBank_725cb0,
+        /* .pBank = */ gaNpcSpeechJerhyn,
         /* .nCount = */ 0xa,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2644,7 +2644,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xca,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcSpriteFrameData_725d48,
+        /* .pBank = */ gaNpcSpeechLysander,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2656,7 +2656,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xb2,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcSpriteFrameData_725e00,
+        /* .pBank = */ gaNpcSpeechFara,
         /* .nCount = */ 0xb,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2668,7 +2668,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xd2,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcDialogOptionData_725ea8,
+        /* .pBank = */ gaNpcSpeechMeshifAct2,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2680,7 +2680,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x109,
         /* .nAct = */ 0x0,
-        /* .pBank = */ gaNpcDialogOptionData_725680,
+        /* .pBank = */ gaNpcSpeechCainAct1,
         /* .nCount = */ 0x7,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2692,7 +2692,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xf4,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcDialogOptionData_7256f0,
+        /* .pBank = */ gaNpcSpeechCainAct2,
         /* .nCount = */ 0x7,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2704,7 +2704,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xf5,
         /* .nAct = */ 0x2,
-        /* .pBank = */ gaNpcDialogOptionData_725760,
+        /* .pBank = */ gaNpcSpeechCainAct3,
         /* .nCount = */ 0x8,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2716,7 +2716,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xf6,
         /* .nAct = */ 0x3,
-        /* .pBank = */ D2SpeechBankStrc_ARRAY_00726344,
+        /* .pBank = */ gaNpcSpeechCainAct4,
         /* .nCount = */ 0x3,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2728,7 +2728,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xfb,
         /* .nAct = */ 0x1,
-        /* .pBank = */ gaNpcSpriteFrameData_726314,
+        /* .pBank = */ gaNpcSpeechTyrael,
         /* .nCount = */ 0x3,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2740,7 +2740,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xfc,
         /* .nAct = */ 0x2,
-        /* .pBank = */ gaNpcSpeechBank_726130,
+        /* .pBank = */ gaNpcSpeechAsheara,
         /* .nCount = */ 0x9,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2752,7 +2752,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xfd,
         /* .nAct = */ 0x2,
-        /* .pBank = */ D2SpeechBankStrc_ARRAY_00726078,
+        /* .pBank = */ gaNpcSpeechHratli,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2764,7 +2764,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xfe,
         /* .nAct = */ 0x2,
-        /* .pBank = */ D2SpeechBankStrc_ARRAY_007261b8,
+        /* .pBank = */ gaNpcSpeechAlkor,
         /* .nCount = */ 0xb,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2776,7 +2776,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0xff,
         /* .nAct = */ 0x2,
-        /* .pBank = */ D2SpeechBankStrc_ARRAY_00726260,
+        /* .pBank = */ gaNpcSpeechOrmus,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2788,7 +2788,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x196,
         /* .nAct = */ 0x2,
-        /* .pBank = */ gaNpcSpriteFrameData_725e00,
+        /* .pBank = */ gaNpcSpeechFara,
         /* .nCount = */ 0xb,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2800,7 +2800,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x101,
         /* .nAct = */ 0x2,
-        /* .pBank = */ gaNpcSpriteFrameData_725e00,
+        /* .pBank = */ gaNpcSpeechFara,
         /* .nCount = */ 0xb,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2812,7 +2812,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x108,
         /* .nAct = */ 0x2,
-        /* .pBank = */ gaNpcDialogOptionData_725fd0,
+        /* .pBank = */ gaNpcSpeechMeshifAct3,
         /* .nCount = */ 0xb,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2824,7 +2824,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x129,
         /* .nAct = */ 0x2,
-        /* .pBank = */ D2SpeechBankStrc_ARRAY_00726378,
+        /* .pBank = */ gaNpcSpeechNatalya,
         /* .nCount = */ 0x6,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2836,7 +2836,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x16f,
         /* .nAct = */ 0x3,
-        /* .pBank = */ gaNpcSpriteFrameData_726314,
+        /* .pBank = */ gaNpcSpeechTyrael,
         /* .nCount = */ 0x3,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2848,7 +2848,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x195,
         /* .nAct = */ 0x3,
-        /* .pBank = */ gaNpcSpriteFrameData_726314,
+        /* .pBank = */ gaNpcSpeechTyrael,
         /* .nCount = */ 0x3,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2860,7 +2860,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x101,
         /* .nAct = */ 0x3,
-        /* .pBank = */ gaNpcSpriteFrameData_726314,
+        /* .pBank = */ gaNpcSpeechTyrael,
         /* .nCount = */ 0x3,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2872,7 +2872,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x1ff,
         /* .nAct = */ 0x4,
-        /* .pBank = */ gaNpcSpeechBank_726548,
+        /* .pBank = */ gaNpcSpeechLarzuk,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2884,7 +2884,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x200,
         /* .nAct = */ 0x4,
-        /* .pBank = */ gaNpcSpriteFrameData_726490,
+        /* .pBank = */ gaNpcSpeechAnya,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2896,7 +2896,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x201,
         /* .nAct = */ 0x4,
-        /* .pBank = */ D2SpeechBankStrc_ARRAY_00726600,
+        /* .pBank = */ gaNpcSpeechMalah,
         /* .nCount = */ 0x10,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2908,7 +2908,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x202,
         /* .nAct = */ 0x4,
-        /* .pBank = */ D2SpeechBankStrc_ARRAY_007266f0,
+        /* .pBank = */ gaNpcSpeechNihlathak,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2920,7 +2920,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x203,
         /* .nAct = */ 0x4,
-        /* .pBank = */ D2SpeechBankStrc_ARRAY_007267a8,
+        /* .pBank = */ gaNpcSpeechQualKehk,
         /* .nCount = */ 0xb,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2932,7 +2932,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x209,
         /* .nAct = */ 0x4,
-        /* .pBank = */ gaNpcSpriteFrameData_726314,
+        /* .pBank = */ gaNpcSpeechTyrael,
         /* .nCount = */ 0x3,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2944,7 +2944,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x208,
         /* .nAct = */ 0x4,
-        /* .pBank = */ D2SpeechBankStrc_ARRAY_007263d8,
+        /* .pBank = */ gaNpcSpeechCainAct5,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2956,7 +2956,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x20f,
         /* .nAct = */ 0x4,
-        /* .pBank = */ gaNpcSpriteFrameData_726490,
+        /* .pBank = */ gaNpcSpeechAnya,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2968,7 +2968,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x219,
         /* .nAct = */ 0x4,
-        /* .pBank = */ gaNpcSpriteFrameData_726490,
+        /* .pBank = */ gaNpcSpeechAnya,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2980,7 +2980,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x21a,
         /* .nAct = */ 0x4,
-        /* .pBank = */ gaNpcSpriteFrameData_726490,
+        /* .pBank = */ gaNpcSpeechAnya,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -2992,7 +2992,7 @@ D2NPCSpeechStrc D2NPCSpeech[46] = {
     {
         /* .nNpcID = */ 0x21b,
         /* .nAct = */ 0x4,
-        /* .pBank = */ gaNpcSpriteFrameData_726490,
+        /* .pBank = */ gaNpcSpeechAnya,
         /* .nCount = */ 0xc,
         /* .nGossip = */ 0x0,
         /* .bSpoken = */ false,
@@ -3676,7 +3676,7 @@ void __stdcall SelectRandomDialogOption(D2NPCSpeechStrc * pSpeech) {
           }
 
           if (D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, pSpeech->pBank[*pnGossip].eQuest, QUESTSTATE_Completed) == pSpeech->pBank[*pnGossip].nQuestCompleted) {
-            if (pSpeech->pBank == gaNpcSpeechBank_725cb0 && pSpeech->pBank[*pnGossip].wStringId == 0xff
+            if (pSpeech->pBank == gaNpcSpeechJerhyn && pSpeech->pBank[*pnGossip].wStringId == 0xff
                 && D2Common::QuestRecord::GetQuestState(gNpcMenuState.pGameQuestRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted) == 1) {
               *pnGossip = 2;
             }
@@ -3733,10 +3733,10 @@ static inline bool IsMessageUnhandled(uint16_t nMsgType) {
 // 1.14d mac: 000c5302
 uint16_t __fastcall FindNextUnhandledMessage(int16_t nMsgTypeToFind) {
     // Static local variables (originally global data)
-    static int32_t gnNpcDialogOptionData_725c04 = 0x2; D2_STATIC_GUARD(gnNpcDialogOptionData_725c04, "D2Client::UI::npcmenu::FindNextUnhandledMessage::gnNpcDialogOptionData_725c04");
+    static int32_t gnNpcTalkMessageSuccessorCount = 0x2; D2_STATIC_GUARD(gnNpcTalkMessageSuccessorCount, "D2Client::UI::npcmenu::FindNextUnhandledMessage::gnNpcTalkMessageSuccessorCount"); // 1.14d: 00725c04
     static uint16_t gNPCMenuMouseWheelOffsetY[6] = { 0x7b, 0x7e, 0x109, 0x0, 0x7d, 0x7e }; D2_STATIC_GUARD(gNPCMenuMouseWheelOffsetY, "D2Client::UI::npcmenu::FindNextUnhandledMessage::gNPCMenuMouseWheelOffsetY");
 
-    for (int i = 0; i < gnNpcDialogOptionData_725c04; i++) {
+    for (int i = 0; i < gnNpcTalkMessageSuccessorCount; i++) {
       if (gNPCMenuMouseWheelOffsetY[i * 4] == (uint16_t)nMsgTypeToFind) {
         return gNPCMenuMouseWheelOffsetY[i * 4 + 1];
       }

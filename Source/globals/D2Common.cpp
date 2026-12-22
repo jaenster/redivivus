@@ -172,7 +172,7 @@ namespace D2Common::DATATBLS::LvlTbls {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char * gaLanguageNames_00744508[15] = {
+char * gaLanguageNamesLvlTbls[15] = { // 1.14d: 00744508
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -188,7 +188,7 @@ char * gaLanguageNames_00744508[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_00744508, "D2Common::DATATBLS::LvlTbls::gaLanguageNames_00744508");
+}; D2_GLOBAL_GUARD(gaLanguageNamesLvlTbls, "D2Common::DATATBLS::LvlTbls::gaLanguageNamesLvlTbls");
 
 // =============================================================================
 // Initialized scalars
@@ -1931,7 +1931,7 @@ namespace D2Common::DUNGEON::Dungeon {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char * gaLanguageNames_007443a8[15] = {
+char * gaLanguageNamesDungeon[15] = { // 1.14d: 007443a8
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -1947,7 +1947,7 @@ char * gaLanguageNames_007443a8[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_007443a8, "D2Common::DUNGEON::Dungeon::gaLanguageNames_007443a8");
+}; D2_GLOBAL_GUARD(gaLanguageNamesDungeon, "D2Common::DUNGEON::Dungeon::gaLanguageNamesDungeon");
 
 } // namespace D2Common::DUNGEON::Dungeon
 
@@ -1959,7 +1959,7 @@ namespace D2Common::Environment {
 
 uint32_t gnTimeRates[3] = { 0x80, 0x4, 0x8 }; D2_GLOBAL_GUARD(gnTimeRates, "D2Common::Environment::gnTimeRates");
 
-char * gaLanguageNames_007444c8[15] = {
+char * gaLanguageNamesEnvironment[15] = { // 1.14d: 007444c8
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -1975,7 +1975,7 @@ char * gaLanguageNames_007444c8[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_007444c8, "D2Common::Environment::gaLanguageNames_007444c8");
+}; D2_GLOBAL_GUARD(gaLanguageNamesEnvironment, "D2Common::Environment::gaLanguageNamesEnvironment");
 
 } // namespace D2Common::Environment
 
@@ -1985,7 +1985,7 @@ namespace D2Common::Units {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char * gaLanguageNames_00744588[15] = {
+char * gaLanguageNamesUnits[15] = { // 1.14d: 00744588
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -2001,9 +2001,9 @@ char * gaLanguageNames_00744588[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_00744588, "D2Common::Units::gaLanguageNames_00744588");
+}; D2_GLOBAL_GUARD(gaLanguageNamesUnits, "D2Common::Units::gaLanguageNamesUnits");
 
-char * gaLanguageNames_007445c4[15] = {
+char * gaLanguageNamesUnits2[15] = { // 1.14d: 007445c4
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -2019,9 +2019,9 @@ char * gaLanguageNames_007445c4[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_007445c4, "D2Common::Units::gaLanguageNames_007445c4");
+}; D2_GLOBAL_GUARD(gaLanguageNamesUnits2, "D2Common::Units::gaLanguageNamesUnits2");
 
-char * gaLanguageNames_00744600[15] = {
+char * gaLanguageNamesUnits3[15] = { // 1.14d: 00744600
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -2037,7 +2037,7 @@ char * gaLanguageNames_00744600[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_00744600, "D2Common::Units::gaLanguageNames_00744600");
+}; D2_GLOBAL_GUARD(gaLanguageNamesUnits3, "D2Common::Units::gaLanguageNamesUnits3");
 
 } // namespace D2Common::Units
 
@@ -2047,7 +2047,7 @@ namespace D2Common::Monsters::MONSTERS {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char * gaLanguageNames_00745648[15] = {
+char * gaLanguageNamesMonsters[15] = { // 1.14d: 00745648
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -2063,9 +2063,9 @@ char * gaLanguageNames_00745648[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_00745648, "D2Common::Monsters::MONSTERS::gaLanguageNames_00745648");
+}; D2_GLOBAL_GUARD(gaLanguageNamesMonsters, "D2Common::Monsters::MONSTERS::gaLanguageNamesMonsters");
 
-char * gaLanguageNames_00745684[15] = {
+char * gaLanguageNamesMonsters2[15] = { // 1.14d: 00745684
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -2081,9 +2081,9 @@ char * gaLanguageNames_00745684[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_00745684, "D2Common::Monsters::MONSTERS::gaLanguageNames_00745684");
+}; D2_GLOBAL_GUARD(gaLanguageNamesMonsters2, "D2Common::Monsters::MONSTERS::gaLanguageNamesMonsters2");
 
-char * gaLanguageNames_007456c0[15] = {
+char * gaLanguageNamesMonsters3[15] = { // 1.14d: 007456c0
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -2099,9 +2099,9 @@ char * gaLanguageNames_007456c0[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_007456c0, "D2Common::Monsters::MONSTERS::gaLanguageNames_007456c0");
+}; D2_GLOBAL_GUARD(gaLanguageNamesMonsters3, "D2Common::Monsters::MONSTERS::gaLanguageNamesMonsters3");
 
-char * gaLanguageNames_007456fc[15] = {
+char * gaLanguageNamesMonsters4[15] = { // 1.14d: 007456fc
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -2117,9 +2117,9 @@ char * gaLanguageNames_007456fc[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_007456fc, "D2Common::Monsters::MONSTERS::gaLanguageNames_007456fc");
+}; D2_GLOBAL_GUARD(gaLanguageNamesMonsters4, "D2Common::Monsters::MONSTERS::gaLanguageNamesMonsters4");
 
-char * gaLanguageNames_00745738[15] = {
+char * gaLanguageNamesMonsters5[15] = { // 1.14d: 00745738
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -2135,7 +2135,7 @@ char * gaLanguageNames_00745738[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_00745738, "D2Common::Monsters::MONSTERS::gaLanguageNames_00745738");
+}; D2_GLOBAL_GUARD(gaLanguageNamesMonsters5, "D2Common::Monsters::MONSTERS::gaLanguageNamesMonsters5");
 
 } // namespace D2Common::Monsters::MONSTERS
 
@@ -3878,7 +3878,7 @@ uint32_t gaOverlayVariantCodes[43] = {
     0x20797668
 }; D2_GLOBAL_GUARD(gaOverlayVariantCodes, "D2Common::DATATBLS::OverlayTbls::gaOverlayVariantCodes");
 
-char * gaLanguageNames_00748a58[16] = {
+char * gaLanguageNamesOverlayTbls[16] = { // 1.14d: 00748a58
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -3895,9 +3895,9 @@ char * gaLanguageNames_00748a58[16] = {
     (char*)"Unknown",
     (char*)"14",
     nullptr
-}; D2_GLOBAL_GUARD(gaLanguageNames_00748a58, "D2Common::DATATBLS::OverlayTbls::gaLanguageNames_00748a58");
+}; D2_GLOBAL_GUARD(gaLanguageNamesOverlayTbls, "D2Common::DATATBLS::OverlayTbls::gaLanguageNamesOverlayTbls");
 
-char * gaLanguageNames_00748a98[15] = {
+char * gaLanguageNamesOverlayTbls2[15] = { // 1.14d: 00748a98
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -3913,7 +3913,7 @@ char * gaLanguageNames_00748a98[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_00748a98, "D2Common::DATATBLS::OverlayTbls::gaLanguageNames_00748a98");
+}; D2_GLOBAL_GUARD(gaLanguageNamesOverlayTbls2, "D2Common::DATATBLS::OverlayTbls::gaLanguageNamesOverlayTbls2");
 
 } // namespace D2Common::DATATBLS::OverlayTbls
 

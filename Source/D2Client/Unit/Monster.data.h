@@ -13,4 +13,4 @@
 
 #include "Source/D2Headers/d2_platform.h"
 
-extern char * gaLanguageNames_007251e0[15];
+extern char * gaLanguageNamesMonster[15];

@@ -1758,7 +1758,7 @@ static void __stdcall sDrawDamageNumbers(int32_t nMinDamage, int32_t nMaxDamage,
 // 1.14d mac: 000dd5b5
 void __fastcall DrawTwoLineText(uint16_t * wszText1, uint16_t * wszText2, int32_t nXLeft, int32_t nYBase, int32_t nXRight, int32_t dwColor1, int32_t dwColor2) {
     // Static local variables (originally global data)
-    static int32_t gnSkillDescLayoutPos_0072d8d0 = 0x2; D2_STATIC_GUARD(gnSkillDescLayoutPos_0072d8d0, "D2Client::UI::SkillDesc::DrawTwoLineText::gnSkillDescLayoutPos_0072d8d0");
+    static int32_t gnSkillDescSecondLineOffsetY = 0x2; D2_STATIC_GUARD(gnSkillDescSecondLineOffsetY, "D2Client::UI::SkillDesc::DrawTwoLineText::gnSkillDescSecondLineOffsetY"); // 1.14d: 0072d8d0
     static int32_t gnSkillDescLayoutPos = -0x6; D2_STATIC_GUARD(gnSkillDescLayoutPos, "D2Client::UI::SkillDesc::DrawTwoLineText::gnSkillDescLayoutPos");
     static uint8_t gbSkillDescTwoLineFontAdjusted; D2_STATIC_GUARD_BSS(gbSkillDescTwoLineFontAdjusted, "D2Client::UI::SkillDesc::DrawTwoLineText::gbSkillDescTwoLineFontAdjusted");
 
@@ -1780,7 +1780,7 @@ void __fastcall DrawTwoLineText(uint16_t * wszText1, uint16_t * wszText2, int32_
     }
 
     ui::DrawTextCentered(Inv::gnPanelOffsetX + nXLeft, Inv::gnPanelOffsetY + Inv::ScreenSizeY + gnSkillDescLayoutPos - 0x1e0 + nYBase, Inv::gnPanelOffsetX + nXRight, wszText1, dwColor1);
-    ui::DrawTextCentered(Inv::gnPanelOffsetX + nXLeft, gnSkillDescLayoutPos_0072d8d0 + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0 + nYBase, Inv::gnPanelOffsetX + nXRight, wszText2, dwColor2);
+    ui::DrawTextCentered(Inv::gnPanelOffsetX + nXLeft, gnSkillDescSecondLineOffsetY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0 + nYBase, Inv::gnPanelOffsetX + nXRight, wszText2, dwColor2);
 }
 
 static void __stdcall sDrawSingleNumber(int32_t nColorIdx, int32_t nScreenX, int32_t nScreenY, int32_t nScreenZ, int32_t nValue) {

@@ -4,4 +4,4 @@
 // the library's copyright string, as the end of the loop that copies the table (ASCII mode only).
 // It is the end of that table.
 #pragma once
-#define s_PKWARE_Data_Compression_Library_f_0074be60 (gaPKWARE_DistCodeTable + 256)
+#define gszPkwareCopyright (gaPKWARE_DistCodeTable + 256)

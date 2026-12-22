@@ -170,13 +170,13 @@ void __stdcall UIMenuPlayerProfileLabels();
 // Destroys the profile dialog: the view forms (gnProfileDialogMode 1) or the edit forms (mode 2), then the shared labels and the OK and ladder buttons; resets the mode to 0 and restores the lobby panel and focus. Does nothing but the restore when no dialog is open.
 // Provenance: asm 00443e10..00443ea0; the forms are the ones CreateViewProfileDialog / CreateEditProfileDialog create.
 void __stdcall CloseProfileDialog();
-// OnPress callback of the profile dialog's ladder button (FORMS_PredefinedFormStrc_0070e980, label string 0x14c3).
+// OnPress callback of the profile dialog's ladder button (gtFormProfileLadderButton, label string 0x14c3).
 // Closes the profile forms (OOGUTIL_ClearGameList), opens the ladder board that matches gnProfileUserExpansionFlag /
 // gnProfileUserHardcoreFlag (CHATDLG_OpenLadder{Classic,Expansion}{Softcore,Hardcore}), then RequestLadderRank(gszProfileCharacterName, hardcore, expansion).
 // Returns 1. Entry proven by the fpOnPressCallback pointer at 0070e9a0 (RET 0x4).
 BOOL __stdcall OnPressProfileLadder(struct D2ControlMsg * pControlMsg);
 void __fastcall GetProfileCharacterName(char * szDest);
-// OnPress callback of the profile dialog's close button (FORMS_PredefinedFormStrc_0070e920, label string 0x13ef).
+// OnPress callback of the profile dialog's close button (gtFormProfileCloseButton, label string 0x13ef).
 // Closes the profile forms (OOGUTIL_ClearGameList) and returns 1. Entry proven by the fpOnPressCallback pointer at 0070e940 (RET 0x4).
 BOOL __stdcall OnPressProfileClose(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall OnPressProfileOK(struct D2ControlMsg * pControlMsg);

@@ -120,8 +120,8 @@ namespace D2Lang::StrTable::strtable {
 
 char * gpszStringTblPathFormat = (char*)"data\\local\\lng\\%s\\string.tbl"; D2_GLOBAL_GUARD(gpszStringTblPathFormat, "D2Lang::StrTable::strtable::gpszStringTblPathFormat");
 char * gpszFontMapPathFormat = (char*)"data\\local\\font\\%s\\default.map"; D2_GLOBAL_GUARD(gpszFontMapPathFormat, "D2Lang::StrTable::strtable::gpszFontMapPathFormat");
-char * gpszPatchStringTblPathFormat = s_data_local_lng__s_patchstring_tbl_006e02b4; D2_GLOBAL_GUARD(gpszPatchStringTblPathFormat, "D2Lang::StrTable::strtable::gpszPatchStringTblPathFormat");
-char * gpszExpansionStringTblPathFormat = s_data_local_lng__s_expansionstring_006e028c; D2_GLOBAL_GUARD(gpszExpansionStringTblPathFormat, "D2Lang::StrTable::strtable::gpszExpansionStringTblPathFormat");
+char * gpszPatchStringTblPathFormat = gszFmtPatchStringTblPath; D2_GLOBAL_GUARD(gpszPatchStringTblPathFormat, "D2Lang::StrTable::strtable::gpszPatchStringTblPathFormat");
+char * gpszExpansionStringTblPathFormat = gszFmtExpansionStringTblPath; D2_GLOBAL_GUARD(gpszExpansionStringTblPathFormat, "D2Lang::StrTable::strtable::gpszExpansionStringTblPathFormat");
 char * gpszD2DataMpqName = (char*)"d2data.mpq"; D2_GLOBAL_GUARD(gpszD2DataMpqName, "D2Lang::StrTable::strtable::gpszD2DataMpqName");
 char * gpszPatchD2MpqName = (char*)"patch_d2.mpq"; D2_GLOBAL_GUARD(gpszPatchD2MpqName, "D2Lang::StrTable::strtable::gpszPatchD2MpqName");
 char * gpszD2ExpMpqName = (char*)"d2exp.mpq"; D2_GLOBAL_GUARD(gpszD2ExpMpqName, "D2Lang::StrTable::strtable::gpszD2ExpMpqName");

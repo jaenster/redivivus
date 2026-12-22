@@ -147,7 +147,7 @@ namespace D2CMP::SRC::CelCmp {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-uint32_t gaCelCmpDataBlock_006e36a0[224] = {
+uint32_t gaCelCmpUnused[224] = { // 1.14d: 006e36a0
     0x0,
     0x0,
     0x0,
@@ -372,7 +372,7 @@ uint32_t gaCelCmpDataBlock_006e36a0[224] = {
     0x1e,
     0xf,
     0x1f
-}; D2_GLOBAL_GUARD(gaCelCmpDataBlock_006e36a0, "D2CMP::SRC::CelCmp::gaCelCmpDataBlock_006e36a0");
+}; D2_GLOBAL_GUARD(gaCelCmpUnused, "D2CMP::SRC::CelCmp::gaCelCmpUnused");
 
 char gszTypeNameTCELENTRY[16] = {
     '.',

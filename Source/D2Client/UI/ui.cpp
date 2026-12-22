@@ -2795,7 +2795,7 @@ D2ConfigControlDescStrc gaConfigControlBindings[51] = {
         /* ._pad = */ { '\x00', '\x00', '\x00', '\x00' }
     }
 }; D2_GLOBAL_GUARD(gaConfigControlBindings, "gaConfigControlBindings");
-static char * gaLanguageNames_00724a80[15] = {
+static char * gaLanguageNamesUi[15] = { // 1.14d: 00724a80
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -2811,7 +2811,7 @@ static char * gaLanguageNames_00724a80[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_STATIC_GUARD(gaLanguageNames_00724a80, "gaLanguageNames_00724a80");
+}; D2_STATIC_GUARD(gaLanguageNamesUi, "gaLanguageNamesUi");
 static uint32_t gdwQuestResurrectDismissThrottle = 0; D2_STATIC_GUARD(gdwQuestResurrectDismissThrottle, "gdwQuestResurrectDismissThrottle");
 DC6 * DC6_EnteredAreaName = 0; D2_GLOBAL_GUARD(DC6_EnteredAreaName, "DC6_EnteredAreaName");
 DC6 * pDC6_Frame = 0; D2_GLOBAL_GUARD(pDC6_Frame, "pDC6_Frame");

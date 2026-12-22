@@ -332,12 +332,12 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<SGAMEDATA>::Rea
     }
 
     this->m_alloc = nAlloc;
-    this->m_data = (::SGAMEDATA*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldBuffer, nAlloc * sizeof(::SGAMEDATA), D2Client::GAME::Game::s___AUSGAMEDATA___0070f56c, -2, 0x10);
+    this->m_data = (::SGAMEDATA*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldBuffer, nAlloc * sizeof(::SGAMEDATA), D2Client::GAME::Game::gszTypeNameSGameData, -2, 0x10);
     if (this->m_data) {
       return;
     }
 
-    this->m_data = (::SGAMEDATA*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(::SGAMEDATA), D2Client::GAME::Game::s___AUSGAMEDATA___0070f56c, -2, 0);
+    this->m_data = (::SGAMEDATA*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(::SGAMEDATA), D2Client::GAME::Game::gszTypeNameSGameData, -2, 0);
     if (!pOldBuffer) {
       return;
     }
@@ -354,7 +354,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<SGAMEDATA>::Rea
       pOldBuffer[j].Destructor();
     }
 
-    Storm::Source::SMem::SMemFree(pOldBuffer, D2Client::GAME::Game::s___AUSGAMEDATA___0070f56c, -2, 0);
+    Storm::Source::SMem::SMemFree(pOldBuffer, D2Client::GAME::Game::gszTypeNameSGameData, -2, 0);
 }
 
 // D2_RoundUp, rounding up to a granularity, as its callers inlined it: the parameter changed and returned.
@@ -437,7 +437,7 @@ TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE> * __fastcall Unknown7(TSHashObjectC
 }
 
 template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
-    TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pChunkNew = (TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(SGAMEDATAChunk), D2Client::GAME::Record::s___AV__TSHashObjectChunk_USGAMEDA_0070f5f4, -2, dwFlags | 8);
+    TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pChunkNew = (TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(SGAMEDATAChunk), D2Client::GAME::Record::gszTypeNameSGameDataHashChunk, -2, dwFlags | 8);
     TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pChunk;
     if (pChunkNew) {
       pChunkNew->nArrayAlloc = 0;

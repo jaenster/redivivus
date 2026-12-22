@@ -36,7 +36,7 @@ namespace D2Launch::CharSel {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char * gaFrontEndPaletteFiles[4] = { s_palette_fechar_pal_dat_006d39e8, s_palette_fechar_pal_pl2_006d39d0, s_palette_sky_pal_dat_006d39bc, s_palette_sky_pal_pl2_006d39a8 }; D2_GLOBAL_GUARD(gaFrontEndPaletteFiles, "D2Launch::CharSel::gaFrontEndPaletteFiles");
+char * gaFrontEndPaletteFiles[4] = { gszPaletteFeCharDat, gszPaletteFeCharPl2, gszPaletteSkyDat, gszPaletteSkyPl2 }; D2_GLOBAL_GUARD(gaFrontEndPaletteFiles, "D2Launch::CharSel::gaFrontEndPaletteFiles");
 
 // =============================================================================
 // Initialized scalars

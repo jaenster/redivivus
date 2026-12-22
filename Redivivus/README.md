@@ -228,7 +228,7 @@ plus `gaCRT_PKWareLitLenBitsTableA/B/C`, `gaCRT_PKWareDistBitsTable`, `gaCRT_PKW
 `gbCRT_BitwiseOpState`. Every helper is DCL-private (call counts above), so the move is clean - but
 it is eight functions, not two, and `PKWARE_implode` already shows one decompiler artifact that will
 not compile as written: its table loop bound is the *string symbol*
-`s_PKWARE_Data_Compression_Library_f_0074be60` used as a pointer limit.
+`gszPkwareCopyright` used as a pointer limit.
 
 So the honest answer to "re-price it": the trade is no longer 5-for-3, it is **an unmeasured
 eight-function Storm-lane move with at least one known artifact, against two undefined symbols**.

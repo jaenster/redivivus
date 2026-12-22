@@ -294,7 +294,7 @@ TEST_CASE("d2lang: a missing key gets a cached not-translated text") {
     uint16_t * pText = nullptr;
     CHECK(S::FindString((uint8_t *)szKey, &pText) == 0);
     REQUIRE(pText != nullptr);
-    // The key and s__not_xlated_call_ken_w_00730520 (" -not xlated call ken w").
+    // The key and gszStringNotTranslatedSuffix (" -not xlated call ken w").
     const std::string sText = Narrow(pText);
     const std::string sPrefix = std::string(szKey) + " -not xlated call ken";
     CHECK_MESSAGE(sText.compare(0, sPrefix.size(), sPrefix) == 0, sText);
