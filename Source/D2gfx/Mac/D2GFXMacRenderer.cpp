@@ -33,7 +33,7 @@ int g_nRendererInitOption;
 // 1.14d mac: 005cbb8c
 int eRendererMode;
 // 1.14d mac: 005cbb90
-int g_bMacFullScreen;
+int g_bMacWindowed;
 // 1.14d mac: 005cbb94
 int nResolutionMode;
 // 1.14d mac: 005cbb98
@@ -80,7 +80,7 @@ MacRendererFunctions* g_apMacRenderers[8] = {0, 0, 0, 0, 0, (MacRendererFunction
 // The binary has it in D2GFX.cpp's unit: it lies between Init (002b4975) and
 // Release (002b4d0c) and reads that unit's renderer selector (003c817c) and helper
 // table (003c815c) directly, where this file can only reach them through pointer cells.
-int D2GFX_SwitchModule(int eMode, int bFullScreen, int nStep) {
+int D2GFX_SwitchModule(int eMode, int bWindowed, int nStep) {
     const char* szFormat;
     BOOL bResult;
     if (nStep == 2) {
@@ -108,9 +108,9 @@ int D2GFX_SwitchModule(int eMode, int bFullScreen, int nStep) {
                 if (pRenderer->pfnInitialize(g_nRendererInitOption) == 0) {
                     szFormat = "D2GfxSwitchModule: *** GFXDetect failed.";
                 } else {
-                    g_bMacFullScreen = bFullScreen;
+                    g_bMacWindowed = bWindowed;
                     eRendererMode = eMode;
-                    RENDERER_CurrentRenderedFunctions->pfnCheckCutScene(8, bFullScreen == 1);
+                    RENDERER_CurrentRenderedFunctions->pfnCheckCutScene(8, bWindowed == 1);
                     int bHardware = eMode > 3;
                     if (eRendererMode <= 3) {
                         bHardware = 0;
@@ -135,7 +135,7 @@ int D2GFX_SwitchModule(int eMode, int bFullScreen, int nStep) {
 // 1.14d mac: 002b4d60
 // What D2GFX_SwitchModule stored from its second argument.
 int MacIsWindowed(void) {
-    return g_bMacFullScreen;
+    return g_bMacWindowed;
 }
 
 #endif

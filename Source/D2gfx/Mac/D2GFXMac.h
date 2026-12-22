@@ -46,7 +46,7 @@ struct MacSurface {
 
 extern MacRendererFunctions* RENDERER_CurrentRenderedFunctions;
 extern MacSurface g_tSurface;
-extern int g_bMacFullScreen;
+extern int g_bMacWindowed;
 extern int g_nRendererInitOption;
 extern int g_nMacScreenSide;
 extern int g_nRowTableWidth;
