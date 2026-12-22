@@ -26,6 +26,7 @@
 #include "Source/D2Client/Game/Game.data.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2MCPClient/D2MCPClient.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -236,7 +237,7 @@ eD2ClientAppMode __stdcall QServerStartServer() {
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
     } else if (geGameType == GAMETYPE_OBNET_HOST || geGameType == GAMETYPE_LAN_HOST) {
       D2Net::Game::Server::QServerCreateAndInit(CONNECTIONTYPE_SERVER, GAMETYPE_SINGLEPLAYER_UNCAPPED);
-      D2Net::Game::Server::SetPlayersCount(8);
+      D2Net::Game::Server::SetPlayersCount(D2_MAX_PLAYERS);
       D2Net::Game::Server::SetUseQServerHack(0);
       D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SERVER, string_IpAddressTcpIp);
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);

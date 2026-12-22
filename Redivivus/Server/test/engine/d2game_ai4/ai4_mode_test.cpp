@@ -9,6 +9,7 @@
 #include "Source/D2Game/Monster/Create.h"
 #include "Source/D2Game/Monster/MonsterMode.h"
 #include "Source/D2Game/Unit/SUnitDmg.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 using namespace d2game_ai4;
 
@@ -164,17 +165,17 @@ TEST_CASE("ai4 mode: the party slot lookup finds a unit's node and sets and clea
     REQUIRE(pB != nullptr);
     namespace Create = D2Game::Monster::Create;
     // Not on a node table (nNodeTableIndex 0xb): no slot.
-    REQUIRE(pA->nNodeTableIndex == 0xb);
+    REQUIRE(pA->nNodeTableIndex == D2_UNIT_NODES_NONE);
     CHECK(Create::FindUnitInPartySlot(pA, pGame) == nullptr);
     CHECK(Create::FindUnitInPartySlot(nullptr, pGame) == nullptr);
     CHECK(Create::FindUnitInPartySlot(pA, nullptr) == nullptr);
     // AddNodeToTable (Targets 0x005xxxxx, mac 001b49d2) pushes a node on table 8 or 9; the lookup walks
     // that table's pPrev chain from the head.
-    D2UnitNodeStrc * pHead8 = pGame->pUnitNodes[8];
-    D2Game::GAME::Targets::AddNodeToTable(pGame, pA, nullptr, 8);
-    D2Game::GAME::Targets::AddNodeToTable(pGame, pB, nullptr, 8);
-    REQUIRE(pA->nNodeTableIndex == 8);
-    D2UnitNodeStrc * pNodeB = pGame->pUnitNodes[8];
+    D2UnitNodeStrc * pHead8 = pGame->pUnitNodes[D2_UNIT_NODES_GOOD];
+    D2Game::GAME::Targets::AddNodeToTable(pGame, pA, nullptr, D2_UNIT_NODES_GOOD);
+    D2Game::GAME::Targets::AddNodeToTable(pGame, pB, nullptr, D2_UNIT_NODES_GOOD);
+    REQUIRE(pA->nNodeTableIndex == D2_UNIT_NODES_GOOD);
+    D2UnitNodeStrc * pNodeB = pGame->pUnitNodes[D2_UNIT_NODES_GOOD];
     REQUIRE(pNodeB != nullptr);
     D2UnitNodeStrc * pNodeA = pNodeB->pPrev;
     REQUIRE(pNodeA != nullptr);
@@ -194,7 +195,7 @@ TEST_CASE("ai4 mode: the party slot lookup finds a unit's node and sets and clea
     CHECK(pNodeA->pUnknown == nullptr);
     D2Game::GAME::Targets::MonsterFreeUnitNodes(pGame, pB);
     D2Game::GAME::Targets::MonsterFreeUnitNodes(pGame, pA);
-    CHECK(pGame->pUnitNodes[8] == pHead8);
+    CHECK(pGame->pUnitNodes[D2_UNIT_NODES_GOOD] == pHead8);
     f.Free(pA);
     f.Free(pB);
 }

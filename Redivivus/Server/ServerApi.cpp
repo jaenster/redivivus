@@ -26,8 +26,15 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
+#include "Source/D2Game/D2Game.h"  // D2SCmdChatStartStrc
+#include "Source/D2Game/Game/Clients.h"
+#include "Source/D2Game/Game/SCmd.h"
 #include "Source/D2Game/Game/Server.h"
+#include "Source/D2Net/D2Net.h"
+#include "Source/Fog/Fog.h"  // D2MemoryManagerStrc
+#include "Source/D2Headers/D2MaxPlayers.h"
 #include "Redivivus/Server/ServerInternal.h"
+#include "Redivivus/Server/ServerListen6.h"
 
 #if defined(_WIN32)
 extern "C" int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd);
@@ -38,6 +45,9 @@ namespace Game::Main { void __fastcall PreInitApplication(int32_t argc, char * *
 struct rd_server {
     int nUnused;
 };
+
+// Fog's pool managers (Fog/Memory.cpp; its Memory.data.h is Fog's own to include).
+namespace Fog::Memory { extern D2MemoryManagerStrc pGlobalPoolSystem; }
 
 namespace Redivivus::Server {
 namespace {
@@ -109,6 +119,7 @@ char * CopyString(const char * sz) {
 struct GameEntry {
     rd_game_id nGameId;
     uint32_t nHashToken;
+    uint32_t nMaxPlayers;  // 1..D2_MAX_PLAYERS
 };
 
 struct ServerState {
@@ -123,6 +134,12 @@ struct ServerState {
     char * szCommandLine = nullptr;
     uint32_t nMaxGames = RD_ENGINE_MAX_GAMES;
     ListenerConfig tListener = {4000, 0, false};
+    uint32_t nSaveIntervalFrames = 0;  // 0: the engine's own
+    uint32_t nEmptyGameIdleMs = 0;     // 0: the engine's own
+    bool bKeepYoungGames = false;      // true: the engine's young-game rule off
+    bool bListen6 = false;             // listen_address "::": the IPv6 front too
+    char * aszExtraArchives[RD_MAX_EXTRA_ARCHIVES] = {};
+    uint32_t nExtraArchives = 0;
     rd_log_fn pfnLog = nullptr;
     void * pLogUser = nullptr;
     rd_realm_callbacks tRealm = {};
@@ -133,6 +150,10 @@ struct ServerState {
 
     GameEntry aGames[RD_ENGINE_MAX_GAMES];  // server thread only
     uint32_t nGames = 0;
+    uint64_t nPasses = 0;                   // server thread only, as the three below
+    uint64_t nBusyPasses = 0;
+    uint32_t nLastPassUs = 0;
+    uint32_t nMaxPassUs = 0;
     rd_result nRunResult = RD_ERR_ENGINE;
 };
 
@@ -183,7 +204,22 @@ void CopyField(char * szOut, size_t nSize, const char * szIn) {
     memset(szOut + n, 0, nSize - n);
 }
 
-void FillGameInfo(const D2QServerGameStatsStrc & tStats, rd_game_info * pOut) {
+// The game's entry in the registry, null for a game the library did not create.
+const GameEntry * FindGame(rd_game_id nGameId) {
+    ServerState & s = State();
+    for (uint32_t i = 0; i < s.nGames; i++) {
+        if (s.aGames[i].nGameId == nGameId) {
+            return &s.aGames[i];
+        }
+    }
+    return nullptr;
+}
+
+// Fills info_size bytes at pOut (at least RD_GAME_INFO_SIZE_V1): the fields this library knows
+// that fit, zeros past them.
+void FillGameInfo(const D2QServerGameStatsStrc & tStats, rd_game_info * pOutSized, uint32_t nInfoSize) {
+    rd_game_info tInfo;
+    rd_game_info * pOut = &tInfo;
     memset(pOut, 0, sizeof(*pOut));
     pOut->game_id = (rd_game_id)(uint16_t)tStats.nServerToken;
     CopyField(pOut->name, sizeof(pOut->name), tStats.szGameName);
@@ -196,6 +232,13 @@ void FillGameInfo(const D2QServerGameStatsStrc & tStats, rd_game_info * pOut) {
     pOut->ladder = tStats.nLadder ? 1 : 0;
     pOut->players = tStats.nClientCount > 0 ? (uint32_t)tStats.nClientCount : 0;
     pOut->game_seconds = tStats.nGameFrameDiv100 > 0 ? (uint32_t)tStats.nGameFrameDiv100 * 4 : 0;
+    pOut->max_players = GameMaxPlayers(pOut->game_id);
+    pOut->seed = (uint32_t)tStats.nSeedLow;
+    const uint32_t nKnown = nInfoSize < sizeof(tInfo) ? nInfoSize : (uint32_t)sizeof(tInfo);
+    memcpy(pOutSized, &tInfo, nKnown);
+    if (nInfoSize > nKnown) {
+        memset((char *)pOutSized + nKnown, 0, nInfoSize - nKnown);
+    }
 }
 
 }  // namespace
@@ -257,6 +300,7 @@ void SetRunResult(rd_result nResult) {
 
 void RunPendingWork() {
     ServerState & s = State();
+    CloseRefusedLogons();
     PostedWork * pPosted;
     Delivery * pDeliveries;
     {
@@ -282,14 +326,56 @@ bool HostTick() {
     return StopRequested();
 }
 
-void RegisterGame(rd_game_id nGameId, uint32_t nHashToken) {
+uint32_t ExtraArchiveCount() {
+    return State().nExtraArchives;
+}
+
+const char * ExtraArchivePath(uint32_t nIndex) {
+    const ServerState & s = State();
+    return nIndex < s.nExtraArchives ? s.aszExtraArchives[nIndex] : nullptr;
+}
+
+void RecordPass(bool bBusy, uint32_t nMicroseconds) {
+    ServerState & s = State();
+    s.nPasses++;
+    if (bBusy) {
+        s.nBusyPasses++;
+    }
+    s.nLastPassUs = nMicroseconds;
+    if (nMicroseconds > s.nMaxPassUs) {
+        s.nMaxPassUs = nMicroseconds;
+    }
+}
+
+void RegisterGame(rd_game_id nGameId, uint32_t nHashToken, uint32_t nMaxPlayers) {
     ForgetGame(nGameId);
     ServerState & s = State();
     if (s.nGames < RD_ENGINE_MAX_GAMES) {
         s.aGames[s.nGames].nGameId = nGameId;
         s.aGames[s.nGames].nHashToken = nHashToken;
+        s.aGames[s.nGames].nMaxPlayers = nMaxPlayers;
         s.nGames++;
     }
+}
+
+uint32_t GameMaxPlayers(rd_game_id nGameId) {
+    const GameEntry * pEntry = FindGame(nGameId);
+    return pEntry ? pEntry->nMaxPlayers : D2_MAX_PLAYERS;
+}
+
+bool GameIsFull(rd_game_id nGameId, uint32_t * pPlayers, uint32_t * pMaxPlayers) {
+    *pPlayers = 0;
+    *pMaxPlayers = GameMaxPlayers(nGameId);
+    if (nGameId == 0 || nGameId > kServerGameSlots) {
+        return false;
+    }
+    D2QServerGameStatsStrc tStats;
+    memset(&tStats, 0, sizeof(tStats));
+    if (!GS::QServerExportGameStats((uint16_t)nGameId, &tStats) || (uint16_t)tStats.nServerToken != (uint16_t)nGameId) {
+        return false;
+    }
+    *pPlayers = tStats.nClientCount > 0 ? (uint32_t)tStats.nClientCount : 0;
+    return *pPlayers >= *pMaxPlayers;
 }
 
 void ForgetGame(rd_game_id nGameId) {
@@ -304,6 +390,16 @@ void ForgetGame(rd_game_id nGameId) {
 
 void ForgetAllGames() {
     State().nGames = 0;
+}
+
+rd_game_id GameIdOfHashToken(uint32_t nHashToken) {
+    const ServerState & s = State();
+    for (uint32_t i = 0; nHashToken && i < s.nGames; i++) {
+        if (s.aGames[i].nHashToken == nHashToken) {
+            return s.aGames[i].nGameId;
+        }
+    }
+    return 0;
 }
 
 void LogV(int32_t nLevel, const char * szFormat, va_list args) {
@@ -369,6 +465,7 @@ RD_SERVER_API void RD_CALL rd_server_config_init(rd_server_config * pConfig) {
     memset(pConfig, 0, sizeof(*pConfig));
     pConfig->api_version = RD_SERVER_API_VERSION;
     pConfig->struct_size = (uint32_t)sizeof(*pConfig);
+    pConfig->realm_size = (uint32_t)sizeof(rd_realm_callbacks);
 }
 
 RD_SERVER_API uint32_t RD_CALL rd_server_config_size(void) {
@@ -393,11 +490,26 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     memset(&tConfig, 0, sizeof(tConfig));
     memcpy(&tConfig, pConfig, pConfig->struct_size < sizeof(tConfig) ? pConfig->struct_size : sizeof(tConfig));
     pConfig = &tConfig;
-    if (pConfig->listen_address && *pConfig->listen_address && strcmp(pConfig->listen_address, "0.0.0.0") != 0) {
+    // Every interface, IPv4 (the engine's own listener), or with "::" IPv6 as well.
+    const bool bListen6 = pConfig->listen_address && strcmp(pConfig->listen_address, "::") == 0;
+    if (pConfig->listen_address && *pConfig->listen_address && !bListen6 &&
+        strcmp(pConfig->listen_address, "0.0.0.0") != 0) {
         return RD_ERR_UNSUPPORTED;
     }
-    if (pConfig->raw_stream > 1) {
+    if (pConfig->raw_stream > 1 || pConfig->keep_young_games > 1 || pConfig->save_interval_frames > 0x7fffffff ||
+        (pConfig->realm_size && pConfig->realm_size < RD_REALM_CALLBACKS_SIZE_V1)) {
         return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (pConfig->extra_archive_count > RD_MAX_EXTRA_ARCHIVES ||
+        (pConfig->extra_archive_count && !pConfig->extra_archives)) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    for (uint32_t i = 0; i < pConfig->extra_archive_count; i++) {
+        // The engine keeps an archive's path in MAX_PATH bytes (D2FogArchiveStrc).
+        const char * sz = pConfig->extra_archives[i];
+        if (!sz || !*sz || strlen(sz) >= MAX_PATH) {
+            return RD_ERR_INVALID_ARGUMENT;
+        }
     }
     ServerState & s = State();
     if (!MoveStage(kStageNone, kStageCreated)) {
@@ -412,10 +524,21 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     s.tListener.nPort = pConfig->listen_port ? pConfig->listen_port : 4000;
     s.tListener.nConnectionsPerIp = pConfig->connections_per_ip;
     s.tListener.bRawStream = pConfig->raw_stream != 0;
+    s.nSaveIntervalFrames = pConfig->save_interval_frames;
+    s.nEmptyGameIdleMs = pConfig->empty_game_idle_ms;
+    s.bKeepYoungGames = pConfig->keep_young_games != 0;
+    s.bListen6 = bListen6;
+    SetHaltHandler(pConfig->on_halt, pConfig->halt_user);
+    s.nExtraArchives = pConfig->extra_archive_count;
+    for (uint32_t i = 0; i < s.nExtraArchives; i++) {
+        s.aszExtraArchives[i] = CopyString(pConfig->extra_archives[i]);
+    }
+    // The realm table as far as the host has it: a host built against an earlier header has a
+    // shorter one, and the callbacks past its end are NULL.
+    memset(&s.tRealm, 0, sizeof(s.tRealm));
     if (pRealm) {
-        s.tRealm = *pRealm;
-    } else {
-        memset(&s.tRealm, 0, sizeof(s.tRealm));
+        const size_t nRealmSize = pConfig->realm_size ? pConfig->realm_size : RD_REALM_CALLBACKS_SIZE_V1;
+        memcpy(&s.tRealm, pRealm, nRealmSize < sizeof(s.tRealm) ? nRealmSize : sizeof(s.tRealm));
     }
     *ppOut = &s.tHandle;
     return RD_OK;
@@ -457,6 +580,20 @@ RD_SERVER_API rd_result RD_CALL rd_server_run(rd_server * pServer) {
         snprintf(s.szCommandLine, nSize, " %s -server", szArgs);
     }
     s.nRunResult = RD_ERR_ENGINE;
+    // What the config sets of what the engine has as constants, before the engine runs.
+    GS::SetServerSaveIntervalFrames(s.nSaveIntervalFrames);
+    GS::SetServerEmptyGameIdleMs(s.nEmptyGameIdleMs);
+    GS::SetServerYoungGameRule(!s.bKeepYoungGames);
+    // The IPv6 front, which splices to the engine's IPv4 listener once that is up. Without IPv6
+    // the server still runs, on IPv4.
+    if (s.bListen6) {
+        char szError[128];
+        if (RedivivusServer_Listen6Start(s.tListener.nPort, szError, sizeof(szError)) == 0) {
+            Log(RD_LOG_INFO, "listening on [::]:%u too (IPv6 clients reach the engine as 127.0.0.1)", (unsigned)s.tListener.nPort);
+        } else {
+            Log(RD_LOG_ERROR, "listen_address \"::\": %s; IPv4 only", szError);
+        }
+    }
 #if defined(_WIN32)
     // The engine may write into the line it parses: it gets a copy.
     char * szCmdLine = CopyString(s.szCommandLine);
@@ -470,6 +607,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_run(rd_server * pServer) {
     Game::Main::PreInitApplication(2, aszArgv);
     free(szCmdLine);
 #endif
+    RedivivusServer_Listen6Stop();
     SetStage(kStageStopped);
     ForgetAllGames();
     ResetRealmState();
@@ -523,8 +661,61 @@ RD_SERVER_API void RD_CALL rd_server_destroy(rd_server * pServer) {
     SetStage(kStageDestroyed);
 }
 
+RD_SERVER_API rd_result RD_CALL rd_server_set_empty_game_idle(rd_server * pServer, uint32_t nMilliseconds) {
+    if (!IsServer(pServer)) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (!OnServerThread()) {
+        return RD_ERR_WRONG_THREAD;
+    }
+    GS::SetServerEmptyGameIdleMs(nMilliseconds);
+    return RD_OK;
+}
+
+RD_SERVER_API rd_result RD_CALL rd_server_get_stats(rd_server * pServer, rd_server_stats * pOut) {
+    if (!IsServer(pServer) || !pOut || pOut->struct_size < RD_SERVER_STATS_SIZE_V1) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (!OnServerThread()) {
+        return RD_ERR_WRONG_THREAD;
+    }
+    const ServerState & s = State();
+    rd_server_stats t;
+    memset(&t, 0, sizeof(t));
+    t.struct_size = pOut->struct_size;
+    t.passes = s.nPasses;
+    t.busy_passes = s.nBusyPasses;
+    t.last_pass_us = s.nLastPassUs;
+    t.max_pass_us = s.nMaxPassUs;
+    // Taken: every manager Fog handed out, less the ones on its free list. Games come and go on
+    // this thread, so the two agree here.
+    const D2MemoryManagerStrc & tPools = Fog::Memory::pGlobalPoolSystem;
+    t.pool_managers_total = (uint32_t)(sizeof(tPools.pManagers) / sizeof(tPools.pManagers[0]));
+    if (tPools.bInit) {
+        t.pool_managers_in_use = (uint32_t)(tPools.nManagers - (int)tPools.nFreeManagerIndex);
+    }
+    memcpy(pOut, &t, pOut->struct_size < sizeof(t) ? pOut->struct_size : sizeof(t));
+    return RD_OK;
+}
+
 RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * pServer, const rd_game_params * pParams, rd_game_id * pOutGameId) {
-    if (!IsServer(pServer) || !pParams || !pOutGameId || !pParams->name || !*pParams->name) {
+    return rd_game_create_ex(pServer, pParams, (uint32_t)RD_GAME_PARAMS_SIZE_V1, pOutGameId);
+}
+
+RD_SERVER_API rd_result RD_CALL rd_game_create_ex(rd_server * pServer, const rd_game_params * pParamsSized, uint32_t nParamsSize,
+                                                  rd_game_id * pOutGameId) {
+    if (pOutGameId) {
+        *pOutGameId = 0;
+    }
+    if (!IsServer(pServer) || !pParamsSized || !pOutGameId || nParamsSize < RD_GAME_PARAMS_SIZE_V1) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    // The host's struct as far as it reaches, the defaults past it.
+    rd_game_params tParams;
+    memset(&tParams, 0, sizeof(tParams));
+    memcpy(&tParams, pParamsSized, nParamsSize < sizeof(tParams) ? nParamsSize : sizeof(tParams));
+    const rd_game_params * pParams = &tParams;
+    if (!pParams->name || !*pParams->name) {
         return RD_ERR_INVALID_ARGUMENT;
     }
     *pOutGameId = 0;
@@ -533,7 +724,7 @@ RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * pServer, const rd_gam
     }
     if (strlen(pParams->name) >= RD_GAME_NAME_MAX || pParams->difficulty > 2 ||
         (pParams->password && strlen(pParams->password) >= RD_GAME_PASSWORD_MAX) ||
-        (pParams->description && strlen(pParams->description) >= RD_GAME_DESC_MAX)) {
+        (pParams->description && strlen(pParams->description) >= RD_GAME_DESC_MAX) || pParams->seed == 0xffffffffu) {
         return RD_ERR_INVALID_ARGUMENT;
     }
     ServerState & s = State();
@@ -566,16 +757,26 @@ RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * pServer, const rd_gam
         nFlags |= 0x200000;
     }
     uint16_t nServerToken = 0;
+    // The engine's forced seed (RollSeed takes it for the game it creates; -1 rolls one), for this
+    // game only.
+    if (pParams->seed) {
+        GS::SetForcedGameSeed(pParams->seed);
+    }
     const uint32_t bCreated = GS::CreateBattleNetGame(szName, szPassword, szDescription, (eD2ArenaFlags)nFlags,
         0, 0, pParams->ladder ? 1 : 0, &nServerToken);
+    if (pParams->seed) {
+        GS::SetForcedGameSeed(0xffffffffu);
+    }
     if (!bCreated || !nServerToken) {
         Log(RD_LOG_WARN, "game %s: the engine did not create it", szName);
         return RD_ERR_ENGINE;
     }
     const uint32_t nHashToken = GS::QServerFindGameTokenByName(szName);
-    RegisterGame(nServerToken, nHashToken);
+    const uint32_t nMaxPlayers = pParams->max_players && pParams->max_players < D2_MAX_PLAYERS ? pParams->max_players : D2_MAX_PLAYERS;
+    RegisterGame(nServerToken, nHashToken, nMaxPlayers);
     *pOutGameId = nServerToken;
-    Log(RD_LOG_INFO, "game %s created: id %u, flags 0x%x", szName, (unsigned)nServerToken, (unsigned)nFlags);
+    Log(RD_LOG_INFO, "game %s created: id %u, flags 0x%x, %u players", szName, (unsigned)nServerToken, (unsigned)nFlags,
+        (unsigned)nMaxPlayers);
     return RD_OK;
 }
 
@@ -616,7 +817,11 @@ RD_SERVER_API rd_result RD_CALL rd_game_close(rd_server * pServer, rd_game_id nG
 }
 
 RD_SERVER_API uint32_t RD_CALL rd_game_list(rd_server * pServer, rd_game_info * pOut, uint32_t nCapacity) {
-    if (!IsServer(pServer) || !OnServerThread() || (!pOut && nCapacity)) {
+    return rd_game_list_ex(pServer, pOut, nCapacity, (uint32_t)RD_GAME_INFO_SIZE_V1);
+}
+
+RD_SERVER_API uint32_t RD_CALL rd_game_list_ex(rd_server * pServer, rd_game_info * pOut, uint32_t nCapacity, uint32_t nInfoSize) {
+    if (!IsServer(pServer) || !OnServerThread() || (!pOut && nCapacity) || nInfoSize < RD_GAME_INFO_SIZE_V1) {
         return 0;
     }
     uint16_t aIds[1024];
@@ -629,14 +834,19 @@ RD_SERVER_API uint32_t RD_CALL rd_game_list(rd_server * pServer, rd_game_info * 
         D2QServerGameStatsStrc tStats;
         memset(&tStats, 0, sizeof(tStats));
         if (GS::QServerExportGameStats(aIds[i], &tStats)) {
-            FillGameInfo(tStats, &pOut[nWritten++]);
+            FillGameInfo(tStats, (rd_game_info *)((char *)pOut + (size_t)nWritten * nInfoSize), nInfoSize);
+            nWritten++;
         }
     }
     return nWritten;
 }
 
 RD_SERVER_API rd_result RD_CALL rd_game_get(rd_server * pServer, rd_game_id nGameId, rd_game_info * pOut) {
-    if (!IsServer(pServer) || !pOut || nGameId == 0 || nGameId > 0xffff) {
+    return rd_game_get_ex(pServer, nGameId, pOut, (uint32_t)RD_GAME_INFO_SIZE_V1);
+}
+
+RD_SERVER_API rd_result RD_CALL rd_game_get_ex(rd_server * pServer, rd_game_id nGameId, rd_game_info * pOut, uint32_t nInfoSize) {
+    if (!IsServer(pServer) || !pOut || nGameId == 0 || nGameId > 0xffff || nInfoSize < RD_GAME_INFO_SIZE_V1) {
         return RD_ERR_INVALID_ARGUMENT;
     }
     if (!OnServerThread()) {
@@ -652,7 +862,7 @@ RD_SERVER_API rd_result RD_CALL rd_game_get(rd_server * pServer, rd_game_id nGam
     if (!GS::QServerExportGameStats((uint16_t)nGameId, &tStats) || (uint16_t)tStats.nServerToken != (uint16_t)nGameId) {
         return RD_ERR_NOT_FOUND;
     }
-    FillGameInfo(tStats, pOut);
+    FillGameInfo(tStats, pOut, nInfoSize);
     return RD_OK;
 }
 
@@ -705,6 +915,50 @@ RD_SERVER_API rd_result RD_CALL rd_player_kick(rd_server * pServer, const char *
     char szName[RD_CHAR_NAME_MAX];
     CopyField(szName, sizeof(szName), szCharName);
     return GS::QServerDisconnectClientByName(szName, 0) ? RD_OK : RD_ERR_NOT_FOUND;
+}
+
+RD_SERVER_API rd_result RD_CALL rd_player_message(rd_server * pServer, const char * szCharName, const char * szFrom,
+                                                  const char * szText) {
+    if (!IsServer(pServer) || !szCharName || !*szCharName || strlen(szCharName) >= RD_CHAR_NAME_MAX || !szText ||
+        (szFrom && strlen(szFrom) >= RD_CHAR_NAME_MAX)) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (!OnServerThread()) {
+        return RD_ERR_WRONG_THREAD;
+    }
+    char szName[RD_CHAR_NAME_MAX];
+    CopyField(szName, sizeof(szName), szCharName);
+    const int32_t nClientId = D2Game::GAME::Clients::GetClientId(szName);
+    const uint32_t nToken = nClientId ? D2Net::Game::Server::QServerGetClientGameToken((uint32_t)nClientId) : 0;
+    // The game's lock is the engine's critical section, which the thread may hold already (a call
+    // from on_player_chat, inside the game's frame): it takes it again.
+    ::SGAMEDATA * pGame = nToken ? GS::QServerFindAndLockGame(nToken) : nullptr;
+    if (!pGame) {
+        return RD_ERR_NOT_FOUND;
+    }
+    D2ClientStrc * pClient = D2Game::GAME::Clients::GetClientFromGmeByClientId(pGame, nClientId);
+    if (!pClient || pClient->ConnectionState != 4) {  // 4: in the game, its unit placed
+        GS::Unlock(pGame);
+        return RD_ERR_NOT_FOUND;
+    }
+    // The 0x26 as the engine builds its own: a game message (type 4, here in gold) as
+    // ChatBroadcastMessageToAllClients sends one, a whisper (type 2) as ReceiveChatMessage
+    // passes one on.
+    D2SCmdChatStartStrc tPacket;
+    memset(&tPacket, 0, sizeof(tPacket));
+    tPacket.nPacketId = 0x26;
+    if (szFrom && *szFrom) {
+        tPacket.nMessageType = 2;
+        tPacket.nMsgSubType = 2;
+        CopyField(tPacket.szName, sizeof(tPacket.szName), szFrom);
+    } else {
+        tPacket.nMessageType = 4;
+        tPacket.nMessageColor = 4;  // gold
+    }
+    CopyField(tPacket.szMessage, sizeof(tPacket.szMessage), szText);
+    D2Game::GAME::SCmd::SendChatStart(pClient, &tPacket);
+    GS::Unlock(pGame);
+    return RD_OK;
 }
 
 }  // extern "C"

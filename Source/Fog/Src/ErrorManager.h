@@ -84,6 +84,13 @@ void * __stdcall GetInstructionPointer();
 void ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char * szReasonFormat, ...);
 // Tail-calls ErrorHandler(ERROR_Halt=6, "", nLine, "Unrecoverable internal error %08x", nAddress). Byte-identical to UnrecoverableInternalErrorAssertionFailure (00408a30, type 5) and _Warning (00408a90, type 7) apart from the error-type immediate, so the three share one parameter layout. Arg 2 is the call-site instruction pointer produced by GetInstructionPointer (00408090), NOT a line number; arg 3 is __LINE__. Arg 1 is the assertion message, stripped to "" (0x6cc837) in this release build and ignored by the body, which substitutes that same empty string for ErrorHandler's szFile. __cdecl: call sites clean 12 bytes with ADD ESP,0xC. Fog ordinal #10024 @ RVA 0x8A60.
 void UnrecoverableInternalErrorHalt(char * szMessage, void * nAddress, int32_t nLine);
+#if D2_TARGET_SERVER
+// Redivivus, for the dedicated server's host: told of a halt before its report is written and the
+// process ends: the halt's line, its address (GetInstructionPointer's), the code that called the
+// halt, and what the halting code knew in words (null when nothing). Null: nobody is told, as 1.14d.
+typedef void (* ServerHaltHook)(int32_t nLine, void * pAddress, void * pCaller, const char * szContext);
+extern ServerHaltHook gpfnServerHaltHook;
+#endif
 // Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gadwBitMasks/gadwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LogFileStoreGameStartupInfo.
 void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo);
 // Module-private: no other module references these

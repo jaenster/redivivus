@@ -238,6 +238,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Common/StaleRead.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 namespace D2Game::Monster::AI {
 
@@ -1550,7 +1551,7 @@ D2UnitStrc * __fastcall FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         const eAct nAct = pUnit->nAct;
         const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
         const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        for (int32_t i = 0; i < 8; i++) {
+        for (int32_t i = 0; i < D2_MAX_PLAYERS; i++) {
           if (pNode) {
             D2UnitStrc* pPlayer = pNode->pUnit;
             if (!sIsUnitType(pPlayer, UNIT_PLAYER)) {

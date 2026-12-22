@@ -13,6 +13,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
@@ -36,7 +37,7 @@ static int __stdcall sIsTokenFirstGame(int nMode, int nClientVersion, char * szC
     }
     if (nClientVersion != 0xe) {
       nResult = 0x10;
-    } else if (pGame->nClientsCount >= 8) {
+    } else if (pGame->nClientsCount >= D2_MAX_PLAYERS) {
       nResult = 0xf;
     } else {
       BOOL bNameOk = 0;

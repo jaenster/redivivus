@@ -130,6 +130,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -657,12 +658,12 @@ static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       pInactiveRec->nTypeFlags |= 0x80;
     }
 
-    if (pUnit->nNodeTableIndex < 8) {
+    if (pUnit->nNodeTableIndex < D2_MAX_PLAYERS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56a);
       exit(-1);
     }
 
-    if (pUnit->nNodeTableIndex != 0xb) {
+    if (pUnit->nNodeTableIndex != D2_UNIT_NODES_NONE) {
       pInactiveRec->nTypeFlags |= 0x400;
     }
 
@@ -818,13 +819,13 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom)
           sRestoreMonsterStateFromInactive(pGame, pRecord, pMonster);
           if (pRecord->nTypeFlags & 0x400) {
             if (nAlignment == 2) {
-              GAME::Targets::AddNodeToTable(pGame, pMonster, nullptr, 8);
+              GAME::Targets::AddNodeToTable(pGame, pMonster, nullptr, D2_UNIT_NODES_GOOD);
             } else {
               if (nAlignment != 1) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x691);
                 exit(-1);
               }
-              GAME::Targets::AddNodeToTable(pGame, pMonster, nullptr, 9);
+              GAME::Targets::AddNodeToTable(pGame, pMonster, nullptr, D2_UNIT_NODES_NEUTRAL);
             }
           }
 
@@ -1268,7 +1269,7 @@ static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, D2UnitS
         bShouldSave = FALSE;
       }
     }
-    if (pUnit->nNodeTableIndex < 8) {
+    if (pUnit->nNodeTableIndex < D2_MAX_PLAYERS) {
       if (!bIsDead) {
         bShouldSave = TRUE;
         SUnit::SetAlignment(pUnit, '\0', 1);

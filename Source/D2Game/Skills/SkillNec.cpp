@@ -32,6 +32,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Game/GameType.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -660,7 +661,7 @@ BOOL __fastcall SrvDoFuncCastCorpseSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     UNIT::SUnit::SetAlignment(pCorpse, 1, 1);
-    GAME::Targets::AddNodeToTable(pGame, pCorpse, nullptr, 9);
+    GAME::Targets::AddNodeToTable(pGame, pCorpse, nullptr, D2_UNIT_NODES_NEUTRAL);
     SkillsServer::FreeMonsterMinions(pCorpse);
     const int32_t nRadius = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
     int32_t nLength = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, eSkill, nSkillLvl);
@@ -769,7 +770,7 @@ int32_t __fastcall ApplyConvertToUnit(D2UnitStrc * pUnit, D2SkillAuraCtxStrc * p
     }
 
     UNIT::SUnit::SetAlignment(pUnit, '\x01', 1);
-    GAME::Targets::AddNodeToTable(pCtx->pGame, pUnit, nullptr, 9);
+    GAME::Targets::AddNodeToTable(pCtx->pGame, pUnit, nullptr, D2_UNIT_NODES_NEUTRAL);
     Monster::MonsterAI::AiSetSwitchAiTargetParams(pUnit, 3, 0);
     GAME::Event::SetEvent(pCtx->pGame, pUnit, 10, pCtx->pGame->dwGameFrame + pCtx->nDurationInFrames, 0, 0);
     return 1;
@@ -1602,7 +1603,7 @@ BOOL __fastcall SrvDoFuncSummonBoneWall(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     Ai::AiGeneral::AssignMinionOwner(pGame, pWall, !pUnit ? -1 : UnitGetId(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit), 0, 1);
     Monsters::InitUmods(pGame, pWall, 0xf, 0);
     ApplySummonBuffs(pGame, pUnit, pWall, eSkill, nSkillLvl, 0);
-    GAME::Targets::AddNodeToTable(pGame, pWall, nullptr, 9);
+    GAME::Targets::AddNodeToTable(pGame, pWall, nullptr, D2_UNIT_NODES_NEUTRAL);
     nX = D2Common::Units::GetXPosFromDynamicPathUnit(pWall);
     nY = D2Common::Units::GetYPosFromDynamicPathUnit(pWall);
     if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom)) {
@@ -1684,7 +1685,7 @@ static D2UnitStrc * __stdcall sCreateSummonAtPosition(::SGAMEDATA * pGame, int32
 
     ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
     Monsters::InitUmods(pGame, pSummon, 0xf, 0);
-    GAME::Targets::AddNodeToTable(pGame, pSummon, nullptr, 9);
+    GAME::Targets::AddNodeToTable(pGame, pSummon, nullptr, D2_UNIT_NODES_NEUTRAL);
     return pSummon;
 }
 

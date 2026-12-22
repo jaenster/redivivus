@@ -149,6 +149,7 @@
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -174,6 +175,11 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2UnitDataObjectStrc) == 0x38, "D2_
 typedef void (__fastcall *fpSUnitIterateCallback)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArgs);
 #endif
 
+// The table holds 1.14d's byte offsets of SGAMEDATA.pUnitList's rows (pUnitList at 0x1120). A
+// build whose SGAMEDATA is larger before pUnitList (more players, D2MaxPlayers.h; more acts,
+// D2NumActs.h) has them this much further on. 0 in 1.14d's layout.
+#define D2_UNIT_LIST_SHIFT ((int)offsetof(::SGAMEDATA, pUnitList) - 0x1120)
+static_assert(sizeof(void*) != 4 || offsetof(::SGAMEDATA, szGameName) == 0x2a, "SGAMEDATA: the x86 hash slots are reached from szGameName at 0x2a");
 static int ganUnitHashTableBaseOffsets[6] = { 0x1120, 0x1320, 0x1520, 0x1920, 0x1720, 0x0 }; D2_STATIC_GUARD(ganUnitHashTableBaseOffsets, "ganUnitHashTableBaseOffsets");
 static uint32_t gnSeedCounter = 0; D2_STATIC_GUARD(gnSeedCounter, "gnSeedCounter");
 
@@ -274,7 +280,7 @@ uint32_t __fastcall Unknown1(uint32_t nValue) {
 static D2UnitStrc * * __stdcall sGetHashTableSlot(eD2UnitType eUnitType, ::SGAMEDATA * pGame, uint32_t nUnitGUID) {
     if (eUnitType <= UNIT_ITEM) {
 #if D2_ARCH_X86
-      return (D2UnitStrc**)(pGame->szGameName + ganUnitHashTableBaseOffsets[eUnitType] + (nUnitGUID & 0x7f) * 4 - 0x2a);
+      return (D2UnitStrc**)(pGame->szGameName + ganUnitHashTableBaseOffsets[eUnitType] + D2_UNIT_LIST_SHIFT + (nUnitGUID & 0x7f) * 4 - 0x2a);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
       // ganUnitHashTableBaseOffsets holds x86 byte offsets of SGAMEDATA.pUnitList rows.
       return &pGame->pUnitList[(ganUnitHashTableBaseOffsets[eUnitType] - 0x1120) / 0x200][nUnitGUID & 0x7f];
@@ -296,7 +302,7 @@ D2UnitStrc * __fastcall FindUnitFromTable(::SGAMEDATA * pGame, eD2UnitType eUnit
       ppHashSlot = &pGame->pWarpTileList;
     } else if (eUnitType <= UNIT_ITEM) {
 #if D2_ARCH_X86
-      ppHashSlot = (D2UnitStrc**)(pGame->szGameName + ganUnitHashTableBaseOffsets[eUnitType] + (nUnitGUID & 0x7f) * 4 - 0x2a); // steer-ok: the other store is in the other D2_ARCH arm
+      ppHashSlot = (D2UnitStrc**)(pGame->szGameName + ganUnitHashTableBaseOffsets[eUnitType] + D2_UNIT_LIST_SHIFT + (nUnitGUID & 0x7f) * 4 - 0x2a); // steer-ok: the other store is in the other D2_ARCH arm
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
       // ganUnitHashTableBaseOffsets holds x86 byte offsets of SGAMEDATA.pUnitList rows.
       ppHashSlot = &pGame->pUnitList[(ganUnitHashTableBaseOffsets[eUnitType] - 0x1120) / 0x200][nUnitGUID & 0x7f];
@@ -402,7 +408,7 @@ static void sRemoveUnitFromHashTable(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       ppHashSlot = &pGame->pWarpTileList;
     } else if (eUnitTypeSwitch <= UNIT_ITEM) {
 #if D2_ARCH_X86
-      ppHashSlot = (D2UnitStrc**)(pGame->szGameName + ganUnitHashTableBaseOffsets[eUnitTypeSwitch] + (UnitGetId(pUnit) & 0x7fU) * 4 - 0x2a); // steer-ok: the other store is in the other D2_ARCH arm
+      ppHashSlot = (D2UnitStrc**)(pGame->szGameName + ganUnitHashTableBaseOffsets[eUnitTypeSwitch] + D2_UNIT_LIST_SHIFT + (UnitGetId(pUnit) & 0x7fU) * 4 - 0x2a); // steer-ok: the other store is in the other D2_ARCH arm
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
       // ganUnitHashTableBaseOffsets holds x86 byte offsets of SGAMEDATA.pUnitList rows.
       ppHashSlot = &pGame->pUnitList[(ganUnitHashTableBaseOffsets[eUnitTypeSwitch] - 0x1120) / 0x200][UnitGetId(pUnit) & 0x7fU];
@@ -2116,7 +2122,7 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
     }
 
     pAllocUnit->eUnitFlags |= UNITFLAG_INITSEEDSET;
-    pAllocUnit->nNodeTableIndex = 0xb;
+    pAllocUnit->nNodeTableIndex = D2_UNIT_NODES_NONE;
     uint32_t nUnitGUID;
     if (eUnitType == UNIT_MONSTER && bPlaceInRoom & 2) {
       nUnitGUID = pMonsterData;

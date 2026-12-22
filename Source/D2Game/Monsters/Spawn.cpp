@@ -16,6 +16,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -860,7 +861,7 @@ static void __stdcall sInitWanderingMonsterRegion(D2MonsterRegionStrc * pMonster
       return;
     }
 
-    GAME::Targets::AddNodeToTable(pGame, pUnit, nullptr, 8);
+    GAME::Targets::AddNodeToTable(pGame, pUnit, nullptr, D2_UNIT_NODES_GOOD);
     pMonsterRegion->nMonsterCounter++;
 }
 

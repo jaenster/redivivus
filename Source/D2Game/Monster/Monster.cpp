@@ -26,6 +26,7 @@
 #include "Source/D2Game/Unit/Monster.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Game/GameType.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -272,7 +273,14 @@ int32_t __fastcall PlayerMultiplyer(int32_t nPlayers) {
       return ::PlayerMultiplyer[nPlayers];
     }
 
+    // Past the table (eight players) the original's formula starts a step low: nine players
+    // count as eight, and experience grows by ten a player. Unreachable at eight players; a game
+    // of more continues the table, fifty a player.
+#if D2_MAX_PLAYERS > 8
+    return (nPlayers - 1) * 0x32;
+#else
     return (nPlayers - 2) * 0x32;
+#endif
 }
 
 int32_t __fastcall PlayerMultiplyer2(int32_t nPlayerCount) {
@@ -280,7 +288,12 @@ int32_t __fastcall PlayerMultiplyer2(int32_t nPlayerCount) {
       return ::PlayerMultiplyer2[nPlayerCount];
     }
 
+#if D2_MAX_PLAYERS > 8
+    // Past the table: fifty a player, as PlayerMultiplyer.
+    return (nPlayerCount - 1) * 0x32;
+#else
     return (nPlayerCount * 5 + 0x82) * 2;
+#endif
 }
 
 // Initialises a D2MonsterLevelDataStrc with player-count and difficulty multipliers for a monster. Queries the current player count (CountPlayers), computes PlayerMultiplyer/2/3, and reads MonsterSkillBonus from the DifficultyLevels txt. Skips scaling for boss/special-aligned monsters (Align != 0) and sets nPlayerMultiplyer3=1 for them instead.

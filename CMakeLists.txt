@@ -770,7 +770,8 @@ if(REDIVIVUS_SERVER)
     if(MSVC)
         # link.exe has no partial link: d2host links the library's units and the modules
         # directly, and the library itself is a GNU-toolchain product.
-        file(GLOB D2_SERVER_LIB_UNITS CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SUPPORT}/Server/*.cpp")
+        file(GLOB D2_SERVER_LIB_UNITS CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SUPPORT}/Server/*.cpp"
+            "${D2_SUPPORT}/Server/*.c")
         add_executable(d2host ${D2_SERVER_LIB_UNITS} ${D2_SERVER_SUPPORT_SOURCES} "${D2_SUPPORT}/Server/d2host/d2host.c")
         d2_server_lib_setup(d2host)
         target_compile_definitions(d2host PRIVATE RD_SERVER_STATIC=1)

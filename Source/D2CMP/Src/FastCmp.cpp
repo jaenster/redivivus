@@ -1246,7 +1246,9 @@ void __fastcall DecompressRLEWithEffect(int32_t nStride) {
       }
       if (x < 80) {
         gnFastCmpEffectMapMaxRow[y] = x;
-        while (aInside[x][y]) {
+        // Redivivus: bounded. 1.14d scans on past the array when the run reaches its last column
+        // (rows 32 to 48), so the run's end came from whatever the stack held after it.
+        while (x < (int)_countof(aInside) && aInside[x][y]) {
           ++x;
         }
         gnFastCmpEffectMapMinRow[y] = x;

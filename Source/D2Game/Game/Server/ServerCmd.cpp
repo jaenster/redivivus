@@ -7,6 +7,9 @@
 #include "Source/Storm/Storm.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#if D2_TARGET_SERVER
+#include "Source/D2Game/Game/Server.h"  // Redivivus: the dedicated server's refusal hook
+#endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -87,6 +90,12 @@ void __fastcall SendConnectionRefused(int32_t nClientId, int32_t nReason) {
     sPacket.nPacketId = 0xb4;
     sPacket.nReason = nReason;
     D2Net::Game::Server::SendPacketToClient('\0', nClientId, (char*)&sPacket, 5);
+#if D2_TARGET_SERVER
+    // Redivivus: the dedicated server's host hears of the refusal (Server.h).
+    if (gpfnServerJoinRefusedHook) {
+      gpfnServerJoinRefusedHook(nClientId, 0, nullptr, nReason);
+    }
+#endif
 }
 
 } // namespace D2Game::GAME::Server::ServerCmd

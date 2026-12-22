@@ -135,6 +135,7 @@
 #include "Source/D2Game/Player/PlayerModes.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1224,6 +1225,26 @@ BOOL __fastcall IsCharacterNameFree(char * szCharName, char * szCharNameOut) {
     return bNotFound;
 }
 
+#if D2_TARGET_SERVER
+// Redivivus (Clients.h): the client holding szCharName, found as IsCharacterNameFree finds it.
+BOOL __fastcall FindSeatByName(const char * szCharName, int32_t * pnClientNo, uint32_t * pnGameToken) {
+    BOOL bFound = FALSE;
+    int nBucket = (uint16_t)Fog::SMem::HashForName((char *)szCharName) & 0xff;
+    EnterCriticalSection(&gQServerClientByNameCs);
+    for (D2ClientStrc* pClient = QServerClientBucketByName[nBucket]; pClient; pClient = pClient->pNextInListByName) {
+      if (!Storm::Source::SSTR::SStrCmpI(pClient->szCharName, (char *)szCharName, sizeof(pClient->szCharName))) {
+        *pnClientNo = pClient->nClientNo;
+        *pnGameToken = pClient->pGame ? pClient->pGame->m_hashval : 0;
+        bFound = TRUE;
+        break;
+      }
+    }
+
+    LeaveCriticalSection(&gQServerClientByNameCs);
+    return bFound;
+}
+#endif
+
 // Appends an incoming save-data chunk to the client's in-progress save buffer. Looks up the client by nClientId in the QServer bucket table (under critical section), allocates pSaveGame on the first chunk, memcpys the chunk, advances nSaveOpenSize. When nSaveOpenSize reaches nTotalSize the save is complete: sets fClientFlags bit 3, runs PLAYERSAVE_CRC32MissileTable, and returns 1. Returns 0 if the QServer tables are uninitialised or the client is not found.
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001aa430
@@ -1815,7 +1836,7 @@ int32_t __fastcall LoadCharacterAndSendGameData(D2ClientStrc * pClient, ::SGAMED
     }
 }
 
-// Allocates and initializes D2ClientStrc (1304 bytes). Sets client ID, 180-second timeout, class (arena template override), char/account names, language. Initializes 16 hotkey slots to -1, zeroes packet lists. Inserts into game's client linked list and two hash tables (by ID and name). Max 8 clients per game. Returns new client or null if full.
+// Allocates and initializes D2ClientStrc (1304 bytes). Sets client ID, 180-second timeout, class (arena template override), char/account names, language. Initializes 16 hotkey slots to -1, zeroes packet lists. Inserts into game's client linked list and two hash tables (by ID and name). Max D2_MAX_PLAYERS (8) clients per game. Returns new client or null if full.
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001a88f5
 D2ClientStrc * __fastcall CreateClient(::SGAMEDATA * pGame, uint32_t nClientId, uint8_t nClass, char * pCharName, char * szAccountName, uint32_t dwPlayerData, uint8_t nLanguageId, uint32_t dwUnused1, uint32_t dwUnused2) {
@@ -1824,7 +1845,7 @@ D2ClientStrc * __fastcall CreateClient(::SGAMEDATA * pGame, uint32_t nClientId, 
     uint32_t bIsArenaMode;
     uint32_t nArenaClass;
     int nHotkeyIdx;
-    if (gQServerClientTablesInitialized && pGame && pGame->nClientsCount < 8) {
+    if (gQServerClientTablesInitialized && pGame && pGame->nClientsCount < D2_MAX_PLAYERS) {
       uint16_t wNameHash;
       pClient = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ClientStrc, ".\\GAME\\Clients.cpp", 0x347);
       memset(pClient, 0, sizeof(*pClient));

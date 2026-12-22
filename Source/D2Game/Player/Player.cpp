@@ -31,6 +31,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -760,7 +761,7 @@ void __fastcall CountLivingPlayersCallback(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 void __fastcall CommandPlayersX(DWORD count) {
-    if (count > 8) {
+    if (count > D2_MAX_PLAYERS) {
       return;
     }
 

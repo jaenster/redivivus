@@ -14,6 +14,7 @@
 #include <cstdarg>
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/D2DamageStrc.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 // Forward declarations
 struct D2StatListExStrc;
@@ -87,9 +88,9 @@ struct D2DifficultyLevelsTxt {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 struct D2PartyExperienceStrc {
     /* 0x00 */ struct D2UnitStrc * pVictim;
-    /* 0x04 */ struct D2UnitStrc * pPlayers[8];
-    /* 0x24 */ int nPlayerLevels[8];
-    /* 0x44 */ int nPlayers;
+    /* 0x04 */ struct D2UnitStrc * pPlayers[D2_MAX_PLAYERS];
+    /* 0x24 */ int nPlayerLevels[D2_MAX_PLAYERS];
+    /* 0x44 */ int nPlayers; // the offsets from here are those of D2_MAX_PLAYERS 8
     /* 0x48 */ int nPlayerLevelSum;
 };
 

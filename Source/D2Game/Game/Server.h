@@ -257,6 +257,66 @@ void __stdcall ShutdownServer();
 int __stdcall FreeServer();
 void __stdcall QServerSetGlobalInstance(TSExportTableSync<::SGAMEDATA, struct HSGAMEDATA__*, struct HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * pInitState);
 void __stdcall SetForcedGameSeed(uint32_t dwForcedSeed);
+#if D2_TARGET_SERVER
+// Redivivus, for the dedicated server's host (Redivivus/Server): what 1.14d has as constants.
+// The interval of the mid-game save (sUpdateClients: SaveAllPlayers every 8192 game frames, about
+// five and a half minutes); 0 restores 8192.
+void __stdcall SetServerSaveIntervalFrames(uint32_t nFrames);
+// How long an empty game is kept before QServerDispatchAndCleanup destroys it, in milliseconds
+// (300000); 0 restores 300000.
+void __stdcall SetServerEmptyGameIdleMs(uint32_t nMilliseconds);
+// Whether QServerDispatchAndCleanup keeps its other rule, which destroys at once an empty game 1500
+// to 7500 frames old (one to five minutes): on, as 1.14d, until a host turns it off; off, the idle
+// time alone closes an empty game.
+void __stdcall SetServerYoungGameRule(BOOL bOn);
+// Why the engine refused a join, as the host's hook hears it: below 0x100 the reason of the 0xB4
+// the client was sent (ServerCmd::SendConnectionRefused); from 0x100 the game logon's check that
+// failed (IsValidChecks), after which the client is sent nothing.
+enum eServerJoinRefusal {
+    SERVER_JOIN_REFUSED_NAME_LENGTH = 0x101,       // the name is empty, or 16 characters or more
+    SERVER_JOIN_REFUSED_LANGUAGE = 0x102,          // a language code of 14 or more
+    SERVER_JOIN_REFUSED_CONNECTION_IN_USE = 0x103, // the connection already plays a character
+    SERVER_JOIN_REFUSED_NAME_IN_USE = 0x104,       // a character of that name is on the server
+    SERVER_JOIN_REFUSED_NO_GAME = 0x105,           // no game has the token
+    SERVER_JOIN_REFUSED_CLASS = 0x106,             // a class of 7 or more
+    SERVER_JOIN_REFUSED_NAME_CHARACTERS = 0x107,   // a character a name may not have
+    SERVER_JOIN_REFUSED_REALM = 0x108,             // the realm's fpFindPlayerToken said no
+};
+// The hook: the client, the game token it asked for (0 where the engine does not have it at hand),
+// the name it sent (null likewise) and the reason. Called on the thread that refused the join.
+typedef void (__fastcall * ServerJoinRefusedHook)(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason);
+extern ServerJoinRefusedHook gpfnServerJoinRefusedHook;
+// A game logon asks for a name a client still holds. In 1.14d it is refused (NAME_IN_USE), and a
+// character that just left (its connection closed) cannot come back until the engine's timeout
+// ends the seat it left behind, a second or two later. The host's hook says whether the join is
+// one it vouches for (the realm issued it); then a seat whose connection is gone is ended as that
+// timeout ends it (ReleaseStaleSeat) and the logon goes on. A seat whose connection is still open
+// is never ended: that is a second login of a character being played. Null: refused, as 1.14d.
+typedef int32_t (__fastcall * ServerStaleSeatHook)(const char * szCharName);
+extern ServerStaleSeatHook gpfnServerStaleSeatHook;
+// Ends the seat szCharName holds when its client's connection is gone: DisconnectClient under the
+// game's lock, which saves the character and tells the others it left. Returns 1 when a seat was
+// ended, 0 when nobody holds the name, its connection is open, or its game is gone.
+BOOL __fastcall ReleaseStaleSeat(const char * szCharName);
+// A player's chat line, as ReceiveChatMessage has checked it and before anyone hears it: the
+// game, the speaker's unit, the line and the whisper's target ("" for a line to the game).
+// Nonzero: the host took the line and nobody hears it. Null: every line goes on, as 1.14d.
+typedef int32_t (__fastcall * ServerChatHook)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const char * szText,
+                                              const char * szWhisperTo);
+extern ServerChatHook gpfnServerChatHook;
+// A character from the realm loaded (LoadPlayerFromNetworkSave), before anyone in the game is told
+// of the player: the host may set the client's guild tag and flags. The save sets them only in the
+// format older than 1.10's (OldSaveGameLoadingPart); a 1.10+ save leaves them empty. Null: as 1.14d.
+typedef void (__fastcall * ServerGuildHook)(D2ClientStrc * pClient);
+extern ServerGuildHook gpfnServerGuildHook;
+// Milliseconds until SrvProcessAllGames runs its next frame (0: due now), -1 before its first
+// call: the dedicated server's loop sleeps that long instead of a fixed time.
+int32_t __stdcall ServerMsToNextFrame();
+// ServerMsToNextFrame's answer for the clock nNow and the frame clock nLastUpdateTick, both in
+// SrvProcessAllGames' 31-bit milliseconds, and the frame period nPeriod: -1 while the clock or
+// the period is still 0, and never more than one period.
+int32_t ServerMsToFrame(uint32_t nNow, uint32_t nLastUpdateTick, uint32_t nPeriod);
+#endif
 // PACKET RECEIVE ENTRY: Server processes incoming client packets.
 // Called from game loop (SP) or QServer thread (MP).
 // Dispatches to 3 modes:
