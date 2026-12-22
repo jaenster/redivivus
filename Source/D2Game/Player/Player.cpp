@@ -214,7 +214,7 @@ void __fastcall MoveToLocationWithTimeout(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // @sourcefile .\PLAYER\Player.cpp
 // 1.14d mac: 001f763d
 static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t bAutoPlace, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    int32_t nErrorLine;
+    int32_t nItemGUID;
     if (!pUnit2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
       exit(-1);
@@ -226,8 +226,8 @@ static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t bAu
       }
 
       D2Common::ITEMS::Items::SetItemDataPage(pUnit2, INVPAGE_INVENTORY);
-      nErrorLine = UnitGetId(pUnit2);
-      bItemPlaced = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, nErrorLine, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2), bAutoPlace, 1, 0);
+      nItemGUID = UnitGetId(pUnit2);
+      bItemPlaced = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2), bAutoPlace, 1, 0);
       return (uint32_t)(bItemPlaced != 0);
     }
 }
@@ -240,15 +240,15 @@ static BOOL __stdcall sEquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUni
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc6);
       exit(-1);
     } else {
-      DWORD nItemGUID_00;
+      DWORD nItemGUID;
       if (!pUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
         exit(-1);
       }
 
-      nItemGUID_00 = UnitGetId(pUnit2);
+      nItemGUID = UnitGetId(pUnit2);
       pResultOut = &dwEquipResultOut;
-      bEquipResult = ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, nItemGUID_00, D2Common::ITEMS::Items::GetBodyLocation(pUnit2), 1, (BOOL*)pResultOut);
+      bEquipResult = ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, nItemGUID, D2Common::ITEMS::Items::GetBodyLocation(pUnit2), 1, (BOOL*)pResultOut);
       return (uint32_t)(bEquipResult != 0);
     }
 }

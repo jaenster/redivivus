@@ -744,7 +744,7 @@ static void sApplyEthereal(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenCo
 
 // Applies item-type-specific post-generation properties to a newly dropped item. Switch on wType: PlayerBodyPart/BodyPart sets file index from ctx; Charm rolls forced magic affix; Book/Scroll sets magic suffix from scroll-book index. Falls through to StaffMod roll and socket count roll for all other types.
 static void __stdcall sApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenContext) {
-    uint32_t dwFileIndex_00;
+    uint32_t dwBodyPartFileIndex;
     uint32_t dwFileIndex;
     int32_t nIndex;
     int32_t nSuffixParam;
@@ -754,12 +754,12 @@ static void __stdcall sApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAMEDAT
         sRollForcedMagicAffix(pItemGenContext, pUnit);
       return;
       case ITEMTYPE_BodyPart:
-        dwFileIndex_00 = pItemGenContext->dwFileIndex;
+        dwBodyPartFileIndex = pItemGenContext->dwFileIndex;
       if (pItemGenContext->pUnit) {
-        dwFileIndex_00 = UnitGetClass(pItemGenContext->pUnit);
+        dwBodyPartFileIndex = UnitGetClass(pItemGenContext->pUnit);
       }
 
-      D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwFileIndex_00);
+      D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwBodyPartFileIndex);
       return;
       case ITEMTYPE_PlayerBodyPart:
         dwFileIndex = pItemGenContext->dwFileIndex;
@@ -794,13 +794,13 @@ static void sApplySpecialTypePropertiesExp(D2UnitStrc * pUnit, D2ItemGenContextS
 
     uint32_t bTypeCheck = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_BodyPart);
     if (bTypeCheck) {
-      DWORD dwFileIndex_00;
-      dwFileIndex_00 = pItemGenContext->dwFileIndex;
+      DWORD dwBodyPartFileIndex;
+      dwBodyPartFileIndex = pItemGenContext->dwFileIndex;
       if (pItemGenContext->pUnit) {
-        dwFileIndex_00 = UnitGetClass(pItemGenContext->pUnit);
+        dwBodyPartFileIndex = UnitGetClass(pItemGenContext->pUnit);
       }
 
-      D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwFileIndex_00);
+      D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwBodyPartFileIndex);
     }
 
     bTypeCheck = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_PlayerBodyPart);
@@ -2850,12 +2850,12 @@ void __fastcall DropEarOnPvpDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2UnitStrc* pUnit_00 = CreateFromTemplate(pUnit, nEarClassId, pGame, 4, QUALITY_NORMAL, 1, 1, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), 0, 0, 0);
-    if (!pUnit_00) {
+    D2UnitStrc* pEar = CreateFromTemplate(pUnit, nEarClassId, pGame, 4, QUALITY_NORMAL, 1, 1, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), 0, 0, 0);
+    if (!pEar) {
       return;
     }
 
-    DropItem(pGame, nullptr, pUnit_00, pSpawnRoom, ptSpawnPos.x, ptSpawnPos.y);
+    DropItem(pGame, nullptr, pEar, pSpawnRoom, ptSpawnPos.x, ptSpawnPos.y);
 }
 
 using ::D2Common::Units::GetGUIDInline;

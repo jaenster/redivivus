@@ -1327,8 +1327,8 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     BOOL _bHasCursorFlag;
     int* pBookTxt;
     eD2UnitType eUnitType;
-    D2UnitStrc* pUnit_00;
-    pUnit_00 = pItem;
+    D2UnitStrc* pSpellItem;
+    pSpellItem = pItem;
     if (!pUnit) {
       return 0;
     }
@@ -1343,8 +1343,8 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     nSpellIdx = -1;
     eD2Skills nItem;
     nItem = (eD2Skills)-1;
-    if (D2Common::ITEMS::Items::ITEMSIsA(pUnit_00, ITEMTYPE_Book) || D2Common::ITEMS::Items::ITEMSIsA(pUnit_00, ITEMTYPE_Scroll)) {
-      pBookTxt = (int*)D2Common::DATATBLS::ItemTbls::BooksGetLine(D2Common::ITEMS::Items::GetMagicSuffix(pUnit_00, 0));
+    if (D2Common::ITEMS::Items::ITEMSIsA(pSpellItem, ITEMTYPE_Book) || D2Common::ITEMS::Items::ITEMSIsA(pSpellItem, ITEMTYPE_Scroll)) {
+      pBookTxt = (int*)D2Common::DATATBLS::ItemTbls::BooksGetLine(D2Common::ITEMS::Items::GetMagicSuffix(pSpellItem, 0));
       if (pBookTxt) {
         nSpellIdx = pBookTxt[1];
         nItem = (eD2Skills)pBookTxt[3];
@@ -1355,7 +1355,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     }
 
     D2ItemsTxt* pItemTxt;
-    pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pUnit_00));
+    pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pSpellItem));
     if (pItemTxt) {
       nSpellIdx = pItemTxt->dwPSpell;
     }
@@ -1366,27 +1366,27 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     run_spell_func:
     if (nSpellIdx < ITEMSPELLFUNCS_SIZE) {
       if (ITEMSPELLFUNCS[nSpellIdx].pSpellInit) {
-        _bHasCursorFlag = D2Common::ITEMS::Items::CheckItemFlag(pUnit_00, ITEMFLAG_CURSOR, 0x46a, ".\\SKILLS\\SkillItem.cpp");
+        _bHasCursorFlag = D2Common::ITEMS::Items::CheckItemFlag(pSpellItem, ITEMFLAG_CURSOR, 0x46a, ".\\SKILLS\\SkillItem.cpp");
         if (!_bHasCursorFlag) {
-          _bHasCursorFlag = ITEMSPELLFUNCS[nSpellIdx].pSpellInit(pGame, pUnit, pUnit_00, nullptr, nX, nY, nItem);
+          _bHasCursorFlag = ITEMSPELLFUNCS[nSpellIdx].pSpellInit(pGame, pUnit, pSpellItem, nullptr, nX, nY, nItem);
           if (_bHasCursorFlag) {
             return 0;
           }
 
           sClearCursorFlagAndNotifyClient(pUnit);
-          nSpellIdx = UnitGetId(pUnit_00);
-          eUnitType = UnitGetType(pUnit_00);
+          nSpellIdx = UnitGetId(pSpellItem);
+          eUnitType = UnitGetType(pSpellItem);
           GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x46f), 0x7c, eUnitType, nSpellIdx);
           return 0;
         }
       }
       if (ITEMSPELLFUNCS[nSpellIdx].pSpellDestroy) {
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit_00, ITEMFLAG_CURSOR, 1);
-        _bHasCursorFlag = ITEMSPELLFUNCS[nSpellIdx].pSpellDestroy(pGame, pUnit, pUnit_00, pTarget, nX, nY, nItem);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pSpellItem, ITEMFLAG_CURSOR, 1);
+        _bHasCursorFlag = ITEMSPELLFUNCS[nSpellIdx].pSpellDestroy(pGame, pUnit, pSpellItem, pTarget, nX, nY, nItem);
         if (!_bHasCursorFlag) {
           sClearCursorFlagAndNotifyClient(pUnit);
-          nSpellIdx = UnitGetId(pUnit_00);
-          eUnitType = UnitGetType(pUnit_00);
+          nSpellIdx = UnitGetId(pSpellItem);
+          eUnitType = UnitGetType(pSpellItem);
           GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x47f), 0x7c, eUnitType, nSpellIdx);
         }
 

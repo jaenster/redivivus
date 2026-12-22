@@ -53,8 +53,8 @@ void __fastcall FreeAi(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall ResetAiGeneralStrc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 struct D2MonsterAiCmdStrc * __fastcall GetAiCmd(struct D2UnitStrc * pUnit);
 void __fastcall SetCurrentAiCommand(struct D2UnitStrc * pUnit, int32_t nStepDelta, struct D2MonsterAiCmdStrc * pAiCmd);
-// Searches a monster's AI command ring for a node whose first arg (nCmdArg[0]) matches nCmdArg0. Starts from pCmdCurrent->pNext and wraps around. If bSetCurrent is non-zero, advances pCmdCurrent to the found node. Returns the matching D2MonsterAiCmdStrc* or NULL if not found or unit invalid.
-struct D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(struct D2UnitStrc * pUnit, int nCmdArg0, int32_t bSetCurrent);
+// Searches a monster's AI command ring for a node whose first arg (nCmdArg[0]) matches nCmdId. Starts from pCmdCurrent->pNext and wraps around. If bSetCurrent is non-zero, advances pCmdCurrent to the found node. Returns the matching D2MonsterAiCmdStrc* or NULL if not found or unit invalid.
+struct D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(struct D2UnitStrc * pUnit, int nCmdId, int32_t bSetCurrent);
 void __fastcall CreateAiCmdAndFill(::SGAMEDATA * pGame, struct D2UnitStrc * pMonster, struct D2MonsterAiCmdStrc * pArgs);
 struct D2MonsterAiCmdStrc * __fastcall CreateCmdIfNotExists(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int nId, int32_t nId2);
 struct D2MapAIStrc * * __stdcall GetMonsterMapAi(struct D2UnitStrc * pMonster);

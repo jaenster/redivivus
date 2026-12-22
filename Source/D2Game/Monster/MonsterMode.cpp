@@ -426,7 +426,7 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL bIs
     D2UnitStrc* pAttacker;
     D2UnitStrc* pEffectiveAttacker;
     uint16_t nSelectedTCFinal;
-    uint16_t nSelectedTC_00;
+    uint16_t nTreasureClass;
     int nMonClassId;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
@@ -453,20 +453,20 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL bIs
         if (nTcIndex != -1) {
           pSuperUniquesTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(nTcIndex);
           if (!pSuperUniquesTxt) {
-            nSelectedTC_00 = pMonStats->TreasureClass[nDifficulty].TreasureClass3;
+            nTreasureClass = pMonStats->TreasureClass[nDifficulty].TreasureClass3;
           } else {
-            nSelectedTC_00 = pSuperUniquesTxt->TC[nDifficulty];
+            nTreasureClass = pSuperUniquesTxt->TC[nDifficulty];
           }
         } else {
           bIsChamp = Monsters::CheckMonsterType(pUnit, 4);
           if (bIsChamp) {
-            nSelectedTC_00 = pMonStats->TreasureClass[nDifficulty].TreasureClass2;
+            nTreasureClass = pMonStats->TreasureClass[nDifficulty].TreasureClass2;
           } else {
             bIsUnique = Monsters::CheckMonsterType(pUnit, 8);
             if (bIsUnique) {
-              nSelectedTC_00 = pMonStats->TreasureClass[nDifficulty].TreasureClass3;
+              nTreasureClass = pMonStats->TreasureClass[nDifficulty].TreasureClass3;
             } else {
-              nSelectedTC_00 = pMonStats->TreasureClass[nDifficulty].TreasureClass1;
+              nTreasureClass = pMonStats->TreasureClass[nDifficulty].TreasureClass1;
             }
           }
         }
@@ -497,7 +497,7 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL bIs
                   if (_bHasCurseState != 1) {
                     _bHasCurseState = D2Common::QuestRecord::GetQuestState(pBitBuffer, (eD2Quests)pMonStats->TCQuestId, (eD2QuestState)(uint8_t)pMonStats->TCQuestCP);
                     if (_bHasCurseState != 1) {
-                      nSelectedTC_00 = pMonStats->TreasureClass[nDifficulty].TreasureClass4;
+                      nTreasureClass = pMonStats->TreasureClass[nDifficulty].TreasureClass4;
                     }
                   }
                 }
@@ -506,7 +506,7 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL bIs
           }
         }
 
-        ITEMS::Items::Drop::RollItemAndGetTreasureClass(pGame, pUnit, pUnitKill->pTargetUnit, nSelectedTC_00, QUALITY_INVALID, nVictimLevel, bIsItemFindDrop, nullptr, nullptr, 0);
+        ITEMS::Items::Drop::RollItemAndGetTreasureClass(pGame, pUnit, pUnitKill->pTargetUnit, nTreasureClass, QUALITY_INVALID, nVictimLevel, bIsItemFindDrop, nullptr, nullptr, 0);
         return;
       }
     }

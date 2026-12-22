@@ -211,11 +211,11 @@ void __fastcall AssignPlayerToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2P
 // Processes acceptance of a party invite between pUnit (acceptor) and pInvitee (inviter). Allocates bidirectional player-list entries, checks IsPartied result: if not fully partied sends 0x8B relationship packets and returns. Otherwise allocates a new party (if invitee has none) or joins the existing one via AddUnitToParty, refreshes all relationship states, sends a join event (nPartyEventCode=8) to acceptor's client, and iterates all units to assign them to the party.
 // 1.14d mac: 001f6736
 void __fastcall PartyScreenAcceptPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pInvitee, uint32_t dwUnused1, int * pnError) {
-    // Frame slots -16..-4 are ONE object: &pIterArg0 is passed out and the callee reaches the rest by byte offset.
+    // Frame slots -16..-4 are ONE object: &pInvitee is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
-      D2UnitStrc* pIterArg0;
-      D2UnitStrc* pIterArg1;
+      D2UnitStrc* pInvitee;
+      D2UnitStrc* pInviter;
       uint16_t nPartyId;
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");
@@ -241,9 +241,9 @@ void __fastcall PartyScreenAcceptPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * p
     __frame0_t __frame0;
     memset(&__frame0, 0, sizeof(__frame0));
     __frame0.nPartyId = nPartyId;
-    __frame0.pIterArg0 = pInvitee;
-    __frame0.pIterArg1 = pUnit;
-    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)AssignPlayerToParty, &__frame0.pIterArg0);
+    __frame0.pInvitee = pInvitee;
+    __frame0.pInviter = pUnit;
+    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)AssignPlayerToParty, &__frame0.pInvitee);
 }
 
 // @wasnamed PartyScreenAcceptPartyInvite - one name on two different functions.

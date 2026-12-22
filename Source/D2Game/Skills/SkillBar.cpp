@@ -115,14 +115,14 @@ BOOL __fastcall SrvStFuncStrikeWithAuraState(::SGAMEDATA * pGame, D2UnitStrc * p
 
 // 1.14d mac: 0024efc5
 BOOL __fastcall SrvStFuncTargetRevivableCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (!pUnit_00) {
+    D2UnitStrc* pCorpse = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    if (!pCorpse) {
       return 0;
     }
 
-    uint32_t bCanRevive = D2Common::Skills::IsCorpseValidForRevive(pUnit_00);
+    uint32_t bCanRevive = D2Common::Skills::IsCorpseValidForRevive(pCorpse);
     if (bCanRevive) {
-      BOOL eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit_00, STATE_corpse_noselect);
+      BOOL eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pCorpse, STATE_corpse_noselect);
       if (eUnitState) {
         return 0;
       }

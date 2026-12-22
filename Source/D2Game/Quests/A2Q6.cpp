@@ -861,8 +861,8 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
       SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x3e9);
     }
 
-    D2QuestDataStrc* pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheTaintedSun);
-    if (pQuestData_00) {
+    D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheTaintedSun);
+    if (pSeqQuestData) {
       bool bResult;
       /* FARPROC lpfn for IsBadCodePtr */ bIsBad = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
       if (bIsBad) {
@@ -870,7 +870,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
         exit(-1);
       }
 
-      bResult = pQuestData_00->fpSequenceFilter(pQuestData_00);
+      bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
       return bResult;
     }
 
@@ -1384,13 +1384,13 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       nPosX = 0;
     }
 
-    D2RoomStrc* pRoom_00 = D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX - 0xd, nPosY + 3);
+    D2RoomStrc* pPortalRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX - 0xd, nPosY + 3);
     D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 0);
-    if (!pRoom_00) {
+    if (!pPortalRoom) {
       return;
     }
 
-    D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom_00, 0);
+    D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pPortalRoom, 0);
 }
 
 } // namespace D2Game::Quests::QUESTS::A2Q6

@@ -648,16 +648,16 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, D2ClientStrc * pClient)
 
 void __fastcall BroadcastPlayerLeave(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     uint32_t nUnitGUID;
-    D2ClientStrc* pClient_00;
+    D2ClientStrc* pOtherClient;
     D2UnitStrc* pUnit = Clients::ClientGetControlUnit(pClient, 0);
     if (!pUnit) {
       return;
     }
 
-    for (pClient_00 = pGame->pClient; pClient_00; pClient_00 = pClient_00->pNext) {
-      if (pClient_00->ConnectionState == 4) {
+    for (pOtherClient = pGame->pClient; pOtherClient; pOtherClient = pOtherClient->pNext) {
+      if (pOtherClient->ConnectionState == 4) {
         nUnitGUID = D2Common::Units::GetGUID(pUnit);
-        SCmd::SendRemoveClient(pClient_00, nUnitGUID);
+        SCmd::SendRemoveClient(pOtherClient, nUnitGUID);
       }
     }
 }
@@ -1630,8 +1630,8 @@ static int32_t sGetUnitCount(D2UnitStrc * * ppUnitBuckets) {
     return nCount;
 }
 
-uint32_t __stdcall ReturnArgument(uint32_t dwTmp) {
-    return dwTmp;
+uint32_t __stdcall ReturnArgument(uint32_t dwValue) {
+    return dwValue;
 }
 
 // Returns the dword at 00731008 (initialised to 100, never written). Nothing calls or references this getter and it is the global's only reader; the meaning of the 100 is not proven.

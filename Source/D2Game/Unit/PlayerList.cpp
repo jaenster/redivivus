@@ -437,16 +437,16 @@ void __fastcall PartyBroadcastPlayerToAllUnits(::SGAMEDATA * pGame, D2UnitStrc *
 // 1.14d mac: 0027790a
 void __fastcall PartyRefreshPlayerListRelationships(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int16_t nFoundPartyId;
-    D2UnitStrc* pUnit_00;
+    D2UnitStrc* pListedPlayer;
     D2UnitPlayerListStrc* pPlayerListEntry;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     for (pPlayerListEntry = pPlayerData->pPlayerList; pPlayerListEntry; pPlayerListEntry = pPlayerListEntry->pNext) {
       if (pPlayerListEntry->bIsPartied == 2) {
-        pUnit_00 = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pPlayerListEntry->nUnitGUID);
-        if (pUnit_00) {
-          nFoundPartyId = Party::GetPartyIdFromUnit(pGame, pUnit_00);
+        pListedPlayer = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pPlayerListEntry->nUnitGUID);
+        if (pListedPlayer) {
+          nFoundPartyId = Party::GetPartyIdFromUnit(pGame, pListedPlayer);
           pPlayerListEntry->bIsPartied = (uint32_t)(nFoundPartyId != -1);
-          SendRelationshipStatus2(pUnit, pUnit_00);
+          SendRelationshipStatus2(pUnit, pListedPlayer);
         }
       }
     }

@@ -3014,16 +3014,16 @@ static void __stdcall sPlayerUpdateExperience(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     int32_t nCurrentXp = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0);
-    int32_t ePlayerClass_00 = UnitGetClass(pUnit);
+    int32_t nPlayerClass = UnitGetClass(pUnit);
     uint32_t nValue = nCurrentXp + nXpGain;
-    DWORD nMaxXp = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(ePlayerClass_00, D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(ePlayerClass_00) - 1);
+    DWORD nMaxXp = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(nPlayerClass, D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(nPlayerClass) - 1);
     if ((uint32_t)(nCurrentXp + nXpGain) > nMaxXp) {
       nValue = nMaxXp;
     }
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lastexp, nValue - nCurrentXp, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, nValue, 0);
-    int nNewLevel = D2Common::DATATBLS::DataTbls::GetLevelFromExperience(ePlayerClass_00, nValue);
+    int nNewLevel = D2Common::DATATBLS::DataTbls::GetLevelFromExperience(nPlayerClass, nValue);
     if (nPrevLevel == nNewLevel) {
       return;
     }
@@ -3106,7 +3106,7 @@ static void __stdcall sPartyShareExperience(::SGAMEDATA * pGame, D2UnitStrc * pU
 static D2UnitStrc * __stdcall sGetOwnerFromMonsterUnit(::SGAMEDATA * pGame, D2UnitStrc * pVictim, D2UnitStrc * pAttacker) {
     D2UnitStrc* pMonsterOwner;
     BOOL bHasCurse;
-    eD2UnitType eUnitType_00;
+    eD2UnitType eOwnerType;
     uint32_t nOwnerGUID;
     D2StatListExStrc* pStatList;
     eD2UnitType eUnitType = UNIT_COUNT;
@@ -3134,9 +3134,9 @@ static D2UnitStrc * __stdcall sGetOwnerFromMonsterUnit(::SGAMEDATA * pGame, D2Un
             }
           }
           if (pStatList) {
-            eUnitType_00 = D2Common::Stats::StatsEx::GetOwnerType(pStatList);
+            eOwnerType = D2Common::Stats::StatsEx::GetOwnerType(pStatList);
             nOwnerGUID = D2Common::Stats::StatsEx::GetOwnerGUID(pStatList);
-            pMonsterOwner = SUnit::FindUnitFromTable(pGame, eUnitType_00, nOwnerGUID);
+            pMonsterOwner = SUnit::FindUnitFromTable(pGame, eOwnerType, nOwnerGUID);
           }
           if (pMonsterOwner && UnitGetType(pMonsterOwner) == UNIT_PLAYER) {
             return pMonsterOwner;

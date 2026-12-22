@@ -77,16 +77,16 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     BOOL bQuestState;
     ::SGAMEDATA* pGame;
     if (nTargetClassId == 0x198) {
-      D2BitBufferStrc* pBitBuffer_00;
+      D2BitBufferStrc* pQuestRecord;
       pGame = pQuestData->pGame;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      pBitBuffer_00 = pPlayerData->pQuestRecord[pGame->nDifficulty];
-      /* GetQuestState(HellsForge[0x1b], 0=Completed) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_HellsForge, QUESTSTATE_Completed);
+      pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
+      /* GetQuestState(HellsForge[0x1b], 0=Completed) */ bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_HellsForge, QUESTSTATE_Completed);
       /* GetQuestState(HellsForge[0x1b], 1=RewardAwaits) */ /* GetQuestState(HellsForge[0x1b], 0xd=JustCompleted) — if none set, forge not
                          started -> Tyrael active (return true) */ if (!bQuestState) {
-        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
+        bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
         if (!bQuestState) {
-          bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_HellsForge, QUESTSTATE_JustCompleted);
+          bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_HellsForge, QUESTSTATE_JustCompleted);
           if (!bQuestState) {
             return true;
           }
@@ -94,10 +94,10 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
       }
 
       /* GetQuestState(TerrorsEnd[0x1a], 0xd=JustCompleted) — Diablo just slain self
-                         game? */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
+                         game? */ bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
       /* GetQuestState(TerrorsEnd[0x1a], 0=Completed) — Diablo killed in a prior
                          game? If neither set, Diablo alive -> Tyrael active (return true) */ if (!bQuestState) {
-        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_TerrorsEnd, QUESTSTATE_Completed);
+        bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_Completed);
         if (!bQuestState) {
           return true;
         }

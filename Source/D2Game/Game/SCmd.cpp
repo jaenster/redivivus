@@ -539,14 +539,14 @@ void __fastcall SendUnitChangeMonsterIDNoPath(D2ClientStrc * pClient, uint8_t nA
 
 // Server-to-client monster state update. Opcode 0x69.
 // 1.14d mac: 001b0cc4
-void __fastcall SendUnitChangeMonsterXYNoPath(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nState, uint16_t wStateParam1, uint16_t wStateParam2, uint8_t nModeData, uint8_t nHitClass) {
+void __fastcall SendUnitChangeMonsterXYNoPath(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nState, uint16_t wX, uint16_t wY, uint8_t nModeData, uint8_t nHitClass) {
     D2SCmdUnitChangeMonsterXYNoPathStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPacketId = nPacketId;
     aPacket.dwMonsterGUID = dwMonsterGUID;
     aPacket.nState = nState;
-    aPacket.wX = wStateParam1;
-    aPacket.wY = wStateParam2;
+    aPacket.wX = wX;
+    aPacket.wY = wY;
     aPacket.nModeParam = nModeData;
     aPacket.nHitClass = nHitClass;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 0xc);
@@ -807,19 +807,19 @@ void __fastcall SendMercExperience(D2ClientStrc * pClient, D2UnitStrc * pUnit, u
 
 // Server-to-client skill event: skill id, skill level, caster type+GUID, target type+GUID, two params. Opcode 0xA3.
 // 1.14d mac: 001b14b4
-void __fastcall SendProgressiveSkill(D2ClientStrc * pClient, uint8_t nProgressParam, uint16_t nSkillId, uint16_t nSkillLevel, int32_t nCasterType, uint32_t dwValue1, int32_t nTargetType, uint32_t dwValue2, uint32_t dwValue3, uint32_t dwValue4) {
+void __fastcall SendProgressiveSkill(D2ClientStrc * pClient, uint8_t nProgressParam, uint16_t nSkillId, uint16_t nSkillLevel, int32_t nCasterType, uint32_t dwCasterGUID, int32_t nTargetType, uint32_t dwTargetGUID, uint32_t dwTargetX, uint32_t dwTargetY) {
     D2SCmdProgressiveSkillStrc byOpcode;
     memset(&byOpcode, 0, sizeof(byOpcode));
     byOpcode.wSkillId = nSkillId;
     byOpcode.nProgressParam = nProgressParam;
     byOpcode.wSkillLevel = nSkillLevel;
     byOpcode.nCasterType = nCasterType;
-    byOpcode.dwValue1 = dwValue1;
+    byOpcode.dwValue1 = dwCasterGUID;
     byOpcode.nTargetType = nTargetType;
-    byOpcode.dwValue2 = dwValue2;
-    byOpcode.dwValue3 = dwValue3;
+    byOpcode.dwValue2 = dwTargetGUID;
+    byOpcode.dwValue3 = dwTargetX;
     byOpcode.nPacketId = 0xa3;
-    byOpcode.dwValue4 = dwValue4;
+    byOpcode.dwValue4 = dwTargetY;
     sQueuePacketForClient(pClient, &byOpcode.nPacketId, 0x18);
 }
 
@@ -1986,7 +1986,7 @@ void __fastcall SendUnknown1(D2ClientStrc * pClient, char * szText, uint16_t wDa
 
     sPacket.nFlag = wExtraFlag;
     sPacket.nDataLen = wDataLen;
-    sPacket.wTmp = wParam;
+    sPacket.field_0x09 = wParam;
     memcpy(sPacket.aData, pData, (uint32_t)wDataLen);
     sQueuePacketForClient(pClient, &sPacket.nPacketId, wDataLen + 0xb);
 }
@@ -2006,7 +2006,7 @@ void __fastcall SendUnknown3(D2ClientStrc * pClient, char * szText, uint16_t wDa
 
     sPacket.nFlag = wExtraFlag;
     sPacket.nDataLen = wDataLen;
-    sPacket.wTmp = wParam;
+    sPacket.field_0x09 = wParam;
     memcpy(sPacket.aData, pData, (uint32_t)wDataLen);
     sQueuePacketForClient(pClient, &sPacket.nPacketId, wDataLen + 0xb);
 }

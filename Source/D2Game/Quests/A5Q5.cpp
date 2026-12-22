@@ -1194,10 +1194,10 @@ void __fastcall InitFuncAncientsDoor(D2ObjectInitFnArg * pInitArg) {
 BOOL __fastcall BootPlayerFromSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     eD2LevelId eLevelId;
     uint32_t nUnitGUID = PLAYER::Player::GetPlayerUniqueId(pUnit);
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nUnitGUID);
-    if (pUnit_00) {
+    D2UnitStrc* pObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nUnitGUID);
+    if (pObject) {
       D2RoomStrc* pRoom;
-      pRoom = D2Common::Units::UnitGetRoom(pUnit_00);
+      pRoom = D2Common::Units::UnitGetRoom(pObject);
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevelId == LEVEL_ArreatSummit) {
         PLAYER::Player::DestroyPortalPair(pGame, pUnit);

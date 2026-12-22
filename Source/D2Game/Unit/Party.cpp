@@ -109,7 +109,7 @@ void __fastcall AllocPartyControl(::SGAMEDATA * pGame) {
 // @sourcefile .\UNIT\Party.cpp
 // 1.14d mac: 0027672b
 void __fastcall FreePartyControl(::SGAMEDATA * pGame) {
-    D2UnitPartyControlSubSub* pMemoryToFree_01;
+    D2UnitPartyControlSubSub* pMember;
     D2UnitPartyControlSub* pNextSub;
     D2UnitPartyControlSubSub* pNextSubSub;
     if (!pGame) {
@@ -122,18 +122,18 @@ void __fastcall FreePartyControl(::SGAMEDATA * pGame) {
       return;
     }
 
-    D2UnitPartyControlSub* pMemoryToFree_00 = pPartyControl->pSub;
-    while (pMemoryToFree_00) {
-      pNextSub = pMemoryToFree_00->pPrev;
-      pMemoryToFree_01 = pMemoryToFree_00->pSub;
-      while (pMemoryToFree_01) {
-        pNextSubSub = pMemoryToFree_01->pNext;
-        D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree_01, ".\\UNIT\\Party.cpp", 0x3f);
-        pMemoryToFree_01 = pNextSubSub;
+    D2UnitPartyControlSub* pParty = pPartyControl->pSub;
+    while (pParty) {
+      pNextSub = pParty->pPrev;
+      pMember = pParty->pSub;
+      while (pMember) {
+        pNextSubSub = pMember->pNext;
+        D2_FREE_POOL_AT(pGame->pMemoryPool, pMember, ".\\UNIT\\Party.cpp", 0x3f);
+        pMember = pNextSubSub;
       }
 
-      D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree_00, ".\\UNIT\\Party.cpp", 0x43);
-      pMemoryToFree_00 = pNextSub;
+      D2_FREE_POOL_AT(pGame->pMemoryPool, pParty, ".\\UNIT\\Party.cpp", 0x43);
+      pParty = pNextSub;
     }
 
     D2_FREE_POOL_AT(pGame->pMemoryPool, pPartyControl, ".\\UNIT\\Party.cpp", 0x47);

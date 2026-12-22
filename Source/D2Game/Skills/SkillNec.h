@@ -100,7 +100,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NecroSkillArgStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillAuraCtxStrc {
     /* 0x00 */ struct SGAMEDATA * pGame;
     /* 0x04 */ struct D2UnitStrc * pCaster;
-    /* 0x08 */ int32_t nField08; // skill-specific; SkillMonst uses it as a stat count
+    /* 0x08 */ int32_t field_0x08; // skill-specific; SkillMonst uses it as a stat count
     /* 0x0C */ int32_t bUpdateAnimRate;
     /* 0x10 */ eD2Skills eSkill;
     /* 0x14 */ int32_t nSkillLvl;

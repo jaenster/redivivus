@@ -1087,17 +1087,17 @@ void __fastcall ThinkMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
     D2MonsterAiCmdStrc* nAiCmd;
     nAiCmd = Ai::AiGeneral::GetAiCmd(pUnit);
     if (nAiCmd) {
-      D2UnitStrc* pUnit_00;
+      D2UnitStrc* pCmdTarget;
       if (nAiCmd->nCmdArg[0] == 1 && nAiCmd->nCmdArg[3] > pGame->dwGameFrame) {
-        pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, nAiCmd->nCmdArg[1], nAiCmd->nCmdArg[2]);
-        if (pUnit_00) {
-          bOwnerDead = UnitIsDead(pUnit_00);
+        pCmdTarget = UNIT::SUnit::FindUnitFromTable(pGame, nAiCmd->nCmdArg[1], nAiCmd->nCmdArg[2]);
+        if (pCmdTarget) {
+          bOwnerDead = UnitIsDead(pCmdTarget);
           if (!bOwnerDead) {
             bHasAiTarget = TRUE;
-            if (pTarget != pUnit_00) {
-              pTarget = pUnit_00;
-              D2Common::Collision::GetCollisionDistance(pUnit, pUnit_00);
-              bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pUnit_00, 0);
+            if (pTarget != pCmdTarget) {
+              pTarget = pCmdTarget;
+              D2Common::Collision::GetCollisionDistance(pUnit, pCmdTarget);
+              bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pCmdTarget, 0);
             }
 
             goto attack_or_approach;
@@ -2242,7 +2242,7 @@ int __fastcall PetEvaluateMovementPriority(::SGAMEDATA * pGame, D2UnitStrc * pUn
     uint32_t nOwnerPathX3;
     uint32_t nOwnerPathY3;
     uint32_t nDistToOwnerCoords;
-    int nBehaviorMode_00;
+    int nMovementMode;
     eD2UnitType eUnitType;
     D2DynamicPathStrc* pDynamicPath;
     pDynamicPath = pOwner->pPath.pDynamicPath;
@@ -2309,29 +2309,29 @@ int __fastcall PetEvaluateMovementPriority(::SGAMEDATA * pGame, D2UnitStrc * pUn
       nOwnerPathY1 = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
       nOwnerPathX3 = D2Common::PATH::DynamicPath::GetXSP3(pDynamicPath);
       nOwnerPathY3 = D2Common::PATH::DynamicPath::GetYSP3(pDynamicPath);
-      nBehaviorMode_00 = 2;
+      nMovementMode = 2;
       if (eOwnerAnimMode == Walk || eOwnerAnimMode == TownWalk || eOwnerAnimMode == eD2PlayerAnimMode_ns::Run) {
-        nBehaviorMode_00 = 0;
+        nMovementMode = 0;
       }
       if (nOwnerPathX1 != nOwnerPathX3 && nOwnerPathY1 != nOwnerPathY3) {
-        nBehaviorMode_00 = 0;
+        nMovementMode = 0;
       }
       if (nPetCount != nOwnerGridCell) {
-        nBehaviorMode_00 = 1;
+        nMovementMode = 1;
       }
       if (nBehaviorMode > pUnitDataPlayerInteractedNPC) {
-        nBehaviorMode_00 = 1;
+        nMovementMode = 1;
       }
       if (nBehaviorMode > 0x32) {
-        nBehaviorMode_00 = 3;
+        nMovementMode = 3;
       }
 
       nDistToOwnerCoords = GetDistanceToCoords(pUnit, pOwnerData->nRevealingMapRelated, pOwnerData->nRevealingMapRelated2);
-      if (nDistToOwnerCoords < 0x1c && (nBehaviorMode_00 == 1 && nBehaviorMode < 0x1e || nBehaviorMode_00 == 2)) {
-        nBehaviorMode_00 = 4;
+      if (nDistToOwnerCoords < 0x1c && (nMovementMode == 1 && nBehaviorMode < 0x1e || nMovementMode == 2)) {
+        nMovementMode = 4;
       }
-      if (!bSkipIdle || nBehaviorMode_00 != 2) {
-        return PetExecuteMovementBehavior(pGame, pOwner, pUnit, nBehaviorMode_00, 0, 0, pUnitDataPlayerInteractedNPC);
+      if (!bSkipIdle || nMovementMode != 2) {
+        return PetExecuteMovementBehavior(pGame, pOwner, pUnit, nMovementMode, 0, 0, pUnitDataPlayerInteractedNPC);
       }
     }
 
@@ -3663,7 +3663,7 @@ bool __fastcall ExecuteAiCommands(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
 
     uint32_t nDist;
     uint32_t nRandPercent;
-    int nCmdArg2;
+    int nCmdAnimMode;
     uint32_t nRandWalkParity;
     D2MonsterAiCmdStrc* pCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 4, 0);
     if (pCmd && pCmd->nCmdArg[3] > 0) {
@@ -3720,11 +3720,11 @@ bool __fastcall ExecuteAiCommands(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       return false;
     }
 
-    nCmdArg2 = pCmd->nCmdArg[1];
-    if (!nCmdArg2) {
+    nCmdAnimMode = pCmd->nCmdArg[1];
+    if (!nCmdAnimMode) {
       return false;
     }
-    if (nCmdArg2 != 8 && nCmdArg2 != 9 && nCmdArg2 != 10 && nCmdArg2 != 0xb) {
+    if (nCmdAnimMode != 8 && nCmdAnimMode != 9 && nCmdAnimMode != 10 && nCmdAnimMode != 0xb) {
       pCmd->nCmdArg[1] = 0;
       PlanNextAiMove(pGame, pUnit, 0x32);
       return true;
@@ -4651,22 +4651,22 @@ void __fastcall ThinkSpecialTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     int32_t nDistToTarget;
     D2AiGeneralStrc* pMonAiGeneral;
     BOOL pMeleeRangeResult;
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (pUnit_00) {
+    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    if (pTarget) {
       D2RoomStrc* pRoom;
-      pRoom = D2Common::Units::UnitGetRoom(pUnit_00);
+      pRoom = D2Common::Units::UnitGetRoom(pTarget);
       bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
       if (!bIsInTown) {
         pMonAiGeneral = pAiParam->pMonsterAiGeneral;
         if (!pMonAiGeneral->nArgs[0]) {
           pMonAiGeneral->nArgs[0] = 1;
-          CommandWalkToUnitPathType13(pGame, pUnit, pUnit_00, 7);
+          CommandWalkToUnitPathType13(pGame, pUnit, pTarget, 7);
           return;
         }
 
-        pMeleeRangeResult = D2Common::Units::IsInMeleeRange(pUnit, pUnit_00, 0);
+        pMeleeRangeResult = D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0);
         if (pMeleeRangeResult) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pUnit_00);
+          ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
           return;
         }
 
@@ -4678,8 +4678,8 @@ void __fastcall ThinkSpecialTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
         }
 
         pMonAiGeneral->nArgs[0] = 1;
-        D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pUnit_00);
-        CommandWalkToUnitPathType13(pGame, pUnit, pUnit_00, 7);
+        D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTarget);
+        CommandWalkToUnitPathType13(pGame, pUnit, pTarget, 7);
         return;
       }
     }
@@ -5739,8 +5739,8 @@ void __fastcall ThinkHydra(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
 void __fastcall ThinkTrappedSoul(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     POINT ptTargetPos;
     POINT ptUnitPos;
-    D2UnitStrc* pUnit_00;
-    pUnit_00 = pAiParam->pTarget;
+    D2UnitStrc* pTarget;
+    pTarget = pAiParam->pTarget;
     int nDistToTarget;
     int bInCombat;
     nDistToTarget = pAiParam->nDistanceToTarget;
@@ -5752,9 +5752,9 @@ void __fastcall ThinkTrappedSoul(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
     }
 
     D2Common::Units::GetCoords(pUnit, &ptUnitPos);
-    if (!pUnit_00 || nDistToTarget >= 5) {
+    if (!pTarget || nDistToTarget >= 5) {
       if (pAiGeneral->nArgs[0]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 8, pUnit_00);
+        ChangeModeAndTargetUnit(pGame, pUnit, 8, pTarget);
         return;
       }
 
@@ -5764,18 +5764,18 @@ void __fastcall ThinkTrappedSoul(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
     if (!pAiGeneral->nArgs[0]) {
       pAiGeneral->nArgs[0] = 1;
       pAiGeneral->nArgs[1] = pGame->dwGameFrame;
-      ChangeModeAndTargetUnit(pGame, pUnit, 9, pUnit_00);
+      ChangeModeAndTargetUnit(pGame, pUnit, 9, pTarget);
       return;
     }
     if (!bInCombat || pGame->dwGameFrame <= pAiGeneral->nArgs[1]) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 8, pUnit_00);
+      ChangeModeAndTargetUnit(pGame, pUnit, 8, pTarget);
       return;
     }
 
-    D2Common::Units::GetCoords(pUnit_00, &ptTargetPos);
+    D2Common::Units::GetCoords(pTarget, &ptTargetPos);
     if ((uint32_t)ptUnitPos.x >= (uint32_t)ptTargetPos.x) {
       if ((uint32_t)ptUnitPos.y <= (uint32_t)ptTargetPos.y) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pUnit_00);
+        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
         pAiGeneral->nArgs[1] = pGame->dwGameFrame + 0x23;
         return;
       }
@@ -5784,13 +5784,13 @@ void __fastcall ThinkTrappedSoul(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
       }
     }
     if ((uint32_t)ptUnitPos.y >= (uint32_t)ptTargetPos.y) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 5, pUnit_00);
+      ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
       pAiGeneral->nArgs[1] = pGame->dwGameFrame + 0x23;
       return;
     }
 
     skill1_short_delay:
-    ChangeModeAndTargetUnit(pGame, pUnit, 8, pUnit_00);
+    ChangeModeAndTargetUnit(pGame, pUnit, 8, pTarget);
     pAiGeneral->nArgs[1] = pGame->dwGameFrame + 5;
 }
 
@@ -6335,17 +6335,17 @@ int32_t __fastcall CalcSkillAuraRange(D2UnitStrc * pUnitStrc, D2UnitStrc * pUnit
 void __fastcall InitShadowWarrior(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     pAiGeneral->nArgs[2] = 1;
-    D2UnitStrc* pUnit_00 = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (!pUnit_00) {
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    if (!pOwner) {
       return;
     }
 
-    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit_00, (int)pAiParam->pMonStats->aip[7][0]);
+    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pOwner, (int)pAiParam->pMonStats->aip[7][0]);
     if (!pSkill) {
       return;
     }
 
-    int nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit_00, pSkill, 1);
+    int nSkillLevel = D2Common::Skills::GetSkillLevel(pOwner, pSkill, 1);
     pAiGeneral->nArgs[2] = nSkillLevel;
 }
 
@@ -6529,15 +6529,15 @@ void __fastcall InitShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
 void __fastcall InitShadowMasterNoInit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     pAiGeneral->nArgs[2] = 1;
-    D2UnitStrc* pUnit_00 = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (!(pUnit_00 && UnitGetType(pUnit_00) == UNIT_PLAYER)) {
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    if (!(pOwner && UnitGetType(pOwner) == UNIT_PLAYER)) {
       return;
     }
 
-    D2SkillStrc* pOwnerSkill = D2Common::Skills::GetSkillByEnum(pUnit_00, (int)pAiParam->pMonStats->aip[7][0]);
+    D2SkillStrc* pOwnerSkill = D2Common::Skills::GetSkillByEnum(pOwner, (int)pAiParam->pMonStats->aip[7][0]);
     if (pOwnerSkill) {
       int nSkillLevel;
-      nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit_00, pOwnerSkill, 1);
+      nSkillLevel = D2Common::Skills::GetSkillLevel(pOwner, pOwnerSkill, 1);
       pAiGeneral->nArgs[2] = nSkillLevel;
     }
 
@@ -6679,7 +6679,7 @@ D2UnitStrc * __fastcall ShadowMasterScanCallback(::SGAMEDATA * pGame, D2UnitStrc
 BOOL __fastcall HasConflictingStateInGroup(D2UnitStrc * pUnit, eD2States eState) {
     BOOL eFoundState;
     D2DataTableTxtStrc* pDataTable;
-    eD2States eState_00;
+    eD2States eGroupState;
     BOOL bFound;
     int nStateGroup;
     int nTxtStatesSize;
@@ -6692,18 +6692,18 @@ BOOL __fastcall HasConflictingStateInGroup(D2UnitStrc * pUnit, eD2States eState)
         if (pStatesTxt->group) {
           bFound = 0;
           nStateGroup = pStatesTxt->group;
-          eState_00 = STATE_none;
+          eGroupState = STATE_none;
           pDataTable = D2Common::ITEMS::Items::sgptDataTable;
           if (nTxtStatesSize > 0) {
             do {
-              if (eState_00 != eState) {
-                if ((int)eState_00 < 0 || (int)eState_00 >= pDataTable->nTxtStatesSize) {
+              if (eGroupState != eState) {
+                if ((int)eGroupState < 0 || (int)eGroupState >= pDataTable->nTxtStatesSize) {
                   pStateTxt = 0;
                 } else {
                   pStateTxt = &pDataTable->pTxtStates[nStateTxtOffset];
                 }
                 if (pStateTxt->group == nStateGroup) {
-                  eFoundState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, eState_00);
+                  eFoundState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, eGroupState);
                   pDataTable = D2Common::ITEMS::Items::sgptDataTable;
                   if (eFoundState) {
                     bFound = 1;
@@ -6711,9 +6711,9 @@ BOOL __fastcall HasConflictingStateInGroup(D2UnitStrc * pUnit, eD2States eState)
                 }
               }
 
-              eState_00 += STATE_freeze;
+              eGroupState += STATE_freeze;
               nStateTxtOffset++;
-            } while ((int)eState_00 < nTxtStatesSize);
+            } while ((int)eGroupState < nTxtStatesSize);
           }
 
           return bFound;

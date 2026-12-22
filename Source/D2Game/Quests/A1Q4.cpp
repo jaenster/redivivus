@@ -1421,7 +1421,7 @@ void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 // 1.14d mac: 0021ce04
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     bool bResult;
-    D2QuestDataStrc* pQuestData_00;
+    D2QuestDataStrc* pSeqQuestData;
     BOOL bBadPtr;
     if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
       DebugPrint(pQuestData->pGame, "Started quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 599);
@@ -1429,15 +1429,15 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
       return true;
     }
     if (pQuestData->nStateFlag == 6 || pQuestData->bIsNotIntroduction == '\0') {
-      pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
-      if (pQuestData_00) {
+      pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
+      if (pSeqQuestData) {
         /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
         if (bBadPtr) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x899);
           exit(-1);
         }
 
-        bResult = pQuestData_00->fpSequenceFilter(pQuestData_00);
+        bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
         return bResult;
       }
 

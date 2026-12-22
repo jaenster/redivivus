@@ -369,7 +369,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdTextDataStrc {
     /* 0x01 */ char szText[4]; // unbounded strcpy in the original
     /* 0x05 */ uint16_t nFlag;
     /* 0x07 */ uint16_t nDataLen;
-    /* 0x09 */ uint16_t wTmp;
+    /* 0x09 */ uint16_t field_0x09;
     /* 0x0B */ uint8_t aData[401];
 }; D2_PACKED_END
 
@@ -440,7 +440,7 @@ void __fastcall SendUnitChangeMonsterXYPathEx(struct D2ClientStrc * pClient, uin
 // Builds and sends S2C packet 0x6A (12 bytes) when a monster/NPC performs a stationary action while targeting a specific entity. Part of the NPC update family: 0x67 NpcMove, 0x68 NpcMoveToEntity, 0x69 NpcState (no target), 0x6A NpcStateToEntity (this), 0x6B NpcAction (no target), 0x6C NpcAttack, 0x6D NpcStop. Sent by SendUpdateToClient when animMode is non-moving, non-attacking, and unit has a target (e.g., casting curse, roaring, channeling).
 void __fastcall SendUnitChangeMonsterIDNoPath(struct D2ClientStrc * pClient, uint8_t nAnimMode, uint32_t dwNpcGUID, uint8_t nExtraData, uint8_t nTargetUnitType, uint32_t dwTargetGUID, uint8_t nHpPercent);
 // Server-to-client monster state update. Opcode 0x69.
-void __fastcall SendUnitChangeMonsterXYNoPath(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nState, uint16_t wStateParam1, uint16_t wStateParam2, uint8_t nModeData, uint8_t nHitClass);
+void __fastcall SendUnitChangeMonsterXYNoPath(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nState, uint16_t wX, uint16_t wY, uint8_t nModeData, uint8_t nHitClass);
 // Server-to-client monster attack message. Opcode 0x6C.
 void __fastcall SendUnitChangeMonsterIDPosition(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nAttackType, uint8_t nTargetUnitType, uint32_t dwTarget, uint8_t nModeData, uint16_t wX, uint16_t wY);
 // Server-to-client monster action message. Opcode 0x6B.
@@ -473,7 +473,7 @@ void __fastcall SendMercAttribute(struct D2ClientStrc * pClient, struct D2UnitSt
 // Server-to-client merc experience update. Opcodes 0xA1, 0xA2, 0xA0.
 void __fastcall SendMercExperience(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint16_t nExp, uint32_t nMercGUID, uint32_t nMaxExp);
 // Server-to-client skill event: skill id, skill level, caster type+GUID, target type+GUID, two params. Opcode 0xA3.
-void __fastcall SendProgressiveSkill(struct D2ClientStrc * pClient, uint8_t nProgressParam, uint16_t nSkillId, uint16_t nSkillLevel, int32_t nCasterType, uint32_t dwValue1, int32_t nTargetType, uint32_t dwValue2, uint32_t dwValue3, uint32_t dwValue4);
+void __fastcall SendProgressiveSkill(struct D2ClientStrc * pClient, uint8_t nProgressParam, uint16_t nSkillId, uint16_t nSkillLevel, int32_t nCasterType, uint32_t dwCasterGUID, int32_t nTargetType, uint32_t dwTargetGUID, uint32_t dwTargetX, uint32_t dwTargetY);
 // Server-to-client NPC heal message. Opcode 0xAB.
 void __fastcall SendHealthUpdate(struct D2ClientStrc * pClient, uint8_t nUnitType, uint32_t dwUnitGUID, uint8_t nHpPercent128);
 // Server-to-client state skill move. Opcode 0xA5.

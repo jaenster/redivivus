@@ -290,15 +290,15 @@ void __fastcall FreeQuestControl(::SGAMEDATA * pGame) {
       return;
     }
 
-    D2QuestDataStrc* pMemoryToFree_00 = pMemoryToFree->pQuestData;
-    while (pMemoryToFree_00) {
-      pNextQuestData = pMemoryToFree_00->pPrev;
-      if (pMemoryToFree_00->pQuestSpecificData.pA1Q1) {
-        D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree_00->pQuestSpecificData.pA1Q1, ".\\QUESTS\\QUESTS.CPP", 0x1df);
+    D2QuestDataStrc* pQuestData = pMemoryToFree->pQuestData;
+    while (pQuestData) {
+      pNextQuestData = pQuestData->pPrev;
+      if (pQuestData->pQuestSpecificData.pA1Q1) {
+        D2_FREE_POOL_AT(pGame->pMemoryPool, pQuestData->pQuestSpecificData.pA1Q1, ".\\QUESTS\\QUESTS.CPP", 0x1df);
       }
 
-      D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree_00, ".\\QUESTS\\QUESTS.CPP", 0x1e1);
-      pMemoryToFree_00 = pNextQuestData;
+      D2_FREE_POOL_AT(pGame->pMemoryPool, pQuestData, ".\\QUESTS\\QUESTS.CPP", 0x1e1);
+      pQuestData = pNextQuestData;
     }
 
     D2QuestTimerStrc* pNextQuestData2 = pMemoryToFree->pTimer;
@@ -395,20 +395,20 @@ void __fastcall OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
       }
     }
 
-    D2QuestArgStrc questArg2;
-    questArg2.pGame = pGame;
-    questArg2.nEvent = 8;
-    questArg2.pTarget = pUnit;
+    D2QuestArgStrc sQuestArg;
+    sQuestArg.pGame = pGame;
+    sQuestArg.nEvent = 8;
+    sQuestArg.pTarget = pUnit;
     if (pKiller && UnitGetType(pKiller) == UNIT_PLAYER) {
-      questArg2.pPlayer = pKiller;
+      sQuestArg.pPlayer = pKiller;
     } else {
-      questArg2.pPlayer = nullptr;
+      sQuestArg.pPlayer = nullptr;
       if (pKiller && UnitGetType(pKiller) == UNIT_MONSTER) {
         int32_t nOwnerType;
         uint32_t nOwnerGUID;
         Ai::AiGeneral::GetOwnerData(pKiller, &nOwnerGUID, &nOwnerType);
         if (nOwnerType == 0) {
-          questArg2.pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nOwnerGUID);
+          sQuestArg.pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nOwnerGUID);
         }
       }
     }
@@ -443,7 +443,7 @@ void __fastcall OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
         break;
     }
 
-    sDispatchToUnit(bForce, &questArg2);
+    sDispatchToUnit(bForce, &sQuestArg);
 }
 
 // 1.14d mac: 00213b01
@@ -460,11 +460,11 @@ void __fastcall OnPlayerEnteredArea(::SGAMEDATA * pGame, int32_t ePreviousLevelI
 // Quest system hook called when a player disconnects. Iterates all items in the player's inventory looking for carried quest items (pItemTxt-&gt;bQuest != 0); for each found quest item fires fpQuestStateHandler[9] (the disconnect event handler) of the matching quest data node, validating the callback pointer with IsBadCodePtr first (halts on bad ptr). After the item loop, broadcasts quest event 10 (QUEST_EVENT_DISCONNECT_POST) to all quests via sDispatchBroadcast.
 // 1.14d mac: 00213bf6
 void __fastcall OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
-    D2QuestArgStrc questArg2;
-    questArg2.pPlayer = pPlayer;
+    D2QuestArgStrc sQuestArg;
+    sQuestArg.pPlayer = pPlayer;
     D2InventoryStrc* pInventory = pPlayer->pInventory;
-    questArg2.pGame = pGame;
-    questArg2.nEvent = 9;
+    sQuestArg.pGame = pGame;
+    sQuestArg.nEvent = 9;
     D2UnitStrc* pNextItem;
     for (D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory); pItem; pItem = pNextItem) {
       pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem);
@@ -472,20 +472,20 @@ void __fastcall OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
       D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pCarriedItem));
       if (pItemTxt && pItemTxt->bQuest) {
         D2QuestDataStrc* pMatchedQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(pItemTxt->bQuest - 1));
-        questArg2.pTarget = pCarriedItem;
+        sQuestArg.pTarget = pCarriedItem;
         if (pMatchedQuestData && pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9]) {
           if (IsBadCodePtr((FARPROC)pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9])) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2de);
             exit(-1);
           }
 
-          pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9](pMatchedQuestData, &questArg2);
+          pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9](pMatchedQuestData, &sQuestArg);
         }
       }
     }
 
-    questArg2.nEvent = 10;
-    sDispatchBroadcast(true, '\0', &questArg2);
+    sQuestArg.nEvent = 10;
+    sDispatchBroadcast(true, '\0', &sQuestArg);
 }
 
 void __fastcall OnUnitInteraction(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
@@ -517,12 +517,12 @@ void __fastcall OnNpcInteraction(D2ClientStrc * pClient, D2UnitStrc * pUnitStrc,
 // Declaring only the stack argument left pGame and pPlayer as uninitialised locals and split the struct into loose dwTmp slots, so the broadcast received a garbage game pointer and a garbage player.
 // 1.14d mac: 00213d2c
 void __fastcall OnNpcDeactivate(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pTarget) {
-    D2QuestArgStrc DStack_20;
-    DStack_20.pGame = pGame;
-    DStack_20.pTarget = pTarget;
-    DStack_20.pPlayer = pPlayer;
-    DStack_20.nEvent = 2;
-    sDispatchBroadcast(true, '\x01', &DStack_20);
+    D2QuestArgStrc sQuestArg;
+    sQuestArg.pGame = pGame;
+    sQuestArg.pTarget = pTarget;
+    sQuestArg.pPlayer = pPlayer;
+    sQuestArg.nEvent = 2;
+    sDispatchBroadcast(true, '\x01', &sQuestArg);
 }
 
 // 1.14d mac: 00213d5d
@@ -1484,14 +1484,14 @@ void __fastcall IntroNPCFillInPacketWithIntroNpcIdsInAct(::SGAMEDATA * pGame, D2
 uint32_t __fastcall Unknown2(D2UnitStrc * pUnit) {
     uint32_t nItemClassId;
     D2ItemsTxt* pItemsTxt;
-    D2UnitStrc* pUnit_00 = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
+    D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     while (true) {
       D2UnitStrc* pItem;
-      if (!pUnit_00) {
+      if (!pInvItem) {
         return 0;
       }
 
-      pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnit_00);
+      pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
       if (!pItem) {
         nItemClassId = -1;
       } else {
@@ -1503,7 +1503,7 @@ uint32_t __fastcall Unknown2(D2UnitStrc * pUnit) {
         break;
       }
 
-      pUnit_00 = D2Common::INVENTORY::Inventory::GetNextItem(pUnit_00);
+      pInvItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvItem);
     }
 
     return 1;
@@ -1733,12 +1733,12 @@ void __fastcall SendNpcInfoPacket(D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit, sho
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 0021697d
 BOOL __fastcall SendQuestInfoAndEventTrigger(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2SCmdQuestEventTriggerStrc DStack_8;
-    DStack_8.nPacketId = 0x89;
-    DStack_8.nEventType = (uint8_t)pGame->pQuestControl->nEventId;
+    D2SCmdQuestEventTriggerStrc sEventTrigger;
+    sEventTrigger.nPacketId = 0x89;
+    sEventTrigger.nEventType = (uint8_t)pGame->pQuestControl->nEventId;
     SendQuestInfoToUnit(pGame, pUnit);
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd0e);
-    GAME::SCmd::SendQuestEventTrigger(pClient, &DStack_8);
+    GAME::SCmd::SendQuestEventTrigger(pClient, &sEventTrigger);
     return 0;
 }
 

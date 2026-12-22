@@ -199,15 +199,15 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
       return true;
     }
 
-    D2QuestDataStrc* pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
-    if (pQuestData_00) {
+    D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
+    if (pSeqQuestData) {
       BOOL bIsBad = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
       if (bIsBad) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf6);
         exit(-1);
       }
 
-      bool bResult = pQuestData_00->fpSequenceFilter(pQuestData_00);
+      bool bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
       return bResult;
     }
 

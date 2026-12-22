@@ -476,8 +476,8 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
         exit(-1);
       }
 
-      bool nTmp = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
-      return nTmp;
+      bool bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+      return bResult;
     }
 
     return false;
