@@ -169,16 +169,16 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwG
     }
 
     uint32_t nGammaIndex = dwGamma & 0xff;
-    uint8_t* pRenderArg1 = 0;
-    uint8_t* pRenderArg2 = GetPalettePointer(nDrawMode, (uint32_t*)&dwGamma);
+    uint8_t* pLightTable = 0;
+    uint8_t* pBlendTable = GetPalettePointer(nDrawMode, (uint32_t*)&dwGamma);
     if (nGammaIndex != 0xff) {
-      pRenderArg1 = gpPaletteTable[((int)nGammaIndex >> 3) + 3];
+      pLightTable = gpPaletteTable[((int)nGammaIndex >> 3) + 3];
     }
     if (nDrawMode == 7) {
-      pRenderArg1 = gpPaletteTable[0x46];
+      pLightTable = gpPaletteTable[0x46];
     }
 
-    D2CMP::SRC::CelCmp::DrawCelFrame(pData, nPosX, nPosY, RENDERER_WINDOWED_nScaleOffsetY, RENDERER_WINDOWED_nScaleWidth, gpRenderBackBufferBits, RENDERER_nWindowHeight, RENDERER_nWindowWidth, pRenderArg1, pRenderArg2, pPalette);
+    D2CMP::SRC::CelCmp::DrawCelFrame(pData, nPosX, nPosY, RENDERER_WINDOWED_nScaleOffsetY, RENDERER_WINDOWED_nScaleWidth, gpRenderBackBufferBits, RENDERER_nWindowHeight, RENDERER_nWindowWidth, pLightTable, pBlendTable, pPalette);
     return 1;
 }
 
@@ -193,21 +193,21 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DW
     }
 
     uint32_t nBlendMode;
-    uint8_t* pRenderArg1 = 0;
+    uint8_t* pLightTable = 0;
     uint8_t* pPalette = 0;
-    uint8_t* pRenderArg2 = GetPalettePointer(nDrawMode, &nBlendMode);
+    uint8_t* pBlendTable = GetPalettePointer(nDrawMode, &nBlendMode);
     uint32_t nGammaIndex = dwGamma & 0xff;
     if (nGammaIndex != 0xff) {
-      pRenderArg1 = gpPaletteTable[((int)nGammaIndex >> 3) + 3];
+      pLightTable = gpPaletteTable[((int)nGammaIndex >> 3) + 3];
     }
     if (nDrawMode == 7) {
-      pRenderArg1 = gpPaletteTable[0x46];
+      pLightTable = gpPaletteTable[0x46];
     }
     if (nGlobalPaletteShift) {
       pPalette = gpPaletteTable[nGlobalPaletteShift + 0x34];
     }
 
-    D2CMP::SRC::CelCmp::DrawCelFrame(pData, nPosX, nPosY, RENDERER_WINDOWED_nScaleOffsetY, RENDERER_WINDOWED_nScaleWidth, gpRenderBackBufferBits, RENDERER_nWindowHeight, RENDERER_nWindowWidth, pRenderArg1, pRenderArg2, pPalette);
+    D2CMP::SRC::CelCmp::DrawCelFrame(pData, nPosX, nPosY, RENDERER_WINDOWED_nScaleOffsetY, RENDERER_WINDOWED_nScaleWidth, gpRenderBackBufferBits, RENDERER_nWindowHeight, RENDERER_nWindowWidth, pLightTable, pBlendTable, pPalette);
     return 1;
 }
 
@@ -251,9 +251,9 @@ void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
       return;
     }
 
-    int32_t nClipBottom_00 = __frame0.nClipBottom;
+    int32_t nClipBottom = __frame0.nClipBottom;
     uint8_t* pPalettePtr = GetPalettePointer(nDrawMode, (uint32_t*)&pCropRect);
-    D2CMP::SRC::CelCmp::DrawCelFrameFromGfxData(pData, nPosX, nPosY, __frame0.nCropLeft, __frame0.nCropRight, gpRenderBackBufferBits, RENDERER_nWindowHeight, RENDERER_nWindowWidth, 0, pPalettePtr, __frame0.nClipTop, nClipBottom_00, nullptr);
+    D2CMP::SRC::CelCmp::DrawCelFrameFromGfxData(pData, nPosX, nPosY, __frame0.nCropLeft, __frame0.nCropRight, gpRenderBackBufferBits, RENDERER_nWindowHeight, RENDERER_nWindowWidth, 0, pPalettePtr, __frame0.nClipTop, nClipBottom, nullptr);
 }
 
 void __fastcall DrawShadow(D2GfxDataStrc * pData, int nPosX, int nPosY) {
