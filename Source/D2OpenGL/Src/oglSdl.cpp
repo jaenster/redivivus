@@ -693,8 +693,8 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     }
 
     // Win32Posix delivers the mouse in client coordinates: the client's origin is 0, 0.
-    SHORT_ARRAY_00552b38[0] = 0;
-    SHORT_ARRAY_00552b38[1] = 0;
+    ganMacDisplayOrigin[0] = 0;
+    ganMacDisplayOrigin[1] = 0;
     sSdlGlFollowWindow(1);
     int nDrawableWidth = 0, nDrawableHeight = 0;
     SDL_GetWindowSizeInPixels(pWindow, &nDrawableWidth, &nDrawableHeight);

@@ -975,7 +975,7 @@ void __fastcall KillConnection(int32_t nClientId) {
 //   0xFC: IP address query response
 void __fastcall ProcessClientMessageSystem(uint8_t * pBytes, int32_t iSize) {
     // Static local variables (originally global data)
-    static long lpAddend_00883d64; D2_STATIC_GUARD_BSS(lpAddend_00883d64, "D2Game::GAME::Server::ProcessClientMessageSystem::lpAddend_00883d64");
+    static long gnSystemConnectionCount; D2_STATIC_GUARD_BSS(gnSystemConnectionCount, "D2Game::GAME::Server::ProcessClientMessageSystem::gnSystemConnectionCount"); // 1.14d: 00883d64
 
     D2PacketD2GS_SC_0xFF01 sPacketFF01;
     D2BNetSystemInfoStrc sSystemInfo;
@@ -989,7 +989,7 @@ void __fastcall ProcessClientMessageSystem(uint8_t * pBytes, int32_t iSize) {
         switch (pBytes[5]) {
           case 0xfa:
             D2Net::Game::Server::QServerFindIpAddressByClientIdForQServer(nClientId, szSendBuffer + 0x10, 0x10);
-          /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&lpAddend_00883d64);
+          /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&gnSystemConnectionCount);
           nSize = 0x10;
           pSendBuffer = szSendBuffer;
           szSendBuffer[0] = -6;
@@ -1000,7 +1000,7 @@ void __fastcall ProcessClientMessageSystem(uint8_t * pBytes, int32_t iSize) {
           szSendBuffer[0] = -5;
           D2Net::Game::Server::SendPacketToClient('\x02', nClientId, szSendBuffer, 0x10);
           D2Net::Game::Server::QServerKillConnection(nClientId);
-          /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&lpAddend_00883d64);
+          /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&gnSystemConnectionCount);
           return;
           case 0xfc:
             D2Net::Game::Server::QServerFindIpAddressByClientIdForQServer(nClientId, szSendBuffer + 0x10, 0x10);
@@ -1029,7 +1029,7 @@ void __fastcall ProcessClientMessageSystem(uint8_t * pBytes, int32_t iSize) {
               *(uint32_t*)((char*)&sPacketFF01.sHead + 169) = sSystemInfo.dw0xA8;
               *(uint32_t*)((char*)&sPacketFF01 + 267) = sSystemInfo.dw0xAC;
               *(uint32_t*)((char*)&sPacketFF01 + 271) = sSystemInfo.dw0xB0;
-              sPacketFF01.field31_0x113 = sSystemInfo.dw0xB8 - lpAddend_00883d64;
+              sPacketFF01.field31_0x113 = sSystemInfo.dw0xB8 - gnSystemConnectionCount;
               *(uint32_t*)((char*)&sPacketFF01 + 279) = sSystemInfo.dw0xBC;
               sPacketFF01.sHead.field46_0xad = sSystemInfo.dw0xB0 + sSystemInfo.dw0xAC;
               *(uint32_t*)((char*)&sPacketFF01.sHead + 177) = sSystemInfo.dw0xB4;

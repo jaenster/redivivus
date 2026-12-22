@@ -268,7 +268,7 @@ uint8_t __stdcall GetGfxOffsetTable3(uint8_t byDirection) {
 // 1.14d mac: 0017c24b
 void __stdcall GetCompositeDimensions(uint8_t nDirection, int * pnOffsetX, int * pnOffsetY) {
     // Static local variables (originally global data)
-    static int8_t SBYTE_ARRAY_006ea978[32] = {
+    static int8_t ganDirectionOffsetY[32] = { // 1.14d: 006ea978
     -0x1,
     -0x1,
     0x0,
@@ -301,8 +301,8 @@ void __stdcall GetCompositeDimensions(uint8_t nDirection, int * pnOffsetX, int *
     0x3,
     0x0,
     -0x3
-}; D2_STATIC_GUARD(SBYTE_ARRAY_006ea978, "D2Common::Monsters::MONSTERS::GetCompositeDimensions::SBYTE_ARRAY_006ea978");
-    static int8_t SBYTE_ARRAY_006ea998[32] = {
+}; D2_STATIC_GUARD(ganDirectionOffsetY, "D2Common::Monsters::MONSTERS::GetCompositeDimensions::ganDirectionOffsetY");
+    static int8_t ganDirectionOffsetX[32] = { // 1.14d: 006ea998
     0x0,
     -0x1,
     -0x1,
@@ -335,10 +335,10 @@ void __stdcall GetCompositeDimensions(uint8_t nDirection, int * pnOffsetX, int *
     0x3,
     0x3,
     0x3
-}; D2_STATIC_GUARD(SBYTE_ARRAY_006ea998, "D2Common::Monsters::MONSTERS::GetCompositeDimensions::SBYTE_ARRAY_006ea998");
+}; D2_STATIC_GUARD(ganDirectionOffsetX, "D2Common::Monsters::MONSTERS::GetCompositeDimensions::ganDirectionOffsetX");
 
-    *pnOffsetX = (int)SBYTE_ARRAY_006ea998[nDirection];
-    *pnOffsetY = (int)SBYTE_ARRAY_006ea978[nDirection];
+    *pnOffsetX = (int)ganDirectionOffsetX[nDirection];
+    *pnOffsetY = (int)ganDirectionOffsetY[nDirection];
 }
 
 // 1.14d mac: 0017c276

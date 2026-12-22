@@ -158,24 +158,24 @@ enum {
 constexpr UINT WM_D2VT_CLOSE_RUNNING = 0x4C9;
 
 // ---- Globals (1.13d .data/.bss)
-extern int32_t gnUnused_00417538;                                   // 1.13d D2VidTst: 00417538
+extern int32_t gnUnused1;                                   // 1.13d D2VidTst: 00417538
 extern int32_t gnD3DDevice1Recommend;                               // 1.13d D2VidTst: 0041753c
 extern char gszProductText[0x1000];                                 // 1.13d D2VidTst: 00417540 (string 0x22)
 extern int32_t gnOsDetectState;                                     // 1.13d D2VidTst: 00418540
-extern uint8_t gbUnused_00418544;                                   // 1.13d D2VidTst: 00418544
+extern uint8_t gbUnused1;                                   // 1.13d D2VidTst: 00418544
 extern char gszProductTextNT4[0x1000];                              // 1.13d D2VidTst: 00418548 (string 0x23)
 extern char gszSupportText[0x1000];                                 // 1.13d D2VidTst: 00419548 (string 0x24)
 extern int32_t gnD3DDevice0Recommend;                               // 1.13d D2VidTst: 0041a548
 extern HINSTANCE ghInstance;                                        // 1.13d D2VidTst: 0041a54c
 extern DWORD gdwTestGlide;                                          // 1.13d D2VidTst: 0041a550
-extern uint8_t gbUnused_0041a554;                                   // 1.13d D2VidTst: 0041a554
+extern uint8_t gbUnused2;                                   // 1.13d D2VidTst: 0041a554
 extern int32_t gnDDrawDevice0Recommend;                             // 1.13d D2VidTst: 0041a558
 extern int32_t gnGlideRecommend;                                    // 1.13d D2VidTst: 0041a55c
-extern int32_t gnUnused_0041a560;                                   // 1.13d D2VidTst: 0041a560
-extern uint8_t gbUnused_0041a564;                                   // 1.13d D2VidTst: 0041a564
+extern int32_t gnUnused2;                                   // 1.13d D2VidTst: 0041a560
+extern uint8_t gbUnused3;                                   // 1.13d D2VidTst: 0041a564
 extern DWORD gdwTestD3D;                                            // 1.13d D2VidTst: 0041a568
 extern HWND ghRunningDialog;                                        // 1.13d D2VidTst: 0041a56c
-extern uint8_t gbUnused_0041a570;                                   // 1.13d D2VidTst: 0041a570
+extern uint8_t gbUnused4;                                   // 1.13d D2VidTst: 0041a570
 extern DWORD gdwTestDDraw;                                          // 1.13d D2VidTst: 0041a574
 extern int32_t gnDDrawDevice1Recommend;                             // 1.13d D2VidTst: 0041a578
 extern D2VideoDeviceStrc gaVideoDevices[D2VT_DEVICE_COUNT];         // 1.13d D2VidTst: 0041acc8

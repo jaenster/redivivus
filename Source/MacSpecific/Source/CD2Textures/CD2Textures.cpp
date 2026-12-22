@@ -25,7 +25,7 @@ namespace D2OpenGL::CD2Textures {
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002b0e04
 void CD2TEXTURES_Construct(::CD2Textures * pThis, int nMaxWidth, int nMaxHeight, int nTextureOverhead, int nMemoryBudget) {
-    pThis->vptr = &CD2TexturesVtable_003e26d8;
+    pThis->vptr = &gtCD2TexturesVtable;
     pThis->nMaxWidth = nMaxWidth;
     pThis->nMaxHeight = nMaxHeight;
     pThis->nTextureOverhead = nTextureOverhead;
@@ -131,7 +131,7 @@ void _CD2Textures(::CD2Textures * pThis) {
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002b106e
 void _CD2Textures_D2(::CD2Textures * pThis) {
-    pThis->vptr = &CD2TexturesVtable_003e26d8;
+    pThis->vptr = &gtCD2TexturesVtable;
     D2_FREE_AT(pThis->pNodes, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../MacSpecific/Source/CD2Textures/CD2Textures.cpp", 0xf5);
     if (gbAGPTextures) {
       return;

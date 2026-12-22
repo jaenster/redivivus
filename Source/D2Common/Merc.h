@@ -156,14 +156,14 @@ struct D2MonSeqTxt {
 
 namespace D2Common::Merc {
 
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_007466dc[7];
+extern D2MonSeqTxt gaPlayerSeqSacrifice1HT[7];
 extern D2MonSeqTxt gaPlayerSeqJab[21];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746948[8];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746a20[16];
+extern D2MonSeqTxt gaPlayerSeqSacrificeStf[8];
+extern D2MonSeqTxt gaPlayerSeqChastise[16];
 extern D2MonSeqTxt gaPlayerSeqCharge[16];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746c30[6];
+extern D2MonSeqTxt gaPlayerSeqDefiance[6];
 extern D2MonSeqTxt gaPlayerSeqInferno[16];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746e08[33];
+extern D2MonSeqTxt gaPlayerSeqStrafe[33];
 extern D2MonSeqTxt gaPlayerSeqImpale[45];
 extern D2MonSeqTxt gaPlayerSeqFend[32];
 extern D2MonSeqTxt gaPlayerSeqWhirlwind[8];
@@ -172,11 +172,11 @@ extern D2MonSeqTxt gaPlayerSeqLightning[20];
 extern D2MonSeqTxt gaPlayerSeqLeap[16];
 extern D2MonSeqTxt gaPlayerSeqLeapAttack[104];
 extern D2MonSeqTxt gaPlayerSeqDoubleThrow[12];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747ab0[28];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747c00[20];
+extern D2MonSeqTxt gaPlayerSeqDragonClaw[28];
+extern D2MonSeqTxt gaPlayerSeqProjection[20];
 extern D2MonSeqTxt gaPlayerSeqDragonTalon[20];
 extern D2MonSeqTxt gaPlayerSeqArcticBlast[16];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747f48[17];
+extern D2MonSeqTxt gaPlayerSeqDragonBreath[17];
 extern D2MonSeqTxt gaPlayerSeqDragonFlight[24];
 extern D2MonSeqTxt gaPlayerSeqShapeshift[16];
 extern D2MonSeqTxt gaPlayerSeqBladeFury[20];

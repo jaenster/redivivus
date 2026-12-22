@@ -1908,26 +1908,26 @@ static void sLair(D2DrlgLevelStrc * pLevel) {
         /* .nDirection = */ 0x2
     }
 }; D2_STATIC_GUARD(gaDrlgLairReplacements_A, "D2Common::Drlg::Maze::sLair::gaDrlgLairReplacements_A");
-    static D2DrlgReplaceRoomStrc D2DrlgReplaceRoomStrc_006f00d8 = {
+    static D2DrlgReplaceRoomStrc gtDrlgLairTreasureReplacement = { // 1.14d: 006f00d8
     /* .nSourceLevelPrestId = */ 0x1e2,
     /* .nDestLevelPrestId = */ 0x1f9,
     /* .nDestPickedFile = */ -0x1,
     /* .nDirection = */ 0x2
-}; D2_STATIC_GUARD(D2DrlgReplaceRoomStrc_006f00d8, "D2Common::Drlg::Maze::sLair::D2DrlgReplaceRoomStrc_006f00d8");
-    static D2DrlgReplaceRoomStrc D2DrlgReplaceRoomStrc_006f00e8 = {
+}; D2_STATIC_GUARD(gtDrlgLairTreasureReplacement, "D2Common::Drlg::Maze::sLair::gtDrlgLairTreasureReplacement");
+    static D2DrlgReplaceRoomStrc gtDrlgLairTightSpotReplacement = { // 1.14d: 006f00e8
     /* .nSourceLevelPrestId = */ 0x1e5,
     /* .nDestLevelPrestId = */ 0x1fd,
     /* .nDestPickedFile = */ -0x1,
     /* .nDirection = */ 0x1
-}; D2_STATIC_GUARD(D2DrlgReplaceRoomStrc_006f00e8, "D2Common::Drlg::Maze::sLair::D2DrlgReplaceRoomStrc_006f00e8");
+}; D2_STATIC_GUARD(gtDrlgLairTightSpotReplacement, "D2Common::Drlg::Maze::sLair::gtDrlgLairTightSpotReplacement");
 
     uint32_t nSeedRoll = D2_SeedRoll(&pLevel->sSeed);
     uint32_t nRoll = nSeedRoll & 3;
     if (pLevel->eD2LevelId == 0x40) {
-      sReplaceRoom(pLevel, &D2DrlgReplaceRoomStrc_006f00e8, &nRoll);
+      sReplaceRoom(pLevel, &gtDrlgLairTightSpotReplacement, &nRoll);
       nRoll = 3;
       /* The staff is always located in the "upper" version of the normally stairs
-                         location of lvl 1/2 */ sReplaceRoom(pLevel, &D2DrlgReplaceRoomStrc_006f00d8, &nRoll);
+                         location of lvl 1/2 */ sReplaceRoom(pLevel, &gtDrlgLairTreasureReplacement, &nRoll);
     } else {
       sReplaceRoom(pLevel, &gaDrlgLairReplacements_A[nRoll], &nRoll);
     }

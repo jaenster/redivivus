@@ -48,19 +48,19 @@ static char * gaErrorTypeNames[12] = {
 }; D2_STATIC_GUARD(gaErrorTypeNames, "gaErrorTypeNames");
 #if !defined(_WIN32) && D2_MAC_CARBON
 // The Mac's critical section is a pthread mutex, set up by InitializeCriticalSection.
-static _RTL_CRITICAL_SECTION lpCriticalSection_0074c830 = {}; D2_STATIC_GUARD(lpCriticalSection_0074c830, "lpCriticalSection_0074c830");
+static _RTL_CRITICAL_SECTION gtErrorManagerCritSect1 = {}; D2_STATIC_GUARD(gtErrorManagerCritSect1, "gtErrorManagerCritSect1"); // 1.14d: 0074c830
 #endif
 #if !D2_MAC_CARBON
-static _RTL_CRITICAL_SECTION lpCriticalSection_0074c830 = {
+static _RTL_CRITICAL_SECTION gtErrorManagerCritSect1 = { // 1.14d: 0074c830
     /* .DebugInfo = */ nullptr,
     /* .LockCount = */ 0x0,
     /* .RecursionCount = */ 0x0,
     /* .OwningThread = */ nullptr,
     /* .LockSemaphore = */ nullptr,
     /* .SpinCount = */ 0x0
-}; D2_STATIC_GUARD(lpCriticalSection_0074c830, "lpCriticalSection_0074c830");
+}; D2_STATIC_GUARD(gtErrorManagerCritSect1, "gtErrorManagerCritSect1");
 #endif
-static _RTL_CRITICAL_SECTION lpCriticalSection_0074d848 = {}; D2_STATIC_GUARD(lpCriticalSection_0074d848, "lpCriticalSection_0074d848");
+static _RTL_CRITICAL_SECTION gtErrorManagerCritSect2 = {}; D2_STATIC_GUARD(gtErrorManagerCritSect2, "gtErrorManagerCritSect2"); // 1.14d: 0074d848
 static uint32_t g_nProjectId = 0; D2_STATIC_GUARD(g_nProjectId, "g_nProjectId");
 static char * szProduct = 0; D2_STATIC_GUARD(szProduct, "szProduct");
 static char * g_szApplicationName = 0; D2_STATIC_GUARD(g_szApplicationName, "g_szApplicationName");
@@ -394,8 +394,8 @@ void ExitAtExit() {
     LogManager::DeleteHighResTimerLock();
     LogManager::StopLogWriterThread();
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ gbFogErrorManagerInitialized = 0;
-    DeleteCriticalSection(&lpCriticalSection_0074c830);
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_0074d848);
+    DeleteCriticalSection(&gtErrorManagerCritSect1);
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gtErrorManagerCritSect2);
 }
 
 // A crash-report line sink that writes the line to the module trace log. Nothing in 1.14d calls it.
@@ -584,10 +584,10 @@ void FormatDebugOutputLogOnly(char * szText, ...) {
 // compares that EAX at 00403f28 and 00403f2f, matching the pfnFogExceptionFilter slot.
 int __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
     // Static local variables (originally global data)
-    static int32_t lpAddend_007076b8 = -0x1; D2_STATIC_GUARD(lpAddend_007076b8, "Fog::Src::ErrorManager::DumpLog::lpAddend_007076b8");
+    static int32_t gnDumpLogEntryCount = -0x1; D2_STATIC_GUARD(gnDumpLogEntryCount, "Fog::Src::ErrorManager::DumpLog::gnDumpLogEntryCount"); // 1.14d: 007076b8
 
     void* pExceptionContext = pCrashInfo->pExceptionPointers->ContextRecord;
-    LONG nRecursionGuard = InterlockedIncrement((LONG*)&lpAddend_007076b8);
+    LONG nRecursionGuard = InterlockedIncrement((LONG*)&gnDumpLogEntryCount);
     if (nRecursionGuard == 0) {
       g_dwErrorState = 1;
       ::Fog::_3rdparty::crashy::Report crashFile;
@@ -653,7 +653,7 @@ int __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
         _3rdparty::crashy::SubmitReport(crashFile.szFilePath, &errorArg);
         g_dwErrorState = 0;
       }
-      InterlockedDecrement((LONG*)&lpAddend_007076b8);
+      InterlockedDecrement((LONG*)&gnDumpLogEntryCount);
       _3rdparty::crashy::TerminateProcess(-1);
     }
 
@@ -665,19 +665,19 @@ int __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
 // 1.14d mac: 002ee625
 // Unlike the Windows filter the Mac one ends the process itself (CRASHY_Exit); it never sets a return value.
 void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
-    static int32_t lpAddend_003cec90 = -0x1; D2_STATIC_GUARD(lpAddend_003cec90, "Fog::Src::ErrorManager::DumpLog::lpAddend_003cec90");
+    static int32_t gnMacDumpLogEntryCount = -0x1; D2_STATIC_GUARD(gnMacDumpLogEntryCount, "Fog::Src::ErrorManager::DumpLog::gnMacDumpLogEntryCount"); // 1.14d mac: 003cec90
 
     D2BlizzardErrorArgument errorArg;
     ::Fog::_3rdparty::crashy::Report crashFile;
     uint32_t nSkipFrames;
-    if (InterlockedIncrement((LONG*)&lpAddend_003cec90) != 0) {
+    if (InterlockedIncrement((LONG*)&gnMacDumpLogEntryCount) != 0) {
       return;
     }
 
     g_dwErrorState = 1;
     if (!crashFile.open("Crash.txt")) {
       g_dwErrorState = 0;
-      InterlockedDecrement((LONG*)&lpAddend_003cec90);
+      InterlockedDecrement((LONG*)&gnMacDumpLogEntryCount);
       CRASHY_Exit(-1);
     } else {
       WriteCrashReportProcessInfo(&crashFile);
@@ -735,7 +735,7 @@ void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
 
       _3rdparty::crashy::SubmitReport(crashFile.szFilePath, &errorArg);
       g_dwErrorState = 0;
-      InterlockedDecrement((LONG*)&lpAddend_003cec90);
+      InterlockedDecrement((LONG*)&gnMacDumpLogEntryCount);
       CRASHY_Exit(-1);
     }
 
@@ -827,11 +827,11 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
 // 1.14d mac: 002eea97
 // Same job as the Windows body; the crash writers are crashy's CRASHY_* entry points and there is no exception frame.
 bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
-    static int32_t lpAddend_003cec94 = -0x1; D2_STATIC_GUARD(lpAddend_003cec94, "Fog::Src::ErrorManager::CrashFillupCrashTxt::lpAddend_003cec94");
+    static int32_t gnMacCrashTxtEntryCount = -0x1; D2_STATIC_GUARD(gnMacCrashTxtEntryCount, "Fog::Src::ErrorManager::CrashFillupCrashTxt::gnMacCrashTxtEntryCount"); // 1.14d mac: 003cec94
 
     D2BlizzardErrorArgument errorArg;
     ::Fog::_3rdparty::crashy::Report crashFile;
-    if (InterlockedIncrement((LONG*)&lpAddend_003cec94) == 0) {
+    if (InterlockedIncrement((LONG*)&gnMacCrashTxtEntryCount) == 0) {
       g_dwErrorState = 1;
       if (crashFile.open("Crash.txt")) {
         WriteCrashReportProcessInfo(&crashFile);
@@ -872,15 +872,15 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
 
         bool bLaunched = _3rdparty::crashy::SubmitReport(crashFile.szFilePath, &errorArg);
         g_dwErrorState = 0;
-        InterlockedDecrement((LONG*)&lpAddend_003cec94);
+        InterlockedDecrement((LONG*)&gnMacCrashTxtEntryCount);
         return bLaunched;
       } else {
         g_dwErrorState = 0;
-        InterlockedDecrement((LONG*)&lpAddend_003cec94);
+        InterlockedDecrement((LONG*)&gnMacCrashTxtEntryCount);
       }
     } else {
       g_dwErrorState = 0;
-      InterlockedDecrement((LONG*)&lpAddend_003cec94);
+      InterlockedDecrement((LONG*)&gnMacCrashTxtEntryCount);
     }
 
     return false;
@@ -5207,8 +5207,8 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
       }
 
       gbFogErrorManagerPadding = LogManager::IsWindowsNT();
-      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0074c830);
-      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0074d848);
+      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gtErrorManagerCritSect1);
+      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gtErrorManagerCritSect2);
       gbFogErrorManagerInitialized = 1;
       LogManager::InitHighResTimer();
       __frame0.bTraceUnfreedMemory = 0;
@@ -5342,8 +5342,8 @@ void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
       Storm::Source::SSTR::SStrCopy(gszFogCrashReportCustomMessage, szText, sizeof(gszFogCrashReportCustomMessage));
     }
 
-    InitializeCriticalSection(&lpCriticalSection_0074c830);
-    InitializeCriticalSection(&lpCriticalSection_0074d848);
+    InitializeCriticalSection(&gtErrorManagerCritSect1);
+    InitializeCriticalSection(&gtErrorManagerCritSect2);
     gbFogErrorManagerInitialized = 1;
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
@@ -5421,8 +5421,8 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
       Storm::Source::SSTR::SStrCopy(gszFogCrashReportCustomMessage, szText, sizeof(gszFogCrashReportCustomMessage));
     }
 
-    InitializeCriticalSection(&lpCriticalSection_0074c830);
-    InitializeCriticalSection(&lpCriticalSection_0074d848);
+    InitializeCriticalSection(&gtErrorManagerCritSect1);
+    InitializeCriticalSection(&gtErrorManagerCritSect2);
     gbFogErrorManagerInitialized = 1;
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, (char*)"Global Pool System", 0x40000, 0x8000);

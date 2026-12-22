@@ -14,4 +14,4 @@
 #include "Source/D2Headers/d2_platform.h"
 
 extern int gbTxtAllocCountHeader;
-extern char * gaLanguageNames_0074430c[15];
+extern char * gaCommonLanguageNames[15];

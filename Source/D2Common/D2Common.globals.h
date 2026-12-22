@@ -191,10 +191,10 @@ extern BOOL bLOGFILE_ENABLED;
 } // namespace D2Common::Logging
 namespace D2Common::Merc {
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsJab[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00746978[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00746a80[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsSacrifice[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsChastise[14];
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsCharge[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00746c58[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsDefiance[14];
 extern D2MonSeqMonsterTbls gaMonSeqMonsterTblData[14];
 extern D2MonSeqMonsterTbls gaMonSeqMonsterTblsExtra[14];
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsImpale[14];
@@ -205,11 +205,11 @@ extern D2MonSeqMonsterTbls gaPlayerSeqTblsLightning[14];
 extern D2MonSeqMonsterTbls gaMonSeqMonsterTbls[14];
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsLeapAttack[14];
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsDoubleThrow[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00747b58[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00747c78[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsDragonClaw[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsProjection[14];
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsDragonTalon[14];
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsArcticBlast[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00747fb0[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsDragonBreath[14];
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsDragonFlight[14];
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsShapeshift[14];
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsBladeFury[14];

@@ -119,9 +119,9 @@ static __attribute__((used)) uint32_t gdwUnused5; D2_STATIC_GUARD_BSS(gdwUnused5
 // 1.14d mac: 005e9e1c
 static __attribute__((used)) uint32_t gnOglScaleFactor; D2_STATIC_GUARD_BSS(gnOglScaleFactor, "D2OpenGL::oglCore::OGL_UpdateScaleFactor::gnOglScaleFactor");
 // 1.14d mac: 005ea4e0
-static __attribute__((used)) BYTE BYTE_ARRAY_ARRAY_005ea4e0[256][3] = {}; D2_STATIC_GUARD(BYTE_ARRAY_ARRAY_005ea4e0, "D2OpenGL::oglCore::OGL_SetPalette::BYTE_ARRAY_ARRAY_005ea4e0");
+static __attribute__((used)) BYTE gabyPaletteTriples[256][3] = {}; D2_STATIC_GUARD(gabyPaletteTriples, "D2OpenGL::oglCore::OGL_SetPalette::gabyPaletteTriples");
 // 1.14d mac: 005ea7e0
-static __attribute__((used)) BYTE BYTE_ARRAY_ARRAY_005ea7e0[256][4] = {}; D2_STATIC_GUARD(BYTE_ARRAY_ARRAY_005ea7e0, "D2OpenGL::oglCore::OGL_SetPalette::BYTE_ARRAY_ARRAY_005ea7e0");
+static __attribute__((used)) BYTE gabyPaletteQuads[256][4] = {}; D2_STATIC_GUARD(gabyPaletteQuads, "D2OpenGL::oglCore::OGL_SetPalette::gabyPaletteQuads");
 // 1.14d mac: 005525a8
 static __attribute__((used)) BYTE * gapPaletteTable[72] = {}; D2_STATIC_GUARD(gapPaletteTable, "D2OpenGL::oglCore::OGL_SetPaletteTable::gapPaletteTable");
 
@@ -436,10 +436,10 @@ void OGL_GetScreenSize(int * pWidth, int * pHeight) {
 void OGL_SetPalette(BYTE * pPalette) {
 
     int nIndex = 0;
-    uint32_t* pColor32 = UINT_ARRAY_005e9ee0;
-    uint16_t* pColor16 = USHORT_ARRAY_005ea2e0;
-    uint8_t* pRgb = BYTE_ARRAY_ARRAY_005ea4e0[0] + 2;
-    uint8_t* pRgba = BYTE_ARRAY_ARRAY_005ea7e0[0] + 3;
+    uint32_t* pColor32 = gadwPalette32;
+    uint16_t* pColor16 = gawPalette16;
+    uint8_t* pRgb = gabyPaletteTriples[0] + 2;
+    uint8_t* pRgba = gabyPaletteQuads[0] + 3;
     do {
       (*(uint8_t (*)[3])(pRgb - 2))[0] = pPalette[nIndex * 4];
       pRgb[-1] = pPalette[nIndex * 4 + 1];
@@ -466,7 +466,7 @@ void OGL_SetPalette(BYTE * pPalette) {
 // Was named ScalePaletteValue after its Windows Glide counterpart (Game.exe 005093f0); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002dfb94
 uint32_t OGL_ScalePaletteValue(int nIndex) {
-    return UINT_ARRAY_005e9ee0[nIndex];
+    return gadwPalette32[nIndex];
 }
 
 // 1.14d mac: 002dfbab

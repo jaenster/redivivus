@@ -372,7 +372,7 @@ static D2_FORCEINLINE BOOL __fastcall SelectRendererInline(eD2RendererMode eMode
 
 BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRenderedMode, BOOL bWindowed) {
     // Static local variables (originally global data)
-    static ::D2GfxHelperStrc D2GfxHelperStrc_0072da60 = {
+    static ::D2GfxHelperStrc gtTileDrawHelpers = { // 1.14d: 0072da60
     /* .nfpFillYBufferTable = */ (::fpFillYBufferTable)&D2gfx::FillYBufferTable,
     /* .nfpDrawVisTile = */ &D2gfx::DrawVisTile,
     /* .nfpDrawVisTileLit = */ (fpUnknown)&D2gfx::DrawDrawWallTileWithLighting,
@@ -380,7 +380,7 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
     /* .nfpDrawWallTile = */ &D2gfx::DrawWallTile,
     /* .nfpDrawBlendedVisTile = */ &D2gfx::DrawBlendedVisTile,
     /* .nfpDrawRoofTile = */ &D2gfx::DrawRoofTile
-}; D2_STATIC_GUARD(D2GfxHelperStrc_0072da60, "D2gfx::D2GFX::Init::D2GfxHelperStrc_0072da60");
+}; D2_STATIC_GUARD(gtTileDrawHelpers, "D2gfx::D2GFX::Init::gtTileDrawHelpers");
     static WNDPROC gpfnWndProc; D2_STATIC_GUARD_BSS(gpfnWndProc, "D2gfx::D2GFX::Init::gpfnWndProc");
 
 #if D2_MAC_CARBON
@@ -440,18 +440,18 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
       // 1.14d mac: 002b4975 reports nothing when the first initialise fails.
       return 0;
 #else
-      Fog::Src::ErrorManager::ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", s_Error_1__Diablo_II_is_unable_to_p_0072daf0);
+      Fog::Src::ErrorManager::ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", gszUnsupportedModeInitError);
       return 0;
 #endif
     }
 
     SetPerspectiveCapable(D2GFXRenderedData.bPerspectiveCapable);
-    BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
+    BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &gtTileDrawHelpers);
     if (!bResult) {
       if (!RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance)) {
-        Fog::Src::ErrorManager::ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", s_Error_1__Diablo_II_is_unable_to_p_0072daa8);
+        Fog::Src::ErrorManager::ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", gszUnsupportedModePerspectiveError);
       } else {
-        bResult = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
+        bResult = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &gtTileDrawHelpers);
       }
     }
 

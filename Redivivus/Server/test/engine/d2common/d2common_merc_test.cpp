@@ -174,7 +174,7 @@ TEST_CASE("d2common: hireling base experience is (level + 1) * level^2 * exp per
 
 TEST_CASE("d2common: sequence frame info reads the frame at the start and the events crossed") {
     // Merc.cpp's 007466dc sequence: mode 8 on frames 0, 2, 4, 7, 8, 10, 13; event 1 on entry 3.
-    D2MonSeqTxt * pSeq = Merc::D2MonSeqTxt_ARRAY_007466dc;
+    D2MonSeqTxt * pSeq = Merc::gaPlayerSeqSacrifice1HT;
     uint32_t nMode = 9;
     uint32_t nFrame = 9;
     uint32_t nDir = 9;

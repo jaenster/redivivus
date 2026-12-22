@@ -73,9 +73,9 @@
 typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
-D2OGLColorRGBStrc D2OGLColorRGBStrc_00552c2c = {}; D2_GLOBAL_GUARD(D2OGLColorRGBStrc_00552c2c, "D2OGLColorRGBStrc_00552c2c");
-D2OGLVertexStrc D2OGLVertexStrc_ARRAY_00552c34[4] = {}; D2_GLOBAL_GUARD(D2OGLVertexStrc_ARRAY_00552c34, "D2OGLVertexStrc_ARRAY_00552c34");
-D2OGLVertexStrc D2OGLVertexStrc_ARRAY_ARRAY_00552c94[5][3] = {}; D2_GLOBAL_GUARD(D2OGLVertexStrc_ARRAY_ARRAY_00552c94, "D2OGLVertexStrc_ARRAY_ARRAY_00552c94");
+D2OGLColorRGBStrc gtGlobalLightColor = {}; D2_GLOBAL_GUARD(gtGlobalLightColor, "gtGlobalLightColor"); // 1.14d mac: 00552c2c
+D2OGLVertexStrc gaBlockQuadVertices[4] = {}; D2_GLOBAL_GUARD(gaBlockQuadVertices, "gaBlockQuadVertices"); // 1.14d mac: 00552c34
+D2OGLVertexStrc gaWallBlockVertices[5][3] = {}; D2_GLOBAL_GUARD(gaWallBlockVertices, "gaWallBlockVertices"); // 1.14d mac: 00552c94
 uint8_t gbTileVerticesNormalizedUV = 0; D2_GLOBAL_GUARD(gbTileVerticesNormalizedUV, "gbTileVerticesNormalizedUV"); // 1.14d mac: 00552c30
 BYTE * gpIntensityColorTbl = 0; D2_GLOBAL_GUARD(gpIntensityColorTbl, "gpIntensityColorTbl"); // 1.14d mac: 005eabe8
 
@@ -146,9 +146,9 @@ void OGL_FillColorScaleTable() {
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e48fc
 void OGL_ScaleVertexColor(D2OGLVertexStrc * pVertex, BYTE nIntensity) {
-    uint8_t nBlue = gpIntensityColorTbl[(uint32_t)D2OGLColorRGBStrc_00552c2c.nBlue + (uint32_t)nIntensity * 0x100];
-    uint8_t nGreen = gpIntensityColorTbl[(uint32_t)D2OGLColorRGBStrc_00552c2c.nGreen + (uint32_t)nIntensity * 0x100];
-    pVertex->nRed = gpIntensityColorTbl[(uint32_t)D2OGLColorRGBStrc_00552c2c.nRed + (uint32_t)nIntensity * 0x100];
+    uint8_t nBlue = gpIntensityColorTbl[(uint32_t)gtGlobalLightColor.nBlue + (uint32_t)nIntensity * 0x100];
+    uint8_t nGreen = gpIntensityColorTbl[(uint32_t)gtGlobalLightColor.nGreen + (uint32_t)nIntensity * 0x100];
+    pVertex->nRed = gpIntensityColorTbl[(uint32_t)gtGlobalLightColor.nRed + (uint32_t)nIntensity * 0x100];
     pVertex->nGreen = nGreen;
     pVertex->nBlue = nBlue;
 }
@@ -165,9 +165,9 @@ void OGL_ApplyColorLighting(D2OGLVertexStrc * pVertex, D2GfxLightStrc sLight) {
 
 // 1.14d mac: 002e4981
 void OGL_SetGlobalLight(BYTE nRed, BYTE nGreen, BYTE nBlue) {
-    D2OGLColorRGBStrc_00552c2c.nRed = nRed;
-    D2OGLColorRGBStrc_00552c2c.nGreen = nGreen;
-    D2OGLColorRGBStrc_00552c2c.nBlue = nBlue;
+    gtGlobalLightColor.nRed = nRed;
+    gtGlobalLightColor.nGreen = nGreen;
+    gtGlobalLightColor.nBlue = nBlue;
 }
 
 // Initialises a set of global fields (zeros, float ones and a float converted from a global integer) and fills a 5-row by 3-column grid of texture coordinates in steps of 0.5 and 0.25. On the first call it also shifts 10 rows of 6 integer pairs in a global table left by 16.
@@ -178,24 +178,24 @@ void OGL_InitTileVertices() {
     int nColumn;
     int* pnColumnY;
     gbTileVerticesNormalizedUV = 1;
-    D2OGLVertexStrc_ARRAY_00552c34[0].fX = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[0].fY = (float)gnWindowHeight;
-    D2OGLVertexStrc_ARRAY_00552c34[0].fU = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[0].fV = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[1].fX = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[1].fU = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[1].fV = 1.0;
-    D2OGLVertexStrc_ARRAY_00552c34[2].fX = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[2].fU = 1.0;
-    D2OGLVertexStrc_ARRAY_00552c34[2].fV = 1.0;
-    D2OGLVertexStrc_ARRAY_00552c34[3].fX = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[3].fU = 1.0;
-    D2OGLVertexStrc_ARRAY_00552c34[3].fV = 0.0;
+    gaBlockQuadVertices[0].fX = 0.0;
+    gaBlockQuadVertices[0].fY = (float)gnWindowHeight;
+    gaBlockQuadVertices[0].fU = 0.0;
+    gaBlockQuadVertices[0].fV = 0.0;
+    gaBlockQuadVertices[1].fX = 0.0;
+    gaBlockQuadVertices[1].fU = 0.0;
+    gaBlockQuadVertices[1].fV = 1.0;
+    gaBlockQuadVertices[2].fX = 0.0;
+    gaBlockQuadVertices[2].fU = 1.0;
+    gaBlockQuadVertices[2].fV = 1.0;
+    gaBlockQuadVertices[3].fX = 0.0;
+    gaBlockQuadVertices[3].fU = 1.0;
+    gaBlockQuadVertices[3].fV = 0.0;
     int nRow = 0;
-    float* pfRowV = &D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fV;
-    D2OGLVertexStrc_ARRAY_00552c34[1].fY = D2OGLVertexStrc_ARRAY_00552c34[0].fY;
-    D2OGLVertexStrc_ARRAY_00552c34[2].fY = D2OGLVertexStrc_ARRAY_00552c34[0].fY;
-    D2OGLVertexStrc_ARRAY_00552c34[3].fY = D2OGLVertexStrc_ARRAY_00552c34[0].fY;
+    float* pfRowV = &gaWallBlockVertices[0][0].fV;
+    gaBlockQuadVertices[1].fY = gaBlockQuadVertices[0].fY;
+    gaBlockQuadVertices[2].fY = gaBlockQuadVertices[0].fY;
+    gaBlockQuadVertices[3].fY = gaBlockQuadVertices[0].fY;
     do {
       float* pfColumnV;
       nColumn = 0;
@@ -216,7 +216,7 @@ void OGL_InitTileVertices() {
     }
 
     nRow = 0;
-    int* pnRowY = &D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[0][0].nY;
+    int* pnRowY = &gaWallCornerOffsets[0][0].nY;
     do {
       nColumn = 6;
       pnColumnY = pnRowY;
@@ -299,9 +299,9 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
         }
       }
 
-      OGL_ScaleVertexColor(D2OGLVertexStrc_ARRAY_00552c34, (uint8_t)nDrawMode);
-      D2OGLVertexStrc_ARRAY_00552c34[0].nAlpha = nAlpha;
-      glColor4ubv(&D2OGLVertexStrc_ARRAY_00552c34[0].nRed);
+      OGL_ScaleVertexColor(gaBlockQuadVertices, (uint8_t)nDrawMode);
+      gaBlockQuadVertices[0].nAlpha = nAlpha;
+      glColor4ubv(&gaBlockQuadVertices[0].nRed);
       nCount = pTile->nSubTiles;
       if (0 < nCount) {
         nOffset = 0;
@@ -315,23 +315,23 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
             nPosY = nY + 0x20 + nOffsetY;
             if (-1 < nPosY && nPosY < nValue - 0xf) {
               OGL_BindWallBlockTexture((D2GroundSubTileStrc*)((uintptr_t)&pSubTile->nOffsetX + nOffset));
-              D2OGLVertexStrc_ARRAY_00552c34[0].fX = (float)nTileXOrWorldY;
-              D2OGLVertexStrc_ARRAY_00552c34[0].fY = (float)(*pnScreenHeight - (nOffsetY + nY));
-              D2OGLVertexStrc_ARRAY_00552c34[1].fY = (float)(*pnScreenHeight - nPosY);
-              D2OGLVertexStrc_ARRAY_00552c34[2].fX = (float)(nTileXOrWorldY + 0x20);
-              D2OGLVertexStrc_ARRAY_00552c34[1].fX = D2OGLVertexStrc_ARRAY_00552c34[0].fX;
-              D2OGLVertexStrc_ARRAY_00552c34[2].fY = D2OGLVertexStrc_ARRAY_00552c34[1].fY;
-              D2OGLVertexStrc_ARRAY_00552c34[3].fX = D2OGLVertexStrc_ARRAY_00552c34[2].fX;
-              D2OGLVertexStrc_ARRAY_00552c34[3].fY = D2OGLVertexStrc_ARRAY_00552c34[0].fY;
+              gaBlockQuadVertices[0].fX = (float)nTileXOrWorldY;
+              gaBlockQuadVertices[0].fY = (float)(*pnScreenHeight - (nOffsetY + nY));
+              gaBlockQuadVertices[1].fY = (float)(*pnScreenHeight - nPosY);
+              gaBlockQuadVertices[2].fX = (float)(nTileXOrWorldY + 0x20);
+              gaBlockQuadVertices[1].fX = gaBlockQuadVertices[0].fX;
+              gaBlockQuadVertices[2].fY = gaBlockQuadVertices[1].fY;
+              gaBlockQuadVertices[3].fX = gaBlockQuadVertices[2].fX;
+              gaBlockQuadVertices[3].fY = gaBlockQuadVertices[0].fY;
               glBegin(6);
-              glTexCoord2f(D2OGLVertexStrc_ARRAY_00552c34[0].fU, D2OGLVertexStrc_ARRAY_00552c34[0].fV);
-              glVertex2f(D2OGLVertexStrc_ARRAY_00552c34[0].fX, D2OGLVertexStrc_ARRAY_00552c34[0].fY);
-              glTexCoord2f(D2OGLVertexStrc_ARRAY_00552c34[1].fU, D2OGLVertexStrc_ARRAY_00552c34[1].fV);
-              glVertex2f(D2OGLVertexStrc_ARRAY_00552c34[1].fX, D2OGLVertexStrc_ARRAY_00552c34[1].fY);
-              glTexCoord2f(D2OGLVertexStrc_ARRAY_00552c34[2].fU, D2OGLVertexStrc_ARRAY_00552c34[2].fV);
-              glVertex2f(D2OGLVertexStrc_ARRAY_00552c34[2].fX, D2OGLVertexStrc_ARRAY_00552c34[2].fY);
-              glTexCoord2f(D2OGLVertexStrc_ARRAY_00552c34[3].fU, D2OGLVertexStrc_ARRAY_00552c34[3].fV);
-              glVertex2f(D2OGLVertexStrc_ARRAY_00552c34[3].fX, D2OGLVertexStrc_ARRAY_00552c34[3].fY);
+              glTexCoord2f(gaBlockQuadVertices[0].fU, gaBlockQuadVertices[0].fV);
+              glVertex2f(gaBlockQuadVertices[0].fX, gaBlockQuadVertices[0].fY);
+              glTexCoord2f(gaBlockQuadVertices[1].fU, gaBlockQuadVertices[1].fV);
+              glVertex2f(gaBlockQuadVertices[1].fX, gaBlockQuadVertices[1].fY);
+              glTexCoord2f(gaBlockQuadVertices[2].fU, gaBlockQuadVertices[2].fV);
+              glVertex2f(gaBlockQuadVertices[2].fX, gaBlockQuadVertices[2].fY);
+              glTexCoord2f(gaBlockQuadVertices[3].fU, gaBlockQuadVertices[3].fV);
+              glVertex2f(gaBlockQuadVertices[3].fX, gaBlockQuadVertices[3].fY);
               glEnd();
               nCount = pTile->nSubTiles;
               bResult = 1;
@@ -350,16 +350,16 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
       if (nScreenPanels == 1) {
         fOffsetX = -160.0;
       } else {
-        fOffsetX = FLOAT_ARRAY_00334be0[nScreenPanels == 2];
+        fOffsetX = gafWallPanelBoundX[nScreenPanels == 2];
       }
 
-      OGL_ScaleVertexColor(D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0], (uint8_t)nDrawMode);
-      D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].nAlpha = nAlpha;
-      glColor4ubv(&D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].nRed);
+      OGL_ScaleVertexColor(gaWallBlockVertices[0], (uint8_t)nDrawMode);
+      gaWallBlockVertices[0][0].nAlpha = nAlpha;
+      glColor4ubv(&gaWallBlockVertices[0][0].nRed);
       if (0 < pTile->nSubTiles) {
         nTileXOrWorldY = nY * 0x2000;
         nSubTileOrWorldX = nX * 0x2000;
-        fMinX = FLOAT_ARRAY_00334be0[nScreenPanels - 1U < 2 ? 1 : 0];
+        fMinX = gafWallPanelBoundX[nScreenPanels - 1U < 2 ? 1 : 0];
         nOffset = nCount - 0xa0;
         if (1 < nScreenPanels - 1U) {
           nOffset = nCount;
@@ -377,21 +377,21 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
           nWorldDelta = (nOffsetY * 4 + nOffset * -2) * 0x8000;
           nOffset = nTileXOrWorldY + 0x18000 + nWorldDelta;
           OGL_AdjustPerspectivePosition(nCount, nOffset, 0, &__frame0.nScreenX, &__frame0.nScreenY);
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX = (float)__frame0.nScreenX;
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
+          gaWallBlockVertices[0][0].fX = (float)__frame0.nScreenX;
+          gaWallBlockVertices[0][0].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
           OGL_AdjustPerspectivePosition(nSubTileOrWorldX - 0x18000 + nPosY, nTileXOrWorldY + 0x38000 + nWorldDelta, 0, &__frame0.nScreenX, &__frame0.nScreenY);
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX = (float)__frame0.nScreenX;
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
+          gaWallBlockVertices[4][0].fX = (float)__frame0.nScreenX;
+          gaWallBlockVertices[4][0].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
           OGL_AdjustPerspectivePosition(nSubTileOrWorldX - 0x8000 + nPosY, nTileXOrWorldY + 0x28000 + nWorldDelta, 0, &__frame0.nScreenX, &__frame0.nScreenY);
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX = (float)__frame0.nScreenX;
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
+          gaWallBlockVertices[4][2].fX = (float)__frame0.nScreenX;
+          gaWallBlockVertices[4][2].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
           OGL_AdjustPerspectivePosition(nPosY + nSubTileOrWorldX - 0x28000, (nWorldDelta | 0x8000) + nTileXOrWorldY, 0, &__frame0.nScreenX, &__frame0.nScreenY);
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX = (float)__frame0.nScreenX;
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
-          if (fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY < fScreenHeight || fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY < fScreenHeight || fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY < fScreenHeight || D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY < fScreenHeight && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX < fMaxX && fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY) {
+          gaWallBlockVertices[0][2].fX = (float)__frame0.nScreenX;
+          gaWallBlockVertices[0][2].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
+          if (fMinX <= gaWallBlockVertices[0][0].fX && gaWallBlockVertices[0][0].fX < fMaxX && 47.0 <= gaWallBlockVertices[0][0].fY && gaWallBlockVertices[0][0].fY < fScreenHeight || fMinX <= gaWallBlockVertices[4][0].fX && gaWallBlockVertices[4][0].fX < fMaxX && 47.0 <= gaWallBlockVertices[4][0].fY && gaWallBlockVertices[4][0].fY < fScreenHeight || fMinX <= gaWallBlockVertices[4][2].fX && gaWallBlockVertices[4][2].fX < fMaxX && 47.0 <= gaWallBlockVertices[4][2].fY && gaWallBlockVertices[4][2].fY < fScreenHeight || gaWallBlockVertices[0][2].fY < fScreenHeight && gaWallBlockVertices[0][2].fX < fMaxX && fMinX <= gaWallBlockVertices[0][2].fX && 47.0 <= gaWallBlockVertices[0][2].fY) {
             OGL_BindWallBlockTexture(pTile->pSubTiles + nValue);
             nPosY = 0;
-            pfRowY = &D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY;
+            pfRowY = &gaWallBlockVertices[0][0].fY;
             do {
               nColumnCount = 3;
               nOffsetY = nCount;
@@ -415,11 +415,11 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
 
             glBegin(5);
             nCount = 10;
-            pnIndex = INT_ARRAY_ARRAY_00334be8[0];
+            pnIndex = ganWallStripIndices[0];
             do {
               nOffset = *pnIndex;
-              glTexCoord2f(D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fU, D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fV);
-              glVertex2f(D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fX, D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fY);
+              glTexCoord2f(gaWallBlockVertices[0][nOffset].fU, gaWallBlockVertices[0][nOffset].fV);
+              glVertex2f(gaWallBlockVertices[0][nOffset].fX, gaWallBlockVertices[0][nOffset].fY);
               pnIndex++;
               nCount--;
             } while (nCount);
@@ -427,11 +427,11 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
             glEnd();
             glBegin(5);
             nCount = 10;
-            pnIndex = INT_ARRAY_ARRAY_00334be8[1];
+            pnIndex = ganWallStripIndices[1];
             do {
               nOffset = *pnIndex;
-              glTexCoord2f(D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fU, D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fV);
-              glVertex2f(D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fX, D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fY);
+              glTexCoord2f(gaWallBlockVertices[0][nOffset].fU, gaWallBlockVertices[0][nOffset].fV);
+              glVertex2f(gaWallBlockVertices[0][nOffset].fX, gaWallBlockVertices[0][nOffset].fY);
               pnIndex++;
               nCount--;
             } while (nCount);
@@ -453,24 +453,24 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
 // 1.14d mac: 002e531b
 void OGL_SetTileVerticesTexelUV() {
     int nColumn;
-    D2OGLVertexStrc_ARRAY_00552c34[0].fX = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[0].fY = (float)gnWindowHeight;
-    D2OGLVertexStrc_ARRAY_00552c34[0].fU = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[0].fV = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[1].fX = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[1].fU = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[1].fV = 32.0;
-    D2OGLVertexStrc_ARRAY_00552c34[2].fX = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[2].fU = 32.0;
-    D2OGLVertexStrc_ARRAY_00552c34[2].fV = 32.0;
-    D2OGLVertexStrc_ARRAY_00552c34[3].fX = 0.0;
-    D2OGLVertexStrc_ARRAY_00552c34[3].fU = 32.0;
-    D2OGLVertexStrc_ARRAY_00552c34[3].fV = 0.0;
+    gaBlockQuadVertices[0].fX = 0.0;
+    gaBlockQuadVertices[0].fY = (float)gnWindowHeight;
+    gaBlockQuadVertices[0].fU = 0.0;
+    gaBlockQuadVertices[0].fV = 0.0;
+    gaBlockQuadVertices[1].fX = 0.0;
+    gaBlockQuadVertices[1].fU = 0.0;
+    gaBlockQuadVertices[1].fV = 32.0;
+    gaBlockQuadVertices[2].fX = 0.0;
+    gaBlockQuadVertices[2].fU = 32.0;
+    gaBlockQuadVertices[2].fV = 32.0;
+    gaBlockQuadVertices[3].fX = 0.0;
+    gaBlockQuadVertices[3].fU = 32.0;
+    gaBlockQuadVertices[3].fV = 0.0;
     int nRow = 0;
-    float* pfVertex = &D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fV;
-    D2OGLVertexStrc_ARRAY_00552c34[1].fY = D2OGLVertexStrc_ARRAY_00552c34[0].fY;
-    D2OGLVertexStrc_ARRAY_00552c34[2].fY = D2OGLVertexStrc_ARRAY_00552c34[0].fY;
-    D2OGLVertexStrc_ARRAY_00552c34[3].fY = D2OGLVertexStrc_ARRAY_00552c34[0].fY;
+    float* pfVertex = &gaWallBlockVertices[0][0].fV;
+    gaBlockQuadVertices[1].fY = gaBlockQuadVertices[0].fY;
+    gaBlockQuadVertices[2].fY = gaBlockQuadVertices[0].fY;
+    gaBlockQuadVertices[3].fY = gaBlockQuadVertices[0].fY;
     do {
       float* pfColumnV;
       nColumn = 0;
@@ -564,10 +564,10 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
           }
         }
 
-        D2OGLVertexStrc_ARRAY_00552c34[3].nAlpha = nAlpha;
-        D2OGLVertexStrc_ARRAY_00552c34[2].nAlpha = nAlpha;
-        D2OGLVertexStrc_ARRAY_00552c34[1].nAlpha = nAlpha;
-        D2OGLVertexStrc_ARRAY_00552c34[0].nAlpha = nAlpha;
+        gaBlockQuadVertices[3].nAlpha = nAlpha;
+        gaBlockQuadVertices[2].nAlpha = nAlpha;
+        gaBlockQuadVertices[1].nAlpha = nAlpha;
+        gaBlockQuadVertices[0].nAlpha = nAlpha;
         nBlockCount = pTile->nSubTiles;
         if (0 < nBlockCount) {
           nOffset = 0;
@@ -585,27 +585,27 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
                 sRightLight = pLight[nNextX + 1];
                 sLeftLight = pLight[nNextX];
                 OGL_BindWallBlockTexture((D2GroundSubTileStrc*)((uintptr_t)&pSubTile->nOffsetX + nOffset));
-                D2OGLVertexStrc_ARRAY_00552c34[0].fX = (float)nTileXOrHeight;
-                D2OGLVertexStrc_ARRAY_00552c34[0].fY = (float)(gnWindowHeight - (nCornerX + nY));
-                D2OGLVertexStrc_ARRAY_00552c34[1].fY = (float)(gnWindowHeight - nNextY);
-                D2OGLVertexStrc_ARRAY_00552c34[2].fX = (float)(nTileXOrHeight + 0x20);
-                D2OGLVertexStrc_ARRAY_00552c34[1].fX = D2OGLVertexStrc_ARRAY_00552c34[0].fX;
-                D2OGLVertexStrc_ARRAY_00552c34[2].fY = D2OGLVertexStrc_ARRAY_00552c34[1].fY;
-                D2OGLVertexStrc_ARRAY_00552c34[3].fX = D2OGLVertexStrc_ARRAY_00552c34[2].fX;
-                D2OGLVertexStrc_ARRAY_00552c34[3].fY = D2OGLVertexStrc_ARRAY_00552c34[0].fY;
-                OGL_ApplyColorLighting(D2OGLVertexStrc_ARRAY_00552c34, sLeftLight);
-                OGL_ApplyColorLighting(D2OGLVertexStrc_ARRAY_00552c34 + 2, sRightLight);
+                gaBlockQuadVertices[0].fX = (float)nTileXOrHeight;
+                gaBlockQuadVertices[0].fY = (float)(gnWindowHeight - (nCornerX + nY));
+                gaBlockQuadVertices[1].fY = (float)(gnWindowHeight - nNextY);
+                gaBlockQuadVertices[2].fX = (float)(nTileXOrHeight + 0x20);
+                gaBlockQuadVertices[1].fX = gaBlockQuadVertices[0].fX;
+                gaBlockQuadVertices[2].fY = gaBlockQuadVertices[1].fY;
+                gaBlockQuadVertices[3].fX = gaBlockQuadVertices[2].fX;
+                gaBlockQuadVertices[3].fY = gaBlockQuadVertices[0].fY;
+                OGL_ApplyColorLighting(gaBlockQuadVertices, sLeftLight);
+                OGL_ApplyColorLighting(gaBlockQuadVertices + 2, sRightLight);
                 glBegin(6);
-                glColor4ubv(&D2OGLVertexStrc_ARRAY_00552c34[0].nRed);
-                glTexCoord2f(D2OGLVertexStrc_ARRAY_00552c34[0].fU, D2OGLVertexStrc_ARRAY_00552c34[0].fV);
-                glVertex2f(D2OGLVertexStrc_ARRAY_00552c34[0].fX, D2OGLVertexStrc_ARRAY_00552c34[0].fY);
-                glTexCoord2f(D2OGLVertexStrc_ARRAY_00552c34[1].fU, D2OGLVertexStrc_ARRAY_00552c34[1].fV);
-                glVertex2f(D2OGLVertexStrc_ARRAY_00552c34[1].fX, D2OGLVertexStrc_ARRAY_00552c34[1].fY);
-                glColor4ubv(&D2OGLVertexStrc_ARRAY_00552c34[2].nRed);
-                glTexCoord2f(D2OGLVertexStrc_ARRAY_00552c34[2].fU, D2OGLVertexStrc_ARRAY_00552c34[2].fV);
-                glVertex2f(D2OGLVertexStrc_ARRAY_00552c34[2].fX, D2OGLVertexStrc_ARRAY_00552c34[2].fY);
-                glTexCoord2f(D2OGLVertexStrc_ARRAY_00552c34[3].fU, D2OGLVertexStrc_ARRAY_00552c34[3].fV);
-                glVertex2f(D2OGLVertexStrc_ARRAY_00552c34[3].fX, D2OGLVertexStrc_ARRAY_00552c34[3].fY);
+                glColor4ubv(&gaBlockQuadVertices[0].nRed);
+                glTexCoord2f(gaBlockQuadVertices[0].fU, gaBlockQuadVertices[0].fV);
+                glVertex2f(gaBlockQuadVertices[0].fX, gaBlockQuadVertices[0].fY);
+                glTexCoord2f(gaBlockQuadVertices[1].fU, gaBlockQuadVertices[1].fV);
+                glVertex2f(gaBlockQuadVertices[1].fX, gaBlockQuadVertices[1].fY);
+                glColor4ubv(&gaBlockQuadVertices[2].nRed);
+                glTexCoord2f(gaBlockQuadVertices[2].fU, gaBlockQuadVertices[2].fV);
+                glVertex2f(gaBlockQuadVertices[2].fX, gaBlockQuadVertices[2].fY);
+                glTexCoord2f(gaBlockQuadVertices[3].fU, gaBlockQuadVertices[3].fV);
+                glVertex2f(gaBlockQuadVertices[3].fX, gaBlockQuadVertices[3].fY);
                 glEnd();
                 nBlockCount = pTile->nSubTiles;
                 bResult = 1;
@@ -622,7 +622,7 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
         if (nScreenPanels == 1) {
           fOffsetX = -160.0;
         } else {
-          fOffsetX = FLOAT_ARRAY_00334be0[nScreenPanels == 2];
+          fOffsetX = gafWallPanelBoundX[nScreenPanels == 2];
         }
 
         bSidePanel = nScreenPanels - 1U < 2;
@@ -631,7 +631,7 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
           nIndex = gnWindowWidth;
         }
 
-        fMinX = FLOAT_ARRAY_00334be0[bSidePanel ? 1 : 0];
+        fMinX = gafWallPanelBoundX[bSidePanel ? 1 : 0];
         nDirection = pTile->nDirection;
         bResult = 0;
         if (9 < nDirection) {
@@ -651,27 +651,27 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
               fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x274);
             }
 
-            nNextX = D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[nDirection][nColumn + 1].nX + nX * 0x2000;
-            nNextY = D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[nDirection][nColumn + 1].nY + nY * 0x2000;
-            nCornerX = D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[nDirection][nColumn].nX + nX * 0x2000;
-            nCornerY = D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[nDirection][nColumn].nY + nY * 0x2000;
-            nOffset = D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[nDirection][nColumn + 1].nZ;
-            nTileXOrHeight = D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[nDirection][nColumn].nZ - nIndex;
+            nNextX = gaWallCornerOffsets[nDirection][nColumn + 1].nX + nX * 0x2000;
+            nNextY = gaWallCornerOffsets[nDirection][nColumn + 1].nY + nY * 0x2000;
+            nCornerX = gaWallCornerOffsets[nDirection][nColumn].nX + nX * 0x2000;
+            nCornerY = gaWallCornerOffsets[nDirection][nColumn].nY + nY * 0x2000;
+            nOffset = gaWallCornerOffsets[nDirection][nColumn + 1].nZ;
+            nTileXOrHeight = gaWallCornerOffsets[nDirection][nColumn].nZ - nIndex;
             OGL_AdjustPerspectivePosition(nCornerX, nCornerY, nTileXOrHeight, &__frame0.nScreenX, &__frame0.nScreenY);
             pnValue = (&gnWindowHeight);
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX = (float)__frame0.nScreenX;
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY = (float)(gnWindowHeight - __frame0.nScreenY);
+            gaWallBlockVertices[0][0].fX = (float)__frame0.nScreenX;
+            gaWallBlockVertices[0][0].fY = (float)(gnWindowHeight - __frame0.nScreenY);
             OGL_AdjustPerspectivePosition(nCornerX, nCornerY, nTileXOrHeight - 0x20, &__frame0.nScreenX, &__frame0.nScreenY);
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX = (float)__frame0.nScreenX;
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY = (float)(*pnValue - __frame0.nScreenY);
+            gaWallBlockVertices[4][0].fX = (float)__frame0.nScreenX;
+            gaWallBlockVertices[4][0].fY = (float)(*pnValue - __frame0.nScreenY);
             nOffset -= nIndex;
             OGL_AdjustPerspectivePosition(nNextX, nNextY, nOffset - 0x20, &__frame0.nScreenX, &__frame0.nScreenY);
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX = (float)__frame0.nScreenX;
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY = (float)(*pnValue - __frame0.nScreenY);
+            gaWallBlockVertices[4][2].fX = (float)__frame0.nScreenX;
+            gaWallBlockVertices[4][2].fY = (float)(*pnValue - __frame0.nScreenY);
             OGL_AdjustPerspectivePosition(nNextX, nNextY, nOffset, &__frame0.nScreenX, &__frame0.nScreenY);
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX = (float)__frame0.nScreenX;
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY = (float)(*pnValue - __frame0.nScreenY);
-            if (fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY < fScreenHeight || fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY < fScreenHeight || fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY < fScreenHeight || D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY < fScreenHeight && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX < fMaxX && fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY) {
+            gaWallBlockVertices[0][2].fX = (float)__frame0.nScreenX;
+            gaWallBlockVertices[0][2].fY = (float)(*pnValue - __frame0.nScreenY);
+            if (fMinX <= gaWallBlockVertices[0][0].fX && gaWallBlockVertices[0][0].fX < fMaxX && 47.0 <= gaWallBlockVertices[0][0].fY && gaWallBlockVertices[0][0].fY < fScreenHeight || fMinX <= gaWallBlockVertices[4][0].fX && gaWallBlockVertices[4][0].fX < fMaxX && 47.0 <= gaWallBlockVertices[4][0].fY && gaWallBlockVertices[4][0].fY < fScreenHeight || fMinX <= gaWallBlockVertices[4][2].fX && gaWallBlockVertices[4][2].fX < fMaxX && 47.0 <= gaWallBlockVertices[4][2].fY && gaWallBlockVertices[4][2].fY < fScreenHeight || gaWallBlockVertices[0][2].fY < fScreenHeight && gaWallBlockVertices[0][2].fX < fMaxX && fMinX <= gaWallBlockVertices[0][2].fX && 47.0 <= gaWallBlockVertices[0][2].fY) {
               aColumnLight[0] = pLight[nColumn];
               aColumnLight[2] = pLight[nColumn + 1];
               aColumnLight[1] = (uint32_t)((((uint32_t)d2_bits_of(aColumnLight[2]) >> 0x10 & 0xff) + ((uint32_t)d2_bits_of(aColumnLight[0]) >> 0x10 & 0xff) & 0x1fe) << 0xf | (((uint32_t)d2_bits_of(aColumnLight[2]) >> 8 & 0xff) + ((uint32_t)d2_bits_of(aColumnLight[0]) >> 8 & 0xff) & 0x1fe) << 7 | ((uint32_t)d2_bits_of(aColumnLight[2]) & 0xff) + ((uint32_t)d2_bits_of(aColumnLight[0]) & 0xff) >> 1 | (((uint32_t)d2_bits_of(aColumnLight[2]) >> 0x18) + ((uint32_t)d2_bits_of(aColumnLight[0]) >> 0x18) & -2) << 0x17);
@@ -680,19 +680,19 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
               do {
                 if ((nColumn | 4) != 4) {
                   OGL_AdjustPerspectivePosition(nCornerX, nCornerY, nTileXOrHeight + nColumn * -8, &__frame0.nScreenX, &__frame0.nScreenY);
-                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][0].fX = (float)__frame0.nScreenX;
+                  gaWallBlockVertices[nColumn][0].fX = (float)__frame0.nScreenX;
                   pnValue = (&gnWindowHeight);
-                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][0].fY = (float)(gnWindowHeight - __frame0.nScreenY);
+                  gaWallBlockVertices[nColumn][0].fY = (float)(gnWindowHeight - __frame0.nScreenY);
                   OGL_AdjustPerspectivePosition(nNextX, nNextY, nOffset + nColumn * -8, &__frame0.nScreenX, &__frame0.nScreenY);
-                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][2].fX = (float)__frame0.nScreenX;
-                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][2].fY = (float)(*pnValue - __frame0.nScreenY);
+                  gaWallBlockVertices[nColumn][2].fX = (float)__frame0.nScreenX;
+                  gaWallBlockVertices[nColumn][2].fY = (float)(*pnValue - __frame0.nScreenY);
                 }
 
                 OGL_AdjustPerspectivePosition(nNextX + nCornerX >> 1, nNextY + nCornerY >> 1, (nOffset + nTileXOrHeight >> 1) + nColumn * -8, &__frame0.nScreenX, &__frame0.nScreenY);
-                D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][1].fX = (float)__frame0.nScreenX;
-                D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][1].fY = (float)(gnWindowHeight - __frame0.nScreenY);
+                gaWallBlockVertices[nColumn][1].fX = (float)__frame0.nScreenX;
+                gaWallBlockVertices[nColumn][1].fY = (float)(gnWindowHeight - __frame0.nScreenY);
                 nIndex = 0;
-                pVertex = (D2OGLVertexStrc*)&D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][0].fX;
+                pVertex = (D2OGLVertexStrc*)&gaWallBlockVertices[nColumn][0].fX;
                 do {
                   pVertex->fX += fOffsetX;
                   OGL_ApplyColorLighting(pVertex, aColumnLight[nIndex]);
@@ -706,12 +706,12 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
 
               glBegin(5);
               nIndex = 10;
-              pnValue = INT_ARRAY_ARRAY_00334be8[0];
+              pnValue = ganWallStripIndices[0];
               do {
                 nOffset = *pnValue;
-                glColor4ubv(&D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].nRed);
-                glTexCoord2f(D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fU, D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fV);
-                glVertex2f(D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fX, D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fY);
+                glColor4ubv(&gaWallBlockVertices[0][nOffset].nRed);
+                glTexCoord2f(gaWallBlockVertices[0][nOffset].fU, gaWallBlockVertices[0][nOffset].fV);
+                glVertex2f(gaWallBlockVertices[0][nOffset].fX, gaWallBlockVertices[0][nOffset].fY);
                 pnValue++;
                 nIndex--;
               } while (nIndex);
@@ -719,12 +719,12 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
               glEnd();
               glBegin(5);
               nIndex = 10;
-              pnValue = INT_ARRAY_ARRAY_00334be8[1];
+              pnValue = ganWallStripIndices[1];
               do {
                 nOffset = *pnValue;
-                glColor4ubv(&D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].nRed);
-                glTexCoord2f(D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fU, D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fV);
-                glVertex2f(D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fX, D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][nOffset].fY);
+                glColor4ubv(&gaWallBlockVertices[0][nOffset].nRed);
+                glTexCoord2f(gaWallBlockVertices[0][nOffset].fU, gaWallBlockVertices[0][nOffset].fV);
+                glVertex2f(gaWallBlockVertices[0][nOffset].fX, gaWallBlockVertices[0][nOffset].fY);
                 pnValue++;
                 nIndex--;
               } while (nIndex);

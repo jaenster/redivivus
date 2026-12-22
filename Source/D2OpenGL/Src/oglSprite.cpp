@@ -79,7 +79,7 @@ typedef void (__fastcall *pfnCelPixelDataFree)(int * pPixelData);
 typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
-D2OGLVertexStrc D2OGLVertexStrc_ARRAY_00552bcc[4] = {}; D2_GLOBAL_GUARD(D2OGLVertexStrc_ARRAY_00552bcc, "D2OGLVertexStrc_ARRAY_00552bcc");
+D2OGLVertexStrc gaSpriteQuadVertices[4] = {}; D2_GLOBAL_GUARD(gaSpriteQuadVertices, "gaSpriteQuadVertices"); // 1.14d mac: 00552bcc
 uint8_t * gpSpriteBuffer = 0; D2_GLOBAL_GUARD(gpSpriteBuffer, "gpSpriteBuffer"); // 1.14d mac: 00552bc0
 uint8_t * gpSpriteOutlineBuffer = 0; D2_GLOBAL_GUARD(gpSpriteOutlineBuffer, "gpSpriteOutlineBuffer"); // 1.14d mac: 00552bc4
 BOOL gbRectangleTextures = 0; D2_GLOBAL_GUARD(gbRectangleTextures, "gbRectangleTextures");
@@ -198,45 +198,45 @@ void OGL_DrawPerspectiveImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGam
     int nWorldX = __frame0.sSprite.nOffsetX * 0x800 + nX + __frame0.sSprite.nOffsetY * 0x1000;
     OGL_AdjustPerspectivePosition(nWorldX + __frame0.sSprite.nTexHeight * -0x1000, nWorldY + __frame0.sSprite.nTexHeight * -0x1000, 0, &__frame0.nScreenX, &__frame0.nScreenY);
     int* pnScreenHeight = (&gnWindowHeight);
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fX = (float)__frame0.nScreenX;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fY = (float)gnWindowHeight - (float)__frame0.nScreenY;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fU = __frame0.sSprite.fS0;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fV = __frame0.sSprite.fT0;
+    gaSpriteQuadVertices[0].fX = (float)__frame0.nScreenX;
+    gaSpriteQuadVertices[0].fY = (float)gnWindowHeight - (float)__frame0.nScreenY;
+    gaSpriteQuadVertices[0].fU = __frame0.sSprite.fS0;
+    gaSpriteQuadVertices[0].fV = __frame0.sSprite.fT0;
     OGL_AdjustPerspectivePosition(nWorldX, nWorldY, 0, &__frame0.nScreenX, &__frame0.nScreenY);
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fX = (float)__frame0.nScreenX;
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fY = (float)*pnScreenHeight - (float)__frame0.nScreenY;
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fU = __frame0.sSprite.fS0;
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fV = __frame0.sSprite.fT1;
+    gaSpriteQuadVertices[1].fX = (float)__frame0.nScreenX;
+    gaSpriteQuadVertices[1].fY = (float)*pnScreenHeight - (float)__frame0.nScreenY;
+    gaSpriteQuadVertices[1].fU = __frame0.sSprite.fS0;
+    gaSpriteQuadVertices[1].fV = __frame0.sSprite.fT1;
     nWorldY += nSize * -0x800;
     nWorldX = nSize * 0x800 + nWorldX;
     OGL_AdjustPerspectivePosition(nWorldX, nWorldY, 0, &__frame0.nScreenX, &__frame0.nScreenY);
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fX = (float)__frame0.nScreenX;
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fY = (float)*pnScreenHeight - (float)__frame0.nScreenY;
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fU = __frame0.sSprite.fS1;
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fV = __frame0.sSprite.fT1;
+    gaSpriteQuadVertices[2].fX = (float)__frame0.nScreenX;
+    gaSpriteQuadVertices[2].fY = (float)*pnScreenHeight - (float)__frame0.nScreenY;
+    gaSpriteQuadVertices[2].fU = __frame0.sSprite.fS1;
+    gaSpriteQuadVertices[2].fV = __frame0.sSprite.fT1;
     OGL_AdjustPerspectivePosition(nWorldX + nValue * -0x1000, nWorldY + nValue * -0x1000, 0, &__frame0.nScreenX, &__frame0.nScreenY);
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fX = (float)__frame0.nScreenX;
+    gaSpriteQuadVertices[3].fX = (float)__frame0.nScreenX;
     nSize = *pnScreenHeight;
     fValue = (float)nSize - (float)__frame0.nScreenY;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fU = __frame0.sSprite.fS1;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fV = __frame0.sSprite.fT0;
+    gaSpriteQuadVertices[3].fU = __frame0.sSprite.fS1;
+    gaSpriteQuadVertices[3].fV = __frame0.sSprite.fT0;
     nValue = 4;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fY = fValue;
+    gaSpriteQuadVertices[3].fY = fValue;
     if (nScreenMode == 2) {
       do {
-        D2OGLVertexStrc_ARRAY_00552bcc[-nValue + 4].fX += 160.0;
+        gaSpriteQuadVertices[-nValue + 4].fX += 160.0;
         nValue--;
       } while (nValue);
     } else if (nScreenMode == 1) {
       do {
-        D2OGLVertexStrc_ARRAY_00552bcc[-nValue + 4].fX += -160.0;
+        gaSpriteQuadVertices[-nValue + 4].fX += -160.0;
         nValue--;
       } while (nValue);
     }
 
     nSize += -0x2f;
     nValue = gnWindowWidth;
-    if (!(0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[0].fX && D2OGLVertexStrc_ARRAY_00552bcc[0].fX < (float)nValue && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[0].fY && D2OGLVertexStrc_ARRAY_00552bcc[0].fY < (float)nSize || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[1].fX && D2OGLVertexStrc_ARRAY_00552bcc[1].fX < (float)nValue && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[1].fY && D2OGLVertexStrc_ARRAY_00552bcc[1].fY < (float)nSize || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[2].fX && D2OGLVertexStrc_ARRAY_00552bcc[2].fX < (float)nValue && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[2].fY && D2OGLVertexStrc_ARRAY_00552bcc[2].fY < (float)nSize || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[3].fX && D2OGLVertexStrc_ARRAY_00552bcc[3].fX < (float)nValue && 0.0 <= fValue && fValue < (float)nSize)) {
+    if (!(0.0 <= gaSpriteQuadVertices[0].fX && gaSpriteQuadVertices[0].fX < (float)nValue && 0.0 <= gaSpriteQuadVertices[0].fY && gaSpriteQuadVertices[0].fY < (float)nSize || 0.0 <= gaSpriteQuadVertices[1].fX && gaSpriteQuadVertices[1].fX < (float)nValue && 0.0 <= gaSpriteQuadVertices[1].fY && gaSpriteQuadVertices[1].fY < (float)nSize || 0.0 <= gaSpriteQuadVertices[2].fX && gaSpriteQuadVertices[2].fX < (float)nValue && 0.0 <= gaSpriteQuadVertices[2].fY && gaSpriteQuadVertices[2].fY < (float)nSize || 0.0 <= gaSpriteQuadVertices[3].fX && gaSpriteQuadVertices[3].fX < (float)nValue && 0.0 <= fValue && fValue < (float)nSize)) {
       return;
     }
 
@@ -247,35 +247,35 @@ void OGL_DrawPerspectiveImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGam
 
     nAlpha = OGL_SetDrawMode(nDrawMode);
     OGL_SetColorCombine(1);
-    OGL_ApplyColorLighting(D2OGLVertexStrc_ARRAY_00552bcc, (D2GfxLightStrc)dwGamma);
-    D2OGLVertexStrc_ARRAY_00552bcc[0].nAlpha = nAlpha;
-    glColor4ubv(&D2OGLVertexStrc_ARRAY_00552bcc[0].nRed);
+    OGL_ApplyColorLighting(gaSpriteQuadVertices, (D2GfxLightStrc)dwGamma);
+    gaSpriteQuadVertices[0].nAlpha = nAlpha;
+    glColor4ubv(&gaSpriteQuadVertices[0].nRed);
     if (!gbRectangleTextures) {
       glBegin(6);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fU, D2OGLVertexStrc_ARRAY_00552bcc[0].fV);
-      glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fX, D2OGLVertexStrc_ARRAY_00552bcc[0].fY);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fU, D2OGLVertexStrc_ARRAY_00552bcc[1].fV);
-      glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fX, D2OGLVertexStrc_ARRAY_00552bcc[1].fY);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fU, D2OGLVertexStrc_ARRAY_00552bcc[2].fV);
-      glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fX, D2OGLVertexStrc_ARRAY_00552bcc[2].fY);
-      fValue = D2OGLVertexStrc_ARRAY_00552bcc[3].fU;
-      fTexV = D2OGLVertexStrc_ARRAY_00552bcc[3].fV;
+      glTexCoord2f(gaSpriteQuadVertices[0].fU, gaSpriteQuadVertices[0].fV);
+      glVertex2f(gaSpriteQuadVertices[0].fX, gaSpriteQuadVertices[0].fY);
+      glTexCoord2f(gaSpriteQuadVertices[1].fU, gaSpriteQuadVertices[1].fV);
+      glVertex2f(gaSpriteQuadVertices[1].fX, gaSpriteQuadVertices[1].fY);
+      glTexCoord2f(gaSpriteQuadVertices[2].fU, gaSpriteQuadVertices[2].fV);
+      glVertex2f(gaSpriteQuadVertices[2].fX, gaSpriteQuadVertices[2].fY);
+      fValue = gaSpriteQuadVertices[3].fU;
+      fTexV = gaSpriteQuadVertices[3].fV;
     } else {
       fTexV = (float)__frame0.sSprite.nTexHeight;
       fValue = (float)__frame0.sSprite.nTexWidth;
       glBegin(6);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fU * fValue, D2OGLVertexStrc_ARRAY_00552bcc[0].fV * fTexV);
-      glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fX, D2OGLVertexStrc_ARRAY_00552bcc[0].fY);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fU * fValue, D2OGLVertexStrc_ARRAY_00552bcc[1].fV * fTexV);
-      glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fX, D2OGLVertexStrc_ARRAY_00552bcc[1].fY);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fU * fValue, D2OGLVertexStrc_ARRAY_00552bcc[2].fV * fTexV);
-      glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fX, D2OGLVertexStrc_ARRAY_00552bcc[2].fY);
-      fValue *= D2OGLVertexStrc_ARRAY_00552bcc[3].fU;
-      fTexV *= D2OGLVertexStrc_ARRAY_00552bcc[3].fV;
+      glTexCoord2f(gaSpriteQuadVertices[0].fU * fValue, gaSpriteQuadVertices[0].fV * fTexV);
+      glVertex2f(gaSpriteQuadVertices[0].fX, gaSpriteQuadVertices[0].fY);
+      glTexCoord2f(gaSpriteQuadVertices[1].fU * fValue, gaSpriteQuadVertices[1].fV * fTexV);
+      glVertex2f(gaSpriteQuadVertices[1].fX, gaSpriteQuadVertices[1].fY);
+      glTexCoord2f(gaSpriteQuadVertices[2].fU * fValue, gaSpriteQuadVertices[2].fV * fTexV);
+      glVertex2f(gaSpriteQuadVertices[2].fX, gaSpriteQuadVertices[2].fY);
+      fValue *= gaSpriteQuadVertices[3].fU;
+      fTexV *= gaSpriteQuadVertices[3].fV;
     }
 
     glTexCoord2f(fValue, fTexV);
-    glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[3].fX, D2OGLVertexStrc_ARRAY_00552bcc[3].fY);
+    glVertex2f(gaSpriteQuadVertices[3].fX, gaSpriteQuadVertices[3].fY);
     glEnd();
 }
 
@@ -576,17 +576,17 @@ static void OGL_DrawPalettedQuad(D2OGLSpriteStrc * pSprite, int nX, int nY, DWOR
     int nValue;
     OGL_SetColorCombine(1);
     if (!bUseColorIndex && !nColorIndex) {
-      OGL_ApplyColorLighting(D2OGLVertexStrc_ARRAY_00552bcc, (D2GfxLightStrc)dwGamma);
+      OGL_ApplyColorLighting(gaSpriteQuadVertices, (D2GfxLightStrc)dwGamma);
     } else {
       uint8_t* pPaletteTable;
       nHeight = nColorIndex * 3;
       pPaletteTable = gptPalTables[0x45];
-      D2OGLVertexStrc_ARRAY_00552bcc[0].nBlue = pPaletteTable[nHeight + 2];
-      D2OGLVertexStrc_ARRAY_00552bcc[0].nRed = pPaletteTable[nHeight];
-      D2OGLVertexStrc_ARRAY_00552bcc[0].nGreen = pPaletteTable[nHeight + 1];
+      gaSpriteQuadVertices[0].nBlue = pPaletteTable[nHeight + 2];
+      gaSpriteQuadVertices[0].nRed = pPaletteTable[nHeight];
+      gaSpriteQuadVertices[0].nGreen = pPaletteTable[nHeight + 1];
     }
 
-    D2OGLVertexStrc_ARRAY_00552bcc[0].nAlpha = nAlpha;
+    gaSpriteQuadVertices[0].nAlpha = nAlpha;
     int nOffsetX = pSprite->nOffsetX;
     float fT1 = pSprite->fT1;
     float fT0 = pSprite->fT0;
@@ -608,11 +608,11 @@ static void OGL_DrawPalettedQuad(D2OGLSpriteStrc * pSprite, int nX, int nY, DWOR
     }
 
     float fTop = (float)(nTop + nY);
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fX = (float)(nOffsetX + nX);
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fX = (float)(nOffsetX + nX + nQuadWidth);
+    gaSpriteQuadVertices[0].fX = (float)(nOffsetX + nX);
+    gaSpriteQuadVertices[2].fX = (float)(nOffsetX + nX + nQuadWidth);
     if (!gbRectangleTextures) {
       nValue = gnWindowHeight;
-      D2OGLVertexStrc_ARRAY_00552bcc[1].fU = fS0;
+      gaSpriteQuadVertices[1].fU = fS0;
     } else {
       if (!nTexWidth) {
         nTexHeight = pSprite->nTexHeight;
@@ -625,32 +625,32 @@ static void OGL_DrawPalettedQuad(D2OGLSpriteStrc * pSprite, int nX, int nY, DWOR
       fT0 *= (float)nTexHeight;
       fT1 *= (float)nTexHeight;
       fS1 *= (float)nTexWidth;
-      D2OGLVertexStrc_ARRAY_00552bcc[1].fU = fS0 * (float)nTexWidth;
+      gaSpriteQuadVertices[1].fU = fS0 * (float)nTexWidth;
     }
 
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fY = (float)nValue - (float)(nTop + nY + nHeight);
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fY = (float)nValue - fTop;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fY = (float)nValue - fTop;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fU = D2OGLVertexStrc_ARRAY_00552bcc[1].fU;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fV = fT0;
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fX = D2OGLVertexStrc_ARRAY_00552bcc[0].fX;
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fY = D2OGLVertexStrc_ARRAY_00552bcc[2].fY;
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fV = fT1;
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fU = fS1;
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fV = fT1;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fX = D2OGLVertexStrc_ARRAY_00552bcc[2].fX;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fU = fS1;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fV = fT0;
-    glColor4ubv(&D2OGLVertexStrc_ARRAY_00552bcc[0].nRed);
+    gaSpriteQuadVertices[2].fY = (float)nValue - (float)(nTop + nY + nHeight);
+    gaSpriteQuadVertices[0].fY = (float)nValue - fTop;
+    gaSpriteQuadVertices[3].fY = (float)nValue - fTop;
+    gaSpriteQuadVertices[0].fU = gaSpriteQuadVertices[1].fU;
+    gaSpriteQuadVertices[0].fV = fT0;
+    gaSpriteQuadVertices[1].fX = gaSpriteQuadVertices[0].fX;
+    gaSpriteQuadVertices[1].fY = gaSpriteQuadVertices[2].fY;
+    gaSpriteQuadVertices[1].fV = fT1;
+    gaSpriteQuadVertices[2].fU = fS1;
+    gaSpriteQuadVertices[2].fV = fT1;
+    gaSpriteQuadVertices[3].fX = gaSpriteQuadVertices[2].fX;
+    gaSpriteQuadVertices[3].fU = fS1;
+    gaSpriteQuadVertices[3].fV = fT0;
+    glColor4ubv(&gaSpriteQuadVertices[0].nRed);
     glBegin(6);
-    glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fU, D2OGLVertexStrc_ARRAY_00552bcc[0].fV);
-    glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fX, D2OGLVertexStrc_ARRAY_00552bcc[0].fY);
-    glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fU, D2OGLVertexStrc_ARRAY_00552bcc[1].fV);
-    glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fX, D2OGLVertexStrc_ARRAY_00552bcc[1].fY);
-    glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fU, D2OGLVertexStrc_ARRAY_00552bcc[2].fV);
-    glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fX, D2OGLVertexStrc_ARRAY_00552bcc[2].fY);
-    glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[3].fU, D2OGLVertexStrc_ARRAY_00552bcc[3].fV);
-    glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[3].fX, D2OGLVertexStrc_ARRAY_00552bcc[3].fY);
+    glTexCoord2f(gaSpriteQuadVertices[0].fU, gaSpriteQuadVertices[0].fV);
+    glVertex2f(gaSpriteQuadVertices[0].fX, gaSpriteQuadVertices[0].fY);
+    glTexCoord2f(gaSpriteQuadVertices[1].fU, gaSpriteQuadVertices[1].fV);
+    glVertex2f(gaSpriteQuadVertices[1].fX, gaSpriteQuadVertices[1].fY);
+    glTexCoord2f(gaSpriteQuadVertices[2].fU, gaSpriteQuadVertices[2].fV);
+    glVertex2f(gaSpriteQuadVertices[2].fX, gaSpriteQuadVertices[2].fY);
+    glTexCoord2f(gaSpriteQuadVertices[3].fU, gaSpriteQuadVertices[3].fV);
+    glVertex2f(gaSpriteQuadVertices[3].fX, gaSpriteQuadVertices[3].fY);
     glEnd();
 }
 
@@ -861,44 +861,44 @@ void OGL_DrawShadow(D2GfxDataStrc * pData, int nX, int nY) {
     fTop = (float)(nPosY + nY);
     if (!gbRectangleTextures) {
       nValue = gnWindowHeight;
-      D2OGLVertexStrc_ARRAY_00552bcc[1].fU = sSprite.fS0;
+      gaSpriteQuadVertices[1].fU = sSprite.fS0;
     } else {
       nValue = gnWindowHeight;
-      D2OGLVertexStrc_ARRAY_00552bcc[1].fU = sSprite.fS0 * (float)sSprite.nTexWidth;
+      gaSpriteQuadVertices[1].fU = sSprite.fS0 * (float)sSprite.nTexWidth;
       sSprite.fT0 *= (float)sSprite.nTexHeight;
       sSprite.fT1 *= (float)sSprite.nTexHeight;
       sSprite.fS1 *= (float)sSprite.nTexWidth;
     }
 
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fY = (float)nValue - (float)(nPosY + nY + nHalfHeight);
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fX = (float)nPosX;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fY = (float)nValue - fTop;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fX = (float)(nPosX - nHalfHeight);
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fX = (float)(nWidth + nPosX);
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fX = (float)(nWidth + nPosX - nHalfHeight);
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fY = (float)nValue - fTop;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].nRed = '\0';
-    D2OGLVertexStrc_ARRAY_00552bcc[0].nGreen = '\0';
-    D2OGLVertexStrc_ARRAY_00552bcc[0].nBlue = '\0';
-    D2OGLVertexStrc_ARRAY_00552bcc[0].nAlpha = nAlpha;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fU = D2OGLVertexStrc_ARRAY_00552bcc[1].fU;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fV = sSprite.fT0;
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fY = D2OGLVertexStrc_ARRAY_00552bcc[2].fY;
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fV = sSprite.fT1;
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fU = sSprite.fS1;
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fV = sSprite.fT1;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fU = sSprite.fS1;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fV = sSprite.fT0;
-    glColor4ubv(&D2OGLVertexStrc_ARRAY_00552bcc[0].nRed);
+    gaSpriteQuadVertices[2].fY = (float)nValue - (float)(nPosY + nY + nHalfHeight);
+    gaSpriteQuadVertices[1].fX = (float)nPosX;
+    gaSpriteQuadVertices[0].fY = (float)nValue - fTop;
+    gaSpriteQuadVertices[0].fX = (float)(nPosX - nHalfHeight);
+    gaSpriteQuadVertices[2].fX = (float)(nWidth + nPosX);
+    gaSpriteQuadVertices[3].fX = (float)(nWidth + nPosX - nHalfHeight);
+    gaSpriteQuadVertices[3].fY = (float)nValue - fTop;
+    gaSpriteQuadVertices[0].nRed = '\0';
+    gaSpriteQuadVertices[0].nGreen = '\0';
+    gaSpriteQuadVertices[0].nBlue = '\0';
+    gaSpriteQuadVertices[0].nAlpha = nAlpha;
+    gaSpriteQuadVertices[0].fU = gaSpriteQuadVertices[1].fU;
+    gaSpriteQuadVertices[0].fV = sSprite.fT0;
+    gaSpriteQuadVertices[1].fY = gaSpriteQuadVertices[2].fY;
+    gaSpriteQuadVertices[1].fV = sSprite.fT1;
+    gaSpriteQuadVertices[2].fU = sSprite.fS1;
+    gaSpriteQuadVertices[2].fV = sSprite.fT1;
+    gaSpriteQuadVertices[3].fU = sSprite.fS1;
+    gaSpriteQuadVertices[3].fV = sSprite.fT0;
+    glColor4ubv(&gaSpriteQuadVertices[0].nRed);
     glBegin(6);
-    glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fU, D2OGLVertexStrc_ARRAY_00552bcc[0].fV);
-    glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fX, D2OGLVertexStrc_ARRAY_00552bcc[0].fY);
-    glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fU, D2OGLVertexStrc_ARRAY_00552bcc[1].fV);
-    glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fX, D2OGLVertexStrc_ARRAY_00552bcc[1].fY);
-    glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fU, D2OGLVertexStrc_ARRAY_00552bcc[2].fV);
-    glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fX, D2OGLVertexStrc_ARRAY_00552bcc[2].fY);
-    glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[3].fU, D2OGLVertexStrc_ARRAY_00552bcc[3].fV);
-    glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[3].fX, D2OGLVertexStrc_ARRAY_00552bcc[3].fY);
+    glTexCoord2f(gaSpriteQuadVertices[0].fU, gaSpriteQuadVertices[0].fV);
+    glVertex2f(gaSpriteQuadVertices[0].fX, gaSpriteQuadVertices[0].fY);
+    glTexCoord2f(gaSpriteQuadVertices[1].fU, gaSpriteQuadVertices[1].fV);
+    glVertex2f(gaSpriteQuadVertices[1].fX, gaSpriteQuadVertices[1].fY);
+    glTexCoord2f(gaSpriteQuadVertices[2].fU, gaSpriteQuadVertices[2].fV);
+    glVertex2f(gaSpriteQuadVertices[2].fX, gaSpriteQuadVertices[2].fY);
+    glTexCoord2f(gaSpriteQuadVertices[3].fU, gaSpriteQuadVertices[3].fV);
+    glVertex2f(gaSpriteQuadVertices[3].fX, gaSpriteQuadVertices[3].fY);
     glEnd();
 }
 
