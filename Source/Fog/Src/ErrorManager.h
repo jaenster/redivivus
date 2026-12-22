@@ -164,7 +164,7 @@ BOOL __fastcall CheckErrorDuringError(char * szText, int32_t nLine, char * szRea
 void UnrecoverableInternalErrorAssertionFailure(char * szUnused, int32_t nAddress, int32_t nLine);
 void UnrecoverableInternalErrorWarning(char * szUnused, int32_t nAddress, int32_t nLine);
 void DeadlockedThread(DWORD pThread, int32_t nTicks);
-void UnrecoverableInternalErrorAny(eFOG_ErrorType eErrorType, uint32_t dwParam, int32_t nAddress, int32_t nLine);
+void UnrecoverableInternalErrorAny(eFOG_ErrorType eErrorType, uint32_t dwUnused, int32_t nAddress, int32_t nLine);
 // Displays an unrecoverable error message box and logs to file. Formats the error message via vsnprintf with varargs, optionally prepends file/line info if provided, constructs a "Diablo II Error" title, and shows MessageBoxA with MB_ICONEXCLAMATION. Logs the full error message to the error log before displaying. Uses three buffers: 4096 bytes for vsnprintf formatting, 4096 bytes for final message (with file/line), and 256 bytes for the title string.
 // EDI is not an argument: saved at 00408b40 PUSH EDI, then loaded from [EBP+0xc].
 void __fastcall ShowUnrecoverableErrorDialog(int32_t eErrorType, char * szText, int nLine, char * szSourceFile, va_list vaArgs);

@@ -62,7 +62,7 @@ void __fastcall LogStackTrace(DWORD dwThreadId, void * pContext, fnCrashOutputLi
       pFrame->dw08 = 0;
       pFrame->dw0C = 0;
       pFrame->b10 = 0;
-      memset(pFrame->a14, 0, sizeof(pFrame->a14));
+      memset(pFrame->unk14, 0, sizeof(pFrame->unk14));
       pFrame++;
       nFrameCountClamped--;
     } while (nFrameCountClamped >= 0);

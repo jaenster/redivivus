@@ -111,21 +111,21 @@ uint32_t __stdcall EvaluateCalcExpression(uint32_t * pFormula, int nFormulaSize,
             }
             int nArgCount = pFunctionArray[nIndex].nArgCount;
             if (nArgCount == 3) {
-              int nArg3 = PopValue(&tStack);
-              int nArg2 = PopValue(&tStack);
-              int nArg1 = PopValue(&tStack);
-              PushValue(&tStack, pFunctionArray[nIndex].pfnMethod(nArg1, nArg2, nArg3, pContext));
+              int nRightOperand = PopValue(&tStack);
+              int nMiddleOperand = PopValue(&tStack);
+              int nLeftOperand = PopValue(&tStack);
+              PushValue(&tStack, pFunctionArray[nIndex].pfnMethod(nLeftOperand, nMiddleOperand, nRightOperand, pContext));
               break;
             }
             if (nArgCount == 2) {
-              int nArg2 = PopValue(&tStack);
-              int nArg1 = PopValue(&tStack);
-              PushValue(&tStack, pFunctionArray[nIndex].pfnMethod(nArg1, nArg2, 0, pContext));
+              int nRightOperand = PopValue(&tStack);
+              int nLeftOperand = PopValue(&tStack);
+              PushValue(&tStack, pFunctionArray[nIndex].pfnMethod(nLeftOperand, nRightOperand, 0, pContext));
               break;
             }
             if (nArgCount == 1) {
-              int nArg1 = PopValue(&tStack);
-              PushValue(&tStack, pFunctionArray[nIndex].pfnMethod(nArg1, 0, 0, pContext));
+              int nOperand = PopValue(&tStack);
+              PushValue(&tStack, pFunctionArray[nIndex].pfnMethod(nOperand, 0, 0, pContext));
               break;
             }
             if (nArgCount == 0) {

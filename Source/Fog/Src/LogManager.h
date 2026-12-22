@@ -31,7 +31,7 @@ struct D2HighResTimestampStrc {
     D2HighResTimestampStrc() = default;
     D2HighResTimestampStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2HighResTimestampStrc(uint32_t a0, DWORD a1) : nSeconds(a0), dwTick(a1) {}
+    D2HighResTimestampStrc(uint32_t dwSeconds, DWORD dwTickCount) : nSeconds(dwSeconds), dwTick(dwTickCount) {}
 
     /* 0x00 */ uint32_t nSeconds; // _time32(NULL) at the refresh
     /* 0x04 */ DWORD dwTick; // GetTickCount() at the same refresh
@@ -70,7 +70,7 @@ uint32_t __stdcall GetCpuVersionInfo();
 uint32_t __stdcall GetCpuBrandId();
 uint32_t __fastcall DispatchCpuidCall(int32_t nLeaf);
 void __stdcall LogCpuInfo();
-uint32_t Unknown2(uint32_t dwParam1, uint32_t dwParam2);
+uint32_t Unknown2(uint32_t dwUnused, uint32_t dwValue);
 void __stdcall UnwindDestructor();
 int __fastcall Unknown1(int nBase);
 void __fastcall InitLogFilePathPointers(uint8_t * * pPathPtrArray, uint32_t nCount);

@@ -232,7 +232,7 @@ void __stdcall FreeTxtLink(D2TxtLinkStrc * pTxtLink) {
 }
 
 // 1.14d mac: 002f256e
-int32_t __stdcall GetClassIdFromName(D2TxtLinkStrc * pTxtLink, uint32_t pItemsTxt, uint32_t dwParam3) {
+int32_t __stdcall GetClassIdFromName(D2TxtLinkStrc * pTxtLink, uint32_t pItemsTxt, uint32_t dwUnused) {
     int nLow = 0;
     int nHigh = pTxtLink->nRecords;
     D2TxtLinkSub0x08Strc* pEntries = pTxtLink->pTxtLinkSub0x08;
@@ -356,7 +356,7 @@ char * __fastcall GetRecordField(D2TxtLinkNodeStrc * pClientSideData, int nLinkI
     return nSearchResult;
 }
 
-char * __stdcall ParseIntField(D2TxtLinkStrc * pTxtLink, int nLinkIndex, int nParam2) {
+char * __stdcall ParseIntField(D2TxtLinkStrc * pTxtLink, int nLinkIndex, int bReturnNotFoundString) {
     char* pRecord = gnExcelRecordFieldNotFound;
     if (!(pTxtLink && nLinkIndex >= 0 && nLinkIndex < pTxtLink->nRecords)) {
       return pRecord;
@@ -364,7 +364,7 @@ char * __stdcall ParseIntField(D2TxtLinkStrc * pTxtLink, int nLinkIndex, int nPa
 
     {
       pRecord = GetRecordField(pTxtLink->pTxtLinkNode, nLinkIndex);
-      if ((!pRecord || pRecord == gnExcelRecordFieldNotFound) && nParam2) {
+      if ((!pRecord || pRecord == gnExcelRecordFieldNotFound) && bReturnNotFoundString) {
         return gnExcelRecordFieldNotFound;
       }
     }
@@ -372,7 +372,7 @@ char * __stdcall ParseIntField(D2TxtLinkStrc * pTxtLink, int nLinkIndex, int nPa
 }
 
 // 1.14d mac: 002f25b2
-int32_t __stdcall GetLinkNodeIndex(D2TxtLinkStrc * pLink, char * szItemCode, uint32_t dwParam3) {
+int32_t __stdcall GetLinkNodeIndex(D2TxtLinkStrc * pLink, char * szItemCode, uint32_t dwUnused) {
     int nCmpResult;
     int32_t nFoundIndex;
     uint8_t szUpperItemCode[32];

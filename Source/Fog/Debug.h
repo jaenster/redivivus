@@ -95,7 +95,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CrashFrameStrc {
     /* 0x11 */ uint8_t field_0x11;
     /* 0x12 */ uint8_t field_0x12;
     /* 0x13 */ uint8_t field_0x13;
-    /* 0x14 */ uintptr_t a14[4];
+    /* 0x14 */ uintptr_t unk14[4];
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2CrashFrameStrc

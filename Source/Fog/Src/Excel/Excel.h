@@ -57,10 +57,10 @@ uint32_t __stdcall GetLinesCountFromBinFieldExcel(struct D2BinFieldExcelStrc * p
 struct D2TxtLinkStrc * __stdcall CreateTxtLinkStrc(char * szFile, int nLine);
 // @sourcefile .\Src\Excel\Excel.cpp
 void __stdcall FreeTxtLink(struct D2TxtLinkStrc * pTxtLink);
-int32_t __stdcall GetClassIdFromName(struct D2TxtLinkStrc * pTxtLink, uint32_t pItemsTxt, uint32_t dwParam3);
+int32_t __stdcall GetClassIdFromName(struct D2TxtLinkStrc * pTxtLink, uint32_t pItemsTxt, uint32_t dwUnused);
 BOOL __stdcall GetTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, int nRecordId, char * pResult);
 uint32_t __stdcall AddTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, uint32_t nItemCode);
-int32_t __stdcall GetLinkNodeIndex(struct D2TxtLinkStrc * pLink, char * szItemCode, uint32_t dwParam3);
+int32_t __stdcall GetLinkNodeIndex(struct D2TxtLinkStrc * pLink, char * szItemCode, uint32_t dwUnused);
 // @sourcefile .\Src\Excel\Excel.cpp
 int __stdcall ParseStringField(struct D2TxtLinkStrc * pTxtLink, char * szText);
 // @sourcefile .\Src\Excel\Excel.cpp
@@ -75,7 +75,7 @@ int __stdcall FOG_ParseBinField_PhaseSlot();
 // @sourcefile .\Src\Excel\Excel.cpp
 void __fastcall FreeTxtLinkNode(struct D2TxtLinkNodeStrc * pTxtLinkNode);
 char * __fastcall GetRecordField(struct D2TxtLinkNodeStrc * pClientSideData, int nLinkIndex);
-char * __stdcall ParseIntField(struct D2TxtLinkStrc * pTxtLink, int nLinkIndex, int nParam2);
+char * __stdcall ParseIntField(struct D2TxtLinkStrc * pTxtLink, int nLinkIndex, int bReturnNotFoundString);
 int __fastcall ParseTxtLink(struct D2TxtLinkStrc * pTxtLink, char * szText);
 #endif // D2_MODULE_Fog
 // 1 internal function (defined in .cpp)

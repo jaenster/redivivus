@@ -77,7 +77,7 @@ typedef void (__fastcall *fpD2QServerLineHook)(uint32_t nIpAddress, char * szFil
 #endif
 #ifndef RECON_FPTD_fpD2QServerPacketClassifier
 #define RECON_FPTD_fpD2QServerPacketClassifier
-typedef int32_t (__fastcall *fpD2QServerPacketClassifier)(uint8_t * pbPacket, size_t nSize, uint32_t * pnPacketSize, int * pnUnknown, int * pnPacketClass, int * pnTimeoutMs, uint32_t dwArg1, uint32_t dwArg2, uint32_t nParam);
+typedef int32_t (__fastcall *fpD2QServerPacketClassifier)(uint8_t * pbPacket, size_t nSize, uint32_t * pnPacketSize, int * pnUnknown, int * pnPacketClass, int * pnTimeoutMs, uint32_t dwClientToken, uint32_t dwServerToken, uint32_t dwClientIpAddress);
 #endif
 #ifndef RECON_FPTD_fpD2QServerSinglePlayerSendHook
 #define RECON_FPTD_fpD2QServerSinglePlayerSendHook
@@ -171,7 +171,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CrashFrameStrc {
     /* 0x11 */ uint8_t field_0x11;
     /* 0x12 */ uint8_t field_0x12;
     /* 0x13 */ uint8_t field_0x13;
-    /* 0x14 */ uintptr_t a14[4];
+    /* 0x14 */ uintptr_t unk14[4];
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2CrashFrameStrc
 #ifndef D2_DEFINED_D2CrashReportStrc
@@ -228,7 +228,7 @@ struct D2HighResTimestampStrc {
     D2HighResTimestampStrc() = default;
     D2HighResTimestampStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2HighResTimestampStrc(uint32_t a0, DWORD a1) : nSeconds(a0), dwTick(a1) {}
+    D2HighResTimestampStrc(uint32_t dwSeconds, DWORD dwTickCount) : nSeconds(dwSeconds), dwTick(dwTickCount) {}
 
     /* 0x00 */ uint32_t nSeconds; // _time32(NULL) at the refresh
     /* 0x04 */ DWORD dwTick; // GetTickCount() at the same refresh
@@ -777,8 +777,8 @@ void __stdcall SetPerIpConnectionLimit(struct D2QServerStrc * pQServer, int nPer
 DWORD __stdcall WaitForEmptyEvent(struct D2QServerStrc * pQServer, DWORD dwTimeoutMs);
 int __stdcall DequeueModePacket(struct D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t nSize);
 // Variant of WaitForEmptyEvent 006be4e0 with the same parameter list (D2QServerStrc*, DWORD). It handles pQServer->bUseNtLocalMode by calling
-// QServerNT::PumpIoCompletionQueues(pQServer, dwParam) instead of bailing out, and it narrows
-// the result to BOOL - (WaitForSingleObject(hEmptyEvent, dwParam) == WAIT_OBJECT_0).
+// QServerNT::PumpIoCompletionQueues(pQServer, dwTimeoutMs) instead of bailing out, and it narrows
+// the result to BOOL - (WaitForSingleObject(hEmptyEvent, dwTimeoutMs) == WAIT_OBJECT_0).
 // Sole caller is D2Game::Game::Server::WaitForEmptyEvent2 @0052b6d0.
 // 006be4e0 returns 0 outright in NT-local mode and passes the raw DWORD wait result through;
 // its caller is D2Game::Game::Server::WaitForEmptyEvent @0052b1f0.
@@ -797,12 +797,12 @@ void __stdcall SetHackMode(struct D2QServerStrc * pQServer, BOOL bUseQServerHack
 // The body here is RET 0x4 (bytes c2 04 00) - a __stdcall
 // no-op that pops one dword of arguments. Sole caller is D2Game::Game::Server::Unknown7
 // @0052b6f0. The name states the stack cleanup, which is the only recoverable fact.
-void __stdcall Unknown3(struct D2QServerStrc * dwArg1);
+void __stdcall Unknown3(struct D2QServerStrc * pQServer);
 // The body here is RET 0x8 (bytes c2 08 00) - a __stdcall
 // no-op that pops two dwords of arguments. Sole caller is D2Game::Game::Server::Unknown7
 // @0052b700, itself the two-argument member of that (legal, arity-distinct) overload pair.
 // The name states the stack cleanup, which is the only recoverable fact.
-void __stdcall Unknown6(struct D2QServerStrc * dwArg1, uint32_t dwArg2);
+void __stdcall Unknown6(struct D2QServerStrc * pQServer, uint32_t dwUnused);
 // Adds a token-filter entry (expected masked token + mask-table index) to QServer's game-token filter table.
 void __fastcall AddGameTokenFilter(struct D2QServerStrc * pQServer, uint32_t nMaskTableIndex, uint32_t nExpectedMaskedToken);
 int __fastcall MatchesGameTokenFilterThunk(struct D2QServerStrc * pQServer, uint32_t nValue);
@@ -860,7 +860,7 @@ void __fastcall InitDataArray(struct D2DataArrayStrc * pDataArray);
 uint32_t __fastcall GetMissileField(struct D2DataArrayStrc * pMissilesTxt);
 void __fastcall CloseDataArray(struct D2DataArrayStrc * pDataArray);
 void __fastcall ArrayFreeAtIndex(struct D2DataArrayStrc * pDataArray, int nHandle);
-void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fParam, int nElementSize, int nCount, int nMaxValue);
+void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fLinearPercent, int nElementSize, int nCount, int nMaxValue);
 } // namespace Fog::Src::DataArrays
 namespace Fog::Src::ErrorManager {
 void __stdcall CrashGame();
@@ -882,10 +882,10 @@ uint32_t __stdcall GetLinesCountFromBinFieldExcel(struct D2BinFieldExcelStrc * p
 struct D2TxtLinkStrc * __stdcall CreateTxtLinkStrc(char * szFile, int nLine);
 // @sourcefile .\Src\Excel\Excel.cpp
 void __stdcall FreeTxtLink(struct D2TxtLinkStrc * pTxtLink);
-int32_t __stdcall GetClassIdFromName(struct D2TxtLinkStrc * pTxtLink, uint32_t pItemsTxt, uint32_t dwParam3);
+int32_t __stdcall GetClassIdFromName(struct D2TxtLinkStrc * pTxtLink, uint32_t pItemsTxt, uint32_t dwUnused);
 BOOL __stdcall GetTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, int nRecordId, char * pResult);
 uint32_t __stdcall AddTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, uint32_t nItemCode);
-int32_t __stdcall GetLinkNodeIndex(struct D2TxtLinkStrc * pLink, char * szItemCode, uint32_t dwParam3);
+int32_t __stdcall GetLinkNodeIndex(struct D2TxtLinkStrc * pLink, char * szItemCode, uint32_t dwUnused);
 // @sourcefile .\Src\Excel\Excel.cpp
 int __stdcall ParseStringField(struct D2TxtLinkStrc * pTxtLink, char * szText);
 // @sourcefile .\Src\Excel\Excel.cpp

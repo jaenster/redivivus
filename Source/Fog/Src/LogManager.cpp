@@ -704,8 +704,8 @@ BOOL __stdcall GetLoggerState() {
     return 0;
 }
 
-uint32_t Unknown2(uint32_t dwParam1, uint32_t dwParam2) {
-    return dwParam2;
+uint32_t Unknown2(uint32_t dwUnused, uint32_t dwValue) {
+    return dwValue;
 }
 
 void __stdcall UnwindDestructor() {

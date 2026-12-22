@@ -280,9 +280,9 @@ int __fastcall PollReadReady(D2NetDataStrc * pNetData) {
       pNetData->nWSALastError = nResult;
       pNetData->nError = 4;
     } else {
-      /* fd_set * param_2 for __WSAFDIsSet */ /* SOCKET param_1 for __WSAFDIsSet */ nResult = __WSAFDIsSet(pNetData->hSocket, &exceptFds);
+      nResult = __WSAFDIsSet(pNetData->hSocket, &exceptFds);
       if (!nResult) {
-        /* fd_set * param_2 for __WSAFDIsSet */ /* SOCKET param_1 for __WSAFDIsSet */ nResult = __WSAFDIsSet(pNetData->hSocket, &readFds);
+        nResult = __WSAFDIsSet(pNetData->hSocket, &readFds);
         if (nResult) {
           return 1;
         }
