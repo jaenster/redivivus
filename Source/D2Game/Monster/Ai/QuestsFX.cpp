@@ -257,7 +257,7 @@ static void __stdcall sQuestFxKillMonstersAroundBoss(::SGAMEDATA * pGame, D2Unit
     D2UnitFindDataStrc sUnitFindData;
     int32_t nPosX;
     int32_t nErrorLine;
-    D2UnitStrc* pUnit_00;
+    D2UnitStrc* pFoundUnit;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -295,23 +295,23 @@ static void __stdcall sQuestFxKillMonstersAroundBoss(::SGAMEDATA * pGame, D2Unit
       D2Common::Units::UnitFinds::InitUnitFindData(pGame->pMemoryPool, &sUnitFindData, pRoom, nPosX, nTargetPosY, nRadius, nullptr, &sUnitFindArg);
       D2Common::Units::UnitFinds::UnitFindCullRange(&sUnitFindData);
       for (nPosX = 0; nPosX < sUnitFindData.nCountedUnits; nPosX++) {
-        pUnit_00 = sUnitFindData.pUnitsArray->aFoundUnitsList[nPosX];
-        if (pUnit_00 && UnitGetType(pUnit_00) == UNIT_MONSTER) {
-          nErrorLine = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit_00);
+        pFoundUnit = sUnitFindData.pUnitsArray->aFoundUnitsList[nPosX];
+        if (pFoundUnit && UnitGetType(pFoundUnit) == UNIT_MONSTER) {
+          nErrorLine = D2Common::Stats::StatsEx::StatsGetAlignment(pFoundUnit);
           bIsNeutral = FALSE;
           if (!nErrorLine) {
             bIsNeutral = TRUE;
           }
           if (bUndeadOnly) {
-            bIsUndead = D2Common::Monsters::MONSTERS::IsMonsterUndead(pUnit_00);
+            bIsUndead = D2Common::Monsters::MONSTERS::IsMonsterUndead(pFoundUnit);
             if (!bIsUndead) {
               bIsNeutral = FALSE;
             }
           }
-          if (UnitGetClass(pUnit_00) != 0x14d && bIsNeutral) {
+          if (UnitGetClass(pFoundUnit) != 0x14d && bIsNeutral) {
             nRandDelay = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nMaxDelay - nMinDelay) + nMinDelay;
-            GAME::Event::SetEvent(pGame, pUnit_00, 7, pGame->dwGameFrame + nRandDelay, 0, 0);
-            Monsters::InitUmods(pGame, pUnit_00, 0x15, 0);
+            GAME::Event::SetEvent(pGame, pFoundUnit, 7, pGame->dwGameFrame + nRandDelay, 0, 0);
+            Monsters::InitUmods(pGame, pFoundUnit, 0x15, 0);
           }
         }
       }
@@ -383,8 +383,8 @@ void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2SkillArgStrc sSkillArg;
     int32_t nObjectClassId = 0x182;
     eD2UnitType eObjectUnitType = UNIT_OBJECT;
-    D2UnitStrc* pUnit_00 = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eObjectUnitType, nObjectClassId);
-    if (!pUnit_00) {
+    D2UnitStrc* pPentagram = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eObjectUnitType, nObjectClassId);
+    if (!pPentagram) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
     }
@@ -394,44 +394,44 @@ void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     sSkillArg.nMissileTxtNo = MISSILE_Orbmist;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
-    eObjectUnitType = UnitGetType(pUnit_00);
+    eObjectUnitType = UnitGetType(pPentagram);
     int nUnitXValue;
     if (eObjectUnitType == UNIT_OBJECT || (int)eObjectUnitType > 3 && (int)eObjectUnitType <= 5) {
-      nUnitXValue = pUnit_00->pPath.pStaticPath->nPosX;
-    } else if (pUnit_00->pPath.pDynamicPath) {
-      nUnitXValue = D2Common::PATH::DynamicPath::GetXPos(pUnit_00->pPath.pDynamicPath);
+      nUnitXValue = pPentagram->pPath.pStaticPath->nPosX;
+    } else if (pPentagram->pPath.pDynamicPath) {
+      nUnitXValue = D2Common::PATH::DynamicPath::GetXPos(pPentagram->pPath.pDynamicPath);
     } else {
       nUnitXValue = 0;
     }
 
     sSkillArg.nUnitX = nUnitXValue;
-    eObjectUnitType = UnitGetType(pUnit_00);
+    eObjectUnitType = UnitGetType(pPentagram);
     int nUnitYValue;
     if (eObjectUnitType == UNIT_OBJECT || (int)eObjectUnitType > 3 && (int)eObjectUnitType <= 5) {
-      nUnitYValue = pUnit_00->pPath.pStaticPath->nPosY;
-    } else if (pUnit_00->pPath.pDynamicPath) {
-      nUnitYValue = D2Common::PATH::DynamicPath::GetYPos(pUnit_00->pPath.pDynamicPath);
+      nUnitYValue = pPentagram->pPath.pStaticPath->nPosY;
+    } else if (pPentagram->pPath.pDynamicPath) {
+      nUnitYValue = D2Common::PATH::DynamicPath::GetYPos(pPentagram->pPath.pDynamicPath);
     } else {
       nUnitYValue = 0;
     }
 
     sSkillArg.nUnitY = nUnitYValue;
     sSkillArg.nSkillLevel = 1;
-    D2UnitStrc* pUnit_01 = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-    if (pUnit_01) {
+    D2UnitStrc* pOrb = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+    if (pOrb) {
       D2RoomStrc* pRoom;
-      D2Common::Units::Missile::SetTargetX(pUnit_01, GetGUIDInline(pUnit_00));
-      pRoom = D2Common::Units::UnitGetRoom(pUnit_00);
+      D2Common::Units::Missile::SetTargetX(pOrb, GetGUIDInline(pPentagram));
+      pRoom = D2Common::Units::UnitGetRoom(pPentagram);
       D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 0);
       return;
     }
-    if (UnitGetMode(pUnit_00) != Death) {
+    if (UnitGetMode(pPentagram) != Death) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit_00, 1);
+    D2Common::Units::ChangeAnimMode(pPentagram, 1);
     D2ObjectsTxt* pPentagramTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(0x182);
-    GAME::Event::SetEvent(pGame, pUnit_00, 1, (pPentagramTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
+    GAME::Event::SetEvent(pGame, pPentagram, 1, (pPentagramTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
 }
 
 void __fastcall QuestFxIzualDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {

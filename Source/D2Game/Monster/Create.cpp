@@ -541,7 +541,7 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
     int32_t eUpgradeSkill;
     eD2UnitType eUnitType;
     BOOL bMinionIsLeader;
-    int32_t nTmp;
+    int32_t bIsLeader;
     int32_t nPartySize = pGame->nClassId;
     D2MonStatsTxt* pMonStats = nPartySize >= 0 && nPartySize < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nPartySize : nullptr;
     if (!pMonStats) {
@@ -590,9 +590,9 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
       pSpawnedMinion = SpawnMonsterAtUnit(pGameInst, pUnit, (int)*(short int*)(pMonStats->Code + (nMinionTypeSlot * 2 + 0x16)), eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
       if (pSpawnedMinion && pMonStats->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
         bMinionIsLeader = 0;
-        nTmp = 0;
+        bIsLeader = 0;
         eUnitType = UNIT_MONSTER;
-        Ai::AiGeneral::AssignMinionOwner(pGameInst, pSpawnedMinion, D2Common::Units::GetGUID(pUnit), eUnitType, nTmp, bMinionIsLeader);
+        Ai::AiGeneral::AssignMinionOwner(pGameInst, pSpawnedMinion, D2Common::Units::GetGUID(pUnit), eUnitType, bIsLeader, bMinionIsLeader);
         Ai::AiGeneral::AddMinionToList(pGameInst, pUnit, pSpawnedMinion);
       }
 

@@ -795,12 +795,12 @@ void __fastcall ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGener
 // 1.14d mac: 0019f926
 void __fastcall ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pSavedAiGeneral = pAiParam->pMonsterAiGeneral;
-    int storedCommandArg1 = 0;
-    int storedCommandArg2 = 0;
+    int nAnchorX = 0;
+    int nAnchorY = 0;
     D2MonsterAiCmdStrc* pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (pInfernoCommand) {
-      storedCommandArg1 = pInfernoCommand->nCmdArg[1];
-      storedCommandArg2 = pInfernoCommand->nCmdArg[2];
+      nAnchorX = pInfernoCommand->nCmdArg[1];
+      nAnchorY = pInfernoCommand->nCmdArg[2];
     }
 
     BOOL currentInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
@@ -810,11 +810,11 @@ void __fastcall ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
     AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, pSavedAiGeneral->nFunctionId);
     pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
-    if (!pInfernoCommand && storedCommandArg1 && storedCommandArg2) {
+    if (!pInfernoCommand && nAnchorX && nAnchorY) {
       D2MonsterAiCmdStrc cmdArgs;
       cmdArgs.nCmdArg[0] = 10;
-      cmdArgs.nCmdArg[1] = storedCommandArg1;
-      cmdArgs.nCmdArg[2] = storedCommandArg2;
+      cmdArgs.nCmdArg[1] = nAnchorX;
+      cmdArgs.nCmdArg[2] = nAnchorY;
       D2_UNWRITTEN_CMD_ARGS(0x5fcfc4, cmdArgs, 3, 4);  // ResetInfernoAndReattach: args 0..2 stored
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &cmdArgs);
     }

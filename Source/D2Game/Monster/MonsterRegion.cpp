@@ -312,7 +312,7 @@ void __fastcall DecreaseMonKillCount(D2MonsterRegionStrc * * ppMonsterRegion, D2
 }
 
 // 1.14d mac: 001e0325
-void __fastcall UpdateMonsterRegion(D2MonsterRegionStrc * * ppMonsterRegion, eD2LevelId eLevel, eD2LevelId eLevel2, int32_t nMonFlags, BOOL bIsDead, int32_t bIsSummoner, D2UnitStrc * pUnit) {
+void __fastcall UpdateMonsterRegion(D2MonsterRegionStrc * * ppMonsterRegion, eD2LevelId eLevel, eD2LevelId eLevel2, int32_t nAlignment, BOOL bIsDead, int32_t bIsSummoner, D2UnitStrc * pUnit) {
     D2MonsterRegionStrc* pOldRegion = ppMonsterRegion[eLevel];
     D2MonsterRegionStrc* pNewRegion = ppMonsterRegion[eLevel2];
     if (pUnit) {
@@ -325,7 +325,7 @@ void __fastcall UpdateMonsterRegion(D2MonsterRegionStrc * * ppMonsterRegion, eD2
           pNewRegion->dwUniqueCount--;
         }
       }
-    } else if (!bIsSummoner && !bIsDead && !nMonFlags) {
+    } else if (!bIsSummoner && !bIsDead && !nAlignment) {
       pOldRegion->dwMonSpawnCount--;
     }
 }

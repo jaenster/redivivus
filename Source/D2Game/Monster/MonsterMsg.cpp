@@ -138,9 +138,9 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
     0x18
 }; D2_STATIC_GUARD(gaUnitModeUpdateFields, "D2Game::Monster::MonsterMsg::SendUpdateToClient::gaUnitModeUpdateFields");
 
-    uint8_t byMoveParam1 = 0;
+    uint8_t nModeData = 0;
     uint8_t byExtraParam = 0;
-    uint8_t byExtraParam2 = 0;
+    uint8_t nHitClass = 0;
     uint8_t byStepNum = 0;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd4);
@@ -168,23 +168,23 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
       exit(-1);
     }
 
-    int byMoveParam2;
+    int nMoveType;
     uint32_t wTargetX;
     uint32_t nTargetY;
-    uint32_t dwTmp;
+    uint32_t nPacketId;
     if (pTargetUnit) {
-      byMoveParam2 = pModeFields[5];
+      nMoveType = pModeFields[5];
       wTargetX = UnitGetType(pTargetUnit);
       nTargetY = UnitGetId(pTargetUnit);
-      dwTmp = 0x68;
+      nPacketId = 0x68;
       switch (eAnimMode) {
         case Walk:
         case eD2MonsterAnimMode_ns::Run:
           {
             int nPathType = D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);
             if (nPathType >= 5 && nPathType <= 6) {
-              byMoveParam2 = pModeFields[4];
-              dwTmp = 0x67;
+              nMoveType = pModeFields[4];
+              nPacketId = 0x67;
               wTargetX = D2Common::PATH::DynamicPath::GetLastPathPointX(pDynamicPath);
               nTargetY = D2Common::PATH::DynamicPath::GetLastPathPointY(pDynamicPath);
             }
@@ -192,8 +192,8 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
           }
       }
     } else {
-      dwTmp = 0x67;
-      byMoveParam2 = pModeFields[4];
+      nPacketId = 0x67;
+      nMoveType = pModeFields[4];
       if (pModeFields[1]) {
         wTargetX = D2Common::PATH::DynamicPath::GetLastPathPointX(pDynamicPath);
         nTargetY = D2Common::PATH::DynamicPath::GetLastPathPointY(pDynamicPath);
@@ -211,24 +211,24 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
         }
         break;
       case Death:
-        byMoveParam1 = D2Common::PATH::DynamicPath::GetDirection(pDynamicPath);
+        nModeData = D2Common::PATH::DynamicPath::GetDirection(pDynamicPath);
         byExtraParam = (uint8_t)pUnit->dwLastHitClass;
         break;
       case eD2MonsterAnimMode_ns::Dead:
-        byMoveParam1 = D2Common::PATH::DynamicPath::GetDirection(pDynamicPath);
+        nModeData = D2Common::PATH::DynamicPath::GetDirection(pDynamicPath);
         break;
       case Knockback:
-        byMoveParam1 = D2Common::PATH::DynamicPath::GetDistance(pDynamicPath);
+        nModeData = D2Common::PATH::DynamicPath::GetDistance(pDynamicPath);
         byExtraParam = Monsters::GetHpPercent128(pUnit);
-        byExtraParam2 = (uint8_t)pUnit->dwLastHitClass;
+        nHitClass = (uint8_t)pUnit->dwLastHitClass;
         break;
       case eD2MonsterAnimMode_ns::GetHit:
-        byMoveParam1 = Monsters::GetHpPercent128(pUnit);
-        if (byMoveParam1 > 1) {
-          byMoveParam1--;
+        nModeData = Monsters::GetHpPercent128(pUnit);
+        if (nModeData > 1) {
+          nModeData--;
         }
         if (Monsters::CheckMonsterType(pUnit, 0x100)) {
-          byMoveParam1 |= 0x80;
+          nModeData |= 0x80;
         }
         byExtraParam = (uint8_t)pUnit->dwLastHitClass;
         break;
@@ -238,52 +238,52 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
     }
 
     if (eAnimMode == eD2MonsterAnimMode_ns::Neutral) {
-      byMoveParam1 = Monsters::GetHpPercent128(pUnit);
+      nModeData = Monsters::GetHpPercent128(pUnit);
       uint32_t dwGUID = UnitGetId(pUnit);
-      GAME::SCmd::SendUnitChangeMonsterNeutral(pClientSide, dwGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), byMoveParam1);
+      GAME::SCmd::SendUnitChangeMonsterNeutral(pClientSide, dwGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), nModeData);
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
       return;
     }
     if (eAnimMode == Knockback) {
       uint32_t dwGUID = UnitGetId(pUnit);
-      if (dwTmp == 0x68) {
-        GAME::SCmd::SendUnitChangeMonsterIDPathEx(pClientSide, 0x68, dwGUID, (uint8_t)byMoveParam2, (uint8_t)(uint16_t)wTargetX, nTargetY, byMoveParam1, byExtraParam, byExtraParam2);
+      if (nPacketId == 0x68) {
+        GAME::SCmd::SendUnitChangeMonsterIDPathEx(pClientSide, 0x68, dwGUID, (uint8_t)nMoveType, (uint8_t)(uint16_t)wTargetX, nTargetY, nModeData, byExtraParam, nHitClass);
         return;
       }
-      GAME::SCmd::SendUnitChangeMonsterXYPathEx(pClientSide, (uint8_t)dwTmp, dwGUID, (uint8_t)byMoveParam2, (uint16_t)wTargetX, (uint16_t)nTargetY, byMoveParam1, byExtraParam, byExtraParam2);
+      GAME::SCmd::SendUnitChangeMonsterXYPathEx(pClientSide, (uint8_t)nPacketId, dwGUID, (uint8_t)nMoveType, (uint16_t)wTargetX, (uint16_t)nTargetY, nModeData, byExtraParam, nHitClass);
       return;
     }
 
     if (!pModeFields[2]) {
       if (pModeFields[3]) {
-        if (dwTmp == 0x68) {
+        if (nPacketId == 0x68) {
           uint32_t nMonsterGUID = UnitGetId(pUnit);
           int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          GAME::SCmd::SendUnitChangeMonsterIDPosition(pClientSide, 'l', nMonsterGUID, (uint8_t)byMoveParam2, (uint8_t)wTargetX, nTargetY, byMoveParam1, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)nPosY);
+          GAME::SCmd::SendUnitChangeMonsterIDPosition(pClientSide, 'l', nMonsterGUID, (uint8_t)nMoveType, (uint8_t)wTargetX, nTargetY, nModeData, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)nPosY);
           return;
         }
 
         uint32_t nMonsterGUID = UnitGetId(pUnit);
         int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        GAME::SCmd::SendUnitChangeMonsterXYPosition(pClientSide, 'k', nMonsterGUID, (uint8_t)byMoveParam2, (uint16_t)wTargetX, (uint16_t)nTargetY, byMoveParam1, byExtraParam, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)nPosY);
+        GAME::SCmd::SendUnitChangeMonsterXYPosition(pClientSide, 'k', nMonsterGUID, (uint8_t)nMoveType, (uint16_t)wTargetX, (uint16_t)nTargetY, nModeData, byExtraParam, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)nPosY);
         return;
       }
       uint32_t dwGUID = UnitGetId(pUnit);
-      if (dwTmp == 0x68) {
-        GAME::SCmd::SendUnitChangeMonsterIDNoPath(pClientSide, 0x6a, dwGUID, (uint8_t)byMoveParam2, (uint8_t)wTargetX, nTargetY, byMoveParam1);
+      if (nPacketId == 0x68) {
+        GAME::SCmd::SendUnitChangeMonsterIDNoPath(pClientSide, 0x6a, dwGUID, (uint8_t)nMoveType, (uint8_t)wTargetX, nTargetY, nModeData);
         return;
       }
 
-      GAME::SCmd::SendUnitChangeMonsterXYNoPath(pClientSide, 'i', dwGUID, (uint8_t)byMoveParam2, (uint16_t)wTargetX, (uint16_t)nTargetY, byMoveParam1, byExtraParam);
+      GAME::SCmd::SendUnitChangeMonsterXYNoPath(pClientSide, 'i', dwGUID, (uint8_t)nMoveType, (uint16_t)wTargetX, (uint16_t)nTargetY, nModeData, byExtraParam);
       return;
     }
     uint32_t dwGUID = UnitGetId(pUnit);
-    if (dwTmp == 0x68) {
-      GAME::SCmd::SendUnitChangeMonsterIDPath(pClientSide, 'h', dwGUID, (uint8_t)byMoveParam2, (uint8_t)wTargetX, nTargetY, byStepNum);
+    if (nPacketId == 0x68) {
+      GAME::SCmd::SendUnitChangeMonsterIDPath(pClientSide, 'h', dwGUID, (uint8_t)nMoveType, (uint8_t)wTargetX, nTargetY, byStepNum);
       return;
     }
 
-    GAME::SCmd::SendUnitChangeMonsterXYPath(pClientSide, (uint8_t)dwTmp, dwGUID, (uint8_t)byMoveParam2, (uint16_t)wTargetX, (uint16_t)nTargetY, byStepNum);
+    GAME::SCmd::SendUnitChangeMonsterXYPath(pClientSide, (uint8_t)nPacketId, dwGUID, (uint8_t)nMoveType, (uint16_t)wTargetX, (uint16_t)nTargetY, byStepNum);
     return;
 }
 

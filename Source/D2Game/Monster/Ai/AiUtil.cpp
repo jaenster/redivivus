@@ -894,7 +894,7 @@ D2UnitStrc * __stdcall ForEachCallType1(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     D2UnitStrc* pOther;
     D2UnitStrc* dwResult;
     uint32_t nClientIdx;
-    D2RoomStrc** ppDStack_10;
+    D2RoomStrc** ppAdjacentRooms;
     uint32_t nAdjacentRooms;
     uint32_t nRoomIdx;
     uint32_t nClientsCount;
@@ -903,11 +903,11 @@ D2UnitStrc * __stdcall ForEachCallType1(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return 0;
     }
 
-    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppDStack_10, (int*)&nAdjacentRooms);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nAdjacentRooms);
     for (nRoomIdx = 0; nRoomIdx < nAdjacentRooms; nRoomIdx++) {
       D2ClientStrc** ppClients;
-      nClientsCount = ppDStack_10[nRoomIdx]->nClientsCount;
-      ppClients = ppDStack_10[nRoomIdx]->pClients;
+      nClientsCount = ppAdjacentRooms[nRoomIdx]->nClientsCount;
+      ppClients = ppAdjacentRooms[nRoomIdx]->pClients;
       for (nClientIdx = 0; nClientIdx < nClientsCount; nClientIdx++) {
         pOther = GAME::Clients::ClientGetControlUnit(ppClients[nClientIdx], 0);
         if (pOther) {

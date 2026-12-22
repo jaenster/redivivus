@@ -2190,7 +2190,7 @@ void __fastcall CorpseExplode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t 
     int32_t bIsMultiplayer;
     int32_t nPosY;
     int32_t nPosX;
-    int nTmp;
+    int nUnusedLocal;
     int nMinDamage;
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -2504,18 +2504,18 @@ void __fastcall OnDeathKillOwnerAndMinions(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return;
     }
 
-    D2UnitStrc* pUnit_00 = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (!pUnit_00) {
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    if (!pOwner) {
       return;
     }
 
     Ai::AiGeneral::CallForEachMinion(pUnit, pGame, nullptr, (pfnMinionForEachCallback)KillWithMinions);
-    Ai::AiGeneral::AssignMinionOwner(pGame, pUnit_00, -1, UNIT_MONSTER, 0, 0);
-    if (!(pUnit_00 != pUnit && UnitGetType(pUnit_00) == UNIT_MONSTER)) {
+    Ai::AiGeneral::AssignMinionOwner(pGame, pOwner, -1, UNIT_MONSTER, 0, 0);
+    if (!(pOwner != pUnit && UnitGetType(pOwner) == UNIT_MONSTER)) {
       return;
     }
 
-    Monster::MonsterMode::MonmodeInitModeChange(pUnit_00, Death, &sOwnerKillStrc);
+    Monster::MonsterMode::MonmodeInitModeChange(pOwner, Death, &sOwnerKillStrc);
     Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sOwnerKillStrc, 1);
 }
 
@@ -2553,14 +2553,14 @@ void __fastcall ScaleMissileDamageByOwner(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (!(pUnit_00 && UnitGetClass(pUnit_00) == 0x10f)) {
+    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    if (!(pOwner && UnitGetClass(pOwner) == 0x10f)) {
       return;
     }
 
-    int nSecondaryScale = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit_00, UNITSTAT_secondary_mindamage, 0);
+    int nSecondaryScale = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, UNITSTAT_secondary_mindamage, 0);
     nMinDmg = nMinDmg - 0x100 + nSecondaryScale * 0x100;
-    nSecondaryScale = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit_00, UNITSTAT_secondary_maxdamage, 0);
+    nSecondaryScale = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, UNITSTAT_secondary_maxdamage, 0);
     nMaxDmg = nMaxDmg - 0x100 + nSecondaryScale * 0x100;
     if (nMinDmg < 0) {
       nMinDmg = 0;
@@ -3020,9 +3020,9 @@ void __fastcall HandleMinionDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint3
       return;
     }
 
-    D2UnitStrc* pUnit_00 = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (pUnit_00 && UnitGetType(pUnit_00) == UNIT_PLAYER) {
-      PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pUnit_00, !pUnit ? -1 : UnitGetId(pUnit), 1);
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER) {
+      PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pOwner, !pUnit ? -1 : UnitGetId(pUnit), 1);
       return;
     }
 

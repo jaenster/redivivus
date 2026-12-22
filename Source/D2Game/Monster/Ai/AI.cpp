@@ -1038,7 +1038,7 @@ D2UnitStrc * __fastcall FindFallenForRevival(::SGAMEDATA * pGame, D2UnitStrc * p
 // Per-tick server AI for the Fallen Shaman monster. Uses the unit's LCG seed (nSeedLow*0x6ac690c5 + nSeedHigh) plus difficulty-indexed parameter words read from MonStats (offsets off TreasureClass) as percentage rolls to decide behavior: chance to break off combat (CalledOnEndAiFunction1); ForEach scan (radius from params) using FindFallenForRevival to locate a dead/fallen unit to resurrect; chance to summon a minion (CreateMinion); if a revival target was found and validated (CheckSkillAtPosition) cast Skill1 on it (CommandSkillSequence); otherwise pick the current or a newly-found target and cast Skill2 (UnitCastSkill), or fall through to PlanNextAiMove / SetCombatStateAndApproachTarget. Mutates pUnit->sSeed each roll.
 // 1.14d mac: 0028f030
 void __fastcall ThinkFallenShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2AiCorpseScanStrc DStack_60;
+    D2AiCorpseScanStrc sCorpseScan;
     uint32_t nSeedHighScratch;
     D2UnitStrc* pReviveTarget;
     uint32_t sNewSeed;
@@ -1056,17 +1056,17 @@ void __fastcall ThinkFallenShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       }
     }
 
-    DStack_60.pCorpse = 0;
-    DStack_60.nCorpseCount = 0;
+    sCorpseScan.pCorpse = 0;
+    sCorpseScan.nCorpseCount = 0;
     int nScanRadius;
     nScanRadius = (int)pMonStats->aip[3][pGame->nDifficulty];
-    DStack_60.nMaxScanRadius = nScanRadius * nScanRadius;
+    sCorpseScan.nMaxScanRadius = nScanRadius * nScanRadius;
     uint32_t nMonsterTypeFlag;
     nMonsterTypeFlag = Monsters::CheckMonsterType(pUnit, 8);
     if (!nMonsterTypeFlag || (nMonsterTypeFlag = Monsters::CheckMonsterType(pUnit, 4) , nMonsterTypeFlag != 0)) {
-      ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&DStack_60, 0, 9);
+      ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sCorpseScan, 0, 9);
     } else {
-      ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&DStack_60, (fpMonsterAiForEach)FindFallenForRevival, 1);
+      ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sCorpseScan, (fpMonsterAiForEach)FindFallenForRevival, 1);
     }
 
     sNewSeed = D2_SeedRoll(&pUnit->sSeed);
@@ -1077,11 +1077,11 @@ void __fastcall ThinkFallenShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmdArgs);
     }
 
-    pReviveTarget = DStack_60.pCorpse;
-    if (DStack_60.pCorpse && DStack_60.nCorpseCount) {
+    pReviveTarget = sCorpseScan.pCorpse;
+    if (sCorpseScan.pCorpse && sCorpseScan.nCorpseCount) {
       sNewSeed = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(sNewSeed % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-        nMonsterTypeFlag = CheckSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[0], DStack_60.pCorpse, 0, 0);
+        nMonsterTypeFlag = CheckSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[0], sCorpseScan.pCorpse, 0, 0);
         if (nMonsterTypeFlag) {
           CommandSkillSequence(pGame, pUnit, (int)pMonStats->aSkill[0], pReviveTarget, 0, 0);
           return;
@@ -2155,13 +2155,13 @@ void __fastcall ThinkMosquito(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
       pMonsterAiGeneral->nArgs[1] = 0;
     }
 
-    int nAiStateArg0 = pMonsterAiGeneral->nArgs[0];
-    if (!nAiStateArg0) {
+    int nAiState = pMonsterAiGeneral->nArgs[0];
+    if (!nAiState) {
       SetPathOverrides(pUnit, 0xd, 100, '\0');
       CommandWalkToUnit(pGame, pUnit, pAttacker, 0);
       return;
     }
-    if (nAiStateArg0 == 1) {
+    if (nAiState == 1) {
       SetPathOverrides(pUnit, 0, 0x32, '\0');
       WalkRandomOffset(pGame, pUnit, 4);
       pMonsterAiGeneral->nArgs[1]++;
@@ -2171,7 +2171,7 @@ void __fastcall ThinkMosquito(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
         return;
       }
     } else {
-      if (nAiStateArg0 == 2) {
+      if (nAiState == 2) {
         SetPathOverrides(pUnit, 2, 100, '\0');
         WalkTowardsUnitOffset(pGame, pUnit, pAttacker, '\n', 1);
         pMonsterAiGeneral->nArgs[0] = 1;
@@ -3895,7 +3895,7 @@ D2UnitStrc * __fastcall ZakarumPriestFindWoundedAllyCallback(::SGAMEDATA * pGame
 void __fastcall ThinkZakarumPriest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bIsAttacking;
     uint32_t uRandResult;
-    D2AiWoundedAllyScanStrc DStack_50;
+    D2AiWoundedAllyScanStrc sWoundedScan;
     uint32_t sNewSeed;
     D2MonStatsTxt* pMonStats;
     pMonStats = pAiParam->pMonStats;
@@ -3941,17 +3941,17 @@ void __fastcall ThinkZakarumPriest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
       }
     }
 
-    DStack_50.pWoundedAlly = 0;
-    DStack_50.nWoundedCount = 0;
-    DStack_50.nLifePctThreshold = 0x7fffffff;
+    sWoundedScan.pWoundedAlly = 0;
+    sWoundedScan.nWoundedCount = 0;
+    sWoundedScan.nLifePctThreshold = 0x7fffffff;
     int nScanRadius;
     nScanRadius = (int)pMonStats->aip[5][pGame->nDifficulty];
-    DStack_50.nMaxScanRadius = nScanRadius * nScanRadius;
-    ForEach(pGame, pSelf, (D2MonsterAiParameterStruct*)&DStack_50, (fpMonsterAiForEach)ZakarumPriestFindWoundedAllyCallback, 1);
-    if (pMonStats->aSkill[0] >= 0 && DStack_50.pWoundedAlly) {
+    sWoundedScan.nMaxScanRadius = nScanRadius * nScanRadius;
+    ForEach(pGame, pSelf, (D2MonsterAiParameterStruct*)&sWoundedScan, (fpMonsterAiForEach)ZakarumPriestFindWoundedAllyCallback, 1);
+    if (pMonStats->aSkill[0] >= 0 && sWoundedScan.pWoundedAlly) {
       sNewSeed = D2_SeedRoll(pSeed);
       if ((int32_t)(sNewSeed % 100) < 0x19) {
-        UnitCastSkill(pGame, pSelf, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], DStack_50.pWoundedAlly, 0, 0);
+        UnitCastSkill(pGame, pSelf, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], sWoundedScan.pWoundedAlly, 0, 0);
         return;
       }
     }
@@ -4250,18 +4250,18 @@ void __fastcall UberBossSpawnMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
     D2SeedStrc sSeed = D2_SEED_NEXT(pUnit->sSeed);
     pUnit->sSeed = sSeed;
     uint32_t nRandIdx = sSeed.nSeedLow & 7;
-    D2UnitStrc* pUnit_00;
+    D2UnitStrc* pMinion;
     if (pSpawnAtUnit) {
-      pUnit_00 = Create::SpawnMonsterAtUnit(pGame, pSpawnAtUnit, anMinionClassIds[nRandIdx], anMinionModes[nRandIdx], 4, 0);
+      pMinion = Create::SpawnMonsterAtUnit(pGame, pSpawnAtUnit, anMinionClassIds[nRandIdx], anMinionModes[nRandIdx], 4, 0);
     } else {
-      pUnit_00 = Create::SpawnMonsterAtUnit(pGame, pUnit, anMinionClassIds[nRandIdx], anMinionModes[nRandIdx], 4, 0);
+      pMinion = Create::SpawnMonsterAtUnit(pGame, pUnit, anMinionClassIds[nRandIdx], anMinionModes[nRandIdx], 4, 0);
     }
-    if (!pUnit_00) {
+    if (!pMinion) {
       return;
     }
 
-    pUnit_00->eUnitFlags |= UNITFLAG_NOXP;
-    D2Common::DATATBLS::ItemStats::SetState(pUnit_00, STATE_uberminion, 1);
+    pMinion->eUnitFlags |= UNITFLAG_NOXP;
+    D2Common::DATATBLS::ItemStats::SetState(pMinion, STATE_uberminion, 1);
 }
 
 // Scans all player unit slots (up to 8) for a valid random attack target for Baal. Filters by: same level ID as Baal, not dead (CheckForModeZeroDeath), and within collision distance 0x3FC. Among eligible players, applies a class-weight bias table (Amazon=0x23, Necromancer=0x28, Sorceress=0x1e, Paladin=0x14, Barbarian=0x19, Druid=10) and rolls Baal's internal LCG seed against the weight. Returns the last player that passes the weighted roll, or NULL if none qualify.
@@ -5006,7 +5006,7 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     D2SkillStrc* pSkill;
     int nSkillLevel;
     BOOL eInfernoState;
-    D2AiSummonScanStrc DStack_54;
+    D2AiSummonScanStrc sSummonScan;
     int nDistance = pAiParam->nDistanceToTarget;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -5033,24 +5033,24 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
     }
 
-    DStack_54.pNearestCorpse = 0;
-    DStack_54.nNearestCorpseDistance = 0x7fffffff;
+    sSummonScan.pNearestCorpse = 0;
+    sSummonScan.nNearestCorpseDistance = 0x7fffffff;
     nDistance = (int)pMonStats->aip[4][pGame->nDifficulty];
-    DStack_54.nMaxScanRadius = nDistance * nDistance;
-    DStack_54.pNearestLiving = 0;
-    DStack_54.nNearestLivingDistance = 0x7fffffff;
-    DStack_54.nLivingCount = 0;
-    DStack_54.nSearchMode = (int32_t)pMonStats->aip[1][pGame->nDifficulty];
-    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&DStack_54, (fpMonsterAiForEach)FetishShamanFindFetishCallback, 1);
-    D2UnitStrc* pSummonTarget = DStack_54.pNearestCorpse;
-    if (pSummonTarget && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[0][pGame->nDifficulty] && CheckSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[2], DStack_54.pNearestCorpse, 0, 0)) {
+    sSummonScan.nMaxScanRadius = nDistance * nDistance;
+    sSummonScan.pNearestLiving = 0;
+    sSummonScan.nNearestLivingDistance = 0x7fffffff;
+    sSummonScan.nLivingCount = 0;
+    sSummonScan.nSearchMode = (int32_t)pMonStats->aip[1][pGame->nDifficulty];
+    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sSummonScan, (fpMonsterAiForEach)FetishShamanFindFetishCallback, 1);
+    D2UnitStrc* pSummonTarget = sSummonScan.pNearestCorpse;
+    if (pSummonTarget && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[0][pGame->nDifficulty] && CheckSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[2], sSummonScan.pNearestCorpse, 0, 0)) {
       D2MonsterAiCmdStrc aiCmdArgs;
       aiCmdArgs.nCmdArg[0] = 0xe;
       aiCmdArgs.nCmdArg[1] = UnitGetId(pSummonTarget);
       aiCmdArgs.nCmdArg[2] = 1;
       D2_UNWRITTEN_CMD_ARGS(0x5f9c38, aiCmdArgs, 3, 4);  // ThinkFetishShaman: args 0..2 stored
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
-      if (!((int)DStack_54.nNearestCorpseDistance <= (int)pMonStats->aip[2][pGame->nDifficulty])) {
+      if (!((int)sSummonScan.nNearestCorpseDistance <= (int)pMonStats->aip[2][pGame->nDifficulty])) {
         WalkRandomOffsetAroundUnit(pGame, pUnit, pSummonTarget, 10);
         return;
       }
@@ -5138,7 +5138,7 @@ BOOL __fastcall CastDirectionalSkillAtTarget(::SGAMEDATA * pGame, D2UnitStrc * p
 // 1.14d mac: 00299e79
 void __fastcall ThinkVileMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int32_t nAlignment;
-    D2AiClassCountScanStrc DStack_48;
+    D2AiClassCountScanStrc sClassCountScan;
     uint32_t nRandHighTmp;
     int64_t llSeedMul;
     D2SeedStrc sSeedResult;
@@ -5161,11 +5161,11 @@ void __fastcall ThinkVileMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
         sSeedResult = D2_SEED_NEXT(pUnit->sSeed);
         pUnit->sSeed = sSeedResult;
         if ((int)(sSeedResult.nSeedLow % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
-          DStack_48.nClassId = pSpawnClass;
-          DStack_48.nMaxScanRadius = 0x19;
-          DStack_48.nCount = 0;
-          ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&DStack_48, nullptr, 0xc);
-          if (DStack_48.nCount < (int)pMonStats->aip[1][pGame->nDifficulty]) {
+          sClassCountScan.nClassId = pSpawnClass;
+          sClassCountScan.nMaxScanRadius = 0x19;
+          sClassCountScan.nCount = 0;
+          ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sClassCountScan, nullptr, 0xc);
+          if (sClassCountScan.nCount < (int)pMonStats->aip[1][pGame->nDifficulty]) {
             bCastResult = CastDirectionalSkillAtTarget(pGame, pUnit, pTarget, pMonStats);
             if (bCastResult) {
               pAiGeneral->nArgs[0]++;
