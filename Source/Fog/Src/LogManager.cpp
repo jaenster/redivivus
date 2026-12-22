@@ -1637,8 +1637,8 @@ void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 00410790..00410799; unreferenced in 1.14d.
 static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
+    __time32_t nTime = _time32(pTime);
+    return nTime;
 }
 
 // Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, ExitAtExit at 0x00407f43, pushes nothing.

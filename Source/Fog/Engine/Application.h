@@ -42,7 +42,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) CV_INFO_PDB70 {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 struct D2DebugModuleInfo {
     /* 0x000 */ uint32_t pBase;
-    /* 0x004 */ uint32_t dwField04;
+    /* 0x004 */ uint32_t field_0x04;
     /* 0x008 */ char szPath[256];
     /* 0x108 */ char szName[256];
     /* 0x208 */ uint32_t nModuleInfoPad0;

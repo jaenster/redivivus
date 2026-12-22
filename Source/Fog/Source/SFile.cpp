@@ -507,10 +507,10 @@ D2SystemInfoStrc * __stdcall GetGlobalPointer() {
 }
 
 int32_t __fastcall JulianDayNumber(int32_t nYear, int32_t nMonth, int32_t nDay) {
-    int fpTmp;
-    int fpTmp2;
-    int nTmp;
-    int nTmp2;
+    int nUnused;
+    int nUnused2;
+    int nUnused3;
+    int nUnused4;
     int nJulian;
     int32_t nYearAdj = nYear;
     if (!nYearAdj) {
