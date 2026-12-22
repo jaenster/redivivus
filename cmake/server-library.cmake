@@ -328,6 +328,11 @@ if(D2_SERVER_LIB_SETUP)
                 "${CMAKE_SOURCE_DIR}/Redivivus/tools/replay-gen/schema-history.ts" --check
             WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
         set_tests_properties(replay_schema_history_check PROPERTIES SKIP_RETURN_CODE 77 LABELS unit)
+        # What a client build compiles has nothing of the Pandemonium Event, and 1.14d's empty
+        # functions stay empty in it.
+        add_test(NAME client_stubs_check
+            COMMAND "${REDIVIVUS_NODE}" "${CMAKE_SOURCE_DIR}/Redivivus/tools/lint/client-stubs.mjs" "${CMAKE_SOURCE_DIR}")
+        set_tests_properties(client_stubs_check PROPERTIES LABELS unit)
     endif()
 endif()
 # The C test against each library. Without the MPQs it checks the API contract only. With them

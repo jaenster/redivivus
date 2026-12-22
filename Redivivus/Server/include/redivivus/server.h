@@ -449,6 +449,12 @@ typedef struct rd_server_config {
      * called. halt_user is its first argument. */
     void (RD_CALL * on_halt)(void * user, const char * where, int32_t line, const char * report);
     void * halt_user;
+
+    /* 1: run the Pandemonium Event: in Hell the cube's three keys and three organs open
+     * their portals from Harrogath, the levels behind them have their bosses, and the three
+     * of Uber Tristram think. 1.14d's Game.exe has that part as empty functions, so 0 is
+     * the server as 1.14d: the cube refuses the ingredients and no boss is made. */
+    uint32_t pandemonium_event;
 } rd_server_config;
 
 #define RD_MAX_EXTRA_ARCHIVES 16

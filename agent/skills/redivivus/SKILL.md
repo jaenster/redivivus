@@ -5,9 +5,10 @@ description: How to read the Redivivus Ghidra databases for Diablo II 1.14d (Win
 
 # Working with Redivivus
 
-Redivivus is Diablo II 1.14d recovered as C++ source that compiles, links and runs. The source is
-generated from two Ghidra databases. Better names, types and prototypes in Ghidra make better source,
-so that is where a contribution lands.
+Redivivus is Diablo II 1.14d recovered as C++ source that compiles, links and runs. The source
+began as the output of two Ghidra databases and is now maintained by hand. Names, types, struct fields
+and prototypes live in both, so a change to one of those goes through Ghidra. A change to what a function
+does is a pull request instead: see `CONTRIBUTING.md` in the repository.
 
 ## Reading
 
@@ -47,7 +48,7 @@ https://redivivus.app/agent-setup/rules.md. Read both before the first proposal.
   then ignores the tag. When your change touches a tagged function, measure the tag again on the
   changed decompile and put it in the same proposal as a `vc8form` op with `replace`.
 
-Accepted proposals are applied to Ghidra and so land in the next regeneration of the source.
+Accepted proposals are applied to Ghidra and to the source together, with you as the git author.
 
 Open an issue on https://github.com/jaenster/redivivus/issues instead when the checker cannot take the
 claim:

@@ -20,6 +20,26 @@ The header documents every function, the threading rules and the lifecycle. In s
 - The engine listens on every interface, on TCP 4000 or the config's `listen_port`; with
   `listen_address` `"::"` on IPv6 as well.
 
+## The Pandemonium Event
+
+`rd_server_config.pandemonium_event` 1 runs the whole event; 0, the default, is the server as
+1.14d. This part is not in 1.14d's `Game.exe`: its data is there (the `cubemain.txt` rows, the
+levels, the monsters, their unique mods and the reward of the third death), but the two cube
+outputs and the thinks of the three bosses are empty functions, and the levels hold back the
+objects the bosses belong to without making any boss. With the setting on:
+
+- the three keys, cubed in Hell in Harrogath, open one of the Matron's Den, the Forgotten Sands
+  and the Furnace of Pain, each once a game; the three organs open Uber Tristram, once a game;
+- a portal that would cover another red portal opens on the next free place beside the player, and
+  with no such place the recipe is refused and the ingredients stay in the cube;
+- the levels have Lilith, Uber Duriel, Uber Izual, and in Uber Tristram Uber Mephisto, Uber Diablo
+  and Uber Baal;
+- those three think, and call their minions while there are few enough about.
+
+The setting is the process's: every game of the server has it. The code is
+`Redivivus/Server/PandemoniumEvent.cpp` and the calls to it are under `#if D2_TARGET_SERVER`, so
+a client build has none of it (`Redivivus/tools/lint/client-stubs.mjs` checks that).
+
 ## The listener
 
 These fields of `rd_server_config` shape what clients meet:
