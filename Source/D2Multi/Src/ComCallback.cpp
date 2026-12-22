@@ -399,7 +399,7 @@ char * __stdcall GetCurrentChannelName() {
 }
 
 // 1.14d mac: 002d5853
-BOOL __fastcall CallbackUnknown1(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2) {
+BOOL __fastcall CallbackUnknown1(uint32_t dwUserFlags, uint32_t dwPing, char * szText1, char * szText2) {
     return 1;
 }
 
@@ -837,25 +837,25 @@ void __fastcall FormatChatMessage(char * szText1, char * szText2, char * szForma
 }
 
 // 1.14d mac: 002d66da
-BOOL __fastcall HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szChannelName) {
+BOOL __fastcall HandleGameListError(uint32_t dwUserFlags, uint32_t dwPing, uint32_t szUnused, char * szChannelName) {
     pNetworkUnknown->pfnSendJoinChannel(szChannelName, 1, 0);
     ChatDlg::ResetButtonsAndForms();
     return 1;
 }
 
 // 1.14d mac: 002d6b90
-BOOL __fastcall IgnoreChatEvent(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2) {
+BOOL __fastcall IgnoreChatEvent(uint32_t dwUserFlags, uint32_t dwPing, char * szText1, char * szText2) {
     return 0;
 }
 
 static int32_t sCheckUserListFlags(uint32_t * pnEventData) {
     uint32_t nEventId = pnEventData[0];
-    uint32_t dwCbArg1 = pnEventData[1];
-    uint32_t dwCbArg2 = pnEventData[2];
+    uint32_t dwUserFlags = pnEventData[1];
+    uint32_t dwPing = pnEventData[2];
     char* szText1 = (char*)(pnEventData + 6);
     char* szText2 = szText1 + strlen(szText1) + 1;
     if (nEventId < 0x18 && gaComCallbackDispatch[nEventId]) {
-      BOOL nHandlerResult = gaComCallbackDispatch[nEventId](dwCbArg1, dwCbArg2, szText1, szText2);
+      BOOL nHandlerResult = gaComCallbackDispatch[nEventId](dwUserFlags, dwPing, szText1, szText2);
       if (nHandlerResult) {
         return nHandlerResult;
       }
@@ -1259,12 +1259,12 @@ void __stdcall ClearChannelListView() {
 
 // Handles BNet channel join event. Finds matching user in gpChannelUserListHead by username, then calls AddUserToChannelList to build the visual composite. Returns 1 on match, 0 if not found.
 // 1.14d mac: 002d5da6
-BOOL __fastcall HandleChannelJoin(uint32_t dwUnused, uint32_t dwCbArg2, char * szUsername, uint8_t * pbRawData) {
+BOOL __fastcall HandleChannelJoin(uint32_t dwUserFlags, uint32_t dwPing, char * szUsername, uint8_t * pbRawData) {
     D2ChannelUserStrc* pChannelUser = gpChannelUserListHead;
     if (gpChannelUserListHead) {
       do {
         if (!strcmp(pChannelUser->szUsername, szUsername)) {
-          sAddUserToChannelList(pChannelUser, szUsername, pbRawData, dwUnused);
+          sAddUserToChannelList(pChannelUser, szUsername, pbRawData, dwUserFlags);
           return 1;
         }
 
@@ -1357,7 +1357,7 @@ void __fastcall BroadcastChatMessage(char * szMessageBody) {
 
 // Handles incoming BNet whisper message. Checks ignore list, finds sender in channel user list for status flags, formats sender/message and appends to chat with appropriate color.
 // 1.14d mac: 002d6438
-BOOL __fastcall HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szUsername, char * szText) {
+BOOL __fastcall HandleWhisperMessage(uint32_t dwUserFlags, uint32_t dwPing, char * szUsername, char * szText) {
     char szOutput[256];
     char szClanTag[256];
     char szFormattedSender[256];
@@ -1407,7 +1407,7 @@ BOOL __fastcall HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, char 
 }
 
 // 1.14d mac: 002d65dc
-BOOL __fastcall AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szText) {
+BOOL __fastcall AppendErrorMessage(uint32_t dwUserFlags, uint32_t dwPing, uint32_t szUnused, char * szText) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1422,7 +1422,7 @@ BOOL __fastcall AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_
 }
 
 // 1.14d mac: 002d65f9
-BOOL __fastcall AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szText) {
+BOOL __fastcall AppendInfoMessage(uint32_t dwUserFlags, uint32_t dwPing, uint32_t szUnused, char * szText) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1437,7 +1437,7 @@ BOOL __fastcall AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t
 }
 
 // 1.14d mac: 002d6616
-BOOL __fastcall HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szInfoArg) {
+BOOL __fastcall HandleInfoRequest1(uint32_t dwUserFlags, uint32_t dwPing, uint32_t szUnused, char * szInfoArg) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1454,7 +1454,7 @@ BOOL __fastcall HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_
 }
 
 // 1.14d mac: 002d6678
-BOOL __fastcall HandleInfoRequest2(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szInfoArg) {
+BOOL __fastcall HandleInfoRequest2(uint32_t dwUserFlags, uint32_t dwPing, uint32_t szUnused, char * szInfoArg) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1486,7 +1486,7 @@ static void __fastcall CheckWhisperTarget(char * szUsername, char * szMessage) {
 }
 
 // 1.14d mac: 002d6716
-BOOL __fastcall ProcessWhisperCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szRawText, char * szWhisperText) {
+BOOL __fastcall ProcessWhisperCommand(uint32_t dwUserFlags, uint32_t dwPing, char * szRawText, char * szWhisperText) {
     char szFormattedMsg[256];
     char szWhisperBody[256];
     char szWhisperTarget[256];
@@ -1577,7 +1577,7 @@ static inline char* COMCALLBACK_SkipCharacterName(char* szName) {
 }
 
 // 1.14d mac: 002d6837
-BOOL __fastcall HandleWhisperReply(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szAccountName) {
+BOOL __fastcall HandleWhisperReply(uint32_t dwUserFlags, uint32_t dwPing, char * szText, char * szAccountName) {
     char szWhisperBody[256];
     char szWhisperTarget[256];
     char szFormattedMsg[256];
@@ -1606,20 +1606,20 @@ BOOL __fastcall HandleWhisperReply(uint32_t dwCbArg1, uint32_t dwCbArg2, char * 
 static void __fastcall CheckEmoteTarget(char * szPlayerName, char * szEmoteText) {
     int i;
     uint16_t* pwszClear;
-    uint16_t aWStack_678[576];
+    uint16_t wszText[576];
     char szFormatted[500];
     sprintf(szFormatted, "You whisper to %s: %s", szPlayerName, szEmoteText);
-    for (i = 0; i < (int)_countof(aWStack_678); i++) {
-      aWStack_678[i] = L'\0';
+    for (i = 0; i < (int)_countof(wszText); i++) {
+      wszText[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(aWStack_678, szFormatted, 0x240);
-    OOGUtilities::AppendChatText(aWStack_678);
-    ChatDlg::AppendTextToTextBoxForComCallback(aWStack_678, 2);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szFormatted, 0x240);
+    OOGUtilities::AppendChatText(wszText);
+    ChatDlg::AppendTextToTextBoxForComCallback(wszText, 2);
 }
 
 // 1.14d mac: 002d6a83
-BOOL __fastcall ProcessEmoteCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szEmoteArg) {
+BOOL __fastcall ProcessEmoteCommand(uint32_t dwUserFlags, uint32_t dwPing, char * szText, char * szEmoteArg) {
     char szEmoteBody[256];
     char szEmoteTarget[256];
     char szFormattedMsg[256];
@@ -1924,14 +1924,14 @@ static D2ChannelUserStrc * AddChannelUserEntry(char * szUsername, uint32_t * pCh
 }
 
 // 1.14d mac: 002d585d
-BOOL __fastcall AddChannelUser(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pszUsername, uint32_t * pCharData) {
-    CreateChannelUserEntry((char*)pszUsername, pCharData, dwStatusFlags);
+BOOL __fastcall AddChannelUser(uint32_t dwUserFlags, uint32_t dwPing, uint32_t * pszUsername, uint32_t * pCharData) {
+    CreateChannelUserEntry((char*)pszUsername, pCharData, dwUserFlags);
     return 1;
 }
 
-static void sOnChannelUserJoined(uint32_t * pCharData, uint32_t dwStatusFlags, uint32_t * pszUsername) {
+static void sOnChannelUserJoined(uint32_t * pCharData, uint32_t dwUserFlags, uint32_t * pszUsername) {
     char szNotifyMsg[500];
-    D2ChannelUserStrc* pCreatedUser = CreateChannelUserEntry((char*)pszUsername, pCharData, dwStatusFlags);
+    D2ChannelUserStrc* pCreatedUser = CreateChannelUserEntry((char*)pszUsername, pCharData, dwUserFlags);
     if (!gnNotifyEnabled) {
       return;
     }
@@ -1946,8 +1946,8 @@ static void sOnChannelUserJoined(uint32_t * pCharData, uint32_t dwStatusFlags, u
 }
 
 // 1.14d mac: 002d587e
-BOOL __fastcall OnChannelUserJoinedCallback(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pCharData, uint32_t * pszUsername) {
-    sOnChannelUserJoined(pszUsername, dwStatusFlags, pCharData);
+BOOL __fastcall OnChannelUserJoinedCallback(uint32_t dwUserFlags, uint32_t dwPing, uint32_t * pCharData, uint32_t * pszUsername) {
+    sOnChannelUserJoined(pszUsername, dwUserFlags, pCharData);
     return 1;
 }
 
@@ -2044,7 +2044,7 @@ void __stdcall ClearAllChannelUsers() {
     ScrollChannelUserList(0);
 }
 
-BOOL __fastcall HandleChannelUserLeave(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t * pUnused, uint32_t dwUnused) {
+BOOL __fastcall HandleChannelUserLeave(uint32_t dwUserFlags, uint32_t dwPing, uint32_t * pUnused, uint32_t dwUnused) {
     RemoveChannelUser((char*)pUnused);
     return 1;
 }
@@ -2052,7 +2052,7 @@ BOOL __fastcall HandleChannelUserLeave(uint32_t dwCbArg1, uint32_t dwCbArg2, uin
 // Chat event handler at gaComCallbackDispatch[7]: prints "You have joined channel: %s" to the chat box, copies szChannelName into gszCurrentChannelName and the multiplayer ini data (last channel, and the first-channel slot if empty), shows every gaChatUserListButtonArray button, deactivates gpCtlLobbyAccountList and clears the channel user list. Returns 1.
 // Provenance: asm 004496b0 (string "You have joined channel: %s"); dispatch slot 0070ec3c.
 // 1.14d mac: 002d5c32
-BOOL __fastcall HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwUnused, char * szChannelName) {
+BOOL __fastcall HandleJoinedChannel(uint32_t dwUserFlags, uint32_t dwPing, uint32_t dwUnused, char * szChannelName) {
     int i;
     uint16_t* pwszClear;
     uint16_t wszChannelMsg[576];

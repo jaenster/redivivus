@@ -478,7 +478,7 @@ uint16_t * __fastcall StringConvertCharToWchar(uint16_t * pwszBuffer, char * psz
     uint16_t* pwszSrc;
     int nWideLen;
     uint16_t wszBuffer[1024];
-    char cTmp;
+    char cUnused;
     char* pszCur;
     int nStrLen;
     nStrLen = (int)::strlen(pszBuffer);

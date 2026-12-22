@@ -1054,7 +1054,7 @@ DWORD __stdcall GetDnsResults(void * lpThreadParam) {
 }
 
 // 1.14d mac: 000508f7
-void __fastcall GetDnsRecordSync(char * * ppszDnsOutput, char * nDnsThreadParam2) {
+void __fastcall GetDnsRecordSync(char * * ppszDnsOutput, char * pszHost) {
     // Static local variables (originally global data)
     static D2DnsThreadParamStrc tDnsThreadParam = {}; D2_STATIC_GUARD(tDnsThreadParam, "Bnclient::BnSend::GetDnsRecordSync::tDnsThreadParam");
 
@@ -1063,7 +1063,7 @@ void __fastcall GetDnsRecordSync(char * * ppszDnsOutput, char * nDnsThreadParam2
     /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ *(uint8_t*)ppszDnsOutput = 0;
     DWORD dwThreadId = 0;
     tDnsThreadParam.pszOut = (char*)ppszDnsOutput;
-    tDnsThreadParam.pszHost = nDnsThreadParam2;
+    tDnsThreadParam.pszHost = pszHost;
 #if !defined(_WIN32) && D2_MAC_CARBON
     // The Mac layer's CreateThread names the thread (1.14d mac 00050973).
     HANDLE hThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)GetDnsResults, &tDnsThreadParam, 0, &dwThreadId, "sGetServersList");
@@ -1850,8 +1850,8 @@ int __fastcall SendNewsInfo(pfnNewsEntryCallback pfnMotdCallback, pfnVoidNoArgCa
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 0051dc70..0051dc79; unreferenced in 1.14d.
 static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
+    __time32_t nTime = _time32(pTime);
+    return nTime;
 }
 
 // Hashes CD key data using Storm SBig (SHA-1-like) algorithm. Used for both 16-char and 26-char CD keys. Produces 20-byte hash output.

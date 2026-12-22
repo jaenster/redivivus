@@ -123,20 +123,20 @@ BOOL __fastcall ClearAllLines(::D2WinTextBox * pTextBox) {
       exit(-1);
     }
 
-    D2WinTextBoxLineStrc* pMemoryToFree_00 = pTextBox->sListState.pLineHead;
-    while (pMemoryToFree_00) {
-      pNextLineNode = pMemoryToFree_00->pNext;
+    D2WinTextBoxLineStrc* pLineToFree = pTextBox->sListState.pLineHead;
+    while (pLineToFree) {
+      pNextLineNode = pLineToFree->pNext;
       nColIdx = 0;
       do {
-        if (pMemoryToFree_00->apwszCells[nColIdx]) {
-          D2_FREE_AT(pMemoryToFree_00->apwszCells[nColIdx], ".\\Src\\D2WinTextBox.cpp", 0xe7);
+        if (pLineToFree->apwszCells[nColIdx]) {
+          D2_FREE_AT(pLineToFree->apwszCells[nColIdx], ".\\Src\\D2WinTextBox.cpp", 0xe7);
         }
 
         nColIdx++;
       } while (nColIdx < 5);
 
-      D2_FREE_AT(pMemoryToFree_00, ".\\Src\\D2WinTextBox.cpp", 0xe9);
-      pMemoryToFree_00 = pNextLineNode;
+      D2_FREE_AT(pLineToFree, ".\\Src\\D2WinTextBox.cpp", 0xe9);
+      pLineToFree = pNextLineNode;
     }
 
     pTextBox->sListState.pTopLine = 0;

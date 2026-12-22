@@ -103,42 +103,42 @@ void __fastcall XSHA1Transform(D2XSHA1ContextStrc * pShaCtx) {
     uint32_t nC = pShaCtx->state.h[2];
     uint32_t nD = pShaCtx->state.h[3];
     uint32_t nE = pShaCtx->state.h[4];
-    uint32_t nTemp;
+    uint32_t nNewA;
     uint32_t nRound = 0;
     for (; nRound < 20; nRound++) {
-      nTemp = ((nA << 5) | (nA >> 27)) + ((~nB & nD) | (nC & nB)) + aW[nRound] + nE + 0x5a827999;
+      nNewA = ((nA << 5) | (nA >> 27)) + ((~nB & nD) | (nC & nB)) + aW[nRound] + nE + 0x5a827999;
       nE = nD;
       nD = nC;
       nC = (nB << 30) | (nB >> 2);
       nB = nA;
-      nA = nTemp;
+      nA = nNewA;
     }
 
     for (; nRound < 40; nRound++) {
-      nTemp = ((nA << 5) | (nA >> 27)) + (nD ^ nC ^ nB) + aW[nRound] + nE + 0x6ed9eba1;
+      nNewA = ((nA << 5) | (nA >> 27)) + (nD ^ nC ^ nB) + aW[nRound] + nE + 0x6ed9eba1;
       nE = nD;
       nD = nC;
       nC = (nB << 30) | (nB >> 2);
       nB = nA;
-      nA = nTemp;
+      nA = nNewA;
     }
 
     for (; nRound < 60; nRound++) {
-      nTemp = ((nA << 5) | (nA >> 27)) + (((nC | nB) & nD) | (nC & nB)) + aW[nRound] + nE + 0x8f1bbcdc;
+      nNewA = ((nA << 5) | (nA >> 27)) + (((nC | nB) & nD) | (nC & nB)) + aW[nRound] + nE + 0x8f1bbcdc;
       nE = nD;
       nD = nC;
       nC = (nB << 30) | (nB >> 2);
       nB = nA;
-      nA = nTemp;
+      nA = nNewA;
     }
 
     for (; nRound < _countof(aW); nRound++) {
-      nTemp = ((nA << 5) | (nA >> 27)) + (nD ^ nC ^ nB) + aW[nRound] + nE + 0xca62c1d6;
+      nNewA = ((nA << 5) | (nA >> 27)) + (nD ^ nC ^ nB) + aW[nRound] + nE + 0xca62c1d6;
       nE = nD;
       nD = nC;
       nC = (nB << 30) | (nB >> 2);
       nB = nA;
-      nA = nTemp;
+      nA = nNewA;
     }
 
     pShaCtx->state.h[0] += nA;
@@ -1218,8 +1218,8 @@ BOOL __fastcall IncomingPacketHandler(uint8_t nPacketId, char * pBytes, uint32_t
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 00521b40..00521b49; unreferenced in 1.14d.
 static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
+    __time32_t nTime = _time32(pTime);
+    return nTime;
 }
 
 // Initializes the SRP context by calling SetParameters with the Battle.net N (safe prime) and g (generator) values, then seeds the RNG with GetTickCount() for ephemeral key generation. Must be called before any SRP logon/create/change flow.
@@ -1949,8 +1949,8 @@ void __fastcall TransformCdKeyToken(char * nCdKeyValue, uint32_t * pOutPublic, u
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 00522bb0..00522bb9; unreferenced in 1.14d.
 static __time32_t __stdcall GetTime32B(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
+    __time32_t nTime = _time32(pTime);
+    return nTime;
 }
 
 void __fastcall GenerateRandomString(char * szOutBuf, int32_t nLength) {

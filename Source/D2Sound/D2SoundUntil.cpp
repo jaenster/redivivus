@@ -49,8 +49,8 @@ float LogToLinearNoParam(float fValue) {
     return (float)dResult;
 }
 
-float LinearToLogNoParam(float fValue, float fValue2) {
-    long double dResult = pow((double)fValue, (double)fValue2);
+float LinearToLogNoParam(float fValue, float fExponent) {
+    long double dResult = pow((double)fValue, (double)fExponent);
     return (float)dResult;
 }
 

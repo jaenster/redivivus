@@ -119,7 +119,7 @@ void __stdcall CreateSoundThread();
 float __stdcall LogVolumeToLinear(float fVolume);
 float __stdcall LinearToLogVolume(float fLinearValue, float fScale);
 float LogToLinearNoParam(float fValue);
-float LinearToLogNoParam(float fValue, float fValue2);
+float LinearToLogNoParam(float fValue, float fExponent);
 // No register arguments: EAX is first written by FNSTSW AX at 00516607 and only carries the x87 status word (1.14d asm).
 float __stdcall ClampVolume(float fValue, float fMax, float fInput);
 float __stdcall ClampAttenuation(float fMillibels);

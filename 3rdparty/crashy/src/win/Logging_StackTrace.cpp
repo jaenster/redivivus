@@ -304,7 +304,7 @@ static __attribute__((noinline)) void __fastcall FormatFunctionInfo(D2CrashFrame
     szOutput[0] = '\0';
     szParamDetail[0] = '\0';
     if (pAddrInfo->b10) {
-      __snprintf_s(szParamDetail, 0x50, -1, " (%p,%p,%p,%p)", (void*)pAddrInfo->unk14[0], (void*)pAddrInfo->unk14[1], (void*)pAddrInfo->unk14[2], (void*)pAddrInfo->unk14[3]);
+      __snprintf_s(szParamDetail, 0x50, -1, " (%p,%p,%p,%p)", (void*)pAddrInfo->anParams[0], (void*)pAddrInfo->anParams[1], (void*)pAddrInfo->anParams[2], (void*)pAddrInfo->anParams[3]);
     }
     if (!pSymInfo->szSymbol[0]) {
       __snprintf_s(szOutput, 0x400, -1, "DBG-ADDR<%p>(\"%s\")%s", (void*)pAddrInfo->dwReturnAddr, pSymInfo->szModule, szParamDetail);

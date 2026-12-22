@@ -71,7 +71,7 @@ void __stdcall SendMotd();
 void __stdcall SendCancelGameCreate();
 // Tail-calls MCPSend and returns that BOOL in EAX; its only caller tests EAX to decide whether the realm character-list request failed. Typed void, that decision came from an uninitialised local.
 int __stdcall SendCharList2();
-void __fastcall SendCharRank(char * szText, uint32_t dwField1, uint32_t dwField2);
+void __fastcall SendCharRank(char * szText, uint32_t bHardcore, uint32_t nLadderRequestMode);
 void __fastcall SetGameListCallbacks(pfnMCPGameListEntry pfnEntryCallback, pfnVoidNoArgCallback pfnCompleteCallback);
 void __fastcall SetMessageCallback(pfnMCPMessage pfnCallback);
 } // namespace D2MCPClient::McpConnect

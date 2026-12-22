@@ -18,7 +18,7 @@ extern uint32_t g_dServerStartTime;                                             
 void __stdcall RunModuleInitializers();                                         // 1.00 D2Server: 100091f0
 void __cdecl PostStatusMessage(int bIsError, char * pFmt, ...);                 // 1.00 D2Server: 10009310
 bool __fastcall CB_UnlockDatabaseCharacter(char * pszGameName);                        // 1.00 D2Server: 100093d0
-void __fastcall CB_EnterGame(uint32_t dwToken, char * szText, uint16_t wField1, uint16_t wField2, uint16_t wField3); // 1.00 D2Server: 100093f0
+void __fastcall CB_EnterGame(uint32_t dwToken, char * szText, uint16_t wCharClass, uint16_t wCharLevel, uint16_t wCharStatus); // 1.00 D2Server: 100093f0
 void __fastcall CB_LeaveGame(uint32_t dwToken, uint16_t wClass, uint16_t wLevel, uint32_t dwExperienceLo, uint32_t dwExperienceHi, uint32_t dwFlags, char * szCharName, char * szAccountName); // 1.00 D2Server: 10009420
 bool __fastcall CB_GetDatabaseCharacter(char * pszGameName, uint32_t dwToken); // 1.00 D2Server: 10009470
 void __fastcall CB_SaveDatabaseCharacter(char * szAccountName, char * szCharName, uint16_t * pRecord, uint32_t nExpectedSize, uint32_t dwExtra); // 1.00 D2Server: 10009490

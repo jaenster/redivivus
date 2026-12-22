@@ -444,8 +444,8 @@ int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_
 #endif
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-// Initializes a 4-element stream buffer structure by copying 4 sequential parameters into consecutive fields (pVal0→field[0], pVal1→field[1], pVal2→field[2], pVal3→field[3]). Used for stream buffer initialization in custom calling convention (ECX register for destination pointer).
-uint32_t * __thiscall SetStreamBuffer4(uint32_t * pdwValues, uint32_t pVal0, uint32_t pVal1, uint32_t pVal2, uint32_t pVal3);
+// Initializes a 4-element stream buffer structure by copying 4 sequential parameters into consecutive fields (dwFirst→field[0], dwSecond→field[1], dwThird→field[2], dwFourth→field[3]). Used for stream buffer initialization in custom calling convention (ECX register for destination pointer).
+uint32_t * __thiscall SetStreamBuffer4(uint32_t * pdwValues, uint32_t dwFirst, uint32_t dwSecond, uint32_t dwThird, uint32_t dwFourth);
 // Copies a 4-element stream buffer structure from source to destination by copying 4 consecutive fields. Custom calling convention uses ECX for destination pointer. Used for duplicating stream buffer state.
 uint32_t * __thiscall CopyStreamBuffer4(uint32_t * pDest, uint32_t * pSrc);
 int __fastcall CheckArchiveDontCloseHandle(intptr_t pArchive);

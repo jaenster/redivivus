@@ -125,12 +125,12 @@ uint32_t gbCompressionDebugOutput = 0; D2_GLOBAL_GUARD(gbCompressionDebugOutput,
 
 namespace Storm::Source::SFile {
 
-// Initializes a 4-element stream buffer structure by copying 4 sequential parameters into consecutive fields (pVal0→field[0], pVal1→field[1], pVal2→field[2], pVal3→field[3]). Used for stream buffer initialization in custom calling convention (ECX register for destination pointer).
-uint32_t * __thiscall SetStreamBuffer4(uint32_t * pdwValues, uint32_t pVal0, uint32_t pVal1, uint32_t pVal2, uint32_t pVal3) {
-    *pdwValues = pVal0;
-    pdwValues[1] = pVal1;
-    pdwValues[2] = pVal2;
-    pdwValues[3] = pVal3;
+// Initializes a 4-element stream buffer structure by copying 4 sequential parameters into consecutive fields (dwFirst→field[0], dwSecond→field[1], dwThird→field[2], dwFourth→field[3]). Used for stream buffer initialization in custom calling convention (ECX register for destination pointer).
+uint32_t * __thiscall SetStreamBuffer4(uint32_t * pdwValues, uint32_t dwFirst, uint32_t dwSecond, uint32_t dwThird, uint32_t dwFourth) {
+    *pdwValues = dwFirst;
+    pdwValues[1] = dwSecond;
+    pdwValues[2] = dwThird;
+    pdwValues[3] = dwFourth;
     return pdwValues;
 }
 

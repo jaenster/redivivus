@@ -423,12 +423,12 @@ void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dw
 }
 
 void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
-    int nXEnd_00;
+    int nRight;
     uint32_t nHeight;
     int nYEnd;
     uint32_t nWidth;
     int nXStart;
-    int nYEnd_00;
+    int nCenterY;
     uint8_t dwColor;
     int nXEnd = pRect->left;
     if (nXEnd > pRect->right) {
@@ -449,18 +449,18 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
       }
 
       nXStart = (nWidth >> 1) + nXEnd;
-      nXEnd_00 = nWidth + nXEnd;
-      nYEnd_00 = (nHeight >> 1) + nYStart;
+      nRight = nWidth + nXEnd;
+      nCenterY = (nHeight >> 1) + nYStart;
       nYEnd = nHeight + nYStart;
-      if (!(nXEnd_00 >= 0 && nXEnd <= RENDERER_nWindowWidth && nYEnd >= 0 && nYStart <= RENDERER_nWindowHeight)) {
+      if (!(nRight >= 0 && nXEnd <= RENDERER_nWindowWidth && nYEnd >= 0 && nYStart <= RENDERER_nWindowHeight)) {
         return;
       }
 
       dwColor = (uint8_t)nPaletteIndex;
-      Renderer::DrawLine(nXStart, nYStart, nXEnd_00, nYEnd_00, dwColor, 0xff);
-      Renderer::DrawLine(nXEnd_00, nYEnd_00, nXStart, nYEnd, dwColor, 0xff);
-      Renderer::DrawLine(nXStart, nYEnd, nXEnd, nYEnd_00, dwColor, 0xff);
-      Renderer::DrawLine(nXEnd, nYEnd_00, nXStart, nYStart, dwColor, 0xff);
+      Renderer::DrawLine(nXStart, nYStart, nRight, nCenterY, dwColor, 0xff);
+      Renderer::DrawLine(nRight, nCenterY, nXStart, nYEnd, dwColor, 0xff);
+      Renderer::DrawLine(nXStart, nYEnd, nXEnd, nCenterY, dwColor, 0xff);
+      Renderer::DrawLine(nXEnd, nCenterY, nXStart, nYStart, dwColor, 0xff);
       return;
     }
 }

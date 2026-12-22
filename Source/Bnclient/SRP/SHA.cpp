@@ -117,9 +117,9 @@ int32_t __fastcall BigIntCompareValue(BigData * pBigInt, uint32_t dwValue) {
     BigData* pTmpBigInt;
     Storm::Source::SBig::SBigNew(&pTmpBigInt);
     Storm::Source::SBig::SBigFromUnsigned(pTmpBigInt, dwValue);
-    int32_t dwTmp = Storm::Source::SBig::CompareBigBuffersForSha1(pBigInt, pTmpBigInt);
+    int32_t nCompare = Storm::Source::SBig::CompareBigBuffersForSha1(pBigInt, pTmpBigInt);
     Storm::Source::SBig::SBigDel(pTmpBigInt);
-    return dwTmp;
+    return nCompare;
 }
 
 #if !D2_OS_MAC

@@ -423,16 +423,16 @@ D2ControlStrc * __stdcall FormsCreateAnyForm(FORMS_PredefinedFormStrc * pForm) {
     DC6* pBackgroundDC6 = pForm->pDC6 ? *pForm->pDC6 : 0;
     switch (pForm->neD2FormType) {
       case FORM_TextBox:
-        pTextBox = D2WinTextBox::D2WinTextBox(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nExtraParam, pForm->nLabelAsLocaleStringId, pBackgroundDC6, pForm->fpOnPressCallback, pForm->nFlagsOrType, (int*)pForm->pTypeArg2, (int*)pForm->pTypeArg1);
+        pTextBox = D2WinTextBox::D2WinTextBox(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nExtraParam, pForm->nLabelAsLocaleStringId, pBackgroundDC6, pForm->fpOnPressCallback, pForm->nFlagsOrType, (int*)pForm->pFontOrCallback, (int*)pForm->pTypeData);
       return (D2ControlStrc*)pTextBox;
       case FORM_EditBox:
-        pEditBox = D2WinEditBox::D2WinEditBox(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nExtraParam, pForm->nLabelAsLocaleStringId, pBackgroundDC6, (fpD2WinEditBoxSubmit)pForm->pTypeArg1, pForm->fpOnPressCallback, pForm->nFlagsOrType, (uint32_t*)pForm->pTypeArg2);
+        pEditBox = D2WinEditBox::D2WinEditBox(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nExtraParam, pForm->nLabelAsLocaleStringId, pBackgroundDC6, (fpD2WinEditBoxSubmit)pForm->pTypeData, pForm->fpOnPressCallback, pForm->nFlagsOrType, (uint32_t*)pForm->pFontOrCallback);
       return (D2ControlStrc*)pEditBox;
       case FORM_Image:
-        pImage = D2WinImage::D2WinImage(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->fpOnPressCallback, (D2WinImageHitArea*)pForm->pTypeArg1, (::Key)pForm->pTypeArg2);
+        pImage = D2WinImage::D2WinImage(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->fpOnPressCallback, (D2WinImageHitArea*)pForm->pTypeData, (::Key)pForm->pFontOrCallback);
       return (D2ControlStrc*)pImage;
       case FORM_AnimImage:
-        pAnimImage = D2WinAnimImage(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->nExtraParam, pForm->fpOnPressCallback, (FORMS_AnimFrameStrc*)pForm->pTypeArg1, pForm->nLabelAsLocaleStringId, (fpD2WinAnimImageNotify)pForm->pTypeArg2);
+        pAnimImage = D2WinAnimImage(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->nExtraParam, pForm->fpOnPressCallback, (FORMS_AnimFrameStrc*)pForm->pTypeData, pForm->nLabelAsLocaleStringId, (fpD2WinAnimImageNotify)pForm->pFontOrCallback);
       return (D2ControlStrc*)pAnimImage;
       case FORM_ImageEx:
         pImageEx = D2WinImage::CreateImageEx(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->nExtraParam, pForm->nLabelAsLocaleStringId);
@@ -441,10 +441,10 @@ D2ControlStrc * __stdcall FormsCreateAnyForm(FORMS_PredefinedFormStrc * pForm) {
         pScrollbar = D2WinScrollbar::D2WinScrollbar(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->fpOnPressCallback);
       return (D2ControlStrc*)pScrollbar;
       case FORM_Button:
-        pButton = D2WinButton::D2WinButton(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->fpOnPressCallback, pForm->nExtraParam, (int32_t)(intptr_t)pForm->pTypeArg1, pForm->nFlagsOrType, pForm->nLabelAsLocaleStringId, (::Mouse)pForm->pTypeArg2);
+        pButton = D2WinButton::D2WinButton(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->fpOnPressCallback, pForm->nExtraParam, (int32_t)(intptr_t)pForm->pTypeData, pForm->nFlagsOrType, pForm->nLabelAsLocaleStringId, (::Mouse)pForm->pFontOrCallback);
       return (D2ControlStrc*)pButton;
       case FORM_List:
-        pList = D2WinList::D2WinList(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], (int*)pForm->pTypeArg1, (int*)pForm->pTypeArg2);
+        pList = D2WinList::D2WinList(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], (int*)pForm->pTypeData, (int*)pForm->pFontOrCallback);
       return (D2ControlStrc*)pList;
       case FORM_Timer:
         pTimer = D2WinTimer::D2WinTimer(pForm->aParams[0], pForm->fpOnPressCallback);
@@ -456,7 +456,7 @@ D2ControlStrc * __stdcall FormsCreateAnyForm(FORMS_PredefinedFormStrc * pForm) {
         pProgressBar = D2WinProgressBar::D2WinProgressBar(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3]);
       return &pProgressBar->sControl;
       case FORM_AccountList:
-        pAccountList = D2WinAccountList::D2WinAccountList(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nFlagsOrType, (uint32_t*)pForm->pTypeArg2);
+        pAccountList = D2WinAccountList::D2WinAccountList(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nFlagsOrType, (uint32_t*)pForm->pFontOrCallback);
       return (D2ControlStrc*)pAccountList;
     }
 

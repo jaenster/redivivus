@@ -154,8 +154,8 @@ bool __fastcall CB_UnlockDatabaseCharacter(char * pszGameName) {
 
 // Callback slot 0x14.
 // 1.00 D2Server: 100093f0
-void __fastcall CB_EnterGame(uint32_t dwToken, char * szText, uint16_t wField1, uint16_t wField2, uint16_t wField3) {
-    ToMCP::ToMCP_SendMotd(dwToken, szText, wField1, wField2, wField3);
+void __fastcall CB_EnterGame(uint32_t dwToken, char * szText, uint16_t wCharClass, uint16_t wCharLevel, uint16_t wCharStatus) {
+    ToMCP::ToMCP_SendMotd(dwToken, szText, wCharClass, wCharLevel, wCharStatus);
 }
 
 // Callback slot 0x04: the character to the character server (command 7) and to the

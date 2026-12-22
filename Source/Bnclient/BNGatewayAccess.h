@@ -37,7 +37,7 @@ union UpdateGatewaysFromIni_Slotm1c {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
     /* 0x00 */ int nFieldLen;
-    /* 0x00 */ char * nTmp1;
+    /* 0x00 */ char * pszField;
 };
 
 #endif // D2_MODULE_Bnclient

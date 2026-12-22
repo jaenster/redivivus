@@ -396,8 +396,8 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
     int nYEnd;
     uint32_t nRectHeight;
     int nXStart;
-    int nYEnd_00;
-    uint8_t dwColor_00;
+    int nCenterY;
+    uint8_t byColor;
     int nRectTop;
     int nRectLeft = pRect->left;
     if (nRectLeft > pRect->right) {
@@ -419,17 +419,17 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
 
       nXStart = (nRectHeight >> 1) + nRectLeft;
       nXEnd = nRectHeight + nRectLeft;
-      nYEnd_00 = (nRectWidth >> 1) + nRectTop;
+      nCenterY = (nRectWidth >> 1) + nRectTop;
       nYEnd = nRectWidth + nRectTop;
       if (!(nXEnd >= 0 && nRectLeft <= RENDERER_nWindowWidth && nYEnd >= 0 && nRectTop <= RENDERER_nWindowHeight)) {
         return;
       }
 
-      dwColor_00 = (uint8_t)nPaletteIndex;
-      Glide::DrawLine(nXStart, nRectTop, nXEnd, nYEnd_00, dwColor_00, 0xff);
-      Glide::DrawLine(nXEnd, nYEnd_00, nXStart, nYEnd, dwColor_00, 0xff);
-      Glide::DrawLine(nXStart, nYEnd, nRectLeft, nYEnd_00, dwColor_00, 0xff);
-      Glide::DrawLine(nRectLeft, nYEnd_00, nXStart, nRectTop, dwColor_00, 0xff);
+      byColor = (uint8_t)nPaletteIndex;
+      Glide::DrawLine(nXStart, nRectTop, nXEnd, nCenterY, byColor, 0xff);
+      Glide::DrawLine(nXEnd, nCenterY, nXStart, nYEnd, byColor, 0xff);
+      Glide::DrawLine(nXStart, nYEnd, nRectLeft, nCenterY, byColor, 0xff);
+      Glide::DrawLine(nRectLeft, nCenterY, nXStart, nRectTop, byColor, 0xff);
       return;
     }
 }

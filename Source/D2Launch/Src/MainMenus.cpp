@@ -391,8 +391,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_blizno,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::UIMenuPlayIntroAndReturnToMainScreen,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -402,8 +402,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::UIMenuPlayIntroAndReturnToMainScreen,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -413,8 +413,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_trademark,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::UIMenuMainMenuThunk,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::UIMenuMainMenuThunk,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::UIMenuMainMenuThunk,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -424,8 +424,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::UIMenuMainMenuThunk,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -435,8 +435,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -446,8 +446,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_Diablo2,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -457,8 +457,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)gaMainMenuLogoLeftAnimFrames,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ (void*)gaMainMenuLogoLeftAnimFrames,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -468,8 +468,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)gaMainMenuLogoRightAnimFrames,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ (void*)gaMainMenuLogoRightAnimFrames,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -479,8 +479,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_TitleScreen_or_gameselectscreenEXP,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -490,8 +490,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13f2,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressSinglePlayer,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -501,8 +501,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13f3,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank02,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressSelectBattleNet,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -512,8 +512,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_NarrowButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressShowGatewaySelect,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -523,8 +523,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13f4,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::Test,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -534,8 +534,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13f6,
         /* .pDC6 = */ &DC6_CharSelect_ShortButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::InitCreditsScreen,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -545,8 +545,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13f7,
         /* .pDC6 = */ &DC6_CharSelect_ShortButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::ShowCinematicsMenu,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -556,8 +556,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13f5,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::FreeSoundAndClearMessageLoop,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -567,8 +567,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13f2,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressSinglePlayer,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -578,8 +578,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13f3,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank02,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressSelectBattleNet,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -589,8 +589,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_NarrowButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressShowGatewaySelect,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -600,8 +600,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13f4,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::Test,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -611,8 +611,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
         /* .nFlagsOrType = */ 0x22
     },
     {
@@ -622,8 +622,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_textbox2,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -633,8 +633,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_textbox2,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -644,8 +644,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_textbox2,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -655,8 +655,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_textbox2,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -666,8 +666,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_textbox2,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -677,8 +677,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -688,8 +688,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -699,8 +699,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -710,8 +710,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -721,8 +721,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -732,8 +732,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -743,8 +743,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -754,8 +754,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -765,8 +765,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::OnPressLogIn,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::OnPressLogIn,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -776,8 +776,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::OnPressLogIn,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::OnPressLogIn,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x21
     },
     {
@@ -787,8 +787,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x1465,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::UIMenuAndOneMorePleaseWait,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -798,8 +798,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2b64,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressSaveAccountNameAndShowDisconnected,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -809,8 +809,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x14a8,
         /* .pDC6 = */ &DC6_FrontEnd_3WideButtonBlank,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::OnPressLogIn,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -820,8 +820,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ed,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressReturnToMainMenuForCreditsAndMainMenuAgain,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -831,8 +831,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -842,8 +842,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_CharSelect_creditsbckg,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -853,8 +853,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ed,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressReturnToMainMenuForCreditsAndMainMenuAgain,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -864,8 +864,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont4Ex1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont4Ex1,
         /* .nFlagsOrType = */ 0x90
     },
     {
@@ -875,8 +875,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont4Ex1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont4Ex1,
         /* .nFlagsOrType = */ 0x80
     },
     {
@@ -886,8 +886,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont4Ex1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont4Ex1,
         /* .nFlagsOrType = */ 0x82
     },
     {
@@ -897,8 +897,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressCreditsEndCheck,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -908,8 +908,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont4Ex1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont4Ex1,
         /* .nFlagsOrType = */ 0x90
     },
     {
@@ -919,8 +919,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont4Ex1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont4Ex1,
         /* .nFlagsOrType = */ 0x80
     },
     {
@@ -930,8 +930,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont4Ex1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont4Ex1,
         /* .nFlagsOrType = */ 0x82
     },
     {
@@ -941,8 +941,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_CinematicsSelection,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -952,8 +952,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -963,8 +963,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x1029,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayIntroCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -974,8 +974,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x102a,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayAct2StartCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -985,8 +985,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x102b,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayAct3StartCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -996,8 +996,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x102c,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayAct4StartCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1007,8 +1007,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13f9,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayAct4EndCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1018,8 +1018,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressReloadMediaMpqAndReturnToMainMenu,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1029,8 +1029,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::ShowCinematicsMenuAndSetFlag,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1040,8 +1040,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressSetInsertPlayCdForCinematicDisc,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1051,8 +1051,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressSetInsertPlayCd,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1062,8 +1062,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_CinematicsSelectionEXP,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1073,8 +1073,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1084,8 +1084,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x5525,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayIntroCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1095,8 +1095,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x5526,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayAct2StartCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1106,8 +1106,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x5527,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayAct3StartCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1117,8 +1117,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x5528,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayAct4StartCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1128,8 +1128,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x5529,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayAct4EndCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1139,8 +1139,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x552a,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayExpansionIntroCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1150,8 +1150,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x552b,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressPlayExpansionOutroCinematic,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1161,8 +1161,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressReloadMediaMpqAndReturnToMainMenu,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1172,8 +1172,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_GWListBox,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1183,8 +1183,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1194,8 +1194,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont0Ex4,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont0Ex4,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1205,8 +1205,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_joingamescrollbars,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressRealmList,
-        /* .pTypeArg1 = */ (void*)gaMenuTextBoxScrollbarGeom3,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)gaMenuTextBoxScrollbarGeom3,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0xd
     },
     {
@@ -1216,8 +1216,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::StorePreferedRealmAgain,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1227,8 +1227,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressDestroyListsAndReturnToMainMenu,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1238,8 +1238,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_TermsofUseBckg,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1249,8 +1249,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_joingamescrollbars,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)gaMenuTextBoxScrollbarGeom2,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont4,
+        /* .pTypeData = */ (void*)gaMenuTextBoxScrollbarGeom2,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x4
     },
     {
@@ -1260,8 +1260,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x143d,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressCreateBattleNetAccount,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1271,8 +1271,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x143e,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressReturnToMainMenuAgain,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1282,8 +1282,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1293,8 +1293,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::ScrollListExUp,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x6
     },
     {
@@ -1304,8 +1304,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::ScrollListExDown,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x6
     },
     {
@@ -1315,8 +1315,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::OnSubmitCreateBattleNetAccount,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::OnSubmitCreateBattleNetAccount,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1326,8 +1326,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::OnSubmitCreateBattleNetAccount,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::OnSubmitCreateBattleNetAccount,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x21
     },
     {
@@ -1337,8 +1337,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::OnSubmitCreateBattleNetAccount,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::OnSubmitCreateBattleNetAccount,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x21
     },
     {
@@ -1348,8 +1348,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::OnSubmitCreateBattleNetAccount,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1359,8 +1359,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ed,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressReturnToMainMenuAgain,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1370,8 +1370,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::HandlePasswordChange,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::HandlePasswordChange,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1381,8 +1381,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::HandlePasswordChange,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::HandlePasswordChange,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x21
     },
     {
@@ -1392,8 +1392,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::HandlePasswordChange,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::HandlePasswordChange,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x21
     },
     {
@@ -1403,8 +1403,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::HandlePasswordChange,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::HandlePasswordChange,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x21
     },
     {
@@ -1414,8 +1414,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::HandlePasswordChange,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1425,8 +1425,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ed,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1436,8 +1436,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1447,8 +1447,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1458,8 +1458,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1469,8 +1469,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1480,8 +1480,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressNewAccountNoticeOk,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1491,8 +1491,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressDestroyListAndReturnToMainMenuAgain,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1502,8 +1502,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_CurRealm_or_Realmselect,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1513,8 +1513,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1524,8 +1524,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2b31,
         /* .pDC6 = */ &DC6_FrontEnd_NarrowButtonBlank02_or_RealmSelectbuttonthin,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::OpenRealmChangeDialog,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1535,8 +1535,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1546,8 +1546,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_CurRealm_or_Realmselect,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1557,8 +1557,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1568,8 +1568,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2b31,
         /* .pDC6 = */ &DC6_FrontEnd_NarrowButtonBlank02_or_RealmSelectbuttonthin,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::OpenRealmChangeDialog,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1579,8 +1579,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1590,8 +1590,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_GWListBox,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1601,8 +1601,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1612,8 +1612,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont0Ex4,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont0Ex4,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1623,8 +1623,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_joingamescrollbars,
         /* .fpOnPressCallback = */ &D2Launch::Launcher::HandleRealmChange,
-        /* .pTypeArg1 = */ (void*)gaMenuTextBoxScrollbarGeom4,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)gaMenuTextBoxScrollbarGeom4,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0xd
     },
     {
@@ -1634,8 +1634,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::ChangeClosedRealmChoice,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1645,8 +1645,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::Launcher::OnPressLoadCharListForPreferredRealm,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1656,8 +1656,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_GWListBox,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1667,8 +1667,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -1678,8 +1678,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont0Ex4,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont0Ex4,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1689,8 +1689,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_joingamescrollbars,
         /* .fpOnPressCallback = */ &D2Launch::Launcher::HandleRealmChange,
-        /* .pTypeArg1 = */ (void*)gaMenuTextBoxScrollbarGeom4,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)gaMenuTextBoxScrollbarGeom4,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0xd
     },
     {
@@ -1700,8 +1700,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::ChangeClosedRealmChoice,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1711,8 +1711,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::Launcher::OnPressLoadCharListForPreferredRealm,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1722,8 +1722,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont4,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1733,8 +1733,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::OnPressPumpRealmCharListLoad,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1744,8 +1744,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x1499,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::UIMenuCreateHeroSinglePlayerThunk,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1755,8 +1755,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ed,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::UIMenuDisconnectAndReturnToMainMenu,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1766,8 +1766,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x1498,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::OnPressConfirmDeleteCharacter,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1777,8 +1777,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::SelectCharHandler,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -1788,8 +1788,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x5,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1799,8 +1799,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x5,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1810,8 +1810,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x5,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1821,8 +1821,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x5,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1832,8 +1832,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x5,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1843,8 +1843,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x3,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1854,8 +1854,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x3,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1865,8 +1865,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x3,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1876,8 +1876,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x3,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1887,8 +1887,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x3,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1898,8 +1898,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x3,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1909,8 +1909,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x3,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1920,8 +1920,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x3,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1931,8 +1931,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1942,8 +1942,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1953,8 +1953,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1964,8 +1964,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1975,8 +1975,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1986,8 +1986,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -1997,8 +1997,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -2008,8 +2008,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::HandleCharListClick,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x20
     },
     {
@@ -2019,8 +2019,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2030,8 +2030,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont4,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2041,8 +2041,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_CharSelect_charselectbox,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::CharSel::HandleKeyNavClassic,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::CharSel::HandleKeyNavClassic,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2052,8 +2052,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_CharSelect_charselectboxgrey,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::CharSel::HandleKeyNavClassic,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::CharSel::HandleKeyNavClassic,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2063,8 +2063,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2074,8 +2074,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_CharSelect_selectchararrows,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::OnPressScrollCharListUp,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x8
     },
     {
@@ -2085,8 +2085,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_CharSelect_selectchararrows,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::OnPressScrollCharListDown,
-        /* .pTypeArg1 = */ (void *)0x00000002,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ (void *)0x00000002,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x10
     },
     {
@@ -2096,8 +2096,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
         /* .nFlagsOrType = */ 0x22
     },
     {
@@ -2107,8 +2107,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
         /* .nFlagsOrType = */ 0x22
     },
     {
@@ -2118,8 +2118,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2129,8 +2129,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2140,8 +2140,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_CharSelect_CreateNewCharImage,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::CharSel::HandleKeyNavClassic,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::CharSel::HandleKeyNavClassic,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2151,8 +2151,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont8,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont8,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2162,8 +2162,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_CharSelect__characterselectscreenEXP,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2173,8 +2173,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::SelectCharHandler,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2184,8 +2184,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ed,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::UIMenuDisconnectAndReturnToMainMenu,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2195,8 +2195,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2a50,
         /* .pDC6 = */ &DC6_CharSelect_TallButtonBlank,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::UIMenuCreateHeroSinglePlayerThunk,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x40
     },
     {
@@ -2206,8 +2206,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x58cc,
         /* .pDC6 = */ &DC6_CharSelect_TallButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::MainMenuOnPressShowExpansionCreditsPage,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x40
     },
     {
@@ -2217,8 +2217,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x1498,
         /* .pDC6 = */ &DC6_CharSelect_TallButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::OnPressConfirmDeleteCharacter,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x40
     },
     {
@@ -2228,8 +2228,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_joingamescrollbars,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::CharSel::MainMenuCharSelScrollbarCallback,
-        /* .pTypeArg1 = */ (void*)gaMenuTextBoxScrollbarGeom5,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)gaMenuTextBoxScrollbarGeom5,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x5
     },
     {
@@ -2239,8 +2239,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2722,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::UIMenuCallbackNormalButtonSingleplayerTcpIp,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2250,8 +2250,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2721,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::UIMenuCallbackNightmareButtonSingleplayerTcpIp,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2261,8 +2261,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2720,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::UIMenuCallbackHellButtonSingleplayerTcpIp,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2272,8 +2272,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2283,8 +2283,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_CharSelect_DifficultyLevels,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2294,8 +2294,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressDestroyFormList,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2305,8 +2305,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2316,8 +2316,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ed,
         /* .pDC6 = */ &DC6_FrontEnd_MediumSelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressGotoCharacterSelect,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2327,8 +2327,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_MediumSelButtonBlank,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::OnPressCreateCharacterOk,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2338,8 +2338,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_CharacterCreate_or_charactercreationscreenEXP,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2349,8 +2349,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x3,
         /* .pDC6 = */ &DC6_FrontEnd_fire,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2360,8 +2360,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x3,
         /* .pDC6 = */ &DC6_FrontEnd_fire,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2371,8 +2371,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::ClickOnClassCreate,
-        /* .pTypeArg1 = */ (void*)gaCharSelectAnimFramesAmazon,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::SetAmazonDescription,
+        /* .pTypeData = */ (void*)gaCharSelectAnimFramesAmazon,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::SetAmazonDescription,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2382,8 +2382,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::ClickOnClassCreate,
-        /* .pTypeArg1 = */ (void*)gaCharSelectAnimFramesNecromancer,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::SetNecromancerDescription,
+        /* .pTypeData = */ (void*)gaCharSelectAnimFramesNecromancer,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::SetNecromancerDescription,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2393,8 +2393,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::ClickOnClassCreate,
-        /* .pTypeArg1 = */ (void*)gaCharSelectAnimFramesBarbarian,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::SetBarbarianDescription,
+        /* .pTypeData = */ (void*)gaCharSelectAnimFramesBarbarian,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::SetBarbarianDescription,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2404,8 +2404,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::ClickOnClassCreate,
-        /* .pTypeArg1 = */ (void*)gaCharSelectAnimFramesSorceress,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::SetSorceressDescription,
+        /* .pTypeData = */ (void*)gaCharSelectAnimFramesSorceress,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::SetSorceressDescription,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2415,8 +2415,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::ClickOnClassCreate,
-        /* .pTypeArg1 = */ (void*)gaCharSelectAnimFramesPaladin,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::SetPaladinDescription,
+        /* .pTypeData = */ (void*)gaCharSelectAnimFramesPaladin,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::SetPaladinDescription,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2426,8 +2426,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::ClickOnClassCreate,
-        /* .pTypeArg1 = */ (void*)gaCharSelectAnimFramesNecromancer,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::SetNecromancerDescription,
+        /* .pTypeData = */ (void*)gaCharSelectAnimFramesNecromancer,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::SetNecromancerDescription,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2437,8 +2437,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::ClickOnClassCreate,
-        /* .pTypeArg1 = */ (void*)gaCharSelectAnimFramesSorceress,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::SetSorceressDescription,
+        /* .pTypeData = */ (void*)gaCharSelectAnimFramesSorceress,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::SetSorceressDescription,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2448,8 +2448,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::ClickOnClassCreate,
-        /* .pTypeArg1 = */ (void*)gaCharSelectAnimFramesPaladin,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::SetPaladinDescription,
+        /* .pTypeData = */ (void*)gaCharSelectAnimFramesPaladin,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::SetPaladinDescription,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2459,8 +2459,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::ClickOnClassCreate,
-        /* .pTypeArg1 = */ (void*)gaCharSelectAnimFramesAmazon,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::SetAmazonDescription,
+        /* .pTypeData = */ (void*)gaCharSelectAnimFramesAmazon,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::SetAmazonDescription,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2470,8 +2470,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2481,8 +2481,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_clickbox,
         /* .fpOnPressCallback = */ &D2Launch::UIMenuToggleHardcoreMode,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2492,8 +2492,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2503,8 +2503,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_clickbox,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressToggleLadderFlag,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2514,8 +2514,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2525,8 +2525,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_clickbox,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressToggleLadderFlag,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2536,8 +2536,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2547,8 +2547,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_clickbox,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressToggleLadderFlag,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2558,8 +2558,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2569,8 +2569,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2580,8 +2580,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont0Ex4,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont0Ex4,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2591,8 +2591,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_textbox,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2602,8 +2602,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2613,8 +2613,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2624,8 +2624,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_clickbox,
         /* .fpOnPressCallback = */ &D2Launch::UIMenuToggleHardcoreMode,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2635,8 +2635,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::OnPressCreateCharacterOk,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::OnPressCreateCharacterOk,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2646,8 +2646,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_PopUpOKCancel,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2657,8 +2657,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_OkCancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressCreateHeroSinglePlayer,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2668,8 +2668,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_OkCancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressCommitNewCharacterAndStartGame,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2679,8 +2679,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x8,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2690,8 +2690,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::ClickOnClassCreate,
-        /* .pTypeArg1 = */ (void*)gaCharSelectAnimFramesAssassin,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::SetAssassinDescription,
+        /* .pTypeData = */ (void*)gaCharSelectAnimFramesAssassin,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::SetAssassinDescription,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2701,8 +2701,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::ClickOnClassCreate,
-        /* .pTypeArg1 = */ (void*)gaCharSelectAnimFramesDruid,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::SetDruidDescription,
+        /* .pTypeData = */ (void*)gaCharSelectAnimFramesDruid,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::SetDruidDescription,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2712,8 +2712,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2723,8 +2723,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_clickbox,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressToggleExpansionFlag,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2734,8 +2734,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_joingameclickboxgrey,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2745,8 +2745,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_PopUpOKCancel2,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2756,8 +2756,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x142f,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::OnPressDestroyFormList,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2767,8 +2767,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x142e,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::Launcher::StartGameWithSelectedCharacter,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2778,8 +2778,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x8,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2789,8 +2789,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_PopUpOKCancel2,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2800,8 +2800,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x142f,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::CharSel::MainMenuOnPressDestroyFormListIfExpansion,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2811,8 +2811,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x142e,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::Launcher::HandleUpdateToExpansion,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2822,8 +2822,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont0Ex4,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont0Ex4,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2833,8 +2833,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_PopUpOK,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2844,8 +2844,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressInvokeCurrentMenuInstance,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2855,8 +2855,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x8,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2866,8 +2866,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressInvokeCurrentMenuInstance,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2877,8 +2877,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_PopUp_340x224,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2888,8 +2888,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressInvokeCurrentMenuInstance,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2899,8 +2899,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2910,8 +2910,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x8,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2921,8 +2921,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2932,8 +2932,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_PopUpWide,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2943,8 +2943,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressInvokeCurrentMenuInstance,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2954,8 +2954,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -2965,8 +2965,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x8,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2976,8 +2976,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_PopUpLargest,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2987,8 +2987,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressInvokeCurrentMenuInstance,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -2998,8 +2998,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3009,8 +3009,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3020,8 +3020,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3031,8 +3031,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3042,8 +3042,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_PopUpLargest,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3053,8 +3053,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressInvokeCurrentMenuInstance,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3064,8 +3064,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3075,8 +3075,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3086,8 +3086,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3097,8 +3097,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3108,8 +3108,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_PopUpOK2,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3119,8 +3119,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_OkCancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressInvokeCurrentMenuInstance,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3130,8 +3130,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x8,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3141,8 +3141,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_OkCancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressInvokeCurrentMenuInstance,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3152,8 +3152,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressShowBnetConnectFailedPopup,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3163,8 +3163,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressCancelTermsOfServiceDownload,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3174,8 +3174,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressCancelTermsOfServiceDownload,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3185,8 +3185,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x8,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3196,8 +3196,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13fb,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressSelectOpenBattleNet,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3207,8 +3207,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13fc,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressTcpIpOptions,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3218,8 +3218,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressReturnToMainMenu,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3229,8 +3229,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_tcpipbckg_or_tcpipscreen,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3240,8 +3240,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont3,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3251,8 +3251,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3262,8 +3262,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3273,8 +3273,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13fe,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenuConnectViaTCPIPAndSelectChar,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::DisableControlIfDataNonZero,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::DisableControlIfDataNonZero,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3284,8 +3284,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ff,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::UIMenuTCPIPAddressInput,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::DisableControlIfDataNonZero2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::DisableControlIfDataNonZero2,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3295,8 +3295,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont8,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont8,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3306,8 +3306,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont8,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont8,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3317,8 +3317,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::Test,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3328,8 +3328,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressUpdateIpAddressDisplay,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3339,8 +3339,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3350,8 +3350,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::UIMenuConnectToServerCallback,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::UIMenuConnectToServerCallback,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3361,8 +3361,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_IPAddressBox,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3372,8 +3372,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_PopUpOKCancel2,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3383,8 +3383,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressStartTcpIpTimer,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3394,8 +3394,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::UIMenuConnectToServerCallback,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3405,8 +3405,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3416,8 +3416,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x10
     },
     {
@@ -3427,8 +3427,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3438,8 +3438,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3449,8 +3449,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_downloadpatchbckg,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3460,8 +3460,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_downloadpatchball2,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3471,8 +3471,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressCancelTermsOfServiceDownload,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3482,8 +3482,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ &DC6_FrontEnd_TileableDialog,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3493,8 +3493,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3504,8 +3504,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3515,8 +3515,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3526,8 +3526,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3537,8 +3537,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x8,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3548,8 +3548,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x8,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont7,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3559,8 +3559,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_EditTextBoxWide,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3570,8 +3570,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_EditTextBoxWide,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3581,8 +3581,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3592,8 +3592,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3603,8 +3603,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3614,8 +3614,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3625,8 +3625,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3636,8 +3636,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3647,8 +3647,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2b59,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressSubmitEmailAddress,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3658,8 +3658,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2b5a,
         /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressConfirmSkipEmailPopup,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3669,8 +3669,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressAcceptEmailAddress,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3680,8 +3680,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3691,8 +3691,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2b36,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::OnSubmitResetPassword,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3702,8 +3702,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3713,8 +3713,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x8,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3724,8 +3724,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_EditTextBoxWide,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3735,8 +3735,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3746,8 +3746,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::OnSubmitResetPassword,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::OnSubmitResetPassword,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3757,8 +3757,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_EditTextBoxWide,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3768,8 +3768,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3779,8 +3779,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::OnSubmitResetPassword,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::OnSubmitResetPassword,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3790,8 +3790,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3801,8 +3801,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3812,8 +3812,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3823,8 +3823,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3834,8 +3834,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2b2a,
         /* .pDC6 = */ &DC6_FrontEnd_3WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressChangePassword2,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3845,8 +3845,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2b69,
         /* .pDC6 = */ &DC6_FrontEnd_3WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3856,8 +3856,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2b6b,
         /* .pDC6 = */ &DC6_FrontEnd_3WideButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::UIMenuYouWereDisconnectedFromBattleNet3Thunk,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3867,8 +3867,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressReturnToMainMenuAgainForBnetDisconnected2,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3878,8 +3878,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)&D2Launch::MainMenus::gaMenuFormFontParamsFont2,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3889,8 +3889,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x8,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x2
     },
     {
@@ -3900,8 +3900,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_EditTextBoxWide,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3911,8 +3911,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3922,8 +3922,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::HandleEmailChange,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::HandleEmailChange,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3933,8 +3933,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_EditTextBoxWide,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3944,8 +3944,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3955,8 +3955,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::HandleEmailChange,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::HandleEmailChange,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3966,8 +3966,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_EditTextBoxWide,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3977,8 +3977,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3988,8 +3988,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::HandleEmailChange,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::HandleEmailChange,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -3999,8 +3999,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_EditTextBoxWide,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -4010,8 +4010,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont1,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont1,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -4021,8 +4021,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x4,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Launch::MainMenus::HandleEmailChange,
-        /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
+        /* .pTypeData = */ (void*)&D2Launch::MainMenus::HandleEmailChange,
+        /* .pFontOrCallback = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -4032,8 +4032,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x2b36,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ (OnPress)&D2Launch::MainMenus::HandleEmailChange,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     },
     {
@@ -4043,8 +4043,8 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
         /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected3,
-        /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
+        /* .pTypeData = */ nullptr,
+        /* .pFontOrCallback = */ nullptr,
         /* .nFlagsOrType = */ 0x0
     }
 }; D2_STATIC_GUARD(gaPredefinedForms, "gaPredefinedForms");
@@ -4948,7 +4948,7 @@ uint32_t __stdcall CheckBattleNetIPFlag() {
 void __stdcall UIMenuMainScreenBeforeMenu() {
     int nBufferSize;
     char* szYearPosition;
-    int32_t nSetTextParam2;
+    int32_t nUnused;
     FormsFreeLists();
     FormsCreateAnyFormFromListExEx(2);
     FormsCreateAnyFormFromListExEx(3);
@@ -5418,12 +5418,12 @@ void __stdcall CheckCharacterNameCallback() {
 void __stdcall ValidatePasswordChangeForm() {
     int32_t nPasswordLen;
     uint16_t* wszString = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpBnetAccountEditBox->sControl);
-    uint16_t* wszString_00 = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpBnetPasswordEditBox->sControl);
+    uint16_t* wszPassword = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpBnetPasswordEditBox->sControl);
     BOOL bIsValid = 0;
-    if (wszString && wszString_00) {
+    if (wszString && wszPassword) {
       int32_t nAccountLen;
       nAccountLen = D2Lang::Unicode::UNISYS::strlen(wszString);
-      nPasswordLen = D2Lang::Unicode::UNISYS::strlen(wszString_00);
+      nPasswordLen = D2Lang::Unicode::UNISYS::strlen(wszPassword);
       if (nAccountLen >= 0x1 && nAccountLen <= 0x32 && nPasswordLen >= 0x1 && nPasswordLen <= 0xd) {
         bIsValid = 1;
       }
@@ -6689,11 +6689,11 @@ void __stdcall UIMenuPleaseReadAfterCreatingAccount() {
     uint32_t nFontHeight = D2Win::Src::D2WinFont::GetCurrentFontHeight();
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
     D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x146c), 0, false, 0);
-    int nTextArg3 = (int)nFontHeight / -10;
-    D2Win::Src::D2WinTextBox::SetLinePadding(pTextBox, nTextArg3, 0);
+    int nLinePadding = (int)nFontHeight / -10;
+    D2Win::Src::D2WinTextBox::SetLinePadding(pTextBox, nLinePadding, 0);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0x61);
     D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x146d), 0, false, 0);
-    D2Win::Src::D2WinTextBox::SetLinePadding(pTextBox, nTextArg3, 0);
+    D2Win::Src::D2WinTextBox::SetLinePadding(pTextBox, nLinePadding, 0);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0x62);
     D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x2b77), 0, false, 0);
 }
@@ -7966,10 +7966,10 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
         D2MCPClient::McpConnect::FreeMCP();
         D2Lang::Unicode::UNISYS::sprintf(0x100, wszPopupMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), wszCharName);
         FormsFreeList();
-        void* pSavedFontParams = gaPredefinedForms[0xe0].pTypeArg2;
-        gaPredefinedForms[0xe0].pTypeArg2 = gaMenuFormFontParamsFont1;
+        void* pSavedFontParams = gaPredefinedForms[0xe0].pFontOrCallback;
+        gaPredefinedForms[0xe0].pFontOrCallback = gaMenuFormFontParamsFont1;
         ShowPopupDialog(wszPopupMsg, CloseAndLaunchCharSelect, 1);
-        gaPredefinedForms[0xe0].pTypeArg2 = pSavedFontParams;
+        gaPredefinedForms[0xe0].pFontOrCallback = pSavedFontParams;
         return 0;
       }
 
@@ -9305,23 +9305,23 @@ BOOL __stdcall OnPressReturnToMainMenuAgainForBnetDisconnected2(D2ControlMsg * p
 
 // 1.14d mac: 002bc498
 void __stdcall ShowDisconnectMessage2() {
-    char szField1[256];
-    char szField3[256];
-    char szField2[256];
+    char szOldEmail[256];
+    char szNewEmail[256];
+    char szNewEmailConfirm[256];
     uint16_t* pwszText = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCharSelAccountNameInputControl->sControl);
     BOOL bVisible = D2Lang::Unicode::UNISYS::strlen(pwszText) > 2;
     if (bVisible) {
       pwszText = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectMessage1->sControl);
-      D2Lang::WideCharToUTF8(szField1, (const UnicodeChar*)pwszText, 0x100);
-      bVisible = sIsValidEmailAddress(szField1);
+      D2Lang::WideCharToUTF8(szOldEmail, (const UnicodeChar*)pwszText, 0x100);
+      bVisible = sIsValidEmailAddress(szOldEmail);
       if (bVisible) {
         pwszText = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectMessage3->sControl);
-        D2Lang::WideCharToUTF8(szField3, (const UnicodeChar*)pwszText, 0x100);
-        bVisible = sIsValidEmailAddress(szField3);
+        D2Lang::WideCharToUTF8(szNewEmail, (const UnicodeChar*)pwszText, 0x100);
+        bVisible = sIsValidEmailAddress(szNewEmail);
         if (bVisible) {
           pwszText = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectMessage2->sControl);
-          D2Lang::WideCharToUTF8(szField2, (const UnicodeChar*)pwszText, 0x100);
-          bVisible = sIsValidEmailAddress(szField2);
+          D2Lang::WideCharToUTF8(szNewEmailConfirm, (const UnicodeChar*)pwszText, 0x100);
+          bVisible = sIsValidEmailAddress(szNewEmailConfirm);
         }
       }
     }
@@ -9454,9 +9454,9 @@ void __stdcall UIMenuConnectinToBattleNetWitProgressDots() {
 BOOL __stdcall OnPressSubmitEmailAddress(D2ControlMsg * pControlMsg) {
     char szEmail[256];
     OnPress pfnOnPress1;
-    int32_t nMsgBoxArg5;
-    int32_t nMsgBoxArg7;
-    int32_t nMsgBoxArg8;
+    int32_t bInvalidEmailHotkeys;
+    int32_t bEnableHotkeys;
+    int32_t bSingleButtonEscape;
     BOOL bEmailValid;
     uint16_t* pwszEmail1 = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpnEmailBuffer->sControl);
     uint16_t* pwszEmail2 = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlEnterEmailInput->sControl);
@@ -9466,10 +9466,10 @@ BOOL __stdcall OnPressSubmitEmailAddress(D2ControlMsg * pControlMsg) {
       bEmailValid = sIsValidEmailAddress(szEmail);
       if (!bEmailValid) {
         OnPress pfnBtn1Press;
-        nMsgBoxArg5 = 1;
+        bInvalidEmailHotkeys = 1;
         nEmailCmp = 0x13ee;
         pfnBtn1Press = (OnPress)DismissPopup;
-        CreateMessageBox(D2Lang::StrTable::strtable::GetLocaleString(0x2b5c), D2Lang::StrTable::strtable::GetLocaleString(0x2b5d), nEmailCmp, 0, pfnBtn1Press, nullptr, nMsgBoxArg5, 0);
+        CreateMessageBox(D2Lang::StrTable::strtable::GetLocaleString(0x2b5c), D2Lang::StrTable::strtable::GetLocaleString(0x2b5d), nEmailCmp, 0, pfnBtn1Press, nullptr, bInvalidEmailHotkeys, 0);
         return 1;
       }
 
@@ -9478,10 +9478,10 @@ BOOL __stdcall OnPressSubmitEmailAddress(D2ControlMsg * pControlMsg) {
       return 1;
     }
 
-    nMsgBoxArg8 = 0;
-    nMsgBoxArg7 = 1;
+    bSingleButtonEscape = 0;
+    bEnableHotkeys = 1;
     pfnOnPress1 = (OnPress)DismissPopup;
-    CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b5b), 0x13ee, 0, pfnOnPress1, nullptr, nMsgBoxArg7, nMsgBoxArg8);
+    CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b5b), 0x13ee, 0, pfnOnPress1, nullptr, bEnableHotkeys, bSingleButtonEscape);
     return 1;
 }
 
@@ -9510,9 +9510,9 @@ BOOL __stdcall HandleEmailChange(D2ControlStrc * pControl) {
     char szAccount[256];
     char szOldEmail[256];
     OnPress pfnBtn1Press;
-    int32_t nMsgBoxArg5;
-    int32_t nMsgBoxArg7;
-    int32_t nMsgBoxArg8;
+    int32_t nButton2LabelId;
+    int32_t bEnableHotkeys;
+    int32_t bSingleButtonEscape;
     OnPress pfnBtn2Press;
     if (!pControl) {
       UIMenuYouWereDisconnectedFromBattleNet2();
@@ -9553,13 +9553,13 @@ BOOL __stdcall HandleEmailChange(D2ControlStrc * pControl) {
           nStrId = 0x2b72;
         }
 
-        nMsgBoxArg8 = 0;
-        nMsgBoxArg7 = 1;
+        bSingleButtonEscape = 0;
+        bEnableHotkeys = 1;
         pfnBtn2Press = 0;
-        nMsgBoxArg5 = 0;
+        nButton2LabelId = 0;
         nEmailCmp = 0x13ee;
         pfnBtn1Press = (OnPress)DismissPopup;
-        CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(nStrId), nEmailCmp, nMsgBoxArg5, pfnBtn1Press, pfnBtn2Press, nMsgBoxArg7, nMsgBoxArg8);
+        CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(nStrId), nEmailCmp, nButton2LabelId, pfnBtn1Press, pfnBtn2Press, bEnableHotkeys, bSingleButtonEscape);
         return 1;
       }
     }
@@ -9574,9 +9574,9 @@ BOOL __stdcall OnSubmitResetPassword(D2ControlStrc * pControl) {
     char szAccount[256];
     char szPassword[256];
     OnPress pfnBtn1Press;
-    int32_t nMsgBoxArg5;
-    int32_t nMsgBoxArg7;
-    int32_t nMsgBoxArg8;
+    int32_t nButton2LabelId;
+    int32_t bEnableHotkeys;
+    int32_t bSingleButtonEscape;
     int32_t nMsgBoxTitleId;
     OnPress pfnBtn2Press;
     if (!pControl) {
@@ -9593,13 +9593,13 @@ BOOL __stdcall OnSubmitResetPassword(D2ControlStrc * pControl) {
         if (bResult) {
           bResult = Launcher::gpBNetCallbacks->pfnSendResetPassword(szAccount, szPassword);
           if (bResult) {
-            nMsgBoxArg8 = 0;
-            nMsgBoxArg7 = 1;
+            bSingleButtonEscape = 0;
+            bEnableHotkeys = 1;
             pfnBtn2Press = 0;
-            nMsgBoxArg5 = 0;
+            nButton2LabelId = 0;
             nMsgBoxTitleId = 0x13ee;
             pfnBtn1Press = (OnPress)UIMenuMainMenuAgainThunk;
-            CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b60), nMsgBoxTitleId, nMsgBoxArg5, pfnBtn1Press, pfnBtn2Press, nMsgBoxArg7, nMsgBoxArg8);
+            CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b60), nMsgBoxTitleId, nButton2LabelId, pfnBtn1Press, pfnBtn2Press, bEnableHotkeys, bSingleButtonEscape);
             return 1;
           }
         }
@@ -9616,8 +9616,8 @@ BOOL __stdcall OnSubmitResetPassword(D2ControlStrc * pControl) {
 // Returns __time32(pTime) with pTime passed in EAX.
 // Provenance: asm 004379c0..004379c9; unreferenced in 1.14d.
 static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
+    __time32_t nTime = _time32(pTime);
+    return nTime;
 }
 
 // Returns dwFlags & 0x20.
