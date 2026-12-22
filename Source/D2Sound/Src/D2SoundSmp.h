@@ -94,7 +94,7 @@ void __fastcall SetEaxObstruction(struct D2SoundSmpStrc * pSoundSmp, float fObst
 void __fastcall SetEaxRoomLevel(struct D2SoundSmpStrc * pSoundSmp, float fReverbLevel);
 uint32_t __fastcall IsStreaming(struct D2SoundSmpStrc * pSound);
 void __fastcall SetGlobalVolume(uint32_t nVolume);
-BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szText, int32_t nLooping, int32_t bIsLooping);
+BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szText, int32_t nStreamStartPos, int32_t bIsLooping);
 void __fastcall Stop(struct D2SoundSmpStrc * pSoundSmp);
 void __fastcall FreeSoundBuffer(uint32_t nFadeTimeMs);
 // @sourcefile .\Src\D2SoundSmp.cpp
