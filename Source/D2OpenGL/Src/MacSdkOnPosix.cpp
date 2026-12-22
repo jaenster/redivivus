@@ -114,7 +114,7 @@ template <typename Fn> Fn GlProc(Fn *ppfn, bool *pbLooked, const char *szName, c
 
 }  // namespace
 
-void *PTR_DAT_00397abc = s_apfnAppProcs;
+void *g_pDisplayDriver = s_apfnAppProcs;
 uintptr_t __stack_chk_guard = 0xBB40E64E;
 const CFStringRef kCGColorBlack = reinterpret_cast<CFStringRef>(1);
 const CGPoint CGPointZero = {0.0f, 0.0f};

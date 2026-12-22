@@ -62,7 +62,7 @@ typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
 // 1.14d mac: 005526cc
-uint8_t gbGroundMeshInvalid = 0; D2_GLOBAL_GUARD(gbGroundMeshInvalid, "DAT_005526cc");
+uint8_t gbGroundMeshInvalid = 0; D2_GLOBAL_GUARD(gbGroundMeshInvalid, "gbGroundMeshInvalid");
 
 namespace D2OpenGL::oglFloorCache {
 
@@ -88,7 +88,7 @@ static __attribute__((used)) float FLOAT_ARRAY_00334b78[2] = { 160, 256 }; D2_ST
 // 1.14d mac: 005526d0
 static __attribute__((used)) D2OGLVertexStrc D2OGLVertexStrc_ARRAY_ARRAY_005526d0[6][6] = {}; D2_STATIC_GUARD(D2OGLVertexStrc_ARRAY_ARRAY_005526d0, "D2OpenGL::oglFloorCache::OGL_DrawGroundTile::D2OGLVertexStrc_ARRAY_ARRAY_005526d0");
 // 1.14d mac: 00552a30
-static __attribute__((used)) D2OGLVertexStrc * PTR_ARRAY_ARRAY_00552a30[5][12] = {}; D2_STATIC_GUARD(PTR_ARRAY_ARRAY_00552a30, "D2OpenGL::oglFloorCache::OGL_DrawGroundTile::PTR_ARRAY_ARRAY_00552a30");
+static __attribute__((used)) D2OGLVertexStrc * gapGroundStrips[5][12] = {}; D2_STATIC_GUARD(gapGroundStrips, "D2OpenGL::oglFloorCache::OGL_DrawGroundTile::gapGroundStrips");
 
 // Sets a global flag to 1.
 // Described from the Mac body (no Windows twin).
@@ -122,12 +122,12 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
     float fTexU;
     if (gbGroundMeshInvalid == '\x01') {
       gbGroundMeshInvalid = '\0';
-      if (!BOOL_005c8a64) {
+      if (!gbAGPTextures) {
         bScaled = false;
         fHeight = 128.0;
         fWidth = 256.0;
       } else {
-        bModeIndex = !BOOL_005c8a68;
+        bModeIndex = !gbRectangleTextures;
         bScaled = !bModeIndex;
         fHeight = FLOAT_ARRAY_00334b70[bModeIndex];
         fWidth = FLOAT_ARRAY_00334b78[bModeIndex];
@@ -135,7 +135,7 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
 
       pfRowTexV = &D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][0].fV;
       pStripVertex = &D2OGLVertexStrc_ARRAY_ARRAY_005526d0[1][0];
-      ppStripRow = PTR_ARRAY_ARRAY_00552a30[0] + 1;
+      ppStripRow = gapGroundStrips[0] + 1;
       nValue = 0;
       nRow = 0;
       do {
@@ -225,7 +225,7 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
       pVertex->nBlue = pColorTable[(uint32_t)pLight[nValue].sLight.nBlue + (uint32_t)nIntensity * 0x100];
       pVertex->nAlpha = nAlpha;
       pVertex->fX = (float)pLight[nValue].nX;
-      pVertex->fY = (float)(INT_005e9e28 - pLight[nValue].nY);
+      pVertex->fY = (float)(gnWindowHeight - pLight[nValue].nY);
       pVertex++;
       nValue++;
     } while (nValue != (int)(sizeof(D2OGLVertexStrc_ARRAY_ARRAY_005526d0) / sizeof(D2OGLVertexStrc)));
@@ -249,7 +249,7 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
     }
 
     nStrip = 0;
-    D2OGLVertexStrc* (*pappStrips)[12] = PTR_ARRAY_ARRAY_00552a30;
+    D2OGLVertexStrc* (*pappStrips)[12] = gapGroundStrips;
     do {
       glBegin(5);
       nValue = 0xc;

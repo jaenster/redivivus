@@ -90,20 +90,20 @@ using namespace D2OpenGL::MacDisplayDevice;
 
 static void OGLSMACK_ConvertIndexedToRGBA(BYTE * pIndices, uint32_t * pDst, BYTE * pRGB);
 
-static __attribute__((used)) uint8_t gbySmackClearPattern = -0x1; D2_STATIC_GUARD(gbySmackClearPattern, "D2OpenGL::oglSmack::OGL_DecodeSmacker::DAT_00334bc0"); // 1.14d mac: 00334bc0
-static __attribute__((used)) uint8_t gbySmackVertexColor = -0x1; D2_STATIC_GUARD(gbySmackVertexColor, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00334bb4"); // 1.14d mac: 00334bb4
-static __attribute__((used)) GLfloat gfSmackTopLeftX; D2_STATIC_GUARD_BSS(gfSmackTopLeftX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b90"); // 1.14d mac: 00552b90
-static __attribute__((used)) GLfloat gfSmackTopLeftY; D2_STATIC_GUARD_BSS(gfSmackTopLeftY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b94"); // 1.14d mac: 00552b94
-static __attribute__((used)) GLfloat gfSmackBottomLeftX; D2_STATIC_GUARD_BSS(gfSmackBottomLeftX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b98"); // 1.14d mac: 00552b98
-static __attribute__((used)) GLfloat gfSmackBottomLeftY; D2_STATIC_GUARD_BSS(gfSmackBottomLeftY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b9c"); // 1.14d mac: 00552b9c
-static __attribute__((used)) GLfloat gfSmackBottomLeftV; D2_STATIC_GUARD_BSS(gfSmackBottomLeftV, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba0"); // 1.14d mac: 00552ba0
-static __attribute__((used)) GLfloat gfSmackBottomRightX; D2_STATIC_GUARD_BSS(gfSmackBottomRightX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba4"); // 1.14d mac: 00552ba4
-static __attribute__((used)) GLfloat gfSmackBottomRightY; D2_STATIC_GUARD_BSS(gfSmackBottomRightY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba8"); // 1.14d mac: 00552ba8
-static __attribute__((used)) GLfloat gfSmackBottomRightU; D2_STATIC_GUARD_BSS(gfSmackBottomRightU, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bac"); // 1.14d mac: 00552bac
-static __attribute__((used)) GLfloat gfSmackBottomRightV; D2_STATIC_GUARD_BSS(gfSmackBottomRightV, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb0"); // 1.14d mac: 00552bb0
-static __attribute__((used)) GLfloat gfSmackTopRightX; D2_STATIC_GUARD_BSS(gfSmackTopRightX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb4"); // 1.14d mac: 00552bb4
-static __attribute__((used)) GLfloat gfSmackTopRightY; D2_STATIC_GUARD_BSS(gfSmackTopRightY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb8"); // 1.14d mac: 00552bb8
-static __attribute__((used)) GLfloat gfSmackTopRightU; D2_STATIC_GUARD_BSS(gfSmackTopRightU, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bbc"); // 1.14d mac: 00552bbc
+static __attribute__((used)) uint8_t gbySmackClearPattern = -0x1; D2_STATIC_GUARD(gbySmackClearPattern, "D2OpenGL::oglSmack::OGL_DecodeSmacker::gbySmackClearPattern"); // 1.14d mac: 00334bc0
+static __attribute__((used)) uint8_t gbySmackVertexColor = -0x1; D2_STATIC_GUARD(gbySmackVertexColor, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gbySmackVertexColor"); // 1.14d mac: 00334bb4
+static __attribute__((used)) GLfloat gfSmackTopLeftX; D2_STATIC_GUARD_BSS(gfSmackTopLeftX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackTopLeftX"); // 1.14d mac: 00552b90
+static __attribute__((used)) GLfloat gfSmackTopLeftY; D2_STATIC_GUARD_BSS(gfSmackTopLeftY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackTopLeftY"); // 1.14d mac: 00552b94
+static __attribute__((used)) GLfloat gfSmackBottomLeftX; D2_STATIC_GUARD_BSS(gfSmackBottomLeftX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackBottomLeftX"); // 1.14d mac: 00552b98
+static __attribute__((used)) GLfloat gfSmackBottomLeftY; D2_STATIC_GUARD_BSS(gfSmackBottomLeftY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackBottomLeftY"); // 1.14d mac: 00552b9c
+static __attribute__((used)) GLfloat gfSmackBottomLeftV; D2_STATIC_GUARD_BSS(gfSmackBottomLeftV, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackBottomLeftV"); // 1.14d mac: 00552ba0
+static __attribute__((used)) GLfloat gfSmackBottomRightX; D2_STATIC_GUARD_BSS(gfSmackBottomRightX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackBottomRightX"); // 1.14d mac: 00552ba4
+static __attribute__((used)) GLfloat gfSmackBottomRightY; D2_STATIC_GUARD_BSS(gfSmackBottomRightY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackBottomRightY"); // 1.14d mac: 00552ba8
+static __attribute__((used)) GLfloat gfSmackBottomRightU; D2_STATIC_GUARD_BSS(gfSmackBottomRightU, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackBottomRightU"); // 1.14d mac: 00552bac
+static __attribute__((used)) GLfloat gfSmackBottomRightV; D2_STATIC_GUARD_BSS(gfSmackBottomRightV, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackBottomRightV"); // 1.14d mac: 00552bb0
+static __attribute__((used)) GLfloat gfSmackTopRightX; D2_STATIC_GUARD_BSS(gfSmackTopRightX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackTopRightX"); // 1.14d mac: 00552bb4
+static __attribute__((used)) GLfloat gfSmackTopRightY; D2_STATIC_GUARD_BSS(gfSmackTopRightY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackTopRightY"); // 1.14d mac: 00552bb8
+static __attribute__((used)) GLfloat gfSmackTopRightU; D2_STATIC_GUARD_BSS(gfSmackTopRightU, "D2OpenGL::oglSmack::OGL_PlayerSmacker::gfSmackTopRightU"); // 1.14d mac: 00552bbc
 
 // Allocates the oglSmack.cpp buffers and creates two textures with filter params.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
@@ -176,8 +176,8 @@ void OGL_DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pContext, char n
     short int tFSSpec[36];
     uint8_t byPalette0[2];
     uint8_t abPalette[766];
-    uint8_t* pStackGuard = (uint8_t*)PTR____stack_chk_guard_003961fc;
-    int nStackGuard = *(int*)PTR____stack_chk_guard_003961fc;
+    uint8_t* pStackGuard = (uint8_t*)gpStackChkGuard;
+    int nStackGuard = *(int*)gpStackChkGuard;
     Storm::Source::SMem::SMemZero(gpSmackBigBuffer, 0x8000);
     uint32_t* pTexBuffer0 = gpSmackDataLeft;
     int nValue = 0;
@@ -308,7 +308,7 @@ void OGL_CloseSmacker(D2SmackerContextStrc * pContext) {
 // 1.14d mac: 002e274d
 void OGL_PlayerSmacker(D2SmackerContextStrc * pContext) {
 
-    if (!(pContext->eMode == 'p' && !BOOL_005e9e30)) {
+    if (!(pContext->eMode == 'p' && !gbSurfacePaused)) {
       return;
     }
 
@@ -316,11 +316,11 @@ void OGL_PlayerSmacker(D2SmackerContextStrc * pContext) {
     oglCore::OGL_SetColorCombine(1);
     oglCore::OGL_SetBlendMode(1);
     glColor4ubv(&gbySmackVertexColor);
-    int* pnScreenHeight = (&INT_005e9e28);
+    int* pnScreenHeight = (&gnWindowHeight);
     int nX = pContext->nX;
     gfSmackTopLeftX = (float)nX;
-    gfSmackTopLeftY = (GLfloat)(INT_005e9e28 - (nY - 0x40));
-    gfSmackBottomLeftY = (GLfloat)(INT_005e9e28 - nY);
+    gfSmackTopLeftY = (GLfloat)(gnWindowHeight - (nY - 0x40));
+    gfSmackBottomLeftY = (GLfloat)(gnWindowHeight - nY);
     gfSmackBottomLeftV = 0.9375;
     float fRightX = (float)(nX + 0x100);
     gfSmackBottomRightU = 1.0;

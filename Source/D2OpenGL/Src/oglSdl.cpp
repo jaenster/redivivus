@@ -179,11 +179,11 @@ bool sSdlGlSizeTarget(SdlGlTarget & t, int nWidth, int nHeight) {
 // The renderer's framebuffer at its resolution, bound, with the viewport on it; false (and
 // the default framebuffer) when there is none.
 bool sSdlGlBindScene() {
-    if (!gtSdlGlFbo.bReady || !sSdlGlSizeTarget(gtSdlGlScene, INT_005e9e24, INT_005e9e28)) {
+    if (!gtSdlGlFbo.bReady || !sSdlGlSizeTarget(gtSdlGlScene, gnWindowWidth, gnWindowHeight)) {
         return false;
     }
     gtSdlGlFbo.pfnBindFramebuffer(kGlFramebuffer, gtSdlGlScene.hFramebuffer);
-    ::glViewport(0, 0, INT_005e9e24, INT_005e9e28);
+    ::glViewport(0, 0, gnWindowWidth, gnWindowHeight);
     return true;
 }
 
@@ -196,10 +196,10 @@ void sSdlGlClientInDrawable(int anViewport[4]) {
         SDL_GetWindowSizeInPixels(gpSdlGlWindow, &nDrawableWidth, &nDrawableHeight) && nDrawableHeight > 0) {
         // The renderer's aspect inside that rectangle, centred.
         int nFitWidth = nWidth;
-        int nFitHeight = (int)((int64_t)nWidth * INT_005e9e28 / INT_005e9e24);
+        int nFitHeight = (int)((int64_t)nWidth * gnWindowHeight / gnWindowWidth);
         if (nFitHeight > nHeight) {
             nFitHeight = nHeight;
-            nFitWidth = (int)((int64_t)nHeight * INT_005e9e24 / INT_005e9e28);
+            nFitWidth = (int)((int64_t)nHeight * gnWindowWidth / gnWindowHeight);
         }
         nX += (nWidth - nFitWidth) / 2;
         nY += (nHeight - nFitHeight) / 2;
@@ -211,8 +211,8 @@ void sSdlGlClientInDrawable(int anViewport[4]) {
     }
     anViewport[0] = 0;
     anViewport[1] = 0;
-    anViewport[2] = INT_005e9e24;
-    anViewport[3] = INT_005e9e28;
+    anViewport[2] = gnWindowWidth;
+    anViewport[3] = gnWindowHeight;
 }
 
 // Follows the client's place in the drawable when that moved (or always): the rectangle the
@@ -266,10 +266,10 @@ void sSdlGlTakeShot() {
         return;
     }
     if (gtSdlGlScene.hFramebuffer) {
-        sSdlGlSaveShot(szShot, 0, 0, gtSdlGlScene.nWidth, gtSdlGlScene.nHeight, INT_005e9e24, INT_005e9e28);
+        sSdlGlSaveShot(szShot, 0, 0, gtSdlGlScene.nWidth, gtSdlGlScene.nHeight, gnWindowWidth, gnWindowHeight);
     } else {
         sSdlGlSaveShot(szShot, gaSdlGlViewport[0], gaSdlGlViewport[1], gaSdlGlViewport[2], gaSdlGlViewport[3],
-                       INT_005e9e24, INT_005e9e28);
+                       gnWindowWidth, gnWindowHeight);
     }
 }
 
@@ -701,7 +701,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     static const char * const kaszScale[] = {"sharp", "integer", "smooth"};
     int nScale = Win32Posix_GetScaleMode();
     LogFileWriteStringToFile((char *)"OpenGLSDLOpenWindow: %dx%d %s, viewport %dx%d at %d,%d of %dx%d, %s%s.",
-                              INT_005e9e24, INT_005e9e28,
+                              gnWindowWidth, gnWindowHeight,
                               (SDL_GetWindowFlags(pWindow) & SDL_WINDOW_FULLSCREEN) ? "full screen" : "windowed",
                               gaSdlGlViewport[2], gaSdlGlViewport[3], gaSdlGlViewport[0], gaSdlGlViewport[1],
                               nDrawableWidth, nDrawableHeight, nScale >= 0 && nScale <= 2 ? kaszScale[nScale] : "?",

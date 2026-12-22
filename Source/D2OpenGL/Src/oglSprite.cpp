@@ -80,10 +80,10 @@ typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
 D2OGLVertexStrc D2OGLVertexStrc_ARRAY_00552bcc[4] = {}; D2_GLOBAL_GUARD(D2OGLVertexStrc_ARRAY_00552bcc, "D2OGLVertexStrc_ARRAY_00552bcc");
-uint8_t * gpSpriteBuffer = 0; D2_GLOBAL_GUARD(gpSpriteBuffer, "DAT_00552bc0"); // 1.14d mac: 00552bc0
-uint8_t * gpSpriteOutlineBuffer = 0; D2_GLOBAL_GUARD(gpSpriteOutlineBuffer, "DAT_00552bc4"); // 1.14d mac: 00552bc4
-BOOL BOOL_005c8a68 = 0; D2_GLOBAL_GUARD(BOOL_005c8a68, "BOOL_005c8a68");
-BYTE * * gptPalTables = 0; D2_GLOBAL_GUARD(gptPalTables, "PTR_005e9e20"); // 1.14d mac: 005e9e20
+uint8_t * gpSpriteBuffer = 0; D2_GLOBAL_GUARD(gpSpriteBuffer, "gpSpriteBuffer"); // 1.14d mac: 00552bc0
+uint8_t * gpSpriteOutlineBuffer = 0; D2_GLOBAL_GUARD(gpSpriteOutlineBuffer, "gpSpriteOutlineBuffer"); // 1.14d mac: 00552bc4
+BOOL gbRectangleTextures = 0; D2_GLOBAL_GUARD(gbRectangleTextures, "gbRectangleTextures");
+BYTE * * gptPalTables = 0; D2_GLOBAL_GUARD(gptPalTables, "gptPalTables"); // 1.14d mac: 005e9e20
 
 namespace D2OpenGL::oglSprite {
 
@@ -197,9 +197,9 @@ void OGL_DrawPerspectiveImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGam
     int nWorldY = __frame0.sSprite.nOffsetY * 0x1000 + __frame0.sSprite.nOffsetX * -0x800 + nY;
     int nWorldX = __frame0.sSprite.nOffsetX * 0x800 + nX + __frame0.sSprite.nOffsetY * 0x1000;
     OGL_AdjustPerspectivePosition(nWorldX + __frame0.sSprite.nTexHeight * -0x1000, nWorldY + __frame0.sSprite.nTexHeight * -0x1000, 0, &__frame0.nScreenX, &__frame0.nScreenY);
-    int* pnScreenHeight = (&INT_005e9e28);
+    int* pnScreenHeight = (&gnWindowHeight);
     D2OGLVertexStrc_ARRAY_00552bcc[0].fX = (float)__frame0.nScreenX;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fY = (float)INT_005e9e28 - (float)__frame0.nScreenY;
+    D2OGLVertexStrc_ARRAY_00552bcc[0].fY = (float)gnWindowHeight - (float)__frame0.nScreenY;
     D2OGLVertexStrc_ARRAY_00552bcc[0].fU = __frame0.sSprite.fS0;
     D2OGLVertexStrc_ARRAY_00552bcc[0].fV = __frame0.sSprite.fT0;
     OGL_AdjustPerspectivePosition(nWorldX, nWorldY, 0, &__frame0.nScreenX, &__frame0.nScreenY);
@@ -235,7 +235,7 @@ void OGL_DrawPerspectiveImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGam
     }
 
     nSize += -0x2f;
-    nValue = INT_005e9e24;
+    nValue = gnWindowWidth;
     if (!(0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[0].fX && D2OGLVertexStrc_ARRAY_00552bcc[0].fX < (float)nValue && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[0].fY && D2OGLVertexStrc_ARRAY_00552bcc[0].fY < (float)nSize || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[1].fX && D2OGLVertexStrc_ARRAY_00552bcc[1].fX < (float)nValue && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[1].fY && D2OGLVertexStrc_ARRAY_00552bcc[1].fY < (float)nSize || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[2].fX && D2OGLVertexStrc_ARRAY_00552bcc[2].fX < (float)nValue && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[2].fY && D2OGLVertexStrc_ARRAY_00552bcc[2].fY < (float)nSize || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[3].fX && D2OGLVertexStrc_ARRAY_00552bcc[3].fX < (float)nValue && 0.0 <= fValue && fValue < (float)nSize)) {
       return;
     }
@@ -250,7 +250,7 @@ void OGL_DrawPerspectiveImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGam
     OGL_ApplyColorLighting(D2OGLVertexStrc_ARRAY_00552bcc, (D2GfxLightStrc)dwGamma);
     D2OGLVertexStrc_ARRAY_00552bcc[0].nAlpha = nAlpha;
     glColor4ubv(&D2OGLVertexStrc_ARRAY_00552bcc[0].nRed);
-    if (!BOOL_005c8a68) {
+    if (!gbRectangleTextures) {
       glBegin(6);
       glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fU, D2OGLVertexStrc_ARRAY_00552bcc[0].fV);
       glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fX, D2OGLVertexStrc_ARRAY_00552bcc[0].fY);
@@ -313,7 +313,7 @@ static void OGL_ComputeTextureSize(D2OGLSpriteStrc * pSprite) {
     int nWidth = pSprite->nWidth;
     int nTexWidth;
     int nTexHeight;
-    if (BOOL_005c8a64) {
+    if (gbAGPTextures) {
       int nMaxDim = pSprite->nHeight;
       if (nWidth >= nMaxDim) {
         nMaxDim = nWidth;
@@ -546,7 +546,7 @@ BOOL OGL_DrawImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGamma, int nDr
     D2OGLSpriteStrc sSprite;
     BOOL bResult = 0;
     BOOL bValue = OGL_GetSpriteMetadata(pData, &sSprite);
-    if (!(bValue && sSprite.nOffsetX + nX <= INT_005e9e24 && -1 < sSprite.nOffsetX + nX + sSprite.nWidth && -1 < sSprite.nOffsetY + nY && sSprite.nOffsetY + nY - sSprite.nHeight < INT_005e9e28)) {
+    if (!(bValue && sSprite.nOffsetX + nX <= gnWindowWidth && -1 < sSprite.nOffsetX + nX + sSprite.nWidth && -1 < sSprite.nOffsetY + nY && sSprite.nOffsetY + nY - sSprite.nHeight < gnWindowHeight)) {
       return bResult;
     }
 
@@ -598,7 +598,7 @@ static void OGL_DrawPalettedQuad(D2OGLSpriteStrc * pSprite, int nX, int nY, DWOR
     int nTop = pSprite->nOffsetY - nHeight;
     BOOL bPerspective = OGL_IsPerspectiveEnabled();
     if (bPerspective) {
-      nValue = INT_005eabe4;
+      nValue = gnPerspectiveScale;
       if (nValue != 0x100) {
         nHeight = (int)(((uint32_t)(nHeight * nValue >> 0x1f) >> 0x18) + nHeight * nValue) >> 8;
         nQuadWidth = (int)(((uint32_t)(nQuadWidth * nValue >> 0x1f) >> 0x18) + nQuadWidth * nValue) >> 8;
@@ -610,8 +610,8 @@ static void OGL_DrawPalettedQuad(D2OGLSpriteStrc * pSprite, int nX, int nY, DWOR
     float fTop = (float)(nTop + nY);
     D2OGLVertexStrc_ARRAY_00552bcc[0].fX = (float)(nOffsetX + nX);
     D2OGLVertexStrc_ARRAY_00552bcc[2].fX = (float)(nOffsetX + nX + nQuadWidth);
-    if (!BOOL_005c8a68) {
-      nValue = INT_005e9e28;
+    if (!gbRectangleTextures) {
+      nValue = gnWindowHeight;
       D2OGLVertexStrc_ARRAY_00552bcc[1].fU = fS0;
     } else {
       if (!nTexWidth) {
@@ -621,7 +621,7 @@ static void OGL_DrawPalettedQuad(D2OGLSpriteStrc * pSprite, int nX, int nY, DWOR
         nTexWidth = pSprite->nTexWidth;
       }
 
-      nValue = INT_005e9e28;
+      nValue = gnWindowHeight;
       fT0 *= (float)nTexHeight;
       fT1 *= (float)nTexHeight;
       fS1 *= (float)nTexWidth;
@@ -658,7 +658,7 @@ static void OGL_DrawPalettedQuad(D2OGLSpriteStrc * pSprite, int nX, int nY, DWOR
 BOOL OGL_DrawShiftedImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGamma, int nDrawMode, int nColorIndex) {
     D2OGLSpriteStrc sSprite;
     int nSpriteResult = OGL_GetSpriteMetadata(pData, &sSprite);
-    if (!(nSpriteResult && sSprite.nOffsetX + nX <= INT_005e9e24 && -1 < sSprite.nOffsetX + nX + sSprite.nWidth && -1 < sSprite.nOffsetY + nY && sSprite.nOffsetY + nY - sSprite.nHeight < INT_005e9e28)) {
+    if (!(nSpriteResult && sSprite.nOffsetX + nX <= gnWindowWidth && -1 < sSprite.nOffsetX + nX + sSprite.nWidth && -1 < sSprite.nOffsetY + nY && sSprite.nOffsetY + nY - sSprite.nHeight < gnWindowHeight)) {
       return 0;
     }
 
@@ -723,8 +723,8 @@ void OGL_DrawClippedImage(D2GfxDataStrc * pData, int nX, int nY, D2GfxTileRectSt
       nClipLeft = pCropRect->nX0;
     }
 
-    int nClipRight = INT_005e9e24;
-    if (pCropRect->nX1 <= INT_005e9e24) {
+    int nClipRight = gnWindowWidth;
+    if (pCropRect->nX1 <= gnWindowWidth) {
       nClipRight = pCropRect->nX1;
     }
     if (nClipLeft > nClipRight) {
@@ -746,8 +746,8 @@ void OGL_DrawClippedImage(D2GfxDataStrc * pData, int nX, int nY, D2GfxTileRectSt
       nClipTop = 0;
     }
 
-    int nClipBottom = INT_005e9e28;
-    if (pCropRect->nY1 <= INT_005e9e28) {
+    int nClipBottom = gnWindowHeight;
+    if (pCropRect->nY1 <= gnWindowHeight) {
       nClipBottom = pCropRect->nY1;
     }
     if (nClipTop > nClipBottom) {
@@ -848,7 +848,7 @@ void OGL_DrawShadow(D2GfxDataStrc * pData, int nX, int nY) {
     bValue = OGL_IsPerspectiveEnabled();
     nWidth = sSprite.nTexWidth;
     if (bValue) {
-      nValue = INT_005eabe4;
+      nValue = gnPerspectiveScale;
       if (nValue != 0x100) {
         nHalfHeight = (int)(((uint32_t)(nHalfHeight * nValue >> 0x1f) >> 0x18) + nHalfHeight * nValue) >> 8;
         nPosY = (int)(((uint32_t)(nPosY * nValue >> 0x1f) >> 0x18) + nPosY * nValue) >> 8;
@@ -859,11 +859,11 @@ void OGL_DrawShadow(D2GfxDataStrc * pData, int nX, int nY) {
 
     nPosX += nX;
     fTop = (float)(nPosY + nY);
-    if (!BOOL_005c8a68) {
-      nValue = INT_005e9e28;
+    if (!gbRectangleTextures) {
+      nValue = gnWindowHeight;
       D2OGLVertexStrc_ARRAY_00552bcc[1].fU = sSprite.fS0;
     } else {
-      nValue = INT_005e9e28;
+      nValue = gnWindowHeight;
       D2OGLVertexStrc_ARRAY_00552bcc[1].fU = sSprite.fS0 * (float)sSprite.nTexWidth;
       sSprite.fT0 *= (float)sSprite.nTexHeight;
       sSprite.fT1 *= (float)sSprite.nTexHeight;

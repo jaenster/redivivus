@@ -61,19 +61,19 @@ typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
 // 1.14d mac: 0055259c
-uint8_t gbCutscenePlaying = 0; D2_GLOBAL_GUARD(gbCutscenePlaying, "DAT_0055259c");
+uint8_t gbCutscenePlaying = 0; D2_GLOBAL_GUARD(gbCutscenePlaying, "gbCutscenePlaying");
 // 1.14d mac: 005525a0
-uint32_t gnColorCombineMode = 0; D2_GLOBAL_GUARD(gnColorCombineMode, "DAT_005525a0");
+uint32_t gnColorCombineMode = 0; D2_GLOBAL_GUARD(gnColorCombineMode, "gnColorCombineMode");
 // 1.14d mac: 005525a4
-uint32_t gnBlendMode = 0; D2_GLOBAL_GUARD(gnBlendMode, "DAT_005525a4");
+uint32_t gnBlendMode = 0; D2_GLOBAL_GUARD(gnBlendMode, "gnBlendMode");
 // 1.14d mac: 005e9e24
-int INT_005e9e24 = 0; D2_GLOBAL_GUARD(INT_005e9e24, "INT_005e9e24");
+int gnWindowWidth = 0; D2_GLOBAL_GUARD(gnWindowWidth, "gnWindowWidth");
 // 1.14d mac: 005e9e28
-int INT_005e9e28 = 0; D2_GLOBAL_GUARD(INT_005e9e28, "INT_005e9e28");
+int gnWindowHeight = 0; D2_GLOBAL_GUARD(gnWindowHeight, "gnWindowHeight");
 // 1.14d mac: 005e9e2c
-BOOL BOOL_005e9e2c = 0; D2_GLOBAL_GUARD(BOOL_005e9e2c, "BOOL_005e9e2c");
+BOOL gbSceneActive = 0; D2_GLOBAL_GUARD(gbSceneActive, "gbSceneActive");
 // 1.14d mac: 005e9edc
-::CD2Textures * gpTextures = 0; D2_GLOBAL_GUARD(gpTextures, "PTR_005e9edc");
+::CD2Textures * gpTextures = 0; D2_GLOBAL_GUARD(gpTextures, "gpTextures");
 
 namespace D2OpenGL::oglCore {
 
@@ -103,27 +103,27 @@ static BOOL OGL_OpenOpenGLWindow(int nResolutionMode);
 
 
 // 1.14d mac: 005e9e18
-static __attribute__((used)) D2GfxHelperStrc * gpfnCmnGfx; D2_STATIC_GUARD_BSS(gpfnCmnGfx, "D2OpenGL::oglCore::OGL_InitPerspective::PTR_005e9e18");
+static __attribute__((used)) D2GfxHelperStrc * gpfnCmnGfx; D2_STATIC_GUARD_BSS(gpfnCmnGfx, "D2OpenGL::oglCore::OGL_InitPerspective::gpfnCmnGfx");
 // 1.14d mac: 005526c8
-static __attribute__((used)) uint8_t gbExitReleaseDone; D2_STATIC_GUARD_BSS(gbExitReleaseDone, "D2OpenGL::oglCore::OGL_AtExitRelease::DAT_005526c8");
+static __attribute__((used)) uint8_t gbExitReleaseDone; D2_STATIC_GUARD_BSS(gbExitReleaseDone, "D2OpenGL::oglCore::OGL_AtExitRelease::gbExitReleaseDone");
 // 1.14d mac: 005e9e34
-static __attribute__((used)) uint32_t gdwUnused; D2_STATIC_GUARD_BSS(gdwUnused, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e34");
+static __attribute__((used)) uint32_t gdwUnused; D2_STATIC_GUARD_BSS(gdwUnused, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gdwUnused");
 // 1.14d mac: 005e9e40
-static __attribute__((used)) uint32_t gdwUnused2; D2_STATIC_GUARD_BSS(gdwUnused2, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e40");
+static __attribute__((used)) uint32_t gdwUnused2; D2_STATIC_GUARD_BSS(gdwUnused2, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gdwUnused2");
 // 1.14d mac: 005e9e4c
-static __attribute__((used)) uint32_t gdwUnused3; D2_STATIC_GUARD_BSS(gdwUnused3, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e4c");
+static __attribute__((used)) uint32_t gdwUnused3; D2_STATIC_GUARD_BSS(gdwUnused3, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gdwUnused3");
 // 1.14d mac: 005e9e50
-static __attribute__((used)) uint32_t gdwUnused4; D2_STATIC_GUARD_BSS(gdwUnused4, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e50");
+static __attribute__((used)) uint32_t gdwUnused4; D2_STATIC_GUARD_BSS(gdwUnused4, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gdwUnused4");
 // 1.14d mac: 005e9e54
-static __attribute__((used)) uint32_t gdwUnused5; D2_STATIC_GUARD_BSS(gdwUnused5, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e54");
+static __attribute__((used)) uint32_t gdwUnused5; D2_STATIC_GUARD_BSS(gdwUnused5, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gdwUnused5");
 // 1.14d mac: 005e9e1c
-static __attribute__((used)) uint32_t gnOglScaleFactor; D2_STATIC_GUARD_BSS(gnOglScaleFactor, "D2OpenGL::oglCore::OGL_UpdateScaleFactor::DAT_005e9e1c");
+static __attribute__((used)) uint32_t gnOglScaleFactor; D2_STATIC_GUARD_BSS(gnOglScaleFactor, "D2OpenGL::oglCore::OGL_UpdateScaleFactor::gnOglScaleFactor");
 // 1.14d mac: 005ea4e0
 static __attribute__((used)) BYTE BYTE_ARRAY_ARRAY_005ea4e0[256][3] = {}; D2_STATIC_GUARD(BYTE_ARRAY_ARRAY_005ea4e0, "D2OpenGL::oglCore::OGL_SetPalette::BYTE_ARRAY_ARRAY_005ea4e0");
 // 1.14d mac: 005ea7e0
 static __attribute__((used)) BYTE BYTE_ARRAY_ARRAY_005ea7e0[256][4] = {}; D2_STATIC_GUARD(BYTE_ARRAY_ARRAY_005ea7e0, "D2OpenGL::oglCore::OGL_SetPalette::BYTE_ARRAY_ARRAY_005ea7e0");
 // 1.14d mac: 005525a8
-static __attribute__((used)) BYTE * PTR_ARRAY_005525a8[72] = {}; D2_STATIC_GUARD(PTR_ARRAY_005525a8, "D2OpenGL::oglCore::OGL_SetPaletteTable::PTR_ARRAY_005525a8");
+static __attribute__((used)) BYTE * gapPaletteTable[72] = {}; D2_STATIC_GUARD(gapPaletteTable, "D2OpenGL::oglCore::OGL_SetPaletteTable::gapPaletteTable");
 
 // Forwards to an internal D2OpenGL initialisation routine.
 // Described from the Mac body (no Windows twin).
@@ -200,13 +200,13 @@ BOOL OGL_CreateWindow(void * hWindow, int nResolutionMode) {
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002df4db
 static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
-    static D2OGLTileFreeCallbackFn PTR_OGL_ReleaseTileTextures_0039637c = &D2OpenGL::oglBlocks::OGL_ReleaseTileTextures; D2_STATIC_GUARD(PTR_OGL_ReleaseTileTextures_0039637c, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::PTR_OGL_ReleaseTileTextures_0039637c");
+    static D2OGLTileFreeCallbackFn gpfnReleaseTileTextures = &D2OpenGL::oglBlocks::OGL_ReleaseTileTextures; D2_STATIC_GUARD(gpfnReleaseTileTextures, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gpfnReleaseTileTextures");
 
     void* pInstruction;
     ::CD2Textures* pThis;
     OGL_OpenWindowHook1();
-    INT_005e9e24 = nResolutionMode == 0 ? 0x280 : 0x320;
-    INT_005e9e28 = nResolutionMode == 0 ? 0x1e0 : 0x258;
+    gnWindowWidth = nResolutionMode == 0 ? 0x280 : 0x320;
+    gnWindowHeight = nResolutionMode == 0 ? 0x1e0 : 0x258;
 
     BOOL bResult = 0;
     BOOL bOpened = OGL_MacOpenWindow(nResolutionMode);
@@ -215,7 +215,7 @@ static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
     }
 
     glMatrixMode(0x1701);
-    gluOrtho2D(0.0, (double)INT_005e9e24, 0.0, (double)INT_005e9e28);
+    gluOrtho2D(0.0, (double)gnWindowWidth, 0.0, (double)gnWindowHeight);
     glShadeModel(0x1d01);
     glDisable(0xbd0);
     glDisable(0xb71);
@@ -254,11 +254,11 @@ static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
     }
 
     gpTextures = pThis;
-    if (INT_005e9e24 == 800 && INT_005e9e28 == 600) {
+    if (gnWindowWidth == 800 && gnWindowHeight == 600) {
       oglSmack::OGLSMACK_Init();
     }
 
-    D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback((pfnLruFreeEntry)PTR_OGL_ReleaseTileTextures_0039637c);
+    D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback((pfnLruFreeEntry)gpfnReleaseTileTextures);
     bResult = 1;
     return bResult;
 }
@@ -282,7 +282,7 @@ void OGL_CloseOpenGLWindow() {
     }
 
     gpTextures = 0;
-    if (INT_005e9e24 == 800 && INT_005e9e28 == 600) {
+    if (gnWindowWidth == 800 && gnWindowHeight == 600) {
       oglSmack::OGLSMACK_Shutdown();
     }
 
@@ -306,7 +306,7 @@ void OGL_ClearCaches() {
 // Was OGL_EndCutScene, the Windows name of the slot; the body pauses and resumes the surface.
 // 1.14d mac: 002df81a
 void OGL_PauseSurface(void * hWindow, int nResolutionMode, int nWindowState) {
-    while (BOOL_005e9e2c) {
+    while (gbSceneActive) {
       pthread_yield_np();
     }
 
@@ -316,7 +316,7 @@ void OGL_PauseSurface(void * hWindow, int nResolutionMode, int nWindowState) {
       OGL_MacCloseWindow();
     }
 
-    BOOL_005e9e30 = (uint32_t)(nWindowState != 0);
+    gbSurfacePaused = (uint32_t)(nWindowState != 0);
 }
 
 // 1.14d mac: 002df864
@@ -355,11 +355,11 @@ BOOL OGL_CheckCutScene() {
 // 1.14d mac: 002df903
 BOOL OGL_BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
     BOOL bResult = 0;
-    if (!(!BOOL_005e9e2c && !BOOL_005e9e30)) {
+    if (!(!gbSceneActive && !gbSurfacePaused)) {
       return bResult;
     }
 
-    BOOL_005e9e2c = 1;
+    gbSceneActive = 1;
     if (bClear) {
       glClear(0x4000);
     }
@@ -373,7 +373,7 @@ BOOL OGL_BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
 
 // 1.14d mac: 002df978
 BOOL OGL_EndScene1() {
-    BOOL_005e9e2c = 0;
+    gbSceneActive = 0;
     return 1;
 }
 
@@ -403,13 +403,13 @@ BOOL OGL_EndScene2() {
 // 1.14d mac: 002df9e2
 BOOL OGL_GetBackBuffer(BYTE * pBuffer) {
     void* pInstruction;
-    int width = INT_005e9e24;
-    if (0 >= INT_005e9e28) {
+    int width = gnWindowWidth;
+    if (0 >= gnWindowHeight) {
       return 1;
     }
 
-    int nRowBytes = INT_005e9e24 * 3;
-    int y = INT_005e9e28;
+    int nRowBytes = gnWindowWidth * 3;
+    int y = gnWindowHeight;
     do {
       GLenum nError;
       y--;
@@ -428,8 +428,8 @@ BOOL OGL_GetBackBuffer(BYTE * pBuffer) {
 
 // 1.14d mac: 002dfa7d
 void OGL_GetScreenSize(int * pWidth, int * pHeight) {
-    *pWidth = INT_005e9e24;
-    *pHeight = INT_005e9e28;
+    *pWidth = gnWindowWidth;
+    *pHeight = gnWindowHeight;
 }
 
 // 1.14d mac: 002dfa9e
@@ -472,8 +472,8 @@ uint32_t OGL_ScalePaletteValue(int nIndex) {
 // 1.14d mac: 002dfbab
 void OGL_SetPaletteTable(BYTE * * pPaletteTable) {
 
-    Storm::Source::SMem::SMemCopy(PTR_ARRAY_005525a8, pPaletteTable, sizeof(PTR_ARRAY_005525a8));
-    gptPalTables = PTR_ARRAY_005525a8;
+    Storm::Source::SMem::SMemCopy(gapPaletteTable, pPaletteTable, sizeof(gapPaletteTable));
+    gptPalTables = gapPaletteTable;
 }
 
 // 1.14d mac: 002dfbe3
@@ -506,7 +506,7 @@ void OGL_SetColorCombine(int nMode) {
     }
     if (nMode != 2) {
       if (nMode == 1) {
-        if (BOOL_005c8a68) {
+        if (gbRectangleTextures) {
           glEnable(0x84f5);
         }
 
@@ -514,7 +514,7 @@ void OGL_SetColorCombine(int nMode) {
         glEnable(0xbc0);
       }
     } else {
-      if (BOOL_005c8a68) {
+      if (gbRectangleTextures) {
         glDisable(0x84f5);
       }
 

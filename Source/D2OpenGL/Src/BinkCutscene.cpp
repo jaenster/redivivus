@@ -61,13 +61,13 @@
 typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
-uint32_t gnCutsceneScreenWidth = 0; D2_GLOBAL_GUARD(gnCutsceneScreenWidth, "DAT_0055256c"); // 1.14d mac: 0055256c
-uint32_t gnCutsceneScreenHeight = 0; D2_GLOBAL_GUARD(gnCutsceneScreenHeight, "DAT_00552570"); // 1.14d mac: 00552570
-uint32_t gnCutsceneTexWidth = 0; D2_GLOBAL_GUARD(gnCutsceneTexWidth, "DAT_00552574"); // 1.14d mac: 00552574
-uint32_t gnCutsceneTexHeight = 0; D2_GLOBAL_GUARD(gnCutsceneTexHeight, "DAT_00552578"); // 1.14d mac: 00552578
-uint32_t gnCutsceneTexture = 0; D2_GLOBAL_GUARD(gnCutsceneTexture, "DAT_0055257c"); // 1.14d mac: 0055257c
-BOOL BOOL_005e9e30 = 0; D2_GLOBAL_GUARD(BOOL_005e9e30, "BOOL_005e9e30");
-int INT_005eabe0 = 0; D2_GLOBAL_GUARD(INT_005eabe0, "INT_005eabe0");
+uint32_t gnCutsceneScreenWidth = 0; D2_GLOBAL_GUARD(gnCutsceneScreenWidth, "gnCutsceneScreenWidth"); // 1.14d mac: 0055256c
+uint32_t gnCutsceneScreenHeight = 0; D2_GLOBAL_GUARD(gnCutsceneScreenHeight, "gnCutsceneScreenHeight"); // 1.14d mac: 00552570
+uint32_t gnCutsceneTexWidth = 0; D2_GLOBAL_GUARD(gnCutsceneTexWidth, "gnCutsceneTexWidth"); // 1.14d mac: 00552574
+uint32_t gnCutsceneTexHeight = 0; D2_GLOBAL_GUARD(gnCutsceneTexHeight, "gnCutsceneTexHeight"); // 1.14d mac: 00552578
+uint32_t gnCutsceneTexture = 0; D2_GLOBAL_GUARD(gnCutsceneTexture, "gnCutsceneTexture"); // 1.14d mac: 0055257c
+BOOL gbSurfacePaused = 0; D2_GLOBAL_GUARD(gbSurfacePaused, "gbSurfacePaused");
+int gnBinkSurfaceType = 0; D2_GLOBAL_GUARD(gnBinkSurfaceType, "gnBinkSurfaceType");
 
 namespace D2OpenGL::BinkCutscene {
 
@@ -86,10 +86,10 @@ using namespace D2OpenGL::oglVertex;
 using namespace D2OpenGL::MacDisplayDevice;
 
 
-static __attribute__((used)) uint8_t gfCutsceneFinished; D2_STATIC_GUARD_BSS(gfCutsceneFinished, "D2OpenGL::BinkCutscene::OGL_PlayVideoFile::DAT_00552580"); // 1.14d mac: 00552580
+static __attribute__((used)) uint8_t gfCutsceneFinished; D2_STATIC_GUARD_BSS(gfCutsceneFinished, "D2OpenGL::BinkCutscene::OGL_PlayVideoFile::gfCutsceneFinished"); // 1.14d mac: 00552580
 static __attribute__((used)) HBINK HBINK_00552584 = nullptr; D2_STATIC_GUARD(HBINK_00552584, "D2OpenGL::BinkCutscene::OGL_PlayVideoFile::HBINK_00552584");
-static __attribute__((used)) uint32_t gnCutsceneOffsetX; D2_STATIC_GUARD_BSS(gnCutsceneOffsetX, "D2OpenGL::BinkCutscene::OGL_PlayVideoFile::DAT_00552588"); // 1.14d mac: 00552588
-static __attribute__((used)) uint32_t gnCutsceneOffsetY; D2_STATIC_GUARD_BSS(gnCutsceneOffsetY, "D2OpenGL::BinkCutscene::OGL_PlayVideoFile::DAT_0055258c"); // 1.14d mac: 0055258c
+static __attribute__((used)) uint32_t gnCutsceneOffsetX; D2_STATIC_GUARD_BSS(gnCutsceneOffsetX, "D2OpenGL::BinkCutscene::OGL_PlayVideoFile::gnCutsceneOffsetX"); // 1.14d mac: 00552588
+static __attribute__((used)) uint32_t gnCutsceneOffsetY; D2_STATIC_GUARD_BSS(gnCutsceneOffsetY, "D2OpenGL::BinkCutscene::OGL_PlayVideoFile::gnCutsceneOffsetY"); // 1.14d mac: 0055258c
 
 // Halts if either of its first two arguments is not positive, stores all four arguments in globals and creates the video texture once. It then selects texture unit 0 and, for three GL capabilities, saves their current enabled state and enables or disables each according to a stored preset.
 // Described from the Mac body (no Windows twin).
@@ -187,7 +187,7 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
     float fTexBottom;
     float fTop;
     int nStackGuard;
-    nStackGuard = *(int*)PTR____stack_chk_guard_003961fc;
+    nStackGuard = *(int*)gpStackChkGuard;
     if (!pBuffer) {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0xbd);
@@ -196,9 +196,9 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
       __bzero(pBuffer, gnCutsceneTexWidth * gnCutsceneTexHeight * 4);
       gfCutsceneFinished = '\0';
       D2gfx::D2GFX::GetScreenSize(&__frame0.nScreenWidth, &__frame0.nScreenHeight);
-      if (!(HBINK_00552584 || BOOL_005e9e30)) {
+      if (!(HBINK_00552584 || gbSurfacePaused)) {
         FlushEvents(0xffff, 0);
-        BinkSetSoundSystem(PTR_BINK_OpenSoundManager_00396374, 0);
+        BinkSetSoundSystem(gpfnBinkOpenSoundManager, 0);
         bUseDirect = Fog::Source::SFile::GetUseDirectCommand();
         Storm::Source::SFile::SFileOpenFileEx(0, szFile, bUseDirect != 0 | 4, (void**)(int*)&hFile);
         if (!hFile) {
@@ -235,9 +235,9 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
                   goto closeVideo;
                 }
 
-                nValue = BOOL_005e9e30;
+                nValue = gbSurfacePaused;
               } else {
-                nValue = BOOL_005e9e30;
+                nValue = gbSurfacePaused;
               }
               if (nValue) {
                 goto closeVideo;
@@ -270,7 +270,7 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
                 nValue = BinkWait(HBINK_00552584);
                 if (!nValue) {
                   BinkDoFrame(HBINK_00552584);
-                  BinkCopyToBuffer(HBINK_00552584, pBuffer, nPitch, HBINK_00552584->Height, gnCutsceneOffsetX, gnCutsceneOffsetY, INT_005eabe0);
+                  BinkCopyToBuffer(HBINK_00552584, pBuffer, nPitch, HBINK_00552584->Height, gnCutsceneOffsetX, gnCutsceneOffsetY, gnBinkSurfaceType);
                   if (HBINK_00552584->FrameNum == HBINK_00552584->Frames) {
                     gfCutsceneFinished = '\x01';
                   } else {
@@ -351,7 +351,7 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
         }
       }
     }
-    if (*(int*)PTR____stack_chk_guard_003961fc == nStackGuard) {
+    if (*(int*)gpStackChkGuard == nStackGuard) {
       return;
     }
 

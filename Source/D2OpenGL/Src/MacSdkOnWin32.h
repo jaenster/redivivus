@@ -142,7 +142,7 @@ using ::__cxa_pure_virtual;
 using ::kCGColorBlack;
 using ::CGPointZero;
 // The Mac application's procedure table
-extern void *PTR_DAT_00397abc __asm__("_g_pDisplayDriver");  // StormMac/MacDisplayDriver.cpp, 00397abc
+extern void *g_pDisplayDriver __asm__("_g_pDisplayDriver");  // StormMac/MacDisplayDriver.cpp, 00397abc
 
 }  // namespace D2OpenGL
 
@@ -387,7 +387,7 @@ BOOL SPRITECACHE_EnsureSpriteLoaded(::D2TileLibraryEntryStrc *pTile);
 // Bink's DirectSound opener, which the renderer takes the address of
 using ::BinkOpenDirectSound;
 // The Mac application's procedure table; its cursor procedures do nothing on Windows
-extern void *PTR_DAT_00397abc;
+extern void *g_pDisplayDriver;
 
 }  // namespace D2OpenGL
 

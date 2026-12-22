@@ -81,12 +81,12 @@ using namespace D2OpenGL::MacDisplayDevice;
 // From Windows 1.14d Game.exe 0050bf50 (Mac pair tier T1e).
 // 1.14d mac: 002dff15
 void OGL_DrawSolidRectEx(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex, DRAWMODE nDrawMode) {
-    int* pnScreenHeight = (&INT_005e9e28);
+    int* pnScreenHeight = (&gnWindowHeight);
     if (nX1 < 0) {
       nX1 = 0;
     }
 
-    int nLimit = INT_005e9e24 - 1;
+    int nLimit = gnWindowWidth - 1;
     if (nLimit < nX1) {
       nX1 = nLimit;
     }
@@ -103,7 +103,7 @@ void OGL_DrawSolidRectEx(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex,
       nY1 = 0;
     }
 
-    nLimit = INT_005e9e28 - 1;
+    nLimit = gnWindowHeight - 1;
     if (nLimit < nY1) {
       nY1 = nLimit;
     }
@@ -152,12 +152,12 @@ void OGL_DrawSolidRectEx(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex,
 
 // 1.14d mac: 002e00c0
 void OGL_DrawSolidRectAlpha(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex, BYTE nAlpha) {
-    int* pnScreenHeight = (&INT_005e9e28);
+    int* pnScreenHeight = (&gnWindowHeight);
     if (nX1 < 0) {
       nX1 = 0;
     }
 
-    int nLimit = INT_005e9e24 - 1;
+    int nLimit = gnWindowWidth - 1;
     if (nLimit < nX1) {
       nX1 = nLimit;
     }
@@ -174,7 +174,7 @@ void OGL_DrawSolidRectAlpha(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteInd
       nY1 = 0;
     }
 
-    nLimit = INT_005e9e28 - 1;
+    nLimit = gnWindowHeight - 1;
     if (nLimit < nY1) {
       nY1 = nLimit;
     }
@@ -212,8 +212,8 @@ void OGL_DrawSolidRectAlpha(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteInd
 
 // 1.14d mac: 002e0245
 void OGL_DrawLine(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex, BYTE nAlpha) {
-    int* pnScreenHeight = &INT_005e9e28;
-    if (-1 < (nX0 & nX1) && (nX1 < INT_005e9e24 || nX0 < INT_005e9e24) && -1 < (nY0 & nY1) && (nY1 < *pnScreenHeight || nY0 < *pnScreenHeight)) {
+    int* pnScreenHeight = &gnWindowHeight;
+    if (-1 < (nX0 & nX1) && (nX1 < gnWindowWidth || nX0 < gnWindowWidth) && -1 < (nY0 & nY1) && (nY1 < *pnScreenHeight || nY0 < *pnScreenHeight)) {
       uint32_t uColor = OGL_ScalePaletteValue((uint32_t)nPaletteIndex);
       OGL_SetColorCombine(2);
       if (nAlpha == 0xff) {
@@ -262,16 +262,16 @@ void OGL_DrawRect(RECT * pRect, BYTE nPaletteIndex) {
 
     int nX1 = pRect->left;
     int nXEnd = pRect->right;
-    if (!(nXEnd - nX1 && nYEnd - nRectTop && -1 < nXEnd && nX1 <= INT_005e9e24 && -1 < nYEnd && nRectTop <= INT_005e9e28)) {
+    if (!(nXEnd - nX1 && nYEnd - nRectTop && -1 < nXEnd && nX1 <= gnWindowWidth && -1 < nYEnd && nRectTop <= gnWindowHeight)) {
       return;
     }
 
-    int nYEnd_00 = ((uint32_t)(nYEnd - nRectTop) >> 1) + nRectTop;
+    int nYMiddle = ((uint32_t)(nYEnd - nRectTop) >> 1) + nRectTop;
     int nXStart = ((uint32_t)(nXEnd - nX1) >> 1) + nX1;
-    OGL_DrawLine(nXStart, nRectTop, nXEnd, nYEnd_00, nPaletteIndex, 0xff);
-    OGL_DrawLine(nXEnd, nYEnd_00, nXStart, nYEnd, nPaletteIndex, 0xff);
-    OGL_DrawLine(nXStart, nYEnd, nX1, nYEnd_00, nPaletteIndex, 0xff);
-    OGL_DrawLine(nX1, nYEnd_00, nXStart, nRectTop, nPaletteIndex, 0xff);
+    OGL_DrawLine(nXStart, nRectTop, nXEnd, nYMiddle, nPaletteIndex, 0xff);
+    OGL_DrawLine(nXEnd, nYMiddle, nXStart, nYEnd, nPaletteIndex, 0xff);
+    OGL_DrawLine(nXStart, nYEnd, nX1, nYMiddle, nPaletteIndex, 0xff);
+    OGL_DrawLine(nX1, nYMiddle, nXStart, nRectTop, nPaletteIndex, 0xff);
 }
 
 // 1.14d mac: 002e0534
@@ -292,7 +292,7 @@ void OGL_DrawRectEx(RECT * pRect, BYTE nPaletteIndex) {
       nX1 = 0;
     }
 
-    int nLimit = INT_005e9e24 - 1;
+    int nLimit = gnWindowWidth - 1;
     if (nX1 > nLimit) {
       nX1 = nLimit;
     }
@@ -311,7 +311,7 @@ void OGL_DrawRectEx(RECT * pRect, BYTE nPaletteIndex) {
       nLimit = 0;
     }
 
-    int nMaxY = INT_005e9e28 - 1;
+    int nMaxY = gnWindowHeight - 1;
     if (nLimit > nMaxY) {
       nLimit = nMaxY;
     }
