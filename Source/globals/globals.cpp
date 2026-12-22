@@ -204,7 +204,7 @@ char * gaszLanguageNames[32] = {
     nullptr
 }; D2_GLOBAL_GUARD(gaszLanguageNames, "gaszLanguageNames");
 
-double DOUBLE_0074adb4 = 1; D2_GLOBAL_GUARD(DOUBLE_0074adb4, "DOUBLE_0074adb4");
+double gdOne = 1; D2_GLOBAL_GUARD(gdOne, "gdOne");
 
 uint8_t gabyFxamClassOffset[16] = {
     0x8,
@@ -244,7 +244,7 @@ char * gpszPalPl2Name = (char*)"pal.pl2"; D2_GLOBAL_GUARD(gpszPalPl2Name, "gpszP
 unsigned int gaItemTypeTxtIndexData = 0x6d6567; D2_GLOBAL_GUARD(gaItemTypeTxtIndexData, "gaItemTypeTxtIndexData");
 char gDebugSpaceString = ' '; D2_GLOBAL_GUARD(gDebugSpaceString, "gDebugSpaceString");
 unsigned int gaCRT_FPremData_3 = 0x6a9a24; D2_GLOBAL_GUARD(gaCRT_FPremData_3, "gaCRT_FPremData_3");
-unsigned int UINT_0096d6a8 = {}; D2_GLOBAL_GUARD(UINT_0096d6a8, "UINT_0096d6a8");
+unsigned int gnUnused = {}; D2_GLOBAL_GUARD(gnUnused, "gnUnused");
 uint8_t IMAGE_RESOURCE_DIRECTORY_00995000[16] = {}; D2_GLOBAL_GUARD(IMAGE_RESOURCE_DIRECTORY_00995000, "IMAGE_RESOURCE_DIRECTORY_00995000");
 uint8_t Rsrc_Icon_1_409[744] = {}; D2_GLOBAL_GUARD(Rsrc_Icon_1_409, "Rsrc_Icon_1_409");
 uint8_t Rsrc_Icon_2_409[296] = {}; D2_GLOBAL_GUARD(Rsrc_Icon_2_409, "Rsrc_Icon_2_409");
