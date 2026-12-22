@@ -38,17 +38,17 @@ struct MacAppProcs {
 // 1.14d mac: 00397abc
 // The pointer to the display driver table (g_pDisplayDriver, StormMac/MacDisplayDriver.cpp, 00397abc).
 extern MacAppProcs* g_pMacAppProcs __asm__("_g_pDisplayDriver");
-void FUN_0019b290(void);
-void FUN_0019b2a2(void);
-void FUN_0019b2b4(int nExitCode);
+void MAC_EnableEvents(void);
+void MAC_DisableEvents(void);
+void MAC_RequestQuit(int nExitCode);
 bool MAC_PostKeyDown(EventRecord* pEvent);
 uint8_t MAC_HandleMouseDownEvent(EventRecord* pEvent);
 uint8_t MAC_HandleMouseMoved(EventRecord* pEvent);
 uint8_t MAC_HandleMouseUpEvent(EventRecord* pEvent);
 bool MAC_HandleUpdateEvent(EventRecord* pEvent);
 bool MAC_PostKeyUp(EventRecord* pEvent);
-uint8_t FUN_0019bac5(EventRecord* pEvent);
-uint8_t FUN_0019bbcd(uint32_t nCommand);
+uint8_t MAC_HandleOtherEvent(EventRecord* pEvent);
+uint8_t MAC_HandleMenuCommandThunk(uint32_t nCommand);
 bool MAC_OnApplicationDeactivate(EventRecord* pEvent);
 bool MAC_OnApplicationActivate(EventRecord* pEvent);
 // 1.14d mac: 000298b2
@@ -57,8 +57,8 @@ void MSG_PostKeyMessage(int bKeyDown, uint8_t byKeyCode, uint8_t byChar);
 void MAC_DSpShutdown(void);
 // 1.14d mac: 0019bed3
 // 1.14d mac: 0019bed3
-Boolean FUN_0019bed3(void);
-static void FUN_0019b732(void);
+Boolean MAC_CheckGameSetup(void);
+static void MAC_ExitCallback(void);
 // 1.14d mac: 0002a40b
 void PROCESS_SetExitHandler(void (*pfnExitHandler)(void));
 // 1.14d mac: 0002c02c
@@ -68,7 +68,7 @@ struct Win32MacWindow;
 struct RECT;
 BOOL GetWindowRect(Win32MacWindow* hWnd, RECT* pRect);
 // 1.14d mac: 000297c3
-void FUN_000297c3(uint32_t nMessage, uint32_t nWParam, int32_t nLParam);
+void MSG_PostInputMessage(uint32_t nMessage, uint32_t nWParam, int32_t nLParam);
 namespace D2gfx::D2GFX {
 // 1.14d mac: 002b5b6d
 void* GetHwnd(void);
@@ -81,10 +81,10 @@ int GetScreenSize(int* pnWidth, int* pnHeight);
 using D2gfx::D2GFX::GetScreenSize;
 // 1.14d mac: 002b5da4
 // Hands a Carbon event to the renderer; 0 without one.
-uint8_t FUN_002b5da4(EventRecord* pEvent);
+uint8_t RendererClampMouseEvent(EventRecord* pEvent);
 // 1.14d mac: 002b5dc3
 // Converts a point to the renderer's coordinates; 0 without a renderer.
-int FUN_002b5dc3(Point* pPoint);
+int RendererGlobalToLocal(Point* pPoint);
 // 1.14d mac: 003b8d78
 uint32_t g_nMacMainThread = (uint32_t)-1;
 
@@ -110,17 +110,17 @@ bool g_bMacCommandClick;
 
 // 1.14d mac: 0019b290
 // Lets the handlers below post.
-void FUN_0019b290(void) {
+void MAC_EnableEvents(void) {
     s_bEventsEnabled = 1;
 }
 
 // 1.14d mac: 0019b2a2
-void FUN_0019b2a2(void) {
+void MAC_DisableEvents(void) {
     s_bEventsEnabled = 0;
 }
 
 // 1.14d mac: 0019b2b4
-void FUN_0019b2b4(int nExitCode) {
+void MAC_RequestQuit(int nExitCode) {
     g_bMacQuitRequested = 1;
     g_nMacMainThread = (uint32_t)-1;
 }
@@ -136,7 +136,7 @@ static uint8_t MAC_PostMouseMessage(uint32_t nMessage, uint32_t nWParamHigh, uin
 bool MAC_IsMousePointInGameScreen(Point ptMouse) {
     if (s_bEventsEnabled == 1) {
         Point ptLocal = ptMouse;
-        if (FUN_002b5dc3(&ptLocal) != 0) {
+        if (RendererGlobalToLocal(&ptLocal) != 0) {
             int nScreenWidth;
             int nScreenHeight;
             GetScreenSize(&nScreenWidth, &nScreenHeight);
@@ -150,7 +150,7 @@ bool MAC_IsMousePointInGameScreen(Point ptMouse) {
     return false;
 }
 
-static uint8_t FUN_0019b51a(uint32_t nButton, uint8_t bPressed, uint16_t nModifiers, Point ptMouse);
+static uint8_t MAC_UpdateMouseButton(uint32_t nButton, uint8_t bPressed, uint16_t nModifiers, Point ptMouse);
 
 // 1.14d mac: 0019b33e
 // The Carbon 'mous' handler: the wheel is posted as WM_MOUSEWHEEL, and the buttons from the
@@ -180,7 +180,7 @@ OSStatus MAC_HandleMouseCarbonEvent(EventHandlerCallRef hCallRef, EventRef hEven
                     return eventNotHandledErr;
                 }
                 GetEventParameter(hEvent, kEventParamKeyModifiers, typeUInt32, NULL, 4, NULL, &nModifiers);
-                FUN_0019b51a(nButton, nKind == 1, (uint16_t)nModifiers, ptMouse);
+                MAC_UpdateMouseButton(nButton, nKind == 1, (uint16_t)nModifiers, ptMouse);
             }
             nStatus = noErr;
         }
@@ -191,7 +191,7 @@ OSStatus MAC_HandleMouseCarbonEvent(EventHandlerCallRef hCallRef, EventRef hEven
 // 1.14d mac: 0019b51a
 // A new pressed state of a mouse button: posted as the matching WM_*BUTTON message when it
 // changed. A command-click on the left button counts as the right one.
-static uint8_t FUN_0019b51a(uint32_t nButton, uint8_t bPressed, uint16_t nModifiers, Point ptMouse) {
+static uint8_t MAC_UpdateMouseButton(uint32_t nButton, uint8_t bPressed, uint16_t nModifiers, Point ptMouse) {
     uint32_t nMessage;
     uint32_t nWParamHigh;
     bool bCanPost;
@@ -254,13 +254,13 @@ static uint8_t FUN_0019b51a(uint32_t nButton, uint8_t bPressed, uint16_t nModifi
 // 1.14d mac: 0019b636
 // Starts the shell: Storm's exit handler, the Carbon mouse handler for the wheel and the
 // extra buttons, the system and archive checks; on success the heap is purged and compacted.
-bool FUN_0019b636(void) {
-    PROCESS_SetExitHandler(FUN_0019b732);
+bool MAC_InitShell(void) {
+    PROCESS_SetExitHandler(MAC_ExitCallback);
     static EventHandlerUPP s_pfnMouseHandler = NewEventHandlerUPP(MAC_HandleMouseCarbonEvent);
     EventTypeSpec aEvents[3] = {{kEventClassMouse, kEventMouseDown}, {kEventClassMouse, kEventMouseUp}, {kEventClassMouse, kEventMouseWheelMoved}};
     InstallEventHandler(GetApplicationEventTarget(), s_pfnMouseHandler, 3, aEvents, NULL, NULL);
     bool bResult = false;
-    if (FUN_0019bed3()) {
+    if (MAC_CheckGameSetup()) {
         PurgeMem(0x7FFFFFF0);
         CompactMem(0x7FFFFFF0);
         g_nMacMainThread = GetCurrentThreadId();
@@ -271,35 +271,35 @@ bool FUN_0019b636(void) {
 
 // 1.14d mac: 0019b732
 // Storm's exit handler: the run is over.
-static void FUN_0019b732(void) {
+static void MAC_ExitCallback(void) {
     g_bMacExiting = true;
 }
 
 // 1.14d mac: 0019b744
-void FUN_0019b744(void) {
+void MAC_ShutdownShell(void) {
     MAC_DSpShutdown();
 }
 
 // 1.14d mac: 0019b74d
 // Keeps the modifier keys of an event, and passes the event on while posting is on.
-uint8_t FUN_0019b74d(EventRecord* pEvent) {
+uint8_t MAC_FilterEvent(EventRecord* pEvent) {
     g_wMacModifiers = pEvent->modifiers;
     g_bMacCapsLock = (pEvent->modifiers >> 10) & 1;
     if (!s_bEventsEnabled) {
         return 0;
     }
-    return FUN_002b5da4(pEvent);
+    return RendererClampMouseEvent(pEvent);
 }
 
 // 1.14d mac: 0019b795
-int FUN_0019b795(void) {
+int MAC_UpdateSoundVolumeDelay(void) {
     DirectSound_SetMinVolumeDelay(1500);
     return 0;
 }
 
 // 1.14d mac: 0019b7ae
 uint8_t MAC_HandleMouseDownEvent(EventRecord* pEvent) {
-    return FUN_0019b51a(1, true, pEvent->modifiers, pEvent->where);
+    return MAC_UpdateMouseButton(1, true, pEvent->modifiers, pEvent->where);
 }
 
 // 1.14d mac: 0019b7e2
@@ -328,7 +328,7 @@ static uint8_t MAC_PostMouseMessage(uint32_t nMessage, uint32_t nWParamHigh, uin
     if (nX < aWindowRect[2] && aWindowRect[0] <= nX) {
         bInWindow = (short)nPoint < aWindowRect[3] && aWindowRect[1] <= (short)nPoint;
     }
-    if (s_bEventsEnabled && (uint8_t)FUN_002b5dc3(&ptMouse)) {
+    if (s_bEventsEnabled && (uint8_t)RendererGlobalToLocal(&ptMouse)) {
         GetScreenSize(&nScreenWidth, &nScreenHeight);
         if (ptMouse.h < 0) {
             ptMouse.h = 0;
@@ -364,7 +364,7 @@ static uint8_t MAC_PostMouseMessage(uint32_t nMessage, uint32_t nWParamHigh, uin
             nMessage = 0xA0;
             nWParam = 2;
         }
-        FUN_000297c3(nMessage, nWParam, nLParam);
+        MSG_PostInputMessage(nMessage, nWParam, nLParam);
         bPosted = 1;
     }
     return bPosted;
@@ -372,7 +372,7 @@ static uint8_t MAC_PostMouseMessage(uint32_t nMessage, uint32_t nWParamHigh, uin
 
 // 1.14d mac: 0019ba0c
 uint8_t MAC_HandleMouseUpEvent(EventRecord* pEvent) {
-    return FUN_0019b51a(1, false, pEvent->modifiers, pEvent->where);
+    return MAC_UpdateMouseButton(1, false, pEvent->modifiers, pEvent->where);
 }
 
 // 1.14d mac: 0019ba3d
@@ -395,7 +395,7 @@ bool MAC_PostKeyUp(EventRecord* pEvent) {
 }
 
 // 1.14d mac: 0019bac5
-uint8_t FUN_0019bac5(EventRecord* pEvent) {
+uint8_t MAC_HandleOtherEvent(EventRecord* pEvent) {
     return 0;
 }
 
@@ -406,12 +406,12 @@ bool MAC_OnApplicationDeactivate(EventRecord* pEvent) {
     Point ptZero = {0, 0};
     for (uint32_t nButton = 1; nButton != 6; nButton++) {
         if (s_abMouseButtons[nButton]) {
-            FUN_0019b51a(nButton, false, 0, ptZero);
+            MAC_UpdateMouseButton(nButton, false, 0, ptZero);
         }
     }
     bool bPosted;
     if (s_bEventsEnabled) {
-        FUN_000297c3(0x1C, 0, 0);
+        MSG_PostInputMessage(0x1C, 0, 0);
         bPosted = true;
     } else {
         bPosted = false;
@@ -425,7 +425,7 @@ bool MAC_OnApplicationDeactivate(EventRecord* pEvent) {
 bool MAC_OnApplicationActivate(EventRecord* pEvent) {
     bool bPosted;
     if (s_bEventsEnabled) {
-        FUN_000297c3(0x1C, 1, 0);
+        MSG_PostInputMessage(0x1C, 1, 0);
         bPosted = true;
     } else {
         bPosted = false;
@@ -434,13 +434,13 @@ bool MAC_OnApplicationActivate(EventRecord* pEvent) {
     return bPosted;
 }
 
-void FUN_0019be2c(void);
+void MAC_InvalidateWindow(void);
 
 // 1.14d mac: 0019bba4
 // An update event: the whole window is redrawn.
 bool MAC_HandleUpdateEvent(EventRecord* pEvent) {
     if (s_bEventsEnabled) {
-        FUN_0019be2c();
+        MAC_InvalidateWindow();
         return true;
     }
     return false;
@@ -449,7 +449,7 @@ bool MAC_HandleUpdateEvent(EventRecord* pEvent) {
 uint8_t MAC_HandleMenuCommand(uint32_t nCommand);
 
 // 1.14d mac: 0019bbcd
-uint8_t FUN_0019bbcd(uint32_t nCommand) {
+uint8_t MAC_HandleMenuCommandThunk(uint32_t nCommand) {
     return MAC_HandleMenuCommand(nCommand);
 }
 

@@ -5,7 +5,7 @@
 // 1.14d Intel Mac (DiabloII_macho) 0019bed3..0019c7e4. Pinned by the 1.14d __FILE__
 // ".../Diablo2/Source/DiabloAll/../MacSpecific/Source/Mac Shell/GameSetup.cpp" (0031a4da),
 // passed to SMemAlloc/SMemFree by GAMESETUP_Alloc (line 463) and GAMESETUP_Free (line 486).
-// FUN_0019bed3 takes the addresses of GAMESETUP_Alloc, GAMESETUP_Free and FUN_0019c7d9 with
+// MAC_CheckGameSetup takes the addresses of GAMESETUP_Alloc, GAMESETUP_Free and GAMESETUP_ReturnTrue with
 // direct references (a function of another unit is reached through a non-lazy pointer), so it
 // opens this unit: it calls MAC_GetDefaultDisplayMode, which clang would inline in one unit,
 // out of line, and the unit has no jump table, so nothing aligns its start. It ends at the
@@ -49,7 +49,7 @@ using Fog::Src::LogManager::LogFileWriteStringToFile;
 int GetApplicationInformation(void* pName, FSSpec* pFileSpec, uint32_t* pdwSignature, uint64_t* pPSN);
 namespace Fog::Source::SFile {
 // 1.14d mac: 002ef3d4
-void InitFileSystem(int nArg1, int nArg2);
+void InitFileSystem(int bUseDirect, int bSeekOptimization);
 }
 using Fog::Source::SFile::InitFileSystem;
 // 1.14d mac: 000136ea
@@ -80,7 +80,7 @@ extern "C" OSStatus DSpStartup(void);
 extern "C" uint32_t DSpGetVersion(void);
 void* GAMESETUP_Alloc(size_t nSize);
 void GAMESETUP_Free(void* pMemory);
-int FUN_0019c7d9(void);
+int GAMESETUP_ReturnTrue(void);
 // The configuration Game/Main.cpp parses the command line into (its D2IniConfigStrc, 0x3CD
 // bytes); only the bytes the shell uses are laid out.
 struct MacDisplayState {
@@ -107,7 +107,7 @@ bool MAC_PromptForGameDisc(void);
 // 1.14d mac: 0019bed3
 // Checks the system (OS version, memory, threads, Sound Manager, DrawSprocket, disk space),
 // then the game archives and the CD key, and asks for the game disc. 1 when the game may start.
-Boolean FUN_0019bed3(void) {
+Boolean MAC_CheckGameSetup(void) {
     int nWidth;
     int nHeight;
     int nBitDepth;
@@ -241,7 +241,7 @@ Boolean FUN_0019bed3(void) {
         BINK_SetMemory((void* (*)(size_t))GAMESETUP_Alloc, GAMESETUP_Free);
         g_nMacAppMode = 4;
         g_tMacDisplayState.b0B = 1;
-        g_tMacDisplayState.pfnHook = (void*)FUN_0019c7d9;
+        g_tMacDisplayState.pfnHook = (void*)GAMESETUP_ReturnTrue;
         MAC_DisableMenus();
         if (MAC_PromptForGameDisc()) {
             BOOL bGameExpansion = D2CheckExpansionGame();
@@ -286,7 +286,7 @@ void GAMESETUP_Free(void* pMemory) {
 }
 
 // 1.14d mac: 0019c7d9
-int FUN_0019c7d9(void) {
+int GAMESETUP_ReturnTrue(void) {
     return 1;
 }
 

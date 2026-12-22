@@ -60,7 +60,7 @@ void MAC_GetGlobalMouse(Point* pPoint);
 void MAC_WarpMouseCursorPosition(Point ptCursor);
 // 1.14d mac: 002b5de2
 // Converts a game point to global coordinates; 0 without a renderer.
-int FUN_002b5de2(Point* pPoint);
+int RendererLocalToGlobal(Point* pPoint);
 bool MAC_SetCursorPos(int16_t* pnX, int16_t* pnY);
 bool MAC_GetCursorPos(int* pnX, int* pnY);
 // 1.14d mac: 0019ced5
@@ -68,7 +68,7 @@ void MAC_DisableMenus(void);
 void MAC_DSpShutdown(void);
 // 1.14d mac: 002b5dc3
 // Converts a point to the renderer's coordinates; 0 without a renderer.
-int FUN_002b5dc3(Point* pPoint);
+int RendererGlobalToLocal(Point* pPoint);
 extern "C" OSStatus DSpShutdown(void);
 // 1.14d mac: 00034519
 void fp_fatal(const char* szFormat, ...);
@@ -87,9 +87,9 @@ using D2gfx::D2GFX::SetOption;
 int D2GFX_SwitchModule(int nVideoMode, int bFullScreen, int nStage);
 // 1.14d mac: 002b4d60
 // The display state D2gfx is in: 1 full screen, 0 windowed.
-int FUN_002b4d60(void);
+int MacIsWindowed(void);
 // 1.14d mac: 002b5c1c
-Boolean FUN_002b5c1c(void);
+Boolean MacIsFullscreen(void);
 // Options 2 and 3 are the display modes the module reports for the 640x480 and 800x600 targets;
 // the shell keeps the first eight bytes of each (MacDisplayMode in D2gfx/Mac/MACGFX.cpp).
 struct MacDisplayMode {
@@ -137,7 +137,7 @@ extern int g_bMacDisplayMismatch;
 // The D2gfx video mode (renderer module) the Mac shell runs.
 int g_nMacVideoMode = 2;
 // 1.14d mac: 00536c50
-// Set while FUN_0019cf50 runs: the switch then does not wait for the renderer to go idle.
+// Set while MAC_MessageBoxCallback runs: the switch then does not wait for the renderer to go idle.
 static bool s_bSkipRendererIdleWait;
 
 // 1.14d mac: 0019c7e4
@@ -162,20 +162,20 @@ void MAC_ResetVideoSettingsAndExit(void) {
     exit(1);
 }
 
-int FUN_0019c96e(Boolean bFullScreen);
+int MAC_SetWindowed(Boolean bFullScreen);
 void MAC_ApplyDisplayModuleSettings(void);
 
 // 1.14d mac: 0019c953
-void FUN_0019c953(void) {
-    FUN_0019c96e(FUN_002b5c1c());
+void MAC_OnWindowZoom(void) {
+    MAC_SetWindowed(MacIsFullscreen());
 }
 
 // 1.14d mac: 0019c96e
 // Switches D2gfx between windowed and full screen, unless it is already there; without a
 // renderer only the flag is recorded. Waits for the renderer to go idle first.
-int FUN_0019c96e(Boolean bFullScreen) {
+int MAC_SetWindowed(Boolean bFullScreen) {
     int nRendererMode = GetRendererMode();
-    int nState = FUN_002b4d60();
+    int nState = MacIsWindowed();
     if (!nRendererMode) {
         if (bFullScreen) {
             g_tMacDisplayState.b0A = 0;
@@ -236,8 +236,8 @@ int FUN_0019c96e(Boolean bFullScreen) {
 
 // 1.14d mac: 0019cb40
 // Flags g_bMacDisplayMismatch when D2gfx is not in the display state asked for.
-Boolean FUN_0019cb40(Boolean bFullScreen) {
-    int nState = FUN_002b4d60();
+Boolean MAC_CheckWindowed(Boolean bFullScreen) {
+    int nState = MacIsWindowed();
     if (bFullScreen) {
         if (nState == 1)
             return 1;
@@ -288,9 +288,9 @@ void MAC_DSpShutdown(void) {
 
 // 1.14d mac: 0019cf50
 // Checks that D2gfx is full screen, without waiting for the renderer.
-void FUN_0019cf50(void) {
+void MAC_MessageBoxCallback(void) {
     s_bSkipRendererIdleWait = true;
-    FUN_0019cb40(1);
+    MAC_CheckWindowed(1);
     s_bSkipRendererIdleWait = false;
 }
 
@@ -322,7 +322,7 @@ static int s_nDisplayModule;
 // Brings the process to the front and sets the display up through the application's display
 // hook; the cursor and display-state callbacks go to Storm and the cursor module. False (and
 // DrawSprocket shut down again) when the display is not available.
-Boolean FUN_0019cc81(int nDisplayModule, int nUnused) {
+Boolean MAC_InitDisplay(int nDisplayModule, int nUnused) {
     ProcessSerialNumber tProcess;
     int nOptionWidth;
     int nOptionHeight;
@@ -355,8 +355,8 @@ Boolean FUN_0019cc81(int nDisplayModule, int nUnused) {
         tLimits.nFlags = 0;
         if (((char (*)(void*, void*, int, const char*))g_pMacAppProcs->apfn[13])(&tRequest, &tLimits, s_nDisplayModule,
                                                                                  "") == 1) {
-            FPSetMessageBoxCallback(FUN_0019cf50);
-            MACCURSOR_RegisterGuardProc((bool (*)(bool))FUN_0019cb40);
+            FPSetMessageBoxCallback(MAC_MessageBoxCallback);
+            MACCURSOR_RegisterGuardProc((bool (*)(bool))MAC_CheckWindowed);
             MACCURSOR_RegisterSetCursorPosProc(MAC_SetCursorPos);
             MACCURSOR_RegisterGetCursorPosProc(MAC_GetCursorPos);
             return 1;
@@ -372,7 +372,7 @@ bool MAC_SetCursorPos(int16_t* pnX, int16_t* pnY) {
     Point ptCursor;
     ptCursor.h = *pnX;
     ptCursor.v = *pnY;
-    if (FUN_002b5de2(&ptCursor) != 0) {
+    if (RendererLocalToGlobal(&ptCursor) != 0) {
         MAC_WarpMouseCursorPosition(ptCursor);
         return true;
     }
@@ -384,7 +384,7 @@ bool MAC_SetCursorPos(int16_t* pnX, int16_t* pnY) {
 bool MAC_GetCursorPos(int* pnX, int* pnY) {
     Point ptCursor;
     MAC_GetGlobalMouse(&ptCursor);
-    if (FUN_002b5dc3(&ptCursor) != 0) {
+    if (RendererGlobalToLocal(&ptCursor) != 0) {
         *pnX = ptCursor.h;
         *pnY = ptCursor.v;
         return true;
