@@ -27,10 +27,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2BnetDownloadStateStrc {
     /* 0x008 */ uint32_t dwProductId;
     /* 0x00C */ uint32_t dwAdBannerId;
     /* 0x010 */ uint32_t dwAdBannerExt;
-    /* 0x014 */ uint32_t dwStartPosition; // BNFTP start position: the cached file size to resume from (puVar1+10 as ushort* = byte 0x14)
+    /* 0x014 */ uint32_t dwStartPosition; // BNFTP start position: the cached file size to resume from (byte 0x14)
     /* 0x018 */ FILETIME ftFileTime;
     /* 0x020 */ char szFileName[260];
-    /* 0x124 */ char szOutputPath[260]; // output file path buffer (puVar1+0x92 as ushort* = byte 0x124)
+    /* 0x124 */ char szOutputPath[260]; // output file path buffer (byte 0x124)
     /* 0x228 */ int dwRequestId; // request id 0x80000001-3 or the SID_GETFILETIME id -0x7ffffffe (pDownloadCtx+0x114 as ushort* = byte 0x228)
     /* 0x22C */ int dwDownloadFlags; // download flags (2=direct recv; pDownloadCtx+0x116 as ushort* = byte 0x22c)
 }; D2_PACKED_END
