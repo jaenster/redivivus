@@ -23,7 +23,7 @@ struct ConsoleCommand {
 #pragma pack(pop)
 static_assert(sizeof(void*) != 4 || sizeof(ConsoleCommand) == 0x204, "ConsoleCommand is 0x204 bytes");
 
-static HWND HWND_10026c64 = nullptr;                                  // 1.00 D2Server: 10026c64
+static HWND ghConsoleDialog = nullptr;                                  // 1.00 D2Server: 10026c64
 
 // The first row is the empty-line placeholder "?"; the search covers rows 0..8.
 static ConsoleCommand g_aConsoleCommandTable[10] = {                  // 1.00 D2Server: 10022020
@@ -71,22 +71,22 @@ static void ConsoleSplitLine(const char * szLine, char * szCommand, char * szArg
 
 // 1.00 D2Server: 10002ce0
 HWND __stdcall GetConsoleDialogHwnd() {
-    return HWND_10026c64;
+    return ghConsoleDialog;
 }
 
 // 1.00 D2Server: 10002d00
 BOOL __fastcall CreateConsoleDialog(HWND hParent) {
     HINSTANCE hInstance = (HINSTANCE)GetWindowLongPtrA(hParent, GWLP_HINSTANCE);
-    if (HWND_10026c64) {
+    if (ghConsoleDialog) {
         return FALSE;
     }
-    HWND_10026c64 = CreateDialogParamA(hInstance, MAKEINTRESOURCEA(0x68), hParent, ConsoleDialogProc, 0);
-    return HWND_10026c64 != nullptr;
+    ghConsoleDialog = CreateDialogParamA(hInstance, MAKEINTRESOURCEA(0x68), hParent, ConsoleDialogProc, 0);
+    return ghConsoleDialog != nullptr;
 }
 
 // 1.00 D2Server: 10002d50
 void __stdcall DestroyConsoleDialog() {
-    SendMessageA(HWND_10026c64, WM_CLOSE, 0, 0);
+    SendMessageA(ghConsoleDialog, WM_CLOSE, 0, 0);
 }
 
 // The console dialog: OK runs the line in the edit box (0x3ef), Cancel closes.
@@ -95,7 +95,7 @@ INT_PTR __stdcall ConsoleDialogProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
     char szLine[0x100];
     char szCommand[0x200];
     if (uMsg == WM_CLOSE) {
-        HWND_10026c64 = nullptr;
+        ghConsoleDialog = nullptr;
         EndDialog(hDlg, 0);
         return TRUE;
     }
@@ -130,7 +130,7 @@ INT_PTR __stdcall ConsoleDialogProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
         return TRUE;
     }
     if (wParam == IDCANCEL) {
-        HWND_10026c64 = nullptr;
+        ghConsoleDialog = nullptr;
         EndDialog(hDlg, 0);
         return TRUE;
     }
@@ -268,13 +268,13 @@ void __fastcall DispatchConsoleCommand(HWND hWnd, char * pszCommandLine) {
 // 1.00 D2Server: 10003740
 int __fastcall DisplayConsoleHelp(HWND hDlg, char * pszArgs) {
     char szLine[0x100];
-    if (HWND_10026c64) {
-        if (SendDlgItemMessageA(HWND_10026c64, 0x3ee, LB_GETCOUNT, 0, 0) > 0x40) {
-            SendDlgItemMessageA(HWND_10026c64, 0x3ee, LB_DELETESTRING, 0, 0);
+    if (ghConsoleDialog) {
+        if (SendDlgItemMessageA(ghConsoleDialog, 0x3ee, LB_GETCOUNT, 0, 0) > 0x40) {
+            SendDlgItemMessageA(ghConsoleDialog, 0x3ee, LB_DELETESTRING, 0, 0);
         }
-        SendDlgItemMessageA(HWND_10026c64, 0x3ee, LB_ADDSTRING, 0, (LPARAM)"Console Commands:");
-        LRESULT nCount = SendDlgItemMessageA(HWND_10026c64, 0x3ee, LB_GETCOUNT, 0, 0);
-        SendDlgItemMessageA(HWND_10026c64, 0x3ee, LB_SETCURSEL, nCount - 1, 0);
+        SendDlgItemMessageA(ghConsoleDialog, 0x3ee, LB_ADDSTRING, 0, (LPARAM)"Console Commands:");
+        LRESULT nCount = SendDlgItemMessageA(ghConsoleDialog, 0x3ee, LB_GETCOUNT, 0, 0);
+        SendDlgItemMessageA(ghConsoleDialog, 0x3ee, LB_SETCURSEL, nCount - 1, 0);
     }
     for (ConsoleCommand * pCommand = g_aConsoleCommandTable; pCommand < g_aConsoleCommandTable + 9; ++pCommand) {
         strcpy(szLine, "    ");
