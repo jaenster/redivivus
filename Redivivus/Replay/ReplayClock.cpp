@@ -22,6 +22,16 @@
 #include <mutex>
 #include <unordered_map>
 
+#if defined(__linux__)
+#include <elf.h>
+#include <link.h>
+
+#include <algorithm>
+#include <fstream>
+#include <iterator>
+#include <vector>
+#endif
+
 #include "Source/StormMac/Win32Posix/Win32PosixClock.h"
 #define REPLAY_CLOCK_HOOK 1
 #define REPLAY_CLOCK_WIN32 0
@@ -105,18 +115,105 @@ bool StartsWith(const std::string & s, const char * szPrefix) {
     return s.compare(0, strlen(szPrefix), szPrefix) == 0;
 }
 
+#if defined(__linux__)
+// The functions of one ELF module's symbol table. dladdr reads the dynamic symbols only, which
+// never hold a file-static function; on macOS it reads the full table.
+struct ElfFunctions {
+    struct Function {
+        uintptr_t nStart;
+        uintptr_t nEnd;
+        uint32_t nName;
+    };
+    std::vector<Function> aFunctions;  // by nStart, relative to the module's load address
+    std::string sNames;
+
+    explicit ElfFunctions(const char * szPath) {
+        std::ifstream tFile(szPath, std::ios::binary);
+        const std::string s((std::istreambuf_iterator<char>(tFile)), std::istreambuf_iterator<char>());
+        ElfW(Ehdr) tHeader;
+        if (s.size() < sizeof(tHeader) || memcmp(s.data(), ELFMAG, SELFMAG) != 0) {
+            return;
+        }
+        memcpy(&tHeader, s.data(), sizeof(tHeader));
+        std::vector<ElfW(Shdr)> aSections(tHeader.e_shnum);
+        const size_t nSectionBytes = aSections.size() * sizeof(ElfW(Shdr));
+        if (tHeader.e_shentsize != sizeof(ElfW(Shdr)) || tHeader.e_shoff > s.size() || nSectionBytes > s.size() - tHeader.e_shoff) {
+            return;
+        }
+        memcpy(aSections.data(), s.data() + tHeader.e_shoff, nSectionBytes);
+        auto Inside = [&s](const ElfW(Shdr) & t) { return t.sh_offset <= s.size() && t.sh_size <= s.size() - t.sh_offset; };
+        for (const ElfW(Shdr) & tSymbols : aSections) {
+            if (tSymbols.sh_type != SHT_SYMTAB || tSymbols.sh_link >= aSections.size() || !Inside(tSymbols) || !Inside(aSections[tSymbols.sh_link])) {
+                continue;
+            }
+            sNames.assign(s, aSections[tSymbols.sh_link].sh_offset, aSections[tSymbols.sh_link].sh_size);
+            for (size_t i = 0; i < tSymbols.sh_size / sizeof(ElfW(Sym)); i++) {
+                ElfW(Sym) tSymbol;
+                memcpy(&tSymbol, s.data() + tSymbols.sh_offset + i * sizeof(tSymbol), sizeof(tSymbol));
+                if ((tSymbol.st_info & 0xf) == STT_FUNC && tSymbol.st_shndx != SHN_UNDEF && tSymbol.st_size && tSymbol.st_name < sNames.size()) {
+                    aFunctions.push_back({(uintptr_t)tSymbol.st_value, (uintptr_t)(tSymbol.st_value + tSymbol.st_size), (uint32_t)tSymbol.st_name});
+                }
+            }
+            break;
+        }
+        std::sort(aFunctions.begin(), aFunctions.end(), [](const Function & a, const Function & b) { return a.nStart < b.nStart; });
+    }
+
+    const char * At(uintptr_t n) const {
+        auto it = std::upper_bound(aFunctions.begin(), aFunctions.end(), n, [](uintptr_t v, const Function & f) { return v < f.nStart; });
+        return it != aFunctions.begin() && n < (--it)->nEnd ? sNames.c_str() + it->nName : nullptr;
+    }
+};
+
+// The symbol of p in the module this code is linked into; null for another module's.
+const char * OwnSymbolAt(const void * p) {
+    struct Module {
+        const void * pBase = nullptr;
+        uintptr_t nLoad = 0;
+        std::string sPath;
+        Module() {
+            Dl_info tInfo;
+            link_map * pMap = nullptr;
+            if (dladdr1((const void *)&OwnSymbolAt, &tInfo, (void **)&pMap, RTLD_DL_LINKMAP) && pMap) {
+                pBase = tInfo.dli_fbase;
+                nLoad = (uintptr_t)pMap->l_addr;
+                // The executable's own link map has no name.
+                sPath = pMap->l_name && *pMap->l_name ? pMap->l_name : "/proc/self/exe";
+            }
+        }
+    };
+    static const Module tModule;
+    static const ElfFunctions tFunctions(tModule.sPath.c_str());
+    Dl_info tInfo;
+    if (!tModule.pBase || !dladdr(p, &tInfo) || tInfo.dli_fbase != tModule.pBase) {
+        return nullptr;
+    }
+    return tFunctions.At((uintptr_t)p - tModule.nLoad);
+}
+#endif
+
 // The demangled name of the function p lies in ("" when none).
 std::string FunctionAt(const void * p) {
 #if REPLAY_CLOCK_WIN32
     return Win32::FunctionAt(p);
 #else
+    if (!p) {
+        return std::string();
+    }
+    const char * szName = nullptr;
+#if defined(__linux__)
+    szName = OwnSymbolAt(p);
+#endif
     Dl_info tInfo;
-    if (!p || !dladdr(p, &tInfo) || !tInfo.dli_sname) {
+    if (!szName && dladdr(p, &tInfo)) {
+        szName = tInfo.dli_sname;
+    }
+    if (!szName) {
         return std::string();
     }
     int nStatus = 0;
-    char * sz = abi::__cxa_demangle(tInfo.dli_sname, nullptr, nullptr, &nStatus);
-    const std::string s = sz ? sz : tInfo.dli_sname;
+    char * sz = abi::__cxa_demangle(szName, nullptr, nullptr, &nStatus);
+    const std::string s = sz ? sz : szName;
     free(sz);
     return s;
 #endif

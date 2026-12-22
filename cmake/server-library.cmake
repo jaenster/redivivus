@@ -227,9 +227,6 @@ if(D2_SERVER_LIB_SETUP)
         target_link_options(redivivus_engine_test PRIVATE "LINKER:-no_fixup_chains")
     elseif(NOT WIN32)
         target_link_libraries(redivivus_engine_test PRIVATE Threads::Threads)
-        # The replay clock names the caller of a clock read with dladdr (ReplayClock.cpp), which finds
-        # an ELF executable's functions only with -rdynamic.
-        set_target_properties(redivivus_engine_test PROPERTIES ENABLE_EXPORTS ON)
     endif()
     if(WIN32)
         target_link_options(redivivus_drlg_test PRIVATE -static -static-libgcc -static-libstdc++)
