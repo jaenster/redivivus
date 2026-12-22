@@ -58,7 +58,7 @@ size_t __fastcall GetIncomingPacketSizeFromTableAndVariableSize(char * pBytes, s
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Net)
 int32_t __fastcall HandleIncomingPacketBuffer(struct D2QServerStrc * pQServer, char * pBytes, uint32_t nSize);
 // Validates an incoming client packet before dispatch. Returns 3 if buffer empty or size indeterminate, 4 if opcode is out-of-range or packet too large (> 0x204). On success, fills pnPacketSize, pnPacketClass (0=game-phase, 1=pre-game, 2=QServer-token-gated opcodes >= 0x71), and pnTimeoutMs (100 ms). QServer-gated packets additionally checked against the game token via QServer::MatchesGameTokenFilter.
-int32_t __fastcall CheckIfPacketSizeIsCorrect(uint8_t * pbPacket, size_t nSize, uint32_t * pnPacketSize, int * pnUnknown, int * pnPacketClass, int * pnTimeoutMs, uint32_t dwArg1, uint32_t dwArg2, uint32_t dwClientIpAddress);
+int32_t __fastcall CheckIfPacketSizeIsCorrect(uint8_t * pbPacket, size_t nSize, uint32_t * pnPacketSize, int * pnUnknown, int * pnPacketClass, int * pnTimeoutMs, uint32_t dwClientToken, uint32_t dwServerToken, uint32_t dwClientIpAddress);
 void __stdcall WaitForEmptyEvent(DWORD dwTimeout);
 void __stdcall QServerSwapWorkerSlotValueThunk(int nWorkerIndex, int nNewSlotValueOrZero);
 void __stdcall QServerAddGameTokenFilterThunk(uint32_t nExpectedMaskedToken, uint32_t nMaskTableIndex);
@@ -74,9 +74,9 @@ uint32_t __fastcall EnqueueLocalClientPacket(char * pPacket, uint16_t nSize);
 void __stdcall WaitForEmptyEvent2(DWORD dwTimeout);
 void __stdcall Unknown7();
 // @wasnamed Unknown7 - one name on two different functions.
-// @evidence Forwards to QServer::Unknown6(pQServer, dwParam). 0052b6f0 forwards to
+// @evidence Forwards to QServer::Unknown6(pQServer, dwUnused). 0052b6f0 forwards to
 // Unknown3(pQServer). Two distinct stubs.
-void __stdcall Unknown6(uint32_t dwParam);
+void __stdcall Unknown6(uint32_t dwUnused);
 int32_t __fastcall SendStartLogonCompressed(struct D2QServerStrc * pQServer, uint32_t nClientId, char * pszSourceFile, int nLine);
 int32_t __fastcall SendRemoveClient(struct D2QServerStrc * pQServer, uint32_t nClientId, char * pszSourceFile, int nLine);
 void __stdcall SendStartLogon();

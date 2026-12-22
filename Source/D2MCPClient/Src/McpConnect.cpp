@@ -305,8 +305,8 @@ uint32_t __stdcall GetD2GSGameHash() {
 }
 
 // 1.14d mac: 002ccd2e
-void __stdcall SendCharCreate(char * szCharName, uint32_t dwArg1, uint32_t dwArg2) {
-    SendCharCreate2(szCharName, dwArg1, (WORD)dwArg2);
+void __stdcall SendCharCreate(char * szCharName, uint32_t dwClassId, uint32_t dwStatus) {
+    SendCharCreate2(szCharName, dwClassId, (WORD)dwStatus);
 }
 
 // 1.14d mac: 002ccd37
@@ -405,12 +405,12 @@ void __stdcall CopyCharListToGlobal(char * pBytes, uint32_t nSize) {
     }
 }
 
-void __stdcall McpConnectionLoop(int * pnParam) {
+void __stdcall McpConnectionLoop(int * pnStartupInfo) {
     if (!pMCPEventHandle) {
       pMCPEventHandle = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCSTR)0x0);
     }
 
-    if (SendStartUp(pnParam) == -1) {
+    if (SendStartUp(pnStartupInfo) == -1) {
       D2GSJoinResult = 0xb;
       return;
     }
