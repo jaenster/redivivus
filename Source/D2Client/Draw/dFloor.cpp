@@ -22,7 +22,7 @@
 
 namespace D2Client {
 
-BOOL __stdcall DrawShouldDrawEdges(int32_t nParam) {
+BOOL __stdcall DrawShouldDrawEdges(int32_t bSuppressEdges) {
     D2LevelsTxt* pLevelTxt;
     DWORD dwResMode;
     D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
@@ -30,7 +30,7 @@ BOOL __stdcall DrawShouldDrawEdges(int32_t nParam) {
       eD2LevelId eLevel;
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel);
-      if (pLevelTxt->DrawEdges != '\0' && !nParam) {
+      if (pLevelTxt->DrawEdges != '\0' && !bSuppressEdges) {
         dwResMode = D2gfx::D2GFX::GetResolutionMode();
         if (dwResMode == 2) {
           return 1;
@@ -163,7 +163,7 @@ static void __stdcall sCalcRoofLightGridOrtho(int32_t nScreenX, int32_t nScreenY
     }
 }
 
-// Populates a 6×6 grid of D2GfxLightExStrc entries for orthographic roof lighting. Reads the act's ambient light intensity and RGB color via DrlgEnvGetIntensityFromAct / DrlgEnvGetLightColorFromAct. Adjusts nScreenX by ±ScreenSizeX/4 for split-screen sides (nSplitSide 1/2). For each grid cell (skipping interior cells when bBorderOnly), sets screen-space X/Y position and either samples dynamic light (outdoor: DrawCoordIsInCoord) or fills with the flat ambient color (indoor). Output is written into the pParam array.
+// Populates a 6×6 grid of D2GfxLightExStrc entries for orthographic roof lighting. Reads the act's ambient light intensity and RGB color via DrlgEnvGetIntensityFromAct / DrlgEnvGetLightColorFromAct. Adjusts nScreenX by ±ScreenSizeX/4 for split-screen sides (nSplitSide 1/2). For each grid cell (skipping interior cells when bBorderOnly), sets screen-space X/Y position and either samples dynamic light (outdoor: DrawCoordIsInCoord) or fills with the flat ambient color (indoor). Output is written into the pLightGrid array.
 // 1.14d mac: 000601b5
 void __stdcall CalcRoofLightOrtho(D2GfxLightExStrc * pLightGrid, int32_t nScreenX, int32_t nScreenY, int32_t nTileX, int32_t nTileY, int32_t nIndoorFlag, int32_t nSplitSide, int32_t bBorderOnly) {
     const uint8_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::sgpDrlgAct);
@@ -285,7 +285,7 @@ void __stdcall CalcRoofLightPerspective(D2GfxLightExStrc * pLightGrid, int32_t n
 
 // Renders a single floor tile during the game draw pass. Skips tiles with flags 0x408 (hidden/special) or outside the extended view rect, and skips non-zero-orientation tiles. Computes a per-tile light intensity array (8x8 for software render, 6x6 for 3D) via GetIntensityFlagsForTile or DRAW_CalcRoofLight* variants (ortho vs perspective, normal vs grid-lit). Calls DrawGroundTile to blit. For wet-floor tiles (flag 0x2) may spawn weather splashes or bubbles via WEATHER_Spawn*. Updates tile visibility bounds after drawing.
 // 1.14d mac: 0005f8ea
-void __thiscall DrawFloorTile(D2DrawFloorStrc * pFloor, D2DrlgTileDataStrc * pTileData, void * pParam, int32_t nScreenX, int32_t nScreenY, int32_t nWorldX, int32_t nWorldY) {
+void __thiscall DrawFloorTile(D2DrawFloorStrc * pFloor, D2DrlgTileDataStrc * pTileData, void * pFilterFlag, int32_t nScreenX, int32_t nScreenY, int32_t nWorldX, int32_t nWorldY) {
     if (pTileData->nFlags & 0x408U) {
       return;
     }
@@ -313,7 +313,7 @@ void __thiscall DrawFloorTile(D2DrawFloorStrc * pFloor, D2DrlgTileDataStrc * pTi
         sGetIntensityFlagsForTile(nWorldX, nWorldY, 0, aFloorLightGrid8x8);
       }
 
-      D2gfx::D2GFX::DrawGroundTile(pTileData->pTileLibraryEntry, aFloorLightGrid8x8, nScreenX, nScreenY, nWorldX, nWorldY, 0xff, pFloor->nWindowBorderType, pParam);
+      D2gfx::D2GFX::DrawGroundTile(pTileData->pTileLibraryEntry, aFloorLightGrid8x8, nScreenX, nScreenY, nWorldX, nWorldY, 0xff, pFloor->nWindowBorderType, pFilterFlag);
     } else {
       if (pFloor->bIsPerspective) {
         if (pTile->nFlags & 0x100U) {
@@ -329,7 +329,7 @@ void __thiscall DrawFloorTile(D2DrawFloorStrc * pFloor, D2DrlgTileDataStrc * pTi
         }
       }
 
-      D2gfx::D2GFX::DrawGroundTile(pTileData->pTileLibraryEntry, aFloorLightGrid6x6, nScreenX, nScreenY, nWorldX, nWorldY, 0xff, pFloor->nWindowBorderType, pParam);
+      D2gfx::D2GFX::DrawGroundTile(pTileData->pTileLibraryEntry, aFloorLightGrid6x6, nScreenX, nScreenY, nWorldX, nWorldY, 0xff, pFloor->nWindowBorderType, pFilterFlag);
     }
 
     if (pTile->nFlags & 2) {
@@ -348,10 +348,10 @@ void __thiscall DrawFloorTile(D2DrawFloorStrc * pFloor, D2DrlgTileDataStrc * pTi
 }
 
 // 1.14d mac: 00060346
-void __thiscall DrawEdgeFloorTile(D2DrawFloorStrc * pDrawFloor, int32_t nWorldX, int32_t nParam) {
+void __thiscall DrawEdgeFloorTile(D2DrawFloorStrc * pDrawFloor, int32_t nWorldX, int32_t nWorldY) {
     D2DrlgTileDataStrc* pTileData;
     int32_t nScreenX = nWorldX;
-    int32_t nScreenY = nParam + 5;
+    int32_t nScreenY = nWorldY + 5;
     D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
     nScreenY += 0x28;
     if (!Game::sgpDrlgAct) {
@@ -366,7 +366,7 @@ void __thiscall DrawEdgeFloorTile(D2DrawFloorStrc * pDrawFloor, int32_t nWorldX,
       return;
     }
 
-    DrawFloorTile(pDrawFloor, pTileData, (void*)0x1, nScreenX, nScreenY, nWorldX, nParam);
+    DrawFloorTile(pDrawFloor, pTileData, (void*)0x1, nScreenX, nScreenY, nWorldX, nWorldY);
 }
 
 // 1.14d mac: 00060402

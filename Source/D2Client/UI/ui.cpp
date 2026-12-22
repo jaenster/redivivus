@@ -2847,68 +2847,68 @@ DC6 * gpUIStatLevelUpButtonImages = 0; D2_GLOBAL_GUARD(gpUIStatLevelUpButtonImag
 
 namespace D2Client::UI::ui {
 
-void * __fastcall MoveArgumentToEAX2(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX2(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX3(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX3(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX4(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX4(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX5(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX5(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX6(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX6(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX7(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX7(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX8(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX8(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX9(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX9(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX10(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX10(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX11(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX11(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX12(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX12(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX13(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX13(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX14(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX14(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX15(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX15(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX16(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX16(void * pValue) {
+    return pValue;
 }
 
-void * __fastcall MoveArgumentToEAX17(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX17(void * pValue) {
+    return pValue;
 }
 
 uint32_t * __fastcall Unknown1(uint32_t * pObject) {
@@ -2934,7 +2934,7 @@ void __stdcall InputClearChatMessages(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000f4b61
 DC6 * __fastcall ArchiveLoadOverlayImageUsedInGame(char * pFilename) {
     char szFullPath[260];
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFullPath, "%s\\UI\\", "DATA\\GLOBAL");
+    wsprintfA(szFullPath, "%s\\UI\\", "DATA\\GLOBAL");
     uint32_t pszPrefixEnd = Storm::Source::SSTR::SStrLen(szFullPath);
     char cChar = *pFilename;
     char* pszNameDst = szFullPath + pszPrefixEnd;
@@ -2963,8 +2963,8 @@ void __stdcall InitGlobalsWithColors() {
 }
 
 // 1.14d mac: 000f557a
-void * __fastcall MoveArgumentToEAX(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX(void * pValue) {
+    return pValue;
 }
 
 // 1.14d mac: 000f5582
@@ -3020,7 +3020,7 @@ uint16_t * __fastcall AppendColorCodeToString(uint16_t * wszText, int nColor) {
     wszDigit[0] = L'\0';
     wszDigit[1] = 0;
     wszDigit[2] = 0;
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDigit, "%c", (int)(char)((char)nColor + '0'));
+    wsprintfA(szDigit, "%c", (int)(char)((char)nColor + '0'));
     D2Lang::Unicode::UNISYS::win2Unicode(wszDigit, szDigit, 2);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszDigit);
     return wszText;
@@ -3073,13 +3073,13 @@ uint16_t * __fastcall WrapStringWithColorCodes(uint16_t * wszText, int nStartCol
       wszDigit[2] = 0;
       pColorCode = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
       D2Lang::Unicode::UNISYS::strcpy(wszBuffer, pColorCode);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDigit, "%c", (int)(char)(nStartColor + '0'));
+      wsprintfA(szDigit, "%c", (int)(char)(nStartColor + '0'));
       D2Lang::Unicode::UNISYS::win2Unicode(wszDigit, szDigit, 2);
       D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszDigit);
       D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszText);
       pColorCode = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
       D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, pColorCode);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDigit, "%c", (int)(char)(cEndColor + '0'));
+      wsprintfA(szDigit, "%c", (int)(char)(cEndColor + '0'));
       D2Lang::Unicode::UNISYS::win2Unicode(wszDigit, szDigit, 2);
       D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszDigit);
       D2Lang::Unicode::UNISYS::strcpy(wszText, wszBuffer);
@@ -4103,7 +4103,7 @@ void __stdcall DrawArenaKillCount() {
 
     nArenaScore = GAME::Roster::GetArenaScore(pRoster);
     Fog::File::CONTAINER_InitializeBuffer(wszScoreText, 2, 0xc, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szScoreText, "%d", nArenaScore);
+    wsprintfA(szScoreText, "%d", nArenaScore);
     D2Lang::Unicode::UNISYS::win2Unicode(wszScoreText, szScoreText, _countof(wszScoreText));
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszScoreText, 600, 0x19, 4, 0);
 }
@@ -4161,7 +4161,7 @@ void __stdcall DrawPartyRoster() {
       if (nArenaScoreOrTemp) {
         memset(wszScoreText, 0, sizeof(wszScoreText));
         nArenaScoreOrTemp = GAME::Roster::GetArenaScore(pRoster);
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szScoreText, "%d", nArenaScoreOrTemp);
+        wsprintfA(szScoreText, "%d", nArenaScoreOrTemp);
         D2Lang::Unicode::UNISYS::win2Unicode(wszScoreText, szScoreText, _countof(wszScoreText));
         D2Win::Src::D2WinFont::D2WinFontDrawText(wszScoreText, 0x82, nRowY, 4, 0);
       }
@@ -4532,7 +4532,7 @@ void __fastcall RegisterAutoMapEventHandlers(int32_t bRegister) {
 DC6 * __stdcall GetBuySellBtnDC6() {
     if (!pUi_Panel_buysellbtn) {
       char szPath[260];
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\ui\\panel\\buysellbtn", "DATA\\GLOBAL");
+      wsprintfA(szPath, "%s\\ui\\panel\\buysellbtn", "DATA\\GLOBAL");
       pUi_Panel_buysellbtn = Core::Archive::ImageLoadDC6Ex(szPath, 0);
     }
 
@@ -4561,11 +4561,11 @@ void * __fastcall LoadFileToMemory(LPCSTR szFilename, DWORD * pSize) {
 
 // 1.14d mac: 000f9941
 void __stdcall PaletteLoadLoadingScreenPalette() {
-    char acStack_20c[260];
+    char szPalettePath[260];
     char szPalPl2Path[260];
-    sprintf(acStack_20c, "%s\\Palette\\Loading\\pal.dat", "DATA\\GLOBAL");
+    sprintf(szPalettePath, "%s\\Palette\\Loading\\pal.dat", "DATA\\GLOBAL");
     sprintf(szPalPl2Path, "%s\\Palette\\Loading\\pal.pl2", "DATA\\GLOBAL");
-    D2Win::Src::D2WinPalette::LoadPalette(acStack_20c, szPalPl2Path);
+    D2Win::Src::D2WinPalette::LoadPalette(szPalettePath, szPalPl2Path);
 }
 
 // 1.14d mac: 000f9dd5
@@ -6399,8 +6399,8 @@ void __fastcall DrawUI(D2GameViewStrc * pGameView) {
 
 namespace D2Client::UI::ui {
 
-void * __fastcall MoveArgumentToEAX18(void * pParam) {
-    return pParam;
+void * __fastcall MoveArgumentToEAX18(void * pValue) {
+    return pValue;
 }
 
 void __stdcall Unknown3() {
@@ -6408,7 +6408,7 @@ void __stdcall Unknown3() {
 }
 
 // 1.14d mac: 00063ac8
-void __fastcall Unknown4(int32_t nArg1, int32_t nArg2) {
+void __fastcall Unknown4(int32_t nUnused, int32_t nUnused2) {
 
 }
 

@@ -536,7 +536,7 @@ void __fastcall UpdateAmbientMusic(uint32_t nTickCount) {
     gdwAmbientMusicChangeTime = nTickCount;
 }
 
-// Schedules a cutscene/ambient sound sequence for deferred playback. Stops any active ambient music and saves the current block offset, then records the sequence sound ID, resume index (recordingIdx + nParam1), end index (recordingIdx + nSequenceDuration), a delayed secondary sound ID, and its play index (recordingIdx + nParam2). Sets gbSoundSequenceActive and gbPendingSoundSequencePlay/gbPendingDelayedSoundPlay flags for the game loop to act on.
+// Schedules a cutscene/ambient sound sequence for deferred playback. Stops any active ambient music and saves the current block offset, then records the sequence sound ID, resume index (recordingIdx + nResumeOffset), end index (recordingIdx + nSequenceDuration), a delayed secondary sound ID, and its play index (recordingIdx + nDelayedSoundOffset). Sets gbSoundSequenceActive and gbPendingSoundSequencePlay/gbPendingDelayedSoundPlay flags for the game loop to act on.
 // 1.14d mac: 000976a7
 void __fastcall ScheduleSoundSequence(uint32_t dwSoundId, int32_t nResumeOffset, int32_t nSequenceDuration, int32_t nBlockIdx, uint32_t dwDelayedSoundId, int32_t nDelayedSoundOffset, uint32_t bPlayDelayed) {
     int pStopHandle;
@@ -1086,7 +1086,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
     return p->eUnitFlagsEx >> 7 & 1;
 }
 
-// Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pnParam (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to sAddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pnParam[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
+// Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pDrawContext (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to sAddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pDrawContext[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
 // 1.14d mac: 0007e086
 BOOL __stdcall CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawContextStrc * pDrawContext) {
     D2Wall2DrawListStrc* pWall2 = &pDrawContext->pGameView->sWall2;

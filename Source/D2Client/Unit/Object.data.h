@@ -18,7 +18,7 @@
 struct D2ShrinesTxt;
 struct D2UnitStrc;
 typedef void (__fastcall *fnShrineClientOverlayUpdate)(D2UnitStrc * pUnit, D2ShrinesTxt * pShrinesTxt);
-typedef void (__fastcall *fnShrineServerActivate)(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2ShrinesTxt * dwParam);
+typedef void (__fastcall *fnShrineServerActivate)(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2ShrinesTxt * pShrineTxt);
 
 namespace D2Client::UNIT::Object {
 extern D2ShrineDispatchEntryStrc aShrineDispatchTable[23];

@@ -1161,7 +1161,7 @@ void __stdcall DrawWorldClearWarpFadeTimer() {
 }
 
 // 1.14d mac: 0012b5ca
-int __fastcall CUnitEventDispatchCallbacks(int nClientEvent, D2UnitStrc * pOwnerUnit, D2UnitStrc * pMissile, uint32_t dwParam4) {
+int __fastcall CUnitEventDispatchCallbacks(int nClientEvent, D2UnitStrc * pOwnerUnit, D2UnitStrc * pMissile, uint32_t dwEventArg) {
     if (!pOwnerUnit) {
       return 0;
     }
@@ -1171,7 +1171,7 @@ int __fastcall CUnitEventDispatchCallbacks(int nClientEvent, D2UnitStrc * pOwner
     while (pEvent) {
       D2CUnitEventStrc* pNextCallback = pEvent->pPrev;
       if (pEvent->nClientEvent == nClientEvent) {
-        dwResult = pEvent->pfnCallback(nClientEvent, pOwnerUnit, pMissile, dwParam4, pEvent->dwEventData1, pEvent->dwEventData2);
+        dwResult = pEvent->pfnCallback(nClientEvent, pOwnerUnit, pMissile, dwEventArg, pEvent->dwEventData1, pEvent->dwEventData2);
       }
       pEvent = pNextCallback;
     }
@@ -3128,7 +3128,7 @@ void __fastcall SkillsSorStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2Sta
 using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 000861ed
-void __fastcall SkillsAssStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam) {
+void __fastcall SkillsAssStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 

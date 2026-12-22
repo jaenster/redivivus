@@ -35,7 +35,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClassIconWithNameStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SpellSelGridIndexStrc {
     /* 0x00 */ uint8_t nCount;
-    /* 0x01 */ int dwParam;
+    /* 0x01 */ int dwTmp;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Client

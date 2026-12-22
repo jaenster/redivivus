@@ -95,68 +95,68 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CltSysHeartbeatStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt_CMD_INT {
     /* 0x00 */ uint8_t nId;
-    /* 0x01 */ int nArg1;
+    /* 0x01 */ int nValue;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt_CMD_INT_INT {
     /* 0x00 */ uint8_t nId;
-    /* 0x01 */ int nArg1;
-    /* 0x05 */ int nArg2;
+    /* 0x01 */ int nFirst;
+    /* 0x05 */ int nSecond;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt_CMD_INT_INT_INT {
     /* 0x00 */ uint8_t nId;
-    /* 0x01 */ int nArg1;
-    /* 0x05 */ int nArg2;
-    /* 0x09 */ int nArg3;
+    /* 0x01 */ int nFirst;
+    /* 0x05 */ int nSecond;
+    /* 0x09 */ int nThird;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt_CMD_INT_INT_INT_INT {
     /* 0x00 */ uint8_t nId;
-    /* 0x01 */ int nArg1;
-    /* 0x05 */ int nArg2;
-    /* 0x09 */ int nArg3;
-    /* 0x0D */ int nArg4;
+    /* 0x01 */ int nUnitType;
+    /* 0x05 */ int nUnitGUID;
+    /* 0x09 */ int nTargetX;
+    /* 0x0D */ int nTargetY;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt_CMD_SHORT {
     /* 0x00 */ uint8_t nId;
-    /* 0x01 */ short nArg1;
+    /* 0x01 */ short wValue;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt_CMD_SHORT_SHORT {
     /* 0x00 */ uint8_t nId;
-    /* 0x01 */ short nArg1;
-    /* 0x03 */ short nArg2;
+    /* 0x01 */ short nTargetX;
+    /* 0x03 */ short nTargetY;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt_CMD_SHORT_SHORT_SHORT {
     /* 0x00 */ uint8_t nId;
-    /* 0x01 */ short nArg1;
-    /* 0x03 */ short nArg2;
-    /* 0x05 */ short nArg3;
+    /* 0x01 */ short nButtonId;
+    /* 0x03 */ short nGoldHi;
+    /* 0x05 */ short nGoldLow;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt_CMD_SHORT_SHORT_SHORT_SHORT {
     /* 0x00 */ uint8_t nId;
-    /* 0x01 */ short nArg1;
-    /* 0x03 */ short nArg2;
-    /* 0x05 */ short nArg3;
-    /* 0x07 */ short nArg4;
+    /* 0x01 */ short nFirst;
+    /* 0x03 */ short nSecond;
+    /* 0x05 */ short nThird;
+    /* 0x07 */ short nFourth;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Client
@@ -184,13 +184,13 @@ void __fastcall LoadingAnimateProgressBar(int32_t nCurrentChunk, int32_t nTotalC
 // @sourcefile .\GAME\Msg.cpp
 void __fastcall SendSaveFile(int32_t bAnimate);
 void __fastcall D2GSSendCmd(uint8_t nOpcode);
-void __fastcall D2GSSendShort(uint8_t nPacketId, uint16_t nArg1);
+void __fastcall D2GSSendShort(uint8_t nPacketId, uint16_t wValue);
 void __fastcall D2GSSendShortShort(uint8_t nPacketId, int16_t nTargetX, int16_t nTargetY);
 void __fastcall D2GSSendShortShortShort(uint8_t nPacketId, int16_t nButtonId, int16_t nGoldHi, int16_t nGoldLow);
-void __fastcall D2GSSendShortShortShortShort(uint8_t nPacketId, int16_t nArg1, int16_t nArg2, int16_t nArg3, int16_t nArg4);
-void __fastcall D2GSSendInt(uint8_t nId, int32_t nArg1);
-void __fastcall D2GSSendIntInt(uint8_t nPacketId, int32_t nArg1, int32_t nArg2);
-void __fastcall D2GSSendIntIntInt(uint8_t nPacketId, int32_t nArg1, int32_t nArg2, int32_t nArg3);
+void __fastcall D2GSSendShortShortShortShort(uint8_t nPacketId, int16_t nFirst, int16_t nSecond, int16_t nThird, int16_t nFourth);
+void __fastcall D2GSSendInt(uint8_t nId, int32_t nValue);
+void __fastcall D2GSSendIntInt(uint8_t nPacketId, int32_t nFirst, int32_t nSecond);
+void __fastcall D2GSSendIntIntInt(uint8_t nPacketId, int32_t nFirst, int32_t nSecond, int32_t nThird);
 void __fastcall D2GSSendIntIntIntInt(uint8_t nPacketId, int32_t nUnitType, int32_t nUnitGUID, int32_t nTargetX, int32_t nTargetY);
 void __fastcall SendPlayerRelation(int nActionType, uint32_t nPlayerGUID, int32_t bToggle);
 void __fastcall SendPartyAction(int nActionType, int32_t nPlayerGUID);

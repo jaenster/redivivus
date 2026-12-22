@@ -80,7 +80,7 @@ int32_t __fastcall CltHitFuncProgOverlay(struct D2UnitStrc * pUnit, struct D2Uni
 // Client-side hit function for missile type 013 (homing/seeking). Returns 1 (no-hit) if owner is missing/active, missile is in a town room, or targeting flags are ambiguous. If target-lock flag (bit 1) is set and the colliding target differs from the locked target, returns 0 (miss). If retarget flag (bit 1 of nTargetFlags) is set and no frames remain, calls sRetargetClosest and returns result. Used as CltHitFunc dispatch entry.
 int32_t __fastcall CltHitFuncHoming(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 int32_t __fastcall CltHitFuncMephistoDoNotDraw(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-void __fastcall SetPathFromTotalFramesForCatapultChargedBall(struct D2UnitStrc * pUnit, intptr_t nParam);
+void __fastcall SetPathFromTotalFramesForCatapultChargedBall(struct D2UnitStrc * pUnit, intptr_t nUnused);
 // Client-side hit function for missile type 046 (spiral sub-missile burst). On collision, spawns a circular grid of sub-missiles (HitSubMissile1) centred on the missile's position using SKILLS_CreateMissilespiralGrid. Sub-missile count = (level-1)*HitPar2+HitPar1, falling back to skill calc[3] if less than 1. Uses MISSILES_SetPathFromTotalFramesCallbackAlt as the path callback. Always returns 1.
 int32_t __fastcall CltHitFuncCatapultChargedBall(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 int32_t __fastcall CltHitFuncLightTrailJavelin(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);

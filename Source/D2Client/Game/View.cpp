@@ -680,15 +680,15 @@ static void sShakeUpdateShakeSoundVolume(int32_t nShakeIntensity) {
 }
 
 // 1.14d mac: 0007dae9
-void __fastcall SetShake(int32_t nAmplitude, int32_t nArg3, int32_t nArg1, int32_t nArg2) {
-    if (!nArg1) {
+void __fastcall SetShake(int32_t nAmplitude, int32_t nFadeInMs, int32_t nHoldMs, int32_t nFadeOutMs) {
+    if (!nHoldMs) {
       return;
     }
 
     SHAKE_StartTickcount = GetTickCount();
-    SHAKE_Arg3 = nArg3;
-    SHAKE_Arg1 = nArg1;
-    SHAKE_Arg2 = nArg2;
+    SHAKE_Arg3 = nFadeInMs;
+    SHAKE_Arg1 = nHoldMs;
+    SHAKE_Arg2 = nFadeOutMs;
     SHAKE_Amplitude = nAmplitude;
 }
 
@@ -837,7 +837,7 @@ void __fastcall ViewDraw2(D2GameViewStrc * pGameView) {
     DSceneTransitionDraw();
 }
 
-// Applies screen-shake offset to the camera center point. Computes shake magnitude from elapsed ticks using a three-phase envelope (fade-in over Arg3, sustain over Arg1, fade-out over Arg2). Rolls random X/Y offsets from the player unit seed and adds them to *pCenterX/*pCenterY. Updates the global shake-sound volume proportionally; zeros shake state when the envelope expires.
+// Applies screen-shake offset to the camera center point. Computes shake magnitude from elapsed ticks using a three-phase envelope (fade-in over nFadeInMs, sustain over nHoldMs, fade-out over nFadeOutMs). Rolls random X/Y offsets from the player unit seed and adds them to *pCenterX/*pCenterY. Updates the global shake-sound volume proportionally; zeros shake state when the envelope expires.
 // 1.14d mac: 0007d873
 void __fastcall ShakeAdjustCenterByShake(uint32_t * pCenterX, uint32_t * pCenterY) {
     // codegen-chosen: the tick count held in its own local before the subtraction

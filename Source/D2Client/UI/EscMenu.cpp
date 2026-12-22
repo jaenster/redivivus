@@ -58994,14 +58994,14 @@ void __fastcall SliderInitAutomapParty(D2EscMenuItemStrc * pItem, D2UIMouseMsgSt
 
 // Converts mouse Y coordinate to menu item index. Iterates visible items to find which contains the Y position, checking enable callbacks. Returns -1 if no valid item hit or if item is disabled.
 // 1.14d mac: 000d955e
-static int32_t sGetItemIndexFromMouseY(int32_t nParam) {
+static int32_t sGetItemIndexFromMouseY(int32_t nMouseY) {
     int nItemCount = gpEscMenuItemCount->nItemCount;
     int nHalfHeight = gpEscMenuItemCount->nVerticalSpacing * nItemCount / 2;
     int nCenterY = (Inv::ScreenSizeY - 0x50) / 2;
     int32_t nFoundIndex = -1;
-    if (nParam > nCenterY - nHalfHeight && nParam < nCenterY + nHalfHeight) {
+    if (nMouseY > nCenterY - nHalfHeight && nMouseY < nCenterY + nHalfHeight) {
       for (int i = 0; i < nItemCount; i++) {
-        if (gpEscMenuCurrentTable[i].nYPosition && nParam >= gpEscMenuCurrentTable[i].nYPosition + nItemCount) {
+        if (gpEscMenuCurrentTable[i].nYPosition && nMouseY >= gpEscMenuCurrentTable[i].nYPosition + nItemCount) {
           nFoundIndex = i;
         }
       }

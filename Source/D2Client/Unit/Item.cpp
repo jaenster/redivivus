@@ -286,7 +286,7 @@ void __fastcall RemoveItemStatsFromOwner(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
     D2Common::Stats::StatsEx::UpdateResourceStats(pUnit2);
 }
 
-// Creates a client-side item unit from a ground-drop network packet (pbParam). Extracts item details from the packet payload, creates the unit via CreateWarp, loads save data via LoadFromSaveData. On load failure, removes the item from the server object table and returns null. If the item has ITEMFLAG_BOUGHT and bSendIdentRequest is set, sends a 0x37 ident-request packet for unidentified items.
+// Creates a client-side item unit from a ground-drop network packet (pPacketData). Extracts item details from the packet payload, creates the unit via CreateWarp, loads save data via LoadFromSaveData. On load failure, removes the item from the server object table and returns null. If the item has ITEMFLAG_BOUGHT and bSendIdentRequest is set, sends a 0x37 ident-request packet for unidentified items.
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00100f4c
 static D2UnitStrc * __stdcall sCreateItemFromGroundPacket(uint16_t nItemX, uint16_t nItemY, int32_t bSendIdentRequest, uint8_t * pPacketData, D2UnitDataItemDetailsStrc * pUnitDataItemDetails) {
@@ -623,7 +623,7 @@ static void RecalcAllEquippedItemsThunk(D2UnitStrc * pUnit) {
     sRecalcAllEquippedItemsEBX(pUnit);
 }
 
-// Returns the sound ID to play when an item is dropped on the ground. Looks up the base drop sound from D2ItemsTxt; overrides with quality-specific sounds for unique items (quality==7, from D2UniqueItemsTxt) and set items (quality==5, from D2SetItemsTxt) when those tables have a non-zero dropsound. Also writes the SFX frame offset to *pnParam (default 0xC) if the relevant txt row specifies one. Returns 0 if pUnit is null or no sound is found.
+// Returns the sound ID to play when an item is dropped on the ground. Looks up the base drop sound from D2ItemsTxt; overrides with quality-specific sounds for unique items (quality==7, from D2UniqueItemsTxt) and set items (quality==5, from D2SetItemsTxt) when those tables have a non-zero dropsound. Also writes the SFX frame offset to *pnDropSfxFrame (default 0xC) if the relevant txt row specifies one. Returns 0 if pUnit is null or no sound is found.
 // 1.14d mac: 0010436e
 static int32_t sGetItemDropSound(uint32_t * pnDropSfxFrame, D2UnitStrc * pUnit) {
     uint32_t nItemClassId;
@@ -736,7 +736,7 @@ static void sPlayItemDropSound(D2UnitStrc * pUnit) {
     Sound::SetChannelPriority(nSoundChannel, 0xb4);
 }
 
-// Sets an item unit's animation mode and places it in the world. For mode Run (on-ground targetable), initialises a static path, blocks collision, and adds the unit to pRoom. For mode TownNeutral (dropped item), does the same and also plays the drop sound. Modes Death/Neutral/Walk/TownWalk/GetHit clear the targetable flag. When nParam is non-zero, marks the item identified, allocates a fresh stat list, and creates an inventory struct if the item type supports one.
+// Sets an item unit's animation mode and places it in the world. For mode Run (on-ground targetable), initialises a static path, blocks collision, and adds the unit to pRoom. For mode TownNeutral (dropped item), does the same and also plays the drop sound. Modes Death/Neutral/Walk/TownWalk/GetHit clear the targetable flag. When bInitItemData is non-zero, marks the item identified, allocates a fresh stat list, and creates an inventory struct if the item type supports one.
 // 1.14d mac: 001009c1
 void __fastcall SetAnimModeAndPlace(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nAnimMode, int32_t bInitItemData) {
     if (nAnimMode >= 7) {
@@ -1034,7 +1034,7 @@ void __stdcall ResetWeaponHandClassIds() {
     gnWeaponHandClassId_Left = 0;
 }
 
-// Finds the UNITSTAT_item_charged_skill stat matching nParam/nStatLevel on pUnit or any item in its inventory (recursive), then resets the charge count to min(level, nMaxCharge). Used when charged skill charges are restored (e.g. town portal refresh). Returns 1 if the stat was found and updated, 0 otherwise.
+// Finds the UNITSTAT_item_charged_skill stat matching nSkillId/nStatLevel on pUnit or any item in its inventory (recursive), then resets the charge count to min(level, nMaxCharge). Used when charged skill charges are restored (e.g. town portal refresh). Returns 1 if the stat was found and updated, 0 otherwise.
 // 1.14d mac: 0010458c
 // codegen-chosen: nMaxCharge is signed, so the stat-update handler passes its value masked with and, not movzx
 BOOL __fastcall UpdateChargedSkillStat(D2UnitStrc * pUnit, int32_t nSkillId, uint32_t nStatLevel, int32_t nMaxCharge) {
@@ -1226,7 +1226,7 @@ void __fastcall RemoveUninterruptableState(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00105b19
-void __fastcall ClearUnitState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwParam) {
+void __fastcall ClearUnitState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 
@@ -1558,7 +1558,7 @@ void __fastcall HandleItemOnGround(uint8_t * pBuffer) {
     return;
 }
 
-// Places pUnit (an item) into pUnit2's inventory at the given grid coords (nItemX, nYPos), then calls PlaceItemAtCoords for the resolved inventory page. If the item belongs to the local player: plays a pickup sound (nParam==1) or refreshes cursor item (otherwise). Handles Horadric Cube quest trigger for scroll/tome items (nParam==3). Client-side only (calls D2Client functions).
+// Places pUnit (an item) into pUnit2's inventory at the given grid coords (nItemX, nYPos), then calls PlaceItemAtCoords for the resolved inventory page. If the item belongs to the local player: plays a pickup sound (nInvPage==1) or refreshes cursor item (otherwise). Handles Horadric Cube quest trigger for scroll/tome items (nInvPage==3). Client-side only (calls D2Client functions).
 // 1.14d mac: 001018a1
 static void __stdcall sPlaceItemInContainer(uint16_t nX, uint16_t nY, uint8_t nInvPage, D2UnitStrc * pOwner, D2UnitStrc * pItem) {
     D2Common::Units::SetXForStaticUnit(pItem, nX);
@@ -1594,7 +1594,7 @@ static void __stdcall sPlaceItemInContainer(uint16_t nX, uint16_t nY, uint8_t nI
     }
 }
 
-// Client-side handler for a server "item placed in container" packet. Extracts item details from pbParam, locates or creates the client-side item unit, updates its position/flags, places it in the appropriate inventory grid slot via sPlaceItemInContainer, applies charm stats if active, and notifies the NPC-menu UI. On RELOAD flag, also removes the old entry and recalculates owner stats.
+// Client-side handler for a server "item placed in container" packet. Extracts item details from pBytes, locates or creates the client-side item unit, updates its position/flags, places it in the appropriate inventory grid slot via sPlaceItemInContainer, applies charm stats if active, and notifies the NPC-menu UI. On RELOAD flag, also removes the old entry and recalculates owner stats.
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 001015ee
 void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
@@ -2169,7 +2169,7 @@ void __fastcall HandleItemSwapBodyItem(uint8_t * pBytes) {
     sHandleSwapBodyUnequipItem(pBytes, &stItemDetails);
 }
 
-// Client-side handler that equips an item into a weapon-switch (swapped arm) body slot from a packet (RELOAD flag required). Resolves the owner player and its inventory, removes any currently equipped item conflicting with the swap slot (both the packet's item id and the existing item at the target body loc), creates the new item from the body packet, sets its body location, and places it in the inventory (slot 3, or 4 for body-loc 0xb/0xc). For primary-weapon slots (body-loc 4/5) it updates the primary weapon, applies equip stats and recalcs. For other slots it runs the full equip-requirement recalc loop over the 11 body slots (disable failing items, re-equip qualifying up to 100 passes, re-apply set bonuses) and reloads the unit mode COF. Halts via Fog ErrorManager on missing inventory/item or non-reload packet. Register arguments: pnParam on the stack, nParam in EAX.
+// Client-side handler that equips an item into a weapon-switch (swapped arm) body slot from a packet (RELOAD flag required). Resolves the owner player and its inventory, removes any currently equipped item conflicting with the swap slot (both the packet's item id and the existing item at the target body loc), creates the new item from the body packet, sets its body location, and places it in the inventory (slot 3, or 4 for body-loc 0xb/0xc). For primary-weapon slots (body-loc 4/5) it updates the primary weapon, applies equip stats and recalcs. For other slots it runs the full equip-requirement recalc loop over the 11 body slots (disable failing items, re-equip qualifying up to 100 passes, re-apply set bonuses) and reloads the unit mode COF. Halts via Fog ErrorManager on missing inventory/item or non-reload packet.
 // 1.14d mac: 00103137
 static void __stdcall sHandleWeaponSwitchItems(D2UnitDataItemDetailsStrc * pUnitDataItemDetails, uint8_t * pPacketData) {
     D2UnitStrc* pOwnerUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 9), (eD2UnitType)pPacketData[8]);
@@ -2291,7 +2291,7 @@ void __fastcall D2GSHandleItemAddQuantity(uint8_t * pPacket) {
     }
 }
 
-// Client-side handler for a shop/NPC item packet (pbParam = packet bytes; pbParam[1]=sub-action, pbParam[4..]=item GUID). Parses item details, resolves the interacted NPC unit and its inventory. Sub-action 0xc removes an item from the shop view (resets shop UI, removes the item from the client object table). Otherwise it creates/locates the client-side item, sets its inventory page, and if CheckGridCollisions says it fits, places it into the NPC's shop container at the parsed (x,y) and flags the inventory for refresh. No-op if NPC, inventory, or item is missing/invalid page (0xff).
+// Client-side handler for a shop/NPC item packet (pPacket = packet bytes; pPacket[1]=sub-action, pPacket[4..]=item GUID). Parses item details, resolves the interacted NPC unit and its inventory. Sub-action 0xc removes an item from the shop view (resets shop UI, removes the item from the client object table). Otherwise it creates/locates the client-side item, sets its inventory page, and if CheckGridCollisions says it fits, places it into the NPC's shop container at the parsed (x,y) and flags the inventory for refresh. No-op if NPC, inventory, or item is missing/invalid page (0xff).
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00103494
 void __fastcall HandleItemInShop(uint8_t * pPacket) {

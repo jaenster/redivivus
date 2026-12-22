@@ -24,7 +24,7 @@ struct D2UIFlagInitStrc;
 struct D2UIMouseMsgStrc;
 #ifndef RECON_FPTD_fpGameLoopFunction
 #define RECON_FPTD_fpGameLoopFunction
-typedef uint32_t (__stdcall *fpGameLoopFunction)(uint32_t param_1);
+typedef uint32_t (__stdcall *fpGameLoopFunction)(uint32_t nTickIndex);
 #endif
 
 // Data types

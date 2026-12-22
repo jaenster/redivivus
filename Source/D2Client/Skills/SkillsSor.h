@@ -48,8 +48,8 @@ void __fastcall CltCreateBlazeMissile(struct D2UnitStrc * pUnit);
 // Client do-func 84: the Thunder Storm bolt, reached only as Thunder Storm's cltprgfunc1. Spawns the cltmissilea at the confirmed target's position with nSkillLvl as ToHit, sets its Z position to 0x118 and Z offset to -0x28 (strike from above), calls InitBlizzardState(0) and adds the skill overlay to the target.
 // Slot from skills.txt cltdofunc 84.
 BOOL __fastcall CltDoFuncSorThunderStormBolt(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Client missile collision event callback for Sorceress Blizzard/Frozen Orb ice shard spawning. Fires only on nParam1==0 (hit event). Validates pUnit can interact with the missile owner, checks missile flags2 bit 1 (piercing/spawning flag), then spawns a cltmissilea sub-missile at the owner's position and adds the cltoverlaya overlay to the struck unit.
-int32_t __fastcall CltEventFuncChillingArmor(int32_t nParam1, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMissile, int32_t nUnused, eD2Skills eSkill, int32_t nSkillLevel);
+// Client missile collision event callback for Sorceress Blizzard/Frozen Orb ice shard spawning. Fires only on nClientEvent==0 (hit event). Validates pUnit can interact with the missile owner, checks missile flags2 bit 1 (piercing/spawning flag), then spawns a cltmissilea sub-missile at the owner's position and adds the cltoverlaya overlay to the struck unit.
+int32_t __fastcall CltEventFuncChillingArmor(int32_t nClientEvent, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMissile, int32_t nUnused, eD2Skills eSkill, int32_t nSkillLevel);
 // Client DoFunc for Sorceress skills that fire missiles at random positions within a radius on a timer (e.g. Frozen Orb bolt scatter). Reads fire interval from cltcalc[0], radius from cltcalc[1], duration from cltcalc[2]. Increments skill param1 each tick; fires one missile at a random offset within radius only when param1 % fireInterval == 0, using a random duration offset from cltcalc[2].
 BOOL __fastcall CltDoFuncSorRandomRadiusMissile(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 #endif // D2_MODULE_D2Client

@@ -35,7 +35,7 @@ struct _CONTEXT;
 #endif // _WIN32
 #ifndef RECON_FPTD_fnClientDrawProc
 #define RECON_FPTD_fnClientDrawProc
-typedef void (__fastcall *fnClientDrawProc)(int32_t nParam);
+typedef void (__fastcall *fnClientDrawProc)(int32_t nUnused);
 #endif
 
 // Data types
@@ -193,7 +193,7 @@ void __stdcall GameLoop();
 // Also: day/night cycle, room activation, automap, periodic FreeDungeons (13th frame).
 void __stdcall ClientSideGameLoop();
 void __stdcall InitEclipseEnvironment();
-void __stdcall ExitFunc(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3);
+void __stdcall ExitFunc(uint32_t dwUnused, uint32_t dwUnused2, uint32_t dwUnused3);
 void __fastcall SetExitVar2(BOOL bResult);
 BOOL __stdcall GetExitFlag2();
 void __stdcall WeatherFreeDC6GraphicsThunk();
@@ -339,7 +339,7 @@ uint8_t __stdcall GetDificulity();
 // Clear in-game UI flags for several UI elements (data_0070f2c4/348/360).
 void __stdcall ClearInGameUIFlags();
 void __stdcall RegisterEventHandlers();
-void __fastcall ExitGame(int32_t nParam);
+void __fastcall ExitGame(int32_t nUnused);
 int32_t __fastcall TimerGetRemaining(int32_t * pTimerStruct);
 uint32_t __fastcall CheckTimerExpired(struct D2ClientTimerStrc * pTimer);
 // Timer helper: checks [start,duration] pair, clears when expired, returns active status.
@@ -352,7 +352,7 @@ void __fastcall AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutomap, eD2
 void __stdcall InitClientSide();
 void __fastcall ConnectionRefused(int32_t nReason);
 // While load timer active, draw loading message; otherwise cleanup after loading act.
-uint32_t __stdcall LoadingScreenUpdateOrCleanup(uint32_t dwArg1);
+uint32_t __stdcall LoadingScreenUpdateOrCleanup(uint32_t dwUnused);
 void __stdcall InputHandleMinimapClick(struct D2UIMouseMsgStrc * pMsg);
 // Handle congratz OK button hit-test; sets gCongratzOkClicked or clears click queues.
 void __stdcall CongratzHandleOkButton(struct D2UIMouseMsgStrc * pMsg);

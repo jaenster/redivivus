@@ -59,7 +59,7 @@ void __stdcall InputCharScreenDualButtonCancel(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall LoaderFreePopupImages();
 void __fastcall LoaderSetConnectionLostFlag(BOOL bConnectionLost);
 BOOL __stdcall LoaderRunInsertDiscPopup();
-uint32_t __stdcall LoaderPopupGameLoopCallback(uint32_t dwArg1);
+uint32_t __stdcall LoaderPopupGameLoopCallback(uint32_t nUnused);
 BOOL __stdcall UIShowPopupDialog();
 // Sets draw function mode, registers event handlers, runs game loop with custom fpGameLoopFunction, then cleans up
 BOOL __fastcall RunDrawModeGameLoop(int32_t nDrawMode);

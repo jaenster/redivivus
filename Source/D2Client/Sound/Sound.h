@@ -101,7 +101,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundChannelStrc {
     /* 0x18 */ float fPanResult; // calculated pan/hypotenuse
     /* 0x1C */ int nPriority; // channel priority (set by SetChannelPriority)
     /* 0x20 */ float fUnitDistance; // unit distance (pChannel[8])
-    /* 0x24 */ int nParam; // extra param (pChannel[9])
+    /* 0x24 */ int nStreamStartPos; // stream start offset (pChannel[9])
     /* 0x28 */ struct D2SoundListNodeStrc * pUnitList; // ptr to global3 timing struct (checked non-null + [4]!=0)
     /* 0x2C */ struct D2ClientSoundChannelStrc * pClientChannel; // unknown
     /* 0x30 */ int nPlayMode; // 1=streaming
@@ -174,7 +174,7 @@ struct D2SoundSmpStrc {
     /* 0x30 */ uint32_t nLoopEnd; // loop end offset (0xFFFFFFFF = no loop)
     /* 0x34 */ int32_t dwFlags; // creation flags (bit0=stereo, bit1=3D, bit2=EAX)
     /* 0x38 */ int32_t nVolume; // current volume level
-    /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SetEaxObstruction stores fParam here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fParam) clamped 0..1; SetVolume attenuates by (1 - this)
+    /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SetEaxObstruction stores fObstruction here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fObstruction) clamped 0..1; SetVolume attenuates by (1 - this)
     /* 0x40 */ int bLooping; // was pDS3DBufferAlt; never called through - zeroed by D2SoundSmpReset, gates write-pos wraparound in WriteToBuffer
     /* 0x44 */ uint32_t nMinBufSize; // minimum buffer size threshold
     /* 0x48 */ struct D2MPQFileStrc * pStreamFile; // SFile async-stream handle; SFILE_CancelAsyncRequestsForHandle/CloseFileWrapper/GetStreamInfo
@@ -251,9 +251,9 @@ BOOL __stdcall IsEaxAvailableForEaxItem();
 void __fastcall CycleSoundMixerModeForEaxItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
 int32_t __fastcall CycleSoundMixerMode();
 BOOL __fastcall FileExists(char * szFileName);
-float __stdcall CalcAngle1(float fParam1, float fParam2);
-float __stdcall CalcAngle2(float fParam1, float fParam2);
-float __stdcall CalcPanning(float fParam1, float fParam2, float fParam3);
+float __stdcall CalcAngle1(float fFirst, float fSecond);
+float __stdcall CalcAngle2(float fFirst, float fSecond);
+float __stdcall CalcPanning(float fValue, float fMin, float fMax);
 struct D2SoundChannelStrc * __stdcall GetChannelArray();
 struct D2SoundChannelStrc * __fastcall FindChannelByHandle(int nChannelHandle);
 int __fastcall IsChannelHandleActive(int nChannelHandle);
@@ -266,7 +266,7 @@ struct D2SoundChannelStrc * __thiscall CalcDistance(int32_t pThis, struct D2Soun
 // codegen-chosen: sCalcUnitDistance is file-static in SoundInst.cpp; this unused declaration keeps the header's declaration count
 void __stdcall SOUND_CalculateUnitDistance_PhaseSlot();
 void __fastcall PlayEnvironmentSound(int32_t nSoundId, int32_t nPosX, int32_t nPosY, int32_t nPosZ);
-int __fastcall SoundPlaySound(eD2Sounds nSoundId, struct D2UnitStrc * pUnit, int32_t nDelay, int32_t nVolume, int32_t nParam);
+int __fastcall SoundPlaySound(eD2Sounds nSoundId, struct D2UnitStrc * pUnit, int32_t nDelay, int32_t nVolume, int32_t nStreamStartPos);
 int __fastcall SetMasterVolume(int32_t nSoundId);
 void __fastcall SetChannelPriority(int32_t nSoundId, int32_t nPriority);
 void __fastcall PlayItemSound(struct D2SoundChannelStrc * nChannelData, int pItemData, int32_t nStartTick, int32_t nDuration);

@@ -412,10 +412,10 @@ void __fastcall D2GSSendCmd(uint8_t nOpcode) {
 }
 
 // 1.14d mac: 000736ea
-void __fastcall D2GSSendShort(uint8_t nPacketId, uint16_t nArg1) {
+void __fastcall D2GSSendShort(uint8_t nPacketId, uint16_t wValue) {
     D2GSPacketClt_CMD_SHORT packet;
     packet.nId = nPacketId;
-    packet.nArg1 = nArg1;
+    packet.wValue = wValue;
     sD2GSSend(&packet.nId, 3);
 }
 
@@ -423,66 +423,66 @@ void __fastcall D2GSSendShort(uint8_t nPacketId, uint16_t nArg1) {
 void __fastcall D2GSSendShortShort(uint8_t nPacketId, int16_t nTargetX, int16_t nTargetY) {
     D2GSPacketClt_CMD_SHORT_SHORT packet;
     packet.nId = nPacketId;
-    packet.nArg1 = nTargetX;
-    packet.nArg2 = nTargetY;
+    packet.nTargetX = nTargetX;
+    packet.nTargetY = nTargetY;
     sD2GSSend(&packet.nId, 5);
 }
 
 // 1.14d mac: 0007373e
 void __fastcall D2GSSendShortShortShort(uint8_t nPacketId, int16_t nButtonId, int16_t nGoldHi, int16_t nGoldLow) {
     D2GSPacketClt_CMD_SHORT_SHORT_SHORT packet;
-    packet.nArg1 = nButtonId;
+    packet.nButtonId = nButtonId;
     packet.nId = nPacketId;
-    packet.nArg2 = nGoldHi;
-    packet.nArg3 = nGoldLow;
+    packet.nGoldHi = nGoldHi;
+    packet.nGoldLow = nGoldLow;
     sD2GSSend(&packet.nId, 7);
 }
 
-void __fastcall D2GSSendShortShortShortShort(uint8_t nPacketId, int16_t nArg1, int16_t nArg2, int16_t nArg3, int16_t nArg4) {
+void __fastcall D2GSSendShortShortShortShort(uint8_t nPacketId, int16_t nFirst, int16_t nSecond, int16_t nThird, int16_t nFourth) {
     D2GSPacketClt_CMD_SHORT_SHORT_SHORT_SHORT packet;
-    packet.nArg2 = nArg2;
+    packet.nSecond = nSecond;
     packet.nId = nPacketId;
-    packet.nArg1 = nArg1;
-    packet.nArg3 = nArg3;
-    packet.nArg4 = nArg4;
+    packet.nFirst = nFirst;
+    packet.nThird = nThird;
+    packet.nFourth = nFourth;
     sD2GSSend(&packet.nId, 9);
 }
 
 // 1.14d mac: 00073774
-void __fastcall D2GSSendInt(uint8_t nId, int32_t nArg1) {
+void __fastcall D2GSSendInt(uint8_t nId, int32_t nValue) {
     D2GSPacketClt_CMD_INT sPacket;
     sPacket.nId = nId;
-    sPacket.nArg1 = nArg1;
+    sPacket.nValue = nValue;
     sD2GSSend(&sPacket.nId, 5);
 }
 
 // 1.14d mac: 00073798
-void __fastcall D2GSSendIntInt(uint8_t nPacketId, int32_t nArg1, int32_t nArg2) {
+void __fastcall D2GSSendIntInt(uint8_t nPacketId, int32_t nFirst, int32_t nSecond) {
     D2GSPacketClt_CMD_INT_INT sPacket;
     sPacket.nId = nPacketId;
-    sPacket.nArg1 = nArg1;
-    sPacket.nArg2 = nArg2;
+    sPacket.nFirst = nFirst;
+    sPacket.nSecond = nSecond;
     sD2GSSend(&sPacket.nId, 9);
 }
 
 // 1.14d mac: 000737c2
-void __fastcall D2GSSendIntIntInt(uint8_t nPacketId, int32_t nArg1, int32_t nArg2, int32_t nArg3) {
+void __fastcall D2GSSendIntIntInt(uint8_t nPacketId, int32_t nFirst, int32_t nSecond, int32_t nThird) {
     D2GSPacketClt_CMD_INT_INT_INT sPacket;
-    sPacket.nArg1 = nArg1;
+    sPacket.nFirst = nFirst;
     sPacket.nId = nPacketId;
-    sPacket.nArg2 = nArg2;
-    sPacket.nArg3 = nArg3;
+    sPacket.nSecond = nSecond;
+    sPacket.nThird = nThird;
     sD2GSSend(&sPacket.nId, 0xd);
 }
 
 // 1.14d mac: 000737f2
 void __fastcall D2GSSendIntIntIntInt(uint8_t nPacketId, int32_t nUnitType, int32_t nUnitGUID, int32_t nTargetX, int32_t nTargetY) {
     D2GSPacketClt_CMD_INT_INT_INT_INT packet;
-    packet.nArg2 = nUnitGUID;
+    packet.nUnitGUID = nUnitGUID;
     packet.nId = nPacketId;
-    packet.nArg1 = nUnitType;
-    packet.nArg3 = nTargetX;
-    packet.nArg4 = nTargetY;
+    packet.nUnitType = nUnitType;
+    packet.nTargetX = nTargetX;
+    packet.nTargetY = nTargetY;
     sD2GSSend(&packet.nId, 0x11);
 }
 

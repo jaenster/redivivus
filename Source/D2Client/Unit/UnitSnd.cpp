@@ -2656,7 +2656,7 @@ uint32_t __fastcall GetSkillStartSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
     }
 }
 
-// Maps a unit's animation/event flag word to a pair of sound ids. Resolves the unit's sound type; for monsters that are critters, returns no sound. The low nibble (nAnimFlags & 0xf) selects a base sound id into *pnSoundIdOut (0 if none); the high nibble (&0xf0) selects a secondary/param sound into *pnParam, with several cases branching on whether a base sound exists and whether the unit is a player/monster (gated by bExcludePlayerMonster). Both outputs default to 0. Halts via ErrorManager if pUnit is null.
+// Maps a unit's animation/event flag word to a pair of sound ids. Resolves the unit's sound type; for monsters that are critters, returns no sound. The low nibble (nAnimFlags & 0xf) selects a base sound id into *pnSoundIdOut (0 if none); the high nibble (&0xf0) selects a secondary/param sound into *pnSecondarySoundIdOut, with several cases branching on whether a base sound exists and whether the unit is a player/monster (gated by bExcludePlayerMonster). Both outputs default to 0. Halts via ErrorManager if pUnit is null.
 // 1.14d mac: 00128a00
 void __fastcall ResolveSoundFromFlags(D2UnitStrc * pUnit, uint32_t nAnimFlags, int32_t bExcludePlayerMonster, int * pnSoundIdOut, int * pnSecondarySoundIdOut) {
     DWORD nMonStatsId;
@@ -2920,13 +2920,13 @@ static inline int __stdcall GetUnitSfxFlag(D2UnitStrc * pUnit) {
     return (uint32_t)pUnit->uSideData.pClientSide.bUnitSfx;
 }
 
-static void __stdcall sSetUnitSfx(uint8_t bParam, D2UnitStrc * pUnit) {
+static void __stdcall sSetUnitSfx(uint8_t bUnitSfx, D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc9a);
       exit(-1);
     }
 
-    pUnit->uSideData.pClientSide.bUnitSfx = bParam;
+    pUnit->uSideData.pClientSide.bUnitSfx = bUnitSfx;
 }
 
 // Returns pUnit's client-side nSfxMode (+0x74); halts (UnitSnd.cpp line 3237) on NULL.
@@ -2941,13 +2941,13 @@ static uint32_t __stdcall GetSfxMode(D2UnitStrc * pUnit) {
     return pUnit->uSideData.pClientSide.nSfxMode;
 }
 
-static void __stdcall sSetSfxMode(uint32_t dwParam, D2UnitStrc * pUnit) {
+static void __stdcall sSetSfxMode(uint32_t nSfxMode, D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb0);
       exit(-1);
     }
 
-    pUnit->uSideData.pClientSide.nSfxMode = dwParam;
+    pUnit->uSideData.pClientSide.nSfxMode = nSfxMode;
 }
 
 // 1.14d mac: 00129c7a

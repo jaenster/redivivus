@@ -171,7 +171,7 @@ void __stdcall TextInitTextSystem();
 void __stdcall TextSetUnknownFlag(struct D2UIMouseMsgStrc * pMsg);
 int __stdcall TextEmptyCallback2();
 void __stdcall SoundClearGlobalState();
-void __fastcall MissilesStatExpireCallbackClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * nParam);
+void __fastcall MissilesStatExpireCallbackClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 void __stdcall DrawWorldSetWarpFadeTimer();
 // Guard on a non-zero global deadline; sample the
 // tick counter; clear the deadline once passed; otherwise compute remaining = deadline - now, height =
@@ -183,8 +183,8 @@ void __stdcall DrawWorldSetWarpFadeTimer();
 // Draws the post-warp black fade-out over the play area, ramping alpha down over 500 ms.
 void __stdcall DSceneTransitionDraw();
 void __stdcall DrawWorldClearWarpFadeTimer();
-int __fastcall CUnitEventDispatchCallbacks(int nClientEvent, struct D2UnitStrc * pOwnerUnit, struct D2UnitStrc * pMissile, uint32_t dwParam4);
-BOOL __stdcall DrawShouldDrawEdges(int32_t nParam);
+int __fastcall CUnitEventDispatchCallbacks(int nClientEvent, struct D2UnitStrc * pOwnerUnit, struct D2UnitStrc * pMissile, uint32_t dwEventArg);
+BOOL __stdcall DrawShouldDrawEdges(int32_t bSuppressEdges);
 int32_t __fastcall UIGetDialogLineCount(int16_t nDialogId);
 pfnWardenCreateInterface __thiscall WardenDecryptBuffer(struct D2WardenModuleStrc * ppModule, int32_t nOrdinal);
 // Decrypt Warden anti-cheat module data using RSA/crypto operations
@@ -194,7 +194,7 @@ uint32_t __thiscall WardenDecryptModule(struct D2WardenModuleStrc * pModule, uin
 void __thiscall WardenRC4Init(struct D2RC4StateStrc * pRc4State, uint8_t * pKey, uint32_t nKeyLength);
 void __fastcall SkillsSorStatExpireCallbackClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatListEx);
 int __fastcall SkillsCltCheckSkillIsValid(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
-void __fastcall SkillsAssStatExpireCallbackClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * nParam);
+void __fastcall SkillsAssStatExpireCallbackClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 #endif // D2_MODULE_D2Client
 // 3 internal functions (defined in .cpp)
 

@@ -56,7 +56,7 @@ BOOL __stdcall CmdLineStopRecordingSetFlags(struct CMDPARAMS * pParams, char * s
 // Cmdline option handler to enable game recording (calls Game::Record::SetupRecording).
 BOOL __stdcall CmdLineEnableRecording(struct CMDPARAMS * pParams, char * szCmdLine);
 // Callback wrapper to show command-line help message box.
-int __stdcall CmdLineShowHelpCallback(uint32_t dwArg1);
+int __stdcall CmdLineShowHelpCallback(uint32_t dwUnused);
 void __stdcall CmdLineCallbackShowHelp(uint32_t * pnErrorCode);
 // "-set" command-line callback: saves the option's string value with SRegSaveString("Diablo II", "Default Command Line") and returns its result.
 // @provenance 1.14d asm 0044b5e0; the help text in CmdLineSetAppMode lists -set as "Set new default command line string".

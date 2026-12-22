@@ -8,7 +8,7 @@
 
 namespace D2Client::Renderer {
 
-void __fastcall CopyPixelsWithStride(uint8_t * pSrc, uint8_t * pDest, size_t nWidthBytes, int nHeight, int nDestPitch, uint32_t dwParam6) {
+void __fastcall CopyPixelsWithStride(uint8_t * pSrc, uint8_t * pDest, size_t nWidthBytes, int nHeight, int nDestPitch, uint32_t dwUnused) {
     for (int i = 0; i < nHeight; i++) {
       memcpy(pDest, pSrc, nWidthBytes);
       pSrc += nWidthBytes;

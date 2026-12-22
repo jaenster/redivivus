@@ -591,16 +591,16 @@ BOOL __fastcall CltDoFuncSorThunderStormBolt(D2UnitStrc * pUnit, eD2Skills eSkil
     return 0;
 }
 
-// Client missile collision event callback for Sorceress Blizzard/Frozen Orb ice shard spawning. Fires only on nParam1==0 (hit event). Validates pUnit can interact with the missile owner, checks missile flags2 bit 1 (piercing/spawning flag), then spawns a cltmissilea sub-missile at the owner's position and adds the cltoverlaya overlay to the struck unit.
+// Client missile collision event callback for Sorceress Blizzard/Frozen Orb ice shard spawning. Fires only on nClientEvent==0 (hit event). Validates pUnit can interact with the missile owner, checks missile flags2 bit 1 (piercing/spawning flag), then spawns a cltmissilea sub-missile at the owner's position and adds the cltoverlaya overlay to the struck unit.
 // 1.14d mac: 00093534
-int32_t __fastcall CltEventFuncChillingArmor(int32_t nParam1, D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nUnused, eD2Skills eSkill, int32_t nSkillLevel) {
+int32_t __fastcall CltEventFuncChillingArmor(int32_t nClientEvent, D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nUnused, eD2Skills eSkill, int32_t nSkillLevel) {
     uint32_t bCanInteract;
     D2MissilesTxt* pMissileTxt;
     D2SkillsTxt* pSkillTxt;
     eMissilesId eMissileId;
     D2SkillArgStrc sSkillArg;
     short int nOverlayId;
-    if (nParam1) {
+    if (nClientEvent) {
       return 0;
     }
     if (pUnit && pMissile) {

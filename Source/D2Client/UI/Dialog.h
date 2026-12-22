@@ -134,7 +134,7 @@ void __stdcall InputDialogEnterKey(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall InputDialogKeyHandler(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall InitSystem();
 void __stdcall ShutdownSystem();
-void __fastcall AllocDialogSub(struct D2DialogStrc * pDialog, void * pVtable, int32_t nParam2, int32_t nParam3);
+void __fastcall AllocDialogSub(struct D2DialogStrc * pDialog, void * pVtable, int32_t nUnused, int32_t nUnused2);
 void __stdcall RegisterHandler();
 struct D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, fpDialogFunc nfpDialogFunc, fpDialogFunc fpDialogFunc2, int32_t nBackgroundId, int32_t nExtraParam);
 struct D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc fpDialogFunc1, fpDialogFunc fpDialogFunc2, int32_t nExtraParam1, int32_t nLayoutMode, int32_t nAutoLayout, int32_t nWidth, int32_t nHeight, int32_t nExtraParam2, int32_t nExtraParam3);

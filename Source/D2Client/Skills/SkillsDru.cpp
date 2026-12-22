@@ -45,7 +45,7 @@ BOOL __fastcall CltStFuncAddAuraToggleOverlay(D2UnitStrc * pUnit, eD2Skills eSki
     return 0;
 }
 
-// Client-side helper for Druid shapeshifted melee skills: spawns nParam1 linear-path missiles of eMissileId at the owner's position toward cursor coordinates. If nParam4 is set, first spawns an extra lead missile and decrements the remaining count. Applies nParam3 animation speed override and optional flags0x40 clear (nParam5). Returns 1 on success, 0 if coords unavailable.
+// Client-side helper for Druid shapeshifted melee skills: spawns nNumMissiles linear-path missiles of eMissileId at the owner's position toward cursor coordinates. If bSpawnLeadMissile is set, first spawns an extra lead missile and decrements the remaining count. Applies nAnimSpeed animation speed override and optional flags0x40 clear (bClearPathFlag0x40). Returns 1 on success, 0 if coords unavailable.
 // 1.14d mac: 00089a67
 BOOL __fastcall CltCreateElementalMissiles(D2UnitStrc * pUnit, int32_t nNumMissiles, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nAnimSpeed, int32_t bSpawnLeadMissile, int32_t bClearPathFlag0x40) {
     D2UnitStrc* pLeadMissile;

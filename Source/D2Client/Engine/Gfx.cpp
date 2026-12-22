@@ -1464,7 +1464,7 @@ void __fastcall LoadMonsterCofArchive(uint8_t nCofNameIndex) {
     static char * gpszMonsterCofNameTable[5] = { (char*)"cmncof_a1.d2", (char*)"cmncof_a2.d2", (char*)"cmncof_a3.d2", (char*)"cmncof_a4.d2", (char*)"cmncof_a6.d2" }; D2_STATIC_GUARD(gpszMonsterCofNameTable, "D2Client::Engine::Gfx::LoadMonsterCofArchive::gpszMonsterCofNameTable");
 
     char szCofPath[260];
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szCofPath, "%s\\%s", "DATA\\GLOBAL", gpszMonsterCofNameTable[nCofNameIndex]);
+    wsprintfA(szCofPath, "%s\\%s", "DATA\\GLOBAL", gpszMonsterCofNameTable[nCofNameIndex]);
     sLoadAndHashCofArchive(szCofPath, &gMonsterCofCache);
 }
 
@@ -1493,7 +1493,7 @@ static void sFreeUnusedCofEntries(D2CofCacheStrc * pCacheTable) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00064f8d
-void __fastcall FreePlayerCofCache(int32_t nParam) {
+void __fastcall FreePlayerCofCache(int32_t nUnused) {
     sFreeUnusedCofEntries(&gPlayerCofCache);
     gnCofCacheMemUsage -= gPlayerCofCache.nCacheEntryCount;
     if (gPlayerCofCache.pCacheMemory) {

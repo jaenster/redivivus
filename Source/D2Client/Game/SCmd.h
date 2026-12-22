@@ -75,7 +75,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdNewGameStrc {
     D2SCmdNewGameStrc() = default;
     D2SCmdNewGameStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdNewGameStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint8_t a3, uint8_t a4) : nPacketId(a0), nDifficulty(a1), dwArenaFlags(a2), nExpansion(a3), nLadder(a4) {}
+    D2SCmdNewGameStrc(uint8_t nPacketId, uint8_t nDifficulty, uint32_t dwArenaFlags, uint8_t nExpansion, uint8_t nLadder) : nPacketId(nPacketId), nDifficulty(nDifficulty), dwArenaFlags(dwArenaFlags), nExpansion(nExpansion), nLadder(nLadder) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nDifficulty;
@@ -139,8 +139,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeIDStrc {
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
     /* 0x06 */ uint8_t nMessageType;
-    /* 0x07 */ uint8_t nParam2;
-    /* 0x08 */ uint32_t dwParam;
+    /* 0x07 */ uint8_t bIsTargetable;
+    /* 0x08 */ uint32_t dwAnimMode;
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SCmdUnitChangeIDStrc
@@ -179,7 +179,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitDoOverlayStrc {
     D2SCmdUnitDoOverlayStrc() = default;
     D2SCmdUnitDoOverlayStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdUnitDoOverlayStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), dwUnitGUID(a2), wParam(a3) {}
+    D2SCmdUnitDoOverlayStrc(uint8_t nPacketId, uint8_t nUnitType, uint32_t dwUnitGUID, uint16_t wOverlayId) : nPacketId(nPacketId), nUnitType(nUnitType), dwUnitGUID(dwUnitGUID), wParam(wOverlayId) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
@@ -236,7 +236,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSetSpellIconStrc {
     D2SCmdSetSpellIconStrc() = default;
     D2SCmdSetSpellIconStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdSetSpellIconStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nItemSlot(a1), nUnitGUID(a2), nSkillId(a3) {}
+    D2SCmdSetSpellIconStrc(uint8_t nPacketId, uint8_t nItemSlot, uint32_t nUnitGUID, uint16_t nSkillId) : nPacketId(nPacketId), nItemSlot(nItemSlot), nUnitGUID(nUnitGUID), nSkillId(nSkillId) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nItemSlot; // 0xff when the unit GUID is used
@@ -283,11 +283,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdNewObjectStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdChangeMonsterUnitStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwUnitGUID;
-    /* 0x05 */ uint8_t nParam5;
+    /* 0x05 */ uint8_t nUnitType;
     /* 0x06 */ uint16_t wNameSeed;
-    /* 0x08 */ uint16_t wParam8;
-    /* 0x0A */ uint16_t wParam10;
-    /* 0x0C */ uint16_t wParam12;
+    /* 0x08 */ uint16_t wUMods01;
+    /* 0x0A */ uint16_t wUMod2;
+    /* 0x0C */ uint16_t wIsChampion;
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SCmdChangeMonsterUnitStrc
@@ -334,8 +334,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterXYNoPathSt
     /* 0x05 */ uint8_t nState;
     /* 0x06 */ uint16_t wX;
     /* 0x08 */ uint16_t wY;
-    /* 0x0A */ uint8_t nParam1;
-    /* 0x0B */ uint8_t nParam2;
+    /* 0x0A */ uint8_t nModeParam;
+    /* 0x0B */ uint8_t nHitClass;
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SCmdUnitChangeMonsterXYNoPathStrc
@@ -347,8 +347,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterXYPosition
     /* 0x05 */ uint8_t nAction;
     /* 0x06 */ uint16_t wX;
     /* 0x08 */ uint16_t wY;
-    /* 0x0A */ uint8_t nParam1;
-    /* 0x0B */ uint8_t nParam2;
+    /* 0x0A */ uint8_t nModeParam;
+    /* 0x0B */ uint8_t nHitClass;
     /* 0x0C */ uint16_t wX2;
     /* 0x0E */ uint16_t wY2;
 }; D2_PACKED_END
@@ -360,9 +360,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterIDPosition
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwMonsterGUID;
     /* 0x05 */ uint8_t nAttackType;
-    /* 0x06 */ uint8_t nParam1;
+    /* 0x06 */ uint8_t nTargetUnitType;
     /* 0x07 */ uint32_t dwTargetGUID;
-    /* 0x0B */ uint8_t nParam2;
+    /* 0x0B */ uint8_t nModeParam;
     /* 0x0C */ uint16_t wX;
     /* 0x0E */ uint16_t wY;
 }; D2_PACKED_END
@@ -404,7 +404,7 @@ struct D2SCmdSyncHotkeysStrc {
     D2SCmdSyncHotkeysStrc() = default;
     D2SCmdSyncHotkeysStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdSyncHotkeysStrc(uint8_t a0, uint8_t a1, uint16_t a2, uint32_t a3) : nPacketId(a0), nHotkeySlot(a1), wSkillId(a2), dwHotkeyArg(a3) {}
+    D2SCmdSyncHotkeysStrc(uint8_t nPacketId, uint8_t nHotkeySlot, uint16_t wSkillId, uint32_t dwHotkeyArg) : nPacketId(nPacketId), nHotkeySlot(nHotkeySlot), wSkillId(wSkillId), dwHotkeyArg(dwHotkeyArg) {}
 
     /* 0x00 */ uint8_t nPacketId; // 0x7B
     /* 0x01 */ uint8_t nHotkeySlot;
@@ -453,7 +453,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdDeadHirelingStrc {
 #define D2_DEFINED_D2SCmdProgressiveSkillStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdProgressiveSkillStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nParam2;
+    /* 0x01 */ uint8_t nProgressParam;
     /* 0x02 */ uint16_t wSkillId;
     /* 0x04 */ uint16_t wSkillLevel;
     /* 0x06 */ uint8_t nCasterType;
@@ -471,7 +471,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdForceStopSkillStrc {
     D2SCmdForceStopSkillStrc() = default;
     D2SCmdForceStopSkillStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdForceStopSkillStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), dwUnitGUID(a2), wSkillId(a3) {}
+    D2SCmdForceStopSkillStrc(uint8_t nPacketId, uint8_t nUnitType, uint32_t dwUnitGUID, uint16_t wSkillId) : nPacketId(nPacketId), nUnitType(nUnitType), dwUnitGUID(dwUnitGUID), wSkillId(wSkillId) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
@@ -575,7 +575,7 @@ struct D2SCmdPayload_u32_u16 {
     D2SCmdPayload_u32_u16() = default;
     D2SCmdPayload_u32_u16(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdPayload_u32_u16(uint32_t a0, uint16_t a1) : dwData0(a0), wData4(a1) {}
+    D2SCmdPayload_u32_u16(uint32_t dwData0, uint16_t wData4) : dwData0(dwData0), wData4(wData4) {}
 
     /* 0x00 */ uint32_t dwData0;
     /* 0x04 */ uint16_t wData4;
@@ -589,7 +589,7 @@ struct D2SCmdPayload_u32_u16_u8 {
     D2SCmdPayload_u32_u16_u8() = default;
     D2SCmdPayload_u32_u16_u8(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdPayload_u32_u16_u8(uint32_t a0, uint16_t a1, uint8_t a2) : dwData0(a0), wData4(a1), nData6(a2) {}
+    D2SCmdPayload_u32_u16_u8(uint32_t dwData0, uint16_t wData4, uint8_t nData6) : dwData0(dwData0), wData4(wData4), nData6(nData6) {}
 
     /* 0x00 */ uint32_t dwData0;
     /* 0x04 */ uint16_t wData4;

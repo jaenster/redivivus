@@ -42,7 +42,7 @@ struct DC6;
 struct EditBoxWrapper;
 struct SpinnerWrapper;
 typedef int (__stdcall *D2NpcMenuOptionFunc)();
-typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * param_1);
+typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * pMouseMsg);
 
 // Full type definitions (used by value in globals)
 #ifndef D2_DEFINED_D2ClientLightPulseStrc

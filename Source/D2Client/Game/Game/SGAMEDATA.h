@@ -155,9 +155,9 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x004A */ char szGameDescription[32]; // 32 chars max
     /* 0x006A */ eD2HostGameType nGameType;
     /* 0x006B */ uint8_t nTemplateLevel;
-    /* 0x006C */ uint8_t nReserved; // Reserved byte from create game packet (arg6 in InitializeBnetD2Game)
+    /* 0x006C */ uint8_t nReserved; // Reserved byte from create game packet (bReserved in InitializeBnetD2Game)
     /* 0x006D */ uint8_t nDifficulty;
-    /* 0x006E */ uint8_t nLadder; // Reserved byte from create game packet (arg7 in InitializeBnetD2Game)
+    /* 0x006E */ uint8_t nLadder; // Reserved byte from create game packet (bLadder in InitializeBnetD2Game)
     /* 0x006F */ uint8_t pad_0x6F; // Alignment padding - never read or written
     /* 0x0070 */ int32_t bExpansion; // 0=Classic, 1=Expansion
     /* 0x0074 */ eD2GSGameType eGameType;

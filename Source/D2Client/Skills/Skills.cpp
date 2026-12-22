@@ -205,7 +205,7 @@ typedef BOOL (__fastcall *fpSkillsFunc)(D2fpSkillFuncArg * pArg, D2UnitStrc * pU
 #endif
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
-typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam);
+typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList);
 #endif
 
 int ganMissileRingSinOffsets[64] = {
@@ -1975,7 +1975,7 @@ static void __stdcall CreateMissileRing(D2SkillArgStrc * pSkillArg1, D2SkillArgS
     return;
 }
 
-// Fires one or two missile types at a target unit's world position. Builds a D2SkillArgStrc from the target's path (static or dynamic), sets owner/skill/level. If eMissilesId2 is -2 (sentinel), fires a full 360° ring via ganMissileRingCosOffsets/SinOffsets (64 missiles). Otherwise copies the arg and fires a second missile ring via CreateMissileRing using eMissilesId2. Optional nParam overrides missile velocity.
+// Fires one or two missile types at a target unit's world position. Builds a D2SkillArgStrc from the target's path (static or dynamic), sets owner/skill/level. If eMissilesId2 is -2 (sentinel), fires a full 360° ring via ganMissileRingCosOffsets/SinOffsets (64 missiles). Otherwise copies the arg and fires a second missile ring via CreateMissileRing using eMissilesId2. Optional nVelocity overrides missile velocity.
 // 1.14d mac: 00083790
 void __fastcall SpawnMissilesAtTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, eMissilesId neMissilesId, eMissilesId eMissilesId2, eD2Skills eSkill, int32_t nSkillLevel, int32_t nVelocity) {
     D2SkillArgStrc* pArgDst;

@@ -358,7 +358,7 @@ void __stdcall AllocTxtSoundsSoundenviron() {
         exit(-1);
       }
 
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\sounds.txt", "DATA\\GLOBAL\\EXCEL");
+      wsprintfA(szPath, "%s\\sounds.txt", "DATA\\GLOBAL\\EXCEL");
       nLine = 0x101;
       pD2File = ".\\Sound\\SoundHdr.cpp";
       pFileSize = &nFileSize;
@@ -370,7 +370,7 @@ void __stdcall AllocTxtSoundsSoundenviron() {
       memset(pSounds, 0, nTxtSoundsSize * sizeof(D2SoundsTxt));
       Fog::Src::Excel::ParseDataAndPutIntoStructure(pBinExcel, sounds, pSounds->Filename, nTxtSoundsSize, sizeof(D2SoundsTxt));
       Fog::Src::Excel::FreeBinFieldExcel(pBinExcel);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\soundenviron.txt", "DATA\\GLOBAL\\EXCEL");
+      wsprintfA(szPath, "%s\\soundenviron.txt", "DATA\\GLOBAL\\EXCEL");
       nLine = 0x10d;
       pD2File = ".\\Sound\\SoundHdr.cpp";
       pFileSize = &nFileSize;

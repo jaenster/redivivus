@@ -1236,7 +1236,7 @@ static void __stdcall sDrawPartyMemberLevel(uint32_t nCharLevel, int32_t dwColor
     D2Lang::Unicode::UNISYS::toUnicode(wszLine, pwszCur);
     pwszCur = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
     D2Lang::Unicode::UNISYS::toUnicode(wszLine, pwszCur);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szLevel, "%2u", nCharLevel);
+    wsprintfA(szLevel, "%2u", nCharLevel);
     D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szLevel, _countof(wszLevel) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszLevel);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszLine, Inv::gnPanelOffsetX + 0x10a, nY - Inv::gnPanelOffsetY, dwColor, 0);

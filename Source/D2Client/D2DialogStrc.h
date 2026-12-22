@@ -30,10 +30,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DialogStringData {
     /* 0x0F0 */ int32_t nYPos; // Y draw position (set by RecalculateLayout)
     /* 0x0F4 */ int32_t nXOffset; // X center offset from dialog left (0 when text wider than background)
     /* 0x0F8 */ int32_t nTextWidth; // Pixel width of rendered string
-    /* 0x0FC */ int32_t nColor; // Draw color index passed to SetAndReturnLastFont (param_2 from AddStringData)
-    /* 0x100 */ int32_t nFont; // Font index (nParam from AddStringData); used with SetAndReturnLastFont
-    /* 0x104 */ int32_t nLineType; // Line type/style flag (nParam1 from AddStringData); 3=highlighted
-    /* 0x108 */ int (__stdcall *fpOnClick)(); // Click callback fn pointer (nParam2); called on mouse confirm
+    /* 0x0FC */ int32_t nColor; // Draw color index passed to SetAndReturnLastFont (nColor from AddStringData)
+    /* 0x100 */ int32_t nFont; // Font index (nFont from AddStringData); used with SetAndReturnLastFont
+    /* 0x104 */ int32_t nLineType; // Line type/style flag (nLineType from AddStringData); 3=highlighted
+    /* 0x108 */ int (__stdcall *fpOnClick)(); // Click callback fn pointer (pfnOnClick); called on mouse confirm
     /* 0x10C */ int32_t nCallbackParam; // Parameter passed to click handler; nonzero increments nClickableCount
 }; D2_PACKED_END
 
@@ -47,9 +47,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DialogStrc {
     /* 0x00C */ BOOL bHasBackground;
     /* 0x010 */ int32_t nDrawMode; // Draw/render mode flag
     /* 0x014 */ int32_t nLayoutMode; // Layout behavior: controls AddStringData recalc
-    /* 0x018 */ int32_t dwExtraParam1; // Extra init param (dwParam1 / nParam2)
-    /* 0x01C */ int32_t dwExtraParam2; // Extra init param (dwParam4)
-    /* 0x020 */ int32_t dwExtraParam3; // Extra init param (dwParam5)
+    /* 0x018 */ int32_t dwExtraParam1; // Extra init param (nExtraParam / nExtraParam1)
+    /* 0x01C */ int32_t dwExtraParam2; // Extra init param (nExtraParam2)
+    /* 0x020 */ int32_t dwExtraParam3; // Extra init param (nExtraParam3)
     /* 0x024 */ POINT pCoords;
     /* 0x02C */ POINT pCoords2;
     /* 0x034 */ int32_t nBackgroundWidth;

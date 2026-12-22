@@ -22,7 +22,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2CUnitEventStrc) == 0x20, "D2_NEW_
 
 #ifndef RECON_FPTD_fnCUnitEventCallback
 #define RECON_FPTD_fnCUnitEventCallback
-typedef int32_t (__fastcall *fnCUnitEventCallback)(int nClientEvent, D2UnitStrc * pOwnerUnit, D2UnitStrc * pMissile, uint32_t dwArg2, uint32_t dwEventData1, uint32_t dwEventData2);
+typedef int32_t (__fastcall *fnCUnitEventCallback)(int nClientEvent, D2UnitStrc * pOwnerUnit, D2UnitStrc * pMissile, uint32_t dwEventArg, uint32_t dwEventData1, uint32_t dwEventData2);
 #endif
 
 namespace D2Client::UNIT::CUnitEvent {

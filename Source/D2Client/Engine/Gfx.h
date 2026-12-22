@@ -27,15 +27,15 @@ struct D2UnitStrc;
 typedef uint32_t DRAWMODE;
 #ifndef RECON_FPTD_fpDrawBlendedVisTile
 #define RECON_FPTD_fpDrawBlendedVisTile
-typedef void (__fastcall *fpDrawBlendedVisTile)(uint8_t * a1, int a2, int a3, uint8_t a4);
+typedef void (__fastcall *fpDrawBlendedVisTile)(uint8_t * pTileData, int nScreenX, int nScreenY, uint8_t nAlpha);
 #endif
 #ifndef RECON_FPTD_fpDrawGroundTile
 #define RECON_FPTD_fpDrawGroundTile
-typedef void (__fastcall *fpDrawGroundTile)(struct D2TileLibraryEntryStrc * a1, int a2, int a3, struct D2GfxLightExStrc * a4);
+typedef void (__fastcall *fpDrawGroundTile)(struct D2TileLibraryEntryStrc * pTile, int nScreenX, int nScreenY, struct D2GfxLightExStrc * pLight);
 #endif
 #ifndef RECON_FPTD_fpDrawRoofTile
 #define RECON_FPTD_fpDrawRoofTile
-typedef void (__fastcall *fpDrawRoofTile)(uint8_t * a1, int a2, int a3, int * a4, uint8_t a5);
+typedef void (__fastcall *fpDrawRoofTile)(uint8_t * pTileData, int nScreenX, int nScreenY, int * pCoords, uint8_t nAlpha);
 #endif
 #ifndef RECON_FPTD_fpDrawVisTile
 #define RECON_FPTD_fpDrawVisTile
@@ -43,15 +43,15 @@ typedef void (__fastcall *fpDrawVisTile)(uint8_t * pbTileData, int32_t nScreenX,
 #endif
 #ifndef RECON_FPTD_fpDrawWallTile
 #define RECON_FPTD_fpDrawWallTile
-typedef void (__fastcall *fpDrawWallTile)(uint8_t * a1, int a2, int a3, int32_t * a4);
+typedef void (__fastcall *fpDrawWallTile)(uint8_t * pTileData, int nScreenX, int nScreenY, int32_t * pnLightCorners);
 #endif
 #ifndef RECON_FPTD_fpFillYBufferTable
 #define RECON_FPTD_fpFillYBufferTable
-typedef void (__fastcall *fpFillYBufferTable)(void * ppvBits, int nWidth, int nHeight, int a4);
+typedef void (__fastcall *fpFillYBufferTable)(void * ppvBits, int nWidth, int nHeight, int nCookie);
 #endif
 #ifndef RECON_FPTD_fpUnknown
 #define RECON_FPTD_fpUnknown
-typedef void (__fastcall *fpUnknown)(int a1, int a2, int a3, int a4);
+typedef void (__fastcall *fpUnknown)(int nUnused, int nUnused2, int nUnused3, int nUnused4);
 #endif
 
 struct D2CofTextureCacheEntryStrc;
@@ -7327,7 +7327,7 @@ void __fastcall ClearAllModeFlags(struct D2UnitStrc * pUnit, int32_t nMaxMode);
 // Builds the COF archive path for a monster COF name index and loads it. The index is a single byte: the prologue does MOVZX EAX, CL before indexing the name table at 0x6d6c30, so the upper 24 bits of ECX are dead.
 void __fastcall LoadMonsterCofArchive(uint8_t nCofNameIndex);
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall FreePlayerCofCache(int32_t nParam);
+void __fastcall FreePlayerCofCache(int32_t nUnused);
 // @sourcefile .\ENGINE\Gfx.cpp
 void FreeMonsterCofCache();
 void __fastcall PrecacheMonsterAllModes(int32_t nMonsterClassId, int32_t nFlags);
