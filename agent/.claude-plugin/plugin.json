@@ -1,6 +1,6 @@
 {
   "name": "redivivus",
-  "description": "The Redivivus MCP server (read-only Ghidra for Diablo II 1.14d Windows and Mac) and the house rules for proposing changes.",
+  "description": "The Redivivus MCP server (read-only Ghidra for Diablo II 1.14d Windows and Mac) and the house rules for names, types and corrections.",
   "version": "0.1.0",
   "mcpServers": "./.mcp.json",
   "homepage": "https://redivivus.app/",

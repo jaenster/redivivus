@@ -1,4 +1,4 @@
-# Reading Ghidra's output for Diablo II 1.14d: traps and good proposals
+# Reading Ghidra's output for Diablo II 1.14d: traps and good corrections
 
 This is a field guide for proposing changes to the 1.14d `Game.exe` database. Each trap below
 compiles cleanly after rebuilding and breaks at runtime. Every entry says what you see in the
@@ -29,7 +29,7 @@ Two rules apply to everything here:
 |A Mac data ref at 0x0061xxxx is not a callback table|Those refs sit in `__LINKEDIT`: they are the uleb128 `LC_FUNCTION_STARTS` entry every Mac function has. Only a pointer in `__DATA` (a table slot such as 0x003c7960) shows the function is called through a table.|
 |Outside reimplementations only corroborate|They can confirm an id or enum meaning. They never decide a name or a type.|
 
-A good proposal states: the address, the current state, the proposed change, the asm lines
+A good correction states: the address, the current state, the proposed change, the asm lines
 (address + instruction) that prove it, and the sites it is expected to change. If you are not
 sure, say what would settle it.
 

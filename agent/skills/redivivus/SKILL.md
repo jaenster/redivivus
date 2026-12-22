@@ -1,6 +1,6 @@
 ---
 name: redivivus
-description: How to read the Redivivus Ghidra databases for Diablo II 1.14d (Windows Game.exe and the Mac build) through the redivivus MCP server, and how to propose a correction that survives review - the evidence it needs and the house naming rules. Load before any redivivus tool call or before proposing a name, type or prototype.
+description: How to read the Redivivus Ghidra databases for Diablo II 1.14d (Windows Game.exe and the Mac build) through the redivivus MCP server, and how to report a correction that survives review - the evidence it needs and the house naming rules. Load before any redivivus tool call or before suggesting a name, type or prototype.
 ---
 
 # Working with Redivivus
@@ -19,58 +19,35 @@ does is a pull request instead: see `CONTRIBUTING.md` in the repository.
 - Start narrow: `get_function_info` or `decompile` one function, then `get_xrefs` and the callers or
   callees it touches. The batch tools have a size cap and a tighter quota.
 
-## Proposing
+## Sending a correction
 
-A correction is a proposal, sent with the server's `propose` tool. The full guide, with every op and
-evidence kind, is https://redivivus.app/agent-setup/proposals.md; the house rules it applies are
-https://redivivus.app/agent-setup/rules.md. Read both before the first proposal. In short:
+The databases are read-only for you, and the server takes no proposals. A wrong name, type, struct
+field, prototype or calling convention goes in as an issue, with the *Correction: name, type or
+prototype* form: https://github.com/jaenster/redivivus/issues/new?template=correction.yml
 
-- **One proposal is one claim**: 1-250 ops, applied all-or-nothing. Each op names its target by
-  address (for locals the function address plus the storage, for struct fields the type path and
-  offset) and carries `expect`, the value you read just before, so a change made in the meantime is
-  caught.
-- **The ops**: `rename_function`, `rename_global`, `rename_local` (parameters too), `retype_local`,
-  `set_prototype`, `set_global_type`, `struct_field`, and on Windows two that record what a VC8
-  compile proved: `vc8form` (a source-form tag) and `linkage` (file-static, or the file a function is
-  defined in). Both of those need an `oracle` evidence item for their function. Also: `add_tag`
-  (a `blizzard-name:<spelling>` tag on a function), `add_comment` (one prose line appended to a
-  plate), `set_namespace` (moves a function between translation units: always held for the owner as
-  structural), and `funcdef_param` / `funcdef_return` (a function-signature type's own parameters
-  and return type, by ordinal).
-- **Evidence a reviewer can re-check**: at least one item that is not `free_text` - an xref, a call
-  site, a Mac pair, an assert or string reference, a field access, or the VC8 audit status before and
-  after (`oracle`). "It looks like" or "the name suggests" is not evidence.
-- **Checked at once**: `propose` verifies every op and evidence item live against the databases and
-  stores nothing if one fails, listing every problem. `dryRun: true` runs the checks only.
-  `my_proposals`, `proposal_status` and `withdraw` follow it from there.
-- **A vc8form tag is tied to its function's decompile** (its `dh`). A `set_prototype`, or a renamed or
-  retyped parameter, changes that decompile (a prototype change its callers' too), and the generator
-  then ignores the tag. When your change touches a tagged function, measure the tag again on the
-  changed decompile and put it in the same proposal as a `vc8form` op with `replace`.
+**One issue is one claim**, and it carries:
 
-Accepted proposals are applied to Ghidra and to the source together, with you as the git author.
+- **the target by address**: for locals the function address plus the storage (stack offset or
+  register), for struct fields the type path and offset;
+- **the value you saw**, so a change made in the meantime is caught;
+- **evidence a reviewer can re-check**: an xref, a call site, the Mac counterpart, an assert or string
+  reference, a field access. "It looks like" or "the name suggests" is not evidence.
 
-Open an issue on https://github.com/jaenster/redivivus/issues instead when the checker cannot take the
-claim:
+An accepted correction is applied to Ghidra and to the source together. A defect of another kind (a
+lost register, a truncated table, a disagreement with these rules) is an ordinary issue.
 
-- a defect no op expresses: a lost register, a truncated table, a wrong generator output;
-- a new generator form, a filing rule, anything the generator has to learn (with the measurements);
-- a disagreement with these rules or with a refusal of the checker.
-
-An issue is one claim too, with the same target, value seen and evidence.
-
-## Structural suspicions - file, never propose
+## Structural suspicions
 
 Some defects are not a wrong name or type but a wrong **function set**: data that is really code,
 code that is really data, one function that should be two, two that should be one, a call newly
-found never to return. Never route these through a proposal, however good the evidence. File them
+found never to return. Never file these as a correction, however good the evidence. File them
 with the **Structural: function discovery/boundary** issue template.
 
 The reason is cost, not ceremony. A change to the function set moves the set of translation units,
 so it invalidates every cached artefact - the dependency graph, the per-function export, the
 emitted tree. The daemon cannot absorb that incrementally; it detects the change and triggers a
 full rebuild, the same path as the weekly full reload. So a human applies it in the writable
-database and schedules that rebuild. A proposal that quietly depends on a function which does not
+database and schedules that rebuild. A correction that quietly depends on a function which does not
 exist yet fails at review - later, and more expensively than the issue would have.
 
 One issue is one claim, and it carries:
@@ -89,18 +66,16 @@ suspicion is reportable from xrefs, the surrounding bytes and the table you foun
 
 ## When to name at all
 
-- **Default names first.** A name someone already chose is replaced only with an `evidence` field on
-  the rename op (`rename_function`, `rename_global`, `rename_local`, `struct_field`, `funcdef_param`)
-  that says why the chosen name is wrong; such a proposal is always reviewed by hand, never approved
-  automatically. Without that field the checker refuses it.
-- **Reordering parameters is not renaming them.** A `set_prototype` that only puts the existing
+- **Default names first.** A name someone already chose is replaced only when the
+  issue says why the chosen name is wrong, with evidence for it.
+- **Reordering parameters is not renaming them.** A prototype change that only puts the existing
   parameters in another order (each keeps its name and type; same count, return type and convention;
   storage may follow the convention or be custom) leaves every chosen name alone. It changes what every
-  call site passes, though, so it needs evidence of the new order: a `mac_pair` whose paired function
+  call site passes, though, so it needs evidence of the new order: a Mac pair whose paired function
   takes its parameters in that order (by name, or by type where that tells them apart; a swap of two
-  parameters of one type needs the pair's names), or a `call_site` for a call to the function (or to
+  parameters of one type needs the pair's names), or a call to the function (or to
   its Mac pair) whose pushes show the order. A reorder that also renames or retypes a chosen-name
-  parameter is refused as any rename of a chosen name is.
+  parameter needs the same evidence as any rename of a chosen name.
 - Name by **meaning derived from field accesses and callee names**, never from a decompiler guess or a
   name that merely looks similar elsewhere.
 - **Unclear: use the type-based fallback** (`pTmp`, `nTmp`, `bTmp`, `dwTmp`). A wrong specific name is
@@ -134,7 +109,7 @@ Leave alone: stack-cookie and SEH slots, and CRT/STL/Win32 runtime code (`std::*
 
 A pointer to something that has its own prefix puts `p` (or `pp`) in front of that prefix: `pnPosition`
 (`int *`), `pdwFlags`, `pbDone`, `pwPort`, `pbyData`, `peMode`, `pfScale`, `pszName`, `pwszName`,
-`ppszList`. The checker reads these as pointers. Plain `p` stays right for a pointer to a struct or to
+`ppszList`. Plain `p` stays right for a pointer to a struct or to
 memory with no prefix of its own (`pUnit`, `pBuffer`).
 
 Then PascalCase meaning: `pUnit`, `pRoom`, `nSkillId`, `dwFlags`, `szPath`, `bIsValid`. A free function
@@ -273,4 +248,4 @@ propose.
 ## Windows and Mac stay in sync
 
 A paired function or global ends with the same name on both builds. Windows is ground truth. If the Mac
-side has assert evidence that Windows lacks, say so in the proposal rather than renaming either side.
+side has assert evidence that Windows lacks, say so in the issue rather than renaming either side.

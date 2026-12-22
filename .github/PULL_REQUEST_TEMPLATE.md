@@ -17,12 +17,11 @@ the right shape at all.
                                       tools/, agent/, CMakeLists.txt, .github/, README.md
 
   A wrong name, type, field, prototype or convention
-      -> open a "Correction: name, type or prototype" issue, or send it as a proposal if you
-         have agent access to the databases. It is applied in Ghidra and in the tree together.
+      -> open a "Correction: name, type or prototype" issue. It is applied in Ghidra and in the tree together.
 
   A function Ghidra has not found, or wrong function boundaries
       -> open a "Structural: function discovery/boundary" issue. It forces a full rebuild and
-         goes through a human; it is never a proposal and never a PR.
+         goes through a human; it is never a correction issue and never a PR.
 
   The C++ is wrong in a way no Ghidra change fixes (a bad transform, a lost value)
       -> for one function, a hand-written body as above; for a pattern across many, an issue

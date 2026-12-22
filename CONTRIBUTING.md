@@ -94,16 +94,13 @@ no file may go above its count in the baseline.
 ### A wrong name, type, field, prototype or calling convention
 
 This is the common case, and it belongs in Ghidra: a declaration is shared by every function that
-uses it, so it is applied in the database and in the tree together. Two ways in:
+uses it, so it is applied in the database and in the tree together. Report it as an issue, using the
+*Correction: name, type or prototype* template.
 
-- **As a proposal**, if you have agent access to the databases (below). It is checked against the
-  database, reviewed, and applied with you as the git author.
-- **As an issue**, using the *Correction: name, type or prototype* template.
-
-Either way it is one claim per report, addressed **by address** - names change, addresses do not  - 
+It is one claim per report, addressed **by address** - names change, addresses do not  - 
 with the value you saw and evidence a reviewer can re-check. The house rules on naming, prefixes
 and what counts as evidence are in
-[`agent/skills/redivivus/SKILL.md`](agent/skills/redivivus/SKILL.md); read it before proposing,
+[`agent/skills/redivivus/SKILL.md`](agent/skills/redivivus/SKILL.md); read it before filing,
 whether or not you use an agent. The short version of its evidence ranking, strongest first: the
 developers' own words (assert strings, `__FILE__` paths), the paired function on the Mac build,
 field accesses on an already-typed struct and the names of the callees it feeds, strings it
@@ -112,8 +109,8 @@ references, and only then inference from behaviour.
 ### A function Ghidra has not found, or wrong function boundaries
 
 Data that is really code, code that is really data, a function that should split or merge. Use the
-*Structural: function discovery/boundary* template. This is **never** a proposal and never a pull
-request.
+*Structural: function discovery/boundary* template. This is **never** a correction issue and never a
+pull request.
 
 The reason is cost. A change to the function set moves the set of translation units, so it
 invalidates every cached artefact - the dependency graph, the per-function export, the emitted
@@ -155,7 +152,7 @@ Say plainly in the PR that this is what you are doing, and keep it off the wire 
 The curated tasks on <https://redivivus.app/work> (functions a few instructions off a byte match,
 file-statics whose register convention holds their callers back) are matching work: they land on
 the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch, whose `CONTRIBUTING.md` explains claiming and handing them in.
-Declaration facts among them land in Ghidra through `propose`, as above.
+Declaration facts among them land in Ghidra through a correction issue, as above.
 
 ## Reading the databases yourself
 
@@ -169,8 +166,7 @@ claude plugin install redivivus@redivivus
 ```
 
 Then sign in with GitHub from `/mcp`. The plugin brings the server and the house rules. Other
-agents: <https://redivivus.app/agent-setup/prompt.md>. How proposals work:
-<https://redivivus.app/about#contributing>.
+agents: <https://redivivus.app/agent-setup/prompt.md>.
 
 Everything exposed is read-only. Address functions and data by address, start narrow (one function,
 then its xrefs and callees) rather than fanning out, and do not define or disassemble anything to

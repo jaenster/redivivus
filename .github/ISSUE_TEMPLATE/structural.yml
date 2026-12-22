@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         **Use this template when the *set of functions* is wrong**, not when a name, type or
-        prototype is wrong. Those go in as proposals, or as a
+        prototype is wrong. Those go in as a
         [Correction](?template=correction.yml) issue.
 
         This path exists because of cost, not ceremony. A change to the function set moves the
@@ -124,7 +124,7 @@ body:
         - label: I addressed the target by address, and I recorded what the database says today so a reviewer can tell whether it has changed since.
           required: true
         - label: >-
-            I did not try to route this through a name, type or prototype proposal. (A proposal
+            I did not file this as a name, type or prototype correction. (A correction
             that depends on a function which does not exist yet fails at review, later and more
             expensively than this issue.)
           required: true

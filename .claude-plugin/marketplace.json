@@ -1,7 +1,7 @@
 {
   "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "redivivus",
-  "description": "Read the reverse-engineered Diablo II 1.14d and propose corrections for review.",
+  "description": "Read the reverse-engineered Diablo II 1.14d and report corrections.",
   "owner": {
     "name": "Redivivus",
     "url": "https://redivivus.app/"
@@ -10,7 +10,7 @@
     {
       "name": "redivivus",
       "source": "./agent",
-      "description": "The Redivivus MCP server (read-only Ghidra for Diablo II 1.14d Windows and Mac) and the house rules for proposing changes.",
+      "description": "The Redivivus MCP server (read-only Ghidra for Diablo II 1.14d Windows and Mac) and the house rules for names, types and corrections.",
       "homepage": "https://redivivus.app/",
       "repository": "https://github.com/jaenster/redivivus",
       "keywords": ["diablo2", "reverse-engineering", "ghidra", "mcp"]

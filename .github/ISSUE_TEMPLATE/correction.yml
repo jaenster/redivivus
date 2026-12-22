@@ -5,10 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Most of the tree is generated, so a fix that belongs in the reverse-engineering lands in
-        Ghidra and survives the next regeneration. If you have agent access to the databases,
-        prefer a proposal - see [Contributing](../../#contributing). Use this issue when you do
-        not, or when the change is one the proposal tools cannot express.
+        A declaration is shared by every function that uses it, so a fix to one is applied in the
+        Ghidra database and in the source together - see [Contributing](../../#contributing).
 
         **Not for a wrong *function set*** - data that is really code, a function that should
         split or merge. That is a

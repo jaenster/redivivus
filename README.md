@@ -95,8 +95,8 @@ How the tree is laid out: [docs/layout.md](docs/layout.md). How it came about:
 
 Fixes to the game are welcome as pull requests against main; the rules (1.14d behaviour, which bugs
 are fixed outright and which behind an option, wire and save compatibility) are in CONTRIBUTING.md.
-A function body that compiles to the original goes to the `byte-match` branch. A fix to a declaration (a wrong type, a missing parameter) is sent as a proposal against the Ghidra
-databases and applied with you as the git author. The rules, the tools and which door a finding takes:
+A function body that compiles to the original goes to the `byte-match` branch. A fix to a declaration (a wrong type, a missing parameter) is reported with the
+*Correction* issue form and applied to the Ghidra databases and the tree together. The rules, the tools and which door a finding takes:
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
