@@ -993,7 +993,7 @@ static void __stdcall sFallbackToNormalQuality(::SGAMEDATA * pGame, D2ItemGenCon
     sApplySpecialTypePropertiesExp(pUnit, pItemGenContext);
 }
 
-// Re-generates the item as QUALITY_SUPERIOR: clears its magic affixes, re-seeds mod and item seed from *pnParam (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnParam, and returns the result of RollSuperiorQualityMods.
+// Re-generates the item as QUALITY_SUPERIOR: clears its magic affixes, re-seeds mod and item seed from *pnSeed (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnSeed, and returns the result of RollSuperiorQualityMods.
 // 1.14d mac: 001c336f
 static BOOL sFallbackToSuperiorQuality(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int * pnSeed) {
     sClearAllMagicAffixes(ppUnit);
@@ -1010,7 +1010,7 @@ static BOOL sFallbackToSuperiorQuality(D2ItemGenContextStrc * pItemGenContext, D
     return bRolled;
 }
 
-// Downgrades the item being generated to QUALITY_MAGIC: clears its magic affixes, re-seeds mod and item seed from *pnParam (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnParam, and returns the result of sRollMagicPrefixSuffix (tested by ApplyQualityAndAffixes at 557647/557783/557915).
+// Downgrades the item being generated to QUALITY_MAGIC: clears its magic affixes, re-seeds mod and item seed from *pnSeed (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnSeed, and returns the result of sRollMagicPrefixSuffix (tested by ApplyQualityAndAffixes at 557647/557783/557915).
 // 1.14d mac: 001c32ea
 static BOOL __stdcall sFallbackToMagicQuality(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int * pnSeed) {
     sClearAllMagicAffixes(ppUnit);
@@ -1027,7 +1027,7 @@ static BOOL __stdcall sFallbackToMagicQuality(D2ItemGenContextStrc * pItemGenCon
     return bRolled;
 }
 
-// Re-generates the item as QUALITY_RARE: clears its magic affixes, re-seeds mod and item seed from *pnParam (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnParam, and returns the result of RollingItem.
+// Re-generates the item as QUALITY_RARE: clears its magic affixes, re-seeds mod and item seed from *pnSeed (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnSeed, and returns the result of RollingItem.
 static BOOL sFallbackToRareQuality(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int * pnSeed) {
     sClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, *pnSeed);
@@ -2548,7 +2548,7 @@ static D2_FORCEINLINE int GetLevelInline(D2UnitStrc * pUnit, eD2LevelId eLevel) 
     return nLevel > 1 ? nLevel : 1;
 }
 
-// Server-side: rolls and creates a reward/drop item instance to be dropped near a unit. Determines item level from the source unit (monster level, player level, or level-table mon level by difficulty/expansion; min 2) and writes it to *pnParam. If the unit carries a forced drop code, converts it to a class id; otherwise rolls an item class by level (for gold drops, retries up to 11 times until an Items.txt entry with the gold bitfield is found, then falls back to a normal class roll). Finds the best passable spawn spot in the unit's room, fills a D2ItemGenContextStrc (quality, position, level, class id) and calls CreateItemInstance. If ppUnit is non-null, copies the 0x84-byte context out to it. Returns the created item unit (NULL on spawn-spot failure); halts with unrecoverable error on bad game ptr or bad item code.
+// Server-side: rolls and creates a reward/drop item instance to be dropped near a unit. Determines item level from the source unit (monster level, player level, or level-table mon level by difficulty/expansion; min 2) and writes it to *pnItemLevel. If the unit carries a forced drop code, converts it to a class id; otherwise rolls an item class by level (for gold drops, retries up to 11 times until an Items.txt entry with the gold bitfield is found, then falls back to a normal class roll). Finds the best passable spawn spot in the unit's room, fills a D2ItemGenContextStrc (quality, position, level, class id) and calls CreateItemInstance. If ppUnit is non-null, copies the 0x84-byte context out to it. Returns the created item unit (NULL on spawn-spot failure); halts with unrecoverable error on bad game ptr or bad item code.
 // 1.14d mac: 001c5024
 D2UnitStrc * __fastcall RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2ItemQuality eQuality, int32_t * pnItemLevel, D2ItemGenContextStrc * pItemGenContextOut, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
     if (!pGame) {

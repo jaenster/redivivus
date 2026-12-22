@@ -203,7 +203,7 @@ D2MonStatsTxt * __fastcall GetMonsterData(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-// Server-side callback invoked when an item/stat modifier (op-function) changes a unit stat by (fParam1 old -> fParam2 new). Extracts the stat index from the eSkill packed param, looks up its ItemStatCost.txt line, and fires associated aura item-events. Switches on the affected stat: maxhp/maxmana/maxstamina proportionally rescales the current hitpoints/mana/stamina; item_addclassskills/addskill_tab/nonclassskill/singleskill grant or remove the granted skill (allocating, broadcasting via 0x21, updating passive/pet stats, deselecting if leveled to 0); state toggles a unit state and gfx; item_aura activates/deactivates a periodic aura; item_charged_skill adds/removes a charged item skill. Pure side-effects on pUnit's stats/skills/states.
+// Server-side callback invoked when an item/stat modifier (op-function) changes a unit stat by (nOldValue old -> nNewValue new). Extracts the stat index from the eSkill packed param, looks up its ItemStatCost.txt line, and fires associated aura item-events. Switches on the affected stat: maxhp/maxmana/maxstamina proportionally rescales the current hitpoints/mana/stamina; item_addclassskills/addskill_tab/nonclassskill/singleskill grant or remove the granted skill (allocating, broadcasting via 0x21, updating passive/pet stats, deselecting if leveled to 0); state toggles a unit state and gfx; item_aura activates/deactivates a periodic aura; item_charged_skill adds/removes a charged item skill. Pure side-effects on pUnit's stats/skills/states.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001b5af6
 void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItemOwner, eD2Skills eSkill, int nOldValue, int nNewValue) {
@@ -494,7 +494,7 @@ static eD2Skills sGetItemSkillId(D2UnitStrc * pUnit) {
     return ~SKILL_Attack;
 }
 
-// Adjusts the quantity of the skill associated with a scroll/book item (pUnit2) on the caster unit (pUnit) by nParam (positive=add, negative=subtract). After updating the skill quantity via SetQuantity, sends 0x22 UpdateItemSkill packet to the client. Halts if either unit pointer is null.
+// Adjusts the quantity of the skill associated with a scroll/book item (pUnit2) on the caster unit (pUnit) by nQuantityDelta (positive=add, negative=subtract). After updating the skill quantity via SetQuantity, sends 0x22 UpdateItemSkill packet to the client. Halts if either unit pointer is null.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bf3f2
 static void __stdcall sUpdateBookSkillQuantity(int32_t nQuantityDelta, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
@@ -533,7 +533,7 @@ static void __stdcall sUpdateBookSkillQuantity(int32_t nQuantityDelta, D2UnitStr
     }
 }
 
-// Server-side: adjusts the charge/quantity of a skill granted by a charged item (pUnit) on its owner (pUnit2). If nParam==0, decrements remaining charges; if nParam!=0, allocates the skill if missing then increments or adds charges. Sends NET_D2GS 0x22 update packet to the client. If charges reach zero, resets left/right hand skill to Attack if either was bound to this skill.
+// Server-side: adjusts the charge/quantity of a skill granted by a charged item (pUnit) on its owner (pUnit2). If bAddCharges==0, decrements remaining charges; if bAddCharges!=0, allocates the skill if missing then increments or adds charges. Sends NET_D2GS 0x22 update packet to the client. If charges reach zero, resets left/right hand skill to Attack if either was bound to this skill.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001b6609
 static BOOL __stdcall sUpdateItemSkill(int32_t bAddCharges, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
@@ -712,8 +712,8 @@ void __fastcall sITEMSAddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
 }
 
 // 1.14d mac: 001b6a76
-void __fastcall AddStatsListForMercSwap(::SGAMEDATA * dwParam, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nApply) {
-    sITEMSAddStatsList(dwParam, pUnit, pUnit2, nApply);
+void __fastcall AddStatsListForMercSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nApply) {
+    sITEMSAddStatsList(pGame, pUnit, pUnit2, nApply);
 }
 
 static void sGetEquippedWeapons(D2UnitStrc * * ppUnit1, D2UnitStrc * * ppUnit2, D2UnitStrc * pUnit) {
@@ -900,7 +900,7 @@ void __fastcall RemoveItemStates(D2UnitStrc * pOwner, D2UnitStrc * pItem) {
     }
 }
 
-// Removes all stat contributions of an item being unequipped from its owner unit. Fires the periodic-stats timer trigger, handles set-item dequip logic, removes the stat list from the owner (unless broken and nEquipState==0), conditionally re-activates the off-hand weapon's stat list when dual-wielding, removes item states, and optionally updates resource stats (if nParam != 0). No-ops if either pointer is NULL or the item unit type is wrong.
+// Removes all stat contributions of an item being unequipped from its owner unit. Fires the periodic-stats timer trigger, handles set-item dequip logic, removes the stat list from the owner (unless broken and nEquipState==0), conditionally re-activates the off-hand weapon's stat list when dual-wielding, removes item states, and optionally updates resource stats (if bUpdateResourceStats != 0). No-ops if either pointer is NULL or the item unit type is wrong.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001b6b17
 void __fastcall UnequipItemStats(::SGAMEDATA * pGame, D2UnitStrc * pItem, D2UnitStrc * pUnit, int32_t nEquipState, int32_t bUpdateResourceStats) {
@@ -1042,7 +1042,7 @@ static D2_FORCEINLINE BOOL ITEMMODE_IsItemInline(D2UnitStrc * pUnit) {
     return pUnit && UnitGetType(pUnit) == UNIT_ITEM;
 }
 
-// Scans a unit's carried-item list (pUnit2 chain via GetNextItem) to detect whether picking up the quest/unique item pUnit would create a forbidden duplicate. Returns 1 if a duplicate is found, 0 otherwise. Matches on (a) the same unique-item id (when pUnit is a carry-restricted unique, quality 7), or (b) quest-item code collisions against the txt row pointed to by nParam, including a hardcoded table of equivalent/exclusive 4-char quest item codes (e.g. j33/g33 keys, bks/bkd books, htsh/msf/pivt scrolls) and the fq2-pair checks via CheckQuestItemCodePair. Skips corpse-page items. Stops when reaching pUnit itself in the chain.
+// Scans a unit's carried-item list (pUnit2 chain via GetNextItem) to detect whether picking up the quest/unique item pUnit would create a forbidden duplicate. Returns 1 if a duplicate is found, 0 otherwise. Matches on (a) the same unique-item id (when pUnit is a carry-restricted unique, quality 7), or (b) quest-item code collisions against the txt row pointed to by pOtherItemsTxt, including a hardcoded table of equivalent/exclusive 4-char quest item codes (e.g. j33/g33 keys, bks/bkd books, htsh/msf/pivt scrolls) and the fq2-pair checks via CheckQuestItemCodePair. Skips corpse-page items. Stops when reaching pUnit itself in the chain.
 // 1.14d mac: 001b70a4
 static BOOL __stdcall sCheckDuplicateQuestItem(D2UnitStrc * pUnit, D2ItemsTxt * pOtherItemsTxt, D2UnitStrc * pUnit2) {
     int32_t nUniqueId = -1;
@@ -1458,7 +1458,7 @@ BOOL __stdcall CheckAutoStack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStr
 
 using ::D2Common::Units::GetTypeInline;
 
-// Fills a 10-element flag array (pdwParam[0..9]) describing the weapon/item type of pUnit for use by item-mode evaluation. Flags: [0]=Bow, [1]=Crossbow, [2]=BowQuiver, [3]=CrossbowQuiver, [4]=AnyShield, [5]=Weapon, [6]=TwoHanded, [7]=Assassin-HTH or Druid special, [8]=Throwable, [9]=Ring. pnParam supplies the player unit for class checks; halts with error if either pointer is NULL.
+// Fills a 10-element flag array (pnTypeFlags[0..9]) describing the weapon/item type of pUnit for use by item-mode evaluation. Flags: [0]=Bow, [1]=Crossbow, [2]=BowQuiver, [3]=CrossbowQuiver, [4]=AnyShield, [5]=Weapon, [6]=TwoHanded, [7]=Assassin-HTH or Druid special, [8]=Throwable, [9]=Ring. pOwner supplies the player unit for class checks; halts with error if either pointer is NULL.
 // 1.14d mac: 001b7b07
 static void sGetItemTypeFlags(D2UnitStrc * pUnit, int32_t * pnTypeFlags, D2UnitStrc * pOwner) {
     uint32_t bIsOfType;
@@ -1730,7 +1730,7 @@ static void sCheckItemForPlayer(D2UnitStrc * pUnit, int * pnSnapshot) {
     pnSnapshot[3] = 0;
 }
 
-// After a weapon swap, ensures the unit's active left/right skills are still usable. For each of the two skill slots in the swap-data block (nParam+0x10/+0x0C), if the skill exists, is not already the active slot skill, and CanUseSkill returns a disabling code, calls SelectSkill to fall back to the Attack skill on that hand.
+// After a weapon swap, ensures the unit's active left/right skills are still usable. For each of the two skill slots in the swap-data block (pnSnapshot+0x10/+0x0C), if the skill exists, is not already the active slot skill, and CanUseSkill returns a disabling code, calls SelectSkill to fall back to the Attack skill on that hand.
 // 1.14d mac: 001ba082
 static void sRestoreSelectedSkills(D2UnitStrc * pUnit, int * pnSnapshot) {
     D2SkillStrc* pSwapSkill;
@@ -2399,7 +2399,7 @@ BOOL __fastcall RemoveStackItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_
     return 0;
 }
 
-// Server-side handler: validates and places a beltable item (by GUID) into a specific belt slot for pUnit. If nParam==0, checks slot capacity via CanPlaceItemInBelt; if non-zero, auto-finds a slot via PlacePotionInBelt. On success, applies item effects to owner, clears TARGETABLE flag, handles charm activation, and broadcasts inventory refresh. Returns 1 on success, 0 on failure; writes error code to *pdwParam.
+// Server-side handler: validates and places a beltable item (by GUID) into a specific belt slot for pUnit. If bAutoPlace==0, checks slot capacity via CanPlaceItemInBelt; if non-zero, auto-finds a slot via PlacePotionInBelt. On success, applies item effects to owner, clears TARGETABLE flag, handles charm activation, and broadcasts inventory refresh. Returns 1 on success, 0 on failure; writes error code to *pbBadParams.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bdda0
 BOOL __fastcall TryPlaceInBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID, uint32_t nBeltSlot, int32_t bAutoPlace, BOOL * pbBadParams) {
@@ -2480,7 +2480,7 @@ BOOL __fastcall TryPlaceInBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nI
     }
 }
 
-// Server-side handler that swaps a carried item (nItemGUID, mode=GetHit) into an occupied belt slot (nBeltSlot). Removes the existing belt item, checks placement via CanPlaceItemInBelt, inserts the new item at the same X slot, applies item stats, and sets pdwParam=1 if the target slot was busy. Returns 1 on success, 0 otherwise; halts on invalid game/unit pointers.
+// Server-side handler that swaps a carried item (nItemGUID, mode=GetHit) into an occupied belt slot (nBeltSlot). Removes the existing belt item, checks placement via CanPlaceItemInBelt, inserts the new item at the same X slot, applies item stats, and sets pbBadParams=1 if the target slot was busy. Returns 1 on success, 0 otherwise; halts on invalid game/unit pointers.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001be2be
 BOOL __fastcall BeltSwapItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID, DWORD nBeltSlot, BOOL * pbBadParams) {
@@ -2674,7 +2674,7 @@ BOOL __fastcall RemoveItemIfOnCursor(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, 
     return 0;
 }
 
-// Server-side handler that inserts a single scroll into a matching tome/book, adding one charge. Looks up both units by GUID (nScrollGUID, nBookGUID) in the game unit table, validates the scroll is an ITEMTYPE_Scroll in a usable anim mode and the book is an ITEMTYPE_Book. Requires their magic suffixes (scroll/tome subtype) to match and the book to be below its max stack. Consumes the scroll: pulls it to cursor (ToCursorItem) and, if not held, removes it from its room, clears targetable flag and deletes/frees it. Increments the book's quantity stat by 1, sends a 0x3E item-stat update to the player's client and updates the tome skill quantity. *pdwParam is an out-flag set to 0 on entry and 1 on validation-failure (no-op) paths. Returns 1 on success, 0 on rejection; halts via ErrorManager on null game/unit/inventory.
+// Server-side handler that inserts a single scroll into a matching tome/book, adding one charge. Looks up both units by GUID (nScrollGUID, nBookGUID) in the game unit table, validates the scroll is an ITEMTYPE_Scroll in a usable anim mode and the book is an ITEMTYPE_Book. Requires their magic suffixes (scroll/tome subtype) to match and the book to be below its max stack. Consumes the scroll: pulls it to cursor (ToCursorItem) and, if not held, removes it from its room, clears targetable flag and deletes/frees it. Increments the book's quantity stat by 1, sends a 0x3E item-stat update to the player's client and updates the tome skill quantity. *pbBadParams is an out-flag set to 0 on entry and 1 on validation-failure (no-op) paths. Returns 1 on success, 0 on rejection; halts via ErrorManager on null game/unit/inventory.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bf10a
 BOOL __fastcall InsertScrollIntoBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nScrollGUID, DWORD nBookGUID, BOOL * pbBadParams) {
@@ -2832,7 +2832,7 @@ D2UnitStrc * __fastcall CanEquipOnBodyLoc(D2InventoryStrc * pInventory, D2UnitSt
     return ITEMMODE_GetAlternateBodyLocItemInline(pInventory, pDefault, eBodyLoc);
 }
 
-// Decides whether item pUnit2 can be equipped to body-loc *pdwParam on unit pUnit given up-to-two items (*ppConflict1/*ppConflict2) already occupying the slot/alt-slot. Normalizes which conflict is "the other hand" (swapping to the alternate body-loc via GetAlternateBodyLoc when needed). For arm slots (R/L/swapped R/L) it enforces missile-weapon rules: bow/xbow ("shoots") needs a matching-ammo conflict, quiver/arrows must match the other hand's shoots type, and two one-handed weapons may coexist only for dual-wield-capable units (monster, class 4 = Barbarian, or class 6 with two hand-to-hand weapons), rejecting illegal two-handed combos via IsTwoHanded/BARBARIAN_CheckItemData. Returns 1 if the equip is allowed, 0 otherwise. Note: pSwappedConflict is read before assignment (likely intended NULL) — minor decompiler artifact.
+// Decides whether item pUnit2 can be equipped to body-loc *peBodyLoc on unit pUnit given up-to-two items (*ppConflict1/*ppConflict2) already occupying the slot/alt-slot. Normalizes which conflict is "the other hand" (swapping to the alternate body-loc via GetAlternateBodyLoc when needed). For arm slots (R/L/swapped R/L) it enforces missile-weapon rules: bow/xbow ("shoots") needs a matching-ammo conflict, quiver/arrows must match the other hand's shoots type, and two one-handed weapons may coexist only for dual-wield-capable units (monster, class 4 = Barbarian, or class 6 with two hand-to-hand weapons), rejecting illegal two-handed combos via IsTwoHanded/BARBARIAN_CheckItemData. Returns 1 if the equip is allowed, 0 otherwise. Note: pSwappedConflict is read before assignment (likely intended NULL) — minor decompiler artifact.
 // 1.14d mac: 001c016d
 uint32_t __fastcall ResolveEquipConflict(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2UnitStrc * * ppConflict1, D2UnitStrc * * ppConflict2, eD2BodyLocDWORD * peBodyLoc) {
     if (!pUnit || !pUnit2 || GetTypeInline(pUnit2) != UNIT_ITEM) {
@@ -2931,7 +2931,7 @@ uint32_t __fastcall ResolveEquipConflict(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
 
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
 // 1.14d mac: 001ba446
-void __fastcall OnInventoryRefreshed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam) {
+void __fastcall OnInventoryRefreshed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused) {
 
 }
 
@@ -3048,7 +3048,7 @@ void __fastcall AddItemQuantity(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, D2U
 
 // Attempts to add a scroll (pScroll) into a matching book (ITEMTYPE_Book) in the unit's inventory. Validates item type, socket match via sGetSocketCount, and that combined quantity does not exceed max stack. If bDryRun==0, sets the new book quantity, sends 0x3E stat-update packet, and updates book skill quantity. Returns the book unit or NULL.
 // @sourcefile .\ITEMS\ItemMode.cpp
-D2UnitStrc * __fastcall HandleItemDurability(uint32_t dwParam, D2UnitStrc * pUnit, D2UnitStrc * pScroll, int32_t bDryRun) {
+D2UnitStrc * __fastcall HandleItemDurability(uint32_t dwUnused, D2UnitStrc * pUnit, D2UnitStrc * pScroll, int32_t bDryRun) {
     if (!D2Common::ITEMS::Items::ITEMSIsA(pScroll, ITEMTYPE_Scroll)) {
       return nullptr;
     }
@@ -3224,8 +3224,8 @@ BOOL __fastcall PutItemOnCursor(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, D2U
     }
 }
 
-// Randomly selects an item code from a weighted pickup table (pbParam encodes two pools: normal and good), using the unit's seed RNG. For the selected item, checks difficulty-based upgrade odds (UberCode / UltraCode from DifficultyLevels.txt) and potentially promotes the code to its uber or ultra variant. Returns the final item code string pointer.
-uint32_t __fastcall HandleItemPickup(::SGAMEDATA * nParam, D2ItemCodeTableStrc * pItemCodeTable, D2UnitStrc * pUnit, int32_t bPreferGood) {
+// Randomly selects an item code from a weighted pickup table (pItemCodeTable encodes two pools: normal and good), using the unit's seed RNG. For the selected item, checks difficulty-based upgrade odds (UberCode / UltraCode from DifficultyLevels.txt) and potentially promotes the code to its uber or ultra variant. Returns the final item code string pointer.
+uint32_t __fastcall HandleItemPickup(::SGAMEDATA * pGame, D2ItemCodeTableStrc * pItemCodeTable, D2UnitStrc * pUnit, int32_t bPreferGood) {
     D2SeedStrc* pSeed = &pUnit->sSeed;
     int nIndex = D2_SeedRollLimited(pSeed, pItemCodeTable->aPools[0].nCount + pItemCodeTable->aPools[1].nCount);
     uint32_t dwItemCode;
@@ -3241,7 +3241,7 @@ uint32_t __fastcall HandleItemPickup(::SGAMEDATA * nParam, D2ItemCodeTableStrc *
       return dwItemCode;
     }
 
-    if ((uint16_t)pItemTxtLine->wVersion > nParam->wItemFormat) {
+    if ((uint16_t)pItemTxtLine->wVersion > pGame->wItemFormat) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19c9);
       exit(-1);
     }
@@ -3250,7 +3250,7 @@ uint32_t __fastcall HandleItemPickup(::SGAMEDATA * nParam, D2ItemCodeTableStrc *
       return dwItemCode;
     }
 
-    D2DifficultyLevelsTxt* pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)nParam->nDifficulty);
+    D2DifficultyLevelsTxt* pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
     if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (bPreferGood ? pDiffLevels->UberCodeOddsGood : pDiffLevels->UberCodeOddsNormal)) {
       dwItemCode = pItemTxtLine->dwUberCode;
       if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (bPreferGood ? pDiffLevels->UltraCodeOddsGood : pDiffLevels->UltraCodeOddsNormal)) {
@@ -3598,7 +3598,7 @@ static D2_FORCEINLINE int ITEMMODE_ItemToInventoryInline(char* szSourceFile, int
     return 1;
 }
 
-// Server-side: moves the item identified by nItemGUID into pUnit's (or pInventory's) inventory grid, either at explicit coords (nParam1==0, via PlaceItemAtCoords) or auto-placed into a free grid slot (sPlaceItemInGrid). Validates the item is a UNIT_ITEM in GetHit mode, computes source/dest inventory pages, then PutItemInInventory and, unless the source was the stash, ApplyItemToOwner. Clears the targetable flag, applies socketed/charm effects, optionally (nParam2) tags the item for an INVENTORY_PUT_ITEM client update + reload/un-disable, refreshes inventory, and adds merc-page items to the active trade. Returns 1 on success, 0 on failure.
+// Server-side: moves the item identified by nItemGUID into pUnit's (or pInventory's) inventory grid, either at explicit coords (bAutoPlace==0, via PlaceItemAtCoords) or auto-placed into a free grid slot (sPlaceItemInGrid). Validates the item is a UNIT_ITEM in GetHit mode, computes source/dest inventory pages, then PutItemInInventory and, unless the source was the stash, ApplyItemToOwner. Clears the targetable flag, applies socketed/charm effects, optionally (bSendUpdate) tags the item for an INVENTORY_PUT_ITEM client update + reload/un-disable, refreshes inventory, and adds merc-page items to the active trade. Returns 1 on success, 0 on failure.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // Stack-slot reuse: the low byte of the pUnit slot holds eSrcPage (GetContainingInventoryPage of the item) for the rest of the function.
 // 1.14d mac: 001b9334
@@ -3698,10 +3698,10 @@ int __fastcall ItemToInventory(char * szSourceFile, int32_t bAutoPlaceGrid2, ::S
     return 1;
 }
 
-// Server-side: picks up an item (by nItemGUID) into the unit's cursor/hand, removing it from its current inventory page. Validates the unit isn't already holding an item (unless nParam3 forces it), that the item exists and is on the INVPAGE_INVENTORY page when picked up by a player (rejects mid-trade), unequips its stats/states, recomputes equipped-charm state, records the previous page, and detaches it from the source inventory. When nParam1==1 finalizes the take (sets REMOVED flag if nParam2, ITEMCMD_INVENTORY_TAKE_ITEM, RELOAD if socketed, clears DISABLED, refreshes inventory). Writes result code into *pdwResult (1=not found/blocked), returns 1 on success else 0. Halts with Fog error on inventory-consistency failures.
+// Server-side: picks up an item (by nItemGUID) into the unit's cursor/hand, removing it from its current inventory page. Validates the unit isn't already holding an item (unless bIgnoreHandItem forces it), that the item exists and is on the INVPAGE_INVENTORY page when picked up by a player (rejects mid-trade), unequips its stats/states, recomputes equipped-charm state, records the previous page, and detaches it from the source inventory. When bFinalizeTake==1 finalizes the take (sets REMOVED flag if bSetRemovedFlag, ITEMCMD_INVENTORY_TAKE_ITEM, RELOAD if socketed, clears DISABLED, refreshes inventory). Writes result code into *pdwResult (1=not found/blocked), returns 1 on success else 0. Halts with Fog error on inventory-consistency failures.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001b961a
-BOOL __fastcall TakeItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID, uint32_t * pdwResult, int32_t nParam1, int32_t bSetRemovedFlag, D2InventoryStrc * pInventory, int32_t bIgnoreHandItem) {
+BOOL __fastcall TakeItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID, uint32_t * pdwResult, int32_t bFinalizeTake, int32_t bSetRemovedFlag, D2InventoryStrc * pInventory, int32_t bIgnoreHandItem) {
     bool bIsDisabled;
     D2UnitStrc* pCursorItem_lcl;
     D2UnitStrc* pItem;
@@ -3806,7 +3806,7 @@ BOOL __fastcall TakeItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD 
       }
 
       D2Common::Units::ChangeAnimMode(pItem, 4);
-      if (nParam1 == 1) {
+      if (bFinalizeTake == 1) {
         if (bSetRemovedFlag) {
           D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_REMOVED, 1);
         }
@@ -3833,7 +3833,7 @@ BOOL __fastcall TakeItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD 
     }
 }
 
-// Server-side equip: places item nItemGUID onto body slot eTargetBodyLoc of pUnit. Looks up the item by GUID, validates the equip action for the slot, and (unless nParam bypasses) checks equip requirements. Handles weapon-swap slots specially, swaps out any currently equipped weapon, calls PutItemInInventory, sets body-loc, applies socketed mods, clears targetable flag, sets reload/cmd item flags, refreshes inventory and recalcs equipped-item states. Returns 1 on success, 0 on failure (with *pdwParam set to a result code). Halts via Fog ErrorManager on null pGame/pUnit.
+// Server-side equip: places item nItemGUID onto body slot eTargetBodyLoc of pUnit. Looks up the item by GUID, validates the equip action for the slot, and (unless bSkipRequirementsCheck bypasses) checks equip requirements. Handles weapon-swap slots specially, swaps out any currently equipped weapon, calls PutItemInInventory, sets body-loc, applies socketed mods, clears targetable flag, sets reload/cmd item flags, refreshes inventory and recalcs equipped-item states. Returns 1 on success, 0 on failure (with *pbBadParams set to a result code). Halts via Fog ErrorManager on null pGame/pUnit.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001ba17b
 BOOL __fastcall EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID, eD2BodyLoc eTargetBodyLoc, int32_t bSkipRequirementsCheck, BOOL * pbBadParams) {
@@ -3996,7 +3996,7 @@ void __fastcall RemoveItemFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
     }
 }
 
-// Server-side unequip/take action for an equipped item by body location (eBodyLoc, read as a byte). Requires an empty cursor and an item at that body slot. Validates the equip action (must be 3 or 4) via GetEquipActionForBodySlot, then removes the item: swaps primary weapon, clears the body location, handles belt removal, either puts the item on the cursor (bRemoveItem == 0) or flags it ITEMFLAG_REMOVED (bRemoveItem != 0), unequips its stats, marks it for client update, sets RELOAD if it has sockets, clears ITEMFLAG_DISABLED, refreshes inventory and recomputes equipped item states. Writes status (0/1) to *pdwParam; returns 1 on success, 0 on no-op, halts on consistency errors.
+// Server-side unequip/take action for an equipped item by body location (eBodyLoc, read as a byte). Requires an empty cursor and an item at that body slot. Validates the equip action (must be 3 or 4) via GetEquipActionForBodySlot, then removes the item: swaps primary weapon, clears the body location, handles belt removal, either puts the item on the cursor (bRemoveItem == 0) or flags it ITEMFLAG_REMOVED (bRemoveItem != 0), unequips its stats, marks it for client update, sets RELOAD if it has sockets, clears ITEMFLAG_DISABLED, refreshes inventory and recomputes equipped item states. Writes status (0/1) to *pbBadParams; returns 1 on success, 0 on no-op, halts on consistency errors.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bad4c
 BOOL __fastcall TakeItemFromBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2BodyLoc eBodyLoc, int32_t bRemoveItem, uint32_t * pbBadParams) {
@@ -4101,7 +4101,7 @@ BOOL __fastcall TakeItemFromBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
     }
 }
 
-// Server-side: swaps a cursor/source item (nItemGUID) into an equipped body-location slot (eTargetBodyLoc), handling the two-handed weapon special case. Validates the item is a UNIT_ITEM in cursor mode and that the equip action is a swap (action==5). If the requirement check fails (nForceEquip==0) it aborts and queues an attach-sound event. Otherwise unequips the current slot item, removes/returns it to the cursor, places the new item on the body loc, reapplies socketed stats, revalidates weapon skills and recalcs equipped-item states. Writes *pdwParam=1 on placement failure. Returns 1 on success, 0 on failure/no-op. Halts on internal ownership inconsistencies.
+// Server-side: swaps a cursor/source item (nItemGUID) into an equipped body-location slot (eTargetBodyLoc), handling the two-handed weapon special case. Validates the item is a UNIT_ITEM in cursor mode and that the equip action is a swap (action==5). If the requirement check fails (nForceEquip==0) it aborts and queues an attach-sound event. Otherwise unequips the current slot item, removes/returns it to the cursor, places the new item on the body loc, reapplies socketed stats, revalidates weapon skills and recalcs equipped-item states. Writes *pbBadParams=1 on placement failure. Returns 1 on success, 0 on failure/no-op. Halts on internal ownership inconsistencies.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bb08b
 BOOL __fastcall Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID, eD2BodyLoc eTargetBodyLoc, int32_t nForceEquip, uint32_t * pbBadParams) {
@@ -4557,7 +4557,7 @@ BOOL __fastcall WeaponSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbSwa
     return 1;
 }
 
-// Server item-mode op: swaps the item identified by nItemGUID into the player inventory grid in place of the item at nX (destX/destY). Validates both units are UNIT_ITEM, resolves the destination inventory page (rejecting cube/merc cases), unequips/relocates the old item, places the new one via PlaceItemAtCoords/PutItemInInventory, reapplies socketed/charm/disabled flags and stats, and refreshes the inventory. *pdwParam is set to 1 on a recoverable placement failure. Returns 1 on success, 0 on rejection; halts via Fog ErrorManager on null pGame/pUnit or inventory-ownership errors.
+// Server item-mode op: swaps the item identified by nItemGUID into the player inventory grid in place of the item at nX (destX/destY). Validates both units are UNIT_ITEM, resolves the destination inventory page (rejecting cube/merc cases), unequips/relocates the old item, places the new one via PlaceItemAtCoords/PutItemInInventory, reapplies socketed/charm/disabled flags and stats, and refreshes the inventory. *pbBadParams is set to 1 on a recoverable placement failure. Returns 1 on success, 0 on rejection; halts via Fog ErrorManager on null pGame/pUnit or inventory-ownership errors.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // Stack-slot reuse: the low byte of the nX slot holds eSrcInvPage (GetContainingInventoryPage of pDestItem).
 // 1.14d mac: 001bc387
@@ -5248,7 +5248,7 @@ BOOL __fastcall EquipStoredItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
     }
 }
 
-// Replenishment tick handler: increments eUnitStat on pUnit by 1 if it is below nParam, then sends a 0x3E stat-update to the item owner's client. If the item was broken and the new value is positive, restores it via ProcessItemFlags. Schedules the next replenishment event based on eStat replenish rate. Returns 1 if incremented, 0 if already at max.
+// Replenishment tick handler: increments eUnitStat on pUnit by 1 if it is below nMaxValue, then sends a 0x3E stat-update to the item owner's client. If the item was broken and the new value is positive, restores it via ProcessItemFlags. Schedules the next replenishment event based on eStat replenish rate. Returns 1 if incremented, 0 if already at max.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001c1535
 static BOOL __stdcall sReplenishItemStat(::SGAMEDATA * pGame, D2UnitStrc * pItem, eD2UnitStat eRateStat, eD2UnitStat eValueStat, int32_t nMaxValue) {
@@ -5856,7 +5856,7 @@ void __fastcall DropItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWOR
     }
 }
 
-// Server-side weapon-swap equip: equips item nItemGUID into the player's swap (alternate) weapon slot at eTargetBodyLoc (L_ARM->slot 4 / R_ARM->slot 5). Unequips and removes the currently-swapped item there (updating its stats, primary-weapon links, belt handling and inventory list), then places the new item, sets its body loc, applies socketed mods, flags ITEMCMD_BODYLOC_EXCHANGE_OPPOSITE_ITEM + RELOAD, revalidates weapon skills and recalcs equipped states, and refreshes the inventory. Returns 1 on success, 0 on rejected swap (sets *pdwParam=1 on failure paths). Halts fatally on null pGame/pUnit or inventory ownership inconsistency.
+// Server-side weapon-swap equip: equips item nItemGUID into the player's swap (alternate) weapon slot at eTargetBodyLoc (L_ARM->slot 4 / R_ARM->slot 5). Unequips and removes the currently-swapped item there (updating its stats, primary-weapon links, belt handling and inventory list), then places the new item, sets its body loc, applies socketed mods, flags ITEMCMD_BODYLOC_EXCHANGE_OPPOSITE_ITEM + RELOAD, revalidates weapon skills and recalcs equipped states, and refreshes the inventory. Returns 1 on success, 0 on rejected swap (sets *pbBadParams=1 on failure paths). Halts fatally on null pGame/pUnit or inventory ownership inconsistency.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001ba618
 BOOL __fastcall EquipItemToSwapBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID, eD2BodyLoc eTargetBodyLoc, int32_t bSkipRequirementsCheck, BOOL * pbBadParams) {
@@ -6051,7 +6051,7 @@ void __fastcall InitListHead(void * pListHead) {
     ((D2LinkNodeStrc*)pListHead)->pPrev = (D2LinkNodeStrc*)pListHead;
 }
 
-void __fastcall Unknown4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam) {
+void __fastcall Unknown4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused) {
 
 }
 
@@ -6070,7 +6070,7 @@ static BOOL IsSkillUsableCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     }
 }
 
-BOOL __stdcall RemoveStackItem2(uint32_t dwParam1, uint32_t dwParam2) {
+BOOL __stdcall RemoveStackItem2(uint32_t dwUnused, uint32_t dwUnused2) {
     return 0;
 }
 
