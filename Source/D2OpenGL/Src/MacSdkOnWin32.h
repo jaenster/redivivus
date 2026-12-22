@@ -44,7 +44,7 @@ struct D2TileLibraryEntryStrc;
 // The Bink the Mac links statically; the module keeps a movie as a BINK pointer.
 struct BINK { uint32_t Width, Height, Frames, FrameNum; };
 typedef BINK *HBINK;
-typedef void *BINKSNDSYSOPEN(uint32_t dwParam);
+typedef void *BINKSNDSYSOPEN(uint32_t dwDriverData);
 
 extern "C" {
 extern uintptr_t __stack_chk_guard;
@@ -100,7 +100,7 @@ inline GLubyte *aglErrorString(GLenum nError)
 void *BinkOpenRefNum(void *pRefNum, uint32_t dwFlags) __asm__("_BinkOpen");
 void MAC_SettleWait(void) __asm__("__Z14MAC_SettleWaitv");  // MacShell/unknown_util.cpp, 0019f18a
 int MAC_GetBinkSurfaceType(CGDirectDisplayID nDisplay) __asm__("__Z22MAC_GetBinkSurfaceTypej");  // oglMac.cpp, 002ffe21
-void MAC_OnWindowZoom(void) __asm__("__Z12FUN_0019c953v");  // MacShell/unknown_display.cpp, 0019c953: the zoom event
+void MAC_OnWindowZoom(void) __asm__("__Z16MAC_OnWindowZoomv");  // MacShell/unknown_display.cpp, 0019c953: the zoom event
 // Storm's Win32 layer on the Mac: the Win32 calls, with its own handle types (CloseHandle
 // and HANDLE_GetFileRefNum are Win32Mac.h's). Bound to the layer's SendMessage and SetRect
 // (Win32_Messages.cpp, Win32_Rect.cpp), whose window and rectangle types this header lacks.
@@ -251,7 +251,7 @@ struct D2TileLibraryEntryStrc;
 struct BINK { uint32_t Width, Height, Frames, FrameNum; };
 typedef BINK *HBINK;
 // binkw32's sound-system opener is __stdcall; the Mac's static Bink took a cdecl one
-typedef void *__stdcall BINKSNDSYSOPEN(uint32_t dwParam);
+typedef void *__stdcall BINKSNDSYSOPEN(uint32_t dwDriverData);
 
 namespace D2OpenGL {
 

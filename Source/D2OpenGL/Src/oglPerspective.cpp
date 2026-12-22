@@ -74,13 +74,13 @@ typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
 // 1.14d mac: 00552b70
-int * PTR_00552b70 = 0; D2_GLOBAL_GUARD(PTR_00552b70, "PTR_00552b70");
+int * gpPerspectiveTable = 0; D2_GLOBAL_GUARD(gpPerspectiveTable, "PTR_00552b70");
 // 1.14d mac: 00552b74
-int DAT_00552b74 = 0; D2_GLOBAL_GUARD(DAT_00552b74, "DAT_00552b74");
+int gnPerspectiveOriginX = 0; D2_GLOBAL_GUARD(gnPerspectiveOriginX, "DAT_00552b74");
 // 1.14d mac: 00552b78
-int DAT_00552b78 = 0; D2_GLOBAL_GUARD(DAT_00552b78, "DAT_00552b78");
+int gnPerspectiveOriginY = 0; D2_GLOBAL_GUARD(gnPerspectiveOriginY, "DAT_00552b78");
 // 1.14d mac: 005e9e14
-D2GfxSettingsStrc * PTR_005e9e14 = 0; D2_GLOBAL_GUARD(PTR_005e9e14, "PTR_005e9e14");
+D2GfxSettingsStrc * gptGfxOptions = 0; D2_GLOBAL_GUARD(gptGfxOptions, "PTR_005e9e14");
 // 1.14d mac: 005eabe4
 int INT_005eabe4 = 0; D2_GLOBAL_GUARD(INT_005eabe4, "INT_005eabe4");
 
@@ -105,26 +105,26 @@ using namespace D2OpenGL::MacDisplayDevice;
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e1ddf
 void OGLPERSPECTIVE_AllocTable() {
-    PTR_00552b70 = (int*)D2_ALLOC_AT(0x8000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglPerspective.cpp", 0x39);
+    gpPerspectiveTable = (int*)D2_ALLOC_AT(0x8000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglPerspective.cpp", 0x39);
 }
 
 // Frees the perspective table.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e1e1e
 void OGLPERSPECTIVE_FreeTable() {
-    if (!PTR_00552b70) {
+    if (!gpPerspectiveTable) {
       return;
     }
 
-    D2_FREE_AT(PTR_00552b70, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglPerspective.cpp", 0x40);
-    PTR_00552b70 = 0;
+    D2_FREE_AT(gpPerspectiveTable, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglPerspective.cpp", 0x40);
+    gpPerspectiveTable = 0;
 }
 
 // Fills the 8192-entry reciprocal (0x2ee000/(z-3000)) perspective table.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e1e67
 void OGL_FillPerspectiveTable() {
-    int* pTable = PTR_00552b70;
+    int* pTable = gpPerspectiveTable;
     int nIndex = -0x1000;
     do {
       int nDivisor;
@@ -146,34 +146,34 @@ void OGL_FillPerspectiveTable() {
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002e1ede
 BOOL OGL_IsPerspectiveEnabled() {
-    BOOL bEnabled = !PTR_005e9e14->bPerspectiveCapable ? 0 : PTR_005e9e14->bPerspectiveEnabled;
+    BOOL bEnabled = !gptGfxOptions->bPerspectiveCapable ? 0 : gptGfxOptions->bPerspectiveEnabled;
     return bEnabled;
 }
 
 // 1.14d mac: 002e1efd
 void OGL_SetPerspectiveScale(int nCenterX, int nCenterY) {
-    DAT_00552b74 = nCenterX;
-    DAT_00552b78 = nCenterY;
+    gnPerspectiveOriginX = nCenterX;
+    gnPerspectiveOriginY = nCenterY;
 }
 
 // 1.14d mac: 002e1f1a
 void OGL_AdjustPerspectivePosition(int nX, int nY, int nBias, int * pXAdjust, int * pYAdjust) {
-    int nDeltaX = (nX - DAT_00552b74) * 0x18 >> 0x10;
-    int nDeltaY = (nY - DAT_00552b78) * 0x18 >> 0x10;
+    int nDeltaX = (nX - gnPerspectiveOriginX) * 0x18 >> 0x10;
+    int nDeltaY = (nY - gnPerspectiveOriginY) * 0x18 >> 0x10;
     int nDiagSum = nDeltaY + nDeltaX;
-    int nPerspScale = PTR_00552b70[(nBias * 0x99800 + nDiagSum * 0x9c9b8 >> 0x14) + 0x1000U & 0x1fff];
+    int nPerspScale = gpPerspectiveTable[(nBias * 0x99800 + nDiagSum * 0x9c9b8 >> 0x14) + 0x1000U & 0x1fff];
     *pXAdjust = INT_005e9e24 / 2 + ((nDeltaY - nDeltaX) * nPerspScale * 0x2d4 >> 0x14);
     *pYAdjust = INT_005e9e28 / 2 - 0x20 + ((nBias * 0x109a08 + nDiagSum * -0x5a800 >> 10) * nPerspScale >> 0x14);
 }
 
 // 1.14d mac: 002e1fcc
 void OGL_PerspectiveScalePosition(int nX, int nY, int nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
-    int* pLookupTable = PTR_00552b70;
-    int nDeltaX = (nX - DAT_00552b74) * 0x18 >> 0x10;
-    int nDeltaY = (nY - DAT_00552b78) * 0x18 >> 0x10;
+    int* pLookupTable = gpPerspectiveTable;
+    int nDeltaX = (nX - gnPerspectiveOriginX) * 0x18 >> 0x10;
+    int nDeltaY = (nY - gnPerspectiveOriginY) * 0x18 >> 0x10;
     int nDiagSum = nDeltaY + nDeltaX;
     int nLookupIdx = nDiagSum * 0x9c9b8 >> 0x14;
-    int nPerspScale = PTR_00552b70[nLookupIdx + 0x1000U & 0x1fff];
+    int nPerspScale = gpPerspectiveTable[nLookupIdx + 0x1000U & 0x1fff];
     *pXAdjust = INT_005e9e24 / 2 + ((nDeltaY - nDeltaX) * nPerspScale * 0x2d4 >> 0x14);
     nDeltaX = nDiagSum * -0x2d4 >> 1;
     nPerspScale = nPerspScale * nDeltaX >> 0x14;

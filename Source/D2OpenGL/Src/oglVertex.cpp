@@ -76,8 +76,8 @@ typedef void (*D2OGLFrameCallbackFn)();
 D2OGLColorRGBStrc D2OGLColorRGBStrc_00552c2c = {}; D2_GLOBAL_GUARD(D2OGLColorRGBStrc_00552c2c, "D2OGLColorRGBStrc_00552c2c");
 D2OGLVertexStrc D2OGLVertexStrc_ARRAY_00552c34[4] = {}; D2_GLOBAL_GUARD(D2OGLVertexStrc_ARRAY_00552c34, "D2OGLVertexStrc_ARRAY_00552c34");
 D2OGLVertexStrc D2OGLVertexStrc_ARRAY_ARRAY_00552c94[5][3] = {}; D2_GLOBAL_GUARD(D2OGLVertexStrc_ARRAY_ARRAY_00552c94, "D2OGLVertexStrc_ARRAY_ARRAY_00552c94");
-uint8_t DAT_00552c30 = 0; D2_GLOBAL_GUARD(DAT_00552c30, "DAT_00552c30");
-BYTE * PTR_005eabe8 = 0; D2_GLOBAL_GUARD(PTR_005eabe8, "PTR_005eabe8");
+uint8_t gbTileVerticesNormalizedUV = 0; D2_GLOBAL_GUARD(gbTileVerticesNormalizedUV, "DAT_00552c30"); // 1.14d mac: 00552c30
+BYTE * gpIntensityColorTbl = 0; D2_GLOBAL_GUARD(gpIntensityColorTbl, "PTR_005eabe8"); // 1.14d mac: 005eabe8
 
 namespace D2OpenGL::oglVertex {
 
@@ -96,25 +96,25 @@ using namespace D2OpenGL::oglVertex;
 using namespace D2OpenGL::MacDisplayDevice;
 
 
-static __attribute__((used)) uint8_t DAT_00552dfc; D2_STATIC_GUARD_BSS(DAT_00552dfc, "D2OpenGL::oglVertex::OGL_InitTileVertices::DAT_00552dfc");
+static __attribute__((used)) uint8_t gbWallCornersScaled; D2_STATIC_GUARD_BSS(gbWallCornersScaled, "D2OpenGL::oglVertex::OGL_InitTileVertices::DAT_00552dfc"); // 1.14d mac: 00552dfc
 
 // Allocates the 64K oglVertex.cpp table.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e4811
 void OGLVERTEX_AllocTable() {
-    PTR_005eabe8 = (BYTE*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglVertex.cpp", 0x18);
+    gpIntensityColorTbl = (BYTE*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglVertex.cpp", 0x18);
 }
 
 // Frees the vertex table.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e4850
 void OGLVERTEX_FreeTable() {
-    if (!PTR_005eabe8) {
+    if (!gpIntensityColorTbl) {
       return;
     }
 
-    D2_FREE_AT(PTR_005eabe8, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglVertex.cpp", 0x1f);
-    PTR_005eabe8 = 0;
+    D2_FREE_AT(gpIntensityColorTbl, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglVertex.cpp", 0x1f);
+    gpIntensityColorTbl = 0;
 }
 
 // Fills the 256x256 table with a*b/255.
@@ -131,7 +131,7 @@ void OGL_FillColorScaleTable() {
       nProduct = 0;
       nOffset = nRowOffset;
       do {
-        PTR_005eabe8[nOffset] = (BYTE)(nProduct / 255);
+        gpIntensityColorTbl[nOffset] = (BYTE)(nProduct / 255);
         nProduct += nRow;
         nOffset++;
         nCount--;
@@ -146,9 +146,9 @@ void OGL_FillColorScaleTable() {
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e48fc
 void OGL_ScaleVertexColor(D2OGLVertexStrc * pVertex, BYTE nIntensity) {
-    uint8_t nBlue = PTR_005eabe8[(uint32_t)D2OGLColorRGBStrc_00552c2c.nBlue + (uint32_t)nIntensity * 0x100];
-    uint8_t nGreen = PTR_005eabe8[(uint32_t)D2OGLColorRGBStrc_00552c2c.nGreen + (uint32_t)nIntensity * 0x100];
-    pVertex->nRed = PTR_005eabe8[(uint32_t)D2OGLColorRGBStrc_00552c2c.nRed + (uint32_t)nIntensity * 0x100];
+    uint8_t nBlue = gpIntensityColorTbl[(uint32_t)D2OGLColorRGBStrc_00552c2c.nBlue + (uint32_t)nIntensity * 0x100];
+    uint8_t nGreen = gpIntensityColorTbl[(uint32_t)D2OGLColorRGBStrc_00552c2c.nGreen + (uint32_t)nIntensity * 0x100];
+    pVertex->nRed = gpIntensityColorTbl[(uint32_t)D2OGLColorRGBStrc_00552c2c.nRed + (uint32_t)nIntensity * 0x100];
     pVertex->nGreen = nGreen;
     pVertex->nBlue = nBlue;
 }
@@ -156,9 +156,9 @@ void OGL_ScaleVertexColor(D2OGLVertexStrc * pVertex, BYTE nIntensity) {
 // Was named ApplyColorLighting after its Windows Glide counterpart (Game.exe 0050dc30); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002e4940
 void OGL_ApplyColorLighting(D2OGLVertexStrc * pVertex, D2GfxLightStrc sLight) {
-    uint8_t* pColorTable = PTR_005eabe8;
+    uint8_t* pColorTable = gpIntensityColorTbl;
     uint32_t nIntensity = (uint32_t)d2_bits_of(sLight) & 0xff;
-    pVertex->nRed = PTR_005eabe8[((uint32_t)d2_bits_of(sLight) >> 8 & 0xff) + nIntensity * 0x100];
+    pVertex->nRed = gpIntensityColorTbl[((uint32_t)d2_bits_of(sLight) >> 8 & 0xff) + nIntensity * 0x100];
     pVertex->nGreen = pColorTable[((uint32_t)d2_bits_of(sLight) >> 0x10 & 0xff) + nIntensity * 0x100];
     pVertex->nBlue = pColorTable[((uint32_t)d2_bits_of(sLight) >> 0x18) + nIntensity * 0x100];
 }
@@ -177,7 +177,7 @@ void OGL_InitTileVertices() {
 
     int nColumn;
     int* pnColumnY;
-    DAT_00552c30 = 1;
+    gbTileVerticesNormalizedUV = 1;
     D2OGLVertexStrc_ARRAY_00552c34[0].fX = 0.0;
     D2OGLVertexStrc_ARRAY_00552c34[0].fY = (float)INT_005e9e28;
     D2OGLVertexStrc_ARRAY_00552c34[0].fU = 0.0;
@@ -211,7 +211,7 @@ void OGL_InitTileVertices() {
       nRow++;
     } while (nRow != 5);
 
-    if (DAT_00552dfc != '\0') {
+    if (gbWallCornersScaled != '\0') {
       return;
     }
 
@@ -231,7 +231,7 @@ void OGL_InitTileVertices() {
       nRow++;
     } while (nRow != 10);
 
-    DAT_00552dfc = '\x01';
+    gbWallCornersScaled = '\x01';
 }
 
 // 1.14d mac: 002e4ae1
@@ -264,9 +264,9 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
     int nMinX;
     int nMaxX;
     uint8_t nAlpha;
-    if (BOOL_005c8a68 && !((DAT_00552c30 ^ 1) & 1)) {
+    if (BOOL_005c8a68 && !((gbTileVerticesNormalizedUV ^ 1) & 1)) {
       OGL_SetTileVerticesTexelUV();
-      DAT_00552c30 = 0;
+      gbTileVerticesNormalizedUV = 0;
     }
 
     BOOL bResult = 0;
@@ -489,9 +489,9 @@ void OGL_SetTileVerticesTexelUV() {
 
 // 1.14d mac: 002e5419
 BOOL OGL_DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2GfxLightStrc * pLight, int nScreenPanels, BYTE nAlpha) {
-    if (BOOL_005c8a68 && !((DAT_00552c30 ^ 1) & 1)) {
+    if (BOOL_005c8a68 && !((gbTileVerticesNormalizedUV ^ 1) & 1)) {
       OGL_SetTileVerticesTexelUV();
-      DAT_00552c30 = 0;
+      gbTileVerticesNormalizedUV = 0;
     }
 
     BOOL bResult = OGL_DrawWallTileBlocks(pTile, nX, nY, pLight, nAlpha, nScreenPanels);
@@ -748,9 +748,9 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
 
 // 1.14d mac: 002e5ea1
 BOOL OGL_DrawWallTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2GfxLightStrc * pLight, int nScreenPanels) {
-    if (BOOL_005c8a68 && !((DAT_00552c30 ^ 1) & 1)) {
+    if (BOOL_005c8a68 && !((gbTileVerticesNormalizedUV ^ 1) & 1)) {
       OGL_SetTileVerticesTexelUV();
-      DAT_00552c30 = 0;
+      gbTileVerticesNormalizedUV = 0;
     }
 
     BOOL bResult = OGL_DrawWallTileBlocks(pTile, nX, nY, pLight, 0xff, nScreenPanels);

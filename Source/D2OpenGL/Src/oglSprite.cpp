@@ -80,10 +80,10 @@ typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
 D2OGLVertexStrc D2OGLVertexStrc_ARRAY_00552bcc[4] = {}; D2_GLOBAL_GUARD(D2OGLVertexStrc_ARRAY_00552bcc, "D2OGLVertexStrc_ARRAY_00552bcc");
-uint8_t * DAT_00552bc0 = 0; D2_GLOBAL_GUARD(DAT_00552bc0, "DAT_00552bc0");
-uint8_t * DAT_00552bc4 = 0; D2_GLOBAL_GUARD(DAT_00552bc4, "DAT_00552bc4");
+uint8_t * gpSpriteBuffer = 0; D2_GLOBAL_GUARD(gpSpriteBuffer, "DAT_00552bc0"); // 1.14d mac: 00552bc0
+uint8_t * gpSpriteOutlineBuffer = 0; D2_GLOBAL_GUARD(gpSpriteOutlineBuffer, "DAT_00552bc4"); // 1.14d mac: 00552bc4
 BOOL BOOL_005c8a68 = 0; D2_GLOBAL_GUARD(BOOL_005c8a68, "BOOL_005c8a68");
-BYTE * * PTR_005e9e20 = 0; D2_GLOBAL_GUARD(PTR_005e9e20, "PTR_005e9e20");
+BYTE * * gptPalTables = 0; D2_GLOBAL_GUARD(gptPalTables, "PTR_005e9e20"); // 1.14d mac: 005e9e20
 
 namespace D2OpenGL::oglSprite {
 
@@ -113,22 +113,22 @@ static void OGL_DrawPalettedQuad(struct D2OGLSpriteStrc * pSprite, int nX, int n
 // 1.14d mac: 002e2b70
 void OGLSPRITE_Init() {
     void* pInstruction;
-    if (DAT_00552bc0) {
+    if (gpSpriteBuffer) {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x5e);
     }
-    if (DAT_00552bc4) {
+    if (gpSpriteOutlineBuffer) {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x5f);
     }
-    if (DAT_00552bc8) {
+    if (gpUnusedSpriteBuffer) {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x60);
     }
 
-    DAT_00552bc0 = (uint8_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x62);
-    DAT_00552bc4 = (uint8_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 99);
-    DAT_00552bc8 = (uint8_t*)D2_ALLOC_AT(0x40000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 100);
+    gpSpriteBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x62);
+    gpSpriteOutlineBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 99);
+    gpUnusedSpriteBuffer = (uint8_t*)D2_ALLOC_AT(0x40000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 100);
     D2CMP::SRC::CelCmp::SetPixelDataFreeCallback((pfnCelPixelDataFree)OGLSPRITE_ReleaseCelTextures);
 }
 
@@ -139,7 +139,7 @@ void OGLSPRITE_Init() {
 void __fastcall OGLSPRITE_ReleaseCelTextures(D2OGLSpriteTexSlotStrc * pSlots) {
     int nSlot = 0;
     do {
-      ::CD2Textures** ppTextures = (&PTR_005e9edc);
+      ::CD2Textures** ppTextures = (&gpTextures);
       if (0 < pSlots[nSlot].nSizeClass && 0 < pSlots[nSlot].nTextureId) {
         CD2Textures::CD2TEXTURES_ReleaseById(*ppTextures, pSlots[nSlot].nTextureId);
       }
@@ -152,17 +152,17 @@ void __fastcall OGLSPRITE_ReleaseCelTextures(D2OGLSpriteTexSlotStrc * pSlots) {
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e2cd0
 void OGLSPRITE_Shutdown() {
-    if (DAT_00552bc0) {
-      D2_FREE_AT((void*)DAT_00552bc0, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x73);
-      DAT_00552bc0 = 0;
+    if (gpSpriteBuffer) {
+      D2_FREE_AT((void*)gpSpriteBuffer, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x73);
+      gpSpriteBuffer = 0;
     }
-    if (DAT_00552bc4) {
-      D2_FREE_AT((void*)DAT_00552bc4, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x79);
-      DAT_00552bc4 = 0;
+    if (gpSpriteOutlineBuffer) {
+      D2_FREE_AT((void*)gpSpriteOutlineBuffer, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x79);
+      gpSpriteOutlineBuffer = 0;
     }
-    if (DAT_00552bc8) {
-      D2_FREE_AT((void*)DAT_00552bc8, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x7f);
-      DAT_00552bc8 = 0;
+    if (gpUnusedSpriteBuffer) {
+      D2_FREE_AT((void*)gpUnusedSpriteBuffer, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x7f);
+      gpUnusedSpriteBuffer = 0;
     }
 
     D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(0);
@@ -386,18 +386,18 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
         if (pSprite->nHeight < 0x21) {
           pCellNode->aModes[nSlot].nSizeClass = 3;
         } else {
-          LAB_002e3555:
+          checkMediumHeight:
           if (0x80 < pSprite->nHeight) {
-            goto LAB_002e3567;
+            goto checkLargeSize;
           }
           pCellNode->aModes[nSlot].nSizeClass = 2;
         }
       } else {
         if (nValue < 0x81) {
-          goto LAB_002e3555;
+          goto checkMediumHeight;
         }
 
-        LAB_002e3567:
+        checkLargeSize:
         if (0x100 < nValue) {
           return 0;
         }
@@ -411,15 +411,15 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
 
     nValue = pCellNode->aModes[nSlot].nCacheNode;
     if (nValue) {
-      pThis = PTR_005e9edc;
+      pThis = gpTextures;
       if ((uint8_t*)pThis->pNodes[nValue - 1].nOwnerKey == pPalette || nTexMode == 4) {
-        goto LAB_002e390b;
+        goto touchEntry;
       }
 
       CD2Textures::CD2TEXTURES_ReleaseById(pThis, nValue);
       pCellNode->aModes[nSlot].nCacheNode = 0;
     }
-    if (!DAT_00552bc0) {
+    if (!gpSpriteBuffer) {
       pBuffer = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pBuffer, 0x171);
     }
@@ -431,12 +431,12 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
       nValue = pSprite->nTexSize;
     }
 
-    Storm::Source::SMem::SMemZero((void*)DAT_00552bc0, nValue);
+    Storm::Source::SMem::SMemZero((void*)gpSpriteBuffer, nValue);
     uint32_t nPitch;
     nPitch = pSprite->nTexWidth;
     nValue = pSprite->nTexHeight;
     OGL_IsPerspectiveEnabled();
-    pBuffer = (void*)DAT_00552bc0;
+    pBuffer = (void*)gpSpriteBuffer;
     if (nPitch & 3) {
       nPitch = (nPitch | 3) + 1;
     }
@@ -445,14 +445,14 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
       case 1:
 
       case 4:
-        D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, nValue - 1 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, nValue, nPitch, 0, 0, pPalette);
+        D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, nValue - 1 - pSprite->nOffsetY, 0, 0, gpSpriteBuffer, nValue, nPitch, 0, 0, pPalette);
       break;
       case 2:
         nIndex = 0;
-      D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, nValue - 1 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, nValue, nPitch, 0, 0, pPalette);
+      D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, nValue - 1 - pSprite->nOffsetY, 0, 0, gpSpriteBuffer, nValue, nPitch, 0, 0, pPalette);
       nCount = pSprite->nTexSize;
       if (0 < nCount) {
-        pShiftTable = PTR_005e9e20[0x46];
+        pShiftTable = gptPalTables[0x46];
         do {
           if (*(uint8_t*)((uint8_t*)pBuffer + nIndex)) {
             *(uint8_t*)((uint8_t*)pBuffer + nIndex) = pShiftTable[*(uint8_t*)((uint8_t*)pBuffer + nIndex)];
@@ -465,8 +465,8 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
 
       break;
       case 3:
-        D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, 1 - pSprite->nOffsetX, nValue - 2 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, nValue, nPitch, 0, 0, 0);
-      if (!DAT_00552bc4) {
+        D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, 1 - pSprite->nOffsetX, nValue - 2 - pSprite->nOffsetY, 0, 0, gpSpriteBuffer, nValue, nPitch, 0, 0, 0);
+      if (!gpSpriteOutlineBuffer) {
         pBuffer = Fog::Src::ErrorManager::GetInstructionPointer();
         fp_fatal("Unrecoverable internal error %08x line %d", pBuffer, 0x1bb);
       }
@@ -478,12 +478,12 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
         nCount = pSprite->nTexSize;
       }
 
-      Storm::Source::SMem::SMemZero((void*)DAT_00552bc4, nCount);
-      pBuffer = (void*)DAT_00552bc4;
+      Storm::Source::SMem::SMemZero((void*)gpSpriteOutlineBuffer, nCount);
+      pBuffer = (void*)gpSpriteOutlineBuffer;
       if (0 < (int)(nPitch * nValue + nPitch * -2)) {
         nCount = (nValue - 2) * nPitch;
-        pcPixel = (char*)(DAT_00552bc0 + nPitch);
-        pbOutline = DAT_00552bc4 + nPitch;
+        pcPixel = (char*)(gpSpriteBuffer + nPitch);
+        pbOutline = gpSpriteOutlineBuffer + nPitch;
         do {
           cPixel = *pcPixel;
           pcPixel++;
@@ -496,18 +496,18 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
 
           pbOutline++;
           nCount--;
-          pBuffer = (void*)DAT_00552bc4;
+          pBuffer = (void*)gpSpriteOutlineBuffer;
         } while (nCount);
       }
     }
 
     ::CD2Textures** ppTextures;
-    ppTextures = (&PTR_005e9edc);
-    PTR_005e9edc->vptr->CreateTexture(PTR_005e9edc, pBuffer, nPitch, nValue, 3, pCellNode, nSlot, (intptr_t)pPalette);
+    ppTextures = (&gpTextures);
+    gpTextures->vptr->CreateTexture(gpTextures, pBuffer, nPitch, nValue, 3, pCellNode, nSlot, (intptr_t)pPalette);
     OGL_SetTextureFilter(1);
     nValue = pCellNode->aModes[nSlot].nCacheNode;
     pThis = *ppTextures;
-    LAB_002e390b:
+    touchEntry:
     CD2Textures::CD2TEXTURES_TouchEntry(pThis, nValue);
     return 1;
 }
@@ -580,7 +580,7 @@ static void OGL_DrawPalettedQuad(D2OGLSpriteStrc * pSprite, int nX, int nY, DWOR
     } else {
       uint8_t* pPaletteTable;
       nHeight = nColorIndex * 3;
-      pPaletteTable = PTR_005e9e20[0x45];
+      pPaletteTable = gptPalTables[0x45];
       D2OGLVertexStrc_ARRAY_00552bcc[0].nBlue = pPaletteTable[nHeight + 2];
       D2OGLVertexStrc_ARRAY_00552bcc[0].nRed = pPaletteTable[nHeight];
       D2OGLVertexStrc_ARRAY_00552bcc[0].nGreen = pPaletteTable[nHeight + 1];

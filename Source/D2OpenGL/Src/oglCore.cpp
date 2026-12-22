@@ -61,11 +61,11 @@ typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
 // 1.14d mac: 0055259c
-uint8_t DAT_0055259c = 0; D2_GLOBAL_GUARD(DAT_0055259c, "DAT_0055259c");
+uint8_t gbCutscenePlaying = 0; D2_GLOBAL_GUARD(gbCutscenePlaying, "DAT_0055259c");
 // 1.14d mac: 005525a0
-uint32_t DAT_005525a0 = 0; D2_GLOBAL_GUARD(DAT_005525a0, "DAT_005525a0");
+uint32_t gnColorCombineMode = 0; D2_GLOBAL_GUARD(gnColorCombineMode, "DAT_005525a0");
 // 1.14d mac: 005525a4
-uint32_t DAT_005525a4 = 0; D2_GLOBAL_GUARD(DAT_005525a4, "DAT_005525a4");
+uint32_t gnBlendMode = 0; D2_GLOBAL_GUARD(gnBlendMode, "DAT_005525a4");
 // 1.14d mac: 005e9e24
 int INT_005e9e24 = 0; D2_GLOBAL_GUARD(INT_005e9e24, "INT_005e9e24");
 // 1.14d mac: 005e9e28
@@ -73,7 +73,7 @@ int INT_005e9e28 = 0; D2_GLOBAL_GUARD(INT_005e9e28, "INT_005e9e28");
 // 1.14d mac: 005e9e2c
 BOOL BOOL_005e9e2c = 0; D2_GLOBAL_GUARD(BOOL_005e9e2c, "BOOL_005e9e2c");
 // 1.14d mac: 005e9edc
-::CD2Textures * PTR_005e9edc = 0; D2_GLOBAL_GUARD(PTR_005e9edc, "PTR_005e9edc");
+::CD2Textures * gpTextures = 0; D2_GLOBAL_GUARD(gpTextures, "PTR_005e9edc");
 
 namespace D2OpenGL::oglCore {
 
@@ -103,21 +103,21 @@ static BOOL OGL_OpenOpenGLWindow(int nResolutionMode);
 
 
 // 1.14d mac: 005e9e18
-static __attribute__((used)) D2GfxHelperStrc * PTR_005e9e18; D2_STATIC_GUARD_BSS(PTR_005e9e18, "D2OpenGL::oglCore::OGL_InitPerspective::PTR_005e9e18");
+static __attribute__((used)) D2GfxHelperStrc * gpfnCmnGfx; D2_STATIC_GUARD_BSS(gpfnCmnGfx, "D2OpenGL::oglCore::OGL_InitPerspective::PTR_005e9e18");
 // 1.14d mac: 005526c8
-static __attribute__((used)) uint8_t DAT_005526c8; D2_STATIC_GUARD_BSS(DAT_005526c8, "D2OpenGL::oglCore::OGL_AtExitRelease::DAT_005526c8");
+static __attribute__((used)) uint8_t gbExitReleaseDone; D2_STATIC_GUARD_BSS(gbExitReleaseDone, "D2OpenGL::oglCore::OGL_AtExitRelease::DAT_005526c8");
 // 1.14d mac: 005e9e34
-static __attribute__((used)) uint32_t DAT_005e9e34; D2_STATIC_GUARD_BSS(DAT_005e9e34, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e34");
+static __attribute__((used)) uint32_t gdwUnused; D2_STATIC_GUARD_BSS(gdwUnused, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e34");
 // 1.14d mac: 005e9e40
-static __attribute__((used)) uint32_t DAT_005e9e40; D2_STATIC_GUARD_BSS(DAT_005e9e40, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e40");
+static __attribute__((used)) uint32_t gdwUnused2; D2_STATIC_GUARD_BSS(gdwUnused2, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e40");
 // 1.14d mac: 005e9e4c
-static __attribute__((used)) uint32_t DAT_005e9e4c; D2_STATIC_GUARD_BSS(DAT_005e9e4c, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e4c");
+static __attribute__((used)) uint32_t gdwUnused3; D2_STATIC_GUARD_BSS(gdwUnused3, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e4c");
 // 1.14d mac: 005e9e50
-static __attribute__((used)) uint32_t DAT_005e9e50; D2_STATIC_GUARD_BSS(DAT_005e9e50, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e50");
+static __attribute__((used)) uint32_t gdwUnused4; D2_STATIC_GUARD_BSS(gdwUnused4, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e50");
 // 1.14d mac: 005e9e54
-static __attribute__((used)) uint32_t DAT_005e9e54; D2_STATIC_GUARD_BSS(DAT_005e9e54, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e54");
+static __attribute__((used)) uint32_t gdwUnused5; D2_STATIC_GUARD_BSS(gdwUnused5, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::DAT_005e9e54");
 // 1.14d mac: 005e9e1c
-static __attribute__((used)) uint32_t DAT_005e9e1c; D2_STATIC_GUARD_BSS(DAT_005e9e1c, "D2OpenGL::oglCore::OGL_UpdateScaleFactor::DAT_005e9e1c");
+static __attribute__((used)) uint32_t gnOglScaleFactor; D2_STATIC_GUARD_BSS(gnOglScaleFactor, "D2OpenGL::oglCore::OGL_UpdateScaleFactor::DAT_005e9e1c");
 // 1.14d mac: 005ea4e0
 static __attribute__((used)) BYTE BYTE_ARRAY_ARRAY_005ea4e0[256][3] = {}; D2_STATIC_GUARD(BYTE_ARRAY_ARRAY_005ea4e0, "D2OpenGL::oglCore::OGL_SetPalette::BYTE_ARRAY_ARRAY_005ea4e0");
 // 1.14d mac: 005ea7e0
@@ -138,8 +138,8 @@ BOOL OGL_Initialize(void * hInstance) {
 // 1.14d mac: 002df3cd
 BOOL OGL_InitPerspective(D2GfxSettingsStrc * pSettings, D2GfxHelperStrc * pHelpers) {
 
-    PTR_005e9e14 = pSettings;
-    PTR_005e9e18 = pHelpers;
+    gptGfxOptions = pSettings;
+    gpfnCmnGfx = pHelpers;
     oglBlocks::OGLBLOCKS_AllocBuffers();
     oglPerspective::OGLPERSPECTIVE_AllocTable();
     oglVertex::OGLVERTEX_AllocTable();
@@ -157,14 +157,14 @@ BOOL OGL_InitPerspective(D2GfxSettingsStrc * pSettings, D2GfxHelperStrc * pHelpe
 // 1.14d mac: 002df42b
 void OGL_AtExitRelease() {
 
-    if (DAT_005526c8 != '\0') {
+    if (gbExitReleaseDone != '\0') {
       return;
     }
 
     oglBlocks::OGLBLOCKS_FreeBuffers();
     oglPerspective::OGLPERSPECTIVE_FreeTable();
     oglVertex::OGLVERTEX_FreeTable();
-    DAT_005526c8 = '\x01';
+    gbExitReleaseDone = '\x01';
 }
 
 // Frees the block buffers and the perspective and vertex tables and returns 1.
@@ -232,18 +232,18 @@ static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
     }
 
     oglSprite::OGLSPRITE_Init();
-    DAT_005e9e34 = 0;
-    DAT_005e9e40 = 0;
-    DAT_005e9e4c = 0;
-    DAT_005e9e50 = 0;
-    DAT_005e9e54 = 0;
+    gdwUnused = 0;
+    gdwUnused2 = 0;
+    gdwUnused3 = 0;
+    gdwUnused4 = 0;
+    gdwUnused5 = 0;
     OGL_OpenWindowHook2();
-    if (PTR_005e9edc) {
+    if (gpTextures) {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x133);
-      if (PTR_005e9edc) {
-        PTR_005e9edc->vptr->_CD2Textures_D0(PTR_005e9edc);
-        PTR_005e9edc = 0;
+      if (gpTextures) {
+        gpTextures->vptr->_CD2Textures_D0(gpTextures);
+        gpTextures = 0;
       }
     }
 
@@ -253,7 +253,7 @@ static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
       pThis = (::CD2Textures*)new NewTextures(OGL_GetTextureMemoryBudget());
     }
 
-    PTR_005e9edc = pThis;
+    gpTextures = pThis;
     if (INT_005e9e24 == 800 && INT_005e9e28 == 600) {
       oglSmack::OGLSMACK_Init();
     }
@@ -277,11 +277,11 @@ BOOL OGL_DestroyWindow() {
 // 1.14d mac: 002df784
 void OGL_CloseOpenGLWindow() {
     OGL_CloseWindowHook1();
-    if (PTR_005e9edc) {
-      PTR_005e9edc->vptr->_CD2Textures_D0(PTR_005e9edc);
+    if (gpTextures) {
+      gpTextures->vptr->_CD2Textures_D0(gpTextures);
     }
 
-    PTR_005e9edc = 0;
+    gpTextures = 0;
     if (INT_005e9e24 == 800 && INT_005e9e28 == 600) {
       oglSmack::OGLSMACK_Shutdown();
     }
@@ -294,12 +294,12 @@ void OGL_CloseOpenGLWindow() {
 
 // 1.14d mac: 002df7ed
 void OGL_ClearCaches() {
-    if (!PTR_005e9edc) {
+    if (!gpTextures) {
       return;
     }
 
-    PTR_005e9edc->vptr->_CD2Textures_D0(PTR_005e9edc);
-    PTR_005e9edc = 0;
+    gpTextures->vptr->_CD2Textures_D0(gpTextures);
+    gpTextures = 0;
 }
 
 // Renderer slot 5 (Windows EndCutScene). Waits, yielding the thread, until the busy flag clears; then closes the Mac window when the third argument is non-zero, otherwise reopens it in the given resolution. Records whether the surface is paused.
@@ -341,15 +341,15 @@ void OGL_PlayCutScene(char * szFile, int nResolutionMode, D2OGLFrameCallbackFn p
       Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLPlayCutscene: *** OpenGLMacStartCutscene failed");
     } else {
       OGL_GammaIdentity();
-      DAT_0055259c = 1;
+      gbCutscenePlaying = 1;
       OGL_PlayVideoFile(szFile, nResolutionMode, __frame0.pBuffer, __frame0.nPitch, pfnFrame);
-      DAT_0055259c = 0;
+      gbCutscenePlaying = 0;
     }
 }
 
 // 1.14d mac: 002df8f1
 BOOL OGL_CheckCutScene() {
-    return (uint32_t)DAT_0055259c;
+    return (uint32_t)gbCutscenePlaying;
 }
 
 // 1.14d mac: 002df903
@@ -364,8 +364,8 @@ BOOL OGL_BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
       glClear(0x4000);
     }
 
-    DAT_005525a0 = 0;
-    DAT_005525a4 = 0;
+    gnColorCombineMode = 0;
+    gnBlendMode = 0;
     OGL_SetGlobalLight(0xff, 0xff, 0xff);
     bResult = 1;
     return bResult;
@@ -380,7 +380,7 @@ BOOL OGL_EndScene1() {
 // 1.14d mac: 002df992
 void OGL_UpdateScaleFactor(int nScaleFactor) {
 
-    DAT_005e9e1c = nScaleFactor;
+    gnOglScaleFactor = nScaleFactor;
 }
 
 // 1.14d mac: 002df9a6
@@ -395,7 +395,7 @@ int OGL_CheckGamma() {
 
 // 1.14d mac: 002df9b9
 BOOL OGL_EndScene2() {
-    PTR_005e9edc->vptr->EndFrame(PTR_005e9edc);
+    gpTextures->vptr->EndFrame(gpTextures);
     OGL_MacSwapBuffers();
     return 1;
 }
@@ -473,7 +473,7 @@ uint32_t OGL_ScalePaletteValue(int nIndex) {
 void OGL_SetPaletteTable(BYTE * * pPaletteTable) {
 
     Storm::Source::SMem::SMemCopy(PTR_ARRAY_005525a8, pPaletteTable, sizeof(PTR_ARRAY_005525a8));
-    PTR_005e9e20 = PTR_ARRAY_005525a8;
+    gptPalTables = PTR_ARRAY_005525a8;
 }
 
 // 1.14d mac: 002dfbe3
@@ -501,7 +501,7 @@ BOOL OGL_ResizeWindow(void * hWindow, int nResolutionMode) {
 // Was named SetColorCombine after its Windows Glide counterpart (Game.exe 005094b0); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002dfc65
 void OGL_SetColorCombine(int nMode) {
-    if (DAT_005525a0 == nMode) {
+    if (gnColorCombineMode == nMode) {
       return;
     }
     if (nMode != 2) {
@@ -522,21 +522,21 @@ void OGL_SetColorCombine(int nMode) {
       glDisable(0xbc0);
     }
 
-    DAT_005525a0 = nMode;
+    gnColorCombineMode = nMode;
 }
 
 // 1.14d mac: 002dfcf5
 void OGL_SetBlendMode(int nBlendMode) {
     GLenum sfactor;
     GLenum dfactor;
-    if (DAT_005525a4 && DAT_005525a4 == nBlendMode) {
+    if (gnBlendMode && gnBlendMode == nBlendMode) {
       return;
     }
 
     switch (nBlendMode) {
       case 1:
         glDisable(0xbe2);
-      DAT_005525a4 = nBlendMode;
+      gnBlendMode = nBlendMode;
       return;
       case 2:
         glEnable(0xbe2);
@@ -555,13 +555,13 @@ void OGL_SetBlendMode(int nBlendMode) {
       break;
       default:
         {
-          DAT_005525a4 = nBlendMode;
+          gnBlendMode = nBlendMode;
           return;
         }
     }
 
     glBlendFunc(sfactor, dfactor);
-    DAT_005525a4 = nBlendMode;
+    gnBlendMode = nBlendMode;
 }
 
 // Sets GL min/mag filter to NEAREST (1) or LINEAR (2).

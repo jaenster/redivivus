@@ -627,7 +627,7 @@ BOOL sSdlGlSetFullscreenMode(int nResolution) {
 
 // Full screen: the desktop's mode reported again, which ends the desktop-fullscreen window.
 BOOL OGL_RestoreDisplayMode() {
-    if (DAT_00552b24 == 1) {
+    if (gbMacFullScreen == 1) {
         ChangeDisplaySettingsA(nullptr, 0);
     }
     return 1;
@@ -635,7 +635,7 @@ BOOL OGL_RestoreDisplayMode() {
 
 // Full screen: the resolution as the reported mode. Windowed: nothing, D2gfx sized the window.
 BOOL OGL_MacCreateSurface(int nResolution) {
-    if (DAT_00552b24 != 1) {
+    if (gbMacFullScreen != 1) {
         return 1;
     }
     return sSdlGlSetFullscreenMode(nResolution);
@@ -644,7 +644,7 @@ BOOL OGL_MacCreateSurface(int nResolution) {
 // The resolution changed (after D2gfx's SetWindowPos): full screen, the new resolution as the
 // reported mode. The Carbon path's failure value is -50 (paramErr).
 short OGL_MacSwapContext(int nResolution, int nColorBits, int nUnused) {
-    if (DAT_00552b24 != 1) {
+    if (gbMacFullScreen != 1) {
         return 0;
     }
     return sSdlGlSetFullscreenMode(nResolution) ? 0 : -50;
@@ -664,7 +664,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     }
     OGL_MacCloseWindow();
 
-    const int nChannelBits = DAT_003ce7ec <= 16 ? 5 : 8;
+    const int nChannelBits = gnMacColorBits <= 16 ? 5 : 8;
     SDL_GL_ResetAttributes();
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
@@ -707,8 +707,8 @@ BOOL OGL_MacOpenWindow(int nResolution) {
                               nDrawableWidth, nDrawableHeight, nScale >= 0 && nScale <= 2 ? kaszScale[nScale] : "?",
                               gtSdlGlScene.hFramebuffer ? "" : " (no framebuffer: linear)");
     // What OGL_MacSetRenderer records for an accelerated renderer, and the open resolution.
-    DAT_00552b20 = 1;
-    DAT_003ce7e8 = nResolution;
+    gbMacRendererFound = 1;
+    gnMacResolutionMode = nResolution;
     return 1;
 }
 
@@ -754,10 +754,10 @@ namespace {
 // Whether the command line holds szArg as a word of its own, in any case.
 bool sSdlGlHasArg(const char * szArg) {
     const char * szLine = GetCommandLineA();
-    const size_t nArg = strlen(szArg);
+    const size_t nArgLength = strlen(szArg);
     for (const char * p = szLine; p && *p; p++) {
-        if ((p == szLine || p[-1] == ' ' || p[-1] == '\t' || p[-1] == '"') && SDL_strncasecmp(p, szArg, nArg) == 0 &&
-            (p[nArg] == '\0' || p[nArg] == ' ' || p[nArg] == '\t' || p[nArg] == '"')) {
+        if ((p == szLine || p[-1] == ' ' || p[-1] == '\t' || p[-1] == '"') && SDL_strncasecmp(p, szArg, nArgLength) == 0 &&
+            (p[nArgLength] == '\0' || p[nArgLength] == ' ' || p[nArgLength] == '\t' || p[nArgLength] == '"')) {
             return true;
         }
     }

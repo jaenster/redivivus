@@ -62,7 +62,7 @@ typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
 // 1.14d mac: 005526cc
-uint8_t DAT_005526cc = 0; D2_GLOBAL_GUARD(DAT_005526cc, "DAT_005526cc");
+uint8_t gbGroundMeshInvalid = 0; D2_GLOBAL_GUARD(gbGroundMeshInvalid, "DAT_005526cc");
 
 namespace D2OpenGL::oglFloorCache {
 
@@ -94,7 +94,7 @@ static __attribute__((used)) D2OGLVertexStrc * PTR_ARRAY_ARRAY_00552a30[5][12] =
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002e07ec
 void OGL_InvalidateGroundMesh() {
-    DAT_005526cc = 1;
+    gbGroundMeshInvalid = 1;
 }
 
 // 1.14d mac: 002e07fe
@@ -103,7 +103,7 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
     uint8_t* pColorTable;
     bool bScaled;
     int nValue;
-    BOOL extraout_EAX;
+    BOOL bUndefinedResult;
     int nCol;
     float* pfRowTexV;
     int nVAdjust;
@@ -120,8 +120,8 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
     float fWidth;
     float fTexV;
     float fTexU;
-    if (DAT_005526cc == '\x01') {
-      DAT_005526cc = '\0';
+    if (gbGroundMeshInvalid == '\x01') {
+      gbGroundMeshInvalid = '\0';
       if (!BOOL_005c8a64) {
         bScaled = false;
         fHeight = 128.0;
@@ -219,7 +219,7 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
     do {
       uint8_t nIntensity;
       nIntensity = pLight[nValue].sLight.nIntensity;
-      pColorTable = PTR_005eabe8;
+      pColorTable = gpIntensityColorTbl;
       pVertex->nRed = pColorTable[(uint32_t)pLight[nValue].sLight.nRed + (uint32_t)nIntensity * 0x100];
       pVertex->nGreen = pColorTable[(uint32_t)pLight[nValue].sLight.nGreen + (uint32_t)nIntensity * 0x100];
       pVertex->nBlue = pColorTable[(uint32_t)pLight[nValue].sLight.nBlue + (uint32_t)nIntensity * 0x100];
@@ -230,7 +230,7 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
       nValue++;
     } while (nValue != (int)(sizeof(D2OGLVertexStrc_ARRAY_ARRAY_005526d0) / sizeof(D2OGLVertexStrc)));
 
-    if (PTR_005e9e14->bLowQuality) {
+    if (gptGfxOptions->bLowQuality) {
       glBegin(6);
       glColor4ubv(&D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][0].nRed);
       glTexCoord2f(D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][0].fU, D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][0].fV);
@@ -245,7 +245,7 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
       glTexCoord2f(D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][0].fU, D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][0].fV);
       glVertex2f(D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][0].fX, D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][0].fY);
       glEnd();
-      return extraout_EAX;
+      return bUndefinedResult;
     }
 
     nStrip = 0;
