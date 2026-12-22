@@ -756,7 +756,7 @@ static BOOL __stdcall sResolveAndLoadModule(void * pRc4Key, uint8_t * pModuleHas
     // Separate locals let the compiler reorder them, so the pieces are one struct.
     struct __frame0_t {
       char szExt[8];
-      int aiStack_14[2];
+      int aFileTime[2];
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 16, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
@@ -779,7 +779,7 @@ static BOOL __stdcall sResolveAndLoadModule(void * pRc4Key, uint8_t * pModuleHas
     } while (nHashByteIndex < 0x10);
 
     Storm::Source::SSTR::SStrCopy(__frame0.szExt, ".mod", 5);
-    bCacheReadSuccess = sgpUnknownSequence ? sgpUnknownSequence->pfnCacheReadData(szModuleHashHex, (FILETIME*)__frame0.aiStack_14, (uint32_t**)&pFileData, (LPDWORD)&nFileSize) : 0;
+    bCacheReadSuccess = sgpUnknownSequence ? sgpUnknownSequence->pfnCacheReadData(szModuleHashHex, (FILETIME*)__frame0.aFileTime, (uint32_t**)&pFileData, (LPDWORD)&nFileSize) : 0;
     if (!bCacheReadSuccess) {
       return 0;
     }
@@ -994,8 +994,8 @@ BOOL __fastcall Init(uint32_t dwModuleParam) {
     return TRUE;
 }
 
-void __fastcall SetGlobalFlag(uint32_t dwParam) {
-    gnDialogDataInitialized = dwParam;
+void __fastcall SetGlobalFlag(uint32_t bInitialized) {
+    gnDialogDataInitialized = bInitialized;
 }
 
 void __fastcall FreeModuleLibraries(D2WardenModuleStrc * pModule) {

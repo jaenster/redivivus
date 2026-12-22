@@ -95,7 +95,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ArmTypeTxt {
 #endif // D2_DEFINED_D2ArmTypeTxt
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 struct D2GfxUtilNodeStrc {
-    /* 0x00 */ uint32_t dwParam;
+    /* 0x00 */ uint32_t dwNodeData;
     /* 0x04 */ int32_t nType;
     /* 0x08 */ int32_t nId;
     /* 0x0C */ struct D2GfxUtilNodeStrc * pNext;
@@ -119,7 +119,7 @@ namespace D2Client::Engine::GfxUtil {
 uint8_t __fastcall GetCompositePaletteIndex(struct D2UnitStrc * pUnit, uint8_t byComponent);
 void __stdcall InitModeTokens();
 // @sourcefile .\ENGINE\GfxUtil.cpp
-void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwParam, uint32_t dwValue1, uint32_t dwValue2, int * pnNodeCount, int * pnBytesAllocated);
+void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwNodeData, uint32_t dwValue1, uint32_t dwValue2, int * pnNodeCount, int * pnBytesAllocated);
 struct D2GfxUtilNodeStrc * __fastcall FindGfxNodeByTypeAndId(struct D2GfxUtilNodeStrc * pNode, int32_t nType, int32_t nId);
 // @sourcefile .\ENGINE\GfxUtil.cpp
 void __fastcall FreeGfxNodeList(struct D2GfxUtilNodeStrc * * ppListHead, int * pnBytesAllocated);

@@ -25,7 +25,7 @@ namespace D2Client::SKILLS::SkillsDru {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 BOOL __fastcall CltStFuncAddAuraToggleOverlay(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Client-side helper for Druid shapeshifted melee skills: spawns nParam1 linear-path missiles of eMissileId at the owner's position toward cursor coordinates. If nParam4 is set, first spawns an extra lead missile and decrements the remaining count. Applies nParam3 animation speed override and optional flags0x40 clear (nParam5). Returns 1 on success, 0 if coords unavailable.
+// Client-side helper for Druid shapeshifted melee skills: spawns nNumMissiles linear-path missiles of eMissileId at the owner's position toward cursor coordinates. If bSpawnLeadMissile is set, first spawns an extra lead missile and decrements the remaining count. Applies nAnimSpeed animation speed override and optional flags0x40 clear (bClearPathFlag0x40). Returns 1 on success, 0 if coords unavailable.
 BOOL __fastcall CltCreateElementalMissiles(struct D2UnitStrc * pUnit, int32_t nNumMissiles, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nAnimSpeed, int32_t bSpawnLeadMissile, int32_t bClearPathFlag0x40);
 BOOL __fastcall CltDoFuncDruFirestorm(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall CltDoFuncDruTwister(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);

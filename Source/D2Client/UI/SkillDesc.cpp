@@ -34,7 +34,7 @@
 
 #ifndef RECON_FPTD_pfnSkillDescWeaponDmgCalc
 #define RECON_FPTD_pfnSkillDescWeaponDmgCalc
-typedef void (__fastcall *pfnSkillDescWeaponDmgCalc)(D2UnitStrc * pUnit, int * pnParam, uint32_t * pnOut1, int32_t * dwParam0, uint32_t dwParam1, int32_t nParam, D2SkillStrc * pSkill, uint32_t dwParam2, D2UnitStrc * pUnit2);
+typedef void (__fastcall *pfnSkillDescWeaponDmgCalc)(D2UnitStrc * pUnit, int * pnMinDamage, uint32_t * pnOut1, int32_t * pnElemType, uint32_t nBonusPct, int32_t nSkillLevel, D2SkillStrc * pSkill, uint32_t dwUnused, D2UnitStrc * pUnit2);
 #endif
 
 static char gnMonsterGroupSizeThreshold[4] = { '+', '%', 'd', '\x00' }; D2_STATIC_GUARD(gnMonsterGroupSizeThreshold, "gnMonsterGroupSizeThreshold");
@@ -452,7 +452,7 @@ static void __stdcall sCalcSkillElemDamage(D2UnitStrc * pUnit, int * pnMinDmgAcc
 static int __stdcall sFormatIntValue(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue) {
     char szBuf[32];
     if (!bPrefixSign || nValue < 0) {
-      /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d", nValue);
+      wsprintfA(szBuf, "%d", nValue);
     } else {
       wsprintfA(szBuf, "+%d", nValue);
     }
@@ -465,7 +465,7 @@ static int __stdcall sFormatIntValue(uint16_t * wszText, int32_t bPrefixSign, in
 static int __stdcall sFormatDecimalValue(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue, int32_t nFraction) {
     char szBuf[32];
     if (!bPrefixSign || nValue < 0) {
-      /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d.%d", nValue, nFraction);
+      wsprintfA(szBuf, "%d.%d", nValue, nFraction);
     } else {
       wsprintfA(szBuf, "+%d.%d", nValue, nFraction);
     }
@@ -508,7 +508,7 @@ static inline uint32_t sFormatDamageRangeWithCalc(int32_t bPrefixSign, int32_t n
     if (nMinVal == nMaxVal) {
       char szBuf[32];
       if (!bPrefixSign || nMinVal < 0) {
-        /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d", nMinVal);
+        wsprintfA(szBuf, "%d", nMinVal);
       } else {
         wsprintfA(szBuf, "+%d", nMinVal);
       }
@@ -555,7 +555,7 @@ static BOOL __stdcall sFormatRangeWithStrings(uint16_t * wszText, uint16_t nStat
 
         try_whole_range:
         if (!nValueFrac) {
-          /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuf, "%d-%d", nRatioInt, nValueInt);
+          wsprintfA(szBuf, "%d-%d", nRatioInt, nValueInt);
           goto append_range_line;
         }
       }
@@ -563,7 +563,7 @@ static BOOL __stdcall sFormatRangeWithStrings(uint16_t * wszText, uint16_t nStat
       goto try_whole_range;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuf, "%d.%d-%d.%d", nRatioInt, nRatioFrac, nValueInt, nValueFrac);
+    wsprintfA(szBuf, "%d.%d-%d.%d", nRatioInt, nRatioFrac, nValueInt, nValueFrac);
     append_range_line:
     D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nStatNameId);
@@ -601,11 +601,11 @@ static int __stdcall sFormatRangeDivided(uint16_t * wszText, uint16_t nMinLabel,
         return 0;
       }
     } else if (!nMaxFrac && !nMinFrac) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuf, "%d-%d", nMaxInt, nMinInt);
+      wsprintfA(szBuf, "%d-%d", nMaxInt, nMinInt);
       goto append_range_line;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuf, "%d.%d-%d.%d", nMaxInt, nMaxFrac, nMinInt, nMinFrac);
+    wsprintfA(szBuf, "%d.%d-%d.%d", nMaxInt, nMaxFrac, nMinInt, nMinFrac);
     append_range_line:
     D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
     if (nMinLabel != 0x1506) {
@@ -750,7 +750,7 @@ static BOOL __stdcall sFormatValueTwoStrings(uint16_t * wszText, uint16_t nLabel
       return 0;
     }
     if (!bPrefixSign || nValue < 0) {
-      /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d", nValue);
+      wsprintfA(szBuf, "%d", nValue);
     } else {
       wsprintfA(szBuf, "+%d", nValue);
     }
@@ -828,7 +828,7 @@ static BOOL __stdcall sFormatMinMaxRange(uint16_t nPrefixLabelId, uint16_t nSuff
     if (bPrefixSign) {
       wsprintfA(szBuf, "+%d-%d", nMinVal, nMaxVal);
     } else {
-      /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d-%d", nMinVal, nMaxVal);
+      wsprintfA(szBuf, "%d-%d", nMinVal, nMaxVal);
     }
 
     D2Lang::toUnicode(wszRangeStr, szBuf, _countof(wszRangeStr));
@@ -865,7 +865,7 @@ static BOOL __stdcall sFormatMinMaxRangeLabelsFirst(uint16_t nPrefixLabelId, uin
     if (bPrefixSign) {
       wsprintfA(szBuf, "+%d-%d", nMinVal, nMaxVal);
     } else {
-      /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d-%d", nMinVal, nMaxVal);
+      wsprintfA(szBuf, "%d-%d", nMinVal, nMaxVal);
     }
 
     D2Lang::toUnicode(wszRangeStr, szBuf, _countof(wszRangeStr));
@@ -896,7 +896,7 @@ static int __stdcall sFormatDamageMinMax(uint16_t nLabelId, uint16_t * wszText, 
     if (bPrefixSign) {
       wsprintfA(szMinMaxA, "+%d-%d", nMinDmg, nMaxDmg);
     } else {
-      /* LPCSTR param_2 for wsprintfA */ wsprintfA(szMinMaxA, "%d-%d", nMinDmg, nMaxDmg);
+      wsprintfA(szMinMaxA, "%d-%d", nMinDmg, nMaxDmg);
     }
 
     D2Lang::toUnicode(wszMinMaxW, szMinMaxA, _countof(wszMinMaxW));
@@ -1023,7 +1023,7 @@ static int __stdcall sFormatSkillCalcValue(int32_t nCalcValue, uint16_t * wszTex
     uint16_t* pszStrClose = D2Lang::StrTable::strtable::GetLocaleString(0x5305);
     uint16_t* pszStrSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
     memset(wszValueW, 0, sizeof(wszValueW));
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szValueA, "%d", nCalcValue);
+    wsprintfA(szValueA, "%d", nCalcValue);
     D2Lang::toUnicode(wszValueW, szValueA, 0x20);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pszStrOpen);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueW);
@@ -1387,7 +1387,7 @@ static BOOL __stdcall sCalcAttackRateBonus(int * pnAttackRate, int32_t * pnColor
 }
 
 // 1.14d mac: 000e74af
-void __fastcall CalcAttackRateForWeapon(D2UnitStrc * pUnit, int * pnAttackRate, uint32_t * pnColor, int32_t * pnValue, uint32_t dwParam1, int32_t nSkillLevel, D2SkillStrc * pSkill, uint32_t dwParam2, D2UnitStrc * pUnit2) {
+void __fastcall CalcAttackRateForWeapon(D2UnitStrc * pUnit, int * pnAttackRate, uint32_t * pnColor, int32_t * pnValue, uint32_t dwUnused, int32_t nSkillLevel, D2SkillStrc * pSkill, uint32_t dwUnused2, D2UnitStrc * pUnit2) {
     sCalcAttackRateBonus(pnAttackRate, (int32_t*)pnColor, nSkillLevel, pSkill, pUnit2, pUnit);
 }
 
@@ -1599,8 +1599,8 @@ static D2UnitStrc * sGetSecondaryWeapon(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 000e72e3
-static BOOL __stdcall sCalcDualWieldDamage(D2UnitStrc * pUnit2, int32_t * pdwParam1, int32_t * pdwParam2, int32_t * dwParam1, int32_t * pdwParam3, int32_t * pdwParam4, int32_t * dwParam2, D2SkillStrc * pSkill, pfnSkillDescWeaponDmgCalc pfnCalcWeaponDmg, int32_t dwParam3, int32_t nSkillLevel) {
-    int32_t nParam = nSkillLevel;
+static BOOL __stdcall sCalcDualWieldDamage(D2UnitStrc * pUnit2, int32_t * pnSecondaryDamage, int32_t * pnSecondaryColor, int32_t * pnSecondaryValue, int32_t * pnPrimaryDamage, int32_t * pnPrimaryColor, int32_t * pnPrimaryValue, D2SkillStrc * pSkill, pfnSkillDescWeaponDmgCalc pfnCalcWeaponDmg, int32_t nBonusPct, int32_t nSkillLevel) {
+    int32_t nWeaponSkillLevel = nSkillLevel;
     D2UnitStrc* pUnit;
     D2InventoryStrc* pInventory = pUnit2->pInventory;
     if (!pInventory) {
@@ -1618,18 +1618,18 @@ static BOOL __stdcall sCalcDualWieldDamage(D2UnitStrc * pUnit2, int32_t * pdwPar
     if (pUnit && pLeftWeapon) {
       pWeapon = sGetPrimaryWeapon(pUnit2);
       if (pWeapon) {
-        (*pfnCalcWeaponDmg)(pUnit2, pdwParam3, (uint32_t*)pdwParam4, dwParam2, dwParam3, nParam, pSkill, 0, pWeapon);
+        (*pfnCalcWeaponDmg)(pUnit2, pnPrimaryDamage, (uint32_t*)pnPrimaryColor, pnPrimaryValue, nBonusPct, nWeaponSkillLevel, pSkill, 0, pWeapon);
       } else {
-        *pdwParam3 = 0;
-        *pdwParam4 = 0;
+        *pnPrimaryDamage = 0;
+        *pnPrimaryColor = 0;
       }
 
       pWeapon = sGetSecondaryWeapon(pUnit2);
       if (pWeapon) {
-        (*pfnCalcWeaponDmg)(pUnit2, pdwParam1, (uint32_t*)pdwParam2, dwParam1, dwParam3, nParam, pSkill, 0, pWeapon);
+        (*pfnCalcWeaponDmg)(pUnit2, pnSecondaryDamage, (uint32_t*)pnSecondaryColor, pnSecondaryValue, nBonusPct, nWeaponSkillLevel, pSkill, 0, pWeapon);
       } else {
-        *pdwParam1 = 0;
-        *pdwParam2 = 0;
+        *pnSecondaryDamage = 0;
+        *pnSecondaryColor = 0;
       }
     } else {
       pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
@@ -1637,7 +1637,7 @@ static BOOL __stdcall sCalcDualWieldDamage(D2UnitStrc * pUnit2, int32_t * pdwPar
         D2Common::Stats::StatsEx::SetItemStatActive(pUnit2, pWeapon, 1);
       }
 
-      (*pfnCalcWeaponDmg)(pUnit2, pdwParam1, (uint32_t*)pdwParam2, dwParam1, dwParam3, nParam, pSkill, 0, nullptr);
+      (*pfnCalcWeaponDmg)(pUnit2, pnSecondaryDamage, (uint32_t*)pnSecondaryColor, pnSecondaryValue, nBonusPct, nWeaponSkillLevel, pSkill, 0, nullptr);
     }
 
     return TRUE;
@@ -1654,8 +1654,8 @@ static BOOL __stdcall sCalcDualWieldDamage(D2UnitStrc * pUnit2, int32_t * pdwPar
 
 
 
-static void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * pnValue, D2UnitStrc * pUnit, int32_t * pdwParam1, int32_t * pdwParam2, int32_t * pdwParam3, int32_t pUnit2) {
-    sCalcDualWieldDamage(pUnit, pdwParam1, pdwParam2, nullptr, pdwParam3, pnValue, nullptr, pSkill, CalcAttackRateForWeapon, 0, pUnit2);
+static void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * pnValue, D2UnitStrc * pUnit, int32_t * pnSecondaryDamage, int32_t * pnSecondaryColor, int32_t * pnPrimaryDamage, int32_t pUnit2) {
+    sCalcDualWieldDamage(pUnit, pnSecondaryDamage, pnSecondaryColor, nullptr, pnPrimaryDamage, pnValue, nullptr, pSkill, CalcAttackRateForWeapon, 0, pUnit2);
 }
 
 // 1.14d mac: 000e545f
@@ -1790,7 +1790,7 @@ static void __stdcall sDrawSingleNumber(int32_t nColorIdx, int32_t nScreenX, int
       wszNumTextW16[iFill] = L'\0';
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szNumTextA, "%d", nValue);
+    wsprintfA(szNumTextA, "%d", nValue);
     D2Lang::toUnicode(wszNumTextW16, szNumTextA, _countof(wszNumTextW16));
     if (nValue < 1000) {
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
@@ -2058,7 +2058,7 @@ void __fastcall DrawSkillDmgBasic(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Sk
 }
 
 // 1.14d mac: 000e88e0
-void __fastcall CalcAuraDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pElemType, int32_t nAuraBonusPct, uint32_t dwParam1, D2SkillStrc * pSkill, uint32_t dwParam2, D2UnitStrc * pUnit2) {
+void __fastcall CalcAuraDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pElemType, int32_t nAuraBonusPct, uint32_t dwUnused, D2SkillStrc * pSkill, uint32_t dwUnused2, D2UnitStrc * pUnit2) {
     *pnMinDamage = 0;
     *pnMaxDamage = 0;
     if (!pSkill) {
@@ -2830,9 +2830,9 @@ static inline BOOL __stdcall sDamgeTypeToText(uint16_t * wszText, int32_t nMinDa
       }
     }
     if ((nMinDamage || nMaxDamage) && nMinDamage != nMaxDamage) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormattedA, "%d-%d", nMinDamage, nMaxDamage);
+      wsprintfA(szFormattedA, "%d-%d", nMinDamage, nMaxDamage);
     } else {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormattedA, "%d", nMinDamage);
+      wsprintfA(szFormattedA, "%d", nMinDamage);
     }
 
     D2Lang::toUnicode(wszNumBuf, szFormattedA, _countof(wszNumBuf));
@@ -2922,11 +2922,11 @@ static int __stdcall sFormatMissileDamage(uint16_t wDmgTypeStringId, uint16_t * 
         return 0;
       }
     } else if (nMinDamage == nMaxDamage) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormattedA, "%d", nMinDamage);
+      wsprintfA(szFormattedA, "%d", nMinDamage);
       goto append_damage_line;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormattedA, "%d-%d", nMinDamage, nMaxDamage);
+    wsprintfA(szFormattedA, "%d-%d", nMinDamage, nMaxDamage);
     append_damage_line:
     D2Lang::toUnicode(wszNumBuf, szFormattedA, _countof(wszNumBuf));
     uint16_t* pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x10e2);
@@ -3113,7 +3113,7 @@ static BOOL __stdcall sDescLineDecimalLabel(uint16_t * wszText, uint16_t wLabelS
       D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
       pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(4000);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szNumBuf, "%d", nSecondValue);
+      wsprintfA(szNumBuf, "%d", nSecondValue);
       D2Lang::toUnicode(wszNumBuf, szNumBuf, _countof(wszNumBuf));
       D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
       pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
@@ -4446,7 +4446,7 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
 }
 
 // 1.14d mac: 000e65d2
-void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nParam1, int32_t nScreenX, int32_t nScreenY) {
+void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nColor, int32_t nScreenX, int32_t nScreenY) {
     uint16_t wszTooltipBuf[1024];
     char szLevelBuf[32];
     int nTooltipWidth;
@@ -4473,7 +4473,7 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
     D2Lang::Unicode::UNISYS::strcpy(wszTooltipBuf, pWszLocale);
     BOOL bAnyDescLine = FALSE;
     for (int i = 0; i < 10; i++) {
-      if (ProcessDescLine(pUnit, wszTooltipBuf, pSkillsTxt, eSkill, nSkillLevel, nCalcIndex, i, nParam1)) {
+      if (ProcessDescLine(pUnit, wszTooltipBuf, pSkillsTxt, eSkill, nSkillLevel, nCalcIndex, i, nColor)) {
         bAnyDescLine = TRUE;
       }
     }
@@ -4533,7 +4533,7 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
     pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
     D2Win::Src::D2WinFont::TextCalcTextDimensions(wszTooltipBuf, &nTooltipWidth, &nTooltipHeight);
-    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, nParam1, 0);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, nColor, 0);
 }
 
 static void * keep_004e7480 = (0 ? (FormatIntOrDecimal(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);

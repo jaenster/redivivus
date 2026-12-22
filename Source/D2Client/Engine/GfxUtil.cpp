@@ -317,7 +317,7 @@ static void __stdcall sSetMissileCelFile(D2GfxDataStrc * pGfxData, D2UnitStrc * 
 }
 
 // @sourcefile .\ENGINE\GfxUtil.cpp
-void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwParam, uint32_t dwValue1, uint32_t dwValue2, int * pnNodeCount, int * pnBytesAllocated) {
+void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwNodeData, uint32_t dwValue1, uint32_t dwValue2, int * pnNodeCount, int * pnBytesAllocated) {
     D2GfxUtilNodeStrc* pNode = (D2GfxUtilNodeStrc*)D2_ALLOC_AT(sizeof(D2GfxUtilNodeStrc), ".\\ENGINE\\GfxUtil.cpp", 0x80);
     if (!pNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
@@ -326,7 +326,7 @@ void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwParam, uint32_t dwV
 
     *pnBytesAllocated += sizeof(D2GfxUtilNodeStrc);
     memset(pNode, 0, sizeof(D2GfxUtilNodeStrc));
-    pNode->dwParam = dwParam;
+    pNode->dwNodeData = dwNodeData;
     pNode->nType = (int32_t)dwValue1;
     pNode->nId = (int32_t)dwValue2;
     pNode->pNext = (D2GfxUtilNodeStrc*)*ppListHead;

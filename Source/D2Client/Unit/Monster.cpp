@@ -566,7 +566,7 @@ static void sInitSpecialMonster(D2UnitStrc * pUnit, int32_t nClassId) {
 
 // Returns the catapult's facing direction if pUnit2 is a Catapult (BaseId 0x12a), is within collision distance 2 of pUnit, and pUnit is positioned exactly 3*composite-sprite-dims ahead in the catapult's facing direction. Returns 0 if any condition fails, indicating pUnit is not at the valid firing position.
 // 1.14d mac: 00118b32
-uint32_t __fastcall CheckCatapultFiringPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t dwParam1, uint32_t dwParam2) {
+uint32_t __fastcall CheckCatapultFiringPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t dwUnused, uint32_t dwUnused2) {
     if (D2Common::Units::GetTypeInline(pUnit2) != UNIT_MONSTER) {
       return 0;
     }
@@ -595,7 +595,7 @@ uint32_t __fastcall CheckCatapultFiringPosition(D2UnitStrc * pUnit, D2UnitStrc *
     return 0;
 }
 
-// Core initialization of a freshly allocated monster unit from its MonStats/MonStats2 record. Validates nClassId against the MonStats table, allocates the unit stat list and sets base stats: level (per-difficulty from TreasureClass area), attackrate, velocity%, animrate, and the six per-difficulty resistances (dmg/magic/fire/light/cold/poison), then applies difficulty scaling and base maxhp/hitpoints. Allocates the dynamic path (room nParam1, mode/coords from params) and sets velocity. Creates a player inventory for NPCs/interactables (or special class ids). Sets the update flag (nParam2). For dead/no-deadCol monsters removes collision, shrinks width and switches to corpse collision. Randomizes start gfx frame; sets targetable/shadow/valid-target/can-be-attacked unit flags from MonStats2 isSel/shadow/isAtt. Sets monstats type, special-monster init, light map, creates skill list, applies unique modifiers, then adds the monster's up to 8 skills (level += difficulty MonsterSkillBonus) with their modes. Finally computes an initial facing direction (random or special-case per base/class id, e.g. catapult firing position) and sets the path direction. nParam1=room ptr, pSkillIdPtr/nOverrideMode feed path alloc.
+// Core initialization of a freshly allocated monster unit from its MonStats/MonStats2 record. Validates nClassId against the MonStats table, allocates the unit stat list and sets base stats: level (per-difficulty from TreasureClass area), attackrate, velocity%, animrate, and the six per-difficulty resistances (dmg/magic/fire/light/cold/poison), then applies difficulty scaling and base maxhp/hitpoints. Allocates the dynamic path (room pRoom, mode/coords from params) and sets velocity. Creates a player inventory for NPCs/interactables (or special class ids). Sets the update flag. For dead/no-deadCol monsters removes collision, shrinks width and switches to corpse collision. Randomizes start gfx frame; sets targetable/shadow/valid-target/can-be-attacked unit flags from MonStats2 isSel/shadow/isAtt. Sets monstats type, special-monster init, light map, creates skill list, applies unique modifiers, then adds the monster's up to 8 skills (level += difficulty MonsterSkillBonus) with their modes. Finally computes an initial facing direction (random or special-case per base/class id, e.g. catapult firing position) and sets the path direction. pRoom=room ptr, pSkillIdPtr/nOverrideMode feed path alloc.
 // 1.14d mac: 001181ee
 void __fastcall InitMonsterUnit(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nOverrideMode, int32_t nY, int32_t nClassId, uint32_t nAnimMode) {
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
@@ -1643,7 +1643,7 @@ static inline uint32_t MONSTER_HasTypeFlag1(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Central per-monster state/mode message dispatcher. Given a message type nParam (0..0x1d), a monster D2UnitStrc, and a server message handle, transitions the monster's path/anim mode: walk/run/move-to (0,1,4,5,etc.), got-hit (6,0x13), death (8) and dying/corpse (9), sequence/skill start (0x14,0x15,0x16), town-walk (0x12), etc. Restores collision and resets the 0x2000 path flag, sets target unit by type/GUID, calculates paths, applies per-classId special cases (unique death overlays/missiles/sounds, burrow transitions, special facing) keyed on the monster's base MonStats id, and updates UNITFLAG targetable/shadow/nodraw flags. Halts via Fog ErrorManager when a required pMessage is null. Tail applies velocity-percent stat changes and dispatches unique-mod walk callbacks. __fastcall (nParam in ECX, pUnit in EDX).
+// Central per-monster state/mode message dispatcher. Given a message type nMessageType (0..0x1d), a monster D2UnitStrc, and a server message handle, transitions the monster's path/anim mode: walk/run/move-to (0,1,4,5,etc.), got-hit (6,0x13), death (8) and dying/corpse (9), sequence/skill start (0x14,0x15,0x16), town-walk (0x12), etc. Restores collision and resets the 0x2000 path flag, sets target unit by type/GUID, calculates paths, applies per-classId special cases (unique death overlays/missiles/sounds, burrow transitions, special facing) keyed on the monster's base MonStats id, and updates UNITFLAG targetable/shadow/nodraw flags. Halts via Fog ErrorManager when a required pMessage is null. Tail applies velocity-percent stat changes and dispatches unique-mod walk callbacks. __fastcall (nMessageType in ECX, pUnit in EDX).
 // 1.14d mac: 0011948c
 void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2ServerMessageHandleStrc * pMessage) {
     int32_t nMonId;
@@ -2318,15 +2318,15 @@ D2UnitStrc * __fastcall FindOwnerPlayer(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-uint32_t __fastcall NpcmenuParseSpeechData(D2UnitStrc * pUnit, uint8_t * pParam, int * pnSpeechResult) {
-    *pParam = 1;
+uint32_t __fastcall NpcmenuParseSpeechData(D2UnitStrc * pUnit, uint8_t * pbNoSpeech, int * pnSpeechResult) {
+    *pbNoSpeech = 1;
     *pnSpeechResult = -1;
     if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       int nSpeechId;
       nSpeechId = pUnit->pUnitData.pUnitDataMonster->nOwnerGUID;
       if (nSpeechId != -1) {
         *pnSpeechResult = nSpeechId;
-        *pParam = 0;
+        *pbNoSpeech = 0;
         return 1;
       }
     }
@@ -2433,7 +2433,7 @@ void __fastcall CMonstersSetSpawnerMonsterClass(D2SCmdSetSpawnerMonsterStrc * pP
     pMonsterUnit->pUnitData.pUnitDataMonster->nNecroPetGUID = nNecroPetGUID;
 }
 
-// Client-side monster animation tick / end-of-cycle event dispatcher. Fires MonsterMessage(9) when SplEndDeath is set and both target coords are zero at the end of the frame cycle. Then switches on mode (nParam+4): advances the frame, clears collision/size, sets a path-point flag, or resets size to 0x100 depending on mode 0-3.
+// Client-side monster animation tick / end-of-cycle event dispatcher. Fires MonsterMessage(9) when SplEndDeath is set and both target coords are zero at the end of the frame cycle. Then switches on mode (pAnimModeEntry+4): advances the frame, clears collision/size, sets a path-point flag, or resets size to 0x100 depending on mode 0-3.
 // 1.14d mac: 00119363
 uint32_t __fastcall UpdateMonsterAnimByMode(D2UnitStrc * pUnit, D2ClientMonAnimModeEntryStrc * pAnimModeEntry) {
     if (!pUnit) {

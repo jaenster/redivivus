@@ -25,7 +25,7 @@ struct D2ColorInfo2 {
     D2ColorInfo2() = default;
     D2ColorInfo2(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    D2ColorInfo2(char a0, char a1, char a2, char a3) : nIntensity(a0), nBlue(a1), nGreen(a2), nRed(a3) {}
+    D2ColorInfo2(char nIntensity, char nBlue, char nGreen, char nRed) : nIntensity(nIntensity), nBlue(nBlue), nGreen(nGreen), nRed(nRed) {}
 
     /* 0x00 */ char nIntensity;
     /* 0x01 */ char nBlue;

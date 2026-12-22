@@ -516,7 +516,7 @@ BOOL __stdcall LoaderRunInsertDiscPopup() {
 }
 
 // 1.14d mac: 000aacf7
-uint32_t __stdcall LoaderPopupGameLoopCallback(uint32_t dwArg1) {
+uint32_t __stdcall LoaderPopupGameLoopCallback(uint32_t nUnused) {
     GAME::Msg::SendPing();
     LoaderDrawConnectionLostScreen(1);
     Sound::SoundHdr::DrawAfterDraw();

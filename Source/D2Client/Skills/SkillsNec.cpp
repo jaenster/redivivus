@@ -95,7 +95,7 @@ BOOL __fastcall CltDoFuncNecCurseCenterStreamMissile(D2UnitStrc * pUnit, eD2Skil
     return 0;
 }
 
-// Client-side: spawns a single Bone Wall/Prison missile segment at the correct orientation. Gets target coords via GetCooordinates, computes delta from caster to target and distance, calculates a normalized direction for the wall segment. Fills D2SkillArgStrc with the given eMissileId, eSkill, nParam (as nToHit), nFlags=3, and perpendicular velocity components. After MakeMissile, sets the missile's facing via SetNewDirection to point toward the target. Returns 1 on success, 0 if coords unavailable or missile allocation failed.
+// Client-side: spawns a single Bone Wall/Prison missile segment at the correct orientation. Gets target coords via GetCooordinates, computes delta from caster to target and distance, calculates a normalized direction for the wall segment. Fills D2SkillArgStrc with the given eMissileId, eSkill, nSkillLevel (as nToHit), nFlags=3, and perpendicular velocity components. After MakeMissile, sets the missile's facing via SetNewDirection to point toward the target. Returns 1 on success, 0 if coords unavailable or missile allocation failed.
 static uint32_t __stdcall sCltSetBoneWallGfx(eD2Skills eSkill, int32_t nSkillLevel, eMissilesId eMissileId, D2UnitStrc * pUnit) {
     D2SkillArgStrc sSkillArg;
     int nTargetY;
@@ -286,7 +286,7 @@ BOOL __fastcall CltStFuncCheckSelectableCorpseSetParams(D2UnitStrc * pUnit, eD2S
     return 1;
 }
 
-// Client-side missile creation for the Necromancer Teeth skill. Validates the skill and its cltmissilea against the missiles table and the target coords/monster (TXT_MonStats2 of nParam2), sets the unit's SKSRVDOFUNC flag, and builds a D2SkillArgStrc with seed-jittered spawn position. Emits a scatter of teeth missiles sized by the target's body size (isSmall/large), optionally swapping to the missile's SubMissile1/2 for larger targets, then fires the skill's cltmissileb/cltmissilec follow-up missiles and plays the skill target sound. Returns 1 on success, 0 if validation fails.
+// Client-side missile creation for the Necromancer Teeth skill. Validates the skill and its cltmissilea against the missiles table and the target coords/monster (TXT_MonStats2 of nTargetClassId), sets the unit's SKSRVDOFUNC flag, and builds a D2SkillArgStrc with seed-jittered spawn position. Emits a scatter of teeth missiles sized by the target's body size (isSmall/large), optionally swapping to the missile's SubMissile1/2 for larger targets, then fires the skill's cltmissileb/cltmissilec follow-up missiles and plays the skill target sound. Returns 1 on success, 0 if validation fails.
 // 1.14d mac: 0009049f
 int __fastcall CltCreateTeethMissiles(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t nTargetX, int32_t nTargetY, int32_t nTargetClassId) {
     D2SkillArgStrc sSkillArg;

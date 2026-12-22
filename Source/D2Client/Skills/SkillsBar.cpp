@@ -245,7 +245,7 @@ BOOL __fastcall CltDoFuncBarGrimWard(D2UnitStrc * pUnit, eD2Skills eSkill, int32
     return 0;
 }
 
-// Resolves a valid teleport/move-skill landing tile for pUnit toward the requested destination (*pnParam1,*pnParam2). Clamps the destination to the skill's aurarangecalc max range, then probes up to 3 candidate tiles (the clamped point and two offsets), each requiring: a free collision coordinate in the room/neighbors, no blocking collision, line-of-sight from the unit, and distance within range. On success writes the accepted tile back into *pnParam1/*pnParam2 and returns 1. On failure plays the player's "cannot move there" sound (0x13) and returns 0. eSkill passed in EAX.
+// Resolves a valid teleport/move-skill landing tile for pUnit toward the requested destination (*pnDestX,*pnDestY). Clamps the destination to the skill's aurarangecalc max range, then probes up to 3 candidate tiles (the clamped point and two offsets), each requiring: a free collision coordinate in the room/neighbors, no blocking collision, line-of-sight from the unit, and distance within range. On success writes the accepted tile back into *pnDestX/*pnDestY and returns 1. On failure plays the player's "cannot move there" sound (0x13) and returns 0. eSkill passed in EAX.
 static BOOL __stdcall sCheckTeleportDestination(D2UnitStrc * pUnit, int32_t nSkillLevel, int * pnDestX, int * pnDestY, eD2Skills eSkill) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
@@ -470,31 +470,31 @@ void __fastcall CreateLeapArcParticle(D2UnitStrc * pUnit, D2SkillStrc * pSkill) 
       return;
     }
 
-    int32_t nParam1 = D2Common::Skills::GetParam1(pSkill);
+    int32_t nTargetXOrDistance = D2Common::Skills::GetParam1(pSkill);
     int32_t nDestY = D2Common::Skills::GetParam2(pSkill);
     int32_t nVelocity = D2Common::PATH::DynamicPath::GetVelocity(pDynamicPath) >> 8;
     if (!nVelocity) {
       return;
     }
 
-    nParam1 = D2Common::Collision::GetDistanceToXY(pUnit, nParam1, nDestY);
-    if (nParam1 < 1) {
-      nParam1 = 1;
+    nTargetXOrDistance = D2Common::Collision::GetDistanceToXY(pUnit, nTargetXOrDistance, nDestY);
+    if (nTargetXOrDistance < 1) {
+      nTargetXOrDistance = 1;
     }
 
-    int32_t nLeapFrames = (nParam1 << 0x10) / (nVelocity << 0xc);
+    int32_t nLeapFrames = (nTargetXOrDistance << 0x10) / (nVelocity << 0xc);
     if (nLeapFrames > 1) {
       nLeapFrames--;
     }
 
     int nArcOffsetZ;
     for (nArcOffsetZ = 0; nArcOffsetZ < 1; nArcOffsetZ++) {
-      if (nParam1 < gaLeapArcParticleOffsetZ[nArcOffsetZ].nMaxDist) {
+      if (nTargetXOrDistance < gaLeapArcParticleOffsetZ[nArcOffsetZ].nMaxDist) {
         break;
       }
     }
 
-    nArcOffsetZ = gaLeapArcParticleOffsetZ[nArcOffsetZ].nSlope * nParam1 + gaLeapArcParticleOffsetZ[nArcOffsetZ].nIntercept;
+    nArcOffsetZ = gaLeapArcParticleOffsetZ[nArcOffsetZ].nSlope * nTargetXOrDistance + gaLeapArcParticleOffsetZ[nArcOffsetZ].nIntercept;
     if (nArcOffsetZ < 500) {
       nArcOffsetZ = 500;
     }

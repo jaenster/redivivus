@@ -150,7 +150,7 @@ D2MonTypeTxt * __fastcall GetMonTypeLine(int32_t nMonType) {
     return D2Common::ITEMS::Items::sgptDataTable->pTxtMonType;
 }
 
-void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize, int32_t nStatListFlags, uint32_t nParam2) {
+void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize, int32_t nStatListFlags, uint32_t nStatId) {
     D2StatStrc anStatValues[128];
     uint16_t wString2[128];
     uint16_t wString1[128];
@@ -168,7 +168,7 @@ void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32
     uint16_t* wszToSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xfa3);
     uint16_t* wszText2 = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
 
-    const int32_t nStatCount = D2Common::Stats::StatsEx::GetItemStatBonusValues(pUnit, nParam2, anStatValues, 0x80);
+    const int32_t nStatCount = D2Common::Stats::StatsEx::GetItemStatBonusValues(pUnit, nStatId, anStatValues, 0x80);
     for (int i = 0; i < nStatCount; i++) {
       wString2[0] = L'\0';
       wString1[0] = L'\0';
@@ -202,7 +202,7 @@ void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32
       D2Lang::Unicode::UNISYS::toUnicode(wString2, wszText2);
       D2Lang::Unicode::UNISYS::toUnicode(wString2, wszStatName);
 
-      if (nParam2 == 0x6b) {
+      if (nStatId == 0x6b) {
         D2Lang::Unicode::UNISYS::toUnicode(wString2, wszText2);
         int nCharClass = 7;
         if (D2Common::Skills::GetCharClassFromSkillIdValidated(nSkillId, &nCharClass)) {

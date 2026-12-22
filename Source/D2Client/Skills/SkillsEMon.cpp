@@ -333,7 +333,7 @@ BOOL __fastcall CltDoFuncEMonOffsetParticleMissile(D2UnitStrc * pUnit, eD2Skills
     return 1;
 }
 
-// Client-side visual effect for revive skills: spawns nParam2 decorative missiles around the caster unit using a circular offset table (gnSkillGfxReviveTableOffset1/2, 8 entries). Each missile uses SetMissilePathLinear as its path function. No damage or server interaction; purely cosmetic revive ring effect.
+// Client-side visual effect for revive skills: spawns nMissileCount decorative missiles around the caster unit using a circular offset table (gnSkillGfxReviveTableOffset1/2, 8 entries). Each missile uses SetMissilePathLinear as its path function. No damage or server interaction; purely cosmetic revive ring effect.
 static int __stdcall sCltSetReviveGfx(eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, D2UnitStrc * pUnit, int32_t nMissileCount) {
     // Static local variables (originally global data)
     static int gnSkillGfxReviveTableOffset2[8] = { 0x0, 0x0, 0x1, -0x1, 0x1, -0x1, -0x1, 0x1 }; D2_STATIC_GUARD(gnSkillGfxReviveTableOffset2, "D2Client::SKILLS::SkillsEMon::sCltSetReviveGfx::gnSkillGfxReviveTableOffset2");
@@ -368,7 +368,7 @@ static int __stdcall sCltSetReviveGfx(eMissilesId eMissileId, eD2Skills eSkill, 
     return 1;
 }
 
-// Client-side helper: creates a missile at the unit's current map position (reads X/Y from static or dynamic path), inherits the unit's facing direction, and clears the path's 0x40 flag. If nParam is non-zero, marks the missile dead immediately (used for visual-only effects). Returns TRUE on success.
+// Client-side helper: creates a missile at the unit's current map position (reads X/Y from static or dynamic path), inherits the unit's facing direction, and clears the path's 0x40 flag. If bSetDead is non-zero, marks the missile dead immediately (used for visual-only effects). Returns TRUE on success.
 // 1.14d mac: 0008b3c1
 static BOOL __stdcall sCltCreateMissileAtUnit(eMissilesId neMissilesId, eD2Skills eSkill, int32_t nSkillLevel, int32_t bSetDead, D2UnitStrc * pUnit) {
     int nY;

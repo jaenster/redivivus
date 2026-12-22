@@ -26,7 +26,7 @@ struct D2CoordUnsignedStrc {
     D2CoordUnsignedStrc() = default;
     D2CoordUnsignedStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2CoordUnsignedStrc(uint32_t a0, uint32_t a1) : nX(a0), nY(a1) {}
+    D2CoordUnsignedStrc(uint32_t nX, uint32_t nY) : nX(nX), nY(nY) {}
 
     /* 0x00 */ uint32_t nX;
     /* 0x04 */ uint32_t nY;

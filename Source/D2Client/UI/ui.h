@@ -28,7 +28,7 @@ struct _CONTEXT;
 #endif // _WIN32
 #ifndef RECON_FPTD_fnD2InitUIFlagFunction
 #define RECON_FPTD_fnD2InitUIFlagFunction
-typedef void (__stdcall *fnD2InitUIFlagFunction)(struct D2UIMouseMsgStrc * param_1);
+typedef void (__stdcall *fnD2InitUIFlagFunction)(struct D2UIMouseMsgStrc * pMouseMsg);
 #endif
 
 // Data types
@@ -108,27 +108,27 @@ void __stdcall ControlConfigCalcColumnBounds();
 void __stdcall DrawConfigControlsMenu();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void * __fastcall MoveArgumentToEAX2(void * pParam);
-void * __fastcall MoveArgumentToEAX3(void * pParam);
-void * __fastcall MoveArgumentToEAX4(void * pParam);
-void * __fastcall MoveArgumentToEAX5(void * pParam);
-void * __fastcall MoveArgumentToEAX6(void * pParam);
-void * __fastcall MoveArgumentToEAX7(void * pParam);
-void * __fastcall MoveArgumentToEAX8(void * pParam);
-void * __fastcall MoveArgumentToEAX9(void * pParam);
-void * __fastcall MoveArgumentToEAX10(void * pParam);
-void * __fastcall MoveArgumentToEAX11(void * pParam);
-void * __fastcall MoveArgumentToEAX12(void * pParam);
-void * __fastcall MoveArgumentToEAX13(void * pParam);
-void * __fastcall MoveArgumentToEAX14(void * pParam);
-void * __fastcall MoveArgumentToEAX15(void * pParam);
-void * __fastcall MoveArgumentToEAX16(void * pParam);
-void * __fastcall MoveArgumentToEAX17(void * pParam);
+void * __fastcall MoveArgumentToEAX2(void * pValue);
+void * __fastcall MoveArgumentToEAX3(void * pValue);
+void * __fastcall MoveArgumentToEAX4(void * pValue);
+void * __fastcall MoveArgumentToEAX5(void * pValue);
+void * __fastcall MoveArgumentToEAX6(void * pValue);
+void * __fastcall MoveArgumentToEAX7(void * pValue);
+void * __fastcall MoveArgumentToEAX8(void * pValue);
+void * __fastcall MoveArgumentToEAX9(void * pValue);
+void * __fastcall MoveArgumentToEAX10(void * pValue);
+void * __fastcall MoveArgumentToEAX11(void * pValue);
+void * __fastcall MoveArgumentToEAX12(void * pValue);
+void * __fastcall MoveArgumentToEAX13(void * pValue);
+void * __fastcall MoveArgumentToEAX14(void * pValue);
+void * __fastcall MoveArgumentToEAX15(void * pValue);
+void * __fastcall MoveArgumentToEAX16(void * pValue);
+void * __fastcall MoveArgumentToEAX17(void * pValue);
 int Unknown5();
 void __stdcall InputClearChatMessages(struct D2UIMouseMsgStrc * pMsg);
 struct DC6 * __fastcall ArchiveLoadOverlayImageUsedInGame(char * pFilename);
 void __stdcall InitGlobalsWithColors();
-void * __fastcall MoveArgumentToEAX(void * pParam);
+void * __fastcall MoveArgumentToEAX(void * pValue);
 void __fastcall TranslateWideCharacterLookup(uint16_t * wszText);
 uint16_t * __fastcall AppendAsWideChar(uint16_t * wszText, int nColor);
 uint16_t * __fastcall AppendColorCodeToString(uint16_t * wszText, int nColor);
@@ -202,9 +202,9 @@ void __fastcall SetUiFlagInit(eD2UIvars eUIVar);
 void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel);
 DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DWORD bAdjustMouse);
 BOOL __fastcall CloseActivePanels(int32_t bForceAutomap, int32_t bAdjustMouse);
-void * __fastcall MoveArgumentToEAX18(void * pParam);
+void * __fastcall MoveArgumentToEAX18(void * pValue);
 void __stdcall Unknown3();
-void __fastcall Unknown4(int32_t nArg1, int32_t nArg2);
+void __fastcall Unknown4(int32_t nUnused, int32_t nUnused2);
 void __stdcall ToggleHelpScreen();
 void __stdcall ToggleBeltRows();
 int __stdcall InvIsCurrentInventoryPage1Or2();

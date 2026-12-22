@@ -62,17 +62,17 @@ void __fastcall CycleSoundMixerModeForEaxItem(D2EscMenuItemStrc * pItem, D2UIMou
     CycleSoundMixerMode();
 }
 
-float __stdcall CalcAngle1(float fParam1, float fParam2) {
-    return fParam1 > fParam2 ? fParam1 : fParam2;
+float __stdcall CalcAngle1(float fFirst, float fSecond) {
+    return fFirst > fSecond ? fFirst : fSecond;
 }
 
-float __stdcall CalcAngle2(float fParam1, float fParam2) {
-    return fParam1 < fParam2 ? fParam1 : fParam2;
+float __stdcall CalcAngle2(float fFirst, float fSecond) {
+    return fFirst < fSecond ? fFirst : fSecond;
 }
 
-float __stdcall CalcPanning(float fParam1, float fParam2, float fParam3) {
-    float fLow = max(fParam1, fParam2); // steer-ok: windef.h min/max macros
-    return min(fLow, fParam3); // steer-ok: windef.h min/max macros
+float __stdcall CalcPanning(float fValue, float fMin, float fMax) {
+    float fLow = max(fValue, fMin); // steer-ok: windef.h min/max macros
+    return min(fLow, fMax); // steer-ok: windef.h min/max macros
 }
 
 // 1.14d mac: 00097310

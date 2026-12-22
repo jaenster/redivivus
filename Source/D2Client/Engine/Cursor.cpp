@@ -286,7 +286,7 @@ int __fastcall UIInitCursor(int32_t nCursorType) {
     char** ppszCursorName = &CursorData[0].szCursorname;
     do {
       DC6* pCursorDC6;
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\UI\\CURSOR\\%s", "DATA\\GLOBAL", *ppszCursorName);
+      wsprintfA(szPath, "%s\\UI\\CURSOR\\%s", "DATA\\GLOBAL", *ppszCursorName);
       pCursorDC6 = Core::Archive::ImageLoadDC6Ex(szPath, 0);
       *ppCursorDC6 = pCursorDC6;
       D2_CURSOR_NEXT_NAME(ppszCursorName);

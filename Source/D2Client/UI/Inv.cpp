@@ -3371,12 +3371,12 @@ void __stdcall SetMercInventoryMode() {
 }
 
 // 1.14d mac: 000b6a8c
-static inline void __stdcall sHandleShopAction(DWORD nAction, D2UnitStrc * pTarget, D2UnitStrc * pUnit, DWORD dwSell, DWORD dwParam2, DWORD bSkipConfirm, DWORD dwMode) {
+static inline void __stdcall sHandleShopAction(DWORD nAction, D2UnitStrc * pTarget, D2UnitStrc * pUnit, DWORD dwSell, DWORD dwMouseX, DWORD bSkipConfirm, DWORD dwMode) {
     if (!pTarget) {
       return;
     }
 
-    int nShopResult = npcmenu::ShopAction(pUnit, pTarget, dwSell, dwParam2, nAction, dwMode, bSkipConfirm, 0);
+    int nShopResult = npcmenu::ShopAction(pUnit, pTarget, dwSell, dwMouseX, nAction, dwMode, bSkipConfirm, 0);
     if (!nShopResult) {
       return;
     }
@@ -4832,7 +4832,7 @@ void __stdcall CloseCube() {
     gnInvCubeCloseClickState = 0;
 }
 
-void __fastcall Transmute(int32_t nParam) {
+void __fastcall Transmute(int32_t nUnused) {
     GAME::Msg::D2GSSendShortShortShort(0x4f, 0x18, 0, 0);
 }
 
@@ -6053,11 +6053,11 @@ void FormatWideString(uint16_t * wszDest, uint16_t * wszFormat, ...) {
       nTotalArgs = 0;
       va_list args;
       va_start(args, wszFormat);
-      uint16_t* pwArg = va_arg(args, uint16_t*);
-      while (pwArg) {
-        D2Lang::Unicode::UNISYS::strcpy(awszArgs[nTotalArgs], pwArg);
+      uint16_t* pwszArg = va_arg(args, uint16_t*);
+      while (pwszArg) {
+        D2Lang::Unicode::UNISYS::strcpy(awszArgs[nTotalArgs], pwszArg);
         ++nTotalArgs;
-        pwArg = va_arg(args, uint16_t*);
+        pwszArg = va_arg(args, uint16_t*);
       }
       va_end(args);
 

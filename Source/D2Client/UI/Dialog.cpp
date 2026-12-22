@@ -765,7 +765,7 @@ static void InitDialog(D2DialogStrc * pDialog) {
 }
 
 // 1.14d mac: 000a32a7
-void __fastcall AllocDialogSub(D2DialogStrc * pDialog, void * pVtable, int32_t nParam2, int32_t nParam3) {
+void __fastcall AllocDialogSub(D2DialogStrc * pDialog, void * pVtable, int32_t nUnused, int32_t nUnused2) {
     if (!pDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x355);
       exit(-1);

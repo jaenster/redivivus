@@ -141,7 +141,7 @@ void __thiscall Destructor(::ButtonWrapper * pThis) {
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
       void* pPrevExcList;
-      PFN_CrtExceptionFilter* pcStack12;
+      PFN_CrtExceptionFilter* pfnPrevExceptionFilter;
       int32_t nEhState;
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");

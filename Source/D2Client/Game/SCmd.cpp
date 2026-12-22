@@ -1613,8 +1613,8 @@ void __fastcall SCmdUnitChangeXY(D2UnitStrc * pUnit, D2SCmdUnitChangeXYStrc * pB
 // 1.14d mac: 00077bbd
 void __fastcall SCmdUnitChangeID(D2UnitStrc * pUnit, D2SCmdUnitChangeIDStrc * pBytes) {
     D2ServerMessageHandleStrc msg;
-    msg.nSkillId = (uint32_t)pBytes->nParam2;
-    msg.nItemId = pBytes->dwParam;
+    msg.nSkillId = (uint32_t)pBytes->bIsTargetable;
+    msg.nItemId = pBytes->dwAnimMode;
     UNIT::UnitMode::HandleMessage((uint32_t)pBytes->nMessageType, pUnit, &msg, 1);
 }
 
@@ -1683,8 +1683,8 @@ void __fastcall SCmdUnitChangeMonsterXYNoPath(D2UnitStrc * pUnit, D2SCmdUnitChan
     D2ServerMessageHandleStrc sMsg;
     sMsg.nSkillId = (uint32_t)pBytes->wX;
     sMsg.nItemId = (uint32_t)pBytes->wY;
-    sMsg.nTargetUnitType = (uint32_t)pBytes->nParam1;
-    sMsg.nTargetX = (int32_t)pBytes->nParam2;
+    sMsg.nTargetUnitType = (uint32_t)pBytes->nModeParam;
+    sMsg.nTargetX = (int32_t)pBytes->nHitClass;
     sMsg.nTargetUnitId = 2;
     sMsg.nSkillLvl = 0;
     sMsg.nMaxDistance = 4;
@@ -1710,8 +1710,8 @@ void __fastcall SCmdUnitChangeMonsterXYPosition(D2UnitStrc * pUnit, D2SCmdUnitCh
     UNIT::Path::MoveUnitToPoint(pUnit, pBytes->wX2, (uint32_t)pBytes->wY2, 0, 0, 0);
     sMsg.nSkillId = (uint32_t)pBytes->wX;
     sMsg.nItemId = (uint32_t)pBytes->wY;
-    sMsg.nTargetUnitType = (uint32_t)pBytes->nParam1;
-    sMsg.nTargetX = (int32_t)pBytes->nParam2;
+    sMsg.nTargetUnitType = (uint32_t)pBytes->nModeParam;
+    sMsg.nTargetX = (int32_t)pBytes->nHitClass;
     sMsg.nTargetUnitId = 2;
     sMsg.nSkillLvl = 0;
     sMsg.nMaxDistance = 4;
@@ -1722,9 +1722,9 @@ void __fastcall SCmdUnitChangeMonsterXYPosition(D2UnitStrc * pUnit, D2SCmdUnitCh
 void __fastcall SCmdUnitChangeMonsterIDPosition(D2UnitStrc * pUnit, D2SCmdUnitChangeMonsterIDPositionStrc * pBytes) {
     D2ServerMessageHandleStrc sMsg;
     UNIT::Path::MoveUnitToPoint(pUnit, pBytes->wX, (uint32_t)pBytes->wY, 0, 0, 0);
-    sMsg.nSkillId = (uint32_t)pBytes->nParam1;
+    sMsg.nSkillId = (uint32_t)pBytes->nTargetUnitType;
     sMsg.nItemId = pBytes->dwTargetGUID;
-    sMsg.nTargetUnitType = (uint32_t)pBytes->nParam2;
+    sMsg.nTargetUnitType = (uint32_t)pBytes->nModeParam;
     sMsg.nTargetUnitId = 2;
     sMsg.nSkillLvl = 0;
     sMsg.nMaxDistance = 4;
@@ -2092,9 +2092,9 @@ void __fastcall SCmdProgressiveSkill(D2SCmdProgressiveSkillStrc * pBytes) {
     }
 
     if (pSkillsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[2]) {
-      SKILLS::Skills::ExecuteClientProgressWithAura(pUnit, pTargetUnit, (eD2Skills)nSkillId, nSkillLevel, nTargetX, nTargetY, pBytes->nParam2);
+      SKILLS::Skills::ExecuteClientProgressWithAura(pUnit, pTargetUnit, (eD2Skills)nSkillId, nSkillLevel, nTargetX, nTargetY, pBytes->nProgressParam);
     } else {
-      SKILLS::Skills::ExecuteClientProgressFunc(pUnit, pTargetUnit, (eD2Skills)nSkillId, nSkillLevel, nTargetX, nTargetY, pBytes->nParam2);
+      SKILLS::Skills::ExecuteClientProgressFunc(pUnit, pTargetUnit, (eD2Skills)nSkillId, nSkillLevel, nTargetX, nTargetY, pBytes->nProgressParam);
     }
 }
 
@@ -2697,11 +2697,11 @@ void __fastcall SCmdAddToMercenaryList(D2SCmdAddToMercenaryListStrc * pBytes) {
 // 1.14d mac: 000789e9
 void __fastcall SCmdChangeMonsterUnit(D2SCmdChangeMonsterUnitStrc * pBytes) {
     uint32_t t2_c5 = pBytes->dwUnitGUID;
-    uint16_t wMod3 = pBytes->wParam10;
-    uint16_t wMods01 = pBytes->wParam8;
+    uint16_t wMod3 = pBytes->wUMod2;
+    uint16_t wMods01 = pBytes->wUMods01;
     uint16_t nNameSeed = pBytes->wNameSeed;
-    uint16_t wHasSuper = pBytes->wParam12;
-    if (pBytes->nParam5 != '\x01') {
+    uint16_t wHasSuper = pBytes->wIsChampion;
+    if (pBytes->nUnitType != '\x01') {
       return;
     }
 

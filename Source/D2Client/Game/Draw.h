@@ -26,7 +26,7 @@ struct D2ColorInfo {
     D2ColorInfo() = default;
     D2ColorInfo(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    D2ColorInfo(char a0, char a1, char a2, char a3) : nIntensity(a0), nGreen(a1), nBlue(a2), nRed(a3) {}
+    D2ColorInfo(char nIntensity, char nGreen, char nBlue, char nRed) : nIntensity(nIntensity), nGreen(nGreen), nBlue(nBlue), nRed(nRed) {}
 
     /* 0x00 */ char nIntensity;
     /* 0x01 */ char nGreen;
@@ -67,7 +67,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxLightStrc {
     D2GfxLightStrc() = default;
     D2GfxLightStrc(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    D2GfxLightStrc(BYTE a0, BYTE a1, BYTE a2, BYTE a3) : nIntensity(a0), nRed(a1), nGreen(a2), nBlue(a3) {}
+    D2GfxLightStrc(BYTE nIntensity, BYTE nRed, BYTE nGreen, BYTE nBlue) : nIntensity(nIntensity), nRed(nRed), nGreen(nGreen), nBlue(nBlue) {}
 
     /* 0x00 */ BYTE nIntensity;
     /* 0x01 */ BYTE nRed;
@@ -93,13 +93,13 @@ namespace D2Client::GAME::Draw {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __thiscall UpdateTileVisibilityBounds(struct D2DrawFloorStrc * pDrawFloor, struct D2DrlgTileDataStrc * pActSub18, int32_t nWorldX, int32_t nWorldY);
-// Populates a 6×6 grid of D2GfxLightExStrc entries for orthographic roof lighting. Reads the act's ambient light intensity and RGB color via DrlgEnvGetIntensityFromAct / DrlgEnvGetLightColorFromAct. Adjusts nScreenX by ±ScreenSizeX/4 for split-screen sides (nSplitSide 1/2). For each grid cell (skipping interior cells when bBorderOnly), sets screen-space X/Y position and either samples dynamic light (outdoor: DrawCoordIsInCoord) or fills with the flat ambient color (indoor). Output is written into the pParam array.
+// Populates a 6×6 grid of D2GfxLightExStrc entries for orthographic roof lighting. Reads the act's ambient light intensity and RGB color via DrlgEnvGetIntensityFromAct / DrlgEnvGetLightColorFromAct. Adjusts nScreenX by ±ScreenSizeX/4 for split-screen sides (nSplitSide 1/2). For each grid cell (skipping interior cells when bBorderOnly), sets screen-space X/Y position and either samples dynamic light (outdoor: DrawCoordIsInCoord) or fills with the flat ambient color (indoor). Output is written into the pLightGrid array.
 void __stdcall CalcRoofLightOrtho(struct D2GfxLightExStrc * pLightGrid, int32_t nScreenX, int32_t nScreenY, int32_t nTileX, int32_t nTileY, int32_t nIndoorFlag, int32_t nSplitSide, int32_t bBorderOnly);
 // Fills a 6×6 grid of D2GfxLightExStrc light entries for a roof tile in perspective (3D) mode. Reads ambient intensity and RGB colour from the act DRLG environment, then for each grid point calls AdjustPerspectivePosition (depth != 0) or DrawCoordIsInCoord (depth == 0, orthographic fallback) to compute screen-space XY. Applies a horizontal split-screen offset when nSplitSide is 1 (left half) or 2 (right half). bBorderOnly restricts writes to the 4 border rows/columns.
 void __stdcall CalcRoofLightPerspective(D2GfxLightExStrc * pLightGrid, int32_t nTileX, int32_t nTileY, int32_t nDepth, int32_t nSplitSide, int32_t bBorderOnly);
 // Renders a single floor tile during the game draw pass. Skips tiles with flags 0x408 (hidden/special) or outside the extended view rect, and skips non-zero-orientation tiles. Computes a per-tile light intensity array (8x8 for software render, 6x6 for 3D) via GetIntensityFlagsForTile or DRAW_CalcRoofLight* variants (ortho vs perspective, normal vs grid-lit). Calls DrawGroundTile to blit. For wet-floor tiles (flag 0x2) may spawn weather splashes or bubbles via WEATHER_Spawn*. Updates tile visibility bounds after drawing.
-void __thiscall DrawFloorTile(struct D2DrawFloorStrc * pFloor, struct D2DrlgTileDataStrc * pTileData, void * pParam, int32_t nScreenX, int32_t nScreenY, int32_t nWorldX, int32_t nWorldY);
-void __thiscall DrawEdgeFloorTile(struct D2DrawFloorStrc * pDrawFloor, int32_t nWorldX, int32_t nParam);
+void __thiscall DrawFloorTile(struct D2DrawFloorStrc * pFloor, struct D2DrlgTileDataStrc * pTileData, void * pFilterFlag, int32_t nScreenX, int32_t nScreenY, int32_t nWorldX, int32_t nWorldY);
+void __thiscall DrawEdgeFloorTile(struct D2DrawFloorStrc * pDrawFloor, int32_t nWorldX, int32_t nWorldY);
 void __thiscall DrawSubTile(struct D2DrawFloorStrc * pDrawFloor, int32_t nTileX, int32_t nTileY, int32_t nStepX, int32_t nStepY);
 // Client-side floor renderer: populates the per-frame D2DrawFloorStrc from the current view/state then draws all floor tiles of the current room and its adjacent rooms. Caches low-quality/perspective flags, weather splash rate, window-border type, and the player's roll seed; resets the tile bounding box; conditionally enables weather splash/recording every few frames. For each adjacent room it gets room coords and floor tiles and calls DrawFloorTile for tiles whose flag-derived layer (nFlags>>14 &7) matches the current pass (1..2), honoring the level's FloorFilter. When the level draws edges in perspective, calls DrawSubTile to fill the four boundary edges around the player position. Halts via UnrecoverableInternalErrorHalt if no player or level row.
 void __thiscall DrawFloorByViewAndFloor(struct D2DrawFloorStrc * pDrawFloor, struct D2GameViewStrc * pGameView);

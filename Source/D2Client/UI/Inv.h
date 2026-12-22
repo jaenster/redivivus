@@ -238,7 +238,7 @@ void __stdcall LoadStashImages();
 void __stdcall FreeStashImages();
 void __stdcall CloseStash();
 void __stdcall CloseCube();
-void __fastcall Transmute(int32_t nParam);
+void __fastcall Transmute(int32_t nUnused);
 void __stdcall HandleCubeMouseMove(struct D2UIMouseMsgStrc * pMsg);
 // Handles left-click in cube window. Sets/clears gbInventoryDragInProgress based on cursor state. Picks up item from cube grid or places item, validates cube placement rules.
 void __stdcall HandleCubeLeftClick(struct D2UIMouseMsgStrc * pMsg);

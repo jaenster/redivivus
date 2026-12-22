@@ -148,7 +148,7 @@ typedef ULONG (__stdcall *Release)(struct IDirectDraw * This);
 #endif
 #ifndef RECON_FPTD_WndProcB
 #define RECON_FPTD_WndProcB
-typedef LRESULT (__stdcall *WndProcB)(HWND param_1, uint32_t uMsg, WPARAM param_3, LPARAM param_4);
+typedef LRESULT (__stdcall *WndProcB)(HWND hWnd, uint32_t uMsg, WPARAM wParam, LPARAM lParam);
 #endif
 #ifndef RECON_FPTD_fnAppModeRun
 #define RECON_FPTD_fnAppModeRun
@@ -156,7 +156,7 @@ typedef int32_t (__fastcall *fnAppModeRun)(struct D2IniConfigStrc * pD2IniConfig
 #endif
 #ifndef RECON_FPTD_fpGameLoopFunction
 #define RECON_FPTD_fpGameLoopFunction
-typedef uint32_t (__stdcall *fpGameLoopFunction)(uint32_t param_1);
+typedef uint32_t (__stdcall *fpGameLoopFunction)(uint32_t nTickIndex);
 #endif
 #ifndef RECON_FPTD_fpRequiredUserAction
 #define RECON_FPTD_fpRequiredUserAction
@@ -800,10 +800,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DialogStringData {
     /* 0x0F0 */ int32_t nYPos; // Y draw position (set by RecalculateLayout)
     /* 0x0F4 */ int32_t nXOffset; // X center offset from dialog left (0 when text wider than background)
     /* 0x0F8 */ int32_t nTextWidth; // Pixel width of rendered string
-    /* 0x0FC */ int32_t nColor; // Draw color index passed to SetAndReturnLastFont (param_2 from AddStringData)
-    /* 0x100 */ int32_t nFont; // Font index (nParam from AddStringData); used with SetAndReturnLastFont
-    /* 0x104 */ int32_t nLineType; // Line type/style flag (nParam1 from AddStringData); 3=highlighted
-    /* 0x108 */ int (__stdcall *fpOnClick)(); // Click callback fn pointer (nParam2); called on mouse confirm
+    /* 0x0FC */ int32_t nColor; // Draw color index passed to SetAndReturnLastFont (nColor from AddStringData)
+    /* 0x100 */ int32_t nFont; // Font index (nFont from AddStringData); used with SetAndReturnLastFont
+    /* 0x104 */ int32_t nLineType; // Line type/style flag (nLineType from AddStringData); 3=highlighted
+    /* 0x108 */ int (__stdcall *fpOnClick)(); // Click callback fn pointer (pfnOnClick); called on mouse confirm
     /* 0x10C */ int32_t nCallbackParam; // Parameter passed to click handler; nonzero increments nClickableCount
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2DialogStringData
@@ -816,9 +816,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DialogStrc {
     /* 0x00C */ BOOL bHasBackground;
     /* 0x010 */ int32_t nDrawMode; // Draw/render mode flag
     /* 0x014 */ int32_t nLayoutMode; // Layout behavior: controls AddStringData recalc
-    /* 0x018 */ int32_t dwExtraParam1; // Extra init param (dwParam1 / nParam2)
-    /* 0x01C */ int32_t dwExtraParam2; // Extra init param (dwParam4)
-    /* 0x020 */ int32_t dwExtraParam3; // Extra init param (dwParam5)
+    /* 0x018 */ int32_t dwExtraParam1; // Extra init param (nExtraParam / nExtraParam1)
+    /* 0x01C */ int32_t dwExtraParam2; // Extra init param (nExtraParam2)
+    /* 0x020 */ int32_t dwExtraParam3; // Extra init param (nExtraParam3)
     /* 0x024 */ POINT pCoords;
     /* 0x02C */ POINT pCoords2;
     /* 0x034 */ int32_t nBackgroundWidth;
@@ -1088,7 +1088,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxLightStrc {
     D2GfxLightStrc() = default;
     D2GfxLightStrc(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    D2GfxLightStrc(BYTE a0, BYTE a1, BYTE a2, BYTE a3) : nIntensity(a0), nRed(a1), nGreen(a2), nBlue(a3) {}
+    D2GfxLightStrc(BYTE nIntensity, BYTE nRed, BYTE nGreen, BYTE nBlue) : nIntensity(nIntensity), nRed(nRed), nGreen(nGreen), nBlue(nBlue) {}
 
     /* 0x00 */ BYTE nIntensity;
     /* 0x01 */ BYTE nRed;
@@ -1333,7 +1333,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdNewGameStrc {
     D2SCmdNewGameStrc() = default;
     D2SCmdNewGameStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdNewGameStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint8_t a3, uint8_t a4) : nPacketId(a0), nDifficulty(a1), dwArenaFlags(a2), nExpansion(a3), nLadder(a4) {}
+    D2SCmdNewGameStrc(uint8_t nPacketId, uint8_t nDifficulty, uint32_t dwArenaFlags, uint8_t nExpansion, uint8_t nLadder) : nPacketId(nPacketId), nDifficulty(nDifficulty), dwArenaFlags(dwArenaFlags), nExpansion(nExpansion), nLadder(nLadder) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nDifficulty;
@@ -1402,8 +1402,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeIDStrc {
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
     /* 0x06 */ uint8_t nMessageType;
-    /* 0x07 */ uint8_t nParam2;
-    /* 0x08 */ uint32_t dwParam;
+    /* 0x07 */ uint8_t bIsTargetable;
+    /* 0x08 */ uint32_t dwAnimMode;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdUnitChangeIDStrc
 #ifndef D2_DEFINED_D2SCmdUnitChangeXYPosStrc
@@ -1439,7 +1439,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitDoOverlayStrc {
     D2SCmdUnitDoOverlayStrc() = default;
     D2SCmdUnitDoOverlayStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdUnitDoOverlayStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), dwUnitGUID(a2), wParam(a3) {}
+    D2SCmdUnitDoOverlayStrc(uint8_t nPacketId, uint8_t nUnitType, uint32_t dwUnitGUID, uint16_t wOverlayId) : nPacketId(nPacketId), nUnitType(nUnitType), dwUnitGUID(dwUnitGUID), wParam(wOverlayId) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
@@ -1536,7 +1536,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSetSpellIconStrc {
     D2SCmdSetSpellIconStrc() = default;
     D2SCmdSetSpellIconStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdSetSpellIconStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nItemSlot(a1), nUnitGUID(a2), nSkillId(a3) {}
+    D2SCmdSetSpellIconStrc(uint8_t nPacketId, uint8_t nItemSlot, uint32_t nUnitGUID, uint16_t nSkillId) : nPacketId(nPacketId), nItemSlot(nItemSlot), nUnitGUID(nUnitGUID), nSkillId(nSkillId) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nItemSlot; // 0xff when the unit GUID is used
@@ -1619,11 +1619,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdNewObjectStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdChangeMonsterUnitStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwUnitGUID;
-    /* 0x05 */ uint8_t nParam5;
+    /* 0x05 */ uint8_t nUnitType;
     /* 0x06 */ uint16_t wNameSeed;
-    /* 0x08 */ uint16_t wParam8;
-    /* 0x0A */ uint16_t wParam10;
-    /* 0x0C */ uint16_t wParam12;
+    /* 0x08 */ uint16_t wUMods01;
+    /* 0x0A */ uint16_t wUMod2;
+    /* 0x0C */ uint16_t wIsChampion;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdChangeMonsterUnitStrc
 #ifndef D2_DEFINED_D2SCmdNewClientStrc
@@ -1681,8 +1681,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterXYNoPathSt
     /* 0x05 */ uint8_t nState;
     /* 0x06 */ uint16_t wX;
     /* 0x08 */ uint16_t wY;
-    /* 0x0A */ uint8_t nParam1;
-    /* 0x0B */ uint8_t nParam2;
+    /* 0x0A */ uint8_t nModeParam;
+    /* 0x0B */ uint8_t nHitClass;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdUnitChangeMonsterXYNoPathStrc
 #ifndef D2_DEFINED_D2SCmdUnitChangeMonsterXYPositionStrc
@@ -1693,8 +1693,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterXYPosition
     /* 0x05 */ uint8_t nAction;
     /* 0x06 */ uint16_t wX;
     /* 0x08 */ uint16_t wY;
-    /* 0x0A */ uint8_t nParam1;
-    /* 0x0B */ uint8_t nParam2;
+    /* 0x0A */ uint8_t nModeParam;
+    /* 0x0B */ uint8_t nHitClass;
     /* 0x0C */ uint16_t wX2;
     /* 0x0E */ uint16_t wY2;
 }; D2_PACKED_END
@@ -1705,9 +1705,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterIDPosition
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwMonsterGUID;
     /* 0x05 */ uint8_t nAttackType;
-    /* 0x06 */ uint8_t nParam1;
+    /* 0x06 */ uint8_t nTargetUnitType;
     /* 0x07 */ uint32_t dwTargetGUID;
-    /* 0x0B */ uint8_t nParam2;
+    /* 0x0B */ uint8_t nModeParam;
     /* 0x0C */ uint16_t wX;
     /* 0x0E */ uint16_t wY;
 }; D2_PACKED_END
@@ -1781,7 +1781,7 @@ struct D2SCmdSyncHotkeysStrc {
     D2SCmdSyncHotkeysStrc() = default;
     D2SCmdSyncHotkeysStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdSyncHotkeysStrc(uint8_t a0, uint8_t a1, uint16_t a2, uint32_t a3) : nPacketId(a0), nHotkeySlot(a1), wSkillId(a2), dwHotkeyArg(a3) {}
+    D2SCmdSyncHotkeysStrc(uint8_t nPacketId, uint8_t nHotkeySlot, uint16_t wSkillId, uint32_t dwHotkeyArg) : nPacketId(nPacketId), nHotkeySlot(nHotkeySlot), wSkillId(wSkillId), dwHotkeyArg(dwHotkeyArg) {}
 
     /* 0x00 */ uint8_t nPacketId; // 0x7B
     /* 0x01 */ uint8_t nHotkeySlot;
@@ -1874,7 +1874,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdDeadHirelingStrc {
 #define D2_DEFINED_D2SCmdProgressiveSkillStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdProgressiveSkillStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nParam2;
+    /* 0x01 */ uint8_t nProgressParam;
     /* 0x02 */ uint16_t wSkillId;
     /* 0x04 */ uint16_t wSkillLevel;
     /* 0x06 */ uint8_t nCasterType;
@@ -1891,7 +1891,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdForceStopSkillStrc {
     D2SCmdForceStopSkillStrc() = default;
     D2SCmdForceStopSkillStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdForceStopSkillStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), dwUnitGUID(a2), wSkillId(a3) {}
+    D2SCmdForceStopSkillStrc(uint8_t nPacketId, uint8_t nUnitType, uint32_t dwUnitGUID, uint16_t wSkillId) : nPacketId(nPacketId), nUnitType(nUnitType), dwUnitGUID(dwUnitGUID), wSkillId(wSkillId) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
@@ -2977,7 +2977,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundChannelStrc {
     /* 0x18 */ float fPanResult; // calculated pan/hypotenuse
     /* 0x1C */ int nPriority; // channel priority (set by SetChannelPriority)
     /* 0x20 */ float fUnitDistance; // unit distance (pChannel[8])
-    /* 0x24 */ int nParam; // extra param (pChannel[9])
+    /* 0x24 */ int nStreamStartPos; // stream start offset (pChannel[9])
     /* 0x28 */ struct D2SoundListNodeStrc * pUnitList; // ptr to global3 timing struct (checked non-null + [4]!=0)
     /* 0x2C */ struct D2ClientSoundChannelStrc * pClientChannel; // unknown
     /* 0x30 */ int nPlayMode; // 1=streaming
@@ -3065,7 +3065,7 @@ struct D2SoundSmpStrc {
     /* 0x30 */ uint32_t nLoopEnd; // loop end offset (0xFFFFFFFF = no loop)
     /* 0x34 */ int32_t dwFlags; // creation flags (bit0=stereo, bit1=3D, bit2=EAX)
     /* 0x38 */ int32_t nVolume; // current volume level
-    /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SetEaxObstruction stores fParam here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fParam) clamped 0..1; SetVolume attenuates by (1 - this)
+    /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SetEaxObstruction stores fObstruction here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fObstruction) clamped 0..1; SetVolume attenuates by (1 - this)
     /* 0x40 */ int bLooping; // was pDS3DBufferAlt; never called through - zeroed by D2SoundSmpReset, gates write-pos wraparound in WriteToBuffer
     /* 0x44 */ uint32_t nMinBufSize; // minimum buffer size threshold
     /* 0x48 */ struct D2MPQFileStrc * pStreamFile; // SFile async-stream handle; SFILE_CancelAsyncRequestsForHandle/CloseFileWrapper/GetStreamInfo

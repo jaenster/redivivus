@@ -122,23 +122,23 @@ void __fastcall DetachUnit(D2ClientSoundChannelStrc * pSoundEntry) {
 }
 
 // 1.14d mac: 00094286
-void __fastcall StopAndDetach(D2ClientSoundChannelStrc * ppnParam) {
-    if (ppnParam->pSoundSmp) {
+void __fastcall StopAndDetach(D2ClientSoundChannelStrc * pChannel) {
+    if (pChannel->pSoundSmp) {
       uint32_t nStreamProgress;
-      if (ppnParam->pActiveSound) {
-        nStreamProgress = D2Sound::Src::D2SoundSmp::GetStreamProgress(ppnParam->pSoundSmp);
-        *(uint32_t*)ppnParam->pActiveSound->undefined_0x41 = nStreamProgress;
+      if (pChannel->pActiveSound) {
+        nStreamProgress = D2Sound::Src::D2SoundSmp::GetStreamProgress(pChannel->pSoundSmp);
+        *(uint32_t*)pChannel->pActiveSound->undefined_0x41 = nStreamProgress;
       }
 
-      D2Sound::Src::D2SoundSmp::Stop(ppnParam->pSoundSmp);
+      D2Sound::Src::D2SoundSmp::Stop(pChannel->pSoundSmp);
     }
-    if (!ppnParam->pActiveSound) {
+    if (!pChannel->pActiveSound) {
       return;
     }
 
-    ppnParam->pActiveSound->nPlayMode = 2;
-    ppnParam->pActiveSound->pClientChannel = 0;
-    ppnParam->pActiveSound = 0;
+    pChannel->pActiveSound->nPlayMode = 2;
+    pChannel->pActiveSound->pClientChannel = 0;
+    pChannel->pActiveSound = 0;
 }
 
 // 1.14d mac: 000942d4
@@ -271,10 +271,10 @@ D2ClientSoundChannelStrc * __fastcall SoundChannelFind(int32_t nId) {
     return pBestChannel;
 }
 
-uint32_t __fastcall GetPlaybackStatus(int * * ppnParam) {
-    if (ppnParam && (D2SoundSmpStrc*)*ppnParam) {
+uint32_t __fastcall GetPlaybackStatus(int * * ppSoundSmp) {
+    if (ppSoundSmp && (D2SoundSmpStrc*)*ppSoundSmp) {
       uint32_t nStatus;
-      nStatus = D2Sound::Src::D2SoundSmp::GetStatus((D2SoundSmpStrc*)*ppnParam);
+      nStatus = D2Sound::Src::D2SoundSmp::GetStatus((D2SoundSmpStrc*)*ppSoundSmp);
       return nStatus;
     }
 
@@ -298,7 +298,7 @@ void __stdcall ShutdownAudio() {
     pAudioMixerInterface = 0;
 }
 
-// Initialises the audio mixer's streaming sample channels. Returns 0 immediately if the speaker config is unset, or halts if a mixer is already active. Allocates up to 8 channel slots: the first 4 are always type 1 (music), slots 4+ are type 2 (stereo) if nParam==1, type 6 (surround) if nParam==2, or type 0 otherwise. On success initialises EAX to environment 0 and sets pAudioMixerInterface; on failure calls ShutdownAudio and returns 0.
+// Initialises the audio mixer's streaming sample channels. Returns 0 immediately if the speaker config is unset, or halts if a mixer is already active. Allocates up to 8 channel slots: the first 4 are always type 1 (music), slots 4+ are type 2 (stereo) if nMixerMode==1, type 6 (surround) if nMixerMode==2, or type 0 otherwise. On success initialises EAX to environment 0 and sets pAudioMixerInterface; on failure calls ShutdownAudio and returns 0.
 static BOOL sInitStreamChannels(int32_t nMixerMode) {
     D2SoundSmpStrc* pNewSampleInst;
     IDirectSound* dwSpeakerConfig = D2Sound::GetDirectSoundDevice();
@@ -333,7 +333,7 @@ static BOOL sInitStreamChannels(int32_t nMixerMode) {
     return 1;
 }
 
-// Finds a free or preemptable sound channel for playback. First scans the global sound instance pool for a channel matching pnParam (sound type/category) that is not currently playing and has no active sound. If none found, scans for the best occupied channel that can be preempted via IsChannelAvailable; if preemptable, stops the current sample, saves its stream progress, marks the channel free, and returns it. Returns NULL if no channel is available.
+// Finds a free or preemptable sound channel for playback. First scans the global sound instance pool for a channel matching nChannelType (sound type/category) that is not currently playing and has no active sound. If none found, scans for the best occupied channel that can be preempted via IsChannelAvailable; if preemptable, stops the current sample, saves its stream progress, marks the channel free, and returns it. Returns NULL if no channel is available.
 static D2ClientSoundChannelStrc * __stdcall sFindAvailableChannel(D2SoundChannelStrc * pSound, int nChannelType) {
     D2ClientSoundChannelStrc* pChannel;
     int i;
@@ -574,7 +574,7 @@ D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * 
       nResult = D2Sound::Src::D2SoundSmp::Play(pPlayingChannel->pSoundSmp);
     } else {
       D2Client::Sound::SoundHdr::BuildSoundPath(pSoundDesc->nSoundId, szSoundPath);
-      nResult = D2Sound::Src::D2SoundSmp::OpenAndStreamFile(pPlayingChannel->pSoundSmp, szSoundPath, pSoundDescBackup->nParam, (uint32_t)pSoundTxt->Loop);
+      nResult = D2Sound::Src::D2SoundSmp::OpenAndStreamFile(pPlayingChannel->pSoundSmp, szSoundPath, pSoundDescBackup->nStreamStartPos, (uint32_t)pSoundTxt->Loop);
     }
     if (!nResult) {
       pPlayingChannel->pActiveSound = 0;

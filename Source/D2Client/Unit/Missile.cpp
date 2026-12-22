@@ -499,7 +499,7 @@ int32_t __fastcall CltHitFuncMephistoDoNotDraw(D2UnitStrc * pUnit, D2UnitStrc * 
 }
 
 // 1.14d mac: 00110960
-void __fastcall SetPathFromTotalFramesForCatapultChargedBall(D2UnitStrc * pUnit, intptr_t nParam) {
+void __fastcall SetPathFromTotalFramesForCatapultChargedBall(D2UnitStrc * pUnit, intptr_t nUnused) {
     int nDistance;
     if (!pUnit) {
       return;
@@ -851,7 +851,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 namespace D2Client {
 
 // 1.14d mac: 00115abe
-void __fastcall MissilesStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam) {
+void __fastcall MissilesStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 
@@ -2659,9 +2659,9 @@ int32_t __fastcall CltHitFuncFistOfHeavensDelay(D2UnitStrc * pUnit, D2UnitStrc *
         nRange = 1;
       }
     }
-    int nParam = pMissileTxt->cHitPar2;
-    if (nParam <= 0) {
-      nParam = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->calc[3], eSkill, nSkillLevel);
+    int nHitPar2 = pMissileTxt->cHitPar2;
+    if (nHitPar2 <= 0) {
+      nHitPar2 = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->calc[3], eSkill, nSkillLevel);
     }
 
     int nAuraFilter = pSkillTxt->aurafilter;
@@ -3958,7 +3958,7 @@ int32_t __fastcall CltHitFuncHfFragment2(D2UnitStrc * pUnit, D2UnitStrc * pTarge
     return 1;
 }
 
-// Spawns a fixed ring of 14 fragment missiles (MISSILE_Hffragment1) radiating outward from a parent missile unit, used by the Frozen Orb / Hydra-style ring-burst effect. Uses a hardcoded table of 14 (dx, dy) offset pairs to define the ring geometry; computes per-fragment travel distance via Manhattan-distance approximation to set nTotalFrames proportional to pTxtMissiles->Range. After spawning each fragment, sets its target X (from nParam) and a seeded random target Y offset (+/-11 frames) for spread. Iterates all 14 slots regardless of spawn failures.
+// Spawns a fixed ring of 14 fragment missiles (MISSILE_Hffragment1) radiating outward from a parent missile unit, used by the Frozen Orb / Hydra-style ring-burst effect. Uses a hardcoded table of 14 (dx, dy) offset pairs to define the ring geometry; computes per-fragment travel distance via Manhattan-distance approximation to set nTotalFrames proportional to pTxtMissiles->Range. After spawning each fragment, sets its target X (from nTargetX) and a seeded random target Y offset (+/-11 frames) for spread. Iterates all 14 slots regardless of spawn failures.
 static void __stdcall sCreateCircularRing(D2UnitStrc * pUnit, int32_t nTargetX) {
     D2MissilesTxt* pRingMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(MISSILE_Hffragment1);
     int32_t aRingOffsetX[14] = { -4, 2, 4, -3, -2, 3, 5, -3, -5, 5, -6, -1, 0, 6 };
@@ -5379,7 +5379,7 @@ void __fastcall CltDoFuncDieAtAnimEnd(D2UnitStrc * pUnit) {
 // 1.14d mac: 001092c8
 void __fastcall CltDoFuncScreenShake(D2UnitStrc * pUnit) {
     D2MissilesTxt* pMissileTxt;
-    int nArg3;
+    int nFadeMs;
     int nShakeDivThird;
     if (pUnit) {
       int32_t nRemainingFrames;
@@ -5389,8 +5389,8 @@ void __fastcall CltDoFuncScreenShake(D2UnitStrc * pUnit) {
         nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
         if (!nRemainingFrames) {
           nShakeDivThird = pMissileTxt->CltParam2 / 3;
-          nArg3 = nShakeDivThird * 25000 / 0x19;
-          GAME::View::SetShake(pMissileTxt->CltParam1, nArg3, (pMissileTxt->CltParam2 + nShakeDivThird * -2) * 25000 / 0x19, nArg3);
+          nFadeMs = nShakeDivThird * 25000 / 0x19;
+          GAME::View::SetShake(pMissileTxt->CltParam1, nFadeMs, (pMissileTxt->CltParam2 + nShakeDivThird * -2) * 25000 / 0x19, nFadeMs);
         }
 
         CltDoFuncBasicMissile(pUnit);
@@ -6393,11 +6393,11 @@ void __fastcall CltDoFuncAndyControl(D2UnitStrc * pUnit) {
       sCreateRandomOffset(pOwner, (int)pMissileTxt->CltSubMissile2, 0x14, pUnit);
     }
 
-    const int nParam = pMissileTxt->CltParam2;
-    if (nParam > 0 && nFrame == 0x5a) {
-      const int nThird = nParam / 3;
+    const int nShakeDuration = pMissileTxt->CltParam2;
+    if (nShakeDuration > 0 && nFrame == 0x5a) {
+      const int nThird = nShakeDuration / 3;
       const int nTimeA = nThird * 25000 / 0x19;
-      const int nTimeB = (nParam - 2 * nThird) * 25000 / 0x19;
+      const int nTimeB = (nShakeDuration - 2 * nThird) * 25000 / 0x19;
       GAME::View::SetShake(8, nTimeA, nTimeB, nTimeA);
     }
     if (pMissileTxt->CltSubMissile3 > 0 && (uint32_t)(nFrame - 0x74) <= 0xc6) {

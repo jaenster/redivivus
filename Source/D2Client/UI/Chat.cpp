@@ -270,7 +270,7 @@ static void sHandleIMECandidateList(HIMC hImc) {
     }
 
     gpIMECandidateList = (LPCANDIDATELIST)D2_ALLOC_AT(nAllocSize, ".\\UI\\chat.cpp", 0xed);
-    /* DWORD dwBufLen for ImmGetCandidateListA */ /* LPCANDIDATELIST lpCandList for ImmGetCandidateListA */ /* DWORD deIndex for ImmGetCandidateListA */ /* HIMC param_1 for ImmGetCandidateListA */ ImmGetCandidateListA(hImc, 0, gpIMECandidateList, nAllocSize);
+    ImmGetCandidateListA(hImc, 0, gpIMECandidateList, nAllocSize);
     if (!(gpIMECandidateList->dwStyle == 2 && gpIMECandidateList->dwCount == 1)) {
       return;
     }
@@ -547,13 +547,13 @@ void __stdcall ShutdownIME() {
     HIMC hIMC = ImmGetContext(hWnd);
     if (hIMC) {
       DWORD dwConversionMode;
-      /* BOOL param_2 for ImmSetOpenStatus */ /* HIMC param_1 for ImmSetOpenStatus */ ImmSetOpenStatus(hIMC, 0);
+      ImmSetOpenStatus(hIMC, 0);
       if (gnLanguageCode == 7 || gnLanguageCode == 0xc) {
-        /* LPDWORD lpfdwSentence for ImmGetConversionStatus */ /* LPDWORD lpfdwConversion for ImmGetConversionStatus */ /* HIMC param_1 for ImmGetConversionStatus */ ImmGetConversionStatus(hIMC, &dwConversionMode, &dwSentenceMode);
-        /* DWORD param_3 for ImmSetConversionStatus */ /* DWORD param_2 for ImmSetConversionStatus */ /* HIMC param_1 for ImmSetConversionStatus */ ImmSetConversionStatus(hIMC, 0, dwSentenceMode);
+        ImmGetConversionStatus(hIMC, &dwConversionMode, &dwSentenceMode);
+        ImmSetConversionStatus(hIMC, 0, dwSentenceMode);
       }
 
-      /* HIMC param_2 for ImmReleaseContext */ /* HWND param_1 for ImmReleaseContext */ ImmReleaseContext(D2gfx::D2GFX::GetHwnd(), hIMC);
+      ImmReleaseContext(D2gfx::D2GFX::GetHwnd(), hIMC);
     }
 
     gwcImeCompositionBuffer[0] = L'\0';

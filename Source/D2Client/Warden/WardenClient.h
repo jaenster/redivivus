@@ -95,7 +95,7 @@ void __fastcall Update(uint32_t dwTickArg);
 // @sourcefile .\WARDEN\WardenClient.cpp
 void __stdcall Shutdown();
 BOOL __fastcall Init(uint32_t dwModuleParam);
-void __fastcall SetGlobalFlag(uint32_t dwParam);
+void __fastcall SetGlobalFlag(uint32_t bInitialized);
 void __fastcall FreeModuleLibraries(struct D2WardenModuleStrc * pModule);
 #endif // D2_MODULE_D2Client
 // 5 internal functions (defined in .cpp)

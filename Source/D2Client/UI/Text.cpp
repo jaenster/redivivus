@@ -5885,7 +5885,7 @@ void __stdcall DrawScrollBackground() {
     D2gfx::D2GFX::DrawSolidRectEx(Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, ui::ScreenSizeX / 2, Inv::ScreenSizeY - 0x30, 0, DRAW_SOLID);
     if (!gpQuestScrollImageBg) {
       char szImagePath[260];
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szImagePath, "%s\\UI\\MENU\\scroin", "DATA\\GLOBAL");
+      wsprintfA(szImagePath, "%s\\UI\\MENU\\scroin", "DATA\\GLOBAL");
       gpQuestScrollImageBg = Core::Archive::ImageLoadDC6Ex(szImagePath, 0);
     }
 

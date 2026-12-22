@@ -17,7 +17,7 @@
 struct D2ArchiveStrc;
 struct D2UIFlagInitStrc;
 struct D2UIMouseMsgStrc;
-typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * param_1);
+typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * pMouseMsg);
 
 extern D2UIFlagInitStrc gsUIEngineFlagInit[4];
 extern D2UIFlagInitStrc gsUIEngineFlagInit2[4];

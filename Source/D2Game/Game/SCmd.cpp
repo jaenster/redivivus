@@ -288,8 +288,8 @@ void __fastcall SendUnitChangeID(D2ClientStrc * pClient, uint8_t nPacketId, uint
     aPacket.nUnitType = nObjectType;
     aPacket.dwUnitGUID = dwUnitGUID;
     aPacket.nMessageType = nMessageType;
-    aPacket.nParam2 = bIsTargetable;
-    aPacket.dwParam = nAnimMode;
+    aPacket.bIsTargetable = bIsTargetable;
+    aPacket.dwAnimMode = nAnimMode;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 0xc);
 }
 
@@ -547,8 +547,8 @@ void __fastcall SendUnitChangeMonsterXYNoPath(D2ClientStrc * pClient, uint8_t nP
     aPacket.nState = nState;
     aPacket.wX = wStateParam1;
     aPacket.wY = wStateParam2;
-    aPacket.nParam1 = bParam1;
-    aPacket.nParam2 = nHitClass;
+    aPacket.nModeParam = bParam1;
+    aPacket.nHitClass = nHitClass;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 0xc);
 }
 
@@ -560,9 +560,9 @@ void __fastcall SendUnitChangeMonsterIDPosition(D2ClientStrc * pClient, uint8_t 
     sPacket.nPacketId = nPacketId;
     sPacket.dwMonsterGUID = dwMonsterGUID;
     sPacket.nAttackType = nAttackType;
-    sPacket.nParam1 = nTargetUnitType;
+    sPacket.nTargetUnitType = nTargetUnitType;
     sPacket.dwTargetGUID = dwTarget;
-    sPacket.nParam2 = bParam2;
+    sPacket.nModeParam = bParam2;
     sPacket.wX = wX;
     sPacket.wY = wY;
     sQueuePacketForClient(pClient, &sPacket.nPacketId, 0x10);
@@ -578,8 +578,8 @@ void __fastcall SendUnitChangeMonsterXYPosition(D2ClientStrc * pClient, uint8_t 
     aPacket.nAction = nAction;
     aPacket.wX = wX;
     aPacket.wY = wY;
-    aPacket.nParam1 = bParam1;
-    aPacket.nParam2 = nHitClass;
+    aPacket.nModeParam = bParam1;
+    aPacket.nHitClass = nHitClass;
     aPacket.wX2 = wX2;
     aPacket.wY2 = wY2;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 0x10);
@@ -811,7 +811,7 @@ void __fastcall SendProgressiveSkill(D2ClientStrc * pClient, uint8_t nProgressPa
     D2SCmdProgressiveSkillStrc byOpcode;
     memset(&byOpcode, 0, sizeof(byOpcode));
     byOpcode.wSkillId = nSkillId;
-    byOpcode.nParam2 = nProgressParam;
+    byOpcode.nProgressParam = nProgressParam;
     byOpcode.wSkillLevel = nSkillLevel;
     byOpcode.nCasterType = nCasterType;
     byOpcode.dwValue1 = dwValue1;
@@ -1827,12 +1827,12 @@ void __fastcall SendUnitDoOverlay(D2ClientStrc * pClient, uint8_t byKillFlags, u
 void __fastcall SendChangeMonsterUnit(D2ClientStrc * pClient, uint32_t dwUnitGUID, uint8_t byNpcClassOrType, uint16_t wNpcCodeParam, uint16_t wUMods01, uint16_t wUMod2, uint16_t wIsChampion) {
     D2SCmdChangeMonsterUnitStrc byOpcode;
     byOpcode.dwUnitGUID = dwUnitGUID;
-    byOpcode.nParam5 = byNpcClassOrType;
+    byOpcode.nUnitType = byNpcClassOrType;
     byOpcode.wNameSeed = wNpcCodeParam;
-    byOpcode.wParam8 = wUMods01;
-    byOpcode.wParam10 = wUMod2;
+    byOpcode.wUMods01 = wUMods01;
+    byOpcode.wUMod2 = wUMod2;
     byOpcode.nPacketId = 'W';
-    byOpcode.wParam12 = wIsChampion;
+    byOpcode.wIsChampion = wIsChampion;
     sQueuePacketForClient(pClient, &byOpcode.nPacketId, 0xe);
 }
 

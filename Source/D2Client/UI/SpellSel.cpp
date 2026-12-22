@@ -933,7 +933,7 @@ void __fastcall DrawSkillRequirementTooltip(short * pwSkillId, int32_t bMouseOve
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszStr);
     pWszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszStr);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wszNumBuf[0] = L'\0';
+    wszNumBuf[0] = L'\0';
     wszNumBuf[1] = 0;
     wszNumBuf[2] = 0;
     wszNumBuf[3] = 0;

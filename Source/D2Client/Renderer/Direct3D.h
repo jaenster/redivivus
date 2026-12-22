@@ -19,7 +19,7 @@ namespace D2Client::Renderer {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall CopyPixelsWithStride(uint8_t * pSrc, uint8_t * pDest, size_t nWidthBytes, int nHeight, int nDestPitch, uint32_t dwParam6);
+void __fastcall CopyPixelsWithStride(uint8_t * pSrc, uint8_t * pDest, size_t nWidthBytes, int nHeight, int nDestPitch, uint32_t dwUnused);
 void __fastcall CloseRegistryKey(HKEY * phKey);
 #endif // D2_MODULE_D2Client
 

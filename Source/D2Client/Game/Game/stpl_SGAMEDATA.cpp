@@ -137,7 +137,7 @@ int32_t __fastcall Unknown3(const int32_t * pFields) {
 
 // Zeroes the four words after the first; same code as TSExplicitList<CELLIST>::Unknown3.
 // 00450880 is an out-of-line COMDAT copy with no callers.
-void* __fastcall Unknown4(void* pMemory, int nArg2, int nArg3) {
+void* __fastcall Unknown4(void* pMemory, int nUnused, int nUnused2) {
     uint32_t* pWords = (uint32_t*)pMemory;
     pWords[1] = 0;
     pWords[2] = 0;

@@ -44,15 +44,15 @@ void __fastcall ApplyModifierEffects(struct D2UnitStrc * pUnit);
 void __fastcall MakeFireExposionAttack(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t bApply);
 void __fastcall MakeMonsterCorpseExplodeAttack(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t bApply);
 void __fastcall SpawnDeathMissile(struct D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply);
-void __fastcall DurielDeathAndSpawn(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t nParam2);
+void __fastcall DurielDeathAndSpawn(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t nUnused);
 void __fastcall ApplyModifierGriswold(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion);
 void __fastcall ApplyModifierTheSmith(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion);
-void __fastcall SpawnBugLightning(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t nParam2);
+void __fastcall SpawnBugLightning(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t nUnused);
 // Nihlathak unique-modifier callback invoked when a missile he owns hits. When bIsChampion is non-zero and the unit is a missile whose txt has no MULTISHOT-owner flag, fires two flanking sub-missiles offset ±1 tile orthogonally from the original target direction using MakeMissile. Temporarily sets MONTYPE bit 0x80 on the owner monster to suppress recursion, then clears it.
 void __fastcall ApplyModifierNihlathak(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion);
-void __fastcall SpawnExplodingArrowDeath(struct D2UnitStrc * pUnit, int32_t nUMod, uint32_t nParam2);
+void __fastcall SpawnExplodingArrowDeath(struct D2UnitStrc * pUnit, int32_t nUMod, uint32_t nUnused);
 // Per-frame callback for suicide-exploder monsters (e.g. Flesh Beast). Fires only at Death animation frame 4. Reads the monster's treasure class index (difficulty-adjusted) to decide the explosion type: index 1 spawns MISSILE_Suicidefireexplode, index>=2 spawns MISSILE_Suicideiceexplode. Always spawns MISSILE_Suicidecorpseexplode at the unit's position as the secondary corpse-burst effect.
-void __fastcall SpawnSuicideExplosion(struct D2UnitStrc * pUnit, int32_t nUMod, uint32_t nParam2);
+void __fastcall SpawnSuicideExplosion(struct D2UnitStrc * pUnit, int32_t nUMod, uint32_t nUnused);
 void __fastcall PregnantCorpseBurst(struct D2UnitStrc * pUnit);
 void __fastcall SetNameSeed2(struct D2UnitStrc * pUnit, uint16_t nNameSeed);
 #endif // D2_MODULE_D2Client

@@ -745,7 +745,7 @@ void __fastcall SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifier, int32_t
 }
 
 // 1.14d mac: 0011dc9a
-void __fastcall DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod, int32_t nParam2) {
+void __fastcall DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod, int32_t nUnused) {
     int nCurrentFrame;
     uint32_t sNewSeed;
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
@@ -854,7 +854,7 @@ void __fastcall ApplyModifierTheSmith(D2UnitStrc * pUnit, int32_t nUMod, int32_t
 }
 
 // 1.14d mac: 0011debf
-void __fastcall SpawnBugLightning(D2UnitStrc * pUnit, int32_t nUMod, int32_t nParam2) {
+void __fastcall SpawnBugLightning(D2UnitStrc * pUnit, int32_t nUMod, int32_t nUnused) {
     int nFrameCount;
     int nCurFrame;
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurFrame, &nFrameCount);
@@ -940,7 +940,7 @@ void __fastcall ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUMod, int32_
 }
 
 // 1.14d mac: 0011e503
-void __fastcall SpawnExplodingArrowDeath(D2UnitStrc * pUnit, int32_t nUMod, uint32_t nParam2) {
+void __fastcall SpawnExplodingArrowDeath(D2UnitStrc * pUnit, int32_t nUMod, uint32_t nUnused) {
     int nPosY;
     int32_t nPosX;
     int nTotalFrames;
@@ -973,7 +973,7 @@ void __fastcall SpawnExplodingArrowDeath(D2UnitStrc * pUnit, int32_t nUMod, uint
 
 // Per-frame callback for suicide-exploder monsters (e.g. Flesh Beast). Fires only at Death animation frame 4. Reads the monster's treasure class index (difficulty-adjusted) to decide the explosion type: index 1 spawns MISSILE_Suicidefireexplode, index>=2 spawns MISSILE_Suicideiceexplode. Always spawns MISSILE_Suicidecorpseexplode at the unit's position as the secondary corpse-burst effect.
 // 1.14d mac: 0011e5bd
-void __fastcall SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMod, uint32_t nParam2) {
+void __fastcall SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMod, uint32_t nUnused) {
     int32_t nPosY;
     eMissilesId eMissileId;
     D2MonStatsTxt* pMonStatsTxt;

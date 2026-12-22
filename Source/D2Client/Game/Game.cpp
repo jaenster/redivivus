@@ -787,7 +787,7 @@ void __stdcall InitEclipseEnvironment() {
 }
 
 // 1.14d mac: 0006e8de
-void __stdcall ExitFunc(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3) {
+void __stdcall ExitFunc(uint32_t dwUnused, uint32_t dwUnused2, uint32_t dwUnused3) {
     D2gfx::D2GFX::D2GfxDestroyWindow();
     D2gfx::D2GFX::Release();
 }
@@ -1293,7 +1293,7 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused) {
       if ((int)nScreenIndex < gnBetaScreenCount) {
         /* `DrawBetaScreen` caches the DC6 at `gD2QServer.congratsBgImage` when nullptr.
                           */ if (!gBetaScreenEntries[nScreenIndex].cachedImage) {
-          /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szImagePath, "%s\\ui\\betascreens\\%s", "DATA\\GLOBAL", gBetaScreenEntries[nScreenIndex].fileName);
+          wsprintfA(szImagePath, "%s\\ui\\betascreens\\%s", "DATA\\GLOBAL", gBetaScreenEntries[nScreenIndex].fileName);
           pLoadedImage = Core::Archive::ImageLoadDC6Ex(szImagePath, 0);
           gBetaScreenEntries[gBetaScreenIndex].cachedImage = pLoadedImage;
           gBetaScreenEntries[gBetaScreenIndex].lastLoadTick = GetTickCount();
@@ -2063,7 +2063,7 @@ void __stdcall RegisterEventHandlers() {
 }
 
 // 1.14d mac: 000716ca
-void __fastcall ExitGame(int32_t nParam) {
+void __fastcall ExitGame(int32_t nUnused) {
     int nMsgArg;
     ClientModeInGame::SetExitVar1(0);
     D2CLIENT_ExitVar2 = 1;
@@ -2235,7 +2235,7 @@ void __fastcall ConnectionRefused(int32_t nReason) {
 
 // While load timer active, draw loading message; otherwise cleanup after loading act.
 // 1.14d mac: 0006f1fa
-uint32_t __stdcall LoadingScreenUpdateOrCleanup(uint32_t dwArg1) {
+uint32_t __stdcall LoadingScreenUpdateOrCleanup(uint32_t dwUnused) {
     uint32_t bExpired = 0;
     if (TIMER_IsExpired(&gLoadTimerDurationMs)) {
       UI::ui::CleanupAfterLoadingAct();

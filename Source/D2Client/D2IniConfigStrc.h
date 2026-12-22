@@ -105,7 +105,7 @@ typedef BOOL (__stdcall *fnIsSocketConnected)();
 #endif
 #ifndef RECON_FPTD_fnLogIndent
 #define RECON_FPTD_fnLogIndent
-typedef int (*fnLogIndent)(int nAction, int nParam);
+typedef int (*fnLogIndent)(int nAction, int nDelta);
 #endif
 #ifndef RECON_FPTD_fnLogWriteLine
 #define RECON_FPTD_fnLogWriteLine
@@ -133,7 +133,7 @@ typedef int (__stdcall *fnSendCheckAd)();
 #endif
 #ifndef RECON_FPTD_fnSendClickAd
 #define RECON_FPTD_fnSendClickAd
-typedef int (__fastcall *fnSendClickAd)(uint32_t dwAdId, int nParam);
+typedef int (__fastcall *fnSendClickAd)(uint32_t dwAdId, int bRequestType);
 #endif
 #ifndef RECON_FPTD_fnSendCreateAccount
 #define RECON_FPTD_fnSendCreateAccount
@@ -153,7 +153,7 @@ typedef void (__fastcall *fnSendGetFileTime)(char * szFile, uint32_t dwTime);
 #endif
 #ifndef RECON_FPTD_fnSendJoinChannel
 #define RECON_FPTD_fnSendJoinChannel
-typedef BOOL (__fastcall *fnSendJoinChannel)(char * szChan, int nFlags, int nParam);
+typedef BOOL (__fastcall *fnSendJoinChannel)(char * szChan, int nFlags, int nJoinType);
 #endif
 #ifndef RECON_FPTD_fnSendKeepAlive
 #define RECON_FPTD_fnSendKeepAlive
@@ -185,7 +185,7 @@ typedef void (__fastcall *fnSendNotifyJoin)(char * szName, char * szPass);
 #endif
 #ifndef RECON_FPTD_fnSendQueryAdURL
 #define RECON_FPTD_fnSendQueryAdURL
-typedef char * (__fastcall *fnSendQueryAdURL)(uint32_t dwParam);
+typedef char * (__fastcall *fnSendQueryAdURL)(uint32_t dwAdId);
 #endif
 #ifndef RECON_FPTD_fnSendQueryRealms2
 #define RECON_FPTD_fnSendQueryRealms2
@@ -217,7 +217,7 @@ typedef void (__stdcall *fnSetDownloadCancelFlag)();
 #endif
 #ifndef RECON_FPTD_fnSetLoggingFlag
 #define RECON_FPTD_fnSetLoggingFlag
-typedef void (__fastcall *fnSetLoggingFlag)(struct D2IniConfigStrc * dwParam);
+typedef void (__fastcall *fnSetLoggingFlag)(struct D2IniConfigStrc * pIniConfig);
 #endif
 #ifndef RECON_FPTD_fnWaitForChangePassword
 #define RECON_FPTD_fnWaitForChangePassword

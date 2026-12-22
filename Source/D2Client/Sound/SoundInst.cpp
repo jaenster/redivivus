@@ -321,7 +321,7 @@ void __fastcall PlayEnvironmentSound(int32_t nSoundId, int32_t nPosX, int32_t nP
     }
 }
 
-int __fastcall SoundPlaySound(eD2Sounds nSoundId, D2UnitStrc * pUnit, int32_t nDelay, int32_t nVolume, int32_t nParam) {
+int __fastcall SoundPlaySound(eD2Sounds nSoundId, D2UnitStrc * pUnit, int32_t nDelay, int32_t nVolume, int32_t nStreamStartPos) {
     if (!gnSoundChannelCount) {
       return 0;
     }
@@ -350,7 +350,7 @@ int __fastcall SoundPlaySound(eD2Sounds nSoundId, D2UnitStrc * pUnit, int32_t nD
       pChannel->nVolume = nVolume;
       pChannel->nSoundId = nSoundId;
       pChannel->nScheduledTime = nTick + nDelay;
-      pChannel->nParam = nParam;
+      pChannel->nStreamStartPos = nStreamStartPos;
       pChannel->nPriority = 0xff;
       pChannel->nPriorityByte = pSoundsTxt->Priority;
       D2SoundPositionStrc sPosition;
@@ -872,7 +872,7 @@ void __fastcall UpdateAllChannels(uint32_t nFrameTime) {
           const int nRestartParam = *(int*)pChannel->undefined_0x41;
           if (nRestartParam) {
             *(int*)pChannel->undefined_0x41 = 0;
-            pChannel->nParam = nRestartParam;
+            pChannel->nStreamStartPos = nRestartParam;
             bRestart = 1;
           }
 

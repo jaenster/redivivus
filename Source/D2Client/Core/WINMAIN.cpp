@@ -52,11 +52,11 @@ typedef int32_t (__stdcall *pfnSCmdErrorCallback)(uint32_t * pErrorInfo);
 #endif
 #ifndef RECON_FPTD_WndProcB
 #define RECON_FPTD_WndProcB
-typedef LRESULT (__stdcall *WndProcB)(HWND param_1, uint32_t uMsg, WPARAM param_3, LPARAM param_4);
+typedef LRESULT (__stdcall *WndProcB)(HWND hWnd, uint32_t uMsg, WPARAM wParam, LPARAM lParam);
 #endif
 #ifndef RECON_FPTD_fpGameLoopFunction
 #define RECON_FPTD_fpGameLoopFunction
-typedef uint32_t (__stdcall *fpGameLoopFunction)(uint32_t param_1);
+typedef uint32_t (__stdcall *fpGameLoopFunction)(uint32_t nTickIndex);
 #endif
 
 static ARGLIST gaClientCmdLineArgs[8] = {
@@ -200,7 +200,7 @@ BOOL __stdcall CmdLineEnableRecording(CMDPARAMS * pParams, char * szCmdLine) {
 
 // Callback wrapper to show command-line help message box.
 // 1.14d mac: 0005e029
-int __stdcall CmdLineShowHelpCallback(uint32_t dwArg1) {
+int __stdcall CmdLineShowHelpCallback(uint32_t dwUnused) {
     CmdLineShowHelpIfNotDeveloper(nullptr, nullptr);
     return 0;
 }
@@ -293,7 +293,7 @@ BOOL __stdcall LoadDataForGameAndInitServer(D2IniConfigStrc * D2IniData) {
       return 1;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(D2Game::Save::szSaveCharacterName, "%s", "noname");
+    wsprintfA(D2Game::Save::szSaveCharacterName, "%s", "noname");
     return 1;
 }
 

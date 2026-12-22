@@ -44,11 +44,11 @@ typedef int32_t (__stdcall *pfnSCmdErrorCallback)(uint32_t * pErrorInfo);
 #endif
 #ifndef RECON_FPTD_WndProcB
 #define RECON_FPTD_WndProcB
-typedef LRESULT (__stdcall *WndProcB)(HWND param_1, uint32_t uMsg, WPARAM param_3, LPARAM param_4);
+typedef LRESULT (__stdcall *WndProcB)(HWND hWnd, uint32_t uMsg, WPARAM wParam, LPARAM lParam);
 #endif
 #ifndef RECON_FPTD_fpGameLoopFunction
 #define RECON_FPTD_fpGameLoopFunction
-typedef uint32_t (__stdcall *fpGameLoopFunction)(uint32_t param_1);
+typedef uint32_t (__stdcall *fpGameLoopFunction)(uint32_t nTickIndex);
 #endif
 
 char * gpszCmdLineHelpText = (char*)"Available command line options:\012  -set[default command line]\011\011Set new default command line string\012  -lng[lngfile]\011\011\011Use \"lngfile\" for language resources\012"; D2_GLOBAL_GUARD(gpszCmdLineHelpText, "gpszCmdLineHelpText");
