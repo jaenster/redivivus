@@ -505,7 +505,7 @@ static inline void MoveNodeToSubTile(D2GroundSubTileStrc * pDstSubTile, D2TileCm
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-// @note ESI nErrLine is not a real input (ESI is only saved, then overwritten at 00609c82). It stays because the halt tail at 00609cbb is reached at two stack depths (PUSH 0x202 with ESI/EDI saved, PUSH 0x213 after POP ESI); without it the decompiler reads the 0x213 slot as unaff_ESI.
+// @note ESI nErrLine is not a real input (ESI is only saved, then overwritten at 00609c82). It stays because the halt tail at 00609cbb is reached at two stack depths (PUSH 0x202 with ESI/EDI saved, PUSH 0x213 after POP ESI); without it the decompiler reads the 0x213 slot as an unaffected ESI.
 static void __stdcall sSerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSet, D2TileLibraryEntryStrc * pDstEntry, uintptr_t nErrLine) {
     int nCopiedNodes;
     uint16_t wOrientationTmp;
@@ -555,7 +555,7 @@ static void __stdcall sSerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSet, D2Ti
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-// @note ESI nErrLine is not a real input (ESI is only saved, then overwritten at 00609df0). It stays because the halt tail at 00609d71 is reached at several stack depths (0x224/0x22d/0x239/0x247); without it the decompiler reads the 0x239 line as unaff_ESI.
+// @note ESI nErrLine is not a real input (ESI is only saved, then overwritten at 00609df0). It stays because the halt tail at 00609d71 is reached at several stack depths (0x224/0x22d/0x239/0x247); without it the decompiler reads the 0x239 line as an unaffected ESI.
 static uint32_t __stdcall sExportCacheToBuffer(D2TileCmpTileSetListStrc * pTileSetList, D2TileLibraryHeaderStrc * * ppOutBuffer, DWORD nErrLine) {
     D2TileLibraryEntryStrc* pSerialTileSetArray;
     size_t nTileSetArrayBytes;

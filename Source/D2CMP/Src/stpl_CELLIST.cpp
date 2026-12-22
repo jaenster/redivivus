@@ -857,7 +857,7 @@ template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CH
     this->m_terminator.m_next = ~(uintptr_t)pTerminator;
 }
 
-template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Unknown3(void* pBlock, int nArg2, int nArg3) {
+template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Unknown3(void* pBlock, int nUnused, int nUnused2) {
     uint32_t* pWords = (uint32_t*)pBlock;
     pWords[1] = 0;
     pWords[2] = 0;

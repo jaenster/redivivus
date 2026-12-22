@@ -46,7 +46,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) tagRGBQUAD {
     tagRGBQUAD() = default;
     tagRGBQUAD(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    tagRGBQUAD(BYTE a0, BYTE a1, BYTE a2, BYTE a3) : rgbBlue(a0), rgbGreen(a1), rgbRed(a2), rgbReserved(a3) {}
+    tagRGBQUAD(BYTE byBlue, BYTE byGreen, BYTE byRed, BYTE byReserved) : rgbBlue(byBlue), rgbGreen(byGreen), rgbRed(byRed), rgbReserved(byReserved) {}
 
     /* 0x00 */ BYTE rgbBlue;
     /* 0x01 */ BYTE rgbGreen;

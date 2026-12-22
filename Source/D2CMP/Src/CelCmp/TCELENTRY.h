@@ -18,7 +18,7 @@
 // Data types
 D2_PACKED_BEGIN struct __attribute__((packed)) TCELENTRY {
     /* 0x00 */ TSLink<TCELENTRY> m_link;
-    /* 0x08 */ uint32_t dwArg7;
+    /* 0x08 */ uint32_t dwFlip;
     /* 0x0C */ uint32_t nWidth;
     /* 0x10 */ uint32_t nHeight;
     /* 0x14 */ uint32_t nPixelCount;

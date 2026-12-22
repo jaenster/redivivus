@@ -32,7 +32,7 @@ void __fastcall CreateCelFrames(::CELLIST * pRawFile, DC6 * pCelFile) {
       DC6Block* pNewFrame;
       nFrameDataSize = nDirCount->nWidth * nDirCount->nHeight * 3;
       pNewFrame = (DC6Block*)D2_ALLOC_AT(nFrameDataSize + sizeof(DC6Block) + 3, ".\\SRC\\Raw.cpp", 0x22);
-      pNewFrame->nFlip = nDirCount->dwArg7;
+      pNewFrame->nFlip = nDirCount->dwFlip;
       pNewFrame->nWidth = nDirCount->nWidth;
       pNewFrame->nHeight = nDirCount->nHeight;
       pNewFrame->nOffsetX = nDirCount->nOffsetX;
