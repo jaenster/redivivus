@@ -85,7 +85,7 @@ int GAMESETUP_ReturnTrue(void);
 // bytes); only the bytes the shell uses are laid out.
 struct MacDisplayState {
     uint8_t unk00[8];
-    bool bFullScreen;
+    bool bWindowed;
     uint8_t unk09;
     uint8_t b0A;
     uint8_t b0B;

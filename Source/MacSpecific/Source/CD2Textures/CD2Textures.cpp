@@ -60,8 +60,8 @@ void CD2TEXTURES_Construct(::CD2Textures * pThis, int nMaxWidth, int nMaxHeight,
     pThis->pFreeTail->nId = nEntries;
     pThis->nUsedBytes = 0;
     pThis->nReserveBytes = 0;
-    BOOL_005c8a64 = 0;
-    BOOL_005c8a68 = 0;
+    gbAGPTextures = 0;
+    gbRectangleTextures = 0;
 }
 
 // Stores the depth, allocates an aligned staging buffer and computes the texture memory budget from a vtable size query.
@@ -70,7 +70,7 @@ void CD2TEXTURES_Construct(::CD2Textures * pThis, int nMaxWidth, int nMaxHeight,
 void CD2TEXTURES_Init(::CD2Textures * pThis, int nBytesPerPixel) {
     size_t nAllocSize;
     pThis->nBytesPerPixel = nBytesPerPixel;
-    if (!BOOL_005c8a64) {
+    if (!gbAGPTextures) {
       void* pDest;
       nAllocSize = pThis->nMaxHeight * nBytesPerPixel * pThis->nMaxWidth + 0x1f;
       pDest = D2_ALLOC_AT(nAllocSize, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../MacSpecific/Source/CD2Textures/CD2Textures.cpp", 0xb8);
@@ -133,7 +133,7 @@ void _CD2Textures(::CD2Textures * pThis) {
 void _CD2Textures_D2(::CD2Textures * pThis) {
     pThis->vptr = &CD2TexturesVtable_003e26d8;
     D2_FREE_AT(pThis->pNodes, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../MacSpecific/Source/CD2Textures/CD2Textures.cpp", 0xf5);
-    if (BOOL_005c8a64) {
+    if (gbAGPTextures) {
       return;
     }
 
@@ -251,9 +251,9 @@ void CD2TEXTURES_ReleaseEntry(::CD2Textures * pThis, D2TextureNodeStrc * pNode) 
 
     releaseNode:
     pThis->nUsedBytes -= pNode->nHeight * pNode->nWidth * pThis->nBytesPerPixel + pThis->nTextureOverhead;
-    ::CD2Textures* pThis_00 = pThis;
+    ::CD2Textures* pTextures = pThis;
     CD2TEXTURES_ListRemove(pThis, &pThis->pUsedHead, &pThis->pUsedTail, pNode->nId - 1);
-    CD2TEXTURES_ListAppend(pThis_00, &pThis->pFreeHead, &pThis->pFreeTail, pNode);
+    CD2TEXTURES_ListAppend(pTextures, &pThis->pFreeHead, &pThis->pFreeTail, pNode);
 }
 
 // Pops an entry from the free list, refilling it first if empty, and returns it.
