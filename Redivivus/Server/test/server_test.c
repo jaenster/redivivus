@@ -2221,11 +2221,15 @@ int main(void) {
     tConfig.listen_address = "::1";
     CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_UNSUPPORTED);
     rd_server_config_init(&tConfig);
+    CHECK_EQ(tConfig.pandemonium_event, 0);
     tConfig.raw_stream = 2;
     CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
     rd_server_config_init(&tConfig);
     CHECK_EQ(tConfig.realm_size, sizeof(rd_realm_callbacks));
     tConfig.realm_size = (uint32_t)RD_REALM_CALLBACKS_SIZE_V1 - 1;
+    CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
+    rd_server_config_init(&tConfig);
+    tConfig.pandemonium_event = 2;
     CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
     CHECK_EQ(rd_server_create(NULL, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
     CHECK(pServer == NULL);
@@ -2261,6 +2265,7 @@ int main(void) {
     tConfig.struct_size = (uint32_t)RD_SERVER_CONFIG_SIZE_V1;
     tConfig.connections_per_ip = 5;
     tConfig.raw_stream = 7;
+    tConfig.pandemonium_event = 7;
     tConfig.data_dir = szData && *szData ? szData : NULL;
     tConfig.log = QuietLog;
     memset(&tRealm, 0, sizeof(tRealm));

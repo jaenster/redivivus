@@ -56,8 +56,8 @@ struct ActPlayer {
     uint32_t nClientId = 0;
     int32_t nJoinResult = -1;
 
-    ActPlayer(uint8_t nAct, uint8_t nClass, const char * szName) {
-        pGame = EngineTest::SharedGame();
+    ActPlayer(uint8_t nAct, uint8_t nClass, const char * szName, ::SGAMEDATA * pInGame = nullptr) {
+        pGame = pInGame ? pInGame : EngineTest::SharedGame();
         if (!pGame) {
             return;
         }

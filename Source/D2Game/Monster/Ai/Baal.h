@@ -57,6 +57,11 @@ void __fastcall ThinkUberBaal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, st
 // Baal Crab Clone AI tick. Verifies its owner (both AI-general owner and unit owner) is still alive; kills itself via KillMonster if owner is dead. If alive, runs the same SelectTargetBaal + anchor + sEvaluateCombatAction loop as the real crab, but suppresses action ids 7/9/14/15 (special Baal-only actions), replacing them with action 2. Walks to idle position if no target found.
 void __fastcall ThinkBaalCrabClone(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam);
 #endif // D2_MODULE_D2Game
+#if D2_TARGET_SERVER
+struct D2UnitStrc * SelectTarget(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int * pBestScore, int * pCandidateCount);
+BOOL HasPowerfulSkill(struct D2UnitStrc * pUnit);
+int32_t SelectWeightedAction(int * pnWeights, int32_t nWeightCount, struct D2UnitStrc * pUnit);
+#endif
 // 10 internal functions (defined in .cpp)
 
 } // namespace D2Game::Monster::AI::Baal

@@ -33,6 +33,7 @@
 #include "Source/D2Net/D2Net.h"
 #include "Source/Fog/Fog.h"  // D2MemoryManagerStrc
 #include "Source/D2Headers/D2MaxPlayers.h"
+#include "Redivivus/Server/PandemoniumEvent.h"
 #include "Redivivus/Server/ServerInternal.h"
 #include "Redivivus/Server/ServerListen6.h"
 
@@ -496,7 +497,8 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
         strcmp(pConfig->listen_address, "0.0.0.0") != 0) {
         return RD_ERR_UNSUPPORTED;
     }
-    if (pConfig->raw_stream > 1 || pConfig->keep_young_games > 1 || pConfig->save_interval_frames > 0x7fffffff ||
+    if (pConfig->raw_stream > 1 || pConfig->keep_young_games > 1 || pConfig->pandemonium_event > 1 ||
+        pConfig->save_interval_frames > 0x7fffffff ||
         (pConfig->realm_size && pConfig->realm_size < RD_REALM_CALLBACKS_SIZE_V1)) {
         return RD_ERR_INVALID_ARGUMENT;
     }
@@ -524,6 +526,7 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     s.tListener.nPort = pConfig->listen_port ? pConfig->listen_port : 4000;
     s.tListener.nConnectionsPerIp = pConfig->connections_per_ip;
     s.tListener.bRawStream = pConfig->raw_stream != 0;
+    Redivivus::PandemoniumEvent::SetEnabled(pConfig->pandemonium_event != 0);
     s.nSaveIntervalFrames = pConfig->save_interval_frames;
     s.nEmptyGameIdleMs = pConfig->empty_game_idle_ms;
     s.bKeepYoungGames = pConfig->keep_young_games != 0;

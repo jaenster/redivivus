@@ -21,6 +21,9 @@
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Unwritten.h"
 #include "Source/D2Headers/D2MaxPlayers.h"
+#if D2_TARGET_SERVER
+#include "Redivivus/Server/PandemoniumEvent.h"
+#endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -923,8 +926,26 @@ void __fastcall SpawnTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2Common::DATATBLS::ItemStats::SetState(pTentacle, STATE_uberminion, 1);
 }
 
+#if D2_TARGET_SERVER
+// What the Pandemonium Event's Uber Baal (Redivivus/Server/PandemoniumEvent.cpp) takes from this file.
+D2UnitStrc * SelectTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * pBestScore, int * pCandidateCount) {
+    return sSelectTargetBaal(pGame, pBestScore, pCandidateCount, nullptr, (fpAiTargetPredicate)IsUnitInRange, pUnit);
+}
+
+BOOL HasPowerfulSkill(D2UnitStrc * pUnit) {
+    return sHasPowerfulSkill(pUnit);
+}
+
+int32_t SelectWeightedAction(int * pnWeights, int32_t nWeightCount, D2UnitStrc * pUnit) {
+    return sSelectWeightedAction(pnWeights, nWeightCount, pUnit);
+}
+#endif
+
 // 1.14d mac: 001a0f4e
 void __fastcall ThinkUberBaal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+#if D2_TARGET_SERVER
+    ::Redivivus::PandemoniumEvent::ThinkBaal(pGame, pUnit, pAiParam);
+#endif
 
 }
 

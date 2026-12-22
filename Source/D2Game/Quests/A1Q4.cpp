@@ -17,6 +17,9 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#if D2_TARGET_SERVER
+#include "Redivivus/Server/PandemoniumEvent.h"
+#endif
 
 using ::D2Common::Units::GetClassIdInline;
 
@@ -1700,13 +1703,21 @@ BOOL __fastcall CubeSpecialOutputCowPortal(::SGAMEDATA * pGame, D2UnitStrc * pPl
 // Lives in the A1Q4 file alongside the cow-portal recipe; never wired up.
 // 1.14d mac: 0021d77e
 BOOL __fastcall CubeSpecialOutputQuest(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+#if D2_TARGET_SERVER
+    return ::Redivivus::PandemoniumEvent::CubeKeys(pGame, pUnit);
+#else
     return 0;
+#endif
 }
 
 // A1Q4 — CubeSpecialOutputQuest2: unused cube-recipe stub, always returns 0.
 // 1.14d mac: 0021d785
 BOOL __fastcall CubeSpecialOutputQuest2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+#if D2_TARGET_SERVER
+    return ::Redivivus::PandemoniumEvent::CubeOrgans(pGame, pUnit);
+#else
     return 0;
+#endif
 }
 
 // A1Q4 — Objects_InitFn61: trivial object-init that schedules event 7 (anim/update)

@@ -39,6 +39,9 @@
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Objects/Objects.data.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#if D2_TARGET_SERVER
+#include "Redivivus/Server/PandemoniumEvent.h"
+#endif
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -824,6 +827,9 @@ static inline void ClearGameToken(uint32_t nGameToken) {
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001acf33
 void __fastcall DestroyGame(uint32_t nGameToken, ::SGAMEDATA * pGame) {
+#if D2_TARGET_SERVER
+    ::Redivivus::PandemoniumEvent::ForgetGame(pGame);
+#endif
     ClearGameToken(nGameToken);
     Monster::MonsterRegion::FreeMonsterRegion(pGame->pMemoryPool, pGame->pMonsterRegion);
     Objects::ObjectsRgn::FreeObjectControl(pGame);
