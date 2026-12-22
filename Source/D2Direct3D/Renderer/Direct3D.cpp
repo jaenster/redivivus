@@ -175,7 +175,7 @@ GUID IID_IDirectDraw7 = {
     /* .Data3 = */ 0x11d1,
     /* .Data4 = */ { 0x8c, 'J', '\x00', 0xc0, 'O', 0xd9, '0', 0xc5 }
 }; D2_GLOBAL_GUARD(IID_IDirectDraw7, "IID_IDirectDraw7");
-static BOOL BOOL_0074c020 = 0x64; D2_STATIC_GUARD(BOOL_0074c020, "BOOL_0074c020");
+static BOOL gnContrast = 0x64; D2_STATIC_GUARD(gnContrast, "gnContrast");
 uint32_t gsD3DTextureDescTemplate[8] = { 0x20, 0x41, 0x0, 0x10, 0x7c00, 0x3e0, 0x1f, 0x8000 }; D2_GLOBAL_GUARD(gsD3DTextureDescTemplate, "gsD3DTextureDescTemplate");
 namespace D2Direct3D::Renderer {
 unsigned int gnD3DTextureCapFlags = {}; D2_GLOBAL_GUARD(gnD3DTextureCapFlags, "D2Direct3D::Renderer::gnD3DTextureCapFlags");
@@ -426,7 +426,7 @@ BOOL __fastcall SetOption(int nOption, intptr_t nValue) {
       return 0;
     }
 
-    BOOL_0074c020 = (BOOL)nValue;
+    gnContrast = (BOOL)nValue;
     return 1;
 }
 
@@ -783,7 +783,7 @@ void __fastcall SetGamma(int nGamma) {
       return;
     }
 
-    Fog::Src::DataArrays::FillArrayWithRandomInts(nGamma, aGammaRamp, (double)BOOL_0074c020, 2, 0x100, 0xffff);
+    Fog::Src::DataArrays::FillArrayWithRandomInts(nGamma, aGammaRamp, (double)gnContrast, 2, 0x100, 0xffff);
     // aGammaRamp is a DDGAMMARAMP: three 256-entry WORD channels, green and blue copied from red.
     memcpy(&aGammaRamp[128], aGammaRamp, sizeof(aGammaRamp) / 3);
     memcpy(&aGammaRamp[256], aGammaRamp, sizeof(aGammaRamp) / 3);
