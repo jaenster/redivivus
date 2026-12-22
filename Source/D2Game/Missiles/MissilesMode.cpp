@@ -154,6 +154,7 @@
 #include "Source/D2Headers/D2Arch.h"
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -4915,7 +4916,7 @@ int __fastcall SrvDoFuncBoneWallMaker(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
           Monsters::InitUmods(pGame, pSummon, 0xf, 0);
           SKILLS::SkillNec::ApplySummonBuffs(pGame, pOwner, pSummon, eSkillId, nSkillLevel, 0);
           D2Common::Units::StoreOwner(pSummon, pOwner);
-          GAME::Targets::AddNodeToTable(pGame, pSummon, nullptr, 9);
+          GAME::Targets::AddNodeToTable(pGame, pSummon, nullptr, D2_UNIT_NODES_NEUTRAL);
           int32_t nCount = D2Common::Units::Missile::GetTargetY(pUnit);
           --nCount;
           D2Common::Units::Missile::SetTargetY(pUnit, nCount);

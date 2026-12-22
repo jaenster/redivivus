@@ -9,6 +9,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -20,7 +21,7 @@
 #define D2_NEW_POOL_AT(pPool, T, szFile, nLine) ((T*)D2_ALLOC_POOL_AT((pPool), sizeof(T), (szFile), (nLine)))
 #endif
 
-static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA1Q5Strc) == 0x120, "D2_NEW_AT(D2QuestDataA1Q5Strc): the 32-bit layout must be the 0x120 bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA1Q5Strc) == 0x120 + 8 * (D2_A1Q5_PLAYER_LIST - 12), "D2_NEW_AT(D2QuestDataA1Q5Strc): the 32-bit layout must be the 0x120 bytes 1.14d allocates (and two entries more per player past twelve)");
 
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
@@ -220,7 +221,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
               }
 
               pQuestSpecific->nPlayersForRewardCount--;
-              if (pQuestSpecific->nPlayersInTowerCount < 0xc) {
+              if (pQuestSpecific->nPlayersInTowerCount < D2_A1Q5_PLAYER_LIST) {
                 pQuestSpecific->aPlayersInTowerGUIDs[pQuestSpecific->nPlayersInTowerCount] = nPlayerGuid;
                 pQuestSpecific->nPlayersInTowerCount++;
               }
@@ -449,7 +450,7 @@ BOOL __fastcall OperateFuncReadTowerTome(D2ObjectOperateFnArg * pOperation) {
     return 0;
 }
 
-// A1Q5 (Forgotten Tower) per-player completion iterator callback (invoked from OnTowerComplete for each player). Skips players already Completed. If the player is in LEVEL_TowerCellarLevel5: sets JustCompleted+Completed, clears RewardAwaits, fires attach-sound event 0x25, and appends the player GUID into the quest's bounded reward-GUID array (capacity 0xc). Players outside the tower level receive QUESTSTATE_CannotCompleteQuestInGame instead.
+// A1Q5 (Forgotten Tower) per-player completion iterator callback (invoked from OnTowerComplete for each player). Skips players already Completed. If the player is in LEVEL_TowerCellarLevel5: sets JustCompleted+Completed, clears RewardAwaits, fires attach-sound event 0x25, and appends the player GUID into the quest's bounded reward-GUID array (capacity D2_A1Q5_PLAYER_LIST, 0xc). Players outside the tower level receive QUESTSTATE_CannotCompleteQuestInGame instead.
 // 1.14d mac: 00220d49
 BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     int32_t nPlayerGUID;
@@ -486,7 +487,7 @@ BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc * 
         } else {
           nPlayerGUID = UnitGetId(pUnit);
         }
-        if (pQuestSpecific->nPlayersForRewardCount < 0xc) {
+        if (pQuestSpecific->nPlayersForRewardCount < D2_A1Q5_PLAYER_LIST) {
           pQuestSpecific->aPlayersForRewardGUIDs[pQuestSpecific->nPlayersForRewardCount] = nPlayerGUID;
           pQuestSpecific->nPlayersForRewardCount++;
           return 0;
@@ -935,7 +936,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     return;
 }
 
-// A1Q5 (The Forgotten Tower) per-game quest registration. Zeroes the state-handler table then wires the per-state callbacks: [0]=Callback_00 (gossip), [3]=Callback_03 (area/tower entry), [8]=Callback_08 (Countess/clear), [0xa]=Callback_10 (player left), [0xb]=Callback_11 (Akara dialog/turn-in), [0xd]=Callback_13 (reload). Sets nQuestIdReal=QUEST_ForgottenTower, installs the NPC gossip table (aNpcGossipData), fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, nSequenceQuestId=QUEST_ToolsOfTheTrade (next quest), nInitNo=4, fpStatusFilter=null. Allocates the 0x120-byte A1Q5-specific data from the game memory pool, zeroes it, and inits its GUID player-count list (SetPlayerCountToZero). Pure registration; no quest-record state I/O.
+// A1Q5 (The Forgotten Tower) per-game quest registration. Zeroes the state-handler table then wires the per-state callbacks: [0]=Callback_00 (gossip), [3]=Callback_03 (area/tower entry), [8]=Callback_08 (Countess/clear), [0xa]=Callback_10 (player left), [0xb]=Callback_11 (Akara dialog/turn-in), [0xd]=Callback_13 (reload). Sets nQuestIdReal=QUEST_ForgottenTower, installs the NPC gossip table (aNpcGossipData), fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, nSequenceQuestId=QUEST_ToolsOfTheTrade (next quest), nInitNo=4, fpStatusFilter=null. Allocates the 0x120-byte (at up to twelve players) A1Q5-specific data from the game memory pool, zeroes it, and inits its GUID player-count list (SetPlayerCountToZero). Pure registration; no quest-record state I/O.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q5.cpp
 // 1.14d mac: 0021e6ca
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {

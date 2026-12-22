@@ -146,6 +146,9 @@
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#if D2_TARGET_SERVER
+#include "Source/D2Game/Game/Server.h"  // gpfnServerGuildHook
+#endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -2350,6 +2353,13 @@ static int32_t __stdcall LoadPlayerFromNetworkSave(::SGAMEDATA * pGame, D2Client
       return nResult;
     }
     if (*ppUnit) {
+#if D2_TARGET_SERVER
+      // Redivivus (Server.h): the host's own guild for the character, over what the save set
+      // (only a save older than 1.10's format sets one: OldSaveGameLoadingPart).
+      if (GAME::Server::gpfnServerGuildHook) {
+        GAME::Server::gpfnServerGuildHook(pClient);
+      }
+#endif
       if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
         GAME::Clients::DeleteCurrentSave(pClient);
       }

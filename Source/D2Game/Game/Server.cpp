@@ -104,6 +104,23 @@ static int gbQServerSendPlayerPos = 0; D2_STATIC_GUARD(gbQServerSendPlayerPos, "
 D2BattleNetEventCallbackTable * BattleNetServerService = 0; D2_GLOBAL_GUARD(BattleNetServerService, "BattleNetServerService");
 BOOL IsBattleNetServer = 0; D2_GLOBAL_GUARD(IsBattleNetServer, "IsBattleNetServer");
 static uint32_t Frames_TimeBetweenFrames = 0; D2_STATIC_GUARD(Frames_TimeBetweenFrames, "Frames_TimeBetweenFrames");
+#if D2_TARGET_SERVER
+// Redivivus: what the dedicated server's host sets of what 1.14d has as constants (Server.h). The
+// other builds keep the constants.
+static int gnServerSaveIntervalFrames = 8192;
+static uint32_t gnServerEmptyGameIdleMs = 300000;
+static BOOL gbServerYoungGameRule = TRUE;
+#define SERVER_SAVE_INTERVAL_FRAMES gnServerSaveIntervalFrames
+#define SERVER_EMPTY_GAME_IDLE_MS gnServerEmptyGameIdleMs
+#define SERVER_YOUNG_GAME_RULE gbServerYoungGameRule
+// IsValidChecks tells the host's hook which of its checks refused a game logon.
+#define SERVER_JOIN_REFUSED(nReason) sReportLogonRefused(nClientID, nGameToken, pPlayerName, nReason)
+#else
+#define SERVER_SAVE_INTERVAL_FRAMES 8192
+#define SERVER_EMPTY_GAME_IDLE_MS 300000
+#define SERVER_YOUNG_GAME_RULE 1
+#define SERVER_JOIN_REFUSED(nReason) ((void)0)
+#endif
 
 namespace D2Game::GAME::Server {
 
@@ -331,6 +348,11 @@ int __stdcall FreeServer() {
 // 1.14d mac: 001abcff
 uint32_t __fastcall IsTokenValid(uint16_t nToken) {
     uint32_t nResult = 0;
+    // Redivivus: the token is the one a client's game logon carries. 1.14d indexes the table with
+    // it unchecked, so 0 reads the slot before the table and anything past its size reads beyond it.
+    if (nToken < 1 || nToken > _countof(gaQServerGameTokens)) {
+      return 0;
+    }
     EnterCriticalSection(&gQServerGameListCs);
     uint32_t nTokenSlotValue = gaQServerGameTokens[nToken - 1];
     if (nTokenSlotValue && nTokenSlotValue != 0xffffffff) {
@@ -457,6 +479,90 @@ static void __stdcall RollSeed(::SGAMEDATA * pGamee) {
 void __stdcall SetForcedGameSeed(uint32_t dwForcedSeed) {
     GameSeed = dwForcedSeed;
 }
+
+#if D2_TARGET_SERVER
+// Redivivus (Server.h).
+void __stdcall SetServerSaveIntervalFrames(uint32_t nFrames) {
+    gnServerSaveIntervalFrames = (nFrames && nFrames <= 0x7fffffff) ? (int)nFrames : 8192;
+}
+
+// Redivivus (Server.h).
+void __stdcall SetServerEmptyGameIdleMs(uint32_t nMilliseconds) {
+    gnServerEmptyGameIdleMs = nMilliseconds ? nMilliseconds : 300000;
+}
+
+// Redivivus (Server.h).
+void __stdcall SetServerYoungGameRule(BOOL bOn) {
+    gbServerYoungGameRule = bOn ? TRUE : FALSE;
+}
+
+// Redivivus (Server.h): set by the dedicated server's host.
+ServerJoinRefusedHook gpfnServerJoinRefusedHook = nullptr;
+ServerStaleSeatHook gpfnServerStaleSeatHook = nullptr;
+ServerChatHook gpfnServerChatHook = nullptr;
+ServerGuildHook gpfnServerGuildHook = nullptr;
+
+// Redivivus (Server.h): SrvProcessAllGames' frame clock, which it keeps in a static of its own.
+static uint32_t * gpnServerLastUpdateTick = nullptr;
+
+int32_t ServerMsToFrame(uint32_t nNow, uint32_t nLastUpdateTick, uint32_t nPeriod) {
+    if (!nLastUpdateTick || !nPeriod) {
+      return -1;
+    }
+    // The frame falls due a period after the frame clock, in the engine's 31-bit milliseconds; a
+    // wait is at most one period, so a frame clock ahead of the clock cannot park the loop.
+    const uint32_t nDue = (nLastUpdateTick + nPeriod) & 0x7fffffff;
+    const uint32_t nWait = nDue > nNow ? nDue - nNow : 0;
+    return (int32_t)(nWait < nPeriod ? nWait : nPeriod);
+}
+
+int32_t __stdcall ServerMsToNextFrame() {
+    if (!gpnServerLastUpdateTick) {
+      return -1;
+    }
+    // As SrvProcessAllGames reads its clock and gates on it.
+    return ServerMsToFrame(timeGetTime() & 0x7fffffff, *gpnServerLastUpdateTick, Frames_TimeBetweenFrames);
+}
+
+static void sReportLogonRefused(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason) {
+    if (gpfnServerJoinRefusedHook) {
+      gpfnServerJoinRefusedHook(nClientId, nGameToken, szCharName, nReason);
+    }
+}
+
+// Redivivus (Server.h).
+BOOL __fastcall ReleaseStaleSeat(const char * szCharName) {
+    int32_t nClientNo = 0;
+    uint32_t nGameToken = 0;
+    if (!Clients::FindSeatByName(szCharName, &nClientNo, &nGameToken) || !nGameToken) {
+      return 0;
+    }
+    // The connection, not the seat: a client whose connection is open is being played. One its
+    // peer closed stays listed, closed, until the game lets go of it.
+    if (D2Net::Game::Server::QServerIsClientConnectionOpen(nClientNo)) {
+      return 0;
+    }
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nGameToken);
+    if (!pGame) {
+      return 0;
+    }
+    // Found again under the game's lock: the client may have left on its own since.
+    D2ClientStrc* pClient = Clients::GetClientFromGmeByClientId(pGame, nClientNo);
+    if (pClient) {
+      DisconnectClient(pGame, pClient, 0);  // 0: the reason the engine's own timeout gives
+    }
+    Unlock(pGame);
+    return pClient != nullptr;
+}
+
+// IsValidChecks: whether the name a client holds was freed for this logon (Server.h).
+static BOOL sReleasedStaleSeat(char * szCharName, char * szCharNameOut) {
+    if (!gpfnServerStaleSeatHook || !gpfnServerStaleSeatHook(szCharName) || !ReleaseStaleSeat(szCharName)) {
+      return 0;
+    }
+    return Clients::IsCharacterNameFree(szCharName, szCharNameOut);
+}
+#endif
 
 // 1.14d mac: 001ac116
 BOOL __fastcall InitGameChecks(int32_t nClientID2, D2GSMsg67GameLogonSPStrc * pMsg) {
@@ -653,24 +759,37 @@ static uint32_t sStringCheckIfPlayerNameDoNotContainForbidenChars(char * szText,
 BOOL __fastcall IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t charClass, char * pPlayerName, uint32_t gameHash, char * byRef1, uint32_t * byRef2, uint8_t language, uint32_t * byRef3, uint32_t * byRef4, uint32_t * byRef5, uint32_t * byRef6, uint32_t dwParam) {
     char szExistingPlayerName[16];
     if (!SCmd::StringCheckIfStringLengthDoNotExceedSize(pPlayerName, 0x10)) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_NAME_LENGTH);
       return 0;
     }
     if (language >= 0xe) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_LANGUAGE);
       return 0;
     }
     if (!Clients::GetPlayerNameByClientId(nClientID, szExistingPlayerName)) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_CONNECTION_IN_USE);
       return 0;
     }
     if (!Clients::IsCharacterNameFree(pPlayerName, szExistingPlayerName)) {
-      return 0;
+#if D2_TARGET_SERVER
+      // Redivivus: the seat of a character that just left, ended for a join the host vouches for.
+      if (!sReleasedStaleSeat(pPlayerName, szExistingPlayerName))
+#endif
+      {
+        SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_NAME_IN_USE);
+        return 0;
+      }
     }
     if (!IsTokenValid(nGameToken)) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_NO_GAME);
       return 0;
     }
     if (charClass >= 7) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_CLASS);
       return 0;
     }
     if (!sStringCheckIfPlayerNameDoNotContainForbidenChars(pPlayerName, 0x10)) {
+      SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_NAME_CHARACTERS);
       return 0;
     }
     if (BattleNetServerService) {
@@ -681,6 +800,7 @@ BOOL __fastcall IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t ch
 
       /* Here is the bnetserver server asked how to see/find the players token */
       if (!BattleNetServerService->fpFindPlayerToken(pPlayerName, gameHash, (int)nGameToken, byRef1, (uint8_t*)byRef2, (uint8_t*)byRef3, (uint8_t*)byRef4, (uint8_t*)byRef5, (uint8_t*)byRef6)) {
+        SERVER_JOIN_REFUSED(SERVER_JOIN_REFUSED_REALM);
         return 0;
       }
     }
@@ -1168,7 +1288,7 @@ static void sUpdateClients(::SGAMEDATA * pGame) {
     {
       BOOL bSaveFrame = FALSE;
       int bClientTimedOut = 0;
-      if (!(pGame->dwGameFrame % 8192)) {
+      if (!(pGame->dwGameFrame % SERVER_SAVE_INTERVAL_FRAMES)) {
         bSaveFrame = TRUE;
       }
 
@@ -2727,6 +2847,9 @@ int32_t __stdcall SrvProcessAllGames(int32_t bLimitFrameSkip) {
     // Static local variables (originally global data)
     static int gbQServerFixedStatsTick = 0x1; D2_STATIC_GUARD(gbQServerFixedStatsTick, "D2Game::GAME::Server::SrvProcessAllGames::gbQServerFixedStatsTick");
     static uint32_t LastUpdateTick; D2_STATIC_GUARD_BSS(LastUpdateTick, "D2Game::GAME::Server::SrvProcessAllGames::LastUpdateTick");
+#if D2_TARGET_SERVER
+    gpnServerLastUpdateTick = &LastUpdateTick;  // Redivivus: ServerMsToNextFrame reads it
+#endif
 
     LARGE_INTEGER qpcCounter[2];
     BOOL bTickedAnyGame = FALSE;
@@ -2821,7 +2944,7 @@ int32_t __stdcall QServerDispatchAndCleanup(uint32_t * pTokenCursor, int32_t bFo
             if (!pGame->dwLastUpdateTick) {
               pGame->dwLastUpdateTick = dwTickCount;
             }
-            if (dwTickCount - pGame->dwLastUpdateTick > 300000 || pGame->dwGameFrame > 0x5dc && pGame->dwGameFrame < 0x1d4c) {
+            if (dwTickCount - pGame->dwLastUpdateTick > SERVER_EMPTY_GAME_IDLE_MS || SERVER_YOUNG_GAME_RULE && pGame->dwGameFrame > 0x5dc && pGame->dwGameFrame < 0x1d4c) {
               Server::Unlock(pGame);
               QServerDestroyGameByToken(nToken);
               goto next_game;

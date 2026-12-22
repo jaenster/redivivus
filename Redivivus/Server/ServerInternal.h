@@ -74,6 +74,9 @@ const ListenerConfig & Listener();
 // posted with rd_server_post, then the character deliveries that arrived since.
 void RunPendingWork();
 
+// Closes the connections whose game logon was refused on an earlier pass (RunPendingWork).
+void CloseRefusedLogons();
+
 // Hands one queued character answer to the engine (ServerRealm.cpp). bRefuse: no character.
 void DeliverCharacter(rd_request_id nRequestId, const uint8_t * pData, uint32_t nSize, bool bRefuse);
 
@@ -84,17 +87,32 @@ bool IsRequestPending(rd_request_id nRequestId);
 // Called once per pass after the engine's work. True: stop.
 bool HostTick();
 
+// The server row counts every pass: whether it ran a game frame, and what its work took
+// (rd_server_get_stats). A server row of a host's own calls it too, or its stats stay zero.
+void RecordPass(bool bBusy, uint32_t nMicroseconds);
+
+// The config's extra_archives, in order: the data load opens them after the game's own.
+uint32_t ExtraArchiveCount();
+const char * ExtraArchivePath(uint32_t nIndex);
+
 // True once a stop was requested.
 bool StopRequested();
 
 // The result rd_server_run returns, set by the server row.
 void SetRunResult(rd_result nResult);
 
-// The game registry: the hash token the engine keys a game by, for each game id the
-// library created. Server thread only.
-void RegisterGame(rd_game_id nGameId, uint32_t nHashToken);
+// The game registry: the hash token the engine keys a game by, and the most players the game
+// takes, for each game id the library created. Server thread only.
+void RegisterGame(rd_game_id nGameId, uint32_t nHashToken, uint32_t nMaxPlayers);
+// True when the game holds as many clients as it takes; *pPlayers and *pMaxPlayers say how
+// many (a game the library did not create takes the engine's limit).
+bool GameIsFull(rd_game_id nGameId, uint32_t * pPlayers, uint32_t * pMaxPlayers);
+// The most players the game takes: its creator's choice, or the engine's limit.
+uint32_t GameMaxPlayers(rd_game_id nGameId);
 void ForgetGame(rd_game_id nGameId);
 void ForgetAllGames();
+// The id of the game the engine keys by nHashToken, or 0.
+rd_game_id GameIdOfHashToken(uint32_t nHashToken);
 
 // The library's log, through the host's log callback (stdout without one). nLevel is RD_LOG_*;
 // LogInfo is Log(RD_LOG_INFO, ...).
@@ -109,5 +127,8 @@ void LogInfo(const char * szFormat, ...)
     __attribute__((format(printf, 1, 2)))
 #endif
     ;
+
+// The host's on_halt (ServerHalt.cpp): set before the engine runs; NULL tells nobody.
+void SetHaltHandler(void (RD_CALL * pfnOnHalt)(void *, const char *, int32_t, const char *), void * pUser);
 
 }  // namespace Redivivus::Server

@@ -24,6 +24,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -41,7 +42,7 @@ int32_t __fastcall MonStatsGetBaseIdNoChecks(int32_t nMonsterId) {
 
 int * * __fastcall FindUnitInPartySlot(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     D2UnitNodeStrc* pPartyNode;
-    if (!(pGame && pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER) && pUnit->nNodeTableIndex != 0xb)) {
+    if (!(pGame && pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER) && pUnit->nNodeTableIndex != D2_UNIT_NODES_NONE)) {
       return nullptr;
     }
 

@@ -991,7 +991,16 @@ void UnrecoverableInternalErrorAssertionFailure(char * szUnused, int32_t nAddres
 }
 
 // Tail-calls ErrorHandler(ERROR_Halt=6, "", nLine, "Unrecoverable internal error %08x", nAddress). Byte-identical to UnrecoverableInternalErrorAssertionFailure (00408a30, type 5) and _Warning (00408a90, type 7) apart from the error-type immediate, so the three share one parameter layout. Arg 2 is the call-site instruction pointer produced by GetInstructionPointer (00408090), NOT a line number; arg 3 is __LINE__. Arg 1 is the assertion message, stripped to "" (0x6cc837) in this release build and ignored by the body, which substitutes that same empty string for ErrorHandler's szFile. __cdecl: call sites clean 12 bytes with ADD ESP,0xC. Fog ordinal #10024 @ RVA 0x8A60.
+#if D2_TARGET_SERVER
+ServerHaltHook gpfnServerHaltHook = nullptr;
+#endif
+
 void UnrecoverableInternalErrorHalt(char * szMessage, void * nAddress, int32_t nLine) {
+#if D2_TARGET_SERVER
+    if (gpfnServerHaltHook) {
+      gpfnServerHaltHook(nLine, nAddress, __builtin_return_address(0), nullptr);
+    }
+#endif
     // Crash report for the halt (support/d2_crash.cpp).
     D2CRASH_ReportHalt(nLine, nAddress);
     Safesock::WSACleanup();

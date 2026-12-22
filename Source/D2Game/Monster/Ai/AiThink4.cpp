@@ -241,6 +241,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #include "Source/D2Game/Ai/AiGeneral.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Unwritten.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 namespace D2Game::Monster::AI {
 
@@ -5122,7 +5123,7 @@ D2UnitStrc * __fastcall SelectTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
     const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     const eAct eUnitAct = pUnit->nAct;
-    for (int nNodeListIdx = 0; nNodeListIdx < 8; ++nNodeListIdx) {
+    for (int nNodeListIdx = 0; nNodeListIdx < D2_MAX_PLAYERS; ++nNodeListIdx) {
       if (pNode) {
         if (!pNode->pUnit || UnitGetType(pNode->pUnit) != UNIT_PLAYER) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x395);
@@ -7903,8 +7904,8 @@ void __fastcall ThinkNpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
     D2UnitStrc* pTarget = pAiParam->pTarget;
     int nDistToTarget = pAiParam->nDistanceToTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
-    if (pUnit->nNodeTableIndex == 0xb) {
-      GAME::Targets::AddNodeToTable(pGame, pUnit, nullptr, 8);
+    if (pUnit->nNodeTableIndex == D2_UNIT_NODES_NONE) {
+      GAME::Targets::AddNodeToTable(pGame, pUnit, nullptr, D2_UNIT_NODES_GOOD);
     }
     if (pTarget) {
       if (bEngaged) {
@@ -8115,8 +8116,8 @@ void __fastcall ThinkWussie(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
       if (pNearestPlayer && UnitGetType(pNearestPlayer) == UNIT_PLAYER) {
         if (Quests::QUESTS::CheckNearbyPrisoners(pGame, pNearestPlayer, pUnit)) {
           Quests::QUESTS::A5Q2::OnBarricadeDestroyed(pGame, pNearestPlayer, pUnit);
-          if (pUnit->nNodeTableIndex == 11) {
-            GAME::Targets::AddNodeToTable(pGame, pUnit, nullptr, 8);
+          if (pUnit->nNodeTableIndex == D2_UNIT_NODES_NONE) {
+            GAME::Targets::AddNodeToTable(pGame, pUnit, nullptr, D2_UNIT_NODES_GOOD);
             PlanNextAiMove(pGame, pUnit, 25);
             return;
           }

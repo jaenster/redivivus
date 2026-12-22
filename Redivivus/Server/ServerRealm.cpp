@@ -24,7 +24,16 @@
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"  // the realm table, filed under D2Client
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
+#include "Source/D2Common/D2Common.h"
+#include "Source/D2Common/DataTbls/LvlTbls.h"
+#include "Source/D2Common/Dungeon/Dungeon.h"
+#include "Source/D2Common/Stats/StatsEx.h"
+#include "Source/D2Common/Units/Units.h"
+#include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/Server.h"
+#include "Source/D2Game/Game/Server/ServerCmd.h"
+#include "Source/D2Game/Unit/SUnit.h"
+#include "Source/D2Net/D2Net.h"
 #include "Redivivus/Server/ServerInternal.h"
 
 namespace Redivivus::Server {
@@ -38,6 +47,8 @@ struct Session {
     uint32_t nAge;     // gnNextCookie when it was made: the oldest goes first when all are taken
     char szCharName[RD_CHAR_NAME_MAX];
     char szAccount[RD_ACCOUNT_NAME_MAX];
+    char aGuildTag[4];     // validate_join's guild_tag; all NUL: the save's
+    uint16_t nGuildFlags;  // validate_join's guild_flags; 0: the save's
 };
 
 // Joins in flight and players in games. Bounded: a join the engine drops before it creates
@@ -302,6 +313,10 @@ void __fastcall EnterGame(uint32_t nGameId, char * szCharName, uint16_t nClass, 
 // 0x18, IsValidChecks: (character name, the logon's game hash, the logon's
 // game token = the game id, then six out arguments: the account (a 52-byte buffer), the
 // client's player data, and four the engine passes on but never reads).
+// FindPlayerToken refused a join because the game was full; the engine reports it next, on this
+// thread, as a refusal of the realm.
+bool gbFullRefused = false;
+
 int __fastcall FindPlayerToken(char * szCharName, uint32_t nGameHash, int nGameToken, void * pAccountOut,
                                void * pPlayerDataOut, void *, void *, void *, void *) {
     const rd_realm_callbacks & r = Realm();
@@ -314,6 +329,18 @@ int __fastcall FindPlayerToken(char * szCharName, uint32_t nGameHash, int nGameT
     tRequest.game_id = (rd_game_id)(uint16_t)nGameToken;
     tRequest.game_hash = nGameHash;
     tRequest.char_name = Str(szCharName);
+    // A game full at the players its creator chose (rd_game_params.max_players). The engine's
+    // own full check (sIsTokenFirstGame) runs only without a realm, and CreateClient's limit is
+    // the engine's, so a chosen one is held here, before the realm takes the join.
+    uint32_t nPlayers = 0;
+    uint32_t nMaxPlayers = 0;
+    if (GameIsFull(tRequest.game_id, &nPlayers, &nMaxPlayers)) {
+        Log(RD_LOG_INFO, "join of %s to game %u refused, the game is full (%u of %u players)", Str(szCharName),
+            (unsigned)tRequest.game_id, (unsigned)nPlayers, (unsigned)nMaxPlayers);
+        // IsValidChecks reports this refusal as the realm's, right after (JoinRefused).
+        gbFullRefused = true;
+        return 0;
+    }
     rd_join_grant tGrant;
     memset(&tGrant, 0, sizeof(tGrant));
     if (!r.validate_join(r.user, &tRequest, &tGrant)) {
@@ -332,6 +359,8 @@ int __fastcall FindPlayerToken(char * szCharName, uint32_t nGameHash, int nGameT
         s->nGameId = tRequest.game_id;
         CopyField(s->szCharName, sizeof(s->szCharName), szCharName);
         CopyField(s->szAccount, sizeof(s->szAccount), tGrant.account_name);
+        memcpy(s->aGuildTag, tGrant.guild_tag, sizeof(s->aGuildTag));
+        s->nGuildFlags = tGrant.guild_flags;
     }
     if (pAccountOut) {
         memcpy(pAccountOut, tGrant.account_name, strlen(tGrant.account_name) + 1);
@@ -442,7 +471,189 @@ void __fastcall GetDatabaseFileTime(FILETIME * pFileTime) {
     }
 }
 
+// The engine's refusal hook (Server.h): a join refused by the game logon's checks, with the
+// token and name the client sent, or by a 0xB4 (SendConnectionRefused), with neither: the
+// game is the one the connection was assigned to, the name the one its client record has.
+// The connections whose logon the checks refused, closed on the next pass (CloseRefusedLogons)
+// once the 0xB4 that tells the client why went out. gbTellingRefusal: that 0xB4 is passing
+// through the engine's hook, which reports every 0xB4; this one was reported already.
+int32_t gaRefusedLogons[64];
+uint32_t gnRefusedLogons = 0;
+bool gbTellingRefusal = false;
+
+void __fastcall JoinRefused(int32_t nClientId, uint16_t nGameToken, const char * szCharName, int32_t nReason) {
+    if (gbTellingRefusal) {
+        return;
+    }
+    if (gbFullRefused) {
+        gbFullRefused = false;
+        if (nReason == GS::SERVER_JOIN_REFUSED_REALM) {
+            nReason = RD_JOIN_REFUSED_GAME_FULL;
+        }
+    }
+    rd_game_id nGameId = nGameToken;
+    if (!nGameId) {
+        nGameId = GameIdOfHashToken(D2Net::Game::Server::QServerGetClientGameToken((uint32_t)nClientId));
+    }
+    char szName[RD_CHAR_NAME_MAX];
+    if (szCharName) {
+        CopyField(szName, sizeof(szName), szCharName);  // the client's bytes: cut at 15
+    } else {
+        char szFound[RD_CHAR_NAME_MAX];
+        memset(szFound, 0, sizeof(szFound));
+        // GetPlayerNameByClientId answers 0 when it found the client.
+        const bool bFound = !D2Game::GAME::Clients::GetPlayerNameByClientId(nClientId, szFound);
+        CopyField(szName, sizeof(szName), bFound ? szFound : "");
+    }
+    const AccountName tAccount = AccountFor(nGameId, szName);
+    Log(RD_LOG_INFO, "join of %s (account %s, client %d) to game %u refused: reason 0x%x", szName,
+        tAccount.sz[0] ? tAccount.sz : "-", (int)nClientId, (unsigned)nGameId, (unsigned)nReason);
+    const rd_realm_callbacks & r = Realm();
+    if (r.on_join_refused) {
+        rd_join_refusal t;
+        memset(&t, 0, sizeof(t));
+        t.game_id = nGameId;
+        t.client_id = (uint32_t)nClientId;
+        t.char_name = szName;
+        t.account_name = tAccount.sz;
+        t.reason = (uint32_t)nReason;
+        r.on_join_refused(r.user, &t);
+    }
+    // A refusal of the game logon's checks leaves the connection open in the engine: the realm
+    // path of D2GS_GAMELOGON (CCmd) answers nothing and drops nothing. The client is told as the
+    // engine tells it without a realm (sIsTokenFirstGame: 0x0F for a full game, 6 for any other
+    // refusal) and the connection is closed. CONNECTION_IN_USE is a connection already in a game:
+    // that one stays.
+    if (nReason > 0x100 && nReason != GS::SERVER_JOIN_REFUSED_CONNECTION_IN_USE) {
+        gbTellingRefusal = true;
+        GS::ServerCmd::SendConnectionRefused(nClientId, nReason == RD_JOIN_REFUSED_GAME_FULL ? 0x0f : 0x06);
+        gbTellingRefusal = false;
+        bool bQueued = false;
+        for (uint32_t i = 0; i < gnRefusedLogons; i++) {
+            bQueued = bQueued || gaRefusedLogons[i] == nClientId;
+        }
+        if (!bQueued) {
+            if (gnRefusedLogons == sizeof(gaRefusedLogons) / sizeof(gaRefusedLogons[0])) {
+                D2Net::Game::Server::QServerKillConnection(nClientId);  // a flood: no wait for the 0xB4
+            } else {
+                gaRefusedLogons[gnRefusedLogons++] = nClientId;
+            }
+        }
+    }
+}
+
 }  // namespace
+
+// The engine's codes are the API's.
+static_assert(RD_JOIN_REFUSED_NAME_LENGTH == GS::SERVER_JOIN_REFUSED_NAME_LENGTH, "refusal codes");
+static_assert(RD_JOIN_REFUSED_LANGUAGE == GS::SERVER_JOIN_REFUSED_LANGUAGE, "refusal codes");
+static_assert(RD_JOIN_REFUSED_CONNECTION_IN_USE == GS::SERVER_JOIN_REFUSED_CONNECTION_IN_USE, "refusal codes");
+static_assert(RD_JOIN_REFUSED_NAME_IN_USE == GS::SERVER_JOIN_REFUSED_NAME_IN_USE, "refusal codes");
+static_assert(RD_JOIN_REFUSED_NO_GAME == GS::SERVER_JOIN_REFUSED_NO_GAME, "refusal codes");
+static_assert(RD_JOIN_REFUSED_CLASS == GS::SERVER_JOIN_REFUSED_CLASS, "refusal codes");
+static_assert(RD_JOIN_REFUSED_NAME_CHARACTERS == GS::SERVER_JOIN_REFUSED_NAME_CHARACTERS, "refusal codes");
+static_assert(RD_JOIN_REFUSED_REALM == GS::SERVER_JOIN_REFUSED_REALM, "refusal codes");
+
+// The engine asks whether a seat whose connection is gone may be ended for this logon (Server.h).
+static int32_t __fastcall StaleSeat(const char * szCharName) {
+    const rd_realm_callbacks & r = Realm();
+    char szName[RD_CHAR_NAME_MAX];
+    CopyField(szName, sizeof(szName), szCharName);
+    const int32_t bRelease = r.release_stale_seat && r.release_stale_seat(r.user, szName) ? 1 : 0;
+    Log(RD_LOG_INFO, "%s is still seated with its connection gone: %s", szName,
+        bRelease ? "the seat is ended for the new logon" : "the logon is refused");
+    return bRelease;
+}
+
+// A level's name in the game's language (Levels.txt's LevelName through the string table, as
+// the load converts it), UTF-8 for the host; "" for no level.
+static void AreaName(uint32_t nArea, char * szOut, size_t nCap) {
+    size_t n = 0;
+    const D2LevelsTxt * pRow = nArea != 0 ? D2Common::DATATBLS::LvlTbls::LevelsGetLine((eD2LevelId)nArea) : nullptr;
+    for (size_t i = 0; pRow && i < sizeof(pRow->wszLevelName) / sizeof(pRow->wszLevelName[0]); i++) {
+        const uint16_t w = pRow->wszLevelName[i];
+        const size_t nLen = w < 0x80 ? 1 : w < 0x800 ? 2 : 3;
+        if (w == 0 || n + nLen >= nCap) {
+            break;
+        }
+        if (nLen == 1) {
+            szOut[n++] = (char)w;
+        } else if (nLen == 2) {
+            szOut[n++] = (char)(0xC0 | (w >> 6));
+            szOut[n++] = (char)(0x80 | (w & 0x3F));
+        } else {
+            szOut[n++] = (char)(0xE0 | (w >> 12));
+            szOut[n++] = (char)(0x80 | ((w >> 6) & 0x3F));
+            szOut[n++] = (char)(0x80 | (w & 0x3F));
+        }
+    }
+    szOut[n] = 0;
+}
+
+// The engine's chat hook (Server.h): a player's line, before anyone hears it.
+static int32_t __fastcall Chat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const char * szText, const char * szWhisperTo) {
+    const rd_realm_callbacks & r = Realm();
+    D2ClientStrc * pClient = r.on_player_chat ? D2Game::UNIT::SUnit::UnitGetClient(pUnit, (char *)__FILE__, __LINE__) : nullptr;
+    if (!pClient) {
+        return 0;
+    }
+    char szName[RD_CHAR_NAME_MAX];
+    CopyField(szName, sizeof(szName), pClient->szCharName);
+    const rd_game_id nGameId = pGame ? pGame->nServerToken : 0;
+    AccountName tAccount;
+    {
+        LockGuard tLock(gRealmLock);
+        const Session * s = FindSessionByCookie(pClient->dwPlayerData);
+        CopyField(tAccount.sz, sizeof(tAccount.sz), s ? s->szAccount : "");
+    }
+    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    rd_player_info t;
+    memset(&t, 0, sizeof(t));
+    t.game_id = nGameId;
+    t.char_name = szName;
+    t.account_name = tAccount.sz;
+    t.char_class = pClient->nClass;
+    t.char_level = (uint32_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    t.char_status = pClient->nCharacterStatus;
+    t.act = pClient->nAct;
+    t.area = pRoom ? (uint32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
+    t.x = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    t.y = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    char szAreaName[RD_AREA_NAME_MAX];
+    AreaName(t.area, szAreaName, sizeof(szAreaName));
+    t.area_name = szAreaName;
+    return r.on_player_chat(r.user, &t, Str(szText), Str(szWhisperTo)) ? 1 : 0;
+}
+
+// The engine's guild hook (Server.h): the character loaded; the realm's tag and flags, if
+// validate_join gave them, go over what its save set.
+static void __fastcall Guild(D2ClientStrc * pClient) {
+    char aTag[4];
+    uint16_t nFlags = 0;
+    {
+        LockGuard tLock(gRealmLock);
+        const Session * s = pClient ? FindSessionByCookie(pClient->dwPlayerData) : nullptr;
+        if (!s) {
+            return;
+        }
+        memcpy(aTag, s->aGuildTag, sizeof(aTag));
+        nFlags = s->nGuildFlags;
+    }
+    if (aTag[0]) {
+        D2Game::GAME::Clients::SetGuildTag(pClient, aTag);
+    }
+    if (nFlags) {
+        D2Game::GAME::Clients::SetGuildFlags(pClient, (short)nFlags);
+    }
+}
+
+void CloseRefusedLogons() {
+    const uint32_t n = gnRefusedLogons;
+    gnRefusedLogons = 0;
+    for (uint32_t i = 0; i < n; i++) {
+        D2Net::Game::Server::QServerKillConnection(gaRefusedLogons[i]);
+    }
+}
 
 D2BattleNetEventCallbackTable * BuildRealmTable() {
     static D2BattleNetEventCallbackTable sTable;
@@ -460,6 +671,11 @@ D2BattleNetEventCallbackTable * BuildRealmTable() {
     sTable.fpSetGameData = &SetGameData;
     sTable.fpRelockDatabaseCharacter = &RelockDatabaseCharacter;
     sTable.fpGetDatabaseFileTime = &GetDatabaseFileTime;
+    // Not a slot of the table, but the realm's to hear: the engine's refusals.
+    GS::gpfnServerJoinRefusedHook = &JoinRefused;
+    GS::gpfnServerStaleSeatHook = &StaleSeat;
+    GS::gpfnServerChatHook = &Chat;
+    GS::gpfnServerGuildHook = &Guild;
     return &sTable;
 }
 

@@ -456,6 +456,13 @@ void __stdcall AssignClientToToken(int32_t nClientId, uint32_t nToken) {
     gnDefaultClientGameToken = nToken;
 }
 
+#if D2_TARGET_SERVER
+// Redivivus (D2Net.h).
+BOOL __stdcall QServerIsClientConnectionOpen(uint32_t nClientId) {
+    return Fog::Src::IsClientConnectionOpen(gpQServer, nClientId);
+}
+#endif
+
 // 1.14d mac: 002de232
 uint32_t __stdcall QServerGetClientGameToken(uint32_t nClientId) {
     if (nClientId) {

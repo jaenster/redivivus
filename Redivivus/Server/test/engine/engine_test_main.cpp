@@ -5,6 +5,9 @@
 //
 //   RD_TEST_DATA_DIR=<dir with the MPQs> redivivus_engine_test        exit 0: passed
 //
+// RD_TEST_EXTRA_ARCHIVES=<path>[:<path>...] (';' between them on Windows) opens more archives above
+// the game's, as a host's rd_server_config.extra_archives does (a mod's MPQ). Unset, none.
+//
 // Built with -finstrument-functions -DD2_ENGINE_TEST_CALLS=1 (gcc), it also records every function
 // the cases enter and, with RD_TEST_CALLS_OUT=<file>, writes their addresses there for
 // asm_matching/msvc8/oracle closure --calls (byte-match branch): which functions a case ran, and
@@ -24,6 +27,7 @@
 #include <string.h>
 
 #include <algorithm>
+#include <vector>
 
 namespace {
 
@@ -219,6 +223,33 @@ int main(int argc, char ** argv) {
     rd_server_config tConfig;
     rd_server_config_init(&tConfig);
     tConfig.data_dir = sData.c_str();
+    // the host's archives above the game's, as a mod opens its MPQ
+    std::vector<std::string> aExtra;
+    std::vector<const char *> aExtraPtrs;
+    if (const char * szExtra = getenv("RD_TEST_EXTRA_ARCHIVES")) {
+#ifdef _WIN32
+        const char cSep = ';';
+#else
+        const char cSep = ':';
+#endif
+        std::string sAll = szExtra;
+        size_t nStart = 0;
+        while (nStart <= sAll.size()) {
+            size_t nEnd = sAll.find(cSep, nStart);
+            if (nEnd == std::string::npos) {
+                nEnd = sAll.size();
+            }
+            if (nEnd > nStart) {
+                aExtra.push_back(EngineTest::HostPath(sAll.substr(nStart, nEnd - nStart).c_str()));
+            }
+            nStart = nEnd + 1;
+        }
+        for (const std::string & s : aExtra) {
+            aExtraPtrs.push_back(s.c_str());
+        }
+        tConfig.extra_archives = aExtraPtrs.data();
+        tConfig.extra_archive_count = (uint32_t)aExtraPtrs.size();
+    }
     tConfig.listen_port = 47614;
     tConfig.log = QuietLog;
     rd_realm_callbacks tRealm = {};

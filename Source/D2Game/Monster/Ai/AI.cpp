@@ -238,6 +238,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Unwritten.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 namespace D2Game::Monster::AI {
 
@@ -4271,7 +4272,7 @@ D2UnitStrc * __fastcall BaalFindRandomTargetPlayer(::SGAMEDATA * pGame, D2UnitSt
     const int32_t nSelfX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     const int32_t nSelfY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     const eD2LevelId eSelfLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
-    for (int32_t nPlayerIdx = 0; nPlayerIdx < 8; ++nPlayerIdx) {
+    for (int32_t nPlayerIdx = 0; nPlayerIdx < D2_MAX_PLAYERS; ++nPlayerIdx) {
       if (pCurUnitNode) {
         D2UnitStrc* pPlayer = pCurUnitNode->pUnit;
         if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pPlayer)) == eSelfLevel && !UnitIsDead(pPlayer)) {

@@ -728,6 +728,25 @@ void __stdcall SetClientServerTokenByClientId(D2QServerStrc * pQServer, int nCli
     pClient->nServerToken = nServerToken;
 }
 
+#if D2_TARGET_SERVER
+// Redivivus (Fog.h). Under csClientLifecycle, as QSrvCloseRemoteConnection looks a client up.
+BOOL __stdcall IsClientConnectionOpen(D2QServerStrc * pQServer, uint32_t nClientId) {
+    if (!pQServer || !nClientId) {
+      return 0;
+    }
+    BOOL bOpen = 0;
+    EnterCriticalSection(&pQServer->csClientLifecycle);
+    D2QServerClientConnectionStrc* pClientConn = FindClientByClientId(pQServer, nClientId);
+    if (pClientConn) {
+      EnterCriticalSection(&pClientConn->clientLock);
+      bOpen = !pClientConn->bClosePending;
+      LeaveCriticalSection(&pClientConn->clientLock);
+    }
+    LeaveCriticalSection(&pQServer->csClientLifecycle);
+    return bOpen;
+}
+#endif
+
 uint32_t __stdcall GetClientServerTokenByClientId(D2QServerStrc * pQServer, uint32_t nClientId) {
     if (!nClientId) {
       return 0;

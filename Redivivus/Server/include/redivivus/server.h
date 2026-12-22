@@ -115,6 +115,7 @@ typedef uint64_t rd_request_id;
 #define RD_GAME_DESC_MAX      32
 #define RD_CHAR_NAME_MAX      16
 #define RD_ACCOUNT_NAME_MAX   48
+#define RD_AREA_NAME_MAX      128 /* bytes of rd_player_info.area_name, including the NUL */
 #define RD_CHARACTER_SAVE_MAX 8192 /* bytes of .d2s the engine accepts for one character */
 
 /* Games one process can run at once. Fog keeps eight memory-pool managers, one of them the
@@ -165,6 +166,17 @@ typedef struct rd_join_grant {
      * client and every later callback for this player (load, save, enter, leave) carries
      * it, so a host keys its characters by it. Zero-filled on entry. */
     char account_name[RD_ACCOUNT_NAME_MAX];
+
+    /* The character's guild as the realm knows it, which every player in the game is shown
+     * (the engine sends it with the player, 0x5B; the party screen draws "Name {TAG}"). Applied
+     * when the character loads, over what its save carries. guild_tag: up to 4 characters,
+     * NUL-padded; all NUL keeps the save's tag. guild_flags: the guild's flags word (which the
+     * 0x5B carries beside the tag); 0 keeps the save's. Zero-filled on entry.
+     * These came after the first release: the grant is the library's, so a host writes them
+     * only when rd_server_config_size() >= RD_SERVER_CONFIG_SIZE_V2 (an older library's grant
+     * ends at account_name). */
+    char guild_tag[4];
+    uint16_t guild_flags;
 } rd_join_grant;
 
 /* The engine wants a character's save: the client passed validate_join and is in the game,
@@ -195,6 +207,19 @@ typedef struct rd_player_info {
     uint32_t char_level;       /* 0 when the player never got a unit (left while loading) */
     uint32_t char_status;      /* RD_STATUS_* bits */
     uint64_t experience;       /* 0 where the engine does not report it */
+    /* Where the player is: the act (0 for Act I) and the area (the level's id in Levels.txt,
+     * 1 the Rogue Encampment). Set in on_player_chat only; 0 in the other notifications. They
+     * came after the first release, so read them only there: a library older than this header
+     * never calls on_player_chat, and its other notifications pass a struct that ends before
+     * them. */
+    uint32_t act;
+    uint32_t area;
+    /* Where in the area, in the engine's map coordinates (subtiles), and the area's name in the
+     * game's language as UTF-8 ("" when the area is unknown). Set in on_player_chat only, with
+     * act and area, and read as they are. */
+    int32_t x;
+    int32_t y;
+    const char * area_name;
 } rd_player_info;
 
 /* A game ended: the engine destroyed it (it emptied and timed out, or rd_game_close). */
@@ -204,6 +229,35 @@ typedef struct rd_game_closed {
     uint32_t players_spawned;  /* players the game created over its life */
     uint32_t seconds;          /* how long the game ran, in game time */
 } rd_game_closed;
+
+/* A join the engine refused. */
+typedef struct rd_join_refusal {
+    rd_game_id game_id;        /* the game the client asked for; 0 when not known */
+    uint32_t client_id;        /* the engine's connection id of the client */
+    const char * char_name;    /* the name the client sent (at most 15 characters); "" when none */
+    const char * account_name; /* as validate_join granted it; "" before the realm was asked */
+    uint32_t reason;           /* RD_JOIN_REFUSED_* */
+} rd_join_refusal;
+
+/* Why (rd_join_refusal.reason). Below 0x100: the reason of the 0xB4 the engine sent the client,
+ * which shows it as a message (after the character load: a character the game does not take). */
+#define RD_JOIN_REFUSED_SOFTCORE_CHARACTER 0x13  /* a softcore character in a hardcore game */
+#define RD_JOIN_REFUSED_HARDCORE_CHARACTER 0x14  /* a hardcore character in a softcore game */
+#define RD_JOIN_REFUSED_DEAD_CHARACTER     0x15  /* a dead hardcore character */
+#define RD_JOIN_REFUSED_CLASSIC_CHARACTER  0x17  /* a classic character in an expansion game */
+#define RD_JOIN_REFUSED_EXPANSION_CHARACTER 0x18 /* an expansion character (or class) in a classic game */
+/* Other values below 0x100 are the character load's own error (the .d2s did not load).
+ * From 0x100: the game logon's checks, which refuse without a word to the client. */
+#define RD_JOIN_REFUSED_NAME_LENGTH        0x101 /* the name is empty, or 16 characters or more */
+#define RD_JOIN_REFUSED_LANGUAGE           0x102 /* a language code of 14 or more */
+#define RD_JOIN_REFUSED_CONNECTION_IN_USE  0x103 /* the connection already plays a character */
+#define RD_JOIN_REFUSED_NAME_IN_USE        0x104 /* a character of that name is on the server */
+#define RD_JOIN_REFUSED_NO_GAME            0x105 /* no game has the id the client asked for */
+#define RD_JOIN_REFUSED_CLASS              0x106 /* not a character class */
+#define RD_JOIN_REFUSED_NAME_CHARACTERS    0x107 /* the name has a character a name may not have */
+#define RD_JOIN_REFUSED_REALM              0x108 /* validate_join said no (or there is none) */
+#define RD_JOIN_REFUSED_GAME_FULL          0x109 /* the game holds its max_players (validate_join
+                                                  * was not asked) */
 
 typedef struct rd_realm_callbacks {
     void * user;
@@ -222,9 +276,9 @@ typedef struct rd_realm_callbacks {
      * callback is allowed too: the answer is queued the same way. */
     void (RD_CALL * load_character)(void * user, const rd_character_request * request);
 
-    /* The engine saved a character: store save->data. Called on every change (about every
-     * five and a half minutes in a game, on leave and when the server stops) and only when
-     * the save changed. Synchronous: copy what you need before returning. */
+    /* The engine saved a character: store save->data. Called on every change (every
+     * save_interval_frames in a game, on leave and when the server stops) and only when the
+     * save changed. Synchronous: copy what you need before returning. */
     void (RD_CALL * save_character)(void * user, const rd_character_save * save);
 
     /* The engine checked a character it would have saved and found it unchanged: the
@@ -258,7 +312,36 @@ typedef struct rd_realm_callbacks {
      * thread: the place to create and close games, deliver what the host prepared, and
      * publish presence. Return nonzero to ask the server to stop (as rd_server_request_stop). */
     int32_t (RD_CALL * on_tick)(void * user);
+
+    /* The fields below came after the first release of this version: the library reads them
+     * only from a host that says it has them, through rd_server_config.realm_size. */
+
+    /* The engine refused a join: every refusal, whatever stage it came at, the game logon's
+     * checks (which tell the client nothing) and the 0xB4 refusals (which the client shows). */
+    void (RD_CALL * on_join_refused)(void * user, const rd_join_refusal * refusal);
+
+    /* A client's game logon asks for a character whose name another client still holds, and
+     * that client's connection is gone: the seat a player leaves outlives its socket by a
+     * second or two, so a character coming straight back is refused (NAME_IN_USE) until the
+     * engine's timeout ends it. Return 1 when the join is one the realm issued: the old seat
+     * is ended as that timeout ends it (saved first, the others told) and the logon goes on.
+     * 0, or no callback: refused, as the engine always did. Not asked when the holder's
+     * connection is still open: that is the character being played, and its second login is
+     * refused. Server thread, during the logon: answer from what the host knows. */
+    int32_t (RD_CALL * release_stale_seat)(void * user, const char * char_name);
+
+    /* A player said something: a line to the game (whisper_to "") or a whisper to whisper_to,
+     * after the engine checked it and before anyone hears it. player carries the act and the
+     * area. Return 1 to take the line: nobody hears it, and a whisper to a name nobody plays
+     * gets no "not in game" (answer with rd_player_message). 0: the game delivers it as
+     * always. Server thread, inside the game's frame: no waiting here. */
+    int32_t (RD_CALL * on_player_chat)(void * user, const rd_player_info * player, const char * text,
+                                       const char * whisper_to);
 } rd_realm_callbacks;
+
+/* The size of rd_realm_callbacks as the first release of RD_SERVER_API_VERSION 1 had it,
+ * through on_tick. */
+#define RD_REALM_CALLBACKS_SIZE_V1 (offsetof(rd_realm_callbacks, on_join_refused))
 
 /* ---------------------------------------------------------------------------------------
  * Configuration and lifecycle.
@@ -275,11 +358,14 @@ typedef struct rd_server_config {
      * Windows the library makes it the process's current directory for the data load. */
     const char * data_dir;
 
-    /* Where game clients connect. The engine's listener binds every interface, on TCP
-     * listen_port; 0 is 4000, the port the client expects. listen_address must be NULL or
-     * "0.0.0.0" (the engine binds no single address), anything else is RD_ERR_UNSUPPORTED.
-     * A port already taken shows as no client ever connecting: the engine logs it, the
-     * library cannot tell. */
+    /* Where game clients connect. The engine's listener binds every IPv4 interface, on TCP
+     * listen_port; 0 is 4000, the port the client expects. listen_address NULL, "" or
+     * "0.0.0.0": that alone. "::": IPv6 as well, on the same port (dual stack): the library
+     * listens on [::] and passes each IPv6 connection to the engine over 127.0.0.1, so the
+     * engine sees every IPv6 client as 127.0.0.1 and its per-address limit and ban list treat
+     * them as one address (set connections_per_ip negative). Anything else (the engine binds
+     * no single address) is RD_ERR_UNSUPPORTED. A port already taken shows as no client ever
+     * connecting: the engine logs it, the library cannot tell. */
     const char * listen_address;
     uint16_t listen_port;
 
@@ -316,14 +402,69 @@ typedef struct rd_server_config {
      * as on a single-player connection). For a realm edge that greets the client itself and
      * passes the stream through unframed. 0: the Battle.net stream, compressed. */
     uint32_t raw_stream;
+
+    /* How often the engine saves every player of a game while it runs, in game frames (25 a
+     * second, counted per game from its creation): every save_interval_frames frames each
+     * player's character goes to save_character, or to character_unchanged when it did not
+     * change. 0: the engine's own 8192 frames, about five and a half minutes. Any value from 1
+     * on is taken as it is; saves are cheap when nothing changed, a few seconds is reasonable.
+     * Leaving a game and the server's stop save as they always do. */
+    uint32_t save_interval_frames;
+
+    /* How long a game nobody plays in is kept, in milliseconds, before the engine destroys it
+     * (on_game_close tells): from the moment it was found empty, so a player who left can come
+     * back to it as it was. 0: the engine's own 300000, five minutes. The engine also destroys
+     * at once an empty game 1500 to 7500 frames old (one to five minutes), unless
+     * keep_young_games says otherwise. rd_server_set_empty_game_idle changes it while the
+     * server runs. */
+    uint32_t empty_game_idle_ms;
+
+    /* sizeof(rd_realm_callbacks) as the host was built, which rd_server_config_init sets: the
+     * library reads the realm table this far and takes every callback past it as NULL. 0 (or
+     * a config too short to have this field): RD_REALM_CALLBACKS_SIZE_V1, the first release's
+     * table. A nonzero value below that: RD_ERR_INVALID_ARGUMENT. */
+    uint32_t realm_size;
+
+    /* Archives the server opens after the game's own (d2data.mpq, d2exp.mpq, patch_d2.mpq),
+     * each a file name in data_dir or a path, at priorities RD_EXTRA_ARCHIVE_PRIORITY,
+     * RD_EXTRA_ARCHIVE_PRIORITY + 1, ...: above patch_d2.mpq's 5000, so a file found in one is
+     * read from it rather than from the game's, and of two the later one wins. An archive that
+     * does not open fails rd_server_run with RD_ERR_DATA. At most RD_MAX_EXTRA_ARCHIVES, each
+     * path shorter than 260 bytes, else RD_ERR_INVALID_ARGUMENT. The strings are copied. */
+    const char * const * extra_archives;
+    uint32_t extra_archive_count;
+
+    /* 1: an empty game of any age is kept for empty_game_idle_ms. 0: the engine's own rule
+     * stays as well, which destroys an empty game 1500 to 7500 frames old (one to five
+     * minutes) the moment its last player leaves, so a player who left such a game cannot
+     * come back to it. */
+    uint32_t keep_young_games;
+
+    /* The engine halted: one of its internal checks failed ("Unrecoverable internal error").
+     * Called once, on the halting thread, before the engine writes its own report and ends the
+     * process: a copy for the host to ship. where is the code that halted, "<file>+0x<offset>"
+     * (the program or library file it is in and its offset from that file's load address, for
+     * the build's map); line is the halt's line; report the engine's line about it (its address,
+     * its line, and what the code knew, if anything). The process ends when it returns. NULL: not
+     * called. halt_user is its first argument. */
+    void (RD_CALL * on_halt)(void * user, const char * where, int32_t line, const char * report);
+    void * halt_user;
 } rd_server_config;
+
+#define RD_MAX_EXTRA_ARCHIVES 16
+#define RD_EXTRA_ARCHIVE_PRIORITY 6000
 
 /* The size of rd_server_config as the first release of RD_SERVER_API_VERSION 1 had it,
  * through log_user: the smallest struct_size the library accepts. */
 #define RD_SERVER_CONFIG_SIZE_V1 (offsetof(rd_server_config, connections_per_ip))
 
-/* Fills *config with the defaults for this header's version (api_version and struct_size
- * set, everything else zero or NULL). [any thread] */
+/* The size of rd_server_config through halt_user. A library whose rd_server_config_size() is
+ * at least this has on_halt, and the other fields of the same release that a host cannot see
+ * being read (each says so where it is declared). */
+#define RD_SERVER_CONFIG_SIZE_V2 (offsetof(rd_server_config, halt_user) + sizeof(void *))
+
+/* Fills *config with the defaults for this header's version (api_version, struct_size and
+ * realm_size set, everything else zero or NULL). [any thread] */
 RD_SERVER_API void RD_CALL rd_server_config_init(rd_server_config * config);
 
 /* Returns sizeof(rd_server_config) as the library was built: every field that ends at or
@@ -358,6 +499,31 @@ RD_SERVER_API void RD_CALL rd_server_request_stop(rd_server * server);
 RD_SERVER_API rd_result RD_CALL rd_server_post(rd_server * server, void (RD_CALL * fn)(void * user),
                                                void * user);
 
+/* Sets how long an empty game is kept (rd_server_config.empty_game_idle_ms; 0 is the engine's
+ * five minutes) from now on, for every game, including those empty now: a host short of game
+ * slots shortens it, and lengthens it again when it has room. [server thread] */
+RD_SERVER_API rd_result RD_CALL rd_server_set_empty_game_idle(rd_server * server, uint32_t milliseconds);
+
+/* What the server loop and the engine's pools look like now. */
+typedef struct rd_server_stats {
+    uint32_t struct_size;          /* set by the caller: sizeof(rd_server_stats) */
+    uint64_t passes;               /* passes of the server loop since it started */
+    uint64_t busy_passes;          /* of those, the passes that ran a game frame (40 ms each) */
+    uint32_t last_pass_us;         /* what the last pass took, sleep and on_tick left out */
+    uint32_t max_pass_us;          /* the longest pass since the server started */
+    uint32_t pool_managers_in_use; /* Fog's memory-pool managers taken: the global one, and one per game */
+    uint32_t pool_managers_total;  /* how many Fog has (8); a game needs a free one */
+} rd_server_stats;
+
+/* The first release's size of rd_server_stats: the smallest struct_size accepted. */
+#define RD_SERVER_STATS_SIZE_V1 (sizeof(rd_server_stats))
+
+/* Fills *out (as far as out->struct_size, which the caller sets). A pass whose work nears
+ * 40 ms is a server at the end of its frame budget: every game on it falls below 25 frames
+ * a second. RD_ERR_INVALID_ARGUMENT for a struct_size below RD_SERVER_STATS_SIZE_V1.
+ * [server thread] */
+RD_SERVER_API rd_result RD_CALL rd_server_get_stats(rd_server * server, rd_server_stats * out);
+
 /* Frees the server. Call after rd_server_run returned, or instead of it. Queued posts and
  * deliveries are dropped. [any thread, once] */
 RD_SERVER_API void RD_CALL rd_server_destroy(rd_server * server);
@@ -374,14 +540,42 @@ typedef struct rd_game_params {
     uint32_t expansion;       /* 1: an expansion game (only expansion characters join) */
     uint32_t hardcore;        /* 1: hardcore */
     uint32_t ladder;          /* 1: a ladder game (only ladder characters join, and only these) */
+
+    /* The fields below came after the first release of this version. Only rd_game_create_ex
+     * reads them, up to the params_size the host passes; rd_game_create reads the fields
+     * above and nothing past them, as a host built against the first release has them. */
+
+    /* The most players the game takes. A client that asks to join it while it holds that many
+     * is refused before validate_join is asked (on_join_refused: RD_JOIN_REFUSED_GAME_FULL):
+     * the engine takes no further part in its join, as with a refusal of validate_join. 0, or more than the engine holds: the engine's own
+     * limit (eight players; a build of the engine may hold more), which rd_game_info reports in
+     * max_players. */
+    uint32_t max_players;
+
+    /* The game's seed: its maps (every act is generated from it) and the start of its random
+     * numbers. Two games of one seed, difficulty and type have the same maps. 0: a random seed,
+     * as the engine rolls one for every game. 0xFFFFFFFF is RD_ERR_INVALID_ARGUMENT (the engine
+     * keeps it to mean "random"). rd_game_info reports the seed a game has in seed. */
+    uint32_t seed;
 } rd_game_params;
+
+/* The size of rd_game_params as the first release of RD_SERVER_API_VERSION 1 had it, through
+ * ladder: the smallest params_size rd_game_create_ex accepts. */
+#define RD_GAME_PARAMS_SIZE_V1 (offsetof(rd_game_params, max_players))
 
 /* Creates a game and stores its id in *out_game_id. Fails with RD_ERR_NAME_TAKEN when a
  * game of that name runs, RD_ERR_FULL at max_games or when the engine has no game slot,
  * RD_ERR_ENGINE when the engine refused. A game nobody joins is destroyed by the engine
- * after a few minutes (on_game_close tells). [server thread] */
+ * after empty_game_idle_ms (on_game_close tells). Reads the first release's fields of *params
+ * (through ladder): the game takes the engine's limit of players. [server thread] */
 RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * server, const rd_game_params * params,
                                                rd_game_id * out_game_id);
+
+/* As rd_game_create, reading *params up to params_size bytes (sizeof(rd_game_params) for a
+ * host built against this header): the fields past it take their defaults. A params_size
+ * below RD_GAME_PARAMS_SIZE_V1 is RD_ERR_INVALID_ARGUMENT. [server thread] */
+RD_SERVER_API rd_result RD_CALL rd_game_create_ex(rd_server * server, const rd_game_params * params,
+                                                  uint32_t params_size, rd_game_id * out_game_id);
 
 /* Closes a game now: every player in it is saved (save_character) and disconnected, then
  * the game is destroyed (on_player_leave for each player, then on_game_close).
@@ -399,15 +593,45 @@ typedef struct rd_game_info {
     uint32_t ladder;
     uint32_t players;         /* clients in the game now */
     uint32_t game_seconds;    /* game time since the game was created, in 4-second steps */
+
+    /* The fields below came after the first release of this version: rd_game_list_ex and
+     * rd_game_get_ex write them, up to the info_size the host passes; rd_game_list and
+     * rd_game_get write the fields above and nothing past them. */
+
+    /* The most players the game takes (rd_game_params.max_players, or the engine's limit). */
+    uint32_t max_players;
+
+    /* The game's seed (rd_game_params.seed, or the one the engine rolled): what a host records
+     * to make the same maps again. */
+    uint32_t seed;
 } rd_game_info;
+
+/* The size of rd_game_info as the first release of RD_SERVER_API_VERSION 1 had it, through
+ * game_seconds: what rd_game_list and rd_game_get write, and the smallest info_size the _ex
+ * functions accept. */
+#define RD_GAME_INFO_SIZE_V1 (offsetof(rd_game_info, max_players))
 
 /* Writes up to `capacity` running games to out[] and returns how many were written
  * (0 on a wrong thread or a NULL out with nonzero capacity). With out NULL and capacity 0
- * it returns how many games run. [server thread] */
+ * it returns how many games run. Each entry is the first release's rd_game_info
+ * (RD_GAME_INFO_SIZE_V1 bytes apart). [server thread] */
 RD_SERVER_API uint32_t RD_CALL rd_game_list(rd_server * server, rd_game_info * out, uint32_t capacity);
 
-/* Fills *out for one game. RD_ERR_NOT_FOUND when no such game runs. [server thread] */
+/* Fills *out for one game, its first release's fields only. RD_ERR_NOT_FOUND when no such
+ * game runs. [server thread] */
 RD_SERVER_API rd_result RD_CALL rd_game_get(rd_server * server, rd_game_id game_id, rd_game_info * out);
+
+/* As rd_game_list, with entries info_size bytes long and info_size bytes apart
+ * (sizeof(rd_game_info) for a host built against this header); the bytes of an entry past
+ * the fields this library knows are zeroed. An info_size below RD_GAME_INFO_SIZE_V1 writes
+ * nothing and returns 0. [server thread] */
+RD_SERVER_API uint32_t RD_CALL rd_game_list_ex(rd_server * server, rd_game_info * out, uint32_t capacity,
+                                               uint32_t info_size);
+
+/* As rd_game_get, filling info_size bytes at out. An info_size below RD_GAME_INFO_SIZE_V1 is
+ * RD_ERR_INVALID_ARGUMENT. [server thread] */
+RD_SERVER_API rd_result RD_CALL rd_game_get_ex(rd_server * server, rd_game_id game_id, rd_game_info * out,
+                                               uint32_t info_size);
 
 /* ---------------------------------------------------------------------------------------
  * Players and characters.
@@ -427,6 +651,14 @@ RD_SERVER_API rd_result RD_CALL rd_character_refuse(rd_server * server, rd_reque
 /* Disconnects the player playing char_name, in whatever game it is (saving it first, as a
  * leave does). RD_ERR_NOT_FOUND when nobody plays it here. [server thread] */
 RD_SERVER_API rd_result RD_CALL rd_player_kick(rd_server * server, const char * char_name);
+
+/* Shows the player playing char_name one line in its chat. from NULL or "": a game message, in
+ * gold, with no name before it. Otherwise a whisper from that name (at most 15 characters),
+ * which the player can answer with /w (and on_player_chat hears the answer). text is cut at
+ * 255 bytes. RD_ERR_NOT_FOUND when nobody plays it here (or its client is not in a game yet).
+ * Allowed inside on_player_chat. [server thread] */
+RD_SERVER_API rd_result RD_CALL rd_player_message(rd_server * server, const char * char_name, const char * from,
+                                                  const char * text);
 
 #ifdef __cplusplus
 }  /* extern "C" */

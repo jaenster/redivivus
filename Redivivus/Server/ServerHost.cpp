@@ -74,8 +74,8 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
     unsigned long nTicks = 0;
     unsigned long nBusyTicks = 0;
     DWORD dwLastReport = dwStart;
-    // Sleep() waits in whole ticks of the system timer, 15.6 ms by default on Windows, so the
-    // Sleep(30) after a game frame lasts 31 or 47 ms and the Sleep(10) of an idle pass about 16.
+    // Sleep() waits in whole ticks of the system timer, 15.6 ms by default on Windows, so a sleep
+    // to the next frame would overshoot it by up to a tick.
     // SrvProcessAllGames runs at most one 40 ms frame per call and keeps at most one frame of
     // backlog, so while the passes take longer than 40 ms a game advances one frame per pass and
     // falls below 25 frames a second. A 1 ms timer period while the loop runs keeps each sleep
@@ -83,16 +83,32 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
 #if defined(_WIN32)
     const bool bTimerPeriod = timeBeginPeriod(1) == TIMERR_NOERROR;
 #endif
+    LARGE_INTEGER tFrequency;
+    QueryPerformanceFrequency(&tFrequency);
     while (!StopRequested()) {
+        LARGE_INTEGER tPassStart;
+        LARGE_INTEGER tPassEnd;
+        QueryPerformanceCounter(&tPassStart);
         RunPendingWork();
         D2Game::GAME::Server::HandleAnyIncomingPacket();
         const int32_t bHasActiveGames = D2Game::GAME::Server::SrvProcessAllGames(1);
         if (bHasActiveGames) {
-            D2Game::GAME::Server::QServerDispatchAndCleanup(nullptr, 0);
+            // Forced. The frame just run queued its packets, and the dispatch's own gate (40 ms
+            // by GetTickCount since its last pass, no remainder carried) turns a pass that wakes on
+            // the frame's due time a millisecond early into a frame's delay for every packet.
+            D2Game::GAME::Server::QServerDispatchAndCleanup(nullptr, 1);
             nBusyTicks++;
         }
         nTicks++;
-        Sleep(bHasActiveGames ? 30 : 10);
+        QueryPerformanceCounter(&tPassEnd);
+        const long long nPassUs = tFrequency.QuadPart > 0
+            ? (tPassEnd.QuadPart - tPassStart.QuadPart) * 1000000LL / tFrequency.QuadPart : 0;
+        RecordPass(bHasActiveGames != 0, nPassUs > 0xffffffffLL ? 0xffffffffu : (uint32_t)(nPassUs < 0 ? 0 : nPassUs));
+        // To the engine's next frame: SrvProcessAllGames runs one when 40 ms passed since the
+        // last, so waking earlier finds nothing to do and waking later delays the frame. At least
+        // 1 ms, so a frame already due lets the other threads in; 10 ms before the first pass.
+        const int32_t nToFrame = D2Game::GAME::Server::ServerMsToNextFrame();
+        Sleep(nToFrame < 0 ? 10 : (nToFrame < 1 ? 1 : (DWORD)nToFrame));
 
         const DWORD dwNow = GetTickCount();
         if (dwNow - dwLastReport >= 10000) {

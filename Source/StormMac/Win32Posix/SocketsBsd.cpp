@@ -809,7 +809,11 @@ int Select(PollEntry* pEntries, int nCount, int nTimeoutMs) {
         } else if (!aConnecting[i]) {
             if ((nWant & POLL_READ) && (nRevents & (POLLIN | POLLHUP | POLLERR))) nGot |= POLL_READ;
             if ((nWant & POLL_WRITE) && (nRevents & (POLLOUT | POLLERR | POLLHUP))) nGot |= POLL_WRITE;
-            if ((nWant & POLL_EXCEPT) && (nRevents & POLLPRI)) nGot |= POLL_EXCEPT;
+            // Winsock's except set is out-of-band data. Darwin's poll also sets POLLPRI on a socket its
+            // peer closed (POLLIN | POLLPRI | POLLHUP), where Windows only makes it readable: a caller
+            // that skips a socket in the except set (QServer98's thread) would never read the end and
+            // spin on it.
+            if ((nWant & POLL_EXCEPT) && (nRevents & POLLPRI) && !(nRevents & POLLHUP)) nGot |= POLL_EXCEPT;
         }
         pEntries[i].nReady = nGot;
         nReady += (nGot & POLL_READ) != 0;

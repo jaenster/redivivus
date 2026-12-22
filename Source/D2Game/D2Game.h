@@ -13,6 +13,7 @@
 #include <cstddef>
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/D2Common.h"
+#include "Source/D2Headers/D2MaxPlayers.h"
 
 // Forward declarations
 struct D2AiGeneralStrc;
@@ -1439,10 +1440,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA1Q4Strc {
 #ifndef D2_DEFINED_D2QuestDataA1Q5Strc
 #define D2_DEFINED_D2QuestDataA1Q5Strc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA1Q5Strc {
-    /* 0x000 */ int32_t aPlayersInTowerGUIDs[12]; // Player GUIDs in tower (secondary tracking list)
+    /* 0x000 */ int32_t aPlayersInTowerGUIDs[D2_A1Q5_PLAYER_LIST]; // Player GUIDs in tower (secondary tracking list); twelve, more in a game of more players (D2MaxPlayers.h), which moves the offsets after it
     /* 0x030 */ uint16_t nPlayersInTowerCount; // Number of players in tower; unsigned word: every read is MOVZX (NpcActivateCallback 00594c50)
     /* 0x032 */ int16_t field_0x32;
-    /* 0x034 */ int32_t aPlayersForRewardGUIDs[12]; // Player GUIDs eligible for reward (primary list)
+    /* 0x034 */ int32_t aPlayersForRewardGUIDs[D2_A1Q5_PLAYER_LIST]; // Player GUIDs eligible for reward (primary list)
     /* 0x064 */ uint16_t nPlayersForRewardCount; // Number of players for reward; unsigned word: every read is MOVZX (NpcActivateCallback 00594c50)
     /* 0x066 */ int16_t field_0x66;
     /* 0x068 */ int32_t nCountessChestGUID_0[8]; // Countess chest object GUID [0]; array base at +0x68 iterated by SpawnCountessDeathEffect
