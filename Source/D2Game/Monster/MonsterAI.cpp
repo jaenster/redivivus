@@ -502,7 +502,7 @@ static BOOL __stdcall sUnitHasSwitchAiSet(D2UnitStrc * pMonster) {
 
 using ::D2Common::Units::GetTypeInline;
 
-// nParam arrives in EDX, survives the UnitHasSwitchAiSet call (that callee clobbers only EAX/ECX) and is stored to nAiRelated2.
+// nSwitchAiMode arrives in EDX, survives the UnitHasSwitchAiSet call (that callee clobbers only EAX/ECX) and is stored to nAiRelated2.
 // 1.14d mac: 001d930b
 BOOL __fastcall AiSetSwitchAiTargetParams(D2UnitStrc * pUnit, int32_t nSwitchAiMode, uint32_t nTargetGUID) {
     if (GetTypeInline(pUnit) != UNIT_MONSTER || nSwitchAiMode >= 5) {

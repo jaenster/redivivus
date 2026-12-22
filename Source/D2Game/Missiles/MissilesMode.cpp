@@ -746,7 +746,7 @@ void __fastcall ClearDamageStruct(::SGAMEDATA * pGameStrc, D2UnitStrc * nMissile
     }
 }
 
-// Adds nParam bonus to the D2MissileDamageDataStrc field that corresponds to the missile's elemental type (derived from its class ID). Dispatches on ELEMENTAL_NONE/FIRE/LIGHTNING/MAGIC/COLD/POISON/LIFEDRAIN/MANADRAIN/STAMDRAIN/STUN/BURNING/FREEZE, mapping each to the appropriate min/max/length/count field.
+// Adds nBonusDamage bonus to the D2MissileDamageDataStrc field that corresponds to the missile's elemental type (derived from its class ID). Dispatches on ELEMENTAL_NONE/FIRE/LIGHTNING/MAGIC/COLD/POISON/LIFEDRAIN/MANADRAIN/STAMDRAIN/STUN/BURNING/FREEZE, mapping each to the appropriate min/max/length/count field.
 // 1.14d mac: 001cbed8
 void __fastcall AddElementalDamageBonus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, int32_t nBonusDamage) {
     if (!pUnit) {
@@ -793,7 +793,7 @@ void __fastcall AddElementalDamageBonus(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 }
 
-// Spawns a radial burst of missiles from pUnit aimed at pTarget's position. Fires up to 16/nParam3 primary missiles using direction vectors from gnSubMissileCount_RadialPattern1/2 tables (velocity from MissileTxt.Param1&lt;&lt;7), then optionally a second ring of up to 15/nParam2 missiles using gaMissileOffsets_RadialPattern tables (velocity from Param2&lt;&lt;7). nParam4 non-zero sets nSubLoopMult in the skill arg. Returns 1 on success, 0 if missile table lookup fails or either unit is null.
+// Spawns a radial burst of missiles from pUnit aimed at pTarget's position. Fires up to 16/nRing1Step primary missiles using direction vectors from gnSubMissileCount_RadialPattern1/2 tables (velocity from MissileTxt.Param1&lt;&lt;7), then optionally a second ring of up to 15/nRing2Step missiles using gaMissileOffsets_RadialPattern tables (velocity from Param2&lt;&lt;7). nSubLoopMult non-zero sets nSubLoopMult in the skill arg. Returns 1 on success, 0 if missile table lookup fails or either unit is null.
 // 1.14d mac: 001cbf80
 BOOL __fastcall SpawnRadialPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eMissilesId nMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nRing2Step, int32_t nRing1Step, int32_t nSubLoopMult) {
     // Static local variables (originally global data)
@@ -910,7 +910,7 @@ static inline BOOL __stdcall sCheckCollisionAtOffset(int32_t nMaxDistSquared, in
     return !D2Common::Collision::TestCollision(pRoom, &ptFrom, &ptTo, 4);
 }
 
-// Server-side missile spawner that fills a square/circular area around the owning unit's position with copies of missile nMissileId. Centers on pUnit's path position (static or dynamic), then sweeps a (2*nRadiusParam+1) grid; for each cell within the radius (distance^2 <= nRadiusParam^2) it wall-tests via TestCollision(COLLIDE_WALL) and, if clear and the cell maps to a valid non-town room, fills a D2SkillArgStrc (owner, skill id, level) and calls CreatingMissile. nParam (when nonzero) sets a duration/total-frames field and an extra flag. Used for AoE patterns (e.g. nova-/firewall-style area fills).
+// Server-side missile spawner that fills a square/circular area around the owning unit's position with copies of missile nMissileId. Centers on pUnit's path position (static or dynamic), then sweeps a (2*nRadiusParam+1) grid; for each cell within the radius (distance^2 <= nRadiusParam^2) it wall-tests via TestCollision(COLLIDE_WALL) and, if clear and the cell maps to a valid non-town room, fills a D2SkillArgStrc (owner, skill id, level) and calls CreatingMissile. nTotalFrames (when nonzero) sets a duration/total-frames field and an extra flag. Used for AoE patterns (e.g. nova-/firewall-style area fills).
 // 1.14d mac: 001cc16c
 void __fastcall SpawnAreaPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nRadiusParam, eMissilesId nMissileId, int32_t nTotalFrames) {
     if (!D2Common::Units::UnitGetRoom(pUnit)) {
@@ -952,7 +952,7 @@ void __fastcall SpawnAreaPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
     }
 }
 
-// Spawns a child missile of type eMissileId at the current missile unit's position, provided the missile is still in motion (path flags non-zero). Inherits owner, skill, and level from the parent missile; nParam2 sets total frames (sets flag 0x8000), nParam multiplies the sub-loop count. Calls CreatingMissile to create the child.
+// Spawns a child missile of type eMissileId at the current missile unit's position, provided the missile is still in motion (path flags non-zero). Inherits owner, skill, and level from the parent missile; nTotalFrames sets total frames (sets flag 0x8000), nSubLoopMult multiplies the sub-loop count. Calls CreatingMissile to create the child.
 // 1.14d mac: 001ccd1c
 void __fastcall SpawnSubMissileAlongPath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eMissilesId eMissileId, int32_t nTotalFrames, int32_t nSubLoopMult) {
     D2SkillArgStrc sSkillArg;
@@ -1007,7 +1007,7 @@ void __fastcall SpawnSubMissileAlongPath(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     Missiles::CreatingMissile(pGame, &sSkillArg);
 }
 
-// Spawns a missile of a given type at a random position near the parent missile, but only every nParam2 frames (throttled by remaining-frames modulo). Uses remaining-frame count + X-pos as a deterministic seed offset. Picks a random (x,y) offset within nParam1 radius, collision-checks the candidate tile, and calls CreatingMissile if clear. Returns the spawned unit or null.
+// Spawns a missile of a given type at a random position near the parent missile, but only every nPeriod frames (throttled by remaining-frames modulo). Uses remaining-frame count + X-pos as a deterministic seed offset. Picks a random (x,y) offset within nRadius radius, collision-checks the candidate tile, and calls CreatingMissile if clear. Returns the spawned unit or null.
 // 1.14d mac: 001cd494
 static D2UnitStrc * __stdcall sSpawnPeriodicRandom(::SGAMEDATA * pGame, int32_t nRadius, eMissilesId eMissileId, int32_t eCollisionFlag, int32_t nPeriod, D2UnitStrc * pUnit) {
     D2SkillArgStrc sSkillArg;
@@ -1771,7 +1771,7 @@ BOOL __fastcall SrvHitFuncAreaDamageWithDurationMod(::SGAMEDATA * pGame, D2UnitS
     return 3 + (nMissileClassId ? -2 : 0);
 }
 
-// Spawns up to 18 child missiles in a fixed radial pattern around the parent missile's current position. Iterates the gaMissileOffsets_RadialPattern18 table in steps of nParam2*4 (stride to skip entries), each offset applied to the unit's X/Y center. nParam1 sets fixed lifetime (flag 0x8000). Inherits owner/skill/level from parent.
+// Spawns up to 18 child missiles in a fixed radial pattern around the parent missile's current position. Iterates the gaMissileOffsets_RadialPattern18 table in steps of nStride*4 (stride to skip entries), each offset applied to the unit's X/Y center. nLifetime sets fixed lifetime (flag 0x8000). Inherits owner/skill/level from parent.
 // 1.14d mac: 001d1eb7
 static void __stdcall sSpawnRadialPattern18(::SGAMEDATA * pGame, eMissilesId eMissileId, int32_t nLifetime, int32_t nStride, D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
@@ -1988,7 +1988,7 @@ BOOL __fastcall SrvHitFuncApplyAuraStateToTarget(::SGAMEDATA * pGame, D2UnitStrc
 }
 
 
-// Server hit callback: applies the Terror state to a monster target. Only acts on UNIT_MONSTER targets not already terrored. Checks caster level + skill level + skill param1 > monster level as the terror eligibility condition. On success calls ApplyTerrorToMonster with bolt-speed and duration param4. Returns 0 on success/inapplicable, 1 on bad skill/owner.
+// Server hit callback: applies the Terror state to a monster target. Only acts on UNIT_MONSTER targets not already terrored. Checks caster level + skill level + skill Param1 > monster level as the terror eligibility condition. On success calls ApplyTerrorToMonster with bolt-speed and duration Param4. Returns 0 on success/inapplicable, 1 on bad skill/owner.
 // 1.14d mac: 001d2378
 BOOL __fastcall SrvHitFuncApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
@@ -2275,7 +2275,7 @@ uint32_t __fastcall CreateSubMissileInvertFrame(D2SkillCallbackContextStrc * pCo
     return 1;
 }
 
-// Spawns a burst of directional sub-missiles aimed at a target unit's position. Iterates gaMissileSpreadOffsets_DirectionalMissiles in steps of nParam2*4, producing up to 8 spread missiles (table size 0x20). Velocity is overridden from Missiles.txt Param1 (shifted left 7). Returns 1 on success, 0 if missile ID is out of range.
+// Spawns a burst of directional sub-missiles aimed at a target unit's position. Iterates gaMissileSpreadOffsets_DirectionalMissiles in steps of nStride*4, producing up to 8 spread missiles (table size 0x20). Velocity is overridden from Missiles.txt Param1 (shifted left 7). Returns 1 on success, 0 if missile ID is out of range.
 // 1.14d mac: 001d3142
 BOOL __fastcall CreateDirectionalMissiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nStride)
 {
@@ -2910,7 +2910,7 @@ int32_t __fastcall SrvHitFuncAlwaysPierce(::SGAMEDATA * pGame, D2UnitStrc * pMis
 }
 
 // 1.14d mac: 001d3e4f
-void __fastcall SetPathFromTotalFramesCallback(D2UnitStrc * pMissile, intptr_t nParam) {
+void __fastcall SetPathFromTotalFramesCallback(D2UnitStrc * pMissile, intptr_t nUnused) {
     int nDistance;
     if (!pMissile) {
       return;

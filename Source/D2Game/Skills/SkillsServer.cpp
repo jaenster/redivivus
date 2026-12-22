@@ -219,7 +219,7 @@ typedef void (__fastcall *pfnSkillRangeCb)(D2UnitStrc * pUnit, void * pCtx);
 #endif
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
-typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam);
+typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList);
 #endif
 
 static D2SkillSrvStFunc SKILLSRVSTFUNCS[91] = {
@@ -1493,7 +1493,7 @@ void __fastcall SetSkillDataByEType(D2UnitStrc * pUnitStrc, D2DamageStrc * nUnit
     }
 }
 
-// Accumulates one elemental damage component (fire/lightning/magic/cold/poison/life-leech/mana-leech/stam-leech/stun/burn/freeze) into a D2DamageStrc event for pUnit. If eSkillType is RandomElement, rolls pUnit's seed to pick a random element from geSkillETypeTable and writes the resolved type back via pnParam. Sets dwHitClass and optionally outputs a hit-SFX id to pdwHitSfxOut.
+// Accumulates one elemental damage component (fire/lightning/magic/cold/poison/life-leech/mana-leech/stam-leech/stun/burn/freeze) into a D2DamageStrc event for pUnit. If eSkillType is RandomElement, rolls pUnit's seed to pick a random element from geSkillETypeTable and writes the resolved type back via pnSkillETypeOut. Sets dwHitClass and optionally outputs a hit-SFX id to pdwHitSfxOut.
 // 1.14d mac: 0026a800
 void __fastcall AppendDamageToUnitEvent(D2UnitStrc * pUnit, D2DamageStrc * pEvent, eSkillEType eSkillType, int32_t randomizeValue, int32_t nDuration, uint32_t * pdwHitSfxOut, int * pnSkillETypeOut) {
     // Static local variables (originally global data)
@@ -2017,7 +2017,7 @@ void __fastcall NormalizeDirectionPerp(int * pnDx, int * pnDy) {
     *pnDy = nNegDx;
 }
 
-// Server-side helper that spawns a full ring of 64 missiles around a target unit's position (used by nova/ring-style skills). Resolves the ring center from the target's path (static path pos for objects/tiles, dynamic path GetXPos/GetYPos otherwise, else 0). Builds a D2SkillArgStrc owned by pUnit with the given missile txt id, skill no (nParam1), nToHit (eSkill), and an optional velocity override (nParam2, sets flag 4). Loops the 64-entry global ring cos/sin offset tables, setting each missile's directional unit X/Y and calling Missiles::CreatingMissile per angle. __fastcall: pGame(ECX), pUnit(EDX), remaining args (pTargetUnit, pMissileTxtNo, nParam1, eSkill, nParam2) on stack; no return.
+// Server-side helper that spawns a full ring of 64 missiles around a target unit's position (used by nova/ring-style skills). Resolves the ring center from the target's path (static path pos for objects/tiles, dynamic path GetXPos/GetYPos otherwise, else 0). Builds a D2SkillArgStrc owned by pUnit with the given missile txt id, skill no (nSkillNo), nToHit (eSkill), and an optional velocity override (nVelocityOverride, sets flag 4). Loops the 64-entry global ring cos/sin offset tables, setting each missile's directional unit X/Y and calling Missiles::CreatingMissile per angle. __fastcall: pGame(ECX), pUnit(EDX), remaining args (pTargetUnit, pMissileTxtNo, nSkillNo, eSkill, nVelocityOverride) on stack; no return.
 // 1.14d mac: 0026d298 D2Game::SKILLS::SkillsServer::CreateMissileRing
 void __fastcall CreateMissileRing(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nVelocity) {
     // Static local variables (originally global data)
@@ -3069,7 +3069,7 @@ D2SUnitEventStrc * __fastcall D2SetAuraEvent(::SGAMEDATA * pGame, D2UnitStrc * p
     return nullptr;
 }
 
-// Iterates all units in adjacent rooms within nRadius of the skill target/cursor position and invokes fpCallback for each unit that passes CheckTargetFlags. Skips town rooms when flag 0x2000 is set. Returns 1 if target position resolved and room was found, 0 otherwise. fpCallback is invoked __fastcall as (pCurUnit, pCallbackCtx) - pCallbackCtx being arg6.
+// Iterates all units in adjacent rooms within nRadius of the skill target/cursor position and invokes fpCallback for each unit that passes CheckTargetFlags. Skips town rooms when flag 0x2000 is set. Returns 1 if target position resolved and room was found, 0 otherwise. fpCallback is invoked __fastcall as (pCurUnit, pCallbackCtx).
 // 1.14d mac: 00268979
 uint32_t __fastcall ApplyEffectToUnitsInRange(::SGAMEDATA * pGame, uint32_t nTargetFlags, D2UnitStrc * pUnit, int32_t nRadius, pfnSkillRangeCb fpCallback, void * pCallbackCtx) {
     int y2;
@@ -3139,7 +3139,7 @@ uint32_t __fastcall ApplyEffectToUnitsInRange(::SGAMEDATA * pGame, uint32_t nTar
 
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 002688e6
-void __fastcall DefaultExpireFunc(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam) {
+void __fastcall DefaultExpireFunc(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     int32_t nAuraEventArg = 1;
     eD2States pStateArg = eState;
     UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(UNIT::SUnit::GetGamePointer(pUnit), pUnit, nAuraEventArg, pStateArg);
@@ -3345,7 +3345,7 @@ void __fastcall SetStateWithCurse(D2UnitStrc * pUnitStrc, D2UnitStrc * pTarget, 
     SetStateWithExpiryTime(&sStateExArg);
 }
 
-// Server-side helper that builds a D2SkillArgStrc and spawns a single missile unit on behalf of pUnit. Resolves the launch position from the owner's dynamic or static path plus nParam1/nParam2 offsets; uses nParam3/nParam4 as the target tile or falls back to GetTargetOrCursorPos. For monsters with a tohit stat, copies it into nToHit and sets flag 0x1000. For players firing stackable ammo (nParam5 != 0), consumes one charge via RemoveQuanityOnUse. Returns the new missile unit or null on failure.
+// Server-side helper that builds a D2SkillArgStrc and spawns a single missile unit on behalf of pUnit. Resolves the launch position from the owner's dynamic or static path plus nOffsetX/nOffsetY offsets; uses nTargetX/nTargetY as the target tile or falls back to GetTargetOrCursorPos. For monsters with a tohit stat, copies it into nToHit and sets flag 0x1000. For players firing stackable ammo (bConsumeAmmo != 0), consumes one charge via RemoveQuanityOnUse. Returns the new missile unit or null on failure.
 // 1.14d mac: 00269d45
 D2UnitStrc * __fastcall CreatingAMissile(::SGAMEDATA * pGame, eMissilesId nSrvMissle, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t nOffsetX, int32_t nOffsetY, int32_t nTargetX, int32_t nTargetY, int32_t bConsumeAmmo) {
     int nOwnerCoord;
@@ -3437,7 +3437,7 @@ D2UnitStrc * __fastcall CreateMissileAtTarget(::SGAMEDATA * pGame, D2UnitStrc * 
     return pMissile;
 }
 
-// Initializes a D2SkillArgStrc from pUnit's position (plus nParam2/nParam3 offsets) and the given missile ID/skill, resolves the target via GetTargetOrCursorPos or explicit nParam4/nParam5 coords, optionally consumes one ammo charge (RemoveQuanityOnUse) when nParam6!=0 and unit is a player, then calls CreatingMissile to spawn the missile. Returns the new missile unit, or NULL if target resolution or ammo check fails.
+// Initializes a D2SkillArgStrc from pUnit's position (plus nOffsetX/nOffsetY offsets) and the given missile ID/skill, resolves the target via GetTargetOrCursorPos or explicit nTargetX/nTargetY coords, optionally consumes one ammo charge (RemoveQuanityOnUse) when bConsumeAmmo!=0 and unit is a player, then calls CreatingMissile to spawn the missile. Returns the new missile unit, or NULL if target resolution or ammo check fails.
 // 1.14d mac: 0026a07e
 D2UnitStrc * __fastcall CreateMissileFromUnit(::SGAMEDATA * pGame, eMissilesId nMissileId, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t nOffsetX, int32_t nOffsetY, int32_t nTargetX, int32_t nTargetY, int32_t bConsumeAmmo) {
     BOOL _bHasTarget;
@@ -3779,7 +3779,7 @@ BOOL __fastcall SrvDoFuncLeftHandThrow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 1;
 }
 
-// Server-side entry point to begin casting a skill. Validates pGame/pUnit and that the unit is in a room, bounds-checks eSkill against the Skills.txt table, and (when nParam==0) checks mana via CheckManaForCast. Non-town skills cast in town are rejected: clears the current skill and, for players, issues PlrModesMoveToLocation. Enforces line-of-sight per SkillsTxt.lineofsight (1..5 selecting a collision mask) using the target/cursor position. Dispatches to the per-skill server start function SKILLSRVSTFUNCS[srvstfunc] (index 0..0x5a); on success applies mana cost (unless flag 0x20 or nParam set) and fires the periodic-skills timer trigger when flag 0x40 is set. Returns the start-func result (TRUE) or 0 on any failure.
+// Server-side entry point to begin casting a skill. Validates pGame/pUnit and that the unit is in a room, bounds-checks eSkill against the Skills.txt table, and (when bSkipManaCost==0) checks mana via CheckManaForCast. Non-town skills cast in town are rejected: clears the current skill and, for players, issues PlrModesMoveToLocation. Enforces line-of-sight per SkillsTxt.lineofsight (1..5 selecting a collision mask) using the target/cursor position. Dispatches to the per-skill server start function SKILLSRVSTFUNCS[srvstfunc] (index 0..0x5a); on success applies mana cost (unless flag 0x20 or bSkipManaCost set) and fires the periodic-skills timer trigger when flag 0x40 is set. Returns the start-func result (TRUE) or 0 on any failure.
 // 1.14d mac: 0026b45d
 BOOL __fastcall SrvStartSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t bSkipManaCost) {
     uint32_t bHasMana;
@@ -3862,10 +3862,10 @@ BOOL __fastcall SrvStartSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
     return bHasLOS;
 }
 
-// Server-side skill cast/execute dispatcher. Validates eSkill against skills.txt and that pUnit is a player or monster. Handles town/no-cast cleanup (cancels the current skill, moves players to location). Re-resolves the active skill and checks the unit has it at level >= 1, and (for players/monsters) verifies mana via CheckManaForCast when the skill flags require it. Dispatches the skill's srvdofunc (or ItemEffect override) from the SKILLSRVDOFUNCS table. If the skill has a srvmissile, sets UNITFLAG_SKSRVDOFUNC and creates the missile toward the resolved target/cursor offset via CreatingAMissile or CreateMissileFromUnit (per flags bit 2). When nParam1 set: deducts mana/charges, and for players applies the skill's cast delay (D2GetSkillCalc on .delay) via SetTimeoutEffect. Returns the srvdofunc result / 1 if a missile was created, 0 on any failure. nParam2/nParam3 gate target-position use and ItemEffect selection.
+// Server-side skill cast/execute dispatcher. Validates eSkill against skills.txt and that pUnit is a player or monster. Handles town/no-cast cleanup (cancels the current skill, moves players to location). Re-resolves the active skill and checks the unit has it at level >= 1, and (for players/monsters) verifies mana via CheckManaForCast when the skill flags require it. Dispatches the skill's srvdofunc (or ItemEffect override) from the SKILLSRVDOFUNCS table. If the skill has a srvmissile, sets UNITFLAG_SKSRVDOFUNC and creates the missile toward the resolved target/cursor offset via CreatingAMissile or CreateMissileFromUnit (per flags bit 2). When bApplyCastCost set: deducts mana/charges, and for players applies the skill's cast delay (D2GetSkillCalc on .delay) via SetTimeoutEffect. Returns the srvdofunc result / 1 if a missile was created, 0 on any failure. bItemCast/bUseItemEffect gate target-position use and ItemEffect selection.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 0026b6c8
-int32_t __fastcall SpawnMissileFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t bApplyCastCost, int32_t nParam2, int32_t nParam3) {
+int32_t __fastcall SpawnMissileFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t bApplyCastCost, int32_t bItemCast, int32_t bUseItemEffect) {
     if (!pGame || !pUnit) {
       return 0;
     }
@@ -3892,7 +3892,7 @@ int32_t __fastcall SpawnMissileFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
         }
       }
 
-      if (!nParam2 && (!pCurrentSkill || D2Common::Skills::GetSkillId(pCurrentSkill, ".\\SKILLS\\Skills.cpp", 0xb47) != eSkill || D2Common::Skills::GetSkillLevel(pUnit, pCurrentSkill, 1) <= 0)) {
+      if (!bItemCast && (!pCurrentSkill || D2Common::Skills::GetSkillId(pCurrentSkill, ".\\SKILLS\\Skills.cpp", 0xb47) != eSkill || D2Common::Skills::GetSkillLevel(pUnit, pCurrentSkill, 1) <= 0)) {
         D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
         if (!pSkill || D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) <= 0) {
           return 0;
@@ -3907,7 +3907,7 @@ int32_t __fastcall SpawnMissileFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
     }
 
     int nDoFunc = pSkillsTxt->srvdofunc;
-    if (nParam3 && nParam2 && pSkillsTxt->ItemEffect > 1) {
+    if (bUseItemEffect && bItemCast && pSkillsTxt->ItemEffect > 1) {
       nDoFunc = pSkillsTxt->ItemEffect;
     }
 
@@ -3922,7 +3922,7 @@ int32_t __fastcall SpawnMissileFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
       uint32_t nOffsetY = 0;
       int32_t nTargetX = 0;
       int32_t nTargetY = 0;
-      if (nParam2 && nParam3) {
+      if (bItemCast && bUseItemEffect) {
         GetTargetOrCursorPos(pGame, pUnit, &nOffsetX, &nOffsetY);
         if (nOffsetX && nOffsetY) {
           nTargetX = nOffsetX;
@@ -4046,10 +4046,10 @@ void __fastcall PeriodicSkillSpawnAndTimer(::SGAMEDATA * pGame, D2UnitStrc * pUn
     SetPeriodicSkillTimer(pGame, pUnit, eSkill, nSkillLevel, 0);
 }
 
-// Timer callback that fires recurring skill effects. When nArg1 == -1, handles the right-hand skill: if it has the periodic flag (0x20) and the unit is alive, spawns its missile and resets the timer; otherwise fires the generic PERIODICSKILLS timer event. When nArg1 > 0, handles aura skills: if the aura state is active and the stat-list skill ID matches, spawns the aura missile and resets the timer; otherwise fires the timer event for that skill index.
+// Timer callback that fires recurring skill effects. When nSkillId == -1, handles the right-hand skill: if it has the periodic flag (0x20) and the unit is alive, spawns its missile and resets the timer; otherwise fires the generic PERIODICSKILLS timer event. When nSkillId > 0, handles aura skills: if the aura state is active and the stat-list skill ID matches, spawns the aura missile and resets the timer; otherwise fires the timer event for that skill index.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 0026c254
-void __fastcall PeriodicSkillsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillId, int32_t nArg2) {
+void __fastcall PeriodicSkillsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillId, int32_t nUnused) {
     if (nSkillId == -1) {
       D2SkillStrc* pSkill = D2Common::Units::GetRightSkill(pUnit);
       if (pSkill) {

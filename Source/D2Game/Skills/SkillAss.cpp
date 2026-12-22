@@ -50,7 +50,7 @@ typedef BOOL (__fastcall *D2SkillSrvDoFunc)(::SGAMEDATA * pGame, D2UnitStrc * pA
 #endif
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
-typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam);
+typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList);
 #endif
 
 namespace D2Game::SKILLS::SkillAss {
@@ -765,7 +765,7 @@ static inline int32_t GetYPosFromDynamicPathUnitOneExit(D2UnitStrc * pUnit) {
     return nYPos;
 }
 
-// Builds the spiral flight path for an Assassin missile unit (e.g. trap/blade projectiles). Clamps total frames to 0x4D, seeds the unit's PRNG from nParam (high word 0x29a), sets path type 10, and steps a turning angle around the unit's facing direction: each frame advances the direction by a seed-derived angle step (turn direction flips every gnSpiralMissileBaseOffset frames), looks up per-direction X/Y deltas via gnSkillAssTableIndexBySkill/OffsetBySkill, and writes the accumulated position into the dynamic path's PathPoints. Sets the final point count. Mutates pUnit->sSeed.
+// Builds the spiral flight path for an Assassin missile unit (e.g. trap/blade projectiles). Clamps total frames to 0x4D, seeds the unit's PRNG from nSeed (high word 0x29a), sets path type 10, and steps a turning angle around the unit's facing direction: each frame advances the direction by a seed-derived angle step (turn direction flips every gnSpiralMissileBaseOffset frames), looks up per-direction X/Y deltas via gnSkillAssTableIndexBySkill/OffsetBySkill, and writes the accumulated position into the dynamic path's PathPoints. Sets the final point count. Mutates pUnit->sSeed.
 // 1.14d mac: 0024e96a
 void __fastcall BuildSpiralMissilePath(D2UnitStrc * pUnit, intptr_t nSeed) {
     // Static local variables (originally global data)
@@ -826,7 +826,7 @@ void __fastcall BuildSpiralMissilePath(D2UnitStrc * pUnit, intptr_t nSeed) {
 }
 
 // Spawns a spiral ring of missiles; skill-agnostic.
-static void __fastcall SpawnSpiralMissileRing(uint32_t dwParam, int32_t pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pTarget, eMissilesId eMissileId, int32_t nTargetX, int32_t nTargetY, eD2Skills eSkill, int32_t nSkillLvl, int32_t nMissileStride) {
+static void __fastcall SpawnSpiralMissileRing(uint32_t dwUnused, int32_t pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pTarget, eMissilesId eMissileId, int32_t nTargetX, int32_t nTargetY, eD2Skills eSkill, int32_t nSkillLvl, int32_t nMissileStride) {
     D2SeedStrc sSeed;
     D2Common::Seed::InitSeedParam666(&sSeed, pUnit);
 
@@ -1123,7 +1123,7 @@ void __fastcall ReleaseChargeUpAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     D2Common::DATATBLS::ItemStats::StatesMovePgsvToGfx(pUnit);
 }
 
-// Server-side per-hit damage application for the Assassin's dual-wield Whirlwind-style melee attack (also used by other dual-weapon skills). Args (custom calling convention): nParam=SGAMEDATA*, pDamage (in/out D2DamageStrc), pUnit=target, eSkill, pUnit1=skill-context unit, pUnit2(EBX)=attacker. Applies progressive charge-up damage, sets hit flags 3, computes skill min/max damage scaled by the damage struct's enhanced-damage percent (with 64-bit overflow-safe paths), adds kick damage similarly, rolls a uniform value in [min,max] from the attacker seed, and accumulates into pDamage->dwPhysDamage. Then, for each equipped weapon (main + offhand in BODYLOC_R_ARM slot), validates it is an unbroken usable weapon with an owner, toggles its item stats active, calls DamageCalcOffensiveDamage and DispatchChargeUpDamage so both weapons contribute, then restores the main weapon's stat-active flag.
+// Server-side per-hit damage application for the Assassin's dual-wield Whirlwind-style melee attack (also used by other dual-weapon skills). Args (custom calling convention): pGame=SGAMEDATA*, pDamage (in/out D2DamageStrc), pUnit=target, eSkill, pUnit1=skill-context unit, pUnit2(EBX)=attacker. Applies progressive charge-up damage, sets hit flags 3, computes skill min/max damage scaled by the damage struct's enhanced-damage percent (with 64-bit overflow-safe paths), adds kick damage similarly, rolls a uniform value in [min,max] from the attacker seed, and accumulates into pDamage->dwPhysDamage. Then, for each equipped weapon (main + offhand in BODYLOC_R_ARM slot), validates it is an unbroken usable weapon with an owner, toggles its item stats active, calls DamageCalcOffensiveDamage and DispatchChargeUpDamage so both weapons contribute, then restores the main weapon's stat-active flag.
 // 1.14d mac: 0024ce08
 static void __stdcall sFillKickDamage(::SGAMEDATA * pGame, D2DamageStrc * pDamage, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t pUnit1, D2UnitStrc * pUnit2) {
     D2UnitStrc* pMainWeapon;
@@ -1311,7 +1311,7 @@ BOOL __fastcall SrvDoFuncDragonTalon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
     return 1;
 }
 
-// Server-side Assassin skill handler that fires a scatter pattern of missiles toward or around the target cursor position. With nParam1/nParam2 both ≥ 2, spawns nParam1 missiles each at a random offset within ±nParam2 tiles of the target (skipping positions within 3 units of the caster). Falls back to a single on-target missile if either spread parameter is less than 2. Seeds the unit's RNG with the target X position before each scatter run.
+// Server-side Assassin skill handler that fires a scatter pattern of missiles toward or around the target cursor position. With nMissileCount/nSpread both ≥ 2, spawns nMissileCount missiles each at a random offset within ±nSpread tiles of the target (skipping positions within 3 units of the caster). Falls back to a single on-target missile if either spread parameter is less than 2. Seeds the unit's RNG with the target X position before each scatter run.
 // 1.14d mac: 0024af02
 BOOL __fastcall CastScatterMissiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOwner, eMissilesId pMissileTxtId, int32_t nMissileCount, int32_t nSpread, eD2Skills eSkill, int32_t nSkillLevel) {
     D2SkillArgStrc sSkillArg;
@@ -1746,7 +1746,7 @@ BOOL __fastcall SrvDoFuncCloakOfShadows(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     return 1;
 }
 
-// Server Do handler for Blade Sentinel (Assassin skill 48). Each call fires a charge-up missile toward the cursor if the per-charge cooldown (SKILL param1 frame counter) has elapsed, then advances the cooldown by the charge calc value. If the unit has STATE_inferno active, triggers an anim-timer event afterward. Returns TRUE only when a missile was actually created.
+// Server Do handler for Blade Sentinel (Assassin skill 48). Each call fires a charge-up missile toward the cursor if the per-charge cooldown (SKILL nPar1 frame counter) has elapsed, then advances the cooldown by the charge calc value. If the unit has STATE_inferno active, triggers an anim-timer event afterward. Returns TRUE only when a missile was actually created.
 // 1.14d mac: 0024c0ed
 BOOL __fastcall SrvDoFuncBladeFury(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nCursorY;
@@ -1867,7 +1867,7 @@ BOOL __fastcall SrvStFuncBladeFury(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
     return bFired;
 }
 
-// Equips items onto a summoned monster unit (pUnit must be UNIT_MONSTER) from a monster-equipment table keyed by the monster class id (GetVelocityAndSpreadForMissile returns the table base). Walks the matching equip rows, and for each one with a valid body-loc range uses the summoner's RNG seed to pick a random equip slot. If that grid slot is empty it resolves an item code (a literal 4-char code, or for the "    " placeholder copies the corresponding item code from the owner unit's inventory at nParam1) and calls CreateAndEquipItem to spawn and equip it. __fastcall, no return. NOTE: many accesses go through raw offsets on the equip-table row (pUnit->unk0x19, +0x60 owner inventory) — the equip-table row type is unmodeled.
+// Equips items onto a summoned monster unit (pUnit must be UNIT_MONSTER) from a monster-equipment table keyed by the monster class id (GetVelocityAndSpreadForMissile returns the table base). Walks the matching equip rows, and for each one with a valid body-loc range uses the summoner's RNG seed to pick a random equip slot. If that grid slot is empty it resolves an item code (a literal 4-char code, or for the "    " placeholder copies the corresponding item code from the owner unit's inventory at +0x60) and calls CreateAndEquipItem to spawn and equip it. __fastcall, no return. NOTE: many accesses go through raw offsets on the equip-table row (pUnit->unk0x19, +0x60 owner inventory) — the equip-table row type is unmodeled.
 void __fastcall EquipSummonItems(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pUnit, uint32_t eSkill, int32_t nLevel, int32_t nItemLevel, int32_t bOnInit) {
     D2MonEquipEntryStrc sEquipEntry;
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
@@ -2145,22 +2145,22 @@ static uint32_t __stdcall sRollMindBlastConversion(D2UnitStrc * pCaster, int32_t
 
 // State-expire callback for the Assassin conversion (Mind Blast convert) effect. Resets the unit's alignment to hostile, clears the conversion state, frees monster target nodes, then restores pre-conversion level/HP from the STATE_conversion_save stat list (scaling current HP proportionally). Removes all flag-8 stat lists (the conversion buff layers).
 // 1.14d mac: 0024d64a
-void __fastcall OnConversionExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwParam) {
+void __fastcall OnConversionExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pConversionStats) {
     UNIT::SUnit::SetAlignment(pUnit, 0, 1);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
     GAME::Targets::MonsterFreeUnitNodes(UNIT::SUnit::GetGamePointer(pUnit), pUnit);
-    dwParam = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_conversion_save);
-    if (dwParam) {
-      int nConvLevel = D2Common::Stats::StatsEx::GetBaseStatValue(dwParam, UNITSTAT_conversion_level, 0);
-      int nConvMaxHp = D2Common::Stats::StatsEx::GetBaseStatValue(dwParam, UNITSTAT_conversion_maxhp, 0);
+    pConversionStats = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_conversion_save);
+    if (pConversionStats) {
+      int nConvLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pConversionStats, UNITSTAT_conversion_level, 0);
+      int nConvMaxHp = D2Common::Stats::StatsEx::GetBaseStatValue(pConversionStats, UNITSTAT_conversion_maxhp, 0);
       int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
       int nHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nConvMaxHp, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8, nMaxHp);
       nHp = min(max(nHp, 1), nMaxHp); // steer-ok: windef.h min/max macros
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, nConvLevel, 0);
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nHp << 8, 0);
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, nConvMaxHp << 8, 0);
-      D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, dwParam);
-      D2Common::Stats::StatsEx::FreeStatList(&dwParam->sStatList);
+      D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pConversionStats);
+      D2Common::Stats::StatsEx::FreeStatList(&pConversionStats->sStatList);
     }
 
     for (D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 8); pStatList; pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 8)) {
@@ -2169,19 +2169,19 @@ void __fastcall OnConversionExpire(D2UnitStrc * pUnit, eD2States eState, D2StatL
     }
 }
 
-// Server-side application of the Conversion effect (Assassin/Druid "convert enemy to ally") to pUnit, cast by pUnit2 with skill data at nParam. RNG-rolls success; on success allocates/refreshes a STATE_conversion statlist with an expiry frame (game frame + base + random duration), sets the OnConversionExpire callback, frees the converted unit's existing minions, sets it to alignment 2 (ally), retargets it, and creates a unit node. Also caps the convert's level/HP/maxhp against the caster via a STATE_conversion_save snapshot when the convert out-levels the caster. Returns 1 on success, 0 if the roll fails or stat allocation fails. Custom register calling convention (pUnit@ECX, nParam@EAX).
-static BOOL __stdcall sApplyConversionToUnit(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2, D2MindBlastArgStrc * nParam) {
+// Server-side application of the Conversion effect (Assassin/Druid "convert enemy to ally") to pUnit, cast by pUnit2 with skill data at pMindBlastArg. RNG-rolls success; on success allocates/refreshes a STATE_conversion statlist with an expiry frame (game frame + base + random duration), sets the OnConversionExpire callback, frees the converted unit's existing minions, sets it to alignment 2 (ally), retargets it, and creates a unit node. Also caps the convert's level/HP/maxhp against the caster via a STATE_conversion_save snapshot when the convert out-levels the caster. Returns 1 on success, 0 if the roll fails or stat allocation fails. Custom register calling convention (pUnit@ECX, pMindBlastArg@EAX).
+static BOOL __stdcall sApplyConversionToUnit(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2, D2MindBlastArgStrc * pMindBlastArg) {
     eD2UnitType eOwnerUnitType;
     int nHpResultLo;
     int32_t nMaxHpShifted;
     int nHpScaledFull;
     uint32_t nAlignment;
-    uint32_t nConvertRoll = sRollMindBlastConversion(pUnit2, nParam->nConvertChance, pUnit);
+    uint32_t nConvertRoll = sRollMindBlastConversion(pUnit2, pMindBlastArg->nConvertChance, pUnit);
     if (!nConvertRoll) {
       return 0;
     }
 
-    int nExpireFrame = D2Common::Seed::UnitGetModuloFromSeed(&pUnit2->sSeed, nParam->nConvertLengthRange) + pGame->dwGameFrame + nParam->nConvertLength;
+    int nExpireFrame = D2Common::Seed::UnitGetModuloFromSeed(&pUnit2->sSeed, pMindBlastArg->nConvertLengthRange) + pGame->dwGameFrame + pMindBlastArg->nConvertLength;
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_conversion);
     if (!pStatList) {
       pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0x802, nExpireFrame, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));

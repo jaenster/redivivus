@@ -47,7 +47,7 @@ uint32_t __fastcall IsUnitInRange(struct D2UnitStrc * pUnit, int * pCandidate);
 void __fastcall CountLivingMinions(struct D2UnitStrc * pMinion, struct D2UnitStrc * * ppSelf, int * pnCount);
 // Executes a specific Baal AI action. Handles Baal clone spawning, teleport positioning, and multi-skill attack selection during the boss encounter.
 // @sourcefile .\Ai\AiBaal.cpp
-void __fastcall ExecuteAction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiGeneralStrc * nParam, struct D2UnitStrc * pTarget, int nAction, struct D2MonsterAiCmdStrc * pClientSideData);
+void __fastcall ExecuteAction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiGeneralStrc * pAiGeneral, struct D2UnitStrc * pTarget, int nAction, struct D2MonsterAiCmdStrc * pClientSideData);
 void __fastcall ResetInfernoAndReattach(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam);
 // Baal Crab (Baal's crab minion) AI tick. Selects best target via SelectTargetBaal, stores an anchor position AI-cmd (id=10) on first tick, then calls sEvaluateCombatAction to choose an action and ExecuteAction to perform it. Schedules next tick in 25 frames (RestartAiThink 0x19).
 void __fastcall ThinkBaalCrab(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam);

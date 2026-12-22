@@ -131,7 +131,7 @@ uint16_t __fastcall SelectMagicAffixVersioned(struct D2UnitStrc * pUnit, int32_t
 BOOL __fastcall RollingItem(struct D2UnitStrc * pUnit, struct D2ItemGenContextStrc * pItemGenContext);
 // Rare affix selection. Count: 1-6 based on ilvl (>70=4-6, >50=3-6, >30=2-6, else 1-6). Alternates prefix/suffix by seed LSB. Enforces 3-slot cap per type. 252 retry limit for duplicates. Applies name filtering from RarePrefix/RareSuffix tables.
 BOOL __fastcall RollRareAffixes(struct D2UnitStrc * pUnit, struct D2ItemGenContextStrc * pItemGenContext);
-// Returns the book-table index for a scroll or tome item. Fetches the global book table via BooksGetTableInfo; looks up the item's class code in that table, matching either the book code (nParam==0) or the scroll code (nParam!=0). Returns the matched index, or the total book count if not found, or -1 if the table is null.
+// Returns the book-table index for a scroll or tome item. Fetches the global book table via BooksGetTableInfo; looks up the item's class code in that table, matching either the book code (bMatchScrollCode==0) or the scroll code (bMatchScrollCode!=0). Returns the matched index, or the total book count if not found, or -1 if the table is null.
 int32_t __fastcall GetScrollBookIndex(struct D2UnitStrc * pUnit, int32_t bMatchScrollCode);
 // Body continues at 005c276a, the JNZ target of 005c2761 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'ITEMMOD_GenerateUniqueItemInternal'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'ITEMMOD_GenerateUniqueItemInternal':

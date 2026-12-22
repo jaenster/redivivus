@@ -116,7 +116,7 @@ BOOL __fastcall InfernoCastInfernoTick(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 1;
 }
 
-// Starts or sustains a channelled Inferno cast. On first call (no STATE_inferno stat list), allocates a stat list, schedules a 0xC event at frame+20, attaches it, sets the expire callback, and activates STATE_inferno. On subsequent calls, refreshes the stat-list timeout to frame+6, reschedules the event, and calls InfernoCastInfernoTick to spawn the next missile tick. For monster casters, param1 is set to game-frame + calc[1] duration.
+// Starts or sustains a channelled Inferno cast. On first call (no STATE_inferno stat list), allocates a stat list, schedules a 0xC event at frame+20, attaches it, sets the expire callback, and activates STATE_inferno. On subsequent calls, refreshes the stat-list timeout to frame+6, reschedules the event, and calls InfernoCastInfernoTick to spawn the next missile tick. For monster casters, nPar1 is set to game-frame + calc[1] duration.
 // 1.14d mac: 0026f075
 BOOL __fastcall InfernoBeginOrContinueChannel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl2, eMissilesId eMissileId) {
     int nCalcDuration;
@@ -999,7 +999,7 @@ static D2UnitStrc * __stdcall sCreateMissileAtTarget(::SGAMEDATA * pGame, eMissi
     return nullptr;
 }
 
-// Server-side do-function for the Sorceress Thunder Storm skill. On first cast (param2==0 or no active state), applies the aura state with a timed stat list (modifierlist_skill + modifierlist_level). On subsequent ticks (param2!=0), searches the area for a target via FindNextUnitInAreaByGUID, fires sCreateMissileAtTarget toward it, immediately processes the missile hit, frees the missile unit, and sends a unit-message packet. Stores the last target GUID in skill param1; clears param2 each tick. Returns 0 if skill/missile/state data is invalid.
+// Server-side do-function for the Sorceress Thunder Storm skill. On first cast (nPar2==0 or no active state), applies the aura state with a timed stat list (modifierlist_skill + modifierlist_level). On subsequent ticks (nPar2!=0), searches the area for a target via FindNextUnitInAreaByGUID, fires sCreateMissileAtTarget toward it, immediately processes the missile hit, frees the missile unit, and sends a unit-message packet. Stores the last target GUID in skill nPar1; clears nPar2 each tick. Returns 0 if skill/missile/state data is invalid.
 // 1.14d mac: 00271298
 BOOL __fastcall SrvDoFuncThunderStorm(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
@@ -1055,7 +1055,7 @@ BOOL __fastcall SrvDoFuncThunderStorm(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     return 1;
 }
 
-// Item-event callback for the Sorceress Energy Shield / mana-absorption aura. Verifies the caster has an active aura state and a positive calc[0] absorption percentage. Iterates the global gnAuraManaAbsorbIndex table of damage-field offsets in pParam, siphons a percentage of each damage value (capped to 1/16 of current mana), reduces the corresponding mana by the absorbed amount (inverted ratio), and stores the result via SetUnitStat. If mana reaches zero, removes the aura stat list. Plays a directional overlay on the damage source if the aura specifies prgoverlay.
+// Item-event callback for the Sorceress Energy Shield / mana-absorption aura. Verifies the caster has an active aura state and a positive calc[0] absorption percentage. Iterates the global gnAuraManaAbsorbIndex table of damage-field offsets in pDamage, siphons a percentage of each damage value (capped to 1/16 of current mana), reduces the corresponding mana by the absorbed amount (inverted ratio), and stores the result via SetUnitStat. If mana reaches zero, removes the aura stat list. Plays a directional overlay on the damage source if the aura specifies prgoverlay.
 // 1.14d mac: 00271600
 BOOL __fastcall ItemEventSorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {
     // Static local variables (originally global data)

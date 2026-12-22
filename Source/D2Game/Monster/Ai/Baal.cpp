@@ -124,7 +124,7 @@ static int32_t __stdcall sRiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pT
     return nRisk;
 }
 
-// Baal-AI target selector: scans the game's per-act player unit-node lists (pGame->pUnitNodes[0..]) to pick the highest-scoring player target for the Baal monster pUnit2. For the first list it calls an indirect predicate (pUnit, called as code ptr) to gate candidates, skipping dead/dying players, then scores survivors via RiskAssignmentBaal; later lists are filtered by matching act. Tracks a separate best-of-secondary-list candidate and, if it's very close (collision dist <5) and not already in melee range, repaths Baal toward it (SetTarget/CalcPath); if no path, that candidate becomes the result. Writes candidate count to *pnParam2 and best score to *pnParam1; returns the chosen target unit. Halts via Fog error if pUnit is null or a node holds a non-player. Custom calling convention (pUnit2 in EBX).
+// Baal-AI target selector: scans the game's per-act player unit-node lists (pGame->pUnitNodes[0..]) to pick the highest-scoring player target for the Baal monster pUnit2. For the first list it calls an indirect predicate (pUnit, called as code ptr) to gate candidates, skipping dead/dying players, then scores survivors via RiskAssignmentBaal; later lists are filtered by matching act. Tracks a separate best-of-secondary-list candidate and, if it's very close (collision dist <5) and not already in melee range, repaths Baal toward it (SetTarget/CalcPath); if no path, that candidate becomes the result. Writes candidate count to *pCandidateCount and best score to *pBestScore; returns the chosen target unit. Halts via Fog error if pUnit is null or a node holds a non-player. Custom calling convention (pUnit2 in EBX).
 // 1.14d mac: 0019fb67
 static D2UnitStrc * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScore, int * pCandidateCount, D2MonsterAiCmdStrc * pAnchorData, fpAiTargetPredicate pUnit, D2UnitStrc * pUnit2) {
     if (!pUnit) {
@@ -370,7 +370,7 @@ static int32_t __stdcall sCloneChooseAction(::SGAMEDATA * pGame, D2UnitStrc * pU
     return 1;
 }
 
-// Weighted random action selector for Baal's throne-room fight (custom regs: stack params pGame/pUnit/nParam2..4, ESI=pUnit2=Baal). Builds a 16-entry weight table seeded with base action weights, boosting the "act" entry by (100-Baal's life pct) plus a difficulty-dependent base (125 on Normal else 100), and adjusting entries based on the flags nParam2 (wave count <2), nParam3, sHasPowerfulSkill, and nParam4. Sums total weight, draws a roll from pUnit2->sSeed (power-of-two fast path uses mask, else modulo), advancing the seed LCG, then walks the table accumulating weights and returns the index of the first bucket exceeding the roll (defaults to 1 if none). Return value is the chosen Baal action/skill index; no other side effects besides advancing Baal's seed.
+// Weighted random action selector for Baal's throne-room fight (custom regs: stack params pGame/pUnit/nCandidateCount/bVeryFarFromAnchor/bBeyondAnchorLimit, ESI=pUnit2=Baal). Builds a 16-entry weight table seeded with base action weights, boosting the "act" entry by (100-Baal's life pct) plus a difficulty-dependent base (125 on Normal else 100), and adjusting entries based on the flags nCandidateCount (wave count <2), bVeryFarFromAnchor, sHasPowerfulSkill, and bBeyondAnchorLimit. Sums total weight, draws a roll from pUnit2->sSeed (power-of-two fast path uses mask, else modulo), advancing the seed LCG, then walks the table accumulating weights and returns the index of the first bucket exceeding the roll (defaults to 1 if none). Return value is the chosen Baal action/skill index; no other side effects besides advancing Baal's seed.
 static int32_t __stdcall sThroneRoomChooseAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCandidateCount, int32_t bVeryFarFromAnchor, int32_t bBeyondAnchorLimit, D2UnitStrc * pUnit2) {
     int anWeights[16] = { 0, 100, 0x14, 0x14, 0x14, 0, 0x14, 0, 0x50, 0x46, 0, 0, 0, 0, 0, 0 };
     if (!pGame->nDifficulty) {
@@ -419,7 +419,7 @@ static int32_t __stdcall sThroneRoomChooseAction(::SGAMEDATA * pGame, D2UnitStrc
     return 1;
 }
 
-// Baal AI decision: builds a 16-entry weight table for Baal's possible actions and returns the chosen action index via weighted RNG roll. Initializes base weights (skills, summons, teleport, etc.), with difficulty adjustment (normal lowers some), distance-to-target tweaks (GetDistance: >0x23 and >0x19 thresholds shift melee/ranged weights), a life-based weight (anWeights[1] = base + (100 - target life%)), and context flags (nParam2 phase count, nParam6, level-difficulty scaling, sHasPowerfulSkill, nParam3/4/5). Sums all weights, rolls target's seed modulo total (power-of-two fast path), then walks the table accumulating until the roll is exceeded and returns that index (fallback 1).
+// Baal AI decision: builds a 16-entry weight table for Baal's possible actions and returns the chosen action index via weighted RNG roll. Initializes base weights (skills, summons, teleport, etc.), with difficulty adjustment (normal lowers some), distance-to-target tweaks (GetDistance: >0x23 and >0x19 thresholds shift melee/ranged weights), a life-based weight (anWeights[1] = base + (100 - target life%)), and context flags (nCandidateCount phase count, nBestScore, level-difficulty scaling, sHasPowerfulSkill, bVeryFarFromAnchor/bBeyondAnchorLimit/bInThroneRoom). Sums all weights, rolls target's seed modulo total (power-of-two fast path), then walks the table accumulating until the roll is exceeded and returns that index (fallback 1).
 static int32_t __stdcall sSelectActionWeighted(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pUnit, int32_t nCandidateCount, int32_t bVeryFarFromAnchor, int32_t bBeyondAnchorLimit, int32_t bInThroneRoom, int32_t nBestScore, D2UnitStrc * pUnit2) {
     int anWeights[16];
     anWeights[0] = 0;
@@ -623,7 +623,7 @@ void __fastcall CountLivingMinions(D2UnitStrc * pMinion, D2UnitStrc * * ppSelf, 
     (*pnCount)++;
 }
 
-// Baal-AI helper that spawns a single weakened Baal clone minion. First counts existing "powerful skill" minions via CallForEachMinion/AI_BAAL_CountPowerfulSkills and bails if any already exist (one-clone guard). Resolves Baal's current target/owner, derives a spawn position near the target (or Baal) by jittering its X/Y with the room/unit RNG (mod 0x18 offsets), finds a valid nearby room, and spawns the clone monster (class id ~0x23a) via SpawnMonster. The clone is flagged NOXP|NOTC, restarts AI thinking, is registered as Baal's minion (AssignMinionOwner/AddMinionToList, mutual StoreOwner), and gets 1/3 of Baal's max-hp/current-hp with hpregen 0. On success increments a counter at *(nParam+0x18) and returns 1 (packed in EAX high bits); returns 0 if guard hit, owner dead, or spawn failed.
+// Baal-AI helper that spawns a single weakened Baal clone minion. First counts existing "powerful skill" minions via CallForEachMinion/AI_BAAL_CountPowerfulSkills and bails if any already exist (one-clone guard). Resolves Baal's current target/owner, derives a spawn position near the target (or Baal) by jittering its X/Y with the room/unit RNG (mod 0x18 offsets), finds a valid nearby room, and spawns the clone monster (class id ~0x23a) via SpawnMonster. The clone is flagged NOXP|NOTC, restarts AI thinking, is registered as Baal's minion (AssignMinionOwner/AddMinionToList, mutual StoreOwner), and gets 1/3 of Baal's max-hp/current-hp with hpregen 0. On success increments a counter at pAiGeneral->nArgs[1] and returns 1 (packed in EAX high bits); returns 0 if guard hit, owner dead, or spawn failed.
 static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pUnit) {
     int nLivingMinions = 0;
     D2UnitStrc* pSelf = pUnit;
@@ -680,7 +680,7 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
 // Executes a specific Baal AI action. Handles Baal clone spawning, teleport positioning, and multi-skill attack selection during the boss encounter.
 // @sourcefile .\Ai\AiBaal.cpp
 // 1.14d mac: 001a04f2
-void __fastcall ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * nParam, D2UnitStrc * pTarget, int nAction, D2MonsterAiCmdStrc * pClientSideData) {
+void __fastcall ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pTarget, int nAction, D2MonsterAiCmdStrc * pClientSideData) {
     D2MonStatsTxt* pMonStats = nullptr;
     if (pUnit) {
       pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit));
@@ -727,7 +727,7 @@ void __fastcall ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGener
         return;
       case 8:
         if (!pTarget) {
-          ExecuteAction(pGame, pUnit, nParam, pTarget, 0, pClientSideData);
+          ExecuteAction(pGame, pUnit, pAiGeneral, pTarget, 0, pClientSideData);
           return;
         }
 
@@ -740,7 +740,7 @@ void __fastcall ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGener
       case 14:
         {
           if (!pTarget) {
-            ExecuteAction(pGame, pUnit, nParam, nullptr, 0, pClientSideData);
+            ExecuteAction(pGame, pUnit, pAiGeneral, nullptr, 0, pClientSideData);
             return;
           }
 
@@ -763,12 +763,12 @@ void __fastcall ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGener
           if (Monsters::Spawn::FindRandomPositionForMonster(pGame, D2Common::Units::UnitGetRoom(pUnit), 0, UnitGetClass(pUnit), &nDestX, &nDestY, 0)) {
             UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], nullptr, nDestX, nDestY);
           } else {
-            ExecuteAction(pGame, pUnit, nParam, pTarget, 0, pClientSideData);
+            ExecuteAction(pGame, pUnit, pAiGeneral, pTarget, 0, pClientSideData);
           }
           return;
         }
       case 15:
-        sSpawnClone(pGame, nParam, pUnit);
+        sSpawnClone(pGame, pAiGeneral, pUnit);
         PlanNextAiMove(pGame, pUnit, 5);
         return;
       default:

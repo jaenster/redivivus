@@ -41,7 +41,7 @@
 
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
-typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam);
+typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList);
 #endif
 #ifndef RECON_FPTD_PFN_AreaEffectCallback
 #define RECON_FPTD_PFN_AreaEffectCallback
@@ -129,7 +129,7 @@ BOOL __fastcall SrvDoFuncSacrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
 
 // Body continues at 005cea2c, the JNZ target of 005cea20 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'SKILLPAL_SmiteAttack'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'SKILLPAL_SmiteAttack':
-// Server-side Paladin Smite skill attack. Resolves the unit's current melee target (GetTargetEx), bails if none or out of melee range. For players: reads the equipped shield's base min/max damage, adds Holy Shield bonus damage if that state is active, runs to-hit and physical/elemental skill-damage calcs (D2GetSkillCalc against the skill's per-level columns), then performs the hit check. Finally applies the assembled D2DamageStrc via DamageCalcAndApplyDamage and flushes the combat queue. Uses a caller-provided stack frame (nParam2) as scratch for the damage struct and intermediates.
+// Server-side Paladin Smite skill attack. Resolves the unit's current melee target (GetTargetEx), bails if none or out of melee range. For players: reads the equipped shield's base min/max damage, adds Holy Shield bonus damage if that state is active, runs to-hit and physical/elemental skill-damage calcs (D2GetSkillCalc against the skill's per-level columns), then performs the hit check. Finally applies the assembled D2DamageStrc via DamageCalcAndApplyDamage and flushes the combat queue. Uses a caller-provided stack frame as scratch for the damage struct and intermediates.
 // 1.14d mac: 002726eb
 BOOL __fastcall SrvDoFuncSmite(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nItemClassId;
@@ -242,7 +242,7 @@ void __fastcall OnAuraExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExS
     SkillsServer::ClampHpManaStamina(pUnit);
 }
 
-// Paladin skill helper: reduces the remaining duration of active poison and curse states on pUnit by nParam percent (via D2ApplyPercent). Iterates all states flagged as curse states (pAllStatesDataTblFlag0x0B) and adjusts each statlist timeout; reschedules the expiry event for each shortened state. Returns non-zero if at least one state was shortened.
+// Paladin skill helper: reduces the remaining duration of active poison and curse states on pUnit by nPercent percent (via D2ApplyPercent). Iterates all states flagged as curse states (pAllStatesDataTblFlag0x0B) and adjusts each statlist timeout; reschedules the expiry event for each shortened state. Returns non-zero if at least one state was shortened.
 BOOL __stdcall ReducePoisonAndCurseDuration(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nPercent) {
     BOOL bReduced = 0;
     if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_poison)) {
@@ -1073,7 +1073,7 @@ void __fastcall OnConversionExpire(D2UnitStrc * pUnit, eD2States eState, D2StatL
     }
 }
 
-// Checks whether pUnit2 can be converted by the Paladin's Holy Bolt/Convert skill (eSkill). Returns 0 if pUnit2 is a merc, non-monster, already-aligned, or a consumed corpse. Otherwise rolls a random chance against skills.txt calc[0]; returns 1 if the roll succeeds (or nParam2==0 for guaranteed convert).
+// Checks whether pUnit2 can be converted by the Paladin's Holy Bolt/Convert skill (eSkill). Returns 0 if pUnit2 is a merc, non-monster, already-aligned, or a consumed corpse. Otherwise rolls a random chance against skills.txt calc[0]; returns 1 if the roll succeeds (or bRollChance==0 for guaranteed convert).
 static BOOL __stdcall sCanConvertTarget(D2UnitStrc * pUnit, int32_t nSkillLvl, int32_t bRollChance, eD2Skills eSkill, D2UnitStrc * pUnit2) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
@@ -1239,7 +1239,7 @@ BOOL __fastcall SrvDoFuncFistOfTheHeavens(::SGAMEDATA * pGame, D2UnitStrc * pUni
 }
 
 // 1.14d mac: 00275c8e
-void __fastcall OnFreezeExpire(D2UnitStrc * pUnit, eD2States eState, uint32_t dwParam) {
+void __fastcall OnFreezeExpire(D2UnitStrc * pUnit, eD2States eState, uint32_t dwUnused) {
     BOOL bIsModeZeroDead = UnitIsDead(pUnit);
     if (bIsModeZeroDead) {
       uint32_t bIsStateActive;

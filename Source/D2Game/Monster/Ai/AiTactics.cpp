@@ -588,7 +588,7 @@ int __fastcall CommandWalkToDistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     return nCastResult;
 }
 
-// Moves pUnit a fractional distance (nParam/totalDist) toward pTarget. Computes collision distance, scales the delta by the fraction, sets Walk skill, and dispatches a lifecycle transition. Returns 0 if already at target.
+// Moves pUnit a fractional distance (nDistanceFromTarget/totalDist) toward pTarget. Computes collision distance, scales the delta by the fraction, sets Walk skill, and dispatches a lifecycle transition. Returns 0 if already at target.
 // 1.14d mac: 001a3dd2
 int32_t __fastcall WalkPartialTowardTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pTarget, int32_t nDistanceFromTarget) {
     const int32_t nDistance = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
@@ -740,7 +740,7 @@ D2UnitStrc * __fastcall GetTargetHidden(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     return pFoundTarget;
 }
 
-// Server-side skill cast at a target position. Validates mana/cooldown, deducts mana, starts cast animation, dispatches to skill handler. nParam=0 for normal cast, nTargetX/Y for positional targeting.
+// Server-side skill cast at a target position. Validates mana/cooldown, deducts mana, starts cast animation, dispatches to skill handler. nTargetX/Y for positional targeting.
 // 1.14d mac: 001a2b6a
 BOOL __fastcall UnitCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t nSkillMode, eD2Skills eSkill, D2UnitStrc * pTarget, int32_t nTargetX, int32_t nTargetY) {
     D2ModeChangeStrc sKillInfo;
@@ -1012,7 +1012,7 @@ static D2_FORCEINLINE uint32_t RunAwayGetY(D2UnitStrc * pUnit) {
 
 // Tail-calls StartMonsterMove (already fixed to return int32_t) as its final statement, dropping the result.
 // 1.14d mac: 001a3377
-int32_t __fastcall CommandRunAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pFleeTarget, uint8_t nFleeDistance, int32_t nParam) {
+int32_t __fastcall CommandRunAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pFleeTarget, uint8_t nFleeDistance, int32_t bCancelThinkOnFail) {
     // codegen-chosen: the own position is declared ahead of its reads
     uint32_t nPosX;
     uint32_t nPosY;
@@ -1055,7 +1055,7 @@ int32_t __fastcall CommandRunAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     int nMoveFlags;
-    if (nParam) {
+    if (bCancelThinkOnFail) {
       nMoveFlags = 4;
     } else {
       nMoveFlags = 0;
