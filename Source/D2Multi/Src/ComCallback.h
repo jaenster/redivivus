@@ -113,7 +113,7 @@ BOOL __stdcall HandleGameListError2(struct D2ControlMsg * pControlMsg);
 // Creates or updates Battle.net channel user entry. If user doesn't exist in list, allocates D2ChannelUserStrc (180 bytes), copies username and character data, creates character composite sprite with class/items/level, randomizes animation frame, formats display name, appends to linked list, increments channel user count, formats channel title "Channel Name (N)" as Unicode, displays in chat window, sorts list, and updates UI. If user exists, updates via sAddUserToChannelList instead.
 struct D2ChannelUserStrc * __stdcall CreateChannelUserEntry(char * szUsername, uint32_t * pCharDataAndItems, uint32_t dwStatusFlags);
 BOOL __fastcall AddChannelUser(uint32_t dwUserFlags, uint32_t dwPing, uint32_t * pszUsername, uint32_t * pCharData);
-BOOL __fastcall OnChannelUserJoinedCallback(uint32_t dwUserFlags, uint32_t dwPing, uint32_t * pCharData, uint32_t * pszUsername);
+BOOL __fastcall OnChannelUserJoinedCallback(uint32_t dwUserFlags, uint32_t dwPing, uint32_t * pszUsername, uint32_t * pCharData);
 // Removes user from Battle.net channel list. Searches linked list for username match (strips clan tag *prefix for comparison), unlinks from list, displays "username has left the channel" message if gnNotifyEnabled flag set, clears channel view if was selected user, destroys character composite sprite, frees D2ChannelUserStrc memory, decrements global channel user count, formats updated channel title "Channel Name (N)" as Unicode, and refreshes UI. Returns after first match found.
 void __stdcall RemoveChannelUser(char * szUsername);
 void __stdcall ClearAllChannelUsers();

@@ -392,9 +392,9 @@ void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_
 }
 
 void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
-    uint32_t nRectWidth;
-    int nYEnd;
     uint32_t nRectHeight;
+    int nYEnd;
+    uint32_t nRectWidth;
     int nXStart;
     int nCenterY;
     uint8_t byColor;
@@ -411,16 +411,16 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
         exit(-1);
       }
 
-      nRectHeight = pRect->right - nRectLeft;
-      nRectWidth = pRect->bottom - nRectTop;
-      if (!(nRectHeight && nRectWidth)) {
+      nRectWidth = pRect->right - nRectLeft;
+      nRectHeight = pRect->bottom - nRectTop;
+      if (!(nRectWidth && nRectHeight)) {
         return;
       }
 
-      nXStart = (nRectHeight >> 1) + nRectLeft;
-      nXEnd = nRectHeight + nRectLeft;
-      nCenterY = (nRectWidth >> 1) + nRectTop;
-      nYEnd = nRectWidth + nRectTop;
+      nXStart = (nRectWidth >> 1) + nRectLeft;
+      nXEnd = nRectWidth + nRectLeft;
+      nCenterY = (nRectHeight >> 1) + nRectTop;
+      nYEnd = nRectHeight + nRectTop;
       if (!(nXEnd >= 0 && nRectLeft <= RENDERER_nWindowWidth && nYEnd >= 0 && nRectTop <= RENDERER_nWindowHeight)) {
         return;
       }

@@ -152,22 +152,22 @@ int __fastcall ToMCP_SendCharacterList(uint32_t dwToken, uint16_t wClass, uint16
     return Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, (uint16_t)(nAccount + (int)(pAccount - (char *)aPacket - 0x15) + 0x16)) > 0; // 1.14d returns the bytes sent (-1 unconnected), 1.00 returned 1 or 0
 }
 
-// 0x0A: [1] token, [5..9] three words, [0xb] text.
+// 0x0A: a character entered a game: [1] token, [5] class, [7] level, [9] status, [0xb] character name.
 // 1.00 D2Server: 100089e0
-int __fastcall ToMCP_SendMotd(uint32_t dwToken, char * szText, uint16_t wCharClass, uint16_t wCharLevel, uint16_t wCharStatus) {
+int __fastcall ToMCP_SendCharacterEntered(uint32_t dwToken, char * szCharName, uint16_t wCharClass, uint16_t wCharLevel, uint16_t wCharStatus) {
     uint8_t aPacket[0x20C];
     aPacket[0] = 0x0A;
     *(uint32_t *)(aPacket + 0x01) = dwToken;
     *(uint16_t *)(aPacket + 0x05) = wCharClass;
     *(uint16_t *)(aPacket + 0x07) = wCharLevel;
     *(uint16_t *)(aPacket + 0x09) = wCharStatus;
-    int nText = Storm::Source::SSTR::SStrCopy((char *)aPacket + 0x0B, szText, 0x200);
-    return Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, (uint16_t)(nText + 0x0C)) > 0; // 1.14d returns the bytes sent (-1 unconnected), 1.00 returned 1 or 0
+    int nNameLength = Storm::Source::SSTR::SStrCopy((char *)aPacket + 0x0B, szCharName, 0x200);
+    return Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, (uint16_t)(nNameLength + 0x0C)) > 0; // 1.14d returns the bytes sent (-1 unconnected), 1.00 returned 1 or 0
 }
 
-// 0x09, five bytes of which the first is set.
+// 0x09: an address was hack-listed; five bytes of which the first is set.
 // 1.00 D2Server: 10008a70
-void __stdcall ToMCP_SendEnterGame() {
+void __stdcall ToMCP_SendHackListNotice() {
     uint8_t aPacket[5];
     aPacket[0] = 0x09;
     Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, sizeof(aPacket));

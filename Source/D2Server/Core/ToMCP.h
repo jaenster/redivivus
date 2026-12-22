@@ -17,8 +17,8 @@ void __stdcall ToMCP_SendLeaveGame();                                           
 void __stdcall ToMCP_SendCreateGameReply(uint32_t dwGameId, uint32_t dwMcpToken, uint32_t dwError); // 1.00 D2Server: 100087c0
 void __fastcall ToMCP_SendJoinGameReply(uint32_t dwRequestId, uint32_t dwGameToken, uint32_t dwClientToken, uint32_t dwError); // 1.00 D2Server: 10008840
 int __fastcall ToMCP_SendCharacterList(uint32_t dwToken, uint16_t wClass, uint16_t wLevel, uint32_t dwExperienceLo, uint32_t dwExperienceHi, uint32_t dwFlags, char * szCharName, char * szAccountName); // 1.00 D2Server: 100088c0
-int __fastcall ToMCP_SendMotd(uint32_t dwToken, char * szText, uint16_t wCharClass, uint16_t wCharLevel, uint16_t wCharStatus); // 1.00 D2Server: 100089e0
-void __stdcall ToMCP_SendEnterGame();                                           // 1.00 D2Server: 10008a70
+int __fastcall ToMCP_SendCharacterEntered(uint32_t dwToken, char * szCharName, uint16_t wCharClass, uint16_t wCharLevel, uint16_t wCharStatus); // 1.00 D2Server: 100089e0
+void __stdcall ToMCP_SendHackListNotice();                                           // 1.00 D2Server: 10008a70
 void __stdcall ToMCP_SendLeaveGameAck();                                        // 1.00 D2Server: 10008ab0
 int __fastcall ToMCP_SendCharacterData(char * szCharName, uint8_t * pData, int nDataLen); // 1.00 D2Server: 10008ae0
 int __fastcall ToMCP_SendGameOpen(char * pGameName, uint8_t nDifficulty, char * pDescription, uint32_t dwGameFlags); // 1.00 D2Server: 10008c00

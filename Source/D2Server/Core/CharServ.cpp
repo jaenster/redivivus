@@ -120,7 +120,7 @@ void __stdcall DisconnectFromCharServer() {
 // 1.00 D2Server: 10001b30
 void __fastcall OnHackListIp(uint32_t nIpAddress, char * szFile, int nLine) {
     WinMain::PostStatusMessage(1, (char *)"[SERVER]  Hack listing IP %s", Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(nIpAddress));
-    ToMCP::ToMCP_SendEnterGame();
+    ToMCP::ToMCP_SendHackListNotice();
 }
 
 // Bnclient.dll is loaded by name and asked for its interface; it is not imported.

@@ -9577,7 +9577,7 @@ BOOL __stdcall OnSubmitResetPassword(D2ControlStrc * pControl) {
     int32_t nButton2LabelId;
     int32_t bEnableHotkeys;
     int32_t bSingleButtonEscape;
-    int32_t nMsgBoxTitleId;
+    int32_t nButton1LabelId;
     OnPress pfnBtn2Press;
     if (!pControl) {
       UIMenuYouWereDisconnectedFromBattleNet2();
@@ -9597,9 +9597,9 @@ BOOL __stdcall OnSubmitResetPassword(D2ControlStrc * pControl) {
             bEnableHotkeys = 1;
             pfnBtn2Press = 0;
             nButton2LabelId = 0;
-            nMsgBoxTitleId = 0x13ee;
+            nButton1LabelId = 0x13ee;
             pfnBtn1Press = (OnPress)UIMenuMainMenuAgainThunk;
-            CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b60), nMsgBoxTitleId, nButton2LabelId, pfnBtn1Press, pfnBtn2Press, bEnableHotkeys, bSingleButtonEscape);
+            CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b60), nButton1LabelId, nButton2LabelId, pfnBtn1Press, pfnBtn2Press, bEnableHotkeys, bSingleButtonEscape);
             return 1;
           }
         }

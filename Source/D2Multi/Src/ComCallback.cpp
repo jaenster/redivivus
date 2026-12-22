@@ -1946,8 +1946,8 @@ static void sOnChannelUserJoined(uint32_t * pCharData, uint32_t dwUserFlags, uin
 }
 
 // 1.14d mac: 002d587e
-BOOL __fastcall OnChannelUserJoinedCallback(uint32_t dwUserFlags, uint32_t dwPing, uint32_t * pCharData, uint32_t * pszUsername) {
-    sOnChannelUserJoined(pszUsername, dwUserFlags, pCharData);
+BOOL __fastcall OnChannelUserJoinedCallback(uint32_t dwUserFlags, uint32_t dwPing, uint32_t * pszUsername, uint32_t * pCharData) {
+    sOnChannelUserJoined(pCharData, dwUserFlags, pszUsername);
     return 1;
 }
 
