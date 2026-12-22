@@ -589,10 +589,10 @@ uint16_t * __fastcall GetTranslatedString(uint8_t * pbKey) {
     gpUntranslatedStringCacheHead = pCacheNode;
     pCacheNode->szKey = (char*)D2_ALLOC_AT(strlen((char*)pbKey) + 1, ".\\StrTable\\strtable.cpp", 0x264);
     strcpy(pCacheNode->szKey, (char*)pbKey);
-    int nTextLen = strlen((char*)pbKey) + strlen(s__not_xlated_call_ken_w_00730520);
+    int nTextLen = strlen((char*)pbKey) + strlen(gszStringNotTranslatedSuffix);
     char* szText = (char*)D2_ALLOC_AT(nTextLen + 1, ".\\StrTable\\strtable.cpp", 0x26c);
     strcpy(szText, (char*)pbKey);
-    strcat(szText, s__not_xlated_call_ken_w_00730520);
+    strcat(szText, gszStringNotTranslatedSuffix);
     int32_t nWideLen = Unicode::UNISYS::unicodeWidth(szText, nTextLen);
     pCacheNode->wszText = (uint16_t*)D2_ALLOC_AT(nWideLen * sizeof(uint16_t) + sizeof(uint16_t), ".\\StrTable\\strtable.cpp", 0x271);
     toUnicode(pCacheNode->wszText, szText, nWideLen);
