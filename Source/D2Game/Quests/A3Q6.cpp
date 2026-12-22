@@ -405,7 +405,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     BOOL _bQuestState;
     bool bQuestState;
-    int32_t nPlayerGUID_00;
+    int32_t nListPlayerGUID;
     int32_t nPlayerGUID;
     uint32_t dwJournalStringId;
     short int nNPCNo = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
@@ -455,12 +455,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       /* UnsetQuestState(Guardian=0x16, Step0x11=0x0b): clear finalized-pending now
                          that completion is acked, then add player to participation list */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Step0x11);
       if (!pQuestArgs->pPlayer) {
-        nPlayerGUID_00 = -1;
+        nListPlayerGUID = -1;
       } else {
-        nPlayerGUID_00 = UnitGetId(pQuestArgs->pPlayer);
+        nListPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
       }
 
-      AddPlayerToList(&pQuestData->sQuestGUID, nPlayerGUID_00);
+      AddPlayerToList(&pQuestData->sQuestGUID, nListPlayerGUID);
     }
 
     SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);

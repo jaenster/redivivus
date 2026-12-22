@@ -81,19 +81,19 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     BOOL bQuestStateCheck;
     ::SGAMEDATA* pGame;
     if (nTargetClassId == 0x17a) {
-      D2BitBufferStrc* pBitBuffer_00;
+      D2BitBufferStrc* pQuestRecord;
       pGame = pQuestData->pGame;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      pBitBuffer_00 = pPlayerData->pQuestRecord[pGame->nDifficulty];
+      pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
       if (!A2Q7::IsSevenTombsNotStarted(pQuestData->pGame)) {
         /* GetQuestRecordState(QUEST_TheTaintedSun, 0xd=JustCompleted): require
                          Tainted Sun just-finished before guard will gossip */ nTaintedSunState = GetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, 0xd);
         if (nTaintedSunState) {
           /* GetQuestState(QUEST_TheSevenTombs, RewardAwaits): gate - not eligible if
-                         Seven Tombs reward pending */ bQuestStateCheck = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_TheSevenTombs, QUESTSTATE_RewardAwaits);
+                         Seven Tombs reward pending */ bQuestStateCheck = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_RewardAwaits);
           if (!bQuestStateCheck) {
             /* GetQuestState(QUEST_TheSevenTombs, Completed): gate - not eligible once Seven
-                         Tombs completed */ bQuestStateCheck = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_TheSevenTombs, QUESTSTATE_Completed);
+                         Tombs completed */ bQuestStateCheck = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Completed);
             if (!bQuestStateCheck) {
               return true;
             }

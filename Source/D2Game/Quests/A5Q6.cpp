@@ -404,24 +404,24 @@ BOOL __fastcall CheckWorldstoneChamber(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     D2UnitDataPlayerStrc* pPlayerData2 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer_00 = pPlayerData2->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pPlayerQuestRecord = pPlayerData2->pQuestRecord[pGame->nDifficulty];
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — re-check in Worldstone
                          Chamber (lvl 0x84) before crediting */ if (eLevelId != LEVEL_TheWorldstoneChamber) {
       return 0;
     }
 
-    _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_EveOfDestruction, QUESTSTATE_Completed);
+    _bQuestState = D2Common::QuestRecord::GetQuestState(pPlayerQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     if (_bQuestState) {
       return 0;
     }
 
-    _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_EveOfDestruction, QUESTSTATE_RewardAwaits);
+    _bQuestState = D2Common::QuestRecord::GetQuestState(pPlayerQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_RewardAwaits);
     if (_bQuestState) {
       return 0;
     }
 
-    sCompleteQuestAndSetStatus(pUnit, pGame, pBitBuffer_00);
+    sCompleteQuestAndSetStatus(pUnit, pGame, pPlayerQuestRecord);
     return 0;
 }
 
@@ -509,8 +509,8 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       return;
     }
 
-    D2RoomStrc* pRoom_00 = D2Common::Units::UnitGetRoom(pMissile);
-    D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom_00, 0);
+    D2RoomStrc* pMissileRoom = D2Common::Units::UnitGetRoom(pMissile);
+    D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pMissileRoom, 0);
 }
 
 // A5Q6 Eve of Destruction. Sends the 0x50 "quest special" packet (quest 0x24) to a player's client, carrying the A5Q6-specific field (the randomly-rolled monster id from Objects_InitFn79). Used to sync the quest's special data to the client.

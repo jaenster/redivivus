@@ -308,7 +308,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q3.cpp
 // 1.14d mac: 0023856e
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    bool byTmp;
+    bool bResult;
     D2QuestDataStrc* pSeqQuestData;
     BOOL bBadCodePtr;
     if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
@@ -324,8 +324,8 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
           exit(-1);
         }
 
-        byTmp = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
-        return byTmp;
+        bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+        return bResult;
       }
 
       return false;

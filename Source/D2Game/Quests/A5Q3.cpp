@@ -229,8 +229,8 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
         exit(-1);
       }
 
-      bool byTmp = pSequenceQuest->fpSequenceFilter(pSequenceQuest);
-      return byTmp;
+      bool bResult = pSequenceQuest->fpSequenceFilter(pSequenceQuest);
+      return bResult;
     }
 
     return false;
@@ -1275,15 +1275,15 @@ void __fastcall InitFuncNihlathakStartInTown(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    D2QuestDataA5Q3Strc* pvTmp = pQuestData->pQuestSpecificData.pA5Q3;
+    D2QuestDataA5Q3Strc* pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
       nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
-    pvTmp->nNihlathakObjectGUID = nObjectGUID;
-    if (!(!pvTmp->nAnyaStateExtra && !pvTmp->bAnyaMonsterAlive)) {
+    pA5Q3Data->nNihlathakObjectGUID = nObjectGUID;
+    if (!(!pA5Q3Data->nAnyaStateExtra && !pA5Q3Data->bAnyaMonsterAlive)) {
       return;
     }
 
@@ -1292,15 +1292,15 @@ void __fastcall InitFuncNihlathakStartInTown(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    pvTmp->nAnyaCorpseGUID = GetGUIDInline(pSpawnedMonster);
-    pvTmp->bAnyaMonsterAlive = 1;
+    pA5Q3Data->nAnyaCorpseGUID = GetGUIDInline(pSpawnedMonster);
+    pA5Q3Data->bAnyaMonsterAlive = 1;
     D2MapAIStrc** ppDrlgMapAi = Ai::AiGeneral::GetMonsterMapAi(pSpawnedMonster);
-    if (!(pvTmp->pAnyaRescuedDrlgMap && pvTmp->pAnyaRescuedDrlgMap->pPosition && !pvTmp->bAnyaRescuedMapTaken)) {
+    if (!(pA5Q3Data->pAnyaRescuedDrlgMap && pA5Q3Data->pAnyaRescuedDrlgMap->pPosition && !pA5Q3Data->bAnyaRescuedMapTaken)) {
       return;
     }
 
-    D2Common::Drlg::Preset::TransferMapAI(&pvTmp->pAnyaRescuedDrlgMap, ppDrlgMapAi);
-    pvTmp->bAnyaRescuedMapTaken = 1;
+    D2Common::Drlg::Preset::TransferMapAI(&pA5Q3Data->pAnyaRescuedDrlgMap, ppDrlgMapAi);
+    pA5Q3Data->bAnyaRescuedMapTaken = 1;
 }
 
 // Objects_InitFn69 (PrisonOfIce object init): once Anya-extra-state is set, spawns the SuperUnique boss (Frozenstein,

@@ -717,7 +717,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
     D2UnitStrc* pItemVip;
     D2UnitStrc* pItemBox;
     D2UnitStrc* pItemTsh;
-    BOOL bResult2;
+    BOOL bQuestState;
     D2QuestDataA2Q2Strc* pA2Q2Data;
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct2, QUESTSTATE_Completed);
     if (!bResult) {
@@ -737,8 +737,8 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
       /* GetQuestState Step0x03 (told-about-staff bit; biases in-progress status) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
       if (pItemMsf && pItemVip && pItemBox) {
         /* GetQuestState Step0x06 (have all 3 pieces: 0 -> status 2/4, set -> status 3)
-                          */ bResult2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x06);
-        if (bResult2) {
+                          */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x06);
+        if (bQuestState) {
           *pbyStatusCode = '\x03';
           return true;
         }
@@ -752,8 +752,8 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
         return true;
       }
       if (pItemRt1) {
-        bResult2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
-        if (!bResult2) {
+        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
+        if (!bQuestState) {
           *pbyStatusCode = '\x01';
           return true;
         }
