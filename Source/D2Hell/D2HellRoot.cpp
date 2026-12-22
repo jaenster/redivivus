@@ -33,7 +33,7 @@ typedef void (__stdcall *pfnFaultError)(LPCSTR szFile, int nLine, LPCSTR szExpre
 typedef BOOL (__stdcall *pfnStormErrorHandler)(DWORD dwErrorCode, char * szBuffer, DWORD dwBufferSize);
 #endif
 
-static LPCSTR lpCaption_006cc848 = (LPCSTR)(char*)"Diablo 2.EXE"; D2_STATIC_GUARD(lpCaption_006cc848, "lpCaption_006cc848");
+static LPCSTR gszHellMessageCaption = (LPCSTR)(char*)"Diablo 2.EXE"; D2_STATIC_GUARD(gszHellMessageCaption, "gszHellMessageCaption"); // 1.14d: 006cc848
 static char gszTypeNameTMESSAGESOURCE[24] = {
     '.',
     '?',
@@ -425,7 +425,7 @@ void __fastcall FaultShowErrorAndTerminate(LPCSTR szText) {
 
 #if defined(_WIN32) || !D2_MAC_CARBON
 int __fastcall FaultShowErrorMessageBox(LPCSTR szText) {
-    MessageBoxA((HWND)0x0, szText, lpCaption_006cc848, 0x2010);
+    MessageBoxA((HWND)0x0, szText, gszHellMessageCaption, 0x2010);
     return 1;
 }
 #endif
@@ -700,7 +700,7 @@ void FaultShowFormattedErrorWithArgs(uint32_t nErrorCode, ...) {
     #if !defined(_WIN32) && D2_MAC_CARBON
     vsprintf(szFormattedMsg, szErrorMsg, __va);
     // FaultShowErrorMessageBox, which the Mac build has inlined
-    MessageBoxA((HWND)0x0, szFormattedMsg, lpCaption_006cc848, 0x2010);
+    MessageBoxA((HWND)0x0, szFormattedMsg, gszHellMessageCaption, 0x2010);
 #else
     /* va_list arglist for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
     FaultShowErrorMessageBox(szFormattedMsg);
