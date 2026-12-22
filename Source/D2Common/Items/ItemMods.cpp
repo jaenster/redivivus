@@ -188,8 +188,8 @@ int __stdcall FindChargedSkill(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSk
 // 1.14d mac: 0016acfd
 BOOL __stdcall SetChargedSkillCharges(D2UnitStrc * pUnit, int32_t nSkillId, uint32_t nChargeSlot, uint32_t nNewChargeCount) {
     D2StatListExStrc* pStatList;
-    D2UnitStrc* pUnit_00;
-    D2UnitStrc* pUnit_01;
+    D2UnitStrc* pItem;
+    D2UnitStrc* pCarriedItem;
     BOOL bSubFound;
     uint32_t nMaxCharges;
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_ITEM) {
@@ -220,9 +220,9 @@ BOOL __stdcall SetChargedSkillCharges(D2UnitStrc * pUnit, int32_t nSkillId, uint
       return 0;
     }
 
-    for (pUnit_00 = INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pUnit_00; pUnit_00 = INVENTORY::Inventory::GetNextItem(pUnit_00)) {
-      pUnit_01 = INVENTORY::Inventory::GetCarriedItem(pUnit_00);
-      bSubFound = SetChargedSkillCharges(pUnit_01, nSkillId, nChargeSlot, nNewChargeCount);
+    for (pItem = INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pItem; pItem = INVENTORY::Inventory::GetNextItem(pItem)) {
+      pCarriedItem = INVENTORY::Inventory::GetCarriedItem(pItem);
+      bSubFound = SetChargedSkillCharges(pCarriedItem, nSkillId, nChargeSlot, nNewChargeCount);
       if (bSubFound) {
         return 1;
       }
@@ -2121,14 +2121,14 @@ uint32_t __fastcall SetFixedMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2Unit
       return 0;
     }
 
-    uint32_t nRolledValue_00 = pProperty->fmin;
+    uint32_t nStatValue = pProperty->fmin;
     if ((short int)nStatId == 0x15) {
-      AddMinDamage(nType, pUnit, pUnit2, pProperty, nSet, 0x15, 0, nRolledValue_00, nState, dwFlags, pContextUnit);
-      return nRolledValue_00;
+      AddMinDamage(nType, pUnit, pUnit2, pProperty, nSet, 0x15, 0, nStatValue, nState, dwFlags, pContextUnit);
+      return nStatValue;
     }
 
-    AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (short int)nStatId, 0, nRolledValue_00, nState);
-    return nRolledValue_00;
+    AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (short int)nStatId, 0, nStatValue, nState);
+    return nStatValue;
 }
 
 // 1.14d mac: 0016d4c6
@@ -2137,14 +2137,14 @@ uint32_t __fastcall SetFixedMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2Unit
       return 0;
     }
 
-    uint32_t nRolledValue_00 = pProperty->fmax;
+    uint32_t nStatValue = pProperty->fmax;
     if ((short int)nStatId == 0x16) {
-      AddMaxDamage(nType, pUnit, pUnit2, pProperty, nSet, 0x16, 0, nRolledValue_00, nState, dwFlags, pContextUnit);
-      return nRolledValue_00;
+      AddMaxDamage(nType, pUnit, pUnit2, pProperty, nSet, 0x16, 0, nStatValue, nState, dwFlags, pContextUnit);
+      return nStatValue;
     }
 
-    AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (short int)nStatId, 0, nRolledValue_00, nState);
-    return nRolledValue_00;
+    AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (short int)nStatId, 0, nStatValue, nState);
+    return nStatValue;
 }
 
 // 1.14d mac: 0016d55e
@@ -2153,20 +2153,20 @@ uint32_t __fastcall AddStatFixedOrRolledMaxDamageAware(uint32_t nType, D2UnitStr
       return 0;
     }
 
-    uint32_t nRolledValue_00 = pProperty->fparam;
-    if (!nRolledValue_00) {
-      nRolledValue_00 = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
-      if (!nRolledValue_00) {
+    uint32_t nStatValue = pProperty->fparam;
+    if (!nStatValue) {
+      nStatValue = RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
+      if (!nStatValue) {
         return 0;
       }
     }
     if ((short int)nStatId == 0x16) {
-      AddMaxDamage(nType, pUnit, pUnit2, pProperty, nSet, 0x16, 0, nRolledValue_00, nState, dwFlags, pContextUnit);
-      return nRolledValue_00;
+      AddMaxDamage(nType, pUnit, pUnit2, pProperty, nSet, 0x16, 0, nStatValue, nState, dwFlags, pContextUnit);
+      return nStatValue;
     }
 
-    AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (short int)nStatId, 0, nRolledValue_00, nState);
-    return nRolledValue_00;
+    AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (short int)nStatId, 0, nStatValue, nState);
+    return nStatValue;
 }
 
 // 1.14d mac: 0016d624

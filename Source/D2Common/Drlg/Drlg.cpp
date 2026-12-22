@@ -859,8 +859,8 @@ BOOL __fastcall CheckFlag0x1(D2DrlgStrc * pDrlg) {
 // 1.14d mac: 0014d635
 void __fastcall InitCache(D2DrlgStrc * pDrlg, D2DrlgTileDataStrc * pDrlgActSub18) {
     uint32_t nTileCount;
+    int32_t nSubIndex;
     int32_t nTileSubType;
-    int32_t nTileSubType_00;
     D2TileLibraryEntryStrc* nTileIndices[40];
     uint8_t byActNo;
     if (!pDrlg) {
@@ -872,12 +872,12 @@ void __fastcall InitCache(D2DrlgStrc * pDrlg, D2DrlgTileDataStrc * pDrlgActSub18
     } else {
       memset(pDrlgActSub18, 0, sizeof(D2DrlgTileDataStrc));
       byActNo = pDrlg->nActNo;
+      nSubIndex = 0;
       nTileSubType = 0;
-      nTileSubType_00 = 0;
       switch (byActNo) {
         case 1:
           {
-            nTileSubType = 1;
+            nSubIndex = 1;
             break;
           }
         default:
@@ -886,8 +886,8 @@ void __fastcall InitCache(D2DrlgStrc * pDrlg, D2DrlgTileDataStrc * pDrlgActSub18
           }
         case 2:
           {
-            nTileSubType_00 = 0x1d;
-            nTileSubType = 0xc;
+            nTileSubType = 0x1d;
+            nSubIndex = 0xc;
             break;
           }
         case 0:
@@ -896,7 +896,7 @@ void __fastcall InitCache(D2DrlgStrc * pDrlg, D2DrlgTileDataStrc * pDrlgActSub18
           }
       }
 
-      nTileCount = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects((void**)pDrlg->apTileProjects, 0, nTileSubType_00, nTileSubType, nTileIndices, 0x28);
+      nTileCount = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects((void**)pDrlg->apTileProjects, 0, nTileSubType, nSubIndex, nTileIndices, 0x28);
       if (!nTileCount) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44c);
         exit(-1);

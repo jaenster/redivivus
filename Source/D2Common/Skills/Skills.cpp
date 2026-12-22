@@ -488,15 +488,15 @@ void __stdcall FreeSkillList(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2SkillStrc* pMemoryToFree_00 = pMemoryToFree->pFirstSkill;
-    while (pMemoryToFree_00) {
+    D2SkillStrc* pSkill = pMemoryToFree->pFirstSkill;
+    while (pSkill) {
       int32_t nFlags;
-      pNextSkill = pMemoryToFree_00->pNext;
+      pNextSkill = pSkill->pNext;
       nFlags = 0;
       nLine = 0x505;
       szFile = ".\\SKILLS\\Skills.cpp";
-      Fog::Memory::FreeServerMemory(Units::GetMemPool(pUnit), pMemoryToFree_00, szFile, nLine, nFlags);
-      pMemoryToFree_00 = pNextSkill;
+      Fog::Memory::FreeServerMemory(Units::GetMemPool(pUnit), pSkill, szFile, nLine, nFlags);
+      pSkill = pNextSkill;
     }
 
     D2_FREE_POOL_AT(pUnit->pMemory, pMemoryToFree, ".\\SKILLS\\Skills.cpp", 0x508);

@@ -31,7 +31,7 @@ struct D2DrlgCoordIndexCtxStrc {
     /* 0x04 */ struct D2DrlgGridStrc * pCoordGrid;
     /* 0x08 */ struct D2DrlgGridStrc * pOrientGrid;
     /* 0x0C */ struct D2DrlgGridStrc * nReserved0C; // zeroed, no reader found
-    /* 0x10 */ struct D2DrlgGridStrc * nCallerArg10;
+    /* 0x10 */ struct D2DrlgGridStrc * pFloorFlagsGrid;
     /* 0x14 */ struct D2DrlgGridStrc * pFloorGrid;
     /* 0x18 */ int32_t nCoordIndex; // in/out counter
     /* 0x1C */ uint32_t dwCoordFlags;

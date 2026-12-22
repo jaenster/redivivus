@@ -343,10 +343,10 @@ static D2RoomExStrc * __stdcall sPickRoomPreset(D2RoomExStrc * pRoomEx, int bCle
 
 // Searches the room's preset list for a matching preset ID, then replaces it with the new values from the stack args. Returns the matching node or 0.
 // 1.14d mac: 001532ed
-static D2RoomExStrc * __stdcall sFindAndReplacePreset(D2DrlgLevelStrc * pCtx, int nPresetId, int nNewPresetId, int nNewArg1, int nEnableFlag) {
+static D2RoomExStrc * __stdcall sFindAndReplacePreset(D2DrlgLevelStrc * pCtx, int nPresetId, int nNewPresetId, int nNewPickedFile, int nEnableFlag) {
     for (D2RoomExStrc* pRoomEx = pCtx->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (IsPresetUnsetInline(pRoomEx) && pRoomEx->pRoomExData.pRoomExDataPreset->nLevelPrest == nPresetId) {
-        return sSetRoomPresetDirect(pRoomEx, nNewPresetId, nNewArg1, nEnableFlag);
+        return sSetRoomPresetDirect(pRoomEx, nNewPresetId, nNewPickedFile, nEnableFlag);
       }
     }
 
@@ -2807,22 +2807,22 @@ static void __stdcall sSelectRandomPresetFile(int nPresetFile, D2DrlgLevelStrc *
     }
 
     for (pNode = pLevel->pLevelLinkNodeFirst; pNode; pNode = pNode->pNext) {
-      if (pNode->dwData0 == nFirstFile) {
+      if (pNode->nLevelPrestId == nFirstFile) {
         goto next_file;
       }
     }
 
     pNode = D2_NEW_POOL_AT(pMemPool, D2DrlgLevelLinkNodeStrc, ".\\DRLG\\Maze.cpp", 0x780);
     memset(pNode, 0, sizeof(*pNode));
-    pNode->dwData0 = nFirstFile;
-    pNode->dwData1 = nFileCount;
+    pNode->nLevelPrestId = nFirstFile;
+    pNode->nFileCount = nFileCount;
     nFileCount = Seed::RandomRandomNumberSelector(&pLevel->sSeed, nFileCount);
-    pNode->dwData2 = nFileCount;
+    pNode->nFileIndex = nFileCount;
     pNode->pNext = pLevel->pLevelLinkNodeFirst;
     pLevel->pLevelLinkNodeFirst = pNode;
     next_file:
-    nFirstFile = (pNode->dwData2 + 1) % pNode->dwData1;
-    pNode->dwData2 = nFirstFile;
+    nFirstFile = (pNode->nFileIndex + 1) % pNode->nFileCount;
+    pNode->nFileIndex = nFirstFile;
     pState->nRandomMapFileSelector = nFirstFile;
 }
 

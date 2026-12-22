@@ -4431,12 +4431,12 @@ static BOOL CopyInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2InventoryStrc* pInventory_00 = pUnit->pInventory;
-    if (!(pInventory_00 && pInventory_00->nSignatureMagic == 0x1020304)) {
+    D2InventoryStrc* pSrcInventory = pUnit->pInventory;
+    if (!(pSrcInventory && pSrcInventory->nSignatureMagic == 0x1020304)) {
       return 0;
     }
 
-    D2InventoryGridInfoStrc* pSrcGridInfo = sReinitializeInventoryGrid(2, (D2InventorySizesStrc*)&sGridDims, pInventory_00);
+    D2InventoryGridInfoStrc* pSrcGridInfo = sReinitializeInventoryGrid(2, (D2InventorySizesStrc*)&sGridDims, pSrcInventory);
     if (pSrcGridInfo) {
       uint8_t bHeight;
       bWidth = pSrcGridInfo->bWidth;

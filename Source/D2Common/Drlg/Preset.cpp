@@ -1094,17 +1094,17 @@ static void sFreePresetRoomGrids(D2RoomExStrc * pRoomExData, D2PoolManagerStrc *
 // 1.14d mac: 0015f2c3
 void __fastcall FreeRoomExDataPresetArea(D2RoomExStrc * pRoomEx) {
     D2DrlgPresetRoomStrc* pMemoryToFree = pRoomEx->pRoomExData.pRoomExDataPreset;
-    D2PoolManagerStrc* pMemory_00 = pRoomEx->pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
     if (!pMemoryToFree) {
       return;
     }
 
-    sFreePresetRoomGrids(pRoomEx, pMemory_00);
+    sFreePresetRoomGrids(pRoomEx, pMemory);
     if (pMemoryToFree->pNavigationPoints) {
-      D2_FREE_POOL_AT(pMemory_00, pMemoryToFree->pNavigationPoints, ".\\DRLG\\Preset.cpp", 0x6f7);
+      D2_FREE_POOL_AT(pMemory, pMemoryToFree->pNavigationPoints, ".\\DRLG\\Preset.cpp", 0x6f7);
     }
 
-    D2_FREE_POOL_AT(pMemory_00, pMemoryToFree, ".\\DRLG\\Preset.cpp", 0x6fa);
+    D2_FREE_POOL_AT(pMemory, pMemoryToFree, ".\\DRLG\\Preset.cpp", 0x6fa);
     pRoomEx->pRoomExData.pRoomExDataPreset = 0;
 }
 

@@ -2254,7 +2254,7 @@ int32_t __stdcall GetAttackRate(D2UnitStrc * pUnit) {
 BOOL __fastcall HasShield(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
     static uint32_t gaHasShieldItemCodes[1] = { 0x20686374 }; D2_STATIC_GUARD(gaHasShieldItemCodes, "D2Common::Units::HasShield::gaHasShieldItemCodes");
-    static unsigned int UINT_00744584 = 0x1; D2_STATIC_GUARD(UINT_00744584, "D2Common::Units::HasShield::UINT_00744584");
+    static unsigned int gnHasShieldItemCodeCount = 0x1; D2_STATIC_GUARD(gnHasShieldItemCodeCount, "D2Common::Units::HasShield::gnHasShieldItemCodeCount");
 
     switch (DATATBLS::MonsterTbls::ValidateClassIdInline(GetClassIdInline(pUnit))) {
       case MonsterUnitDiablo:
@@ -2272,7 +2272,7 @@ BOOL __fastcall HasShield(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    for (uint32_t nCodeIdx = 0; nCodeIdx < UINT_00744584; nCodeIdx++) {
+    for (uint32_t nCodeIdx = 0; nCodeIdx < gnHasShieldItemCodeCount; nCodeIdx++) {
       if (dwItemCode == gaHasShieldItemCodes[nCodeIdx]) {
         return 0;
       }
@@ -2347,12 +2347,12 @@ D2UnitStrc * __stdcall GetEquippedWeapon(D2UnitStrc * pUnit) {
       return nullptr;
     }
 
-    struct D2InventoryStrc* tmp1 = pUnit->pInventory;
-    if (!tmp1) {
+    struct D2InventoryStrc* pInventory = pUnit->pInventory;
+    if (!pInventory) {
       return nullptr;
     }
 
-    BOOL bHasWeapon = INVENTORY::Inventory::GetEquippedWeaponInfo(tmp1, &pUnit, &nBodyLoc, &bSwitch);
+    BOOL bHasWeapon = INVENTORY::Inventory::GetEquippedWeaponInfo(pInventory, &pUnit, &nBodyLoc, &bSwitch);
     return bHasWeapon ? (D2UnitStrc*)pUnit : nullptr;
 }
 
@@ -2363,7 +2363,7 @@ int32_t __stdcall GetMeleeRange(D2UnitStrc * pUnit) {
     BOOL bEquippedWeapon;
     int32_t nBodyLoc;
     BOOL bWeaponSwitch;
-    D2UnitStrc* pUnit_00 = pUnit;
+    D2UnitStrc* pOwner = pUnit;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11be);
       exit(-1);
@@ -2387,7 +2387,7 @@ int32_t __stdcall GetMeleeRange(D2UnitStrc * pUnit) {
             int nMeleeRng = pMonStats2->MeleeRng;
             if (nMeleeRng == 0xff) {
               // The weapon class is written as a uint32_t into the low half of the pUnit slot; compare only that half.
-              COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit_00, pUnit_00->pInventory, (uint32_t*)&pUnit, -1, 1);
+              COMPOSIT::Composit::GetWeaponClassWithTransform(pOwner, pOwner->pInventory, (uint32_t*)&pUnit, -1, 1);
               return (uint32_t)(uintptr_t)pUnit == 0x6 ? 0x2 : 0;
             }
 

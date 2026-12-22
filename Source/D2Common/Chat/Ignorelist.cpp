@@ -1254,21 +1254,21 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(u
       pListNode = &this->tFullList.m_terminator;
     }
 
-    TSLink<::StringEntryNode>* pTemp = pListNode->m_prevlink;
-    if (pTemp) {
+    TSLink<::StringEntryNode>* pPrevLink = pListNode->m_prevlink;
+    if (pPrevLink) {
       TSLink<::StringEntryNode>** pBackLink;
       intptr_t nUnlinkedNext = pListNode->m_next;
       pBackLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pListNode, -1);
-      *pBackLink = pTemp;
+      *pBackLink = pPrevLink;
       pListNode->m_prevlink->m_next = pListNode->m_next;
       pListNode->m_prevlink = 0;
       pListNode->m_next = 0;
     }
 
-    pTemp = this->tFullList.m_terminator.m_prevlink;
-    pListNode->m_prevlink = pTemp;
-    pListNode->m_next = pTemp->m_next;
-    pTemp->m_next = (intptr_t)pEntry;
+    pPrevLink = this->tFullList.m_terminator.m_prevlink;
+    pListNode->m_prevlink = pPrevLink;
+    pListNode->m_next = pPrevLink->m_next;
+    pPrevLink->m_next = (intptr_t)pEntry;
     this->tFullList.m_terminator.m_prevlink = pListNode;
     pEntry->m_hashval = dwHashVal;
     char* pDupStr = pEntry->m_key.szString;
@@ -1332,21 +1332,21 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New
       pListNode = &this->tFullList.m_terminator;
     }
 
-    TSLink<::MappingEntryNode>* pTemp = pListNode->m_prevlink;
-    if (pTemp) {
+    TSLink<::MappingEntryNode>* pPrevLink = pListNode->m_prevlink;
+    if (pPrevLink) {
       TSLink<::MappingEntryNode>** pBackLink;
       intptr_t nUnlinkedNext = pListNode->m_next;
       pBackLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pListNode, -1);
-      *pBackLink = pTemp;
+      *pBackLink = pPrevLink;
       pListNode->m_prevlink->m_next = pListNode->m_next;
       pListNode->m_prevlink = 0;
       pListNode->m_next = 0;
     }
 
-    pTemp = this->tFullList.m_terminator.m_prevlink;
-    pListNode->m_prevlink = pTemp;
-    pListNode->m_next = pTemp->m_next;
-    pTemp->m_next = (intptr_t)pEntry;
+    pPrevLink = this->tFullList.m_terminator.m_prevlink;
+    pListNode->m_prevlink = pPrevLink;
+    pListNode->m_next = pPrevLink->m_next;
+    pPrevLink->m_next = (intptr_t)pEntry;
     this->tFullList.m_terminator.m_prevlink = pListNode;
     pEntry->m_hashval = dwHashVal;
     char* pDupStr = pEntry->m_key.szString;

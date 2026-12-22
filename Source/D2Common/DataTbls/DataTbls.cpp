@@ -838,30 +838,30 @@ static void sAllocTxtVariousSmallTables(D2PoolManagerStrc * pMemory) {
 // Shutdown teardown for the miscellaneous data tables in sgtDataTable. Always frees compcode (table + its TxtLink); then, only when bUseTxt is set, frees the remaining misc txt tables and their TxtLinks: playerclass, bodylocs, storepage, elemtypes, hitclass, colors, hiredesc, monmode, plrmode, monai, monplace, skillcalc, misscalc, skillsheader, events. The base-pointer fixup before FreeServerMemory differs by table (-1 or -2 element offset) and the source-line code passed to the allocator depends on whether gpaMiscTxtTables is set (aggregate vs individual allocation), mirroring how each was allocated.
 // @sourcefile .\DATATBLS\DataTbls.cpp
 void __stdcall FreeMiscTxtTables() {
-    D2PlayerClassTxt* pMemoryToFree_00;
-    D2BodyLocsTxt* pMemoryToFree_01;
-    D2StorePageTxt* pMemoryToFree_02;
-    D2ElemTypesTxt* pMemoryToFree_03;
-    D2HitClassTxt* pMemoryToFree_04;
-    D2ColorsTxt* pMemoryToFree_05;
-    D2HireDescTxt* pMemoryToFree_06;
-    D2MonModeTxtSmall* pMemoryToFree_07;
-    D2PlrModeTxt* pMemoryToFree_08;
-    D2MonAiTxt* pMemoryToFree_09;
-    D2MonPlaceTxt* pMemoryToFree_10;
-    D2SkillCalcTxt* pMemoryToFree_11;
-    D2MissCalcTxt* pMemoryToFree_12;
-    D2SkillsHeaderTxt* pMemoryToFree_13;
-    D2EventsTxt* pMemoryToFree_14;
-    int32_t nTmp;
+    D2PlayerClassTxt* pPlayerClass;
+    D2BodyLocsTxt* pBodyLocs;
+    D2StorePageTxt* pStorePage;
+    D2ElemTypesTxt* pElemTypes;
+    D2HitClassTxt* pHitClass;
+    D2ColorsTxt* pColors;
+    D2HireDescTxt* pHireDesc;
+    D2MonModeTxtSmall* pMonMode;
+    D2PlrModeTxt* pPlrMode;
+    D2MonAiTxt* pMonAi;
+    D2MonPlaceTxt* pMonPlace;
+    D2SkillCalcTxt* pSkillCalc;
+    D2MissCalcTxt* pMissCalc;
+    D2SkillsHeaderTxt* pSkillsHeader;
+    D2EventsTxt* pEvents;
+    int32_t nLine;
     if (MonsterTbls::sgtDataTable.pTxtCompCode) {
       D2CompCodeTxt* pMemoryToFree;
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
+        nLine = 0x924;
         pMemoryToFree = MonsterTbls::sgtDataTable.pTxtCompCode - 1;
         D2_FREE_POOL_AT(nullptr, pMemoryToFree, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
+        nLine = 0x926;
         pMemoryToFree = MonsterTbls::sgtDataTable.pTxtCompCode;
         D2_FREE_POOL_AT(nullptr, pMemoryToFree, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
@@ -873,195 +873,195 @@ void __stdcall FreeMiscTxtTables() {
     }
     if (MonsterTbls::sgtDataTable.pTxtPlayerClass) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_00 = MonsterTbls::sgtDataTable.pTxtPlayerClass - 1;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_00, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pPlayerClass = MonsterTbls::sgtDataTable.pTxtPlayerClass - 1;
+        D2_FREE_POOL_AT(nullptr, pPlayerClass, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_00 = MonsterTbls::sgtDataTable.pTxtPlayerClass;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_00, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pPlayerClass = MonsterTbls::sgtDataTable.pTxtPlayerClass;
+        D2_FREE_POOL_AT(nullptr, pPlayerClass, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtPlayerClassLink);
     if (MonsterTbls::sgtDataTable.pTxtBodyLocs) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_01 = MonsterTbls::sgtDataTable.pTxtBodyLocs - 1;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_01, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pBodyLocs = MonsterTbls::sgtDataTable.pTxtBodyLocs - 1;
+        D2_FREE_POOL_AT(nullptr, pBodyLocs, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_01 = MonsterTbls::sgtDataTable.pTxtBodyLocs;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_01, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pBodyLocs = MonsterTbls::sgtDataTable.pTxtBodyLocs;
+        D2_FREE_POOL_AT(nullptr, pBodyLocs, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtBodyLocsLink);
     if (MonsterTbls::sgtDataTable.pTxtStorePage) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_02 = MonsterTbls::sgtDataTable.pTxtStorePage - 1;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_02, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pStorePage = MonsterTbls::sgtDataTable.pTxtStorePage - 1;
+        D2_FREE_POOL_AT(nullptr, pStorePage, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_02 = MonsterTbls::sgtDataTable.pTxtStorePage;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_02, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pStorePage = MonsterTbls::sgtDataTable.pTxtStorePage;
+        D2_FREE_POOL_AT(nullptr, pStorePage, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtStorePageLink);
     if (MonsterTbls::sgtDataTable.pTxtElemTypes) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_03 = MonsterTbls::sgtDataTable.pTxtElemTypes - 1;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_03, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pElemTypes = MonsterTbls::sgtDataTable.pTxtElemTypes - 1;
+        D2_FREE_POOL_AT(nullptr, pElemTypes, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_03 = MonsterTbls::sgtDataTable.pTxtElemTypes;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_03, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pElemTypes = MonsterTbls::sgtDataTable.pTxtElemTypes;
+        D2_FREE_POOL_AT(nullptr, pElemTypes, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtElemTypesLink);
     if (MonsterTbls::sgtDataTable.pTxtHitClass) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_04 = MonsterTbls::sgtDataTable.pTxtHitClass - 1;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_04, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pHitClass = MonsterTbls::sgtDataTable.pTxtHitClass - 1;
+        D2_FREE_POOL_AT(nullptr, pHitClass, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_04 = MonsterTbls::sgtDataTable.pTxtHitClass;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_04, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pHitClass = MonsterTbls::sgtDataTable.pTxtHitClass;
+        D2_FREE_POOL_AT(nullptr, pHitClass, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtHitClassLink);
     if (MonsterTbls::sgtDataTable.pTxtColors) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_05 = MonsterTbls::sgtDataTable.pTxtColors - 1;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_05, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pColors = MonsterTbls::sgtDataTable.pTxtColors - 1;
+        D2_FREE_POOL_AT(nullptr, pColors, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_05 = MonsterTbls::sgtDataTable.pTxtColors;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_05, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pColors = MonsterTbls::sgtDataTable.pTxtColors;
+        D2_FREE_POOL_AT(nullptr, pColors, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtColorsLink);
     if (MonsterTbls::sgtDataTable.pTxtHireDesc) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_06 = MonsterTbls::sgtDataTable.pTxtHireDesc - 1;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_06, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pHireDesc = MonsterTbls::sgtDataTable.pTxtHireDesc - 1;
+        D2_FREE_POOL_AT(nullptr, pHireDesc, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_06 = MonsterTbls::sgtDataTable.pTxtHireDesc;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_06, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pHireDesc = MonsterTbls::sgtDataTable.pTxtHireDesc;
+        D2_FREE_POOL_AT(nullptr, pHireDesc, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtHireDescLink);
     if (MonsterTbls::sgtDataTable.pTxtMonMode) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_07 = MonsterTbls::sgtDataTable.pTxtMonMode - 1;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_07, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pMonMode = MonsterTbls::sgtDataTable.pTxtMonMode - 1;
+        D2_FREE_POOL_AT(nullptr, pMonMode, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_07 = MonsterTbls::sgtDataTable.pTxtMonMode;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_07, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pMonMode = MonsterTbls::sgtDataTable.pTxtMonMode;
+        D2_FREE_POOL_AT(nullptr, pMonMode, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMonModeLink);
     if (MonsterTbls::sgtDataTable.pTxtPlrMode) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_08 = MonsterTbls::sgtDataTable.pTxtPlrMode - 1;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_08, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pPlrMode = MonsterTbls::sgtDataTable.pTxtPlrMode - 1;
+        D2_FREE_POOL_AT(nullptr, pPlrMode, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_08 = MonsterTbls::sgtDataTable.pTxtPlrMode;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_08, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pPlrMode = MonsterTbls::sgtDataTable.pTxtPlrMode;
+        D2_FREE_POOL_AT(nullptr, pPlrMode, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtPlrModeLink);
     if (MonsterTbls::sgtDataTable.pTxtMonAi) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_09 = MonsterTbls::sgtDataTable.pTxtMonAi - 2;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_09, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pMonAi = MonsterTbls::sgtDataTable.pTxtMonAi - 2;
+        D2_FREE_POOL_AT(nullptr, pMonAi, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_09 = MonsterTbls::sgtDataTable.pTxtMonAi;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_09, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pMonAi = MonsterTbls::sgtDataTable.pTxtMonAi;
+        D2_FREE_POOL_AT(nullptr, pMonAi, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMonAiLink);
     if (MonsterTbls::sgtDataTable.pTxtMonPlace) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_10 = MonsterTbls::sgtDataTable.pTxtMonPlace - 2;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_10, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pMonPlace = MonsterTbls::sgtDataTable.pTxtMonPlace - 2;
+        D2_FREE_POOL_AT(nullptr, pMonPlace, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_10 = MonsterTbls::sgtDataTable.pTxtMonPlace;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_10, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pMonPlace = MonsterTbls::sgtDataTable.pTxtMonPlace;
+        D2_FREE_POOL_AT(nullptr, pMonPlace, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMonPlaceLink);
     if (MonsterTbls::sgtDataTable.pTxtSkillCalc) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_11 = MonsterTbls::sgtDataTable.pTxtSkillCalc - 1;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_11, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pSkillCalc = MonsterTbls::sgtDataTable.pTxtSkillCalc - 1;
+        D2_FREE_POOL_AT(nullptr, pSkillCalc, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_11 = MonsterTbls::sgtDataTable.pTxtSkillCalc;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_11, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pSkillCalc = MonsterTbls::sgtDataTable.pTxtSkillCalc;
+        D2_FREE_POOL_AT(nullptr, pSkillCalc, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtSkillCalcLink);
     if (MonsterTbls::sgtDataTable.pTxtMissCalc) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_12 = MonsterTbls::sgtDataTable.pTxtMissCalc - 1;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_12, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pMissCalc = MonsterTbls::sgtDataTable.pTxtMissCalc - 1;
+        D2_FREE_POOL_AT(nullptr, pMissCalc, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_12 = MonsterTbls::sgtDataTable.pTxtMissCalc;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_12, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pMissCalc = MonsterTbls::sgtDataTable.pTxtMissCalc;
+        D2_FREE_POOL_AT(nullptr, pMissCalc, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMissCalcLink);
     if (MonsterTbls::sgtDataTable.pTxtSkillsHeader) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_13 = MonsterTbls::sgtDataTable.pTxtSkillsHeader - 2;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_13, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pSkillsHeader = MonsterTbls::sgtDataTable.pTxtSkillsHeader - 2;
+        D2_FREE_POOL_AT(nullptr, pSkillsHeader, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_13 = MonsterTbls::sgtDataTable.pTxtSkillsHeader;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_13, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pSkillsHeader = MonsterTbls::sgtDataTable.pTxtSkillsHeader;
+        D2_FREE_POOL_AT(nullptr, pSkillsHeader, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink);
     if (MonsterTbls::sgtDataTable.pTxtEvents) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_14 = MonsterTbls::sgtDataTable.pTxtEvents - 2;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_14, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pEvents = MonsterTbls::sgtDataTable.pTxtEvents - 2;
+        D2_FREE_POOL_AT(nullptr, pEvents, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_14 = MonsterTbls::sgtDataTable.pTxtEvents;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_14, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pEvents = MonsterTbls::sgtDataTable.pTxtEvents;
+        D2_FREE_POOL_AT(nullptr, pEvents, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
@@ -1686,8 +1686,8 @@ void __fastcall AllocTxtSkillSkilldescThunk(D2PoolManagerStrc * pMemPool) {
 // Frees all skills and skill-description txt table allocations from the global sgtDataTable. Releases pSkillsPerClassCounter, pSkillsPerClassStrc, pPassiveSkillsPerClassStrc, pSkillsCodeUnk1, pSkillsDescCodeUnk1, pTxtSkills (with a -1 entry offset when gpaMiscTxtTables is set), and pTxtSkillDesc. Also frees the txt link structures for skills and skill descriptions and resets all associated counts to zero.
 // @sourcefile .\DATATBLS\DataTbls.cpp
 void __stdcall FreeSkillsTxtTables() {
-    D2SkillDescTxt* pMemoryToFree_00;
-    int32_t nTmp;
+    D2SkillDescTxt* pSkillDesc;
+    int32_t nLine;
     if (MonsterTbls::sgtDataTable.pSkillsPerClassCounter) {
       D2_FREE_POOL_AT(nullptr, MonsterTbls::sgtDataTable.pSkillsPerClassCounter, ".\\DATATBLS\\DataTbls.cpp", 0x5b8);
       MonsterTbls::sgtDataTable.pSkillsPerClassCounter = 0;
@@ -1721,11 +1721,11 @@ void __stdcall FreeSkillsTxtTables() {
     if (MonsterTbls::gpTxtSkills) {
       D2SkillsTxt* pMemoryToFree;
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
+        nLine = 0x924;
         pMemoryToFree = (D2SkillsTxt*)&MonsterTbls::gpTxtSkills[-1].costadd;
         D2_FREE_POOL_AT(nullptr, pMemoryToFree, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
+        nLine = 0x926;
         pMemoryToFree = MonsterTbls::gpTxtSkills;
         D2_FREE_POOL_AT(nullptr, pMemoryToFree, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
@@ -1735,13 +1735,13 @@ void __stdcall FreeSkillsTxtTables() {
     MonsterTbls::gnTxtSkillsCount = 0;
     if (MonsterTbls::sgtDataTable.pTxtSkillDesc) {
       if (gbTxtAllocCountHeader) {
-        nTmp = 0x924;
-        pMemoryToFree_00 = (D2SkillDescTxt*)(MonsterTbls::sgtDataTable.pTxtSkillDesc[-1].dsc3calcb + 6);
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_00, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        nLine = 0x924;
+        pSkillDesc = (D2SkillDescTxt*)(MonsterTbls::sgtDataTable.pTxtSkillDesc[-1].dsc3calcb + 6);
+        D2_FREE_POOL_AT(nullptr, pSkillDesc, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
-        nTmp = 0x926;
-        pMemoryToFree_00 = MonsterTbls::sgtDataTable.pTxtSkillDesc;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_00, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        nLine = 0x926;
+        pSkillDesc = MonsterTbls::sgtDataTable.pTxtSkillDesc;
+        D2_FREE_POOL_AT(nullptr, pSkillDesc, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
@@ -1983,8 +1983,8 @@ void __stdcall FreePetTypeTxtTables() {
 // Tears down all D2Common data tables loaded from TXT/BIN files at shutdown or reload. Calls every subsystem's dedicated Free function (skills, states, items, monsters, levels, objects, overlays, missiles, tokens, inventory, arena, cube, etc.) and directly frees CharStats, PetType, Experience, and DifficultyLevels blocks via Fog::Memory::FreeServerMemory.
 // @sourcefile .\DATATBLS\DataTbls.cpp
 void __stdcall FreeTables() {
-    D2PetTypeTxt* pMemoryToFree_00;
-    D2ExperienceTxt* pMemoryToFree_01;
+    D2PetTypeTxt* pPetType;
+    D2ExperienceTxt* pExperience;
     int32_t nLineNum;
     FreeMiscTxtTables();
     if (MonsterTbls::sgtDataTable.pTxtCharStats) {
@@ -2008,12 +2008,12 @@ void __stdcall FreeTables() {
     if (MonsterTbls::sgtDataTable.pTxtPetType) {
       if (gbTxtAllocCountHeader) {
         nLineNum = 0x924;
-        pMemoryToFree_00 = (D2PetTypeTxt*)(MonsterTbls::sgtDataTable.pTxtPetType[-1].nSkillId + 0xe);
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_00, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        pPetType = (D2PetTypeTxt*)(MonsterTbls::sgtDataTable.pTxtPetType[-1].nSkillId + 0xe);
+        D2_FREE_POOL_AT(nullptr, pPetType, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
         nLineNum = 0x926;
-        pMemoryToFree_00 = MonsterTbls::sgtDataTable.pTxtPetType;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_00, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        pPetType = MonsterTbls::sgtDataTable.pTxtPetType;
+        D2_FREE_POOL_AT(nullptr, pPetType, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
@@ -2036,12 +2036,12 @@ void __stdcall FreeTables() {
     if (MonsterTbls::sgtDataTable.pTxtExperience) {
       if (gbTxtAllocCountHeader) {
         nLineNum = 0x924;
-        pMemoryToFree_01 = (D2ExperienceTxt*)&MonsterTbls::sgtDataTable.pTxtExperience[-1].ExpRatio;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_01, ".\\DATATBLS\\DataTbls.cpp", 0x924);
+        pExperience = (D2ExperienceTxt*)&MonsterTbls::sgtDataTable.pTxtExperience[-1].ExpRatio;
+        D2_FREE_POOL_AT(nullptr, pExperience, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
         nLineNum = 0x926;
-        pMemoryToFree_01 = MonsterTbls::sgtDataTable.pTxtExperience;
-        D2_FREE_POOL_AT(nullptr, pMemoryToFree_01, ".\\DATATBLS\\DataTbls.cpp", 0x926);
+        pExperience = MonsterTbls::sgtDataTable.pTxtExperience;
+        D2_FREE_POOL_AT(nullptr, pExperience, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 

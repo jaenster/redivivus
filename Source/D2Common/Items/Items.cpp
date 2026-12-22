@@ -5399,7 +5399,7 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
     uint32_t bCanRepair;
     int32_t nRepairCost;
     int nMaxStack;
-    BOOL bTemp;
+    BOOL bCheckResult;
     int nCurStack;
     BOOL nChargedCount;
     BOOL bRepairNeeded;
@@ -5431,8 +5431,8 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
           }
         }
 
-        bTemp = sIsReplenishable(pItem);
-        if (bTemp) {
+        bCheckResult = sIsReplenishable(pItem);
+        if (bCheckResult) {
           nMaxStack = GetMaxStack(pItem);
           nCurStack = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
           if (nCurStack < nMaxStack) {
@@ -5441,8 +5441,8 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
         }
 
         nChargedCount = 0;
-        bTemp = CheckChargedSkillFullyCharged(pItem, &nChargedCount);
-        if (bTemp && !nChargedCount || bRepairNeeded) {
+        bCheckResult = CheckChargedSkillFullyCharged(pItem, &nChargedCount);
+        if (bCheckResult && !nChargedCount || bRepairNeeded) {
           nRepairCost = CalcTransactionCost(pPlayer, pItem, nDifficulty, pBitBuffer, nNpcId, 3);
           nTotalCost += nRepairCost;
           if (pfnCallback) {

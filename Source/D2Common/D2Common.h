@@ -818,7 +818,7 @@ struct D2DrlgCoordIndexCtxStrc {
     /* 0x04 */ struct D2DrlgGridStrc * pCoordGrid;
     /* 0x08 */ struct D2DrlgGridStrc * pOrientGrid;
     /* 0x0C */ struct D2DrlgGridStrc * nReserved0C; // zeroed, no reader found
-    /* 0x10 */ struct D2DrlgGridStrc * nCallerArg10;
+    /* 0x10 */ struct D2DrlgGridStrc * pFloorFlagsGrid;
     /* 0x14 */ struct D2DrlgGridStrc * pFloorGrid;
     /* 0x18 */ int32_t nCoordIndex; // in/out counter
     /* 0x1C */ uint32_t dwCoordFlags;
@@ -979,9 +979,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgLevelDataWildernessLevel {
 #ifndef D2_DEFINED_D2DrlgLevelLinkNodeStrc
 #define D2_DEFINED_D2DrlgLevelLinkNodeStrc
 struct D2DrlgLevelLinkNodeStrc {
-    /* 0x00 */ int dwData0; // Unknown field 0 - possibly level ID or flags
-    /* 0x04 */ int dwData1; // Unknown field 1 - possibly direction or target
-    /* 0x08 */ int dwData2; // Unknown field 2 - possibly coordinates or index
+    /* 0x00 */ int nLevelPrestId; // LvlPrest.txt id the files belong to
+    /* 0x04 */ int nFileCount; // Files the preset has
+    /* 0x08 */ int nFileIndex; // File used last; the next use takes the one after it
     /* 0x0C */ struct D2DrlgLevelLinkNodeStrc * pNext; // Next node in linked list (confirmed from free loop at 0x642163)
 };
 #endif // D2_DEFINED_D2DrlgLevelLinkNodeStrc

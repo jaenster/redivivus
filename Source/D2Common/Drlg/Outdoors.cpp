@@ -448,7 +448,7 @@ static int32_t sAllocPresetFileTracker(int32_t nLevelPrestId, D2DrlgLevelStrc * 
     D2PoolManagerStrc* pMemory;
     pMemory = pLevel->pDrlg->pMemoryPool;
     for (pNode = pLevel->pLevelLinkNodeFirst; pNode; pNode = pNode->pNext) {
-      if (pNode->dwData0 == nLevelPrestId) {
+      if (pNode->nLevelPrestId == nLevelPrestId) {
         goto next_file;
       }
     }
@@ -457,16 +457,16 @@ static int32_t sAllocPresetFileTracker(int32_t nLevelPrestId, D2DrlgLevelStrc * 
     pLvlPrest = DATATBLS::LvlTbls::LvlPrestGetLine(nLevelPrestId);
     pNode = D2_NEW_POOL_AT(pMemory, D2DrlgLevelLinkNodeStrc, ".\\DRLG\\Outdoors.cpp", 0xf9);
     memset(pNode, 0, sizeof(*pNode));
-    pNode->dwData0 = pLvlPrest->Def;
-    pNode->dwData1 = pLvlPrest->Files;
+    pNode->nLevelPrestId = pLvlPrest->Def;
+    pNode->nFileCount = pLvlPrest->Files;
     uint32_t nFileIndex;
     nFileIndex = Seed::RandomRandomNumberSelector(&pLevel->sSeed, pLvlPrest->Files);
-    pNode->dwData2 = nFileIndex;
+    pNode->nFileIndex = nFileIndex;
     pNode->pNext = pLevel->pLevelLinkNodeFirst;
     pLevel->pLevelLinkNodeFirst = pNode;
     next_file:
-    nNextIndex = (pNode->dwData2 + 1) % pNode->dwData1;
-    pNode->dwData2 = nNextIndex;
+    nNextIndex = (pNode->nFileIndex + 1) % pNode->nFileCount;
+    pNode->nFileIndex = nNextIndex;
     return nNextIndex;
 }
 

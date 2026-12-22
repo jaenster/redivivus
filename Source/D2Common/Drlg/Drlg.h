@@ -110,9 +110,9 @@ struct D2DrlgLevelDataPresetArea {
 #ifndef D2_DEFINED_D2DrlgLevelLinkNodeStrc
 #define D2_DEFINED_D2DrlgLevelLinkNodeStrc
 struct D2DrlgLevelLinkNodeStrc {
-    /* 0x00 */ int dwData0; // Unknown field 0 - possibly level ID or flags
-    /* 0x04 */ int dwData1; // Unknown field 1 - possibly direction or target
-    /* 0x08 */ int dwData2; // Unknown field 2 - possibly coordinates or index
+    /* 0x00 */ int nLevelPrestId; // LvlPrest.txt id the files belong to
+    /* 0x04 */ int nFileCount; // Files the preset has
+    /* 0x08 */ int nFileIndex; // File used last; the next use takes the one after it
     /* 0x0C */ struct D2DrlgLevelLinkNodeStrc * pNext; // Next node in linked list (confirmed from free loop at 0x642163)
 };
 
