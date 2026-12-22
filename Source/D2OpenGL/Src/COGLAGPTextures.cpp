@@ -33,13 +33,13 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2AGPTextureRecordStrc) == 0x10, "D
 
 uint32_t UINT_ARRAY_005e9ee0[256] = {}; D2_GLOBAL_GUARD(UINT_ARRAY_005e9ee0, "UINT_ARRAY_005e9ee0");
 uint16_t USHORT_ARRAY_005ea2e0[256] = {}; D2_GLOBAL_GUARD(USHORT_ARRAY_005ea2e0, "USHORT_ARRAY_005ea2e0");
-BOOL BOOL_005c8a64 = 0; D2_GLOBAL_GUARD(BOOL_005c8a64, "BOOL_005c8a64");
+BOOL gbAGPTextures = 0; D2_GLOBAL_GUARD(gbAGPTextures, "gbAGPTextures");
 
 namespace D2OpenGL::COGLAGPTextures {
 
 
-static __attribute__((used)) uint32_t gbBoundTexture2D; D2_STATIC_GUARD_BSS(gbBoundTexture2D, "D2OpenGL::COGLAGPTextures::BindTexture::DAT_005eabec"); // 1.14d mac: 005eabec
-static __attribute__((used)) uint32_t gnForcedSlot; D2_STATIC_GUARD_BSS(gnForcedSlot, "D2OpenGL::COGLAGPTextures::COGLAGPTEXTURES_AcquireSlot::DAT_00552e00"); // 1.14d mac: 00552e00
+static __attribute__((used)) uint32_t gbBoundTexture2D; D2_STATIC_GUARD_BSS(gbBoundTexture2D, "D2OpenGL::COGLAGPTextures::BindTexture::gbBoundTexture2D"); // 1.14d mac: 005eabec
+static __attribute__((used)) uint32_t gnForcedSlot; D2_STATIC_GUARD_BSS(gnForcedSlot, "D2OpenGL::COGLAGPTextures::COGLAGPTEXTURES_AcquireSlot::gnForcedSlot"); // 1.14d mac: 00552e00
 
 static int s_anBucketWidth[6] = { 0x10, 0x20, 0x40, 0x80, 0xa0, 0x100 };
 static int s_anBucketHeight[6] = { 0x10, 0x20, 0x40, 0x80, 0x50, 0x100 };
@@ -85,8 +85,8 @@ void COGLAGPTEXTURES_Construct(::COGLAGPTextures * pThis) {
     uint32_t dwValue;
     int nSlot;
     uint32_t aBucketSizes[6];
-    uint8_t* pStackGuard = (uint8_t*)PTR____stack_chk_guard_003961fc;
-    int nStackGuard = *(int*)PTR____stack_chk_guard_003961fc;
+    uint8_t* pStackGuard = (uint8_t*)gpStackChkGuard;
+    int nStackGuard = *(int*)gpStackChkGuard;
     CD2Textures::CD2TEXTURES_Construct((::CD2Textures*)pThis, 0x100, 0x100, 0, 0);
     pThis->vptr = &COGLAGPTexturesVtable_003e28b8;
     pThis->hBoundTexture = 0;
@@ -95,13 +95,13 @@ void COGLAGPTEXTURES_Construct(::COGLAGPTextures * pThis) {
     pString = glGetString(0x1f03);
     char* pPackedPixel = strstr((char*)pString, "GL_APPLE_packed_pixel");
     pThis->bPackedPixels = pPackedPixel != 0;
-    BOOL_005c8a64 = 1;
+    gbAGPTextures = 1;
     if (!pRage128) {
-      BOOL_005c8a68 = 1;
+      gbRectangleTextures = 1;
       pThis->eTarget = 0x84f5;
       pThis->nPageCount = 0;
     } else {
-      BOOL_005c8a68 = 0;
+      gbRectangleTextures = 0;
       pThis->eTarget = 0xde1;
       pThis->nPageCount = 1;
     }

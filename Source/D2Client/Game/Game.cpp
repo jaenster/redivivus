@@ -1145,7 +1145,7 @@ char * GetWardenResponseTickPart4Ptr() {
     return (char*)&gClientGameData.gdwWardenResponseTickPart4;
 }
 
-// Update mouse modifier key state by reading keybind for command id 0x24; sets INT_007a0664 while pressed.
+// Update mouse modifier key state by reading keybind for command id 0x24; sets gClickModifierDown while pressed.
 void __stdcall UpdateMouseModifierKeyState() {
     uint16_t wVirtualKey;
     SHORT nKeyState;

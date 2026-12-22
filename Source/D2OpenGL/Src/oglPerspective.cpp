@@ -74,15 +74,15 @@ typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
 // 1.14d mac: 00552b70
-int * gpPerspectiveTable = 0; D2_GLOBAL_GUARD(gpPerspectiveTable, "PTR_00552b70");
+int * gpPerspectiveTable = 0; D2_GLOBAL_GUARD(gpPerspectiveTable, "gpPerspectiveTable");
 // 1.14d mac: 00552b74
-int gnPerspectiveOriginX = 0; D2_GLOBAL_GUARD(gnPerspectiveOriginX, "DAT_00552b74");
+int gnPerspectiveOriginX = 0; D2_GLOBAL_GUARD(gnPerspectiveOriginX, "gnPerspectiveOriginX");
 // 1.14d mac: 00552b78
-int gnPerspectiveOriginY = 0; D2_GLOBAL_GUARD(gnPerspectiveOriginY, "DAT_00552b78");
+int gnPerspectiveOriginY = 0; D2_GLOBAL_GUARD(gnPerspectiveOriginY, "gnPerspectiveOriginY");
 // 1.14d mac: 005e9e14
-D2GfxSettingsStrc * gptGfxOptions = 0; D2_GLOBAL_GUARD(gptGfxOptions, "PTR_005e9e14");
+D2GfxSettingsStrc * gptGfxOptions = 0; D2_GLOBAL_GUARD(gptGfxOptions, "gptGfxOptions");
 // 1.14d mac: 005eabe4
-int INT_005eabe4 = 0; D2_GLOBAL_GUARD(INT_005eabe4, "INT_005eabe4");
+int gnPerspectiveScale = 0; D2_GLOBAL_GUARD(gnPerspectiveScale, "gnPerspectiveScale");
 
 namespace D2OpenGL::oglPerspective {
 
@@ -139,7 +139,7 @@ void OGL_FillPerspectiveTable() {
       nIndex++;
     } while (nIndex != 0x1000);
 
-    INT_005eabe4 = 0x100;
+    gnPerspectiveScale = 0x100;
 }
 
 // Returns the first word of a global two-word record when its second word is nonzero, otherwise 0.
@@ -162,8 +162,8 @@ void OGL_AdjustPerspectivePosition(int nX, int nY, int nBias, int * pXAdjust, in
     int nDeltaY = (nY - gnPerspectiveOriginY) * 0x18 >> 0x10;
     int nDiagSum = nDeltaY + nDeltaX;
     int nPerspScale = gpPerspectiveTable[(nBias * 0x99800 + nDiagSum * 0x9c9b8 >> 0x14) + 0x1000U & 0x1fff];
-    *pXAdjust = INT_005e9e24 / 2 + ((nDeltaY - nDeltaX) * nPerspScale * 0x2d4 >> 0x14);
-    *pYAdjust = INT_005e9e28 / 2 - 0x20 + ((nBias * 0x109a08 + nDiagSum * -0x5a800 >> 10) * nPerspScale >> 0x14);
+    *pXAdjust = gnWindowWidth / 2 + ((nDeltaY - nDeltaX) * nPerspScale * 0x2d4 >> 0x14);
+    *pYAdjust = gnWindowHeight / 2 - 0x20 + ((nBias * 0x109a08 + nDiagSum * -0x5a800 >> 10) * nPerspScale >> 0x14);
 }
 
 // 1.14d mac: 002e1fcc
@@ -174,21 +174,21 @@ void OGL_PerspectiveScalePosition(int nX, int nY, int nAngle, int * pXAdjust, in
     int nDiagSum = nDeltaY + nDeltaX;
     int nLookupIdx = nDiagSum * 0x9c9b8 >> 0x14;
     int nPerspScale = gpPerspectiveTable[nLookupIdx + 0x1000U & 0x1fff];
-    *pXAdjust = INT_005e9e24 / 2 + ((nDeltaY - nDeltaX) * nPerspScale * 0x2d4 >> 0x14);
+    *pXAdjust = gnWindowWidth / 2 + ((nDeltaY - nDeltaX) * nPerspScale * 0x2d4 >> 0x14);
     nDeltaX = nDiagSum * -0x2d4 >> 1;
     nPerspScale = nPerspScale * nDeltaX >> 0x14;
-    *pYAdjust = INT_005e9e28 / 2 - 0x10 + nPerspScale;
-    INT_005eabe4 = nPerspScale - ((nDeltaX + 0x37400) * pLookupTable[nLookupIdx + 0x1080U & 0x1fff] >> 0x14);
+    *pYAdjust = gnWindowHeight / 2 - 0x10 + nPerspScale;
+    gnPerspectiveScale = nPerspScale - ((nDeltaX + 0x37400) * pLookupTable[nLookupIdx + 0x1080U & 0x1fff] >> 0x14);
     if (!bOrder) {
-      INT_005eabe4 = INT_005eabe4 * 0x466 >> 10;
+      gnPerspectiveScale = gnPerspectiveScale * 0x466 >> 10;
     } else {
-      INT_005eabe4 = INT_005eabe4 * 0x4cc >> 10;
+      gnPerspectiveScale = gnPerspectiveScale * 0x4cc >> 10;
     }
 }
 
 // 1.14d mac: 002e20bf
 void OGL_SetDefaultPerspectiveFactor() {
-    INT_005eabe4 = 0x100;
+    gnPerspectiveScale = 0x100;
 }
 
 } // namespace D2OpenGL::oglPerspective

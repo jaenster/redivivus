@@ -46,7 +46,7 @@ typedef BOOL (*fpRequiredUserAction)();
 #define D2_FREE_AT(p, szFile, nLine) Fog::Memory::FreeClientMemory((p), (szFile), (nLine), 0)
 #endif
 
-static float FLOAT_006d9108 = 400; D2_STATIC_GUARD(FLOAT_006d9108, "FLOAT_006d9108");
+static float gfFloat400 = 400; D2_STATIC_GUARD(gfFloat400, "gfFloat400");
 D2CutsceneDescStrc gdwSoundHeaderCacheIndex[8] = {
     {
         /* .nCutsceneId = */ 0x0,

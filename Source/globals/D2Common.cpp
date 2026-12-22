@@ -72,7 +72,7 @@ static D2MonSeqTxt gaMonSeqAnimData[14] = {
 } // namespace D2Common::Merc
 namespace D2Common::Merc {
 // 18 six-byte records at 007467b0 (sequence, mode, frame, dir, event).
-static D2MonSeqTxt DWORD_007467b0[18] = {
+static D2MonSeqTxt gaPlayerSeqJabBow[18] = {
     { 0x0, 0x7, 0x5, 0x0, 0x0 },
     { 0x0, 0x7, 0x6, 0x0, 0x3 },
     { 0x0, 0x7, 0x8, 0x0, 0x0 },
@@ -91,7 +91,7 @@ static D2MonSeqTxt DWORD_007467b0[18] = {
     { 0x0, 0x8, 0x9, 0x0, 0x1 },
     { 0x0, 0x8, 0xa, 0x0, 0x0 },
     { 0x0, 0x8, 0xd, 0x0, 0x0 }
-}; D2_STATIC_GUARD(DWORD_007467b0, "D2Common::Merc::DWORD_007467b0");
+}; D2_STATIC_GUARD(gaPlayerSeqJabBow, "D2Common::Merc::gaPlayerSeqJabBow");
 } // namespace D2Common::Merc
 
 // =============================================================================
@@ -2152,7 +2152,7 @@ D2MonSeqMonsterTbls gaPlayerSeqTblsJab[14] = {
         /* .nCounter2 = */ 0xd
     },
     {
-        /* .pMonSeqTxt = */ (D2MonSeqTxt*)&D2Common::Merc::DWORD_007467b0,
+        /* .pMonSeqTxt = */ (D2MonSeqTxt*)&D2Common::Merc::gaPlayerSeqJabBow,
         /* .nCounter1 = */ 0x12,
         /* .nCounter2 = */ 0x12
     },

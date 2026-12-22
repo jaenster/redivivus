@@ -14,7 +14,7 @@
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-uint64_t gqwDoubleOneOver65536 = 0x3ef0000000000000; D2_GLOBAL_GUARD(gqwDoubleOneOver65536, "DAT_00334b80"); // 1.14d mac: 00334b80
+uint64_t gqwDoubleOneOver65536 = 0x3ef0000000000000; D2_GLOBAL_GUARD(gqwDoubleOneOver65536, "gqwDoubleOneOver65536"); // 1.14d mac: 00334b80
 
 float FLOAT_ARRAY_00334be0[2] = { 0.0, 160 }; D2_GLOBAL_GUARD(FLOAT_ARRAY_00334be0, "FLOAT_ARRAY_00334be0");
 
@@ -47,7 +47,7 @@ int INT_ARRAY_ARRAY_00334be8[2][10] = {
 
 int INT_ARRAY_00334c70[6] = { 0x200, 0x800, 0x800, 0x100, 0x100, 0x40 }; D2_GLOBAL_GUARD(INT_ARRAY_00334c70, "INT_ARRAY_00334c70");
 
-uint64_t gqwDoubleTwoPow52 = 0x4330000000000000; D2_GLOBAL_GUARD(gqwDoubleTwoPow52, "DAT_00335278"); // 1.14d mac: 00335278
+uint64_t gqwDoubleTwoPow52 = 0x4330000000000000; D2_GLOBAL_GUARD(gqwDoubleTwoPow52, "gqwDoubleTwoPow52"); // 1.14d mac: 00335278
 
 #if !defined(_WIN32) && D2_MAC_CARBON
 #include "Source/D2OpenGL/Src/oglMac.h"
@@ -490,50 +490,50 @@ COGLAGPTexturesVtable COGLAGPTexturesVtable_003e28b8 = {
 
 
 
-void* PTR_PTR_003961e0 = (void*)&D2OpenGL::PTR_DAT_00397abc; D2_GLOBAL_GUARD(PTR_PTR_003961e0, "PTR_PTR_003961e0");
+void* gppDisplayDriver = (void*)&D2OpenGL::g_pDisplayDriver; D2_GLOBAL_GUARD(gppDisplayDriver, "gppDisplayDriver");
 
-void* PTR_LAB_003961ec = (void*)&D2OpenGL::MACCURSOR_HideDisplayCursor; D2_GLOBAL_GUARD(PTR_LAB_003961ec, "PTR_LAB_003961ec");
+void* gpfnHideDisplayCursor = (void*)&D2OpenGL::MACCURSOR_HideDisplayCursor; D2_GLOBAL_GUARD(gpfnHideDisplayCursor, "gpfnHideDisplayCursor");
 
-void* PTR_MACCURSOR_ShowDisplayCursor_003961f0 = (void*)&D2OpenGL::MACCURSOR_ShowDisplayCursor; D2_GLOBAL_GUARD(PTR_MACCURSOR_ShowDisplayCursor_003961f0, "PTR_MACCURSOR_ShowDisplayCursor_003961f0");
+void* gpfnShowDisplayCursor = (void*)&D2OpenGL::MACCURSOR_ShowDisplayCursor; D2_GLOBAL_GUARD(gpfnShowDisplayCursor, "gpfnShowDisplayCursor");
 
-void* PTR_LAB_003961f4 = (void*)&D2OpenGL::MACCURSOR_InitCursor; D2_GLOBAL_GUARD(PTR_LAB_003961f4, "PTR_LAB_003961f4");
+void* gpfnInitCursor = (void*)&D2OpenGL::MACCURSOR_InitCursor; D2_GLOBAL_GUARD(gpfnInitCursor, "gpfnInitCursor");
 
-void* PTR____stack_chk_guard_003961fc = (void*)&D2OpenGL::__stack_chk_guard; D2_GLOBAL_GUARD(PTR____stack_chk_guard_003961fc, "PTR____stack_chk_guard_003961fc");
+void* gpStackChkGuard = (void*)&D2OpenGL::__stack_chk_guard; D2_GLOBAL_GUARD(gpStackChkGuard, "gpStackChkGuard");
 
-BINKSNDSYSOPEN * PTR_BINK_OpenSoundManager_00396374 = (BINKSNDSYSOPEN*)&D2OpenGL::BinkOpenDirectSound; D2_GLOBAL_GUARD(PTR_BINK_OpenSoundManager_00396374, "PTR_BINK_OpenSoundManager_00396374");
+BINKSNDSYSOPEN * gpfnBinkOpenSoundManager = (BINKSNDSYSOPEN*)&D2OpenGL::BinkOpenDirectSound; D2_GLOBAL_GUARD(gpfnBinkOpenSoundManager, "gpfnBinkOpenSoundManager");
 
-BOOL * PTR_BOOL_00396380 = &BOOL_005c8a68; D2_GLOBAL_GUARD(PTR_BOOL_00396380, "PTR_BOOL_00396380");
+BOOL * gpbRectangleTextures = &gbRectangleTextures; D2_GLOBAL_GUARD(gpbRectangleTextures, "gpbRectangleTextures");
 
-D2GfxSettingsStrc * * PTR_PTR_00396384 = &gptGfxOptions; D2_GLOBAL_GUARD(PTR_PTR_00396384, "PTR_PTR_00396384");
+D2GfxSettingsStrc * * gpptGfxOptions = &gptGfxOptions; D2_GLOBAL_GUARD(gpptGfxOptions, "gpptGfxOptions");
 
-BOOL * PTR_BOOL_00396390 = &BOOL_005e9e30; D2_GLOBAL_GUARD(PTR_BOOL_00396390, "PTR_BOOL_00396390");
+BOOL * gpbSurfacePaused = &gbSurfacePaused; D2_GLOBAL_GUARD(gpbSurfacePaused, "gpbSurfacePaused");
 
-BOOL * PTR_BOOL_0039639c = &BOOL_005c8a64; D2_GLOBAL_GUARD(PTR_BOOL_0039639c, "PTR_BOOL_0039639c");
+BOOL * gpbAGPTextures = &gbAGPTextures; D2_GLOBAL_GUARD(gpbAGPTextures, "gpbAGPTextures");
 
-BYTE * * * PTR_PTR_003963a0 = &gptPalTables; D2_GLOBAL_GUARD(PTR_PTR_003963a0, "PTR_PTR_003963a0");
+BYTE * * * gpptPalTables = &gptPalTables; D2_GLOBAL_GUARD(gpptPalTables, "gpptPalTables");
 
-int * PTR_INT_003963a4 = &INT_005e9e24; D2_GLOBAL_GUARD(PTR_INT_003963a4, "PTR_INT_003963a4");
+int * gpnWindowWidth = &gnWindowWidth; D2_GLOBAL_GUARD(gpnWindowWidth, "gpnWindowWidth");
 
-int * PTR_INT_003963a8 = &INT_005e9e28; D2_GLOBAL_GUARD(PTR_INT_003963a8, "PTR_INT_003963a8");
+int * gpnWindowHeight = &gnWindowHeight; D2_GLOBAL_GUARD(gpnWindowHeight, "gpnWindowHeight");
 
-int * PTR_INT_003963ac = &INT_005eabe4; D2_GLOBAL_GUARD(PTR_INT_003963ac, "PTR_INT_003963ac");
+int * gpnPerspectiveScale = &gnPerspectiveScale; D2_GLOBAL_GUARD(gpnPerspectiveScale, "gpnPerspectiveScale");
 
-CD2Textures * * PTR_PTR_003963b0 = &gpTextures; D2_GLOBAL_GUARD(PTR_PTR_003963b0, "PTR_PTR_003963b0");
+CD2Textures * * gppTextures = &gpTextures; D2_GLOBAL_GUARD(gppTextures, "gppTextures");
 
 // =============================================================================
 // Initialized scalars
 // =============================================================================
 
-uint32_t gdwFloatOneOver256 = 0x3b800000; D2_GLOBAL_GUARD(gdwFloatOneOver256, "DAT_00326eac"); // 1.14d mac: 00326eac
-uint32_t gdwFloat80 = 0x42a00000; D2_GLOBAL_GUARD(gdwFloat80, "DAT_0032718c"); // 1.14d mac: 0032718c
-uint32_t gdwFloatOne = 0x3f800000; D2_GLOBAL_GUARD(gdwFloatOne, "DAT_00327b60"); // 1.14d mac: 00327b60
-uint32_t gdwFloatHalf = 0x3f000000; D2_GLOBAL_GUARD(gdwFloatHalf, "DAT_00327b64"); // 1.14d mac: 00327b64
+uint32_t gdwFloatOneOver256 = 0x3b800000; D2_GLOBAL_GUARD(gdwFloatOneOver256, "gdwFloatOneOver256"); // 1.14d mac: 00326eac
+uint32_t gdwFloat80 = 0x42a00000; D2_GLOBAL_GUARD(gdwFloat80, "gdwFloat80"); // 1.14d mac: 0032718c
+uint32_t gdwFloatOne = 0x3f800000; D2_GLOBAL_GUARD(gdwFloatOne, "gdwFloatOne"); // 1.14d mac: 00327b60
+uint32_t gdwFloatHalf = 0x3f000000; D2_GLOBAL_GUARD(gdwFloatHalf, "gdwFloatHalf"); // 1.14d mac: 00327b64
 float gfConst128 = 128; D2_GLOBAL_GUARD(gfConst128, "gfConst128");
-uint32_t gdwFloat256 = 0x43800000; D2_GLOBAL_GUARD(gdwFloat256, "DAT_00334b68"); // 1.14d mac: 00334b68
-uint32_t gdwFloat10 = 0x41200000; D2_GLOBAL_GUARD(gdwFloat10, "DAT_00334b6c"); // 1.14d mac: 00334b6c
-uint32_t gdwFloat160 = 0x43200000; D2_GLOBAL_GUARD(gdwFloat160, "DAT_00334bd0"); // 1.14d mac: 00334bd0
-uint32_t gdwFloatMinus160 = -0x3ce00000; D2_GLOBAL_GUARD(gdwFloatMinus160, "DAT_00334bd4"); // 1.14d mac: 00334bd4
-uint32_t gdwFloat47 = 0x423c0000; D2_GLOBAL_GUARD(gdwFloat47, "DAT_00334bd8"); // 1.14d mac: 00334bd8
+uint32_t gdwFloat256 = 0x43800000; D2_GLOBAL_GUARD(gdwFloat256, "gdwFloat256"); // 1.14d mac: 00334b68
+uint32_t gdwFloat10 = 0x41200000; D2_GLOBAL_GUARD(gdwFloat10, "gdwFloat10"); // 1.14d mac: 00334b6c
+uint32_t gdwFloat160 = 0x43200000; D2_GLOBAL_GUARD(gdwFloat160, "gdwFloat160"); // 1.14d mac: 00334bd0
+uint32_t gdwFloatMinus160 = -0x3ce00000; D2_GLOBAL_GUARD(gdwFloatMinus160, "gdwFloatMinus160"); // 1.14d mac: 00334bd4
+uint32_t gdwFloat47 = 0x423c0000; D2_GLOBAL_GUARD(gdwFloat47, "gdwFloat47"); // 1.14d mac: 00334bd8
 int INT_ARRAY_ARRAY_00334be8_0__1_[2][10] = {}; D2_GLOBAL_GUARD(INT_ARRAY_ARRAY_00334be8_0__1_, "INT_ARRAY_ARRAY_00334be8_0__1_");
 int INT_ARRAY_ARRAY_00334be8_1__0_[2][10] = {}; D2_GLOBAL_GUARD(INT_ARRAY_ARRAY_00334be8_1__0_, "INT_ARRAY_ARRAY_00334be8_1__0_");
 int INT_ARRAY_ARRAY_00334be8_1__1_[2][10] = {}; D2_GLOBAL_GUARD(INT_ARRAY_ARRAY_00334be8_1__1_, "INT_ARRAY_ARRAY_00334be8_1__1_");

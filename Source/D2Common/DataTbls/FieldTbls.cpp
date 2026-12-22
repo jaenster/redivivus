@@ -198,8 +198,8 @@ BOOL __stdcall TracePathCheckCollision(POINT * pPoint, D2RoomStrc * pRoom, int32
       return 0;
     }
 
-    eCollisionFlags eCollisionFlag_00 = (eCollisionFlags)eCollisionFlag;
-    eCollisionFlags eCollisionResult = Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, eCollisionFlag_00);
+    eCollisionFlags eFlags = (eCollisionFlags)eCollisionFlag;
+    eCollisionFlags eCollisionResult = Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, eFlags);
     if (eCollisionResult != COLLIDE_NONE) {
       return 1;
     }
@@ -210,7 +210,7 @@ BOOL __stdcall TracePathCheckCollision(POINT * pPoint, D2RoomStrc * pRoom, int32
         return 0;
       }
 
-      eCollisionResult = Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, eCollisionFlag_00);
+      eCollisionResult = Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, eFlags);
       if (eCollisionResult != COLLIDE_NONE) {
         break;
       }

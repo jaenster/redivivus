@@ -192,7 +192,7 @@ static void sPopulateGridCoordIndices(D2DrlgCoordIndexCtxStrc * pnFloodFillConte
         if (!(nCellFlags & 0x10000000)) {
           pnFloodFillContext->nCoordIndex++;
           pnFloodFillContext->dwCoordFlags = pnFloodFillContext->nCoordIndex & 0xfffffffU | 0x10000000;
-          nCellFlags = DrlgGrid::GetGridFlags(pnFloodFillContext->nCallerArg10, nGridX, nGridY);
+          nCellFlags = DrlgGrid::GetGridFlags(pnFloodFillContext->pFloorFlagsGrid, nGridX, nGridY);
           if ((nCellFlags & 0x1e0ff00) == 0x1e00000 || nCellFlags & 0x80000000) {
             pnFloodFillContext->dwCoordFlags |= 0x20000000;
           }
@@ -618,7 +618,7 @@ void __fastcall BuildRoomCoordList(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * nOri
     sCoordCtx.pOrientGrid = nOrientGridFlags;
     sCoordCtx.pRoomEx = pRoomEx;
     sCoordCtx.nReserved0C = pGrid;
-    sCoordCtx.nCallerArg10 = nFloorGridFlags;
+    sCoordCtx.pFloorFlagsGrid = nFloorGridFlags;
     sCoordCtx.pFloorGrid = &sLocalGrid;
     sCoordCtx.nCoordIndex = nCoordCount;
     sPopulateGridCoordIndices(&sCoordCtx);

@@ -84,9 +84,9 @@ void SetOption(int nOption, intptr_t nValue);
 }
 using D2gfx::D2GFX::SetOption;
 // 1.14d mac: 002b4b72
-int D2GFX_SwitchModule(int nVideoMode, int bFullScreen, int nStage);
+int D2GFX_SwitchModule(int nVideoMode, int bWindowed, int nStage);
 // 1.14d mac: 002b4d60
-// The display state D2gfx is in: 1 full screen, 0 windowed.
+// The display state D2gfx is in: 1 windowed, 0 full screen.
 int MacIsWindowed(void);
 // 1.14d mac: 002b5c1c
 Boolean MacIsFullscreen(void);
@@ -101,7 +101,7 @@ void MACGFX_EnumerateDisplayModes(int* pnDisplayModule, int* pnOption4, int* pnO
                                   MacDisplayMode* pOption2, MacDisplayMode* pOption3);
 namespace D2Client::GAME::Rendering {
 // 1.14d mac: 0005e6ac
-void CLIENT_SetRendererMode(int nVideoMode, int bFullScreen);
+void CLIENT_SetRendererMode(int nVideoMode, int bWindowed);
 }
 using D2Client::GAME::Rendering::CLIENT_SetRendererMode;
 // 1.14d mac: 0004d278
@@ -116,7 +116,7 @@ void SetKeepTempFile(void);
 // bytes); only the bytes the shell uses are laid out.
 struct MacDisplayState {
     uint8_t unk00[8];
-    bool bFullScreen;
+    bool bWindowed;
     uint8_t unk09;
     uint8_t b0A;
     uint8_t b0B;
@@ -162,7 +162,7 @@ void MAC_ResetVideoSettingsAndExit(void) {
     exit(1);
 }
 
-int MAC_SetWindowed(Boolean bFullScreen);
+int MAC_SetWindowed(Boolean bWindowed);
 void MAC_ApplyDisplayModuleSettings(void);
 
 // 1.14d mac: 0019c953
@@ -173,24 +173,24 @@ void MAC_OnWindowZoom(void) {
 // 1.14d mac: 0019c96e
 // Switches D2gfx between windowed and full screen, unless it is already there; without a
 // renderer only the flag is recorded. Waits for the renderer to go idle first.
-int MAC_SetWindowed(Boolean bFullScreen) {
+int MAC_SetWindowed(Boolean bWindowed) {
     int nRendererMode = GetRendererMode();
     int nState = MacIsWindowed();
     if (!nRendererMode) {
-        if (bFullScreen) {
+        if (bWindowed) {
             g_tMacDisplayState.b0A = 0;
             g_tMacDisplayState.b0B = 0;
             g_tMacDisplayState.b0C = 0;
             g_tMacDisplayState.b0D = 0;
-            g_tMacDisplayState.bFullScreen = true;
+            g_tMacDisplayState.bWindowed = true;
         } else {
-            g_tMacDisplayState.bFullScreen = false;
+            g_tMacDisplayState.bWindowed = false;
         }
         return 1;
     }
-    if (bFullScreen && nState == 1)
+    if (bWindowed && nState == 1)
         return 1;
-    if (!bFullScreen && nState == 0)
+    if (!bWindowed && nState == 0)
         return 1;
     if (!s_bSkipRendererIdleWait) {
         int bBusy = 0;
@@ -201,7 +201,7 @@ int MAC_SetWindowed(Boolean bFullScreen) {
             pthread_yield_np();
         } while (bBusy);
     }
-    if (bFullScreen) {
+    if (bWindowed) {
         int nVideoMode = g_nMacVideoMode;
         if (!D2GFX_SwitchModule(nVideoMode, 1, 1))
             MAC_ResetVideoSettingsAndExit();
@@ -210,7 +210,7 @@ int MAC_SetWindowed(Boolean bFullScreen) {
         g_tMacDisplayState.b0B = 1;
         g_tMacDisplayState.b0C = 0;
         g_tMacDisplayState.b0D = 0;
-        g_tMacDisplayState.bFullScreen = 1;
+        g_tMacDisplayState.bWindowed = 1;
         MAC_ApplyDisplayModuleSettings();
         if (!D2GFX_SwitchModule(nVideoMode, 1, 2))
             MAC_ResetVideoSettingsAndExit();
@@ -225,7 +225,7 @@ int MAC_SetWindowed(Boolean bFullScreen) {
         g_tMacDisplayState.b0B = 1;
         g_tMacDisplayState.b0C = 0;
         g_tMacDisplayState.b0D = 0;
-        g_tMacDisplayState.bFullScreen = 0;
+        g_tMacDisplayState.bWindowed = 0;
         MAC_ApplyDisplayModuleSettings();
         if (!D2GFX_SwitchModule(g_nMacVideoMode, 0, 2))
             MAC_ResetVideoSettingsAndExit();
@@ -236,9 +236,9 @@ int MAC_SetWindowed(Boolean bFullScreen) {
 
 // 1.14d mac: 0019cb40
 // Flags g_bMacDisplayMismatch when D2gfx is not in the display state asked for.
-Boolean MAC_CheckWindowed(Boolean bFullScreen) {
+Boolean MAC_CheckWindowed(Boolean bWindowed) {
     int nState = MacIsWindowed();
-    if (bFullScreen) {
+    if (bWindowed) {
         if (nState == 1)
             return 1;
     } else if (nState == 0) {

@@ -91,7 +91,7 @@ typedef D2WardenModuleObjectStrc * (__fastcall *pfnWardenCreateInterface)(::Ward
 #endif
 
 static eD2ArenaFlags CLIENT_ArenaFlags = ARENAFLAG_ClientUpdate; D2_STATIC_GUARD(CLIENT_ArenaFlags, "CLIENT_ArenaFlags");
-static eD2PlayerClassIDDWORD eD2PlayerClassIDDWORD_00712f00 = CLASS_SORCERESS; D2_STATIC_GUARD(eD2PlayerClassIDDWORD_00712f00, "eD2PlayerClassIDDWORD_00712f00");
+static eD2PlayerClassIDDWORD geDefaultCharClass = CLASS_SORCERESS; D2_STATIC_GUARD(geDefaultCharClass, "geDefaultCharClass");
 static uint8_t aQuestAvailabilityPacket[37] = {}; D2_STATIC_GUARD(aQuestAvailabilityPacket, "aQuestAvailabilityPacket");
 static uint32_t gdwWarpFadeExpireTime = 0; D2_STATIC_GUARD(gdwWarpFadeExpireTime, "gdwWarpFadeExpireTime");
 
@@ -885,13 +885,13 @@ int Unknown3() {
 // Provenance: only writer of 0x00712f00, paired with the getter's only read; sole caller PlayerClassId.
 // 1.14d mac: 0006c29b
 void __fastcall SetDefaultCharClass(eD2PlayerClassIDDWORD dwValue) {
-    eD2PlayerClassIDDWORD_00712f00 = dwValue;
+    geDefaultCharClass = dwValue;
 }
 
 // Returns the default player class ID stored in global _eD2PlayerClassID_00712f00, used when creating a new character without an explicit class selection.
 // 1.14d mac: 0006c2af
 eD2PlayerClassIDDWORD __stdcall GetDefaultCharClass() {
-    return eD2PlayerClassIDDWORD_00712f00;
+    return geDefaultCharClass;
 }
 
 // Returns 1 if arena mode is active (bit 8 of CLIENT_ArenaFlags is set), indicating the game session is running in arena/PvP mode.

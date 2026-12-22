@@ -140,7 +140,7 @@ void MACGFX_EnumerateDisplayModes(int* pnDisplayModule, int* pnOption4, int* pnO
 // bytes); only the bytes the shell uses are laid out.
 struct MacDisplayState {
     uint8_t unk00[8];
-    bool bFullScreen;
+    bool bWindowed;
     uint8_t unk09;
     uint8_t b0A;
     uint8_t b0B;
@@ -404,7 +404,7 @@ static char s_szCmdLine[1024];
 const char* gApplicationModeCommandLineArgumentArray[6] = {"modstate0", "client", "server", "multiplayer", "launcher", "expand"};
 
 // 1.14d mac: 0019cc81
-Boolean MAC_InitDisplay(int nOption0, int nFullScreen);
+Boolean MAC_InitDisplay(int nOption0, int nUnused);
 
 // 1.14d mac: 0019ae9c
 // Builds the command line (the process's own, else the one saved in the registry, plus
@@ -451,7 +451,7 @@ int MAC_ParseCommandLineAndRun(int nInstance, int nUnused1, int nUnused2, int nU
     InitD2IniAndIgnorelist((D2IniConfigStrc*)&g_tMacDisplayState, szCmdLine);
     MACGFX_EnumerateDisplayModes(NULL, NULL, NULL, &nOption0, NULL, NULL);
     int nResult = 0;
-    if (MAC_InitDisplay(nOption0, g_tMacDisplayState.bFullScreen)) {
+    if (MAC_InitDisplay(nOption0, g_tMacDisplayState.bWindowed)) {
         nResult = ApplicationMain((void*)nInstance, (D2IniConfigStrc*)&g_tMacDisplayState, nMode);
     }
     return nResult;

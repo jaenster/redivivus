@@ -282,9 +282,9 @@ static void HuffRebalance(HuffTree* pTree, HuffNode* pStart, bool bExplicitFirst
             if (pCursorParentChild == pCursor) {
                 pCursor->pParent->pChild = pNode;
             }
-            HuffNode* pTemp = pNode->pParent;
+            HuffNode* pOldParent = pNode->pParent;
             pNode->pParent = pCursor->pParent;
-            pCursor->pParent = pTemp;
+            pCursor->pParent = pOldParent;
             pTree->nRevision++;
         }
     }
@@ -340,9 +340,9 @@ void HUFFMAN_InsertNewSymbol(HuffTree* pTree, int nSymbol) {
                 if (pCursorParentChild == pCursor) {
                     pCursor->pParent->pChild = pCursorNode;
                 }
-                HuffNode* pTemp = pCursorNode->pParent;
+                HuffNode* pOldParent = pCursorNode->pParent;
                 pCursorNode->pParent = pCursor->pParent;
-                pCursor->pParent = pTemp;
+                pCursor->pParent = pOldParent;
                 pTree->nRevision++;
             }
             pCursorNode = pCursorNode->pParent;
@@ -711,23 +711,23 @@ BOOL SCompDecompress(uint8_t* pDst, uint32_t* pnDstSize, uint8_t* pSrc, uint32_t
     }
     uint32_t nSrcSize = nSrcSizeIn - 1;
     int32_t bShared = 0;
-    uint8_t* pTemp = NULL;
+    uint8_t* pTempBuffer = NULL;
     if (nMethods > 1 ||
         (pSrcCur < pDst + nSrcSize && nMethods != 0 && pDst < pSrc + nSrcSizeIn)) {
-        pTemp = (uint8_t*)AllocDecompressBuffer(nSize, &bShared);
+        pTempBuffer = (uint8_t*)AllocDecompressBuffer(nSize, &bShared);
     }
     for (int i = 4; i >= 0; i--) {
         if ((g_atSCompMethods[i].dwFlag & dwMethodFlags) != 0) {
             nMethods--;
             uint8_t* pTarget = pDst;
             if ((nMethods & 1) != 0) {
-                pTarget = pTemp;
+                pTarget = pTempBuffer;
             }
             uint8_t* pStage = pTarget;
             // never decode into a buffer the source overlaps
             if (pSrcCur < pTarget + nSrcSize && pTarget < pSrcCur + nSrcSize) {
-                pStage = pTemp;
-                if (pTemp < pTarget + nSrcSize && pTarget < pTemp + nSrcSize) {
+                pStage = pTempBuffer;
+                if (pTempBuffer < pTarget + nSrcSize && pTarget < pTempBuffer + nSrcSize) {
                     pStage = pDst;
                 }
             }
@@ -741,7 +741,7 @@ BOOL SCompDecompress(uint8_t* pDst, uint32_t* pnDstSize, uint8_t* pSrc, uint32_t
         memmove(pDst, pSrcCur, nSrcSize);
     }
     *pnDstSize = nSrcSize;
-    ReleaseTempBuffer(pTemp, bShared);
+    ReleaseTempBuffer(pTempBuffer, bShared);
     return 1;
 }
 

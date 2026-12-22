@@ -448,20 +448,20 @@ static int32_t __stdcall sBoundnigBoxAdaptBoundingBoxToGrid(D2RoomStrc * pRoom, 
 // The two stack locals at -0x38 and -0x28 are ONE D2BoundingBoxStrc[3]. sBoundnigBoxAdaptBoundingBoxToGrid (0064cdf0) writes up to 3 sub-boxes through the pointer it is handed and the loop here walks elements 1..n-1 from it; naming only the first two elements made the callee's third write land on whatever local the compiler put next, which smashed pCollisionGrid with a tile coordinate.
 // 1.14d mac: 001363f6
 int16_t __fastcall CheckCollisionBoundingBox(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
-    D2BoundingBoxStrc* pBoundingBox_00;
+    D2BoundingBoxStrc* pSplitBox;
     int nBboxRemaining;
     D2BoundingBoxStrc aBboxSplit[3];
-    D2RoomStrc* pRoom_00 = DungeonFindRoomGame(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
-    if (!pRoom_00) {
+    D2RoomStrc* pBetterRoom = DungeonFindRoomGame(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
+    if (!pBetterRoom) {
       return 0x27;
     }
 
-    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom_00);
+    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom);
     if (!pCollisionGrid) {
       return 0x27;
     }
 
-    int32_t nBboxCount = sBoundnigBoxAdaptBoundingBoxToGrid(pRoom_00, aBboxSplit, pBoundingBox);
+    int32_t nBboxCount = sBoundnigBoxAdaptBoundingBoxToGrid(pBetterRoom, aBboxSplit, pBoundingBox);
     if (nBboxCount <= 0) {
       return 0x27;
     }
@@ -469,12 +469,12 @@ int16_t __fastcall CheckCollisionBoundingBox(D2RoomStrc * pRoom, D2BoundingBoxSt
     short int eCollisionAccum = sCheckCollisionBoundingBox(pCollisionGrid, aBboxSplit, (eCollisionFlags)eCollisionFlag);
     if (nBboxCount > 1) {
       uint16_t eCollisionResult;
-      pBoundingBox_00 = &aBboxSplit[1];
+      pSplitBox = &aBboxSplit[1];
       nBboxRemaining = nBboxCount - 1;
       do {
-        eCollisionResult = CheckCollisionBoundingBox(pRoom_00, pBoundingBox_00, eCollisionFlag);
+        eCollisionResult = CheckCollisionBoundingBox(pBetterRoom, pSplitBox, eCollisionFlag);
         eCollisionAccum |= eCollisionResult;
-        pBoundingBox_00++;
+        pSplitBox++;
         nBboxRemaining--;
       } while (nBboxRemaining);
     }
@@ -1467,12 +1467,12 @@ void __stdcall AddCollisionWidth(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2
 // Applies eCollisionFlag to the collision grid at (nX,nY) using the shape specified by nType (eD2CollisionShapeType). Small shapes use sAddCollisionCross; big shapes use sAddCollisionBoundingBox1. For unit/pet presence patterns also adds a secondary COLLIDE_UNIT_RELATED or COLLIDE_PET flag via AddCollision_Internal. Dispatches on COLLISION_PATTERN_* enum cases.
 // 1.14d mac: 001370c0
 void __stdcall AddCollisionType(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag) {
-    eCollisionFlags eCollisionFlag_00 = (eCollisionFlags)eCollisionFlag;
+    eCollisionFlags eFlags = (eCollisionFlags)eCollisionFlag;
     switch (nType) {
       case COLLISION_PATTERN_NONE:
         return;
       case COLLISION_PATTERN_SMALL_UNIT_PRESENCE:
-        sAddCollisionCross(pRoom, nX, nY, eCollisionFlag_00);
+        sAddCollisionCross(pRoom, nX, nY, eFlags);
       if (eCollisionFlag) {
         sCollisnSetCellMask(pRoom, nX, nY, COLLIDE_UNIT_RELATED);
         return;
@@ -1488,7 +1488,7 @@ void __stdcall AddCollisionType(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2C
 
       break;
       case COLLISION_PATTERN_SMALL_PET_PRESENCE:
-        sAddCollisionCross(pRoom, nX, nY, eCollisionFlag_00);
+        sAddCollisionCross(pRoom, nX, nY, eFlags);
       if (eCollisionFlag) {
         sCollisnSetCellMask(pRoom, nX, nY, COLLIDE_PET);
         return;
@@ -1504,7 +1504,7 @@ void __stdcall AddCollisionType(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2C
 
       break;
       case COLLISION_PATTERN_SMALL_NO_PRESENCE:
-        sAddCollisionCross(pRoom, nX, nY, eCollisionFlag_00);
+        sAddCollisionCross(pRoom, nX, nY, eFlags);
       break;
       default:
         break;

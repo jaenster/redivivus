@@ -2165,9 +2165,9 @@ void __fastcall InitKeyConfigUI(int32_t nFadeInDuration, int32_t nHoldDuration, 
 void StaticInitUnknown1() {
     // Static local variables (originally global data)
     static int gnStaticInitDivisor = 0x1; D2_STATIC_GUARD(gnStaticInitDivisor, "D2Client::UI::CmdTbl::StaticInitUnknown1::gnStaticInitDivisor");
-    static int INT_007a6b0c; D2_STATIC_GUARD_BSS(INT_007a6b0c, "D2Client::UI::CmdTbl::StaticInitUnknown1::INT_007a6b0c");
+    static int gnStaticInitQuotient; D2_STATIC_GUARD_BSS(gnStaticInitQuotient, "D2Client::UI::CmdTbl::StaticInitUnknown1::gnStaticInitQuotient");
 
-    INT_007a6b0c = (int)(1000 / gnStaticInitDivisor);
+    gnStaticInitQuotient = (int)(1000 / gnStaticInitDivisor);
 }
 
 void StaticInitGwKeyNameBuffer() {

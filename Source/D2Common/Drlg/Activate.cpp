@@ -343,13 +343,13 @@ static inline void DrlgRoomExRunDeactivationHandlerInline(D2RoomExStrc * pRoomEx
 void __fastcall DrlgRoomExPropagateDecRefCount(D2RoomExStrc * pRoomEx, uint8_t nPriority) {
     int nIndex;
     for (nIndex = 0; nIndex < pRoomEx->nDrlgRoomsExNearCount; nIndex++) {
-      D2RoomExStrc* pRoomEx_00;
-      pRoomEx_00 = pRoomEx->ppDrlgRoomsExNear[nIndex];
-      if (pRoomEx_00) {
-        pRoomEx_00->awRoomsInList[nPriority]--;
-        DrlgRoomExRunDeactivationHandlerInline(pRoomEx_00, nPriority);
+      D2RoomExStrc* pNearRoomEx;
+      pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[nIndex];
+      if (pNearRoomEx) {
+        pNearRoomEx->awRoomsInList[nPriority]--;
+        DrlgRoomExRunDeactivationHandlerInline(pNearRoomEx, nPriority);
         if (nPriority < 3) {
-          DrlgRoomExPropagateDecRefCount(pRoomEx_00, nPriority + 1);
+          DrlgRoomExPropagateDecRefCount(pNearRoomEx, nPriority + 1);
         }
       }
     }
@@ -371,12 +371,12 @@ void __fastcall AddRoomDataPrepare(D2DrlgStrc * pDrlg, int32_t eLevelId, int32_t
       pRoomExCache = 0;
     }
 
-    D2RoomExStrc* pRoomEx_00 = Drlg::GetRoomOfCoords(nX, nY, pDrlg, pRoomExCache, pDrlgLevel);
-    if (pRoomEx_00->awRoomsInList[1]) {
+    D2RoomExStrc* pFoundRoomEx = Drlg::GetRoomOfCoords(nX, nY, pDrlg, pRoomExCache, pDrlgLevel);
+    if (pFoundRoomEx->awRoomsInList[1]) {
       return;
     }
 
-    sAddRoomDataActual(pRoomEx_00, 1);
+    sAddRoomDataActual(pFoundRoomEx, 1);
 }
 
 // Removes room data for a RoomEx at given level/coordinates. Finds the RoomEx via GetRoomOfCoords, decrements its init ref count, recalculates priority, and propagates decrements to near rooms. Called by RemoveRoomData.

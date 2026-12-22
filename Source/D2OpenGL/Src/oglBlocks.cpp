@@ -74,9 +74,9 @@ typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
 // 1.14d mac: 00552590
-uint8_t * gpWallBlockBuffer = 0; D2_GLOBAL_GUARD(gpWallBlockBuffer, "DAT_00552590");
+uint8_t * gpWallBlockBuffer = 0; D2_GLOBAL_GUARD(gpWallBlockBuffer, "gpWallBlockBuffer");
 // 1.14d mac: 00552598
-BYTE * gpGroundTileBuffer = 0; D2_GLOBAL_GUARD(gpGroundTileBuffer, "PTR_00552598");
+BYTE * gpGroundTileBuffer = 0; D2_GLOBAL_GUARD(gpGroundTileBuffer, "gpGroundTileBuffer");
 
 namespace D2OpenGL::oglBlocks {
 
@@ -143,7 +143,7 @@ BOOL OGL_PrepareGroundTileTexture(D2TileLibraryEntryStrc * pTile) {
     }
 
     if (!nTextureId) {
-      if (BOOL_005c8a64) {
+      if (gbAGPTextures) {
         OGL_DecodeGroundTileBlocks(pTile, gpGroundTileBuffer, 0xa0);
         gpTextures->vptr->CreateTexture(gpTextures, gpGroundTileBuffer, 0xa0, 0x50, 1, pTile, 0, 0);
       } else {
@@ -312,17 +312,17 @@ void __fastcall OGL_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
       return;
     }
 
-    int nTextureId = 0;
+    int nSubTile = 0;
     do {
-      int nTextureId_00;
-      nTextureId_00 = (int)pTile->pSubTiles[nTextureId].nTextureCacheIndex;
-      if (0 < nTextureId_00) {
-        CD2Textures::CD2TEXTURES_ReleaseById(gpTextures, nTextureId_00);
+      int nTextureId;
+      nTextureId = (int)pTile->pSubTiles[nSubTile].nTextureCacheIndex;
+      if (0 < nTextureId) {
+        CD2Textures::CD2TEXTURES_ReleaseById(gpTextures, nTextureId);
         nSubTiles = pTile->nSubTiles;
       }
 
-      nTextureId++;
-    } while (nTextureId < nSubTiles);
+      nSubTile++;
+    } while (nSubTile < nSubTiles);
 }
 
 } // namespace D2OpenGL::oglBlocks

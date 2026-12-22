@@ -69,21 +69,21 @@ void __stdcall SizeMiniMapToScreen(int32_t nWidth, int32_t nHeight, int32_t * pX
 void __stdcall OrthToIsoCoordsDiv32(int32_t nX, int32_t nY, int32_t * pX, int32_t * pY) {
     *pX = nY * 2 + nX;
     *pY = nY * 2 - nX;
-    int nTmp = *pX;
-    if (nTmp < 0) {
-      nTmp = nTmp / 32 - 1;
+    int nIsoCoord = *pX;
+    if (nIsoCoord < 0) {
+      nIsoCoord = nIsoCoord / 32 - 1;
     } else {
-      nTmp = nTmp / 32;
+      nIsoCoord = nIsoCoord / 32;
     }
 
-    *pX = nTmp;
-    nTmp = *pY;
-    if (nTmp < 0) {
-      *pY = nTmp / 32 - 1;
+    *pX = nIsoCoord;
+    nIsoCoord = *pY;
+    if (nIsoCoord < 0) {
+      *pY = nIsoCoord / 32 - 1;
       return;
     }
 
-    *pY = nTmp / 32;
+    *pY = nIsoCoord / 32;
 }
 
 void __stdcall SizeMapToScreen(int32_t nWidth, int32_t nHeight, int32_t * pX, int32_t * pY) {

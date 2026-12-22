@@ -81,8 +81,8 @@ using namespace D2OpenGL::MacDisplayDevice;
 void OGL_DrawString(int nX, int nY, char * szFormat, char * va) {
     uint8_t abUnicode[1024];
     char szBuffer[512];
-    uint8_t* pStackGuard = (uint8_t*)PTR____stack_chk_guard_003961fc;
-    int nStackGuard = *(int*)PTR____stack_chk_guard_003961fc;
+    uint8_t* pStackGuard = (uint8_t*)gpStackChkGuard;
+    int nStackGuard = *(int*)gpStackChkGuard;
 #if !defined(_WIN32) && (defined(__x86_64__) || (defined(__aarch64__) && !defined(__APPLE__)))
     // The SysV x86-64 va_list is an array of one record, and arm64 Linux's a record: the char *
     // the caller passes (D2gfxRenderer.cpp DrawString) is that record's address, copy it back.
