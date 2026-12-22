@@ -43,7 +43,7 @@ static const int s_anTargetHeight[MACGFX_TARGET_COUNT] = {480, 600};
 
 // The mode the target has selected, or else the first one rated 3 or 4 for it; NULL when
 // there is none.
-static MacDisplayMode* FUN_002b64d5(int nTarget);
+static MacDisplayMode* FindDisplayMode(int nTarget);
 
 // 1.14d mac: 002b652b
 // The qsort comparator: area, then refresh rate, then the flag bit.
@@ -181,7 +181,7 @@ void MACGFX_EnumerateDisplayModes(int* pnDisplayModule, int* pnOption4, int* pnO
     }
     if (pMode640x480 != 0) {
         MacDisplayMode tDefault = {0, 640, 480, 0, {0, 0}, {0, 0}};
-        MacDisplayMode* pFound = FUN_002b64d5(0);
+        MacDisplayMode* pFound = FindDisplayMode(0);
         MacDisplayMode* pUse = pFound != 0 ? pFound : &tDefault;
         pMode640x480->bIOFlag800 = pUse->bIOFlag800;
         pMode640x480->nWidth = pUse->nWidth;
@@ -190,7 +190,7 @@ void MACGFX_EnumerateDisplayModes(int* pnDisplayModule, int* pnOption4, int* pnO
     }
     if (pMode800x600 != 0) {
         MacDisplayMode tDefault = {0, 800, 600, 0, {0, 0}, {0, 0}};
-        MacDisplayMode* pFound = FUN_002b64d5(1);
+        MacDisplayMode* pFound = FindDisplayMode(1);
         MacDisplayMode* pUse = pFound != 0 ? pFound : &tDefault;
         pMode800x600->bIOFlag800 = pUse->bIOFlag800;
         pMode800x600->nWidth = pUse->nWidth;
@@ -200,7 +200,7 @@ void MACGFX_EnumerateDisplayModes(int* pnDisplayModule, int* pnOption4, int* pnO
 }
 
 // 1.14d mac: 002b64d5
-static MacDisplayMode* FUN_002b64d5(int nTarget) {
+static MacDisplayMode* FindDisplayMode(int nTarget) {
     for (int i = 0; i < MACGFX_MODE_COUNT; i++) {
         if (s_atModes[i].abSelected[nTarget] != 0) {
             return &s_atModes[i];

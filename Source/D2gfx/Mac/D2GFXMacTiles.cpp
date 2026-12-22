@@ -66,7 +66,7 @@ static inline bool MacTileInBounds(const MacClipBounds* pBounds, int nTop, int n
 
 // 1.14d mac: 002b1a44
 // A 15-row uncompressed floor block through a remap table.
-void FUN_002b1a44(const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap) {
+void DrawRawBlockShaded(const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap) {
     MacSurface* pSurface = &g_tSurface;
     int* pnDest = g_anTileRowDest;
     int* pnSrc = g_anTileRowSrc;
@@ -90,7 +90,7 @@ void FUN_002b1a44(const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap) {
 // 1.14d mac: 002b1ca9
 // A 15-row uncompressed floor block lit per pixel: each pixel goes through the shade table
 // with a light value from the grid, the light coordinates stepped per row.
-void FUN_002b1ca9(const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY, int nLightYStep) {
+void DrawRawBlockLit(const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY, int nLightYStep) {
     MacSurface* pSurface = &g_tSurface;
     int* pnDest = g_anTileRowDest;
     int* pnSrc = g_anTileRowSrc;
@@ -118,7 +118,7 @@ void FUN_002b1ca9(const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXS
 
 // 1.14d mac: 002b224c
 // A run-length block through a remap table.
-void FUN_002b224c(const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap, int nRows) {
+void DrawRunBlockShaded(const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap, int nRows) {
     do {
         uint8_t* pDst = pDest;
         if (nRows == 0) {
@@ -208,7 +208,7 @@ void FUN_002b224c(const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap, in
 // 1.14d mac: 002b24c4
 // A run-length block lit per pixel; the light coordinates are stepped per row and shifted
 // down before they index the grid.
-void FUN_002b24c4(const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY, int nLightYStep,
+void DrawRunBlockLit(const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY, int nLightYStep,
                   int nRows, uint8_t nShift) {
     int nRowsLeft = nRows;
     if (nRows != 0) {
@@ -306,7 +306,7 @@ void FUN_002b24c4(const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXS
 // 1.14d mac: 002b2a08
 // A run-length block through a remap table, every run clipped against the clip rectangle;
 // stops once a row passes the bottom edge.
-void FUN_002b2a08(int nX, int nY, const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap, int nRows) {
+void DrawRunBlockShadedClipped(int nX, int nY, const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap, int nRows) {
     if (0 < nRows) {
         int nRow = 0;
         uint8_t* pDestRow = pDest;
@@ -429,7 +429,7 @@ void FUN_002b2a08(int nX, int nY, const uint8_t* pSrc, uint8_t* pDest, const uin
 // A run-length block lit per pixel from the light grid, every run clipped against the clip
 // rectangle. The light of a clipped run starts at the run's own start, not at its first
 // visible pixel.
-void FUN_002b2da8(int nX, int nY, const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY,
+void DrawRunBlockLitClipped(int nX, int nY, const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY,
                   int nLightYStep, int nRows, uint8_t nShift) {
     if (0 < nRows) {
         uint8_t* pDestRow = pDest;
@@ -558,7 +558,7 @@ void FUN_002b2da8(int nX, int nY, const uint8_t* pSrc, uint8_t* pDest, int nLigh
 
 // 1.14d mac: 002b35e9
 // Sets the clip rectangles of the tile blitters from the surface size.
-void FUN_002b35e9(int nWidth, int nHeight) {
+void SetTileClipBounds(int nWidth, int nHeight) {
     int nBottom = nHeight - 0x2f;
     int nLeft = 0;
     if (g_nMacScreenSide == 2) {
@@ -587,7 +587,7 @@ void FUN_002b35e9(int nWidth, int nHeight) {
 
 // 1.14d mac: 002b36b6
 // Fills the row-offset table with multiples of the surface pitch, from 32 rows above zero.
-void FUN_002b36b6(void) {
+void InitRowOffsets(void) {
     int nPitch = g_tSurface.nPitch;
     int nOffset = nPitch * -0x20;
     int* pEntry = g_anRowOffsets;
@@ -601,7 +601,7 @@ void FUN_002b36b6(void) {
 }
 
 void fpDrawVisTile(const uint8_t* pSrc, int nX, int nY);
-void FUN_002b38f3(const uint8_t* pSrc, int nX, int nY, uint8_t nLight);
+void DrawShadedVisTile(const uint8_t* pSrc, int nX, int nY, uint8_t nLight);
 
 // 1.14d mac: 002b36e8
 // Slot nfpDrawVisTile: an unshaded run-length wall block, 32 rows, with a clipped path.
@@ -692,7 +692,7 @@ void fpDrawVisTile(const uint8_t* pSrc, int nX, int nY) {
 // 1.14d mac: 002b38f3
 // A 32-row run-length wall block with one light level: the unclipped blit when it lies wholly
 // inside the clip rectangle, the clipped one otherwise.
-void FUN_002b38f3(const uint8_t* pSrc, int nX, int nY, uint8_t nLight) {
+void DrawShadedVisTile(const uint8_t* pSrc, int nX, int nY, uint8_t nLight) {
     int nTop = g_tWallClip.bTall ? -32 : 0;
     if (!MacTileInBounds(&g_tWallClip.tOuter, nTop, nX, nY)) {
         return;
@@ -705,9 +705,9 @@ void FUN_002b38f3(const uint8_t* pSrc, int nX, int nY, uint8_t nLight) {
     }
     uint8_t* pDest = pBits + nOffset;
     if (MacTileInBounds(&g_tWallClip.tInner, 0, nX, nY)) {
-        FUN_002b224c(pSrc, pDest, pShift, 32);
+        DrawRunBlockShaded(pSrc, pDest, pShift, 32);
     } else {
-        FUN_002b2a08(nX, nY, pSrc, pDest, pShift, 32);
+        DrawRunBlockShadedClipped(nX, nY, pSrc, pDest, pShift, 32);
     }
 }
 
@@ -750,15 +750,15 @@ void fpDrawWallTile(const uint8_t* pSrc, int nX, int nY, const uint32_t* pCorner
             }
             uint8_t* pDest = g_anRowOffsets[nY + 32] + nX + pBase;
             if (MacTileInBounds(&g_tWallClip.tInner, 0, nX, nY)) {
-                FUN_002b24c4(pSrc, pDest, nLightX, nStepX, nLight1 << 5, nStepY, 0x20, 8);
+                DrawRunBlockLit(pSrc, pDest, nLightX, nStepX, nLight1 << 5, nStepY, 0x20, 8);
                 return;
             }
-            FUN_002b2da8(nX, nY, pSrc, pDest, nLightX, nStepX, nLight1 << 5, nStepY, 0x20, 8);
+            DrawRunBlockLitClipped(nX, nY, pSrc, pDest, nLightX, nStepX, nLight1 << 5, nStepY, 0x20, 8);
             return;
         }
     }
     if ((nLightX & 0xffffff00) != 0x1f00) {
-        FUN_002b38f3(pSrc, nX, nY, (uint8_t)nLight);
+        DrawShadedVisTile(pSrc, nX, nY, (uint8_t)nLight);
         return;
     }
     fpDrawVisTile(pSrc, nX, nY);
@@ -982,35 +982,35 @@ void fpDrawRoofTile(const uint8_t* pSrc, int nX, int nY, const int* pCornerLight
 
 // 1.14d mac: 002b4270
 // A 15-row floor sub-block with one light level.
-void FUN_002b4270(const MacGroundBlock* pBlock, uint8_t* pDest, uint8_t nLight) {
+void DrawGroundBlockShaded(const MacGroundBlock* pBlock, uint8_t* pDest, uint8_t nLight) {
     if ((pBlock->nFlags & 4) == 0) {
-        FUN_002b1a44(pBlock->pData, pDest, g_abShiftTables[nLight >> 3]);
+        DrawRawBlockShaded(pBlock->pData, pDest, g_abShiftTables[nLight >> 3]);
     } else {
-        FUN_002b224c(pBlock->pData, pDest, g_abShiftTables[nLight >> 3], 0xf);
+        DrawRunBlockShaded(pBlock->pData, pDest, g_abShiftTables[nLight >> 3], 0xf);
     }
 }
 
 // 1.14d mac: 002b42cf
 // A 15-row floor sub-block lit per pixel; the four corner lights give the start and steps.
-void FUN_002b42cf(const MacGroundBlock* pBlock, uint8_t* pDest, int* pCornerLights) {
+void DrawGroundBlockLit(const MacGroundBlock* pBlock, uint8_t* pDest, int* pCornerLights) {
     int nStepY = pCornerLights[2] - pCornerLights[1];
     int nStepX = pCornerLights[3] - pCornerLights[0];
     int nLightY = pCornerLights[1] << 4;
     int nLightX = pCornerLights[0] << 4;
     if ((pBlock->nFlags & 4) == 0) {
-        FUN_002b1ca9(pBlock->pData, pDest, nLightX, nStepX, nLightY, nStepY);
+        DrawRawBlockLit(pBlock->pData, pDest, nLightX, nStepX, nLightY, nStepY);
     } else {
-        FUN_002b24c4(pBlock->pData, pDest, nLightX, nStepX, nLightY, nStepY, 0xf, 7);
+        DrawRunBlockLit(pBlock->pData, pDest, nLightX, nStepX, nLightY, nStepY, 0xf, 7);
     }
 }
 
 // 1.14d mac: 002b4354
 // A 15-row floor sub-block with one light level, clipped against the surface clip;
 // run-length blocks go to the clipped run-length blitter.
-void FUN_002b4354(const MacGroundBlock* pBlock, int nX, int nY, uint8_t* pDest, uint8_t nLight) {
+void DrawGroundBlockShadedClipped(const MacGroundBlock* pBlock, int nX, int nY, uint8_t* pDest, uint8_t nLight) {
     int nShift = nLight >> 3;
     if (pBlock->nFlags & 4) {
-        FUN_002b2a08(nX, nY, pBlock->pData, pDest, g_abShiftTables[nShift], 15);
+        DrawRunBlockShadedClipped(nX, nY, pBlock->pData, pDest, g_abShiftTables[nShift], 15);
         return;
     }
     int nRowEnd = g_tSurfaceClip.nBottom - nY;
@@ -1056,13 +1056,13 @@ void FUN_002b4354(const MacGroundBlock* pBlock, int nX, int nY, uint8_t* pDest, 
 // A 15-row floor sub-block lit per pixel, clipped against the surface clip; the four corner
 // lights give the start and steps, run-length blocks go to the clipped lit blitter. A row's
 // light starts at the row's first pixel, not at its first visible one.
-void FUN_002b44c2(const MacGroundBlock* pBlock, int nX, int nY, uint8_t* pDest, int* pCornerLights) {
+void DrawGroundBlockLitClipped(const MacGroundBlock* pBlock, int nX, int nY, uint8_t* pDest, int* pCornerLights) {
     int nStepY = pCornerLights[2] - pCornerLights[1];
     int nStepX = pCornerLights[3] - pCornerLights[0];
     int nLightY = pCornerLights[1] << 4;
     uint32_t nLightX = pCornerLights[0] << 4;
     if (pBlock->nFlags & 4) {
-        FUN_002b2da8(nX, nY, pBlock->pData, pDest, nLightX, nStepX, nLightY, nStepY, 15, 7);
+        DrawRunBlockLitClipped(nX, nY, pBlock->pData, pDest, nLightX, nStepX, nLightY, nStepY, 15, 7);
         return;
     }
     int nRowEnd = g_tSurfaceClip.nBottom - nY;
@@ -1152,14 +1152,14 @@ void fpDrawGroundTile(const MacGroundTile* pTile, int nScreenX, int nScreenY, co
         uint8_t* pDest = nBlockY * pSurface->nPitch + nScreenOffset + nBlockX + pBits;
         if (MacTileInBounds(&g_tGroundClip.tInner, 0, nX, nY)) {
             if (bPerPixel) {
-                FUN_002b42cf(pBlock, pDest, (int*)anCorner);
+                DrawGroundBlockLit(pBlock, pDest, (int*)anCorner);
             } else {
-                FUN_002b4270(pBlock, pDest, nLight);
+                DrawGroundBlockShaded(pBlock, pDest, nLight);
             }
         } else if (bPerPixel) {
-            FUN_002b44c2(pBlock, nX, nY, pDest, (int*)anCorner);
+            DrawGroundBlockLitClipped(pBlock, nX, nY, pDest, (int*)anCorner);
         } else {
-            FUN_002b4354(pBlock, nX, nY, pDest, nLight);
+            DrawGroundBlockShadedClipped(pBlock, nX, nY, pDest, nLight);
         }
     }
 }

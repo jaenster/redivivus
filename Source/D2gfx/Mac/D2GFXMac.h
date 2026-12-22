@@ -95,16 +95,16 @@ extern uint32_t g_anTileRowWidth[15];
 
 void* FOG_GetFramePointer(void);
 
-void FUN_002b1a44(const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap);
-void FUN_002b1ca9(const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY, int nLightYStep);
-void FUN_002b224c(const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap, int nRows);
-void FUN_002b24c4(const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY, int nLightYStep, int nRows, uint8_t nShift);
-void FUN_002b2a08(int nX, int nY, const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap, int nRows);
-void FUN_002b2da8(int nX, int nY, const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY, int nLightYStep, int nRows, uint8_t nShift);
-void FUN_002b4270(const MacGroundBlock* pBlock, uint8_t* pDest, uint8_t nLight);
-void FUN_002b42cf(const MacGroundBlock* pBlock, uint8_t* pDest, int* pCornerLights);
-void FUN_002b4354(const MacGroundBlock* pBlock, int nX, int nY, uint8_t* pDest, uint8_t nLight);
-void FUN_002b44c2(const MacGroundBlock* pBlock, int nX, int nY, uint8_t* pDest, int* pCornerLights);
+void DrawRawBlockShaded(const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap);
+void DrawRawBlockLit(const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY, int nLightYStep);
+void DrawRunBlockShaded(const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap, int nRows);
+void DrawRunBlockLit(const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY, int nLightYStep, int nRows, uint8_t nShift);
+void DrawRunBlockShadedClipped(int nX, int nY, const uint8_t* pSrc, uint8_t* pDest, const uint8_t* pRemap, int nRows);
+void DrawRunBlockLitClipped(int nX, int nY, const uint8_t* pSrc, uint8_t* pDest, int nLightX, int nLightXStep, int nLightY, int nLightYStep, int nRows, uint8_t nShift);
+void DrawGroundBlockShaded(const MacGroundBlock* pBlock, uint8_t* pDest, uint8_t nLight);
+void DrawGroundBlockLit(const MacGroundBlock* pBlock, uint8_t* pDest, int* pCornerLights);
+void DrawGroundBlockShadedClipped(const MacGroundBlock* pBlock, int nX, int nY, uint8_t* pDest, uint8_t nLight);
+void DrawGroundBlockLitClipped(const MacGroundBlock* pBlock, int nX, int nY, uint8_t* pDest, int* pCornerLights);
 void fpDrawVisTile(const uint8_t* pSrc, int nX, int nY);
 
 #endif

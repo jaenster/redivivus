@@ -24,7 +24,7 @@ namespace D2gfx::D2GFX {
 void SetPalette(tagPALETTEENTRY* pPalette);
 }
 using D2gfx::D2GFX::SetPalette;
-void FUN_002b1983(void);
+void ReapplyPaletteTable(void);
 
 // 1.14d mac: 005cbb80
 MacRendererFunctions* RENDERER_CurrentRenderedFunctions;
@@ -54,7 +54,7 @@ extern void* OpenGLFunctionTable[57];
 // The helper table's slots (D2GFXMacHelper.cpp and D2GFXMacTiles.cpp).
 void fpFillYBufferTable(void* pBits, int nPitch, int nHeight, int n0C);
 void fpDrawVisTile(const uint8_t* pSrc, int nX, int nY);
-void FUN_002b38f3(const uint8_t* pSrc, int nX, int nY, uint8_t nLight);
+void DrawShadedVisTile(const uint8_t* pSrc, int nX, int nY, uint8_t nLight);
 void fpDrawGroundTile(const MacGroundTile* pTile, int nScreenX, int nScreenY, const uint8_t* pLights);
 void fpDrawWallTile(const uint8_t* pSrc, int nX, int nY, const uint32_t* pCornerLights);
 void fpDrawBlendedVisTile(const uint8_t* pSrc, int nX, int nY, uint8_t nAlpha);
@@ -64,7 +64,7 @@ void fpDrawRoofTile(const uint8_t* pSrc, int nX, int nY, const int* pCornerLight
 // What the renderer's InitPerspective takes: the surface, tile and palette slots, then a flag.
 void* g_apMacHelperTable[8] = {(void*)fpFillYBufferTable,
                                (void*)fpDrawVisTile,
-                               (void*)FUN_002b38f3,
+                               (void*)DrawShadedVisTile,
                                (void*)fpDrawGroundTile,
                                (void*)fpDrawWallTile,
                                (void*)fpDrawBlendedVisTile,
@@ -88,7 +88,7 @@ int D2GFX_SwitchModule(int eMode, int bFullScreen, int nStep) {
         if (bResult != 0) {
             InitWindowSize();
             SetPalette(0);
-            FUN_002b1983();
+            ReapplyPaletteTable();
             return bResult;
         }
         szFormat = "D2GfxSwitchModule: *** GFXCreateSurface failed.";
@@ -134,7 +134,7 @@ int D2GFX_SwitchModule(int eMode, int bFullScreen, int nStep) {
 
 // 1.14d mac: 002b4d60
 // What D2GFX_SwitchModule stored from its second argument.
-int FUN_002b4d60(void) {
+int MacIsWindowed(void) {
     return g_bMacFullScreen;
 }
 
