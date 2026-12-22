@@ -95,10 +95,10 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
     static D2MonSeqMonsterTbls * apFixedSequenceTable[24] = {
     nullptr,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsJab,
-    (D2MonSeqMonsterTbls*)&D2Common::Merc::D2MonSeqMonsterTbls_ARRAY_00746978,
-    (D2MonSeqMonsterTbls*)&D2Common::Merc::D2MonSeqMonsterTbls_ARRAY_00746a80,
+    (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsSacrifice,
+    (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsChastise,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsCharge,
-    (D2MonSeqMonsterTbls*)&D2Common::Merc::D2MonSeqMonsterTbls_ARRAY_00746c58,
+    (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsDefiance,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaMonSeqMonsterTblData,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaMonSeqMonsterTblsExtra,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsImpale,
@@ -109,11 +109,11 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaMonSeqMonsterTbls,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsLeapAttack,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsDoubleThrow,
-    (D2MonSeqMonsterTbls*)&D2Common::Merc::D2MonSeqMonsterTbls_ARRAY_00747b58,
-    (D2MonSeqMonsterTbls*)&D2Common::Merc::D2MonSeqMonsterTbls_ARRAY_00747c78,
+    (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsDragonClaw,
+    (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsProjection,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsArcticBlast,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsDragonTalon,
-    (D2MonSeqMonsterTbls*)&D2Common::Merc::D2MonSeqMonsterTbls_ARRAY_00747fb0,
+    (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsDragonBreath,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsDragonFlight,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsShapeshift,
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsBladeFury
@@ -725,7 +725,7 @@ namespace D2Common::Merc {
 
 // Initialized data
 
-D2MonSeqTxt D2MonSeqTxt_ARRAY_007466dc[7] = {
+D2MonSeqTxt gaPlayerSeqSacrifice1HT[7] = { // 1.14d: 007466dc
     {
         /* .sequence = */ 0x0,
         /* .mode = */ 0x8,
@@ -775,7 +775,7 @@ D2MonSeqTxt D2MonSeqTxt_ARRAY_007466dc[7] = {
         /* .dir = */ 0x0,
         /* .event = */ 0x0
     }
-}; D2_GLOBAL_GUARD(D2MonSeqTxt_ARRAY_007466dc, "D2Common::Merc::D2MonSeqTxt_ARRAY_007466dc");
+}; D2_GLOBAL_GUARD(gaPlayerSeqSacrifice1HT, "D2Common::Merc::gaPlayerSeqSacrifice1HT");
 
 D2MonSeqTxt gaPlayerSeqJab[21] = {
     {
@@ -927,7 +927,7 @@ D2MonSeqTxt gaPlayerSeqJab[21] = {
     }
 }; D2_GLOBAL_GUARD(gaPlayerSeqJab, "D2Common::Merc::gaPlayerSeqJab");
 
-D2MonSeqTxt D2MonSeqTxt_ARRAY_00746948[8] = {
+D2MonSeqTxt gaPlayerSeqSacrificeStf[8] = { // 1.14d: 00746948
     {
         /* .sequence = */ 0x0,
         /* .mode = */ 0x7,
@@ -984,9 +984,9 @@ D2MonSeqTxt D2MonSeqTxt_ARRAY_00746948[8] = {
         /* .dir = */ 0x0,
         /* .event = */ 0x0
     }
-}; D2_GLOBAL_GUARD(D2MonSeqTxt_ARRAY_00746948, "D2Common::Merc::D2MonSeqTxt_ARRAY_00746948");
+}; D2_GLOBAL_GUARD(gaPlayerSeqSacrificeStf, "D2Common::Merc::gaPlayerSeqSacrificeStf");
 
-D2MonSeqTxt D2MonSeqTxt_ARRAY_00746a20[16] = {
+D2MonSeqTxt gaPlayerSeqChastise[16] = { // 1.14d: 00746a20
     {
         /* .sequence = */ 0x0,
         /* .mode = */ 0xd,
@@ -1099,7 +1099,7 @@ D2MonSeqTxt D2MonSeqTxt_ARRAY_00746a20[16] = {
         /* .dir = */ 0x0,
         /* .event = */ 0x0
     }
-}; D2_GLOBAL_GUARD(D2MonSeqTxt_ARRAY_00746a20, "D2Common::Merc::D2MonSeqTxt_ARRAY_00746a20");
+}; D2_GLOBAL_GUARD(gaPlayerSeqChastise, "D2Common::Merc::gaPlayerSeqChastise");
 
 D2MonSeqTxt gaPlayerSeqCharge[16] = {
     {
@@ -1210,7 +1210,7 @@ D2MonSeqTxt gaPlayerSeqCharge[16] = {
     {}
 }; D2_GLOBAL_GUARD(gaPlayerSeqCharge, "D2Common::Merc::gaPlayerSeqCharge");
 
-D2MonSeqTxt D2MonSeqTxt_ARRAY_00746c30[6] = {
+D2MonSeqTxt gaPlayerSeqDefiance[6] = { // 1.14d: 00746c30
     {
         /* .sequence = */ 0x0,
         /* .mode = */ 0x8,
@@ -1253,7 +1253,7 @@ D2MonSeqTxt D2MonSeqTxt_ARRAY_00746c30[6] = {
         /* .dir = */ 0x0,
         /* .event = */ 0x0
     }
-}; D2_GLOBAL_GUARD(D2MonSeqTxt_ARRAY_00746c30, "D2Common::Merc::D2MonSeqTxt_ARRAY_00746c30");
+}; D2_GLOBAL_GUARD(gaPlayerSeqDefiance, "D2Common::Merc::gaPlayerSeqDefiance");
 
 D2MonSeqTxt gaPlayerSeqInferno[16] = {
     {
@@ -1364,7 +1364,7 @@ D2MonSeqTxt gaPlayerSeqInferno[16] = {
     {}
 }; D2_GLOBAL_GUARD(gaPlayerSeqInferno, "D2Common::Merc::gaPlayerSeqInferno");
 
-D2MonSeqTxt D2MonSeqTxt_ARRAY_00746e08[33] = {
+D2MonSeqTxt gaPlayerSeqStrafe[33] = { // 1.14d: 00746e08
     {
         /* .sequence = */ 0x0,
         /* .mode = */ 0x7,
@@ -1596,7 +1596,7 @@ D2MonSeqTxt D2MonSeqTxt_ARRAY_00746e08[33] = {
         /* .dir = */ 0x7,
         /* .event = */ 0x13
     }
-}; D2_GLOBAL_GUARD(D2MonSeqTxt_ARRAY_00746e08, "D2Common::Merc::D2MonSeqTxt_ARRAY_00746e08");
+}; D2_GLOBAL_GUARD(gaPlayerSeqStrafe, "D2Common::Merc::gaPlayerSeqStrafe");
 
 D2MonSeqTxt gaPlayerSeqImpale[45] = {
     {
@@ -3370,7 +3370,7 @@ D2MonSeqTxt gaPlayerSeqDoubleThrow[12] = {
     }
 }; D2_GLOBAL_GUARD(gaPlayerSeqDoubleThrow, "D2Common::Merc::gaPlayerSeqDoubleThrow");
 
-D2MonSeqTxt D2MonSeqTxt_ARRAY_00747ab0[28] = {
+D2MonSeqTxt gaPlayerSeqDragonClaw[28] = { // 1.14d: 00747ab0
     {
         /* .sequence = */ 0x0,
         /* .mode = */ 0x8,
@@ -3567,9 +3567,9 @@ D2MonSeqTxt D2MonSeqTxt_ARRAY_00747ab0[28] = {
         /* .dir = */ 0x0,
         /* .event = */ 0x0
     }
-}; D2_GLOBAL_GUARD(D2MonSeqTxt_ARRAY_00747ab0, "D2Common::Merc::D2MonSeqTxt_ARRAY_00747ab0");
+}; D2_GLOBAL_GUARD(gaPlayerSeqDragonClaw, "D2Common::Merc::gaPlayerSeqDragonClaw");
 
-D2MonSeqTxt D2MonSeqTxt_ARRAY_00747c00[20] = {
+D2MonSeqTxt gaPlayerSeqProjection[20] = { // 1.14d: 00747c00
     {
         /* .sequence = */ 0x0,
         /* .mode = */ 0xa,
@@ -3698,7 +3698,7 @@ D2MonSeqTxt D2MonSeqTxt_ARRAY_00747c00[20] = {
     },
     {},
     {}
-}; D2_GLOBAL_GUARD(D2MonSeqTxt_ARRAY_00747c00, "D2Common::Merc::D2MonSeqTxt_ARRAY_00747c00");
+}; D2_GLOBAL_GUARD(gaPlayerSeqProjection, "D2Common::Merc::gaPlayerSeqProjection");
 
 D2MonSeqTxt gaPlayerSeqDragonTalon[20] = {
     {
@@ -3952,7 +3952,7 @@ D2MonSeqTxt gaPlayerSeqArcticBlast[16] = {
     {}
 }; D2_GLOBAL_GUARD(gaPlayerSeqArcticBlast, "D2Common::Merc::gaPlayerSeqArcticBlast");
 
-D2MonSeqTxt D2MonSeqTxt_ARRAY_00747f48[17] = {
+D2MonSeqTxt gaPlayerSeqDragonBreath[17] = { // 1.14d: 00747f48
     {
         /* .sequence = */ 0x0,
         /* .mode = */ 0xd,
@@ -4072,7 +4072,7 @@ D2MonSeqTxt D2MonSeqTxt_ARRAY_00747f48[17] = {
         /* .dir = */ 0x0,
         /* .event = */ 0x0
     }
-}; D2_GLOBAL_GUARD(D2MonSeqTxt_ARRAY_00747f48, "D2Common::Merc::D2MonSeqTxt_ARRAY_00747f48");
+}; D2_GLOBAL_GUARD(gaPlayerSeqDragonBreath, "D2Common::Merc::gaPlayerSeqDragonBreath");
 
 D2MonSeqTxt gaPlayerSeqDragonFlight[24] = {
     {

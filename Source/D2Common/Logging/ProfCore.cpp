@@ -2579,7 +2579,7 @@ namespace D2Common::ITEMS::Items {
 D2DataTableTxtStrc * sgptDataTable = (D2DataTableTxtStrc *)&D2Common::DATATBLS::MonsterTbls::sgtDataTable; D2_GLOBAL_GUARD(sgptDataTable, "D2Common::ITEMS::Items::sgptDataTable");
 } // namespace D2Common::ITEMS::Items
 int gbTxtAllocCountHeader = 0x1; D2_GLOBAL_GUARD(gbTxtAllocCountHeader, "gbTxtAllocCountHeader");
-char * gaLanguageNames_0074430c[15] = {
+char * gaCommonLanguageNames[15] = { // 1.14d: 0074430c
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -2595,7 +2595,7 @@ char * gaLanguageNames_0074430c[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_0074430c, "gaLanguageNames_0074430c");
+}; D2_GLOBAL_GUARD(gaCommonLanguageNames, "gaCommonLanguageNames");
 
 namespace D2Common::Logging::ProfCore {
 

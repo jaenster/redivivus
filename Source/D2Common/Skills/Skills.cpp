@@ -92,7 +92,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2SkillStrc) == 0x40, "D2_NEW_AT(D2
 typedef int (__fastcall *fnSkillCalcMethod)(int32_t nCalcCode, void * pContext);
 #endif
 
-static int INT_ARRAY_006eb308[16] = {
+static int ganMonModeToPlayerMode[16] = { // 1.14d: 006eb308
     0x0,
     0x1,
     0x2,
@@ -109,7 +109,7 @@ static int INT_ARRAY_006eb308[16] = {
     0x13,
     0x12,
     0x3
-}; D2_STATIC_GUARD(INT_ARRAY_006eb308, "INT_ARRAY_006eb308");
+}; D2_STATIC_GUARD(ganMonModeToPlayerMode, "ganMonModeToPlayerMode");
 static D2ItemsEventMethodStrc gaSkillCalcMethods[7] = {
     {
         /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::Min,
@@ -1588,7 +1588,7 @@ static uint32_t __stdcall sGetAnimModeIndex(int32_t nPlayerClass, int32_t nMonMo
       return 0xc;
     }
 
-    return INT_ARRAY_006eb308[nMonMode];
+    return ganMonModeToPlayerMode[nMonMode];
 }
 
 // Validates that a monster supports a given animation mode, falling back to a supported substitute if not. Checks the monster's MonStats2 byModeFlags bitfield; if the requested mode is unsupported, maps it to a nearby fallback (e.g. modes 5/7→4, 6→3, 9-11→8, 15→2, default→1). Used before playing a skill animation on a monster to avoid unsupported mode crashes.
@@ -1682,7 +1682,7 @@ void __stdcall GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUnitType,
               *pGfxClass = nGfxClass;
               if (UnitGetType(pUnit) == UNIT_MONSTER) {
                 int32_t nAnimMode = *pAnimMode;
-                *pAnimMode = nGfxClass == 6 && nAnimMode == 4 ? 12 : INT_ARRAY_006eb308[nAnimMode];
+                *pAnimMode = nGfxClass == 6 && nAnimMode == 4 ? 12 : ganMonModeToPlayerMode[nAnimMode];
               }
               return;
             }
