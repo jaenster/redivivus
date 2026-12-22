@@ -510,7 +510,7 @@ static void __fastcall FixPathSlashes(char * szPathPrefix, char * szText) {
       }
     }
     if (pcSrc > 1) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormatBuf, "%s\\%s", szPathPrefix, szText);
+      wsprintfA(szFormatBuf, "%s\\%s", szPathPrefix, szText);
       strcpy(szText, szFormatBuf);
     }
 }
@@ -615,7 +615,7 @@ void __stdcall GetLvlTypeFilename(int32_t nLvlType, int32_t nFileIndex, uint8_t 
     }
 }
 
-// Loads and compiles the lvlprest.txt data table (preset-area level definitions) via CompileTxt, populating the field schema (Def, LevelId, Populate, sizes, AutoMap, Expansion flag, File1-File6 ASCII paths, Dt1Mask, etc.) into sgtDataTable.pTxtLvlPrest. When nParam!=0 also allocates pTxtLvlTbls (6 DRLG-file pointers per row) and, for each row visible in the current game mode (expansion rows skipped in classic), normalizes file path slashes and allocates a D2DrlgFileStrc for each non-empty File path. Side effects: sets global table pointers and size.
+// Loads and compiles the lvlprest.txt data table (preset-area level definitions) via CompileTxt, populating the field schema (Def, LevelId, Populate, sizes, AutoMap, Expansion flag, File1-File6 ASCII paths, Dt1Mask, etc.) into sgtDataTable.pTxtLvlPrest. When bLoadDrlgFiles!=0 also allocates pTxtLvlTbls (6 DRLG-file pointers per row) and, for each row visible in the current game mode (expansion rows skipped in classic), normalizes file path slashes and allocates a D2DrlgFileStrc for each non-empty File path. Side effects: sets global table pointers and size.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 0014562f
 void __fastcall AllocTxtLvlprest(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFiles) {
@@ -819,10 +819,10 @@ D2LvlMazeTxt * __fastcall LvlMazeFindLineByLevelId(int32_t nLevelId) {
     exit(-1);
 }
 
-// Loads and compiles the lvlsub.txt data table into sgpTxtLvlSub via CompileTxt, defining the column layout (Type, File, CheckAll, BordType, GridSize, Dt1Mask, and Prob/Trials/Max for sub-types 0-4, plus Expansion). Builds gpnLvlSubTypeToIndex, a Type->first-row-index lookup sized to the max Type id. When DRLG preset files are needed (nParam or bGametypeIsOBNetHost set), allocates gpaDrlgLvlSubPresetFiles and preloads each row's preset .ds1 file via AllocDrlgFile (fixing path slashes, skipping expansion-only rows in classic), halting on load failure. Called once during data-table init; no return value.
+// Loads and compiles the lvlsub.txt data table into sgpTxtLvlSub via CompileTxt, defining the column layout (Type, File, CheckAll, BordType, GridSize, Dt1Mask, and Prob/Trials/Max for sub-types 0-4, plus Expansion). Builds gpnLvlSubTypeToIndex, a Type->first-row-index lookup sized to the max Type id. When DRLG preset files are needed (bLoadDrlgFiles or bGametypeIsOBNetHost set), allocates gpaDrlgLvlSubPresetFiles and preloads each row's preset .ds1 file via AllocDrlgFile (fixing path slashes, skipping expansion-only rows in classic), halting on load failure. Called once during data-table init; no return value.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 00145bc6
-void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t nParam, BOOL bGametypeIsOBNetHost) {
+void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFiles, BOOL bGametypeIsOBNetHost) {
     D2BinFieldInputStrc lvlsub[23] = {
       {"Type", FIELDTYPE_INT, 0, 0, 0},
       {"File", FIELDTYPE_ASCII, 0x3b, 4, 0},
@@ -893,7 +893,7 @@ void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t nParam, BOOL
       }
     }
 
-    if (nParam || bGametypeIsOBNetHost) {
+    if (bLoadDrlgFiles || bGametypeIsOBNetHost) {
       gpaDrlgLvlSubPresetFiles = (D2DrlgFileStrc**)D2_ALLOC_AT(nTxtLvlSubSize * sizeof(D2DrlgFileStrc*), ".\\DATATBLS\\LvlTbls.cpp", 0x3b6);
       memset(gpaDrlgLvlSubPresetFiles, 0, nTxtLvlSubSize * sizeof(D2DrlgFileStrc*));
     }
@@ -902,7 +902,7 @@ void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t nParam, BOOL
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     for (int i = 0; i < nTxtLvlSubSize; i++, pLvlSubTxt++) {
       FixPathSlashes("DATA\\GLOBAL\\TILES", pLvlSubTxt->File);
-      if ((bIsExpansion || !pLvlSubTxt->Expansion) && (nParam || bGametypeIsOBNetHost)) {
+      if ((bIsExpansion || !pLvlSubTxt->Expansion) && (bLoadDrlgFiles || bGametypeIsOBNetHost)) {
         Drlg::Preset::AllocDrlgFile(&gpaDrlgLvlSubPresetFiles[i], nullptr, pLvlSubTxt->File);
         if (!gpaDrlgLvlSubPresetFiles[i]->nSubstGroups) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c8);

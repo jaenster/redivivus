@@ -210,8 +210,8 @@ static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint
     return 0;
 }
 
-// Raycasts a straight line from a packed source coord (nParam, hi/lo = x/y) toward a packed destination coord (*pnParam) in fixed-point 16.16, stepping by the normalized velocity vector (pVelocity[0]/[1]) along the major axis. At each cell transition it calls Collision::CheckCollisionBlockPlayerType with the path's unit width and collision pattern. Returns 1 if the line is clear; on a blocked cell returns 0 and writes the last free position back into *pnParam. Degenerate inputs trigger UnrecoverableInternalErrorHalt.
-// Stack-slot reuse: the nParam slot holds the packed current cell (Y << 16 | X) passed to CheckCollisionBlockPlayerType.
+// Raycasts a straight line from a packed source coord (tStartCoord, hi/lo = x/y) toward a packed destination coord (*pDestination) in fixed-point 16.16, stepping by the normalized velocity vector (pVelocity[0]/[1]) along the major axis. At each cell transition it calls Collision::CheckCollisionBlockPlayerType with the path's unit width and collision pattern. Returns 1 if the line is clear; on a blocked cell returns 0 and writes the last free position back into *pDestination. Degenerate inputs trigger UnrecoverableInternalErrorHalt.
+// Stack-slot reuse: the tStartCoord slot holds the packed current cell (Y << 16 | X) passed to CheckCollisionBlockPlayerType.
 static BOOL __stdcall sRaycastCollisionLine(D2DynamicPathStrc * pPathArg, POINT * pVelocity, D2PathPointStrc tStartCoord, D2PathPointStrc * pDestination) {
     D2RoomStrc* pRoom = pPathArg->pRoom;
     eD2CollisionShapeType nCollisionPattern = pPathArg->nCollisionPattern;

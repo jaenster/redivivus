@@ -35,7 +35,7 @@ struct D2CubeInputStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 struct D2CubeModStrc {
     /* 0x00 */ int nNameId;
-    /* 0x04 */ short nParam;
+    /* 0x04 */ short nModParam;
     /* 0x06 */ short nMin;
     /* 0x08 */ short nMax;
     /* 0x0A */ short nChance;
@@ -80,7 +80,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CubeMainTxt {
     /* 0x03 */ uint8_t nClass;
     /* 0x04 */ uint8_t nOp;
     /* 0x05 */ uint8_t pad0x05[3];
-    /* 0x08 */ int nParam;
+    /* 0x08 */ int nOpParam;
     /* 0x0C */ int nValue;
     /* 0x10 */ uint8_t nNumInputs;
     /* 0x11 */ uint8_t pad0x11;
@@ -107,7 +107,7 @@ namespace D2Common::Txt::Cube {
 struct D2CubeMainTxt * __stdcall GetRecipeByIndex(int32_t nIndex);
 // Returns the total number of cube recipes loaded from CubMain.txt. Returns nTxtCubeMainSize global.
 int32_t __stdcall GetRecipeCount();
-void __stdcall DebugTraceHitRoll(struct D2UnitStrc * pUnit, uint32_t dwParam2);
+void __stdcall DebugTraceHitRoll(struct D2UnitStrc * pUnit, uint32_t dwUnused);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 void __fastcall FieldTblsFreePlayerData(struct D2UnitStrc * pUnit);
@@ -123,12 +123,12 @@ int32_t __stdcall GetCharTemplateTxtRecordCount();
 void __fastcall ParseInputItemField(char * pszField, struct D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3);
 // Wrapper for parsing a single output item field from CubMain.txt. Calls sParseOutputItem to populate a D2CubeOutputStrc at the specified index in the recipe's pOutputItem array. Used during CubMain.txt loading.
 void __fastcall ParseOutputItemField(char * pszField, struct D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3);
-void __fastcall DataTblsLinkerItemStatCost(char * pszStatName, int32_t * pnStatId, int32_t nParam3, int32_t nParam4, int32_t nParam5, int32_t nParam6);
+void __fastcall DataTblsLinkerItemStatCost(char * pszStatName, int32_t * pnStatId, int32_t nUnused, int32_t nUnused2, int32_t nUnused3, int32_t nUnused4);
 // Loads and parses CubMain.txt (or cubeserver.txt/bin) into the pTxtCubeMain table. Allocates D2CubeMainTxt array, parses each line with 50+ fields including enabled, ladder, difficulty, class, op/param/value (conditions), nNumInputs, wVersion, 7 input descriptors (item code, quality, quantity, sockets, ethereal, etc.), and 3 output descriptors (type, level, quality, affixes, mods). Handles both text and binary formats. Stores result in pTxtCubeMain global.
 void __fastcall LoadCubeMainTable(struct D2PoolManagerStrc * pMemory);
 // Frees the CubMain.txt table from memory. Called during game shutdown to clean up cube recipe data.
 void __stdcall FreeCubeMainTable();
-void __stdcall Unknown1(struct D2UnitStrc * pUnit, uint32_t dwParam2);
+void __stdcall Unknown1(struct D2UnitStrc * pUnit, uint32_t dwUnused);
 void __stdcall FieldTblsAllocPlayerData2(struct D2UnitStrc * dwUnused);
 void __fastcall FieldTblsFreePlayerData8(struct D2UnitStrc * pUnit);
 void __fastcall FieldTblsInitTxtFiles(struct D2PoolManagerStrc * pMemory);

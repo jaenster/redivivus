@@ -109,7 +109,7 @@ int * __stdcall StatesAssertGetGfxFlags(D2UnitStrc * pUnit) {
     return pGfxFlags;
 }
 
-// Splits a unit's active state bitmask into server-side and GFX-side halves based on context. Uses pSingleStateDataTbl[0xd] (player) or [0xe] (non-player) when nParam==0, and [0xf] when nParam!=0, masking the state flags array so only context-relevant states remain in the server copy while visual-only states are ORed into the GFX flags. Calls RoomLinkUnitToUpdateList after filtering (unless non-player with nParam==0).
+// Splits a unit's active state bitmask into server-side and GFX-side halves based on context. Uses pSingleStateDataTbl[0xd] (player) or [0xe] (non-player) when bIsBoss==0, and [0xf] when bIsBoss!=0, masking the state flags array so only context-relevant states remain in the server copy while visual-only states are ORed into the GFX flags. Calls RoomLinkUnitToUpdateList after filtering (unless non-player with bIsBoss==0).
 // 1.14d mac: 0018a361
 void __stdcall StatesFilterStatesByContext(D2UnitStrc * pUnit, int32_t bIsBoss) {
     int* pGfxFlags = Stats::StatsEx::GetUnitGfxFlags(pUnit);

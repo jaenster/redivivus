@@ -142,7 +142,7 @@ void __stdcall UnpackChargedSkill(uint32_t nPackedValue, uint32_t * pnSkillId, u
     *pnMaxCharges = (int)nPackedValue >> 0x16 & 0xff;
 }
 
-// Searches an item unit's stat lists (flag 0x40) for a charged-skill stat matching nParam1 (skill ID) and nParam2 (charge slot). Recurses into socketed/carried items via inventory. On match, writes current charge count (low byte) to *pnParam and the stat list pointer to *ppStatList. Returns 1 if found, 0 otherwise.
+// Searches an item unit's stat lists (flag 0x40) for a charged-skill stat matching nSkillId (skill ID) and nSkillLevel (charge slot). Recurses into socketed/carried items via inventory. On match, writes current charge count (low byte) to *pnCharges and the stat list pointer to *ppStatList. Returns 1 if found, 0 otherwise.
 // 1.14d mac: 0016abb2
 int __stdcall FindChargedSkill(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t * pnCharges, D2StatListExStrc * * ppStatList) {
     if (pnCharges) {
@@ -263,8 +263,8 @@ int32_t __stdcall GetByTimeAdjustment(int nPackedByTime, uint32_t nPeriodOfDay, 
     return nMaxValue - (nMaxValue - nMinValue) * nAngle / 180;
 }
 
-int32_t __stdcall PackSkillAndLevel(int32_t nParam1, int32_t nParam2) {
-    return nParam2 * 0x200 + nParam1;
+int32_t __stdcall PackSkillAndLevel(int32_t nSkillId, int32_t nSkillLevel) {
+    return nSkillLevel * 0x200 + nSkillId;
 }
 
 // 1.14d mac: 0016aef3
@@ -274,8 +274,8 @@ void __stdcall UnpackSkillLevelChance(uint32_t nPackedValue, uint32_t * pnSkillI
     *pnChance = (int)nPackedValue >> 0xe & 0x7f;
 }
 
-int32_t __stdcall PackSkillLevelChance(int32_t nParam1, int32_t nParam2, int32_t nParam3) {
-    return (nParam3 * 0x20 + nParam2) * 0x200 + nParam1;
+int32_t __stdcall PackSkillLevelChance(int32_t nSkillId, int32_t nSkillLevel, int32_t nChance) {
+    return (nChance * 0x20 + nSkillLevel) * 0x200 + nSkillId;
 }
 
 // 1.14d mac: 0016af22
@@ -1081,7 +1081,7 @@ int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, D2UnitStrc * pUni
     return 1;
 }
 
-// Applies three consecutive stat values (min, max, length/duration at eUnitStat+0, +1, +2) from a property entry to an item's stat list. Scales each value by stat type, gets or creates the stat list, and optionally negates existing values (remove mode when nParam2!=0). Increments UNITSTAT_poison_count when base stat is poisonmindam.
+// Applies three consecutive stat values (min, max, length/duration at eUnitStat+0, +1, +2) from a property entry to an item's stat list. Scales each value by stat type, gets or creates the stat list, and optionally negates existing values (remove mode when bClearStat!=0). Increments UNITSTAT_poison_count when base stat is poisonmindam.
 // 1.14d mac: 0016ec21
 int32_t __fastcall ApplyTripleStat(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
     const eD2UnitStat eMinStat = eStatCode;
@@ -1388,7 +1388,7 @@ void __stdcall Unknown1(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3) {
 
 }
 
-// Returns 1 if the given automod entry (nParam points to an AutomagicTxt record) can be applied to pUnit. Rejects stackable items, throwables, items without inventory slots, and items whose type matches the automod's exclusion list; passes only if the item type matches at least one inclusion entry.
+// Returns 1 if the given automod entry (pMagicAffixTxt points to an AutomagicTxt record) can be applied to pUnit. Rejects stackable items, throwables, items without inventory slots, and items whose type matches the automod's exclusion list; passes only if the item type matches at least one inclusion entry.
 // 1.14d mac: 0016ba1b
 BOOL __stdcall CanApplyAutomod(D2UnitStrc * pUnit, D2MagicAffixTxt * pMagicAffixTxt) {
     uint8_t nMaxSock;
@@ -1448,7 +1448,7 @@ BOOL __stdcall CanApplyAutomod(D2UnitStrc * pUnit, D2MagicAffixTxt * pMagicAffix
     return 0;
 }
 
-// Returns 1 if the given affix (nParam points to affix txt record) may be applied to pUnit, 0 if blocked. Checks: classic-only affixes rejected on stackable/throwable items, expansion-only affixes rejected in classic mode, up to 4 exclusion item types (any match = fail), up to 7 inclusion types (must match at least one). Does not check group exclusion despite the name suggesting it.
+// Returns 1 if the given affix (pRareAffixTxt points to affix txt record) may be applied to pUnit, 0 if blocked. Checks: classic-only affixes rejected on stackable/throwable items, expansion-only affixes rejected in classic mode, up to 4 exclusion item types (any match = fail), up to 7 inclusion types (must match at least one). Does not check group exclusion despite the name suggesting it.
 // 1.14d mac: 0016bb08
 BOOL __stdcall CanApplyAffix(D2UnitStrc * pUnit, D2RareAffixTxt * pRareAffixTxt) {
     int32_t bThrowable;
@@ -1580,7 +1580,7 @@ void __stdcall RollGemRuneType(D2UnitStrc * pUnit) {
     Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_value, nValue, 0);
 }
 
-// Rolls a random integer in [nMin, nParam] using the item's seed (via GetItemSeed for UNIT_ITEM, pUnit->sSeed otherwise). If min==max returns min with no RNG call. Returns the rolled value in EAX.
+// Rolls a random integer in [nMin, nMax] using the item's seed (via GetItemSeed for UNIT_ITEM, pUnit->sSeed otherwise). If min==max returns min with no RNG call. Returns the rolled value in EAX.
 // 1.14d mac: 0016be85
 int32_t __fastcall RollRandomValue(D2UnitStrc * pUnit, int32_t nMin, int32_t nMax) {
     if (nMax == nMin) {
@@ -1607,7 +1607,7 @@ int32_t __fastcall RollRandomValue(D2UnitStrc * pUnit, int32_t nMin, int32_t nMa
     return Seed::RandomRandomNumberSelector(pSeed, nMax - nMin + 1) + nMin;
 }
 
-// Adds a stat to an item's stat list. Validates stat ID against ItemStatCost table, then calls sGetOrCreateStatList to obtain or create the target stat list. Adds the shifted stat value via AddStatValue or D2AddStatToStatsListEx depending on nParam2. Special-cases poison (stat 0x3A) to also add/check UNITSTAT_poison_count. Returns nParam3 (the stat value) on success, 0 on invalid stat or missing stat list.
+// Adds a stat to an item's stat list. Validates stat ID against ItemStatCost table, then calls sGetOrCreateStatList to obtain or create the target stat list. Adds the shifted stat value via AddStatValue or D2AddStatToStatsListEx depending on bSet. Special-cases poison (stat 0x3A) to also add/check UNITSTAT_poison_count. Returns nValue (the stat value) on success, 0 on invalid stat or missing stat list.
 // 1.14d mac: 0016c1ac
 int32_t __fastcall AddStatToItem(D2UnitStrc * pUnit2, uint32_t dwFlags, D2UnitStrc * pUnit, D2SetsTxtFStrc * pProperty, int32_t bSet, int16_t nStatId, int16_t nSubIndex, int32_t nValue, int32_t nState) {
     if (!pProperty) {
@@ -1709,7 +1709,7 @@ uint32_t __fastcall AddStatPreserveRolledValue(uint32_t nType, D2UnitStrc * pUni
     return uRetVal;
 }
 
-// Item property handler that adds minimum damage stats to an item. Rolls nParam12 if zero (via RollRandomValue). For weapons with both one-hand and two-hand entries, writes stat 0x15 (MinDamage) and 0x17 (2HandMinDamage) respectively, clamping so base+roll >= 1. For throwable weapons also writes stat 0x9F (MinMissileDamage). Returns the rolled value.
+// Item property handler that adds minimum damage stats to an item. Rolls nRolledValue if zero (via RollRandomValue). For weapons with both one-hand and two-hand entries, writes stat 0x15 (MinDamage) and 0x17 (2HandMinDamage) respectively, clamping so base+roll >= 1. For throwable weapons also writes stat 0x9F (MinMissileDamage). Returns the rolled value.
 // 1.14d mac: 0016c492
 uint32_t __fastcall AddMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
     if (!pProperty) {
@@ -1763,7 +1763,7 @@ uint32_t __fastcall AddMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
     return nRolledValue;
 }
 
-// Item property handler that adds maximum damage stats to an item. Mirror of AddMinDamage: rolls nParam12 if zero, writes stat 0x16 (MaxDamage) and 0x18 (2HandMaxDamage) for applicable weapon hands, clamping so base+roll >= 0. For throwable weapons also writes stat 0xA0 (MaxMissileDamage). Returns the rolled value.
+// Item property handler that adds maximum damage stats to an item. Mirror of AddMinDamage: rolls nRolledValue if zero, writes stat 0x16 (MaxDamage) and 0x18 (2HandMaxDamage) for applicable weapon hands, clamping so base+roll >= 0. For throwable weapons also writes stat 0xA0 (MaxMissileDamage). Returns the rolled value.
 // 1.14d mac: 0016c672
 uint32_t __fastcall AddMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
     if (!pProperty) {
@@ -1817,7 +1817,7 @@ uint32_t __fastcall AddMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
     return nRolledValue;
 }
 
-// Item-property applier for the Enhanced-Damage (% damage) affix. If no pre-rolled value (nParam12) is supplied, rolls one from the property's min/max range. For weapon item units, seeds base min/max (and 2-handed/throwable variants) damage stats from the base ItemsTxt line via ConvertItemCodeToClassIdAndGetItemsTxtLine. Computes the effective max damage and, when D2ApplyPercent of the ED% would overflow to a non-increasing value, delegates to AddMaxDamage instead. Otherwise writes the ED% as stat 0x12 and 0x11 on the item via AddStatToItem. Returns the applied value (or 0 on bad inputs).
+// Item-property applier for the Enhanced-Damage (% damage) affix. If no pre-rolled value (nPercent) is supplied, rolls one from the property's min/max range. For weapon item units, seeds base min/max (and 2-handed/throwable variants) damage stats from the base ItemsTxt line via ConvertItemCodeToClassIdAndGetItemsTxtLine. Computes the effective max damage and, when D2ApplyPercent of the ED% would overflow to a non-increasing value, delegates to AddMaxDamage instead. Otherwise writes the ED% as stat 0x12 and 0x11 on the item via AddStatToItem. Returns the applied value (or 0 on bad inputs).
 // 1.14d mac: 0016c84c
 uint32_t __fastcall AddEnhancedDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nPercent, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
     D2UnitStrc* pItem = pUnit2;
@@ -1996,7 +1996,7 @@ uint32_t __fastcall AddSkillOnEvent(uint32_t nType, D2UnitStrc * pUnit, D2UnitSt
 
 // Sets the socket count on an item unit. Computes the socket cap from the item's grid dimensions (width*height, max 6) and the item's own max socket limit, rolls a random socket count if none supplied, clamps to [1, cap], then sets ITEMFLAG_SOCKETED and UNITSTAT_item_numsockets on the item. Returns the final socket count, or 0 if the item is invalid or has zero area.
 // 1.14d mac: 0016ce8c
-uint32_t __fastcall SetSockets(uint32_t dwParam1, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, int nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+uint32_t __fastcall SetSockets(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, int nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
     if (!pProperty) {
       return 0;
     }
@@ -2033,7 +2033,7 @@ uint32_t __fastcall SetSockets(uint32_t dwParam1, D2UnitStrc * pUnit, D2UnitStrc
     return nCount;
 }
 
-// Item-property applier for "skill charges" / charged-skill modifiers (the prop pointed to by nParam1 holds skill id at +4, charge spec at +8, level spec at +0xc). Validates pUnit2 is an item and the skill id is valid. Resolves the granted skill level: explicit value, or derived from (item level - skill req level)/4 +1 (clamped to 1..skill max level), or a negative spec meaning a per-level scaling. Resolves the max charge count (explicit, default 5, or per-skill-level computed), clamped to 1..0xff. Rolls a random initial current-charge count from the item seed (RandomRandomNumberSelector). Then adds the charges stat onto the item's stat list (sGetOrCreateStatList + D2AddStatToStatsListEx), packing current/max charges and the skill id+level into the stat value/param using the itemstatcost shift fields. Returns the max charge count (0 on validation failure).
+// Item-property applier for "skill charges" / charged-skill modifiers (the prop pointed to by pProperty holds skill id at +4, charge spec at +8, level spec at +0xc). Validates pUnit2 is an item and the skill id is valid. Resolves the granted skill level: explicit value, or derived from (item level - skill req level)/4 +1 (clamped to 1..skill max level), or a negative spec meaning a per-level scaling. Resolves the max charge count (explicit, default 5, or per-skill-level computed), clamped to 1..0xff. Rolls a random initial current-charge count from the item seed (RandomRandomNumberSelector). Then adds the charges stat onto the item's stat list (sGetOrCreateStatList + D2AddStatToStatsListEx), packing current/max charges and the skill id+level into the stat value/param using the itemstatcost shift fields. Returns the max charge count (0 on validation failure).
 // 1.14d mac: 0016cfae
 uint32_t __fastcall AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
     if (!pProperty) {
@@ -2099,10 +2099,10 @@ uint32_t __fastcall AddTimedStat(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
       return 0;
     }
 
-    int nParam = pProperty->fparam;
+    int nTimePeriod = pProperty->fparam;
     int nMin = pProperty->fmin + 0x100;
     int nMax = pProperty->fmax + 0x100;
-    nParam = D2_MIN(D2_MAX(nParam, 0), 3);
+    nTimePeriod = D2_MIN(D2_MAX(nTimePeriod, 0), 3);
     nMin = D2_MIN(D2_MAX(nMin, 0), 0x3ff);
     nMax = D2_MIN(D2_MAX(nMax, 0), 0x3ff);
 
@@ -2111,7 +2111,7 @@ uint32_t __fastcall AddTimedStat(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
       return 0;
     }
 
-    Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, (eD2UnitStat)(int16_t)nStatCode, nParam + 4 * (nMin + (nMax << 10)), 0);
+    Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, (eD2UnitStat)(int16_t)nStatCode, nTimePeriod + 4 * (nMin + (nMax << 10)), 0);
     return nMax;
 }
 
@@ -2279,7 +2279,7 @@ uint32_t __fastcall ApplyEthereal(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc
 
 // Already-documented (existing description is accurate and detailed — expansion property pipeline iterating up to 7 func slots from D2PropertiesTxt).
 // 1.14d mac: 0016b744
-void __stdcall ApplyPropertyToUnitStatsExpansion(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, void * dwParam2, uint32_t dwParam3, uint32_t dwParam4, D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+void __stdcall ApplyPropertyToUnitStatsExpansion(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, void * pUnused, uint32_t dwUnused, uint32_t dwUnused2, D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
     // Static local variables (originally global data)
     static int PropertiesFuncCount = 0x25; D2_STATIC_GUARD(PropertiesFuncCount, "D2Common::ITEMS::ItemMods::ApplyPropertyToUnitStatsExpansion::PropertiesFuncCount");
     static fpProperties PROPERTIESFUNCTIONS[37] = {
@@ -2351,7 +2351,7 @@ void __stdcall ApplyPropertyToUnitStatsExpansion(uint32_t nType, D2UnitStrc * pU
 // Top-level item-property applicator: applies one item/set property (described by a D2SetsTxtFStrc / properties.txt function row) to a unit's stat list. If the source item is an Expansion item (GetItemDataItemVersion != 0) it forwards to ApplyPropertyToUnitStatsExpansion (the full classic+expansion pipeline). Otherwise (classic item) it looks up the property's function code (fcode) in gaPropertyFuncTable and, if in range with a non-null handler, invokes that handler with the unit, the property row, its stat code and the passed magnitude/parameter args. Halts via ErrorManager if pSetsTxtF is null in the classic path. Mutates pUnit's stats; no return.
 // 1.14d mac: 0016b388
 // codegen-chosen: the property entry after the apply arguments; the parameter order sets ApplyRuneAndGemStats' register choice
-static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitStrc * pUnit, void * dwParam2, uint32_t dwParam3, uint32_t dwParam4, uint32_t bClearStat, D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitStrc * pUnit, void * pMagicAffixLine, uint32_t nPropIndex, uint32_t nGemModType, uint32_t bClearStat, D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
     // Static local variables (originally global data)
     static D2PropertyFuncEntryStrc gaPropertyFuncTable[244] = {
     {
@@ -3334,7 +3334,7 @@ static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUn
 
     uint16_t wPropCode = Items::GetItemDataItemVersion(pUnit);
     if (wPropCode >= 1) {
-      ApplyPropertyToUnitStatsExpansion(nType, pUnit2, pUnit, dwParam2, dwParam3, dwParam4, pSetsTxtF, nState, dwStatListFlags, pContextUnit);
+      ApplyPropertyToUnitStatsExpansion(nType, pUnit2, pUnit, pMagicAffixLine, nPropIndex, nGemModType, pSetsTxtF, nState, dwStatListFlags, pContextUnit);
       return;
     }
     if (!pSetsTxtF) {
@@ -3368,7 +3368,7 @@ static __forceinline int SetBonusState(const D2SetItemsTxt* pSetItemLine, const 
     return pStates[nIndex];
 }
 
-// Applies socketed-item / affix property modifiers onto a unit's stat list, dispatched by dwParam1 (property source: 0/2/5=3 props, 1=2 props from a magic affix via sGetPropertyFromAffix; 3=unique item's 12 sEntry props; 4=set item's sEntry props plus the 10 partial-set bonus entries from sEntryEx keyed by item version). For affix cases it loops over the affix's property list, stopping at a negative fcode, calling sApplyPropertyToUnitStats for each. pUnit is the item being applied; pUnit2 the affected owner unit. No return value.
+// Applies socketed-item / affix property modifiers onto a unit's stat list, dispatched by nType (property source: 0/2/5=3 props, 1=2 props from a magic affix via sGetPropertyFromAffix; 3=unique item's 12 sEntry props; 4=set item's sEntry props plus the 10 partial-set bonus entries from sEntryEx keyed by item version). For affix cases it loops over the affix's property list, stopping at a negative fcode, calling sApplyPropertyToUnitStats for each. pUnit is the item being applied; pUnit2 the affected owner unit. No return value.
 // 1.14d mac: 0016af95
 void __stdcall ApplyRuneAndGemStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitStrc * pUnit, D2MagicAffixTxt * pMagicAffixLine, uint32_t nGemModType, uint32_t bClearStat) {
     // Static local variables (originally global data)
@@ -3434,7 +3434,7 @@ void __stdcall ApplyRuneAndGemStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitS
 }
 
 // 1.14d mac: 0016b692
-int __stdcall RollRunewordMostlikely(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t dwParam) {
+int __stdcall RollRunewordMostlikely(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t dwUnused) {
     D2RuneTableStrc* pRuneTable = Items::CalcRunewordByItem(pUnit);
     if (!pRuneTable) {
       return 0;

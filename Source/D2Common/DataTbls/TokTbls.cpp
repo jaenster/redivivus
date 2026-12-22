@@ -321,8 +321,8 @@ D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nId) {
     return pTxtArmType + nId;
 }
 
-static int32_t __stdcall sGetTokenIndex(int32_t nParam1, int32_t nParam2) {
-    return nParam1 * 0x10 + nParam2;
+static int32_t __stdcall sGetTokenIndex(int32_t nRow, int32_t nColumn) {
+    return nRow * 0x10 + nColumn;
 }
 static void * keep_0065c300 = (0 ? (sGetTokenIndex(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 

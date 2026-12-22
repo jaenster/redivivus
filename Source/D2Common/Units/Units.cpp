@@ -331,7 +331,7 @@ static int gaAnimTableExpansion[80] = {
 
 namespace D2Common::Units {
 
-void __stdcall Unknown1(D2UnitStrc * pUnit, int32_t nParam) {
+void __stdcall Unknown1(D2UnitStrc * pUnit, int32_t nUnused) {
 
 }
 
@@ -1487,7 +1487,7 @@ static BOOL sIsAnimSpeedSetByCastRate(eD2UnitType eUnitType, int32_t nAnimMode, 
     return 0;
 }
 
-// Returns the diminished (soft-capped) value of a unit stat indexed by nParam into gaUnitStatDiminished[]. If the entry has nDiminishedFlag==1 and the raw value is non-zero, applies a harmonic-mean formula: (base * value) / (base + value), producing diminishing returns. Otherwise returns the raw shifted stat value unchanged.
+// Returns the diminished (soft-capped) value of a unit stat indexed by nIndex into gaUnitStatDiminished[]. If the entry has nDiminishedFlag==1 and the raw value is non-zero, applies a harmonic-mean formula: (base * value) / (base + value), producing diminishing returns. Otherwise returns the raw shifted stat value unchanged.
 // 1.14d mac: 00190575
 static int32_t sGetDiminishedStat(D2UnitStrc * pUnit, int32_t nIndex) {
     // Static local variables (originally global data)
@@ -2689,7 +2689,7 @@ int32_t __stdcall GetInventoryGoldLimit(D2UnitStrc * pUnit) {
     return nLevel * 10000;
 }
 
-void __stdcall Unknown7(D2UnitStrc * pUnit, int32_t nParam) {
+void __stdcall Unknown7(D2UnitStrc * pUnit, int32_t nUnused) {
 
 }
 
@@ -3213,7 +3213,7 @@ uint8_t __stdcall PathGetCurrentDirection(D2UnitStrc * pUnit) {
 
 // Returns the active weapon unit for a dual-wield-capable player, taking the current skill's weapsel field into account. weapsel 1=right hand, 2=skill-flag-driven left/right selection, 3=animation-frame-driven slot, 4=no weapon. Falls back to the default equipped weapon when the unit cannot dual-wield or the skill txt is missing. Returns NULL if no valid non-broken weapon is found.
 // 1.14d mac: 00191c27
-D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t nParam) {
+D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t bCheckHand) {
     D2UnitStrc* pEquippedWeapon;
     int32_t eEquipBodyLoc;
     BOOL bIsDualWieldSlot;
@@ -3259,7 +3259,7 @@ D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t nParam) {
             bOtherHand = nFrame > 5;
           }
 
-          if (nFrame && (!nParam || bOtherHand)) {
+          if (nFrame && (!bCheckHand || bOtherHand)) {
             pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
           } else {
             pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
@@ -3466,16 +3466,16 @@ uint32_t __fastcall GetWeaponClass(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Activates/deactivates item stat lists for dual-wield players based on the skill currently being cast (nParam). Calls GetWeaponBySkill to determine the active weapon, compares it to the equipped weapon, and calls SetItemStatActive to mark the correct weapon's stat list active (1) and the other inactive (0). No-ops if the unit cannot dual-wield.
+// Activates/deactivates item stat lists for dual-wield players based on the skill currently being cast. Calls GetWeaponBySkill to determine the active weapon, compares it to the equipped weapon, and calls SetItemStatActive to mark the correct weapon's stat list active (1) and the other inactive (0). No-ops if the unit cannot dual-wield.
 // 1.14d mac: 0019061f
-void __stdcall UpdateDualWieldStats(D2UnitStrc * pUnit, int32_t nParam) {
+void __stdcall UpdateDualWieldStats(D2UnitStrc * pUnit, int32_t bCheckHand) {
     D2UnitStrc* pPrimaryWeapon;
     BOOL bCanDualWield = CanDualWield(pUnit);
     if (!bCanDualWield) {
       return;
     }
 
-    D2UnitStrc* pActiveWeapon = GetWeaponBySkill(pUnit, nParam);
+    D2UnitStrc* pActiveWeapon = GetWeaponBySkill(pUnit, bCheckHand);
     D2UnitStrc* pEquippedWeapon = INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
     if (!pActiveWeapon) {
       if (pEquippedWeapon) {

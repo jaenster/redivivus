@@ -38,7 +38,7 @@ D2AnimDataStrc * __fastcall AllocTxtAnimTbls(D2PoolManagerStrc * pMemory) {
     char szFilePath[260];
     D2AnimDataStrc* pAnimTbls = D2_NEW_POOL_AT(nullptr, D2AnimDataStrc, ".\\DATATBLS\\AnimTbls.cpp", 0x83);
     memset(pAnimTbls, 0, sizeof(D2AnimDataStrc));
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\AnimData.d2", "DATA\\GLOBAL");
+    wsprintfA(szFilePath, "%s\\AnimData.d2", "DATA\\GLOBAL");
     D2AnimDataBucketStrc* pArchive = (D2AnimDataBucketStrc*)D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, nullptr, ".\\DATATBLS\\AnimTbls.cpp", 0x8a);
     pAnimTbls->pRecords = (D2AnimDataRecordStrc*)pArchive;
     D2AnimDataBucketStrc** pHashEntry = pAnimTbls->pHashTable;
@@ -168,7 +168,7 @@ D2AnimDataRecordStrc * __fastcall AnimDataGetAnimDataForUnit(D2UnitStrc * pUnit,
 }
 
 // Sets the animation speed value in an AnimData record for a unit.
-// Builds composit name, looks up record, writes nParam to the speed field.
+// Builds composit name, looks up record, writes nAnimSpeed to the speed field.
 void __stdcall AnimDataSetAnimSpeedForUnit(D2UnitStrc * pUnit, int32_t nAnimSpeed) {
     char szCofName[8];
     int nCofNameLen = 0;

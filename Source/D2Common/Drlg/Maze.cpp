@@ -188,7 +188,7 @@ static void SetPickedFile(D2RoomExStrc * pRoomEx, int nPickedFile) {
 
 // Selects the maze/preset .ds1 room file for a DRLG room based on its connectivity and level type. Walks the room's orth (connection) list to build a 4-bit direction bitmask (SE=1,SW=2,NW=4,NE=8), then maps that mask to a global preset index using the room's level-type: most level types add a fixed base offset to the mask, while special types (0xE,0xF,0x17,0x20,0x23) index gaMazePresetLookup/gaMazePresetLookupExt tables, with extra per-eD2LevelId overrides (e.g. specific Worldstone/Throne rooms). Writes the chosen preset index and variant into pRoomEx->pRoomExData[0]/[1] and sets a placement flag in [3]. Returns pRoomEx.
 // 1.14d mac: 00153854
-static D2RoomExStrc * __stdcall sPickRoomPreset(D2RoomExStrc * pRoomEx, int dwParam2) {
+static D2RoomExStrc * __stdcall sPickRoomPreset(D2RoomExStrc * pRoomEx, int bClearFlag2) {
     // Static local variables (originally global data)
     static int gaMazePresetLookupExt[16][2] = {
     {},
@@ -331,7 +331,7 @@ static D2RoomExStrc * __stdcall sPickRoomPreset(D2RoomExStrc * pRoomEx, int dwPa
       D2DrlgPresetRoomStrc* pPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
       pPreset->nLevelPrest = nPresetIndex;
       pPreset->nPickedFile = nVariant;
-      if (dwParam2) {
+      if (bClearFlag2) {
         pPreset->nFlags &= ~2;
       } else {
         pPreset->nFlags |= 2;

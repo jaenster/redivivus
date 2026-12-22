@@ -1222,12 +1222,12 @@ void __fastcall InitTileData(D2RoomExStrc * pRoomEx) {
     }
 
     char pathBuf[260] = "";
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pathBuf, "%s\\Tiles\\Act1\\Outdoors\\Blank.dt1", "DATA\\GLOBAL");
+    wsprintfA(pathBuf, "%s\\Tiles\\Act1\\Outdoors\\Blank.dt1", "DATA\\GLOBAL");
     void** pTileProject = pRoomEx->apTiles;
     D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pTileProject, pathBuf);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pathBuf, "%s\\Tiles\\Act1\\Barracks\\InvisWal.dt1", "DATA\\GLOBAL");
+    wsprintfA(pathBuf, "%s\\Tiles\\Act1\\Barracks\\InvisWal.dt1", "DATA\\GLOBAL");
     D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pTileProject, pathBuf);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pathBuf, "%s\\Tiles\\Act1\\Barracks\\Warp.dt1", "DATA\\GLOBAL");
+    wsprintfA(pathBuf, "%s\\Tiles\\Act1\\Barracks\\Warp.dt1", "DATA\\GLOBAL");
     D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pTileProject, pathBuf);
     pRoomEx->eRoomExFlags |= 0x1000000;
 }

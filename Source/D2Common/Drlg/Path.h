@@ -27,7 +27,7 @@ struct D2PathPointStrc {
     D2PathPointStrc() = default;
     D2PathPointStrc(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    D2PathPointStrc(uint16_t a0, uint16_t a1) : nX(a0), nY(a1) {}
+    D2PathPointStrc(uint16_t nPosX, uint16_t nPosY) : nX(nPosX), nY(nPosY) {}
 
     /* 0x00 */ uint16_t nX;
     /* 0x02 */ uint16_t nY;
@@ -39,7 +39,7 @@ struct D2CoordsShort {
     D2CoordsShort() = default;
     D2CoordsShort(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    D2CoordsShort(short a0, short a1) : nX(a0), nY(a1) {}
+    D2CoordsShort(short nPosX, short nPosY) : nX(nPosX), nY(nPosY) {}
 
     /* 0x00 */ short nX;
     /* 0x02 */ short nY;

@@ -130,8 +130,8 @@ void __stdcall ExecuteHit(D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t n
     }
 }
 
-// Server-side per-frame update for a missile "stream" (e.g. lightning/firewall-like spread). Computes the dynamic path for pMissile, then walks path segments creating child missiles via the fpCreate callback into the unit's persistent D2MissileStreamStrc array (allocated/grown from the game-pool). Distributes nParam1 damage across segments in steps of nParam2 and spreads extra missiles using a spacing remainder so the stream covers the gap evenly. Recycles unused stream slots via fpUnknown. Halts with Fog error 0x8a if the stream struct is missing, 0xa9 if fpCreate is a bad code ptr.
-void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nParam1, int32_t nParam2, fpCreate nfpCreate, fpUnknownMissileStream nfpUnknown) {
+// Server-side per-frame update for a missile "stream" (e.g. lightning/firewall-like spread). Computes the dynamic path for pMissile, then walks path segments creating child missiles via the fpCreate callback into the unit's persistent D2MissileStreamStrc array (allocated/grown from the game-pool). Distributes nTotalDamage damage across segments in steps of nDamageStep and spreads extra missiles using a spacing remainder so the stream covers the gap evenly. Recycles unused stream slots via fpUnknown. Halts with Fog error 0x8a if the stream struct is missing, 0xa9 if fpCreate is a bad code ptr.
+void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nTotalDamage, int32_t nDamageStep, fpCreate nfpCreate, fpUnknownMissileStream nfpUnknown) {
     D2PathPointStrc* pPathPoints;
     D2DynamicPathStrc* pDynamicPath = pMissile->pPath.pDynamicPath;
     PATH::DynamicPath::SetPathType(pDynamicPath, 0x10);
@@ -147,7 +147,7 @@ void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nParam1
       exit(-1);
     }
 
-    int nDivisions = nParam1 / nParam2;
+    int nDivisions = nTotalDamage / nDamageStep;
     BOOL bExtended = FALSE;
     int nSegments = nPathPoints - 1;
     int nStreamSize = nSegments;
@@ -173,7 +173,7 @@ void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nParam1
       nExtraSpacing = 4 * (nDivisions - nSegments) / nSegments;
     }
 
-    int nCurDamage = nParam1;
+    int nCurDamage = nTotalDamage;
     int nExtraCycle = 4;
     if (IsBadCodePtr((FARPROC)nfpCreate)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
@@ -186,10 +186,10 @@ void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nParam1
       int nX = pPathPoints[nPathIdx].nX;
       int nY = pPathPoints[nPathIdx].nY;
       uint8_t nDirection = (uint8_t)PATH::Path::DrlgPathGetDirectionFromCoords(pPathPoints[nPathIdx + 1].nX, pPathPoints[nPathIdx + 1].nY, nX, nY);
-      if (nSubSegment >= nSpacing && nParam1) {
+      if (nSubSegment >= nSpacing && nTotalDamage) {
         nSubSegment = 1;
         pStream->pStream[nPathIdx] = nfpCreate(pMissile, pStream->pStream[nPathIdx], nX, nY, nCurDamage, 1, nDirection);
-        nCurDamage -= nParam2;
+        nCurDamage -= nDamageStep;
         if (bExtended) {
           int nExtraMissiles = nExtraSpacing / 4;
           if (nExtraCycle < nExtraSpacing % 4) {
@@ -203,7 +203,7 @@ void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nParam1
 
           for (int nExtra = 0; nExtra < nExtraMissiles; ++nExtra) {
             pStream->pStream[nPathIdx] = nfpCreate(pUnit, pStream->pStream[nPathIdx], nX, nY, nCurDamage, 2, nDirection);
-            nCurDamage -= nParam2;
+            nCurDamage -= nDamageStep;
           }
         }
       } else {

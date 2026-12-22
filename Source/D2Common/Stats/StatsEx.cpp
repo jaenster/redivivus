@@ -41,7 +41,7 @@ typedef void (__fastcall *pfnStatChangedCb)(D2UnitStrc * pUnit, uint16_t nStatId
 #endif
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
-typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam);
+typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList);
 #endif
 #ifndef RECON_FPTD_fpStatListExChangeCb
 #define RECON_FPTD_fpStatListExChangeCb
@@ -235,7 +235,7 @@ static void __stdcall sTrackChangedStat(int32_t nShiftedStat, D2StatListExStrc *
     pStatEx->sChangedStats.wCount++;
 }
 
-// Binary-searches the base stat array of pStatList for a packed stat key (wStatIndex:wSubIndex = nParam). If found and the ItemStatCost entry has FMIN flag set, the stat list is owned by a player/monster unit, and the raw value is below the minaccr threshold, returns minaccr left-shifted by valshift instead. Otherwise returns the raw stat value, or 0 if not found. Uses a custom calling convention (pStatList in EBX, nParam in EDI).
+// Binary-searches the base stat array of pStatList for a packed stat key (wStatIndex:wSubIndex = nStatKey). If found and the ItemStatCost entry has FMIN flag set, the stat list is owned by a player/monster unit, and the raw value is below the minaccr threshold, returns minaccr left-shifted by valshift instead. Otherwise returns the raw stat value, or 0 if not found. Uses a custom calling convention (pStatList in EBX, nStatKey in EDI).
 static int32_t __stdcall sFindBaseStatWithMinAccr(D2StatListExStrc * pStatList, int32_t nStatKey, D2ItemStatCostTxt * pItemStatCostLine) {
     D2StatInfoStrc* pStatInfo = &pStatList->sStatList.sBaseStats;
     D2StatStrc* pStat = FindStatByKeyInline(nStatKey, pStatInfo);
@@ -263,7 +263,7 @@ static D2StatInfoStrc * sGetEffectiveStatsArray(D2StatListExStrc * pStatList) {
     return &pStatList->sStatList.sBaseStats;
 }
 
-// Binary-searches pStatEx's stat array for the packed stat key (wStatIndex:wSubIndex == nParam), returns its nStatValue. If the ItemStatCost record has ITEMSTATCOSTFLAG_FMIN set and the owning unit is a player or monster and the found value is below minaccr, returns minaccr left-shifted by valshift instead. Returns 0 if stat not found.
+// Binary-searches pStatEx's stat array for the packed stat key (wStatIndex:wSubIndex == nStatKey), returns its nStatValue. If the ItemStatCost record has ITEMSTATCOSTFLAG_FMIN set and the owning unit is a player or monster and the found value is below minaccr, returns minaccr left-shifted by valshift instead. Returns 0 if stat not found.
 static int32_t __stdcall sGetStatValueByKey(D2StatListExStrc * pStatEx, int32_t nStatKey, D2ItemStatCostTxt * pItemStatCostLine) {
     const uint32_t nListFlags = pStatEx->sStatList.nFlags;
     D2StatInfoStrc* pStatInfoArray = (nListFlags & 0x80000000) ? &pStatEx->sFullStats : &pStatEx->sStatList.sBaseStats;
@@ -358,7 +358,7 @@ static int32_t __stdcall sCalcFullStatFromChildren(int32_t nStatId, D2ItemStatCo
     return nTotalValue;
 }
 
-// Applies an additive delta (nParam2) to a packed stat entry identified by a combined stat+subindex key (nParam1) within a stat array (pStatArray inferred from pSkillsTxt). Uses an inlined binary search (sBinarySearchStatById) to find the entry; inserts a new entry via sInsertStatIntoArray if not found. After updating nStatValue, sets a dirty flag (bit 0x20000000) if the result is positive and a condition at nParam3+0x53 is set. Removes the entry if the new value is zero and nParam3+0x50 permits. Fires a registered change-callback (pSkillsTxt->aurastat+4) if present and the stat flags at nParam3+5 have bit 8 set. Returns the new stat value.
+// Applies an additive delta (nDelta) to a packed stat entry identified by a combined stat+subindex key (nShiftedStat) within a stat array (pStatArray inferred from pSkillsTxt). Uses an inlined binary search (sBinarySearchStatById) to find the entry; inserts a new entry via sInsertStatIntoArray if not found. After updating nStatValue, sets a dirty flag (bit 0x20000000) if the result is positive and a condition at pItemStatCostTxt+0x53 is set. Removes the entry if the new value is zero and pItemStatCostTxt+0x50 permits. Fires a registered change-callback (pSkillsTxt->aurastat+4) if present and the stat flags at pItemStatCostTxt+5 have bit 8 set. Returns the new stat value.
 static int32_t __stdcall sPropagateStatDelta(int32_t nShiftedStat, int32_t nDelta, D2ItemStatCostTxt * pItemStatCostTxt, D2UnitStrc * nCallbackArg, D2StatListExStrc * pSkillsTxt) {
     D2StatStrc* pStatEntry;
     D2StatInfoStrc* pStatArray;
@@ -386,7 +386,7 @@ static int32_t __stdcall sPropagateStatDelta(int32_t nShiftedStat, int32_t nDelt
     return nNewValue;
 }
 
-// Writes a stat value (nParam2) identified by composite key nParam1 (wStatIndex:wSubIndex packed) into a stat array. Binary-searches the D2StatInfoStrc array for the key; inserts a new entry if absent and value is non-zero, or removes the entry if value is zero and the stat has no keep-flag. If the stat has ITEMSTATCOSTFLAG_UPDATEANIMRATE, sets the animation-dirty flag on the stat list. Fires the stat-change callback (pSkillsTxt+4) when the value changes and the notify bit is set.
+// Writes a stat value (nNewValue) identified by composite key nStatKey (wStatIndex:wSubIndex packed) into a stat array. Binary-searches the D2StatInfoStrc array for the key; inserts a new entry if absent and value is non-zero, or removes the entry if value is zero and the stat has no keep-flag. If the stat has ITEMSTATCOSTFLAG_UPDATEANIMRATE, sets the animation-dirty flag on the stat list. Fires the stat-change callback (pSkillsTxt+4) when the value changes and the notify bit is set.
 static void __stdcall sSetFullStatValue(int32_t nStatKey, int32_t nNewValue, D2ItemStatCostTxt * pItemStatCostTxt, D2UnitStrc * pCallbackUnit, D2StatListExStrc * pSkillsTxt) {
     D2StatStrc* pStatEntry;
     D2StatInfoStrc* pStatArray;
@@ -786,7 +786,7 @@ D2UnitStrc * __stdcall SeverItemGetOwner(D2UnitStrc * pUnit, uint32_t * pbStatNo
     return pParentList->pOwner;
 }
 
-// For a unit whose StatsEx has the root flag, binary-searches the changed-stat list for eUnitStat. If not found in the changed set, binary-searches the base stat array and invokes pParam as a callback(nStatValue, pUnit2) with the current unchanged stat value.
+// For a unit whose StatsEx has the root flag, binary-searches the changed-stat list for eUnitStat. If not found in the changed set, binary-searches the base stat array and invokes pfnCallback as a callback(nStatValue, pUnit2) with the current unchanged stat value.
 // 1.14d mac: 00196a9b
 void __stdcall DispatchUnchangedStatToCallback(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, eD2UnitStat eUnitStat, pfnStatChangedCb pfnCallback) {
     if (!pUnit) {
@@ -812,7 +812,7 @@ void __stdcall DispatchUnchangedStatToCallback(D2UnitStrc * pUnit, D2UnitStrc * 
     (*pfnCallback)(pUnit, eUnitStat, pStat->nStatValue, pUnit2);
 }
 
-// Iterates all changed-stat IDs in pUnit's StatsEx, binary-searches each into the base stat array to get the current value, and invokes pParam as a callback(nStatValue, pUnit2) for each. Only runs if pUnit has a root StatsEx with at least one changed stat.
+// Iterates all changed-stat IDs in pUnit's StatsEx, binary-searches each into the base stat array to get the current value, and invokes pfnCallback as a callback(nStatValue, pUnit2) for each. Only runs if pUnit has a root StatsEx with at least one changed stat.
 // 1.14d mac: 00196b63
 void __stdcall IterateChangedStats(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, pfnStatChangedCb pfnCallback) {
     if (!(pUnit && (pUnit2 || !pfnCallback))) {
@@ -1499,7 +1499,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
     return nCombinedValue;
 }
 
-// Recursively computes and stores an item-stat-cost stat value that has dependent/related stats (op formula). pStatList=stat list, nParam=stat id packed in high word, pItemStatCostStat=pointer into the ItemStatCost record for this stat, pUnitOwner=owner. First computes the combined base value; if the stat has no related-stats flag (offset+0x51==0) it just stores and returns. Otherwise it recurses over up to 3 related stats, and per the itemstatcost.txt "op" column (byte at +0x2a, enum eD2ItemStatOp) decides whether the owner/attached unit qualifies; if all related contributions are zero it then propagates the value to a secondary list of up to 0x40 stats. Returns the stat value. Mutates stat-list entries via sSetFullStatValue.
+// Recursively computes and stores an item-stat-cost stat value that has dependent/related stats (op formula). pStatList=stat list, nStatKey=stat id packed in high word, pItemStatCostStat=pointer into the ItemStatCost record for this stat, pUnitOwner=owner. First computes the combined base value; if the stat has no related-stats flag (offset+0x51==0) it just stores and returns. Otherwise it recurses over up to 3 related stats, and per the itemstatcost.txt "op" column (byte at +0x2a, enum eD2ItemStatOp) decides whether the owner/attached unit qualifies; if all related contributions are zero it then propagates the value to a secondary list of up to 0x40 stats. Returns the stat value. Mutates stat-list entries via sSetFullStatValue.
 // 1.14d mac: 00194b08
 int32_t __fastcall ApplyComplexStatFormula(D2StatListExStrc * pStatList, int32_t nStatKey, D2ItemStatCostTxt * pItemStatCostStat, D2UnitStrc * pUnitOwner) {
     int32_t nStatValue = CalcCombinedStatValue(pStatList, nStatKey);
@@ -1825,7 +1825,7 @@ D2StatListExStrc * __stdcall AllocStatListEx(D2UnitStrc * pUnit, uint32_t dwFlag
     return pStatsExAlloc;
 }
 
-// Attaches child stat list pStatsEx to pOp45Owner's main D2StatListExStrc, then propagates the child's stats into the parent. Detaches/recalcs first and guards against link cycles. If the child has flag 0x2000 (INACTIVE) it is linked into the parent's pInactiveHead chain and returns; otherwise it is linked into the pActiveHead chain. For state stat lists with op4/op5-dependent stats it pre-applies their complex formulas (ApplyComplexStatFormula). Then it walks the child's effective/base stat array and calls PropagateStatChange for each into the parent: when nParam==0 it sets the 0x40000000 (NOCALCBONUS) flag and SKIPS stats flagged damagerelated; when nParam!=0 it clears that flag and propagates every stat. No return; mutates both lists and the unit's aggregate stats.
+// Attaches child stat list pStatsEx to pOp45Owner's main D2StatListExStrc, then propagates the child's stats into the parent. Detaches/recalcs first and guards against link cycles. If the child has flag 0x2000 (INACTIVE) it is linked into the parent's pInactiveHead chain and returns; otherwise it is linked into the pActiveHead chain. For state stat lists with op4/op5-dependent stats it pre-applies their complex formulas (ApplyComplexStatFormula). Then it walks the child's effective/base stat array and calls PropagateStatChange for each into the parent: when bActive==0 it sets the 0x40000000 (NOCALCBONUS) flag and SKIPS stats flagged damagerelated; when bActive!=0 it clears that flag and propagates every stat. No return; mutates both lists and the unit's aggregate stats.
 // 1.14d mac: 00195990
 void __stdcall AttachStatListToUnit(D2UnitStrc * pOp45Owner, D2StatListExStrc * pStatsEx, int32_t bActive) {
     D2StatListExStrc* pUnitStatsEx = pOp45Owner->pStatsEx;
@@ -1946,7 +1946,7 @@ void __stdcall AddStatValue(D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, 
     sTrackChangedStat(nShiftedStat, pStatsEx);
 }
 
-// Sets a stat to an absolute value in a D2StatListExStrc's base-stat array. Packs (eUnitStat, low subindex) into a single key, binary-searches the sorted stat array, and either updates an existing entry or inserts a new one. If nParam==0, removes the entry entirely. Computes the delta and propagates it via PropagateStatChange. For player-owned stat lists with the dirty flag set, records the changed stat via sTrackChangedStat for client sync. Returns 1 if the value changed, 0 if already equal or list is null.
+// Sets a stat to an absolute value in a D2StatListExStrc's base-stat array. Packs (eUnitStat, low subindex) into a single key, binary-searches the sorted stat array, and either updates an existing entry or inserts a new one. If nValue==0, removes the entry entirely. Computes the delta and propagates it via PropagateStatChange. For player-owned stat lists with the dirty flag set, records the changed stat via sTrackChangedStat for client sync. Returns 1 if the value changed, 0 if already equal or list is null.
 // 1.14d mac: 00195fee
 BOOL __stdcall SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
     int32_t nSearchIdx;
@@ -2511,7 +2511,7 @@ int __fastcall DebugTraceHitRoll(int32_t nCalcCode, void * pContext) {
 }
 
 // 1.14d mac: 0016f667
-int32_t __fastcall MathMin(int32_t nLeft, int32_t nRight, uint32_t dwParam1, void * dwParam2) {
+int32_t __fastcall MathMin(int32_t nLeft, int32_t nRight, uint32_t dwUnused, void * pUnused) {
     if (nLeft < nRight) {
       return nLeft;
     }

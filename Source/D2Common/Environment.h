@@ -43,7 +43,7 @@ struct D2DrlgEnvironmentStrc * __fastcall DrlgEnvAllocEnvironment(struct D2PoolM
 void __fastcall DrlgEnvFreeEnvironment(struct D2PoolManagerStrc * pMemory, struct D2DrlgEnvironmentStrc * pDrlgEnvironment);
 int32_t __stdcall DrlgEnvGetUnusedMember(struct D2DrlgActStrc * pDrlgAct);
 void __stdcall DrlgEnvNextEnvCycle(struct D2DrlgActStrc * pDrlgAct, struct D2RoomStrc * pRoom);
-void __stdcall DrlgEnvGetStatistics(struct D2DrlgActStrc * pDrlgAct, float * pCos, float * pLast, float * pSin, int * a5);
+void __stdcall DrlgEnvGetStatistics(struct D2DrlgActStrc * pDrlgAct, float * pCos, float * pLast, float * pSin, int * pnZeroedOut);
 int32_t __stdcall DrlgEnvGetTimeRateFromAct(struct D2DrlgActStrc * pDrlgAct);
 void __stdcall DrlgEnvSetNextTimeRate(struct D2DrlgActStrc * pDrlgAct, struct D2RoomStrc * pRoom);
 #endif // D2_MODULE_D2Common
