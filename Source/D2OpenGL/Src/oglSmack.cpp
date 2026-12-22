@@ -90,31 +90,31 @@ using namespace D2OpenGL::MacDisplayDevice;
 
 static void OGLSMACK_ConvertIndexedToRGBA(BYTE * pIndices, uint32_t * pDst, BYTE * pRGB);
 
-static __attribute__((used)) uint8_t DAT_00334bc0 = -0x1; D2_STATIC_GUARD(DAT_00334bc0, "D2OpenGL::oglSmack::OGL_DecodeSmacker::DAT_00334bc0");
-static __attribute__((used)) uint8_t DAT_00334bb4 = -0x1; D2_STATIC_GUARD(DAT_00334bb4, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00334bb4");
-static __attribute__((used)) GLfloat DAT_00552b90; D2_STATIC_GUARD_BSS(DAT_00552b90, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b90");
-static __attribute__((used)) GLfloat DAT_00552b94; D2_STATIC_GUARD_BSS(DAT_00552b94, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b94");
-static __attribute__((used)) GLfloat DAT_00552b98; D2_STATIC_GUARD_BSS(DAT_00552b98, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b98");
-static __attribute__((used)) GLfloat DAT_00552b9c; D2_STATIC_GUARD_BSS(DAT_00552b9c, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b9c");
-static __attribute__((used)) GLfloat DAT_00552ba0; D2_STATIC_GUARD_BSS(DAT_00552ba0, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba0");
-static __attribute__((used)) GLfloat DAT_00552ba4; D2_STATIC_GUARD_BSS(DAT_00552ba4, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba4");
-static __attribute__((used)) GLfloat DAT_00552ba8; D2_STATIC_GUARD_BSS(DAT_00552ba8, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba8");
-static __attribute__((used)) GLfloat DAT_00552bac; D2_STATIC_GUARD_BSS(DAT_00552bac, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bac");
-static __attribute__((used)) GLfloat DAT_00552bb0; D2_STATIC_GUARD_BSS(DAT_00552bb0, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb0");
-static __attribute__((used)) GLfloat DAT_00552bb4; D2_STATIC_GUARD_BSS(DAT_00552bb4, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb4");
-static __attribute__((used)) GLfloat DAT_00552bb8; D2_STATIC_GUARD_BSS(DAT_00552bb8, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb8");
-static __attribute__((used)) GLfloat DAT_00552bbc; D2_STATIC_GUARD_BSS(DAT_00552bbc, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bbc");
+static __attribute__((used)) uint8_t gbySmackClearPattern = -0x1; D2_STATIC_GUARD(gbySmackClearPattern, "D2OpenGL::oglSmack::OGL_DecodeSmacker::DAT_00334bc0"); // 1.14d mac: 00334bc0
+static __attribute__((used)) uint8_t gbySmackVertexColor = -0x1; D2_STATIC_GUARD(gbySmackVertexColor, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00334bb4"); // 1.14d mac: 00334bb4
+static __attribute__((used)) GLfloat gfSmackTopLeftX; D2_STATIC_GUARD_BSS(gfSmackTopLeftX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b90"); // 1.14d mac: 00552b90
+static __attribute__((used)) GLfloat gfSmackTopLeftY; D2_STATIC_GUARD_BSS(gfSmackTopLeftY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b94"); // 1.14d mac: 00552b94
+static __attribute__((used)) GLfloat gfSmackBottomLeftX; D2_STATIC_GUARD_BSS(gfSmackBottomLeftX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b98"); // 1.14d mac: 00552b98
+static __attribute__((used)) GLfloat gfSmackBottomLeftY; D2_STATIC_GUARD_BSS(gfSmackBottomLeftY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b9c"); // 1.14d mac: 00552b9c
+static __attribute__((used)) GLfloat gfSmackBottomLeftV; D2_STATIC_GUARD_BSS(gfSmackBottomLeftV, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba0"); // 1.14d mac: 00552ba0
+static __attribute__((used)) GLfloat gfSmackBottomRightX; D2_STATIC_GUARD_BSS(gfSmackBottomRightX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba4"); // 1.14d mac: 00552ba4
+static __attribute__((used)) GLfloat gfSmackBottomRightY; D2_STATIC_GUARD_BSS(gfSmackBottomRightY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba8"); // 1.14d mac: 00552ba8
+static __attribute__((used)) GLfloat gfSmackBottomRightU; D2_STATIC_GUARD_BSS(gfSmackBottomRightU, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bac"); // 1.14d mac: 00552bac
+static __attribute__((used)) GLfloat gfSmackBottomRightV; D2_STATIC_GUARD_BSS(gfSmackBottomRightV, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb0"); // 1.14d mac: 00552bb0
+static __attribute__((used)) GLfloat gfSmackTopRightX; D2_STATIC_GUARD_BSS(gfSmackTopRightX, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb4"); // 1.14d mac: 00552bb4
+static __attribute__((used)) GLfloat gfSmackTopRightY; D2_STATIC_GUARD_BSS(gfSmackTopRightY, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb8"); // 1.14d mac: 00552bb8
+static __attribute__((used)) GLfloat gfSmackTopRightU; D2_STATIC_GUARD_BSS(gfSmackTopRightU, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bbc"); // 1.14d mac: 00552bbc
 
 // Allocates the oglSmack.cpp buffers and creates two textures with filter params.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e20d4
 void OGLSMACK_Init() {
-    PTR_00552b7c = (BYTE*)D2_ALLOC_AT(0x8000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x3c);
-    PTR_00552b80 = (uint32_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x3d);
-    PTR_00552b84 = (uint32_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x3e);
-    GLuint* pTexture = (GLuint*)&DAT_00552b88;
-    glGenTextures(1, &DAT_00552b88);
-    glGenTextures(1, &DAT_00552b8c);
+    gpSmackBigBuffer = (BYTE*)D2_ALLOC_AT(0x8000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x3c);
+    gpSmackDataLeft = (uint32_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x3d);
+    gpSmackDataRight = (uint32_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x3e);
+    GLuint* pTexture = (GLuint*)&gnSmackTextureLeft;
+    glGenTextures(1, &gnSmackTextureLeft);
+    glGenTextures(1, &gnSmackTextureRight);
     int nCount = 2;
     do {
       glBindTexture(0xde1, *pTexture);
@@ -131,22 +131,22 @@ void OGLSMACK_Init() {
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e221e
 void OGLSMACK_Shutdown() {
-    glDeleteTextures(2, &DAT_00552b88);
-    Storm::Source::SMem::SMemZero(&DAT_00552b88, 8);
-    if (PTR_00552b7c) {
-      D2_FREE_AT(PTR_00552b7c, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x75);
-      PTR_00552b7c = 0;
+    glDeleteTextures(2, &gnSmackTextureLeft);
+    Storm::Source::SMem::SMemZero(&gnSmackTextureLeft, 8);
+    if (gpSmackBigBuffer) {
+      D2_FREE_AT(gpSmackBigBuffer, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x75);
+      gpSmackBigBuffer = 0;
     }
-    if (PTR_00552b80) {
-      D2_FREE_AT(PTR_00552b80, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x7a);
-      PTR_00552b80 = 0;
+    if (gpSmackDataLeft) {
+      D2_FREE_AT(gpSmackDataLeft, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x7a);
+      gpSmackDataLeft = 0;
     }
-    if (!PTR_00552b84) {
+    if (!gpSmackDataRight) {
       return;
     }
 
-    D2_FREE_AT(PTR_00552b84, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x7f);
-    PTR_00552b84 = 0;
+    D2_FREE_AT(gpSmackDataRight, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0x7f);
+    gpSmackDataRight = 0;
 }
 
 // @sourcefile .\Src\glSmack.cpp
@@ -178,20 +178,20 @@ void OGL_DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pContext, char n
     uint8_t abPalette[766];
     uint8_t* pStackGuard = (uint8_t*)PTR____stack_chk_guard_003961fc;
     int nStackGuard = *(int*)PTR____stack_chk_guard_003961fc;
-    Storm::Source::SMem::SMemZero(PTR_00552b7c, 0x8000);
-    uint32_t* pTexBuffer0 = PTR_00552b80;
+    Storm::Source::SMem::SMemZero(gpSmackBigBuffer, 0x8000);
+    uint32_t* pTexBuffer0 = gpSmackDataLeft;
     int nValue = 0;
     do {
-      memset_pattern16((void*)((uint8_t*)pTexBuffer0 + nValue), &DAT_00334bc0, 0x400);
-      pTexBuffer1 = PTR_00552b84;
+      memset_pattern16((void*)((uint8_t*)pTexBuffer0 + nValue), &gbySmackClearPattern, 0x400);
+      pTexBuffer1 = gpSmackDataRight;
       nValue += 0x400;
     } while (nValue != 0x10000);
 
     nValue = 0;
-    GLuint* pTexture = (GLuint*)&DAT_00552b88;
-    uint32_t** ppTexBuffer = &PTR_00552b80;
+    GLuint* pTexture = (GLuint*)&gnSmackTextureLeft;
+    uint32_t** ppTexBuffer = &gpSmackDataLeft;
     do {
-      memset_pattern16((void*)((uint8_t*)pTexBuffer1 + nValue), &DAT_00334bc0, 0x400);
+      memset_pattern16((void*)((uint8_t*)pTexBuffer1 + nValue), &gbySmackClearPattern, 0x400);
       nValue += 0x400;
     } while (nValue != 0x10000);
 
@@ -218,7 +218,7 @@ void OGL_DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pContext, char n
         fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0xd9);
       }
       if (bFileLoadOk && __frame0.pFileData) {
-        nValue = Storm::Source::SBMP::SBmpDecodeImage(2, __frame0.pFileData, __frame0.dwFileSize, (void*)__frame0.abImgBuf, PTR_00552b7c, 0x6db0, &nImgWidth, &__frame0.nImgHeight, &__frame0.nImgBpp);
+        nValue = Storm::Source::SBMP::SBmpDecodeImage(2, __frame0.pFileData, __frame0.dwFileSize, (void*)__frame0.abImgBuf, gpSmackBigBuffer, 0x6db0, &nImgWidth, &__frame0.nImgHeight, &__frame0.nImgBpp);
         Storm::Source::SMem::SMemFree(__frame0.pFileData, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0xec, 0);
         if (nValue && nImgWidth == 0x1d4 && __frame0.nImgHeight == 0x3c && __frame0.nImgBpp == 8) {
           nValue = 0x3b;
@@ -227,7 +227,7 @@ void OGL_DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pContext, char n
           while (true) {
             nSrcOffset = nRowStride * nValue;
             nValue--;
-            memmove(PTR_00552b7c + nDstOffset, PTR_00552b7c + nSrcOffset, nRowStride);
+            memmove(gpSmackBigBuffer + nDstOffset, gpSmackBigBuffer + nSrcOffset, nRowStride);
             if (nValue < 1) {
               break;
             }
@@ -246,11 +246,11 @@ void OGL_DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pContext, char n
             nValue++;
           } while (nValue != 0x100);
 
-          OGLSMACK_ConvertIndexedToRGBA(PTR_00552b7c, PTR_00552b80, byPalette0);
-          OGLSMACK_ConvertIndexedToRGBA(PTR_00552b7c + 0x100, PTR_00552b84, byPalette0);
+          OGLSMACK_ConvertIndexedToRGBA(gpSmackBigBuffer, gpSmackDataLeft, byPalette0);
+          OGLSMACK_ConvertIndexedToRGBA(gpSmackBigBuffer + 0x100, gpSmackDataRight, byPalette0);
           nValue = 2;
-          ppTexBuffer = &PTR_00552b80;
-          pTexture = (GLuint*)&DAT_00552b88;
+          ppTexBuffer = &gpSmackDataLeft;
+          pTexture = (GLuint*)&gnSmackTextureLeft;
           do {
             glBindTexture(0xde1, *pTexture);
             oglCore::OGL_SetTextureFilter(2);
@@ -315,55 +315,55 @@ void OGL_PlayerSmacker(D2SmackerContextStrc * pContext) {
     int nY = pContext->nY;
     oglCore::OGL_SetColorCombine(1);
     oglCore::OGL_SetBlendMode(1);
-    glColor4ubv(&DAT_00334bb4);
+    glColor4ubv(&gbySmackVertexColor);
     int* pnScreenHeight = (&INT_005e9e28);
     int nX = pContext->nX;
-    DAT_00552b90 = (float)nX;
-    DAT_00552b94 = (GLfloat)(INT_005e9e28 - (nY - 0x40));
-    DAT_00552b9c = (GLfloat)(INT_005e9e28 - nY);
-    DAT_00552ba0 = 0.9375;
+    gfSmackTopLeftX = (float)nX;
+    gfSmackTopLeftY = (GLfloat)(INT_005e9e28 - (nY - 0x40));
+    gfSmackBottomLeftY = (GLfloat)(INT_005e9e28 - nY);
+    gfSmackBottomLeftV = 0.9375;
     float fRightX = (float)(nX + 0x100);
-    DAT_00552bac = 1.0;
-    DAT_00552bb0 = 0.9375;
-    DAT_00552bbc = 1.0;
-    DAT_00552b98 = DAT_00552b90;
-    DAT_00552ba4 = fRightX;
-    DAT_00552ba8 = DAT_00552b9c;
-    DAT_00552bb4 = fRightX;
-    DAT_00552bb8 = DAT_00552b94;
-    glBindTexture(0xde1, DAT_00552b88);
+    gfSmackBottomRightU = 1.0;
+    gfSmackBottomRightV = 0.9375;
+    gfSmackTopRightU = 1.0;
+    gfSmackBottomLeftX = gfSmackTopLeftX;
+    gfSmackBottomRightX = fRightX;
+    gfSmackBottomRightY = gfSmackBottomLeftY;
+    gfSmackTopRightX = fRightX;
+    gfSmackTopRightY = gfSmackTopLeftY;
+    glBindTexture(0xde1, gnSmackTextureLeft);
     glBegin(6);
     glTexCoord2f(0.0, 0.0);
-    glVertex2f(DAT_00552b90, DAT_00552b94);
-    glTexCoord2f(0.0, DAT_00552ba0);
-    glVertex2f(DAT_00552b98, DAT_00552b9c);
-    glTexCoord2f(DAT_00552bac, DAT_00552bb0);
-    glVertex2f(DAT_00552ba4, DAT_00552ba8);
-    glTexCoord2f(DAT_00552bbc, 0.0);
-    glVertex2f(DAT_00552bb4, DAT_00552bb8);
+    glVertex2f(gfSmackTopLeftX, gfSmackTopLeftY);
+    glTexCoord2f(0.0, gfSmackBottomLeftV);
+    glVertex2f(gfSmackBottomLeftX, gfSmackBottomLeftY);
+    glTexCoord2f(gfSmackBottomRightU, gfSmackBottomRightV);
+    glVertex2f(gfSmackBottomRightX, gfSmackBottomRightY);
+    glTexCoord2f(gfSmackTopRightU, 0.0);
+    glVertex2f(gfSmackTopRightX, gfSmackTopRightY);
     glEnd();
-    DAT_00552b94 = (GLfloat)(*pnScreenHeight - (nY - 0x40));
-    DAT_00552b9c = (GLfloat)(*pnScreenHeight - nY);
-    DAT_00552ba0 = 0.9375;
-    DAT_00552ba4 = (float)(nX + 0x1d4);
-    DAT_00552bac = 0.828125;
-    DAT_00552bb0 = 0.9375;
-    DAT_00552bbc = 0.828125;
-    DAT_00552b90 = fRightX;
-    DAT_00552b98 = fRightX;
-    DAT_00552ba8 = DAT_00552b9c;
-    DAT_00552bb4 = DAT_00552ba4;
-    DAT_00552bb8 = DAT_00552b94;
-    glBindTexture(0xde1, DAT_00552b8c);
+    gfSmackTopLeftY = (GLfloat)(*pnScreenHeight - (nY - 0x40));
+    gfSmackBottomLeftY = (GLfloat)(*pnScreenHeight - nY);
+    gfSmackBottomLeftV = 0.9375;
+    gfSmackBottomRightX = (float)(nX + 0x1d4);
+    gfSmackBottomRightU = 0.828125;
+    gfSmackBottomRightV = 0.9375;
+    gfSmackTopRightU = 0.828125;
+    gfSmackTopLeftX = fRightX;
+    gfSmackBottomLeftX = fRightX;
+    gfSmackBottomRightY = gfSmackBottomLeftY;
+    gfSmackTopRightX = gfSmackBottomRightX;
+    gfSmackTopRightY = gfSmackTopLeftY;
+    glBindTexture(0xde1, gnSmackTextureRight);
     glBegin(6);
     glTexCoord2f(0.0, 0.0);
-    glVertex2f(DAT_00552b90, DAT_00552b94);
-    glTexCoord2f(0.0, DAT_00552ba0);
-    glVertex2f(DAT_00552b98, DAT_00552b9c);
-    glTexCoord2f(DAT_00552bac, DAT_00552bb0);
-    glVertex2f(DAT_00552ba4, DAT_00552ba8);
-    glTexCoord2f(DAT_00552bbc, 0.0);
-    glVertex2f(DAT_00552bb4, DAT_00552bb8);
+    glVertex2f(gfSmackTopLeftX, gfSmackTopLeftY);
+    glTexCoord2f(0.0, gfSmackBottomLeftV);
+    glVertex2f(gfSmackBottomLeftX, gfSmackBottomLeftY);
+    glTexCoord2f(gfSmackBottomRightU, gfSmackBottomRightV);
+    glVertex2f(gfSmackBottomRightX, gfSmackBottomRightY);
+    glTexCoord2f(gfSmackTopRightU, 0.0);
+    glVertex2f(gfSmackTopRightX, gfSmackTopRightY);
     glEnd();
 }
 

@@ -5,8 +5,8 @@
 // 1.14d Intel Mac (DiabloII_macho) 0019bbe8..0019bed3. No binary records this unit's name.
 // It starts at the padding to 0019bbe8 (its jump table gives it 4-byte alignment) and defines
 // the statics 00536c40/00536c48. The units around it call its one-line functions out of line:
-// MAC_HandleUpdateEvent FUN_0019be2c, FUN_0019bed3 (GameSetup.cpp) and FUN_0019cc81
-// MAC_GetDefaultDisplayMode; FUN_0019be53/be79 call the input unit's FUN_0019b290/b2a2/b2b4
+// MAC_HandleUpdateEvent MAC_InvalidateWindow, MAC_CheckGameSetup (GameSetup.cpp) and MAC_InitDisplay
+// MAC_GetDefaultDisplayMode; MAC_StopGame and MAC_RunGame call MAC_EnableEvents, MAC_DisableEvents and MAC_RequestQuit
 // out of line and reach 005c865c through a non-lazy pointer. See Source/MacSpecific/README.md.
 //
 // Mac-only: the guard is spelled `#if !defined(_WIN32) && D2_MAC_CARBON` (see
@@ -29,15 +29,15 @@
 #include "Source/StormMac/H/stpl.h"
 
 typedef int BOOL;
-void FUN_0019be53(int nExitCode);
+void MAC_StopGame(int nExitCode);
 // 1.14d mac: 0019b290
-void FUN_0019b290(void);
+void MAC_EnableEvents(void);
 // 1.14d mac: 0019b2a2
-void FUN_0019b2a2(void);
+void MAC_DisableEvents(void);
 // 1.14d mac: 0019b2b4
-void FUN_0019b2b4(int nExitCode);
+void MAC_RequestQuit(int nExitCode);
 void MAC_GetDefaultDisplayMode(int* pnWidth, int* pnHeight, int* pnBitDepth);
-void* FUN_0019bbe8(void);
+void* MAC_GetAppModuleHandle(void);
 // 1.14d mac: 005c865c
 extern int g_nMacAppInstance;
 // 1.14d mac: 00030cb2
@@ -63,7 +63,7 @@ int MAC_ParseCommandLineAndRun(int nInstance, int nUnused1, int nUnused2, int nU
 
 // 1.14d mac: 0019bbe8
 // The application's module handle, asked for once.
-void* FUN_0019bbe8(void) {
+void* MAC_GetAppModuleHandle(void) {
     static void* s_hModule = GetModuleHandle(NULL);
     return s_hModule;
 }
@@ -156,27 +156,27 @@ void MAC_GetDefaultDisplayMode(int* pnWidth, int* pnHeight, int* pnBitDepth) {
 }
 
 // 1.14d mac: 0019be2c
-void FUN_0019be2c(void) {
+void MAC_InvalidateWindow(void) {
     InvalidateRect(NULL, NULL, 1);
 }
 
 
 // 1.14d mac: 0019be53
-void FUN_0019be53(int nExitCode) {
-    FUN_0019b2a2();
+void MAC_StopGame(int nExitCode) {
+    MAC_DisableEvents();
     g_nMacAppInstance = 0;
-    FUN_0019b2b4(nExitCode);
+    MAC_RequestQuit(nExitCode);
 }
 
 // 1.14d mac: 0019be79
 // Runs the game: the handlers on, the command line parsed and the application run, then the
 // handlers off again.
-void FUN_0019be79(void) {
-    FUN_0019b290();
-    int nExitCode = MAC_ParseCommandLineAndRun((int)FUN_0019bbe8(), 0, 0, 0);
-    FUN_0019b2a2();
+void MAC_RunGame(void) {
+    MAC_EnableEvents();
+    int nExitCode = MAC_ParseCommandLineAndRun((int)MAC_GetAppModuleHandle(), 0, 0, 0);
+    MAC_DisableEvents();
     g_nMacAppInstance = 0;
-    FUN_0019b2b4(nExitCode);
+    MAC_RequestQuit(nExitCode);
 }
 
 #endif  // D2_OS_MAC

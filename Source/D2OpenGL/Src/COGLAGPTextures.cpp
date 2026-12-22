@@ -38,8 +38,8 @@ BOOL BOOL_005c8a64 = 0; D2_GLOBAL_GUARD(BOOL_005c8a64, "BOOL_005c8a64");
 namespace D2OpenGL::COGLAGPTextures {
 
 
-static __attribute__((used)) uint32_t DAT_005eabec; D2_STATIC_GUARD_BSS(DAT_005eabec, "D2OpenGL::COGLAGPTextures::BindTexture::DAT_005eabec");
-static __attribute__((used)) uint32_t DAT_00552e00; D2_STATIC_GUARD_BSS(DAT_00552e00, "D2OpenGL::COGLAGPTextures::COGLAGPTEXTURES_AcquireSlot::DAT_00552e00");
+static __attribute__((used)) uint32_t gbBoundTexture2D; D2_STATIC_GUARD_BSS(gbBoundTexture2D, "D2OpenGL::COGLAGPTextures::BindTexture::DAT_005eabec"); // 1.14d mac: 005eabec
+static __attribute__((used)) uint32_t gnForcedSlot; D2_STATIC_GUARD_BSS(gnForcedSlot, "D2OpenGL::COGLAGPTextures::COGLAGPTEXTURES_AcquireSlot::DAT_00552e00"); // 1.14d mac: 00552e00
 
 static int s_anBucketWidth[6] = { 0x10, 0x20, 0x40, 0x80, 0xa0, 0x100 };
 static int s_anBucketHeight[6] = { 0x10, 0x20, 0x40, 0x80, 0x50, 0x100 };
@@ -338,7 +338,7 @@ bool COGLAGPTEXTURES_AllocTextureEntry(::COGLAGPTextures * pThis, D2TextureNodeS
     pnWidth = s_anBucketWidth;
     do {
       if (pNode->nWidth <= *pnWidth && pNode->nHeight <= *pnHeight) {
-        goto LAB_002e688d;
+        goto bucketFound;
       }
 
       pnWidth++;
@@ -350,7 +350,7 @@ bool COGLAGPTEXTURES_AllocTextureEntry(::COGLAGPTextures * pThis, D2TextureNodeS
     pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
     fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x26e);
     nBucket = 5;
-    LAB_002e688d:
+    bucketFound:
     pRecord->hName = pThis->apSlots[nBucket][pThis->anCursor[nBucket]].hName;
     pRecord->hPage2D = 0;
     pRecord->dwUsageBits = 0;
@@ -374,7 +374,7 @@ bool UploadTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode, void * 
     pnWidth = s_anBucketWidth;
     do {
       if (pNode->nWidth <= *pnWidth && pNode->nHeight <= *pnHeight) {
-        goto LAB_002e6928;
+        goto bucketFound;
       }
 
       pnWidth++;
@@ -386,7 +386,7 @@ bool UploadTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode, void * 
     pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
     fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x26e);
     nBucket = 5;
-    LAB_002e6928:
+    bucketFound:
     glBindTexture(pThis->eTarget, pRecord->hName);
     if (!pThis->bPackedPixels) {
       type = 0x1401;
@@ -470,7 +470,7 @@ void ReleaseTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode) {
         if (pNode->nWidth <= nValue) {
           nIndex = *pnHeight;
           if (pNode->nHeight <= nIndex) {
-            goto LAB_002e6b15;
+            goto bucketFound;
           }
         }
 
@@ -485,7 +485,7 @@ void ReleaseTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode) {
       nBucket = 5;
       nIndex = 0x100;
       nValue = 0x100;
-      LAB_002e6b15:
+      bucketFound:
       nValue = (int)(pPixels - pThis->apPoolBase[nBucket]) / (nValue * nIndex * pThis->nBytesPerPixel);
       if (nValue < 0 || s_anBucketCount[nBucket] <= nValue) {
         pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
@@ -510,11 +510,11 @@ void BindTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode) {
     pThis->hBoundTexture = pRecord->hName;
     *(uint8_t*)&pRecord->dwUsageBits |= 1;
     if (!pRecord->hPage2D) {
-      DAT_005eabec = 0;
+      gbBoundTexture2D = 0;
       glBindTexture(pThis->eTarget, pThis->hBoundTexture);
     } else {
       glBindTexture(0xde1, pRecord->hPage2D);
-      DAT_005eabec = 1;
+      gbBoundTexture2D = 1;
     }
 }
 
@@ -619,7 +619,7 @@ int CreateTexture(::COGLAGPTextures * pThis, void * pPixels, int nWidth, int nHe
       if (nWidth <= nTexWidth) {
         nTexHeight = *pnHeight;
         if (nHeight <= nTexHeight) {
-          goto LAB_002e6e6b;
+          goto classFound;
         }
       }
 
@@ -634,7 +634,7 @@ int CreateTexture(::COGLAGPTextures * pThis, void * pPixels, int nWidth, int nHe
     nClass = 5;
     nTexHeight = 0x100;
     nTexWidth = 0x100;
-    LAB_002e6e6b:
+    classFound:
     COGLAGPTEXTURES_AcquireSlot(pThis, nClass);
     D2TextureNodeStrc* pNode = CD2Textures::CD2TEXTURES_AllocEntry((::CD2Textures*)pThis);
     CD2Textures::CD2TEXTURES_SetEntryOwner((::CD2Textures*)pThis, pNode, nOwnerType, pOwner, nOwnerIndex, nOwnerKey);
@@ -681,7 +681,7 @@ void COGLAGPTEXTURES_AcquireSlot(::COGLAGPTextures * pThis, int nClass) {
     nFreeSlot = -1;
     do {
       if (-1 < (int)nFreeSlot) {
-        goto LAB_002e7065;
+        goto useFreeSlot;
       }
 
       nNext = *pCursor + 1;
@@ -711,8 +711,8 @@ void COGLAGPTEXTURES_AcquireSlot(::COGLAGPTextures * pThis, int nClass) {
 
     if ((int)nCandidate < 0) {
       if ((int)nChosen < 0) {
-        nChosen = DAT_00552e00 + 1 & 3;
-        DAT_00552e00 = nChosen;
+        nChosen = gnForcedSlot + 1 & 3;
+        gnForcedSlot = nChosen;
         pThis->anCursor[nClass] = nChosen;
         bForced = true;
       } else {
@@ -720,7 +720,7 @@ void COGLAGPTEXTURES_AcquireSlot(::COGLAGPTextures * pThis, int nClass) {
         bForced = false;
       }
     } else {
-      LAB_002e7065:
+      useFreeSlot:
       nChosen = nFreeSlot;
       *pCursor = nChosen;
       bForced = false;

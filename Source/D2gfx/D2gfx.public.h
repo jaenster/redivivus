@@ -33,15 +33,15 @@ typedef void (__stdcall *fnBinkFrameCallback)();
 #endif
 #ifndef RECON_FPTD_fpDrawBlendedVisTile
 #define RECON_FPTD_fpDrawBlendedVisTile
-typedef void (__fastcall *fpDrawBlendedVisTile)(uint8_t * a1, int a2, int a3, uint8_t a4);
+typedef void (__fastcall *fpDrawBlendedVisTile)(uint8_t * pTileData, int nScreenX, int nScreenY, uint8_t nAlpha);
 #endif
 #ifndef RECON_FPTD_fpDrawGroundTile
 #define RECON_FPTD_fpDrawGroundTile
-typedef void (__fastcall *fpDrawGroundTile)(struct D2TileLibraryEntryStrc * a1, int a2, int a3, struct D2GfxLightExStrc * a4);
+typedef void (__fastcall *fpDrawGroundTile)(struct D2TileLibraryEntryStrc * pTile, int nScreenX, int nScreenY, struct D2GfxLightExStrc * pLight);
 #endif
 #ifndef RECON_FPTD_fpDrawRoofTile
 #define RECON_FPTD_fpDrawRoofTile
-typedef void (__fastcall *fpDrawRoofTile)(uint8_t * a1, int a2, int a3, int * a4, uint8_t a5);
+typedef void (__fastcall *fpDrawRoofTile)(uint8_t * pTileData, int nScreenX, int nScreenY, int * pCoords, uint8_t nAlpha);
 #endif
 #ifndef RECON_FPTD_fpDrawVisTile
 #define RECON_FPTD_fpDrawVisTile
@@ -49,7 +49,7 @@ typedef void (__fastcall *fpDrawVisTile)(uint8_t * pbTileData, int32_t nScreenX,
 #endif
 #ifndef RECON_FPTD_fpDrawWallTile
 #define RECON_FPTD_fpDrawWallTile
-typedef void (__fastcall *fpDrawWallTile)(uint8_t * a1, int a2, int a3, int32_t * a4);
+typedef void (__fastcall *fpDrawWallTile)(uint8_t * pTileData, int nScreenX, int nScreenY, int32_t * pnLightCorners);
 #endif
 #ifndef RECON_FPTD_fpEndScene1
 #define RECON_FPTD_fpEndScene1
@@ -61,7 +61,7 @@ typedef BOOL (__fastcall *fpEndScene2)();
 #endif
 #ifndef RECON_FPTD_fpFillYBufferTable
 #define RECON_FPTD_fpFillYBufferTable
-typedef void (__fastcall *fpFillYBufferTable)(void * ppvBits, int nWidth, int nHeight, int a4);
+typedef void (__fastcall *fpFillYBufferTable)(void * ppvBits, int nWidth, int nHeight, int nCookie);
 #endif
 
 // Data types
@@ -141,7 +141,7 @@ void __fastcall DrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_
 void __fastcall DrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int * pCoords, uint8_t nAlpha);
 // Renders a single ground tile at isometric coordinates with perspective lighting. Checks collision bounds and dispatches to perspective or flat-shaded path based on RenderMode and quality settings.
 void __fastcall DrawGroundTile(struct D2TileLibraryEntryStrc * nTileBlockPtr, int32_t nScreenX, int32_t nScreenY, struct D2GfxLightExStrc * nLightTablePtr);
-void __fastcall FillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeight, int32_t a4);
+void __fastcall FillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeight, int32_t nCookie);
 } // namespace D2gfx
 namespace D2gfx::D2GFX {
 BOOL __stdcall GetPerspectiveCapableForPerspectiveItem();

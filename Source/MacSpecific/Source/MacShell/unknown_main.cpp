@@ -50,7 +50,7 @@ void FileToolsSetLogFilePathWithoutDateAndExtension2(char* szSuffix);
 }
 }
 // 1.14d mac: 0003e2ab
-void FUN_0003e2ab(void);
+void STORMMAC_NextCounter(void);
 // 1.14d mac: 00396200
 // The cell is the exit hook fp_fatal calls (g_pfnFatalExitHook, unknown_appinfo.cpp, 00554e48).
 extern void (*g_pfnMacAbortHook)(void) __asm__("_g_pfnFatalExitHook");
@@ -61,9 +61,9 @@ void MAC_ActivateTSMDocument(void);
 // 1.14d mac: 0019e736
 void MAC_ShutdownTSM(void);
 static void MAC_ShowFatalErrorAndExit(const unsigned char* szMessage);
-void FUN_0019db13(void);
+void MAC_AbortCallback(void);
 // 1.14d mac: 0019be53
-void FUN_0019be53(int nExitCode);
+void MAC_StopGame(int nExitCode);
 // 1.14d mac: 0019ba3d
 bool MAC_PostKeyDown(EventRecord* pEvent);
 // 1.14d mac: 0019b7ae
@@ -77,12 +77,12 @@ bool MAC_HandleUpdateEvent(EventRecord* pEvent);
 // 1.14d mac: 0019ba81
 bool MAC_PostKeyUp(EventRecord* pEvent);
 // 1.14d mac: 0019bac5
-uint8_t FUN_0019bac5(EventRecord* pEvent);
+uint8_t MAC_HandleOtherEvent(EventRecord* pEvent);
 // 1.14d mac: 0019bbcd
-uint8_t FUN_0019bbcd(uint32_t nCommand);
+uint8_t MAC_HandleMenuCommandThunk(uint32_t nCommand);
 extern uint8_t g_bMacMenuToggle;
 // 1.14d mac: 0019e432
-void FUN_0019e432(void);
+void MAC_InitTextServices(void);
 // 1.14d mac: 0019f1c4
 void MAC_SetWorkingDirectoryToAppFolder(void);
 // 1.14d mac: 00036ff5
@@ -95,25 +95,25 @@ bool MAC_OnApplicationActivate(EventRecord* pEvent);
 // inlines a one-caller static unless told not to.
 static __attribute__((noinline)) void MAC_HandleKeyDownEvent(EventRecord* pEvent);
 static uint8_t MAC_HandleSuspendResumeEvent(EventRecord* pEvent);
-void FUN_0019db65(void);
+void MAC_UpdateToggleMenuItem(void);
 static void MAC_SynthesizeKeyEvent(EventRecord* pEvent, int nKeyCode, char bPressed);
 static uint8_t MAC_HandleMenuSelection(uint32_t nMenuResult);
 namespace Fog::Source::SFile {
 // 1.14d mac: 002ef3d4
-void InitFileSystem(int nArg1, int nArg2);
+void InitFileSystem(int bUseDirect, int bSeekOptimization);
 }
 using Fog::Source::SFile::InitFileSystem;
 // ---- the SReg, Win32Mac and D2gfx entry points the shell calls ----
 // 1.14d mac: 0019b795
-int FUN_0019b795(void);
+int MAC_UpdateSoundVolumeDelay(void);
 // 1.14d mac: 0019b74d
-uint8_t FUN_0019b74d(EventRecord* pEvent);
+uint8_t MAC_FilterEvent(EventRecord* pEvent);
 // 1.14d mac: 0019b636
-bool FUN_0019b636(void);
+bool MAC_InitShell(void);
 // 1.14d mac: 0019be79
-void FUN_0019be79(void);
+void MAC_RunGame(void);
 // 1.14d mac: 0019b744
-void FUN_0019b744(void);
+void MAC_ShutdownShell(void);
 // 1.14d mac: 0019a59a
 void MAC_ShowAboutDialog(void);
 
@@ -153,7 +153,7 @@ void MAC_ProcessEvents(void) {
                         case 3:
                             goto mouseInGame;
                         case 1:
-                            FUN_0019db65();
+                            MAC_UpdateToggleMenuItem();
                             MAC_HandleMenuSelection(MenuSelect(tEvent.where));
                             break;
                         case 4: {
@@ -173,7 +173,7 @@ void MAC_ProcessEvents(void) {
                         case 7:
                         case 8:
                             if (TrackBox(pWindow, tEvent.where, nPart)) {
-                                FUN_0019bbcd(0x81);
+                                MAC_HandleMenuCommandThunk(0x81);
                             }
                         }
                     } else {
@@ -213,12 +213,12 @@ void MAC_ProcessEvents(void) {
                     AEProcessAppleEvent(&tEvent);
                     break;
                 default:
-                    FUN_0019bac5(&tEvent);
+                    MAC_HandleOtherEvent(&tEvent);
                     break;
                 }
             }
         }
-        FUN_0019b795();
+        MAC_UpdateSoundVolumeDelay();
     } while (tEvent.what != nullEvent);
 }
 
@@ -233,7 +233,7 @@ static uint16_t s_wLastModifiers;
 // A position change is a WM_MOUSEMOVE; every modifier key that changed is synthesised as a
 // key event. True when the renderer took the event itself.
 static uint8_t MAC_TrackMouseAndModifierChanges(EventRecord* pEvent) {
-    uint8_t bHandled = FUN_0019b74d(pEvent);
+    uint8_t bHandled = MAC_FilterEvent(pEvent);
     if (!bHandled && pEvent->what < 0x10 && ((0x81FFu >> (pEvent->what & 0x1F)) & 1)) {
         if (s_ptLastMouse.v != pEvent->where.v || s_ptLastMouse.h != pEvent->where.h) {
             MAC_HandleMouseMoved(pEvent);
@@ -321,7 +321,7 @@ static void MAC_HandleKeyDownEvent(EventRecord* pEvent) {
             }
         }
         if ((nModifiers & 0x100) != 0) {
-            FUN_0019db65();
+            MAC_UpdateToggleMenuItem();
             nMessage = MenuKey((char)nMessage);
             if ((char)nMessage != 0 && MAC_HandleMenuSelection(nMessage)) {
                 return;
@@ -375,14 +375,14 @@ OSErr MAC_HandleQuitAppleEvent(const AppleEvent* pAppleEvent, AppleEvent* pReply
         bCancelQuit = !g_pfnMacQuitQuery();
     }
     if (nError == 0 && !bCancelQuit) {
-        FUN_0019bbcd(7);
+        MAC_HandleMenuCommandThunk(7);
     }
     return nError;
 }
 
 // 1.14d mac: 0019db13
-void FUN_0019db13(void) {
-    FUN_0019be53(1);
+void MAC_AbortCallback(void) {
+    MAC_StopGame(1);
 }
 
 // 1.14d mac: 0019db2a
@@ -394,7 +394,7 @@ static void MAC_ShowFatalErrorAndExit(const unsigned char* szMessage) {
 
 // 1.14d mac: 0019db65
 // Checks item 4 of menu 0x84 from the toggle the menu command keeps.
-void FUN_0019db65(void) {
+void MAC_UpdateToggleMenuItem(void) {
     MenuRef hMenu = GetMenuHandle(0x84);
     if (hMenu != NULL) {
         CheckMenuItem(hMenu, 4, g_bMacMenuToggle);
@@ -425,7 +425,7 @@ int main(int argc, char** argv, char** envp, char** apple) {
     long nDirID;
     long nWritten;
     ProcessSerialNumber tProcess;
-    FUN_0003e2ab();
+    STORMMAC_NextCounter();
     GetCurrentProcess(&tProcess);
     TransformProcessType(&tProcess, kProcessTransformToForegroundApplication);
     MAC_SetWorkingDirectoryToAppFolder();
@@ -500,16 +500,16 @@ int main(int argc, char** argv, char** envp, char** apple) {
                                         AEInstallEventHandler(kCoreEventClass, kAEOpenApplication, MAC_HandleOpenAppAppleEvent, 0, false);
                                         AEInstallEventHandler(kCoreEventClass, kAEOpenDocuments, MAC_HandleOpenDocumentsAppleEvent, 0, false);
                                         AEInstallEventHandler(kCoreEventClass, kAEQuitApplication, MAC_HandleQuitAppleEvent, 0, false);
-                                        FUN_0019e432();
+                                        MAC_InitTextServices();
                                         char szVersion[260];
                                         SStrPrintf(szVersion, 0x104, "v%d.%02d", 1, 14);
                                         Fog::Source::SFile::FileToolsSetLogFilePathWithoutDateAndExtension2((char*)"D2");
                                         FOG_InitErrorManager((void*)"Diablo II", szVersion, 1);
-                                        g_pfnMacAbortHook = FUN_0019db13;
+                                        g_pfnMacAbortHook = MAC_AbortCallback;
                                         SetEventMask(0xFFFF);
-                                        if (FUN_0019b636()) {
-                                            FUN_0019be79();
-                                            FUN_0019b744();
+                                        if (MAC_InitShell()) {
+                                            MAC_RunGame();
+                                            MAC_ShutdownShell();
                                         }
                                         CloseResFile(s_nResFile);
                                         FSpDelete(&s_tResFileSpec);
@@ -585,7 +585,7 @@ static uint8_t MAC_HandleMenuSelection(uint32_t nMenuResult) {
     default:
         return 0;
     }
-    return FUN_0019bbcd(nCommand);
+    return MAC_HandleMenuCommandThunk(nCommand);
 }
 
 // 1.14d mac: 0019dcd4

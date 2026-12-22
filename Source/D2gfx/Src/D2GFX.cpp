@@ -41,7 +41,7 @@
 #include "Source/D2OpenGL/Src/D2gfxRenderer.h"
 #if D2_MAC_CARBON
 // defined in D2GFXMacForward.cpp, in the global namespace
-void FUN_002b6035(void);
+void MacResetViewport(void);
 #endif
 #else
 #error "D2GFX.cpp: unsupported Mac architecture"
@@ -158,7 +158,7 @@ BOOL __stdcall CheckGammaForGammaItem() {
 #if D2_MAC_CARBON
 // 1.14d mac: 002b4b33
 void ResetViewportThunk() {
-    ::FUN_002b6035();
+    ::MacResetViewport();
 }
 #else
 void ResetViewportThunk() {
@@ -166,7 +166,7 @@ void ResetViewportThunk() {
 }
 #endif
 
-int __stdcall Unknown1(int nArg1, int nArg2, int nArg3) {
+int __stdcall Unknown1(int nUnused, int nUnused2, int nUnused3) {
     return 0;
 }
 
@@ -2641,7 +2641,7 @@ void Unknown1() {
 
 }
 
-void __fastcall FillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeight, int32_t a4) {
+void __fastcall FillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeight, int32_t nCookie) {
     // Static local variables (originally global data)
     static uint32_t fnFillYTableCookie = -0x1; D2_STATIC_GUARD(fnFillYTableCookie, "D2gfx::FillYBufferTable::fnFillYTableCookie");
     static unsigned int gnRenderSurfaceHeight; D2_STATIC_GUARD_BSS(gnRenderSurfaceHeight, "D2gfx::FillYBufferTable::gnRenderSurfaceHeight");
@@ -2651,7 +2651,7 @@ void __fastcall FillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeight
     pRenderSurfaceBuffer = (uint8_t*)ppvBits;
     gRenderBufferPitch = nWidth;
     gnRenderSurfaceHeight = nHeight;
-    gnFillYBufferCookie = a4;
+    gnFillYBufferCookie = nCookie;
     if (nWidth != gnLastRenderBufferWidth) {
       gRenderBufferPitch = nWidth;
       gnLastRenderBufferWidth = nWidth;

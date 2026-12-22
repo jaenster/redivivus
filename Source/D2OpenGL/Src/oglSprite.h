@@ -16,7 +16,7 @@ struct D2OGLSpriteTexSlotStrc {
     D2OGLSpriteTexSlotStrc() = default;
     D2OGLSpriteTexSlotStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2OGLSpriteTexSlotStrc(int a0, int a1) : nSizeClass(a0), nTextureId(a1) {}
+    D2OGLSpriteTexSlotStrc(int nClass, int nTexture) : nSizeClass(nClass), nTextureId(nTexture) {}
 
     /* 0x00 */ int nSizeClass;
     /* 0x04 */ int nTextureId;

@@ -293,8 +293,8 @@ uint32_t ThreadBlockSize(int k) {
     return (uint32_t)(16 + k * 40);
 }
 
-DWORD __stdcall HeapThread(LPVOID pParam) {
-    int* pnFailures = (int*)pParam;
+DWORD __stdcall HeapThread(LPVOID pContext) {
+    int* pnFailures = (int*)pContext;
     for (int i = 0; i < 3000; i++) {
         HSHEAP h = SMemHeapCreate(0, 0x1000, 0);
         if (h < 0x80000000) (*pnFailures)++;
@@ -332,8 +332,8 @@ const int kIdThreads = 8;
 const int kIdsPerThread = 500;
 HSHEAP g_aCreatedIds[kIdThreads][kIdsPerThread];
 
-DWORD __stdcall CreateIdsThread(LPVOID pParam) {
-    HSHEAP* pIds = (HSHEAP*)pParam;
+DWORD __stdcall CreateIdsThread(LPVOID pContext) {
+    HSHEAP* pIds = (HSHEAP*)pContext;
     for (int i = 0; i < kIdsPerThread; i++) {
         pIds[i] = SMemHeapCreate(0, 0x1000, 0);
     }

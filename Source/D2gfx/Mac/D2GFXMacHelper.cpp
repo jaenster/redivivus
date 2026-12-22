@@ -22,8 +22,8 @@ namespace D2gfx::D2GFX {
 void SetPaletteTable(uint8_t** ppPaletteTables);
 }
 using D2gfx::D2GFX::SetPaletteTable;
-void FUN_002b36b6(void);
-void FUN_002b35e9(int nWidth, int nHeight);
+void InitRowOffsets(void);
+void SetTileClipBounds(int nWidth, int nHeight);
 
 // 1.14d mac: 0053fd74
 int g_nRowTableWidth;
@@ -48,10 +48,10 @@ void fpFillYBufferTable(void* pBits, int nPitch, int nHeight, int n0C) {
     if (g_nRowTableWidth != nPitch) {
         g_tSurface.nPitch = nPitch;
         g_nRowTableWidth = nPitch;
-        FUN_002b36b6();
+        InitRowOffsets();
     }
     if (g_nMacScreenSide != -1) {
-        FUN_002b35e9(nPitch, nHeight);
+        SetTileClipBounds(nPitch, nHeight);
     }
 }
 
@@ -67,7 +67,7 @@ void PaletteInitColorLookupTables(uint8_t** ppPaletteTables) {
 
 // 1.14d mac: 002b1983
 // Applies the stored palette-table set again.
-void FUN_002b1983(void) {
+void ReapplyPaletteTable(void) {
     SetPaletteTable(g_apPaletteTables);
 }
 

@@ -240,7 +240,7 @@ void CD2TEXTURES_ReleaseEntry(::CD2Textures * pThis, D2TextureNodeStrc * pNode) 
         *(uint16_t*)((char*)pOwner + 4) = 0;
       } else {
         if (nOwnerKind != 1) {
-          goto LAB_002b1325;
+          goto releaseNode;
         }
 
         *(uint16_t*)((char*)pOwner + 0x42) = 0;
@@ -249,7 +249,7 @@ void CD2TEXTURES_ReleaseEntry(::CD2Textures * pThis, D2TextureNodeStrc * pNode) 
       pNode->pOwner = 0;
     }
 
-    LAB_002b1325:
+    releaseNode:
     pThis->nUsedBytes -= pNode->nHeight * pNode->nWidth * pThis->nBytesPerPixel + pThis->nTextureOverhead;
     ::CD2Textures* pThis_00 = pThis;
     CD2TEXTURES_ListRemove(pThis, &pThis->pUsedHead, &pThis->pUsedTail, pNode->nId - 1);

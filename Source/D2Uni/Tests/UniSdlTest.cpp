@@ -201,8 +201,8 @@ static int s_nFailures;
 static void * s_pYBufferBits;
 static int s_nYBufferWidth;
 static int s_nYBufferHeight;
-static void __fastcall TestFillYBufferTable(void * ppvBits, int nWidth, int nHeight, int a4) {
-    (void)a4;
+static void __fastcall TestFillYBufferTable(void * ppvBits, int nWidth, int nHeight, int nCookie) {
+    (void)nCookie;
     s_pYBufferBits = ppvBits;
     s_nYBufferWidth = nWidth;
     s_nYBufferHeight = nHeight;

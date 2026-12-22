@@ -110,7 +110,7 @@ extern MacAppProcs* g_pMacAppProcs __asm__("_g_pDisplayDriver");
 
 // File-local (its argument comes in ecx) yet called out of line by its one caller; clang-425
 // inlines a one-caller static unless told not to.
-static __attribute__((noinline)) char* FUN_0019b1ec(char* szCmdLine);
+static __attribute__((noinline)) char* MAC_SkipCommandLineToken(char* szCmdLine);
 namespace Fog::Src::ErrorManager {
 // 1.14d mac: 002eed78
 void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo);
@@ -153,11 +153,11 @@ struct MacDisplayState {
 static_assert(sizeof(void*) != 4 || offsetof(MacDisplayState, pfnHook) == 0x211, "MacDisplayState::pfnHook");
 static_assert(sizeof(void*) != 4 || sizeof(MacDisplayState) == 0x3CD, "MacDisplayState");
 extern MacDisplayState g_tMacDisplayState;
-void MAC_BeginModalDialog(DialogRef pDialog, int nArg);
+void MAC_BeginModalDialog(DialogRef pDialog, int nWindow);
 void MAC_ModalDialog(DialogRef pDialog, MacDialogFilterProc pfnFilter, DialogItemIndex* pnItemHit);
 void MAC_EndModalDialog(DialogRef pDialog);
 Boolean MAC_CanLoadMediaMpqs(void);
-Boolean FUN_0019a89c(DialogRef pDialog, EventRecord* pEvent, DialogItemIndex* pnItemHit);
+Boolean MAC_FilterAboutDialog(DialogRef pDialog, EventRecord* pEvent, DialogItemIndex* pnItemHit);
 Boolean MAC_GameDiscDialogFilterProc(DialogRef pDialog, EventRecord* pEvent, DialogItemIndex* pnItemHit);
 
 // 1.14d mac: 00536af4
@@ -206,7 +206,7 @@ void MAC_ShowAboutDialog(void) {
     MAC_BeginModalDialog(pDialog, 0);
     DialogItemIndex nItemHit;
     do {
-        MAC_ModalDialog(pDialog, FUN_0019a89c, &nItemHit);
+        MAC_ModalDialog(pDialog, MAC_FilterAboutDialog, &nItemHit);
     } while (nItemHit != 1);
     MAC_EndModalDialog(pDialog);
     FLAMINGLOGO_Shutdown();
@@ -231,7 +231,7 @@ void MAC_ShowAboutDialog(void) {
 // 1.14d mac: 0019a89c
 // The about box's filter: the next logo frame into item 2, and a Storm timing call; the event
 // is never taken.
-Boolean FUN_0019a89c(DialogRef pDialog, EventRecord* pEvent, DialogItemIndex* pnItemHit) {
+Boolean MAC_FilterAboutDialog(DialogRef pDialog, EventRecord* pEvent, DialogItemIndex* pnItemHit) {
     *pnItemHit = 0;
     ControlRef pControl = NULL;
     GetDialogItemAsControl(pDialog, 2, &pControl);
@@ -242,7 +242,7 @@ Boolean FUN_0019a89c(DialogRef pDialog, EventRecord* pEvent, DialogItemIndex* pn
 
 // 1.14d mac: 0019a8e9
 // Fills the modal state, greys the shell's menus and tells Storm.
-void MAC_BeginModalDialog(DialogRef pDialog, int nArg) {
+void MAC_BeginModalDialog(DialogRef pDialog, int nWindow) {
     s_tModalState.nMenuID = 0x81;
     s_tModalState.nMenuItems = 2;
     s_tModalState.nEditMenuID = 0x83;
@@ -258,7 +258,7 @@ void MAC_BeginModalDialog(DialogRef pDialog, int nArg) {
     if ((hMenu = GetMenuHandle(0x83)) != NULL) DisableMenuItem(hMenu, 0);
     if ((hMenu = GetMenuHandle(0x84)) != NULL) DisableMenuItem(hMenu, 0);
     DrawMenuBar();
-    Dlg_DisableMenusForModal(pDialog, (WindowRef)nArg, &s_tModalState);
+    Dlg_DisableMenusForModal(pDialog, (WindowRef)nWindow, &s_tModalState);
 }
 
 // 1.14d mac: 0019a9f2
@@ -404,7 +404,7 @@ static char s_szCmdLine[1024];
 const char* gApplicationModeCommandLineArgumentArray[6] = {"modstate0", "client", "server", "multiplayer", "launcher", "expand"};
 
 // 1.14d mac: 0019cc81
-Boolean FUN_0019cc81(int nOption0, int nFullScreen);
+Boolean MAC_InitDisplay(int nOption0, int nFullScreen);
 
 // 1.14d mac: 0019ae9c
 // Builds the command line (the process's own, else the one saved in the registry, plus
@@ -421,7 +421,7 @@ int MAC_ParseCommandLineAndRun(int nInstance, int nUnused1, int nUnused2, int nU
     bUseCmdLine = 0;
     char* szCmdLine = GetCommandLine();
     char* pszRest;
-    if (szCmdLine != NULL && (pszRest = FUN_0019b1ec(szCmdLine)) != NULL && (szCmdLine = pszRest, *pszRest != '\0')) {
+    if (szCmdLine != NULL && (pszRest = MAC_SkipCommandLineToken(szCmdLine)) != NULL && (szCmdLine = pszRest, *pszRest != '\0')) {
         snprintf(szSavedCmdLine, 0x200, "%s -skiptobnet", pszRest);
         szSavedCmdLine[511] = '\0';
         SRegSaveString((char*)"Diablo II", "CmdLine", 0, szSavedCmdLine);
@@ -451,7 +451,7 @@ int MAC_ParseCommandLineAndRun(int nInstance, int nUnused1, int nUnused2, int nU
     InitD2IniAndIgnorelist((D2IniConfigStrc*)&g_tMacDisplayState, szCmdLine);
     MACGFX_EnumerateDisplayModes(NULL, NULL, NULL, &nOption0, NULL, NULL);
     int nResult = 0;
-    if (FUN_0019cc81(nOption0, g_tMacDisplayState.bFullScreen)) {
+    if (MAC_InitDisplay(nOption0, g_tMacDisplayState.bFullScreen)) {
         nResult = ApplicationMain((void*)nInstance, (D2IniConfigStrc*)&g_tMacDisplayState, nMode);
     }
     return nResult;
@@ -461,7 +461,7 @@ int MAC_ParseCommandLineAndRun(int nInstance, int nUnused1, int nUnused2, int nU
 // A tokenizer that keeps its place in the globals above; a non-NULL string starts it over.
 // Skips blanks, cuts one token (up to a quote when it starts with one, else up to a blank) and
 // returns what follows it, or NULL when nothing is left.
-static char* FUN_0019b1ec(char* szCmdLine) {
+static char* MAC_SkipCommandLineToken(char* szCmdLine) {
     if (szCmdLine != NULL) {
         s_pCmdLineScan = szCmdLine;
         s_nCmdLineLeft = strlen(szCmdLine);

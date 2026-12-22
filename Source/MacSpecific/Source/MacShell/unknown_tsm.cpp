@@ -40,10 +40,10 @@ OSErr MAC_HandleTSMUpdateActiveInputArea(const AppleEvent* pAppleEvent);
 OSErr MAC_HandleTSMShowHideInputWindow(const AppleEvent* pAppleEvent, AppleEvent* pReply, SRefCon nRefCon);
 OSErr MAC_HandleTSMPosToOffset(const AppleEvent* pAppleEvent, AppleEvent* pReply);
 OSErr MAC_HandleTSMOffsetToPos(const AppleEvent* pAppleEvent, AppleEvent* pReply);
-void FUN_0019e432(void);
+void MAC_InitTextServices(void);
 
 // 1.14d mac: 0019dd07
-void FUN_0019dd07(void) {
+void MAC_IgnoreTSMInput(void) {
 }
 
 // 1.14d mac: 0019dd0c
@@ -132,7 +132,7 @@ void MAC_ConvertTextToUnicode(const char* pSrc, char* wszDest, int nSrcLength, i
 
 // 1.14d mac: 003b8d84
 // Where the text services' input goes: the text, whether it is committed, and the highlight range.
-static void (*s_pfnTSMInput)(const char*, bool, int*) = (void (*)(const char*, bool, int*))FUN_0019dd07;
+static void (*s_pfnTSMInput)(const char*, bool, int*) = (void (*)(const char*, bool, int*))MAC_IgnoreTSMInput;
 
 // 1.14d mac: 0019df93
 // The text services 'updt' handler: the active input area's text converted to Unicode and
@@ -256,7 +256,7 @@ static TSMDocumentID s_hTSMDocument;
 // 1.14d mac: 0019e432
 // Takes the Script Manager's variable 8 down to 0, installs the four text services AppleEvent
 // handlers and drops any text services document.
-void FUN_0019e432(void) {
+void MAC_InitTextServices(void) {
     s_nSavedScriptVariable = GetScriptManagerVariable(8);
     SetScriptManagerVariable(8, 0);
     static AEEventHandlerUPP s_pfnUpdate = NewAEEventHandlerUPP((AEEventHandlerProcPtr)MAC_HandleTSMUpdateActiveInputArea);
@@ -287,7 +287,7 @@ void MAC_DisposeTSMDocument(void) {
 // 1.14d mac: 0019e64a
 // Where the text services' input goes; the empty handler for none.
 void MAC_SetTSMInputCallback(void (*pfnCallback)(const char*, bool, int*)) {
-    void (*pfnInput)(const char*, bool, int*) = (void (*)(const char*, bool, int*))FUN_0019dd07;
+    void (*pfnInput)(const char*, bool, int*) = (void (*)(const char*, bool, int*))MAC_IgnoreTSMInput;
     if (pfnCallback != NULL) {
         pfnInput = pfnCallback;
     }

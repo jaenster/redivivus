@@ -52,7 +52,7 @@ struct D2OGLDisplayModeStrc {
     D2OGLDisplayModeStrc() = default;
     D2OGLDisplayModeStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2OGLDisplayModeStrc(DWORD a0, DWORD a1) : dwSizeFlags(a0), dwRefreshFixed(a1) {}
+    D2OGLDisplayModeStrc(DWORD dwFlags, DWORD dwRefresh) : dwSizeFlags(dwFlags), dwRefreshFixed(dwRefresh) {}
 
     /* 0x00 */ DWORD dwSizeFlags;
     /* 0x04 */ DWORD dwRefreshFixed;

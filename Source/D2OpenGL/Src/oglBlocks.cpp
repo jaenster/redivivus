@@ -74,9 +74,9 @@ typedef void (*D2OGLFrameCallbackFn)();
 #endif
 
 // 1.14d mac: 00552590
-uint8_t * DAT_00552590 = 0; D2_GLOBAL_GUARD(DAT_00552590, "DAT_00552590");
+uint8_t * gpWallBlockBuffer = 0; D2_GLOBAL_GUARD(gpWallBlockBuffer, "DAT_00552590");
 // 1.14d mac: 00552598
-BYTE * PTR_00552598 = 0; D2_GLOBAL_GUARD(PTR_00552598, "PTR_00552598");
+BYTE * gpGroundTileBuffer = 0; D2_GLOBAL_GUARD(gpGroundTileBuffer, "PTR_00552598");
 
 namespace D2OpenGL::oglBlocks {
 
@@ -101,29 +101,29 @@ static void OGL_DecodeGroundTileBlocks(struct D2TileLibraryEntryStrc * pTile, BY
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002dee38
 void OGLBLOCKS_AllocBuffers() {
-    DAT_00552590 = (uint8_t*)D2_ALLOC_AT(0x400, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x31);
-    DAT_00552594 = (uint8_t*)D2_ALLOC_AT(0x1000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x32);
-    PTR_00552598 = (BYTE*)D2_ALLOC_AT(0x20000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x33);
+    gpWallBlockBuffer = (uint8_t*)D2_ALLOC_AT(0x400, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x31);
+    gpUnusedBlockBuffer = (uint8_t*)D2_ALLOC_AT(0x1000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x32);
+    gpGroundTileBuffer = (BYTE*)D2_ALLOC_AT(0x20000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x33);
 }
 
 // Frees the three oglBlocks.cpp buffers.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002deec5
 void OGLBLOCKS_FreeBuffers() {
-    if (DAT_00552590) {
-      D2_FREE_AT((void*)DAT_00552590, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x3a);
-      DAT_00552590 = 0;
+    if (gpWallBlockBuffer) {
+      D2_FREE_AT((void*)gpWallBlockBuffer, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x3a);
+      gpWallBlockBuffer = 0;
     }
-    if (DAT_00552594) {
-      D2_FREE_AT((void*)DAT_00552594, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x40);
-      DAT_00552594 = 0;
+    if (gpUnusedBlockBuffer) {
+      D2_FREE_AT((void*)gpUnusedBlockBuffer, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x40);
+      gpUnusedBlockBuffer = 0;
     }
-    if (!PTR_00552598) {
+    if (!gpGroundTileBuffer) {
       return;
     }
 
-    D2_FREE_AT(PTR_00552598, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x46);
-    PTR_00552598 = 0;
+    D2_FREE_AT(gpGroundTileBuffer, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglBlocks.cpp", 0x46);
+    gpGroundTileBuffer = 0;
 }
 
 // Ensures the tile is loaded, decodes it into a 160x80 (or 256x128) buffer, uploads it once, sets the filter and binds the texture.
@@ -144,18 +144,18 @@ BOOL OGL_PrepareGroundTileTexture(D2TileLibraryEntryStrc * pTile) {
 
     if (!nTextureId) {
       if (BOOL_005c8a64) {
-        OGL_DecodeGroundTileBlocks(pTile, PTR_00552598, 0xa0);
-        PTR_005e9edc->vptr->CreateTexture(PTR_005e9edc, PTR_00552598, 0xa0, 0x50, 1, pTile, 0, 0);
+        OGL_DecodeGroundTileBlocks(pTile, gpGroundTileBuffer, 0xa0);
+        gpTextures->vptr->CreateTexture(gpTextures, gpGroundTileBuffer, 0xa0, 0x50, 1, pTile, 0, 0);
       } else {
-        OGL_DecodeGroundTileBlocks(pTile, PTR_00552598, 0x100);
-        PTR_005e9edc->vptr->CreateTexture(PTR_005e9edc, PTR_00552598, 0x100, 0x80, 1, pTile, 0, 0);
+        OGL_DecodeGroundTileBlocks(pTile, gpGroundTileBuffer, 0x100);
+        gpTextures->vptr->CreateTexture(gpTextures, gpGroundTileBuffer, 0x100, 0x80, 1, pTile, 0, 0);
       }
 
       OGL_SetTextureFilter(2);
       nTextureId = pTile->nTextureCacheIndex;
     }
 
-    CD2Textures::CD2TEXTURES_TouchEntry(PTR_005e9edc, (int)nTextureId);
+    CD2Textures::CD2TEXTURES_TouchEntry(gpTextures, (int)nTextureId);
     bResult = 1;
     return bResult;
 }
@@ -249,11 +249,11 @@ void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
       nTextureId = pBlock->nTextureCacheIndex;
     }
 
-    uint8_t* pRowDst = (uint8_t*)DAT_00552590;
+    uint8_t* pRowDst = (uint8_t*)gpWallBlockBuffer;
     if (!nTextureId) {
       uint8_t nCount;
       pRunStart = pBlock->pPixelData;
-      Storm::Source::SMem::SMemZero((void*)DAT_00552590, 0x400);
+      Storm::Source::SMem::SMemZero((void*)gpWallBlockBuffer, 0x400);
       nRows = 0x20;
       do {
         pSrc = pRunStart + 2;
@@ -290,12 +290,12 @@ void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
         pRunStart = pSrc;
       } while (nRows);
 
-      PTR_005e9edc->vptr->CreateTexture(PTR_005e9edc, (void*)DAT_00552590, 0x20, 0x20, 2, pBlock, 0, 0);
+      gpTextures->vptr->CreateTexture(gpTextures, (void*)gpWallBlockBuffer, 0x20, 0x20, 2, pBlock, 0, 0);
       OGL_SetTextureFilter(1);
       nTextureId = pBlock->nTextureCacheIndex;
     }
 
-    CD2Textures::CD2TEXTURES_TouchEntry(PTR_005e9edc, (int)nTextureId);
+    CD2Textures::CD2TEXTURES_TouchEntry(gpTextures, (int)nTextureId);
 }
 
 // Releases the tile's own texture and the texture of each of its sub-blocks from the texture manager.
@@ -304,7 +304,7 @@ void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
 // Windows: D2CMP calls this callback __fastcall (argument in ECX); the Mac build has no fastcall.
 void __fastcall OGL_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
     if (0 < pTile->nTextureCacheIndex) {
-      CD2Textures::CD2TEXTURES_ReleaseById(PTR_005e9edc, (int)pTile->nTextureCacheIndex);
+      CD2Textures::CD2TEXTURES_ReleaseById(gpTextures, (int)pTile->nTextureCacheIndex);
     }
 
     int nSubTiles = pTile->nSubTiles;
@@ -317,7 +317,7 @@ void __fastcall OGL_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
       int nTextureId_00;
       nTextureId_00 = (int)pTile->pSubTiles[nTextureId].nTextureCacheIndex;
       if (0 < nTextureId_00) {
-        CD2Textures::CD2TEXTURES_ReleaseById(PTR_005e9edc, nTextureId_00);
+        CD2Textures::CD2TEXTURES_ReleaseById(gpTextures, nTextureId_00);
         nSubTiles = pTile->nSubTiles;
       }
 

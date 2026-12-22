@@ -19,10 +19,10 @@ void DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, uint32_t nColor, u
 }
 
 // 1.14d mac: 002b5c1c
-// A renderer is installed and the display is windowed: the state's fullscreen flag
+// A renderer is installed and the display is full screen: the state's windowed flag
 // (005cbb90) is the dword at 0xC from 005cbb84, the cell the binary addresses it by (the state
 // starts with the init option, g_nRendererInitOption).
-int FUN_002b5c1c(void) {
+int MacIsFullscreen(void) {
     int bResult = 0;
     if (RENDERER_CurrentRenderedFunctions != 0) {
         bResult = (&g_nRendererInitOption)[3] == 0;
@@ -31,13 +31,13 @@ int FUN_002b5c1c(void) {
 }
 
 // 1.14d mac: 002b5d9a
-int FUN_002b5d9a(void) {
+int MacGfxUnknown1(void) {
     return 1;
 }
 
 // 1.14d mac: 002b5da4
 // This and the next two forward their one argument to the renderer slot.
-int FUN_002b5da4(EventRecord* pEvent) {
+int RendererClampMouseEvent(EventRecord* pEvent) {
     if (RENDERER_CurrentRenderedFunctions != 0) {
         return RENDERER_CurrentRenderedFunctions->pfnSlot2C(pEvent);
     }
@@ -45,7 +45,7 @@ int FUN_002b5da4(EventRecord* pEvent) {
 }
 
 // 1.14d mac: 002b5dc3
-int FUN_002b5dc3(Point* pPoint) {
+int RendererGlobalToLocal(Point* pPoint) {
     if (RENDERER_CurrentRenderedFunctions != 0) {
         return RENDERER_CurrentRenderedFunctions->pfnSlot30(pPoint);
     }
@@ -53,7 +53,7 @@ int FUN_002b5dc3(Point* pPoint) {
 }
 
 // 1.14d mac: 002b5de2
-int FUN_002b5de2(Point* pPoint) {
+int RendererLocalToGlobal(Point* pPoint) {
     if (RENDERER_CurrentRenderedFunctions != 0) {
         return RENDERER_CurrentRenderedFunctions->pfnSlot34(pPoint);
     }
@@ -61,7 +61,7 @@ int FUN_002b5de2(Point* pPoint) {
 }
 
 // 1.14d mac: 002b6035
-void FUN_002b6035(void) {
+void MacResetViewport(void) {
 }
 
 #endif
