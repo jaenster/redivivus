@@ -99,8 +99,8 @@ void TestFiles() {
     char szModule[MAX_PATH];
     CHECK(GetModuleFileNameA(nullptr, szModule, sizeof(szModule)) == strlen(szModule) && WinPath("Game.exe") == szModule);
     char szTemp[MAX_PATH];
-    DWORD nTemp = GetTempPathA(sizeof(szTemp), szTemp);
-    CHECK(nTemp > 3 && szTemp[1] == ':' && szTemp[nTemp - 1] == '\\');
+    DWORD nTempLength = GetTempPathA(sizeof(szTemp), szTemp);
+    CHECK(nTempLength > 3 && szTemp[1] == ':' && szTemp[nTempLength - 1] == '\\');
     char szTempFile[MAX_PATH];
     UINT uUnique = GetTempFileNameA(g_sDir.c_str(), "BNetAd", 0, szTempFile);
     CHECK(uUnique != 0 && strstr(szTempFile, "BNe") && GetFileAttributesA(szTempFile) == 0x20);

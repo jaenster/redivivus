@@ -301,9 +301,9 @@ SBIG_LOCAL void BigBufferMulMod(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB
                              BigStack* pStack) {
     int nDepth = pStack->nDepth;
     pStack->nDepth = nDepth + 1;
-    BigBuffer* pTemp = &pStack->atBuffers[nDepth];
-    BigBufferMul(pTemp, pA, pB, pStack);
-    BigBufferDiv(pTemp, pResult, pTemp, pModulus, pStack);
+    BigBuffer* pProduct = &pStack->atBuffers[nDepth];
+    BigBufferMul(pProduct, pA, pB, pStack);
+    BigBufferDiv(pProduct, pResult, pProduct, pModulus, pStack);
     pStack->nDepth = pStack->nDepth - 1;
 }
 

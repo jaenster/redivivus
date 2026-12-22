@@ -91,14 +91,14 @@ bool IniFile::Save(const std::string& sPath) const {
             sText += (e.sKey.empty() ? e.sLine : e.sKey + "=" + e.sValue) + "\r\n";
         }
     }
-    std::string sTemp = sPath + ".tmp";
-    FILE* pFile = fopen(sTemp.c_str(), "wb");
+    std::string sTempPath = sPath + ".tmp";
+    FILE* pFile = fopen(sTempPath.c_str(), "wb");
     if (!pFile) {
         return false;
     }
     bool bOk = fwrite(sText.data(), 1, sText.size(), pFile) == sText.size();
     bOk = fclose(pFile) == 0 && bOk;
-    return bOk && rename(sTemp.c_str(), sPath.c_str()) == 0;
+    return bOk && rename(sTempPath.c_str(), sPath.c_str()) == 0;
 }
 
 IniFile::Section* IniFile::Find(const char* szSection) {

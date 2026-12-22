@@ -382,8 +382,8 @@ const char* POSIX_SettingsFile(void) {
 }
 
 DWORD GetTempPathA(DWORD nBufferLength, LPSTR lpBuffer) {
-    const char* szTmp = getenv("TMPDIR");
-    std::string sDir = StripTrailingSlash(szTmp && *szTmp ? szTmp : "/tmp");
+    const char* szTempDir = getenv("TMPDIR");
+    std::string sDir = StripTrailingSlash(szTempDir && *szTempDir ? szTempDir : "/tmp");
     char szReal[PATH_MAX];
     if (realpath(sDir.c_str(), szReal)) {
         sDir = szReal;

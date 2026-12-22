@@ -239,13 +239,13 @@ void TestSplitMake() {
 
 int main() {
     char aTemplate[] = "/tmp/d2crttestXXXXXX";
-    char* szTmp = mkdtemp(aTemplate);
-    if (!szTmp) {
+    char* szTempDir = mkdtemp(aTemplate);
+    if (!szTempDir) {
         perror("mkdtemp");
         return 2;
     }
     char aReal[PATH_MAX];
-    g_sDir = realpath(szTmp, aReal) ? aReal : szTmp;
+    g_sDir = realpath(szTempDir, aReal) ? aReal : szTempDir;
     g_sDir += "/install";
     setenv("D2_INSTALL_DIR", g_sDir.c_str(), 1);
     char aCwd[PATH_MAX];
@@ -269,7 +269,7 @@ int main() {
     TestOpen();
     TestSplitMake();
     printf("%d checks, %d failures\n", g_nChecks, g_nFailures);
-    std::string sCleanup = "rm -rf '" + std::string(szTmp) + "'";
+    std::string sCleanup = "rm -rf '" + std::string(szTempDir) + "'";
     if (g_nFailures == 0) {
         (void)system(sCleanup.c_str());
     }
