@@ -48,24 +48,24 @@ namespace D2VideoTest {
 
 using Atl::CRegKey;
 
-int32_t gnUnused_00417538 = 0;                                      // 1.13d D2VidTst: 00417538
+int32_t gnUnused1 = 0;                                      // 1.13d D2VidTst: 00417538
 int32_t gnD3DDevice1Recommend = 0;                                  // 1.13d D2VidTst: 0041753c
 char gszProductText[0x1000];                                        // 1.13d D2VidTst: 00417540
 int32_t gnOsDetectState = 0;                                        // 1.13d D2VidTst: 00418540
-uint8_t gbUnused_00418544 = 0;                                      // 1.13d D2VidTst: 00418544
+uint8_t gbUnused1 = 0;                                      // 1.13d D2VidTst: 00418544
 char gszProductTextNT4[0x1000];                                     // 1.13d D2VidTst: 00418548
 char gszSupportText[0x1000];                                        // 1.13d D2VidTst: 00419548
 int32_t gnD3DDevice0Recommend = 0;                                  // 1.13d D2VidTst: 0041a548
 HINSTANCE ghInstance = nullptr;                                     // 1.13d D2VidTst: 0041a54c
 DWORD gdwTestGlide = 0;                                             // 1.13d D2VidTst: 0041a550
-uint8_t gbUnused_0041a554 = 0;                                      // 1.13d D2VidTst: 0041a554
+uint8_t gbUnused2 = 0;                                      // 1.13d D2VidTst: 0041a554
 int32_t gnDDrawDevice0Recommend = 0;                                // 1.13d D2VidTst: 0041a558
 int32_t gnGlideRecommend = 0;                                       // 1.13d D2VidTst: 0041a55c
-int32_t gnUnused_0041a560 = 0;                                      // 1.13d D2VidTst: 0041a560
-uint8_t gbUnused_0041a564 = 0;                                      // 1.13d D2VidTst: 0041a564
+int32_t gnUnused2 = 0;                                      // 1.13d D2VidTst: 0041a560
+uint8_t gbUnused3 = 0;                                      // 1.13d D2VidTst: 0041a564
 DWORD gdwTestD3D = 0;                                               // 1.13d D2VidTst: 0041a568
 HWND ghRunningDialog = nullptr;                                     // 1.13d D2VidTst: 0041a56c
-uint8_t gbUnused_0041a570 = 0;                                      // 1.13d D2VidTst: 0041a570
+uint8_t gbUnused4 = 0;                                      // 1.13d D2VidTst: 0041a570
 DWORD gdwTestDDraw = 0;                                             // 1.13d D2VidTst: 0041a574
 int32_t gnDDrawDevice1Recommend = 0;                                // 1.13d D2VidTst: 0041a578
 D2VideoDeviceStrc gaVideoDevices[D2VT_DEVICE_COUNT];                // 1.13d D2VidTst: 0041acc8
@@ -626,14 +626,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     }
 
     Fog::Src::ErrorManager::InitErrorManager(const_cast<char *>("D2VideoTest"), nullptr, TRUE);
-    gbUnused_0041a564 = 0;
-    gbUnused_0041a570 = 0;
-    gbUnused_0041a554 = 0;
-    gbUnused_00418544 = 0;
+    gbUnused3 = 0;
+    gbUnused4 = 0;
+    gbUnused2 = 0;
+    gbUnused1 = 0;
     ghInstance = hInstance;
-    gnUnused_00417538 = -1;
+    gnUnused1 = -1;
     gnGlideRecommend = 0;
-    gnUnused_0041a560 = 0;
+    gnUnused2 = 0;
     gnD3DDevice1Recommend = 0;
     gnD3DDevice0Recommend = 0;
     gnDDrawDevice1Recommend = 0;
