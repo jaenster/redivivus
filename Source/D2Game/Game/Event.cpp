@@ -505,12 +505,12 @@ void __fastcall FreeTimerQueue(::SGAMEDATA * pGame) {
       return;
     }
 
-    D2TimerListStrc* pMemoryToFree_00 = pMemoryToFree->pTimerList;
-    while (pMemoryToFree_00) {
+    D2TimerListStrc* pTimerList = pMemoryToFree->pTimerList;
+    while (pTimerList) {
       D2TimerListStrc* pNextPool;
-      pNextPool = pMemoryToFree_00->pNextList;
-      D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree_00, ".\\GAME\\Event.cpp", 0x314);
-      pMemoryToFree_00 = pNextPool;
+      pNextPool = pTimerList->pNextList;
+      D2_FREE_POOL_AT(pGame->pMemoryPool, pTimerList, ".\\GAME\\Event.cpp", 0x314);
+      pTimerList = pNextPool;
     }
 
     D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree, ".\\GAME\\Event.cpp", 0x317);

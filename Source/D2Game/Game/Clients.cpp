@@ -374,14 +374,14 @@ static void __stdcall sOnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc * pCl
       return;
     }
 
-    D2RoomStrc* pRoom_00;
-    pRoom_00 = pClient->pRoom;
-    if (pRoom_00 == pRoom) {
+    D2RoomStrc* pPreviousRoom;
+    pPreviousRoom = pClient->pRoom;
+    if (pPreviousRoom == pRoom) {
       return;
     }
 
-    D2Common::DUNGEON::Dungeon::DrlgRoomSwapRoomDataForRoomEx(pRoom_00, pRoom);
-    D2Common::DUNGEON::Dungeon::DrlgRoomSwapActiveRoomExBetweenLevels(pRoom_00, pRoom);
+    D2Common::DUNGEON::Dungeon::DrlgRoomSwapRoomDataForRoomEx(pPreviousRoom, pRoom);
+    D2Common::DUNGEON::Dungeon::DrlgRoomSwapActiveRoomExBetweenLevels(pPreviousRoom, pRoom);
     D2RoomStrc** ppNewAdjacentRooms;
     ppNewAdjacentRooms = 0;
     int nNewRoomCountTmp;
@@ -394,8 +394,8 @@ static void __stdcall sOnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc * pCl
     ppOldAdjacentRooms = 0;
     int nOldRoomCount;
     nOldRoomCount = 0;
-    if (pRoom_00) {
-      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom_00, &ppOldAdjacentRooms, &nOldRoomCount);
+    if (pPreviousRoom) {
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pPreviousRoom, &ppOldAdjacentRooms, &nOldRoomCount);
     }
 
     int nNewRoomIdx;

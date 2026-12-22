@@ -442,7 +442,7 @@ BOOL __fastcall IsUploadedSaveAllowed(uint32_t nClientId);
 BOOL __fastcall ReceiveUploadedSave(uint32_t nClientId, struct D2GSMsg6CUploadSaveStrc * pMsg);
 uint32_t __stdcall GetCycleLastSecond();
 void __stdcall QServerGetMemoryUsage(uint32_t * pOutCurrent, uint32_t * pOutMax);
-uint32_t __stdcall ReturnArgument(uint32_t dwTmp);
+uint32_t __stdcall ReturnArgument(uint32_t dwValue);
 // Returns the dword at 00731008 (initialised to 100, never written). Nothing calls or references this getter and it is the global's only reader; the meaning of the 100 is not proven.
 // Provenance: 1.14d asm 0052dc10 MOV EAX,[0x00731008]; RET, no code or data reference to 0052dc10 (byte scan).
 uint32_t __stdcall GetServerConstant();
