@@ -295,9 +295,9 @@ void __fastcall SetCurrentAiCommand(D2UnitStrc * pUnit, int32_t nStepDelta, D2Mo
     pAiGeneral->pCmdCurrent = pAiCmd;
 }
 
-// Searches a monster's AI command ring for a node whose first arg (nCmdArg[0]) matches nCmdArg0. Starts from pCmdCurrent->pNext and wraps around. If bSetCurrent is non-zero, advances pCmdCurrent to the found node. Returns the matching D2MonsterAiCmdStrc* or NULL if not found or unit invalid.
+// Searches a monster's AI command ring for a node whose first arg (nCmdArg[0]) matches nCmdId. Starts from pCmdCurrent->pNext and wraps around. If bSetCurrent is non-zero, advances pCmdCurrent to the found node. Returns the matching D2MonsterAiCmdStrc* or NULL if not found or unit invalid.
 // 1.14d mac: 001a18c3
-D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(D2UnitStrc * pUnit, int nCmdArg0, int32_t bSetCurrent) {
+D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(D2UnitStrc * pUnit, int nCmdId, int32_t bSetCurrent) {
     D2AiGeneralStrc* pAiGeneral = pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
     if (!pAiGeneral) {
       return nullptr;
@@ -309,16 +309,16 @@ D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(D2UnitStrc * pUnit, int nCmdArg
     }
 
     D2MonsterAiCmdStrc* pNext = pCurrent->pNext;
-    if (pNext->nCmdArg[0] != nCmdArg0) {
+    if (pNext->nCmdArg[0] != nCmdId) {
       do {
         if (pNext == pCurrent) {
           break;
         }
 
         pNext = pNext->pNext;
-      } while (pNext->nCmdArg[0] != nCmdArg0);
+      } while (pNext->nCmdArg[0] != nCmdId);
 
-      if (pNext->nCmdArg[0] != nCmdArg0) {
+      if (pNext->nCmdArg[0] != nCmdId) {
         return nullptr;
       }
     }
