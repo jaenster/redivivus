@@ -52,7 +52,7 @@ void __stdcall SetCreateGameSuccess(BOOL bSuccess);
 struct D2McpGameInfoStrc * __stdcall GetCharSelectBuffer();
 void __stdcall ClearCharSelectBuffer();
 uint32_t __stdcall GetD2GSGameHash();
-void __stdcall SendCharCreate(char * szCharName, uint32_t dwArg1, uint32_t dwArg2);
+void __stdcall SendCharCreate(char * szCharName, uint32_t dwClassId, uint32_t dwStatus);
 void __stdcall SendCharLogonThunk(char * szText);
 uint32_t __stdcall GetJoinTimestamp();
 BOOL __stdcall GetIsMPCJoinSuccesfull();

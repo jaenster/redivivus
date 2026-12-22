@@ -156,7 +156,7 @@ public:
     static uint32_t* __fastcall InitLink(uint32_t* pData);
     static void __fastcall LinkedListUnlinkSelf3(StormLinkStrc* pNode);
     void ConstructInPlace();
-    static void* __fastcall Unknown3(void* pData, int nArg2, int nArg3);
+    static void* __fastcall Unknown3(void* pData, int nUnused, int nUnused2);
     void Constructor2();
     void Constructor3();
 };
@@ -595,7 +595,7 @@ template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChun
 // Copies pSource's link offset and resets this list's terminator to empty.
 // Byte-identical to TSExplicitList<StringEntryNode,..>::Assign 0060e370.
 template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Assign(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>* pSource);
-template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Unknown3(void* pData, int nArg2, int nArg3);
+template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Unknown3(void* pData, int nUnused, int nUnused2);
 template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::LinkNode(TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pNode, uint32_t nLinkType, TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pExisting);
 template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags);
 

@@ -8,11 +8,11 @@
 
 #ifndef RECON_FPTD_pfnPkwareRead
 #define RECON_FPTD_pfnPkwareRead
-typedef uint32_t (*pfnPkwareRead)(void * pBuf, uint32_t * pnSize, void * pParam);
+typedef uint32_t (*pfnPkwareRead)(void * pBuf, uint32_t * pnSize, void * pContext);
 #endif
 #ifndef RECON_FPTD_pfnPkwareWrite
 #define RECON_FPTD_pfnPkwareWrite
-typedef void (*pfnPkwareWrite)(void * pBuf, uint32_t * pnSize, void * pParam);
+typedef void (*pfnPkwareWrite)(void * pBuf, uint32_t * pnSize, void * pContext);
 #endif
 
 static uint8_t gaCRT_PKWareLitLenBitsTableC[256] = {

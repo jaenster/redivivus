@@ -399,7 +399,7 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
 // Removes one registered handler from an event type.
 // @oracle SEvtUnregisterHandler
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtUnregisterHandler @10017460 in Mac PPC 1.10b Storm
-// @rename-basis Behaviour plus argument count, both confirmed against the PPC. Four arguments here, and .SEvtUnregisterHandler reads exactly r3..r6. It finds the (eventId, subId) event, indexes its HANDLER table by arg3 and unlinks the handler nodes whose node[0] equals arg3 and whose node[2] - the callback stored by SEvtRegisterHandler - equals arg4, decrementing the per-event handler count at pEvent[3]+8. The event record itself survives. SEvtUnregisterType 00426810 takes only two arguments (and .SEvtUnregisterType reads only r3, r4), frees every handler table and deletes the event record.
+// @rename-basis Behaviour plus argument count, both confirmed against the PPC. Four arguments here, and .SEvtUnregisterHandler reads exactly r3..r6. It finds the (eventId, subId) event, indexes its HANDLER table by dwKey and unlinks the handler nodes whose node[0] equals dwKey and whose node[2] - the callback stored by SEvtRegisterHandler - equals pfnHandler, decrementing the per-event handler count at pEvent[3]+8. The event record itself survives. SEvtUnregisterType 00426810 takes only two arguments (and .SEvtUnregisterType reads only r3, r4), frees every handler table and deletes the event record.
 // @former-name SEVT_RemoveEventCallback (invented)
 // @note Ghidra types node[0]/node[2]/node[3] through a bogus FILE* (_ptr/_base/_flag); the record is {key, priority, pfnHandler, next}.
 BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32_t dwKey, pfnSEvtHandler pfnHandler) {
@@ -924,10 +924,10 @@ static D2_FORCEINLINE BREAKCMD* SEVT_DeleteBreakCmdInline(BREAKCMD* pBreakCmd) {
     return pNext;
 }
 
-// Dispatches an event: looks the (eventId, subId) pair up in the hash table and invokes every handler whose key matches arg3, walking the chain in descending registration-counter (priority) order. Locks SEvt's critical section and drains the break-command queue that SEvtBreakHandlerChain 00426e80 feeds.
+// Dispatches an event: looks the (eventId, subId) pair up in the hash table and invokes every handler whose key matches dwKey, walking the chain in descending registration-counter (priority) order. Locks SEvt's critical section and drains the break-command queue that SEvtBreakHandlerChain 00426e80 feeds.
 // @oracle SEvtDispatch
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtDispatch @10017d50 in Mac PPC 1.10b Storm
-// @rename-basis Behaviour. The only function in SEVT that invokes registered handler callbacks: SEVT_LookupEvent(arg1, arg2), then walks the event's handler table selecting nodes whose node[0] equals arg3 with a strictly decreasing node[1] priority, calling node[2] with arg4 as its single argument, and returning whether any handler ran. Nothing in the body is Windows-message specific - the old name's uMsg is the handler key that SEvtRegisterHandler stores at node[0], and the callback receives only arg4.
+// @rename-basis Behaviour. The only function in SEVT that invokes registered handler callbacks: SEVT_LookupEvent(dwEventId, dwSubId), then walks the event's handler table selecting nodes whose node[0] equals dwKey with a strictly decreasing node[1] priority, calling node[2] with pData as its single argument, and returning whether any handler ran. Nothing in the body is Windows-message specific - the old name's uMsg is the handler key that SEvtRegisterHandler stores at node[0], and the callback receives only pData.
 // @former-name SEVT_DispatchWindowMessage (invented. Its caller WND_DispatchWindowMessage 00420b00 is the Windows-message layer; this is not.)
 BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKey, void * pData) {
     // Static local variables (originally global data)

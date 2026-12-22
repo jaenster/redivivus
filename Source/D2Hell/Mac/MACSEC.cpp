@@ -64,7 +64,7 @@ void TSLINK_Unlink(int* pLink) {
 
 // 1.14d mac: 002b7162
 // Unlinks every node: the node the head's next link refers to, until there is none.
-void FUN_002b7162(int* pList) {
+void TSLIST_UnlinkAll(int* pList) {
     unsigned int pNode = pList[2];
     while (true) {
         if ((pNode == 0) | (pNode & 1)) {
@@ -81,7 +81,7 @@ void FUN_002b7162(int* pList) {
 // 1.14d mac: 002b70ca
 // The list's destructor: unlink all, then the head link.
 void TSLIST_Destructor(int pList) {
-    FUN_002b7162((int*)pList);
+    TSLIST_UnlinkAll((int*)pList);
     TSLINK_Unlink((int*)(pList + 4));
 }
 

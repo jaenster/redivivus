@@ -202,8 +202,8 @@ int __stdcall LoadPalette(char * szDatFile, char * szPl2File) {
     char szDatFullPath[260];
     if (!szDatFile) {
       char szPl2FullPath[260];
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPl2FullPath, "%s\\%s", "DATA\\GLOBAL", "palette\\act1\\pal.dat");
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDatFullPath, "%s\\%s", "DATA\\GLOBAL", "palette\\act1\\pal.pl2");
+      wsprintfA(szPl2FullPath, "%s\\%s", "DATA\\GLOBAL", "palette\\act1\\pal.dat");
+      wsprintfA(szDatFullPath, "%s\\%s", "DATA\\GLOBAL", "palette\\act1\\pal.pl2");
       LoadPaletteFiles(szPl2FullPath, szDatFullPath);
     } else {
       LoadPaletteFiles(szDatFile, szPl2File);

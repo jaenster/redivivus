@@ -9,11 +9,11 @@
 
 #ifndef RECON_FPTD_pfnPkwareRead
 #define RECON_FPTD_pfnPkwareRead
-typedef uint32_t (*pfnPkwareRead)(void * pBuf, uint32_t * pnSize, void * pParam);
+typedef uint32_t (*pfnPkwareRead)(void * pBuf, uint32_t * pnSize, void * pContext);
 #endif
 #ifndef RECON_FPTD_pfnPkwareWrite
 #define RECON_FPTD_pfnPkwareWrite
-typedef void (*pfnPkwareWrite)(void * pBuf, uint32_t * pnSize, void * pParam);
+typedef void (*pfnPkwareWrite)(void * pBuf, uint32_t * pnSize, void * pContext);
 #endif
 
 namespace Storm::_3rdparty::PKWARE::implode {

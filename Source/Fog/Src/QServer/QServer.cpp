@@ -65,7 +65,7 @@ typedef void (__fastcall *fpD2QServerLineHook)(uint32_t nIpAddress, char * szFil
 #endif
 #ifndef RECON_FPTD_fpD2QServerPacketClassifier
 #define RECON_FPTD_fpD2QServerPacketClassifier
-typedef int32_t (__fastcall *fpD2QServerPacketClassifier)(uint8_t * pbPacket, size_t nSize, uint32_t * pnPacketSize, int * pnUnknown, int * pnPacketClass, int * pnTimeoutMs, uint32_t dwArg1, uint32_t dwArg2, uint32_t nParam);
+typedef int32_t (__fastcall *fpD2QServerPacketClassifier)(uint8_t * pbPacket, size_t nSize, uint32_t * pnPacketSize, int * pnUnknown, int * pnPacketClass, int * pnTimeoutMs, uint32_t dwClientToken, uint32_t dwServerToken, uint32_t dwClientIpAddress);
 #endif
 #ifndef RECON_FPTD_fpD2QServerSourceLineHook
 #define RECON_FPTD_fpD2QServerSourceLineHook
@@ -89,11 +89,11 @@ static unsigned int gdwHacklistLastLogTime = {}; D2_STATIC_GUARD(gdwHacklistLast
 
 namespace Fog::Src {
 
-void __stdcall Unknown1(D2QServerStrc * dwArg1, uint32_t dwArg2) {
+void __stdcall Unknown1(D2QServerStrc * pQServer, uint32_t dwUnused) {
 
 }
 
-void __stdcall Unknown2(uint32_t dwArg1) {
+void __stdcall Unknown2(uint32_t dwUnused) {
 
 }
 
@@ -520,8 +520,8 @@ int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pByt
 }
 
 // Variant of WaitForEmptyEvent 006be4e0 with the same parameter list (D2QServerStrc*, DWORD). It handles pQServer->bUseNtLocalMode by calling
-// QServerNT::PumpIoCompletionQueues(pQServer, dwParam) instead of bailing out, and it narrows
-// the result to BOOL - (WaitForSingleObject(hEmptyEvent, dwParam) == WAIT_OBJECT_0).
+// QServerNT::PumpIoCompletionQueues(pQServer, dwTimeoutMs) instead of bailing out, and it narrows
+// the result to BOOL - (WaitForSingleObject(hEmptyEvent, dwTimeoutMs) == WAIT_OBJECT_0).
 // Sole caller is D2Game::Game::Server::WaitForEmptyEvent2 @0052b6d0.
 // 006be4e0 returns 0 outright in NT-local mode and passes the raw DWORD wait result through;
 // its caller is D2Game::Game::Server::WaitForEmptyEvent @0052b1f0.
@@ -1005,7 +1005,7 @@ int __stdcall CountAllQueuedPackets(D2QServerStrc * pQServer) {
 // The body here is RET 0x4 (bytes c2 04 00) - a __stdcall
 // no-op that pops one dword of arguments. Sole caller is D2Game::Game::Server::Unknown7
 // @0052b6f0. The name states the stack cleanup, which is the only recoverable fact.
-void __stdcall Unknown3(D2QServerStrc * dwArg1) {
+void __stdcall Unknown3(D2QServerStrc * pQServer) {
 
 }
 
@@ -1013,7 +1013,7 @@ void __stdcall Unknown3(D2QServerStrc * dwArg1) {
 // no-op that pops two dwords of arguments. Sole caller is D2Game::Game::Server::Unknown7
 // @0052b700, itself the two-argument member of that (legal, arity-distinct) overload pair.
 // The name states the stack cleanup, which is the only recoverable fact.
-void __stdcall Unknown6(D2QServerStrc * dwArg1, uint32_t dwArg2) {
+void __stdcall Unknown6(D2QServerStrc * pQServer, uint32_t dwUnused) {
 
 }
 

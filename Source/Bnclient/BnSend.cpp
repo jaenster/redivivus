@@ -452,7 +452,7 @@ int __fastcall SendDisplayAd(char * szDestPath, void * pPoolMgr) {
     // Frame -1300..-8 is ONE Ghidra variable the decompiler printed as 5 locals.
     // Separate locals let the compiler reorder them, so the pieces are one struct.
     struct __frame0_t {
-      char acStack_514[4];
+      char acPlatformId[4];
       int nGameCode;
       uint32_t dwLastAdId;
       uint8_t byReserved0;
@@ -462,16 +462,16 @@ int __fastcall SendDisplayAd(char * szDestPath, void * pPoolMgr) {
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 1292, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
 #if !defined(_WIN32) && D2_OS_MAC
-    memcpy(__frame0.acStack_514, "CAMX", sizeof(__frame0.acStack_514));
+    memcpy(__frame0.acPlatformId, "CAMX", sizeof(__frame0.acPlatformId));
 #else
-    memcpy(__frame0.acStack_514, "68XI", sizeof(__frame0.acStack_514));
+    memcpy(__frame0.acPlatformId, "68XI", sizeof(__frame0.acPlatformId));
 #endif
     BOOL bIsExpansion = BnSend::D2CheckExpansionGame();
     __frame0.nGameCode = bIsExpansion ? 0x44325850 : 0x44324456;
     __frame0.dwLastAdId = g_dwLastAdId;
     __frame0.byReserved0 = 0;
     __frame0.byReserved1 = 0;
-    Send(0x21, __frame0.acStack_514, 0xe);
+    Send(0x21, __frame0.acPlatformId, 0xe);
     return 1;
 }
 
@@ -542,7 +542,7 @@ void __stdcall FreeGameListData() {
 }
 
 // 1.14d mac: 00056f78
-void * __fastcall SendGetAdvListEx(char * szText1, char * szText2, uint32_t dwParam1, uint32_t dwParam2) {
+void * __fastcall SendGetAdvListEx(char * szText1, char * szText2, uint32_t dwUnused, uint32_t dwUnused2) {
     SID_C2S_GetAdvListEx aPacketBuf;
     aPacketBuf.dwCondition1 = 0;
     aPacketBuf.dwCondition2 = 0;

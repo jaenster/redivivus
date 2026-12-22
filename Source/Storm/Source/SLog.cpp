@@ -108,7 +108,7 @@ static void __stdcall OutputTime(int32_t bHasData, D2SLogStrc * pLog) {
       _SYSTEMTIME localTime;
       gdwSLogLastTime = dwTickCount;
       /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&localTime);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(gszSLogTimeStr, "%u/%u %02u:%02u:%02u.%03u  ", (uint32_t)localTime.wMonth, (uint32_t)localTime.wDay, (uint32_t)localTime.wHour, (uint32_t)localTime.wMinute, (uint32_t)localTime.wSecond, (uint32_t)localTime.wMilliseconds);
+      wsprintfA(gszSLogTimeStr, "%u/%u %02u:%02u:%02u.%03u  ", (uint32_t)localTime.wMonth, (uint32_t)localTime.wDay, (uint32_t)localTime.wHour, (uint32_t)localTime.wMinute, (uint32_t)localTime.wSecond, (uint32_t)localTime.wMilliseconds);
       gnSLogTimeStrLen = SSTR::SStrLen(gszSLogTimeStr);
     }
     if (bHasData) {

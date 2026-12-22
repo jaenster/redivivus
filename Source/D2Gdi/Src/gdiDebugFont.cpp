@@ -61,7 +61,7 @@ void __fastcall DrawString(int nPosX, int nPosY, char * szFormat, va_list va) {
 
     char szFormatted[512];
     tagRECT sTextRect;
-    /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormatted, szFormat, va);
+    /* va_list arglist for wvsprintfA */ wvsprintfA(szFormatted, szFormat, va);
     HDC hdc = GetDC((HWND)0x0);
     HDC hdcMem = CreateCompatibleDC(hdc);
     HBITMAP hBitmap = GetBitmapHandle();
@@ -434,8 +434,8 @@ void __fastcall ClearScreen(BOOL bPartial) {
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall ClearScreen2(int nParam, BYTE nRed, BYTE nGreen, BYTE nBlue) {
-    ClearFramebuffer(nParam);
+void __fastcall ClearScreen2(int bPartial, BYTE nRed, BYTE nGreen, BYTE nBlue) {
+    ClearFramebuffer(bPartial);
 }
 
 } // namespace D2Gdi::Renderer::Windowed

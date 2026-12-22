@@ -437,7 +437,7 @@ void __fastcall FaultFormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpre
       (*g_pfnFaultErrorCallback)(szFile, nLine, szExpression);
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuffer, "An assertion has failed.\n\nFile:\t\t%s\nLine:\t\t%d\nExpression:\t%s\n\nAbort to exit, Retry to break, Ignore to continue", szFile, nLine, szExpression);
+    wsprintfA(szBuffer, "An assertion has failed.\n\nFile:\t\t%s\nLine:\t\t%d\nExpression:\t%s\n\nAbort to exit, Retry to break, Ignore to continue", szFile, nLine, szExpression);
     int nMsgBoxResult = MessageBoxA((HWND)0x0, szBuffer, "Diablo 2.EXE", 0x52212);
     if (nMsgBoxResult == 3) {
       FaultTerminateCurrentProcess();
@@ -670,7 +670,7 @@ void FaultShowFormattedError(uint32_t nErrorCode, ...) {
     char szFormattedMsg[512];
     char szErrorMsg[512];
     FaultFindErrorString(nErrorCode, szErrorMsg, 0x200);
-    /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
+    /* va_list arglist for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
     int nMsgBoxResult = MessageBoxA((HWND)0x0, szFormattedMsg, "Diablo 2.EXE", 0x2215);
     if (nMsgBoxResult != 4) {
       FaultTerminateCurrentProcess();
@@ -685,7 +685,7 @@ void FaultShowFormattedErrorAndTerminate(uint32_t nErrorCode, ...) {
     char szFormattedMsg[512];
     char szErrorMsg[512];
     FaultFindErrorString(nErrorCode, szErrorMsg, 0x200);
-    /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
+    /* va_list arglist for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
     FaultShowErrorAndTerminate(szFormattedMsg);
 }
 #endif
@@ -702,7 +702,7 @@ void FaultShowFormattedErrorWithArgs(uint32_t nErrorCode, ...) {
     // FaultShowErrorMessageBox, which the Mac build has inlined
     MessageBoxA((HWND)0x0, szFormattedMsg, lpCaption_006cc848, 0x2010);
 #else
-    /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
+    /* va_list arglist for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
     FaultShowErrorMessageBox(szFormattedMsg);
 #endif
 }

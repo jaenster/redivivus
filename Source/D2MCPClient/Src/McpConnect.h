@@ -120,7 +120,7 @@ void __stdcall SetCreateGameSuccess(BOOL bSuccess);
 struct D2McpGameInfoStrc * __stdcall GetCharSelectBuffer();
 void __stdcall ClearCharSelectBuffer();
 uint32_t __stdcall GetD2GSGameHash();
-void __stdcall SendCharCreate(char * szCharName, uint32_t dwArg1, uint32_t dwArg2);
+void __stdcall SendCharCreate(char * szCharName, uint32_t dwClassId, uint32_t dwStatus);
 void __stdcall SendCharLogonThunk(char * szText);
 uint32_t __stdcall GetJoinTimestamp();
 BOOL __stdcall GetIsMPCJoinSuccesfull();
@@ -161,7 +161,7 @@ void __stdcall SetCharCreateSuccess(BOOL bSuccess);
 uint32_t __stdcall GetD2GSConnectReady();
 void __stdcall SetD2GSConnectReady(BOOL bReady);
 void __stdcall SetJoinTimestamp(uint32_t nJoinTimestamp);
-void __stdcall McpConnectionLoop(int * pnParam);
+void __stdcall McpConnectionLoop(int * pnStartupInfo);
 // lpStartAddress parameter of CreateThread
 uint32_t __stdcall ThreadHandler();
 int32_t __fastcall SendStartUp(int * pnStartupInfo);

@@ -21,11 +21,11 @@ static_assert(sizeof(void*) != 4 || sizeof(D2BitStreamReaderStrc) == 0xc, "the b
 
 #ifndef RECON_FPTD_pfnPkwareRead
 #define RECON_FPTD_pfnPkwareRead
-typedef uint32_t (*pfnPkwareRead)(void * pBuf, uint32_t * pnSize, void * pParam);
+typedef uint32_t (*pfnPkwareRead)(void * pBuf, uint32_t * pnSize, void * pContext);
 #endif
 #ifndef RECON_FPTD_pfnPkwareWrite
 #define RECON_FPTD_pfnPkwareWrite
-typedef void (*pfnPkwareWrite)(void * pBuf, uint32_t * pnSize, void * pParam);
+typedef void (*pfnPkwareWrite)(void * pBuf, uint32_t * pnSize, void * pContext);
 #endif
 #ifndef RECON_FPTD_z_alloc_func
 #define RECON_FPTD_z_alloc_func

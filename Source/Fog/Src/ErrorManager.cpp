@@ -1021,7 +1021,7 @@ void DeadlockedThread(DWORD pThread, int32_t nTicks) {
     LogManager::ExitOrCrashCleanUpJmp();
 }
 
-void UnrecoverableInternalErrorAny(eFOG_ErrorType eErrorType, uint32_t dwParam, int32_t nAddress, int32_t nLine) {
+void UnrecoverableInternalErrorAny(eFOG_ErrorType eErrorType, uint32_t dwUnused, int32_t nAddress, int32_t nLine) {
     Safesock::WSACleanup();
     ErrorHandler(eErrorType, "", nLine, "Unrecoverable internal error %08x", nAddress);
     LogManager::ExitOrCrashCleanUpJmp();

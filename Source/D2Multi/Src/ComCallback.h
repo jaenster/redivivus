@@ -80,7 +80,7 @@ BOOL __fastcall CallbackUnknown1(uint32_t dwCbArg1, uint32_t dwCbArg2, char * sz
 // Adds or updates a channel user in gpChannelUserLinkedListHead sorted list. Allocates 0x48-byte node, copies username and raw BNet data. Updates existing entry if username matches.
 void __fastcall AddOrUpdateChannelUser(char * szUsername, uint8_t * pbRawData);
 void __fastcall FormatChatMessage(char * szText1, char * szText2, char * szFormattedOutput);
-BOOL __fastcall HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szChannelName);
+BOOL __fastcall HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szChannelName);
 BOOL __fastcall IgnoreChatEvent(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2);
 void __stdcall ClearChannelUserList();
 void __fastcall FormatWhisperFrom(uint16_t * wszText, int szSenderName);
@@ -91,14 +91,14 @@ void __stdcall UpdateChannelUserList();
 void __stdcall ClearChannelListView();
 // Handles BNet channel join event. Finds matching user in gpChannelUserListHead by username, then calls AddUserToChannelList to build the visual composite. Returns 1 on match, 0 if not found.
 BOOL __fastcall HandleChannelJoin(uint32_t dwUnused, uint32_t dwCbArg2, char * szUsername, uint8_t * pbRawData);
-BOOL __stdcall AppendServerMessage(uint32_t dwParam, char * szText);
+BOOL __stdcall AppendServerMessage(uint32_t dwUnused, char * szText);
 // Broadcasts chat message from local player to Battle.net channel. Retrieves current username from network interface, finds matching user in channel list to determine status flags (operator/speaker/moderator), formats message with username and clan tag prefix, then dispatches to chat system with appropriate color based on user status (0=operator red, 3=speaker/moderator yellow, 4=normal white).
 void __fastcall BroadcastChatMessage(char * szMessageBody);
 // Handles incoming BNet whisper message. Checks ignore list, finds sender in channel user list for status flags, formats sender/message and appends to chat with appropriate color.
 BOOL __fastcall HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szUsername, char * szText);
-BOOL __fastcall AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText);
-BOOL __fastcall AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText);
-BOOL __fastcall HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szInfoArg);
+BOOL __fastcall AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szText);
+BOOL __fastcall AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szText);
+BOOL __fastcall HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szInfoArg);
 BOOL __fastcall HandleInfoRequest2(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szInfoArg);
 BOOL __fastcall ProcessWhisperCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szRawText, char * szWhisperText);
 BOOL __fastcall HandleWhisperReply(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szAccountName);

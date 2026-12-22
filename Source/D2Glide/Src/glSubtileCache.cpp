@@ -99,7 +99,7 @@ static void AppendNodeToFreeTail(GlSubtileCacheStrc * pCache, GlSubtileCacheNode
 }
 
 // Removes and returns the head node from active LRU list (least-recently-used).
-GlSubtileCacheNodeStrc * __fastcall RemoveNodeFromHead(GlSubtileCacheNodeStrc * dwParam, GlSubtileCacheStrc * pCache) {
+GlSubtileCacheNodeStrc * __fastcall RemoveNodeFromHead(GlSubtileCacheNodeStrc * pUnused, GlSubtileCacheStrc * pCache) {
     GlSubtileCacheNodeStrc* pHeadNode = pCache->pActiveHead;
     if (!pHeadNode) {
       return nullptr;

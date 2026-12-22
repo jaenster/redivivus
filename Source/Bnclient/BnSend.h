@@ -99,7 +99,7 @@ struct SID_C2S_ClickAd {
     SID_C2S_ClickAd() = default;
     SID_C2S_ClickAd(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    SID_C2S_ClickAd(uint32_t a0, uint32_t a1) : dwAdId(a0), dwRequestType(a1) {}
+    SID_C2S_ClickAd(uint32_t dwId, uint32_t dwType) : dwAdId(dwId), dwRequestType(dwType) {}
 
     /* 0x00 */ uint32_t dwAdId;
     /* 0x04 */ uint32_t dwRequestType; // EDX!=0
@@ -240,7 +240,7 @@ int __stdcall SendLeaveGame();
 BOOL __fastcall GetEnterChatResponseFlags(uint32_t * pOutFlags);
 // @sourcefile .\BnSend.cpp
 void __stdcall FreeGameListData();
-void * __fastcall SendGetAdvListEx(char * szText1, char * szText2, uint32_t dwParam1, uint32_t dwParam2);
+void * __fastcall SendGetAdvListEx(char * szText1, char * szText2, uint32_t dwUnused, uint32_t dwUnused2);
 BOOL __fastcall SendNotifyJoin(char * szText1, char * szText2);
 // @sourcefile .\BnSend.cpp
 void __fastcall StoreUserProfileData(uint8_t * pbProfileData, uint32_t nDataSize);

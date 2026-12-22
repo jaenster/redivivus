@@ -430,8 +430,8 @@ void __fastcall ClearScreen(BOOL bPartial) {
     g_pD3DViewport->Clear2(1, &nViewportLeft, 1, -16777216, 0.0, 0);
 }
 
-// Calculates viewport rectangle based on screen panel layout. nScreenPanels=0: full screen. nScreenPanels=1: left half. nScreenPanels=2: right half. When nParam1=0, adds 32-pixel border and adjusts for status bar (47 pixels). When nParam1=1, applies quarter-width offset for panel centering (stored in pOffset).
-static void __thiscall CalcViewportRect(int nScreenPanels, RECT * pRect, int * pOffset, int nParam1) {
+// Calculates viewport rectangle based on screen panel layout. nScreenPanels=0: full screen. nScreenPanels=1: left half. nScreenPanels=2: right half. When bUsePanelOffset=0, adds 32-pixel border and adjusts for status bar (47 pixels). When bUsePanelOffset=1, applies quarter-width offset for panel centering (stored in pOffset).
+static void __thiscall CalcViewportRect(int nScreenPanels, RECT * pRect, int * pOffset, int bUsePanelOffset) {
     if (!pRect) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
       exit(-1);
@@ -441,7 +441,7 @@ static void __thiscall CalcViewportRect(int nScreenPanels, RECT * pRect, int * p
     pRect->right = RENDERER_nWindowWidth;
     pRect->top = 0;
     pRect->bottom = RENDERER_nWindowHeight - 0x2f;
-    if (!nParam1) {
+    if (!bUsePanelOffset) {
       pRect->left = -0x20;
       pRect->bottom += 0x20;
       switch (nScreenPanels) {

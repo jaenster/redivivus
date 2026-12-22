@@ -46,7 +46,7 @@ struct timeval {
     timeval() = default;
     timeval(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    timeval(long a0, long a1) : tv_sec(a0), tv_usec(a1) {}
+    timeval(long nSeconds, long nMicroseconds) : tv_sec(nSeconds), tv_usec(nMicroseconds) {}
 
     /* 0x00 */ long tv_sec;
     /* 0x04 */ long tv_usec;

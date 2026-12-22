@@ -183,7 +183,7 @@ void __stdcall FreeEmptyHeaps();
 BOOL __stdcall SMemDestroy();
 HSHEAP __stdcall SMemGetHeapByPtr(uint8_t * pObject);
 int32_t __stdcall SMemGetSize(void * pObject, char * szSourceFile, int32_t nSourceLine);
-HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t dwParam);
+HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t dwUnused);
 int32_t __stdcall SMemHeapDestroy(HSHEAP nHeapId);
 BOOL __stdcall SMemHeapFree(HSHEAP nHeapId, uint32_t dwFlags, void * pObject);
 int32_t __stdcall SMemHeapSize(HSHEAP nHeapId, uint32_t dwFlags, void * pObject);

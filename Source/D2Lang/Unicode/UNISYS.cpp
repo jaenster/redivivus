@@ -324,9 +324,9 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
 
     // the argument slot as an integer: a number for %d and %u, a string pointer for %s
 #if !defined(_WIN32) && D2_OS_LINUX
-    intptr_t nArg = (intptr_t)apVarArgs[0];
+    intptr_t nVarSlot = (intptr_t)apVarArgs[0];
 #else
-    intptr_t nArg = *(intptr_t*)__va;
+    intptr_t nVarSlot = *(intptr_t*)__va;
 #endif
     *wszDst = L'\0';
     int nCharCount = 0;
@@ -386,9 +386,9 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
           char szNumBuf[16];
           memset(wszNumBuf, 0, sizeof(wszNumBuf));
           if (wSpec.wChar == L'd') {
-            _itoa((int)nArg, szNumBuf, 10); // the vararg slot holds an int for %d: its low 32 bits on x64
+            _itoa((int)nVarSlot, szNumBuf, 10); // the vararg slot holds an int for %d: its low 32 bits on x64
           } else {
-            _ultoa((uint32_t)nArg, szNumBuf, 10);
+            _ultoa((uint32_t)nVarSlot, szNumBuf, 10);
           }
           D2Lang::toUnicode(wszNumBuf, szNumBuf, _countof(wszNumBuf));
           const int nLen = UNICODE_WideLenInl(wszNumBuf);
@@ -402,7 +402,7 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
         }
 
         case L's': {
-          const uint16_t* pwszArg = (const uint16_t*)nArg;
+          const uint16_t* pwszArg = (const uint16_t*)nVarSlot;
           const int nLen = UNICODE_WideLenInl(pwszArg);
           if (!nLen || nLen + nCharCount + 1 >= nMaxChars) {
             AppendWideStringN(wszDst, (uint16_t*)pwszArg, nMaxChars - nCharCount - 1);
@@ -434,7 +434,7 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
 
       wszFmt += 2;
       ++pnArgCur;
-      nArg = *pnArgCur;
+      nVarSlot = *pnArgCur;
     } while (*wszFmt != L'\0');
 }
 

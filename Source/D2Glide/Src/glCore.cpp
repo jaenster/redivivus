@@ -656,7 +656,7 @@ void __fastcall PlayCutScene(char * szFile, int32_t nResolutionMode, void * fpFr
     gbPlayingCutScene = 0;
 }
 
-static BOOL sInitWindow(int32_t nParam, HWND hWnd) {
+static BOOL sInitWindow(int32_t nResolutionMode, HWND hWnd) {
     // Static local variables (originally global data)
     static uint32_t gnGlideRendererInitialized = 0x1; D2_STATIC_GUARD(gnGlideRendererInitialized, "D2Glide::Renderer::Glide::sInitWindow::gnGlideRendererInitialized");
     static int gnGlideRefreshRate640; D2_STATIC_GUARD_BSS(gnGlideRefreshRate640, "D2Glide::Renderer::Glide::sInitWindow::gnGlideRefreshRate640");
@@ -677,7 +677,7 @@ static BOOL sInitWindow(int32_t nParam, HWND hWnd) {
 
     GenerateDebugFont();
     nResult = 0;
-    if (nParam == 0) {
+    if (nResolutionMode == 0) {
       screen_resolution = 7;
       RENDERER_nWindowWidth = 640;
       RENDERER_nWindowHeight = 480;
@@ -688,7 +688,7 @@ static BOOL sInitWindow(int32_t nParam, HWND hWnd) {
       RENDERER_nWindowHeight = 600;
       refresh_rate = gnGlideRefreshRate800;
     }
-    switch (nParam) {
+    switch (nResolutionMode) {
     case 0:
     case 2:
       gbGlidePerspectiveMode = 1;

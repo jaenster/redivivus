@@ -52,7 +52,7 @@ namespace D2Glide::glSubtileCache {
 // @sourcefile .\Src\glSubtileCache.cpp
 int __fastcall Init(struct GlSubtileCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwSubtileSize);
 // Removes and returns the head node from active LRU list (least-recently-used).
-struct GlSubtileCacheNodeStrc * __fastcall RemoveNodeFromHead(struct GlSubtileCacheNodeStrc * dwParam, struct GlSubtileCacheStrc * pCache);
+struct GlSubtileCacheNodeStrc * __fastcall RemoveNodeFromHead(struct GlSubtileCacheNodeStrc * pUnused, struct GlSubtileCacheStrc * pCache);
 // Promotes a subtile cache node to most-recently-used position (active list tail).
 void __fastcall PromoteNodeToMRU(struct GlSubtileCacheStrc * pCache, int nNodeIndex1Based);
 // Removes the subtile-cache node at 0-based nNodeIndex (sRemoveNodeByIndex), clears its

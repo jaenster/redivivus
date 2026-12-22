@@ -1137,7 +1137,7 @@ void __stdcall BinkDrawVideoFrame() {
     BinkNextFrame(gpBinkVideoDirectDraw);
 }
 
-void __fastcall BinkPlayVideoFile(char * szFileName, int32_t nParam, fnBinkFrameCallback pfnFrameCallback) {
+void __fastcall BinkPlayVideoFile(char * szFileName, int32_t nResolutionMode, fnBinkFrameCallback pfnFrameCallback) {
     // Static local variables (originally global data)
     static uint32_t gbBinkDDrawVideoExitRequested; D2_STATIC_GUARD_BSS(gbBinkDDrawVideoExitRequested, "D2DDraw::Renderer::DirectDraw::BinkPlayVideoFile::gbBinkDDrawVideoExitRequested");
     static unsigned int gdwBinkVideoLastClickTick; D2_STATIC_GUARD_BSS(gdwBinkVideoLastClickTick, "D2DDraw::Renderer::DirectDraw::BinkPlayVideoFile::gdwBinkVideoLastClickTick");
@@ -1166,7 +1166,7 @@ void __fastcall BinkPlayVideoFile(char * szFileName, int32_t nParam, fnBinkFrame
     if (pFileHandle) {
       DWORD dwEndTick;
       nOpenFlags = 0x800000;
-      switch (nParam) {
+      switch (nResolutionMode) {
         case 1:
           {
             nOpenFlags = 0x30800000;

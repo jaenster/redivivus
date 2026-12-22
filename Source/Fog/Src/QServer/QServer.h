@@ -27,7 +27,7 @@ typedef void (__fastcall *fpD2QServerLineHook)(uint32_t nIpAddress, char * szFil
 #endif
 #ifndef RECON_FPTD_fpD2QServerPacketClassifier
 #define RECON_FPTD_fpD2QServerPacketClassifier
-typedef int32_t (__fastcall *fpD2QServerPacketClassifier)(uint8_t * pbPacket, size_t nSize, uint32_t * pnPacketSize, int * pnUnknown, int * pnPacketClass, int * pnTimeoutMs, uint32_t dwArg1, uint32_t dwArg2, uint32_t nParam);
+typedef int32_t (__fastcall *fpD2QServerPacketClassifier)(uint8_t * pbPacket, size_t nSize, uint32_t * pnPacketSize, int * pnUnknown, int * pnPacketClass, int * pnTimeoutMs, uint32_t dwClientToken, uint32_t dwServerToken, uint32_t dwClientIpAddress);
 #endif
 #ifndef RECON_FPTD_fpD2QServerSinglePlayerSendHook
 #define RECON_FPTD_fpD2QServerSinglePlayerSendHook
@@ -358,8 +358,8 @@ void __stdcall SetPerIpConnectionLimit(struct D2QServerStrc * pQServer, int nPer
 DWORD __stdcall WaitForEmptyEvent(struct D2QServerStrc * pQServer, DWORD dwTimeoutMs);
 int __stdcall DequeueModePacket(struct D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t nSize);
 // Variant of WaitForEmptyEvent 006be4e0 with the same parameter list (D2QServerStrc*, DWORD). It handles pQServer->bUseNtLocalMode by calling
-// QServerNT::PumpIoCompletionQueues(pQServer, dwParam) instead of bailing out, and it narrows
-// the result to BOOL - (WaitForSingleObject(hEmptyEvent, dwParam) == WAIT_OBJECT_0).
+// QServerNT::PumpIoCompletionQueues(pQServer, dwTimeoutMs) instead of bailing out, and it narrows
+// the result to BOOL - (WaitForSingleObject(hEmptyEvent, dwTimeoutMs) == WAIT_OBJECT_0).
 // Sole caller is D2Game::Game::Server::WaitForEmptyEvent2 @0052b6d0.
 // 006be4e0 returns 0 outright in NT-local mode and passes the raw DWORD wait result through;
 // its caller is D2Game::Game::Server::WaitForEmptyEvent @0052b1f0.
@@ -378,12 +378,12 @@ void __stdcall SetHackMode(struct D2QServerStrc * pQServer, BOOL bUseQServerHack
 // The body here is RET 0x4 (bytes c2 04 00) - a __stdcall
 // no-op that pops one dword of arguments. Sole caller is D2Game::Game::Server::Unknown7
 // @0052b6f0. The name states the stack cleanup, which is the only recoverable fact.
-void __stdcall Unknown3(struct D2QServerStrc * dwArg1);
+void __stdcall Unknown3(struct D2QServerStrc * pQServer);
 // The body here is RET 0x8 (bytes c2 08 00) - a __stdcall
 // no-op that pops two dwords of arguments. Sole caller is D2Game::Game::Server::Unknown7
 // @0052b700, itself the two-argument member of that (legal, arity-distinct) overload pair.
 // The name states the stack cleanup, which is the only recoverable fact.
-void __stdcall Unknown6(struct D2QServerStrc * dwArg1, uint32_t dwArg2);
+void __stdcall Unknown6(struct D2QServerStrc * pQServer, uint32_t dwUnused);
 // Adds a token-filter entry (expected masked token + mask-table index) to QServer's game-token filter table.
 void __fastcall AddGameTokenFilter(struct D2QServerStrc * pQServer, uint32_t nMaskTableIndex, uint32_t nExpectedMaskedToken);
 int __fastcall MatchesGameTokenFilterThunk(struct D2QServerStrc * pQServer, uint32_t nValue);
@@ -402,8 +402,8 @@ void __stdcall QSrvCloseRemoteConnectionThunk(struct D2QServerStrc * pQServer, i
 void __stdcall QSDisconnectIP(struct D2QServerStrc * pQServer, in_addr addr, char * szText, int nLine);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-void __stdcall Unknown1(struct D2QServerStrc * dwArg1, uint32_t dwArg2);
-void __stdcall Unknown2(uint32_t dwArg1);
+void __stdcall Unknown1(struct D2QServerStrc * pQServer, uint32_t dwUnused);
+void __stdcall Unknown2(uint32_t dwUnused);
 // The body here is a bare
 // RET (byte c3) - __cdecl, so the caller cleans up. Every call site pushes a tag pointer
 // (006cc837, the empty string) followed by a printf-style format and its arguments:

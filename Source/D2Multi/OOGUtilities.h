@@ -141,9 +141,9 @@ BOOL __stdcall OnPressLevelRestrictionUp(struct D2ControlMsg * pControlMsg);
 // OnPress of the create-game level-restriction down button gUIGameListLevelRestrictionDownButton: reads gUILevelRestrictionEditBox, subtracts 1 while above 0 and writes it back through gszOogLevelRestrictionText; returns 1.
 // Provenance: asm 004434e0 (RET 4); fpOnPressCallback of form record 0070df00.
 BOOL __stdcall OnPressLevelRestrictionDown(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall SendPasswordPacket(DWORD dwParam1, DWORD dwParam2, char * szText);
-BOOL __stdcall IsFirstCharPrintableAscii(DWORD dwParam1, DWORD dwParam2, char * szText);
-BOOL __stdcall FilterPrintableAsciiChar(DWORD dwParam1, DWORD dwParam2, char * szText);
+BOOL __stdcall SendPasswordPacket(DWORD dwEditBox, DWORD dwPosition, char * szText);
+BOOL __stdcall IsFirstCharPrintableAscii(DWORD dwEditBox, DWORD dwPosition, char * szText);
+BOOL __stdcall FilterPrintableAsciiChar(DWORD dwEditBox, DWORD dwPosition, char * szText);
 void __stdcall RefreshGameList();
 void __stdcall SetJoinGameError();
 int __stdcall EnterChatPumpCallback(int nFrameIndex);
@@ -191,7 +191,7 @@ void __stdcall RequestGameListFromServer();
 // If nScreenToShow == 2 (REALM/Battle.net): sends MCP 0x05 GAMELIST request (reqid=CreateJoinGameRequestId)
 // over d2cs; server replies with one 0x05 packet per game + a token=-2 terminator (see ReceiveGameList).
 void __stdcall RequestGameList();
-BOOL __stdcall SendGamePassword(DWORD dwParam1, DWORD dwParam2, char * szText);
+BOOL __stdcall SendGamePassword(DWORD dwEditBox, DWORD dwPosition, char * szText);
 int __stdcall EditboxCallbackOOGUtilSetJoinGameError(void * pUnknown);
 int __stdcall HandleGameCreation(struct D2ControlMsg * pControlMsg);
 // Applies the state of gUIGameListLevelRestrictionCheckbox to the create-game dialog: checked makes gUILevelRestrictionEditBox and gUIGameListLevelRestrictionUp/DownButton visible and active and gUIGameListLevelRestrictionInactiveImage/InactiveArrowButton inactive, unchecked the reverse; re-sets string 0x148b on gUIGameListLevelRestrictionLabel and 0x148c ("Levels") on gUIGameListLevelRestrictionLevelsLabel (alignment 4 checked, 5 unchecked), then calls RefreshGameList.
@@ -231,7 +231,7 @@ void __fastcall CopyChannelName(char * szText1, char * szText2);
 int __stdcall CheckUsername1(struct D2ControlMsg * pControlMsg);
 int __stdcall CheckUsername2(struct D2ControlMsg * pControlMsg);
 int __stdcall CheckUsername3(struct D2ControlMsg * pControlMsg);
-int __stdcall CheckUsername4(DWORD dwParam);
+int __stdcall CheckUsername4(DWORD dwUnused);
 void __stdcall AppendChatText(uint16_t * wszText);
 int __fastcall CheckStringFilter(DWORD dwUnused, char * szText);
 #endif // D2_MODULE_D2Multi
