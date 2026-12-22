@@ -1331,13 +1331,13 @@ static bool sInitCopyInventoryForTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnitSt
 void __fastcall PlrTradeFreeTradeCopyInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2TradeRecordStrc* pMemoryToFree;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2TradeRecordStrc* pMemoryToFree_00 = pPlayerData->pTradeCopyInventory;
-    if (!pMemoryToFree_00) {
+    D2TradeRecordStrc* pTradeCopy = pPlayerData->pTradeCopyInventory;
+    if (!pTradeCopy) {
       return;
     }
 
-    D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree_00->pSaveBuffer, ".\\PLAYER\\PlrTrade.cpp", 0x822);
-    D2TradeItemUidPairStrc* pTradeNode = pMemoryToFree_00->pUidPairList;
+    D2_FREE_POOL_AT(pGame->pMemoryPool, pTradeCopy->pSaveBuffer, ".\\PLAYER\\PlrTrade.cpp", 0x822);
+    D2TradeItemUidPairStrc* pTradeNode = pTradeCopy->pUidPairList;
     while (pTradeNode) {
       D2TradeItemUidPairStrc* pNextNode;
       pNextNode = pTradeNode->pNext;
@@ -1345,8 +1345,8 @@ void __fastcall PlrTradeFreeTradeCopyInventory(::SGAMEDATA * pGame, D2UnitStrc *
       pTradeNode = pNextNode;
     }
 
-    pMemoryToFree_00->pUidPairList = 0;
-    D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree_00, ".\\PLAYER\\PlrTrade.cpp", 0x82b);
+    pTradeCopy->pUidPairList = 0;
+    D2_FREE_POOL_AT(pGame->pMemoryPool, pTradeCopy, ".\\PLAYER\\PlrTrade.cpp", 0x82b);
     pPlayerData->pTradeCopyInventory = 0;
 }
 
@@ -1915,8 +1915,8 @@ void __fastcall PlrTradeCancelTradeAndCleanup(::SGAMEDATA * pGame, D2UnitStrc * 
     ITEMS::ItemMode::RebuildBookScrollSkillQuantities(pGame, pUnit2);
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x969);
     GAME::SCmd::SendTradeRequest(pClient, 0xc);
-    D2ClientStrc* pClient_00 = UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x96a);
-    GAME::SCmd::SendTradeRequest(pClient_00, 0xc);
+    D2ClientStrc* pClient2 = UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x96a);
+    GAME::SCmd::SendTradeRequest(pClient2, 0xc);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_REFRESHVENDOR, 0);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_REFRESHVENDOR, 0);
     GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);

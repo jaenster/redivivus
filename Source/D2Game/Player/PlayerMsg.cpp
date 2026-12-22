@@ -1844,8 +1844,8 @@ static D2SkillStrc * __stdcall sGetDualSwingSkill(D2SkillStrc * pSkill, D2UnitSt
     }
     if (pRightWeapon && pLeftWeapon && D2Common::ITEMS::Items::ITEMSIsA(pRightWeapon, ITEMTYPE_Weapon) && D2Common::ITEMS::Items::ITEMSIsA(pLeftWeapon, ITEMTYPE_Weapon)) {
 
-    int32_t nSkillParam4 = D2Common::Skills::GetParam4(pSkill);
-    if (!nSkillParam4) {
+    int32_t nDualSwingState = D2Common::Skills::GetParam4(pSkill);
+    if (!nDualSwingState) {
       pResultSkill = D2Common::Skills::GetSkillByIdAndOwner(pPlayer, SKILL_LeftHandSwing, -1);
       if (!pResultSkill) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x725);
@@ -2022,9 +2022,9 @@ eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntity(::SGAMEDATA * pGame,
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
     int32_t nPierceIdx = 1;
-    uint32_t nTargetGUID = (uint32_t)nPacket;
-    uint32_t nTargetGUID_00 = nSize;
-    sProcessSkillOnEntity(pGame, pUnit, D2Common::Units::GetLeftSkill(pUnit), nTargetGUID, nTargetGUID_00, nPierceIdx);
+    uint32_t nTargetUnitType = (uint32_t)nPacket;
+    uint32_t nTargetGUID = nSize;
+    sProcessSkillOnEntity(pGame, pUnit, D2Common::Units::GetLeftSkill(pUnit), nTargetUnitType, nTargetGUID, nPierceIdx);
     nStatus = SERVERSTATUS_OK;
     return (eD2ServerIncomingStatus)nStatus;
 }
@@ -2046,9 +2046,9 @@ eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntityEx(::SGAMEDATA * pGam
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
     int32_t nPierceIdx = 0;
-    uint32_t nTargetGUID = (uint32_t)nPacket;
-    uint32_t nTargetGUID_00 = nSize;
-    sProcessSkillOnEntity(pGame, pUnit, D2Common::Units::GetLeftSkill(pUnit), nTargetGUID, nTargetGUID_00, nPierceIdx);
+    uint32_t nTargetUnitType = (uint32_t)nPacket;
+    uint32_t nTargetGUID = nSize;
+    sProcessSkillOnEntity(pGame, pUnit, D2Common::Units::GetLeftSkill(pUnit), nTargetUnitType, nTargetGUID, nPierceIdx);
     nStatus = SERVERSTATUS_OK;
     return (eD2ServerIncomingStatus)nStatus;
 }
@@ -2163,8 +2163,8 @@ eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntity(::SGAMEDATA * pGame
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
     int32_t nPierceIdx = 1;
-    uint32_t nTargetGUID_00 = nSize;
-    sProcessSkillOnEntity(pGame, pUnit, D2Common::Units::GetRightSkill(pUnit), eTargetType, nTargetGUID_00, nPierceIdx);
+    uint32_t nTargetGUID = nSize;
+    sProcessSkillOnEntity(pGame, pUnit, D2Common::Units::GetRightSkill(pUnit), eTargetType, nTargetGUID, nPierceIdx);
     nStatus = SERVERSTATUS_OK;
     return (eD2ServerIncomingStatus)nStatus;
 }
@@ -2186,8 +2186,8 @@ eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntityEx(::SGAMEDATA * pGa
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
     int32_t nPierceIdx = 0;
-    uint32_t nTargetGUID_00 = nSize;
-    sProcessSkillOnEntity(pGame, pUnit, D2Common::Units::GetRightSkill(pUnit), eTargetType, nTargetGUID_00, nPierceIdx);
+    uint32_t nTargetGUID = nSize;
+    sProcessSkillOnEntity(pGame, pUnit, D2Common::Units::GetRightSkill(pUnit), eTargetType, nTargetGUID, nPierceIdx);
     nStatus = SERVERSTATUS_OK;
     return (eD2ServerIncomingStatus)nStatus;
 }
@@ -3849,13 +3849,13 @@ eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, D2UnitS
     SKILLS::SkillsServer::ApplyAllPassiveStates(pUnit);
     nStatVal = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     uint32_t nValue = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
-    uint32_t nValue_00 = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
+    uint32_t nMaxStamina = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nStatVal, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nValue, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nValue_00, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nMaxStamina, 0);
     SendAttributeUpdate(pUnit, 6, nStatVal, pUnit);
     SendAttributeUpdate(pUnit, 8, nValue, pUnit);
-    SendAttributeUpdate(pUnit, 10, nValue_00, pUnit);
+    SendAttributeUpdate(pUnit, 10, nMaxStamina, pUnit);
     pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
     D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_uninterruptable, 1);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_uninterruptable, 0);
@@ -4324,8 +4324,8 @@ static uint32_t __stdcall sCheckSyncWarpPath(::SGAMEDATA * pGame, D2UnitStrc * p
     nSavedPathType = D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);
     uint8_t nDistance;
     nDistance = D2Common::PATH::DynamicPath::GetMaxDistance(pDynamicPath);
-    D2UnitStrc* pUnit_00;
-    pUnit_00 = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    D2UnitStrc* pTargetUnit;
+    pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     uint32_t nSavedSP1X;
     nSavedSP1X = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
     uint32_t nSavedSP1Y;
@@ -4346,8 +4346,8 @@ static uint32_t __stdcall sCheckSyncWarpPath(::SGAMEDATA * pGame, D2UnitStrc * p
     D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, nSavedCollisionFlags);
     D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, nSavedPathType);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, nDistance);
-    if (pUnit_00) {
-      D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pUnit_00);
+    if (pTargetUnit) {
+      D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pTargetUnit);
       return bPathReachable;
     }
 

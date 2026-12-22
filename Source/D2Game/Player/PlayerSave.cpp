@@ -749,9 +749,9 @@ int32_t __fastcall PlrSaveSerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc * 
     return nWritten + 0x10;
 }
 
-static D2SaveFileHeaderStrc * __stdcall sPlrSaveCreateSaveFileReturnBuffer(int32_t nPlayerId, int32_t nExperiencePoints, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SaveFileHeaderStrc * pSaveFileHeader, int32_t bCheckCanSave) {
+static D2SaveFileHeaderStrc * __stdcall sPlrSaveCreateSaveFileReturnBuffer(int32_t bUseTradeCopy, int32_t nBufferSize, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SaveFileHeaderStrc * pSaveFileHeader, int32_t bCheckCanSave) {
     D2SaveFileHeaderStrc* pSaveFileResult = 0;
-    PlayerSave2::CreateSaveFile(pGame, pUnit, (uint8_t*)pSaveFileHeader, (int*)&pSaveFileResult, nExperiencePoints, nPlayerId, bCheckCanSave);
+    PlayerSave2::CreateSaveFile(pGame, pUnit, (uint8_t*)pSaveFileHeader, (int*)&pSaveFileResult, nBufferSize, bUseTradeCopy, bCheckCanSave);
     return pSaveFileResult;
 }
 
