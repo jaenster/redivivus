@@ -34,7 +34,7 @@ struct D2UnitStrc * __stdcall QServerFindUnitInFirstActiveGame(eD2UnitType eUnit
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 void __fastcall GetSaveCompleteClient(struct D2ClientStrc * pClient, struct D2ClientStrc * * ppClientOut);
-// Callback for iterating active clients: if *pnParam is 0 (not yet assigned), writes nParam into *pnParam. Used as a visitor to capture the first active client slot index.
+// Callback for iterating active clients: if *ppActiveClient is 0 (not yet assigned), writes pClient into *ppActiveClient. Used as a visitor to capture the first active client slot index.
 void __fastcall GetFirstActiveClient(struct D2ClientStrc * pClient, struct D2ClientStrc * * ppActiveClient);
 int __stdcall QServerCountClientsWithStatusFlag0x20Thunk();
 struct D2DrlgActStrc * __stdcall QServerGetActFromFirstActiveGame(int32_t nActIndex);
@@ -50,7 +50,7 @@ void __fastcall DebugTraceHitRoll(::SGAMEDATA * pGame, struct D2UnitStrc * pAtta
 void __fastcall SunitDmgDebugTraceAvoidRoll(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pDefender, uint32_t nChance, uint32_t nRoll, char * szAction);
 // @wasnamed nullsub - one name on two different functions.
 // @evidence RET 0x1C (c2 1c 00) - seven dword arguments.
-void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, uint32_t nPrevDamage, uint32_t nResist, uint32_t nDamageReduction, uint32_t nDamage, char * szElementName, uint32_t dwParam7);
+void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, uint32_t nPrevDamage, uint32_t nResist, uint32_t nDamageReduction, uint32_t nDamage, char * szElementName, uint32_t dwUnused);
 // One of four empty stubs at 005347b0/c0/d0/e0. 005347b0 and this one are both RET 0xC
 // (bytes c2 0c 00). The two 0xC stubs are byte-identical empty hooks with no recoverable semantics -
 // 005347b0 is called from D2Common::Unit::SUnitDmg::DamageRollAttackHit, this one from
@@ -63,7 +63,7 @@ void __fastcall QuestsSetDebugPrint(BOOL bResult);
 // Clears the global gbQuestReconnectMode flag (sets to 0), disabling quest-reconnect mode. Called during game teardown or after reconnect handling is complete.
 void __stdcall ClearGlobalFlag();
 void __stdcall TaskInitClock();
-// Task queue: calculates time until next scheduled task. Enters critical section for task slot (nParam & 0x1F), reads first task timestamp from priority queue, and returns delta from current timestamp.
+// Task queue: calculates time until next scheduled task. Enters critical section for task slot (nQueueSlot & 0x1F), reads first task timestamp from priority queue, and returns delta from current timestamp.
 void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A2Q3 - per-party-member cb (SetTaintedSunRewardOnPartyMember; invoked by PropagateRewardToParty).

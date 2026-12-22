@@ -24,12 +24,12 @@ namespace D2Game::GAME::Event::Dispatch::Monster {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-void __fastcall RemoveStatListFromUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-void __fastcall MonmodeUpdateHoverTextExpiry(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+void __fastcall RemoveStatListFromUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
+void __fastcall MonmodeUpdateHoverTextExpiry(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
+void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
 // Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (STATE_freeze) or is in mode-zero-death before dispatching. Events beyond UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN are silently ignored.
-void __fastcall DefaultCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2);
-void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pAttacker, uint32_t dwParam);
+void __fastcall DefaultCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nEventKey, int32_t nEventData);
+void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pAttacker, uint32_t dwUnused);
 // END-OF-FRAME AI DISPATCHER:
 // Called from movement mode processors (walk/run/skill cast)
 // Special cases for bosses: Baal(0x76,0xe6,0xe7), Diablo(0x6e), Duriel(0xf7), Mephisto(0x88), Baal2(0x193)

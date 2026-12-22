@@ -26,7 +26,7 @@ typedef void (__fastcall *fpTimerFunction)(::SGAMEDATA * pGame, struct D2UnitStr
 #endif
 #ifndef RECON_FPTD_fpTimerFunctionUnit
 #define RECON_FPTD_fpTimerFunctionUnit
-typedef BOOL (__fastcall *fpTimerFunctionUnit)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2);
+typedef BOOL (__fastcall *fpTimerFunctionUnit)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nEventKey, int32_t nEventData);
 #endif
 
 struct D2EventStrc;
@@ -354,8 +354,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TimerStrc {
     /* 0x08 */ struct D2UnitStrc * pUnit; // the unit the timer is assigned to
     /* 0x0C */ int nUnitGUID; // the global unique identifier of the unit the list is assigned to
     /* 0x10 */ eD2UnitType eUnitType; // the unit type of the unit this timer is assigned to
-    /* 0x14 */ int32_t nArg1; // passed to the timer callback as arg 4; mostly 0, sometimes an item GUID (was typed fnTimerCallback* as nUnitGid)
-    /* 0x18 */ int32_t nArg2; // Second timer argument, passed to the callback as nArg2 (asm: Dispatch* PUSH [timer+0x18])
+    /* 0x14 */ int32_t nEventKey; // passed to the timer callback as arg 4; mostly 0, sometimes an item GUID (was typed fnTimerCallback* as nUnitGid)
+    /* 0x18 */ int32_t nEventData; // Second timer argument, passed to the callback as nEventData (asm: Dispatch* PUSH [timer+0x18])
     /* 0x1C */ struct D2TimerStrc * pNextTimerList; // next timer in the type/frame bucket list; also the free-list link inside a pool
     /* 0x20 */ struct D2TimerStrc * pPrevTimerList; // previous timer in the type/frame bucket list (sRemoveAndRecycleTimer, SetEventInternal)
     /* 0x24 */ struct D2TimerStrc * pNextTimerOnUnit; // the next timer assigned to this unit
@@ -377,15 +377,15 @@ namespace D2Game::GAME::Event {
 
 // Function declarations
 // Public API for scheduling a delayed timer. Calculates absolute frame number (dwGameFrame + nDelay), calls SetEventInternal with NULL fpFunction (use type's default callback). Most heavily used timer entry point (265+ call sites). Used for skill durations, regen ticks, mode transitions, etc.
-void __fastcall SetEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int eTimerType, int nDelay, int32_t nArg1, int32_t nArg2);
+void __fastcall SetEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int eTimerType, int nDelay, int32_t nEventKey, int32_t nEventData);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // Walks pUnit's timer list (UNIT::SUnit::GetTimerList, then pNextTimerOnUnit) and
 // removes and recycles (sRemoveAndRecycleTimer) every timer whose nTimerType equals
-// nTimerType and, when nArg1 != 0, whose nArg1 (D2TimerStrc+0x14) equals nArg1. It fires
+// nTimerType and, when nEventKey != 0, whose nEventKey (D2TimerStrc+0x14) equals nEventKey. It fires
 // nothing; callers that want an immediate run call TriggerImmediate afterwards.
 // The 00540e73-00540e8c loop only calls sRemoveAndRecycleTimer.
-void __fastcall RemoveUnitTimersByType(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nArg1);
+void __fastcall RemoveUnitTimersByType(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nEventKey);
 // Removes timers matching both eTimerType and fpTimerFunction from a unit's timer list. Used for custom callback cleanup when a specific timer/callback pair needs cancellation (e.g., map reveal timer removal). Walks pNextTimerOnUnit and calls sRemoveAndRecycleTimer on matches.
 void __fastcall RemoveCustomTimer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, fpTimerFunctionUnit nfpTimerFunction);
 // Removes all timers from a unit's timer list by walking pNextTimerOnUnit chain and calling sRemoveAndRecycleTimer on each. Clears pUnit reference and resets the unit's timer list head to NULL. Called when a unit dies or is freed.
@@ -403,11 +403,11 @@ void __fastcall DispatchAllTimers(::SGAMEDATA * pGame);
 // Checks if a timer of the specified type already exists on a unit. Walks the unit's timer linked list (pNextTimerOnUnit) and returns the earliest scheduled frame number if a matching timer type is found, 0 if not found. Used to prevent duplicate timers on units.
 uint32_t __fastcall GetTimerFrame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType);
 // Triggers a timer for immediate execution without going through the scheduler. Calls sTriggerTimerInternal with NULL fpFunction (use default callback), nTimerType < 15 enforced. Used when animation ends or mode changes need instant callback invocation.
-void __fastcall TriggerImmediate(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nArg1, int32_t nArg2);
+void __fastcall TriggerImmediate(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nEventKey, int32_t nEventData);
 // Triggers an immediate timer with a custom callback function. Calls sTriggerTimerInternal with the supplied fpTimerFunction. Unused in the codebase (0 call sites), but provided as API symmetry with TriggerImmediate.
-void __fastcall TriggerWithCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, fpTimerFunctionUnit pfnTimer, int32_t nArg1, int32_t nArg2);
+void __fastcall TriggerWithCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, fpTimerFunctionUnit pfnTimer, int32_t nEventKey, int32_t nEventData);
 // Specialized variant of SetEvent that accepts a custom fpTimerFunction callback. Used for map reveal timer which needs a specific callback (PlayerCancelMapReveal). Calls SetEventInternal with non-NULL fpFunction, overriding the default type dispatcher.
-void __fastcall SetEventMapReveal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nFrame, fpTimerFunctionUnit fpFunction, int32_t nArg1, int32_t nArg2);
+void __fastcall SetEventMapReveal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nFrame, fpTimerFunctionUnit fpFunction, int32_t nEventKey, int32_t nEventData);
 #endif // D2_MODULE_D2Game
 // 12 internal functions (defined in .cpp)
 

@@ -88,7 +88,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPlaySoundStrc {
     D2SCmdPlaySoundStrc() = default;
     D2SCmdPlaySoundStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdPlaySoundStrc(uint8_t a0, uint8_t a1, int32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), nUnitGUID(a2), nSoundId(a3) {}
+    D2SCmdPlaySoundStrc(uint8_t byPacketId, uint8_t byUnitType, int32_t nGUID, uint16_t wSound) : nPacketId(byPacketId), nUnitType(byUnitType), nUnitGUID(nGUID), nSoundId(wSound) {}
 
     /* 0x00 */ uint8_t nPacketId; // 0x2C
     /* 0x01 */ uint8_t nUnitType; // [pUnit]
@@ -155,7 +155,7 @@ struct D2SCmdQuestPicksStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSetWarpDestStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nPortalFlags;
-    /* 0x02 */ uint8_t nParam2;
+    /* 0x02 */ uint8_t nDestLevelId;
     /* 0x03 */ uint32_t dwUnitGUID;
 }; D2_PACKED_END
 
@@ -165,7 +165,7 @@ struct D2SCmdVideoPlayStrc {
     D2SCmdVideoPlayStrc() = default;
     D2SCmdVideoPlayStrc(uint16_t v) { *reinterpret_cast<uint16_t*>(this) = v; }
     operator uint16_t() const { return *reinterpret_cast<const uint16_t*>(this); }
-    D2SCmdVideoPlayStrc(uint8_t a0, uint8_t a1) : nId(a0), nAct(a1) {}
+    D2SCmdVideoPlayStrc(uint8_t byId, uint8_t byAct) : nId(byId), nAct(byAct) {}
 
     /* 0x00 */ uint8_t nId;
     /* 0x01 */ uint8_t nAct;
@@ -188,11 +188,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterXYPathStrc
     /* 0x05 */ uint8_t nMoveType;
     /* 0x06 */ uint16_t wX;
     /* 0x08 */ uint16_t wY;
-    /* 0x0A */ uint8_t nParam1;
+    /* 0x0A */ uint8_t nStepNum;
     /* 0x0B */ uint8_t nHitClass;
     /* 0x0C */ uint8_t nPathType;
     /* 0x0D */ uint16_t wVelocityPct;
-    /* 0x0F */ uint8_t nParam4;
+    /* 0x0F */ uint8_t nMaxDistance;
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SCmdUnitChangeMonsterXYPathStrc
@@ -206,11 +206,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterIDPathStrc
     /* 0x08 */ uint16_t wY;
     /* 0x0A */ uint8_t nTargetType;
     /* 0x0B */ uint32_t dwTargetGUID;
-    /* 0x0F */ uint8_t nParam1;
+    /* 0x0F */ uint8_t nStepNum;
     /* 0x10 */ uint8_t nReserved;
     /* 0x11 */ uint8_t nPathType;
     /* 0x12 */ uint16_t wVelocityPct;
-    /* 0x14 */ uint8_t nParam3;
+    /* 0x14 */ uint8_t nMaxDistance;
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SCmdUnitChangeMonsterIDPathStrc
@@ -313,7 +313,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdDeltaAllSkillsStrc {
     D2SCmdDeltaAllSkillsStrc() = default;
     D2SCmdDeltaAllSkillsStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdDeltaAllSkillsStrc(uint8_t a0, uint32_t a1, int8_t a2, uint8_t a3, uint8_t a4) : nPacketId(a0), dwUnitGUID(a1), nBonusDelta(a2), nSkillElemType(a3), nSkillPage(a4) {}
+    D2SCmdDeltaAllSkillsStrc(uint8_t byPacketId, uint32_t dwGUID, int8_t nDelta, uint8_t byElemType, uint8_t byPage) : nPacketId(byPacketId), dwUnitGUID(dwGUID), nBonusDelta(nDelta), nSkillElemType(byElemType), nSkillPage(byPage) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwUnitGUID;
@@ -358,8 +358,8 @@ union D2SCmdStatChangeMonsterValueUnion {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv_CMD_BYTE_INT {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nArg1;
-    /* 0x02 */ uint32_t nArg2;
+    /* 0x01 */ uint8_t nUnitType;
+    /* 0x02 */ uint32_t nUnitGUID;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
@@ -369,7 +369,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdTextDataStrc {
     /* 0x01 */ char szText[4]; // unbounded strcpy in the original
     /* 0x05 */ uint16_t nFlag;
     /* 0x07 */ uint16_t nDataLen;
-    /* 0x09 */ uint16_t nParam;
+    /* 0x09 */ uint16_t wTmp;
     /* 0x0B */ uint8_t aData[401];
 }; D2_PACKED_END
 
@@ -416,7 +416,7 @@ void __fastcall SendStateCommand(struct D2ClientStrc * pClient, uint8_t nPacketI
 void __fastcall SendNewGame(struct D2ClientStrc * pClient, uint8_t nPacketId, ::SGAMEDATA * pGame);
 // Server-to-client act load command. Opcode 0x03. Instructs client to load a new act.
 void __fastcall SendNewAct(struct D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nAct, uint32_t nMapSeed, uint32_t nAutomap, uint16_t nArea);
-void __fastcall SendCmdByteInt(struct D2ClientStrc * pClient, uint8_t nPacketId, int nArg1, int32_t nArg2);
+void __fastcall SendCmdByteInt(struct D2ClientStrc * pClient, uint8_t nPacketId, int nUnitType, int32_t nUnitGUID);
 // Server-to-client portal flags notification. Opcode 0x5F, 5 bytes. Sends player's portal flags (GetPlayerPortalFlags) during character load sequence.
 void __fastcall SendPortalFlags(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwPortalFlags);
 // Server-to-client NPC health update. Opcode 0x0C, 9 bytes.
@@ -435,16 +435,16 @@ void __fastcall SendUnitChangeMonsterIDPath(struct D2ClientStrc * pClient, uint8
 void __fastcall SendUnitChangeMonsterXYPath(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t nMonsterGUID, uint8_t nMoveType, uint16_t wX, uint16_t wY, uint8_t nStepNum);
 // Sends S→C packet 0x68 (NPC move-to-entity, extended form) to one client. Looks up the monster unit by GUID, reads its current X/Y position (dynamic path for monsters/players, static path for objects/missiles), reads path type (remapping 0x08→0x0B) and clamped velocity-percent stat. Packs all fields into a 0x15-byte stack buffer and delivers via NET_D2GS_SERVER_SendPacket_Helper. No-ops silently if the unit is not found.
 void __fastcall SendUnitChangeMonsterIDPathEx(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t nMonsterGUID, uint8_t nMode, uint8_t nTargetUnitType, uint32_t dwTargetGUID, uint8_t nDistance, uint8_t nHpPercent, uint8_t nHitClass);
-// Extended variant of 0x67 NPC move. Looks up the monster by GUID, reads its dynamic path type and velocity percent stat, then sends a 16-byte move packet to pClient. Unlike the basic variant, accepts three extra flag bytes (bParam1/2/3) packed into the destination-Y/flags field. Path types 5-6 are overridden to type 1 (walk-to-last-waypoint); type 8 becomes 0xB.
+// Extended variant of 0x67 NPC move. Looks up the monster by GUID, reads its dynamic path type and velocity percent stat, then sends a 16-byte move packet to pClient. Unlike the basic variant, accepts three extra flag bytes (nDistance/nHpPercent/nHitClass) packed into the destination-Y/flags field. Path types 5-6 are overridden to type 1 (walk-to-last-waypoint); type 8 becomes 0xB.
 void __fastcall SendUnitChangeMonsterXYPathEx(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t nMonsterGUID, uint8_t nMoveType, uint16_t wDestXParam, uint16_t wDestY, uint8_t nDistance, uint8_t nHpPercent, uint8_t nHitClass);
 // Builds and sends S2C packet 0x6A (12 bytes) when a monster/NPC performs a stationary action while targeting a specific entity. Part of the NPC update family: 0x67 NpcMove, 0x68 NpcMoveToEntity, 0x69 NpcState (no target), 0x6A NpcStateToEntity (this), 0x6B NpcAction (no target), 0x6C NpcAttack, 0x6D NpcStop. Sent by SendUpdateToClient when animMode is non-moving, non-attacking, and unit has a target (e.g., casting curse, roaring, channeling).
 void __fastcall SendUnitChangeMonsterIDNoPath(struct D2ClientStrc * pClient, uint8_t nAnimMode, uint32_t dwNpcGUID, uint8_t nExtraData, uint8_t nTargetUnitType, uint32_t dwTargetGUID, uint8_t nHpPercent);
 // Server-to-client monster state update. Opcode 0x69.
-void __fastcall SendUnitChangeMonsterXYNoPath(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nState, uint16_t wStateParam1, uint16_t wStateParam2, uint8_t bParam1, uint8_t nHitClass);
+void __fastcall SendUnitChangeMonsterXYNoPath(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nState, uint16_t wStateParam1, uint16_t wStateParam2, uint8_t nModeData, uint8_t nHitClass);
 // Server-to-client monster attack message. Opcode 0x6C.
-void __fastcall SendUnitChangeMonsterIDPosition(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nAttackType, uint8_t nTargetUnitType, uint32_t dwTarget, uint8_t bParam2, uint16_t wX, uint16_t wY);
+void __fastcall SendUnitChangeMonsterIDPosition(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nAttackType, uint8_t nTargetUnitType, uint32_t dwTarget, uint8_t nModeData, uint16_t wX, uint16_t wY);
 // Server-to-client monster action message. Opcode 0x6B.
-void __fastcall SendUnitChangeMonsterXYPosition(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nAction, uint16_t wX, uint16_t wY, uint8_t bParam1, uint8_t nHitClass, uint16_t wX2, uint16_t wY2);
+void __fastcall SendUnitChangeMonsterXYPosition(struct D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nAction, uint16_t wX, uint16_t wY, uint8_t nModeData, uint8_t nHitClass, uint16_t wX2, uint16_t wY2);
 // Server-to-client monster stop message. Opcode 0x6D.
 void __fastcall SendUnitChangeMonsterNeutral(struct D2ClientStrc * pClient, uint32_t dwMonsterGUID, uint16_t nX, uint16_t nY, uint8_t nHpPercent128);
 // Server-to-client unit warp to an X/Y. Opcode 0x15.
@@ -528,7 +528,7 @@ void __fastcall SendItemSwapBodyItem(struct D2ClientStrc * pClient, struct D2Uni
 void __fastcall SendItemWeaponSwitch(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
 // Sends opcode 0x3E item-stat-update packet to pClient. Encodes unit GUID, equipped flag, stat ID (9 bits), stat value (variable size), and stat layer/count (8 or 16 bits) into a bit-buffer inside a 34-byte stack packet, then sends it.
 void __fastcall SendUpdateItemStats(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, char bIsEquipped, int32_t nStatId, uint32_t nStatValue, uint16_t nStatLayerOrCount);
-void __fastcall SendSetSpellIcon(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint8_t nItemSlot, BOOL bUseUnitGUID, int32_t nParam, uint16_t nSkillId);
+void __fastcall SendSetSpellIcon(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint8_t nItemSlot, BOOL bUseUnitGUID, int32_t nUnused, uint16_t nSkillId);
 void __fastcall SendItemSetFlag(struct D2ClientStrc * pClient, struct D2UnitStrc * pTargetUnit, eD2ItemFlag eItemFlag, BOOL bSet);
 void __fastcall SendItemAutoUnequip(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, eD2ItemFlag eItemFlag);
 void __fastcall SendDestroyHandItem(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
@@ -549,7 +549,7 @@ void __fastcall SendSkillXY(struct D2ClientStrc * pClient, uint8_t attackerType,
 // Sent for all skill casts: player, monster, missile triggers.
 void __fastcall SendUnitCastSkillTarget0x4DUnitCastSkillXY(struct D2ClientStrc * pClient, uint8_t nUnitType, uint32_t dwAttackerGUID, uint8_t nTargetType, uint32_t dwTargetGUID, uint16_t wSkillId, uint16_t wUnused, uint8_t nSkillLevel, int32_t nPacketIdModifier);
 void __fastcall SendPlayerQuestInfo(struct D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nUpdateType, uint32_t nUnitGUID, struct D2BitBufferStrc * pBitBuffer, uint8_t nActionType);
-void __fastcall SendInteractionStop(struct D2ClientStrc * pClient, uint8_t nPacketId, char eUnitType, int32_t nMonsterGUID, uint32_t dwParam5);
+void __fastcall SendInteractionStop(struct D2ClientStrc * pClient, uint8_t nPacketId, char eUnitType, int32_t nMonsterGUID, uint32_t dwUnused);
 void __fastcall SendGameQuestRecord(struct D2ClientStrc * pClient, uint8_t * pPacket);
 void __fastcall SendQuestState(struct D2ClientStrc * pClient, struct D2SCmdQuestAlertStrc * pPacket);
 void __fastcall SendNpcTransaction(struct D2ClientStrc * pClient, uint8_t nPacketid, uint8_t nResult, int32_t nGold, int32_t nUnitGUID, uint8_t nTradeType);
@@ -659,7 +659,7 @@ void __fastcall SendItemSwapInBelt(struct D2ClientStrc * pClient, struct D2UnitS
 void __fastcall SendItemToCursor(struct D2ClientStrc * pClient, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pUnit);
 // @sourcefile .\GAME\SCmd.cpp
 // EDX pPlayer: callers pass the item's owner; overwritten here before any read.
-void __fastcall SendItemHandleInShop(struct D2ClientStrc * pClient, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pUnit, uint8_t cParam);
+void __fastcall SendItemHandleInShop(struct D2ClientStrc * pClient, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pUnit, uint8_t nAction);
 BOOL __fastcall StringCheckIfStringLengthDoNotExceedSize(char * szText, int32_t nMaxLength);
 void __fastcall SendEventMessagesThunk(struct D2ClientStrc * pClient, struct D2SCmdSystemMsgStrc * pEventPacket);
 #endif // D2_MODULE_D2Game

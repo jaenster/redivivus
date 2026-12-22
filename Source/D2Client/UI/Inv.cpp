@@ -5112,7 +5112,7 @@ void HandleGambleMessage() {
     Cursor::ItemSetItemOnHand(pCursorItem_lcl);
     byMsgType.nPacketId = 'Z';
     byMsgType.nColor = '\x01';
-    byMsgType.nArg = 0;
+    byMsgType.nMessageValue = 0;
     byMsgType.nMessageType = '\x0e';
     Text::HandleEventMessagePacket(&byMsgType);
 }

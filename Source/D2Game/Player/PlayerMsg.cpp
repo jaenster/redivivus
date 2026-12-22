@@ -1256,8 +1256,8 @@ static inline uint8_t __stdcall sGetMessageType(int32_t nExpectedSize, int32_t n
     return nSize != nExpectedSize ? 3 : 0;
 }
 
-int32_t __stdcall GetMessagePriority(uint32_t nParam) {
-    return nParam < 6 ? 0 : 2;
+int32_t __stdcall GetMessagePriority(uint32_t nCompareValue) {
+    return nCompareValue < 6 ? 0 : 2;
 }
 
 // Validates that tile coordinates (nX, nY) are within a Chebyshev (max-norm) distance of nRange from the unit's current position. Returns a non-zero eD2ServerIncomingStatus if both axis deltas are within range. Used by movement packet handlers to guard against teleport/warp exploits.
@@ -1459,8 +1459,8 @@ static inline eD2ServerIncomingStatus PlrMsgCheckBodyLoc(uint32_t nBodyLoc) {
     return SERVERSTATUS_OK;
 }
 
-static BOOL __stdcall IsGridOffsetEmpty(D2UnitStrc * pUnit, int32_t nArg) {
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nArg);
+static BOOL __stdcall IsGridOffsetEmpty(D2UnitStrc * pUnit, int32_t nGridOffset) {
+    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nGridOffset);
     return (uint32_t)!pItem;
 }
 
@@ -1606,14 +1606,14 @@ static inline eD2ServerIncomingStatus PlrMsgCheckOwnedSkill(D2UnitStrc * pUnit, 
     return SERVERSTATUS_OK;
 }
 
-static eD2ServerIncomingStatus __stdcall sOrficeStaffCheck(uint32_t pUid, uint16_t nParam, D2UnitStrc * pUnit, uint32_t dwObjectGUID, ::SGAMEDATA * pGame) {
+static eD2ServerIncomingStatus __stdcall sOrficeStaffCheck(uint32_t pUid, uint16_t nAction, D2UnitStrc * pUnit, uint32_t dwObjectGUID, ::SGAMEDATA * pGame) {
     uint32_t nItemCheck;
     eD2ServerIncomingStatus nRangeStatus = sCloseEnoughToInteract(pGame, pUnit, UNIT_OBJECT, dwObjectGUID, 0x32);
     if (nRangeStatus != SERVERSTATUS_OK) {
       return nRangeStatus;
     }
 
-    switch (nParam) {
+    switch (nAction) {
       case 2:
         {
           nRangeStatus = SERVERSTATUS_OK;
@@ -1817,7 +1817,7 @@ eD2ServerIncomingStatus __fastcall ReceiveRunToEntity(::SGAMEDATA * pGame, D2Uni
     return (eD2ServerIncomingStatus)nStatus;
 }
 
-// For dual-wielding players using SKILL_Attack, checks both weapon slots are valid non-broken non-missile weapons. If so, swaps to SKILL_LeftHandSwing on odd strikes (param4 cycles 0→5→0) to alternate hands. Returns pSkill unchanged for all other skills or single-weapon setups. Halts on missing LeftHandSwing skill data.
+// For dual-wielding players using SKILL_Attack, checks both weapon slots are valid non-broken non-missile weapons. If so, swaps to SKILL_LeftHandSwing on odd strikes (Param4 cycles 0→5→0) to alternate hands. Returns pSkill unchanged for all other skills or single-weapon setups. Halts on missing LeftHandSwing skill data.
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 00206141
 static D2SkillStrc * __stdcall sGetDualSwingSkill(D2SkillStrc * pSkill, D2UnitStrc * pPlayer) {
@@ -1868,7 +1868,7 @@ void __fastcall SendInventoryFullMessage(D2UnitStrc * pUnit) {
     memset(&sEventPacket, 0, sizeof(sEventPacket));
     sEventPacket.nPacketId = 'Z';
     sEventPacket.nColor = '\x01';
-    sEventPacket.nArg = 0;
+    sEventPacket.nMessageValue = 0;
     sEventPacket.nMessageType = '\x0e';
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x73c);
     GAME::SCmd::SendSystemMsg(pClient, &sEventPacket);
@@ -2489,7 +2489,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, D2Uni
         memset(&sEventPacket, 0, sizeof(sEventPacket));
         sEventPacket.nPacketId = 'Z';
         sEventPacket.nColor = '\0';
-        sEventPacket.nArg = 0;
+        sEventPacket.nMessageValue = 0;
         Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, sChatMsg.szTarget, 0x7fffffff);
         sEventPacket.nMessageType = '\r';
         sEventPacket.szName1[15] = '\0';
@@ -2498,7 +2498,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, D2Uni
         memset(&sEventPacket, 0, sizeof(sEventPacket));
         sEventPacket.nPacketId = 'Z';
         sEventPacket.nColor = '\0';
-        sEventPacket.nArg = 0;
+        sEventPacket.nMessageValue = 0;
         Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, sChatMsg.szTarget, 0x7fffffff);
         sEventPacket.nMessageType = '\x04';
         sEventPacket.szName1[15] = '\0';
@@ -2520,7 +2520,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, D2Uni
     return SERVERSTATUS_OK;
 }
 
-// Builds a 0x26 chat packet inline on the stack using a D2UnitStrc as raw packet buffer, then broadcasts to all clients via ForEachClient. dwParam is packed into the locale/color byte of the 0x26 header.
+// Builds a 0x26 chat packet inline on the stack using a D2UnitStrc as raw packet buffer, then broadcasts to all clients via ForEachClient. nColor is packed into the locale/color byte of the 0x26 header.
 // 1.14d mac: 001ffede
 void __fastcall PrepareClientMessage(::SGAMEDATA * pGame, char * szMessage, uint8_t nColor) {
     D2SCmdChatStartStrc aPacketBuf;
@@ -2536,7 +2536,7 @@ void __fastcall PrepareClientMessage(::SGAMEDATA * pGame, char * szMessage, uint
     GAME::Server::ForEachClient(pGame, (fpForEachClientFn)SendChat, &aPacketBuf);
 }
 
-// Broadcasts a pre-built 0x26 chat packet (pointed to by pdwParam as uint32_t array) to all clients in the game. dwParam is packed into the packet color/locale byte. Wraps ForEachClient with SendChat callback.
+// Broadcasts a pre-built 0x26 chat packet (pointed to by pdwMessage as uint32_t array) to all clients in the game. nColor is packed into the packet color/locale byte. Wraps ForEachClient with SendChat callback.
 void __fastcall ChatBroadcastMessageToAllClients(::SGAMEDATA * pGame, uint32_t * pdwMessage, uint32_t nColor) {
     int nMsgWordIdx;
     D2SCmdChatStartStrc aPacketBuf;
@@ -2552,7 +2552,7 @@ void __fastcall ChatBroadcastMessageToAllClients(::SGAMEDATA * pGame, uint32_t *
     GAME::Server::ForEachClient(pGame, (fpForEachClientFn)SendChat, &aPacketBuf);
 }
 
-// Iterates all clients in pGame via ForEachClient, broadcasting a 0x5A EventMessages packet built from nParam (pointer to message data). First measures the embedded character name string (capped at 16 chars); skips broadcast if name exceeds that limit. Side-effect: sends to every player in the game session.
+// Iterates all clients in pGame via ForEachClient, broadcasting a 0x5A EventMessages packet built from pEventData (pointer to message data). First measures the embedded character name string (capped at 16 chars); skips broadcast if name exceeds that limit. Side-effect: sends to every player in the game session.
 // 1.14d mac: 001fff8c
 void __fastcall BroadcastEventMessage(::SGAMEDATA * pGame, D2SCmdSystemMsgStrc * pEventData) {
     int nNameLen;
@@ -2599,7 +2599,7 @@ eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntityEx(::SGAMEDATA * pGa
 
     eD2UnitType eUnitType = pPacket->eUnitType;
     uint32_t dwTargetGUID = pPacket->dwTargetGUID;
-    uint32_t nParam = pPacket->bParam; // steer-ok: the original loads nParam with the other packet fields before the range check and the dwSelfGUID store
+    uint32_t bSetting = pPacket->bSetting; // steer-ok: the original loads bSetting with the other packet fields before the range check and the dwSelfGUID store
     if (eUnitType >= UNIT_COUNT) {
       return SERVERSTATUS_BAD_DATA;
     }
@@ -2613,7 +2613,7 @@ eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntityEx(::SGAMEDATA * pGa
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    return InteractOrPick(pUnit, eUnitType, dwTargetGUID, nParam, pGame);
+    return InteractOrPick(pUnit, eUnitType, dwTargetGUID, bSetting, pGame);
 }
 
 // C2S packet 0x17 handler (5 bytes): [opcode:1][itemGUID:u32]. Drops item from cursor to ground. Validates item is on cursor via IsItemOnCursor, checks player is not in active trade, then calls DropItemFromPlayer which finds a collision-free tile near the player and spawns the item. Special handling for Horadric Cube (clears cube contents) and socketed items (sets ITEMFLAG_RELOAD).
@@ -2958,7 +2958,7 @@ eD2ServerIncomingStatus __fastcall ReceiveSwapCursorAndGridItem(::SGAMEDATA * pG
     uint32_t dwCursorItemGUID = pPacket->dwCursorItemGUID;
     int32_t dwTargetUnitGUID = pPacket->nGridX;
     uint32_t nItemGid = pPacket->dwGridItemGUID;
-    int32_t nArg = pPacket->nGridY;
+    int32_t nGridY = pPacket->nGridY;
     eD2ServerIncomingStatus eStatus = IsItemOnCursor(pGame, pUnit, dwCursorItemGUID);
     if (eStatus != SERVERSTATUS_OK) {
       return (eD2ServerIncomingStatus)eStatus;
@@ -2988,7 +2988,7 @@ eD2ServerIncomingStatus __fastcall ReceiveSwapCursorAndGridItem(::SGAMEDATA * pG
     uint32_t dwCursorGUIDSaved = dwCursorItemGUID;
     if (nMovePermission) {
       int nExchangeResult;
-      nExchangeResult = ITEMS::ItemMode::ExchangeInventoryItem(pGame, pUnit, dwCursorItemGUID, nItemGid, dwTargetUnitGUID, nArg, &nUseResult);
+      nExchangeResult = ITEMS::ItemMode::ExchangeInventoryItem(pGame, pUnit, dwCursorItemGUID, nItemGid, dwTargetUnitGUID, nGridY, &nUseResult);
       if (!nExchangeResult && nUseResult) {
         D2UnitStrc* pCursorItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwCursorGUIDSaved);
         char szName[32];
@@ -3222,7 +3222,7 @@ eD2ServerIncomingStatus __fastcall ReceiveUseItemAtPlayerCoords(::SGAMEDATA * pG
     }
 
     DWORD nItemGid = pPacket->dwItemGUID;
-    int32_t nUseMercArg = pPacket->nArg; // steer-ok: generated form, kept as emitted
+    int32_t nUseMercArg = pPacket->bUseOnMerc; // steer-ok: generated form, kept as emitted
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSize = pUnit->pPath.pStaticPath->nPosX;
@@ -3478,7 +3478,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcGossip(::SGAMEDATA * pGame, D2UnitS
     return SERVERSTATUS_OK;
 }
 
-// C->S 0x32 NPC Buy (17B). Packet: [op:1][npcGUID:u32][itemGUID:u32][flags:u32][cost:u32]. Bit-packed flags: bit31=special, high16=param1, low16=param2. SUNITNPC.CPP.
+// C->S 0x32 NPC Buy (17B). Packet: [op:1][npcGUID:u32][itemGUID:u32][flags:u32][cost:u32]. Bit-packed flags: bit31=special, high16=nClientGUID, low16=nBuyMode. SUNITNPC.CPP.
 // 1.14d mac: 0020232b
 eD2ServerIncomingStatus __fastcall ReceiveNpcBuyConfirm(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdPurchaseTransactionStrc * pPacket, uint32_t nSize) {
     if (nSize != 0x11) {
@@ -3514,7 +3514,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcRepair(::SGAMEDATA * pGame, D2UnitS
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    UNIT::SUNITNPC::ProcessRepair(pGame, pUnit, pPacket->dwNpcGUID, pPacket->dwItemGUID, (uint32_t)pPacket->wParam1, pPacket->dwRepairFlags);
+    UNIT::SUNITNPC::ProcessRepair(pGame, pUnit, pPacket->dwNpcGUID, pPacket->dwItemGUID, (uint32_t)pPacket->wUnused, pPacket->dwRepairFlags);
     return SERVERSTATUS_OK;
 }
 
@@ -3891,7 +3891,7 @@ eD2ServerIncomingStatus __fastcall ReceivePartyScreenToggle(::SGAMEDATA * pGame,
       return SERVERSTATUS_BAD_DATA;
     }
 
-    eD2ServerIncomingStatus eResult = PlayerScreen::PartyScreenDispatchAction(pGame, pPlayer, (uint32_t)pPacket->nActionIndex, t2_c0, (uint32_t)pPacket->nParam1);
+    eD2ServerIncomingStatus eResult = PlayerScreen::PartyScreenDispatchAction(pGame, pPlayer, (uint32_t)pPacket->nActionIndex, t2_c0, (uint32_t)pPacket->bOn);
     return (eD2ServerIncomingStatus)eResult;
 }
 
@@ -4143,9 +4143,9 @@ eD2ServerIncomingStatus __fastcall ReceiveClickButton(::SGAMEDATA * pGame, D2Uni
     }
 
     uint16_t nButton = pPacket->nButton; // steer-ok: packet fields are read together on entry, before the words are swapped
-    uint16_t wParamLow = LOWORD(pPacket->dwParam); // steer-ok: packet fields are read together on entry, before the words are swapped
-    uint16_t wParamHigh = HIWORD(pPacket->dwParam); // steer-ok: packet fields are read together on entry, before the words are swapped
-    return PlayerTrade::ClickButton(pGame, pUnit, nButton, MAKELONG(wParamHigh, wParamLow));
+    uint16_t wAmountLow = LOWORD(pPacket->dwGoldAmount); // steer-ok: packet fields are read together on entry, before the words are swapped
+    uint16_t wAmountHigh = HIWORD(pPacket->dwGoldAmount); // steer-ok: packet fields are read together on entry, before the words are swapped
+    return PlayerTrade::ClickButton(pGame, pUnit, nButton, MAKELONG(wAmountHigh, wAmountLow));
 }
 
 // 1.14d mac: 00203a70
@@ -4929,7 +4929,7 @@ void __fastcall BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       nArgValue = UnitGetClass(pUnit);
     }
 
-    packet0x5a.nArg = nArgValue;
+    packet0x5a.nMessageValue = nArgValue;
     eD2UnitType eUnitType = UNIT_COUNT;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);

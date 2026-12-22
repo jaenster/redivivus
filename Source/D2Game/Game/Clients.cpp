@@ -592,7 +592,7 @@ static void __stdcall sPopulateVisibilityPacketBuffer(D2UnitProximityNodeStrc * 
     } while (ppnSlotCursor->nNext);
 }
 
-// Builds a proximity-sorted list of up to nParam units from all adjacent rooms around the client's current room and serialises them into the client's packet buffer. Gets the player unit's world position, iterates every unit in adjacent rooms via sAddUnitToProximitySortedList, then calls sPopulateVisibilityPacketBuffer. Halts fatally if pClient->pRoom is null or the adjacent-room list is unavailable.
+// Builds a proximity-sorted list of up to nUnitLimit units from all adjacent rooms around the client's current room and serialises them into the client's packet buffer. Gets the player unit's world position, iterates every unit in adjacent rooms via sAddUnitToProximitySortedList, then calls sPopulateVisibilityPacketBuffer. Halts fatally if pClient->pRoom is null or the adjacent-room list is unavailable.
 // 1.14d mac: 001a94f5
 void __fastcall CollectNearbyUnitPositions(D2ClientStrc * pClient, uint32_t nUnitLimit) {
     D2UnitProximityNodeStrc aProximityNodes[55];
@@ -906,7 +906,7 @@ int __fastcall ReturnFFFFFFFF(D2ClientStrc * pClient) {
     return -1;
 }
 
-void __fastcall Unknown1(D2ClientStrc * pClient, int nUnused, int nParam) {
+void __fastcall Unknown1(D2ClientStrc * pClient, int nUnused, int nUnused2) {
 
 }
 
@@ -1227,7 +1227,7 @@ BOOL __fastcall IsCharacterNameFree(char * szCharName, char * szCharNameOut) {
 // Appends an incoming save-data chunk to the client's in-progress save buffer. Looks up the client by nClientId in the QServer bucket table (under critical section), allocates pSaveGame on the first chunk, memcpys the chunk, advances nSaveOpenSize. When nSaveOpenSize reaches nTotalSize the save is complete: sets fClientFlags bit 3, runs PLAYERSAVE_CRC32MissileTable, and returns 1. Returns 0 if the QServer tables are uninitialised or the client is not found.
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001aa430
-int __fastcall AccumulateSaveData(uint32_t nClientId, void * buffer, uint32_t size, uint32_t nTotalSize, uint32_t dwSaveFlags, uint32_t dwParam1, uint32_t dwParam2) {
+int __fastcall AccumulateSaveData(uint32_t nClientId, void * buffer, uint32_t size, uint32_t nTotalSize, uint32_t dwSaveFlags, uint32_t dwUnused, uint32_t dwUnused2) {
     D2SaveFileHeaderStrc* pSaveBuffer;
     uint32_t pSavePacketList;
     BOOL bComplete = 0;
@@ -1892,7 +1892,7 @@ struct D2CharPreviewRecordStrc {
 #pragma pack(pop)
 static_assert(sizeof(D2CharPreviewRecordStrc) == 0x23, "D2CharPreviewRecordStrc is 0x23 bytes");
 
-// Serializes a client's character header/appearance block into the save/wire buffer pbParam (used in the player save & "exit game" cleanup path). Writes a 0x0E length tag, then the player's level, two SaveCharAppearance blobs (head+body, 0xFF-padded), class code (nClassId+1, wrapped), a level byte, char status (sets the death-flag bit 8 when dead and bit 4 set), guild flags, 3 guild-info bytes (0->0xFF), and the 4-byte guild tag. Returns (in the guarded value) the buffer pointer when the record is invalid (bad level/class/status or wrong length), having zeroed the first byte; otherwise null. __fastcall(pClient, pbParam).
+// Serializes a client's character header/appearance block into the save/wire buffer pPreview (used in the player save & "exit game" cleanup path). Writes a 0x0E length tag, then the player's level, two SaveCharAppearance blobs (head+body, 0xFF-padded), class code (nClassId+1, wrapped), a level byte, char status (sets the death-flag bit 8 when dead and bit 4 set), guild flags, 3 guild-info bytes (0->0xFF), and the 4-byte guild tag. Returns (in the guarded value) the buffer pointer when the record is invalid (bad level/class/status or wrong length), having zeroed the first byte; otherwise null. __fastcall(pClient, pPreview).
 // 1.14d mac: 001a8b8b
 void __fastcall FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t * pPreview) {
     Fog::Save::WriteEncodedInt14Bit(pPreview, 0xe);
@@ -2144,7 +2144,7 @@ D2UnitStrc * __fastcall GetAttachedUnit(::SGAMEDATA * pGame, D2ClientStrc * pCli
     return pUnit;
 }
 
-// Dead code / unused client join path. Sets pClient->nClass to bParam, resolves the player unit and its spawn coords, then deletes the existing unit from the room (AllocDrlgDelete + FreeServerUnit) and reloads it from scratch via LoadCharacterAndSendGameData + PlacePlayerInRoom. Clears the lowest fClientFlags bit and fires sOnClientRoomChange if the room changed. Halts with an internal error if pClient is null. Not referenced by any active join flow.
+// Dead code / unused client join path. Sets pClient->nClass to nClass, resolves the player unit and its spawn coords, then deletes the existing unit from the room (AllocDrlgDelete + FreeServerUnit) and reloads it from scratch via LoadCharacterAndSendGameData + PlacePlayerInRoom. Clears the lowest fClientFlags bit and fires sOnClientRoomChange if the room changed. Halts with an internal error if pClient is null. Not referenced by any active join flow.
 void __fastcall ClientJoinGame(D2ClientStrc * pClient, int nClass) {
     D2RoomStrc* pRoom;
     uint32_t nSpawnX;
@@ -2314,7 +2314,7 @@ void __fastcall BroadcastMovementToAdjacentRooms(::SGAMEDATA * pGame, D2RoomStrc
     }
 }
 
-void __stdcall Unknown2(uint32_t dwParam) {
+void __stdcall Unknown2(uint32_t dwUnused) {
 
 }
 

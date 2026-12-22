@@ -241,7 +241,7 @@ struct D2CoordStrc {
     D2CoordStrc() = default;
     D2CoordStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2CoordStrc(int a0, int a1) : nX(a0), nY(a1) {}
+    D2CoordStrc(int nInitX, int nInitY) : nX(nInitX), nY(nInitY) {}
 
     /* 0x00 */ int nX;
     /* 0x04 */ int nY;
@@ -460,7 +460,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPlaySoundStrc {
     D2SCmdPlaySoundStrc() = default;
     D2SCmdPlaySoundStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SCmdPlaySoundStrc(uint8_t a0, uint8_t a1, int32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), nUnitGUID(a2), nSoundId(a3) {}
+    D2SCmdPlaySoundStrc(uint8_t byPacketId, uint8_t byUnitType, int32_t nGUID, uint16_t wSound) : nPacketId(byPacketId), nUnitType(byUnitType), nUnitGUID(nGUID), nSoundId(wSound) {}
 
     /* 0x00 */ uint8_t nPacketId; // 0x2C
     /* 0x01 */ uint8_t nUnitType; // [pUnit]
@@ -521,11 +521,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterXYPathStrc
     /* 0x05 */ uint8_t nMoveType;
     /* 0x06 */ uint16_t wX;
     /* 0x08 */ uint16_t wY;
-    /* 0x0A */ uint8_t nParam1;
+    /* 0x0A */ uint8_t nStepNum;
     /* 0x0B */ uint8_t nHitClass;
     /* 0x0C */ uint8_t nPathType;
     /* 0x0D */ uint16_t wVelocityPct;
-    /* 0x0F */ uint8_t nParam4;
+    /* 0x0F */ uint8_t nMaxDistance;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdUnitChangeMonsterXYPathStrc
 #ifndef D2_DEFINED_D2SCmdUnitChangeMonsterIDPathStrc
@@ -538,11 +538,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterIDPathStrc
     /* 0x08 */ uint16_t wY;
     /* 0x0A */ uint8_t nTargetType;
     /* 0x0B */ uint32_t dwTargetGUID;
-    /* 0x0F */ uint8_t nParam1;
+    /* 0x0F */ uint8_t nStepNum;
     /* 0x10 */ uint8_t nReserved;
     /* 0x11 */ uint8_t nPathType;
     /* 0x12 */ uint16_t wVelocityPct;
-    /* 0x14 */ uint8_t nParam3;
+    /* 0x14 */ uint8_t nMaxDistance;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdUnitChangeMonsterIDPathStrc
 #ifndef D2_DEFINED_D2SCmdPartyStatUpdateStrc
@@ -1122,7 +1122,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSystemMsgStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nMessageType;
     /* 0x02 */ uint8_t nColor;
-    /* 0x03 */ uint32_t nArg;
+    /* 0x03 */ uint32_t nMessageValue;
     /* 0x07 */ uint8_t nArgTypes;
     /* 0x08 */ char szName1[16];
     /* 0x18 */ char szName2[16];
@@ -2378,8 +2378,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SUnitMsgA3Strc {
     /* 0x0C */ int32_t nUnitGUID;
     /* 0x10 */ eD2UnitType eTargetType;
     /* 0x14 */ int32_t nTargetGUID;
-    /* 0x18 */ uint32_t dwParam1;
-    /* 0x1C */ uint32_t dwParam2;
+    /* 0x18 */ uint32_t dwTargetX;
+    /* 0x1C */ uint32_t dwTargetY;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SUnitMsgA3Strc
 #ifndef D2_DEFINED_D2SUnitMsgA4Strc
@@ -2474,8 +2474,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TimerStrc {
     /* 0x08 */ struct D2UnitStrc * pUnit; // the unit the timer is assigned to
     /* 0x0C */ int nUnitGUID; // the global unique identifier of the unit the list is assigned to
     /* 0x10 */ eD2UnitType eUnitType; // the unit type of the unit this timer is assigned to
-    /* 0x14 */ int32_t nArg1; // passed to the timer callback as arg 4; mostly 0, sometimes an item GUID (was typed fnTimerCallback* as nUnitGid)
-    /* 0x18 */ int32_t nArg2; // Second timer argument, passed to the callback as nArg2 (asm: Dispatch* PUSH [timer+0x18])
+    /* 0x14 */ int32_t nEventKey; // passed to the timer callback as arg 4; mostly 0, sometimes an item GUID (was typed fnTimerCallback* as nUnitGid)
+    /* 0x18 */ int32_t nEventData; // Second timer argument, passed to the callback as nEventData (asm: Dispatch* PUSH [timer+0x18])
     /* 0x1C */ struct D2TimerStrc * pNextTimerList; // next timer in the type/frame bucket list; also the free-list link inside a pool
     /* 0x20 */ struct D2TimerStrc * pPrevTimerList; // previous timer in the type/frame bucket list (sRemoveAndRecycleTimer, SetEventInternal)
     /* 0x24 */ struct D2TimerStrc * pNextTimerOnUnit; // the next timer assigned to this unit
@@ -2642,7 +2642,7 @@ struct D2UnitStrc * __stdcall QServerFindUnitInFirstActiveGame(eD2UnitType eUnit
 } // namespace D2Game
 namespace D2Game::GAME::Event {
 // Public API for scheduling a delayed timer. Calculates absolute frame number (dwGameFrame + nDelay), calls SetEventInternal with NULL fpFunction (use type's default callback). Most heavily used timer entry point (265+ call sites). Used for skill durations, regen ticks, mode transitions, etc.
-void __fastcall SetEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int eTimerType, int nDelay, int32_t nArg1, int32_t nArg2);
+void __fastcall SetEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int eTimerType, int nDelay, int32_t nEventKey, int32_t nEventData);
 } // namespace D2Game::GAME::Event
 namespace D2Game::GAME::Server {
 void __stdcall InitServer();
@@ -2698,7 +2698,7 @@ inline int32_t __fastcall RollRange(struct D2SeedStrc * pSeed, int32_t nMin, int
 __attribute__((noinline)) inline int32_t __fastcall RollRangeInclusive(struct D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue);
 } // namespace D2Game::Seed
 namespace D2Game::SKILLS::SkillEMonst {
-BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t dwParam);
+BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t nCallbackArg);
 } // namespace D2Game::SKILLS::SkillEMonst
 
 // Inline functions: the module compiled these into each caller
