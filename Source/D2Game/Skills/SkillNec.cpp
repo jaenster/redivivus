@@ -2150,17 +2150,17 @@ BOOL __fastcall ItemEventBloodGolemShareDamage(::SGAMEDATA * pGame, uint32_t nUn
       return 0;
     }
 
-    D2UnitStrc* pUnit_00 = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (!pUnit_00) {
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    if (!pOwner) {
       return 0;
     }
 
-    BOOL bIsDead = UnitIsDead(pUnit_00);
+    BOOL bIsDead = UnitIsDead(pOwner);
     if (bIsDead) {
       return 0;
     }
 
-    int nOwnerCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit_00, UNITSTAT_hitpoints, 0);
+    int nOwnerCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, UNITSTAT_hitpoints, 0);
     if (nOwnerCurHp < 0x100) {
       return 0;
     }
@@ -2174,7 +2174,7 @@ BOOL __fastcall ItemEventBloodGolemShareDamage(::SGAMEDATA * pGame, uint32_t nUn
         nDivisor = 0x100;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit_00, UNITSTAT_hitpoints, nDivisor, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pOwner, UNITSTAT_hitpoints, nDivisor, 0);
       pDamage->dwDmgTotal -= nLeechAmt;
       pDamage->dwDmgTotal = pDamage->dwDmgTotal <= 0 ? 0 : pDamage->dwDmgTotal;
       return 1;

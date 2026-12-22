@@ -442,17 +442,17 @@ BOOL __fastcall SrvStFuncAndrialSpray(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     }
 
     D2Common::Skills::SetParam1(pSkill, nTargetX);
-    int32_t nPar2;
+    int32_t nTargetPosY;
     eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPar2 = pTarget->pPath.pStaticPath->nPosY;
+      nTargetPosY = pTarget->pPath.pStaticPath->nPosY;
     } else if (pTarget->pPath.pDynamicPath) {
-      nPar2 = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
+      nTargetPosY = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
     } else {
-      nPar2 = 0;
+      nTargetPosY = 0;
     }
 
-    D2Common::Skills::SetParam2(pSkill, nPar2);
+    D2Common::Skills::SetParam2(pSkill, nTargetPosY);
     return 1;
 }
 
@@ -786,13 +786,13 @@ BOOL __fastcall SrvDoFuncSpawnMinionAtCoords(::SGAMEDATA * pGame, D2UnitStrc * p
     }
 
     D2Common::Collision::RemoveCollisionType(pRoom, nX, nY, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
-    D2UnitStrc* pUnit_00 = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eAnimMode, 1, 0);
-    if (pUnit_00) {
+    D2UnitStrc* pMinion = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eAnimMode, 1, 0);
+    if (pMinion) {
       short int nOverlayId;
-      pUnit_00->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
+      pMinion->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
       nOverlayId = pSkillsTxtBase->sumoverlay;
       if (nOverlayId >= 0 && (int)nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
-        D2Common::Units::SetOverlay(pUnit_00, (int)nOverlayId, 0);
+        D2Common::Units::SetOverlay(pMinion, (int)nOverlayId, 0);
       }
 
       return 1;
@@ -1354,10 +1354,10 @@ BOOL __fastcall SrvDoFuncTeleportToStoredPosition(::SGAMEDATA * pGame, D2UnitStr
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
     if (!pRoom) {
-      D2UnitStrc* pUnit_00;
-      pUnit_00 = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      if (pUnit_00) {
-        pRoom = D2Common::Units::UnitGetRoom(pUnit_00);
+      D2UnitStrc* pOwner;
+      pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+      if (pOwner) {
+        pRoom = D2Common::Units::UnitGetRoom(pOwner);
       }
     }
 
@@ -1763,8 +1763,8 @@ BOOL __fastcall SrvDoFuncSpawnPredefinedAtTarget(::SGAMEDATA * pGame, D2UnitStrc
       return 0;
     }
 
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (!pUnit_00) {
+    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    if (!pTarget) {
       uint32_t nObjectGUID;
       pDynamicPath = pUnit->pPath.pDynamicPath;
       if (!pDynamicPath) {
@@ -1781,16 +1781,16 @@ BOOL __fastcall SrvDoFuncSpawnPredefinedAtTarget(::SGAMEDATA * pGame, D2UnitStrc
       if (!pFallback) {
         return FALSE;
       }
-      pUnit_00 = pFallback;
+      pTarget = pFallback;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit_00);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTarget);
     if (!pRoom) {
       return 0;
     }
 
     if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
-      Monster::Create::SpawnPredefinedAtUnit(pGame, D2Common::Units::UnitGetRoom(pUnit_00), 0, 0, pUnit_00, nMonClassId, 0);
+      Monster::Create::SpawnPredefinedAtUnit(pGame, D2Common::Units::UnitGetRoom(pTarget), 0, 0, pTarget, nMonClassId, 0);
       return TRUE;
     }
     return FALSE;
@@ -2325,7 +2325,7 @@ BOOL __fastcall SrvDoFuncRandomCurse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
     memset(&sNecroSkillArg, 0, sizeof(sNecroSkillArg));
     sNecroSkillArg.pGame = pGame;
     sNecroSkillArg.pCaster = pUnit;
-    sNecroSkillArg.nField08 = 0;
+    sNecroSkillArg.field_0x08 = 0;
     sNecroSkillArg.eSkill = eCurseSkill;
     sNecroSkillArg.nSkillLvl = nSkillLvl;
     sNecroSkillArg.nDurationInFrames = nDuration;

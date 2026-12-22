@@ -436,7 +436,7 @@ BOOL __fastcall SrvDoFuncAttachOrDetachFromHost(::SGAMEDATA * pGame, D2UnitStrc 
     }
 
     D2UnitStrc* pOwnerUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    D2UnitStrc* pHost = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (pOwnerUnit) {
       uint32_t nTargetX;
       SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
@@ -444,24 +444,24 @@ BOOL __fastcall SrvDoFuncAttachOrDetachFromHost(::SGAMEDATA * pGame, D2UnitStrc 
       DetachFromHost(pGame, pUnit, pOwnerUnit, eSkill, nSkillLvl);
       return 1;
     }
-    if (!pUnit_00) {
+    if (!pHost) {
       bIsDead = SkillMonst::SrvDoFuncTeleportToStoredPosition(pGame, pUnit, eSkill, nSkillLvl);
       return bIsDead;
     }
 
-    D2UnitStrc* pOwnerOfTarget = UNIT::SUnit::GetOwnerUnit(pGame, pUnit_00);
+    D2UnitStrc* pOwnerOfTarget = UNIT::SUnit::GetOwnerUnit(pGame, pHost);
     if (pOwnerOfTarget) {
       return 0;
     }
 
-    bIsDead = UnitIsDead(pUnit_00);
+    bIsDead = UnitIsDead(pHost);
     if (bIsDead) {
       return 0;
     }
 
-    bIsDead = UNIT::SUnit::RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pUnit_00), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit_00), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit_00), 1, bIsDead);
+    bIsDead = UNIT::SUnit::RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pHost), D2Common::Units::GetXPosFromDynamicPathUnit(pHost), D2Common::Units::GetYPosFromDynamicPathUnit(pHost), 1, bIsDead);
     if (bIsDead) {
-      AttachToHost(pGame, pUnit, pUnit_00, eSkill, nSkillLvl);
+      AttachToHost(pGame, pUnit, pHost, eSkill, nSkillLvl);
       return 1;
     }
 

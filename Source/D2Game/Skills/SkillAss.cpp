@@ -248,7 +248,7 @@ BOOL __fastcall SrvDoFuncElementalChargeRelease(::SGAMEDATA * pGame, D2UnitStrc 
 
 // War Cry hit-effect callback. Reads the charge-up skill id and level from pStatList, evaluates aurastat[0] (the stun stat) and its calc[0] expression scaled by the charge count, adds the result to pDamage->dwEnDmgPct, and if the skill has a tgtoverlay applies it to the current target unit.
 static void __stdcall sHandleWarCryStun(D2StatListExStrc * pStatList, D2DamageStrc * pDamage, D2UnitStrc * pUnit) {
-    D2UnitStrc* pUnit_00;
+    D2UnitStrc* pTarget;
     eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
@@ -276,8 +276,8 @@ static void __stdcall sHandleWarCryStun(D2StatListExStrc * pStatList, D2DamageSt
 
     int32_t nCalcBonus = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nEffSkillLvl);
     pDamage->dwEnDmgPct += nCalcBonus * nCurrentSkillLvl;
-    pUnit_00 = UNIT::SUnit::GetTargetEx(UNIT::SUnit::GetGamePointer(pUnit), pUnit);
-    if (!pUnit_00) {
+    pTarget = UNIT::SUnit::GetTargetEx(UNIT::SUnit::GetGamePointer(pUnit), pUnit);
+    if (!pTarget) {
       return;
     }
 
@@ -286,7 +286,7 @@ static void __stdcall sHandleWarCryStun(D2StatListExStrc * pStatList, D2DamageSt
       return;
     }
 
-    D2Common::Units::SetOverlay(pUnit_00, (int)sAuraStat, 0);
+    D2Common::Units::SetOverlay(pTarget, (int)sAuraStat, 0);
 }
 
 // Charge-up leech range accumulator (prgdam==2). Reads the skill id/level and charge count from pStatList; calls GetSkillRange, then adds the result to pDamage->dwLifeLeech (charge 1+) and pDamage->dwManaLeech (charge 2 or 3, doubled at 3).
@@ -826,15 +826,15 @@ void __fastcall BuildSpiralMissilePath(D2UnitStrc * pUnit, intptr_t nSeed) {
 }
 
 // Spawns a spiral ring of missiles; skill-agnostic.
-static void __fastcall SpawnSpiralMissileRing(uint32_t dwUnused, int32_t pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pTarget, eMissilesId eMissileId, int32_t nTargetX, int32_t nTargetY, eD2Skills eSkill, int32_t nSkillLvl, int32_t nMissileStride) {
+static void __fastcall SpawnSpiralMissileRing(uint32_t dwUnused, int32_t nRandomSeed, ::SGAMEDATA * pGame, D2UnitStrc * pOwner, eMissilesId eMissileId, int32_t nTargetX, int32_t nTargetY, eD2Skills eSkill, int32_t nSkillLvl, int32_t nMissileStride) {
     D2SeedStrc sSeed;
-    D2Common::Seed::InitSeedParam666(&sSeed, pUnit);
+    D2Common::Seed::InitSeedParam666(&sSeed, nRandomSeed);
 
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nX = nTargetX;
     sSkillArg.nY = nTargetY;
-    sSkillArg.pOwner = pTarget;
+    sSkillArg.pOwner = pOwner;
     sSkillArg.nMissileTxtNo = eMissileId;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
@@ -2493,7 +2493,7 @@ uint32_t __fastcall AuraCallbackAreaDamage(D2SkillCallbackContextStrc * pContext
 BOOL __fastcall SrvDoFuncBladeShieldSpinDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
     D2SkillAreaDamageArgStrc sAreaDamageArgs;
-    eD2Skills eSkill_00 = eSkill;
+    eD2Skills eSkillId = eSkill;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -2507,8 +2507,8 @@ BOOL __fastcall SrvDoFuncBladeShieldSpinDamage(::SGAMEDATA * pGame, D2UnitStrc *
     eSkill = eChargeOrRange;
     memset(&sDamage, 0, sizeof(sDamage));
     sDamage.dwHitFlags = 2;
-    SkillsServer::AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill_00, nSkillLvl);
-    SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill_00, nSkillLvl);
+    SkillsServer::AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkillId, nSkillLvl);
+    SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkillId, nSkillLvl);
     if (pSkillsTxt->HitClass) {
       sDamage.dwHitClass = pSkillsTxt->HitClass;
     }
@@ -2518,7 +2518,7 @@ BOOL __fastcall SrvDoFuncBladeShieldSpinDamage(::SGAMEDATA * pGame, D2UnitStrc *
     sAreaDamageArgs.dwHitFlags = pSkillsTxt->HitFlags;
     sAreaDamageArgs.nSrcDam = pSkillsTxt->SrcDam;
     if (!(pSkillsTxt->ResultFlags & 1)) {
-      sAreaDamageArgs.nToHit = D2Common::Skills::CalcToHit(pUnit, eSkill_00, nSkillLvl);
+      sAreaDamageArgs.nToHit = D2Common::Skills::CalcToHit(pUnit, eSkillId, nSkillLvl);
     }
 
     SkillsServer::ApplyAreaEffect(pGame, pUnit, 0, 0, eSkill, pSkillsTxt->aurafilter, AuraCallbackAreaDamage, &sAreaDamageArgs, 0, ".\\SKILLS\\SkillAss.cpp", 0xc4f);

@@ -1880,7 +1880,7 @@ BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc 
     eAct eSrcAct;
     uint8_t byPortalFlags;
     BOOL bCasterInTown;
-    eD2LevelId eLevel_00;
+    eD2LevelId eSourceLevel;
     D2RoomStrc* pSpawnRoom;
     D2UnitStrc* pPortal;
     POINT ptSpawnPos;
@@ -1902,8 +1902,8 @@ BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc 
         }
 
         eDestAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-        eLevel_00 = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        eSrcAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel_00);
+        eSourceLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+        eSrcAct = D2Common::Drlg::GetActNoFromLevelNumber(eSourceLevel);
         if (eDestAct != eSrcAct) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5c);
           exit(-1);
@@ -1928,7 +1928,7 @@ BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc 
         }
 
         D2Common::Units::ChangeAnimMode(pPortal, 1);
-        pPortal = LinkPortal(pGame, pUnit, pPortal, eLevel, eLevel_00);
+        pPortal = LinkPortal(pGame, pUnit, pPortal, eLevel, eSourceLevel);
         if (!pPortal) {
           return 0;
         }
@@ -2337,16 +2337,16 @@ static void sClearNecroPet(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     }
 
     uint32_t dwFindGUID = UNIT::SUnit::GetNecroPet(pUnit);
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, dwFindGUID);
-    if (pUnit_00) {
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_8(pUnit_00)) {
-        UNIT::SUnit::FreeServerUnit(pGame, pUnit_00);
+    D2UnitStrc* pNecroPet = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, dwFindGUID);
+    if (pNecroPet) {
+      if (FlagBit_D2UnitStrc_eUnitFlagsEx_8(pNecroPet)) {
+        UNIT::SUnit::FreeServerUnit(pGame, pNecroPet);
         UNIT::SUnit::SetNecroPet(pUnit, -1);
         return;
       }
 
-      pUnit_00->eUnitFlags |= UNITFLAG_NOXP;
-      UNIT::SUnitDmg::KillMonster(pGame, pUnit_00, pUnit, 1);
+      pNecroPet->eUnitFlags |= UNITFLAG_NOXP;
+      UNIT::SUnitDmg::KillMonster(pGame, pNecroPet, pUnit, 1);
     }
 
     UNIT::SUnit::SetNecroPet(pUnit, -1);
@@ -2543,7 +2543,7 @@ void __fastcall ForEachUnitBaalWave(::SGAMEDATA * pGame, D2BaalWaveParamStrc * p
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x10b8);
       exit(-1);
     } else {
-      int32_t nX_00;
+      int32_t nUnusedX;
       if (!pBaalWaveParam->fpFunction) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x10b9);
         exit(-1);
@@ -3179,16 +3179,16 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
     D2UnitStrc* pTargetUnit;
     D2UnitStrc* pUnit;
     D2UnitStrc* pTargetUnitStrc;
-    D2UnitStrc* pUnit_00 = pStateExArg->pTarget;
-    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit_00);
+    D2UnitStrc* pTarget = pStateExArg->pTarget;
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pTarget);
     eD2States eAuraState = pStateExArg->eAuraState;
     D2StatesTxt* pStatesTxt = (int)eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eAuraState : nullptr;
     if (!pStatesTxt) {
       return nullptr;
     }
-    if (pUnit_00 && UnitGetType(pUnit_00) == UNIT_MONSTER) {
+    if (pTarget && UnitGetType(pTarget) == UNIT_MONSTER) {
       D2MonStatsTxt* pMonStatsTxt;
-      nClassId = UnitGetClass(pUnit_00);
+      nClassId = UnitGetClass(pTarget);
       if (nClassId < 0) {
         return nullptr;
       }
@@ -3215,7 +3215,7 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
 
     uint32_t bIsCurse = D2Common::DATATBLS::ItemStats::CheckStateFlagArray11(eAuraState);
     if (bIsCurse) {
-      nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit_00, UNITSTAT_curse_resistance, 0);
+      nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_curse_resistance, 0);
       if (nClassId >= 100) {
         return nullptr;
       }
@@ -3225,7 +3225,7 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
         pStateExArg->nDurationInFrames = pExpiryFrame - nCurseResistVal;
       }
 
-      bHasCurseImmunityState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit_00, STATE_attract);
+      bHasCurseImmunityState = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_attract);
       if (bHasCurseImmunityState) {
         return nullptr;
       }
@@ -3234,9 +3234,9 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
     uint32_t nStatListFlags = 0;
     if (bIsCurse) {
       nStatListFlags = 32;
-      pExistingStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit_00, 0x20);
+      pExistingStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pTarget, 0x20);
     } else {
-      pExistingStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit_00, eAuraState);
+      pExistingStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, eAuraState);
     }
     if (pExistingStatList) {
       eExistingSkill = D2Common::Stats::StatsEx::GetState(pExistingStatList);
@@ -3248,7 +3248,7 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
             if (pStateExArg->nDurationInFrames) {
               nNewExpiryFrame = pGame->dwGameFrame + pStateExArg->nDurationInFrames;
               D2Common::Stats::StatsEx::SetTimeoutWithFlag(pExistingStatList, nNewExpiryFrame);
-              GAME::Event::SetEvent(pGame, pUnit_00, 0xc, nNewExpiryFrame, 0, 0);
+              GAME::Event::SetEvent(pGame, pTarget, 0xc, nNewExpiryFrame, 0, 0);
             }
 
             return pExistingStatList;
@@ -3259,12 +3259,12 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
         }
       }
 
-      D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit_00, pExistingStatList);
+      D2Common::Stats::StatsEx::RemoveAndRecalc(pTarget, pExistingStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pExistingStatList->sStatList);
     }
 
-    D2Common::Unit::RoomLinkUnitToUpdateList(pUnit_00);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit_00, eAuraState, 1);
+    D2Common::Unit::RoomLinkUnitToUpdateList(pTarget);
+    D2Common::DATATBLS::ItemStats::SetState(pTarget, eAuraState, 1);
     pExpiryFrame = 0;
     if (pStateExArg->nDurationInFrames) {
       pExpiryFrame = pGame->dwGameFrame + pStateExArg->nDurationInFrames;
@@ -3292,7 +3292,7 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
       eSourceUnitType = UnitGetType(pSourceUnit);
     }
 
-    D2PoolManagerStrc* pUnitMemPoolPtr = !pUnit_00 ? 0 : pUnit_00->pMemory;
+    D2PoolManagerStrc* pUnitMemPoolPtr = !pTarget ? 0 : pTarget->pMemory;
 
     D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pUnitMemPoolPtr, nStatListFlags, pExpiryFrame, eSourceUnitType, nSourceUnitGUID);
     D2Common::Stats::StatsEx::SetState(pNewStatList, eAuraState);
@@ -3302,7 +3302,7 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pNewStatList, pStateExArg->eStat, pStateExArg->nSkillCalc, 0);
     }
 
-    D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit_00, pNewStatList, 1);
+    D2Common::Stats::StatsEx::AttachStatListToUnit(pTarget, pNewStatList, 1);
     if (!pStateExArg->pFunction) {
       D2Common::Stats::StatsEx::SetExpireFunc(pNewStatList, DefaultExpireFunc);
       return pNewStatList;
@@ -3544,7 +3544,7 @@ BOOL __fastcall SrvDoFuncShootArrow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
     bool bWeaponDrawn;
     eMissilesId nArrowMissileId;
     D2DamageStrc* pDamage;
-    D2DamageStrc DStack_74;
+    D2DamageStrc sDamage;
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
@@ -3575,13 +3575,13 @@ BOOL __fastcall SrvDoFuncShootArrow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
       return 0;
     }
 
-    memset(&DStack_74, 0, sizeof(DStack_74));
-    DStack_74.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pWeapon, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_progressive_tohit, 0), 0);
-    DStack_74.dwHitFlags |= 2;
-    SkillAss::ApplyProgressiveDamageToTarget(pUnit, &DStack_74);
-    UNIT::SUnitDmg::DamageCalcOffensiveDamage(pGame, pUnit, pWeapon, &DStack_74, 0, 0x80);
-    SkillAss::DispatchChargeUpDamage(pUnit, &DStack_74);
-    UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pWeapon, &DStack_74, 0x80);
+    memset(&sDamage, 0, sizeof(sDamage));
+    sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pWeapon, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_progressive_tohit, 0), 0);
+    sDamage.dwHitFlags |= 2;
+    SkillAss::ApplyProgressiveDamageToTarget(pUnit, &sDamage);
+    UNIT::SUnitDmg::DamageCalcOffensiveDamage(pGame, pUnit, pWeapon, &sDamage, 0, 0x80);
+    SkillAss::DispatchChargeUpDamage(pUnit, &sDamage);
+    UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pWeapon, &sDamage, 0x80);
     _bWeaponDrawn = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x26);
     if (_bWeaponDrawn) {
       _bWeaponDrawn = SetSrvDoFuncAndAttackTarget(pGame, pUnit, nSkillLvl);
