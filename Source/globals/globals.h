@@ -2041,30 +2041,30 @@ namespace D2Client::UNIT::CUnit {
 // =============================================================================
 
 // Ghidra names for untyped data (the address is in the name)
-extern char s_207_82_87_133_0070f130[];
-extern char s_BLIZZARDKEY_006cef6c[];
+extern char gszMcpServerIpAddress[];
+extern char gszBlizzardKeyName[];
 extern char gszServiceName[];
 extern char gszD3DEnumWindowTitle[];
 extern char gszD3DEnumWindowClass[];
 extern char s_Error_1__Diablo_II_is_unable_to_p_0072daa8[];
 extern char s_Error_1__Diablo_II_is_unable_to_p_0072daf0[];
-extern char s_PKWARE_Data_Compression_Library_f_0074be60[];
-extern char s__not_xlated_call_ken_w_00730520[];
-extern char s_buffer_error_006d37e0[];
-extern char s_buysell_006d6b50[];
-extern char s_data_error_006d3804[];
-extern char s_data_local_lng__s_expansionstring_006e028c[];
-extern char s_data_local_lng__s_patchstring_tbl_006e02b4[];
-extern char s_dialogbackground_00727498[];
-extern char s_file_error_006d3820[];
-extern char s_incompatible_version_006d37c8[];
-extern char s_insufficient_memory_006d37f0[];
-extern char s_need_dictionary_006d3838[];
-extern char s_palette_fechar_pal_dat_006d39e8[];
-extern char s_palette_fechar_pal_pl2_006d39d0[];
-extern char s_palette_sky_pal_dat_006d39bc[];
-extern char s_palette_sky_pal_pl2_006d39a8[];
-extern char s_stream_end_006d382c[];
-extern char s_stream_error_006d3810[];
-extern char s_unknown_006cd5fc[];
+extern char gszPkwareCopyright[];
+extern char gszStringNotTranslatedSuffix[];
+extern char gszZlibBufferError[];
+extern char gszCursorNameBuySell[];
+extern char gszZlibDataError[];
+extern char gszFmtExpansionStringTblPath[];
+extern char gszFmtPatchStringTblPath[];
+extern char gszDialogBackgroundName[];
+extern char gszZlibFileError[];
+extern char gszZlibIncompatibleVersion[];
+extern char gszZlibInsufficientMemory[];
+extern char gszZlibNeedDictionary[];
+extern char gszPaletteFeCharDat[];
+extern char gszPaletteFeCharPl2[];
+extern char gszPaletteSkyDat[];
+extern char gszPaletteSkyPl2[];
+extern char gszZlibStreamEnd[];
+extern char gszZlibStreamError[];
+extern char gszUnknownText[];
 #undef D2_GATE_FROM_ROOT

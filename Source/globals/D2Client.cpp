@@ -121,7 +121,7 @@ namespace D2Client::UI::Inv {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char param_2_006d6454[3] = { '%', 'i', '\x00' }; D2_GLOBAL_GUARD(param_2_006d6454, "D2Client::UI::Inv::param_2_006d6454");
+char gszFmtInventoryInt[3] = { '%', 'i', '\x00' }; D2_GLOBAL_GUARD(gszFmtInventoryInt, "D2Client::UI::Inv::gszFmtInventoryInt"); // 1.14d: 006d6454
 
 // =============================================================================
 // Initialized scalars
@@ -597,7 +597,7 @@ namespace D2Client::GAME::SCmd {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char * gaLanguageNames_00711d04[15] = {
+char * gaLanguageNamesSCmd[15] = { // 1.14d: 00711d04
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -613,7 +613,7 @@ char * gaLanguageNames_00711d04[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_00711d04, "D2Client::GAME::SCmd::gaLanguageNames_00711d04");
+}; D2_GLOBAL_GUARD(gaLanguageNamesSCmd, "D2Client::GAME::SCmd::gaLanguageNamesSCmd");
 
 } // namespace D2Client::GAME::SCmd
 
@@ -645,7 +645,7 @@ namespace D2Client::UI::Panel {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char * gaLanguageNames_00722414[15] = {
+char * gaLanguageNamesPanel[15] = { // 1.14d: 00722414
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -661,7 +661,7 @@ char * gaLanguageNames_00722414[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_00722414, "D2Client::UI::Panel::gaLanguageNames_00722414");
+}; D2_GLOBAL_GUARD(gaLanguageNamesPanel, "D2Client::UI::Panel::gaLanguageNamesPanel");
 
 } // namespace D2Client::UI::Panel
 
@@ -671,7 +671,7 @@ namespace D2Client::UI::Party {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char * gaLanguageNames_00722470[15] = {
+char * gaLanguageNamesParty[15] = { // 1.14d: 00722470
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -687,7 +687,7 @@ char * gaLanguageNames_00722470[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_00722470, "D2Client::UI::Party::gaLanguageNames_00722470");
+}; D2_GLOBAL_GUARD(gaLanguageNamesParty, "D2Client::UI::Party::gaLanguageNamesParty");
 
 } // namespace D2Client::UI::Party
 
@@ -1090,7 +1090,7 @@ namespace D2Client::UI::npcmenu {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char * gaLanguageNames_007273a8[15] = {
+char * gaLanguageNamesNpcMenu[15] = { // 1.14d: 007273a8
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -1106,7 +1106,7 @@ char * gaLanguageNames_007273a8[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_007273a8, "D2Client::UI::npcmenu::gaLanguageNames_007273a8");
+}; D2_GLOBAL_GUARD(gaLanguageNamesNpcMenu, "D2Client::UI::npcmenu::gaLanguageNamesNpcMenu");
 
 // =============================================================================
 // Initialized scalars
@@ -1210,7 +1210,7 @@ int gaUnitSoundIdsAmazon[11] = {
     0xad0
 }; D2_GLOBAL_GUARD(gaUnitSoundIdsAmazon, "D2Client::UNIT::UnitSnd::gaUnitSoundIdsAmazon");
 
-char * gaLanguageNames_0072a300[15] = {
+char * gaLanguageNamesUnitSnd[15] = { // 1.14d: 0072a300
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -1226,7 +1226,7 @@ char * gaLanguageNames_0072a300[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_0072a300, "D2Client::UNIT::UnitSnd::gaLanguageNames_0072a300");
+}; D2_GLOBAL_GUARD(gaLanguageNamesUnitSnd, "D2Client::UNIT::UnitSnd::gaLanguageNamesUnitSnd");
 
 int gaLevelAmbientMusicPlayedFlags[1024] = {}; D2_GLOBAL_GUARD(gaLevelAmbientMusicPlayedFlags, "D2Client::UNIT::UnitSnd::gaLevelAmbientMusicPlayedFlags");
 
@@ -1248,7 +1248,7 @@ namespace D2Client::UI::SkillDesc {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char * gaLanguageNames_0072d8d8[15] = {
+char * gaLanguageNamesSkillDesc[15] = { // 1.14d: 0072d8d8
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -1264,9 +1264,9 @@ char * gaLanguageNames_0072d8d8[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_0072d8d8, "D2Client::UI::SkillDesc::gaLanguageNames_0072d8d8");
+}; D2_GLOBAL_GUARD(gaLanguageNamesSkillDesc, "D2Client::UI::SkillDesc::gaLanguageNamesSkillDesc");
 
-char * gaLanguageNames_0072d914[15] = {
+char * gaLanguageNamesSkillDesc2[15] = { // 1.14d: 0072d914
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -1282,9 +1282,9 @@ char * gaLanguageNames_0072d914[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_0072d914, "D2Client::UI::SkillDesc::gaLanguageNames_0072d914");
+}; D2_GLOBAL_GUARD(gaLanguageNamesSkillDesc2, "D2Client::UI::SkillDesc::gaLanguageNamesSkillDesc2");
 
-char * gaLanguageNames_0072d950[15] = {
+char * gaLanguageNamesSkillDesc3[15] = { // 1.14d: 0072d950
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -1300,7 +1300,7 @@ char * gaLanguageNames_0072d950[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_0072d950, "D2Client::UI::SkillDesc::gaLanguageNames_0072d950");
+}; D2_GLOBAL_GUARD(gaLanguageNamesSkillDesc3, "D2Client::UI::SkillDesc::gaLanguageNamesSkillDesc3");
 
 } // namespace D2Client::UI::SkillDesc
 

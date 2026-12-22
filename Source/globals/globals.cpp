@@ -15,32 +15,32 @@
 // content and agrees with it only by accident.
 // =============================================================================
 
-char s_207_82_87_133_0070f130[] = "207.82.87.133"; D2_GLOBAL_GUARD(s_207_82_87_133_0070f130, "s_207_82_87_133_0070f130");
-char s_BLIZZARDKEY_006cef6c[] = "BLIZZARDKEY"; D2_GLOBAL_GUARD(s_BLIZZARDKEY_006cef6c, "s_BLIZZARDKEY_006cef6c");
+char gszMcpServerIpAddress[] = "207.82.87.133"; D2_GLOBAL_GUARD(gszMcpServerIpAddress, "gszMcpServerIpAddress"); // 1.14d: 0070f130
+char gszBlizzardKeyName[] = "BLIZZARDKEY"; D2_GLOBAL_GUARD(gszBlizzardKeyName, "gszBlizzardKeyName"); // 1.14d: 006cef6c
 char gszServiceName[] = "DIABLO2SRV"; D2_GLOBAL_GUARD(gszServiceName, "gszServiceName");
 char gszD3DEnumWindowTitle[] = "Direct3D Enumeration"; D2_GLOBAL_GUARD(gszD3DEnumWindowTitle, "gszD3DEnumWindowTitle");
 char gszD3DEnumWindowClass[] = "Enumeration Class"; D2_GLOBAL_GUARD(gszD3DEnumWindowClass, "gszD3DEnumWindowClass");
 char s_Error_1__Diablo_II_is_unable_to_p_0072daa8[] = "Error 1: Diablo II is unable to proceed.  Unsupported graphics mode."; D2_GLOBAL_GUARD(s_Error_1__Diablo_II_is_unable_to_p_0072daa8, "s_Error_1__Diablo_II_is_unable_to_p_0072daa8");
 char s_Error_1__Diablo_II_is_unable_to_p_0072daf0[] = "Error 1: Diablo II is unable to proceed.  Unsupported graphics mode."; D2_GLOBAL_GUARD(s_Error_1__Diablo_II_is_unable_to_p_0072daf0, "s_Error_1__Diablo_II_is_unable_to_p_0072daf0");
-char s_PKWARE_Data_Compression_Library_f_0074be60[] = "PKWARE Data Compression Library for Win32\015\012Copyright 1989-1995 PKWARE Inc.  All Rights Reserved\015\012Patent No. 5,051,745\015\012PKWARE Data Compression Library Reg. U.S. Pat. and Tm. Off.\015\012Version 1.11"; D2_GLOBAL_GUARD(s_PKWARE_Data_Compression_Library_f_0074be60, "s_PKWARE_Data_Compression_Library_f_0074be60");
-char s__not_xlated_call_ken_w_00730520[] = " -not xlated call ken w"; D2_GLOBAL_GUARD(s__not_xlated_call_ken_w_00730520, "s__not_xlated_call_ken_w_00730520");
-char s_buffer_error_006d37e0[] = "buffer error"; D2_GLOBAL_GUARD(s_buffer_error_006d37e0, "s_buffer_error_006d37e0");
-char s_buysell_006d6b50[] = "buysell"; D2_GLOBAL_GUARD(s_buysell_006d6b50, "s_buysell_006d6b50");
-char s_data_error_006d3804[] = "data error"; D2_GLOBAL_GUARD(s_data_error_006d3804, "s_data_error_006d3804");
-char s_data_local_lng__s_expansionstring_006e028c[] = "data\\local\\lng\\%s\\expansionstring.tbl"; D2_GLOBAL_GUARD(s_data_local_lng__s_expansionstring_006e028c, "s_data_local_lng__s_expansionstring_006e028c");
-char s_data_local_lng__s_patchstring_tbl_006e02b4[] = "data\\local\\lng\\%s\\patchstring.tbl"; D2_GLOBAL_GUARD(s_data_local_lng__s_patchstring_tbl_006e02b4, "s_data_local_lng__s_patchstring_tbl_006e02b4");
-char s_dialogbackground_00727498[] = "dialogbackground"; D2_GLOBAL_GUARD(s_dialogbackground_00727498, "s_dialogbackground_00727498");
-char s_file_error_006d3820[] = "file error"; D2_GLOBAL_GUARD(s_file_error_006d3820, "s_file_error_006d3820");
-char s_incompatible_version_006d37c8[] = "incompatible version"; D2_GLOBAL_GUARD(s_incompatible_version_006d37c8, "s_incompatible_version_006d37c8");
-char s_insufficient_memory_006d37f0[] = "insufficient memory"; D2_GLOBAL_GUARD(s_insufficient_memory_006d37f0, "s_insufficient_memory_006d37f0");
-char s_need_dictionary_006d3838[] = "need dictionary"; D2_GLOBAL_GUARD(s_need_dictionary_006d3838, "s_need_dictionary_006d3838");
-char s_palette_fechar_pal_dat_006d39e8[] = "palette\\fechar\\pal.dat"; D2_GLOBAL_GUARD(s_palette_fechar_pal_dat_006d39e8, "s_palette_fechar_pal_dat_006d39e8");
-char s_palette_fechar_pal_pl2_006d39d0[] = "palette\\fechar\\pal.pl2"; D2_GLOBAL_GUARD(s_palette_fechar_pal_pl2_006d39d0, "s_palette_fechar_pal_pl2_006d39d0");
-char s_palette_sky_pal_dat_006d39bc[] = "palette\\sky\\pal.dat"; D2_GLOBAL_GUARD(s_palette_sky_pal_dat_006d39bc, "s_palette_sky_pal_dat_006d39bc");
-char s_palette_sky_pal_pl2_006d39a8[] = "palette\\sky\\pal.pl2"; D2_GLOBAL_GUARD(s_palette_sky_pal_pl2_006d39a8, "s_palette_sky_pal_pl2_006d39a8");
-char s_stream_end_006d382c[] = "stream end"; D2_GLOBAL_GUARD(s_stream_end_006d382c, "s_stream_end_006d382c");
-char s_stream_error_006d3810[] = "stream error"; D2_GLOBAL_GUARD(s_stream_error_006d3810, "s_stream_error_006d3810");
-char s_unknown_006cd5fc[] = "unknown"; D2_GLOBAL_GUARD(s_unknown_006cd5fc, "s_unknown_006cd5fc");
+char gszPkwareCopyright[] = "PKWARE Data Compression Library for Win32\015\012Copyright 1989-1995 PKWARE Inc.  All Rights Reserved\015\012Patent No. 5,051,745\015\012PKWARE Data Compression Library Reg. U.S. Pat. and Tm. Off.\015\012Version 1.11"; D2_GLOBAL_GUARD(gszPkwareCopyright, "gszPkwareCopyright"); // 1.14d: 0074be60
+char gszStringNotTranslatedSuffix[] = " -not xlated call ken w"; D2_GLOBAL_GUARD(gszStringNotTranslatedSuffix, "gszStringNotTranslatedSuffix"); // 1.14d: 00730520
+char gszZlibBufferError[] = "buffer error"; D2_GLOBAL_GUARD(gszZlibBufferError, "gszZlibBufferError"); // 1.14d: 006d37e0
+char gszCursorNameBuySell[] = "buysell"; D2_GLOBAL_GUARD(gszCursorNameBuySell, "gszCursorNameBuySell"); // 1.14d: 006d6b50
+char gszZlibDataError[] = "data error"; D2_GLOBAL_GUARD(gszZlibDataError, "gszZlibDataError"); // 1.14d: 006d3804
+char gszFmtExpansionStringTblPath[] = "data\\local\\lng\\%s\\expansionstring.tbl"; D2_GLOBAL_GUARD(gszFmtExpansionStringTblPath, "gszFmtExpansionStringTblPath"); // 1.14d: 006e028c
+char gszFmtPatchStringTblPath[] = "data\\local\\lng\\%s\\patchstring.tbl"; D2_GLOBAL_GUARD(gszFmtPatchStringTblPath, "gszFmtPatchStringTblPath"); // 1.14d: 006e02b4
+char gszDialogBackgroundName[] = "dialogbackground"; D2_GLOBAL_GUARD(gszDialogBackgroundName, "gszDialogBackgroundName"); // 1.14d: 00727498
+char gszZlibFileError[] = "file error"; D2_GLOBAL_GUARD(gszZlibFileError, "gszZlibFileError"); // 1.14d: 006d3820
+char gszZlibIncompatibleVersion[] = "incompatible version"; D2_GLOBAL_GUARD(gszZlibIncompatibleVersion, "gszZlibIncompatibleVersion"); // 1.14d: 006d37c8
+char gszZlibInsufficientMemory[] = "insufficient memory"; D2_GLOBAL_GUARD(gszZlibInsufficientMemory, "gszZlibInsufficientMemory"); // 1.14d: 006d37f0
+char gszZlibNeedDictionary[] = "need dictionary"; D2_GLOBAL_GUARD(gszZlibNeedDictionary, "gszZlibNeedDictionary"); // 1.14d: 006d3838
+char gszPaletteFeCharDat[] = "palette\\fechar\\pal.dat"; D2_GLOBAL_GUARD(gszPaletteFeCharDat, "gszPaletteFeCharDat"); // 1.14d: 006d39e8
+char gszPaletteFeCharPl2[] = "palette\\fechar\\pal.pl2"; D2_GLOBAL_GUARD(gszPaletteFeCharPl2, "gszPaletteFeCharPl2"); // 1.14d: 006d39d0
+char gszPaletteSkyDat[] = "palette\\sky\\pal.dat"; D2_GLOBAL_GUARD(gszPaletteSkyDat, "gszPaletteSkyDat"); // 1.14d: 006d39bc
+char gszPaletteSkyPl2[] = "palette\\sky\\pal.pl2"; D2_GLOBAL_GUARD(gszPaletteSkyPl2, "gszPaletteSkyPl2"); // 1.14d: 006d39a8
+char gszZlibStreamEnd[] = "stream end"; D2_GLOBAL_GUARD(gszZlibStreamEnd, "gszZlibStreamEnd"); // 1.14d: 006d382c
+char gszZlibStreamError[] = "stream error"; D2_GLOBAL_GUARD(gszZlibStreamError, "gszZlibStreamError"); // 1.14d: 006d3810
+char gszUnknownText[] = "unknown"; D2_GLOBAL_GUARD(gszUnknownText, "gszUnknownText"); // 1.14d: 006cd5fc
 
 namespace Storm::Source::SFile {
 extern uint8_t RTTI_Type_Descriptor;
@@ -82,7 +82,7 @@ char * gaAtlRegistryRootKeys[12] = {
     (char*)"TypeLib"
 }; D2_GLOBAL_GUARD(gaAtlRegistryRootKeys, "gaAtlRegistryRootKeys");
 
-char * gaLanguageNames_00705000[15] = {
+char * gaLanguageNamesUnattributed[15] = { // 1.14d: 00705000
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -98,7 +98,7 @@ char * gaLanguageNames_00705000[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_00705000, "gaLanguageNames_00705000");
+}; D2_GLOBAL_GUARD(gaLanguageNamesUnattributed, "gaLanguageNamesUnattributed");
 
 char * gaMonthAbbreviations[12] = {
     (char*)"Jan",
@@ -115,7 +115,7 @@ char * gaMonthAbbreviations[12] = {
     (char*)"Dec"
 }; D2_GLOBAL_GUARD(gaMonthAbbreviations, "gaMonthAbbreviations");
 
-char * gaLanguageNames_0072d994[15] = {
+char * gaLanguageNamesSkills[15] = { // 1.14d: 0072d994
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -131,9 +131,9 @@ char * gaLanguageNames_0072d994[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_0072d994, "gaLanguageNames_0072d994");
+}; D2_GLOBAL_GUARD(gaLanguageNamesSkills, "gaLanguageNamesSkills");
 
-char * gaLanguageNames_0072d9d0[15] = {
+char * gaLanguageNamesSkills2[15] = { // 1.14d: 0072d9d0
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -149,9 +149,9 @@ char * gaLanguageNames_0072d9d0[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_0072d9d0, "gaLanguageNames_0072d9d0");
+}; D2_GLOBAL_GUARD(gaLanguageNamesSkills2, "gaLanguageNamesSkills2");
 
-char * gaLanguageNames_0072da0c[15] = {
+char * gaLanguageNamesSkills3[15] = { // 1.14d: 0072da0c
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -167,7 +167,7 @@ char * gaLanguageNames_0072da0c[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_0072da0c, "gaLanguageNames_0072da0c");
+}; D2_GLOBAL_GUARD(gaLanguageNamesSkills3, "gaLanguageNamesSkills3");
 
 char * gaszLanguageNames[32] = {
     (char*)"English",
@@ -245,7 +245,7 @@ unsigned int gaItemTypeTxtIndexData = 0x6d6567; D2_GLOBAL_GUARD(gaItemTypeTxtInd
 char gDebugSpaceString = ' '; D2_GLOBAL_GUARD(gDebugSpaceString, "gDebugSpaceString");
 unsigned int gaCRT_FPremData_3 = 0x6a9a24; D2_GLOBAL_GUARD(gaCRT_FPremData_3, "gaCRT_FPremData_3");
 unsigned int gnUnused = {}; D2_GLOBAL_GUARD(gnUnused, "gnUnused");
-uint8_t IMAGE_RESOURCE_DIRECTORY_00995000[16] = {}; D2_GLOBAL_GUARD(IMAGE_RESOURCE_DIRECTORY_00995000, "IMAGE_RESOURCE_DIRECTORY_00995000");
+uint8_t gtRsrcRootDirectory[16] = {}; D2_GLOBAL_GUARD(gtRsrcRootDirectory, "gtRsrcRootDirectory"); // 1.14d: 00995000
 uint8_t Rsrc_Icon_1_409[744] = {}; D2_GLOBAL_GUARD(Rsrc_Icon_1_409, "Rsrc_Icon_1_409");
 uint8_t Rsrc_Icon_2_409[296] = {}; D2_GLOBAL_GUARD(Rsrc_Icon_2_409, "Rsrc_Icon_2_409");
 uint8_t Rsrc_Icon_3_409[744] = {}; D2_GLOBAL_GUARD(Rsrc_Icon_3_409, "Rsrc_Icon_3_409");

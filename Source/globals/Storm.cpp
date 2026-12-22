@@ -63,15 +63,15 @@ namespace Storm::_3rdparty::zlib::deflate {
 // =============================================================================
 
 char * z_errmsg[10] = {
-    s_need_dictionary_006d3838,
-    s_stream_end_006d382c,
+    gszZlibNeedDictionary,
+    gszZlibStreamEnd,
     (char*)"",
-    s_file_error_006d3820,
-    s_stream_error_006d3810,
-    s_data_error_006d3804,
-    s_insufficient_memory_006d37f0,
-    s_buffer_error_006d37e0,
-    s_incompatible_version_006d37c8,
+    gszZlibFileError,
+    gszZlibStreamError,
+    gszZlibDataError,
+    gszZlibInsufficientMemory,
+    gszZlibBufferError,
+    gszZlibIncompatibleVersion,
     (char*)""
 }; D2_GLOBAL_GUARD(z_errmsg, "Storm::_3rdparty::zlib::deflate::z_errmsg");
 
