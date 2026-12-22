@@ -239,6 +239,9 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Unwritten.h"
 #include "Source/D2Headers/D2MaxPlayers.h"
+#if D2_TARGET_SERVER
+#include "Redivivus/Server/PandemoniumEvent.h"
+#endif
 
 namespace D2Game::Monster::AI {
 
@@ -4301,6 +4304,9 @@ D2UnitStrc * __fastcall BaalFindRandomTargetPlayer(::SGAMEDATA * pGame, D2UnitSt
 
 // 1.14d mac: 00297759
 void __fastcall ThinkUberMephisto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+#if D2_TARGET_SERVER
+    ::Redivivus::PandemoniumEvent::ThinkMephisto(pGame, pUnit, pAiParam);
+#endif
 
 }
 
