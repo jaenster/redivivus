@@ -867,8 +867,8 @@ void __fastcall InitFuncSparklyChest(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 001edffd
 void __fastcall InitFuncFissure(D2ObjectInitFnArg * pInitArg) {
     D2SeedStrc* pCtrlSeed = ObjectsRgn::GetObjectControlSeed(pInitArg->pGame, pInitArg->pRoom);
-    uint32_t seedTmp = D2_SeedRoll(pCtrlSeed);
-    GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 8, pInitArg->pGame->dwGameFrame + (int)(seedTmp / 0xfa) * -0xfa + 0x19 + seedTmp, 0, 0);
+    uint32_t nRandRoll = D2_SeedRoll(pCtrlSeed);
+    GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 8, pInitArg->pGame->dwGameFrame + (int)(nRandRoll / 0xfa) * -0xfa + 0x19 + nRandRoll, 0, 0);
 }
 
 // 1.14d mac: 001ee087
@@ -989,8 +989,8 @@ void __fastcall InitFuncHellSkeletonSpawn(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 001eda79
 void __fastcall InitFuncHellBrazier(D2ObjectInitFnArg * pInitArg) {
     D2SeedStrc* pCtrlSeed = ObjectsRgn::GetObjectControlSeed(pInitArg->pGame, pInitArg->pRoom);
-    uint32_t seedTmp = D2_SeedRoll(pCtrlSeed);
-    if (!(seedTmp & 1)) {
+    uint32_t nRandRoll = D2_SeedRoll(pCtrlSeed);
+    if (!(nRandRoll & 1)) {
       return;
     }
 

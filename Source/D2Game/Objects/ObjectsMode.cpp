@@ -2171,7 +2171,7 @@ BOOL __fastcall OperateFuncActivateShrine(D2ObjectOperateFnArg * pOperation) {
     int nShrineCode;
     BOOL bBadCode;
     D2ObjectsTxt* pTxtObjects;
-    int nTmp;
+    int nPlayerGUID;
     char szHoverName[20];
     fpD2ShrineTableHandler lpfn;
     ::SGAMEDATA* pGame;
@@ -2186,12 +2186,12 @@ BOOL __fastcall OperateFuncActivateShrine(D2ObjectOperateFnArg * pOperation) {
       return 0;
     }
     if (!pPlayer) {
-      nTmp = -1;
+      nPlayerGUID = -1;
     } else {
-      nTmp = UnitGetId(pPlayer);
+      nPlayerGUID = UnitGetId(pPlayer);
     }
 
-    pShrineObject->pUnitData.pUnitDataObject->nActivatingPlayerGUID = nTmp + 1;
+    pShrineObject->pUnitData.pUnitDataObject->nActivatingPlayerGUID = nPlayerGUID + 1;
     D2Common::Unit::RoomLinkUnitToUpdateList(pShrineObject);
     pShrineObject->eUnitFlags |= UNITFLAG_DOUPDATE;
     D2Common::Units::ChangeAnimMode(pShrineObject, 1);
@@ -2511,9 +2511,9 @@ BOOL __fastcall OperateFuncUnknown1(D2ObjectOperateFnArg * pOperation) {
 // 1.14d mac: 001ef9ca
 BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint16_t nUnitId, DWORD pUId, int * pTxt) {
     *pTxt = 1;
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, nUnitId, pUId);
-    const int nClassId = !pUnit_00 ? -1 : UnitGetClass(pUnit_00);
-    D2ObjectsTxt* pObjTxt = D2Common::Units::GetObjectTxtRecordFromObject(pUnit_00);
+    D2UnitStrc* pObject = UNIT::SUnit::FindUnitFromTable(pGame, nUnitId, pUId);
+    const int nClassId = !pObject ? -1 : UnitGetClass(pObject);
+    D2ObjectsTxt* pObjTxt = D2Common::Units::GetObjectTxtRecordFromObject(pObject);
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       eD2UnitType eInteractType;
       if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, (uint32_t*)&pUId) || D2Common::Units::GetPlayerData(pUnit)->bCutscenePending) {
@@ -2529,9 +2529,9 @@ BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
     if ((uint8_t)pObjTxt->OperateFn < 0x65 && nClassId != 0x79 && nClassId != 0x7a && nClassId != 0x16 && OBJECTSOPERATEFN[(uint8_t)pObjTxt->OperateFn]) {
       D2ObjectOperateFnArg sOperation;
       sOperation.sArg.pGame = pGame;
-      sOperation.sArg.pVictim = pUnit_00;
+      sOperation.sArg.pVictim = pObject;
       sOperation.pAttacker = pUnit;
-      sOperation.pSeed = ObjectsRgn::GetObjectControlSeed(pGame, D2Common::Units::UnitGetRoom(pUnit_00));
+      sOperation.pSeed = ObjectsRgn::GetObjectControlSeed(pGame, D2Common::Units::UnitGetRoom(pObject));
       sOperation.nObjectClassId = nClassId;
       return (*OBJECTSOPERATEFN[(uint8_t)pObjTxt->OperateFn])(&sOperation);
     }
