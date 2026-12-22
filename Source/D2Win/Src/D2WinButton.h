@@ -54,7 +54,7 @@ BOOL __stdcall Mouse(struct D2ControlMsg * pControlMsg);
 BOOL __fastcall FormsFreeD2WinButton(::D2WinButton * pButton);
 // Sets button text from string table ID, font ID (field 0x18), and text color (field 0x99). Wrapper around SetTextWithFont using GetLocaleString.
 void __fastcall SetLocalizedTextWithFont(::D2WinButton * pButton, int32_t nFontId, uint16_t wStringId, int32_t nTextColor);
-// Invokes button click callback (field 9) and optional secondary callback (field 10). Sets active flag (field 0x13) before callback dispatch. Uses global recursion counter INT_007d55c4.
+// Invokes button click callback (field 9) and optional secondary callback (field 10). Sets active flag (field 0x13) before callback dispatch. Uses global recursion counter gnFormControlCount.
 void __fastcall InvokeClickCallback(struct D2ControlMsg * ppButton);
 // Handles mouse wheel input for scrollable buttons. Checks scroll up/down flags (bits 3-4 of field 0x10), invokes wheel callback (field 0xd) if delta is non-zero. Uses global recursion counter.
 BOOL __fastcall HandleMouseWheel(::D2WinButton * pButton, int32_t nWheelDelta);

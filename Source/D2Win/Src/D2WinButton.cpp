@@ -115,7 +115,7 @@ void __fastcall SetBounds(::D2WinButton * pButton, int32_t nX, int32_t nY, int32
     pButton->sControl.dwSizeY = nHeight;
 }
 
-// Invokes button click callback (field 9) and optional secondary callback (field 10). Sets active flag (field 0x13) before callback dispatch. Uses global recursion counter INT_007d55c4.
+// Invokes button click callback (field 9) and optional secondary callback (field 10). Sets active flag (field 0x13) before callback dispatch. Uses global recursion counter gnFormControlCount.
 // 1.14d mac: 00043992
 void __fastcall InvokeClickCallback(D2ControlMsg * ppButton) {
     D2ControlStrc* pControl = ppButton->pControl;
