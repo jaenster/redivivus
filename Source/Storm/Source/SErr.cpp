@@ -207,10 +207,10 @@ void __stdcall SErrPrepareAppFatal(char * pszContext, int32_t nTraceFlags) {
 // Heap-allocates a 12-byte node {wModuleId, hModule, pNext} and pushes it on gpErrorModuleList, the list SErrGetErrorStr 0041c430 searches to pick FormatMessage's lpSource. Returns 1.
 // @was SSYSTEM_RegisterErrorHandler (pass 6, 2026.08.28) - it registers a message source, not a handler; the real SErrRegisterHandler is 0041c900.
 // @oracle Storm 1.10b PPC export SErrRegisterMessageSource, code vector 10015890 (TVector 100cbeac).
-// @oracle-basis Callee set {EnterCriticalSection, GetProcessHeap, HeapAlloc, LeaveCriticalSection} is the oracle's exactly. The oracle prologue at 10015890 saves r3 and r4 and nothing else, so the true arity is 2; Ghidra's third parameter dwParam2 is unused in the body and is spurious.
+// @oracle-basis Callee set {EnterCriticalSection, GetProcessHeap, HeapAlloc, LeaveCriticalSection} is the oracle's exactly. The oracle prologue at 10015890 saves r3 and r4 and nothing else, so the true arity is 2; Ghidra's third parameter dwUnused is unused in the body and is spurious.
 // @corroboration Its one caller is D2Client LoadLNG - D2 registering the loaded .LNG string table as an error message source. That is the API's documented purpose and it is a caller from outside Storm, as an export should have.
 // @oracle-note The rival SSYSTEM_RegisterErrorModule 0041c0f0 writes the same gpErrorModuleList but calls GetModuleHandleA and takes no critical section, so it is the internal self-registration helper, not the export. Left under its descriptive name.
-int __stdcall SErrRegisterMessageSource(uint16_t wModuleId, HMODULE dwModuleBase, uint32_t dwParam2) {
+int __stdcall SErrRegisterMessageSource(uint16_t wModuleId, HMODULE dwModuleBase, uint32_t dwUnused) {
     InternalEnterCriticalSection();
     SIZE_T dwBytes = sizeof(D2SErrMessageSourceStrc);
     DWORD dwFlags = 4;
@@ -813,7 +813,7 @@ void __stdcall SErrReportNamedResourceLeak(char * szMessage, char * szText) {
         return;
       }
 
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDebugOutput, "Storm Error : handle never released -- %s\n", szFormatted);
+      wsprintfA(szDebugOutput, "Storm Error : handle never released -- %s\n", szFormatted);
       /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA(szDebugOutput);
     }
 }

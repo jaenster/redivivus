@@ -25,7 +25,7 @@ struct inflate_code {
     inflate_code() = default;
     inflate_code(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    inflate_code(uint8_t a0, uint8_t a1, uint16_t a2) : op(a0), bits(a1), val(a2) {}
+    inflate_code(uint8_t byOp, uint8_t byBits, uint16_t wVal) : op(byOp), bits(byBits), val(wVal) {}
 
     /* 0x00 */ uint8_t op; // operation, extra bits, table bits
     /* 0x01 */ uint8_t bits; // bits in this part of the code

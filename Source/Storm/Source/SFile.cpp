@@ -39,11 +39,11 @@ static_assert(sizeof(void*) != 4 || offsetof(D2MPQFileStrc, szFilePath) == 0x10c
 
 #ifndef RECON_FPTD_pfnPkwareRead
 #define RECON_FPTD_pfnPkwareRead
-typedef uint32_t (*pfnPkwareRead)(void * pBuf, uint32_t * pnSize, void * pParam);
+typedef uint32_t (*pfnPkwareRead)(void * pBuf, uint32_t * pnSize, void * pContext);
 #endif
 #ifndef RECON_FPTD_pfnPkwareWrite
 #define RECON_FPTD_pfnPkwareWrite
-typedef void (*pfnPkwareWrite)(void * pBuf, uint32_t * pnSize, void * pParam);
+typedef void (*pfnPkwareWrite)(void * pBuf, uint32_t * pnSize, void * pContext);
 #endif
 #ifndef RECON_FPTD_pfnSFileOpenCallback
 #define RECON_FPTD_pfnSFileOpenCallback
@@ -125,7 +125,7 @@ uint32_t gbCompressionDebugOutput = 0; D2_GLOBAL_GUARD(gbCompressionDebugOutput,
 
 namespace Storm::Source::SFile {
 
-// Initializes a 4-element stream buffer structure by copying 4 sequential parameters into consecutive fields (param1→field[0], param2→field[1], param3→field[2], param4→field[3]). Used for stream buffer initialization in custom calling convention (ECX register for destination pointer).
+// Initializes a 4-element stream buffer structure by copying 4 sequential parameters into consecutive fields (pVal0→field[0], pVal1→field[1], pVal2→field[2], pVal3→field[3]). Used for stream buffer initialization in custom calling convention (ECX register for destination pointer).
 uint32_t * __thiscall SetStreamBuffer4(uint32_t * pdwValues, uint32_t pVal0, uint32_t pVal1, uint32_t pVal2, uint32_t pVal3) {
     *pdwValues = pVal0;
     pdwValues[1] = pVal1;
@@ -159,7 +159,7 @@ int __fastcall CheckArchiveHasBaseArchive(intptr_t pArchive) {
     return 0;
 }
 
-// Reads data from an internal buffer with bounds checking. Calculates available bytes (param3[4] - param3[1]), clamps to requested size (*param2), memcpy's from buffer (param3[0] + param3[1]), and advances read position (param3[1] += size). Returns actual bytes read.
+// Reads data from an internal buffer with bounds checking. Calculates available bytes (pReadState->nSrcSize - pReadState->nSrcPos), clamps to requested size (*pnBytesRequested), memcpy's from buffer (pReadState->pSrc + pReadState->nSrcPos), and advances read position (pReadState->nSrcPos += size). Returns actual bytes read.
 // @blizzard DecompressLzw_BufferRead (SFILE.CPP)
 uint32_t DecompressLzw_BufferRead(void * pDstBuf, uint32_t * pnBytesRequested, D2LzwBufferStateStrc * pReadState) {
     uint32_t nAvail = pReadState->nSrcSize - pReadState->nSrcPos;
@@ -169,7 +169,7 @@ uint32_t DecompressLzw_BufferRead(void * pDstBuf, uint32_t * pnBytesRequested, D
     return nReadLen;
 }
 
-// Writes data to an internal buffer by memcpy'ing *param2 bytes from param1 to the buffer's current write position (param3+8)[param3+0xc], then advances write position by *param2 bytes. No bounds checking performed.
+// Writes data to an internal buffer by memcpy'ing *pnBytes bytes from pSrc to the buffer's current write position (pBufState->pDst+nDstPos), then advances write position by *pnBytes bytes. No bounds checking performed.
 // @blizzard DecompressLzw_BufferWrite (SFILE.CPP)
 void DecompressLzw_BufferWrite(void * pSrc, uint32_t * pnBytes, D2LzwBufferStateStrc * pBufState) {
     SMem::SMemCopy(pBufState->pDst + pBufState->nDstPos, pSrc, *pnBytes);
@@ -582,7 +582,7 @@ static void __stdcall ConvertRelativePathName(int32_t bStripDir, char * szFileNa
       }
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szTmpPath, "%s%s", szSFileBasePath, szFileName);
+    wsprintfA(szTmpPath, "%s%s", szSFileBasePath, szFileName);
     _fullpath(szOutPath, szTmpPath, 0x104);
 }
 
@@ -1020,7 +1020,7 @@ BOOL __stdcall SFileDdaInitialize(IDirectSound * lpDS) {
     return 1;
 }
 
-// Sets archive priority by modifying the refcount at offset 0x258. Validates archive handle, then increments refcount if param2==0, decrements if param2!=0. Thread-safe via gSFileCritSect. Returns 1 on success, 0 on invalid handle.
+// Sets archive priority by modifying the refcount at offset 0x258. Validates archive handle, then increments refcount if bDecrement==0, decrements if bDecrement!=0. Thread-safe via gSFileCritSect. Returns 1 on success, 0 on invalid handle.
 int __stdcall SetArchivePriority(D2ArchiveStrc * pArchive, int32_t bDecrement) {
     EnterCriticalSection(&gSFileCritSect);
     int bValid = CheckArchiveHandle(pArchive, &pArchive);
@@ -1067,7 +1067,7 @@ void __stdcall SFileEnableSeekOptimization(BOOL bEnable) {
     gbSFileSeekOptimization = bEnable;
 }
 
-// Retrieves archive type and priority flag. Validates archive handle, then reads type from offset 0x118 into *param2 and priority flag (archive[0x110] == 3) into *param3. Thread-safe via gSFileCritSect. Returns 1 on success, 0 on invalid handle.
+// Retrieves archive type and priority flag. Validates archive handle, then reads type from offset 0x118 into *pnArchiveType and priority flag (archive[0x110] == 3) into *pnIsPriority. Thread-safe via gSFileCritSect. Returns 1 on success, 0 on invalid handle.
 // @blizzard SFileGetArchiveInfo (SFILE.CPP)
 int __stdcall SFileGetArchiveInfo(D2ArchiveStrc * pArchive, int * pnArchiveType, uint32_t * pnIsPriority) {
     uint32_t* pnIsPrioritySaved = pnIsPriority;
@@ -3572,7 +3572,7 @@ static D2_FORCEINLINE char* SFILE_LinkNext(const StormLinkStrc* pLink) {
     return pLink->pNext <= 0 ? nullptr : (char*)pLink->pNext;
 }
 
-int __stdcall EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPriority, int nParam, D2ArchiveStrc * * ppArchive) {
+int __stdcall EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPriority, int nUnused, D2ArchiveStrc * * ppArchive) {
     // codegen-chosen: the argument checks accumulate into one flag, the prefix's first byte read as volatile
     int nValid = -1;
     if (!ppArchive) {
@@ -4167,7 +4167,7 @@ REQUEST::~REQUEST() {
 
 namespace Storm::Source::SFile {
 
-// Deleting destructor of an async request (D2StormAsyncOpStrc): ~REQUEST, then SMemFree when bit 0 of bParam is set. Provenance: 1.14d asm 0041a0e0; the record is allocated with the REQUEST tag.
+// Deleting destructor of an async request (D2StormAsyncOpStrc): ~REQUEST, then SMemFree when bit 0 of byFlags is set. Provenance: 1.14d asm 0041a0e0; the record is allocated with the REQUEST tag.
 D2StormAsyncOpStrc * __thiscall DeleteAsyncRequest(D2StormAsyncOpStrc * pAsyncOp, uint8_t byFlags) {
     ((REQUEST*)pAsyncOp)->~REQUEST();
     if (byFlags & 1 && pAsyncOp) {
@@ -4485,7 +4485,7 @@ static void SetRequestUrgentByBuffer(void * pReadBuffer, BOOL bUrgent) {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
 }
 
-// Cancels async request without returning status. Validates handle (sets 0x57 if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by Free to silently cancel pending I/O during cleanup.
+// Cancels async request without returning status. Validates handle (sets 0x57 if zero), then calls SFILE_CancelAsyncRequest(nAsyncHandle, 0). Called by Free to silently cancel pending I/O during cleanup.
 // 1.14d mac: 00012264
 void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle) {
     D2_CHECKS_BEGIN;
@@ -4494,7 +4494,7 @@ void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle) {
     CancelRequest(nAsyncHandle, nullptr);
 }
 
-// Cancels async request and returns status. Validates handle (returns 0 + 0x57 if zero), then calls SFILE_CancelAsyncRequest(param1, 0) and returns its result (1=success, 0=failure).
+// Cancels async request and returns status. Validates handle (returns 0 + 0x57 if zero), then calls SFILE_CancelAsyncRequest(nRequestHandle, 0) and returns its result (1=success, 0=failure).
 int __stdcall CancelAsyncRequestWithStatus(void * nRequestHandle) {
     D2_CHECKS_BEGIN;
     D2_CHECK(nRequestHandle);
@@ -4750,7 +4750,7 @@ int __stdcall SFileReadFile(D2MPQFileStrc * pMPQFile, void * pOutputBuffer, uint
     return nResult;
 }
 
-// Simplified wrapper for SFILE_ReadFile that passes 0 for the completion callback parameter and param6 as the async flags. Used when caller doesn't need completion notification.
+// Simplified wrapper for SFILE_ReadFile that passes 0 for the sixth parameter of SFileReadFileEx2 and pCompletion as the seventh. Used when caller doesn't need completion notification.
 // Exported forwarder to SFileReadFileEx2.
 // Name from the PowerPC 1.13c Storm traceback table (exported SFileReadFileEx @10019a10).
 void __stdcall SFileReadFileEx(D2MPQFileStrc * pMPQFile, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pnSize, LPOVERLAPPED pAsyncReadCtx, D2StormAsyncCompletionStrc * pCompletion) {

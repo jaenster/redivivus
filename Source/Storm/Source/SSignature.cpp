@@ -156,7 +156,7 @@ int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * 
 
     // HasMagic (0041d340) never writes EDX - it is a leaf that
     // touches only EAX, ECX and [ESI] - so EDX still holds *pnDataLen at 0041d5bd.
-    // Ghidra's `extraout_EDX` there is an artifact of not modelling that.
+    // Ghidra's extra EDX output there is an artifact of not modelling that.
     if (!HasMagic(nDataLen, nKeySize, pData, &nMarkerOffset)) // 0041d5b2-0041d5bb
       nMarkerOffset = (int)nDataLen;                             // 0041d5bd  MOV [EBP-0x8],EDX
 

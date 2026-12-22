@@ -1040,7 +1040,7 @@ int32_t __stdcall SMemGetSize(void * pObject, char * szSourceFile, int32_t nSour
     return nSourceLine;
 }
 
-HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t dwParam) {
+HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t dwUnused) {
     // Static local variables (originally global data)
     static uint32_t gnSMemHeapIdCounter = -0x80000000; D2_STATIC_GUARD(gnSMemHeapIdCounter, "Storm::Source::SMem::SMemHeapCreate::gnSMemHeapIdCounter");
 
@@ -1514,7 +1514,7 @@ BOOL __stdcall DumpState(pfnSMemDumpCallback pfnCallback, void * pCallbackArg) {
     uint32_t nHeapId = 0;
     int bHasNextHeap = SMemFindNextHeap(0, &nHeapId, &heapStats);
     while (bHasNextHeap) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szLineBuffer, "%s:%d  blocks=%u  %uk/%uk/%uk", heapStats.szFilename, heapStats.nLineNumber, heapStats.nAllocatedBlocks, heapStats.dwAllocatedBytes + 0x200 >> 10, heapStats.dwCommittedBytes + 0x200 >> 10, heapStats.dwReservedBytes + 0x200 >> 10);
+      wsprintfA(szLineBuffer, "%s:%d  blocks=%u  %uk/%uk/%uk", heapStats.szFilename, heapStats.nLineNumber, heapStats.nAllocatedBlocks, heapStats.dwAllocatedBytes + 0x200 >> 10, heapStats.dwCommittedBytes + 0x200 >> 10, heapStats.dwReservedBytes + 0x200 >> 10);
       (*pfnCallback)(pCallbackArg, szLineBuffer);
       bHasNextHeap = SMemFindNextHeap(nHeapId, &nHeapId, &heapStats);
     }
