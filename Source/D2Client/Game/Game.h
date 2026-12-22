@@ -221,7 +221,7 @@ uint32_t __stdcall GetSkillDelayEndFrame();
 uint32_t __stdcall GetPing();
 uint32_t __stdcall GetAveragePing();
 char * GetWardenResponseTickPart4Ptr();
-// Update mouse modifier key state by reading keybind for command id 0x24; sets INT_007a0664 while pressed.
+// Update mouse modifier key state by reading keybind for command id 0x24; sets gClickModifierDown while pressed.
 void __stdcall UpdateMouseModifierKeyState();
 // PfModesSave: if hosting, queue EnterGame; otherwise return current client app mode.
 eD2ClientAppMode __stdcall PfModesSave();

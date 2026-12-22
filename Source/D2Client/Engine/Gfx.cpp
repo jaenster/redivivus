@@ -1196,14 +1196,14 @@ static uint8_t sGetUnitHealthBarColor(D2UnitStrc * pUnit) {
     static uint8_t gbHealthBarColorYellow; D2_STATIC_GUARD_BSS(gbHealthBarColorYellow, "D2Client::Engine::Gfx::sGetUnitHealthBarColor::gbHealthBarColorYellow");
     static uint8_t gbHealthBarColorRed; D2_STATIC_GUARD_BSS(gbHealthBarColorRed, "D2Client::Engine::Gfx::sGetUnitHealthBarColor::gbHealthBarColorRed");
     static uint8_t gbHealthBarColorBlue; D2_STATIC_GUARD_BSS(gbHealthBarColorBlue, "D2Client::Engine::Gfx::sGetUnitHealthBarColor::gbHealthBarColorBlue");
-    static BOOL BOOL_007a8924; D2_STATIC_GUARD_BSS(BOOL_007a8924, "D2Client::Engine::Gfx::sGetUnitHealthBarColor::BOOL_007a8924");
+    static BOOL gbHealthBarColorsLoaded; D2_STATIC_GUARD_BSS(gbHealthBarColorsLoaded, "D2Client::Engine::Gfx::sGetUnitHealthBarColor::gbHealthBarColorsLoaded");
 
-    if (!BOOL_007a8924) {
+    if (!gbHealthBarColorsLoaded) {
       gbHealthBarColorGreen = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0xc0, 0);
       gbHealthBarColorYellow = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xe0, 0xe0, 0);
       gbHealthBarColorRed = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xe0, 0, 0);
       gbHealthBarColorBlue = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0xc0);
-      BOOL_007a8924 = 1;
+      gbHealthBarColorsLoaded = 1;
     }
 
     eD2UnitType eUnitType = GetTypeInline(pUnit);
