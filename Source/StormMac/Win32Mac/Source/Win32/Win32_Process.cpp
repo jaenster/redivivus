@@ -628,8 +628,8 @@ LONG InterlockedCompareExchange(LPLONG pnDest, LONG nExchange, LONG nComparand) 
 
 // 1.14d mac: 0002aec5
 // The same body as InterlockedCompareExchange; the network code calls it on its
-// pointer-sized state words. Name not recovered (Ghidra: FUN_0002aec5).
-LONG FUN_0002aec5(LPLONG pnDest, LONG nExchange, LONG nComparand) {
+// pointer-sized state words. Its own name is not recovered.
+LONG InterlockedCompareExchange2(LPLONG pnDest, LONG nExchange, LONG nComparand) {
     return __sync_val_compare_and_swap(pnDest, nComparand, nExchange);
 }
 

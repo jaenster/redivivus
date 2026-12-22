@@ -1292,7 +1292,7 @@ static void Edit_ScrollCaretIntoView(HWND hWnd, Win32MacEditData* pEdit, int nCh
         int nLine = Edit_LineFromChar(hWnd, pEdit, nChar, NULL);
         int nTop = pEdit->nTopLine;
         int nTarget = nLine;
-        int nArg = nLine;
+        int nUnused = nLine;
         if (nTop <= nLine) {
             int nVisible = 1;
             RECT rcClient;
@@ -1302,7 +1302,7 @@ static void Edit_ScrollCaretIntoView(HWND hWnd, Win32MacEditData* pEdit, int nCh
                 nTop = pEdit->nTopLine;
             }
             nTarget = (nLine - nVisible) + -1;
-            nArg = nVisible;
+            nUnused = nVisible;
             if (nTarget <= nTop) {
                 return;
             }

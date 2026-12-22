@@ -48,7 +48,7 @@ static StormMacRuntime s_tStormMacRuntime;
 int g_nStormMacCounter;
 
 // 1.14d mac: 0003e2ab
-int FUN_0003e2ab() {
+int STORMMAC_NextCounter() {
     return g_nStormMacCounter++;
 }
 

@@ -469,7 +469,7 @@ BOOL KillTimer(HWND hWnd, UINT nIDEvent) {
 static BOOL MSG_EnqueueMessage(UINT uMsg, WPARAM wParam, LPARAM lParam);
 
 // 1.14d mac: 000297c3
-void FUN_000297c3(UINT uMsg, WPARAM wParam, LPARAM lParam) {
+void MSG_PostInputMessage(UINT uMsg, WPARAM wParam, LPARAM lParam) {
     MSG_EnqueueMessage(uMsg, wParam, lParam);
 }
 

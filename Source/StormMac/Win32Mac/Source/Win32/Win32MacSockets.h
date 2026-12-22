@@ -130,8 +130,8 @@ static inline char* inet_ntoa(in_addr in) {
 
 // ioctlsocket(FIONBIO) is ioctl(fd, FIONBIO (0x8004667e), &arg) in the Mac binary.
 static inline int ioctlsocket(int s, long nCmd, unsigned long* pArg) {
-    int nArg = (int)*pArg;
-    return ::ioctl(s, (unsigned long)nCmd, &nArg);
+    int nIoctlArg = (int)*pArg;
+    return ::ioctl(s, (unsigned long)nCmd, &nIoctlArg);
 }
 // Winsock's name arguments count in int, BSD's in socklen_t.
 static inline int getsockname(int s, struct sockaddr* pName, int* pnLen) {
