@@ -347,13 +347,13 @@ int __stdcall SendCharList2() {
     return nSendResult;
 }
 
-void __fastcall SendCharRank(char * szText, uint32_t dwField1, uint32_t dwField2) {
+void __fastcall SendCharRank(char * szText, uint32_t bHardcore, uint32_t nLadderRequestMode) {
     MCPPacketClt0x16 sPacket;
     SetD2GSJoinResult(0);
     uint32_t nTextLength = 0;
     sPacket.nPacketId = 0x16;
-    sPacket.dwField1 = dwField1;
-    sPacket.dwField2 = dwField2;
+    sPacket.bHardcore = bHardcore;
+    sPacket.nLadderRequestMode = nLadderRequestMode;
     sStringGetStringLength(sPacket.szData, szText, &nTextLength, 0x400);
     uint32_t nPacketSize = nTextLength + 9;
     if (nPacketSize >= 0xffff) {

@@ -76,8 +76,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) MCPPacketClt0x05 {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2MCPClient)
 D2_PACKED_BEGIN struct __attribute__((packed)) MCPPacketClt0x16 {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint32_t dwField1;
-    /* 0x05 */ uint32_t dwField2;
+    /* 0x01 */ uint32_t bHardcore;
+    /* 0x05 */ uint32_t nLadderRequestMode;
     /* 0x09 */ char szData[1027];
 }; D2_PACKED_END
 
@@ -139,7 +139,7 @@ void __stdcall SendMotd();
 void __stdcall SendCancelGameCreate();
 // Tail-calls MCPSend and returns that BOOL in EAX; its only caller tests EAX to decide whether the realm character-list request failed. Typed void, that decision came from an uninitialised local.
 int __stdcall SendCharList2();
-void __fastcall SendCharRank(char * szText, uint32_t dwField1, uint32_t dwField2);
+void __fastcall SendCharRank(char * szText, uint32_t bHardcore, uint32_t nLadderRequestMode);
 void __fastcall SetGameListCallbacks(pfnMCPGameListEntry pfnEntryCallback, pfnVoidNoArgCallback pfnCompleteCallback);
 void __fastcall SetMessageCallback(pfnMCPMessage pfnCallback);
 // Module-private: no other module references these
