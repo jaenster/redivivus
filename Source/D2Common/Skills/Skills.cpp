@@ -2058,8 +2058,8 @@ int32_t __stdcall CalcManaCostShifted(int32_t eSkillId, int32_t nSkillLevel) {
     return nLine;
 }
 
-int32_t __stdcall CalcDamageReduction(int32_t nTmp) {
-    return (nTmp + 1) * 100 / (nTmp + 8);
+int32_t __stdcall CalcDamageReduction(int32_t nLevel) {
+    return (nLevel + 1) * 100 / (nLevel + 8);
 }
 
 int32_t __fastcall CalcSynergyValueRecursive(int32_t nLevel, int32_t nMinVal, int32_t nMaxVal) {

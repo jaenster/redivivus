@@ -1445,7 +1445,7 @@ int32_t __fastcall GetValueByLevelBreakpoints(int32_t nLevel, int * pLevelArray)
 int __stdcall CheckAnimModeForMonster(int32_t eAnimMode, int32_t nMonId);
 // Initialises or advances a skill sequence entry for a unit. Searches the unit's sequence list for the entry matching nSeqId that has not yet been committed (pSeqEntry[0xd] == -1). Derives a position seed from the unit's dynamic path sub-positions (or player-specific fields). If the seed matches the stored seed, advances the sequence frame by 7; otherwise resets both seed and frame to the new value. Writes the resulting frame and constant 0x29A into the unit param array. Halts fatally if no matching sequence entry is found.
 void __stdcall InitSkillSequence(struct D2UnitStrc * pUnit, int32_t bIsPlayerUnit, int32_t nSeqId);
-int32_t __stdcall CalcDamageReduction(int32_t nTmp);
+int32_t __stdcall CalcDamageReduction(int32_t nLevel);
 int32_t __fastcall CalcSynergyValueRecursive(int32_t nLevel, int32_t nMinVal, int32_t nMaxVal);
 int32_t __stdcall CalcDiminishingReturns(int32_t nLevel, int32_t nMinVal, int32_t nMaxVal);
 int32_t __stdcall GetParam23WithDiminishing(int32_t nLevel, int32_t nSkillId);

@@ -240,7 +240,7 @@ void __fastcall BuildKurastCausewayBorders(D2DrlgLevelStrc * pLevel) {
 
 namespace D2Common::Drlg::OutJung {
 
-// DRLG outdoor-jungle generator: scatters random level presets (preset ids nLevelPrestId1..nLevelPrestId2) across every cell of the level's DRLG grid. Allocates a temp (x,y) cell list from the server memory pool, Fisher-Yates shuffles it with the level seed, then for each cell rolls a random preset id in range and, if TestOutdoorLevelPreset passes, places it via SpawnOutdoorLevelPresetEx. Stops after a4 placements (if a4>0). Frees the temp buffer on exit. Side-effects: advances pLevel->sSeed, spawns DS1 presets into the level.
+// DRLG outdoor-jungle generator: scatters random level presets (preset ids nLevelPrestId1..nLevelPrestId2) across every cell of the level's DRLG grid. Allocates a temp (x,y) cell list from the server memory pool, Fisher-Yates shuffles it with the level seed, then for each cell rolls a random preset id in range and, if TestOutdoorLevelPreset passes, places it via SpawnOutdoorLevelPresetEx. Stops after nMaxSpawns placements (if nMaxSpawns>0). Frees the temp buffer on exit. Side-effects: advances pLevel->sSeed, spawns DS1 presets into the level.
 // @sourcefile .\DRLG\OutJung.cpp
 // 1.14d mac: 001576d1
 void __fastcall SpawnRandomPreset(D2DrlgLevelStrc * pLevel, int32_t nLevelPrestId1, int32_t nLevelPrestId2, int32_t nMaxSpawns) {

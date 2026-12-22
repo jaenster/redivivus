@@ -4003,7 +4003,7 @@ static void __stdcall sCreateCircularRing(D2UnitStrc * pUnit, int32_t nTargetX) 
 // Spawns a burst of N sub-missiles (skill missile 0x15d) scattered within +-10 around the source missile's position, where N is read as the missile's TargetX. Re-seeds the missile RNG (low=TargetY, high=0x29a) for deterministic scatter; each sub-missile offset is derived from the seed via mod-20 (-10..+9). Skips spawning when the offset lands exactly on the origin. Successfully created sub-missiles get SetMissilePathLinear applied. Sub-missiles inherit owner, skill id and skill level. Returns 1.
 // 1.14d mac: 00114acf
 int32_t __fastcall CltHitFuncRadamentHandOfGod(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    D2UnitStrc* pUnit_00;
+    D2UnitStrc* pSubMissile;
     D2SkillArgStrc sSkillArg;
     int32_t nPosY;
     int32_t nPosX;
@@ -4055,9 +4055,9 @@ int32_t __fastcall CltHitFuncRadamentHandOfGod(D2UnitStrc * pUnit, D2UnitStrc * 
       if (nSeedOffset == nPosX && sSkillArg.nUnitY == nPosY) {
         nIndex--;
       } else {
-        pUnit_00 = Missile::CreateMissile(&sSkillArg);
-        if (pUnit_00) {
-          SKILLS::SkillsMon::SetMissilePathLinear(pUnit_00, nSeedOffset);
+        pSubMissile = Missile::CreateMissile(&sSkillArg);
+        if (pSubMissile) {
+          SKILLS::SkillsMon::SetMissilePathLinear(pSubMissile, nSeedOffset);
         }
       }
     }
@@ -6956,7 +6956,7 @@ void __fastcall CltDoFuncBaalTauntControl(D2UnitStrc * pUnit) {
 void __fastcall CltDoFuncBladeShield(D2UnitStrc * pUnit) {
     BOOL _bHasCoords;
     bool bHasCoords;
-    D2UnitStrc* pUnit_00;
+    D2UnitStrc* pMissileOwner;
     int32_t nMaxSpawnCount;
     D2UnitStrc* pOwner;
     D2SkillArgStrc sSkillArg;
@@ -6969,12 +6969,12 @@ void __fastcall CltDoFuncBladeShield(D2UnitStrc * pUnit) {
       nClassId = UnitGetClass(pUnit);
       pMissileTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
       if (pMissileTxt && pMissileTxt->CltSubMissile1 >= 0) {
-        pUnit_00 = CUnit::MissileGetOwnerUnit(pUnit);
-        if (!pUnit_00) {
+        pMissileOwner = CUnit::MissileGetOwnerUnit(pUnit);
+        if (!pMissileOwner) {
           RemoveClientSide(pUnit);
         } else {
           CltDoFuncFollowOwner(pUnit);
-          _bHasCoords = SKILLS::Skills::GetCooordinates(pUnit_00, &nOwnerX, &nOwnerY);
+          _bHasCoords = SKILLS::Skills::GetCooordinates(pMissileOwner, &nOwnerX, &nOwnerY);
           if (_bHasCoords) {
             nTargetY = D2Common::Units::Missile::GetTargetY(pUnit);
             nMaxSpawnCount = D2Common::Units::Missile::GetTargetX(pUnit);
@@ -6984,8 +6984,8 @@ void __fastcall CltDoFuncBladeShield(D2UnitStrc * pUnit) {
 
             memset(&sSkillArg, 0, sizeof(sSkillArg));
             sSkillArg.nFlags = 0x20;
-            sSkillArg.pOwner = pUnit_00;
-            sSkillArg.pMissile = pUnit_00;
+            sSkillArg.pOwner = pMissileOwner;
+            sSkillArg.pMissile = pMissileOwner;
             sSkillArg.nUnitX = nOwnerX;
             sSkillArg.nUnitY = nOwnerY;
             sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
@@ -7140,7 +7140,7 @@ void __fastcall CltDoFuncIzualControl(D2UnitStrc * pUnit) {
     uint32_t nRandSpread;
     int32_t nOwnerPosX;
     uint32_t nRandOffset;
-    D2UnitStrc* pUnit_00;
+    D2UnitStrc* pSubMissile;
     D2MissilesTxt* pIzualTxt;
     int32_t nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
     if (D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize <= 0x17b) {
@@ -7166,13 +7166,13 @@ void __fastcall CltDoFuncIzualControl(D2UnitStrc * pUnit) {
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
         sSkillArg.nMissileTxtNo = MISSILE_IzualLightning;
-        pUnit_00 = Missile::CreateMissile(&sSkillArg);
-        if (pUnit_00) {
+        pSubMissile = Missile::CreateMissile(&sSkillArg);
+        if (pSubMissile) {
           int nRoll = D2Common::Seed::UnitGetModuloFromSeed(pSeed, 3);
           nRoll += 3;
-          Engine::Particle::SetVelocityOffset(pUnit_00, 0, 0, -nRoll, 1);
-          Engine::Particle::InitProjectile(pUnit_00, 0, 0xf);
-          Engine::Particle::ClearLifetimeFlag(pUnit_00);
+          Engine::Particle::SetVelocityOffset(pSubMissile, 0, 0, -nRoll, 1);
+          Engine::Particle::InitProjectile(pSubMissile, 0, 0xf);
+          Engine::Particle::ClearLifetimeFlag(pSubMissile);
         }
       }
     }
