@@ -89,7 +89,7 @@ void __stdcall InitSmackerVertexBuffer() {
     memset(pSmackerDecodeBuffer, 0, 0x10000);
 }
 
-int __fastcall CreateSmackerSurfaces(int nParam) {
+int __fastcall CreateSmackerSurfaces(int nMemoryUsed) {
     for (int i = 0; i < (int)_countof(gpD3DSmackerSystemSurface0); ++i) {
       CreateSystemMemoryTexture(&gpD3DSmackerSystemSurface0[i], &gpD3DSmackerSystemTexture0[i], 256, 64);
       if (!gpD3DSmackerSystemSurface0[i]) {
@@ -116,7 +116,7 @@ int __fastcall CreateSmackerSurfaces(int nParam) {
       }
     }
 
-    return nParam + 0x10000;
+    return nMemoryUsed + 0x10000;
 }
 
 void __stdcall ReleaseSmackerBuffer() {

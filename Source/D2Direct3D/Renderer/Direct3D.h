@@ -1238,7 +1238,7 @@ int __fastcall GetScreenSize(int * pWidth, int * pHeight);
 uint32_t __fastcall PaletteGetColorByIndex(int nPaletteIndex);
 void __fastcall SetPaletteTable(BYTE * * ppPaletteTable);
 void __fastcall ConvertPalettedTo16Bit(uint8_t * pSrc8Bit, uint16_t * pDest16Bit, int nWidth, int nHeight, int nDestPitchInPixels, uint32_t dwUnused);
-void __fastcall ConvertPalettedTo32Bit(uint8_t * pSrc8Bit, uint32_t * pDest32Bit, int nWidth, int nHeight, int nDestPitchInPixels, uint32_t dwParam6);
+void __fastcall ConvertPalettedTo32Bit(uint8_t * pSrc8Bit, uint32_t * pDest32Bit, int nWidth, int nHeight, int nDestPitchInPixels, uint32_t dwUnused);
 void __fastcall SetBlendMode2(int nBlendMode);
 // Sets Direct3D alpha blending mode. Mode 1=opaque, 2=additive, 3=modulate, 4=alpha blend. Caches current mode to avoid redundant state changes.
 void __fastcall SetBlendMode(int nBlendMode);
@@ -1328,7 +1328,7 @@ void __fastcall PerspectiveScalePosition(int nPosX, int nPosY, int nAngle, int *
 void __fastcall SetDefaultPerspectiveFactor();
 // Initializes Smacker video subsystem. Allocates 64KB decode buffer at pSmackerDecodeBuffer, clears it to zero. Sets 4 corner vertex colors to 0xFFFFFFFF (white with full alpha) at offsets 0x00989760, 0x00989780, 0x009897a0, 0x009897c0.
 void __stdcall InitSmackerVertexBuffer();
-int __fastcall CreateSmackerSurfaces(int nParam);
+int __fastcall CreateSmackerSurfaces(int nMemoryUsed);
 void __stdcall ReleaseSmackerBuffer();
 void __stdcall ReleaseSmackerSurfaces();
 void __fastcall CloseSmacker(struct D2SmackerContextStrc * pContext);

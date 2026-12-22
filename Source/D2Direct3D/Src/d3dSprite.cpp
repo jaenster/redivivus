@@ -432,8 +432,8 @@ static void __stdcall DrawShadowQuad(D2D3DSpriteInfoStrc * pTextureInfo, int nPo
     gd3dVertexBufferOffset = 0;
 }
 
-// Direct3D renderer: draws a textured quad with palette or solid color fill. Looks up RGB color from gpPaletteTable+0x114 palette based on nParam4 index.
-static void __stdcall DrawPalettedQuad(D2D3DSpriteInfoStrc * pTextureInfo, int nPosX, int nPosY, uint32_t nColor, int nPaletteIndex, uint8_t nAlpha, int nParam6) {
+// Direct3D renderer: draws a textured quad with palette or solid color fill. Looks up RGB color from gpPaletteTable+0x114 palette based on nPaletteIndex index.
+static void __stdcall DrawPalettedQuad(D2D3DSpriteInfoStrc * pTextureInfo, int nPosX, int nPosY, uint32_t nColor, int nPaletteIndex, uint8_t nAlpha, int bUseColorIndex) {
     D2D3DVertexStrc* pVertexData;
     SetBlendMode2(1);
     SetTextureFilterMode(1);
@@ -465,7 +465,7 @@ static void __stdcall DrawPalettedQuad(D2D3DSpriteInfoStrc * pTextureInfo, int n
     }
 
     pVertexData += gd3dVertexBufferOffset;
-    if (!nPaletteIndex && !nParam6) {
+    if (!nPaletteIndex && !bUseColorIndex) {
       SetTextureStageColor(pVertexData, nColor, nAlpha);
     } else {
       uint8_t* pPaletteEntry;

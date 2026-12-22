@@ -326,7 +326,7 @@ void __fastcall ConvertPalettedTo16Bit(uint8_t * pSrc8Bit, uint16_t * pDest16Bit
     }
 }
 
-void __fastcall ConvertPalettedTo32Bit(uint8_t * pSrc8Bit, uint32_t * pDest32Bit, int nWidth, int nHeight, int nDestPitchInPixels, uint32_t dwParam6) {
+void __fastcall ConvertPalettedTo32Bit(uint8_t * pSrc8Bit, uint32_t * pDest32Bit, int nWidth, int nHeight, int nDestPitchInPixels, uint32_t dwUnused) {
     uint32_t* pDstRow = pDest32Bit;
     const uint8_t* pSrcRow = pSrc8Bit;
     for (int y = 0; y < nHeight; ++y) {
