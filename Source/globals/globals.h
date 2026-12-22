@@ -390,7 +390,7 @@ typedef void (__fastcall *fpDrawGroundTile)(D2TileLibraryEntryStrc * pTile, int 
 typedef BOOL (__fastcall *fpLevelDataEntry)(D2DrlgLevelPlacementStrc * pLevelPlacement);
 typedef BOOL (__fastcall *fpLoadAllMediaMpqFiles)(::fpRequiredUserAction fpInsertPlayCd, ::fpRequiredUserAction fpInsertExpansionCd, int32_t nZero, D2IniConfigStrc * D2IniData);
 typedef BOOL (__fastcall *fpLoadVideoMpqFiles)(::fpRequiredUserAction fpRequiredUserAction, int32_t nZero, BOOL bExpansion);
-typedef BOOL (__fastcall *pfnComCallback)(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2);
+typedef BOOL (__fastcall *pfnComCallback)(uint32_t dwUserFlags, uint32_t dwPing, char * szText1, char * szText2);
 typedef BOOL (__stdcall *OnPress)(D2ControlMsg * pControlMsg);
 typedef BOOL (__stdcall *SCMDCALLBACK)(CMDPARAMS * pParams, char * szCmdLine);
 typedef BOOL (__stdcall *fnCmdLineOptionInit)();

@@ -651,8 +651,8 @@ void __stdcall UIMenuMainMenuWithoutMenuButWithDiabloLogo() {
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 0043c530..0043c539; unreferenced in 1.14d.
 static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
+    __time32_t nTime = _time32(pTime);
+    return nTime;
 }
 
 // 1.14d mac: 002cb3dd

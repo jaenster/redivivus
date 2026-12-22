@@ -52,8 +52,8 @@ static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e920 = {
     /* .nLabelAsLocaleStringId = */ 0x13ef,
     /* .pDC6 = */ &gpLauncherImageResource2,
     /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressProfileClose,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ nullptr,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ nullptr,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e920, "FORMS_PredefinedFormStrc_0070e920");
 static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e950 = {
@@ -63,8 +63,8 @@ static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e950 = {
     /* .nLabelAsLocaleStringId = */ 0x13ee,
     /* .pDC6 = */ &gpLauncherImageResource2,
     /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressProfileOK,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ nullptr,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ nullptr,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e950, "FORMS_PredefinedFormStrc_0070e950");
 static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e980 = {
@@ -74,8 +74,8 @@ static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e980 = {
     /* .nLabelAsLocaleStringId = */ 0x14c3,
     /* .pDC6 = */ &gpLauncherImageResource2,
     /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressProfileLadder,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ nullptr,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ nullptr,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e980, "FORMS_PredefinedFormStrc_0070e980");
 static char gszOogLevelRestrictionText[4] = { '4', '\x00', '\x00', '\x00' }; D2_STATIC_GUARD(gszOogLevelRestrictionText, "gszOogLevelRestrictionText");
@@ -726,8 +726,8 @@ void __stdcall SetJoinGameError() {
 
 // 1.14d mac: 002da3ac
 int __stdcall EnterChatPumpCallback(int nFrameIndex) {
-    uint32_t bTmp;
-    BOOL nResult = pNetworkUnknown->pfnGetEnterChatResponseFlags(&bTmp);
+    uint32_t dwResponseFlags;
+    BOOL nResult = pNetworkUnknown->pfnGetEnterChatResponseFlags(&dwResponseFlags);
     if (nResult) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
@@ -959,8 +959,8 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e860, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e860");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e890 = {
@@ -970,8 +970,8 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e890, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e890");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e8c0 = {
@@ -981,8 +981,8 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e8c0, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e8c0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e8f0 = {
@@ -992,8 +992,8 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e8f0, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e8f0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e9b0 = {
@@ -1003,8 +1003,8 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont2,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont2,
     /* .nFlagsOrType = */ 0x2
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e9b0, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e9b0");
 
@@ -1132,8 +1132,8 @@ int __stdcall UIMenuDialogWindowChatCommands() {
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ &gpDC6HelpBckg,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ nullptr,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ nullptr,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e9e0, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::FORMS_PredefinedFormStrc_0070e9e0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ea10 = {
@@ -1143,8 +1143,8 @@ int __stdcall UIMenuDialogWindowChatCommands() {
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont2,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont2,
     /* .nFlagsOrType = */ 0x2
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ea10, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::FORMS_PredefinedFormStrc_0070ea10");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ea40 = {
@@ -1154,8 +1154,8 @@ int __stdcall UIMenuDialogWindowChatCommands() {
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ &gpDC6JoinGameScrollbar,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::gaMultiTextBoxScrollbarGeom6,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
+    /* .pTypeData = */ (void*)&D2Multi::OOGUtilities::gaMultiTextBoxScrollbarGeom6,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x4
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ea40, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::FORMS_PredefinedFormStrc_0070ea40");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ea70 = {
@@ -1165,8 +1165,8 @@ int __stdcall UIMenuDialogWindowChatCommands() {
     /* .nLabelAsLocaleStringId = */ 0x13ee,
     /* .pDC6 = */ &gpLauncherImageResource2,
     /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressChatCommandsOK,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ nullptr,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ nullptr,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ea70, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::FORMS_PredefinedFormStrc_0070ea70");
 
@@ -1669,8 +1669,8 @@ void __stdcall UIMenuWaitInLine() {
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont2,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont2,
     /* .nFlagsOrType = */ 0x2
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070eaa0, "D2Multi::OOGUtilities::UIMenuWaitInLine::FORMS_PredefinedFormStrc_0070eaa0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ead0 = {
@@ -1680,8 +1680,8 @@ void __stdcall UIMenuWaitInLine() {
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ead0, "D2Multi::OOGUtilities::UIMenuWaitInLine::FORMS_PredefinedFormStrc_0070ead0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070eb30 = {
@@ -1691,8 +1691,8 @@ void __stdcall UIMenuWaitInLine() {
     /* .nLabelAsLocaleStringId = */ 0x13ef,
     /* .pDC6 = */ &gpLauncherImageResource2,
     /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressWaitInLineCancel,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ nullptr,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ nullptr,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070eb30, "D2Multi::OOGUtilities::UIMenuWaitInLine::FORMS_PredefinedFormStrc_0070eb30");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070eb60 = {
@@ -1702,8 +1702,8 @@ void __stdcall UIMenuWaitInLine() {
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnTimerRefreshWaitInLine,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ nullptr,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ nullptr,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070eb60, "D2Multi::OOGUtilities::UIMenuWaitInLine::FORMS_PredefinedFormStrc_0070eb60");
 
@@ -1943,8 +1943,8 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ &gpDC6PlayerProfileBckg2,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ nullptr,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ nullptr,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e680, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e680");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e6b0 = {
@@ -1954,8 +1954,8 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e6b0, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e6b0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e6e0 = {
@@ -1965,8 +1965,8 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e6e0, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e6e0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e710 = {
@@ -1976,8 +1976,8 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e710, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e710");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e740 = {
@@ -1987,8 +1987,8 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x8
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e740, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e740");
 
@@ -2052,8 +2052,8 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ &gpDC6PlayerProfileBckg,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ nullptr,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ nullptr,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e770, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e770");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e7a0 = {
@@ -2063,8 +2063,8 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e7a0, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e7a0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e7d0 = {
@@ -2074,8 +2074,8 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x22
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e7d0, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e7d0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e800 = {
@@ -2085,8 +2085,8 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x20
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e800, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e800");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e830 = {
@@ -2096,8 +2096,8 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
     /* .fpOnPressCallback = */ nullptr,
-    /* .pTypeArg1 = */ nullptr,
-    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
+    /* .pTypeData = */ nullptr,
+    /* .pFontOrCallback = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e830, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e830");
 
