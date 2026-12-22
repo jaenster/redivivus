@@ -31,8 +31,8 @@ static_assert(sizeof(void*) != 4 || sizeof(::COGLAGPTextures) == 0xA31C, "COGLAG
 static_assert(sizeof(void*) != 4 || sizeof(::D2AGPTextureRecordStrc) == 0x10, "D2_NEW_AT(D2AGPTextureRecordStrc): the 32-bit layout must be the 0x10 bytes 1.14d allocates");
 
 
-uint32_t UINT_ARRAY_005e9ee0[256] = {}; D2_GLOBAL_GUARD(UINT_ARRAY_005e9ee0, "UINT_ARRAY_005e9ee0");
-uint16_t USHORT_ARRAY_005ea2e0[256] = {}; D2_GLOBAL_GUARD(USHORT_ARRAY_005ea2e0, "USHORT_ARRAY_005ea2e0");
+uint32_t gadwPalette32[256] = {}; D2_GLOBAL_GUARD(gadwPalette32, "gadwPalette32"); // 1.14d mac: 005e9ee0
+uint16_t gawPalette16[256] = {}; D2_GLOBAL_GUARD(gawPalette16, "gawPalette16"); // 1.14d mac: 005ea2e0
 BOOL gbAGPTextures = 0; D2_GLOBAL_GUARD(gbAGPTextures, "gbAGPTextures");
 
 namespace D2OpenGL::COGLAGPTextures {
@@ -88,7 +88,7 @@ void COGLAGPTEXTURES_Construct(::COGLAGPTextures * pThis) {
     uint8_t* pStackGuard = (uint8_t*)gpStackChkGuard;
     int nStackGuard = *(int*)gpStackChkGuard;
     CD2Textures::CD2TEXTURES_Construct((::CD2Textures*)pThis, 0x100, 0x100, 0, 0);
-    pThis->vptr = &COGLAGPTexturesVtable_003e28b8;
+    pThis->vptr = &gtCOGLAGPTexturesVtable;
     pThis->hBoundTexture = 0;
     GLubyte* pString = glGetString(0x1f01);
     char* pRage128 = strstr((char*)pString, "Rage 128");
@@ -264,7 +264,7 @@ void _COGLAGPTextures(::COGLAGPTextures * pThis) {
 void _COGLAGPTextures_D2(::COGLAGPTextures * pThis) {
     int nSlot;
     GLuint* textures_00;
-    pThis->vptr = &COGLAGPTexturesVtable_003e28b8;
+    pThis->vptr = &gtCOGLAGPTexturesVtable;
     CD2Textures::CD2TEXTURES_Flush((::CD2Textures*)pThis);
     int nIndex = 0;
     do {
@@ -562,9 +562,9 @@ void ConvertPixels(::COGLAGPTextures * pThis, int nTexWidth, int nTexHeight, int
           nColumn = nGroups;
           if (0 < nGroups) {
             do {
-              paPalette32 = (&UINT_ARRAY_005e9ee0);
+              paPalette32 = (&gadwPalette32);
               dwPixels = *(uint32_t*)(pSrc + nOffset);
-              *(uint32_t*)(pDst + nOffset * 4) = UINT_ARRAY_005e9ee0[dwPixels & 0xff];
+              *(uint32_t*)(pDst + nOffset * 4) = gadwPalette32[dwPixels & 0xff];
               *(uint32_t*)(pDst + nOffset * 4 + 4) = (*paPalette32)[dwPixels >> 8 & 0xff];
               *(uint32_t*)(pDst + nOffset * 4 + 8) = (*paPalette32)[dwPixels >> 0x10 & 0xff];
               *(uint32_t*)(pDst + nOffset * 4 + 0xc) = (*paPalette32)[dwPixels >> 0x18];
@@ -585,9 +585,9 @@ void ConvertPixels(::COGLAGPTextures * pThis, int nTexWidth, int nTexHeight, int
         nColumn = 0;
         if (0 < nGroups) {
           do {
-            paPalette16 = (&USHORT_ARRAY_005ea2e0);
+            paPalette16 = (&gawPalette16);
             dwPixels = *(uint32_t*)(pSrc + nColumn * 4);
-            *(uint32_t*)(pDst + nColumn * 8) = (uint32_t)((uint32_t)(uint16_t)USHORT_ARRAY_005ea2e0[dwPixels >> 8 & 0xff] << 16 | (uint32_t)(uint16_t)USHORT_ARRAY_005ea2e0[dwPixels & 0xff]);
+            *(uint32_t*)(pDst + nColumn * 8) = (uint32_t)((uint32_t)(uint16_t)gawPalette16[dwPixels >> 8 & 0xff] << 16 | (uint32_t)(uint16_t)gawPalette16[dwPixels & 0xff]);
             *(uint32_t*)(pDst + nColumn * 8 + 4) = (uint32_t)((uint32_t)(uint16_t)(*paPalette16)[dwPixels >> 0x18] << 16 | (uint32_t)(uint16_t)(*paPalette16)[dwPixels >> 0x10 & 0xff]);
             nColumn++;
           } while (nGroups != nColumn);

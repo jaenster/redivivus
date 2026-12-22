@@ -82,11 +82,11 @@ using namespace D2OpenGL::MacDisplayDevice;
 
 
 // 1.14d mac: 00334b70
-static __attribute__((used)) float FLOAT_ARRAY_00334b70[2] = { 80, 128 }; D2_STATIC_GUARD(FLOAT_ARRAY_00334b70, "D2OpenGL::oglFloorCache::OGL_DrawGroundTile::FLOAT_ARRAY_00334b70");
+static __attribute__((used)) float gafGroundTextureHeight[2] = { 80, 128 }; D2_STATIC_GUARD(gafGroundTextureHeight, "D2OpenGL::oglFloorCache::OGL_DrawGroundTile::gafGroundTextureHeight");
 // 1.14d mac: 00334b78
-static __attribute__((used)) float FLOAT_ARRAY_00334b78[2] = { 160, 256 }; D2_STATIC_GUARD(FLOAT_ARRAY_00334b78, "D2OpenGL::oglFloorCache::OGL_DrawGroundTile::FLOAT_ARRAY_00334b78");
+static __attribute__((used)) float gafGroundTextureWidth[2] = { 160, 256 }; D2_STATIC_GUARD(gafGroundTextureWidth, "D2OpenGL::oglFloorCache::OGL_DrawGroundTile::gafGroundTextureWidth");
 // 1.14d mac: 005526d0
-static __attribute__((used)) D2OGLVertexStrc D2OGLVertexStrc_ARRAY_ARRAY_005526d0[6][6] = {}; D2_STATIC_GUARD(D2OGLVertexStrc_ARRAY_ARRAY_005526d0, "D2OpenGL::oglFloorCache::OGL_DrawGroundTile::D2OGLVertexStrc_ARRAY_ARRAY_005526d0");
+static __attribute__((used)) D2OGLVertexStrc gaGroundMeshVertices[6][6] = {}; D2_STATIC_GUARD(gaGroundMeshVertices, "D2OpenGL::oglFloorCache::OGL_DrawGroundTile::gaGroundMeshVertices");
 // 1.14d mac: 00552a30
 static __attribute__((used)) D2OGLVertexStrc * gapGroundStrips[5][12] = {}; D2_STATIC_GUARD(gapGroundStrips, "D2OpenGL::oglFloorCache::OGL_DrawGroundTile::gapGroundStrips");
 
@@ -129,12 +129,12 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
       } else {
         bModeIndex = !gbRectangleTextures;
         bScaled = !bModeIndex;
-        fHeight = FLOAT_ARRAY_00334b70[bModeIndex];
-        fWidth = FLOAT_ARRAY_00334b78[bModeIndex];
+        fHeight = gafGroundTextureHeight[bModeIndex];
+        fWidth = gafGroundTextureWidth[bModeIndex];
       }
 
-      pfRowTexV = &D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][0].fV;
-      pStripVertex = &D2OGLVertexStrc_ARRAY_ARRAY_005526d0[1][0];
+      pfRowTexV = &gaGroundMeshVertices[0][0].fV;
+      pStripVertex = &gaGroundMeshVertices[1][0];
       ppStripRow = gapGroundStrips[0] + 1;
       nValue = 0;
       nRow = 0;
@@ -214,7 +214,7 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
     }
 
     OGL_SetBlendMode(nValue);
-    D2OGLVertexStrc* pVertex = &D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][0];
+    D2OGLVertexStrc* pVertex = &gaGroundMeshVertices[0][0];
     nValue = 0;
     do {
       uint8_t nIntensity;
@@ -228,22 +228,22 @@ BOOL OGL_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLigh
       pVertex->fY = (float)(gnWindowHeight - pLight[nValue].nY);
       pVertex++;
       nValue++;
-    } while (nValue != (int)(sizeof(D2OGLVertexStrc_ARRAY_ARRAY_005526d0) / sizeof(D2OGLVertexStrc)));
+    } while (nValue != (int)(sizeof(gaGroundMeshVertices) / sizeof(D2OGLVertexStrc)));
 
     if (gptGfxOptions->bLowQuality) {
       glBegin(6);
-      glColor4ubv(&D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][0].nRed);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][0].fU, D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][0].fV);
-      glVertex2f(D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][0].fX, D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][0].fY);
-      glColor4ubv(&D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][5].nRed);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][5].fU, D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][5].fV);
-      glVertex2f(D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][5].fX, D2OGLVertexStrc_ARRAY_ARRAY_005526d0[0][5].fY);
-      glColor4ubv(&D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][5].nRed);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][5].fU, D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][5].fV);
-      glVertex2f(D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][5].fX, D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][5].fY);
-      glColor4ubv(&D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][0].nRed);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][0].fU, D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][0].fV);
-      glVertex2f(D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][0].fX, D2OGLVertexStrc_ARRAY_ARRAY_005526d0[5][0].fY);
+      glColor4ubv(&gaGroundMeshVertices[0][0].nRed);
+      glTexCoord2f(gaGroundMeshVertices[0][0].fU, gaGroundMeshVertices[0][0].fV);
+      glVertex2f(gaGroundMeshVertices[0][0].fX, gaGroundMeshVertices[0][0].fY);
+      glColor4ubv(&gaGroundMeshVertices[0][5].nRed);
+      glTexCoord2f(gaGroundMeshVertices[0][5].fU, gaGroundMeshVertices[0][5].fV);
+      glVertex2f(gaGroundMeshVertices[0][5].fX, gaGroundMeshVertices[0][5].fY);
+      glColor4ubv(&gaGroundMeshVertices[5][5].nRed);
+      glTexCoord2f(gaGroundMeshVertices[5][5].fU, gaGroundMeshVertices[5][5].fV);
+      glVertex2f(gaGroundMeshVertices[5][5].fX, gaGroundMeshVertices[5][5].fY);
+      glColor4ubv(&gaGroundMeshVertices[5][0].nRed);
+      glTexCoord2f(gaGroundMeshVertices[5][0].fU, gaGroundMeshVertices[5][0].fV);
+      glVertex2f(gaGroundMeshVertices[5][0].fX, gaGroundMeshVertices[5][0].fY);
       glEnd();
       return bUndefinedResult;
     }

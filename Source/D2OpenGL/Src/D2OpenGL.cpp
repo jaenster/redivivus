@@ -10,13 +10,13 @@
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-int INT_ARRAY_00334c40[6] = { 0x10, 0x20, 0x40, 0x80, 0xa0, 0x100 }; D2_GLOBAL_GUARD(INT_ARRAY_00334c40, "INT_ARRAY_00334c40");
+int ganTextureBucketWidth[6] = { 0x10, 0x20, 0x40, 0x80, 0xa0, 0x100 }; D2_GLOBAL_GUARD(ganTextureBucketWidth, "ganTextureBucketWidth"); // 1.14d mac: 00334c40
 
-int INT_ARRAY_00334c58[6] = { 0x10, 0x20, 0x40, 0x80, 0x50, 0x100 }; D2_GLOBAL_GUARD(INT_ARRAY_00334c58, "INT_ARRAY_00334c58");
+int ganTextureBucketHeight[6] = { 0x10, 0x20, 0x40, 0x80, 0x50, 0x100 }; D2_GLOBAL_GUARD(ganTextureBucketHeight, "ganTextureBucketHeight"); // 1.14d mac: 00334c58
 
-uint16_t (*gpaPalette16)[256] = &USHORT_ARRAY_005ea2e0; D2_GLOBAL_GUARD(gpaPalette16, "gpaPalette16");
+uint16_t (*gpaPalette16)[256] = &gawPalette16; D2_GLOBAL_GUARD(gpaPalette16, "gpaPalette16");
 
-uint32_t (*gpaPalette32)[256] = &UINT_ARRAY_005e9ee0; D2_GLOBAL_GUARD(gpaPalette32, "gpaPalette32");
+uint32_t (*gpaPalette32)[256] = &gadwPalette32; D2_GLOBAL_GUARD(gpaPalette32, "gpaPalette32");
 
 // =============================================================================
 // Initialized scalars

@@ -31,7 +31,7 @@ void COGLTEXTURES_ConstructThunk(::COGLTextures * pThis, int nMemoryBudget) {
 // 1.14d mac: 002de2da
 void COGLTEXTURES_Construct(::COGLTextures * pThis, int nMemoryBudget) {
     CD2Textures::CD2TEXTURES_Construct((::CD2Textures*)pThis, 0x100, 0x100, 0, nMemoryBudget);
-    pThis->vptr = &COGLTexturesVtable_003e2878;
+    pThis->vptr = &gtCOGLTexturesVtable;
     pThis->hBoundTexture = 0;
     GLubyte* szExtensions = glGetString(0x1f03);
     char* pPackedPixel = strstr((char*)szExtensions, "GL_APPLE_packed_pixel");
@@ -52,7 +52,7 @@ void _COGLTextures(::COGLTextures * pThis) {
 
 // 1.14d mac: 002de398
 void _COGLTextures_D2(::COGLTextures * pThis) {
-    pThis->vptr = &COGLTexturesVtable_003e2878;
+    pThis->vptr = &gtCOGLTexturesVtable;
     CD2Textures::CD2TEXTURES_Flush((::CD2Textures*)pThis);
     CD2Textures::_CD2Textures_D2((::CD2Textures*)pThis);
 }
@@ -142,9 +142,9 @@ void ConvertPixels(::COGLTextures * pThis, int nTexWidth, int nTexHeight, int nS
           nQuad = nQuads;
           if (0 < nQuads) {
             do {
-              pColorLut = (&UINT_ARRAY_005e9ee0);
+              pColorLut = (&gadwPalette32);
               dwSrcQuad = *(uint32_t*)(pSrc + nCol);
-              *(uint32_t*)(pDst + nCol * 4) = UINT_ARRAY_005e9ee0[dwSrcQuad & 0xff];
+              *(uint32_t*)(pDst + nCol * 4) = gadwPalette32[dwSrcQuad & 0xff];
               *(uint32_t*)(pDst + nCol * 4 + 4) = (*pColorLut)[dwSrcQuad >> 8 & 0xff];
               *(uint32_t*)(pDst + nCol * 4 + 8) = (*pColorLut)[dwSrcQuad >> 0x10 & 0xff];
               *(uint32_t*)(pDst + nCol * 4 + 0xc) = (*pColorLut)[dwSrcQuad >> 0x18];
@@ -165,9 +165,9 @@ void ConvertPixels(::COGLTextures * pThis, int nTexWidth, int nTexHeight, int nS
         nQuad = 0;
         if (0 < nQuads) {
           do {
-            pPackedLut = (&USHORT_ARRAY_005ea2e0);
+            pPackedLut = (&gawPalette16);
             dwSrcQuad = *(uint32_t*)(pSrc + nQuad * 4);
-            *(uint32_t*)(pDst + nQuad * 8) = (uint32_t)((uint32_t)(uint16_t)USHORT_ARRAY_005ea2e0[dwSrcQuad >> 8 & 0xff] << 16 | (uint32_t)(uint16_t)USHORT_ARRAY_005ea2e0[dwSrcQuad & 0xff]);
+            *(uint32_t*)(pDst + nQuad * 8) = (uint32_t)((uint32_t)(uint16_t)gawPalette16[dwSrcQuad >> 8 & 0xff] << 16 | (uint32_t)(uint16_t)gawPalette16[dwSrcQuad & 0xff]);
             *(uint32_t*)(pDst + nQuad * 8 + 4) = (uint32_t)((uint32_t)(uint16_t)(*pPackedLut)[dwSrcQuad >> 0x18] << 16 | (uint32_t)(uint16_t)(*pPackedLut)[dwSrcQuad >> 0x10 & 0xff]);
             nQuad++;
           } while (nQuads != nQuad);

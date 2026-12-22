@@ -16,9 +16,9 @@
 
 uint64_t gqwDoubleOneOver65536 = 0x3ef0000000000000; D2_GLOBAL_GUARD(gqwDoubleOneOver65536, "gqwDoubleOneOver65536"); // 1.14d mac: 00334b80
 
-float FLOAT_ARRAY_00334be0[2] = { 0.0, 160 }; D2_GLOBAL_GUARD(FLOAT_ARRAY_00334be0, "FLOAT_ARRAY_00334be0");
+float gafWallPanelBoundX[2] = { 0.0, 160 }; D2_GLOBAL_GUARD(gafWallPanelBoundX, "gafWallPanelBoundX"); // 1.14d mac: 00334be0
 
-int INT_ARRAY_ARRAY_00334be8[2][10] = {
+int ganWallStripIndices[2][10] = { // 1.14d mac: 00334be8
     {
         0x0,
         0x1,
@@ -43,9 +43,9 @@ int INT_ARRAY_ARRAY_00334be8[2][10] = {
         0xd,
         0xe
     }
-}; D2_GLOBAL_GUARD(INT_ARRAY_ARRAY_00334be8, "INT_ARRAY_ARRAY_00334be8");
+}; D2_GLOBAL_GUARD(ganWallStripIndices, "ganWallStripIndices");
 
-int INT_ARRAY_00334c70[6] = { 0x200, 0x800, 0x800, 0x100, 0x100, 0x40 }; D2_GLOBAL_GUARD(INT_ARRAY_00334c70, "INT_ARRAY_00334c70");
+int ganTextureBucketCount[6] = { 0x200, 0x800, 0x800, 0x100, 0x100, 0x40 }; D2_GLOBAL_GUARD(ganTextureBucketCount, "ganTextureBucketCount"); // 1.14d mac: 00334c70
 
 uint64_t gqwDoubleTwoPow52 = 0x4330000000000000; D2_GLOBAL_GUARD(gqwDoubleTwoPow52, "gqwDoubleTwoPow52"); // 1.14d mac: 00335278
 
@@ -126,7 +126,7 @@ void* OpenGLFunctionTable[57] = {
 }  // namespace D2OpenGL
 #endif
 
-D2OGLCutsceneCapStrc D2OGLCutsceneCapStrc_ARRAY_003ce7d0[3] = {
+D2OGLCutsceneCapStrc gaCutsceneCapStates[3] = { // 1.14d mac: 003ce7d0
     {
         /* .eCap = */ 0x84f5,
         /* .bSaved = */ 0x0,
@@ -145,9 +145,9 @@ D2OGLCutsceneCapStrc D2OGLCutsceneCapStrc_ARRAY_003ce7d0[3] = {
         /* .bWanted = */ 0x1,
         /* .pad_0x6 = */ { '\x00', '\x00' }
     }
-}; D2_GLOBAL_GUARD(D2OGLCutsceneCapStrc_ARRAY_003ce7d0, "D2OGLCutsceneCapStrc_ARRAY_003ce7d0");
+}; D2_GLOBAL_GUARD(gaCutsceneCapStates, "gaCutsceneCapStates");
 
-D2OGLWallCornerStrc D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[10][6] = {
+D2OGLWallCornerStrc gaWallCornerOffsets[10][6] = { // 1.14d mac: 003ce7fc
     {},
     {
         {
@@ -437,9 +437,9 @@ D2OGLWallCornerStrc D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[10][6] = {
             /* .nZ = */ 0x28
         }
     }
-}; D2_GLOBAL_GUARD(D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc, "D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc");
+}; D2_GLOBAL_GUARD(gaWallCornerOffsets, "gaWallCornerOffsets");
 
-CD2TexturesVtable CD2TexturesVtable_003e26d8 = {
+CD2TexturesVtable gtCD2TexturesVtable = { // 1.14d mac: 003e26d8
     /* .~CD2Textures = */ &D2OpenGL::CD2Textures::_CD2Textures,
     /* .~CD2Textures_D0 = */ &D2OpenGL::CD2Textures::_CD2Textures_D0,
     /* .CreateTexture = */ &D2OpenGL::CD2Textures::CreateTexture,
@@ -450,9 +450,9 @@ CD2TexturesVtable CD2TexturesVtable_003e26d8 = {
     /* .BindTexture = */ (BindTexture_fn)&D2OpenGL::__cxa_pure_virtual,
     /* .IsTextureBound = */ (IsTextureBound_fn)&D2OpenGL::__cxa_pure_virtual,
     /* .ConvertPixels = */ (ConvertPixels_fn)&D2OpenGL::__cxa_pure_virtual
-}; D2_GLOBAL_GUARD(CD2TexturesVtable_003e26d8, "CD2TexturesVtable_003e26d8");
+}; D2_GLOBAL_GUARD(gtCD2TexturesVtable, "gtCD2TexturesVtable");
 
-COGLTexturesVtable COGLTexturesVtable_003e2878 = {
+COGLTexturesVtable gtCOGLTexturesVtable = { // 1.14d mac: 003e2878
     /* .~COGLTextures = */ &D2OpenGL::COGLTextures::_COGLTextures,
     /* .~COGLTextures_D0 = */ &D2OpenGL::COGLTextures::_COGLTextures_D0,
     /* .CreateTexture = */ &D2OpenGL::CD2Textures::CreateTexture,
@@ -463,9 +463,9 @@ COGLTexturesVtable COGLTexturesVtable_003e2878 = {
     /* .BindTexture = */ (BindTexture_fn)&D2OpenGL::COGLTextures::BindTexture,
     /* .IsTextureBound = */ (IsTextureBound_fn)&D2OpenGL::COGLTextures::IsTextureBound,
     /* .ConvertPixels = */ (ConvertPixels_fn)&D2OpenGL::COGLTextures::ConvertPixels
-}; D2_GLOBAL_GUARD(COGLTexturesVtable_003e2878, "COGLTexturesVtable_003e2878");
+}; D2_GLOBAL_GUARD(gtCOGLTexturesVtable, "gtCOGLTexturesVtable");
 
-COGLAGPTexturesVtable COGLAGPTexturesVtable_003e28b8 = {
+COGLAGPTexturesVtable gtCOGLAGPTexturesVtable = { // 1.14d mac: 003e28b8
     /* .~COGLAGPTextures = */ &D2OpenGL::COGLAGPTextures::_COGLAGPTextures,
     /* .~COGLAGPTextures_D0 = */ &D2OpenGL::COGLAGPTextures::_COGLAGPTextures_D0,
     /* .CreateTexture = */ (CreateTexture_fn)&D2OpenGL::COGLAGPTextures::CreateTexture,
@@ -476,7 +476,7 @@ COGLAGPTexturesVtable COGLAGPTexturesVtable_003e28b8 = {
     /* .BindTexture = */ (BindTexture_fn)&D2OpenGL::COGLAGPTextures::BindTexture,
     /* .IsTextureBound = */ (IsTextureBound_fn)&D2OpenGL::COGLAGPTextures::IsTextureBound,
     /* .ConvertPixels = */ (ConvertPixels_fn)&D2OpenGL::COGLAGPTextures::ConvertPixels
-}; D2_GLOBAL_GUARD(COGLAGPTexturesVtable_003e28b8, "COGLAGPTexturesVtable_003e28b8");
+}; D2_GLOBAL_GUARD(gtCOGLAGPTexturesVtable, "gtCOGLAGPTexturesVtable");
 
 
 
@@ -534,6 +534,6 @@ uint32_t gdwFloat10 = 0x41200000; D2_GLOBAL_GUARD(gdwFloat10, "gdwFloat10"); // 
 uint32_t gdwFloat160 = 0x43200000; D2_GLOBAL_GUARD(gdwFloat160, "gdwFloat160"); // 1.14d mac: 00334bd0
 uint32_t gdwFloatMinus160 = -0x3ce00000; D2_GLOBAL_GUARD(gdwFloatMinus160, "gdwFloatMinus160"); // 1.14d mac: 00334bd4
 uint32_t gdwFloat47 = 0x423c0000; D2_GLOBAL_GUARD(gdwFloat47, "gdwFloat47"); // 1.14d mac: 00334bd8
-int INT_ARRAY_ARRAY_00334be8_0__1_[2][10] = {}; D2_GLOBAL_GUARD(INT_ARRAY_ARRAY_00334be8_0__1_, "INT_ARRAY_ARRAY_00334be8_0__1_");
-int INT_ARRAY_ARRAY_00334be8_1__0_[2][10] = {}; D2_GLOBAL_GUARD(INT_ARRAY_ARRAY_00334be8_1__0_, "INT_ARRAY_ARRAY_00334be8_1__0_");
-int INT_ARRAY_ARRAY_00334be8_1__1_[2][10] = {}; D2_GLOBAL_GUARD(INT_ARRAY_ARRAY_00334be8_1__1_, "INT_ARRAY_ARRAY_00334be8_1__1_");
+int ganUnusedWallStrip1[2][10] = {}; D2_GLOBAL_GUARD(ganUnusedWallStrip1, "ganUnusedWallStrip1"); // 1.14d mac: 00334be8
+int ganUnusedWallStrip2[2][10] = {}; D2_GLOBAL_GUARD(ganUnusedWallStrip2, "ganUnusedWallStrip2"); // 1.14d mac: 00334be8
+int ganUnusedWallStrip3[2][10] = {}; D2_GLOBAL_GUARD(ganUnusedWallStrip3, "ganUnusedWallStrip3"); // 1.14d mac: 00334be8
