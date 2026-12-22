@@ -37,7 +37,7 @@ struct D2PaletteEntryStrc {
     D2PaletteEntryStrc() = default;
     D2PaletteEntryStrc(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    D2PaletteEntryStrc(uint8_t a0, uint8_t a1, uint8_t a2, uint8_t a3) : r(a0), g(a1), b(a2), a(a3) {}
+    D2PaletteEntryStrc(uint8_t byRed, uint8_t byGreen, uint8_t byBlue, uint8_t byAlpha) : r(byRed), g(byGreen), b(byBlue), a(byAlpha) {}
 
     /* 0x00 */ uint8_t r;
     /* 0x01 */ uint8_t g;

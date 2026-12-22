@@ -189,7 +189,7 @@ short __fastcall GetPassiveSkillId(int nIndex) {
     return -1;
 }
 
-// Gets or allocates a stat list associated with a given state on a unit. If arg1 is nonzero and no stat list exists for the state, allocates one and attaches it. If arg1 is zero, frees the existing stat list for that state.
+// Gets or allocates a stat list associated with a given state on a unit. If bAlloc is nonzero and no stat list exists for the state, allocates one and attaches it. If bAlloc is zero, frees the existing stat list for that state.
 // 1.14d mac: 0018666b
 static inline D2StatListExStrc * __stdcall sGetOrAllocStateStatList(int32_t bAlloc, D2UnitStrc * pUnit, eD2States eState) {
     D2StatListExStrc* pStateStatList = Stats::StatsEx::GetStatsByState(pUnit, eState);
@@ -1865,7 +1865,7 @@ int __stdcall IsSelectableCorpse3(D2UnitStrc * pUnit) {
     return 1;
 }
 
-// Returns the best matching thrown-weapon bonus value for a unit's equipped throwable item and the given skill. Queries stats 0x159/0x15A/0x15B (min/max/bonus depending on nParam 0/1/2) via GetItemStatBonusValues, then iterates entries to find the highest value whose item type matches pUnit1. Returns 0 if the item is not throwable, the skill has no applicable range-2 throwable type, or nParam is out of range.
+// Returns the best matching thrown-weapon bonus value for a unit's equipped throwable item and the given skill. Queries stats 0x159/0x15A/0x15B (min/max/bonus depending on nThrowBonusType 0/1/2) via GetItemStatBonusValues, then iterates entries to find the highest value whose item type matches pUnit1. Returns 0 if the item is not throwable, the skill has no applicable range-2 throwable type, or nThrowBonusType is out of range.
 // 1.14d mac: 0018912f
 int32_t __stdcall GetThrownWeaponBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit1, D2SkillStrc * pSkill, int32_t nThrowBonusType, D2UnitStrc * pUnit2) {
     int32_t _bIsThrowable;
@@ -2058,8 +2058,8 @@ int32_t __stdcall CalcManaCostShifted(int32_t eSkillId, int32_t nSkillLevel) {
     return nLine;
 }
 
-int32_t __stdcall CalcDamageReduction(int32_t nParam) {
-    return (nParam + 1) * 100 / (nParam + 8);
+int32_t __stdcall CalcDamageReduction(int32_t nTmp) {
+    return (nTmp + 1) * 100 / (nTmp + 8);
 }
 
 int32_t __fastcall CalcSynergyValueRecursive(int32_t nLevel, int32_t nMinVal, int32_t nMaxVal) {
@@ -2199,7 +2199,7 @@ uint32_t __stdcall FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
     return sIsCoordInTown(nX, nY, pUnit) != 0;
 }
 
-// Returns the arrow-modifier skill ID active on pUnit (player or monster with bow/xbow): checks UNITSTAT_item_magicarrow and UNITSTAT_item_explosivearrow stats; writes the stat level to *pnParam if provided. Returns 0x1b (Magic Arrow), 0x29 (Explosive Arrow), 0x1f (default), or 0/–1 if no bow or not applicable.
+// Returns the arrow-modifier skill ID active on pUnit (player or monster with bow/xbow): checks UNITSTAT_item_magicarrow and UNITSTAT_item_explosivearrow stats; writes the stat level to *pnStatLevel if provided. Returns 0x1b (Magic Arrow), 0x29 (Explosive Arrow), 0x1f (default), or 0/–1 if no bow or not applicable.
 // 1.14d mac: 0018984c
 int __stdcall GetArrowModifierSkill(D2UnitStrc * pUnit, int * pnStatLevel) {
     int32_t nStatLevel = 0;
@@ -2368,7 +2368,7 @@ int32_t __stdcall GetConcentrationDamageBonus(D2UnitStrc * pUnit, int32_t nSkill
     return (!pSkillsTxt ? 0 : pSkillsTxt->Param[0]) * nDamagePct / 8;
 }
 
-// Computes the kick (Assassin Dragon Talon etc.) damage range and bonus and accumulates it into the three out-params (min/max/bonus). Reads item_kickdamage stat, temporarily marks the equipped weapon and off-hand weapon item-stats active, then derives base min/max from the equipped boots' ItemsTxt nMinDam/nMaxDam plus strength/dexterity %-bonuses (D2ApplyPercent) and the damagepercent/maxdamage_percent stats. Clamps damage% to >= -90. Server-side; no return value, results written through pnParam1/2/3.
+// Computes the kick (Assassin Dragon Talon etc.) damage range and bonus and accumulates it into the three out-params (min/max/bonus). Reads item_kickdamage stat, temporarily marks the equipped weapon and off-hand weapon item-stats active, then derives base min/max from the equipped boots' ItemsTxt nMinDam/nMaxDam plus strength/dexterity %-bonuses (D2ApplyPercent) and the damagepercent/maxdamage_percent stats. Clamps damage% to >= -90. Server-side; no return value, results written through pnMinDamage/pnMaxDamage/pnDamagePercent.
 // 1.14d mac: 00189b9e
 void __stdcall CalcKickDamage(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int * pnDamagePercent) {
     if (!pUnit) {
@@ -2439,7 +2439,7 @@ void __stdcall CalcKickDamage(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMax
     }
 }
 
-// Evaluates one skill-description calc code (bParam selects which, 0..0x48) for skill eSkill at level/param nParam, optionally for unit pUnit; returns the computed value. Dispatches a large switch over the calc selector to skill range, mana cost (and shifted variants), to-hit, min/max/synergy damage (>>8 for display scaling), per-element min/max damage and length from the skill's descmissile entries, missile range, unit level/skill-level, aura/passive radii, and the raw skills.txt calc-column fields (auralencalc, calc[0..3], aurarangecalc, aurastatcalc[0..5], passivecalc[0..4], petmax, skpoints). For the raw-field cases it then runs the value through SKILLS_CompileSkillFormula against the skills calc-code blob. Bounds-checks eSkill; returns 0 on invalid skill/missile or out-of-range selector.
+// Evaluates one skill-description calc code (byCalcType selects which, 0..0x48) for skill eSkill at level/param nSkillLevel, optionally for unit pUnit; returns the computed value. Dispatches a large switch over the calc selector to skill range, mana cost (and shifted variants), to-hit, min/max/synergy damage (>>8 for display scaling), per-element min/max damage and length from the skill's descmissile entries, missile range, unit level/skill-level, aura/passive radii, and the raw skills.txt calc-column fields (auralencalc, calc[0..3], aurarangecalc, aurastatcalc[0..5], passivecalc[0..4], petmax, skpoints). For the raw-field cases it then runs the value through SKILLS_CompileSkillFormula against the skills calc-code blob. Bounds-checks eSkill; returns 0 on invalid skill/missile or out-of-range selector.
 // 1.14d mac: 00184f13
 uint32_t __stdcall EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCalcType, eD2Skills eSkill, int nSkillLevel) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;

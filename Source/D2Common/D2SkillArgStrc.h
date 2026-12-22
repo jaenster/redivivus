@@ -20,7 +20,7 @@ typedef uint32_t eD2Skills;
 typedef uint32_t eMissilesId;
 #ifndef RECON_FPTD_fpMissileInitFunction
 #define RECON_FPTD_fpMissileInitFunction
-typedef void (__fastcall *fpMissileInitFunction)(struct D2UnitStrc * pMissile, intptr_t nParam);
+typedef void (__fastcall *fpMissileInitFunction)(struct D2UnitStrc * pMissile, intptr_t nFunctionParam);
 #endif
 
 // Data types
@@ -49,7 +49,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillArgStrc {
     /* 0x4C */ uint32_t nTotalFrames;
     /* 0x50 */ uint32_t nLightRadius; // duplicate of the nLightOverride name at 0x38 before; no known consumer
     /* 0x54 */ void (__fastcall *fpFunction)(struct D2UnitStrc *, intptr_t); // Optional per-missile init callback, invoked by CreatingMissile @0059fe30 as MOV EDX,[ESI+0x58] / MOV ECX,EBX / CALL EAX - pure __fastcall, two register args, no stack args, return discarded.
-    /* 0x58 */ intptr_t nFunctionParam; // second argument of fpFunction (fpMissileInitFunction nParam): a missile index, quadrant offset, revive count or a unit pointer depending on the caller; MakeMissile 004cd540 passes it through as int32_t
+    /* 0x58 */ intptr_t nFunctionParam; // second argument of fpFunction (fpMissileInitFunction nFunctionParam): a missile index, quadrant offset, revive count or a unit pointer depending on the caller; MakeMissile 004cd540 passes it through as int32_t
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SkillArgStrc

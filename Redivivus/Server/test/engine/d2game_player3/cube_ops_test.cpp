@@ -108,7 +108,7 @@ D2CubeMainTxt * HelRow() {
 
 void SetOp(D2CubeMainTxt * p, int nOp, int nParam, int nValue) {
     p->nOp = (uint8_t)nOp;
-    p->nParam = nParam;
+    p->nOpParam = nParam;
     p->nValue = nValue;
 }
 

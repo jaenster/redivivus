@@ -554,7 +554,7 @@ char * __stdcall GetNameByClassIdAndType(eD2UnitType eUnitType, int16_t nClassId
 
 void __stdcall StoreDataTables(char * szFileName, void * pWriteBuffer, size_t nSize, uint32_t nRecordCount) {
     char szFilePath[260];
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s", "DATA\\GLOBAL\\EXCEL", szFileName);
+    wsprintfA(szFilePath, "%s\\%s", "DATA\\GLOBAL\\EXCEL", szFileName);
     FILE* _File = fopen(szFilePath, "wb");
     if (_File) {
       fwrite(&nRecordCount, 4, 1, _File);
@@ -566,7 +566,7 @@ void __stdcall StoreDataTables(char * szFileName, void * pWriteBuffer, size_t nS
 // @sourcefile .\DATATBLS\DataTbls.cpp
 void * __fastcall ArchiveLoadDataTables(D2PoolManagerStrc * pMemory, char * szTableName, char * szExtension, uint32_t * pSize, char * szFile, int32_t nLine) {
     char szFilePath[260];
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szTableName, szExtension);
+    wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szTableName, szExtension);
     void* pvData = D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, pSize, ".\\DATATBLS\\DataTbls.cpp", 0x82f);
     return pvData;
 }
@@ -1184,7 +1184,7 @@ void __fastcall SaveTableToBinFile(D2PoolManagerStrc * pMemory, char * szTableNa
     uint32_t nLoadedSize;
     char szFilePath[260];
     if (MonsterTbls::sgtDataTable.bUseTxt && *ppInput) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s.bin", "DATA\\GLOBAL\\EXCEL", szTableName);
+      wsprintfA(szFilePath, "%s\\%s.bin", "DATA\\GLOBAL\\EXCEL", szTableName);
       pFile = fopen(szFilePath, "wb");
       if (pFile) {
         fwrite(*ppInput, *pSize2, 1, pFile);

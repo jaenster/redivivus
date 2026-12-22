@@ -206,7 +206,7 @@ struct D2InventoryStrc * __stdcall CreatePlayerInventory(struct D2PoolManagerStr
 void __stdcall FreeInventory(struct D2InventoryStrc * pInventory);
 BOOL __stdcall CheckDoItemBelongToInventory(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit);
 struct D2UnitStrc * __stdcall RemoveItem(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pItem);
-BOOL __stdcall PutItemInInventory(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, uint32_t dwParam);
+BOOL __stdcall PutItemInInventory(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, uint32_t dwUnused);
 struct D2UnitStrc * __stdcall GetFirstItem(struct D2InventoryStrc * pInventory);
 // Finds a valid grid position in pInventory for pUnit (must be UNIT_ITEM) on the inventory page eInvPage. Queries the item's width/height via GetItemsTxtWidthAndHeight, retrieves or creates the grid via ReinitializeInventoryGrid, then dispatches to sFindPlacementSlot, sFindGridPositionByOwner, sFindGridPositionByOwner2, or sFindGridPositionByOwner3 depending on item/inventory size class. Returns 0 on any validation failure.
 // @sourcefile .\INVENTORY\Inventory.cpp
@@ -215,14 +215,14 @@ int __stdcall FindItemGridPosition(struct D2InventoryStrc * pInventory, struct D
 // @evidence Calls FindItemGridPosition first, then 0063afd0 with
 // the found x/y. The explicit-position placement is 0063afd0.
 BOOL __stdcall AutoPlaceItemInGrid(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t eInvPage, int32_t nGridX, uint8_t nPage, char * szFile, int32_t nLine);
-// Checks whether an item (pUnit) can be placed at grid position (nGridX, nGridY) on page eInvPage in pInventory without colliding with existing items. Reads item dimensions via GetItemsTxtWidthAndHeight, reinitializes the grid layout, then walks the item's footprint cells. Writes collision count to *pnParam; returns 1 if all cells are clear, 0 if any cell is occupied or inputs are invalid.
+// Checks whether an item (pUnit) can be placed at grid position (nGridX, nGridY) on page eInvPage in pInventory without colliding with existing items. Reads item dimensions via GetItemsTxtWidthAndHeight, reinitializes the grid layout, then walks the item's footprint cells. Writes collision count to *pnCollidingItemCount; returns 1 if all cells are clear, 0 if any cell is occupied or inputs are invalid.
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall CheckGridCollisions(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, struct D2UnitStrc * * ppCollidedItemOut, int * pnCollidingItemCount, uint8_t nPage);
 // Checks whether the rectangular region [nGridX, nGridY, nGridX+itemW, nGridY+itemH] in the inventory grid for eInvPage is clear enough to place pUnit. Iterates every cell in the bounding box via the reinitialised grid; returns 0 if a box-code item blocks placement (when bCheckBox set) or if more than one distinct item occupies the region, otherwise returns 1. Writes a blocking item pointer to *pnOutItem when a conflict is found.
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall CheckGridOccupancy(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, struct D2UnitStrc * * pnOutItem, uint8_t nPageByte, int bCheckBox);
 BOOL __stdcall PlaceItemAtCoords(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, int32_t nUnused, uint8_t bGridIndex);
-void __stdcall CheckDebug(char * szFilename, uint32_t nLine, struct D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwParam, uint8_t nInvPage);
+void __stdcall CheckDebug(char * szFilename, uint32_t nLine, struct D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwUnused, uint8_t nInvPage);
 void __stdcall GetResurrectLevelOverride(struct D2InventoryStrc * pInventory);
 struct D2UnitStrc * __stdcall GetUnitAndXAndY(struct D2InventoryStrc * pInventory, int32_t nGridX, int32_t nGridY, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize);
 BOOL __stdcall GetItemAtBodyLoc(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t eBodyLoc);
@@ -247,8 +247,8 @@ struct D2UnitStrc * __stdcall FindEquippedItemForStack(struct D2InventoryStrc * 
 struct D2UnitStrc * __stdcall FindMatchingScrollBook(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pScrollItem, struct D2UnitStrc * pStartAfterItem);
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall CanPlaceItemInBelt(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, uint32_t nBeltSlot);
-void __stdcall OnBeltChanged(struct D2InventoryStrc * pInventory, uint32_t dwParam2);
-// Finds the best belt slot index for pUnit (a potion item) and writes it to *dwParam. Prefers a column already containing the same potion type (stacking behaviour), falling back to any empty slot if the item's txt entry has bAutoBelt set. Only considers 1x1 beltable items; slot count is capped by the equipped belt's nBoxes. Does nothing if no valid slot is found.
+void __stdcall OnBeltChanged(struct D2InventoryStrc * pInventory, uint32_t dwUnused);
+// Finds the best belt slot index for pUnit (a potion item) and writes it to *pnOutSlotIndex. Prefers a column already containing the same potion type (stacking behaviour), falling back to any empty slot if the item's txt entry has bAutoBelt set. Only considers 1x1 beltable items; slot count is capped by the equipped belt's nBoxes. Does nothing if no valid slot is found.
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall FindBeltSlotForPotion(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int * pnOutSlotIndex);
 int __stdcall PlacePotionInBelt(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit);
@@ -290,7 +290,7 @@ struct D2CorpseStrc * __stdcall GetNextCorpse(struct D2CorpseStrc * pCorpse);
 int32_t __stdcall RoomCorpseGetGUID(struct D2CorpseStrc * pCorpse);
 int32_t __stdcall CorpseGetMercClassId(struct D2CorpseStrc * pCorpse);
 eD2UnitType __stdcall CorpseGetData(struct D2CorpseStrc * pRoom);
-// Returns the equip action code for placing pItem into body slot nParam on pUnit. First validates body location fit and equipment requirements. For arm slots (R_ARM/L_ARM and their swap pairs), retrieves both the current and paired slot items and delegates to sGetEquipSwapAction. For other slots, returns 1 (replace) if the slot is occupied or 1 if placing a new item; returns 3 (move to stash) if clearing an occupied slot. Returns 0 on null unit/inventory or failed fit/req check.
+// Returns the equip action code for placing pItem into body slot nBodyLoc on pUnit. First validates body location fit and equipment requirements. For arm slots (R_ARM/L_ARM and their swap pairs), retrieves both the current and paired slot items and delegates to sGetEquipSwapAction. For other slots, returns 1 (replace) if the slot is occupied or 1 if placing a new item; returns 3 (move to stash) if clearing an occupied slot. Returns 0 on null unit/inventory or failed fit/req check.
 int32_t __stdcall GetEquipActionForBodySlot(struct D2UnitStrc * pUnit, eD2BodyLocDWORD nBodyLoc, struct D2UnitStrc * pItem, int bSkipRequirementsCheck);
 struct D2UnitStrc * __stdcall GetNextItem(struct D2UnitStrc * pUnit);
 // Returns the item unit if pUnit is of type ITEM (unitType == 4), otherwise returns null.
@@ -313,7 +313,7 @@ int __fastcall IsUnitItem(struct D2UnitStrc * pUnit);
 // Removes an item unit from its owning D2InventoryStrc. Validates inventory signature (0x1020304), removes the item from its grid slot, clears the cursor-item pointer or unlinks it from the item list, zeroes the item's inventory/grid references, clears the owner's stat bonuses via RemoveFromOwnerAndRecalc, and clears dwPrimaryWeaponGUID if it matched. Returns 1 on success, 0 on any validation failure.
 BOOL __fastcall RemoveItemFromInventory(struct D2UnitStrc * pItem);
 struct D2UnitStrc * __stdcall GetLastItem(struct D2InventoryStrc * pInventory);
-int __stdcall Unknown3(int nArg1, int nArg2, int nArg3, int nArg4);
+int __stdcall Unknown3(int nUnused, int nUnused2, int nUnused3, int nUnused4);
 // Returns 1 if pInventory has a non-broken, non-disabled item matching weapon class ConfirmWClass equipped in either the primary right-arm slot (grid cell 5) or primary left-arm slot (grid cell 4). Checks both slots independently via CheckIfItemIsNotBrokenAndNotDisabled and HasWeaponClass. Returns 0 if no match or inventory is invalid.
 BOOL __stdcall HasEquippedWeaponClass(struct D2InventoryStrc * pInventory, int32_t ConfirmWClass);
 BOOL __stdcall CanAutoBeltItem(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pItem);

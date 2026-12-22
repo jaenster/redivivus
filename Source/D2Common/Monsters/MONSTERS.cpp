@@ -35,11 +35,11 @@ typedef int32_t (__fastcall *pfnMonsterSpawnClassIdCb)(D2UnitStrc * pUnit);
 
 namespace D2Common::Monsters::MONSTERS {
 
-void __stdcall OnInitMonster(D2UnitStrc * pUnit, uint32_t dwParam2) {
+void __stdcall OnInitMonster(D2UnitStrc * pUnit, uint32_t dwUnused) {
 
 }
 
-void __stdcall OnInitMonster2(D2UnitStrc * pUnit, uint32_t dwParam2) {
+void __stdcall OnInitMonster2(D2UnitStrc * pUnit, uint32_t dwUnused) {
 
 }
 
@@ -112,7 +112,7 @@ eMissilesId __stdcall GetMissileForAnimEvent(D2UnitStrc * pUnit, int32_t pCurren
     return *(short int*)((char*)pMonStatsTxt + nMissileFieldOffset);
 }
 
-uint8_t __stdcall GetGfxOffsetTable1(uint8_t bParam) {
+uint8_t __stdcall GetGfxOffsetTable1(uint8_t byDirection) {
     // Static local variables (originally global data)
     static uint8_t gaMonsterGfxOffsetTable3[64] = {
     '\x00',
@@ -181,7 +181,7 @@ uint8_t __stdcall GetGfxOffsetTable1(uint8_t bParam) {
     '\x00'
 }; D2_STATIC_GUARD(gaMonsterGfxOffsetTable3, "D2Common::Monsters::MONSTERS::GetGfxOffsetTable1::gaMonsterGfxOffsetTable3");
 
-    return gaMonsterGfxOffsetTable3[bParam];
+    return gaMonsterGfxOffsetTable3[byDirection];
 }
 
 // 1.14d mac: 0017c234
@@ -257,12 +257,12 @@ uint8_t __stdcall GetGfxOffsetTable2(uint8_t byDirection) {
     return gaMonsterGfxOffsetTable2[byDirection];
 }
 
-// Returns the byte value at index bParam in gaMonsterGfxOffsetTable1 (the third monster graphics direction-offset table). Used to map an animation direction index to a table-specific graphics offset byte.
-uint8_t __stdcall GetGfxOffsetTable3(uint8_t bParam) {
+// Returns the byte value at index byDirection in gaMonsterGfxOffsetTable1 (the third monster graphics direction-offset table). Used to map an animation direction index to a table-specific graphics offset byte.
+uint8_t __stdcall GetGfxOffsetTable3(uint8_t byDirection) {
     // Static local variables (originally global data)
     static uint8_t gaMonsterGfxOffsetTable1[8] = { 0x4, 0xc, 0x14, 0x1c, 0x24, 0x2c, 0x34, 0x3c }; D2_STATIC_GUARD(gaMonsterGfxOffsetTable1, "D2Common::Monsters::MONSTERS::GetGfxOffsetTable3::gaMonsterGfxOffsetTable1");
 
-    return gaMonsterGfxOffsetTable1[bParam];
+    return gaMonsterGfxOffsetTable1[byDirection];
 }
 
 // 1.14d mac: 0017c24b
@@ -384,7 +384,7 @@ uint32_t __fastcall CanBeInTown(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0017c356
-BOOL __stdcall IsSandLeaper(D2UnitStrc * pUnit, int32_t nParam) {
+BOOL __stdcall IsSandLeaper(D2UnitStrc * pUnit, int32_t bSkip) {
     int nBaseId;
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       nBaseId = -1;
@@ -395,7 +395,7 @@ BOOL __stdcall IsSandLeaper(D2UnitStrc * pUnit, int32_t nParam) {
         nBaseId = (int)pMonStatsTxt->BaseId;
       }
     }
-    if (nBaseId == (ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x4e ? -1 : 0x4e) && !nParam) {
+    if (nBaseId == (ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x4e ? -1 : 0x4e) && !bSkip) {
       return 1;
     }
 
@@ -465,7 +465,7 @@ BOOL __stdcall CheckIfMonsterIsDead(D2UnitStrc * pUnit) {
     return 1;
 }
 
-// Resolves the monster class ID, world position, and animation mode to use when summoning or spawning a unit. If pUnit is a live monster and nParam1 is set, reads spawn data (spawn/spawnx/spawny/spawnmode) from MonStats.txt. Otherwise reads summon/summode from Skills.txt for skill nParam2. Writes results to pnMode, pnParam1 (X), pnParam2 (Y); returns the monster class ID or -1 if not found.
+// Resolves the monster class ID, world position, and animation mode to use when summoning or spawning a unit. If pUnit is a live monster and bUseMonStatsSpawn is set, reads spawn data (spawn/spawnx/spawny/spawnmode) from MonStats.txt. Otherwise reads summon/summode from Skills.txt for skill nSkillId. Writes results to pnMode, pnSpawnX (X), pnSpawnY (Y); returns the monster class ID or -1 if not found.
 // 1.14d mac: 0017c511
 int32_t __stdcall SummonOrSpawnMode(D2UnitStrc * pUnit, int32_t bUseMonStatsSpawn, int32_t nSkillId, int32_t nMode, int * pnMode, int * pnSpawnX, int * pnSpawnY) {
     int nSumModeOrSpawnMode;
@@ -518,7 +518,7 @@ int32_t __stdcall SummonOrSpawnMode(D2UnitStrc * pUnit, int32_t bUseMonStatsSpaw
 }
 
 // 1.14d mac: 0017d3ff
-void __stdcall OnInitMonster3(D2UnitStrc * pUnit, uint32_t dwParam2) {
+void __stdcall OnInitMonster3(D2UnitStrc * pUnit, uint32_t dwUnused) {
 
 }
 
@@ -681,7 +681,7 @@ uint32_t __stdcall GetMercType(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Scales a non-champion (Align != 1) monster's core combat stats (up to 3 entries from gaDifficultyScalingTable_MonsterApply) by a difficulty-specific percent/divisor pair selected by bParam (1 = first difficulty tier, else second). Also raises the monster's level by bParam*25. Only acts when nParam==0 and bParam!=0.
+// Scales a non-champion (Align != 1) monster's core combat stats (up to 3 entries from gaDifficultyScalingTable_MonsterApply) by a difficulty-specific percent/divisor pair selected by byDifficulty (1 = first difficulty tier, else second). Also raises the monster's level by byDifficulty*25. Only acts when bExpansion==0 and byDifficulty!=0.
 // 1.14d mac: 0017d635
 void __stdcall ApplyDifficultyScaling(D2UnitStrc * pUnit, int32_t bExpansion, uint8_t byDifficulty) {
     // Static local variables (originally global data)

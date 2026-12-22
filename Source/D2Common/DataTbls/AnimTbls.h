@@ -48,7 +48,7 @@ void __fastcall AnimDataFreeAnimDataRecord(struct D2AnimDataStrc * pAnimData);
 // Called by SetAnimData and composit rendering code.
 struct D2AnimDataRecordStrc * __fastcall AnimDataGetAnimDataForUnit(struct D2UnitStrc * pUnit, uint32_t nClassId, uint32_t nCofMode, uint32_t nWeaponClass, struct D2InventoryStrc * pInventory);
 // Sets the animation speed value in an AnimData record for a unit.
-// Builds composit name, looks up record, writes nParam to the speed field.
+// Builds composit name, looks up record, writes nAnimSpeed to the speed field.
 void __stdcall AnimDataSetAnimSpeedForUnit(struct D2UnitStrc * pUnit, int32_t nAnimSpeed);
 // Retrieves frame count, animation speed, and trigger frame from an AnimData
 // record by name. The trigger frame is the first non-zero byte in the

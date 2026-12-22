@@ -61,8 +61,8 @@ void __stdcall Free(D2PoolManagerStrc * pMemory, D2HoverTextStrc * pHoverText) {
     D2_FREE_POOL_AT(pMemory, pHoverText, ".\\Chat\\Chat.cpp", 0x44);
 }
 
-uint32_t __stdcall GetChatField(uint32_t * pdwParam) {
-    return *pdwParam;
+uint32_t __stdcall GetChatField(uint32_t * pdwField) {
+    return *pdwField;
 }
 
 // 1.14d mac: 00135a09

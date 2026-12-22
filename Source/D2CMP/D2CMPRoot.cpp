@@ -109,22 +109,22 @@ char * __stdcall TileProjectGetAnimatedSubstDataPtr(D2TileLibraryEntryStrc * pCo
     return pComp24->szFilePath;
 }
 
-// Returns the larger of two doubles; fParam2 when equal or unordered (FCOM, TEST AH,0x41).
-double __stdcall MaxDouble(double fParam1, double fParam2) {
-    if (fParam1 > fParam2) {
-      return fParam1;
+// Returns the larger of two doubles; fRight when equal or unordered (FCOM, TEST AH,0x41).
+double __stdcall MaxDouble(double fLeft, double fRight) {
+    if (fLeft > fRight) {
+      return fLeft;
     }
 
-    return fParam2;
+    return fRight;
 }
 
-// Returns the smaller of two doubles; fParam2 when equal or unordered (FCOM, TEST AH,0x5 / JP).
-double __stdcall MinDouble(double fParam1, double fParam2) {
-    if (fParam1 < fParam2) {
-      return fParam1;
+// Returns the smaller of two doubles; fRight when equal or unordered (FCOM, TEST AH,0x5 / JP).
+double __stdcall MinDouble(double fLeft, double fRight) {
+    if (fLeft < fRight) {
+      return fLeft;
     }
 
-    return fParam2;
+    return fRight;
 }
 
 int32_t __fastcall CountRunLength(char * pDataStart, char * pDataEnd, int32_t nMaxRunLength, BOOL * pIsAtEndFlag, uint32_t * pIsExactMatchFlag) {

@@ -585,13 +585,13 @@ BOOL __fastcall AreSubtileCoordinatesInsideRoom(D2DrlgCoordsStrc * pDrlgCoords, 
 }
 
 // 1.14d mac: 00165508
-D2RoomStrc * __stdcall FindActSpawnLocation(D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t a3, int * pX, int * pY) {
+D2RoomStrc * __stdcall FindActSpawnLocation(D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY) {
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x221);
       exit(-1);
     }
 
-    D2RoomStrc* pRoom = Drlg::DrlgRoom::FindSpawnLocationInLevel(pDrlgAct->pDrlg, eLevel, a3, pX, pY);
+    D2RoomStrc* pRoom = Drlg::DrlgRoom::FindSpawnLocationInLevel(pDrlgAct->pDrlg, eLevel, nSpawnTypeOrMode, pX, pY);
     return pRoom;
 }
 

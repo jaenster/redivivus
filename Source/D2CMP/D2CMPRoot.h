@@ -29,10 +29,10 @@ uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirecti
 int __stdcall TileProjectGetSoundIndexIndex(struct D2TileLibraryEntryStrc * pComp8);
 uint16_t __stdcall TileProjectGetMainIndex(struct D2TileLibraryEntryStrc * pComp24);
 char * __stdcall TileProjectGetAnimatedSubstDataPtr(struct D2TileLibraryEntryStrc * pComp24);
-// Returns the larger of two doubles; fParam2 when equal or unordered (FCOM, TEST AH,0x41).
-double __stdcall MaxDouble(double fParam1, double fParam2);
-// Returns the smaller of two doubles; fParam2 when equal or unordered (FCOM, TEST AH,0x5 / JP).
-double __stdcall MinDouble(double fParam1, double fParam2);
+// Returns the larger of two doubles; fRight when equal or unordered (FCOM, TEST AH,0x41).
+double __stdcall MaxDouble(double fLeft, double fRight);
+// Returns the smaller of two doubles; fRight when equal or unordered (FCOM, TEST AH,0x5 / JP).
+double __stdcall MinDouble(double fLeft, double fRight);
 int32_t __fastcall CountRunLength(char * pDataStart, char * pDataEnd, int32_t nMaxRunLength, BOOL * pIsAtEndFlag, uint32_t * pIsExactMatchFlag);
 int32_t __fastcall SubtileCountRunLengthForByte(char * pCur, char * pEnd, char cSkipByte, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch);
 #endif // D2_MODULE_D2CMP

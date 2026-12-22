@@ -232,7 +232,7 @@ int32_t __stdcall GetDistanceToXY(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
     return GetApproxDistance(nAbsX, nAbsY);
 }
 
-// Returns 1 if pUnit's position is within nParam subtiles of the point (pnParam[0], pnParam[1]), using true squared Euclidean distance (|dx|²+|dy|² <= nParam²). Handles static vs. dynamic path units. pnParam is a 2-element int array [targetX, targetY].
+// Returns 1 if pUnit's position is within nRange subtiles of the point (pnPosition[0], pnPosition[1]), using true squared Euclidean distance (|dx|²+|dy|² <= nRange²). Handles static vs. dynamic path units. pnPosition is a 2-element int array [targetX, targetY].
 // 1.14d mac: 00193723
 uint32_t __stdcall IsUnitInRange(D2UnitStrc * pUnit, int * pnPosition, int32_t nRange) {
     int32_t nDx;

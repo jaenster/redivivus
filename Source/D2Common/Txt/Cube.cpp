@@ -487,7 +487,7 @@ void __fastcall ParseOutputItemField(char * pszField, D2CubeMainTxt * pLine, int
 }
 
 // 1.14d mac: 00141f82
-void __fastcall DataTblsLinkerItemStatCost(char * pszStatName, int32_t * pnStatId, int32_t nParam3, int32_t nParam4, int32_t nParam5, int32_t nParam6) {
+void __fastcall DataTblsLinkerItemStatCost(char * pszStatName, int32_t * pnStatId, int32_t nUnused, int32_t nUnused2, int32_t nUnused3, int32_t nUnused4) {
     int32_t nStatIndex;
     if (!(pnStatId && pszStatName)) {
       return;
@@ -635,7 +635,7 @@ void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
       exit(-1);
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s", "DATA\\GLOBAL\\EXCEL", "cubeserver.txt");
+    wsprintfA(szFilePath, "%s\\%s", "DATA\\GLOBAL\\EXCEL", "cubeserver.txt");
     _bFileExists = D2Hell::CheckIfFileExists(pMemory, szFilePath, (D2MPQFileStrc**)&pFileData, 1);
     if (_bFileExists) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f4);
@@ -686,12 +686,12 @@ int32_t __stdcall GetRecipeCount() {
     return nTxtCubeMainSize;
 }
 
-void __stdcall Unknown1(D2UnitStrc * pUnit, uint32_t dwParam2) {
+void __stdcall Unknown1(D2UnitStrc * pUnit, uint32_t dwUnused) {
 
 }
 
 // 1.14d mac: 0017bef2 D2Common::Txt::Cube::DebugTraceHitRoll
-void __stdcall DebugTraceHitRoll(D2UnitStrc * pUnit, uint32_t dwParam2) {
+void __stdcall DebugTraceHitRoll(D2UnitStrc * pUnit, uint32_t dwUnused) {
 
 }
 

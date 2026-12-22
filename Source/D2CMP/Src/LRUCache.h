@@ -51,7 +51,7 @@ struct D2LRUCacheStrc {
     /* 0x1C */ struct D2LRUCacheNodeStrc * pLRUTail; // newest entry (MoveToFront targets here)
     /* 0x20 */ struct D2LRUCacheNodeStrc * pFreeHead; // head of free-node list
     /* 0x24 */ struct D2LRUCacheNodeStrc * pFreeTail; // tail of free-node list
-    /* 0x28 */ void (__fastcall *pfnFreeEntry)(void *); // callback invoked when freeing an entry's data; set from Init arg4
+    /* 0x28 */ void (__fastcall *pfnFreeEntry)(void *); // callback invoked when freeing an entry's data; set from Init pfnFreeEntry
     /* 0x2C */ int nMissCount; // incremented by GetOrAlloc on each alloc (miss counter)
     /* 0x30 */ int nHitCount; // incremented by MoveToFront on cache hit
 };

@@ -740,20 +740,20 @@ void __fastcall SpawnAct12Shrines(D2DrlgLevelStrc * pLevel, int32_t nShrines) {
 
 // Snap each outdoor vertex to 8-tile grid (divide by 8) and merge duplicate vertices by latching next pointer, OR-ing flags, and freeing redundant entries.
 // @sourcefile .\DRLG\Outdoors.cpp
-static void sSimplifyOutdoorPoints(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc * * ppnParam) {
-    D2DrlgVertexStrc* pPoint = *ppnParam;
+static void sSimplifyOutdoorPoints(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc * * ppVertices) {
+    D2DrlgVertexStrc* pPoint = *ppVertices;
     do {
       pPoint->nPosX = pPoint->nPosX / 8;
       pPoint->nPosY = pPoint->nPosY / 8;
       pPoint = pPoint->pNext;
-    } while (pPoint != *ppnParam);
+    } while (pPoint != *ppVertices);
 
     do {
       D2DrlgVertexStrc* pMemoryToFree;
       pMemoryToFree = pPoint->pNext;
       if (pPoint->nPosX == pMemoryToFree->nPosX && pPoint->nPosY == pMemoryToFree->nPosY) {
-        if (pMemoryToFree == *ppnParam) {
-          *ppnParam = pPoint;
+        if (pMemoryToFree == *ppVertices) {
+          *ppVertices = pPoint;
         }
 
         pPoint->pNext = pMemoryToFree->pNext;
@@ -763,7 +763,7 @@ static void sSimplifyOutdoorPoints(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc
       }
 
       pPoint = pPoint->pNext;
-    } while (pPoint != *ppnParam);
+    } while (pPoint != *ppVertices);
 }
 
 // Iterate grid of outdoor chunks (8×8 tiles). For open tiles (no wall/roof flags) spawn standard outdoor rooms, otherwise build preset map from DS1 data and call `BuildArea`. Picks `outdoorRoomStyle` based on level-type heuristics.

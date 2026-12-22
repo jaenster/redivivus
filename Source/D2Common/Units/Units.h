@@ -164,7 +164,7 @@ void __stdcall RemoveCollisionVector(struct D2UnitStrc * pUnit);
 // Returns the current facing direction (0–15) for a unit based on its path. For objects/portals uses the static path position; for units with a dynamic path, compares current XY to the next-step waypoint (SP1). If both X and Y match (unit is at its next waypoint), falls back to DynamicPath::UpdateDirection. Otherwise calls GetDirectionToCoords toward the next SP1 position.
 uint8_t __stdcall PathGetCurrentDirection(struct D2UnitStrc * pUnit);
 // Returns the active weapon unit for a dual-wield-capable player, taking the current skill's weapsel field into account. weapsel 1=right hand, 2=skill-flag-driven left/right selection, 3=animation-frame-driven slot, 4=no weapon. Falls back to the default equipped weapon when the unit cannot dual-wield or the skill txt is missing. Returns NULL if no valid non-broken weapon is found.
-struct D2UnitStrc * __stdcall GetWeaponBySkill(struct D2UnitStrc * pUnit, int32_t nParam);
+struct D2UnitStrc * __stdcall GetWeaponBySkill(struct D2UnitStrc * pUnit, int32_t bCheckHand);
 // Returns the weapon animation-class field used to drive a player unit's attack/cast animation selection. Resolves the unit's effective type/class/anim-mode through GetStateTransformGfx (handling shape-shift transforms). Only meaningful for players in Attack1/Attack2 or (when dual-wield capable) Skill3/Skill4 modes: fetches the relevant weapon via GetWeaponBySkill, reads its weapon anim class (GetWeaponAnimClass), and indexes gdwUnitStrucFieldMask by (transformed-class * 7 + animclass) to return the field mask/value. Returns 0 for non-players or other modes. pUnit = the unit being animated.
 // @sourcefile .\UNITS\Units.cpp
 uint32_t __stdcall GetFrameBonus(struct D2UnitStrc * pUnit);
@@ -184,7 +184,7 @@ BOOL __stdcall InitAnimMode(struct D2UnitStrc * pUnitArg);
 int32_t __stdcall ChangeAnimMode(struct D2UnitStrc * pUnit, int32_t nMode);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __stdcall Unknown1(struct D2UnitStrc * pUnit, int32_t nParam);
+void __stdcall Unknown1(struct D2UnitStrc * pUnit, int32_t nUnused);
 void __fastcall SetWarpStaticPathCoords(struct D2UnitStrc * pUnit, int32_t nPosX, int32_t nPosY, int32_t nUnkX, int32_t nUnkY);
 int32_t __stdcall GetAbsoluteXDistance(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
 int32_t __stdcall GetAbsoluteYDistance(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
@@ -209,9 +209,9 @@ BOOL __fastcall CheckIfObjectOrientationIs1(struct D2UnitStrc * pUnit);
 // Returns 1 if the monster unit is considered to have a shield for block/defense purposes. Hard-codes TRUE for Diablo, DoomKnight, and DiabloClone; FALSE for Wolf. For other monsters, reads the body component slot 7 code, resolves it via MonsterGetComponentOverlay, then looks up the item code: returns 1 if the resolved item's wType is 2 (shield base type). Returns 0 on any lookup failure.
 BOOL __fastcall HasShield(struct D2UnitStrc * pUnit);
 struct D2UnitStrc * __stdcall GetEquippedWeapon(struct D2UnitStrc * pUnit);
-void __stdcall Unknown7(struct D2UnitStrc * pUnit, int32_t nParam);
-// Activates/deactivates item stat lists for dual-wield players based on the skill currently being cast (nParam). Calls GetWeaponBySkill to determine the active weapon, compares it to the equipped weapon, and calls SetItemStatActive to mark the correct weapon's stat list active (1) and the other inactive (0). No-ops if the unit cannot dual-wield.
-void __stdcall UpdateDualWieldStats(struct D2UnitStrc * pUnit, int32_t nParam);
+void __stdcall Unknown7(struct D2UnitStrc * pUnit, int32_t nUnused);
+// Activates/deactivates item stat lists for dual-wield players based on the skill currently being cast. Calls GetWeaponBySkill to determine the active weapon, compares it to the equipped weapon, and calls SetItemStatActive to mark the correct weapon's stat list active (1) and the other inactive (0). No-ops if the unit cannot dual-wield.
+void __stdcall UpdateDualWieldStats(struct D2UnitStrc * pUnit, int32_t bCheckHand);
 #endif // D2_MODULE_D2Common
 // 11 internal functions (defined in .cpp)
 

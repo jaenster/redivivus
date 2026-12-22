@@ -3709,9 +3709,9 @@ static void __stdcall sResolvePercentStatToBaseValue(eD2UnitStat nRecipeType, D2
     }
 }
 
-// Canonical D2 item bit-stream reader: deserializes one item from a D2BitBufferStrc into pUnit's item data + stat list (inverse of SerializeComplexItem). Reads version(10b), location code (ground=X/Y 16b each; else bodyloc+cell+inv page), item code (resolved to ClassId), flags, quality (switch over eD2ItemQuality decoding magic/set/rare/unique/crafted affix IDs, automod, charm), GUID/level/personalized char name, runeword and ear/bodypart data, then base stats (gold, defense, weapon min/max dmg with ethereal*3/2 and low-quality*3/4 scaling, durability) and a property/stat-list loop (9-bit stat IDs, grouped set/charge/on-hit-skill/skill-tab stats) via SetUnitStat. Field bit widths gated by item save/wire version (nParam2: <0x5d/<0x60 compact). __stdcall; returns 1 on success, -1 on parse error.
+// Canonical D2 item bit-stream reader: deserializes one item from a D2BitBufferStrc into pUnit's item data + stat list (inverse of SerializeComplexItem). Reads version(10b), location code (ground=X/Y 16b each; else bodyloc+cell+inv page), item code (resolved to ClassId), flags, quality (switch over eD2ItemQuality decoding magic/set/rare/unique/crafted affix IDs, automod, charm), GUID/level/personalized char name, runeword and ear/bodypart data, then base stats (gold, defense, weapon min/max dmg with ethereal*3/2 and low-quality*3/4 scaling, durability) and a property/stat-list loop (9-bit stat IDs, grouped set/charge/on-hit-skill/skill-tab stats) via SetUnitStat. Field bit widths gated by item save/wire version (nFileVersion: <0x5d/<0x60 compact). __stdcall; returns 1 on success, -1 on parse error.
 // 1.14d mac: 001768b4
-static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, uint32_t nParam1, int32_t bIsExtended, uint32_t * pnSocketedItemCount, uint32_t nFileVersion)
+static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, uint32_t bSaveData, int32_t bIsExtended, uint32_t * pnSocketedItemCount, uint32_t nFileVersion)
 {
     int bError = 0;
     D2ItemStatCostTxt* pStatCostTxt;
@@ -3774,7 +3774,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
       *pnSocketedItemCount = nSocketedItemCount;
     }
 
-    if (nParam1) {
+    if (bSaveData) {
       pUnit->nInitSeed = BitManipReadInline(pBitBuffer, 0x20);
       Seed::InitSeedParam666(&pUnit->sSeed, pUnit->nInitSeed);
     }
@@ -3844,7 +3844,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         break;
       case QUALITY_NORMAL:
         if (ITEMSIsA(pUnit, ITEMTYPE_Charm)) {
-          if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+          if (bSaveData || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
             if (BitManipReadInline(pBitBuffer, 1)) {
               uint16_t wPrefix = BitManipReadInline(pBitBuffer, 0xb);
               if (wPrefix > 0) {
@@ -3867,7 +3867,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         break;
       case QUALITY_RARE:
       case QUALITY_CRAFTED:
-        if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+        if (bSaveData || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
           SetRarePrefix(pUnit, BitManipReadInline(pBitBuffer, 8));
           SetRareSuffix(pUnit, BitManipReadInline(pBitBuffer, 8));
         }
@@ -3898,13 +3898,13 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         }
         break;
       case QUALITY_TAMPERED:
-        if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+        if (bSaveData || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
           SetRarePrefix(pUnit, BitManipReadInline(pBitBuffer, 8));
           SetRareSuffix(pUnit, BitManipReadInline(pBitBuffer, 8));
         }
         break;
       case QUALITY_MAGIC:
-        if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+        if (bSaveData || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
           uint16_t wPrefix = BitManipReadInline(pBitBuffer, 0xb);
           if (wPrefix > 0) {
             wPrefix += nPrefixOffset;
@@ -3916,7 +3916,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         }
         break;
       case QUALITY_UNIQUE:
-        if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+        if (bSaveData || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
           int nFileIndex = BitManipReadInline(pBitBuffer, 0xc);
           if (nFileIndex < 0) {
             nFileIndex = -1;
@@ -3928,7 +3928,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         }
         break;
       case QUALITY_SET:
-        if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+        if (bSaveData || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
           int nSetId = BitManipReadInline(pBitBuffer, 0xc);
           if (nFileVersion <= 0x5c) {
             D2SetsTxt* pSetsTxt = DATATBLS::ItemTbls::GetSetsLine(nSetId);
@@ -3986,7 +3986,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
       } while (cNameChar);
     }
 
-    if (nParam1 && nFileVersion > 0x56 && BitManipReadInline(pBitBuffer, 1)) {
+    if (bSaveData && nFileVersion > 0x56 && BitManipReadInline(pBitBuffer, 1)) {
       int nRealmData0 = BitManipReadInline(pBitBuffer, 0x20);
       int nRealmData1 = BitManipReadInline(pBitBuffer, 0x20);
       if (nFileVersion > 0x5d) {
@@ -4129,7 +4129,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
       SetSocketCount(pUnit, BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]));
     }
 
-    if (nParam1 || ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_IDENTIFIED) {
+    if (bSaveData || ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_IDENTIFIED) {
       int nStatListCount = 0;
       uint32_t nSetBitMask = 0;
       if (nFileVersion > 0x54 && ITEMS_GetItemQuality(pUnit) == QUALITY_SET) {
@@ -4484,7 +4484,7 @@ void __stdcall ExtractItemDetails(uint8_t * pBytesAfterId, size_t size, BOOL isS
     ITEMSReadInfoFromStreamVersioned(pBytesAfterId, size, isSave, itemData, 0x60);
 }
 
-// Deserialises an item unit from a binary save-data bit buffer into pUnit. Validates the 0x4D4A ("JM") magic header when nParam1 is set, reads the 32-bit item flags word, strips invalid flags, resets all affix/prefix/suffix fields on the unit to clean state, then delegates to DeserializeFromBitBuffer (full items) or sDeserializeItemHeader (compact items). Returns the number of bits consumed.
+// Deserialises an item unit from a binary save-data bit buffer into pUnit. Validates the 0x4D4A ("JM") magic header when bCheckHeader is set, reads the 32-bit item flags word, strips invalid flags, resets all affix/prefix/suffix fields on the unit to clean state, then delegates to DeserializeFromBitBuffer (full items) or sDeserializeItemHeader (compact items). Returns the number of bits consumed.
 // 1.14d mac: 00176299
 int32_t __stdcall LoadFromSaveData(D2UnitStrc * pUnit, uint8_t * pSaveData, size_t nSize, uint32_t bCheckHeader, uint32_t * pnSocketedItemCount, uint32_t nVersion, int * pUnitDataItemDetails) {
     BOOL bIsExtended = FALSE;

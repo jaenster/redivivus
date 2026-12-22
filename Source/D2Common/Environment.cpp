@@ -511,12 +511,12 @@ void __stdcall DrlgEnvGetCycleIndexTicksEclipseFromAct(D2DrlgActStrc * pDrlgAct,
     *pEclipse = pEnv->bEclipse;
 }
 
-void __stdcall DrlgEnvGetStatistics(D2DrlgActStrc * pDrlgAct, float * pCos, float * pLast, float * pSin, int * a5) {
+void __stdcall DrlgEnvGetStatistics(D2DrlgActStrc * pDrlgAct, float * pCos, float * pLast, float * pSin, int * pnZeroedOut) {
     D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     *pCos = pEnv->fCos;
     *pLast = pEnv->fLast;
     *pSin = pEnv->fSin;
-    *a5 = 0;
+    *pnZeroedOut = 0;
 }
 
 int32_t __stdcall DrlgEnvGetTimeRateFromAct(D2DrlgActStrc * pDrlgAct) {

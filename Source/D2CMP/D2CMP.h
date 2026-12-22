@@ -177,7 +177,7 @@ struct D2LRUCacheStrc {
     /* 0x1C */ struct D2LRUCacheNodeStrc * pLRUTail; // newest entry (MoveToFront targets here)
     /* 0x20 */ struct D2LRUCacheNodeStrc * pFreeHead; // head of free-node list
     /* 0x24 */ struct D2LRUCacheNodeStrc * pFreeTail; // tail of free-node list
-    /* 0x28 */ void (__fastcall *pfnFreeEntry)(void *); // callback invoked when freeing an entry's data; set from Init arg4
+    /* 0x28 */ void (__fastcall *pfnFreeEntry)(void *); // callback invoked when freeing an entry's data; set from Init pfnFreeEntry
     /* 0x2C */ int nMissCount; // incremented by GetOrAlloc on each alloc (miss counter)
     /* 0x30 */ int nHitCount; // incremented by MoveToFront on cache hit
 };
@@ -188,7 +188,7 @@ struct D2PaletteEntryStrc {
     D2PaletteEntryStrc() = default;
     D2PaletteEntryStrc(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    D2PaletteEntryStrc(uint8_t a0, uint8_t a1, uint8_t a2, uint8_t a3) : r(a0), g(a1), b(a2), a(a3) {}
+    D2PaletteEntryStrc(uint8_t byRed, uint8_t byGreen, uint8_t byBlue, uint8_t byAlpha) : r(byRed), g(byGreen), b(byBlue), a(byAlpha) {}
 
     /* 0x00 */ uint8_t r;
     /* 0x01 */ uint8_t g;

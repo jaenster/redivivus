@@ -517,7 +517,7 @@ static void __stdcall sInsertItemInPageList(D2InventoryStrc * pInventory, D2Unit
     pGridInfo->pLastItem = pItem;
 }
 
-// Places an item unit (pUnit, must be UNIT_ITEM with a valid signature 0x1020304 inventory) into a target inventory page grid at cell (nnX,nnY). Reads the item's width/height from D2ItemsTxt; for special pages (nParam1 0=stash-like via UINT_ARRAY_00744660, 1=default config) forces a 1x1 footprint, otherwise resolves the page grid dimensions (GetGridDimensions on eInventoryPage nParam2) and bounds-checks the rect. Reinitializes the grid, requires the target rect empty (sIsGridRectEmpty), then if the item was on the ground (Run anim) removes its room/collision presence, unlinks it from any prior inventory, links it in, fills the grid rect, sets owner GUID and page/location bytes, increments item count, and sets the item's static X/Y. Returns 1 on success, 0 on any validation failure.
+// Places an item unit (pUnit, must be UNIT_ITEM with a valid signature 0x1020304 inventory) into a target inventory page grid at cell (nnX,nnY). Reads the item's width/height from D2ItemsTxt; for special pages (nInventoryGrid 0=stash-like via UINT_ARRAY_00744660, 1=default config) forces a 1x1 footprint, otherwise resolves the page grid dimensions (GetGridDimensions on eInventoryPage nInventoryPage) and bounds-checks the rect. Reinitializes the grid, requires the target rect empty (sIsGridRectEmpty), then if the item was on the ground (Run anim) removes its room/collision presence, unlinks it from any prior inventory, links it in, fills the grid rect, sets owner GUID and page/location bytes, increments item count, and sets the item's static X/Y. Returns 1 on success, 0 on any validation failure.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00167cb1
 static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t nInventoryGrid, int32_t nInventoryPage) {
@@ -614,7 +614,7 @@ static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc 
 }
 
 // 1.14d mac: 001675fb
-BOOL __stdcall PutItemInInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, uint32_t dwParam) {
+BOOL __stdcall PutItemInInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, uint32_t dwUnused) {
     if (!pInventory) {
       return 0;
     }
@@ -934,7 +934,7 @@ BOOL __stdcall AutoPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc * pU
     return 0;
 }
 
-// Checks whether an item (pUnit) can be placed at grid position (nGridX, nGridY) on page eInvPage in pInventory without colliding with existing items. Reads item dimensions via GetItemsTxtWidthAndHeight, reinitializes the grid layout, then walks the item's footprint cells. Writes collision count to *pnParam; returns 1 if all cells are clear, 0 if any cell is occupied or inputs are invalid.
+// Checks whether an item (pUnit) can be placed at grid position (nGridX, nGridY) on page eInvPage in pInventory without colliding with existing items. Reads item dimensions via GetItemsTxtWidthAndHeight, reinitializes the grid layout, then walks the item's footprint cells. Writes collision count to *pnCollidingItemCount; returns 1 if all cells are clear, 0 if any cell is occupied or inputs are invalid.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00167fd0
 BOOL __stdcall CheckGridCollisions(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, D2UnitStrc * * ppCollidedItemOut, int * pnCollidingItemCount, uint8_t nPage) {
@@ -1062,7 +1062,7 @@ BOOL __stdcall CheckGridOccupancy(D2InventoryStrc * pInventory, D2UnitStrc * pUn
     return 1;
 }
 
-int __stdcall Unknown3(int nArg1, int nArg2, int nArg3, int nArg4) {
+int __stdcall Unknown3(int nUnused, int nUnused2, int nUnused3, int nUnused4) {
     return 1;
 }
 
@@ -1077,7 +1077,7 @@ BOOL __stdcall PlaceItemAtCoords(D2InventoryStrc * pInventory, D2UnitStrc * pUni
 }
 
 // 1.14d mac: 0016831a
-void __stdcall CheckDebug(char * szFilename, uint32_t nLine, D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwParam, uint8_t nInvPage) {
+void __stdcall CheckDebug(char * szFilename, uint32_t nLine, D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwUnused, uint8_t nInvPage) {
 
 }
 
@@ -1598,7 +1598,7 @@ BOOL __stdcall CanPlaceItemInBelt(D2InventoryStrc * pInventory, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 00168cd5
-void __stdcall OnBeltChanged(D2InventoryStrc * pInventory, uint32_t dwParam2) {
+void __stdcall OnBeltChanged(D2InventoryStrc * pInventory, uint32_t dwUnused) {
 
 }
 
@@ -1646,7 +1646,7 @@ BOOL __stdcall CanAutoBeltItem(D2InventoryStrc * pInventory, D2UnitStrc * pItem)
     return 0;
 }
 
-// Finds the best belt slot index for pUnit (a potion item) and writes it to *dwParam. Prefers a column already containing the same potion type (stacking behaviour), falling back to any empty slot if the item's txt entry has bAutoBelt set. Only considers 1x1 beltable items; slot count is capped by the equipped belt's nBoxes. Does nothing if no valid slot is found.
+// Finds the best belt slot index for pUnit (a potion item) and writes it to *pnOutSlotIndex. Prefers a column already containing the same potion type (stacking behaviour), falling back to any empty slot if the item's txt entry has bAutoBelt set. Only considers 1x1 beltable items; slot count is capped by the equipped belt's nBoxes. Does nothing if no valid slot is found.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00168d7a
 BOOL __stdcall FindBeltSlotForPotion(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int * pnOutSlotIndex) {
@@ -4142,12 +4142,12 @@ static void __stdcall sSetEquippedItemAppearance(D2UnitStrc * pUnit, char * szTe
     }
 }
 
-static int32_t __stdcall sCalcSwapActionCode(int32_t nParam1, int32_t nParam2) {
-    if (nParam1) {
-      return nParam2 != 0 ? 0x5U : 0x1U;
+static int32_t __stdcall sCalcSwapActionCode(int32_t bHasNewItem, int32_t bHasCurrentItem) {
+    if (bHasNewItem) {
+      return bHasCurrentItem != 0 ? 0x5U : 0x1U;
     }
 
-    return nParam2 ? 3 : 0;
+    return bHasCurrentItem ? 3 : 0;
 }
 
 // Decides whether an item can be equipped alongside the unit's current weapon for dual-wield. pUnit=currently-equipped weapon item, pItem1=item being equipped, pCharUnit=the character. Returns 1 if compatible/allowed, 0 if not. Rejects shoots+ammo mismatches and quivers; blocks two-handers unless the Barbarian's 2H-as-1H check passes; otherwise requires both to be weapons and gates on class (Barbarian dual-wield, Assassin/Druid hand-to-hand) via ValidateClassId. Used by item-equip placement logic.
@@ -4256,7 +4256,7 @@ static uint32_t __stdcall sGetEquipSwapAction(D2UnitStrc * pUnit1, uint32_t nPai
     return 0;
 }
 
-// Returns the equip action code for placing pItem into body slot nParam on pUnit. First validates body location fit and equipment requirements. For arm slots (R_ARM/L_ARM and their swap pairs), retrieves both the current and paired slot items and delegates to sGetEquipSwapAction. For other slots, returns 1 (replace) if the slot is occupied or 1 if placing a new item; returns 3 (move to stash) if clearing an occupied slot. Returns 0 on null unit/inventory or failed fit/req check.
+// Returns the equip action code for placing pItem into body slot nBodyLoc on pUnit. First validates body location fit and equipment requirements. For arm slots (R_ARM/L_ARM and their swap pairs), retrieves both the current and paired slot items and delegates to sGetEquipSwapAction. For other slots, returns 1 (replace) if the slot is occupied or 1 if placing a new item; returns 3 (move to stash) if clearing an occupied slot. Returns 0 on null unit/inventory or failed fit/req check.
 // 1.14d mac: 00169f65
 int32_t __stdcall GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2BodyLocDWORD nBodyLoc, D2UnitStrc * pItem, int bSkipRequirementsCheck) {
     BOOL nReqCheckResult;

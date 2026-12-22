@@ -1727,7 +1727,7 @@ uint32_t __stdcall GetFrameDecodeHandlerReverse(uint32_t nGameDirection, uint32_
     }
 }
 
-void __stdcall CheckCelFilePointer(int32_t hFile, uint32_t dwParam) {
+void __stdcall CheckCelFilePointer(int32_t hFile, uint32_t dwUnused) {
     if (hFile) {
       return;
     }
@@ -1741,7 +1741,7 @@ static __inline int CELCMP_GetCellCountInl(DC6* pFile) {
     return pFile->nDirections * pFile->nFrames;
 }
 
-uint32_t __stdcall AllocDecodedCelFile(DC6 * pFile, DC6 * * ppDecodedOut, uint8_t * dwParam1, uint32_t dwParam2) {
+uint32_t __stdcall AllocDecodedCelFile(DC6 * pFile, DC6 * * ppDecodedOut, uint8_t * pPaletteRemapFunc, uint32_t dwColorKey) {
     // Static local variables (originally global data)
     static fpCelAllocDecodedByFormat gapfnCelAllocDecodedByFormat[2] = { (fpCelAllocDecodedByFormat)&D2CMP::SRC::FastCmp::ConvertDCCWithPaletteRemap, nullptr }; D2_STATIC_GUARD(gapfnCelAllocDecodedByFormat, "D2CMP::SRC::CelCmp::AllocDecodedCelFile::gapfnCelAllocDecodedByFormat");
 
@@ -1756,7 +1756,7 @@ uint32_t __stdcall AllocDecodedCelFile(DC6 * pFile, DC6 * * ppDecodedOut, uint8_
     pDecodedBlock->nDirections = pFile->nDirections;
     pDecodedBlock->nFrames = pFile->nFrames;
     pDecodedBlock->nFormat = 0;
-    (*gapfnCelAllocDecodedByFormat[pFile->nFormat])(pFile, pDecodedBlock, dwParam1, dwParam2);
+    (*gapfnCelAllocDecodedByFormat[pFile->nFormat])(pFile, pDecodedBlock, pPaletteRemapFunc, dwColorKey);
     *ppDecodedOut = pDecodedBlock;
     return 1;
 }
@@ -2450,7 +2450,7 @@ void __stdcall FreeCelFileAndData(DC6 * pDC6) {
     D2_FREE_AT(pDC6, ".\\SRC\\CelCmp.cpp", 0x422);
 }
 
-void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, uint32_t dwImageByteStride, uint32_t nHeight, uint32_t dwPixelWidth, uint32_t nOffsetX, uint32_t nOffsetY, uint32_t nParam7) {
+void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, uint32_t dwImageByteStride, uint32_t nHeight, uint32_t dwPixelWidth, uint32_t nOffsetX, uint32_t nOffsetY, uint32_t nFlip) {
     ::TCELENTRY* pNewFrame;
     uint8_t* pPixelBuf;
     TSLink<::TCELENTRY>** pBackLink;
@@ -2507,7 +2507,7 @@ void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, u
       pCacheEntry->nHeight = nHeight;
       pCacheEntry->nWidth = dwPixelWidth;
       pCacheEntry->nOffsetY = nOffsetY;
-      pCacheEntry->dwArg7 = nParam7;
+      pCacheEntry->dwFlip = nFlip;
       uRowPitch = pHashEntry->dwFlags & 4 ? dwPixelWidth * 3 : dwPixelWidth;
 
       pPixelBuf = (uint8_t*)D2_ALLOC_AT(uRowPitch * nHeight, ".\\SRC\\CelCmp.cpp", 0x239);

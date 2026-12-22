@@ -86,7 +86,7 @@ void __stdcall CallRoomCallback(struct D2RoomStrc * pRoom, ROOMCALLBACKFN pfnRoo
 int32_t * __stdcall DrlgRoomGetMinimapRect(struct D2RoomStrc * pRoom, int32_t * pRect);
 void __stdcall GetRGBIntensityFromRoom(struct D2RoomStrc * pRoom, char * nIntensity, char * nRed, char * nGreen, char * nBlue);
 struct D2RoomStrc * __stdcall FindRoomBySubtileCoordinates(struct D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY);
-struct D2RoomStrc * __stdcall FindActSpawnLocation(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t a3, int * pX, int * pY);
+struct D2RoomStrc * __stdcall FindActSpawnLocation(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY);
 struct D2UnitStrc * __stdcall DrlgRoomGetFirstUnitInRoom(struct D2RoomStrc * pRoom);
 void __stdcall DrlgRoomIncreaseAlliedCount(struct D2RoomStrc * pRoom);
 void __stdcall DrlgRoomDecreaseAlliedCount(struct D2RoomStrc * pRoom);

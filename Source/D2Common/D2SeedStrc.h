@@ -21,7 +21,7 @@ struct D2SeedStrc {
     D2SeedStrc() = default;
     D2SeedStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2SeedStrc(uint32_t a0, uint32_t a1) : nSeedLow(a0), nSeedHigh(a1) {}
+    D2SeedStrc(uint32_t nLow, uint32_t nHigh) : nSeedLow(nLow), nSeedHigh(nHigh) {}
 
     /* 0x00 */ uint32_t nSeedLow;
     /* 0x04 */ uint32_t nSeedHigh;

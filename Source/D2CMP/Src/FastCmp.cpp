@@ -1388,10 +1388,10 @@ void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pD
     for (::TCELENTRY * pFrame = (::TCELENTRY *)(nFirstLink <= 0 ? 0 : nFirstLink); 0 < (intptr_t)pFrame; pFrame = (::TCELENTRY *)pFrame->m_link.m_next) {
       uint8_t * pRLEBuffer;
       uint32_t nRLESize;
-      sCompressToRLE(pFrame->pPixels, pFrame->nWidth, pFrame->nHeight, pFrame->dwArg7, &pRLEBuffer, &nRLESize);
+      sCompressToRLE(pFrame->pPixels, pFrame->nWidth, pFrame->nHeight, pFrame->dwFlip, &pRLEBuffer, &nRLESize);
 
       DC6Block * pNewFrame = (DC6Block *)D2_ALLOC_AT(nRLESize + sizeof(DC6Block) + 3, ".\\SRC\\FastCmp.cpp", 0x82);
-      pNewFrame->nFlip = pFrame->dwArg7;
+      pNewFrame->nFlip = pFrame->dwFlip;
       pNewFrame->nWidth = pFrame->nWidth;
       pNewFrame->nHeight = pFrame->nHeight;
       pNewFrame->nOffsetX = pFrame->nOffsetX;
