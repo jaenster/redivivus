@@ -426,8 +426,9 @@ endif()
 
 # ---------------------------------------------------------------------------
 # D2Server: Blizzard's 1.00 game-server host (Source/D2Server), reconstructed from
-# the 1.00 D2Server.dll. Compiled, not linked: it is not part of Game.exe, and its
-# imports from the 1.00 DLLs are not bound to the tree yet. Not built by default:
+# the 1.00 D2Server.dll. Compiled, not linked: it is not part of Game.exe. It
+# calls the tree's own functions, but for the four 1.00 exports 1.14d has no counterpart
+# of (D2ServerImports.h). Not built by default:
 #   cmake --build build --target d2server_objs
 # ---------------------------------------------------------------------------
 file(GLOB_RECURSE D2SERVER_SOURCES CONFIGURE_DEPENDS LIST_DIRECTORIES false
