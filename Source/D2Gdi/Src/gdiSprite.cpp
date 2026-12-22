@@ -68,8 +68,8 @@ BYTE * __fastcall GetPalettePointer(int nDrawMode, uint32_t * pdwStateOut) {
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall UpdateScaleFactor2(int nParam) {
-    switch (nParam) {
+void __fastcall UpdateScaleFactor2(int nResolutionMode) {
+    switch (nResolutionMode) {
       case 0:
         RENDERER_WINDOWED_nScaleWidth = 0x280;
         RENDERER_WINDOWED_nScaleOffsetY = 0;

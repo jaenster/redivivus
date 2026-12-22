@@ -515,7 +515,7 @@ void __fastcall CloseSmacker(struct D2SmackerContextStrc * pContext);
 void __fastcall DecodeSmacker(char * szSmacker, struct D2SmackerContextStrc * pBuffer, int32_t nVersion);
 void __fastcall PlayerSmacker(struct D2SmackerContextStrc * pContext);
 void __stdcall BinkDrawVideoFrame();
-void __fastcall BinkPlayVideoFile(char * szFileName, int32_t nParam, fnBinkFrameCallback pfnFrameCallback);
+void __fastcall BinkPlayVideoFile(char * szFileName, int32_t nResolutionMode, fnBinkFrameCallback pfnFrameCallback);
 BOOL __fastcall ActivateWindow2();
 void __fastcall SetDefaultPerspectiveFactor2();
 void __fastcall SetDefaultPerspectiveFactor3();
