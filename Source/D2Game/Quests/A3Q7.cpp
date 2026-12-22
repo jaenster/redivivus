@@ -67,7 +67,7 @@ void __fastcall InitFuncNatalyaStart(D2ObjectInitFnArg * pInitArg) {
     pQuestSpecific->bDrlgMapTaken = true;
 }
 
-// A3Q7 / slot QUESTINT_TheGuardian (Mephisto). NotifyGuardianStateToPlayers(pGame, cParam): drives/broadcasts the quest's state-flag machine. While quest is active (bIsNotIntroduction) and nStateFlag<6: if cParam==0 it saves the current prev-flag and advances state to 6 (or 7 in multiplayer); else it restores the saved prev-flag. Calls SetStateAndBroadcast with A3Q6::PlayerNotifyCompleted as the per-player notify cb. No GetQuestState/SetQuestState calls here (uses the broadcast helper instead).
+// A3Q7 / slot QUESTINT_TheGuardian (Mephisto). NotifyGuardianStateToPlayers(pGame, bRestorePrevState): drives/broadcasts the quest's state-flag machine. While quest is active (bIsNotIntroduction) and nStateFlag<6: if bRestorePrevState==0 it saves the current prev-flag and advances state to 6 (or 7 in multiplayer); else it restores the saved prev-flag. Calls SetStateAndBroadcast with A3Q6::PlayerNotifyCompleted as the per-player notify cb. No GetQuestState/SetQuestState calls here (uses the broadcast helper instead).
 void __fastcall NotifyGuardianStateToPlayers(::SGAMEDATA * pGame, char bRestorePrevState) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheGuardian);
     if (!pQuestData || !pQuestData->bIsNotIntroduction || pQuestData->nStateFlag >= 6) {

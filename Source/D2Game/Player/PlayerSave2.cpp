@@ -820,7 +820,7 @@ int32_t __fastcall ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, D2ClientStrc * 
 }
 
 // 1.14d mac: 0020c4ec
-int __fastcall PlrSaveReadQuestsFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * * ppQuestBuffer, int * pnBytesRead, uint32_t dwParam) {
+int __fastcall PlrSaveReadQuestsFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * * ppQuestBuffer, int * pnBytesRead, uint32_t dwUnused) {
     int* pBufStart = *ppQuestBuffer;
     if (!((int*)((char*)pBufStart + sizeof(D2SaveFileQuestsStrc)) <= pnBytesRead)) {
       return 0xf;
@@ -843,7 +843,7 @@ int __fastcall PlrSaveReadQuestsFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // NOTE: Register param types inferred (medium confidence): pGameStrc (ECX): SGAMEDATA *, pUnit (EDX): D2UnitStrc *
 // 1.14d mac: 0020c568
-int __fastcall ReadWaypoints(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short * * ppReadPos, short * pEndBuf, uint32_t dwParam) {
+int __fastcall ReadWaypoints(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short * * ppReadPos, short * pEndBuf, uint32_t dwUnused) {
     short int sWpMagic;
     short int* pBufStart = *ppReadPos;
     if (pBufStart + 0x28 > pEndBuf) {
@@ -874,7 +874,7 @@ int __fastcall ReadWaypoints(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short 
 
 // NOTE: Register param types inferred (medium confidence): pGameStrc (ECX): SGAMEDATA *, pUnit (EDX): D2UnitStrc *
 // 1.14d mac: 0020c5e7
-int __fastcall LoadPlayerIntro(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short * * ppReadPos, short * pEndBuf, uint32_t dwParam) {
+int __fastcall LoadPlayerIntro(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short * * ppReadPos, short * pEndBuf, uint32_t dwUnused) {
     short int* pBufStart = *ppReadPos;
     if (!(pBufStart + 0x1a <= pEndBuf)) {
       return 0x11;
@@ -973,7 +973,7 @@ int __fastcall ReadStats(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short * * 
     return 0;
 }
 
-void __fastcall PlrSaveSetSkillIfNonZero(uint32_t dwParam, D2UnitStrc * pUnit, eD2Skills eSkill, uint8_t nSkillLevel) {
+void __fastcall PlrSaveSetSkillIfNonZero(uint32_t dwUnused, D2UnitStrc * pUnit, eD2Skills eSkill, uint8_t nSkillLevel) {
     if (!nSkillLevel) {
       return;
     }
@@ -1019,7 +1019,7 @@ int __fastcall LoadHardSkills(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short
 }
 
 // 1.14d mac: 0020c9f2
-int __fastcall PlrSaveLoadItemsFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * ppItemList, uint8_t * nItemMode, uint32_t nFormat, uint32_t dwParam, int * pnLoadResult) {
+int __fastcall PlrSaveLoadItemsFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * ppItemList, uint8_t * nItemMode, uint32_t nFormat, uint32_t dwUnused, int * pnLoadResult) {
     uint8_t** ppReadPos = ppItemList; // steer-ok: generated form, kept as emitted (body pinned for x64 typing)
     uint8_t* pBufStart = *ppItemList;
     int nItemList = 0x0;
@@ -1044,7 +1044,7 @@ extern "C" void _ReadWriteBarrier(void);
 #define PLRSAVE2_COMPILER_BARRIER() __asm__ __volatile__("" ::: "memory")
 #endif
 
-// Deserializes the player's saved corpse(s) from the .d2s save stream during game/character load. ppCorpseList points at the current read cursor; validates the 'JM' (0x4D4A) corpse block header and a count <2 (at most one corpse). For each corpse: creates a UNIT_PLAYER unit of the loading player's class, clears CANBEATTACKED, binds the owning client, copies the char name, seeds it from the game seed, sets STATE_playerbody, links its inventory owner GUID to the player, then loads the corpse's items via PlrSaveLoadItemsFromBuffer. Registers an inventory notification and sends the 0x8E corpse-assign packet. Advances *ppCorpseList past the consumed bytes. Returns 0 on success or 0x15 on error; on error writes a granular error code (0x65-0x6A or the item-load error) into *pnParam when non-null.
+// Deserializes the player's saved corpse(s) from the .d2s save stream during game/character load. ppCorpseList points at the current read cursor; validates the 'JM' (0x4D4A) corpse block header and a count <2 (at most one corpse). For each corpse: creates a UNIT_PLAYER unit of the loading player's class, clears CANBEATTACKED, binds the owning client, copies the char name, seeds it from the game seed, sets STATE_playerbody, links its inventory owner GUID to the player, then loads the corpse's items via PlrSaveLoadItemsFromBuffer. Registers an inventory notification and sends the 0x8E corpse-assign packet. Advances *ppCorpseList past the consumed bytes. Returns 0 on success or 0x15 on error; on error writes a granular error code (0x65-0x6A or the item-load error) into *pnErrorCode when non-null.
 // @sourcefile .\PLAYER\PlrSave2.cpp
 // 1.14d mac: 0020ca5f
 int __fastcall PlrSaveLoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * ppCorpseList, uint8_t * pOwnerUnit, uint32_t dwFileVersion, int * pnErrorCode) {

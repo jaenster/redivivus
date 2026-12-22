@@ -101,7 +101,7 @@ BOOL __fastcall OperateFuncOpenStash(D2ObjectOperateFnArg * pOperation) {
     return 0;
 }
 
-// Server-side handler for player stash gold transactions. Validates the target unit (nUnitGUID) is a stash object (classId 0x10b) and both player and stash are in town. Dispatches on nParam: 0x12 = close stash interaction (clears interact info, calls ITEMMODE_CheckItemLevel); 0x13 = withdraw nGoldAmount from stash (UNITSTAT_goldbank) to inventory (UNITSTAT_gold), capped by inventory gold limit; 0x14 = deposit nGoldAmount from inventory to stash, capped by stash gold limit (partial deposit fills remaining space). Sends sound event 0x13 on inventory-full condition.
+// Server-side handler for player stash gold transactions. Validates the target unit (nUnitGUID) is a stash object (classId 0x10b) and both player and stash are in town. Dispatches on nStashAction: 0x12 = close stash interaction (clears interact info, calls ITEMMODE_CheckItemLevel); 0x13 = withdraw nGoldAmount from stash (UNITSTAT_goldbank) to inventory (UNITSTAT_gold), capped by inventory gold limit; 0x14 = deposit nGoldAmount from inventory to stash, capped by stash gold limit (partial deposit fills remaining space). Sends sound event 0x13 on inventory-full condition.
 static void __stdcall sGoldHandleStashGoldTransaction(int32_t nGoldAmount, ::SGAMEDATA * pGame, uint16_t nStashAction, D2UnitStrc * pUnit, uint32_t nUnitGUID) {
     int nCurrentGold;
     uint32_t nGoldLimit;
@@ -1354,7 +1354,7 @@ void __fastcall PlrTradeFreeTradeCopyInventory(::SGAMEDATA * pGame, D2UnitStrc *
 // 1.14d mac: 0020f927
 void __fastcall SendRemoveItemDisplayPacket0x92(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOtherUnit) {
     int32_t nOtherGUID;
-    uint8_t byUnk;
+    uint8_t byUnused;
     if (pUnit == pOtherUnit) {
       return;
     }
@@ -1413,7 +1413,7 @@ void __fastcall SendEventMsg(D2UnitStrc * pUnit, uint8_t nMessageType, char * sz
     sEventPacket.nPacketId = 'Z';
     sEventPacket.nMessageType = nMessageType;
     sEventPacket.nColor = '\0';
-    sEventPacket.nArg = 0;
+    sEventPacket.nMessageValue = 0;
     if (szName) {
       Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, szName, 0x7fffffff);
       sEventPacket.szName1[sizeof(sEventPacket.szName1) - 1] = 0;

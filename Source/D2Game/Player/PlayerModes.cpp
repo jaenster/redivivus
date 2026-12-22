@@ -157,7 +157,7 @@ void __fastcall PlrModesSetQueuedSkill(D2UnitStrc * pUnit, uint32_t eSkill) {
     }
 }
 
-int32_t __fastcall PlrModesModeCallbackDeathDead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+int32_t __fastcall PlrModesModeCallbackDeathDead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
     return 1;
 }
 
@@ -321,12 +321,12 @@ void __fastcall PlrModesSetIdleMode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
 }
 
 // 1.14d mac: 001fbe24
-int32_t __fastcall PlrModesModeCallbackDeathDead2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+int32_t __fastcall PlrModesModeCallbackDeathDead2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
     return 1;
 }
 
 // 1.14d mac: 001fbe2e
-int32_t __fastcall PlrModesModeCallbackNeutral(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+int32_t __fastcall PlrModesModeCallbackNeutral(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
     return 1;
 }
 
@@ -921,7 +921,7 @@ void __fastcall PlrModesStartModeWithTarget(::SGAMEDATA * pGame, D2UnitStrc * pU
 }
 
 // 1.14d mac: 001fd489
-int32_t __fastcall PlrModesModeCallbackGetHitCast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+int32_t __fastcall PlrModesModeCallbackGetHitCast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
     return 1;
 }
 
@@ -1394,14 +1394,14 @@ static void sPlrModesRegenMana(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001fdc25
-void __fastcall PlrModesRemoveExpiredStatLists(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall PlrModesRemoveExpiredStatLists(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
     D2Common::Stats::StatsEx::RemoveStatListAfterTimeout(pUnit, pGame->dwGameFrame);
 }
 
 // 1.14d mac: 001fdc48
-void __fastcall PlrModesPeriodicStatRegen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall PlrModesPeriodicStatRegen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
     bool bHpRegenOk;
-    GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 1, nArg1, nArg2);
+    GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 1, nEventKey, nEventData);
     BOOL bIsDead = UnitIsDead(pUnit);
     if (bIsDead) {
       return;
@@ -1556,7 +1556,7 @@ void __fastcall PlrModesMoveToLocation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     gaPlayerModeMoveFuncs[nIndex].pfnMoveToLocation(pGame, pUnit, nIndex, nX, nY);
 }
 
-// Initiates a targeted player animation/action mode by mode index. Looks up the target unit by (eUnitType, nUid), checks sPlrModesCanInterruptCurrentMode, cancels the current mode if interruptible or nParam!=0, clears queued skill and pending interact flags, then dispatches via gaPlayerModeMoveFuncs[nModeIndex*2+1]. Halts with an internal error if pGame is null or the mode function pointer is bad.
+// Initiates a targeted player animation/action mode by mode index. Looks up the target unit by (eUnitType, nUid), checks sPlrModesCanInterruptCurrentMode, cancels the current mode if interruptible or bSkipCancelAttempt!=0, clears queued skill and pending interact flags, then dispatches via gaPlayerModeMoveFuncs[nModeIndex*2+1]. Halts with an internal error if pGame is null or the mode function pointer is bad.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fc3e6
 void __fastcall StartModeID(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillStrc * pSkill, int32_t nModeIndex, eD2UnitType eUnitType, DWORD nUid, int32_t bSkipCancelAttempt) {
@@ -1596,7 +1596,7 @@ void __fastcall StartModeID(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillStrc
 }
 
 // 1.14d mac: 001fe71b
-void __fastcall HoverTextEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall HoverTextEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
     if (!pUnit) {
       return;
     }
@@ -1619,7 +1619,7 @@ void __fastcall HoverTextEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
 }
 
 // 1.14d mac: 001fe7a2
-void __fastcall PlrModesBroadcastAllyAndPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall PlrModesBroadcastAllyAndPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
     UNIT::Party::BroadcastAutomapAllyPartyInfo(pGame, pUnit);
     PlayerPets::SendAllyInfo(pGame, pUnit);
     GAME::Event::SetEvent(pGame, pUnit, 0xb, pGame->dwGameFrame + 30, 0, 0);
@@ -1665,7 +1665,7 @@ static D2_FORCEINLINE void PLRMODES_ClearPendingInteract(D2UnitStrc * pUnit) {
     }
 }
 
-int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
     UNIT::SUnit::GetTarget(pGame, pUnit);
     if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blaze)) {
       SKILLS::SkillSor::BlazePath(pGame, pUnit);
@@ -1834,7 +1834,7 @@ void __fastcall PlrModesDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nMo
 // Server-side handler invoked when a player's current animation mode finishes its sequence. For attack/cast/throw/sequence/skill modes it first runs weapon upkeep (PlrModesCheckWeaponQuantityAndDurability, PlrModesBreakZeroDurabilityWeapons). Then branches on the completed mode: Death -> PlrModesHandlePlayerDeath; non-KnockBack -> drop back to idle (PlrModesSetIdleMode); KnockBack -> if no item is on the cursor, decide via per-mode rules (anim-event timing, class-specific Skill1/Skill3 checks, queued sequence input) whether to stay or cancel the mode and move (PlrModesTryCancelModeAndMoveToLocation), then reset the anim mode/skill. Halts via Fog error if pGame is null or the change-mode fn pointer is bad. Side effects: weapon durability/quantity changes, anim-mode transitions.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fe070
-void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
     eD2Skills eSkillId;
     D2UnitStrc* pCursorItem_lcl;
     int nMoveResult;
@@ -1941,9 +1941,9 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return;
 }
 
-// Per-tick dispatcher for the player's current animation mode. Reads pUnit->eAnimMode, looks up the corresponding callback in gaPlayerModeCallbacks[], invokes it with (nArg1, nArg2), and calls PlrModesOnModeComplete if the callback returns 2 (mode finished).
+// Per-tick dispatcher for the player's current animation mode. Reads pUnit->eAnimMode, looks up the corresponding callback in gaPlayerModeCallbacks[], invokes it with (nEventKey, nEventData), and calls PlrModesOnModeComplete if the callback returns 2 (mode finished).
 // 1.14d mac: 001fe314
-void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData) {
     // Static local variables (originally global data)
     static pfnPlrModeProcess gaPlayerModeCallbacks[20] = {
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackDeathDead2,
@@ -1970,16 +1970,16 @@ void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
     int nAnimMode = GetAnimModeInline(pUnit);
     if (gaPlayerModeCallbacks[GetAnimModeInline(pUnit)]) {
-      if (gaPlayerModeCallbacks[nAnimMode](pGame, pUnit, nArg1, nArg2) == 2) {
-        PlrModesOnModeComplete(pGame, pUnit, nArg1, nArg2);
+      if (gaPlayerModeCallbacks[nAnimMode](pGame, pUnit, nEventKey, nEventData) == 2) {
+        PlrModesOnModeComplete(pGame, pUnit, nEventKey, nEventData);
       }
     }
 }
 
 // 1.14d mac: 001fe6d0
-void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2) {
+void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nEventKey, int32_t nEventData) {
     if (eTimerType <= UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN && GAME::Event::Dispatch::Player::pTimerMethods.fpFunctionExByType[eTimerType]) {
-      (*GAME::Event::Dispatch::Player::pTimerMethods.fpFunctionExByType[eTimerType])(pGame, pUnit, nArg1, nArg2);
+      (*GAME::Event::Dispatch::Player::pTimerMethods.fpFunctionExByType[eTimerType])(pGame, pUnit, nEventKey, nEventData);
     }
 }
 

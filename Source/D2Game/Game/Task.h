@@ -83,9 +83,9 @@ uint32_t __stdcall GetTimestamp();
 // Moves queued tasks from the existing slots into pSlot, then appends pSlot to the slot ring. avg = gnTaskQueueTailIndex / gnTaskQueueSlotCounter. For each slot on the gsTaskQueueListHead ring (walked along sSlotLink+4), under aTaskQueueCriticalSections[nSlotIndex] it steps along sTaskList a count derived from the slot's nTaskCount, avg and the remainder gnTaskQueueTailIndex % gnTaskQueueSlotCounter, and cuts the list there; outside the lock the cut-off nodes are merged into pSlot->sTaskList by timestamp. Finally links pSlot->sSlotLink into the ring at gsTaskQueueListHead+4; halts at line 0x78 if that link is NULL. Called by AllocTaskQueue (005649e2).
 // Provenance: asm 00564460..005645da.
 void __stdcall MoveTasksToSlotAndLinkSlot(struct D2TaskQueueSlotStrc * pSlot);
-// Scheduled-task callback that drives one game's server tick. Looks up+locks the game by token (pTaskNode->dwUserData), runs ServerGameLoop and FlushAllClientPackets, then either reschedules itself in the per-bucket task queue (nParam&0x1f) for the next tick, or — if the game is empty/expired (idle >300s or frame in the shutdown window) — disconnects all clients (0xB0 ConnectionTerminated + cleanup), destroys the game by token, and unlinks/frees its task node. Uses the task-queue critical sections; halts via Fog ErrorManager on queue-invariant violations.
+// Scheduled-task callback that drives one game's server tick. Looks up+locks the game by token (pTaskNode->dwUserData), runs ServerGameLoop and FlushAllClientPackets, then either reschedules itself in the per-bucket task queue (nQueueSlot&0x1f) for the next tick, or — if the game is empty/expired (idle >300s or frame in the shutdown window) — disconnects all clients (0xB0 ConnectionTerminated + cleanup), destroys the game by token, and unlinks/frees its task node. Uses the task-queue critical sections; halts via Fog ErrorManager on queue-invariant violations.
 // @sourcefile .\GAME\Task.cpp
-void __stdcall GameTickCallback(uint32_t nParam, struct D2TaskNodeStrc * pTaskNode);
+void __stdcall GameTickCallback(uint32_t nQueueSlot, struct D2TaskNodeStrc * pTaskNode);
 void __stdcall QueryPerformanceFrequencyBThunk();
 // @sourcefile .\GAME\Task.cpp
 void __stdcall FreeAllSlots();
@@ -100,7 +100,7 @@ BOOL __fastcall EnqueueGameTask(struct D2TaskNodeStrc * pTaskNode, uint32_t dwCa
 // Tail fragment that leaves the critical section for the specified task slot index.
 int32_t __fastcall DequeueReadyTask(uint32_t nSlotToken, struct D2TaskNodeStrc * * ppTaskOut);
 int __fastcall GetTimeUntilNextTask(uint32_t nQueueSlot);
-void __fastcall Dispatch(uint32_t nParam, struct D2TaskNodeStrc * pTaskNode);
+void __fastcall Dispatch(uint32_t nQueueSlot, struct D2TaskNodeStrc * pTaskNode);
 BOOL __fastcall CanSaveItem(struct D2UnitStrc * pItem);
 // Registers: pItem (ECX) is passed by the callers but not read.
 void __fastcall Unknown3(struct D2UnitStrc * pItem);

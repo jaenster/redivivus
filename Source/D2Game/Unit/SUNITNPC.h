@@ -33,7 +33,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UseMenuTmp {
     D2UseMenuTmp() = default;
     D2UseMenuTmp(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2UseMenuTmp(uint8_t a0, uint32_t a1, uint8_t a2, uint16_t a3) : byCmd(a0), dwGuid(a1), byMenuType(a2), wTail(a3) {}
+    D2UseMenuTmp(uint8_t byInitCmd, uint32_t dwInitGuid, uint8_t byInitMenuType, uint16_t wInitTail) : byCmd(byInitCmd), dwGuid(dwInitGuid), byMenuType(byInitMenuType), wTail(wInitTail) {}
 
     /* 0x00 */ uint8_t byCmd;
     /* 0x01 */ uint32_t dwGuid;
@@ -55,10 +55,10 @@ void __fastcall InitNpcInventory(::SGAMEDATA * pGame, int32_t nNpcClassId, struc
 void __fastcall RepairItem(::SGAMEDATA * pGame, struct D2UnitStrc * pItem, struct D2UnitStrc * pPlayer);
 void __fastcall RepairAllItemCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pItem, struct D2UnitStrc * pUnit);
 // @sourcefile .\UNIT\SUNITNPC.CPP
-void __fastcall SetItemForNpc(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, ::SGAMEDATA * pGame, int32_t bVendorItem, uint32_t dwParam);
+void __fastcall SetItemForNpc(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, ::SGAMEDATA * pGame, int32_t bVendorItem, uint32_t dwUnused);
 // Generates a single restocked NPC vendor item of a requested item code and stores it into the NPC's store inventory. Resolves the base item code, then on Nightmare/Hell difficulty (and high enough item level) may upgrade the code toward the item's uber/ultra/nightmare/hell upgrade variants via weighted RANDOM rolls against the NPC seed. Repeatedly calls CreateFromTemplate until the generated item matches the target code and is not a 'Cracked' low-quality item (rejected items are deleted). On success picks the item's store page, attaches it to the NPC inventory grid via ItemToInventory (falling back to the MERC page), or adds it to the NPC proxy if it doesn't fit. Returns the created item unit or NULL. Halts on null game/unit. Server-side D2Common SUnitNpc.
 // @sourcefile .\UNIT\SUNITNPC.CPP
-// Stack-slot reuse: the low byte of the nParam2 slot holds eStorePage (ItemTypes storepage of the created item, 00576571); then the whole slot holds pCreatedItem->nUnitGUID (005765ea), passed as the item GUID to ItemToInventory.
+// Stack-slot reuse: the low byte of the eQuality slot holds eStorePage (ItemTypes storepage of the created item, 00576571); then the whole slot holds pCreatedItem->nUnitGUID (005765ea), passed as the item GUID to ItemToInventory.
 struct D2UnitStrc * __fastcall GenerateNpcItems(struct D2UnitStrc * pUnit, uint32_t dwItemCode, ::SGAMEDATA * pGame, int32_t bIsVendorItem, eD2ItemQuality eQuality, uint32_t nItemLevel, int32_t nPlayerLevel);
 void __fastcall RefreshNpcItem(struct D2UnitStrc * pPlayerUnit, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, ::SGAMEDATA * pGame, int32_t bQueueDelete);
 void __fastcall RemoveStoreItem(struct D2UnitStrc * pNpc, struct D2UnitStrc * pItem, ::SGAMEDATA * pGame, int32_t bQueueDelete);
@@ -107,9 +107,9 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct
 BOOL __fastcall HandleBuyConfirmation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nNpcGUID, uint32_t nItemGUID, int32_t nClientGUID, uint16_t nBuyMode, int32_t nCursorItemGUID, uint32_t bStackBuy);
 // @sourcefile .\UNIT\SUNITNPC.CPP
 void __fastcall CheckAndProcessMercHire(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nNpcGUID, uint16_t nMercNameId);
-// Server-side NPC item-repair transaction handler (SUNITNPC.CPP). Validates that the interacted unit is a repair-capable smith NPC (classId 0x9A/0xB2/0xFD/0x101/0x1FF) and that the player is gambling/interacting. If nParam high bit set, performs a repair-all (CalcRepairAllCost); otherwise repairs the single item with nItemGUID: checks it is repairable, not a full stack/throwable/ethereal, computes per-durability cost (CalculateTransactionCost), verifies the player can afford it, then partially restores durability (SetUnitStat UNITSTAT_durability) and sends 0x3E item-stat update. In all paths replies to the client with NET 0x2A NpcTransaction carrying a result code (2=ok, 9=fail, 0xC=cannot afford), the player's gold, and a cost/error. Halts if pGame is null.
+// Server-side NPC item-repair transaction handler (SUNITNPC.CPP). Validates that the interacted unit is a repair-capable smith NPC (classId 0x9A/0xB2/0xFD/0x101/0x1FF) and that the player is gambling/interacting. If nRepairFlags high bit set, performs a repair-all (CalcRepairAllCost); otherwise repairs the single item with nItemGUID: checks it is repairable, not a full stack/throwable/ethereal, computes per-durability cost (CalculateTransactionCost), verifies the player can afford it, then partially restores durability (SetUnitStat UNITSTAT_durability) and sends 0x3E item-stat update. In all paths replies to the client with NET 0x2A NpcTransaction carrying a result code (2=ok, 9=fail, 0xC=cannot afford), the player's gold, and a cost/error. Halts if pGame is null.
 // @sourcefile .\UNIT\SUNITNPC.CPP
-int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nNpcGUID, DWORD nItemGUID, uint32_t dwParam, uint32_t nRepairFlags);
+int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nNpcGUID, DWORD nItemGUID, uint32_t dwUnused, uint32_t nRepairFlags);
 // Server-side NPC identify-all handler (Deckard Cain). Validates the player is interacting with the given NPC GUID (Cain/act-equivalents) and that unidentified items exist; if the Search-for-Cain quest is incomplete it charges 100 gold per unidentified item. Walks the player inventory (INVENTORY/CUBE pages) and calls ITEMMODE_ProcessItemSell to identify each unidentified item, then sends NET_D2GS_SERVER_Send_0x2A NpcTransaction result (code 9=no items/not-found, 3=success, 0xC=cannot afford) with the player gold to the client.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 void __fastcall HandleIdentify(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nNpcGUID);
@@ -141,7 +141,7 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer
 // Validates that a player-NPC trade interaction is permitted before opening a trade/gamble screen. Registers the player interaction on the NPC. For gamble mode (nNpcDataIdx==0): verifies the item exists in the player's personal NPC inventory node. Otherwise requires the item to be identified. Returns TRUE on success, FALSE on failure.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 BOOL __fastcall OpenTradeScreen(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pNpc, struct D2UnitStrc * pItem, int32_t nNpcDataIdx);
-// Handles a player trade action with an NPC (buy/repair). Looks up the NPC's game proxy, marks it active, processes the NPC action, then conditionally resets the proxy and triggers item repair (single item if nParam!=0, all items if nParam==0) for repairable NPC types. Refreshes inventory after repair. Skips class IDs 0x96, 0xC6, and 0x203 (non-repairing NPCs).
+// Handles a player trade action with an NPC (buy/repair). Looks up the NPC's game proxy, marks it active, processes the NPC action, then conditionally resets the proxy and triggers item repair (single item if nMode!=0, all items if nMode==0) for repairable NPC types. Refreshes inventory after repair. Skips class IDs 0x96, 0xC6, and 0x203 (non-repairing NPCs).
 void __fastcall HandleTradeAction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pNpc, struct D2ClientStrc * pClient, int32_t nMode);
 // Handle NPC sell transaction - transfer item from NPC to player inventory with cost calculation
 // @sourcefile .\UNIT\SUNITNPC.CPP

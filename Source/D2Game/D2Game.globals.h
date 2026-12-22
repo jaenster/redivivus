@@ -28,7 +28,7 @@ typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, D2UnitStrc 
 typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, D2UnitStrc * pTargetUnit);
 typedef void (__fastcall *fpD2ShrineTableHandler)(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines);
 typedef void (__fastcall *fpTimerFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
-typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nArg1, int nArg2);
+typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nEventKey, int nEventData);
 
 // Full type definitions (used by value in globals)
 #ifndef D2_DEFINED_D2TimerTypeMethodsExStrc

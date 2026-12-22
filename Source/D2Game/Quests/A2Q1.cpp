@@ -311,7 +311,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
     return 0;
 }
 
-// A2Q1: per-player reward grant when Radament dies. Run via IteratePlayerOrMonsterUnits over all players; only credits players in (or adjacent to) the room where Radament was killed (pRadamentRoom stored in A1Q1-aliased quest GUID slot). If the player has not already Completed nor has RewardAwaits, transitions: SetQuestState JustCompleted (0xd) -> RewardAwaits (1) -> Step0x05 (book-not-yet-read marker), pushes quest info to the unit, then propagates the same reward to every party member via SetRadamentRewardOnPartyMember. local_8 = "player was near the kill".
+// A2Q1: per-player reward grant when Radament dies. Run via IteratePlayerOrMonsterUnits over all players; only credits players in (or adjacent to) the room where Radament was killed (pRadamentRoom stored in A1Q1-aliased quest GUID slot). If the player has not already Completed nor has RewardAwaits, transitions: SetQuestState JustCompleted (0xd) -> RewardAwaits (1) -> Step0x05 (book-not-yet-read marker), pushes quest info to the unit, then propagates the same reward to every party member via SetRadamentRewardOnPartyMember. the flag = "player was near the kill".
 // 1.14d mac: 0022b7b4
 BOOL __fastcall CheckRadamentKillAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     uint16_t nPartyId;

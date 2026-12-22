@@ -143,7 +143,7 @@ void __fastcall RemoveFromList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitSt
     D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree, ".\\UNIT\\PlayerList.cpp", 0x97);
 }
 
-// Updates the relationship flags between pUnit and pTargetUnit in pUnit's player list, then sends packet 0x8C (RelationshipUpdate) to pTargetUnit's client. dwFlagMask selects which relationship bits to modify; nParam=0 clears them, non-zero sets them. No-op if the two units are the same or no list entry exists for pTargetUnit.
+// Updates the relationship flags between pUnit and pTargetUnit in pUnit's player list, then sends packet 0x8C (RelationshipUpdate) to pTargetUnit's client. dwFlagMask selects which relationship bits to modify; bSet=0 clears them, non-zero sets them. No-op if the two units are the same or no list entry exists for pTargetUnit.
 // 1.14d mac: 002775cb
 void __fastcall SendRelationshipStatus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, uint32_t dwFlagMask, int32_t bSet) {
     D2UnitPlayerListStrc* pListEntry;

@@ -239,7 +239,7 @@ struct D2CoordStrc {
     D2CoordStrc() = default;
     D2CoordStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2CoordStrc(int a0, int a1) : nX(a0), nY(a1) {}
+    D2CoordStrc(int nInitX, int nInitY) : nX(nInitX), nY(nInitY) {}
 
     /* 0x00 */ int nX;
     /* 0x04 */ int nY;

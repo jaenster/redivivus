@@ -148,12 +148,12 @@ void __fastcall InitFuncGidbinn(struct D2ObjectInitFnArg * pInitArg);
 // A3Q3 Gidbinn object operate fn (OperateFn 31, The Blade of the Old Religion). Fires when the object's victim is null/dead and the attacker's quest is not completed nor at steps 7/8: bumps the state flag 0->1, schedules the object's open event, sets the pending flag and on first use installs the QuestUpdate timer.
 // Slot from objects.txt OperateFn 31.
 BOOL __fastcall OperateFuncActivateGidbinn(struct D2ObjectOperateFnArg * pOperation);
-// A3Q3 "Khalim's Will" — accessor: returns the recorded serpent-killer/spawn GUID into *pnParam
+// A3Q3 "Khalim's Will" — accessor: returns the recorded serpent-killer/spawn GUID into *pnPlayerGUID
 // (and true) when the quest is in real play and the relevant flag is set; else false. Read-only.
 bool __fastcall GetSerpentKillerGUID(::SGAMEDATA * pGame, int * pnPlayerGUID);
 void __fastcall Unknown1(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
 // A3Q3 "Khalim's Will" — accessor: when the serpent/orb-object "pending" flag (bAltarCanBeActivated) is set,
-// returns its location (nAltarX) and GUID into pdwParam[0..1] and 1; else 0. Read-only.
+// returns its location (nAltarX) and GUID into pdwOut[0..1] and 1; else 0. Read-only.
 BOOL __fastcall GetSerpentLocation(::SGAMEDATA * pGame, uint32_t * pdwOut);
 // A3Q3 "Khalim's Will" — activates the serpent/orb object: clears its pending flag, finds the stored
 // object unit, flags it for update and schedules its open event, then marks it activated (state 2).

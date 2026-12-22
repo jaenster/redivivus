@@ -311,7 +311,7 @@ static inline void PlayerSpendStatPointsOnDexterity(D2UnitStrc * pUnit, int32_t 
     }
 }
 
-// Spends nParam stat points into Vitality: decrements statpts by nParam, adds nParam to vitality, adds LifePerVitality*nParam*64 to maxhp (and to current HP if nParam>0, capped at maxhp), and adds StaminaPerVitality*nParam*64 to maxstamina (and stamina if nParam>0, capped). Uses CharStats.txt per-vitality multipliers.
+// Spends nPoints stat points into Vitality: decrements statpts by nPoints, adds nPoints to vitality, adds LifePerVitality*nPoints*64 to maxhp (and to current HP if nPoints>0, capped at maxhp), and adds StaminaPerVitality*nPoints*64 to maxstamina (and stamina if nPoints>0, capped). Uses CharStats.txt per-vitality multipliers.
 // 1.14d mac: 001fb387
 static void sPlayerAddVitalityStatPoints(int32_t nPoints, D2UnitStrc * pUnit) {
     if (!(nPoints && pUnit)) {
@@ -649,34 +649,34 @@ static inline void AppendMessage(D2UnitStrc * pUnit, D2SUnitMsgStrc * pMsg) {
 
 // @sourcefile .\UNIT\SUnitMsg.cpp
 // 1.14d mac: 00284d1a
-void __fastcall QueueUseSkillOnTarget(D2UnitStrc * pUnit, int32_t nSkillId, uint8_t byArg1, uint8_t byArg2, uint32_t dwTargetGUID, uint8_t bParam)
+void __fastcall QueueUseSkillOnTarget(D2UnitStrc * pUnit, int32_t nSkillId, uint8_t nSkillLevel, uint8_t nTargetType, uint32_t dwTargetGUID, uint8_t byUnused)
 {
     D2PoolManagerStrc* pSyncPool = !pUnit ? nullptr : pUnit->pMemory;
 
     D2SUnitMsgStrc* pMsg = (D2SUnitMsgStrc*)D2_ALLOC_POOL_AT(pSyncPool, offsetof(D2SUnitMsgStrc, uArgs) + sizeof(D2SUnitMsg99Strc), ".\\UNIT\\SUnitMsg.cpp", 0x284);
-    pMsg->uArgs.s99.nSkillLevel = byArg1;
-    pMsg->uArgs.s99.nTargetType = byArg2;
+    pMsg->uArgs.s99.nSkillLevel = nSkillLevel;
+    pMsg->uArgs.s99.nTargetType = nTargetType;
     pMsg->nOpcode = 0x99;
     pMsg->pNext = 0;
     pMsg->uArgs.s99.nSkillId = nSkillId;
     pMsg->uArgs.s99.dwTargetGUID = dwTargetGUID;
-    pMsg->uArgs.s99.field_0x8 = bParam;
+    pMsg->uArgs.s99.field_0x8 = byUnused;
     AppendMessage(pUnit, pMsg);
 }
 
 // @sourcefile .\UNIT\SUnitMsg.cpp
 // 1.14d mac: 00284dd4
-void __fastcall QueueUseSkillOnPoint(D2UnitStrc * pUnit, int32_t nSkillId, uint8_t byArg1, uint16_t wArg2, uint16_t wTargetY, uint8_t bParam) {
+void __fastcall QueueUseSkillOnPoint(D2UnitStrc * pUnit, int32_t nSkillId, uint8_t nSkillLevel, uint16_t wTargetX, uint16_t wTargetY, uint8_t byUnused) {
     D2PoolManagerStrc* pAllocPool = !pUnit ? nullptr : pUnit->pMemory;
 
     D2SUnitMsgStrc* pMsg = (D2SUnitMsgStrc*)D2_ALLOC_POOL_AT(pAllocPool, offsetof(D2SUnitMsgStrc, uArgs) + sizeof(D2SUnitMsg9AStrc), ".\\UNIT\\SUnitMsg.cpp", 0x29b);
-    pMsg->uArgs.s9A.nSkillLevel = byArg1;
-    pMsg->uArgs.s9A.nTargetX = wArg2;
+    pMsg->uArgs.s9A.nSkillLevel = nSkillLevel;
+    pMsg->uArgs.s9A.nTargetX = wTargetX;
     pMsg->nOpcode = 0x9a;
     pMsg->pNext = 0;
     pMsg->uArgs.s9A.nSkillId = nSkillId;
     pMsg->uArgs.s9A.nTargetY = wTargetY;
-    pMsg->uArgs.s9A.field_0x8 = bParam;
+    pMsg->uArgs.s9A.field_0x8 = byUnused;
     AppendMessage(pUnit, pMsg);
 }
 
@@ -711,7 +711,7 @@ void __fastcall QueueUnitStat(D2UnitStrc * pUnit, uint16_t eUnitStat, uint32_t d
     AppendMessage(pUnit, pMsg);
 }
 
-// Allocates a 0x18-byte D2SUnitMsgStrc with packet id 0xA1 (stat change notification) and enqueues it on pUnit's message list only if nOldValue != nNewValue. Payload: unit GUID, nParam (1B), old value (4B), new value (4B). Asserts nParam <= 0xFE. Marks unit dirty via RoomLinkUnitToUpdateList.
+// Allocates a 0x18-byte D2SUnitMsgStrc with packet id 0xA1 (stat change notification) and enqueues it on pUnit's message list only if nOldValue != nNewValue. Payload: unit GUID, nStatId (1B), old value (4B), new value (4B). Asserts nStatId <= 0xFE. Marks unit dirty via RoomLinkUnitToUpdateList.
 // @sourcefile .\UNIT\SUnitMsg.cpp
 void __fastcall QueueUnitStatChange(D2UnitStrc * pUnit, uint16_t nStatId, int32_t nOldValue, int32_t nNewValue) {
     D2PoolManagerStrc* pMemory;
@@ -757,21 +757,21 @@ void __fastcall QueueUnitLifePercent(D2UnitStrc * pUnit, uint8_t nHpPercent128) 
     AppendMessage(pUnit, pMsg);
 }
 
-// Allocates one 0x28-byte D2SUnitMsgStrc from pUnit->pMemory with packet id 0xA3 (unit message) and enqueues it on pUnit's message list (pMsgFirst/pMsgLast, +0xEC/+0xF0). First block carries wArg1/wArg2/byParam and the source unit's type+GUID; second block carries dwParam1/dwParam2 and the target unit (pTarget) type+GUID, or GUID -1 when pTarget is NULL. Marks pUnit dirty via RoomLinkUnitToUpdateList.
+// Allocates one 0x28-byte D2SUnitMsgStrc from pUnit->pMemory with packet id 0xA3 (unit message) and enqueues it on pUnit's message list (pMsgFirst/pMsgLast, +0xEC/+0xF0). First block carries nSkillId/nSkillLevel/nProgressParam and the source unit's type+GUID; second block carries dwTargetX/dwTargetY and the target unit (pTarget) type+GUID, or GUID -1 when pTarget is NULL. Marks pUnit dirty via RoomLinkUnitToUpdateList.
 // @sourcefile .\UNIT\SUnitMsg.cpp
 // 1.14d mac: 00284fa1
-void __fastcall SendUnitMessagePacket(D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint16_t wArg1, uint16_t wArg2, uint32_t dwParam1, uint32_t dwParam2, uint8_t byParam) {
+void __fastcall SendUnitMessagePacket(D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint16_t nSkillId, uint16_t nSkillLevel, uint32_t dwTargetX, uint32_t dwTargetY, uint8_t nProgressParam) {
     D2SUnitMsgStrc* pMsg = D2_NEW_POOL_AT(!pUnit ? nullptr : pUnit->pMemory, D2SUnitMsgStrc, ".\\UNIT\\SUnitMsg.cpp", 0x2ea);
     memset(pMsg, 0, sizeof(*pMsg));
     pMsg->pNext = nullptr;
     pMsg->nOpcode = 0xa3;
-    pMsg->uArgs.sA3.nProgressParam = byParam;
-    pMsg->uArgs.sA3.nSkillId = wArg1;
-    pMsg->uArgs.sA3.nSkillLevel = wArg2;
+    pMsg->uArgs.sA3.nProgressParam = nProgressParam;
+    pMsg->uArgs.sA3.nSkillId = nSkillId;
+    pMsg->uArgs.sA3.nSkillLevel = nSkillLevel;
     pMsg->uArgs.sA3.eUnitType = D2Common::Units::GetTypeInline(pUnit);
     pMsg->uArgs.sA3.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
-    pMsg->uArgs.sA3.dwParam1 = dwParam1;
-    pMsg->uArgs.sA3.dwParam2 = dwParam2;
+    pMsg->uArgs.sA3.dwTargetX = dwTargetX;
+    pMsg->uArgs.sA3.dwTargetY = dwTargetY;
     if (pTarget) {
       pMsg->uArgs.sA3.eTargetType = D2Common::Units::GetTypeInline(pTarget);
       pMsg->uArgs.sA3.nTargetGUID = D2Common::Units::GetGUIDInline(pTarget);
@@ -845,7 +845,7 @@ void __fastcall UnitQueuePacketSend(D2UnitStrc * pUnit, D2ClientStrc * pClient) 
     uint32_t dwAttackerGUID;
     uint8_t nSkillSlot;
     int32_t nCastDirection;
-    uint8_t byArg;
+    uint8_t nTargetType;
     uint16_t targetX;
     uint32_t dwTemp;
     int32_t nPacketIdModifier;
@@ -859,10 +859,10 @@ void __fastcall UnitQueuePacketSend(D2UnitStrc * pUnit, D2ClientStrc * pClient) 
         wTargetGUIDLo = pMsg->uArgs.s99.nSkillId;
         nPacketIdModifier = 1;
         dwTemp = pMsg->uArgs.s99.dwTargetGUID;
-        byArg = pMsg->uArgs.s99.nTargetType;
+        nTargetType = pMsg->uArgs.s99.nTargetType;
         _byAttackerType = D2Common::Units::GetGUID(pUnit);
         ePacketUnitType = D2Common::Units::GetType(pUnit);
-        GAME::SCmd::SendUnitCastSkillTarget0x4DUnitCastSkillXY(pClient, (uint8_t)ePacketUnitType, _byAttackerType, byArg, dwTemp, wTargetGUIDLo, wTargetGUIDHi, pMsg->uArgs.s99.nSkillLevel, nPacketIdModifier);
+        GAME::SCmd::SendUnitCastSkillTarget0x4DUnitCastSkillXY(pClient, (uint8_t)ePacketUnitType, _byAttackerType, nTargetType, dwTemp, wTargetGUIDLo, wTargetGUIDHi, pMsg->uArgs.s99.nSkillLevel, nPacketIdModifier);
         break;
         case 0x9a:
           wTargetGUIDHi = (uint16_t)pMsg->uArgs.s9A.field_0x8;
@@ -881,7 +881,7 @@ void __fastcall UnitQueuePacketSend(D2UnitStrc * pUnit, D2ClientStrc * pClient) 
           GAME::SCmd::SendPreloadMonster(pClient, pMsg->uArgs.sA4.nClassId);
         break;
         case 0xa3:
-          GAME::SCmd::SendProgressiveSkill(pClient, pMsg->uArgs.sA3.nProgressParam, pMsg->uArgs.sA3.nSkillId, pMsg->uArgs.sA3.nSkillLevel, pMsg->uArgs.sA3.eUnitType, pMsg->uArgs.sA3.nUnitGUID, pMsg->uArgs.sA3.eTargetType, pMsg->uArgs.sA3.nTargetGUID, pMsg->uArgs.sA3.dwParam1, pMsg->uArgs.sA3.dwParam2);
+          GAME::SCmd::SendProgressiveSkill(pClient, pMsg->uArgs.sA3.nProgressParam, pMsg->uArgs.sA3.nSkillId, pMsg->uArgs.sA3.nSkillLevel, pMsg->uArgs.sA3.eUnitType, pMsg->uArgs.sA3.nUnitGUID, pMsg->uArgs.sA3.eTargetType, pMsg->uArgs.sA3.nTargetGUID, pMsg->uArgs.sA3.dwTargetX, pMsg->uArgs.sA3.dwTargetY);
         break;
         case 0xab:
           dwTmp = D2Common::Units::CheckFlags(pUnit, UNITFLAG_UPGRLIFENHITCLASS);

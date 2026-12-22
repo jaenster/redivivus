@@ -47,7 +47,7 @@ uint8_t __fastcall IsSevenTombsAtState1(::SGAMEDATA * pGame) {
     return '\0';
 }
 
-// Q14 predicate: returns false (0) whenever The Seven Tombs is introduced (the inner test is a decompiler tautology bVar1||!bVar1). Effectively: true (1) only if quest data missing or not introduced. Used as a "not active yet" gate.
+// Q14 predicate: returns false (0) whenever The Seven Tombs is introduced (the inner test is a decompiler tautology x||!x). Effectively: true (1) only if quest data missing or not introduced. Used as a "not active yet" gate.
 bool __fastcall IsSevenTombsProgressed(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (pQuestData && pQuestData->bIsNotIntroduction != '\0' && (pQuestData->nStateFlag == 1 || !pQuestData->nStateFlag)) {
@@ -113,7 +113,7 @@ bool __fastcall IsSevenTombsLessThanState4(::SGAMEDATA * pGame) {
     return true;
 }
 
-// Q14: compute Tyrael's post-Duriel spawn coordinates. Only if the portal-spawn-in-progress flag is set: picks a spot in Lut Gholein (LEVEL_LutGholein) near object class 0xc, finds free WARP-collision coords, writes x/y into pPoint and the room into *pdwParam. Returns 1 on success, 0 otherwise.
+// Q14: compute Tyrael's post-Duriel spawn coordinates. Only if the portal-spawn-in-progress flag is set: picks a spot in Lut Gholein (LEVEL_LutGholein) near object class 0xc, finds free WARP-collision coords, writes x/y into pPoint and the room into *pPoint. Returns 1 on success, 0 otherwise.
 // 1.14d mac: 0022a491
 BOOL __fastcall GetTyraelSpawnCoords(::SGAMEDATA * pGame, POINT * pPoint, D2RoomStrc * * ppSpawnRoom) {
     LONG nSpawnY;
@@ -138,7 +138,7 @@ BOOL __fastcall GetTyraelSpawnCoords(::SGAMEDATA * pGame, POINT * pPoint, D2Room
     return 0;
 }
 
-// Q14: set/clear the Izual(Tyrael) placement flag in A2Q6 data, only while the quest is introduced and bStaffInserted unset. cParam==0 -> mark located (bIzualLocationSet=1) and set pIzualUnit sentinel (8 single-player / 9 multiplayer); cParam!=0 -> clear bIzualLocationSet. No quest-record state change.
+// Q14: set/clear the Izual(Tyrael) placement flag in A2Q6 data, only while the quest is introduced and bStaffInserted unset. bClear==0 -> mark located (bIzualLocationSet=1) and set pIzualUnit sentinel (8 single-player / 9 multiplayer); bClear!=0 -> clear bIzualLocationSet. No quest-record state change.
 // 1.14d mac: 0022a556
 void __fastcall SetTyraelState(D2QuestDataStrc * pQuestData, char bClear) {
     D2QuestDataStrc* pA4Q1Data = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheSevenTombs);

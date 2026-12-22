@@ -213,7 +213,7 @@ void __fastcall MoveToLocationWithTimeout(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // @sourcefile .\PLAYER\Player.cpp
 // 1.14d mac: 001f763d
-static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t nParam, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t bAutoPlace, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     int32_t nErrorLine;
     if (!pUnit2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
@@ -227,7 +227,7 @@ static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t nPa
 
       D2Common::ITEMS::Items::SetItemDataPage(pUnit2, INVPAGE_INVENTORY);
       nErrorLine = UnitGetId(pUnit2);
-      bItemPlaced = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, nErrorLine, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2), nParam, 1, 0);
+      bItemPlaced = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, nErrorLine, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2), bAutoPlace, 1, 0);
       return (uint32_t)(bItemPlaced != 0);
     }
 }
@@ -312,7 +312,7 @@ static D2UnitStrc * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t 
     return pCreatedItem;
 }
 
-// Server-side: grants a class's starting equipment loop from a starter-item template entry (pnParam: item code, body-loc, count byte at +5). For each of count copies it creates the item (PLAYER_CreateRewardItemFromTemplate), flags it ITEMFLAG_BEGINNER and sets its body-loc. Beltable items go to the belt (TryPlaceInBelt, fallback to inventory). Non-beltable: if a body-loc is set it equips (sEquipItemToBodyLoc, fallback inventory) else places in inventory; then seeds durability (or quantity 250 / charges 100 for bow-quiver ammo). Used during new-character creation. No return value.
+// Server-side: grants a class's starting equipment loop from a starter-item template entry (pCharItem: item code, body-loc, count byte at +5). For each of count copies it creates the item (PLAYER_CreateRewardItemFromTemplate), flags it ITEMFLAG_BEGINNER and sets its body-loc. Beltable items go to the belt (TryPlaceInBelt, fallback to inventory). Non-beltable: if a body-loc is set it equips (sEquipItemToBodyLoc, fallback inventory) else places in inventory; then seeds durability (or quantity 250 / charges 100 for bow-quiver ammo). Used during new-character creation. No return value.
 // 1.14d mac: 001f71c6
 void __fastcall CreateStarterItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CharStatsTxt * pCharStatsTxt, int32_t nItemIndex, D2CharItemStrc * pCharItem) {
     int32_t nItemTxtLine;
@@ -1054,7 +1054,7 @@ D2UnitStrc * __fastcall GetActiveWeaponForSkill(D2UnitStrc * pUnit) {
     return pEquippedWeapon;
 }
 
-// Recalculates active stat-list flags for dual-wield weapon slots on pUnit. If nParam is non-zero, deactivates stat lists for currently equipped and primary weapons (cleanup pass). Then, if the unit can dual-wield, activates the correct weapon's stat list based on the active-weapon-for-skill selection: primary-only, swap-only, or the dual-wield split. Uses SetItemStatActive(1=active, 0=inactive).
+// Recalculates active stat-list flags for dual-wield weapon slots on pUnit. If bResetWeaponStats is non-zero, deactivates stat lists for currently equipped and primary weapons (cleanup pass). Then, if the unit can dual-wield, activates the correct weapon's stat list based on the active-weapon-for-skill selection: primary-only, swap-only, or the dual-wield split. Uses SetItemStatActive(1=active, 0=inactive).
 // 1.14d mac: 001f89d4
 void __fastcall EquipmentRecalcDualWieldWeaponStats(D2UnitStrc * pUnit, int32_t bResetWeaponStats) {
     D2UnitStrc* pEquippedWeapon;

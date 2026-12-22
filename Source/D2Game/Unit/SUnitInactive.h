@@ -143,7 +143,7 @@ namespace D2Game::UNIT::SUnitInactive {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-// Returns 1 if a monster of class nParam is dead at the given subtile coordinates. First searches live units in the best nearby room for mode-0/death state; then searches the inactive monster record list (flag bit 2 = dead) for the coordinate bucket. Returns 0 if not found. Halts on null pGame/pRoom or zero coordinates.
+// Returns 1 if a monster of class nClassId is dead at the given subtile coordinates. First searches live units in the best nearby room for mode-0/death state; then searches the inactive monster record list (flag bit 2 = dead) for the coordinate bucket. Returns 0 if not found. Halts on null pGame/pRoom or zero coordinates.
 BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId);
 // @sourcefile .\UNIT\SUnitInactive.cpp
 void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct);

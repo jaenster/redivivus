@@ -30,14 +30,14 @@ namespace D2Game::PLAYER::PlayerModes {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-int32_t __fastcall PlrModesModeCallbackDeathDead(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+int32_t __fastcall PlrModesModeCallbackDeathDead(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
 int32_t __fastcall PlrModesHasAnimEventLastOrComing5Frames(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Attempts to cancel current player mode and initiate movement to a target location. Validates unit state, checks for blocking modes, and dispatches path-finding for the move.
 // @sourcefile .\PLAYER\PlrModes.cpp
 int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int nModeIndex, int bCheckInterrupt, struct D2SkillStrc * pSkill);
 void __fastcall PlrModesSetIdleMode(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nMode, int32_t nX, int32_t nY);
-int32_t __fastcall PlrModesModeCallbackDeathDead2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-int32_t __fastcall PlrModesModeCallbackNeutral(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+int32_t __fastcall PlrModesModeCallbackDeathDead2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
+int32_t __fastcall PlrModesModeCallbackNeutral(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
 void __fastcall PlrModesSetTargetAndStartPath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nModeIndex, struct D2UnitStrc * pTargetUnit);
 void __fastcall PlrModesSetMoveTargetPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2PlayerAnimMode eMode, int32_t nPosX, int32_t nPosY);
 void __fastcall ServerUnitGoldAmmountForDeadBody(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pDeadBody, uint32_t nGoldAmmount, uint32_t nGoldPileCount);
@@ -49,7 +49,7 @@ void __fastcall PlrModesPickupCorpse(::SGAMEDATA * pGame, struct D2UnitStrc * pU
 // @sourcefile .\PLAYER\PlrModes.cpp
 void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nModeIndex, int32_t nPosX, int32_t nPosY);
 void __fastcall PlrModesStartModeWithTarget(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY);
-int32_t __fastcall PlrModesModeCallbackGetHitCast(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+int32_t __fastcall PlrModesModeCallbackGetHitCast(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
 void __fastcall PlrModesChangeAnimModeAndResetSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY);
 void __fastcall PlrModesStartCastAtPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY);
 void __fastcall PlrModesStartCastAtEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nAnimMode, struct D2UnitStrc * pTargetUnit);
@@ -60,28 +60,28 @@ void __fastcall PlrModesCheckWeaponQuantityAndDurability(::SGAMEDATA * pGame, st
 void __fastcall PlrModesBreakZeroDurabilityWeapons(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 int32_t __fastcall PlrModesModeCallbackAttackSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nModeArg, int32_t nSeqFrame);
 uint8_t __fastcall PlrModesGetHpPercent128(struct D2UnitStrc * pUnit);
-void __fastcall PlrModesRemoveExpiredStatLists(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-void __fastcall PlrModesPeriodicStatRegen(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+void __fastcall PlrModesRemoveExpiredStatLists(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
+void __fastcall PlrModesPeriodicStatRegen(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
 // Flushes all pending per-unit network state to a single client after a mode change. Sends ReassignPlayer if the unit is warping or is a remote player. If bSendItems is set, sends updated inventory items (0x9C packet) plus two equipped-item-recalc packets (0x47, 0x48). Dispatches the mode-change net message if DOUPDATE is flagged. Then drains the unit's packet queue, sends pending sound/hover-text/life-class/state/overlay packets, and fires attribute-update callbacks for velocity, attack-rate, level, strength, and dexterity stats that changed.
 void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient, BOOL bSendItems);
 // Server-side player movement dispatcher. Checks whether the player's current mode can be interrupted (sPlrModesCanInterruptCurrentMode); if so, optionally cancels it (PlrModesTryCancelModeAndMoveToLocation), sets the active skill, then invokes the mode-specific move function from gaPlayerModeMoveFuncs[nIndex*2]. Halts on null game or invalid function pointer.
 void __fastcall PlrModesMoveToLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, int32_t nIndex, int32_t nX, int32_t nY, int32_t bSkipCancelAttempt);
-// Initiates a targeted player animation/action mode by mode index. Looks up the target unit by (eUnitType, nUid), checks sPlrModesCanInterruptCurrentMode, cancels the current mode if interruptible or nParam!=0, clears queued skill and pending interact flags, then dispatches via gaPlayerModeMoveFuncs[nModeIndex*2+1]. Halts with an internal error if pGame is null or the mode function pointer is bad.
+// Initiates a targeted player animation/action mode by mode index. Looks up the target unit by (eUnitType, nUid), checks sPlrModesCanInterruptCurrentMode, cancels the current mode if interruptible or bSkipCancelAttempt!=0, clears queued skill and pending interact flags, then dispatches via gaPlayerModeMoveFuncs[nModeIndex*2+1]. Halts with an internal error if pGame is null or the mode function pointer is bad.
 // @sourcefile .\PLAYER\PlrModes.cpp
 void __fastcall StartModeID(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, int32_t nModeIndex, eD2UnitType eUnitType, DWORD nUid, int32_t bSkipCancelAttempt);
-void __fastcall HoverTextEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-void __fastcall PlrModesBroadcastAllyAndPartyInfo(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+void __fastcall HoverTextEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
+void __fastcall PlrModesBroadcastAllyAndPartyInfo(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
 // Per-frame server mode tick for a player in Walk/Run mode. Refreshes target, runs Blaze trail if STATE_blaze is set, drains stamina (downgrading Run->Walk on empty), and advances movement via ProcessUnitMovement. Maintains the anti-teleport-hack trail: every ~25ms it records the player's path coords into a ring of 20 slots and, if movement exceeded a distance threshold, advances the slot. When movement completes (mode==2) it resolves any pending interact/queued skill: with no queued skill -> idle + InteractOrPick on the target unit; with a queued skill -> GetSkill/GetSkillMode then StartModeID to begin the skill. Clears bHasPendingInteract. Returns the resulting mode code.
-int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
 // Server-side player death handler. Removes all progressive states (e.g. Necromancer bone armor); if any were removed and unit is a Necromancer with no cursor item, transitions to idle mode instead of proceeding. Applies death penalties (HandleDeathPenalties), clears combat/animation, sets HP to 0, recalculates stats, filters states, attaches corpse collision, fires periodic skill/stat timer events, and re-arms animation timers. Handles PvP ear drop (DropEarOnPvpDeath) and PvP kill tracking (ARENA_HandlePvpDeath/KillHandler). Ends player interaction.
 // @sourcefile .\PLAYER\PlrModes.cpp
 void __fastcall PlrModesDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nModeIndex, struct D2UnitStrc * pTargetUnit);
 // Server-side handler invoked when a player's current animation mode finishes its sequence. For attack/cast/throw/sequence/skill modes it first runs weapon upkeep (PlrModesCheckWeaponQuantityAndDurability, PlrModesBreakZeroDurabilityWeapons). Then branches on the completed mode: Death -> PlrModesHandlePlayerDeath; non-KnockBack -> drop back to idle (PlrModesSetIdleMode); KnockBack -> if no item is on the cursor, decide via per-mode rules (anim-event timing, class-specific Skill1/Skill3 checks, queued sequence input) whether to stay or cancel the mode and move (PlrModesTryCancelModeAndMoveToLocation), then reset the anim mode/skill. Halts via Fog error if pGame is null or the change-mode fn pointer is bad. Side effects: weapon durability/quantity changes, anim-mode transitions.
 // @sourcefile .\PLAYER\PlrModes.cpp
-void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-// Per-tick dispatcher for the player's current animation mode. Reads pUnit->eAnimMode, looks up the corresponding callback in gaPlayerModeCallbacks[], invokes it with (nArg1, nArg2), and calls PlrModesOnModeComplete if the callback returns 2 (mode finished).
-void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-void __fastcall DefaultCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2);
+void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
+// Per-tick dispatcher for the player's current animation mode. Reads pUnit->eAnimMode, looks up the corresponding callback in gaPlayerModeCallbacks[], invokes it with (nEventKey, nEventData), and calls PlrModesOnModeComplete if the callback returns 2 (mode finished).
+void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventKey, int32_t nEventData);
+void __fastcall DefaultCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nEventKey, int32_t nEventData);
 #endif // D2_MODULE_D2Game
 // 17 internal functions (defined in .cpp)
 

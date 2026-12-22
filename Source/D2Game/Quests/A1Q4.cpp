@@ -1975,7 +1975,7 @@ void __thiscall SetCainUnitGUID(::SGAMEDATA * pThis, int32_t nCainGUID) {
 
 // A1Q4 — sActivateCairnStonesAndTree: master "make the quest objects active" routine.
 // Animates/activates the Cairn Stones (classId 0x1a) and the Tree-of-Inifuss objects to
-// their open/usable state and sets sub-flags. Depending on cParam1/cParam2 it either
+// their open/usable state and sets sub-flags. Depending on bDeferGuardDespawn/bStartQuest it either
 // schedules the Rogue-guard despawn timer (Q04_TimerDespawnRogueGuards) or immediately
 // despawns guards (Q04_DespawnRogueGuards), and removes the inactive Cain placeholder.
 // Called from the force-start / debug-progress paths and Callback_03. No quest record bits.

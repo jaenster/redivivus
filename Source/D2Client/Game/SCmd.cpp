@@ -1642,10 +1642,10 @@ void __fastcall SCmdUnitChangeMonsterXYPath(D2UnitStrc * pUnit, D2SCmdUnitChange
     D2ServerMessageHandleStrc nSkillId;
     nSkillId.nSkillId = (uint32_t)pBytes->wX;
     nSkillId.nItemId = (uint32_t)pBytes->wY;
-    nSkillId.nTargetUnitType = (uint32_t)pBytes->nParam1;
+    nSkillId.nTargetUnitType = (uint32_t)pBytes->nStepNum;
     nSkillId.nTargetUnitId = (uint32_t)pBytes->nPathType;
     nSkillId.nSkillLvl = (int)(short int)pBytes->wVelocityPct;
-    nSkillId.nMaxDistance = (uint32_t)pBytes->nParam4;
+    nSkillId.nMaxDistance = (uint32_t)pBytes->nMaxDistance;
     nSkillId.nTargetX = (int32_t)pBytes->nHitClass;
     UNIT::UnitMode::HandleMessage((uint32_t)pBytes->nMoveType, pUnit, &nSkillId, 1);
 }
@@ -1655,10 +1655,10 @@ void __fastcall SCmdUnitChangeMonsterIDPath(D2UnitStrc * pUnit, D2SCmdUnitChange
     D2ServerMessageHandleStrc msg;
     msg.nSkillId = (uint32_t)pBytes->nTargetType;
     msg.nItemId = pBytes->dwTargetGUID;
-    msg.nTargetUnitType = (uint32_t)pBytes->nParam1;
+    msg.nTargetUnitType = (uint32_t)pBytes->nStepNum;
     msg.nTargetUnitId = (uint32_t)pBytes->nPathType;
     msg.nSkillLvl = (int)(short int)pBytes->wVelocityPct;
-    msg.nMaxDistance = (uint32_t)pBytes->nParam3;
+    msg.nMaxDistance = (uint32_t)pBytes->nMaxDistance;
     msg.nTargetX = (int32_t)pBytes->nReserved;
     UNIT::Path::MoveUnitToPoint(pUnit, pBytes->wX, (uint32_t)pBytes->wY, 0, 0, 0);
     UNIT::UnitMode::HandleMessage((uint32_t)pBytes->nMode, pUnit, &msg, 1);

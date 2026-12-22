@@ -206,7 +206,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInteractStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 struct D2CCmdOverheadMessageStrc {
     /* 0x00 */ uint8_t nCmd; // 0x14 opcode
-    /* 0x01 */ uint8_t nUnk1; // unknown byte
+    /* 0x01 */ uint8_t unk0x01; // unknown byte
     /* 0x02 */ uint8_t nLangCode; // language/locale code
     /* 0x03 */ char szMsg[1]; // variable-length: message str (max 256), followed by sender str (max 16)
 };
@@ -227,7 +227,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdOperateItemStrc {
     /* 0x00 */ uint8_t nCmd; // 0x16
     /* 0x01 */ eD2UnitType eUnitType;
     /* 0x05 */ uint32_t dwTargetGUID;
-    /* 0x09 */ int bParam; // BOOL passed to InteractOrPick
+    /* 0x09 */ int bSetting; // BOOL passed to InteractOrPick
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
@@ -355,7 +355,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdSwapItemBeltStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdUseItemStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint32_t dwItemGUID;
-    /* 0x05 */ int nArg;
+    /* 0x05 */ int bUseOnMerc;
     /* 0x09 */ uint32_t dwUnused;
 }; D2_PACKED_END
 
@@ -446,7 +446,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdPurchaseTransactionStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x32
     /* 0x01 */ uint32_t dwNpcGUID; // vendor NPC GUID
     /* 0x05 */ uint32_t dwItemGUID; // item being purchased
-    /* 0x09 */ uint32_t dwFlags; // bit31=special; bits16-30=param1 (tab/mode); bits0-15=param2 (buy cost param); masked to 0x7fffffff for lookup
+    /* 0x09 */ uint32_t dwFlags; // bit31=special; bits16-30=nClientGUID (tab/mode); bits0-15=nBuyMode (buy cost param); masked to 0x7fffffff for lookup
     /* 0x0D */ uint32_t dwCost; // gold cost paid
 }; D2_PACKED_END
 
@@ -474,7 +474,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRepairTransactionStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x35
     /* 0x01 */ uint32_t dwNpcGUID; // gamble NPC GUID
     /* 0x05 */ uint32_t dwItemGUID; // gamble item GUID
-    /* 0x09 */ uint16_t wParam1; // gamble param1 (item type/index)
+    /* 0x09 */ uint16_t wUnused; // gamble nClientGUID (item type/index)
     /* 0x0B */ uint16_t wPad; // padding
     /* 0x0D */ uint32_t dwRepairFlags; // ProcessRepair nRepairFlags: bit 31 = repair all
 }; D2_PACKED_END
@@ -638,7 +638,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdHeardWelcomeStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdClickButtonStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint16_t nButton;
-    /* 0x03 */ uint32_t dwParam;
+    /* 0x03 */ uint32_t dwGoldAmount;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
@@ -703,7 +703,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdMoveNPCStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdPartyParamStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint8_t nActionIndex;
-    /* 0x02 */ uint8_t nParam1;
+    /* 0x02 */ uint8_t bOn;
     /* 0x03 */ uint32_t dwPlayerGUID;
 }; D2_PACKED_END
 
@@ -805,7 +805,7 @@ void __fastcall SendInitUpdateAttributes(struct D2UnitStrc * pUnit, struct D2Cli
 uint32_t __fastcall AreInDifferentActs(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
 // Server-side interact/pickup dispatcher: given a source player pUnit, a target eUnitType and its uuid, resolves the target via FindUnitFromTable and acts based on type and distance. PLAYER: pickup corpse if dead+not-trading else open trade (or walk if >8). MONSTER: trigger NPC AI think/interact if interact+npc, begin NPC interaction when close, else walk. OBJECT: validate range/LOS then Interact(mode 2) or walk. ITEM: PickToCursor/PickToInventory (per bSetting) when adjacent and unobstructed, else walk. WARP: TakeStairs when adjacent. Beyond ~0x33 tiles it bails. Returns eD2ServerIncomingStatus (OK / BAD_PARAMS / BAD_TARGET).
 eD2ServerIncomingStatus __fastcall InteractOrPick(struct D2UnitStrc * pUnit, eD2UnitType eUnitType, uint32_t uuid, BOOL bSetting, ::SGAMEDATA * pGame);
-int32_t __stdcall GetMessagePriority(uint32_t nParam);
+int32_t __stdcall GetMessagePriority(uint32_t nCompareValue);
 eD2ServerIncomingStatus __thiscall IsItemOnCursor(::SGAMEDATA * pThis, struct D2UnitStrc * pUnit, uint32_t dwItemGUID);
 eD2ServerIncomingStatus __thiscall IsPlayerTheOwner(::SGAMEDATA * pThis, struct D2UnitStrc * pOwner, uint32_t nItemGid);
 eD2ServerIncomingStatus __thiscall ItemBelongsToUnit(::SGAMEDATA * pThis, struct D2UnitStrc * pOwner, uint32_t nItemGid);
@@ -902,11 +902,11 @@ void __fastcall SendChat(struct D2ClientStrc * pClient, struct D2SCmdChatStartSt
 // Successful whisper echoed back to sender via 0x26 packet. Source: .\PLAYER\PlrMsg.cpp
 // @sourcefile .\PLAYER\PlrMsg.cpp
 eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdChatMessageStrc * pPacket, uint32_t nSize);
-// Builds a 0x26 chat packet inline on the stack using a D2UnitStrc as raw packet buffer, then broadcasts to all clients via ForEachClient. dwParam is packed into the locale/color byte of the 0x26 header.
+// Builds a 0x26 chat packet inline on the stack using a D2UnitStrc as raw packet buffer, then broadcasts to all clients via ForEachClient. nColor is packed into the locale/color byte of the 0x26 header.
 void __fastcall PrepareClientMessage(::SGAMEDATA * pGame, char * szMessage, uint8_t nColor);
-// Broadcasts a pre-built 0x26 chat packet (pointed to by pdwParam as uint32_t array) to all clients in the game. dwParam is packed into the packet color/locale byte. Wraps ForEachClient with SendChat callback.
+// Broadcasts a pre-built 0x26 chat packet (pointed to by pdwMessage as uint32_t array) to all clients in the game. nColor is packed into the packet color/locale byte. Wraps ForEachClient with SendChat callback.
 void __fastcall ChatBroadcastMessageToAllClients(::SGAMEDATA * pGame, uint32_t * pdwMessage, uint32_t nColor);
-// Iterates all clients in pGame via ForEachClient, broadcasting a 0x5A EventMessages packet built from nParam (pointer to message data). First measures the embedded character name string (capped at 16 chars); skips broadcast if name exceeds that limit. Side-effect: sends to every player in the game session.
+// Iterates all clients in pGame via ForEachClient, broadcasting a 0x5A EventMessages packet built from pEventData (pointer to message data). First measures the embedded character name string (capped at 16 chars); skips broadcast if name exceeds that limit. Side-effect: sends to every player in the game session.
 void __fastcall BroadcastEventMessage(::SGAMEDATA * pGame, struct D2SCmdSystemMsgStrc * pEventData);
 // C->S 0x13 Entity Interact (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
@@ -998,7 +998,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcInteract(::SGAMEDATA * pGame, struc
 eD2ServerIncomingStatus __fastcall ReceiveNpcCancelDialog(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdEndQuestDialogStrc * pPacket, uint32_t nSize);
 // C->S 0x31 handler for NPC gossip interaction packet; validates length and forwards NPC GUID + gossip option id to OnNpcGossip.
 eD2ServerIncomingStatus __fastcall ReceiveNpcGossip(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdQuestDialogStrc * pPacket, uint32_t nSize);
-// C->S 0x32 NPC Buy (17B). Packet: [op:1][npcGUID:u32][itemGUID:u32][flags:u32][cost:u32]. Bit-packed flags: bit31=special, high16=param1, low16=param2. SUNITNPC.CPP.
+// C->S 0x32 NPC Buy (17B). Packet: [op:1][npcGUID:u32][itemGUID:u32][flags:u32][cost:u32]. Bit-packed flags: bit31=special, high16=nClientGUID, low16=nBuyMode. SUNITNPC.CPP.
 eD2ServerIncomingStatus __fastcall ReceiveNpcBuyConfirm(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdPurchaseTransactionStrc * pPacket, uint32_t nSize);
 // C->S 0x33 handler for NPC sell transaction packet; validates packet length and forwards GUIDs/mode/param to SellItem.
 eD2ServerIncomingStatus __fastcall ReceiveNpcSell(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdSellTransactionStrc * pBytes, uint32_t nSize);

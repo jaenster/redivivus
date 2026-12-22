@@ -193,7 +193,7 @@ using ::D2Common::Units::GetAnimModeInline;
 
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
-typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam);
+typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList);
 #endif
 #ifndef RECON_FPTD_UNITFINDTEST
 #define RECON_FPTD_UNITFINDTEST
@@ -1469,15 +1469,15 @@ void __fastcall ShrinesShrineOfEnirhsFunc(D2ObjectOperateFnArg * pArguments, D2S
 
 // 1.14d mac: 001f4154
 void __fastcall ShrinesPortalShrineFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    uint32_t _eStack_8;
+    uint32_t dwActPacked;
     POINT ptAttackerCoords;
-    eAct eStack_8;
+    eAct eTownAct;
     uint32_t uActPad;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pArguments->pAttacker);
     D2Common::Units::GetCoords(pArguments->pAttacker, &ptAttackerCoords);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct eAttackerAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-    _eStack_8 = (uint32_t)((uint32_t)((uint32_t)uActPad & 0xffffffu) << 8 | (uint32_t)(uint8_t)eAttackerAct);
+    dwActPacked = (uint32_t)((uint32_t)((uint32_t)uActPad & 0xffffffu) << 8 | (uint32_t)(uint8_t)eAttackerAct);
     eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(eAttackerAct);
     BOOL bAllowNeighborRooms = 0;
     int32_t eCollisionFlag = 0x1c09;
@@ -2003,7 +2003,7 @@ void __fastcall ShrinesPoisonShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shr
     } while (iMissileIdx < 6);
 }
 
-// Computes the effective to-hit (attack rate) for a skill+weapon pair and writes it into *pnParam. Starts from the unit's base attack rate; if no explicit weapon is provided (pUnit2==null), falls back to the equipped weapon. Missile-potion weapons force *pnParam=0. Final value combines skill's LevToHit/ToHit columns, item bonus damage, UNITSTAT_item_tohit_percent, and the character class's ToHitFactor from CharStats.txt. Halts if pSkill is null.
+// Computes the effective to-hit (attack rate) for a skill+weapon pair and writes it into *pnToHit. Starts from the unit's base attack rate; if no explicit weapon is provided (pUnit2==null), falls back to the equipped weapon. Missile-potion weapons force *pnToHit=0. Final value combines skill's LevToHit/ToHit columns, item bonus damage, UNITSTAT_item_tohit_percent, and the character class's ToHitFactor from CharStats.txt. Halts if pSkill is null.
 static void __stdcall sSkillGetAttackRateForWeapon(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2UnitStrc * pUnit2, int * pnToHit, int32_t nSkillLevel) {
     *pnToHit = D2Common::Units::GetAttackRate(pUnit);
     if (!pSkill) {
@@ -2036,7 +2036,7 @@ static void __stdcall sSkillGetAttackRateForWeapon(D2UnitStrc * pUnit, D2SkillSt
     }
 }
 
-// Returns a shrine's effective stat bonus for the given unit stat. For most stats (resistances, stamina, experience, etc.) returns nParam unchanged. For UNITSTAT_tohit, computes the attack rate via sSkillGetAttackRateForWeapon. For UNITSTAT_mindamage, resolves whether to use primary or secondary min-damage stat based on dual-wield handedness, then fetches the raw stat value and scales it as (statValue * nParam) / 100.
+// Returns a shrine's effective stat bonus for the given unit stat. For most stats (resistances, stamina, experience, etc.) returns nBoostValue unchanged. For UNITSTAT_tohit, computes the attack rate via sSkillGetAttackRateForWeapon. For UNITSTAT_mindamage, resolves whether to use primary or secondary min-damage stat based on dual-wield handedness, then fetches the raw stat value and scales it as (statValue * nBoostValue) / 100.
 // 1.14d mac: 001f5203
 static int32_t __stdcall sObjmodeGetModifiedStatValueFromShrine(eD2UnitStat eUnitStat, int32_t nBoostValue, D2UnitStrc * pUnit) {
     D2SkillStrc* pSkill;
@@ -2102,8 +2102,8 @@ void __fastcall ShrinesCombatBoostFunc(D2ObjectOperateFnArg * pArguments, D2Shri
 }
 
 // 1.14d mac: 001f5465
-void __fastcall ShrineOnStaminaExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwParam) {
-    SKILLS::SkillsServer::DefaultExpireFunc(pUnit, eState, dwParam);
+void __fastcall ShrineOnStaminaExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
+    SKILLS::SkillsServer::DefaultExpireFunc(pUnit, eState, pStatList);
     int32_t nValue = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nValue, 0);
 }
@@ -2141,8 +2141,8 @@ void __fastcall SkillsUpdatePassivesAndPetsThunk(::SGAMEDATA * pGame, D2UnitStrc
 }
 
 // 1.14d mac: 001f54af
-void __fastcall ShrineOnSkillExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwParam) {
-    SKILLS::SkillsServer::DefaultExpireFunc(pUnit, eState, dwParam);
+void __fastcall ShrineOnSkillExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
+    SKILLS::SkillsServer::DefaultExpireFunc(pUnit, eState, pStatList);
     SKILLS::SkillsServer::UpdatePassivesAndPets(pUnit);
 }
 
@@ -2203,7 +2203,7 @@ BOOL __fastcall OperateFuncActivateShrine(D2ObjectOperateFnArg * pOperation) {
       }
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szHoverName, "%d", (uint32_t)(uint16_t)(pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId + 0xe63));
+    wsprintfA(szHoverName, "%d", (uint32_t)(uint16_t)(pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId + 0xe63));
     pGame = pOperation->sArg.pGame;
     pHoverText = D2Common::Chat::Alloc(pGame->pMemoryPool, szHoverName, pGame->dwGameFrame);
     if (pHoverText) {
@@ -3024,7 +3024,7 @@ uint32_t __fastcall ObjmodeShrineSkillPointBoost(::SGAMEDATA * pGame, D2UnitStrc
     return 1;
 }
 
-// Probabilistic dispatcher for an object's per-mode operate handler. Indexes gaObjectsModeFuncTable by bParam (mode index, bounds-checked against gnObjectsModeFunctionDispatchTableCount), advances the object's RNG seed at nParam+0x20 (LCG *0x6ac690c5) and rolls 0..99; only if the roll is below that mode's nSpriteThreshold does it invoke the table's pfnHandler (validated via IsBadCodePtr, halting on a bad pointer) with the mode's nModeFlags, returning the handler's result. Returns 0 if out of range or the probability gate fails. Custom convention (nParam in EDI).
+// Probabilistic dispatcher for an object's per-mode operate handler. Indexes gaObjectsModeFuncTable by byFuncIndex (mode index, bounds-checked against gnObjectsModeFunctionDispatchTableCount), advances the object's RNG seed at pUnit+0x20 (LCG *0x6ac690c5) and rolls 0..99; only if the roll is below that mode's nSpriteThreshold does it invoke the table's pfnHandler (validated via IsBadCodePtr, halting on a bad pointer) with the mode's nModeFlags, returning the handler's result. Returns 0 if out of range or the probability gate fails. Custom convention (pUnit in EDI).
 static uint32_t __stdcall sObjmodeDispatchOperateFunc(::SGAMEDATA * pGame, uint8_t byFuncIndex, D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
     static D2ObjModeFuncEntryStrc gaObjectsModeFuncTable[21] = {
@@ -3158,9 +3158,9 @@ static uint32_t __stdcall sObjmodeDispatchOperateFunc(::SGAMEDATA * pGame, uint8
     return 0;
 }
 
-// Server-side handler for the 0x44 object-interaction packet (well/Horadric-orifice/quest container). Resolves the player, object and item units by GUID. For nParam==2 sends the 0x58 OpenUI response (result 1) and clears interaction. For nParam==3 it tries to consume an item: special-cases the Horadric Orifice object (classId 0x98) requiring the "tsh " (Horadric Staff) item code, otherwise moves the item to the player's cursor; on success dispatches the object's operate function (or the orifice's OnStaffUsedInOrifice for A2Q7), sends OpenUI result 5 and schedules the object anim event; on failure sends result 4. Returns 1.
+// Server-side handler for the 0x44 object-interaction packet (well/Horadric-orifice/quest container). Resolves the player, object and item units by GUID. For nAction==2 sends the 0x58 OpenUI response (result 1) and clears interaction. For nAction==3 it tries to consume an item: special-cases the Horadric Orifice object (classId 0x98) requiring the "tsh " (Horadric Staff) item code, otherwise moves the item to the player's cursor; on success dispatches the object's operate function (or the orifice's OnStaffUsedInOrifice for A2Q7), sends OpenUI result 5 and schedules the object anim event; on failure sends result 4. Returns 1.
 // @sourcefile .\OBJECTS\ObjMode.cpp
-int __fastcall ReceiveItemToObject(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD dwObjectGUID, DWORD dwItemGUID, uint16_t nParam) {
+int __fastcall ReceiveItemToObject(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD dwObjectGUID, DWORD dwItemGUID, uint16_t nAction) {
     D2SCmdItemAcceptStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     D2UnitStrc* pObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, dwObjectGUID);
@@ -3176,7 +3176,7 @@ int __fastcall ReceiveItemToObject(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWOR
       sPacket.nUnitGUID = dwObjectGUID;
       // codegen-chosen: the object's mode read ahead of the switch and two identical arms on it
       const int nObjectMode = UnitGetMode(pObject);
-      switch (nParam) {
+      switch (nAction) {
         case 2:
           if (nObjectMode == eD2ObjectAnimMode_ns::Special1) {
             sPacket.nUIType = 1;

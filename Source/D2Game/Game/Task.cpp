@@ -313,9 +313,9 @@ static D2_FORCEINLINE BOOL TASK_IsEmptyGameExpired(::SGAMEDATA * pGame) {
     return bExpired;
 }
 
-// Scheduled-task callback that drives one game's server tick. Looks up+locks the game by token (pTaskNode->dwUserData), runs ServerGameLoop and FlushAllClientPackets, then either reschedules itself in the per-bucket task queue (nParam&0x1f) for the next tick, or — if the game is empty/expired (idle >300s or frame in the shutdown window) — disconnects all clients (0xB0 ConnectionTerminated + cleanup), destroys the game by token, and unlinks/frees its task node. Uses the task-queue critical sections; halts via Fog ErrorManager on queue-invariant violations.
+// Scheduled-task callback that drives one game's server tick. Looks up+locks the game by token (pTaskNode->dwUserData), runs ServerGameLoop and FlushAllClientPackets, then either reschedules itself in the per-bucket task queue (nQueueSlot&0x1f) for the next tick, or — if the game is empty/expired (idle >300s or frame in the shutdown window) — disconnects all clients (0xB0 ConnectionTerminated + cleanup), destroys the game by token, and unlinks/frees its task node. Uses the task-queue critical sections; halts via Fog ErrorManager on queue-invariant violations.
 // @sourcefile .\GAME\Task.cpp
-void __stdcall GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode) {
+void __stdcall GameTickCallback(uint32_t nQueueSlot, D2TaskNodeStrc * pTaskNode) {
     D2TaskQueueSlotStrc* pSlot;
     D2TaskQueueSlotStrc* pFirstSlot;
     PD2TaskNodeLink pFreeNode;
@@ -348,10 +348,10 @@ io_timeout:
       }
     } else if (!TASK_IsEmptyGameExpired(pGame)) {
       Server::Unlock(pGame);
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + (nParam & 0x1f));
-      pSlot = gaTaskQueueHeadArray[nParam & 0x1f];
+      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + (nQueueSlot & 0x1f));
+      pSlot = gaTaskQueueHeadArray[nQueueSlot & 0x1f];
       if (!pSlot) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + (nParam & 0x1f));
+        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + (nQueueSlot & 0x1f));
         return;
       }
 
@@ -369,7 +369,7 @@ io_timeout:
     Server::QServerDestroyGameByToken(nToken);
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gTaskQueueListCritSect);
     // codegen-chosen: the slot's count is read once, and both arms hand one link to a shared relink, as the original lays it out
-    pSlot = gaTaskQueueHeadArray[nParam & 0x1f];
+    pSlot = gaTaskQueueHeadArray[nQueueSlot & 0x1f];
     if (pSlot) {
       PD2TaskQueueSlotLink pTailLink = LinkListGetFirst(&gsTaskQueueListHead);
       if (!pTailLink) {
@@ -569,7 +569,7 @@ int32_t __fastcall DequeueReadyTask(uint32_t nSlotToken, D2TaskNodeStrc * * ppTa
     return nResult;
 }
 
-// Task queue: calculates time until next scheduled task. Enters critical section for task slot (nParam & 0x1F), reads first task timestamp from priority queue, and returns delta from current timestamp.
+// Task queue: calculates time until next scheduled task. Enters critical section for task slot (nQueueSlot & 0x1F), reads first task timestamp from priority queue, and returns delta from current timestamp.
 int __fastcall GetTimeUntilNextTask(uint32_t nQueueSlot) {
     int nTimeDelta = 100;
     D2TaskQueueSlotStrc* pTaskSlot = EnterQueueCriticalSection(nQueueSlot);
@@ -589,13 +589,13 @@ int __fastcall GetTimeUntilNextTask(uint32_t nQueueSlot) {
     return nTimeDelta;
 }
 
-void __fastcall Dispatch(uint32_t nParam, D2TaskNodeStrc * pTaskNode) {
+void __fastcall Dispatch(uint32_t nQueueSlot, D2TaskNodeStrc * pTaskNode) {
     if (pTaskNode->dwCallbackId) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x463);
       exit(-1);
     }
 
-    GameTickCallback(nParam, pTaskNode);
+    GameTickCallback(nQueueSlot, pTaskNode);
 }
 
 // 1.14d mac: 00002e3e

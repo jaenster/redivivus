@@ -120,7 +120,7 @@ uint8_t __fastcall GetSparklyChestFlag(struct D2UnitStrc * pUnit);
 // Provenance: asm 00554100..0055411b (MOVZX byte [EAX+0x6c], RET 0xc).
 BOOL __stdcall GetInteractInfo(struct D2UnitStrc * pUnit, eD2UnitType * peUnitType, uint32_t * pnUnitGUID);
 // Marks a server-side unit as interacting: when pServerSide.bInteracting is clear, stores dwInteractGUID (+0x64), eInteractUnitType (+0x68) and sets bInteracting (+0x6c) = 1; a player already interacting only formats a "Player %s attempted to operate while busy" message.
-// Provenance: asm 0055416a..00554176 ([EBP+0x10] -> +0x64, [EBP+0xc] -> +0x68); was nParam / pLightMap. 2022.01.09 - dzik
+// Provenance: asm 0055416a..00554176 ([EBP+0x10] -> +0x64, [EBP+0xc] -> +0x68).
 void __stdcall SetInteractInfo(struct D2UnitStrc * pUnit, eD2UnitType eInteractUnitType, uint32_t dwInteractGUID);
 // Clears pUnit's server-side interaction state: dwInteractGUID (+0x64) = -1, dwInteractType (+0x68) = UNIT_COUNT (6), bInteracting (+0x6c) = 0.
 // Provenance: asm 00554190..005541a9 (RET 4).
@@ -131,7 +131,7 @@ uint32_t __fastcall CheckIfCanAttackTarget(::SGAMEDATA * pGame, struct D2UnitStr
 BOOL __fastcall CheckSkillTargetAlignment(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, eD2Skills eSkill);
 // Sets the alignment stat (good/neutral/evil, values 0-2) on a unit via the STATE_alignment stat list. Allocates and attaches the stat list if absent, stores the alignment value, toggles the alignment GFX state (0x69), and calls sOnAlignmentChanged with old and new values. Skips the change for revived units with alignment 0 (neutral). Certain monster class IDs (0x15F/0x160/0x161) always bypass the revive check. The alignment argument is a single byte: callers set only DL and the prologue does MOVZX EBX, DL, so the upper 24 bits of EDX are dead.
 void __fastcall SetAlignment(struct D2UnitStrc * pUnit, uint8_t nAlignment, int32_t nOldAlignment);
-// Applies or removes STATE_uninterruptable on pUnit (nParam=1 to set, 0 to clear). When clearing: if STATE_death_delay is active, it removes that state and immediately kills the unit (via KillMonster if no killer, or GetHitCalculation with the KILL result flag if a killer exists). Additionally triggers AITHINK for monster units to resume AI after the uninterruptable window closes.
+// Applies or removes STATE_uninterruptable on pUnit (bSet=1 to set, 0 to clear). When clearing: if STATE_death_delay is active, it removes that state and immediately kills the unit (via KillMonster if no killer, or GetHitCalculation with the KILL result flag if a killer exists). Additionally triggers AITHINK for monster units to resume AI after the uninterruptable window closes.
 void __fastcall SetUninterruptableState(struct D2UnitStrc * pUnit, int32_t bSet);
 BOOL __fastcall PlayerCancelMapReveal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t dwUnused2, int32_t dwUnused3);
 struct D2RoomStrc * __fastcall GetTargetRoom(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);

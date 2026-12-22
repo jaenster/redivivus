@@ -251,11 +251,11 @@ void __fastcall SendNewAct(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nA
 }
 
 // 1.14d mac: 001b05be
-void __fastcall SendCmdByteInt(D2ClientStrc * pClient, uint8_t nPacketId, int nArg1, int32_t nArg2) {
+void __fastcall SendCmdByteInt(D2ClientStrc * pClient, uint8_t nPacketId, int nUnitType, int32_t nUnitGUID) {
     D2GSPacketSrv_CMD_BYTE_INT aPacket;
-    aPacket.nArg1 = (uint8_t)nArg1;
+    aPacket.nUnitType = (uint8_t)nUnitType;
     aPacket.nPacketId = nPacketId;
-    aPacket.nArg2 = nArg2;
+    aPacket.nUnitGUID = nUnitGUID;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 6);
 }
 
@@ -381,7 +381,7 @@ void __fastcall SendUnitChangeMonsterIDPath(D2ClientStrc * pClient, uint8_t nPac
     }
 
     sPacket.wY = (uint16_t)nUnitCoord;
-    sPacket.nParam1 = nStepNum;
+    sPacket.nStepNum = nStepNum;
     int nVelocityPct = D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);
     uint8_t byRawPathType = (uint8_t)nVelocityPct;
     sPacket.nPathType = byRawPathType;
@@ -399,7 +399,7 @@ void __fastcall SendUnitChangeMonsterIDPath(D2ClientStrc * pClient, uint8_t nPac
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff); // steer-ok: windef.h min/max macros
 
     sPacket.wVelocityPct = (uint16_t)nVelocityPct;
-    sPacket.nParam3 = D2Common::PATH::DynamicPath::GetMaxDistance(pDynamicPath);
+    sPacket.nMaxDistance = D2Common::PATH::DynamicPath::GetMaxDistance(pDynamicPath);
     sQueuePacketForClient(pClient, &sPacket.nPacketId, 0x15);
 }
 
@@ -419,7 +419,7 @@ void __fastcall SendUnitChangeMonsterXYPath(D2ClientStrc * pClient, uint8_t nPac
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    sPacket.nParam1 = nStepNum;
+    sPacket.nStepNum = nStepNum;
     int ePathType = D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);
     uint8_t byPathType = (uint8_t)ePathType;
     sPacket.nPathType = byPathType;
@@ -442,7 +442,7 @@ void __fastcall SendUnitChangeMonsterXYPath(D2ClientStrc * pClient, uint8_t nPac
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff); // steer-ok: windef.h min/max macros
 
     sPacket.wVelocityPct = (uint16_t)nVelocityPct;
-    sPacket.nParam4 = D2Common::PATH::DynamicPath::GetMaxDistance(pDynamicPath);
+    sPacket.nMaxDistance = D2Common::PATH::DynamicPath::GetMaxDistance(pDynamicPath);
     sQueuePacketForClient(pClient, &sPacket.nPacketId, 0x10);
 }
 
@@ -464,7 +464,7 @@ void __fastcall SendUnitChangeMonsterIDPathEx(D2ClientStrc * pClient, uint8_t nP
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     sPacket.wX = (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     sPacket.wY = (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    sPacket.nParam1 = nDistance;
+    sPacket.nStepNum = nDistance;
     sPacket.nReserved = nHitClass;
     sPacket.nPathType = (uint8_t)D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);
     if (sPacket.nPathType == PATHTYPE_KNOCKBACK_SERVER) {
@@ -475,11 +475,11 @@ void __fastcall SendUnitChangeMonsterIDPathEx(D2ClientStrc * pClient, uint8_t nP
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff);
 
     sPacket.wVelocityPct = (uint16_t)nVelocityPct;
-    sPacket.nParam3 = nHpPercent;
+    sPacket.nMaxDistance = nHpPercent;
     sQueuePacketForClient(pClient, &sPacket.nPacketId, 0x15);
 }
 
-// Extended variant of 0x67 NPC move. Looks up the monster by GUID, reads its dynamic path type and velocity percent stat, then sends a 16-byte move packet to pClient. Unlike the basic variant, accepts three extra flag bytes (bParam1/2/3) packed into the destination-Y/flags field. Path types 5-6 are overridden to type 1 (walk-to-last-waypoint); type 8 becomes 0xB.
+// Extended variant of 0x67 NPC move. Looks up the monster by GUID, reads its dynamic path type and velocity percent stat, then sends a 16-byte move packet to pClient. Unlike the basic variant, accepts three extra flag bytes (nDistance/nHpPercent/nHitClass) packed into the destination-Y/flags field. Path types 5-6 are overridden to type 1 (walk-to-last-waypoint); type 8 becomes 0xB.
 // 1.14d mac: 001b0b66
 void __fastcall SendUnitChangeMonsterXYPathEx(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t nMonsterGUID, uint8_t nMoveType, uint16_t wDestXParam, uint16_t wDestY, uint8_t nDistance, uint8_t nHpPercent, uint8_t nHitClass) {
     D2SCmdUnitChangeMonsterXYPathStrc byPacketBuf;
@@ -495,7 +495,7 @@ void __fastcall SendUnitChangeMonsterXYPathEx(D2ClientStrc * pClient, uint8_t nP
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    byPacketBuf.nParam1 = nDistance;
+    byPacketBuf.nStepNum = nDistance;
     byPacketBuf.nHitClass = nHitClass;
     int ePathType = D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);
     uint8_t byPathType = (uint8_t)ePathType;
@@ -519,7 +519,7 @@ void __fastcall SendUnitChangeMonsterXYPathEx(D2ClientStrc * pClient, uint8_t nP
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff); // steer-ok: windef.h min/max macros
 
     byPacketBuf.wVelocityPct = (uint16_t)nVelocityPct;
-    byPacketBuf.nParam4 = nHpPercent;
+    byPacketBuf.nMaxDistance = nHpPercent;
     sQueuePacketForClient(pClient, &byPacketBuf.nPacketId, 0x10);
 }
 
@@ -539,7 +539,7 @@ void __fastcall SendUnitChangeMonsterIDNoPath(D2ClientStrc * pClient, uint8_t nA
 
 // Server-to-client monster state update. Opcode 0x69.
 // 1.14d mac: 001b0cc4
-void __fastcall SendUnitChangeMonsterXYNoPath(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nState, uint16_t wStateParam1, uint16_t wStateParam2, uint8_t bParam1, uint8_t nHitClass) {
+void __fastcall SendUnitChangeMonsterXYNoPath(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nState, uint16_t wStateParam1, uint16_t wStateParam2, uint8_t nModeData, uint8_t nHitClass) {
     D2SCmdUnitChangeMonsterXYNoPathStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPacketId = nPacketId;
@@ -547,14 +547,14 @@ void __fastcall SendUnitChangeMonsterXYNoPath(D2ClientStrc * pClient, uint8_t nP
     aPacket.nState = nState;
     aPacket.wX = wStateParam1;
     aPacket.wY = wStateParam2;
-    aPacket.nModeParam = bParam1;
+    aPacket.nModeParam = nModeData;
     aPacket.nHitClass = nHitClass;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 0xc);
 }
 
 // Server-to-client monster attack message. Opcode 0x6C.
 // 1.14d mac: 001b0d23
-void __fastcall SendUnitChangeMonsterIDPosition(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nAttackType, uint8_t nTargetUnitType, uint32_t dwTarget, uint8_t bParam2, uint16_t wX, uint16_t wY) {
+void __fastcall SendUnitChangeMonsterIDPosition(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nAttackType, uint8_t nTargetUnitType, uint32_t dwTarget, uint8_t nModeData, uint16_t wX, uint16_t wY) {
     D2SCmdUnitChangeMonsterIDPositionStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nPacketId = nPacketId;
@@ -562,7 +562,7 @@ void __fastcall SendUnitChangeMonsterIDPosition(D2ClientStrc * pClient, uint8_t 
     sPacket.nAttackType = nAttackType;
     sPacket.nTargetUnitType = nTargetUnitType;
     sPacket.dwTargetGUID = dwTarget;
-    sPacket.nModeParam = bParam2;
+    sPacket.nModeParam = nModeData;
     sPacket.wX = wX;
     sPacket.wY = wY;
     sQueuePacketForClient(pClient, &sPacket.nPacketId, 0x10);
@@ -570,7 +570,7 @@ void __fastcall SendUnitChangeMonsterIDPosition(D2ClientStrc * pClient, uint8_t 
 
 // Server-to-client monster action message. Opcode 0x6B.
 // 1.14d mac: 001b0d88
-void __fastcall SendUnitChangeMonsterXYPosition(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nAction, uint16_t wX, uint16_t wY, uint8_t bParam1, uint8_t nHitClass, uint16_t wX2, uint16_t wY2) {
+void __fastcall SendUnitChangeMonsterXYPosition(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nAction, uint16_t wX, uint16_t wY, uint8_t nModeData, uint8_t nHitClass, uint16_t wX2, uint16_t wY2) {
     D2SCmdUnitChangeMonsterXYPositionStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPacketId = nPacketId;
@@ -578,7 +578,7 @@ void __fastcall SendUnitChangeMonsterXYPosition(D2ClientStrc * pClient, uint8_t 
     aPacket.nAction = nAction;
     aPacket.wX = wX;
     aPacket.wY = wY;
-    aPacket.nModeParam = bParam1;
+    aPacket.nModeParam = nModeData;
     aPacket.nHitClass = nHitClass;
     aPacket.wX2 = wX2;
     aPacket.wY2 = wY2;
@@ -1499,7 +1499,7 @@ void __fastcall SendUpdateItemStats(D2ClientStrc * pClient, D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 001b3013
-void __fastcall SendSetSpellIcon(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint8_t nItemSlot, BOOL bUseUnitGUID, int32_t nParam, uint16_t nSkillId) {
+void __fastcall SendSetSpellIcon(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint8_t nItemSlot, BOOL bUseUnitGUID, int32_t nUnused, uint16_t nSkillId) {
     D2SCmdSetSpellIconStrc tPacket;
     memset(&tPacket, 0, sizeof(tPacket));
     tPacket.nPacketId = 0x3f;
@@ -1741,7 +1741,7 @@ void __fastcall SendPlayerQuestInfo(D2ClientStrc * pClient, uint8_t nPacketId, u
 }
 
 // 1.14d mac: 001b3623
-void __fastcall SendInteractionStop(D2ClientStrc * pClient, uint8_t nPacketId, char eUnitType, int32_t nMonsterGUID, uint32_t dwParam5) {
+void __fastcall SendInteractionStop(D2ClientStrc * pClient, uint8_t nPacketId, char eUnitType, int32_t nMonsterGUID, uint32_t dwUnused) {
     D2SCmdInteractionStopStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nUnitType = eUnitType;
@@ -1847,7 +1847,7 @@ void __fastcall SendSetWarpDest(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     D2SCmdSetWarpDestStrc aPacket;
     aPacket.nPacketId = '`';
     aPacket.nPortalFlags = D2Common::Units::GetObjectPortalFlags(pUnit);
-    aPacket.nParam2 = pUnit->pUnitData.pUnitDataObject->nShrineId;
+    aPacket.nDestLevelId = pUnit->pUnitData.pUnitDataObject->nShrineId;
     aPacket.dwUnitGUID = UnitGetId(pUnit);
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 7);
 }
@@ -1986,7 +1986,7 @@ void __fastcall SendUnknown1(D2ClientStrc * pClient, char * szText, uint16_t wDa
 
     sPacket.nFlag = wExtraFlag;
     sPacket.nDataLen = wDataLen;
-    sPacket.nParam = wParam;
+    sPacket.wTmp = wParam;
     memcpy(sPacket.aData, pData, (uint32_t)wDataLen);
     sQueuePacketForClient(pClient, &sPacket.nPacketId, wDataLen + 0xb);
 }
@@ -2006,7 +2006,7 @@ void __fastcall SendUnknown3(D2ClientStrc * pClient, char * szText, uint16_t wDa
 
     sPacket.nFlag = wExtraFlag;
     sPacket.nDataLen = wDataLen;
-    sPacket.nParam = wParam;
+    sPacket.wTmp = wParam;
     memcpy(sPacket.aData, pData, (uint32_t)wDataLen);
     sQueuePacketForClient(pClient, &sPacket.nPacketId, wDataLen + 0xb);
 }
@@ -2701,12 +2701,12 @@ void __fastcall SendItemToCursor(D2ClientStrc * pClient, D2UnitStrc * pPlayer, D
 // @sourcefile .\GAME\SCmd.cpp
 // EDX pPlayer: callers pass the item's owner; overwritten here before any read.
 // 1.14d mac: 001b34f3
-void __fastcall SendItemHandleInShop(D2ClientStrc * pClient, D2UnitStrc * pPlayer, D2UnitStrc * pUnit, uint8_t cParam) {
+void __fastcall SendItemHandleInShop(D2ClientStrc * pClient, D2UnitStrc * pPlayer, D2UnitStrc * pUnit, uint8_t nAction) {
     eInventoryPage eCurrentPage;
     int32_t bMagicOrBetter;
     BOOL bIsIdentified;
     uint32_t nUnidentifiedFlag;
-    switch (cParam) {
+    switch (nAction) {
       case '8':
         {
           nUnidentifiedFlag = 0;

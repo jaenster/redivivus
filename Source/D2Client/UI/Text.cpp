@@ -3258,7 +3258,7 @@ D2UnitStrc * __stdcall GetOverheadSpeakerUnit() {
 }
 
 static BOOL sFormatEventMessage(D2SCmdSystemMsgStrc * pEventData, uint16_t * wszText) {
-    D2RosterStrc* pRoster = GAME::Roster::GetRosterByGUID(pEventData->nArg);
+    D2RosterStrc* pRoster = GAME::Roster::GetRosterByGUID(pEventData->nMessageValue);
     uint16_t wszPlayerName[16];
     memset(wszPlayerName, 0, sizeof(wszPlayerName));
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
@@ -3466,7 +3466,7 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
             break;
           case 1:
             if (!pMessageCtx->szName2[0]) {
-              D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(pMessageCtx->nArg);
+              D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(pMessageCtx->nMessageValue);
               if (pMonStatsTxt) {
                 nFormatStrId = 0xe3f;
                 pwszKiller = D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr);
@@ -3483,10 +3483,10 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
             }
             break;
           case 2: {
-            D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pMessageCtx->nArg);
+            D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pMessageCtx->nMessageValue);
             if (pObjectTxt) {
               nFormatStrId = 0xe3f;
-              if (pMessageCtx->nArg == 11) {
+              if (pMessageCtx->nMessageValue == 11) {
                 pwszKiller = D2Lang::StrTable::strtable::GetLocaleString(0xc98);
               } else {
                 pwszKiller = pObjectTxt->NameWideString;
@@ -3521,10 +3521,10 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
         D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x69b), wszName);
         break;
       case 15:
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0xe43), pMessageCtx->nArg);
+        D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0xe43), pMessageCtx->nMessageValue);
         break;
       case 17:
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2afc), pMessageCtx->nArg);
+        D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2afc), pMessageCtx->nMessageValue);
         break;
       case 18:
         D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2afd));

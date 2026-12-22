@@ -87,7 +87,7 @@ BOOL __fastcall AreAncientsReadyToFight(::SGAMEDATA * pGame);
 // [A5Q5 = Rite of Passage] FindAncientByClassId: looks up a live spawned Ancient unit by classId among the tracked GUIDs. No quest-state writes.
 struct D2UnitStrc * __fastcall FindAncientByClassId(::SGAMEDATA * pGame, int32_t nClassId);
 // [A5Q5 = Rite of Passage] CheckQuestNotStarted: predicate (returns BOOL in EAX) — true if quest is active but the Ancients fight hasn't been started yet. No quest-state writes.
-BOOL __fastcall CheckQuestNotStarted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnitStrc, uint32_t dwParam);
+BOOL __fastcall CheckQuestNotStarted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnitStrc, uint32_t dwUnused);
 // [A5Q5 = Rite of Passage] Objects_InitFn65: object init for one Ancient altar statue — records its GUID (slot 5) and applies its anim mode. No quest-state writes.
 void __fastcall InitFuncAncientStatue2(struct D2ObjectInitFnArg * pInitArg);
 // [A5Q5 = Rite of Passage] Objects_InitFn63: object init for one Ancient altar statue — records its GUID (slot 6) and applies its anim mode. No quest-state writes.

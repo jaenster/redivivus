@@ -29,7 +29,7 @@ void __fastcall GetSaveCompleteClient(D2ClientStrc * pClient, D2ClientStrc * * p
     *ppClientOut = pClient;
 }
 
-// Callback for iterating active clients: if *pnParam is 0 (not yet assigned), writes nParam into *pnParam. Used as a visitor to capture the first active client slot index.
+// Callback for iterating active clients: if *ppActiveClient is 0 (not yet assigned), writes pClient into *ppActiveClient. Used as a visitor to capture the first active client slot index.
 // 1.14d mac: 001adaa8
 void __fastcall GetFirstActiveClient(D2ClientStrc * pClient, D2ClientStrc * * ppActiveClient) {
     if (*ppActiveClient) {
@@ -137,7 +137,7 @@ void __fastcall SunitDmgDebugTraceAvoidRoll(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // @wasnamed nullsub - one name on two different functions.
 // @evidence RET 0x1C (c2 1c 00) - seven dword arguments; its one caller also loads ECX (pGame) and EDX (pAttacker).
-void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t nPrevDamage, uint32_t nResist, uint32_t nDamageReduction, uint32_t nDamage, char * szElementName, uint32_t dwParam7) {
+void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t nPrevDamage, uint32_t nResist, uint32_t nDamageReduction, uint32_t nDamage, char * szElementName, uint32_t dwUnused) {
 
 }
 

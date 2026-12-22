@@ -76,7 +76,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSystemMsgStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nMessageType;
     /* 0x02 */ uint8_t nColor;
-    /* 0x03 */ uint32_t nArg;
+    /* 0x03 */ uint32_t nMessageValue;
     /* 0x07 */ uint8_t nArgTypes;
     /* 0x08 */ char szName1[16];
     /* 0x18 */ char szName2[16];
@@ -363,30 +363,30 @@ int __fastcall Unknown5(int nValue);
 int __fastcall Unknown6(int nValue);
 void SrvLog(int32_t nLogCategory, char * szText, ...);
 void __stdcall CloseGameCallback(uint32_t nTotalEnter, uint32_t nGameLifeSeconds);
-void __stdcall LeaveGameCallback(uint32_t nCharClass, uint32_t nCharLevel, uint32_t dwExpLow, uint32_t dwExpHigh, uint32_t nCharStatus, uint32_t szCharName, uint32_t pCharPortrait, uint32_t bUnlock, uint32_t dwArg9, uint32_t dwArg10, uint32_t szAccountName, uint32_t dwPlayerData, uint32_t dwPlayerMark, uint32_t dwArg14, uint32_t dwArg15, uint32_t dwArg16, uint32_t dwArg17, uint32_t pFileTime);
+void __stdcall LeaveGameCallback(uint32_t nCharClass, uint32_t nCharLevel, uint32_t dwExpLow, uint32_t dwExpHigh, uint32_t nCharStatus, uint32_t szCharName, uint32_t pCharPortrait, uint32_t bUnlock, uint32_t dwUnused, uint32_t dwUnused2, uint32_t szAccountName, uint32_t dwPlayerData, uint32_t dwPlayerMark, uint32_t dwUnused3, uint32_t dwUnused4, uint32_t dwUnused5, uint32_t dwUnused6, uint32_t pFileTime);
 void __stdcall GetDatabaseCharacterCallback(uint32_t nClientId, uint32_t szAccountName);
 void __stdcall SaveDatabaseCharacterCallback(uint32_t szAccountName, uint32_t pSaveData, uint32_t nSaveSize, uint32_t dwPlayerData);
 void __stdcall LogMessageCallback();
 void __stdcall EnterGameCallback(uint32_t nCharClass, uint32_t nCharLevel, uint32_t nCharStatus);
-uint32_t __stdcall FindPlayerTokenCallback(uint32_t nGameToken, uint32_t szAccountName, uint32_t pPlayerData, uint32_t dwArg4, uint32_t dwArg5, uint32_t dwArg6, uint32_t dwArg7);
-void __stdcall SaveDatabaseGuildCallback(uint32_t dwArg1);
+uint32_t __stdcall FindPlayerTokenCallback(uint32_t nGameToken, uint32_t szAccountName, uint32_t pPlayerData, uint32_t dwUnused, uint32_t dwUnused2, uint32_t dwUnused3, uint32_t dwUnused4);
+void __stdcall SaveDatabaseGuildCallback(uint32_t nLength);
 void __stdcall UnlockDatabaseCharacterCallback(uint32_t szAccountName);
-void __stdcall Unknown7(uint32_t dwArg1, uint32_t dwArg2);
+void __stdcall Unknown7(uint32_t dwUnused, uint32_t dwUnused2);
 void __stdcall UpdateCharacterLadderCallback(uint32_t nCharLevel, uint32_t dwCharExpLow, uint32_t dwCharExpHigh, uint32_t nCharStatus, uint32_t dwPlayerMark);
 void __stdcall UpdateGameInformationCallback(uint32_t nCharClass, uint32_t nCharLevel);
 void __stdcall SendSystemInfoCallback();
 uint32_t __stdcall SetGameDataCallback();
 void __stdcall RelockDatabaseCharacterCallback(uint32_t szAccountName);
 uint8_t * __stdcall LoadCompleteCallback();
-void __stdcall Unknown8(uint32_t dwArg1, uint32_t dwArg2);
-void __stdcall Unknown9(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4);
+void __stdcall Unknown8(uint32_t dwUnused, uint32_t dwUnused2);
+void __stdcall Unknown9(uint32_t dwUnused, uint32_t dwUnused2, uint32_t dwUnused3, uint32_t dwUnused4);
 uint32_t __stdcall Unknown10();
 uint32_t __stdcall Unknown11();
 uint32_t __stdcall Unknown12();
-void __fastcall GetDatabaseFileTimeCallback(void * pParam);
+void __fastcall GetDatabaseFileTimeCallback(void * pFileTime);
 uint8_t * __stdcall Unknown13();
 uint8_t * __stdcall Unknown14();
-void __stdcall Unknown15(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4);
+void __stdcall Unknown15(uint32_t dwUnused, uint32_t dwUnused2, uint32_t dwUnused3, uint32_t dwUnused4);
 uint8_t * NotifyBattleNetLoadComplete();
 int GetActiveGameCount();
 uint32_t __fastcall IsTokenValid(uint16_t nToken);
@@ -405,7 +405,7 @@ void __fastcall BroadcastPlayerLeave(::SGAMEDATA * pGame, struct D2ClientStrc * 
 uint32_t __fastcall IsClientAllowedToJoin(uint32_t nClientID);
 void __fastcall LeaveHackPlayer(::SGAMEDATA * pGame, uint32_t nClientID, char * szPlayerName, int32_t nHackType);
 // Validates an incoming client join request before admitting them to a game. Checks: player name length ≤16 and language < 14, existing client name matches pPlayerName, token is valid, char class < 7, name contains no forbidden chars, then calls BattleNetServerService->fpFindPlayerToken to verify the BNet token. Calls GuardStack(1) on success, GuardStack(0) on any failure — callers treat the stack-cookie result as the admit/reject signal.
-BOOL __fastcall IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t charClass, char * pPlayerName, uint32_t gameHash, char * byRef1, uint32_t * byRef2, uint8_t language, uint32_t * byRef3, uint32_t * byRef4, uint32_t * byRef5, uint32_t * byRef6, uint32_t dwParam);
+BOOL __fastcall IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t charClass, char * pPlayerName, uint32_t gameHash, char * byRef1, uint32_t * byRef2, uint8_t language, uint32_t * byRef3, uint32_t * byRef4, uint32_t * byRef5, uint32_t * byRef6, uint32_t dwUnused);
 // Tears down game completely. First clears token from global 1024-slot table (0x882d18-0x883d38) under csGameHash lock. Then frees subsystems in order: MonsterRegion, ObjectControl, QuestControl, NpcControl, all clients, all units (5 types), inactive unit lists, timer queue, party, arena. Frees all 5 acts via FreeDungeons. Finally destroys memory pool, leaves and deletes critical section. Called after 5 min idle timeout or when game empties (frames 1500-7500 with zero clients).
 // @sourcefile .\GAME\Game.cpp
 void __fastcall DestroyGame(uint32_t nGameToken, ::SGAMEDATA * pGame);
@@ -427,7 +427,7 @@ void __fastcall ProcessClientMessageSystem(uint8_t * pBytes, int32_t iSize);
 void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom);
 // Frees idle rooms across all 5 acts to conserve memory. For each act, iterates active rooms and checks idle tick count via DrlgRoomGetIdleTicks. Rooms idle for 10+ frames and passing TestRoomCanUntile (no players nearby) are candidates for cleanup. Moves all units in room to inactive lists via SERVER_GAME_UNIT_method, then removes room from act via RemoveRoomFromAct. Called every 12 frames from GAME_ServerGameLoop. Critical for dynamic memory management in large games.
 void __stdcall FreeIdleRooms(::SGAMEDATA * pGame);
-// Checks all clients for connection timeouts. If timeout exceeded and client has file flag 0x4 set with 10+ heartbeat samples and 10+ seconds idle, OR 45+ seconds idle, OR forced timeout flag set, saves that player and disconnects them. Two timeout thresholds: strict (10 seconds with heartbeat monitoring) and lenient (45 seconds absolute). Sets *pnParam if any disconnects occur, triggering full game save. Only active when gnClientTimeoutCheckInterval enabled.
+// Checks all clients for connection timeouts. If timeout exceeded and client has file flag 0x4 set with 10+ heartbeat samples and 10+ seconds idle, OR 45+ seconds idle, OR forced timeout flag set, saves that player and disconnects them. Two timeout thresholds: strict (10 seconds with heartbeat monitoring) and lenient (45 seconds absolute). Sets *pbAnyDisconnected if any disconnects occur, triggering full game save. Only active when gnClientTimeoutCheckInterval enabled.
 void __stdcall CheckClientTimeouts(::SGAMEDATA * pGame, int * pbAnyDisconnected);
 // Updates day/night environment cycle for all 5 acts. For each act, checks if cycle index changed via DrlgEnvUpdateCycleIndex. When cycle changes, extracts new cycle index/tick count/eclipse flag, refreshes all player item states (charges/durability based on light level), and broadcasts 0x53 Darkness packet to all clients in that act. Environment cycles affect visibility, light radius, and missile behavior.
 void __fastcall UpdateActEnvironments(::SGAMEDATA * pGame);
@@ -442,7 +442,7 @@ BOOL __fastcall IsUploadedSaveAllowed(uint32_t nClientId);
 BOOL __fastcall ReceiveUploadedSave(uint32_t nClientId, struct D2GSMsg6CUploadSaveStrc * pMsg);
 uint32_t __stdcall GetCycleLastSecond();
 void __stdcall QServerGetMemoryUsage(uint32_t * pOutCurrent, uint32_t * pOutMax);
-uint32_t __stdcall ReturnArgument(uint32_t dwParam);
+uint32_t __stdcall ReturnArgument(uint32_t dwTmp);
 // Returns the dword at 00731008 (initialised to 100, never written). Nothing calls or references this getter and it is the global's only reader; the meaning of the 100 is not proven.
 // Provenance: 1.14d asm 0052dc10 MOV EAX,[0x00731008]; RET, no code or data reference to 0052dc10 (byte scan).
 uint32_t __stdcall GetServerConstant();
@@ -459,8 +459,8 @@ void __fastcall RemoveObject(struct D2ClientStrc * pClient, struct D2UnitStrc * 
 void __fastcall RemoveObjects(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
 uint32_t __stdcall Unknown16();
 uint32_t __stdcall Unknown17();
-void __thiscall ServerEnterCriticalSection(TSExportTableSync<::SGAMEDATA, struct HSGAMEDATA__*, struct HSGAMEDATALOCK__*, CCritSect, 0>* pThis, int * pCriticalSection, int32_t nParam);
-uint32_t __stdcall ParamIsOne(int32_t nParam);
+void __thiscall ServerEnterCriticalSection(TSExportTableSync<::SGAMEDATA, struct HSGAMEDATA__*, struct HSGAMEDATALOCK__*, CCritSect, 0>* pThis, int * pCriticalSection, int32_t bSet);
+uint32_t __stdcall ParamIsOne(int32_t nCompareValue);
 uint32_t __thiscall QServerTestGameFlags(uint8_t * pObject, uint32_t nFlags);
 BOOL __fastcall QServerHasActiveTaskQueue(uint8_t * pObject);
 void * __fastcall QServerGetTaskQueuePointer5(uint8_t * pObject);
@@ -528,16 +528,16 @@ uint32_t __stdcall OnDatabaseCharacterReceived(uint32_t nClientId, void * pSaveD
 uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword, char * szGameDescription, eD2ArenaFlags flags, uint8_t bTemplate, uint8_t bReserved, uint8_t bLadder, uint16_t * pServerTokenOut);
 // Already-documented — existing description accurately covers SP/LAN game creation: allocates SGAMEDATA in hash map with generated token, initializes critical section and five unit-type lists, rolls seed, allocates Event/Arena/Party/MonsterRegion/ObjectControl/NpcControl/QuestControl subsystems, creates local D2ClientStrc, sends 0x01 GameFlags and state packets, and enqueues the game-loop task.
 // @sourcefile .\GAME\Game.cpp
-void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2HostGameType neD2HostGameType, eD2PlayerClassID ePlayerClass, char * szCharName, int32_t nArena, eD2ArenaFlags eArenaFlags, uint8_t nTemplate, uint8_t nArenaReserved1, uint8_t nArenaReserved2, uint8_t nDifficulty, uint8_t nLanguageCode, uint32_t arg11, uint32_t arg12);
+void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2HostGameType neD2HostGameType, eD2PlayerClassID ePlayerClass, char * szCharName, int32_t nArena, eD2ArenaFlags eArenaFlags, uint8_t nTemplate, uint8_t nArenaReserved1, uint8_t nArenaReserved2, uint8_t nDifficulty, uint8_t nLanguageCode, uint32_t dwUnused, uint32_t dwUnused2);
 void __fastcall SetStat(struct D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValue);
 void __stdcall Unknown18();
 void __stdcall Unknown19();
 void * __fastcall QServerGetTaskQueuePointer6(uint8_t * pObject);
-void __stdcall Unknown20(uint32_t dwArg1, uint32_t dwArg2);
-void __stdcall Unknown21(uint32_t dwArg1, uint32_t dwArg2);
-void __stdcall Unknown22(uint32_t dwArg1, uint32_t dwArg2);
-void __stdcall Unknown23(uint32_t dwArg1, uint32_t dwArg2);
-void __stdcall Unknown24(uint32_t dwArg1, uint32_t dwArg2);
+void __stdcall Unknown20(uint32_t dwUnused, uint32_t dwUnused2);
+void __stdcall Unknown21(uint32_t dwUnused, uint32_t dwUnused2);
+void __stdcall Unknown22(uint32_t dwUnused, uint32_t dwUnused2);
+void __stdcall Unknown23(uint32_t dwUnused, uint32_t dwUnused2);
+void __stdcall Unknown24(uint32_t dwUnused, uint32_t dwUnused2);
 void __fastcall SetObjectInitTableSetup(char nDifficulty);
 BOOL __fastcall QServerHasActiveTaskQueue2(uint8_t * pObject);
 void * __fastcall QServerGetTaskQueuePointer7(uint8_t * pObject);

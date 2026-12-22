@@ -970,7 +970,7 @@ BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
     return 0;
 }
 
-// A3Q3 "Khalim's Will" — accessor: returns the recorded serpent-killer/spawn GUID into *pnParam
+// A3Q3 "Khalim's Will" — accessor: returns the recorded serpent-killer/spawn GUID into *pnPlayerGUID
 // (and true) when the quest is in real play and the relevant flag is set; else false. Read-only.
 bool __fastcall GetSerpentKillerGUID(::SGAMEDATA * pGame, int * pnPlayerGUID) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_BladeOfTheOldReligion);

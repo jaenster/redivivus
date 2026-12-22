@@ -31,14 +31,14 @@ typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitSt
 
 namespace D2Game::PLAYER::PlayerScreen {
 
-// Builds and sends a 0x5A event-message packet to a client. Zeroes a D2SCmdSystemMsgStrc, fills packet ID 0x5A, message type 0x07, the target unit GID, and maps bParam (event subtype 1-11) to a color code. Dispatches via NET_D2GS_SERVER_Send_0x5A_EventMessages. Used for party/relationship notifications.
+// Builds and sends a 0x5A event-message packet to a client. Zeroes a D2SCmdSystemMsgStrc, fills packet ID 0x5A, message type 0x07, the target unit GID, and maps nPartyEventCode (event subtype 1-11) to a color code. Dispatches via NET_D2GS_SERVER_Send_0x5A_EventMessages. Used for party/relationship notifications.
 // 1.14d mac: 001f69c3
 void __thiscall SendPlayerEvent(D2ClientStrc * pThis, uint32_t pUnitGid, uint8_t nPartyEventCode) {
     // codegen-chosen: a volatile read of the event code, which the original loads once into a register.
     const uint8_t nEventCode = *(volatile uint8_t*)&nPartyEventCode;
     D2SCmdSystemMsgStrc sEventPacket;
     memset(&sEventPacket, 0, sizeof(sEventPacket));
-    sEventPacket.nArg = pUnitGid;
+    sEventPacket.nMessageValue = pUnitGid;
     sEventPacket.nPacketId = 'Z';
     sEventPacket.nMessageType = '\a';
     sEventPacket.nColor = '\x03';
@@ -208,7 +208,7 @@ void __fastcall AssignPlayerToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2P
     GAME::SCmd::SendAssignPlayerToPartySender(pGame, pUnit);
 }
 
-// Processes acceptance of a party invite between pUnit (acceptor) and pInvitee (inviter). Allocates bidirectional player-list entries, checks IsPartied result: if not fully partied sends 0x8B relationship packets and returns. Otherwise allocates a new party (if invitee has none) or joins the existing one via AddUnitToParty, refreshes all relationship states, sends a join event (bParam=8) to acceptor's client, and iterates all units to assign them to the party.
+// Processes acceptance of a party invite between pUnit (acceptor) and pInvitee (inviter). Allocates bidirectional player-list entries, checks IsPartied result: if not fully partied sends 0x8B relationship packets and returns. Otherwise allocates a new party (if invitee has none) or joins the existing one via AddUnitToParty, refreshes all relationship states, sends a join event (nPartyEventCode=8) to acceptor's client, and iterates all units to assign them to the party.
 // 1.14d mac: 001f6736
 void __fastcall PartyScreenAcceptPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pInvitee, uint32_t dwUnused1, int * pnError) {
     // Frame slots -16..-4 are ONE object: &pIterArg0 is passed out and the callee reaches the rest by byte offset.
@@ -353,7 +353,7 @@ void __fastcall SendPlayerPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
 
 // Passes PartySendPlayerLeftEvent by address.
 // 1.14d mac: 001f68e3
-void __fastcall PartyScreenLeaveParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t dwArg, int * pnError) {
+void __fastcall PartyScreenLeaveParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t bOn, int * pnError) {
     uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)PartySendPlayerLeftEvent, pUnit);
     UNIT::Party::RemoveUnitFromParty(pGame, pUnit);
@@ -458,7 +458,7 @@ void __fastcall SendAllPlayersPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 }
 
 // 1.14d mac: 001f5f36
-eD2ServerIncomingStatus __fastcall PartyScreenDispatchAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nActionIndex, uint32_t dwTargetUnitId, uint32_t dwArg) {
+eD2ServerIncomingStatus __fastcall PartyScreenDispatchAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nActionIndex, uint32_t dwTargetUnitId, uint32_t bOn) {
     // Static local variables (originally global data)
     static pfnPartyScreenAction gaPartyScreenActionTable[10] = {
     nullptr,
@@ -483,7 +483,7 @@ eD2ServerIncomingStatus __fastcall PartyScreenDispatchAction(::SGAMEDATA * pGame
         return SERVERSTATUS_BAD_PARAMS;
       }
 
-      (*gaPartyScreenActionTable[nActionIndex])(pGame, pUnit, pActingUnit, dwArg, &nError);
+      (*gaPartyScreenActionTable[nActionIndex])(pGame, pUnit, pActingUnit, bOn, &nError);
       if (nError) {
         return SERVERSTATUS_BAD_PARAMS;
       }

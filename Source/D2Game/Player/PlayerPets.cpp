@@ -345,7 +345,7 @@ int __fastcall GetPetTypeMaxCount(D2UnitStrc * pUnit, int nPetType) {
     return nMax;
 }
 
-// Removes a single pet entry (by GUID) from a D2PetListStrc and handles its death. Unlinks the node from the linked list, broadcasts a 0x7A summon-log packet to all units, then either clears the ISREVIVE flag (nParam=0) or actively kills the pet unit. Frees the node memory and decrements the pet count; halts if count goes negative.
+// Removes a single pet entry (by GUID) from a D2PetListStrc and handles its death. Unlinks the node from the linked list, broadcasts a 0x7A summon-log packet to all units, then either clears the ISREVIVE flag (bKill=0) or actively kills the pet unit. Frees the node memory and decrements the pet count; halts if count goes negative.
 // @sourcefile .\PLAYER\PlayerPets.cpp
 // 1.14d mac: 001f96f3
 static void __stdcall sKillingPets(::SGAMEDATA * pGame, uint32_t nTargetGUID, D2PetListStrc * pPetList, int32_t bKill) {
@@ -904,7 +904,7 @@ BOOL __fastcall PetsHandleDeadPet(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2U
     return 0;
 }
 
-// Iterates the player's pet list (pbParam) and removes any pet whose distance from pUnit exceeds nParam tiles. For each live, non-disabled pet node, looks up the monster unit by GUID, computes the 2D distance from the player, and calls RemovePetByGuidAndNotify if too far. Called with custom convention: pGame/pUnit/nParam on stack, pbParam in EAX.
+// Iterates the player's pet list (ppPetListHead) and removes any pet whose distance from pUnit exceeds nMaxDistanceSq tiles. For each live, non-disabled pet node, looks up the monster unit by GUID, computes the 2D distance from the player, and calls RemovePetByGuidAndNotify if too far. Called with custom convention: pGame/pUnit/nMaxDistanceSq on stack, ppPetListHead in EAX.
 static void __stdcall sPetsRemoveDistantPets(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMaxDistanceSq, uint8_t * * ppPetListHead) {
     D2UnitStrc* pPetUnit;
     int32_t nPetPosX;
@@ -1094,7 +1094,7 @@ static D2_FORCEINLINE D2UnitStrc * PLAYERPETS_GetFirstPetInline(::SGAMEDATA * pG
     return nullptr;
 }
 
-// Removes all existing pets that share the same PetType group as the incoming pet type nParam. Iterates every PetType entry; for each whose group field matches and whose index differs from nParam, calls GetUnitPetByTypeId and then RemovePetByGuidAndNotify in a loop until no more pets of that type remain. Enforces the "only one pet per group" constraint before a new summon is registered.
+// Removes all existing pets that share the same PetType group as the incoming pet type nPetType. Iterates every PetType entry; for each whose group field matches and whose index differs from nPetType, calls GetUnitPetByTypeId and then RemovePetByGuidAndNotify in a loop until no more pets of that type remain. Enforces the "only one pet per group" constraint before a new summon is registered.
 static void __stdcall sRemoveConflictingPetsByGroup(ePetType nPetType, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       return;
