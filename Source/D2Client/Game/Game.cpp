@@ -1179,13 +1179,13 @@ void __stdcall UpdateMouseModifierKeyState() {
 // PfModesSave: if hosting, queue EnterGame; otherwise return current client app mode.
 eD2ClientAppMode __stdcall PfModesSave() {
     // Static local variables (originally global data)
-    static eD2ClientAppMode eD2ClientAppMode_0070ef18 = APPMODE_HOST; D2_STATIC_GUARD(eD2ClientAppMode_0070ef18, "D2Client::GAME::Game::PfModesSave::eD2ClientAppMode_0070ef18");
+    static eD2ClientAppMode geSavedClientAppMode = APPMODE_HOST; D2_STATIC_GUARD(geSavedClientAppMode, "D2Client::GAME::Game::PfModesSave::geSavedClientAppMode"); // 1.14d: 0070ef18
 
-    if (eD2ClientAppMode_0070ef18 == APPMODE_HOST) {
+    if (geSavedClientAppMode == APPMODE_HOST) {
       ClientModeInGame::ClientAppModeQueue(APPMODE_ENTERGAME);
     }
 
-    return eD2ClientAppMode_0070ef18;
+    return geSavedClientAppMode;
 }
 
 // Advance beta screen slideshow to next page.
@@ -1523,7 +1523,7 @@ void __fastcall JoinMcpServer(D2IniConfigStrc * pIniConfig) {
       return;
     }
 
-    Storm::Source::SSTR::SStrCopy(s_207_82_87_133_0070f130, pIniConfig->szMCPIP, 0x7fffffff);
+    Storm::Source::SSTR::SStrCopy(gszMcpServerIpAddress, pIniConfig->szMCPIP, 0x7fffffff);
 }
 
 // Apply player class selection from config (string).
@@ -2852,7 +2852,7 @@ eD2ClientAppMode __stdcall PfModesEnterGame() {
 #if !defined(_WIN32)
     // The Mac build never asks for the OS version (00070e8f).
 #else
-    static _OSVERSIONINFOA lpVersionInformation_007a0528 = {}; D2_STATIC_GUARD(lpVersionInformation_007a0528, "D2Client::GAME::Game::PfModesEnterGame::lpVersionInformation_007a0528");
+    static _OSVERSIONINFOA gtOsVersionInfo = {}; D2_STATIC_GUARD(gtOsVersionInfo, "D2Client::GAME::Game::PfModesEnterGame::gtOsVersionInfo"); // 1.14d: 007a0528
 #endif
     // also labelled: lpThreadId_QserverLoopThread, lpThreadId_007a05f0
 static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D2Client::GAME::Game::PfModesEnterGame::gdwHostGameThreadId");
@@ -2867,8 +2867,8 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
 #if !defined(_WIN32)
     BOOL bResult;
 #else
-    /* LPOSVERSIONINFOA lpVersionInformation for GetVersionExA */ lpVersionInformation_007a0528.dwOSVersionInfoSize = 0x94;
-    BOOL bResult = GetVersionExA(&lpVersionInformation_007a0528);
+    /* LPOSVERSIONINFOA lpVersionInformation for GetVersionExA */ gtOsVersionInfo.dwOSVersionInfoSize = 0x94;
+    BOOL bResult = GetVersionExA(&gtOsVersionInfo);
     if (bResult) {
       gbExitingGamePadding = 1;
     }

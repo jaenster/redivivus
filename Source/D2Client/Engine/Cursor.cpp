@@ -100,7 +100,7 @@ static D2CursorDataStrc CursorData[7] = {
         /* .nAnimStep = */ 0x0,
         /* .bKeyPressSwitch = */ 0x0,
         /* .pFunction = */ &D2Client::Cursor::UIDrawCursorIcon,
-        /* .szCursorname = */ s_buysell_006d6b50
+        /* .szCursorname = */ gszCursorNameBuySell
     }
 }; D2_STATIC_GUARD(CursorData, "CursorData");
 static int gnCursorDataCount = 0x7; D2_STATIC_GUARD(gnCursorDataCount, "gnCursorDataCount");

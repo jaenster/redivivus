@@ -382,14 +382,14 @@ int32_t __stdcall AppModeClientReturnAppMode(HMODULE hModule, D2IniConfigStrc * 
     // Static local variables (originally global data)
     static fnClientAppModeProc pfModes[7] = { nullptr, nullptr, &D2Client::GAME::Game::PfModesEnterGame, &D2Client::GAME::Game::PfModesSave, &D2Client::GAME::Game::PfModesExitGame, &D2Client::ClientModeInGame::QServerStartServer, &D2Client::ClientModeInGame::QServerShutdownServer }; D2_STATIC_GUARD(pfModes, "D2Client::ClientModeInGame::AppModeClientReturnAppMode::pfModes");
     static char gszModuleFileName[260] = {}; D2_STATIC_GUARD(gszModuleFileName, "D2Client::ClientModeInGame::AppModeClientReturnAppMode::gszModuleFileName");
-    static HMODULE HMODULE_007a043c; D2_STATIC_GUARD_BSS(HMODULE_007a043c, "D2Client::ClientModeInGame::AppModeClientReturnAppMode::HMODULE_007a043c");
+    static HMODULE ghClientModule; D2_STATIC_GUARD_BSS(ghClientModule, "D2Client::ClientModeInGame::AppModeClientReturnAppMode::ghClientModule"); // 1.14d: 007a043c
     static int LastReturnTypeClientMode; D2_STATIC_GUARD_BSS(LastReturnTypeClientMode, "D2Client::ClientModeInGame::AppModeClientReturnAppMode::LastReturnTypeClientMode");
 
     D2IniConfigStrc* pIniDataSlot;
     D2IniData_client = pIniData;
     Fog::Memory::InitMemoryManagers(nullptr);
     Fog::Memory::SetPoolIdForMemoryManager(nullptr, 1);
-    /* DWORD nSize for GetModuleFileNameA */ /* LPSTR lpFilename for GetModuleFileNameA */ /* HMODULE hModule for GetModuleFileNameA */ HMODULE_007a043c = hModule;
+    /* DWORD nSize for GetModuleFileNameA */ /* LPSTR lpFilename for GetModuleFileNameA */ /* HMODULE hModule for GetModuleFileNameA */ ghClientModule = hModule;
     GetModuleFileNameA(hModule, gszModuleFileName, sizeof(gszModuleFileName));
     BOOL bIsExpansion = LoadDataForGameAndInitServer(pIniData);
     if (!bIsExpansion) {

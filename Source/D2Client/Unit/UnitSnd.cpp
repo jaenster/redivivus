@@ -57,7 +57,7 @@ static int gaUnitSoundTable[28] = {
     0x0,
     0x0
 }; D2_STATIC_GUARD(gaUnitSoundTable, "gaUnitSoundTable");
-eD2Sounds eD2Sounds_ARRAY_00727f48[12] = {
+eD2Sounds gaObjectSoundsArcaneThingDummy[12] = { // 1.14d: 00727f48
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -70,8 +70,8 @@ eD2Sounds eD2Sounds_ARRAY_00727f48[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00727f48, "eD2Sounds_ARRAY_00727f48");
-eD2Sounds eD2Sounds_ARRAY_00727f78[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsArcaneThingDummy, "gaObjectSoundsArcaneThingDummy");
+eD2Sounds gaObjectSoundsArmorStand[12] = { // 1.14d: 00727f78
     SOUND_NONE,
     SOUND_NONE,
     SOUND_PALADIN_ACT1_COMPLETE_TOWER,
@@ -84,8 +84,8 @@ eD2Sounds eD2Sounds_ARRAY_00727f78[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00727f78, "eD2Sounds_ARRAY_00727f78");
-eD2Sounds eD2Sounds_ARRAY_00727fa8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsArmorStand, "gaObjectSoundsArmorStand");
+eD2Sounds gaObjectSoundsBarrelAndCrate[12] = { // 1.14d: 00727fa8
     SOUND_NONE,
     SOUND_AKARA_GREETING_TIME_3,
     SOUND_NONE,
@@ -98,8 +98,8 @@ eD2Sounds eD2Sounds_ARRAY_00727fa8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00727fa8, "eD2Sounds_ARRAY_00727fa8");
-eD2Sounds eD2Sounds_ARRAY_00728008[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsBarrelAndCrate, "gaObjectSoundsBarrelAndCrate");
+eD2Sounds gaObjectSoundsExplodingBarrel[12] = { // 1.14d: 00728008
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_BURIAL,
     SOUND_NONE,
@@ -112,8 +112,8 @@ eD2Sounds eD2Sounds_ARRAY_00728008[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728008, "eD2Sounds_ARRAY_00728008");
-eD2Sounds eD2Sounds_ARRAY_00728038[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsExplodingBarrel, "gaObjectSoundsExplodingBarrel");
+eD2Sounds gaObjectSoundsDrinker[12] = { // 1.14d: 00728038
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -126,8 +126,8 @@ eD2Sounds eD2Sounds_ARRAY_00728038[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728038, "eD2Sounds_ARRAY_00728038");
-eD2Sounds eD2Sounds_ARRAY_00728068[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsDrinker, "gaObjectSoundsDrinker");
+eD2Sounds gaObjectSoundsGesturer[12] = { // 1.14d: 00728068
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -140,8 +140,8 @@ eD2Sounds eD2Sounds_ARRAY_00728068[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728068, "eD2Sounds_ARRAY_00728068");
-eD2Sounds eD2Sounds_ARRAY_00728098[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsGesturer, "gaObjectSoundsGesturer");
+eD2Sounds gaObjectSoundsTurner[12] = { // 1.14d: 00728098
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -154,8 +154,8 @@ eD2Sounds eD2Sounds_ARRAY_00728098[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728098, "eD2Sounds_ARRAY_00728098");
-eD2Sounds eD2Sounds_ARRAY_007280c8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsTurner, "gaObjectSoundsTurner");
+eD2Sounds gaObjectSoundsBasket[12] = { // 1.14d: 007280c8
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_CAIRN,
     SOUND_NONE,
@@ -168,8 +168,8 @@ eD2Sounds eD2Sounds_ARRAY_007280c8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007280c8, "eD2Sounds_ARRAY_007280c8");
-eD2Sounds eD2Sounds_ARRAY_007280f8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsBasket, "gaObjectSoundsBasket");
+eD2Sounds gaObjectSoundsBed[12] = { // 1.14d: 007280f8
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_TOWER,
     SOUND_NONE,
@@ -182,8 +182,8 @@ eD2Sounds eD2Sounds_ARRAY_007280f8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007280f8, "eD2Sounds_ARRAY_007280f8");
-eD2Sounds eD2Sounds_ARRAY_00728128[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsBed, "gaObjectSoundsBed");
+eD2Sounds gaObjectSoundsIceCaveEvilUrn[12] = { // 1.14d: 00728128
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_TAINTED,
     SOUND_NONE,
@@ -196,8 +196,8 @@ eD2Sounds eD2Sounds_ARRAY_00728128[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728128, "eD2Sounds_ARRAY_00728128");
-eD2Sounds eD2Sounds_ARRAY_00728188[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsIceCaveEvilUrn, "gaObjectSoundsIceCaveEvilUrn");
+eD2Sounds gaObjectSoundsIceCaveHiddenStash[12] = { // 1.14d: 00728188
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_TOMB_DECOY,
     SOUND_NONE,
@@ -210,8 +210,8 @@ eD2Sounds eD2Sounds_ARRAY_00728188[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728188, "eD2Sounds_ARRAY_00728188");
-eD2Sounds eD2Sounds_ARRAY_007281b8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsIceCaveHiddenStash, "gaObjectSoundsIceCaveHiddenStash");
+eD2Sounds gaObjectSoundsBloodPool[12] = { // 1.14d: 007281b8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -224,8 +224,8 @@ eD2Sounds eD2Sounds_ARRAY_007281b8[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007281b8, "eD2Sounds_ARRAY_007281b8");
-eD2Sounds eD2Sounds_ARRAY_007281e8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsBloodPool, "gaObjectSoundsBloodPool");
+eD2Sounds gaObjectSoundsRogueBonfire[12] = { // 1.14d: 007281e8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -238,8 +238,8 @@ eD2Sounds eD2Sounds_ARRAY_007281e8[12] = {
     SOUND_CURSOR_PASS,
     SOUND_SORCERESS_CHAT_A_1,
     SOUND_CURSOR_SELECT
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007281e8, "eD2Sounds_ARRAY_007281e8");
-eD2Sounds eD2Sounds_ARRAY_00728218[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsRogueBonfire, "gaObjectSoundsRogueBonfire");
+eD2Sounds gaObjectSoundsBookshelf[12] = { // 1.14d: 00728218
     SOUND_NONE,
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_TRISTRAM,
@@ -252,8 +252,8 @@ eD2Sounds eD2Sounds_ARRAY_00728218[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728218, "eD2Sounds_ARRAY_00728218");
-eD2Sounds eD2Sounds_ARRAY_00728278[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsBookshelf, "gaObjectSoundsBookshelf");
+eD2Sounds gaObjectSoundsBrazier[12] = { // 1.14d: 00728278
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -266,8 +266,8 @@ eD2Sounds eD2Sounds_ARRAY_00728278[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728278, "eD2Sounds_ARRAY_00728278");
-eD2Sounds eD2Sounds_ARRAY_007282a8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsBrazier, "gaObjectSoundsBrazier");
+eD2Sounds gaObjectSoundsAct3WaterBubbles[12] = { // 1.14d: 007282a8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -280,8 +280,8 @@ eD2Sounds eD2Sounds_ARRAY_007282a8[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007282a8, "eD2Sounds_ARRAY_007282a8");
-eD2Sounds eD2Sounds_ARRAY_007282d8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsAct3WaterBubbles, "gaObjectSoundsAct3WaterBubbles");
+eD2Sounds gaObjectSoundsBurningTownBody[12] = { // 1.14d: 007282d8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -294,8 +294,8 @@ eD2Sounds eD2Sounds_ARRAY_007282d8[12] = {
     SOUND_CURSOR_SELECT,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007282d8, "eD2Sounds_ARRAY_007282d8");
-eD2Sounds eD2Sounds_ARRAY_00728308[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsBurningTownBody, "gaObjectSoundsBurningTownBody");
+eD2Sounds gaObjectSoundsBurningTownBodySecond[12] = { // 1.14d: 00728308
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -308,8 +308,8 @@ eD2Sounds eD2Sounds_ARRAY_00728308[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728308, "eD2Sounds_ARRAY_00728308");
-eD2Sounds eD2Sounds_ARRAY_00728368[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsBurningTownBodySecond, "gaObjectSoundsBurningTownBodySecond");
+eD2Sounds gaObjectSoundsInvisibleObject[12] = { // 1.14d: 00728368
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -322,8 +322,8 @@ eD2Sounds eD2Sounds_ARRAY_00728368[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728368, "eD2Sounds_ARRAY_00728368");
-eD2Sounds eD2Sounds_ARRAY_00728398[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsInvisibleObject, "gaObjectSoundsInvisibleObject");
+eD2Sounds gaObjectSoundsCairnStone[12] = { // 1.14d: 00728398
     SOUND_NONE,
     SOUND_CURSOR_BUTTON_CLICK,
     SOUND_NONE,
@@ -336,8 +336,8 @@ eD2Sounds eD2Sounds_ARRAY_00728398[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728398, "eD2Sounds_ARRAY_00728398");
-eD2Sounds eD2Sounds_ARRAY_007283c8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsCairnStone, "gaObjectSoundsCairnStone");
+eD2Sounds gaObjectSoundsCasket[12] = { // 1.14d: 007283c8
     SOUND_NONE,
     SOUND_PALADIN_ACT2_BEGIN_TAINTED,
     SOUND_NONE,
@@ -350,8 +350,8 @@ eD2Sounds eD2Sounds_ARRAY_007283c8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007283c8, "eD2Sounds_ARRAY_007283c8");
-eD2Sounds eD2Sounds_ARRAY_007283f8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsCasket, "gaObjectSoundsCasket");
+eD2Sounds gaObjectSoundsChestMedium[12] = { // 1.14d: 007283f8
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_RADAMENT,
     SOUND_NONE,
@@ -364,8 +364,8 @@ eD2Sounds eD2Sounds_ARRAY_007283f8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007283f8, "eD2Sounds_ARRAY_007283f8");
-eD2Sounds eD2Sounds_ARRAY_00728428[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsChestMedium, "gaObjectSoundsChestMedium");
+eD2Sounds gaObjectSoundsSnowyWoodChest[12] = { // 1.14d: 00728428
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_RADAMENT,
     SOUND_NONE,
@@ -378,8 +378,8 @@ eD2Sounds eD2Sounds_ARRAY_00728428[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728428, "eD2Sounds_ARRAY_00728428");
-eD2Sounds eD2Sounds_ARRAY_00728458[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsSnowyWoodChest, "gaObjectSoundsSnowyWoodChest");
+eD2Sounds gaObjectSoundsChestLarge[12] = { // 1.14d: 00728458
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_SUMMONER,
     SOUND_NONE,
@@ -392,8 +392,8 @@ eD2Sounds eD2Sounds_ARRAY_00728458[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728458, "eD2Sounds_ARRAY_00728458");
-eD2Sounds eD2Sounds_ARRAY_00728488[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsChestLarge, "gaObjectSoundsChestLarge");
+eD2Sounds gaObjectSoundsSpecialChest[12] = { // 1.14d: 00728488
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_TAINTED,
     SOUND_NONE,
@@ -406,8 +406,8 @@ eD2Sounds eD2Sounds_ARRAY_00728488[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728488, "eD2Sounds_ARRAY_00728488");
-eD2Sounds eD2Sounds_ARRAY_007284b8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsSpecialChest, "gaObjectSoundsSpecialChest");
+eD2Sounds gaObjectSoundsExpansionChest[12] = { // 1.14d: 007284b8
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_COMPLETE_TOWER,
     SOUND_NONE,
@@ -420,8 +420,8 @@ eD2Sounds eD2Sounds_ARRAY_007284b8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007284b8, "eD2Sounds_ARRAY_007284b8");
-eD2Sounds eD2Sounds_ARRAY_007284e8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsExpansionChest, "gaObjectSoundsExpansionChest");
+eD2Sounds gaObjectSoundsChestLargeAct1[12] = { // 1.14d: 007284e8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_SUMMONER,
@@ -434,8 +434,8 @@ eD2Sounds eD2Sounds_ARRAY_007284e8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007284e8, "eD2Sounds_ARRAY_007284e8");
-eD2Sounds eD2Sounds_ARRAY_00728518[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsChestLargeAct1, "gaObjectSoundsChestLargeAct1");
+eD2Sounds gaObjectSoundsCoffinAndQuestChest[12] = { // 1.14d: 00728518
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_TAINTED,
     SOUND_NONE,
@@ -448,8 +448,8 @@ eD2Sounds eD2Sounds_ARRAY_00728518[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728518, "eD2Sounds_ARRAY_00728518");
-eD2Sounds eD2Sounds_ARRAY_00728548[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsCoffinAndQuestChest, "gaObjectSoundsCoffinAndQuestChest");
+eD2Sounds gaObjectSoundsCocoon[12] = { // 1.14d: 00728548
     SOUND_NONE,
     SOUND_PALADIN_ACT2_COMPLETE_TIGHTSPOT,
     SOUND_NONE,
@@ -462,8 +462,8 @@ eD2Sounds eD2Sounds_ARRAY_00728548[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728548, "eD2Sounds_ARRAY_00728548");
-eD2Sounds eD2Sounds_ARRAY_00728578[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsCocoon, "gaObjectSoundsCocoon");
+eD2Sounds gaObjectSoundsCorpseOnStick[12] = { // 1.14d: 00728578
     SOUND_NONE,
     SOUND_PALADIN_ACT2_FIND_CLAWVIPER,
     SOUND_NONE,
@@ -476,8 +476,8 @@ eD2Sounds eD2Sounds_ARRAY_00728578[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728578, "eD2Sounds_ARRAY_00728578");
-eD2Sounds eD2Sounds_ARRAY_007285a8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsCorpseOnStick, "gaObjectSoundsCorpseOnStick");
+eD2Sounds gaObjectSoundsCorpse[12] = { // 1.14d: 007285a8
     SOUND_NONE,
     SOUND_PALADIN_ACT2_FIND_SUMMONER,
     SOUND_NONE,
@@ -490,8 +490,8 @@ eD2Sounds eD2Sounds_ARRAY_007285a8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007285a8, "eD2Sounds_ARRAY_007285a8");
-eD2Sounds eD2Sounds_ARRAY_007285d8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsCorpse, "gaObjectSoundsCorpse");
+eD2Sounds gaObjectSoundsExplodingCowTrap[12] = { // 1.14d: 007285d8
     SOUND_NONE,
     SOUND_MONSTER_CAST_COLD,
     SOUND_NONE,
@@ -504,8 +504,8 @@ eD2Sounds eD2Sounds_ARRAY_007285d8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007285d8, "eD2Sounds_ARRAY_007285d8");
-eD2Sounds eD2Sounds_ARRAY_00728608[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsExplodingCowTrap, "gaObjectSoundsExplodingCowTrap");
+eD2Sounds gaObjectSoundsDiabloSeal[12] = { // 1.14d: 00728608
     SOUND_NONE,
     SOUND_PALADIN_ACT2_FIND_TOMB_DECOY,
     SOUND_NONE,
@@ -518,8 +518,8 @@ eD2Sounds eD2Sounds_ARRAY_00728608[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728608, "eD2Sounds_ARRAY_00728608");
-eD2Sounds eD2Sounds_ARRAY_00728638[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsDiabloSeal, "gaObjectSoundsDiabloSeal");
+eD2Sounds gaObjectSoundsArcaneSanctuaryPortal[12] = { // 1.14d: 00728638
     SOUND_NONE,
     SOUND_PALADIN_ACT2_FIND_TOMB_TRUE,
     SOUND_NONE,
@@ -532,8 +532,8 @@ eD2Sounds eD2Sounds_ARRAY_00728638[12] = {
     SOUND_CURSOR_SELECT,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728638, "eD2Sounds_ARRAY_00728638");
-eD2Sounds eD2Sounds_ARRAY_00728668[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsArcaneSanctuaryPortal, "gaObjectSoundsArcaneSanctuaryPortal");
+eD2Sounds gaObjectSoundsMonasteryDoubleDoor[12] = { // 1.14d: 00728668
     SOUND_PALADIN_ACT3_FIND_LAMESEN,
     SOUND_PALADIN_ACT3_FIND_JADE,
     SOUND_NONE,
@@ -546,8 +546,8 @@ eD2Sounds eD2Sounds_ARRAY_00728668[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728668, "eD2Sounds_ARRAY_00728668");
-eD2Sounds eD2Sounds_ARRAY_00728698[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsMonasteryDoubleDoor, "gaObjectSoundsMonasteryDoubleDoor");
+eD2Sounds gaObjectSoundsDurielAndTyraelDoor[12] = { // 1.14d: 00728698
     SOUND_NONE,
     SOUND_PALADIN_ACT2_TRIGGER_FIELD,
     SOUND_NONE,
@@ -560,8 +560,8 @@ eD2Sounds eD2Sounds_ARRAY_00728698[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728698, "eD2Sounds_ARRAY_00728698");
-eD2Sounds eD2Sounds_ARRAY_007286c8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsDurielAndTyraelDoor, "gaObjectSoundsDurielAndTyraelDoor");
+eD2Sounds gaObjectSoundsCathedralDoor[12] = { // 1.14d: 007286c8
     SOUND_PALADIN_ACT3_COMPLETE_BLACKENED,
     SOUND_NONE,
     SOUND_PALADIN_ACT3_COMPLETE_BENEATH,
@@ -574,8 +574,8 @@ eD2Sounds eD2Sounds_ARRAY_007286c8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007286c8, "eD2Sounds_ARRAY_007286c8");
-eD2Sounds eD2Sounds_ARRAY_007286f8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsCathedralDoor, "gaObjectSoundsCathedralDoor");
+eD2Sounds gaObjectSoundsHellGatePortal[12] = { // 1.14d: 007286f8
     SOUND_NONE,
     SOUND_PALADIN_ACT3_COMPLETE_BLADE,
     SOUND_NONE,
@@ -588,8 +588,8 @@ eD2Sounds eD2Sounds_ARRAY_007286f8[12] = {
     SOUND_CURSOR_SELECT,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007286f8, "eD2Sounds_ARRAY_007286f8");
-eD2Sounds eD2Sounds_ARRAY_00728728[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsHellGatePortal, "gaObjectSoundsHellGatePortal");
+eD2Sounds gaObjectSoundsGateAndGrateDoor[12] = { // 1.14d: 00728728
     SOUND_PALADIN_ACT3_FIND_BENEATH,
     SOUND_NONE,
     SOUND_PALADIN_ACT3_COMPLETE_LAMESEN,
@@ -602,8 +602,8 @@ eD2Sounds eD2Sounds_ARRAY_00728728[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728728, "eD2Sounds_ARRAY_00728728");
-eD2Sounds eD2Sounds_ARRAY_00728758[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsGateAndGrateDoor, "gaObjectSoundsGateAndGrateDoor");
+eD2Sounds gaObjectSoundsSecretDoor[12] = { // 1.14d: 00728758
     SOUND_NONE,
     SOUND_PALADIN_ACT3_FIND_BLACKENED,
     SOUND_NONE,
@@ -616,8 +616,8 @@ eD2Sounds eD2Sounds_ARRAY_00728758[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728758, "eD2Sounds_ARRAY_00728758");
-eD2Sounds eD2Sounds_ARRAY_00728788[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsSecretDoor, "gaObjectSoundsSecretDoor");
+eD2Sounds gaObjectSoundsLogAndSlimeDoor[12] = { // 1.14d: 00728788
     SOUND_NONE,
     SOUND_PALADIN_ACT3_FIND_DRAIN,
     SOUND_NONE,
@@ -630,8 +630,8 @@ eD2Sounds eD2Sounds_ARRAY_00728788[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728788, "eD2Sounds_ARRAY_00728788");
-eD2Sounds eD2Sounds_ARRAY_007287b8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsLogAndSlimeDoor, "gaObjectSoundsLogAndSlimeDoor");
+eD2Sounds gaObjectSoundsTombDoor[12] = { // 1.14d: 007287b8
     SOUND_PALADIN_ACT3_FIND_GUARDIAN,
     SOUND_PALADIN_ACT3_FIND_GUARDIAN,
     SOUND_NONE,
@@ -644,8 +644,8 @@ eD2Sounds eD2Sounds_ARRAY_007287b8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007287b8, "eD2Sounds_ARRAY_007287b8");
-eD2Sounds eD2Sounds_ARRAY_007287e8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsTombDoor, "gaObjectSoundsTombDoor");
+eD2Sounds gaObjectSoundsWoodenDoor[12] = { // 1.14d: 007287e8
     SOUND_PALADIN_ACT3_FIND_LAMESEN,
     SOUND_NONE,
     SOUND_PALADIN_ACT3_FIND_JADE,
@@ -658,8 +658,8 @@ eD2Sounds eD2Sounds_ARRAY_007287e8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007287e8, "eD2Sounds_ARRAY_007287e8");
-eD2Sounds eD2Sounds_ARRAY_00728848[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsWoodenDoor, "gaObjectSoundsWoodenDoor");
+eD2Sounds gaObjectSoundsDungeonBasket[12] = { // 1.14d: 00728848
     SOUND_NONE,
     SOUND_PALADIN_ACT4_FREE_IZUAL,
     SOUND_NONE,
@@ -672,8 +672,8 @@ eD2Sounds eD2Sounds_ARRAY_00728848[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728848, "eD2Sounds_ARRAY_00728848");
-eD2Sounds eD2Sounds_ARRAY_00728878[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsDungeonBasket, "gaObjectSoundsDungeonBasket");
+eD2Sounds gaObjectSoundsDungeonGuy[12] = { // 1.14d: 00728878
     SOUND_NONE,
     SOUND_SORCERESS_CANTCARRY_1,
     SOUND_NONE,
@@ -686,8 +686,8 @@ eD2Sounds eD2Sounds_ARRAY_00728878[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728878, "eD2Sounds_ARRAY_00728878");
-eD2Sounds eD2Sounds_ARRAY_007288a8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsDungeonGuy, "gaObjectSoundsDungeonGuy");
+eD2Sounds gaObjectSoundsFire[12] = { // 1.14d: 007288a8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -700,8 +700,8 @@ eD2Sounds eD2Sounds_ARRAY_007288a8[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007288a8, "eD2Sounds_ARRAY_007288a8");
-eD2Sounds eD2Sounds_ARRAY_007288d8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsFire, "gaObjectSoundsFire");
+eD2Sounds gaObjectSoundsFissure[12] = { // 1.14d: 007288d8
     SOUND_NONE,
     SOUND_SORCERESS_CHAT_C_2,
     SOUND_NONE,
@@ -714,8 +714,8 @@ eD2Sounds eD2Sounds_ARRAY_007288d8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007288d8, "eD2Sounds_ARRAY_007288d8");
-eD2Sounds eD2Sounds_ARRAY_00728908[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsFissure, "gaObjectSoundsFissure");
+eD2Sounds gaObjectSoundsTempleObject[12] = { // 1.14d: 00728908
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_TOMB_DECOY,
     SOUND_NONE,
@@ -728,8 +728,8 @@ eD2Sounds eD2Sounds_ARRAY_00728908[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728908, "eD2Sounds_ARRAY_00728908");
-eD2Sounds eD2Sounds_ARRAY_00728938[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsTempleObject, "gaObjectSoundsTempleObject");
+eD2Sounds gaObjectSoundsFlies[12] = { // 1.14d: 00728938
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -742,8 +742,8 @@ eD2Sounds eD2Sounds_ARRAY_00728938[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728938, "eD2Sounds_ARRAY_00728938");
-eD2Sounds eD2Sounds_ARRAY_00728968[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsFlies, "gaObjectSoundsFlies");
+eD2Sounds gaObjectSoundsFloorTrap[12] = { // 1.14d: 00728968
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_FIND_JADE,
     SOUND_NONE,
@@ -756,8 +756,8 @@ eD2Sounds eD2Sounds_ARRAY_00728968[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728968, "eD2Sounds_ARRAY_00728968");
-eD2Sounds eD2Sounds_ARRAY_00728998[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsFloorTrap, "gaObjectSoundsFloorTrap");
+eD2Sounds gaObjectSoundsRogueFountain[12] = { // 1.14d: 00728998
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -770,8 +770,8 @@ eD2Sounds eD2Sounds_ARRAY_00728998[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728998, "eD2Sounds_ARRAY_00728998");
-eD2Sounds eD2Sounds_ARRAY_007289c8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsRogueFountain, "gaObjectSoundsRogueFountain");
+eD2Sounds gaObjectSoundsCainGibbet[12] = { // 1.14d: 007289c8
     SOUND_NONE,
     SOUND_SORCERESS_CHAT_F_1,
     SOUND_NONE,
@@ -784,8 +784,8 @@ eD2Sounds eD2Sounds_ARRAY_007289c8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007289c8, "eD2Sounds_ARRAY_007289c8");
-eD2Sounds eD2Sounds_ARRAY_007289f8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsCainGibbet, "gaObjectSoundsCainGibbet");
+eD2Sounds gaObjectSoundsGidbinnDecoy[12] = { // 1.14d: 007289f8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -798,8 +798,8 @@ eD2Sounds eD2Sounds_ARRAY_007289f8[12] = {
     SOUND_CURSOR_PASS,
     SOUND_SORCERESS_CHAT_G_1,
     SOUND_CURSOR_SELECT
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007289f8, "eD2Sounds_ARRAY_007289f8");
-eD2Sounds eD2Sounds_ARRAY_00728a28[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsGidbinnDecoy, "gaObjectSoundsGidbinnDecoy");
+eD2Sounds gaObjectSoundsMaggotGooPile[12] = { // 1.14d: 00728a28
     SOUND_NONE,
     SOUND_SORCERESS_NEEDKEY_1,
     SOUND_NONE,
@@ -812,8 +812,8 @@ eD2Sounds eD2Sounds_ARRAY_00728a28[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728a28, "eD2Sounds_ARRAY_00728a28");
-eD2Sounds eD2Sounds_ARRAY_00728a58[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsMaggotGooPile, "gaObjectSoundsMaggotGooPile");
+eD2Sounds gaObjectSoundsBaalMrBox[12] = { // 1.14d: 00728a58
     SOUND_NONE,
     SOUND_AKARA_GREETING_TIME_3,
     SOUND_NONE,
@@ -826,8 +826,8 @@ eD2Sounds eD2Sounds_ARRAY_00728a58[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728a58, "eD2Sounds_ARRAY_00728a58");
-eD2Sounds eD2Sounds_ARRAY_00728a88[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsBaalMrBox, "gaObjectSoundsBaalMrBox");
+eD2Sounds gaObjectSoundsHoleInGround[12] = { // 1.14d: 00728a88
     SOUND_NONE,
     SOUND_SORCERESS_NEEDMANA_2,
     SOUND_NONE,
@@ -840,8 +840,8 @@ eD2Sounds eD2Sounds_ARRAY_00728a88[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728a88, "eD2Sounds_ARRAY_00728a88");
-eD2Sounds eD2Sounds_ARRAY_00728ab8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsHoleInGround, "gaObjectSoundsHoleInGround");
+eD2Sounds gaObjectSoundsHellBrazier[12] = { // 1.14d: 00728ab8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -854,8 +854,8 @@ eD2Sounds eD2Sounds_ARRAY_00728ab8[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728ab8, "eD2Sounds_ARRAY_00728ab8");
-eD2Sounds eD2Sounds_ARRAY_00728ae8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsHellBrazier, "gaObjectSoundsHellBrazier");
+eD2Sounds gaObjectSoundsHellforge[12] = { // 1.14d: 00728ae8
     SOUND_NONE,
     SOUND_QUEST_HORADRIC_STAFF_LIGHT,
     SOUND_NONE,
@@ -868,8 +868,8 @@ eD2Sounds eD2Sounds_ARRAY_00728ae8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728ae8, "eD2Sounds_ARRAY_00728ae8");
-eD2Sounds eD2Sounds_ARRAY_00728b18[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsHellforge, "gaObjectSoundsHellforge");
+eD2Sounds gaObjectSoundsHollowLog[12] = { // 1.14d: 00728b18
     SOUND_NONE,
     SOUND_PALADIN_AURA_PRAYER,
     SOUND_NONE,
@@ -882,8 +882,8 @@ eD2Sounds eD2Sounds_ARRAY_00728b18[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728b18, "eD2Sounds_ARRAY_00728b18");
-eD2Sounds eD2Sounds_ARRAY_00728b48[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsHollowLog, "gaObjectSoundsHollowLog");
+eD2Sounds gaObjectSoundsHoradricOrifice[12] = { // 1.14d: 00728b48
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -896,8 +896,8 @@ eD2Sounds eD2Sounds_ARRAY_00728b48[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728b48, "eD2Sounds_ARRAY_00728b48");
-eD2Sounds eD2Sounds_ARRAY_00728b78[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsHoradricOrifice, "gaObjectSoundsHoradricOrifice");
+eD2Sounds gaObjectSoundsSewerLever[12] = { // 1.14d: 00728b78
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_BURIAL,
     SOUND_NONE,
@@ -910,8 +910,8 @@ eD2Sounds eD2Sounds_ARRAY_00728b78[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728b78, "eD2Sounds_ARRAY_00728b78");
-eD2Sounds eD2Sounds_ARRAY_00728ba8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsSewerLever, "gaObjectSoundsSewerLever");
+eD2Sounds gaObjectSoundsMalus[12] = { // 1.14d: 00728ba8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_SORCERESS_NOT_IN_TOWN_1,
@@ -924,8 +924,8 @@ eD2Sounds eD2Sounds_ARRAY_00728ba8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728ba8, "eD2Sounds_ARRAY_00728ba8");
-eD2Sounds eD2Sounds_ARRAY_00728bd8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsMalus, "gaObjectSoundsMalus");
+eD2Sounds gaObjectSoundsMephistoBridge[12] = { // 1.14d: 00728bd8
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_WILDERNESS,
     SOUND_NONE,
@@ -938,8 +938,8 @@ eD2Sounds eD2Sounds_ARRAY_00728bd8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728bd8, "eD2Sounds_ARRAY_00728bd8");
-eD2Sounds eD2Sounds_ARRAY_00728c08[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsMephistoBridge, "gaObjectSoundsMephistoBridge");
+eD2Sounds gaObjectSoundsCompellingOrb[12] = { // 1.14d: 00728c08
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -952,8 +952,8 @@ eD2Sounds eD2Sounds_ARRAY_00728c08[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728c08, "eD2Sounds_ARRAY_00728c08");
-eD2Sounds eD2Sounds_ARRAY_00728c38[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsCompellingOrb, "gaObjectSoundsCompellingOrb");
+eD2Sounds gaObjectSoundsRatNest[12] = { // 1.14d: 00728c38
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_COMPLETE_ANDARIEL,
     SOUND_NONE,
@@ -966,8 +966,8 @@ eD2Sounds eD2Sounds_ARRAY_00728c38[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728c38, "eD2Sounds_ARRAY_00728c38");
-eD2Sounds eD2Sounds_ARRAY_00728c68[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsRatNest, "gaObjectSoundsRatNest");
+eD2Sounds gaObjectSoundsRiverDummy[12] = { // 1.14d: 00728c68
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -980,8 +980,8 @@ eD2Sounds eD2Sounds_ARRAY_00728c68[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728c68, "eD2Sounds_ARRAY_00728c68");
-eD2Sounds eD2Sounds_ARRAY_00728c98[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsRiverDummy, "gaObjectSoundsRiverDummy");
+eD2Sounds gaObjectSoundsRockPileAndGroundTomb[12] = { // 1.14d: 00728c98
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_COMPLETE_TOWER,
     SOUND_NONE,
@@ -994,8 +994,8 @@ eD2Sounds eD2Sounds_ARRAY_00728c98[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728c98, "eD2Sounds_ARRAY_00728c98");
-eD2Sounds eD2Sounds_ARRAY_00728cc8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsRockPileAndGroundTomb, "gaObjectSoundsRockPileAndGroundTomb");
+eD2Sounds gaObjectSoundsShrineHealthMana[12] = { // 1.14d: 00728cc8
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_CATACOMBS,
     SOUND_NONE,
@@ -1008,8 +1008,8 @@ eD2Sounds eD2Sounds_ARRAY_00728cc8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728cc8, "eD2Sounds_ARRAY_00728cc8");
-eD2Sounds eD2Sounds_ARRAY_00728cf8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsShrineHealthMana, "gaObjectSoundsShrineHealthMana");
+eD2Sounds gaObjectSoundsShrineMagic[12] = { // 1.14d: 00728cf8
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_DEN,
     SOUND_NONE,
@@ -1022,8 +1022,8 @@ eD2Sounds eD2Sounds_ARRAY_00728cf8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728cf8, "eD2Sounds_ARRAY_00728cf8");
-eD2Sounds eD2Sounds_ARRAY_00728d28[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsShrineMagic, "gaObjectSoundsShrineMagic");
+eD2Sounds gaObjectSoundsInnerHellShrine[12] = { // 1.14d: 00728d28
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_JAIL,
     SOUND_NONE,
@@ -1036,8 +1036,8 @@ eD2Sounds eD2Sounds_ARRAY_00728d28[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728d28, "eD2Sounds_ARRAY_00728d28");
-eD2Sounds eD2Sounds_ARRAY_00728d58[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsInnerHellShrine, "gaObjectSoundsInnerHellShrine");
+eD2Sounds gaObjectSoundsInnerHellShrine2[12] = { // 1.14d: 00728d58
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_MONASTERY,
     SOUND_NONE,
@@ -1050,8 +1050,8 @@ eD2Sounds eD2Sounds_ARRAY_00728d58[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728d58, "eD2Sounds_ARRAY_00728d58");
-eD2Sounds eD2Sounds_ARRAY_00728d88[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsInnerHellShrine2, "gaObjectSoundsInnerHellShrine2");
+eD2Sounds gaObjectSoundsInnerHellShrine3[12] = { // 1.14d: 00728d88
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_TOWER,
     SOUND_NONE,
@@ -1064,8 +1064,8 @@ eD2Sounds eD2Sounds_ARRAY_00728d88[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728d88, "eD2Sounds_ARRAY_00728d88");
-eD2Sounds eD2Sounds_ARRAY_00728db8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsInnerHellShrine3, "gaObjectSoundsInnerHellShrine3");
+eD2Sounds gaObjectSoundsHolyShrine[12] = { // 1.14d: 00728db8
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_TREE,
     SOUND_NONE,
@@ -1078,8 +1078,8 @@ eD2Sounds eD2Sounds_ARRAY_00728db8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728db8, "eD2Sounds_ARRAY_00728db8");
-eD2Sounds eD2Sounds_ARRAY_00728e18[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsHolyShrine, "gaObjectSoundsHolyShrine");
+eD2Sounds gaObjectSoundsSnakeWomanShrine[12] = { // 1.14d: 00728e18
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_WILDERNESS,
     SOUND_NONE,
@@ -1092,8 +1092,8 @@ eD2Sounds eD2Sounds_ARRAY_00728e18[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728e18, "eD2Sounds_ARRAY_00728e18");
-eD2Sounds eD2Sounds_ARRAY_00728e48[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsSnakeWomanShrine, "gaObjectSoundsSnakeWomanShrine");
+eD2Sounds gaObjectSoundsSkeletonSpawnDummy[12] = { // 1.14d: 00728e48
     SOUND_NONE,
     SOUND_SORCERESS_CHAT_C_2,
     SOUND_NONE,
@@ -1106,8 +1106,8 @@ eD2Sounds eD2Sounds_ARRAY_00728e48[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728e48, "eD2Sounds_ARRAY_00728e48");
-eD2Sounds eD2Sounds_ARRAY_00728e78[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsSkeletonSpawnDummy, "gaObjectSoundsSkeletonSpawnDummy");
+eD2Sounds gaObjectSoundsSkullPile[12] = { // 1.14d: 00728e78
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_BEGIN_TAINTED,
     SOUND_NONE,
@@ -1120,8 +1120,8 @@ eD2Sounds eD2Sounds_ARRAY_00728e78[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728e78, "eD2Sounds_ARRAY_00728e78");
-eD2Sounds eD2Sounds_ARRAY_00728ea8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsSkullPile, "gaObjectSoundsSkullPile");
+eD2Sounds gaObjectSoundsStairs[12] = { // 1.14d: 00728ea8
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_COMPLETE_TOMBS,
     SOUND_NONE,
@@ -1134,8 +1134,8 @@ eD2Sounds eD2Sounds_ARRAY_00728ea8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728ea8, "eD2Sounds_ARRAY_00728ea8");
-eD2Sounds eD2Sounds_ARRAY_00728ed8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsStairs, "gaObjectSoundsStairs");
+eD2Sounds gaObjectSoundsPillarHObject2[12] = { // 1.14d: 00728ed8
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_ARCANE,
     SOUND_NONE,
@@ -1148,8 +1148,8 @@ eD2Sounds eD2Sounds_ARRAY_00728ed8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728ed8, "eD2Sounds_ARRAY_00728ed8");
-eD2Sounds eD2Sounds_ARRAY_00728f08[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsPillarHObject2, "gaObjectSoundsPillarHObject2");
+eD2Sounds gaObjectSoundsPillarHObject1[12] = { // 1.14d: 00728f08
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_CLAWVIPER,
     SOUND_NONE,
@@ -1162,8 +1162,8 @@ eD2Sounds eD2Sounds_ARRAY_00728f08[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728f08, "eD2Sounds_ARRAY_00728f08");
-eD2Sounds eD2Sounds_ARRAY_00728f38[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsPillarHObject1, "gaObjectSoundsPillarHObject1");
+eD2Sounds gaObjectSoundsHiddenStashHObject4[12] = { // 1.14d: 00728f38
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_RADAMENT,
     SOUND_NONE,
@@ -1176,8 +1176,8 @@ eD2Sounds eD2Sounds_ARRAY_00728f38[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728f38, "eD2Sounds_ARRAY_00728f38");
-eD2Sounds eD2Sounds_ARRAY_00728f68[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsHiddenStashHObject4, "gaObjectSoundsHiddenStashHObject4");
+eD2Sounds gaObjectSoundsHiddenStashHObject5[12] = { // 1.14d: 00728f68
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_SUMMONER,
     SOUND_NONE,
@@ -1190,8 +1190,8 @@ eD2Sounds eD2Sounds_ARRAY_00728f68[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728f68, "eD2Sounds_ARRAY_00728f68");
-eD2Sounds eD2Sounds_ARRAY_00728f98[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsHiddenStashHObject5, "gaObjectSoundsHiddenStashHObject5");
+eD2Sounds gaObjectSoundsJungleStashAndAltar[12] = { // 1.14d: 00728f98
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_TOMB_DECOY,
     SOUND_NONE,
@@ -1204,8 +1204,8 @@ eD2Sounds eD2Sounds_ARRAY_00728f98[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728f98, "eD2Sounds_ARRAY_00728f98");
-eD2Sounds eD2Sounds_ARRAY_00728fc8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsJungleStashAndAltar, "gaObjectSoundsJungleStashAndAltar");
+eD2Sounds gaObjectSoundsJungleStash186[12] = { // 1.14d: 00728fc8
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_TOMB_TRUE,
     SOUND_NONE,
@@ -1218,8 +1218,8 @@ eD2Sounds eD2Sounds_ARRAY_00728fc8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728fc8, "eD2Sounds_ARRAY_00728fc8");
-eD2Sounds eD2Sounds_ARRAY_00728ff8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsJungleStash186, "gaObjectSoundsJungleStash186");
+eD2Sounds gaObjectSoundsJungleStash187[12] = { // 1.14d: 00728ff8
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_NEAR_TIGHTSPOT,
     SOUND_NONE,
@@ -1232,8 +1232,8 @@ eD2Sounds eD2Sounds_ARRAY_00728ff8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728ff8, "eD2Sounds_ARRAY_00728ff8");
-eD2Sounds eD2Sounds_ARRAY_00729028[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsJungleStash187, "gaObjectSoundsJungleStash187");
+eD2Sounds gaObjectSoundsJungleStash188[12] = { // 1.14d: 00729028
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_TRIGGER_FIELD,
     SOUND_NONE,
@@ -1246,8 +1246,8 @@ eD2Sounds eD2Sounds_ARRAY_00729028[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729028, "eD2Sounds_ARRAY_00729028");
-eD2Sounds eD2Sounds_ARRAY_00729058[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsJungleStash188, "gaObjectSoundsJungleStash188");
+eD2Sounds gaObjectSoundsMephistoLairStash[12] = { // 1.14d: 00729058
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_COMPLETE_BENEATH,
     SOUND_NONE,
@@ -1260,8 +1260,8 @@ eD2Sounds eD2Sounds_ARRAY_00729058[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729058, "eD2Sounds_ARRAY_00729058");
-eD2Sounds eD2Sounds_ARRAY_00729088[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsMephistoLairStash, "gaObjectSoundsMephistoLairStash");
+eD2Sounds gaObjectSoundsStashBox[12] = { // 1.14d: 00729088
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_COMPLETE_BLACKENED,
     SOUND_NONE,
@@ -1274,8 +1274,8 @@ eD2Sounds eD2Sounds_ARRAY_00729088[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729088, "eD2Sounds_ARRAY_00729088");
-eD2Sounds eD2Sounds_ARRAY_007290b8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsStashBox, "gaObjectSoundsStashBox");
+eD2Sounds gaObjectSoundsTrappedSoul[12] = { // 1.14d: 007290b8
     SOUND_NONE,
     SOUND_OBJECT_DOOR_DURIEL,
     SOUND_NONE,
@@ -1288,8 +1288,8 @@ eD2Sounds eD2Sounds_ARRAY_007290b8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007290b8, "eD2Sounds_ARRAY_007290b8");
-eD2Sounds eD2Sounds_ARRAY_007290e8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsTrappedSoul, "gaObjectSoundsTrappedSoul");
+eD2Sounds gaObjectSoundsLooseRock[12] = { // 1.14d: 007290e8
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_COMPLETE_BLADE,
     SOUND_NONE,
@@ -1302,8 +1302,8 @@ eD2Sounds eD2Sounds_ARRAY_007290e8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007290e8, "eD2Sounds_ARRAY_007290e8");
-eD2Sounds eD2Sounds_ARRAY_00729118[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsLooseRock, "gaObjectSoundsLooseRock");
+eD2Sounds gaObjectSoundsHiddenStashRock[12] = { // 1.14d: 00729118
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_COMPLETE_GUARDIAN,
     SOUND_NONE,
@@ -1316,8 +1316,8 @@ eD2Sounds eD2Sounds_ARRAY_00729118[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729118, "eD2Sounds_ARRAY_00729118");
-eD2Sounds eD2Sounds_ARRAY_00729148[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsHiddenStashRock, "gaObjectSoundsHiddenStashRock");
+eD2Sounds gaObjectSoundsTaintedSunAltar[12] = { // 1.14d: 00729148
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_COMPLETE_LAMESEN,
     SOUND_NONE,
@@ -1330,8 +1330,8 @@ eD2Sounds eD2Sounds_ARRAY_00729148[12] = {
     SOUND_CURSOR_SELECT,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729148, "eD2Sounds_ARRAY_00729148");
-eD2Sounds eD2Sounds_ARRAY_00729178[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsTaintedSunAltar, "gaObjectSoundsTaintedSunAltar");
+eD2Sounds gaObjectSoundsTeleportPad[12] = { // 1.14d: 00729178
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1344,8 +1344,8 @@ eD2Sounds eD2Sounds_ARRAY_00729178[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729178, "eD2Sounds_ARRAY_00729178");
-eD2Sounds eD2Sounds_ARRAY_007291a8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsTeleportPad, "gaObjectSoundsTeleportPad");
+eD2Sounds gaObjectSoundsQuestTome[12] = { // 1.14d: 007291a8
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_FIND_BLACKENED,
     SOUND_NONE,
@@ -1358,8 +1358,8 @@ eD2Sounds eD2Sounds_ARRAY_007291a8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007291a8, "eD2Sounds_ARRAY_007291a8");
-eD2Sounds eD2Sounds_ARRAY_007291d8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsQuestTome, "gaObjectSoundsQuestTome");
+eD2Sounds gaObjectSoundsTorch[12] = { // 1.14d: 007291d8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1372,8 +1372,8 @@ eD2Sounds eD2Sounds_ARRAY_007291d8[12] = {
     SOUND_CURSOR_DURABILITY_BREAK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007291d8, "eD2Sounds_ARRAY_007291d8");
-eD2Sounds eD2Sounds_ARRAY_00729208[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsTorch, "gaObjectSoundsTorch");
+eD2Sounds gaObjectSoundsPortal[12] = { // 1.14d: 00729208
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_FIND_DRAIN,
     SOUND_NONE,
@@ -1386,8 +1386,8 @@ eD2Sounds eD2Sounds_ARRAY_00729208[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729208, "eD2Sounds_ARRAY_00729208");
-eD2Sounds eD2Sounds_ARRAY_00729238[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsPortal, "gaObjectSoundsPortal");
+eD2Sounds gaObjectSoundsUrnAndJar[12] = { // 1.14d: 00729238
     SOUND_NONE,
     SOUND_SORCERESS_ACT3_FIND_LAMESEN,
     SOUND_NONE,
@@ -1400,8 +1400,8 @@ eD2Sounds eD2Sounds_ARRAY_00729238[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729238, "eD2Sounds_ARRAY_00729238");
-eD2Sounds eD2Sounds_ARRAY_00729268[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsUrnAndJar, "gaObjectSoundsUrnAndJar");
+eD2Sounds gaObjectSoundsExplodingChest[12] = { // 1.14d: 00729268
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_BURIAL,
     SOUND_NONE,
@@ -1414,8 +1414,8 @@ eD2Sounds eD2Sounds_ARRAY_00729268[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729268, "eD2Sounds_ARRAY_00729268");
-eD2Sounds eD2Sounds_ARRAY_00729298[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsExplodingChest, "gaObjectSoundsExplodingChest");
+eD2Sounds gaObjectSoundsVileDogAfterglow[12] = { // 1.14d: 00729298
     SOUND_NONE,
     SOUND_NONE,
     SOUND_SCENE_CATHEDRAL,
@@ -1428,8 +1428,8 @@ eD2Sounds eD2Sounds_ARRAY_00729298[12] = {
     SOUND_CURSOR_PASS,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729298, "eD2Sounds_ARRAY_00729298");
-eD2Sounds eD2Sounds_ARRAY_007292c8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsVileDogAfterglow, "gaObjectSoundsVileDogAfterglow");
+eD2Sounds gaObjectSoundsWaypoint[12] = { // 1.14d: 007292c8
     SOUND_NONE,
     SOUND_AKARA_GREETING_RETURN,
     SOUND_NONE,
@@ -1442,8 +1442,8 @@ eD2Sounds eD2Sounds_ARRAY_007292c8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007292c8, "eD2Sounds_ARRAY_007292c8");
-eD2Sounds eD2Sounds_ARRAY_007292f8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsWaypoint, "gaObjectSoundsWaypoint");
+eD2Sounds gaObjectSoundsWeaponRack[12] = { // 1.14d: 007292f8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_AKARA_GREETING_TIME_1,
@@ -1456,7 +1456,7 @@ eD2Sounds eD2Sounds_ARRAY_007292f8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007292f8, "eD2Sounds_ARRAY_007292f8");
+}; D2_GLOBAL_GUARD(gaObjectSoundsWeaponRack, "gaObjectSoundsWeaponRack");
 eD2Sounds gaUnitSoundTableModeChange[12] = {
     SOUND_NONE,
     SOUND_AKARA_GREETING_TIME_2,
@@ -1471,7 +1471,7 @@ eD2Sounds gaUnitSoundTableModeChange[12] = {
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(gaUnitSoundTableModeChange, "gaUnitSoundTableModeChange");
-eD2Sounds eD2Sounds_ARRAY_00729358[12] = {
+eD2Sounds gaObjectSoundsTownMainGate[12] = { // 1.14d: 00729358
     SOUND_NONE,
     SOUND_AKARA_ACT1_Q1_SUCCESS,
     SOUND_NONE,
@@ -1484,8 +1484,8 @@ eD2Sounds eD2Sounds_ARRAY_00729358[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729358, "eD2Sounds_ARRAY_00729358");
-eD2Sounds eD2Sounds_ARRAY_00729388[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsTownMainGate, "gaObjectSoundsTownMainGate");
+eD2Sounds gaObjectSoundsAncientStatue[12] = { // 1.14d: 00729388
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1498,8 +1498,8 @@ eD2Sounds eD2Sounds_ARRAY_00729388[12] = {
     SOUND_CURSOR_BUTTON_CLICK,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729388, "eD2Sounds_ARRAY_00729388");
-eD2Sounds eD2Sounds_ARRAY_007293b8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsAncientStatue, "gaObjectSoundsAncientStatue");
+eD2Sounds gaObjectSoundsAncientsDoor[12] = { // 1.14d: 007293b8
     SOUND_NONE,
     SOUND_AKARA_ACT1_GOSSIP_5,
     SOUND_NONE,
@@ -1512,8 +1512,8 @@ eD2Sounds eD2Sounds_ARRAY_007293b8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007293b8, "eD2Sounds_ARRAY_007293b8");
-eD2Sounds eD2Sounds_ARRAY_007293e8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsAncientsDoor, "gaObjectSoundsAncientsDoor");
+eD2Sounds gaObjectSoundsBaalPortal[12] = { // 1.14d: 007293e8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1526,8 +1526,8 @@ eD2Sounds eD2Sounds_ARRAY_007293e8[12] = {
     SOUND_CURSOR_PASS,
     SOUND_AKARA_ACT1_Q1_INIT,
     SOUND_CURSOR_SELECT
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007293e8, "eD2Sounds_ARRAY_007293e8");
-eD2Sounds eD2Sounds_ARRAY_00729418[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsBaalPortal, "gaObjectSoundsBaalPortal");
+eD2Sounds gaObjectSoundsBurialChest[12] = { // 1.14d: 00729418
     SOUND_NONE,
     SOUND_AKARA_ACT1_GOSSIP_6,
     SOUND_NONE,
@@ -1540,8 +1540,8 @@ eD2Sounds eD2Sounds_ARRAY_00729418[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729418, "eD2Sounds_ARRAY_00729418");
-eD2Sounds eD2Sounds_ARRAY_00729448[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsBurialChest, "gaObjectSoundsBurialChest");
+eD2Sounds gaObjectSoundsPenDoor[12] = { // 1.14d: 00729448
     SOUND_NONE,
     SOUND_AKARA_ACT1_GOSSIP_7,
     SOUND_NONE,
@@ -1554,8 +1554,8 @@ eD2Sounds eD2Sounds_ARRAY_00729448[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729448, "eD2Sounds_ARRAY_00729448");
-eD2Sounds eD2Sounds_ARRAY_00729478[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsPenDoor, "gaObjectSoundsPenDoor");
+eD2Sounds gaObjectSoundsSkullRockPile[12] = { // 1.14d: 00729478
     SOUND_NONE,
     SOUND_AKARA_ACT1_GOSSIP_8,
     SOUND_NONE,
@@ -1568,8 +1568,8 @@ eD2Sounds eD2Sounds_ARRAY_00729478[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729478, "eD2Sounds_ARRAY_00729478");
-eD2Sounds eD2Sounds_ARRAY_007294a8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsSkullRockPile, "gaObjectSoundsSkullRockPile");
+eD2Sounds gaObjectSoundsSummitDoor[12] = { // 1.14d: 007294a8
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1582,8 +1582,8 @@ eD2Sounds eD2Sounds_ARRAY_007294a8[12] = {
     SOUND_CURSOR_PASS,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007294a8, "eD2Sounds_ARRAY_007294a8");
-eD2Sounds eD2Sounds_ARRAY_007294d8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsSummitDoor, "gaObjectSoundsSummitDoor");
+eD2Sounds gaObjectSoundsDeadPerson[12] = { // 1.14d: 007294d8
     SOUND_NONE,
     SOUND_AKARA_ACT1_INTRO_SOR,
     SOUND_NONE,
@@ -1596,8 +1596,8 @@ eD2Sounds eD2Sounds_ARRAY_007294d8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007294d8, "eD2Sounds_ARRAY_007294d8");
-eD2Sounds eD2Sounds_ARRAY_00729508[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsDeadPerson, "gaObjectSoundsDeadPerson");
+eD2Sounds gaObjectSoundsDeadPersonSecond[12] = { // 1.14d: 00729508
     SOUND_NONE,
     SOUND_AKARA_ACT1_Q1_AFTER,
     SOUND_NONE,
@@ -1610,8 +1610,8 @@ eD2Sounds eD2Sounds_ARRAY_00729508[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729508, "eD2Sounds_ARRAY_00729508");
-eD2Sounds eD2Sounds_ARRAY_00729538[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsDeadPersonSecond, "gaObjectSoundsDeadPersonSecond");
+eD2Sounds gaObjectSoundsExpansionWoodChest[12] = { // 1.14d: 00729538
     SOUND_NONE,
     SOUND_AKARA_ACT1_Q2_AFTER,
     SOUND_NONE,
@@ -1624,8 +1624,8 @@ eD2Sounds eD2Sounds_ARRAY_00729538[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729538, "eD2Sounds_ARRAY_00729538");
-eD2Sounds eD2Sounds_ARRAY_00729568[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsExpansionWoodChest, "gaObjectSoundsExpansionWoodChest");
+eD2Sounds gaObjectSoundsWildernessBarrel[12] = { // 1.14d: 00729568
     SOUND_NONE,
     SOUND_AKARA_ACT1_GOSSIP_10,
     SOUND_NONE,
@@ -1638,8 +1638,8 @@ eD2Sounds eD2Sounds_ARRAY_00729568[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729568, "eD2Sounds_ARRAY_00729568");
-eD2Sounds eD2Sounds_ARRAY_00729598[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsWildernessBarrel, "gaObjectSoundsWildernessBarrel");
+eD2Sounds gaObjectSoundsSiegeHellGate[12] = { // 1.14d: 00729598
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE,
@@ -1652,8 +1652,8 @@ eD2Sounds eD2Sounds_ARRAY_00729598[12] = {
     SOUND_CURSOR_PASS,
     SOUND_AKARA_ACT1_GOSSIP_SOR,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00729598, "eD2Sounds_ARRAY_00729598");
-eD2Sounds eD2Sounds_ARRAY_007295c8[12] = {
+}; D2_GLOBAL_GUARD(gaObjectSoundsSiegeHellGate, "gaObjectSoundsSiegeHellGate");
+eD2Sounds gaObjectSoundsExpansionHiddenStash[12] = { // 1.14d: 007295c8
     SOUND_NONE,
     SOUND_AKARA_ACT1_INTRO,
     SOUND_NONE,
@@ -1666,76 +1666,39 @@ eD2Sounds eD2Sounds_ARRAY_007295c8[12] = {
     SOUND_NONE,
     SOUND_NONE,
     SOUND_NONE
-}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007295c8, "eD2Sounds_ARRAY_007295c8");
+}; D2_GLOBAL_GUARD(gaObjectSoundsExpansionHiddenStash, "gaObjectSoundsExpansionHiddenStash");
 namespace D2Client::UNIT::UnitSnd {
 eD2Sounds * gaUnitSoundTableByClassIdExtra[573] = {
     nullptr,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_007284e8,
-    eD2Sounds_ARRAY_007284e8,
-    eD2Sounds_ARRAY_00727fa8,
-    eD2Sounds_ARRAY_007291a8,
-    eD2Sounds_ARRAY_00729238,
+    gaObjectSoundsCasket,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsCasket,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsChestLargeAct1,
+    gaObjectSoundsChestLargeAct1,
+    gaObjectSoundsBarrelAndCrate,
+    gaObjectSoundsQuestTome,
+    gaObjectSoundsUrnAndJar,
     nullptr,
-    eD2Sounds_ARRAY_00728008,
-    eD2Sounds_ARRAY_00728998,
-    eD2Sounds_ARRAY_00728728,
-    eD2Sounds_ARRAY_00728728,
-    eD2Sounds_ARRAY_007287e8,
-    eD2Sounds_ARRAY_007287e8,
-    eD2Sounds_ARRAY_00728398,
-    eD2Sounds_ARRAY_00728398,
-    eD2Sounds_ARRAY_00728398,
-    eD2Sounds_ARRAY_00728398,
-    eD2Sounds_ARRAY_00728398,
-    eD2Sounds_ARRAY_00728398,
-    eD2Sounds_ARRAY_007286c8,
-    eD2Sounds_ARRAY_007286c8,
-    eD2Sounds_ARRAY_007286c8,
-    eD2Sounds_ARRAY_007289c8,
-    eD2Sounds_ARRAY_00728668,
-    eD2Sounds_ARRAY_00728a88,
-    eD2Sounds_ARRAY_00728278,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007281e8,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    eD2Sounds_ARRAY_00727fa8,
-    eD2Sounds_ARRAY_007286c8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_00728578,
-    eD2Sounds_ARRAY_00728578,
-    eD2Sounds_ARRAY_00729208,
-    eD2Sounds_ARRAY_00729208,
-    eD2Sounds_ARRAY_00728368,
-    eD2Sounds_ARRAY_007287e8,
-    eD2Sounds_ARRAY_007287e8,
-    eD2Sounds_ARRAY_007287e8,
-    eD2Sounds_ARRAY_00728c68,
-    eD2Sounds_ARRAY_00728c68,
+    gaObjectSoundsExplodingBarrel,
+    gaObjectSoundsRogueFountain,
+    gaObjectSoundsGateAndGrateDoor,
+    gaObjectSoundsGateAndGrateDoor,
+    gaObjectSoundsWoodenDoor,
+    gaObjectSoundsWoodenDoor,
+    gaObjectSoundsCairnStone,
+    gaObjectSoundsCairnStone,
+    gaObjectSoundsCairnStone,
+    gaObjectSoundsCairnStone,
+    gaObjectSoundsCairnStone,
+    gaObjectSoundsCairnStone,
+    gaObjectSoundsCathedralDoor,
+    gaObjectSoundsCathedralDoor,
+    gaObjectSoundsCathedralDoor,
+    gaObjectSoundsCainGibbet,
+    gaObjectSoundsMonasteryDoubleDoor,
+    gaObjectSoundsHoleInGround,
+    gaObjectSoundsBrazier,
     nullptr,
     nullptr,
     nullptr,
@@ -1743,499 +1706,536 @@ eD2Sounds * gaUnitSoundTableByClassIdExtra[573] = {
     nullptr,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_007287e8,
-    eD2Sounds_ARRAY_007287e8,
-    nullptr,
-    eD2Sounds_ARRAY_00728cc8,
-    nullptr,
-    eD2Sounds_ARRAY_007283c8,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsRogueBonfire,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_007281b8,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_007283c8,
     nullptr,
-    eD2Sounds_ARRAY_007287b8,
-    eD2Sounds_ARRAY_007287b8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728d28,
-    eD2Sounds_ARRAY_007287b8,
-    eD2Sounds_ARRAY_007287b8,
-    eD2Sounds_ARRAY_00728698,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_00728938,
-    eD2Sounds_ARRAY_00727f78,
-    eD2Sounds_ARRAY_00727f78,
-    eD2Sounds_ARRAY_007292f8,
-    eD2Sounds_ARRAY_007292f8,
-    eD2Sounds_ARRAY_00728ba8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728038,
+    nullptr,
+    nullptr,
+    nullptr,
+    gaObjectSoundsBarrelAndCrate,
+    gaObjectSoundsCathedralDoor,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsCasket,
+    gaObjectSoundsCasket,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsCasket,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsCorpseOnStick,
+    gaObjectSoundsCorpseOnStick,
+    gaObjectSoundsPortal,
+    gaObjectSoundsPortal,
+    gaObjectSoundsInvisibleObject,
+    gaObjectSoundsWoodenDoor,
+    gaObjectSoundsWoodenDoor,
+    gaObjectSoundsWoodenDoor,
+    gaObjectSoundsRiverDummy,
+    gaObjectSoundsRiverDummy,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    gaObjectSoundsWoodenDoor,
+    gaObjectSoundsWoodenDoor,
+    nullptr,
+    gaObjectSoundsShrineHealthMana,
+    nullptr,
+    gaObjectSoundsCasket,
+    nullptr,
+    nullptr,
+    gaObjectSoundsBloodPool,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsCasket,
+    nullptr,
+    gaObjectSoundsTombDoor,
+    gaObjectSoundsTombDoor,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsInnerHellShrine,
+    gaObjectSoundsTombDoor,
+    gaObjectSoundsTombDoor,
+    gaObjectSoundsDurielAndTyraelDoor,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsFlies,
+    gaObjectSoundsArmorStand,
+    gaObjectSoundsArmorStand,
+    gaObjectSoundsWeaponRack,
+    gaObjectSoundsWeaponRack,
+    gaObjectSoundsMalus,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsDrinker,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_00728068,
+    gaObjectSoundsGesturer,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_00728098,
+    gaObjectSoundsTurner,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_00728e18,
-    eD2Sounds_ARRAY_007291d8,
+    gaObjectSoundsSnakeWomanShrine,
+    gaObjectSoundsTorch,
     nullptr,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_00728cc8,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsShrineHealthMana,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_00728d58,
-    eD2Sounds_ARRAY_00728d88,
-    eD2Sounds_ARRAY_00728f08,
-    eD2Sounds_ARRAY_00728e78,
-    eD2Sounds_ARRAY_00728f68,
-    eD2Sounds_ARRAY_00728f38,
-    eD2Sounds_ARRAY_00728758,
+    gaObjectSoundsInnerHellShrine2,
+    gaObjectSoundsInnerHellShrine3,
+    gaObjectSoundsPillarHObject1,
+    gaObjectSoundsSkullPile,
+    gaObjectSoundsHiddenStashHObject5,
+    gaObjectSoundsHiddenStashHObject4,
+    gaObjectSoundsSecretDoor,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_00729298,
+    gaObjectSoundsVileDogAfterglow,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_00728d58,
+    gaObjectSoundsInnerHellShrine2,
     nullptr,
     nullptr,
     nullptr,
     gaUnitSoundTableModeChange,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_007283f8,
-    eD2Sounds_ARRAY_007283f8,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_007283f8,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00729148,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestMedium,
+    gaObjectSoundsChestMedium,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsChestMedium,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsTaintedSunAltar,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_00728b48,
-    eD2Sounds_ARRAY_00728698,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_00729118,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_00729118,
-    eD2Sounds_ARRAY_007288a8,
-    eD2Sounds_ARRAY_007288a8,
-    eD2Sounds_ARRAY_007288a8,
-    eD2Sounds_ARRAY_00728d58,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728b18,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007290e8,
-    eD2Sounds_ARRAY_007290e8,
-    eD2Sounds_ARRAY_007283f8,
-    eD2Sounds_ARRAY_007283f8,
-    eD2Sounds_ARRAY_00728578,
-    eD2Sounds_ARRAY_00728218,
-    eD2Sounds_ARRAY_00728218,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728518,
-    eD2Sounds_ARRAY_007283f8,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_00728f98,
-    eD2Sounds_ARRAY_00728fc8,
-    eD2Sounds_ARRAY_00728ff8,
-    eD2Sounds_ARRAY_00729028,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_00729178,
-    eD2Sounds_ARRAY_007291a8,
-    eD2Sounds_ARRAY_00728ea8,
-    eD2Sounds_ARRAY_00728ea8,
-    eD2Sounds_ARRAY_00728968,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_007283f8,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_00728cf8,
+    gaObjectSoundsHoradricOrifice,
+    gaObjectSoundsDurielAndTyraelDoor,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsHiddenStashRock,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsHiddenStashRock,
+    gaObjectSoundsFire,
+    gaObjectSoundsFire,
+    gaObjectSoundsFire,
+    gaObjectSoundsInnerHellShrine2,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsHollowLog,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsLooseRock,
+    gaObjectSoundsLooseRock,
+    gaObjectSoundsChestMedium,
+    gaObjectSoundsChestMedium,
+    gaObjectSoundsCorpseOnStick,
+    gaObjectSoundsBookshelf,
+    gaObjectSoundsBookshelf,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsCoffinAndQuestChest,
+    gaObjectSoundsChestMedium,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsJungleStashAndAltar,
+    gaObjectSoundsJungleStash186,
+    gaObjectSoundsJungleStash187,
+    gaObjectSoundsJungleStash188,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsTeleportPad,
+    gaObjectSoundsQuestTome,
+    gaObjectSoundsStairs,
+    gaObjectSoundsStairs,
+    gaObjectSoundsFloorTrap,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsChestMedium,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsShrineMagic,
     nullptr,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00729058,
-    eD2Sounds_ARRAY_00729088,
-    eD2Sounds_ARRAY_00728f98,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007287b8,
-    eD2Sounds_ARRAY_007280c8,
-    eD2Sounds_ARRAY_007280c8,
-    nullptr,
-    nullptr,
-    eD2Sounds_ARRAY_007282a8,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsMephistoLairStash,
+    gaObjectSoundsStashBox,
+    gaObjectSoundsJungleStashAndAltar,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsTombDoor,
+    gaObjectSoundsBasket,
+    gaObjectSoundsBasket,
     nullptr,
     nullptr,
-    nullptr,
+    gaObjectSoundsAct3WaterBubbles,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_00728f08,
-    eD2Sounds_ARRAY_00728548,
-    eD2Sounds_ARRAY_00728548,
-    eD2Sounds_ARRAY_00728e78,
-    eD2Sounds_ARRAY_00728d58,
-    nullptr,
-    eD2Sounds_ARRAY_00728788,
-    eD2Sounds_ARRAY_00728788,
-    eD2Sounds_ARRAY_00728788,
-    eD2Sounds_ARRAY_00728d58,
-    eD2Sounds_ARRAY_00728d88,
-    eD2Sounds_ARRAY_00728ed8,
-    eD2Sounds_ARRAY_00728788,
-    eD2Sounds_ARRAY_00728788,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_007282d8,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_007283f8,
-    eD2Sounds_ARRAY_007283f8,
-    eD2Sounds_ARRAY_007283f8,
-    eD2Sounds_ARRAY_00728c38,
-    eD2Sounds_ARRAY_00728308,
-    eD2Sounds_ARRAY_00728c38,
-    eD2Sounds_ARRAY_007280f8,
-    eD2Sounds_ARRAY_007280f8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007285d8,
-    nullptr,
-    eD2Sounds_ARRAY_007289f8,
     nullptr,
     nullptr,
     nullptr,
+    gaObjectSoundsPillarHObject1,
+    gaObjectSoundsCocoon,
+    gaObjectSoundsCocoon,
+    gaObjectSoundsSkullPile,
+    gaObjectSoundsInnerHellShrine2,
     nullptr,
+    gaObjectSoundsLogAndSlimeDoor,
+    gaObjectSoundsLogAndSlimeDoor,
+    gaObjectSoundsLogAndSlimeDoor,
+    gaObjectSoundsInnerHellShrine2,
+    gaObjectSoundsInnerHellShrine3,
+    gaObjectSoundsPillarHObject2,
+    gaObjectSoundsLogAndSlimeDoor,
+    gaObjectSoundsLogAndSlimeDoor,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsBurningTownBody,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestMedium,
+    gaObjectSoundsChestMedium,
+    gaObjectSoundsChestMedium,
+    gaObjectSoundsRatNest,
+    gaObjectSoundsBurningTownBodySecond,
+    gaObjectSoundsRatNest,
+    gaObjectSoundsBed,
+    gaObjectSoundsBed,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsExplodingCowTrap,
     nullptr,
-    nullptr,
-    eD2Sounds_ARRAY_00728e48,
-    eD2Sounds_ARRAY_00728db8,
-    eD2Sounds_ARRAY_00728968,
+    gaObjectSoundsGidbinnDecoy,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_00728a28,
+    nullptr,
+    nullptr,
+    gaObjectSoundsSkeletonSpawnDummy,
+    gaObjectSoundsHolyShrine,
+    gaObjectSoundsFloorTrap,
     nullptr,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_007291d8,
     nullptr,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
+    gaObjectSoundsMaggotGooPile,
     nullptr,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_007280f8,
-    eD2Sounds_ARRAY_00728728,
-    eD2Sounds_ARRAY_00728728,
-    eD2Sounds_ARRAY_00728728,
-    eD2Sounds_ARRAY_00728728,
-    eD2Sounds_ARRAY_007287e8,
-    eD2Sounds_ARRAY_007287e8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_00728638,
-    eD2Sounds_ARRAY_00728d58,
-    eD2Sounds_ARRAY_00728d58,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_00729178,
-    eD2Sounds_ARRAY_00729178,
-    eD2Sounds_ARRAY_00729178,
-    eD2Sounds_ARRAY_00727f48,
-    eD2Sounds_ARRAY_00727f48,
-    eD2Sounds_ARRAY_00727f48,
-    eD2Sounds_ARRAY_00727f48,
-    eD2Sounds_ARRAY_00727f48,
-    eD2Sounds_ARRAY_00727f48,
-    eD2Sounds_ARRAY_00727f48,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00729208,
+    nullptr,
+    nullptr,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsTorch,
+    nullptr,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    nullptr,
+    gaObjectSoundsTorch,
+    gaObjectSoundsCasket,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsBed,
+    gaObjectSoundsGateAndGrateDoor,
+    gaObjectSoundsGateAndGrateDoor,
+    gaObjectSoundsGateAndGrateDoor,
+    gaObjectSoundsGateAndGrateDoor,
+    gaObjectSoundsWoodenDoor,
+    gaObjectSoundsWoodenDoor,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsArcaneSanctuaryPortal,
+    gaObjectSoundsInnerHellShrine2,
+    gaObjectSoundsInnerHellShrine2,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsTeleportPad,
+    gaObjectSoundsTeleportPad,
+    gaObjectSoundsTeleportPad,
+    gaObjectSoundsArcaneThingDummy,
+    gaObjectSoundsArcaneThingDummy,
+    gaObjectSoundsArcaneThingDummy,
+    gaObjectSoundsArcaneThingDummy,
+    gaObjectSoundsArcaneThingDummy,
+    gaObjectSoundsArcaneThingDummy,
+    gaObjectSoundsArcaneThingDummy,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsPortal,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_00728cf8,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsShrineMagic,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_00728bd8,
-    eD2Sounds_ARRAY_007286f8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728278,
-    eD2Sounds_ARRAY_00728278,
-    eD2Sounds_ARRAY_00728278,
+    gaObjectSoundsMephistoBridge,
+    gaObjectSoundsHellGatePortal,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsBrazier,
+    gaObjectSoundsBrazier,
+    gaObjectSoundsBrazier,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_00728518,
-    eD2Sounds_ARRAY_00728518,
-    eD2Sounds_ARRAY_00728518,
-    eD2Sounds_ARRAY_007291a8,
-    eD2Sounds_ARRAY_00728ab8,
-    eD2Sounds_ARRAY_00728ab8,
-    eD2Sounds_ARRAY_00728c98,
+    gaObjectSoundsCoffinAndQuestChest,
+    gaObjectSoundsCoffinAndQuestChest,
+    gaObjectSoundsCoffinAndQuestChest,
+    gaObjectSoundsQuestTome,
+    gaObjectSoundsHellBrazier,
+    gaObjectSoundsHellBrazier,
+    gaObjectSoundsRockPileAndGroundTomb,
     nullptr,
-    eD2Sounds_ARRAY_00728848,
-    eD2Sounds_ARRAY_007285a8,
-    eD2Sounds_ARRAY_00728878,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_00728ea8,
-    eD2Sounds_ARRAY_00728b78,
+    gaObjectSoundsDungeonBasket,
+    gaObjectSoundsCorpse,
+    gaObjectSoundsDungeonGuy,
+    gaObjectSoundsCasket,
+    gaObjectSoundsStairs,
+    gaObjectSoundsSewerLever,
     nullptr,
-    eD2Sounds_ARRAY_007290b8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728e78,
-    eD2Sounds_ARRAY_00728e48,
+    gaObjectSoundsTrappedSoul,
+    gaObjectSoundsTorch,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsSkullPile,
+    gaObjectSoundsSkeletonSpawnDummy,
     nullptr,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728ae8,
-    eD2Sounds_ARRAY_00729208,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsHellforge,
+    gaObjectSoundsPortal,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_007290b8,
-    eD2Sounds_ARRAY_007290b8,
+    gaObjectSoundsTrappedSoul,
+    gaObjectSoundsTrappedSoul,
     nullptr,
-    eD2Sounds_ARRAY_007290b8,
-    eD2Sounds_ARRAY_007290b8,
+    gaObjectSoundsTrappedSoul,
+    gaObjectSoundsTrappedSoul,
     nullptr,
-    eD2Sounds_ARRAY_00728ea8,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728608,
-    eD2Sounds_ARRAY_00728608,
-    eD2Sounds_ARRAY_00728608,
-    eD2Sounds_ARRAY_00728608,
-    eD2Sounds_ARRAY_00728608,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_007288d8,
-    eD2Sounds_ARRAY_00728278,
+    gaObjectSoundsStairs,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsDiabloSeal,
+    gaObjectSoundsDiabloSeal,
+    gaObjectSoundsDiabloSeal,
+    gaObjectSoundsDiabloSeal,
+    gaObjectSoundsDiabloSeal,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsFissure,
+    gaObjectSoundsBrazier,
     nullptr,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_00728278,
-    eD2Sounds_ARRAY_00728c08,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728278,
-    eD2Sounds_ARRAY_007291d8,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsBrazier,
+    gaObjectSoundsCompellingOrb,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsBrazier,
+    gaObjectSoundsTorch,
     nullptr,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007283f8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007295c8,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsChestMedium,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsExpansionHiddenStash,
     nullptr,
-    eD2Sounds_ARRAY_00729568,
-    eD2Sounds_ARRAY_00729568,
-    eD2Sounds_ARRAY_00729538,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00729418,
-    eD2Sounds_ARRAY_00729418,
+    gaObjectSoundsWildernessBarrel,
+    gaObjectSoundsWildernessBarrel,
+    gaObjectSoundsExpansionWoodChest,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsBurialChest,
+    gaObjectSoundsBurialChest,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_007284b8,
-    eD2Sounds_ARRAY_00729538,
-    eD2Sounds_ARRAY_007284b8,
-    eD2Sounds_ARRAY_007284b8,
-    eD2Sounds_ARRAY_00728278,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_00728278,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsExpansionChest,
+    gaObjectSoundsExpansionWoodChest,
+    gaObjectSoundsExpansionChest,
+    gaObjectSoundsExpansionChest,
+    gaObjectSoundsBrazier,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsBrazier,
     nullptr,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_00729238,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsUrnAndJar,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_00729478,
-    eD2Sounds_ARRAY_00729358,
+    gaObjectSoundsSkullRockPile,
+    gaObjectSoundsTownMainGate,
     nullptr,
-    eD2Sounds_ARRAY_00729598,
-    nullptr,
-    nullptr,
-    eD2Sounds_ARRAY_00729268,
-    eD2Sounds_ARRAY_00728488,
+    gaObjectSoundsSiegeHellGate,
     nullptr,
     nullptr,
-    nullptr,
+    gaObjectSoundsExplodingChest,
+    gaObjectSoundsSpecialChest,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_00728188,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728128,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_00729238,
-    eD2Sounds_ARRAY_00728cc8,
     nullptr,
-    eD2Sounds_ARRAY_00729388,
-    eD2Sounds_ARRAY_00729388,
-    eD2Sounds_ARRAY_00729388,
-    eD2Sounds_ARRAY_007285a8,
     nullptr,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
+    nullptr,
+    gaObjectSoundsIceCaveHiddenStash,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsIceCaveEvilUrn,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsUrnAndJar,
+    gaObjectSoundsShrineHealthMana,
+    nullptr,
+    gaObjectSoundsAncientStatue,
+    gaObjectSoundsAncientStatue,
+    gaObjectSoundsAncientStatue,
+    gaObjectSoundsCorpse,
+    nullptr,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsCasket,
+    gaObjectSoundsCasket,
+    gaObjectSoundsCasket,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_00728cc8,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsShrineHealthMana,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_007295c8,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728458,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728428,
-    eD2Sounds_ARRAY_00728458,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsExpansionHiddenStash,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsChestLarge,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsSnowyWoodChest,
+    gaObjectSoundsChestLarge,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_00729448,
-    eD2Sounds_ARRAY_00728cc8,
+    gaObjectSoundsPenDoor,
+    gaObjectSoundsShrineHealthMana,
     nullptr,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_00728cc8,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsShrineHealthMana,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_00728908,
-    eD2Sounds_ARRAY_00728908,
-    eD2Sounds_ARRAY_00728a58,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTempleObject,
+    gaObjectSoundsTempleObject,
+    gaObjectSoundsBaalMrBox,
     gaUnitSoundTableModeChange,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
-    eD2Sounds_ARRAY_00728cc8,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
+    gaObjectSoundsShrineHealthMana,
     nullptr,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_007283c8,
-    eD2Sounds_ARRAY_00728a58,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007291d8,
+    gaObjectSoundsCasket,
+    gaObjectSoundsCasket,
+    gaObjectSoundsCasket,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
+    gaObjectSoundsCasket,
+    gaObjectSoundsCasket,
+    gaObjectSoundsCasket,
+    gaObjectSoundsCasket,
+    gaObjectSoundsCasket,
+    gaObjectSoundsCasket,
+    gaObjectSoundsBaalMrBox,
+    gaObjectSoundsTorch,
+    gaObjectSoundsTorch,
     nullptr,
-    eD2Sounds_ARRAY_007292c8,
-    eD2Sounds_ARRAY_007294d8,
-    eD2Sounds_ARRAY_00728c98,
-    nullptr,
-    nullptr,
-    eD2Sounds_ARRAY_00728c98,
-    eD2Sounds_ARRAY_00729508,
-    nullptr,
-    eD2Sounds_ARRAY_007293b8,
-    eD2Sounds_ARRAY_007292f8,
-    eD2Sounds_ARRAY_007292f8,
-    eD2Sounds_ARRAY_00727f78,
-    eD2Sounds_ARRAY_00727f78,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_00728278,
-    eD2Sounds_ARRAY_007291d8,
-    nullptr,
-    eD2Sounds_ARRAY_00729508,
+    gaObjectSoundsWaypoint,
+    gaObjectSoundsDeadPerson,
+    gaObjectSoundsRockPileAndGroundTomb,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_007291d8,
-    eD2Sounds_ARRAY_007288a8,
+    gaObjectSoundsRockPileAndGroundTomb,
+    gaObjectSoundsDeadPersonSecond,
+    nullptr,
+    gaObjectSoundsAncientsDoor,
+    gaObjectSoundsWeaponRack,
+    gaObjectSoundsWeaponRack,
+    gaObjectSoundsArmorStand,
+    gaObjectSoundsArmorStand,
+    gaObjectSoundsTorch,
+    gaObjectSoundsBrazier,
+    gaObjectSoundsTorch,
+    nullptr,
+    gaObjectSoundsDeadPersonSecond,
     nullptr,
     nullptr,
-    eD2Sounds_ARRAY_007293e8,
-    eD2Sounds_ARRAY_007294a8,
-    eD2Sounds_ARRAY_00729208,
-    eD2Sounds_ARRAY_00729208,
+    gaObjectSoundsTorch,
+    gaObjectSoundsFire,
+    nullptr,
+    nullptr,
+    gaObjectSoundsBaalPortal,
+    gaObjectSoundsSummitDoor,
+    gaObjectSoundsPortal,
+    gaObjectSoundsPortal,
     nullptr,
     nullptr,
     nullptr,

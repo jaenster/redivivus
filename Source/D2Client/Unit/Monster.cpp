@@ -211,7 +211,7 @@ typedef void (__fastcall *fnMonUniqueModCallback)(D2UnitStrc * pUnit, int32_t nU
 typedef int32_t (__fastcall *fnRoomUnitScanCallback)(D2UnitStrc * pSourceUnit, D2UnitStrc * pCandidate, D2UnitStrc * * ppBestUnit, int32_t * pnBestValue);
 #endif
 
-char * gaLanguageNames_007251e0[15] = {
+char * gaLanguageNamesMonster[15] = { // 1.14d: 007251e0
     (char*)"English",
     (char*)"Spanish",
     (char*)"German",
@@ -227,7 +227,7 @@ char * gaLanguageNames_007251e0[15] = {
     (char*)"English with Korean Chat",
     (char*)"Unknown",
     (char*)"14"
-}; D2_GLOBAL_GUARD(gaLanguageNames_007251e0, "gaLanguageNames_007251e0");
+}; D2_GLOBAL_GUARD(gaLanguageNamesMonster, "gaLanguageNamesMonster");
 
 namespace D2Client::UNIT::Monster {
 
@@ -465,7 +465,7 @@ void __fastcall ExplodeOwnerMissile(D2UnitStrc * pUnit) {
 // 1.14d mac: 0011c789
 static void sSpawnRandomAttachedMissile(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
-    static int INT_ARRAY_006da5dc[5] = { 0x196, 0x19a, 0x19f, 0x1a2, 0x1a5 }; D2_STATIC_GUARD(INT_ARRAY_006da5dc, "D2Client::UNIT::Monster::sSpawnRandomAttachedMissile::INT_ARRAY_006da5dc");
+    static int gaRandomAttachedMissileIds[5] = { 0x196, 0x19a, 0x19f, 0x1a2, 0x1a5 }; D2_STATIC_GUARD(gaRandomAttachedMissileIds, "D2Client::UNIT::Monster::sSpawnRandomAttachedMissile::gaRandomAttachedMissileIds"); // 1.14d: 006da5dc
 
     void* nPosX;
     int32_t nErrLine;
@@ -477,7 +477,7 @@ static void sSpawnRandomAttachedMissile(D2UnitStrc * pUnit) {
     }
 
     eD2UnitType eUnitType = UnitGetType(pUnit);
-    eMissilesId nMissileId = INT_ARRAY_006da5dc[nRandMissileIdx];
+    eMissilesId nMissileId = gaRandomAttachedMissileIds[nRandMissileIdx];
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nRandMissileIdx = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1354,8 +1354,8 @@ static void sHandleSkillAnimEnd(D2UnitStrc * pUnit) {
 // 1.14d mac: 0011bd68
 void __fastcall SpawnBloodParticles(D2UnitStrc * pUnit, int nDefaultCount, int nBloodDirSlot) {
     // Static local variables (originally global data)
-    static int INT_ARRAY_006da5f0[8] = { 0x2, 0x1, 0x0, -0x1, -0x2, -0x1, 0x0, 0x1 }; D2_STATIC_GUARD(INT_ARRAY_006da5f0, "D2Client::UNIT::Monster::SpawnBloodParticles::INT_ARRAY_006da5f0");
-    static int INT_ARRAY_006da610[8] = { 0x0, -0x1, -0x2, -0x1, 0x0, 0x1, 0x2, 0x1 }; D2_STATIC_GUARD(INT_ARRAY_006da610, "D2Client::UNIT::Monster::SpawnBloodParticles::INT_ARRAY_006da610");
+    static int gaBloodParticleOffsetsY[8] = { 0x2, 0x1, 0x0, -0x1, -0x2, -0x1, 0x0, 0x1 }; D2_STATIC_GUARD(gaBloodParticleOffsetsY, "D2Client::UNIT::Monster::SpawnBloodParticles::gaBloodParticleOffsetsY"); // 1.14d: 006da5f0
+    static int gaBloodParticleOffsetsX[8] = { 0x0, -0x1, -0x2, -0x1, 0x0, 0x1, 0x2, 0x1 }; D2_STATIC_GUARD(gaBloodParticleOffsetsX, "D2Client::UNIT::Monster::SpawnBloodParticles::gaBloodParticleOffsetsX"); // 1.14d: 006da610
 
     if (nBloodDirSlot && D2_SeedRoll(&pUnit->sSeed) % 25) {
       return;
@@ -1401,8 +1401,8 @@ void __fastcall SpawnBloodParticles(D2UnitStrc * pUnit, int nDefaultCount, int n
       int nX;
       int nY;
       while (true) {
-        nX = INT_ARRAY_006da610[nDir] + D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        nY = INT_ARRAY_006da5f0[nDir] + D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        nX = gaBloodParticleOffsetsX[nDir] + D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+        nY = gaBloodParticleOffsetsY[nDir] + D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
         if (!D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, COLLIDE_BLOCK_PLAYER)) {
           break;
         }

@@ -117,7 +117,7 @@ struct D2UIFlagStrc {
 #endif // D2_DEFINED_D2UIFlagStrc
 
 namespace D2Client::GAME::Game {
-extern char s___AUSGAMEDATA___0070f56c[16];
+extern char gszTypeNameSGameData[16];
 } // namespace D2Client::GAME::Game
 namespace D2Client::NPC {
 extern struct D2NpcMenuOptions D2NpcMenuOptions[48];
@@ -137,7 +137,7 @@ extern D2WaypointStrc * pWaypoint;
 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 namespace D2Client {
-extern char s___AV__TSExplicitList_USGAMEDATA__0070f584[48];
+extern char gszTypeNameSGameDataList[48];
 // D2ClientLightPulseStrc (44 bytes, 0x007a742c..0x007a7457). InitKeyConfigUI (0046ae50) opens with memset(&gRoomLightPulse, 0, 0x2c) then writes bRoomLightPulseActive / nFadeInDuration / nFadeOutDuration / nHoldDuration / nTotalDuration / eLevelId - so the 44-byte clear and the field writes are one object.
 extern D2ClientLightPulseStrc gRoomLightPulse;
 extern uint32_t gnTradePlayerGoldAmount;
@@ -191,7 +191,7 @@ extern uint32_t gnAlwaysRun;
 extern HACCEL ghAccelTable;
 } // namespace D2Client::GAME::Game
 namespace D2Client::GAME::Record {
-extern char s___AV__TSHashObjectChunk_USGAMEDA_0070f5f4[56];
+extern char gszTypeNameSGameDataHashChunk[56];
 } // namespace D2Client::GAME::Record
 namespace D2Client::GAME::Rendering {
 extern int CurrentRendingEngine;
@@ -362,7 +362,7 @@ extern DC6 * gpMessageLogDC6;
 } // namespace D2Client::UNIT::Object
 namespace D2Client::UNIT::UnitSnd {
 extern int gaUnitSoundIdsAmazon[11];
-extern char * gaLanguageNames_0072a300[15];
+extern char * gaLanguageNamesUnitSnd[15];
 extern int gaLevelAmbientMusicPlayedFlags[1024];
 extern int gnSoundLastInitTick;
 extern uint32_t gdwSoundChannelIndex;

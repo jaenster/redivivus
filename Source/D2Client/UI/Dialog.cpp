@@ -805,7 +805,7 @@ void __stdcall RegisterHandler() {
 // 1.14d mac: 000a3326
 D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, fpDialogFunc nfpDialogFunc, fpDialogFunc fpDialogFunc2, int32_t nBackgroundId, int32_t nExtraParam) {
     // Static local variables (originally global data)
-    static char * gaszDialogBackgroundNames[1] = { s_dialogbackground_00727498 }; D2_STATIC_GUARD(gaszDialogBackgroundNames, "D2Client::UI::Dialog::AllocDialogStrcWithBackground::gaszDialogBackgroundNames");
+    static char * gaszDialogBackgroundNames[1] = { gszDialogBackgroundName }; D2_STATIC_GUARD(gaszDialogBackgroundNames, "D2Client::UI::Dialog::AllocDialogStrcWithBackground::gaszDialogBackgroundNames");
 
     char szBgPath[260];
     D2GfxDataStrc sBgGfxData;

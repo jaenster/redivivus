@@ -52,7 +52,7 @@ typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExcep
 
 namespace D2Client::GAME::Game {
 
-D2_SELECTANY char s___AUSGAMEDATA___0070f56c[16] = {
+D2_SELECTANY char gszTypeNameSGameData[16] = { // 1.14d: 0070f56c
     '.',
     '?',
     'A',
@@ -75,7 +75,7 @@ D2_SELECTANY char s___AUSGAMEDATA___0070f56c[16] = {
 
 namespace D2Client {
 
-D2_SELECTANY char s___AV__TSExplicitList_USGAMEDATA__0070f584[48] = {
+D2_SELECTANY char gszTypeNameSGameDataList[48] = { // 1.14d: 0070f584
     '.',
     '?',
     'A',
@@ -130,7 +130,7 @@ D2_SELECTANY char s___AV__TSExplicitList_USGAMEDATA__0070f584[48] = {
 
 namespace D2Client::GAME::Record {
 
-D2_SELECTANY char s___AV__TSHashObjectChunk_USGAMEDA_0070f5f4[56] = {
+D2_SELECTANY char gszTypeNameSGameDataHashChunk[56] = { // 1.14d: 0070f5f4
     '.',
     '?',
     'A',
@@ -324,7 +324,7 @@ template<> inline void TSExplicitList<SGAMEDATA, -572662307>::Clear() {
         pLink->m_next = 0;
       }
 
-      Storm::Source::SMem::SMemFree(pObject, D2Client::GAME::Game::s___AUSGAMEDATA___0070f56c, -2, 0);
+      Storm::Source::SMem::SMemFree(pObject, D2Client::GAME::Game::gszTypeNameSGameData, -2, 0);
     }
 }
 
@@ -335,9 +335,9 @@ template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::R
     }
 
     this->m_alloc = nAlloc;
-    this->m_data = (TSExplicitList<::SGAMEDATA, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::SGAMEDATA, -572662307>), D2Client::s___AV__TSExplicitList_USGAMEDATA__0070f584, -2, 0x10);
+    this->m_data = (TSExplicitList<::SGAMEDATA, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::SGAMEDATA, -572662307>), D2Client::gszTypeNameSGameDataList, -2, 0x10);
     if (!this->m_data) {
-      this->m_data = (TSExplicitList<::SGAMEDATA, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::SGAMEDATA, -572662307>), D2Client::s___AV__TSExplicitList_USGAMEDATA__0070f584, -2, 0);
+      this->m_data = (TSExplicitList<::SGAMEDATA, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::SGAMEDATA, -572662307>), D2Client::gszTypeNameSGameDataList, -2, 0);
       if (pOldData) {
         uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
         for (uint32_t i = 0; i < nCount; i++) {
@@ -345,7 +345,7 @@ template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::R
           pOldData[i].Destructor();
         }
 
-        Storm::Source::SMem::SMemFree(pOldData, D2Client::s___AV__TSExplicitList_USGAMEDATA__0070f584, -2, 0);
+        Storm::Source::SMem::SMemFree(pOldData, D2Client::gszTypeNameSGameDataList, -2, 0);
       }
     }
 }
@@ -375,7 +375,7 @@ template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::D
       return;
     }
 
-    Storm::Source::SMem::SMemFree(this->m_data, D2Client::s___AV__TSExplicitList_USGAMEDATA__0070f584, -2, 0);
+    Storm::Source::SMem::SMemFree(this->m_data, D2Client::gszTypeNameSGameDataList, -2, 0);
 }
 
 template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::SetCount(uint32_t nCount) {
@@ -441,12 +441,12 @@ template<> inline TSHashTable<SGAMEDATA, HASHKEY_NONE>::~TSHashTable() {
 // @blizzard TSHashTable<SGAMEDATA,HASHKEY_NONE>::InternalDelete (STORM.H)
 template<> inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::InternalDelete(::SGAMEDATA * pNode) {
     pNode->Destructor();
-    Storm::Source::SMem::SMemFree(pNode, D2Client::GAME::Game::s___AUSGAMEDATA___0070f56c, -2, 0);
+    Storm::Source::SMem::SMemFree(pNode, D2Client::GAME::Game::gszTypeNameSGameData, -2, 0);
 }
 
 // @blizzard TSHashTable<SGAMEDATA,HASHKEY_NONE>::InternalNew (STORM.H)
 template<> inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::InternalNew(TSExplicitList<::SGAMEDATA, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
-    ::SGAMEDATA* pAlloc = (::SGAMEDATA*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::SGAMEDATA), D2Client::GAME::Game::s___AUSGAMEDATA___0070f56c, -2, dwFlags | 8);
+    ::SGAMEDATA* pAlloc = (::SGAMEDATA*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::SGAMEDATA), D2Client::GAME::Game::gszTypeNameSGameData, -2, dwFlags | 8);
     ::SGAMEDATA* pNewEntry;
     if (pAlloc) {
       pAlloc->m_linktoslot.m_prevlink = 0;
@@ -519,10 +519,10 @@ template<> inline void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>
       }
 
       if (pChunk->pArray) {
-        Storm::Source::SMem::SMemFree(pChunk->pArray, D2Client::GAME::Game::s___AUSGAMEDATA___0070f56c, -2, 0);
+        Storm::Source::SMem::SMemFree(pChunk->pArray, D2Client::GAME::Game::gszTypeNameSGameData, -2, 0);
       }
 
-      Storm::Source::SMem::SMemFree(pChunk, D2Client::GAME::Record::s___AV__TSHashObjectChunk_USGAMEDA_0070f5f4, -2, 0);
+      Storm::Source::SMem::SMemFree(pChunk, D2Client::GAME::Record::gszTypeNameSGameDataHashChunk, -2, 0);
     }
 }
 
@@ -546,13 +546,13 @@ template<> inline TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::~TSHashTableReus
 // @blizzard TSHashTableReuse<SGAMEDATA,HASHKEY_NONE,0>::InternalDelete (STORM.H)
 template<> inline void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalDelete(::SGAMEDATA * pNode) {
     pNode->Destructor();
-    Storm::Source::SMem::SMemFree(pNode, D2Client::GAME::Game::s___AUSGAMEDATA___0070f56c, -2, 0);
+    Storm::Source::SMem::SMemFree(pNode, D2Client::GAME::Game::gszTypeNameSGameData, -2, 0);
 }
 
 // @blizzard TSHashTableReuse<SGAMEDATA,HASHKEY_NONE,0>::InternalNew (STORM.H)
 template<> inline ::SGAMEDATA * TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalNew(TSExplicitList<::SGAMEDATA, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
     // codegen-chosen: written as TSHashTable's InternalNew, whose code the original repeats here
-    ::SGAMEDATA* pAlloc = (::SGAMEDATA*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::SGAMEDATA), D2Client::GAME::Game::s___AUSGAMEDATA___0070f56c, -2, dwFlags | 8);
+    ::SGAMEDATA* pAlloc = (::SGAMEDATA*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::SGAMEDATA), D2Client::GAME::Game::gszTypeNameSGameData, -2, dwFlags | 8);
     ::SGAMEDATA* pGame;
     if (pAlloc) {
       pAlloc->m_linktoslot.m_prevlink = 0;

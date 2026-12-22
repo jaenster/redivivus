@@ -2116,7 +2116,7 @@ static void sAppendQuanity(uint16_t * wszText, D2UnitStrc * pUnit) {
 // 1.14d mac: 000be4b0
 static void __stdcall sFormatAttackSpeedText(uint16_t * wszText, D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
-    static uint16_t uint16_t_ARRAY_00721e88[19] = {
+    static uint16_t gaAttackSpeedLabelStringIds[19] = { // 1.14d: 00721e88
     0xff8,
     0x1,
     0x0,
@@ -2136,7 +2136,7 @@ static void __stdcall sFormatAttackSpeedText(uint16_t * wszText, D2UnitStrc * pU
     0x6,
     0x0,
     0xffe
-}; D2_STATIC_GUARD(uint16_t_ARRAY_00721e88, "D2Client::UI::Inv::sFormatAttackSpeedText::uint16_t_ARRAY_00721e88");
+}; D2_STATIC_GUARD(gaAttackSpeedLabelStringIds, "D2Client::UI::Inv::sFormatAttackSpeedText::gaAttackSpeedLabelStringIds");
     static D2AttackSpeedStringStrc gnAttackSpeedBoostDisplayValue[15] = {
     {
         /* .nKey = */ 0x1a,
@@ -2345,7 +2345,7 @@ static void __stdcall sFormatAttackSpeedText(uint16_t * wszText, D2UnitStrc * pU
       wszSpeedLabel[i] = 0;
     }
 
-    D2Lang::Unicode::UNISYS::strcpy(wszSpeedLabel, D2Lang::StrTable::strtable::GetLocaleString(uint16_t_ARRAY_00721e88[nSpeedClass * 3]));
+    D2Lang::Unicode::UNISYS::strcpy(wszSpeedLabel, D2Lang::StrTable::strtable::GetLocaleString(gaAttackSpeedLabelStringIds[nSpeedClass * 3]));
     if (bHasFasterAttack) {
       ui::AppendAsWideChar(wszSpeedLabel, 3);
     }
