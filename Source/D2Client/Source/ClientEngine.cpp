@@ -212,13 +212,13 @@ void __stdcall QuestEventCairnStonesPortal() {
       return;
     }
 
-    D2UnitStrc* pUnit_00 = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x11);
-    if (!pUnit_00) {
+    D2UnitStrc* pCairnStone = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x11);
+    if (!pCairnStone) {
       return;
     }
 
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit_00);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit_00);
+    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pCairnStone);
+    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pCairnStone);
     UNIT::Missile::CastAttack(pUnit, MISSILE_Cairnstones, nX, nY, SKILL_Attack, 1);
     if (D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize <= 0x120) {
       pMissilesTxt = 0;

@@ -466,13 +466,13 @@ static void sSyncStateOverlayPriority(D2GfxUnknown_0xa8 * pOverlay, D2GfxInfoStr
     do {
       if (!pCur) {
         *(uint32_t*)&pOverlay->bStateOverlayActive = 1;
-        pOverlay->nValue0 = 0;
+        pOverlay->nTypeValue = 0;
         return;
       }
       if (pCur->nOverlayType == 8 && pCur != pOverlay) {
         if (pCur->nStatePriorityValue == pOverlay->nStatePriorityValue) {
           *(uint32_t*)&pOverlay->bStateOverlayActive = *(uint32_t*)&pCur->bStateOverlayActive;
-          pOverlay->nValue0 = pCur->nValue0;
+          pOverlay->nTypeValue = pCur->nTypeValue;
           return;
         }
         if (*(int*)&pCur->bStateOverlayActive) {
@@ -494,7 +494,7 @@ static void __stdcall sRemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, D2G
     }
 
     if (!D2Common::DATATBLS::ItemStats::StatesHasAuraFlagState(pUnit)) {
-      pOverlay->nValue0 = 0;
+      pOverlay->nTypeValue = 0;
       if (bHasState) {
         D2Common::DATATBLS::ItemStats::SetState(pUnit, nState, 1);
       }
@@ -507,7 +507,7 @@ static void __stdcall sRemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, D2G
     for (D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList; pCur; pCur = pCur->pNext) {
       if (pCur->nStatePriorityValue == nState && pCur->nOverlayType == 8) {
         *(uint32_t*)&pCur->bStateOverlayActive = 0;
-        pCur->nValue0 = -1;
+        pCur->nTypeValue = -1;
       }
     }
 
@@ -531,7 +531,7 @@ static void __stdcall sRemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, D2G
     for (D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList; pCur; pCur = pCur->pNext) {
       if (pCur->nStatePriorityValue == nNextHigher && pCur->nOverlayType == 8) {
         *(uint32_t*)&pCur->bStateOverlayActive = 1;
-        pCur->nValue0 = 0;
+        pCur->nTypeValue = 0;
       }
     }
 }
@@ -615,7 +615,7 @@ void __fastcall SetOverlayFrame(D2UnitStrc * pUnit, int32_t nOverlayId, int32_t 
           exit(-1);
         }
 
-        pOverlay->nValue0 = nFrame;
+        pOverlay->nTypeValue = nFrame;
       }
 
       pOverlay = pOverlay->pNext;
@@ -645,7 +645,7 @@ void __fastcall DrawOverlayOnUnit(D2UnitStrc * pUnit, int32_t nOverlayId, int32_
         if (!pCur->nPreDraw && nPass) {
           bShow = FALSE;
         }
-        if (pCur->nOverlayType == 6 && !pCur->nValue0) {
+        if (pCur->nOverlayType == 6 && !pCur->nTypeValue) {
           bShow = FALSE;
         }
         if (pCur->nOverlayType == 8 && !*(int*)&pCur->bStateOverlayActive) {
@@ -728,7 +728,7 @@ void __stdcall DrawUnitStates(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t bS
       if (!pCur->nPreDraw && bSecondPass) {
         bShow = FALSE;
       }
-      if (pCur->nOverlayType == 6 && !pCur->nValue0) {
+      if (pCur->nOverlayType == 6 && !pCur->nTypeValue) {
         bShow = FALSE;
       }
       if (pCur->nOverlayType == 8 && !*(int*)&pCur->bStateOverlayActive) {
@@ -1364,7 +1364,7 @@ void __fastcall RemoveOverlayById(D2UnitStrc * pUnit, int32_t nPreDraw, int32_t 
     D2GfxUnknown_0xa8* pOverlay = pGfxInfo->pOverlayList;
     while (pOverlay) {
       D2GfxUnknown_0xa8* pNextOverlay = pOverlay->pNext;
-      if (pOverlay->neOverlayId == nOverlayId || (pOverlay->nOverlayType == 4 || pOverlay->nOverlayType == 9) && (pOverlay->nValue0 == nOverlayId || pOverlay->nValue1 == nOverlayId)) {
+      if (pOverlay->neOverlayId == nOverlayId || (pOverlay->nOverlayType == 4 || pOverlay->nOverlayType == 9) && (pOverlay->nTypeValue == nOverlayId || pOverlay->nSecondNextOverlayId == nOverlayId)) {
         RemoveOverlayFromUnit(pUnit, pOverlay);
         return;
       }
@@ -2063,7 +2063,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_18(D2UnitStrc * p
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, int32_t nOverlayType, int32_t nColorScale, uint32_t nValue0, int32_t nValue1, int32_t nValue2, int32_t nRandomMod) {
+void __fastcall AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, int32_t nOverlayType, int32_t nColorScale, uint32_t nTypeValue, int32_t nSecondNextOverlayId, int32_t nChainStateId, int32_t nRandomMod) {
     D2LightMapStrc* pLightMap;
     D2GfxInfoStrc* pGfxInfo;
     int nHeight;
@@ -2114,7 +2114,7 @@ void __fastcall AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, int32_
       switch (nOverlayType) {
         case 2:
           {
-            pOverlay->nValue0 = 1;
+            pOverlay->nTypeValue = 1;
             break;
           }
         case 6:
@@ -2125,9 +2125,9 @@ void __fastcall AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, int32_
           }
         default:
           {
-            pOverlay->nValue0 = nValue0;
-            pOverlay->nValue1 = nValue1;
-            pOverlay->nValue2 = nValue2;
+            pOverlay->nTypeValue = nTypeValue;
+            pOverlay->nSecondNextOverlayId = nSecondNextOverlayId;
+            pOverlay->nChainStateId = nChainStateId;
           }
       }
 
@@ -2172,7 +2172,7 @@ void __fastcall AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, int32_
       pOverlay->pNext = pGfxInfo->pOverlayList;
       pGfxInfo->pOverlayList = pOverlay;
       if (pOverlay->nOverlayType == 8) {
-        pOverlay->nStatePriorityValue = nValue0;
+        pOverlay->nStatePriorityValue = nTypeValue;
         sSyncStateOverlayPriority(pOverlay, pGfxInfo);
       }
       if (nColorScale) {
@@ -2435,37 +2435,37 @@ void __fastcall UpdateOverlayAnimations(D2UnitStrc * pUnit) {
       BOOL bRemove = FALSE;
       switch (pOverlayCur->nOverlayType) {
         case 0:
-          if (Source::ClientEngine::GetEffectiveAnimMode(pUnit) != pOverlayCur->nValue0) {
+          if (Source::ClientEngine::GetEffectiveAnimMode(pUnit) != pOverlayCur->nTypeValue) {
             bRemove = TRUE;
           }
           break;
         case 2:
-          if (!pOverlayCur->nValue0) {
+          if (!pOverlayCur->nTypeValue) {
             bRemove = TRUE;
           }
           break;
         case 1:
-          if (!pOverlayCur->nValue0) {
+          if (!pOverlayCur->nTypeValue) {
             bRemove = TRUE;
           }
-          pOverlayCur->nValue0--;
+          pOverlayCur->nTypeValue--;
           break;
         case 6:
-          if (!pOverlayCur->nValue0) {
+          if (!pOverlayCur->nTypeValue) {
             if (GetTickCount() - *(DWORD*)&pOverlayCur->dwLoopWaitStartTick < (uint32_t)pOverlayCur->nLoopWaitTime) {
               continue;
             }
-            pOverlayCur->nValue0 = 1;
+            pOverlayCur->nTypeValue = 1;
           }
           break;
         case 8:
           if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pOverlayCur->nStatePriorityValue)) {
             bRemove = TRUE;
           } else if (*(int*)&pOverlayCur->bStateOverlayActive) {
-            if ((int)pOverlayCur->nValue0 >= 0x32) {
+            if ((int)pOverlayCur->nTypeValue >= 0x32) {
               sRemoveStateOverlayAndReprioritize(pUnit, pGfxInfo, pOverlayCur);
             } else {
-              pOverlayCur->nValue0++;
+              pOverlayCur->nTypeValue++;
             }
           }
           break;
@@ -2488,14 +2488,14 @@ void __fastcall UpdateOverlayAnimations(D2UnitStrc * pUnit) {
         case 5:
           pOverlayCur->nAnimRate = 0;
           pOverlayCur->nRandomOffset = pOverlayCur->nFrameDelay - 1;
-          pOverlayCur->nValue0 = 1;
+          pOverlayCur->nTypeValue = 1;
           break;
         case 2:
-          pOverlayCur->nValue0 = 0;
+          pOverlayCur->nTypeValue = 0;
           break;
         case 4:
-          eOverlayA = pOverlayCur->nValue0;
-          eOverlayB = pOverlayCur->nValue1;
+          eOverlayA = pOverlayCur->nTypeValue;
+          eOverlayB = pOverlayCur->nSecondNextOverlayId;
           RemoveOverlayFromUnit(pUnit, pOverlayCur);
           if (eOverlayA != ~OVERLAY_null) {
             AddOverlayToUnit(pUnit, eOverlayA, 3, 0, 0, 0, 0, 0);
@@ -2505,9 +2505,9 @@ void __fastcall UpdateOverlayAnimations(D2UnitStrc * pUnit) {
           }
           break;
         case 9:
-          eOverlayA = pOverlayCur->nValue0;
-          eOverlayB = pOverlayCur->nValue1;
-          eState = pOverlayCur->nValue2;
+          eOverlayA = pOverlayCur->nTypeValue;
+          eOverlayB = pOverlayCur->nSecondNextOverlayId;
+          eState = pOverlayCur->nChainStateId;
           RemoveOverlayFromUnit(pUnit, pOverlayCur);
           if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, eState)) {
             break;
@@ -2526,7 +2526,7 @@ void __fastcall UpdateOverlayAnimations(D2UnitStrc * pUnit) {
           break;
         case 6:
           pOverlayCur->nRandomOffset -= pOverlayCur->nFrameDelay;
-          pOverlayCur->nValue0 = 0;
+          pOverlayCur->nTypeValue = 0;
           *(DWORD*)&pOverlayCur->dwLoopWaitStartTick = GetTickCount();
           break;
         case 7:

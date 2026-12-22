@@ -618,7 +618,7 @@ uint32_t __stdcall GetEffectiveVolume() {
 }
 
 // 1.14d mac: 002e97f7
-BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szText, int32_t nLooping, int32_t bIsLooping) {
+BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szText, int32_t nStreamStartPos, int32_t bIsLooping) {
     int32_t nLine;
     D2MPQFileStrc* pArchive;
     if (!pSoundSmp) {
@@ -632,7 +632,7 @@ BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szTe
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
-    BOOL pStreamHandle = Storm::Source::SFile::SFileDdaBeginEx(pArchive, pSoundSmp->nBufSize, bIsLooping ? 0x40000 : 0, nLooping * 4, 0x7fffffff, 0x7fffffff, pSoundSmp->pDSBuffer);
+    BOOL pStreamHandle = Storm::Source::SFile::SFileDdaBeginEx(pArchive, pSoundSmp->nBufSize, bIsLooping ? 0x40000 : 0, nStreamStartPos * 4, 0x7fffffff, 0x7fffffff, pSoundSmp->pDSBuffer);
     if (!pStreamHandle) {
       Fog::Source::SFile::ErrorManagerFCloseFile(pArchive);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);

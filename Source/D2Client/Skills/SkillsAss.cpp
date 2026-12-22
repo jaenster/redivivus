@@ -29,8 +29,8 @@ namespace D2Client::SKILLS::SkillsAss {
 
 // 1.14d mac: 00085ae9
 BOOL __fastcall CltStFuncCheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (!pUnit_00) {
+    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    if (!pTarget) {
       return 0;
     }
 
@@ -40,11 +40,11 @@ BOOL __fastcall CltStFuncCheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Sk
       return 0;
     }
 
-    pRoom = D2Common::Units::UnitGetRoom(pUnit_00);
+    pRoom = D2Common::Units::UnitGetRoom(pTarget);
     bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
-    if (!bIsInTown && UnitGetType(pUnit_00) <= UNIT_MONSTER) {
+    if (!bIsInTown && UnitGetType(pTarget) <= UNIT_MONSTER) {
       uint32_t bCanInteract;
-      bCanInteract = UNIT::CUnit::CanInteractWith(pUnit, pUnit_00);
+      bCanInteract = UNIT::CUnit::CanInteractWith(pUnit, pTarget);
       return (uint32_t)(bCanInteract != 0);
     }
 

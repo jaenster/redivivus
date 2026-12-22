@@ -1123,7 +1123,7 @@ BOOL __stdcall ProcessBattleNetMessage() {
 // 1.14d mac: 000a04f0
 static BOOL sHandleResignCommand(char * szInput, char * szCommandName) {
     char szUsageMessage[256];
-    MessageStrc MStack_124;
+    MessageStrc sUsageMessage;
     char cScanChar;
     char* pScan;
     int nStrLen;
@@ -1140,13 +1140,13 @@ static BOOL sHandleResignCommand(char * szInput, char * szCommandName) {
     }
 
     if (nCopyCount != 1) {
-      MStack_124.messageType = 4;
-      MStack_124.messageColor = 3;
+      sUsageMessage.messageType = 4;
+      sUsageMessage.messageColor = 3;
       sprintf(szUsageMessage, "<BattleNet>: Correct usage is: %s", szCommandName);
       pScan = szUsageMessage;
-      char* pdwMsgDst = MStack_124.message;
-      memcpy(pdwMsgDst, pScan, sizeof(MStack_124.message));
-      Text::ProcessChatMessage(&MStack_124);
+      char* pdwMsgDst = sUsageMessage.message;
+      memcpy(pdwMsgDst, pScan, sizeof(sUsageMessage.message));
+      Text::ProcessChatMessage(&sUsageMessage);
       return 1;
     }
 
@@ -1165,7 +1165,7 @@ static BOOL __stdcall sHandleWhisperCommand(int32_t bInGame, char * szInput, cha
 
     D2BNetClientCallbacksStrc* pCallbacks;
     char szMessageText[256];
-    MessageStrc MStack_334;
+    MessageStrc sChatMessage;
     char szTargetName[256];
     D2ChatPacketBuildStrc sWhisperPacket;
     char cScanChar;
@@ -1203,13 +1203,13 @@ static BOOL __stdcall sHandleWhisperCommand(int32_t bInGame, char * szInput, cha
     }
 
     if (nTokenCount != 3) {
-      MStack_334.messageType = 4;
-      MStack_334.messageColor = 3;
+      sChatMessage.messageType = 4;
+      sChatMessage.messageColor = 3;
       sprintf(sWhisperPacket.szMsg + 0xd, "<BattleNet>: Correct usage is: %s (name) (message)", szCommandName);
       pScan = sWhisperPacket.szMsg + 0xd;
-      char* pdwMsgDst = MStack_334.message;
-      memcpy(pdwMsgDst, pScan, sizeof(MStack_334.message));
-      Text::ProcessChatMessage(&MStack_334);
+      char* pdwMsgDst = sChatMessage.message;
+      memcpy(pdwMsgDst, pScan, sizeof(sChatMessage.message));
+      Text::ProcessChatMessage(&sChatMessage);
       return 1;
     }
 

@@ -317,7 +317,7 @@ static void __stdcall sSetMissileCelFile(D2GfxDataStrc * pGfxData, D2UnitStrc * 
 }
 
 // @sourcefile .\ENGINE\GfxUtil.cpp
-void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwNodeData, uint32_t dwValue1, uint32_t dwValue2, int * pnNodeCount, int * pnBytesAllocated) {
+void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwNodeData, uint32_t dwType, uint32_t dwId, int * pnNodeCount, int * pnBytesAllocated) {
     D2GfxUtilNodeStrc* pNode = (D2GfxUtilNodeStrc*)D2_ALLOC_AT(sizeof(D2GfxUtilNodeStrc), ".\\ENGINE\\GfxUtil.cpp", 0x80);
     if (!pNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
@@ -327,8 +327,8 @@ void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwNodeData, uint32_t 
     *pnBytesAllocated += sizeof(D2GfxUtilNodeStrc);
     memset(pNode, 0, sizeof(D2GfxUtilNodeStrc));
     pNode->dwNodeData = dwNodeData;
-    pNode->nType = (int32_t)dwValue1;
-    pNode->nId = (int32_t)dwValue2;
+    pNode->nType = (int32_t)dwType;
+    pNode->nId = (int32_t)dwId;
     pNode->pNext = (D2GfxUtilNodeStrc*)*ppListHead;
     *ppListHead = pNode;
     (*pnNodeCount)++;
@@ -1091,27 +1091,27 @@ uint8_t * __fastcall GetItemColorForBodyLoc(D2UnitStrc * pUnit, int32_t nBodyLoc
         return pDefaultColor;
       }
 
-      D2UnitStrc* pUnit_00 = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, nBodyLoc);
-      if (!(pUnit_00 || nBodyLoc != 1 && (_bIsBrokenOrDisabled = D2Common::COMPOSIT::Composit::DoesBodyHaveAppearanceColors(nBodyLoc) , _bIsBrokenOrDisabled != 0) && (pUnit_00 = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 1) , pUnit_00 != 0))) {
+      D2UnitStrc* pWornItem = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, nBodyLoc);
+      if (!(pWornItem || nBodyLoc != 1 && (_bIsBrokenOrDisabled = D2Common::COMPOSIT::Composit::DoesBodyHaveAppearanceColors(nBodyLoc) , _bIsBrokenOrDisabled != 0) && (pWornItem = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 1) , pWornItem != 0))) {
         return pDefaultColor;
       }
 
-      _bIsBrokenOrDisabled = D2Common::ITEMS::Items::CheckItemFlag(pUnit_00, ITEMFLAG_BROKEN, 0x656, ".\\ENGINE\\GfxUtil.cpp");
+      _bIsBrokenOrDisabled = D2Common::ITEMS::Items::CheckItemFlag(pWornItem, ITEMFLAG_BROKEN, 0x656, ".\\ENGINE\\GfxUtil.cpp");
       if (_bIsBrokenOrDisabled) {
         return pDefaultColor;
       }
 
-      _bIsBrokenOrDisabled = D2Common::ITEMS::Items::CheckItemFlag(pUnit_00, ITEMFLAG_DISABLED, 0x657, ".\\ENGINE\\GfxUtil.cpp");
+      _bIsBrokenOrDisabled = D2Common::ITEMS::Items::CheckItemFlag(pWornItem, ITEMFLAG_DISABLED, 0x657, ".\\ENGINE\\GfxUtil.cpp");
       if (_bIsBrokenOrDisabled) {
         return pDefaultColor;
       }
 
-      int32_t nAlternateGfx = D2Common::ITEMS::Items::GetItemsTxtAlternateGfxIfExists(pUnit_00);
+      int32_t nAlternateGfx = D2Common::ITEMS::Items::GetItemsTxtAlternateGfxIfExists(pWornItem);
       if (nAlternateGfx == 0x2074696c) {
         return nullptr;
       }
 
-      uint8_t* pColor = D2Common::ITEMS::Items::GetItemColor(pUnit, pUnit_00, &byColorScratch, 0);
+      uint8_t* pColor = D2Common::ITEMS::Items::GetItemColor(pUnit, pWornItem, &byColorScratch, 0);
       if (pColor) {
         return pColor;
       }

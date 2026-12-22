@@ -976,158 +976,158 @@ static D2ClientMonAnimModeEntryStrc * sGetAnimModeDataEntry(D2UnitStrc * pUnit) 
     // Static local variables (originally global data)
     static D2ClientMonAnimModeEntryStrc gMonsterAnimModeDataGap[16] = {
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x2,
-        /* .nField8 = */ 0x0
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x2,
+        /* .nCompletionMode = */ 0x0
     },
     {},
     {
-        /* .nField0 = */ 0x1,
-        /* .nField4 = */ 0x0,
-        /* .nField8 = */ 0x1
+        /* .nPathStepMode = */ 0x1,
+        /* .nFrameAdvanceMode = */ 0x0,
+        /* .nCompletionMode = */ 0x1
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x2,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x3
+        /* .nPathStepMode = */ 0x2,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x3
     },
     {
-        /* .nField0 = */ 0x2,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x3
+        /* .nPathStepMode = */ 0x2,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x3
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x2,
-        /* .nField8 = */ 0x0
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x2,
+        /* .nCompletionMode = */ 0x0
     },
     {},
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x2,
-        /* .nField8 = */ 0x0
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x2,
+        /* .nCompletionMode = */ 0x0
     },
     {
-        /* .nField0 = */ 0x1,
-        /* .nField4 = */ 0x2,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x1,
+        /* .nFrameAdvanceMode = */ 0x2,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x2,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x2,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x1,
-        /* .nField4 = */ 0x0,
-        /* .nField8 = */ 0x1
+        /* .nPathStepMode = */ 0x1,
+        /* .nFrameAdvanceMode = */ 0x0,
+        /* .nCompletionMode = */ 0x1
     }
 }; D2_STATIC_GUARD(gMonsterAnimModeDataGap, "D2Client::UNIT::Monster::sGetAnimModeDataEntry::gMonsterAnimModeDataGap");
     static D2ClientMonAnimModeEntryStrc gaMonsterAnimModeData[16] = {
     {
-        /* .nField0 = */ 0x1,
-        /* .nField4 = */ 0x2,
-        /* .nField8 = */ 0x0
+        /* .nPathStepMode = */ 0x1,
+        /* .nFrameAdvanceMode = */ 0x2,
+        /* .nCompletionMode = */ 0x0
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x1,
-        /* .nField4 = */ 0x0,
-        /* .nField8 = */ 0x4
+        /* .nPathStepMode = */ 0x1,
+        /* .nFrameAdvanceMode = */ 0x0,
+        /* .nCompletionMode = */ 0x4
     },
     {
-        /* .nField0 = */ 0x1,
-        /* .nField4 = */ 0x0,
-        /* .nField8 = */ 0x4
+        /* .nPathStepMode = */ 0x1,
+        /* .nFrameAdvanceMode = */ 0x0,
+        /* .nCompletionMode = */ 0x4
     },
     {
-        /* .nField0 = */ 0x2,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x3
+        /* .nPathStepMode = */ 0x2,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x3
     },
     {
-        /* .nField0 = */ 0x1,
-        /* .nField4 = */ 0x0,
-        /* .nField8 = */ 0x4
+        /* .nPathStepMode = */ 0x1,
+        /* .nFrameAdvanceMode = */ 0x0,
+        /* .nCompletionMode = */ 0x4
     },
     {
-        /* .nField0 = */ 0x1,
-        /* .nField4 = */ 0x0,
-        /* .nField8 = */ 0x4
+        /* .nPathStepMode = */ 0x1,
+        /* .nFrameAdvanceMode = */ 0x0,
+        /* .nCompletionMode = */ 0x4
     },
     {
-        /* .nField0 = */ 0x1,
-        /* .nField4 = */ 0x0,
-        /* .nField8 = */ 0x4
+        /* .nPathStepMode = */ 0x1,
+        /* .nFrameAdvanceMode = */ 0x0,
+        /* .nCompletionMode = */ 0x4
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x2,
-        /* .nField8 = */ 0x0
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x2,
+        /* .nCompletionMode = */ 0x0
     },
     {
-        /* .nField0 = */ 0x1,
-        /* .nField4 = */ 0x2,
-        /* .nField8 = */ 0x0
+        /* .nPathStepMode = */ 0x1,
+        /* .nFrameAdvanceMode = */ 0x2,
+        /* .nCompletionMode = */ 0x0
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     },
     {
-        /* .nField0 = */ 0x0,
-        /* .nField4 = */ 0x1,
-        /* .nField8 = */ 0x2
+        /* .nPathStepMode = */ 0x0,
+        /* .nFrameAdvanceMode = */ 0x1,
+        /* .nCompletionMode = */ 0x2
     }
 }; D2_STATIC_GUARD(gaMonsterAnimModeData, "D2Client::UNIT::Monster::sGetAnimModeDataEntry::gaMonsterAnimModeData");
 
@@ -2456,7 +2456,7 @@ uint32_t __fastcall UpdateMonsterAnimByMode(D2UnitStrc * pUnit, D2ClientMonAnimM
     }
 
     uint32_t nResult = 0;
-    switch (pAnimModeEntry->nField4) {
+    switch (pAnimModeEntry->nFrameAdvanceMode) {
       case 0:
         D2Common::Units::AdvanceAnimFrame(pUnit);
         break;
@@ -2533,7 +2533,7 @@ void __fastcall UpdateUnitNameplate(D2UnitStrc * pDynamicPath) {
     sProcessSkillAnimation(pDynamicPath);
     uint32_t nStepResult;
     nStepResult = 0;
-    switch (pAnimModeEntry->nField0) {
+    switch (pAnimModeEntry->nPathStepMode) {
       case 1:
         {
           nStepResult = Path::StepAndCreateTrailEffects(pDynamicPath);
@@ -2591,7 +2591,7 @@ void __fastcall UpdateUnitNameplate(D2UnitStrc * pDynamicPath) {
 
     uint32_t nAnimEndResult = UpdateMonsterAnimByMode(pDynamicPath, pAnimModeEntry);
     nCheckResult = 0;
-    switch (pAnimModeEntry->nField8) {
+    switch (pAnimModeEntry->nCompletionMode) {
       case 1:
         nCheckResult = nStepResult;
       break;

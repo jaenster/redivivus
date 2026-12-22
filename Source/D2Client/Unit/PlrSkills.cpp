@@ -231,10 +231,10 @@ void __fastcall SetFuncBlaze(D2UnitStrc * pUnit, eD2States eState) {
       return;
     }
 
-    int32_t nSkillLevel_00 = D2Common::Skills::GetMaxLevelForSkill(eSkill);
-    if (nSkillLevel > nSkillLevel_00) {
-      D2Common::Skills::AddSkill(pUnit, eSkill, nSkillLevel_00, 0, ".\\UNIT\\PlrSkills.cpp", 0x11b);
-      D2Common::Skills::SetSkillLevelBonus(pUnit, eSkill, nSkillLevel - nSkillLevel_00);
+    int32_t nMaxLevel = D2Common::Skills::GetMaxLevelForSkill(eSkill);
+    if (nSkillLevel > nMaxLevel) {
+      D2Common::Skills::AddSkill(pUnit, eSkill, nMaxLevel, 0, ".\\UNIT\\PlrSkills.cpp", 0x11b);
+      D2Common::Skills::SetSkillLevelBonus(pUnit, eSkill, nSkillLevel - nMaxLevel);
       return;
     }
 

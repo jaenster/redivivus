@@ -47,9 +47,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DialogStrc {
     /* 0x00C */ BOOL bHasBackground;
     /* 0x010 */ int32_t nDrawMode; // Draw/render mode flag
     /* 0x014 */ int32_t nLayoutMode; // Layout behavior: controls AddStringData recalc
-    /* 0x018 */ int32_t dwExtraParam1; // Extra init param (nExtraParam / nExtraParam1)
-    /* 0x01C */ int32_t dwExtraParam2; // Extra init param (nExtraParam2)
-    /* 0x020 */ int32_t dwExtraParam3; // Extra init param (nExtraParam3)
+    /* 0x018 */ int32_t bBlockKeys; // Set: a key message the dialog did not use is still marked handled
+    /* 0x01C */ int32_t bIgnoreEscape; // Set: Escape is consumed without calling fpDialogFunc1
+    /* 0x020 */ int32_t bEscapeOverChat; // Clear: Escape is left alone while the chat box is open
     /* 0x024 */ POINT pCoords;
     /* 0x02C */ POINT pCoords2;
     /* 0x034 */ int32_t nBackgroundWidth;

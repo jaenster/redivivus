@@ -335,9 +335,9 @@ BOOL __fastcall CltDoFuncDualMissileAtCoords(D2UnitStrc * pUnit, eD2Skills eSkil
     }
 
     sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[2];
-    D2UnitStrc* pUnit_00 = UNIT::Missile::CreateMissile(&sSkillArg);
-    if (pUnit_00) {
-      D2Common::Units::Missile::SetTargetX(pUnit_00, pUnit->nInitSeed);
+    D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+    if (pMissile) {
+      D2Common::Units::Missile::SetTargetX(pMissile, pUnit->nInitSeed);
     }
 
     return 1;

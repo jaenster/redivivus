@@ -55,9 +55,9 @@ int gnScaleFactor = 0; D2_GLOBAL_GUARD(gnScaleFactor, "gnScaleFactor");
 static int32_t gaArcaneStarYPos[256] = {}; D2_STATIC_GUARD(gaArcaneStarYPos, "gaArcaneStarYPos");
 static uint8_t gPaletteTransitionTable[12544] = {}; D2_STATIC_GUARD(gPaletteTransitionTable, "gPaletteTransitionTable");
 static uint32_t SHAKE_StartTickcount = 0; D2_STATIC_GUARD(SHAKE_StartTickcount, "SHAKE_StartTickcount");
-static uint32_t SHAKE_Arg3 = 0; D2_STATIC_GUARD(SHAKE_Arg3, "SHAKE_Arg3");
-static uint32_t SHAKE_Arg1 = 0; D2_STATIC_GUARD(SHAKE_Arg1, "SHAKE_Arg1");
-static uint32_t SHAKE_Arg2 = 0; D2_STATIC_GUARD(SHAKE_Arg2, "SHAKE_Arg2");
+static uint32_t SHAKE_FadeInMs = 0; D2_STATIC_GUARD(SHAKE_FadeInMs, "SHAKE_FadeInMs");
+static uint32_t SHAKE_HoldMs = 0; D2_STATIC_GUARD(SHAKE_HoldMs, "SHAKE_HoldMs");
+static uint32_t SHAKE_FadeOutMs = 0; D2_STATIC_GUARD(SHAKE_FadeOutMs, "SHAKE_FadeOutMs");
 static uint32_t SHAKE_OFFSET_Y = 0; D2_STATIC_GUARD(SHAKE_OFFSET_Y, "SHAKE_OFFSET_Y");
 static uint8_t gaArcaneStarColorTable[8] = {}; D2_STATIC_GUARD(gaArcaneStarColorTable, "gaArcaneStarColorTable");
 namespace D2Client::GAME::View {
@@ -686,9 +686,9 @@ void __fastcall SetShake(int32_t nAmplitude, int32_t nFadeInMs, int32_t nHoldMs,
     }
 
     SHAKE_StartTickcount = GetTickCount();
-    SHAKE_Arg3 = nFadeInMs;
-    SHAKE_Arg1 = nHoldMs;
-    SHAKE_Arg2 = nFadeOutMs;
+    SHAKE_FadeInMs = nFadeInMs;
+    SHAKE_HoldMs = nHoldMs;
+    SHAKE_FadeOutMs = nFadeOutMs;
     SHAKE_Amplitude = nAmplitude;
 }
 
@@ -843,9 +843,9 @@ void __fastcall ShakeAdjustCenterByShake(uint32_t * pCenterX, uint32_t * pCenter
     // codegen-chosen: the tick count held in its own local before the subtraction
     const uint32_t nNow = GetTickCount();
     const uint32_t nTicks = nNow - SHAKE_StartTickcount;
-    const uint32_t nFadeIn = SHAKE_Arg3;
-    const uint32_t nHold = SHAKE_Arg1;
-    const uint32_t nFadeOut = SHAKE_Arg2;
+    const uint32_t nFadeIn = SHAKE_FadeInMs;
+    const uint32_t nHold = SHAKE_HoldMs;
+    const uint32_t nFadeOut = SHAKE_FadeOutMs;
     uint32_t nShakeMagnitude = 0;
     if (nTicks > nFadeOut + nHold + nFadeIn) {
       sShakeUpdateShakeSoundVolume(nShakeMagnitude);

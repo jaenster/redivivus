@@ -243,7 +243,7 @@ void __fastcall DamageToUndeadText(D2UnitStrc * pUnit, short * pwszOutputBuffer,
     uint16_t* wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xfa2);
     uint16_t* wszMinus = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     uint16_t* wszText2 = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    uint16_t* wszText2_00 = D2Lang::StrTable::strtable::GetLocaleString(0xfa1);
+    uint16_t* wszPercentSign = D2Lang::StrTable::strtable::GetLocaleString(0xfa1);
     wszPercentValue[0] = L'\0';
     wszPercentValue[1] = 0;
     wszPercentValue[2] = 0;
@@ -258,7 +258,7 @@ void __fastcall DamageToUndeadText(D2UnitStrc * pUnit, short * pwszOutputBuffer,
     D2Lang::toUnicode(wszPercentValue, szPercentBuffer, _countof(wszPercentValue) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszPlus);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszPercentValue);
-    D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszText2_00);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszPercentSign);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszText2);
     wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xde2);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszPlus);

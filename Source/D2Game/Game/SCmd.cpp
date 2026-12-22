@@ -814,12 +814,12 @@ void __fastcall SendProgressiveSkill(D2ClientStrc * pClient, uint8_t nProgressPa
     byOpcode.nProgressParam = nProgressParam;
     byOpcode.wSkillLevel = nSkillLevel;
     byOpcode.nCasterType = nCasterType;
-    byOpcode.dwValue1 = dwCasterGUID;
+    byOpcode.dwCasterGUID = dwCasterGUID;
     byOpcode.nTargetType = nTargetType;
-    byOpcode.dwValue2 = dwTargetGUID;
-    byOpcode.dwValue3 = dwTargetX;
+    byOpcode.dwTargetGUID = dwTargetGUID;
+    byOpcode.dwTargetX = dwTargetX;
     byOpcode.nPacketId = 0xa3;
-    byOpcode.dwValue4 = dwTargetY;
+    byOpcode.dwTargetY = dwTargetY;
     sQueuePacketForClient(pClient, &byOpcode.nPacketId, 0x18);
 }
 

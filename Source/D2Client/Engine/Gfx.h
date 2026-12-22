@@ -7136,9 +7136,9 @@ struct D2GfxSmack {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxUnknown_0xa8 {
     /* 0x00 */ int32_t nOverlayType; // From nOverlayType param of AddOverlayToUnit; later tested == 8 and == 2 / == 6.
     /* 0x04 */ eOverlayId neOverlayId; // From eOverlay param; indexes sgptDataTable->pTxtOverlay.
-    /* 0x08 */ uint32_t nValue0; // 0x8. = nValue0 param in the general case; forced to 1 when nOverlayType == 2.
-    /* 0x0C */ int32_t nValue1; // 0xc. = nValue1 param (general case only).
-    /* 0x10 */ int32_t nValue2; // 0x10. = nValue2 param (general case only).
+    /* 0x08 */ uint32_t nTypeValue; // 0x8. = nTypeValue param in the general case; forced to 1 when nOverlayType == 2.
+    /* 0x0C */ int32_t nSecondNextOverlayId; // 0xc. = nSecondNextOverlayId param (general case only).
+    /* 0x10 */ int32_t nChainStateId; // 0x10. = nChainStateId param (general case only).
     /* 0x14 */ int32_t nAnimRate; // 0x14. = pOverlayTxt->AnimRate << 4, then += RANDOM(nRandomMod << 4) when nRandomMod != 0.
     /* 0x18 */ uint32_t nRandomOffset; // 0x18. = RandomRandomNumberSelector(...) - set when nOverlayType == 6, and again from nColorScale << 8 when nColorScale != 0.
     /* 0x1C */ uint32_t nFrameDelay; // 0x1c. = GetOverlayFrameDelay(pUnit, pOverlay).
@@ -7154,7 +7154,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxUnknown_0xa8 {
     /* 0x32 */ uint8_t field_0x32;
     /* 0x33 */ uint8_t field_0x33;
     /* 0x34 */ uint32_t nPreDraw; // 0x34. = (uint)(byte)pOverlayTxt->PreDraw.
-    /* 0x38 */ uint32_t nStatePriorityValue; // 0x38. = nValue0, written only when nOverlayType == 8, just before sSyncStateOverlayPriority.
+    /* 0x38 */ uint32_t nStatePriorityValue; // 0x38. = nTypeValue, written only when nOverlayType == 8, just before sSyncStateOverlayPriority.
     /* 0x3C */ uint8_t bStateOverlayActive;
     /* 0x3D */ uint8_t field_0x3d;
     /* 0x3E */ uint8_t field_0x3e;
@@ -7352,7 +7352,7 @@ void ShutdownCofSystem();
 // Throttle wrapper (~600ms) for sUpdateNearbyUnitGfx.
 void __fastcall ProcessGameGfxLists(int32_t bShowLoadingUi);
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall AddOverlayToUnit(struct D2UnitStrc * pUnit, eOverlayId eOverlay, int32_t nOverlayType, int32_t nColorScale, uint32_t nValue0, int32_t nValue1, int32_t nValue2, int32_t nRandomMod);
+void __fastcall AddOverlayToUnit(struct D2UnitStrc * pUnit, eOverlayId eOverlay, int32_t nOverlayType, int32_t nColorScale, uint32_t nTypeValue, int32_t nSecondNextOverlayId, int32_t nChainStateId, int32_t nRandomMod);
 // @sourcefile .\ENGINE\Gfx.cpp
 void __fastcall LoadUnitModeCof(struct D2UnitStrc * pUnit, int32_t nUnused);
 // @sourcefile .\ENGINE\Gfx.cpp

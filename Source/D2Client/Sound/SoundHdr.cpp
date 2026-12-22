@@ -966,10 +966,10 @@ BOOL __fastcall FileExists(char * szFileName) {
 
 namespace D2Client {
 
-static void sSoundLocalizeSoundPath(char * pszOutPath, char * szFormat, char * pTmp) {
+static void sSoundLocalizeSoundPath(char * pszOutPath, char * szFormat, char * pszFileName) {
     char szLangAbbrev[4];
     D2Lang::StrTable::strtable::TablesGetLangAbbreviation(szLangAbbrev, 0);
-    sprintf(pszOutPath, szFormat, "DATA\\LOCAL", szLangAbbrev, pTmp);
+    sprintf(pszOutPath, szFormat, "DATA\\LOCAL", szLangAbbrev, pszFileName);
     {
       D2MPQFileStrc* pFile;
       if (Storm::Source::SFile::SFileOpenFileEx(nullptr, pszOutPath, 0, (void**)&pFile)) {
@@ -980,14 +980,14 @@ static void sSoundLocalizeSoundPath(char * pszOutPath, char * szFormat, char * p
 
     uint32_t dwLanguageCode = D2Lang::StrTable::strtable::GetLanguageCode();
     if (dwLanguageCode) {
-      sprintf(pszOutPath, szFormat, "DATA\\LOCAL", "ENG", pTmp);
+      sprintf(pszOutPath, szFormat, "DATA\\LOCAL", "ENG", pszFileName);
       D2MPQFileStrc* pFile;
       if (Storm::Source::SFile::SFileOpenFileEx(nullptr, pszOutPath, 0, (void**)&pFile)) {
         Storm::Source::SFile::SFileCloseFile(pFile);
         return;
       }
     } else {
-      sprintf(pszOutPath, szFormat, "DATA\\LOCAL", "CHI", pTmp);
+      sprintf(pszOutPath, szFormat, "DATA\\LOCAL", "CHI", pszFileName);
       D2MPQFileStrc* pFile;
       if (Storm::Source::SFile::SFileOpenFileEx(nullptr, pszOutPath, 0, (void**)&pFile)) {
         Storm::Source::SFile::SFileCloseFile(pFile);

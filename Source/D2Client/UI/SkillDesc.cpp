@@ -3641,7 +3641,7 @@ static BOOL __stdcall sDescLineDamageMinMax(uint16_t * wszText, int32_t nSkillId
 }
 
 // 1.14d mac: 000dd6ae
-BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nDescLineIndex, int cCharClass) {
+BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nDescLineIndex, int nColor) {
     int nCalcA;
     int nCalcB;
     int nTextB;
@@ -3771,7 +3771,7 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
 
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-        ui::AppendAsWideChar(wszLine, cCharClass);
+        ui::AppendAsWideChar(wszLine, nColor);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         break;
       case 19:
@@ -3821,7 +3821,7 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
 
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-        ui::AppendAsWideChar(wszLine, cCharClass);
+        ui::AppendAsWideChar(wszLine, nColor);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         break;
       case 26:
@@ -3933,7 +3933,7 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
 
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-        ui::AppendAsWideChar(wszLine, cCharClass);
+        ui::AppendAsWideChar(wszLine, nColor);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         break;
       case 41:
@@ -3967,7 +3967,7 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
 
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-        ui::AppendAsWideChar(wszLine, cCharClass);
+        ui::AppendAsWideChar(wszLine, nColor);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         break;
       case 47:

@@ -121,14 +121,14 @@ void __stdcall FreeAllUiParty() {
     pUiParty = 0;
 }
 
-static void __stdcall sInitPartyButtonStruct(uint32_t nX, uint32_t nY, uint32_t nDC6OrCallback, uint32_t nFrame, uint32_t nButtonType, uint32_t nData1, uint32_t nData2, uint32_t * pButton) {
+static void __stdcall sInitPartyButtonStruct(uint32_t nX, uint32_t nY, uint32_t nDC6OrCallback, uint32_t nFrame, uint32_t nButtonType, uint32_t nPartyButtonType, uint32_t bIsActive, uint32_t * pButton) {
     *pButton = nX;
     pButton[1] = nY;
     pButton[2] = nDC6OrCallback;
     pButton[3] = nFrame;
     pButton[4] = nButtonType;
-    pButton[5] = nData1;
-    pButton[6] = nData2;
+    pButton[5] = nPartyButtonType;
+    pButton[6] = bIsActive;
 }
 
 static inline void PARTY_InitButton(D2UiPartyBoxStrc * pButton, int bIsPartyButton, int nX, int nY, DC6 * pDC6, int nIndexDC6, int nButtonType, int bIsActive) {

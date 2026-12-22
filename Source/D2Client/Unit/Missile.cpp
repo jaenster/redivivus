@@ -3823,7 +3823,7 @@ int32_t __fastcall CltHitFuncIceBreak(D2UnitStrc * pUnit, D2UnitStrc * pTarget) 
 
 D2UnitStrc * __fastcall CreateFootprint(D2UnitStrc * pUnit, int32_t nStartFrame) {
     D2SkillArgStrc sSkillArg;
-    D2UnitStrc* pUnit_00 = 0;
+    D2UnitStrc* pFootprint = 0;
     if (pUnit->pPath.pDynamicPath) {
       uint8_t byDirection;
       byDirection = D2Common::PATH::DynamicPath::GetDirection(pUnit->pPath.pDynamicPath);
@@ -3832,18 +3832,18 @@ D2UnitStrc * __fastcall CreateFootprint(D2UnitStrc * pUnit, int32_t nStartFrame)
       sSkillArg.pMissile = pUnit;
       sSkillArg.nMissileTxtNo = MISSILE_Footprint;
       sSkillArg.nSkillLevel = 1;
-      pUnit_00 = Missile::CreateMissile(&sSkillArg);
-      if (pUnit_00) {
-        pUnit_00->nGfxCurrentFrame = nStartFrame << 8;
-        if (pUnit_00->pPath.pDynamicPath) {
-          D2Common::PATH::DynamicPath::SetNewDirection(pUnit_00->pPath.pDynamicPath, byDirection);
+      pFootprint = Missile::CreateMissile(&sSkillArg);
+      if (pFootprint) {
+        pFootprint->nGfxCurrentFrame = nStartFrame << 8;
+        if (pFootprint->pPath.pDynamicPath) {
+          D2Common::PATH::DynamicPath::SetNewDirection(pFootprint->pPath.pDynamicPath, byDirection);
         }
 
-        CUnit::SetDeadFlag(pUnit_00);
+        CUnit::SetDeadFlag(pFootprint);
       }
     }
 
-    return pUnit_00;
+    return pFootprint;
 }
 
 // Creates a client-side tracking missile (MISSILE_Hfspirit1) aimed from pUnit toward a world object looked up by nObjectId. Resolves both units' positions (static or dynamic path), computes the offset vector, allocates a particle, and sets its velocity direction. Called for Holy Freeze/spirit visual effects.
@@ -3882,17 +3882,17 @@ int32_t __fastcall CltHitFuncHfFragment1(D2UnitStrc * pUnit, D2UnitStrc * pTarge
     D2SkillArgStrc sSkillArg;
     D2UnitStrc* pOwnerUnit = CUnit::MissileGetOwnerUnit(pUnit);
     if (pOwnerUnit) {
-      D2UnitStrc* pUnit_00;
+      D2UnitStrc* pFragment;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.pOwner = pOwnerUnit;
       sSkillArg.pMissile = pUnit;
       sSkillArg.nMissileTxtNo = MISSILE_Hffragment2;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      pUnit_00 = Missile::CreateMissile(&sSkillArg);
-      if (pUnit_00) {
+      pFragment = Missile::CreateMissile(&sSkillArg);
+      if (pFragment) {
         nTargetX = D2Common::Units::Missile::GetTargetX(pUnit);
-        D2Common::Units::Missile::SetTargetX(pUnit_00, nTargetX);
+        D2Common::Units::Missile::SetTargetX(pFragment, nTargetX);
       }
     }
 
