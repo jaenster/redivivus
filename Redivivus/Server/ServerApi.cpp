@@ -55,7 +55,7 @@ namespace {
 
 namespace GS = D2Game::GAME::Server;
 
-// The game ids D2Game hands out: its game table's slots (Server.cpp gaQServerGameTokens).
+// The game ids D2Game hands out: its game table's slots (Server.cpp hGameArray).
 constexpr rd_game_id kServerGameSlots = 1024;
 
 enum Stage : LONG { kStageNone, kStageCreated, kStageRunning, kStageStopped, kStageDestroyed };
@@ -855,7 +855,7 @@ RD_SERVER_API rd_result RD_CALL rd_game_get_ex(rd_server * pServer, rd_game_id n
     if (!OnServerThread()) {
         return RD_ERR_WRONG_THREAD;
     }
-    // QServerExportGameStats indexes D2Game's game table (gaQServerGameTokens, 1024 slots)
+    // QServerExportGameStats indexes D2Game's game table (hGameArray, 1024 slots)
     // with the id unchecked: an id past it is no game, not a read past the table.
     if (nGameId > kServerGameSlots) {
         return RD_ERR_NOT_FOUND;

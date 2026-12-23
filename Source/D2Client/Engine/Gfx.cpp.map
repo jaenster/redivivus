@@ -1139,7 +1139,7 @@
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
         "DrawItemGfx",
-        "GetItemDataType",
+        "ITEMSGetType",
         "StatsGetCurrentStat",
         "memset",
         "DC6AssignParams",
@@ -3036,7 +3036,7 @@
         "GetShiftedFrameMetrics",
         "GetPlayerUnitUI",
         "GetActPalettePointer",
-        "GetItemDataType",
+        "ITEMSGetType",
         "StatsGetCurrentStat",
         "memset",
         "DC6AssignParams",

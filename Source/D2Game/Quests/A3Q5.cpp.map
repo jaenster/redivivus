@@ -216,7 +216,7 @@
         "UnitGetRoom",
         "GetQuestState",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "GetInstructionPointer",
@@ -588,7 +588,7 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState"
       ],
       "usedTypes": [
@@ -737,7 +737,7 @@
         "PlayerCheckKhalimsWillItems",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
@@ -784,7 +784,7 @@
         "RemoveQuestItemFromPlayer",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState",
         "IsInteractingWithPlayer"
       ],

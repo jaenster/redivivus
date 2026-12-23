@@ -4193,7 +4193,7 @@
       ]
     },
     {
-      "name": "GetItemDataType",
+      "name": "ITEMSGetType",
       "address": "0062b400",
       "lines": [
         {
@@ -4203,7 +4203,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -4425,7 +4425,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesThrowable",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -4452,7 +4452,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesBeltable",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -4512,7 +4512,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesStaffmods",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -4539,7 +4539,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetMaxSockCount",
-        "GetItemDataType",
+        "ITEMSGetType",
         "ItemsGetLine",
         "GetItemDataItemLevel"
       ],
@@ -4706,7 +4706,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "ItemTypesCheckClass",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -4733,7 +4733,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "ItemTypesGetClass",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -4866,7 +4866,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetType",
-        "GetItemDataType",
+        "ITEMSGetType",
         "CheckItemFlag",
         "GetItemDataD2ItemFlag",
         "sGetCompactSaveFlag",
@@ -5253,7 +5253,7 @@
       "calledFunctions": [
         "CanBeRepaired",
         "CheckChargedSkillFullyCharged",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetLine",
         "sIsReplenishable",
         "CheckIfItemHasDurability"
@@ -5285,7 +5285,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesShoots",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -5312,7 +5312,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesQuiver",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -5339,7 +5339,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesAutostack",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -5366,7 +5366,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesReload",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -5393,7 +5393,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesReequip",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -5420,7 +5420,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesStorepage",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -5447,7 +5447,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesVarinvgfx",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -5474,7 +5474,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesInvgfx",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "D2ItemTypesTxt",
@@ -5507,7 +5507,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesRare",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -5534,7 +5534,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesMagic",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -5561,7 +5561,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesNormal",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",
@@ -5588,7 +5588,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetTxtItemTypesBodyLoc1andBodyLoc2",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "D2ItemTypesTxt",
@@ -5631,7 +5631,7 @@
         "SeverItemGetOwner",
         "sSumSocketedItemStats",
         "CalcRequiredLevel",
-        "GetItemDataType",
+        "ITEMSGetType",
         "ItemTypesGetClass",
         "CheckClassId"
       ],
@@ -5716,7 +5716,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "sCalcStaffModsPriceModifier",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetItemStatBonusValues"
       ],
       "usedTypes": [
@@ -5909,7 +5909,7 @@
       "calledFunctions": [
         "GetRequiredBodyType",
         "GetTxtItemTypesBodyLoc1andBodyLoc2",
-        "GetItemDataType"
+        "ITEMSGetType"
       ],
       "usedTypes": [
         "UNIT",

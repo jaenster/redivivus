@@ -58,7 +58,7 @@ BOOL __fastcall CltStFuncMonInitAndSpawnCltMissile(::UNIT * pUnit, eD2Skills eSk
       eAct neAct;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+      neAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
       if (neAct == ACT_II) {
         sMissileB = pSkillTxt->cltmissile[2];
         if (sMissileB > 0 && (int)sMissileB < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {

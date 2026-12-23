@@ -491,8 +491,8 @@ TEST_CASE("quests: A2Q3 the altar refuses a player with the amulet and drops it 
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = tAltar.Get();
-    tOp.pAttacker = pUnit;
+    tOp.sArg.hObject = tAltar.Get();
+    tOp.hPlayer = pUnit;
     tOp.pSeed = &tAltar.Get()->sSeed;
     tOp.nObjectClassId = UnitGetClass(tAltar.Get());
 

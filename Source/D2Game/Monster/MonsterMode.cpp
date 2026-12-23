@@ -439,7 +439,7 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL bIsItem
         exit(-1);
       } else {
         nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        D2Common::Drlg::GetActNoFromLevelNumber(nLevelId);
+        D2Common::Drlg::DrlgGetActNum(nLevelId);
         nMonClassId = UnitGetClass(pUnit);
         pMonsterStats = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
         if (!pMonsterStats) {

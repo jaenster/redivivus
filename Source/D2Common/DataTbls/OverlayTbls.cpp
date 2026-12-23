@@ -252,7 +252,7 @@ uint32_t __stdcall MonsterGetComponentOverlay(UNIT * pUnit, uint32_t nComponentI
 
       uint32_t nResult = DataTbls::GetCompCodeByIndex((uint32_t)pMonStats2->aCompCodes[nVariantIdx + nComponentIdx * 0xc]);
       ROOM* pRoom = Units::UnitGetRoom(pUnit);
-      if (pRoom && Drlg::GetActNoFromLevelNumber(DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) == ACT_II) {
+      if (pRoom && Drlg::DrlgGetActNum(DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) == ACT_II) {
         int32_t nBaseClassId = MonsterTbls::CheckClassId(MonsterTbls::MonStatsGetBaseId(pUnit));
         if (nBaseClassId) {
           if (nBaseClassId == 0xaa && gnOverlayTblsMaxId[nComponentIdx]) {

@@ -44,8 +44,8 @@ D2ObjectOperateFnArg Operate(::SGAMEDATA * pGame, UNIT * pVictim, UNIT * pAttack
     D2ObjectOperateFnArg t;
     memset(&t, 0, sizeof(t));
     t.sArg.pGame = pGame;
-    t.sArg.pVictim = pVictim;
-    t.pAttacker = pAttacker;
+    t.sArg.hObject = pVictim;
+    t.hPlayer = pAttacker;
     t.nObjectClassId = nClass;
     return t;
 }

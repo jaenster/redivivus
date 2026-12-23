@@ -4011,7 +4011,7 @@ static int sCanItemBeRepaired(::UNIT * pUnit) {
     int nCurrentDurability;
     int nMaxStack;
     int nChargeCount;
-    eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
     if (eItemType == ITEMTYPE_GOLD) {
       return 0;
     }
@@ -4544,7 +4544,7 @@ BOOL __fastcall CalcItemTransactionCost(::UNIT * pUnit, int32_t nTransactionMode
     if (!pUnit) {
       return 0;
     }
-    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_GOLD) {
+    if (D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_GOLD) {
       return 0;
     }
 
@@ -4977,7 +4977,7 @@ int __fastcall ShopAction(::UNIT * pUnit, ::UNIT * pItem, DWORD dwSell, DWORD un
       sgUIState.nPendingUnk = unk;
       sgUIState.nPendingItemCost = dwItemCost;
     } else {
-      if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_GOLD) {
+      if (D2Common::ITEMS::Items::ITEMSGetType(pItem) == ITEMTYPE_GOLD) {
         return 0;
       }
       if (_2 && GetTickCount() - gdwNpcMenuLastClickTimestamp < 500) {

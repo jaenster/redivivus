@@ -426,7 +426,7 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetQuestDataByQuestNoInternal",
         "AddPlayerToList",
         "SetQuestCompletedAndReward"

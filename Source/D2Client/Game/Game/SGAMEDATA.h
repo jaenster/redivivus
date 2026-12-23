@@ -145,9 +145,9 @@ struct D2UnitPartyControl {
 
 #endif // D2_DEFINED_D2UnitPartyControl
 struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
-    /* 0x0018 */ LPCRITICAL_SECTION lpCriticalSection;
+    /* 0x0018 */ LPCRITICAL_SECTION _ptLock;
     /* 0x001C */ struct D2PoolManagerStrc * pMemoryPool;
-    /* 0x0020 */ uint32_t pBnetGameData; // Battle.net game data ptr from BattleNetServerService->fpSetGameData()
+    /* 0x0020 */ uint32_t pBnetGameData; // Battle.net game data ptr from pEventCallbackTable->fpSetGameData()
     /* 0x0024 */ int32_t bGameIsSetup; // Set to 1 when game is initialized in both InitializeD2Game and InitializeBnetD2Game
     /* 0x0028 */ uint16_t nServerToken;
     /* 0x002A */ char szGameName[16]; // 16 chars max

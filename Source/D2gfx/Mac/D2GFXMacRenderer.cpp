@@ -42,7 +42,7 @@ int g_nMacWindow;
 int g_nMacScreenSide;
 // 1.14d mac: 003c8144
 // Defined by the shared D2GFX.cpp (initialised there).
-extern int D2GFXRenderedData[];
+extern int gtGfxOptions[];
 // 1.14d mac: 003c8148
 int g_bMacHardware;
 namespace D2OpenGL {
@@ -116,7 +116,7 @@ int D2GFX_SwitchModule(int eMode, int bWindowed, int nStep) {
                         bHardware = 0;
                     }
                     g_bMacHardware = bHardware;
-                    bResult = gpfnGraphics->pfnInitPerspective(D2GFXRenderedData, g_apMacHelperTable);
+                    bResult = gpfnGraphics->pfnInitPerspective(gtGfxOptions, g_apMacHelperTable);
                     if (bResult != 0) {
                         return bResult;
                     }

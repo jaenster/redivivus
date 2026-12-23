@@ -524,7 +524,7 @@ uint32_t __stdcall GetItemDataD2ItemFlagIsEthereal(struct UNIT * pUnit);
 // Deserializes the header fields of a D2 item from a packed bit-stream into a D2UnitDataItemDetailsStrc. Reads flags (32 bits), skips 10 bits (version + destination prefix), decodes the 3-bit destination: if stored/socketed (3 or 5) reads 16-bit x/y grid coords; otherwise reads body-loc, x, y, and inventory page. Handles the BODYPART (ear) special case for the item code tag, applies a legacy "nec " -> "neg " fixup for saves pre-version 0x5D, converts the 4-char code to a classId, and reads the socket count for non-compact non-crude items.
 BOOL __stdcall ITEMSReadInfoFromStreamVersioned(uint8_t * pBytesAfterId, size_t size, BOOL isSave, struct D2UnitDataItemDetailsStrc * itemData, int32_t nFileVersion);
 int32_t __stdcall GetTxtSetItemsSetIndex(struct UNIT * pUnit);
-eD2ItemTypes __stdcall GetItemDataType(struct UNIT * pItem);
+eD2ItemTypes __stdcall ITEMSGetType(struct UNIT * pItem);
 uint32_t __stdcall GetRequiredLevel(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall GetTxtItemTypesThrowable(struct UNIT * pUnit);

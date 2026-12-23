@@ -122,7 +122,7 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "RemoveQuestItemFromPlayer",
         "SetQuestState",
         "UnsetQuestStepStates",

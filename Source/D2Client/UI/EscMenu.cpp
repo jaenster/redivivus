@@ -58631,8 +58631,8 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
     }
 }; D2_STATIC_GUARD(gaEscMenuExpansionSaveExitTable, "gaEscMenuExpansionSaveExitTable");
 static int gnEscMenuSelectedIndex = 0; D2_STATIC_GUARD(gnEscMenuSelectedIndex, "gnEscMenuSelectedIndex");
-static D2EscMenuHeaderStrc * gpEscMenuItemCount = 0; D2_STATIC_GUARD(gpEscMenuItemCount, "gpEscMenuItemCount");
-static D2EscMenuItemStrc * gpEscMenuCurrentTable = 0; D2_STATIC_GUARD(gpEscMenuCurrentTable, "gpEscMenuCurrentTable");
+static D2EscMenuHeaderStrc * sgptMenuInfo = 0; D2_STATIC_GUARD(sgptMenuInfo, "sgptMenuInfo");
+static D2EscMenuItemStrc * sgptMenuItem = 0; D2_STATIC_GUARD(sgptMenuItem, "sgptMenuItem");
 static uint32_t gbEscMenuSliderDragging = 0; D2_STATIC_GUARD(gbEscMenuSliderDragging, "gbEscMenuSliderDragging");
 static uint32_t gnEscMenuSliderValue = 0; D2_STATIC_GUARD(gnEscMenuSliderValue, "gnEscMenuSliderValue");
 static DC6 * gpEscMenuOptBarDC6 = 0; D2_STATIC_GUARD(gpEscMenuOptBarDC6, "gpEscMenuOptBarDC6");
@@ -58643,12 +58643,12 @@ static int SizeCurrentSelectedEscMenuItem = 0; D2_STATIC_GUARD(SizeCurrentSelect
 namespace D2Client::UI::EscMenu {
 
 static int __stdcall sSliderGetValueFromPosition(int32_t nMinPos, int32_t nCurrentPos, D2EscMenuItemStrc * pSliderItem, int32_t nMaxPos) {
-    float fStepCount = (float)(uint32_t)(pSliderItem->nSubImageCount - 1);
+    float fStepCount = (float)(uint32_t)(pSliderItem->dwCount - 1);
     return (int32_t)(uint32_t)((float)(uint32_t)(nMaxPos - nMinPos + 1) * fStepCount / (float)(uint32_t)(nCurrentPos - nMinPos));
 }
 
 static uint32_t __fastcall sSliderGetPositionFromValue(D2EscMenuItemStrc * pSliderItem, uint32_t nMinPos, uint32_t nMaxPos) {
-    return (uint32_t)((float)(nMaxPos - nMinPos) / (float)(uint32_t)(pSliderItem->nSubImageCount - 1) * (float)(uint32_t)pSliderItem->nImageIndex + (float)nMinPos);
+    return (uint32_t)((float)(nMaxPos - nMinPos) / (float)(uint32_t)(pSliderItem->dwCount - 1) * (float)(uint32_t)pSliderItem->nImageIndex + (float)nMinPos);
 }
 
 // 1.14d mac: 000dc855
@@ -58995,20 +58995,20 @@ void __fastcall SliderInitAutomapParty(D2EscMenuItemStrc * pItem, PARAMS * pMsg)
 // Converts mouse Y coordinate to menu item index. Iterates visible items to find which contains the Y position, checking enable callbacks. Returns -1 if no valid item hit or if item is disabled.
 // 1.14d mac: 000d955e
 static int32_t sGetItemIndexFromMouseY(int32_t nMouseY) {
-    int nItemCount = gpEscMenuItemCount->nItemCount;
-    int nHalfHeight = gpEscMenuItemCount->nVerticalSpacing * nItemCount / 2;
+    int nItemCount = sgptMenuInfo->nItemCount;
+    int nHalfHeight = sgptMenuInfo->nVerticalSpacing * nItemCount / 2;
     int nCenterY = (Inv::ScreenSizeY - 0x50) / 2;
     int32_t nFoundIndex = -1;
     if (nMouseY > nCenterY - nHalfHeight && nMouseY < nCenterY + nHalfHeight) {
       for (int i = 0; i < nItemCount; i++) {
-        if (gpEscMenuCurrentTable[i].nYPosition && nMouseY >= gpEscMenuCurrentTable[i].nYPosition + nItemCount) {
+        if (sgptMenuItem[i].nYPosition && nMouseY >= sgptMenuItem[i].nYPosition + nItemCount) {
           nFoundIndex = i;
         }
       }
 
       if (nFoundIndex >= 0) {
-        if (gpEscMenuCurrentTable[nFoundIndex].nMenuItemType != -1) {
-          pfnEscMenuItemVisible pfnEnableCallback = gpEscMenuCurrentTable[nFoundIndex].fpVisibilityCheck;
+        if (sgptMenuItem[nFoundIndex].nMenuItemType != -1) {
+          pfnEscMenuItemVisible pfnEnableCallback = sgptMenuItem[nFoundIndex].fpVisibilityCheck;
           if (!pfnEnableCallback || pfnEnableCallback()) {
             return nFoundIndex;
           }
@@ -59031,13 +59031,13 @@ static void SelectItemFromMouseY(int32_t nMouseY) {
 }
 
 static void __stdcall ClickMenuItem(PARAMS * pMsg) {
-    D2EscMenuItemStrc* pItemData = &gpEscMenuCurrentTable[gnEscMenuSelectedIndex];
+    D2EscMenuItemStrc* pItemData = &sgptMenuItem[gnEscMenuSelectedIndex];
     if (pItemData->fpVisibilityCheck && !pItemData->fpVisibilityCheck()) {
       return;
     }
 
-    pItemData = &gpEscMenuCurrentTable[gnEscMenuSelectedIndex];
-    switch (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType) {
+    pItemData = &sgptMenuItem[gnEscMenuSelectedIndex];
+    switch (sgptMenuItem[gnEscMenuSelectedIndex].nMenuItemType) {
       case 0:
         {
           if (pItemData->fpClickCallback) {
@@ -59050,7 +59050,7 @@ static void __stdcall ClickMenuItem(PARAMS * pMsg) {
       case 1:
         {
           pItemData->nImageIndex++;
-          if ((uint32_t)pItemData->nImageIndex > pItemData->nSubImageCount - 1U) {
+          if ((uint32_t)pItemData->nImageIndex > pItemData->dwCount - 1U) {
             pItemData->nImageIndex = 0;
           }
           if (pItemData->fpClickCallback) {
@@ -59078,15 +59078,15 @@ static void sHandleSliderDrag(int32_t nMouseX, int32_t nMouseY) {
       return;
     }
 
-    const uint32_t nPrevItemValue = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
-    if (IsItemEnabled(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex])) {
-      switch (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType) {
+    const uint32_t nPrevItemValue = sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex;
+    if (IsItemEnabled(&sgptMenuItem[gnEscMenuSelectedIndex])) {
+      switch (sgptMenuItem[gnEscMenuSelectedIndex].nMenuItemType) {
         case 2:
           {
             const int nScreenCenterX = ui::ScreenSizeX / 2;
             int nTrackHitX = nScreenCenterX - 0x3b;
             int nSliderTrackX = nScreenCenterX - 0x3c;
-            if (!gpEscMenuCurrentTable[gnEscMenuSelectedIndex].pDC6Main) {
+            if (!sgptMenuItem[gnEscMenuSelectedIndex].pDC6Main) {
               nTrackHitX = nScreenCenterX - 0x90;
               nSliderTrackX = nScreenCenterX - 0x91;
             }
@@ -59094,11 +59094,11 @@ static void sHandleSliderDrag(int32_t nMouseX, int32_t nMouseY) {
             if (gnEscMenuSliderValue || nMouseX > nTrackHitX && nMouseX < nTrackHitX + 0x121) {
               const int nTrackStartX = nSliderTrackX + 0xc;
               if (nMouseX < nTrackStartX) {
-                gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = 0;
+                sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex = 0;
               } else if (nMouseX > nTrackStartX + 0x109) {
-                gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1;
+                sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex = sgptMenuItem[gnEscMenuSelectedIndex].dwCount - 1;
               } else {
-                gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = (int)((nMouseX - nTrackStartX) / (float)(265.0 / (float)(gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1) * 0.5) + 1.0) / 2;
+                sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex = (int)((nMouseX - nTrackStartX) / (float)(265.0 / (float)(sgptMenuItem[gnEscMenuSelectedIndex].dwCount - 1) * 0.5) + 1.0) / 2;
               }
 
               gnEscMenuSliderValue = 1;
@@ -59108,9 +59108,9 @@ static void sHandleSliderDrag(int32_t nMouseX, int32_t nMouseY) {
       }
     }
 
-    if (nPrevItemValue != gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex) {
-      if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback) {
-        gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex], nullptr);
+    if (nPrevItemValue != sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex) {
+      if (sgptMenuItem[gnEscMenuSelectedIndex].fpClickCallback) {
+        sgptMenuItem[gnEscMenuSelectedIndex].fpClickCallback(&sgptMenuItem[gnEscMenuSelectedIndex], nullptr);
       }
 
       Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
@@ -59151,17 +59151,17 @@ void __stdcall InputEscMenuMouseUp(PARAMS * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-// Navigates to next menu item (down arrow key). Increments selected index in gpEscMenuItemCount, wrapping to 0 at end. Skips disabled items by checking enable callback. Plays navigation sound.
+// Navigates to next menu item (down arrow key). Increments selected index in sgptMenuInfo, wrapping to 0 at end. Skips disabled items by checking enable callback. Plays navigation sound.
 // 1.14d mac: 000d971c
 void __stdcall InputEscMenuNavigateNext(PARAMS * pMsg) {
     BOOL nNextIndex;
     pfnEscMenuItemVisible pfnEnableCallback;
     do {
       gnEscMenuSelectedIndex++;
-      if (gnEscMenuSelectedIndex > gpEscMenuItemCount->nItemCount - 1) {
+      if (gnEscMenuSelectedIndex > sgptMenuInfo->nItemCount - 1) {
         gnEscMenuSelectedIndex = 0;
       }
-    } while (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType == -1 || (pfnEnableCallback = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpVisibilityCheck , pfnEnableCallback && (nNextIndex = (*pfnEnableCallback)() , !nNextIndex)));
+    } while (sgptMenuItem[gnEscMenuSelectedIndex].nMenuItemType == -1 || (pfnEnableCallback = sgptMenuItem[gnEscMenuSelectedIndex].fpVisibilityCheck , pfnEnableCallback && (nNextIndex = (*pfnEnableCallback)() , !nNextIndex)));
 
     Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     pMsg->useresult = 1;
@@ -59169,7 +59169,7 @@ void __stdcall InputEscMenuNavigateNext(PARAMS * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-// Navigates to previous menu item (up arrow key). Decrements selected index in gpEscMenuItemCount, wrapping to last at beginning. Skips disabled items by checking enable callback. Plays navigation sound.
+// Navigates to previous menu item (up arrow key). Decrements selected index in sgptMenuInfo, wrapping to last at beginning. Skips disabled items by checking enable callback. Plays navigation sound.
 // 1.14d mac: 000d97bb
 void __stdcall InputEscMenuNavigatePrev(PARAMS * pMsg) {
     BOOL nPrevIndex;
@@ -59177,9 +59177,9 @@ void __stdcall InputEscMenuNavigatePrev(PARAMS * pMsg) {
     do {
       gnEscMenuSelectedIndex--;
       if (gnEscMenuSelectedIndex < 0) {
-        gnEscMenuSelectedIndex = gpEscMenuItemCount->nItemCount - 1;
+        gnEscMenuSelectedIndex = sgptMenuInfo->nItemCount - 1;
       }
-    } while (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType == -1 || (pfnEnableCallback = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpVisibilityCheck , pfnEnableCallback && (nPrevIndex = (*pfnEnableCallback)() , !nPrevIndex)));
+    } while (sgptMenuItem[gnEscMenuSelectedIndex].nMenuItemType == -1 || (pfnEnableCallback = sgptMenuItem[gnEscMenuSelectedIndex].fpVisibilityCheck , pfnEnableCallback && (nPrevIndex = (*pfnEnableCallback)() , !nPrevIndex)));
 
     Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     pMsg->useresult = 1;
@@ -59189,27 +59189,27 @@ void __stdcall InputEscMenuNavigatePrev(PARAMS * pMsg) {
 
 // 1.14d mac: 000d9852
 void __stdcall InputEscMenuOptionDecrease(PARAMS * pMsg) {
-    const uint32_t nPrevItemValue = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
-    if (IsItemEnabled(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex])) {
-      switch (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType) {
+    const uint32_t nPrevItemValue = sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex;
+    if (IsItemEnabled(&sgptMenuItem[gnEscMenuSelectedIndex])) {
+      switch (sgptMenuItem[gnEscMenuSelectedIndex].nMenuItemType) {
         case 1:
-          --gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
-          if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex > gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1) {
-            gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1;
+          --sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex;
+          if (sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex > sgptMenuItem[gnEscMenuSelectedIndex].dwCount - 1) {
+            sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex = sgptMenuItem[gnEscMenuSelectedIndex].dwCount - 1;
           }
           break;
         case 2:
-          --gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
-          if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex > gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1) {
-            gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = 0;
+          --sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex;
+          if (sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex > sgptMenuItem[gnEscMenuSelectedIndex].dwCount - 1) {
+            sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex = 0;
           }
           break;
       }
     }
 
-    if (nPrevItemValue != gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex) {
-      if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback) {
-        gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex], nullptr);
+    if (nPrevItemValue != sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex) {
+      if (sgptMenuItem[gnEscMenuSelectedIndex].fpClickCallback) {
+        sgptMenuItem[gnEscMenuSelectedIndex].fpClickCallback(&sgptMenuItem[gnEscMenuSelectedIndex], nullptr);
       }
 
       Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
@@ -59222,27 +59222,27 @@ void __stdcall InputEscMenuOptionDecrease(PARAMS * pMsg) {
 
 // 1.14d mac: 000d996a
 void __stdcall InputEscMenuOptionIncrease(PARAMS * pMsg) {
-    const uint32_t nPrevItemValue = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
-    if (IsItemEnabled(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex])) {
-      switch (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType) {
+    const uint32_t nPrevItemValue = sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex;
+    if (IsItemEnabled(&sgptMenuItem[gnEscMenuSelectedIndex])) {
+      switch (sgptMenuItem[gnEscMenuSelectedIndex].nMenuItemType) {
         case 1:
-          ++gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
-          if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex > gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1) {
-            gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = 0;
+          ++sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex;
+          if (sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex > sgptMenuItem[gnEscMenuSelectedIndex].dwCount - 1) {
+            sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex = 0;
           }
           break;
         case 2:
-          ++gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
-          if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex > gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1) {
-            gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1;
+          ++sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex;
+          if (sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex > sgptMenuItem[gnEscMenuSelectedIndex].dwCount - 1) {
+            sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex = sgptMenuItem[gnEscMenuSelectedIndex].dwCount - 1;
           }
           break;
       }
     }
 
-    if (nPrevItemValue != gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex) {
-      if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback) {
-        gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex], nullptr);
+    if (nPrevItemValue != sgptMenuItem[gnEscMenuSelectedIndex].nImageIndex) {
+      if (sgptMenuItem[gnEscMenuSelectedIndex].fpClickCallback) {
+        sgptMenuItem[gnEscMenuSelectedIndex].fpClickCallback(&sgptMenuItem[gnEscMenuSelectedIndex], nullptr);
       }
 
       Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
@@ -59282,16 +59282,16 @@ void __fastcall LoadLocalizedImages(int * pMenuInfo, D2EscMenuItemStrc * pMenuIt
         sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuItem[nItemIndex].szLocalizedImagePath);
         pMenuItem[nItemIndex].pDC6Main = Core::Archive::ImageLoadDC6Ex(szImagePath, 0);
         if (pMenuItem[nItemIndex].nMenuItemType == 1) {
-          if (!(pMenuItem[nItemIndex].nSubImageCount > 0 && pMenuItem[nItemIndex].nSubImageCount <= 4)) {
+          if (!(pMenuItem[nItemIndex].dwCount > 0 && pMenuItem[nItemIndex].dwCount <= 4)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fe);
             exit(-1);
           }
-          for (uint32_t nSubImageIndex = 0; nSubImageIndex < pMenuItem[nItemIndex].nSubImageCount; nSubImageIndex++) {
-            if (!pMenuItem[nItemIndex].szSubImagePath[nSubImageIndex][0]) {
+          for (uint32_t nSubImageIndex = 0; nSubImageIndex < pMenuItem[nItemIndex].dwCount; nSubImageIndex++) {
+            if (!pMenuItem[nItemIndex].pcChoiceFile[nSubImageIndex][0]) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x501);
               exit(-1);
             }
-            sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuItem[nItemIndex].szSubImagePath[nSubImageIndex]);
+            sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuItem[nItemIndex].pcChoiceFile[nSubImageIndex]);
             pMenuItem[nItemIndex].pDC6SubImages[nSubImageIndex] = Core::Archive::ImageLoadDC6Ex(szImagePath, 0);
           }
         }
@@ -59310,7 +59310,7 @@ void __stdcall LoadLocalizedImagesHaltTail(int nLine) {
     exit(-1);
 }
 
-// Initializes escape menu system. Loads all DC6 images for 5 menu tables (main, options, help, and two save/exit variants for classic vs expansion). Loads widget decorations (OptBar progress bar, OptBarC colored bar, OptSkull slider marker). Measures rotating star cursor icon to determine maximum frame width for centering calculations. Sets gpEscMenuItemCount and gpEscMenuCurrentTable to main menu.
+// Initializes escape menu system. Loads all DC6 images for 5 menu tables (main, options, help, and two save/exit variants for classic vs expansion). Loads widget decorations (OptBar progress bar, OptBarC colored bar, OptSkull slider marker). Measures rotating star cursor icon to determine maximum frame width for centering calculations. Sets sgptMenuInfo and sgptMenuItem to main menu.
 // 1.14d mac: 000d9d91
 void __stdcall Init() {
     int32_t nFrameWidth;
@@ -59334,8 +59334,8 @@ void __stdcall Init() {
       LoadLocalizedImages(&pSaveExitHeader->nItemCount, pSaveExitTable);
     }
 
-    gpEscMenuItemCount = &gEscMenuHeaderInitData;
-    gpEscMenuCurrentTable = gaEscMenuMainTable;
+    sgptMenuInfo = &gEscMenuHeaderInitData;
+    sgptMenuItem = gaEscMenuMainTable;
     szWidgetPath[0] = '\0';
     memset(szWidgetPath + 1, 0, sizeof(szWidgetPath) - 1);
     sprintf(szWidgetPath, "%s\\UI\\Widgets\\OptBar", "DATA\\GLOBAL");
@@ -59384,12 +59384,12 @@ void __fastcall FreeLoadedImages(int * pMenuInfo, D2EscMenuItemStrc * pMenuItem)
         pMenuItem[i].pDC6Main = nullptr;
       }
       if (pMenuItem[i].nMenuItemType == 1) {
-        if (!((uint32_t)pMenuItem[i].nSubImageCount > 0 && (uint32_t)pMenuItem[i].nSubImageCount <= 4)) {
+        if (!((uint32_t)pMenuItem[i].dwCount > 0 && (uint32_t)pMenuItem[i].dwCount <= 4)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x565);
           exit(-1);
         }
 
-        for (uint32_t j = 0; j < pMenuItem[i].nSubImageCount; j++) {
+        for (uint32_t j = 0; j < pMenuItem[i].dwCount; j++) {
           if (pMenuItem[i].pDC6SubImages[j]) {
             Core::Archive::DC6FreeAndDelete(pMenuItem[i].pDC6SubImages[j]);
             pMenuItem[i].pDC6SubImages[j] = nullptr;
@@ -59406,13 +59406,13 @@ void __stdcall FreeLoadedImagesHaltTail(int nLine) {
     exit(-1);
 }
 
-// Shuts down escape menu system. Clears gpEscMenuItemCount and gpEscMenuCurrentTable pointers, frees all loaded DC6 images from all menu tables (main, options, save/exit variants), releases skull and bar decoration images.
+// Shuts down escape menu system. Clears sgptMenuInfo and sgptMenuItem pointers, frees all loaded DC6 images from all menu tables (main, options, save/exit variants), releases skull and bar decoration images.
 // 1.14d mac: 000da135
 void __stdcall Shutdown() {
     D2EscMenuHeaderStrc* pMenuTable;
     D2EscMenuItemStrc* pSaveExitTable;
-    gpEscMenuItemCount = 0;
-    gpEscMenuCurrentTable = 0;
+    sgptMenuInfo = 0;
+    sgptMenuItem = 0;
     FreeLoadedImages(&gaEscMenuHeaderSaveExit.nItemCount, gaEscMenuSaveExitTable);
     FreeLoadedImages(&gaEscMenuHeaderOptions.nItemCount, gaEscMenuOptionsTable);
     FreeLoadedImages(&gEscMenuHeaderInitData.nItemCount, gaEscMenuMainTable);
@@ -59444,7 +59444,7 @@ void __stdcall Shutdown() {
     gpEscMenuOptSkullDC6 = 0;
 }
 
-// Shows escape menu by table index (0=main, 1=options, 2=help, 3=save/exit). Hides UI panels based on menu config flags, sets UI_ESCMENU mode, switches gpEscMenuCurrentTable and gpEscMenuItemCount to selected table. Sets selected item to last or item 1 for exit confirm.
+// Shows escape menu by table index (0=main, 1=options, 2=help, 3=save/exit). Hides UI panels based on menu config flags, sets UI_ESCMENU mode, switches sgptMenuItem and sgptMenuInfo to selected table. Sets selected item to last or item 1 for exit confirm.
 // 1.14d mac: 000d90a1
 void __fastcall ShowMenu(int32_t bHideUI, int32_t nMenuIndex) {
     BOOL bShouldHideUI;
@@ -59475,40 +59475,40 @@ void __fastcall ShowMenu(int32_t bHideUI, int32_t nMenuIndex) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
     switch (nMenuIndex) {
       case 0:
-        gpEscMenuItemCount = &gEscMenuHeaderInitData;
-      gpEscMenuCurrentTable = gaEscMenuMainTable;
+        sgptMenuInfo = &gEscMenuHeaderInitData;
+      sgptMenuItem = gaEscMenuMainTable;
       break;
       case 1:
-        gpEscMenuItemCount = &gaEscMenuHeaderOptions;
-      gpEscMenuCurrentTable = gaEscMenuOptionsTable;
+        sgptMenuInfo = &gaEscMenuHeaderOptions;
+      sgptMenuItem = gaEscMenuOptionsTable;
       break;
       case 2:
-        gpEscMenuItemCount = &gaEscMenuHeaderSaveExit;
-      gpEscMenuCurrentTable = gaEscMenuSaveExitTable;
+        sgptMenuInfo = &gaEscMenuHeaderSaveExit;
+      sgptMenuItem = gaEscMenuSaveExitTable;
       break;
       case 3:
         bShouldHideUI = Fog::D2CheckExpansionGame();
       if (bShouldHideUI) {
-        gpEscMenuItemCount = &gaEscMenuHeaderDeleteChar;
-        gpEscMenuCurrentTable = gaEscMenuDeleteCharTable;
+        sgptMenuInfo = &gaEscMenuHeaderDeleteChar;
+        sgptMenuItem = gaEscMenuDeleteCharTable;
       } else {
-        gpEscMenuItemCount = &gaEscMenuHeaderSwitchClass;
-        gpEscMenuCurrentTable = gaEscMenuSwitchClassTable;
+        sgptMenuInfo = &gaEscMenuHeaderSwitchClass;
+        sgptMenuItem = gaEscMenuSwitchClassTable;
       }
 
       break;
       case 4:
         bShouldHideUI = Fog::D2CheckExpansionGame();
       if (bShouldHideUI) {
-        gpEscMenuItemCount = &gaEscMenuHeaderExpansionSaveExit;
-        gpEscMenuCurrentTable = gaEscMenuExpansionSaveExitTable;
+        sgptMenuInfo = &gaEscMenuHeaderExpansionSaveExit;
+        sgptMenuItem = gaEscMenuExpansionSaveExitTable;
       } else {
-        gpEscMenuItemCount = &gaEscMenuHeaderExpansionOptions;
-        gpEscMenuCurrentTable = gaEscMenuClassicSaveExitTable;
+        sgptMenuInfo = &gaEscMenuHeaderExpansionOptions;
+        sgptMenuItem = gaEscMenuClassicSaveExitTable;
       }
     }
 
-    gnEscMenuSelectedIndex = gpEscMenuItemCount->nItemCount - 1;
+    gnEscMenuSelectedIndex = sgptMenuInfo->nItemCount - 1;
     if (nMenuIndex != 5) {
       return;
     }
@@ -59538,12 +59538,12 @@ void __fastcall RestoreUIState(int32_t bRestoreFlags) {
     } while (nFlagOffset < 38);
 }
 
-// Draws menu item as progress bar (skill/stat point allocation). Draws filled portion based on gpEscMenuItemCount header values, optional DC6 decoration, and skull marker at calculated position. Used for visual stat/skill point indicators.
+// Draws menu item as progress bar (skill/stat point allocation). Draws filled portion based on sgptMenuInfo header values, optional DC6 decoration, and skull marker at calculated position. Used for visual stat/skill point indicators.
 void __stdcall DrawProgressBar(D2EscMenuItemStrc * pMenuItem, int32_t nBaseY, DRAWMODE eDrawMode, int32_t bIsOptionsMenu) {
     const int* pbSelected = &pMenuItem->bSelected;
-    int nScreenY = gpEscMenuItemCount->nBarYOffset + nBaseY;
+    int nScreenY = sgptMenuInfo->nBarYOffset + nBaseY;
     int nBarLeftX = bIsOptionsMenu ? ui::ScreenSizeX / 2 - 0x91 : ui::ScreenSizeX / 2 - 0x3c;
-    int nKnobX = nBarLeftX - (int)(-265.0 / (float)(pMenuItem->nSubImageCount - 1) * (float)pMenuItem->nImageIndex);
+    int nKnobX = nBarLeftX - (int)(-265.0 / (float)(pMenuItem->dwCount - 1) * (float)pMenuItem->nImageIndex);
     int nKnobY = nScreenY - !*pbSelected - 1;
     int nFilledWidth = nKnobX - nBarLeftX + 0xc;
     const int nBoxY = nScreenY - 0x1e;
@@ -59566,7 +59566,7 @@ void __stdcall DrawProgressBar(D2EscMenuItemStrc * pMenuItem, int32_t nBaseY, DR
     D2gfx::D2GFX::DrawImage(&sGfxData, nKnobX, nKnobY, -1, eDrawMode, nullptr);
 }
 
-// Renders escape menu UI. Tracks mouse position, updates selection via GetItemIndexFromMouseY or handles slider drag. Iterates visible items (skipping expansion-only in classic mode), drawing based on type: 0=centered image, 1=dual-sided images (left -230px, right +230px), 2=progress bar. Draws rotating star cursor on both sides of selected item, animating at tick rate. Uses gpEscMenuItemCount header for spacing and gpEscMenuCurrentTable for item data.
+// Renders escape menu UI. Tracks mouse position, updates selection via GetItemIndexFromMouseY or handles slider drag. Iterates visible items (skipping expansion-only in classic mode), drawing based on type: 0=centered image, 1=dual-sided images (left -230px, right +230px), 2=progress bar. Draws rotating star cursor on both sides of selected item, animating at tick rate. Uses sgptMenuInfo header for spacing and sgptMenuItem for item data.
 // 1.14d mac: 000da331
 void __stdcall DrawEscMenu() {
     // Static local variables (originally global data)
@@ -59574,18 +59574,18 @@ void __stdcall DrawEscMenu() {
     static uint32_t gnEscMenuLastMouseX; D2_STATIC_GUARD_BSS(gnEscMenuLastMouseX, "D2Client::UI::EscMenu::DrawEscMenu::gnEscMenuLastMouseX");
     static uint32_t gnEscMenuLastMouseY; D2_STATIC_GUARD_BSS(gnEscMenuLastMouseY, "D2Client::UI::EscMenu::DrawEscMenu::gnEscMenuLastMouseY");
 
-    if (!gpEscMenuItemCount) {
+    if (!sgptMenuInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64b);
       exit(-1);
     }
-    if (!gpEscMenuCurrentTable) {
+    if (!sgptMenuItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64c);
       exit(-1);
     }
 
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
-    int nMenuTopY = (Inv::ScreenSizeY - 0x50) / 2 - gpEscMenuItemCount->nVerticalSpacing * gpEscMenuItemCount->nItemCount / 2;
+    int nMenuTopY = (Inv::ScreenSizeY - 0x50) / 2 - sgptMenuInfo->nVerticalSpacing * sgptMenuInfo->nItemCount / 2;
     if (gnEscMenuLastMouseY != nMouseY || gnEscMenuLastMouseX != nMouseX) {
       gnEscMenuLastMouseY = nMouseY;
       gnEscMenuLastMouseX = nMouseX;
@@ -59600,41 +59600,41 @@ void __stdcall DrawEscMenu() {
     }
 
     int nVisibleItemCount = 0;
-    for (int nItemIndex = 0; nItemIndex < gpEscMenuItemCount->nItemCount; nItemIndex++) {
-      gpEscMenuCurrentTable[nItemIndex].nYPosition = 0;
-      if (gpEscMenuCurrentTable[nItemIndex].nExpansionOnly && !Fog::D2CheckExpansionGame()) {
+    for (int nItemIndex = 0; nItemIndex < sgptMenuInfo->nItemCount; nItemIndex++) {
+      sgptMenuItem[nItemIndex].nYPosition = 0;
+      if (sgptMenuItem[nItemIndex].nExpansionOnly && !Fog::D2CheckExpansionGame()) {
         continue;
       }
 
       BOOL bItemVisible;
-      if (!gpEscMenuCurrentTable[nItemIndex].fpVisibilityCheck || gpEscMenuCurrentTable[nItemIndex].fpVisibilityCheck()) {
+      if (!sgptMenuItem[nItemIndex].fpVisibilityCheck || sgptMenuItem[nItemIndex].fpVisibilityCheck()) {
         bItemVisible = TRUE;
       } else {
         bItemVisible = FALSE;
       }
 
       DRAWMODE eDrawMode = bItemVisible ? DRAW_SOLID : DRAW_TRANSPARENT;
-      if (gpEscMenuCurrentTable[nItemIndex].fpDrawCallback) {
-        gpEscMenuCurrentTable[nItemIndex].fpDrawCallback(&gpEscMenuCurrentTable[nItemIndex], nullptr);
+      if (sgptMenuItem[nItemIndex].fpDrawCallback) {
+        sgptMenuItem[nItemIndex].fpDrawCallback(&sgptMenuItem[nItemIndex], nullptr);
       }
 
-      int nItemY = gpEscMenuItemCount->nVerticalSpacing * nVisibleItemCount + nMenuTopY;
-      int nItemBottomY = gpEscMenuItemCount->nRowHeight + nItemY;
-      gpEscMenuCurrentTable[nItemIndex].nYPosition = nItemY;
-      switch (gpEscMenuCurrentTable[nItemIndex].nMenuItemType) {
+      int nItemY = sgptMenuInfo->nVerticalSpacing * nVisibleItemCount + nMenuTopY;
+      int nItemBottomY = sgptMenuInfo->nRowHeight + nItemY;
+      sgptMenuItem[nItemIndex].nYPosition = nItemY;
+      switch (sgptMenuItem[nItemIndex].nMenuItemType) {
         case -1:
         case 0:
-          D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2, nItemBottomY, 1, eDrawMode, -1);
+          D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(sgptMenuItem[nItemIndex].pDC6Main, ui::ScreenSizeX / 2, nItemBottomY, 1, eDrawMode, -1);
           break;
         case 1:
-          D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
-          D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6SubImages[gpEscMenuCurrentTable[nItemIndex].nImageIndex], ui::ScreenSizeX / 2 + 0xe6, nItemBottomY, 2, eDrawMode, -1);
+          D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(sgptMenuItem[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
+          D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(sgptMenuItem[nItemIndex].pDC6SubImages[sgptMenuItem[nItemIndex].nImageIndex], ui::ScreenSizeX / 2 + 0xe6, nItemBottomY, 2, eDrawMode, -1);
           break;
         case 2:
-          if (gpEscMenuCurrentTable[nItemIndex].pDC6Main) {
-            D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
+          if (sgptMenuItem[nItemIndex].pDC6Main) {
+            D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(sgptMenuItem[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
           }
-          DrawProgressBar(&gpEscMenuCurrentTable[nItemIndex], nItemY, eDrawMode, !gpEscMenuCurrentTable[nItemIndex].pDC6Main);
+          DrawProgressBar(&sgptMenuItem[nItemIndex], nItemY, eDrawMode, !sgptMenuItem[nItemIndex].pDC6Main);
           break;
       }
 
@@ -59650,7 +59650,7 @@ void __stdcall DrawEscMenu() {
       sGfxData.nFrameNumber = 0;
     }
 
-    int nStarY = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nYPosition + gpEscMenuItemCount->nStarOffset;
+    int nStarY = sgptMenuItem[gnEscMenuSelectedIndex].nYPosition + sgptMenuInfo->nStarOffset;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - SizeCurrentSelectedEscMenuItem - 0xf9, nStarY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = DRAW_RotatingStarPosition;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0xf9, nStarY, -1, DRAW_SOLID, nullptr);
@@ -59662,8 +59662,8 @@ void __stdcall DrawEscMenu() {
 // 1.14d mac: 000dbe5b
 void __fastcall SwitchToMainMenu(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
-    gpEscMenuItemCount = &gaEscMenuHeaderOptions;
-    gpEscMenuCurrentTable = gaEscMenuOptionsTable;
+    sgptMenuInfo = &gaEscMenuHeaderOptions;
+    sgptMenuItem = gaEscMenuOptionsTable;
     gnEscMenuSelectedIndex = gaEscMenuHeaderOptions.nItemCount - 1;
 }
 
@@ -59681,35 +59681,35 @@ void __fastcall BackToGame(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
 // 1.14d mac: 000dcc0f
 void __fastcall SwitchToSaveExitMenu(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
-    gpEscMenuItemCount = &gaEscMenuHeaderSaveExit;
-    gpEscMenuCurrentTable = gaEscMenuSaveExitTable;
+    sgptMenuInfo = &gaEscMenuHeaderSaveExit;
+    sgptMenuItem = gaEscMenuSaveExitTable;
     gnEscMenuSelectedIndex = gaEscMenuHeaderSaveExit.nItemCount - 1;
 }
 
 void __fastcall SwitchToDeleteCharMenu(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
     if (Fog::D2CheckExpansionGame()) {
-      gpEscMenuItemCount = &gaEscMenuHeaderDeleteChar;
-      gpEscMenuCurrentTable = gaEscMenuDeleteCharTable;
+      sgptMenuInfo = &gaEscMenuHeaderDeleteChar;
+      sgptMenuItem = gaEscMenuDeleteCharTable;
     } else {
-      gpEscMenuItemCount = &gaEscMenuHeaderSwitchClass;
-      gpEscMenuCurrentTable = gaEscMenuSwitchClassTable;
+      sgptMenuInfo = &gaEscMenuHeaderSwitchClass;
+      sgptMenuItem = gaEscMenuSwitchClassTable;
     }
 
-    gnEscMenuSelectedIndex = gpEscMenuItemCount->nItemCount - 1;
+    gnEscMenuSelectedIndex = sgptMenuInfo->nItemCount - 1;
 }
 
 void __fastcall SwitchToExpansionSaveExitMenu(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
     if (Fog::D2CheckExpansionGame()) {
-      gpEscMenuItemCount = &gaEscMenuHeaderExpansionSaveExit;
-      gpEscMenuCurrentTable = gaEscMenuExpansionSaveExitTable;
+      sgptMenuInfo = &gaEscMenuHeaderExpansionSaveExit;
+      sgptMenuItem = gaEscMenuExpansionSaveExitTable;
     } else {
-      gpEscMenuItemCount = &gaEscMenuHeaderExpansionOptions;
-      gpEscMenuCurrentTable = gaEscMenuClassicSaveExitTable;
+      sgptMenuInfo = &gaEscMenuHeaderExpansionOptions;
+      sgptMenuItem = gaEscMenuClassicSaveExitTable;
     }
 
-    gnEscMenuSelectedIndex = gpEscMenuItemCount->nItemCount - 1;
+    gnEscMenuSelectedIndex = sgptMenuInfo->nItemCount - 1;
 }
 
 // 1.14d mac: 000dbdd4
@@ -59725,16 +59725,16 @@ void __fastcall ShowControlConfig(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
 // 1.14d mac: 000dcca1
 void __fastcall SwitchToMainMenuAlt(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
-    gpEscMenuItemCount = &gEscMenuHeaderInitData;
-    gpEscMenuCurrentTable = gaEscMenuMainTable;
+    sgptMenuInfo = &gEscMenuHeaderInitData;
+    sgptMenuItem = gaEscMenuMainTable;
     gnEscMenuSelectedIndex = gEscMenuHeaderInitData.nItemCount - 1;
 }
 
 // 1.14d mac: 000dc11c
 void __fastcall SwitchToOptionsMenu(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ui::SetUIFlag(UI_ESCMENU, UI_SET, 0);
-    gpEscMenuItemCount = &gaEscMenuHeaderOptions;
-    gpEscMenuCurrentTable = gaEscMenuOptionsTable;
+    sgptMenuInfo = &gaEscMenuHeaderOptions;
+    sgptMenuItem = gaEscMenuOptionsTable;
     gnEscMenuSelectedIndex = gaEscMenuHeaderOptions.nItemCount - 1;
 }
 

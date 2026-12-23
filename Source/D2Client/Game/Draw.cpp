@@ -431,7 +431,7 @@ void __stdcall Wall2DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_
 
     for (D2Wall2DrawEntryStrc* pEntry = pWall2Cell->pWallList; pEntry; pEntry = pEntry->pNext) {
       D2DrlgTileDataStrc* pTile = (D2DrlgTileDataStrc*)pEntry->pData;
-      if (pTile->nTileType == 0xf) {
+      if (pTile->eTileType == 0xf) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf9);
         exit(-1);
       }

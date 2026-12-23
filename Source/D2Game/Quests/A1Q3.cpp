@@ -421,7 +421,7 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
       return 0;
     }
 
-    ::UNIT* pTemp = pOperation->sArg.pVictim;
+    ::UNIT* pTemp = pOperation->sArg.hObject;
     if (!pTemp) {
       ePlayerAnimMode = eD2ObjectAnimMode_ns::Neutral;
     } else {
@@ -429,12 +429,12 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
     }
     if (pQuestData->bIsNotIntroduction == '\0') {
       D2Common::Units::ChangeAnimMode(pTemp, 2);
-      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
       return 0;
     }
     if (ePlayerAnimMode == eD2ObjectAnimMode_ns::Neutral) {
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-      D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
+      D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->hPlayer);
       D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
       BOOL bQuestStateSet = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
       /* GetQuestState(RewardAwaits=1) — don't drop Malus if reward already pending
@@ -447,21 +447,21 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
         return 0;
       }
 
-      int32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pOperation->pAttacker, UNITSTAT_level, 0);
+      int32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pOperation->hPlayer, UNITSTAT_level, 0);
       if (nPlayerLevel < 8) {
-        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
         return 0;
       }
 
-      pOperation->sArg.pVictim->dwDropItemCode = 0x206d6468;
-      pTemp = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
+      pOperation->sArg.hObject->dwDropItemCode = 0x206d6468;
+      pTemp = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
       if (pTemp) {
         int32_t nUnitGUID;
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 2);
         pA1Q3Data = pQuestData->pQuestSpecificData.pA1Q3;
         pA1Q3Data->bMalusTaken = '\x01';
         pA1Q3Data->nMalusMode = 2;
-        pTemp = pOperation->sArg.pVictim;
+        pTemp = pOperation->sArg.hObject;
         if (!pTemp) {
           nUnitGUID = -1;
         } else {

@@ -1005,7 +1005,7 @@
         "CltDoFuncBowThrowItem",
         "GetWeaponBySkill",
         "GetItemsTxtMissileType",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetCooordinates",
         "CreateFromUnitWithOffset",
         "CreateMissileAtSkillTarget"
@@ -1379,7 +1379,7 @@
         "sHandleDualWieldWeaponSwap",
         "GetItemByGridOffset",
         "CheckIfItemIsNotBrokenAndNotDisabled",
-        "GetItemDataType",
+        "ITEMSGetType",
         "ITEMSIsA",
         "GetSkillByIdAndOwner",
         "GetParam4",

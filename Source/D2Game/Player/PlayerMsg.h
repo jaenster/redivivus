@@ -1082,7 +1082,7 @@ eD2ServerIncomingStatus __fastcall ReceiveMercEquipItem(::SGAMEDATA * pGame, str
 eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdGridToBeltStrc * pPacket, uint32_t nSize);
 eD2ServerIncomingStatus __fastcall ReceiveWardenResponseReturnOk(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdWardenResponseStrc * pPacket, uint32_t nSize);
 // C->S PACKET DISPATCHER - PlrMsg.cpp
-// Dispatch table: NET_D2GS_SERVER_INCOMING at 0x006E0D18 (103 entries, 8 bytes each)
+// Dispatch table: sgcptIncomingMessageChart at 0x006E0D18 (103 entries, 8 bytes each)
 // Entry: {fpHandler:4, bRequiresAlive:4}
 // Handler: eD2ServerIncomingStatus __fastcall (SGAMEDATA*, UNIT*, char*, size_t)
 // Alive-check bypass: opcodes 0x14, 0x15, 0x3C, 0x43, 0x66

@@ -230,7 +230,7 @@ D2UnitDataPlayerStrc.pMonsterAi data # void *, never read or written in Source/:
 D2UnitDataPlayerStrc.pArena own # alloc Arena::AllocPlayerArena Arena.cpp:79 / free Arena.cpp:95 (Player.cpp:162)
 D2UnitDataPlayerStrc.pPlayerList own # list head: alloc PlayerList.cpp:102 / free PlayerList.cpp:140,532
 D2UnitDataPlayerStrc.pPets own # alloc PlayerPets::AllocPets Player.cpp:128 / free PlayerPets.cpp:303 FreePets
-D2UnitDataPlayerStrc.pTradeCopyInventory own # alloc PlayerTrade.cpp:1307 / free PlayerTrade.cpp:1339 PlrTradeFreeTradeCopyInventory
+D2UnitDataPlayerStrc.hTrade own # alloc PlayerTrade.cpp:1307 / free PlayerTrade.cpp:1339 PlrTradeFreeTradeCopyInventory
 D2UnitDataPlayerStrc.pInteractedNPCs own # per difficulty: alloc PlayerIntro::AllocPlayerInteractedNPC Player.cpp:64 / free PlayerIntro::FreeInteractedNPCs Player.cpp:88
 D2UnitDataPlayerStrc.pPartyData own # list via pPrev: free sFreePartyData Player.cpp:42
 D2UnitDataPlayerStrc.pClient link # the game's SCLIENT (SGAMEDATA client list), set by SUnit::SetClient SUnit.cpp:451
@@ -599,9 +599,9 @@ D2DrlgVertexStrc.pNext link # circular vertex ring, freed by FreeVertices DrlgVe
 SGAMEDATA.__base infra # TSHashObject<SGAMEDATA>: the server-wide game hash table's link and the hash of the game name (Storm TSHashTable)
 SGAMEDATA.szGameName infra # the game's name: the key the host finds the game by (QServerFindGameTokenByName); a replay runs under another name
 SGAMEDATA.nServerToken infra # the host's game token (QServerPutNewGameOnTokenList), handed out per process
-SGAMEDATA.lpCriticalSection infra # alloc Server.cpp:3210 / DeleteCriticalSection Server.cpp:720
+SGAMEDATA._ptLock infra # alloc Server.cpp:3210 / DeleteCriticalSection Server.cpp:720
 SGAMEDATA.pMemoryPool infra # the game's pool allocator; FreeMemoryPool Server.cpp:714
-SGAMEDATA.pBnetGameData infra # pointer in uint32: "Battle.net game data ptr from BattleNetServerService->fpSetGameData()"
+SGAMEDATA.pBnetGameData infra # pointer in uint32: "Battle.net game data ptr from pEventCallbackTable->fpSetGameData()"
 SGAMEDATA.pClient own # head of the game client list: alloc Clients.cpp:1811 / FreeClientList Clients.cpp:337-342 (Server.cpp:695)
 SGAMEDATA.pTimerQueue own # alloc Event.cpp:528 AllocTimerQueue / FreeTimerQueue Event.cpp:516
 SGAMEDATA.pAct own # AllocAct Level.cpp:389 / FreeAct Server.cpp:705-707 (zeroed); EnsureDrlgActLoaded Level.cpp:523 relies on null
@@ -638,7 +638,7 @@ D2PoolBlockEntryStrc.pBlock infra # memory pool allocator
 D2PoolBlockEntryStrc.pCommit infra # memory pool allocator
 # == D2PoolBlockStrc ==
 D2PoolBlockStrc.pCommit infra # memory pool allocator
-D2PoolBlockStrc.pUsage infra # memory pool allocator
+D2PoolBlockStrc.pUsageTable infra # memory pool allocator
 D2PoolBlockStrc.pPrev infra # memory pool allocator
 D2PoolBlockStrc.pNext infra # memory pool allocator
 D2PoolBlockStrc.pPool infra # memory pool allocator
@@ -789,7 +789,7 @@ D2QuestDataA5Q4Strc.pRoomTarget ref # room held in a byte pointer (A5Q4.cpp:545)
 # == D2QuestDataA5Q6Strc ==
 D2QuestDataA5Q6Strc.pRoomTarget ref # room held in a byte pointer (A5Q6.cpp:445), lifetime not tied
 # == D2UnitNodeStrc ==
-D2UnitNodeStrc.pUnit unit # node's unit, Targets.cpp:107
+D2UnitNodeStrc.hUnit unit # node's unit, Targets.cpp:107
 D2UnitNodeStrc.pUnknown data # every caller passes nullptr (SUnitInactive.cpp:821,827, MissilesMode.cpp:4918)
 D2UnitNodeStrc.pPrev link # table-owned chain: alloc Targets.cpp:101 / free Targets.cpp:130-140
 D2UnitNodeStrc.pNext link # table-owned chain back link, Targets.cpp:112

@@ -418,7 +418,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     pQuestData->nQuestPacketFlags = 0;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pPlayer);
     const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (pQuestData->nAct == D2Common::Drlg::GetActNoFromLevelNumber(eLevelId)) {
+    if (pQuestData->nAct == D2Common::Drlg::DrlgGetActNum(eLevelId)) {
       CheckHoradricStaffState(pQuestArgs->pPlayer, pQuestArgs->pGame);
     }
 
@@ -528,17 +528,17 @@ BOOL __fastcall OperateFuncOpenHoradricScrollChest(D2ObjectOperateFnArg * pOpera
     D2QuestDataA2Q2Strc* pA1Q1Scratch;
     BOOL bPortalActive = OpenQuestChest(pOperation);
     if (bPortalActive) {
-      pOperation->sArg.pVictim->dwDropItemCode = 0x20317274;
+      pOperation->sArg.hObject->dwDropItemCode = 0x20317274;
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheHoradricStaff);
       int nDropCount = 0;
       if (pQuestData) {
         D2ObjectOperateFnArg* pOperationLocal;
         pA1Q1Scratch = pQuestData->pQuestSpecificData.pA2Q2;
         pA1Q1Scratch->nItemDropCount = 0;
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingScroll);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)CountPlayersNeedingScroll);
         if (pA1Q1Scratch->nItemDropCount > 0) {
           do {
-            ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, (int32_t*)&pOperationLocal, nullptr, -1, 1);
+            ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, QUALITY_UNIQUE, (int32_t*)&pOperationLocal, nullptr, -1, 1);
             nDropCount++;
           } while (nDropCount < pA1Q1Scratch->nItemDropCount);
         }
@@ -553,7 +553,7 @@ BOOL __fastcall OperateFuncOpenHoradricScrollChest(D2ObjectOperateFnArg * pOpera
       }
 
       for (int i = 0; i < nDropCount; i++) {
-        Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
+        Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x20646c67, QUALITY_NORMAL);
       }
 
       return 0;
@@ -567,15 +567,15 @@ BOOL __fastcall OperateFuncOpenHoradricScrollChest(D2ObjectOperateFnArg * pOpera
 // 1.14d mac: 00223ffa
 BOOL __fastcall OperateFuncOpenStaffOfKingsChest(D2ObjectOperateFnArg * pOperation) {
     if (OpenQuestChest(pOperation)) {
-      pOperation->sArg.pVictim->dwDropItemCode = 0x2066736d;
+      pOperation->sArg.hObject->dwDropItemCode = 0x2066736d;
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheHoradricStaff);
       if (pQuestData) {
         D2QuestDataA2Q2Strc* pA2Q2Data = pQuestData->pQuestSpecificData.pA2Q2;
         pA2Q2Data->nItemDropCount = 0;
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingStaff);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)CountPlayersNeedingStaff);
         for (int i = 0; i < pA2Q2Data->nItemDropCount; i++) {
           int32_t nItemLevel;
-          ::UNIT* pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nItemLevel, nullptr, -1, 1);
+          ::UNIT* pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, QUALITY_UNIQUE, &nItemLevel, nullptr, -1, 1);
           if (pDroppedItem) {
             D2Common::ITEMS::Items::EditItemDataItemFlag(pDroppedItem, ITEM_FLAG_IDENTIFIED, 1);
             pA2Q2Data->nMsfCount++;
@@ -587,7 +587,7 @@ BOOL __fastcall OperateFuncOpenStaffOfKingsChest(D2ObjectOperateFnArg * pOperati
       Objects::ObjectsMode::RollChestDrops(pOperation, QUALITY_MAGIC);
       int nGoldDrops = D2_SeedRoll(GetQuestControlSeed(pOperation->sArg.pGame)) % 5 + 5;
       for (int i = 0; i < nGoldDrops; i++) {
-        Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
+        Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x20646c67, QUALITY_NORMAL);
       }
     }
 
@@ -602,17 +602,17 @@ BOOL __fastcall OperateFuncOpenHoradricCubeChest(D2ObjectOperateFnArg * pOperati
     D2QuestDataA2Q2Strc* pA2Q2Data;
     BOOL nDropIdx = OpenQuestChest(pOperation);
     if (nDropIdx) {
-      pOperation->sArg.pVictim->dwDropItemCode = 0x20786f62;
+      pOperation->sArg.hObject->dwDropItemCode = 0x20786f62;
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheHoradricStaff);
       int nNotifyIdx = 0;
       if (pQuestData) {
         ::UNIT* pDroppedItem;
         pA2Q2Data = pQuestData->pQuestSpecificData.pA2Q2;
         pA2Q2Data->nItemDropCount = 0;
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingCube);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)CountPlayersNeedingCube);
         if (pA2Q2Data->nItemDropCount > 0) {
           do {
-            pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, (int32_t*)&pOperationLocal, nullptr, -1, 1);
+            pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, QUALITY_NORMAL, (int32_t*)&pOperationLocal, nullptr, -1, 1);
             if (pDroppedItem) {
               pA2Q2Data->nBoxCount++;
               pA2Q2Data->bHasCube = true;
@@ -632,7 +632,7 @@ BOOL __fastcall OperateFuncOpenHoradricCubeChest(D2ObjectOperateFnArg * pOperati
       }
 
       for (int i = 0; i < nGoldDropsLeft; i++) {
-        Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
+        Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x20646c67, QUALITY_NORMAL);
       }
 
       return 0;

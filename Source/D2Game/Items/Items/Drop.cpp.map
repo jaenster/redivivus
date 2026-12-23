@@ -191,7 +191,7 @@
       "calledFunctions": [
         "RandomRandomNumberSelector",
         "sIsItemClassEligible",
-        "GetActNoFromLevelNumber"
+        "DrlgGetActNum"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -820,7 +820,7 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "sApplySpecialTypeProperties",
-        "GetItemDataType",
+        "ITEMSGetType",
         "SetItemDataFileIndex",
         "EditItemDataItemFlag",
         "sRollForcedMagicAffix",
@@ -1308,7 +1308,7 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "InitItemBaseStats",
-        "GetItemDataType",
+        "ITEMSGetType",
         "UnitGetModuloFromSeed",
         "SetUnitStat",
         "GetInventoryGoldLimit",
@@ -1699,7 +1699,7 @@
         "GetItemQuality",
         "GetXPos",
         "GetYPos",
-        "GetItemDataType",
+        "ITEMSGetType",
         "StatsGetCurrentStat",
         "IsStackable",
         "GetInstructionPointer",
@@ -1759,7 +1759,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetGamePointer"
       ],
       "usedTypes": [
@@ -1796,7 +1796,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetGamePointer"
       ],
       "usedTypes": [
@@ -2014,7 +2014,7 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "sApplyGoldBonus",
-        "GetItemDataType",
+        "ITEMSGetType",
         "UnitGetStatValueUnchecked",
         "GetOwnerUnit",
         "StatsGetCurrentStat",
@@ -2051,7 +2051,7 @@
         "CalcDespawnTimer",
         "IsQuestItem",
         "GetItemQuality",
-        "GetItemDataType",
+        "ITEMSGetType",
         "StatsGetCurrentStat",
         "IsSocketable"
       ],
@@ -2323,7 +2323,7 @@
         "GetMaxSockCount",
         "GetModSeed",
         "RollSocketCount",
-        "GetItemDataType",
+        "ITEMSGetType",
         "SetStat",
         "SetUnitStat",
         "GetPlayerData",

@@ -373,7 +373,7 @@
         "sDispatchBroadcast",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1032,7 +1032,7 @@
         "UnitGetClient",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetPlayerData",
         "GetQuestLogDisplayState",
         "SendQuestUpdateToPlayerHaltTail",
@@ -1750,7 +1750,7 @@
         "UnitGetRoom",
         "UpdateSewerStairsObject",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "UpdateCainPortalInTown",
         "AnyaTimerCallback",
         "PrisonerTimerCallback",
@@ -1833,7 +1833,7 @@
         "CheckGoldenBirdDrop",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "CheckGoldenBirdDropConditions"
       ],
       "usedTypes": [
@@ -1870,7 +1870,7 @@
         "OnGoldenBirdCouncilKilled",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "OnCouncilMemberKilled"
       ],
       "usedTypes": [
@@ -2760,7 +2760,7 @@
         "SendQuestStatePacket",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "UnitGetClient",
         "SendQuestState"
       ],

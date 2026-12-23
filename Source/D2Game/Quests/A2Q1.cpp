@@ -283,7 +283,7 @@ void __fastcall SetRadamentRewardOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUn
       return;
     }
 
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
     if (neAct != ACT_II) {
       return;
     }

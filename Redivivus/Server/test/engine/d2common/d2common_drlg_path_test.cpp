@@ -306,7 +306,7 @@ TEST_CASE("d2common: a plain wall tile is layer 1 and not type 15 and without bi
     namespace DrlgLogic = D2Common::Drlg::DrlgLogic;
     D2DrlgTileDataStrc t;
     memset(&t, 0, sizeof(t));
-    t.nTileType = 3;
+    t.eTileType = 3;
     t.nFlags = 0x4000;
     CHECK(DrlgLogic::IsPlainWallTile(&t) == 1);
     t.nFlags = 0x4000 | 0x400 | 0x8;
@@ -318,7 +318,7 @@ TEST_CASE("d2common: a plain wall tile is layer 1 and not type 15 and without bi
     t.nFlags = 0;
     CHECK(DrlgLogic::IsPlainWallTile(&t) == 0);
     t.nFlags = 0x4000;
-    t.nTileType = 0xf;
+    t.eTileType = 0xf;
     CHECK(DrlgLogic::IsPlainWallTile(&t) == 0);
 }
 

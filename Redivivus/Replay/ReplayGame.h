@@ -57,12 +57,12 @@ struct RestoreReport {
 std::vector<SharedGlobal> SharedGlobals();
 
 // Those of them a replay sets: all but the game-token allocator (QServerNextToken and
-// gaQServerGameTokens), which names the live games of this process and is read only when a game
+// hGameArray), which names the live games of this process and is read only when a game
 // is created or the server shuts down; setting it from a log would put the recording's games in
 // this process's table. The log still carries it.
 std::vector<SharedGlobal> FrameGlobals();
 
-// The host callback table (BattleNetServerService) as the log header names it: "none" when no
+// The host callback table (pEventCallbackTable) as the log header names it: "none" when no
 // table is installed (Game.exe's own single player: 16 sites branch on the pointer), otherwise the
 // offsets of its filled slots ("0x18,0x34,...").
 std::string CallbackTableSlots();

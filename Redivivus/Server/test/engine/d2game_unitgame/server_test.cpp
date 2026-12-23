@@ -33,7 +33,7 @@ uint16_t SharedToken() {
 
 // QServerFindAndLockGame enters the game's critical section; every lookup is paired with this.
 void ReleaseGame(::SGAMEDATA * pGame) {
-    LeaveCriticalSection(pGame->lpCriticalSection);
+    LeaveCriticalSection(pGame->_ptLock);
 }
 
 std::vector<uint16_t> AllTokens() {

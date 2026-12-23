@@ -1072,7 +1072,7 @@
         "RevealUnitsInRoom",
         "ObjectsGetLine",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sAddCellForUnit"
       ],
       "usedTypes": [
@@ -1818,7 +1818,7 @@
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetRosterArea",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetRosterPosition",
         "CoordsMapToScreen",
         "DrawLine",

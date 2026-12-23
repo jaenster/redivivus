@@ -28,7 +28,7 @@ static uint8_t gaCubeRecipeItemTypeFlags_10 = 0x71; D2_STATIC_GUARD(gaCubeRecipe
 static char gaCubeRecipeItemTypeFlags_9[3] = { '=', ',', '\x00' }; D2_STATIC_GUARD(gaCubeRecipeItemTypeFlags_9, "gaCubeRecipeItemTypeFlags_9");
 static char gaCubeRecipeItemTypeFlags_7[2] = { ',', '\x00' }; D2_STATIC_GUARD(gaCubeRecipeItemTypeFlags_7, "gaCubeRecipeItemTypeFlags_7");
 namespace D2Common::Txt::Cube {
-int nTxtCubeMainSize = 0; D2_GLOBAL_GUARD(nTxtCubeMainSize, "D2Common::Txt::Cube::nTxtCubeMainSize");
+int sgnNumCubeRecipes = 0; D2_GLOBAL_GUARD(sgnNumCubeRecipes, "D2Common::Txt::Cube::sgnNumCubeRecipes");
 } // namespace D2Common::Txt::Cube
 
 namespace D2Common::Txt::Cube {
@@ -515,7 +515,7 @@ void __fastcall DataTblsLinkerItemStatCost(char * pszStatName, int32_t * pnStatI
     *pnStatId = nStatIndex;
 }
 
-// Loads and parses CubMain.txt (or cubeserver.txt/bin) into the pTxtCubeMain table. Allocates D2CubeMainTxt array, parses each line with 50+ fields including enabled, ladder, difficulty, class, op/param/value (conditions), nNumInputs, wVersion, 7 input descriptors (item code, quality, quantity, sockets, ethereal, etc.), and 3 output descriptors (type, level, quality, affixes, mods). Handles both text and binary formats. Stores result in pTxtCubeMain global.
+// Loads and parses CubMain.txt (or cubeserver.txt/bin) into the sgptCubeRecipes table. Allocates D2CubeMainTxt array, parses each line with 50+ fields including enabled, ladder, difficulty, class, op/param/value (conditions), nNumInputs, wVersion, 7 input descriptors (item code, quality, quantity, sockets, ethereal, etc.), and 3 output descriptors (type, level, quality, affixes, mods). Handles both text and binary formats. Stores result in sgptCubeRecipes global.
 // 1.14d mac: 00141ff0
 void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
     BOOL _bFileExists;
@@ -642,7 +642,7 @@ void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
       exit(-1);
     }
 
-    pTxtCubeMain = (D2CubeMainTxt*)DATATBLS::DataTbls::CompileTxt(pMemory, "cubemain", cubemain, &nTxtCubeMainSize, 0x148);
+    sgptCubeRecipes = (D2CubeMainTxt*)DATATBLS::DataTbls::CompileTxt(pMemory, "cubemain", cubemain, &sgnNumCubeRecipes, 0x148);
 #if !defined(_WIN32) && D2_OS_MAC
     {
       int aSwapFields[] = {
@@ -652,7 +652,7 @@ void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
         0xa2, 2, 0xa4, 2, 0xac, 2, 0xae, 2, 0xb0, 2, 0xb2, 2, 0xb4, 2, 0xb6, 2, 0xf4, 2, 0xf6, 2, 0xf8,
         2, 0x100, 2, 0x102, 2, 0x104, 2, 0x106, 2, 0x108, 2, 0x10a, 0, 0
       };
-      DATATBLS::DataTbls::DATATBLS_SwapTableRecords(aSwapFields, nTxtCubeMainSize, pTxtCubeMain, 0x148);
+      DATATBLS::DataTbls::DATATBLS_SwapTableRecords(aSwapFields, sgnNumCubeRecipes, sgptCubeRecipes, 0x148);
     }
 #endif
     return;
@@ -661,29 +661,29 @@ void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
 // Frees the CubMain.txt table from memory. Called during game shutdown to clean up cube recipe data.
 // 1.14d mac: 0014219b
 void __stdcall FreeCubeMainTable() {
-    DATATBLS::DataTbls::UnloadBin(pTxtCubeMain);
+    DATATBLS::DataTbls::UnloadBin(sgptCubeRecipes);
 }
 
-// Returns a pointer to a cube recipe by index. Validates index against nTxtCubeMainSize and returns pTxtCubeMain[index]. Returns NULL if index is out of bounds.
+// Returns a pointer to a cube recipe by index. Validates index against sgnNumCubeRecipes and returns sgptCubeRecipes[index]. Returns NULL if index is out of bounds.
 // 1.14d mac: 001421ba
 D2CubeMainTxt * __stdcall GetRecipeByIndex(int32_t nIndex) {
-    if (!pTxtCubeMain) {
+    if (!sgptCubeRecipes) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34e);
       exit(-1);
     } else {
-      if (!(nIndex < nTxtCubeMainSize)) {
+      if (!(nIndex < sgnNumCubeRecipes)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34f);
         exit(-1);
       }
 
-      return pTxtCubeMain + nIndex;
+      return sgptCubeRecipes + nIndex;
     }
 }
 
-// Returns the total number of cube recipes loaded from CubMain.txt. Returns nTxtCubeMainSize global.
+// Returns the total number of cube recipes loaded from CubMain.txt. Returns sgnNumCubeRecipes global.
 // 1.14d mac: 00142230
 int32_t __stdcall GetRecipeCount() {
-    return nTxtCubeMainSize;
+    return sgnNumCubeRecipes;
 }
 
 void __stdcall Unknown1(UNIT * pUnit, uint32_t dwUnused) {
@@ -780,6 +780,6 @@ namespace D2Common::Txt::Cube {
 
 // Initialized scalars
 
-D2CubeMainTxt * pTxtCubeMain = 0; D2_GLOBAL_GUARD(pTxtCubeMain, "D2Common::Txt::Cube::pTxtCubeMain");
+D2CubeMainTxt * sgptCubeRecipes = 0; D2_GLOBAL_GUARD(sgptCubeRecipes, "D2Common::Txt::Cube::sgptCubeRecipes");
 
 } // namespace D2Common::Txt::Cube

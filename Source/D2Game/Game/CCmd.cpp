@@ -91,7 +91,7 @@ void __fastcall ProcessClientMessageGameSetup(D2GSClientMsgEnvelopeStrc * pPacke
         /* D2GS_GAMELOGON_MULTI */ uint32_t dwCharData3 = 0;
         uint32_t dwCharData4 = 0;
         Server::SrvLog(6, "[JOIN 1] %d clientid - Begin", nClientId);
-        if (!BattleNetServerService) {
+        if (!pEventCallbackTable) {
           const int nReason = sIsTokenFirstGame((uint32_t)((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nGameToken, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwClientVersion, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.szCharName);
           if (nReason) {
             Server::ServerCmd::SendConnectionRefused(nClientId, nReason);

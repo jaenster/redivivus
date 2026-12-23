@@ -417,7 +417,7 @@ void __fastcall PlayerCheckInAct3SetStep06(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_III) {
       return;
     }
@@ -928,20 +928,20 @@ void __fastcall InitFuncGidbinn(D2ObjectInitFnArg * pInitArg) {
 BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
     D2ObjectsTxt* pObjTxt;
     D2QuestDataA2Q3Strc* pA2Q3Data;
-    ::UNIT* pVictim = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = pOperation->sArg.hObject;
     if (!(!pVictim || UnitGetMode(pVictim) == Death)) {
       return 0;
     }
 
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->hPlayer), QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (!bQuestState) {
       D2QuestDataStrc* pQuestData;
       pGame = pOperation->sArg.pGame;
-      bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x07);
+      bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->hPlayer), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x07);
       if (!bQuestState) {
         pGame = pOperation->sArg.pGame;
-        bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
+        bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->hPlayer), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
         if (!bQuestState) {
           pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_BladeOfTheOldReligion);
           if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
@@ -950,10 +950,10 @@ BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
             }
 
             pA2Q3Data = (D2QuestDataA2Q3Strc*)pQuestData->pQuestSpecificData.pA2Q3;
-            D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
+            D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 1);
             pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
             pGame = pOperation->sArg.pGame;
-            GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
+            GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
             pA2Q3Data->bViperAmuletInitPending = '\x01';
             if (!pA2Q3Data->bViperAmuletInitialized) {
               pA2Q3Data->bViperAmuletInitialized = true;
@@ -966,7 +966,7 @@ BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
       }
     }
 
-    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
     return 0;
 }
 

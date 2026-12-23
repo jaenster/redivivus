@@ -214,6 +214,6 @@ extern D2MonSeqMonsterTbls gaPlayerSeqTblsShapeshift[14];
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsBladeFury[14];
 } // namespace D2Common::Merc
 namespace D2Common::Txt::Cube {
-extern int nTxtCubeMainSize;
+extern int sgnNumCubeRecipes;
 } // namespace D2Common::Txt::Cube
 #endif // D2_MODULE_D2Common

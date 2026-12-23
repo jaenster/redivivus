@@ -663,7 +663,7 @@
         "sIsOtherAct",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber"
+        "DrlgGetActNum"
       ],
       "usedTypes": [
         "ROOM",
@@ -698,7 +698,7 @@
         "AreInDifferentActs",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber"
+        "DrlgGetActNum"
       ],
       "usedTypes": [
         "ROOM",
@@ -904,7 +904,7 @@
         "AlreadyHoldingItem",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetXPos",
         "GetYPos",
         "sCheckIfCoordsAreInRange"
@@ -1504,7 +1504,7 @@
         "FindUnitFromTable",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetXPos",
         "GetYPos",
         "sCheckIfCoordsAreInRange",
@@ -1845,7 +1845,7 @@
         "GetSkillId",
         "GetItemByGridOffset",
         "CheckIfItemIsNotBrokenAndNotDisabled",
-        "GetItemDataType",
+        "ITEMSGetType",
         "ITEMSIsA",
         "GetParam4",
         "GetSkillByIdAndOwner",
@@ -4079,7 +4079,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "LoadAreaOrSpawnPortal",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetTownLevelIdFromActNo",
@@ -4865,7 +4865,7 @@
         "AlreadyHoldingItem",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetXPos",
         "GetYPos",
         "sCheckIfCoordsAreInRange",
@@ -5007,7 +5007,7 @@
         "SetUnitStat",
         "SendAttributeUpdate",
         "SetState",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetTownLevelIdFromActNo",

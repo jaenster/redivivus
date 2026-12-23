@@ -78,7 +78,7 @@ static void* gpszExtDc6 = (void*)&gszExtDc6; D2_STATIC_GUARD(gpszExtDc6, "gpszEx
 static D2LRUCacheStrc gSpriteCacheLru = {}; D2_STATIC_GUARD(gSpriteCacheLru, "gSpriteCacheLru");
 static int gbSpriteCacheLruInitialized = 0; D2_STATIC_GUARD(gbSpriteCacheLruInitialized, "gbSpriteCacheLruInitialized");
 static uint32_t gpSpriteCachePoolManager = 0; D2_STATIC_GUARD(gpSpriteCachePoolManager, "gpSpriteCachePoolManager");
-pfnLruFreeEntry gpfnSpriteCacheFreeEntry = (pfnLruFreeEntry)0; D2_GLOBAL_GUARD(gpfnSpriteCacheFreeEntry, "gpfnSpriteCacheFreeEntry");
+pfnLruFreeEntry sgpfnHardwareFreeCallback = (pfnLruFreeEntry)0; D2_GLOBAL_GUARD(sgpfnHardwareFreeCallback, "sgpfnHardwareFreeCallback");
 D2CelDataHashTableStrc gaCelDataHashTable = {}; D2_GLOBAL_GUARD(gaCelDataHashTable, "gaCelDataHashTable");
 static_assert(sizeof(void*) != 4 || sizeof(D2CelDataHashTableStrc) == 0x1000, "the 32-bit cel data hash table must be the 0x1000 bytes 1.14d reserves and clears");
 D2LRUCacheStrc gCelDataCacheLru = {}; D2_GLOBAL_GUARD(gCelDataCacheLru, "gCelDataCacheLru");
@@ -168,7 +168,7 @@ int __fastcall LoadFromFile(char * szFilename) {
 }
 
 void __fastcall SetFreeEntryCallback(pfnLruFreeEntry pfnFreeEntry) {
-    gpfnSpriteCacheFreeEntry = pfnFreeEntry;
+    sgpfnHardwareFreeCallback = pfnFreeEntry;
 }
 
 void __stdcall GetStats(size_t * pnSize, int * phHandle, ULONG_PTR * pnHitCount, uint32_t * pnUsedPercent) {

@@ -822,7 +822,7 @@ struct D2MonStatAnimEntryStrc {
 #ifndef D2_DEFINED_D2NET_SERVER_D2GS_ClientToServer
 #define D2_DEFINED_D2NET_SERVER_D2GS_ClientToServer
 struct D2NET_SERVER_D2GS_ClientToServer {
-    /* 0x00 */ eD2ServerIncomingStatus (__fastcall *fpHandler)(::SGAMEDATA *, UNIT *, char *, uint32_t);
+    /* 0x00 */ eD2ServerIncomingStatus (__fastcall *pfnProcess)(::SGAMEDATA *, UNIT *, char *, uint32_t);
     /* 0x04 */ BOOL field1_0x4;
 };
 #endif // D2_DEFINED_D2NET_SERVER_D2GS_ClientToServer
@@ -854,7 +854,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NpcShopTabStrc {
 #ifndef D2_DEFINED_D2ObjModeFuncEntryStrc
 #define D2_DEFINED_D2ObjModeFuncEntryStrc
 struct D2ObjModeFuncEntryStrc {
-    /* 0x00 */ uint32_t (__fastcall *pfnHandler)(::SGAMEDATA *, UNIT *, int32_t); // Mode dispatch function pointer
+    /* 0x00 */ uint32_t (__fastcall *pPowerup)(::SGAMEDATA *, UNIT *, int32_t); // Mode dispatch function pointer
     /* 0x04 */ uint32_t nSpriteThreshold; // Sprite state threshold (percent or tick count)
     /* 0x08 */ uint32_t nModeFlags; // Mode flags/enabled
 };
@@ -1172,7 +1172,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AuraEnchantedStrc {
 #ifndef D2_DEFINED_D2ShrinesTableEntryStrc
 #define D2_DEFINED_D2ShrinesTableEntryStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ShrinesTableEntryStrc {
-    /* 0x00 */ void (__fastcall *fpShrineHandler)(D2ObjectOperateFnArg *, D2ShrinesTxt *);
+    /* 0x00 */ void (__fastcall *pfnHandler)(D2ObjectOperateFnArg *, D2ShrinesTxt *);
     /* 0x04 */ eD2UnitStat eStat;
     /* 0x08 */ eD2States nState;
 }; D2_PACKED_END

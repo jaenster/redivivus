@@ -410,7 +410,7 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, SCLIENT * pClient, eD2LevelId eLe
       return;
     }
 
-    eAct eDestAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eDestAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eDestAct == pClient->bAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19f);
       exit(-1);
@@ -491,7 +491,7 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, SCLIENT * pClient, eD2LevelId eLe
 void __fastcall InitLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2LevelId eLevel, int32_t nMasks) {
     uint32_t nSpawnX;
     uint32_t nSpawnY;
-    eAct eDestAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eDestAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\Level.cpp", 0x1fa);
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fb);

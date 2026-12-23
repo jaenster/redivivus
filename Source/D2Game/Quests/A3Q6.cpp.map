@@ -488,7 +488,7 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetGuardianQuestComplete",
         "GetQuestDataByQuestNoInternal"
       ],

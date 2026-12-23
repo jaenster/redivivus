@@ -158,8 +158,8 @@
       "calledFunctions": [
         "ObjmodeUpdateFillProgress",
         "GetObjectTxtRecordFromObject",
-        "GetDefaultSize",
-        "GetDoubledTxtSize",
+        "ObjectRegenerateModes",
+        "ObjectRegenerateMax",
         "ChangeAnimMode",
         "RoomLinkUnitToUpdateList",
         "GetInstructionPointer",
@@ -818,7 +818,7 @@
       "calledFunctions": [
         "sObjmodeCheckSpawnMonsterFromSkeletonActRestriction",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber"
+        "DrlgGetActNum"
       ],
       "usedTypes": [
         "ROOM",
@@ -851,7 +851,7 @@
         "sObjmodeSpawnMonsterFromObject",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SpawnMonsterBase"
       ],
       "usedTypes": [
@@ -1575,7 +1575,7 @@
         "UnitGetRoom",
         "GetCoords",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetTownLevelIdFromActNo",
         "GetFreeCoordinatesWithNeighboorRooms",
         "SpawnPortal"
@@ -1917,7 +1917,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetEquipedWeapon",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetItemBonusDamage",
         "UnitGetStatValueUnchecked",
         "GetSkillsTxt"
@@ -2884,7 +2884,7 @@
         "GetPlayerUniqueId",
         "GetGUID",
         "GetQuestState",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SpawnUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -2959,7 +2959,7 @@
         "OperateFuncActivatePortalObject",
         "GetObjectPortalFlags",
         "SetObjectPortalFlags",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetUnitSizeX",
         "SpawnUnit",
         "GetFreeCoordinatesWithNeighboorRooms",
@@ -3059,7 +3059,7 @@
         "CheckWaypoint",
         "IsTownLevelId",
         "InitLevel",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "FindActSpawnLocation",
         "UnitGetClient",
         "GetCoords",
@@ -3701,8 +3701,8 @@
         "OperateFuncActivateHealingWell",
         "GetObjectTxtRecordFromObject",
         "sObjmodeApplyWellHealing",
-        "GetDoubledTxtSize",
-        "GetDefaultSize",
+        "ObjectRegenerateMax",
+        "ObjectRegenerateModes",
         "ChangeAnimMode",
         "SetEvent"
       ],
@@ -3840,7 +3840,7 @@
         "GetObjectTxtRecordFromObject",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "LevelsGetMonLvlForDifficulty",
         "GetChestTreasureClass",
         "RollItemToDrop",

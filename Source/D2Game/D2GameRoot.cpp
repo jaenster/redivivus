@@ -243,7 +243,7 @@ void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, ::UNIT * p
       return;
     }
 
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eActNo != ACT_II) {
       return;
     }

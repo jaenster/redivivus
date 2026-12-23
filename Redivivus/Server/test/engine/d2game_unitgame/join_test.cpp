@@ -28,8 +28,8 @@ using D2GamePlayersTest::TestPlayer;
 // the service is taken away for their duration and put back afterwards.
 struct NoBnetService {
     D2BattleNetEventCallbackTable * pSaved;
-    NoBnetService() : pSaved(BattleNetServerService) { BattleNetServerService = nullptr; }
-    ~NoBnetService() { BattleNetServerService = pSaved; }
+    NoBnetService() : pSaved(pEventCallbackTable) { pEventCallbackTable = nullptr; }
+    ~NoBnetService() { pEventCallbackTable = pSaved; }
 };
 
 // A client id no connection holds.
@@ -142,7 +142,7 @@ TEST_CASE("unitgame: the active-game counters count the live token slots") {
         ::SGAMEDATA * pFirst = Srv::QServerGetFirstActiveGame();
         CHECK(pFirst == pGame);
         if (pFirst) {
-            LeaveCriticalSection(pFirst->lpCriticalSection);
+            LeaveCriticalSection(pFirst->_ptLock);
         }
         CHECK(Srv::QServerGetFirstActiveGameSeed() == pGame->pInitSeed.nSeedLow);
     }

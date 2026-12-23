@@ -158,7 +158,7 @@
         "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sSetActiveAct"
       ],
       "usedTypes": [

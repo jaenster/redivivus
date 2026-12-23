@@ -966,7 +966,7 @@
       "calledFunctions": [
         "GenerateLevel",
         "InitGridCells",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "CreateRoomVertices",
         "sSimplifyOutdoorPoints",
         "InitAct1OutdoorLevel",

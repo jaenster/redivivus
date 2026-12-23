@@ -461,7 +461,7 @@ void __fastcall RegisterActIPlayerForCompletion(::SGAMEDATA * pGame, ::UNIT * pU
       return;
     }
 
-    eAct eUnitAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eUnitAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eUnitAct != ACT_I) {
       return;
     }

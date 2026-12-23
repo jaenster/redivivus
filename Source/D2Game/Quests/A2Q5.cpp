@@ -309,7 +309,7 @@ void __fastcall SetSummonerRewardOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUn
       return;
     }
 
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_II) {
       return;
     }

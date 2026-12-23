@@ -344,7 +344,7 @@ void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pA
       return;
     }
 
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eActNo != ACT_I) {
       return;
     }

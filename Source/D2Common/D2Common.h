@@ -763,7 +763,7 @@ struct D2DrlgTileDataStrc {
     /* 0x10 */ struct D2RoomCoordListStrc * pRoomCoordList; // Room coord-list entry this wall tile belongs to (from the coord-index grid), NULL when the room has none; used for player-occlusion tests
     /* 0x14 */ int nFlags; // Tile draw flags: 0x400 hidden while alpha is 0, 0x8 hidden after a fade-to-hide, 0x1c000 render-layer mask, 0x20000 drawn this frame (dWallPass)
     /* 0x18 */ struct D2TileLibraryEntryStrc * pTileLibraryEntry; // Pointer to DT1 tile library entry
-    /* 0x1C */ int nTileType; // Tile orientation/type (0=floor, 3=left wall, 4=right wall, 0xD=shadow, etc)
+    /* 0x1C */ int eTileType; // Tile orientation/type (0=floor, 3=left wall, 4=right wall, 0xD=shadow, etc)
     /* 0x20 */ struct D2DrlgTileDataStrc * pNext; // Next tile in linked list (or next in array when no links)
     /* 0x24 */ int nTransitionFlags; // Bit0 = wall currently faded for player occlusion (selects aIntensityTable_Mode1 in dWallPass), bit1 = fade in progress, bit2 = hide when the fade ends (sAddWallTile, dWallPass)
     /* 0x28 */ uint8_t nCurrentAlpha; // Current wall alpha (0xFF opaque, 0 hidden); drawn via DrawTransWallTile when not 0xFF, interpolated nAlphaStart->nAlphaEnd while nTransitionFlags bit1 is set (dWallPass, Wall2DrawWallTilesWithAlpha)
@@ -4528,7 +4528,7 @@ void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, s
 namespace D2Common::Drlg {
 void __fastcall PlayerSetSkillHitFlagAndStoreTarget(struct UNIT * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid);
 int32_t __stdcall LevelDefsGetLevelType(eD2LevelId eLevel);
-eAct __stdcall GetActNoFromLevelNumber(eD2LevelId eLevel);
+eAct __stdcall DrlgGetActNum(eD2LevelId eLevel);
 int32_t __stdcall LevelDefsGetSaveMonsters(eD2LevelId eLevel);
 int32_t __stdcall LevelDefsGetLOSDraw(eD2LevelId eLevel);
 // Iterates all substitution groups in a DRLG level-sub file and attempts to place each group's tile pattern on the outdoor room grid. Act 1: sweeps interior grid positions, applies overlap-checked tiles directly. Act 2: matches tile types and applies a randomly selected variant (using pSubTxt probability and the room seed) at each matching grid cell. Writes tile data via ApplyLvlSubTileData.
@@ -4920,7 +4920,7 @@ uint32_t __stdcall GetItemDataD2ItemFlagIsEthereal(struct UNIT * pUnit);
 // Deserializes the header fields of a D2 item from a packed bit-stream into a D2UnitDataItemDetailsStrc. Reads flags (32 bits), skips 10 bits (version + destination prefix), decodes the 3-bit destination: if stored/socketed (3 or 5) reads 16-bit x/y grid coords; otherwise reads body-loc, x, y, and inventory page. Handles the BODYPART (ear) special case for the item code tag, applies a legacy "nec " -> "neg " fixup for saves pre-version 0x5D, converts the 4-char code to a classId, and reads the socket count for non-compact non-crude items.
 BOOL __stdcall ITEMSReadInfoFromStreamVersioned(uint8_t * pBytesAfterId, size_t size, BOOL isSave, struct D2UnitDataItemDetailsStrc * itemData, int32_t nFileVersion);
 int32_t __stdcall GetTxtSetItemsSetIndex(struct UNIT * pUnit);
-eD2ItemTypes __stdcall GetItemDataType(struct UNIT * pItem);
+eD2ItemTypes __stdcall ITEMSGetType(struct UNIT * pItem);
 uint32_t __stdcall GetRequiredLevel(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall GetTxtItemTypesThrowable(struct UNIT * pUnit);
@@ -5382,9 +5382,9 @@ void __stdcall StoreMessages(struct D2SCmdPresetTalkMessageListStrc * pTextHead,
 void __stdcall SortMessageList(struct D2SCmdPresetTalkMessageListStrc * pTextHead);
 } // namespace D2Common::Text
 namespace D2Common::Txt::Cube {
-// Returns a pointer to a cube recipe by index. Validates index against nTxtCubeMainSize and returns pTxtCubeMain[index]. Returns NULL if index is out of bounds.
+// Returns a pointer to a cube recipe by index. Validates index against sgnNumCubeRecipes and returns sgptCubeRecipes[index]. Returns NULL if index is out of bounds.
 struct D2CubeMainTxt * __stdcall GetRecipeByIndex(int32_t nIndex);
-// Returns the total number of cube recipes loaded from CubMain.txt. Returns nTxtCubeMainSize global.
+// Returns the total number of cube recipes loaded from CubMain.txt. Returns sgnNumCubeRecipes global.
 int32_t __stdcall GetRecipeCount();
 void __stdcall DebugTraceHitRoll(struct UNIT * pUnit, uint32_t dwUnused);
 } // namespace D2Common::Txt::Cube

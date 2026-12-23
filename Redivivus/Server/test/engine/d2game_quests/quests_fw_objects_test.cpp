@@ -450,7 +450,7 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
         nSpot++;
         REQUIRE(pChest != nullptr);
         D2ObjectsTxt * pTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClass);
-        tOperate.sArg.pVictim = pChest;
+        tOperate.sArg.hObject = pChest;
         tOperate.nObjectClassId = nClass;
         Units::ChangeAnimMode(pChest, 0);
         pChest->eUnitFlags |= UNITFLAG_TARGETABLE;

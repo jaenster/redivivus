@@ -1539,7 +1539,7 @@ UNIT * __stdcall FindMatchingScrollBook(D2InventoryStrc * pInventory, UNIT * pSc
     }
 
     while (pItem) {
-      if (ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_BOOK && ITEMS::Items::GetMagicSuffix(pItem, 0) == ITEMS::Items::GetMagicSuffix(pScrollItem, 0) && Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0) < ITEMS::Items::GetMaxStack(pItem)) {
+      if (ITEMS::Items::ITEMSGetType(pItem) == ITEMTYPE_BOOK && ITEMS::Items::GetMagicSuffix(pItem, 0) == ITEMS::Items::GetMagicSuffix(pScrollItem, 0) && Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0) < ITEMS::Items::GetMaxStack(pItem)) {
         return pItem;
       }
       if (UnitGetType(pItem) != UNIT_ITEM) {

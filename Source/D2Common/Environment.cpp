@@ -314,7 +314,7 @@ BOOL __stdcall DrlgEnvUpdatePeriodOfDay(ACT * pDrlgAct, ROOM * pRoom) {
       nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
 
-    *(uint8_t*)(char*)&dwActNo = Drlg::GetActNoFromLevelNumber(nDrlgAct);
+    *(uint8_t*)(char*)&dwActNo = Drlg::DrlgGetActNum(nDrlgAct);
     dwActNo = (DWORD)(eAct)dwActNo;
     sDrlgEnvUpdateEnvironmentCycle(pEnv, dwActNo);
     sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, dwActNo);
@@ -429,7 +429,7 @@ void __stdcall DrlgEnvNextEnvCycle(ACT * pDrlgAct, ROOM * pRoom) {
       nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
 
-    eAct eActNo = Drlg::GetActNoFromLevelNumber(nDrlgAct);
+    eAct eActNo = Drlg::DrlgGetActNum(nDrlgAct);
     sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, (uint32_t)eActNo);
     sDrlgEnvUpdateLightColor((uint32_t)eActNo, pEnv);
     if (nDrlgAct != LEVEL_ArreatSummit) {
@@ -483,7 +483,7 @@ void __stdcall DrlgEnvInitEnvironment(ACT * pDrlgAct, ROOM * pRoom, int32_t nInd
         nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       }
 
-      eActNo = Drlg::GetActNoFromLevelNumber(nDrlgAct);
+      eActNo = Drlg::DrlgGetActNum(nDrlgAct);
       nActNo = (uint32_t)eActNo;
       sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, nActNo);
       pEnv->bEclipse = bEclipse;
@@ -547,7 +547,7 @@ void __stdcall DrlgEnvSetNextTimeRate(ACT * pDrlgAct, ROOM * pRoom) {
       nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
 
-    eAct eActNo = Drlg::GetActNoFromLevelNumber(nDrlgAct);
+    eAct eActNo = Drlg::DrlgGetActNum(nDrlgAct);
     sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, (uint32_t)eActNo);
     sDrlgEnvUpdateLightColor((uint32_t)eActNo, pEnv);
     if (nDrlgAct != LEVEL_ArreatSummit) {
@@ -568,7 +568,7 @@ void __stdcall DrlgEnvTaintedSunBegin(ACT * pDrlgAct) {
     pEnv->nTimeIndex = 0;
     pEnv->nTicks = 0;
     pEnv->nEnvironmentData = aENVIRONMENTDATA2[0].nEnvData;
-    eAct eActNo = Drlg::GetActNoFromLevelNumber(LEVEL_None);
+    eAct eActNo = Drlg::DrlgGetActNum(LEVEL_None);
     uint32_t nActNo = (uint32_t)eActNo;
     sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_None, nActNo);
     pEnv->bEclipse = 1;
@@ -586,7 +586,7 @@ void __stdcall DrlgEnvTaintedSunEnd(ACT * pDrlgAct) {
     pEnv->nTimeIndex = 2;
     pEnv->nTicks = 0;
     pEnv->nEnvironmentData = aENVIRONMENTDATA1[7];
-    eAct eActNo = Drlg::GetActNoFromLevelNumber(LEVEL_None);
+    eAct eActNo = Drlg::DrlgGetActNum(LEVEL_None);
     sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_None, (uint32_t)eActNo);
     pEnv->bEclipse = 0;
 }

@@ -228,7 +228,7 @@ static int __stdcall UpdateStateAct5(int bForceDisable) {
     }
 
     const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
-    if (D2Common::Drlg::GetActNoFromLevelNumber(eLevelId) != ACT_V) {
+    if (D2Common::Drlg::DrlgGetActNum(eLevelId) != ACT_V) {
       sSetEnabledState(0, 0);
       InitRngParams();
       return 0;
@@ -284,10 +284,10 @@ void __fastcall PrepareWeatherOverlay(eD2LevelId eLevel) {
     gnWeatherRainParticleTimingMs[1] = 0xfa;
     gnWeatherSplashSpawnIntervalMs = 3000;
     gnWeatherSplashMaxCount = 0x7d;
-    if (D2Common::Drlg::GetActNoFromLevelNumber(eLevel) == ACT_III) {
+    if (D2Common::Drlg::DrlgGetActNum(eLevel) == ACT_III) {
       gnWeatherSplashSpawnIntervalMs *= 3;
     }
-    if (D2Common::Drlg::GetActNoFromLevelNumber(eLevel) == ACT_V) {
+    if (D2Common::Drlg::DrlgGetActNum(eLevel) == ACT_V) {
       gnWeatherSplashSpawnIntervalMs *= 3;
     }
 

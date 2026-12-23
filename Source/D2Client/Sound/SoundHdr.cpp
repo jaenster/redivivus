@@ -1005,7 +1005,7 @@ static void sSoundLocalizeSoundPath(char * pszOutPath, char * szFormat, char * p
 // Passes LoaderRunInsertDiscPopup by address.
 void __fastcall ExitGamePlayCutScene(int32_t VideoId) {
     // Static local variables (originally global data)
-    static int gnCutsceneCount = 0x8; D2_STATIC_GUARD(gnCutsceneCount, "D2Client::ExitGamePlayCutScene::gnCutsceneCount");
+    static int NumVideos = 0x8; D2_STATIC_GUARD(NumVideos, "D2Client::ExitGamePlayCutScene::NumVideos");
     static uint8_t bExitCutsceneActive; D2_STATIC_GUARD_BSS(bExitCutsceneActive, "D2Client::ExitGamePlayCutScene::bExitCutsceneActive");
 
     int bCutscenePlayed;
@@ -1015,7 +1015,7 @@ void __fastcall ExitGamePlayCutScene(int32_t VideoId) {
     char szSoundPath[260];
     int32_t nPlayMode;
 
-    if (VideoId >= gnCutsceneCount) {
+    if (VideoId >= NumVideos) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xef);
       exit(-1);
     }
@@ -1026,7 +1026,7 @@ void __fastcall ExitGamePlayCutScene(int32_t VideoId) {
       return;
     }
 
-    if (VideoId >= gnCutsceneCount) {
+    if (VideoId >= NumVideos) {
       GAME::Msg::D2GSSendCmd(0x48);
       gbItemDescDirtyFlag = 0;
       return;

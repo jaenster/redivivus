@@ -926,8 +926,8 @@ static BOOL __stdcall SaveToFileBnet(::SGAMEDATA * pGame, ::UNIT * pUnit, char *
 
     if (bUnchanged) {
       gnBnetSaveUnchangedCount++;
-      if (BattleNetServerService && BattleNetServerService->fpRelockDatabaseCharacter) {
-        BattleNetServerService->fpRelockDatabaseCharacter(&nRealmId, szCharName, szAccountName);
+      if (pEventCallbackTable && pEventCallbackTable->fpRelockDatabaseCharacter) {
+        pEventCallbackTable->fpRelockDatabaseCharacter(&nRealmId, szCharName, szAccountName);
       }
 
       GAME::Clients::SetRealm(pClient, nRealmId);
@@ -936,13 +936,13 @@ static BOOL __stdcall SaveToFileBnet(::SGAMEDATA * pGame, ::UNIT * pUnit, char *
 
     GAME::Clients::SetRealm(pClient, nRealmId);
     ITEMS::ItemMode::SetSaveChecksum(pClient, nChecksum);
-    if (BattleNetServerService && BattleNetServerService->fpSaveDatabaseCharacter) {
-      if (IsBadCodePtr((FARPROC)BattleNetServerService->fpSaveDatabaseCharacter)) {
+    if (pEventCallbackTable && pEventCallbackTable->fpSaveDatabaseCharacter) {
+      if (IsBadCodePtr((FARPROC)pEventCallbackTable->fpSaveDatabaseCharacter)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xadc);
         exit(-1);
       }
 
-      BattleNetServerService->fpSaveDatabaseCharacter(&nRealmId, szCharName, szAccountName, pPacket, nPacketSize, nToken);
+      pEventCallbackTable->fpSaveDatabaseCharacter(&nRealmId, szCharName, szAccountName, pPacket, nPacketSize, nToken);
       GAME::Clients::CopySafeBuffer(pClient, pNewHeader, nPacketSize - sizeof(uint16_t));
     }
 
@@ -1006,7 +1006,7 @@ static void __stdcall sSaveToBuffer(::SGAMEDATA * pGame, int32_t nSaveParam, ::U
     GAME::Clients::ResetSaveTransferState(pClient);
 }
 
-// Top-level player save dispatcher. Clears UNITFLAGEX_UPDATEINV, detects if the player is currently trading (interact with another UNIT_PLAYER), then routes to SaveToBuffer (OBNet/LAN), SaveToFile (SP without BNet service), or SaveToFileBnet (BNet) based on game type and BattleNetServerService pointer.
+// Top-level player save dispatcher. Clears UNITFLAGEX_UPDATEINV, detects if the player is currently trading (interact with another UNIT_PLAYER), then routes to SaveToBuffer (OBNet/LAN), SaveToFile (SP without BNet service), or SaveToFileBnet (BNet) based on game type and pEventCallbackTable pointer.
 // @sourcefile .\PLAYER\PlrSave.cpp
 // 1.14d mac: 00207168
 BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, ::UNIT * pUnit, char * pCharName, BOOL bUnknown) {
@@ -1043,7 +1043,7 @@ BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, ::UNIT * pUnit, char *
     if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
       ::SGAMEDATA* pGameCopy = pGame;
       sSaveToBuffer(pGameCopy, bIsInteracting, pUnit, pClient);
-    } else if (BattleNetServerService) {
+    } else if (pEventCallbackTable) {
       nSaveResult = SaveToFileBnet(pGame, pUnit, szCharName, szAccountName, bIsInteracting, clientContainer, bUnknown, nRealm);
       bSaveSucceeded = nSaveResult;
     } else {
@@ -1063,7 +1063,7 @@ static void __stdcall sInitPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT *
     UNIT::SUnit::SetSeed(pUnit, &pGame->pGameSeed);
     D2Common::Units::ChangeAnimMode(pUnit, 1);
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    pPlayerData->pTradeCopyInventory = 0;
+    pPlayerData->hTrade = 0;
     pPlayerData->dwTradeState = 0;
     pPlayerData->nAcceptTradeTick = 0;
     pPlayerData->nAiState = 0;
@@ -1111,7 +1111,7 @@ int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, SCLIENT * pClient, in
     D2OldSaveHeaderStrc sOldSaveHeader = *(D2OldSaveHeaderStrc*)pnSaveFile;
     GAME::Clients::SetFileFlags(pClient, 0);
     if (sOldSaveHeader.dwMagic != 0xaa55aa55) {
-      if (BattleNetServerService) {
+      if (pEventCallbackTable) {
         *pbCreateNew = 1;
         return 0;
       }
@@ -1119,7 +1119,7 @@ int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, SCLIENT * pClient, in
       return 1;
     }
     if (sOldSaveHeader.wSkillListSize != 0x82) {
-      if (BattleNetServerService) {
+      if (pEventCallbackTable) {
         *pbCreateNew = 1;
         return 0;
       }
@@ -1209,7 +1209,7 @@ int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, SCLIENT * pClient, in
       *pnSkillTabCount = 0x10;
       *pnSkillCount = D2Common::ITEMS::Items::sgptDataTable->nNumSkills;
       if (sOldSaveHeader.wSkillTabCount > 0x10 || sOldSaveHeader.wTxtSkillsCount > D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
-        if (BattleNetServerService) {
+        if (pEventCallbackTable) {
           *pbCreateNew = 1;
           return 0;
         }
@@ -1257,7 +1257,7 @@ int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, SCLIENT * pClient, in
       return 0;
     }
 
-    if (BattleNetServerService) {
+    if (pEventCallbackTable) {
       *pbCreateNew = 1;
       return 9;
     }
@@ -2328,7 +2328,7 @@ static int32_t __fastcall sReadAndLoadSaveFile(::SGAMEDATA * pGame, SCLIENT * pC
 static int32_t __fastcall LoadPlayerFromDisk(::SGAMEDATA * pGame, char * szText, SCLIENT * pClient, ::UNIT * * pOutUnitHolder, ROOM * pRoom, uint32_t nX, uint32_t nY) {
     int32_t nResult = 0xe;
     ::UNIT* pUnit = nullptr;
-    if (!BattleNetServerService) {
+    if (!pEventCallbackTable) {
       nResult = sReadAndLoadSaveFile(pGame, pClient, szText, &pUnit, pRoom, nX, nY);
       if (pUnit) {
         Quests::QUESTS::OnPlayerJoinGame(pGame, pUnit, 0);
@@ -2374,7 +2374,7 @@ static int32_t __stdcall LoadPlayerFromNetworkSave(::SGAMEDATA * pGame, SCLIENT 
 // 1.14d mac: 0020a9b6
 BOOL __fastcall LoadOrCreatePlayerUnit(::SGAMEDATA * pGame, SCLIENT * pClient, char * pClientCharName, BOOL bLoadFromSave, ::UNIT * * ppUnitOut, ROOM * pRoomOrNull, uint32_t nX, uint32_t nY) {
     BOOL bResult;
-    if (pGame->nGameType != SGAMETYPE_OBNET_HOST && pGame->nGameType != SGAMETYPE_LAN_HOST && !BattleNetServerService) {
+    if (pGame->nGameType != SGAMETYPE_OBNET_HOST && pGame->nGameType != SGAMETYPE_LAN_HOST && !pEventCallbackTable) {
       if (bLoadFromSave) {
         bResult = LoadPlayerFromDisk(pGame, pClientCharName, pClient, ppUnitOut, pRoomOrNull, nX, nY);
       } else {

@@ -159,7 +159,7 @@ static uint32_t __stdcall sCreateLightningFuryBolts(::SGAMEDATA * pGame, eD2Skil
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    int32_t nAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    int32_t nAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (static_cast<uint32_t>(nAct) > 4) {
       return 0;
     }

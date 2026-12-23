@@ -105,7 +105,7 @@ TEST_CASE("quests: A2Q4 the sanctuary completion reaches a party member anywhere
     Clear(pA, QUEST_TheArcaneSanctuary);
     Clear(pB, QUEST_TheArcaneSanctuary);
 
-    // A party member still in Act I gets nothing (GetActNoFromLevelNumber != ACT_II).
+    // A party member still in Act I gets nothing (DrlgGetActNum != ACT_II).
     D2Game::SetArcaneCompleteOnPartyMember(pGame, tB.pUnit, nullptr);
     CHECK_FALSE(Has(pB, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits));
 

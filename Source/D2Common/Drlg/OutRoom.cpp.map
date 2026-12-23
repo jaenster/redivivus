@@ -15,7 +15,7 @@
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
         "AllocAndInitRoomGrids",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "LevelDefsGetLine",
         "InitGridCells",
         "AlterGridFlag",

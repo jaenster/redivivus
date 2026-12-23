@@ -41,8 +41,8 @@ inline D2ObjectOperateFnArg OperateArg(UNIT * pPlayer, UNIT * pObject) {
     D2ObjectOperateFnArg t;
     memset(&t, 0, sizeof(t));
     t.sArg.pGame = d2game_items::Town().pGame;
-    t.sArg.pVictim = pObject;
-    t.pAttacker = pPlayer;
+    t.sArg.hObject = pObject;
+    t.hPlayer = pPlayer;
     t.pSeed = D2Game::Objects::ObjectsRgn::GetObjectControlSeed(t.sArg.pGame, D2Common::Units::UnitGetRoom(pObject));
     t.nObjectClassId = pObject ? (int)pObject->nClassId : -1;
     return t;

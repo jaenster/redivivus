@@ -192,7 +192,7 @@ TEST_CASE("harness: PopulateScope puts the town waypoint beside the waypoint spa
         UNIT * pWaypoint = EngineTest::FindObjectNear(pRoom, EngineTest::kOperateFnWaypoint);
         REQUIRE(pWaypoint != nullptr);
         // objects.txt: the waypoint's bOperateFunction is 23, the slot of OperateFuncActivateWaypoint in
-        // OBJECTSOPERATEFN, which TakeWaypoint (0x00584f60) requires.
+        // sgOperateFunctionTable, which TakeWaypoint (0x00584f60) requires.
         CHECK(D2Common::Units::GetObjectTxtRecordFromObject(pWaypoint)->bOperateFunction == 23);
     }
     CHECK(EngineTest::GameUnits(tPlayer.pGame) == tBefore);
@@ -202,22 +202,22 @@ TEST_CASE("harness: PopulateScope puts the town waypoint beside the waypoint spa
 
 TEST_CASE("harness: NoBattleNetScope runs as an open server and hands the realm table back on a throw") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2BattleNetEventCallbackTable * pRealm = BattleNetServerService;
+    D2BattleNetEventCallbackTable * pRealm = pEventCallbackTable;
     const BOOL bIsBnet = IsBattleNetServer;
     {
         EngineTest::NoBattleNetScope tScope;
         // InitAsBnetServer (0x0052c0e0) with no table clears both; IsValidChecks (0x0052c690) then
         // skips fpFindPlayerToken.
-        CHECK(BattleNetServerService == nullptr);
+        CHECK(pEventCallbackTable == nullptr);
         CHECK(IsBattleNetServer == 0);
     }
-    CHECK(BattleNetServerService == pRealm);
+    CHECK(pEventCallbackTable == pRealm);
     CHECK(IsBattleNetServer == bIsBnet);
     try {
         EngineTest::NoBattleNetScope tScope;
         throw std::runtime_error("a failed REQUIRE");
     } catch (const std::runtime_error &) {
     }
-    CHECK(BattleNetServerService == pRealm);
+    CHECK(pEventCallbackTable == pRealm);
     CHECK(IsBattleNetServer == bIsBnet);
 }

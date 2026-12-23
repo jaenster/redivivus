@@ -597,7 +597,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "sCanItemBeRepaired",
-        "GetItemDataType",
+        "ITEMSGetType",
         "CanBeRepaired",
         "CheckIfItemHasDurability",
         "GetMaxDurabilityFromUnit",
@@ -1199,7 +1199,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "CalcItemTransactionCost",
-        "GetItemDataType",
+        "ITEMSGetType",
         "UnitGetFromId",
         "GetDificulity",
         "UnitGetControlUnit",
@@ -1646,7 +1646,7 @@
         "CalcRepairAllCost",
         "UpdateUnitSelection",
         "ExecuteShopTransaction",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetTickCount",
         "GetPlayerUnitUI",
         "INVENTORYGetHandItem",

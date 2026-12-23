@@ -30,7 +30,7 @@ struct D2NodeUnkownStrc {
 #ifndef D2_DEFINED_D2UnitNodeStrc
 #define D2_DEFINED_D2UnitNodeStrc
 struct D2UnitNodeStrc {
-    /* 0x00 */ struct UNIT * pUnit;
+    /* 0x00 */ struct UNIT * hUnit;
     /* 0x04 */ struct D2NodeUnkownStrc * pUnknown;
     /* 0x08 */ struct D2UnitNodeStrc * pPrev;
     /* 0x0C */ struct D2UnitNodeStrc * pNext;

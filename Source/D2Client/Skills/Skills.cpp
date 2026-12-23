@@ -1244,7 +1244,7 @@ BOOL __fastcall CltDoFuncBowThrowItem(::UNIT * pUnit, eD2Skills eSkill, int32_t 
     }
 
     eMissilesId eMissileType = D2Common::ITEMS::Items::GetItemsTxtMissileType(pWeapon);
-    eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pWeapon);
+    eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEMSGetType(pWeapon);
     if (eItemType == ITEMTYPE_MissilePotion) {
       uint32_t nTargetX;
       GetCooordinates(pUnit, (int32_t*)&nTargetX, (int32_t*)&nTargetY);
@@ -1847,7 +1847,7 @@ static void __stdcall sHandleDualWieldWeaponSwap(int * pSwapState, ::UNIT * pUni
     ::UNIT* pRightArm = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
     if (pRightArm) {
       bIsUsable = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightArm);
-      if (!bIsUsable || (eItemType = D2Common::ITEMS::Items::GetItemDataType(pRightArm) , eItemType == ITEMTYPE_MissilePotion)) {
+      if (!bIsUsable || (eItemType = D2Common::ITEMS::Items::ITEMSGetType(pRightArm) , eItemType == ITEMTYPE_MissilePotion)) {
         pRightArm = 0;
       }
     }
@@ -1855,7 +1855,7 @@ static void __stdcall sHandleDualWieldWeaponSwap(int * pSwapState, ::UNIT * pUni
     ::UNIT* pLeftArm = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
     if (pLeftArm) {
       bIsUsable = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftArm);
-      if (!bIsUsable || (eItemType = D2Common::ITEMS::Items::GetItemDataType(pLeftArm) , eItemType == ITEMTYPE_MissilePotion)) {
+      if (!bIsUsable || (eItemType = D2Common::ITEMS::Items::ITEMSGetType(pLeftArm) , eItemType == ITEMTYPE_MissilePotion)) {
         pLeftArm = 0;
       }
     }

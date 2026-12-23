@@ -146,7 +146,7 @@
       "namespace": "D2Common::Drlg::OutPlace",
       "calledFunctions": [
         "PlaceAct1245OutdoorBorders",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetCoordDiff",
         "GetGridDivisionSize",
         "SpawnOutdoorLevelPresetEx",

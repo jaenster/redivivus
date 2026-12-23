@@ -145,12 +145,12 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
     const eAct eUnitAct = pUnit2->nAct;
     for (int nNodeListIdx = 0; nNodeListIdx < D2_MAX_PLAYERS; ++nNodeListIdx) {
       if (pTargetNode) {
-        if (!pTargetNode->pUnit || UnitGetType(pTargetNode->pUnit) != UNIT_PLAYER) {
+        if (!pTargetNode->hUnit || UnitGetType(pTargetNode->hUnit) != UNIT_PLAYER) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb3);
           exit(-1);
         }
 
-        ::UNIT* pCandidate = pTargetNode->pUnit;
+        ::UNIT* pCandidate = pTargetNode->hUnit;
         if (pfnCull(pUnit2, pCandidate)) {
           int nRisk;
           if (pCandidate && UnitGetMode(pCandidate) != eD2PlayerAnimMode_ns::Dead && UnitGetMode(pCandidate) != Death) {
@@ -171,7 +171,7 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
               break;
             }
 
-            pCandidate = pTargetNode->pUnit;
+            pCandidate = pTargetNode->hUnit;
             nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           }
         }
@@ -181,7 +181,7 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
     }
 
     while (pTargetNode) {
-      ::UNIT* pCandidate = pTargetNode->pUnit;
+      ::UNIT* pCandidate = pTargetNode->hUnit;
       if (eUnitAct == pCandidate->nAct) {
         const int nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
         if (nBestRisk < nRisk) {
@@ -199,7 +199,7 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
     int nSecondRisk = 0;
     if (pTargetNode) {
       do {
-        ::UNIT* pCandidate = pTargetNode->pUnit;
+        ::UNIT* pCandidate = pTargetNode->hUnit;
         if (eUnitAct == pCandidate->nAct) {
           const int nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           if (nSecondRisk < nRisk) {

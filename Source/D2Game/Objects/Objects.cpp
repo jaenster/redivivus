@@ -339,7 +339,7 @@ namespace D2Game::Objects {
 // Server-side object factory: spawns a random chest object unit in pRoom at (nPosX,nPosY), picking the chest class id from an act/level-specific table using the game's object-control seed (LCG-advanced via *0x6AC690C5). Act II Arcane Sanctuary, Act III Travincal, and generic act II/III have dedicated id sets; all other acts roll over a 13-entry default chest list. nMonStatsId==0x173 forces that specific chest id. Halts (unrecoverable) if pRoom is null. Returns the created UNIT_OBJECT chest (CreateUnit). Advances and writes back the object-control seed as a side effect.
 // 1.14d mac: 001ee205
 ::UNIT * __fastcall CreateRandomChest(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats) {
-    eAct nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
+    eAct nAct = D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
     D2SeedStrc* pCtrlSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     int32_t nChestId;
@@ -743,7 +743,7 @@ void __fastcall InitFuncGoldPlaceholder(D2ObjectInitFnArg * pInitArg) {
 // Shrine object initialization function (object init table entry 1). Reads the shrine-type param from ObjectsTxt; if 0, randomly rolls a shrine type from the Shrines table (up to 8 tries, filtered by dwLevelMin vs current level); if 1/2 rolls fixed shrine category 2/3; otherwise calls sSelectRandomShrineType. Remaps certain shrine IDs (4→2, 5→3, 0x10→0x12), stores the result in the object's szCharName[4], and sets the ShrineTxt record pointer.
 // 1.14d mac: 001ed065
 void __fastcall InitFuncShrine(D2ObjectInitFnArg * pInitArg) {
-    int nShrineId = pInitArg->pObjectTxt->Parm[0];
+    int nShrineId = pInitArg->pObjectTxt->Param[0];
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pInitArg->pRoom);
     if (nShrineId) {
       int nShrineType;
@@ -1006,7 +1006,7 @@ using ::D2Common::Units::GetAnimModeInline;
 // 1.14d mac: 001ed3fe
 void __fastcall InitFuncTownPortal(D2ObjectInitFnArg * pInitArg) {
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pInitArg->pRoom);
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevelId);
     eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(eActNo);
     if ((int)eLevelId > 0xff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46f);
@@ -2203,18 +2203,18 @@ void __fastcall FreeObjects(::SGAMEDATA * pGame) {
     }
 }
 
-int32_t __fastcall GetDoubledTxtSize(D2ObjectsTxt * pObjectsTxt) {
-    return pObjectsTxt->Parm[2] * 2;
+int32_t __fastcall ObjectRegenerateMax(D2ObjectsTxt * pObjectsTxt) {
+    return pObjectsTxt->Param[2] * 2;
 }
 
-uint8_t __stdcall GetDefaultSize() {
+uint8_t __stdcall ObjectRegenerateModes() {
     return '\x02';
 }
 
 static void sRemapClassIdFromParm(::UNIT * pUnit) {
     int32_t nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
-    int nParmClassId = pObjectsTxt->Parm[1];
+    int nParmClassId = pObjectsTxt->Param[1];
     int nNewClassId = 0x54;
     if (nParmClassId && nParmClassId < 0x23d) {
       nNewClassId = nParmClassId;
@@ -2245,7 +2245,7 @@ int32_t __fastcall GetUnitGUIDFromUnitTimerArg(::UNIT * pUnit) {
 
 // 1.14d mac: 001ed75d
 void __fastcall InitFuncWell(D2ObjectInitFnArg * pInitArg) {
-    pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = (char)pInitArg->pObjectTxt->Parm[2] * '\x02';
+    pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = (char)pInitArg->pObjectTxt->Param[2] * '\x02';
 }
 
 // Server-side object spawner for one object class in a room. Reads ObjectsTxt for nObjectClassId (size/orientation/selectable), advances the room RNG seed, and decides whether to spawn: a density-region check (CheckDensityThreshold) either forces placement (up to 30 retries) or gates it on nChancePercent vs the seed roll. On success calls PlaceAtBiasedPosition near a spawn point, sets/clears UNITFLAG_TARGETABLE from the Selectable column, and for density spawns remaps to a shrine (sSelectRandomShrineType, ShrinesTxt line 2) and bumps the level spawn count. Finally records the placed object's X/Y into the level RNG point set via AddPointsToLevelRngPoints1.

@@ -146,8 +146,8 @@ inline D2ObjectOperateFnArg MakeOperateArg(TestPlayer & tPlayer, UNIT * pObject)
     D2ObjectOperateFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.sArg.pGame = tPlayer.pGame;
-    tArg.sArg.pVictim = pObject;
-    tArg.pAttacker = tPlayer.pUnit;
+    tArg.sArg.hObject = pObject;
+    tArg.hPlayer = tPlayer.pUnit;
     tArg.nObjectClassId = pObject ? (int)UnitGetClass(pObject) : 0;
     return tArg;
 }

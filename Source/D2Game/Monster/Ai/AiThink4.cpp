@@ -5128,12 +5128,12 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pUnit, ::UNIT * pTarget) {
     const eAct eUnitAct = pUnit->nAct;
     for (int nNodeListIdx = 0; nNodeListIdx < D2_MAX_PLAYERS; ++nNodeListIdx) {
       if (pTargetNode) {
-        if (!pTargetNode->pUnit || UnitGetType(pTargetNode->pUnit) != UNIT_PLAYER) {
+        if (!pTargetNode->hUnit || UnitGetType(pTargetNode->hUnit) != UNIT_PLAYER) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x395);
           exit(-1);
         }
 
-        ::UNIT* pCandidate = pTargetNode->pUnit;
+        ::UNIT* pCandidate = pTargetNode->hUnit;
         if (pfnCull(pUnit, pCandidate)) {
           int nRisk;
           if (pCandidate && UnitGetMode(pCandidate) != eD2PlayerAnimMode_ns::Dead && UnitGetMode(pCandidate) != Death) {
@@ -5154,7 +5154,7 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pUnit, ::UNIT * pTarget) {
               break;
             }
 
-            pCandidate = pTargetNode->pUnit;
+            pCandidate = pTargetNode->hUnit;
             nRisk = CalcRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
           }
         }
@@ -5164,7 +5164,7 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pUnit, ::UNIT * pTarget) {
     }
 
     while (pTargetNode) {
-      ::UNIT* pCandidate = pTargetNode->pUnit;
+      ::UNIT* pCandidate = pTargetNode->hUnit;
       if (eUnitAct == pCandidate->nAct) {
         const int nRisk = CalcRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
         if (nBestRisk < nRisk) {
@@ -5182,7 +5182,7 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pUnit, ::UNIT * pTarget) {
     int nSecondRisk = 0;
     if (pTargetNode) {
       do {
-        ::UNIT* pCandidate = pTargetNode->pUnit;
+        ::UNIT* pCandidate = pTargetNode->hUnit;
         if (eUnitAct == pCandidate->nAct) {
           const int nRisk = CalcRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
           if (nSecondRisk < nRisk) {

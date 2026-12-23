@@ -246,7 +246,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) ListBoxImplementation {
     /* 0x18073C */ uint32_t nTotalLineCount; // 004be579 LISTBOX_AddItem increments it once per non-null column
     /* 0x180740 */ uint32_t nDefaultTextColor; // 004be6cb LISTBOX_AddItem - default value used when bUseDefaultValue
     /* 0x180744 */ uint32_t nDefaultFont; // 004beed2 LISTBOX_Draw
-    /* 0x180748 */ uint16_t nItemCount; // ushort. LISTBOX_GetItemCount @004be0a0 MOVZX EAX,word ptr[ECX+0x180748]; AddItem guards <0x80 and increments; ClearAllItems zeroes it
+    /* 0x180748 */ uint16_t mNumEntries; // ushort. LISTBOX_GetItemCount @004be0a0 MOVZX EAX,word ptr[ECX+0x180748]; AddItem guards <0x80 and increments; ClearAllItems zeroes it
     /* 0x18074A */ void (*pfnOnItemActivated)(); // 004bec07 MOV EAX,[EDI+0x18074a] / 004bec0d CALL EAX, no arguments pushed. Also the null guard at the head of LISTBOX_OnMouseClick, SelectPrevItem @004be913, SelectNextItem @004be993, HitTestItem @004bea6c.
     /* 0x18074E */ int nVisibleRows;
     /* 0x180752 */ int32_t nThumbStartSegment; // 004be12c LISTBOX_DrawScrollbar

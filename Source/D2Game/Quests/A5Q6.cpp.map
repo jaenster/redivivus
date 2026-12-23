@@ -129,7 +129,7 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetQuestDataByQuestNoInternal",
         "SetQuestState"
       ],
@@ -249,7 +249,7 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState",
         "UnitGetClient",
         "SetClientStatus"

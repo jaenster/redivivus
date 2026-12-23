@@ -1531,7 +1531,7 @@ uint32_t __stdcall MatchesRepairType(UNIT * pUnit, char * szRepairModes) {
       { szRepairModes[8], ITEMTYPE_Gloves },
       { szRepairModes[9], ITEMTYPE_Belt },
     };
-    eD2ItemTypes eItemType = Items::GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = Items::ITEMSGetType(pUnit);
     if (szRepairModes[1] != '\0') {
       uint32_t bIsTypeMatch;
       bIsTypeMatch = Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);

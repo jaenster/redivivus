@@ -565,7 +565,7 @@ static void __stdcall sPetsTeleportToRoom(::UNIT * pUnit, ::SGAMEDATA * pGame, u
     if (pRoom) {
       eAct neAct;
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+      neAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
       if (pUnit->nAct != neAct) {
         D2Common::PATH::Path::GetCollisionMaskAt(pUnit->pPath.pDynamicPath, pUnit, nullptr, 0, 0);
       }
@@ -579,7 +579,7 @@ static void __stdcall sPetsTeleportToRoom(::UNIT * pUnit, ::SGAMEDATA * pGame, u
 
     pPrevRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pPrevRoom);
-    uint8_t eNewAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    uint8_t eNewAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     pUnit->nAct = eNewAct;
     pUnit->pDrlgAct = pGame->pAct[eNewAct];
     D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);

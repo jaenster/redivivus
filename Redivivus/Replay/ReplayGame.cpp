@@ -304,7 +304,7 @@ std::vector<SharedGlobal> SharedGlobals() {
         {"gnMonsterAiCommandCounter", D2Game::Monster::AI::HostMonsterAiCommandCounter(), (uint32_t)sizeof(int)},
         {"gnElementalDamageTypeCallCount", D2Game::UNIT::SUnitDmg::HostElementalDamageTypeCallCount(), (uint32_t)sizeof(uint8_t)},
         {"QServerNextToken", D2Game::GAME::Server::HostQServerNextToken(), (uint32_t)sizeof(unsigned short)},
-        {"gaQServerGameTokens", pTokens, nTokens * (uint32_t)sizeof(uint32_t)},
+        {"hGameArray", pTokens, nTokens * (uint32_t)sizeof(uint32_t)},
         {"gdwDrlgLevelPlacementFlags", D2Common::Drlg::HostDrlgLevelPlacementFlags(), (uint32_t)sizeof(unsigned int)},
         {"gHighResTimerInitTimestamp", &gHighResTimerInitTimestamp, (uint32_t)sizeof(gHighResTimerInitTimestamp)},
         // The /players count (1.14d 0x883d70): single player's client writes it between turns.
@@ -321,7 +321,7 @@ std::string FrameTime() {
 std::vector<SharedGlobal> FrameGlobals() {
     std::vector<SharedGlobal> a;
     for (SharedGlobal & g : SharedGlobals()) {
-        if (g.sName != "QServerNextToken" && g.sName != "gaQServerGameTokens") {
+        if (g.sName != "QServerNextToken" && g.sName != "hGameArray") {
             a.push_back(std::move(g));
         }
     }
@@ -387,11 +387,11 @@ void Flush(::SGAMEDATA * pGame) {
 }
 
 std::string CallbackTableSlots() {
-    if (!BattleNetServerService) {
+    if (!pEventCallbackTable) {
         return "none";
     }
     std::string s;
-    const uintptr_t * p = (const uintptr_t *)BattleNetServerService;
+    const uintptr_t * p = (const uintptr_t *)pEventCallbackTable;
     for (size_t i = 0; i < sizeof(D2BattleNetEventCallbackTable) / sizeof(uintptr_t); i++) {
         if (p[i]) {
             char sz[16];

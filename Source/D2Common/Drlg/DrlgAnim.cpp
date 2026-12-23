@@ -174,7 +174,7 @@ static __attribute__((noinline)) void __fastcall AllocAnimatedTiles(DRLG_ROOM * 
           nSequence = 0;
         }
 
-        const uint32_t nFrames = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, pTile->nTileType, nStyle, nSequence, aTileResults, 40);
+        const uint32_t nFrames = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, pTile->eTileType, nStyle, nSequence, aTileResults, 40);
         D2DrlgAnimTileGridStrc* pAnimTileGrid = D2_NEW_POOL_AT(pMemory, D2DrlgAnimTileGridStrc, ".\\DRLG\\DrlgAnim.cpp", 0x9b);
         memset(pAnimTileGrid, 0, sizeof(D2DrlgAnimTileGridStrc));
         pAnimTileGrid->nFrames = nFrames;
@@ -219,9 +219,9 @@ static __attribute__((noinline)) void __fastcall AllocAnimatedTiles(DRLG_ROOM * 
           }
 
           D2DrlgTileDataStrc* pTileCreated;
-          if (pTile->nTileType) {
-            if (pTile->nTileType != 0xd) {
-              pTileCreated = RoomTile::CreateWallTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry], pTile->nTileType);
+          if (pTile->eTileType) {
+            if (pTile->eTileType != 0xd) {
+              pTileCreated = RoomTile::CreateWallTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry], pTile->eTileType);
             } else {
               pTileCreated = RoomTile::CreateShadowTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry]);
             }

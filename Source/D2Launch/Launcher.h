@@ -24,7 +24,7 @@ struct D2IniConfigStrc;
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Launch)
 struct D2OogErrorDataStrc {
     /* 0x00 */ eOogErrorCode eErrorCode; // Error dialog type to display
-    /* 0x04 */ void * pCustomData; // Optional: Character name or custom error string (used by codes 6, 10, 27)
+    /* 0x04 */ void * parm; // Optional: Character name or custom error string (used by codes 6, 10, 27)
 };
 
 #endif // D2_MODULE_D2Launch

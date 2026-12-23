@@ -52,10 +52,10 @@ struct D2EscMenuItemStrc {
     /* 0x114 */ void (__fastcall *fpClickCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked when the item is activated; ClickMenuItem loads ECX with the item
     /* 0x118 */ void (__fastcall *fpInitCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked once from LoadLocalizedImages to seed nImageIndex from the live setting
     /* 0x11C */ void (__fastcall *fpDrawCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked every frame from DrawEscMenu to refresh nImageIndex before the row is drawn
-    /* 0x120 */ uint32_t nSubImageCount; // Number of sub-images (max 4)
+    /* 0x120 */ uint32_t dwCount; // Number of sub-images (max 4)
     /* 0x124 */ uint32_t nImageIndex; // Current image index or state
     /* 0x128 */ int bSelected; // Boolean: is this item selected
-    /* 0x12C */ char szSubImagePath[4][260]; // Paths of the sub-images (nSubImageCount of them, max 4)
+    /* 0x12C */ char pcChoiceFile[4][260]; // Paths of the sub-images (nSubImageCount of them, max 4)
     /* 0x53C */ struct DC6 * pDC6Main; // Loaded main DC6 image
     /* 0x540 */ struct DC6 * pDC6SubImages[4]; // Array of loaded sub-image DC6 pointers
 };
@@ -123,9 +123,9 @@ void __fastcall InitAutomapPartyItem(struct D2EscMenuItemStrc * pItem, struct PA
 void __fastcall SliderInitAutomapParty(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
 void __stdcall InputEscMenuMouseDown(struct PARAMS * pMsg);
 void __stdcall InputEscMenuMouseUp(struct PARAMS * pMsg);
-// Navigates to next menu item (down arrow key). Increments selected index in gpEscMenuItemCount, wrapping to 0 at end. Skips disabled items by checking enable callback. Plays navigation sound.
+// Navigates to next menu item (down arrow key). Increments selected index in sgptMenuInfo, wrapping to 0 at end. Skips disabled items by checking enable callback. Plays navigation sound.
 void __stdcall InputEscMenuNavigateNext(struct PARAMS * pMsg);
-// Navigates to previous menu item (up arrow key). Decrements selected index in gpEscMenuItemCount, wrapping to last at beginning. Skips disabled items by checking enable callback. Plays navigation sound.
+// Navigates to previous menu item (up arrow key). Decrements selected index in sgptMenuInfo, wrapping to last at beginning. Skips disabled items by checking enable callback. Plays navigation sound.
 void __stdcall InputEscMenuNavigatePrev(struct PARAMS * pMsg);
 void __stdcall InputEscMenuOptionDecrease(struct PARAMS * pMsg);
 void __stdcall InputEscMenuOptionIncrease(struct PARAMS * pMsg);
@@ -135,21 +135,21 @@ void __fastcall LoadLocalizedImages(int * pMenuInfo, struct D2EscMenuItemStrc * 
 // Shared fatal tail of LoadLocalizedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
 // Provenance: 1.14d asm 0047dbce (entered by fall-through from the first check and by JMP from 0047dbf1,0047dd56,0047dd60).
 void __stdcall LoadLocalizedImagesHaltTail(int nLine);
-// Initializes escape menu system. Loads all DC6 images for 5 menu tables (main, options, help, and two save/exit variants for classic vs expansion). Loads widget decorations (OptBar progress bar, OptBarC colored bar, OptSkull slider marker). Measures rotating star cursor icon to determine maximum frame width for centering calculations. Sets gpEscMenuItemCount and gpEscMenuCurrentTable to main menu.
+// Initializes escape menu system. Loads all DC6 images for 5 menu tables (main, options, help, and two save/exit variants for classic vs expansion). Loads widget decorations (OptBar progress bar, OptBarC colored bar, OptSkull slider marker). Measures rotating star cursor icon to determine maximum frame width for centering calculations. Sets sgptMenuInfo and sgptMenuItem to main menu.
 void __stdcall Init();
 // Frees all DC6 images loaded for an escape menu table. Iterates through menu items and calls DC6FreeAndDelete on main image and all sub-images, zeroing the pointers after freeing.
 void __fastcall FreeLoadedImages(int * pMenuInfo, struct D2EscMenuItemStrc * pMenuItem);
 // Shared fatal tail of FreeLoadedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
 // Provenance: 1.14d asm 0047df15 (entered by fall-through from the first check and by JMP from 0047df38,0047dfc2).
 void __stdcall FreeLoadedImagesHaltTail(int nLine);
-// Shuts down escape menu system. Clears gpEscMenuItemCount and gpEscMenuCurrentTable pointers, frees all loaded DC6 images from all menu tables (main, options, save/exit variants), releases skull and bar decoration images.
+// Shuts down escape menu system. Clears sgptMenuInfo and sgptMenuItem pointers, frees all loaded DC6 images from all menu tables (main, options, save/exit variants), releases skull and bar decoration images.
 void __stdcall Shutdown();
-// Shows escape menu by table index (0=main, 1=options, 2=help, 3=save/exit). Hides UI panels based on menu config flags, sets UI_ESCMENU mode, switches gpEscMenuCurrentTable and gpEscMenuItemCount to selected table. Sets selected item to last or item 1 for exit confirm.
+// Shows escape menu by table index (0=main, 1=options, 2=help, 3=save/exit). Hides UI panels based on menu config flags, sets UI_ESCMENU mode, switches sgptMenuItem and sgptMenuInfo to selected table. Sets selected item to last or item 1 for exit confirm.
 void __fastcall ShowMenu(int32_t bHideUI, int32_t nMenuIndex);
 void __fastcall RestoreUIState(int32_t bRestoreFlags);
-// Draws menu item as progress bar (skill/stat point allocation). Draws filled portion based on gpEscMenuItemCount header values, optional DC6 decoration, and skull marker at calculated position. Used for visual stat/skill point indicators.
+// Draws menu item as progress bar (skill/stat point allocation). Draws filled portion based on sgptMenuInfo header values, optional DC6 decoration, and skull marker at calculated position. Used for visual stat/skill point indicators.
 void __stdcall DrawProgressBar(struct D2EscMenuItemStrc * pMenuItem, int32_t nBaseY, DRAWMODE eDrawMode, int32_t bIsOptionsMenu);
-// Renders escape menu UI. Tracks mouse position, updates selection via GetItemIndexFromMouseY or handles slider drag. Iterates visible items (skipping expansion-only in classic mode), drawing based on type: 0=centered image, 1=dual-sided images (left -230px, right +230px), 2=progress bar. Draws rotating star cursor on both sides of selected item, animating at tick rate. Uses gpEscMenuItemCount header for spacing and gpEscMenuCurrentTable for item data.
+// Renders escape menu UI. Tracks mouse position, updates selection via GetItemIndexFromMouseY or handles slider drag. Iterates visible items (skipping expansion-only in classic mode), drawing based on type: 0=centered image, 1=dual-sided images (left -230px, right +230px), 2=progress bar. Draws rotating star cursor on both sides of selected item, animating at tick rate. Uses sgptMenuInfo header for spacing and sgptMenuItem for item data.
 void __stdcall DrawEscMenu();
 void __fastcall SwitchToMainMenu(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
 void __fastcall CloseWindowAndRestoreUI(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);

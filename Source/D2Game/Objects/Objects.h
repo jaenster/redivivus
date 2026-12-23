@@ -123,7 +123,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x175 */ bool Sync;
     /* 0x176 */ uint8_t field_0x176;
     /* 0x177 */ uint8_t field_0x177;
-    /* 0x178 */ int Parm[8]; // Objects.txt Parm0..Parm7; the bin field table (TXT loader 00640965..) stores Parm0 at +0x178, Parm7 at +0x194; +0x176/+0x177 are padding after Sync
+    /* 0x178 */ int Param[8]; // Objects.txt Parm0..Parm7; the bin field table (TXT loader 00640965..) stores Parm0 at +0x178, Parm7 at +0x194; +0x176/+0x177 are padding after Sync
     /* 0x198 */ char nTgtFX;
     /* 0x199 */ char nTgtFY;
     /* 0x19A */ char nTgtBX;
@@ -254,8 +254,8 @@ void __fastcall CallPopulateFunc(::SGAMEDATA * pGame, struct ROOM * pRoom, int32
 void __fastcall PopulateFromObjGroup(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nObjGroupId);
 void __fastcall FreeObjectData(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall FreeObjects(::SGAMEDATA * pGame);
-int32_t __fastcall GetDoubledTxtSize(struct D2ObjectsTxt * pObjectsTxt);
-uint8_t __stdcall GetDefaultSize();
+int32_t __fastcall ObjectRegenerateMax(struct D2ObjectsTxt * pObjectsTxt);
+uint8_t __stdcall ObjectRegenerateModes();
 void __fastcall SetUnitIdInTimerArg(struct UNIT * pUnit, int32_t nUnitGUID);
 int32_t __fastcall GetUnitGUIDFromUnitTimerArg(struct UNIT * pUnit);
 void __fastcall InitFuncWell(struct D2ObjectInitFnArg * pInitArg);

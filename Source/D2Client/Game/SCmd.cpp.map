@@ -333,7 +333,7 @@
         "GetCurrentRoomAct",
         "GetCurrentRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -357,7 +357,7 @@
         "GetUnitAct",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -385,7 +385,7 @@
       ],
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SCmdStartAct",
         "GetCurrentRoom",
         "DrlgRoomGetLevelIdFromRoom",
@@ -1279,7 +1279,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "UpdateCollisionWidth",
         "SetMoveTestCollisionMask",
         "CheckIfMonsterIsDead",
@@ -3372,7 +3372,7 @@
         "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "LoadMonsterCofArchive"
       ],
       "usedTypes": [

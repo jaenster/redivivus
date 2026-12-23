@@ -140,8 +140,8 @@ inline D2ObjectOperateFnArg OperateArg(::SGAMEDATA * pGame, UNIT * pObject, UNIT
     D2ObjectOperateFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.sArg.pGame = pGame;
-    tArg.sArg.pVictim = pObject;
-    tArg.pAttacker = pPlayer;
+    tArg.sArg.hObject = pObject;
+    tArg.hPlayer = pPlayer;
     tArg.pSeed = &pGame->pGameSeed;
     tArg.nObjectClassId = pObject ? (int)pObject->nClassId : 0;
     return tArg;

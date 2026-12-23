@@ -171,7 +171,7 @@ static D2UIFlagInitStrc g_UIFlagInitGameDataPanel3[2] = {
 }; D2_STATIC_GUARD(g_UIFlagInitGameDataPanel3, "g_UIFlagInitGameDataPanel3");
 char RealmName[32] = {}; D2_GLOBAL_GUARD(RealmName, "RealmName");
 short gnTcpIpJoinId = 0; D2_GLOBAL_GUARD(gnTcpIpJoinId, "gnTcpIpJoinId");
-PLAYER_CLASS nD2PlayerClassID = 0; D2_GLOBAL_GUARD(nD2PlayerClassID, "nD2PlayerClassID");
+PLAYER_CLASS gbPlayerType = 0; D2_GLOBAL_GUARD(gbPlayerType, "gbPlayerType");
 int gConnectLongTimeoutStartTick = 0; D2_GLOBAL_GUARD(gConnectLongTimeoutStartTick, "gConnectLongTimeoutStartTick");
 static HANDLE HostGameThread = 0; D2_STATIC_GUARD(HostGameThread, "HostGameThread");
 static uint32_t gnTcpIpComInt = 0; D2_STATIC_GUARD(gnTcpIpComInt, "gnTcpIpComInt");
@@ -1530,28 +1530,28 @@ void __fastcall JoinMcpServer(D2IniConfigStrc * pIniConfig) {
 // 1.14d mac: 00071a7a
 void __fastcall PlayerClass(D2IniConfigStrc * pIniConfig) {
     if (pIniConfig->bAMAZON) {
-      nD2PlayerClassID = CLASS_AMAZON;
+      gbPlayerType = CLASS_AMAZON;
     }
     if (pIniConfig->bPALADIN) {
-      nD2PlayerClassID = CLASS_PALADIN;
+      gbPlayerType = CLASS_PALADIN;
     }
     if (pIniConfig->bSORCERESS) {
-      nD2PlayerClassID = CLASS_SORCERESS;
+      gbPlayerType = CLASS_SORCERESS;
     }
     if (pIniConfig->bNECROMANCER) {
-      nD2PlayerClassID = CLASS_NECROMANCER;
+      gbPlayerType = CLASS_NECROMANCER;
     }
     if (pIniConfig->bBARBARIAN) {
-      nD2PlayerClassID = CLASS_BARBARIAN;
+      gbPlayerType = CLASS_BARBARIAN;
     }
     if (pIniConfig->bDRUID) {
-      nD2PlayerClassID = CLASS_DRUID;
+      gbPlayerType = CLASS_DRUID;
     }
     if (!pIniConfig->bASSASSIN) {
       return;
     }
 
-    nD2PlayerClassID = CLASS_ASSASSIN;
+    gbPlayerType = CLASS_ASSASSIN;
 }
 
 // 1.14d mac: 00071bbc
@@ -2309,7 +2309,7 @@ void __stdcall DrawCharacterPortrait() {
     int32_t nTextX = UI::ui::ScreenSizeX / 2 - nHalfWidth;
     D2Win::Src::D2WinFont::D2WinFontDrawText(awcName, nTextX, 0xbb, 4, 0);
     int ePlayerStatus = pIniData->eCTEMP_eD2PlayerStatus;
-    uint8_t nClassId = nD2PlayerClassID;
+    uint8_t nClassId = gbPlayerType;
     uint32_t nHardcore = ePlayerStatus & PLAYERSTATUS_Hardcore;
     uint32_t nExpansion = ePlayerStatus & PLAYERSTATUS_Expansion;
     for (nTitleIndex = 0; nTitleIndex < (int)_countof(awcTitle); nTitleIndex++) {

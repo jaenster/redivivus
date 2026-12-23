@@ -135,7 +135,7 @@ BOOL __fastcall SetStep0x2And0x3(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pAr
       return 0;
     }
 
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_V) {
       return 0;
     }
@@ -289,7 +289,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, v
       return;
     }
 
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_V) {
       return;
     }
@@ -788,7 +788,7 @@ BOOL __fastcall OperateFuncWorldstoneLevelTransition(D2ObjectOperateFnArg * pOpe
       return 0;
     }
 
-    ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->pAttacker);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->hPlayer);
     if (!pRoom) {
       return 0;
     }
@@ -796,11 +796,11 @@ BOOL __fastcall OperateFuncWorldstoneLevelTransition(D2ObjectOperateFnArg * pOpe
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_ThroneOfDestruction) {
       if (pQuestData->pQuestSpecificData.pA5Q6->bAcceptedQuest == 1) {
-        GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_TheWorldstoneChamber, 0xb);
+        GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->hPlayer, LEVEL_TheWorldstoneChamber, 0xb);
         return 0;
       }
     } else {
-      GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_ThroneOfDestruction, 0);
+      GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->hPlayer, LEVEL_ThroneOfDestruction, 0);
     }
 
     return 0;
@@ -827,19 +827,19 @@ BOOL __fastcall OperateFuncTyraelPortalToEnd(D2ObjectOperateFnArg * pOperation) 
     }
 
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->hPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       SCLIENT* pClient;
-      GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_Harrogath, 0);
-      pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x39b);
-      pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
+      GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->hPlayer, LEVEL_Harrogath, 0);
+      pClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x39b);
+      pPlayerData = D2Common::Units::GetPlayerData(pOperation->hPlayer);
       GAME::Server::SendSaveFileToClient(pQuestData->pGame);
       if (pClient) {
-        nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker);
+        nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->hPlayer);
         if (!nTradeTick) {
-          UNIT::SUnit::ClearInteractInfo(pOperation->pAttacker);
+          UNIT::SUnit::ClearInteractInfo(pOperation->hPlayer);
           pPlayerData->bBusy = 1;
           GAME::SCmd::SendCanGoToAct(pClient, 7);
           /* SetQuestState(QUEST_EveOfDestruction, 0xa=Step0x10) — mark "returned to
@@ -848,7 +848,7 @@ BOOL __fastcall OperateFuncTyraelPortalToEnd(D2ObjectOperateFnArg * pOperation) 
         }
       }
     } else {
-      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
     }
 
     return 0;

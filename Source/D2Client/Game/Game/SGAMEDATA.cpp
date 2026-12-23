@@ -24,7 +24,7 @@ namespace D2Client::GAME::Game {
     pThis->m_linktoslot.m_next = 0;
     pThis->m_linktofull.m_prevlink = 0;
     pThis->m_linktofull.m_next = 0;
-    pThis->lpCriticalSection = pSource->lpCriticalSection;
+    pThis->_ptLock = pSource->_ptLock;
     pThis->pMemoryPool = pSource->pMemoryPool;
     pThis->pBnetGameData = pSource->pBnetGameData;
     pThis->bGameIsSetup = pSource->bGameIsSetup;

@@ -119,10 +119,10 @@ TEST_CASE("msg4: RestoreInventoryAfterTrade reloads the inventory from a fresh t
     const int32_t nRing = d2game_items::ClassIdOf("rin");
     const uint32_t nOldGuid = UnitGetId(pRing);
     const int nItems = d2game_items::CountItems(pUnit);
-    REQUIRE(Data(pUnit)->pTradeCopyInventory == nullptr);
+    REQUIRE(Data(pUnit)->hTrade == nullptr);
     tA.Drain();
     Trade::RestoreInventoryAfterTrade(tA.pGame, pUnit);
-    CHECK(Data(pUnit)->pTradeCopyInventory == nullptr);
+    CHECK(Data(pUnit)->hTrade == nullptr);
     // The client is told to clear the player's inventory: [92][0][player guid].
     const std::vector<uint8_t> a = FindFramedPacket(tA.Drain(), 0x92, 6);
     REQUIRE(a.size() == 6);
@@ -160,7 +160,7 @@ TEST_CASE("msg4: during a trade GetCopyInventory hands out the trade copy when t
     Trade::CheckIfCanStartTradeWithPlayer(tA.pGame, tA.pUnit, tB.pUnit);
     REQUIRE(pA->dwTradeState == 1);
     Trade::ClickButton(tA.pGame, tB.pUnit, 3, 0);
-    D2TradeRecordStrc * pCopy = pA->pTradeCopyInventory;
+    D2TradeRecordStrc * pCopy = pA->hTrade;
     REQUIRE(pCopy != nullptr);
     REQUIRE(pCopy->nSaveLen > 0);
     // A buffer that holds the copy gets it byte for byte.
@@ -171,8 +171,8 @@ TEST_CASE("msg4: during a trade GetCopyInventory hands out the trade copy when t
     CHECK(Trade::CopyInventory(tA.pUnit, aBuf.data(), pCopy->nSaveLen) == pCopy->nSaveLen);
     // Cancel (button 2) frees both copies.
     Trade::ClickButton(tA.pGame, tA.pUnit, 2, 0);
-    CHECK(pA->pTradeCopyInventory == nullptr);
-    CHECK(pB->pTradeCopyInventory == nullptr);
+    CHECK(pA->hTrade == nullptr);
+    CHECK(pB->hTrade == nullptr);
     CHECK(Trade::CopyInventory(tA.pUnit, aBuf.data(), 0x2000) == 0);
     SUnit::ClearInteractInfo(tA.pUnit);
     SUnit::ClearInteractInfo(tB.pUnit);

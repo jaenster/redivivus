@@ -748,8 +748,8 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = tObj.Get();
-    tOp.pAttacker = tPlayer.pUnit;
+    tOp.sArg.hObject = tObj.Get();
+    tOp.hPlayer = tPlayer.pUnit;
     tOp.nObjectClassId = UnitGetClass(tObj.Get());
     const ROOM * pRoomBefore = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     CHECK(A2Q6::OperateStairsToTombs(&tOp) == 0);
@@ -820,8 +820,8 @@ TEST_CASE("quests: A2Q6 the orifice wants the Horadric Staff and the staff opens
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = tOrifice.Get();
-    tOp.pAttacker = tPlayer.pUnit;
+    tOp.sArg.hObject = tOrifice.Get();
+    tOp.hPlayer = tPlayer.pUnit;
     tOp.nObjectClassId = UnitGetClass(tOrifice.Get());
 
     // Without the staff: the "I can't" sound 0x13 on the player, result 1.

@@ -125,8 +125,8 @@ TEST_CASE("quests: A4Q3 the idle forge struck without the soulstone only opens a
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = pForge;
-    tOp.pAttacker = tPlayer.pUnit;
+    tOp.sArg.hObject = pForge;
+    tOp.hPlayer = tPlayer.pUnit;
     tOp.nObjectClassId = nForge;
 
     // not introduced: the "can't" sound, the state kept

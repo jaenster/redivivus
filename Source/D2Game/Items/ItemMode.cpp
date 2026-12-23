@@ -1261,7 +1261,7 @@ void __fastcall PickToCursor(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemGUI
       nUnitGUID = UnitGetId(pItem);
       eUnitType = UnitGetType(pItem);
       D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pItem), eUnitType, nUnitGUID);
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pItem);
+      eItemType = D2Common::ITEMS::Items::ITEMSGetType(pItem);
       if (eItemType == ITEMTYPE_GOLD) {
         sPickingGold(pGame, pItem, pUnit);
       } else {
@@ -1325,7 +1325,7 @@ static BOOL __stdcall sAutoStackItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
           }
 
           D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_quantity, nQuantity, 0);
-          if (D2Common::ITEMS::Items::GetItemDataType(pUnit2) == ITEMTYPE_BOOK && D2Common::ITEMS::Items::GetItemDataType(pDstStackItem) == ITEMTYPE_BOOK) {
+          if (D2Common::ITEMS::Items::ITEMSGetType(pUnit2) == ITEMTYPE_BOOK && D2Common::ITEMS::Items::ITEMSGetType(pDstStackItem) == ITEMTYPE_BOOK) {
             sUpdateBookSkillQuantity(D2Common::ITEMS::Items::GetMaxStack(pDstStackItem) - nDstQty, pUnit, pDstStackItem);
           }
         } else {
@@ -1347,7 +1347,7 @@ static BOOL __stdcall sAutoStackItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
           D2Common::Stats::StatsEx::SetUnitStat(pDstStackItem, UNITSTAT_quantity, nTotalQty, 0);
           D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_quantity, 0, 0);
           GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5ed), pDstStackItem, '\x01', 0x46, nTotalQty, 0);
-          if (D2Common::ITEMS::Items::GetItemDataType(pUnit2) == ITEMTYPE_BOOK && D2Common::ITEMS::Items::GetItemDataType(pDstStackItem) == ITEMTYPE_BOOK) {
+          if (D2Common::ITEMS::Items::ITEMSGetType(pUnit2) == ITEMTYPE_BOOK && D2Common::ITEMS::Items::ITEMSGetType(pDstStackItem) == ITEMTYPE_BOOK) {
             sUpdateBookSkillQuantity(nSrcQty, pUnit, pDstStackItem);
           }
 
@@ -1578,7 +1578,7 @@ BOOL __fastcall FindBestBodyLocForItem(::UNIT * pUnit, ::UNIT * pItem, uint32_t 
       if (!D2Common::ITEMS::Items::GetRequiredBodyType(pItem)
           || !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0x6e2, ".\\ITEMS\\ItemMode.cpp")
           || !D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem)
-          || D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_MissilePotion) {
+          || D2Common::ITEMS::Items::ITEMSGetType(pItem) == ITEMTYPE_MissilePotion) {
         return 0;
       }
     } else {
@@ -1586,7 +1586,7 @@ BOOL __fastcall FindBestBodyLocForItem(::UNIT * pUnit, ::UNIT * pItem, uint32_t 
           || !D2Common::ITEMS::Items::GetRequiredBodyType(pItem)
           || !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0x6eb, ".\\ITEMS\\ItemMode.cpp")
           || !D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem)
-          || D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_MissilePotion) {
+          || D2Common::ITEMS::Items::ITEMSGetType(pItem) == ITEMTYPE_MissilePotion) {
         return 0;
       }
     }
@@ -1594,7 +1594,7 @@ BOOL __fastcall FindBestBodyLocForItem(::UNIT * pUnit, ::UNIT * pItem, uint32_t 
     pInventory = pUnit->pInventory;
     pRightArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_RARM);
     pLeftArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_LARM);
-    eItemType = D2Common::ITEMS::Items::GetItemDataType(pItem);
+    eItemType = D2Common::ITEMS::Items::ITEMSGetType(pItem);
     bIsQuiver = D2Common::ITEMS::Items::IsQuiver(eItemType);
     if (bIsQuiver) {
       if (pRightArmItem) {
@@ -2100,7 +2100,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD n
       return 0;
     }
 
-    if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_BOOK && D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0) <= 0) {
+    if (D2Common::ITEMS::Items::ITEMSGetType(pItem) == ITEMTYPE_BOOK && D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0) <= 0) {
       return 0;
     }
 
@@ -2109,7 +2109,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD n
     }
 
     if (SKILLS::SkillItem::DispatchItemSpell(pGame, pUnit, pItem, pItem, nX, nY)) {
-      if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_BOOK) {
+      if (D2Common::ITEMS::Items::ITEMSGetType(pItem) == ITEMTYPE_BOOK) {
         eD2Skills eCastSkill = sGetItemCastSkill(pItem);
         if (eCastSkill != ~SKILL_Attack && D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0) > 0) {
           D2Common::Stats::StatsEx::AddUnitStat(pItem, UNITSTAT_quantity, -1, 0);
@@ -2247,9 +2247,9 @@ static void __stdcall sMergeStackableItems(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
             D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, nMaxStack, 0);
             GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x115b), pUnit, '\x01', 0x46, nMaxStack, 0);
-            eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
+            eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
             if (eItemType == ITEMTYPE_BOOK) {
-              eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit1);
+              eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit1);
               if (eItemType == ITEMTYPE_BOOK) {
                 nSrcValue = D2Common::ITEMS::Items::GetMaxStack(pUnit1);
                 sUpdateBookSkillQuantity(nSrcValue - nDstValue, pUnit2, pUnit1);
@@ -2272,9 +2272,9 @@ static void __stdcall sMergeStackableItems(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
             D2Common::Stats::StatsEx::SetUnitStat(pUnit1, UNITSTAT_quantity, nCombinedQty, 0);
             GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x1179), pUnit1, '\x01', 0x46, nCombinedQty, 0);
-            eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
+            eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
             if (eItemType == ITEMTYPE_BOOK) {
-              eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit1);
+              eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit1);
               if (eItemType == ITEMTYPE_BOOK) {
                 sUpdateBookSkillQuantity(nSrcValue, pUnit2, pUnit1);
               }
@@ -2715,7 +2715,7 @@ BOOL __fastcall InsertScrollIntoBook(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD 
       return 0;
     }
 
-    if (UnitGetMode(pBook) != eD2ItemAnimMode_ns::Container || D2Common::ITEMS::Items::GetItemDataType(pBook) != ITEMTYPE_BOOK) {
+    if (UnitGetMode(pBook) != eD2ItemAnimMode_ns::Container || D2Common::ITEMS::Items::ITEMSGetType(pBook) != ITEMTYPE_BOOK) {
       *pbBadParams = 1;
       return 0;
     }
@@ -3021,7 +3021,7 @@ static uint32_t __stdcall sGetSocketCount(::UNIT * pUnit, ::UNIT * pUnit2) {
 
         pBookItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
         pInvItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvItem);
-      } while (!pBookItem || D2Common::ITEMS::Items::GetItemDataType(pBookItem) != ITEMTYPE_BOOK || D2Common::ITEMS::Items::GetContainingInventoryPage(pBookItem) != INVPAGE_INVENTORY || !sGetSocketCount(pBookItem, pUnit));
+      } while (!pBookItem || D2Common::ITEMS::Items::ITEMSGetType(pBookItem) != ITEMTYPE_BOOK || D2Common::ITEMS::Items::GetContainingInventoryPage(pBookItem) != INVPAGE_INVENTORY || !sGetSocketCount(pBookItem, pUnit));
 
       nBookQty = D2Common::Stats::StatsEx::StatsGetCurrentStat(pBookItem, UNITSTAT_quantity, 0);
       if (nBookQty < 0) {
@@ -3057,7 +3057,7 @@ void __fastcall AddItemQuantity(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, ::UNIT 
     while (pInvItem) {
       ::UNIT* pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvItem);
       ::UNIT* pBookItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
-      if (D2Common::ITEMS::Items::GetItemDataType(pBookItem) == ITEMTYPE_BOOK && D2Common::ITEMS::Items::GetContainingInventoryPage(pBookItem) == INVPAGE_INVENTORY && sGetSocketCount(pBookItem, pScroll)) {
+      if (D2Common::ITEMS::Items::ITEMSGetType(pBookItem) == ITEMTYPE_BOOK && D2Common::ITEMS::Items::GetContainingInventoryPage(pBookItem) == INVPAGE_INVENTORY && sGetSocketCount(pBookItem, pScroll)) {
         int nScrollQty = max(1, D2Common::Stats::StatsEx::StatsGetCurrentStat(pScroll, UNITSTAT_quantity, 0)); // steer-ok: windef.h min/max macros
         int nBookQty = D2Common::Stats::StatsEx::StatsGetCurrentStat(pBookItem, UNITSTAT_quantity, 0);
         if (nBookQty + nScrollQty <= D2Common::ITEMS::Items::GetMaxStack(pBookItem)) {
@@ -4066,7 +4066,7 @@ BOOL __fastcall TakeItemFromBodyLoc(::SGAMEDATA * pGame, ::UNIT * pUnit, EINVBOD
       }
 
       D2Common::INVENTORY::Inventory::Unknown5(pInventory, nBodyLoc);
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pRemove);
+      eItemType = D2Common::ITEMS::Items::ITEMSGetType(pRemove);
       if (eItemType == ITEMTYPE_Belt) {
         RemoveItemFromBelt(pGame, pUnit, nullptr);
       }
@@ -4164,7 +4164,7 @@ lFailed:
       return 0;
     }
 
-    if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_Belt) {
+    if (D2Common::ITEMS::Items::ITEMSGetType(pItem) == ITEMTYPE_Belt) {
       RemoveItemFromBelt(pGame, pUnit, pItem);
     }
 
@@ -4747,7 +4747,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nItem
         SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1010);
         ConsumeItemAndRemove(pGame, pUnit, pScrollItem);
       } else if (eScrollAnimMode == eD2ItemAnimMode_ns::Container) {
-        if (D2Common::ITEMS::Items::GetItemDataType(pScrollItem) == ITEMTYPE_BOOK) {
+        if (D2Common::ITEMS::Items::ITEMSGetType(pScrollItem) == ITEMTYPE_BOOK) {
           int32_t nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) - 1;
           if (nQuantity < 0) {
             nQuantity = 0;
@@ -4762,7 +4762,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nItem
       return 0;
     }
 
-    if (D2Common::ITEMS::Items::GetItemDataType(pScrollItem) == ITEMTYPE_BOOK && D2Common::Stats::StatsEx::StatsGetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) <= 0) {
+    if (D2Common::ITEMS::Items::ITEMSGetType(pScrollItem) == ITEMTYPE_BOOK && D2Common::Stats::StatsEx::StatsGetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) <= 0) {
       SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1023);
       const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
       const UNIT_TYPE eScrollType = D2Common::Units::GetTypeInline(pScrollItem);
@@ -4789,7 +4789,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nItem
           return 0;
         }
 
-        if (D2Common::ITEMS::Items::GetItemDataType(pScrollItem) == ITEMTYPE_BOOK) {
+        if (D2Common::ITEMS::Items::ITEMSGetType(pScrollItem) == ITEMTYPE_BOOK) {
           const eD2Skills eSkillId = sGetItemCastSkill(pScrollItem);
           if (eSkillId != ~SKILL_Attack && D2Common::Stats::StatsEx::StatsGetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) > 0) {
             D2Common::Stats::StatsEx::AddUnitStat(pScrollItem, UNITSTAT_quantity, -1, 0);
@@ -5669,7 +5669,7 @@ BOOL __fastcall PickToInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD itemU
       }
 
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, UNITEVENTCALLBACK_ENDANIM, pUnit);
-      if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_GOLD) {
+      if (D2Common::ITEMS::Items::ITEMSGetType(pItem) == ITEMTYPE_GOLD) {
         sPickingGold(pGame, pItem, pUnit);
         return 1;
       }
@@ -5943,7 +5943,7 @@ BOOL __fastcall EquipItemToSwapBodyLoc(::SGAMEDATA * pGame, ::UNIT * pUnit, DWOR
     }
 
     D2Common::INVENTORY::Inventory::Unknown5(pInventory, nSwapBodyLoc);
-    if (D2Common::ITEMS::Items::GetItemDataType(pRemove) == ITEMTYPE_Belt) {
+    if (D2Common::ITEMS::Items::ITEMSGetType(pRemove) == ITEMTYPE_Belt) {
       RemoveItemFromBelt(pGame, pUnit, nullptr);
     }
 

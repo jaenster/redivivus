@@ -299,7 +299,7 @@ void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pIterGame, ::UNIT * pUn
       return;
     }
 
-    eAct eUnitAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    eAct eUnitAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
     if (eUnitAct != ACT_I) {
       return;
     }
@@ -380,7 +380,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     eD2LevelId eLevel = LEVEL_DenOfEvil;
-    nPopulatedRooms = D2Common::DUNGEON::Dungeon::GetNumberOfPopulatedRoomsInLevel(pQuestArgs->pGame->pAct[D2Common::Drlg::GetActNoFromLevelNumber(LEVEL_DenOfEvil)], eLevel);
+    nPopulatedRooms = D2Common::DUNGEON::Dungeon::GetNumberOfPopulatedRoomsInLevel(pQuestArgs->pGame->pAct[D2Common::Drlg::DrlgGetActNum(LEVEL_DenOfEvil)], eLevel);
     int nMonsterRegionRoomCount = pMonsterRegion->nRoomsCount;
     if (nPopulatedRooms <= nMonsterRegionRoomCount) {
       if (pMonsterRegion->dwMonKillCount == pMonsterRegion->dwMonSpawnCount) {

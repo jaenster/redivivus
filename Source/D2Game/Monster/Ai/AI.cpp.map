@@ -2465,7 +2465,7 @@
         "FindUnitFromTable",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetPlayerData",
         "GetQuestState",
         "SetPathOverrides",

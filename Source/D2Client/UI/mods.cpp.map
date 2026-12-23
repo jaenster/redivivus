@@ -451,7 +451,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "BuildStatBuffDesc",
-        "GetItemDataType",
+        "ITEMSGetType",
         "sBuildChargeSkillDesc",
         "GetStatList",
         "AllocStatList",

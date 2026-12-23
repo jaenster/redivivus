@@ -321,7 +321,7 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, voi
       return;
     }
 
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eActNo != ACT_IV) {
       return;
     }

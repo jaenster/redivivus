@@ -37,6 +37,10 @@ const struct {
     const char * szOld;
     const char * szNew;
 } kRenamedFields[] = {
+    {"D2UnitNodeStrc", "pUnit", "hUnit"},
+    {"D2DrlgTileDataStrc", "nTileType", "eTileType"},
+    {"D2UnitDataPlayerStrc", "pTradeCopyInventory", "hTrade"},
+    {"SGAMEDATA", "lpCriticalSection", "_ptLock"},
     {"D2QuestDataCallbacksStrc", "fpQuestStateHandler", "pCallback"},
     {"D2AiGeneralStrc", "fpFunction", "pfnAi"},
     {"DRLG_ROOM", "pRoomTiles", "ptDrlgTiles"},

@@ -494,7 +494,7 @@ void __fastcall ServerUnitGoldAmmountForDeadBody(::SGAMEDATA * pGame, ::UNIT * p
     do {
       eD2ItemTypes eItemType;
       pGold = apGoldItems[i];
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pGold);
+      eItemType = D2Common::ITEMS::Items::ITEMSGetType(pGold);
       if (eItemType != ITEMTYPE_GOLD) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24c);
         exit(-1);
@@ -524,7 +524,7 @@ static void __stdcall sPlrModesUnequipAndPrepareItemForDrop(::SGAMEDATA * pGame,
       }
 
       D2Common::INVENTORY::Inventory::Unknown5(pInventory, nBodyLoc);
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pItem);
+      eItemType = D2Common::ITEMS::Items::ITEMSGetType(pItem);
       if (eItemType == ITEMTYPE_Belt) {
         ITEMS::ItemMode::RemoveItemFromBelt(pGame, pUnit, nullptr);
       }
@@ -888,7 +888,7 @@ void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, D
     SCLIENT* pClient;
     pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x434);
     GAME::Clients::SetFlagIf(pClient, 8, 1);
-    if (BattleNetServerService) {
+    if (pEventCallbackTable) {
       uint32_t bIsLadder;
       bIsLadder = GAME::Clients::TestFileFlags(pClient, 4);
       if (!bIsLadder) {
@@ -1022,7 +1022,7 @@ static void __stdcall sPlrModesHandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame
       }
 
       uint32_t bReload = D2Common::ITEMS::Items::GetTxtItemTypesReload(pUnit);
-      eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
+      eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
       uint8_t nBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pUnit);
       uint32_t bReequip = D2Common::ITEMS::Items::GetTxtItemTypesReequip(pUnit);
       D2Common::Units::ChangeAnimMode(pWeaponOwner, 1);
@@ -1544,7 +1544,7 @@ void __fastcall PlrModesMoveToLocation(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Sk
       }
     }
 
-    /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nIndex].pfnMoveToLocation);
+    /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nIndex].pfnStartXY);
     if (_bCanInterrupt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x812);
       exit(-1);
@@ -1553,7 +1553,7 @@ void __fastcall PlrModesMoveToLocation(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Sk
       D2Common::Units::SetCurrentSkill(pUnit, pSkill);
     }
 
-    gaPlayerModeMoveFuncs[nIndex].pfnMoveToLocation(pGame, pUnit, nIndex, nX, nY);
+    gaPlayerModeMoveFuncs[nIndex].pfnStartXY(pGame, pUnit, nIndex, nX, nY);
 }
 
 // Initiates a targeted player animation/action mode by mode index. Looks up the target unit by (eUnitType, nUid), checks sPlrModesCanInterruptCurrentMode, cancels the current mode if interruptible or bSkipCancelAttempt!=0, clears queued skill and pending interact flags, then dispatches via gaPlayerModeMoveFuncs[nModeIndex*2+1]. Halts with an internal error if pGame is null or the mode function pointer is bad.
@@ -1583,7 +1583,7 @@ void __fastcall StartModeID(::SGAMEDATA * pGame, ::UNIT * pUnit, D2SkillStrc * p
       pUnit->uTypeData.ptPlrInfo->bHasPendingInteract = 0;
     }
 
-    /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nModeIndex].pfnStartMode);
+    /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nModeIndex].pfnStartID);
     if (_bCanInterrupt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x853);
       exit(-1);
@@ -1592,7 +1592,7 @@ void __fastcall StartModeID(::SGAMEDATA * pGame, ::UNIT * pUnit, D2SkillStrc * p
       D2Common::Units::SetCurrentSkill(pUnit, pSkill);
     }
 
-    gaPlayerModeMoveFuncs[nModeIndex].pfnStartMode(pGame, pUnit, nModeIndex, pTargetUnit);
+    gaPlayerModeMoveFuncs[nModeIndex].pfnStartID(pGame, pUnit, nModeIndex, pTargetUnit);
 }
 
 // 1.14d mac: 001fe71b
@@ -1785,13 +1785,13 @@ void __fastcall PlrModesDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIn
           }
         }
 
-        bBadPtr = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[1].pfnMoveToLocation);
+        bBadPtr = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[1].pfnStartXY);
         if (bBadPtr) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x812);
           exit(-1);
         }
 
-        gaPlayerModeMoveFuncs[1].pfnMoveToLocation(pGame, pUnit, 1, 0, 0);
+        gaPlayerModeMoveFuncs[1].pfnStartXY(pGame, pUnit, 1, 0, 0);
         return;
       }
     }
@@ -1926,13 +1926,13 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
           return;
         }
 
-        /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[4].pfnMoveToLocation);
+        /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[4].pfnStartXY);
         if (bBadPtr) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x812);
           exit(-1);
         }
 
-        gaPlayerModeMoveFuncs[4].pfnMoveToLocation(pGame, pUnit, 4, -1, 0);
+        gaPlayerModeMoveFuncs[4].pfnStartXY(pGame, pUnit, 4, -1, 0);
         return;
       }
     }

@@ -2415,7 +2415,7 @@
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
         "MatchesRepairType",
-        "GetItemDataType",
+        "ITEMSGetType",
         "ITEMSIsA"
       ],
       "usedTypes": [

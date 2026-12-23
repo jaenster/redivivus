@@ -637,8 +637,8 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = tObj.Get();
-    tOp.pAttacker = pUnit;
+    tOp.sArg.hObject = tObj.Get();
+    tOp.hPlayer = pUnit;
     tOp.pSeed = &tObj.Get()->sSeed;
     tOp.nObjectClassId = UnitGetClass(tObj.Get());
     pQuest->bIsNotIntroduction = 1;

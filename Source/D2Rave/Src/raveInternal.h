@@ -30,7 +30,7 @@
 #ifndef D2_DEFINED_D2GfxSettingsStrc
 #define D2_DEFINED_D2GfxSettingsStrc
 struct D2GfxSettingsStrc {
-    /* 0x00 */ int32_t bPerspectiveEnabled;
+    /* 0x00 */ int32_t fPerspective;
     /* 0x04 */ int32_t bPerspectiveCapable;
     /* 0x08 */ int32_t bLowQuality;
     /* 0x0C */ int nGamma;

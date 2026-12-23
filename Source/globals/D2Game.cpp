@@ -277,7 +277,7 @@ namespace D2Game::Objects::ObjectsMode {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-D2ShrinesTableEntryStrc OBJECTSHRINEFUNCTION[24] = {
+D2ShrinesTableEntryStrc sgcptShrineChart[24] = {
     {
         /* .fpShrineHandler = */ nullptr,
         /* .eStat = */ (eD2UnitStat)-1,
@@ -398,7 +398,7 @@ D2ShrinesTableEntryStrc OBJECTSHRINEFUNCTION[24] = {
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ UNIT_STATE_NONE
     }
-}; D2_GLOBAL_GUARD(OBJECTSHRINEFUNCTION, "D2Game::Objects::ObjectsMode::OBJECTSHRINEFUNCTION");
+}; D2_GLOBAL_GUARD(sgcptShrineChart, "D2Game::Objects::ObjectsMode::sgcptShrineChart");
 
 } // namespace D2Game::Objects::ObjectsMode
 

@@ -463,7 +463,7 @@
         "ItemDecideDrops",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetLevel",
         "GetBossNo2",
         "CheckMonsterType",

@@ -77,7 +77,7 @@ void WildernessScope::Enter(int32_t eLevel, int32_t nSpawnMasks) {
         return;
     }
     // InitLevel hands a level of another act to WarpToAct, which only tells the client to load it.
-    if ((int32_t)D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)eLevel) != (int32_t)Clients::GetAct(m_pClient)) {
+    if ((int32_t)D2Common::Drlg::DrlgGetActNum((eD2LevelId)eLevel) != (int32_t)Clients::GetAct(m_pClient)) {
         return;
     }
     POINT tHome;
@@ -151,7 +151,7 @@ ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t 
     if (!pRegion || !pRegion->nCounter) {
         return nullptr;
     }
-    const uint8_t nAct = (uint8_t)D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)eLevel);
+    const uint8_t nAct = (uint8_t)D2Common::Drlg::DrlgGetActNum((eD2LevelId)eLevel);
     D2Game::GAME::Level::EnsureDrlgActLoaded(pGame, (char)nAct);
     if (!pGame->pAct[nAct]) {
         return nullptr;
@@ -313,7 +313,7 @@ PopulateScope::~PopulateScope() {
     }
 }
 
-NoBattleNetScope::NoBattleNetScope() : m_pSaved(BattleNetServerService), m_bSavedIsBnet(IsBattleNetServer) {
+NoBattleNetScope::NoBattleNetScope() : m_pSaved(pEventCallbackTable), m_bSavedIsBnet(IsBattleNetServer) {
     D2Game::GAME::Server::InitAsBnetServer(nullptr);
 }
 
@@ -586,7 +586,7 @@ void __fastcall StubSystemInfo(D2BNetSystemInfoStrc * pInfo) {
 
 }  // namespace
 
-SystemMsgScope::SystemMsgScope() : m_pSaved(BattleNetServerService), m_bSavedIsBnet(IsBattleNetServer) {
+SystemMsgScope::SystemMsgScope() : m_pSaved(pEventCallbackTable), m_bSavedIsBnet(IsBattleNetServer) {
     m_aTable.assign(sizeof(D2BattleNetEventCallbackTable), 0);
     if (m_pSaved) {
         memcpy(m_aTable.data(), m_pSaved, sizeof(D2BattleNetEventCallbackTable));
@@ -602,7 +602,7 @@ SystemMsgScope::SystemMsgScope() : m_pSaved(BattleNetServerService), m_bSavedIsB
 }
 
 SystemMsgScope::~SystemMsgScope() {
-    BattleNetServerService = m_pSaved;
+    pEventCallbackTable = m_pSaved;
     IsBattleNetServer = m_bSavedIsBnet;
 }
 
@@ -654,7 +654,7 @@ ROOM * SpawnRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY
         }
         return pRoom;
     }
-    const uint8_t nAct = (uint8_t)D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)eLevel);
+    const uint8_t nAct = (uint8_t)D2Common::Drlg::DrlgGetActNum((eD2LevelId)eLevel);
     D2Game::GAME::Level::EnsureDrlgActLoaded(pGame, (char)nAct);
     if (nAct >= 5 || !pGame->pAct[nAct]) {
         return nullptr;

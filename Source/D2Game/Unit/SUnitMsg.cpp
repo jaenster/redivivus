@@ -257,8 +257,8 @@ void __fastcall PlayerStatsLevelUp(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       PlayerBroadcastPartyInfo(pGame, pUnit);
       ITEMS::ItemMode::RecalcAllEquippedStats(pGame, pUnit);
       ITEMS::ItemMode::UpdatePlayerItemState(pGame, pUnit, 1);
-      if (BattleNetServerService && BattleNetServerService->fpUpdateGameInformation) {
-        BattleNetServerService->fpUpdateGameInformation(pGame->nServerToken, D2Common::Units::GetPlayerName(pUnit), nClassId, nLevel);
+      if (pEventCallbackTable && pEventCallbackTable->fpUpdateGameInformation) {
+        pEventCallbackTable->fpUpdateGameInformation(pGame->nServerToken, D2Common::Units::GetPlayerName(pUnit), nClassId, nLevel);
       }
     }
 }

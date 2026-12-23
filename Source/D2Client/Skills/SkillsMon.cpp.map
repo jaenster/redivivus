@@ -52,7 +52,7 @@
         "InitAnimMode",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "CreateMissileAtXY",

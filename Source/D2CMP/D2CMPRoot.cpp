@@ -22,15 +22,15 @@ namespace D2CMP {
 // 1.14d mac: 00134c52
 void __fastcall SpriteCacheLRUFreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
     D2TileLibraryEntryStrc* pCacheData = (D2TileLibraryEntryStrc*)pEntry->pUserData;
-    if (gpfnSpriteCacheFreeEntry) {
+    if (sgpfnHardwareFreeCallback) {
       BOOL bBadPtr;
-      bBadPtr = IsBadCodePtr((FARPROC)gpfnSpriteCacheFreeEntry);
+      bBadPtr = IsBadCodePtr((FARPROC)sgpfnHardwareFreeCallback);
       if (bBadPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
         exit(-1);
       }
 
-      (*gpfnSpriteCacheFreeEntry)(pCacheData);
+      (*sgpfnHardwareFreeCallback)(pCacheData);
     }
 
     pCacheData->ptCompArray = 0;

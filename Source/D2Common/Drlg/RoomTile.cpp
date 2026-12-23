@@ -180,7 +180,7 @@ static void __stdcall sCreatesPresets(D2DrlgTileDataStrc * pTileData, int nWorld
         return;
       }
 
-      bRightWall = pTileData->nTileType == 9;
+      bRightWall = pTileData->eTileType == 9;
     } else {
       bRightWall = nTileType == 9;
     }
@@ -314,7 +314,7 @@ D2DrlgTileDataStrc * __fastcall CreateWallTileData(DRLG_ROOM * pRoomEx, D2DrlgTi
 
     sWorldToTileScreenPos(pTileData, pRoomEx, nPosX, nPosY);
     pTileData->pTileLibraryEntry = pTileLibEntry;
-    pTileData->nTileType = nTileType;
+    pTileData->eTileType = nTileType;
     pTileData->nFlags = 0;
     pTileData->nTransitionFlags = 0;
     pTileData->nAlphaStart = 0xff;
@@ -336,7 +336,7 @@ D2DrlgTileDataStrc * __fastcall CreateWallTileData(DRLG_ROOM * pRoomEx, D2DrlgTi
 // 1.14d mac: 00161903
 void __fastcall FillTileData(DRLG_ROOM * pRoomEx, D2DrlgTileDataStrc * pTileData, int nPosX, int nPosY, uint32_t nGridFlags, D2TileLibraryEntryStrc * pTileLibEntry) {
     pTileData->pTileLibraryEntry = pTileLibEntry;
-    pTileData->nTileType = 0;
+    pTileData->eTileType = 0;
     pTileData->nFlags = 0;
     pTileData->nTransitionFlags = 0;
     pTileData->nAlphaStart = 0xff;
@@ -384,7 +384,7 @@ D2DrlgTileDataStrc * __fastcall CreateShadowTileData(DRLG_ROOM * pRoomEx, D2Drlg
     pTileData->nAlphaEnd = 0xff;
     pTileData->nCurrentAlpha = 0xff;
     pTileData->pTileLibraryEntry = pTileLibEntry;
-    pTileData->nTileType = 0xd;
+    pTileData->eTileType = 0xd;
     pTileData->nFlags = 0;
     pTileData->nTransitionFlags = 0;
     sSetWallTileFlags(pRoomEx, pTileData, nGridFlags, 0xd, nPosX, nPosY);
@@ -593,7 +593,7 @@ static D2DrlgTileDataStrc * __stdcall sFindTileAtPosition(DRLG_ROOM * pRoomEx, i
 
       for (; pTileData; pTileData = pTileData->pNext) {
         if (pRoomEx->sCoords.WorldPosition.x + pTileData->nPosX == nX && pRoomEx->sCoords.WorldPosition.y + pTileData->nPosY == nY) {
-          if (pTileData->nTileType != 4 && (pTileData->nTileType == 0xd || !(nFlags & 0x8000000U))) {
+          if (pTileData->eTileType != 4 && (pTileData->eTileType == 0xd || !(nFlags & 0x8000000U))) {
             if (!(pTileData->nFlags & 0x1c000U) || (((uint32_t)pTileData->nFlags >> 0xe) & 7) - 1 == ((nFlags >> 0x12) & 3)) {
               return pTileData;
             }
@@ -765,8 +765,8 @@ static void __stdcall sUpdateTileType(D2DrlgTileDataStrc * pTileData, DRLG_ROOM 
     int nNewTileType;
     const int nRemapIndex = gnRoomTileMappingByTypeAndLayer[nTileLayer];
     if (pTileData->nFlags & 1U) {
-      if (DRLGROOMTILE_IsDoorWallType(pTileData->nTileType)) {
-        sSetWallTileFlags(pRoomExStrc, pTileData, nGridFlags, pTileData->nTileType, nPosX, nPosY);
+      if (DRLGROOMTILE_IsDoorWallType(pTileData->eTileType)) {
+        sSetWallTileFlags(pRoomExStrc, pTileData, nGridFlags, pTileData->eTileType, nPosX, nPosY);
       }
 
       return;
@@ -776,7 +776,7 @@ static void __stdcall sUpdateTileType(D2DrlgTileDataStrc * pTileData, DRLG_ROOM 
     if (!(nGridFlags & 0x80)) {
       int bRemap = 0;
       if (!DRLGROOMTILE_IsDoorWallType(nTileLayer)) {
-        if (DRLGROOMTILE_IsDoorWallType(pTileData->nTileType) && (nPosX - pNeighborRoom->sCoords.WorldPosition.x == 0 || nPosY - pNeighborRoom->sCoords.WorldPosition.y == 0)) {
+        if (DRLGROOMTILE_IsDoorWallType(pTileData->eTileType) && (nPosX - pNeighborRoom->sCoords.WorldPosition.x == 0 || nPosY - pNeighborRoom->sCoords.WorldPosition.y == 0)) {
           return;
         }
 
@@ -784,13 +784,13 @@ static void __stdcall sUpdateTileType(D2DrlgTileDataStrc * pTileData, DRLG_ROOM 
       }
 
       if (bRemap || nPosX - pRoomExStrc->sCoords.WorldPosition.x != 0 && nPosY - pRoomExStrc->sCoords.WorldPosition.y != 0) {
-        const bool bNormalWallOrFloor = pTileData->nTileType <= 7;
+        const bool bNormalWallOrFloor = pTileData->eTileType <= 7;
         if (nRemapIndex < 0 || !bNormalWallOrFloor) {
           if (nRemapIndex != -1) {
             return;
           }
         } else {
-          nNewTileType = gnRoomTileMappingTransitionByType[nRemapIndex * 7 + pTileData->nTileType];
+          nNewTileType = gnRoomTileMappingTransitionByType[nRemapIndex * 7 + pTileData->eTileType];
           goto tile_type_chosen;
         }
       }
@@ -799,7 +799,7 @@ static void __stdcall sUpdateTileType(D2DrlgTileDataStrc * pTileData, DRLG_ROOM 
     nNewTileType = nTileLayer;
 
 tile_type_chosen:
-    if (pTileData->nTileType != 3) {
+    if (pTileData->eTileType != 3) {
       if (nNewTileType == 3) {
         pTileData->nFlags |= 0xc008;
         Collision::TileLibraryUpdateCollision(pNeighborRoom->pRoom, pTileData, nullptr);
@@ -822,10 +822,10 @@ tile_type_chosen:
       Collision::TileLibraryUpdateCollision(pNeighborRoom->pRoom, pTileData->pNext, nullptr);
     }
 
-    const int bBlankFloor = pTileData->nTileType == 0 && D2CMP::DUNGEON::Dungeon::GetIndex(pTileData->pTileLibraryEntry) == 0x1e && D2CMP::DUNGEON::Dungeon::GetSubIndex(pTileData->pTileLibraryEntry) == 0;
-    if (nNewTileType != pTileData->nTileType || bBlankFloor) {
+    const int bBlankFloor = pTileData->eTileType == 0 && D2CMP::DUNGEON::Dungeon::GetIndex(pTileData->pTileLibraryEntry) == 0x1e && D2CMP::DUNGEON::Dungeon::GetSubIndex(pTileData->pTileLibraryEntry) == 0;
+    if (nNewTileType != pTileData->eTileType || bBlankFloor) {
       D2TileLibraryEntryStrc* pEntry = FindHTile(pNeighborRoom, nNewTileType, nGridFlags);
-      pTileData->nTileType = nNewTileType;
+      pTileData->eTileType = nNewTileType;
       if (pEntry != pTileData->pTileLibraryEntry && pNeighborRoom->pRoom) {
         Collision::TileLibraryUpdateCollision(pNeighborRoom->pRoom, pTileData, pEntry);
       }
@@ -833,7 +833,7 @@ tile_type_chosen:
       pTileData->pTileLibraryEntry = pEntry;
     }
 
-    sSetWallTileFlags(pRoomExStrc, pTileData, nGridFlags, pTileData->nTileType, nPosX, nPosY);
+    sSetWallTileFlags(pRoomExStrc, pTileData, nGridFlags, pTileData->eTileType, nPosX, nPosY);
 }
 
 // Searches near rooms for an existing tile at position nX. If found, updates the tile type via sUpdateTileType. If not found, creates a new tile via sAddTileData.

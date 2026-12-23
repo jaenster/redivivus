@@ -2702,7 +2702,7 @@ int32_t __stdcall GetTxtSetItemsSetIndex(UNIT * pUnit) {
 }
 
 // 1.14d mac: 0016ff60
-eD2ItemTypes __stdcall GetItemDataType(UNIT * pItem) {
+eD2ItemTypes __stdcall ITEMSGetType(UNIT * pItem) {
     if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
       exit(-1);
@@ -2934,7 +2934,7 @@ int32_t __stdcall GetTxtItemTypesThrowable(UNIT * pUnit) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->throwable;
@@ -2949,7 +2949,7 @@ int32_t __stdcall GetTxtItemTypesBeltable(UNIT * pUnit) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->beltable;
@@ -2996,7 +2996,7 @@ int32_t __stdcall GetTxtItemTypesStaffmods(UNIT * pUnit) {
       return CLASS_COUNT;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return pItemTypesTxt->staffmods;
@@ -3017,7 +3017,7 @@ static inline uint8_t GetGemSocketsInline(int nClassId) {
 // 1.14d mac: 00174179
 uint8_t __stdcall GetMaxSockCount(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      eD2ItemTypes eItemType = GetItemDataType(pUnit);
+      eD2ItemTypes eItemType = ITEMSGetType(pUnit);
       D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
       if (!pItemTypesTxt) {
         return 0;
@@ -3252,7 +3252,7 @@ int32_t __stdcall ItemTypesCheckClass(UNIT * pUnit) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)((uint8_t)pItemTypesTxt->_class < 7);
@@ -3268,7 +3268,7 @@ eD2PlayerClassIDDWORD __stdcall ItemTypesGetClass(UNIT * pUnit) {
       return CLASS_COUNT;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (!pItemTypesTxt) {
       return CLASS_COUNT;
@@ -3444,7 +3444,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_25(UNIT * p) {
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 0017533c
 BOOL __stdcall IsValidImbumeItem(UNIT * pUnit) {
-    if (GetItemDataType(pUnit) != ITEMTYPE_GOLD && !CheckItemFlagInline(pUnit, ITEM_FLAG_MONSTER)) {
+    if (ITEMSGetType(pUnit) != ITEMTYPE_GOLD && !CheckItemFlagInline(pUnit, ITEM_FLAG_MONSTER)) {
       const int nClassId = UnitGetClass(pUnit);
       if (!GetBitFieldAnd0x01(nClassId)) {
         return 0;
@@ -3477,8 +3477,8 @@ BOOL __stdcall IsValidImbumeItem(UNIT * pUnit) {
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 00175463
 BOOL __stdcall CheckIfItemCanBeNamed(UNIT * pUnit) {
-    if (GetItemDataType(pUnit) != ITEMTYPE_GOLD && !CheckItemFlagInline(pUnit, ITEM_FLAG_MONSTER)) {
-      if (GetItemDataType(pUnit) != ITEMTYPE_PlayerBodyPart && GetItemDataType(pUnit) != ITEMTYPE_BowQuiver && GetItemDataType(pUnit) != ITEMTYPE_CrossbowQuiver && !CheckItemFlag(pUnit, ITEM_FLAG_BROKEN, 0x12f7, ".\\ITEMS\\Items.cpp") && !(GetItemDataD2ItemFlag(pUnit) & ITEM_FLAG_PLAYERNAME) && !sGetCompactSaveFlag(pUnit)) {
+    if (ITEMSGetType(pUnit) != ITEMTYPE_GOLD && !CheckItemFlagInline(pUnit, ITEM_FLAG_MONSTER)) {
+      if (ITEMSGetType(pUnit) != ITEMTYPE_PlayerBodyPart && ITEMSGetType(pUnit) != ITEMTYPE_BowQuiver && ITEMSGetType(pUnit) != ITEMTYPE_CrossbowQuiver && !CheckItemFlag(pUnit, ITEM_FLAG_BROKEN, 0x12f7, ".\\ITEMS\\Items.cpp") && !(GetItemDataD2ItemFlag(pUnit) & ITEM_FLAG_PLAYERNAME) && !sGetCompactSaveFlag(pUnit)) {
         D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pUnit));
         return pItemsTxt->bNameable != 0;
       }
@@ -3491,7 +3491,7 @@ BOOL __stdcall CheckIfItemCanBeNamed(UNIT * pUnit) {
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 0017556b
 BOOL __stdcall CheckIfItemCanHaveSockets(UNIT * pUnit) {
-    if (GetItemDataType(pUnit) != ITEMTYPE_GOLD && !CheckItemFlagInline(pUnit, ITEM_FLAG_MONSTER)) {
+    if (ITEMSGetType(pUnit) != ITEMTYPE_GOLD && !CheckItemFlagInline(pUnit, ITEM_FLAG_MONSTER)) {
       D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pUnit));
       if ((!pItemsTxt->bQuest || GetItemsTxtCode(pUnit) == 0x2067656c) && !CheckItemFlagInline(pUnit, ITEM_FLAG_BROKEN) && !sHasSocketedItems(pUnit) && !CheckItemFlag(pUnit, ITEM_FLAG_SOCKETED, 0x132b, ".\\ITEMS\\Items.cpp") && GetMaxSockCount(pUnit)) {
         return (char)GetSocketsCount(pUnit) == '\0';
@@ -4589,7 +4589,7 @@ int32_t __stdcall LoadFromSaveData(UNIT * pUnit, uint8_t * pSaveData, size_t nSi
 // Returns 1 if pUnit (item) is replenishable (throwable, stackable, non-ethereal, and its ItemTypesTxt entry has the repair flag set). Returns 0 for non-item units or items that fail any condition. Halts on null pUnit.
 // 1.14d mac: 0016ffad
 static BOOL sIsReplenishable(UNIT * pUnit) {
-    D2ItemTypesTxt* pItemTypesTxt = ItemTypes_GetLineInline(GetItemDataType(pUnit));
+    D2ItemTypesTxt* pItemTypesTxt = ItemTypes_GetLineInline(ITEMSGetType(pUnit));
     if (!pItemTypesTxt || !pItemTypesTxt->repair) {
       return 0;
     }
@@ -4616,7 +4616,7 @@ uint32_t __stdcall CanBeRepaired(UNIT * pUnit) {
       return 1;
     }
 
-    D2ItemTypesTxt* pItemTypesTxt = GetLine(GetItemDataType(pUnit));
+    D2ItemTypesTxt* pItemTypesTxt = GetLine(ITEMSGetType(pUnit));
     if (!pItemTypesTxt || !pItemTypesTxt->repair) {
       return 0;
     }
@@ -4634,7 +4634,7 @@ int32_t __stdcall GetTxtItemTypesShoots(UNIT * pUnit) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (int)pItemTypesTxt->shoots;
@@ -4649,7 +4649,7 @@ int32_t __stdcall GetTxtItemTypesQuiver(UNIT * pUnit) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (int)pItemTypesTxt->quiver;
@@ -4664,7 +4664,7 @@ uint32_t __stdcall GetTxtItemTypesAutostack(UNIT * pUnit) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->autostack;
@@ -4679,7 +4679,7 @@ uint32_t __stdcall GetTxtItemTypesReload(UNIT * pUnit) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->reload;
@@ -4694,7 +4694,7 @@ uint32_t __stdcall GetTxtItemTypesReequip(UNIT * pUnit) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->reequip;
@@ -4709,7 +4709,7 @@ uint8_t __stdcall GetTxtItemTypesStorepage(UNIT * pUnit) {
       return 0xff;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (!pItemTypesTxt) {
       return 0xff;
@@ -4729,7 +4729,7 @@ uint8_t __stdcall GetTxtItemTypesVarinvgfx(UNIT * pUnit) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return pItemTypesTxt->varinvgfx;
@@ -4747,7 +4747,7 @@ D2Row_char_32 * __stdcall GetTxtItemTypesInvgfx(UNIT * pUnit, uint32_t nGfxIndex
       return (D2Row_char_32*)(char (*)[32])gpszItemNoInvGfx;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return pItemTypesTxt->invgfx + min(max((int)nGfxIndex, 0), (uint8_t)pItemTypesTxt->varinvgfx - 1); // steer-ok: windef.h min/max macros
@@ -4762,7 +4762,7 @@ uint32_t __stdcall GetTxtItemTypesRare(UNIT * pUnit) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)(uint8_t)pItemTypesTxt->rare;
@@ -4777,7 +4777,7 @@ uint32_t __stdcall GetTxtItemTypesMagic(UNIT * pUnit) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)(uint8_t)pItemTypesTxt->magic;
@@ -4792,7 +4792,7 @@ uint32_t __stdcall GetTxtItemTypesNormal(UNIT * pUnit) {
       return 1;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->normal;
@@ -4810,7 +4810,7 @@ void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(UNIT * pUnit, EINVBODYLOC * nB
       return;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (!pItemTypesTxt) {
       *nBodyLoc1 = INVBODYLOC_NONE;
@@ -4930,7 +4930,7 @@ BOOL __stdcall CheckEquipRequirements(UNIT * pUnit, UNIT * pCharUnit, int32_t bI
     }
 
     if (bStrOk && bDexOk && bLevelOk && bIdentified) {
-      if (GetItemDataType(pUnit) == ITEMTYPE_BOOK && Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0) <= 0) {
+      if (ITEMSGetType(pUnit) == ITEMTYPE_BOOK && Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0) <= 0) {
         return 0;
       }
 
@@ -5384,7 +5384,7 @@ uint32_t __stdcall GetRequiredBodyType(UNIT * pItem) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pItem);
+    eD2ItemTypes eItemType = ITEMSGetType(pItem);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->body;

@@ -236,12 +236,12 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * errInfo) {
 
       case OOG_ERROR_CHAR_NAME_DIALOG_2:
         Fog::File::CONTAINER_InitializeBuffer(awszCharName, 2, 0x200, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      if (!errInfo->pCustomData) {
+      if (!errInfo->parm) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
         exit(-1);
       }
 
-      D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, (char*)errInfo->pCustomData, _countof(awszCharName));
+      D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, (char*)errInfo->parm, _countof(awszCharName));
       D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147f), _countof(awszTitle));
       D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(errInfo->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), _countof(awszBody));
       D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString(0x1451), _countof(awszFooter));
@@ -365,7 +365,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * errInfo) {
       nPopupType = 1;
       break;
       case OOG_ERROR_CUSTOM_MESSAGE:
-        D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszBody, (char*)errInfo->pCustomData, 0x200);
+        D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszBody, (char*)errInfo->parm, 0x200);
       D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147c), _countof(awszTitle));
       MainMenus::UIMenuCreatePopupWithContent(awszTitle, awszBody, MainMenus::UIMenuMainMenuAgain);
       return 0;
@@ -401,13 +401,13 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * errInfo) {
 static void __fastcall ShowOogErrorDialogForEnterEmail(eOogErrorCode eErrorCode, void * pCustomData) {
     D2OogErrorDataStrc sErrorData;
     sErrorData.eErrorCode = eErrorCode;
-    sErrorData.pCustomData = pCustomData;
+    sErrorData.parm = pCustomData;
     ShowOogErrorDialog(&sErrorData);
 }
 
 uint32_t __stdcall ConnectToBattleNet() {
     // Static local variables (originally global data)
-    static uint32_t gnBNetConnectInProgress; D2_STATIC_GUARD_BSS(gnBNetConnectInProgress, "D2Launch::Launcher::ConnectToBattleNet::gnBNetConnectInProgress");
+    static uint32_t sgfConnecting; D2_STATIC_GUARD_BSS(sgfConnecting, "D2Launch::Launcher::ConnectToBattleNet::sgfConnecting");
 
     uint32_t nErrorResult;
     int nResult;
@@ -419,21 +419,21 @@ uint32_t __stdcall ConnectToBattleNet() {
     if (!gpBNetCallbacks) {
       return 0;
     }
-    if (gnBNetConnectInProgress) {
+    if (sgfConnecting) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x128);
       exit(-1);
     }
 
-    gnBNetConnectInProgress = 1;
+    sgfConnecting = 1;
     nCharacterSelectionIndex = 1;
     MainMenus::ClearPatchDownloadFlag();
     /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA("------------------\nConnect to Battle.net\n------------------\n");
     D2MCPClient::McpConnect::FreeMCP();
     BOOL bDisconnected = gpBNetCallbacks->pfnDisconnect();
     if (!bDisconnected) {
-      gnBNetConnectInProgress = 0;
+      sgfConnecting = 0;
       sOogError.eErrorCode = 0;
-      sOogError.pCustomData = 0;
+      sOogError.parm = 0;
       nErrorResult = ShowOogErrorDialog(&sOogError);
       return nErrorResult;
     }
@@ -445,7 +445,7 @@ uint32_t __stdcall ConnectToBattleNet() {
       gnBNetBusyFlag = 1;
       MainMenus::FormsFreeListJmp();
       gpBNetCallbacks->pfnDisconnect();
-      gnBNetConnectInProgress = 0;
+      sgfConnecting = 0;
       return 0;
     }
 
@@ -456,14 +456,14 @@ uint32_t __stdcall ConnectToBattleNet() {
       bDisconnected = MainMenus::GetPatchDownloadFlag();
       if (bDisconnected || (nResult = gpBNetCallbacks->pfnGetDownloadProgress() , nResult != 0x65)) {
         gpBNetCallbacks->pfnDisconnect();
-        gnBNetConnectInProgress = 0;
+        sgfConnecting = 0;
         MainMenus::UIMenuMainMenu();
         return 0;
       }
 
-      sOogError.pCustomData = 0;
-      nResult = gpBNetCallbacks->pfnApplyPrepatch((int*)&sOogError.pCustomData);
-      if (sOogError.pCustomData) {
+      sOogError.parm = 0;
+      nResult = gpBNetCallbacks->pfnApplyPrepatch((int*)&sOogError.parm);
+      if (sOogError.parm) {
         bSkipToOpen = 0;
         if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET_OPEN_Unsure) {
           bSkipToOpen = 1;
@@ -473,7 +473,7 @@ uint32_t __stdcall ConnectToBattleNet() {
 #if D2_OS_MAC
         // 1.14d mac: 002ba6f5 asks the window to close instead of ending the process
         gpBNetCallbacks->pfnDisconnect();
-        gnBNetConnectInProgress = 0;
+        sgfConnecting = 0;
         pGatewayAccess = (D2BNetGatewayAccessStr*)gpBNetCallbacks->pfnBnetLoadAndReturn();
         Bnclient::BNGatewayAccess::SaveAndUnload(pGatewayAccess);
         PostMessage(D2gfx::D2GFX::GetHwnd(), 0x10, 0, 0);
@@ -481,7 +481,7 @@ uint32_t __stdcall ConnectToBattleNet() {
 #else
         D2Win::D2GFX::ShutdownSpriteCacheAndWindow();
         gpBNetCallbacks->pfnDisconnect();
-        gnBNetConnectInProgress = 0;
+        sgfConnecting = 0;
         pGatewayAccess = (D2BNetGatewayAccessStr*)gpBNetCallbacks->pfnBnetLoadAndReturn();
         Bnclient::BNGatewayAccess::SaveAndUnload(pGatewayAccess);
         TerminateProcess(GetCurrentProcess(), 0);
@@ -489,9 +489,9 @@ uint32_t __stdcall ConnectToBattleNet() {
 #endif
       }
       if (!nResult) {
-        gnBNetConnectInProgress = 0;
+        sgfConnecting = 0;
         sOogErrorPrepatchFail.eErrorCode = OOG_ERROR_CONNECT_18;
-        sOogErrorPrepatchFail.pCustomData = 0;
+        sOogErrorPrepatchFail.parm = 0;
         nErrorResult = ShowOogErrorDialog(&sOogErrorPrepatchFail);
         return nErrorResult;
       }
@@ -499,7 +499,7 @@ uint32_t __stdcall ConnectToBattleNet() {
 
     MainMenus::FormsFreeListJmp();
     gpBNetCallbacks->pfnGetStateAndClear((intptr_t*)&sBNetConnectState);
-    gnBNetConnectInProgress = 0;
+    sgfConnecting = 0;
     if (sBNetConnectState.eErrorCode) {
       nErrorResult = ShowOogErrorDialog(&sBNetConnectState);
       return nErrorResult;
@@ -634,7 +634,7 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     }
 
     sConnectTimeoutError.eErrorCode = OOG_ERROR_CONNECT_18;
-    sConnectTimeoutError.pCustomData = 0;
+    sConnectTimeoutError.parm = 0;
     ShowOogErrorDialog(&sConnectTimeoutError);
     return 0;
 }

@@ -1708,7 +1708,7 @@ void __stdcall DrawBottomPanel() {
     D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
     ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 8);
     if (pItem) {
-      if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_Belt) {
+      if (D2Common::ITEMS::Items::ITEMSGetType(pItem) == ITEMTYPE_Belt) {
         nBeltState = D2Common::Units::GetBeltType(pItem);
         if (nBeltState >= 0) {
           gnBeltPanelState = nBeltState;

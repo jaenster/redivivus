@@ -67,8 +67,8 @@ struct Stash {
         D2ObjectOperateFnArg tArg;
         memset(&tArg, 0, sizeof(tArg));
         tArg.sArg.pGame = Town().pGame;
-        tArg.sArg.pVictim = pStash;
-        tArg.pAttacker = pPlayer;
+        tArg.sArg.hObject = pStash;
+        tArg.hPlayer = pPlayer;
         tArg.nObjectClassId = 0x10b;
         Trade::OperateFuncOpenStash(&tArg);
     }

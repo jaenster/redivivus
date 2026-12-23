@@ -971,14 +971,14 @@ struct D2ObjectInitFnArg {
 #define D2_DEFINED_D2ObjectModeArg
 struct D2ObjectModeArg {
     /* 0x00 */ struct SGAMEDATA * pGame;
-    /* 0x04 */ struct UNIT * pVictim;
+    /* 0x04 */ struct UNIT * hObject;
 };
 #endif // D2_DEFINED_D2ObjectModeArg
 #ifndef D2_DEFINED_D2ObjectOperateFnArg
 #define D2_DEFINED_D2ObjectOperateFnArg
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectOperateFnArg {
     /* 0x00 */ D2ObjectModeArg sArg;
-    /* 0x08 */ struct UNIT * pAttacker;
+    /* 0x08 */ struct UNIT * hPlayer;
     /* 0x0C */ struct D2SeedStrc * pSeed;
     /* 0x10 */ int nObjectClassId;
 }; D2_PACKED_END
@@ -1077,7 +1077,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x175 */ bool Sync;
     /* 0x176 */ uint8_t field_0x176;
     /* 0x177 */ uint8_t field_0x177;
-    /* 0x178 */ int Parm[8]; // Objects.txt Parm0..Parm7; the bin field table (TXT loader 00640965..) stores Parm0 at +0x178, Parm7 at +0x194; +0x176/+0x177 are padding after Sync
+    /* 0x178 */ int Param[8]; // Objects.txt Parm0..Parm7; the bin field table (TXT loader 00640965..) stores Parm0 at +0x178, Parm7 at +0x194; +0x176/+0x177 are padding after Sync
     /* 0x198 */ char nTgtFX;
     /* 0x199 */ char nTgtFY;
     /* 0x19A */ char nTgtBX;
@@ -2555,7 +2555,7 @@ struct D2UnitFindArgStrc {
 #ifndef D2_DEFINED_D2UnitNodeStrc
 #define D2_DEFINED_D2UnitNodeStrc
 struct D2UnitNodeStrc {
-    /* 0x00 */ struct UNIT * pUnit;
+    /* 0x00 */ struct UNIT * hUnit;
     /* 0x04 */ struct D2NodeUnkownStrc * pUnknown;
     /* 0x08 */ struct D2UnitNodeStrc * pPrev;
     /* 0x0C */ struct D2UnitNodeStrc * pNext;

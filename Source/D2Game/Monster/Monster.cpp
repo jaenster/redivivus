@@ -452,7 +452,7 @@ void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int3
     ::UNIT* pUnit;
     ::SGAMEDATA* pGameSaved = pGame;
     int nTargetClassId = nAltMonClassId;
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (!pGame->pAct[neAct]) {
       return;
     }

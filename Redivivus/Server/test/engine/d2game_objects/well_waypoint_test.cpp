@@ -23,14 +23,14 @@ TEST_CASE("d2game objects: a well heals Parm1/256 of maximum life and mana and s
     REQUIRE(nClass >= 0);
     D2ObjectsTxt * pTxt = ObjTxt(nClass);
     // objects.txt well: Parm0 750 (refill frames), Parm1 128 (heal / 256), Parm2 1, Parm3 3 (life and mana).
-    CHECK(pTxt->Parm[1] == 128);
-    CHECK(pTxt->Parm[3] == 3);
+    CHECK(pTxt->Param[1] == 128);
+    CHECK(pTxt->Param[3] == 3);
     UnitScope tScope;
     UNIT * pWell = SpawnObject(tPlayer.pUnit, nClass);
     REQUIRE(pWell != nullptr);
     // InitFuncWell: charges = Parm2 * 2.
     const uint8_t nCharges = pWell->uTypeData.pUnitDataObject->nShrineId;
-    CHECK(nCharges == (uint8_t)(pTxt->Parm[2] * 2));
+    CHECK(nCharges == (uint8_t)(pTxt->Param[2] * 2));
 
     UNIT * p = tPlayer.pUnit;
     const uint32_t nMaxLife = (uint32_t)StatsEx::GetMaxLifeFromUnit(p);
@@ -39,8 +39,8 @@ TEST_CASE("d2game objects: a well heals Parm1/256 of maximum life and mana and s
     SetStat(p, UNITSTAT_mana, 0);
     Operate(p, pWell);
     // sObjmodeApplyWellHealing: current + (Parm1 * max >> 8), clamped to the maximum.
-    uint32_t nLife = (1 << 8) + ((uint32_t)pTxt->Parm[1] * nMaxLife >> 8);
-    uint32_t nMana = (uint32_t)pTxt->Parm[1] * nMaxMana >> 8;
+    uint32_t nLife = (1 << 8) + ((uint32_t)pTxt->Param[1] * nMaxLife >> 8);
+    uint32_t nMana = (uint32_t)pTxt->Param[1] * nMaxMana >> 8;
     CHECK((uint32_t)Stat(p, UNITSTAT_hitpoints) == (nLife < nMaxLife ? nLife : nMaxLife));
     CHECK((uint32_t)Stat(p, UNITSTAT_mana) == (nMana < nMaxMana ? nMana : nMaxMana));
     CHECK(pWell->uTypeData.pUnitDataObject->nShrineId == nCharges - 1);
@@ -62,7 +62,7 @@ TEST_CASE("d2game objects: a well heals Parm1/256 of maximum life and mana and s
         CHECK(Stat(p, UNITSTAT_hitpoints) == 1 << 8);
     }
     // The refill event (event 2 at Parm0 + 1 frames) brings the fill back up over time.
-    Tick(pTxt->Parm[0] + 2);
+    Tick(pTxt->Param[0] + 2);
     CHECK(pWell->uTypeData.pUnitDataObject->nShrineId > 0);
 }
 
@@ -164,7 +164,7 @@ TEST_CASE("d2game objects: an item given to an obelisk is used up and its bonus 
     d2game_items::FreeGround(pLoose);
 
     // nParam 3 with the item on the cursor: the item is destroyed, UI type 5, and the dispatch runs
-    // the gaObjectsModeFuncTable entry of items.txt bSubType. Entries 0-2 (mana) and 15-17 (life)
+    // the sgObeliskPowerup entry of items.txt bSubType. Entries 0-2 (mana) and 15-17 (life)
     // have a 100 threshold, so they always fire: current and maximum become max + flag * 256.
     UNIT * pGem = d2game_items::NewItem("gcv");
     REQUIRE(pGem != nullptr);

@@ -1796,7 +1796,7 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, ::UNIT * pUn
     UNIT_TYPE eUnitType;
     int32_t nLine;
     eD2LevelId eSrcLevelId = eLevel;
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     ROOM* pRoomDest = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[neAct], eSrcLevelId, 0xb, &nSpawnX, &nSpawnY, 3);
     ROOM* pSpawnRoom = pRoomDest;
     GAME::Server::SetSomeRoomFlags(pGame, pRoomDest);
@@ -1901,9 +1901,9 @@ BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom, i
           }
         }
 
-        bAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+        bAct = D2Common::Drlg::DrlgGetActNum(eLevel);
         eLevelIdLocal = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        eSrcAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelIdLocal);
+        eSrcAct = D2Common::Drlg::DrlgGetActNum(eLevelIdLocal);
         if (bAct != eSrcAct) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5c);
           exit(-1);
@@ -2544,7 +2544,7 @@ void __fastcall ForEachUnitBaalWave(::SGAMEDATA * pGame, D2BaalWaveParamStrc * p
       exit(-1);
     } else {
       int32_t nUnusedX;
-      if (!pEffect->fpFunction) {
+      if (!pEffect->pfnAreaAffect) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x10b9);
         exit(-1);
       }
@@ -2568,14 +2568,14 @@ void __fastcall ForEachUnitBaalWave(::SGAMEDATA * pGame, D2BaalWaveParamStrc * p
       D2Common::Units::UnitFinds::InitUnitFindData(pGame->pMemoryPool, &sParam, pRoom, pEffect->nX, pEffect->nY, nDistance, nullptr, &sSkillParam);
       sParam.nFlags = pEffect->nUnitFindFlags;
       D2Common::Units::UnitFinds::UnitFindCullRange(&sParam);
-      /* FARPROC lpfn for IsBadCodePtr */ _bIsBadCode = IsBadCodePtr((FARPROC)pEffect->fpFunction);
+      /* FARPROC lpfn for IsBadCodePtr */ _bIsBadCode = IsBadCodePtr((FARPROC)pEffect->pfnAreaAffect);
       if (_bIsBadCode) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x10db);
         exit(-1);
       }
 
       for (iUnit = 0; iUnit < sParam.nCountedUnits; iUnit++) {
-        pEffect->fpFunction(pGame, pEffect->pAttacker, sParam.phUnitsArray->aFoundUnitsList[iUnit], pEffect->nSkillLevel, pEffect->nCallbackArg);
+        pEffect->pfnAreaAffect(pGame, pEffect->pAttacker, sParam.phUnitsArray->aFoundUnitsList[iUnit], pEffect->nSkillLevel, pEffect->nCallbackArg);
       }
 
       D2Common::Units::UnitFinds::FreeUnitFindData(&sParam);
@@ -2593,7 +2593,7 @@ void __fastcall InitBaalWaveParams(::SGAMEDATA * pGame, int32_t nUnitFindFlags, 
     sBaalWaveParam.pAttacker = pUnit;
     sBaalWaveParam.eSkillId = eSkill;
     sBaalWaveParam.nSkillLevel = nSkillLevel;
-    sBaalWaveParam.fpFunction = pfnBaalWave;
+    sBaalWaveParam.pfnAreaAffect = pfnBaalWave;
     ForEachUnitBaalWave(pGame, &sBaalWaveParam);
 }
 
@@ -3552,7 +3552,7 @@ BOOL __fastcall SrvDoFuncShootArrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
     ::UNIT* pWeapon = PLAYER::Player::GetActiveWeaponForSkill(pUnit);
     if (pWeapon) {
       eD2ItemTypes eWeaponType;
-      eWeaponType = D2Common::ITEMS::Items::GetItemDataType(pWeapon);
+      eWeaponType = D2Common::ITEMS::Items::ITEMSGetType(pWeapon);
       if (eWeaponType == ITEMTYPE_MissilePotion) {
         return 0;
       }

@@ -550,13 +550,13 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       return 0;
     }
 
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker);
-    if ((D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits) == 1 || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed) == 1) && (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed) == 1 || ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20706976) || ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20747368))) {
-      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->hPlayer);
+    if ((D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits) == 1 || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed) == 1) && (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed) == 1 || ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x20706976) || ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x20747368))) {
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
       return 0;
     }
 
-    ::UNIT* pObject = pOperation->sArg.pVictim;
+    ::UNIT* pObject = pOperation->sArg.hObject;
     if (D2Common::Units::GetAnimModeInline(pObject) != eD2ObjectAnimMode_ns::Neutral) {
       return 0;
     }
@@ -567,13 +567,13 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       pQuestSpecific->nViperAmuletUpdateFlag = 2;
       pQuestSpecific->nViperAmuletDropCount = 0;
       pQuestSpecific->bTaintedSunStartedFailed = true;
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingViperAmulet);
-      ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)CountPlayersNeedingViperAmulet);
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
       int32_t nDropLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      pOperation->sArg.pVictim->dwDropItemCode = 0x20706976;
+      pOperation->sArg.hObject->dwDropItemCode = 0x20706976;
       int nDroppedItemCount = 0;
       for (int i = 0; i < pQuestSpecific->nViperAmuletDropCount; i++) {
-        ::UNIT* pItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nDropLevelId, nullptr, -1, 0);
+        ::UNIT* pItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, QUALITY_UNIQUE, &nDropLevelId, nullptr, -1, 0);
         if (pItem) {
           D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 1);
           nDroppedItemCount++;
@@ -583,7 +583,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       Objects::ObjectsMode::RollChestDrops(pOperation, QUALITY_MAGIC);
       int nGoldDrops = D2_SeedRoll(GetQuestControlSeed(pOperation->sArg.pGame)) % 5 + 5;
       for (int i = 0; i < nGoldDrops; i++) {
-        Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
+        Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x20646c67, QUALITY_NORMAL);
       }
 
       D2QuestDataStrc* pStaffQuest = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheHoradricStaff);
@@ -597,10 +597,10 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pObject);
     pQuestSpecific->pAltarRoom = pRoom;
     pQuestSpecific->nAltarLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, eD2ObjectAnimMode_ns::Operating);
+    D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, eD2ObjectAnimMode_ns::Operating);
     pQuestSpecific->nViperAmuletUpdateFlag = 2;
     pQuestSpecific->bViperAmuletInitialized = true;
-    pQuestSpecific->nViperAmuletUnitGUID = D2Common::Units::GetGUIDInline(pOperation->sArg.pVictim);
+    pQuestSpecific->nViperAmuletUnitGUID = D2Common::Units::GetGUIDInline(pOperation->sArg.hObject);
     pQuestSpecific->bTaintedSunStartedFailed = true;
     if (pQuestData->bIsNotIntroduction) {
       ::SGAMEDATA* pQuestGame = pQuestData->pGame;
@@ -616,7 +616,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     }
 
     pQuestSpecific->nViperAmuletDropCount = 0;
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingViperAmulet);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)CountPlayersNeedingViperAmulet);
     if (pQuestData->bIsNotIntroduction) {
       if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed)) {
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
@@ -624,17 +624,17 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
         D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_CannotCompleteQuestInGame);
       }
 
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)CheckViperAmuletRoomComplete);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)PropagateRewardToParty);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)PlayCompletionSound);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.hObject, (::fpExecuteOnUnitFunction)CheckViperAmuletRoomComplete);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.hObject, (::fpExecuteOnUnitFunction)PropagateRewardToParty);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.hObject, (::fpExecuteOnUnitFunction)PlayCompletionSound);
       SetQuestRecordState(pOperation->sArg.pGame, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
     }
 
     int32_t nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pQuestSpecific->pAltarRoom);
-    pOperation->sArg.pVictim->dwDropItemCode = 0x20706976;
+    pOperation->sArg.hObject->dwDropItemCode = 0x20706976;
     int nDroppedItemCount = 0;
     for (int i = 0; i < pQuestSpecific->nViperAmuletDropCount; i++) {
-      ::UNIT* pItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nLevelId, nullptr, -1, 0);
+      ::UNIT* pItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, QUALITY_UNIQUE, &nLevelId, nullptr, -1, 0);
       if (pItem) {
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 1);
         nDroppedItemCount++;
@@ -649,7 +649,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     Objects::ObjectsMode::RollChestDrops(pOperation, QUALITY_MAGIC);
     int nGoldDrops = D2_SeedRoll(GetQuestControlSeed(pOperation->sArg.pGame)) % 5 + 5;
     for (int i = 0; i < nGoldDrops; i++) {
-      Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
+      Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x20646c67, QUALITY_NORMAL);
     }
 
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SetCannotComplete);

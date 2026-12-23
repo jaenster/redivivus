@@ -72,7 +72,7 @@
       "calledFunctions": [
         "CreateRandomChest",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetObjectControlSeed",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -954,7 +954,7 @@
       "calledFunctions": [
         "InitFuncTownPortal",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetTownLevelIdFromActNo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2332,7 +2332,7 @@
       ]
     },
     {
-      "name": "GetDoubledTxtSize",
+      "name": "ObjectRegenerateMax",
       "address": "00552aa0",
       "lines": [
         {
@@ -2342,7 +2342,7 @@
       ],
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
-        "GetDoubledTxtSize"
+        "ObjectRegenerateMax"
       ],
       "usedTypes": [
         "D2ObjectsTxt",
@@ -2357,7 +2357,7 @@
       ]
     },
     {
-      "name": "GetDefaultSize",
+      "name": "ObjectRegenerateModes",
       "address": "00552ab0",
       "lines": [
         {
@@ -2367,7 +2367,7 @@
       ],
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
-        "GetDefaultSize"
+        "ObjectRegenerateModes"
       ],
       "usedTypes": [
         "uint8_t"

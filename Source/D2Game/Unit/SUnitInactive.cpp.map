@@ -47,7 +47,7 @@
       "calledFunctions": [
         "sFindAndRemoveInactiveUnitsByRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "DrlgRoomGetRoomCoordinates",
         "FreeServerMemory"
       ],
@@ -351,7 +351,7 @@
         "sAllocInactiveListForRoom",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sAllocOrFindInactiveList"
       ],
       "usedTypes": [
@@ -503,7 +503,7 @@
         "GetAndRemoveMinionList",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sAllocOrFindInactiveList"
       ],
       "usedTypes": [
@@ -551,7 +551,7 @@
         "sRoomInitMonsters",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sAllocOrFindInactiveList",
         "GetAllSealsActivated",
         "SpawnMonsterAtRoomPosGuid",
@@ -621,7 +621,7 @@
         "CheckDeadMonsterAtCoords",
         "DungeonFindRoomGame",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "FindRoomBySubtileCoordinates",
         "CheckForModeZeroDeath",
         "sAllocOrFindInactiveList",
@@ -717,8 +717,8 @@
         "exit",
         "ObjectsGetLine",
         "IsShrine",
-        "GetDoubledTxtSize",
-        "GetDefaultSize",
+        "ObjectRegenerateMax",
+        "ObjectRegenerateModes",
         "SetEvent",
         "ShrinesGetLine",
         "SetShrineTxtRecordInObjectData",
@@ -766,7 +766,7 @@
         "sDeactivateMonster",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "DrlgRoomGetRoomCoordinates",
         "AllocServerMemory",
         "sSerializeAndDeactivateItem",

@@ -643,7 +643,7 @@ int __stdcall GetCurrentRoomAct();
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetUnitAct(struct UNIT * pUnit);
 // 0x04 sets ServerLoadingComplete=1 / _gLevelLoadInProgress=0, calls
-// GetActNoFromLevelNumber (result discarded), and clears the player's pending interact / queued skill
+// DrlgGetActNum (result discarded), and clears the player's pending interact / queued skill
 // / target. 0x05 @0045ca30 tears down: frees weather DC6s, reinitialises the memory pools, sets
 // ServerLoadingComplete=0 / _gLevelLoadInProgress=1, restarts the connect timeout.
 void __fastcall SCmdStartAct(char * pBytes);

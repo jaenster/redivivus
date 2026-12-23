@@ -1413,7 +1413,7 @@ int __stdcall GetCurrentRoomAct() {
     if (pRoom) {
       eAct eActNo;
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+      eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
       return (uint32_t)eActNo;
     }
 
@@ -1430,7 +1430,7 @@ int __fastcall GetUnitAct(::UNIT * pUnit) {
     if (pRoom) {
       eAct eActNo;
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+      eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
       return (uint32_t)eActNo;
     }
 
@@ -1439,7 +1439,7 @@ int __fastcall GetUnitAct(::UNIT * pUnit) {
 }
 
 // 0x04 sets ServerLoadingComplete=1 / _gLevelLoadInProgress=0, calls
-// GetActNoFromLevelNumber (result discarded), and clears the player's pending interact / queued skill
+// DrlgGetActNum (result discarded), and clears the player's pending interact / queued skill
 // / target. 0x05 @0045ca30 tears down: frees weather DC6s, reinitialises the memory pools, sets
 // ServerLoadingComplete=0 / _gLevelLoadInProgress=1, restarts the connect timeout.
 // 1.14d mac: 000777f6
@@ -1452,7 +1452,7 @@ void __fastcall SCmdStartAct(char * pBytes) {
     if (pRoom) {
       eAct eActNo;
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+      eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
       /* timing */ Engine::Gfx::UpdateGfxThrottled((uint32_t)eActNo);
       pUnit = UNIT::Player::GetPlayerUnitUI();
       if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo)) {
@@ -1830,7 +1830,7 @@ void __fastcall SCmdWarpXY(D2SCmdWarpXYStrc * pBytes) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+      eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
       pUnit->nAct = neAct;
       pUnit->pDrlgAct = Game::ghAct;
       if (pUnit->pPath.pStaticPath) {
@@ -2970,7 +2970,7 @@ void __fastcall SCmdLoadMonsterCofs(D2SCmdLoadMonsterCofsStrc * pBytes) {
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     Engine::Gfx::LoadMonsterCofArchive(neAct);
 }
 

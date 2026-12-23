@@ -47,7 +47,7 @@ int * * __fastcall FindUnitInPartySlot(::UNIT * pUnit, ::SGAMEDATA * pGame) {
     }
 
     for (pPartyNode = pGame->pUnitNodes[pUnit->nListNo]; pPartyNode; pPartyNode = pPartyNode->pPrev) {
-      if (pPartyNode->pUnit == pUnit) {
+      if (pPartyNode->hUnit == pUnit) {
         return (int**)pPartyNode;
       }
     }

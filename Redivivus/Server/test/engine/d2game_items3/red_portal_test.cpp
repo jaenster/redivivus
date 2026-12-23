@@ -19,7 +19,7 @@ UNIT * SpawnIn(::SGAMEDATA * pGame, int32_t eLevel) {
     ROOM * pRoom = EngineTest::PopulatedRoom(pGame, eLevel, &nX, &nY);
     if (!pRoom) {
         // The level's entry spot, as InitLevel's SpawnUnit picks one.
-        const int nAct = (int)D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)eLevel);
+        const int nAct = (int)D2Common::Drlg::DrlgGetActNum((eD2LevelId)eLevel);
         D2Game::GAME::Level::EnsureDrlgActLoaded(pGame, nAct);
         if (!pGame->pAct[nAct]) {
             return nullptr;

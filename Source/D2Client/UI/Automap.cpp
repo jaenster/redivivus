@@ -790,7 +790,7 @@ static void __stdcall sRevealTile(D2DrlgTileDataStrc * pTileData, DRLG_ROOM * pR
     if (nY + 0x8000U <= 0xffff) {
       if (nX + 0x8000U <= 0xffff) {
         if (nCellNo + 0x8000U <= 0xffff) {
-          if (pTileData->nTileType >= 0x10) {
+          if (pTileData->eTileType >= 0x10) {
             nX += 0x18;
           }
 
@@ -1351,7 +1351,7 @@ void __stdcall RevealUnitsInRoom(ROOM * pRoom, D2AutomapCellStrc * * pAutomapCel
                 break;
               case 0x10b:
                 {
-                  eAct nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
+                  eAct nAct = D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
                   if (nAct == ACT_III || nAct == ACT_IV) {
                     sAddCellForUnit(pObjectTxt->AutoMap, pAutomapCell, pUnit);
                   }
@@ -2673,8 +2673,8 @@ static void sDrawPartyMember(D2RosterStrc * pRoster) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pMyPlayer);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eD2LevelId eRosterLevel = GAME::Roster::GetRosterArea(pRoster);
-    eAct eRosterAct = D2Common::Drlg::GetActNoFromLevelNumber(eRosterLevel);
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eRosterAct = D2Common::Drlg::DrlgGetActNum(eRosterLevel);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eActNo != eRosterAct) {
       return;
     }

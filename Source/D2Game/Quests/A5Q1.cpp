@@ -317,7 +317,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGameRaw, ::UNIT * pUnit
       return;
     }
 
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevelId);
     if (eActNo != ACT_V) {
       return;
     }

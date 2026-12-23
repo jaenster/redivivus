@@ -80,7 +80,7 @@ void __fastcall SendCreateGame(char * szGameName, uint32_t nArenaFlags) {
       eCharClass = GetDefaultCharClass();
       packet.nCharClass = (uint8_t)eCharClass;
     } else {
-      packet.nCharClass = nD2PlayerClassID;
+      packet.nCharClass = gbPlayerType;
     }
 
     bIsArena = D2Lang::StrTable::strtable::GetLanguageCode();
@@ -214,7 +214,7 @@ void __fastcall SendGameLogon(int16_t nGameToken, int32_t nGameHash) {
       eCharClass = GetDefaultCharClass();
       packet.nCharClass = (uint8_t)eCharClass;
     } else {
-      packet.nCharClass = nD2PlayerClassID;
+      packet.nCharClass = gbPlayerType;
     }
 
     Storm::Source::SSTR::SStrCopy(packet.szCharName, D2Game::Save::gszPlrName, 0x7fffffff);

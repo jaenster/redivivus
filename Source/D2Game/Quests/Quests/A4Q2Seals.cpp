@@ -69,7 +69,7 @@ void __fastcall FindSpawnableLocation(struct ROOM * pRoom, POINT * pPoint, uint3
 
 // 1.14d mac: 0023756f
 static void sCreateSealGlow(D2ObjectOperateFnArg * pOperateArg, POINT * pPoint, int32_t nSealIndex) {
-    ROOM* pVictimRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pOperateArg->sArg.pVictim), pPoint->x, pPoint->y);
+    ROOM* pVictimRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pOperateArg->sArg.hObject), pPoint->x, pPoint->y);
     if (!pVictimRoom) {
       return;
     }
@@ -92,14 +92,14 @@ static void sCreateSealGlow(D2ObjectOperateFnArg * pOperateArg, POINT * pPoint, 
 BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pGlowCoord;
-    ::UNIT* pVictim = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = pOperation->sArg.hObject;
     if (!pVictim || UnitGetMode(pVictim) == Death) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
       if (pQuestData) {
         pA4Q2Data = pQuestData->pQuestSpecificData.pA4Q2;
         pGlowCoord = &pA4Q2Data->sInfectorCoords;
-        D2Common::Units::GetCoords(pOperation->sArg.pVictim, pGlowCoord);
+        D2Common::Units::GetCoords(pOperation->sArg.hObject, pGlowCoord);
         pA4Q2Data->sInfectorCoords.y += -0x34;
         pGlowCoord->x += -0xc;
         sCreateSealGlow(pOperation, pGlowCoord, 1);
@@ -113,14 +113,14 @@ BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOpe
 BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
-    ::UNIT* pVictim = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = pOperation->sArg.hObject;
     if (!pVictim || UnitGetMode(pVictim) == Death) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
       if (pQuestData) {
         pA4Q2Data = pQuestData->pQuestSpecificData.pA4Q2;
         pCoord = &pA4Q2Data->sSeisCoords;
-        D2Common::Units::GetCoords(pOperation->sArg.pVictim, pCoord);
+        D2Common::Units::GetCoords(pOperation->sArg.hObject, pCoord);
         pA4Q2Data->sSeisCoords.y += 0x21;
         pCoord->x += -0x27;
         sCreateSealGlow(pOperation, pCoord, 3);
@@ -134,14 +134,14 @@ BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOpe
 BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow3(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
-    ::UNIT* pVictim = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = pOperation->sArg.hObject;
     if (!pVictim || UnitGetMode(pVictim) == Death) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
       if (pQuestData) {
         pA4Q2Data = pQuestData->pQuestSpecificData.pA4Q2;
         pCoord = &pA4Q2Data->sVisierCoords;
-        D2Common::Units::GetCoords(pOperation->sArg.pVictim, pCoord);
+        D2Common::Units::GetCoords(pOperation->sArg.hObject, pCoord);
         pA4Q2Data->sVisierCoords.y += 0x10;
         pCoord->x += 0x20;
         sCreateSealGlow(pOperation, pCoord, 5);

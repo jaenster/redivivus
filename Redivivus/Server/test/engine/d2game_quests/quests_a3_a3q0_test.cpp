@@ -28,7 +28,7 @@ TEST_CASE("quests: A3Q0 a waypoint warp puts the fixture player in Kurast Docks"
     REQUIRE(tPlayer.Ok());
     REQUIRE(ToKurast(tPlayer));
     // Levels.txt: Kurast Docks (75) is in Act III.
-    CHECK(D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)LevelOf(tPlayer.pUnit)) == ACT_III);
+    CHECK(D2Common::Drlg::DrlgGetActNum((eD2LevelId)LevelOf(tPlayer.pUnit)) == ACT_III);
 }
 
 TEST_CASE("quests: A3Q0 Hratli's greeting is offered until the intro message completes it") {

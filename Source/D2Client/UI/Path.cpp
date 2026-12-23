@@ -289,7 +289,7 @@ void __stdcall DrawDrawRoomWallTiles(ROOM * pRoom) {
       int nScreenX = (pTile->nPosX + roomCoords.sTileRect.left) * 5 + 3;
       int nScreenY = (pTile->nPosY + roomCoords.sTileRect.top) * 5 + 3;
       D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
-      if (pTile->nTileType == 0xf || (pTile->nFlags & 0x1c000) != 0x4000) {
+      if (pTile->eTileType == 0xf || (pTile->nFlags & 0x1c000) != 0x4000) {
         continue;
       }
 

@@ -55,13 +55,13 @@ using namespace harness_clients;
 
 TEST_CASE("harness: SystemMsgScope lets 0x01 and 0xFD reach the system-info source, and hands the table back") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2BattleNetEventCallbackTable * pRealm = BattleNetServerService;
+    D2BattleNetEventCallbackTable * pRealm = pEventCallbackTable;
     const BOOL bIsBnet = IsBattleNetServer;
     {
         EngineTest::SystemMsgScope tScope;
-        REQUIRE(BattleNetServerService != nullptr);
-        CHECK(BattleNetServerService->fpReserved2_systemMsg != nullptr);
-        CHECK(BattleNetServerService->fpServerLogMessage != nullptr);
+        REQUIRE(pEventCallbackTable != nullptr);
+        CHECK(pEventCallbackTable->fpReserved2_systemMsg != nullptr);
+        CHECK(pEventCallbackTable->fpServerLogMessage != nullptr);
         CHECK(tScope.Calls() == 0);
         // ProcessClientMessageSystem: subtypes 0x01 and 0xFD ask fpReserved2_systemMsg for the 0xFF01
         // reply; 0xFA and 0xFC only look the client's address up; 0xFB also kills the connection.
@@ -78,14 +78,14 @@ TEST_CASE("harness: SystemMsgScope lets 0x01 and 0xFD reach the system-info sour
         SendSystem(0x7ffffff0u, 0x02);
         CHECK(tScope.Calls() == 2);
     }
-    CHECK(BattleNetServerService == pRealm);
+    CHECK(pEventCallbackTable == pRealm);
     CHECK(IsBattleNetServer == bIsBnet);
     try {
         EngineTest::SystemMsgScope tScope;
         throw std::runtime_error("a failed REQUIRE");
     } catch (const std::runtime_error &) {
     }
-    CHECK(BattleNetServerService == pRealm);
+    CHECK(pEventCallbackTable == pRealm);
     std::vector<uint8_t> a = EngineTest::SystemMsgScope::Message(0x01020304u, 0xfd);
     REQUIRE(a.size() == 16);
     CHECK(a[0] == 0x04);

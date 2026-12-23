@@ -102,10 +102,10 @@ struct ActPlayer {
 
     bool Ok() const { return pUnit != nullptr && nJoinResult == 0; }
 
-    // The act the player's room belongs to (Drlg GetActNoFromLevelNumber of the room's level).
+    // The act the player's room belongs to (Drlg DrlgGetActNum of the room's level).
     int Act() const {
         ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
-        return pRoom ? (int)D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) : -1;
+        return pRoom ? (int)D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) : -1;
     }
 
     D2BitBufferStrc * Record() const { return Q::GetQuestBitBuffer(pGame, pUnit); }

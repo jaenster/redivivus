@@ -122,7 +122,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x175 */ bool Sync;
     /* 0x176 */ uint8_t field_0x176;
     /* 0x177 */ uint8_t field_0x177;
-    /* 0x178 */ int Parm[8]; // Objects.txt Parm0..Parm7; the bin field table (TXT loader 00640965..) stores Parm0 at +0x178, Parm7 at +0x194; +0x176/+0x177 are padding after Sync
+    /* 0x178 */ int Param[8]; // Objects.txt Parm0..Parm7; the bin field table (TXT loader 00640965..) stores Parm0 at +0x178, Parm7 at +0x194; +0x176/+0x177 are padding after Sync
     /* 0x198 */ char nTgtFX;
     /* 0x199 */ char nTgtFY;
     /* 0x19A */ char nTgtBX;

@@ -328,7 +328,7 @@ void __fastcall SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUn
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_II) {
       return;
     }
@@ -622,7 +622,7 @@ void __fastcall SetTombEntryOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_II) {
       return;
     }
@@ -1104,10 +1104,10 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
 // 1.14d mac: 00229a13 D2Game::Quests::QUESTS::A2Q6::TakeStairs
 void __fastcall TakeStairs(D2ObjectOperateFnArg * pOperateArg) {
     ::UNIT* pObject;
-    ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperateArg->sArg.pVictim);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperateArg->sArg.hObject);
     for (pObject = pRoom->pUnitList; pObject; pObject = pObject->ptRoomNext) {
       if (UnitGetType(pObject) == UNIT_ROOMTILE) {
-        UNIT::SUnit::TakeStairs(pOperateArg->sArg.pGame, pOperateArg->pAttacker, pObject);
+        UNIT::SUnit::TakeStairs(pOperateArg->sArg.pGame, pOperateArg->hPlayer, pObject);
       }
     }
 }
@@ -1119,7 +1119,7 @@ uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
       return 0;
     }
 
-    ::UNIT* pVictim = pOperateArg->sArg.pVictim;
+    ::UNIT* pVictim = pOperateArg->sArg.hObject;
     if (!(pVictim && UnitGetMode(pVictim) == Walk)) {
       return 0;
     }
@@ -1235,7 +1235,7 @@ void __fastcall CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, ::UNIT *
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_II) {
       return;
     }
@@ -1267,9 +1267,9 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
       return 0;
     }
 
-    ::UNIT* pVictim = UNIT::SUnit::GetInteractedNpc(pOperation->sArg.pGame, pOperation->pAttacker);
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x635);
-    ::UNIT* pInteractedNpc = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = UNIT::SUnit::GetInteractedNpc(pOperation->sArg.pGame, pOperation->hPlayer);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x635);
+    ::UNIT* pInteractedNpc = pOperation->sArg.hObject;
     if (!pInteractedNpc) {
       eOrificeAnimMode = eD2ObjectAnimMode_ns::Neutral;
     } else {
@@ -1280,8 +1280,8 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
       break;
     case Operating:
       if (pVictim == pInteractedNpc) {
-        UNIT::SUnit::ClearInteractInfo(pOperation->pAttacker);
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
+        UNIT::SUnit::ClearInteractInfo(pOperation->hPlayer);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 2);
       }
       return 0;
     default:
@@ -1289,27 +1289,27 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     }
 
     int32_t bPlayerTradeBusy;
-    bPlayerTradeBusy = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker);
+    bPlayerTradeBusy = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->hPlayer);
     if (bPlayerTradeBusy == 1) {
       return 1;
     }
 
-    pInteractedNpc = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20747368);
+    pInteractedNpc = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x20747368);
     if (!pInteractedNpc) {
-      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
       return 1;
     }
 
-    pInteractedNpc = pOperation->sArg.pVictim;
+    pInteractedNpc = pOperation->sArg.hObject;
     if (!pInteractedNpc) {
       nOrificeGUID = -1;
     } else {
       nOrificeGUID = UnitGetId(pInteractedNpc);
     }
 
-    UNIT::SUnit::SetInteractInfo(pOperation->pAttacker, UNIT_OBJECT, nOrificeGUID);
-    D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
-    pInteractedNpc = pOperation->sArg.pVictim;
+    UNIT::SUnit::SetInteractInfo(pOperation->hPlayer, UNIT_OBJECT, nOrificeGUID);
+    D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 1);
+    pInteractedNpc = pOperation->sArg.hObject;
     sPacket.nPacketId = 'X';
     uint32_t nUnitGUIDValue;
     if (!pInteractedNpc) {

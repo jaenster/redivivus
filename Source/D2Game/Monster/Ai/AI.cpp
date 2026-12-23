@@ -3742,7 +3742,7 @@ void __fastcall ThinkZakarumZealot(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
       if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_PLAYER) {
         pRoom = D2Common::Units::UnitGetRoom(pUnit);
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+        eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
         if (eActNo == ACT_III) {
           D2BitBufferStrc* pQuestRecord = Quests::QUESTS::GetQuestBitBuffer(pGame, pTargetUnit);
           bBlackenedTempleComplete = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
@@ -4277,7 +4277,7 @@ void __fastcall UberBossSpawnMinion(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     const eD2LevelId eSelfLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
     for (int32_t nPlayerIdx = 0; nPlayerIdx < D2_MAX_PLAYERS; ++nPlayerIdx) {
       if (pCurUnitNode) {
-        ::UNIT* pPlayer = pCurUnitNode->pUnit;
+        ::UNIT* pPlayer = pCurUnitNode->hUnit;
         if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pPlayer)) == eSelfLevel && !UnitIsDead(pPlayer)) {
           const uint32_t nDistToSelf = GetCollisionDistanceFromXY(pPlayer, nSelfX, nSelfY);
           if (nDistToSelf < 1020) {

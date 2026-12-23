@@ -68,8 +68,8 @@ TEST_CASE("d2game player: moving an item in an open trade resets both sides") {
     UNIT * pSword = GiveItem(t.A(), "ssd", 0, 0);
     REQUIRE(pSword != nullptr);
     t.Open();
-    REQUIRE(Data(t.A())->pTradeCopyInventory != nullptr);
-    REQUIRE(Data(t.B())->pTradeCopyInventory != nullptr);
+    REQUIRE(Data(t.A())->hTrade != nullptr);
+    REQUIRE(Data(t.B())->hTrade != nullptr);
     t.Drain();
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pSword) == 1);
     CHECK(Data(t.A())->dwTradeState == 7);
@@ -133,7 +133,7 @@ TEST_CASE("d2game player: the trade item check outside an open trade") {
     D2Game::UNIT::SUnit::ClearInteractInfo(t.A());
     Trade::CheckIfCanStartTradeWithPlayer(Town().pGame, t.A(), t.B());
     REQUIRE(Trade::IsInteractingWithPlayer(Town().pGame, t.A(), 0) == 1);
-    REQUIRE(Data(t.B())->pTradeCopyInventory == nullptr);
+    REQUIRE(Data(t.B())->hTrade == nullptr);
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pSword) == 0);
     Trade::ClickButton(Town().pGame, t.B(), kCancel, 0);
     CHECK(Trade::IsInteractingWithPlayer(Town().pGame, t.A(), 0) == 0);
@@ -147,13 +147,13 @@ TEST_CASE("d2game player: taking an item off the trade screen locks the accept f
     TradePair t;
     REQUIRE(t.Ok());
     t.Open();
-    REQUIRE(Data(t.A())->pTradeCopyInventory != nullptr);
+    REQUIRE(Data(t.A())->hTrade != nullptr);
     t.Drain();
     const uint32_t nBefore = GetTickCount();
     Trade::TradeTransferItemToCursor(Town().pGame, t.A(), nullptr);
     const uint32_t nAfter = GetTickCount();
     for (UNIT * p : {t.A(), t.B()}) {
-        const uint32_t nLock = Data(p)->pTradeCopyInventory->dwAcceptLockEndTick;
+        const uint32_t nLock = Data(p)->hTrade->dwAcceptLockEndTick;
         CHECK(nLock - nBefore >= 10000u);
         CHECK(nLock - nBefore <= 10000u + (nAfter - nBefore));
     }

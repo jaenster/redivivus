@@ -748,9 +748,9 @@ int __fastcall GetRoomByCoordsByLevel(DRLG * pDrlg, int32_t nX, int32_t nY) {
 }
 
 // 1.14d mac: 0014d4c7
-eAct __stdcall GetActNoFromLevelNumber(eD2LevelId eLevel) {
+eAct __stdcall DrlgGetActNum(eD2LevelId eLevel) {
     // Static local variables (originally global data)
-    static int aActTownLevelId[6] = { 0x1, 0x28, 0x4b, 0x67, 0x6d, 0x400 }; D2_STATIC_GUARD(aActTownLevelId, "D2Common::Drlg::GetActNoFromLevelNumber::aActTownLevelId");
+    static int aActTownLevelId[6] = { 0x1, 0x28, 0x4b, 0x67, 0x6d, 0x400 }; D2_STATIC_GUARD(aActTownLevelId, "D2Common::Drlg::DrlgGetActNum::aActTownLevelId");
 
     int i = 1;
     do {

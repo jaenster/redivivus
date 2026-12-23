@@ -342,7 +342,7 @@ TEST_CASE("d2game objects: the monster shrine makes the nearest hostile monster 
     REQUIRE(pMon != nullptr);
     REQUIRE(D2Game::Objects::ObjectsMode::CanTargetMonster(pMon, p) == 1u);
     REQUIRE((pMon->uTypeData.pUnitDataMonster->eMonsterType & 1) == 0);
-    // OBJECTSHRINEFUNCTION[20] is ShrinesWarpingShrineFunc (shrines.txt Monster shrine).
+    // sgcptShrineChart[20] is ShrinesWarpingShrineFunc (shrines.txt Monster shrine).
     UNIT * pShrine = SpawnShrine(p, 20);
     REQUIRE(pShrine != nullptr);
     Operate(p, pShrine);

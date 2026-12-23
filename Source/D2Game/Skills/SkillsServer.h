@@ -103,7 +103,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2BaalWaveParamStrc {
     /* 0x14 */ int nDistance;
     /* 0x18 */ int nSkillLevel;
     /* 0x1C */ int nCallbackArg;
-    /* 0x20 */ BOOL (__fastcall *fpFunction)(::SGAMEDATA *, struct UNIT *, struct UNIT *, int, uint32_t);
+    /* 0x20 */ BOOL (__fastcall *pfnAreaAffect)(::SGAMEDATA *, struct UNIT *, struct UNIT *, int, uint32_t);
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game

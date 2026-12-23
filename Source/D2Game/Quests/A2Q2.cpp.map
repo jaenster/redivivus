@@ -504,7 +504,7 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "CheckHoradricStaffState",
         "NotifyHoradricStaffActive",
         "SendQuestUpdateToPlayer"

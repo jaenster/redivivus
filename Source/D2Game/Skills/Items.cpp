@@ -626,7 +626,7 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
     int nSuffixIndex = 0;
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
     int nAffixCount;
-    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Jewel) {
+    if (D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_Jewel) {
       nAffixCount = Seed::RollBetweenMinAndMax(pSeed, 3, 2);
     } else {
       nAffixCount = gnSkillItemAffixPropertyBySkill[D2_SeedRollLimited(pSeed, 8)];
@@ -706,7 +706,7 @@ static BOOL __stdcall sRollPrefixes(D2ItemGenContextStrc * pItemGenContext, ::UN
     int nSuffixes = 0;
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
     uint32_t nAffixCount;
-    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Jewel) {
+    if (D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_Jewel) {
       nAffixCount = Seed::RollBetweenMinAndMax(pSeed, 3, 2);
     } else {
       nAffixCount = Seed::RollBetweenMinAndMax(pSeed, 4, 3);

@@ -322,8 +322,8 @@ TEST_CASE("quests: A2Q2 the quest chests drop one piece per player who needs it 
         D2ObjectOperateFnArg tOp;
         memset(&tOp, 0, sizeof(tOp));
         tOp.sArg.pGame = pGame;
-        tOp.sArg.pVictim = tChest.Get();
-        tOp.pAttacker = tPlayer.pUnit;
+        tOp.sArg.hObject = tChest.Get();
+        tOp.hPlayer = tPlayer.pUnit;
         tOp.pSeed = &tChest.Get()->sSeed;
         tOp.nObjectClassId = UnitGetClass(tChest.Get());
         CHECK(c.fpOperate(&tOp) == 0);

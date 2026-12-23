@@ -28,7 +28,7 @@ typedef uint32_t eD2Skills;
 #define D2_DEFINED_D2ClassIconWithNameStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ClassIconWithNameStrc {
     /* 0x00 */ struct DC6 * pD2Archive;
-    /* 0x04 */ char szSpelliconPath[30];
+    /* 0x04 */ char pszFileName[30];
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2ClassIconWithNameStrc

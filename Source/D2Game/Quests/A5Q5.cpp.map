@@ -444,7 +444,7 @@
         "GetUnitStat",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState",
         "RewardExperienceFromAncients"
       ],

@@ -309,15 +309,15 @@ TEST_CASE("loop4 inactive: a well refills by the frames its room was away") {
     UNITS_TEST_REQUIRE_WORLD();
     World * pWorld = GetWorld();
     // objects.txt 130 Well: SubClass 0x20 (refills), not a shrine (bit 1), Restore 1, Parm0 750 frames
-    // per stage, Parm2 1, so 2 stages (GetDoubledTxtSize) and mode = 2 - stage / Parm2.
+    // per stage, Parm2 1, so 2 stages (ObjectRegenerateMax) and mode = 2 - stage / Parm2.
     constexpr int kWell = 130;
     D2ObjectsTxt * pTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(kWell);
     REQUIRE(pTxt != nullptr);
     REQUIRE((pTxt->SubClass & 0x21) == 0x20);
     REQUIRE(pTxt->Restore == 1);
     REQUIRE(pTxt->RestoreVirgins == 0);
-    REQUIRE(pTxt->Parm[0] == 750);
-    REQUIRE(pTxt->Parm[2] == 1);
+    REQUIRE(pTxt->Param[0] == 750);
+    REQUIRE(pTxt->Param[2] == 1);
     // Away 0 frames: stage 0, mode 2 and a refill event (type 2) per missing stage, 750 apart.
     // Away 750 frames: one stage refilled, mode 1, one event left.
     for (int nAway = 0; nAway < 2; nAway++) {

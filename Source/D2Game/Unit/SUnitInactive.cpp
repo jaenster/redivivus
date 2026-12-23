@@ -175,7 +175,7 @@ static inline void sFreeInactiveMonster(::SGAMEDATA * pGame, D2InactiveMonsterRe
 static void __stdcall sFindAndRemoveInactiveUnitsByRoom(D2InactiveUnitRecordStrc * * ppInactiveUnits, D2InactiveItemRecordStrc * * ppInactiveItems, ROOM * pRoom, ::SGAMEDATA * pGame) {
     *ppInactiveUnits = nullptr;
     *ppInactiveItems = nullptr;
-    int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
+    int nAct = D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
 
@@ -411,7 +411,7 @@ static D2InactiveUnitListStrc * __stdcall sAllocOrFindInactiveList(::SGAMEDATA *
 static inline D2InactiveUnitListStrc * __stdcall sAllocInactiveListForRoom(::SGAMEDATA * pGame, int32_t bCreate, ROOM * pRoom) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
+    int nAct = D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
     return sAllocOrFindInactiveList(pGame, nAct, sRoomCoords.nBackCornerGameY, bCreate, sRoomCoords.nBackCornerGameX);
 }
 
@@ -879,7 +879,7 @@ BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, ROOM * pRoomNear, 
     }
 
     ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoomNear, nPosX, nPosY);
-    int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoomNear));
+    int nAct = D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoomNear));
     if (!pTargetRoom) {
       pTargetRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[nAct], nPosX, nPosY);
     }
@@ -986,9 +986,9 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                         pUnit->uTypeData.pUnitDataObject->nShrineId = pRecord->nShrineId;
                         D2Common::Units::SetShrineTxtRecordInObjectData(pUnit, D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(pRecord->nShrineId));
                     } else if (pObjectsTxt->SubClass & 0x20) {
-                        const uint8_t nMaxStage = Objects::GetDoubledTxtSize(pObjectsTxt);
+                        const uint8_t nMaxStage = Objects::ObjectRegenerateMax(pObjectsTxt);
                         if (pRecord->nShrineId < nMaxStage) {
-                            const int nFrameDelta = pObjectsTxt->Parm[0];
+                            const int nFrameDelta = pObjectsTxt->Param[0];
                             if (!nFrameDelta) {
                                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18b);
                                 exit(-1);
@@ -1003,7 +1003,7 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                                 if (nStage > nMaxStage) {
                                     nStage = nMaxStage;
                                 }
-                                pUnit->eAnimMode.eObjectMode = Objects::GetDefaultSize() - nStage / pObjectsTxt->Parm[2];
+                                pUnit->eAnimMode.eObjectMode = Objects::ObjectRegenerateModes() - nStage / pObjectsTxt->Param[2];
                                 if (UnitGetMode(pUnit) > eD2ObjectAnimMode_ns::Opened) {
                                     pUnit->eAnimMode.eObjectMode = eD2ObjectAnimMode_ns::Neutral;
                                     pUnit->uTypeData.pUnitDataObject->nShrineId = nMaxStage;
@@ -1050,7 +1050,7 @@ static void __stdcall sSaveInactiveUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    const int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
+    const int nAct = D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
 

@@ -4713,7 +4713,7 @@ void __fastcall SetStashNpcGuid(::UNIT * pUnit) {
     if (!pPlayerRoom) {
       return;
     }
-    if (D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pPlayerRoom)) != D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom))) {
+    if (D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pPlayerRoom)) != D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom))) {
       return;
     }
 
@@ -6154,7 +6154,7 @@ void __fastcall GetItemName(::UNIT * pUnit, uint16_t * wBuffer, int nSize) {
       exit(-1);
     }
 
-    eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
+    eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
     if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_RUNEWORD, 0x735, ".\\UI\\inv.cpp")) {
       uint16_t wszName[0x200];
       Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
@@ -6526,7 +6526,7 @@ void __stdcall ShowBookTooltip() {
     uint16_t* pwSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     if (pItemToDescribe) {
       eD2ItemTypes eItemType;
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pItemToDescribe);
+      eItemType = D2Common::ITEMS::Items::ITEMSGetType(pItemToDescribe);
       if (eItemType == ITEMTYPE_BOOK) {
         pItemStats = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pItemToDescribe ? -1 : UnitGetClass(pItemToDescribe));
         if (!pItemStats) {
@@ -7158,7 +7158,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
           D2Lang::Unicode::UNISYS::strcpy(wszUnidentified, D2Lang::StrTable::strtable::GetLocaleString(0xd7f));
           D2Lang::Unicode::UNISYS::toUnicode(wszUnidentified, pwszNewLine);
           D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuf, wszUnidentified);
-          switch (D2Common::ITEMS::Items::GetItemDataType(pItemToDescribe)) {
+          switch (D2Common::ITEMS::Items::ITEMSGetType(pItemToDescribe)) {
                 case ITEMTYPE_AmazonItem:
                 case ITEMTYPE_AmazonBow:
                 case ITEMTYPE_AmazonSpear:
@@ -7221,7 +7221,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
           ItemBuildSetItemTooltip(pUnit);
           return;
         }
-        if (D2Common::ITEMS::Items::GetItemDataType(pItemToDescribe) == ITEMTYPE_BOOK) {
+        if (D2Common::ITEMS::Items::ITEMSGetType(pItemToDescribe) == ITEMTYPE_BOOK) {
           ShowBookTooltip();
           return;
         }

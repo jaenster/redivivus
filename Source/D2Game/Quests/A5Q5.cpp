@@ -588,7 +588,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, v
       return;
     }
 
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevelId);
     if (eActNo != ACT_V) {
       return;
     }
@@ -1132,7 +1132,7 @@ void __fastcall InitFuncAncientStatue1(D2ObjectInitFnArg * pInitArg) {
 
 // Plays the "locked" sound (update event 0x13) for the player operating an Arreat Summit object.
 static inline void PlayLockedSound(D2ObjectOperateFnArg * pOperation) {
-    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
 }
 
 // [A5Q5 = Rite of Passage] OperateFuncAncientsTriggerSound1: object-operate stub that plays the "locked" sound (event 0x13) on the altar. No quest-state writes.
@@ -1220,7 +1220,7 @@ BOOL __fastcall OperateFuncAncientsAltarActivate(D2ObjectOperateFnArg * pOperati
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_RiteOfPassage);
     if (pQuestData) {
       D2QuestDataA5Q5Strc* pQuestSpecificData;
-      pUnit = pOperation->sArg.pVictim;
+      pUnit = pOperation->sArg.hObject;
       pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
       if (pUnit && UnitGetMode(pUnit) != Death) {
         return 0;
@@ -1231,13 +1231,13 @@ BOOL __fastcall OperateFuncAncientsAltarActivate(D2ObjectOperateFnArg * pOperati
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, nullptr, (::fpExecuteOnUnitFunction)BootPlayerFromSummit);
         }
 
-        SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x4e22);
+        SendNpcInfoPacket(pOperation->hPlayer, pOperation->sArg.hObject, 0x4e22);
       } else if (pQuestData->nStateFlag < 4) {
         if (pQuestSpecificData->nResurrectionCount > 0) {
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, nullptr, (::fpExecuteOnUnitFunction)BootPlayerFromSummit);
         }
 
-        SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x4e22);
+        SendNpcInfoPacket(pOperation->hPlayer, pOperation->sArg.hObject, 0x4e22);
         if (pQuestData->nStateFlag < 2) {
           SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x59f);
         }
@@ -1246,7 +1246,7 @@ BOOL __fastcall OperateFuncAncientsAltarActivate(D2ObjectOperateFnArg * pOperati
         }
       }
 
-      pUnit = pOperation->sArg.pVictim;
+      pUnit = pOperation->sArg.hObject;
       if (!pUnit || UnitGetMode(pUnit) == Death) {
         D2Common::Units::ChangeAnimMode(pUnit, 1);
         pQuestSpecificData->nAltarObjectMode = 2;
@@ -1263,7 +1263,7 @@ BOOL __fastcall OperateFuncWorldstonePortalActivate(D2ObjectOperateFnArg * pOper
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_RiteOfPassage);
     if (pQuestData) {
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-      D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
+      D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->hPlayer);
       D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
       BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
       if (!bQuestState) {
@@ -1281,7 +1281,7 @@ BOOL __fastcall OperateFuncWorldstonePortalActivate(D2ObjectOperateFnArg * pOper
       }
 
       D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
-      ::UNIT* pUnit = pOperation->sArg.pVictim;
+      ::UNIT* pUnit = pOperation->sArg.hObject;
       if (!pUnit) {
         eAnimMode = eD2ObjectAnimMode_ns::Neutral;
       } else {
@@ -1292,15 +1292,15 @@ BOOL __fastcall OperateFuncWorldstonePortalActivate(D2ObjectOperateFnArg * pOper
         case eD2ObjectAnimMode_ns::Neutral:
           {
             D2Common::Units::ChangeAnimMode(pUnit, 1);
-            D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim), 0);
+            D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.hObject), 0);
             pGame = pOperation->sArg.pGame;
-            GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
+            GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
             break;
           }
         case Opened:
           {
             A2Q6::TakeStairs(pOperation);
-            D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim), 1);
+            D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.hObject), 1);
             return 0;
           }
       }
@@ -1366,16 +1366,16 @@ BOOL __fastcall OperateFuncAncientsQuestStateQuery(D2ObjectOperateFnArg * pOpera
     BOOL _bQuestCompleted;
     bool bQuestCompleted;
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pOperation->pAttacker)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pOperation->hPlayer)->pQuestRecord[pGame->nDifficulty];
     _bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RiteOfPassage, QUESTSTATE_Completed);
     if (_bQuestCompleted) {
       ::SGAMEDATA* pGame2;
-      struct UNIT* t2_c2 = pOperation->pAttacker;
+      struct UNIT* t2_c2 = pOperation->hPlayer;
       pGame2 = pOperation->sArg.pGame;
       D2BitBufferStrc* pQuestRecord2 = D2Common::Units::GetPlayerData(t2_c2)->pQuestRecord[pGame2->nDifficulty];
       _bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord2, QUEST_RiteOfPassage, QUESTSTATE_Step0x04);
       if (!_bQuestCompleted) {
-        SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x4ec9);
+        SendNpcInfoPacket(pOperation->hPlayer, pOperation->sArg.hObject, 0x4ec9);
       }
     }
 
@@ -1414,7 +1414,7 @@ BOOL __fastcall OperateFuncWorldstoneStairPortal(D2ObjectOperateFnArg * pOperati
       return 0;
     }
 
-    ::UNIT* pUnit = pOperation->sArg.pVictim;
+    ::UNIT* pUnit = pOperation->sArg.hObject;
     D2QuestDataA5Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
     if (!pUnit) {
       eAnimMode = eD2ObjectAnimMode_ns::Neutral;
@@ -1440,12 +1440,12 @@ BOOL __fastcall OperateFuncWorldstoneStairPortal(D2ObjectOperateFnArg * pOperati
         {
           if (!pQuestSpecificData->bAncientsDefeated) {
             PlayLockedSound(pOperation);
-            D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
+            D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 2);
             return 0;
           }
 
           pQuestSpecificData->nSummitDoorObjectMode = 0;
-          D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 0);
+          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 0);
           return 0;
         }
       case eD2ObjectAnimMode_ns::Neutral:

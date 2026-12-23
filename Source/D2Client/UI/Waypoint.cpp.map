@@ -262,7 +262,7 @@
         "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sSetWaypointArea",
         "PopulateList"
       ],
@@ -388,7 +388,7 @@
         "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sSetWaypointArea",
         "PopulateList",
         "CopyWaypointBits"

@@ -660,7 +660,7 @@ BOOL __fastcall TownPortalScrollSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNI
     pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    nAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    nAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
     eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(nAct);
     bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (!bInTown) {

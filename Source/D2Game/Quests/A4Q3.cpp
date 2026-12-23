@@ -123,7 +123,7 @@ void __fastcall PlayerCompleteForgeInAct4(::SGAMEDATA * pGame, ::UNIT * pUnit, v
       return;
     }
 
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(ePlayerLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(ePlayerLevel);
     if (neAct != ACT_IV) {
       return;
     }
@@ -178,7 +178,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
     }
 
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->hPlayer);
     D2BitBufferStrc* pQuestBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
     /* GetQuestState(QUEST_HellsForge=0x1b, RewardAwaits=1): reward already pending?
@@ -186,7 +186,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
       uint16_t nAttackerPartyId;
       bQuestState = D2Common::QuestRecord::GetQuestState(pQuestBitBuffer, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
       if (bQuestState != 1) {
-        pQuestItem = pOperation->sArg.pVictim;
+        pQuestItem = pOperation->sArg.hObject;
         pA4Q3Data = pForgeQuestData->pQuestSpecificData.pA4Q3;
         if (!pQuestItem) {
           nForgeObjClassId = -1;
@@ -195,26 +195,26 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
         }
 
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nForgeObjClassId);
-        pQuestItem = pOperation->sArg.pVictim;
+        pQuestItem = pOperation->sArg.hObject;
         eForgeMode = !pQuestItem ? eD2ObjectAnimMode_ns::Neutral : UnitGetMode(pQuestItem);
 
         switch (eForgeMode) {
           case eD2ObjectAnimMode_ns::Neutral:
             {
               /* HasQuestItem('mss '=0x2073736d, Mephisto's Soulstone): forge idle + player
-                         carries soulstone -> place stone on anvil (internal state 2) */ pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x2073736d);
+                         carries soulstone -> place stone on anvil (internal state 2) */ pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x2073736d);
               if (pQuestItem) {
-                D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
+                D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 1);
                 pGame = pOperation->sArg.pGame;
-                GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
+                GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
                 pA4Q3Data->nForgeStage = 2;
                 pForgeQuestData->nQuestPacketFlags = '\0';
                 SetStateAndBroadcast(pForgeQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompletedForge, 1);
-                RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->pAttacker, 0x2073736d);
+                RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->hPlayer, 0x2073736d);
                 return 0;
               }
 
-              UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+              UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
               if (pForgeQuestData->bIsNotIntroduction == '\0') {
                 return 0;
               }
@@ -231,14 +231,14 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
             }
           case Opened:
             {
-              pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20686668);
+              pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x20686668);
               if (pQuestItem) {
-                if (!pOperation->pAttacker->pInventory) {
-                  UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+                if (!pOperation->hPlayer->pInventory) {
+                  UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
                   return 0;
                 }
 
-                pQuestItem = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOperation->pAttacker->pInventory);
+                pQuestItem = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOperation->hPlayer->pInventory);
                 if (pQuestItem) {
                   if (D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pQuestItem ? -1 : UnitGetClass(pQuestItem))->dwCode == 0x20686668) {
                     pA4Q3Data->nHammerStrikeCount++;
@@ -246,10 +246,10 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
                       return 0;
                     }
 
-                    D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 3);
+                    D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 3);
                     pA4Q3Data->nForgeStage = 3;
-                    RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->pAttacker, 0x20686668);
-                    pQuestBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker);
+                    RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->hPlayer, 0x20686668);
+                    pQuestBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->hPlayer);
                     /* SetQuestState(QUEST_HellsForge=0x1b, JustCompleted=0xd): the SMASH succeeded
                          (3rd hammer strike) -> mark just-completed self game */ D2Common::QuestRecord::SetQuestState(pQuestBitBuffer, QUEST_HellsForge, QUESTSTATE_JustCompleted);
                     /* SetQuestState(QUEST_HellsForge=0x1b, RewardAwaits=1): reward (gems+rune) now
@@ -260,7 +260,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
                     pA4Q3Data->bDropActive = 1;
                     pA4Q3Data->nGemQuality = 4;
                     pA4Q3Data->nItemsToDrop = 1;
-                    nAttackerPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);
+                    nAttackerPartyId = UNIT::SUnit::GetPartyId(pOperation->hPlayer);
                     if (nAttackerPartyId != 0xffff) {
                       UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nAttackerPartyId, (::fpPartyMemberFunction)PlayerCompleteForgeInAct4, nullptr);
                     }
@@ -269,8 +269,8 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
                     pForgeQuestData->nQuestPacketFlags = '\0';
                     SetStateAndBroadcast(pForgeQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompletedForge, 1);
                     pGame = pOperation->sArg.pGame;
-                    GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 7, (pObjectsTxt->FrameCnt[3] >> 8) + pGame->dwGameFrame, 0, 0);
-                    UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)PartyMemberSetCannotComplete);
+                    GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 7, (pObjectsTxt->FrameCnt[3] >> 8) + pGame->dwGameFrame, 0, 0);
+                    UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)PartyMemberSetCannotComplete);
                     NotifyPlayersAboutEvent(pOperation->sArg.pGame, 0xe);
                     return 0;
                   }
@@ -283,7 +283,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
       }
     }
 
-    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
     return 0;
 }
 

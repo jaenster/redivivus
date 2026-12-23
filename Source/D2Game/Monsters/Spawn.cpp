@@ -71,7 +71,7 @@ static BOOL __stdcall sCheckWarpSpawnCoords(ROOM * pRoom, ::SGAMEDATA * pGame, i
 
     int nActSpawnX;
     int nActSpawnY;
-    D2Common::DUNGEON::Dungeon::FindActSpawnLocation(pGame->pAct[D2Common::Drlg::GetActNoFromLevelNumber(eLevel)], eLevel, 0xb, &nActSpawnX, &nActSpawnY);
+    D2Common::DUNGEON::Dungeon::FindActSpawnLocation(pGame->pAct[D2Common::Drlg::DrlgGetActNum(eLevel)], eLevel, 0xb, &nActSpawnX, &nActSpawnY);
     if (nActSpawnX > 0 && nActSpawnY > 0) {
       D2Common::Drlg::Transform::CoordsRoomToWorld(&nActSpawnX, &nActSpawnY);
       int nDX = nX - nActSpawnX;

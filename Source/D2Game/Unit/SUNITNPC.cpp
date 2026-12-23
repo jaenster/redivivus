@@ -2283,7 +2283,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
             bResellable = 0;
           }
 
-          if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_PlayerBodyPart) {
+          if (D2Common::ITEMS::Items::ITEMSGetType(pItem) == ITEMTYPE_PlayerBodyPart) {
             bResellable = 0;
           }
 

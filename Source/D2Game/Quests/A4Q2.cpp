@@ -535,7 +535,7 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, voi
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_IV) {
       return;
     }
@@ -991,15 +991,15 @@ void __fastcall InitFuncSeal(D2ObjectInitFnArg * pInitArg) {
 // [A4Q3 Terror's End] Object operate-fn for the 5 Chaos Sanctuary seal objects (class 0x188-0x18c). On activation sets the corresponding per-seal flag in the A4Q2 struct; once all 5 seals + 3 seal-bosses are done, calls ActivateAllSealsKillChaos (summon Diablo) and arms the spawn timer.
 // 1.14d mac: 002377b9
 BOOL __fastcall OperateFuncDiabloSealActivateKillChaos(D2ObjectOperateFnArg * pOperation) {
-    ::UNIT* pVictim = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = pOperation->sArg.hObject;
     if (!pVictim || UnitGetMode(pVictim) == Death) {
       D2Common::Units::ChangeAnimMode(pVictim, 1);
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-      GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 7) + pGame->dwGameFrame, 0, 0);
+      GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 7) + pGame->dwGameFrame, 0, 0);
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
       if (pQuestData) {
-        pVictim = pOperation->sArg.pVictim;
+        pVictim = pOperation->sArg.hObject;
         D2QuestDataA4Q2Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q2;
         switch (!pVictim ? -1 : UnitGetClass(pVictim)) {
           case 0x188:
@@ -1144,25 +1144,25 @@ BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
       return 0;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->hPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
     /* GetQuestState(QUEST_TerrorsEnd=0x1a, JustCompleted=0xd): also accept
                          just-killed-Diablo-this-game as unlock; else play locked sound + bail */ if (!bQuestState) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
       if (!bQuestState) {
-        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
         return 0;
       }
     }
 
-    ROOM* pAttackerRoom = D2Common::Units::UnitGetRoom(pOperation->pAttacker);
+    ROOM* pAttackerRoom = D2Common::Units::UnitGetRoom(pOperation->hPlayer);
     if (!pAttackerRoom) {
       return 0;
     }
 
     eD2LevelId ePlayerLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pAttackerRoom);
-    eAct ePlayerAct = D2Common::Drlg::GetActNoFromLevelNumber(ePlayerLevel);
+    eAct ePlayerAct = D2Common::Drlg::DrlgGetActNum(ePlayerLevel);
     if (ePlayerAct != ACT_IV) {
       return 0;
     }
@@ -1174,12 +1174,12 @@ BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
       /* SetQuestState(QUEST_AbleGoToAct5=0x1c, Completed=0): permanently grant travel
                          to Act5/Harrogath */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
       /* SetQuestState(QUEST_AbleGoToAct5=0x1c, JustCompleted=0xd): mark newly-granted self game (drives the 0x5D/0x61 client packets below) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted);
-      pPlayerClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x55a);
-      pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
+      pPlayerClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x55a);
+      pPlayerData = D2Common::Units::GetPlayerData(pOperation->hPlayer);
       if (pPlayerClient) {
-        nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker);
+        nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->hPlayer);
         if (!nTradeTick) {
-          UNIT::SUnit::ClearInteractInfo(pOperation->pAttacker);
+          UNIT::SUnit::ClearInteractInfo(pOperation->hPlayer);
           pPlayerData->bBusy = 1;
           D2SCmdQuestAlertStrc aQuestStatePacket;
           memset(&aQuestStatePacket, 0, sizeof(aQuestStatePacket));
@@ -1192,9 +1192,9 @@ BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
       }
     }
 
-    PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_Harrogath, 5);
-    SendQuestInfoToUnit(pOperation->sArg.pGame, pOperation->pAttacker);
-    EnableHarrogathWaypoint(pOperation->sArg.pGame, pOperation->pAttacker);
+    PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pOperation->sArg.pGame, pOperation->hPlayer, LEVEL_Harrogath, 5);
+    SendQuestInfoToUnit(pOperation->sArg.pGame, pOperation->hPlayer);
+    EnableHarrogathWaypoint(pOperation->sArg.pGame, pOperation->hPlayer);
     return 0;
 }
 

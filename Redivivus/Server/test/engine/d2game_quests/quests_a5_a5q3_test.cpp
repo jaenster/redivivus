@@ -284,8 +284,8 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = pIce;
-    tOp.pAttacker = p->pUnit;
+    tOp.sArg.hObject = pIce;
+    tOp.hPlayer = p->pUnit;
     tOp.nObjectClassId = 0x22e;
     D2QuestTimerStrc * pTimerBefore = pGame->pQuestControl->pTimer;
     CHECK(A5Q3::OperateFuncRescueAnyaFromPortal(&tOp) == 0);

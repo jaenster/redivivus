@@ -87,8 +87,8 @@ TEST_CASE("d2game items: a trade request links both players and the accept opens
     Trade::ClickButton(Town().pGame, tPair.B(), kAcceptRequest, 0);
     CHECK(Data(tPair.A())->dwTradeState == 3);
     CHECK(Data(tPair.B())->dwTradeState == 3);
-    CHECK(Data(tPair.A())->pTradeCopyInventory != nullptr);
-    CHECK(Data(tPair.B())->pTradeCopyInventory != nullptr);
+    CHECK(Data(tPair.A())->hTrade != nullptr);
+    CHECK(Data(tPair.B())->hTrade != nullptr);
 }
 
 TEST_CASE("d2game items: an accepted trade moves the offered item and gold across") {
@@ -129,8 +129,8 @@ TEST_CASE("d2game items: gold offered in a trade is capped at the receiver's pac
     SetStat(tPair.B(), UNITSTAT_gold, 50000);
     tPair.Open();
     Trade::ClickButton(Town().pGame, tPair.B(), kOfferGold, 5000);
-    REQUIRE(Data(tPair.B())->pTradeCopyInventory != nullptr);
-    CHECK(Data(tPair.B())->pTradeCopyInventory->nGoldOffered == 1000);
+    REQUIRE(Data(tPair.B())->hTrade != nullptr);
+    CHECK(Data(tPair.B())->hTrade->nGoldOffered == 1000);
     tPair.BothAccept();
     CHECK(Stat(tPair.A(), UNITSTAT_gold) == 10000);
     CHECK(Stat(tPair.B(), UNITSTAT_gold) == 49000);

@@ -73,7 +73,7 @@ void __fastcall RecordLadder(char * szName, uint16_t nClass, uint32_t nLevel, ui
 
 class RealmScope {
 public:
-    RealmScope() : m_pSaved(BattleNetServerService), m_bSaved(IsBattleNetServer) {
+    RealmScope() : m_pSaved(pEventCallbackTable), m_bSaved(IsBattleNetServer) {
         memset(&m_tTable, 0, sizeof(m_tTable));
         if (m_pSaved) {
             memcpy(&m_tTable, m_pSaved, sizeof(m_tTable));
@@ -84,7 +84,7 @@ public:
         Server::InitAsBnetServer(&m_tTable);
     }
     ~RealmScope() {
-        BattleNetServerService = m_pSaved;
+        pEventCallbackTable = m_pSaved;
         IsBattleNetServer = m_bSaved;
     }
     RealmScope(const RealmScope &) = delete;
@@ -175,7 +175,7 @@ TEST_CASE("loop4 server: SaveAllPlayers stores every player's save and reports e
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     REQUIRE(pGame != nullptr);
     const bool bBuffer = pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST;
-    if (!bBuffer && !BattleNetServerService) {
+    if (!bBuffer && !pEventCallbackTable) {
         MESSAGE("this server would write the save to disk; skipped");
         return;
     }

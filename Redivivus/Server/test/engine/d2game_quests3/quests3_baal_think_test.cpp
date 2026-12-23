@@ -115,12 +115,12 @@ Choice Select(::SGAMEDATA * pGame, UNIT * pBaal, const Anchor & a) {
     const POINT tBaal = Coords(pBaal);
     for (int i = 0; i < D2_MAX_PLAYERS; i++) {
         D2UnitNodeStrc * pNode = pGame->pUnitNodes[i];
-        if (!pNode || !Baal::IsUnitInRange(pBaal, (int *)pNode->pUnit)) {
+        if (!pNode || !Baal::IsUnitInRange(pBaal, (int *)pNode->hUnit)) {
             continue;
         }
         bool bHead = true;
         for (; pNode; pNode = pNode->pPrev) {
-            UNIT * p = pNode->pUnit;
+            UNIT * p = pNode->hUnit;
             int n;
             if (bHead && (UnitGetMode(p) == eD2PlayerAnimMode_ns::Dead || UnitGetMode(p) == 0)) {
                 n = 0;
@@ -136,21 +136,21 @@ Choice Select(::SGAMEDATA * pGame, UNIT * pBaal, const Anchor & a) {
         }
     }
     for (D2UnitNodeStrc * pNode = pGame->pUnitNodes[D2_UNIT_NODES_GOOD]; pNode; pNode = pNode->pPrev) {
-        if (V(pNode->pUnit->nAct) == V(pBaal->nAct)) {
-            const int n = Risk(pBaal, pNode->pUnit, a);
+        if (V(pNode->hUnit->nAct) == V(pBaal->nAct)) {
+            const int n = Risk(pBaal, pNode->hUnit, a);
             if (c.nScore < n) {
                 c.nScore = n;
-                c.pTarget = pNode->pUnit;
+                c.pTarget = pNode->hUnit;
             }
             c.nCount++;
         }
     }
     for (D2UnitNodeStrc * pNode = pGame->pUnitNodes[D2_UNIT_NODES_NEUTRAL]; pNode; pNode = pNode->pPrev) {
-        if (V(pNode->pUnit->nAct) == V(pBaal->nAct)) {
-            const int n = Risk(pBaal, pNode->pUnit, a);
+        if (V(pNode->hUnit->nAct) == V(pBaal->nAct)) {
+            const int n = Risk(pBaal, pNode->hUnit, a);
             if (c.nAltScore < n) {
                 c.nAltScore = n;
-                c.pAlt = pNode->pUnit;
+                c.pAlt = pNode->hUnit;
             }
         }
     }

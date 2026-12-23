@@ -114,8 +114,8 @@ TEST_CASE("player3: the trade tick settles a lock without an accept lock back to
     TradePair t;
     REQUIRE(t.Ok());
     t.Open();
-    REQUIRE(Data(t.A())->pTradeCopyInventory != nullptr);
-    Data(t.A())->pTradeCopyInventory->dwAcceptLockEndTick = 0;
+    REQUIRE(Data(t.A())->hTrade != nullptr);
+    Data(t.A())->hTrade->dwAcceptLockEndTick = 0;
     Data(t.A())->dwTradeState = 7;
     t.A()->eUnitFlagsEx |= kLockFlag;
     Tick(t.A());
@@ -135,7 +135,7 @@ TEST_CASE("player3: the trade tick holds the accept lock until its end tick") {
     TradePair t;
     REQUIRE(t.Ok());
     t.Open();
-    D2TradeRecordStrc * pCopy = Data(t.A())->pTradeCopyInventory;
+    D2TradeRecordStrc * pCopy = Data(t.A())->hTrade;
     REQUIRE(pCopy != nullptr);
     pCopy->dwAcceptLockEndTick = 0xfffffff0u;
     Data(t.A())->dwTradeState = 8;
@@ -217,8 +217,8 @@ TEST_CASE("player3: the trade tick's second lock waits for pending updates, then
     Tick(t.A());
     CHECK(Data(t.A())->dwTradeState == 12);
     CHECK(Data(t.B())->dwTradeState == 9);
-    CHECK(Data(t.A())->pTradeCopyInventory == nullptr);
-    CHECK(Data(t.B())->pTradeCopyInventory == nullptr);
+    CHECK(Data(t.A())->hTrade == nullptr);
+    CHECK(Data(t.B())->hTrade == nullptr);
     CHECK(Trade::IsInteractingWithPlayer(Town().pGame, t.A(), 0) == 0);
     CHECK(Has(t.tA.TakePackets(), {0x77, 0x0c}));
     CHECK(Has(t.tB.TakePackets(), {0x77, 0x0c}));
@@ -244,7 +244,7 @@ TEST_CASE("player3: an accept request during a pending update defers the lock or
         } else {
             CHECK(Data(t.A())->dwTradeState == 12);
             CHECK(Data(t.B())->dwTradeState == 9);
-            CHECK(Data(t.A())->pTradeCopyInventory == nullptr);
+            CHECK(Data(t.A())->hTrade == nullptr);
         }
         t.A()->eUnitFlagsEx &= ~0x800000u;
     }

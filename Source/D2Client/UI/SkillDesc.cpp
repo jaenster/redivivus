@@ -1359,7 +1359,7 @@ static BOOL __stdcall sCalcAttackRateBonus(int * pnAttackRate, int32_t * pnColor
       pUnit = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit2->pInventory);
     }
 
-    if (pUnit && D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_MissilePotion) {
+    if (pUnit && D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_MissilePotion) {
       *pnAttackRate = 0;
       *pnColor = 0;
     }
@@ -1474,7 +1474,7 @@ static BOOL __stdcall sCalcAttackRateWithState(int * pnAttackRate, int32_t * pnC
     *pnAttackRate = nAttackRate;
     if (pUnit || pUnit2->pInventory && (pUnit = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit2->pInventory) , pUnit != 0)) {
       eD2ItemTypes eItemType;
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
+      eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
       if (eItemType == ITEMTYPE_MissilePotion) {
         *pnAttackRate = 0;
         *pnColor = 0;

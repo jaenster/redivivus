@@ -58,14 +58,14 @@ void MacResetViewport(void);
 typedef void (__stdcall *fnBinkFrameCallback)();
 #endif
 
-D2GfxSettingsStrc D2GFXRenderedData = {
+D2GfxSettingsStrc gtGfxOptions = {
     /* .bPerspectiveEnabled = */ 0x0,
     /* .bPerspectiveCapable = */ 0x1,
     /* .bLowQuality = */ 0x0,
     /* .nGamma = */ 0x9b,
     /* .bVSync = */ 0x1,
     /* .bBlendedShadows = */ 0x1
-}; D2_GLOBAL_GUARD(D2GFXRenderedData, "D2GFXRenderedData");
+}; D2_GLOBAL_GUARD(gtGfxOptions, "gtGfxOptions");
 static D2GfxSettingsStrc dwD2GFX_Gamma = {}; D2_STATIC_GUARD(dwD2GFX_Gamma, "dwD2GFX_Gamma");
 static BOOL bAspect = 0x1; D2_STATIC_GUARD(bAspect, "bAspect");
 #if D2_OS_MAC
@@ -227,7 +227,7 @@ DWORD __stdcall GetResolutionMode() {
 
 // 1.14d mac: 002b4d82
 BOOL __stdcall GetPerspectiveCapable() {
-    return D2GFXRenderedData.bPerspectiveCapable;
+    return gtGfxOptions.bPerspectiveCapable;
 }
 
 BOOL __stdcall GetFixAspect() {
@@ -241,7 +241,7 @@ void __stdcall SetPerspectiveCapable(BOOL bResult) {
       bResult = FALSE;
     }
 
-    D2GFXRenderedData.bPerspectiveCapable = bResult;
+    gtGfxOptions.bPerspectiveCapable = bResult;
 }
 
 uint32_t __stdcall IsWindowMode() {
@@ -250,40 +250,40 @@ uint32_t __stdcall IsWindowMode() {
 
 // 1.14d mac: 002b4dae
 uint32_t __stdcall IsPerspectiveActive() {
-    return D2GFXRenderedData.bPerspectiveCapable ? D2GFXRenderedData.bPerspectiveEnabled : 0;
+    return gtGfxOptions.bPerspectiveCapable ? gtGfxOptions.fPerspective : 0;
 }
 
 // 1.14d mac: 002b4cf8
 void __stdcall SetPerspective(BOOL bPerspective) {
-    D2GFXRenderedData.bPerspectiveEnabled = bPerspective;
+    gtGfxOptions.fPerspective = bPerspective;
 }
 
 BOOL __stdcall GetBlendedShadows() {
-    return D2GFXRenderedData.bBlendedShadows;
+    return gtGfxOptions.bBlendedShadows;
 }
 
 // 1.14d mac: 002b4dc8
 void __stdcall SetBlendedShadows(BOOL bResult) {
-    D2GFXRenderedData.bBlendedShadows = bResult;
+    gtGfxOptions.bBlendedShadows = bResult;
 }
 
 // 1.14d mac: 002b4e11
 BOOL __stdcall GetLowQuality() {
-    return D2GFXRenderedData.bLowQuality;
+    return gtGfxOptions.bLowQuality;
 }
 
 // 1.14d mac: 002b4dfd
 void __stdcall SetLowQuality(BOOL bResult) {
-    D2GFXRenderedData.bLowQuality = bResult;
+    gtGfxOptions.bLowQuality = bResult;
 }
 
 // 1.14d mac: 002b4e22
 void __stdcall SetGamma(DWORD dwGamma) {
     if (dwGamma) {
-      D2GFXRenderedData.nGamma = dwGamma;
+      gtGfxOptions.nGamma = dwGamma;
     }
 
-    gpfnGraphics->nfpSetGamma(D2GFXRenderedData.nGamma);
+    gpfnGraphics->nfpSetGamma(gtGfxOptions.nGamma);
 }
 
 // 1.14d mac: 002b4e54
@@ -294,7 +294,7 @@ BOOL __stdcall CheckGamma() {
 
 // 1.14d mac: 002b4e69
 void __stdcall EnableVSync() {
-    D2GFXRenderedData.bVSync = 1;
+    gtGfxOptions.bVSync = 1;
 }
 
 // 1.14d mac: 002b4e7e
@@ -445,13 +445,13 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
 #endif
     }
 
-    SetPerspectiveCapable(D2GFXRenderedData.bPerspectiveCapable);
-    BOOL bResult = gpfnGraphics->nfpInitPerspective(&D2GFXRenderedData, &gtTileDrawHelpers);
+    SetPerspectiveCapable(gtGfxOptions.bPerspectiveCapable);
+    BOOL bResult = gpfnGraphics->nfpInitPerspective(&gtGfxOptions, &gtTileDrawHelpers);
     if (!bResult) {
       if (!gpfnGraphics->nfpInitialize(hInstance)) {
         Fog::Src::ErrorManager::ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", gszUnsupportedModePerspectiveError);
       } else {
-        bResult = gpfnGraphics->nfpInitPerspective(&D2GFXRenderedData, &gtTileDrawHelpers);
+        bResult = gpfnGraphics->nfpInitPerspective(&gtGfxOptions, &gtTileDrawHelpers);
       }
     }
 
@@ -459,16 +459,16 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
 }
 
 void __stdcall RendererTogglePerspective() {
-    D2GFXRenderedData.bPerspectiveEnabled = (uint32_t)!D2GFXRenderedData.bPerspectiveEnabled;
+    gtGfxOptions.fPerspective = (uint32_t)!gtGfxOptions.fPerspective;
 }
 
 void __stdcall RendererToggleBlendedShadows() {
-    D2GFXRenderedData.bBlendedShadows = (uint32_t)!D2GFXRenderedData.bBlendedShadows;
+    gtGfxOptions.bBlendedShadows = (uint32_t)!gtGfxOptions.bBlendedShadows;
 }
 
 BOOL __stdcall ToggleLowQuality() {
-    BOOL bNewLowQuality = (BOOL)!D2GFXRenderedData.bLowQuality;
-    D2GFXRenderedData.bLowQuality = bNewLowQuality;
+    BOOL bNewLowQuality = (BOOL)!gtGfxOptions.bLowQuality;
+    gtGfxOptions.bLowQuality = bNewLowQuality;
     return bNewLowQuality;
 }
 
@@ -1393,7 +1393,7 @@ void __stdcall SetPerspectiveScale(int32_t nXScale, int32_t nYScale) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
       exit(-1);
     }
-    if (!D2GFXRenderedData.bPerspectiveEnabled) {
+    if (!gtGfxOptions.fPerspective) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
       exit(-1);
     }
@@ -1413,7 +1413,7 @@ uint32_t __stdcall IsInPerspectiveBounds(int32_t nXpos, int32_t nYpos) {
 
     {
       int nDelta;
-      if (!D2GFXRenderedData.bPerspectiveEnabled) {
+      if (!gtGfxOptions.fPerspective) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75);
         exit(-1);
       }
@@ -1441,7 +1441,7 @@ void __stdcall AdjustPerspectivePosition(int32_t nXpos, int32_t nYpos, int32_t n
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
       exit(-1);
     } else {
-      if (!D2GFXRenderedData.bPerspectiveEnabled) {
+      if (!gtGfxOptions.fPerspective) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
         exit(-1);
       }
@@ -1457,7 +1457,7 @@ void __stdcall PerspecitveScalePosition(int32_t nXpos, int32_t nYpos, int32_t nA
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
       exit(-1);
     }
-    if (!D2GFXRenderedData.bPerspectiveEnabled) {
+    if (!gtGfxOptions.fPerspective) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99);
       exit(-1);
     }
@@ -1471,7 +1471,7 @@ void __stdcall SetDefaultPerspectiveFactor() {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa8);
       exit(-1);
     }
-    if (!D2GFXRenderedData.bPerspectiveEnabled) {
+    if (!gtGfxOptions.fPerspective) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
       exit(-1);
     }
@@ -2216,7 +2216,7 @@ void __fastcall DrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScr
     int nAbsDelta = nLightDelta < 0 ? -nLightDelta : nLightDelta;
     int nAbsStepX = nLightStepX < 0 ? -nLightStepX : nLightStepX;
     int nAbsStepY = nLightStepY < 0 ? -nLightStepY : nLightStepY;
-    if (!D2GFXRenderedData.bLowQuality && nAbsStepY + nAbsStepX + nAbsDelta >= 10) {
+    if (!gtGfxOptions.bLowQuality && nAbsStepY + nAbsStepX + nAbsDelta >= 10) {
       if (nScreenY < gnMinTileDrawY || nScreenY >= gnTileClipYMin || nScreenX < gnTileInnerClipXMin || nScreenX >= gnTileInnerClipYMin) {
         return;
       }
@@ -2593,7 +2593,7 @@ void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t n
         const int nDiff1 = D2GFX_AbsLightDelta(nLight21, nLight11);
         const int nDiff2 = D2GFX_AbsLightDelta(nLight12, nLight11);
         const int nDiff3 = D2GFX_AbsLightDelta(nLight22, nLight21);
-        if (D2GFXRenderedData.bLowQuality || nDiff3 + nDiff2 + nDiff1 < 10) {
+        if (gtGfxOptions.bLowQuality || nDiff3 + nDiff2 + nDiff1 < 10) {
           nLight = nLight11;
           bFlatShaded = TRUE;
         } else {
@@ -2695,7 +2695,7 @@ void __stdcall InitWindowSize() {
     SetOption(0xb, __frame0.nContrast);
     __frame0.dwGamma = 0x9b;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Gamma", 0, (int32_t*)&__frame0.dwGamma);
-    D2GFXRenderedData.nGamma = __frame0.dwGamma;
+    gtGfxOptions.nGamma = __frame0.dwGamma;
     SetGamma(__frame0.dwGamma);
 }
 

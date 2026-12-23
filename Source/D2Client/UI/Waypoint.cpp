@@ -352,7 +352,7 @@ void __stdcall SetWaypointAreaToPlayerAct() {
       if (pRoom) {
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevel != LEVEL_None) {
-          eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+          eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
           sSetWaypointArea((uint32_t)eActNo);
           PopulateList();
           return;
@@ -552,7 +552,7 @@ void __fastcall Init(uint8_t * pPacket) {
       if (pRoom) {
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevel != LEVEL_None) {
-          neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+          neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
           sSetWaypointArea((uint32_t)neAct);
           goto apply_waypoint_packet;
         }

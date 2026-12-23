@@ -505,8 +505,8 @@ TEST_CASE("quests: A5Q6 the Worldstone objects, the zoo roll and Tyrael's arriva
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = pObject;
-    tOp.pAttacker = p->pUnit;
+    tOp.sArg.hObject = pObject;
+    tOp.hPlayer = p->pUnit;
     tOp.nObjectClassId = UnitGetClass(pObject);
     pBlock->nLastPortalObjectMode = 1;
     CHECK(A5Q6::OperateFuncTyraelPortalToEnd(&tOp) == 0);

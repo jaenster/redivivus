@@ -1553,7 +1553,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
         const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
         for (int32_t i = 0; i < D2_MAX_PLAYERS; i++) {
           if (pNode) {
-            ::UNIT* pPlayer = pNode->pUnit;
+            ::UNIT* pPlayer = pNode->hUnit;
             if (!sIsUnitType(pPlayer, UNIT_PLAYER)) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f6);
               exit(-1);
@@ -1582,7 +1582,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
                     break;
                   }
 
-                  pPlayer = pNode->pUnit;
+                  pPlayer = pNode->hUnit;
                   nDist = GetCollisionDistanceFromXY(pPlayer, nX, nY);
                 }
               }
@@ -1593,7 +1593,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
         }
 
         for (; pNode; pNode = pNode->pPrev) {
-          ::UNIT* pTarget = pNode->pUnit;
+          ::UNIT* pTarget = pNode->hUnit;
           if (nAct == pTarget->nAct) {
             const uint32_t nDist = GetCollisionDistanceFromXY(pTarget, nX, nY);
             if (nDist < (uint32_t)nBestDist && (!bNeedLOS || !D2Common::Units::TestCollisionWithUnit(pUnit, pTarget, 4))) {
@@ -1608,7 +1608,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
         uint32_t nSwitchDist = 0x7fffffff;
         if (pSwitchNode) {
           do {
-            ::UNIT* pTarget = pSwitchNode->pUnit;
+            ::UNIT* pTarget = pSwitchNode->hUnit;
             if (nAct == pTarget->nAct) {
               const uint32_t nDist = GetCollisionDistanceFromXY(pTarget, nX, nY);
               if (nDist < nSwitchDist && (!bNeedLOS || !D2Common::Units::TestCollisionWithUnit(pUnit, pTarget, 4))) {

@@ -640,7 +640,7 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetTerrorsEndCompleted"
       ],
       "usedTypes": [
@@ -1298,7 +1298,7 @@
         "InitUpdateEventAttachEventSound",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState",
         "UnitGetClient",
         "GetPlayerTradeTickOrBusy",

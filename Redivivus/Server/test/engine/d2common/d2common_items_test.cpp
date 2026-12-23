@@ -300,7 +300,7 @@ TEST_CASE("d2common: items.txt column getters read the Hand Axe row") {
     CHECK(CItems::IItemGetItemsTxtNormCode(pAxe) == (int32_t)D2cItemCode("hax"));
     CHECK(CItems::GetItemsTxtAlternateGfxIfExists(pAxe) == (int32_t)D2cItemCode("hax"));
     CHECK(CItems::GetType(D2cItemClassOf("hax")) == ITEMTYPE_Axe);
-    CHECK(CItems::GetItemDataType(pAxe) == ITEMTYPE_Axe);
+    CHECK(CItems::ITEMSGetType(pAxe) == ITEMTYPE_Axe);
     CHECK(CItems::GetItemsTxtLevel(pAxe) == 3);
     CHECK(CItems::GetItemsTxtComponent(pAxe) == 5);
     char nW = 0;
@@ -344,7 +344,7 @@ TEST_CASE("d2common: items.txt column getters read the Hand Axe row") {
     CHECK(CItems::IsStackable(pMon) == 0);
     CHECK(CItems::IsUseable(pMon) == 0);
     CHECK(CItems::HasWeaponClass(pMon, (int32_t)D2cItemCode("1hs")) == 0);
-    CHECK(CItems::GetItemDataType(pMon) == ITEMTYPE_None1);
+    CHECK(CItems::ITEMSGetType(pMon) == ITEMTYPE_None1);
     CHECK(CItems::GetHavInv((uint32_t)-1) == 0);
     CHECK(CItems::GetGemSockets((uint32_t)-1) == 0);
     free(D2cTestUnitOf(pMon));

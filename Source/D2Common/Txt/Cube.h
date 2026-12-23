@@ -96,16 +96,16 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CubeMainTxt {
 
 namespace D2Common::Txt::Cube {
 
-extern struct D2CubeMainTxt * pTxtCubeMain;
+extern struct D2CubeMainTxt * sgptCubeRecipes;
 
 } // namespace D2Common::Txt::Cube
 
 namespace D2Common::Txt::Cube {
 
 // Function declarations
-// Returns a pointer to a cube recipe by index. Validates index against nTxtCubeMainSize and returns pTxtCubeMain[index]. Returns NULL if index is out of bounds.
+// Returns a pointer to a cube recipe by index. Validates index against sgnNumCubeRecipes and returns sgptCubeRecipes[index]. Returns NULL if index is out of bounds.
 struct D2CubeMainTxt * __stdcall GetRecipeByIndex(int32_t nIndex);
-// Returns the total number of cube recipes loaded from CubMain.txt. Returns nTxtCubeMainSize global.
+// Returns the total number of cube recipes loaded from CubMain.txt. Returns sgnNumCubeRecipes global.
 int32_t __stdcall GetRecipeCount();
 void __stdcall DebugTraceHitRoll(struct UNIT * pUnit, uint32_t dwUnused);
 // Module-private: no other module references these
@@ -124,7 +124,7 @@ void __fastcall ParseInputItemField(char * pszField, struct D2CubeMainTxt * pLin
 // Wrapper for parsing a single output item field from CubMain.txt. Calls sParseOutputItem to populate a D2CubeOutputStrc at the specified index in the recipe's pOutputItem array. Used during CubMain.txt loading.
 void __fastcall ParseOutputItemField(char * pszField, struct D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3);
 void __fastcall DataTblsLinkerItemStatCost(char * pszStatName, int32_t * pnStatId, int32_t nUnused, int32_t nUnused2, int32_t nUnused3, int32_t nUnused4);
-// Loads and parses CubMain.txt (or cubeserver.txt/bin) into the pTxtCubeMain table. Allocates D2CubeMainTxt array, parses each line with 50+ fields including enabled, ladder, difficulty, class, op/param/value (conditions), nNumInputs, wVersion, 7 input descriptors (item code, quality, quantity, sockets, ethereal, etc.), and 3 output descriptors (type, level, quality, affixes, mods). Handles both text and binary formats. Stores result in pTxtCubeMain global.
+// Loads and parses CubMain.txt (or cubeserver.txt/bin) into the sgptCubeRecipes table. Allocates D2CubeMainTxt array, parses each line with 50+ fields including enabled, ladder, difficulty, class, op/param/value (conditions), nNumInputs, wVersion, 7 input descriptors (item code, quality, quantity, sockets, ethereal, etc.), and 3 output descriptors (type, level, quality, affixes, mods). Handles both text and binary formats. Stores result in sgptCubeRecipes global.
 void __fastcall LoadCubeMainTable(struct D2PoolManagerStrc * pMemory);
 // Frees the CubMain.txt table from memory. Called during game shutdown to clean up cube recipe data.
 void __stdcall FreeCubeMainTable();

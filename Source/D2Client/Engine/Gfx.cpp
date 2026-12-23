@@ -1249,7 +1249,7 @@ uint32_t __fastcall DrawItemGfx(::UNIT * pUnit, int32_t nX, int32_t nY) {
 
     int32_t nDC6Height = 0;
     int32_t nSavedX = nX;
-    eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
     if (eItemType == ITEMTYPE_GOLD) {
       nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       if (nGoldAmount >= 100) {
@@ -3165,7 +3165,7 @@ BOOL __fastcall DrawWorldUnit1(::UNIT * pUnit, uint32_t nGamma, int32_t nX, int3
     }
 
     uint32_t nCelDirection = nDirection;
-    if (eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_GOLD) {
+    if (eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_GOLD) {
       const uint32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       if (nGold < 100) {
         nCelDirection = 0;

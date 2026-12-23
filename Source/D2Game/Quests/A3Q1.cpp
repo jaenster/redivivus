@@ -329,7 +329,7 @@ BOOL __fastcall CompleteQuestStates(::SGAMEDATA * pGame, ::UNIT * pUnit, void * 
       }
 
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      ePlayerAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+      ePlayerAct = D2Common::Drlg::DrlgGetActNum(eLevel);
       if (ePlayerAct == ACT_III) {
         /* SetQuestState(LamEsensTome, state 0xd=JustCompleted) — mark fresh-this-game
                          completion */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
@@ -570,27 +570,27 @@ BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
       return 0;
     }
 
-    ::UNIT* pVictim = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = pOperation->sArg.hObject;
     if (!pVictim || UnitGetMode(pVictim) == Death) {
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pOperation->pAttacker)->pQuestRecord[pGame->nDifficulty];
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pOperation->hPlayer)->pQuestRecord[pGame->nDifficulty];
       BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_LamEsensTome, QUESTSTATE_Completed);
       if (bQuestCompleted == 1) {
-        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
         return 0;
       }
 
-      pOperation->sArg.pVictim->dwDropItemCode = 0x20626262;
-      pVictim = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
+      pOperation->sArg.hObject->dwDropItemCode = 0x20626262;
+      pVictim = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
       if (pVictim) {
         int32_t nVictimGUID;
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 2);
         pA1Q3Data = pQuestData->pQuestSpecificData.pA3Q1;
         pA1Q3Data->nPlayersInArea++;
         pA1Q3Data->bNotifiedPlayers = '\x01';
         pA1Q3Data->bCheckPartyForTome = true;
         pA1Q3Data->nTomeObjectMode = 2;
-        pVictim = pOperation->sArg.pVictim;
+        pVictim = pOperation->sArg.hObject;
         if (!pVictim) {
           nVictimGUID = -1;
         } else {
@@ -766,7 +766,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
       } else {
         *pbyStatusCode = 12;
         ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-        if (pRoom && D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) == ACT_III && pLamEsenData->nPlayersInArea) {
+        if (pRoom && D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) == ACT_III && pLamEsenData->nPlayersInArea) {
           *pbyStatusCode = 1;
         }
       }

@@ -39,7 +39,7 @@ void __fastcall AllocAndInitRoomGrids(DRLG_ROOM * pRoomEx) {
     DRLG_LEVEL* pLevel = pRoomEx->ptDrlgLevel;
     D2PoolManagerStrc* pMemory = pLevel->ptDrlg->pMemoryPool;
     eD2LevelId eLevel = pLevel->eLevelId;
-    eAct nAct = GetActNoFromLevelNumber(eLevel);
+    eAct nAct = DrlgGetActNum(eLevel);
     D2DrlgOutdoorRoomStrc* pOutdoorRoom = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
     D2LevelDefsTxt* pLevelDef = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
     int nWidth = pRoomEx->sCoords.WorldSize.x + 1;

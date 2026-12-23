@@ -253,7 +253,7 @@ struct D2UnitDataPlayerStrc {
     /* 0x050 */ int dwTradeState; // Trade state/action flags
     /* 0x054 */ uint32_t nAiState;
     /* 0x058 */ uint32_t nAcceptTradeTick; // Trade-accept timestamp/tick
-    /* 0x05C */ struct D2TradeRecordStrc * pTradeCopyInventory; // Trade snapshot copy
+    /* 0x05C */ struct D2TradeRecordStrc * hTrade; // Trade snapshot copy
     /* 0x060 */ struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs[3]; // struct D2UnitDataPlayerInteractedNPCStrc* per difficulty
     /* 0x06C */ int nInteractedNPCsRelated;
     /* 0x070 */ eD2Skills eRightSkillId; // Current right skill id

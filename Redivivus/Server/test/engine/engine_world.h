@@ -162,7 +162,7 @@ std::set<std::pair<int32_t, uint32_t>> GameUnits(::SGAMEDATA * pGame);
 void FreeUnitsExcept(::SGAMEDATA * pGame, const std::set<std::pair<int32_t, uint32_t>> & tKeep);
 
 // Runs the scope's joins as a server without a Battle.net realm: InitAsBnetServer(null), which the
-// engine's open-game mode sets (BattleNetServerService and IsBattleNetServer both cleared), so
+// engine's open-game mode sets (pEventCallbackTable and IsBattleNetServer both cleared), so
 // IsValidChecks skips the realm's token lookup. The destructor hands the realm table back through
 // InitAsBnetServer.
 class NoBattleNetScope {

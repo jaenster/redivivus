@@ -427,18 +427,18 @@ BOOL __fastcall SetRewardForPlayersInTower(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 // 1.14d mac: 0021debb
 BOOL __fastcall OperateFuncReadTowerTome(D2ObjectOperateFnArg * pOperation) {
     ::SGAMEDATA* pGame;
-    ::UNIT* pUnit = pOperation->sArg.pVictim;
+    ::UNIT* pUnit = pOperation->sArg.hObject;
     if (!pUnit || UnitGetMode(pUnit) == Death) {
       D2ObjectsTxt* pObjectsTxt;
       D2Common::Units::ChangeAnimMode(pUnit, 1);
       pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       pGame = pOperation->sArg.pGame;
-      GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
+      GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
     }
 
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_ForgottenTower);
     if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
-      SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x7f);
+      SendNpcInfoPacket(pOperation->hPlayer, pOperation->sArg.hObject, 0x7f);
       if (pQuestData->nStateFlag <= 1) {
         SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q5.cpp", 0x202);
         if (pQuestData->nStateFlagPrev < 1) {
@@ -675,7 +675,7 @@ void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return;
     }
 
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eActNo != ACT_I) {
       return;
     }

@@ -2046,7 +2046,7 @@
         "GetInventoryRecordId",
         "GetGridDimensions",
         "sReinitializeInventoryGrid",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetMagicSuffix",
         "StatsGetCurrentStat",
         "GetMaxStack"

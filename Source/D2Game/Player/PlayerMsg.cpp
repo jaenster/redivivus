@@ -178,7 +178,7 @@ typedef void (__fastcall *pfnPlayerModeNetMsg)(::SGAMEDATA * pGame, ::UNIT * pUn
 typedef void (__fastcall *fpForEachClientFn)(SCLIENT * pClient, void * pContext);
 #endif
 
-D2NET_SERVER_D2GS_ClientToServer NET_D2GS_SERVER_INCOMING[] = {
+D2NET_SERVER_D2GS_ClientToServer sgcptIncomingMessageChart[] = {
     /* [0x00] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x0
@@ -591,7 +591,7 @@ D2NET_SERVER_D2GS_ClientToServer NET_D2GS_SERVER_INCOMING[] = {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveWardenResponseReturnOk,
         /* .field1_0x4 = */ 0x0
     }
-}; D2_GLOBAL_GUARD(NET_D2GS_SERVER_INCOMING, "NET_D2GS_SERVER_INCOMING"); static_assert(sizeof(NET_D2GS_SERVER_INCOMING) / sizeof(NET_D2GS_SERVER_INCOMING[0]) == CCMD_COUNT, "one row per game command");
+}; D2_GLOBAL_GUARD(sgcptIncomingMessageChart, "sgcptIncomingMessageChart"); static_assert(sizeof(sgcptIncomingMessageChart) / sizeof(sgcptIncomingMessageChart[0]) == CCMD_COUNT, "one row per game command");
 static D2PlayerModeNetMsgStrc gaPlayerModeNetMsgTable[20] = {
     {
         /* .pfnSend = */ &D2Game::PLAYER::PlayerMsg::SendPlayerStopAndAtributeUpdate,
@@ -1073,10 +1073,10 @@ static void __stdcall sStartModeID(eD2Skills eSkillId, ::SGAMEDATA * pGame, ::UN
 static eD2ServerIncomingStatus __stdcall sIsOtherAct(::UNIT * pUnit, ::UNIT * pUnit2) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct eActThis = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    eAct eActThis = D2Common::Drlg::DrlgGetActNum(eLevelId);
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct eActOther = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    eAct eActOther = D2Common::Drlg::DrlgGetActNum(eLevelId);
     /* This looks weird. But if the 2 units are not in the same act, it returns;
 
                          imagen 2 chars, one in act 1 and one in act 3.
@@ -1090,8 +1090,8 @@ static eD2ServerIncomingStatus __stdcall sIsOtherAct(::UNIT * pUnit, ::UNIT * pU
 }
 
 static inline int GetActMismatchInline(::UNIT * pUnit, ::UNIT * pUnit2) {
-    eAct eActUnit = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit)));
-    if (eActUnit == D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit2)))) {
+    eAct eActUnit = D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit)));
+    if (eActUnit == D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit2)))) {
       return 0;
     }
 
@@ -1318,10 +1318,10 @@ static eD2ServerIncomingStatus __stdcall sCloseEnoughToInteract(::SGAMEDATA * pG
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct eActUnit = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    eAct eActUnit = D2Common::Drlg::DrlgGetActNum(eLevelId);
     pRoom = D2Common::Units::UnitGetRoom(pTargetUnit);
     eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct eActOfTarget = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    eAct eActOfTarget = D2Common::Drlg::DrlgGetActNum(eLevelId);
     if (eActUnit != eActOfTarget) {
       return SERVERSTATUS_BAD_DATA;
     }
@@ -1640,8 +1640,8 @@ static int32_t __stdcall sPlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uin
       return 1;
     }
 
-    const uint8_t nUnitAct = (uint8_t)D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit)));
-    if (nUnitAct != D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pWaypointObj)))) {
+    const uint8_t nUnitAct = (uint8_t)D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit)));
+    if (nUnitAct != D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pWaypointObj)))) {
       return 2;
     }
 
@@ -1830,7 +1830,7 @@ static D2SkillStrc * __stdcall sGetDualSwingSkill(D2SkillStrc * pSkill, ::UNIT *
     ::UNIT* pRightWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
     if (pRightWeapon) {
       bIsNotBroken = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightWeapon);
-      if (!bIsNotBroken || (eWeaponType = D2Common::ITEMS::Items::GetItemDataType(pRightWeapon) , eWeaponType == ITEMTYPE_MissilePotion)) {
+      if (!bIsNotBroken || (eWeaponType = D2Common::ITEMS::Items::ITEMSGetType(pRightWeapon) , eWeaponType == ITEMTYPE_MissilePotion)) {
         pRightWeapon = 0;
       }
     }
@@ -1838,7 +1838,7 @@ static D2SkillStrc * __stdcall sGetDualSwingSkill(D2SkillStrc * pSkill, ::UNIT *
     ::UNIT* pLeftWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
     if (pLeftWeapon) {
       bIsNotBroken = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftWeapon);
-      if (!bIsNotBroken || (eWeaponType = D2Common::ITEMS::Items::GetItemDataType(pLeftWeapon) , eWeaponType == ITEMTYPE_MissilePotion)) {
+      if (!bIsNotBroken || (eWeaponType = D2Common::ITEMS::Items::ITEMSGetType(pLeftWeapon) , eWeaponType == ITEMTYPE_MissilePotion)) {
         pLeftWeapon = 0;
       }
     }
@@ -3381,10 +3381,10 @@ eD2ServerIncomingStatus __fastcall ReceiveReturnBadParams2(::SGAMEDATA * pGame, 
 // If target level is in the same act as the player, spawns a red portal (object 0x3B) at player position-5 X. If target is LEVEL_None, loads current act's town. If target is a different act, calls InitLevel directly. Used by SCMD handlers that warp the player to a new area.
 // 1.14d mac: 002001e9
 void __fastcall LoadAreaOrSpawnPortal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2LevelId eLevel, int32_t nMasks) {
-    eAct eTargetAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eTargetAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eCurLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct eCurrentAct = D2Common::Drlg::GetActNoFromLevelNumber(eCurLevelId);
+    eAct eCurrentAct = D2Common::Drlg::DrlgGetActNum(eCurLevelId);
     if (eLevel == LEVEL_None) {
       eD2LevelId eTownLevelId;
       eTownLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(eCurrentAct);
@@ -3751,10 +3751,10 @@ eD2ServerIncomingStatus __fastcall ReceiveQuestItemPickup(::SGAMEDATA * pGame, :
       eAct eActPlayer;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      eActPlayer = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+      eActPlayer = D2Common::Drlg::DrlgGetActNum(eLevelId);
       pRoom = D2Common::Units::UnitGetRoom(pQuestItem);
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      eActItem = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+      eActItem = D2Common::Drlg::DrlgGetActNum(eLevelId);
       if (eActPlayer != eActItem) {
         return SERVERSTATUS_BAD_DATA;
       }
@@ -3859,10 +3859,10 @@ eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, ::UNIT 
     pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, 1);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, 0);
-    D2Common::Drlg::GetActNoFromLevelNumber(LEVEL_None);
+    D2Common::Drlg::DrlgGetActNum(LEVEL_None);
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    nAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    nAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
     eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(nAct);
     GAME::Level::InitLevel(pGame, pUnit, eLevelId, bArena);
     PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, 1, 0, 0, 1);
@@ -4853,7 +4853,7 @@ eD2ServerIncomingStatus __fastcall ReceiveWardenResponseReturnOk(::SGAMEDATA * p
 }
 
 // C->S PACKET DISPATCHER - PlrMsg.cpp
-// Dispatch table: NET_D2GS_SERVER_INCOMING at 0x006E0D18 (103 entries, 8 bytes each)
+// Dispatch table: sgcptIncomingMessageChart at 0x006E0D18 (103 entries, 8 bytes each)
 // Entry: {fpHandler:4, bRequiresAlive:4}
 // Handler: eD2ServerIncomingStatus __fastcall (SGAMEDATA*, UNIT*, char*, size_t)
 // Alive-check bypass: opcodes 0x14, 0x15, 0x3C, 0x43, 0x66
@@ -4864,7 +4864,7 @@ eD2ServerIncomingStatus __fastcall HandleIncomingPacketAfterClientCheck(::SGAMED
     if (!bCmd || bCmd >= 0x67) {
       return SERVERSTATUS_BAD_PARAMS;
     }
-    if (!NET_D2GS_SERVER_INCOMING[bCmd].fpHandler) {
+    if (!sgcptIncomingMessageChart[bCmd].pfnProcess) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
@@ -4896,12 +4896,12 @@ eD2ServerIncomingStatus __fastcall HandleIncomingPacketAfterClientCheck(::SGAMED
       if (pGame->dwLastActivityTime > 1) {
         pGame->dwLastActivityTime = Fog::Src::LogManager::GetHighResolutionTime();
       }
-      if (IsBadCodePtr((FARPROC)NET_D2GS_SERVER_INCOMING[bCmd].fpHandler)) {
+      if (IsBadCodePtr((FARPROC)sgcptIncomingMessageChart[bCmd].pfnProcess)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a4);
         exit(-1);
       }
 
-      return NET_D2GS_SERVER_INCOMING[bCmd].fpHandler(pGame, pUnit, pBytes, nSize);
+      return sgcptIncomingMessageChart[bCmd].pfnProcess(pGame, pUnit, pBytes, nSize);
     }
 
     return SERVERSTATUS_OK;

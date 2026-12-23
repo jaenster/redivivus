@@ -1216,7 +1216,7 @@ BOOL __fastcall SrvDoFuncBaalCorpseExplosionWave(::SGAMEDATA * pGame, ::UNIT * p
     sBaalWaveParam.pAttacker = pUnit;
     sBaalWaveParam.eSkillId = SKILL_BaalCorpseExplode;
     sBaalWaveParam.nSkillLevel = nSkillLvl;
-    sBaalWaveParam.fpFunction = BaalWaveFunc;
+    sBaalWaveParam.pfnAreaAffect = BaalWaveFunc;
     sBaalWaveParam.nDistance = GetLinearParam56Inline(eSkill, nSkillLvl);
     SkillsServer::ForEachUnitBaalWave(pGame, &sBaalWaveParam);
     return 1;

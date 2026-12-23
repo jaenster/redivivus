@@ -874,7 +874,7 @@ void __fastcall GenerateLevel(DRLG_LEVEL * pLevel) {
     DrlgGrid::InitGridCells(pMemory, &pDrlgLevelData->sGridLink, nWidth, nHeight);
     DrlgGrid::InitGridCells(pMemory, &pDrlgLevelData->sGridOutdoor, nWidth, nHeight);
     DrlgGrid::InitGridCells(pMemory, &pDrlgLevelData->sGridMisc, nWidth, nHeight);
-    eAct eActNo = GetActNoFromLevelNumber(pLevel->eLevelId);
+    eAct eActNo = DrlgGetActNum(pLevel->eLevelId);
     DrlgVer::CreateRoomVertices(pMemory, &pDrlgLevelData->pVertices, (D2DrlgCoordStrc*)&pLevel->sCoordinatesAndSize, '\0', pDrlgLevelData->pOrthData);
     sSimplifyOutdoorPoints(pMemory, &pDrlgLevelData->pVertices);
     if (pLevel->eLevelId == 134) {

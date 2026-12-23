@@ -1384,7 +1384,7 @@ void __stdcall SetActiveActFromPlayerRoom() {
       if (pRoom) {
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevel != LEVEL_None) {
-          eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+          eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
           sSetActiveAct((uint32_t)eActNo);
           return;
         }

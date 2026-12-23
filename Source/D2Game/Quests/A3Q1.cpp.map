@@ -342,7 +342,7 @@
         "GetPlayerData",
         "GetQuestState",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState",
         "SendQuestInfoToUnit"
       ],
@@ -881,7 +881,7 @@
         "ExecuteFuncForEveryPartyMember",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber"
+        "DrlgGetActNum"
       ],
       "usedTypes": [
         "D2BitBufferStrc",

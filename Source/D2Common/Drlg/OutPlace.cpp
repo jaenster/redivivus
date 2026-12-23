@@ -1141,7 +1141,7 @@ void __fastcall PlaceAct1245OutdoorBorders(DRLG_LEVEL * pLevel) {
     int nDy;
     int nNextDx;
     int nNextDy;
-    eAct eActNo = GetActNoFromLevelNumber(pLevel->eLevelId);
+    eAct eActNo = DrlgGetActNum(pLevel->eLevelId);
     D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     D2DrlgVertexStrc* pVertex = pOutdoors->pVertices;
     D2DrlgVertexStrc* pNext = pVertex->pNext;

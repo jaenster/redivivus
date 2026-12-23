@@ -637,7 +637,7 @@
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
         "KillAllInLevel",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "DrlgRoomGetRoomFromAct",
         "DrlgRoomGetLevelIdFromRoom",
         "CheckForModeZeroDeath",

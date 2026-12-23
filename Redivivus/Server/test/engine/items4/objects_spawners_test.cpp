@@ -1,7 +1,7 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
 // The ObjectsMode trap spawners and the chest-type dispatch that routes to them
-// (gapObjectOperateCallbacks at 0x00732cec, ObjmodeDispatchChestType at 0x005817a0), run on an object
+// (sgObjectTrapHandlers at 0x00732cec, ObjmodeDispatchChestType at 0x005817a0), run on an object
 // in the Cold Plains: the four siege spawners, the companion chests and the random trap monsters.
 #include "Redivivus/Server/test/engine/items4/items4_fixture.h"
 

@@ -52,8 +52,8 @@ D2ObjectOperateFnArg Operate(::SGAMEDATA * pGame, UNIT * pForge, UNIT * pAttacke
     D2ObjectOperateFnArg t;
     memset(&t, 0, sizeof(t));
     t.sArg.pGame = pGame;
-    t.sArg.pVictim = pForge;
-    t.pAttacker = pAttacker;
+    t.sArg.hObject = pForge;
+    t.hPlayer = pAttacker;
     t.nObjectClassId = pForge ? (int)UnitGetClass(pForge) : -1;
     return t;
 }

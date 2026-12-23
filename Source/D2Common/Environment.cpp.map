@@ -200,7 +200,7 @@
         "DrlgEnvUpdatePeriodOfDay",
         "DrlgEnvGetEnvironmentFromAct",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateEnvironmentCycle",
         "sDrlgEnvUpdateLightIntensity",
         "sDrlgEnvUpdateLightColor"
@@ -393,7 +393,7 @@
         "DrlgEnvNextEnvCycle",
         "DrlgEnvGetEnvironmentFromAct",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateLightIntensity",
         "sDrlgEnvUpdateLightColor"
       ],
@@ -456,7 +456,7 @@
         "DrlgEnvInitEnvironment",
         "DrlgEnvGetEnvironmentFromAct",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateLightIntensity",
         "sDrlgEnvInitEnvironmentCycle",
         "sDrlgEnvUpdateLightColor",
@@ -616,7 +616,7 @@
         "DrlgEnvSetNextTimeRate",
         "DrlgEnvGetEnvironmentFromAct",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateLightIntensity",
         "sDrlgEnvUpdateLightColor"
       ],
@@ -652,7 +652,7 @@
       "calledFunctions": [
         "DrlgEnvTaintedSunBegin",
         "DrlgEnvGetEnvironmentFromAct",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateLightIntensity",
         "sDrlgEnvInitEnvironmentCycle",
         "sDrlgEnvUpdateLightColor"
@@ -683,7 +683,7 @@
       "calledFunctions": [
         "DrlgEnvTaintedSunEnd",
         "DrlgEnvGetEnvironmentFromAct",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateLightIntensity"
       ],
       "usedTypes": [

@@ -3653,7 +3653,7 @@
         "UnitGetRoom",
         "GetPlayerUnitUI",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber"
+        "DrlgGetActNum"
       ],
       "usedTypes": [
         "ROOM",
@@ -4837,7 +4837,7 @@
         "GetItemName",
         "GetLocaleString",
         "ItemsGetLine",
-        "GetItemDataType",
+        "ITEMSGetType",
         "CheckItemFlag",
         "CONTAINER_InitializeBuffer",
         "strcpy",
@@ -4959,7 +4959,7 @@
       "calledFunctions": [
         "ShowBookTooltip",
         "GetLocaleString",
-        "GetItemDataType",
+        "ITEMSGetType",
         "ItemsGetLine",
         "sAppendQuanity",
         "toUnicode",
@@ -5137,7 +5137,7 @@
         "ShowTransmogrifyTooltip",
         "CheckItemFlag",
         "ItemBuildSetItemTooltip",
-        "GetItemDataType",
+        "ITEMSGetType",
         "ShowBookTooltip",
         "ItemTypesGetClass",
         "ItemsGetLine",

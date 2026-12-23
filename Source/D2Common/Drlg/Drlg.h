@@ -311,7 +311,7 @@ namespace D2Common::Drlg {
 // Function declarations
 void __fastcall PlayerSetSkillHitFlagAndStoreTarget(struct UNIT * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid);
 int32_t __stdcall LevelDefsGetLevelType(eD2LevelId eLevel);
-eAct __stdcall GetActNoFromLevelNumber(eD2LevelId eLevel);
+eAct __stdcall DrlgGetActNum(eD2LevelId eLevel);
 int32_t __stdcall LevelDefsGetSaveMonsters(eD2LevelId eLevel);
 int32_t __stdcall LevelDefsGetLOSDraw(eD2LevelId eLevel);
 // Iterates all substitution groups in a DRLG level-sub file and attempts to place each group's tile pattern on the outdoor room grid. Act 1: sweeps interior grid positions, applies overlap-checked tiles directly. Act 2: matches tile types and applies a randomly selected variant (using pSubTxt probability and the room seed) at each matching grid cell. Writes tile data via ApplyLvlSubTileData.

@@ -335,7 +335,7 @@
         "GetCompCodeByIndex",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "MonStatsGetBaseId",
         "CheckClassId"
       ],

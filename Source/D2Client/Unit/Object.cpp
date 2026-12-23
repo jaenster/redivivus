@@ -382,7 +382,7 @@ void __fastcall AllocObjectData(::UNIT * pUnit, ROOM * pRoom, int32_t nXPos, int
       case 0x3b:
         {
           eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-          nAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+          nAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
           eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(nAct);
           if ((int)eLevelId > 0xff) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
@@ -570,8 +570,8 @@ static void sUpdateAnimation(::UNIT * pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_PREDRAW;
         }
 
-        if (pTxtLine->Parm[7]) {
-          if (pTxtLine->Parm[7] == 0xff) {
+        if (pTxtLine->Param[7]) {
+          if (pTxtLine->Param[7] == 0xff) {
             Source::ClientEngine::SpawnMonstersAroundUnit(pUnit, 0x153, 4);
           } else {
             Source::ClientEngine::SpawnMonstersAroundUnit(pUnit, 0x97, 4);

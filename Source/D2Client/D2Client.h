@@ -515,7 +515,7 @@ struct D2ChatPlayerNameNodeStrc {
 #define D2_DEFINED_D2ClassIconWithNameStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ClassIconWithNameStrc {
     /* 0x00 */ struct DC6 * pD2Archive;
-    /* 0x04 */ char szSpelliconPath[30];
+    /* 0x04 */ char pszFileName[30];
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2ClassIconWithNameStrc
 #ifndef D2_DEFINED_D2ClientGameDataStrc
@@ -906,10 +906,10 @@ struct D2EscMenuItemStrc {
     /* 0x114 */ void (__fastcall *fpClickCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked when the item is activated; ClickMenuItem loads ECX with the item
     /* 0x118 */ void (__fastcall *fpInitCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked once from LoadLocalizedImages to seed nImageIndex from the live setting
     /* 0x11C */ void (__fastcall *fpDrawCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked every frame from DrawEscMenu to refresh nImageIndex before the row is drawn
-    /* 0x120 */ uint32_t nSubImageCount; // Number of sub-images (max 4)
+    /* 0x120 */ uint32_t dwCount; // Number of sub-images (max 4)
     /* 0x124 */ uint32_t nImageIndex; // Current image index or state
     /* 0x128 */ int bSelected; // Boolean: is this item selected
-    /* 0x12C */ char szSubImagePath[4][260]; // Paths of the sub-images (nSubImageCount of them, max 4)
+    /* 0x12C */ char pcChoiceFile[4][260]; // Paths of the sub-images (nSubImageCount of them, max 4)
     /* 0x53C */ struct DC6 * pDC6Main; // Loaded main DC6 image
     /* 0x540 */ struct DC6 * pDC6SubImages[4]; // Array of loaded sub-image DC6 pointers
 };
@@ -1129,7 +1129,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxMemoryStrc {
 #ifndef D2_DEFINED_D2GfxSettingsStrc
 #define D2_DEFINED_D2GfxSettingsStrc
 struct D2GfxSettingsStrc {
-    /* 0x00 */ BOOL bPerspectiveEnabled;
+    /* 0x00 */ BOOL fPerspective;
     /* 0x04 */ BOOL bPerspectiveCapable;
     /* 0x08 */ BOOL bLowQuality;
     /* 0x0C */ int nGamma;
@@ -2719,8 +2719,8 @@ struct D2PlayerModeAttribsStrc {
 #ifndef D2_DEFINED_D2PlayerModeFnPairStrc
 #define D2_DEFINED_D2PlayerModeFnPairStrc
 struct D2PlayerModeFnPairStrc {
-    /* 0x00 */ void (__fastcall *pfnMoveToLocation)(::SGAMEDATA *, struct UNIT *, DWORD, int32_t, int32_t); // Called by PlrModesMoveToLocation as gaPlayerModeMoveFuncs[n*2]: RET 0xc, three stack arguments
-    /* 0x04 */ void (__fastcall *pfnStartMode)(::SGAMEDATA *, struct UNIT *, DWORD, struct UNIT *); // Called by StartModeID as gaPlayerModeMoveFuncs[n*2+1]: RET 8, two stack arguments
+    /* 0x00 */ void (__fastcall *pfnStartXY)(::SGAMEDATA *, struct UNIT *, DWORD, int32_t, int32_t); // Called by PlrModesMoveToLocation as gaPlayerModeMoveFuncs[n*2]: RET 0xc, three stack arguments
+    /* 0x04 */ void (__fastcall *pfnStartID)(::SGAMEDATA *, struct UNIT *, DWORD, struct UNIT *); // Called by StartModeID as gaPlayerModeMoveFuncs[n*2+1]: RET 8, two stack arguments
 };
 #endif // D2_DEFINED_D2PlayerModeFnPairStrc
 #ifndef D2_DEFINED_D2PlayerModeNetMsgStrc
@@ -3517,7 +3517,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) ListBoxImplementation {
     /* 0x18073C */ uint32_t nTotalLineCount; // 004be579 LISTBOX_AddItem increments it once per non-null column
     /* 0x180740 */ uint32_t nDefaultTextColor; // 004be6cb LISTBOX_AddItem - default value used when bUseDefaultValue
     /* 0x180744 */ uint32_t nDefaultFont; // 004beed2 LISTBOX_Draw
-    /* 0x180748 */ uint16_t nItemCount; // ushort. LISTBOX_GetItemCount @004be0a0 MOVZX EAX,word ptr[ECX+0x180748]; AddItem guards <0x80 and increments; ClearAllItems zeroes it
+    /* 0x180748 */ uint16_t mNumEntries; // ushort. LISTBOX_GetItemCount @004be0a0 MOVZX EAX,word ptr[ECX+0x180748]; AddItem guards <0x80 and increments; ClearAllItems zeroes it
     /* 0x18074A */ void (*pfnOnItemActivated)(); // 004bec07 MOV EAX,[EDI+0x18074a] / 004bec0d CALL EAX, no arguments pushed. Also the null guard at the head of LISTBOX_OnMouseClick, SelectPrevItem @004be913, SelectNextItem @004be993, HitTestItem @004bea6c.
     /* 0x18074E */ int nVisibleRows;
     /* 0x180752 */ int32_t nThumbStartSegment; // 004be12c LISTBOX_DrawScrollbar

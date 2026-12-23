@@ -1440,7 +1440,7 @@
         "SetAndReturnLastFont",
         "GetPlayerUnitUI",
         "GetItemByGridOffset",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetBeltType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

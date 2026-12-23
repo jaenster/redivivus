@@ -367,7 +367,7 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState"
       ],
       "usedTypes": [
@@ -540,7 +540,7 @@
         "exit",
         "SearchForValueInIntArray32",
         "AddPlayerToList",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetNumberOfPopulatedRoomsInLevel",
         "DebugPrint",
         "SetStateFlag",

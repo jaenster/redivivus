@@ -179,7 +179,7 @@ BOOL __fastcall PlayerCheckNearTravincal(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pPlayerRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct == ACT_III) {
       D2QuestDataA3Q5Strc* pA3Q5Data;
       pQuestDataBlackenedTemple = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheBlackenedTemple);
@@ -612,7 +612,7 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, voi
       return;
     }
 
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eActNo != ACT_III) {
       return;
     }
@@ -683,7 +683,7 @@ BOOL __fastcall PlayerCheckKhalimsWillItems(::SGAMEDATA * pGame, ::UNIT * pUnit,
       return 0;
     }
 
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_III) {
       return 0;
     }
@@ -737,7 +737,7 @@ void __fastcall PlayerCompleteKhalimsWill(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eActNo != ACT_III) {
       return;
     }
@@ -780,19 +780,19 @@ static D2_FORCEINLINE D2BitBufferStrc * A3Q5_GetQuestRecord(::SGAMEDATA * pGame,
 // Slot from objects.txt bOperateFunction 53.
 // 1.14d mac: 00231721
 BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation) {
-    if (!pOperation->sArg.pVictim || UnitGetMode(pOperation->sArg.pVictim) == Death) {
-      ::UNIT* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOperation->pAttacker->pInventory);
+    if (!pOperation->sArg.hObject || UnitGetMode(pOperation->sArg.hObject) == Death) {
+      ::UNIT* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOperation->hPlayer->pInventory);
       if (pWeapon && D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) == 0x20326671) {
         D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheBlackenedTemple);
         D2QuestDataA3Q5Strc* pA3Q5Data = pQuestData->pQuestSpecificData.pA3Q5;
         pA3Q5Data->nCompellingOrbUseCount++;
         if (pA3Q5Data->nCompellingOrbUseCount >= 2) {
-          D2Common::QuestRecord::SetQuestState(A3Q5_GetQuestRecord(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_KhalimsWill, QUESTSTATE_Completed);
-          D2Common::QuestRecord::SetQuestState(A3Q5_GetQuestRecord(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_KhalimsWill, QUESTSTATE_JustCompleted);
-          RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->pAttacker, 0x20326671);
-          if (D2Common::QuestRecord::GetQuestState(A3Q5_GetQuestRecord(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04)
-              && !D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheBlackenedTemple, QUESTSTATE_Completed)) {
-            D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
+          D2Common::QuestRecord::SetQuestState(A3Q5_GetQuestRecord(pOperation->sArg.pGame, pOperation->hPlayer), QUEST_KhalimsWill, QUESTSTATE_Completed);
+          D2Common::QuestRecord::SetQuestState(A3Q5_GetQuestRecord(pOperation->sArg.pGame, pOperation->hPlayer), QUEST_KhalimsWill, QUESTSTATE_JustCompleted);
+          RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->hPlayer, 0x20326671);
+          if (D2Common::QuestRecord::GetQuestState(A3Q5_GetQuestRecord(pOperation->sArg.pGame, pOperation->hPlayer), QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04)
+              && !D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->hPlayer), QUEST_TheBlackenedTemple, QUESTSTATE_Completed)) {
+            D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->hPlayer), QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
           }
 
           ::UNIT* pMonster = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_MONSTER, pA3Q5Data->nCompellingOrbGUID);
@@ -801,10 +801,10 @@ BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
             Monster::AI::BossLaunchOrbAtObject(pOperation->sArg.pGame, pMonster);
           }
 
-          D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
-          D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(!pOperation->sArg.pVictim ? -1 : UnitGetClass(pOperation->sArg.pVictim));
+          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 1);
+          D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(!pOperation->sArg.hObject ? -1 : UnitGetClass(pOperation->sArg.hObject));
           ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-          GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
+          GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
           pA3Q5Data->bOrbSmashed = true;
           NotifyPlayersAboutEvent(pQuestData->pGame, 10);
           if (IsBadCodePtr((FARPROC)pQuestData->pSequence)) {
@@ -813,13 +813,13 @@ BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
           }
 
           pQuestData->pSequence(pQuestData);
-          uint16_t nPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);
+          uint16_t nPartyId = UNIT::SUnit::GetPartyId(pOperation->hPlayer);
           if (nPartyId != 0xffff) {
             UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nPartyId, (::fpPartyMemberFunction)PlayerCompleteKhalimsWill, nullptr);
           }
         }
       } else {
-        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
       }
     }
 

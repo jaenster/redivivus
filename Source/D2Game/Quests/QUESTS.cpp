@@ -339,7 +339,7 @@ static void __stdcall sDispatchBroadcast(bool bFlag1, uint8_t bFlag2, D2QuestArg
       pPlayerRoom = D2Common::Units::UnitGetRoom(pQuestArg->pPlayer);
       if (pPlayerRoom) {
         eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pPlayerRoom);
-        ePlayerAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+        ePlayerAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
       }
     }
 
@@ -736,7 +736,7 @@ void __fastcall SendQuestUpdateToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, int
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel && pQuestInfo->nAct == D2Common::Drlg::GetActNoFromLevelNumber(eLevel)) {
+    if (eLevel && pQuestInfo->nAct == D2Common::Drlg::DrlgGetActNum(eLevel)) {
       D2SCmdQuestAlertStrc sPacket;
       memset(&sPacket, 0, sizeof(sPacket));
       sPacket.nPacketId = 0x5d;
@@ -1186,7 +1186,7 @@ void __fastcall DispatchObjectEvent(::SGAMEDATA * pGame, ::UNIT * pObject) {
         return;
       case 0xbd:
         eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+        eActNo = D2Common::Drlg::DrlgGetActNum(eLevelId);
         if (eActNo == ACT_I) {
           if (pGame->pQuestControl) {
             pQuestData = pGame->pQuestControl->pQuestData;
@@ -1326,7 +1326,7 @@ void __fastcall InitFuncLamEsenTome(D2ObjectInitFnArg * pInitArg) {
 
 // 1.14d mac: 0021582d
 void __fastcall CheckGoldenBirdDrop(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    if (D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit))) != ACT_III) {
+    if (D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit))) != ACT_III) {
       return;
     }
 
@@ -1351,7 +1351,7 @@ void __fastcall OnGoldenBirdCouncilKilled(::SGAMEDATA * pGameStrc, ::UNIT * pUni
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct eCurAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eCurAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eCurAct != ACT_III) {
       return;
     }
@@ -1782,18 +1782,18 @@ BOOL __fastcall IsPortalFromDuriel(::SGAMEDATA * pGame, POINT * pPoint, eD2Level
 
 // 1.14d mac: 00216ad5
 BOOL __fastcall OpenQuestChest(D2ObjectOperateFnArg * pOperation) {
-    if (D2Common::Units::GetAnimModeInline(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimModeInline(pOperation->sArg.hObject) == eD2ObjectAnimMode_ns::Neutral) {
       POINT sCoords;
-      D2Common::Units::GetCoords(pOperation->sArg.pVictim, &sCoords);
+      D2Common::Units::GetCoords(pOperation->sArg.hObject, &sCoords);
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       if (pObjectsTxt->Mode[1]) {
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, Operating);
-        GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame, 0, 0);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, Operating);
+        GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame, 0, 0);
       } else {
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, Opened);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, Opened);
       }
 
-      ::UNIT* pObject = pOperation->sArg.pVictim;
+      ::UNIT* pObject = pOperation->sArg.hObject;
       if (pObject) {
         pObject->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       }
@@ -1828,7 +1828,7 @@ void __fastcall SendQuestStatePacket(::UNIT * pUnit, int bQuestId, uint8_t bReas
         return;
       }
 
-      eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+      eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
       if (eActNo < bReasoned) {
         return;
       }

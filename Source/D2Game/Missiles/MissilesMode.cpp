@@ -5235,11 +5235,11 @@ int __fastcall SrvDoFuncTowerChestSpawner(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (nCurrentFrame == (int)pMissilesTxt->Range - pMissilesTxt->Param1) {
       nRandDelta = D2Common::Units::Missile::GetTargetX(pUnit);
       sOperateArg.sArg.pGame = pGame;
-      sOperateArg.pAttacker = 0;
+      sOperateArg.hPlayer = 0;
       pTargetObj = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nRandDelta);
       if (pTargetObj) {
         sOperateArg.pSeed = &pTargetObj->sSeed;
-        sOperateArg.sArg.pVictim = pTargetObj;
+        sOperateArg.sArg.hObject = pTargetObj;
         sOperateArg.nObjectClassId = UnitGetClass(pTargetObj);
         Objects::ObjectsMode::MissleKilled(&sOperateArg);
       }

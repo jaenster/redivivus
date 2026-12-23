@@ -81,15 +81,15 @@ TEST_CASE("d2game player: a trade whose payer lost the offered gold is reset on 
     SetStat(t.A(), UNITSTAT_gold, 1000);
     t.Open();
     t.Click(t.A(), kOfferGold, 600);
-    REQUIRE(Data(t.A())->pTradeCopyInventory != nullptr);
-    REQUIRE(Data(t.A())->pTradeCopyInventory->nGoldOffered == 600);
+    REQUIRE(Data(t.A())->hTrade != nullptr);
+    REQUIRE(Data(t.A())->hTrade->nGoldOffered == 600);
     SetStat(t.A(), UNITSTAT_gold, 100);
     t.Drain();
     t.Click(t.A(), kAcceptTrade);
     t.Click(t.B(), kAcceptTrade);
     CHECK(Data(t.A())->dwTradeState == 5);
     CHECK(Data(t.B())->dwTradeState == 5);
-    CHECK(Data(t.A())->pTradeCopyInventory->nGoldOffered == 0);
+    CHECK(Data(t.A())->hTrade->nGoldOffered == 0);
     CHECK(Stat(t.A(), UNITSTAT_gold) == 1000);
     CHECK(Stat(t.B(), UNITSTAT_gold) == 0);
     const std::string sA = t.tA.TakePackets();
@@ -111,7 +111,7 @@ TEST_CASE("d2game player: a trade the receiver cannot hold the gold of is reset 
     SetStat(t.A(), UNITSTAT_gold, 1000);
     t.Open();
     t.Click(t.A(), kOfferGold, 500);
-    REQUIRE(Data(t.A())->pTradeCopyInventory->nGoldOffered == 500);
+    REQUIRE(Data(t.A())->hTrade->nGoldOffered == 500);
     // Level 1: limit 10000.
     SetStat(t.B(), UNITSTAT_gold, 9800);
     t.Drain();
@@ -195,7 +195,7 @@ TEST_CASE("d2game player: a second accept-request cancels an open trade") {
     Deal t;
     REQUIRE(t.Ok());
     t.Open();
-    REQUIRE(Data(t.B())->pTradeCopyInventory != nullptr);
+    REQUIRE(Data(t.B())->hTrade != nullptr);
     t.Drain();
     t.Click(t.B(), kAcceptRequest);
     CHECK(Trade::IsInteractingWithPlayer(Town().pGame, t.A(), 0) == 0);

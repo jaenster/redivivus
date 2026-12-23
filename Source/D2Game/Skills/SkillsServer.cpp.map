@@ -1766,7 +1766,7 @@
       "namespace": "D2Game::SKILLS::SkillsServer",
       "calledFunctions": [
         "LinkPortal",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SpawnUnit",
         "SetSomeRoomFlags",
         "UnitGetRoom",
@@ -1835,7 +1835,7 @@
         "SpawnPortal",
         "DrlgRoomIsRoomInTown",
         "InitUpdateEventAttachEventSound",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "DrlgRoomGetLevelIdFromRoom",
         "GetFreeCoordinatesWithFieldCoords",
         "DungeonFindRoomGame",
@@ -4051,7 +4051,7 @@
       "calledFunctions": [
         "SrvDoFuncShootArrow",
         "GetActiveWeaponForSkill",
-        "GetItemDataType",
+        "ITEMSGetType",
         "HasWeaponDrawn",
         "GetArrowModifierSkill",
         "CreatingAMissile",

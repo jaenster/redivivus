@@ -349,7 +349,7 @@
         "TownPortalScrollSpell",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetTownLevelIdFromActNo",
         "DrlgRoomIsRoomInTown",
         "DestroyPortalPair",

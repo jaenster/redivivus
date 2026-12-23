@@ -589,7 +589,7 @@
       ]
     },
     {
-      "name": "GetActNoFromLevelNumber",
+      "name": "DrlgGetActNum",
       "address": "006427f0",
       "lines": [
         {
@@ -599,7 +599,7 @@
       ],
       "namespace": "D2Common::Drlg::Drlg",
       "calledFunctions": [
-        "GetActNoFromLevelNumber"
+        "DrlgGetActNum"
       ],
       "usedTypes": [
         "eAct",

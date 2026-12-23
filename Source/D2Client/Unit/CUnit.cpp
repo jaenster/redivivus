@@ -2152,7 +2152,7 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
     pUnit->pMemory = 0;
     if (nX || nY) {
       pRoom = FindRoom(nX, nY);
-      pUnit->nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
+      pUnit->nAct = D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
       pUnit->pDrlgAct = GAME::Game::ghAct;
     }
 
@@ -2250,7 +2250,7 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
     pUnit->pMemory = 0;
     if (nX || nY) {
       pRoom = FindRoom(nX, nY);
-      pUnit->nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
+      pUnit->nAct = D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
       pUnit->pDrlgAct = GAME::Game::ghAct;
     } else {
       pRoom = 0;
@@ -2820,7 +2820,7 @@ void __fastcall HandshakeSetClientPlayerUnit(::UNIT * pUnit) {
     }
     if (pUnit) {
       D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, 0);
-      nD2PlayerClassID = (PLAYER_CLASS)CUnit::GetClassIdInline(pUnit);
+      gbPlayerType = (PLAYER_CLASS)CUnit::GetClassIdInline(pUnit);
       GAME::Game::SetClickModifier(0);
       UI::ui::LoadAllPanelAssets();
     }

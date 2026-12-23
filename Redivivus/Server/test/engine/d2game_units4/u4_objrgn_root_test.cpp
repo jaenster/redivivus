@@ -143,7 +143,7 @@ TEST_CASE("units4: the trap monster of a level is cached, and picked from its re
     RngKeep tKeep(pRng);
     D2ObjectModeArg tArg;
     tArg.pGame = w->pGame;
-    tArg.pVictim = tP.pUnit;
+    tArg.hObject = tP.pUnit;
     // A valid cached class comes back as is.
     pRng->nMonClassId = 42;
     CHECK(Rgn::GetTrapMonsterClassId(&tArg) == 42);
@@ -200,7 +200,7 @@ TEST_CASE("units4: the first-active-game lookups read the game QServer hands out
     REQUIRE(pShared != nullptr);
     ::SGAMEDATA * pFirst = Srv::QServerGetFirstActiveGame();
     REQUIRE(pFirst != nullptr);
-    LeaveCriticalSection(pFirst->lpCriticalSection);
+    LeaveCriticalSection(pFirst->_ptLock);
 
     // The act pointer and the monster count, from that game (each lookup locks and leaves it).
     CHECK(D2Game::QServerGetActFromFirstActiveGame(0) == pFirst->pAct[0]);

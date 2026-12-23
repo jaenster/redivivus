@@ -387,7 +387,7 @@ void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUn
       return;
     }
 
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eActNo != ACT_II) {
       return;
     }
@@ -698,20 +698,20 @@ BOOL __fastcall OperateFuncReadHorazonsJournal(D2ObjectOperateFnArg * pOperation
     ::SGAMEDATA* pGame;
     ROOM* pAltarRoom;
     D2QuestDataA2Q4Strc* pA2Q4Specific;
-    ::UNIT* pUnit = pOperation->sArg.pVictim;
+    ::UNIT* pUnit = pOperation->sArg.hObject;
     if (!pUnit || UnitGetMode(pUnit) == Death) {
       D2ObjectsTxt* pTxtObjects;
       D2Common::Units::ChangeAnimMode(pUnit, 1);
       pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       pGame = pOperation->sArg.pGame;
-      GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pTxtObjects->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
+      GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pTxtObjects->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
     }
 
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheArcaneSanctuary);
     if (pQuestData) {
       pA2Q4Specific = pQuestData->pQuestSpecificData.pA2Q4;
-      SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x18c);
-      pAltarRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim);
+      SendNpcInfoPacket(pOperation->hPlayer, pOperation->sArg.hObject, 0x18c);
+      pAltarRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
       pA2Q4Specific->pPortalSpawnRoom = pAltarRoom;
       if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag != 5) {
         SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q4.cpp", 0x5ed);

@@ -306,11 +306,11 @@ void __fastcall SetCientFlag0x01(SCLIENT * pClient) {
 void __fastcall SetGameDataHook(::SGAMEDATA * pGame) {
     pGame->nClientsCount = 0;
     pGame->pClient = 0;
-    if (!(BattleNetServerService && BattleNetServerService->fpSetGameData)) {
+    if (!(pEventCallbackTable && pEventCallbackTable->fpSetGameData)) {
       return;
     }
 
-    int pBnetGameData = BattleNetServerService->fpSetGameData();
+    int pBnetGameData = pEventCallbackTable->fpSetGameData();
     pGame->pBnetGameData = pBnetGameData;
 }
 
@@ -2098,28 +2098,28 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       UNIT::SUnit::FreeServerUnit(pClient->pGame, pUnit);
       D2Common::DUNGEON::Dungeon::DrlgRoomSwapRoomDataForRoomEx(pRoom, nullptr);
       D2Common::DUNGEON::Dungeon::DrlgRoomSwapActiveRoomExBetweenLevels(pRoom, nullptr);
-      if (BattleNetServerService) {
-        if (IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame)) {
+      if (pEventCallbackTable) {
+        if (IsBadCodePtr((FARPROC)pEventCallbackTable->fpLeaveGame)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a6);
           exit(-1);
         }
-        if (BattleNetServerService->fpLeaveGame) {
+        if (pEventCallbackTable->fpLeaveGame) {
 #if defined(_M_IX86)
           // codegen-chosen: the experience passed as one 64-bit argument (x86 only: the same two stack slots)
-          ((LeaveGameWithExperienceFn)BattleNetServerService->fpLeaveGame)(&pClient->pRealm, (int)pGame->nServerToken, nClassId, nLevel, nExperience, (int)pClient->nCharacterStatus, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
+          ((LeaveGameWithExperienceFn)pEventCallbackTable->fpLeaveGame)(&pClient->pRealm, (int)pGame->nServerToken, nClassId, nLevel, nExperience, (int)pClient->nCharacterStatus, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
 #else
-          BattleNetServerService->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, nClassId, nLevel, (int)nExperience, (int)(nExperience >> 32), (int)pClient->nCharacterStatus, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
+          pEventCallbackTable->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, nClassId, nLevel, (int)nExperience, (int)(nExperience >> 32), (int)pClient->nCharacterStatus, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
 #endif
         }
       }
-    } else if (BattleNetServerService) {
+    } else if (pEventCallbackTable) {
       *(uint8_t*)&pClient->nStartSkill = 0;
-      if (IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame)) {
+      if (IsBadCodePtr((FARPROC)pEventCallbackTable->fpLeaveGame)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ce);
         exit(-1);
       }
-      if (BattleNetServerService->fpLeaveGame) {
-        BattleNetServerService->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, 0, 0, 0, 0, 0, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
+      if (pEventCallbackTable->fpLeaveGame) {
+        pEventCallbackTable->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, 0, 0, 0, 0, 0, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
       }
     }
 

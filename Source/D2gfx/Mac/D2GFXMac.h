@@ -73,7 +73,7 @@ struct MacGroundTile {
     MacGroundBlock* pBlocks;    // 0x54
 };
 
-extern int D2GFXRenderedData[];
+extern int gtGfxOptions[];
 struct MacClipBounds {
     int nBottom;   // 0x00
     int nLeft;     // 0x04

@@ -3323,7 +3323,7 @@ void __fastcall FormatItemNameWithQuality(::UNIT * pUnit, uint16_t * wszText, in
 
     UiWideChar aName[0x80] = {0};
     uint16_t* wszName = &aName[0].wChar;
-    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_GOLD) {
+    if (D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_GOLD) {
       char szGold[12];
       int nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       UiWideChar aGold[10];
@@ -5105,7 +5105,7 @@ void __stdcall DrawOverlayEnteringAreaX() {
         if ((int)eRoomLevel >= 0x6d) {
           memcpy(szActDir, "EXPANSION", sizeof("EXPANSION"));
         } else {
-          neAct = D2Common::Drlg::GetActNoFromLevelNumber(eRoomLevel);
+          neAct = D2Common::Drlg::DrlgGetActNum(eRoomLevel);
           sprintf(szActDir, "ACT%d", neAct + 1);
         }
 

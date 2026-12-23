@@ -573,7 +573,7 @@ void PerturbPlayer(Session & s) {
 struct ReplayIsolation {
     ReplayIsolation() : m_pfnSend(D2Net::Game::Server::gpfnSendPacketHook) {
         for (const Replay::SharedGlobal & g : Replay::Game::SharedGlobals()) {
-            if (g.sName != "gaQServerGameTokens") {
+            if (g.sName != "hGameArray") {
                 m_aSaved.emplace_back(g, std::vector<uint8_t>((const uint8_t *)g.pAddr, (const uint8_t *)g.pAddr + g.nSize));
             }
         }

@@ -1784,7 +1784,7 @@ void __fastcall BuildStatBuffDesc(::UNIT * pUnit, uint16_t * wszOutputBuffer, in
     int anStatValues[42];
     int aStatBonusEntries[1022];
 
-    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Elixir) {
+    if (D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_Elixir) {
       sBuildChargeSkillDesc(pUnit, wszOutputBuffer, gaSkillChargeDescTable);
       return;
     }

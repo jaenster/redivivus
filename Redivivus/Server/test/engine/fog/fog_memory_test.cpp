@@ -73,7 +73,7 @@ int ExpectedSlot(int k, int nSlots) {
 // The usage-bitmap bytes and the region header (0x18 bytes on i686) InitPoolSystem's block counts with
 // (sInsertBlockIntoSortedArray): dwMemory grows by this for each pool region.
 uint32_t BlockCost(const D2PoolStrc & tPool) {
-    return tPool.nSize + (uint32_t)sizeof(D2PoolBlockStrc) + ((tPool.nBlocks + 0x1f) >> 5) * 4;
+    return tPool.nSize + (uint32_t)sizeof(D2PoolBlockStrc) + ((tPool.nMemBlocksPerPool + 0x1f) >> 5) * 4;
 }
 
 }  // namespace
@@ -88,7 +88,7 @@ TEST_CASE("fog: a pool system has one pool per size class up to its largest bloc
     for (int i = 0; i < 9; i++) {
         const uint32_t nBlockSize = i == 0 ? 16u : 1u << (i + 4);
         CHECK(pManager->pPools[i].nBlockSize == nBlockSize);
-        CHECK((uint32_t)pManager->pPools[i].nBlocks == aSlots[i]);
+        CHECK((uint32_t)pManager->pPools[i].nMemBlocksPerPool == aSlots[i]);
         CHECK(pManager->pPools[i].nSize == nBlockSize * aSlots[i]);
     }
     CHECK(strcmp(pManager->szName, "fog test pool") == 0);
@@ -160,7 +160,7 @@ TEST_CASE("fog: pool realloc keeps the slot when it fits and copies when it grow
     }
     CHECK(bKept);
     // The old slot was freed.
-    CHECK((pManager->pPools[0].pBlocks->pUsage[0] & 1u) == 0);
+    CHECK((pManager->pPools[0].pBlocks->pUsageTable[0] & 1u) == 0);
     CHECK(pManager->pPools[0].pBlocks->nBlocks == 0u);
 
     // Realloc of null allocates.

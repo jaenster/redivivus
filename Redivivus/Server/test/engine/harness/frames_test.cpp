@@ -174,7 +174,7 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         CHECK(nIdleBefore == 10);
         CHECK_FALSE(tFrames.RoomActive(pAct, pRoom));
         CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid) == nullptr);
-        const int nAct = (int)D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)eLevel);
+        const int nAct = (int)D2Common::Drlg::DrlgGetActNum((eD2LevelId)eLevel);
         REQUIRE(InactiveNode(pGame, nAct, (int32_t)tCoords.nBackCornerGameX, (int32_t)tCoords.nBackCornerGameY) != nullptr);
         // Activated again, the next frame's sInitNewRooms runs RoomInit on the new ROOM, which
         // takes the node off the list and respawns what it held. The level's rooms may be gone by now

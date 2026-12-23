@@ -136,7 +136,7 @@ TEST_CASE("d2game items2: a missile-broken object drops two hp1 and two mp1 and 
         pObject->eUnitFlags |= UNITFLAG_TARGETABLE;
         D2ObjectOperateFnArg sKill = {};
         sKill.sArg.pGame = t.pGame;
-        sKill.sArg.pVictim = pObject;
+        sKill.sArg.hObject = pObject;
         sKill.pSeed = D2Game::Objects::ObjectsRgn::GetObjectControlSeed(t.pGame, t.pRoom);
         sKill.nObjectClassId = nRow;
 

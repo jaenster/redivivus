@@ -123,7 +123,7 @@
         "sCreateLightningFuryBolts",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetSkilParam2",
         "GetSkilParam3"
       ],

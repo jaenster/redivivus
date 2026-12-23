@@ -61,7 +61,7 @@ static D2ClassIconWithNameStrc pSpellsClassSkillicon[7] = {
     }
 }; D2_STATIC_GUARD(pSpellsClassSkillicon, "pSpellsClassSkillicon");
 static int nSkillTreeActiveTab = 0x1; D2_STATIC_GUARD(nSkillTreeActiveTab, "nSkillTreeActiveTab");
-static D2ClassIconWithNameStrc pSpellsClassSkilltree[7] = {
+static D2ClassIconWithNameStrc sgptPlayerSkillTreeChart[7] = {
     {
         /* .pD2Archive = */ nullptr,
         /* .szSpelliconPath = */ "Spells\\skltree_a_back"
@@ -90,7 +90,7 @@ static D2ClassIconWithNameStrc pSpellsClassSkilltree[7] = {
         /* .pD2Archive = */ nullptr,
         /* .szSpelliconPath = */ "Spells\\skltree_i_back"
     }
-}; D2_STATIC_GUARD(pSpellsClassSkilltree, "pSpellsClassSkilltree");
+}; D2_STATIC_GUARD(sgptPlayerSkillTreeChart, "sgptPlayerSkillTreeChart");
 static int gnSkillTreeHighlightIndex = 0x1; D2_STATIC_GUARD(gnSkillTreeHighlightIndex, "gnSkillTreeHighlightIndex");
 static D2SpellSelGridRegionStrc gSpellSelGridRegion = {}; D2_STATIC_GUARD(gSpellSelGridRegion, "gSpellSelGridRegion");
 static int gSpellSelectionSkillIDs[16] = {}; D2_STATIC_GUARD(gSpellSelectionSkillIDs, "gSpellSelectionSkillIDs");
@@ -136,7 +136,7 @@ void __stdcall Init() {
     static uint16_t gawSpellSelLeftSkillSlots[8]; D2_STATIC_GUARD_BSS(gawSpellSelLeftSkillSlots, "D2Client::UI::SpellSel::Init::gawSpellSelLeftSkillSlots");
 
     gpSpellSelSkillIconDC6 = ui::ArchiveLoadOverlayImageUsedInGame("Spells\\Skillicon");
-    pSpellsClassSkillicon[nD2PlayerClassID].pD2Archive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkillicon[nD2PlayerClassID].szSpelliconPath);
+    pSpellsClassSkillicon[gbPlayerType].pD2Archive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkillicon[gbPlayerType].pszFileName);
 
     int i;
     for (i = 0; i < (int)_countof(gaSpellSelKeyBindText); ++i) {
@@ -170,9 +170,9 @@ void __stdcall Shutdown() {
       Core::Archive::DC6FreeAndDelete(gpSpellSelSkillIconDC6);
       gpSpellSelSkillIconDC6 = 0;
     }
-    if (pSpellsClassSkillicon[nD2PlayerClassID].pD2Archive) {
-      Core::Archive::DC6FreeAndDelete(pSpellsClassSkillicon[nD2PlayerClassID].pD2Archive);
-      pSpellsClassSkillicon[nD2PlayerClassID].pD2Archive = 0;
+    if (pSpellsClassSkillicon[gbPlayerType].pD2Archive) {
+      Core::Archive::DC6FreeAndDelete(pSpellsClassSkillicon[gbPlayerType].pD2Archive);
+      pSpellsClassSkillicon[gbPlayerType].pD2Archive = 0;
     }
 
     D2ClassIconWithNameStrc* pClassIconEntry = pSpellsClassSkillicon;
@@ -189,7 +189,7 @@ void __stdcall Shutdown() {
 // 1.14d mac: 000ec331
 DC6 * __fastcall ArchiveLoadSpellsClassSkillicon(short * pSkillId) {
     if (!pSkillId) {
-      return pSpellsClassSkillicon[nD2PlayerClassID].pD2Archive;
+      return pSpellsClassSkillicon[gbPlayerType].pD2Archive;
     }
 
     int nCharClass = *pSkillId;
@@ -197,7 +197,7 @@ DC6 * __fastcall ArchiveLoadSpellsClassSkillicon(short * pSkillId) {
     if (nCharClass >= 0 && nCharClass <= 6) {
       DC6* pNewArchive;
       if (!pSpellsClassSkillicon[nCharClass].pD2Archive) {
-        pNewArchive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkillicon[nCharClass].szSpelliconPath);
+        pNewArchive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkillicon[nCharClass].pszFileName);
         pSpellsClassSkillicon[nCharClass].pD2Archive = pNewArchive;
       }
 
@@ -525,7 +525,7 @@ void __fastcall DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int32_t nSki
     uint32_t nSkillCharClass = D2Common::Skills::GetCharClassFromSkillId(*pSkillId);
     if (nSkillCharClass <= 6) {
       if (!pSpellsClassSkillicon[nSkillCharClass].pD2Archive) {
-        pSpellsClassSkillicon[nSkillCharClass].pD2Archive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkillicon[nSkillCharClass].szSpelliconPath);
+        pSpellsClassSkillicon[nSkillCharClass].pD2Archive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkillicon[nSkillCharClass].pszFileName);
       }
 
       pSkillArchive = pSpellsClassSkillicon[nSkillCharClass].pD2Archive;
@@ -1225,23 +1225,23 @@ int __stdcall IsWaitingForSkill() {
 
 // 1.14d mac: 000e9497
 void __stdcall ArchiveLoadSpellsClassSkilltree() {
-    if (!pSpellsClassSkilltree[nD2PlayerClassID].szSpelliconPath) {
+    if (!sgptPlayerSkillTreeChart[gbPlayerType].pszFileName) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
       exit(-1);
     }
 
-    DC6* pArchive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkilltree[nD2PlayerClassID].szSpelliconPath);
-    pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive = pArchive;
+    DC6* pArchive = ui::ArchiveLoadOverlayImageUsedInGame(sgptPlayerSkillTreeChart[gbPlayerType].pszFileName);
+    sgptPlayerSkillTreeChart[gbPlayerType].pD2Archive = pArchive;
 }
 
 // 1.14d mac: 000e94d4
 void __stdcall FreeSkilltreeGraphic() {
-    if (!pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive) {
+    if (!sgptPlayerSkillTreeChart[gbPlayerType].pD2Archive) {
       return;
     }
 
-    Core::Archive::DC6FreeAndDelete(pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive);
-    pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive = 0;
+    Core::Archive::DC6FreeAndDelete(sgptPlayerSkillTreeChart[gbPlayerType].pD2Archive);
+    sgptPlayerSkillTreeChart[gbPlayerType].pD2Archive = 0;
 }
 
 // 1.14d mac: 000ebac6
@@ -1317,7 +1317,7 @@ void __stdcall DrawSkillsWindowII() {
     DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1083), 0x19);
     DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1084), 0x25);
     DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1085), 0x31);
-    if (nD2PlayerClassID == CLASS_AMAZON) {
+    if (gbPlayerType == CLASS_AMAZON) {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1088), 0x96);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1089), 0xa2);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0xae);
@@ -1329,7 +1329,7 @@ void __stdcall DrawSkillsWindowII() {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17f);
       return;
     }
-    if (nD2PlayerClassID == CLASS_PALADIN) {
+    if (gbPlayerType == CLASS_PALADIN) {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108e), 0x9c);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108f), 0xa8);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1090), 0x108);
@@ -1338,7 +1338,7 @@ void __stdcall DrawSkillsWindowII() {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17e);
       return;
     }
-    if (nD2PlayerClassID == CLASS_NECROMANCER) {
+    if (gbPlayerType == CLASS_NECROMANCER) {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1092), 0x9c);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0xa8);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1093), 0x102);
@@ -1347,7 +1347,7 @@ void __stdcall DrawSkillsWindowII() {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1095), 0x178);
       return;
     }
-    if (nD2PlayerClassID == CLASS_BARBARIAN) {
+    if (gbPlayerType == CLASS_BARBARIAN) {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1096), 0xa2);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1097), 0x108);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1098), 0x114);
@@ -1355,7 +1355,7 @@ void __stdcall DrawSkillsWindowII() {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17e);
       return;
     }
-    if (nD2PlayerClassID == CLASS_SORCERESS) {
+    if (gbPlayerType == CLASS_SORCERESS) {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1099), 0x9c);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0xa8);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x109a), 0x108);
@@ -1364,7 +1364,7 @@ void __stdcall DrawSkillsWindowII() {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x17e);
       return;
     }
-    if (nD2PlayerClassID == CLASS_ASSASSIN) {
+    if (gbPlayerType == CLASS_ASSASSIN) {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f4), 0x96);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f5), 0xa2);
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f2), 0x108);
@@ -1372,7 +1372,7 @@ void __stdcall DrawSkillsWindowII() {
       DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f1), 0x172);
       return;
     }
-    if (nD2PlayerClassID != CLASS_DRUID) {
+    if (gbPlayerType != CLASS_DRUID) {
       return;
     }
 
@@ -1485,7 +1485,7 @@ void __stdcall SkilltreeDrawBackground() {
 }; D2_STATIC_GUARD(gaSpellSelTabHighlightX, "D2Client::UI::SpellSel::SkilltreeDrawBackground::gaSpellSelTabHighlightX");
 
     D2GfxDataStrc sGfxData;
-    int nTabHighlightX = gaSpellSelTabHighlightX[nSkillTreeActiveTab + (uint32_t)nD2PlayerClassID * 3];
+    int nTabHighlightX = gaSpellSelTabHighlightX[nSkillTreeActiveTab + (uint32_t)gbPlayerType * 3];
     if (nTabHighlightX == -0x95) {
       gnSkillTreeHighlightIndex = 1;
     } else if (nTabHighlightX == -0xdc) {
@@ -2100,7 +2100,7 @@ void __stdcall DrawSkillWindow() {
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     gnSpellSelSkillTreeClickY = 1;
-    DrawSkilltreeBackground(pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive, nSkillTreeActiveTab);
+    DrawSkilltreeBackground(sgptPlayerSkillTreeChart[gbPlayerType].pD2Archive, nSkillTreeActiveTab);
     DrawSkillsWindowII();
     int32_t nNewSkills = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_newskills, 0);
     if (nNewSkills > 0) {

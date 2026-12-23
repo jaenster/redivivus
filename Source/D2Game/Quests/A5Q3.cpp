@@ -148,7 +148,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, v
       return;
     }
 
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eActNo != ACT_V) {
       return;
     }
@@ -1623,9 +1623,9 @@ BOOL __fastcall OperateFuncRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperatio
     }
 
     D2QuestDataA5Q3Strc* pA5Q3Data = pPrisonQuest->pQuestSpecificData.pA5Q3;
-    ::UNIT* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20656369);
+    ::UNIT* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x20656369);
     if (!pScrollItem) {
-      SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x4ea3);
+      SendNpcInfoPacket(pOperation->hPlayer, pOperation->sArg.hObject, 0x4ea3);
       if (pPrisonQuest->nStateFlagPrev == 1) {
         pPrisonQuest->nQuestPacketFlags = '\0';
         SetStateAndBroadcast(pPrisonQuest, 3, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
@@ -1633,7 +1633,7 @@ BOOL __fastcall OperateFuncRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperatio
       }
     } else {
       D2UnitDataPlayerStrc* pPlayerData;
-      ::UNIT* pAttacker = pOperation->pAttacker;
+      ::UNIT* pAttacker = pOperation->hPlayer;
       pGame = pOperation->sArg.pGame;
       pPlayerData = D2Common::Units::GetPlayerData(pAttacker);
       pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -1641,10 +1641,10 @@ BOOL __fastcall OperateFuncRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperatio
       if (!bQuestStateResult) {
         bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pPrisonQuest->nQuestIdReal, QUESTSTATE_RewardAwaits);
         if (!bQuestStateResult) {
-          pScrollItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20656369);
+          pScrollItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x20656369);
           if (pScrollItem) {
             pA5Q3Data->nIceItemCount--;
-            RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->pAttacker, 0x20656369);
+            RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->hPlayer, 0x20656369);
             SetStateFlag(pPrisonQuest, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x7d1);
             pA5Q3Data->nAnyaState = 1;
             /* SetQuestState(JustCompleted): Scroll of Resistance used on Anya's ice block
@@ -1654,16 +1654,16 @@ BOOL __fastcall OperateFuncRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperatio
             pPrisonQuest->nQuestPacketFlags = '\0';
             SetStateAndBroadcast(pPrisonQuest, 5, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
             NotifyPlayersAboutEvent(pPrisonQuest->pGame, 0x10);
-            UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)PropagateCompleteToParty);
-            UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)SetCannotComplete);
+            UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)PropagateCompleteToParty);
+            UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)SetCannotComplete);
             if (!pA5Q3Data->bTransformComplete) {
               pA5Q3Data->bTransformComplete = 1;
-              nTransformCoord = D2Common::Units::GetXPosFromDynamicPathUnit(pOperation->sArg.pVictim);
+              nTransformCoord = D2Common::Units::GetXPosFromDynamicPathUnit(pOperation->sArg.hObject);
               pA5Q3Data->nTransformX = nTransformCoord;
-              nTransformCoord = D2Common::Units::GetYPosFromDynamicPathUnit(pOperation->sArg.pVictim);
+              nTransformCoord = D2Common::Units::GetYPosFromDynamicPathUnit(pOperation->sArg.hObject);
               pA5Q3Data->nTransformY = nTransformCoord;
               AddQuestTimer(pPrisonQuest, TransformFrozenAnya, 1);
-              D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim), 0);
+              D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.hObject), 0);
             }
           }
         }

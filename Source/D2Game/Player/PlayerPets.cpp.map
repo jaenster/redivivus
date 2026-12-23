@@ -598,7 +598,7 @@
         "sPetsTeleportToRoom",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetCollisionMaskAt",
         "SetCurrentRoomInvalid",
         "UpdateRoomClientVisibility",
