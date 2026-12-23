@@ -619,7 +619,7 @@ uint32_t __stdcall CheckMonStatFlag0xcBit7(UNIT * pUnit) {
 
 // Retrieves the animation flags and valid-flags for a monster's upgrade tier by looking up its class id in the MonStats upgrade table. Writes the flags from gdwMonStatAnimFlagsTable into pdwAnimFlags and pdwValidFlags. Halts with a fatal error if the unit is not a monster or the upgrade index is out of range.
 // 1.14d mac: 0017d4f0
-void __stdcall GetUpgradeSkillsAndCount(UNIT * pUnit, uint32_t * pdwAnimFlags, uint32_t * pdwValidFlags) {
+void __stdcall GetUpgradeSkillsAndCount(UNIT * pMonster, uint32_t * pdwAnimFlags, uint32_t * pdwValidFlags) {
     // Static local variables (originally global data)
     static D2MonStatAnimEntryStrc gdwMonStatAnimFlagsTable[4] = {
     {
@@ -640,24 +640,24 @@ void __stdcall GetUpgradeSkillsAndCount(UNIT * pUnit, uint32_t * pdwAnimFlags, u
     }
 }; D2_STATIC_GUARD(gdwMonStatAnimFlagsTable, "D2Common::Monsters::MONSTERS::GetUpgradeSkillsAndCount::gdwMonStatAnimFlagsTable");
 
-    if (Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (Units::GetTypeInline(pMonster) != UNIT_MONSTER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 700);
       exit(-1);
     }
 
-    int32_t nUpgradeIndex;
-    DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nUpgradeIndex);
-    if (nUpgradeIndex >= 4) {
+    int32_t nIndex;
+    DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pMonster), nullptr, &nIndex);
+    if (nIndex >= 4) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c8);
       exit(-1);
     }
-    if (nUpgradeIndex < 0) {
+    if (nIndex < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c9);
       exit(-1);
     }
 
-    *pdwAnimFlags = gdwMonStatAnimFlagsTable[nUpgradeIndex].dwFlags;
-    *pdwValidFlags = gdwMonStatAnimFlagsTable[nUpgradeIndex].dwValidFlags;
+    *pdwAnimFlags = gdwMonStatAnimFlagsTable[nIndex].dwFlags;
+    *pdwValidFlags = gdwMonStatAnimFlagsTable[nIndex].dwValidFlags;
 }
 
 // 1.14d mac: 0017d5da

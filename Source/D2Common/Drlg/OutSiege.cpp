@@ -467,35 +467,35 @@ static void sPlaceAct5BloodyFoothillsRandomPresets(DRLG_LEVEL * pLevel) {
 }
 
 // Places the fortress wall presets at the far edge of Act 5 Bloody Foothills. Spawns LvlPrest 0x370 and 0x380 (siege wall segments) at the computed bottom-right position based on the level data dimensions.
-static void sPlaceAct5SiegePresets(DRLG_LEVEL * pLevel) {
+static void sPlaceAct5SiegePresets(DRLG_LEVEL * pDrlgLevel) {
     int nX;
     int nY;
     D2DrlgLevelDataWildernessLevel* pLevelData;
-    if (!pLevel) {
+    if (!pDrlgLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26f);
       exit(-1);
     }
-    if (pLevel->eLevelId != 0x6f) {
+    if (pDrlgLevel->eLevelId != 0x6f) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x270);
       exit(-1);
     }
 
-    D2LvlPrestTxt* pLvlPrest;
-    pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    D2LvlPrestTxt* pPresetDef;
+    pLevelData = pDrlgLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     if (!pLevelData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x273);
       exit(-1);
     } else {
-      pLvlPrest = DATATBLS::LvlTbls::LvlPrestGetLine(0x370);
-      if (!pLvlPrest) {
+      pPresetDef = DATATBLS::LvlTbls::LvlPrestGetLine(0x370);
+      if (!pPresetDef) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x277);
         exit(-1);
       }
 
-      nX = pLevelData->nGridCoordsWidth - pLvlPrest->SizeX / 8;
-      nY = pLevelData->nGridCoordsHeight - pLvlPrest->SizeY / 8;
-      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY, 0x370, -1, 0);
-      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY - 2, 0x380, -1, 0);
+      nX = pLevelData->nGridCoordsWidth - pPresetDef->SizeX / 8;
+      nY = pLevelData->nGridCoordsHeight - pPresetDef->SizeY / 8;
+      Outdoors::SpawnOutdoorLevelPresetEx(pDrlgLevel, nX, nY, 0x370, -1, 0);
+      Outdoors::SpawnOutdoorLevelPresetEx(pDrlgLevel, nX, nY - 2, 0x380, -1, 0);
       return;
     }
 }
@@ -510,13 +510,13 @@ void __stdcall PlaceAct5WallPresets(DRLG_LEVEL * pLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28a);
       exit(-1);
     } else {
-      D2LvlPrestTxt* pLvlPrest;
-      pLvlPrest = DATATBLS::LvlTbls::LvlPrestGetLine(0x361);
-      if (!pLvlPrest) {
+      D2LvlPrestTxt* pPresetDef;
+      pPresetDef = DATATBLS::LvlTbls::LvlPrestGetLine(0x361);
+      if (!pPresetDef) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28d);
         exit(-1);
       } else {
-        nSegmentWidth = pLvlPrest->SizeX / 8;
+        nSegmentWidth = pPresetDef->SizeX / 8;
         nX = pLevelData->nGridCoordsWidth - nSegmentWidth;
         nSegmentIndex = 0;
         while (nX >= 0) {

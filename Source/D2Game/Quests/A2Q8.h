@@ -26,7 +26,7 @@ namespace D2Game::Quests::QUESTS::A2Q8 {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // Q16_Callback_11 - A2Q8 gossip ACK handler (state-fn slot 0xb). Fires when the player actually picks the gossip dialog (NPC 0x17a, message 0x12f); marks QUEST_Act2Guard5Gossip = Completed in the player's difficulty quest record so the line is not re-offered. No reward, no items - just records "already spoken".
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // Q16_Callback_00 - A2Q8 gossip OFFER handler (state-fn slot 0). When player interacts with NPC 0x17a (Act2 guard), queues gossip line 0x12f via AddGossipMessageOnMonster ONLY in the window: Seven Tombs not yet past step1 (active, stateFlag<2) AND Tainted Sun finished/absent (no longer in-progress) AND Seven Tombs reward NOT awaiting AND NOT completed. I.e. guard gossips only after Tainted Sun is done but before you finish the Seven Tombs / kill Duriel.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);

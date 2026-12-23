@@ -329,22 +329,22 @@ void __stdcall PaletteSetAct(int32_t nAct);
 uint8_t * __stdcall PaletteGetItemPalette(int32_t nPaletteSet, int32_t nRow);
 } // namespace D2CMP::Pallete
 namespace D2CMP::SRC::CelCmp {
-uint32_t __stdcall GetPaletteShiftValue(uint32_t nPaletteIndex, uint32_t nBitsPerPixel, int32_t nSrcBitsPerPixel, int32_t bIsHigherPalette);
+uint32_t __stdcall GetPaletteShiftValue(uint32_t nDirection, uint32_t nStartDirs, int32_t nSrcBitsPerPixel, int32_t bIsHigherPalette);
 uint32_t __stdcall GetFrameDecodeHandlerReverse(uint32_t nGameDirection, uint32_t nLevelOfRotation);
-void __stdcall FixupPointersAndPrepare(struct DC6 * pDC6, struct DC6 * * ppDC6Out, char * szFile, int32_t nLine, int32_t nExpectedFormat, char * szName);
-void __stdcall DrawCelFrame(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nDstHeight, uint32_t nDstPitch, BYTE * pShadeTable, BYTE * pBlendTable, BYTE * pPalette);
-void __stdcall DrawCelFrameFromGfxData(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nViewportHeight, uint32_t nDstPitch, uint8_t * pLookupTable1, uint8_t * pBlendTable, int32_t nClipTop, int32_t nClipBottom, uint8_t * pLookupTable2);
-void __stdcall DrawCelFrameCentered(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nDstHeight, int32_t nDstPitch, BYTE * pBlendTable, uint8_t byBlendColor);
+void __stdcall FixupPointersAndPrepare(struct DC6 * pFile, struct DC6 * * ppDC6Out, char * szFile, int32_t nLine, int32_t nSpecVersion, char * szName);
+void __stdcall DrawCelFrame(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDestSurface, int32_t nDstHeight, uint32_t nDstPitch, BYTE * pShadeTable, BYTE * pBlendTable, BYTE * pPalette);
+void __stdcall DrawCelFrameFromGfxData(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDestSurface, int32_t nViewportHeight, uint32_t nDstPitch, uint8_t * pLookupTable1, uint8_t * pBlendTable, int32_t nClipTop, int32_t nClipBottom, uint8_t * pLookupTable2);
+void __stdcall DrawCelFrameCentered(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDestSurface, int32_t nDstHeight, int32_t nDstPitch, BYTE * pBlendTable, uint8_t byBlendColor);
 // D2CMP exports with C linkage: under /EHsc VC8 then knows they cannot throw, so the spinner
 // constructor (004bc340) gives its spilled DC6 pointer the EH this slot, as 1.14d does.
-extern "C" struct DC6Block * __stdcall GetDC6BlockFromGfxData(struct D2GfxDataStrc * pGfxData);
+extern "C" struct DC6Block * __stdcall GetDC6BlockFromGfxData(struct D2GfxDataStrc * pCelContext);
 extern "C" int32_t __stdcall GetDC6Width(struct DC6Block * pCel);
 extern "C" int32_t __stdcall GetDC6Height(struct DC6Block * pCel);
 int32_t __stdcall GetDC6OffsetX(struct DC6Block * pCel);
 int32_t __stdcall GetDC6OffsetY(struct DC6Block * pCel);
-int32_t __stdcall ImageGetFramesCount(struct DC6 * pDC6);
+int32_t __stdcall ImageGetFramesCount(struct DC6 * pFile);
 void __stdcall SetPixelDataFreeCallback(pfnCelPixelDataFree pfnFreeCallback);
-BOOL __stdcall DeleteCellFile(struct DC6 * pDC6);
+BOOL __stdcall DeleteCellFile(struct DC6 * pFile);
 uint8_t * __stdcall GetDC6BlockPixelData(struct DC6Block * pCel);
 void __stdcall GfxSetSpriteCacheFreeCallback(pfnLruFreeEntry pfnFreeEntry);
 } // namespace D2CMP::SRC::CelCmp

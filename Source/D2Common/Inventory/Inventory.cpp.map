@@ -3506,11 +3506,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "pItem",
+          "pUnit",
           "EAX:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "EBX:4"
         ]
       ]

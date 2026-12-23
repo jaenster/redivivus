@@ -70,7 +70,7 @@ static BOOL __stdcall sDrlgRoomCheckUnitPosition(int32_t bHaltIfPresent, ROOM * 
 
 // 1.14d mac: 0018e268
 void __stdcall RoomLinkUnitToUpdateList(UNIT * pUnit) {
-    UNIT** ppUpdateListHead;
+    UNIT** ppUnitFirst;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
       exit(-1);
@@ -87,14 +87,14 @@ void __stdcall RoomLinkUnitToUpdateList(UNIT * pUnit) {
     }
 
     pUnit->eUnitFlags |= UNITFLAG_ISLINKREFRESHMSG;
-    ppUpdateListHead = DUNGEON::Dungeon::DrlgRoomGetUnitUpdateListFromRoom(pRoom, 1);
-    if (!ppUpdateListHead) {
+    ppUnitFirst = DUNGEON::Dungeon::DrlgRoomGetUnitUpdateListFromRoom(pRoom, 1);
+    if (!ppUnitFirst) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e);
       exit(-1);
     }
 
-    pUnit->ptChangedNext = *ppUpdateListHead;
-    *ppUpdateListHead = pUnit;
+    pUnit->ptChangedNext = *ppUnitFirst;
+    *ppUnitFirst = pUnit;
 }
 
 // Sorts the room's unit linked list (pRoom->pUnitList via pRoomNext) in ascending order of target Y coordinate using an in-place bubble sort. Used to establish rendering/update draw order for units in a room tile.
@@ -223,7 +223,7 @@ BOOL __stdcall DrlgRoomIsUnitInRoom(ROOM * pRoom, UNIT * pUnit) {
 BOOL __stdcall DrlgRoomAddUnitToRoomList(UNIT * pUnit, ROOM * pRoom, UNIT_TYPE nUnitType) {
     BOOL _bValid;
     bool bValid;
-    UNIT** ppUnitList;
+    UNIT** ppUnitFirst;
     int32_t nLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48);
@@ -237,13 +237,13 @@ BOOL __stdcall DrlgRoomAddUnitToRoomList(UNIT * pUnit, ROOM * pRoom, UNIT_TYPE n
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
         exit(-1);
       } else {
-        ppUnitList = DUNGEON::Dungeon::DrlgRoomGetUnitListFromRoom(pRoom);
-        if (!ppUnitList) {
+        ppUnitFirst = DUNGEON::Dungeon::DrlgRoomGetUnitListFromRoom(pRoom);
+        if (!ppUnitFirst) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x57);
           exit(-1);
         } else {
-          pUnit->ptRoomNext = *ppUnitList;
-          *ppUnitList = pUnit;
+          pUnit->ptRoomNext = *ppUnitFirst;
+          *ppUnitFirst = pUnit;
           RoomLinkUnitToUpdateList(pUnit);
           switch (UnitGetType(pUnit)) {
             default:

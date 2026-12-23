@@ -116,7 +116,7 @@
           "EDX:4"
         ],
         [
-          "pClientSide",
+          "pClient",
           "Stack[0x4]:4"
         ]
       ]

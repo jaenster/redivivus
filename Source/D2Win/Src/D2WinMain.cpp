@@ -549,41 +549,41 @@ void __fastcall SetControlVisible(D2ControlStrc * pControl, BOOL bVisible) {
 
 // Returns bit 0 of control flags (offset +8), checking visibility/enabled state. Halts on null pointer.
 // 1.14d mac: 0004afd5
-BOOL __fastcall GetControlVisible(D2ControlStrc * pControl) {
-    if (!pControl) {
+BOOL __fastcall GetControlVisible(D2ControlStrc * pChild) {
+    if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x33f);
       exit(-1);
     }
 
-    return pControl->dwState & Fog::BitBuffer::gadwBitMasks[0];
+    return pChild->dwState & Fog::BitBuffer::gadwBitMasks[0];
 }
 
-// Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pControl->dwState (+0x8); halts (line 844) on NULL.
+// Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pChild->dwState (+0x8); halts (line 844) on NULL.
 // Every control constructor sets this bit and every control Draw/Push/Key/Mouse handler skips the control while it is clear, so it is the active flag (drawn and takes input), not a disabled flag.
 // Provenance: asm 004f9740..004f9779; set at creation e.g. 005012d3 (D2WinButton), tested e.g. 005010c1 (button Push), 004fbf71 (textbox Draw).
 // 1.14d mac: 0004b01b
-void __fastcall SetControlActive(D2ControlStrc * pControl, BOOL bActive) {
-    if (!pControl) {
+void __fastcall SetControlActive(D2ControlStrc * pChild, BOOL bActive) {
+    if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34c);
       exit(-1);
     }
     if (bActive) {
-      pControl->dwState |= Fog::BitBuffer::gadwBitMasks[2];
+      pChild->dwState |= Fog::BitBuffer::gadwBitMasks[2];
       return;
     }
 
-    pControl->dwState &= Fog::BitBuffer::gadwInvBitMasks[2];
+    pChild->dwState &= Fog::BitBuffer::gadwInvBitMasks[2];
 }
 
-// Returns pControl->dwState & gadwBitMasks[2], the active bit SetControlActive sets; halts (line 858) on NULL.
+// Returns pChild->dwState & gadwBitMasks[2], the active bit SetControlActive sets; halts (line 858) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-BOOL __fastcall IsControlActive(D2ControlStrc * pControl) {
-    if (!pControl) {
+BOOL __fastcall IsControlActive(D2ControlStrc * pChild) {
+    if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35a);
       exit(-1);
     }
 
-    return pControl->dwState & Fog::BitBuffer::gadwBitMasks[2];
+    return pChild->dwState & Fog::BitBuffer::gadwBitMasks[2];
 }
 
 // Tests if the current mouse position (gptMouse) is inside the specified RECT using PtInRect

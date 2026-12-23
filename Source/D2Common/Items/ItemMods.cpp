@@ -512,16 +512,16 @@ int32_t __fastcall PropertyFuncSimpleStatWithContext(int32_t nType, UNIT * pUnit
     }
 
     ScaleValueForStatType(eStatCode, &nValue);
-    D2StatListExStrc* pStatList = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
-    if (!pStatList) {
+    D2StatListExStrc* pStatsList = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
+    if (!pStatsList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f0);
       exit(-1);
     }
     if (bClearStat) {
-      nValue = -Stats::StatsEx::GetBaseStatValue(pStatList, eStatCode, 0);
+      nValue = -Stats::StatsEx::GetBaseStatValue(pStatsList, eStatCode, 0);
     }
 
-    Stats::StatsEx::AddStatValue(pStatList, eStatCode, nValue, 0);
+    Stats::StatsEx::AddStatValue(pStatsList, eStatCode, nValue, 0);
     return 1;
 }
 
@@ -983,18 +983,18 @@ int32_t __fastcall PropertyFuncPackedStat(int32_t nType, UNIT * pUnit, UNIT * pI
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x444);
       exit(-1);
     } else {
-      D2StatListExStrc* pStatsEx;
+      D2StatListExStrc* pStatsList;
       nPackedVal1 = pProperty->fparam;
       nPackedVal2 = pProperty->nModMin + 0x100;
       nPackedVal3 = pProperty->nModMax + 0x100;
-      pStatsEx = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
-      if (!pStatsEx) {
+      pStatsList = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
+      if (!pStatsList) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44a);
         exit(-1);
       } else if (nPackedVal1 <= 3) {
         if (nPackedVal2 <= 0x3ff) {
           if (nPackedVal3 <= 0x3ff) {
-            Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStatCode, nPackedVal1 + ((nPackedVal3 << 0xa) + nPackedVal2) * 4, 0);
+            Stats::StatsEx::D2AddStatToStatsListEx(pStatsList, eStatCode, nPackedVal1 + ((nPackedVal3 << 0xa) + nPackedVal2) * 4, 0);
             return 1;
           }
 

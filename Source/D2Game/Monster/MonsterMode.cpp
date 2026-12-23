@@ -410,7 +410,7 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL bIsItem
     BOOL _bHasCurseState;
     bool bQuestStateCheck;
     eD2LevelId nLevelId;
-    D2MonStatsTxt* pMonStats;
+    D2MonStatsTxt* pMonsterStats;
     int nVictimLevel;
     int nTcIndex;
     D2SuperUniquesTxt* pSuperUniquesTxt;
@@ -432,17 +432,17 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL bIsItem
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
       exit(-1);
     } else {
-      ROOM* pDrlgRoom;
-      pDrlgRoom = D2Common::Units::UnitGetRoom(pUnit);
-      if (!pDrlgRoom) {
+      ROOM* pRoom;
+      pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      if (!pRoom) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x196);
         exit(-1);
       } else {
-        nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pDrlgRoom);
+        nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         D2Common::Drlg::GetActNoFromLevelNumber(nLevelId);
         nMonClassId = UnitGetClass(pUnit);
-        pMonStats = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
-        if (!pMonStats) {
+        pMonsterStats = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
+        if (!pMonsterStats) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a);
           exit(-1);
         }
@@ -453,24 +453,24 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL bIsItem
         if (nTcIndex != -1) {
           pSuperUniquesTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(nTcIndex);
           if (!pSuperUniquesTxt) {
-            nTreasureClass = pMonStats->TreasureClass[nDifficulty].TreasureClass3;
+            nTreasureClass = pMonsterStats->TreasureClass[nDifficulty].TreasureClass3;
           } else {
             nTreasureClass = pSuperUniquesTxt->TC[nDifficulty];
           }
         } else {
           bIsChamp = Monsters::CheckMonsterType(pUnit, 4);
           if (bIsChamp) {
-            nTreasureClass = pMonStats->TreasureClass[nDifficulty].TreasureClass2;
+            nTreasureClass = pMonsterStats->TreasureClass[nDifficulty].TreasureClass2;
           } else {
             bIsUnique = Monsters::CheckMonsterType(pUnit, 8);
             if (bIsUnique) {
-              nTreasureClass = pMonStats->TreasureClass[nDifficulty].TreasureClass3;
+              nTreasureClass = pMonsterStats->TreasureClass[nDifficulty].TreasureClass3;
             } else {
-              nTreasureClass = pMonStats->TreasureClass[nDifficulty].TreasureClass1;
+              nTreasureClass = pMonsterStats->TreasureClass[nDifficulty].TreasureClass1;
             }
           }
         }
-        if (pMonStats->TCQuestId > '\0' && (uint16_t)pMonStats->TreasureClass[nDifficulty].TreasureClass4 > 0 && pUnitKill) {
+        if (pMonsterStats->TCQuestId > '\0' && (uint16_t)pMonsterStats->TreasureClass[nDifficulty].TreasureClass4 > 0 && pUnitKill) {
           pAttacker = pUnitKill->pTargetUnit;
           if (pAttacker) {
             if (UnitGetType(pAttacker) != UNIT_PLAYER) {
@@ -491,13 +491,13 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL bIsItem
             if (pAttacker && UnitGetType(pAttacker) == UNIT_PLAYER) {
               pBitBuffer = Quests::QUESTS::GetQuestBitBuffer(pGame, pAttacker);
               if (pBitBuffer) {
-                bQuestFinished = D2Common::QuestRecord::GetQuestState(pBitBuffer, (eD2Quests)pMonStats->TCQuestId, QUESTSTATE_FinishedInPreviousGame);
+                bQuestFinished = D2Common::QuestRecord::GetQuestState(pBitBuffer, (eD2Quests)pMonsterStats->TCQuestId, QUESTSTATE_FinishedInPreviousGame);
                 if (bQuestFinished != 1) {
-                  _bHasCurseState = D2Common::QuestRecord::GetQuestState(pBitBuffer, (eD2Quests)pMonStats->TCQuestId, QUESTSTATE_RewardAwaits);
+                  _bHasCurseState = D2Common::QuestRecord::GetQuestState(pBitBuffer, (eD2Quests)pMonsterStats->TCQuestId, QUESTSTATE_RewardAwaits);
                   if (_bHasCurseState != 1) {
-                    _bHasCurseState = D2Common::QuestRecord::GetQuestState(pBitBuffer, (eD2Quests)pMonStats->TCQuestId, (eD2QuestState)(uint8_t)pMonStats->TCQuestCP);
+                    _bHasCurseState = D2Common::QuestRecord::GetQuestState(pBitBuffer, (eD2Quests)pMonsterStats->TCQuestId, (eD2QuestState)(uint8_t)pMonsterStats->TCQuestCP);
                     if (_bHasCurseState != 1) {
-                      nTreasureClass = pMonStats->TreasureClass[nDifficulty].TreasureClass4;
+                      nTreasureClass = pMonsterStats->TreasureClass[nDifficulty].TreasureClass4;
                     }
                   }
                 }
@@ -523,8 +523,8 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_17(::UNIT * p) {
 // Drops the dead monster's treasure: validates the victim unit from pUnitKill->pUnit, skips units with flag bit 0x11 set and classId 0x158 (bonewall), checks COLLISION_ITEMS at the victim's position, then calls ItemDecideDrops. Called once from OnDeathDispatch (0x005a7027).
 // 1.14d mac: 001da845
 void __fastcall TryDropTreasure(::SGAMEDATA * pGame, D2ModeChangeStrc * pUnitKill, uint32_t dwUnused) {
-    ROOM* pFreeCoordRoom;
-    D2MonStatsTxt* pVictimMonStats;
+    ROOM* pRoom;
+    D2MonStatsTxt* pMonsterStats;
     eCollisionFlags eCollisionFlag;
     ::UNIT* pUnit = pUnitKill->pUnit;
     if (!pUnit) {
@@ -545,13 +545,13 @@ void __fastcall TryDropTreasure(::SGAMEDATA * pGame, D2ModeChangeStrc * pUnitKil
           return;
         }
 
-        pFreeCoordRoom = D2Common::Units::UnitGetRoom(pUnit);
-        if (!pFreeCoordRoom) {
+        pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        if (!pRoom) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ff);
           exit(-1);
         } else {
-          pVictimMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
-          if (!pVictimMonStats) {
+          pMonsterStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
+          if (!pMonsterStats) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x204);
             exit(-1);
           }

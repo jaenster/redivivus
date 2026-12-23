@@ -116,12 +116,12 @@ void __stdcall AllocTileLink(uint32_t dwTileRef, uint32_t dwLinkData);
 void __stdcall FreeTileSetChain(struct D2TileCmpTileSetListStrc * pList);
 void __stdcall AddTileToSet(struct D2TileCmpTileSetListStrc * pList, uint16_t wFlags, uint16_t wRoofHeight, uint32_t nOrientation, uint32_t nMainIndex, uint32_t nSubIndex, uint32_t nRarity, uint32_t nDirection, uint32_t * pSubTileFlags);
 // @sourcefile .\SRC\Tilecmp.cpp
-void __stdcall CacheTileData(struct D2TileCmpTileSetStrc * pTileAdd, uint32_t * pTilePixels, int32_t nPitch, int32_t nOffsetX, int32_t nOffsetY);
-void __stdcall InitTileSetFromDT1(struct D2TileCmpTileSetStrc * pTileAdd, void * nDT1Data);
+void __stdcall CacheTileData(struct D2TileCmpTileSetStrc * pTileAdd, uint32_t * pImage, int32_t nPitch, int32_t nOffsetX, int32_t nOffsetY);
+void __stdcall InitTileSetFromDT1(struct D2TileCmpTileSetStrc * pTileAdd, void * pImage);
 // @sourcefile .\SRC\Tilecmp.cpp
 void __stdcall FreeTileCache(struct D2TileLibraryHeaderStrc * pProject, int32_t nUnused);
 // @sourcefile .\SRC\Tilecmp.cpp
-void __thiscall DeserializeAndFixup(int32_t pThis, struct D2TileLibraryHeaderStrc * pProject, void * * ppDstBuffer, size_t * pSizeOut);
+void __thiscall DeserializeAndFixup(int32_t pThis, struct D2TileLibraryHeaderStrc * pProject, void * * ppData, size_t * pnSize);
 void __stdcall FixupPointersInPlace(struct D2TileLibraryHeaderStrc * pProject, struct D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText);
 void __stdcall FixupMinimalPointers(struct D2TileLibraryHeaderStrc * pProject, struct D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText);
 void __stdcall FixupMinimalPointersHaltTail(int nLine);

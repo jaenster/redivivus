@@ -393,7 +393,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 // Q22_Callback_11 (BLACKENED TEMPLE) — quest-state[0xb] NPC-gossip handler, the main Ormus dialog path. Bails if the quest is already Completed. For special NPC 0xff + msg 0x252: sets nStateFlag 2/3 and the bTaintedSunStartedFailed flag (string varies by Lam Esen's Tome completion). For Ormus (class 0xf5) + msg 0x272, only when at Step0x04: if Khalim's Will is done, strips the 5 Khalim's Will items (eye/heart/brain/flail qf1/qf2) from the player; if a JustCompleted flag is pending and live nStateFlag!=7, marks the quest-record JustCompleted, broadcasts live state 0xd, sets nStateFlag 7, runs the sequence filter, then writes record Completed and clears Step0x04, and adds the player to the completion GUID list. Finally sends the NPC gossip packet.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q5.cpp
 // 1.14d mac: 0023208a
-void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestInfo, D2QuestArgStrc * pQuestArgs) {
     short int nNPCNo = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     ::SGAMEDATA* pGame = pQuestArgs->pGame; // steer-ok: the original loads pGame (mov ebx,[esi]) on entry with the NPC and message ids, before the bit-buffer lookup
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
@@ -408,12 +408,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
 
       if (GetQuestRecordState(pQuestArgs->pGame, QUEST_LamEsensTome, 0xd) == 1) {
-        SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x1b0);
+        SetStateFlag(pQuestInfo, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x1b0);
       } else {
-        SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x1b4);
+        SetStateFlag(pQuestInfo, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x1b4);
       }
 
-      pQuestData->pQuestSpecificData.pA3Q5->nTrackedCouncilByte0 = '\x01';
+      pQuestInfo->pQuestSpecificData.pA3Q5->nTrackedCouncilByte0 = '\x01';
       SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
       return;
     }
@@ -434,22 +434,22 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20326671);
     }
 
-    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_JustCompleted) && pQuestData->nStateFlag != 7) {
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_JustCompleted) && pQuestInfo->nStateFlag != 7) {
       SetQuestRecordState(pQuestArgs->pGame, QUEST_TheBlackenedTemple, QUESTSTATE_JustCompleted);
-      pQuestData->nQuestPacketFlags = '\0';
-      SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 0);
-      SetStateFlag(pQuestData, 7, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x1ce);
+      pQuestInfo->nQuestPacketFlags = '\0';
+      SetStateAndBroadcast(pQuestInfo, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 0);
+      SetStateFlag(pQuestInfo, 7, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x1ce);
     }
 
-    if (IsBadCodePtr((FARPROC)pQuestData->pSequence)) {
+    if (IsBadCodePtr((FARPROC)pQuestInfo->pSequence)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d1);
       exit(-1);
     }
 
-    pQuestData->pSequence(pQuestData);
+    pQuestInfo->pSequence(pQuestInfo);
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
     D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04);
-    AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+    AddPlayerToList(&pQuestInfo->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
     SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
 }
 

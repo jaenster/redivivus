@@ -342,23 +342,23 @@ void __fastcall SetMaxLength(::D2WinEditBox * pChild, int32_t nMaxLength) {
 }
 
 // 1.14d mac: 00046eed
-uint16_t * __fastcall FormsTextInputGetValue(D2ControlStrc * pChild) {
-    if (!pChild) {
+uint16_t * __fastcall FormsTextInputGetValue(D2ControlStrc * pEditData) {
+    if (!pEditData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47e);
       exit(-1);
     } else {
-      if (pChild->eType != D2WIN_EDITBOX) {
+      if (pEditData->eType != D2WIN_EDITBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x480);
         exit(-1);
       }
 
-      // pChild[1] is the 0x40 bytes past the control header: wszText at +0x5C in 32 bits. The
+      // pEditData[1] is the 0x40 bytes past the control header: wszText at +0x5C in 32 bits. The
       // header is wider on 64-bit, so the field is named instead (it dropped the first two
       // characters of every typed name).
 #if D2_ARCH_X86
-      return (uint16_t*)&pChild[1].fpDraw;
+      return (uint16_t*)&pEditData[1].fpDraw;
 #else
-      return ((::D2WinEditBox*)pChild)->wszText;
+      return ((::D2WinEditBox*)pEditData)->wszText;
 #endif
     }
 }
@@ -391,22 +391,22 @@ void __fastcall LinkTabOrder(::D2WinEditBox * pChild, ::D2WinEditBox * pNextEdit
 }
 
 // Handles mouse click in D2 edit box. Converts wide text to multi-byte, wraps lines to fit box width, calculates cursor position relative to click point.
-static int32_t __stdcall sGetTextHeight(::D2WinEditBox * pEditBox, short * wszText) {
+static int32_t __stdcall sGetTextHeight(::D2WinEditBox * pChild, short * wszText) {
     uint16_t wszLineBuffer[256];
     char szLineBuffer[256];
     char szDecodedText[256];
     uint16_t wszCursorChar[2];
-    if (!pEditBox) {
+    if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ea);
       exit(-1);
     }
-    if (pEditBox->sControl.eType != 1) {
+    if (pChild->sControl.eType != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ec);
       exit(-1);
     }
 
-    D2WinFont::SetAndReturnLastFont(pEditBox->nFontId);
-    int nStartY = D2WinFont::GetCurrentFontHeight() + (pEditBox->nInsetY - pEditBox->sControl.dwSizeY) + pEditBox->sControl.dwPosY;
+    D2WinFont::SetAndReturnLastFont(pChild->nFontId);
+    int nStartY = D2WinFont::GetCurrentFontHeight() + (pChild->nInsetY - pChild->sControl.dwSizeY) + pChild->sControl.dwPosY;
     char szCursorChar[2] = "_";
     wszCursorChar[0] = L'\0';
     wszCursorChar[1] = L'\0';
@@ -421,7 +421,7 @@ static int32_t __stdcall sGetTextHeight(::D2WinEditBox * pEditBox, short * wszTe
     char* pszCurChar = szDecodedText;
     int nY = nStartY;
     int nFontHeight = D2WinFont::GetCurrentFontHeight();
-    int nMaxWidth = pEditBox->sControl.dwSizeX - pEditBox->nInsetX * 2;
+    int nMaxWidth = pChild->sControl.dwSizeX - pChild->nInsetX * 2;
     if (szDecodedText[0] != '\0') {
       do {
         BOOL bLineWrapped = FALSE;

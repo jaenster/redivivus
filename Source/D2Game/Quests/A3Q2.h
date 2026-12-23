@@ -39,7 +39,7 @@ void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct
 void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q19_Callback_11 (Khalim's Will). NPC-gossip handler for Ormus-style relic NPC (monstat 0xf5). Maps the chosen dialog stringIndex to a QuestRecord sub-step bit: 0x21f=Step0x02 (intro/started; also sets StateFlag=2, marks bQuestCompleted, installs Q19_Callback_02), 0x220=Step0x06, 0x221=Step0x03, 0x222=Step0x04, 0x223=Step0x05, 0x224=Step0x07. Each step tracks which Khalim relic has been discussed/turned in.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q2.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // SequenceFilter (Khalim's Will). Sequence-chain filter: if this quest not yet at StateFlag 5 and is active, bumps StateFlag 0->1 and returns. Otherwise chains to the next quest's (nSequenceQuestId=QUEST_AbleGoToAct3) sequence filter, halting on a bad fn ptr. Pure StateFlag gating; no QuestRecord writes.
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // Q19_Callback_04 (Khalim's Will). Item-interaction handler fired when player handles a Khalim relic / assembled Khalim's Will. Gates on QUEST_AbleGoToAct3=Completed and quest not already Completed. Inspects which of the 4 relics (Flail 0x20316671, Eye 0x20796571, Brain 0x20726271, Heart 0x20726871) and the combined Khalim's Will (0x20326671) the player holds, plus sub-steps 0x02-0x07, then sends the appropriate SendQuestStatePacket message. Reads quest state only; no SetQuestState here.

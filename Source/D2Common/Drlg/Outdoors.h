@@ -68,7 +68,7 @@ void __fastcall AddAct124SecondaryBorder(struct DRLG_LEVEL * pLevel, int32_t nLv
 // @sourcefile .\DRLG\Outdoors.cpp
 void __fastcall InitWithWildernessLevel(struct DRLG_LEVEL * pLevel);
 // Top-level outdoor level generator. Converts world-size tile coordinates to 8-tile grid units, initialises four DrlgGrid structures (outdoor, preset, and two auxiliary grids), builds the vertex mesh, simplifies outdoor points, then dispatches to the act-specific initialiser (InitAct1-5OutdoorLevel) before calling sCreateOutdoorRoomExGrid. Level 0x86 (Harrogath Exterior) is forced to use the Act 2 (desert) path.
-void __fastcall GenerateLevel(struct DRLG_LEVEL * pLevel);
+void __fastcall GenerateLevel(struct DRLG_LEVEL * pDrlgLevel);
 // @sourcefile .\DRLG\Outdoors.cpp
 void __fastcall FreeOutdoorLevelData(struct DRLG_LEVEL * pLevel, BOOL bKeepRoomData);
 void __fastcall InitAct4OutdoorLevel(struct DRLG_LEVEL * pLevel);

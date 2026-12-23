@@ -60,8 +60,8 @@ void __fastcall SetNextUnit(struct UNIT * pUnit, struct UNIT * pNext);
 struct UNIT * __fastcall GetNextUnit(struct UNIT * pUnit);
 void __fastcall SetSeed(struct UNIT * pUnit, struct D2SeedStrc * pSeed);
 void __fastcall SetItemSeeds(struct UNIT * pUnit, struct D2SeedStrc * pSeed);
-// Increments and returns pGame->anUnitGuidCounters[eUnitType] (+0x90), skipping -1. The incremented value IS the new unit's GUID and is returned in EAX; typing it void made every caller read the GUID out of an unassigned local.
-uint32_t __fastcall IncrementUnitGUIDCounter(::SGAMEDATA * pGame, UNIT_TYPE eUnitType);
+// Increments and returns pGame->anUnitGuidCounters[eTOU] (+0x90), skipping -1. The incremented value IS the new unit's GUID and is returned in EAX; typing it void made every caller read the GUID out of an unassigned local.
+uint32_t __fastcall IncrementUnitGUIDCounter(::SGAMEDATA * pGame, UNIT_TYPE eTOU);
 uint32_t __fastcall Unknown1(uint32_t nValue);
 // Finds a unit by type and GUID in the game's unit hash tables. Walks the unit linked list (pNext at offset 0xE4) matching dwUnitId.
 struct UNIT * __fastcall FindUnitFromTable(::SGAMEDATA * pGame, UNIT_TYPE eUnitType, uint32_t nUnitGUID);
@@ -90,8 +90,8 @@ void __fastcall FreeCombatAndChangeAnimMode(::SGAMEDATA * pGame, struct UNIT * p
 void __fastcall LinkPortalCoords(struct UNIT * pUnit, struct UNIT * pUnit2);
 void __fastcall SetStaticPathRoomCoords(struct UNIT * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
 struct UNIT * __fastcall FindPortalOwnerUnit(::SGAMEDATA * pGame, struct UNIT * pUnit);
-// Walks the game's player (eUnitType=0) or monster (eUnitType=1) hash table (128 slots), skipping dead/body units (STATE_playerbody check), and calls pfnCallback(pCallbackArg) for each live unit. Returns the first unit for which the callback returns 1, or NULL if none found or the unit type is unsupported. Validates pfnCallback with IsBadCodePtr before iterating.
-struct UNIT * __fastcall IteratePlayerOrMonsterUnits(::SGAMEDATA * pGame, int eUnitType, void * pCallbackArg, ::fpExecuteOnUnitFunction pfnCallback);
+// Walks the game's player (eUnitType=0) or monster (eUnitType=1) hash table (128 slots), skipping dead/body units (STATE_playerbody check), and calls pfnIterate(pCallbackArg) for each live unit. Returns the first unit for which the callback returns 1, or NULL if none found or the unit type is unsupported. Validates pfnIterate with IsBadCodePtr before iterating.
+struct UNIT * __fastcall IteratePlayerOrMonsterUnits(::SGAMEDATA * pGame, int eUnitType, void * pCallbackArg, ::fpExecuteOnUnitFunction pfnIterate);
 // 2022.01.09 - dzik
 void __fastcall IterateAllUnits(::SGAMEDATA * pGame, fpSUnitIterateCallback fpFunction, void * pArgs);
 void __fastcall SetTimerListIfUnitExists(struct UNIT * pUnit, struct D2TimerStrc * pTimer);

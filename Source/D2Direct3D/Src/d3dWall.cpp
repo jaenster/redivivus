@@ -430,35 +430,35 @@ void __fastcall ClearScreen(BOOL bPartial) {
     g_pD3DViewport->Clear2(1, &nViewportLeft, 1, -16777216, 0.0, 0);
 }
 
-// Calculates viewport rectangle based on screen panel layout. nScreenPanels=0: full screen. nScreenPanels=1: left half. nScreenPanels=2: right half. When bUsePanelOffset=0, adds 32-pixel border and adjusts for status bar (47 pixels). When bUsePanelOffset=1, applies quarter-width offset for panel centering (stored in pOffset).
-static void __thiscall CalcViewportRect(int nScreenPanels, RECT * pRect, int * pOffset, int bUsePanelOffset) {
-    if (!pRect) {
+// Calculates viewport rectangle based on screen panel layout. nScreenPanels=0: full screen. nScreenPanels=1: left half. nScreenPanels=2: right half. When bUsePanelOffset=0, adds 32-pixel border and adjusts for status bar (47 pixels). When bUsePanelOffset=1, applies quarter-width offset for panel centering (stored in pnXScrollOffset).
+static void __thiscall CalcViewportRect(int nScreenPanels, RECT * prClip, int * pnXScrollOffset, int bUsePanelOffset) {
+    if (!prClip) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
       exit(-1);
     }
 
-    pRect->left = 0;
-    pRect->right = RENDERER_nWindowWidth;
-    pRect->top = 0;
-    pRect->bottom = RENDERER_nWindowHeight - 0x2f;
+    prClip->left = 0;
+    prClip->right = RENDERER_nWindowWidth;
+    prClip->top = 0;
+    prClip->bottom = RENDERER_nWindowHeight - 0x2f;
     if (!bUsePanelOffset) {
-      pRect->left = -0x20;
-      pRect->bottom += 0x20;
+      prClip->left = -0x20;
+      prClip->bottom += 0x20;
       switch (nScreenPanels) {
         case 1:
           {
-            pRect->right -= RENDERER_nWindowWidth / 2;
+            prClip->right -= RENDERER_nWindowWidth / 2;
             return;
           }
         case 2:
           {
-            pRect->left = RENDERER_nWindowWidth / 2 - 0x20;
+            prClip->left = RENDERER_nWindowWidth / 2 - 0x20;
             return;
           }
       }
     } else {
       int nQuarterWidth;
-      if (!pOffset) {
+      if (!pnXScrollOffset) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x69);
         exit(-1);
       }
@@ -467,16 +467,16 @@ static void __thiscall CalcViewportRect(int nScreenPanels, RECT * pRect, int * p
       switch (nScreenPanels) {
         case 1:
           {
-            *pOffset = -nQuarterWidth;
-            pRect->right -= nQuarterWidth;
-            pRect->left += nQuarterWidth;
+            *pnXScrollOffset = -nQuarterWidth;
+            prClip->right -= nQuarterWidth;
+            prClip->left += nQuarterWidth;
             break;
           }
         case 2:
           {
-            *pOffset = nQuarterWidth;
-            pRect->right -= nQuarterWidth;
-            pRect->left += nQuarterWidth;
+            *pnXScrollOffset = nQuarterWidth;
+            prClip->right -= nQuarterWidth;
+            prClip->left += nQuarterWidth;
             return;
           }
       }

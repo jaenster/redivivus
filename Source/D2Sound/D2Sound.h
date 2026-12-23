@@ -109,26 +109,26 @@ namespace D2Sound::Src::D2SoundSmp {
 // @sourcefile .\Src\D2SoundSmp.cpp
 struct D2SoundSmpStrc * __fastcall CallSounds(uint32_t nSoundFlags, uint32_t dwSampleParam);
 BOOL __fastcall LoadWavDataIntoBuffer(struct D2SoundSmpStrc * ppSoundSmp, int * pWavData, uint32_t nWavDataSize);
-BOOL __fastcall Play(struct D2SoundSmpStrc * ppSoundSmp);
+BOOL __fastcall Play(struct D2SoundSmpStrc * pSample);
 int32_t __fastcall IsPlaying(struct D2SoundSmpStrc * pSound);
 uint32_t __fastcall GetStatus(struct D2SoundSmpStrc * ppSoundSmp);
 void __fastcall SetVolume(struct D2SoundSmpStrc * ppSoundSmp, int nVolume);
-void __fastcall SetPan(struct D2SoundSmpStrc * ppSoundSmp, int32_t nPan);
+void __fastcall SetPan(struct D2SoundSmpStrc * pSample, int32_t nPan);
 void __thiscall Set3DPosition(struct D2SoundSmpStrc * pThis, float nSoundHandle, float fY, float pD2SoundsTxt);
-uint32_t __fastcall GetStreamProgress(struct D2SoundSmpStrc * pSound);
-void __fastcall SetFrequency(struct D2SoundSmpStrc * pSound, BOOL bLoop);
-void __fastcall SetMinDistance(struct D2SoundSmpStrc * pSound, uint32_t nMinBufSize);
-void __fastcall SetEaxObstruction(struct D2SoundSmpStrc * pSoundSmp, float fObstruction);
+uint32_t __fastcall GetStreamProgress(struct D2SoundSmpStrc * pSample);
+void __fastcall SetFrequency(struct D2SoundSmpStrc * pSample, BOOL bLoop);
+void __fastcall SetMinDistance(struct D2SoundSmpStrc * pSample, uint32_t nMinBufSize);
+void __fastcall SetEaxObstruction(struct D2SoundSmpStrc * pSample, float fObstruction);
 // Set the EAX room-level obstruction on the 3D sound buffer; clamps to -10000 for DS3D or passes a float to the EAX property set
-void __fastcall SetEaxRoomLevel(struct D2SoundSmpStrc * pSoundSmp, float fReverbLevel);
-uint32_t __fastcall IsStreaming(struct D2SoundSmpStrc * pSound);
+void __fastcall SetEaxRoomLevel(struct D2SoundSmpStrc * pSample, float fReverbLevel);
+uint32_t __fastcall IsStreaming(struct D2SoundSmpStrc * pSample);
 void __fastcall SetGlobalVolume(uint32_t nVolume);
-BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szText, int32_t nStreamStartPos, int32_t bIsLooping);
+BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSample, char * szText, int32_t nStreamStartPos, int32_t bIsLooping);
 void __fastcall Stop(struct D2SoundSmpStrc * pSoundSmp);
-void __fastcall FreeSoundBuffer(uint32_t nFadeTimeMs);
+void __fastcall FreeSoundBuffer(uint32_t nDuration);
 // @sourcefile .\Src\D2SoundSmp.cpp
-void __fastcall Free(struct D2SoundSmpStrc * pSoundSmp);
-void __fastcall D2SoundSmpReset(struct D2SoundSmpStrc * pSoundSmp);
+void __fastcall Free(struct D2SoundSmpStrc * pSample);
+void __fastcall D2SoundSmpReset(struct D2SoundSmpStrc * pSample);
 int * __fastcall ParseWavHeader(int * pWavData, uint32_t * pDataSize, WAVEFORMATEX * pWavFormat);
 void __fastcall CalcVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ);
 } // namespace D2Sound::Src::D2SoundSmp

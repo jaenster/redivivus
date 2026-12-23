@@ -951,8 +951,8 @@ void __stdcall FreeTxtLvlSub() {
 }
 
 // 1.14d mac: 00145f5a
-D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nSubType) {
-    if (nSubType < 0) {
+D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nType) {
+    if (nType < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f1);
       exit(-1);
     } else if (!sgpTxtLvlSub) {
@@ -964,7 +964,7 @@ D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nSubType) {
         exit(-1);
       }
 
-      return sgpTxtLvlSub + gpnLvlSubTypeToIndex[nSubType];
+      return sgpTxtLvlSub + gpnLvlSubTypeToIndex[nType];
     }
 }
 

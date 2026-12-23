@@ -146,7 +146,7 @@ bool __fastcall ClientFuncZoo(struct UNIT * pUnit);
 // Runs the object's client-side per-frame behaviour: looks up D2ObjectsTxt.bClientProcessFunction (+0x1b4) for the unit's class, halts if >= 0x13 (line 0x546), and for a non-zero value tail-calls gpObjectClientFunctionDispatchTable[bClientProcessFunction](pUnit), returning its result; bClientProcessFunction 0 returns TRUE.
 // Provenance: 1.14d asm 004bdf19-004bdf26 (MOV EAX,[EDX*4+0x7277f0]; MOV ECX,ESI; POP ESI; JMP EAX).
 bool __fastcall ExecuteClientFunc(struct UNIT * pUnit);
-void __fastcall WaypointHandleActivation(uint8_t * pMessage);
+void __fastcall WaypointHandleActivation(uint8_t * pCmd);
 // Returns the object unit's szOwnerName (D2UnitDataObjectStrc+0x28): the town-portal owner shown on hover when the roster has no name.
 char * __fastcall GetOwnerName(struct UNIT * pUnit);
 void __fastcall SetObjectDataOwnerName(struct UNIT * pUnit, char * szOwnerName);

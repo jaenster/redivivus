@@ -305,7 +305,7 @@
       "dh": "9de0527e",
       "paramStorage": [
         [
-          "pChild",
+          "pEditData",
           "ECX:4"
         ]
       ]
@@ -372,7 +372,7 @@
       "dh": "7e97f79f",
       "paramStorage": [
         [
-          "pEditBox",
+          "pChild",
           "EAX:4"
         ],
         [

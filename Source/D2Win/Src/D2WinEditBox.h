@@ -50,7 +50,7 @@ void __fastcall SetChangeCallback(::D2WinEditBox * pChild, fpD2WinEditBoxChange 
 void __fastcall SelectAll(::D2WinEditBox * pChild);
 // MISNAMED: writes D2WinEditBox+0x48 (nMaxLength), not a password flag. Callers pass character counts (0xd, 0x10, 0x20).
 void __fastcall SetMaxLength(::D2WinEditBox * pChild, int32_t nMaxLength);
-uint16_t * __fastcall FormsTextInputGetValue(struct D2ControlStrc * pChild);
+uint16_t * __fastcall FormsTextInputGetValue(struct D2ControlStrc * pEditData);
 // Links two edit boxes in tab order: pChild->pNextTabEditBox = pNextEditBox, pNextEditBox->pPrevTabEditBox = pChild. Halts unless both are non-null edit-box controls (eType 1).
 // @provenance 1.14d asm 004fddd0..004fde22; was named D2WINEDITBOX_SetText, which it does not do.
 void __fastcall LinkTabOrder(::D2WinEditBox * pChild, ::D2WinEditBox * pNextEditBox);

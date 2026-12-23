@@ -92,11 +92,11 @@ void __stdcall FreeQuestRecordPool(D2PoolManagerStrc * pMemory, D2BitBufferStrc 
     D2_FREE_POOL_AT(pMemory, pBitBuffer, ".\\QuestRecord\\QuestRecord.cpp", 0x61);
 }
 
-// Copies the 0x60-byte quest record from szText into pBitBuffer (0x18 dwords; halts if nSize != 0x60). If bResetQuestFlags is non-zero, for each 16-bit quest slot (bit offsets 0..0x2ae, stride 16) clears QUESTSTATE_JustCompleted (13) and QUESTSTATE_CannotCompleteQuestInGame (14) and sets QUESTSTATE_FinishedInPreviousGame (15) when QUESTSTATE_RewardAwaits (1) is set.
+// Copies the 0x60-byte quest record from szText into pBitBuffer (0x18 dwords; halts if wBufSize != 0x60). If bResetQuestFlags is non-zero, for each 16-bit quest slot (bit offsets 0..0x2ae, stride 16) clears QUESTSTATE_JustCompleted (13) and QUESTSTATE_CannotCompleteQuestInGame (14) and sets QUESTSTATE_FinishedInPreviousGame (15) when QUESTSTATE_RewardAwaits (1) is set.
 // Bit numbers from the 1.14d asm 0065c50e-0065c54d (ESI = slot base + 14) and the program's eD2QuestState enum.
 // 1.14d mac: 00184d25
-void __stdcall ReadQuestRecordFromBuffer(D2BitBufferStrc * pBitBuffer, char * szText, int16_t nSize, int32_t bResetQuestFlags) {
-    if (nSize != NUM_QUEST_WORDS * (int)sizeof(WORD)) {
+void __stdcall ReadQuestRecordFromBuffer(D2BitBufferStrc * pBitBuffer, char * szText, int16_t wBufSize, int32_t bResetQuestFlags) {
+    if (wBufSize != NUM_QUEST_WORDS * (int)sizeof(WORD)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
       exit(-1);
     }
@@ -117,8 +117,8 @@ void __stdcall ReadQuestRecordFromBuffer(D2BitBufferStrc * pBitBuffer, char * sz
 }
 
 // 1.14d mac: 00184de0
-void __stdcall CopyQuestBitBuffer(D2BitBufferStrc * pBitBuffer, uint8_t * pOutputBuffer, int16_t nLength, uint32_t dwUnused) {
-    /* Input is an array of 96 bytes (=24 uints) */ if (nLength != NUM_QUEST_WORDS * (int)sizeof(WORD)) {
+void __stdcall CopyQuestBitBuffer(D2BitBufferStrc * pBitBuffer, uint8_t * pOutputBuffer, int16_t wBufSize, uint32_t dwUnused) {
+    /* Input is an array of 96 bytes (=24 uints) */ if (wBufSize != NUM_QUEST_WORDS * (int)sizeof(WORD)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
     }

@@ -149,8 +149,8 @@ int __fastcall Unknown1(void * pEntry);
 void __fastcall GfxAllocSpriteCache(struct D2GfxMemoryStrc * pGfxMemory, struct D2PoolManagerStrc * pMemory, uint32_t pMaxMemory, fnSpriteCacheEntryRelease pfnReleaseEntry);
 // @sourcefile .\SRC\SpriteCache.cpp
 struct D2SpriteCacheEntryStrc * __fastcall EvictEntry(struct D2GfxMemoryStrc * pGfxMemory, struct D2SpriteCacheEntryStrc * pCandidate, uint32_t bPreferOld);
-void __fastcall SpriteCacheAllocMemory(struct D2GfxMemoryStrc * pCache, struct D2SpriteCacheEntryStrc * pEntry);
-void __fastcall SpriteCacheFreeMemory(struct D2GfxMemoryStrc * pGfxMemory, struct D2SpriteCacheEntryStrc * pCacheEntry, int32_t nFreedSize, uint32_t bEvictPriority);
+void __fastcall SpriteCacheAllocMemory(struct D2GfxMemoryStrc * pCache, struct D2SpriteCacheEntryStrc * pBlock);
+void __fastcall SpriteCacheFreeMemory(struct D2GfxMemoryStrc * pGfxMemory, struct D2SpriteCacheEntryStrc * pBlock, int32_t nFreedSize, uint32_t bEvictPriority);
 uint32_t __stdcall DecodeFrameByIndex(uint32_t * pReadBuffer, uint32_t nReadSize, struct D2SpriteDecodeRequestStrc * pRequest);
 // @sourcefile .\SRC\SpriteCache.cpp
 void __fastcall FreeMemory2(struct D2GfxMemoryStrc * pGfxMemory);

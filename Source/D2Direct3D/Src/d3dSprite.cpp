@@ -232,8 +232,8 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
       return 1;
     }
 
-    IDirectDrawSurface7* pMemorySurface = (IDirectDrawSurface7*)gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass + 2];
-    IDirect3DTexture2* pMemoryTexture = gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass - 1];
+    IDirectDrawSurface7* lpddsMemory = (IDirectDrawSurface7*)gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass + 2];
+    IDirect3DTexture2* lptexMemory = gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass - 1];
     if (!pModeCache->nCacheNode) {
       pModeCache->nCacheNode = d3dTextureCache::EnsureAvailableNode(pCache);
     }
@@ -248,15 +248,15 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
 
     uint8_t* pPixels = gpD3DTextureSpritePoolMemory0;
     uint8_t* pUploadPixels = gpD3DTextureSpritePoolMemory0;
-    D3DTextureCacheNodeStrc* pNode = &pCache->pNodeBuffer[pModeCache->nCacheNode - 1];
-    pNode->pAssociatedTilePtr = pCellNode;
-    pNode->nTileSlotIndex = nMode;
-    pNode->pPalette = pPalette;
-    if (!pNode->pSurface) {
+    D3DTextureCacheNodeStrc* tCacheItem = &pCache->pNodeBuffer[pModeCache->nCacheNode - 1];
+    tCacheItem->pAssociatedTilePtr = pCellNode;
+    tCacheItem->nTileSlotIndex = nMode;
+    tCacheItem->pPalette = pPalette;
+    if (!tCacheItem->pSurface) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16d);
       exit(-1);
     }
-    if (!pNode->pTexture) {
+    if (!tCacheItem->pTexture) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16e);
       exit(-1);
     }
@@ -321,37 +321,37 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
         }
     }
 
-    if (!pMemorySurface) {
+    if (!lpddsMemory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b4);
       exit(-1);
     }
-    if (!pMemoryTexture) {
+    if (!lptexMemory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b5);
       exit(-1);
     }
 
-    DDSURFACEDESC2 sSurfaceDesc = { sizeof(sSurfaceDesc) };
-    hResult = pMemorySurface->Lock(nullptr, &sSurfaceDesc, 0x21, nullptr);
+    DDSURFACEDESC2 ddsd = { sizeof(ddsd) };
+    hResult = lpddsMemory->Lock(nullptr, &ddsd, 0x21, nullptr);
     if (hResult) {
       DirectD3DLogError("Failed to lock memory surface", hResult);
     }
-    if (!(sSurfaceDesc.dwFlags & 8)) {
+    if (!(ddsd.dwFlags & 8)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c0);
       exit(-1);
     }
 
-    ConvertPalettedTo16Bit(pUploadPixels, (uint16_t*)sSurfaceDesc.lpSurface, pTexInfo->nTexWidth, pTexInfo->nTexHeight, sSurfaceDesc.lPitch >> 1, pTexInfo->nTexHeight);
-    hResult = pMemorySurface->Unlock(nullptr);
+    ConvertPalettedTo16Bit(pUploadPixels, (uint16_t*)ddsd.lpSurface, pTexInfo->nTexWidth, pTexInfo->nTexHeight, ddsd.lPitch >> 1, pTexInfo->nTexHeight);
+    hResult = lpddsMemory->Unlock(nullptr);
     if (hResult) {
       DirectD3DLogError("Failed to unlock memory surface", hResult);
     }
     if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
-      CopySurfacePixels(pNode->pSurface, pMemorySurface, pTexInfo->nTexHeight);
+      CopySurfacePixels(tCacheItem->pSurface, lpddsMemory, pTexInfo->nTexHeight);
     } else {
-      pNode->pTexture->Load(pMemoryTexture);
+      tCacheItem->pTexture->Load(lptexMemory);
     }
 
-    hResult = g_pD3DDevice->SetTexture(0, pNode->pTexture);
+    hResult = g_pD3DDevice->SetTexture(0, tCacheItem->pTexture);
     if (hResult) {
       ErrorLog("Failed to set texture", hResult);
     }
@@ -743,16 +743,16 @@ struct D2GfxCropRectStrc {
 };
 #endif // D2_DEFINED_D2GfxCropRectStrc
 
-static BOOL __stdcall ClipSpriteToRect(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY, const D2GfxCropRectStrc * pCropRect, D2RenderClipOutStrc * pClip) {
+static BOOL __stdcall ClipSpriteToRect(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY, const D2GfxCropRectStrc * pCropRect, D2RenderClipOutStrc * pClipRect) {
     nPosX += pSpriteInfo->nOffsetX;
     int nWidth = pSpriteInfo->nWidth;
     int nHeight = pSpriteInfo->nHeight;
     nPosY += pSpriteInfo->nOffsetY;
 
-    pClip->nSkipLeft = 0;
-    pClip->nDrawWidth = nWidth;
-    pClip->nSkipTop = 0;
-    pClip->nDrawHeight = nHeight;
+    pClipRect->nSkipLeft = 0;
+    pClipRect->nDrawWidth = nWidth;
+    pClipRect->nSkipTop = 0;
+    pClipRect->nDrawHeight = nHeight;
 
     int nLeft = pCropRect->nLeft > 0 ? pCropRect->nLeft : 0;
     int nRight = pCropRect->nRight < RENDERER_nWindowWidth ? pCropRect->nRight : RENDERER_nWindowWidth;
@@ -767,30 +767,30 @@ static BOOL __stdcall ClipSpriteToRect(D2D3DSpriteInfoStrc * pSpriteInfo, int nP
     }
 
     if (nPosX >= nLeft) {
-        pClip->nSkipLeft = 0;
+        pClipRect->nSkipLeft = 0;
     } else {
-        pClip->nSkipLeft = nLeft - nPosX;
+        pClipRect->nSkipLeft = nLeft - nPosX;
     }
 
     if (nPosX + nWidth < nRight) {
-        pClip->nDrawWidth = nWidth - pClip->nSkipLeft;
+        pClipRect->nDrawWidth = nWidth - pClipRect->nSkipLeft;
     } else {
-        pClip->nDrawWidth = nRight - pClip->nSkipLeft - nPosX;
+        pClipRect->nDrawWidth = nRight - pClipRect->nSkipLeft - nPosX;
     }
 
     if (nPosY <= nBottom) {
-        pClip->nSkipTop = 0;
+        pClipRect->nSkipTop = 0;
     } else {
-        pClip->nSkipTop = nPosY - nBottom - 1;
+        pClipRect->nSkipTop = nPosY - nBottom - 1;
     }
 
     if (nPosY - nHeight >= nTop) {
-        pClip->nDrawHeight = nHeight - pClip->nSkipTop;
+        pClipRect->nDrawHeight = nHeight - pClipRect->nSkipTop;
     } else {
-        pClip->nDrawHeight = nPosY - pClip->nSkipTop - nTop + 1;
+        pClipRect->nDrawHeight = nPosY - pClipRect->nSkipTop - nTop + 1;
     }
 
-    if (pClip->nDrawHeight <= 0) {
+    if (pClipRect->nDrawHeight <= 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45a);
         exit(-1);
     }

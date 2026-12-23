@@ -774,13 +774,13 @@ BOOL __fastcall IsFontCharacterValid(char nCharCode) {
 
     // The character is a signed char. Its word index is taken from the sign-extended value, so the
     // mask is what brings it into the table, and the original keeps that `and` after the shift.
-    uint32_t nWord = (uint32_t)nCharCode >> 5 & 7;
-    if (nWord >= FONT_DWORDS_MAX) {
+    uint32_t dwOffset = (uint32_t)nCharCode >> 5 & 7;
+    if (dwOffset >= FONT_DWORDS_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d8);
       exit(-1);
     }
 
-    if (gaFontCharValidBits[nWord] >> ((uint8_t)nCharCode % 32) & 1) {
+    if (gaFontCharValidBits[dwOffset] >> ((uint8_t)nCharCode % 32) & 1) {
       return 1;
     }
 

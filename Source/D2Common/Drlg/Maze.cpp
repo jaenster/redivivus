@@ -2878,161 +2878,161 @@ static D2_FORCEINLINE DRLG_ROOM * DRLGMAZE_ReplaceRoomPreset(DRLG_LEVEL * pLevel
 
 // Top-level DRLG maze-level generator: builds the room layout for a maze-type D2 level. Allocates the level's root RoomEx (size/position from the level's preset DRLG data, centered in the level world rect) and adds it, then dispatches on nLevelType (and sometimes eD2LevelId) to the act/area-specific generator chain - e.g. Act1 Caves/Crypt/Jail/Catacombs, Act2 Sewer/Lair/Arcane/Tombs, Act3 Kurast/Durance/Sewers, Act5 Temple/IceCaves/Worldstone, Baal chamber - typically calling sBuildRoomGrid + ActualLevelGeneration then a per-area Replace/Roll pass. Patches fixed special rooms (e.g. Act3 sewer entry rooms 0x2c5..0x2ca to 0x2df.., ice-cave Frozen River/Drifter Cavern/Icy Cellar variants) by id. Applies barracks/river-of-flames/coordinate adjustment, then InitAllRoomsEx over every room. Halts via Fog ErrorManager on missing expected rooms or unknown level type. Returns a BOOL.
 // 1.14d mac: 00151497
-void __fastcall GenerateLevel(DRLG_LEVEL * pLevel) {
-    DRLG_ROOM* pRoomEx = DrlgRoom::AllocRoomEx(pLevel, 2);
+void __fastcall GenerateLevel(DRLG_LEVEL * pDrlgLevel) {
+    DRLG_ROOM* pRoomEx = DrlgRoom::AllocRoomEx(pDrlgLevel, 2);
     SetRoomSizeFromMazeTxtInline(pRoomEx);
-    pRoomEx->sCoords.WorldPosition.x = pLevel->sCoordinatesAndSize.WorldPosition.x + (pLevel->sCoordinatesAndSize.WorldSize.x - pRoomEx->sCoords.WorldSize.x) / 2;
-    pRoomEx->sCoords.WorldPosition.y = pLevel->sCoordinatesAndSize.WorldPosition.y + (pLevel->sCoordinatesAndSize.WorldSize.y - pRoomEx->sCoords.WorldSize.y) / 2;
-    DrlgRoom::AddRoomExToLevel(pLevel, pRoomEx);
-    switch (pLevel->nLevelType) {
+    pRoomEx->sCoords.WorldPosition.x = pDrlgLevel->sCoordinatesAndSize.WorldPosition.x + (pDrlgLevel->sCoordinatesAndSize.WorldSize.x - pRoomEx->sCoords.WorldSize.x) / 2;
+    pRoomEx->sCoords.WorldPosition.y = pDrlgLevel->sCoordinatesAndSize.WorldPosition.y + (pDrlgLevel->sCoordinatesAndSize.WorldSize.y - pRoomEx->sCoords.WorldSize.y) / 2;
+    DrlgRoom::AddRoomExToLevel(pDrlgLevel, pRoomEx);
+    switch (pDrlgLevel->nLevelType) {
       case 3:
-        ActualLevelGeneration(pLevel);
-        sCaves(pLevel);
+        ActualLevelGeneration(pDrlgLevel);
+        sCaves(pDrlgLevel);
         break;
       case 4:
-        ActualLevelGeneration(pLevel);
-        sCrypt(pLevel);
+        ActualLevelGeneration(pDrlgLevel);
+        sCrypt(pDrlgLevel);
         break;
       case 7:
-        sBuildRoomGrid(2, pLevel);
-        ActualLevelGeneration(pLevel);
+        sBuildRoomGrid(2, pDrlgLevel);
+        ActualLevelGeneration(pDrlgLevel);
         break;
       case 8:
-        sBuildRoomGrid(2, pLevel);
-        ActualLevelGeneration(pLevel);
-        sRollRooms(pLevel);
+        sBuildRoomGrid(2, pDrlgLevel);
+        ActualLevelGeneration(pDrlgLevel);
+        sRollRooms(pDrlgLevel);
         break;
       case 10:
-        ExpandCatacombsLevel(pLevel, pLevel->eLevelId == LEVEL_CatacombsLevel1);
-        ActualLevelGeneration(pLevel);
-        sReplaceCatacombsRooms(pLevel);
+        ExpandCatacombsLevel(pDrlgLevel, pDrlgLevel->eLevelId == LEVEL_CatacombsLevel1);
+        ActualLevelGeneration(pDrlgLevel);
+        sReplaceCatacombsRooms(pDrlgLevel);
         break;
       case 13:
-        sBuildRoomGrid(2, pLevel);
-        ActualLevelGeneration(pLevel);
-        sGenerateSewerLevel(pLevel);
+        sBuildRoomGrid(2, pDrlgLevel);
+        ActualLevelGeneration(pDrlgLevel);
+        sGenerateSewerLevel(pDrlgLevel);
         break;
       case 14:
       case 15:
       case 23:
-        sBuildRoomGrid(2, pLevel);
+        sBuildRoomGrid(2, pDrlgLevel);
         break;
       case 17:
-        if (pLevel->eLevelId == LEVEL_ClawViperTempleLevel2) {
+        if (pDrlgLevel->eLevelId == LEVEL_ClawViperTempleLevel2) {
           DRLGMAZE_SetRoomPreset(pRoomEx, 0x1e0, -1);
         } else {
-          GenerateWolrdstoneAndTombs(pLevel);
-          ActualLevelGeneration(pLevel);
-          sReplaceAreas(pLevel);
+          GenerateWolrdstoneAndTombs(pDrlgLevel);
+          ActualLevelGeneration(pDrlgLevel);
+          sReplaceAreas(pDrlgLevel);
         }
         break;
       case 18:
-        sBuildRoomGrid(2, pLevel);
-        ActualLevelGeneration(pLevel);
-        sLair(pLevel);
+        sBuildRoomGrid(2, pDrlgLevel);
+        ActualLevelGeneration(pDrlgLevel);
+        sLair(pDrlgLevel);
         break;
       case 19:
-        RollArcaneTypePath(pLevel);
-        PickSummonerLocation(pLevel);
+        RollArcaneTypePath(pDrlgLevel);
+        PickSummonerLocation(pDrlgLevel);
         break;
       case 22:
-        sBuildRoomGrid(2, pLevel);
-        ActualLevelGeneration(pLevel);
-        sReplaceDuranceRooms(pLevel);
+        sBuildRoomGrid(2, pDrlgLevel);
+        ActualLevelGeneration(pDrlgLevel);
+        sReplaceDuranceRooms(pDrlgLevel);
         break;
       case 24:
-        sBuildRoomGrid(2, pLevel);
-        ActualLevelGeneration(pLevel);
-        sDungeonRoll(pLevel);
+        sBuildRoomGrid(2, pDrlgLevel);
+        ActualLevelGeneration(pDrlgLevel);
+        sDungeonRoll(pDrlgLevel);
         break;
       case 25:
-        if (pLevel->eLevelId == LEVEL_A3SewersLevel1) {
-          sBuildRoomGrid(5, pLevel);
-          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c5, 0x2df, -1)) {
+        if (pDrlgLevel->eLevelId == LEVEL_A3SewersLevel1) {
+          sBuildRoomGrid(5, pDrlgLevel);
+          if (!DRLGMAZE_ReplaceRoomPreset(pDrlgLevel, 0x2c5, 0x2df, -1)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x849);
             exit(-1);
           }
 
-          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c6, 0x2e0, -1)) {
+          if (!DRLGMAZE_ReplaceRoomPreset(pDrlgLevel, 0x2c6, 0x2e0, -1)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84a);
             exit(-1);
           }
 
-          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c9, 0x2e1, -1)) {
+          if (!DRLGMAZE_ReplaceRoomPreset(pDrlgLevel, 0x2c9, 0x2e1, -1)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84b);
             exit(-1);
           }
 
-          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2ca, 0x2e2, -1)) {
+          if (!DRLGMAZE_ReplaceRoomPreset(pDrlgLevel, 0x2ca, 0x2e2, -1)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84c);
             exit(-1);
           }
 
-          ActualLevelGeneration(pLevel);
-          sReplaceSewerRooms(pLevel);
+          ActualLevelGeneration(pDrlgLevel);
+          sReplaceSewerRooms(pDrlgLevel);
         } else {
-          sBuildRoomGrid(2, pLevel);
-          ActualLevelGeneration(pLevel);
-          sReplaceSewerRooms(pLevel);
+          sBuildRoomGrid(2, pDrlgLevel);
+          ActualLevelGeneration(pDrlgLevel);
+          sReplaceSewerRooms(pDrlgLevel);
         }
         break;
       case 28:
-        ActualLevelGeneration(pLevel);
+        ActualLevelGeneration(pDrlgLevel);
         break;
       case 33:
-        switch (pLevel->eLevelId) {
+        switch (pDrlgLevel->eLevelId) {
           case LEVEL_FrozenRiver:
-            if (!pLevel->ptRoomFirst) {
+            if (!pDrlgLevel->ptRoomFirst) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x85e);
               exit(-1);
             }
 
-            DRLGMAZE_SetRoomPreset(pLevel->ptRoomFirst, Seed::UnitGetModuloFromSeed(&pRoomEx->ptDrlgLevel->sSeed, 2) ? 0x40e : 0x40f, -1);
+            DRLGMAZE_SetRoomPreset(pDrlgLevel->ptRoomFirst, Seed::UnitGetModuloFromSeed(&pRoomEx->ptDrlgLevel->sSeed, 2) ? 0x40e : 0x40f, -1);
             break;
           case LEVEL_DrifterCavern:
-            DRLGMAZE_SetRoomPreset(pLevel->ptRoomFirst, 0x410, -1);
+            DRLGMAZE_SetRoomPreset(pDrlgLevel->ptRoomFirst, 0x410, -1);
             break;
           case LEVEL_IcyCellar:
-            DRLGMAZE_SetRoomPreset(pLevel->ptRoomFirst, 0x411, -1);
+            DRLGMAZE_SetRoomPreset(pDrlgLevel->ptRoomFirst, 0x411, -1);
             break;
           default:
-            sBuildRoomGrid(2, pLevel);
-            ActualLevelGeneration(pLevel);
-            sReplaceIceCavesRooms(pLevel);
+            sBuildRoomGrid(2, pDrlgLevel);
+            ActualLevelGeneration(pDrlgLevel);
+            sReplaceIceCavesRooms(pDrlgLevel);
             break;
         }
         break;
       case 32:
-        sBuildRoomGrid(2, pLevel);
-        sReplaceRooms(pLevel);
+        sBuildRoomGrid(2, pDrlgLevel);
+        sReplaceRooms(pDrlgLevel);
         break;
       case 34:
-        GenerateWolrdstoneAndTombs(pLevel);
-        ActualLevelGeneration(pLevel);
-        sPutRedNextLevelAreasInPlace(pLevel);
+        GenerateWolrdstoneAndTombs(pDrlgLevel);
+        ActualLevelGeneration(pDrlgLevel);
+        sPutRedNextLevelAreasInPlace(pDrlgLevel);
         break;
       case 35:
-        sPlaceAct5LavaPresets(pLevel);
+        sPlaceAct5LavaPresets(pDrlgLevel);
         break;
       default:
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x883);
         exit(-1);
     }
 
-    switch (pLevel->eLevelId) {
+    switch (pDrlgLevel->eLevelId) {
       case LEVEL_Barracks:
-        GenerateBarracksLayout(pLevel);
+        GenerateBarracksLayout(pDrlgLevel);
         break;
       case LEVEL_RiverOfFlame:
-        sGenerateRiverOfFlames(pLevel);
+        sGenerateRiverOfFlames(pDrlgLevel);
         break;
       default:
-        AdjustRoomCoordinates(pLevel);
+        AdjustRoomCoordinates(pDrlgLevel);
         break;
     }
 
-    ForAllButDenOfEvil(pLevel);
-    InitLevelRoomsInline(pLevel);
+    ForAllButDenOfEvil(pDrlgLevel);
+    InitLevelRoomsInline(pDrlgLevel);
 }
 
 void __fastcall ResetMazeRecord(DRLG_LEVEL * pLevel, BOOL bKeepRecord) {

@@ -140,7 +140,7 @@ struct D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32
 struct D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc fpDialogFunc1, fpDialogFunc fpDialogFunc2, int32_t bBlockKeys, int32_t nLayoutMode, int32_t nAutoLayout, int32_t nWidth, int32_t nHeight, int32_t bIgnoreEscape, int32_t bEscapeOverChat);
 void __fastcall FreeDialogStrc(struct D2DialogStrc * pDialog);
 void __fastcall DrawBackground(struct D2DialogStrc * pDialog);
-void __fastcall SetSelectedLine(struct D2DialogStrc * pDialog, int32_t nSubIndex);
+void __fastcall SetSelectedLine(struct D2DialogStrc * pDialog, int32_t index);
 // Sets D2DialogStrc::nHighlightStyle (0x5C): 1=text highlight color, 2=animated cursor icons flanking selected line
 void __fastcall SetHighlightStyle(struct D2DialogStrc * pDialog, int32_t nStyle);
 void __fastcall RecalculateLayout(struct D2DialogStrc * pDialog);

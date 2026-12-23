@@ -374,7 +374,7 @@
           "DL:1"
         ],
         [
-          "nUnitType",
+          "bTOU",
           "Stack[0x4]:1"
         ],
         [
@@ -500,7 +500,7 @@
           "DL:1"
         ],
         [
-          "nUnitType",
+          "bTOU",
           "Stack[0x4]:1"
         ],
         [
@@ -2781,7 +2781,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pUnit2",
+          "pUnit",
           "EAX:4"
         ]
       ]

@@ -194,7 +194,7 @@
           "ECX:4"
         ],
         [
-          "pTileData",
+          "pTile",
           "EDX:4"
         ]
       ]
@@ -231,7 +231,7 @@
           "ECX:4"
         ],
         [
-          "pResultArray",
+          "pTileList",
           "EDX:4"
         ],
         [

@@ -796,12 +796,12 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
             break;
         }
 
-        int32_t nAlignment = 0;
+        int32_t eOldAlign = 0;
         if (pRecord->nTypeFlags & 0x100) {
-          nAlignment = 2;
+          eOldAlign = 2;
         }
         if (pRecord->nTypeFlags & 0x80) {
-          nAlignment = 1;
+          eOldAlign = 1;
         }
 
         if (pMonster) {
@@ -818,10 +818,10 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
           D2Game::Monster::AI::AttachCorrectAiFuncToMonster(pGame, pMonster, GetAiGeneralInline(pMonster), pRecord->nAiCmdType);
           sRestoreMonsterStateFromInactive(pGame, pRecord, pMonster);
           if (pRecord->nTypeFlags & 0x400) {
-            if (nAlignment == 2) {
+            if (eOldAlign == 2) {
               GAME::Targets::AddNodeToTable(pGame, pMonster, nullptr, D2_UNIT_NODES_GOOD);
             } else {
-              if (nAlignment != 1) {
+              if (eOldAlign != 1) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x691);
                 exit(-1);
               }
@@ -841,7 +841,7 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
             }
           }
 
-          SUnit::SetAlignment(pMonster, (uint8_t)nAlignment, 1);
+          SUnit::SetAlignment(pMonster, (uint8_t)eOldAlign, 1);
           if (pRecord->eUnitFlagsEx & 0x200) {
             pMonster->eUnitFlagsEx |= 0x200;
           }
@@ -852,7 +852,7 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
 
         const eD2LevelId eRecordLevel = (eD2LevelId)pRecord->eLevelId;
         const eD2LevelId eRoomLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        D2Game::Monster::MonsterRegion::UpdateMonsterRegion(pGame->pMonsterRegion, eRecordLevel, eRoomLevel, nAlignment, eMode == eD2MonsterAnimMode_ns::Dead, pRecord->nTypeFlags & 0x40, pMonster);
+        D2Game::Monster::MonsterRegion::UpdateMonsterRegion(pGame->pMonsterRegion, eRecordLevel, eRoomLevel, eOldAlign, eMode == eD2MonsterAnimMode_ns::Dead, pRecord->nTypeFlags & 0x40, pMonster);
       }
 
 free_record:
@@ -860,15 +860,15 @@ free_record:
     }
 }
 
-// Returns 1 if a monster of class nClassId is dead at the given subtile coordinates. First searches live units in the best nearby room for mode-0/death state; then searches the inactive monster record list (flag bit 2 = dead) for the coordinate bucket. Returns 0 if not found. Halts on null pGame/pRoom or zero coordinates.
+// Returns 1 if a monster of class nClassId is dead at the given subtile coordinates. First searches live units in the best nearby room for mode-0/death state; then searches the inactive monster record list (flag bit 2 = dead) for the coordinate bucket. Returns 0 if not found. Halts on null pGame/pRoomNear or zero coordinates.
 // 1.14d mac: 002836a0
-BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId) {
+BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, ROOM * pRoomNear, int32_t nPosX, int32_t nPosY, int32_t nClassId) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6da);
       exit(-1);
     }
 
-    if (!pRoom) {
+    if (!pRoomNear) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6db);
       exit(-1);
     }
@@ -878,8 +878,8 @@ BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, ROOM * pRoom, int3
       exit(-1);
     }
 
-    ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX, nPosY);
-    int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
+    ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoomNear, nPosX, nPosY);
+    int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoomNear));
     if (!pTargetRoom) {
       pTargetRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[nAct], nPosX, nPosY);
     }
@@ -988,14 +988,14 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                     } else if (pObjectsTxt->SubClass & 0x20) {
                         const uint8_t nMaxStage = Objects::GetDoubledTxtSize(pObjectsTxt);
                         if (pRecord->nShrineId < nMaxStage) {
-                            const int nGrowInterval = pObjectsTxt->Parm[0];
-                            if (!nGrowInterval) {
+                            const int nFrameDelta = pObjectsTxt->Parm[0];
+                            if (!nFrameDelta) {
                                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18b);
                                 exit(-1);
                             }
                             uint8_t nStage;
-                            if (pRecord->nGameFrame < (int)(pGame->dwGameFrame + nGrowInterval)) {
-                                int nSteps = (int)(pGame->dwGameFrame - pRecord->nGameFrame) / nGrowInterval;
+                            if (pRecord->nGameFrame < (int)(pGame->dwGameFrame + nFrameDelta)) {
+                                int nSteps = (int)(pGame->dwGameFrame - pRecord->nGameFrame) / nFrameDelta;
                                 if (nSteps >= 1) {
                                     nSteps = 1;
                                 }
@@ -1014,11 +1014,11 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                             }
                             pUnit->uTypeData.pUnitDataObject->nShrineId = nStage;
                             if (nStage < nMaxStage && nMaxStage - nStage > 0) {
-                                int nEventDelay = nGrowInterval;
+                                int nEventDelay = nFrameDelta;
                                 int nRemaining = nMaxStage - nStage;
                                 do {
                                     GAME::Event::SetEvent(pGame, pUnit, 2, nEventDelay + pGame->dwGameFrame, 0, 0);
-                                    nEventDelay += nGrowInterval;
+                                    nEventDelay += nFrameDelta;
                                     --nRemaining;
                                 } while (nRemaining);
                             }

@@ -18,7 +18,7 @@ void __stdcall SMemTitleCaseString(char * pMcpData) {
       return;
     }
 
-    int nIndex = 0;
+    int nCount = 0;
     int nLen = (int)strlen(pMcpData);
     if (nLen <= 0) {
       return;
@@ -26,25 +26,25 @@ void __stdcall SMemTitleCaseString(char * pMcpData) {
 
     do {
       char cCurChar;
-      if (nIndex >= 0x400) {
+      if (nCount >= 0x400) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x78);
         exit(-1);
       }
 
-      cCurChar = pMcpData[nIndex];
+      cCurChar = pMcpData[nCount];
       if (cCurChar == ' ') {
         bAtWordStart = TRUE;
-        nIndex++;
+        nCount++;
         continue;
       }
       if (bAtWordStart) {
         bAtWordStart = FALSE;
-        pMcpData[nIndex] = (char)toupper((int)cCurChar);
+        pMcpData[nCount] = (char)toupper((int)cCurChar);
       } else {
-        pMcpData[nIndex] = (char)tolower((int)cCurChar);
+        pMcpData[nCount] = (char)tolower((int)cCurChar);
       }
-      nIndex++;
-    } while (nIndex < nLen);
+      nCount++;
+    } while (nCount < nLen);
 }
 
 // 1.14d mac: 002f721d
@@ -70,33 +70,33 @@ uint8_t * __fastcall SMemEscapeString(uint8_t * destbuf, uint8_t * pbSrc, uint32
       return destbuf;
     }
 
-    int nRemaining = nBufSize - 1;
+    int bytesleft = nBufSize - 1;
     if (nBufSize) {
       uint8_t* pbWrite = destbuf;
-      if (byQuoteChar && nRemaining > 0) {
+      if (byQuoteChar && bytesleft > 0) {
         *pbWrite++ = byQuoteChar;
-        --nRemaining;
+        --bytesleft;
       }
 
-      while (nRemaining > 0) {
+      while (bytesleft > 0) {
         const char chSrc = *pbRead;
         if (!chSrc) {
           break;
         }
 
         ++pbRead;
-        --nRemaining;
+        --bytesleft;
         if (chSrc >= ' ') {
           *pbWrite++ = chSrc;
           continue;
         }
 
         *pbWrite++ = '\\';
-        if (!nRemaining) {
+        if (!bytesleft) {
           break;
         }
 
-        --nRemaining;
+        --bytesleft;
         if (chSrc == '\r') {
           *pbWrite++ = 'r';
         } else if (chSrc == '\n') {
@@ -104,24 +104,24 @@ uint8_t * __fastcall SMemEscapeString(uint8_t * destbuf, uint8_t * pbSrc, uint32
         } else if (chSrc == '\t') {
           *pbWrite++ = 't';
         } else {
-          if (nRemaining < 2) {
+          if (bytesleft < 2) {
             break;
           }
 
           *pbWrite++ = 'x';
           *pbWrite++ = (chSrc & 0xf0) < 0xa0 ? ((uint8_t)chSrc >> 4) + '0' : ((uint8_t)chSrc >> 4) + ('A' - 10);
           *pbWrite++ = (chSrc & 0x0f) < 0x0a ? (chSrc & 0x0f) + '0' : (chSrc & 0x0f) + ('A' - 10);
-          nRemaining -= 2;
+          bytesleft -= 2;
         }
       }
 
-      if (byQuoteChar && nRemaining > 0) {
+      if (byQuoteChar && bytesleft > 0) {
         *pbWrite++ = byQuoteChar;
-        --nRemaining;
+        --bytesleft;
       }
 
       *pbWrite = 0;
-      if (nRemaining < 0) {
+      if (bytesleft < 0) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x100);
         exit(-1);
       }

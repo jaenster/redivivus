@@ -112,7 +112,7 @@ uint8_t __fastcall GetTaintedSunFlag(struct D2QuestDataStrc * pCallerQuestData);
 // state 0xd and set stateFlag 5 (finalize) + run sequence filter; then on RewardAwaits, flip the record to
 // Completed (UnsetQuestState RewardAwaits), add player to participant GUID list, and if pre-intro set record
 // JustCompleted. This is the reward/turn-in finalization path.
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 uint8_t __fastcall TimerCheckDarkness(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);
 // A2Q3 - state-3 quest-event callback (fpQuestStateHandler[3], Q11_Callback_03): reacts to map/level enters.
 // On indices 0x2c/0x2d with stateFlag 0 and intro done -> StartDarknessTimer (schedule darkening). On index

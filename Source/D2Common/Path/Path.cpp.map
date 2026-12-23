@@ -800,7 +800,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "bRawDirection",
+          "bDir",
           "Stack[0x8]:1"
         ]
       ]
@@ -941,7 +941,7 @@
       "dh": "53a5d129",
       "paramStorage": [
         [
-          "pDynamicPath",
+          "pPath",
           "Stack[0x4]:4"
         ]
       ]
@@ -1588,7 +1588,7 @@
       "dh": "3bbea9a6",
       "paramStorage": [
         [
-          "pDynamicPath",
+          "pPath",
           "Stack[0x4]:4"
         ],
         [
@@ -2752,7 +2752,7 @@
       "dh": "1f84f4ce",
       "paramStorage": [
         [
-          "pDynamicPath",
+          "pPath",
           "Stack[0x4]:4"
         ],
         [

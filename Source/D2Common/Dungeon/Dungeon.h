@@ -171,7 +171,7 @@ struct ROOM * __fastcall DrlgRoomAllocRoomStrc(struct D2PoolManagerStrc * pMemor
 // Allocates and initialises a ROOM (0x80 bytes) from the act memory pool. Copies coordinate data from pDrlgCoords, seeds the RNG with nInitSeed/0x29A, links the room into the act's room list, marks the act dirty, sets pRoomEx back-pointer, updates neighbour counts, allocates the collision grid, and fires the act callback if set. Halts if pAct is null.
 // @sourcefile .\DUNGEON\Dungeon.cpp
 struct ROOM * __fastcall AllocRoom(struct ACT * pAct, struct DRLG_ROOM * pRoomEx, struct D2DrlgRoomCoordsStrc * pDrlgCoords, struct D2DrlgRoomTilesStrc * pRoomTiles, int32_t nInitSeed, int32_t eFlags);
-uint32_t __stdcall DoRoomsTouchOrOverlap(struct ROOM * pSecond, struct ROOM * pRoom2);
+uint32_t __stdcall DoRoomsTouchOrOverlap(struct ROOM * pFirst, struct ROOM * pSecond);
 BOOL __stdcall AreTileCoordinatesInsideRoom(struct ROOM * pRoom, int32_t nX, int32_t nY);
 // Determines the shape/orientation of a room based on its tile coordinates. Returns 0 (invalid), 1 (zero width), 2 (mirrored width), 3 (zero height), or 4 (normal).
 int32_t __stdcall DrlgRoomGetRoomShape(struct ROOM * pPrimary, int32_t nMode);
@@ -188,7 +188,7 @@ char * __stdcall GetPickedLevelPrestFilePathFromRoom(struct ROOM * pRoom);
 // Gets the current ActMiscSubA0 data from a DrlgAct's Drlg pointer. Wrapper around DrlgRoomExGetCurrentSubA0 with null check.
 struct ROOM * __stdcall DrlgRoomGetActMiscSubA0FromAct(struct ACT * pAct);
 // Gets ActMiscSubA0 data for a specific room by extracting pRoomEx from pRoom and calling DrlgRoomExGetSubA0ForRoom.
-struct ROOM * __stdcall DrlgRoomGetActMiscSubA0FromRoom(struct ACT * pDrlgAct, struct ROOM * pRoom);
+struct ROOM * __stdcall DrlgRoomGetActMiscSubA0FromRoom(struct ACT * pAct, struct ROOM * pRoom);
 uint32_t __stdcall Is0x44Above2(struct ROOM * pRoom);
 void __stdcall DrlgRoomRemoveClientFromRoomHaltTail(int nLine);
 // Checks whether room2's client list contains any client ID not present in room1's list. Returns 1 if a unique client is found, 0 otherwise.

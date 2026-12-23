@@ -462,13 +462,13 @@ void __fastcall SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int nWorldY
     int32_t nRoll;
     int32_t nRange;
     int* pSplashSlot;
-    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (!pPlayer) {
+    ::UNIT* pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+    if (!pCtrlUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d2);
       exit(-1);
     }
 
-    D2SeedStrc* pSeed = &pPlayer->sSeed;
+    D2SeedStrc* pSeed = &pCtrlUnit->sSeed;
     int nSlot = Fog::Src::DataArrays::GetMissileField(pEnvironmentSplashes);
     if (nSlot == -1) {
       return;
@@ -512,13 +512,13 @@ void __fastcall SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY
     int nRange;
     int nPosY;
     int32_t nRollResult;
-    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (!pPlayer) {
+    ::UNIT* pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+    if (!pCtrlUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fc);
       exit(-1);
     }
 
-    D2SeedStrc* pSeed = &pPlayer->sSeed;
+    D2SeedStrc* pSeed = &pCtrlUnit->sSeed;
     int nSlot = Fog::Src::DataArrays::GetMissileField(pEnvironmentBubbles);
     if (nSlot == -1) {
       return;
@@ -1209,13 +1209,13 @@ void __stdcall WeatherEffects() {
     WEATHER_bCanRain = bCanRain;
     WEATHER_bCanMud = bCanMud;
     uint32_t nRecordingIndex = GAME::Game::GnRecordingIndex();
-    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (!pPlayer) {
+    ::UNIT* pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+    if (!pCtrlUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x547);
       exit(-1);
     }
 
-    D2SeedStrc* pSeed = &pPlayer->sSeed;
+    D2SeedStrc* pSeed = &pCtrlUnit->sSeed;
     if (nRecordingIndex <= (uint32_t)gnWeatherFrameIndex) {
       return;
     }

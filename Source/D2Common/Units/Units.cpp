@@ -1656,8 +1656,8 @@ BOOL __stdcall HasCollision(UNIT * pUnit) {
 }
 
 D2SkillStrc * __stdcall GetSkillFromSkillId(UNIT * pUnit, eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxtRecord = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? &ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
-    if (!pSkillsTxtRecord) {
+    D2SkillsTxt* pTable = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? &ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
+    if (!pTable) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdfb);
       exit(-1);
     }
@@ -1667,7 +1667,7 @@ D2SkillStrc * __stdcall GetSkillFromSkillId(UNIT * pUnit, eD2Skills eSkill) {
     }
 
     for (D2SkillStrc* pSkill = Skills::GetFirstSkill(pUnit->pSkillsList); pSkill; pSkill = pSkill->pNext) {
-      if (pSkill->pRecord == pSkillsTxtRecord) {
+      if (pSkill->pRecord == pTable) {
         return pSkill;
       }
     }
@@ -1894,15 +1894,15 @@ int32_t __stdcall GetBeltType(UNIT * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf20);
       exit(-1);
     } else {
-      D2ItemsTxt* pItemsTxt;
+      D2ItemsTxt* pStats;
       int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      pStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf24);
         exit(-1);
       }
 
-      return (uint32_t)pItemsTxt->bBelt;
+      return (uint32_t)pStats->bBelt;
     }
 }
 
@@ -2499,7 +2499,7 @@ BOOL __stdcall TestCollisionByCoordinates(UNIT * pUnit, int32_t nX, int32_t nY, 
 }
 
 // 1.14d mac: 0019211f
-BOOL __stdcall TestCollisionWithUnit(UNIT * pUnit, UNIT * pUnit2, int32_t eCollisionFlag) {
+BOOL __stdcall TestCollisionWithUnit(UNIT * pUnit1, UNIT * pUnit2, int32_t eCollisionFlag) {
     int32_t nX;
     int32_t nY;
     int32_t nSize2;
@@ -2507,7 +2507,7 @@ BOOL __stdcall TestCollisionWithUnit(UNIT * pUnit, UNIT * pUnit2, int32_t eColli
     int32_t nY2;
     int32_t nSize;
     BOOL bCollides;
-    if (!pUnit) {
+    if (!pUnit1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1290);
       exit(-1);
     } else {
@@ -2517,14 +2517,14 @@ BOOL __stdcall TestCollisionWithUnit(UNIT * pUnit, UNIT * pUnit2, int32_t eColli
         exit(-1);
       }
 
-      pRoom = UnitGetRoom(pUnit);
+      pRoom = UnitGetRoom(pUnit1);
       if (!pRoom) {
         return 0;
       }
 
-      nX = GetXPosFromDynamicPathUnit(pUnit);
-      nY = GetYPosFromDynamicPathUnit(pUnit);
-      nSize = GetUnitSizeX(pUnit);
+      nX = GetXPosFromDynamicPathUnit(pUnit1);
+      nY = GetYPosFromDynamicPathUnit(pUnit1);
+      nSize = GetUnitSizeX(pUnit1);
       nX2 = GetXPosFromDynamicPathUnit(pUnit2);
       nY2 = GetYPosFromDynamicPathUnit(pUnit2);
       nSize2 = GetUnitSizeX(pUnit2);
@@ -2821,18 +2821,18 @@ void __stdcall GetSwitchRightSkillDataResetRightSkill(UNIT * pUnit, eD2Skills * 
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->uTypeData.ptPlrInfo : nullptr;
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->uTypeData.ptPlrInfo : nullptr;
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x145a);
       exit(-1);
     }
 
-    *pShiftRightSkillId = pPlayerData->eSwitchRightSkillId;
-    *pShiftRightSkillOwnerGUID = pPlayerData->nSwitchRightSkillOwnerGUID;
-    pPlayerData->eRightSkillId = SKILL_Attack;
-    pPlayerData->nRightSkillOwnerGUID = -1;
-    pPlayerData->nWeaponGUID = -1;
-    pPlayerData->eUnknownSkill = SKILL_Attack;
+    *pShiftRightSkillId = pInfo->eSwitchRightSkillId;
+    *pShiftRightSkillOwnerGUID = pInfo->nSwitchRightSkillOwnerGUID;
+    pInfo->eRightSkillId = SKILL_Attack;
+    pInfo->nRightSkillOwnerGUID = -1;
+    pInfo->nWeaponGUID = -1;
+    pInfo->eUnknownSkill = SKILL_Attack;
 }
 
 // 1.14d mac: 00192c44
@@ -2843,18 +2843,18 @@ void __stdcall GetSwitchLeftSkillDataResetLeftSkill(UNIT * pUnit, eD2Skills * pS
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->uTypeData.ptPlrInfo : nullptr;
-    if (!pPlayerData) {
+    D2UnitDataPlayerStrc* pInfo = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->uTypeData.ptPlrInfo : nullptr;
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1470);
       exit(-1);
     }
 
-    *pShiftLeftSkillId = pPlayerData->eSwitchLeftSkillId;
-    *pShiftLeftSkillOwnerGUID = pPlayerData->nSwitchLeftSkillOwnerGUID;
-    pPlayerData->eLeftSkillId = SKILL_Attack;
-    pPlayerData->nLeftSkillOwnerGUID = -1;
-    pPlayerData->nWeaponGUID = -1;
-    pPlayerData->eUnknownSkill = SKILL_Attack;
+    *pShiftLeftSkillId = pInfo->eSwitchLeftSkillId;
+    *pShiftLeftSkillOwnerGUID = pInfo->nSwitchLeftSkillOwnerGUID;
+    pInfo->eLeftSkillId = SKILL_Attack;
+    pInfo->nLeftSkillOwnerGUID = -1;
+    pInfo->nWeaponGUID = -1;
+    pInfo->eUnknownSkill = SKILL_Attack;
 }
 
 // 1.14d mac: 00192ce0
@@ -3860,16 +3860,16 @@ BOOL __stdcall InitAnimMode(UNIT * pUnit) {
         pUnit->nFrameCount = pUnit->pAnimData->nFrames << 8;
         return 1;
       case UNIT_OBJECT: {
-        int nObjectMode = nAnimMode;
-        if (nObjectMode >= 8) {
+        int nNewMode = nAnimMode;
+        if (nNewMode >= 8) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x98a);
           exit(-1);
         }
 
         D2ObjectsTxt* pObjTxt = DATATBLS::ObjectTbls::ObjectsGetLine(UnitGetClass(pUnit));
-        pUnit->nFrameCount = pObjTxt->FrameCnt[nObjectMode];
-        short wFrameDelta = pObjTxt->FrameDelta[nObjectMode];
-        pUnit->nGfxCurrentFrame = (uint32_t)pObjTxt->Start[nObjectMode] << 8;
+        pUnit->nFrameCount = pObjTxt->FrameCnt[nNewMode];
+        short wFrameDelta = pObjTxt->FrameDelta[nNewMode];
+        pUnit->nGfxCurrentFrame = (uint32_t)pObjTxt->Start[nNewMode] << 8;
         if (pObjTxt->Sync) {
           pUnit->nAnimSpeed = wFrameDelta;
           return 1;

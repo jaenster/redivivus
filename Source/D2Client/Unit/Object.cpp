@@ -629,23 +629,23 @@ static void sUpdateAnimation(::UNIT * pUnit) {
     }
 }
 
-// Sets an object unit's animation mode and recomputes its collision/targetable/shadow state (used for portals and other interactive objects). nNewAnimMode (0..7) selects the new ObjectAnimMode; handles special transitions (open<->close, death->operate) using the ObjectsTxt FrameCnt/Start frame tables. Toggles UNITFLAG_TARGETABLE from bTargetable, blocks or removes the unit's collision path on the relevant mode changes, reloads the unit COF, sets the starting GFX frame, and finally sets/clears UNITFLAG_DRAWSHADOW from the ObjectsTxt BlocksLight table for the current mode. Halts if nNewAnimMode > 7.
-static void __stdcall sHandlePortalOpen(int32_t bTargetable, int32_t nNewAnimMode, ::UNIT * pUnit) {
+// Sets an object unit's animation mode and recomputes its collision/targetable/shadow state (used for portals and other interactive objects). nParam2 (0..7) selects the new ObjectAnimMode; handles special transitions (open<->close, death->operate) using the ObjectsTxt FrameCnt/Start frame tables. Toggles UNITFLAG_TARGETABLE from bTargetable, blocks or removes the unit's collision path on the relevant mode changes, reloads the unit COF, sets the starting GFX frame, and finally sets/clears UNITFLAG_DRAWSHADOW from the ObjectsTxt BlocksLight table for the current mode. Halts if nParam2 > 7.
+static void __stdcall sHandlePortalOpen(int32_t bTargetable, int32_t nParam2, ::UNIT * pUnit) {
     D2ObjectsTxt* pTxtLine = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine;
-    if (nNewAnimMode >= 8) {
+    if (nParam2 >= 8) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x210);
       exit(-1);
     }
 
     uint32_t nOpenFrames = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eD2ObjectAnimMode_ns::Operating];
     uint32_t nCloseFrames = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eD2ObjectAnimMode_ns::Special1];
-    if (nNewAnimMode == eD2ObjectAnimMode_ns::Neutral && UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Opened && nCloseFrames != 0x100) {
+    if (nParam2 == eD2ObjectAnimMode_ns::Neutral && UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Opened && nCloseFrames != 0x100) {
       pUnit->nGfxCurrentFrame = pTxtLine->Start[eD2ObjectAnimMode_ns::Neutral];
       D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Special1);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
-    } else if (nNewAnimMode == eD2ObjectAnimMode_ns::Opened && UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Neutral && nOpenFrames != 0x100) {
+    } else if (nParam2 == eD2ObjectAnimMode_ns::Opened && UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Neutral && nOpenFrames != 0x100) {
       D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Operating);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
@@ -658,20 +658,20 @@ static void __stdcall sHandlePortalOpen(int32_t bTargetable, int32_t nNewAnimMod
       }
 
       eD2ObjectAnimMode eCurAnimMode = UnitGetMode(pUnit);
-      if (nNewAnimMode != eCurAnimMode) {
-        if (nNewAnimMode == eD2ObjectAnimMode_ns::Special2 || nNewAnimMode == eD2ObjectAnimMode_ns::Opened || nNewAnimMode == eD2ObjectAnimMode_ns::Special3) {
+      if (nParam2 != eCurAnimMode) {
+        if (nParam2 == eD2ObjectAnimMode_ns::Special2 || nParam2 == eD2ObjectAnimMode_ns::Opened || nParam2 == eD2ObjectAnimMode_ns::Special3) {
           if (eCurAnimMode != eD2ObjectAnimMode_ns::Special3 && eCurAnimMode != eD2ObjectAnimMode_ns::Opened && eCurAnimMode != eD2ObjectAnimMode_ns::Special2) {
             D2Common::Units::RemoveCollisionVector(pUnit);
           }
-        } else if (nNewAnimMode == eD2ObjectAnimMode_ns::Neutral && eCurAnimMode != eD2ObjectAnimMode_ns::Neutral) {
+        } else if (nParam2 == eD2ObjectAnimMode_ns::Neutral && eCurAnimMode != eD2ObjectAnimMode_ns::Neutral) {
           D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
         }
 
-        D2Common::Units::ChangeAnimMode(pUnit, nNewAnimMode);
+        D2Common::Units::ChangeAnimMode(pUnit, nParam2);
         Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       }
 
-      pUnit->nGfxCurrentFrame = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[nNewAnimMode];
+      pUnit->nGfxCurrentFrame = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[nParam2];
     }
 
     if (!pTxtLine->BlocksLight[UnitGetMode(pUnit)]) {
@@ -888,17 +888,17 @@ void __fastcall UpdateShrineOverlay(::UNIT * pUnit, D2ShrinesTxt * pShrinesTxt) 
 }
 
 static void __stdcall sPlayShrineSound(::UNIT * pUnit, ::UNIT * pSourceUnit) {
-    D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pSourceUnit);
-    if (!pShrinesTxt) {
+    D2ShrinesTxt* pShrineData = D2Common::Units::GetShrineTxtRecordFromObject(pSourceUnit);
+    if (!pShrineData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34d);
       exit(-1);
     } else {
-      if (!((int)(uint32_t)pShrinesTxt->bCode < nShrineDispatchTableSize)) {
+      if (!((int)(uint32_t)pShrineData->bCode < nShrineDispatchTableSize)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34e);
         exit(-1);
       }
 
-      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrinesTxt->bCode];
+      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrineData->bCode];
       if (t2_r0->nSoundId == SOUND_NONE) {
         return;
       }
@@ -937,22 +937,22 @@ static void __stdcall sDispatchShrineServerActivate(int * pMessage, ::UNIT * pUn
 
 // 1.14d mac: 0011f838
 static void sDispatchShrineClientFunc(::UNIT * pUnit) {
-    D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
-    if (!pShrinesTxt) {
+    D2ShrinesTxt* pShrineData = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
+    if (!pShrineData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37a);
       exit(-1);
     } else {
-      if (!((int)(uint32_t)pShrinesTxt->bCode < nShrineDispatchTableSize)) {
+      if (!((int)(uint32_t)pShrineData->bCode < nShrineDispatchTableSize)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37b);
         exit(-1);
       }
 
-      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrinesTxt->bCode];
+      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrineData->bCode];
       if (!t2_r0->fpClientOverlayUpdate) {
         return;
       }
 
-      t2_r0->fpClientOverlayUpdate(pUnit, pShrinesTxt);
+      t2_r0->fpClientOverlayUpdate(pUnit, pShrineData);
       return;
     }
 }
@@ -1388,13 +1388,13 @@ bool __fastcall ExecuteClientFunc(::UNIT * pUnit) {
     return true;
 }
 
-void __fastcall WaypointHandleActivation(uint8_t * pMessage) {
-    if (!pMessage) {
+void __fastcall WaypointHandleActivation(uint8_t * pCmd) {
+    if (!pCmd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x556);
       exit(-1);
     }
 
-    ::UNIT* pUnit = CUnit::UnitGetFromId(*(int32_t*)(pMessage + 3), UNIT_OBJECT);
+    ::UNIT* pUnit = CUnit::UnitGetFromId(*(int32_t*)(pCmd + 3), UNIT_OBJECT);
     if (!pUnit) {
       return;
     }
@@ -1403,7 +1403,7 @@ void __fastcall WaypointHandleActivation(uint8_t * pMessage) {
       exit(-1);
     }
 
-    uint8_t nWaypointId = pMessage[2];
+    uint8_t nWaypointId = pCmd[2];
     if (nWaypointId > 0xff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x562);
       exit(-1);
@@ -1411,10 +1411,10 @@ void __fastcall WaypointHandleActivation(uint8_t * pMessage) {
 
     pUnit->uTypeData.pUnitDataObject->nShrineId = nWaypointId;
     uint8_t byPortalFlags = D2Common::Units::GetObjectPortalFlags(pUnit);
-    if (pMessage[1] & 2) {
+    if (pCmd[1] & 2) {
       byPortalFlags |= 2;
     }
-    if (pMessage[1] & 1) {
+    if (pCmd[1] & 1) {
       byPortalFlags |= 1;
     }
 

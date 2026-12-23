@@ -210,8 +210,8 @@ int __fastcall SetLineCellTextW(::D2WinTextBox * pChild, uint16_t * wszText, int
 
 // @sourcefile .\Src\D2WinTextBox.cpp
 // 1.14d mac: 0004ec70
-void __fastcall ClearLineRow(::D2WinTextBox * pChild, int32_t nRow) {
-    D2WinTextBoxLineStrc* pCurLineNode;
+void __fastcall ClearLineRow(::D2WinTextBox * pChild, int32_t nLineNum) {
+    D2WinTextBoxLineStrc* pLine;
     D2WinTextBoxLineStrc* nLineCount;
     if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21d);
@@ -221,39 +221,39 @@ void __fastcall ClearLineRow(::D2WinTextBox * pChild, int32_t nRow) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21e);
       exit(-1);
     }
-    if (!(nRow <= pChild->sListState.nLineCount)) {
+    if (!(nLineNum <= pChild->sListState.nLineCount)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21f);
       exit(-1);
     }
 
     int nCurNode;
-    pCurLineNode = pChild->sListState.pLineHead;
+    pLine = pChild->sListState.pLineHead;
     nCurNode = 0;
-    if (nRow > 0) {
+    if (nLineNum > 0) {
       do {
-        nLineCount = pCurLineNode->pNext;
+        nLineCount = pLine->pNext;
         if (!nLineCount) {
           break;
         }
 
         nCurNode++;
-        pCurLineNode = nLineCount;
-      } while (nCurNode < nRow);
+        pLine = nLineCount;
+      } while (nCurNode < nLineNum);
     }
-    if (!pCurLineNode) {
+    if (!pLine) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x229);
       exit(-1);
     } else {
-      if (nCurNode != nRow) {
+      if (nCurNode != nLineNum) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x22a);
         exit(-1);
       }
 
       nCurNode = 0;
       do {
-        if (pCurLineNode->apwszCells[nCurNode]) {
-          D2_FREE_AT(pCurLineNode->apwszCells[nCurNode], ".\\Src\\D2WinTextBox.cpp", 0x231);
-          pCurLineNode->apwszCells[nCurNode] = 0;
+        if (pLine->apwszCells[nCurNode]) {
+          D2_FREE_AT(pLine->apwszCells[nCurNode], ".\\Src\\D2WinTextBox.cpp", 0x231);
+          pLine->apwszCells[nCurNode] = 0;
         }
 
         nCurNode++;
@@ -418,7 +418,7 @@ uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pChild) {
     }
 }
 
-uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nRow, int32_t nColIndex) {
+uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nLineNum, int32_t nColIndex) {
     int nLineIndex;
     D2WinTextBoxLineStrc* pNextLineNode;
     if (!pChild) {
@@ -429,40 +429,40 @@ uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nRow, in
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c3);
       exit(-1);
     }
-    if (!(nRow <= pChild->sListState.nLineCount)) {
+    if (!(nLineNum <= pChild->sListState.nLineCount)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c4);
       exit(-1);
     }
 
-    D2WinTextBoxLineStrc* pCurLineNode;
+    D2WinTextBoxLineStrc* pLine;
     if (!(nColIndex < 5)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c5);
       exit(-1);
     }
 
-    pCurLineNode = pChild->sListState.pLineHead;
+    pLine = pChild->sListState.pLineHead;
     nLineIndex = 0;
-    if (nRow > 0) {
+    if (nLineNum > 0) {
       do {
-        pNextLineNode = pCurLineNode->pNext;
+        pNextLineNode = pLine->pNext;
         if (!pNextLineNode) {
           break;
         }
 
         nLineIndex++;
-        pCurLineNode = pNextLineNode;
-      } while (nLineIndex < nRow);
+        pLine = pNextLineNode;
+      } while (nLineIndex < nLineNum);
     }
-    if (!pCurLineNode) {
+    if (!pLine) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cf);
       exit(-1);
     } else {
-      if (nLineIndex != nRow) {
+      if (nLineIndex != nLineNum) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d0);
         exit(-1);
       }
 
-      return pCurLineNode->apwszCells[nColIndex];
+      return pLine->apwszCells[nColIndex];
     }
 }
 
@@ -557,21 +557,21 @@ int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pChild) {
 
 // Sets the active state of a text box and of its scrollbar (+0x90) via SetControlActive; halts (D2WinTextBox.cpp lines 800/801, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall SetActive(::D2WinTextBox * pTextBox, BOOL bActive) {
-    D2WinMain::SetControlActive(&pTextBox->sControl, bActive);
-    if (!pTextBox) {
+void __fastcall SetActive(::D2WinTextBox * pChild, BOOL bActive) {
+    D2WinMain::SetControlActive(&pChild->sControl, bActive);
+    if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 800);
       exit(-1);
     } else {
-      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
+      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x321);
         exit(-1);
       }
-      if (!pTextBox->pScrollbar) {
+      if (!pChild->pScrollbar) {
         return;
       }
 
-      D2WinMain::SetControlActive(&pTextBox->pScrollbar->sControl, bActive);
+      D2WinMain::SetControlActive(&pChild->pScrollbar->sControl, bActive);
       return;
     }
 }
@@ -584,8 +584,8 @@ void __stdcall Unknown1() {
 }
 
 // 1.14d mac: 0004f3e0
-BOOL __fastcall SetLineColor(::D2WinTextBox * pChild, int32_t nRow, int32_t dwColor) {
-    D2WinTextBoxLineStrc* pCurLineNode;
+BOOL __fastcall SetLineColor(::D2WinTextBox * pChild, int32_t nLineNum, int32_t dwColor) {
+    D2WinTextBoxLineStrc* pLine;
     int nLineIndex;
     D2WinTextBoxLineStrc* pNextLineNode;
     if (!pChild) {
@@ -595,46 +595,46 @@ BOOL __fastcall SetLineColor(::D2WinTextBox * pChild, int32_t nRow, int32_t dwCo
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x369);
       exit(-1);
     } else {
-      if (nRow == -1) {
-        pCurLineNode = pChild->sListState.pLineHead;
-        if (!pCurLineNode) {
+      if (nLineNum == -1) {
+        pLine = pChild->sListState.pLineHead;
+        if (!pLine) {
           return 1;
         }
 
         do {
-          pCurLineNode->nLineStyle = dwColor;
-          pCurLineNode = pCurLineNode->pNext;
-        } while (pCurLineNode);
+          pLine->nLineStyle = dwColor;
+          pLine = pLine->pNext;
+        } while (pLine);
 
         return 1;
       }
-      if (nRow > pChild->sListState.nLineCount) {
+      if (nLineNum > pChild->sListState.nLineCount) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x378);
         exit(-1);
       } else {
-        pCurLineNode = pChild->sListState.pLineHead;
+        pLine = pChild->sListState.pLineHead;
         nLineIndex = 0;
-        if (nRow > 0) {
+        if (nLineNum > 0) {
           do {
-            pNextLineNode = pCurLineNode->pNext;
+            pNextLineNode = pLine->pNext;
             if (!pNextLineNode) {
               break;
             }
 
             nLineIndex++;
-            pCurLineNode = pNextLineNode;
-          } while (nLineIndex < nRow);
+            pLine = pNextLineNode;
+          } while (nLineIndex < nLineNum);
         }
-        if (!pCurLineNode) {
+        if (!pLine) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x382);
           exit(-1);
         } else {
-          if (nLineIndex != nRow) {
+          if (nLineIndex != nLineNum) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 899);
             exit(-1);
           }
 
-          pCurLineNode->nLineStyle = dwColor;
+          pLine->nLineStyle = dwColor;
           return 1;
         }
       }
@@ -1073,18 +1073,18 @@ void __fastcall SetScrollbarStyle(::D2WinTextBox * pChild, int32_t nStyle) {
 
 // Returns GetStyle of the text box's scrollbar; halts (D2WinTextBox.cpp lines 1470/1471, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall GetScrollbarStyle(::D2WinTextBox * pTextBox) {
+int __fastcall GetScrollbarStyle(::D2WinTextBox * pChild) {
     int32_t nStyle;
-    if (!pTextBox) {
+    if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5be);
       exit(-1);
     } else {
-      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
+      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5bf);
         exit(-1);
       }
 
-      nStyle = D2WinScrollbar::GetStyle(pTextBox->pScrollbar);
+      nStyle = D2WinScrollbar::GetStyle(pChild->pScrollbar);
       return nStyle;
     }
 }

@@ -39,7 +39,7 @@ void __stdcall GetScreenVelocity(struct UNIT * pUnit, int * pnVelocityX, int * p
 uint32_t __stdcall DrlgPathGetDirectionFromCoords(uint32_t nX, int32_t nY, int32_t nNewX, int32_t nNewY);
 void __stdcall SnapPositionToTile(struct D2DynamicPathStrc * pDynamicPath);
 uint32_t __stdcall Get8FlagsFromDynamicPath(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall MoveUnitToUnitPosition(struct UNIT * pRiderUnit, struct UNIT * pTargetUnit);
+void __stdcall MoveUnitToUnitPosition(struct UNIT * pRiderUnit, struct UNIT * pHorseUnit);
 BOOL __stdcall AdvanceUnitAlongPath(struct UNIT * pUnit, int pExternalPath);
 BOOL __stdcall GetCollisionMaskAt(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * pUnit, struct ROOM * pRoom, uint16_t wPosX, uint16_t wPosY);
 int32_t __stdcall GetCollisionTypeAt(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * dwUnused, struct ROOM * pRoom, int wPosX, int wPosY);

@@ -128,35 +128,35 @@ void __fastcall PropagateAnimationData(DRLG_ROOM * pRoomExSrc, DRLG_ROOM * pRoom
 // Looks up tile library entry by type/index/subindex, randomly selects variant.
 // @blizzard FindHTile
 D2TileLibraryEntryStrc * __fastcall FindHTile(DRLG_ROOM * pRoomEx, int nTileType, uint32_t nGridFlags) {
-    D2TileLibraryEntryStrc* aTileResults[40];
+    D2TileLibraryEntryStrc* phTileArray[40];
 
     uint8_t nMainIndex = nGridFlags ? (uint8_t)(nGridFlags >> 20) & 0x3f : 0;
     uint8_t nSubIndex = nGridFlags ? (uint8_t)(nGridFlags >> 8) : 0;
 
-    uint32_t nTileMatchCount = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, nTileType, nMainIndex, nSubIndex, aTileResults, _countof(aTileResults));
+    uint32_t nTileMatchCount = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, nTileType, nMainIndex, nSubIndex, phTileArray, _countof(phTileArray));
     if (!nTileMatchCount) {
-      if (!D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, 10, 0, 0, aTileResults, _countof(aTileResults))) {
+      if (!D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, 10, 0, 0, phTileArray, _countof(phTileArray))) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x73);
         exit(-1);
       }
 
-      return aTileResults[0];
+      return phTileArray[0];
     }
 
     int nRaritySum = 0;
     for (uint32_t i = 0; i < nTileMatchCount; ++i) {
-      if (!aTileResults[i]) {
+      if (!phTileArray[i]) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7c);
         exit(-1);
       }
 
-      nRaritySum += D2CMP::DUNGEON::Dungeon::TileProjectGetAnimatedTileDataPtr(aTileResults[i]);
+      nRaritySum += D2CMP::DUNGEON::Dungeon::TileProjectGetAnimatedTileDataPtr(phTileArray[i]);
     }
 
     int nRoll = D2_SeedRollLimited(&pRoomEx->sSeed, nRaritySum) + 1;
     int nSelectedIndex = 0;
     while (nRaritySum && nTileMatchCount > 1 && nRoll > 0) {
-      nRoll -= D2CMP::DUNGEON::Dungeon::TileProjectGetAnimatedTileDataPtr(aTileResults[nSelectedIndex]);
+      nRoll -= D2CMP::DUNGEON::Dungeon::TileProjectGetAnimatedTileDataPtr(phTileArray[nSelectedIndex]);
       ++nSelectedIndex;
     }
 
@@ -164,7 +164,7 @@ D2TileLibraryEntryStrc * __fastcall FindHTile(DRLG_ROOM * pRoomEx, int nTileType
       --nSelectedIndex;
     }
 
-    return aTileResults[nSelectedIndex];
+    return phTileArray[nSelectedIndex];
 }
 
 } // namespace D2Common::Drlg

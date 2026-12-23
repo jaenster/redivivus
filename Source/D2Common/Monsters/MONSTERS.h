@@ -49,7 +49,7 @@ uint8_t __stdcall GetMaxLightRadiusFromEquipment(struct UNIT * pUnit);
 int32_t __stdcall GetMonsterBaseId(struct ROOM * pRoom, int32_t nMonsterId);
 uint32_t __stdcall CheckMonStatFlag0xcBit7(struct UNIT * pUnit);
 // Retrieves the animation flags and valid-flags for a monster's upgrade tier by looking up its class id in the MonStats upgrade table. Writes the flags from gdwMonStatAnimFlagsTable into pdwAnimFlags and pdwValidFlags. Halts with a fatal error if the unit is not a monster or the upgrade index is out of range.
-void __stdcall GetUpgradeSkillsAndCount(struct UNIT * pUnit, uint32_t * pdwAnimFlags, uint32_t * pdwValidFlags);
+void __stdcall GetUpgradeSkillsAndCount(struct UNIT * pMonster, uint32_t * pdwAnimFlags, uint32_t * pdwValidFlags);
 uint32_t __stdcall GetMercType(struct UNIT * pUnit);
 // Scales a non-champion (Align != 1) monster's core combat stats (up to 3 entries from gaDifficultyScalingTable_MonsterApply) by a difficulty-specific percent/divisor pair selected by byDifficulty (1 = first difficulty tier, else second). Also raises the monster's level by byDifficulty*25. Only acts when bExpansion==0 and byDifficulty!=0.
 void __stdcall ApplyDifficultyScaling(struct UNIT * pUnit, int32_t bExpansion, uint8_t byDifficulty);

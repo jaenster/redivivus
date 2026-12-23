@@ -62,7 +62,7 @@ void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct
 void __fastcall StateHandlerPlayTomeHandInSound(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q18_Callback_11 — Lam Esen's Tome, NPC-message handler for Alkor (monstats 0xfe). Only runs if record not yet Completed. msg 0x225: accept quest -> set live state 2 (a3q1.cpp:0x1a1), broadcast state 1, sync all players. msg 0x234 (hand in tome): if not Completed and player carries the Tome, remove it, mark bTomePickedUp + install the StateHandlerPlayTomeHandInSound handler; then if bCanComplete run the completion pipeline over all players (CompleteQuestStates -> RewardStatPoints -> LockCompletingQuest), broadcast state 0xd (JustCompleted), add player to GUID list; if JustCompleted now set, advance to live state 5 and fire the sequence filter to unlock the next quest. The quest's terminal/commit path.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // Q18_Callback_04 — Lam Esen's Tome, state-4 handler ("tome acquired"). On the tome being picked up during an active (non-intro) quest: debug-print "tome acquired", broadcast state 2, set live state flag to 4 (a3q1.cpp:0x26c), and add the picking player to the quest GUID sub-list. No player quest-record bits touched.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 void __fastcall ItemPickedUpCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);

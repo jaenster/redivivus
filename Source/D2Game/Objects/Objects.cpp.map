@@ -1200,7 +1200,7 @@
           "Stack[0x18]:4"
         ],
         [
-          "pfnProc",
+          "pFilter",
           "Stack[0x1c]:4"
         ]
       ]
@@ -1305,7 +1305,7 @@
           "Stack[0x1c]:4"
         ],
         [
-          "pfnProc",
+          "pFilter",
           "Stack[0x20]:4"
         ]
       ]

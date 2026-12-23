@@ -211,7 +211,7 @@ static void __stdcall sInsertWaypointsIntoBuffer(int32_t nInsertIdx, D2PathPoint
 
 // Main pathfinding function for PathTypeFunc_15. Uses a dual-scanner approach: two independent directional scanners advance from the start toward the path endpoints. Handles loop detection, waypoint insertion, and selects the better of the two scan results based on squared distance to the target. Returns the best path length found.
 // 1.14d mac: 0018289c
-int32_t __fastcall FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2PathPointStrc tStartPos, D2PathPointStrc * pPoints, int * pnCurIndex, int * pnPointCount, int32_t nMaxSteps, uint32_t nInitDir) {
+int32_t __fastcall FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2PathPointStrc tStartPos, D2PathPointStrc * pPoints, int * pnCurIndex, int * pnPointCount, int32_t nMaxLength, uint32_t nInitDir) {
     // Static local variables (originally global data)
     static int gaPathDualScanDirTableY_B[16] = {
     0x6,
@@ -288,7 +288,7 @@ int32_t __fastcall FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2PathPointStr
 
 
     D2DrlgPathScannerStrc* pOtherScanner;
-    D2DrlgPathScannerStrc* pScanner;
+    D2DrlgPathScannerStrc* pCurrPath;
     D2DrlgPathScannerStrc tScannerA;
     tScannerA.nLoopLen = 0;
     tScannerA.sCurPos.nX = 0;
@@ -312,7 +312,7 @@ int32_t __fastcall FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2PathPointStr
     tScannerB.anWaypoints[0].nX = 0;
     memset(&tScannerB.anWaypoints[0].nY, 0, sizeof(tScannerB.anWaypoints) - sizeof(tScannerB.anWaypoints[0].nX));
     pOtherScanner = &tScannerB;
-    pScanner = &tScannerA;
+    pCurrPath = &tScannerA;
 
     int32_t nBlockedDir = GetDirectionLookupFromPacked(tStartPos, pPoints[*pnCurIndex]);
     tScannerA.nDir = nBlockedDir + 1;
@@ -322,78 +322,78 @@ int32_t __fastcall FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2PathPointStr
     tScannerA.sPos = tStartPos;
 
     do {
-      if (!pScanner->nDone) {
-        if (sTryStepWithFallbackDirections(pPathTypeArg, pScanner)) {
-          if (pScanner->nLoopLen > 0) {
+      if (!pCurrPath->nDone) {
+        if (sTryStepWithFallbackDirections(pPathTypeArg, pCurrPath)) {
+          if (pCurrPath->nLoopLen > 0) {
             int32_t nAhead = 0;
             switch (nInitDir) {
               case 0:
-                nAhead = tStartPos.nY - pScanner->sCurPos.nY;
+                nAhead = tStartPos.nY - pCurrPath->sCurPos.nY;
                 break;
               case 1:
-                nAhead = pScanner->sCurPos.nX - tStartPos.nX;
+                nAhead = pCurrPath->sCurPos.nX - tStartPos.nX;
                 break;
               case 2:
-                nAhead = pScanner->sCurPos.nY - tStartPos.nY;
+                nAhead = pCurrPath->sCurPos.nY - tStartPos.nY;
                 break;
               case 3:
-                nAhead = tStartPos.nX - pScanner->sCurPos.nX;
+                nAhead = tStartPos.nX - pCurrPath->sCurPos.nX;
                 break;
             }
 
             if (nAhead > 0) {
               nAhead += *pnCurIndex - 1;
-              if (nAhead < *pnPointCount && pScanner->sCurPos.nX == pPoints[nAhead].nX && pScanner->sCurPos.nY == pPoints[nAhead].nY) {
-                if (pScanner->nLoopLen >= nMaxSteps) {
+              if (nAhead < *pnPointCount && pCurrPath->sCurPos.nX == pPoints[nAhead].nX && pCurrPath->sCurPos.nY == pPoints[nAhead].nY) {
+                if (pCurrPath->nLoopLen >= nMaxLength) {
                   Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 443);
                   exit(-1);
                 }
 
-                pScanner->anWaypoints[pScanner->nLoopLen] = pScanner->sCurPos;
-                pScanner->nLoopLen++;
-                pScanner->anWaypoints[pScanner->nLoopLen].nX = 0;
-                sInsertWaypointsIntoBuffer(nAhead, pPoints, pnCurIndex, pnPointCount, pScanner);
-                return pScanner->nLoopLen;
+                pCurrPath->anWaypoints[pCurrPath->nLoopLen] = pCurrPath->sCurPos;
+                pCurrPath->nLoopLen++;
+                pCurrPath->anWaypoints[pCurrPath->nLoopLen].nX = 0;
+                sInsertWaypointsIntoBuffer(nAhead, pPoints, pnCurIndex, pnPointCount, pCurrPath);
+                return pCurrPath->nLoopLen;
               }
             }
           }
 
           if (pOtherScanner->nLoopLen > 1) {
-            if (pScanner->nFlags) {
-              if (pScanner->sCurPos.nX == pOtherScanner->anWaypoints[pScanner->nFlags - 2].nX && pScanner->sCurPos.nY == pOtherScanner->anWaypoints[pScanner->nFlags - 2].nY) {
+            if (pCurrPath->nFlags) {
+              if (pCurrPath->sCurPos.nX == pOtherScanner->anWaypoints[pCurrPath->nFlags - 2].nX && pCurrPath->sCurPos.nY == pOtherScanner->anWaypoints[pCurrPath->nFlags - 2].nY) {
                 pPoints[*pnCurIndex].nX = 0;
                 *pnPointCount = *pnCurIndex;
                 return 0;
               }
-              pScanner->nFlags = 0;
+              pCurrPath->nFlags = 0;
             }
 
-            if (pScanner->sCurPos.nX == pOtherScanner->sPos.nX && pScanner->sCurPos.nY == pOtherScanner->sPos.nY) {
-              pScanner->nFlags = pOtherScanner->nLoopLen;
+            if (pCurrPath->sCurPos.nX == pOtherScanner->sPos.nX && pCurrPath->sCurPos.nY == pOtherScanner->sPos.nY) {
+              pCurrPath->nFlags = pOtherScanner->nLoopLen;
             }
           }
 
-          pScanner->anWaypoints[pScanner->nLoopLen] = pScanner->sCurPos;
-          pScanner->nLoopLen++;
-          pScanner->sPos = pScanner->sCurPos;
-          pScanner->nDir = pScanner->pDirTableX[pScanner->nDir];
+          pCurrPath->anWaypoints[pCurrPath->nLoopLen] = pCurrPath->sCurPos;
+          pCurrPath->nLoopLen++;
+          pCurrPath->sPos = pCurrPath->sCurPos;
+          pCurrPath->nDir = pCurrPath->pDirTableX[pCurrPath->nDir];
 
-          if (pScanner->nLoopLen >= nMaxSteps - *pnPointCount - 1) {
-            pScanner->nDone = 1;
+          if (pCurrPath->nLoopLen >= nMaxLength - *pnPointCount - 1) {
+            pCurrPath->nDone = 1;
           }
         } else {
-          pScanner->nDone = 1;
+          pCurrPath->nDone = 1;
         }
       }
 
       D2DrlgPathScannerStrc* pSwap = pOtherScanner;
-      if (!pScanner->nFlags) {
-        pOtherScanner = pScanner;
-        pScanner = pSwap;
+      if (!pCurrPath->nFlags) {
+        pOtherScanner = pCurrPath;
+        pCurrPath = pSwap;
       }
     } while (!(tScannerA.nDone || tScannerB.nDone));
 
-    if (nMaxSteps > 80) {
+    if (nMaxLength > 80) {
       pPoints[*pnCurIndex].nX = 0;
       *pnPointCount = *pnCurIndex;
       return 0;
@@ -414,7 +414,7 @@ int32_t __fastcall FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2PathPointStr
       *pnCurIndex += tScannerB.nLoopLen;
       *pnPointCount = *pnCurIndex;
       pPoints[*pnCurIndex].nX = 0;
-      return pScanner->nLoopLen;
+      return pCurrPath->nLoopLen;
     } else {
       if (nDistSqStart < nDistSqA) {
         return 0;
@@ -426,7 +426,7 @@ int32_t __fastcall FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2PathPointStr
       *pnCurIndex += tScannerA.nLoopLen;
       *pnPointCount = *pnCurIndex;
       pPoints[*pnCurIndex].nX = 0;
-      return pScanner->nLoopLen;
+      return pCurrPath->nLoopLen;
     }
 }
 

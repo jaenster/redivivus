@@ -395,14 +395,14 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit
       pAiListEntry->fpInit(pGame, pUnit, &sAiParam);
     }
 
-    AI_Main lpfn = pAiListEntry->fpMain;
-    if (!lpfn) {
-      lpfn = ThinkIdle;
+    AI_Main pfnFunction = pAiListEntry->fpMain;
+    if (!pfnFunction) {
+      pfnFunction = ThinkIdle;
     }
 
     pMonsterAiGeneral->nFunctionId = nFunctionId;
-    pMonsterAiGeneral->fpFunction = lpfn;
-    if (IsBadCodePtr((FARPROC)lpfn)) {
+    pMonsterAiGeneral->fpFunction = pfnFunction;
+    if (IsBadCodePtr((FARPROC)pfnFunction)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f2);
       exit(-1);
     }

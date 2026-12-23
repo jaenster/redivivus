@@ -37,11 +37,11 @@
           "EBX:4"
         ],
         [
-          "nDamageMin",
+          "nMinD",
           "EDI:4"
         ],
         [
-          "nDamageMax",
+          "nMaxD",
           "EDX:4"
         ],
         [
@@ -98,7 +98,7 @@
           "EDX:4"
         ],
         [
-          "pVictim",
+          "pEnemy",
           "Stack[0x4]:4"
         ],
         [

@@ -1054,25 +1054,25 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
 }
 
 // 1.14d mac: 000a3be3
-void __fastcall SetSelectedLine(D2DialogStrc * pDialog, int32_t nSubIndex) {
+void __fastcall SetSelectedLine(D2DialogStrc * pDialog, int32_t index) {
     if (!pDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e7);
       exit(-1);
     }
-    if (!(nSubIndex < pDialog->nSubCounter)) {
+    if (!(index < pDialog->nSubCounter)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ed);
       exit(-1);
     }
-    if (nSubIndex == -1) {
-      pDialog->nSelectedLine = nSubIndex;
+    if (index == -1) {
+      pDialog->nSelectedLine = index;
       return;
     }
 
     for (int32_t iSubIndex = 0; iSubIndex < pDialog->nSubCounter; iSubIndex++) {
       const int32_t* pnCallbackParam = &pDialog->aStringData[iSubIndex].nCallbackParam;
-      if (nSubIndex == iSubIndex) {
+      if (index == iSubIndex) {
         if (*pnCallbackParam) {
-          pDialog->nSelectedLine = nSubIndex;
+          pDialog->nSelectedLine = index;
           return;
         }
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);

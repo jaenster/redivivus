@@ -1258,16 +1258,16 @@ void __fastcall BuildSceneDrawList(TVIEWDATA * pGameView, uint32_t nTickCount) {
       }
     }
 
-    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (!pPlayer) {
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x351);
       exit(-1);
     }
 
     sContext.pRoom = UNIT::CUnit::GetCurrentRoom();
-    UNIT_CenterXCoordsDiv5 = (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer) / 5;
-    UNIT_CenterYCoordsDiv5 = (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer) / 5;
-    gnPlayerTileGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pPlayer), D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer), D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer));
+    UNIT_CenterXCoordsDiv5 = (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) / 5;
+    UNIT_CenterYCoordsDiv5 = (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) / 5;
+    gnPlayerTileGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit));
     D2Common::DUNGEON::Dungeon::CallRoomCallback(sContext.pRoom, (ROOMCALLBACKFN)CollectRoomTilesAndUnits, &sContext);
 }
 

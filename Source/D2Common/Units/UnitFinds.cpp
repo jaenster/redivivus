@@ -137,7 +137,7 @@ static BOOL sCheckRoomIfInRange(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nD
 
 int32_t __stdcall GetTestedUnitsFromRoom(ROOM * pRoom, UNIT * * ppUnitList, UNITFINDTEST nfpUnitTest, D2UnitFindArgStrc * pUnitFindArg) {
     UNIT* pUnit = pRoom->pUnitList;
-    int nCount = 0;
+    int nUnitIndex = 0;
     BOOL bBadPtr = IsBadCodePtr((FARPROC)nfpUnitTest);
     if (bBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
@@ -147,14 +147,14 @@ int32_t __stdcall GetTestedUnitsFromRoom(ROOM * pRoom, UNIT * * ppUnitList, UNIT
     do {
       int bPassed;
       if (!pUnit) {
-        return nCount;
+        return nUnitIndex;
       }
 
       bPassed = (*nfpUnitTest)(pUnit, pUnitFindArg);
       if (bPassed) {
-        ppUnitList[nCount] = pUnit;
-        nCount++;
-        if (nCount >= 0xf) {
+        ppUnitList[nUnitIndex] = pUnit;
+        nUnitIndex++;
+        if (nUnitIndex >= 0xf) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78);
           exit(-1);
         }
@@ -214,16 +214,16 @@ UNIT * __stdcall GetNearestTestedUnit(UNIT * pUnit, int32_t nX, int32_t nY, int3
 }
 
 // @sourcefile .\UNITS\UnitFinds.cpp
-static void sExpandUnitFinds(D2UnitFindDataStrc * pUnitFindData, UNIT * pUnit) {
-    if (!pUnitFindData) {
+static void sExpandUnitFinds(D2UnitFindDataStrc * ufData, UNIT * pUnit) {
+    if (!ufData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc0);
       exit(-1);
     }
 
-    int nNewSize = pUnitFindData->nUnitFindsSize + 0xf;
-    D2UnitFindsStrc* pNewArray = (D2UnitFindsStrc*)D2_REALLOC_POOL_AT(pUnitFindData->pMemory, pUnitFindData->phUnitsArray, nNewSize * sizeof(pUnitFindData->phUnitsArray->aFoundUnitsList[0]), ".\\UNITS\\UnitFinds.cpp", 0xc5);
-    pUnitFindData->nUnitFindsSize = nNewSize;
-    pUnitFindData->phUnitsArray = pNewArray;
+    int nNewSize = ufData->nUnitFindsSize + 0xf;
+    D2UnitFindsStrc* pNewArray = (D2UnitFindsStrc*)D2_REALLOC_POOL_AT(ufData->pMemory, ufData->phUnitsArray, nNewSize * sizeof(ufData->phUnitsArray->aFoundUnitsList[0]), ".\\UNITS\\UnitFinds.cpp", 0xc5);
+    ufData->nUnitFindsSize = nNewSize;
+    ufData->phUnitsArray = pNewArray;
 }
 
 // @sourcefile .\UNITS\UnitFinds.cpp

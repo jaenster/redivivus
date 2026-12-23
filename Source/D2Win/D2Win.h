@@ -351,17 +351,17 @@ BOOL __stdcall SetVideoMode(int32_t nResolutionMode);
 void __stdcall ClearCachesThunk();
 } // namespace D2Win::D2GFX
 namespace D2Win::Src::D2Comp {
-void __stdcall DestroyCompositeUnit(struct D2CharSelCompStrc * pCharSel, int32_t bUnlink);
-void __stdcall SetUnitDisplayStrings(struct D2CharSelCompStrc * pCompUnit, uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszText3, uint16_t * wszText4, int32_t nDisplayFlags, int32_t nExtraData);
-BOOL __fastcall SetAnimationMode(struct D2CharSelCompStrc * pCompUnit, int32_t nAnimMode);
+void __stdcall DestroyCompositeUnit(struct D2CharSelCompStrc * pCompositeUnit, int32_t bUnlink);
+void __stdcall SetUnitDisplayStrings(struct D2CharSelCompStrc * pCompositeUnit, uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszText3, uint16_t * wszText4, int32_t nDisplayFlags, int32_t nExtraData);
+BOOL __fastcall SetAnimationMode(struct D2CharSelCompStrc * pCompositeUnit, int32_t nAnimMode);
 void __stdcall SetSelectionAndAuraImages(struct DC6 * pDC6, struct DC6 * pDC62);
-void __stdcall CreateCompositeUnit(struct D2CharSelCompStrc * pCompUnit, uint32_t nPlayerClassId, uint32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText);
+void __stdcall CreateCompositeUnit(struct D2CharSelCompStrc * pUnit, uint32_t nPlayerClassId, uint32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText);
 void __stdcall FreeAllCompositeUnits();
 void __stdcall SetAnimationSpeed(struct D2CharSelCompStrc * pUnit, uint8_t bySpeed);
 int __stdcall GetNumFrames(struct D2CharSelCompStrc * pUnit);
 void __stdcall SetCurrentFrame(struct D2CharSelCompStrc * pUnit, uint32_t nTargetFrame);
 void __stdcall SetScreenX(struct D2CharSelCompStrc * pUnit, int32_t nScreenX);
-void __stdcall SetScreenY(struct D2CharSelCompStrc * pCompositeUnit, int32_t nScreenY);
+void __stdcall SetScreenY(struct D2CharSelCompStrc * pUnit, int32_t nScreenY);
 uint32_t __stdcall GetFlags(struct D2CharSelCompStrc * pCompositeUnit);
 void __stdcall SetFlags(struct D2CharSelCompStrc * pCompositeUnit, uint32_t dwFlags);
 char * __stdcall GetTitlePrefix(uint32_t nCharClass, uint32_t nTitleRank, int32_t bExpansion);
@@ -420,7 +420,7 @@ void __fastcall SetChangeCallback(::D2WinEditBox * pChild, fpD2WinEditBoxChange 
 void __fastcall SelectAll(::D2WinEditBox * pChild);
 // MISNAMED: writes D2WinEditBox+0x48 (nMaxLength), not a password flag. Callers pass character counts (0xd, 0x10, 0x20).
 void __fastcall SetMaxLength(::D2WinEditBox * pChild, int32_t nMaxLength);
-uint16_t * __fastcall FormsTextInputGetValue(struct D2ControlStrc * pChild);
+uint16_t * __fastcall FormsTextInputGetValue(struct D2ControlStrc * pEditData);
 // Links two edit boxes in tab order: pChild->pNextTabEditBox = pNextEditBox, pNextEditBox->pPrevTabEditBox = pChild. Halts unless both are non-null edit-box controls (eType 1).
 // @provenance 1.14d asm 004fddd0..004fde22; was named D2WINEDITBOX_SetText, which it does not do.
 void __fastcall LinkTabOrder(::D2WinEditBox * pChild, ::D2WinEditBox * pNextEditBox);
@@ -503,11 +503,11 @@ BOOL __stdcall FormsFreeAnyForm(struct D2ControlStrc * * pForm);
 // Sets or clears bit 0 of control flags (offset +8), controlling visibility/enabled state
 void __fastcall SetControlVisible(struct D2ControlStrc * pControl, BOOL bVisible);
 // Returns bit 0 of control flags (offset +8), checking visibility/enabled state. Halts on null pointer.
-BOOL __fastcall GetControlVisible(struct D2ControlStrc * pControl);
-// Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pControl->dwState (+0x8); halts (line 844) on NULL.
+BOOL __fastcall GetControlVisible(struct D2ControlStrc * pChild);
+// Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pChild->dwState (+0x8); halts (line 844) on NULL.
 // Every control constructor sets this bit and every control Draw/Push/Key/Mouse handler skips the control while it is clear, so it is the active flag (drawn and takes input), not a disabled flag.
 // Provenance: asm 004f9740..004f9779; set at creation e.g. 005012d3 (D2WinButton), tested e.g. 005010c1 (button Push), 004fbf71 (textbox Draw).
-void __fastcall SetControlActive(struct D2ControlStrc * pControl, BOOL bActive);
+void __fastcall SetControlActive(struct D2ControlStrc * pChild, BOOL bActive);
 // Tests if the current mouse position (gptMouse) is inside the specified RECT using PtInRect
 BOOL __stdcall TestMouseInRect(RECT * pRect);
 void __stdcall RendererDrawOutOfGameScene();
@@ -567,7 +567,7 @@ namespace D2Win::Src::D2WinTextBox {
 BOOL __fastcall ClearAllLines(::D2WinTextBox * pTextBox);
 int __fastcall SetLinePadding(::D2WinTextBox * pChild, int32_t nPadLeft, int32_t nPadding);
 // @sourcefile .\Src\D2WinTextBox.cpp
-void __fastcall ClearLineRow(::D2WinTextBox * pChild, int32_t nRow);
+void __fastcall ClearLineRow(::D2WinTextBox * pChild, int32_t nLineNum);
 int32_t __fastcall GetLineCount(::D2WinTextBox * pChild);
 int32_t __fastcall GetScrollPosition(::D2WinTextBox * pChild);
 int32_t __fastcall GetSelectedLine(::D2WinTextBox * pChild);
@@ -575,12 +575,12 @@ void __fastcall SetSelectedLine(::D2WinTextBox * pChild, int32_t nLineIndex);
 BOOL __fastcall ScrollToLine(::D2WinTextBox * pChild, int32_t nTargetLine);
 int32_t __fastcall GetVisibleLineCount(::D2WinTextBox * pChild);
 uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pChild);
-uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nRow, int32_t nColIndex);
+uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nLineNum, int32_t nColIndex);
 void __fastcall SetColumnCount(::D2WinTextBox * pChild, int32_t nColumnCount);
 void __fastcall SetColumnWidth(::D2WinTextBox * pChild, int32_t nColumnIndex, int32_t nColumnWidth);
 void __fastcall SetColumnAlignment(::D2WinTextBox * pChild, int32_t nColumnIndex, int32_t nAlignment);
 int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pChild);
-BOOL __fastcall SetLineColor(::D2WinTextBox * pChild, int32_t nRow, int32_t dwColor);
+BOOL __fastcall SetLineColor(::D2WinTextBox * pChild, int32_t nLineNum, int32_t dwColor);
 BOOL __fastcall Draw(::D2WinTextBox * pChild);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall Key(struct D2ControlMsg * pControlMsg);

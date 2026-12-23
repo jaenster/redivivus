@@ -295,9 +295,9 @@ void __fastcall SendUnitChangeID(SCLIENT * pClient, uint8_t nPacketId, uint8_t n
 
 // Server-to-client player stop message. Opcode 0x0D, 13 bytes. Sent when player stops moving.
 // 1.14d mac: 001b0698
-void __fastcall SendUnitChangeXY(SCLIENT * pClient, uint8_t nPacketId, uint8_t nUnitType, uint32_t nUnitGUID, uint8_t nMessageType, uint16_t wX, uint16_t wY, uint8_t nHitClass, uint8_t nHpPercent) {
+void __fastcall SendUnitChangeXY(SCLIENT * pClient, uint8_t nPacketId, uint8_t bTOU, uint32_t nUnitGUID, uint8_t nMessageType, uint16_t wX, uint16_t wY, uint8_t nHitClass, uint8_t nHpPercent) {
     D2SCmdUnitChangeXYStrc aPacket;
-    aPacket.nUnitType = nUnitType;
+    aPacket.nUnitType = bTOU;
     aPacket.nPacketId = nPacketId;
     aPacket.dwUnitGUID = nUnitGUID;
     aPacket.nMessageType = nMessageType;
@@ -305,7 +305,7 @@ void __fastcall SendUnitChangeXY(SCLIENT * pClient, uint8_t nPacketId, uint8_t n
     aPacket.wY = wY;
     aPacket.nHitClass = nHitClass;
     aPacket.nHpPercent = nHpPercent;
-    if (nUnitType >= NUM_UNITTYPE) {
+    if (bTOU >= NUM_UNITTYPE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x136);
       exit(-1);
     }
@@ -329,9 +329,9 @@ void __fastcall SendUnitChangeIDPos(SCLIENT * pClient, uint8_t nPacketId, uint8_
 
 // Server-to-client player move message. Opcode 0x0F, 16 bytes.
 // 1.14d mac: 001b0769
-void __fastcall SendUnitChangeXYPos(SCLIENT * pClient, uint8_t nPacketId, uint8_t nUnitType, uint32_t dwGUID, uint8_t nMessageType, uint16_t wX, uint16_t wY, uint8_t nHitClass, uint16_t wX2, uint16_t wY2) {
+void __fastcall SendUnitChangeXYPos(SCLIENT * pClient, uint8_t nPacketId, uint8_t bTOU, uint32_t dwGUID, uint8_t nMessageType, uint16_t wX, uint16_t wY, uint8_t nHitClass, uint16_t wX2, uint16_t wY2) {
     D2SCmdUnitChangeXYPosStrc aPacket;
-    aPacket.nUnitType = nUnitType;
+    aPacket.nUnitType = bTOU;
     aPacket.nPacketId = nPacketId;
     aPacket.dwUnitGUID = dwGUID;
     aPacket.nMessageType = nMessageType;
@@ -340,7 +340,7 @@ void __fastcall SendUnitChangeXYPos(SCLIENT * pClient, uint8_t nPacketId, uint8_
     aPacket.nHitClass = nHitClass;
     aPacket.wX2 = wX2;
     aPacket.wY2 = wY2;
-    if (nUnitType >= NUM_UNITTYPE) {
+    if (bTOU >= NUM_UNITTYPE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
       exit(-1);
     }
@@ -1312,21 +1312,21 @@ static BOOL __stdcall sShouldSendPartyLifeUpdate(::UNIT * pTarget, int32_t nLife
     return sShouldSendLifeUpdate(pPartyData, nLifePercent);
 }
 
-static BOOL __stdcall sDispatchUnitPartyData(::UNIT * pPlayer, ::UNIT * pUnit2, int32_t nUnitLife, eD2LevelId eLevel) {
+static BOOL __stdcall sDispatchUnitPartyData(::UNIT * pPlayer, ::UNIT * pUnit, int32_t nUnitLife, eD2LevelId eLevel) {
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x712);
       exit(-1);
     }
-    if (!pUnit2) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x713);
       exit(-1);
     }
 
-    switch (UnitGetType(pUnit2)) {
+    switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
-        return sShouldSendPartyLifeUpdate(pUnit2, nUnitLife, eLevel, pPlayer);
+        return sShouldSendPartyLifeUpdate(pUnit, nUnitLife, eLevel, pPlayer);
       case UNIT_MONSTER:
-        return sShouldSendPetLifeUpdate(pPlayer, pUnit2, nUnitLife);
+        return sShouldSendPetLifeUpdate(pPlayer, pUnit, nUnitLife);
       default:
         return 0;
     }
@@ -1409,16 +1409,16 @@ void __fastcall SendItemUnitEx(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pItem
     eD2ItemFlag eSavedItemFlag = D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem);
     D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, eItemFlag, 1);
     int32_t nSerializedLen = D2Common::ITEMS::Items::SerializeItem(pItem, sPacket.aBitStream, 0xf4, nullptr, 0, bSerializeFull);
-    uint32_t nTotalPacketLen = nSerializedLen + 0xd;
-    if (nTotalPacketLen > 0xfc) {
+    uint32_t len = nSerializedLen + 0xd;
+    if (len > 0xfc) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b4);
       exit(-1);
     }
 
     D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD, 0);
     D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, eSavedItemFlag, 1);
-    sPacket.nPacketSize = (uint8_t)nTotalPacketLen;
-    sQueuePacketForClient(pClient, &sPacket.nPacketId, (uint8_t)nTotalPacketLen);
+    sPacket.nPacketSize = (uint8_t)len;
+    sQueuePacketForClient(pClient, &sPacket.nPacketId, (uint8_t)len);
     SendAllSocketedItems(pClient, pItem, eItemFlag);
     return;
 }
@@ -2577,13 +2577,13 @@ void __fastcall SendItemEx(SCLIENT * pClient, ::UNIT * pUnit, uint8_t nItemActio
       D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, eItemFlag, 1);
       memset(sPacket.aBitStream, 0, sizeof(sPacket.aBitStream));
       nLine = D2Common::ITEMS::Items::SerializeItem(pUnit, (uint8_t*)sPacket.aBitStream, 0xf4, nullptr, 0, bIsCrude);
-      const uint32_t nPacketLength = nLine + 8U;
-      if (nPacketLength > 0xfcU) {
+      const uint32_t len = nLine + 8U;
+      if (len > 0xfcU) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78c);
         exit(-1);
       }
 
-      sPacket.nFullPacketSize = (uint8_t)nPacketLength;
+      sPacket.nFullPacketSize = (uint8_t)len;
       D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD, 0);
       D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, eSavedItemFlags, 1);
       sQueuePacketForClient(pClient, &sPacket.nPacketId, (uint32_t)sPacket.nFullPacketSize);

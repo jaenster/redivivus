@@ -473,8 +473,8 @@ static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
     -0x1
 }; D2_STATIC_GUARD(gnObstacleAvoidanceXOffsets, "D2Common::PATH::DynamicPath::sFindAlternateAroundObstacle::gnObstacleAvoidanceXOffsets");
 
-    D2DynamicPathStrc* pDynamicPath = pPathState->ptPath;
-    if (pDynamicPath->dwFlags & 0x40000) {
+    D2DynamicPathStrc* pPath = pPathState->ptPath;
+    if (pPath->dwFlags & 0x40000) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
       exit(-1);
     }
@@ -486,7 +486,7 @@ static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
     ROOM* pRoom = pPathState->hRoomStart;
     eD2CollisionShapeType nCollisionPattern = pPathState->nCollisionPattern;
     int32_t nCollisionMask = pPathState->nCollisionMask;
-    UNIT_TYPE nUnitType = Units::GetTypeInline(pDynamicPath->hUnit);
+    UNIT_TYPE nUnitType = Units::GetTypeInline(pPath->hUnit);
 
     D2PathPointStrc aTestPoints[3];
     aTestPoints[0].nX = nTargetX;
@@ -831,14 +831,14 @@ uint8_t __stdcall UpdateDirection(D2DynamicPathStrc * pDynamicPath) {
 }
 
 // 1.14d mac: 00180c91
-void __stdcall SetNewDirection(D2DynamicPathStrc * pDynamicPath, uint8_t bRawDirection) {
+void __stdcall SetNewDirection(D2DynamicPathStrc * pDynamicPath, uint8_t bDir) {
     UNIT_TYPE eUnitType;
-    if (bRawDirection >= 0x40) {
+    if (bDir >= 0x40) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x672);
       exit(-1);
     }
 
-    uint8_t bDirection = bRawDirection & 0x3f;
+    uint8_t bDirection = bDir & 0x3f;
     if (!pDynamicPath->hUnit) {
       eUnitType = NUM_UNITTYPE;
     } else {
@@ -910,13 +910,13 @@ int32_t __stdcall GetPrecisionX(D2DynamicPathStrc * pPath) {
     return pPath->Coords.tFixed.x;
 }
 
-int32_t __stdcall GetPrecisionY(D2DynamicPathStrc * pDynamicPath) {
-    if (!pDynamicPath) {
+int32_t __stdcall GetPrecisionY(D2DynamicPathStrc * pPath) {
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6b3);
       exit(-1);
     }
 
-    return pDynamicPath->Coords.tFixed.y;
+    return pPath->Coords.tFixed.y;
 }
 
 // 1.14d mac: 00180dc7
@@ -1059,14 +1059,14 @@ void __stdcall SetTarget(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit) {
 }
 
 // 1.14d mac: 00180efa
-void __stdcall GetTargetTypeAndGUID(D2DynamicPathStrc * pDynamicPath, UNIT_TYPE * pUnitType, int * pTargetGUID) {
-    if (!pDynamicPath->pTargetUnit) {
+void __stdcall GetTargetTypeAndGUID(D2DynamicPathStrc * pPath, UNIT_TYPE * pUnitType, int * pTargetGUID) {
+    if (!pPath->pTargetUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7c0);
       exit(-1);
     }
 
-    *pUnitType = pDynamicPath->eTargetType;
-    *pTargetGUID = pDynamicPath->nTargetGUID;
+    *pUnitType = pPath->eTargetType;
+    *pTargetGUID = pPath->nTargetGUID;
 }
 
 // 1.14d mac: 00180f49
@@ -1650,15 +1650,15 @@ static int32_t sCalcMissilePath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit) 
 // side from the unit. Returns 2. Halts if the target is not a door.
 static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
-    UNIT* pTargetUnit = pDynamicPath->pTargetUnit;
+    UNIT* pTarget = pDynamicPath->pTargetUnit;
     D2_STALE_TARGET_READ("AimAtDoorSide", pDynamicPath);
-    if (!Units::IsDoor(pTargetUnit)) {
+    if (!Units::IsDoor(pTarget)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x215);
       exit(-1);
     }
 
-    if (Units::CheckIfObjectOrientationIs1(pTargetUnit)) {
-      if (pDynamicPath->Coords.tSubtile.nPosY < (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit)) {
+    if (Units::CheckIfObjectOrientationIs1(pTarget)) {
+      if (pDynamicPath->Coords.tSubtile.nPosY < (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget)) {
         pDynamicPath->tTargetCoord.nY -= 2;
       } else {
         pDynamicPath->tTargetCoord.nY += 2;
@@ -1667,7 +1667,7 @@ static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
       return 2;
     }
 
-    if ((uint16_t)pDynamicPath->Coords.tSubtile.nPosX < (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit)) {
+    if ((uint16_t)pDynamicPath->Coords.tSubtile.nPosX < (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget)) {
       pDynamicPath->tTargetCoord.nX -= 2;
     } else {
       pDynamicPath->tTargetCoord.nX += 2;
@@ -1713,9 +1713,9 @@ static uint8_t sResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t nDis
     return 1;
 }
 
-// Computes a movement path for a unit's dynamic path toward its target, populating pDynamicPath->PathPoints. Asserts the path's owner matches pUnit (Fog halt otherwise). For missile paths (flag 0x40000) delegates to sCalcMissilePath. Otherwise: requires a valid current and target position; resolves the target via sResolveTargetPosition; bounds-checks the delta (<100 tiles) and finds the destination room. Calls sCanMonsterPathInArea (proceeds anyway if bIgnoreAreaCheck set), temporarily removes the unit's (and optionally the target unit's, flag 0x800) collision, optionally routes around a blocking obstacle (flag 0x1000), then dispatches to the path-type function in PATHTYPEFUNC[ePathType] (guarded by IsBadCodePtr) to fill the point list. Re-adds collisions, advances one step along the points, sets/clears the 0x20 (path-active) flag and updates target X/Y. Returns the number of path points found, or 0 if no path (clearing dwPathPoints and the 0x20 flag). Server-side monster/unit pathfinding entry.
+// Computes a movement path for a unit's dynamic path toward its target, populating pPath->PathPoints. Asserts the path's owner matches pUnit (Fog halt otherwise). For missile paths (flag 0x40000) delegates to sCalcMissilePath. Otherwise: requires a valid current and target position; resolves the target via sResolveTargetPosition; bounds-checks the delta (<100 tiles) and finds the destination room. Calls sCanMonsterPathInArea (proceeds anyway if bIgnoreAreaCheck set), temporarily removes the unit's (and optionally the target unit's, flag 0x800) collision, optionally routes around a blocking obstacle (flag 0x1000), then dispatches to the path-type function in PATHTYPEFUNC[ePathType] (guarded by IsBadCodePtr) to fill the point list. Re-adds collisions, advances one step along the points, sets/clears the 0x20 (path-active) flag and updates target X/Y. Returns the number of path points found, or 0 if no path (clearing dwPathPoints and the 0x20 flag). Server-side monster/unit pathfinding entry.
 // 1.14d mac: 0017f56a
-uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, int32_t bIgnoreAreaCheck) {
+uint32_t __stdcall CalcPath(D2DynamicPathStrc * pPath, UNIT * pUnit, int32_t bIgnoreAreaCheck) {
     // Static local variables (originally global data)
     static D2PathTypeFunc PATHTYPEFUNC[17] = {
     (D2PathTypeFunc)&D2Common::Drlg::Path::FindPathAStar2,
@@ -1737,20 +1737,20 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, int3
     (D2PathTypeFunc)&D2Common::Drlg::Path::FindPathAStar2
 }; D2_STATIC_GUARD(PATHTYPEFUNC, "D2Common::PATH::DynamicPath::CalcPath::PATHTYPEFUNC");
 
-    if (!pDynamicPath) {
+    if (!pPath) {
       return 0;
     }
-    if (pDynamicPath->hUnit != pUnit) {
+    if (pPath->hUnit != pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e8);
       exit(-1);
     }
-    if (pDynamicPath->dwFlags & 0x40000) {
-      return sCalcMissilePath(pDynamicPath, pUnit);
+    if (pPath->dwFlags & 0x40000) {
+      return sCalcMissilePath(pPath, pUnit);
     }
 
-    UNIT* pTargetUnit = pDynamicPath->pTargetUnit;
-    D2_STALE_TARGET_READ("CalcPath", pDynamicPath);
-    pDynamicPath->eCollisionFlag = 0;
+    UNIT* pTargetUnit = pPath->pTargetUnit;
+    D2_STALE_TARGET_READ("CalcPath", pPath);
+    pPath->eCollisionFlag = 0;
     if (pTargetUnit) {
       if (!Units::GetXPosFromDynamicPathUnit(pTargetUnit) || !Units::GetYPosFromDynamicPathUnit(pTargetUnit)) {
         return 0;
@@ -1758,92 +1758,92 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, int3
     }
 
     D2PathPointStrc tStart;
-    tStart.nX = pDynamicPath->Coords.tSubtile.nPosX;
-    tStart.nY = pDynamicPath->Coords.tSubtile.nPosY;
+    tStart.nX = pPath->Coords.tSubtile.nPosX;
+    tStart.nY = pPath->Coords.tSubtile.nPosY;
 
-    D2PathTypeArg sPathTypeArg;
-    sPathTypeArg.tStartCoord = tStart;
+    D2PathTypeArg tPathInfo;
+    tPathInfo.tStartCoord = tStart;
     if (tStart.nX || tStart.nY) {
-      sPathTypeArg.ptPath = pDynamicPath;
-      sPathTypeArg.nUnitSize = pDynamicPath->nUnitSize;
-      sPathTypeArg.nCollisionPattern = pDynamicPath->nCollisionPattern;
-      sPathTypeArg.nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
-      sPathTypeArg.nDistMax = pDynamicPath->bDistMax;
-      sPathTypeArg.nIdaStarInitCopy = pDynamicPath->nIdaStarVariable;
-      sPathTypeArg.nIdaStarVariable = sResolveTargetPosition(&sPathTypeArg, sPathTypeArg.nDistMax);
-      if (pDynamicPath->tTargetCoord.nX || pDynamicPath->tTargetCoord.nY) {
-        sPathTypeArg.tTargetCoord = pDynamicPath->tTargetCoord;
-        if (sPathTypeArg.tStartCoord.nX != sPathTypeArg.tTargetCoord.nX || sPathTypeArg.tStartCoord.nY != sPathTypeArg.tTargetCoord.nY) {
-          int nXDistance = sPathTypeArg.tTargetCoord.nX - sPathTypeArg.tStartCoord.nX;
-          int nYDistance = sPathTypeArg.tTargetCoord.nY - sPathTypeArg.tStartCoord.nY;
+      tPathInfo.ptPath = pPath;
+      tPathInfo.nUnitSize = pPath->nUnitSize;
+      tPathInfo.nCollisionPattern = pPath->nCollisionPattern;
+      tPathInfo.nCollisionMask = pPath->nMoveTestCollisionMask;
+      tPathInfo.nDistMax = pPath->bDistMax;
+      tPathInfo.nIdaStarInitCopy = pPath->nIdaStarVariable;
+      tPathInfo.nIdaStarVariable = sResolveTargetPosition(&tPathInfo, tPathInfo.nDistMax);
+      if (pPath->tTargetCoord.nX || pPath->tTargetCoord.nY) {
+        tPathInfo.tTargetCoord = pPath->tTargetCoord;
+        if (tPathInfo.tStartCoord.nX != tPathInfo.tTargetCoord.nX || tPathInfo.tStartCoord.nY != tPathInfo.tTargetCoord.nY) {
+          int nXDistance = tPathInfo.tTargetCoord.nX - tPathInfo.tStartCoord.nX;
+          int nYDistance = tPathInfo.tTargetCoord.nY - tPathInfo.tStartCoord.nY;
           if (nXDistance <= 100 && -nXDistance <= 100 && nYDistance <= 100 && -nYDistance <= 100) {
-            sPathTypeArg.hRoomStart = pDynamicPath->pRoom;
-            sPathTypeArg.pRoomNext = Collision::DungeonFindRoomGame(sPathTypeArg.hRoomStart, sPathTypeArg.tTargetCoord.nX, sPathTypeArg.tTargetCoord.nY);
-            if (sPathTypeArg.hRoomStart && sPathTypeArg.pRoomNext
-                && (sCanMonsterPathInArea(pUnit, (uint16_t*)&sPathTypeArg) || bIgnoreAreaCheck)) {
-              sPathTypeArg.ePathType = pDynamicPath->eType;
-              pTargetUnit = pDynamicPath->pTargetUnit;
+            tPathInfo.hRoomStart = pPath->pRoom;
+            tPathInfo.pRoomNext = Collision::DungeonFindRoomGame(tPathInfo.hRoomStart, tPathInfo.tTargetCoord.nX, tPathInfo.tTargetCoord.nY);
+            if (tPathInfo.hRoomStart && tPathInfo.pRoomNext
+                && (sCanMonsterPathInArea(pUnit, (uint16_t*)&tPathInfo) || bIgnoreAreaCheck)) {
+              tPathInfo.ePathType = pPath->eType;
+              pTargetUnit = pPath->pTargetUnit;
               BOOL bTargetCollisionRemoved = FALSE;
               RemoveUnitCollision(pUnit, 0);
-              if (pTargetUnit && Units::GetUnitSizeX(pTargetUnit) && (pDynamicPath->dwFlags & 0x800)) {
+              if (pTargetUnit && Units::GetUnitSizeX(pTargetUnit) && (pPath->dwFlags & 0x800)) {
                 bTargetCollisionRemoved = RemoveUnitCollision(pTargetUnit, 0);
               }
 
               BOOL bCanProceed = TRUE;
-              if ((pDynamicPath->dwFlags & 0x1000)
-                  && Collision::CheckCollisionBlockPlayerType(sPathTypeArg.hRoomStart, sPathTypeArg.tTargetCoord.nX, sPathTypeArg.tTargetCoord.nY, pDynamicPath->nCollisionPattern, pDynamicPath->nMoveTestCollisionMask)) {
-                bCanProceed = sFindAlternateAroundObstacle(&sPathTypeArg);
+              if ((pPath->dwFlags & 0x1000)
+                  && Collision::CheckCollisionBlockPlayerType(tPathInfo.hRoomStart, tPathInfo.tTargetCoord.nX, tPathInfo.tTargetCoord.nY, pPath->nCollisionPattern, pPath->nMoveTestCollisionMask)) {
+                bCanProceed = sFindAlternateAroundObstacle(&tPathInfo);
               }
 
-              pDynamicPath->tSavedTargetCoord.nX = sPathTypeArg.tTargetCoord.nX;
+              pPath->tSavedTargetCoord.nX = tPathInfo.tTargetCoord.nX;
               // codegen-chosen: the original clears the point index twice; the first store is volatile
-              *(volatile int*)&pDynamicPath->nPathPointIndex = 0;
-              pDynamicPath->tSavedTargetCoord.nY = sPathTypeArg.tTargetCoord.nY;
-              pDynamicPath->dwPathPoints = 0;
-              pDynamicPath->nPathPointIndex = 0;
+              *(volatile int*)&pPath->nPathPointIndex = 0;
+              pPath->tSavedTargetCoord.nY = tPathInfo.tTargetCoord.nY;
+              pPath->dwPathPoints = 0;
+              pPath->nPathPointIndex = 0;
 
               int nPathPoints = 0;
               if (bCanProceed) {
-                if (IsBadCodePtr((FARPROC)PATHTYPEFUNC[sPathTypeArg.ePathType])) {
+                if (IsBadCodePtr((FARPROC)PATHTYPEFUNC[tPathInfo.ePathType])) {
                   Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37e);
                   exit(-1);
                 }
-                nPathPoints = PATHTYPEFUNC[sPathTypeArg.ePathType](&sPathTypeArg);
+                nPathPoints = PATHTYPEFUNC[tPathInfo.ePathType](&tPathInfo);
               }
-              pDynamicPath->dwPathPoints = nPathPoints;
+              pPath->dwPathPoints = nPathPoints;
 
-              if (sPathTypeArg.tStartCoord.nX != tStart.nX || sPathTypeArg.tStartCoord.nY != tStart.nY) {
+              if (tPathInfo.tStartCoord.nX != tStart.nX || tPathInfo.tStartCoord.nY != tStart.nY) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x389);
                 exit(-1);
               }
 
               if (bTargetCollisionRemoved) {
-                AddUnitCollision(pDynamicPath->pTargetUnit);
+                AddUnitCollision(pPath->pTargetUnit);
               }
               AddUnitCollision(pUnit);
 
-              if (!pDynamicPath->dwPathPoints) {
-                pDynamicPath->dwFlags &= ~0x20;
+              if (!pPath->dwPathPoints) {
+                pPath->dwFlags &= ~0x20;
                 return 0;
               }
 
-              Path::DrlgPathAdvanceAlongPathPoints(pDynamicPath, 1, 1);
-              if (pDynamicPath->nPathPointIndex < pDynamicPath->dwPathPoints) {
-                Path::CheckPathPointsInRoom(pDynamicPath);
-                pDynamicPath->nSavedPathPoints = 0;
-                pDynamicPath->tPrevTargetCoord.nX = pDynamicPath->tTargetCoord.nX;
-                pDynamicPath->tPrevTargetCoord.nY = pDynamicPath->tTargetCoord.nY;
-                if (!(pDynamicPath->dwFlags & 0x10) && !pDynamicPath->pTargetUnit) {
-                  pDynamicPath->tTargetCoord.nX = pDynamicPath->PathPoints[pDynamicPath->dwPathPoints - 1].nX;
-                  pDynamicPath->tTargetCoord.nY = pDynamicPath->PathPoints[pDynamicPath->dwPathPoints - 1].nY;
+              Path::DrlgPathAdvanceAlongPathPoints(pPath, 1, 1);
+              if (pPath->nPathPointIndex < pPath->dwPathPoints) {
+                Path::CheckPathPointsInRoom(pPath);
+                pPath->nSavedPathPoints = 0;
+                pPath->tPrevTargetCoord.nX = pPath->tTargetCoord.nX;
+                pPath->tPrevTargetCoord.nY = pPath->tTargetCoord.nY;
+                if (!(pPath->dwFlags & 0x10) && !pPath->pTargetUnit) {
+                  pPath->tTargetCoord.nX = pPath->PathPoints[pPath->dwPathPoints - 1].nX;
+                  pPath->tTargetCoord.nY = pPath->PathPoints[pPath->dwPathPoints - 1].nY;
                 }
 
-                if (pDynamicPath->dwPathPoints) {
-                  pDynamicPath->dwFlags |= 0x20;
+                if (pPath->dwPathPoints) {
+                  pPath->dwFlags |= 0x20;
                 } else {
-                  pDynamicPath->dwFlags &= ~0x20;
+                  pPath->dwFlags &= ~0x20;
                 }
-                return pDynamicPath->dwPathPoints;
+                return pPath->dwPathPoints;
               }
             }
           }
@@ -1851,9 +1851,9 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, int3
       }
     }
 
-    pDynamicPath->nPathPointIndex = 0;
-    pDynamicPath->dwPathPoints = 0;
-    pDynamicPath->dwFlags &= ~0x20;
+    pPath->nPathPointIndex = 0;
+    pPath->dwPathPoints = 0;
+    pPath->dwFlags &= ~0x20;
     return 0;
 }
 

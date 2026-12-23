@@ -296,7 +296,7 @@ void __fastcall AllocTxtLvlsub(struct D2PoolManagerStrc * pMemory, int32_t bLoad
 // Frees all resources associated with the LvlSub (level sub-preset) table. Releases each preset DS1 file handle in gpaDrlgLvlSubPresetFiles, frees the file array, calls DRLGMAZE_FreeRoomPresetData on each sgpTxtLvlSub entry, unloads the compiled bin, and frees the gpnLvlSubTypeToIndex lookup array. Nulls all pointers on completion.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __stdcall FreeTxtLvlSub();
-struct D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nSubType);
+struct D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nType);
 // Allocates and populates the pExpansionLvlTbls array (one D2ExpansionLvlTblsTxt per LvlTypes row, 0x1000 bytes each). For each LvlTypes row iterates up to 32 File[] entries (stride 60 bytes); skips entries whose filename starts with "0" and skips expansion-only tiles in classic mode. Calls TileProjectAllocSlot for each valid tile file.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __fastcall LoadLvlTypeTileLibraries(struct D2PoolManagerStrc * pMemory);

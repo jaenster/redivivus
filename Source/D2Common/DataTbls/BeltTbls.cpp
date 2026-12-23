@@ -140,16 +140,16 @@ void __stdcall GetInvRectFromBeltsTxt(int32_t nIndex, int32_t bHigherRes, int32_
       exit(-1);
     }
 
-    D2BeltsEntryStrc* pBeltEntry = &pBeltsTxtRecord->beltBoxes[nBoxId];
-    if (!pBeltEntry) {
+    D2BeltsEntryStrc* pBoxStats = &pBeltsTxtRecord->beltBoxes[nBoxId];
+    if (!pBoxStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
     }
 
-    *pInvRect = pBeltEntry->nLeft;
-    pInvRect[1] = pBeltEntry->nRight;
-    pInvRect[2] = pBeltEntry->nTop;
-    pInvRect[3] = pBeltEntry->nBottom;
+    *pInvRect = pBoxStats->nLeft;
+    pInvRect[1] = pBoxStats->nRight;
+    pInvRect[2] = pBoxStats->nTop;
+    pInvRect[3] = pBoxStats->nBottom;
 }
 
 static void * keep_00660c70 = (0 ? (BeltsGetLine(*(int *)0), (void *)0) : (void *)0);

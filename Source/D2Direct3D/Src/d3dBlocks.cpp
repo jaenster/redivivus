@@ -173,16 +173,16 @@ BOOL __fastcall DrawFloorTileToTexture(D2TileLibraryEntryStrc * pTileLibraryEntr
         D3DFloorCacheNodeStrc* pNode = &gD3DFloorTextureCache.tItems[pTileLibraryEntry->nTextureCacheIndex - 1];
         pNode->pTile = pTileLibraryEntry;
         {
-          DDSURFACEDESC2 sSurfaceDesc = { sizeof(sSurfaceDesc) };
-          DWORD dwResult = gpD3DFloorTileSystemSurface->Lock(nullptr, &sSurfaceDesc, 0x21, nullptr);
+          DDSURFACEDESC2 ddsd = { sizeof(ddsd) };
+          DWORD dwResult = gpD3DFloorTileSystemSurface->Lock(nullptr, &ddsd, 0x21, nullptr);
           if (dwResult) {
             Renderer::DirectD3DLogError("Failed to lock memory surface", dwResult);
           }
-          if (!(sSurfaceDesc.dwFlags & 8)) {
+          if (!(ddsd.dwFlags & 8)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
             exit(-1);
           }
-          DrawTileComponentsToPixelBuffer(pTileLibraryEntry, (uint16_t*)sSurfaceDesc.lpSurface, sSurfaceDesc.lPitch >> 1);
+          DrawTileComponentsToPixelBuffer(pTileLibraryEntry, (uint16_t*)ddsd.lpSurface, ddsd.lPitch >> 1);
           dwResult = gpD3DFloorTileSystemSurface->Unlock(nullptr);
           if (dwResult) {
             Renderer::DirectD3DLogError("Failed to unlock memory surface", dwResult);
@@ -229,17 +229,17 @@ void __fastcall DrawSubtileToTexture(D2GroundSubTileStrc * pSubTile) {
       D3DSubtileCacheNodeStrc* pNode = &gD3DSubtileTextureCache.pNodeBuffer[pSubTile->nTextureCacheIndex - 1];
       pNode->pSubTile = pSubTile;
 
-      DDSURFACEDESC2 sSurfaceDesc = { sizeof(sSurfaceDesc) };
-      DWORD dwResult = gpD3DSubtileSystemSurface->Lock(nullptr, &sSurfaceDesc, 0x21, nullptr);
+      DDSURFACEDESC2 ddsd = { sizeof(ddsd) };
+      DWORD dwResult = gpD3DSubtileSystemSurface->Lock(nullptr, &ddsd, 0x21, nullptr);
       if (dwResult) {
         Renderer::DirectD3DLogError("Failed to lock memory surface", dwResult);
       }
-      if (!(sSurfaceDesc.dwFlags & 8)) {
+      if (!(ddsd.dwFlags & 8)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x20b);
         exit(-1);
       }
 
-      Renderer::ConvertPalettedTo16Bit(gfD3DSmackerVertex1RhwOrZ, (uint16_t*)sSurfaceDesc.lpSurface, 0x20, 0x20, sSurfaceDesc.lPitch >> 1, 0x20);
+      Renderer::ConvertPalettedTo16Bit(gfD3DSmackerVertex1RhwOrZ, (uint16_t*)ddsd.lpSurface, 0x20, 0x20, ddsd.lPitch >> 1, 0x20);
       dwResult = gpD3DSubtileSystemSurface->Unlock(nullptr);
       if (dwResult) {
         Renderer::DirectD3DLogError("Failed to unlock memory surface", dwResult);

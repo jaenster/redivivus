@@ -52,7 +52,7 @@ BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, struct UNIT * pUnit, void *
 // else 3 (the runner-up tiers of how many barbarians survived). Grants reward shield item(s) from aQ32RewardItemCodes;
 // on success sets Completed(0), clears RewardAwaits + all step bits, records player GUID, sends 0x5D quest-state packet.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q2.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // Q32_Callback_00 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[0], Qual-Kehk gossip-line selector.
 // Picks which NPC gossip/audio line to play when talking to a monster/NPC. Reads player QuestRecord:
 // Completed(0), JustCompleted(0xd), RewardAwaits(1). If RewardAwaits -> line index 3 (reward dialog).

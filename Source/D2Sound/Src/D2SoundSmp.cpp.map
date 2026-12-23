@@ -237,7 +237,7 @@
       "dh": "49745729",
       "paramStorage": [
         [
-          "ppSoundSmp",
+          "pSample",
           "ECX:4"
         ]
       ]
@@ -383,7 +383,7 @@
       "dh": "b131f4d2",
       "paramStorage": [
         [
-          "ppSoundSmp",
+          "pSample",
           "ECX:4"
         ],
         [
@@ -457,7 +457,7 @@
       "dh": "ebeddbb3",
       "paramStorage": [
         [
-          "pSound",
+          "pSample",
           "ECX:4"
         ]
       ]
@@ -485,7 +485,7 @@
       "dh": "aa63c2ae",
       "paramStorage": [
         [
-          "pSound",
+          "pSample",
           "ECX:4"
         ],
         [
@@ -518,7 +518,7 @@
       "dh": "0437529e",
       "paramStorage": [
         [
-          "pSound",
+          "pSample",
           "ECX:4"
         ],
         [
@@ -552,7 +552,7 @@
       "dh": "2c979f8e",
       "paramStorage": [
         [
-          "pSoundSmp",
+          "pSample",
           "ECX:4"
         ],
         [
@@ -587,7 +587,7 @@
       "dh": "8687425e",
       "paramStorage": [
         [
-          "pSoundSmp",
+          "pSample",
           "ECX:4"
         ],
         [
@@ -620,7 +620,7 @@
       "dh": "04b96ad6",
       "paramStorage": [
         [
-          "pSound",
+          "pSample",
           "ECX:4"
         ]
       ]
@@ -651,7 +651,7 @@
       "dh": "7b88b762",
       "paramStorage": [
         [
-          "pSoundSmp",
+          "pSample",
           "ECX:4"
         ],
         [
@@ -845,7 +845,7 @@
       "dh": "f6e1fcbe",
       "paramStorage": [
         [
-          "nFadeTimeMs",
+          "nDuration",
           "ECX:4"
         ]
       ]
@@ -932,7 +932,7 @@
       "dh": "1b819837",
       "paramStorage": [
         [
-          "pSoundSmp",
+          "pSample",
           "ECX:4"
         ]
       ]
@@ -966,7 +966,7 @@
       "dh": "14047cbc",
       "paramStorage": [
         [
-          "pSoundSmp",
+          "pSample",
           "ECX:4"
         ]
       ]

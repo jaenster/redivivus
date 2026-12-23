@@ -57,17 +57,17 @@ struct D2CompCofListNodeStrc {
 namespace D2Win::Src::D2Comp {
 
 // Function declarations
-void __stdcall DestroyCompositeUnit(struct D2CharSelCompStrc * pCharSel, int32_t bUnlink);
-void __stdcall SetUnitDisplayStrings(struct D2CharSelCompStrc * pCompUnit, uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszText3, uint16_t * wszText4, int32_t nDisplayFlags, int32_t nExtraData);
-BOOL __fastcall SetAnimationMode(struct D2CharSelCompStrc * pCompUnit, int32_t nAnimMode);
+void __stdcall DestroyCompositeUnit(struct D2CharSelCompStrc * pCompositeUnit, int32_t bUnlink);
+void __stdcall SetUnitDisplayStrings(struct D2CharSelCompStrc * pCompositeUnit, uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszText3, uint16_t * wszText4, int32_t nDisplayFlags, int32_t nExtraData);
+BOOL __fastcall SetAnimationMode(struct D2CharSelCompStrc * pCompositeUnit, int32_t nAnimMode);
 void __stdcall SetSelectionAndAuraImages(struct DC6 * pDC6, struct DC6 * pDC62);
-void __stdcall CreateCompositeUnit(struct D2CharSelCompStrc * pCompUnit, uint32_t nPlayerClassId, uint32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText);
+void __stdcall CreateCompositeUnit(struct D2CharSelCompStrc * pUnit, uint32_t nPlayerClassId, uint32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText);
 void __stdcall FreeAllCompositeUnits();
 void __stdcall SetAnimationSpeed(struct D2CharSelCompStrc * pUnit, uint8_t bySpeed);
 int __stdcall GetNumFrames(struct D2CharSelCompStrc * pUnit);
 void __stdcall SetCurrentFrame(struct D2CharSelCompStrc * pUnit, uint32_t nTargetFrame);
 void __stdcall SetScreenX(struct D2CharSelCompStrc * pUnit, int32_t nScreenX);
-void __stdcall SetScreenY(struct D2CharSelCompStrc * pCompositeUnit, int32_t nScreenY);
+void __stdcall SetScreenY(struct D2CharSelCompStrc * pUnit, int32_t nScreenY);
 uint32_t __stdcall GetFlags(struct D2CharSelCompStrc * pCompositeUnit);
 void __stdcall SetFlags(struct D2CharSelCompStrc * pCompositeUnit, uint32_t dwFlags);
 char * __stdcall GetTitlePrefix(uint32_t nCharClass, uint32_t nTitleRank, int32_t bExpansion);
@@ -76,8 +76,8 @@ struct D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerCl
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 void __fastcall PopulateComponentFromCOF(struct D2CharSelCompStrc * pCOFData, struct D2GfxDataStrc * pGfxData);
 uint8_t * __fastcall GetPaletteTransformTable(uint32_t nPaletteShift);
-void __fastcall DrawUnitShadow(struct D2CharSelCompStrc * pCompUnit);
-BOOL __fastcall DrawCompositeUnit(struct D2CharSelCompStrc * pCompUnit, int32_t nDrawColor);
+void __fastcall DrawUnitShadow(struct D2CharSelCompStrc * pCompositeUnit);
+BOOL __fastcall DrawCompositeUnit(struct D2CharSelCompStrc * pCompositeUnit, int32_t nDrawColor);
 int32_t __stdcall TruncateStringToFitWidth(uint16_t * wszText, int32_t nMaxWidth);
 // One line of the channel-player tooltip DrawOOGChannelPlayers lays out (0x208 bytes,
 // constructed by ZeroBuffer512, which clears the text).
@@ -87,7 +87,7 @@ struct D2CompTextLineStrc {
     /* 0x204 */ int nHeight;
 };
 static_assert(sizeof(void*) != 4 || sizeof(D2CompTextLineStrc) == 0x208, "D2CompTextLineStrc is 0x208 bytes on x86");
-void __stdcall AddTextLineToLayout(uint16_t * wszText, D2CompTextLineStrc * pLines, int * pnLineCount, int * pnMaxWidth, int * pnTotalHeight);
+void __stdcall AddTextLineToLayout(uint16_t * wszText, D2CompTextLineStrc * pLines, int * nStrCount, int * pnMaxWidth, int * pnTotalHeight);
 void * __fastcall ZeroBuffer512(void * pBuffer);
 void __fastcall UnlinkCompositeUnit(struct D2CharSelCompStrc * pCompUnit);
 void __stdcall AllocSmallClientBlock();
@@ -104,7 +104,7 @@ int32_t __stdcall IsItemTypeDescendant(int32_t nItemType, int32_t nAncestorType)
 struct D2CharSelCompStrc * __stdcall GetCompositeUnitListHead();
 struct D2CharSelCompStrc * __stdcall GetNextCompositeUnit(struct D2CharSelCompStrc * pUnit);
 uint8_t __stdcall GetNumDirections(struct D2CharSelCompStrc * pUnit);
-void __stdcall LoadGuildEmblemIcon(struct D2CharSelCompStrc * pCompUnit, uint8_t byEmblemIcon, uint8_t byPrimaryColor, uint8_t bySecondaryColor);
+void __stdcall LoadGuildEmblemIcon(struct D2CharSelCompStrc * pCompositeUnit, uint8_t byEmblemIcon, uint8_t byPrimaryColor, uint8_t bySecondaryColor);
 void __stdcall LoadAllItemPalettes();
 void __stdcall InitEmblemColorTables();
 int __fastcall DrawUnitNameAndTitle(struct D2CharSelCompStrc * pCompositeUnit);

@@ -86,7 +86,7 @@ void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct
 // JustCompleted set, broadcast state 0xd, set flag 7 (str 0x1e7), then UnsetQuestState(Step0x11) and add
 // the player to the participation GUID list. Resends the NPC gossip packet.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q6.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // [The Guardian (Q23)] Quest timer callback (armed by Callback_08 after Mephisto dies). Broadcasts
 // quest state 4 if not already at stateFlagPrev 4, and clears the bBloodRavenKilled/scratch flag in the

@@ -609,11 +609,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pGfxData",
+          "pCelContext",
           "Stack[0x8]:4"
         ],
         [
-          "pCacheBlock",
+          "pGfxNode",
           "EDI:4"
         ]
       ]
@@ -922,7 +922,7 @@
           "ECX:4"
         ],
         [
-          "pEntry",
+          "pBlock",
           "EAX:4"
         ]
       ]
@@ -1118,7 +1118,7 @@
           "ECX:4"
         ],
         [
-          "pEntry",
+          "pBlock",
           "EDX:4"
         ]
       ]
@@ -1154,7 +1154,7 @@
           "ECX:4"
         ],
         [
-          "pCacheEntry",
+          "pBlock",
           "EDX:4"
         ],
         [
@@ -1247,7 +1247,7 @@
           "EDX:4"
         ],
         [
-          "pCacheEntry",
+          "pGfxNode",
           "EDI:4"
         ],
         [
@@ -1293,7 +1293,7 @@
       "dh": "dd0d09bf",
       "paramStorage": [
         [
-          "pGfxData",
+          "pCelContext",
           "EAX:4"
         ],
         [
@@ -1301,11 +1301,11 @@
           "EDX:4"
         ],
         [
-          "pCacheEntry",
+          "pGfxNode",
           "ESI:4"
         ],
         [
-          "pCelEntry",
+          "pCelData",
           "Stack[0x4]:4"
         ],
         [

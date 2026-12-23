@@ -4030,37 +4030,37 @@ static uint32_t sGetAlternateGfxIndex(int32_t dwAltGfxCode, int32_t dwItemCode) 
 }
 
 // Updates the composite (component-layer) weapon graphic index when an item is worn in BODYLOC_R_ARM or BODYLOC_L_ARM. For bow-class weapons with an off-hand item, queries sGetAlternateGfxIndex and writes the result (or 0xFF sentinel) into the composite-param slots at offsets +5/+6. Called when equip state changes.
-static void __stdcall sUpdateCompositeWeaponGfx(char * pComponentGfx, char * pComponentColors, UNIT * pItem, UNIT * pUnit2) {
-    if (!pItem) {
+static void __stdcall sUpdateCompositeWeaponGfx(char * pComponentGfx, char * pComponentColors, UNIT * pUnit, UNIT * pItem) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b3);
       exit(-1);
     }
-    if (!pUnit2) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b4);
       exit(-1);
     }
 
     // codegen-chosen: nested tests with no early leave and the 0xFF sentinel as an unsigned byte,
     // the shape the original's blocks and its shared sentinel register come from
-    const EINVBODYLOC eBodyLoc = ITEMS::Items::GetBodyLocation(pUnit2);
+    const EINVBODYLOC eBodyLoc = ITEMS::Items::GetBodyLocation(pItem);
     if (eBodyLoc == BODYLOC_R_ARM || eBodyLoc == BODYLOC_L_ARM) {
-      D2InventoryStrc* pInventory = pItem->pInventory;
+      D2InventoryStrc* pInventory = pUnit->pInventory;
       int nWeaponClassOut;
-      const uint32_t nWeaponCode = COMPOSIT::Composit::GetWeaponClassWithTransform(pItem, pInventory, (uint32_t*)&nWeaponClassOut, -1, 1);
-      const uint8_t nComponent = ITEMS::Items::GetItemsTxtComponent(pUnit2);
+      const uint32_t nWeaponCode = COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nWeaponClassOut, -1, 1);
+      const uint8_t nComponent = ITEMS::Items::GetItemsTxtComponent(pItem);
       if (nWeaponCode == 0x20776278) {
         if (nComponent == 5 || nComponent == 6) {
           if (pInventory) {
             UNIT* pOffhandItem = FindWornItemByType(pInventory, 5);
             if (pOffhandItem) {
               const int nOffhandClass = UnitGetClass(pOffhandItem);
-              D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nOffhandClass);
-              if (!pItemsTxt) {
+              D2ItemsTxt* pStats = DATATBLS::ItemTbls::ItemsGetLine(nOffhandClass);
+              if (!pStats) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13cf);
                 exit(-1);
               }
 
-              const int nAltGfxIdx = (int)sGetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
+              const int nAltGfxIdx = (int)sGetAlternateGfxIndex(pStats->dwAlternateGfx, pStats->dwCode);
               if (nAltGfxIdx <= 0) {
                 ((uint8_t*)pComponentGfx)[6] = 0xff;
                 ((uint8_t*)pComponentColors)[6] = 0xff;
@@ -4073,9 +4073,9 @@ static void __stdcall sUpdateCompositeWeaponGfx(char * pComponentGfx, char * pCo
       } else if (nWeaponCode == 0x20776f62) {
         if (nComponent == 6) {
           int nLitClassId;
-          D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(0x2074696c, &nLitClassId);
-          if (pItemsTxt) {
-            const int nAltGfxIdx = (int)sGetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
+          D2ItemsTxt* pStats = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(0x2074696c, &nLitClassId);
+          if (pStats) {
+            const int nAltGfxIdx = (int)sGetAlternateGfxIndex(pStats->dwAlternateGfx, pStats->dwCode);
             if (!nAltGfxIdx) {
               ((uint8_t*)pComponentGfx)[5] = 0xff;
               ((uint8_t*)pComponentColors)[5] = 0xff;

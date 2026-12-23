@@ -200,7 +200,7 @@ void __stdcall DrawUnitUModsUnderCursor();
 void __stdcall DrawOverlayEnteringAreaX();
 void __fastcall SetUiFlagInit(eD2UIvars eUIVar);
 void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel);
-DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DWORD bAdjustMouse);
+DWORD __fastcall SetUIFlag(eD2UIvars nUIId, eD2UIvarsSetType nUIState, DWORD bAdjustMouse);
 BOOL __fastcall CloseActivePanels(int32_t bForceAutomap, int32_t bAdjustMouse);
 void * __fastcall MoveArgumentToEAX18(void * pValue);
 void __stdcall Unknown3();

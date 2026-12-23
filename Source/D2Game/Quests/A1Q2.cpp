@@ -270,7 +270,7 @@ BOOL __fastcall SetRewardForNearbyPlayers(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     int bIsNearBloodRaven;
     D2BitBufferStrc* pBitBuffer;
     ::UNIT* pUnitLocal = pUnit;
-    ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2QuestDataStrc* pQuestInfo = GetQuestDataByQuestNoInternal(pGame, QUESTINT_SistersBurialGrounds);
     if (!pQuestInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x133);
@@ -280,18 +280,18 @@ BOOL __fastcall SetRewardForNearbyPlayers(::SGAMEDATA * pGame, ::UNIT * pUnit, v
       ::UNIT* pBloodRaven;
       pBloodRaven = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestInfo->pQuestSpecificData.pA1Q2->nBloodRavenGUID);
       pBloodRavenRoom = D2Common::Units::UnitGetRoom(pBloodRaven);
-      if (pUnitRoom) {
+      if (pPlayerRoom) {
         bIsNearBloodRaven = 0;
-        if (pUnitRoom == pBloodRavenRoom) {
+        if (pPlayerRoom == pBloodRavenRoom) {
           bIsNearBloodRaven = 1;
         } else {
-          pUnitRoom = D2Common::Units::UnitGetRoom(pUnitLocal);
-          if (!pUnitRoom) {
+          pPlayerRoom = D2Common::Units::UnitGetRoom(pUnitLocal);
+          if (!pPlayerRoom) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14e);
             exit(-1);
           }
 
-          D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pUnitRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
+          D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pPlayerRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
           for (nRoomIdx = 0; nRoomIdx < nAdjacentRoomCount; nRoomIdx++) {
             if (pAdjacentRooms[nRoomIdx] == pBloodRavenRoom) {
               bIsNearBloodRaven = 1;

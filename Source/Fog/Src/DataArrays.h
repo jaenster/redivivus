@@ -25,7 +25,7 @@ struct D2DataArrayStrc * __fastcall CreateDataArray(char * pszName, int numObjec
 // @sourcefile .\Src\DataArrays.cpp
 void __fastcall FreeWeatherPointer(void * pDataArray);
 void __fastcall InitDataArray(struct D2DataArrayStrc * pDataArray);
-uint32_t __fastcall GetMissileField(struct D2DataArrayStrc * pMissilesTxt);
+uint32_t __fastcall GetMissileField(struct D2DataArrayStrc * lptDataArray);
 void __fastcall CloseDataArray(struct D2DataArrayStrc * pDataArray);
 void __fastcall ArrayFreeAtIndex(struct D2DataArrayStrc * pDataArray, int nHandle);
 void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fLinearPercent, int nElementSize, int nCount, int nMaxValue);

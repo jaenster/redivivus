@@ -118,28 +118,28 @@ static void sAllocHashEntry(D2TileLibraryEntryStrc * pTileData, D2TileLibraryHas
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
     } else {
-      D2TileLibraryHashRefStrc* pChainEntry;
+      D2TileLibraryHashRefStrc* pTileRef;
       memset(pKeyNode, 0, sizeof(*pKeyNode));
       pKeyNode->nSubIndex = pTileData->nSubIndex;
       pKeyNode->nIndex = pTileData->nIndex;
       pKeyNode->nOrientation = pTileData->nOrientation;
       pKeyNode->pNext = *ppHashSlot;
       *ppHashSlot = pKeyNode;
-      pChainEntry = D2_NEW_AT(D2TileLibraryHashRefStrc, ".\\SRC\\FindTiles.cpp", 0x8e);
-      if (!pChainEntry) {
+      pTileRef = D2_NEW_AT(D2TileLibraryHashRefStrc, ".\\SRC\\FindTiles.cpp", 0x8e);
+      if (!pTileRef) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
         exit(-1);
       }
 
-      memset(pChainEntry, 0, sizeof(*pChainEntry));
-      pChainEntry->pTile = pTileData;
-      pKeyNode->pRef = pChainEntry;
+      memset(pTileRef, 0, sizeof(*pTileRef));
+      pTileRef->pTile = pTileData;
+      pKeyNode->pRef = pTileRef;
       return;
     }
 }
 
 // 1.14d mac: 00131308
-void __fastcall Register(D2TileLibraryHashStrc * pHash, D2TileLibraryEntryStrc * pTileData) {
+void __fastcall Register(D2TileLibraryHashStrc * pHash, D2TileLibraryEntryStrc * pTile) {
     D2TileLibraryHashNodeStrc* pHashEntry;
     D2TileLibraryHashNodeStrc** pHashSlot;
     BOOL bFound;
@@ -149,16 +149,16 @@ void __fastcall Register(D2TileLibraryHashStrc * pHash, D2TileLibraryEntryStrc *
       exit(-1);
     } else {
       uint32_t nHashIdx;
-      if (!pTileData) {
+      if (!pTile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
         exit(-1);
       }
 
-      nHashIdx = CalcHash(pTileData->nSubIndex, pTileData->nIndex, pTileData->nOrientation);
+      nHashIdx = CalcHash(pTile->nSubIndex, pTile->nIndex, pTile->nOrientation);
       pHashSlot = pHash->pNodes + (uint32_t)(uint8_t)nHashIdx;
       pHashEntry = *pHashSlot;
       while (pHashEntry && bFound) {
-        if (pHashEntry->nSubIndex == pTileData->nSubIndex && pHashEntry->nIndex == pTileData->nIndex && pHashEntry->nOrientation == pTileData->nOrientation) {
+        if (pHashEntry->nSubIndex == pTile->nSubIndex && pHashEntry->nIndex == pTile->nIndex && pHashEntry->nOrientation == pTile->nOrientation) {
           bFound = FALSE;
         } else {
           pHashEntry = pHashEntry->pNext;
@@ -166,15 +166,15 @@ void __fastcall Register(D2TileLibraryHashStrc * pHash, D2TileLibraryEntryStrc *
       }
 
       if (bFound) {
-        sAllocHashEntry(pTileData, pHashSlot);
+        sAllocHashEntry(pTile, pHashSlot);
       } else {
-        sAddTileToChain(pHashEntry, pTileData);
+        sAddTileToChain(pHashEntry, pTile);
       }
       return;
     }
 }
 
-int32_t __fastcall Find(D2TileLibraryHashStrc * pHash, D2TileLibraryEntryStrc * * pResultArray, uint32_t nMaxResults, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex) {
+int32_t __fastcall Find(D2TileLibraryHashStrc * pHash, D2TileLibraryEntryStrc * * pTileList, uint32_t nMaxResults, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex) {
     BOOL bFound = FALSE;
     int32_t nResultCount = 0;
     if (!pHash) {
@@ -182,7 +182,7 @@ int32_t __fastcall Find(D2TileLibraryHashStrc * pHash, D2TileLibraryEntryStrc * 
       exit(-1);
     }
 
-    if (!pResultArray) {
+    if (!pTileList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0);
       exit(-1);
     }
@@ -203,7 +203,7 @@ int32_t __fastcall Find(D2TileLibraryHashStrc * pHash, D2TileLibraryEntryStrc * 
     if (bFound) {
       uint32_t i = 0;
       for (D2TileLibraryHashRefStrc* pRef = pEntry->pRef; pRef && i < nMaxResults; pRef = pRef->pNext) {
-        pResultArray[i] = pRef->pTile;
+        pTileList[i] = pRef->pTile;
         nResultCount++;
         i++;
       }

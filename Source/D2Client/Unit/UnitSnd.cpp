@@ -4071,7 +4071,7 @@ void __fastcall PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitType, int3
 // Toggles the mute state of all audible sounds associated with a unit. nMuteDelta>0 mutes, <0 unmutes; no-ops if already in the requested state. For monsters adjusts reference counts on all MonSounds entries (Attack1/2, Hit, Death, Flee, Footstep); for objects iterates the unit sound table (up to 8 entries). Halts fatally if pUnit is null.
 // 1.14d mac: 0012b0fc
 void __fastcall MuteOrUnmuteUnitSounds(::UNIT * pUnit, int32_t nMuteDelta) {
-    DWORD dwClassId;
+    DWORD eUnitClass;
     int nSoundTableIdx;
     ESOUND* peSoundTable;
     int nUnitType = sGetSndUnitType(pUnit);
@@ -4099,13 +4099,13 @@ void __fastcall MuteOrUnmuteUnitSounds(::UNIT * pUnit, int32_t nMuteDelta) {
         return;
       }
     } else if (nUnitType == 2) {
-      dwClassId = sGetSndUnitClassId(pUnit);
-      if (dwClassId >= 0x23d) {
+      eUnitClass = sGetSndUnitClassId(pUnit);
+      if (eUnitClass >= 0x23d) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1213);
         exit(-1);
       }
 
-      peSoundTable = gaUnitSoundTableByClassIdExtra[dwClassId];
+      peSoundTable = gaUnitSoundTableByClassIdExtra[eUnitClass];
       if (peSoundTable) {
         nSoundTableIdx = 0;
         do {

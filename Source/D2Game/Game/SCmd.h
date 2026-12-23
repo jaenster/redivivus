@@ -424,11 +424,11 @@ void __fastcall SendUnitChange(struct SCLIENT * pClient, uint8_t nPacketId, uint
 // Server-to-client object state update. Opcode 0x0E, 12 bytes.
 void __fastcall SendUnitChangeID(struct SCLIENT * pClient, uint8_t nPacketId, uint8_t nObjectType, uint32_t dwUnitGUID, uint8_t nMessageType, uint8_t bIsTargetable, uint32_t nAnimMode);
 // Server-to-client player stop message. Opcode 0x0D, 13 bytes. Sent when player stops moving.
-void __fastcall SendUnitChangeXY(struct SCLIENT * pClient, uint8_t nPacketId, uint8_t nUnitType, uint32_t nUnitGUID, uint8_t nMessageType, uint16_t wX, uint16_t wY, uint8_t nHitClass, uint8_t nHpPercent);
+void __fastcall SendUnitChangeXY(struct SCLIENT * pClient, uint8_t nPacketId, uint8_t bTOU, uint32_t nUnitGUID, uint8_t nMessageType, uint16_t wX, uint16_t wY, uint8_t nHitClass, uint8_t nHpPercent);
 // Server-to-client character to object message. Opcode 0x10, 16 bytes.
 void __fastcall SendUnitChangeIDPos(struct SCLIENT * pClient, uint8_t nPacketId, uint8_t nUnitType, uint32_t dwGUID, uint8_t nMessageType, uint8_t nTargetType, uint32_t dwTargetGUID, uint16_t wX, uint16_t wY);
 // Server-to-client player move message. Opcode 0x0F, 16 bytes.
-void __fastcall SendUnitChangeXYPos(struct SCLIENT * pClient, uint8_t nPacketId, uint8_t nUnitType, uint32_t dwGUID, uint8_t nMessageType, uint16_t wX, uint16_t wY, uint8_t nHitClass, uint16_t wX2, uint16_t wY2);
+void __fastcall SendUnitChangeXYPos(struct SCLIENT * pClient, uint8_t nPacketId, uint8_t bTOU, uint32_t dwGUID, uint8_t nMessageType, uint16_t wX, uint16_t wY, uint8_t nHitClass, uint16_t wX2, uint16_t wY2);
 // Server-to-client monster move to entity message. Opcode 0x68, 21 bytes.
 void __fastcall SendUnitChangeMonsterIDPath(struct SCLIENT * pClient, uint8_t nPacketId, uint32_t nMonsterGUID, uint8_t nMode, uint8_t nTargetUnitType, uint32_t dwTargetGUID, uint8_t nStepNum);
 // Server-to-client monster move message. Opcode 0x67, 16 bytes.

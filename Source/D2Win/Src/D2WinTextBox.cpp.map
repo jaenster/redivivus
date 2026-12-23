@@ -172,7 +172,7 @@
           "ECX:4"
         ],
         [
-          "nRow",
+          "nLineNum",
           "EDX:4"
         ]
       ]
@@ -418,7 +418,7 @@
           "ECX:4"
         ],
         [
-          "nRow",
+          "nLineNum",
           "EDX:4"
         ],
         [
@@ -583,7 +583,7 @@
       "dh": "4e30f335",
       "paramStorage": [
         [
-          "pTextBox",
+          "pChild",
           "ECX:4"
         ],
         [
@@ -638,7 +638,7 @@
           "ECX:4"
         ],
         [
-          "nRow",
+          "nLineNum",
           "EDX:4"
         ],
         [
@@ -1068,7 +1068,7 @@
       "dh": "0fa63393",
       "paramStorage": [
         [
-          "pTextBox",
+          "pChild",
           "ECX:4"
         ]
       ]

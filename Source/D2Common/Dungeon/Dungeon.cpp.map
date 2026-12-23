@@ -567,11 +567,11 @@
       "dh": "7a6521e2",
       "paramStorage": [
         [
-          "pSecond",
+          "pFirst",
           "Stack[0x4]:4"
         ],
         [
-          "pRoom2",
+          "pSecond",
           "Stack[0x8]:4"
         ]
       ]
@@ -1718,7 +1718,7 @@
       "dh": "3c0a1957",
       "paramStorage": [
         [
-          "pDrlgAct",
+          "pAct",
           "Stack[0x4]:4"
         ],
         [

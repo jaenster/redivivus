@@ -48,7 +48,7 @@ void __fastcall PickSummonerLocation(struct DRLG_LEVEL * pLevel);
 void __fastcall ForAllButDenOfEvil(struct DRLG_LEVEL * pLevel);
 void __fastcall InitLevel(struct DRLG_LEVEL * pLevel);
 // Top-level DRLG maze-level generator: builds the room layout for a maze-type D2 level. Allocates the level's root RoomEx (size/position from the level's preset DRLG data, centered in the level world rect) and adds it, then dispatches on nLevelType (and sometimes eD2LevelId) to the act/area-specific generator chain - e.g. Act1 Caves/Crypt/Jail/Catacombs, Act2 Sewer/Lair/Arcane/Tombs, Act3 Kurast/Durance/Sewers, Act5 Temple/IceCaves/Worldstone, Baal chamber - typically calling sBuildRoomGrid + ActualLevelGeneration then a per-area Replace/Roll pass. Patches fixed special rooms (e.g. Act3 sewer entry rooms 0x2c5..0x2ca to 0x2df.., ice-cave Frozen River/Drifter Cavern/Icy Cellar variants) by id. Applies barracks/river-of-flames/coordinate adjustment, then InitAllRoomsEx over every room. Halts via Fog ErrorManager on missing expected rooms or unknown level type. Returns a BOOL.
-void __fastcall GenerateLevel(struct DRLG_LEVEL * pLevel);
+void __fastcall GenerateLevel(struct DRLG_LEVEL * pDrlgLevel);
 void __fastcall ResetMazeRecord(struct DRLG_LEVEL * pLevel, BOOL bKeepRecord);
 #endif // D2_MODULE_D2Common
 // 31 internal functions (defined in .cpp)

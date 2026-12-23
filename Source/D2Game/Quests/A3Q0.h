@@ -26,7 +26,7 @@ namespace D2Game::Quests::QUESTS::A3Q0 {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // A3Q0 handler [0x0b] — dialog/quote-finished event. If the speaking NPC is Hratli (0xfd) and the played message is 0x1d1/0x1d2 (Hratli's intro quotes), mark QUEST_SpokeToHratli Completed for this player and broadcast it as JustCompleted to the game. Transition: SpokeToHratli -> Completed.
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // A3Q0 handler [0x00] — on-interact gossip. If target is Hratli (0xfd) and this player has NOT yet completed SpokeToHratli, queue a gossip line on him: variant 1 for Amazon (nClassId==1), variant 0 otherwise. Pure flavor; no state change.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A3Q0 status filter — stub, always returns false (SpokeToHratli is never gated by the status-filter path).

@@ -260,19 +260,19 @@ void __fastcall SetItemSeeds(::UNIT * pUnit, D2SeedStrc * pSeed) {
     D2Common::Seed::InitSeedParam666(pItemSeed, nModSeedVal);
 }
 
-// Increments and returns pGame->anUnitGuidCounters[eUnitType] (+0x90), skipping -1. The incremented value IS the new unit's GUID and is returned in EAX; typing it void made every caller read the GUID out of an unassigned local.
-uint32_t __fastcall IncrementUnitGUIDCounter(::SGAMEDATA * pGame, UNIT_TYPE eUnitType) {
-    if ((int)eUnitType >= 6) {
+// Increments and returns pGame->anUnitGuidCounters[eTOU] (+0x90), skipping -1. The incremented value IS the new unit's GUID and is returned in EAX; typing it void made every caller read the GUID out of an unassigned local.
+uint32_t __fastcall IncrementUnitGUIDCounter(::SGAMEDATA * pGame, UNIT_TYPE eTOU) {
+    if ((int)eTOU >= 6) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
       exit(-1);
     }
 
-    int32_t nNextGUID_lcl = pGame->anUnitGuidCounters[eUnitType] + 1;
+    int32_t nNextGUID_lcl = pGame->anUnitGuidCounters[eTOU] + 1;
     if (nNextGUID_lcl == -1) {
       nNextGUID_lcl = 1;
     }
 
-    pGame->anUnitGuidCounters[eUnitType] = nNextGUID_lcl;
+    pGame->anUnitGuidCounters[eTOU] = nNextGUID_lcl;
     return nNextGUID_lcl;
 }
 
@@ -675,78 +675,78 @@ void __fastcall FreeCombatAndChangeAnimMode(::SGAMEDATA * pGame, ::UNIT * pUnit,
     D2Common::Units::ChangeAnimMode(pUnit, dwMode);
 }
 
-// Cross-links the world coordinates of two portal object units so each stores the other's position as its destination. Writes pUnit2's X/Y into pUnit->pUnitDataObject->nLinkedPortalX/Y and vice versa. Also records each portal's room tile-rect top-left corner into the counterpart's nX/nY fields for teleport destination look-up. Halts with an internal error if either unit pointer is null.
-void __fastcall LinkPortalCoords(::UNIT * pUnit, ::UNIT * pUnit2) {
+// Cross-links the world coordinates of two portal object units so each stores the other's position as its destination. Writes pSecond's X/Y into pFirst->pUnitDataObject->nLinkedPortalX/Y and vice versa. Also records each portal's room tile-rect top-left corner into the counterpart's nX/nY fields for teleport destination look-up. Halts with an internal error if either unit pointer is null.
+void __fastcall LinkPortalCoords(::UNIT * pFirst, ::UNIT * pSecond) {
     ROOM* pRoom;
     ROOM* pUnitRoom;
     D2DrlgRoomCoordsStrc roomCoords;
     UNIT_TYPE eUnitType;
     UNIT_TYPE eUnitTypeTmp;
-    if (!pUnit) {
+    if (!pFirst) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x753);
       exit(-1);
     } else {
       int32_t nCoordVal;
-      if (!pUnit2) {
+      if (!pSecond) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x755);
         exit(-1);
       }
 
-      eUnitType = UnitGetType(pUnit2);
+      eUnitType = UnitGetType(pSecond);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nCoordVal = pUnit2->pPath.pStaticPath->nPosX;
-      } else if (pUnit2->pPath.pDynamicPath) {
-        nCoordVal = D2Common::PATH::DynamicPath::GetXPos(pUnit2->pPath.pDynamicPath);
+        nCoordVal = pSecond->pPath.pStaticPath->nPosX;
+      } else if (pSecond->pPath.pDynamicPath) {
+        nCoordVal = D2Common::PATH::DynamicPath::GetXPos(pSecond->pPath.pDynamicPath);
       } else {
         nCoordVal = 0;
       }
 
-      pUnit->uTypeData.pUnitDataObject->nLinkedPortalX = nCoordVal;
-      eUnitTypeTmp = UnitGetType(pUnit2);
+      pFirst->uTypeData.pUnitDataObject->nLinkedPortalX = nCoordVal;
+      eUnitTypeTmp = UnitGetType(pSecond);
       if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-        nCoordVal = pUnit2->pPath.pStaticPath->nPosY;
-      } else if (pUnit2->pPath.pDynamicPath) {
-        nCoordVal = D2Common::PATH::DynamicPath::GetYPos(pUnit2->pPath.pDynamicPath);
+        nCoordVal = pSecond->pPath.pStaticPath->nPosY;
+      } else if (pSecond->pPath.pDynamicPath) {
+        nCoordVal = D2Common::PATH::DynamicPath::GetYPos(pSecond->pPath.pDynamicPath);
       } else {
         nCoordVal = 0;
       }
 
-      pUnit->uTypeData.pUnitDataObject->nLinkedPortalY = nCoordVal;
-      eUnitTypeTmp = UnitGetType(pUnit);
+      pFirst->uTypeData.pUnitDataObject->nLinkedPortalY = nCoordVal;
+      eUnitTypeTmp = UnitGetType(pFirst);
       if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-        nCoordVal = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nCoordVal = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
+        nCoordVal = pFirst->pPath.pStaticPath->nPosX;
+      } else if (pFirst->pPath.pDynamicPath) {
+        nCoordVal = D2Common::PATH::DynamicPath::GetXPos(pFirst->pPath.pDynamicPath);
       } else {
         nCoordVal = 0;
       }
 
-      pUnit2->uTypeData.pUnitDataObject->nLinkedPortalX = nCoordVal;
-      eUnitTypeTmp = UnitGetType(pUnit);
+      pSecond->uTypeData.pUnitDataObject->nLinkedPortalX = nCoordVal;
+      eUnitTypeTmp = UnitGetType(pFirst);
       if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-        nCoordVal = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nCoordVal = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
+        nCoordVal = pFirst->pPath.pStaticPath->nPosY;
+      } else if (pFirst->pPath.pDynamicPath) {
+        nCoordVal = D2Common::PATH::DynamicPath::GetYPos(pFirst->pPath.pDynamicPath);
       } else {
         nCoordVal = 0;
       }
 
-      pUnit2->uTypeData.pUnitDataObject->nLinkedPortalY = nCoordVal;
-      pRoom = D2Common::Units::UnitGetRoom(pUnit2);
+      pSecond->uTypeData.pUnitDataObject->nLinkedPortalY = nCoordVal;
+      pRoom = D2Common::Units::UnitGetRoom(pSecond);
       if (pRoom) {
         D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-        pUnit->uTypeData.pUnitDataObject->nX = roomCoords.sTileRect.left;
-        pUnit->uTypeData.pUnitDataObject->nY = roomCoords.sTileRect.top;
+        pFirst->uTypeData.pUnitDataObject->nX = roomCoords.sTileRect.left;
+        pFirst->uTypeData.pUnitDataObject->nY = roomCoords.sTileRect.top;
       }
 
-      pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+      pUnitRoom = D2Common::Units::UnitGetRoom(pFirst);
       if (!pUnitRoom) {
         return;
       }
 
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pUnitRoom, &roomCoords);
-      pUnit2->uTypeData.pUnitDataObject->nX = roomCoords.sTileRect.left;
-      pUnit2->uTypeData.pUnitDataObject->nY = roomCoords.sTileRect.top;
+      pSecond->uTypeData.pUnitDataObject->nX = roomCoords.sTileRect.left;
+      pSecond->uTypeData.pUnitDataObject->nY = roomCoords.sTileRect.top;
       return;
     }
 }
@@ -781,14 +781,14 @@ void __fastcall SetStaticPathRoomCoords(::UNIT * pUnit, ROOM * pRoom, int32_t nX
     return FindUnitFromTable(pGame, pPortal->eOwnerType, pPortal->nOwnerGUID);
 }
 
-// Walks the game's player (eUnitType=0) or monster (eUnitType=1) hash table (128 slots), skipping dead/body units (STATE_playerbody check), and calls pfnCallback(pCallbackArg) for each live unit. Returns the first unit for which the callback returns 1, or NULL if none found or the unit type is unsupported. Validates pfnCallback with IsBadCodePtr before iterating.
+// Walks the game's player (eUnitType=0) or monster (eUnitType=1) hash table (128 slots), skipping dead/body units (STATE_playerbody check), and calls pfnIterate(pCallbackArg) for each live unit. Returns the first unit for which the callback returns 1, or NULL if none found or the unit type is unsupported. Validates pfnIterate with IsBadCodePtr before iterating.
 // 1.14d mac: 0027a083
-::UNIT * __fastcall IteratePlayerOrMonsterUnits(::SGAMEDATA * pGame, int eUnitType, void * pCallbackArg, ::fpExecuteOnUnitFunction pfnCallback) {
+::UNIT * __fastcall IteratePlayerOrMonsterUnits(::SGAMEDATA * pGame, int eUnitType, void * pCallbackArg, ::fpExecuteOnUnitFunction pfnIterate) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b2);
       exit(-1);
     }
-    if (!pfnCallback) {
+    if (!pfnIterate) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b3);
       exit(-1);
     }
@@ -802,14 +802,14 @@ void __fastcall SetStaticPathRoomCoords(::UNIT * pUnit, ROOM * pRoom, int32_t nX
       return nullptr;
     }
 
-    if (IsBadCodePtr((FARPROC)pfnCallback)) {
+    if (IsBadCodePtr((FARPROC)pfnIterate)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7c7);
       exit(-1);
     }
 
     for (int i = 0; i < 0x80; i++, ppUnitTable++) {
       for (::UNIT* pCurUnit = *ppUnitTable; pCurUnit; pCurUnit = pCurUnit->pListNext) {
-        if (!D2Common::DATATBLS::ItemStats::StatsGetState(pCurUnit, STATE_playerbody) && (*pfnCallback)(pGame, pCurUnit, pCallbackArg) == 1) {
+        if (!D2Common::DATATBLS::ItemStats::StatsGetState(pCurUnit, STATE_playerbody) && (*pfnIterate)(pGame, pCurUnit, pCallbackArg) == 1) {
           return pCurUnit;
         }
         if (!pCurUnit) {
@@ -1548,42 +1548,42 @@ void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       }
     }
 
-    SCLIENT** phClientsPrev = 0;
+    SCLIENT** phClientsCurr = 0;
     uint32_t nNewClients = 0;
     if (pCurrentRoom) {
-      phClientsPrev = pCurrentRoom->phClients;
+      phClientsCurr = pCurrentRoom->phClients;
       nNewClients = pCurrentRoom->nNumClients;
     }
 
-    SCLIENT** ppOldClients = 0;
+    SCLIENT** phClientsPrev = 0;
     uint32_t nOldClients = 0;
     if (pRoom) {
-      ppOldClients = pRoom->phClients;
+      phClientsPrev = pRoom->phClients;
       nOldClients = pRoom->nNumClients;
     }
 
     uint32_t nNew = 0;
     uint32_t nOld = 0;
     while (nNew < nNewClients && nOld < nOldClients) {
-      if (!phClientsPrev) {
+      if (!phClientsCurr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
         exit(-1);
       }
-      if (!ppOldClients) {
+      if (!phClientsPrev) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107);
         exit(-1);
       }
 
-      SCLIENT* pNewClient = phClientsPrev[nNew];
-      SCLIENT* pOldClient = ppOldClients[nOld];
+      SCLIENT* pNewClient = phClientsCurr[nNew];
+      SCLIENT* pOldClient = phClientsPrev[nOld];
       if (pNewClient < pOldClient) {
         if (pUnit != GAME::Clients::ClientGetControlUnit(pNewClient, 0)) {
-          SUnitMsg::SendInitUnitPacket(pGame, pUnit, phClientsPrev[nNew]);
+          SUnitMsg::SendInitUnitPacket(pGame, pUnit, phClientsCurr[nNew]);
         }
         ++nNew;
       } else if (pNewClient > pOldClient) {
         if (pUnit != GAME::Clients::ClientGetControlUnit(pOldClient, 0)) {
-          SUnitMsg::SendRemoveObject(pUnit, ppOldClients[nOld]);
+          SUnitMsg::SendRemoveObject(pUnit, phClientsPrev[nOld]);
         }
         ++nOld;
       } else {
@@ -1593,23 +1593,23 @@ void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     while (nNew < nNewClients) {
-      if (!phClientsPrev) {
+      if (!phClientsCurr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b);
         exit(-1);
       }
-      if (pUnit != GAME::Clients::ClientGetControlUnit(phClientsPrev[nNew], 0)) {
-        SUnitMsg::SendInitUnitPacket(pGame, pUnit, phClientsPrev[nNew]);
+      if (pUnit != GAME::Clients::ClientGetControlUnit(phClientsCurr[nNew], 0)) {
+        SUnitMsg::SendInitUnitPacket(pGame, pUnit, phClientsCurr[nNew]);
       }
       ++nNew;
     }
 
     while (nOld < nOldClients) {
-      if (!ppOldClients) {
+      if (!phClientsPrev) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x121);
         exit(-1);
       }
-      if (pUnit != GAME::Clients::ClientGetControlUnit(ppOldClients[nOld], 0)) {
-        SUnitMsg::SendRemoveObject(pUnit, ppOldClients[nOld]);
+      if (pUnit != GAME::Clients::ClientGetControlUnit(phClientsPrev[nOld], 0)) {
+        SUnitMsg::SendRemoveObject(pUnit, phClientsPrev[nOld]);
       }
       ++nOld;
     }
@@ -2513,7 +2513,7 @@ void __fastcall FreeInventoryItems(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     bool bIsActiveCharm;
     bool bIsCharm;
     eInventoryPage eInvPage;
-    ::UNIT* pCarriedItem;
+    ::UNIT* pItem;
     int nItemPosY;
     int nItemPosX;
     int32_t nInvLocYB;
@@ -2536,40 +2536,40 @@ void __fastcall FreeInventoryItems(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    ::UNIT* pCurItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
-    while (pCurItem) {
+    ::UNIT* pRemovedItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
+    while (pRemovedItem) {
       ::UNIT* pNextItem;
-      pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurItem);
-      pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurItem);
-      if (!pCarriedItem) {
+      pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pRemovedItem);
+      pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pRemovedItem);
+      if (!pItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9e9);
         exit(-1);
       }
-      if (UnitGetType(pCarriedItem) == UNIT_ITEM) {
-        ITEMS::ItemMode::UnequipItemStats(pGame, pCarriedItem, pUnit, 0, 1);
-        nTemp = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pCurItem);
+      if (UnitGetType(pItem) == UNIT_ITEM) {
+        ITEMS::ItemMode::UnequipItemStats(pGame, pItem, pUnit, 0, 1);
+        nTemp = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pRemovedItem);
         if (nTemp == 3) {
-          nInvValidResult = D2Common::INVENTORY::Inventory::IsItemLocationValid(pInventory, pCarriedItem);
+          nInvValidResult = D2Common::INVENTORY::Inventory::IsItemLocationValid(pInventory, pItem);
           D2Common::INVENTORY::Inventory::Unknown5(pInventory, nInvValidResult);
         } else {
-          bIsActiveCharmResult = D2Common::ITEMS::Items::IsActiveCharm(pCarriedItem, pUnit);
+          bIsActiveCharmResult = D2Common::ITEMS::Items::IsActiveCharm(pItem, pUnit);
           if (bIsActiveCharmResult) {
-            eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pCarriedItem);
+            eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
             nTemp = D2Common::Units::GetInventoryRecordId(pUnit, eInvPage, pGame->bExpansion);
-            eItemUnitType = UnitGetType(pCarriedItem);
+            eItemUnitType = UnitGetType(pItem);
             if (eItemUnitType == UNIT_OBJECT || (int)eItemUnitType > 3 && (int)eItemUnitType <= 5) {
-              nItemPosY = pCarriedItem->pPath.pStaticPath->nPosY;
-            } else if (pCarriedItem->pPath.pDynamicPath) {
-              nItemPosY = D2Common::PATH::DynamicPath::GetYPos(pCarriedItem->pPath.pDynamicPath);
+              nItemPosY = pItem->pPath.pStaticPath->nPosY;
+            } else if (pItem->pPath.pDynamicPath) {
+              nItemPosY = D2Common::PATH::DynamicPath::GetYPos(pItem->pPath.pDynamicPath);
             } else {
               nItemPosY = 0;
             }
 
-            eCarriedUnitType = UnitGetType(pCarriedItem);
+            eCarriedUnitType = UnitGetType(pItem);
             if (eCarriedUnitType == UNIT_OBJECT || (int)eCarriedUnitType > 3 && (int)eCarriedUnitType <= 5) {
-              nItemPosX = pCarriedItem->pPath.pStaticPath->nPosX;
-            } else if (pCarriedItem->pPath.pDynamicPath) {
-              nItemPosX = D2Common::PATH::DynamicPath::GetXPos(pCarriedItem->pPath.pDynamicPath);
+              nItemPosX = pItem->pPath.pStaticPath->nPosX;
+            } else if (pItem->pPath.pDynamicPath) {
+              nItemPosX = D2Common::PATH::DynamicPath::GetXPos(pItem->pPath.pDynamicPath);
             } else {
               nItemPosX = 0;
             }
@@ -2579,24 +2579,24 @@ void __fastcall FreeInventoryItems(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         }
       }
 
-      pCurItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pCarriedItem);
-      if (!pCurItem) {
+      pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+      if (!pRemovedItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa07);
         exit(-1);
       }
-      if ((int)UnitGetType(pCarriedItem) < 6) {
-        FreeServerUnit(pGame, pCarriedItem);
+      if ((int)UnitGetType(pItem) < 6) {
+        FreeServerUnit(pGame, pItem);
       }
 
-      pCurItem = pNextItem;
+      pRemovedItem = pNextItem;
     }
 
-    pCurItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
-    if (!(pCurItem && (int)UnitGetType(pCurItem) < 6)) {
+    pRemovedItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
+    if (!(pRemovedItem && (int)UnitGetType(pRemovedItem) < 6)) {
       return;
     }
 
-    FreeServerUnit(pGame, pCurItem);
+    FreeServerUnit(pGame, pRemovedItem);
 }
 
 void __fastcall Clear(::UNIT * pUnit, eD2TimerTypeDWORD nUpdateType) {

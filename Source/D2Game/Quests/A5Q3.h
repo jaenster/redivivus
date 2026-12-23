@@ -87,7 +87,7 @@ void __fastcall KillAnyaMonsterTimer(::SGAMEDATA * pGame, struct UNIT * pObject)
 //    if Step0x08 already set -> Completed; set Step0x10 (reward-once guard).
 //  - 0x4ea3 path: Anya rescued from portal -> SetStateFlag 4, cleanup monsters, broadcast stateFlag 3.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // PropagateCompleteToParty (PrisonOfIce): iterator cb. If this player has JustCompleted set, propagate completion
 // to every party member via SetCompleteForPartyMember. Spreads the "Anya rescued" credit across the party.
 BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);

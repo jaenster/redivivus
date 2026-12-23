@@ -26,7 +26,7 @@ namespace D2Game::Quests::QUESTS::A4Q0 {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // Q25_Callback_11 (state-0xb handler) — fires when player picks Tyrael's quest-completing dialog: if NPC==0x16f (Tyrael) and message==0x298, mark QUEST_SpokeToTyrael Completed on the player's per-difficulty QuestRecord (pQuestRecordPool[nDifficulty+1]). This is the only state transition that closes the quest.
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // Q25_Callback_00 (state-0 handler) — on interaction with Tyrael (pTarget->nClassId==0x16f): if QUEST_SpokeToTyrael not yet Completed, queue the gossip/quest dialog on the monster (AddGossipMessageOnMonster). No state change here; completion happens in Q25_Callback_11 when the player selects the dialog option.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // StatusFilter — stub: always returns false. QUEST_SpokeToTyrael has no status-bar/visibility logic of its own.

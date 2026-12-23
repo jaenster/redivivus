@@ -513,24 +513,24 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
 
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int nHitChance = 100;
-    int nDifficulty = GAME::Game::GetDificulity();
-    if (nDifficulty >= 3) {
+    int nDifficultyLevel = GAME::Game::GetDificulity();
+    if (nDifficultyLevel >= 3) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18e);
       exit(-1);
     }
 
     int nMonStatsId = GAME::Select::GetConstant13X();
-    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonStatsId);
-    if (!pMonStatsTxt) {
+    D2MonStatsTxt* pStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonStatsId);
+    if (!pStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x193);
       exit(-1);
     }
 
     D2MonStatsInitStrc stMonStatsInit;
     memset(&stMonStatsInit, 0, sizeof(stMonStatsInit));
-    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonStatsId, GAME::Game::GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 2, &stMonStatsInit);
+    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonStatsId, GAME::Game::GetLadderOrGameType(), nDifficultyLevel, pStats->aLevel[nDifficultyLevel], 2, &stMonStatsInit);
     int nDefense = stMonStatsInit.nAC;
-    if (pMonStatsTxt->Align != 1 && !GAME::Game::CheckExpansion() && GAME::Game::GetDificulity()) {
+    if (pStats->Align != 1 && !GAME::Game::CheckExpansion() && GAME::Game::GetDificulity()) {
       nDefense = nDefense * 10 / 12;
     }
 
@@ -552,7 +552,7 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
     }
 
     int nPlayerLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0);
-    int nChance = 2 * nPlayerLevel * nHitChance / (pMonStatsTxt->aLevel[nDifficulty] + nPlayerLevel);
+    int nChance = 2 * nPlayerLevel * nHitChance / (pStats->aLevel[nDifficultyLevel] + nPlayerLevel);
     if (nChance < 5) {
       return 5;
     }

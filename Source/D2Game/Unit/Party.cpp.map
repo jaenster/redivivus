@@ -196,7 +196,7 @@
       "dh": "20c4166e",
       "paramStorage": [
         [
-          "pPartyControlSub",
+          "pParty",
           "Stack[0x4]:4"
         ],
         [
@@ -302,7 +302,7 @@
           "ECX:4"
         ],
         [
-          "ppPartyControlSub",
+          "pParty",
           "EAX:4"
         ]
       ]
@@ -705,7 +705,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ]
       ]

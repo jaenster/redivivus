@@ -187,7 +187,7 @@
           "ECX:4"
         ],
         [
-          "eUnitType",
+          "eTOU",
           "EDX:4"
         ]
       ]
@@ -802,11 +802,11 @@
       "dh": "d2191710",
       "paramStorage": [
         [
-          "pUnit",
+          "pFirst",
           "ECX:4"
         ],
         [
-          "pUnit2",
+          "pSecond",
           "EDX:4"
         ]
       ]
@@ -930,7 +930,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pfnCallback",
+          "pfnIterate",
           "Stack[0x8]:4"
         ]
       ]

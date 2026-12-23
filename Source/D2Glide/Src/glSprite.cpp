@@ -951,16 +951,16 @@ struct D2GfxCropRectStrc {
 };
 #endif // D2_DEFINED_D2GfxCropRectStrc
 
-static BOOL __stdcall sCalcClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, const D2GfxCropRectStrc * pCropRect, int32_t nPosX, D2RenderClipOutStrc * pClip) {
+static BOOL __stdcall sCalcClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, const D2GfxCropRectStrc * pCropRect, int32_t nPosX, D2RenderClipOutStrc * pClipRect) {
     nPosX += pTexInfo->nLeft;
     int nWidth = pTexInfo->nWidth;
     int nHeight = pTexInfo->nHeight;
     nPosY += pTexInfo->nTop;
 
-    pClip->nSkipLeft = 0;
-    pClip->nDrawWidth = nWidth;
-    pClip->nSkipTop = 0;
-    pClip->nDrawHeight = nHeight;
+    pClipRect->nSkipLeft = 0;
+    pClipRect->nDrawWidth = nWidth;
+    pClipRect->nSkipTop = 0;
+    pClipRect->nDrawHeight = nHeight;
 
     int nLeft = pCropRect->nLeft > 0 ? pCropRect->nLeft : 0;
     int nRight = pCropRect->nRight < RENDERER_nWindowWidth ? pCropRect->nRight : RENDERER_nWindowWidth;
@@ -975,30 +975,30 @@ static BOOL __stdcall sCalcClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, 
     }
 
     if (nPosX >= nLeft) {
-        pClip->nSkipLeft = 0;
+        pClipRect->nSkipLeft = 0;
     } else {
-        pClip->nSkipLeft = nLeft - nPosX;
+        pClipRect->nSkipLeft = nLeft - nPosX;
     }
 
     if (nPosX + nWidth < nRight) {
-        pClip->nDrawWidth = nWidth - pClip->nSkipLeft;
+        pClipRect->nDrawWidth = nWidth - pClipRect->nSkipLeft;
     } else {
-        pClip->nDrawWidth = nRight - pClip->nSkipLeft - nPosX;
+        pClipRect->nDrawWidth = nRight - pClipRect->nSkipLeft - nPosX;
     }
 
     if (nPosY <= nBottom) {
-        pClip->nSkipTop = 0;
+        pClipRect->nSkipTop = 0;
     } else {
-        pClip->nSkipTop = nPosY - nBottom - 1;
+        pClipRect->nSkipTop = nPosY - nBottom - 1;
     }
 
     if (nPosY - nHeight >= nTop) {
-        pClip->nDrawHeight = nHeight - pClip->nSkipTop;
+        pClipRect->nDrawHeight = nHeight - pClipRect->nSkipTop;
     } else {
-        pClip->nDrawHeight = nPosY - pClip->nSkipTop - nTop + 1;
+        pClipRect->nDrawHeight = nPosY - pClipRect->nSkipTop - nTop + 1;
     }
 
-    if (pClip->nDrawHeight <= 0) {
+    if (pClipRect->nDrawHeight <= 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x424);
         exit(-1);
     }

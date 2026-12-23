@@ -338,34 +338,34 @@ ROOM * __fastcall AllocRoom(ACT * pAct, DRLG_ROOM * pRoomEx, D2DrlgRoomCoordsStr
     return pDrlgRoom;
 }
 
-uint32_t __stdcall DoRoomsTouchOrOverlap(ROOM * pSecond, ROOM * pRoom2) {
+uint32_t __stdcall DoRoomsTouchOrOverlap(ROOM * pFirst, ROOM * pSecond) {
     int nRoom2Start;
-    if (!pSecond) {
+    if (!pFirst) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13e);
       exit(-1);
     } else {
       int nRoom1Left;
-      if (!pRoom2) {
+      if (!pSecond) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
         exit(-1);
       }
 
-      nRoom2Start = pRoom2->tCoords.sTileRect.left;
-      nRoom1Left = pSecond->tCoords.sTileRect.left;
-      if (!(nRoom1Left <= pRoom2->tCoords.sTileRect.right + nRoom2Start)) {
+      nRoom2Start = pSecond->tCoords.sTileRect.left;
+      nRoom1Left = pFirst->tCoords.sTileRect.left;
+      if (!(nRoom1Left <= pSecond->tCoords.sTileRect.right + nRoom2Start)) {
         return 0;
       }
-      if (!(pSecond->tCoords.sTileRect.right + nRoom1Left >= nRoom2Start)) {
-        return 0;
-      }
-
-      nRoom2Start = pRoom2->tCoords.sTileRect.top;
-      nRoom1Left = pSecond->tCoords.sTileRect.top;
-      if (!(nRoom1Left <= pRoom2->tCoords.sTileRect.bottom + nRoom2Start)) {
+      if (!(pFirst->tCoords.sTileRect.right + nRoom1Left >= nRoom2Start)) {
         return 0;
       }
 
-      return (uint32_t)(pSecond->tCoords.sTileRect.bottom + nRoom1Left >= nRoom2Start);
+      nRoom2Start = pSecond->tCoords.sTileRect.top;
+      nRoom1Left = pFirst->tCoords.sTileRect.top;
+      if (!(nRoom1Left <= pSecond->tCoords.sTileRect.bottom + nRoom2Start)) {
+        return 0;
+      }
+
+      return (uint32_t)(pFirst->tCoords.sTileRect.bottom + nRoom1Left >= nRoom2Start);
     }
 }
 
@@ -447,7 +447,7 @@ ROOM * __stdcall FindRoomByTileCoordinates(ACT * pDrlgAct, int32_t nX, int32_t n
 
 ROOM * __stdcall GetAdjacentRoomByCoordinates(ROOM * pRoom, int32_t nX, int32_t nY) {
     uint32_t nRoomIdx;
-    ROOM* pAdjacentRoom;
+    ROOM* pTemp;
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1af);
       exit(-1);
@@ -455,15 +455,15 @@ ROOM * __stdcall GetAdjacentRoomByCoordinates(ROOM * pRoom, int32_t nX, int32_t 
 
     for (nRoomIdx = 0; nRoomIdx < pRoom->nRoomListCount; nRoomIdx++) {
       BOOL bInsideRoom;
-      pAdjacentRoom = pRoom->ppRoomList[nRoomIdx];
-      if (!pAdjacentRoom) {
+      pTemp = pRoom->ppRoomList[nRoomIdx];
+      if (!pTemp) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b3);
         exit(-1);
       }
 
-      bInsideRoom = AreTileCoordinatesInsideRoom(pAdjacentRoom, nX, nY);
+      bInsideRoom = AreTileCoordinatesInsideRoom(pTemp, nX, nY);
       if (bInsideRoom) {
-        return pAdjacentRoom;
+        return pTemp;
       }
     }
 
@@ -864,8 +864,8 @@ ROOM * __stdcall DrlgRoomGetActMiscSubA0FromAct(ACT * pAct) {
 }
 
 // Gets ActMiscSubA0 data for a specific room by extracting pRoomEx from pRoom and calling DrlgRoomExGetSubA0ForRoom.
-ROOM * __stdcall DrlgRoomGetActMiscSubA0FromRoom(ACT * pDrlgAct, ROOM * pRoom) {
-    if (!pDrlgAct) {
+ROOM * __stdcall DrlgRoomGetActMiscSubA0FromRoom(ACT * pAct, ROOM * pRoom) {
+    if (!pAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ce);
       exit(-1);
     } else {
@@ -875,7 +875,7 @@ ROOM * __stdcall DrlgRoomGetActMiscSubA0FromRoom(ACT * pDrlgAct, ROOM * pRoom) {
         exit(-1);
       }
 
-      pSubA0 = DrlgRoomExGetSubA0ForRoom(pDrlgAct->pDrlg, pRoom->pRoomEx);
+      pSubA0 = DrlgRoomExGetSubA0ForRoom(pAct->pDrlg, pRoom->pRoomEx);
       return pSubA0;
     }
 }
@@ -1179,23 +1179,23 @@ void __stdcall DrlgRoomRemoveRoomFromAct(ACT * pDrlgAct, ROOM * pRoom) {
       exit(-1);
     }
 
-    ROOM* pCurRoom;
+    ROOM* pRoomCurr;
     pPrevRoom = 0;
-    for (pCurRoom = pDrlgAct->pRoom; pCurRoom; pCurRoom = pCurRoom->pDrlgRoomNext) {
-      if (pCurRoom == pRoom) {
+    for (pRoomCurr = pDrlgAct->pRoom; pRoomCurr; pRoomCurr = pRoomCurr->pDrlgRoomNext) {
+      if (pRoomCurr == pRoom) {
         break;
       }
-      pPrevRoom = pCurRoom;
+      pPrevRoom = pRoomCurr;
     }
 
-    if (!pCurRoom) {
+    if (!pRoomCurr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x502);
       exit(-1);
     }
     if (pPrevRoom) {
-      pPrevRoom->pDrlgRoomNext = pCurRoom->pDrlgRoomNext;
+      pPrevRoom->pDrlgRoomNext = pRoomCurr->pDrlgRoomNext;
     } else {
-      pDrlgAct->pRoom = pCurRoom->pDrlgRoomNext;
+      pDrlgAct->pRoom = pRoomCurr->pDrlgRoomNext;
     }
 
     for (nRoom = 0; nRoom < (int)pRoom->nRoomListCount; nRoom++) {
@@ -1394,16 +1394,16 @@ D2RoomCoordListStrc * __stdcall GetCoordList(ROOM * pRoom) {
 void __stdcall GetPortalLevelArrayFromPortalFlags(D2PoolManagerStrc * pMemory, int32_t nFlags, int * * ppLevels, int * pnLevels) {
     int* pAllocatedLevels;
     eD2LevelId anMatchedLevels[32];
-    int nTotalLevels;
+    int nMax;
     uint32_t dwBitMask = 1;
     int nMatchCount = 0;
-    eD2LevelId* pLvlTblsArray = DATATBLS::LvlTbls::GetPortalLevelArrayFromPortalFlags((uint32_t*)&nTotalLevels);
-    if (nTotalLevels > 0x20) {
+    eD2LevelId* pLvlTblsArray = DATATBLS::LvlTbls::GetPortalLevelArrayFromPortalFlags((uint32_t*)&nMax);
+    if (nMax > 0x20) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60a);
       exit(-1);
     }
 
-    for (int nBitIdx = 0; nBitIdx < nTotalLevels; nBitIdx++) {
+    for (int nBitIdx = 0; nBitIdx < nMax; nBitIdx++) {
       if (nFlags & dwBitMask) {
         anMatchedLevels[nMatchCount] = pLvlTblsArray[nBitIdx];
         nMatchCount++;

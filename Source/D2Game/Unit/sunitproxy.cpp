@@ -480,7 +480,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
 
     D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     // codegen-chosen: the original's loop shape - every monstats row visited with continue, the control-table search as a while loop with a found flag, and one switch over the trading NPCs with a shared goto arm.
-    int nNpcCount = 0;
+    int nIndex = 0;
     const int nMonStatsTotal = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int nMonStatsIdx = 0; nMonStatsIdx < nMonStatsTotal; ++nMonStatsIdx) {
       D2MonStatsTxt* pMonStatsTxtEntry = nullptr;
@@ -495,7 +495,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
         continue;
       }
 
-      D2GameNpcStrc* pNpc = &pNpcArray->pNpc[nNpcCount];
+      D2GameNpcStrc* pNpc = &pNpcArray->pNpc[nIndex];
       pNpc->nMonStatsId = nMonStatsIdx;
       pNpc->bTrading = 0;
       ++pNpcControl->nNpcCount2;
@@ -508,7 +508,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
       pNpc->pPlayerInteractions = 0;
       pNpc->pProxyInventories = 0;
       pNpc->bGambler = 0;
-      if (nNpcCount >= MAX_NPC) {
+      if (nIndex >= MAX_NPC) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
         exit(-1);
       }
@@ -615,7 +615,7 @@ init_trade_with_all_flags:
         }
       }
 
-      ++nNpcCount;
+      ++nIndex;
     }
 
     pNpcControl->pNpc = pNpcArray;

@@ -1132,35 +1132,35 @@ void __stdcall LoadLayerFromFile() {
     }
 
     uint32_t anLayerOffsets[100] = {0};
-    DWORD dwBytesRead = 0;
-    Fog::Source::SFile::ReadFileThunk(hFile, anLayerOffsets, sizeof(anLayerOffsets), &dwBytesRead, (LPOVERLAPPED)0x0);
-    if (dwBytesRead == sizeof(anLayerOffsets)) {
+    DWORD dwBytes = 0;
+    Fog::Source::SFile::ReadFileThunk(hFile, anLayerOffsets, sizeof(anLayerOffsets), &dwBytes, (LPOVERLAPPED)0x0);
+    if (dwBytes == sizeof(anLayerOffsets)) {
       int32_t nEntryOffset = 0;
       int32_t nNextOffset = anLayerOffsets[sgpAutomapLayerEx->nLayer];
       uint16_t* pCellData;
       uint32_t nWordCount;
       uint32_t nWord;
       while (nNextOffset) {
-        D2AutomapFileEntryStrc sFileEntry = {0};
+        D2AutomapFileEntryStrc tAutoData = {0};
         Fog::Source::SFile::Win32SetFilePointer(hFile, nNextOffset, (PLONG)0x0, 0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &nNextOffset, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.nLayer, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.nTileCount, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.nMapType, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.dwFloorSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.dwWallDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.dwObjectDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::ReadFileThunk(hFile, &sFileEntry.dwExtraDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        if (sFileEntry.nLayer != sgpAutomapLayerEx->nLayer) {
+        Fog::Source::SFile::ReadFileThunk(hFile, &nNextOffset, 4, &dwBytes, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.nLayer, 4, &dwBytes, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.nTileCount, 4, &dwBytes, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.nMapType, 4, &dwBytes, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwFloorSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwWallDataSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwObjectDataSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwExtraDataSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
+        if (tAutoData.nLayer != sgpAutomapLayerEx->nLayer) {
           sInvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
           break;
         }
 
-        if (sFileEntry.dwFloorSize) {
-          pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwFloorSize, ".\\UI\\automap.cpp", 0x575);
-          nWordCount = sFileEntry.dwFloorSize / 2;
-          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, sFileEntry.dwFloorSize, &dwBytesRead, (LPOVERLAPPED)0x0);
-          if (dwBytesRead != sFileEntry.dwFloorSize) {
+        if (tAutoData.dwFloorSize) {
+          pCellData = (uint16_t*)D2_ALLOC_AT(tAutoData.dwFloorSize, ".\\UI\\automap.cpp", 0x575);
+          nWordCount = tAutoData.dwFloorSize / 2;
+          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, tAutoData.dwFloorSize, &dwBytes, (LPOVERLAPPED)0x0);
+          if (dwBytes != tAutoData.dwFloorSize) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x57a);
             exit(-1);
           }
@@ -1177,11 +1177,11 @@ void __stdcall LoadLayerFromFile() {
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x586);
         }
 
-        if (sFileEntry.dwWallDataSize) {
-          pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwWallDataSize, ".\\UI\\automap.cpp", 0x58a);
-          nWordCount = sFileEntry.dwWallDataSize / 2;
-          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, sFileEntry.dwWallDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
-          if (dwBytesRead != sFileEntry.dwWallDataSize) {
+        if (tAutoData.dwWallDataSize) {
+          pCellData = (uint16_t*)D2_ALLOC_AT(tAutoData.dwWallDataSize, ".\\UI\\automap.cpp", 0x58a);
+          nWordCount = tAutoData.dwWallDataSize / 2;
+          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, tAutoData.dwWallDataSize, &dwBytes, (LPOVERLAPPED)0x0);
+          if (dwBytes != tAutoData.dwWallDataSize) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x58f);
             exit(-1);
           }
@@ -1198,12 +1198,12 @@ void __stdcall LoadLayerFromFile() {
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x59b);
         }
 
-        if (sFileEntry.dwObjectDataSize) {
-          if (sFileEntry.nMapType == GAME::Game::D2GameGame0x546->nAutomap) {
-            pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwObjectDataSize, ".\\UI\\automap.cpp", 0x5a2);
-            nWordCount = sFileEntry.dwObjectDataSize / 2;
-            Fog::Source::SFile::ReadFileThunk(hFile, pCellData, sFileEntry.dwObjectDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
-            if (dwBytesRead != sFileEntry.dwObjectDataSize) {
+        if (tAutoData.dwObjectDataSize) {
+          if (tAutoData.nMapType == GAME::Game::D2GameGame0x546->nAutomap) {
+            pCellData = (uint16_t*)D2_ALLOC_AT(tAutoData.dwObjectDataSize, ".\\UI\\automap.cpp", 0x5a2);
+            nWordCount = tAutoData.dwObjectDataSize / 2;
+            Fog::Source::SFile::ReadFileThunk(hFile, pCellData, tAutoData.dwObjectDataSize, &dwBytes, (LPOVERLAPPED)0x0);
+            if (dwBytes != tAutoData.dwObjectDataSize) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a7);
               exit(-1);
             }
@@ -1219,21 +1219,21 @@ void __stdcall LoadLayerFromFile() {
 
             D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x5b3);
           } else {
-            Fog::Source::SFile::Win32SetFilePointer(hFile, sFileEntry.dwObjectDataSize, (PLONG)0x0, 1);
+            Fog::Source::SFile::Win32SetFilePointer(hFile, tAutoData.dwObjectDataSize, (PLONG)0x0, 1);
           }
         }
 
-        if (sFileEntry.dwExtraDataSize) {
-          pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwExtraDataSize, ".\\UI\\automap.cpp", 0x5bd);
-          nWordCount = sFileEntry.dwExtraDataSize / 2;
-          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, sFileEntry.dwExtraDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
-          if (dwBytesRead != sFileEntry.dwExtraDataSize) {
+        if (tAutoData.dwExtraDataSize) {
+          pCellData = (uint16_t*)D2_ALLOC_AT(tAutoData.dwExtraDataSize, ".\\UI\\automap.cpp", 0x5bd);
+          nWordCount = tAutoData.dwExtraDataSize / 2;
+          Fog::Source::SFile::ReadFileThunk(hFile, pCellData, tAutoData.dwExtraDataSize, &dwBytes, (LPOVERLAPPED)0x0);
+          if (dwBytes != tAutoData.dwExtraDataSize) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c2);
             exit(-1);
           }
 
           for (nWord = 0; nWord < nWordCount; nWord += 3) {
-            if ((short)pCellData[nWord] >= nAutoMapDC6FrameCount[sFileEntry.nTileCount]) {
+            if ((short)pCellData[nWord] >= nAutoMapDC6FrameCount[tAutoData.nTileCount]) {
               sInvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
               break;
             }

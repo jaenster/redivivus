@@ -600,23 +600,23 @@ uint16_t * __fastcall GetTranslatedString(uint8_t * pbKey) {
     return pCacheNode->wszText;
 }
 
-static uint16_t __stdcall sFindStringByKey(uint16_t * * ppHashTable, uint8_t * pbKey, uint16_t * * pnTextOut, D2StringTableTblFileStrc * pStrTable) {
+static uint16_t __stdcall sFindStringByKey(uint16_t * * psTable, uint8_t * pbKey, uint16_t * * pnTextOut, D2StringTableTblFileStrc * pStrTable) {
     D2StringTableTblNodeStrc* pNodes = (D2StringTableTblNodeStrc*)((uint16_t*)(pStrTable + 1) + pStrTable->wIndexCount);
     uint32_t nProbeCount = 0;
-    int nHashIdx = HashString((char*)pbKey, pStrTable->iHashTableSize);
+    int iHash = HashString((char*)pbKey, pStrTable->iHashTableSize);
     while (nProbeCount < pStrTable->nHashMaxTries) {
       nProbeCount++;
-      if (pNodes[nHashIdx].bUsed == 1 && !strcmp((char*)pStrTable + pNodes[nHashIdx].dwKeyOffset, (char*)pbKey)) {
-        if (!ppHashTable[nHashIdx]) {
+      if (pNodes[iHash].bUsed == 1 && !strcmp((char*)pStrTable + pNodes[iHash].dwKeyOffset, (char*)pbKey)) {
+        if (!psTable[iHash]) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x296);
           exit(-1);
         }
 
-        *pnTextOut = ppHashTable[nHashIdx];
-        return pNodes[nHashIdx].wIndex;
+        *pnTextOut = psTable[iHash];
+        return pNodes[iHash].wIndex;
       }
 
-      nHashIdx = (nHashIdx + 1) % pStrTable->iHashTableSize;
+      iHash = (iHash + 1) % pStrTable->iHashTableSize;
     }
 
     return 0xffff;
@@ -749,14 +749,14 @@ uint16_t __fastcall Unknown1(uint16_t wValue) {
 }
 
 // 1.14d mac: 002b9832
-void __stdcall CalcCRC(uint16_t * pwCRC, uint8_t * pBuffer, uint32_t nOffset, uint32_t nEndOffset) {
-    if (nOffset >= nEndOffset) {
+void __stdcall CalcCRC(uint16_t * pwCRC, uint8_t * pBuffer, uint32_t dwIndexStart, uint32_t dwIndexEnd) {
+    if (dwIndexStart >= dwIndexEnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ea);
       exit(-1);
     }
 
     *pwCRC = 0xffff;
-    for (uint32_t i = nOffset; i < nEndOffset; i++) {
+    for (uint32_t i = dwIndexStart; i < dwIndexEnd; i++) {
       *pwCRC = (*pwCRC << 8) ^ gwStrTableDefaultEncoding[(*pwCRC >> 8) ^ pBuffer[i]];
     }
 }
@@ -882,11 +882,11 @@ void __stdcall TablesGetLangAbbreviation(char * szOutAbbrev, int32_t nFormat) {
 }
 
 // 1.14d mac: 002b9add
-void __stdcall FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLen) {
+void __stdcall FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLength) {
     uint16_t wszFallback[2];
     char szDigits[64];
     int nGroupCount = 0;
-    if (nMaxLen <= 2) {
+    if (nMaxLength <= 2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ed);
       exit(-1);
     }
@@ -895,7 +895,7 @@ void __stdcall FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLen
     int nDigitCount = (int)strlen(szDigits);
     if (nDigitCount) {
       int nOutPos = (nDigitCount - 1) / 3 + nDigitCount;
-      if (nOutPos >= 1 && nOutPos < nMaxLen - 1) {
+      if (nOutPos >= 1 && nOutPos < nMaxLength - 1) {
         wszText[nOutPos] = L'\0';
         do {
           if (!nOutPos) {
@@ -922,17 +922,17 @@ void __stdcall FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLen
 }
 
 #if !D2_MAC_CARBON
-void __stdcall FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLen) {
+void __stdcall FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLength) {
     uint16_t wszFallback[2];
     char szDigitBuf[64];
     int nCommaCounter = 0;
-    if (nMaxLen <= 2) {
+    if (nMaxLength <= 2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x519);
       exit(-1);
     }
     if (nValue < 0) {
       *wszText++ = L'-';
-      nMaxLen--;
+      nMaxLength--;
       nValue = -nValue;
     }
 
@@ -940,7 +940,7 @@ void __stdcall FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLen) 
     int nDigitCount = (int)strlen(szDigitBuf);
     if (nDigitCount) {
       int nOutPos = (nDigitCount - 1) / 3 + nDigitCount;
-      if (nOutPos >= 1 && nOutPos < nMaxLen - 1) {
+      if (nOutPos >= 1 && nOutPos < nMaxLength - 1) {
         wszText[nOutPos] = L'\0';
         while (nDigitCount) {
           if (!nOutPos) {
@@ -968,12 +968,12 @@ void __stdcall FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLen) 
 }
 #endif
 
-void __stdcall FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32_t nMaxLen) {
+void __stdcall FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32_t nMaxLength) {
     uint16_t wszFallback[2];
     char szDigitBuf[64];
     int nCommaCounter = 0;
     int nMagnitude;
-    if (nMaxLen <= 2) {
+    if (nMaxLength <= 2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54b);
       exit(-1);
     }
@@ -989,7 +989,7 @@ void __stdcall FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32
       }
       nDigitCount += nMagnitude * -3;
       int nOutPos = (nDigitCount - 1) / 3 + nDigitCount;
-      if (nOutPos >= 1 && nOutPos < nMaxLen - 2) {
+      if (nOutPos >= 1 && nOutPos < nMaxLength - 2) {
         wszText[nOutPos + 1] = L'\0';
         switch (nMagnitude) {
           case 0:

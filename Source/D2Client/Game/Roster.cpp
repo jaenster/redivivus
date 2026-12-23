@@ -1018,30 +1018,30 @@ char * __fastcall GetRosterNameByGUID(int32_t nRosterGUID) {
 }
 
 // 1.14d mac: 00075cef
-char * __fastcall GetPlayerRosterName(::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData;
-    if (!pUnit) {
+char * __fastcall GetPlayerRosterName(::UNIT * pPlayer) {
+    D2UnitDataPlayerStrc* pPlayerInfo;
+    if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5db);
       exit(-1);
     } else {
       D2RosterStrc* pRoster;
-      if (UnitGetType(pUnit) != UNIT_PLAYER) {
+      if (UnitGetType(pPlayer) != UNIT_PLAYER) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5dc);
         exit(-1);
       }
 
-      pRoster = sGetRosterPlayerByGUID(UnitGetId(pUnit));
+      pRoster = sGetRosterPlayerByGUID(UnitGetId(pPlayer));
       if (!pRoster) {
-        pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-        if (!pPlayerData) {
+        pPlayerInfo = D2Common::Units::GetPlayerData(pPlayer);
+        if (!pPlayerInfo) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5e5);
           exit(-1);
         }
       } else {
-        pPlayerData = (D2UnitDataPlayerStrc*)pRoster->pRosterName;
+        pPlayerInfo = (D2UnitDataPlayerStrc*)pRoster->pRosterName;
       }
 
-      return pPlayerData->szCharName;
+      return pPlayerInfo->szCharName;
     }
 }
 

@@ -66,7 +66,7 @@ void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struc
 //  Cain(0x109): msg 0x7d adds player to participated list & removes from list1;
 //    msg 0x7e/0x7b adds player to list2; both send gossip.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // A1Q4 — Q04_Callback_00 (quest event handler, slot 0): NPC gossip-line selector.
 // The big "which line should this NPC say" dispatcher for Akara(0x94)/Cain(0x109).
 // Consumes the Deciphered scroll if a turn-in flag is set. Picks gossip message

@@ -1582,8 +1582,8 @@ void __fastcall TeleportUnitToPosition(::UNIT * pUnit, int32_t nX, int32_t nY, i
     }
 
     ROOM* pRoom = FindRoom(nX, nY);
-    D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (!pDynamicPath) {
+    D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
       exit(-1);
     } else {
@@ -1669,8 +1669,8 @@ void __fastcall TeleportUnitToPosition(::UNIT * pUnit, int32_t nX, int32_t nY, i
         }
       }
 
-      pDynamicPathCast = pDynamicPath;
-      nCollisionType = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pUnit, pRoom, (uint16_t)nXSaved, (uint16_t)nY);
+      pDynamicPathCast = pPath;
+      nCollisionType = D2Common::PATH::Path::GetCollisionMaskAt(pPath, pUnit, pRoom, (uint16_t)nXSaved, (uint16_t)nY);
       if (!nCollisionType) {
         ptFreePos.x = nXSaved;
         ptFreePos.y = nY;
@@ -1938,13 +1938,13 @@ void __fastcall FaceTarget(::UNIT * pUnit, int32_t bImmediate) {
       return;
     }
 
-    D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (!pDynamicPath) {
+    D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e2);
       exit(-1);
     }
 
-    D2Common::PATH::DynamicPath::SetDirectionToTarget(pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), bImmediate);
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), bImmediate);
 }
 
 // Determines whether pUnit may interact with / target pUnit2 (hostility & targetability check). Returns nonzero if interaction allowed, 0 if not. Resolves pets to their player owner via RosterPets::GetRosterOwnerGUID and charmed/owned units. In town: only allows player-vs-player when CheckPlayerCanLoot permits looting a dead party member. Out of town: rejects self/same-unit; player-vs-player uses loot rights then PlayerList party flag (8); against monsters consults MonStats2 alSel/noSel flags (always-selectable / never-selectable); players may always interact with items and objects; otherwise falls back to Path::IsAllyOf (returns true only if NOT an ally). Also blocks a player from interacting with an enemy pet they don't own.
@@ -2108,16 +2108,16 @@ void __fastcall RemoveFromClientHashTable(uint32_t dwUnitGUID, int32_t nUnitType
 // 1.14d mac: 000fd97e
 static ::UNIT * sFinalizeCreation(::UNIT * pUnit) {
     if (!sInsertIntoHashTable(pUnit)) {
-      ::UNIT* pExisting = UnitGetFromClientId(ServerSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit));
-      if (pExisting == pUnit) {
+      ::UNIT* pToRemove = UnitGetFromClientId(ServerSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit));
+      if (pToRemove == pUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
         exit(-1);
       }
-      if (pExisting) {
-        if (FlagBit_D2UnitStrc_eUnitFlags_21(pExisting)) {
-          RemoveFromClientHashTable(UnitGetId(pExisting), UnitGetType(pExisting));
+      if (pToRemove) {
+        if (FlagBit_D2UnitStrc_eUnitFlags_21(pToRemove)) {
+          RemoveFromClientHashTable(UnitGetId(pToRemove), UnitGetType(pToRemove));
         } else {
-          RemoveObjectFromServerObjectTable(UnitGetId(pExisting), UnitGetType(pExisting));
+          RemoveObjectFromServerObjectTable(UnitGetId(pToRemove), UnitGetType(pToRemove));
         }
 
         if (sInsertIntoHashTable(pUnit)) {

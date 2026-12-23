@@ -43,7 +43,7 @@ void __fastcall SpawnAncientTimer(struct D2QuestDataStrc * pQuestData, struct UN
 BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [A5Q5 = Rite of Passage] Q35_Callback_11 (sub-handler idx 0xb): NPC/altar dialog router by (msgIndex, npcId). msg 0x4eb9 from altar 0x203 = read scroll -> nStateFlag 2 + broadcast 1(RewardAwaits) + sync records. msg 0x4e22 (altar activate) -> broadcast 3 then PrepareAncientsForBattle. msg 0x4ec9 -> record Step0x04. Tail switch maps Larzuk(0x1ff)/Qual-Kehk(0x200)/Anya(0x201)/altar(0x203)/Malah(0x208) talk-flags to Step0x05..0x09.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q5.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // A5Q5 (Rite of Passage) gossip/log driver, handler index 0. Pre-completion: if NPC is an Ancient (class 0x219–0x21b) and reward not pending, queues gossip line 4; then looks up a state-flag-indexed gossip line from gdwQuestCallbackAddressQ35 and queues it. Post-completion: per recognized NPC (Larzuk/Drehya/Malah/Qualkhek/Cain) checks a per-NPC talk step-flag; not yet talked → line 5, already talked + JustCompleted → line 3.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // [A5Q5 = Rite of Passage] SetCompleteForPartyMember: party-completion callback. If member not Completed, is level-gated (>=(diff+1)*20) and physically in Act V, sets RiteOfPassage Completed + JustCompleted and awards XP. Shares the kill credit with the whole party.

@@ -247,13 +247,13 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
-static uint32_t sCalcTrapDamage(::UNIT * pUnit, ::UNIT * pVictim, uint32_t nDamageMin, uint32_t nDamageMax, uint32_t nHitRoll) {
-    if (nDamageMin > nDamageMax) {
+static uint32_t sCalcTrapDamage(::UNIT * pUnit, ::UNIT * pVictim, uint32_t nMinD, uint32_t nMaxD, uint32_t nHitRoll) {
+    if (nMinD > nMaxD) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14);
       exit(-1);
     }
 
-    uint32_t nDamage = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nDamageMax - nDamageMin + 0x100) + nDamageMin;
+    uint32_t nDamage = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nMaxD - nMinD + 0x100) + nMinD;
     int nClassId;
     if (!pUnit) {
       nClassId = -1;
@@ -261,9 +261,9 @@ static uint32_t sCalcTrapDamage(::UNIT * pUnit, ::UNIT * pVictim, uint32_t nDama
       nClassId = UnitGetClass(pUnit);
     }
 
-    D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
-    uint32_t nResult = (uint8_t)pObjTxt->Damage * nDamage / 100;
-    if (!pObjTxt->Damage) {
+    D2ObjectsTxt* pObjectData = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
+    uint32_t nResult = (uint8_t)pObjectData->Damage * nDamage / 100;
+    if (!pObjectData->Damage) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b);
       exit(-1);
     }
@@ -271,29 +271,29 @@ static uint32_t sCalcTrapDamage(::UNIT * pUnit, ::UNIT * pVictim, uint32_t nDama
     return nResult;
 }
 
-// Computes and applies a retaliatory/trap-style damage hit from pUnit against pVictim. No-ops in town or when a wall/door blocks the line. Derives min/max damage from victim hitpoints (>>3 and >>5), rolls a to-hit/chance value from victim level/dexterity/AC and the unit RNG seed; on a hit rolls trap damage via sCalcTrapDamage and fills a D2DamageStrc whose element (fire/lightning/cold) is selected by nDmgType (1/2/3). Sets uninterruptable-aware result flags, applies defensive reduction and damage to the victim.
+// Computes and applies a retaliatory/trap-style damage hit from pUnit against pEnemy. No-ops in town or when a wall/door blocks the line. Derives min/max damage from victim hitpoints (>>3 and >>5), rolls a to-hit/chance value from victim level/dexterity/AC and the unit RNG seed; on a hit rolls trap damage via sCalcTrapDamage and fills a D2DamageStrc whose element (fire/lightning/cold) is selected by nDmgType (1/2/3). Sets uninterruptable-aware result flags, applies defensive reduction and damage to the victim.
 // 1.14d mac: 001ee3f3
-void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pVictim, int32_t nDmgType) {
+void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pEnemy, int32_t nDmgType) {
     D2DamageStrc sDamage;
-    ROOM* pRoom = D2Common::Units::UnitGetRoom(pVictim);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pEnemy);
     D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     BOOL bResult = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bResult) {
       return;
     }
 
-    bResult = D2Common::Units::TestCollisionBetweenInteractingUnits(pVictim, pUnit, 0x804);
+    bResult = D2Common::Units::TestCollisionBetweenInteractingUnits(pEnemy, pUnit, 0x804);
     if (bResult) {
       return;
     }
 
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    if (!pVictim) {
+    if (!pEnemy) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
       exit(-1);
     }
 
-    int nVictimHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_hitpoints, 0);
+    int nVictimHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, UNITSTAT_hitpoints, 0);
     int nDmgMax = max(nVictimHp >> 5, 1); // steer-ok: windef.h min/max macros
 
     uint32_t nDmgMin = nVictimHp >> 3;
@@ -301,9 +301,9 @@ void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       nDmgMin = nDmgMax + 1;
     }
 
-    nVictimHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_level, 0);
+    nVictimHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, UNITSTAT_level, 0);
     uint8_t nBase = (uint8_t)(D2Common::Seed::RandomRandomNumberSelector(pSeed, nVictimHp >> 2) + nVictimHp);
-    nVictimHp = (nBase - (D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_dexterity, 0) >> 1) * 5 - nVictimHp) * 2 - D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_armorclass, 0) + 0x7d;
+    nVictimHp = (nBase - (D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, UNITSTAT_dexterity, 0) >> 1) * 5 - nVictimHp) * 2 - D2Common::Stats::StatsEx::StatsGetCurrentStat(pEnemy, UNITSTAT_armorclass, 0) + 0x7d;
     uint32_t nTrapDamageRoll;
     if (nVictimHp < 0x41) {
       nVictimHp = 0x41;
@@ -315,7 +315,7 @@ void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       return;
     }
 
-    nTrapDamageRoll = sCalcTrapDamage(pUnit, pVictim, nDmgMax, nDmgMin, nHitRoll);
+    nTrapDamageRoll = sCalcTrapDamage(pUnit, pEnemy, nDmgMax, nDmgMin, nHitRoll);
     if (!nTrapDamageRoll) {
       return;
     }
@@ -340,14 +340,14 @@ void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
     }
 
     sDamage.wResultFlags = 1;
-    bResult = D2Common::DATATBLS::ItemStats::StatsGetState(pVictim, STATE_uninterruptable);
+    bResult = D2Common::DATATBLS::ItemStats::StatsGetState(pEnemy, STATE_uninterruptable);
     if (!bResult) {
       sDamage.wResultFlags |= 4;
     }
 
-    UNIT::SUnitDmg::DamageApplyDefensiveReduction(pGame, pUnit, pVictim, &sDamage);
-    UNIT::SUnitDmg::DamageApplyDamageToUnit(pGame, pUnit, pVictim, 0, &sDamage);
-    UNIT::SUnitDmg::GetHitCalculation(pGame, pUnit, pVictim, &sDamage);
+    UNIT::SUnitDmg::DamageApplyDefensiveReduction(pGame, pUnit, pEnemy, &sDamage);
+    UNIT::SUnitDmg::DamageApplyDamageToUnit(pGame, pUnit, pEnemy, 0, &sDamage);
+    UNIT::SUnitDmg::GetHitCalculation(pGame, pUnit, pEnemy, &sDamage);
 }
 
 } // namespace D2Game::Monster::AI

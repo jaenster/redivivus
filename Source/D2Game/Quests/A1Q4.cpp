@@ -185,9 +185,9 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 //    msg 0x7e/0x7b adds player to list2; both send gossip.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0021c62c
-void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestInfo, D2QuestArgStrc * pQuestArgs) {
     const short nNpcClassId = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
-    D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
+    D2QuestDataA1Q4Strc* pA1Q4Data = pQuestInfo->pQuestSpecificData.pA1Q4;
     const uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
@@ -195,7 +195,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     if (nNpcClassId == 0x94) {
       if (nMessageIndex == 0x61) {
         pA1Q4Data->sSub.bNpcDialogState2 = 1;
-        SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x14d);
+        SetStateFlag(pQuestInfo, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x14d);
         SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
         return;
       }
@@ -209,10 +209,10 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             pA1Q4Data->sSub.bScrollItemGUIDSet = 1;
             pA1Q4Data->sSub.bScrollDeciphered = 1;
             pA1Q4Data->sSub.nScrollItemGUID = D2Common::Units::GetGUIDInline(pScroll);
-            DebugPrint(pQuestData->pGame, "deciphered scroll", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x15f);
-            SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x160);
-            pQuestData->nQuestPacketFlags = 0;
-            SetStateAndBroadcast(pQuestData, 3, pQuestArgs->pPlayer, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 0);
+            DebugPrint(pQuestInfo->pGame, "deciphered scroll", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x15f);
+            SetStateFlag(pQuestInfo, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x160);
+            pQuestInfo->nQuestPacketFlags = 0;
+            SetStateAndBroadcast(pQuestInfo, 3, pQuestArgs->pPlayer, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 0);
           } else {
             --pA1Q4Data->sSub.nRewardRetryCount;
           }
@@ -226,8 +226,8 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
       D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_TheSearchForCain, QUESTSTATE_Completed);
       D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
-      AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
-      SendQuestInfoToUnit(pQuestData->pGame, pQuestArgs->pPlayer);
+      AddPlayerToList(&pQuestInfo->sQuestGUID, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
+      SendQuestInfoToUnit(pQuestInfo->pGame, pQuestArgs->pPlayer);
 
       int32_t nItemLevel = 7;
       eD2ItemQuality eQuality = QUALITY_MAGIC;
@@ -247,32 +247,32 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
 
       if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted)) {
-        if (pQuestData->nStateFlagPrev != 0xd) {
-          pQuestData->nStateFlagPrev = 0xd;
+        if (pQuestInfo->nStateFlagPrev != 0xd) {
+          pQuestInfo->nStateFlagPrev = 0xd;
         }
 
-        if (pQuestData->nStateFlag != 6) {
-          SetStateFlag(pQuestData, 6, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 399);
+        if (pQuestInfo->nStateFlag != 6) {
+          SetStateFlag(pQuestInfo, 6, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 399);
         }
 
         if (!GetQuestRecordState(pQuestArgs->pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted)) {
-          SetQuestRecordState(pQuestData->pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
-          if (IsBadCodePtr((FARPROC)pQuestData->pSequence)) {
+          SetQuestRecordState(pQuestInfo->pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
+          if (IsBadCodePtr((FARPROC)pQuestInfo->pSequence)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
             exit(-1);
           }
 
-          pQuestData->pSequence(pQuestData);
+          pQuestInfo->pSequence(pQuestInfo);
         }
       }
 
       if (pA1Q4Data->sSub.bRewardReady == 1) {
-        SetQuestRecordState(pQuestData->pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
+        SetQuestRecordState(pQuestInfo->pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
       }
       return;
     } else if (nNpcClassId == 0x109) {
       if (nMessageIndex == 0x7d) {
-        AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
+        AddPlayerToList(&pQuestInfo->sQuestGUID, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
         QUESTS::RemovePlayerFromList(&pA1Q4Data->sQuestGUID1, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
         SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
       } else if (nMessageIndex == 0x7e || nMessageIndex == 0x7b) {

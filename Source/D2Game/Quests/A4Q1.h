@@ -36,7 +36,7 @@ bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A4Q1 (Fallen Angel / Izual) NPC dialog handler, handler index 0xb. Jerhyn msg 0x29e: sets bPortalJerhynSpawned, advances stateflag to 2, resyncs all players, sends gossip. Jerhyn msg 0x2a4 (turn-in): if RewardAwaits+JustCompleted, finalizes quest (stateflag 5, sequence filter, broadcast, set Completed, clear step states, award +2 skill points). Izual-spirit msg 0x2a3: marks talked, sets Step0x05, broadcasts stateflag 4.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q1.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // Q26_Callback_00 — gossip-text selector (handler[0]). Chooses which Fallen Angel gossip line an NPC speaks based on quest state. Izual-spirit (0x196) before Step0x05 -> msg 3. RewardAwaits -> msg 3. Already-participated player -> msg 4. Else, before completion/intro, picks msg from gdwQ15QuestStateMessages[stateflag] (0xFFFFFFFF = stay silent). Emits via AddGossipMessageOnMonster.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);

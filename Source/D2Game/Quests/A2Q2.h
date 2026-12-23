@@ -56,7 +56,7 @@ BOOL __fastcall CountPlayersNeedingStaff(::SGAMEDATA * pGame, struct UNIT * pUni
 // holding the cube. No QuestRecord writes.
 BOOL __fastcall CountPlayersNeedingCube(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A2Q2 (Horadric Staff) NPC-gossip callback for Drognan (classId 0xf4). Dispatches on dialog message index: 0x14f removes the Staff of Kings item from inventory and sets Step0x03; 0x150/0x151/0x152 set the corresponding step bit plus Step0x03; 0x153 (told-everything) clears RewardAwaits, registers the player GUID in the quest list, sets Step0x10+0x04+0x06+0x05+0x03, and sends an NPC gossip packet. Early-exits if NPC is not Drognan.
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // Q10_Callback_00. Drognan (NPC 0xf4) gossip-MENU builder. Picks which gossip line
 // to offer based on quest state, then AddGossipMessageOnMonster. Read-only on quest
 // state. Selection: RewardAwaits -> msg 4; else if a quest item is held -> item msg

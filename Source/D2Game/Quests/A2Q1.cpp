@@ -325,8 +325,8 @@ BOOL __fastcall CheckRadamentKillAndReward(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     D2QuestDataA2Q1Strc* pA1Q1Data;
     ::UNIT* pPartyUnit;
     ::UNIT* pPlayerUnit_lcl = pUnit;
-    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    if (pRoom) {
+    ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
+    if (pPlayerRoom) {
       D2BitBufferStrc* pBitBuffer;
       pQuestInfo = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RadamentsLair);
       if (!pQuestInfo) {
@@ -336,16 +336,16 @@ BOOL __fastcall CheckRadamentKillAndReward(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
       pA1Q1Data = pQuestInfo->pQuestSpecificData.pA2Q1;
       bPlayerNearKill = 0;
-      if (pRoom == pA1Q1Data->pRadamentRoom) {
+      if (pPlayerRoom == pA1Q1Data->pRadamentRoom) {
         bPlayerNearKill = 1;
       } else {
-        pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
-        if (!pRoom) {
+        pPlayerRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
+        if (!pPlayerRoom) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x195);
           exit(-1);
         }
 
-        D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
+        D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pPlayerRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
         for (nAdjacentRoomIdx = 0; nAdjacentRoomIdx < nAdjacentRoomCount; nAdjacentRoomIdx++) {
           if (pAdjacentRooms[nAdjacentRoomIdx] == pA1Q1Data->pRadamentRoom) {
             bPlayerNearKill = 1;

@@ -101,7 +101,7 @@ int __fastcall CreateSmackerSurfaces(int nMemoryUsed) {
         exit(-1);
       }
 
-      const BOOL bSurfaceCreated = CreateSurfaceWithTexture(&gpD3DSmackerVideoSurface0[i], (void**)&gpD3DSmackerVideoTexture0[i], 256, 64);
+      const BOOL fSuccess = CreateSurfaceWithTexture(&gpD3DSmackerVideoSurface0[i], (void**)&gpD3DSmackerVideoTexture0[i], 256, 64);
       if (!gpD3DSmackerVideoSurface0[i]) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
         exit(-1);
@@ -110,7 +110,7 @@ int __fastcall CreateSmackerSurfaces(int nMemoryUsed) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
         exit(-1);
       }
-      if (!bSurfaceCreated) {
+      if (!fSuccess) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50);
         exit(-1);
       }

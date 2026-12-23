@@ -944,9 +944,9 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pMouse, UNIT_TYPE eTargetUni
     int32_t nSrcXPos;
     int32_t nDstX;
     int32_t nDstY;
-    int nStepsRemaining;
+    int nDR;
     int nCurDist = 0;
-    int nTotalDist = 0;
+    int nDist = 0;
     if (!pMouse->hSelected) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52f);
       exit(-1);
@@ -961,7 +961,7 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pMouse, UNIT_TYPE eTargetUni
         return 1;
       }
 
-      bOutOfRange = SkillCheckAuraRange(pMouse->pSkill, pMouse->hSelected, &nCurDist, &nTotalDist);
+      bOutOfRange = SkillCheckAuraRange(pMouse->pSkill, pMouse->hSelected, &nCurDist, &nDist);
       if (bOutOfRange) {
         sExecuteModeBasedAction(1, pMouse);
         return 1;
@@ -973,12 +973,12 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pMouse, UNIT_TYPE eTargetUni
         D2Common::Skills::StoreLastSkillHit(StaminaDrain | Poison, pMouse->pPlayer, eTargetUnitType, nTargetGUID);
       }
 
-      nStepsRemaining = nTotalDist - nCurDist;
-      if (nStepsRemaining <= 0) {
+      nDR = nDist - nCurDist;
+      if (nDR <= 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x548);
         exit(-1);
       } else {
-        if (!nTotalDist) {
+        if (!nDist) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x549);
           exit(-1);
         }
@@ -987,8 +987,8 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pMouse, UNIT_TYPE eTargetUni
         int32_t nSrcYPos = D2Common::Units::GetYPosFromDynamicPathUnit(pMouse->pPlayer);
         nDstX = D2Common::Units::GetXPosFromDynamicPathUnit(pMouse->hSelected) - nSrcXPos;
         nDstY = D2Common::Units::GetYPosFromDynamicPathUnit(pMouse->hSelected) - nSrcYPos;
-        nDstY = nDstY * nStepsRemaining / nTotalDist;
-        nDstX = nDstX * nStepsRemaining / nTotalDist;
+        nDstY = nDstY * nDR / nDist;
+        nDstX = nDstX * nDR / nDist;
         nSrcYPos += nDstY;
         sMovePlayerToPosition(pMouse->nMoveActionType, pMouse->pPlayer, nDstX + nSrcXPos, nSrcYPos);
         return 1;
@@ -1955,7 +1955,7 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
     ROOM* pRoom;
     BOOL fRet;
     ::UNIT* pItem;
-    ::UNIT* pItemOwner;
+    ::UNIT* pRemove;
     uint32_t nUnitGUID;
     UNIT_TYPE eUnitType;
     int16_t nPosY;
@@ -2004,12 +2004,12 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
         D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pItem);
         nWeaponType = GetWeaponTypeForAnimation(pUnit, pItem);
         Engine::Gfx::ClearAllModeFlags(pUnit, (uint32_t)nWeaponType);
-        pItemOwner = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
-        if (!pItemOwner) {
+        pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+        if (!pRemove) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac8);
           exit(-1);
         }
-        if (pItemOwner != pItem) {
+        if (pRemove != pItem) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac9);
           exit(-1);
         }

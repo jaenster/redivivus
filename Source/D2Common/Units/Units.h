@@ -121,7 +121,7 @@ int32_t __stdcall GetAttackRate(struct UNIT * pUnit);
 int32_t __stdcall GetBlockRate(struct UNIT * pUnit, BOOL bExpansion);
 int32_t __stdcall GetMeleeRange(struct UNIT * pUnit);
 BOOL __stdcall TestCollisionByCoordinates(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t eCollisionFlag);
-BOOL __stdcall TestCollisionWithUnit(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t eCollisionFlag);
+BOOL __stdcall TestCollisionWithUnit(struct UNIT * pUnit1, struct UNIT * pUnit2, int32_t eCollisionFlag);
 // Tests whether two units collide, temporarily suppressing each unit's own collision contribution if its collision type matches the provided eCollisionFlag. Fetches dynamic-path positions for both units, calls RemoveUnitCollision on each flagged unit, invokes TestCollision with their sizes, then restores collision via AddUnitCollision. Returns FALSE if either unit is null or has no room.
 BOOL __stdcall TestCollisionBetweenInteractingUnits(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t eCollisionFlag);
 BOOL __stdcall IsInMeleeRange(struct UNIT * pUnit, struct UNIT * pTarget, int32_t nAttackerExtendRange);

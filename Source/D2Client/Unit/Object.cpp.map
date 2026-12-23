@@ -358,7 +358,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nNewAnimMode",
+          "nParam2",
           "EDI:4"
         ],
         [
@@ -1324,7 +1324,7 @@
       "dh": "b7b013b2",
       "paramStorage": [
         [
-          "pMessage",
+          "pCmd",
           "ECX:4"
         ]
       ]

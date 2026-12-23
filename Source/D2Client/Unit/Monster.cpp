@@ -470,20 +470,20 @@ static void sSpawnRandomAttachedMissile(::UNIT * pUnit) {
     void* nPosX;
     int32_t nErrLine;
     uint32_t sNextSeed = D2_SeedRoll(&pUnit->sSeed);
-    int nRandMissileIdx = sNextSeed % 5;
-    if (nRandMissileIdx >= 5) {
+    int nMissileIndex = sNextSeed % 5;
+    if (nMissileIndex >= 5) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x174);
       exit(-1);
     }
 
     UNIT_TYPE eUnitType = UnitGetType(pUnit);
-    eMissilesId nMissileId = gaRandomAttachedMissileIds[nRandMissileIdx];
+    eMissilesId nMissileId = gaRandomAttachedMissileIds[nMissileIndex];
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nRandMissileIdx = pUnit->pPath.pStaticPath->nPosY;
+      nMissileIndex = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
-      nRandMissileIdx = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
+      nMissileIndex = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
     } else {
-      nRandMissileIdx = 0;
+      nMissileIndex = 0;
     }
 
     eUnitType = UnitGetType(pUnit);
@@ -495,7 +495,7 @@ static void sSpawnRandomAttachedMissile(::UNIT * pUnit) {
       nErrLine = 0;
     }
 
-    ::UNIT* pMissileUnit = Missile::CastAttack(pUnit, nMissileId, nErrLine, nRandMissileIdx, SKILL_Attack, 1);
+    ::UNIT* pMissileUnit = Missile::CastAttack(pUnit, nMissileId, nErrLine, nMissileIndex, SKILL_Attack, 1);
     if (!pMissileUnit) {
       return;
     }
@@ -608,23 +608,23 @@ void __fastcall InitMonsterUnit(::UNIT * pUnit, ROOM * pRoom, int32_t nOverrideM
       return;
     }
 
-    const int nDifficulty = GAME::Game::GetDificulity();
-    if (nDifficulty >= NUM_DIFFICULTY_LEVELS) {
+    const int nDifficultyLevel = GAME::Game::GetDificulity();
+    if (nDifficultyLevel >= NUM_DIFFICULTY_LEVELS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f0);
       exit(-1);
     }
 
     D2Common::Stats::StatsEx::AllocStatListEx(pUnit, 0, nullptr, nullptr);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, pMonStatsTxt->aLevel[nDifficulty], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, pMonStatsTxt->aLevel[nDifficultyLevel], 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, 0x4b, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_damageresist, pMonStatsTxt->aResDm[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_magicresist, pMonStatsTxt->aResMa[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_fireresist, pMonStatsTxt->aResFi[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lightresist, pMonStatsTxt->aResLi[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_coldresist, pMonStatsTxt->aResCo[nDifficulty], 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_poisonresist, pMonStatsTxt->aResPo[nDifficulty], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_damageresist, pMonStatsTxt->aResDm[nDifficultyLevel], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_magicresist, pMonStatsTxt->aResMa[nDifficultyLevel], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_fireresist, pMonStatsTxt->aResFi[nDifficultyLevel], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lightresist, pMonStatsTxt->aResLi[nDifficultyLevel], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_coldresist, pMonStatsTxt->aResCo[nDifficultyLevel], 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_poisonresist, pMonStatsTxt->aResPo[nDifficultyLevel], 0);
     D2Common::Monsters::MONSTERS::ApplyDifficultyScaling(pUnit, GAME::Game::CheckExpansion(), GAME::Game::GetDificulity());
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, 0x6400, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, 0x6400, 0);
@@ -666,7 +666,7 @@ void __fastcall InitMonsterUnit(::UNIT * pUnit, ROOM * pRoom, int32_t nOverrideM
     InitLightMap(pUnit);
     pUnit->pSkillsList = D2Common::Skills::CreateSkillsList(nullptr);
     MonUnique::ApplyModifierEffects(pUnit);
-    D2DifficultyLevelsTxt* pDifficultyLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty);
+    D2DifficultyLevelsTxt* pDifficultyLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficultyLevel);
     const int nSkillBonus = pDifficultyLevels->MonsterSkillBonus;
     for (int i = 0; i < (int)(sizeof(pMonStatsTxt->aSkill) / sizeof(pMonStatsTxt->aSkill[0])); i++) {
       if (pMonStatsTxt->aSkill[i] >= 0 && pMonStatsTxt->aSkLvl[i] > 0) {

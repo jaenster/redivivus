@@ -3619,19 +3619,19 @@ void __fastcall D2GSPacketHandleTo0xAF(char * pBytes, uint32_t nSize) {
     }
 
     while (nRemaining > 0) {
-      const uint8_t nPacketId = *pPacket;
+      const uint8_t bCmd = *pPacket;
       int nPacketSize;
       if (!D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize(pPacket, nSize, &nPacketSize)) {
         return;
       }
 
       const uint16_t nLength = (uint16_t)nPacketSize;
-      if (nPacketId >= 0xaf) {
+      if (bCmd >= 0xaf) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1449);
         exit(-1);
       }
 
-      D2NET_CLIENT_D2GS_ServerToClient* pEntry = &NET_D2GS_CLIENT_INCOMING[nPacketId];
+      D2NET_CLIENT_D2GS_ServerToClient* pEntry = &NET_D2GS_CLIENT_INCOMING[bCmd];
       if (pEntry->nExpectedSize != -1 && (uint16_t)nPacketSize != pEntry->nExpectedSize) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
         exit(-1);
@@ -3641,7 +3641,7 @@ void __fastcall D2GSPacketHandleTo0xAF(char * pBytes, uint32_t nSize) {
         if (pEntry->fpIncomingHandlerUnit) {
           int32_t nUnitId;
           UNIT_TYPE eUnitType;
-          switch (nPacketId) {
+          switch (bCmd) {
             case 0x67: case 0x68: case 0x69: case 0x6a: case 0x6b: case 0x6c: case 0x6d:
               nUnitId = *(int32_t*)(pPacket + 1);
               eUnitType = UNIT_MONSTER;
@@ -3657,7 +3657,7 @@ void __fastcall D2GSPacketHandleTo0xAF(char * pBytes, uint32_t nSize) {
           }
         }
 
-        switch (nPacketId) {
+        switch (bCmd) {
           case 0x18: {
             D2SCmdPlayerCommonStatChangeBigDecodedStrc sDecoded;
             DecodeLifeManaRegenUpdate(pPacket, &sDecoded);
@@ -3694,7 +3694,7 @@ void __fastcall D2GSPacketHandleTo0xAF(char * pBytes, uint32_t nSize) {
       gnTotalPacketBytesProcessed += nLength;
       nRemaining -= nLength;
       pPacket += nLength;
-      gbyLastProcessedPacketId = nPacketId;
+      gbyLastProcessedPacketId = bCmd;
     }
 
     gnNetPacketZeroSizeCount++;
@@ -3730,30 +3730,30 @@ void __fastcall ProcessIncomingPacketBuffer(::UNIT * pUnit) {
     }
 
     for (nBufferIndex = 0; nBufferIndex < pServerCmd->nUsedBuffersCount; nBufferIndex++) {
-      uint8_t nPacketId;
+      uint8_t bCmd;
       pBytes = (uint8_t*)(pServerCmd->aBuffers + nD2PacketsClientBufferSize * nBufferIndex);
       nPacketSize = D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize((char*)pBytes, nD2PacketsClientBufferSize, (int*)nVariableSize);
       if (!nPacketSize) {
         return;
       }
 
-      nPacketId = *pBytes;
-      if (nPacketId >= 0xaf) {
+      bCmd = *pBytes;
+      if (bCmd >= 0xaf) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1531);
         exit(-1);
       }
 
-      D2NET_CLIENT_D2GS_ServerToClient* t2_r0 = &NET_D2GS_CLIENT_INCOMING[nPacketId];
-      if (t2_r0->nExpectedSize != -1 && (uint32_t)nVariableSize[0] != t2_r0->nExpectedSize) {
+      D2NET_CLIENT_D2GS_ServerToClient* pMsgStruct = &NET_D2GS_CLIENT_INCOMING[bCmd];
+      if (pMsgStruct->nExpectedSize != -1 && (uint32_t)nVariableSize[0] != pMsgStruct->nExpectedSize) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1534);
         exit(-1);
       }
-      if (!t2_r0->fpIncomingHandlerUnit) {
+      if (!pMsgStruct->fpIncomingHandlerUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1536);
         exit(-1);
       }
 
-      t2_r0->fpIncomingHandlerUnit(pUnit, (char*)pBytes);
+      pMsgStruct->fpIncomingHandlerUnit(pUnit, (char*)pBytes);
     }
 
     if (pServerCmd->nUsedBuffersCount) {

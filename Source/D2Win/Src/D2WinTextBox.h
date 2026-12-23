@@ -49,7 +49,7 @@ namespace D2Win::Src::D2WinTextBox {
 BOOL __fastcall ClearAllLines(::D2WinTextBox * pTextBox);
 int __fastcall SetLinePadding(::D2WinTextBox * pChild, int32_t nPadLeft, int32_t nPadding);
 // @sourcefile .\Src\D2WinTextBox.cpp
-void __fastcall ClearLineRow(::D2WinTextBox * pChild, int32_t nRow);
+void __fastcall ClearLineRow(::D2WinTextBox * pChild, int32_t nLineNum);
 int32_t __fastcall GetLineCount(::D2WinTextBox * pChild);
 int32_t __fastcall GetScrollPosition(::D2WinTextBox * pChild);
 int32_t __fastcall GetSelectedLine(::D2WinTextBox * pChild);
@@ -57,12 +57,12 @@ void __fastcall SetSelectedLine(::D2WinTextBox * pChild, int32_t nLineIndex);
 BOOL __fastcall ScrollToLine(::D2WinTextBox * pChild, int32_t nTargetLine);
 int32_t __fastcall GetVisibleLineCount(::D2WinTextBox * pChild);
 uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pChild);
-uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nRow, int32_t nColIndex);
+uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nLineNum, int32_t nColIndex);
 void __fastcall SetColumnCount(::D2WinTextBox * pChild, int32_t nColumnCount);
 void __fastcall SetColumnWidth(::D2WinTextBox * pChild, int32_t nColumnIndex, int32_t nColumnWidth);
 void __fastcall SetColumnAlignment(::D2WinTextBox * pChild, int32_t nColumnIndex, int32_t nAlignment);
 int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pChild);
-BOOL __fastcall SetLineColor(::D2WinTextBox * pChild, int32_t nRow, int32_t dwColor);
+BOOL __fastcall SetLineColor(::D2WinTextBox * pChild, int32_t nLineNum, int32_t dwColor);
 BOOL __fastcall Draw(::D2WinTextBox * pChild);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall Key(struct D2ControlMsg * pControlMsg);
@@ -90,7 +90,7 @@ void __fastcall SetTextFromAnsi(::D2WinTextBox * pChild, char * szText, int32_t 
 int __fastcall SetLineCellTextW(::D2WinTextBox * pChild, uint16_t * wszText, int32_t nRow, int32_t nCol);
 // Sets the active state of a text box and of its scrollbar (+0x90) via SetControlActive; halts (D2WinTextBox.cpp lines 800/801, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall SetActive(::D2WinTextBox * pTextBox, BOOL bActive);
+void __fastcall SetActive(::D2WinTextBox * pChild, BOOL bActive);
 // Body is only the halt at D2WinTextBox.cpp line 814.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall Unknown1();
@@ -99,7 +99,7 @@ void __stdcall Unknown1();
 int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pChild);
 // Returns GetStyle of the text box's scrollbar; halts (D2WinTextBox.cpp lines 1470/1471, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall GetScrollbarStyle(::D2WinTextBox * pTextBox);
+int __fastcall GetScrollbarStyle(::D2WinTextBox * pChild);
 BOOL __fastcall FormsFreeD2WinTextBox(::D2WinTextBox * pChild);
 // @sourcefile .\Src\D2WinTextBox.cpp
 BOOL __fastcall WordWrapAndSetText(::D2WinTextBox * pTextBox, uint16_t * wszText, int32_t nLineStyle, int32_t nAlignment);

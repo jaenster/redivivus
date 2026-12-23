@@ -417,7 +417,7 @@ void __stdcall SetBodyLoc(struct UNIT * pUnit, EINVBODYLOC eBodyLoc);
 struct D2SeedStrc * __stdcall GetItemSeed(struct UNIT * pUnit);
 void __stdcall ResetItemSeed(struct UNIT * pUnit);
 uint32_t __stdcall GetModSeed(struct UNIT * pUnit);
-void __stdcall SetModSeed(struct UNIT * pUnit, int32_t nModSeed);
+void __stdcall SetModSeed(struct UNIT * pItem, int32_t nModSeed);
 // Returns nQuality from D2UnitDataItemStrc. Returns 2 (NORMAL) if unit is null, not an item, or has no item data. Thirty-seven bytes reading the unit from [EBP+8] and touching EAX only, so it preserves ECX; CalculateTransactionCost_Impl carries a magic-or-better flag there across this call.
 int __stdcall GetItemQuality(struct UNIT * pUnit);
 void __stdcall SetItemQuality(struct UNIT * pUnit, eD2ItemQuality eItemQuality);
@@ -452,12 +452,12 @@ void __stdcall SetItemDataEarLevel(struct UNIT * pUnit, uint8_t nEarLevel);
 uint8_t __stdcall GetItemDataVariant(struct UNIT * pUnit);
 void __stdcall SetItemDataVariant(struct UNIT * pUnit, BYTE bVariant);
 int32_t __stdcall IsQuiver(int32_t nItemType);
-uint32_t __stdcall GetItemsTxtCode(struct UNIT * pUnit);
-int32_t __stdcall GetItemsTxtAlternateGfxIfExists(struct UNIT * pUnit);
-uint8_t __stdcall GetItemsTxtComponent(struct UNIT * pUnit);
+uint32_t __stdcall GetItemsTxtCode(struct UNIT * pItem);
+int32_t __stdcall GetItemsTxtAlternateGfxIfExists(struct UNIT * pItem);
+uint8_t __stdcall GetItemsTxtComponent(struct UNIT * pItem);
 void __stdcall GetItemsTxtWidthAndHeight(struct UNIT * pUnit, char * pWidth, char * pHeight, char * szSourceFile, int32_t dwUnused2);
 eD2ItemTypes __stdcall GetType(uint32_t nItemClassId);
-uint8_t __stdcall GetItemsTxtLevel(struct UNIT * pUnit);
+uint8_t __stdcall GetItemsTxtLevel(struct UNIT * pItem);
 uint32_t __stdcall CheckFlag(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2);
 void __stdcall SetServerSideFlag(uint32_t * bFlagsByte, uint32_t nFlagMask, int32_t bSet);
 BOOL __stdcall ItemTypesCheckIfTypeIsThrowable(int32_t nItemType);
@@ -466,24 +466,24 @@ uint32_t __stdcall GetItemsTxtMissileType(struct UNIT * pUnit);
 BOOL __stdcall IsTwoHanded(struct UNIT * pUnit);
 // Returns bStackable from D2ItemsTxt for the given item unit. Halts if ItemsTxt lookup fails.
 BOOL __stdcall IsStackable(struct UNIT * pUnit);
-BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
+BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall IsUseable(struct UNIT * pUnit);
-int32_t __stdcall IsUnique(struct UNIT * pUnit);
-int32_t __stdcall IsQuestItem(struct UNIT * pUnit);
+int32_t __stdcall IsUnique(struct UNIT * pItem);
+int32_t __stdcall IsQuestItem(struct UNIT * pItem);
 // Returns max stack size (base from ItemsTxt + stat bonus), capped at 511. Halts if unit is null or not an item.
 int __stdcall GetMaxStack(struct UNIT * pItem);
-int32_t __stdcall GetItemsTxtSpawnStack(struct UNIT * pUnit);
-int32_t __stdcall GetItemsTxtMinStack(struct UNIT * pUnit);
-uint8_t __stdcall GetItemsTxtQntWarning(struct UNIT * pUnit);
+int32_t __stdcall GetItemsTxtSpawnStack(struct UNIT * pItem);
+int32_t __stdcall GetItemsTxtMinStack(struct UNIT * pItem);
+uint8_t __stdcall GetItemsTxtQntWarning(struct UNIT * pItem);
 int16_t __stdcall GetItemsTxtStrBonus(struct UNIT * pUnit);
 int16_t __stdcall GetItemsTxtDexBonus(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall GetItemsTxtHasInv(struct UNIT * pUnit);
 uint32_t __stdcall CheckIfItemHasDurability(struct UNIT * pUnit);
-uint8_t __stdcall GetSocketsCount(struct UNIT * pUnit);
+uint8_t __stdcall GetSocketsCount(struct UNIT * pItem);
 // Returns the full 32-bit gem/rune apply type: 00629a79 tail-calls 00629a00 and returns its EAX unchanged. Typed bool, the decompiler split EAX into a byte plus a phantom upper-24-bit local, and callers composed the index from an unassigned value.
-uint32_t __stdcall GetItemsTxtGemApplyType(struct UNIT * pUnit);
+uint32_t __stdcall GetItemsTxtGemApplyType(struct UNIT * pItem);
 uint32_t __stdcall ItemTypesCheckEquivalence(uint32_t nItemClassId, eD2ItemTypes eItemType);
 uint32_t __stdcall CheckItemTypeEquivalence(eD2ItemTypes eItemType1, eD2ItemTypes eItemType2);
 // @blizzard ITEMSIsA
@@ -491,18 +491,18 @@ uint32_t __stdcall ITEMSIsA(struct UNIT * pUnit, eD2ItemTypes eItemType);
 uint32_t __stdcall GetBitFieldAnd0x01(uint32_t nItemClassId);
 uint32_t __stdcall GetBitFieldAnd0x02(uint32_t nItemClassId);
 // Returns dwFileIndex (offset 0x28) from D2UnitDataItemStrc. Halts if unit is null, not an item, or has no item data.
-int __stdcall GetItemDataFileIndex(struct UNIT * pUnit);
-void __stdcall SetItemDataFileIndex(struct UNIT * pUnit, DWORD dwFileIndex);
-void __stdcall SetItemDataPlayerGUID(struct UNIT * pUnit, int32_t nPlayerGUID);
-int32_t __stdcall GetItemDataPlayerGUID(struct UNIT * pUnit);
+int __stdcall GetItemDataFileIndex(struct UNIT * pItem);
+void __stdcall SetItemDataFileIndex(struct UNIT * pItem, DWORD dwFileIndex);
+void __stdcall SetItemDataPlayerGUID(struct UNIT * pItem, int32_t nPlayerGUID);
+int32_t __stdcall GetItemDataPlayerGUID(struct UNIT * pItem);
 uint16_t __stdcall GetWeaponAnimClass(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-int32_t __stdcall CheckItemsTxtTransmogrify(struct UNIT * pUnit);
+int32_t __stdcall CheckItemsTxtTransmogrify(struct UNIT * pItem);
 // Returns 1 when the unit is an item whose quality is Magic or better (quality in [4,9]), 0 otherwise.
 // Returns a FULL 32-bit value: the only two paths are MOV EAX,0x1 at 0062a113 and XOR EAX,EAX at 0062a11c.
 int32_t __stdcall CheckItemDataItemQualityIsMagicOrBetter(struct UNIT * pUnit);
 BOOL __stdcall CheckItemDataD2ItemFlagMonster(struct UNIT * pUnit);
-int32_t __stdcall BarbarianCheckItemDataB1or2HandedIsTrue(struct UNIT * pUnit, struct UNIT * pItem);
+int32_t __stdcall BarbarianCheckItemDataB1or2HandedIsTrue(struct UNIT * pPlayer, struct UNIT * pItem);
 BOOL __stdcall CheckItemQuantity(struct UNIT * pUnit);
 BOOL __stdcall Unknown1(struct UNIT * pUnit, struct UNIT * pItem);
 // Returns a bitmask of which set-item slots (by setIndex) the player has equipped from the same set as pItem. Iterates all equipped/body-loc items; for each set-quality, non-disabled, non-broken item from the same set, sets bit (1 &lt;&lt; setIndex). Returns 0 if pItem is not a set item or unit has no inventory.
@@ -515,9 +515,9 @@ int32_t __stdcall PlayerGetUnidentifiedItemsCount(struct UNIT * pUnit);
 int32_t __stdcall GetBonusLifeBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
 int32_t __stdcall GetBonusManaBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
 uint16_t __stdcall GetItemDataItemVersion(struct UNIT * pControlUnit);
-void __stdcall SetItemDataItemVersion(struct UNIT * pUnit, int16_t wItemVersion);
-// Calculates frames-per-attack for a weapon held by pUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
-int __stdcall CalcWeaponAttackSpeed(struct UNIT * pUnit, struct UNIT * pItem);
+void __stdcall SetItemDataItemVersion(struct UNIT * pItem, int16_t wItemVersion);
+// Calculates frames-per-attack for a weapon held by pControlUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
+int __stdcall CalcWeaponAttackSpeed(struct UNIT * pControlUnit, struct UNIT * pItem);
 // Checks whether all charged-skill stats (stat 0xCC) on pItem are at full charges. Returns true if the item has at least one charged stat and all are fully charged. Optionally writes a 4-byte result struct to pOutFullyCharged: byte[0]=hasChargedSkills, byte[1..3]=false if any charge is depleted.
 BOOL __stdcall CheckChargedSkillFullyCharged(struct UNIT * pItem, BOOL * pOutFullyCharged);
 uint32_t __stdcall GetItemDataD2ItemFlagIsEthereal(struct UNIT * pUnit);
@@ -530,7 +530,7 @@ uint32_t __stdcall GetRequiredLevel(struct UNIT * pUnit, struct UNIT * pUnit2);
 int32_t __stdcall GetTxtItemTypesThrowable(struct UNIT * pUnit);
 int32_t __stdcall GetTxtItemTypesBeltable(struct UNIT * pUnit);
 // Returns the spell-icon index for a scroll or book item (used for skill-icon display). For scrolls/books reads the icon byte from the Books.txt entry indexed by wMagicSuffix[0]; for other item types returns bSpellIcon from Items.txt. Returns -1 when BooksGetLine fails (0062bbb3). Halts on null or non-item unit.
-int __stdcall GetSpellIcon(struct UNIT * pUnit);
+int __stdcall GetSpellIcon(struct UNIT * pItem);
 int32_t __stdcall GetTxtItemTypesStaffmods(struct UNIT * pUnit);
 uint8_t __stdcall GetMaxSockCount(struct UNIT * pUnit);
 // Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEMFLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
@@ -589,8 +589,8 @@ uint8_t __stdcall GetItemDataExchangePage(struct UNIT * pUnit);
 int32_t __stdcall GetAmmoTypeFromItemType(int32_t nItemType);
 BOOL __stdcall IsAutostack(int32_t nItemType);
 int32_t __stdcall GetItemsTxtWClass(struct UNIT * pUnit);
-int32_t __stdcall GetItemsTxtDw2HandedWClass(struct UNIT * pUnit);
-int32_t __stdcall IItemGetItemsTxtNormCode(struct UNIT * pUnit);
+int32_t __stdcall GetItemsTxtDw2HandedWClass(struct UNIT * pItem);
+int32_t __stdcall IItemGetItemsTxtNormCode(struct UNIT * pItem);
 uint8_t __stdcall GetItemsTxtRangeAdder(struct UNIT * pUnit);
 BOOL __stdcall ConfirmWClass(uint32_t nClassId, int32_t dwWClass);
 BOOL __stdcall HasWeaponClass(struct UNIT * pUnit, int32_t dwWClass);
@@ -605,8 +605,8 @@ void __fastcall AddStatCostsToPrices(struct UNIT * pItem, int * pnSellPrice, int
 int32_t __stdcall ItemsGetMaxStack(uint32_t nItemClassId);
 int32_t __stdcall GetSpawnStack(uint32_t nItemClassId);
 int32_t __stdcall GetMinStack(uint32_t nItemClassId);
-uint32_t __stdcall GetBitFieldAnd0x08(struct UNIT * pUnit);
-uint8_t __stdcall GetItemsTxtDurWarning(struct UNIT * pUnit);
+uint32_t __stdcall GetBitFieldAnd0x08(struct UNIT * pItem);
+uint8_t __stdcall GetItemsTxtDurWarning(struct UNIT * pItem);
 BOOL __stdcall GetHavInv(uint32_t nItemClassId);
 uint8_t __stdcall GetGemSockets(uint32_t nItemClassId);
 uint32_t __stdcall GetGemApplyType(uint32_t nItemClassId);
@@ -616,11 +616,11 @@ void __stdcall GetUnknown1(struct UNIT * pUnit, int * pnRealmData0, int * pnReal
 void __stdcall SetUnknown1(struct UNIT * pUnit, int32_t nRealmData0, int32_t nRealmData1);
 BOOL __stdcall CheckIfHasClass(uint32_t nItemClassId);
 BOOL __stdcall CheckTransmogrify(uint32_t nItemClassId);
-uint8_t __stdcall GetItemsTxtHitClass(struct UNIT * pUnit);
+uint8_t __stdcall GetItemsTxtHitClass(struct UNIT * pItem);
 // Static in Items.cpp (codegen-chosen: VC8 gives it its own register convention there).
 static void __stdcall WriteClampedValueToBitBuffer(struct D2BitBufferStrc * pBitBuffer, uint32_t nValue, int32_t nBits);
 uint32_t __stdcall CheckIfUpgradeable(uint32_t nItemClassId);
-uint32_t __stdcall CheckAndGetClass(struct UNIT * pUnit);
+uint32_t __stdcall CheckAndGetClass(struct UNIT * pItem);
 // Computes the effective required character level to use an item (pUnit), optionally relative to a player (pUnit2) for class-specific affix requirements. Takes the max over: the item-quality contribution (magic prefix/suffix/automagic, set/unique/crafted lvlReq, rare affix level requirements using classlevelreq when the affix is class-restricted and matches the player class), the base Items.txt level requirement, the requirements of all socketed/contained items (recursive), the reqlevel of any +skill stats on the item (stat 0x6b) and +skilltab stats (stat 0x61, +6 unless the tab matches the player's class), plus the item_levelreq stat bonus. Returns the clamped (>=0) result. __fastcall, recursive over inventory contents.
 uint32_t __fastcall CalcRequiredLevel(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Sets the socket count on an item, clamping to [1, min(6, itemArea, GetMaxSockCount)]. Only acts on UNIT_ITEM with nonzero grid area (width*height). Sets ITEMFLAG_SOCKETED on item flags and writes UNITSTAT_item_numsockets via SetUnitStat.

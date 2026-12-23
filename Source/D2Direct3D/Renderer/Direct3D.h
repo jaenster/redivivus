@@ -1293,12 +1293,12 @@ void __fastcall DrawString(int nPosX, int nPosY, char * szFormat, va_list va);
 void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int nPosX, int nPosY);
 int __fastcall InitFontSystem(int nBaseOffset);
 BOOL __stdcall IsShadowBlendingEnabled();
-void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, int nDrawMode);
-void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, DWORD dwColor, BYTE nAlpha);
+void __fastcall DrawSolidRectEx(int nXStart, int nY1, int nXEnd, int nY2, BYTE dwColor, int nDrawMode);
+void __fastcall DrawSolidRectAlpha(int nXStart, int nY1, int nXEnd, int nY2, DWORD dwColor, BYTE nAlpha);
 void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, BYTE nAlpha);
 void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex);
-void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex);
-void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex);
+void __fastcall DrawRectEx(RECT * prc, DWORD nPaletteIndex);
+void __fastcall DrawSolidRect(RECT * prc, BYTE nPaletteIndex);
 void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex);
 void __fastcall ClearScreen(BOOL bPartial);
 // Initializes perspective rendering system. Builds 3x6 vertex grid at 0x00971630 with texture coordinates for ground tile cache. Transforms coordinate lookup table at 0x0074c110 (shifts all entries left 16 bits for fixed-point math). Sets up identity matrices and default vertex colors.

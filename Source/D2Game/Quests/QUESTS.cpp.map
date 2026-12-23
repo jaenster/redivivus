@@ -256,7 +256,7 @@
           "EDX:4"
         ],
         [
-          "nQuestNoInternal",
+          "nQuest",
           "Stack[0x4]:4"
         ]
       ]
@@ -1396,7 +1396,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ],
         [

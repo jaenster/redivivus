@@ -172,7 +172,7 @@ int32_t __stdcall GetWeightedDistancePacked(uint32_t nPackedPos1, uint32_t nPack
 
 // Given a triplet of candidate directions (from GetPathDirectionTriplet), checks each against collision and returns the first non-blocked direction. Used by path smoothing and movement.
 // 1.14d mac: 001815fb
-static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint, int * pnDirTriplet, int * pnChosenDir, D2PathTypeArg * pPathTypeArg) {
+static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint, int * pnTestDir, int * pnChosenDir, D2PathTypeArg * pPathTypeArg) {
     if (!(Units::GetTypeInline(pPathTypeArg->ptPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pPathTypeArg->ptPath->hUnit) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
       exit(-1);
@@ -181,29 +181,29 @@ static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint
     ROOM* pRoom = pPathTypeArg->hRoomStart;
     const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
     const int nCollisionMask = pPathTypeArg->nCollisionMask;
-    const int nX0 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[0]].x);
-    const int nY0 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[0]].y);
+    const int nX0 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnTestDir[0]].x);
+    const int nY0 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnTestDir[0]].y);
     if (!Collision::CheckCollisionBlockPlayerType(pRoom, nX0, nY0, nCollisionPattern, nCollisionMask)) {
-      *pnChosenDir = pnDirTriplet[0];
+      *pnChosenDir = pnTestDir[0];
       return 1;
     }
 
-    const int nX1 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[1]].x);
-    const int nY1 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[1]].y);
+    const int nX1 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnTestDir[1]].x);
+    const int nY1 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnTestDir[1]].y);
     if (!Collision::CheckCollisionBlockPlayerType(pRoom, nX1, nY1, nCollisionPattern, nCollisionMask)) {
-      *pnChosenDir = pnDirTriplet[1];
+      *pnChosenDir = pnTestDir[1];
       return 1;
     }
 
-    if (pnDirTriplet[2] == 0xff) {
+    if (pnTestDir[2] == 0xff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c);
       exit(-1);
     }
 
-    const int nX2 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[2]].x);
-    const int nY2 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[2]].y);
+    const int nX2 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnTestDir[2]].x);
+    const int nY2 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnTestDir[2]].y);
     if (!Collision::CheckCollisionBlockPlayerType(pRoom, nX2, nY2, nCollisionPattern, nCollisionMask)) {
-      *pnChosenDir = pnDirTriplet[2];
+      *pnChosenDir = pnTestDir[2];
       return 1;
     }
 
@@ -387,44 +387,44 @@ static BOOL __stdcall sRaycastBresenhamLine(D2PathPointStrc tStartCoord, D2PathP
 
 // Checks if a target position is reachable from a unit's current dynamic path position. Validates unit type (player/monster), handles zero-velocity case, and performs a Bresenham line collision check.
 // 1.14d mac: 001819a2
-static BOOL sCheckTargetReachable(D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
+static BOOL sCheckTargetReachable(D2PathPointStrc * pGameCoord, D2DynamicPathStrc * pPath) {
     D2PathPointStrc tPoint;
-    if (!(Units::GetTypeInline(pDynamicPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->hUnit) == UNIT_MONSTER)) {
+    if (!(Units::GetTypeInline(pPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pPath->hUnit) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x144);
       exit(-1);
     }
 
-    if (pDynamicPath->eType == PATHTYPE_MISSILE) {
+    if (pPath->eType == PATHTYPE_MISSILE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x145);
       exit(-1);
     }
 
-    if (!pTargetPos->nX) {
+    if (!pGameCoord->nX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x146);
       exit(-1);
     }
 
-    if (!pTargetPos->nY) {
+    if (!pGameCoord->nY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x147);
       exit(-1);
     }
 
-    if (!pDynamicPath->dwVelocity) {
-      pTargetPos->nX = pDynamicPath->Coords.tSubtile.nPosX;
-      pTargetPos->nY = pDynamicPath->Coords.tSubtile.nPosY;
+    if (!pPath->dwVelocity) {
+      pGameCoord->nX = pPath->Coords.tSubtile.nPosX;
+      pGameCoord->nY = pPath->Coords.tSubtile.nPosY;
       return 0;
     }
 
-    PATH::Path::DrlgPathAdvanceAlongPathPoints(pDynamicPath, 1, 1);
-    if (!pDynamicPath->dwVelocity) {
-      pTargetPos->nX = pDynamicPath->Coords.tSubtile.nPosX;
-      pTargetPos->nY = pDynamicPath->Coords.tSubtile.nPosY;
+    PATH::Path::DrlgPathAdvanceAlongPathPoints(pPath, 1, 1);
+    if (!pPath->dwVelocity) {
+      pGameCoord->nX = pPath->Coords.tSubtile.nPosX;
+      pGameCoord->nY = pPath->Coords.tSubtile.nPosY;
       return 0;
     }
 
-    tPoint.nX = pDynamicPath->Coords.tSubtile.nPosX;
-    tPoint.nY = pDynamicPath->Coords.tSubtile.nPosY;
-    return sRaycastBresenhamLine(tPoint, pTargetPos, pDynamicPath);
+    tPoint.nX = pPath->Coords.tSubtile.nPosX;
+    tPoint.nY = pPath->Coords.tSubtile.nPosY;
+    return sRaycastBresenhamLine(tPoint, pGameCoord, pPath);
 }
 
 // Smooths a path by iterating through waypoints, choosing the best non-blocked direction at each step using direction triplets and collision checks. Builds a refined path with fewer unnecessary turns. Returns the waypoint count, which it also stores into pDynamicPath->dwPathPoints - the tail is MOV [ECX+0x28],EAX at 00679c71, so the count is live in EAX at the RET. FindPathToward tail-returns it for the nDirOffset case; typing this void made that caller return an uninitialised local, which reached CalcPath as a waypoint count of ~2e9 and indexed PathPoints[] off the end.

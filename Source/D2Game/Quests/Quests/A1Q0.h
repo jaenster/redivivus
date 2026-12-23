@@ -26,7 +26,7 @@ namespace D2Game::Quests::QUESTS::A1Q0 {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // Q00_Callback_11 (QUEST_SpokeToWarriv, state-handler slot 0x0b). On a dialog/gossip event from Warriv (NPC class 0x9b) with msg index 0 or 1, marks the "spoke to Warriv" flag SET. Sets QUESTSTATE_Completed on QUEST_SpokeToWarriv (used here as a one-shot "already greeted" bit, not a real player-quest completion). Pseudo-quest: Act 1 intro greeting, no reward/journal.
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // Q00_Callback_00 (QUEST_SpokeToWarriv, state-handler slot 0x00). NPC-interact handler for Warriv (target class 0x9b). If the "spoke to Warriv" flag is NOT yet set, queues Warriv's first-greeting gossip line (Paladin gets a unique line, msg id 1; everyone else id 0). Reads but does not write quest state.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // StatusFilter (QUEST_SpokeToWarriv). Always returns false — this pseudo-quest has no status/journal entry to display. Stub.

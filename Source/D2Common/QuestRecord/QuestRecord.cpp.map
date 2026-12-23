@@ -249,7 +249,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nSize",
+          "wBufSize",
           "Stack[0xc]:2"
         ],
         [
@@ -292,7 +292,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nLength",
+          "wBufSize",
           "Stack[0xc]:2"
         ],
         [

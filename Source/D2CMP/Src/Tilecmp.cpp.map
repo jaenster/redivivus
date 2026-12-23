@@ -50,7 +50,7 @@
       "dh": "2e56ebdc",
       "paramStorage": [
         [
-          "pTileNode",
+          "pComp",
           "ESI:4"
         ]
       ]
@@ -104,7 +104,7 @@
       "dh": "7b5d5ff0",
       "paramStorage": [
         [
-          "pTileSet",
+          "pTile",
           "EBX:4"
         ]
       ]
@@ -305,7 +305,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pTilePixels",
+          "pImage",
           "Stack[0x8]:4"
         ],
         [
@@ -465,7 +465,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nDT1Data",
+          "pImage",
           "Stack[0x8]:4"
         ]
       ]
@@ -711,11 +711,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "ppDstBuffer",
+          "ppData",
           "Stack[0x8]:4"
         ],
         [
-          "pSizeOut",
+          "pnSize",
           "Stack[0xc]:4"
         ]
       ]

@@ -496,13 +496,13 @@ void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int32_t nPosX, i
 BOOL __stdcall AreBlendedShadowsEnabled();
 void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, int32_t nDrawMode);
 // Draws a solid rectangle with alpha blending transparency
-void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, DWORD dwColor, BYTE nAlpha);
+void __fastcall DrawSolidRectAlpha(int nXStart, int nY1, int nXEnd, int nY2, DWORD dwColor, BYTE nAlpha);
 // DirectDraw renderer internal helpers for sprite visibility testing, clip rect computation, debug font rendering, shadow quality query, pixel/line drawing primitives, and smacker video frame blitting.
 void __fastcall DrawPixel(int32_t nX, int32_t nY, BYTE nPaletteIndex);
 void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, BYTE nAlpha);
 void __fastcall DrawRect(RECT * pRect, BYTE nColor);
 void __fastcall DrawRectEx(RECT * pRect, BYTE nColor);
-void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex);
+void __fastcall DrawSolidRect(RECT * prc, BYTE nPaletteIndex);
 void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex);
 void __fastcall ClearScreen(BOOL bPartial);
 BOOL __fastcall DrawShadowTile(struct D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, int32_t nDrawMode, int32_t nScreenPanels);

@@ -5512,79 +5512,79 @@ void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel) {
 }
 
 // 1.14d mac: 000f4df0
-DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DWORD bAdjustMouse) {
+DWORD __fastcall SetUIFlag(eD2UIvars nUIId, eD2UIvarsSetType nUIState, DWORD bAdjustMouse) {
     int nValue;
-    if (eUI >= 0x26) {
+    if (nUIId >= 0x26) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fb);
       exit(-1);
     }
-    if (neD2UIvarsSetType > UI_TOGGLE) {
+    if (nUIState > UI_TOGGLE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fc);
       exit(-1);
     }
 
     int bWasShown;
-    bWasShown = (&Draw::GFX_bShowUIFlag.Game)[eUI];
+    bWasShown = (&Draw::GFX_bShowUIFlag.Game)[nUIId];
     BOOL bIsExpansion;
     bIsExpansion = Fog::D2CheckExpansionGame();
-    if ((!bIsExpansion || (bIsExpansion = GAME::Game::CheckExpansion() , !bIsExpansion)) && (eUI == UI_HIREICONS || eUI == UI_MERCINV || eUI == UI_RECIPESCROLL)) {
+    if ((!bIsExpansion || (bIsExpansion = GAME::Game::CheckExpansion() , !bIsExpansion)) && (nUIId == UI_HIREICONS || nUIId == UI_MERCINV || nUIId == UI_RECIPESCROLL)) {
       return 0;
     }
 
     uint32_t eOverlayMode;
-    eOverlayMode = sHandleKeyInputAndDismiss(neD2UIvarsSetType, eUI);
+    eOverlayMode = sHandleKeyInputAndDismiss(nUIState, nUIId);
     if (!eOverlayMode) {
       return 0;
     }
 
     ::UNIT* pUnit;
     pUnit = UNIT::Player::GetPlayerUnitUI();
-    switch (neD2UIvarsSetType) {
+    switch (nUIState) {
       case UI_SET:
         {
           if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (nValue = UNIT::CUnit::IsActive(pUnit) , !nValue)) {
-            (&Draw::GFX_bShowUIFlag.Game)[eUI] = 1;
+            (&Draw::GFX_bShowUIFlag.Game)[nUIId] = 1;
           }
 
           break;
         }
       case UI_RESET:
         {
-          (&Draw::GFX_bShowUIFlag.Game)[eUI] = 0;
+          (&Draw::GFX_bShowUIFlag.Game)[nUIId] = 0;
           break;
         }
       case UI_TOGGLE:
         {
           if (pUnit) {
             if (UnitGetType(pUnit) == UNIT_PLAYER && (nValue = UNIT::CUnit::IsActive(pUnit) , !nValue)) {
-              (&Draw::GFX_bShowUIFlag.Game)[eUI] = (uint32_t)!(&Draw::GFX_bShowUIFlag.Game)[eUI];
-            } else if (eUI == UI_CHATBOX) {
+              (&Draw::GFX_bShowUIFlag.Game)[nUIId] = (uint32_t)!(&Draw::GFX_bShowUIFlag.Game)[nUIId];
+            } else if (nUIId == UI_CHATBOX) {
               Draw::GFX_bShowUIFlag.ChatInput = (BOOL)!Draw::GFX_bShowUIFlag.ChatInput;
             }
           } else {
-            (&Draw::GFX_bShowUIFlag.Game)[eUI] = (uint32_t)!(&Draw::GFX_bShowUIFlag.Game)[eUI];
+            (&Draw::GFX_bShowUIFlag.Game)[nUIId] = (uint32_t)!(&Draw::GFX_bShowUIFlag.Game)[nUIId];
           }
 
           break;
         }
     }
 
-    nValue = (&Draw::GFX_bShowUIFlag.Game)[eUI];
+    nValue = (&Draw::GFX_bShowUIFlag.Game)[nUIId];
     if (!bWasShown) {
       if (nValue) {
-        SetUiFlagInit(eUI);
-        if (eUI == UI_CHATBOX) {
+        SetUiFlagInit(nUIId);
+        if (nUIId == UI_CHATBOX) {
           Chat::ClearInput();
         }
       }
     } else if (!nValue) {
-      UnregisterHandlersForPanel(eUI);
+      UnregisterHandlersForPanel(nUIId);
     }
 
     bWasShown = Cursor::GetMouseX();
     int y;
     y = Cursor::GetMouseY();
-    switch (eUI) {
+    switch (nUIId) {
       case UI_ANVIL:
         if (!nValue) {
           Path::TypeOfUiOverlayOverWorld(0);

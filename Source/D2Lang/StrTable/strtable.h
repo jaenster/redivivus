@@ -64,8 +64,8 @@ void __stdcall StringTableFreeStringTables();
 int32_t __stdcall GetLanguageCode();
 uint32_t __stdcall GetRegistryLanguage();
 void __stdcall TablesGetLangAbbreviation(char * szOutAbbrev, int32_t nFormat);
-void __stdcall FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLen);
-void __stdcall FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32_t nMaxLen);
+void __stdcall FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLength);
+void __stdcall FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32_t nMaxLength);
 // @sourcefile .\StrTable\strtable.cpp
 int __fastcall TablesLoadStrings(struct D2PoolManagerStrc * pPoolManager, char * szText, int32_t isXpac);
 // Module-private: no other module references these
@@ -80,10 +80,10 @@ uint16_t * __fastcall GetTranslatedString(uint8_t * pbKey);
 void InitCRC(uint16_t * pwCRC);
 void UpdateCRC(uint16_t * pwCRC, uint8_t byData);
 uint16_t __fastcall Unknown1(uint16_t wValue);
-void __stdcall CalcCRC(uint16_t * pwCRC, uint8_t * pBuffer, uint32_t nOffset, uint32_t nEndOffset);
+void __stdcall CalcCRC(uint16_t * pwCRC, uint8_t * pBuffer, uint32_t dwIndexStart, uint32_t dwIndexEnd);
 void __fastcall NormalizeLanguageCode(char * szText);
 uint32_t __fastcall GetLanguageId(char * szText);
-void __stdcall FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLen);
+void __stdcall FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLength);
 #endif // D2_MODULE_D2Lang
 // 4 internal functions (defined in .cpp)
 

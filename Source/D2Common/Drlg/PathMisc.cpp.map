@@ -175,7 +175,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pnDirTriplet",
+          "pnTestDir",
           "Stack[0x8]:4"
         ],
         [
@@ -300,11 +300,11 @@
       "dh": "adb7f43b",
       "paramStorage": [
         [
-          "pTargetPos",
+          "pGameCoord",
           "EDI:4"
         ],
         [
-          "pDynamicPath",
+          "pPath",
           "ESI:4"
         ]
       ]

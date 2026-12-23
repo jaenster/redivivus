@@ -121,30 +121,30 @@ void __fastcall RemapFramePaletteIndices(DC6Block * pFrame, BYTE * pPaletteRemap
 }
 
 // Convert a DC6 sprite from RGB pixel data to palette-indexed RLE format using a caller-supplied colour-mapping callback
-void __fastcall ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, pfnRGBToPaletteIndex pfnPaletteRemap, uint32_t dwColorKey) {
+void __fastcall ConvertDCCWithPaletteRemap(DC6 * pSrc, DC6 * pDCCDest, pfnRGBToPaletteIndex pfnPaletteRemap, uint32_t dwColorKey) {
     // The colour key is a packed RGB triple, compared byte by byte.
     const uint8_t* pKeyRGB = (const uint8_t*)&dwColorKey;
-    if (!(pDCC->dwFlags & CELFILE_24BIT)) {
+    if (!(pSrc->dwFlags & CELFILE_24BIT)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
     }
 
-    for (uint32_t nFrameIndex = 0; nFrameIndex < (uint32_t)(pDCC->nDirections * pDCC->nFrames); ++nFrameIndex) {
-      uint32_t nPixelCount = pDCC->pBlocks[nFrameIndex]->nHeight * pDCC->pBlocks[nFrameIndex]->nWidth;
+    for (uint32_t nFrameIndex = 0; nFrameIndex < (uint32_t)(pSrc->nDirections * pSrc->nFrames); ++nFrameIndex) {
+      uint32_t nPixelCount = pSrc->pBlocks[nFrameIndex]->nHeight * pSrc->pBlocks[nFrameIndex]->nWidth;
       uint8_t* pIndexedBuf = (uint8_t*)D2_ALLOC_AT(nPixelCount, ".\\SRC\\FastCmp.cpp", 0xd4);
-      uint8_t* pSrcPixel = (uint8_t*)pDCC->pBlocks[nFrameIndex]->data;
+      uint8_t* pSrcPixel = (uint8_t*)pSrc->pBlocks[nFrameIndex]->data;
       uint8_t* pIndexOut = pIndexedBuf;
       for (uint32_t nPixelIndex = 0; nPixelIndex < nPixelCount; ++nPixelIndex) {
         if (pSrcPixel[0] == pKeyRGB[0] && pSrcPixel[1] == pKeyRGB[1] && pSrcPixel[2] == pKeyRGB[2]) {
           *pIndexOut++ = 0;
         } else {
-          uint8_t nPaletteIndex = pfnPaletteRemap(pSrcPixel[0], pSrcPixel[1], pSrcPixel[2]);
-          if (!nPaletteIndex) {
+          uint8_t bTemp = pfnPaletteRemap(pSrcPixel[0], pSrcPixel[1], pSrcPixel[2]);
+          if (!bTemp) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
             exit(-1);
           }
 
-          *pIndexOut++ = nPaletteIndex;
+          *pIndexOut++ = bTemp;
         }
 
         pSrcPixel += 3;
@@ -152,14 +152,14 @@ void __fastcall ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, pfnRGBToP
 
       uint8_t* pCompressedData;
       uint32_t nCompressedSize;
-      sCompressToRLE(pIndexedBuf, pDCC->pBlocks[nFrameIndex]->nWidth, pDCC->pBlocks[nFrameIndex]->nHeight, pDCC->pBlocks[nFrameIndex]->nFlip, &pCompressedData, &nCompressedSize);
+      sCompressToRLE(pIndexedBuf, pSrc->pBlocks[nFrameIndex]->nWidth, pSrc->pBlocks[nFrameIndex]->nHeight, pSrc->pBlocks[nFrameIndex]->nFlip, &pCompressedData, &nCompressedSize);
       D2_FREE_AT(pIndexedBuf, ".\\SRC\\FastCmp.cpp", 0xf0);
       DC6Block* pNewFrame = (DC6Block*)D2_ALLOC_AT(nCompressedSize + sizeof(DC6Block) + 3, ".\\SRC\\FastCmp.cpp", 0xf2);
-      pNewFrame->nFlip = pDCC->pBlocks[nFrameIndex]->nFlip;
-      pNewFrame->nWidth = pDCC->pBlocks[nFrameIndex]->nWidth;
-      pNewFrame->nHeight = pDCC->pBlocks[nFrameIndex]->nHeight;
-      pNewFrame->nOffsetX = pDCC->pBlocks[nFrameIndex]->nOffsetX;
-      pNewFrame->nOffsetY = pDCC->pBlocks[nFrameIndex]->nOffsetY;
+      pNewFrame->nFlip = pSrc->pBlocks[nFrameIndex]->nFlip;
+      pNewFrame->nWidth = pSrc->pBlocks[nFrameIndex]->nWidth;
+      pNewFrame->nHeight = pSrc->pBlocks[nFrameIndex]->nHeight;
+      pNewFrame->nOffsetX = pSrc->pBlocks[nFrameIndex]->nOffsetX;
+      pNewFrame->nOffsetY = pSrc->pBlocks[nFrameIndex]->nOffsetY;
       pNewFrame->nAllocSize = 0;
       pNewFrame->nNextBlock = 0;
       pNewFrame->nLength = nCompressedSize;
@@ -1376,15 +1376,15 @@ void __fastcall DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int3
 }
 
 // Decompress indexed RLE frames from a source DCC linked-list and write palette-converted DC6Block frames into a destination DC6 sprite
-void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pDCCDest) {
-    if (pDCCSrc->dwFlags & CELFILE_24BIT) {
+void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pList, DC6 * pDCCDest) {
+    if (pList->dwFlags & CELFILE_24BIT) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
       exit(-1);
     }
 
-    uint32_t nFramesPerDir = pDCCSrc->nFrameCount / pDCCSrc->nDirections;
+    uint32_t nFramesPerDir = pList->nFrameCount / pList->nDirections;
     uint32_t nFrameCounter = 0;
-    intptr_t nFirstLink = pDCCSrc->m_frames.m_terminator.m_next;
+    intptr_t nFirstLink = pList->m_frames.m_terminator.m_next;
     for (::TCELENTRY * pFrame = (::TCELENTRY *)(nFirstLink <= 0 ? 0 : nFirstLink); 0 < (intptr_t)pFrame; pFrame = (::TCELENTRY *)pFrame->m_link.m_next) {
       uint8_t * pRLEBuffer;
       uint32_t nRLESize;
@@ -1402,7 +1402,7 @@ void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pD
       memcpy(pNewFrame->data, pRLEBuffer, nRLESize);
       D2_FREE_AT(pRLEBuffer, ".\\SRC\\FastCmp.cpp", 0x8d);
 
-      uint32_t nDirections = pDCCSrc->nDirections;
+      uint32_t nDirections = pList->nDirections;
       uint32_t nDirection = nDirections > 1 ? ((nFrameCounter / nFramesPerDir) << 6) / nDirections : 1;
       pDCCDest->pBlocks[CelCmp::GetDirectionFrameTableIndex(nDirection, nDirections) * nFramesPerDir + nFrameCounter % nFramesPerDir] = pNewFrame;
       ++nFrameCounter;

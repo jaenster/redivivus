@@ -4813,7 +4813,7 @@ void __stdcall SetBodyLoc(struct UNIT * pUnit, EINVBODYLOC eBodyLoc);
 struct D2SeedStrc * __stdcall GetItemSeed(struct UNIT * pUnit);
 void __stdcall ResetItemSeed(struct UNIT * pUnit);
 uint32_t __stdcall GetModSeed(struct UNIT * pUnit);
-void __stdcall SetModSeed(struct UNIT * pUnit, int32_t nModSeed);
+void __stdcall SetModSeed(struct UNIT * pItem, int32_t nModSeed);
 // Returns nQuality from D2UnitDataItemStrc. Returns 2 (NORMAL) if unit is null, not an item, or has no item data. Thirty-seven bytes reading the unit from [EBP+8] and touching EAX only, so it preserves ECX; CalculateTransactionCost_Impl carries a magic-or-better flag there across this call.
 int __stdcall GetItemQuality(struct UNIT * pUnit);
 void __stdcall SetItemQuality(struct UNIT * pUnit, eD2ItemQuality eItemQuality);
@@ -4848,12 +4848,12 @@ void __stdcall SetItemDataEarLevel(struct UNIT * pUnit, uint8_t nEarLevel);
 uint8_t __stdcall GetItemDataVariant(struct UNIT * pUnit);
 void __stdcall SetItemDataVariant(struct UNIT * pUnit, BYTE bVariant);
 int32_t __stdcall IsQuiver(int32_t nItemType);
-uint32_t __stdcall GetItemsTxtCode(struct UNIT * pUnit);
-int32_t __stdcall GetItemsTxtAlternateGfxIfExists(struct UNIT * pUnit);
-uint8_t __stdcall GetItemsTxtComponent(struct UNIT * pUnit);
+uint32_t __stdcall GetItemsTxtCode(struct UNIT * pItem);
+int32_t __stdcall GetItemsTxtAlternateGfxIfExists(struct UNIT * pItem);
+uint8_t __stdcall GetItemsTxtComponent(struct UNIT * pItem);
 void __stdcall GetItemsTxtWidthAndHeight(struct UNIT * pUnit, char * pWidth, char * pHeight, char * szSourceFile, int32_t dwUnused2);
 eD2ItemTypes __stdcall GetType(uint32_t nItemClassId);
-uint8_t __stdcall GetItemsTxtLevel(struct UNIT * pUnit);
+uint8_t __stdcall GetItemsTxtLevel(struct UNIT * pItem);
 uint32_t __stdcall CheckFlag(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2);
 void __stdcall SetServerSideFlag(uint32_t * bFlagsByte, uint32_t nFlagMask, int32_t bSet);
 BOOL __stdcall ItemTypesCheckIfTypeIsThrowable(int32_t nItemType);
@@ -4862,24 +4862,24 @@ uint32_t __stdcall GetItemsTxtMissileType(struct UNIT * pUnit);
 BOOL __stdcall IsTwoHanded(struct UNIT * pUnit);
 // Returns bStackable from D2ItemsTxt for the given item unit. Halts if ItemsTxt lookup fails.
 BOOL __stdcall IsStackable(struct UNIT * pUnit);
-BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
+BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall IsUseable(struct UNIT * pUnit);
-int32_t __stdcall IsUnique(struct UNIT * pUnit);
-int32_t __stdcall IsQuestItem(struct UNIT * pUnit);
+int32_t __stdcall IsUnique(struct UNIT * pItem);
+int32_t __stdcall IsQuestItem(struct UNIT * pItem);
 // Returns max stack size (base from ItemsTxt + stat bonus), capped at 511. Halts if unit is null or not an item.
 int __stdcall GetMaxStack(struct UNIT * pItem);
-int32_t __stdcall GetItemsTxtSpawnStack(struct UNIT * pUnit);
-int32_t __stdcall GetItemsTxtMinStack(struct UNIT * pUnit);
-uint8_t __stdcall GetItemsTxtQntWarning(struct UNIT * pUnit);
+int32_t __stdcall GetItemsTxtSpawnStack(struct UNIT * pItem);
+int32_t __stdcall GetItemsTxtMinStack(struct UNIT * pItem);
+uint8_t __stdcall GetItemsTxtQntWarning(struct UNIT * pItem);
 int16_t __stdcall GetItemsTxtStrBonus(struct UNIT * pUnit);
 int16_t __stdcall GetItemsTxtDexBonus(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall GetItemsTxtHasInv(struct UNIT * pUnit);
 uint32_t __stdcall CheckIfItemHasDurability(struct UNIT * pUnit);
-uint8_t __stdcall GetSocketsCount(struct UNIT * pUnit);
+uint8_t __stdcall GetSocketsCount(struct UNIT * pItem);
 // Returns the full 32-bit gem/rune apply type: 00629a79 tail-calls 00629a00 and returns its EAX unchanged. Typed bool, the decompiler split EAX into a byte plus a phantom upper-24-bit local, and callers composed the index from an unassigned value.
-uint32_t __stdcall GetItemsTxtGemApplyType(struct UNIT * pUnit);
+uint32_t __stdcall GetItemsTxtGemApplyType(struct UNIT * pItem);
 uint32_t __stdcall ItemTypesCheckEquivalence(uint32_t nItemClassId, eD2ItemTypes eItemType);
 uint32_t __stdcall CheckItemTypeEquivalence(eD2ItemTypes eItemType1, eD2ItemTypes eItemType2);
 // @blizzard ITEMSIsA
@@ -4887,18 +4887,18 @@ uint32_t __stdcall ITEMSIsA(struct UNIT * pUnit, eD2ItemTypes eItemType);
 uint32_t __stdcall GetBitFieldAnd0x01(uint32_t nItemClassId);
 uint32_t __stdcall GetBitFieldAnd0x02(uint32_t nItemClassId);
 // Returns dwFileIndex (offset 0x28) from D2UnitDataItemStrc. Halts if unit is null, not an item, or has no item data.
-int __stdcall GetItemDataFileIndex(struct UNIT * pUnit);
-void __stdcall SetItemDataFileIndex(struct UNIT * pUnit, DWORD dwFileIndex);
-void __stdcall SetItemDataPlayerGUID(struct UNIT * pUnit, int32_t nPlayerGUID);
-int32_t __stdcall GetItemDataPlayerGUID(struct UNIT * pUnit);
+int __stdcall GetItemDataFileIndex(struct UNIT * pItem);
+void __stdcall SetItemDataFileIndex(struct UNIT * pItem, DWORD dwFileIndex);
+void __stdcall SetItemDataPlayerGUID(struct UNIT * pItem, int32_t nPlayerGUID);
+int32_t __stdcall GetItemDataPlayerGUID(struct UNIT * pItem);
 uint16_t __stdcall GetWeaponAnimClass(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-int32_t __stdcall CheckItemsTxtTransmogrify(struct UNIT * pUnit);
+int32_t __stdcall CheckItemsTxtTransmogrify(struct UNIT * pItem);
 // Returns 1 when the unit is an item whose quality is Magic or better (quality in [4,9]), 0 otherwise.
 // Returns a FULL 32-bit value: the only two paths are MOV EAX,0x1 at 0062a113 and XOR EAX,EAX at 0062a11c.
 int32_t __stdcall CheckItemDataItemQualityIsMagicOrBetter(struct UNIT * pUnit);
 BOOL __stdcall CheckItemDataD2ItemFlagMonster(struct UNIT * pUnit);
-int32_t __stdcall BarbarianCheckItemDataB1or2HandedIsTrue(struct UNIT * pUnit, struct UNIT * pItem);
+int32_t __stdcall BarbarianCheckItemDataB1or2HandedIsTrue(struct UNIT * pPlayer, struct UNIT * pItem);
 BOOL __stdcall CheckItemQuantity(struct UNIT * pUnit);
 BOOL __stdcall Unknown1(struct UNIT * pUnit, struct UNIT * pItem);
 // Returns a bitmask of which set-item slots (by setIndex) the player has equipped from the same set as pItem. Iterates all equipped/body-loc items; for each set-quality, non-disabled, non-broken item from the same set, sets bit (1 &lt;&lt; setIndex). Returns 0 if pItem is not a set item or unit has no inventory.
@@ -4911,9 +4911,9 @@ int32_t __stdcall PlayerGetUnidentifiedItemsCount(struct UNIT * pUnit);
 int32_t __stdcall GetBonusLifeBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
 int32_t __stdcall GetBonusManaBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
 uint16_t __stdcall GetItemDataItemVersion(struct UNIT * pControlUnit);
-void __stdcall SetItemDataItemVersion(struct UNIT * pUnit, int16_t wItemVersion);
-// Calculates frames-per-attack for a weapon held by pUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
-int __stdcall CalcWeaponAttackSpeed(struct UNIT * pUnit, struct UNIT * pItem);
+void __stdcall SetItemDataItemVersion(struct UNIT * pItem, int16_t wItemVersion);
+// Calculates frames-per-attack for a weapon held by pControlUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
+int __stdcall CalcWeaponAttackSpeed(struct UNIT * pControlUnit, struct UNIT * pItem);
 // Checks whether all charged-skill stats (stat 0xCC) on pItem are at full charges. Returns true if the item has at least one charged stat and all are fully charged. Optionally writes a 4-byte result struct to pOutFullyCharged: byte[0]=hasChargedSkills, byte[1..3]=false if any charge is depleted.
 BOOL __stdcall CheckChargedSkillFullyCharged(struct UNIT * pItem, BOOL * pOutFullyCharged);
 uint32_t __stdcall GetItemDataD2ItemFlagIsEthereal(struct UNIT * pUnit);
@@ -4926,7 +4926,7 @@ uint32_t __stdcall GetRequiredLevel(struct UNIT * pUnit, struct UNIT * pUnit2);
 int32_t __stdcall GetTxtItemTypesThrowable(struct UNIT * pUnit);
 int32_t __stdcall GetTxtItemTypesBeltable(struct UNIT * pUnit);
 // Returns the spell-icon index for a scroll or book item (used for skill-icon display). For scrolls/books reads the icon byte from the Books.txt entry indexed by wMagicSuffix[0]; for other item types returns bSpellIcon from Items.txt. Returns -1 when BooksGetLine fails (0062bbb3). Halts on null or non-item unit.
-int __stdcall GetSpellIcon(struct UNIT * pUnit);
+int __stdcall GetSpellIcon(struct UNIT * pItem);
 int32_t __stdcall GetTxtItemTypesStaffmods(struct UNIT * pUnit);
 uint8_t __stdcall GetMaxSockCount(struct UNIT * pUnit);
 // Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEMFLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
@@ -5030,7 +5030,7 @@ uint8_t __stdcall GetMaxLightRadiusFromEquipment(struct UNIT * pUnit);
 int32_t __stdcall GetMonsterBaseId(struct ROOM * pRoom, int32_t nMonsterId);
 uint32_t __stdcall CheckMonStatFlag0xcBit7(struct UNIT * pUnit);
 // Retrieves the animation flags and valid-flags for a monster's upgrade tier by looking up its class id in the MonStats upgrade table. Writes the flags from gdwMonStatAnimFlagsTable into pdwAnimFlags and pdwValidFlags. Halts with a fatal error if the unit is not a monster or the upgrade index is out of range.
-void __stdcall GetUpgradeSkillsAndCount(struct UNIT * pUnit, uint32_t * pdwAnimFlags, uint32_t * pdwValidFlags);
+void __stdcall GetUpgradeSkillsAndCount(struct UNIT * pMonster, uint32_t * pdwAnimFlags, uint32_t * pdwValidFlags);
 uint32_t __stdcall GetMercType(struct UNIT * pUnit);
 // Scales a non-champion (Align != 1) monster's core combat stats (up to 3 entries from gaDifficultyScalingTable_MonsterApply) by a difficulty-specific percent/divisor pair selected by byDifficulty (1 = first difficulty tier, else second). Also raises the monster's level by byDifficulty*25. Only acts when bExpansion==0 and byDifficulty!=0.
 void __stdcall ApplyDifficultyScaling(struct UNIT * pUnit, int32_t bExpansion, uint8_t byDifficulty);
@@ -5052,7 +5052,7 @@ void __stdcall SetPathPointsSize(struct D2DynamicPathStrc * pDynamicPath, int32_
 int32_t __stdcall GetPathPoint(struct D2DynamicPathStrc * pDynamicPath, struct D2PathPointStrc * * pPathPoint);
 uint8_t __stdcall GetDirection(struct D2DynamicPathStrc * pDynamicPath);
 uint8_t __stdcall UpdateDirection(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall SetNewDirection(struct D2DynamicPathStrc * pDynamicPath, uint8_t bRawDirection);
+void __stdcall SetNewDirection(struct D2DynamicPathStrc * pDynamicPath, uint8_t bDir);
 void __stdcall SetDirectionAndNewDirection(struct D2DynamicPathStrc * pDynamicPath, uint8_t nDirection);
 int32_t __stdcall GetXPos(struct D2DynamicPathStrc * pPath);
 int32_t __stdcall GetYPos(struct D2DynamicPathStrc * pPath);
@@ -5069,7 +5069,7 @@ void __stdcall ResetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetSP1(struct D2DynamicPathStrc * pDynamicPath, int nX, int nY);
 void __stdcall SetUnset0x02Flag(struct D2DynamicPathStrc * pDynamicPath, BOOL bSetUnset);
 void __stdcall SetTarget(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * pUnit);
-void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pDynamicPath, UNIT_TYPE * pUnitType, int * pTargetGUID);
+void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pPath, UNIT_TYPE * pUnitType, int * pTargetGUID);
 struct UNIT * __stdcall GetTargetUnit(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetCollisionType(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall ChangeCollisionType(struct D2DynamicPathStrc * pDynamicPath, int32_t eCollisionFlag);
@@ -5108,8 +5108,8 @@ int32_t __stdcall GetDistanceSquaredXY(int32_t x1, int32_t y1, int32_t x2, int32
 void __stdcall AddUnitCollision(struct UNIT * pUnit);
 // Removes a unit's collision footprint from its room's collision grid, choosing the removal method by unit type. For players (Dead anim) and monsters (Kick/Death anim), and any unit when forced via bForce, it removes using the dynamic path's target coords + nUnitWidth (RemoveCollisionType). For objects it removes a size-X box at the unit's position (RemoveCollisionWidth). For other unit types it removes a full sizeX-by-sizeY rectangle (RemoveCollisionVector). Objects/monsters that have no collision and aren't forced (bForce==0) return 0 without acting. Position is read from the static path (objects/types 4-5) or dynamic path Get X/YPos. Returns 1 if collision was removed, 0 if skipped. Called before moving a unit so its old footprint is cleared.
 BOOL __stdcall RemoveUnitCollision(struct UNIT * pUnit, int32_t bForce);
-// Computes a movement path for a unit's dynamic path toward its target, populating pDynamicPath->PathPoints. Asserts the path's owner matches pUnit (Fog halt otherwise). For missile paths (flag 0x40000) delegates to sCalcMissilePath. Otherwise: requires a valid current and target position; resolves the target via sResolveTargetPosition; bounds-checks the delta (<100 tiles) and finds the destination room. Calls sCanMonsterPathInArea (proceeds anyway if bIgnoreAreaCheck set), temporarily removes the unit's (and optionally the target unit's, flag 0x800) collision, optionally routes around a blocking obstacle (flag 0x1000), then dispatches to the path-type function in PATHTYPEFUNC[ePathType] (guarded by IsBadCodePtr) to fill the point list. Re-adds collisions, advances one step along the points, sets/clears the 0x20 (path-active) flag and updates target X/Y. Returns the number of path points found, or 0 if no path (clearing dwPathPoints and the 0x20 flag). Server-side monster/unit pathfinding entry.
-uint32_t __stdcall CalcPath(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * pUnit, int32_t bIgnoreAreaCheck);
+// Computes a movement path for a unit's dynamic path toward its target, populating pPath->PathPoints. Asserts the path's owner matches pUnit (Fog halt otherwise). For missile paths (flag 0x40000) delegates to sCalcMissilePath. Otherwise: requires a valid current and target position; resolves the target via sResolveTargetPosition; bounds-checks the delta (<100 tiles) and finds the destination room. Calls sCanMonsterPathInArea (proceeds anyway if bIgnoreAreaCheck set), temporarily removes the unit's (and optionally the target unit's, flag 0x800) collision, optionally routes around a blocking obstacle (flag 0x1000), then dispatches to the path-type function in PATHTYPEFUNC[ePathType] (guarded by IsBadCodePtr) to fill the point list. Re-adds collisions, advances one step along the points, sets/clears the 0x20 (path-active) flag and updates target X/Y. Returns the number of path points found, or 0 if no path (clearing dwPathPoints and the 0x20 flag). Server-side monster/unit pathfinding entry.
+uint32_t __stdcall CalcPath(struct D2DynamicPathStrc * pPath, struct UNIT * pUnit, int32_t bIgnoreAreaCheck);
 void __stdcall UpdateCollisionWidth(struct UNIT * pUnit);
 // Allocates and initializes the dynamic path structure for a unit. Allocates a 0x200-byte D2DynamicPathStrc from the server memory pool, zeroes it, links it to pUnit->pPath.pDynamicPath and sets pOwner, unit size/interact width, sub-tile world coords (centered at +0x8000) for (nX,nY), velocity 0x800 and the seed SaveCoords entry. Configures collision flags/pattern, path type and search params per eUnitType (PLAYER, MONSTER, MISSILE); monster branch derives the collision pattern from MonStats and halts via ErrorManager on invalid pet-path states. If pRoom is set, adds the unit's collision and registers it to the room; computes the screen position via MapWorldToScreenCoords; sets flag 0x10 when bClient!=0.
 void __stdcall AllocDynamicPath(struct D2PoolManagerStrc * pMemory, struct ROOM * pRoom, int32_t nX, int32_t nY, struct UNIT * pUnit, int32_t bClient);
@@ -5126,7 +5126,7 @@ void __stdcall GetScreenVelocity(struct UNIT * pUnit, int * pnVelocityX, int * p
 uint32_t __stdcall DrlgPathGetDirectionFromCoords(uint32_t nX, int32_t nY, int32_t nNewX, int32_t nNewY);
 void __stdcall SnapPositionToTile(struct D2DynamicPathStrc * pDynamicPath);
 uint32_t __stdcall Get8FlagsFromDynamicPath(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall MoveUnitToUnitPosition(struct UNIT * pRiderUnit, struct UNIT * pTargetUnit);
+void __stdcall MoveUnitToUnitPosition(struct UNIT * pRiderUnit, struct UNIT * pHorseUnit);
 BOOL __stdcall AdvanceUnitAlongPath(struct UNIT * pUnit, int pExternalPath);
 BOOL __stdcall GetCollisionMaskAt(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * pUnit, struct ROOM * pRoom, uint16_t wPosX, uint16_t wPosY);
 int32_t __stdcall GetCollisionTypeAt(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * dwUnused, struct ROOM * pRoom, int wPosX, int wPosY);
@@ -5142,10 +5142,10 @@ void __stdcall UnsetQuestStepStates(struct D2BitBufferStrc * pQuestRecord, eD2Qu
 struct D2BitBufferStrc * __stdcall CreateBitBuffer(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\QuestRecord\QuestRecord.cpp
 void __stdcall FreeQuestRecordPool(struct D2PoolManagerStrc * pMemory, struct D2BitBufferStrc * pBitBuffer);
-// Copies the 0x60-byte quest record from szText into pBitBuffer (0x18 dwords; halts if nSize != 0x60). If bResetQuestFlags is non-zero, for each 16-bit quest slot (bit offsets 0..0x2ae, stride 16) clears QUESTSTATE_JustCompleted (13) and QUESTSTATE_CannotCompleteQuestInGame (14) and sets QUESTSTATE_FinishedInPreviousGame (15) when QUESTSTATE_RewardAwaits (1) is set.
+// Copies the 0x60-byte quest record from szText into pBitBuffer (0x18 dwords; halts if wBufSize != 0x60). If bResetQuestFlags is non-zero, for each 16-bit quest slot (bit offsets 0..0x2ae, stride 16) clears QUESTSTATE_JustCompleted (13) and QUESTSTATE_CannotCompleteQuestInGame (14) and sets QUESTSTATE_FinishedInPreviousGame (15) when QUESTSTATE_RewardAwaits (1) is set.
 // Bit numbers from the 1.14d asm 0065c50e-0065c54d (ESI = slot base + 14) and the program's eD2QuestState enum.
-void __stdcall ReadQuestRecordFromBuffer(struct D2BitBufferStrc * pBitBuffer, char * szText, int16_t nSize, int32_t bResetQuestFlags);
-void __stdcall CopyQuestBitBuffer(struct D2BitBufferStrc * pBitBuffer, uint8_t * pOutputBuffer, int16_t nLength, uint32_t dwUnused);
+void __stdcall ReadQuestRecordFromBuffer(struct D2BitBufferStrc * pBitBuffer, char * szText, int16_t wBufSize, int32_t bResetQuestFlags);
+void __stdcall CopyQuestBitBuffer(struct D2BitBufferStrc * pBitBuffer, uint8_t * pOutputBuffer, int16_t wBufSize, uint32_t dwUnused);
 } // namespace D2Common::QuestRecord
 namespace D2Common::Seed {
 __attribute__((noinline)) inline uint32_t __fastcall UnitGetModuloFromSeed(struct D2SeedStrc * pSeed, uint32_t nModulo);
@@ -5492,7 +5492,7 @@ int32_t __stdcall GetAttackRate(struct UNIT * pUnit);
 int32_t __stdcall GetBlockRate(struct UNIT * pUnit, BOOL bExpansion);
 int32_t __stdcall GetMeleeRange(struct UNIT * pUnit);
 BOOL __stdcall TestCollisionByCoordinates(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t eCollisionFlag);
-BOOL __stdcall TestCollisionWithUnit(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t eCollisionFlag);
+BOOL __stdcall TestCollisionWithUnit(struct UNIT * pUnit1, struct UNIT * pUnit2, int32_t eCollisionFlag);
 // Tests whether two units collide, temporarily suppressing each unit's own collision contribution if its collision type matches the provided eCollisionFlag. Fetches dynamic-path positions for both units, calls RemoveUnitCollision on each flagged unit, invokes TestCollision with their sizes, then restores collision via AddUnitCollision. Returns FALSE if either unit is null or has no room.
 BOOL __stdcall TestCollisionBetweenInteractingUnits(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t eCollisionFlag);
 BOOL __stdcall IsInMeleeRange(struct UNIT * pUnit, struct UNIT * pTarget, int32_t nAttackerExtendRange);

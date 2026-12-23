@@ -1458,7 +1458,7 @@ int32_t __fastcall CalcMaxSpriteHeight(::UNIT * pUnit, uint8_t * pbyLayerCount, 
     int nOutItemClassId;
     int nCurLayerIdx;
     int nSpriteY;
-    int nLayerId;
+    int eComponent;
     int nLoadedCount = 0;
     int nLayerIdx = 0;
     uint8_t* pLayerArrayBase = pbyLayerCount;
@@ -1466,14 +1466,14 @@ int32_t __fastcall CalcMaxSpriteHeight(::UNIT * pUnit, uint8_t * pbyLayerCount, 
       int nBuilt;
       do {
         nCurLayerIdx = nLayerIdx;
-        nLayerId = pLayerArray[nLayerIdx];
-        if (nLayerId >= NUM_COMPONENTS) {
+        eComponent = pLayerArray[nLayerIdx];
+        if (eComponent >= NUM_COMPONENTS) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59d);
           exit(-1);
         }
 
         memset(&sGfxData, 0, sizeof(sGfxData));
-        nBuilt = DC6AssignParams(&sGfxData, pUnit, nullptr, nPaletteShift, nFrame, &nOutItemClassId, nLayerId, -1);
+        nBuilt = DC6AssignParams(&sGfxData, pUnit, nullptr, nPaletteShift, nFrame, &nOutItemClassId, eComponent, -1);
         if (nBuilt) {
           nSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
           if (nSpriteLoaded && sGfxData.hCel) {

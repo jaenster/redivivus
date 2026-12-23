@@ -60,28 +60,28 @@ void __fastcall InitDataArray(D2DataArrayStrc * pDataArray) {
 }
 
 // 1.14d mac: 002ede99
-uint32_t __fastcall GetMissileField(D2DataArrayStrc * pMissilesTxt) {
+uint32_t __fastcall GetMissileField(D2DataArrayStrc * lptDataArray) {
     uint32_t nMissileSlot = -1;
-    if (!pMissilesTxt->fValid) {
+    if (!lptDataArray->fValid) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x87);
       exit(-1);
     }
 
-    uint16_t* pSlotEntry = (uint16_t*)(pMissilesTxt->pData + pMissilesTxt->nObjectSize * pMissilesTxt->nNextFreeIndex);
-    for (int nSlotIndex = pMissilesTxt->nNextFreeIndex; nSlotIndex < pMissilesTxt->nMaximumCount; ++nSlotIndex) {
+    uint16_t* pSlotEntry = (uint16_t*)(lptDataArray->pData + lptDataArray->nObjectSize * lptDataArray->nNextFreeIndex);
+    for (int nSlotIndex = lptDataArray->nNextFreeIndex; nSlotIndex < lptDataArray->nMaximumCount; ++nSlotIndex) {
       if (!*pSlotEntry) {
-        memset(pSlotEntry, 0, pMissilesTxt->nObjectSize);
-        *pSlotEntry = pMissilesTxt->nMagic;
-        pMissilesTxt->nMagic++;
-        if (!pMissilesTxt->nMagic) {
-          pMissilesTxt->nMagic = -0x8000;
+        memset(pSlotEntry, 0, lptDataArray->nObjectSize);
+        *pSlotEntry = lptDataArray->nMagic;
+        lptDataArray->nMagic++;
+        if (!lptDataArray->nMagic) {
+          lptDataArray->nMagic = -0x8000;
         }
 
-        pMissilesTxt->nTotalCount++;
-        pMissilesTxt->nNextFreeIndex = nSlotIndex + 1;
+        lptDataArray->nTotalCount++;
+        lptDataArray->nNextFreeIndex = nSlotIndex + 1;
         // codegen-chosen: the id load duplicated in both arms, as the original's two copies of it
-        if (pMissilesTxt->nHighestUsedIndex < nSlotIndex) {
-          pMissilesTxt->nHighestUsedIndex = nSlotIndex;
+        if (lptDataArray->nHighestUsedIndex < nSlotIndex) {
+          lptDataArray->nHighestUsedIndex = nSlotIndex;
           nMissileSlot = *pSlotEntry;
         } else {
           nMissileSlot = *pSlotEntry;
@@ -91,7 +91,7 @@ uint32_t __fastcall GetMissileField(D2DataArrayStrc * pMissilesTxt) {
         break;
       }
 
-      pSlotEntry = (uint16_t*)((char*)pSlotEntry + pMissilesTxt->nObjectSize);
+      pSlotEntry = (uint16_t*)((char*)pSlotEntry + lptDataArray->nObjectSize);
     }
 
     return nMissileSlot;
