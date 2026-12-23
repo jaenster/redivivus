@@ -242,7 +242,7 @@ struct D2LowQualityItemsTableStrc * __stdcall LowQualityItemsGetTableInfo();
 // Returns low quality item table line for given index (34 bytes/entry). Used for crude/damaged quality application.
 struct D2LowQualityItemsTxt * __stdcall LowQualityItemsGetLine(int32_t nIndex);
 // QualityRatio.txt row lookup. Returns quality upgrade chance ratios for treasure class calculations. Used by RollItemQuality to apply TC quality bonuses during quality cascade.
-struct D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t nQualityTier);
+struct D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t wVersion);
 struct D2GambleTableStrc * __stdcall GetGambleTableSize();
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 void __stdcall CopyRunewordRecord(int32_t nRunewordId, char * pSourceRecord);

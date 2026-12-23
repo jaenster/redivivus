@@ -237,7 +237,7 @@ void __fastcall PromoteNodeToMRU(GlFloorCacheStrc * pCache, int nNodeIndex1Based
 }
 
 // Evicts the least recently used floor-tile node: unlinks the head of the active list (pActiveHead,
-// clearing pActiveTail when it empties), clears the node's tile's nTextureCacheIndex (word [pTile+0x42])
+// clearing pActiveTail when it empties), clears the node's tile's sCacheIndex (word [pTile+0x42])
 // and detaches the tile, then appends the node to the free list and decrements nUsedCount. Halts on line
 // 0xd3 if pTile is null.
 // Provenance: 1.14d asm 0050f6d0 (MOV word [EDX+0x42] through node+8 at 0050f71d).
@@ -289,7 +289,7 @@ void __fastcall EvictLRU(GlFloorCacheStrc * pCache) {
 }
 
 // Removes the floor-cache node at nNodeIndex from the active list (RemoveNodeByIndex), clears the
-// node's tile's nTextureCacheIndex (word [pTile+0x42]) and detaches the tile, then appends the node to
+// node's tile's sCacheIndex (word [pTile+0x42]) and detaches the tile, then appends the node to
 // the free list and decrements nUsedCount. Halts on line 0xf1 if pTile is null.
 // Provenance: 1.14d asm 0050f750 (same tile-clear sequence as EvictLRU).
 void __fastcall InvalidateByIndex(GlFloorCacheStrc * pCache, int nNodeIndex) {

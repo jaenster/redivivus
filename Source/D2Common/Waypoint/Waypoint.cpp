@@ -189,7 +189,7 @@ BOOL __stdcall FindWaypointIdByLevelId(eD2LevelId eLevel, int16_t * pWaypointId)
 }
 
 // 1.14d mac: 00193ba4
-uint32_t __stdcall CheckWaypoint(D2WaypointStrc * pHistory, uint16_t nWaypointId) {
+uint32_t __stdcall CheckWaypoint(D2WaypointStrc * pHistory, uint16_t wField) {
     if (!pHistory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
       exit(-1);
@@ -197,17 +197,17 @@ uint32_t __stdcall CheckWaypoint(D2WaypointStrc * pHistory, uint16_t nWaypointId
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     } else {
-      if (!(nWaypointId < MAX_WAYPOINT_FIELDS)) {
+      if (!(wField < MAX_WAYPOINT_FIELDS)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1);
         exit(-1);
       }
 
-      return (uint32_t)(pHistory->aWaypointBits[aaWaypointsBitMasks[nWaypointId][0] - 1] & aaWaypointsBitMasks[nWaypointId][1]);
+      return (uint32_t)(pHistory->aWaypointBits[aaWaypointsBitMasks[wField][0] - 1] & aaWaypointsBitMasks[wField][1]);
     }
 }
 
 // 1.14d mac: 00193c28
-void __stdcall EnableWaypoint(D2WaypointStrc * pHistory, uint16_t nWaypointId) {
+void __stdcall EnableWaypoint(D2WaypointStrc * pHistory, uint16_t wField) {
     if (!pHistory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed);
       exit(-1);
@@ -215,12 +215,12 @@ void __stdcall EnableWaypoint(D2WaypointStrc * pHistory, uint16_t nWaypointId) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xee);
       exit(-1);
     } else {
-      if (!(nWaypointId < MAX_WAYPOINT_FIELDS)) {
+      if (!(wField < MAX_WAYPOINT_FIELDS)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf1);
         exit(-1);
       }
 
-      pHistory->aWaypointBits[aaWaypointsBitMasks[nWaypointId][0] - 1] |= aaWaypointsBitMasks[nWaypointId][1];
+      pHistory->aWaypointBits[aaWaypointsBitMasks[wField][0] - 1] |= aaWaypointsBitMasks[wField][1];
       return;
     }
 }

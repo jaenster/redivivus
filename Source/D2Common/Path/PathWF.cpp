@@ -136,7 +136,7 @@ uint32_t __stdcall GetDirectionLookupFromPacked(uint32_t nSrcPacked, uint32_t nD
 }
 
 // Attempts to step in a preferred direction, falling back to alternate directions on collision. Uses direction lookup tables at 0x6F1D98 to compute the target position. Tries up to 4 directions before marking the step as failed. Used by the dual-scan pathfinder (PathTypeFunc_15).
-static BOOL sTryStepWithFallbackDirections(D2PathTypeArg * pPathTypeArg, D2DrlgPathScannerStrc * pScannerState) {
+static BOOL sTryStepWithFallbackDirections(D2PathTypeArg * pPathInfo, D2DrlgPathScannerStrc * pScannerState) {
     static POINT gnPathDirectionTripletXOffsets[16] = {
     { 0x0, -0x1 },
     { 0x1, -0x1 },
@@ -156,10 +156,10 @@ static BOOL sTryStepWithFallbackDirections(D2PathTypeArg * pPathTypeArg, D2DrlgP
     { -0x1, -0x1 }
 }; D2_STATIC_GUARD(gnPathDirectionTripletXOffsets, "D2Common::Drlg::Path::sTryStepWithFallbackDirections::gnPathDirectionTripletXOffsets");
 
-    ROOM* pRoom = pPathTypeArg->hRoomStart;
-    const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
-    const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
-    if (!(Units::GetTypeInline(pPathTypeArg->ptPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pPathTypeArg->ptPath->hUnit) == UNIT_MONSTER)) {
+    ROOM* pRoom = pPathInfo->hRoomStart;
+    const eD2CollisionShapeType nCollisionPattern = pPathInfo->nCollisionPattern;
+    const int32_t nCollisionMask = pPathInfo->nCollisionMask;
+    if (!(Units::GetTypeInline(pPathInfo->ptPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pPathInfo->ptPath->hUnit) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x122);
       exit(-1);
     }

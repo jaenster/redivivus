@@ -1193,7 +1193,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "nHeight",
+          "dwPixelHeight",
           "Stack[0x10]:4"
         ],
         [

@@ -3891,55 +3891,55 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pCompositeUnit) {
     int nTotalHeight = 0;
     D2CompTextLineStrc aLineLayouts[7];
     Fog::File::CONTAINER_InitializeBuffer(aLineLayouts, sizeof(aLineLayouts[0]), _countof(aLineLayouts), (CONTAINER_TypeInitialValue)ZeroBuffer512);
-    int nLineCount = 0;
+    int nValidStrings = 0;
     int32_t nTitleColor = 0;
     D2WinFont::SetAndReturnLastFont(1);
 
     if (pCompositeUnit->dwProductCode == 0x44325850) {
       D2Lang::toUnicode(wszLineText, "Expansion", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     }
 
     const uint32_t nPlayerClassId = pCompositeUnit->nPlayerClassId;
     if (nPlayerClassId == 0x13) {
       D2Lang::toUnicode(wszLineText, "Moderator", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     add_d2_character_lines:
       {
         const int nCharLevel = pCompositeUnit->nD2CharLevel;
         if (nCharLevel > 0) {
           memset(wszLineText, 0, sizeof(wszLineText));
           D2Lang::Unicode::UNISYS::sprintf(0x100, wszLineText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1399), nCharLevel);
-          AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+          AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
           if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[5]) {
-            AddTextLineToLayout(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1398), aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+            AddTextLineToLayout(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1398), aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
           }
 
           D2Lang::toUnicode(wszLineText, "Realm: ", _countof(wszLineText));
           D2Lang::Unicode::UNISYS::toUnicode(wszLineText, pCompositeUnit->wszDisplayString4);
-          AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+          AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
         }
       }
     } else if (nPlayerClassId == 0x14) {
       D2Lang::toUnicode(wszLineText, "Sysop", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
       nTitleColor = 3;
     } else if (nPlayerClassId == 0x12) {
       D2Lang::toUnicode(wszLineText, "Blizzard Rep", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
       nTitleColor = 3;
     } else if (nPlayerClassId == 0x17) {
       D2Lang::toUnicode(wszLineText, "Speaker", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x15) {
       D2Lang::toUnicode(wszLineText, "Referee", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x16) {
       D2Lang::toUnicode(wszLineText, "Chat", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x18) {
       D2Lang::toUnicode(wszLineText, "Open Character", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     } else {
       const uint32_t dwProductCode = pCompositeUnit->dwProductCode;
       if (dwProductCode == 0x44324456 || dwProductCode == 0x44325850 || dwProductCode == 0x44325354) {
@@ -3980,12 +3980,12 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pCompositeUnit) {
       }
 
       D2Lang::toUnicode(wszLineText, (char*)szGameTypeName, _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     }
 
     D2Lang::toUnicode(wszLineText, "Account Name: ", _countof(wszLineText));
     D2Lang::Unicode::UNISYS::toUnicode(wszLineText, pCompositeUnit->wszDisplayString1);
-    AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+    AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
 
     const int nBoxHeight = nTotalHeight + 6;
     int nLeft = nXCenter - (nMaxLineWidth >> 1);
@@ -4003,12 +4003,12 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pCompositeUnit) {
     nXCenter += nShift;
 
     int nYPos = nTop + 3;
-    if (!(nLineCount <= MAXIMUM_NUMBER_OF_EXTRA_DATA_STRINGS)) {
+    if (!(nValidStrings <= MAXIMUM_NUMBER_OF_EXTRA_DATA_STRINGS)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x804);
       exit(-1);
     }
 
-    const int nLines = nLineCount;
+    const int nLines = nValidStrings;
     for (int nLineIndex = 0; nLineIndex < nLines; nLineIndex++) {
       nYPos += aLineLayouts[nLineIndex].nHeight;
       D2CompTextLineStrc* pLine = &aLineLayouts[nLineIndex];

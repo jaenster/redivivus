@@ -1517,7 +1517,7 @@ void __stdcall RevealRoomCallback(ROOM * pRoom) {
 }
 
 // 1.14d mac: 00098b04
-void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, int32_t nY) {
+void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCelNum, int32_t nX, int32_t nY) {
     // Static local variables (originally global data)
     static int gaLuthGoleinTownCells[12] = {
     0x0,
@@ -1551,10 +1551,10 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, i
         // codegen-chosen: the minimap size picks the first cell; both sizes number the town cells alike
         switch ((int)MiniMapType) {
           case 1:
-            nCellNoStart = nCellNo != 1 ? 0x14 : 0;
+            nCellNoStart = nCelNum != 1 ? 0x14 : 0;
             break;
           default:
-            nCellNoStart = nCellNo != 1 ? 0x14 : 0;
+            nCellNoStart = nCelNum != 1 ? 0x14 : 0;
             break;
         }
         pnSkipCellList = gaLuthGoleinTownCells;
@@ -1564,7 +1564,7 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, i
         nOriginY = -0x51;
         nStepX = 0xa0;
         nStepY = 100;
-        nCellNo = nCellNoStart;
+        nCelNum = nCellNoStart;
         break;
 
       case LEVEL_ThePandemoniumFortress:
@@ -1584,7 +1584,7 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, i
             nCellNoStart = 0;
             break;
         }
-        nCellNo = nCellNoStart;
+        nCelNum = nCellNoStart;
         break;
 
       case LEVEL_Harrogath:
@@ -1604,7 +1604,7 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, i
             nCellNoStart = 0;
             break;
         }
-        nCellNo = nCellNoStart;
+        nCelNum = nCellNoStart;
         break;
 
       default:
@@ -1633,7 +1633,7 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, i
           while (bMore) {
             if (nSkipCell == -1) {
               bMore = 0;
-            } else if (nSkipCell == (int)nCellNo) {
+            } else if (nSkipCell == (int)nCelNum) {
               goto next_cell;
             } else {
               pnSkip++;
@@ -1650,7 +1650,7 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, i
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x778);
           exit(-1);
         }
-        if ((int)nCellNo < SHRT_MIN || (int)nCellNo > SHRT_MAX) {
+        if ((int)nCelNum < SHRT_MIN || (int)nCelNum > SHRT_MAX) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x779);
           exit(-1);
         }
@@ -1658,13 +1658,13 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, i
         {
           D2AutomapCellStrc* pCell = AllocCell();
           *(uint32_t*)pCell = 0;
-          pCell->nCellNo = (short)nCellNo;
+          pCell->nCellNo = (short)nCelNum;
           pCell->xPixel = (short)nPixelX;
           pCell->yPixel = (short)nPixelY;
           InsertCellIntoTree(pCell, &pLayer->pExtras);
         }
       next_cell:
-        nCellNo++;
+        nCelNum++;
         nPixelX += nStepX;
       }
       nPixelY += nStepY;

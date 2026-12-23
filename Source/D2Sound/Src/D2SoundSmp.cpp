@@ -118,16 +118,16 @@ void __stdcall StopSoundThread() {
 
 namespace D2Sound::Src::D2SoundSmp {
 
-BOOL __fastcall WriteToBuffer(D2SoundSmpStrc * pSoundSmp, uint32_t nSrcPos, uint32_t nLockOffset, uint32_t nBytesToWrite) {
+BOOL __fastcall WriteToBuffer(D2SoundSmpStrc * pSoundSmp, uint32_t nSrcPos, uint32_t nLockOffset, uint32_t dwWriteLength) {
     uint8_t* pLocked = nullptr;
-    if (!pSoundSmp || !pSoundSmp->ptSoundBuffer || !pSoundSmp->pbRawData || !nBytesToWrite) {
+    if (!pSoundSmp || !pSoundSmp->ptSoundBuffer || !pSoundSmp->pbRawData || !dwWriteLength) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
       exit(-1);
     }
 
     EnterCriticalSection(&gSoundSmpCs);
-    DWORD nLockedBytes = nBytesToWrite;
-    if (pSoundSmp->ptSoundBuffer->Lock(nLockOffset, nBytesToWrite, (void**)&pLocked, &nLockedBytes, nullptr, nullptr, 0) < 0) {
+    DWORD nLockedBytes = dwWriteLength;
+    if (pSoundSmp->ptSoundBuffer->Lock(nLockOffset, dwWriteLength, (void**)&pLocked, &nLockedBytes, nullptr, nullptr, 0) < 0) {
       LeaveCriticalSection(&gSoundSmpCs);
       return FALSE;
     }
@@ -139,21 +139,21 @@ BOOL __fastcall WriteToBuffer(D2SoundSmpStrc * pSoundSmp, uint32_t nSrcPos, uint
         nSrcPos = pSoundSmp->nMinBufSize + (nSrcPos - pSoundSmp->nMinBufSize) % (nPcmEnd - pSoundSmp->nMinBufSize);
       }
 
-      const uint32_t nChunk = nBytesToWrite < nPcmEnd - nSrcPos ? nBytesToWrite : nPcmEnd - nSrcPos;
+      const uint32_t nChunk = dwWriteLength < nPcmEnd - nSrcPos ? dwWriteLength : nPcmEnd - nSrcPos;
       memcpy(pDst, pSoundSmp->pbRawData + nSrcPos, nChunk);
       pSoundSmp->nWritePos += nChunk;
       pDst += nChunk;
       nLockOffset += nChunk;
-      nBytesToWrite -= nChunk;
+      dwWriteLength -= nChunk;
       nSrcPos += nChunk;
-    } while (pSoundSmp->bLooping && nBytesToWrite);
+    } while (pSoundSmp->bLooping && dwWriteLength);
 
-    if (nBytesToWrite) {
+    if (dwWriteLength) {
       if (pSoundSmp->nLoopEnd != (uint32_t)-1) {
-        nBytesToWrite = nLockOffset < pSoundSmp->nLoopEnd ? pSoundSmp->nLoopEnd - nLockOffset : 0;
+        dwWriteLength = nLockOffset < pSoundSmp->nLoopEnd ? pSoundSmp->nLoopEnd - nLockOffset : 0;
       }
-      if (nBytesToWrite) {
-        memset(pDst, 0, nBytesToWrite);
+      if (dwWriteLength) {
+        memset(pDst, 0, dwWriteLength);
       }
     }
 
@@ -314,14 +314,14 @@ BOOL __fastcall LoadWavDataIntoBuffer(D2SoundSmpStrc * ppSoundSmp, int * pWavDat
     {
       uint8_t* pPcmData;
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
-      uint32_t nInputSize = nWavDataSize;
-      pPcmData = (uint8_t*)ParseWavHeader(pWavData, &nInputSize, &waveFormat);
-      if (!(ppSoundSmp->nMinBufSize < nInputSize)) {
+      uint32_t dwRawSize = nWavDataSize;
+      pPcmData = (uint8_t*)ParseWavHeader(pWavData, &dwRawSize, &waveFormat);
+      if (!(ppSoundSmp->nMinBufSize < dwRawSize)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25f);
         exit(-1);
       }
 
-      ppSoundSmp->nPcmSize = nInputSize;
+      ppSoundSmp->nPcmSize = dwRawSize;
       ppSoundSmp->pbRawData = pPcmData;
       WriteToBuffer(ppSoundSmp, 0, 0, ppSoundSmp->nBufSize);
       ppSoundSmp->bLoaded = 1;

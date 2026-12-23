@@ -187,7 +187,7 @@ void __stdcall RevealRoom(struct ROOM * pRoom, int32_t bForceReveal, struct D2Au
 void __stdcall AutoMapUpdate();
 void __stdcall SetRefreshDelay();
 void __stdcall RevealRoomCallback(struct ROOM * pRoom);
-void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, int32_t nY);
+void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCelNum, int32_t nX, int32_t nY);
 // Recursively draws automap cell tree using AVL node traversal. Applies fade effects, draws tiles with alpha based on game state. Checks viewport clipping and player proximity for highlight.
 void __fastcall DrawCellTree(struct D2AutomapCellStrc * pCell, struct D2AutomapDrawCtxStrc * apDC6Layers);
 // DrawMap - Renders all automap cell sprites.

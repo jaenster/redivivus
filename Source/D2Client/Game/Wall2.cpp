@@ -1089,7 +1089,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(::UNIT * p) {
 // Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pDrawContext (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to sAddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pDrawContext[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
 // 1.14d mac: 0007e086
 BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * pDrawContext) {
-    D2Wall2DrawListStrc* pWall2 = &pDrawContext->pGameView->sWall2;
+    D2Wall2DrawListStrc* pWall = &pDrawContext->pGameView->sWall2;
     RECT rcRoom;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetMinimapRect(pRoom, (int32_t*)&rcRoom);
     if (rcRoom.left > pDrawContext->rcCull.right) {
@@ -1112,10 +1112,10 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
       D2DrlgTileDataStrc* pTile = &pTiles[nTileIdx];
       D2TileLibraryEntryStrc* pTileLibEntry = pTile->pTileLibraryEntry;
       int nHeight = D2CMP::DUNGEON::Dungeon::TileProjectGetRoofHeightIndex(pTileLibEntry);
-      int nIsoY;
-      int nIsoX;
-      D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &nIsoX, &nIsoY);
-      nIsoY--;
+      int lTileY;
+      int lTileX;
+      D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &lTileX, &lTileY);
+      lTileY--;
       if (pTile->nScreenX > pDrawContext->rcCull.right) {
         continue;
       }
@@ -1129,28 +1129,28 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
       if (nScreenY - nHeight < pDrawContext->rcCull.top) {
         continue;
       }
-      if (!sIsInDrawGrid(pWall2, nIsoX, nIsoY)) {
+      if (!sIsInDrawGrid(pWall, lTileX, lTileY)) {
         continue;
       }
-      nIsoX -= pWall2->nWall2GridOriginX;
-      nIsoY -= pWall2->nWall2GridOriginY;
-      D2Wall2CellStrc* pCell = &pWall2->pSquares[nIsoX + pWall2->dwSquareSide * nIsoY];
+      lTileX -= pWall->nWall2GridOriginX;
+      lTileY -= pWall->nWall2GridOriginY;
+      D2Wall2CellStrc* pCell = &pWall->pSquares[lTileX + pWall->dwSquareSide * lTileY];
       pCell->dwFlags = 0;
       if (!(pTile->nFlags & 0x1c000)) {
-        sAddShadowPassTile(pCell, pRoom, pTile, pWall2);
+        sAddShadowPassTile(pCell, pRoom, pTile, pWall);
       } else {
         switch (pTile->eTileType) {
           case 15:
-            sAddRoofTile(pWall2, pCell, pRoom, pTile);
+            sAddRoofTile(pWall, pCell, pRoom, pTile);
             break;
           case 16:
           case 17:
           case 18:
           case 19:
-            sAddLowerWallTile(pWall2, pCell, pRoom, pTile);
+            sAddLowerWallTile(pWall, pCell, pRoom, pTile);
             break;
           default:
-            sAddWallTile(pWall2, pCell, pRoom, pTile);
+            sAddWallTile(pWall, pCell, pRoom, pTile);
             break;
         }
       }
@@ -1160,10 +1160,10 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
     for (nTileIdx = 0; nTileIdx < nTileCount; nTileIdx++) {
       D2DrlgTileDataStrc* pTile = &pTiles[nTileIdx];
       int nHeight = D2CMP::DUNGEON::Dungeon::TileProjectGetRoofHeightIndex(pTile->pTileLibraryEntry);
-      int nIsoY;
-      int nIsoX;
-      D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &nIsoX, &nIsoY);
-      nIsoY--;
+      int lTileY;
+      int lTileX;
+      D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &lTileX, &lTileY);
+      lTileY--;
       if (pTile->nScreenX > pDrawContext->rcCull.right) {
         continue;
       }
@@ -1176,12 +1176,12 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
       if (pTile->nScreenY - nHeight < pDrawContext->rcCull.top) {
         continue;
       }
-      if (!sIsInDrawGrid(pWall2, nIsoX, nIsoY)) {
+      if (!sIsInDrawGrid(pWall, lTileX, lTileY)) {
         continue;
       }
-      nIsoX -= pWall2->nWall2GridOriginX;
-      nIsoY -= pWall2->nWall2GridOriginY;
-      sAddShadowPassTile(&pWall2->pSquares[nIsoX + pWall2->dwSquareSide * nIsoY], pRoom, pTile, pWall2);
+      lTileX -= pWall->nWall2GridOriginX;
+      lTileY -= pWall->nWall2GridOriginY;
+      sAddShadowPassTile(&pWall->pSquares[lTileX + pWall->dwSquareSide * lTileY], pRoom, pTile, pWall);
     }
 
     if (pDrawContext->nTickCount) {
@@ -1189,31 +1189,31 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
     }
 
     for (::UNIT* pUnit = D2Common::DUNGEON::Dungeon::DrlgRoomGetFirstUnitInRoom(pRoom); pUnit; pUnit = pUnit->ptRoomNext) {
-      int nIsoX = D2Common::Units::GetScreenX(pUnit);
-      int nIsoY = D2Common::Units::GetScreenY(pUnit);
-      D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(nIsoX, nIsoY, &nIsoX, &nIsoY);
-      if (!sIsInDrawGrid(pWall2, nIsoX, nIsoY)) {
+      int lTileX = D2Common::Units::GetScreenX(pUnit);
+      int lTileY = D2Common::Units::GetScreenY(pUnit);
+      D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(lTileX, lTileY, &lTileX, &lTileY);
+      if (!sIsInDrawGrid(pWall, lTileX, lTileY)) {
         continue;
       }
-      nIsoX -= pWall2->nWall2GridOriginX;
-      nIsoY -= pWall2->nWall2GridOriginY;
-      if (nIsoX < 0 || nIsoX >= pWall2->dwSquareSide) {
+      lTileX -= pWall->nWall2GridOriginX;
+      lTileY -= pWall->nWall2GridOriginY;
+      if (lTileX < 0 || lTileX >= pWall->dwSquareSide) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
         exit(-1);
       }
-      if (nIsoY < 0 || nIsoY >= pWall2->dwSquareSide) {
+      if (lTileY < 0 || lTileY >= pWall->dwSquareSide) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
         exit(-1);
       }
-      D2Wall2CellStrc* pCell = &pWall2->pSquares[nIsoX + pWall2->dwSquareSide * nIsoY];
+      D2Wall2CellStrc* pCell = &pWall->pSquares[lTileX + pWall->dwSquareSide * lTileY];
       if (UNIT::CUnit::IsAlive(pUnit)) {
-        sInsertUnitDraw(pWall2, pCell, pUnit);
+        sInsertUnitDraw(pWall, pCell, pUnit);
       } else if (FlagBit_D2UnitStrc_eUnitFlags_20(pUnit)) {
-        sInsertUnitDraw(pWall2, pCell, pUnit);
+        sInsertUnitDraw(pWall, pCell, pUnit);
       } else {
-        sInsertUnitDrawBelow(pWall2, pUnit, pCell);
+        sInsertUnitDrawBelow(pWall, pUnit, pCell);
         if (FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit)) {
-          sInsertUnitShadowDraw(pWall2, pCell, pUnit);
+          sInsertUnitShadowDraw(pWall, pCell, pUnit);
         }
       }
     }

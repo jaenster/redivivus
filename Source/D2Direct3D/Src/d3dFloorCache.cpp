@@ -263,7 +263,7 @@ void __fastcall PromoteNodeToMRU(D3DFloorCacheStrc * pCache, int nIndex) {
     }
 }
 
-// Evicts the least-recently-used node of a D3D floor-texture cache: unlinks the head of the used list, clears its tile's nTextureCacheIndex, appends it to the free list. D3D twin of EvictLRU (0050f6d0) without the null-tile halt.
+// Evicts the least-recently-used node of a D3D floor-texture cache: unlinks the head of the used list, clears its tile's sCacheIndex, appends it to the free list. D3D twin of EvictLRU (0050f6d0) without the null-tile halt.
 // Provenance: 1.14d asm 006bb330..006bb38a; no references (EnsureAvailableNode inlines the same body).
 inline void __fastcall EvictLRU(D3DFloorCacheStrc * pCache) {
     D3DFloorCacheNodeStrc* pEvictNode;
@@ -291,7 +291,7 @@ inline void __fastcall EvictLRU(D3DFloorCacheStrc * pCache) {
 }
 
 // Removes the floor-cache node at 0-based nTileIndex (RemoveNodeByIndex), clears its tile's
-// nTextureCacheIndex (word [pTile+0x42]) and detaches the tile when one is attached, then appends the node
+// sCacheIndex (word [pTile+0x42]) and detaches the tile when one is attached, then appends the node
 // to the free list and decrements nUsedCount. No-op when the cache is empty.
 // Provenance: 1.14d asm 006bb390; Direct3D twin of InvalidateByIndex (0050f750) without its null-tile
 // halt.
@@ -405,7 +405,7 @@ void __fastcall InvalidateTileCachesForEntry(D2TileLibraryEntryStrc * pTile) {
 
     do {
       short int wSubtileId;
-      wSubtileId = pTile->ptCompArray[nOpEntryIndex].nTextureCacheIndex;
+      wSubtileId = pTile->ptCompArray[nOpEntryIndex].sCacheIndex;
       if (wSubtileId > 0) {
         d3dSubtileCache::InvalidateByIndex(&gtSubtileCache, (int)(short int)(wSubtileId - 1));
       }

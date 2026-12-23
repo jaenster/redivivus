@@ -51,7 +51,7 @@ void __fastcall DecompressRLEWithBlend3(uint8_t * pbSrcStream, uint8_t * pbDst, 
 void __fastcall DecompressRLEWithBlend3AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pBlendTable);
 BOOL __stdcall ToggleLowQuality();
 // Decompress RLE image data - dispatcher to choose optimal decompression path
-void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nStartRow, int32_t nRowCount, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2);
+void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nLinesToSkip, int32_t nLinesToDraw, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2);
 // Decompresses RLE-compressed image data with radial effect mapping for circular/radial patterns
 void __fastcall DecompressRLEWithEffect(int32_t nStride);
 void __fastcall DecompressRLEWithAlpha(struct DC6Block * pFrameBlock, BYTE * pDst, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nSkipRows, int32_t nRowCount, BYTE * pBlendTable, uint8_t byBlendColor);

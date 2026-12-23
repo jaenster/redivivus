@@ -80,7 +80,7 @@ pfnCelPixelDataFree __fastcall GetPixelDataFreeCallback(void * pUnusedEcx);
 void Unknown1();
 uint32_t __stdcall RoundUpToMultiple(uint32_t nValue, uint32_t nMultiple);
 void __stdcall FreeCelFileAndData(struct DC6 * pCelFile);
-void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, uint32_t dwImageByteStride, uint32_t nHeight, uint32_t dwPixelWidth, uint32_t nOffsetX, uint32_t nOffsetY, uint32_t nFlip);
+void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, uint32_t dwImageByteStride, uint32_t dwPixelHeight, uint32_t dwPixelWidth, uint32_t nOffsetX, uint32_t nOffsetY, uint32_t nFlip);
 void __stdcall FreeCachedCelFrame(uint32_t dwHashVal);
 uint32_t __stdcall CreateCelFileFromCache(uint32_t nCelListKey, struct DC6 * * ppCelFileOut);
 uint32_t __stdcall RoundUpToMultiple2(uint32_t nValue, uint32_t nMultiple);

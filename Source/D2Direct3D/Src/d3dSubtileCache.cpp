@@ -236,7 +236,7 @@ void __fastcall InvalidateByIndex(D3DSubtileCacheStrc * pCache, int nTileIndex) 
     D3DSubtileCacheNodeStrc* pNode = RemoveNodeByIndex(pCache, nTileIndex);
     if (pNode) {
       if (pNode->pSubTile) {
-        pNode->pSubTile->nTextureCacheIndex = 0;
+        pNode->pSubTile->sCacheIndex = 0;
         pNode->pSubTile = 0;
       }
       if (!pCache->pFreeHead) {
@@ -282,7 +282,7 @@ static inline void __fastcall EvictLRU(D3DSubtileCacheStrc * pCache) {
     pNode = PopUsedHead(pCache);
     if (pNode) {
       if (pNode->pSubTile) {
-        pNode->pSubTile->nTextureCacheIndex = 0;
+        pNode->pSubTile->sCacheIndex = 0;
         pNode->pSubTile = 0;
       }
       if (!pCache->pFreeHead) {

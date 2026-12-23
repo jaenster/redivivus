@@ -924,11 +924,11 @@
           "Stack[0x10]:4"
         ],
         [
-          "nStartRow",
+          "nLinesToSkip",
           "Stack[0x14]:4"
         ],
         [
-          "nRowCount",
+          "nLinesToDraw",
           "Stack[0x18]:4"
         ],
         [

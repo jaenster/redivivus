@@ -2388,8 +2388,8 @@ static DRLG_LEVEL * sFixDrlgLevelForSpiderForest(DRLG_LEVEL * pLevel) {
 
     D2DrlgSubLevelPlaceStrc* pNew = &aSubLevels[1];
     while (nPlaced < 3) {
-        int nParent = D2_SeedRollLimited(&pDrlg->nSeed, nPlaced);
-        sCalcSubLevelPlacement(nSizeY, nSizeX, pNew, &aSubLevels[nParent].sCoords, D2_SeedRoll(&pDrlg->nSeed) % 5);
+        int nBaseOn = D2_SeedRollLimited(&pDrlg->nSeed, nPlaced);
+        sCalcSubLevelPlacement(nSizeY, nSizeX, pNew, &aSubLevels[nBaseOn].sCoords, D2_SeedRoll(&pDrlg->nSeed) % 5);
 
         for (i = 0; i < nPlaced; i++) {
             if (!DrlgRoom::CoordsWithinDistance(&aSubLevels[i].sCoords, &pNew->sCoords, 0)) {
@@ -2400,10 +2400,10 @@ static DRLG_LEVEL * sFixDrlgLevelForSpiderForest(DRLG_LEVEL * pLevel) {
             continue;
         }
 
-        aSubLevels[nParent].apLinks[aSubLevels[nParent].nBranch] = pNew;
-        pNew->pParent = &aSubLevels[nParent];
-        aSubLevels[nParent].nBranch++;
-        if (aSubLevels[nParent].nBranch > JUNGLE_MAX_ATTACH) {
+        aSubLevels[nBaseOn].apLinks[aSubLevels[nBaseOn].nBranch] = pNew;
+        pNew->pParent = &aSubLevels[nBaseOn];
+        aSubLevels[nBaseOn].nBranch++;
+        if (aSubLevels[nBaseOn].nBranch > JUNGLE_MAX_ATTACH) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x63e);
             exit(-1);
         }

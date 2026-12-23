@@ -1134,7 +1134,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nQualityTier",
+          "wVersion",
           "Stack[0xc]:2"
         ]
       ]

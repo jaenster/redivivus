@@ -633,10 +633,10 @@ void __fastcall GetMinAndMaxCoordinatesFromLevel(DRLG_LEVEL * pLevel, int * pOut
 // Adjusts all RoomEx world positions in a level to match the level's own world position. Called by GenerateLevel after rooms are placed. Asserts level and rooms exist, and that room extents fit within level size.
 // 1.14d mac: 0014d159
 void __fastcall AdjustRoomCoordinates(DRLG_LEVEL * pDrlgLevel) {
-    int nMinY;
-    int nMaxY;
-    int nMinX;
-    int nMaxX;
+    int nTileMinY;
+    int nTileMaxY;
+    int nTileMinX;
+    int nTileMaxX;
     if (!pDrlgLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e3);
       exit(-1);
@@ -648,20 +648,20 @@ void __fastcall AdjustRoomCoordinates(DRLG_LEVEL * pDrlgLevel) {
       exit(-1);
     }
 
-    GetMinAndMaxCoordinatesFromLevel(pDrlgLevel, &nMinX, &nMinY, &nMaxX, &nMaxY);
+    GetMinAndMaxCoordinatesFromLevel(pDrlgLevel, &nTileMinX, &nTileMinY, &nTileMaxX, &nTileMaxY);
     DRLG_ROOM* pCurrent = pRoomEx;
-    if (pDrlgLevel->sCoordinatesAndSize.WorldSize.x < nMaxX - nMinX) {
+    if (pDrlgLevel->sCoordinatesAndSize.WorldSize.x < nTileMaxX - nTileMinX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2eb);
       exit(-1);
     }
-    if (pDrlgLevel->sCoordinatesAndSize.WorldSize.y < nMaxY - nMinY) {
+    if (pDrlgLevel->sCoordinatesAndSize.WorldSize.y < nTileMaxY - nTileMinY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ec);
       exit(-1);
     }
 
     do {
-      pCurrent->sCoords.WorldPosition.x += pDrlgLevel->sCoordinatesAndSize.WorldPosition.x - nMinX;
-      pCurrent->sCoords.WorldPosition.y += pDrlgLevel->sCoordinatesAndSize.WorldPosition.y - nMinY;
+      pCurrent->sCoords.WorldPosition.x += pDrlgLevel->sCoordinatesAndSize.WorldPosition.x - nTileMinX;
+      pCurrent->sCoords.WorldPosition.y += pDrlgLevel->sCoordinatesAndSize.WorldPosition.y - nTileMinY;
       pCurrent = pCurrent->pRoomExNext;
     } while (pCurrent);
 }

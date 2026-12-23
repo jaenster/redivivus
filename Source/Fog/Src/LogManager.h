@@ -42,7 +42,7 @@ struct D2HighResTimestampStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2LogRecordStrc {
     /* 0x00 */ StormLinkStrc tLink;
     /* 0x08 */ uint32_t nSize;
-    /* 0x0C */ int32_t nType;
+    /* 0x0C */ int32_t msgType;
     /* 0x10 */ BOOL bTimestamp;
     /* 0x14 */ SYSTEMTIME tTime;
     /* 0x24 */ char szFileName[0];
@@ -83,7 +83,7 @@ void __fastcall WriteRealmStartupHeader(FILE * pFile);
 FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotIndex);
 void __fastcall FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(char * szGameLogsPath, int32_t nGameLogsPathLength);
 // Writes a log record whose body is a hex dump to its log file, one formatted line at a time.
-void __fastcall WriteHexDumpLogEntry(struct D2LogRecordStrc * pLogRecord);
+void __fastcall WriteHexDumpLogEntry(struct D2LogRecordStrc * printMsg);
 void __stdcall CloseStaleLogFileHandles();
 void __fastcall DeleteOldLogFile(FILETIME * pRefFileTime, char * szFileName);
 void __fastcall CloseLogFileByName(uint8_t * szFileName);
@@ -96,7 +96,7 @@ long __fastcall GetLogFileSize(uint8_t * szFileName);
 // @sourcefile .\Src\LogManager.cpp
 char * __fastcall ReadLogFileRange(uint8_t * szFileName, int32_t nStartOffset, int32_t nEndOffset);
 // Writes one log record to its log file, prefixed with the record's time of day.
-void __fastcall LogToFile(struct D2LogRecordStrc * pLogRecord);
+void __fastcall LogToFile(struct D2LogRecordStrc * printMsg);
 uint32_t * __fastcall TSLinkConstruct(uint32_t * pData);
 int32_t __thiscall NormalizeListNodePointer(int32_t pThis, int32_t pNodePtr);
 void __stdcall ExitOrCrashCleanup();

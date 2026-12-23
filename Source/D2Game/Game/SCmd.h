@@ -497,8 +497,8 @@ void __fastcall SendSetAllSkills(struct SCLIENT * pClient, struct UNIT * pUnit);
 // Builds and sends S2C packet 0x93 (8 bytes) to adjust skill level bonuses filtered by element type and skill tree page. Used for item mods like "+1 to Fire Skills" or "+2 to [class] Skill Tab". If bAllPages is 0, nSkillPage is overridden to 4 (all pages). Appears to be dead code in 1.14d — zero callers, superseded by packet 0x94 bulk skill sync.
 void __fastcall SendSkillTabBonusDelta(struct SCLIENT * pClient, uint32_t dwPlayerGUID, int8_t nBonusDelta, uint8_t neSkillEType, int32_t bAllPages, uint8_t nSkillPage);
 void __stdcall Unknown1(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3);
-void __fastcall SendChatStart(struct SCLIENT * pClient, struct D2SCmdChatStartStrc * pPacket);
-void __fastcall SendSystemMsg(struct SCLIENT * pClient, struct D2SCmdSystemMsgStrc * pEventPacket);
+void __fastcall SendChatStart(struct SCLIENT * pClient, struct D2SCmdChatStartStrc * pChatData);
+void __fastcall SendSystemMsg(struct SCLIENT * pClient, struct D2SCmdSystemMsgStrc * pSystemMsg);
 void __fastcall SendNpcInfo(struct SCLIENT * pClient, struct D2SCmdPresetTalkStrc * pPacket);
 void __fastcall SendActTimeOfDay(struct SCLIENT * pClient, struct D2SCmdActTimeOfDayStrc * pPacketData);
 void __fastcall QueueThreeBytePacket(struct SCLIENT * pClient, uint8_t * pPacket);

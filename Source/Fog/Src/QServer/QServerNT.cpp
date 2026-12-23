@@ -144,12 +144,12 @@ static SOCKET __stdcall sQSNTAccept(D2QServerStrc * pQServer, sockaddr * pSockAd
     LeaveCriticalSection(pCsTelemetry);
 
 #if defined(_WIN32)
-    SOCKET hSocket = ::accept(pQServer->aListenSockets[nWorkerIndex], pSockAddr, pSockAddrLen);
+    SOCKET hNewSocket = ::accept(pQServer->aListenSockets[nWorkerIndex], pSockAddr, pSockAddrLen);
 #else
-    SOCKET hSocket = _Wrappers::accept(pQServer->aListenSockets[nWorkerIndex], pSockAddr, pSockAddrLen);
+    SOCKET hNewSocket = _Wrappers::accept(pQServer->aListenSockets[nWorkerIndex], pSockAddr, pSockAddrLen);
 #endif
     QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAccept);
-    if (hSocket == INVALID_SOCKET) {
+    if (hNewSocket == INVALID_SOCKET) {
       EnterCriticalSection(pCsTelemetry);
       ++pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptSocketErrors;
       LeaveCriticalSection(pCsTelemetry);
@@ -181,30 +181,30 @@ static SOCKET __stdcall sQSNTAccept(D2QServerStrc * pQServer, sockaddr * pSockAd
       ++pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptPolicyRejects;
       LeaveCriticalSection(pCsTelemetry);
       const char* szReason = nRejectReason == 1 ? "user on hack list" : (nRejectReason == 2 ? "user logged on twice" : "user spamming with reconnects");
-      LogManager::TraceToModuleLog("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", hSocket, inet_ntoa(*pClientIp), szReason);
-      Safesock::CloseSocket(hSocket);
+      LogManager::TraceToModuleLog("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", hNewSocket, inet_ntoa(*pClientIp), szReason);
+      Safesock::CloseSocket(hNewSocket);
       return INVALID_SOCKET;
     }
 
-    D2QServerClientConnectionStrc* pClient = &QSrvAddClient(pQServer, hSocket, pClientIp->s_addr)->client;
+    D2QServerClientConnectionStrc* pClient = &QSrvAddClient(pQServer, hNewSocket, pClientIp->s_addr)->client;
     pClient->nWorkerIndex = nWorkerIndex;
     QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAddClient);
 
     u_long ulNonBlocking = 1;
-    ioctlsocket(hSocket, -0x7ffb9982, &ulNonBlocking); // FIONBIO
+    ioctlsocket(hNewSocket, -0x7ffb9982, &ulNonBlocking); // FIONBIO
     nRejectReason = sizeof(sockaddr_in);
-    getpeername(hSocket, (sockaddr*)&pClient->peerSockaddr, &nRejectReason);
+    getpeername(hNewSocket, (sockaddr*)&pClient->peerSockaddr, &nRejectReason);
     Storm::Source::SMem::SMemZero(pClient->peerSockaddr.sin_zero, sizeof(pClient->peerSockaddr.sin_zero));
     nRejectReason = sizeof(sockaddr_in);
-    getsockname(hSocket, (sockaddr*)&pClient->localSockaddr, &nRejectReason);
+    getsockname(hNewSocket, (sockaddr*)&pClient->localSockaddr, &nRejectReason);
     Storm::Source::SMem::SMemZero(pClient->localSockaddr.sin_zero, sizeof(pClient->localSockaddr.sin_zero));
-    if (pClient->socket != hSocket) {
+    if (pClient->socket != hNewSocket) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x4e4);
       exit(-1);
     }
 
 #if !D2_MAC_CARBON
-    CreateIoCompletionPort((HANDLE)hSocket, pQServer->aIoCompletionPorts[nWorkerIndex], pClient->nClientToken, 0);
+    CreateIoCompletionPort((HANDLE)hNewSocket, pQServer->aIoCompletionPorts[nWorkerIndex], pClient->nClientToken, 0);
 #endif
     QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAttachIocp);
 
@@ -224,7 +224,7 @@ static SOCKET __stdcall sQSNTAccept(D2QServerStrc * pQServer, sockaddr * pSockAd
     EnterCriticalSection(pCsTelemetry);
     ++pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptedClients;
     LeaveCriticalSection(pCsTelemetry);
-    return hSocket;
+    return hNewSocket;
 }
 
 static int __stdcall BeginAsyncWriteForClient(D2QServerStrc * pQServer, D2QServerClientConnectionStrc * pClient) {

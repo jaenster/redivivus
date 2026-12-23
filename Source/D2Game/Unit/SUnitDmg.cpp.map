@@ -2629,7 +2629,7 @@
           "EDX:4"
         ],
         [
-          "pPartyExp",
+          "pnPartyExp",
           "Stack[0x4]:4"
         ]
       ]

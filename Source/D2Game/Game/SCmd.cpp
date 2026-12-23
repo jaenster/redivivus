@@ -988,7 +988,7 @@ void __fastcall SendSetAllSkills(SCLIENT * pClient, ::UNIT * pUnit) {
     D2SkillStrc* pSkill;
     ::SGAMEDATA* pGame;
     uint8_t* pPktBuf;
-    int nSkillCountIter;
+    int nSkills;
     eD2Skills eSkillId;
     uint8_t* pSkillEntryBuf;
     D2SkillListStrc* pSkillInfo;
@@ -1006,28 +1006,28 @@ void __fastcall SendSetAllSkills(SCLIENT * pClient, ::UNIT * pUnit) {
       }
 
       pSkill = D2Common::Skills::GetFirstSkill(pSkillInfo);
-      nSkillCountIter = 0;
+      nSkills = 0;
       while (pSkill) {
         pSkill = D2Common::Skills::GetNext(pSkill);
-        nSkillCountIter++;
+        nSkills++;
       }
 
       pGame = Clients::GetGame(pClient);
-      nSize = nSkillCountIter * 3 + 6;
+      nSize = nSkills * 3 + 6;
       pPktBuf = (uint8_t*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, nSize, ".\\GAME\\SCmd.cpp", 0x568);
       pSkillEntryBuf = pPktBuf + 6;
       *pPktBuf = 0x94;
-      if (!(nSkillCountIter < 0x100)) {
+      if (!(nSkills < 0x100)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56e);
         exit(-1);
       }
 
-      pPktBuf[1] = (uint8_t)nSkillCountIter;
+      pPktBuf[1] = (uint8_t)nSkills;
       *(int*)(pPktBuf + 2) = GetGUIDInline(pUnit);
       pSkill = D2Common::Skills::GetFirstSkill(pSkillInfo);
       while (pSkill) {
-        nSkillCountIter = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-        pSkillEntryBuf[2] = (uint8_t)nSkillCountIter;
+        nSkills = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
+        pSkillEntryBuf[2] = (uint8_t)nSkills;
         eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\GAME\\SCmd.cpp", 0x576);
         *(short int*)pSkillEntryBuf = (short int)eSkillId;
         pSkill = D2Common::Skills::GetNext(pSkill);
@@ -1061,46 +1061,46 @@ void __stdcall Unknown1(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3) {
 }
 
 // 1.14d mac: 001b1c79
-void __fastcall SendChatStart(SCLIENT * pClient, D2SCmdChatStartStrc * pPacket) {
+void __fastcall SendChatStart(SCLIENT * pClient, D2SCmdChatStartStrc * pChatData) {
     D2SCmdChatStartStrc sPacket;
     char cCur;
-    int nLen = (int)strlen(pPacket->bCustomText);
+    int nLen = (int)strlen(pChatData->bCustomText);
     if ((uint32_t)nLen >= CHAT_MAX_CHAR_LENGTH) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ba);
       exit(-1);
     }
-    if (pPacket->bCustomText[0xff] != '\0') {
-      pPacket->bCustomText[0xff] = '\0';
+    if (pChatData->bCustomText[0xff] != '\0') {
+      pChatData->bCustomText[0xff] = '\0';
     }
 
-    sPacket.nPacketId = pPacket->nPacketId;
-    sPacket.nMessageType = pPacket->nMessageType;
-    sPacket.nLanguage = pPacket->nLanguage;
-    sPacket.nMsgSubType = pPacket->nMsgSubType;
-    sPacket.nUnitGUID = pPacket->nUnitGUID;
-    sPacket.nMessageColor = pPacket->nMessageColor;
-    sPacket.nColor = pPacket->nColor;
-    uint32_t nNameLen = Storm::Source::SSTR::SStrCopy(sPacket.szName, pPacket->szName, sizeof(sPacket.szName));
+    sPacket.nPacketId = pChatData->nPacketId;
+    sPacket.nMessageType = pChatData->nMessageType;
+    sPacket.nLanguage = pChatData->nLanguage;
+    sPacket.nMsgSubType = pChatData->nMsgSubType;
+    sPacket.nUnitGUID = pChatData->nUnitGUID;
+    sPacket.nMessageColor = pChatData->nMessageColor;
+    sPacket.nColor = pChatData->nColor;
+    uint32_t nNameLen = Storm::Source::SSTR::SStrCopy(sPacket.szName, pChatData->szName, sizeof(sPacket.szName));
     char* const pPacketBytes = reinterpret_cast<char*>(&sPacket);
     char* const pMessage = pPacketBytes + offsetof(D2SCmdChatStartStrc, szName) + nNameLen + 1;
-    const uint32_t nMsgLen = Storm::Source::SSTR::SStrCopy(pMessage, pPacket->bCustomText, 0x100);
+    const uint32_t nMsgLen = Storm::Source::SSTR::SStrCopy(pMessage, pChatData->bCustomText, 0x100);
     const size_t nSize = nMsgLen + (pMessage - pPacketBytes) + 1;
     sQueuePacketForClient(pClient, &sPacket.nPacketId, nSize);
 }
 
 // 1.14d mac: 001b1d8c
-void __fastcall SendSystemMsg(SCLIENT * pClient, D2SCmdSystemMsgStrc * pEventPacket) {
+void __fastcall SendSystemMsg(SCLIENT * pClient, D2SCmdSystemMsgStrc * pSystemMsg) {
     int nCopyCount;
     uint8_t pktBuf[40];
     char cCur;
-    int nLen = (int)strlen(pEventPacket->bPlayerName);
+    int nLen = (int)strlen(pSystemMsg->bPlayerName);
     if ((uint32_t)nLen >= MAX_PLR_NAME_LEN) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5da);
       exit(-1);
     }
 
     uint8_t* pbyDst = pktBuf;
-    memcpy(pbyDst, pEventPacket, sizeof(D2SCmdSystemMsgStrc));
+    memcpy(pbyDst, pSystemMsg, sizeof(D2SCmdSystemMsgStrc));
     sQueuePacketForClient(pClient, pktBuf, 0x28);
 }
 

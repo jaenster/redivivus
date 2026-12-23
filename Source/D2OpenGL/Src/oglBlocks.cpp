@@ -242,11 +242,11 @@ void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
     uint8_t* pRunStart;
     uint8_t* pRun;
     uint32_t nPacked;
-    short int nTextureId = pBlock->nTextureCacheIndex;
+    short int nTextureId = pBlock->sCacheIndex;
     if (nTextureId < 0) {
       pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0x1bc);
-      nTextureId = pBlock->nTextureCacheIndex;
+      nTextureId = pBlock->sCacheIndex;
     }
 
     uint8_t* pRowDst = (uint8_t*)gpWallBlockBuffer;
@@ -292,7 +292,7 @@ void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
 
       gpTextures->vptr->CreateTexture(gpTextures, (void*)gpWallBlockBuffer, 0x20, 0x20, 2, pBlock, 0, 0);
       OGL_SetTextureFilter(1);
-      nTextureId = pBlock->nTextureCacheIndex;
+      nTextureId = pBlock->sCacheIndex;
     }
 
     CD2Textures::CD2TEXTURES_TouchEntry(gpTextures, (int)nTextureId);
@@ -315,7 +315,7 @@ void __fastcall OGL_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
     int nSubTile = 0;
     do {
       int nTextureId;
-      nTextureId = (int)pTile->ptCompArray[nSubTile].nTextureCacheIndex;
+      nTextureId = (int)pTile->ptCompArray[nSubTile].sCacheIndex;
       if (0 < nTextureId) {
         CD2Textures::CD2TEXTURES_ReleaseById(gpTextures, nTextureId);
         nSubTiles = pTile->nCompCount;

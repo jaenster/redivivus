@@ -2403,25 +2403,25 @@ static inline void sFreeScreenMessage(ScreenMessage_t * pMessage) {
 
 
 // 1.14d mac: 000ef1d3
-void __stdcall FreeAllScreenMessages(D2ScreenMessageListStrc * pList) {
-    int nCount = 0;
-    ScreenMessage_t* pMessage = pList->pHead;
+void __stdcall FreeAllScreenMessages(D2ScreenMessageListStrc * pGlobalMessageList) {
+    int wCountDeleted = 0;
+    ScreenMessage_t* pMessage = pGlobalMessageList->pHead;
     if (pMessage) {
       do {
         ScreenMessage_t* pFreeMessage = pMessage;
         pMessage = pMessage->pNext;
         sFreeScreenMessage(pFreeMessage);
-        nCount++;
+        wCountDeleted++;
       } while (pMessage);
 
-      pList->pHead = 0;
+      pGlobalMessageList->pHead = 0;
     }
-    if ((uint16_t)nCount != pList->nCount) {
+    if ((uint16_t)wCountDeleted != pGlobalMessageList->nCount) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6cd);
       exit(-1);
     }
 
-    pList->nCount = 0;
+    pGlobalMessageList->nCount = 0;
     return;
 }
 
@@ -3275,10 +3275,10 @@ static BOOL sFormatEventMessage(D2SCmdSystemMsgStrc * pEventData, uint16_t * wsz
     D2Lang::Unicode::UNISYS::win2Unicode(wszPlayerName, szRosterName, _countof(wszPlayerName));
     switch (pEventData->nArgTypes) {
       case 1:
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x277a), wszPlayerName);
+        D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x277a), wszPlayerName);
         break;
       case 2:
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x277b), wszPlayerName);
+        D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x277b), wszPlayerName);
         break;
       case 3:
         D2Lang::Unicode::UNISYS::strcpy(wszText, wszPlayerName);
@@ -3310,10 +3310,10 @@ static BOOL sFormatEventMessage(D2SCmdSystemMsgStrc * pEventData, uint16_t * wsz
         D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfc0));
         break;
       case 10:
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x277c), wszPlayerName);
+        D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x277c), wszPlayerName);
         break;
       case 11:
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x277d), wszPlayerName);
+        D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x277d), wszPlayerName);
         break;
     }
 
@@ -3366,31 +3366,31 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
         D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfcc));
         break;
       case 0:
-        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(0xe37)) >= 0x104) {
+        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerDropped1)) >= MAX_GLOBAL_MESSAGE_LEN - MAX_PLR_NAME_LEN - 30) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x114c);
           exit(-1);
         }
 
         D2Lang::Unicode::UNISYS::win2Unicode(wszName, pMessageCtx->bPlayerName, _countof(wszName));
         D2Lang::Unicode::UNISYS::strcpy(wszMessage, wszName);
-        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe37));
+        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerDropped1));
         break;
       case 1:
-        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(0xe38)) >= 0x104) {
+        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerDropped2)) >= MAX_GLOBAL_MESSAGE_LEN - MAX_PLR_NAME_LEN - 30) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1152);
           exit(-1);
         }
 
         D2Lang::Unicode::UNISYS::win2Unicode(wszName, pMessageCtx->bPlayerName, _countof(wszName));
         D2Lang::Unicode::UNISYS::strcpy(wszMessage, wszName);
-        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe38));
+        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerDropped2));
         break;
       case 2:
         if (UNIT::Player::GetPlayerUnitUI() && !strcmp(pMessageCtx->bPlayerName, (char*)GAME::Roster::GetPlayerRosterName(UNIT::Player::GetPlayerUnitUI()))) {
           break;
         }
 
-        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(0xe39)) >= 0x104) {
+        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerJoined)) >= MAX_GLOBAL_MESSAGE_LEN - MAX_PLR_NAME_LEN - 30) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x115c);
           exit(-1);
         }
@@ -3400,14 +3400,14 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
           uint16_t wszAccount[16];
           Fog::File::CONTAINER_InitializeBuffer(wszAccount, 2, 0x10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           D2Lang::Unicode::UNISYS::win2Unicode(wszAccount, pMessageCtx->szName2, _countof(wszAccount));
-          D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe3b), wszName, wszAccount);
+          D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe3b), wszName, wszAccount);
           break;
         }
 
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe39), wszName);
+        D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerJoined), wszName);
         break;
       case 3:
-        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(0xe3a)) >= 0x104) {
+        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerQuit)) >= MAX_GLOBAL_MESSAGE_LEN - MAX_PLR_NAME_LEN - 30) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x116a);
           exit(-1);
         }
@@ -3417,41 +3417,41 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
           uint16_t wszAccount[16];
           Fog::File::CONTAINER_InitializeBuffer(wszAccount, 2, 0x10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           D2Lang::Unicode::UNISYS::win2Unicode(wszAccount, pMessageCtx->szName2, _countof(wszAccount));
-          D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe3c), wszName, wszAccount);
+          D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe3c), wszName, wszAccount);
           break;
         }
 
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe3a), wszName);
+        D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerQuit), wszName);
         break;
       case 4:
-        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(0xe3d)) >= 0x104) {
+        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerNotInGame)) >= MAX_GLOBAL_MESSAGE_LEN - MAX_PLR_NAME_LEN - 30) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1178);
           exit(-1);
         }
 
         D2Lang::Unicode::UNISYS::win2Unicode(wszName, pMessageCtx->bPlayerName, _countof(wszName));
         D2Lang::Unicode::UNISYS::strcpy(wszMessage, wszName);
-        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe3d));
+        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerNotInGame));
         break;
       case 13:
-        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(0xe44)) >= 0x104) {
+        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerNotListening)) >= MAX_GLOBAL_MESSAGE_LEN - MAX_PLR_NAME_LEN - 30) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x117e);
           exit(-1);
         }
 
         D2Lang::Unicode::UNISYS::win2Unicode(wszName, pMessageCtx->bPlayerName, _countof(wszName));
         D2Lang::Unicode::UNISYS::strcpy(wszMessage, wszName);
-        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe44));
+        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerNotListening));
         break;
       case 5:
-        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(0xe3e)) >= 0x104) {
+        if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerNotInBattlenet)) >= MAX_GLOBAL_MESSAGE_LEN - MAX_PLR_NAME_LEN - 30) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1184);
           exit(-1);
         }
 
         D2Lang::Unicode::UNISYS::win2Unicode(wszName, pMessageCtx->bPlayerName, _countof(wszName));
         D2Lang::Unicode::UNISYS::strcpy(wszMessage, wszName);
-        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe3e));
+        D2Lang::Unicode::UNISYS::toUnicode(wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(strPlayerNotInBattlenet));
         break;
       case 6: {
         D2Lang::Unicode::UNISYS::win2Unicode(wszName, pMessageCtx->bPlayerName, _countof(wszName));
@@ -3521,16 +3521,16 @@ void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
         return;
       case 11:
         D2Lang::Unicode::UNISYS::win2Unicode(wszName, pMessageCtx->bPlayerName, _countof(wszName));
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x69b), wszName);
+        D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x69b), wszName);
         break;
       case 15:
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe43), pMessageCtx->nMessageValue);
+        D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe43), pMessageCtx->nMessageValue);
         break;
       case 17:
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2afc), pMessageCtx->nMessageValue);
+        D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2afc), pMessageCtx->nMessageValue);
         break;
       case 18:
-        D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2afd));
+        D2Lang::Unicode::UNISYS::sprintf(MAX_GLOBAL_MESSAGE_LEN, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2afd));
         if (GAME::Game::ghAct) {
           D2Common::Environment::DrlgEnvInitEnvironment(GAME::Game::ghAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
         }

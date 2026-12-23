@@ -507,7 +507,7 @@ static inline void MoveNodeToSubTile(D2GroundSubTileStrc * pDstSubTile, D2TileCm
 // @sourcefile .\SRC\Tilecmp.cpp
 // @note ESI nErrLine is not a real input (ESI is only saved, then overwritten at 00609c82). It stays because the halt tail at 00609cbb is reached at two stack depths (PUSH 0x202 with ESI/EDI saved, PUSH 0x213 after POP ESI); without it the decompiler reads the 0x213 slot as an unaffected ESI.
 static void __stdcall sSerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSet, D2TileLibraryEntryStrc * pDstEntry, uintptr_t nErrLine) {
-    int nCopiedNodes;
+    int nTileComp;
     uint16_t wOrientationTmp;
     pDstEntry->nDirection = pSrcTileSet->nDirection;
     pDstEntry->nRoofHeight = pSrcTileSet->wRoofHeight;
@@ -521,8 +521,8 @@ static void __stdcall sSerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSet, D2Ti
     pDstEntry->transparentColorRGB24 = pSrcTileSet->sTransparentColor;
     pDstEntry->nCompCount = pSrcTileSet->nNodeCount;
     memcpy(pDstEntry->abSubTileFlags, pSrcTileSet->abSubTileFlags, sizeof(pSrcTileSet->abSubTileFlags));
-    nCopiedNodes = pDstEntry->nCompCount;
-    size_t nNodeArrayBytes = nCopiedNodes * sizeof(D2GroundSubTileStrc);
+    nTileComp = pDstEntry->nCompCount;
+    size_t nNodeArrayBytes = nTileComp * sizeof(D2GroundSubTileStrc);
     if (nNodeArrayBytes) {
       D2GroundSubTileStrc* pSerialNodeArray;
       pSerialNodeArray = (D2GroundSubTileStrc*)D2_ALLOC_AT(nNodeArrayBytes, ".\\SRC\\Tilecmp.cpp", 0x201);
@@ -538,15 +538,15 @@ static void __stdcall sSerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSet, D2Ti
     }
 
     D2TileCmpTileNodeStrc* pSrcTileNode = pSrcTileSet->pNodeHead;
-    nCopiedNodes = 0;
+    nTileComp = 0;
     if (pSrcTileNode) {
       do {
-        MoveNodeToSubTile(&pDstEntry->ptCompArray[nCopiedNodes], pSrcTileNode);
+        MoveNodeToSubTile(&pDstEntry->ptCompArray[nTileComp], pSrcTileNode);
         pSrcTileNode = pSrcTileNode->pNext;
-        nCopiedNodes++;
+        nTileComp++;
       } while (pSrcTileNode);
     }
-    if (nCopiedNodes != pDstEntry->nCompCount) {
+    if (nTileComp != pDstEntry->nCompCount) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x213);
       exit(-1);
     }

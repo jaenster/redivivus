@@ -346,7 +346,7 @@ static int32_t sExtractPathFromResult(D2PathTypeArg * nPathCtx, D2DrlgRoomAStarN
 
 // Top-level A* pathfinding function for PathTypeFunc_00. Initializes the search grid, computes initial heuristic, then iteratively expands the search with increasing cost limits. Extracts and returns the found path length (0 if no path found).
 int32_t __thiscall FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, D2PathTypeArg * pPathTypeArg) {
-    if (pRoomCoords->nSizeGameX * pRoomCoords->nSizeGameY > 50000) {
+    if (pRoomCoords->nSizeGameX * pRoomCoords->nSizeGameY > MAXPROOM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x171);
       exit(-1);
     }

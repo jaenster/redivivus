@@ -220,11 +220,11 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
       }
     }
 
-    D3DTextureCacheStrc* pCache = &gD3DGenericTextureCache.aCaches[pModeCache->nSizeClass - 1];
+    D3DTextureCacheStrc* pWhichCache = &gD3DGenericTextureCache.aCaches[pModeCache->nSizeClass - 1];
     HRESULT hResult;
-    if (pModeCache->nCacheNode && (pCache->pNodeBuffer[pModeCache->nCacheNode - 1].pPalette == pPalette || nOrigMode == 4)) {
-      d3dTextureCache::InvalidateByIndex(pCache, pModeCache->nCacheNode);
-      D3DTextureCacheNodeStrc* pHitNode = &pCache->pNodeBuffer[pModeCache->nCacheNode - 1];
+    if (pModeCache->nCacheNode && (pWhichCache->pNodeBuffer[pModeCache->nCacheNode - 1].pPalette == pPalette || nOrigMode == 4)) {
+      d3dTextureCache::InvalidateByIndex(pWhichCache, pModeCache->nCacheNode);
+      D3DTextureCacheNodeStrc* pHitNode = &pWhichCache->pNodeBuffer[pModeCache->nCacheNode - 1];
       hResult = g_pD3DDevice->SetTexture(0, pHitNode->lptexDevice);
       if (hResult) {
         ErrorLog("Failed to set texture", hResult);
@@ -235,20 +235,20 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
     IDirectDrawSurface7* lpddsMemory = (IDirectDrawSurface7*)gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass + 2];
     IDirect3DTexture2* lptexMemory = gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass - 1];
     if (!pModeCache->nCacheNode) {
-      pModeCache->nCacheNode = d3dTextureCache::EnsureAvailableNode(pCache);
+      pModeCache->nCacheNode = d3dTextureCache::EnsureAvailableNode(pWhichCache);
     }
     if (!(pModeCache->nCacheNode - 1 >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x164);
       exit(-1);
     }
-    if (!(pModeCache->nCacheNode - 1 < pCache->nMaxNumItems)) {
+    if (!(pModeCache->nCacheNode - 1 < pWhichCache->nMaxNumItems)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x165);
       exit(-1);
     }
 
     uint8_t* pPixels = sgpbDecompressionBuffer;
     uint8_t* pUploadPixels = sgpbDecompressionBuffer;
-    D3DTextureCacheNodeStrc* tCacheItem = &pCache->pNodeBuffer[pModeCache->nCacheNode - 1];
+    D3DTextureCacheNodeStrc* tCacheItem = &pWhichCache->pNodeBuffer[pModeCache->nCacheNode - 1];
     tCacheItem->pAssociatedTilePtr = pCellNode;
     tCacheItem->nTileSlotIndex = nMode;
     tCacheItem->pPalette = pPalette;

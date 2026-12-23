@@ -3032,13 +3032,13 @@ static void __stdcall sPlayerUpdateExperience(::SGAMEDATA * pGame, ::UNIT * pUni
     SUnitEvent::DispatchEventsByType(pGame, 0xc, pUnit, nullptr, nullptr);
 }
 
-// Iterator callback used when distributing kill experience to nearby party members. For each candidate player unit (pUnit), checks if dead (early-return), then tests whether the unit is within range of the victim (squared-distance threshold 0x1900). If in range, appends the unit and its level into the pPartyExp accumulator struct (max D2_MAX_PLAYERS players); halts fatally if the party array is full.
-void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, ::UNIT * pUnit, D2PartyExperienceStrc * pPartyExp) {
+// Iterator callback used when distributing kill experience to nearby party members. For each candidate player unit (pUnit), checks if dead (early-return), then tests whether the unit is within range of the victim (squared-distance threshold 0x1900). If in range, appends the unit and its level into the pnPartyExp accumulator struct (max D2_MAX_PLAYERS players); halts fatally if the party array is full.
+void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, ::UNIT * pUnit, D2PartyExperienceStrc * pnPartyExp) {
     if (UnitIsDead(pUnit)) {
       return;
     }
 
-    ::UNIT* pVictim = pPartyExp->pVictim;
+    ::UNIT* pVictim = pnPartyExp->pVictim;
     if (pVictim) {
       int32_t nVictimX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pVictim);
       int32_t nVictimY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pVictim);
@@ -3059,15 +3059,15 @@ void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, ::UNIT * pUnit, D
         return;
       }
     }
-    if (pPartyExp->nMembers >= D2_MAX_PLAYERS) {
+    if (pnPartyExp->nMembers >= D2_MAX_PLAYERS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf25);
       exit(-1);
     }
 
-    pPartyExp->pPlayers[pPartyExp->nMembers] = pUnit;
-    pPartyExp->nPlayerLevels[pPartyExp->nMembers] = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
-    pPartyExp->nPlayerLevelSum += pPartyExp->nPlayerLevels[pPartyExp->nMembers];
-    pPartyExp->nMembers++;
+    pnPartyExp->pPlayers[pnPartyExp->nMembers] = pUnit;
+    pnPartyExp->nPlayerLevels[pnPartyExp->nMembers] = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    pnPartyExp->nPlayerLevelSum += pnPartyExp->nPlayerLevels[pnPartyExp->nMembers];
+    pnPartyExp->nMembers++;
 }
 
 // Distributes kill XP among all party members near the victim. Calls ExperienceLoopOverPlayers to collect eligible players into D2PartyExperienceStrc. For a solo kill, computes and grants XP directly. For parties, computes each member's share proportionally by level and calls sPlayerUpdateExperience per member.

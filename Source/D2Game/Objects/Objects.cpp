@@ -1443,8 +1443,8 @@ void __stdcall SpawnFliesOnCorpse(::SGAMEDATA * pGame, ::UNIT * pUnit) {
           anOffsetCoord[0] = pOffset[0] + anSpawnCoord[0];
           anOffsetCoord[1] = pOffset[1] + anSpawnCoord[1];
           if (sRoomCheckSpawnCollision(pRoom, nObjSizeY, &sRoomCoords.nBackCornerGameX, anOffsetCoord, nObjSizeX) == 1) {
-            uint32_t nClassId = (D2_SeedRoll(pSeed) & 1) + 0x39;
-            if (nClassId > OBJECTCLASS_ROGUESTAKEDCORPSE2) {
+            uint32_t UnitIDType = (D2_SeedRoll(pSeed) & 1) + 0x39;
+            if (UnitIDType > OBJECTCLASS_ROGUESTAKEDCORPSE2) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7dd);
               exit(-1);
             }
@@ -1453,7 +1453,7 @@ void __stdcall SpawnFliesOnCorpse(::SGAMEDATA * pGame, ::UNIT * pUnit) {
               exit(-1);
             }
 
-            pSpawnedUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, anOffsetCoord[0], anOffsetCoord[1], pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
+            pSpawnedUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, UnitIDType, anOffsetCoord[0], anOffsetCoord[1], pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
             if (pSpawnedUnit) {
               SpawnFliesOnCorpse(pGame, pSpawnedUnit);
             }
@@ -2068,13 +2068,13 @@ void __fastcall PopulateRoomObjects(::SGAMEDATA * pGame, ROOM * pRoom) {
 
         const int nRoll = D2_SeedRoll(pRoomSeed) % 100;
         int nProbAccum = 0;
-        for (int j = 0; j < (int)_countof(pObjectGroup->dwId); ++j) {
-          const uint32_t nObjClassId = pObjectGroup->dwId[j];
+        for (int ObjIdx = 0; ObjIdx < (int)_countof(pObjectGroup->dwId); ++ObjIdx) {
+          const uint32_t nObjClassId = pObjectGroup->dwId[ObjIdx];
           if (!nObjClassId) {
             break;
           }
 
-          nProbAccum += pObjectGroup->nProbability[j];
+          nProbAccum += pObjectGroup->nProbability[ObjIdx];
           D2ObjectsTxt* pObjectType = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nObjClassId);
           if (nRoll < nProbAccum && pObjectType->Gore <= gbObjectPopulateInitialized) {
             if (pObjectType->bPopulateFunction >= 10) {
@@ -2088,12 +2088,12 @@ void __fastcall PopulateRoomObjects(::SGAMEDATA * pGame, ROOM * pRoom) {
                 exit(-1);
               }
 
-              if (pObjectGroup->bDensity[j] >= 0x80) {
+              if (pObjectGroup->bDensity[ObjIdx] >= 0x80) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc47);
                 exit(-1);
               }
 
-              (*sgPopulateTable[pObjectType->bPopulateFunction])(pGame, pRoom, pObjectGroup->bDensity[j], nObjClassId, 100);
+              (*sgPopulateTable[pObjectType->bPopulateFunction])(pGame, pRoom, pObjectGroup->bDensity[ObjIdx], nObjClassId, 100);
             }
 
             break;

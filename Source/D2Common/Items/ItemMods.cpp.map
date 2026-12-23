@@ -43,7 +43,7 @@
           "ECX:4"
         ],
         [
-          "nIndex",
+          "nMod",
           "EAX:4"
         ]
       ]
@@ -108,11 +108,11 @@
           "ECX:4"
         ],
         [
-          "nIndex",
+          "nType",
           "EDX:4"
         ],
         [
-          "nModIndex",
+          "nMod",
           "EAX:4"
         ]
       ]

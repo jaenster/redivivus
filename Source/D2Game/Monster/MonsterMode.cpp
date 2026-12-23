@@ -747,7 +747,7 @@ static uint32_t sHasAnimModeSequence(::UNIT * pUnit, eD2MonsterAnimMode eAnimMod
     }
 }; D2_STATIC_GUARD(gnMonsterAnimModeSequenceFlags, "D2Game::Monster::MonsterMode::sHasAnimModeSequence::gnMonsterAnimModeSequenceFlags");
 
-    if (!(pUnit && (int)eAnimMode < 0x10)) {
+    if (!(pUnit && (int)eAnimMode < NUM_MONSTERMODES)) {
       return 0;
     }
 
@@ -1666,7 +1666,7 @@ int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeSt
 
 // 1.14d mac: 001db8aa
 void __stdcall MonmodeInitModeChange(::UNIT * pUnit, eD2MonsterAnimMode nUnitMode, D2ModeChangeStrc * pModeChange) {
-    if ((int)nUnitMode >= 0x10) {
+    if ((int)nUnitMode >= NUM_MONSTERMODES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b8);
       exit(-1);
     }

@@ -29,7 +29,7 @@ typedef void (__stdcall *fnBinkFrameCallback)();
 #define D2_DEFINED_D3DFloorCacheNodeStrc
 struct D3DFloorCacheNodeStrc {
     /* 0x00 */ int nIndex;
-    /* 0x04 */ struct D2TileLibraryEntryStrc * pTile; // Tile whose nTextureCacheIndex points at this node; InvalidateByTilePtr/Free clear word [pTile+0x42]
+    /* 0x04 */ struct D2TileLibraryEntryStrc * pTile; // Tile whose sCacheIndex points at this node; InvalidateByTilePtr/Free clear word [pTile+0x42]
     /* 0x08 */ struct IDirectDrawSurface7 * pSurface;
     /* 0x0C */ struct IDirect3DTexture2 * pTexture;
     /* 0x10 */ struct D3DFloorCacheNodeStrc * pNext;
@@ -63,11 +63,11 @@ struct D3DFloorCacheNodeStrc * __fastcall RemoveNodeByIndex(struct D3DFloorCache
 // InsertNodeAtTail. Halts on line 199 (nIndex 0), 200 (nIndex > nMaxNodes) or 0xc9 (negative).
 // Provenance: 1.14d asm 006bb2d0; Direct3D twin of PromoteNodeToMRU (0050f670).
 void __fastcall PromoteNodeToMRU(struct D3DFloorCacheStrc * pCache, int nIndex);
-// Evicts the least-recently-used node of a D3D floor-texture cache: unlinks the head of the used list, clears its tile's nTextureCacheIndex, appends it to the free list. D3D twin of EvictLRU (0050f6d0) without the null-tile halt.
+// Evicts the least-recently-used node of a D3D floor-texture cache: unlinks the head of the used list, clears its tile's sCacheIndex, appends it to the free list. D3D twin of EvictLRU (0050f6d0) without the null-tile halt.
 // Provenance: 1.14d asm 006bb330..006bb38a; no references (EnsureAvailableNode inlines the same body).
 void __fastcall EvictLRU(struct D3DFloorCacheStrc * pCache);
 // Removes the floor-cache node at 0-based nTileIndex (RemoveNodeByIndex), clears its tile's
-// nTextureCacheIndex (word [pTile+0x42]) and detaches the tile when one is attached, then appends the node
+// sCacheIndex (word [pTile+0x42]) and detaches the tile when one is attached, then appends the node
 // to the free list and decrements nUsedCount. No-op when the cache is empty.
 // Provenance: 1.14d asm 006bb390; Direct3D twin of InvalidateByIndex (0050f750) without its null-tile
 // halt.
@@ -78,8 +78,8 @@ int32_t __fastcall EnsureAvailableNode(struct D3DFloorCacheStrc * pCache);
 void __stdcall CreateSystemMemoryTexturesForTiles();
 void __stdcall FreeSystemMemoryTexturesForTiles();
 void __stdcall DrawTileComponentsToPixelBuffer(struct D2TileLibraryEntryStrc * pTileEntry, uint16_t * pwDstPixels, int nPitchPixels);
-BOOL __fastcall DrawFloorTileToTexture(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
-void __fastcall DrawSubtileToTexture(struct D2GroundSubTileStrc * pSubTile);
+BOOL __fastcall DrawFloorTileToTexture(struct D2TileLibraryEntryStrc * pTile);
+void __fastcall DrawSubtileToTexture(struct D2GroundSubTileStrc * pTileComp);
 void __fastcall InvalidateTileCachesForEntry(struct D2TileLibraryEntryStrc * pTile);
 void __stdcall DrawBinkVideoFrame();
 void __fastcall PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFrameCallback pfnCallback);

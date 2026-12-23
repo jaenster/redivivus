@@ -183,7 +183,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "pPathTypeArg",
+          "pPathInfo",
           "EAX:4"
         ]
       ]

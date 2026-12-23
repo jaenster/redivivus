@@ -68,7 +68,7 @@
       "dh": "d6e25ccd",
       "paramStorage": [
         [
-          "pStrTable",
+          "pHeader",
           "ECX:4"
         ],
         [

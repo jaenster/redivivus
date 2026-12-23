@@ -129,7 +129,7 @@ void __fastcall ProcessClientMessageGameSetup(D2GSClientMsgEnvelopeStrc * pPacke
         break;
 
       case 'l':
-        /* D2GS_UPLOADSAVE: a total size of 0x2000 or more halts the server */ if (((D2GSGameSetupMsgUnion*)pPacket)->sUploadSave.dwTotalSize >= 0x2000) {
+        /* D2GS_UPLOADSAVE: a total size of 0x2000 or more halts the server */ if (((D2GSGameSetupMsgUnion*)pPacket)->sUploadSave.dwTotalSize >= CHARACTER_SAVE_SIZE) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a8);
           exit(-1);
         }

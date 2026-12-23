@@ -379,7 +379,7 @@ void SFilePrioritizeRequest(void * pReadBuffer, int nPriority) __asm__("__Z22SFi
 // 1.14d mac: 002ea810
 void __fastcall WaitForCompletion(D2AsyncData_Line0x128 * pAsyncData) {
     uint32_t bIsComplete;
-    DWORD dwWaitResult;
+    DWORD dwRet;
     if (!pAsyncData) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x232);
       exit(-1);
@@ -397,8 +397,8 @@ void __fastcall WaitForCompletion(D2AsyncData_Line0x128 * pAsyncData) {
 #else
       Storm::Source::SFile::SetRequestPriorityByBuffer(pAsyncData->ptBuffer, 1);
 #endif
-      /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwWaitResult = WaitForSingleObject(pAsyncData->pSlot->hEvent, -1);
-      if (dwWaitResult) {
+      /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwRet = WaitForSingleObject(pAsyncData->pSlot->hEvent, -1);
+      if (dwRet) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x248);
         exit(-1);
       }

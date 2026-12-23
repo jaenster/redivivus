@@ -23,7 +23,7 @@ struct D2GroundSubTileStrc;
 struct GlSubtileCacheNodeStrc {
     /* 0x00 */ int nIndex; // Node index in array
     /* 0x04 */ uint32_t dwAddress; // VRAM subtile address
-    /* 0x08 */ struct D2GroundSubTileStrc * pSubTile; // Subtile whose nTextureCacheIndex points at this node; Invalidate/Destroy/EnsureCapacity clear word [pSubTile+4]
+    /* 0x08 */ struct D2GroundSubTileStrc * pSubTile; // Subtile whose sCacheIndex points at this node; Invalidate/Destroy/EnsureCapacity clear word [pSubTile+4]
     /* 0x0C */ struct GlSubtileCacheNodeStrc * pNext; // Next in LRU list
     /* 0x10 */ struct GlSubtileCacheNodeStrc * pPrev; // Previous in LRU list
 };
@@ -56,7 +56,7 @@ struct GlSubtileCacheNodeStrc * __fastcall RemoveNodeFromHead(struct GlSubtileCa
 // Promotes a subtile cache node to most-recently-used position (active list tail).
 void __fastcall PromoteNodeToMRU(struct GlSubtileCacheStrc * pCache, int nNodeIndex1Based);
 // Removes the subtile-cache node at 0-based nNodeIndex (sRemoveNodeByIndex), clears its
-// subtile's nTextureCacheIndex (word [pSubTile+4]) and detaches it when one is attached, then appends the
+// subtile's sCacheIndex (word [pSubTile+4]) and detaches it when one is attached, then appends the
 // node to the free list and decrements nUsedCount. No-op when the cache is empty.
 // Provenance: 1.14d asm 0050f1b0; its caller ReleaseTileTextures passes MOVSX EDX,(index-1) at
 // 0050fcf0 and ignores EAX.

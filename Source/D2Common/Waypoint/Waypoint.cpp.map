@@ -95,7 +95,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nWaypointId",
+          "wField",
           "Stack[0x8]:2"
         ]
       ]
@@ -128,7 +128,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nWaypointId",
+          "wField",
           "Stack[0x8]:2"
         ]
       ]

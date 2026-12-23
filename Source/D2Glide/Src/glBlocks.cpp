@@ -218,7 +218,7 @@ BOOL __fastcall LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibraryEntry)
 
 void __fastcall LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) {
     int nNodeIdx0;
-    short int nTexCacheIdx = pSubTile->nTextureCacheIndex;
+    short int nTexCacheIdx = pSubTile->sCacheIndex;
     if (nTexCacheIdx < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x105);
       exit(-1);
@@ -227,7 +227,7 @@ void __fastcall LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) {
       if (!nTexCacheIdx) {
         sDecodeRLEBlock(pSubTile->ptData, (uint8_t*)gpGlBlocksWallBuffer);
         const int nNewIndex = glSubtileCache::EnsureCapacity(&gGlideSubtileTextureCache);
-        pSubTile->nTextureCacheIndex = (short int)nNewIndex;
+        pSubTile->sCacheIndex = (short int)nNewIndex;
         nNodeIdx0 = (short int)nNewIndex - 1;
         if (nNodeIdx0 < 0) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
@@ -239,12 +239,12 @@ void __fastcall LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) {
           }
 
           gGlideSubtileTextureCache.pNodes[(short int)nNewIndex - 1].pSubTile = pSubTile;
-          startAddress = gGlideSubtileTextureCache.pNodes[pSubTile->nTextureCacheIndex - 1].dwAddress;
+          startAddress = gGlideSubtileTextureCache.pNodes[pSubTile->sCacheIndex - 1].dwAddress;
           (*Renderer::Glide::GLIDEDLL_grTexDownloadMipMap_16)(gnGlideTMUId, startAddress, 3, &g_GrTexInfoGlBlocks);
         }
       } else {
         glSubtileCache::PromoteNodeToMRU(&gGlideSubtileTextureCache, (int)nTexCacheIdx);
-        startAddress = gGlideSubtileTextureCache.pNodes[pSubTile->nTextureCacheIndex - 1].dwAddress;
+        startAddress = gGlideSubtileTextureCache.pNodes[pSubTile->sCacheIndex - 1].dwAddress;
       }
       (*GLIDEDLL_grTexSource_16)(gnGlideTMUId, startAddress, 3, &g_GrTexInfoGlBlocks);
       Renderer::Glide::SetTextureMode(gnGlideTMUId);
@@ -264,7 +264,7 @@ void __fastcall ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
 
     do {
       short int nSubtileCacheIdx;
-      nSubtileCacheIdx = pTile->ptCompArray[nSubBlockIdx].nTextureCacheIndex;
+      nSubtileCacheIdx = pTile->ptCompArray[nSubBlockIdx].sCacheIndex;
       if (nSubtileCacheIdx > 0) {
         glSubtileCache::InvalidateByIndex(&gGlideSubtileTextureCache, (int)(short int)(nSubtileCacheIdx - 1));
       }

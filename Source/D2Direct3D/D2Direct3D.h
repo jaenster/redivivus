@@ -116,7 +116,7 @@ union D2FloatIntUnion {
 #define D2_DEFINED_D3DFloorCacheNodeStrc
 struct D3DFloorCacheNodeStrc {
     /* 0x00 */ int nIndex;
-    /* 0x04 */ struct D2TileLibraryEntryStrc * pTile; // Tile whose nTextureCacheIndex points at this node; InvalidateByTilePtr/Free clear word [pTile+0x42]
+    /* 0x04 */ struct D2TileLibraryEntryStrc * pTile; // Tile whose sCacheIndex points at this node; InvalidateByTilePtr/Free clear word [pTile+0x42]
     /* 0x08 */ struct IDirectDrawSurface7 * pSurface;
     /* 0x0C */ struct IDirect3DTexture2 * pTexture;
     /* 0x10 */ struct D3DFloorCacheNodeStrc * pNext;
@@ -139,7 +139,7 @@ struct D3DFloorCacheStrc {
 #define D2_DEFINED_D3DSubtileCacheNodeStrc
 struct D3DSubtileCacheNodeStrc {
     /* 0x00 */ int nIndex;
-    /* 0x04 */ struct D2GroundSubTileStrc * pSubTile; // Subtile whose nTextureCacheIndex points at this node; InvalidateByIndex/Free/EnsureAvailableNode clear word [pSubTile+4]
+    /* 0x04 */ struct D2GroundSubTileStrc * pSubTile; // Subtile whose sCacheIndex points at this node; InvalidateByIndex/Free/EnsureAvailableNode clear word [pSubTile+4]
     /* 0x08 */ struct IDirectDrawSurface7 * pSurface;
     /* 0x0C */ struct IDirect3DTexture2 * pTexture;
     /* 0x10 */ struct D3DSubtileCacheNodeStrc * pNext;

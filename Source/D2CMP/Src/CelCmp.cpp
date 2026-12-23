@@ -2450,7 +2450,7 @@ void __stdcall FreeCelFileAndData(DC6 * pCelFile) {
     D2_FREE_AT(pCelFile, ".\\SRC\\CelCmp.cpp", 0x422);
 }
 
-void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, uint32_t dwImageByteStride, uint32_t nHeight, uint32_t dwPixelWidth, uint32_t nOffsetX, uint32_t nOffsetY, uint32_t nFlip) {
+void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, uint32_t dwImageByteStride, uint32_t dwPixelHeight, uint32_t dwPixelWidth, uint32_t nOffsetX, uint32_t nOffsetY, uint32_t nFlip) {
     ::TCELENTRY* pNewFrame;
     uint8_t* pPixelBuf;
     TSLink<::TCELENTRY>** pBackLink;
@@ -2458,7 +2458,7 @@ void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, u
     int bCriticalLocked;
     TSLink<::TCELENTRY>* uPrevHeadNode;
     ::TCELENTRY* pCacheEntry = 0;
-    if (!nHeight || !dwPixelWidth) {
+    if (!dwPixelHeight || !dwPixelWidth) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x229);
       exit(-1);
     } else {
@@ -2502,17 +2502,17 @@ void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, u
       uPrevHeadNode->m_next = (intptr_t)pCacheEntry;
       pTerminator->m_prevlink = &pNewFrame->m_link;
       pHashEntry->nFrameCount++;
-      pCacheEntry->nPixelCount = nHeight * dwPixelWidth;
+      pCacheEntry->nPixelCount = dwPixelHeight * dwPixelWidth;
       pCacheEntry->nOffsetX = nOffsetX;
-      pCacheEntry->nHeight = nHeight;
+      pCacheEntry->nHeight = dwPixelHeight;
       pCacheEntry->nWidth = dwPixelWidth;
       pCacheEntry->nOffsetY = nOffsetY;
       pCacheEntry->dwFlip = nFlip;
       uRowPitch = pHashEntry->dwFlags & 4 ? dwPixelWidth * 3 : dwPixelWidth;
 
-      pPixelBuf = (uint8_t*)D2_ALLOC_AT(uRowPitch * nHeight, ".\\SRC\\CelCmp.cpp", 0x239);
+      pPixelBuf = (uint8_t*)D2_ALLOC_AT(uRowPitch * dwPixelHeight, ".\\SRC\\CelCmp.cpp", 0x239);
       pCacheEntry->pPixels = pPixelBuf;
-      D2Hell::D2MemCopyRows((char*)pPixelBuf, (uint8_t*)pSrcPixels, uRowPitch, dwImageByteStride, nHeight, uRowPitch);
+      D2Hell::D2MemCopyRows((char*)pPixelBuf, (uint8_t*)pSrcPixels, uRowPitch, dwImageByteStride, dwPixelHeight, uRowPitch);
       if (!bCriticalLocked) {
         return;
       }

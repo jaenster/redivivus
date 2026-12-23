@@ -274,7 +274,7 @@
           "EAX:4"
         ],
         [
-          "nScoreType",
+          "eScore",
           "EBX:4"
         ],
         [

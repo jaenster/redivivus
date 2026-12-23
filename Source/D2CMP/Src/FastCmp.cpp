@@ -1045,19 +1045,19 @@ BOOL __stdcall ToggleLowQuality() {
 
 // Decompress RLE image data - dispatcher to choose optimal decompression path
 // 1.14d mac: 00130c01
-void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nStartRow, int32_t nRowCount, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2) {
+void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nLinesToSkip, int32_t nLinesToDraw, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2) {
     int32_t nStartX = nDrawX;
     int nWidth = ((DC6Block*)pImageHeader)->nWidth;
     if (nDstPitch < (uint32_t)nWidth) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1514);
         exit(-1);
     }
-    if ((uint32_t)(nStartRow + nRowCount) > (uint32_t)((DC6Block*)pImageHeader)->nHeight) {
+    if ((uint32_t)(nLinesToSkip + nLinesToDraw) > (uint32_t)((DC6Block*)pImageHeader)->nHeight) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1515);
         exit(-1);
     }
 
-    uint8_t* pbSrc = SkipRLERows((uint8_t*)((DC6Block*)pImageHeader)->data, nStartRow);
+    uint8_t* pbSrc = SkipRLERows((uint8_t*)((DC6Block*)pImageHeader)->data, nLinesToSkip);
     int32_t nStride = (((DC6Block*)pImageHeader)->nFlip & 1) ? nDstPitch : -(int32_t)nDstPitch;
 
     if (gbCodecUseFallbackDecompressor) {
@@ -1070,7 +1070,7 @@ void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDeco
                     nDrawX = nStartX;
                     pbDecompressedOutput = pbNextRow;
                     pbNextRow += nStride;
-                    if (!--nRowCount) {
+                    if (!--nLinesToDraw) {
                         return;
                     }
                 } else {
@@ -1156,48 +1156,48 @@ void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDeco
     if (pLookupTable1) {
         if (pBlendTable) {
             if (bNoClip) {
-                DecompressRLEWithBlend(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1, pBlendTable);
+                DecompressRLEWithBlend(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pLookupTable1, pBlendTable);
             } else {
-                DecompressRLEWithBlendAndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pBlendTable);
+                DecompressRLEWithBlendAndClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pBlendTable);
             }
         } else if (pLookupTable2) {
             if (bNoClip) {
-                DecompressRLEWithLookup2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1, pLookupTable2);
+                DecompressRLEWithLookup2(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pLookupTable1, pLookupTable2);
             } else {
-                DecompressRLEWithLookup2AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pLookupTable2);
+                DecompressRLEWithLookup2AndClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pLookupTable2);
             }
         } else {
             if (bNoClip) {
-                DecompressRLEWithLookup1(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1);
+                DecompressRLEWithLookup1(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pLookupTable1);
             } else {
-                DecompressRLEWithLookup1AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1);
+                DecompressRLEWithLookup1AndClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1);
             }
         }
     } else if (pLookupTable2) {
         if (pBlendTable) {
             if (bNoClip) {
-                DecompressRLEWithBlend2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable2, pBlendTable);
+                DecompressRLEWithBlend2(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pLookupTable2, pBlendTable);
             } else {
-                DecompressRLEWithBlend2AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2, pBlendTable);
+                DecompressRLEWithBlend2AndClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2, pBlendTable);
             }
         } else {
             if (bNoClip) {
-                DecompressRLEWithLookup1V2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable2);
+                DecompressRLEWithLookup1V2(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pLookupTable2);
             } else {
-                DecompressRLEWithLookup1AndClipV2(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2);
+                DecompressRLEWithLookup1AndClipV2(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2);
             }
         }
     } else if (pBlendTable) {
         if (bNoClip) {
-            DecompressRLEWithBlend3(pbSrc, pbDecompressedOutput, nRowCount, nStride, pBlendTable);
+            DecompressRLEWithBlend3(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pBlendTable);
         } else {
-            DecompressRLEWithBlend3AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pBlendTable);
+            DecompressRLEWithBlend3AndClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pBlendTable);
         }
     } else {
         if (bNoClip) {
-            DecompressRLE(pbSrc, pbDecompressedOutput, nRowCount, nStride);
+            DecompressRLE(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride);
         } else {
-            DecompressRLEWithClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight);
+            DecompressRLEWithClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight);
         }
     }
 }

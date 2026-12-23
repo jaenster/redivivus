@@ -24,7 +24,7 @@ struct IDirectDrawSurface7;
 #define D2_DEFINED_D3DSubtileCacheNodeStrc
 struct D3DSubtileCacheNodeStrc {
     /* 0x00 */ int nIndex;
-    /* 0x04 */ struct D2GroundSubTileStrc * pSubTile; // Subtile whose nTextureCacheIndex points at this node; InvalidateByIndex/Free/EnsureAvailableNode clear word [pSubTile+4]
+    /* 0x04 */ struct D2GroundSubTileStrc * pSubTile; // Subtile whose sCacheIndex points at this node; InvalidateByIndex/Free/EnsureAvailableNode clear word [pSubTile+4]
     /* 0x08 */ struct IDirectDrawSurface7 * pSurface;
     /* 0x0C */ struct IDirect3DTexture2 * pTexture;
     /* 0x10 */ struct D3DSubtileCacheNodeStrc * pNext;

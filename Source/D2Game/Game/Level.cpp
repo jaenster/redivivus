@@ -410,17 +410,17 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, SCLIENT * pClient, eD2LevelId eLe
       return;
     }
 
-    eAct eDestAct = D2Common::Drlg::DrlgGetActNum(eLevel);
-    if (eDestAct == pClient->bAct) {
+    eAct bNewAct = D2Common::Drlg::DrlgGetActNum(eLevel);
+    if (bNewAct == pClient->bAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19f);
       exit(-1);
     }
 
     {
       D2DynamicPathStrc* pDynamicPath;
-      ppSpawnActOut = pGame->pAct + eDestAct;
-      if (!pGame->pAct[eDestAct]) {
-        sInitDrlgAct(pGame, eDestAct);
+      ppSpawnActOut = pGame->pAct + bNewAct;
+      if (!pGame->pAct[bNewAct]) {
+        sInitDrlgAct(pGame, bNewAct);
       }
 
       Clients::SetConnectionState(pClient, 5);
@@ -468,8 +468,8 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, SCLIENT * pClient, eD2LevelId eLe
 
       Clients::SetRoom(pClient, nullptr);
       SCmd::SendStateCommand(pClient, 5);
-      Clients::SetAct(pClient, eDestAct);
-      pUnit->nAct = eDestAct;
+      Clients::SetAct(pClient, bNewAct);
+      pUnit->nAct = bNewAct;
       pUnit->pDrlgAct = *ppSpawnActOut;
       TellClientToLoadAct(pGameSave, pClient);
       Clients::SetRoom(pClient, pSpawnRoom);

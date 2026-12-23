@@ -2216,7 +2216,7 @@
           "ECX:4"
         ],
         [
-          "pPacket",
+          "pChatData",
           "EDX:4"
         ]
       ]
@@ -2253,7 +2253,7 @@
           "ECX:4"
         ],
         [
-          "pEventPacket",
+          "pSystemMsg",
           "EDX:4"
         ]
       ]

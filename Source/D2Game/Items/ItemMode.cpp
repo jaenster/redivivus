@@ -5332,19 +5332,19 @@ void __fastcall DefaultCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTyp
 
 // Attempts to equip pItem to the best available body location on pUnit. Calls FindBestBodyLocForItem to select a slot, verifies the slot is free, then calls PutItemInInventory, applies socketed-item bonuses, sets body location, clears UNITFLAG_TARGETABLE and UNITFLAG_ISRESURRECT, queues inventory update, and validates weapon skills. Halts with an internal error if the slot is already occupied or invalid.
 // 1.14d mac: 001b899d
-BOOL __fastcall EquipItemAtBestBodyLoc(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, ::UNIT * pItem, int32_t eBodyLoc) {
+BOOL __fastcall EquipItemAtBestBodyLoc(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, ::UNIT * pItem, int32_t eWeaponPlace) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    BOOL nPutResult = FindBestBodyLocForItem(pUnit, pItem, (uint32_t*)&eBodyLoc, eBodyLoc);
+    BOOL nPutResult = FindBestBodyLocForItem(pUnit, pItem, (uint32_t*)&eWeaponPlace, eWeaponPlace);
     if (nPutResult) {
-      nPutResult = D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pInventory, pItem, eBodyLoc);
+      nPutResult = D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pInventory, pItem, eWeaponPlace);
       if (nPutResult) {
-        if (eBodyLoc == INVBODYLOC_RARM2 || eBodyLoc == INVBODYLOC_LARM2) {
+        if (eWeaponPlace == INVBODYLOC_RARM2 || eWeaponPlace == INVBODYLOC_LARM2) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1656);
           exit(-1);
         } else {
           nPutResult = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, 3);
           if (nPutResult) {
-            D2Common::ITEMS::Items::SetBodyLoc(pItem, (EINVBODYLOC)eBodyLoc);
+            D2Common::ITEMS::Items::SetBodyLoc(pItem, (EINVBODYLOC)eWeaponPlace);
             D2Common::INVENTORY::Inventory::UpdatePrimaryWeapon(pInventory, pItem);
             D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
             sITEMSAddStatsList(pGameStrc, pItem, pUnit, 0);
@@ -5365,7 +5365,7 @@ BOOL __fastcall EquipItemAtBestBodyLoc(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, 
             return 1;
           }
 
-          D2Common::INVENTORY::Inventory::Unknown5(pInventory, eBodyLoc);
+          D2Common::INVENTORY::Inventory::Unknown5(pInventory, eWeaponPlace);
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1671);
           exit(-1);
         }
@@ -5419,21 +5419,21 @@ int32_t __fastcall EquipCorpseItems(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
             bMoved = TRUE;
           }
         } else {
-          const eD2BodyLocDWORD eResolvedLoc = eEquipLoc;
-          if (D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eResolvedLoc)) {
+          const eD2BodyLocDWORD eLoc = eEquipLoc;
+          if (D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eLoc)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1775);
             exit(-1);
           }
 
-          if (D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pInventory, pCorpseItem, eResolvedLoc)) {
+          if (D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pInventory, pCorpseItem, eLoc)) {
             uint32_t nNodePage = 3;
-            if (eResolvedLoc == INVBODYLOC_RARM2 || eResolvedLoc == INVBODYLOC_LARM2) {
+            if (eLoc == INVBODYLOC_RARM2 || eLoc == INVBODYLOC_LARM2) {
               nNodePage = 4;
             }
 
             if (D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pCorpseItem, nNodePage)) {
               D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
-              D2Common::ITEMS::Items::SetBodyLoc(pCorpseItem, (EINVBODYLOC)eResolvedLoc);
+              D2Common::ITEMS::Items::SetBodyLoc(pCorpseItem, (EINVBODYLOC)eLoc);
               pCorpseItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
               D2Common::Units::ChangeAnimMode(pCorpseItem, ITEM_MODE_INVBODY);
               D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pCorpseItem, ITEMCMD_BODYLOC_PUT_ITEM, 1);
@@ -5453,7 +5453,7 @@ int32_t __fastcall EquipCorpseItems(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
               Items::Drop::RefreshQuantity(pGame, pCorpseItem);
               bMoved = TRUE;
             } else {
-              D2Common::INVENTORY::Inventory::Unknown5(pInventory, eResolvedLoc);
+              D2Common::INVENTORY::Inventory::Unknown5(pInventory, eLoc);
             }
           }
         }

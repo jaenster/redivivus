@@ -117,10 +117,10 @@ static D2_FORCEINLINE int __stdcall GetArenaTxtRecord(::SGAMEDATA * pGame) {
     return pGame->pArenaCtrl->nArenaTxtRecord;
 }
 
-// Adjusts an arena participant's score by the modifier indexed by nScoreType (0-6) from the arena's ArenaTxt record. Cases 0/1/3/4/6 add the flat column value; cases 2/5 add a percentage of the opposing unit's current score. Sets the score-dirty flag and links the unit to the update list. Halts with an internal error if pDestUnit is null, not a player, the game has no arena control, or nScoreType is out of range.
+// Adjusts an arena participant's score by the modifier indexed by eScore (0-6) from the arena's ArenaTxt record. Cases 0/1/3/4/6 add the flat column value; cases 2/5 add a percentage of the opposing unit's current score. Sets the score-dirty flag and links the unit to the update list. Halts with an internal error if pDestUnit is null, not a player, the game has no arena control, or eScore is out of range.
 // Windows expands it at every call in KillHandler (the Mac calls it); forced inline because that caller calls exit.
 // 1.14d mac: 001a7289
-static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pDestUnit, int32_t nScoreType, DWORD dwUnused) {
+static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pDestUnit, int32_t eScore, DWORD dwUnused) {
     D2ArenaTxt* pArenaTxt;
     D2UnitDataPlayerArenaStrc* pArenaUnit;
     D2UnitDataPlayerStrc* pPlayerData;
@@ -138,18 +138,18 @@ static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, :
     }
 
     pArenaTxt = D2Common::DATATBLS::ArenaTbls::GetArenaTxtRecord(GetArenaTxtRecord(pGame));
-    if (!(nScoreType < 7)) {
+    if (!(eScore < NUM_ARENA_SCORES)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7d);
       exit(-1);
     }
 
-    switch (nScoreType) {
+    switch (eScore) {
       case 0:
       case 1:
       case 3:
       case 4:
       case 6:
-        pArenaUnit->nScore += (&pArenaTxt->dwSuicide)[nScoreType];
+        pArenaUnit->nScore += (&pArenaTxt->dwSuicide)[eScore];
         break;
       case 2:
       case 5:
@@ -159,7 +159,7 @@ static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, :
           exit(-1);
         }
 
-        pArenaUnit->nScore += (&pArenaTxt->dwSuicide)[nScoreType] * pPlayerData->pArena->nScore / 100;
+        pArenaUnit->nScore += (&pArenaTxt->dwSuicide)[eScore] * pPlayerData->pArena->nScore / 100;
     }
 
     pArenaUnit->bScoreDirty = 1;

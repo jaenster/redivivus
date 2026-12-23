@@ -862,7 +862,7 @@ free_record:
 
 // Returns 1 if a monster of class nClassId is dead at the given subtile coordinates. First searches live units in the best nearby room for mode-0/death state; then searches the inactive monster record list (flag bit 2 = dead) for the coordinate bucket. Returns 0 if not found. Halts on null pGame/pRoomNear or zero coordinates.
 // 1.14d mac: 002836a0
-BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, ROOM * pRoomNear, int32_t nPosX, int32_t nPosY, int32_t nClassId) {
+BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, ROOM * pRoomNear, int32_t nGameX, int32_t nGameY, int32_t nClassId) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6da);
       exit(-1);
@@ -873,15 +873,15 @@ BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, ROOM * pRoomNear, 
       exit(-1);
     }
 
-    if (!(nPosX && nPosY)) {
+    if (!(nGameX && nGameY)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dc);
       exit(-1);
     }
 
-    ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoomNear, nPosX, nPosY);
+    ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoomNear, nGameX, nGameY);
     int nAct = D2Common::Drlg::DrlgGetActNum(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoomNear));
     if (!pTargetRoom) {
-      pTargetRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[nAct], nPosX, nPosY);
+      pTargetRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[nAct], nGameX, nGameY);
     }
 
     if (pTargetRoom) {
@@ -892,7 +892,7 @@ BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, ROOM * pRoomNear, 
       }
     }
 
-    D2InactiveUnitListStrc* pInactiveList = sAllocOrFindInactiveList(pGame, nAct, nPosY, 0, nPosX);
+    D2InactiveUnitListStrc* pInactiveList = sAllocOrFindInactiveList(pGame, nAct, nGameY, 0, nGameX);
     if (pInactiveList) {
       for (D2InactiveMonsterRecordStrc* pInactiveMonster = pInactiveList->pInactiveMonsters; pInactiveMonster; pInactiveMonster = pInactiveMonster->pNext) {
         if (pInactiveMonster->nClassId == nClassId && (pInactiveMonster->nTypeFlags & 4)) {

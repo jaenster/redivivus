@@ -1232,7 +1232,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
           sprintf(szNumber, "%d", QUESTLOG_GetDenMonstersLeft(pTexts));
           D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
           D2Lang::Unicode::UNISYS::strcpy(pEntry->wszDescription, pwszStep);
-          if (D2Lang::Unicode::UNISYS::strlen(pwszStep) >= 0x118) {
+          if (D2Lang::Unicode::UNISYS::strlen(pwszStep) >= QUESTLOG_MAX_CHARS - 20) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fa);
             exit(-1);
           }

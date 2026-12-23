@@ -4450,7 +4450,7 @@ struct D2LowQualityItemsTableStrc * __stdcall LowQualityItemsGetTableInfo();
 // Returns low quality item table line for given index (34 bytes/entry). Used for crude/damaged quality application.
 struct D2LowQualityItemsTxt * __stdcall LowQualityItemsGetLine(int32_t nIndex);
 // QualityRatio.txt row lookup. Returns quality upgrade chance ratios for treasure class calculations. Used by RollItemQuality to apply TC quality bonuses during quality cascade.
-struct D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t nQualityTier);
+struct D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t wVersion);
 struct D2GambleTableStrc * __stdcall GetGambleTableSize();
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 void __stdcall CopyRunewordRecord(int32_t nRunewordId, char * pSourceRecord);
@@ -5625,8 +5625,8 @@ int32_t __stdcall UnitFindCullRange(struct D2UnitFindDataStrc * ufData);
 namespace D2Common::Waypoints {
 BOOL __stdcall FindLevelIdByWaypointId(uint16_t nWaypointId, eD2LevelId * pLevelId);
 BOOL __stdcall FindWaypointIdByLevelId(eD2LevelId eLevel, int16_t * pWaypointId);
-uint32_t __stdcall CheckWaypoint(struct D2WaypointStrc * pHistory, uint16_t nWaypointId);
-void __stdcall EnableWaypoint(struct D2WaypointStrc * pHistory, uint16_t nWaypointId);
+uint32_t __stdcall CheckWaypoint(struct D2WaypointStrc * pHistory, uint16_t wField);
+void __stdcall EnableWaypoint(struct D2WaypointStrc * pHistory, uint16_t wField);
 // @sourcefile .\WayPoint\Waypoint.cpp
 struct D2WaypointStrc * __stdcall Alloc(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\WayPoint\Waypoint.cpp

@@ -259,7 +259,7 @@ static inline void EvictLRUInline(GlSubtileCacheStrc* pCache) {
     GlSubtileCacheNodeStrc* pNode = GLSUBTILE_RemoveNodeFromHeadInline(pCache);
     if (pNode) {
       if (pNode->pSubTile) {
-        pNode->pSubTile->nTextureCacheIndex = 0;
+        pNode->pSubTile->sCacheIndex = 0;
         pNode->pSubTile = 0;
       }
       if (!pCache->pFreeHead) {
@@ -276,7 +276,7 @@ static inline void EvictLRUInline(GlSubtileCacheStrc* pCache) {
 }
 
 // Removes the subtile-cache node at 0-based nNodeIndex (sRemoveNodeByIndex), clears its
-// subtile's nTextureCacheIndex (word [pSubTile+4]) and detaches it when one is attached, then appends the
+// subtile's sCacheIndex (word [pSubTile+4]) and detaches it when one is attached, then appends the
 // node to the free list and decrements nUsedCount. No-op when the cache is empty.
 // Provenance: 1.14d asm 0050f1b0; its caller ReleaseTileTextures passes MOVSX EDX,(index-1) at
 // 0050fcf0 and ignores EAX.
@@ -288,7 +288,7 @@ void __fastcall InvalidateByIndex(GlSubtileCacheStrc * pCache, int nNodeIndex) {
     GlSubtileCacheNodeStrc* pNode = sRemoveNodeByIndex(pCache, nNodeIndex);
     if (pNode) {
       if (pNode->pSubTile) {
-        pNode->pSubTile->nTextureCacheIndex = 0;
+        pNode->pSubTile->sCacheIndex = 0;
         pNode->pSubTile = 0;
       }
       if (!pCache->pFreeHead) {

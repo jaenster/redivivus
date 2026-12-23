@@ -1390,18 +1390,18 @@ void __fastcall SetAlignment(::UNIT * pUnit, uint8_t nAlignment, int32_t nOldAli
     uint32_t _bIsRevive;
     bool bIsRevive;
     uint32_t nValue;
-    uint32_t nNewAlignment = (uint32_t)nAlignment;
+    uint32_t eAlignNew = (uint32_t)nAlignment;
     int32_t nPrevAlignmentStat = 4;
     if (!pUnit) {
       return;
     }
-    if ((int32_t)nNewAlignment >= NUM_ALIGNMENT) {
+    if ((int32_t)eAlignNew >= NUM_ALIGNMENT) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbb2);
       exit(-1);
     }
 
     int nClassId = UnitGetClass(pUnit);
-    if (!(nClassId == 0x15f || nClassId == 0x160 || nClassId == 0x161 || nNewAlignment != 0 || (_bIsRevive = D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISREVIVE) , !_bIsRevive))) {
+    if (!(nClassId == 0x15f || nClassId == 0x160 || nClassId == 0x161 || eAlignNew != 0 || (_bIsRevive = D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISREVIVE) , !_bIsRevive))) {
       return;
     }
 
@@ -1420,9 +1420,9 @@ void __fastcall SetAlignment(::UNIT * pUnit, uint8_t nAlignment, int32_t nOldAli
       nPrevAlignmentStat = D2Common::Stats::StatsEx::GetBaseStatValue(pList, UNITSTAT_alignment, 0);
     }
 
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pList, UNITSTAT_alignment, nNewAlignment, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pList, UNITSTAT_alignment, eAlignNew, 0);
     D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, 0x69, 1);
-    sOnAlignmentChanged(nOldAlignment, nPrevAlignmentStat, pUnit, nNewAlignment);
+    sOnAlignmentChanged(nOldAlignment, nPrevAlignmentStat, pUnit, eAlignNew);
 }
 
 // Applies or removes UNIT_STATE_UNINTERRUPTABLE on pUnit (bSet=1 to set, 0 to clear). When clearing: if UNIT_STATE_DEATH_DELAY is active, it removes that state and immediately kills the unit (via KillMonster if no killer, or GetHitCalculation with the KILL result flag if a killer exists). Additionally triggers AITHINK for monster units to resume AI after the uninterruptable window closes.

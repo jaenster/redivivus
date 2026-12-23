@@ -148,7 +148,7 @@ int32_t __fastcall GetSelectedIndex(struct D2DialogStrc * pDialog);
 struct D2DialogStringData * __fastcall GetStringData(struct D2DialogStrc * pDialog, int nIndex);
 void __fastcall GetDialogRect(struct D2DialogStrc * pDialog, RECT * pRect);
 int __stdcall GetDialogCounter();
-void __fastcall AddStringData(struct D2DialogStrc * pDialog, uint16_t * szString, uint32_t nYPos, uint32_t nColor, int32_t nLineType, uint32_t nFont, fpDialogFunc pfnOnClick, int32_t nCallbackParam);
+void __fastcall AddStringData(struct D2DialogStrc * pDialog, uint16_t * szString, uint32_t nYPos, uint32_t nColor, int32_t BaseColor, uint32_t nFont, fpDialogFunc pfnOnClick, int32_t nCallbackParam);
 void __stdcall ClearReceivedQuestAvailabilityPacket();
 #endif // D2_MODULE_D2Client
 // 7 internal functions (defined in .cpp)

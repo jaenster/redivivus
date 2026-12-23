@@ -2624,9 +2624,9 @@ int __fastcall GetSkillCastSound(::UNIT * pUnit, uint32_t nAnimMode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5c);
       exit(-1);
     } else {
-      const uint32_t nMode = nAnimMode & 0xf;
-      if (nMode <= 0xd) {
-        return gaUnitSoundTable[nMode * 2];
+      const uint32_t eHitClassBase = nAnimMode & 0xf;
+      if (eHitClassBase < NUM_EHITCLASSES) {
+        return gaUnitSoundTable[eHitClassBase * 2];
       }
 
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb60);
@@ -2642,7 +2642,7 @@ uint32_t __fastcall GetSkillStartSound(::UNIT * pUnit, uint32_t nAnimMode) {
     } else {
       uint32_t nAnimFrames;
       const uint32_t nMode = nAnimMode & 0xf;
-      if (nMode <= 0xd) {
+      if (nMode < NUM_EHITCLASSES) {
         nAnimFrames = (uint32_t)pUnit->nAnimSpeed;
         if (!nAnimFrames) {
           nAnimFrames = 1;

@@ -484,8 +484,8 @@ int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pByt
     if (nMode >= pQServer->nModeCount) {
       return -1;
     }
-    if (nSize > 0x5b4) {
-      nSize = 0x5b4;
+    if (nSize > READ_BUFFER_SIZE) {
+      nSize = READ_BUFFER_SIZE;
     }
 
     EnterCriticalSection(&pQServer->csClientLifecycle);
@@ -1817,7 +1817,7 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
 
       EnterCriticalSection(&pClient->clientLock);
       pClient->nMsgBuffSize -= nPacketEnd;
-      if ((int)(pClient->nMsgBuffSize + nPacketEnd) > 0x5b4) {
+      if ((int)(pClient->nMsgBuffSize + nPacketEnd) > READ_BUFFER_SIZE) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x6ad);
         exit(-1);
       }

@@ -119,7 +119,7 @@ void __stdcall OnPanelUnregister2();
 struct D2SCmdPresetTalkMessageListStrc * __stdcall PartyGetPanelInvGoldBtn();
 void __stdcall FreeTextBox(struct D2TextBoxStrc * pTextBox);
 void __stdcall InitTextDisplaySettings();
-void __stdcall FreeAllScreenMessages(struct D2ScreenMessageListStrc * pList);
+void __stdcall FreeAllScreenMessages(struct D2ScreenMessageListStrc * pGlobalMessageList);
 void __fastcall SetTextDisplayMode(int32_t nDisplayMode);
 int __fastcall Unknown1(int nValue);
 void __fastcall DrawTextBoxAtPosition(struct D2TextBoxStrc * pTextBox, int32_t nScreenX, int32_t nScreenY);

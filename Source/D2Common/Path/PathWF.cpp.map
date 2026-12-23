@@ -130,7 +130,7 @@
       "dh": "b417919d",
       "paramStorage": [
         [
-          "pPathTypeArg",
+          "pPathInfo",
           "EAX:4"
         ],
         [

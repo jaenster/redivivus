@@ -1355,13 +1355,13 @@ void * __stdcall GetItemRatioDataTables() {
 
 // QualityRatio.txt row lookup. Returns quality upgrade chance ratios for treasure class calculations. Used by RollItemQuality to apply TC quality bonuses during quality cascade.
 // 1.14d mac: 00143e03
-D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t nQualityTier) {
+D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t wVersion) {
     uint16_t wMinVal;
     int nBestMatchIdx = -1;
     uint32_t nBestMinVal = -1;
     uint32_t nClass = ITEMS::Items::CheckIfHasClass(nItemClassId);
     uint32_t bIsUpgradeable = ITEMS::Items::CheckIfUpgradeable(nItemClassId);
-    if (nQualityTier && nQualityTier != ITEMS_EXPANSION_VERSION_BASE) {
+    if (wVersion != ITEMS_PRE_EXPANSION_VERSION && wVersion != ITEMS_EXPANSION_VERSION_BASE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61d);
       exit(-1);
     }
@@ -1372,7 +1372,7 @@ D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t d
       do {
         if (nClass == (uint8_t)*(char*)((char*)pEntry + 3) && bIsUpgradeable == *(uint8_t*)(pEntry + 1)) {
           wMinVal = *pEntry;
-          if (wMinVal <= nQualityTier && (int)(uint32_t)wMinVal >= (int)nBestMinVal) {
+          if (wMinVal <= wVersion && (int)(uint32_t)wMinVal >= (int)nBestMinVal) {
             nBestMinVal = (uint32_t)wMinVal;
             nBestMatchIdx = nRatioIdx;
           }

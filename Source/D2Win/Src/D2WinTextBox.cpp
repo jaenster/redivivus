@@ -112,18 +112,18 @@ static void sCalcLineSpacingForLanguage(int32_t nFontIndex) {
 
 // @sourcefile .\Src\D2WinTextBox.cpp
 // 1.14d mac: 0004dfb5
-BOOL __fastcall ClearAllLines(::D2WinTextBox * pTextBox) {
+BOOL __fastcall ClearAllLines(::D2WinTextBox * pTextData) {
     int nColIdx;
     D2WinTextBoxLineStrc* pNextLineNode;
-    if (!pTextBox) {
+    if (!pTextData) {
       return 0;
     }
-    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
+    if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     }
 
-    D2WinTextBoxLineStrc* pLineToFree = pTextBox->sListState.pLineHead;
+    D2WinTextBoxLineStrc* pLineToFree = pTextData->sListState.pLineHead;
     while (pLineToFree) {
       pNextLineNode = pLineToFree->pNext;
       nColIdx = 0;
@@ -139,52 +139,52 @@ BOOL __fastcall ClearAllLines(::D2WinTextBox * pTextBox) {
       pLineToFree = pNextLineNode;
     }
 
-    pTextBox->sListState.pTopLine = 0;
-    pTextBox->sListState.pLineHead = 0;
-    pTextBox->sListState.pLineTail = 0;
-    pTextBox->sListState.nNumLines = 0;
-    pTextBox->sListState.nTopLineIndex = 0;
+    pTextData->sListState.pTopLine = 0;
+    pTextData->sListState.pLineHead = 0;
+    pTextData->sListState.pLineTail = 0;
+    pTextData->sListState.nNumLines = 0;
+    pTextData->sListState.nTopLineIndex = 0;
     return 1;
 }
 
-int __fastcall SetLinePadding(::D2WinTextBox * pChild, int32_t nPadLeft, int32_t nPadding) {
-    if (!pChild) {
+int __fastcall SetLinePadding(::D2WinTextBox * pTextData, int32_t nPadLeft, int32_t nPadding) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb);
         exit(-1);
       }
 
-      pChild->nExtraLineSpacingC = nPadding;
-      pChild->nExtraLineSpacingB = nPadLeft;
+      pTextData->nExtraLineSpacingC = nPadding;
+      pTextData->nExtraLineSpacingB = nPadLeft;
       return 1;
     }
 }
 
 // @sourcefile .\Src\D2WinTextBox.cpp
 // 1.14d mac: 0004ead1
-int __fastcall SetLineCellTextW(::D2WinTextBox * pChild, uint16_t * wszText, int32_t nRow, int32_t nColumn) {
+int __fastcall SetLineCellTextW(::D2WinTextBox * pTextData, uint16_t * wszText, int32_t nRow, int32_t nColumn) {
     int nLineNode;
     uint16_t* wszAllocDst;
     D2WinTextBoxLineStrc* pLine;
     uint16_t wszLocalBuf[1024];
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
       exit(-1);
-    } else if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+    } else if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fa);
       exit(-1);
     } else {
-      if (!(pChild->sListState.nNumColumns > nColumn)) {
+      if (!(pTextData->sListState.nNumColumns > nColumn)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fb);
         exit(-1);
       }
 
       Fog::File::CONTAINER_InitializeBuffer(wszLocalBuf, 2, 0x400, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       D2Lang::Unicode::UNISYS::strcpy(wszLocalBuf, wszText);
-      pLine = pChild->sListState.pLineHead;
+      pLine = pTextData->sListState.pLineHead;
       for (nLineNode = 0; nLineNode < nRow; nLineNode++) {
         if (!pLine) {
           return 1;
@@ -210,24 +210,24 @@ int __fastcall SetLineCellTextW(::D2WinTextBox * pChild, uint16_t * wszText, int
 
 // @sourcefile .\Src\D2WinTextBox.cpp
 // 1.14d mac: 0004ec70
-void __fastcall ClearLineRow(::D2WinTextBox * pChild, int32_t nLineNum) {
+void __fastcall ClearLineRow(::D2WinTextBox * pTextData, int32_t nLineNum) {
     D2WinTextBoxLineStrc* pLine;
     D2WinTextBoxLineStrc* nLineCount;
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21d);
       exit(-1);
     }
-    if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+    if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21e);
       exit(-1);
     }
-    if (!(nLineNum <= pChild->sListState.nNumLines)) {
+    if (!(nLineNum <= pTextData->sListState.nNumLines)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21f);
       exit(-1);
     }
 
     int nCurNode;
-    pLine = pChild->sListState.pLineHead;
+    pLine = pTextData->sListState.pLineHead;
     nCurNode = 0;
     if (nLineNum > 0) {
       do {
@@ -264,85 +264,85 @@ void __fastcall ClearLineRow(::D2WinTextBox * pChild, int32_t nLineNum) {
 }
 
 // 1.14d mac: 0004eda1
-int32_t __fastcall GetLineCount(::D2WinTextBox * pChild) {
-    if (!pChild) {
+int32_t __fastcall GetLineCount(::D2WinTextBox * pTextData) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23e);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23f);
         exit(-1);
       }
 
-      return pChild->sListState.nNumLines;
+      return pTextData->sListState.nNumLines;
     }
 }
 
 // 1.14d mac: 0004ee03
-int32_t __fastcall GetScrollPosition(::D2WinTextBox * pChild) {
-    if (!pChild) {
+int32_t __fastcall GetScrollPosition(::D2WinTextBox * pTextData) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24a);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24b);
         exit(-1);
       }
 
-      return pChild->sListState.nTopLineIndex;
+      return pTextData->sListState.nTopLineIndex;
     }
 }
 
 // 1.14d mac: 0004ee65
-int32_t __fastcall GetSelectedLine(::D2WinTextBox * pChild) {
-    if (!pChild) {
+int32_t __fastcall GetSelectedLine(::D2WinTextBox * pTextData) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x256);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 599);
         exit(-1);
       }
 
-      return pChild->sListState.nSelectedLine;
+      return pTextData->sListState.nSelectedLine;
     }
 }
 
-void __fastcall SetSelectedLine(::D2WinTextBox * pChild, int32_t nLineIndex) {
-    if (!pChild) {
+void __fastcall SetSelectedLine(::D2WinTextBox * pTextData, int32_t nLineIndex) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x262);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
         exit(-1);
       }
 
-      pChild->sListState.nSelectedLine = (nLineIndex > -1 ? nLineIndex : -1) < pChild->sListState.nNumLines - 1 ? (nLineIndex > -1 ? nLineIndex : -1) : pChild->sListState.nNumLines - 1;
+      pTextData->sListState.nSelectedLine = (nLineIndex > -1 ? nLineIndex : -1) < pTextData->sListState.nNumLines - 1 ? (nLineIndex > -1 ? nLineIndex : -1) : pTextData->sListState.nNumLines - 1;
       return;
     }
 }
 
 // 1.14d mac: 0004ef42
-BOOL __fastcall ScrollToLine(::D2WinTextBox * pChild, int32_t nTargetLine) {
+BOOL __fastcall ScrollToLine(::D2WinTextBox * pTextData, int32_t nTargetLine) {
     int nLineIndex;
     D2WinTextBoxLineStrc* pNextLineNode;
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x271);
       exit(-1);
     } else {
       D2WinTextBoxLineStrc* pCurLineNode;
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
         exit(-1);
       }
 
-      nLineIndex = pChild->sListState.nNumLines;
+      nLineIndex = pTextData->sListState.nNumLines;
       if (nTargetLine >= nLineIndex) {
         nTargetLine = nLineIndex;
       }
 
-      pCurLineNode = pChild->sListState.pLineHead;
+      pCurLineNode = pTextData->sListState.pLineHead;
       nLineIndex = 0;
       if (nTargetLine > 0) {
         do {
@@ -356,11 +356,11 @@ BOOL __fastcall ScrollToLine(::D2WinTextBox * pChild, int32_t nTargetLine) {
         } while (nLineIndex < nTargetLine);
       }
       if (pCurLineNode) {
-        pChild->sListState.pTopLine = pCurLineNode;
-        pChild->sListState.nTopLineIndex = nTargetLine;
+        pTextData->sListState.pTopLine = pCurLineNode;
+        pTextData->sListState.nTopLineIndex = nTargetLine;
       }
-      if (pChild->pScrollbar) {
-        D2WinScrollbar::SetPosition(pChild->pScrollbar, nTargetLine);
+      if (pTextData->pScrollbar) {
+        D2WinScrollbar::SetPosition(pTextData->pScrollbar, nTargetLine);
       }
 
       return 1;
@@ -368,43 +368,43 @@ BOOL __fastcall ScrollToLine(::D2WinTextBox * pChild, int32_t nTargetLine) {
 }
 
 // 1.14d mac: 0004de99
-int32_t __fastcall GetVisibleLineCount(::D2WinTextBox * pChild) {
+int32_t __fastcall GetVisibleLineCount(::D2WinTextBox * pTextData) {
     int nLinePitch;
     int nHeight;
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x290);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x291);
         exit(-1);
       }
 
-      D2WinFont::SetAndReturnLastFont(pChild->nScrollWidth);
-      nHeight = pChild->sControl.dwSizeY - pChild->sListState.nTextOffsetY * 2;
-      sCalcLineSpacingForLanguage(pChild->nScrollWidth);
-      nLinePitch = D2WinFont::GetCurrentFontHeight() + pChild->pLineSpacingGlobal;
-      return (nHeight - nLinePitch) / (pChild->nExtraLineSpacingC + nLinePitch) + 1;
+      D2WinFont::SetAndReturnLastFont(pTextData->nScrollWidth);
+      nHeight = pTextData->sControl.dwSizeY - pTextData->sListState.nTextOffsetY * 2;
+      sCalcLineSpacingForLanguage(pTextData->nScrollWidth);
+      nLinePitch = D2WinFont::GetCurrentFontHeight() + pTextData->pLineSpacingGlobal;
+      return (nHeight - nLinePitch) / (pTextData->nExtraLineSpacingC + nLinePitch) + 1;
     }
 }
 
 // 1.14d mac: 0004efeb
-uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pChild) {
+uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pTextData) {
     int nSelectedLine;
     D2WinTextBoxLineStrc* pLineNode;
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a6);
       exit(-1);
     } else {
       int nSelectedIndex;
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a7);
         exit(-1);
       }
 
-      nSelectedIndex = pChild->sListState.nSelectedLine;
-      if (nSelectedIndex != -1 && pChild->sListState.dwStyleFlags & 1) {
-        pLineNode = pChild->sListState.pLineHead;
+      nSelectedIndex = pTextData->sListState.nSelectedLine;
+      if (nSelectedIndex != -1 && pTextData->sListState.dwStyleFlags & 1) {
+        pLineNode = pTextData->sListState.pLineHead;
         for (nSelectedLine = 0; pLineNode; nSelectedLine++) {
           if (nSelectedIndex == nSelectedLine) {
             return pLineNode->szText[0];
@@ -418,29 +418,29 @@ uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pChild) {
     }
 }
 
-uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nLineNum, int32_t nColIndex) {
+uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pTextData, int32_t nLineNum, int32_t nColumnNum) {
     int nLineIndex;
     D2WinTextBoxLineStrc* pNextLineNode;
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c2);
       exit(-1);
     }
-    if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+    if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c3);
       exit(-1);
     }
-    if (!(nLineNum <= pChild->sListState.nNumLines)) {
+    if (!(nLineNum <= pTextData->sListState.nNumLines)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c4);
       exit(-1);
     }
 
     D2WinTextBoxLineStrc* pLine;
-    if (!(nColIndex < MAX_TEXTBOX_COLUMNS)) {
+    if (!(nColumnNum < MAX_TEXTBOX_COLUMNS)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c5);
       exit(-1);
     }
 
-    pLine = pChild->sListState.pLineHead;
+    pLine = pTextData->sListState.pLineHead;
     nLineIndex = 0;
     if (nLineNum > 0) {
       do {
@@ -462,31 +462,31 @@ uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nLineNum
         exit(-1);
       }
 
-      return pLine->szText[nColIndex];
+      return pLine->szText[nColumnNum];
     }
 }
 
 // 1.14d mac: 0004f18d
-void __fastcall SetColumnCount(::D2WinTextBox * pChild, int32_t nColumnCount) {
-    if (!pChild) {
+void __fastcall SetColumnCount(::D2WinTextBox * pTextData, int32_t nColumnCount) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2dd);
       exit(-1);
-    } else if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+    } else if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2de);
       exit(-1);
     } else {
       if (nColumnCount >= 0x1 && nColumnCount <= 0x5) {
-        if (!(pChild->sListState.nNumColumns <= nColumnCount)) {
+        if (!(pTextData->sListState.nNumColumns <= nColumnCount)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e2);
           exit(-1);
         }
 
-        pChild->sListState.nNumColumns = nColumnCount;
+        pTextData->sListState.nNumColumns = nColumnCount;
         if (nColumnCount <= 1) {
           return;
         }
 
-        pChild->sListState.dwStyleFlags |= 0x20;
+        pTextData->sListState.dwStyleFlags |= 0x20;
         return;
       }
 
@@ -496,29 +496,29 @@ void __fastcall SetColumnCount(::D2WinTextBox * pChild, int32_t nColumnCount) {
 }
 
 // 1.14d mac: 0004f248
-void __fastcall SetColumnWidth(::D2WinTextBox * pChild, int32_t nColumnIndex, int32_t nColumnWidth) {
-    if (!pChild) {
+void __fastcall SetColumnWidth(::D2WinTextBox * pTextData, int32_t nColumn, int32_t nColumnWidth) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ef);
       exit(-1);
-    } else if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+    } else if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f0);
       exit(-1);
     } else {
-      if (!(nColumnIndex >= 0 && nColumnIndex < pChild->sListState.nNumColumns)) {
+      if (!(nColumn >= 0 && nColumn < pTextData->sListState.nNumColumns)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f2);
         exit(-1);
       }
 
-      pChild->sListState.anColumnX[nColumnIndex] = nColumnWidth;
+      pTextData->sListState.anColumnX[nColumn] = nColumnWidth;
       return;
     }
 }
 
-void __fastcall SetColumnAlignment(::D2WinTextBox * pChild, int32_t nColumnIndex, int32_t nAlignment) {
-    if (!pChild) {
+void __fastcall SetColumnAlignment(::D2WinTextBox * pTextData, int32_t nColumnIndex, int32_t nAlignment) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fc);
       exit(-1);
-    } else if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+    } else if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fd);
       exit(-1);
     } else {
@@ -527,25 +527,25 @@ void __fastcall SetColumnAlignment(::D2WinTextBox * pChild, int32_t nColumnIndex
         exit(-1);
       }
 
-      pChild->sListState.adwColumnFlags[nColumnIndex] = nAlignment;
+      pTextData->sListState.adwColumnFlags[nColumnIndex] = nAlignment;
       return;
     }
 }
 
 // 1.14d mac: 0004f369
-int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pChild) {
+int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pTextData) {
     D2WinTextBoxLineStrc* pCurLineNode;
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x309);
       exit(-1);
     } else {
       int nCount;
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30a);
         exit(-1);
       }
 
-      pCurLineNode = pChild->sListState.pLineHead;
+      pCurLineNode = pTextData->sListState.pLineHead;
       nCount = 0;
       for (; pCurLineNode && pCurLineNode->pNext; pCurLineNode = pCurLineNode->pNext) {
         nCount++;
@@ -557,21 +557,21 @@ int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pChild) {
 
 // Sets the active state of a text box and of its scrollbar (+0x90) via SetControlActive; halts (D2WinTextBox.cpp lines 800/801, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall SetActive(::D2WinTextBox * pChild, BOOL bActive) {
-    D2WinMain::SetControlActive(&pChild->sControl, bActive);
-    if (!pChild) {
+void __fastcall SetActive(::D2WinTextBox * pTextData, BOOL bActive) {
+    D2WinMain::SetControlActive(&pTextData->sControl, bActive);
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 800);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x321);
         exit(-1);
       }
-      if (!pChild->pScrollbar) {
+      if (!pTextData->pScrollbar) {
         return;
       }
 
-      D2WinMain::SetControlActive(&pChild->pScrollbar->sControl, bActive);
+      D2WinMain::SetControlActive(&pTextData->pScrollbar->sControl, bActive);
       return;
     }
 }
@@ -584,19 +584,19 @@ void __stdcall Unknown1() {
 }
 
 // 1.14d mac: 0004f3e0
-BOOL __fastcall SetLineColor(::D2WinTextBox * pChild, int32_t nLineNum, int32_t dwColor) {
+BOOL __fastcall SetLineColor(::D2WinTextBox * pTextData, int32_t nLineNum, int32_t dwColor) {
     D2WinTextBoxLineStrc* pLine;
     int nLineIndex;
     D2WinTextBoxLineStrc* pNextLineNode;
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x368);
       exit(-1);
-    } else if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+    } else if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x369);
       exit(-1);
     } else {
       if (nLineNum == -1) {
-        pLine = pChild->sListState.pLineHead;
+        pLine = pTextData->sListState.pLineHead;
         if (!pLine) {
           return 1;
         }
@@ -608,11 +608,11 @@ BOOL __fastcall SetLineColor(::D2WinTextBox * pChild, int32_t nLineNum, int32_t 
 
         return 1;
       }
-      if (nLineNum > pChild->sListState.nNumLines) {
+      if (nLineNum > pTextData->sListState.nNumLines) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x378);
         exit(-1);
       } else {
-        pLine = pChild->sListState.pLineHead;
+        pLine = pTextData->sListState.pLineHead;
         nLineIndex = 0;
         if (nLineNum > 0) {
           do {
@@ -641,17 +641,17 @@ BOOL __fastcall SetLineColor(::D2WinTextBox * pChild, int32_t nLineNum, int32_t 
     }
 }
 
-static int32_t sGetVisibleLinesFromScroll(::D2WinTextBox * pTextBox) {
-    if (!pTextBox) {
+static int32_t sGetVisibleLinesFromScroll(::D2WinTextBox * pTextData) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x393);
       exit(-1);
     }
-    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
+    if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x394);
       exit(-1);
     }
 
-    D2WinTextBoxLineStrc* pLine = pTextBox->sListState.pTopLine;
+    D2WinTextBoxLineStrc* pLine = pTextData->sListState.pTopLine;
     int nCount = 0;
     while (pLine != nullptr) {
       pLine = pLine->pNext;
@@ -674,110 +674,110 @@ static int32_t __stdcall sTruncateStringToFitWidth(int32_t nMaxWidth, uint16_t *
 }
 
 // 1.14d mac: 0004d4b9 D2Win::Src::D2WinTextBox::Draw
-BOOL __fastcall Draw(::D2WinTextBox * pChild) {
-    if (!pChild) {
+BOOL __fastcall Draw(::D2WinTextBox * pTextData) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3bc);
       exit(-1);
     }
-    if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+    if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3bd);
       exit(-1);
     }
 
-    if (!(pChild->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pChild->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pTextData->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pTextData->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
       return 0;
     }
 
     uint8_t nHighlightColor = D2WinPalette::GetColorFromCurrentPallete(0x40, 0x40, 0x40);
-    DC6* pBgDC6 = pChild->sControl.pDC6;
+    DC6* pBgDC6 = pTextData->sControl.pDC6;
     if (pBgDC6) {
       D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = pBgDC6;
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::DrawImage(&sGfxData, pChild->sControl.dwPosX, pChild->sControl.dwPosY - 1, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, pTextData->sControl.dwPosX, pTextData->sControl.dwPosY - 1, -1, DRAW_SOLID, nullptr);
     }
 
-    sCalcLineSpacingForLanguage(pChild->nScrollWidth);
-    D2WinFont::SetAndReturnLastFont(pChild->nScrollWidth);
-    int nTextX = pChild->sControl.dwPosX + pChild->sListState.nTextOffsetX;
-    int nCurY = D2WinFont::GetCurrentFontHeight() + (pChild->sControl.dwPosY - pChild->sControl.dwSizeY) + pChild->sListState.nTextOffsetY;
-    sCalcLineSpacingForLanguage(pChild->nScrollWidth);
-    int nLineHeight = D2WinFont::GetCurrentFontHeight() + pChild->pLineSpacingGlobal;
-    int nRemainingHeight = pChild->sControl.dwSizeY - 2 * pChild->sListState.nTextOffsetY;
-    int nTextWidth = pChild->sControl.dwSizeX - 2 * pChild->sListState.nTextOffsetX;
+    sCalcLineSpacingForLanguage(pTextData->nScrollWidth);
+    D2WinFont::SetAndReturnLastFont(pTextData->nScrollWidth);
+    int nTextX = pTextData->sControl.dwPosX + pTextData->sListState.nTextOffsetX;
+    int nCurY = D2WinFont::GetCurrentFontHeight() + (pTextData->sControl.dwPosY - pTextData->sControl.dwSizeY) + pTextData->sListState.nTextOffsetY;
+    sCalcLineSpacingForLanguage(pTextData->nScrollWidth);
+    int nLineHeight = D2WinFont::GetCurrentFontHeight() + pTextData->pLineSpacingGlobal;
+    int nRemainingHeight = pTextData->sControl.dwSizeY - 2 * pTextData->sListState.nTextOffsetY;
+    int nTextWidth = pTextData->sControl.dwSizeX - 2 * pTextData->sListState.nTextOffsetX;
 
-    if (pChild->sListState.dwStyleFlags & 0x40) {
-      D2WinTextBoxLineStrc* pTopLine = pChild->sListState.pTopLine;
+    if (pTextData->sListState.dwStyleFlags & 0x40) {
+      D2WinTextBoxLineStrc* pTopLine = pTextData->sListState.pTopLine;
       if (pTopLine) {
-        pChild->nExtraLineSpacingA -= 2;
-        if (pChild->nExtraLineSpacingA < -D2WinFont::DrawText0(pTopLine->szText[0])) {
-          pChild->nExtraLineSpacingA = nTextWidth;
+        pTextData->nExtraLineSpacingA -= 2;
+        if (pTextData->nExtraLineSpacingA < -D2WinFont::DrawText0(pTopLine->szText[0])) {
+          pTextData->nExtraLineSpacingA = nTextWidth;
         }
       }
     }
-    if (pChild->sListState.dwStyleFlags & 0x80) {
-      D2WinTextBoxLineStrc* pTopLine = pChild->sListState.pTopLine;
+    if (pTextData->sListState.dwStyleFlags & 0x80) {
+      D2WinTextBoxLineStrc* pTopLine = pTextData->sListState.pTopLine;
       if (pTopLine) {
-        pChild->nExtraLineSpacingA -= 2;
-        if (pChild->nExtraLineSpacingA < -nLineHeight) {
-          pChild->nExtraLineSpacingA = 0;
-          pChild->sListState.pTopLine = pTopLine->pNext;
+        pTextData->nExtraLineSpacingA -= 2;
+        if (pTextData->nExtraLineSpacingA < -nLineHeight) {
+          pTextData->nExtraLineSpacingA = 0;
+          pTextData->sListState.pTopLine = pTopLine->pNext;
         }
       }
     }
 
-    D2WinTextBoxLineStrc* pCurLine = pChild->sListState.pTopLine;
+    D2WinTextBoxLineStrc* pCurLine = pTextData->sListState.pTopLine;
     int nLineIndex = 0;
     if (pCurLine) {
       do {
-        for (int nColIndex = 0; nColIndex < pChild->sListState.nNumColumns; nColIndex++) {
+        for (int nColIndex = 0; nColIndex < pTextData->sListState.nNumColumns; nColIndex++) {
           uint16_t* pCellText = pCurLine->szText[nColIndex];
           if (!pCellText) {
             break;
           }
 
-          int nColWidth = pChild->sControl.dwSizeX;
-          if (nColIndex < pChild->sListState.nNumColumns - 1) {
-            nColWidth = pChild->sListState.anColumnX[nColIndex + 1];
+          int nColWidth = pTextData->sControl.dwSizeX;
+          if (nColIndex < pTextData->sListState.nNumColumns - 1) {
+            nColWidth = pTextData->sListState.anColumnX[nColIndex + 1];
           }
 
-          int nColX = pChild->sListState.anColumnX[nColIndex];
+          int nColX = pTextData->sListState.anColumnX[nColIndex];
           int nDrawX;
           if (nColX) {
             nDrawX = nColX + nTextX;
-            if (nColIndex + 1 < pChild->sListState.nNumColumns) {
-              nColWidth = pChild->sListState.anColumnX[nColIndex + 1] - nColX;
+            if (nColIndex + 1 < pTextData->sListState.nNumColumns) {
+              nColWidth = pTextData->sListState.anColumnX[nColIndex + 1] - nColX;
             } else {
-              nColWidth = pChild->sControl.dwSizeX - nColX;
+              nColWidth = pTextData->sControl.dwSizeX - nColX;
             }
 
-            if (pChild->sListState.adwColumnFlags[nColIndex] & 2) {
+            if (pTextData->sListState.adwColumnFlags[nColIndex] & 2) {
               int nOffset = (nColWidth - D2WinFont::DrawText0(pCellText)) / 2;
               if (nOffset < 0) {
                 nOffset = 0;
               }
               nDrawX += nOffset;
-            } else if (pChild->sListState.adwColumnFlags[nColIndex] & 0x10) {
+            } else if (pTextData->sListState.adwColumnFlags[nColIndex] & 0x10) {
               int nCellWidth = D2WinFont::DrawText0(pCellText);
               if (nCellWidth < 0) {
                 nCellWidth = 0;
               }
               nDrawX += nColWidth - nCellWidth;
             }
-          } else if (pChild->sListState.dwStyleFlags & 2) {
-            int nOffset = (pChild->sControl.dwSizeX - D2WinFont::DrawText0(pCurLine->szText[0])) / 2;
+          } else if (pTextData->sListState.dwStyleFlags & 2) {
+            int nOffset = (pTextData->sControl.dwSizeX - D2WinFont::DrawText0(pCurLine->szText[0])) / 2;
             if (nOffset < 0) {
               nOffset = 0;
             }
-            nDrawX = pChild->sControl.dwPosX + nOffset;
-          } else if (pChild->sListState.dwStyleFlags & 0x10) {
+            nDrawX = pTextData->sControl.dwPosX + nOffset;
+          } else if (pTextData->sListState.dwStyleFlags & 0x10) {
             int nCellWidth = D2WinFont::DrawText0(pCurLine->szText[0]);
             if (nCellWidth < 0) {
               nCellWidth = 0;
             }
-            nDrawX = pChild->sControl.dwPosX - nCellWidth;
+            nDrawX = pTextData->sControl.dwPosX - nCellWidth;
           } else {
             nDrawX = nTextX;
           }
@@ -789,28 +789,28 @@ BOOL __fastcall Draw(::D2WinTextBox * pChild) {
           D2Lang::Unicode::UNISYS::strcpy(wszCellText, pCurLine->szText[nColIndex]);
           sTruncateStringToFitWidth(nColWidth, wszCellText);
 
-          if (pChild->sListState.nSelectedLine == pChild->sListState.nTopLineIndex + nLineIndex && (pChild->sListState.dwStyleFlags & 1)) {
+          if (pTextData->sListState.nSelectedLine == pTextData->sListState.nTopLineIndex + nLineIndex && (pTextData->sListState.dwStyleFlags & 1)) {
             GLOBALPALLETE nColor = pCurLine->nLineStyle != PALETTE_GOLD ? pCurLine->nLineStyle : 0;
             if (!nColIndex) {
               D2WinFont::DrawTextWithOffsetBackground(wszCellText, nDrawX, nCurY, nTextWidth, nHighlightColor, DRAW_SOLID, nColor);
             } else {
               D2WinFont::D2WinFontDrawText(wszCellText, nDrawX, nCurY, nColor, 0);
             }
-          } else if (pChild->sListState.dwStyleFlags & 0x40) {
-            D2WinFont::DrawTickerText(pCurLine->szText[nColIndex], nDrawX, nCurY, pCurLine->nLineStyle, pChild->nExtraLineSpacingA, nTextWidth);
-          } else if (pChild->sListState.dwStyleFlags & 0x80) {
-            D2WinFont::D2WinFontDrawText(wszCellText, nDrawX, nCurY + pChild->nExtraLineSpacingA, pCurLine->nLineStyle, 0);
+          } else if (pTextData->sListState.dwStyleFlags & 0x40) {
+            D2WinFont::DrawTickerText(pCurLine->szText[nColIndex], nDrawX, nCurY, pCurLine->nLineStyle, pTextData->nExtraLineSpacingA, nTextWidth);
+          } else if (pTextData->sListState.dwStyleFlags & 0x80) {
+            D2WinFont::D2WinFontDrawText(wszCellText, nDrawX, nCurY + pTextData->nExtraLineSpacingA, pCurLine->nLineStyle, 0);
           } else {
             D2WinFont::D2WinFontDrawText(wszCellText, nDrawX, nCurY, pCurLine->nLineStyle, 0);
           }
         }
 
-        int nLineStep = (!pCurLine->bIndent ? pChild->nExtraLineSpacingC : pChild->nExtraLineSpacingB) + nLineHeight;
+        int nLineStep = (!pCurLine->bIndent ? pTextData->nExtraLineSpacingC : pTextData->nExtraLineSpacingB) + nLineHeight;
         nLineIndex++;
         nCurY += nLineStep;
         nRemainingHeight -= nLineStep;
         pCurLine = pCurLine->pNext;
-      } while (pCurLine && nRemainingHeight >= (!pCurLine->bIndent ? pChild->nExtraLineSpacingC : pChild->nExtraLineSpacingB) + nLineHeight);
+      } while (pCurLine && nRemainingHeight >= (!pCurLine->bIndent ? pTextData->nExtraLineSpacingC : pTextData->nExtraLineSpacingB) + nLineHeight);
     }
 
     D2WinFont::SetAndReturnLastFont(1);
@@ -824,36 +824,36 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     BOOL bCallbackResult;
     uint32_t uClampedSel;
     int nMouseYOffset;
-    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)pControlMsg->pControl;
-    if (!pTextBox) {
+    ::D2WinTextBox* pTextData = (::D2WinTextBox*)pControlMsg->pControl;
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d0);
       exit(-1);
     } else {
       OnPress pfnOnPress;
-      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d1);
         exit(-1);
       }
 
-      uSelectedRow = pTextBox->sControl.dwState;
-      if (!(Fog::BitBuffer::gadwBitMasks[2] & uSelectedRow && Fog::BitBuffer::gadwBitMasks[0] & uSelectedRow && pTextBox->sListState.nNumLines >= 1)) {
+      uSelectedRow = pTextData->sControl.dwState;
+      if (!(Fog::BitBuffer::gadwBitMasks[2] & uSelectedRow && Fog::BitBuffer::gadwBitMasks[0] & uSelectedRow && pTextData->sListState.nNumLines >= 1)) {
         return 0;
       }
-      if (pTextBox->sListState.dwStyleFlags & 1) {
-        nMouseYOffset = pTextBox->sControl.dwSizeY - pTextBox->sControl.dwPosY + D2WinMain::gptMouse.y;
-        D2WinFont::SetAndReturnLastFont(pTextBox->nScrollWidth);
-        sCalcLineSpacingForLanguage(pTextBox->nScrollWidth);
-        pTextBox->sListState.nSelectedLine = (nMouseYOffset - pTextBox->sListState.nTextOffsetY) / (int)(D2WinFont::GetCurrentFontHeight() + pTextBox->pLineSpacingGlobal) + pTextBox->sListState.nTopLineIndex;
-        if (pTextBox->sListState.dwStyleFlags & 8) {
-          pTextBox->sListState.nSelectedLine = (pTextBox->sListState.nSelectedLine <= 0 ? 0 : pTextBox->sListState.nSelectedLine) < pTextBox->sListState.nNumLines - 1 ? (pTextBox->sListState.nSelectedLine <= 0 ? 0 : pTextBox->sListState.nSelectedLine) : pTextBox->sListState.nNumLines - 1;
+      if (pTextData->sListState.dwStyleFlags & 1) {
+        nMouseYOffset = pTextData->sControl.dwSizeY - pTextData->sControl.dwPosY + D2WinMain::gptMouse.y;
+        D2WinFont::SetAndReturnLastFont(pTextData->nScrollWidth);
+        sCalcLineSpacingForLanguage(pTextData->nScrollWidth);
+        pTextData->sListState.nSelectedLine = (nMouseYOffset - pTextData->sListState.nTextOffsetY) / (int)(D2WinFont::GetCurrentFontHeight() + pTextData->pLineSpacingGlobal) + pTextData->sListState.nTopLineIndex;
+        if (pTextData->sListState.dwStyleFlags & 8) {
+          pTextData->sListState.nSelectedLine = (pTextData->sListState.nSelectedLine <= 0 ? 0 : pTextData->sListState.nSelectedLine) < pTextData->sListState.nNumLines - 1 ? (pTextData->sListState.nSelectedLine <= 0 ? 0 : pTextData->sListState.nSelectedLine) : pTextData->sListState.nNumLines - 1;
         } else {
-          if (pTextBox->sListState.nSelectedLine < 0 || pTextBox->sListState.nSelectedLine >= pTextBox->sListState.nNumLines) {
-            pTextBox->sListState.nSelectedLine = -1;
+          if (pTextData->sListState.nSelectedLine < 0 || pTextData->sListState.nSelectedLine >= pTextData->sListState.nNumLines) {
+            pTextData->sListState.nSelectedLine = -1;
           }
         }
       }
 
-      pfnOnPress = pTextBox->sControl.fpOnPress;
+      pfnOnPress = pTextData->sControl.fpOnPress;
       if (pfnOnPress) {
         bCallbackResult = (*pfnOnPress)(pControlMsg);
         return bCallbackResult;
@@ -865,36 +865,36 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 
 // 1.14d mac: 0004dc03 D2Win::Src::D2WinTextBox::Key
 BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
-    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)pControlMsg->pControl;
-    if (!pTextBox) {
+    ::D2WinTextBox* pTextData = (::D2WinTextBox*)pControlMsg->pControl;
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x501);
       exit(-1);
     }
-    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
+    if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x502);
       exit(-1);
     }
 
-    uint32_t dwState = pTextBox->sControl.dwState;
+    uint32_t dwState = pTextData->sControl.dwState;
     if (!(Fog::BitBuffer::gadwBitMasks[2] & dwState)) {
       return 0;
     }
     if (!(Fog::BitBuffer::gadwBitMasks[0] & dwState)) {
       return 0;
     }
-    if (pTextBox->sListState.nNumLines < 1) {
+    if (pTextData->sListState.nNumLines < 1) {
       return 0;
     }
-    if (pTextBox->sListState.nSelectedLine == -1) {
+    if (pTextData->sListState.nSelectedLine == -1) {
       return 0;
     }
     if (D2WinMain::FormsGetFormTextAndEditBox()) {
       return 0;
     }
 
-    int nLineCount = pTextBox->sListState.nNumLines;
-    int nTopLine = pTextBox->sListState.nTopLineIndex;
-    int nSelectedLine = pTextBox->sListState.nSelectedLine;
+    int nLineCount = pTextData->sListState.nNumLines;
+    int nTopLine = pTextData->sListState.nTopLineIndex;
+    int nSelectedLine = pTextData->sListState.nSelectedLine;
     int nVisibleLines = GetVisibleLineCount((::D2WinTextBox*)pControlMsg->pControl);
     switch (pControlMsg->wParam) {
       case 0x21:
@@ -945,13 +945,13 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
         break;
     }
 
-    BOOL bSelectionChanged = nSelectedLine != pTextBox->sListState.nSelectedLine;
-    pTextBox->sListState.nSelectedLine = nSelectedLine;
-    if (nLineCount > nVisibleLines && nTopLine != pTextBox->sListState.nTopLineIndex) {
+    BOOL bSelectionChanged = nSelectedLine != pTextData->sListState.nSelectedLine;
+    pTextData->sListState.nSelectedLine = nSelectedLine;
+    if (nLineCount > nVisibleLines && nTopLine != pTextData->sListState.nTopLineIndex) {
       ScrollToLine((::D2WinTextBox*)pControlMsg->pControl, nTopLine);
     }
-    if (bSelectionChanged && pTextBox->sControl.fpOnPress) {
-      pTextBox->sControl.fpOnPress(pControlMsg);
+    if (bSelectionChanged && pTextData->sControl.fpOnPress) {
+      pTextData->sControl.fpOnPress(pControlMsg);
     }
 
     return 0;
@@ -959,132 +959,132 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
 
 // Returns GetMaxValue of the text box's scrollbar; halts (lines 1400/1401) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pChild) {
+int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pTextData) {
     int32_t nMaxValue;
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
         exit(-1);
       }
 
-      nMaxValue = D2WinScrollbar::GetMaxValue(pChild->pScrollbar);
+      nMaxValue = D2WinScrollbar::GetMaxValue(pTextData->pScrollbar);
       return nMaxValue;
     }
 }
 
 // 1.14d mac: 0004f4fb
-void __fastcall SetScrollbarMaxRange(::D2WinTextBox * pChild, uint32_t nMaxValue) {
-    if (!pChild) {
+void __fastcall SetScrollbarMaxRange(::D2WinTextBox * pTextData, uint32_t nMaxValue) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x582);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x583);
         exit(-1);
       }
 
-      D2WinScrollbar::SetMaxValue(pChild->pScrollbar, nMaxValue);
+      D2WinScrollbar::SetMaxValue(pTextData->pScrollbar, nMaxValue);
       return;
     }
 }
 
-int __fastcall RefreshScrollbar(::D2WinTextBox * pChild) {
+int __fastcall RefreshScrollbar(::D2WinTextBox * pTextData) {
     int32_t nLine;
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58c);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58d);
         exit(-1);
       }
 
-      nLine = D2WinScrollbar::GetPosition(pChild->pScrollbar);
+      nLine = D2WinScrollbar::GetPosition(pTextData->pScrollbar);
       return nLine;
     }
 }
 
 // 1.14d mac: 0004f5de
-void __fastcall SetScrollbarPosition(::D2WinTextBox * pChild, int32_t nPosition) {
-    if (!pChild) {
+void __fastcall SetScrollbarPosition(::D2WinTextBox * pTextData, int32_t nPosition) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x596);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x597);
         exit(-1);
       }
 
-      D2WinScrollbar::SetPosition(pChild->pScrollbar, nPosition);
+      D2WinScrollbar::SetPosition(pTextData->pScrollbar, nPosition);
       return;
     }
 }
 
 // MISNAMED: not a callback setter. Forwards its second argument verbatim to SetLinkedTextBox(D2WinScrollbar*, D2WinTextBox*), so it is a D2WinTextBox pointer, not an int.
 // 1.14d mac: 0004f654
-void __fastcall SetScrollbarLinkedTextBox(::D2WinTextBox * pChild, ::D2WinTextBox * pLinkedTextBox) {
-    if (!pChild) {
+void __fastcall SetScrollbarLinkedTextBox(::D2WinTextBox * pTextData, ::D2WinTextBox * pLinkedTextBox) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a0);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a1);
         exit(-1);
       }
 
-      D2WinScrollbar::SetLinkedTextBox(pChild->pScrollbar, pLinkedTextBox);
+      D2WinScrollbar::SetLinkedTextBox(pTextData->pScrollbar, pLinkedTextBox);
       return;
     }
 }
 
 // Forwards its second argument verbatim to SetChangeCallback(pScrollbar, fpD2WinScrollbarOnChange*), so it is a code pointer, not an int. Only caller InitCharSelScreen @0043af40 passes MainMenuCharSelScrollbarCallback (0x439df0).
-void __fastcall SetScrollbarCallbackB(::D2WinTextBox * pChild, fpD2WinScrollbarOnChange fpOnChange) {
-    if (!pChild) {
+void __fastcall SetScrollbarCallbackB(::D2WinTextBox * pTextData, fpD2WinScrollbarOnChange fpOnChange) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5aa);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ab);
         exit(-1);
       }
 
-      D2WinScrollbar::SetChangeCallback(pChild->pScrollbar, fpOnChange);
+      D2WinScrollbar::SetChangeCallback(pTextData->pScrollbar, fpOnChange);
       return;
     }
 }
 
-void __fastcall SetScrollbarStyle(::D2WinTextBox * pChild, int32_t nStyle) {
-    if (!pChild) {
+void __fastcall SetScrollbarStyle(::D2WinTextBox * pTextData, int32_t nStyle) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b4);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b5);
         exit(-1);
       }
 
-      D2WinScrollbar::SetStyle(pChild->pScrollbar, nStyle);
+      D2WinScrollbar::SetStyle(pTextData->pScrollbar, nStyle);
       return;
     }
 }
 
 // Returns GetStyle of the text box's scrollbar; halts (D2WinTextBox.cpp lines 1470/1471, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall GetScrollbarStyle(::D2WinTextBox * pChild) {
+int __fastcall GetScrollbarStyle(::D2WinTextBox * pTextData) {
     int32_t nStyle;
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5be);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5bf);
         exit(-1);
       }
 
-      nStyle = D2WinScrollbar::GetStyle(pChild->pScrollbar);
+      nStyle = D2WinScrollbar::GetStyle(pTextData->pScrollbar);
       return nStyle;
     }
 }
@@ -1170,32 +1170,32 @@ int __fastcall GetScrollbarStyle(::D2WinTextBox * pChild) {
 }
 
 // 1.14d mac: 0004df38
-BOOL __fastcall FormsFreeD2WinTextBox(::D2WinTextBox * pChild) {
-    if (!pChild) {
+BOOL __fastcall FormsFreeD2WinTextBox(::D2WinTextBox * pTextData) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
       exit(-1);
     } else {
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcc);
         exit(-1);
       }
-      if (pChild->pScrollbar) {
-        D2WinScrollbar::FormsFreeD2WinScrollbar(pChild->pScrollbar);
+      if (pTextData->pScrollbar) {
+        D2WinScrollbar::FormsFreeD2WinScrollbar(pTextData->pScrollbar);
       }
 
-      ClearAllLines(pChild);
-      return D2WinMain::FormsFreeControl(&pChild->sControl);
+      ClearAllLines(pTextData);
+      return D2WinMain::FormsFreeControl(&pTextData->sControl);
     }
 }
 
 // @sourcefile .\Src\D2WinTextBox.cpp
 // 1.14d mac: 0004e1b5
-BOOL __fastcall SetText(::D2WinTextBox * pChild, uint16_t * szText, int32_t nLineStyle, bool bIndent, int nAlignment) {
-    if (!pChild) {
+BOOL __fastcall SetText(::D2WinTextBox * pTextData, uint16_t * szText, int32_t nLineStyle, bool bIndent, int nAlignment) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x132);
       exit(-1);
     }
-    if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+    if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x133);
       exit(-1);
     }
@@ -1214,9 +1214,9 @@ BOOL __fastcall SetText(::D2WinTextBox * pChild, uint16_t * szText, int32_t nLin
       ++pszText;
     }
 
-    D2WinFont::SetAndReturnLastFont(pChild->nScrollWidth);
-    if (!(pChild->sListState.dwStyleFlags & 0x20)) {
-      int nMaxWidth = pChild->sControl.dwSizeX - 2 * pChild->sListState.nTextOffsetX;
+    D2WinFont::SetAndReturnLastFont(pTextData->nScrollWidth);
+    if (!(pTextData->sListState.dwStyleFlags & 0x20)) {
+      int nMaxWidth = pTextData->sControl.dwSizeX - 2 * pTextData->sListState.nTextOffsetX;
       if (nAlignment == 2) {
         uint16_t wszIndent[6];
         Fog::File::CONTAINER_InitializeBuffer(wszIndent, 2, 6, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
@@ -1225,7 +1225,7 @@ BOOL __fastcall SetText(::D2WinTextBox * pChild, uint16_t * szText, int32_t nLin
         nMaxWidth -= D2WinFont::DrawText0(wszIndent);
       }
       if (D2WinFont::GetStringPixelWidth(pszText, 0xff) >= nMaxWidth) {
-        return WordWrapAndSetText(pChild, pszText, nLineStyle, nAlignment);
+        return WordWrapAndSetText(pTextData, pszText, nLineStyle, nAlignment);
       }
     }
 
@@ -1251,33 +1251,33 @@ BOOL __fastcall SetText(::D2WinTextBox * pChild, uint16_t * szText, int32_t nLin
     pLineEntry->bIndent = bIndent;
     pLineEntry->pNext = 0;
     BOOL bAutoScroll = FALSE;
-    if (!pChild->sListState.pLineHead) {
-      pChild->sListState.nNumLines++;
-      pChild->sListState.pLineHead = pLineEntry;
-      pChild->sListState.pLineTail = pLineEntry;
-      pChild->sListState.pTopLine = pLineEntry;
+    if (!pTextData->sListState.pLineHead) {
+      pTextData->sListState.nNumLines++;
+      pTextData->sListState.pLineHead = pLineEntry;
+      pTextData->sListState.pLineTail = pLineEntry;
+      pTextData->sListState.pTopLine = pLineEntry;
     } else {
-      pChild->sListState.pLineTail->pNext = pLineEntry;
-      pChild->sListState.nNumLines++;
-      pChild->sListState.pLineTail = pLineEntry;
-      int nVisibleLines = GetVisibleLineCount(pChild);
-      if (sGetVisibleLinesFromScroll(pChild) > nVisibleLines) {
-        ::D2WinScrollbar* pScrollbar = pChild->pScrollbar;
-        if (!pScrollbar || D2WinScrollbar::GetPosition(pScrollbar) == D2WinScrollbar::GetMaxValue(pChild->pScrollbar)) {
+      pTextData->sListState.pLineTail->pNext = pLineEntry;
+      pTextData->sListState.nNumLines++;
+      pTextData->sListState.pLineTail = pLineEntry;
+      int nVisibleLines = GetVisibleLineCount(pTextData);
+      if (sGetVisibleLinesFromScroll(pTextData) > nVisibleLines) {
+        ::D2WinScrollbar* pScrollbar = pTextData->pScrollbar;
+        if (!pScrollbar || D2WinScrollbar::GetPosition(pScrollbar) == D2WinScrollbar::GetMaxValue(pTextData->pScrollbar)) {
           bAutoScroll = TRUE;
-          pChild->sListState.pTopLine = pChild->sListState.pTopLine->pNext;
-          pChild->sListState.nTopLineIndex++;
+          pTextData->sListState.pTopLine = pTextData->sListState.pTopLine->pNext;
+          pTextData->sListState.nTopLineIndex++;
         }
       }
     }
 
-    if (pChild->pScrollbar) {
-      int nPosition = D2WinScrollbar::GetPosition(pChild->pScrollbar);
-      D2WinScrollbar::SetMaxValue(pChild->pScrollbar, pChild->sListState.nNumLines - GetVisibleLineCount(pChild));
+    if (pTextData->pScrollbar) {
+      int nPosition = D2WinScrollbar::GetPosition(pTextData->pScrollbar);
+      D2WinScrollbar::SetMaxValue(pTextData->pScrollbar, pTextData->sListState.nNumLines - GetVisibleLineCount(pTextData));
       if (bAutoScroll) {
-        D2WinScrollbar::SetPosition(pChild->pScrollbar, pChild->sListState.nTopLineIndex);
+        D2WinScrollbar::SetPosition(pTextData->pScrollbar, pTextData->sListState.nTopLineIndex);
       } else {
-        D2WinScrollbar::SetPosition(pChild->pScrollbar, nPosition);
+        D2WinScrollbar::SetPosition(pTextData->pScrollbar, nPosition);
       }
     }
     return 1;
@@ -1285,15 +1285,15 @@ BOOL __fastcall SetText(::D2WinTextBox * pChild, uint16_t * szText, int32_t nLin
 
 // @sourcefile .\Src\D2WinTextBox.cpp
 // 1.14d mac: 0004e8f9
-int __fastcall AddLines(::D2WinTextBox * pChild, uint16_t * wszText, int nRepeatCount, int32_t nLineStyle, bool bIndent) {
+int __fastcall AddLines(::D2WinTextBox * pTextData, uint16_t * wszText, int nRepeatCount, int32_t nLineStyle, bool bIndent) {
     uint16_t* pAllocedText;
     int32_t nLine;
-    if (!pChild) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a7);
       exit(-1);
     } else {
       D2WinTextBoxLineStrc* pNewEntry;
-      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
+      if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a8);
         exit(-1);
       }
@@ -1309,18 +1309,18 @@ int __fastcall AddLines(::D2WinTextBox * pChild, uint16_t * wszText, int nRepeat
           pNewEntry->nLineStyle = nLineStyle;
           pNewEntry->bIndent = bIndent;
           pNewEntry->pNext = 0;
-          if (!pChild->sListState.pLineHead) {
-            pChild->sListState.pLineHead = pNewEntry;
+          if (!pTextData->sListState.pLineHead) {
+            pTextData->sListState.pLineHead = pNewEntry;
           } else {
-            pChild->sListState.pLineTail->pNext = pNewEntry;
+            pTextData->sListState.pLineTail->pNext = pNewEntry;
           }
 
-          pChild->sListState.nNumLines++;
-          pChild->sListState.pLineTail = pNewEntry;
+          pTextData->sListState.nNumLines++;
+          pTextData->sListState.pLineTail = pNewEntry;
       }
-      if (pChild->pScrollbar) {
-        nLine = GetVisibleLineCount(pChild);
-        D2WinScrollbar::SetMaxValue(pChild->pScrollbar, pChild->sListState.nNumLines - nLine);
+      if (pTextData->pScrollbar) {
+        nLine = GetVisibleLineCount(pTextData);
+        D2WinScrollbar::SetMaxValue(pTextData->pScrollbar, pTextData->sListState.nNumLines - nLine);
       }
 
       return 1;
@@ -1345,17 +1345,17 @@ void __fastcall SetLineCellTextWDirect(::D2WinTextBox * pTextBox, uint16_t * wsz
 }
 
 // @sourcefile .\Src\D2WinTextBox.cpp
-BOOL __fastcall WordWrapAndSetText(::D2WinTextBox * pTextBox, uint16_t * wszText, int32_t nLineStyle, int32_t nAlignment) {
-    if (!pTextBox) {
+BOOL __fastcall WordWrapAndSetText(::D2WinTextBox * pTextData, uint16_t * wszText, int32_t nLineStyle, int32_t nAlignment) {
+    if (!pTextData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x482);
       exit(-1);
     }
-    if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
+    if (pTextData->sControl.eType != D2WIN_TEXTBOX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x483);
       exit(-1);
     }
 
-    int nMaxPixelWidth = pTextBox->sControl.dwSizeX - 2 * pTextBox->sListState.nTextOffsetX;
+    int nMaxPixelWidth = pTextData->sControl.dwSizeX - 2 * pTextData->sListState.nTextOffsetX;
     if (nAlignment == 2) {
       uint16_t wszIndentBuf[6];
       Fog::File::CONTAINER_InitializeBuffer(wszIndentBuf, 2, 6, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
@@ -1397,8 +1397,8 @@ BOOL __fastcall WordWrapAndSetText(::D2WinTextBox * pTextBox, uint16_t * wszText
     pSecondLine[nTotalLen - nSplit] = L'\0';
     Storm::Source::SMem::SMemFree(pWorkBuf, ".\\Src\\D2WinTextBox.cpp", 0x4bf, 0);
 
-    D2WinTextBox::SetText(pTextBox, pFirstLine, nLineStyle, true, nAlignment);
-    D2WinTextBox::SetText(pTextBox, pSecondLine, nLineStyle, false, nAlignment == 1 ? 2 : nAlignment);
+    D2WinTextBox::SetText(pTextData, pFirstLine, nLineStyle, true, nAlignment);
+    D2WinTextBox::SetText(pTextData, pSecondLine, nLineStyle, false, nAlignment == 1 ? 2 : nAlignment);
 
     Storm::Source::SMem::SMemFree(pFirstLine, ".\\Src\\D2WinTextBox.cpp", 0x4c4, 0);
     Storm::Source::SMem::SMemFree(pSecondLine, ".\\Src\\D2WinTextBox.cpp", 0x4c5, 0);

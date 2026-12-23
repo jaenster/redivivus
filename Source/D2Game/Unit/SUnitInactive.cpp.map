@@ -651,11 +651,11 @@
           "EDX:4"
         ],
         [
-          "nPosX",
+          "nGameX",
           "Stack[0x4]:4"
         ],
         [
-          "nPosY",
+          "nGameY",
           "Stack[0x8]:4"
         ],
         [

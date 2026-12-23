@@ -1202,20 +1202,20 @@ void __fastcall FreeDrlgRoomEx2(DRLG_ROOM * pRoomEx) {
     D2_FREE_POOL_AT(pMemory, pRoomEx, ".\\DRLG\\DrlgRoom.cpp", 174);
 }
 
-// Links a RoomEx across levels using the vis arrays. For srcVisSlot (0..7), computes dst level id and ensures dst level is initialized. If a warp destination exists, align by matching the Nth occurrence of dst in src vis array with the Nth occurrence of src in dst vis array, then link via sLinkNearRoomByDirection. Fallback: scan dst vis array for src and link first match.
-static void __stdcall LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, DRLG_ROOM * pRoomEx, uint8_t srcVisSlot) {
-    if (!pRoomEx || srcVisSlot >= LEVEL_VIS_MAX) {
+// Links a RoomEx across levels using the vis arrays. For bExit1 (0..7), computes dst level id and ensures dst level is initialized. If a warp destination exists, align by matching the Nth occurrence of dst in src vis array with the Nth occurrence of src in dst vis array, then link via sLinkNearRoomByDirection. Fallback: scan dst vis array for src and link first match.
+static void __stdcall LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, DRLG_ROOM * pRoom1, uint8_t bExit1) {
+    if (!pRoom1 || bExit1 >= LEVEL_VIS_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x350);
       exit(-1);
     }
 
-    DRLG_LEVEL* pSrcLevel = pRoomEx->ptDrlgLevel;
+    DRLG_LEVEL* pSrcLevel = pRoom1->ptDrlgLevel;
     eD2LevelId srcLevelId = pSrcLevel->eLevelId;
     int* pSrcVisArray = GetVisArrayFromLevelId(pSrcLevel->ptDrlg, srcLevelId);
-    eD2LevelId dstLevelId = (eD2LevelId)pSrcVisArray[srcVisSlot];
+    eD2LevelId dstLevelId = (eD2LevelId)pSrcVisArray[bExit1];
     DRLG_LEVEL* pDstLevel = GetLevelAndAlloc(pSrcLevel->ptDrlg, dstLevelId);
     int* pDstVisArray = GetVisArrayFromLevelId(pSrcLevel->ptDrlg, dstLevelId);
-    int warpDestLevel = DrlgWarp::GetWarpDestinationFromArray(pSrcLevel, srcVisSlot);
+    int warpDestLevel = DrlgWarp::GetWarpDestinationFromArray(pSrcLevel, bExit1);
     if (!pDstLevel->ptRoomFirst) {
       D2Common::Drlg::InitLevel(pDstLevel);
     }
@@ -1223,7 +1223,7 @@ static void __stdcall LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, DRLG_ROOM 
     if (warpDestLevel != -1) {
       int nSrcOccurrences = 0;
       int nDstOccurrences = 0;
-      for (uint8_t nSlot = 0; nSlot < srcVisSlot; ++nSlot) {
+      for (uint8_t nSlot = 0; nSlot < bExit1; ++nSlot) {
         if (pSrcVisArray[nSlot] == dstLevelId) {
           ++nSrcOccurrences;
         }
@@ -1232,7 +1232,7 @@ static void __stdcall LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, DRLG_ROOM 
       for (uint8_t nSlot = 0; nSlot < 8; ++nSlot) {
         if (pDstVisArray[nSlot] == srcLevelId) {
           if (nSrcOccurrences == nDstOccurrences) {
-            if (sLinkNearRoomByDirection(nSlot, pRoomEx, pMemory, srcVisSlot, warpDestLevel, pDstLevel->ptRoomFirst)) {
+            if (sLinkNearRoomByDirection(nSlot, pRoom1, pMemory, bExit1, warpDestLevel, pDstLevel->ptRoomFirst)) {
               return;
             }
             break;
@@ -1244,7 +1244,7 @@ static void __stdcall LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, DRLG_ROOM 
     }
 
     for (uint8_t nSlot = 0; nSlot < 8; ++nSlot) {
-      if (pDstVisArray[nSlot] == srcLevelId && sLinkNearRoomByDirection(nSlot, pRoomEx, pMemory, srcVisSlot, warpDestLevel, pDstLevel->ptRoomFirst)) {
+      if (pDstVisArray[nSlot] == srcLevelId && sLinkNearRoomByDirection(nSlot, pRoom1, pMemory, bExit1, warpDestLevel, pDstLevel->ptRoomFirst)) {
         return;
       }
     }

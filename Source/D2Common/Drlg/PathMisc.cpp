@@ -172,15 +172,15 @@ int32_t __stdcall GetWeightedDistancePacked(uint32_t nPackedPos1, uint32_t nPack
 
 // Given a triplet of candidate directions (from GetPathDirectionTriplet), checks each against collision and returns the first non-blocked direction. Used by path smoothing and movement.
 // 1.14d mac: 001815fb
-static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint, int * pnTestDir, int * pnChosenDir, D2PathTypeArg * pPathTypeArg) {
-    if (!(Units::GetTypeInline(pPathTypeArg->ptPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pPathTypeArg->ptPath->hUnit) == UNIT_MONSTER)) {
+static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint, int * pnTestDir, int * pnChosenDir, D2PathTypeArg * pPathInfo) {
+    if (!(Units::GetTypeInline(pPathInfo->ptPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pPathInfo->ptPath->hUnit) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
       exit(-1);
     }
 
-    ROOM* pRoom = pPathTypeArg->hRoomStart;
-    const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
-    const int nCollisionMask = pPathTypeArg->nCollisionMask;
+    ROOM* pRoom = pPathInfo->hRoomStart;
+    const eD2CollisionShapeType nCollisionPattern = pPathInfo->nCollisionPattern;
+    const int nCollisionMask = pPathInfo->nCollisionMask;
     const int nX0 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnTestDir[0]].x);
     const int nY0 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnTestDir[0]].y);
     if (!Collision::CheckCollisionBlockPlayerType(pRoom, nX0, nY0, nCollisionPattern, nCollisionMask)) {

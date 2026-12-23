@@ -33,7 +33,7 @@ static int gnStringTableRefCount = 0; D2_STATIC_GUARD(gnStringTableRefCount, "D2
 
 namespace D2Lang::StrTable::strtable {
 
-uint16_t * __fastcall GetStringByIndex(D2StringTableTblFileStrc * pStrTable, uint16_t * * ppEntryTable, uint16_t wRawIndex);
+uint16_t * __fastcall GetStringByIndex(D2StringTableTblFileStrc * pHeader, uint16_t * * ppEntryTable, uint16_t wRawIndex);
 
 // 1.14d mac: 002b914c
 uint16_t * __fastcall StrGetStringByIndex(uint16_t nStringIndex) {
@@ -524,20 +524,20 @@ void __stdcall FreeMpqFiles() {
     MPQ_d2exp = 0;
 }
 
-uint16_t * __fastcall GetStringByIndex(D2StringTableTblFileStrc * pStrTable, uint16_t * * ppEntryTable, uint16_t wRawIndex) {
-    const uint16_t wIndexCount = pStrTable->wIndexCount;
-    uint16_t* pIndices = (uint16_t*)(pStrTable + 1);
+uint16_t * __fastcall GetStringByIndex(D2StringTableTblFileStrc * pHeader, uint16_t * * ppEntryTable, uint16_t wRawIndex) {
+    const uint16_t wIndexCount = pHeader->wIndexCount;
+    uint16_t* pIndices = (uint16_t*)(pHeader + 1);
     D2StringTableTblNodeStrc* pNodes = (D2StringTableTblNodeStrc*)&pIndices[wIndexCount];
     if (wRawIndex >= wIndexCount) {
       wRawIndex = 500;
     }
 
     const int nStringIdx = pIndices[wRawIndex];
-    if (!(nStringIdx < pStrTable->iHashTableSize)) {
+    if (!(nStringIdx < pHeader->iHashTableSize)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x102);
       exit(-1);
     }
-    if (!((char*)&pNodes[nStringIdx] < (char*)pStrTable + pStrTable->dwFileLen)) {
+    if (!((char*)&pNodes[nStringIdx] < (char*)pHeader + pHeader->dwFileLen)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
       exit(-1);
     }

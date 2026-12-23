@@ -41,13 +41,13 @@ struct D2PropertyFuncEntryStrc {
 
 namespace D2Common::ITEMS::ItemMods {
 
-static D2MagixAffixModStrc * sMagixaffixesGetModEntry(D2MagicAffixTxt * pMods, uint32_t nIndex) {
+static D2MagixAffixModStrc * sMagixaffixesGetModEntry(D2MagicAffixTxt * pMods, uint32_t nMod) {
     if (!pMods) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
       exit(-1);
     } else {
-      if (nIndex < 3) {
-        return pMods->mod + nIndex;
+      if (nMod < MAX_MAGICITEM_PROPERTIES) {
+        return pMods->mod + nMod;
       }
 
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
@@ -67,17 +67,17 @@ static void * __stdcall UniqueItemsGetModEntry(void * pTxtLine, uint32_t nMod) {
 }
 
 // 1.14d mac: 0016d98d
-static D2MagixAffixModStrc * sGetMaxLevelAtIndex(D2GemsTxt * pMagixAffixLine, uint32_t nIndex, uint32_t nModIndex) {
+static D2MagixAffixModStrc * sGetMaxLevelAtIndex(D2GemsTxt * pMagixAffixLine, uint32_t nType, uint32_t nMod) {
     D2MagixAffixModStrc* pModPtrTable[3];
     pModPtrTable[0] = pMagixAffixLine->aWeaponMods;
     pModPtrTable[1] = pMagixAffixLine->aHelmMods;
     pModPtrTable[2] = pMagixAffixLine->aShieldMods;
-    if (!(nIndex < 3)) {
+    if (!(nType < 3)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
     }
-    if (nModIndex < 3) {
-      return pModPtrTable[nIndex] + nModIndex;
+    if (nMod < MAX_GEMITEM_PROPERTIES) {
+      return pModPtrTable[nType] + nMod;
     }
 
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
@@ -978,7 +978,7 @@ int32_t __fastcall PropertyFuncCharges(int32_t nType, UNIT * pUnit, UNIT * pItem
 int32_t __fastcall PropertyFuncPackedStat(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, UNIT * pContextUnit) {
     uint32_t nPackedVal1;
     uint32_t nPackedVal2;
-    uint32_t nPackedVal3;
+    uint32_t nMax;
     if (pProperty->nModMin > pProperty->nModMax) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x444);
       exit(-1);
@@ -986,15 +986,15 @@ int32_t __fastcall PropertyFuncPackedStat(int32_t nType, UNIT * pUnit, UNIT * pI
       D2StatListExStrc* pStatsList;
       nPackedVal1 = pProperty->fparam;
       nPackedVal2 = pProperty->nModMin + 0x100;
-      nPackedVal3 = pProperty->nModMax + 0x100;
+      nMax = pProperty->nModMax + 0x100;
       pStatsList = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
       if (!pStatsList) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44a);
         exit(-1);
       } else if (nPackedVal1 <= 3) {
-        if (nPackedVal2 <= 0x3ff) {
-          if (nPackedVal3 <= 0x3ff) {
-            Stats::StatsEx::D2AddStatToStatsListEx(pStatsList, eStatCode, nPackedVal1 + ((nPackedVal3 << 0xa) + nPackedVal2) * 4, 0);
+        if (nPackedVal2 < 1 << ITEM_BYTIME_VAL_BITS) {
+          if (nMax < 1 << ITEM_BYTIME_VAL_BITS) {
+            Stats::StatsEx::D2AddStatToStatsListEx(pStatsList, eStatCode, nPackedVal1 + ((nMax << 0xa) + nPackedVal2) * 4, 0);
             return 1;
           }
 

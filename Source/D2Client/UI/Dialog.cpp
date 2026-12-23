@@ -1111,8 +1111,8 @@ static void sCenterStringLine(D2DialogStrc * pDialog, int32_t nIndex) {
 }
 
 void __fastcall RecalculateLayout(D2DialogStrc * pDialog) {
-    int nMaxTextWidth = 0;
-    int nHeight = 0;
+    int MaxWidth = 0;
+    int MaxHeight = 0;
     if (!pDialog->bAutoSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59f);
       exit(-1);
@@ -1122,43 +1122,43 @@ void __fastcall RecalculateLayout(D2DialogStrc * pDialog) {
     int nNonClickableCount = 0;
     for (int i = 0; i < pDialog->NumLines; i++) {
       int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(pDialog->aStringData[i].szString);
-      if (nTextWidth > nMaxTextWidth) {
-        nMaxTextWidth = nTextWidth;
+      if (nTextWidth > MaxWidth) {
+        MaxWidth = nTextWidth;
       }
 
       if (!pDialog->aStringData[i].nCallbackParam) {
         nNonClickableCount++;
       }
 
-      nHeight += pDialog->aStringData[i].nYPos;
+      MaxHeight += pDialog->aStringData[i].nYPos;
     }
 
-    nMaxTextWidth += 0x14;
-    nHeight += 0xf;
+    MaxWidth += 0x14;
+    MaxHeight += 0xf;
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nFont);
-    pDialog->pCoords2.x = pDialog->pCoords.x - nMaxTextWidth / 2;
+    pDialog->pCoords2.x = pDialog->pCoords.x - MaxWidth / 2;
     if (pDialog->nLayoutMode) {
       pDialog->pCoords2.y = pDialog->pCoords.y - nNonClickableCount * 0x15;
     } else {
-      pDialog->pCoords2.y = pDialog->pCoords.y - nHeight / 3;
+      pDialog->pCoords2.y = pDialog->pCoords.y - MaxHeight / 3;
     }
 
-    if (nMaxTextWidth > ui::ScreenSizeX - 0x50) {
+    if (MaxWidth > ui::ScreenSizeX - 0x50) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d2);
       exit(-1);
     }
 
-    if (nHeight > Inv::ScreenSizeY - 0x62) {
+    if (MaxHeight > Inv::ScreenSizeY - 0x62) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d7);
       exit(-1);
     }
 
-    if (pDialog->pCoords2.x + nMaxTextWidth > ui::ScreenSizeX - 10) {
-      pDialog->pCoords2.x = ui::ScreenSizeX - nMaxTextWidth;
+    if (pDialog->pCoords2.x + MaxWidth > ui::ScreenSizeX - 10) {
+      pDialog->pCoords2.x = ui::ScreenSizeX - MaxWidth;
     }
 
-    if (pDialog->pCoords2.y + nHeight > Inv::ScreenSizeY - 0x3a) {
-      pDialog->pCoords2.y = Inv::ScreenSizeY - nHeight - 0x30;
+    if (pDialog->pCoords2.y + MaxHeight > Inv::ScreenSizeY - 0x3a) {
+      pDialog->pCoords2.y = Inv::ScreenSizeY - MaxHeight - 0x30;
     }
 
     if (pDialog->pCoords2.x <= 10) {
@@ -1169,8 +1169,8 @@ void __fastcall RecalculateLayout(D2DialogStrc * pDialog) {
       pDialog->pCoords2.y = 10;
     }
 
-    pDialog->nBackgroundWidth = nMaxTextWidth;
-    pDialog->nBackgroundHeight = nHeight;
+    pDialog->nBackgroundWidth = MaxWidth;
+    pDialog->nBackgroundHeight = MaxHeight;
     for (int i = 0; i < pDialog->NumLines; i++) {
       sCenterStringLine(pDialog, i);
     }
@@ -1210,7 +1210,7 @@ int __stdcall GetDialogCounter() {
 }
 
 // 1.14d mac: 000a3d21
-void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint32_t nYPos, uint32_t nColor, int32_t nLineType, uint32_t nFont, fpDialogFunc pfnOnClick, int32_t nCallbackParam) {
+void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint32_t nYPos, uint32_t nColor, int32_t BaseColor, uint32_t nFont, fpDialogFunc pfnOnClick, int32_t nCallbackParam) {
     RECT nDialogX;
     int32_t nErrLine;
     int nIndex = pDialog->NumLines;
@@ -1226,12 +1226,12 @@ void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint3
       pDialog->aStringData[nIndex].nXOffset = 0;
       pDialog->aStringData[nIndex].nColor = nColor;
       pDialog->aStringData[nIndex].nFont = nFont;
-      if (!(nLineType != 3 || pDialog->eHighlight != 1)) {
+      if (!(BaseColor != FONTCOLOR_BLUE || pDialog->eHighlight != DIALOG_HIGHLIGHT_COLOR)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55e);
         exit(-1);
       }
 
-      pDialog->aStringData[nIndex].nLineType = nLineType;
+      pDialog->aStringData[nIndex].nLineType = BaseColor;
       pDialog->aStringData[nIndex].fpOnClick = pfnOnClick;
       pDialog->aStringData[nIndex].nCallbackParam = nCallbackParam;
       nErrLine = D2Lang::Unicode::UNISYS::strlen(szString);

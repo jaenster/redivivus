@@ -318,7 +318,7 @@ static D2_FORCEINLINE BOOL TASK_IsEmptyGameExpired(::SGAMEDATA * pGame) {
 void __stdcall GameTickCallback(uint32_t nQueueSlot, D2TaskNodeStrc * pTaskNode) {
     D2TaskQueueSlotStrc* pSlot;
     D2TaskQueueSlotStrc* pFirstSlot;
-    PD2TaskNodeLink pFreeNode;
+    PD2TaskNodeLink pTaskBalanceLink;
     SCLIENT* pNextClient;
     uint32_t nToken;
     nToken = pTaskNode->dwUserData;
@@ -371,8 +371,8 @@ io_timeout:
     // codegen-chosen: the slot's count is read once, and both arms hand one link to a shared relink, as the original lays it out
     pSlot = gaTaskQueueHeadArray[nQueueSlot & 0x1f];
     if (pSlot) {
-      PD2TaskQueueSlotLink pTailLink = LinkListGetFirst(&gsTaskQueueListHead);
-      if (!pTailLink) {
+      PD2TaskQueueSlotLink pTaskQTailLink = LinkListGetFirst(&gsTaskQueueListHead);
+      if (!pTaskQTailLink) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ec);
         exit(-1);
       }
@@ -382,20 +382,20 @@ io_timeout:
       PD2TaskQueueSlotLink pRelink = nullptr;
       if (pFirstSlot->nTaskCount == nSlotCount + 1) {
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + pFirstSlot->nSlotIndex);
-        pFreeNode = LinkListGetFirst(&pFirstSlot->sTaskList);
-        if (!pFreeNode) {
+        pTaskBalanceLink = LinkListGetFirst(&pFirstSlot->sTaskList);
+        if (!pTaskBalanceLink) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f5);
           exit(-1);
         }
 
-        UnlinkTaskFromList(pFreeNode);
+        UnlinkTaskFromList(pTaskBalanceLink);
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pFirstSlot->nSlotIndex);
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + pSlot->nSlotIndex);
-        sInsertTaskAtTimestamp(pSlot, (D2TaskNodeStrc*)((char*)pFreeNode - offsetof(D2TaskNodeStrc, sLink)), 0);
+        sInsertTaskAtTimestamp(pSlot, (D2TaskNodeStrc*)((char*)pTaskBalanceLink - offsetof(D2TaskNodeStrc, sLink)), 0);
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pSlot->nSlotIndex);
         --pFirstSlot->nTaskCount;
-        UnlinkTaskFromList(pTailLink);
-        pRelink = pTailLink;
+        UnlinkTaskFromList(pTaskQTailLink);
+        pRelink = pTaskQTailLink;
       } else {
         pSlot->nTaskCount = nSlotCount - 1;
         pRelink = &pSlot->sSlotLink;

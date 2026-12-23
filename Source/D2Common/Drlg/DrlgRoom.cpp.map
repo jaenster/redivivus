@@ -1852,11 +1852,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pRoomEx",
+          "pRoom1",
           "Stack[0x8]:4"
         ],
         [
-          "srcVisSlot",
+          "bExit1",
           "Stack[0xc]:1"
         ]
       ]

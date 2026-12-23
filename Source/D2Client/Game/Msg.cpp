@@ -349,14 +349,14 @@ void __fastcall SendSaveFile(int32_t bAnimate) {
     }
 }
 
-// Client-side outbound D2GS packet sender. Asserts size < 0x200, copies up to 512 bytes to a stack buffer and forwards via SendPacketAfterChecks. Performs a duplicate-suppression throttle keyed on the packet opcode (*pBytes): movement-ish opcodes 5-0x11 are dropped if identical to the last sent packet within 0x32ms; other opcodes within 0xC8ms; opcode 0x3a always sends. On send, caches the packet in gpLastSentPacketBuffer + gdwLastPacketSendTick and bumps gnPacketSendCount_0x69 / network sync flag. Inputs: pBytes (raw packet), nSize (length).
+// Client-side outbound D2GS packet sender. Asserts size < 0x200, copies up to 512 bytes to a stack buffer and forwards via SendPacketAfterChecks. Performs a duplicate-suppression throttle keyed on the packet opcode (*pBytes): movement-ish opcodes 5-0x11 are dropped if identical to the last sent packet within 0x32ms; other opcodes within 0xC8ms; opcode 0x3a always sends. On send, caches the packet in gpLastSentPacketBuffer + gdwLastPacketSendTick and bumps gnPacketSendCount_0x69 / network sync flag. Inputs: pBytes (raw packet), nLen (length).
 // 1.14d mac: 000735bc
-static void __stdcall sD2GSSend(uint8_t * pBytes, int32_t nSize) {
+static void __stdcall sD2GSSend(uint8_t * pBytes, int32_t nLen) {
     // Static local variables (originally global data)
     static char gaLastSentPacketBuffer[512] = {}; D2_STATIC_GUARD(gaLastSentPacketBuffer, "D2Client::GAME::Msg::sD2GSSend::gaLastSentPacketBuffer");
     static unsigned int gdwLastPacketSendTick; D2_STATIC_GUARD_BSS(gdwLastPacketSendTick, "D2Client::GAME::Msg::sD2GSSend::gdwLastPacketSendTick");
 
-    if (nSize >= 0x200) {
+    if (nLen >= D2NET_MAX_MESSAGE_SIZE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
       exit(-1);
     }
@@ -375,7 +375,7 @@ static void __stdcall sD2GSSend(uint8_t * pBytes, int32_t nSize) {
       case 0xf:
       case 0x10:
       case 0x11:
-        if (dwTick - gdwLastPacketSendTick < 50 && !::memcmp(gaLastSentPacketBuffer, pBytes, nSize)) {
+        if (dwTick - gdwLastPacketSendTick < 50 && !::memcmp(gaLastSentPacketBuffer, pBytes, nLen)) {
           return;
         }
         break;
@@ -384,18 +384,18 @@ static void __stdcall sD2GSSend(uint8_t * pBytes, int32_t nSize) {
         break;
 
       default:
-        if (dwTick - gdwLastPacketSendTick < 200 && !::memcmp(gaLastSentPacketBuffer, pBytes, nSize)) {
+        if (dwTick - gdwLastPacketSendTick < 200 && !::memcmp(gaLastSentPacketBuffer, pBytes, nLen)) {
           return;
         }
         break;
     }
 
-    memcpy(gaLastSentPacketBuffer, pBytes, nSize);
+    memcpy(gaLastSentPacketBuffer, pBytes, nLen);
     gdwLastPacketSendTick = dwTick;
     char aSendBuffer[512];
-    memcpy(aSendBuffer, pBytes, nSize);
-    if (D2Net::SRC::Client::SendPacketAfterChecks(nSize, 1, aSendBuffer)) {
-      gnD2GSBytesSentTotal += nSize;
+    memcpy(aSendBuffer, pBytes, nLen);
+    if (D2Net::SRC::Client::SendPacketAfterChecks(nLen, 1, aSendBuffer)) {
+      gnD2GSBytesSentTotal += nLen;
       gnD2GSPacketsSentTotal++;
     }
 }
