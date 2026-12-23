@@ -106,7 +106,7 @@ void __fastcall CountAnimTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGr
               pRoomTiles->nRoofTilesCount += nMatchCount - 1;
             }
 
-            pRoomEx->eRoomExFlags |= 0x8000000;
+            pRoomEx->dwFlags |= 0x8000000;
           }
         }
       }
@@ -115,7 +115,7 @@ void __fastcall CountAnimTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGr
 
 static void sAnimateTile(DRLG_ROOM * pRoomEx) {
     D2DrlgAnimTileGridStrc* pAnimTile;
-    if (!(pRoomEx->eRoomExFlags & 0x8000000U && pRoomEx->ptDrlgTiles)) {
+    if (!(pRoomEx->dwFlags & 0x8000000U && pRoomEx->ptDrlgTiles)) {
       return;
     }
 

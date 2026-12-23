@@ -139,7 +139,7 @@ static int sFindNthVisEntryForLevel(DRLG * pDrlg, eD2LevelId eLevelIdVis, eD2Lev
 static inline DRLG_ROOM * FindRoomExWithWarpSlotInline(DRLG_LEVEL * pLevel, int nVisSlot) {
     int nWarpFlag = 1 << (nVisSlot + 4);
     for (DRLG_ROOM* pRoomEx = pLevel->ptRoomFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
-      if (pRoomEx->eRoomExFlags & nWarpFlag) {
+      if (pRoomEx->dwFlags & nWarpFlag) {
         return pRoomEx;
       }
     }

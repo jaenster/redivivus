@@ -221,7 +221,7 @@ struct D2DrlgWallLayerGridsStrc {
     /* 0x2C */ int nWallLayerCount; // Number of wall layers from DS1 file; bounds apWallGrids/apTileTypeGrids iteration loops
     /* 0x30 */ int nSubTypeLookupId; // LvlDefs txt sub-type entry index (SubWaypoint or SubShrine) for this room
     /* 0x34 */ int nSubTypeIndex; // Current iteration index within the sub-type set (0-based)
-    /* 0x38 */ int nSubTypeCount; // Number of sub-type entries to process (from room eRoomExFlags bits)
+    /* 0x38 */ int nSubTypeCount; // Number of sub-type entries to process (from room dwFlags bits)
 };
 
 #endif // D2_DEFINED_D2DrlgWallLayerGridsStrc
@@ -409,7 +409,7 @@ int __fastcall CheckPlacementList2B(struct D2DrlgLevelPlacementStrc * pLevelPlac
 void __fastcall SetWildernessLevelFlags(struct DRLG_LEVEL * pLevel, int nNodeOffset, int * nDirTableBase);
 // Lays out a connected group of DRLG levels from a level-data list. Seeds a temporary placement struct from the DRLG seed, fills each node's world size from LevelDefs (per difficulty), then drives a placement callback per node with backtracking (failed placement rewinds to the previous node). Second pass allocates each level (GetLevelAndAlloc), copies computed world position/size, sets the preset file for Rogue Encampment (1) / Lut Gholein (0x28) from the placement direction, and for Black Marsh (6) picks the Outer Cloister (0x1b) layout file via seed advance, invokes the optional per-level callback, and wires prev/next warp connections (skipped for act 4). Inputs: level-data list, two optional callbacks, target DRLG.
 void __fastcall OrFlagOnCellList(struct D2DrlgGridStrc * nGridPtr, struct D2DrlgVertexStrc * pnCellNode, int32_t nFlag);
-// Initializes the DRLG collision/tile grids for a room during level generation. Allocates three D2DrlgGridStrc grids (tile-type, wall, floor) sized to the room's world dimensions from the room's memory pool, seeds the floor grid's border cells, and runs Act-1 outdoor room grid setup for ACT_I. Decodes the room's waypoint and shrine sub-counts from eRoomExFlags and lays out their sub-tiles via SubTypeWpShrine using the level's SubWaypoint/SubShrine ids. Applies a level-type-specific grid flag (special areas) to empty floor cells, then finalizes the wall and floor grids. __fastcall, no return value.
+// Initializes the DRLG collision/tile grids for a room during level generation. Allocates three D2DrlgGridStrc grids (tile-type, wall, floor) sized to the room's world dimensions from the room's memory pool, seeds the floor grid's border cells, and runs Act-1 outdoor room grid setup for ACT_I. Decodes the room's waypoint and shrine sub-counts from dwFlags and lays out their sub-tiles via SubTypeWpShrine using the level's SubWaypoint/SubShrine ids. Applies a level-type-specific grid flag (special areas) to empty floor cells, then finalizes the wall and floor grids. __fastcall, no return value.
 void __fastcall AllocAndInitRoomGrids(struct DRLG_ROOM * pRoomEx);
 void __fastcall InitOutdoorRoom(struct DRLG_ROOM * pRoomEx);
 // Returns nonzero if outdoor border flag (0x80) is set in room data.

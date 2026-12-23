@@ -62,7 +62,7 @@ struct DRLG_ROOM {
     /* 0x1C */ struct DRLG_ROOM * pStatusNext; // Forward link in activation priority doubly-linked list
     /* 0x20 */ D2DrlgRoomExDataUnion pRoomExData; // struct D2DrlgOutdoorRoomStrc* for outdoor rooms (eRoomType==1), struct D2DrlgPresetRoomStrc* for maze and preset rooms (eRoomType==2)
     /* 0x24 */ struct DRLG_ROOM * pRoomExNext; // Next room in level list
-    /* 0x28 */ int eRoomExFlags; // D2DrlgRoomFlags bitmask
+    /* 0x28 */ int dwFlags; // D2DrlgRoomFlags bitmask
     /* 0x2C */ int nDrlgRoomsExNearCount; // Number of near rooms
     /* 0x30 */ struct ROOM * pRoom; // Active room (struct ROOM*), NULL when not tiled
     /* 0x34 */ D2DrlgCoordsStrc sCoords; // Room coordinates: WorldPosition.x/y, nSizeTileX/y

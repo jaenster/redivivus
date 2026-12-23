@@ -15,9 +15,9 @@
 
 namespace D2Common {
 
-// Sets eRoomExFlags from a lookup table indexed by nDrlgRoomsExNearCount. Appears to set initialization flags based on the number of neighboring RoomEx entries.
+// Sets dwFlags from a lookup table indexed by nDrlgRoomsExNearCount. Appears to set initialization flags based on the number of neighboring RoomEx entries.
 static void __stdcall DrlgRoomExSetFlagsFromNearCount(DRLG_ROOM * pRoomEx) {
-    pRoomEx->eRoomExFlags = Environment::gnTimeRates[pRoomEx->nDrlgRoomsExNearCount];
+    pRoomEx->dwFlags = Environment::gnTimeRates[pRoomEx->nDrlgRoomsExNearCount];
 }
 
 // 1.14d mac: 00142504

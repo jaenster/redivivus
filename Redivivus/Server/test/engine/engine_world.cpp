@@ -168,7 +168,7 @@ ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t 
     }
     ROOM * pRoom = nullptr;
     for (DRLG_ROOM * pRoomEx = pEntry->pRoomEx->ptDrlgLevel->ptRoomFirst; pRoomEx && !pRoom; pRoomEx = pRoomEx->pRoomExNext) {
-        if (!((uint32_t)pRoomEx->eRoomExFlags & 0x800000u)) {
+        if (!((uint32_t)pRoomEx->dwFlags & 0x800000u)) {
             pRoom = Dungeon::InitRoomEx(pRoomEx);
         }
     }

@@ -212,11 +212,11 @@ TEST_CASE("skills4: the Worldstone portal hit clears the room's portal bit once 
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMissile);
     REQUIRE(pRoom != nullptr);
     REQUIRE(pRoom->pRoomEx != nullptr);
-    const uint32_t nFlags = pRoom->pRoomEx->eRoomExFlags;
-    pRoom->pRoomEx->eRoomExFlags |= kRoomHasPortal;
+    const uint32_t nFlags = pRoom->pRoomEx->dwFlags;
+    pRoom->pRoomEx->dwFlags |= kRoomHasPortal;
     // A hit on a unit does nothing.
     CHECK(MMode::SrvHitFuncSpawnTyraelAndOpenPortal(Game(), pMissile, pUnit) == 0);
-    CHECK((pRoom->pRoomEx->eRoomExFlags & kRoomHasPortal) != 0);
+    CHECK((pRoom->pRoomEx->dwFlags & kRoomHasPortal) != 0);
     CHECK(Mis::GetTargetX(pMissile) == 0);
     // 0x005ad970: no target and target x 0: target x becomes 1 and ToggleHasPortalFlagRoom(room, 1)
     // clears 0x400000; with the Eve of Destruction intro flag set, SpawnTyrael (A5Q6) places one
@@ -225,14 +225,14 @@ TEST_CASE("skills4: the Worldstone portal hit clears the room's portal bit once 
     const UnitSet tBefore = d2game_units::AllUnits();
     CHECK(MMode::SrvHitFuncSpawnTyraelAndOpenPortal(Game(), pMissile, nullptr) == 0);
     CHECK(Mis::GetTargetX(pMissile) == 1);
-    CHECK((pRoom->pRoomEx->eRoomExFlags & kRoomHasPortal) == 0);
+    CHECK((pRoom->pRoomEx->dwFlags & kRoomHasPortal) == 0);
     CHECK(CountNew(tBefore, UNIT_MONSTER, -1) == CountNew(tBefore, UNIT_MONSTER, 0x209));
     CHECK(CountNew(tBefore, UNIT_MONSTER, 0x209) <= (bIntro ? 1 : 0));
     // Once target x is set, a second hit leaves the room alone.
-    pRoom->pRoomEx->eRoomExFlags |= kRoomHasPortal;
+    pRoom->pRoomEx->dwFlags |= kRoomHasPortal;
     MMode::SrvHitFuncSpawnTyraelAndOpenPortal(Game(), pMissile, nullptr);
-    CHECK((pRoom->pRoomEx->eRoomExFlags & kRoomHasPortal) != 0);
-    pRoom->pRoomEx->eRoomExFlags = nFlags;
+    CHECK((pRoom->pRoomEx->dwFlags & kRoomHasPortal) != 0);
+    pRoom->pRoomEx->dwFlags = nFlags;
 }
 
 TEST_CASE("skills4: a Holy Bolt hit heals the caster's own monster by the skill's min to max") {

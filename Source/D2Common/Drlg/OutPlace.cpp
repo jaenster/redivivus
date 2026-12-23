@@ -2905,7 +2905,7 @@ DRLG_ROOM * __fastcall CreateOutdoorRoomEx(DRLG_LEVEL * pLevel, int32_t nX, int3
     pRoomEx->sCoords.nSizeTileX = nWidth;
     pRoomEx->sCoords.nSizeTileY = nHeight;
     DrlgRoom::AddRoomExToLevel(pLevel, pRoomEx);
-    pRoomEx->eRoomExFlags = pRoomEx->eRoomExFlags | dwRoomFlags | 0x80000U;
+    pRoomEx->dwFlags = pRoomEx->dwFlags | dwRoomFlags | 0x80000U;
     pRoomEx->nDT1Mask = dwDT1Mask;
     D2DrlgOutdoorRoomStrc* pRoomExDataOutRoom = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
     pRoomExDataOutRoom->dwFlags = dwOutdoorFlags;

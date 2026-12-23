@@ -37,6 +37,7 @@ const struct {
     const char * szOld;
     const char * szNew;
 } kRenamedFields[] = {
+    {"DRLG_ROOM", "eRoomExFlags", "dwFlags"},
     {"DRLG_ROOM", "nPresetType", "eRoomType"},
     {"D2ObjectRngShrines", "nShrinesCount", "NumShrineSubTypes"},
     {"D2QuestDataStrc", "bIsNotIntroduction", "bInThisGame"},

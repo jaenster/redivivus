@@ -104,7 +104,7 @@ TEST_CASE("d2common: c6 drlg counting a level's rooms allocates it first, then c
     Drlg::InitLevel(pLevel);
     int nWant = 0;
     for (DRLG_ROOM * r = pLevel->ptRoomFirst; r; r = r->pRoomExNext) {
-        nWant += ((uint32_t)r->eRoomExFlags & 0x800000u) == 0;
+        nWant += ((uint32_t)r->dwFlags & 0x800000u) == 0;
     }
     CHECK(nWant > 0);
     CHECK(Drlg::ActMiscCountLevelRooms(tAct.Drlg(), (eD2LevelId)nLevel) == nWant);

@@ -1232,7 +1232,7 @@ struct DRLG_ROOM {
     /* 0x1C */ struct DRLG_ROOM * pStatusNext; // Forward link in activation priority doubly-linked list
     /* 0x20 */ D2DrlgRoomExDataUnion pRoomExData; // struct D2DrlgOutdoorRoomStrc* for outdoor rooms (eRoomType==1), struct D2DrlgPresetRoomStrc* for maze and preset rooms (eRoomType==2)
     /* 0x24 */ struct DRLG_ROOM * pRoomExNext; // Next room in level list
-    /* 0x28 */ int eRoomExFlags; // D2DrlgRoomFlags bitmask
+    /* 0x28 */ int dwFlags; // D2DrlgRoomFlags bitmask
     /* 0x2C */ int nDrlgRoomsExNearCount; // Number of near rooms
     /* 0x30 */ struct ROOM * pRoom; // Active room (struct ROOM*), NULL when not tiled
     /* 0x34 */ D2DrlgCoordsStrc sCoords; // Room coordinates: WorldPosition.x/y, nSizeTileX/y
@@ -1339,7 +1339,7 @@ struct D2DrlgWallLayerGridsStrc {
     /* 0x2C */ int nWallLayerCount; // Number of wall layers from DS1 file; bounds apWallGrids/apTileTypeGrids iteration loops
     /* 0x30 */ int nSubTypeLookupId; // LvlDefs txt sub-type entry index (SubWaypoint or SubShrine) for this room
     /* 0x34 */ int nSubTypeIndex; // Current iteration index within the sub-type set (0-based)
-    /* 0x38 */ int nSubTypeCount; // Number of sub-type entries to process (from room eRoomExFlags bits)
+    /* 0x38 */ int nSubTypeCount; // Number of sub-type entries to process (from room dwFlags bits)
 };
 #endif // D2_DEFINED_D2DrlgWallLayerGridsStrc
 #ifndef D2_DEFINED_D2DynamicPathCoordsStrc

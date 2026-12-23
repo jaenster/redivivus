@@ -322,7 +322,7 @@ TEST_CASE("d2common: a client act activates a room and its neighbours and lets t
     const int nFreedBefore = pDrlg->nRoomDataFreeGeneration;
     int nBuilt = 0;
     for (size_t i = 0; i < tHeld.size(); ++i) {
-        nBuilt += (tHeld[i]->eRoomExFlags & 0x100000) != 0;
+        nBuilt += (tHeld[i]->dwFlags & 0x100000) != 0;
     }
     Dun::RemoveRoomData(tAct.p, LEVEL_BloodMoor, nX, nY, nullptr);
     // Every reference is gone; on the client a room back at status 4 is untiled at once.
@@ -331,7 +331,7 @@ TEST_CASE("d2common: a client act activates a room and its neighbours and lets t
         CHECK(!HasRefs(tHeld[i]));
         CHECK(tHeld[i]->fRoomStatus == 4);
         CHECK(tHeld[i]->pRoom == nullptr);
-        CHECK((tHeld[i]->eRoomExFlags & 0x100000) == 0);
+        CHECK((tHeld[i]->dwFlags & 0x100000) == 0);
     }
     CHECK(pDrlg->nRoomDataFreeGeneration == nFreedBefore + nBuilt);
     CHECK(Dun::DrlgRoomExGetCurrentSubA0(pDrlg) == nullptr);
@@ -387,7 +387,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     // flags a room 0x8000000 once its tiles hold an animated one.
     for (DRLG_ROOM * p = pLevel->ptRoomFirst; p && !pRoom; p = p->pRoomExNext) {
         ROOM * pMade = tAct.Room(p);
-        if (pMade && (p->eRoomExFlags & 0x8000000) && p->ptDrlgTiles && p->ptDrlgTiles->pAnimTiles) {
+        if (pMade && (p->dwFlags & 0x8000000) && p->ptDrlgTiles && p->ptDrlgTiles->pAnimTiles) {
             pRoom = pMade;
         }
     }
@@ -397,7 +397,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     std::map<D2DrlgAnimTileGridStrc *, int> tVisits;
     for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
         DRLG_ROOM * pNear = pRoomEx->pptVisibleRooms[i];
-        if ((pNear->eRoomExFlags & 0x8000000) && pNear->ptDrlgTiles) {
+        if ((pNear->dwFlags & 0x8000000) && pNear->ptDrlgTiles) {
             for (D2DrlgAnimTileGridStrc * g = pNear->ptDrlgTiles->pAnimTiles; g; g = g->pNext) {
                 ++tVisits[g];
             }

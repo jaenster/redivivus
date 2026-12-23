@@ -315,7 +315,7 @@ BOOL __fastcall SrvDoFuncMonsterCreateMinion(::SGAMEDATA * pGame, ::UNIT * pUnit
       return 0;
     }
 
-    sAiCmd.nCmdArg[0] = 1;
+    sAiCmd.nCmdArg[0] = CMD_ATTACK;
     sAiCmd.nCmdArg[1] = UnitGetType(pTargetUnit);
     sAiCmd.nCmdArg[2] = UnitGetId(pTargetUnit);
     int nDuration = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[0], eSkill, nSkillLvl);

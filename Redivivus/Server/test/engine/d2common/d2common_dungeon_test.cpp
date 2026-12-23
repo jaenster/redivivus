@@ -551,7 +551,7 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
         CHECK(Dun::DrlgRoomGetRoomFromActAndCoord(pAct, nTX + 1, nTY + 1) == p);
         CHECK(Dun::DrlgRoomGetLevelIdFromRoom(p) == LEVEL_BloodMoor);
         // A room flagged 0x800000 (not populated, DrlgRoom.cpp line 0x26b) reports no level.
-        const bool bUnpopulated = (p->pRoomEx->eRoomExFlags & 0x800000) != 0;
+        const bool bUnpopulated = (p->pRoomEx->dwFlags & 0x800000) != 0;
         CHECK(Dun::GetLevelIdFromPopulatedRoom(p) == (bUnpopulated ? LEVEL_ID_NONE : LEVEL_BloodMoor));
         CHECK_FALSE(Dun::DrlgRoomIsRoomInTown(p));
         // The Blood Moor has no waypoint (Act I's first is in the Cold Plains).

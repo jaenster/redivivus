@@ -540,7 +540,7 @@ static void __stdcall sInitWarpCacheTiles(uint32_t nPackedTileFlags, DRLG_ROOM *
     --nX;
     --nY;
 
-    pRoomEx->eRoomExFlags |= 0x800000;
+    pRoomEx->dwFlags |= 0x800000;
 
     D2DrlgRoomExRoomTileNodeStrc* pWarpNode = pRoomEx->pRoomTileNodes;
     int nDestLevelId = DrlgWarp::GetWarpDestinationFromArray(pRoomEx->ptDrlgLevel, (nPackedTileFlags >> 20) & 0x3f);
@@ -1031,12 +1031,12 @@ void __fastcall InitializorForDrlgType(DRLG_ROOM * pRoomEx) {
       case 2:
         {
           Preset::InitPresetRoom(pRoomEx);
-          pRoomEx->eRoomExFlags |= 0x100000;
+          pRoomEx->dwFlags |= DRLG_ROOM_TILED_MASK;
           return;
         }
     }
 
-    pRoomEx->eRoomExFlags |= 0x100000;
+    pRoomEx->dwFlags |= DRLG_ROOM_TILED_MASK;
 }
 
 // Allocates 0x2C byte D2DrlgTileGridStrc at pRoomEx->pRoomTiles (offset 0x54)
@@ -1178,11 +1178,11 @@ void __fastcall FreeRoomEx(DRLG_ROOM * pRoomEx, BOOL bServerSide) {
 
     pRoomEx->pRoom = 0;
     DrlgLogic::FreeDrlgCoordList(pRoomEx);
-    if (!(pRoomEx->eRoomExFlags & 0x100000U)) {
+    if (!(pRoomEx->dwFlags & DRLG_ROOM_TILED_MASK)) {
       return;
     }
 
-    pRoomEx->eRoomExFlags ^= 0x100000;
+    pRoomEx->dwFlags ^= DRLG_ROOM_TILED_MASK;
     pDrlg->nRoomDataFreeGeneration++;
     RoomTile::FreeRoomTilesAll(pRoomEx);
     switch (pRoomEx->eRoomType) {
@@ -1204,7 +1204,7 @@ void __fastcall FreeRoomEx(DRLG_ROOM * pRoomEx, BOOL bServerSide) {
       return;
     }
 
-    pRoomEx->eRoomExFlags |= 0x200000;
+    pRoomEx->dwFlags |= 0x200000;
 }
 
 // Loads DT1 tile files from LvlTypes.txt based on nDT1Mask, plus Blank/InvisWal/Warp.dt1.
@@ -1229,7 +1229,7 @@ void __fastcall InitTileData(DRLG_ROOM * pRoomEx) {
     D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pTileProject, pathBuf);
     wsprintfA(pathBuf, "%s\\Tiles\\Act1\\Barracks\\Warp.dt1", "DATA\\GLOBAL");
     D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pTileProject, pathBuf);
-    pRoomEx->eRoomExFlags |= 0x1000000;
+    pRoomEx->dwFlags |= 0x1000000;
 }
 
 // Gets secondary floor grid flags at the given Y coordinate. Checks if the misc grid's sub-grid flag is set before reading from the embedded coords grid at 0xF4.

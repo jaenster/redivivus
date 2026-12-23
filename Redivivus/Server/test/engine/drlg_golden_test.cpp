@@ -157,7 +157,7 @@ std::string LevelLine(DRLG_LEVEL * pLevel) {
         // The dump's "nType" is the dword at 0x10: the activation counts awRoomsInList[2] and [3].
         l.Int("nType", (int32_t)((uint32_t)pRoomEx->awRoomsInList[2] | (uint32_t)pRoomEx->awRoomsInList[3] << 16));
         l.Int("nPresetType", pRoomEx->eRoomType);
-        l.Int("flags", pRoomEx->eRoomExFlags);
+        l.Int("flags", pRoomEx->dwFlags);
         // The dump ran before sApplyRoomExStateFlags, which sets bit 0 of the rooms the
         // level's state flags name; InitLevel has run it here, so take that bit back out.
         int32_t nOtherFlags = pRoomEx->dwOtherFlags;

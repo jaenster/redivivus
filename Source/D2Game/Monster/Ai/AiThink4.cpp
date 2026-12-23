@@ -781,7 +781,7 @@ void __fastcall ThinkFetishBlowgun(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
     D2SeedStrc* pSeed = &pUnit->sSeed;
     D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::GetAiCmd(pUnit);
     if (pAiCmd) {
-      if (pAiCmd->nCmdArg[0] == 1) {
+      if (pAiCmd->nCmdArg[0] == CMD_ATTACK) {
         ::UNIT* pCmdTarget = UNIT::SUnit::FindUnitFromTable(pGame, (UNIT_TYPE)pAiCmd->nCmdArg[2], pAiCmd->nCmdArg[1]);
         if (pCmdTarget) {
           pAiGeneral->nArgs[0] = 0;
@@ -1091,7 +1091,7 @@ void __fastcall ThinkMinion(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
     nAiCmd = Ai::AiGeneral::GetAiCmd(pUnit);
     if (nAiCmd) {
       ::UNIT* pCmdTarget;
-      if (nAiCmd->nCmdArg[0] == 1 && nAiCmd->nCmdArg[3] > pGame->dwGameFrame) {
+      if (nAiCmd->nCmdArg[0] == CMD_ATTACK && nAiCmd->nCmdArg[3] > pGame->dwGameFrame) {
         pCmdTarget = UNIT::SUnit::FindUnitFromTable(pGame, nAiCmd->nCmdArg[1], nAiCmd->nCmdArg[2]);
         if (pCmdTarget) {
           bOwnerDead = UnitIsDead(pCmdTarget);
@@ -3025,7 +3025,7 @@ void __fastcall Function1SummonMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiP
         }
 
         if (CommandWalkToCoords(pGame, pUnit, nX, nY)) {
-          sCmdArgs.nCmdArg[0] = 2;
+          sCmdArgs.nCmdArg[0] = CMD_WAYPOINT;
           sCmdArgs.nCmdArg[1] = nX;
           sCmdArgs.nCmdArg[2] = nY;
           D2_UNWRITTEN_CMD_ARGS(0x5e5a0d, sCmdArgs, 3, 4);  // Function1SummonMaster: args 0..2 stored

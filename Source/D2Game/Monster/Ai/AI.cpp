@@ -547,7 +547,7 @@ void __fastcall ThinkFallen(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
         }
         if (nDistanceToTarget < 0xf && Ai::AiGeneral::GetOwnerUnit(pUnit) == pUnit && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[0][pGame->bDifficultyLevel]) {
           D2MonsterAiCmdStrc sAiCmdArgs;
-          sAiCmdArgs.nCmdArg[0] = 1;
+          sAiCmdArgs.nCmdArg[0] = CMD_ATTACK;
           D2_UNWRITTEN_CMD_ARGS(0x5f04be, sAiCmdArgs, 1, 4);  // ThinkFallen: arg 0 stored (0x5f04b2)
           Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmdArgs);
           D2_UNWRITTEN_CMD_ARGS(0x5f04cb, sAiCmdArgs, 1, 4);  // ThinkFallen: the same struct
@@ -583,7 +583,7 @@ void __fastcall ThinkFallen(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
           CommandWalkToUnit(pGame, pUnit, pTarget, 7);
           return;
         }
-      } else if (pAiCmd->nCmdArg[0] == 1) {
+      } else if (pAiCmd->nCmdArg[0] == CMD_ATTACK) {
         if (bEngagedInCombat) {
           if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[2][pGame->bDifficultyLevel]) {
             if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[3][pGame->bDifficultyLevel]) {
@@ -1075,7 +1075,7 @@ void __fastcall ThinkFallenShaman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     sNewSeed = D2_SeedRoll(&pUnit->sSeed);
     if ((int)(sNewSeed % 100) < (int)pMonStats->aip[0][pGame->bDifficultyLevel]) {
       D2MonsterAiCmdStrc sAiCmdArgs;
-      sAiCmdArgs.nCmdArg[0] = 1;
+      sAiCmdArgs.nCmdArg[0] = CMD_ATTACK;
       D2_UNWRITTEN_CMD_ARGS(0x5f1564, sAiCmdArgs, 1, 4);  // ThinkFallenShaman: arg 0 stored
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmdArgs);
     }
@@ -1551,14 +1551,14 @@ void __fastcall ThinkScarab(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
         goto solo_behavior;
       }
 
-      aiCmdArgs.nCmdArg[0] = 1;
+      aiCmdArgs.nCmdArg[0] = CMD_ATTACK;
       D2_UNWRITTEN_CMD_ARGS(0x5f25e9, aiCmdArgs, 1, 4);  // ThinkScarab: arg 0 stored
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
       D2_UNWRITTEN_CMD_ARGS(0x5f25f6, aiCmdArgs, 1, 4);  // ThinkScarab: the same struct
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &aiCmdArgs);
       pAiCmd = &aiCmdArgs;
     }
-    if (pAiCmd->nCmdArg[0] == 1) {
+    if (pAiCmd->nCmdArg[0] == CMD_ATTACK) {
       if (bEngagedInCombat && pMonStats->aSkill[0] >= 0) {
         Ai::AiGeneral::FreeAi(pGame, pUnit);
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pAttacker, 0, 0);
@@ -2974,7 +2974,7 @@ void __fastcall ThinkFetish(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
     D2SeedStrc* pSeed = &pUnit->sSeed;
     D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::GetAiCmd(pUnit);
     if (pAiCmd) {
-      if (pAiCmd->nCmdArg[0] == 1) {
+      if (pAiCmd->nCmdArg[0] == CMD_ATTACK) {
         ::UNIT* pCmdUnit = UNIT::SUnit::FindUnitFromTable(pGame, pAiCmd->nCmdArg[2], pAiCmd->nCmdArg[1]);
         if (pCmdUnit) {
           pMonsterAiGeneral->nArgs[0] = 0;
@@ -5023,7 +5023,7 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
       eInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
       if (!eInfernoState) {
         D2MonsterAiCmdStrc aiCmdArgs;
-        aiCmdArgs.nCmdArg[0] = 1;
+        aiCmdArgs.nCmdArg[0] = CMD_ATTACK;
         aiCmdArgs.nCmdArg[1] = GetGUIDInline(pTarget);
         aiCmdArgs.nCmdArg[2] = GetTypeInline(pTarget);
 
@@ -5758,7 +5758,7 @@ void __fastcall ThinkQuillMother(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     ::UNIT* pTarget = pAiParam->pTarget;
     if (IsMonsterAttacking(pUnit)) {
       D2MonsterAiCmdStrc aiCmdArgs;
-      aiCmdArgs.nCmdArg[0] = 1;
+      aiCmdArgs.nCmdArg[0] = CMD_ATTACK;
       UNIT_TYPE eTargetType = NUM_UNITTYPE;
       if (pTarget) {
         eTargetType = UnitGetType(pTarget);

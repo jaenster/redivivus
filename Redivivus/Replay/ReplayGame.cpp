@@ -509,7 +509,7 @@ void BeforeAssets(void * pCtx, const std::vector<uintptr_t> & aAddr) {
                 // The room's tile projects (the DT1 files of its level type), loaded as the
                 // room loaded them (RoomTile.cpp InitTileData, flag 0x1000000).
                 DRLG_ROOM * p = (DRLG_ROOM *)(aAddr[i] + (uintptr_t)e * sizeof(DRLG_ROOM));
-                if (p->eRoomExFlags & 0x1000000) {
+                if (p->dwFlags & 0x1000000) {
                     D2Common::Drlg::InitTileData(p);
                     c.pReport->nRoomTileProjects++;
                 }
