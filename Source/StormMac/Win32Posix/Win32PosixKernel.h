@@ -25,6 +25,13 @@
 #define CALG_MD5 0x8003
 #define CRYPT_DELETEKEYSET 0x10
 
+// ---- the save request (KernelSave.cpp) ----
+// Asks the game's server to save every player on its next frame, for a process that may be ended
+// soon after (UserSuspend.cpp). While one waits, a paused single-player game runs its frame.
+void Win32Posix_RequestSave(void);
+BOOL Win32Posix_SaveRequested(void);
+BOOL Win32Posix_TakeSaveRequest(void);  // the request, once
+
 // ---- the core the stand-ins used to give (time, errors, modules, heap, threads, memory) ----
 extern "C" {
 DWORD GetTickCount();
