@@ -4261,7 +4261,7 @@
       ]
     },
     {
-      "name": "BaalChooseCombatAction",
+      "name": "UberDiabloDecideAction",
       "address": "005e9750",
       "lines": [
         {
@@ -4271,7 +4271,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "BaalChooseCombatAction",
+        "UberDiabloDecideAction",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
