@@ -93,7 +93,7 @@ UNIT * NewItem(uint32_t nCode, uint32_t nGuid, int nVersion = kExpansion, uint32
 }
 
 int32_t Mod(UNIT * pUnit, eD2UnitStat eStat, uint32_t nLayer = 0) {
-    D2StatListExStrc * pList = SE::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, kModFlags);
+    D2StatListExStrc * pList = SE::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_NONE, kModFlags);
     return pList ? SE::GetBaseStatValue(pList, eStat, nLayer) : 0;
 }
 
@@ -436,7 +436,7 @@ TEST_CASE("d2common: classic sockets and indestructible write the item itself") 
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * sword = NewItem(kTwoHander, 7122, kClassic);
     CHECK(Classic(IM::ApplySocketCount, sword, Prop(133, 2, 0, 0), UNITSTAT_item_numsockets) == 1);
-    CHECK(CItems::CheckItemFlag(sword, ITEMFLAG_SOCKETED, 0, (char *)"") != 0);
+    CHECK(CItems::CheckItemFlag(sword, ITEM_FLAG_SOCKETED, 0, (char *)"") != 0);
     CHECK(Root(sword, UNITSTAT_item_numsockets) == 2);
     Classic(IM::ApplySocketCount, sword, Prop(133, 6, 0, 0), UNITSTAT_item_numsockets);
     CHECK(Root(sword, UNITSTAT_item_numsockets) == 3);  // gemsockets 3
@@ -749,7 +749,7 @@ TEST_CASE("d2common: runeword properties apply and ethereal items get the bonus 
     CHECK(Root(axe, UNITSTAT_mindamage) == 0);
     IM::ApplyRunewordProperties(nullptr, &p, 1);
 
-    CItems::EditItemDataItemFlag(axe, ITEMFLAG_ETHEREAL, 1);
+    CItems::EditItemDataItemFlag(axe, ITEM_FLAG_ETHEREAL, 1);
     SE::SetUnitStat(axe, UNITSTAT_mindamage, 4, 0);
     SE::SetUnitStat(axe, UNITSTAT_maxdamage, 10, 0);
     IM::ApplyRunewordProperties(axe, &p, 1);

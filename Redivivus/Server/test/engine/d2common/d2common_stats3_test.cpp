@@ -30,12 +30,12 @@ void __fastcall CountCallback(UNIT *, int, uint32_t, UNIT *) {
 // Every unit-level reader and writer that needs a root list, for a unit whose list is missing or
 // not a root: they read 0 / null and change nothing.
 void CheckWithoutRootList(UNIT * pUnit) {
-    CHECK(SE::GetStatsByState(pUnit, STATE_poison) == nullptr);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_POISON) == nullptr);
     CHECK(SE::GetStatsByFlags(pUnit, 0x80) == nullptr);
-    CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_poison, 0) == nullptr);
-    CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, 0x80) == nullptr);
-    CHECK(SE::GetStatList(pUnit, STATE_poison, 0) == nullptr);
-    CHECK(SE::GetStateBitFlag(pUnit, STATE_poison) == STATE_none);
+    CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_POISON, 0) == nullptr);
+    CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_NONE, 0x80) == nullptr);
+    CHECK(SE::GetStatList(pUnit, UNIT_STATE_POISON, 0) == nullptr);
+    CHECK(SE::GetStateBitFlag(pUnit, UNIT_STATE_POISON) == UNIT_STATE_NONE);
     CHECK(SE::GetStateFlags(pUnit) == nullptr);
     D2StatStrc aBuf[4];
     memset(aBuf, 0, sizeof(aBuf));
@@ -46,8 +46,8 @@ void CheckWithoutRootList(UNIT * pUnit) {
     SE::DispatchUnchangedStatToCallback(pUnit, pUnit, UNITSTAT_strength, CountCallback);
     SE::IterateChangedStats(pUnit, pUnit, CountCallback);
     CHECK(gnCallbacks == 0);
-    SE::SetUnitState(pUnit, STATE_poison, 1);
-    CHECK(SE::GetStateBitFlag(pUnit, STATE_poison) == STATE_none);
+    SE::SetUnitState(pUnit, UNIT_STATE_POISON, 1);
+    CHECK(SE::GetStateBitFlag(pUnit, UNIT_STATE_POISON) == UNIT_STATE_NONE);
     SE::RemoveAllStatsFromOverlay(pUnit);
     SE::RemoveStatListAfterTimeout(pUnit, 1000);
     SE::RecalcAfterRemove(pUnit);
@@ -95,7 +95,7 @@ TEST_CASE("d2common: stat list helpers ignore a missing list or unit") {
     CHECK(SE::SetStatValueInBaseArray(nullptr, UNITSTAT_strength, 3, 0, nullptr) == 0);
     CHECK(SE::GetStatFromBaseArray(nullptr, UNITSTAT_strength, 0) == 0);
     CHECK(SE::GetStatBonusFromList(nullptr, UNITSTAT_strength, 0) == 0);
-    CHECK(SE::GetStateBitFlag(nullptr, STATE_poison) == STATE_none);
+    CHECK(SE::GetStateBitFlag(nullptr, UNIT_STATE_POISON) == UNIT_STATE_NONE);
     CHECK(SE::GetStateFlags(nullptr) == nullptr);
     CHECK(SE::GetUnitGfxFlags(nullptr) == nullptr);
     CHECK(SE::GetMaxManaFromUnit(nullptr) == 0);
@@ -110,7 +110,7 @@ TEST_CASE("d2common: stat list helpers ignore a missing list or unit") {
     SE::IterateChangedStats(nullptr, nullptr, CountCallback);
     CHECK(gnCallbacks == 0);
     SE::ClearChangedStatFlags(nullptr);
-    SE::SetUnitState(nullptr, STATE_poison, 1);
+    SE::SetUnitState(nullptr, UNIT_STATE_POISON, 1);
     SE::SetOverlayPending(nullptr);
     SE::RemoveAllStatsFromOverlay(nullptr);
     SE::RecalcAfterRemove(nullptr);

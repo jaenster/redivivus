@@ -52,18 +52,18 @@ TEST_CASE("classsk4: Cleansing cuts poison and curable curses to their percentag
     // battlecry (89) curse but not curable. ReducePoisonAndCurseDuration (SkillPal) sets the poison
     // list's end to now + remaining * pct / 100, does the same for each curse list whose state is
     // curable (the states list with mask 12), and counts every curse it finds as cleansed.
-    TimedState(pUnit, STATE_poison, 200);
-    TimedState(pUnit, STATE_amplifydamage, 100);
-    TimedState(pUnit, STATE_battlecry, 300);
+    TimedState(pUnit, UNIT_STATE_POISON, 200);
+    TimedState(pUnit, UNIT_STATE_AMPLIFYDAMAGE, 100);
+    TimedState(pUnit, UNIT_STATE_BATTLECRY, 300);
     CHECK(Pal::ReducePoisonAndCurseDuration(Game(), pUnit, 50));
-    CHECK(Remaining(pUnit, STATE_poison) == 100);
-    CHECK(Remaining(pUnit, STATE_amplifydamage) == 50);
-    CHECK(Remaining(pUnit, STATE_battlecry) == 300);
+    CHECK(Remaining(pUnit, UNIT_STATE_POISON) == 100);
+    CHECK(Remaining(pUnit, UNIT_STATE_AMPLIFYDAMAGE) == 50);
+    CHECK(Remaining(pUnit, UNIT_STATE_BATTLECRY) == 300);
     // A curse that cannot be cured still makes the call TRUE.
     RestoreStates(pUnit, aBefore);
-    TimedState(pUnit, STATE_battlecry, 300);
+    TimedState(pUnit, UNIT_STATE_BATTLECRY, 300);
     CHECK(Pal::ReducePoisonAndCurseDuration(Game(), pUnit, 25));
-    CHECK(Remaining(pUnit, STATE_battlecry) == 300);
+    CHECK(Remaining(pUnit, UNIT_STATE_BATTLECRY) == 300);
     RestoreStates(pUnit, aBefore);
     tPlayer.Reset();
 }
@@ -75,12 +75,12 @@ TEST_CASE("classsk4: Holy Freeze's expiry takes the freeze and the shatter mark 
     d2game_units::UnitScope tScope;
     UNIT * pMonster = SpawnNear(tPlayer.Unit(), 0, 3, 0);
     REQUIRE(pMonster != nullptr);
-    D2Common::DATATBLS::ItemStats::SetState(pMonster, STATE_freeze, 1);
-    D2Common::DATATBLS::ItemStats::SetState(pMonster, STATE_shatter, 1);
-    // OnFreezeExpire (SkillPal): a living unit loses the expiring state and STATE_shatter.
-    Pal::OnFreezeExpire(pMonster, STATE_freeze, 0);
-    CHECK_FALSE(HasState(pMonster, STATE_freeze));
-    CHECK_FALSE(HasState(pMonster, STATE_shatter));
+    D2Common::DATATBLS::ItemStats::SetState(pMonster, UNIT_STATE_FREEZE, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pMonster, UNIT_STATE_SHATTER, 1);
+    // OnFreezeExpire (SkillPal): a living unit loses the expiring state and UNIT_STATE_SHATTER.
+    Pal::OnFreezeExpire(pMonster, UNIT_STATE_FREEZE, 0);
+    CHECK_FALSE(HasState(pMonster, UNIT_STATE_FREEZE));
+    CHECK_FALSE(HasState(pMonster, UNIT_STATE_SHATTER));
     tPlayer.Reset();
 }
 

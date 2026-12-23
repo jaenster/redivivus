@@ -307,7 +307,7 @@ void __fastcall RepairItem(::SGAMEDATA * pGame, ::UNIT * pItem, ::UNIT * pPlayer
     }
 
     ITEMS::ItemMode::RechargeItem(pGame, pPlayer, pItem);
-    BOOL bIsBroken = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0xbf, ".\\UNIT\\SUNITNPC.CPP");
+    BOOL bIsBroken = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0xbf, ".\\UNIT\\SUNITNPC.CPP");
     if (bIsBroken) {
       ITEMS::ItemMode::ProcessItemFlags(pGame, pPlayer, pItem);
       return;
@@ -334,7 +334,7 @@ void __fastcall RepairAllItemCallback(::SGAMEDATA * pGame, ::UNIT * pItem, ::UNI
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028566c
 void __fastcall SetItemForNpc(::UNIT * pUnit, ::UNIT * pUnit2, ::SGAMEDATA * pGame, int32_t bVendorItem, uint32_t dwUnused) {
-    D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit2, ITEMFLAG_IDENTIFIED, 1);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit2, ITEM_FLAG_IDENTIFIED, 1);
     if (!bVendorItem) {
       return;
     }
@@ -344,7 +344,7 @@ void __fastcall SetItemForNpc(::UNIT * pUnit, ::UNIT * pUnit2, ::SGAMEDATA * pGa
 
     BOOL bHasSocketedItems = ITEMS::ItemMode::HasSocketedItems(pUnit2, ".\\UNIT\\SUNITNPC.CPP", 0xe9);
     if (bHasSocketedItems) {
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit2, ITEMFLAG_RELOAD, 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit2, ITEM_FLAG_RECREATE, 1);
     }
 
     D2Common::Units::RefreshInventory(pUnit, 1);
@@ -701,7 +701,7 @@ void __fastcall RepairAllItems(::UNIT * pPlayer, D2InventoryStrc * pInventory) {
 
       bHasSocketed = ITEMS::ItemMode::HasSocketedItems(pCarriedItem, ".\\UNIT\\SUNITNPC.CPP", 0x2da);
       if (bHasSocketed) {
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pCarriedItem, ITEMFLAG_RELOAD, 1);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pCarriedItem, ITEM_FLAG_RECREATE, 1);
       }
 
       D2Common::INVENTORY::Inventory::UpsertToUpdateList(pPlayer->pInventory, pCarriedItem);
@@ -1369,7 +1369,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
             bCanEquip = false;
           }
 
-          if (!(pWeapon && D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Weapon) || !pWeapon && (nItemClassId == gptItemCodeArmor || nItemClassId == sunitproxy::gptItemCodeSwordType)) && bCanEquip) {
+          if (!(pWeapon && D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE) || !pWeapon && (nItemClassId == gptItemCodeArmor || nItemClassId == sunitproxy::gptItemCodeSwordType)) && bCanEquip) {
             bPlaced = ITEMS::ItemMode::EquipItemAtBestBodyLoc(pGame, pPlayer, pItem, 0);
           }
 
@@ -1398,7 +1398,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
         }
 
         RemovePurchasedItemFromStore(pGame, pNpc, pStoreItem, pPlayer, nTransactionType);
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_BOUGHT, 1);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_BOUGHT, 1);
         GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x932), 0x2a, 0, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_gold, 0), GetGUIDInline(pItem), 4);
         bBought = 1;
       }
@@ -1524,7 +1524,7 @@ NotRepairable:
         const int32_t nCostPerPoint = ((uint32_t)nCost << 10) / (uint32_t)(nMaxDurability - nDurability);
         if (nGold > 0 && nCostPerPoint < nGold << 10 && nCostPerPoint > 0) {
           const int32_t nRepairPoints = (nGold << 10) / nCostPerPoint;
-          if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0xa43, ".\\UNIT\\SUNITNPC.CPP") && CheckIfPlayerCanAffordCost(pGame, pUnit, nGold)) {
+          if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0xa43, ".\\UNIT\\SUNITNPC.CPP") && CheckIfPlayerCanAffordCost(pGame, pUnit, nGold)) {
             const int32_t nNewDurability = D2_MIN(nMaxDurability, nDurability + nRepairPoints);
             D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_durability, nNewDurability, 0);
             GAME::SCmd::SendUpdateItemStats(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa4a), pItem, 1, UNITSTAT_durability, nNewDurability, 0);
@@ -1585,7 +1585,7 @@ void __fastcall HandleIdentify(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGU
       int nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pInvItem);
       ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
       if ((nGridType == INVENTORY_GRID_TYPE_INVENTORY && (D2Common::ITEMS::Items::GetContainingInventoryPage(pItem) == INVPAGE_INVENTORY || D2Common::ITEMS::Items::GetContainingInventoryPage(pItem) == INVPAGE_CUBE)) || nGridType == INVENTORY_GRID_TYPE_BODYLOC) {
-        if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0xaa1, ".\\UNIT\\SUNITNPC.CPP")) {
+        if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0xaa1, ".\\UNIT\\SUNITNPC.CPP")) {
           ITEMS::ItemMode::IdentifyItem(pGame, pUnit, pItem);
         }
       }
@@ -1618,7 +1618,7 @@ void __fastcall CheckCanIdentify(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nIte
       return;
     }
 
-    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pItemUnit, ITEMFLAG_IDENTIFIED, 0xd1f, ".\\UNIT\\SUNITNPC.CPP");
+    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pItemUnit, ITEM_FLAG_IDENTIFIED, 0xd1f, ".\\UNIT\\SUNITNPC.CPP");
     if (bIsIdentified) {
       return;
     }
@@ -1766,7 +1766,7 @@ void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, ::UNIT * pUni
       if (pCreatedItem) {
         D2Common::ITEMS::Items::SetItemDataPage(pCreatedItem, INVPAGE_INVENTORY);
         RepairItem(pGame, pCreatedItem, nullptr);
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pCreatedItem, ITEMFLAG_IDENTIFIED, 0);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pCreatedItem, ITEM_FLAG_IDENTIFIED, 0);
         int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pCreatedItem);
         int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pCreatedItem);
         if (!ITEMS::ItemMode::ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xde4, pGame, pUnit, D2Common::Units::GetGUIDInline(pCreatedItem), nPosX, nPosY, 1, 0, pGambleEntry->pInventory)) {
@@ -1839,7 +1839,7 @@ BOOL __fastcall RemoveCurableStates(::UNIT * pUnit) {
     eD2States eState;
     BOOL bAnyStateRemoved = 0;
     BOOL bStateRemoved = 0;
-    eState = STATE_none;
+    eState = UNIT_STATE_NONE;
     if (D2Common::ITEMS::Items::sgptDataTable->nStates > 0) {
       BOOL eActiveState;
       do {
@@ -1856,7 +1856,7 @@ BOOL __fastcall RemoveCurableStates(::UNIT * pUnit) {
           }
         }
 
-        eState += STATE_freeze;
+        eState += UNIT_STATE_FREEZE;
         bAnyStateRemoved = bStateRemoved;
       } while ((int)eState < D2Common::ITEMS::Items::sgptDataTable->nStates);
     }
@@ -1878,14 +1878,14 @@ static void __fastcall HealByPlayerPetsByNPC(::SGAMEDATA * pGame, ::UNIT * pOwne
       *(uint8_t*)pbChanged = 1;
     }
 
-    D2StatListExStrc* pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_poison);
+    D2StatListExStrc* pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_POISON);
     if (pStateStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStateStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStateStatList->sStatList);
       *(uint8_t*)pbChanged = 1;
     }
 
-    pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_freeze);
+    pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_FREEZE);
     if (!pStateStatList) {
       return;
     }
@@ -1930,14 +1930,14 @@ void __fastcall HealByPlayerByNPC(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * 
       bChangedAny = 1;
     }
 
-    D2StatListExStrc* pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_poison);
+    D2StatListExStrc* pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_POISON);
     if (pStateStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStateStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStateStatList->sStatList);
       bChangedAny = 1;
     }
 
-    pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_freeze);
+    pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_FREEZE);
     if (pStateStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStateStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStateStatList->sStatList);
@@ -2175,7 +2175,7 @@ BOOL __fastcall OpenTradeScreen(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * 
     D2NpcPlayerInteractionStrc* pInteractionNode = sunitproxy::AddPlayerInteraction(pGame, pNpcData, pPlayer);
     int nPlayerUnitGUID = !pPlayer ? -1 : UnitGetId(pPlayer);
     if (!pInteractionNode || *(char*)&pInteractionNode->bGambling == '\0') {
-      if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x100d, ".\\UNIT\\SUNITNPC.CPP")) {
+      if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0x100d, ".\\UNIT\\SUNITNPC.CPP")) {
         return 0;
       }
     } else if (!nNpcDataIdx) {
@@ -2279,7 +2279,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
             }
           }
 
-          if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x505, ".\\UNIT\\SUNITNPC.CPP")) {
+          if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0x505, ".\\UNIT\\SUNITNPC.CPP")) {
             bResellable = 0;
           }
 
@@ -2287,11 +2287,11 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
             bResellable = 0;
           }
 
-          if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_PLAYERNAME, 0x50d, ".\\UNIT\\SUNITNPC.CPP")) {
+          if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_PLAYERNAME, 0x50d, ".\\UNIT\\SUNITNPC.CPP")) {
             bResellable = 0;
           }
 
-          if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_ETHEREAL, 0x511, ".\\UNIT\\SUNITNPC.CPP")) {
+          if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_ETHEREAL, 0x511, ".\\UNIT\\SUNITNPC.CPP")) {
             bResellable = 0;
           }
 
@@ -2362,7 +2362,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
           if (nMode == 0) {
             if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Scroll)) {
               ApplyScrollSkill(pPlayer, D2Common::DATATBLS::ItemTbls::BooksGetLine(D2Common::ITEMS::Items::GetMagicSuffix(pItem, 0))->scrollskill, 1);
-            } else if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Book)) {
+            } else if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_BOOK)) {
               const int32_t nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
               if (nQuantity >= 0) {
                 ApplyScrollSkill(pPlayer, D2Common::DATATBLS::ItemTbls::BooksGetLine(D2Common::ITEMS::Items::GetMagicSuffix(pItem, 0))->bookskill, nQuantity);
@@ -2432,9 +2432,9 @@ void __fastcall ResurrectHireling(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT 
     D2Common::Stats::StatsEx::SetUnitStat(pHireling, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pHireling), 0);
     PLAYER::PlayerPets::PetsResummonPetByUnit(pGame, pPlayer, pHireling);
     GAME::Targets::CreateUnitNode(pGame, pHireling, nullptr, pPlayer->nListNo);
-    D2Common::DATATBLS::ItemStats::SetState(pHireling, STATE_freeze, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pHireling, STATE_shatter, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pHireling, STATE_recycled, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pHireling, UNIT_STATE_FREEZE, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pHireling, UNIT_STATE_SHATTER, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pHireling, UNIT_STATE_RECYCLED, 0);
     pHireling->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     pHireling->eUnitFlagsEx &= ~UNITFLAGEX_NODRAW;
     RefreshHirelingItemStats(pHireling);
@@ -2607,7 +2607,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
 
       bool bPersonalized = false;
       char szPlayerName[100];
-      if (D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem), ITEMFLAG_PLAYERNAME)) {
+      if (D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem), ITEM_FLAG_PLAYERNAME)) {
         bPersonalized = true;
         strcpy(szPlayerName, D2Common::ITEMS::Items::GetItemDataPlayerName(pItem));
       }
@@ -2631,7 +2631,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
         ITEMS::ItemMode::SetItemIdentified(pGame, pImbued, pUnit);
         D2Common::ITEMS::Items::SetItemDataPage(pImbued, INVPAGE_INVENTORY);
         if (bPersonalized) {
-          D2Common::ITEMS::Items::EditItemDataItemFlag(pImbued, ITEMFLAG_PLAYERNAME, 1);
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pImbued, ITEM_FLAG_PLAYERNAME, 1);
           D2Common::ITEMS::Items::SetPlayerName(pImbued, szPlayerName);
         }
 
@@ -2711,7 +2711,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
       }
 
       if (ITEMS::ItemMode::RemoveItemIfOnCursor(pGame, pUnit, pItem)) {
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pSocketed, ITEMFLAG_SOCKETED, 1);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pSocketed, ITEM_FLAG_SOCKETED, 1);
 
         int nSockets = D2Common::ITEMS::Items::GetMaxSockCount(pSocketed);
         switch (D2Common::ITEMS::Items::GetItemQuality(pSocketed)) {
@@ -2810,7 +2810,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
           ITEMS::Items::Drop::DropItem(pGame, nullptr, pNamed, pDropRoom, ptDrop.x, ptDrop.y);
         }
 
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pNamed, ITEMFLAG_PLAYERNAME, 1);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pNamed, ITEM_FLAG_PLAYERNAME, 1);
         D2Common::ITEMS::Items::SetPlayerName(pNamed, D2Common::Units::GetPlayerData(pUnit)->szCharName);
         Quests::QUESTS::A5Q4::ClaimReward(pGame, pUnit);
         sPacket.nUIType = 6;

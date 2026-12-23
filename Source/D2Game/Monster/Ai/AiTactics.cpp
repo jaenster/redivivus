@@ -771,7 +771,7 @@ BOOL __fastcall UnitCastSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t nSkil
 // Initiates a monster walk/run move toward a target unit or explicit (nX,nY) coordinate. Downgrades Run to Walk if the monster is Decrepit. Sets step count, dispatches lifecycle transition. nFlags bit 0: sets AI flag 0x40; bit 1: RNG-based wander-or-plan; bit 2: re-fires AI think timer on fail.
 // 1.14d mac: 001a2d8a
 int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint16_t nFlags) {
-    if (nAnimMode == eD2MonsterAnimMode_ns::Run && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify)) {
+    if (nAnimMode == eD2MonsterAnimMode_ns::Run && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DECREPIFY)) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
       nAnimMode = Walk;
     }
@@ -867,8 +867,8 @@ int32_t __fastcall WalkToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX,
 int32_t __fastcall CommandMoveToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sMonsterKill;
     eD2MonsterAnimMode nUnitMode = eD2MonsterAnimMode_ns::Run;
-    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify);
-    if (eState != STATE_none) {
+    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DECREPIFY);
+    if (eState != UNIT_STATE_NONE) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
       nUnitMode = Walk;
     }
@@ -900,8 +900,8 @@ int32_t __fastcall CommandWalkToCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, uint
 int32_t __fastcall CommandMoveToCoordsRetry(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sKillInfo;
     eD2MonsterAnimMode nUnitMode = eD2MonsterAnimMode_ns::Run;
-    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify);
-    if (eState != STATE_none) {
+    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DECREPIFY);
+    if (eState != UNIT_STATE_NONE) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
       nUnitMode = Walk;
     }
@@ -1184,7 +1184,7 @@ int32_t __fastcall MoveRandomNearTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
     nTargetY += nOffsetY;
 
     eD2MonsterAnimMode eMoveMode = eD2MonsterAnimMode_ns::Run;
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DECREPIFY)) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
       eMoveMode = Walk;
     }

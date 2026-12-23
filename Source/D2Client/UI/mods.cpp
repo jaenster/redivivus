@@ -26,7 +26,7 @@
 
 
 
-static eD2States gaeSetBonusStates[6] = { STATE_itemset1, STATE_itemset2, STATE_itemset3, STATE_itemset4, STATE_itemset5, STATE_itemset6 }; D2_STATIC_GUARD(gaeSetBonusStates, "gaeSetBonusStates");
+static eD2States gaeSetBonusStates[6] = { UNIT_STATE_ITEMSET1, UNIT_STATE_ITEMSET2, UNIT_STATE_ITEMSET3, UNIT_STATE_ITEMSET4, UNIT_STATE_ITEMSET5, UNIT_STATE_ITEMSET6 }; D2_STATIC_GUARD(gaeSetBonusStates, "gaeSetBonusStates");
 static int gnPopCountBitTable[64] = {
     0x0,
     0x1,
@@ -1796,7 +1796,7 @@ void __fastcall BuildStatBuffDesc(::UNIT * pUnit, uint16_t * wszOutputBuffer, in
 
     D2StatListExStrc* pStatListNew = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Stats::StatsEx::MergeBaseStats(pStatListNew, pStatListEx);
-    if (eState2 != STATE_none) {
+    if (eState2 != UNIT_STATE_NONE) {
       D2StatListExStrc* pExtraStats = D2Common::Stats::StatsEx::GetStatList(pUnit, eState2, eStatListFlags);
       if (pExtraStats) {
         D2Common::Stats::StatsEx::MergeBaseStats(pStatListNew, pExtraStats);
@@ -1906,7 +1906,7 @@ void __fastcall AppendStatBuffText(::UNIT * pUnit, uint16_t * wszOutputBuffer, i
     }
 
     wszStatBuffer[0] = 0;
-    BuildStatBuffDesc(pUnit, wszStatBuffer, _countof(wszStatBuffer), 1, STATE_none, STATE_runeword, 0x40, bAppendNewline);
+    BuildStatBuffDesc(pUnit, wszStatBuffer, _countof(wszStatBuffer), 1, UNIT_STATE_NONE, UNIT_STATE_RUNEWORD, 0x40, bAppendNewline);
     if (!wszPrefixText) {
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszStatBuffer);
       return;
@@ -1978,7 +1978,7 @@ void __fastcall AppendItemBuffText(::UNIT * pUnit, ::UNIT * pItem, uint16_t * ws
                 nSetStateIndex += -4;
               }
               if (nEquippedSetMask & 1 << D2_SHIFT_COUNT(nItemQuality)) {
-                BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, *(eD2States*)((char*)gaeSetBonusStates + nSetStateIndex), STATE_none, 0, 1);
+                BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, *(eD2States*)((char*)gaeSetBonusStates + nSetStateIndex), UNIT_STATE_NONE, 0, 1);
               }
             }
 
@@ -1999,7 +1999,7 @@ void __fastcall AppendItemBuffText(::UNIT * pUnit, ::UNIT * pItem, uint16_t * ws
           nSetStateIndex = 0;
           if (nItemQuality - 1 > 0) {
             do {
-              BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[nSetStateIndex], STATE_none, 0, 1);
+              BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[nSetStateIndex], UNIT_STATE_NONE, 0, 1);
               nSetStateIndex++;
             } while (nSetStateIndex < nItemQuality - 1);
 
@@ -2042,7 +2042,7 @@ void __fastcall AppendSetBonusTextByStateValue(::UNIT * pUnit, ::UNIT * pUnit2, 
       }
     }
 
-    BuildStatBuffDesc(pUnit, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[i], STATE_none, 0, 1);
+    BuildStatBuffDesc(pUnit, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[i], UNIT_STATE_NONE, 0, 1);
 }
 
 // 1.14d mac: 000c2002
@@ -2058,7 +2058,7 @@ void __fastcall FormatMagicPrefixDesc(::UNIT * pUnit, D2GemsTxt * pD2MagicAffixT
     AppendStatBuffText(pUnit, wszStatDescBuf, nMaxBufferSize, 1, wszText2);
     D2Lang::Unicode::UNISYS::toUnicode(wszText1, wszStatDescBuf);
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, 0x40);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_NONE, 0x40);
     if (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -2075,7 +2075,7 @@ void __fastcall FormatMagicSuffixDesc(::UNIT * pUnit, D2GemsTxt * pD2MagicAffixT
     D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pUnit, (D2MagicAffixTxt*)pD2MagicAffixTxt, nMagicAffixId, 0);
     AppendStatBuffText(pUnit, wszText1, nMaxBufferSize, 0, wszText2);
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, 0x40);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_NONE, 0x40);
     if (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -2097,7 +2097,7 @@ void __fastcall BuildMagicAffixDesc(::UNIT * pUnit, uint16_t * wszText, int32_t 
       wszAffixLine[nClearCount] = L'\0';
     }
 
-    uint32_t bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_SocketFiller);
+    uint32_t bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_SOCKETFILLER_TYPE);
     if (!bIsSocketFiller) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21a);
       exit(-1);
@@ -2116,7 +2116,7 @@ void __fastcall BuildMagicAffixDesc(::UNIT * pUnit, uint16_t * wszText, int32_t 
       }
 
       *wszText = L'\0';
-      bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Gem);
+      bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_GEM);
       if (bIsSocketFiller) {
         pGemsTxtLine = D2Common::DATATBLS::ItemTbls::GemsGetLine(pItemsTxtLine->dwGemOffset);
         if (!pGemsTxtLine) {

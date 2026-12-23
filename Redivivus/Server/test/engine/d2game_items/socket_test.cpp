@@ -116,11 +116,11 @@ TEST_CASE("d2game items: Tal then Eth in two-socket body armor makes the Stealth
     UNIT * pTal = OnCursor(tHero.pPlayer, "r07");
     REQUIRE(pTal != nullptr);
     REQUIRE(Socket(tHero.pPlayer, pTal, pArmor));
-    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
     UNIT * pEth = OnCursor(tHero.pPlayer, "r05");
     REQUIRE(pEth != nullptr);
     REQUIRE(Socket(tHero.pPlayer, pEth, pArmor));
-    CHECK(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    CHECK(CItems::CheckItemFlag(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
 }
 
 TEST_CASE("d2game items: runes in the wrong order make no runeword") {
@@ -135,5 +135,5 @@ TEST_CASE("d2game items: runes in the wrong order make no runeword") {
     REQUIRE(pTal != nullptr);
     REQUIRE(Socket(tHero.pPlayer, pTal, pArmor));
     CHECK(Filled(pArmor) == 2);
-    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
 }

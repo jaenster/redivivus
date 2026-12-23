@@ -131,18 +131,18 @@ TEST_CASE("items4: RemoveRuneword takes the runeword flag, name and stats off an
     CItems::SetSocketCount(pArmor, 2);
     REQUIRE(Socket(pGame, pUnit, "r07", pArmor));
     REQUIRE(Socket(pGame, pUnit, "r05", pArmor));
-    REQUIRE(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
-    REQUIRE(D2Common::Stats::StatsEx::GetStatsByState(pArmor, STATE_runeword) != nullptr);
-    // 0x00558c50 RemoveRuneword: flag off, SetMagixPrefix(0, 0), the STATE_runeword list removed and freed.
+    REQUIRE(CItems::CheckItemFlag(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    REQUIRE(D2Common::Stats::StatsEx::GetStatsByState(pArmor, UNIT_STATE_RUNEWORD) != nullptr);
+    // 0x00558c50 RemoveRuneword: flag off, SetMagixPrefix(0, 0), the UNIT_STATE_RUNEWORD list removed and freed.
     Drop::RemoveRuneword(pGame, pArmor);
-    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
     CHECK(CItems::GetMagicPrefix(pArmor, 0) == 0);
-    CHECK(D2Common::Stats::StatsEx::GetStatsByState(pArmor, STATE_runeword) == nullptr);
+    CHECK(D2Common::Stats::StatsEx::GetStatsByState(pArmor, UNIT_STATE_RUNEWORD) == nullptr);
     // A second call and a non-item return at once.
     Drop::RemoveRuneword(pGame, pArmor);
     Drop::RemoveRuneword(pGame, pUnit);
     Drop::RemoveRuneword(pGame, nullptr);
-    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
 }
 
 TEST_CASE("items4: DuplicateFromSerializedData clones a socketed item with its fillings when asked") {

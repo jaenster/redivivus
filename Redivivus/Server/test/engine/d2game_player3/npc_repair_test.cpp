@@ -113,7 +113,7 @@ TEST_CASE("player3: repair is refused by a non-smith and for an item not held") 
     UNIT * pAxe = GiveItem(tHero.pPlayer, "hax", 0, 0, true);
     REQUIRE(pAxe != nullptr);
     SetStat(pAxe, UNITSTAT_durability, 1);
-    UNIT * pSword = WearItem(tHero.pPlayer, "ssd", BODYLOC_R_ARM);
+    UNIT * pSword = WearItem(tHero.pPlayer, "ssd", INVBODYLOC_RARM);
     REQUIRE(pSword != nullptr);
     {
         Npc tNpc(kAkara);

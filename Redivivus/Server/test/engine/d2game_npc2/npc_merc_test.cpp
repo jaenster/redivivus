@@ -343,20 +343,20 @@ TEST_CASE("npc2: 0x61 gives the rogue hireling a bow and takes it back") {
     REQUIRE(pBow != nullptr);
     const int32_t nBowClass = pBow->nClassId;
     REQUIRE(It::PickUp(tPlayer.pUnit, pBow));
-    REQUIRE(It::CItems::CheckItemFlag(pBow, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
+    REQUIRE(It::CItems::CheckItemFlag(pBow, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
     CHECK(Send(tPlayer, aGive) == kOk);
     CHECK(It::Inv::INVENTORYGetHandItem(tPlayer.pUnit->pInventory) == nullptr);
-    UNIT * pWorn = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pMerc->pInventory, BODYLOC_R_ARM);
+    UNIT * pWorn = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pMerc->pInventory, INVBODYLOC_RARM);
     REQUIRE(pWorn != nullptr);
     CHECK(pWorn->nClassId == nBowClass);
 
     // 0x61 with an empty cursor and body loc 4 takes it back to the player's cursor.
-    const std::vector<uint8_t> aTake = {0x61, (uint8_t)BODYLOC_R_ARM, 0};
+    const std::vector<uint8_t> aTake = {0x61, (uint8_t)INVBODYLOC_RARM, 0};
     CHECK(Send(tPlayer, aTake) == kOk);
     UNIT * pHand = It::Inv::INVENTORYGetHandItem(tPlayer.pUnit->pInventory);
     REQUIRE(pHand != nullptr);
     CHECK(pHand->nClassId == nBowClass);
-    CHECK(D2Common::INVENTORY::Inventory::GetItemByGridOffset(pMerc->pInventory, BODYLOC_R_ARM) == nullptr);
+    CHECK(D2Common::INVENTORY::Inventory::GetItemByGridOffset(pMerc->pInventory, INVBODYLOC_RARM) == nullptr);
     // An empty slot: bad data (sEquipOrUnequipMercItem); a slot past 10: bad params.
     It::Inv::SetCursorItem(tPlayer.pUnit->pInventory, nullptr);
     It::FreeItem(pHand);

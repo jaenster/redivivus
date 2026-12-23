@@ -32,7 +32,7 @@ struct Items {
 };
 
 // ResolveEquipConflict with the item going to eLoc beside the item in the other slot.
-uint32_t Allowed(UNIT * pWielder, UNIT * pItem, UNIT * pOther, eD2BodyLocDWORD eLoc = BODYLOC_R_ARM) {
+uint32_t Allowed(UNIT * pWielder, UNIT * pItem, UNIT * pOther, eD2BodyLocDWORD eLoc = INVBODYLOC_RARM) {
     UNIT * pConflict1 = nullptr;
     UNIT * pConflict2 = pOther;
     eD2BodyLocDWORD e = eLoc;
@@ -44,14 +44,14 @@ uint32_t Allowed(UNIT * pWielder, UNIT * pItem, UNIT * pOther, eD2BodyLocDWORD e
 using namespace d2game_items2_conflict;
 
 TEST_CASE("d2game items2: GetAlternateBodyLoc pairs the hands, the rings and the swapped hands") {
-    CHECK(IMode::GetAlternateBodyLoc(BODYLOC_R_ARM) == BODYLOC_L_ARM);
-    CHECK(IMode::GetAlternateBodyLoc(BODYLOC_L_ARM) == BODYLOC_R_ARM);
-    CHECK(IMode::GetAlternateBodyLoc(BODYLOC_R_RING) == BODYLOC_L_RING);
-    CHECK(IMode::GetAlternateBodyLoc(BODYLOC_L_RING) == BODYLOC_R_RING);
-    CHECK(IMode::GetAlternateBodyLoc(BODYLOC_SWAPPED_R_ARM) == BODYLOC_SWAPPED_L_ARM);
-    CHECK(IMode::GetAlternateBodyLoc(BODYLOC_SWAPPED_L_ARM) == BODYLOC_SWAPPED_R_ARM);
-    CHECK(IMode::GetAlternateBodyLoc(BODYLOC_HEAD) == 0);
-    CHECK(IMode::GetAlternateBodyLoc(BODYLOC_TORSO) == 0);
+    CHECK(IMode::GetAlternateBodyLoc(INVBODYLOC_RARM) == INVBODYLOC_LARM);
+    CHECK(IMode::GetAlternateBodyLoc(INVBODYLOC_LARM) == INVBODYLOC_RARM);
+    CHECK(IMode::GetAlternateBodyLoc(INVBODYLOC_RRING) == INVBODYLOC_LRING);
+    CHECK(IMode::GetAlternateBodyLoc(INVBODYLOC_LRING) == INVBODYLOC_RRING);
+    CHECK(IMode::GetAlternateBodyLoc(INVBODYLOC_RARM2) == INVBODYLOC_LARM2);
+    CHECK(IMode::GetAlternateBodyLoc(INVBODYLOC_LARM2) == INVBODYLOC_RARM2);
+    CHECK(IMode::GetAlternateBodyLoc(INVBODYLOC_HEAD) == 0);
+    CHECK(IMode::GetAlternateBodyLoc(INVBODYLOC_TORSO) == 0);
 }
 
 TEST_CASE("d2game items2: ResolveEquipConflict refuses bad input and takes an empty other hand") {
@@ -73,31 +73,31 @@ TEST_CASE("d2game items2: ResolveEquipConflict refuses bad input and takes an em
     {
         UNIT * p1 = pShield;
         UNIT * p2 = pShield;
-        eD2BodyLocDWORD e = BODYLOC_R_ARM;
+        eD2BodyLocDWORD e = INVBODYLOC_RARM;
         CHECK(IMode::ResolveEquipConflict(tAmazon.pPlayer, pAxe, &p1, &p2, &e) == 0);
     }
     // Only the first slot taken: the two swap and the body location becomes the other hand.
     {
         UNIT * p1 = pShield;
         UNIT * p2 = nullptr;
-        eD2BodyLocDWORD e = BODYLOC_R_ARM;
+        eD2BodyLocDWORD e = INVBODYLOC_RARM;
         CHECK(IMode::ResolveEquipConflict(tAmazon.pPlayer, pAxe, &p1, &p2, &e) == 1);
         CHECK(p1 == nullptr);
         CHECK(p2 == pShield);
-        CHECK(e == BODYLOC_L_ARM);
+        CHECK(e == INVBODYLOC_LARM);
     }
     // Off the arms (a ring beside a ring) only the swap counts: allowed.
     UNIT * pRing1 = t.Make("rin");
     UNIT * pRing2 = t.Make("rin");
     REQUIRE(pRing1 != nullptr);
     REQUIRE(pRing2 != nullptr);
-    CHECK(Allowed(tAmazon.pPlayer, pRing1, pRing2, BODYLOC_R_RING) == 1);
+    CHECK(Allowed(tAmazon.pPlayer, pRing1, pRing2, INVBODYLOC_RRING) == 1);
     {
         UNIT * p1 = pRing2;
         UNIT * p2 = nullptr;
-        eD2BodyLocDWORD e = BODYLOC_R_RING;
+        eD2BodyLocDWORD e = INVBODYLOC_RRING;
         CHECK(IMode::ResolveEquipConflict(tAmazon.pPlayer, pRing1, &p1, &p2, &e) == 1);
-        CHECK(e == BODYLOC_L_RING);
+        CHECK(e == INVBODYLOC_LRING);
     }
 }
 
@@ -115,7 +115,7 @@ TEST_CASE("d2game items2: ResolveEquipConflict pairs bows with their own ammunit
     for (int i = 0; i < t.n; i++) {
         REQUIRE(t.p[i] != nullptr);
     }
-    const eD2BodyLocDWORD aLocs[4] = {BODYLOC_R_ARM, BODYLOC_L_ARM, BODYLOC_SWAPPED_R_ARM, BODYLOC_SWAPPED_L_ARM};
+    const eD2BodyLocDWORD aLocs[4] = {INVBODYLOC_RARM, INVBODYLOC_LARM, INVBODYLOC_RARM2, INVBODYLOC_LARM2};
     for (eD2BodyLocDWORD eLoc : aLocs) {
         CAPTURE(eLoc);
         // A bow: the other hand must hold what it shoots.

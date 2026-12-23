@@ -1370,7 +1370,7 @@ void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         case UNIT_ROOMTILE:
           goto save_inactive;
         case UNIT_PLAYER:
-          eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody);
+          eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PLAYERBODY);
         if (eState) {
           save_and_unlink:
           GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);

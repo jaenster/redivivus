@@ -1215,7 +1215,7 @@ UNIT * __stdcall GetEquipedWeapon(D2InventoryStrc * pInventory) {
     pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
     if (pGridInfo) {
       pUnit = pGridInfo->pGridCells[5];
-      if (pUnit && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon) && GetGUIDInline(pUnit) == pInventory->dwPrimaryWeaponGUID) {
+      if (pUnit && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE) && GetGUIDInline(pUnit) == pInventory->dwPrimaryWeaponGUID) {
         return pUnit;
       }
     }
@@ -1224,7 +1224,7 @@ UNIT * __stdcall GetEquipedWeapon(D2InventoryStrc * pInventory) {
       pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (pGridInfo) {
         pUnit = pGridInfo->pGridCells[4];
-        if (pUnit && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon) && GetGUIDInline(pUnit) == pInventory->dwPrimaryWeaponGUID) {
+        if (pUnit && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE) && GetGUIDInline(pUnit) == pInventory->dwPrimaryWeaponGUID) {
           return pUnit;
         }
       }
@@ -1245,19 +1245,19 @@ UNIT * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
       return nullptr;
     }
 
-    UNIT* pItem = GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
+    UNIT* pItem = GetItemByGridOffset(pInventory, INVBODYLOC_LARM);
     UNIT* pLeftItem;
     if (pItem) {
       pLeftItem = pItem;
-      if (!ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Weapon)) {
+      if (!ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE)) {
         pLeftItem = nullptr;
       }
     } else {
       pLeftItem = nullptr;
     }
 
-    UNIT* pRightItem = GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
-    if (!pRightItem || !ITEMS::Items::ITEMSIsA(pRightItem, ITEMTYPE_Weapon)) {
+    UNIT* pRightItem = GetItemByGridOffset(pInventory, INVBODYLOC_RARM);
+    if (!pRightItem || !ITEMS::Items::ITEMSIsA(pRightItem, ITEMTYPE_WEAPON_TYPE)) {
       pRightItem = nullptr;
     }
     if (pLeftItem && Units::GetGUIDInline(pLeftItem) == pInventory->dwPrimaryWeaponGUID) {
@@ -1492,7 +1492,7 @@ UNIT * __stdcall FindEquippedItemForStack(D2InventoryStrc * pInventory, UNIT * p
     return nullptr;
 }
 
-// Searches the player inventory grid for a tome (ITEMTYPE_Book) that matches pScrollItem's magic suffix and is not yet full (quantity < max stack). Iterates the stash grid's item linked list starting from pStartAfterItem (or from the beginning if NULL). Returns the first matching non-full tome, or NULL if none found. Used when auto-stacking a scroll pickup into an existing tome.
+// Searches the player inventory grid for a tome (ITEMTYPE_BOOK) that matches pScrollItem's magic suffix and is not yet full (quantity < max stack). Iterates the stash grid's item linked list starting from pStartAfterItem (or from the beginning if NULL). Returns the first matching non-full tome, or NULL if none found. Used when auto-stacking a scroll pickup into an existing tome.
 // 1.14d mac: 00168ad3
 UNIT * __stdcall FindMatchingScrollBook(D2InventoryStrc * pInventory, UNIT * pScrollItem, UNIT * pStartAfterItem) {
     D2GridScreenCoordinates sGridDims;
@@ -1539,7 +1539,7 @@ UNIT * __stdcall FindMatchingScrollBook(D2InventoryStrc * pInventory, UNIT * pSc
     }
 
     while (pItem) {
-      if (ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_Book && ITEMS::Items::GetMagicSuffix(pItem, 0) == ITEMS::Items::GetMagicSuffix(pScrollItem, 0) && Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0) < ITEMS::Items::GetMaxStack(pItem)) {
+      if (ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_BOOK && ITEMS::Items::GetMagicSuffix(pItem, 0) == ITEMS::Items::GetMagicSuffix(pScrollItem, 0) && Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0) < ITEMS::Items::GetMaxStack(pItem)) {
         return pItem;
       }
       if (UnitGetType(pItem) != UNIT_ITEM) {
@@ -1845,7 +1845,7 @@ BOOL __stdcall GetEquippedShield(D2InventoryStrc * pInventory, UNIT * * ppUnit) 
     return 0;
 }
 
-// Returns the currently equipped weapon from the primary (body-loc 4) or secondary (body-loc 5) weapon slot. Checks each slot via ReinitializeInventoryGrid grid-cell [4]/[5], verifies the item is not broken/disabled and is of type ITEMTYPE_Weapon, writes it to *ppUnit and its body-loc index to *eBodyLoc. Sets *bResult=1 if the returned item matches the active weapon hand. Returns 0 if no valid weapon is equipped.
+// Returns the currently equipped weapon from the primary (body-loc 4) or secondary (body-loc 5) weapon slot. Checks each slot via ReinitializeInventoryGrid grid-cell [4]/[5], verifies the item is not broken/disabled and is of type ITEMTYPE_WEAPON_TYPE, writes it to *ppUnit and its body-loc index to *eBodyLoc. Sets *bResult=1 if the returned item matches the active weapon hand. Returns 0 if no valid weapon is equipped.
 // 1.14d mac: 00169121
 BOOL __stdcall GetEquippedWeaponInfo(D2InventoryStrc * pInventory, UNIT * * ppUnit, int32_t * eBodyLoc, BOOL * bResult) {
     D2InventoryGridInfoStrc* pGridInfo;
@@ -1870,7 +1870,7 @@ BOOL __stdcall GetEquippedWeaponInfo(D2InventoryStrc * pInventory, UNIT * * ppUn
 
     BOOL bIsUsable = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem);
     if (bIsUsable) {
-      bIsWeapon = ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Weapon);
+      bIsWeapon = ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE);
       if (bIsWeapon) {
         *ppUnit = pItem;
         *eBodyLoc = 4;
@@ -1894,7 +1894,7 @@ BOOL __stdcall GetEquippedWeaponInfo(D2InventoryStrc * pInventory, UNIT * * ppUn
 
     bIsUsable = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem);
     if (bIsUsable) {
-      bIsWeapon = ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Weapon);
+      bIsWeapon = ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE);
       if (bIsWeapon) {
         *ppUnit = pItem;
         *eBodyLoc = 5;
@@ -2490,12 +2490,12 @@ void __stdcall UpdatePrimaryWeapon(D2InventoryStrc * pInventory, UNIT * pUnit) {
     if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
       return;
     }
-    if (!ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
+    if (!ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE)) {
       return;
     }
 
     EINVBODYLOC eBodyLoc = ITEMS::Items::GetBodyLocation(pUnit);
-    if (eBodyLoc != BODYLOC_R_ARM && eBodyLoc != BODYLOC_L_ARM) {
+    if (eBodyLoc != INVBODYLOC_RARM && eBodyLoc != INVBODYLOC_LARM) {
       return;
     }
 
@@ -2509,7 +2509,7 @@ void __stdcall UpdatePrimaryWeapon(D2InventoryStrc * pInventory, UNIT * pUnit) {
       SetOrClearCursorItem(pInventory, pUnit, TRUE);
       return;
     }
-    if (!ITEMS::Items::ITEMSIsA(pEquipedWeapon, ITEMTYPE_Weapon)) {
+    if (!ITEMS::Items::ITEMSIsA(pEquipedWeapon, ITEMTYPE_WEAPON_TYPE)) {
       SetOrClearCursorItem(pInventory, pUnit, TRUE);
       return;
     }
@@ -2525,7 +2525,7 @@ void __stdcall UpdatePrimaryWeapon(D2InventoryStrc * pInventory, UNIT * pUnit) {
 void __stdcall SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, UNIT * pUnit) {
     UNIT* pOtherArmWeapon;
     // codegen-chosen: a volatile read loads the unit type into a register before the compare
-    if (!pInventory || !pUnit || *(volatile int*)&pUnit->eType != UNIT_ITEM || !ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
+    if (!pInventory || !pUnit || *(volatile int*)&pUnit->eType != UNIT_ITEM || !ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE)) {
       return;
     }
 
@@ -2534,10 +2534,10 @@ void __stdcall SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, UNIT * p
     }
 
     int32_t eOtherArmLoc = ITEMS::Items::GetBodyLocation(pUnit);
-    if (eOtherArmLoc == BODYLOC_R_ARM) {
+    if (eOtherArmLoc == INVBODYLOC_RARM) {
       pOtherArmWeapon = GetItemByGridOffset(pInventory, 5);
     } else {
-      if (eOtherArmLoc != BODYLOC_L_ARM) {
+      if (eOtherArmLoc != INVBODYLOC_LARM) {
         return;
       }
 
@@ -3966,7 +3966,7 @@ void __stdcall InitItemTypeTable() {
         }
 
         int bAdd = 1;
-        if (!(ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Weapon)
+        if (!(ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_WEAPON_TYPE)
             || ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Armor)
             || ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_AnyShield)
             || ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Helm))
@@ -3984,7 +3984,7 @@ void __stdcall InitItemTypeTable() {
 
         if (!bFound && bAdd == 1) {
           int nSlot = nTableCount;
-          while (ITEMS::Items::CheckItemTypeEquivalence(geItemTypeEnumDefault[nSlot].nItemTypeEquiv, ITEMTYPE_Weapon) && ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Weapon)
+          while (ITEMS::Items::CheckItemTypeEquivalence(geItemTypeEnumDefault[nSlot].nItemTypeEquiv, ITEMTYPE_WEAPON_TYPE) && ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_WEAPON_TYPE)
               || ITEMS::Items::CheckItemTypeEquivalence(geItemTypeEnumDefault[nSlot].nItemTypeEquiv, ITEMTYPE_AnyArmor) && ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_AnyArmor)
               || gaItemTypeBaseIdTable[nSlot * 2]) {
             nSlot++;
@@ -4029,7 +4029,7 @@ static uint32_t sGetAlternateGfxIndex(int32_t dwAltGfxCode, int32_t dwItemCode) 
     return nTableIdx;
 }
 
-// Updates the composite (component-layer) weapon graphic index when an item is worn in BODYLOC_R_ARM or BODYLOC_L_ARM. For bow-class weapons with an off-hand item, queries sGetAlternateGfxIndex and writes the result (or 0xFF sentinel) into the composite-param slots at offsets +5/+6. Called when equip state changes.
+// Updates the composite (component-layer) weapon graphic index when an item is worn in INVBODYLOC_RARM or INVBODYLOC_LARM. For bow-class weapons with an off-hand item, queries sGetAlternateGfxIndex and writes the result (or 0xFF sentinel) into the composite-param slots at offsets +5/+6. Called when equip state changes.
 static void __stdcall sUpdateCompositeWeaponGfx(char * pComponentGfx, char * pComponentColors, UNIT * pUnit, UNIT * pItem) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b3);
@@ -4043,7 +4043,7 @@ static void __stdcall sUpdateCompositeWeaponGfx(char * pComponentGfx, char * pCo
     // codegen-chosen: nested tests with no early leave and the 0xFF sentinel as an unsigned byte,
     // the shape the original's blocks and its shared sentinel register come from
     const EINVBODYLOC eBodyLoc = ITEMS::Items::GetBodyLocation(pItem);
-    if (eBodyLoc == BODYLOC_R_ARM || eBodyLoc == BODYLOC_L_ARM) {
+    if (eBodyLoc == INVBODYLOC_RARM || eBodyLoc == INVBODYLOC_LARM) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
       int nWeaponClassOut;
       const uint32_t nWeaponCode = COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nWeaponClassOut, -1, 1);
@@ -4177,7 +4177,7 @@ static BOOL sCanDualWieldItems(UNIT * pUnit, UNIT * pItem1, UNIT * pCharUnit) {
       return 0;
     }
 
-    if (ITEMS::Items::ITEMSIsA(pItem1, ITEMTYPE_Weapon) && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
+    if (ITEMS::Items::ITEMSIsA(pItem1, ITEMTYPE_WEAPON_TYPE) && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE)) {
       if (!pCharUnit) {
         return 0;
       }
@@ -4211,7 +4211,7 @@ static BOOL sCanDualWieldItems(UNIT * pUnit, UNIT * pItem1, UNIT * pCharUnit) {
       return 0;
     }
 
-    return ITEMS::Items::ITEMSIsA(pItem1, ITEMTYPE_Weapon) || ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon);
+    return ITEMS::Items::ITEMSIsA(pItem1, ITEMTYPE_WEAPON_TYPE) || ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
 }
 
 // Determines the equip-swap action code (0-7) when equipping pNewItem into a weapon slot on pUnit1, given the current items pUnit (paired slot) and pUnit2 (current slot). Returns: 0=equip empty, 1=replace, 2=can't dual-wield, 3=move to stash, 4=two-hander blocks, 5=dual-wield swap, 6=socket insert, 7=move to stash (page check). Used by GetEquipActionForBodySlot to decide what happens when a weapon slot changes.
@@ -4282,20 +4282,20 @@ int32_t __stdcall GetEquipActionForBodySlot(UNIT * pUnit, eD2BodyLocDWORD nBodyL
     }
 
     switch (nBodyLoc) {
-      case BODYLOC_NONE:
+      case INVBODYLOC_NONE:
         return 0;
-      case BODYLOC_R_ARM:
+      case INVBODYLOC_RARM:
 
-      case BODYLOC_L_ARM:
-        uEquipAction = nBodyLoc != BODYLOC_L_ARM ? 5 : 4;
+      case INVBODYLOC_LARM:
+        uEquipAction = nBodyLoc != INVBODYLOC_LARM ? 5 : 4;
       pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
       pPairedSlotItem = GetItemByGridOffset(pInventory, uEquipAction);
       uEquipAction = sGetEquipSwapAction(pUnit, uEquipAction, pItem, pCurrentSlotItem, pPairedSlotItem);
       return uEquipAction;
-      case BODYLOC_SWAPPED_R_ARM:
+      case INVBODYLOC_RARM2:
 
-      case BODYLOC_SWAPPED_L_ARM:
-        nPairedBodyLoc = nBodyLoc != BODYLOC_SWAPPED_L_ARM ? 0xc : 0xb;
+      case INVBODYLOC_LARM2:
+        nPairedBodyLoc = nBodyLoc != INVBODYLOC_LARM2 ? 0xc : 0xb;
       pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
       pPairedSlotItem = GetItemByGridOffset(pInventory, nPairedBodyLoc);
       uEquipAction = sGetEquipSwapAction(pUnit, nPairedBodyLoc, pItem, pCurrentSlotItem, pPairedSlotItem);
@@ -4582,8 +4582,8 @@ void __stdcall SaveCharAppearance(UNIT * pUnit, char * pArray1, char * pArray2) 
         }
 
         const uint8_t nBodyLoc = ITEMS::Items::GetBodyLocation(pItem);
-        if (nBodyLoc != BODYLOC_HEAD && nBodyLoc != BODYLOC_R_ARM && nBodyLoc != BODYLOC_L_ARM) {
-          if (nBodyLoc == BODYLOC_TORSO) {
+        if (nBodyLoc != INVBODYLOC_HEAD && nBodyLoc != INVBODYLOC_RARM && nBodyLoc != INVBODYLOC_LARM) {
+          if (nBodyLoc == INVBODYLOC_TORSO) {
             D2ItemComponentsStrc sBodyComponents;
             sItemGetBodyComponents(pItem, &sBodyComponents);
             for (uint32_t nBodyPart = 0; nBodyPart < 0x10; ++nBodyPart) {

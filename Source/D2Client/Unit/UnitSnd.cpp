@@ -3957,7 +3957,7 @@ void __fastcall PlayPlayerSound(::UNIT * pUnit, uint16_t nAnimModeParam) {
     UI::Text::SetUnitOverheadFromSoundTable(pUnit, Sound::GetSoundIdByChannelHandle(Sound::SoundPlaySound(eSoundId, pSoundTarget, 0, 0, 0)));
 }
 
-// Client-side dispatcher that plays a contextual voice/ambience sound for a unit (mercenary/NPC/player) identified by GUID+type. Switches on a sound command (low 16 bits): quest-instruction lines, skill cast sound (from the unit's modifier-skill state via STATE_evade statlist), find-item/guardian/jade barks, taunt (from MonSounds.txt), flee sound, NPC greeting (cmd 0x12, SelectNpcGreetingSound), durability-break cursor sound, and class-specific (Necromancer/other 0x10f) action grunts whose sound id is then surfaced as overhead text. Falls through to PlayPlayerSound for player units. No-op if the unit can't be resolved.
+// Client-side dispatcher that plays a contextual voice/ambience sound for a unit (mercenary/NPC/player) identified by GUID+type. Switches on a sound command (low 16 bits): quest-instruction lines, skill cast sound (from the unit's modifier-skill state via UNIT_STATE_EVADE statlist), find-item/guardian/jade barks, taunt (from MonSounds.txt), flee sound, NPC greeting (cmd 0x12, SelectNpcGreetingSound), durability-break cursor sound, and class-specific (Necromancer/other 0x10f) action grunts whose sound id is then surfaced as overhead text. Falls through to PlayPlayerSound for player units. No-op if the unit can't be resolved.
 // 1.14d mac: 0012ab44
 void __fastcall PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitType, int32_t nSoundCmd) {
     ::UNIT* pMercUnit = CUnit::UnitGetFromId(nUnitGUID, (UNIT_TYPE)eUnitType);
@@ -3978,7 +3978,7 @@ void __fastcall PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitType, int3
         Sound::SoundPlaySound(SOUND_PALADIN_ACT2_FIND_RADAMENT, pMercUnit, 0, 0, 0);
         return;
       case 0xc: {
-        D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pMercUnit, STATE_evade);
+        D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pMercUnit, UNIT_STATE_EVADE);
         if (!pStatList) {
           return;
         }
@@ -4282,7 +4282,7 @@ static void __stdcall sPlayModeChangeSound(int32_t nMode, ::UNIT * pUnit) {
     uint32_t nHitClass;
     nHitClass = pUnit->dwLastHitClass;
     if (eUnitType == UNIT_MONSTER) {
-      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis);
+      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INVIS);
       if (eUnitState) {
         return;
       }
@@ -4304,7 +4304,7 @@ static void __stdcall sPlayModeChangeSound(int32_t nMode, ::UNIT * pUnit) {
       MuteOrUnmuteUnitSounds(pUnit, -1);
     }
 
-    eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze);
+    eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_FREEZE);
     if (eUnitState) {
       return;
     }

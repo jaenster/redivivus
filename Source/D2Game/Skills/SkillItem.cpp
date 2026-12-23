@@ -563,7 +563,7 @@ int32_t __fastcall MonsterRegionCheckSpawnDensity(D2MonsterRegionStrc * pMonterR
 // @sourcefile .\SKILLS\SkillItem.cpp
 // 1.14d mac: 0025ae2c
 BOOL __fastcall ItemSpellInitUseStackable(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem, ::UNIT * pTarget, int nX, int nY, eD2Skills eSkill) {
-    D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_CURSOR, 1);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_CURSOR, 1);
     int nSpellIcon = D2Common::ITEMS::Items::GetSpellIcon(pItem);
     if (nSpellIcon >= 0) {
       GAME::SCmd::SendSetSpellIcon(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x40), pItem, (uint8_t)nSpellIcon, 0, 1, (uint16_t)eSkill);
@@ -607,9 +607,9 @@ static void sClearCursorFlagAndNotifyClient(::UNIT * pUnit) {
     for (pUnitTmp = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pUnitTmp; pUnitTmp = D2Common::INVENTORY::Inventory::GetNextItem(pUnitTmp)) {
       ::UNIT* pUnitTmp2;
       pUnitTmp2 = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnitTmp);
-      bHasCursorFlag = D2Common::ITEMS::Items::CheckItemFlag(pUnitTmp2, ITEMFLAG_CURSOR, 0x77, ".\\SKILLS\\SkillItem.cpp");
+      bHasCursorFlag = D2Common::ITEMS::Items::CheckItemFlag(pUnitTmp2, ITEM_FLAG_CURSOR, 0x77, ".\\SKILLS\\SkillItem.cpp");
       if (bHasCursorFlag) {
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pUnitTmp2, ITEMFLAG_CURSOR, 0);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pUnitTmp2, ITEM_FLAG_CURSOR, 0);
         GAME::SCmd::SendSetSpellIcon(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x7a), pUnitTmp2, 0xff, 1, 0, 0xffff);
       }
     }
@@ -623,7 +623,7 @@ BOOL __fastcall IdentifyScrollSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
       return 0;
     }
 
-    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pTarget, ITEMFLAG_IDENTIFIED, 0x93, ".\\SKILLS\\SkillItem.cpp");
+    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pTarget, ITEM_FLAG_IDENTIFIED, 0x93, ".\\SKILLS\\SkillItem.cpp");
     if (bIsIdentified) {
       return 0;
     }
@@ -1317,7 +1317,7 @@ BOOL __fastcall CastExplosivePotionSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
 
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetClassIdInline;
-// Resolves and invokes the item-spell handler for using a book/scroll/charged item. Determines the spell index: for Book/Scroll item types it reads the Books.txt line (via magic-suffix) else falls back to Items.txt dwPSpell. Indexes the global ITEMSPELLFUNCS table; if not flagged ITEMFLAG_CURSOR runs the pSpellInit callback, otherwise sets the cursor flag and runs pSpellDestroy. Clears the cursor flag and notifies the client when a callback returns 0. Returns 0 on early reject/handled-init; returns the destroy callback result otherwise.
+// Resolves and invokes the item-spell handler for using a book/scroll/charged item. Determines the spell index: for Book/Scroll item types it reads the Books.txt line (via magic-suffix) else falls back to Items.txt dwPSpell. Indexes the global ITEMSPELLFUNCS table; if not flagged ITEM_FLAG_CURSOR runs the pSpellInit callback, otherwise sets the cursor flag and runs pSpellDestroy. Clears the cursor flag and notifies the client when a callback returns 0. Returns 0 on early reject/handled-init; returns the destroy callback result otherwise.
 // @sourcefile .\SKILLS\SkillItem.cpp
 // 1.14d mac: 00258a80
 int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem, ::UNIT * pTarget, int32_t nX, int32_t nY) {
@@ -1343,7 +1343,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
     nSpellIdx = -1;
     eD2Skills nItem;
     nItem = (eD2Skills)-1;
-    if (D2Common::ITEMS::Items::ITEMSIsA(pSpellItem, ITEMTYPE_Book) || D2Common::ITEMS::Items::ITEMSIsA(pSpellItem, ITEMTYPE_Scroll)) {
+    if (D2Common::ITEMS::Items::ITEMSIsA(pSpellItem, ITEMTYPE_BOOK) || D2Common::ITEMS::Items::ITEMSIsA(pSpellItem, ITEMTYPE_Scroll)) {
       pBookTxt = (int*)D2Common::DATATBLS::ItemTbls::BooksGetLine(D2Common::ITEMS::Items::GetMagicSuffix(pSpellItem, 0));
       if (pBookTxt) {
         nSpellIdx = pBookTxt[1];
@@ -1366,7 +1366,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
     run_spell_func:
     if (nSpellIdx < ITEMSPELLFUNCS_SIZE) {
       if (ITEMSPELLFUNCS[nSpellIdx].pSpellInit) {
-        _bHasCursorFlag = D2Common::ITEMS::Items::CheckItemFlag(pSpellItem, ITEMFLAG_CURSOR, 0x46a, ".\\SKILLS\\SkillItem.cpp");
+        _bHasCursorFlag = D2Common::ITEMS::Items::CheckItemFlag(pSpellItem, ITEM_FLAG_CURSOR, 0x46a, ".\\SKILLS\\SkillItem.cpp");
         if (!_bHasCursorFlag) {
           _bHasCursorFlag = ITEMSPELLFUNCS[nSpellIdx].pSpellInit(pGame, pUnit, pSpellItem, nullptr, nX, nY, nItem);
           if (_bHasCursorFlag) {
@@ -1381,7 +1381,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
         }
       }
       if (ITEMSPELLFUNCS[nSpellIdx].pSpellDestroy) {
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pSpellItem, ITEMFLAG_CURSOR, 1);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pSpellItem, ITEM_FLAG_CURSOR, 1);
         _bHasCursorFlag = ITEMSPELLFUNCS[nSpellIdx].pSpellDestroy(pGame, pUnit, pSpellItem, pTarget, nX, nY, nItem);
         if (!_bHasCursorFlag) {
           sClearCursorFlagAndNotifyClient(pUnit);
@@ -1419,7 +1419,7 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
       const eD2Skills eSkillWanted = eSkill;
       do {
         pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
-        bIsItemType = D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Book);
+        bIsItemType = D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_BOOK);
         if (bIsItemType) {
           pBooksTxt = D2Common::DATATBLS::ItemTbls::BooksGetLine(static_cast<uint16_t>(D2Common::ITEMS::Items::GetMagicSuffix(pItem, 0)));
           if (pBooksTxt && pBooksTxt->bookskill == eSkillWanted) {
@@ -1820,7 +1820,7 @@ int32_t __fastcall CalcOpenWoundsHpRegen(int32_t nLevel, int * pValues) {
     return (nLevel - 1) * *pValues;
 }
 
-// Item-event handler that applies the Open Wounds on-hit effect. Reads the proc chance from ITEM_GetMinimalStatValueShifted, rolls the unit's seed against it, then computes a level-scaled HP-regen-drain magnitude (via SKILLITEM_CalculateStaminaPotionValue with a 5-tier table). Halves damage for players (non-attack hit) or undead monsters. Applies STATE_openwounds via SetStateWithExpiryTime with UNITSTAT_hpregen as the drain stat for 200 frames.
+// Item-event handler that applies the Open Wounds on-hit effect. Reads the proc chance from ITEM_GetMinimalStatValueShifted, rolls the unit's seed against it, then computes a level-scaled HP-regen-drain magnitude (via SKILLITEM_CalculateStaminaPotionValue with a 5-tier table). Halves damage for players (non-attack hit) or undead monsters. Applies UNIT_STATE_OPENWOUNDS via SetStateWithExpiryTime with UNITSTAT_hpregen as the drain stat for 200 frames.
 // 1.14d mac: 00259b8a
 BOOL __fastcall ItemEventOpenWounds(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     if (!pUnit || !pTarget) {
@@ -1860,7 +1860,7 @@ BOOL __fastcall ItemEventOpenWounds(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::
     sStateArg.nDurationInFrames = 200;
     sStateArg.eStat = UNITSTAT_hpregen;
     sStateArg.nSkillCalc = -nHpRegen;
-    sStateArg.eAuraState = STATE_openwounds;
+    sStateArg.eAuraState = UNIT_STATE_OPENWOUNDS;
     SkillsServer::SetStateWithExpiryTime(&sStateArg);
     return 1;
 }
@@ -2016,7 +2016,7 @@ BOOL __fastcall ItemEventLifeDrainDemon(::SGAMEDATA * pGame, uint32_t nUnitEvent
     return 1;
 }
 
-// Server-side item hit-event handler that applies a slow state to a target. Reads the slow percentage from the item's stat (via ITEM_GetMinimalStatValueShifted). Clamps the slow to 50% for players/bosses/mercs/champions, 75% for normal monsters, 90% for others. Applies STATE_slowed with UNITSTAT_velocitypercent, attackrate, and other_animrate for 750 frames. Returns 1 if state was successfully applied.
+// Server-side item hit-event handler that applies a slow state to a target. Reads the slow percentage from the item's stat (via ITEM_GetMinimalStatValueShifted). Clamps the slow to 50% for players/bosses/mercs/champions, 75% for normal monsters, 90% for others. Applies UNIT_STATE_SLOWED with UNITSTAT_velocitypercent, attackrate, and other_animrate for 750 frames. Returns 1 if state was successfully applied.
 // @sourcefile .\SKILLS\SkillItem.cpp
 // 1.14d mac: 0025a268
 BOOL __fastcall ItemEventSlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
@@ -2081,7 +2081,7 @@ BOOL __fastcall ItemEventSlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::
     sStateArg.nDurationInFrames = 0x2ee;
     sStateArg.eStat = UNITSTAT_velocitypercent;
     sStateArg.nSkillCalc = nSlowAmount;
-    sStateArg.eAuraState = STATE_slowed;
+    sStateArg.eAuraState = UNIT_STATE_SLOWED;
     D2StatListExStrc* pSlowedStatList = SkillsServer::SetStateWithExpiryTime(&sStateArg);
     if (!pSlowedStatList) {
       return 0;
@@ -2220,7 +2220,7 @@ BOOL __fastcall ItemEventCastOnDeath(::SGAMEDATA * pGame, uint32_t nUnitEvent, :
 // 1.14d mac: 0025a807
 BOOL __fastcall ItemEventSetRestInPeace(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {
     if (pUnit && pTarget) {
-      D2Common::DATATBLS::ItemStats::SetState(pTarget, STATE_restinpeace, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pTarget, UNIT_STATE_RESTINPEACE, 1);
       return 1;
     }
 
@@ -2229,7 +2229,7 @@ BOOL __fastcall ItemEventSetRestInPeace(::SGAMEDATA * pGame, uint32_t nUnitEvent
 
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetGUIDInline;
-// Item reanimate event callback (not the Necromancer Revive skill): validates the corpse (consumable check, MonStats bounds), removes its collision, spawns a monster of class nMonsterClassId in a nearby room, sets ISREVIVE flags and STATE_revive, attaches minion AI, assigns the owner (GUID in nOwnerGUID) and schedules AI-think and expiry events. Returns 1 on success, 0 on any validation failure.
+// Item reanimate event callback (not the Necromancer Revive skill): validates the corpse (consumable check, MonStats bounds), removes its collision, spawns a monster of class nMonsterClassId in a nearby room, sets ISREVIVE flags and UNIT_STATE_REVIVE, attaches minion AI, assigns the owner (GUID in nOwnerGUID) and schedules AI-think and expiry events. Returns 1 on success, 0 on any validation failure.
 // 1.14d mac: 0025a83e
 BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pAttacker, ::UNIT * pTarget, D2DamageStrc * pDamage, int32_t nMonsterClassId, int32_t nOwnerGUID) {
     D2ModeChangeStrc sKillStrc;
@@ -2281,7 +2281,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     GAME::Event::SetEvent(pGame, pRevived, 2, pGame->dwGameFrame + 0x19, 0, 0);
     UNIT::SUnit::SetAlignment(pRevived, '\x02', 0);
     pRevived->eUnitFlags |= UNITFLAG_ISREVIVE;
-    D2Common::DATATBLS::ItemStats::SetState(pRevived, STATE_revive, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pRevived, UNIT_STATE_REVIVE, 1);
     Monsters::InitUmods(pGame, pRevived, 0x15, 0);
     GAME::Event::SetEvent(pGame, pRevived, 7, pGame->dwGameFrame + 0x5dc, 0, 0);
     GAME::Targets::CreateUnitNode(pGame, pRevived, nullptr, pOwnerUnit->nListNo);
@@ -2298,8 +2298,8 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
       Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sKillStrc, 0);
     }
 
-    D2Common::DATATBLS::ItemStats::SetState(pRevived, STATE_corpse_noselect, 1);
-    D2Common::DATATBLS::ItemStats::SetState(pAttacker, STATE_corpseexp, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pRevived, UNIT_STATE_CORPSE_NOSELECT, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pAttacker, UNIT_STATE_CORPSEEXP, 1);
     return 1;
 }
 

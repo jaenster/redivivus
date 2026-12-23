@@ -103,18 +103,18 @@ TEST_CASE("d2game items2: FillItemGenerationData takes gold's amount and a stack
 TEST_CASE("d2game items2: FillItemGenerationData copies the owner name of a personalised item") {
     ITEMS_TEST_REQUIRE_TOWN();
     char szName[16] = "Rakanishu";
-    // Not a body part: the name only with ITEMFLAG_PLAYERNAME. (An ear cannot be made from the
+    // Not a body part: the name only with ITEM_FLAG_PLAYERNAME. (An ear cannot be made from the
     // template, CreateFromTemplate refuses it, so the body-part branch is left to the save tests.)
     UNIT * pCap = GroundItem("cap");
     REQUIRE(pCap != nullptr);
     CItems::SetPlayerName(pCap, szName);
-    CItems::EditItemDataItemFlag(pCap, ITEMFLAG_PLAYERNAME, 0);
+    CItems::EditItemDataItemFlag(pCap, ITEM_FLAG_PLAYERNAME, 0);
     const D2ItemGenContextStrc sNo = Fill(pCap);
     const char cNoName = sNo.szCustomName[0];
     CHECK(cNoName == '\0');
     const int nNoGrade = sNo.bGrade;
     CHECK(nNoGrade == 0);
-    CItems::EditItemDataItemFlag(pCap, ITEMFLAG_PLAYERNAME, 1);
+    CItems::EditItemDataItemFlag(pCap, ITEM_FLAG_PLAYERNAME, 1);
     const D2ItemGenContextStrc sYes = Fill(pCap);
     CHECK(strcmp(sYes.szCustomName, "Rakanishu") == 0);
     FreeGround(pCap);

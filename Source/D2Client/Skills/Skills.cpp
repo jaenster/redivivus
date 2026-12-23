@@ -981,7 +981,7 @@ uint32_t __fastcall CheckTarget(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t nTarge
           return 0;
         }
       }
-      if ((!(nTargetFlags & 0x10000) || (bTargetCheck = GetTargetTypeForSkill(pUnit, pUnit2) , bTargetCheck && (UnitGetType(pUnit2) != UNIT_MONSTER || (pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit2)) , pMonStats && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]))))) && (!(nTargetFlags & 0x8000) || (bTargetCheck = UNIT::CUnit::CanInteractWith(pUnit, pUnit2) , bTargetCheck != 0)) && (!(nTargetFlags & 0x20000) || (bInTown = D2Common::Units::IsInMeleeRange(pUnit, pUnit2, 0) , bInTown != 0)) && (!(nTargetFlags & 0x80000) || (bInTown = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_justhit) , !bInTown))) {
+      if ((!(nTargetFlags & 0x10000) || (bTargetCheck = GetTargetTypeForSkill(pUnit, pUnit2) , bTargetCheck && (UnitGetType(pUnit2) != UNIT_MONSTER || (pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit2)) , pMonStats && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]))))) && (!(nTargetFlags & 0x8000) || (bTargetCheck = UNIT::CUnit::CanInteractWith(pUnit, pUnit2) , bTargetCheck != 0)) && (!(nTargetFlags & 0x20000) || (bInTown = D2Common::Units::IsInMeleeRange(pUnit, pUnit2, 0) , bInTown != 0)) && (!(nTargetFlags & 0x80000) || (bInTown = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, UNIT_STATE_JUSTHIT) , !bInTown))) {
         if (!(nTargetFlags & 0x200)) {
           return 1;
         }
@@ -1447,7 +1447,7 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
 
     if (eAnimMode != Death) {
       UNIT::UnitMode::SetAnimMode(pUnit, eAnimMode);
-    } else if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno) || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
+    } else if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO) || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
       if (pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER)) {
         UNIT::UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
       }
@@ -1860,12 +1860,12 @@ static void __stdcall sHandleDualWieldWeaponSwap(int * pSwapState, ::UNIT * pUni
       }
     }
 
-    uint32_t bIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pRightArm, ITEMTYPE_Weapon);
+    uint32_t bIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pRightArm, ITEMTYPE_WEAPON_TYPE);
     if (!bIsWeapon) {
       return;
     }
 
-    bIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pLeftArm, ITEMTYPE_Weapon);
+    bIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pLeftArm, ITEMTYPE_WEAPON_TYPE);
     if (!bIsWeapon) {
       return;
     }
@@ -2251,7 +2251,7 @@ uint32_t __fastcall SpawnRandomMissilesInArea(::UNIT * pUnit, eMissilesId pMissi
     return 1;
 }
 
-// Client-side skill expiry handler called when a skill animation completes. If the unit's current skill is not STATE_skill_move and has no loop flag (bit 1), looks up the skill's srvdofunc: 0x43 stops and clears the uninterruptable skill (Paladin Holy Shield etc.), 0x4C stops and clears sound (Barbarian), 0x4D/0x4E handles teleport landing. No-ops for all other srvdofunc values.
+// Client-side skill expiry handler called when a skill animation completes. If the unit's current skill is not UNIT_STATE_SKILL_MOVE and has no loop flag (bit 1), looks up the skill's srvdofunc: 0x43 stops and clears the uninterruptable skill (Paladin Holy Shield etc.), 0x4C stops and clears sound (Barbarian), 0x4D/0x4E handles teleport landing. No-ops for all other srvdofunc values.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 00084024
 void __fastcall CltProcessActiveSkill(::UNIT * pUnit, eD2Skills eExpiredSkill, D2StatListExStrc * nExpiredSkillLevel) {
@@ -2260,7 +2260,7 @@ void __fastcall CltProcessActiveSkill(::UNIT * pUnit, eD2Skills eExpiredSkill, D
       return;
     }
 
-    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_skill_move);
+    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SKILL_MOVE);
     if (eState) {
       return;
     }

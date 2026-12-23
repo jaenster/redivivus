@@ -193,13 +193,13 @@ TEST_CASE("d2common: StoreOwner keeps the owner in the unit and its source-unit 
     CHECK((pUnit->eUnitFlagsEx & UNITFLAGEX_STOREOWNERINFO) != 0);
     CHECK(D2cStat(pUnit, UNITSTAT_source_unit_type) == UNIT_MONSTER);
     CHECK((uint32_t)D2cStat(pUnit, UNITSTAT_source_unit_id) == pOwner->dwId);
-    CHECK(SE::GetStatsByState(pUnit, STATE_sourceunit) != nullptr);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_SOURCEUNIT) != nullptr);
     // No owner: player type, guid 0, the flag, state and its stats gone.
     Units::StoreOwner(pUnit, nullptr);
     CHECK(pUnit->eOwnerType == UNIT_PLAYER);
     CHECK(pUnit->nOwnerGUID == 0);
     CHECK((pUnit->eUnitFlagsEx & UNITFLAGEX_STOREOWNERINFO) == 0);
-    CHECK(SE::GetStatsByState(pUnit, STATE_sourceunit) == nullptr);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_SOURCEUNIT) == nullptr);
     CHECK(D2cStat(pUnit, UNITSTAT_source_unit_id) == 0);
     Units::StoreOwner(nullptr, nullptr);
 }

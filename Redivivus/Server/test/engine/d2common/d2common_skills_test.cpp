@@ -551,7 +551,7 @@ TEST_CASE("d2common: skill level bonuses from items, shrines and the skill itsel
     CHECK(SK::GetSkillBonus(pUnit, SKILL_FireBall) == 8);
     SE::SetUnitStat(pUnit, UNITSTAT_item_singleskill, 2, SKILL_FireBall);
     CHECK(SK::GetSkillBonus(pUnit, SKILL_FireBall) == 10);
-    IS::SetState(pUnit, STATE_shrine_skill, 1);
+    IS::SetState(pUnit, UNIT_STATE_SHRINE_SKILL, 1);
     CHECK(SK::GetShrineBonus(pUnit) == 2);
     CHECK(SK::GetSkillBonus(pUnit, SKILL_FireBall) == 12);
     SK::AdjustSkillLevelBonus(pUnit, SKILL_FireBall, 3);
@@ -691,9 +691,9 @@ TEST_CASE("d2common: CanUseSkill checks level, mana and the werewolf restriction
     CHECK(SK::CanUseSkill(pUnit, pBolt) == 1);  // not enough mana
     SE::SetUnitStat(pUnit, UNITSTAT_mana, 640, 0);
     CHECK(SK::CanUseSkill(pUnit, pBolt) == 0);
-    IS::SetState(pUnit, STATE_wolf, 1);
+    IS::SetState(pUnit, UNIT_STATE_WOLF, 1);
     CHECK(SK::CanUseSkill(pUnit, pBolt) == 4);
-    IS::SetState(pUnit, STATE_wolf, 0);
+    IS::SetState(pUnit, UNIT_STATE_WOLF, 0);
     CHECK(SK::CanUseSkill(pUnit, pBolt) == 0);
     pBolt->nLevel = 0;
     CHECK(SK::CanUseSkill(pUnit, pBolt) == 7);  // no points
@@ -713,16 +713,16 @@ TEST_CASE("d2common: StatesRemoveDisguiseStates ends a werewolf form") {
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 5, 1, kD2cSkills);
     CHECK(SK::StatesRemoveDisguiseStates(pUnit) == 0);  // not shapeshifted
     D2StatListExStrc * pWolf = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_PLAYER, 1);
-    SE::SetState(pWolf, STATE_wolf);
+    SE::SetState(pWolf, UNIT_STATE_WOLF);
     SE::SetStatValue(pWolf, UNITSTAT_strength, 10, 0);
     SE::AttachStatListToUnit(pUnit, pWolf, 1);
-    IS::SetState(pUnit, STATE_wolf, 1);
+    IS::SetState(pUnit, UNIT_STATE_WOLF, 1);
     CHECK(IS::UnitsIsShapeshifted(pUnit) == 1);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 10);
     CHECK(SK::StatesRemoveDisguiseStates(pUnit) == 1);
     CHECK(IS::UnitsIsShapeshifted(pUnit) == 0);
-    CHECK(IS::StatsGetState(pUnit, STATE_wolf) == 0);
-    CHECK(SE::GetStatsByState(pUnit, STATE_wolf) == nullptr);
+    CHECK(IS::StatsGetState(pUnit, UNIT_STATE_WOLF) == 0);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_WOLF) == nullptr);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 0);
     D2cFreeUnit(pUnit);
 }
@@ -734,17 +734,17 @@ TEST_CASE("d2common: concentration bonus, attack frames and arrow modifiers") {
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 5, 1, kD2cSkills);
     CHECK(SK::GetConcentrationDamageBonus(pUnit, SKILL_FrozenArmor) == 0);
     D2StatListExStrc * pConc = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_PLAYER, 1);
-    SE::SetState(pConc, STATE_concentration);
+    SE::SetState(pConc, UNIT_STATE_CONCENTRATION);
     SE::SetStatValue(pConc, UNITSTAT_damagepercent, 40, 0);
     SE::AttachStatListToUnit(pUnit, pConc, 1);
-    IS::SetState(pUnit, STATE_concentration, 1);
+    IS::SetState(pUnit, UNIT_STATE_CONCENTRATION, 1);
     CHECK(SK::GetConcentrationDamageBonus(pUnit, SKILL_FrozenArmor) == 150);
     CHECK(SK::GetConcentrationDamageBonus(pUnit, (eD2Skills)100000) == 0);
     // CalcAttackFrames (00189a9b): a shapeshifted player with no weapon uses speed 19:
     // (frame count & ~0xff) / 19.
     pUnit->nFrameCount = 19 * 256 * 2 + 0x7f;
     CHECK(SK::CalcAttackFrames(pUnit) == 0);  // not shapeshifted
-    IS::SetState(pUnit, STATE_wolf, 1);
+    IS::SetState(pUnit, UNIT_STATE_WOLF, 1);
     CHECK(SK::CalcAttackFrames(pUnit) == 512);
     CHECK(SK::CalcAttackFrames(nullptr) == 0);
     D2cFreeUnit(pUnit);

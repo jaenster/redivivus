@@ -1272,7 +1272,7 @@ BOOL __fastcall OperateFuncUseObelisk(D2ObjectOperateFnArg * pOperation) {
       int32_t nTradeTick;
       nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker);
       if (nTradeTick != 1) {
-        _bHasGemInInventory = sObjmodeCheckInventoryHasItemType(ITEMTYPE_Gem, pOperation->pAttacker);
+        _bHasGemInInventory = sObjmodeCheckInventoryHasItemType(ITEMTYPE_GEM, pOperation->pAttacker);
         if (!_bHasGemInInventory) {
           UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
           return 1;
@@ -2682,7 +2682,7 @@ void __fastcall ObjmodeClearObjectUnitLink(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 }
 
-// Object operate-handler #15: a player activating a town/level portal object. Validates the attacker (not trading/busy, hostility/party checks vs portal owner, 5s hostile-attack cooldown). For a blue town portal (objclass 0x3b) it spawns/locates the destination level via Dungeon::SpawnUnit and checks the matching quest-completion flag; otherwise teleports to the linked portal unit's position. Finds free destination coordinates (GetFreeCoordinatesWithNeighboorRooms), relocates the attacker (RelocateUnit) and broadcasts a 0x0D PlayerStop. For a red portal (objclass 0x3c) consumes/frees both portal endpoints (Arreat-summit special-case) or schedules a close event. Sets STATE_just_portaled and a 0x4b-frame stat-list cooldown. Halts with an unrecoverable error if relocation fails. Always returns FALSE.
+// Object operate-handler #15: a player activating a town/level portal object. Validates the attacker (not trading/busy, hostility/party checks vs portal owner, 5s hostile-attack cooldown). For a blue town portal (objclass 0x3b) it spawns/locates the destination level via Dungeon::SpawnUnit and checks the matching quest-completion flag; otherwise teleports to the linked portal unit's position. Finds free destination coordinates (GetFreeCoordinatesWithNeighboorRooms), relocates the attacker (RelocateUnit) and broadcasts a 0x0D PlayerStop. For a red portal (objclass 0x3c) consumes/frees both portal endpoints (Arreat-summit special-case) or schedules a close event. Sets UNIT_STATE_JUST_PORTALED and a 0x4b-frame stat-list cooldown. Halts with an unrecoverable error if relocation fails. Always returns FALSE.
 // @sourcefile .\OBJECTS\ObjMode.cpp
 // 1.14d mac: 001f18a3
 BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pOperation) {
@@ -2814,8 +2814,8 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pOperation) {
     D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pOperation->sArg.pGame->pMemoryPool, 2, nEventFrame, UNIT_PLAYER, GetTypeInline(pOperation->pAttacker));
     if (pStatsEx) {
       GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->pAttacker, 0xc, nEventFrame, 0, 0);
-      D2Common::DATATBLS::ItemStats::SetState(pOperation->pAttacker, STATE_just_portaled, 1);
-      D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_just_portaled);
+      D2Common::DATATBLS::ItemStats::SetState(pOperation->pAttacker, UNIT_STATE_JUST_PORTALED, 1);
+      D2Common::Stats::StatsEx::SetState(pStatsEx, UNIT_STATE_JUST_PORTALED);
       D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, SKILLS::SkillsServer::DefaultExpireFunc);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pOperation->pAttacker, pStatsEx, 1);
     }
@@ -3334,13 +3334,13 @@ void __fastcall HandleUnitRevival(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT *
       *pbRevived = true;
     }
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_poison);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_POISON);
     if (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
     }
 
-    pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_freeze);
+    pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_FREEZE);
     if (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -3392,14 +3392,14 @@ static BOOL __stdcall sObjmodeApplyWellHealing(::SGAMEDATA * pGame, D2ObjectsTxt
       eHealed = 1;
     }
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_poison);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_POISON);
     if (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
       eHealed = 1;
     }
 
-    pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_freeze);
+    pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_FREEZE);
     if (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);

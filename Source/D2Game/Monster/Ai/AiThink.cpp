@@ -349,10 +349,10 @@ uint32_t __fastcall CanSwitchAi(::UNIT * pUnit, D2MonStatsTxt * pMonStatsTxtReco
     return bCanSwitch;
 }
 
-// Assigns or switches the active AI function for a monster unit. Validates pGame/pUnit/pMonsterAiGeneral and that nFunctionId < 0x12. If the monster is in STATE_uninterruptable, halts with an error. If the current fpFunction differs from the table entry or there is no secondary function, resets nArgs[0..2], calls ResetAiGeneralStrc, looks up the new AI entry, runs its fpInit initializer (populating a scratch D2AiParamStrc), then sets fpFunction to fpMain (or AI_Function1_Idle if null). If a valid secondary function exists, installs it instead without reinitializing.
+// Assigns or switches the active AI function for a monster unit. Validates pGame/pUnit/pMonsterAiGeneral and that nFunctionId < 0x12. If the monster is in UNIT_STATE_UNINTERRUPTABLE, halts with an error. If the current fpFunction differs from the table entry or there is no secondary function, resets nArgs[0..2], calls ResetAiGeneralStrc, looks up the new AI entry, runs its fpInit initializer (populating a scratch D2AiParamStrc), then sets fpFunction to fpMain (or AI_Function1_Idle if null). If a valid secondary function exists, installs it instead without reinitializing.
 // 1.14d mac: 001a41b8
 void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t nFunctionId) {
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
       exit(-1);
     }
@@ -481,7 +481,7 @@ BOOL __fastcall SummonCheckOwnerAlive(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiP
 BOOL __fastcall CheckStunnedOpenDoorAndParent(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     bool bOpenedDoor;
     bool bOwnerAlive;
-    BOOL eStunState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_stunned);
+    BOOL eStunState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_STUNNED);
     if (eStunState) {
       PlanNextAiMove(pGame, pUnit, 3);
       return 1;
@@ -525,7 +525,7 @@ BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, ::UNIT 
     return 0;
 }
 
-// Decides whether a boss monster should emergency-teleport. Returns 1 and triggers teleport if: unit is alive, AI flag 0x20 is set, a 40% seed roll passes, and either HP is below 30% or the monster is melee-type with nDistanceToTarget below 10 — and a 15% secondary roll hits. Finds a valid non-town spawn position; if HP &lt; 30% and a 25% roll hits and STATE_preventheal is absent, heals the boss by level*256 HP (capped at max). Casts SKILL_MonTeleport to the new position. Returns 0 if any check fails.
+// Decides whether a boss monster should emergency-teleport. Returns 1 and triggers teleport if: unit is alive, AI flag 0x20 is set, a 40% seed roll passes, and either HP is below 30% or the monster is melee-type with nDistanceToTarget below 10 — and a 15% secondary roll hits. Finds a valid non-town spawn position; if HP &lt; 30% and a 25% roll hits and UNIT_STATE_PREVENTHEAL is absent, heals the boss by level*256 HP (capped at max). Casts SKILL_MonTeleport to the new position. Returns 0 if any check fails.
 // 1.14d mac: 001a4a78
 BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiGeneral) {
     if (UnitIsDead(pUnit)) {
@@ -566,7 +566,7 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       if (Monsters::Spawn::FindRandomPositionForMonster(pGame, pRoom, pRoomCoordList, nBaseMonId, &nSpawnX, &nSpawnY, 0)) {
         ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nSpawnX, nSpawnY);
         if (pTargetRoom && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom)) {
-          if (nLifePct < 0x1e && (int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < 0x19 && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_preventheal)) {
+          if (nLifePct < 0x1e && (int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < 0x19 && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PREVENTHEAL)) {
             int nHeal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) << 8;
             const int nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
             const int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);

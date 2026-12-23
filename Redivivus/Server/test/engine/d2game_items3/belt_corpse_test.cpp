@@ -45,7 +45,7 @@ TEST_CASE("d2game items3: 0x1C takes a sash off and its upper four potions go to
     // The starter's four hp1 sit in the default belt's four boxes (belts.txt default: 4).
     REQUIRE(CountMode(pUnit, "hp1", eD2ItemAnimMode_ns::Belt) == 4);
     // armor.txt lbl (Sash): belt type 1, belts.txt sash 8 boxes.
-    UNIT * pSash = d2game_items::WearItem(pUnit, "lbl", BODYLOC_BELT);
+    UNIT * pSash = d2game_items::WearItem(pUnit, "lbl", INVBODYLOC_BELT);
     REQUIRE(pSash != nullptr);
     for (int i = 0; i < 4; i++) {
         UNIT * pPotion = d2game_items::GiveItem(pUnit, "hp1", i, 0);
@@ -58,10 +58,10 @@ TEST_CASE("d2game items3: 0x1C takes a sash off and its upper four potions go to
     // [op][body location u16]: a wrong size is bad params, then the belt (8) comes off to the cursor.
     {
         Pkt tLong(0x1c);
-        tLong.U32(BODYLOC_BELT);
+        tLong.U32(INVBODYLOC_BELT);
         CHECK(Send(tPlayer, tLong) == kBadParams);
     }
-    CHECK(Send(tPlayer, Pkt(0x1c).U16(BODYLOC_BELT)) == kOk);
+    CHECK(Send(tPlayer, Pkt(0x1c).U16(INVBODYLOC_BELT)) == kOk);
     CHECK(HandItem(pUnit) == pSash);
     // RemoveItemFromBelt with the default belt: slots 4..15 empty into the pack.
     CHECK(CountMode(pUnit, "hp1", eD2ItemAnimMode_ns::Belt) == 4);
@@ -84,7 +84,7 @@ TEST_CASE("d2game items3: corpse gear the player is too weak to wear goes into t
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
     // armor.txt hlm (Helm): strength 26.
     REQUIRE(d2game_items::ItemsTxt("hlm")->nReqStr == 26);
-    UNIT * pHelm = d2game_items::WearItem(pUnit, "hlm", BODYLOC_HEAD);
+    UNIT * pHelm = d2game_items::WearItem(pUnit, "hlm", INVBODYLOC_HEAD);
     REQUIRE(pHelm != nullptr);
     StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
     StatsEx::SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
@@ -98,7 +98,7 @@ TEST_CASE("d2game items3: corpse gear the player is too weak to wear goes into t
         pGame, UNIT_PLAYER, (uint32_t)Inv::RoomCorpseGetGUID(Inv::GetCorpse(pUnit->pInventory)));
     REQUIRE(pCorpse != nullptr);
     // The corpse wears the helm at the head (PlrModesCreateDeadBody moves the gear by body location).
-    UNIT * pCorpseHelm = Inv::GetItemByGridOffset(pCorpse->pInventory, BODYLOC_HEAD);
+    UNIT * pCorpseHelm = Inv::GetItemByGridOffset(pCorpse->pInventory, INVBODYLOC_HEAD);
     REQUIRE(pCorpseHelm != nullptr);
     REQUIRE(pCorpseHelm->nClassId == d2game_items::ClassIdOf("hlm"));
     char aRestart[1] = {0x41};
@@ -109,13 +109,13 @@ TEST_CASE("d2game items3: corpse gear the player is too weak to wear goes into t
     StatsEx::SetUnitStat(pUnit, UNITSTAT_strength, 10, 0);
     Modes::PlrModesPickupCorpse(pGame, pUnit, pCorpse);
     CHECK(Inv::GetCorpseCount(pUnit->pInventory) == 0);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_HEAD) == nullptr);
+    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
     UNIT * pBack = FindCarried(pUnit, "hlm");
     REQUIRE(pBack != nullptr);
     CHECK(UnitGetMode(pBack) == eD2ItemAnimMode_ns::Container);
     CHECK(CItems::GetContainingInventoryPage(pBack) == INVPAGE_INVENTORY);
     // The axe the barbarian can still wield went back to the right hand.
-    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pAxe != nullptr);
     CHECK(UnitGetMode(pAxe) == eD2ItemAnimMode_ns::Equipment);
 

@@ -51,7 +51,7 @@ int32_t ClassOf(const char * szCode) {
 
 bool Broken(UNIT * pItem) {
     char szFile[] = "modes_weapon_test";
-    return D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0, szFile) != 0;
+    return D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0, szFile) != 0;
 }
 
 // The stat list's "no bonus" bit (0x40000000): set while an item's stats do not count for its owner.
@@ -306,7 +306,7 @@ TEST_CASE("d2game player: running outside town drains twice CharStats.txt RunDra
     {
         const D2ItemsTxt * pPlate = d2game_items::ItemsTxt("plt");
         REQUIRE(pPlate != nullptr);
-        REQUIRE(d2game_items::WearItem(pUnit, "plt", BODYLOC_TORSO) != nullptr);
+        REQUIRE(d2game_items::WearItem(pUnit, "plt", INVBODYLOC_TORSO) != nullptr);
         REQUIRE(Run());
         nBefore = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
         Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
@@ -333,7 +333,7 @@ TEST_CASE("d2game player: with two hand axes the skill's weapon is chosen and on
     REQUIRE(pShield != nullptr);
     REQUIRE(D2Game::ITEMS::ItemMode::TakeItemFromBodyLoc(pGame, pUnit, kLeftArm, 0, &nBad));
     REQUIRE(d2game_items::ToGrid(pUnit, pShield, 0, 0, true));
-    REQUIRE(d2game_items::WearItem(pUnit, "hax", BODYLOC_L_ARM) != nullptr);
+    REQUIRE(d2game_items::WearItem(pUnit, "hax", INVBODYLOC_LARM) != nullptr);
     UNIT * pPrimary = Inv::GetEquipedWeapon(pUnit->pInventory);
     REQUIRE(pPrimary != nullptr);
     UNIT * pRight = Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm);

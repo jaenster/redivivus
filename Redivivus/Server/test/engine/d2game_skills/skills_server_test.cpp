@@ -88,11 +88,11 @@ TEST_CASE("skills: CheckTargetFlags filters by reach, the hit state, allies and 
     // 0x20000: within melee reach (IsInMeleeRange).
     CHECK(SkSrv::CheckTargetFlags(pUnit, pNear, 2 | 0x20000) == 1);
     CHECK(SkSrv::CheckTargetFlags(pUnit, pFar, 2 | 0x20000) == 0);
-    // 0x80000 refuses a unit under STATE_justhit.
+    // 0x80000 refuses a unit under UNIT_STATE_JUSTHIT.
     CHECK(SkSrv::CheckTargetFlags(pUnit, pNear, 2 | 0x80000) == 1);
-    D2Common::DATATBLS::ItemStats::SetState(pNear, STATE_justhit, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pNear, UNIT_STATE_JUSTHIT, 1);
     CHECK(SkSrv::CheckTargetFlags(pUnit, pNear, 2 | 0x80000) == 0);
-    D2Common::DATATBLS::ItemStats::SetState(pNear, STATE_justhit, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pNear, UNIT_STATE_JUSTHIT, 0);
     // 0x200: a clear line of sight to the skeleton beside the player.
     CHECK(SkSrv::CheckTargetFlags(pUnit, pNear, 2 | 0x200) == 1);
     // 0x10000: an ally. Monsters are allies of each other, not of the player; the player of itself.
@@ -182,15 +182,15 @@ TEST_CASE("skills: ApplyStunState stuns a plain monster and leaves a player alon
     UNIT * pUnit = tPlayer.Unit();
     UNIT * pSkeleton = SpawnNear(pUnit, kSkeleton, 2, 0);
     REQUIRE(pSkeleton != nullptr);
-    // ApplyStunState: a monster that is no boss gets STATE_stunned for 100 frames and is put in
+    // ApplyStunState: a monster that is no boss gets UNIT_STATE_STUNNED for 100 frames and is put in
     // Neutral (mode 1).
-    SkSrv::ApplyStunState(Game(), pUnit, pSkeleton, STATE_stunned);
-    CHECK(HasState(pSkeleton, STATE_stunned));
+    SkSrv::ApplyStunState(Game(), pUnit, pSkeleton, UNIT_STATE_STUNNED);
+    CHECK(HasState(pSkeleton, UNIT_STATE_STUNNED));
     CHECK(pSkeleton->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Neutral);
     d2game_units::Tick(102);
-    CHECK_FALSE(HasState(pSkeleton, STATE_stunned));
-    SkSrv::ApplyStunState(Game(), pSkeleton, pUnit, STATE_stunned);
-    CHECK_FALSE(HasState(pUnit, STATE_stunned));
+    CHECK_FALSE(HasState(pSkeleton, UNIT_STATE_STUNNED));
+    SkSrv::ApplyStunState(Game(), pSkeleton, pUnit, UNIT_STATE_STUNNED);
+    CHECK_FALSE(HasState(pUnit, UNIT_STATE_STUNNED));
 }
 
 TEST_CASE("skills: DropItemByCode drops an item of the code beside the unit") {
@@ -263,23 +263,23 @@ TEST_CASE("skills: under Blood Mana a player pays mana costs with life") {
     SetStat(pUnit, UNITSTAT_mana, 50 << 8);
     Aim(pCaster, pUnit);
     Cast(pCaster, kBloodMana, 5);
-    REQUIRE(HasState(pUnit, STATE_blood_mana));
+    REQUIRE(HasState(pUnit, UNIT_STATE_BLOOD_MANA));
     // ProcessBloodMana: the cost comes off life, mana stays.
     CHECK(SkSrv::DeductManaCost(pUnit, 30 << 8));
     CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 70 << 8);
     CHECK(Stat(pUnit, UNITSTAT_mana) == 50 << 8);
-    CHECK(HasState(pUnit, STATE_blood_mana));
+    CHECK(HasState(pUnit, UNIT_STATE_BLOOD_MANA));
     // Below Param5's 40 life the curse lifts.
     CHECK(SkSrv::DeductManaCost(pUnit, 35 << 8));
     CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 35 << 8);
-    CHECK_FALSE(HasState(pUnit, STATE_blood_mana));
+    CHECK_FALSE(HasState(pUnit, UNIT_STATE_BLOOD_MANA));
     // Again under the curse, a cost above the life left leaves one point of life and is refused.
     Aim(pCaster, pUnit);
     Cast(pCaster, kBloodMana, 5);
-    REQUIRE(HasState(pUnit, STATE_blood_mana));
+    REQUIRE(HasState(pUnit, UNIT_STATE_BLOOD_MANA));
     CHECK_FALSE(SkSrv::DeductManaCost(pUnit, 100 << 8));
     CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 0x100);
-    CHECK_FALSE(HasState(pUnit, STATE_blood_mana));
+    CHECK_FALSE(HasState(pUnit, UNIT_STATE_BLOOD_MANA));
     Uncast(pUnit, aBefore);
     SetStat(pUnit, UNITSTAT_maxhp, 50000 << 8);
     tPlayer.Reset();

@@ -214,7 +214,7 @@ BOOL __fastcall SrvStFuncIsGroundItemForIronGolem(::SGAMEDATA * pGame, ::UNIT * 
       return 0;
     }
 
-    BOOL bIsWeapon = D2Common::ITEMS::Items::CheckItemFlag(pTarget, ITEMFLAG_IDENTIFIED, 0x100, ".\\SKILLS\\SkillNec.cpp");
+    BOOL bIsWeapon = D2Common::ITEMS::Items::CheckItemFlag(pTarget, ITEM_FLAG_IDENTIFIED, 0x100, ".\\SKILLS\\SkillNec.cpp");
     if (!bIsWeapon) {
       return 0;
     }
@@ -413,11 +413,11 @@ int32_t __fastcall ClampResistPenalty(::UNIT * pUnit, eD2UnitStat eUnitStat, int
 
 static inline int SKILLNEC_AiSpecialStateFromAuraState(int nAuraState) {
     switch (nAuraState) {
-      case STATE_dimvision:
+      case UNIT_STATE_DIMVISION:
         return 10;
-      case STATE_terror:
+      case UNIT_STATE_TERROR:
         return 0xb;
-      case STATE_taunt:
+      case UNIT_STATE_TAUNT:
         return 0xc;
       default:
         return 0;
@@ -920,10 +920,10 @@ static void __stdcall sRollSkeletonMastery(::UNIT * pUnit, int * pSummon, int32_
     int nExtraVariantChance;
     uint32_t sSeedNew;
     int32_t nMasteryLvlState = 1;
-    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_skel_mastery);
-    if (eState != STATE_none) {
+    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SKEL_MASTERY);
+    if (eState != UNIT_STATE_NONE) {
       D2StatListExStrc* pStatList;
-      pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_skel_mastery);
+      pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_SKEL_MASTERY);
       if (pStatList) {
         D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
         nMasteryLvlState = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
@@ -950,10 +950,10 @@ static void __stdcall sRollSkeletonMastery(::UNIT * pUnit, int * pSummon, int32_
 
 static void __stdcall sSpawnSkeletonsForRevive(int * pSummon, ::UNIT * pUnit) {
     int nMasteryLvl = 1;
-    BOOL eMasteryState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_skel_mastery);
+    BOOL eMasteryState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SKEL_MASTERY);
     if (eMasteryState) {
       D2StatListExStrc* pStatList;
-      pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_skel_mastery);
+      pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_SKEL_MASTERY);
       if (pStatList) {
         D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
         nMasteryLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
@@ -1252,7 +1252,7 @@ BOOL __fastcall SrvDoFuncCorpseExplosion(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
       return 0;
     }
 
-    D2Common::DATATBLS::ItemStats::SetState(pCorpseTarget, STATE_corpse_nodraw, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pCorpseTarget, UNIT_STATE_CORPSE_NODRAW, 1);
     D2Common::Unit::RoomLinkUnitToUpdateList(pCorpseTarget);
     D2SkillsTxt* pSkillData = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (eSkill == SKILL_Attack) {
@@ -1484,7 +1484,7 @@ static void __stdcall sApplyReviveToCorpse(::UNIT * pUnit, eD2Skills eSkill, int
       pUnit2->eUnitFlags |= UNITFLAG_ISREVIVE;
     }
 
-    D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_revive, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit2, UNIT_STATE_REVIVE, 1);
     nOwnerGUID = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl);
     if (nOwnerGUID <= 0) {
       return;
@@ -1772,7 +1772,7 @@ BOOL __fastcall SrvDoFuncPoisonExplosion(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
       return 0;
     }
 
-    D2Common::DATATBLS::ItemStats::SetState(pCorpseTarget, STATE_corpse_noselect, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pCorpseTarget, UNIT_STATE_CORPSE_NOSELECT, 1);
     D2Common::Unit::RoomLinkUnitToUpdateList(pCorpseTarget);
     MISSILES::MissilesMode::SpawnRadialPattern(pGame, pUnit, pCorpseTarget, (int)pSkillsTxt->srvmissile[1], eSkill, nSkillLvl, 0, 2, 0);
     return 1;
@@ -2183,7 +2183,7 @@ BOOL __fastcall ItemEventBloodGolemShareDamage(::SGAMEDATA * pGame, uint32_t nUn
     return 0;
 }
 
-// Item-event callback that applies the Slows Target item modifier to pTarget. Reads UNITSTAT_item_slow from pUnit's gear, caps it at 50% for players/slow-immune monsters or 90% for normal monsters, then applies STATE_slowed via SetStateWithExpiryTime (750-frame duration) and additionally slows UNITSTAT_attackrate and UNITSTAT_other_animrate by the same amount, triggering an animation-speed update.
+// Item-event callback that applies the Slows Target item modifier to pTarget. Reads UNITSTAT_item_slow from pUnit's gear, caps it at 50% for players/slow-immune monsters or 90% for normal monsters, then applies UNIT_STATE_SLOWED via SetStateWithExpiryTime (750-frame duration) and additionally slows UNITSTAT_attackrate and UNITSTAT_other_animrate by the same amount, triggering an animation-speed update.
 // 1.14d mac: 002678d4
 BOOL __fastcall ItemEventItemSlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {
     if (!pUnit || !pTarget) {
@@ -2226,7 +2226,7 @@ BOOL __fastcall ItemEventItemSlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent
     sStateArg.nDurationInFrames = 0x2ee;
     sStateArg.eStat = UNITSTAT_velocitypercent;
     sStateArg.nSkillCalc = nSlowAmount;
-    sStateArg.eAuraState = STATE_slowed;
+    sStateArg.eAuraState = UNIT_STATE_SLOWED;
     D2StatListExStrc* pSlowedStatList = SkillsServer::SetStateWithExpiryTime(&sStateArg);
     if (!pSlowedStatList) {
       return 0;

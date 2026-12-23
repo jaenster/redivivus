@@ -259,12 +259,12 @@ TEST_CASE("units4: CommandMoveToCoordsRetry runs, or walks while decrepified") {
     CHECK(Target(p).y > tMon.y);
     CHECK(Target(p).y <= tMon.y + 3);
     // Decrepify makes it a Walk (ResetEngagedCombatAndStats, mode 2).
-    D2Common::DATATBLS::ItemStats::SetState(p, STATE_decrepify, 1);
+    D2Common::DATATBLS::ItemStats::SetState(p, UNIT_STATE_DECREPIFY, 1);
     CHECK(AI::CommandMoveToCoordsRetry(f.Game(), p, tMon.x, tMon.y - 3) != 0);
     CHECK(Mode(p) == (uint32_t)Walk);
     CHECK(AI::CommandMoveToCoords(f.Game(), p, tMon.x + 2, tMon.y) != 0);
     CHECK(Mode(p) == (uint32_t)Walk);
-    D2Common::DATATBLS::ItemStats::SetState(p, STATE_decrepify, 0);
+    D2Common::DATATBLS::ItemStats::SetState(p, UNIT_STATE_DECREPIFY, 0);
 }
 
 TEST_CASE("units4: Blood Raven's random move ends one radius off the target on one axis") {

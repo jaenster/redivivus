@@ -66,10 +66,10 @@ TEST_CASE("skills4: Radament's death missile redeems a corpse beside it on its f
     UNIT * pMissile = Shoot(pUnit, kRadamentDeath, 0, 1, X(pCorpse), Y(pCorpse));
     REQUIRE(pMissile != nullptr);
     // 0x005b0940: frame 1 sweeps the units around the missile with RedemptionHitWithMana, which skips
-    // the chance roll: the corpse gets STATE_redeemed and stops being targetable or attackable.
+    // the chance roll: the corpse gets UNIT_STATE_REDEEMED and stops being targetable or attackable.
     Mis::SetCurrentFrame(pMissile, 1);
     MMode::SrvDoFuncRadamentDeath(Game(), pMissile);
-    CHECK(HasState(pCorpse, STATE_redeemed));
+    CHECK(HasState(pCorpse, UNIT_STATE_REDEEMED));
     CHECK((pCorpse->eUnitFlags & (UNITFLAG_TARGETABLE | UNITFLAG_CANBEATTACKED)) == 0);
     // Frames 2 to 24 roll for each corpse (RedemptionHitNoMana); a redeemed corpse is no selectable
     // corpse any more and stays as it is.
@@ -77,7 +77,7 @@ TEST_CASE("skills4: Radament's death missile redeems a corpse beside it on its f
     REQUIRE(pMissile2 != nullptr);
     Mis::SetCurrentFrame(pMissile2, 10);
     MMode::SrvDoFuncRadamentDeath(Game(), pMissile2);
-    CHECK(HasState(pCorpse, STATE_redeemed));
+    CHECK(HasState(pCorpse, UNIT_STATE_REDEEMED));
     tPlayer.Reset();
 }
 
@@ -105,7 +105,7 @@ TEST_CASE("skills4: Radament's death missile rolls for corpses on frames 2 to 24
     }
     // Every corpse redeemed has lost its targetable bits with it (ApplyRedemptionEffect).
     for (UNIT * p : aCorpses) {
-        if (HasState(p, STATE_redeemed)) {
+        if (HasState(p, UNIT_STATE_REDEEMED)) {
             nRedeemed++;
             CHECK((p->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
         } else {
@@ -121,7 +121,7 @@ TEST_CASE("skills4: Radament's death missile rolls for corpses on frames 2 to 24
         REQUIRE(pMissile != nullptr);
         Mis::SetCurrentFrame(pMissile, nFrame);
         MMode::SrvDoFuncRadamentDeath(Game(), pMissile);
-        CHECK_FALSE(HasState(pFresh, STATE_redeemed));
+        CHECK_FALSE(HasState(pFresh, UNIT_STATE_REDEEMED));
     }
     tPlayer.Reset();
 }

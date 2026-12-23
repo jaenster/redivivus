@@ -340,7 +340,7 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(::UNIT * pUnit, eD2Skills eSkill
     }
 
     if (pTarget) {
-      if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_uninterruptable)) {
+      if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_UNINTERRUPTABLE)) {
         D2Common::Skills::SetParam1(pSkill, D2Common::Units::GetTypeInline(pTarget));
         D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
       } else {
@@ -523,7 +523,7 @@ void __fastcall StopAndClearUninterruptable(::UNIT * pUnit, eD2Skills eSkill) {
       D2Common::Skills::SetFlags(pSkill, nSkillFlags | 2);
     }
 
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_uninterruptable, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, 0);
 }
 
 // 1.14d mac: 00080aa3
@@ -561,9 +561,9 @@ BOOL __fastcall ExecuteItemCast(::UNIT * pUnit, eD2Skills eSkill, int32_t pDoFun
     uint32_t nClientDoFuncResult = 0;
     if (pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
       BOOL bCorpseStateSet = FALSE;
-      if (pTargetUnit && UNIT::CUnit::IsActive(pTargetUnit) && D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, STATE_corpse_noselect)) {
+      if (pTargetUnit && UNIT::CUnit::IsActive(pTargetUnit) && D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, UNIT_STATE_CORPSE_NOSELECT)) {
         bCorpseStateSet = TRUE;
-        D2Common::DATATBLS::ItemStats::SetState(pTargetUnit, STATE_corpse_noselect, 0);
+        D2Common::DATATBLS::ItemStats::SetState(pTargetUnit, UNIT_STATE_CORPSE_NOSELECT, 0);
       }
 
       if (!Skills::CastSkillClientArgsReversed(pUnit, eSkill, pDoFuncData, -1)) {
@@ -571,7 +571,7 @@ BOOL __fastcall ExecuteItemCast(::UNIT * pUnit, eD2Skills eSkill, int32_t pDoFun
       }
 
       if (bCorpseStateSet) {
-        D2Common::DATATBLS::ItemStats::SetState(pTargetUnit, STATE_corpse_noselect, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pTargetUnit, UNIT_STATE_CORPSE_NOSELECT, 1);
       }
     }
 

@@ -324,7 +324,7 @@ TEST_CASE("skills3: GetHitCalculation puts a dodging player in the dodge skill's
     REQUIRE(pSkeleton != nullptr);
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pUnit);
-    // Without the dodge state nothing happens (0x0057cee0 returns on a missing STATE_dodge list).
+    // Without the dodge state nothing happens (0x0057cee0 returns on a missing UNIT_STATE_DODGE list).
     D2DamageStrc tDmg;
     memset(&tDmg, 0, sizeof(tDmg));
     tDmg.wResultFlags = 0x80;
@@ -335,8 +335,8 @@ TEST_CASE("skills3: GetHitCalculation puts a dodging player in the dodge skill's
     // reaction starts the skill in mode 0xd (special 1) with skill flag 4.
     const int kDodge = 13;
     SkSrv::SetSkill(pUnit, (eD2Skills)kDodge, 1, 1);
-    REQUIRE(SkillTxt(kDodge)->passivestate == STATE_dodge);
-    REQUIRE(HasState(pUnit, STATE_dodge));
+    REQUIRE(SkillTxt(kDodge)->passivestate == UNIT_STATE_DODGE);
+    REQUIRE(HasState(pUnit, UNIT_STATE_DODGE));
     Dmg::GetHitCalculation(pGame, pSkeleton, pUnit, &tDmg);
     CHECK(Mode(pUnit) == 0xd);
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)kDodge);

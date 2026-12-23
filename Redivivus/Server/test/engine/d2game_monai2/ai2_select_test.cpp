@@ -170,7 +170,7 @@ TEST_CASE("ai2 select: a wounded or chilled target shifts the melee table") {
     // Below 20% life slot 2 weighs 50; cold zeroes slots 7 and 8; fire resist above light takes 10
     // from slot 6.
     D2Common::Stats::StatsEx::SetUnitStat(f.Player(), UNITSTAT_hitpoints, kSturdyHp / 10, 0);
-    D2Common::DATATBLS::ItemStats::SetState(f.Player(), STATE_cold, 1);
+    D2Common::DATATBLS::ItemStats::SetState(f.Player(), UNIT_STATE_COLD, 1);
     D2Common::Stats::StatsEx::SetUnitStat(f.Player(), UNITSTAT_fireresist, 40, 0);
     REQUIRE(D2Common::Units::GetCurrentLifePercentage(f.Player()) < 20);
     for (const Picker & t : kPickers) {
@@ -188,7 +188,7 @@ TEST_CASE("ai2 select: a wounded or chilled target shifts the melee table") {
             CHECK(t.pfn(pAi, pMon, f.Player(), 1, 2, nullptr) == Pick(a, nRoll));
         }
     }
-    D2Common::DATATBLS::ItemStats::SetState(f.Player(), STATE_cold, 0);
+    D2Common::DATATBLS::ItemStats::SetState(f.Player(), UNIT_STATE_COLD, 0);
     D2Common::Stats::StatsEx::SetUnitStat(f.Player(), UNITSTAT_fireresist, 0, 0);
     MakeSturdy(f.Player());
 }

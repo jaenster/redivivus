@@ -245,7 +245,7 @@ TEST_CASE("d2game items2: a rejuvenation potion drunk from the belt restores 35 
     SetStat(pPlayer, UNITSTAT_strength, 250);
     SetStat(pPlayer, UNITSTAT_level, 99);
     // A sash (lbl): belts.txt gives it two rows, slots 0..7; slot 4 sits above slot 0.
-    REQUIRE(WearItem(pPlayer, "lbl", BODYLOC_BELT) != nullptr);
+    REQUIRE(WearItem(pPlayer, "lbl", INVBODYLOC_BELT) != nullptr);
     UNIT * pLow = ToBelt(pPlayer, "rvs", 0);
     UNIT * pHigh = ToBelt(pPlayer, "rvs", 4);
     REQUIRE(pLow != nullptr);
@@ -290,10 +290,10 @@ TEST_CASE("d2game items2: EquipStoredItem moves a pack item onto the body when t
     UNIT * pCap = GiveItem(pPlayer, "cap", 0, 0);
     REQUIRE(pCap != nullptr);
     // An unknown GUID or an item not in Container mode is refused.
-    CHECK(IMode::EquipStoredItem(Town().pGame, pPlayer, 0x7ffffff1, BODYLOC_HEAD) == 0);
+    CHECK(IMode::EquipStoredItem(Town().pGame, pPlayer, 0x7ffffff1, INVBODYLOC_HEAD) == 0);
     UNIT * pGround = GroundItem("cap");
     REQUIRE(pGround != nullptr);
-    CHECK(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pGround), BODYLOC_HEAD) == 0);
+    CHECK(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pGround), INVBODYLOC_HEAD) == 0);
     CHECK(ModeOf(pGround) == eD2ItemAnimMode_ns::Ground);
     FreeGround(pGround);
 
@@ -301,13 +301,13 @@ TEST_CASE("d2game items2: EquipStoredItem moves a pack item onto the body when t
     UNIT * pPlate = GiveItem(pPlayer, "plt", 2, 0);
     REQUIRE(pPlate != nullptr);
     REQUIRE(ItemsTxt("plt")->nReqStr > Stat(pPlayer, UNITSTAT_strength));
-    CHECK(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pPlate), BODYLOC_TORSO) == 0);
+    CHECK(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pPlate), INVBODYLOC_TORSO) == 0);
     CHECK(ModeOf(pPlate) == eD2ItemAnimMode_ns::Container);
 
-    REQUIRE(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pCap), BODYLOC_HEAD) == 1);
+    REQUIRE(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pCap), INVBODYLOC_HEAD) == 1);
     CHECK(ModeOf(pCap) == eD2ItemAnimMode_ns::Equipment);
-    CHECK(CItems::GetBodyLocation(pCap) == BODYLOC_HEAD);
-    CHECK(Inv::GetItemByGridOffset(InvOf(pPlayer), BODYLOC_HEAD) == pCap);
+    CHECK(CItems::GetBodyLocation(pCap) == INVBODYLOC_HEAD);
+    CHECK(Inv::GetItemByGridOffset(InvOf(pPlayer), INVBODYLOC_HEAD) == pCap);
     // The cap's armor class counts on the player now.
     CHECK(Stat(pPlayer, UNITSTAT_armorclass) >= Stat(pCap, UNITSTAT_armorclass));
 }

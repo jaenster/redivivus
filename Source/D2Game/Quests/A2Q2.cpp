@@ -577,7 +577,7 @@ BOOL __fastcall OperateFuncOpenStaffOfKingsChest(D2ObjectOperateFnArg * pOperati
           int32_t nItemLevel;
           ::UNIT* pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nItemLevel, nullptr, -1, 1);
           if (pDroppedItem) {
-            D2Common::ITEMS::Items::EditItemDataItemFlag(pDroppedItem, ITEMFLAG_IDENTIFIED, 1);
+            D2Common::ITEMS::Items::EditItemDataItemFlag(pDroppedItem, ITEM_FLAG_IDENTIFIED, 1);
             pA2Q2Data->nMsfCount++;
             pA2Q2Data->bHasViperAmulet = true;
           }

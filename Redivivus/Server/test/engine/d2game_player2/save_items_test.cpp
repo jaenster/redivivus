@@ -148,7 +148,7 @@ TEST_CASE("d2game player: items on every page and in sockets survive a save and 
         d2game_items::CItems::SetSocketCount(pArmor, 2);
         REQUIRE(SocketInto(pUnit, "r07", pArmor));
         REQUIRE(SocketInto(pUnit, "r05", pArmor));
-        REQUIRE((d2game_items::CItems::GetItemDataD2ItemFlag(pArmor) & ITEMFLAG_RUNEWORD) != 0);
+        REQUIRE((d2game_items::CItems::GetItemDataD2ItemFlag(pArmor) & ITEM_FLAG_RUNEWORD) != 0);
         aBefore = Inventory(pUnit);
         aSave = tPlayer.Save();
     }
@@ -174,7 +174,7 @@ TEST_CASE("d2game player: items on every page and in sockets survive a save and 
     CHECK(d2game_items::CItems::GetSocketsCount(pSword) == 2);
     CHECK(Filled(pSword) == 1);
     CHECK(Filled(pArmor) == 2);
-    CHECK((d2game_items::CItems::GetItemDataD2ItemFlag(pArmor) & ITEMFLAG_RUNEWORD) != 0);
+    CHECK((d2game_items::CItems::GetItemDataD2ItemFlag(pArmor) & ITEM_FLAG_RUNEWORD) != 0);
     // New items carry the "new since the last save" flag (0x2000) in the first image only; from the
     // first load on, a load and a save are a fixed point (the save time aside).
     const std::vector<uint8_t> aSecond = tLoaded.Save();
@@ -266,7 +266,7 @@ TEST_CASE("d2game player: the header's merc record makes the merc and jf gives i
     {
         TestPlayer tPlayer(0, "TestSaveMerc");
         REQUIRE(tPlayer.Ok());
-        UNIT * pCap = d2game_items::WearItem(tPlayer.pUnit, "cap", BODYLOC_HEAD);
+        UNIT * pCap = d2game_items::WearItem(tPlayer.pUnit, "cap", INVBODYLOC_HEAD);
         REQUIRE(pCap != nullptr);
         aCap = ItemRecord(pGame, tPlayer.pUnit, pCap);
         REQUIRE(!aCap.empty());
@@ -302,7 +302,7 @@ TEST_CASE("d2game player: the header's merc record makes the merc and jf gives i
         CHECK(pPet->nType == 0);
         // The cap from the jf list is worn on the merc's head, and the merc is at full life.
         REQUIRE(pMerc->pInventory != nullptr);
-        UNIT * pWorn = d2game_items::Inv::GetItemByGridOffset(pMerc->pInventory, BODYLOC_HEAD);
+        UNIT * pWorn = d2game_items::Inv::GetItemByGridOffset(pMerc->pInventory, INVBODYLOC_HEAD);
         REQUIRE(pWorn != nullptr);
         CHECK(pWorn->nClassId == ClassIdOf("cap"));
         CHECK(d2game_items::Stat(pMerc, UNITSTAT_hitpoints) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc));

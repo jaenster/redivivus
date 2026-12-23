@@ -145,7 +145,7 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
     CHECK(pCorpse != pUnit);
     CHECK(UnitGetClass(pCorpse) == 1);
     CHECK(UnitGetMode(pCorpse) == 0x11);
-    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pCorpse, STATE_playerbody));
+    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pCorpse, UNIT_STATE_PLAYERBODY));
     CHECK((pCorpse->eUnitFlagsEx & UNITFLAGEX_ISCORPSE) != 0);
     CHECK((uint32_t)Inv::GetOwnerGUID(pCorpse->pInventory) == UnitGetId(pUnit));
     // D2ApplyPercent(loss, 75, 100) on the corpse; the client's loss is cleared.
@@ -513,7 +513,7 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         CHECK(Inv::INVENTORYGetHandItem(pUnit->pInventory) == nullptr);
         CHECK(d2game_items::CountItems(pSixteenth, nCap) == 1);
         // For the seventeenth the player wears a cap and holds another.
-        REQUIRE(d2game_items::WearItem(pUnit, "cap", BODYLOC_HEAD) != nullptr);
+        REQUIRE(d2game_items::WearItem(pUnit, "cap", INVBODYLOC_HEAD) != nullptr);
         pHeld = d2game_items::GroundItem("cap");
         REQUIRE(pHeld != nullptr);
         REQUIRE(d2game_items::PickUp(pUnit, pHeld));
@@ -533,7 +533,7 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         CHECK(Stat(pUnit, UNITSTAT_gold) == 0);
         CHECK(NewGroundGold(pGame, aItems) == 0);
         // Both caps (worn and held) are copied onto the ground; head and cursor are empty.
-        CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_HEAD) == nullptr);
+        CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
         CHECK(Inv::INVENTORYGetHandItem(pUnit->pInventory) == nullptr);
         int nCaps = 0;
         for (uint32_t nGuid : UnitGuids(pGame, UNIT_ITEM)) {
@@ -553,7 +553,7 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         POINT tPlace = tAt;
         Player::PlaceCorpse(pGame, pRoom, UnitGetId(pLast), &tPlace);
         CHECK(UnitGetMode(pLast) == 0x11);
-        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pLast, STATE_playerbody));
+        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pLast, UNIT_STATE_PLAYERBODY));
         RemoveGroundItemsExcept(pGame, aItems);
     }
     // Leaving frees every corpse the player still owns (sFreeAllCorpseUnits).

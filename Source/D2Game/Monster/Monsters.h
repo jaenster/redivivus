@@ -130,7 +130,7 @@ void __fastcall ScheduleDeathEvent(::SGAMEDATA * pGame, struct UNIT * pUnit, int
 void __fastcall OnDeathTryScheduleRevive(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // AI callback that resurrects a monster that has just died via SKILL_SelfResurrect. Validates that the monster is dead, lacks a passive-state lock, is not a quest-flagged boss, is not Champion-aligned, and that its current tile is unblocked; if all checks pass, casts self-resurrection, clears the NOXP/NOTC flags, increments AI argument 1, and schedules the next think event.
 void __fastcall SelfResurrect(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
-// MonUMod handler, only reached through g_MonsterUModHandlerTable row 35. On death (or no unit) sets STATE_shatter.
+// MonUMod handler, only reached through g_MonsterUModHandlerTable row 35. On death (or no unit) sets UNIT_STATE_SHATTER.
 void __fastcall ShatterOnDeath(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nUModId, int32_t nUnused);
 void __fastcall HandleMinionDeath(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // Initialises level and attack-rating stats for a monster unit spawned via a UMOD (unit-modifier) entry. Derives monster level from the room's level record and the game difficulty/expansion flags stored in the pUModEntry struct, clamped to minimum 1. Sets UNITSTAT_level and UNITSTAT_tohit (capped at 90). For specific monster class IDs 0x146-0x171 (elemental enchanted types), also adds elemental damage stats (fire, lightning, poison) scaled from the computed level. Halts with an internal error if pUnit is not a monster.
@@ -140,7 +140,7 @@ void __fastcall AoEPhysicalDamage(::SGAMEDATA * pGame, struct UNIT * pUnit, uint
 void __fastcall HandleModeTransition(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // Trigger suicide monster explosion. Loads MonStats treasure class, rolls damage, chooses missile based on TC result (fire/corpse/ice), spawns missile at unit location and applies area damage.
 void __fastcall SuicideExplosion(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nUnused1, uint32_t nUnused2);
-// MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets STATE_corpse_nodraw.
+// MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets UNIT_STATE_CORPSE_NODRAW.
 void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nUModId, int32_t bUnique);
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 41. While alive: MONSTERAI_TriggerMageThink, then event 7 in 75 frames.
 void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nUModId, int32_t bUnique);

@@ -84,7 +84,7 @@ TEST_CASE("player3: a worn ring sells off the body") {
     Hero tHero(0, "p3sellbody");
     REQUIRE(tHero.pPlayer != nullptr);
     Prepare(tHero, 0);
-    UNIT * pRing = WearItem(tHero.pPlayer, "rin", BODYLOC_L_RING);
+    UNIT * pRing = WearItem(tHero.pPlayer, "rin", INVBODYLOC_LRING);
     REQUIRE(pRing != nullptr);
     Npc tNpc(kAkara);
     tNpc.Talk(tHero.pPlayer);
@@ -94,11 +94,11 @@ TEST_CASE("player3: a worn ring sells off the body") {
     int nType = -1;
     CHECK(TxnResult(tHero.TakePackets(), &nType) == 1);
     CHECK(nType == 3);
-    CHECK(Inv::GetItemByGridOffset(InvOf(tHero.pPlayer), BODYLOC_L_RING) == nullptr);
-    // TakeItemFromBodyLoc with bRemoveItem marks it ITEMFLAG_REMOVED instead of putting it on the
+    CHECK(Inv::GetItemByGridOffset(InvOf(tHero.pPlayer), INVBODYLOC_LRING) == nullptr);
+    // TakeItemFromBodyLoc with bRemoveItem marks it ITEM_FLAG_REMOVED instead of putting it on the
     // cursor; the frame loop frees removed items, which these cases do not run, so it is freed here.
     CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == nullptr);
-    CHECK(CItems::CheckItemFlag(pRing, ITEMFLAG_REMOVED, __LINE__, __FILE__) != 0);
+    CHECK(CItems::CheckItemFlag(pRing, ITEM_FLAG_REMOVED, __LINE__, __FILE__) != 0);
     SUnit::FreeServerUnit(Town().pGame, pRing);
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) > 0);
     tNpc.Close(tHero.pPlayer);
@@ -139,13 +139,13 @@ TEST_CASE("player3: cracked, broken, ethereal and named items are not resold") {
                 CItems::SetItemDataFileIndex(pAxe, 1);
                 break;
             case 1:
-                CItems::EditItemDataItemFlag(pAxe, ITEMFLAG_BROKEN, 1);
+                CItems::EditItemDataItemFlag(pAxe, ITEM_FLAG_BROKEN, 1);
                 break;
             case 2:
-                CItems::EditItemDataItemFlag(pAxe, ITEMFLAG_ETHEREAL, 1);
+                CItems::EditItemDataItemFlag(pAxe, ITEM_FLAG_ETHEREAL, 1);
                 break;
             default:
-                CItems::EditItemDataItemFlag(pAxe, ITEMFLAG_PLAYERNAME, 1);
+                CItems::EditItemDataItemFlag(pAxe, ITEM_FLAG_PLAYERNAME, 1);
                 break;
         }
         Npc tNpc(kCharsi);

@@ -2728,7 +2728,7 @@ void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_
           exit(-1);
         }
 
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pClonedItem, ITEMFLAG_NEW, 1);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pClonedItem, ITEM_FLAG_NEW, 1);
         ITEMS::Items::Drop::DropItem(pGame, pTargetPlayer, pClonedItem, pDropRoom, ptDropPos.x, ptDropPos.y);
         int nBeltColumn = D2Common::Units::GetXPosFromDynamicPathUnit(pBeltItem);
         ITEMS::ItemMode::ConsumeItemAndRemove(pGame, pTargetPlayer, pBeltItem);
@@ -2994,14 +2994,14 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUn
     GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 0x33, 0, 0);
 }
 
-// MonUMod handler, only reached through g_MonsterUModHandlerTable row 35. On death (or no unit) sets STATE_shatter.
+// MonUMod handler, only reached through g_MonsterUModHandlerTable row 35. On death (or no unit) sets UNIT_STATE_SHATTER.
 // 1.14d mac: 001e93d5
 void __fastcall ShatterOnDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t nUnused) {
     if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
       return;
     }
 
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_shatter, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SHATTER, 1);
 }
 
 // 1.14d mac: 001e7e22
@@ -3014,7 +3014,7 @@ void __fastcall HandleMinionDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t 
       return;
     }
 
-    _bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
+    _bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE);
     if (_bIsDead) {
       GAME::Event::SetEvent(pGame, pUnit, 7, pGame->dwGameFrame + 3, 0, 0);
       return;
@@ -3201,7 +3201,7 @@ void __fastcall SuicideExplosion(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t n
     UNIT::SUnitDmg::DamageApplyAreaOfEffectDamage(pGame, pMissile, nX, nY, (int)pMonStatsTxt->aip[3][pGame->nDifficulty], &sDamage, 0, 0, nullptr, 0x581);
 }
 
-// MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets STATE_corpse_nodraw.
+// MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets UNIT_STATE_CORPSE_NODRAW.
 // 1.14d mac: 001e9405
 void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nUModId, int32_t bUnique) {
     if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
@@ -3209,7 +3209,7 @@ void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t n
     }
 
     Monster::Create::SpawnMonsterBase(pGame, pUnit, 0x227, eD2MonsterAnimMode_ns::Neutral, 1, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_nodraw, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CORPSE_NODRAW, 1);
 }
 
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 41. While alive: MONSTERAI_TriggerMageThink, then event 7 in 75 frames.
@@ -3334,14 +3334,14 @@ void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
           MONSTER_SetBossNoInline(pUnit, nSuperUniqueId);
           switch (nSuperUniqueId) {
             case SUPERUNIQUE_THE_COUNTESS:
-              D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_noselect, 1);
+              D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CORPSE_NOSELECT, 1);
             Quests::QUESTS::AttachToUnitByQuestId(pGame, pUnit, QUESTINT_ForgottenTower);
             break;
             case SUPERUNIQUE_NIHLATHAK_BOSS:
               Quests::QUESTS::AttachToUnitByQuestId(pGame, pUnit, QUESTINT_BetrayalOfHaggorath);
             break;
             case SUPERUNIQUE_SIEGE_BOSS:
-              D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_noselect, 1);
+              D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CORPSE_NOSELECT, 1);
             Quests::QUESTS::AttachToUnitByQuestId(pGame, pUnit, QUESTINT_SiegeOnHaggorath);
             break;
             case SUPERUNIQUE_ANCIENT_BARBARIAN_1:
@@ -3655,7 +3655,7 @@ void __fastcall PromoteToUnique(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
     switch (Quests::QUESTS::GetSuperUniqueHcIdx(nClassId)) {
       case 6:
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_noselect, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CORPSE_NOSELECT, 1);
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pUnit, QUESTINT_ForgottenTower);
         Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, pMonsterAiGeneral, 0xd);
         break;
@@ -3687,7 +3687,7 @@ void __fastcall PromoteToUnique(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         Monster::Create::SpawnMinionsBySlot(pGame, pUnit, 0x1c5, eD2MonsterAnimMode_ns::Neutral, 0x14, 0x14, 0);
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pUnit, QUESTINT_SiegeOnHaggorath);
         Quests::QUESTS::OnUniqueMonsterSpawned(pGame, pUnit);
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_noselect, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CORPSE_NOSELECT, 1);
         break;
       case 0x2b:
       case 0x2c:
@@ -3971,7 +3971,7 @@ void __fastcall SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, ::UNIT * pAttack
       return;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_FREEZE)) {
       return;
     }
 

@@ -129,7 +129,7 @@ TEST_CASE("d2game items3: a belt town portal scroll opens a portal pair that car
     tPlayer.Drain();
     d2game_objects::Operate(pUnit, aField[0]);
     CHECK(LevelOf(pUnit) == LEVEL_RogueEncampment);
-    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_just_portaled));
+    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_JUST_PORTALED));
     // The portal's flags gain 5 (GetObjectPortalFlags | 5).
     CHECK((D2Common::Units::GetObjectPortalFlags(aField[0]) & 5) == 5);
 

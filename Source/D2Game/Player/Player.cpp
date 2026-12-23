@@ -286,14 +286,14 @@ static ::UNIT * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t nIte
     ::UNIT* pCreatedItem = ITEMS::Items::Drop::CreateFromTemplate(pUnit, nItemClassId, pGame, 4, QUALITY_NORMAL, 1, 1, nItemLevel, 0, 0, 0);
     if (pCreatedItem) {
       D2StatListExStrc* pStatList;
-      pStatList = D2Common::Stats::StatsEx::GetStatList(pCreatedItem, STATE_none, 0x40);
+      pStatList = D2Common::Stats::StatsEx::GetStatList(pCreatedItem, UNIT_STATE_NONE, 0x40);
       if (pStatList) {
         D2Common::Stats::StatsEx::RemoveAndRecalc(pCreatedItem, pStatList);
         D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
       }
       if (!nItemIndex && pTemplateTxt->StartSkill >= 0 && (int)pTemplateTxt->StartSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         // codegen-chosen: the unit's null guards spelled out on the allocation arguments
-        pStatList = D2Common::Stats::StatsEx::GetStatList(pCreatedItem, STATE_none, 0x40);
+        pStatList = D2Common::Stats::StatsEx::GetStatList(pCreatedItem, UNIT_STATE_NONE, 0x40);
         if (!pStatList) {
           pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pCreatedItem ? nullptr : pCreatedItem->pMemory, 0x40, 0, UNIT_ITEM, !pCreatedItem ? -1 : UnitGetId(pCreatedItem));
           D2Common::Stats::StatsEx::AttachStatListToUnit(pCreatedItem, pStatList, 1);
@@ -312,7 +312,7 @@ static ::UNIT * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t nIte
     return pCreatedItem;
 }
 
-// Server-side: grants a class's starting equipment loop from a starter-item template entry (pCharItem: item code, body-loc, count byte at +5). For each of count copies it creates the item (PLAYER_CreateRewardItemFromTemplate), flags it ITEMFLAG_BEGINNER and sets its body-loc. Beltable items go to the belt (TryPlaceInBelt, fallback to inventory). Non-beltable: if a body-loc is set it equips (sEquipItemToBodyLoc, fallback inventory) else places in inventory; then seeds durability (or quantity 250 / charges 100 for bow-quiver ammo). Used during new-character creation. No return value.
+// Server-side: grants a class's starting equipment loop from a starter-item template entry (pCharItem: item code, body-loc, count byte at +5). For each of count copies it creates the item (PLAYER_CreateRewardItemFromTemplate), flags it ITEM_FLAG_BEGINNER and sets its body-loc. Beltable items go to the belt (TryPlaceInBelt, fallback to inventory). Non-beltable: if a body-loc is set it equips (sEquipItemToBodyLoc, fallback inventory) else places in inventory; then seeds durability (or quantity 250 / charges 100 for bow-quiver ammo). Used during new-character creation. No return value.
 // 1.14d mac: 001f71c6
 void __fastcall CreateStarterItems(::SGAMEDATA * pGame, ::UNIT * pUnit, D2CharStatsTxt * pCharStatsTxt, int32_t nItemIndex, D2CharItemStrc * pCharItem) {
     int32_t nItemTxtLine;
@@ -322,7 +322,7 @@ void __fastcall CreateStarterItems(::SGAMEDATA * pGame, ::UNIT * pUnit, D2CharSt
 
     for (int i = 0; i < pCharItem->nItemCount; ++i) {
       ::UNIT* pItem = sCreateStartItemUnit(pGame, nItemIndex, nItemTxtLine, pCharStatsTxt, pUnit);
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_BEGINNER, 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_BEGINNER, 1);
       D2Common::ITEMS::Items::SetBodyLoc(pItem, pCharItem->nBodyLoc);
       if (D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pItem)) {
         if (!pItem) {
@@ -398,17 +398,17 @@ void __fastcall SendAllItemsToClient(::UNIT * pUnit, SCLIENT * pClient) {
       pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
       nLine = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pItem);
       if (nLine == 3) {
-        GAME::SCmd::SendItemEquip(pClient, pUnit, pCarriedItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
+        GAME::SCmd::SendItemEquip(pClient, pUnit, pCarriedItem, ~(ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE));
       } else {
         pOwnerUnit = GAME::Clients::ClientGetControlUnit(pClient, 0);
         if (pUnit == pOwnerUnit && (nLine = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pItem) , nLine == 1)) {
-          GAME::SCmd::SendItemPutInContainer(pClient, pUnit, pCarriedItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
+          GAME::SCmd::SendItemPutInContainer(pClient, pUnit, pCarriedItem, ~(ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE));
         } else {
           pOwnerUnit = GAME::Clients::ClientGetControlUnit(pClient, 0);
           if (pUnit == pOwnerUnit) {
             nLine = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pItem);
             if (nLine == 2) {
-              GAME::SCmd::SendItemPutInBelt(pClient, pUnit, pCarriedItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
+              GAME::SCmd::SendItemPutInBelt(pClient, pUnit, pCarriedItem, ~(ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE));
             }
           }
         }
@@ -542,7 +542,7 @@ void __fastcall PlaceCorpse(::SGAMEDATA * pGame, ROOM * pRoom, DWORD dwPlayerId,
     pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
     D2Common::Units::ChangeAnimMode(pUnit, 0x11);
     pUnit->eUnitFlags &= ~UNITFLAG_ISVALIDTARGET;
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_playerbody, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_PLAYERBODY, 1);
     pUnit->eUnitFlags |= UNITFLAG_INITSEEDSET;
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN, 0);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_TRAP, 0);
@@ -735,7 +735,7 @@ void __fastcall CountLivingPlayerInLevelCallback(::SGAMEDATA * pGame, ::UNIT * p
 }
 
 // Counts the players in level eLevelId that are not in Death/Dead mode (IterateAllUnits walks
-// only pGame->pUnitList[0], the player buckets, skipping STATE_playerbody units): builds a
+// only pGame->pUnitList[0], the player buckets, skipping UNIT_STATE_PLAYERBODY units): builds a
 // D2LevelPlayerCountArgStrc {eLevelId, 0} on the stack, runs IterateAllUnits with
 // CountLivingPlayerInLevelCallback and returns nCount.
 // No references in 1.14d. It counts; it finds no unit.
@@ -1021,7 +1021,7 @@ DWORD __fastcall CountPlayersWithFilter2(::SGAMEDATA * pGame, ::UNIT * pnFilter)
         uint32_t dwLeftHandFlag = D2Common::Skills::GetFlags(pSkill) & 0x2000;
         pWeaponResult = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
         ::UNIT* pWeaponLeft = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
-        if (!pWeaponResult || !D2Common::ITEMS::Items::ITEMSIsA(pWeaponResult, ITEMTYPE_Weapon) || pWeaponLeft && D2Common::ITEMS::Items::ITEMSIsA(pWeaponLeft, ITEMTYPE_Weapon) && dwLeftHandFlag) {
+        if (!pWeaponResult || !D2Common::ITEMS::Items::ITEMSIsA(pWeaponResult, ITEMTYPE_WEAPON_TYPE) || pWeaponLeft && D2Common::ITEMS::Items::ITEMSIsA(pWeaponLeft, ITEMTYPE_WEAPON_TYPE) && dwLeftHandFlag) {
           pWeaponResult = pWeaponLeft;
         }
         break;
@@ -1038,14 +1038,14 @@ DWORD __fastcall CountPlayersWithFilter2(::SGAMEDATA * pGame, ::UNIT * pnFilter)
         break;
       default:
         pWeaponResult = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
-        if (pWeaponResult && D2Common::ITEMS::Items::ITEMSIsA(pWeaponResult, ITEMTYPE_Weapon)) {
+        if (pWeaponResult && D2Common::ITEMS::Items::ITEMSIsA(pWeaponResult, ITEMTYPE_WEAPON_TYPE)) {
           break;
         }
       case 1:
         pWeaponResult = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
     }
 
-    if (D2Common::ITEMS::Items::ITEMSIsA(pWeaponResult, ITEMTYPE_Weapon) && D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pWeaponResult)) {
+    if (D2Common::ITEMS::Items::ITEMSIsA(pWeaponResult, ITEMTYPE_WEAPON_TYPE) && D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pWeaponResult)) {
       return pWeaponResult;
     }
     return pEquippedWeapon;

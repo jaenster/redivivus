@@ -20,7 +20,7 @@ D2BitBufferStrc * QuestsOf(UNIT * pPlayer) {
 }
 
 bool Identified(UNIT * pItem) {
-    return CItems::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0;
+    return CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0;
 }
 
 // A magic ring and amulet in the pack, unidentified as a monster drop is (the identified flag clear;
@@ -30,7 +30,7 @@ void GiveUnidentified(UNIT * pPlayer, UNIT ** ppA, UNIT ** ppB) {
     *ppB = GiveItem(pPlayer, "amu", 1, 0, false, QUALITY_MAGIC);
     for (UNIT * p : {*ppA, *ppB}) {
         if (p) {
-            CItems::EditItemDataItemFlag(p, ITEMFLAG_IDENTIFIED, 0);
+            CItems::EditItemDataItemFlag(p, ITEM_FLAG_IDENTIFIED, 0);
         }
     }
 }

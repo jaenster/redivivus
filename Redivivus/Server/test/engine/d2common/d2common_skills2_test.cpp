@@ -121,11 +121,11 @@ TEST_CASE("d2common: desc calc codes 0x36-0x48 run the skills.txt calc columns")
     // passivecalc3 reads a stat of the (absent) unit: 0.
     CHECK(Desc(0x44, SKILL_Valkyrie, 5) == 0);
     // Raise Skeleton (70): petmax (lvl < 4) ? lvl : (2 + lvl/3), calc1 (lvl<4) ? 0 : par2*(lvl-3).
-    CHECK(Desc(0x47, SKILL_RaiseSkeleton, 2) == 2);
-    CHECK(Desc(0x47, SKILL_RaiseSkeleton, 4) == 3);
-    CHECK(Desc(0x47, SKILL_RaiseSkeleton, 10) == 5);
-    CHECK(Desc(0x37, SKILL_RaiseSkeleton, 3) == 0);
-    CHECK(Desc(0x37, SKILL_RaiseSkeleton, 5) == 100);
+    CHECK(Desc(0x47, SKILL_RAISESKELETON, 2) == 2);
+    CHECK(Desc(0x47, SKILL_RAISESKELETON, 4) == 3);
+    CHECK(Desc(0x47, SKILL_RAISESKELETON, 10) == 5);
+    CHECK(Desc(0x37, SKILL_RAISESKELETON, 3) == 0);
+    CHECK(Desc(0x37, SKILL_RAISESKELETON, 5) == 100);
     // Inferno (41): Param1 20, Param2 3, aurarangecalc ln12/4-2.
     CHECK(Desc(0x3b, SKILL_Inferno, 1) == 20 / 4 - 2);
     CHECK(Desc(0x3b, SKILL_Inferno, 5) == (20 + 4 * 3) / 4 - 2);
@@ -306,9 +306,9 @@ TEST_CASE("d2common: Inferno needs its start mana, Fire Bolt can be paid in bloo
     CHECK(SK::CanUseSkill(pUnit, pInferno) == 1);
     SE::SetUnitStat(pUnit, UNITSTAT_mana, 1000, 0);
     CHECK(SK::CanUseSkill(pUnit, pInferno) == 1);    // a frame's worth, not the start mana
-    IS::SetState(pUnit, STATE_inferno, 1);           // already burning: no start cost
+    IS::SetState(pUnit, UNIT_STATE_INFERNO, 1);           // already burning: no start cost
     CHECK(SK::CanUseSkill(pUnit, pInferno) == 0);
-    IS::SetState(pUnit, STATE_inferno, 0);
+    IS::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     SE::SetUnitStat(pUnit, UNITSTAT_mana, 1536, 0);
     CHECK(SK::CanUseSkill(pUnit, pInferno) == 0);
     // Blood mana (states.txt 114): Fire Bolt's 640 comes out of life instead.
@@ -316,11 +316,11 @@ TEST_CASE("d2common: Inferno needs its start mana, Fire Bolt can be paid in bloo
     SE::SetUnitStat(pUnit, UNITSTAT_mana, 0, 0);
     SE::SetUnitStat(pUnit, UNITSTAT_hitpoints, 640, 0);
     CHECK(SK::CanUseSkill(pUnit, pBolt) == 1);
-    IS::SetState(pUnit, STATE_blood_mana, 1);
+    IS::SetState(pUnit, UNIT_STATE_BLOOD_MANA, 1);
     CHECK(SK::CanUseSkill(pUnit, pBolt) == 0);
     SE::SetUnitStat(pUnit, UNITSTAT_hitpoints, 639, 0);
     CHECK(SK::CanUseSkill(pUnit, pBolt) == 1);
-    IS::SetState(pUnit, STATE_blood_mana, 0);
+    IS::SetState(pUnit, UNIT_STATE_BLOOD_MANA, 0);
     D2cFreeUnit(pUnit);
 }
 
@@ -333,14 +333,14 @@ TEST_CASE("d2common: Feral Rage and Hunger need a shape and one of their states"
     D2SkillStrc * pHunger = Learn(pUnit, SKILL_Hunger, 1);
     CHECK(SK::CanUseSkill(pUnit, pRage) == 4);
     CHECK(SK::CanUseSkill(pUnit, pHunger) == 4);
-    IS::SetState(pUnit, STATE_bear, 1);
+    IS::SetState(pUnit, UNIT_STATE_BEAR, 1);
     CHECK(SK::CanUseSkill(pUnit, pRage) == 4);
     CHECK(SK::CanUseSkill(pUnit, pHunger) == 0);
-    IS::SetState(pUnit, STATE_bear, 0);
-    IS::SetState(pUnit, STATE_wolf, 1);
+    IS::SetState(pUnit, UNIT_STATE_BEAR, 0);
+    IS::SetState(pUnit, UNIT_STATE_WOLF, 1);
     CHECK(SK::CanUseSkill(pUnit, pRage) == 0);
     CHECK(SK::CanUseSkill(pUnit, pHunger) == 0);
-    IS::SetState(pUnit, STATE_wolf, 0);
+    IS::SetState(pUnit, UNIT_STATE_WOLF, 0);
     D2cFreeUnit(pUnit);
 }
 
@@ -368,7 +368,7 @@ TEST_CASE("d2common: a player's sequence comes from skills.txt seqnum, a monster
     // skills.txt seqnum: Inferno 6, Whirlwind 10, Dragon Talon 19, Fire Bolt none.
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     CHECK(SK::GetSequenceId(pUnit, Learn(pUnit, SKILL_Inferno, 1)) == 6);
-    CHECK(SK::GetSequenceId(pUnit, Learn(pUnit, SKILL_Whirlwind, 1)) == 10);
+    CHECK(SK::GetSequenceId(pUnit, Learn(pUnit, SKILL_WHIRLWIND, 1)) == 10);
     CHECK(SK::GetSequenceId(pUnit, Learn(pUnit, SKILL_DragonTalon, 1)) == 19);
     CHECK(SK::GetSequenceId(pUnit, Learn(pUnit, SKILL_FireBolt, 1)) == 0);
     CHECK(SK::GetSequenceId(nullptr, SK::GetSkillByEnum(pUnit, SKILL_FireBolt)) == 0);
@@ -389,13 +389,13 @@ TEST_CASE("d2common: InitSkillSequence seeds from the unit and steps by 7") {
     // the same seed adds 7. The unit seed becomes (low = par2, high = 666).
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     pUnit->dwId = 5;
-    D2SkillStrc * pSkill = Learn(pUnit, SKILL_Whirlwind, 1);
-    SK::InitSkillSequence(pUnit, 1, SKILL_Whirlwind);
+    D2SkillStrc * pSkill = Learn(pUnit, SKILL_WHIRLWIND, 1);
+    SK::InitSkillSequence(pUnit, 1, SKILL_WHIRLWIND);
     CHECK(pSkill->nPar1 == 5);
     CHECK(pSkill->nPar2 == 5);
     CHECK(pUnit->sSeed.nSeedLow == 5);
     CHECK(pUnit->sSeed.nSeedHigh == 666);
-    SK::InitSkillSequence(pUnit, 1, SKILL_Whirlwind);
+    SK::InitSkillSequence(pUnit, 1, SKILL_WHIRLWIND);
     CHECK(pSkill->nPar1 == 5);
     CHECK(pSkill->nPar2 == 12);
     CHECK(pUnit->sSeed.nSeedLow == 12);
@@ -403,7 +403,7 @@ TEST_CASE("d2common: InitSkillSequence seeds from the unit and steps by 7") {
     D2cTestUnit * t = D2cTestUnitOf(pUnit);
     t->dyn.tTargetCoord.nX = 10;
     t->dyn.tTargetCoord.nY = 20;
-    SK::InitSkillSequence(pUnit, 0, SKILL_Whirlwind);
+    SK::InitSkillSequence(pUnit, 0, SKILL_WHIRLWIND);
     CHECK(pSkill->nPar1 == 70);
     CHECK(pSkill->nPar2 == 70);
     D2cFreeUnit(pUnit);
@@ -443,17 +443,17 @@ TEST_CASE("d2common: shapeshift states give the unit another type and class for 
     CHECK(eType == UNIT_PLAYER);   // no transform state: untouched
     CHECK(nClass == kDruid);
     CHECK(nMode == 3);
-    IS::SetState(pUnit, STATE_wolf, 1);   // states.txt transform 1: sets eUnitFlagsEx bit 3
+    IS::SetState(pUnit, UNIT_STATE_WOLF, 1);   // states.txt transform 1: sets eUnitFlagsEx bit 3
     CHECK((pUnit->eUnitFlagsEx & 0x8) != 0);
     SK::GetStateTransformGfx(pUnit, &eType, &nClass, &nMode, nullptr, 0);
     CHECK(eType == UNIT_MONSTER);
     CHECK(nClass == 430);
     CHECK(nMode == 15);            // RN, which the werewolf has
-    IS::SetState(pUnit, STATE_wolf, 0);
+    IS::SetState(pUnit, UNIT_STATE_WOLF, 0);
     D2cFreeUnit(pUnit);
 
     UNIT * pMon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
-    IS::SetState(pMon, STATE_shadowwarrior, 1);
+    IS::SetState(pMon, UNIT_STATE_SHADOWWARRIOR, 1);
     eType = UNIT_MONSTER;
     nClass = 0;
     nMode = 3;   // monster GH -> player GH (4)
@@ -464,7 +464,7 @@ TEST_CASE("d2common: shapeshift states give the unit another type and class for 
     nMode = 4;   // monster A1 as class 6 is the assassin's 12 (KK)
     SK::GetStateTransformGfx(pMon, &eType, &nClass, &nMode, nullptr, 0);
     CHECK(nMode == 12);
-    IS::SetState(pMon, STATE_shadowwarrior, 0);
+    IS::SetState(pMon, UNIT_STATE_SHADOWWARRIOR, 0);
     D2cFreeUnit(pMon);
 }
 

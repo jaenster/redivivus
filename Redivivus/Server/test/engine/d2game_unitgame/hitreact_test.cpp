@@ -136,13 +136,13 @@ TEST_CASE("unitgame: a lethal result kills the monster and an uninterruptable on
     {
         Pair t(0xd006);
         REQUIRE(t.Ok());
-        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, STATE_uninterruptable, 1);
+        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, UNIT_STATE_UNINTERRUPTABLE, 1);
         D2DamageStrc d = Hit(1 | 2, 0x100);
         Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
         CHECK(Mode(t.pVictim) != eD2MonsterAnimMode_ns::Death);
-        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(t.pVictim, STATE_death_delay) != 0);
-        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, STATE_uninterruptable, 0);
-        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, STATE_death_delay, 0);
+        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(t.pVictim, UNIT_STATE_DEATH_DELAY) != 0);
+        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, UNIT_STATE_UNINTERRUPTABLE, 0);
+        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, UNIT_STATE_DEATH_DELAY, 0);
     }
 }
 

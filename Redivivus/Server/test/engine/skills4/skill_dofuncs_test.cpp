@@ -115,13 +115,13 @@ TEST_CASE("skills4: the perpendicular missile line fires calc1 missiles across t
         CHECK(D2Common::Units::Missile::GetTotalFrames(p) == EngineTest::MissilesRow(kJavelin)->Range + EngineTest::MissilesRow(kJavelin)->LevRange);
         CHECK(D2Common::Units::Missile::GetLevel(p) == 1);
     }
-    // With STATE_inferno on the caster the frame is set to 8 and the frame count to 0x600.
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
+    // With UNIT_STATE_INFERNO on the caster the frame is set to 8 and the frame count to 0x600.
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 1);
     tBefore = d2game_units::AllUnits();
     CHECK(EMon::SrvDoFuncFirePerpendicularMissileLine(Game(), pUnit, (eD2Skills)kMosquito, 1) == 1);
     CHECK(NewMissiles(tBefore, kJavelin).size() == 4);
     CHECK(pUnit->nFrameCount == 0x600);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     Uncast(pUnit, aBefore);
     tPlayer.Reset();
 }
@@ -293,25 +293,25 @@ TEST_CASE("skills4: the curse and stun expiry callbacks take the state off unles
     REQUIRE(pMonster != nullptr);
     // OnCurseExpire (0x005c3370): the curse's events go, the monster's AI is re-picked and
     // DefaultExpireFunc clears the state.
-    D2StatListExStrc * pCurse = AddStateList(pMonster, STATE_terror);
+    D2StatListExStrc * pCurse = AddStateList(pMonster, UNIT_STATE_TERROR);
     REQUIRE(pCurse != nullptr);
-    REQUIRE(HasState(pMonster, STATE_terror));
-    D2Game::SKILLS::SkillNec::OnCurseExpire(pMonster, STATE_terror, pCurse);
-    CHECK_FALSE(HasState(pMonster, STATE_terror));
+    REQUIRE(HasState(pMonster, UNIT_STATE_TERROR));
+    D2Game::SKILLS::SkillNec::OnCurseExpire(pMonster, UNIT_STATE_TERROR, pCurse);
+    CHECK_FALSE(HasState(pMonster, UNIT_STATE_TERROR));
     CHECK_FALSE(UnitIsDead(pMonster));
     // On a player only the state goes.
-    D2StatListExStrc * pPlayerCurse = AddStateList(pUnit, STATE_terror);
+    D2StatListExStrc * pPlayerCurse = AddStateList(pUnit, UNIT_STATE_TERROR);
     REQUIRE(pPlayerCurse != nullptr);
-    D2Game::SKILLS::SkillNec::OnCurseExpire(pUnit, STATE_terror, pPlayerCurse);
-    CHECK_FALSE(HasState(pUnit, STATE_terror));
+    D2Game::SKILLS::SkillNec::OnCurseExpire(pUnit, UNIT_STATE_TERROR, pPlayerCurse);
+    CHECK_FALSE(HasState(pUnit, UNIT_STATE_TERROR));
     // StunExpireAndRestoreAi (0x00570530): an uninterruptable unit keeps the stun.
-    D2StatListExStrc * pStun = AddStateList(pMonster, STATE_stunned);
+    D2StatListExStrc * pStun = AddStateList(pMonster, UNIT_STATE_STUNNED);
     REQUIRE(pStun != nullptr);
-    D2Common::DATATBLS::ItemStats::SetState(pMonster, STATE_uninterruptable, 1);
-    SkSrv::StunExpireAndRestoreAi(pMonster, STATE_stunned, pStun);
-    CHECK(HasState(pMonster, STATE_stunned));
-    D2Common::DATATBLS::ItemStats::SetState(pMonster, STATE_uninterruptable, 0);
-    SkSrv::StunExpireAndRestoreAi(pMonster, STATE_stunned, pStun);
-    CHECK_FALSE(HasState(pMonster, STATE_stunned));
+    D2Common::DATATBLS::ItemStats::SetState(pMonster, UNIT_STATE_UNINTERRUPTABLE, 1);
+    SkSrv::StunExpireAndRestoreAi(pMonster, UNIT_STATE_STUNNED, pStun);
+    CHECK(HasState(pMonster, UNIT_STATE_STUNNED));
+    D2Common::DATATBLS::ItemStats::SetState(pMonster, UNIT_STATE_UNINTERRUPTABLE, 0);
+    SkSrv::StunExpireAndRestoreAi(pMonster, UNIT_STATE_STUNNED, pStun);
+    CHECK_FALSE(HasState(pMonster, UNIT_STATE_STUNNED));
     tPlayer.Reset();
 }

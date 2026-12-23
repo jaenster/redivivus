@@ -279,7 +279,7 @@ TEST_CASE("npc2: a sold magic weapon goes on the vendor's shelf at full durabili
 
 TEST_CASE("npc2: ethereal and personalized items sell without a resale copy") {
     ITEMS_TEST_REQUIRE_TOWN();
-    for (eD2ItemFlag eFlag : {ITEMFLAG_ETHEREAL, ITEMFLAG_PLAYERNAME}) {
+    for (eD2ItemFlag eFlag : {ITEM_FLAG_ETHEREAL, ITEM_FLAG_PLAYERNAME}) {
         INFO("flag " << (uint32_t)eFlag);
         Hero tHero(0, "npc2eth");
         Prepare(tHero, 1000);
@@ -324,7 +324,7 @@ TEST_CASE("npc2: selling from the cursor and from the body") {
 
     // Mode 1, worn: the cap leaves its body location and is paid for.
     tNpc.Close(tHero.pPlayer);
-    UNIT * pCap = WearItem(tHero.pPlayer, "cap", BODYLOC_HEAD);
+    UNIT * pCap = WearItem(tHero.pPlayer, "cap", INVBODYLOC_HEAD);
     REQUIRE(pCap != nullptr);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);

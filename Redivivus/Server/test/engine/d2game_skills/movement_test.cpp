@@ -126,7 +126,7 @@ TEST_CASE("skills: the charging skills cross the distance and end beside their t
             UNIT * pTarget = SpawnNear(pUnit, 0, kAway * aDirs[nTry][0], kAway * aDirs[nTry][1]);
             REQUIRE(pTarget != nullptr);
             Toughen(pTarget);
-            SkSrv::ApplyStunState(Game(), pUnit, pTarget, STATE_stunned);
+            SkSrv::ApplyStunState(Game(), pUnit, pTarget, UNIT_STATE_STUNNED);
             const int nStart = Distance(X(pUnit), Y(pUnit), X(pTarget), Y(pTarget));
             if (nStart < 4) {
                 tRun.FreeAdded();
@@ -188,7 +188,7 @@ TEST_CASE("skills: Whirlwind and Teleport take the player to the point") {
                 UNIT * p = SpawnNear(pUnit, 0, d, 1);
                 if (p) {
                     Toughen(p);
-                    SkSrv::ApplyStunState(Game(), pUnit, p, STATE_stunned);
+                    SkSrv::ApplyStunState(Game(), pUnit, p, UNIT_STATE_STUNNED);
                     aCrowd.push_back(p);
                 }
             }

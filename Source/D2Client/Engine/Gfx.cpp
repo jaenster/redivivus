@@ -1250,7 +1250,7 @@ uint32_t __fastcall DrawItemGfx(::UNIT * pUnit, int32_t nX, int32_t nY) {
     int32_t nDC6Height = 0;
     int32_t nSavedX = nX;
     eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
-    if (eItemType == ITEMTYPE_Gold) {
+    if (eItemType == ITEMTYPE_GOLD) {
       nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       if (nGoldAmount >= 100) {
         if (nGoldAmount < 500) {
@@ -1275,7 +1275,7 @@ uint32_t __fastcall DrawItemGfx(::UNIT * pUnit, int32_t nX, int32_t nY) {
 
     D2GamePalShiftGreenBloodStrc* pPalette = (D2GamePalShiftGreenBloodStrc*)D2Common::ITEMS::Items::GetItemColor(nullptr, pUnit, &byColorOut, 1);
     DRAWMODE eDrawMode = DRAW_SOLID;
-    BOOL bEthereal = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0xac2, ".\\ENGINE\\Gfx.cpp");
+    BOOL bEthereal = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_ETHEREAL, 0xac2, ".\\ENGINE\\Gfx.cpp");
     if (bEthereal) {
       eDrawMode = DRAW_TRANSPARENT;
     }
@@ -2667,7 +2667,7 @@ static BOOL __stdcall sDrawUnitComponents(int32_t nWorldX, uint32_t nLightColor,
         }
       } else if (nComponent == 0xe) {
         ::UNIT* pAttached = UNIT::CUnit::MissileGetOwnerUnit(pUnit);
-        if (pAttached && (UnitGetType(pAttached) == UNIT_MISSILE || D2Common::DATATBLS::ItemStats::StatsGetState(pAttached, STATE_attached))) {
+        if (pAttached && (UnitGetType(pAttached) == UNIT_MISSILE || D2Common::DATATBLS::ItemStats::StatsGetState(pAttached, UNIT_STATE_ATTACHED))) {
           GAME::Wall2::DrawWorldUnit(pAttached, nLightColor, 1);
         }
         continue;
@@ -2740,7 +2740,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_5(::UNIT * p) {
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 0006530e
 BOOL __fastcall DrawUnitShadow(::UNIT * pUnit) {
-    if (FlagBit_D2UnitStrc_eUnitFlags_5(pUnit) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis)) {
+    if (FlagBit_D2UnitStrc_eUnitFlags_5(pUnit) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INVIS)) {
       return 0;
     }
 
@@ -2803,7 +2803,7 @@ BOOL __fastcall DrawUnitShadow(::UNIT * pUnit) {
 // Draw shadow sprite layers for a unit. Skips hidden/dead units. Handles perspective view toggling for player unit. Returns 1 if shadow was drawn, 0 if skipped or off-screen.
 // @sourcefile .\ENGINE\Gfx.cpp
 int32_t __fastcall DrawUnitShadows(::UNIT * pUnit) {
-    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_DRAWSHADOW) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis)) {
+    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_DRAWSHADOW) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INVIS)) {
       return 0;
     }
 
@@ -3165,7 +3165,7 @@ BOOL __fastcall DrawWorldUnit1(::UNIT * pUnit, uint32_t nGamma, int32_t nX, int3
     }
 
     uint32_t nCelDirection = nDirection;
-    if (eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Gold) {
+    if (eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_GOLD) {
       const uint32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       if (nGold < 100) {
         nCelDirection = 0;

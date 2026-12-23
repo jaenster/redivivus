@@ -75,7 +75,7 @@ int Risk(UNIT * pBaal, UNIT * pTarget, const Anchor & a) {
                 (StatOf(pTarget, UNITSTAT_damageresist) + StatOf(pTarget, UNITSTAT_magicresist) * 2) * 4 + StatOf(pTarget, UNITSTAT_fireresist)) / 0xf;
     const int nDam = ((StatOf(pTarget, UNITSTAT_poisonmaxdam) >> 8) + StatOf(pTarget, UNITSTAT_coldmaxdam) + StatOf(pTarget, UNITSTAT_magicmaxdam) +
                       StatOf(pTarget, UNITSTAT_lightmaxdam) + StatOf(pTarget, UNITSTAT_firemaxdam) + StatOf(pTarget, UNITSTAT_maxdamage)) / 2;
-    const int nCold = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_cold) ? 100 : 0;
+    const int nCold = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_COLD) ? 100 : 0;
     const int nLife = D2Common::Units::GetCurrentLifePercentage(pTarget) < 0x14 ? 100 : 0;
     uint32_t nLeft = 0;
     uint32_t nRight = 0;
@@ -240,7 +240,7 @@ int Evaluate(::SGAMEDATA * pGame, UNIT * pBaal, D2AiGeneralStrc * pAi, const Cho
             w[10] = 200;
         }
         w[1] += 100 - nBaalLife;
-        if (D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_cold)) {
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_COLD)) {
             w[8] = 0;
             w[0xd] = 0;
             w[0xb] = 0;
@@ -589,7 +589,7 @@ TEST_CASE("quests: Baal AI the think in melee reach weighs a wounded and chilled
     // under a third of life: weight 10 (Attack2) becomes 200; chilled: 8, 11 and 13 drop to 0
     UNIT * pPl = f.Player();
     Stats::SetUnitStat(pPl, UNITSTAT_hitpoints, Stats::GetMaxLifeFromUnit(pPl) / 10, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pPl, STATE_cold, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pPl, UNIT_STATE_COLD, 1);
     t = RunThinks(f, s, 0x56000, 20);
     CHECK(t.nMisfits == 0);
     CHECK_FALSE(t.aSeen[8]);
@@ -612,7 +612,7 @@ TEST_CASE("quests: Baal AI the think in melee reach weighs a wounded and chilled
     t = RunThinks(f, s, 0x57100, 8);
     CHECK(t.nMisfits == 0);
     Stats::SetUnitStat(pPl, UNITSTAT_maxdamage, nMaxDam, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pPl, STATE_cold, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pPl, UNIT_STATE_COLD, 0);
     MakeSturdy(pPl);
 }
 

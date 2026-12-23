@@ -141,7 +141,7 @@ TEST_CASE("d2common: an ancient statue wakes an ancient barbarian below itself a
         UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, kAncientStatue1 + nChain);
         D2cTestUnitOf(pUnit)->dyn.Coords.tFixed.x = (70 << 16) | 0x8000;
         D2cTestUnitOf(pUnit)->dyn.Coords.tFixed.y = (80 << 16) | 0x8000;
-        REQUIRE_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis));
+        REQUIRE_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INVIS));
         const Spawn s = SpawnOf(pUnit);
         CAPTURE(nChain);
         // ancientstatue1..3 wake ancientbarb1..3.
@@ -149,7 +149,7 @@ TEST_CASE("d2common: an ancient statue wakes an ancient barbarian below itself a
         CHECK(s.nX == 70u);
         CHECK(s.nY == 82u);
         CHECK(s.eMode == eD2MonsterAnimMode_ns::Neutral);
-        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis));
+        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INVIS));
         D2cFreeUnit(pUnit);
     }
 }

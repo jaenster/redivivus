@@ -183,7 +183,7 @@ void __stdcall InputUseItemClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    if (!(D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x210, ".\\UI\\UseItem.cpp")
+    if (!(D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0x210, ".\\UI\\UseItem.cpp")
         && (nHoradricCubeUIState == 1
             ? (npcmenu::GetInteractedUnitClassId() == 0x9a && D2Common::ITEMS::Items::IsValidImbumeItem(pItem))
               || (npcmenu::GetInteractedUnitClassId() == 0x1ff && D2Common::ITEMS::Items::CheckIfItemCanHaveSockets(pItem))

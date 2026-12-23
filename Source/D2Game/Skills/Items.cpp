@@ -109,7 +109,7 @@ void __stdcall RollStaffModSkills(::UNIT * pUnit, int32_t nItemLevel, int32_t nC
         nSkillLevel = 2;
       }
 
-      D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatList(pUnit, STATE_none, 0x40);
+      D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatList(pUnit, UNIT_STATE_NONE, 0x40);
       if (!pStatsEx) {
         pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(D2Common::Units::GetMemPool(pUnit), 0x40, 0, UNIT_ITEM, D2Common::Units::GetGUID(pUnit));
         D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
@@ -195,7 +195,7 @@ void __stdcall StaffModRollStaffModSkills(::UNIT * pUnit, int32_t nItemLevel, in
         }
       }
 
-      D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatList(pUnit, STATE_none, 0x40);
+      D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatList(pUnit, UNIT_STATE_NONE, 0x40);
       if (!pStatsEx) {
         pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(D2Common::Units::GetMemPool(pUnit), 0x40, 0, UNIT_ITEM, D2Common::Units::GetGUID(pUnit));
         D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
@@ -227,7 +227,7 @@ void __fastcall StaffMod(::UNIT * pUnit, D2ItemGenContextStrc * pItemData) {
       return;
     }
 
-    StaffModRollStaffModSkills(pUnit, eSkill, eFirstClassSkill, pItemData->nFlags & ITEMFLAG_REMOVED ? pItemData->nItemLevel : 0);
+    StaffModRollStaffModSkills(pUnit, eSkill, eFirstClassSkill, pItemData->nFlags & ITEM_FLAG_REMOVED ? pItemData->nItemLevel : 0);
 }
 
 // Rolls one magic affix for items with wItemVersion 0 (pre-1.08 legacy items): counts eligible rows and picks one uniformly with RollBetweenMinAndMax on the item seed. Called by the version dispatchers 0x005c18e0/0x005c1940 and the rare/prefix rollers.
@@ -927,7 +927,7 @@ static BOOL __stdcall sGenerateSetItem(D2ItemGenContextStrc * pItemGenContext, :
     }
 
     do {
-      if (((uint16_t)pSetItemTxt->version < 100 || (uint16_t)nItemVersion >= 100) && pSetItemTxt->lvl <= nItemLvl && nItemCode == pSetItemTxt->dwItemCode && (pSetItemTxt->set != 0x1d || (pItemGenContext->nFlags & ITEMFLAG_RELOAD) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD))) {
+      if (((uint16_t)pSetItemTxt->version < 100 || (uint16_t)nItemVersion >= 100) && pSetItemTxt->lvl <= nItemLvl && nItemCode == pSetItemTxt->dwItemCode && (pSetItemTxt->set != 0x1d || (pItemGenContext->nFlags & ITEM_FLAG_RECREATE) != ~(ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE))) {
         if (pItemGenContext->dwFileIndex > 0 && pItemGenContext->dwFileIndex - 1 == nSetItemIdx) {
           nForcedSetItemIdx = nSetItemIdx;
         }
@@ -971,7 +971,7 @@ static BOOL __stdcall sGenerateSetItem(D2ItemGenContextStrc * pItemGenContext, :
     }
 
     D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, nSetItemIdx);
-    D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0);
     D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(4, nullptr, pUnit, nullptr, 0, 0);
     return 1;
 }
@@ -1027,7 +1027,7 @@ BOOL __stdcall GenerateLegacySetItem(::UNIT * pItem) {
 
     if (nFileIndex != -1) {
       D2Common::ITEMS::Items::SetItemDataFileIndex(pItem, nFileIndex);
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0);
       D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(4, nullptr, pItem, nullptr, 0, 0);
       return 1;
     }
@@ -1170,7 +1170,7 @@ BOOL __fastcall ApplyCrudeQuality(::UNIT * pUnit, D2ItemGenContextStrc * pItemGe
       }
     }
 
-    nClassId = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon);
+    nClassId = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
     if (nClassId) {
       nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdamage, 0);
       nScaledStat = nStatValue * 0x4b / 100;
@@ -1284,7 +1284,7 @@ BOOL __fastcall ApplyCrudeQualityClassic(::UNIT * pUnit, D2ItemGenContextStrc * 
       }
     }
 
-    nClassId = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon);
+    nClassId = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
     if (nClassId) {
       nStatValue = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdamage, 0);
       nScaledStat = nStatValue * 0x4b / 100;

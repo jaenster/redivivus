@@ -120,7 +120,7 @@ static BOOL __stdcall sMissileDoSrvFuncHandler(::SGAMEDATA * pGame, ::UNIT * pUn
       return 0;
     }
     if (pMissileTxt->NextHit != '\0') {
-      eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_justhit);
+      eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, UNIT_STATE_JUSTHIT);
       if (eState) {
         return 0;
       }

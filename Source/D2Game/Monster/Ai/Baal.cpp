@@ -80,7 +80,7 @@ static int32_t __stdcall sRiskAssignmentBaal(::UNIT * pUnit, ::UNIT * pTarget, D
     int nMagicMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_magicmaxdam, 0);
     int nColdMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldmaxdam, 0);
     int nDamScore = ((D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_poisonmaxdam, 0) >> 8) + nColdMaxDam + nMagicMaxDam + nLightMaxDam + nFireMaxDam + nTotalMaxDam) / 2;
-    int nColdScore = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_cold) ? 100 : 0;
+    int nColdScore = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_COLD) ? 100 : 0;
     int nLifeScore = D2Common::Units::GetCurrentLifePercentage(pTarget) < 0x14 ? 100 : 0;
     int nLeftSkillLevel = 0;
     int nRightSkillLevel = 0;
@@ -339,7 +339,7 @@ static int32_t __stdcall sCloneChooseAction(::SGAMEDATA * pGame, ::UNIT * pUnit,
     }
 
     anWeights[1] += 100 - D2Common::Units::GetCurrentLifePercentage(pUnit2);
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_cold)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_COLD)) {
       anWeights[8] = 0;
       anWeights[0xd] = 0;
       anWeights[0xb] = 0;
@@ -806,9 +806,9 @@ void __fastcall ResetInfernoAndReattach(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
       nAnchorY = pInfernoCommand->nCmdArg[2];
     }
 
-    BOOL currentInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL currentInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (currentInfernoState) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     }
 
     AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->ptAi, pSavedAiGeneral->nFunctionId);
@@ -871,7 +871,7 @@ void __fastcall ThinkBaalCrab(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     RestartAiThink(pGameCopy, pUnit, 0x19);
 }
 
-// Spawns one of Baal's three tentacle monster variants (classIds 0x2DB/0x2DC/0x2DD) adjacent to Baal. Uses unit RNG bit 0 to pick variant index; finds a free non-monster-blocked tile via GetFreeCoordinatesWithNeighboorRooms within size-2 radius of Baal's position. Spawned tentacle gets UNITFLAG_NOXP and STATE_uberminion.
+// Spawns one of Baal's three tentacle monster variants (classIds 0x2DB/0x2DC/0x2DD) adjacent to Baal. Uses unit RNG bit 0 to pick variant index; finds a free non-monster-blocked tile via GetFreeCoordinatesWithNeighboorRooms within size-2 radius of Baal's position. Spawned tentacle gets UNITFLAG_NOXP and UNIT_STATE_UBERMINION.
 void __fastcall SpawnTentacle(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     uint32_t aTentacleClassIds[3];
     eD2MonsterAnimMode aeAnimModes[3];
@@ -923,7 +923,7 @@ void __fastcall SpawnTentacle(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 
     pTentacle->eUnitFlags |= UNITFLAG_NOXP;
-    D2Common::DATATBLS::ItemStats::SetState(pTentacle, STATE_uberminion, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pTentacle, UNIT_STATE_UBERMINION, 1);
 }
 
 #if D2_TARGET_SERVER

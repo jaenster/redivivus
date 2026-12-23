@@ -93,8 +93,8 @@ TEST_CASE("d2common: AllocStatList records owner, flags and timeout") {
     CHECK(p->nFlags == 0x40);
     CHECK(SE::GetStatCountFromStatList(pEx) == 0);
     CHECK(SE::GetState(pEx) == 0);
-    SE::SetState(pEx, STATE_might);
-    CHECK(SE::GetState(pEx) == STATE_might);
+    SE::SetState(pEx, UNIT_STATE_MIGHT);
+    CHECK(SE::GetState(pEx) == UNIT_STATE_MIGHT);
     SE::SetSkillId(pEx, 98);
     SE::SetSkillLevel(pEx, 7);
     CHECK(SE::GetSkillId(pEx) == 98);
@@ -123,7 +123,7 @@ TEST_CASE("d2common: null stat lists answer the documented defaults") {
     CHECK(SE::GetStatValueByIndex(nullptr, 0) == 0);
     CHECK(SE::CopyStatsToBuffer(nullptr, nullptr, 4) == 0);
     CHECK(SE::SetStatValue(nullptr, UNITSTAT_strength, 5, 0) == 0);
-    CHECK(SE::GetStatListByState(nullptr, STATE_might) == nullptr);
+    CHECK(SE::GetStatListByState(nullptr, UNIT_STATE_MIGHT) == nullptr);
     CHECK(SE::GetStatListByFlags(nullptr, 1) == nullptr);
     CHECK(SE::FindStatListWithFlags(nullptr, 1) == nullptr);
     CHECK(SE::GetUnitTotalStats(nullptr) == 0);
@@ -139,7 +139,7 @@ TEST_CASE("d2common: null stat lists answer the documented defaults") {
     SE::AddStatValue(nullptr, UNITSTAT_strength, 3, 0);
     SE::RemoveAllStats(nullptr);
     SE::MergeBaseStats(nullptr, nullptr);
-    SE::SetState(nullptr, STATE_might);
+    SE::SetState(nullptr, UNIT_STATE_MIGHT);
     SE::SetTimeoutWithFlag(nullptr, 5);
     SE::FreeStatList(nullptr);
 }
@@ -283,8 +283,8 @@ TEST_CASE("d2common: list lookups by flags and the sibling chain") {
     CHECK(SE::FindStatListWithFlags(pA, 0x1) == nullptr);
     CHECK(SE::FindStatListWithFlags(pA, 0x40) == pB);
     // A plain list has no state chain.
-    pB->sStatList.eState = STATE_might;
-    CHECK(SE::GetStatListByState(pA, STATE_might) == nullptr);
+    pB->sStatList.eState = UNIT_STATE_MIGHT;
+    CHECK(SE::GetStatListByState(pA, UNIT_STATE_MIGHT) == nullptr);
     CHECK(SE::GetStatListByState(pA, 0) == nullptr);
     pA->sStatList.pPrevLink = nullptr;
     pB->sStatList.pPrevLink = nullptr;
@@ -569,7 +569,7 @@ TEST_CASE("d2common: a child list adds into the root and is taken back on detach
     D2StatListExStrc * pChild = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_MONSTER, 1);
     SE::SetStatValue(pChild, UNITSTAT_strength, 5, 0);
     SE::SetStatValue(pChild, UNITSTAT_mindamage, 7, 0);
-    SE::SetState(pChild, STATE_might);
+    SE::SetState(pChild, UNIT_STATE_MIGHT);
     SE::AttachStatListToUnit(pUnit, pChild, 1);
     CHECK(pChild->sStatList.pParent == pUnit->pStatsEx);
     CHECK(pUnit->pStatsEx->pActiveHead == pChild);
@@ -579,11 +579,11 @@ TEST_CASE("d2common: a child list adds into the root and is taken back on detach
     // Base changes in the child follow into the root.
     SE::AddStatValue(pChild, UNITSTAT_strength, 3, 0);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 18);
-    CHECK(SE::GetStatsByState(pUnit, STATE_might) == pChild);
-    CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_might, 0) == pChild);
-    CHECK(SE::GetStatList(pUnit, STATE_might, 0) == pChild);
-    CHECK(SE::GetStatList(pUnit, STATE_might, 0x80) == nullptr);
-    CHECK(SE::GetStatsByState(pUnit, STATE_amplifydamage) == nullptr);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_MIGHT) == pChild);
+    CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_MIGHT, 0) == pChild);
+    CHECK(SE::GetStatList(pUnit, UNIT_STATE_MIGHT, 0) == pChild);
+    CHECK(SE::GetStatList(pUnit, UNIT_STATE_MIGHT, 0x80) == nullptr);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_AMPLIFYDAMAGE) == nullptr);
     // Attaching a list to itself (a cycle) is refused.
     SE::AttachStatListToUnit(pUnit, pUnit->pStatsEx, 1);
     CHECK(pUnit->pStatsEx->sStatList.pParent == nullptr);
@@ -591,7 +591,7 @@ TEST_CASE("d2common: a child list adds into the root and is taken back on detach
     gExpireCalls = 0;
     SE::RemoveAndRecalc(pUnit, pChild);
     CHECK(gExpireCalls == 1);
-    CHECK(gExpireState == STATE_might);
+    CHECK(gExpireState == UNIT_STATE_MIGHT);
     CHECK(pChild->sStatList.pParent == nullptr);
     CHECK(pUnit->pStatsEx->pActiveHead == nullptr);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 10);
@@ -655,29 +655,29 @@ TEST_CASE("d2common: timed child lists expire by countdown or by frame") {
     UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     D2StatListExStrc * pA = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_MONSTER, 1);
     SE::SetStatValue(pA, UNITSTAT_strength, 4, 0);
-    SE::SetState(pA, STATE_might);
+    SE::SetState(pA, UNIT_STATE_MIGHT);
     SE::SetTimeoutWithFlag(pA, 2);
     SE::AttachStatListToUnit(pUnit, pA, 1);
     D2StatListExStrc * pB = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_MONSTER, 1);
     SE::SetStatValue(pB, UNITSTAT_level, 3, 0);
-    SE::SetState(pB, STATE_amplifydamage);
+    SE::SetState(pB, UNIT_STATE_AMPLIFYDAMAGE);
     SE::SetTimeoutWithFlag(pB, 100);
     SE::AttachStatListToUnit(pUnit, pB, 1);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 4);
     // Frame 0 counts each timed list down by one.
     SE::RemoveStatListAfterTimeout(pUnit, 0);
-    CHECK(SE::GetStatsByState(pUnit, STATE_might) == pA);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_MIGHT) == pA);
     SE::RemoveStatListAfterTimeout(pUnit, 0);
-    CHECK(SE::GetStatsByState(pUnit, STATE_might) == nullptr);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_MIGHT) == nullptr);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 0);
     // pB, the head, was counted twice on the second call: after a list is freed the walk
     // restarts at the head (00196f83), so pB holds 100 - 3 = 97. A frame number frees lists
     // whose timeout is at or before it.
     CHECK(SE::GetExpireFrame(pB) == 97);
     SE::RemoveStatListAfterTimeout(pUnit, 96);
-    CHECK(SE::GetStatsByState(pUnit, STATE_amplifydamage) == pB);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_AMPLIFYDAMAGE) == pB);
     SE::RemoveStatListAfterTimeout(pUnit, 97);
-    CHECK(SE::GetStatsByState(pUnit, STATE_amplifydamage) == nullptr);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_AMPLIFYDAMAGE) == nullptr);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) == 0);
     D2cFreeUnit(pUnit);
 }
@@ -686,21 +686,21 @@ TEST_CASE("d2common: MarkUnitStatsChanged frees the lists flagged for removal") 
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     D2StatListExStrc * pKeep = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_MONSTER, 1);
-    SE::SetState(pKeep, STATE_amplifydamage);
+    SE::SetState(pKeep, UNIT_STATE_AMPLIFYDAMAGE);
     SE::SetStatValue(pKeep, UNITSTAT_level, 2, 0);
     SE::AttachStatListToUnit(pUnit, pKeep, 1);
     // Flag 4 on a child sets flag 2 on the root when attached.
     D2StatListExStrc * pDrop = (D2StatListExStrc *)SE::AllocStatList(nullptr, 4, 0, UNIT_MONSTER, 1);
-    SE::SetState(pDrop, STATE_might);
+    SE::SetState(pDrop, UNIT_STATE_MIGHT);
     SE::SetStatValue(pDrop, UNITSTAT_strength, 6, 0);
     SE::AttachStatListToUnit(pUnit, pDrop, 1);
-    IS::SetState(pUnit, STATE_might, 1);
+    IS::SetState(pUnit, UNIT_STATE_MIGHT, 1);
     CHECK((pUnit->pStatsEx->sStatList.nFlags & 2) == 2);
     SE::MarkUnitStatsChanged(pUnit);
     CHECK((pUnit->pStatsEx->sStatList.nFlags & 2) == 0);
-    CHECK(SE::GetStatsByState(pUnit, STATE_might) == nullptr);
-    CHECK(SE::GetStatsByState(pUnit, STATE_amplifydamage) == pKeep);
-    CHECK(IS::StatsGetState(pUnit, STATE_might) == 0);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_MIGHT) == nullptr);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_AMPLIFYDAMAGE) == pKeep);
+    CHECK(IS::StatsGetState(pUnit, UNIT_STATE_MIGHT) == 0);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 0);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) == 2);
     D2cFreeUnit(pUnit);
@@ -711,16 +711,16 @@ TEST_CASE("d2common: on death only states that stay on death keep their lists") 
     // states.txt: alignment (105) has plrstaydeath/monstaydeath, might (33) does not.
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
     D2StatListExStrc * pAlign = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_PLAYER, 1);
-    SE::SetState(pAlign, STATE_alignment);
+    SE::SetState(pAlign, UNIT_STATE_ALIGNMENT);
     SE::SetStatValue(pAlign, UNITSTAT_alignment, 1, 0);
     SE::AttachStatListToUnit(pUnit, pAlign, 1);
     D2StatListExStrc * pMight = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_PLAYER, 1);
-    SE::SetState(pMight, STATE_might);
+    SE::SetState(pMight, UNIT_STATE_MIGHT);
     SE::AttachStatListToUnit(pUnit, pMight, 1);
     CHECK(SE::StatsGetAlignment(pUnit) == 1);
     SE::RecalcAfterRemove(pUnit);
-    CHECK(SE::GetStatsByState(pUnit, STATE_might) == nullptr);
-    CHECK(SE::GetStatsByState(pUnit, STATE_alignment) == pAlign);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_MIGHT) == nullptr);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_ALIGNMENT) == pAlign);
     CHECK(SE::StatsGetAlignment(pUnit) == 1);
     D2cFreeUnit(pUnit);
     // Units past monsters are always alignment 2 (00196cac).
@@ -733,22 +733,22 @@ TEST_CASE("d2common: disabling a state list moves it to the inactive chain") {
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
     D2StatListExStrc * pList = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_MONSTER, 1);
-    SE::SetState(pList, STATE_might);
+    SE::SetState(pList, UNIT_STATE_MIGHT);
     SE::SetStatValue(pList, UNITSTAT_strength, 9, 0);
     SE::AttachStatListToUnit(pUnit, pList, 1);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 9);
-    CHECK(SE::ToggleStateDisabled(pUnit, STATE_might, 1) == 1);
-    CHECK(SE::ToggleStateDisabled(pUnit, STATE_might, 1) == 0);
+    CHECK(SE::ToggleStateDisabled(pUnit, UNIT_STATE_MIGHT, 1) == 1);
+    CHECK(SE::ToggleStateDisabled(pUnit, UNIT_STATE_MIGHT, 1) == 0);
     CHECK(pUnit->pStatsEx->pInactiveHead == pList);
     CHECK(pUnit->pStatsEx->pActiveHead == nullptr);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 0);
     // Still found by state, and by flags through the inactive chain (0x2000).
-    CHECK(SE::GetStatsByState(pUnit, STATE_might) == pList);
-    CHECK(SE::GetStatList(pUnit, STATE_might, 0x2000) == pList);
-    CHECK(SE::ToggleStateDisabled(pUnit, STATE_might, 0) == 1);
-    CHECK(SE::ToggleStateDisabled(pUnit, STATE_might, 0) == 0);
+    CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_MIGHT) == pList);
+    CHECK(SE::GetStatList(pUnit, UNIT_STATE_MIGHT, 0x2000) == pList);
+    CHECK(SE::ToggleStateDisabled(pUnit, UNIT_STATE_MIGHT, 0) == 1);
+    CHECK(SE::ToggleStateDisabled(pUnit, UNIT_STATE_MIGHT, 0) == 0);
     CHECK(SE::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) == 9);
-    CHECK(SE::ToggleStateDisabled(pUnit, STATE_amplifydamage, 1) == 0);
+    CHECK(SE::ToggleStateDisabled(pUnit, UNIT_STATE_AMPLIFYDAMAGE, 1) == 0);
     CHECK(SE::ToggleStateDisabled(pUnit, 0, 1) == 0);
     D2cFreeUnit(pUnit);
 }
@@ -778,18 +778,18 @@ TEST_CASE("d2common: the overlay list is emptied and the overlay flag toggles") 
 TEST_CASE("d2common: states.txt flag columns for known states") {
     ENGINE_TEST_REQUIRE_DATA();
     // might is an aura; amplifydamage is a curse and curable; neither the other way.
-    CHECK(IS::CheckStateFlagArray1(STATE_might) != 0);
-    CHECK(IS::CheckStateFlagArray1(STATE_amplifydamage) == 0);
-    CHECK(IS::CheckStateFlagArray11(STATE_amplifydamage) != 0);
-    CHECK(IS::CheckStateFlagArray11(STATE_might) == 0);
-    CHECK(IS::CheckStateFlagArray12(STATE_amplifydamage) != 0);
-    CHECK(IS::CheckStateFlagArray12(STATE_might) == 0);
+    CHECK(IS::CheckStateFlagArray1(UNIT_STATE_MIGHT) != 0);
+    CHECK(IS::CheckStateFlagArray1(UNIT_STATE_AMPLIFYDAMAGE) == 0);
+    CHECK(IS::CheckStateFlagArray11(UNIT_STATE_AMPLIFYDAMAGE) != 0);
+    CHECK(IS::CheckStateFlagArray11(UNIT_STATE_MIGHT) == 0);
+    CHECK(IS::CheckStateFlagArray12(UNIT_STATE_AMPLIFYDAMAGE) != 0);
+    CHECK(IS::CheckStateFlagArray12(UNIT_STATE_MIGHT) == 0);
     // freeze (1) makes monsters shatter and turns them blue.
     CHECK(IS::CheckStateFlagArray31(1) != 0);
-    CHECK(IS::CheckStateFlagArray31(STATE_might) == 0);
-    CHECK(IS::CheckStateFlagArray30(STATE_might) == 0);
-    CHECK(IS::CheckStateFlagArray4(STATE_might) == 0);
-    CHECK(IS::CheckStateFlagArray2(STATE_might) == 0);
+    CHECK(IS::CheckStateFlagArray31(UNIT_STATE_MIGHT) == 0);
+    CHECK(IS::CheckStateFlagArray30(UNIT_STATE_MIGHT) == 0);
+    CHECK(IS::CheckStateFlagArray4(UNIT_STATE_MIGHT) == 0);
+    CHECK(IS::CheckStateFlagArray2(UNIT_STATE_MIGHT) == 0);
     // Out of range ids answer 0.
     CHECK(IS::CheckStateFlagArray1((eD2States)-1) == 0);
     CHECK(IS::CheckStateFlagArray11((eD2States)5000) == 0);
@@ -804,24 +804,24 @@ TEST_CASE("d2common: states.txt flag columns for known states") {
     UNIT tMonster;
     memset(&tMonster, 0, sizeof(tMonster));
     tMonster.eType = UNIT_MONSTER;
-    CHECK(IS::StatesDoesStateStayOnDeath(&tPlayer, STATE_alignment) != 0);
-    CHECK(IS::StatesDoesStateStayOnDeath(&tMonster, STATE_alignment) != 0);
-    CHECK(IS::StatesDoesStateStayOnDeath(&tPlayer, STATE_might) == 0);
-    CHECK(IS::StatesDoesStateStayOnDeath(nullptr, STATE_might) == 0);
+    CHECK(IS::StatesDoesStateStayOnDeath(&tPlayer, UNIT_STATE_ALIGNMENT) != 0);
+    CHECK(IS::StatesDoesStateStayOnDeath(&tMonster, UNIT_STATE_ALIGNMENT) != 0);
+    CHECK(IS::StatesDoesStateStayOnDeath(&tPlayer, UNIT_STATE_MIGHT) == 0);
+    CHECK(IS::StatesDoesStateStayOnDeath(nullptr, UNIT_STATE_MIGHT) == 0);
     CHECK(IS::StatesDoesStateStayOnDeath(&tPlayer, -1) == 0);
 }
 
 TEST_CASE("d2common: setting and clearing a state bit on a unit") {
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1);
-    CHECK(IS::StatsGetState(pUnit, STATE_might) == 0);
-    IS::SetState(pUnit, STATE_might, 1);
-    CHECK(IS::StatsGetState(pUnit, STATE_might) != 0);
-    CHECK(SE::GetStateBitFlag(pUnit, STATE_might) != 0);
-    CHECK(IS::StatsGetState(pUnit, STATE_amplifydamage) == 0);
+    CHECK(IS::StatsGetState(pUnit, UNIT_STATE_MIGHT) == 0);
+    IS::SetState(pUnit, UNIT_STATE_MIGHT, 1);
+    CHECK(IS::StatsGetState(pUnit, UNIT_STATE_MIGHT) != 0);
+    CHECK(SE::GetStateBitFlag(pUnit, UNIT_STATE_MIGHT) != 0);
+    CHECK(IS::StatsGetState(pUnit, UNIT_STATE_AMPLIFYDAMAGE) == 0);
     // The changed-state half (after the 6 words of states) records the toggle.
     const int * pFlags = SE::GetStateFlags(pUnit);
-    CHECK((pFlags[6 + (STATE_might >> 5)] & (1 << (STATE_might & 31))) != 0);
+    CHECK((pFlags[6 + (UNIT_STATE_MIGHT >> 5)] & (1 << (UNIT_STATE_MIGHT & 31))) != 0);
     CHECK(IS::StatesHasAuraFlagState(pUnit) == 1);
     CHECK(IS::StatesHasDamBlueFlagState(pUnit) == 1);
     CHECK(IS::StatesHasRestrictFlagState(pUnit) == 0);
@@ -829,20 +829,20 @@ TEST_CASE("d2common: setting and clearing a state bit on a unit") {
     CHECK(IS::CheckUnitHasStateFlagIndex(pUnit, 0x28) == 0);
     CHECK(IS::CheckUnitHasStateFlagIndex(nullptr, 1) == 0);
     CHECK(IS::UnitGetStateListStateFlagsThunk(pUnit) == SE::GetStateFlags(pUnit));
-    IS::SetState(pUnit, STATE_might, 0);
-    CHECK(IS::StatsGetState(pUnit, STATE_might) == 0);
+    IS::SetState(pUnit, UNIT_STATE_MIGHT, 0);
+    CHECK(IS::StatsGetState(pUnit, UNIT_STATE_MIGHT) == 0);
     CHECK(IS::StatesHasAuraFlagState(pUnit) == 0);
     // Poison turns the life bar green; freeze shatters and is blue.
-    IS::SetState(pUnit, STATE_poison, 1);
+    IS::SetState(pUnit, UNIT_STATE_POISON, 1);
     CHECK(IS::StatesHasGreenFlagState(pUnit) == 1);
     IS::SetState(pUnit, 1, 1);
     CHECK(IS::StatesHasShatterFlagState(pUnit) == 1);
     CHECK(IS::StatesHasBlueFlagState(pUnit) == 1);
     // States of out-of-range ids and of unit types without states read 0.
     CHECK(IS::StatsGetState(pUnit, (eD2States)5000) == 0);
-    CHECK(IS::StatsGetState(nullptr, STATE_poison) == 0);
+    CHECK(IS::StatsGetState(nullptr, UNIT_STATE_POISON) == 0);
     UNIT * pItem = D2cNewUnit(UNIT_ITEM, 1, 2);
-    CHECK(IS::StatsGetState(pItem, STATE_poison) == 0);
+    CHECK(IS::StatsGetState(pItem, UNIT_STATE_POISON) == 0);
     D2cFreeUnit(pItem);
     D2cFreeUnit(pUnit);
 }
@@ -853,13 +853,13 @@ TEST_CASE("d2common: werewolf form marks the unit shapeshifted until cleared") {
     // UNITFLAGEX_ISSHAPESHIFTED; clearing the last disguise state clears it.
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
     CHECK(IS::UnitsIsShapeshifted(pUnit) == 0);
-    IS::SetState(pUnit, STATE_wolf, 1);
+    IS::SetState(pUnit, UNIT_STATE_WOLF, 1);
     CHECK(IS::UnitsIsShapeshifted(pUnit) == 1);
     CHECK(IS::StatesHasRestrictFlagState(pUnit) == 1);
-    IS::SetState(pUnit, STATE_bear, 1);
-    IS::SetState(pUnit, STATE_wolf, 0);
+    IS::SetState(pUnit, UNIT_STATE_BEAR, 1);
+    IS::SetState(pUnit, UNIT_STATE_WOLF, 0);
     CHECK(IS::UnitsIsShapeshifted(pUnit) == 1);  // bear still disguises
-    IS::SetState(pUnit, STATE_bear, 0);
+    IS::SetState(pUnit, UNIT_STATE_BEAR, 0);
     CHECK(IS::UnitsIsShapeshifted(pUnit) == 0);
     CHECK(IS::UnitsIsShapeshifted(nullptr) == 0);
     D2cFreeUnit(pUnit);
@@ -869,38 +869,38 @@ TEST_CASE("d2common: gfx state flags set, read, move and clear") {
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
     CHECK(IS::StatesHasAnyGfxFlag(pUnit) == 0);
-    IS::D2StatesTogglegfx(pUnit, STATE_might, 1);
-    CHECK(IS::GetStateGfxFlag(pUnit, STATE_might) != 0);
-    CHECK(IS::GetStateGfxFlag(pUnit, STATE_poison) == 0);
+    IS::D2StatesTogglegfx(pUnit, UNIT_STATE_MIGHT, 1);
+    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_MIGHT) != 0);
+    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_POISON) == 0);
     CHECK(IS::GetStateGfxFlag(pUnit, (eD2States)5000) == 0);
     CHECK(IS::StatesHasAnyGfxFlag(pUnit) == 1);
-    IS::D2StatesTogglegfx(pUnit, STATE_might, 0);
+    IS::D2StatesTogglegfx(pUnit, UNIT_STATE_MIGHT, 0);
     CHECK(IS::StatesHasAnyGfxFlag(pUnit) == 0);
-    IS::D2StatesTogglegfx(pUnit, STATE_poison, 1);
+    IS::D2StatesTogglegfx(pUnit, UNIT_STATE_POISON, 1);
     IS::StatesClearGfxFlags(pUnit);
     CHECK(IS::StatesHasAnyGfxFlag(pUnit) == 0);
     CHECK(IS::StatesAssertGetGfxFlags(pUnit) == SE::GetUnitGfxFlags(pUnit));
     // SetUnitState marks a toggled state in this same second half (pStateFlags[words + state / 32]),
     // so a state just set is also a gfx bit until cleared.
-    IS::SetState(pUnit, STATE_might, 1);
-    IS::SetState(pUnit, STATE_poison, 1);
-    CHECK(IS::GetStateGfxFlag(pUnit, STATE_poison) != 0);
+    IS::SetState(pUnit, UNIT_STATE_MIGHT, 1);
+    IS::SetState(pUnit, UNIT_STATE_POISON, 1);
+    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_POISON) != 0);
     IS::StatesClearGfxFlags(pUnit);
     // Moving a mask copies the masked active states into gfx and clears them.
     uint32_t aMask[6] = {0, 0, 0, 0, 0, 0};
-    aMask[STATE_might >> 5] |= 1u << (STATE_might & 31);
+    aMask[UNIT_STATE_MIGHT >> 5] |= 1u << (UNIT_STATE_MIGHT & 31);
     IS::StatesMoveToGfxFlags(pUnit, aMask);
-    CHECK(IS::StatsGetState(pUnit, STATE_might) == 0);
-    CHECK(IS::StatsGetState(pUnit, STATE_poison) != 0);
-    CHECK(IS::GetStateGfxFlag(pUnit, STATE_might) != 0);
+    CHECK(IS::StatsGetState(pUnit, UNIT_STATE_MIGHT) == 0);
+    CHECK(IS::StatsGetState(pUnit, UNIT_STATE_POISON) != 0);
+    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_MIGHT) != 0);
     // A player keeps only the states that stay on its death (plrstaydeath); the rest go to gfx.
-    IS::SetState(pUnit, STATE_alignment, 1);
+    IS::SetState(pUnit, UNIT_STATE_ALIGNMENT, 1);
     IS::StatesClearGfxFlags(pUnit);
     IS::StatesFilterStatesByContext(pUnit, 0);
-    CHECK(IS::StatsGetState(pUnit, STATE_alignment) != 0);
-    CHECK(IS::StatsGetState(pUnit, STATE_poison) == 0);
-    CHECK(IS::GetStateGfxFlag(pUnit, STATE_poison) != 0);
-    CHECK(IS::GetStateGfxFlag(pUnit, STATE_alignment) == 0);
+    CHECK(IS::StatsGetState(pUnit, UNIT_STATE_ALIGNMENT) != 0);
+    CHECK(IS::StatsGetState(pUnit, UNIT_STATE_POISON) == 0);
+    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_POISON) != 0);
+    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_ALIGNMENT) == 0);
     D2cFreeUnit(pUnit);
 }
 
@@ -942,9 +942,9 @@ TEST_CASE("d2common: each states.txt flag query reads its own column") {
     }
     CHECK(nTrue > 0);
     // pgsv states move to gfx.
-    IS::SetState(pUnit, STATE_might, 1);
+    IS::SetState(pUnit, UNIT_STATE_MIGHT, 1);
     IS::StatesClearGfxFlags(pUnit);
     IS::StatesMovePgsvToGfx(pUnit);
-    CHECK(IS::StatsGetState(pUnit, STATE_might) != 0);  // might is not pgsv
+    CHECK(IS::StatsGetState(pUnit, UNIT_STATE_MIGHT) != 0);  // might is not pgsv
     D2cFreeUnit(pUnit);
 }

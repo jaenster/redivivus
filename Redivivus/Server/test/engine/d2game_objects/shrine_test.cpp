@@ -143,13 +143,13 @@ TEST_CASE("d2game objects: booster shrines put their states.txt shrine state and
         eD2UnitStat eStat;
     };
     const Case aCases[] = {
-        {6, STATE_shrine_armor, UNITSTAT_skill_armor_percent},
-        {8, STATE_shrine_resist_fire, UNITSTAT_fireresist},
-        {9, STATE_shrine_resist_cold, UNITSTAT_coldresist},
-        {10, STATE_shrine_resist_lightning, UNITSTAT_lightresist},
-        {11, STATE_shrine_resist_poison, UNITSTAT_poisonresist},
-        {13, STATE_shrine_mana_regen, UNITSTAT_manarecoverybonus},
-        {15, STATE_shrine_experience, UNITSTAT_item_addexperience},
+        {6, UNIT_STATE_SHRINE_ARMOR, UNITSTAT_skill_armor_percent},
+        {8, UNIT_STATE_SHRINE_RESIST_FIRE, UNITSTAT_fireresist},
+        {9, UNIT_STATE_SHRINE_RESIST_COLD, UNITSTAT_coldresist},
+        {10, UNIT_STATE_SHRINE_RESIST_LIGHTNING, UNITSTAT_lightresist},
+        {11, UNIT_STATE_SHRINE_RESIST_POISON, UNITSTAT_poisonresist},
+        {13, UNIT_STATE_SHRINE_MANA_REGEN, UNITSTAT_manarecoverybonus},
+        {15, UNIT_STATE_SHRINE_EXPERIENCE, UNITSTAT_item_addexperience},
     };
     for (const Case & c : aCases) {
         CAPTURE(c.nCode);
@@ -175,14 +175,14 @@ TEST_CASE("d2game objects: combat, skill and stamina shrines set their states") 
     REQUIRE(pStamina != nullptr);
     const int32_t nDamagePct = Stat(tHero.pUnit, UNITSTAT_damagepercent);
     CHECK(Operate(tHero.pUnit, pCombat));
-    CHECK(StatsEx::GetStatsByState(tHero.pUnit, STATE_shrine_combat) != nullptr);
+    CHECK(StatsEx::GetStatsByState(tHero.pUnit, UNIT_STATE_SHRINE_COMBAT) != nullptr);
     // ShrinesCombatBoostFunc: damagepercent + Arg1 (200).
     CHECK(Stat(tHero.pUnit, UNITSTAT_damagepercent) == nDamagePct + 200);
     CHECK(Operate(tHero.pUnit, pSkill));
-    CHECK(StatsEx::GetStatsByState(tHero.pUnit, STATE_shrine_skill) != nullptr);
+    CHECK(StatsEx::GetStatsByState(tHero.pUnit, UNIT_STATE_SHRINE_SKILL) != nullptr);
     SetStat(tHero.pUnit, UNITSTAT_stamina, 0);
     CHECK(Operate(tHero.pUnit, pStamina));
-    CHECK(StatsEx::GetStatsByState(tHero.pUnit, STATE_shrine_stamina) != nullptr);
+    CHECK(StatsEx::GetStatsByState(tHero.pUnit, UNIT_STATE_SHRINE_STAMINA) != nullptr);
     // ShrinesStaminaBoostFunc fills stamina to the maximum first, and adds staminarecoverybonus 1000.
     CHECK(Stat(tHero.pUnit, UNITSTAT_stamina) >= StatsEx::GetMaxStaminaFromUnit(tHero.pUnit));
     CHECK(Stat(tHero.pUnit, UNITSTAT_staminarecoverybonus) >= 1000);

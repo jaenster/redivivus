@@ -103,9 +103,9 @@ TEST_CASE("d2game player: monster items, held quest items and a full cube cannot
     t.Drain();
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pViper) == 1);
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pStaff) == 0);
-    CItems::EditItemDataItemFlag(pRing, ITEMFLAG_MONSTER, 1);
+    CItems::EditItemDataItemFlag(pRing, ITEM_FLAG_MONSTER, 1);
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pRing) == 0);
-    CItems::EditItemDataItemFlag(pRing, ITEMFLAG_MONSTER, 0);
+    CItems::EditItemDataItemFlag(pRing, ITEM_FLAG_MONSTER, 0);
     t.Drain();
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pCube) == 0);
     const std::string s = t.tA.TakePackets();

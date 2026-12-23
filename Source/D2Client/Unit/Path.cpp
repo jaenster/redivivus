@@ -351,12 +351,12 @@ uint32_t __fastcall SetTargetUnitAndCalc(::UNIT * pUnit, UNIT_TYPE eUnitType, in
 // 1.14d mac: 00127aaf
 uint32_t __fastcall StepAndCreateTrailEffects(::UNIT * pUnit) {
     ConfirmTarget(pUnit);
-    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blaze);
-    if (eState != STATE_none) {
+    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_BLAZE);
+    if (eState != UNIT_STATE_NONE) {
       SKILLS::SkillsSor::CltCreateBlazeMissile(pUnit);
     }
 
-    BOOL bPathAdvanced = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_spiderlay);
+    BOOL bPathAdvanced = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SPIDERLAY);
     if (bPathAdvanced) {
       SKILLS::SkillsMon::CltCreateSpiderLay(pUnit);
     }

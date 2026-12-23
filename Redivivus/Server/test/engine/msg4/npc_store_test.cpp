@@ -63,10 +63,10 @@ TEST_CASE("msg4: a vendor's trade screen shows identified items only") {
     REQUIRE(v.Unit() != nullptr);
     UNIT * pItem = It::NewItem("ssd", QUALITY_MAGIC);
     REQUIRE(pItem != nullptr);
-    // Not gambling (the trade menu cleared bGambling): the item must carry ITEMFLAG_IDENTIFIED.
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+    // Not gambling (the trade menu cleared bGambling): the item must carry ITEM_FLAG_IDENTIFIED.
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 1);
     CHECK(NPC::OpenTradeScreen(tPlayer.pGame, tPlayer.pUnit, v.Unit(), pItem, 0) == 1);
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0);
     CHECK(NPC::OpenTradeScreen(tPlayer.pGame, tPlayer.pUnit, v.Unit(), pItem, 0) == 0);
     It::FreeItem(pItem);
 }
@@ -87,7 +87,7 @@ TEST_CASE("msg4: a gamble screen shows only the player's own gamble items") {
     CHECK(NPC::OpenTradeScreen(tPlayer.pGame, tPlayer.pUnit, v.Unit(), Inv::GetCarriedItem(pGamble), 0) == 1);
     UNIT * pOther = It::NewItem("ssd");
     REQUIRE(pOther != nullptr);
-    CItems::EditItemDataItemFlag(pOther, ITEMFLAG_IDENTIFIED, 1);
+    CItems::EditItemDataItemFlag(pOther, ITEM_FLAG_IDENTIFIED, 1);
     CHECK(NPC::OpenTradeScreen(tPlayer.pGame, tPlayer.pUnit, v.Unit(), pOther, 0) == 0);
     CHECK(NPC::OpenTradeScreen(tPlayer.pGame, tPlayer.pUnit, v.Unit(), pOther, 1) == 1);
     It::FreeItem(pOther);
@@ -99,21 +99,21 @@ TEST_CASE("msg4: 0x37 identifies the gambled item the player was shown and nothi
     REQUIRE(tPlayer.Ok());
     UNIT * pItem = It::NewItem("rin", QUALITY_MAGIC);
     REQUIRE(pItem != nullptr);
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0);
     D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
     const uint32_t nSaved = pData->nInteractedNPCsRelated;
     // [op][item guid]: an unknown item is bad data, a known one the player was not given bad params.
     pData->nInteractedNPCsRelated = 0;
     CHECK(Send(tPlayer, Pkt(0x37).U32(0x7fffff00)) == kBadData);
     CHECK(Send(tPlayer, Pkt(0x37).U32(UnitGetId(pItem))) == kBadParams);
-    CHECK(CItems::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) == 0);
+    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) == 0);
     // The item BuyItem recorded (nInteractedNPCsRelated): CheckCanIdentify identifies it.
     pData->nInteractedNPCsRelated = UnitGetId(pItem);
     CHECK(Send(tPlayer, Pkt(0x37).U32(UnitGetId(pItem))) == kOk);
-    CHECK(CItems::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
+    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
     // Identified already: the second confirm leaves it so.
     CHECK(Send(tPlayer, Pkt(0x37).U32(UnitGetId(pItem))) == kOk);
-    CHECK(CItems::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
+    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
     // Wrong size: bad params.
     CHECK(Send(tPlayer, Pkt(0x37)) == kBadParams);
     pData->nInteractedNPCsRelated = nSaved;

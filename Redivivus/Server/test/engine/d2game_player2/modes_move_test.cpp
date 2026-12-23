@@ -152,9 +152,9 @@ TEST_CASE("d2game player: cancelling a mode needs no uninterruptable state and a
     CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == 0);
     D2Common::Units::ChangeAnimMode(pUnit, eMode);
     // The uninterruptable state refuses everything.
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_uninterruptable, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, 1);
     CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 0, 0, nullptr) == 0);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_uninterruptable, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, 0);
     // A current skill: from neutral the cancel puts the player to idle and allows it; in an attack
     // mode only near the end of the animation.
     D2SkillStrc * pFireBolt = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)36);
@@ -475,14 +475,14 @@ TEST_CASE("d2game player: cancelling a skill mode depends on Skills.txt flag byt
     // A flagged skill under the concentrate state (and no concentration aura) behaves like an
     // unflagged one: Neutral goes idle and allows it, GetHit refuses.
     if (D2Common::Skills::GetSkillsTxt(pFireBolt)->aFlagBytes[3] & 0x80) {
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_concentrate, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CONCENTRATE, 1);
         D2Common::Units::SetCurrentSkill(pUnit, pFireBolt);
         D2Common::Units::ChangeAnimMode(pUnit, kGetHit);
         CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == 0);
         D2Common::Units::ChangeAnimMode(pUnit, kNeutral);
         CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == 1);
         CHECK(UnitGetMode(pUnit) == kTownNeutral);
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_concentrate, 0);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CONCENTRATE, 0);
     }
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
@@ -496,9 +496,9 @@ TEST_CASE("d2game player: without mana regeneration only manarecovery counts, an
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
     Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
-    // sPlrModesRegenMana: STATE_nomanaregen skips the CharStats.txt part; UNITSTAT_manarecovery is
+    // sPlrModesRegenMana: UNIT_STATE_NOMANAREGEN skips the CharStats.txt part; UNITSTAT_manarecovery is
     // added either way, and the result is clamped to [-mana, max - mana].
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 1);
     SetStat(pUnit, UNITSTAT_mana, 0x200);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
     CHECK(Stat(pUnit, UNITSTAT_mana) == 0x200);
@@ -511,7 +511,7 @@ TEST_CASE("d2game player: without mana regeneration only manarecovery counts, an
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
     CHECK(Stat(pUnit, UNITSTAT_mana) == 0);
     SetStat(pUnit, UNITSTAT_manarecovery, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 0);
     // With regeneration back the tick is max / (ManaRegen * 25), raised by manarecoverybonus:
     // +100% doubles it (D2ApplyPercent(base, 200, 100)).
     const int32_t nMaxMana = StatsEx::GetMaxManaFromUnit(pUnit);

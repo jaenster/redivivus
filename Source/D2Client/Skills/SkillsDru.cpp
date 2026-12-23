@@ -33,7 +33,7 @@ BOOL __fastcall CltStFuncAddAuraToggleOverlay(::UNIT * pUnit, eD2Skills eSkill, 
       eD2States eAuraState;
       if (pSkillTxt->cltoverlayb >= 0 && (int)pSkillTxt->cltoverlayb < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
         eAuraState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, nAuraStateIdx);
-        if (eAuraState != STATE_none) {
+        if (eAuraState != UNIT_STATE_NONE) {
           eOverlay = (eOverlayId)pSkillTxt->cltoverlayb;
         }
       }

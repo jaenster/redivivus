@@ -73,7 +73,7 @@ void __fastcall FreeAllResources(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall FreePlayers(::SGAMEDATA * pGame);
 void __fastcall ClearTargetIfMatch(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pTargetUnit);
 void __fastcall MoveToLocationWithTimeout(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nTargetX, int32_t nTargetY);
-// Server-side: grants a class's starting equipment loop from a starter-item template entry (pCharItem: item code, body-loc, count byte at +5). For each of count copies it creates the item (PLAYER_CreateRewardItemFromTemplate), flags it ITEMFLAG_BEGINNER and sets its body-loc. Beltable items go to the belt (TryPlaceInBelt, fallback to inventory). Non-beltable: if a body-loc is set it equips (sEquipItemToBodyLoc, fallback inventory) else places in inventory; then seeds durability (or quantity 250 / charges 100 for bow-quiver ammo). Used during new-character creation. No return value.
+// Server-side: grants a class's starting equipment loop from a starter-item template entry (pCharItem: item code, body-loc, count byte at +5). For each of count copies it creates the item (PLAYER_CreateRewardItemFromTemplate), flags it ITEM_FLAG_BEGINNER and sets its body-loc. Beltable items go to the belt (TryPlaceInBelt, fallback to inventory). Non-beltable: if a body-loc is set it equips (sEquipItemToBodyLoc, fallback inventory) else places in inventory; then seeds durability (or quantity 250 / charges 100 for bow-quiver ammo). Used during new-character creation. No return value.
 void __fastcall CreateStarterItems(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CharStatsTxt * pCharStatsTxt, int32_t nItemIndex, struct D2CharItemStrc * pCharItem);
 void __fastcall CreateAllStarterItems(struct UNIT * pUnit, ::SGAMEDATA * pGame, uint8_t byAct);
 void __fastcall SendAllItemsToClient(struct UNIT * pUnit, struct SCLIENT * pClient);
@@ -98,7 +98,7 @@ int32_t __fastcall SetHotkey(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t n
 // pArgs->eLevelId and the player is not in mode Death/Dead. Only user: CountLivingPlayersInLevel.
 void __fastcall CountLivingPlayerInLevelCallback(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2LevelPlayerCountArgStrc * pArgs);
 // Counts the players in level eLevelId that are not in Death/Dead mode (IterateAllUnits walks
-// only pGame->pUnitList[0], the player buckets, skipping STATE_playerbody units): builds a
+// only pGame->pUnitList[0], the player buckets, skipping UNIT_STATE_PLAYERBODY units): builds a
 // D2LevelPlayerCountArgStrc {eLevelId, 0} on the stack, runs IterateAllUnits with
 // CountLivingPlayerInLevelCallback and returns nCount.
 // No references in 1.14d. It counts; it finds no unit.

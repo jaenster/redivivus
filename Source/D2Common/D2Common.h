@@ -4717,7 +4717,7 @@ struct UNIT * __stdcall INVENTORYGetHandItem(struct D2InventoryStrc * pInventory
 struct UNIT * __stdcall FindBackpackItemForStack(struct D2InventoryStrc * pInventory, struct UNIT * pUnit1, struct UNIT * pUnit2);
 // Scans the main inventory grid of pInventory for the first item that is socketable (per IsItemSocketable) relative to pUnit1, is not fully stacked, and — if pUnit2 is non-null — appears after pUnit2 in the item list. Returns the matching UNIT* or NULL.
 struct UNIT * __stdcall FindEquippedItemForStack(struct D2InventoryStrc * pInventory, struct UNIT * pUnit1, struct UNIT * pUnit2);
-// Searches the player inventory grid for a tome (ITEMTYPE_Book) that matches pScrollItem's magic suffix and is not yet full (quantity < max stack). Iterates the stash grid's item linked list starting from pStartAfterItem (or from the beginning if NULL). Returns the first matching non-full tome, or NULL if none found. Used when auto-stacking a scroll pickup into an existing tome.
+// Searches the player inventory grid for a tome (ITEMTYPE_BOOK) that matches pScrollItem's magic suffix and is not yet full (quantity < max stack). Iterates the stash grid's item linked list starting from pStartAfterItem (or from the beginning if NULL). Returns the first matching non-full tome, or NULL if none found. Used when auto-stacking a scroll pickup into an existing tome.
 struct UNIT * __stdcall FindMatchingScrollBook(struct D2InventoryStrc * pInventory, struct UNIT * pScrollItem, struct UNIT * pStartAfterItem);
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall CanPlaceItemInBelt(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, uint32_t nBeltSlot);
@@ -4731,7 +4731,7 @@ struct UNIT * __stdcall GetItemInBeltSlot(struct D2InventoryStrc * pInventory, u
 BOOL __stdcall CheckBeltSlotAndGetItem(struct D2InventoryStrc * pInventory, struct UNIT * pItemUnit, uint32_t nBeltSlot, struct UNIT * * ppOutItem);
 // Returns true if a non-broken, non-disabled shield is equipped in either the primary (grid cell 4) or secondary (grid cell 5) weapon slot of the inventory. If ppUnit is non-null, writes the found shield unit pointer to *ppUnit. Returns false and leaves *ppUnit null if no shield is equipped.
 BOOL __stdcall GetEquippedShield(struct D2InventoryStrc * pInventory, struct UNIT * * ppUnit);
-// Returns the currently equipped weapon from the primary (body-loc 4) or secondary (body-loc 5) weapon slot. Checks each slot via ReinitializeInventoryGrid grid-cell [4]/[5], verifies the item is not broken/disabled and is of type ITEMTYPE_Weapon, writes it to *ppUnit and its body-loc index to *eBodyLoc. Sets *bResult=1 if the returned item matches the active weapon hand. Returns 0 if no valid weapon is equipped.
+// Returns the currently equipped weapon from the primary (body-loc 4) or secondary (body-loc 5) weapon slot. Checks each slot via ReinitializeInventoryGrid grid-cell [4]/[5], verifies the item is not broken/disabled and is of type ITEMTYPE_WEAPON_TYPE, writes it to *ppUnit and its body-loc index to *eBodyLoc. Sets *bResult=1 if the returned item matches the active weapon hand. Returns 0 if no valid weapon is equipped.
 BOOL __stdcall GetEquippedWeaponInfo(struct D2InventoryStrc * pInventory, struct UNIT * * ppUnit, int32_t * eBodyLoc, BOOL * bResult);
 uint32_t __stdcall CanMoveEquippedToPage(struct D2InventoryStrc * pInventory, struct UNIT * pPlayer, uint32_t nBodyLoc, int32_t ePage);
 void __stdcall RemoveAllItems(struct D2InventoryStrc * pInventory);
@@ -4906,7 +4906,7 @@ BOOL __stdcall Unknown1(struct UNIT * pUnit, struct UNIT * pItem);
 uint32_t __stdcall GetEquippedSetItemsMask(struct UNIT * pUnit, struct UNIT * pItem, int32_t bIncludeItem);
 struct D2SetItemsTxt * __stdcall GetSetItemsLine(struct UNIT * pUnit);
 BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(struct UNIT * pUnit);
-// Counts unidentified items in a player's inventory and equipped slots. Iterates all inventory slots; counts carried items on INVENTORY_GRID_TYPE_INVENTORY pages (INVPAGE_INVENTORY or INVPAGE_CUBE) and body-loc slots whose ITEMFLAG_IDENTIFIED is not set. Returns the count.
+// Counts unidentified items in a player's inventory and equipped slots. Iterates all inventory slots; counts carried items on INVENTORY_GRID_TYPE_INVENTORY pages (INVPAGE_INVENTORY or INVPAGE_CUBE) and body-loc slots whose ITEM_FLAG_IDENTIFIED is not set. Returns the count.
 int32_t __stdcall PlayerGetUnidentifiedItemsCount(struct UNIT * pUnit);
 int32_t __stdcall GetBonusLifeBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
 int32_t __stdcall GetBonusManaBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
@@ -4929,7 +4929,7 @@ int32_t __stdcall GetTxtItemTypesBeltable(struct UNIT * pUnit);
 int __stdcall GetSpellIcon(struct UNIT * pItem);
 int32_t __stdcall GetTxtItemTypesStaffmods(struct UNIT * pUnit);
 uint8_t __stdcall GetMaxSockCount(struct UNIT * pUnit);
-// Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEMFLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
+// Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEM_FLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
 void __stdcall RollSocketCount(struct UNIT * pUnit, int nMaxSocksRandom);
 uint32_t __stdcall IsSocketable(struct UNIT * pUnit);
 // Determines which runeword (if any) an item currently forms from its socketed runes. Collects the class-ids of the items socketed into pItem, then scans the runes.txt rune table for a completed row whose rune sequence exactly matches the socketed runes (in order, count == socket count) and whose itype/etype constraints the base item satisfies (must be of an allowed itype and not of any excluded etype) via IsOfType. Returns the matching D2RuneTableStrc row, or NULL if none / the item is ineligible (not a normal-quality non-quest socketed item, or has no inventory). Read-only lookup, no state change.
@@ -4939,13 +4939,13 @@ int32_t __stdcall ItemTypesCheckClass(struct UNIT * pUnit);
 eD2PlayerClassIDDWORD __stdcall ItemTypesGetClass(struct UNIT * pUnit);
 // Resolves the display/transform color (palette index) of an item and writes the raw transform-color code to *pColor. Priority order: (1) owner-unit states whose itemtype matches the item (states.txt itemtrans) override the color; otherwise by quality: magic/rare scan the item's prefix/suffix and automagic affixes for the first MagicAffix with a valid transformcolor; set uses SetItems.txt chrtransform/invtransform; unique uses UniqueItems.txt chrtransform/invtransform; normal socketed items derive color from the first socketed gem (Gems.txt). nTransType selects char (0) vs inventory (nonzero) palette via PaletteGetItemPalette, combining the item's bTransform/bInvTrans base. Returns the palette pointer/index, or 0 if no color applies. __stdcall.
 uint8_t * __stdcall GetItemColor(struct UNIT * pUnit, struct UNIT * pItem, char * pColor, int32_t nTransType);
-// Returns 1 if pUnit is a valid target for the Imbue quest reward (Charsi). Rejects: NULL (fatal error), gold, monster-dropped items (ITEMFLAG_MONSTER set), non-equippable item types. For equippable items also rejects: non-ethereal throwables, quest items (except "leg"), items with sockets or socket flag, and quality other than normal (not set/unique/magic/rare/crafted/tempered).
+// Returns 1 if pUnit is a valid target for the Imbue quest reward (Charsi). Rejects: NULL (fatal error), gold, monster-dropped items (ITEM_FLAG_MONSTER set), non-equippable item types. For equippable items also rejects: non-ethereal throwables, quest items (except "leg"), items with sockets or socket flag, and quality other than normal (not set/unique/magic/rare/crafted/tempered).
 // @sourcefile .\ITEMS\Items.cpp
 BOOL __stdcall IsValidImbumeItem(struct UNIT * pUnit);
-// Returns true if the item is eligible to receive a custom player name. Rejects gold, body-parts, quivers, broken items, items already named (ITEMFLAG_PLAYERNAME set), compact-save items, and items whose Items.txt bNameable flag is false.
+// Returns true if the item is eligible to receive a custom player name. Rejects gold, body-parts, quivers, broken items, items already named (ITEM_FLAG_PLAYERNAME set), compact-save items, and items whose Items.txt bNameable flag is false.
 // @sourcefile .\ITEMS\Items.cpp
 BOOL __stdcall CheckIfItemCanBeNamed(struct UNIT * pUnit);
-// Returns true if the item is eligible to receive sockets (e.g. via Larzuk quest or cube recipe). Rejects gold, quest items (unless code is 'leg'), items that already have socketed children, already have ITEMFLAG_SOCKETED, or have GetMaxSockCount==0. Returns true only when current socket count is 0.
+// Returns true if the item is eligible to receive sockets (e.g. via Larzuk quest or cube recipe). Rejects gold, quest items (unless code is 'leg'), items that already have socketed children, already have ITEM_FLAG_SOCKETED, or have GetMaxSockCount==0. Returns true only when current socket count is 0.
 // @sourcefile .\ITEMS\Items.cpp
 BOOL __stdcall CheckIfItemCanHaveSockets(struct UNIT * pUnit);
 // Tests whether two item units are "identical enough" to be socketed/stacked together. Returns TRUE only if both items match on: class id, item quality (defaulting to 2 if not an item or no item data), file index (variant), stackable flag (must be stackable), ethereal flag, both qualities can-have-sockets, all damage stats (min/max, secondary min/max, throw min/max), and both have zero sockets. Returns FALSE on any mismatch. Pure comparison predicate, no side effects.

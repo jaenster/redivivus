@@ -59,7 +59,7 @@ TEST_CASE("classsk4: Smite always strikes with the shield, Holy Shield adding to
     D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pMonster), X(pMonster) - 1, Y(pMonster), 1, 0);
     Aim(pUnit, nullptr, X(pUnit), Y(pUnit));
     Cast(pUnit, kHolyShield, 5);
-    REQUIRE(HasState(pUnit, STATE_holyshield));
+    REQUIRE(HasState(pUnit, UNIT_STATE_HOLYSHIELD));
     // SrvDoFuncSmite (SkillPal), a player: the shield's items.txt damage plus Holy Shield's, with
     // the hit flag forced on (wResultFlags |= 1), so every cast takes life.
     for (int i = 0; i < 5; i++) {

@@ -1154,7 +1154,7 @@ uint32_t __fastcall DecrementGfxTimer(::UNIT * pUnit) {
     }
 
     pUnit->pGfxDataCopy--;
-    BOOL eAttachedState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_attached);
+    BOOL eAttachedState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_ATTACHED);
     return (uint32_t)!eAttachedState;
 }
 

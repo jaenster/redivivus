@@ -85,8 +85,8 @@ TEST_CASE("skills: Blaze leaves fire along the path the caster walks") {
     constexpr int kBlaze = 46;
     Aim(pUnit, nullptr, X(pUnit), Y(pUnit));
     Cast(pUnit, kBlaze, 5);
-    REQUIRE(HasState(pUnit, STATE_blaze));
-    // PlrModesModeCallbackWalkRunBlock calls BlazePath each moving frame under STATE_blaze; BlazePath
+    REQUIRE(HasState(pUnit, UNIT_STATE_BLAZE));
+    // PlrModesModeCallbackWalkRunBlock calls BlazePath each moving frame under UNIT_STATE_BLAZE; BlazePath
     // drops skills.txt Blaze srvmissileb at the caster's feet.
     const int nFire = SkillTxt(kBlaze)->srvmissile[1];
     REQUIRE(nFire >= 0);

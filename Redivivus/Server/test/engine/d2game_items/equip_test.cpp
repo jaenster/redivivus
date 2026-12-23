@@ -52,12 +52,12 @@ TEST_CASE("d2game items: an item is worn only where its item type may go") {
     REQUIRE(pCap != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pCap));
     // A helm: itemtypes.txt gives "helm" BodyLoc1 = BodyLoc2 = head.
-    CHECK_FALSE(Wear(tHero.pPlayer, pCap, BODYLOC_FEET));
-    CHECK_FALSE(Wear(tHero.pPlayer, pCap, BODYLOC_R_ARM));
+    CHECK_FALSE(Wear(tHero.pPlayer, pCap, INVBODYLOC_FEET));
+    CHECK_FALSE(Wear(tHero.pPlayer, pCap, INVBODYLOC_RARM));
     CHECK(CursorItem(tHero.pPlayer) == pCap);
-    REQUIRE(Wear(tHero.pPlayer, pCap, BODYLOC_HEAD));
-    CHECK(Worn(tHero.pPlayer, BODYLOC_HEAD) == pCap);
-    CHECK(CItems::GetBodyLocation(pCap) == BODYLOC_HEAD);
+    REQUIRE(Wear(tHero.pPlayer, pCap, INVBODYLOC_HEAD));
+    CHECK(Worn(tHero.pPlayer, INVBODYLOC_HEAD) == pCap);
+    CHECK(CItems::GetBodyLocation(pCap) == INVBODYLOC_HEAD);
     CHECK(CursorItem(tHero.pPlayer) == nullptr);
     // The cap's armor class now counts on the player (items.txt minac >= 3 for cap).
     CHECK(Stat(tHero.pPlayer, UNITSTAT_armorclass) >= Stat(pCap, UNITSTAT_armorclass));
@@ -65,14 +65,14 @@ TEST_CASE("d2game items: an item is worn only where its item type may go") {
 
     // Taking it off puts it back on the cursor.
     uint32_t nBad = 0;
-    REQUIRE(IMode::TakeItemFromBodyLoc(Town().pGame, tHero.pPlayer, BODYLOC_HEAD, 0, &nBad));
+    REQUIRE(IMode::TakeItemFromBodyLoc(Town().pGame, tHero.pPlayer, INVBODYLOC_HEAD, 0, &nBad));
     CHECK(CursorItem(tHero.pPlayer) == pCap);
     CHECK(ModeOf(pCap) == eD2ItemAnimMode_ns::Cursor);
-    CHECK(Worn(tHero.pPlayer, BODYLOC_HEAD) == nullptr);
+    CHECK(Worn(tHero.pPlayer, INVBODYLOC_HEAD) == nullptr);
     // Nothing worn there now: a second take fails.
     UNIT * pHeld = pCap;
     REQUIRE(ToGrid(tHero.pPlayer, pHeld, 0, 0));
-    CHECK_FALSE(IMode::TakeItemFromBodyLoc(Town().pGame, tHero.pPlayer, BODYLOC_HEAD, 0, &nBad));
+    CHECK_FALSE(IMode::TakeItemFromBodyLoc(Town().pGame, tHero.pPlayer, INVBODYLOC_HEAD, 0, &nBad));
 }
 
 TEST_CASE("d2game items: wearing checks the items.txt strength and dexterity requirements") {
@@ -118,11 +118,11 @@ TEST_CASE("d2game items: a shield goes to the other hand and a two-hander takes 
     REQUIRE(pSword != nullptr);
     REQUIRE(pShield != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pSword));
-    REQUIRE(Wear(tHero.pPlayer, pSword, BODYLOC_R_ARM));
+    REQUIRE(Wear(tHero.pPlayer, pSword, INVBODYLOC_RARM));
     REQUIRE(PickUp(tHero.pPlayer, pShield));
-    REQUIRE(Wear(tHero.pPlayer, pShield, BODYLOC_L_ARM));
+    REQUIRE(Wear(tHero.pPlayer, pShield, INVBODYLOC_LARM));
     CHECK(Inv::GetEquipedWeapon(InvOf(tHero.pPlayer)) == pSword);
-    CHECK(Worn(tHero.pPlayer, BODYLOC_L_ARM) == pShield);
+    CHECK(Worn(tHero.pPlayer, INVBODYLOC_LARM) == pShield);
     // A two-handed sword (items.txt 2handed=1, 2handedwclass) cannot go into the free-handed slot
     // swap while the shield is worn: the swap puts the sword on the cursor in exchange.
     UNIT * pTwoHander = GroundItem("2hs");
@@ -130,13 +130,13 @@ TEST_CASE("d2game items: a shield goes to the other hand and a two-hander takes 
     REQUIRE(PickUp(tHero.pPlayer, pTwoHander));
     CHECK(CItems::IsTwoHanded(pTwoHander));
     uint32_t nBad = 0;
-    const BOOL bSwapped = IMode::Swap2HandItem(Town().pGame, tHero.pPlayer, UnitGetId(pTwoHander), BODYLOC_R_ARM, 0, &nBad);
+    const BOOL bSwapped = IMode::Swap2HandItem(Town().pGame, tHero.pPlayer, UnitGetId(pTwoHander), INVBODYLOC_RARM, 0, &nBad);
     if (bSwapped) {
-        CHECK(Worn(tHero.pPlayer, BODYLOC_R_ARM) == pTwoHander);
+        CHECK(Worn(tHero.pPlayer, INVBODYLOC_RARM) == pTwoHander);
         CHECK(CursorItem(tHero.pPlayer) != pTwoHander);
     } else {
         CHECK(CursorItem(tHero.pPlayer) == pTwoHander);
-        CHECK(Worn(tHero.pPlayer, BODYLOC_R_ARM) == pSword);
+        CHECK(Worn(tHero.pPlayer, INVBODYLOC_RARM) == pSword);
     }
 }
 
@@ -147,13 +147,13 @@ TEST_CASE("d2game items: swapping an equipped item puts the old one on the curso
     MakeStrong(tHero.pPlayer);
     UNIT * pFirst = GroundItem("cap");
     REQUIRE(PickUp(tHero.pPlayer, pFirst));
-    REQUIRE(Wear(tHero.pPlayer, pFirst, BODYLOC_HEAD));
+    REQUIRE(Wear(tHero.pPlayer, pFirst, INVBODYLOC_HEAD));
     UNIT * pSecond = GroundItem("skp");
     REQUIRE(pSecond != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pSecond));
     uint32_t nBad = 0;
-    REQUIRE(IMode::Swap2HandItem(Town().pGame, tHero.pPlayer, UnitGetId(pSecond), BODYLOC_HEAD, 0, &nBad));
-    CHECK(Worn(tHero.pPlayer, BODYLOC_HEAD) == pSecond);
+    REQUIRE(IMode::Swap2HandItem(Town().pGame, tHero.pPlayer, UnitGetId(pSecond), INVBODYLOC_HEAD, 0, &nBad));
+    CHECK(Worn(tHero.pPlayer, INVBODYLOC_HEAD) == pSecond);
     CHECK(CursorItem(tHero.pPlayer) == pFirst);
     CHECK(ModeOf(pFirst) == eD2ItemAnimMode_ns::Cursor);
     REQUIRE(ToGrid(tHero.pPlayer, pFirst, 0, 0));
@@ -167,20 +167,20 @@ TEST_CASE("d2game items: the weapon switch trades the two weapon sets") {
     UNIT * pMain = GroundItem("ssd");
     UNIT * pAlt = GroundItem("hax");
     REQUIRE(PickUp(tHero.pPlayer, pMain));
-    REQUIRE(Wear(tHero.pPlayer, pMain, BODYLOC_R_ARM));
+    REQUIRE(Wear(tHero.pPlayer, pMain, INVBODYLOC_RARM));
     REQUIRE(PickUp(tHero.pPlayer, pAlt));
     BOOL bBad = 0;
-    REQUIRE(IMode::EquipItemToBodyLoc(Town().pGame, tHero.pPlayer, UnitGetId(pAlt), BODYLOC_SWAPPED_R_ARM, 0, &bBad));
-    CHECK(Worn(tHero.pPlayer, BODYLOC_SWAPPED_R_ARM) == pAlt);
+    REQUIRE(IMode::EquipItemToBodyLoc(Town().pGame, tHero.pPlayer, UnitGetId(pAlt), INVBODYLOC_RARM2, 0, &bBad));
+    CHECK(Worn(tHero.pPlayer, INVBODYLOC_RARM2) == pAlt);
     BOOL bDone = 0;
     IMode::WeaponSwap(Town().pGame, tHero.pPlayer, &bDone);
-    CHECK(Worn(tHero.pPlayer, BODYLOC_R_ARM) == pAlt);
-    CHECK(Worn(tHero.pPlayer, BODYLOC_SWAPPED_R_ARM) == pMain);
+    CHECK(Worn(tHero.pPlayer, INVBODYLOC_RARM) == pAlt);
+    CHECK(Worn(tHero.pPlayer, INVBODYLOC_RARM2) == pMain);
     CHECK(Inv::GetEquipedWeapon(InvOf(tHero.pPlayer)) == pAlt);
     // Twice is back where it started.
     IMode::WeaponSwap(Town().pGame, tHero.pPlayer, &bDone);
-    CHECK(Worn(tHero.pPlayer, BODYLOC_R_ARM) == pMain);
-    CHECK(Worn(tHero.pPlayer, BODYLOC_SWAPPED_R_ARM) == pAlt);
+    CHECK(Worn(tHero.pPlayer, INVBODYLOC_RARM) == pMain);
+    CHECK(Worn(tHero.pPlayer, INVBODYLOC_RARM2) == pAlt);
 }
 
 TEST_CASE("d2game items: potions fill the belt boxes belts.txt gives the worn belt") {
@@ -210,7 +210,7 @@ TEST_CASE("d2game items: potions fill the belt boxes belts.txt gives the worn be
     UNIT * pBelt = GroundItem("mbl");
     REQUIRE(pBelt != nullptr);
     REQUIRE(PickUp(tHero.pPlayer, pBelt));
-    REQUIRE(Wear(tHero.pPlayer, pBelt, BODYLOC_BELT));
+    REQUIRE(Wear(tHero.pPlayer, pBelt, INVBODYLOC_BELT));
     CHECK(FillBelt() == 12 - 4);
 
     // Taking one potion out of the belt puts it on the cursor.

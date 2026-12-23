@@ -484,7 +484,7 @@ static void sHandlePlayerDeath(::UNIT * pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
     }
 
-    BOOL ePlayerbodyState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody);
+    BOOL ePlayerbodyState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PLAYERBODY);
     if (!ePlayerbodyState && pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
     }
@@ -868,7 +868,7 @@ static void __stdcall sInteractWithObject(int32_t nObjectGUID, D2UnderMouseStrc 
     }
 
     BOOL bCanInteract = TRUE;
-    if (D2Common::Units::GetClassIdInline(pObject) == 0x3b && D2Common::DATATBLS::ItemStats::StatsGetState(GetPlayerUnitUI(), STATE_just_portaled)) {
+    if (D2Common::Units::GetClassIdInline(pObject) == 0x3b && D2Common::DATATBLS::ItemStats::StatsGetState(GetPlayerUnitUI(), UNIT_STATE_JUST_PORTALED)) {
       bCanInteract = FALSE;
     }
 
@@ -1092,7 +1092,7 @@ static void __stdcall sInteractWithUnitByType(UNIT_TYPE eTargetUnitType, int32_t
           }
           D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
           BOOL bCanInteract = TRUE;
-          if (pUnderMouse->hSelected && UnitGetClass(pUnderMouse->hSelected) == 0x3b && D2Common::DATATBLS::ItemStats::StatsGetState(pPlayerUnit, STATE_just_portaled) != STATE_none) {
+          if (pUnderMouse->hSelected && UnitGetClass(pUnderMouse->hSelected) == 0x3b && D2Common::DATATBLS::ItemStats::StatsGetState(pPlayerUnit, UNIT_STATE_JUST_PORTALED) != UNIT_STATE_NONE) {
             bCanInteract = FALSE;
           }
           if (!D2Common::Units::IsObjectInInteractRange(pUnderMouse->hUnit, pUnderMouse->hSelected) || D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->hUnit, pUnderMouse->hSelected, 0x804)) {
@@ -1922,7 +1922,7 @@ uint8_t __stdcall GetWeaponTypeForAnimation(::UNIT * pPlayerUnit, ::UNIT * pUnit
     BOOL bIsTwoHanded;
     D2InventoryStrc* pPlayerInventory;
     int32_t eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pUnit);
-    if (eBodyLoc == BODYLOC_L_ARM || eBodyLoc == BODYLOC_R_ARM) {
+    if (eBodyLoc == INVBODYLOC_LARM || eBodyLoc == INVBODYLOC_RARM) {
       ::UNIT* pRightArmItem;
       pPlayerInventory = pPlayerUnit->pInventory;
       pRightArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPlayerInventory, 4);

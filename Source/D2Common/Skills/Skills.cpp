@@ -665,7 +665,7 @@ uint32_t __fastcall GetSequenceId(UNIT * pUnit, D2SkillStrc * pSkill) {
     return 0;
 }
 
-// Returns the item equipped in either the right arm (BODYLOC_R_ARM) or left arm (BODYLOC_L_ARM) slot from inventory, based on the hand parameter (5 = right, else left).
+// Returns the item equipped in either the right arm (INVBODYLOC_RARM) or left arm (INVBODYLOC_LARM) slot from inventory, based on the hand parameter (5 = right, else left).
 // 1.14d mac: 0018a158
 static UNIT * __stdcall sGetWeaponByHand(int32_t nBodyLoc, D2InventoryStrc * pInventory) {
     UNIT* pWeapon;
@@ -689,13 +689,13 @@ static int32_t __stdcall sCheckItemTypeRequirement(UNIT * pUnit, UNIT * pUnit2, 
       }
 
       short sTypeId = psSkillFields[0xc];
-      if ((sTypeId == ITEMTYPE_Weapon || sTypeId == ITEMTYPE_MeleeWeapon || sTypeId == ITEMTYPE_HandtoHand) && psSkillFields[0xf] <= 0) {
-        if (!ITEMS::Items::ITEMSIsA(nullptr, ITEMTYPE_Weapon) && !ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon)) {
+      if ((sTypeId == ITEMTYPE_WEAPON_TYPE || sTypeId == ITEMTYPE_MeleeWeapon || sTypeId == ITEMTYPE_HandtoHand) && psSkillFields[0xf] <= 0) {
+        if (!ITEMS::Items::ITEMSIsA(nullptr, ITEMTYPE_WEAPON_TYPE) && !ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_WEAPON_TYPE)) {
           return 1;
         }
       }
       if (psSkillFields[0xc] == ITEMTYPE_HandtoHand && psSkillFields[0xf] <= 0) {
-        if (!ITEMS::Items::ITEMSIsA(nullptr, ITEMTYPE_Weapon) && !ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon)) {
+        if (!ITEMS::Items::ITEMSIsA(nullptr, ITEMTYPE_WEAPON_TYPE) && !ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_WEAPON_TYPE)) {
           return 1;
         }
       }
@@ -719,8 +719,8 @@ static int32_t __stdcall sCheckItemTypeRequirement(UNIT * pUnit, UNIT * pUnit2, 
         return i == 0;
       }
       if (ITEMS::Items::ITEMSIsA(pUnit, sIncludeType)) {
-        if (ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_DISABLED, 0x810, ".\\SKILLS\\Skills.cpp") ||
-            ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x811, ".\\SKILLS\\Skills.cpp")) {
+        if (ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_DISABLED, 0x810, ".\\SKILLS\\Skills.cpp") ||
+            ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_BROKEN, 0x811, ".\\SKILLS\\Skills.cpp")) {
           return *psSkillFields == 0;
         }
 
@@ -843,7 +843,7 @@ static BOOL sCheckStartMana(UNIT * pUnit, D2SkillStrc * pSkill) {
       nCurrentMana = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
       nManaCost = pSkill->pRecord->startmana * 0x100;
       if (nCurrentMana < nManaCost) {
-        eInfernoState = DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+        eInfernoState = DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
         if (!eInfernoState) {
           return 0;
         }
@@ -864,7 +864,7 @@ D2SkillsTxt * __fastcall GetSkillsTxt(D2SkillStrc * pSkill) {
 
 int32_t __stdcall GetShrineBonus(UNIT * pUnit) {
     int32_t nBonus = 0;
-    if (DATATBLS::ItemStats::StatsGetState(pUnit, STATE_shrine_skill)) {
+    if (DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SHRINE_SKILL)) {
       nBonus += 2;
     }
 
@@ -2353,12 +2353,12 @@ int __stdcall CalcAttackFrames(UNIT * pUnit) {
 
 // 1.14d mac: 00189afe
 int32_t __stdcall GetConcentrationDamageBonus(UNIT * pUnit, int32_t nSkillId) {
-    BOOL eConcentrationState = DATATBLS::ItemStats::StatsGetState(pUnit, STATE_concentration);
+    BOOL eConcentrationState = DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_CONCENTRATION);
     if (!eConcentrationState) {
       return 0;
     }
 
-    D2StatListExStrc* pConcentrationStatList = Stats::StatsEx::GetStatsByState(pUnit, STATE_concentration);
+    D2StatListExStrc* pConcentrationStatList = Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_CONCENTRATION);
     if (!pConcentrationStatList) {
       return 0;
     }
@@ -2388,20 +2388,20 @@ void __stdcall CalcKickDamage(UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage
     UNIT* pOtherHand = nullptr;
     if (pWeapon) {
       int32_t eBodyLoc = ITEMS::Items::GetBodyLocation(pWeapon);
-      pOtherHand = INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == BODYLOC_R_ARM ? BODYLOC_L_ARM : BODYLOC_R_ARM);
+      pOtherHand = INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == INVBODYLOC_RARM ? INVBODYLOC_LARM : INVBODYLOC_RARM);
     }
 
-    if (ITEMS::Items::ITEMSIsA(pWeapon, ITEMTYPE_Weapon) && ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pWeapon) && Stats::StatsEx::SeverItemGetOwner(pWeapon, nullptr)) {
+    if (ITEMS::Items::ITEMSIsA(pWeapon, ITEMTYPE_WEAPON_TYPE) && ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pWeapon) && Stats::StatsEx::SeverItemGetOwner(pWeapon, nullptr)) {
       Stats::StatsEx::SetItemStatActive(pUnit, pWeapon, 0);
     } else {
       pWeapon = nullptr;
     }
 
-    if (pOtherHand && pOtherHand != pWeapon && ITEMS::Items::ITEMSIsA(pOtherHand, ITEMTYPE_Weapon) && ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pOtherHand) && Stats::StatsEx::SeverItemGetOwner(pOtherHand, nullptr)) {
+    if (pOtherHand && pOtherHand != pWeapon && ITEMS::Items::ITEMSIsA(pOtherHand, ITEMTYPE_WEAPON_TYPE) && ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pOtherHand) && Stats::StatsEx::SeverItemGetOwner(pOtherHand, nullptr)) {
       Stats::StatsEx::SetItemStatActive(pUnit, pOtherHand, 0);
     }
 
-    UNIT* pBoots = INVENTORY::Inventory::GetItemByGridOffset(pInventory, BODYLOC_FEET);
+    UNIT* pBoots = INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_FEET);
     if (pBoots && UnitGetType(pBoots) == UNIT_ITEM) {
       D2ItemsTxt* pBootsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pBoots));
       if (pBootsTxt) {
@@ -2884,7 +2884,7 @@ static void __stdcall sRemoveSkill(UNIT * pUnitStrc, eD2Skills eSkill, BOOL bDec
     }
 
     eD2States ePassiveState = GetPassiveState(eSkill);
-    if (ePassiveState != STATE_none) {
+    if (ePassiveState != UNIT_STATE_NONE) {
       DATATBLS::ItemStats::SetState(pUnitStrc, ePassiveState, 0);
     }
 
@@ -2950,7 +2950,7 @@ D2SkillStrc * __stdcall AllocSkill(UNIT * pUnit, eD2Skills eSkill) {
     }
 
     eD2States ePassiveState = GetPassiveState(eSkill);
-    if (ePassiveState != STATE_none) {
+    if (ePassiveState != UNIT_STATE_NONE) {
       DATATBLS::ItemStats::SetState(pUnit, ePassiveState, 1);
     }
 
@@ -3153,7 +3153,7 @@ void __stdcall AddOrRemoveItemSkillThunk(UNIT * pUnit, int32_t nOwnerGUID, int32
     AddOrRemoveItemSkill(pUnit, nOwnerGUID, eSkill, nLevel, nCharges, bRemove);
 }
 
-// Returns nonzero if pUnit has sufficient mana (or HP under Blood Mana state) to cast pSkillStrc. Computes effective skill level, applies lvlmana+mana formula with manashift, checks STATE_blood_mana; special-cases charged skills (nCharges) and Berserk (stat cost flag 0x200 bit 3). Returns 0 or 1.
+// Returns nonzero if pUnit has sufficient mana (or HP under Blood Mana state) to cast pSkillStrc. Computes effective skill level, applies lvlmana+mana formula with manashift, checks UNIT_STATE_BLOOD_MANA; special-cases charged skills (nCharges) and Berserk (stat cost flag 0x200 bit 3). Returns 0 or 1.
 static BOOL sHasEnoughManaForSkill(UNIT * pUnitStrc, D2SkillStrc * pSkillStrc) {
     int32_t nClampedLevel;
     int nEffectiveLevel;
@@ -3192,7 +3192,7 @@ static BOOL sHasEnoughManaForSkill(UNIT * pUnitStrc, D2SkillStrc * pSkillStrc) {
     }
 
     nManaCost = pData->lvlmana * nClampedLevel + (int)pData->mana << D2_SHIFT_COUNT(pData->manashift);
-    if (DATATBLS::ItemStats::StatsGetState(pUnitStrc, STATE_blood_mana)) {
+    if (DATATBLS::ItemStats::StatsGetState(pUnitStrc, UNIT_STATE_BLOOD_MANA)) {
       return (uint32_t)(Stats::StatsEx::StatsGetCurrentStat(pUnitStrc, UNITSTAT_hitpoints, 0) >= nManaCost);
     }
     if (pData->srvdofunc == 0x74 && DATATBLS::ItemStats::UnitsIsShapeshifted(pUnitStrc)) {
@@ -3202,7 +3202,7 @@ static BOOL sHasEnoughManaForSkill(UNIT * pUnitStrc, D2SkillStrc * pSkillStrc) {
     return (uint32_t)(Stats::StatsEx::StatsGetCurrentStat(pUnitStrc, UNITSTAT_mana, 0) >= nManaCost);
 }
 
-// Checks whether the unit satisfies a skill's weapon/ammo requirement before the skill can be used. If the skill record has flag 0x10 set it instead checks the skill's nQuantity (charge/ammo count > 0). Otherwise it branches on the skill record's weapon-requirement code: 2 and 4 require an equipped throwable weapon (or its item_throwable stat) in main/alt hand via GetEquippedWeaponInfo + sGetWeaponByHand; 5 requires a melee weapon of ITEMTYPE_Weapon and dual-wield capability. Any other code returns 1 (no requirement). Returns nonzero if the requirement is met, 0 otherwise.
+// Checks whether the unit satisfies a skill's weapon/ammo requirement before the skill can be used. If the skill record has flag 0x10 set it instead checks the skill's nQuantity (charge/ammo count > 0). Otherwise it branches on the skill record's weapon-requirement code: 2 and 4 require an equipped throwable weapon (or its item_throwable stat) in main/alt hand via GetEquippedWeaponInfo + sGetWeaponByHand; 5 requires a melee weapon of ITEMTYPE_WEAPON_TYPE and dual-wield capability. Any other code returns 1 (no requirement). Returns nonzero if the requirement is met, 0 otherwise.
 static uint32_t HasRequiredWeaponOrQuantity(UNIT * pUnit, D2SkillStrc * pSkill) {
     UNIT* pWeapon;
     int32_t nWeaponSlot;
@@ -3284,10 +3284,10 @@ static uint32_t HasRequiredWeaponOrQuantity(UNIT * pUnit, D2SkillStrc * pSkill) 
           if (nHandedness) {
             UNIT* pAltWeapon = sGetWeaponByHand(nWeaponSlot, pInventory);
             if (pAltWeapon) {
-              bRequirementMet = ITEMS::Items::ITEMSIsA(pAltWeapon, ITEMTYPE_Weapon);
+              bRequirementMet = ITEMS::Items::ITEMSIsA(pAltWeapon, ITEMTYPE_WEAPON_TYPE);
             }
           } else {
-            bRequirementMet = ITEMS::Items::ITEMSIsA(pWeapon, ITEMTYPE_Weapon);
+            bRequirementMet = ITEMS::Items::ITEMSIsA(pWeapon, ITEMTYPE_WEAPON_TYPE);
           }
         }
         return bRequirementMet;
@@ -3327,7 +3327,7 @@ static uint32_t __stdcall sIsDelayExpired(D2SkillStrc * pSkill, UNIT * pUnit) {
       return 1;
     }
 
-    if (!DATATBLS::ItemStats::StatsGetState(pUnit, STATE_skilldelay)) {
+    if (!DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SKILLDELAY)) {
       return 1;
     }
 

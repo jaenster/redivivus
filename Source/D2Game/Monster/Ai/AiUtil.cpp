@@ -594,7 +594,7 @@ static uint32_t __stdcall sCanTargetUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
       return 0;
     }
 
-    bCheckResult = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_invis);
+    bCheckResult = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_INVIS);
     if (bCheckResult) {
       switch (UnitGetType(pTarget)) {
         case UNIT_PLAYER:
@@ -1279,7 +1279,7 @@ void __fastcall SetOwnerGUIDAndType(::UNIT * pUnit, ::UNIT * pOwner) {
     return nullptr;
 }
 
-// Returns TRUE if eState can be applied to pUnit as a debuff. Guards: pUnit is a living monster, eState &lt; 0x14, unit is not already STATE_uninterruptable, CanSwitchAI is true, unit is attackable or alive, monster type != 10 (cold-immune-like flag), and AI_CanApplyColdState approves (unless eState is STATE_weaken). Used to gate AI debuff skill usage.
+// Returns TRUE if eState can be applied to pUnit as a debuff. Guards: pUnit is a living monster, eState &lt; 0x14, unit is not already UNIT_STATE_UNINTERRUPTABLE, CanSwitchAI is true, unit is attackable or alive, monster type != 10 (cold-immune-like flag), and AI_CanApplyColdState approves (unless eState is UNIT_STATE_WEAKEN). Used to gate AI debuff skill usage.
 // 1.14d mac: 001a6b69
 BOOL __fastcall CanSwitchAi2(::UNIT * pUnit, int32_t nAiSpecialState) {
     if (!pUnit) {
@@ -1294,7 +1294,7 @@ BOOL __fastcall CanSwitchAi2(::UNIT * pUnit, int32_t nAiSpecialState) {
       return 0;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
       return 0;
     }
 
@@ -1710,7 +1710,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
     return pTarget;
 }
 
-// Applies the Terror state to a target monster on behalf of pUnit. Guards: target must be alive, a UNIT_MONSTER, not uninterruptable, CanSwitchAI, not monster-type 10, and AI_CanApplyColdState must pass. Calls SetStateWithExpiryTime(STATE_terror, SKILL_Terror, nTerrorDurationFrames), redirects the target's path toward pUnit, reassigns AI to mode 0xb, then fires UNITEVENTCALLBACK_AITHINK and schedules a frame-advance event.
+// Applies the Terror state to a target monster on behalf of pUnit. Guards: target must be alive, a UNIT_MONSTER, not uninterruptable, CanSwitchAI, not monster-type 10, and AI_CanApplyColdState must pass. Calls SetStateWithExpiryTime(UNIT_STATE_TERROR, SKILL_Terror, nTerrorDurationFrames), redirects the target's path toward pUnit, reassigns AI to mode 0xb, then fires UNITEVENTCALLBACK_AITHINK and schedules a frame-advance event.
 // 1.14d mac: 001a6a60
 void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTargetMonster, uint32_t nUnused, uint32_t nUnused2, int32_t nTerrorDurationFrames) {
     D2AiGeneralStrc* pMonsterAiGeneral;
@@ -1719,7 +1719,7 @@ void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
       return;
     }
 
-    bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetMonster, STATE_uninterruptable);
+    bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetMonster, UNIT_STATE_UNINTERRUPTABLE);
     if (bIsDead) {
       return;
     }
@@ -1756,7 +1756,7 @@ void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
     sStateArg.nDurationInFrames = nTerrorDurationFrames;
     sStateArg.eStat = ~UNITSTAT_strength;
     sStateArg.eSkill = SKILL_Terror;
-    sStateArg.eAuraState = STATE_terror;
+    sStateArg.eAuraState = UNIT_STATE_TERROR;
     SKILLS::SkillsServer::SetStateWithExpiryTime(&sStateArg);
     D2Common::Units::SetTargetUnitForDynamicUnit(pTargetMonster, pUnit);
     if (UnitGetType(pTargetMonster) == UNIT_MONSTER && pTargetMonster->uTypeData.pUnitDataMonster) {

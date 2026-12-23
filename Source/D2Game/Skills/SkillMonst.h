@@ -113,7 +113,7 @@ BOOL __fastcall SrvDoFuncFireArrowModMissile(::SGAMEDATA * pGame, struct UNIT * 
 BOOL __fastcall SrvDoFuncRandomCurse(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Server tick function called each frame for spider-type monsters: if the unit is moving (path flags non-zero), computes a directional offset from the spider's current facing, then spawns a MISSILE_Spidergoolay missile (SKILL_SpiderLay) at the offset position behind the spider, forming a persistent web trail.
 struct UNIT * __fastcall SpiderLayTrail(::SGAMEDATA * pGame, struct UNIT * pUnit);
-// Monster skill server do-func: applies the Fetish Aura (STATE_fetishaura) to nearby enemy units. Resolves target/cursor position, finds units within range (Param[3] + nSkillLvl*2), filters by CanAttack and CheckAttackableTarget, then calls SetStateWithCurse with UNITSTAT_attackrate on each valid target.
+// Monster skill server do-func: applies the Fetish Aura (UNIT_STATE_FETISHAURA) to nearby enemy units. Resolves target/cursor position, finds units within range (Param[3] + nSkillLvl*2), filters by CanAttack and CheckAttackableTarget, then calls SetStateWithCurse with UNITSTAT_attackrate on each valid target.
 BOOL __fastcall SrvDoFuncApplyFetishAura(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 #endif // D2_MODULE_D2Game
 // 2 internal functions (defined in .cpp)

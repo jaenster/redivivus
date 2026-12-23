@@ -121,7 +121,7 @@ uint32_t __fastcall GetWeaponClassMask(struct UNIT * pUnit);
 void __fastcall ApplyDamageReduction(struct UNIT * pUnit, int32_t nReductionPercent);
 // Spawns nCount missiles at random positions within nRadius of the casting unit. Seeds the unit's RNG from its current map coordinates, then for each spawn picks a random (X,Y) offset within the diameter, rejects positions within 3 distance units of the caster, and calls CreateFromUnitWithOffset with the given missile ID array, skill, and skill level. Returns 1 on success, 0 if coordinates could not be retrieved.
 uint32_t __fastcall SpawnRandomMissilesInArea(struct UNIT * pUnit, eMissilesId pMissileId, int32_t nCount, int32_t nRadius, eD2Skills eSkill, int32_t nSkillLevel);
-// Client-side skill expiry handler called when a skill animation completes. If the unit's current skill is not STATE_skill_move and has no loop flag (bit 1), looks up the skill's srvdofunc: 0x43 stops and clears the uninterruptable skill (Paladin Holy Shield etc.), 0x4C stops and clears sound (Barbarian), 0x4D/0x4E handles teleport landing. No-ops for all other srvdofunc values.
+// Client-side skill expiry handler called when a skill animation completes. If the unit's current skill is not UNIT_STATE_SKILL_MOVE and has no loop flag (bit 1), looks up the skill's srvdofunc: 0x43 stops and clears the uninterruptable skill (Paladin Holy Shield etc.), 0x4C stops and clears sound (Barbarian), 0x4D/0x4E handles teleport landing. No-ops for all other srvdofunc values.
 // @sourcefile .\SKILLS\Skills.cpp
 void __fastcall CltProcessActiveSkill(struct UNIT * pUnit, eD2Skills eExpiredSkill, struct D2StatListExStrc * nExpiredSkillLevel);
 void __fastcall CreateActiveSkillStatList(struct UNIT * pUnit);

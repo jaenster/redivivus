@@ -535,15 +535,15 @@ BOOL __fastcall CltStFuncSetTimedDurationAndInfernoState(::UNIT * pUnit, eD2Skil
 
     int32_t nGameTick = GAME::Game::GetEntryIndex();
     D2Common::Skills::SetParam1(pSkill, nGameTick + nDuration);
-    BOOL eInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL eInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (!eInfernoState) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 1);
     }
 
     return 1;
 }
 
-// Client DoFunc for EMon Inferno-style skills with Z elevation. Checks the skill's Param1 against the current game entry index to decide whether to clear the STATE_inferno state or create an inferno missile via CltCreateInfernoMissile. If created, sets particle Z from cltcalc[0] and enables reverse direction. Clears UNITFLAG_SKSRVDOFUNC on success.
+// Client DoFunc for EMon Inferno-style skills with Z elevation. Checks the skill's Param1 against the current game entry index to decide whether to clear the UNIT_STATE_INFERNO state or create an inferno missile via CltCreateInfernoMissile. If created, sets particle Z from cltcalc[0] and enables reverse direction. Clears UNITFLAG_SKSRVDOFUNC on success.
 // 1.14d mac: 0008ba20
 BOOL __fastcall CltDoFuncEMonInfernoWithZ(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -557,7 +557,7 @@ BOOL __fastcall CltDoFuncEMonInfernoWithZ(::UNIT * pUnit, eD2Skills eSkill, int3
     }
 
     if ((uint32_t)GAME::Game::GetEntryIndex() > (uint32_t)D2Common::Skills::GetParam1(pSkill)) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
       return 0;
     }
 
@@ -844,7 +844,7 @@ BOOL __fastcall CltDoFuncEMonBloodAndMissileB(::UNIT * pUnit, eD2Skills eSkill, 
     return 1;
 }
 
-// Client-side skill effect for extra-monster wall/row missile skills (e.g. Inferno Wall). Resolves the aura-level missile via GetCltMissileByAuraLevel, computes a perpendicular unit vector from caster to target, then spawns nRowMissileCount missiles evenly distributed along that perpendicular line. Sets inferno frame count on each missile. Checks for STATE_inferno on the caster after spawning and applies a sequence frame override (frame 8) if active.
+// Client-side skill effect for extra-monster wall/row missile skills (e.g. Inferno Wall). Resolves the aura-level missile via GetCltMissileByAuraLevel, computes a perpendicular unit vector from caster to target, then spawns nRowMissileCount missiles evenly distributed along that perpendicular line. Sets inferno frame count on each missile. Checks for UNIT_STATE_INFERNO on the caster after spawning and applies a sequence frame override (frame 8) if active.
 // 1.14d mac: 0008c3aa
 BOOL __fastcall CltDoFuncEMonWallMissileRow(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL bGotCoords;
@@ -899,8 +899,8 @@ BOOL __fastcall CltDoFuncEMonWallMissileRow(::UNIT * pUnit, eD2Skills eSkill, in
             } while (nRowMissileCount);
           }
 
-          eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
-          if (eUnitState != STATE_none) {
+          eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
+          if (eUnitState != UNIT_STATE_NONE) {
             D2Common::Units::SetSequenceFrame(pUnit, 8);
             pUnit->nFrameCount = 0x600;
           }

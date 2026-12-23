@@ -40,7 +40,7 @@ UNIT * NewItem(const char * szCode, int nVersion = kExpansion) {
 }
 
 D2StatListExStrc * ModList(UNIT * pItem) {
-    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, STATE_none, kModFlags);
+    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, UNIT_STATE_NONE, kModFlags);
     if (!p) {
         p = (D2StatListExStrc *)SE::AllocStatList(nullptr, kModFlags, 0, UNIT_ITEM, 1);
         SE::AttachStatListToUnit(pItem, p, 1);
@@ -49,7 +49,7 @@ D2StatListExStrc * ModList(UNIT * pItem) {
 }
 
 int32_t Mod(UNIT * pUnit, eD2UnitStat eStat, uint32_t nLayer = 0) {
-    D2StatListExStrc * pList = SE::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, kModFlags);
+    D2StatListExStrc * pList = SE::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_NONE, kModFlags);
     return pList ? SE::GetBaseStatValue(pList, eStat, nLayer) : 0;
 }
 
@@ -91,7 +91,7 @@ TEST_CASE("d2common: c6 itemmods a socketed item's charged skill is found and re
     D2StatListExStrc * pList = nullptr;
     CHECK(IM::FindChargedSkill(pParent, kTeleport, 3, &nCharges, &pList) == 1);
     CHECK(nCharges == 5);
-    CHECK(pList == SE::GetStatListByStateOrFlagsIfNotExists(pChild, STATE_none, kModFlags));
+    CHECK(pList == SE::GetStatListByStateOrFlagsIfNotExists(pChild, UNIT_STATE_NONE, kModFlags));
     // Another level: neither the parent nor the child has it.
     CHECK(IM::FindChargedSkill(pParent, kTeleport, 4, &nCharges, &pList) == 0);
     CHECK(nCharges == 0);
@@ -225,7 +225,7 @@ TEST_CASE("d2common: c6 itemmods set bonuses and runeword rolls skip items witho
     REQUIRE(D2Common::DATATBLS::ItemTbls::GetSetItemsLine(0xfff) == nullptr);
     UNIT * pOwner = D2cNewUnit(UNIT_PLAYER, 0);
     IM::ApplySetBonuses(pOwner, pSet, 1);
-    CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pSet, STATE_none, kModFlags) == nullptr);
+    CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pSet, UNIT_STATE_NONE, kModFlags) == nullptr);
     D2cFreeUnit(pOwner);
     D2cFreeItem(pSet);
 

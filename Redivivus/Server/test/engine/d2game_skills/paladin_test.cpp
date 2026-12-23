@@ -75,11 +75,11 @@ TEST_CASE("skills: Redemption turns corpses in reach into life and mana") {
     Cast(pUnit, kRedemption, 20);
     REQUIRE(HasState(pUnit, SkillTxt(kRedemption)->aurastate));
     // The aura pulses every perdelay (50) frames; each redeemed corpse (chance calc1, dm34 from 10
-    // to 100 %) gives calc2 = calc3 = ln56 = 25 + 19 * 5 = 120 life and mana, and takes STATE_redeemed.
+    // to 100 %) gives calc2 = calc3 = ln56 = 25 + 19 * 5 = 120 life and mana, and takes UNIT_STATE_REDEEMED.
     d2game_units::Tick(400);
     int nRedeemed = 0;
     for (UNIT * p : aCorpses) {
-        nRedeemed += HasState(p, STATE_redeemed) ? 1 : 0;
+        nRedeemed += HasState(p, UNIT_STATE_REDEEMED) ? 1 : 0;
     }
     CHECK(nRedeemed > 0);
     // Life and mana regenerate on their own too; at least the redeemed amount came in.

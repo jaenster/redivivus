@@ -483,7 +483,7 @@ void __stdcall DrawHealthOrb() {
     sGfxData.nDirection = 0;
     sGfxData.pDC6 = Hlthmana;
     sGfxData.nFrameNumber = 0;
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(UNIT::Player::GetPlayerUnitUI(), STATE_healthpot)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(UNIT::Player::GetPlayerUnitUI(), UNIT_STATE_HEALTHPOT)) {
       int nRegenWidth = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_hpregen, 0) * 0x50 / 100;
       if (nRegenWidth > 0x50) {
         nRegenWidth = 0x50;
@@ -497,7 +497,7 @@ void __stdcall DrawHealthOrb() {
       }
     }
 
-    sGfxData.nFrameNumber = D2Common::DATATBLS::ItemStats::StatsGetState(UNIT::Player::GetPlayerUnitUI(), STATE_poison) ? 2 : 0;
+    sGfxData.nFrameNumber = D2Common::DATATBLS::ItemStats::StatsGetState(UNIT::Player::GetPlayerUnitUI(), UNIT_STATE_POISON) ? 2 : 0;
     if (nPercentHideFromBottom) {
       switch (D2gfx::D2GFX::GetRendererMode()) {
         case RENDERER_Windowed:
@@ -532,7 +532,7 @@ void __stdcall DrawManaOrb() {
     sGfxData.nDirection = 0;
     sGfxData.pDC6 = Hlthmana;
     sGfxData.nFrameNumber = 1;
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(UNIT::Player::GetPlayerUnitUI(), STATE_manapot)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(UNIT::Player::GetPlayerUnitUI(), UNIT_STATE_MANAPOT)) {
       int nRegenWidth = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_manarecovery, 0) * 0x50 / 100;
       if (nRegenWidth > 0x50) {
         nRegenWidth = 0x50;
@@ -697,7 +697,7 @@ void __stdcall DrawStaminaBar() {
     nMaxStaminaUnits = nMaxStamina / 256;
     nCurStamina = 0;
     if (nCurStaminaUnits <= nMaxStaminaUnits) {
-      eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_shrine_stamina);
+      eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SHRINE_STAMINA);
       if (!eState) {
         goto show_stamina_tooltip;
       }
@@ -947,13 +947,13 @@ static void __stdcall sDrawEquipmentNeedToRepairBody1(int32_t nRepairState, int3
     D2GfxDataStrc sGfxData;
     int nIconFrame = nRepairState * 0xb;
     switch (eEquipSlot) {
-      case BODYLOC_HEAD:
+      case INVBODYLOC_HEAD:
         nIconFrame++;
       break;
-      case BODYLOC_TORSO:
+      case INVBODYLOC_TORSO:
         nIconFrame += 4;
       break;
-      case BODYLOC_R_ARM:
+      case INVBODYLOC_RARM:
         if (bIsQuiver) {
           nIconFrame += 10;
         } else if (bIsShield) {
@@ -962,7 +962,7 @@ static void __stdcall sDrawEquipmentNeedToRepairBody1(int32_t nRepairState, int3
           nIconFrame += 6;
         }
       break;
-      case BODYLOC_L_ARM:
+      case INVBODYLOC_LARM:
         if (bIsQuiver) {
           nIconFrame += 9;
         } else if (bIsShield) {
@@ -971,13 +971,13 @@ static void __stdcall sDrawEquipmentNeedToRepairBody1(int32_t nRepairState, int3
           nIconFrame += 8;
         }
       break;
-      case BODYLOC_BELT:
+      case INVBODYLOC_BELT:
         nIconFrame += 2;
       break;
-      case BODYLOC_FEET:
+      case INVBODYLOC_FEET:
         nIconFrame += 3;
       break;
-      case BODYLOC_GLOVES:
+      case INVBODYLOC_GLOVES:
         nIconFrame += 0;
     }
 
@@ -1150,7 +1150,7 @@ void __stdcall DrawEquipmentNeedToRepairBody() {
                 }
               }
             }
-          } else if (eEquipSlot == BODYLOC_R_ARM || eEquipSlot == BODYLOC_L_ARM) {
+          } else if (eEquipSlot == INVBODYLOC_RARM || eEquipSlot == INVBODYLOC_LARM) {
             continue;
           }
 
@@ -1793,7 +1793,7 @@ void __stdcall DrawBottomPanel() {
             nBeltState = 0;
           }
 
-          bUiFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_CURSOR, 0x5d5, ".\\UI\\panel.cpp");
+          bUiFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_CURSOR, 0x5d5, ".\\UI\\panel.cpp");
           if (!bUiFlag && (nRectXorLen = D2Common::ITEMS::Items::IsUseable(pItem) , nRectXorLen != 0) && (bUiFlag = UNIT::PlayerIsUnInterruptable(pItem) , !bUiFlag)) {
             if (pItem == gpPanelBeltHoverItem && gpPanelBeltSlot) {
               InitBeltColors();

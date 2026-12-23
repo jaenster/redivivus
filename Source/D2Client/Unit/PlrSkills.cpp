@@ -995,7 +995,7 @@ void __fastcall StatesSetStateOnUnit(::UNIT * pUnit, eD2States eState) {
     }
 
     eD2States eStateLinked = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, eState);
-    if (eStateLinked != STATE_none) {
+    if (eStateLinked != UNIT_STATE_NONE) {
       D2StatListExStrc* pStatList;
       pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
       if (!(pStatesTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4])) {

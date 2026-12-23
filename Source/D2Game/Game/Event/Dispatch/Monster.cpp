@@ -144,7 +144,7 @@ void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, ::UNIT 
     D2Game::Monster::MonsterAI::AiClearSwitchAiTargetParams(pUnit);
 }
 
-// Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (STATE_freeze) or is in mode-zero-death before dispatching. Events beyond UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN are silently ignored.
+// Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (UNIT_STATE_FREEZE) or is in mode-zero-death before dispatching. Events beyond UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN are silently ignored.
 // 1.14d mac: 001db9ff
 void __fastcall DefaultCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nEventKey, int32_t nEventData) {
     if (eTimerType > UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN) {
@@ -159,7 +159,7 @@ void __fastcall DefaultCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTyp
       case UNITEVENTCALLBACK_REMOVESTATE:
         break;
       default:
-        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze) && !UnitIsDead(pUnit)) {
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_FREEZE) && !UnitIsDead(pUnit)) {
           return;
         }
         break;
@@ -259,7 +259,7 @@ void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
       UNIT::SUnit::SetUninterruptableState(pUnit, 0);
       if (UnitIsDead(pUnit)) {
         return;
@@ -296,7 +296,7 @@ void __fastcall MonmodeEndTrappedSoulAttack(::SGAMEDATA * pGame, ::UNIT * pUnit)
     sMonsterKill.nAnimatedMode2 = byAnimMode2;
     sMonsterKill.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
-    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze);
+    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_FREEZE);
     if (eState) {
       eState = UnitIsDead(pUnit);
       if (!eState) {
@@ -329,7 +329,7 @@ void __fastcall MonmodeEndTrappedSoulSkill(::SGAMEDATA * pGame, ::UNIT * pUnit) 
     sMonsterKill.nAnimatedMode2 = byAnimMode2;
     sMonsterKill.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
-    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze);
+    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_FREEZE);
     if (eState) {
       eState = UnitIsDead(pUnit);
       if (!eState) {
@@ -344,12 +344,12 @@ void __fastcall MonmodeEndTrappedSoulSkill(::SGAMEDATA * pGame, ::UNIT * pUnit) 
 
 // 1.14d mac: 001dcadb
 BOOL __fastcall MonmodeProcessWalkWithTrails(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blaze);
+    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_BLAZE);
     if (eState) {
       SKILLS::SkillSor::BlazePath(pGame, pUnit);
     }
 
-    eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_spiderlay);
+    eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SPIDERLAY);
     if (eState) {
       SKILLS::SkillMonst::SpiderLayTrail(pGame, pUnit);
     }
@@ -387,7 +387,7 @@ void __fastcall MonmodeEndKnockback(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     switch (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit)) {
       case MonsterUnitSandLeaper: {
         int32_t nFrame;
-        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_stunned)) {
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_STUNNED)) {
           nFrame = pGame->dwGameFrame + 45;
         } else {
           nFrame = pGame->dwGameFrame + 15;

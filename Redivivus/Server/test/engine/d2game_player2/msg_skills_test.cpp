@@ -105,10 +105,10 @@ TEST_CASE("d2game player: 0x12 ends a channelled skill by clearing the inferno s
     TestPlayer tPlayer(1, "MsgChannel");
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
-    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno) != 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 1);
+    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO) != 0);
     CHECK(Send(tPlayer, Pkt(0x12)) == kOk);
-    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno) == 0);
+    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO) == 0);
 }
 
 TEST_CASE("d2game player: outside town 0x05 starts an attack in place and it runs to its end") {

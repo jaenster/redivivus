@@ -42,12 +42,12 @@ BOOL __fastcall SrvDoFuncSuckBlood(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2
 // SrvDoFunc 128: monster-side summon skill. Gets the skill's target unit, calculates a game-frame deadline via calc[0], issues CreateMinion AI command, and optionally applies srvoverlay to the target. Returns FALSE if no valid target or caster is not a monster.
 BOOL __fastcall SrvDoFuncMonsterCreateMinion(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Attaches a parasite monster (MonStats base id 0x1EC) to a host whose base id is
-// 0x1B3 or 0x1B9: sets STATE_attached, links each unit as the other's owner, clears the
+// 0x1B3 or 0x1B9: sets UNIT_STATE_ATTACHED, links each unit as the other's owner, clears the
 // targetable flags, replaces any ACTIVESTATE timer and fires one immediately with
 // (eSkill, nSkillLevel) as the timer args, then re-attaches the AI.
 // eSkill/nSkillLevel: the only caller, Skills_SrvDoFunc_129, passes its eSkill and nSkillLvl.
 void __fastcall AttachToHost(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pHostUnit, eD2Skills eSkill, int32_t nSkillLevel);
-// Detaches a parasite monster (MonStats id 0x1EC) from its host (ids 0x1B3 or 0x1B9): clears STATE_attached, nulls owner links on both units, and either kills the parasite if below 10% HP or re-enables its targetable flags, fires ACTIVESTATE timer, and reattaches its AI function.
+// Detaches a parasite monster (MonStats id 0x1EC) from its host (ids 0x1B3 or 0x1B9): clears UNIT_STATE_ATTACHED, nulls owner links on both units, and either kills the parasite if below 10% HP or re-enables its targetable flags, fires ACTIVESTATE timer, and reattaches its AI function.
 void __fastcall DetachFromHost(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pHostUnit, int32_t nEventParam, int32_t nSkillLvl);
 // SrvDoFunc 129: parasite attach/detach dispatch. If unit already has an owner, relocates it to target coords and calls DetachFromHost. If no target exists, falls back to SrvDoFunc_098 teleport. Otherwise relocates unit onto the target and calls AttachToHost.
 BOOL __fastcall SrvDoFuncAttachOrDetachFromHost(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
@@ -69,10 +69,10 @@ BOOL __fastcall SrvDoFuncCorpseConsumptionAura(::SGAMEDATA * pGame, struct UNIT 
 // Server SrvDoFunc for skill 138: fires a line of missiles perpendicular to the aim direction. Computes the perpendicular unit vector from caster to cursor, then spawns calc[0] missiles evenly spread along that perpendicular axis, each using the calc[1] total-frames value. Also checks the inferno state and advances the unit's sequence frame if active.
 BOOL __fastcall SrvDoFuncFirePerpendicularMissileLine(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall SrvDoFuncFireOrthogonalMissile(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// SrvStFunc 63: monster-only skill that fires a missile at the target corpse. Checks the target lacks STATE_corpse_noselect, marks it with that state, creates a missile from srvmissilea using the owner as attacker and the corpse as the missile target, then sends a unit message packet to the caster.
+// SrvStFunc 63: monster-only skill that fires a missile at the target corpse. Checks the target lacks UNIT_STATE_CORPSE_NOSELECT, marks it with that state, creates a missile from srvmissilea using the owner as attacker and the corpse as the missile target, then sends a unit message packet to the caster.
 BOOL __fastcall SrvStFuncCorpseCycler(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall SrvDoFuncReturnToOwner(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Applies a Blood Mana HP cost of nHpCost to pUnit. If HP is sufficient, deducts it and removes the STATE_blood_mana stat list when remaining HP falls below the skill's Param[4] threshold (in fixed-point). If HP is insufficient, forces HP to 0x100 (minimum alive) and removes the stat list.
+// Applies a Blood Mana HP cost of nHpCost to pUnit. If HP is sufficient, deducts it and removes the UNIT_STATE_BLOOD_MANA stat list when remaining HP falls below the skill's Param[4] threshold (in fixed-point). If HP is insufficient, forces HP to 0x100 (minimum alive) and removes the stat list.
 int __fastcall ProcessBloodMana(struct UNIT * pUnit, int32_t nHpCost);
 // Server-side skill DoFunc 140: scatters a difficulty-scaled number of minion monsters around the caster. Advances the caster unit's RNG seed; the spawn count is (2 + difficulty + seedLow mod 3). Determines the base spawn position from the caster's (or its current target's) static/dynamic path X/Y, then loops spawning monsters at randomized +-9 tile offsets via SpawnMonster, snapping each to a valid nearby room (DungeonFindRoomGame). Each spawned minion is flagged NOXP|NOTC, given AI think mode 0xF (RestartAiThink), and has its owner stored as the caster. Returns 0 if pUnit is null, else 1.
 BOOL __fastcall SrvDoFuncBaalTentacle(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);

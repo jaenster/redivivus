@@ -209,9 +209,9 @@ uint32_t __stdcall ResolveWeaponClass(UNIT * pUnit, int32_t nUnitType, int32_t n
             pLeftArmItem = 0;
           }
           if (nClassIndex == 4) {
-            bIsWeapon = ITEMS::Items::ITEMSIsA(pRightArmItem, ITEMTYPE_Weapon);
+            bIsWeapon = ITEMS::Items::ITEMSIsA(pRightArmItem, ITEMTYPE_WEAPON_TYPE);
             if (bIsWeapon) {
-              bIsWeapon = ITEMS::Items::ITEMSIsA(pLeftArmItem, ITEMTYPE_Weapon);
+              bIsWeapon = ITEMS::Items::ITEMSIsA(pLeftArmItem, ITEMTYPE_WEAPON_TYPE);
               if (bIsWeapon) {
                 pEquippedItem = INVENTORY::Inventory::GetEquipedWeapon(pInventory);
                 if (!pEquippedItem) {
@@ -249,7 +249,7 @@ uint32_t __stdcall ResolveWeaponClass(UNIT * pUnit, int32_t nUnitType, int32_t n
                 return 0x20737331;
               }
             }
-          } else if (nClassIndex == 6 && (bIsWeapon = ITEMS::Items::ITEMSIsA(pRightArmItem, ITEMTYPE_Weapon) , bIsWeapon != 0) && (bIsWeapon = ITEMS::Items::ITEMSIsA(pLeftArmItem, ITEMTYPE_Weapon) , bIsWeapon != 0)) {
+          } else if (nClassIndex == 6 && (bIsWeapon = ITEMS::Items::ITEMSIsA(pRightArmItem, ITEMTYPE_WEAPON_TYPE) , bIsWeapon != 0) && (bIsWeapon = ITEMS::Items::ITEMSIsA(pLeftArmItem, ITEMTYPE_WEAPON_TYPE) , bIsWeapon != 0)) {
             *pnWeaponClassIndex = GetItemTypeIndex(0x20327468);
             return 0x20327468;
           }
@@ -364,17 +364,17 @@ uint32_t __stdcall GetBodyPartTransform(eD2BodyLocDWORD nBodyIndex, uint8_t * pb
     }
 
     switch (nBodyIndex) {
-      case BODYLOC_HEAD:
+      case INVBODYLOC_HEAD:
         return (uint32_t)pbyTransforms[2];
-      case BODYLOC_NECK:
+      case INVBODYLOC_NECK:
         return (uint32_t)pbyTransforms[3];
-      case BODYLOC_TORSO:
+      case INVBODYLOC_TORSO:
         return (uint32_t)*pbyTransforms;
-      case BODYLOC_R_ARM:
+      case INVBODYLOC_RARM:
         return (uint32_t)pbyTransforms[1];
-      case BODYLOC_BELT:
+      case INVBODYLOC_BELT:
         return (uint32_t)pbyTransforms[4];
-      case BODYLOC_FEET:
+      case INVBODYLOC_FEET:
         return (uint32_t)pbyTransforms[5];
     }
 

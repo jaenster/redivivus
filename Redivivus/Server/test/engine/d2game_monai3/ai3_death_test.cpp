@@ -45,7 +45,7 @@ void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
             pKiller = f.Spawn(kFallen, -4, 0, nSeedBase + 0x800 + (uint32_t)nClass);
         }
         UNIT * pMon = f.Spawn(nClass, 3, 0, nSeedBase + (uint32_t)nClass);
-        if (!pMon || D2Common::DATATBLS::ItemStats::StatsGetState(pMon, STATE_uninterruptable)) {
+        if (!pMon || D2Common::DATATBLS::ItemStats::StatsGetState(pMon, UNIT_STATE_UNINTERRUPTABLE)) {
             continue;
         }
         // A quest monster (one the spawn gave a quest event list) would move the shared game's quest

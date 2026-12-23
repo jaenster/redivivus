@@ -62,7 +62,7 @@ uint32_t __stdcall GetStateGfxFlag(UNIT * pUnit, eD2States eState) {
 
     int* nStateFlagsPtr = Stats::StatsEx::GetUnitGfxFlags(pUnit);
     if (nStateFlagsPtr) {
-      return nStateFlagsPtr[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
+      return nStateFlagsPtr[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
     }
 
     return 0;
@@ -182,7 +182,7 @@ void __stdcall StatesMoveToGfxFlags(UNIT * pUnit, uint32_t * pMaskWords) {
 
 uint32_t __stdcall CheckStateFlagArray1(eD2States eState) {
     if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
-      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[1]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
+      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[1]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
     }
 
     return 0;
@@ -196,7 +196,7 @@ BOOL __stdcall StatesHasAuraFlagState(UNIT * pUnit) {
 
 uint32_t __stdcall CheckStateFlagArray4(eD2States eState) {
     if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
-      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[4]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
+      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[4]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
     }
 
     return 0;
@@ -214,7 +214,7 @@ void __stdcall StatesMovePgsvToGfx(UNIT * pUnit) {
 }
 
 uint32_t __stdcall CheckStateFlagArray2(eD2States eState) {
-    return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[2]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
+    return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[2]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
 }
 
 // 1.14d mac: 0018a5aa
@@ -271,7 +271,7 @@ BOOL __stdcall UnitsIsShapeshifted(UNIT * pUnit) {
 // 1.14d mac: 0018a6a6
 uint32_t __stdcall CheckStateFlagArray11(eD2States eState) {
     if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
-      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xb]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
+      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xb]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
     }
 
     return 0;

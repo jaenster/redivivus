@@ -159,8 +159,8 @@ TEST_CASE("msg4: the desert merc takes spears, not bows, and hands back the spea
     REQUIRE(m.Ok());
     REQUIRE(UnitGetClass(m.pMerc) == kDesert);
     // Case 0x152: Spear or Polearm item types. A short bow is not one: refused, left on the cursor.
-    CHECK_FALSE(Takes(m, "sbw", BODYLOC_R_ARM));
-    CHECK(Takes(m, "spr", BODYLOC_R_ARM));
+    CHECK_FALSE(Takes(m, "sbw", INVBODYLOC_RARM));
+    CHECK(Takes(m, "spr", INVBODYLOC_RARM));
     // A second weapon swaps: the worn spear comes back on the player's cursor as a copy
     // (sMercSwapEquippedItem's pOldItem path) and the new one is worn.
     UNIT * pTrident = ToCursor(m.P(), "tri");
@@ -169,13 +169,13 @@ TEST_CASE("msg4: the desert merc takes spears, not bows, and hands back the spea
     UNIT * pBack = HandItem(m.P().pUnit);
     REQUIRE(pBack != nullptr);
     CHECK(ItemCode(pBack) == ItemCode("spr"));
-    REQUIRE(Worn(m.pMerc, BODYLOC_R_ARM) != nullptr);
-    CHECK(ItemCode(Worn(m.pMerc, BODYLOC_R_ARM)) == ItemCode("tri"));
+    REQUIRE(Worn(m.pMerc, INVBODYLOC_RARM) != nullptr);
+    CHECK(ItemCode(Worn(m.pMerc, INVBODYLOC_RARM)) == ItemCode("tri"));
     // Armor and helms go on every hireling (the check before the class switch).
     Inv::SetCursorItem(m.P().pUnit->pInventory, nullptr);
     It::FreeItem(pBack);
-    CHECK(Takes(m, "cap", BODYLOC_HEAD));
-    CHECK(Takes(m, "qui", BODYLOC_TORSO));
+    CHECK(Takes(m, "cap", INVBODYLOC_HEAD));
+    CHECK(Takes(m, "qui", INVBODYLOC_TORSO));
 }
 
 TEST_CASE("msg4: the iron wolf takes a one-handed sword and a shield on the other arm") {
@@ -184,13 +184,13 @@ TEST_CASE("msg4: the iron wolf takes a one-handed sword and a shield on the othe
     REQUIRE(m.Ok());
     REQUIRE(UnitGetClass(m.pMerc) == kIronWolf);
     // Case 0x167: a Shield, or a Sword that is not two-handed. The two-handed sword and an axe are refused.
-    CHECK_FALSE(Takes(m, "2hs", BODYLOC_R_ARM));
-    CHECK_FALSE(Takes(m, "hax", BODYLOC_R_ARM));
-    CHECK(Takes(m, "ssd", BODYLOC_R_ARM));
+    CHECK_FALSE(Takes(m, "2hs", INVBODYLOC_RARM));
+    CHECK_FALSE(Takes(m, "hax", INVBODYLOC_RARM));
+    CHECK(Takes(m, "ssd", INVBODYLOC_RARM));
     // The shield goes to its second body location (the left arm) and leaves the sword in place.
-    CHECK(Takes(m, "buc", BODYLOC_L_ARM));
-    REQUIRE(Worn(m.pMerc, BODYLOC_R_ARM) != nullptr);
-    CHECK(ItemCode(Worn(m.pMerc, BODYLOC_R_ARM)) == ItemCode("ssd"));
+    CHECK(Takes(m, "buc", INVBODYLOC_LARM));
+    REQUIRE(Worn(m.pMerc, INVBODYLOC_RARM) != nullptr);
+    CHECK(ItemCode(Worn(m.pMerc, INVBODYLOC_RARM)) == ItemCode("ssd"));
 }
 
 TEST_CASE("msg4: the act 5 barbarian takes swords and primal helms, not axes") {
@@ -201,22 +201,22 @@ TEST_CASE("msg4: the act 5 barbarian takes swords and primal helms, not axes") {
     REQUIRE(m.Ok());
     REQUIRE(UnitGetClass(m.pMerc) == kBarbarian2);
     // Case 0x231: any Sword (two-handed too), or a Primal Helm; an axe is refused.
-    CHECK_FALSE(Takes(m, "hax", BODYLOC_R_ARM));
-    CHECK(Takes(m, "2hs", BODYLOC_R_ARM));
-    CHECK(Takes(m, "ba1", BODYLOC_HEAD));
+    CHECK_FALSE(Takes(m, "hax", INVBODYLOC_RARM));
+    CHECK(Takes(m, "2hs", INVBODYLOC_RARM));
+    CHECK(Takes(m, "ba1", INVBODYLOC_HEAD));
 }
 
 TEST_CASE("msg4: an unidentified item is refused by the merc and stays on the cursor") {
     ENGINE_TEST_REQUIRE_DATA();
     MercPlayer m(kRogue);
     REQUIRE(m.Ok());
-    // sMercCanEquipItem returns 0 before any type check for an item without ITEMFLAG_IDENTIFIED.
+    // sMercCanEquipItem returns 0 before any type check for an item without ITEM_FLAG_IDENTIFIED.
     UNIT * pBow = ToCursor(m.P(), "sbw");
     REQUIRE(pBow != nullptr);
-    CItems::EditItemDataItemFlag(pBow, ITEMFLAG_IDENTIFIED, 0);
+    CItems::EditItemDataItemFlag(pBow, ITEM_FLAG_IDENTIFIED, 0);
     CHECK(Give(m.P()) == kOk);
     CHECK(HandItem(m.P().pUnit) == pBow);
-    CHECK(Worn(m.pMerc, BODYLOC_R_ARM) == nullptr);
+    CHECK(Worn(m.pMerc, INVBODYLOC_RARM) == nullptr);
 }
 
 TEST_CASE("msg4: 0x46 and 0x47 command only the player's own merc") {
@@ -255,12 +255,12 @@ TEST_CASE("msg4: HandleResurrect strips the merc the last heal visit named") {
     ENGINE_TEST_REQUIRE_DATA();
     MercPlayer m(kRogue);
     REQUIRE(m.Ok());
-    REQUIRE(Takes(m, "cap", BODYLOC_HEAD));
+    REQUIRE(Takes(m, "cap", INVBODYLOC_HEAD));
     // OnInteractHeal stores the visited unit's GUID; the merc is no healer. HandleResurrect (00579090):
     // a monster without an AI sub and without an NPC record gets RemoveAllItems and nothing else.
     D2Game::UNIT::SUNITNPC::OnInteractHeal(m.pGame, m.P().pUnit, m.pMerc);
     D2Game::UNIT::SUNITNPC::HandleResurrect(m.pGame, m.P().pUnit);
-    CHECK(Worn(m.pMerc, BODYLOC_HEAD) == nullptr);
+    CHECK(Worn(m.pMerc, INVBODYLOC_HEAD) == nullptr);
     CHECK((m.pMerc->pInventory == nullptr || Inv::GetFirstItem(m.pMerc->pInventory) == nullptr));
     D2Game::UNIT::SUNITNPC::OnInteractHeal(m.pGame, m.P().pUnit, nullptr);
 }

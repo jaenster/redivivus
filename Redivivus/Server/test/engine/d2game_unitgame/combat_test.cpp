@@ -265,11 +265,11 @@ TEST_CASE("unitgame: poison, burning, stun and cold hits put their states on the
     d.dwStunLen = 10;
     d.dwColdLength = 100;
     Dmg::DamageApplyDamageToUnit(pGame, t.pAttacker, t.pVictim, 0, &d);
-    CHECK(HasState(t.pVictim, STATE_poison));
-    CHECK(HasState(t.pVictim, STATE_burning));
-    CHECK(HasState(t.pVictim, STATE_cold));
+    CHECK(HasState(t.pVictim, UNIT_STATE_POISON));
+    CHECK(HasState(t.pVictim, UNIT_STATE_BURNING));
+    CHECK(HasState(t.pVictim, UNIT_STATE_COLD));
     // skeleton1 has a velocity (monstats.txt Velocity 3) and is no boss, so the stun lands.
-    CHECK(HasState(t.pVictim, STATE_stunned));
+    CHECK(HasState(t.pVictim, UNIT_STATE_STUNNED));
     // The poison and burn stat lists drain life: hpregen -20 and -30 on top of the monster's own.
     CHECK(Current(t.pVictim, UNITSTAT_hpregen) == nRegen - 50);
     // A stronger poison hit extends the list and replaces its drain with -40 (poison does not stack).
@@ -290,8 +290,8 @@ TEST_CASE("unitgame: poison, burning, stun and cold hits put their states on the
     Tick(120);
     UNIT * pVictim = FindMonster(t.pVictim->dwId);
     REQUIRE(pVictim != nullptr);
-    CHECK_FALSE(HasState(pVictim, STATE_poison));
-    CHECK_FALSE(HasState(pVictim, STATE_cold));
+    CHECK_FALSE(HasState(pVictim, UNIT_STATE_POISON));
+    CHECK_FALSE(HasState(pVictim, UNIT_STATE_COLD));
 }
 
 TEST_CASE("unitgame: a freeze hit freezes a monster that cold slows") {
@@ -306,11 +306,11 @@ TEST_CASE("unitgame: a freeze hit freezes a monster that cold slows") {
     d.wResultFlags = 1;
     d.dwFrzLength = 60;
     Dmg::DamageApplyDamageToUnit(pGame, t.pAttacker, t.pVictim, 0, &d);
-    CHECK(HasState(t.pVictim, STATE_freeze));
+    CHECK(HasState(t.pVictim, UNIT_STATE_FREEZE));
     Tick(80);
     UNIT * pVictim = FindMonster(t.pVictim->dwId);
     REQUIRE(pVictim != nullptr);
-    CHECK_FALSE(HasState(pVictim, STATE_freeze));
+    CHECK_FALSE(HasState(pVictim, UNIT_STATE_FREEZE));
 }
 
 TEST_CASE("unitgame: the to-hit roll stays within its 5 and 95 percent bounds") {

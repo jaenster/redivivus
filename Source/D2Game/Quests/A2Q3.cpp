@@ -575,7 +575,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       for (int i = 0; i < pQuestSpecific->nViperAmuletDropCount; i++) {
         ::UNIT* pItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nDropLevelId, nullptr, -1, 0);
         if (pItem) {
-          D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 1);
           nDroppedItemCount++;
         }
       }
@@ -636,7 +636,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     for (int i = 0; i < pQuestSpecific->nViperAmuletDropCount; i++) {
       ::UNIT* pItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nLevelId, nullptr, -1, 0);
       if (pItem) {
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 1);
         nDroppedItemCount++;
       }
     }

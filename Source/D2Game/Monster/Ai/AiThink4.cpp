@@ -654,7 +654,7 @@ void __fastcall ThinkMegademon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
       nSkillLevel = 1;
     }
 
-    BOOL bInferno = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL bInferno = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (pMonStats->aSkill[0] >= 0 && !bEngagedInCombat && nDistanceToTarget < nSkillLevel && !bInferno) {
       if (pGame->dwGameFrame > pAiGeneral->nArgs[0]) {
         int nDifficulty = (int)pGame->nDifficulty;
@@ -665,7 +665,7 @@ void __fastcall ThinkMegademon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
         }
       }
     } else if (bInferno) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     }
     if (bEngagedInCombat) {
       if (pMonStats->aSkill[0] >= 0 && pGame->dwGameFrame > pAiGeneral->nArgs[0] && (int)(D2_SeedRoll(pSeed) % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
@@ -1335,7 +1335,7 @@ void __fastcall HirelingRandomMoveCheck(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
         if (!bIsDead) {
           _bCanAttackTarget = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pCandidate);
           if (!_bCanAttackTarget) {
-            bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pCandidate, STATE_bloodlust);
+            bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pCandidate, UNIT_STATE_BLOODLUST);
             if (!bIsDead) {
               pScan->nCandidateCount++;
               if (!pScan->pHealTarget) {
@@ -1532,14 +1532,14 @@ void __fastcall InitSpecialMounting(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
     pAiParam->ptAi->nArgs[2] = 0;
 }
 
-// AI phase-1 tick for a monster that attaches to and casts spells at its owner's target (e.g. Iron Maiden-style attached caster). If the monster has lost its STATE_attached state or has no owner, falls back to its base AI via AttachCorrectAiFunctionToMonster. Otherwise: if target is farther than 24 units, casts a ranged spell at a random offset (MonStats row 0x1ec, Skill1). If target is near and owner is alive with nArgs[1] set, rolls a chance to cast a close-range skill at the target using nArgs[1]/nArgs[2] slot; otherwise 50% chance to reposition via CalledOnEndAiFunction1, else delays 20 ticks.
+// AI phase-1 tick for a monster that attaches to and casts spells at its owner's target (e.g. Iron Maiden-style attached caster). If the monster has lost its UNIT_STATE_ATTACHED state or has no owner, falls back to its base AI via AttachCorrectAiFunctionToMonster. Otherwise: if target is farther than 24 units, casts a ranged spell at a random offset (MonStats row 0x1ec, Skill1). If target is near and owner is alive with nArgs[1] set, rolls a chance to cast a close-range skill at the target using nArgs[1]/nArgs[2] slot; otherwise 50% chance to reposition via CalledOnEndAiFunction1, else delays 20 ticks.
 // 1.14d mac: 0029f798
 void __fastcall ThinkSpecialMounting(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     const int nDistance = pAiParam->nDistanceToTarget;
     ::UNIT* pTarget = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->ptAi;
     ::UNIT* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_attached) || !pOwner) {
+    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_ATTACHED) || !pOwner) {
       AttachCorrectAiFuncToMonster(pGame, pUnit, Ai::AiGeneral::GetAiGeneralFromUnitInline(pUnit), 0);
       PlanNextAiMove(pGame, pUnit, 1);
       return;
@@ -1679,7 +1679,7 @@ void __fastcall ThinkCatapult(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     PlanNextAiMove(pGame, pUnit, 0xf);
 }
 
-// Frozen Horror AI decision function. If the monster's primary skill (Skill1) has a range exceeding the current distance to target and a difficulty-scaled RNG roll passes, casts that skill (freeze/cold attack) on the target provided the monster is not already in STATE_inferno. Otherwise, clears inferno state if present, then rolls again: if not engaged in combat and roll passes, resets to idle (ResetCombatTargetAndIdle); if engaged and roll passes, calls CalledOnEndAiFunction1 with mode 4; otherwise plans the next move using a difficulty-scaled step distance.
+// Frozen Horror AI decision function. If the monster's primary skill (Skill1) has a range exceeding the current distance to target and a difficulty-scaled RNG roll passes, casts that skill (freeze/cold attack) on the target provided the monster is not already in UNIT_STATE_INFERNO. Otherwise, clears inferno state if present, then rolls again: if not engaged in combat and roll passes, resets to idle (ResetCombatTargetAndIdle); if engaged and roll passes, calls CalledOnEndAiFunction1 with mode 4; otherwise plans the next move using a difficulty-scaled step distance.
 // 1.14d mac: 002a00bd
 void __fastcall ThinkFrozenHorror(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     int nDistToTarget = pAiParam->nDistanceToTarget;
@@ -1694,13 +1694,13 @@ void __fastcall ThinkFrozenHorror(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
       }
     }
 
-    if (pMonStats->aSkill[0] >= 0 && nDistToTarget < (nSkillLevel < 0 ? 0 : nSkillLevel) && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[2][pGame->nDifficulty] && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
+    if (pMonStats->aSkill[0] >= 0 && nDistToTarget < (nSkillLevel < 0 ? 0 : nSkillLevel) && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[2][pGame->nDifficulty] && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
       UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTarget, 0, 0);
       return;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     }
 
     if (bEngagedInCombat) {
@@ -2706,9 +2706,9 @@ void __fastcall HirelingCombatThink(::SGAMEDATA * pGame, ::UNIT * pMerc, int32_t
 // 1.14d mac: 002a2ab6
 void __fastcall NihlathakMercAiClearInfernoState(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->ptAi;
-    BOOL eInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL eInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (eInfernoState) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     }
 
     AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->ptAi, pMonsterAiGeneral->nFunctionId);
@@ -2743,8 +2743,8 @@ void __fastcall ThinkHireable(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       return;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     }
 
     uint32_t nMode = D2Common::Units::GetAnimModeInline(pUnit);
@@ -4574,14 +4574,14 @@ void __fastcall InitSpecialTerror(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     }
 }
 
-// Monster AI Function1 for a feared/terrified monster. If the STATE_terror state has expired, restores the normal AI function, fires an AITHINK timer trigger and schedules the next think on the following game frame, then returns. While still feared: if the target is beyond the flee range (nArgs[0], default 0x1e) it just re-plans; otherwise it computes a run speed modifier from MonStats Run/Velocity and flees from pTarget (CommandRunAwayFromUnit or WalkTowardsUnitOffset depending on a monster flag), with a one-time setup branch (nArgs[2]), interact-flag handling, and a random-offset walk fallback if the flee move fails.
+// Monster AI Function1 for a feared/terrified monster. If the UNIT_STATE_TERROR state has expired, restores the normal AI function, fires an AITHINK timer trigger and schedules the next think on the following game frame, then returns. While still feared: if the target is beyond the flee range (nArgs[0], default 0x1e) it just re-plans; otherwise it computes a run speed modifier from MonStats Run/Velocity and flees from pTarget (CommandRunAwayFromUnit or WalkTowardsUnitOffset depending on a monster flag), with a one-time setup branch (nArgs[2]), interact-flag handling, and a random-offset walk fallback if the flee move fails.
 // 1.14d mac: 002a691d
 void __fastcall ThinkSpecialTerror(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     ::UNIT* pTarget = pAiParam->pTarget;
     int nDistToTarget = pAiParam->nDistanceToTarget;
     BOOL bEngaged = pAiParam->bEngagedInCombat;
     D2AiGeneralStrc* pAiGeneral = pAiParam->ptAi;
-    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_terror)) {
+    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_TERROR)) {
       AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->ptAi, 0);
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
       GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 1, 0, 0);
@@ -4708,9 +4708,9 @@ void __fastcall DiabloAiResetInfernoAndReattach(::SGAMEDATA * pGame, ::UNIT * pU
       nHomePosY = pInfernoCommand->nCmdArg[2];
     }
 
-    BOOL eInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL eInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (eInfernoState) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     }
 
     AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->ptAi, pAiGeneral->nFunctionId);
@@ -4765,7 +4765,7 @@ int32_t __fastcall CalcRiskAncientsAndDiablo(::SGAMEDATA * pGameStrc, ::UNIT * p
     int nColdMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldmaxdam, 0);
     int nPoisonMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_poisonmaxdam, 0) >> 8;
     int nDamageRisk = (nPoisonMaxDmg + nColdMaxDmg + nMagicMaxDmg + nLightMaxDmg + nFireMaxDmg + nMaxDmg) / 2; // steer-ok: the original halves the damage sum here, before the cold-state call (005e8639)
-    int nColdRisk = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_cold) ? 100 : 0;
+    int nColdRisk = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_COLD) ? 100 : 0;
     int nLowLifeRisk = D2Common::Units::GetCurrentLifePercentage(pTarget) < 0x14 ? 100 : 0;
     int nLeftSkillLevel;
     int nRightSkillLevel;
@@ -4958,7 +4958,7 @@ int32_t __fastcall DiabloDecideAction(D2AiGeneralStrc * pDiabloAiCtx, ::UNIT * p
       if (D2Common::Units::GetCurrentLifePercentage(pTargetEnemyUnit) < 20) {
         aActionWeights[2] = 50;
       }
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pTargetEnemyUnit, STATE_cold)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pTargetEnemyUnit, UNIT_STATE_COLD)) {
         aActionWeights[7] = 0;
         aActionWeights[8] = 0;
       }
@@ -5297,8 +5297,8 @@ void __fastcall ThinkDiablo(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
           PlanNextAiMove(pGame, pUnit, 2);
           break;
         }
-        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
-          D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
+          D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
           PlanNextAiMove(pGame, pUnit, 2);
           break;
         }
@@ -5565,7 +5565,7 @@ int32_t __fastcall BaalChooseCombatAction(D2AiGeneralStrc * nAiContext, ::UNIT *
       if (D2Common::Units::GetCurrentLifePercentage(pTargetUnit) < 20) {
         aActionWeights[2] = 50;
       }
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, STATE_cold)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, UNIT_STATE_COLD)) {
         aActionWeights[7] = 0;
         aActionWeights[8] = 0;
       }
@@ -5959,7 +5959,7 @@ BOOL __fastcall SummonCheckSkillCooldownTimer(::SGAMEDATA * pGame, ::UNIT * pUni
     return 1;
 }
 
-// AI tick for Assassin sentry traps (e.g. Lightning Sentry, Death Sentry). Reads attack range and Skill1 from MonStats. Calls SummonCheckSkillCooldownTimer (no-decrement) to bail early if on cooldown. Clears STATE_inferno if active. Finds nearest target via FindTargetAndDistance; if target is within attack range, rolls a random chance (per difficulty) to idle or cast: decrements cooldown via second CheckSkillCooldownTimer call, then fires UnitCastSkill with Skill1 targeting the unit. Idle duration read from MonStats aip fields.
+// AI tick for Assassin sentry traps (e.g. Lightning Sentry, Death Sentry). Reads attack range and Skill1 from MonStats. Calls SummonCheckSkillCooldownTimer (no-decrement) to bail early if on cooldown. Clears UNIT_STATE_INFERNO if active. Finds nearest target via FindTargetAndDistance; if target is within attack range, rolls a random chance (per difficulty) to idle or cast: decrements cooldown via second CheckSkillCooldownTimer call, then fires UnitCastSkill with Skill1 targeting the unit. Idle duration read from MonStats aip fields.
 // 1.14d mac: 002a8dfe
 void __fastcall ThinkAssassinSentry(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -5975,8 +5975,8 @@ void __fastcall ThinkAssassinSentry(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
       return;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     }
 
     int32_t nTargetDist;
@@ -6255,7 +6255,7 @@ int __fastcall CheckSkillConditions(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
             return 0;
           }
         }
-        if (cAiType != '\x01' || pSkillTxt->aurastate <= 0 || (eAuraActiveState = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, (int)pSkillTxt->aurastate) , eAuraActiveState == STATE_none)) {
+        if (cAiType != '\x01' || pSkillTxt->aurastate <= 0 || (eAuraActiveState = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, (int)pSkillTxt->aurastate) , eAuraActiveState == UNIT_STATE_NONE)) {
           if (!pAuraStatList && true) {
             switch (pSkillTxt->aitype) {
               case '\x02':
@@ -6703,7 +6703,7 @@ BOOL __fastcall HasConflictingStateInGroup(::UNIT * pUnit, eD2States eState) {
         if (pStatesTxt->group) {
           bFound = 0;
           nStateGroup = pStatesTxt->group;
-          eGroupState = STATE_none;
+          eGroupState = UNIT_STATE_NONE;
           pDataTable = D2Common::ITEMS::Items::sgptDataTable;
           if (nTxtStatesSize > 0) {
             do {
@@ -6722,7 +6722,7 @@ BOOL __fastcall HasConflictingStateInGroup(::UNIT * pUnit, eD2States eState) {
                 }
               }
 
-              eGroupState += STATE_freeze;
+              eGroupState += UNIT_STATE_FREEZE;
               nStateTxtOffset++;
             } while ((int)eGroupState < nTxtStatesSize);
           }
@@ -7290,7 +7290,7 @@ void __fastcall ThinkVines(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
       pOwner = pTarget;
       if (!nMovePriority) {
         if (pTarget) {
-          bIsInTown = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_poison);
+          bIsInTown = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_POISON);
           if (bIsInTown || (nMovePriority = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, UNITSTAT_poisonresist, 0) , nMovePriority == 100)) {
             WalkTowardsUnitOffset(pGame, pUnit, pOwner, (uint8_t)pMonStats->aip[3][pGame->nDifficulty], 0);
             return;
@@ -7707,7 +7707,7 @@ void __fastcall ThinkDruidWolfFenris(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
       return;
     }
 
-    BOOL bRaging = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_fenris_rage);
+    BOOL bRaging = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_FENRIS_RAGE);
     if (pMonStats->aSkill[0] >= 0 && !bRaging
         && ((int32_t)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[2][pGame->nDifficulty] || !pTarget || pAiParam->ptAi->nArgs[0])) {
       ::UNIT* pCorpse = SKILLS::SkillEMonst::FindNearbyCorpse(pGame, pUnit, pOwner, 10);
@@ -8163,8 +8163,8 @@ void __fastcall ThinkNihlathak(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     int32_t nDistanceToTarget = pAiParam->nDistanceToTarget;
     Quests::QUESTS::A5Q4::OnNihlathakAI(pGame, pUnit);
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     }
 
     if (!pTarget) {
@@ -8272,7 +8272,7 @@ void __fastcall ThinkAncientStatue(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
       int nAncientsState;
       nAncientsState = Quests::QUESTS::A5Q5::GetAncientsState(pGame);
       if (!nAncientsState) {
-        nQuestResult = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis);
+        nQuestResult = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INVIS);
         if (!nQuestResult) {
           D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pUnit), nQuestResult);
           nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
@@ -8309,7 +8309,7 @@ BOOL __fastcall SelectTargetSameLevelFilter(::UNIT * pSelf, ::UNIT * pTarget) {
 void __fastcall ThinkAncientKoric(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    if (Quests::QUESTS::A5Q5::GetQuestDataAncients(pGame) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+    if (Quests::QUESTS::A5Q5::GetQuestDataAncients(pGame) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
       PlanNextAiMove(pGame, pUnit, 25);
       return;
     }
@@ -8566,7 +8566,7 @@ static D2_FORCEINLINE int32_t BaalThroneGetWaveClass(int32_t nSuperUnique) {
     return pSuperUniqTxt->Class;
 }
 
-// Server-side AI think for Baal's throne-room minion-wave controller (AI Function1). Gates on a per-monster next-wave frame counter (nArgs[2]) stored in the AiGeneral params; before that frame it just reschedules. Scans for nearby living monsters via ForEach(radius 0x40); while minions remain alive it idles. When the area is clear it advances the wave (nArgs[0]): for waves 0-4 it looks up the hardcoded SuperUnique for that wave (BAALWAVES_UniqueHardcodedIndex -> superuniques.txt), spawns/announces it (QueueBaalWave sound), casts BaalCorpseExplode, sets the wave-in-progress bit (nArgs[1]|1) and arms the next-wave timer (+0xfa frames). On the final wave (>4, with the bit set) it transforms Baal into his real fight class 0x22f, re-attaches the correct AI, applies STATE_changeclass and a fresh statlist carrying shortparam1=0x22f. Otherwise (waves done) it does normal skill-1 casting against the current target subject to aurastate/auratargetstate checks and a difficulty-scaled seed-RNG roll. Pure server-side AI; no return value.
+// Server-side AI think for Baal's throne-room minion-wave controller (AI Function1). Gates on a per-monster next-wave frame counter (nArgs[2]) stored in the AiGeneral params; before that frame it just reschedules. Scans for nearby living monsters via ForEach(radius 0x40); while minions remain alive it idles. When the area is clear it advances the wave (nArgs[0]): for waves 0-4 it looks up the hardcoded SuperUnique for that wave (BAALWAVES_UniqueHardcodedIndex -> superuniques.txt), spawns/announces it (QueueBaalWave sound), casts BaalCorpseExplode, sets the wave-in-progress bit (nArgs[1]|1) and arms the next-wave timer (+0xfa frames). On the final wave (>4, with the bit set) it transforms Baal into his real fight class 0x22f, re-attaches the correct AI, applies UNIT_STATE_CHANGECLASS and a fresh statlist carrying shortparam1=0x22f. Otherwise (waves done) it does normal skill-1 casting against the current target subject to aurastate/auratargetstate checks and a difficulty-scaled seed-RNG roll. Pure server-side AI; no return value.
 // 1.14d mac: 002aff55
 void __fastcall ThinkBaalThrone(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     // Static local variables (originally global data)
@@ -8621,11 +8621,11 @@ void __fastcall ThinkBaalThrone(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
       if (nWave >= 5) {
         TransformMonsterClass(pGame, pUnit, 0x22f, 1);
         AttachCorrectAiFuncToMonster(pGame, pUnit, UNIT::Monster::GetAiGeneral(pUnit), 0);
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_changeclass, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CHANGECLASS, 1);
         D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, GetTypeInline(pUnit), GetGUIDInline(pUnit));
         if (pStatsEx) {
           D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
-          D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_changeclass);
+          D2Common::Stats::StatsEx::SetState(pStatsEx, UNIT_STATE_CHANGECLASS);
           D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_shortparam1, 0x22f, 0);
         }
 
@@ -8686,7 +8686,7 @@ void __fastcall ThinkBaalToStairs(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
       if (nDistanceToPortal < pMonStats->aip[0][pGame->nDifficulty]) {
         UNIT_TYPE eUnitType;
         Quests::QUESTS::A5Q6::SetFlagToOpenedStairs(pGame);
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_invis, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INVIS, 1);
         D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
         GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
         nGUID = UnitGetId(pUnit); // steer-ok: generated form, kept as emitted

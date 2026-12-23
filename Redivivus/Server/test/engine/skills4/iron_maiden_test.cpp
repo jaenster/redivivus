@@ -30,19 +30,19 @@ D2StatListExStrc * Curse(UNIT * pUnit, UNIT * pCaster) {
     if (!p) {
         return nullptr;
     }
-    StatsEx::SetState(p, STATE_ironmaiden);
+    StatsEx::SetState(p, UNIT_STATE_IRONMAIDEN);
     StatsEx::AttachStatListToUnit(pUnit, p, 1);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_ironmaiden, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_IRONMAIDEN, 1);
     return p;
 }
 
-// Sets the alignment StatsGetAlignment reads: UNITSTAT_alignment of the unit's STATE_alignment list
+// Sets the alignment StatsGetAlignment reads: UNITSTAT_alignment of the unit's UNIT_STATE_ALIGNMENT list
 // (no list reads 0; D2AddStatToStatsListEx stores the value).
 void SetAlignment(UNIT * pUnit, int32_t nAlign) {
-    D2StatListExStrc * p = StatsEx::GetStatsByState(pUnit, STATE_alignment);
+    D2StatListExStrc * p = StatsEx::GetStatsByState(pUnit, UNIT_STATE_ALIGNMENT);
     if (!p) {
         p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pUnit), (int32_t)pUnit->dwId);
-        StatsEx::SetState(p, STATE_alignment);
+        StatsEx::SetState(p, UNIT_STATE_ALIGNMENT);
         StatsEx::AttachStatListToUnit(pUnit, p, 1);
     }
     StatsEx::D2AddStatToStatsListEx(p, UNITSTAT_alignment, nAlign, 0);
@@ -77,7 +77,7 @@ TEST_CASE("skills4: Iron Maiden hands a cursed monster twice its damage back") {
     d2game_units::UnitScope tScope;
     UNIT * pUnit = tPlayer.Unit();
     SkSrv::SetSkill(pUnit, (eD2Skills)kIronMaiden, 1, 1);
-    REQUIRE(SkillTxt(kIronMaiden)->auratargetstate == STATE_ironmaiden);
+    REQUIRE(SkillTxt(kIronMaiden)->auratargetstate == UNIT_STATE_IRONMAIDEN);
     UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     // No curse: 0 and no damage; no damage dealt: 0.

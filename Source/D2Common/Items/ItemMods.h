@@ -162,7 +162,7 @@ int32_t __fastcall PropFuncApplyRolledStat(int32_t nType, struct UNIT * pUnit, s
 // - fparam: socket count value
 // Logic:
 // 1. Validate property pointer is not NULL
-// 2. Set ITEMFLAG_SOCKETED flag on item
+// 2. Set ITEM_FLAG_SOCKETED flag on item
 // 3. Call SetSocketCount with value from property.param
 // This function does NOT use the stat system - it directly modifies the item's
 // socketed flag and socket count fields.
@@ -236,7 +236,7 @@ int32_t __fastcall PropertyFuncMinDamage(int32_t nType, struct UNIT * pUnit, str
 // Logic:
 // Identical to PropertyFuncMinDamage but applies to maximum damage stats.
 // 1. Roll value from property.min/max range
-// 2. Determine if item is weapon (checks ITEMTYPE_Weapon)
+// 2. Determine if item is weapon (checks ITEMTYPE_WEAPON_TYPE)
 // 3. Check ItemsTxt fields (nMaxDam, n2HandMaxDam) to determine which stats to apply
 // 4. Apply to appropriate max damage stats based on weapon configuration
 // Handles same edge cases as MinDamage:
@@ -373,7 +373,7 @@ uint32_t __fastcall AddStatWithLayerFromParam4(uint32_t nType, struct UNIT * pUn
 uint32_t __fastcall AddSkillTabBonus(uint32_t nType, struct UNIT * pUnit, struct UNIT * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct UNIT * pContextUnit);
 // Properties func 11 (att-skill/hit-skill/gethit-skill/kill-skill/death-skill/levelup-skill): resolves the skill level (derived from item level vs. skill req level when <= 0, clamped to max), takes the chance (default 5), and adds the stat with param skill<<6 | level via AddStatToItem. No RNG draw.
 uint32_t __fastcall AddSkillOnEvent(uint32_t nType, struct UNIT * pUnit, struct UNIT * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct UNIT * pContextUnit);
-// Sets the socket count on an item unit. Computes the socket cap from the item's grid dimensions (width*height, max 6) and the item's own max socket limit, rolls a random socket count if none supplied, clamps to [1, cap], then sets ITEMFLAG_SOCKETED and UNITSTAT_item_numsockets on the item. Returns the final socket count, or 0 if the item is invalid or has zero area.
+// Sets the socket count on an item unit. Computes the socket cap from the item's grid dimensions (width*height, max 6) and the item's own max socket limit, rolls a random socket count if none supplied, clamps to [1, cap], then sets ITEM_FLAG_SOCKETED and UNITSTAT_item_numsockets on the item. Returns the final socket count, or 0 if the item is invalid or has zero area.
 uint32_t __fastcall SetSockets(uint32_t nType, struct UNIT * pUnit, struct UNIT * pUnit2, struct D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, int nRolledValue, int32_t nState, uint32_t dwFlags, struct UNIT * pContextUnit);
 // Item-property applier for "skill charges" / charged-skill modifiers (the prop pointed to by pProperty holds skill id at +4, charge spec at +8, level spec at +0xc). Validates pUnit2 is an item and the skill id is valid. Resolves the granted skill level: explicit value, or derived from (item level - skill req level)/4 +1 (clamped to 1..skill max level), or a negative spec meaning a per-level scaling. Resolves the max charge count (explicit, default 5, or per-skill-level computed), clamped to 1..0xff. Rolls a random initial current-charge count from the item seed (RandomRandomNumberSelector). Then adds the charges stat onto the item's stat list (sGetOrCreateStatList + D2AddStatToStatsListEx), packing current/max charges and the skill id+level into the stat value/param using the itemstatcost shift fields. Returns the max charge count (0 on validation failure).
 uint32_t __fastcall AddSkillCharges(uint32_t nType, struct UNIT * pUnit, struct UNIT * pUnit2, struct D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct UNIT * pContextUnit);

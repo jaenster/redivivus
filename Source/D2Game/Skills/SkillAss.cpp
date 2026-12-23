@@ -227,8 +227,8 @@ BOOL __fastcall SrvDoFuncElementalChargeRelease(::SGAMEDATA * pGame, ::UNIT * pU
       if (pRightHandItem == pLeftHandItem || !pRightHandItem || !pLeftHandItem
         || !D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightHandItem)
         || !D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftHandItem)
-        || !D2Common::ITEMS::Items::ITEMSIsA(pRightHandItem, ITEMTYPE_Weapon)
-        || !D2Common::ITEMS::Items::ITEMSIsA(pLeftHandItem, ITEMTYPE_Weapon)) {
+        || !D2Common::ITEMS::Items::ITEMSIsA(pRightHandItem, ITEMTYPE_WEAPON_TYPE)
+        || !D2Common::ITEMS::Items::ITEMSIsA(pLeftHandItem, ITEMTYPE_WEAPON_TYPE)) {
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
         SrvDoFuncChargeUpStackMelee(pGame, pUnit, eSkill, nSkillLvl);
         return 1;
@@ -1123,7 +1123,7 @@ void __fastcall ReleaseChargeUpAttack(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Dam
     D2Common::DATATBLS::ItemStats::StatesMovePgsvToGfx(pUnit);
 }
 
-// Server-side per-hit damage application for the Assassin's dual-wield Whirlwind-style melee attack (also used by other dual-weapon skills). Args (custom calling convention): pGame=SGAMEDATA*, pDamage (in/out D2DamageStrc), pUnit=target, eSkill, pUnit1=skill-context unit, pUnit2(EBX)=attacker. Applies progressive charge-up damage, sets hit flags 3, computes skill min/max damage scaled by the damage struct's enhanced-damage percent (with 64-bit overflow-safe paths), adds kick damage similarly, rolls a uniform value in [min,max] from the attacker seed, and accumulates into pDamage->dwPhysDamage. Then, for each equipped weapon (main + offhand in BODYLOC_R_ARM slot), validates it is an unbroken usable weapon with an owner, toggles its item stats active, calls DamageCalcOffensiveDamage and DispatchChargeUpDamage so both weapons contribute, then restores the main weapon's stat-active flag.
+// Server-side per-hit damage application for the Assassin's dual-wield Whirlwind-style melee attack (also used by other dual-weapon skills). Args (custom calling convention): pGame=SGAMEDATA*, pDamage (in/out D2DamageStrc), pUnit=target, eSkill, pUnit1=skill-context unit, pUnit2(EBX)=attacker. Applies progressive charge-up damage, sets hit flags 3, computes skill min/max damage scaled by the damage struct's enhanced-damage percent (with 64-bit overflow-safe paths), adds kick damage similarly, rolls a uniform value in [min,max] from the attacker seed, and accumulates into pDamage->dwPhysDamage. Then, for each equipped weapon (main + offhand in INVBODYLOC_RARM slot), validates it is an unbroken usable weapon with an owner, toggles its item stats active, calls DamageCalcOffensiveDamage and DispatchChargeUpDamage so both weapons contribute, then restores the main weapon's stat-active flag.
 // 1.14d mac: 0024ce08
 static void __stdcall sFillKickDamage(::SGAMEDATA * pGame, D2DamageStrc * pDamage, ::UNIT * pUnit, eD2Skills eSkill, int32_t pUnit1, ::UNIT * pUnit2) {
     ::UNIT* pMainWeapon;
@@ -1161,17 +1161,17 @@ static void __stdcall sFillKickDamage(::SGAMEDATA * pGame, D2DamageStrc * pDamag
     if (pMainWeapon) {
       int32_t eBodyLoc;
       eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pMainWeapon);
-      pUnit3 = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == BODYLOC_R_ARM ? 5 : 4);
+      pUnit3 = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == INVBODYLOC_RARM ? 5 : 4);
     }
 
-    bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pMainWeapon, ITEMTYPE_Weapon);
+    bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pMainWeapon, ITEMTYPE_WEAPON_TYPE);
     if (!bIsWeaponType || (bOffhandValid = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pMainWeapon) , !bOffhandValid) || (pWeaponOwner = D2Common::Stats::StatsEx::SeverItemGetOwner(pMainWeapon, nullptr) , !pWeaponOwner)) {
       pMainWeapon = 0;
     } else {
       D2Common::Stats::StatsEx::SetItemStatActive(pUnit2, pMainWeapon, 0);
     }
     if (pUnit3 && pUnit3 != pMainWeapon) {
-      bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pUnit3, ITEMTYPE_Weapon);
+      bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pUnit3, ITEMTYPE_WEAPON_TYPE);
       if (bIsWeaponType) {
         bOffhandValid = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pUnit3);
         if (bOffhandValid) {
@@ -1606,7 +1606,7 @@ void __fastcall ClearAllChargeUpStates(::UNIT * pUnit) {
         do {
           nStateBits &= ~(1 << D2_SHIFT_COUNT(nBitIndex));
           eState = nBitIndex + nStateIdBitBase;
-          if (Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws] & D2Common::ITEMS::Items::sgptDataTable->pSingleStateDataTbl[6]->nStateBitmask[(int)eState >> 5]) {
+          if (Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS] & D2Common::ITEMS::Items::sgptDataTable->pSingleStateDataTbl[6]->nStateBitmask[(int)eState >> 5]) {
             pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
             if (pStatList) {
               D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
@@ -1746,7 +1746,7 @@ BOOL __fastcall SrvDoFuncCloakOfShadows(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     return 1;
 }
 
-// Server Do handler for Blade Sentinel (Assassin skill 48). Each call fires a charge-up missile toward the cursor if the per-charge cooldown (SKILL nPar1 frame counter) has elapsed, then advances the cooldown by the charge calc value. If the unit has STATE_inferno active, triggers an anim-timer event afterward. Returns TRUE only when a missile was actually created.
+// Server Do handler for Blade Sentinel (Assassin skill 48). Each call fires a charge-up missile toward the cursor if the per-charge cooldown (SKILL nPar1 frame counter) has elapsed, then advances the cooldown by the charge calc value. If the unit has UNIT_STATE_INFERNO active, triggers an anim-timer event afterward. Returns TRUE only when a missile was actually created.
 // 1.14d mac: 0024c0ed
 BOOL __fastcall SrvDoFuncBladeFury(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nCursorY;
@@ -1793,7 +1793,7 @@ BOOL __fastcall SrvDoFuncBladeFury(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
       D2Common::Skills::SetParam1(pSkill, pGame->dwGameFrame + nChargeCalcVal);
     }
 
-    bHasTarget = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    bHasTarget = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (bHasTarget) {
       UNIT::SUnit::InitAnimTimerEventsWithDelay(pGame, pUnit, 1);
     }
@@ -1811,7 +1811,7 @@ void __fastcall StatExpireCallbackClearStateSetFlag(::UNIT * pUnit, eD2States eS
     pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
 }
 
-// Server sustain function for the Assassin Blade Sentinel charge-up (skill 26 / STATE_inferno). If the unit already has the inferno state, extends the state timeout and fires another BladeSentinel if the cooldown has elapsed; otherwise checks mana, allocates a new state statlist, attaches it, and marks the skill param. Returns TRUE if the skill fired or state was initiated.
+// Server sustain function for the Assassin Blade Sentinel charge-up (skill 26 / UNIT_STATE_INFERNO). If the unit already has the inferno state, extends the state timeout and fires another BladeSentinel if the cooldown has elapsed; otherwise checks mana, allocates a new state statlist, attaches it, and marks the skill param. Returns TRUE if the skill fired or state was initiated.
 // 1.14d mac: 0024c23a
 BOOL __fastcall SrvStFuncBladeFury(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
@@ -1828,7 +1828,7 @@ BOOL __fastcall SrvStFuncBladeFury(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
       return 0;
     }
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_inferno);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_INFERNO);
     if (!pStatList) {
       if (pSkillTxt->startmana > 0 && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0) < pSkillTxt->startmana << 8) {
         return 0;
@@ -1845,8 +1845,8 @@ BOOL __fastcall SrvStFuncBladeFury(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
       GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_REMOVESTATE, nExpireFrame, 0, 0);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
       D2Common::Stats::StatsEx::SetExpireFunc(pStatList, StatExpireCallbackClearStateSetFlag);
-      D2Common::Stats::StatsEx::SetState(pStatList, STATE_inferno);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
+      D2Common::Stats::StatsEx::SetState(pStatList, UNIT_STATE_INFERNO);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 1);
       D2Common::Skills::SetParam1(pSkill, 0);
       return 1;
     }
@@ -2143,13 +2143,13 @@ static uint32_t __stdcall sRollMindBlastConversion(::UNIT * pCaster, int32_t nCh
     return (uint32_t)((int)nMercTypeOrRoll <= nChancePct);
 }
 
-// State-expire callback for the Assassin conversion (Mind Blast convert) effect. Resets the unit's alignment to hostile, clears the conversion state, frees monster target nodes, then restores pre-conversion level/HP from the STATE_conversion_save stat list (scaling current HP proportionally). Removes all flag-8 stat lists (the conversion buff layers).
+// State-expire callback for the Assassin conversion (Mind Blast convert) effect. Resets the unit's alignment to hostile, clears the conversion state, frees monster target nodes, then restores pre-conversion level/HP from the UNIT_STATE_CONVERSION_SAVE stat list (scaling current HP proportionally). Removes all flag-8 stat lists (the conversion buff layers).
 // 1.14d mac: 0024d64a
 void __fastcall OnConversionExpire(::UNIT * pUnit, eD2States eState, D2StatListExStrc * pConversionStats) {
     UNIT::SUnit::SetAlignment(pUnit, 0, 1);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
     GAME::Targets::MonsterFreeUnitNodes(UNIT::SUnit::GetGamePointer(pUnit), pUnit);
-    pConversionStats = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_conversion_save);
+    pConversionStats = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_CONVERSION_SAVE);
     if (pConversionStats) {
       int nConvLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pConversionStats, UNITSTAT_conversion_level, 0);
       int nConvMaxHp = D2Common::Stats::StatsEx::GetBaseStatValue(pConversionStats, UNITSTAT_conversion_maxhp, 0);
@@ -2169,7 +2169,7 @@ void __fastcall OnConversionExpire(::UNIT * pUnit, eD2States eState, D2StatListE
     }
 }
 
-// Server-side application of the Conversion effect (Assassin/Druid "convert enemy to ally") to pUnit, cast by pUnit2 with skill data at pMindBlastArg. RNG-rolls success; on success allocates/refreshes a STATE_conversion statlist with an expiry frame (game frame + base + random duration), sets the OnConversionExpire callback, frees the converted unit's existing minions, sets it to alignment 2 (ally), retargets it, and creates a unit node. Also caps the convert's level/HP/maxhp against the caster via a STATE_conversion_save snapshot when the convert out-levels the caster. Returns 1 on success, 0 if the roll fails or stat allocation fails. Custom register calling convention (pUnit@ECX, pMindBlastArg@EAX).
+// Server-side application of the Conversion effect (Assassin/Druid "convert enemy to ally") to pUnit, cast by pUnit2 with skill data at pMindBlastArg. RNG-rolls success; on success allocates/refreshes a UNIT_STATE_CONVERSION statlist with an expiry frame (game frame + base + random duration), sets the OnConversionExpire callback, frees the converted unit's existing minions, sets it to alignment 2 (ally), retargets it, and creates a unit node. Also caps the convert's level/HP/maxhp against the caster via a UNIT_STATE_CONVERSION_SAVE snapshot when the convert out-levels the caster. Returns 1 on success, 0 if the roll fails or stat allocation fails. Custom register calling convention (pUnit@ECX, pMindBlastArg@EAX).
 static BOOL __stdcall sApplyConversionToUnit(::UNIT * pUnit, ::SGAMEDATA * pGame, ::UNIT * pUnit2, D2MindBlastArgStrc * pMindBlastArg) {
     UNIT_TYPE eOwnerUnitType;
     int nHpResultLo;
@@ -2182,17 +2182,17 @@ static BOOL __stdcall sApplyConversionToUnit(::UNIT * pUnit, ::SGAMEDATA * pGame
     }
 
     int nExpireFrame = D2Common::Seed::UnitGetModuloFromSeed(&pUnit2->sSeed, pMindBlastArg->nConvertLengthRange) + pGame->dwGameFrame + pMindBlastArg->nConvertLength;
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_conversion);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_CONVERSION);
     if (!pStatList) {
       pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0x802, nExpireFrame, !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
       if (!pStatList) {
         return 0;
       }
 
-      D2Common::Stats::StatsEx::SetState(pStatList, STATE_conversion);
+      D2Common::Stats::StatsEx::SetState(pStatList, UNIT_STATE_CONVERSION);
       D2Common::Stats::StatsEx::SetExpireFunc(pStatList, OnConversionExpire);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_conversion, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CONVERSION, 1);
     }
 
     D2Common::Stats::StatsEx::SetStatListTimeout(pStatList, nExpireFrame);
@@ -2214,14 +2214,14 @@ static BOOL __stdcall sApplyConversionToUnit(::UNIT * pUnit, ::SGAMEDATA * pGame
       return 1;
     }
 
-    pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_conversion_save);
+    pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_CONVERSION_SAVE);
     if (pStatList) {
       return 1;
     }
     pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (pStatList) {
       int32_t nHpShifted;
-      D2Common::Stats::StatsEx::SetState(pStatList, STATE_conversion_save);
+      D2Common::Stats::StatsEx::SetState(pStatList, UNIT_STATE_CONVERSION_SAVE);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
       nHpScaledFull = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8;
       nMaxHpShifted = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;

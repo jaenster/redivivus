@@ -72,7 +72,7 @@ BOOL __fastcall SrvDoFuncMultiHitAttack(::SGAMEDATA * pGame, struct UNIT * pUnit
 BOOL __fastcall SrvDoFuncLightningStrike(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Server do-function for Amazon skill 0x0F (Decoy). Looks up the monster class to summon via GetSummonMonsterClassId, spawns it with CreateSummon, sets its owner, copies a percentage of the caster's max HP as decoy HP (via calc[2]), copies the caster's level, applies revive/buff logic, schedules a despawn event (calc[1] frames), attaches the unit to the target node table, and sets overlay 0xAB. Returns 1 on success.
 BOOL __fastcall SrvDoFuncSummonDecoy(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Summon Valkyrie do-func. Looks up the Valkyrie monster class via GetSummonMonsterClassId, creates the pet unit via CreateSummon, then: revives the corpse slot via SKILLNEC_ReviveCorpseAsMinion, applies summon buffs, fires the AI-think timer event, applies the STATE_valkyrie aura state, stores the owner, and adds the unit to the target node table.
+// Summon Valkyrie do-func. Looks up the Valkyrie monster class via GetSummonMonsterClassId, creates the pet unit via CreateSummon, then: revives the corpse slot via SKILLNEC_ReviveCorpseAsMinion, applies summon buffs, fires the AI-think timer event, applies the UNIT_STATE_VALKYRIE aura state, stores the owner, and adds the unit to the target node table.
 BOOL __fastcall SrvDoFuncSummonValkyrie(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 #endif // D2_MODULE_D2Game
 // 1 internal function (defined in .cpp)

@@ -2116,19 +2116,19 @@ void __fastcall SCmdForceStopSkill(D2SCmdForceStopSkillStrc * pBytes) {
     switch (pSkillsTxt->srvdofunc) {
       case 0x43:
         SKILLS::SkillsPal::StopAndClearUninterruptable(pUnit, eSkill);
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_skill_move, 0);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SKILL_MOVE, 0);
         return;
       case 0x4d:
       case 0x4e:
         SKILLS::SkillsBar::HandleTeleportLanding(pUnit);
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_skill_move, 0);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SKILL_MOVE, 0);
         return;
       case 0x4c:
         SKILLS::SkillsBar::StopAndClearSound(pUnit, eSkill);
         break;
     }
 
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_skill_move, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SKILL_MOVE, 0);
 }
 
 // 1.14d mac: 00079f37
@@ -3522,10 +3522,10 @@ void __fastcall sSCmd_NewMonsterEx(char * pPacketData) {
       }
 
       if (!pStatList) {
-        pStatList = D2Common::Stats::StatsEx::GetStatList(pUnit, STATE_none, 0x40);
+        pStatList = D2Common::Stats::StatsEx::GetStatList(pUnit, UNIT_STATE_NONE, 0x40);
         if (!pStatList) {
           pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0x40, 0, D2Common::Units::GetType(pUnit), D2Common::Units::GetGUID(pUnit));
-          D2Common::Stats::StatsEx::SetState(pStatList, STATE_none);
+          D2Common::Stats::StatsEx::SetState(pStatList, UNIT_STATE_NONE);
           D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
         }
       }

@@ -394,7 +394,7 @@ static BOOL sCheckTargetReachable(D2PathPointStrc * pGameCoord, D2DynamicPathStr
       exit(-1);
     }
 
-    if (pPath->eType == PATHTYPE_MISSILE) {
+    if (pPath->eType == PATH_TYPE_MISSILE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x145);
       exit(-1);
     }

@@ -48,12 +48,12 @@ TEST_CASE("skills3: Mind Blast converts a higher monster down to the caster's le
         SetStat(pMonster, UNITSTAT_hitpoints, nMaxHp << 8);
         Aim(pUnit, pMonster);
         Cast(pUnit, SKILL_MindBlast, 20);
-        bConverted = HasState(pMonster, STATE_conversion);
+        bConverted = HasState(pMonster, UNIT_STATE_CONVERSION);
         tPlayer.Reset();
     }
     REQUIRE(bConverted);
     CHECK(D2Common::Stats::StatsEx::StatsGetAlignment(pMonster) == 2);
-    D2StatListExStrc * pSave = StatsEx::GetStatsByState(pMonster, STATE_conversion_save);
+    D2StatListExStrc * pSave = StatsEx::GetStatsByState(pMonster, UNIT_STATE_CONVERSION_SAVE);
     REQUIRE(pSave != nullptr);
     CHECK(StatsEx::GetBaseStatValue(pSave, UNITSTAT_conversion_level, 0) == nMonsterLevel);
     CHECK(StatsEx::GetBaseStatValue(pSave, UNITSTAT_conversion_maxhp, 0) == nMaxHp);
@@ -62,19 +62,19 @@ TEST_CASE("skills3: Mind Blast converts a higher monster down to the caster's le
     CHECK(StatsEx::GetUnitStat(pMonster, UNITSTAT_maxhp, 0) == nScaledMax << 8);
     // The conversion list expires at its timeout; 0x005d7310 turns the monster hostile again and puts
     // back the saved level and maximum, its life scaled back by the same ratio.
-    D2StatListExStrc * pConv = StatsEx::GetStatsByState(pMonster, STATE_conversion);
+    D2StatListExStrc * pConv = StatsEx::GetStatsByState(pMonster, UNIT_STATE_CONVERSION);
     REQUIRE(pConv != nullptr);
     const int nExpire = StatsEx::GetExpireFrame(pConv);
     REQUIRE(nExpire > (int)pGame->dwGameFrame);
     // Half its life the frame before (the monster regenerates meanwhile).
     d2game_units::Tick(nExpire - (int)pGame->dwGameFrame - 1);
-    REQUIRE(HasState(pMonster, STATE_conversion));
+    REQUIRE(HasState(pMonster, UNIT_STATE_CONVERSION));
     const int32_t nHpNow = 2;
     SetStat(pMonster, UNITSTAT_hitpoints, nHpNow << 8);
     d2game_units::Tick(2);
-    CHECK_FALSE(HasState(pMonster, STATE_conversion));
+    CHECK_FALSE(HasState(pMonster, UNIT_STATE_CONVERSION));
     CHECK(D2Common::Stats::StatsEx::StatsGetAlignment(pMonster) == 0);
-    CHECK(StatsEx::GetStatsByState(pMonster, STATE_conversion_save) == nullptr);
+    CHECK(StatsEx::GetStatsByState(pMonster, UNIT_STATE_CONVERSION_SAVE) == nullptr);
     CHECK(Stat(pMonster, UNITSTAT_level) == nMonsterLevel);
     CHECK(StatsEx::GetUnitStat(pMonster, UNITSTAT_maxhp, 0) == nMaxHp << 8);
     // Life: the saved maximum times life / current maximum, held to [1, current maximum] (the asm
@@ -151,7 +151,7 @@ TEST_CASE("skills3: Blade Fury starts its inferno state for 21 frames and a rest
     Aim(pUnit, pTarget);
     // 0x005d69d0: no inferno list -> a list expiring 21 frames on, skill param1 0.
     REQUIRE(Ass::SrvStFuncBladeFury(pGame, pUnit, SKILL_BladeFury, 3) == 1);
-    D2StatListExStrc * pList = StatsEx::GetStatsByState(pUnit, STATE_inferno);
+    D2StatListExStrc * pList = StatsEx::GetStatsByState(pUnit, UNIT_STATE_INFERNO);
     REQUIRE(pList != nullptr);
     CHECK(StatsEx::GetExpireFrame(pList) == (int)pGame->dwGameFrame + 21);
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_BladeFury);
@@ -162,7 +162,7 @@ TEST_CASE("skills3: Blade Fury starts its inferno state for 21 frames and a rest
     SkSrv::SetSkill(pUnit, SKILL_BladeFury, 3, 1);
     const int32_t nMana = Stat(pUnit, UNITSTAT_mana);
     Ass::SrvStFuncBladeFury(pGame, pUnit, SKILL_BladeFury, 3);
-    CHECK(StatsEx::GetStatsByState(pUnit, STATE_inferno) == pList);
+    CHECK(StatsEx::GetStatsByState(pUnit, UNIT_STATE_INFERNO) == pList);
     CHECK(StatsEx::GetExpireFrame(pList) == (int)pGame->dwGameFrame + 7);
     CHECK(Stat(pUnit, UNITSTAT_mana) <= nMana);
     Uncast(pUnit, aBefore);

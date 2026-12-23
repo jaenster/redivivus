@@ -340,7 +340,7 @@ void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
     }
 
     sDamage.wResultFlags = 1;
-    bResult = D2Common::DATATBLS::ItemStats::StatsGetState(pEnemy, STATE_uninterruptable);
+    bResult = D2Common::DATATBLS::ItemStats::StatsGetState(pEnemy, UNIT_STATE_UNINTERRUPTABLE);
     if (!bResult) {
       sDamage.wResultFlags |= 4;
     }

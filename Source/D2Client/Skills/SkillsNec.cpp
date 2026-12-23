@@ -502,7 +502,7 @@ BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(::UNIT * pUnit, eD2Ski
       return 0;
     }
 
-    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pTargetItem, ITEMFLAG_IDENTIFIED, 0x22c, ".\\SKILLS\\SkillsNec.cpp");
+    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pTargetItem, ITEM_FLAG_IDENTIFIED, 0x22c, ".\\SKILLS\\SkillsNec.cpp");
     if (!bIsIdentified) {
       return 0;
     }

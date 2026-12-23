@@ -90,22 +90,22 @@ TEST_CASE("d2game items3: a broken weapon is restored to full durability by the 
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    UNIT * pWeapon = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pWeapon = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pWeapon != nullptr);
     const int32_t nMax = StatsEx::GetMaxDurabilityFromUnit(pWeapon);
     REQUIRE(nMax > 0);
-    REQUIRE_FALSE(Flag(pWeapon, ITEMFLAG_BROKEN));
+    REQUIRE_FALSE(Flag(pWeapon, ITEM_FLAG_BROKEN));
 
     // BreakItem: the broken flag and no durability.
     IMode::BreakItem(pGame, pUnit, pWeapon);
-    CHECK(Flag(pWeapon, ITEMFLAG_BROKEN));
+    CHECK(Flag(pWeapon, ITEM_FLAG_BROKEN));
     CHECK(Stat(pWeapon, UNITSTAT_durability) == 0);
 
     // RepairItem finds it broken and hands it to ProcessItemFlags: restored, not broken, the item's
     // maximum durability back.
     D2Game::UNIT::SUNITNPC::RepairItem(pGame, pWeapon, pUnit);
-    CHECK_FALSE(Flag(pWeapon, ITEMFLAG_BROKEN));
-    CHECK(Flag(pWeapon, ITEMFLAG_RESTORED));
+    CHECK_FALSE(Flag(pWeapon, ITEM_FLAG_BROKEN));
+    CHECK(Flag(pWeapon, ITEM_FLAG_RESTORED));
     CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax);
 
     // A worn but unbroken item: RepairItem sets the durability to the maximum directly.
@@ -120,7 +120,7 @@ TEST_CASE("d2game items3: the replenish stats add one durability or one quantity
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    UNIT * pWeapon = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pWeapon = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pWeapon != nullptr);
     const int32_t nMax = StatsEx::GetMaxDurabilityFromUnit(pWeapon);
     REQUIRE(nMax > 2);
@@ -137,7 +137,7 @@ TEST_CASE("d2game items3: the replenish stats add one durability or one quantity
     CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax);
     IMode::ReplenishItem(pGame, pWeapon);
     CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax);
-    // A broken item is skipped for durability (CheckItemFlag ITEMFLAG_BROKEN first).
+    // A broken item is skipped for durability (CheckItemFlag ITEM_FLAG_BROKEN first).
     IMode::BreakItem(pGame, pUnit, pWeapon);
     IMode::ReplenishItem(pGame, pWeapon);
     CHECK(Stat(pWeapon, UNITSTAT_durability) == 0);

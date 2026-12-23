@@ -247,18 +247,18 @@ static eD2PathTypes __stdcall sGetPathCount(eD2PathTypes ePathType, uint8_t nDis
     }
 
     switch (ePathType) {
-      case PATHTYPE_TOWARD:
+      case PATH_TYPE_TOWARD:
 
-      case PATHTYPE_STRAIGHT:
+      case PATH_TYPE_STRAIGHT:
 
-      case PATHTYPE_STRAIGHT_STRICT:
+      case PATH_TYPE_STRAIGHT_STRICT:
 
-      case PATHTYPE_TOWARD_FINISH:
+      case PATH_TYPE_TOWARD_FINISH:
         D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
       pUnit->eUnitFlags |= UNITFLAG_DOUPDATE;
       D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 0xf);
       D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
-      return PATHTYPE_FOLLOW_WALL;
+      return PATH_TYPE_FOLLOW_WALL;
     }
 
     return ePathType;
@@ -288,7 +288,7 @@ static void sSetVelocityPercent(::UNIT * pUnit, D2MonsterPathParamStrc * pPathPa
 // Updates per-game path-use counters (pGame->nPathCount[n] and nPathCountCount) after resolving the effective path type and velocity from pPathParam overrides. Calls GetPathCount to compute the path, sets nDistanceToTarget=10 if a target unit exists and the path succeeded, resets pPathParam combat/stat fields. Central accounting point for monster movement pathfinding statistics.
 static void __stdcall sAddGamePathCount(int32_t ePathTypeOrEngaged, uint8_t byMonStat2OrDist, ::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nMonStatOrVelocity, D2MonsterPathParamStrc * pPathParam) {
     eD2PathTypes nPathCount;
-    if (pPathParam->nPathTypeOverride != PATHTYPE_IDASTAR) {
+    if (pPathParam->nPathTypeOverride != PATH_TYPE_IDASTAR) {
       ePathTypeOrEngaged = pPathParam->nPathTypeOverride;
     }
     if (pPathParam->nVelocityOverride) {
@@ -304,7 +304,7 @@ static void __stdcall sAddGamePathCount(int32_t ePathTypeOrEngaged, uint8_t byMo
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     int32_t nDistToTarget = -1;
     if (ePathTypeOrEngaged == PATH_TYPE_NONE) {
-      nPathCount = PATHTYPE_IDASTAR;
+      nPathCount = PATH_TYPE_IDASTAR;
       nMonStatOrVelocity = 0;
     } else {
       ::UNIT* pTargetUnit;
@@ -312,11 +312,11 @@ static void __stdcall sAddGamePathCount(int32_t ePathTypeOrEngaged, uint8_t byMo
         byMonStat2OrDist = 5;
       }
       if (ePathTypeOrEngaged == PATH_TYPE_BEST) {
-        ePathTypeOrEngaged = PATHTYPE_TOWARD_FINISH;
+        ePathTypeOrEngaged = PATH_TYPE_TOWARD_FINISH;
       }
 
       nPathCount = sGetPathCount(ePathTypeOrEngaged, byMonStat2OrDist, pUnit, pPathParam);
-      if (nPathCount != PATHTYPE_ASTAR_ALT) {
+      if (nPathCount != PATH_TYPE_ASTAR_ALT) {
         pTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath);
         if (pTargetUnit) {
           nDistToTarget = 10;
@@ -327,7 +327,7 @@ static void __stdcall sAddGamePathCount(int32_t ePathTypeOrEngaged, uint8_t byMo
     pPathParam->nDistanceToTarget = nDistToTarget;
     pPathParam->nVelocity = nMonStatOrVelocity;
     pGame->nPathCount[nPathCount]++;
-    if (nPathCount == PATHTYPE_IDASTAR) {
+    if (nPathCount == PATH_TYPE_IDASTAR) {
       return;
     }
 
@@ -574,7 +574,7 @@ static void SetAiState(::UNIT * pUnit, uint32_t nNewAiState) {
     D2Game::Monster::SetAiState(pUnit, nNewAiState);
 }
 
-// Periodic server HP-regen/poison-tick event handler for a unit (reschedules itself each game frame). Computes net HP regen (subtracting the server-side hpregen component when a progressive state applies); unless STATE_preventheal blocks healing, applies the delta to UNITSTAT_hitpoints clamped to TxtMaxHp. Town rooms skip damage so you don't die in town. When the HP% changes by more than the threshold it broadcasts packet 0xAB and updates last_sent_hp_pct. If HP reaches zero (and not already dying), it locates the poison/state attacker via GetStatsByState/owner-GUID lookup and either sets STATE_death_delay (if uninterruptable) or calls KillMonster and dispatches death (event 10) and kill-credit (event 9) events.
+// Periodic server HP-regen/poison-tick event handler for a unit (reschedules itself each game frame). Computes net HP regen (subtracting the server-side hpregen component when a progressive state applies); unless UNIT_STATE_PREVENTHEAL blocks healing, applies the delta to UNITSTAT_hitpoints clamped to TxtMaxHp. Town rooms skip damage so you don't die in town. When the HP% changes by more than the threshold it broadcasts packet 0xAB and updates last_sent_hp_pct. If HP reaches zero (and not already dying), it locates the poison/state attacker via GetStatsByState/owner-GUID lookup and either sets UNIT_STATE_DEATH_DELAY (if uninterruptable) or calls KillMonster and dispatches death (event 10) and kill-credit (event 9) events.
 // 1.14d mac: 001dba79
 void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnused, int32_t nUnused2) {
     ROOM* pUnitRoom;
@@ -584,7 +584,7 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_
       nHpRegen -= D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_hpregen, 0);
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_preventheal) && nHpRegen >= 0) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PREVENTHEAL) && nHpRegen >= 0) {
       return;
     }
 
@@ -628,7 +628,7 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_
     }
 
     D2StatListExStrc* pStatList = 0;
-    aPoisonStateSearch[0] = STATE_poison;
+    aPoisonStateSearch[0] = UNIT_STATE_POISON;
     aPoisonStateSearch[1] = (eD2States)0x3e;
     int i = 0;
     do {
@@ -646,8 +646,8 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_
       pAttacker = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Stats::StatsEx::GetOwnerType(pStatList), D2Common::Stats::StatsEx::GetOwnerGUID(pStatList));
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_death_delay, 1);
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_DEATH_DELAY, 1);
       return;
     }
 
@@ -877,7 +877,7 @@ static void sApplyDeathAreaDamage(::SGAMEDATA * pGame, ::UNIT * pUnit) {
             nTargetHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0) >> 5;
             sDamage.dwPhysDamage = nTargetHp;
             sDamage.wResultFlags = 1;
-            _bInRange = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_uninterruptable);
+            _bInRange = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_UNINTERRUPTABLE);
             if (!_bInRange) {
               sDamage.wResultFlags |= 4;
             }
@@ -1076,8 +1076,8 @@ BOOL __fastcall MonmodeStartNeutral(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
       return 1;
     }
 
-    eD2States eDeathState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_stunned);
-    if (eDeathState != STATE_none) {
+    eD2States eDeathState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_STUNNED);
+    if (eDeathState != UNIT_STATE_NONE) {
       GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 0x2d, 0, 0);
       return 1;
     }
@@ -1573,12 +1573,12 @@ int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeSt
 
     D2DynamicPathStrc* pDynPath = pUnit->pPath.pDynamicPath;
     const eD2MonsterAnimMode eTargetMode = pMonsterKill->nUnitMode;
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x753);
       exit(-1);
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
       UNIT::SUnit::SetUninterruptableState(pUnit, 0);
       if (UnitIsDead(pUnit)) {
         return 1;

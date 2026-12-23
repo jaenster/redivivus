@@ -1902,7 +1902,7 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32
       case UNIT_PLAYER:
         pDynamicPath->nCollisionFlag = COLLIDE_PLAYER;
         pDynamicPath->nMoveTestCollisionMask = PLAYER_COLLISION_DEFAULT;
-        SetPathType(pDynamicPath, PATHTYPE_STRAIGHT);
+        SetPathType(pDynamicPath, PATH_TYPE_STRAIGHT);
         pDynamicPath->bDistMax = 73;
         pDynamicPath->nIdaStarVariable = 70;
         break;
@@ -1915,13 +1915,13 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32
         }
 
         pDynamicPath->dwFlags &= 0xFFF800FF;
-        pDynamicPath->eType = PATHTYPE_TOWARD;
+        pDynamicPath->eType = PATH_TYPE_TOWARD;
         pDynamicPath->nDirOffset = 0;
-        if (pDynamicPath->ePrevType == PATHTYPE_KNOCKBACK_CLIENT) {
+        if (pDynamicPath->ePrevType == PATH_TYPE_KNOCKBACK_CLIENT) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x871);
           exit(-1);
         }
-        if (pDynamicPath->ePrevType == PATHTYPE_KNOCKBACK_SERVER) {
+        if (pDynamicPath->ePrevType == PATH_TYPE_KNOCKBACK_SERVER) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x872);
           exit(-1);
         }
@@ -1950,7 +1950,7 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32
       case UNIT_MISSILE:
         pDynamicPath->nCollisionFlag = 0;
         pDynamicPath->nMoveTestCollisionMask = 0;
-        SetPathType(pDynamicPath, PATHTYPE_MISSILE);
+        SetPathType(pDynamicPath, PATH_TYPE_MISSILE);
         break;
     }
 

@@ -782,11 +782,11 @@ void __fastcall SendUnitMessagePacket(::UNIT * pUnit, ::UNIT * pTarget, uint16_t
     AppendMessage(pUnit, pMsg);
 }
 
-// Clears STATE_skill_move on pUnit, allocates a D2SUnitMsgStrc (packet 0xA5) from the unit's memory pool, fills in the unit type, GUID, and wParam, appends it to the unit's message queue (pMsgFirst/pMsgLast), then calls RoomLinkUnitToUpdateList to schedule the unit for a network update.
+// Clears UNIT_STATE_SKILL_MOVE on pUnit, allocates a D2SUnitMsgStrc (packet 0xA5) from the unit's memory pool, fills in the unit type, GUID, and wParam, appends it to the unit's message queue (pMsgFirst/pMsgLast), then calls RoomLinkUnitToUpdateList to schedule the unit for a network update.
 // @sourcefile .\UNIT\SUnitMsg.cpp
 // 1.14d mac: 0028509f
 void __fastcall QueueEndSkillMove(::UNIT * pUnit, int wSkillId) {
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_skill_move, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SKILL_MOVE, 0);
     D2SUnitMsgStrc* pMsg = (D2SUnitMsgStrc*)D2_ALLOC_POOL_AT(!pUnit ? nullptr : pUnit->pMemory, offsetof(D2SUnitMsgStrc, uArgs) + sizeof(D2SUnitMsgA5Strc), ".\\UNIT\\SUnitMsg.cpp", 0x30f);
     memset(&pMsg->nOpcode, 0, offsetof(D2SUnitMsgStrc, uArgs) + sizeof(D2SUnitMsgA5Strc) - offsetof(D2SUnitMsgStrc, nOpcode));
     pMsg->pNext = 0;
@@ -1010,7 +1010,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT 
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         PLAYER::PlayerMsg::SendInitUpdateAttributes(pUnit, pClient);
-        if (UnitIsDead(pUnit) && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody)) {
+        if (UnitIsDead(pUnit) && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PLAYERBODY)) {
           ::UNIT* pOwner = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::GetOwnerGUID(!pUnit ? nullptr : pUnit->pInventory));
           if (!pOwner) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb8);
@@ -1029,7 +1029,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT 
         break;
       case UNIT_MONSTER:
         D2Game::Monster::MonsterMsg::SendUpdateToClient(pGame, pUnit, pClient);
-        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_valkyrie) || UnitGetClass(pUnit) == MonsterUnitIronGolem || UnitGetClass(pUnit) == MonsterUnitWarrior || UnitGetClass(pUnit) == MonsterUnitMaster) {
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_VALKYRIE) || UnitGetClass(pUnit) == MonsterUnitIronGolem || UnitGetClass(pUnit) == MonsterUnitWarrior || UnitGetClass(pUnit) == MonsterUnitMaster) {
           PLAYER::Player::SendAllItemsToClient(pUnit, pClient);
         }
         break;

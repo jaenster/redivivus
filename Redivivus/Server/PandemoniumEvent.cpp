@@ -128,7 +128,7 @@ int32_t BaalDecideAction(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, UNIT
     Rules::BaalFacts f;
     f.bMelee = Units::IsInMeleeRange(pUnit, pTarget, 0) != 0;
     f.bClear = AI::CollisionWithWall(pUnit, pTarget) != 0;
-    f.bTargetCold = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_cold) != 0;
+    f.bTargetCold = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_COLD) != 0;
     f.bTargetFeared = AI::Baal::HasPowerfulSkill(pTarget) != 0;
     f.nLife = Units::GetCurrentLifePercentage(pUnit);
     f.nTargetLife = Units::GetCurrentLifePercentage(pTarget);

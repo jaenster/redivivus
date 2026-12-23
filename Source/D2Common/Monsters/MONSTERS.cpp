@@ -830,7 +830,7 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;
         *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
-        DATATBLS::ItemStats::SetState(pUnit, STATE_invis, 1);
+        DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INVIS, 1);
         return;
 
       case MonsterUnitCrab:

@@ -339,7 +339,7 @@ BOOL __fastcall CltStFuncInitLeapTeleportDest(::UNIT * pUnit, eD2Skills eSkill, 
     }
 
     if (pUnit == UNIT::Player::GetPlayerUnitUI()) {
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
         return 0;
       }
 
@@ -698,7 +698,7 @@ BOOL __fastcall CltStFuncFindTeleportPositionForTarget(::UNIT * pUnit, eD2Skills
     ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (pUnit == pPlayerUnit_lcl) {
       eD2Skills eCurrentSkillId;
-      bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
+      bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE);
       if (bInMeleeRange) {
         return 0;
       }
@@ -865,7 +865,7 @@ BOOL __fastcall CltStFuncCalcWhirlwindDestViaPathfind(::UNIT * pUnit, eD2Skills 
         return 0;
       }
 
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
         return 0;
       }
     }

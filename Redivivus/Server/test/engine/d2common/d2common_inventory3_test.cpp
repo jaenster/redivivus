@@ -226,7 +226,7 @@ TEST_CASE("d2common: the equip action of a body slot outside the arms") {
     CHECK(Action(pl, kHead, nullptr) == 0);
     CHECK(Action(pl, kHead, cap) == 1);
     CHECK(Action(pl, kTorso, cap) == 0);       // a helm does not fit the torso
-    CHECK(Action(pl, 0, nullptr) == 0);        // BODYLOC_NONE
+    CHECK(Action(pl, 0, nullptr) == 0);        // INVBODYLOC_NONE
     D2cWear(pl, cap, kHead);
     CHECK(Action(pl, kHead, cap2) == 5);
     CHECK(Action(pl, kHead, nullptr) == 3);
@@ -440,10 +440,10 @@ TEST_CASE("d2common: backpack searches by item type, stack and tome") {
     CHECK(Inv::FindItemByType(inv, ITEMTYPE_ThrowingKnife, nullptr) == knives);
     CHECK(Inv::FindItemByType(inv, ITEMTYPE_ThrowingKnife, knives) == knives2);
     CHECK(Inv::FindItemByType(inv, ITEMTYPE_ThrowingKnife, knives2) == nullptr);
-    CHECK(Inv::FindItemByType(inv, ITEMTYPE_Weapon, ring) == knives);
-    CHECK(Inv::FindItemByType(inv, ITEMTYPE_Book, nullptr) == tome);
+    CHECK(Inv::FindItemByType(inv, ITEMTYPE_WEAPON_TYPE, ring) == knives);
+    CHECK(Inv::FindItemByType(inv, ITEMTYPE_BOOK, nullptr) == tome);
     CHECK(Inv::FindItemByType(inv, ITEMTYPE_Circlet, nullptr) == nullptr);
-    CHECK(Inv::FindItemByType(nullptr, ITEMTYPE_Book, nullptr) == nullptr);
+    CHECK(Inv::FindItemByType(nullptr, ITEMTYPE_BOOK, nullptr) == nullptr);
 
     // A stack with room (quantity below items.txt maxstack) takes more knives.
     UNIT * loose = D2cNewItemByCode(kKnife, 6);
@@ -519,10 +519,10 @@ TEST_CASE("d2common: worn items are found by code and type outside the swap arms
     CHECK(Inv::FindItemByCodeInMain(inv, 0x2a2a2a2a, nullptr) == nullptr);  // no such code
     CHECK(Inv::FindItemByCodeInMain(nullptr, kCap, nullptr) == nullptr);
 
-    CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Weapon, nullptr) == axe);
-    CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Weapon, axe2) == axe2);
+    CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_WEAPON_TYPE, nullptr) == axe);
+    CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_WEAPON_TYPE, axe2) == axe2);
     CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Helm, nullptr) == cap);
-    CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Book, nullptr) == nullptr);
+    CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_BOOK, nullptr) == nullptr);
     CHECK(Inv::GetEquippedItemByType(nullptr, ITEMTYPE_Helm, nullptr) == nullptr);
 
     // FindItemByCodeInStash sizes grid 2 as the 13x1 body grid (as 0063d010 does, matched); a

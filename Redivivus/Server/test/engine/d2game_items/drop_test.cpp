@@ -133,7 +133,7 @@ TEST_CASE("d2game items: the room spawners make ground items of the asked catego
         REQUIRE(pArmor != nullptr);
         REQUIRE(pWeapon != nullptr);
         CHECK(CItems::ITEMSIsA(pArmor, ITEMTYPE_AnyArmor));
-        CHECK(CItems::ITEMSIsA(pWeapon, ITEMTYPE_Weapon));
+        CHECK(CItems::ITEMSIsA(pWeapon, ITEMTYPE_WEAPON_TYPE));
         CHECK(ModeOf(pArmor) == eD2ItemAnimMode_ns::Ground);
         CHECK(ModeOf(pWeapon) == eD2ItemAnimMode_ns::Ground);
         // The base item's items.txt level is within the room's item level.
@@ -143,7 +143,7 @@ TEST_CASE("d2game items: the room spawners make ground items of the asked catego
         CHECK(ItemsTxtOf(pWeapon)->bSpawnable);
         if (pMisc) {
             CHECK_FALSE(CItems::ITEMSIsA(pMisc, ITEMTYPE_AnyArmor));
-            CHECK_FALSE(CItems::ITEMSIsA(pMisc, ITEMTYPE_Weapon));
+            CHECK_FALSE(CItems::ITEMSIsA(pMisc, ITEMTYPE_WEAPON_TYPE));
             FreeGround(pMisc);
         }
         FreeGround(pArmor);

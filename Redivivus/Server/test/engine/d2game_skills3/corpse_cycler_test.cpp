@@ -55,7 +55,7 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     REQUIRE(pVine != nullptr);
     UNIT * pCorpse = SpawnCorpse(pDruid, pDruid, 0, 3, 0);
     REQUIRE(pCorpse != nullptr);
-    REQUIRE_FALSE(HasState(pCorpse, STATE_corpse_noselect));
+    REQUIRE_FALSE(HasState(pCorpse, UNIT_STATE_CORPSE_NOSELECT));
 
     const D2SkillsTxt * pTxt = SkillTxt(c.nCyclerSkill);
     const int nMissile = pTxt->srvmissile[1];
@@ -81,7 +81,7 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     Aim(pVine, pCorpse);
     const d2game_skills::UnitSet tBefore = d2game_units::AllUnits();
     CHECK(D2Game::SKILLS::SkillEMonst::SrvStFuncCorpseCycler(pGame, pVine, (eD2Skills)c.nCyclerSkill, nLevel) == 1);
-    CHECK(HasState(pCorpse, STATE_corpse_noselect));
+    CHECK(HasState(pCorpse, UNIT_STATE_CORPSE_NOSELECT));
     UNIT * pMissile = nullptr;
     for (UNIT * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
         if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, (uint32_t)p->dwId)) && (int)p->nClassId == nMissile) {
@@ -107,8 +107,8 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     // The recycler: once Param1 frames ran (GetRemainingFrames is total minus the countdown) the owner
     // gets calc1 percent of its maximum.
     REQUIRE(pMis->Param1 > 0);
-    // No mana regeneration meanwhile (STATE_nomanaregen), so the gift is all that changes.
-    D2Common::DATATBLS::ItemStats::SetState(pDruid, STATE_nomanaregen, 1);
+    // No mana regeneration meanwhile (UNIT_STATE_NOMANAREGEN), so the gift is all that changes.
+    D2Common::DATATBLS::ItemStats::SetState(pDruid, UNIT_STATE_NOMANAREGEN, 1);
     const uint32_t nGuid = pMissile->dwId;
     for (int i = 0; i < 80; i++) {
         UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MISSILE, nGuid);
@@ -118,7 +118,7 @@ void RunCycler(const CyclerCase & c, const char * szName) {
         d2game_units::Tick(1);
     }
     CHECK((StatsEx::StatsGetCurrentStat(pDruid, c.eStat, 0) >> 8) == nExpect);
-    D2Common::DATATBLS::ItemStats::SetState(pDruid, STATE_nomanaregen, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pDruid, UNIT_STATE_NOMANAREGEN, 0);
     Uncast(pDruid, aBefore);
     tDruid.Reset();
 }

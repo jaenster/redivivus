@@ -243,7 +243,7 @@ struct UNIT * __stdcall INVENTORYGetHandItem(struct D2InventoryStrc * pInventory
 struct UNIT * __stdcall FindBackpackItemForStack(struct D2InventoryStrc * pInventory, struct UNIT * pUnit1, struct UNIT * pUnit2);
 // Scans the main inventory grid of pInventory for the first item that is socketable (per IsItemSocketable) relative to pUnit1, is not fully stacked, and — if pUnit2 is non-null — appears after pUnit2 in the item list. Returns the matching UNIT* or NULL.
 struct UNIT * __stdcall FindEquippedItemForStack(struct D2InventoryStrc * pInventory, struct UNIT * pUnit1, struct UNIT * pUnit2);
-// Searches the player inventory grid for a tome (ITEMTYPE_Book) that matches pScrollItem's magic suffix and is not yet full (quantity < max stack). Iterates the stash grid's item linked list starting from pStartAfterItem (or from the beginning if NULL). Returns the first matching non-full tome, or NULL if none found. Used when auto-stacking a scroll pickup into an existing tome.
+// Searches the player inventory grid for a tome (ITEMTYPE_BOOK) that matches pScrollItem's magic suffix and is not yet full (quantity < max stack). Iterates the stash grid's item linked list starting from pStartAfterItem (or from the beginning if NULL). Returns the first matching non-full tome, or NULL if none found. Used when auto-stacking a scroll pickup into an existing tome.
 struct UNIT * __stdcall FindMatchingScrollBook(struct D2InventoryStrc * pInventory, struct UNIT * pScrollItem, struct UNIT * pStartAfterItem);
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall CanPlaceItemInBelt(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, uint32_t nBeltSlot);
@@ -257,7 +257,7 @@ struct UNIT * __stdcall GetItemInBeltSlot(struct D2InventoryStrc * pInventory, u
 BOOL __stdcall CheckBeltSlotAndGetItem(struct D2InventoryStrc * pInventory, struct UNIT * pItemUnit, uint32_t nBeltSlot, struct UNIT * * ppOutItem);
 // Returns true if a non-broken, non-disabled shield is equipped in either the primary (grid cell 4) or secondary (grid cell 5) weapon slot of the inventory. If ppUnit is non-null, writes the found shield unit pointer to *ppUnit. Returns false and leaves *ppUnit null if no shield is equipped.
 BOOL __stdcall GetEquippedShield(struct D2InventoryStrc * pInventory, struct UNIT * * ppUnit);
-// Returns the currently equipped weapon from the primary (body-loc 4) or secondary (body-loc 5) weapon slot. Checks each slot via ReinitializeInventoryGrid grid-cell [4]/[5], verifies the item is not broken/disabled and is of type ITEMTYPE_Weapon, writes it to *ppUnit and its body-loc index to *eBodyLoc. Sets *bResult=1 if the returned item matches the active weapon hand. Returns 0 if no valid weapon is equipped.
+// Returns the currently equipped weapon from the primary (body-loc 4) or secondary (body-loc 5) weapon slot. Checks each slot via ReinitializeInventoryGrid grid-cell [4]/[5], verifies the item is not broken/disabled and is of type ITEMTYPE_WEAPON_TYPE, writes it to *ppUnit and its body-loc index to *eBodyLoc. Sets *bResult=1 if the returned item matches the active weapon hand. Returns 0 if no valid weapon is equipped.
 BOOL __stdcall GetEquippedWeaponInfo(struct D2InventoryStrc * pInventory, struct UNIT * * ppUnit, int32_t * eBodyLoc, BOOL * bResult);
 uint32_t __stdcall CanMoveEquippedToPage(struct D2InventoryStrc * pInventory, struct UNIT * pPlayer, uint32_t nBodyLoc, int32_t ePage);
 void __stdcall RemoveAllItems(struct D2InventoryStrc * pInventory);

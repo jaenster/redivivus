@@ -538,7 +538,7 @@ BOOL __fastcall SrvStFuncJump(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSk
     if (!pUnit->pPath.pDynamicPath) {
       return 0;
     }
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_FREEZE)) {
       return 0;
     }
 
@@ -965,9 +965,9 @@ BOOL __fastcall SrvStFuncMonInferno(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
     }
 
     D2Common::Skills::SetParam1(pSkill, pGame->dwGameFrame + nDuration);
-    BOOL eStateCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL eStateCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (!eStateCheck) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 1);
     }
 
     return 1;
@@ -1096,7 +1096,7 @@ BOOL __fastcall SrvDoFuncMonInferno(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
     SetInfernoFrame(pSkillsTxt, pUnit);
     nNextFireFrame = D2Common::Skills::GetParam1(pSkill);
     if (pGame->dwGameFrame < nNextFireFrame) {
-      eStateCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+      eStateCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
       if (eStateCheck) {
         nNextFireFrame = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLvl);
         if (nNextFireFrame < 1) {
@@ -1162,7 +1162,7 @@ BOOL __fastcall SrvDoFuncDiabLight(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     SetInfernoFrame(pSkillsTxt, pUnit);
     nNextFireFrame = D2Common::Skills::GetParam1(pSkill);
     if (pGame->dwGameFrame < nNextFireFrame) {
-      eStateCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+      eStateCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
       if (eStateCheck) {
         nNextFireFrame = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLvl);
         if (nNextFireFrame < 1) {
@@ -1709,7 +1709,7 @@ BOOL __fastcall SrvDoFuncChargeAndMeleeStrike(::SGAMEDATA * pGame, ::UNIT * pUni
 
       const int32_t nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
       D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, nVelocityPct, 100), ".\\SKILLS\\SkillMonst.cpp", 0x731);
-      D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, PATHTYPE_ASTAR_ALT);
+      D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, PATH_TYPE_ASTAR_ALT);
       D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
       D2Common::Skills::SetFlags(pSkill, 1);
       return 1;
@@ -2425,7 +2425,7 @@ BOOL __fastcall SrvDoFuncRandomCurse(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     return pMissile;
 }
 
-// Monster skill server do-func: applies the Fetish Aura (STATE_fetishaura) to nearby enemy units. Resolves target/cursor position, finds units within range (Param[3] + nSkillLvl*2), filters by CanAttack and CheckAttackableTarget, then calls SetStateWithCurse with UNITSTAT_attackrate on each valid target.
+// Monster skill server do-func: applies the Fetish Aura (UNIT_STATE_FETISHAURA) to nearby enemy units. Resolves target/cursor position, finds units within range (Param[3] + nSkillLvl*2), filters by CanAttack and CheckAttackableTarget, then calls SetStateWithCurse with UNITSTAT_attackrate on each valid target.
 // 1.14d mac: 002624a5
 BOOL __fastcall SrvDoFuncApplyFetishAura(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt;
@@ -2460,7 +2460,7 @@ BOOL __fastcall SrvDoFuncApplyFetishAura(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
           if (nClassId <= 0x190 && (nClassId >= 0x18c || nClassId - 0x8d <= 4)) {
             bCanAttack = SkillNec::CheckAttackableTarget(pGameSaved, pUnit, pFoundUnit);
             if (bCanAttack) {
-              SkillsServer::SetStateWithCurse(pUnit, pFoundUnit, eSkill, nSkillLvl, UNITSTAT_attackrate, STATE_fetishaura, nullptr);
+              SkillsServer::SetStateWithCurse(pUnit, pFoundUnit, eSkill, nSkillLvl, UNITSTAT_attackrate, UNIT_STATE_FETISHAURA, nullptr);
             }
           }
         }

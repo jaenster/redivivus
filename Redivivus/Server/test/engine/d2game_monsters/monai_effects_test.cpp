@@ -94,13 +94,13 @@ TEST_CASE("monai: the amplify damage curse puts the skills.txt target state on t
     REQUIRE(pMon != nullptr);
     D2SkillsTxt * pSkill = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + SKILL_AmplifyDamage;
     // skills.txt Amplify Damage: auratargetstate amplifydamage.
-    REQUIRE(pSkill->auratargetstate == STATE_amplifydamage);
-    CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), STATE_amplifydamage));
+    REQUIRE(pSkill->auratargetstate == UNIT_STATE_AMPLIFYDAMAGE);
+    CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), UNIT_STATE_AMPLIFYDAMAGE));
     D2Game::Monsters::ApplyAmplifyDamageCurse(GetWorld()->pGame, pMon, tArena.Player(), 3);
-    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), STATE_amplifydamage));
+    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), UNIT_STATE_AMPLIFYDAMAGE));
     // The state ends after its skills.txt duration (auralencalc frames): long gone after 30 s.
     tArena.Run(750);
-    CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), STATE_amplifydamage));
+    CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), UNIT_STATE_AMPLIFYDAMAGE));
 }
 
 TEST_CASE("monai: a corpse explosion beside a player burns it with physical and fire damage") {

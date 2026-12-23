@@ -563,8 +563,8 @@ void __fastcall ClearUpdateData(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       }
 
       if (UnitGetType(pUnit) == UNIT_ITEM) {
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_REMOVED, 0);
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_NEW, 0);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEM_FLAG_REMOVED, 0);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEM_FLAG_NEW, 0);
       }
 
       return;
@@ -781,7 +781,7 @@ void __fastcall SetStaticPathRoomCoords(::UNIT * pUnit, ROOM * pRoom, int32_t nX
     return FindUnitFromTable(pGame, pPortal->eOwnerType, pPortal->nOwnerGUID);
 }
 
-// Walks the game's player (eUnitType=0) or monster (eUnitType=1) hash table (128 slots), skipping dead/body units (STATE_playerbody check), and calls pfnIterate(pCallbackArg) for each live unit. Returns the first unit for which the callback returns 1, or NULL if none found or the unit type is unsupported. Validates pfnIterate with IsBadCodePtr before iterating.
+// Walks the game's player (eUnitType=0) or monster (eUnitType=1) hash table (128 slots), skipping dead/body units (UNIT_STATE_PLAYERBODY check), and calls pfnIterate(pCallbackArg) for each live unit. Returns the first unit for which the callback returns 1, or NULL if none found or the unit type is unsupported. Validates pfnIterate with IsBadCodePtr before iterating.
 // 1.14d mac: 0027a083
 ::UNIT * __fastcall IteratePlayerOrMonsterUnits(::SGAMEDATA * pGame, int eUnitType, void * pCallbackArg, ::fpExecuteOnUnitFunction pfnIterate) {
     if (!pGame) {
@@ -809,7 +809,7 @@ void __fastcall SetStaticPathRoomCoords(::UNIT * pUnit, ROOM * pRoom, int32_t nX
 
     for (int i = 0; i < 0x80; i++, ppUnitTable++) {
       for (::UNIT* pCurUnit = *ppUnitTable; pCurUnit; pCurUnit = pCurUnit->pListNext) {
-        if (!D2Common::DATATBLS::ItemStats::StatsGetState(pCurUnit, STATE_playerbody) && (*pfnIterate)(pGame, pCurUnit, pCallbackArg) == 1) {
+        if (!D2Common::DATATBLS::ItemStats::StatsGetState(pCurUnit, UNIT_STATE_PLAYERBODY) && (*pfnIterate)(pGame, pCurUnit, pCallbackArg) == 1) {
           return pCurUnit;
         }
         if (!pCurUnit) {
@@ -836,7 +836,7 @@ void __fastcall IterateAllUnits(::SGAMEDATA * pGame, fpSUnitIterateCallback fpFu
     DWORD nSlot = 0;
     do {
       for (pUnit = *ppUnitBucket; pUnit; pUnit = pUnit->pListNext) {
-        eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody);
+        eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PLAYERBODY);
         if (!eUnitState) {
           (*fpFunction)(pGame, pUnit, pArgs);
         }
@@ -1384,7 +1384,7 @@ static void __stdcall sOnAlignmentChanged(int32_t bDecreaseSpawnCount, int32_t p
     D2Common::PATH::DynamicPath::UpdateCollisionWidth(pUnit);
 }
 
-// Sets the alignment stat (good/neutral/evil, values 0-2) on a unit via the STATE_alignment stat list. Allocates and attaches the stat list if absent, stores the alignment value, toggles the alignment GFX state (0x69), and calls sOnAlignmentChanged with old and new values. Skips the change for revived units with alignment 0 (neutral). Certain monster class IDs (0x15F/0x160/0x161) always bypass the revive check. The alignment argument is a single byte: callers set only DL and the prologue does MOVZX EBX, DL, so the upper 24 bits of EDX are dead.
+// Sets the alignment stat (good/neutral/evil, values 0-2) on a unit via the UNIT_STATE_ALIGNMENT stat list. Allocates and attaches the stat list if absent, stores the alignment value, toggles the alignment GFX state (0x69), and calls sOnAlignmentChanged with old and new values. Skips the change for revived units with alignment 0 (neutral). Certain monster class IDs (0x15F/0x160/0x161) always bypass the revive check. The alignment argument is a single byte: callers set only DL and the prologue does MOVZX EBX, DL, so the upper 24 bits of EDX are dead.
 // 1.14d mac: 0027b1f2
 void __fastcall SetAlignment(::UNIT * pUnit, uint8_t nAlignment, int32_t nOldAlignment) {
     uint32_t _bIsRevive;
@@ -1405,7 +1405,7 @@ void __fastcall SetAlignment(::UNIT * pUnit, uint8_t nAlignment, int32_t nOldAli
       return;
     }
 
-    D2StatListExStrc* pList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_alignment);
+    D2StatListExStrc* pList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_ALIGNMENT);
     if (!pList) {
       pList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pUnit->pMemory, 0, 0, UnitGetType(pUnit), UnitGetId(pUnit));
       if (!pList) {
@@ -1413,9 +1413,9 @@ void __fastcall SetAlignment(::UNIT * pUnit, uint8_t nAlignment, int32_t nOldAli
         exit(-1);
       }
 
-      D2Common::Stats::StatsEx::SetState(pList, STATE_alignment);
+      D2Common::Stats::StatsEx::SetState(pList, UNIT_STATE_ALIGNMENT);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pList, 1);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_alignment, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_ALIGNMENT, 1);
     } else {
       nPrevAlignmentStat = D2Common::Stats::StatsEx::GetBaseStatValue(pList, UNITSTAT_alignment, 0);
     }
@@ -1425,13 +1425,13 @@ void __fastcall SetAlignment(::UNIT * pUnit, uint8_t nAlignment, int32_t nOldAli
     sOnAlignmentChanged(nOldAlignment, nPrevAlignmentStat, pUnit, nNewAlignment);
 }
 
-// Applies or removes STATE_uninterruptable on pUnit (bSet=1 to set, 0 to clear). When clearing: if STATE_death_delay is active, it removes that state and immediately kills the unit (via KillMonster if no killer, or GetHitCalculation with the KILL result flag if a killer exists). Additionally triggers AITHINK for monster units to resume AI after the uninterruptable window closes.
+// Applies or removes UNIT_STATE_UNINTERRUPTABLE on pUnit (bSet=1 to set, 0 to clear). When clearing: if UNIT_STATE_DEATH_DELAY is active, it removes that state and immediately kills the unit (via KillMonster if no killer, or GetHitCalculation with the KILL result flag if a killer exists). Additionally triggers AITHINK for monster units to resume AI after the uninterruptable window closes.
 // 1.14d mac: 0027b3e3
 void __fastcall SetUninterruptableState(::UNIT * pUnit, int32_t bSet) {
     BOOL eDeathDelayState;
     ::UNIT* pKillerUnit;
     D2DamageStrc sDamage;
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_uninterruptable, bSet);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, bSet);
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa29);
       exit(-1);
@@ -1442,9 +1442,9 @@ void __fastcall SetUninterruptableState(::UNIT * pUnit, int32_t bSet) {
       return;
     }
     if (!bSet) {
-      eDeathDelayState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_death_delay);
+      eDeathDelayState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DEATH_DELAY);
       if (eDeathDelayState) {
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_death_delay, 0);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_DEATH_DELAY, 0);
         pKillerUnit = GetKillerUnit(pGame, pUnit);
         if (pKillerUnit) {
           memset(&sDamage, 0, sizeof(sDamage));

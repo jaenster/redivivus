@@ -452,7 +452,7 @@ uint32_t Code(const char * sz) {
 // ParseItemFromBuffer (00206ffc) reads it, written with Fog's bit writer. With flag 0x100000 the
 // record names the item by code; with 0x200000 as well it is the compact form.
 struct OldItem {
-    uint32_t nFlags = ITEMFLAG_100000 | ITEMFLAG_IDENTIFIED;
+    uint32_t nFlags = ITEM_FLAG_100000 | ITEM_FLAG_IDENTIFIED;
     const char * szCode = "cap";
     uint8_t nLoc = 0;
     uint8_t nStorage = 0;
@@ -475,7 +475,7 @@ struct OldItem {
         auto W = [&](uint32_t v, int n) { Fog::BitBuffer::WriteValueToBitBuffer(&tBits, (int32_t)v, n); };
         W(nFlags, 32);
         W(0x47, 10);
-        if (nFlags & ITEMFLAG_COMPACT) {
+        if (nFlags & ITEM_FLAG_COMPACT) {
             W(nLoc, 5);
             W(nMode, 3);
             W(nX, 5);
@@ -507,7 +507,7 @@ struct OldItem {
 
 OldItem Compact(const char * szCode, uint8_t nMode, uint8_t nX, uint8_t nY) {
     OldItem t;
-    t.nFlags = ITEMFLAG_100000 | ITEMFLAG_COMPACT | ITEMFLAG_IDENTIFIED;
+    t.nFlags = ITEM_FLAG_100000 | ITEM_FLAG_COMPACT | ITEM_FLAG_IDENTIFIED;
     t.szCode = szCode;
     t.nMode = nMode;
     t.nX = nX;
@@ -542,7 +542,7 @@ TEST_CASE("d2game player: a 0x47 save restores old item records by their mode") 
     OldItem tSword;
     tSword.szCode = "lsd";
     tSword.nMode = 1;
-    tSword.nLoc = BODYLOC_R_ARM;
+    tSword.nLoc = INVBODYLOC_RARM;
     tSword.nLevel = 20;
     tSword.nSeed = 0x7777;
     tSword.AppendTo(tSave.aItems);
@@ -563,7 +563,7 @@ TEST_CASE("d2game player: a 0x47 save restores old item records by their mode") 
     UNIT * pSword = Carried(tLoaded.pUnit, "lsd");
     REQUIRE(pSword != nullptr);
     CHECK(UnitGetMode(pSword) == eD2ItemAnimMode_ns::Equipment);
-    CHECK(D2Common::ITEMS::Items::GetBodyLocation(pSword) == BODYLOC_R_ARM);
+    CHECK(D2Common::ITEMS::Items::GetBodyLocation(pSword) == INVBODYLOC_RARM);
     UNIT * pPotion = Carried(tLoaded.pUnit, "hp1");
     REQUIRE(pPotion != nullptr);
     CHECK(UnitGetMode(pPotion) == eD2ItemAnimMode_ns::Belt);
@@ -654,7 +654,7 @@ TEST_CASE("d2game player: a 0x47 corpse restores its grid items and drops a corp
         tSave.bCorpse = true;
         OldItem tCap;
         tCap.nMode = 1;
-        tCap.nLoc = BODYLOC_HEAD;
+        tCap.nLoc = INVBODYLOC_HEAD;
         tCap.AppendTo(tSave.aCorpseItems);
         tSave.nCorpseItems = 1;
         const std::vector<uint8_t> aImage = tSave.Build();

@@ -86,7 +86,7 @@ void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, struct D2Monster
 void __fastcall RollComponentAppearance(struct D2MonsterRegionFieldStrc * pMonRegionField, struct UNIT * pUnit);
 // 2022.01.09 - dzik
 BOOL __fastcall CheckComponents(struct UNIT * pUnit);
-// Creates an item from a class-code entry (ppItemId) and equips it to a monster unit at the body location encoded in the entry. Allocates inventory if needed, sets ITEMFLAG_MONSTER, calls EquipItemToBodyLoc, and initialises durability to max. Frees the item unit if equipping fails.
+// Creates an item from a class-code entry (ppItemId) and equips it to a monster unit at the body location encoded in the entry. Allocates inventory if needed, sets ITEM_FLAG_MONSTER, calls EquipItemToBodyLoc, and initialises durability to max. Frees the item unit if equipping fails.
 void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2MonEquipEntryStrc * ppItemId, int32_t nItemLevel, eD2ItemQuality eQuality);
 // Force-kills all living, non-boss, neutral-alignment monsters of class nAltMonClassId or nAltMonClassId2 in the specified level (or all rooms of the act if eLevel==LEVEL_None). For each match, sets the Death skill and executes the lifecycle transition via ExecuteLifecycleTransition.
 void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int32_t nAltMonClassId2, eD2LevelId eLevel);

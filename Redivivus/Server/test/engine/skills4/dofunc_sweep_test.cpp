@@ -67,7 +67,7 @@ struct PathGuard {
         }
     }
     ~PathGuard() {
-        for (int n = 0; n < 40 && HasState(pUnit, STATE_skill_move); n++) {
+        for (int n = 0; n < 40 && HasState(pUnit, UNIT_STATE_SKILL_MOVE); n++) {
             d2game_units::Tick(1);
         }
         D2Game::UNIT::SUnit::SetUninterruptableState(pUnit, 0);

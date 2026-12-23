@@ -240,7 +240,7 @@ TEST_CASE("d2game items: a starting item sells for 1 gold") {
     Npc tNpc(kAkara);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
-    // CalcTransactionCost returns 1 for an ITEMFLAG_BEGINNER item before any table lookup.
+    // CalcTransactionCost returns 1 for an ITEM_FLAG_BEGINNER item before any table lookup.
     NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pTome), eD2ItemAnimMode_ns::Container, 0);
     CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 1);
     tNpc.Close(tHero.pPlayer);
@@ -294,8 +294,8 @@ TEST_CASE("d2game items: repair all mends the worn items for the summed cost") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     Prepare(tHero, 10000);
-    UNIT * pSword = WearItem(tHero.pPlayer, "ssd", BODYLOC_R_ARM);
-    UNIT * pCap = WearItem(tHero.pPlayer, "cap", BODYLOC_HEAD);
+    UNIT * pSword = WearItem(tHero.pPlayer, "ssd", INVBODYLOC_RARM);
+    UNIT * pCap = WearItem(tHero.pPlayer, "cap", INVBODYLOC_HEAD);
     UNIT * pLoose = GiveItem(tHero.pPlayer, "hax", 0, 0);
     REQUIRE(pSword != nullptr);
     REQUIRE(pCap != nullptr);

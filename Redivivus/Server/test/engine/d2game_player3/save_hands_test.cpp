@@ -51,7 +51,7 @@ std::vector<uint8_t> BaseImage(uint8_t nClass, const char * szName) {
 
 // Takes the starting weapon and shield off the body, so the hands hold only what the case puts there.
 void EmptyHands(TestPlayer & tPlayer) {
-    for (int nLoc : {BODYLOC_R_ARM, BODYLOC_L_ARM}) {
+    for (int nLoc : {INVBODYLOC_RARM, INVBODYLOC_LARM}) {
         UNIT * pItem = It::Inv::GetItemByGridOffset(tPlayer.pUnit->pInventory, nLoc);
         if (pItem) {
             It::Inv::RemoveItem(tPlayer.pUnit->pInventory, pItem);
@@ -74,9 +74,9 @@ TEST_CASE("player3: a save writes the bow hand before the quiver hand, the curso
         REQUIRE(tPlayer.Ok());
         EmptyHands(tPlayer);
         It::SetStat(tPlayer.pUnit, UNITSTAT_level, 30);
-        UNIT * pBow = It::WearItem(tPlayer.pUnit, "sbw", BODYLOC_L_ARM);
+        UNIT * pBow = It::WearItem(tPlayer.pUnit, "sbw", INVBODYLOC_LARM);
         REQUIRE(pBow != nullptr);
-        UNIT * pQuiver = It::WearItem(tPlayer.pUnit, "aqv", BODYLOC_R_ARM);
+        UNIT * pQuiver = It::WearItem(tPlayer.pUnit, "aqv", INVBODYLOC_RARM);
         REQUIRE(pQuiver != nullptr);
         REQUIRE(It::Inv::GetEquipedWeapon(tPlayer.pUnit->pInventory) == pBow);
         UNIT * pRing = It::GroundItem("rin", QUALITY_MAGIC);
@@ -114,8 +114,8 @@ TEST_CASE("player3: a save writes the bow hand before the quiver hand, the curso
     TestPlayer tLoaded(aSave.data(), (uint32_t)aSave.size(), 0, "P3SaveBow");
     INFO("join result " << tLoaded.nJoinResult);
     REQUIRE(tLoaded.Ok());
-    UNIT * pBow = It::Inv::GetItemByGridOffset(tLoaded.pUnit->pInventory, BODYLOC_L_ARM);
-    UNIT * pQuiver = It::Inv::GetItemByGridOffset(tLoaded.pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pBow = It::Inv::GetItemByGridOffset(tLoaded.pUnit->pInventory, INVBODYLOC_LARM);
+    UNIT * pQuiver = It::Inv::GetItemByGridOffset(tLoaded.pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pBow != nullptr);
     REQUIRE(pQuiver != nullptr);
     CHECK(pBow->nClassId == It::ClassIdOf("sbw"));

@@ -122,7 +122,7 @@ BOOL __fastcall SrvStFuncTargetRevivableCorpse(::SGAMEDATA * pGame, ::UNIT * pUn
 
     uint32_t bCanRevive = D2Common::Skills::IsCorpseValidForRevive(pCorpse);
     if (bCanRevive) {
-      BOOL eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pCorpse, STATE_corpse_noselect);
+      BOOL eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pCorpse, UNIT_STATE_CORPSE_NOSELECT);
       if (eUnitState) {
         return 0;
       }
@@ -184,7 +184,7 @@ static uint32_t __stdcall sCreateLightningFuryBolts(::SGAMEDATA * pGame, eD2Skil
     return 0;
 }
 
-// Find Potion SrvDoFunc. Gets the target corpse, validates it is revive-eligible and not already flagged STATE_corpse_noselect, marks it no-select, rolls the unit seed mod 100 against calc[0] drop chance, and on success resolves a potion item code via sCreateLightningFuryBolts then drops it via DropItemByCode. Returns 1 if the corpse was processed.
+// Find Potion SrvDoFunc. Gets the target corpse, validates it is revive-eligible and not already flagged UNIT_STATE_CORPSE_NOSELECT, marks it no-select, rolls the unit seed mod 100 against calc[0] drop chance, and on success resolves a potion item code via sCreateLightningFuryBolts then drops it via DropItemByCode. Returns 1 if the corpse was processed.
 // 1.14d mac: 0024f016
 BOOL __fastcall SrvDoFuncFindPotion(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -202,12 +202,12 @@ BOOL __fastcall SrvDoFuncFindPotion(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
       return 0;
     }
 
-    BOOL eNoSelectState = D2Common::DATATBLS::ItemStats::StatsGetState(pCorpse, STATE_corpse_noselect);
+    BOOL eNoSelectState = D2Common::DATATBLS::ItemStats::StatsGetState(pCorpse, UNIT_STATE_CORPSE_NOSELECT);
     if (eNoSelectState) {
       return 0;
     }
 
-    D2Common::DATATBLS::ItemStats::SetState(pCorpse, STATE_corpse_noselect, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pCorpse, UNIT_STATE_CORPSE_NOSELECT, 1);
     D2Common::Unit::RoomLinkUnitToUpdateList(pCorpse);
     int32_t nDropChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
     nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
@@ -410,7 +410,7 @@ BOOL __fastcall SrvStFuncFindItem(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
     return (uint32_t)(bIsSelectableCorpse != 0);
 }
 
-// Server do-func for Barbarian Find Item (skill 72). Validates the target corpse is selectable and not yet looted (STATE_corpse_noselect), rolls against calc[0] drop-chance, then draws a second RNG roll to select one of four gold-tier tiers (controlled by Param[0..3] thresholds), and calls BarbFindItemSkill to drop the gold. Returns TRUE on a successful drop attempt.
+// Server do-func for Barbarian Find Item (skill 72). Validates the target corpse is selectable and not yet looted (UNIT_STATE_CORPSE_NOSELECT), rolls against calc[0] drop-chance, then draws a second RNG roll to select one of four gold-tier tiers (controlled by Param[0..3] thresholds), and calls BarbFindItemSkill to drop the gold. Returns TRUE on a successful drop attempt.
 // 1.14d mac: 0024f946
 BOOL __fastcall SrvDoFuncFindItem(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -425,11 +425,11 @@ BOOL __fastcall SrvDoFuncFindItem(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
     if (!D2Common::Skills::IsSelectableCorpse(pCorpse)) {
       return 0;
     }
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pCorpse, STATE_corpse_noselect)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pCorpse, UNIT_STATE_CORPSE_NOSELECT)) {
       return 0;
     }
 
-    D2Common::DATATBLS::ItemStats::SetState(pCorpse, STATE_corpse_noselect, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pCorpse, UNIT_STATE_CORPSE_NOSELECT, 1);
     D2Common::Unit::RoomLinkUnitToUpdateList(pCorpse);
     const int32_t nChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
     if ((int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) >= nChance) {
@@ -487,7 +487,7 @@ BOOL __fastcall SrvDoFuncDoubleThrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     return 0;
 }
 
-// Server-side do-function for Grim Ward (skill 75). Finds the Barbarian's current target corpse, validates it as revivable, locates a collision-free position near it, then selects the ward missile type based on MonStats2 size flags (large=srvmissilec, small=srvmissileb, normal=srvmissilea). Spawns the ward missile via CreatingMissile and marks the corpse with STATE_corpse_nodraw + STATE_corpse_noselect, adding it to the room update list.
+// Server-side do-function for Grim Ward (skill 75). Finds the Barbarian's current target corpse, validates it as revivable, locates a collision-free position near it, then selects the ward missile type based on MonStats2 size flags (large=srvmissilec, small=srvmissileb, normal=srvmissilea). Spawns the ward missile via CreatingMissile and marks the corpse with UNIT_STATE_CORPSE_NODRAW + UNIT_STATE_CORPSE_NOSELECT, adding it to the room update list.
 // 1.14d mac: 0024fcbe
 BOOL __fastcall SrvDoFuncGrimWard(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     POINT sTargetPos;
@@ -551,8 +551,8 @@ BOOL __fastcall SrvDoFuncGrimWard(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
       sSkillArg.nMissileTxtNo = eMissileId;
       sSkillArg.nY = sTargetPos.y;
       MISSILES::Missiles::CreatingMissile(pGameSave, &sSkillArg);
-      D2Common::DATATBLS::ItemStats::SetState(pCorpse, STATE_corpse_nodraw, 1);
-      D2Common::DATATBLS::ItemStats::SetState(pCorpse, STATE_corpse_noselect, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pCorpse, UNIT_STATE_CORPSE_NODRAW, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pCorpse, UNIT_STATE_CORPSE_NOSELECT, 1);
       D2Common::Unit::RoomLinkUnitToUpdateList(pCorpse);
       return 1;
     }
@@ -727,7 +727,7 @@ BOOL __fastcall SrvStFuncWhirlwind(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
       return 0;
     }
 
-    bHasTargetPos = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    bHasTargetPos = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (bHasTargetPos) {
       return 0;
     }
@@ -779,7 +779,7 @@ BOOL __fastcall SrvStFuncWhirlwind(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     nTargetY = (uint32_t)pPathPoints[nCalcResult - 1].nY;
     D2Common::Collision::AddCollisionType(D2Common::Units::UnitGetRoom(pUnit), nTargetX, nTargetY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), bIsPlayer ? 0x80 : 0x100);
     UNIT::SUnit::SetUninterruptableState(pUnit, 1);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_skill_move, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SKILL_MOVE, 1);
     D2SkillStrc* pSkill = pCurrentSkill;
     D2Common::Skills::SetFlags(pCurrentSkill, 1);
     D2Common::Skills::SetParam1(pSkill, nTargetX);
@@ -1201,7 +1201,7 @@ static BOOL __stdcall sCanTargetPosition(::UNIT * pUnit, int32_t nX, int32_t nY,
 
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetGUIDInline;
-// Server-side skill StFunc 40: start/setup handler for a charge-leap movement skill (e.g. Leap/Charge). Validates the skill id and the unit's current skill. For player units it resolves the target/cursor position and validates it (sCanTargetPosition / sFindValidLeapTarget). For monster units it derives a leap-past destination from the target's position (or cursor) and finds free collision coordinates. It then reserves the destination room, adds a COLLIDE_PLAYER collision marker at the landing point, sets the unit uninterruptible + STATE_skill_move, and stores the destination X/Y (and target type/GUID for monsters) into the skill params with flag 0x80. Returns TRUE on success, FALSE if validation fails (clearing the current skill).
+// Server-side skill StFunc 40: start/setup handler for a charge-leap movement skill (e.g. Leap/Charge). Validates the skill id and the unit's current skill. For player units it resolves the target/cursor position and validates it (sCanTargetPosition / sFindValidLeapTarget). For monster units it derives a leap-past destination from the target's position (or cursor) and finds free collision coordinates. It then reserves the destination room, adds a COLLIDE_PLAYER collision marker at the landing point, sets the unit uninterruptible + UNIT_STATE_SKILL_MOVE, and stores the destination X/Y (and target type/GUID for monsters) into the skill params with flag 0x80. Returns TRUE on success, FALSE if validation fails (clearing the current skill).
 // 1.14d mac: 00251552
 BOOL __fastcall SrvStFuncLeap(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     ::UNIT* pTarget;
@@ -1288,7 +1288,7 @@ BOOL __fastcall SrvStFuncLeap(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSk
     pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nDestX, nDestYSaved);
     D2Common::Collision::AddCollisionType(pRoom, nDestX, nDestY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x80);
     UNIT::SUnit::SetUninterruptableState(pUnit, 1);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_skill_move, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SKILL_MOVE, 1);
     D2Common::Skills::SetParam1(pSkill, nDestX);
     D2Common::Skills::SetParam2(pSkill, nDestY);
     if (bIsMonsterUnit) {
@@ -1586,9 +1586,9 @@ BOOL __fastcall SrvStFuncLeapAttack(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
     }
 
     D2Common::Skills::SetFlags(pSkill, 0x1080);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_skill_move, 1);
-    if (pTarget && D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_uninterruptable)) {
-      SkillsServer::ApplyStunState(pGame, pUnit, pTarget, STATE_healthpot);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SKILL_MOVE, 1);
+    if (pTarget && D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_UNINTERRUPTABLE)) {
+      SkillsServer::ApplyStunState(pGame, pUnit, pTarget, UNIT_STATE_HEALTHPOT);
     }
 
     return 1;
@@ -1639,7 +1639,7 @@ static BOOL __stdcall sWhirlwindHitCycle(::SGAMEDATA * pGame, eD2Skills eSkill, 
         D2Common::Units::SetOverlay(pTarget, (int)nHitOverlayId, 0);
       }
 
-      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, STATE_stunned);
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, UNIT_STATE_STUNNED);
       if (pStatList) {
         D2Common::Stats::StatsEx::RemoveAndRecalc(pTarget, pStatList);
         D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);

@@ -239,7 +239,7 @@ using ::D2Common::Units::GetAnimModeInline;
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fbae2
 int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, ::UNIT * pUnit, int nModeIndex, int bCheckInterrupt, D2SkillStrc * pSkill) {
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
       return 0;
     }
     if (!pUnit) {
@@ -269,13 +269,13 @@ int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, ::UNI
       return 1;
     }
     if (pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_concentration)) {
-        D2StatListExStrc* pConcStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_concentration); // steer-ok: the original calls GetStatsByState before pushing the other GetBaseStatValue arguments
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_CONCENTRATION)) {
+        D2StatListExStrc* pConcStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_CONCENTRATION); // steer-ok: the original calls GetStatsByState before pushing the other GetBaseStatValue arguments
         int32_t nConcPct = D2Common::Stats::StatsEx::GetBaseStatValue(pConcStatList, UNITSTAT_skill_concentration, 0); // steer-ok: the original reads the concentration percentage before rolling the seed
-        if ((int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) >= nConcPct && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_concentrate)) {
+        if ((int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) >= nConcPct && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_CONCENTRATE)) {
           return 1;
         }
-      } else if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_concentrate)) {
+      } else if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_CONCENTRATE)) {
         return 1;
       }
       if (GetAnimModeInline(pUnit) == eD2PlayerAnimMode_ns::Neutral) {
@@ -495,7 +495,7 @@ void __fastcall ServerUnitGoldAmmountForDeadBody(::SGAMEDATA * pGame, ::UNIT * p
       eD2ItemTypes eItemType;
       pGoldItem = apGoldItems[i];
       eItemType = D2Common::ITEMS::Items::GetItemDataType(pGoldItem);
-      if (eItemType != ITEMTYPE_Gold) {
+      if (eItemType != ITEMTYPE_GOLD) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24c);
         exit(-1);
       }
@@ -533,7 +533,7 @@ static void __stdcall sPlrModesUnequipAndPrepareItemForDrop(::SGAMEDATA * pGame,
       }
 
       ITEMS::ItemMode::UnequipItemStats(pGame, pUnit2, pUnit, 0, 1);
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit2, ITEMFLAG_REMOVED, 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit2, ITEM_FLAG_REMOVED, 1);
       D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit2, ITEMCMD_DELETE, 1);
       D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit2, ITEMCMD_BODYLOC_TAKE_ITEM, 1);
       D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pUnit2);
@@ -671,7 +671,7 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, ::U
     D2Common::Units::SetNameInPlayerData(pCorpse, GAME::Clients::GetCharName(pClient));
     UNIT::SUnit::SetSeed(pCorpse, &pGame->pGameSeed);
     D2Common::Units::ChangeAnimMode(pCorpse, eD2PlayerAnimMode_ns::Dead);
-    D2Common::DATATBLS::ItemStats::SetState(pCorpse, STATE_playerbody, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pCorpse, UNIT_STATE_PLAYERBODY, 1);
     pCorpse->eUnitFlagsEx |= UNITFLAGEX_ISCORPSE;
     pCorpse->eUnitFlags |= UNITFLAG_TARGETABLE;
     int nExperience = D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(GAME::Clients::GetExperienceLoss(pClient), 75, 100);
@@ -807,10 +807,10 @@ static uint32_t __stdcall sPlrModesIsCorpseOwnedByPlayer(::SGAMEDATA * pGame, ::
     }
 }
 
-// Processes a player picking up their own corpse. Validates the corpse has STATE_playerbody and is owned by the acting player. If the corpse holds pending experience (e.g. from Nightmare/Hell death penalty), awards it via DamageAwardKillExperience. Equips corpse items back onto the player; on success, removes the corpse from inventory, deletes the unit from the room, sends packet 0x8E (corpse assign=0) to clients, removes collision, and frees the unit.
+// Processes a player picking up their own corpse. Validates the corpse has UNIT_STATE_PLAYERBODY and is owned by the acting player. If the corpse holds pending experience (e.g. from Nightmare/Hell death penalty), awards it via DamageAwardKillExperience. Equips corpse items back onto the player; on success, removes the corpse from inventory, deletes the unit from the room, sends packet 0x8E (corpse assign=0) to clients, removes collision, and frees the unit.
 // 1.14d mac: 001fd242
 void __fastcall PlrModesPickupCorpse(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pCorpseUnit) {
-    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pCorpseUnit, STATE_playerbody)) {
+    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pCorpseUnit, UNIT_STATE_PLAYERBODY)) {
       return;
     }
 
@@ -1014,8 +1014,8 @@ static void __stdcall sPlrModesHandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame
         return;
       }
 
-      if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon) && D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit)) {
-        if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x513, ".\\PLAYER\\PlrModes.cpp")) {
+      if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE) && D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit)) {
+        if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_BROKEN, 0x513, ".\\PLAYER\\PlrModes.cpp")) {
           ITEMS::ItemMode::BreakItem(pGame, pWeaponOwner, pUnit);
         }
         return;
@@ -1033,7 +1033,7 @@ static void __stdcall sPlrModesHandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame
         ::UNIT* pReloadItem = nullptr;
         while ((pReloadItem = D2Common::INVENTORY::Inventory::FindItemByType(pWeaponOwner->pInventory, eItemType, pReloadItem)) != nullptr) {
           int nReloadClassId = D2Common::Units::GetClassIdInline(pReloadItem);
-          if (D2Common::Units::GetClassId(pUnit) == nReloadClassId && !D2Common::ITEMS::Items::CheckItemFlag(pReloadItem, ITEMFLAG_BROKEN, 0x531, ".\\PLAYER\\PlrModes.cpp")) {
+          if (D2Common::Units::GetClassId(pUnit) == nReloadClassId && !D2Common::ITEMS::Items::CheckItemFlag(pReloadItem, ITEM_FLAG_BROKEN, 0x531, ".\\PLAYER\\PlrModes.cpp")) {
             break;
           }
         }
@@ -1158,7 +1158,7 @@ void __fastcall PlrModesCheckWeaponQuantityAndDurability(::SGAMEDATA * pGame, ::
     sPlrModesRestoreSwappedSkill(pUnit, (eD2Skills*)aSwappedSkillState);
 }
 
-// Iterates a player's inventory looking for equipped weapons (eInvGridType==3) with zero durability that are not already broken. For each such weapon, sets the ITEMFLAG_BROKEN flag via ITEMMODE_SendItemUpdate and broadcasts the item state change. Sets a unit update flag on the first break found. No-op if pUnit is null or not a player.
+// Iterates a player's inventory looking for equipped weapons (eInvGridType==3) with zero durability that are not already broken. For each such weapon, sets the ITEM_FLAG_BROKEN flag via ITEMMODE_SendItemUpdate and broadcasts the item state change. Sets a unit update flag on the first break found. No-op if pUnit is null or not a player.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fd9ec
 void __fastcall PlrModesBreakZeroDurabilityWeapons(::SGAMEDATA * pGame, ::UNIT * pUnit) {
@@ -1172,9 +1172,9 @@ void __fastcall PlrModesBreakZeroDurabilityWeapons(::SGAMEDATA * pGame, ::UNIT *
     while (pEquipSlot) {
       if (D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pEquipSlot) == 3) {
         ::UNIT* pWeaponItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pEquipSlot);
-        if (D2Common::ITEMS::Items::ITEMSIsA(pWeaponItem, ITEMTYPE_Weapon) && D2Common::ITEMS::Items::CheckIfItemHasDurability(pWeaponItem)
+        if (D2Common::ITEMS::Items::ITEMSIsA(pWeaponItem, ITEMTYPE_WEAPON_TYPE) && D2Common::ITEMS::Items::CheckIfItemHasDurability(pWeaponItem)
             && D2Common::Stats::StatsEx::StatsGetCurrentStat(pWeaponItem, UNITSTAT_durability, 0) <= 0
-            && !D2Common::ITEMS::Items::CheckItemFlag(pWeaponItem, ITEMFLAG_BROKEN, 0x5e9, ".\\PLAYER\\PlrModes.cpp")) {
+            && !D2Common::ITEMS::Items::CheckItemFlag(pWeaponItem, ITEM_FLAG_BROKEN, 0x5e9, ".\\PLAYER\\PlrModes.cpp")) {
           if (!bUpdatedUnit) {
             D2Common::Units::ChangeAnimMode(pUnit, 1);
             bUpdatedUnit = 1;
@@ -1306,7 +1306,7 @@ static BOOL sPlrModesRegenHp(::UNIT * pUnit) {
     nNewHp += nHpRegen;
     if (nNewHp > nMaxHp) {
       nNewHp = nMaxHp;
-      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_healthpot);
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_HEALTHPOT);
       if (pStatList) {
         D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
         D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -1343,7 +1343,7 @@ static BOOL sPlrModesRegenHp(::UNIT * pUnit) {
     return 1;
 }
 
-// Per-tick mana regeneration for a player unit (called from the player-mode timer). Reads current mana and max mana; if STATE_nomanaregen is absent, computes base regen from CharStatsTxt.ManaRegen scaled by manarecoverybonus stat. Adds flat manarecovery stat on top. Removes the active mana-potion stat list once mana is full. Clamps the delta to not exceed max or go below zero, then applies via AddUnitStat.
+// Per-tick mana regeneration for a player unit (called from the player-mode timer). Reads current mana and max mana; if UNIT_STATE_NOMANAREGEN is absent, computes base regen from CharStatsTxt.ManaRegen scaled by manarecoverybonus stat. Adds flat manarecovery stat on top. Removes the active mana-potion stat list once mana is full. Clamps the delta to not exceed max or go below zero, then applies via AddUnitStat.
 static void sPlrModesRegenMana(::UNIT * pUnit) {
     if (!pUnit) {
       return;
@@ -1352,7 +1352,7 @@ static void sPlrModesRegenMana(::UNIT * pUnit) {
     int nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
     int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
     int32_t nRegen = 0;
-    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_nomanaregen)) {
+    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_NOMANAREGEN)) {
       int nClassId = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId : nullptr;
       if (!pCharStats) {
@@ -1374,7 +1374,7 @@ static void sPlrModesRegenMana(::UNIT * pUnit) {
 
     nRegen += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_manarecovery, 0);
     if (nMaxMana <= nCurMana && nRegen > 0) {
-      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_manapot);
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_MANAPOT);
       if (pStatList) {
         D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
         D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -1625,7 +1625,7 @@ void __fastcall PlrModesBroadcastAllyAndPartyInfo(::SGAMEDATA * pGame, ::UNIT * 
     GAME::Event::SetEvent(pGame, pUnit, 0xb, pGame->dwGameFrame + 30, 0, 0);
 }
 
-// Per-frame server mode tick for a player in Walk/Run mode. Refreshes target, runs Blaze trail if STATE_blaze is set, drains stamina (downgrading Run->Walk on empty), and advances movement via ProcessUnitMovement. Maintains the anti-teleport-hack trail: every ~25ms it records the player's path coords into a ring of 20 slots and, if movement exceeded a distance threshold, advances the slot. When movement completes (mode==2) it resolves any pending interact/queued skill: with no queued skill -> idle + InteractOrPick on the target unit; with a queued skill -> GetSkill/GetSkillMode then StartModeID to begin the skill. Clears bHasPendingInteract. Returns the resulting mode code.
+// Per-frame server mode tick for a player in Walk/Run mode. Refreshes target, runs Blaze trail if UNIT_STATE_BLAZE is set, drains stamina (downgrading Run->Walk on empty), and advances movement via ProcessUnitMovement. Maintains the anti-teleport-hack trail: every ~25ms it records the player's path coords into a ring of 20 slots and, if movement exceeded a distance threshold, advances the slot. When movement completes (mode==2) it resolves any pending interact/queued skill: with no queued skill -> idle + InteractOrPick on the target unit; with a queued skill -> GetSkill/GetSkillMode then StartModeID to begin the skill. Clears bHasPendingInteract. Returns the resulting mode code.
 // 1.14d mac: 001fbe38
 // codegen-chosen: forced-inline reads of the pending interaction, in the shapes the original expands.
 static D2_FORCEINLINE BOOL PLRMODES_HasPendingInteract(::UNIT * pUnit) {
@@ -1667,7 +1667,7 @@ static D2_FORCEINLINE void PLRMODES_ClearPendingInteract(::UNIT * pUnit) {
 
 int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nEventKey, int32_t nEventData) {
     UNIT::SUnit::GetTarget(pGame, pUnit);
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blaze)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_BLAZE)) {
       SKILLS::SkillSor::BlazePath(pGame, pUnit);
     }
     if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run && !sPlrModesDrainStamina(pUnit)) {
@@ -1805,7 +1805,7 @@ void __fastcall PlrModesDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIn
     sPlrModesClearModeAndSetDead(pGame, pUnit);
     UNIT::SUnit::ClearAnimTimerEvents(pGame, pUnit);
     UNIT::SUnit::InitAnimTimerEvents(pGame, pUnit);
-    bBadPtr = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody);
+    bBadPtr = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PLAYERBODY);
     if (!bBadPtr) {
       if (pUnit) {
         pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;

@@ -136,9 +136,9 @@ TEST_CASE("units4: another unit's item updates reach a client only for the body-
     }
     // A reload-flagged item in another player's inventory grid (Container mode) is not sent
     // (Item.cpp: the Container and Belt modes go to the owner only).
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_RELOAD, 1);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_RECREATE, 1);
     CHECK(Pass(tHero, tOther.pPlayer, pItem).empty());
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_RELOAD, 0);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_RECREATE, 0);
 }
 
 TEST_CASE("units4: broken, repaired and reload flags send the 0x7d state or the 0x9d refresh") {
@@ -150,38 +150,38 @@ TEST_CASE("units4: broken, repaired and reload flags send the 0x7d state or the 
     const uint32_t nGuid = UnitGetId(pItem);
     const uint32_t nOwner = UnitGetId(tHero.pPlayer);
 
-    // ITEMFLAG_BROKEN: SendSetItemBroken(0x100, the flag bit) - 0x7d [owner type][owner][item]
+    // ITEM_FLAG_BROKEN: SendSetItemBroken(0x100, the flag bit) - 0x7d [owner type][owner][item]
     // [state u32][flag u32], 18 bytes.
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_BROKEN, 1);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_BROKEN, 1);
     std::string s = Pass(tHero, tHero.pPlayer, pItem);
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_BROKEN, 0);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_BROKEN, 0);
     REQUIRE(s.size() == 18);
     CHECK((uint8_t)s[0] == 0x7d);
     CHECK((uint8_t)s[1] == UNIT_PLAYER);
     CHECK(U32(s, 2) == nOwner);
     CHECK(U32(s, 6) == nGuid);
     CHECK(U32(s, 10) == 0x100u);
-    CHECK(U32(s, 14) == (uint32_t)ITEMFLAG_BROKEN);
+    CHECK(U32(s, 14) == (uint32_t)ITEM_FLAG_BROKEN);
 
-    // ITEMFLAG_RESTORED: state 0x200 and the restored bit.
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_RESTORED, 1);
+    // ITEM_FLAG_RESTORED: state 0x200 and the restored bit.
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_RESTORED, 1);
     s = Pass(tHero, tHero.pPlayer, pItem);
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_RESTORED, 0);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_RESTORED, 0);
     REQUIRE(s.size() == 18);
     CHECK(U32(s, 10) == 0x200u);
-    CHECK(U32(s, 14) == (uint32_t)ITEMFLAG_RESTORED);
+    CHECK(U32(s, 14) == (uint32_t)ITEM_FLAG_RESTORED);
 
-    // ITEMFLAG_RELOAD on the owner's grid item: the 0x9d update, action 0x15 (SendUpdateItemPacket).
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_RELOAD, 1);
+    // ITEM_FLAG_RECREATE on the owner's grid item: the 0x9d update, action 0x15 (SendUpdateItemPacket).
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_RECREATE, 1);
     s = Pass(tHero, tHero.pPlayer, pItem);
     REQUIRE(s.size() > 0xd);
     CHECK((uint8_t)s[0] == 0x9d);
     CHECK((uint8_t)s[1] == 0x15);
     // ...but not while the item is restricted.
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_RESTRICT, 1);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_RESTRICT, 1);
     CHECK(Pass(tHero, tHero.pPlayer, pItem).empty());
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_RESTRICT, 0);
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_RELOAD, 0);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_RESTRICT, 0);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_RECREATE, 0);
 }
 
 TEST_CASE("units4: processing the update list clears the commands and deletes items marked for it") {
@@ -196,25 +196,25 @@ TEST_CASE("units4: processing the update list clears the commands and deletes it
     // Nothing listed: no pending updates.
     CHECK_FALSE(UItem::HasPendingInventoryUpdates(pGame, tHero.pPlayer));
     CItems::EditItemDataD2ItemCmd(pItem, ITEMCMD_BELT_PUT_ITEM | ITEMCMD_CURSOR_SET_ITEM, 1);
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_RELOAD | ITEMFLAG_BROKEN, 1);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_RECREATE | ITEM_FLAG_BROKEN, 1);
     Inv::UpsertToUpdateList(pInv, pItem);
     CHECK(UItem::HasPendingInventoryUpdates(pGame, tHero.pPlayer));
     // ClearFlagsAndCommands (Item.cpp 365) clears all 21 tabled commands and the flags
-    // 0x20 2 8 0x80 0x40 1 0x200 0x40000 - not ITEMFLAG_BROKEN (0x100), which stays.
+    // 0x20 2 8 0x80 0x40 1 0x200 0x40000 - not ITEM_FLAG_BROKEN (0x100), which stays.
     UItem::ProcessInventoryUpdates(pGame, tHero.pPlayer);
     CHECK(CItems::GetItemDataD2ItemCmd(pItem) == 0u);
-    CHECK(CItems::CheckItemFlag(pItem, ITEMFLAG_RELOAD, 0, (char *)"") == 0);
-    CHECK(CItems::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0, (char *)"") != 0);
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_BROKEN, 0);
+    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_RECREATE, 0, (char *)"") == 0);
+    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0, (char *)"") != 0);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_BROKEN, 0);
     CHECK(Inv::GetUpdates(pInv) == nullptr);
     CHECK_FALSE(UItem::HasPendingInventoryUpdates(pGame, tHero.pPlayer));
 
     // A body-location take clears the item's body location.
     CItems::EditItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM, 1);
-    CItems::SetBodyLoc(pItem, BODYLOC_HEAD);
+    CItems::SetBodyLoc(pItem, INVBODYLOC_HEAD);
     Inv::UpsertToUpdateList(pInv, pItem);
     UItem::ProcessInventoryUpdates(pGame, tHero.pPlayer);
-    CHECK(CItems::GetBodyLocation(pItem) == BODYLOC_NONE);
+    CHECK(CItems::GetBodyLocation(pItem) == INVBODYLOC_NONE);
 
     // ITEMCMD_DELETE (not in the clear table) frees the item (DeleteItemAndFreeUnit takes it off its
     // owner first).

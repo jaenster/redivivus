@@ -48,7 +48,7 @@ UNIT * Wield(TestPlayer & tPlayer, uint32_t dwCode) {
         return nullptr;
     }
     BOOL bBad = 0;
-    if (!D2Game::ITEMS::ItemMode::EquipItemToBodyLoc(tPlayer.pGame, tPlayer.pUnit, UnitGetId(pItem), BODYLOC_R_ARM, 1, &bBad)) {
+    if (!D2Game::ITEMS::ItemMode::EquipItemToBodyLoc(tPlayer.pGame, tPlayer.pUnit, UnitGetId(pItem), INVBODYLOC_RARM, 1, &bBad)) {
         return nullptr;
     }
     return pItem;

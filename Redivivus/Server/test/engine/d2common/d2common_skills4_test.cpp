@@ -204,19 +204,19 @@ TEST_CASE("d2common: the skill delay state holds back skills with a delay") {
     REQUIRE(pOrbTxt != nullptr);
     CHECK(SK::D2GetSkillCalc(sorc, pOrbTxt->delay, kFrozenOrb, 1) == 25);
     CHECK(SK::CanUseSkill(sorc, pOrb) == 0);
-    IS::SetState(sorc, STATE_skilldelay, 1);
+    IS::SetState(sorc, UNIT_STATE_SKILLDELAY, 1);
     CHECK(SK::CanUseSkill(sorc, pOrb) == 8);
     CHECK(SK::CanUseSkill(sorc, pBolt) == 0);
-    IS::SetState(sorc, STATE_skilldelay, 0);
+    IS::SetState(sorc, UNIT_STATE_SKILLDELAY, 0);
     CHECK(SK::CanUseSkill(sorc, pOrb) == 0);
     // Monsters have no skill delay.
     UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 2, kD2cSkills);
     D2SkillStrc * pMonOrb = Learn(mon, kFrozenOrb, 1);
     REQUIRE(pMonOrb != nullptr);
     SE::SetUnitStat(mon, UNITSTAT_mana, 500 << 8, 0);
-    IS::SetState(mon, STATE_skilldelay, 1);
+    IS::SetState(mon, UNIT_STATE_SKILLDELAY, 1);
     CHECK(SK::CanUseSkill(mon, pMonOrb) != 8);
-    IS::SetState(mon, STATE_skilldelay, 0);
+    IS::SetState(mon, UNIT_STATE_SKILLDELAY, 0);
     D2cFreeUnit(mon);
     D2cFreeUnit(sorc);
 }

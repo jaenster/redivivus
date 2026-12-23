@@ -184,9 +184,9 @@ TEST_CASE("skills: ClearAllChargeUpStates drops the remhit states and leaves the
     REQUIRE(t.Charge(kFistsOfFire));
     // Despite its name, ClearAllChargeUpStates clears the states of the remhit group
     // (states.txt remhit 1: cloak_of_shadows among them), which no charge state belongs to.
-    D2Common::DATATBLS::ItemStats::SetState(t.Unit(), STATE_cloak_of_shadows, 1);
+    D2Common::DATATBLS::ItemStats::SetState(t.Unit(), UNIT_STATE_CLOAK_OF_SHADOWS, 1);
     D2Game::SKILLS::SkillAss::ClearAllChargeUpStates(t.Unit());
-    CHECK_FALSE(HasState(t.Unit(), STATE_cloak_of_shadows));
+    CHECK_FALSE(HasState(t.Unit(), UNIT_STATE_CLOAK_OF_SHADOWS));
     CHECK(Charges(t.Unit(), kFistsOfFire) == 3);
 }
 

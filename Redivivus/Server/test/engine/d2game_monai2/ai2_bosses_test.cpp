@@ -136,9 +136,9 @@ TEST_CASE("ai2 bosses: Baal's throne after the fifth wave becomes the stairs Baa
     pMon = FindMonster(nGuid);
     REQUIRE(pMon != nullptr);
     // ThinkBaalThrone: TransformMonsterClass to 0x22f (monstats.txt 559 baalcrabstairs), its own AI
-    // attached (BaalToStairs), STATE_changeclass set.
+    // attached (BaalToStairs), UNIT_STATE_CHANGECLASS set.
     CHECK(V(pMon->nClassId) == 0x22f);
-    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pMon, STATE_changeclass));
+    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pMon, UNIT_STATE_CHANGECLASS));
     D2AiGeneralStrc * pNew = AiOf(pMon);
     REQUIRE(pNew != nullptr);
     CHECK(V(pNew->pfnAi) == &AI::ThinkBaalToStairs);

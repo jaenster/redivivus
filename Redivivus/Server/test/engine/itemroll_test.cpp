@@ -298,7 +298,7 @@ uint32_t MixSeed(uint32_t a, uint32_t b) {
 // The qualities a server asks for an item of this class: the rest are never asked for, and the
 // original halts on some of them (a rare rune finds no affix and reads affix 0's row).
 bool QualityApplies(int32_t nClassId, int nQuality) {
-    const BOOL bGear = CItems::ItemTypesCheckEquivalence((uint32_t)nClassId, ITEMTYPE_Weapon) ||
+    const BOOL bGear = CItems::ItemTypesCheckEquivalence((uint32_t)nClassId, ITEMTYPE_WEAPON_TYPE) ||
         CItems::ItemTypesCheckEquivalence((uint32_t)nClassId, ITEMTYPE_AnyArmor);
     const int32_t nType = (int32_t)CItems::GetType((uint32_t)nClassId);
     D2ItemTypesTxt * pType = nType >= 0 && nType < CItems::sgptDataTable->nTxtItemTypesSize ?
@@ -427,7 +427,7 @@ void BuildInstanceCases(std::vector<ItemCase> & cases) {
                     c.nQuality = nQuality;
                     c.nLevel = 30 + 20 * nDifficulty + nVariant;
                     c.nCtxFlags = (nVariant & 1) ? 4 : 0;  // the treasure class's forced ethereal
-                    c.nCtxItemFlags = (nVariant & 2) ? (uint32_t)ITEMFLAG_SOCKETED : 0;
+                    c.nCtxItemFlags = (nVariant & 2) ? (uint32_t)ITEM_FLAG_SOCKETED : 0;
                     char szKey[96];
                     snprintf(szKey, sizeof(szKey), "ctx %s d%d v%d q%d", szCode, nDifficulty, nVariant, nQuality);
                     c.sKey = szKey;
@@ -863,7 +863,7 @@ TEST_CASE("item: the save bitstream reads back to the same item") {
                 FALSE, FALSE, 70, 1, (int32_t)MixSeed(1, nCase), (int32_t)MixSeed(2, nCase));
             REQUIRE(pItem != nullptr);
             // A loaded item is not new (ITEMSCreateEx clears the flag): neither is this one.
-            CItems::EditItemDataItemFlag(pItem, ITEMFLAG_NEW, 0);
+            CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_NEW, 0);
             uint8_t aBits[0x400] = {};
             const int32_t nBytes = CItems::SerializeItem(pItem, aBits, sizeof(aBits), (D2StatListExStrc *)1, 1, 0);
             REQUIRE(nBytes > 0);
@@ -1152,7 +1152,7 @@ Libd2Item FromTree(UNIT * pItem) {
         const int q = t.nQuality;
         t.nFileIndex = (q == 7 || q == 5 || q == 3 || q == 1) ? CItems::GetItemDataFileIndex(pItem) : 0;
         t.nSockets = (int)CItems::GetSocketsCount(pItem);
-        t.nEthereal = (CItems::GetItemDataD2ItemFlag(pItem) & ITEMFLAG_ETHEREAL) ? 1 : 0;
+        t.nEthereal = (CItems::GetItemDataD2ItemFlag(pItem) & ITEM_FLAG_ETHEREAL) ? 1 : 0;
     }
     t.nQuantity = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItem, bGold ? UNITSTAT_gold : UNITSTAT_quantity, 0);
     return t;

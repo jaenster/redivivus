@@ -126,8 +126,8 @@ TEST_CASE("skills: open wounds puts a level-scaled life drain on the target for 
         SetStat(t.Attacker(), UNITSTAT_item_openwounds, 100);
         SetStat(t.Attacker(), UNITSTAT_level, 20);
         CHECK(SkItem::ItemEventOpenWounds(Game(), kEventAttack, t.Attacker(), t.pTarget, nullptr, StatArg(UNITSTAT_item_openwounds), 0));
-        CHECK(HasState(t.pTarget, STATE_openwounds));
-        D2StatListExStrc * pList = StateList(t.pTarget, STATE_openwounds);
+        CHECK(HasState(t.pTarget, UNIT_STATE_OPENWOUNDS));
+        D2StatListExStrc * pList = StateList(t.pTarget, UNIT_STATE_OPENWOUNDS);
         REQUIRE(pList != nullptr);
         // 40 + CalcOpenWoundsHpRegen(20) = 256, in full on a plain monster (halved only for champions
         // and uniques).
@@ -147,7 +147,7 @@ TEST_CASE("skills: open wounds on a player drains a quarter, an eighth on a rang
         SetStat(t.pTarget, UNITSTAT_item_openwounds, 100);
         SetStat(t.pTarget, UNITSTAT_level, 1);
         CHECK(SkItem::ItemEventOpenWounds(Game(), nEvent, t.pTarget, tVictim.Unit(), nullptr, StatArg(UNITSTAT_item_openwounds), 0));
-        D2StatListExStrc * pList = StateList(tVictim.Unit(), STATE_openwounds);
+        D2StatListExStrc * pList = StateList(tVictim.Unit(), UNIT_STATE_OPENWOUNDS);
         REQUIRE(pList != nullptr);
         // Level 1: 40, a quarter for a player (10), halved again on a ranged hit (5).
         CHECK(D2Common::Stats::StatsEx::GetStatByState(pList, UNITSTAT_hpregen) == (nEvent == kEventRanged ? -5 : -10));
@@ -157,7 +157,7 @@ TEST_CASE("skills: open wounds on a player drains a quarter, an eighth on a rang
 TEST_CASE("skills: slow target caps the slow by target kind and slows walk, attack and animation alike") {
     SKILLS_TEST_REQUIRE_WORLD();
     // ItemEventSlowTarget (mac 0025a268): at most 50 for players, champions, uniques, bosses and
-    // mercenaries, 75 for super uniques, 90 for plain monsters; the three stats of STATE_slowed get the
+    // mercenaries, 75 for super uniques, 90 for plain monsters; the three stats of UNIT_STATE_SLOWED get the
     // same value.
     for (int nClass : {kQuillRat, kSkeleton, -1}) {
         CAPTURE(nClass);
@@ -170,7 +170,7 @@ TEST_CASE("skills: slow target caps the slow by target kind and slows walk, atta
         const int nCap = nClass < 0 ? 50 : 90;
         SetStat(t.Attacker(), UNITSTAT_item_slow, 100);
         CHECK(SkItem::ItemEventSlowTarget(Game(), kEventAttack, t.Attacker(), pTarget, nullptr, StatArg(UNITSTAT_item_slow), 0));
-        D2StatListExStrc * pList = StateList(pTarget, STATE_slowed);
+        D2StatListExStrc * pList = StateList(pTarget, UNIT_STATE_SLOWED);
         REQUIRE(pList != nullptr);
         CHECK(D2Common::Stats::StatsEx::GetStatByState(pList, UNITSTAT_velocitypercent) == -nCap);
         CHECK(D2Common::Stats::StatsEx::GetStatByState(pList, UNITSTAT_attackrate) == -nCap);
@@ -181,7 +181,7 @@ TEST_CASE("skills: slow target caps the slow by target kind and slows walk, atta
     REQUIRE(t.Ok());
     SetStat(t.Attacker(), UNITSTAT_item_slow, 20);
     CHECK(SkItem::ItemEventSlowTarget(Game(), kEventAttack, t.Attacker(), t.pTarget, nullptr, StatArg(UNITSTAT_item_slow), 0));
-    CHECK(D2Common::Stats::StatsEx::GetStatByState(StateList(t.pTarget, STATE_slowed), UNITSTAT_velocitypercent) == -20);
+    CHECK(D2Common::Stats::StatsEx::GetStatByState(StateList(t.pTarget, UNIT_STATE_SLOWED), UNITSTAT_velocitypercent) == -20);
 }
 
 TEST_CASE("skills: freeze target freezes a monster when the level chance is sure") {
@@ -192,7 +192,7 @@ TEST_CASE("skills: freeze target freezes a monster when the level chance is sure
     // level) * 5, clamped to 100; at stat 10 it is 100 and every roll freezes.
     SetStat(t.Attacker(), UNITSTAT_item_freeze, 10);
     CHECK(SkItem::ItemEventFreezeTarget(Game(), kEventAttack, t.Attacker(), t.pTarget, nullptr, StatArg(UNITSTAT_item_freeze), 0));
-    CHECK(HasState(t.pTarget, STATE_freeze));
+    CHECK(HasState(t.pTarget, UNIT_STATE_FREEZE));
     SetStat(t.Attacker(), UNITSTAT_item_freeze, 0);
     CHECK_FALSE(SkItem::ItemEventFreezeTarget(Game(), kEventAttack, t.Attacker(), t.pTarget, nullptr, StatArg(UNITSTAT_item_freeze), 0));
 }
@@ -229,7 +229,7 @@ TEST_CASE("skills: the attacker-takes-damage events deal their stat in full to a
     SetStat(t.pTarget, UNITSTAT_maxhp, 100 << 8);
     SetStat(t.pTarget, UNITSTAT_hitpoints, 100 << 8);
     CHECK(SkItem::ItemEventColdDamageWithFreezeLength(Game(), kEventAttack, t.Attacker(), t.pTarget, nullptr, StatArg(UNITSTAT_item_attackertakesdamage), 0));
-    CHECK(HasState(t.pTarget, STATE_cold));
+    CHECK(HasState(t.pTarget, UNIT_STATE_COLD));
 }
 
 TEST_CASE("skills: damage to mana returns its share of the hit as mana, up to the maximum") {
@@ -312,7 +312,7 @@ TEST_CASE("skills: rest in peace marks the target, dim vision clouds a monster")
     Duel t(kQuillRat);
     REQUIRE(t.Ok());
     CHECK(SkItem::ItemEventSetRestInPeace(Game(), kEventAttack, t.Attacker(), t.pTarget, nullptr, 0, 0));
-    CHECK(HasState(t.pTarget, STATE_restinpeace));
+    CHECK(HasState(t.pTarget, UNIT_STATE_RESTINPEACE));
     CHECK_FALSE(SkItem::ItemEventSetRestInPeace(Game(), kEventAttack, nullptr, t.pTarget, nullptr, 0, 0));
     // ItemEventChanceToDimVision (mac 002596af): (level + 4 * stat - target level + 6) * 5 clamped to 99;
     // a stat of 30 makes it 99 and nearly every roll lands. (The handler reads whichever stat the event
@@ -321,7 +321,7 @@ TEST_CASE("skills: rest in peace marks the target, dim vision clouds a monster")
     bool bClouded = false;
     for (int i = 0; i < 8 && !bClouded; i++) {
         SkItem::ItemEventChanceToDimVision(Game(), kEventAttack, t.Attacker(), t.pTarget, nullptr, StatArg(UNITSTAT_item_restinpeace), 0);
-        bClouded = HasState(t.pTarget, STATE_dimvision);
+        bClouded = HasState(t.pTarget, UNIT_STATE_DIMVISION);
     }
     CHECK(bClouded);
 }
@@ -412,8 +412,8 @@ TEST_CASE("skills: reanimate raises a monster of the stat's class from the corps
     }
     REQUIRE(pRaised != nullptr);
     CHECK((int)pRaised->nClassId == kFallen);
-    CHECK(HasState(pRaised, STATE_revive));
-    CHECK(HasState(pCorpse, STATE_corpseexp));
+    CHECK(HasState(pRaised, UNIT_STATE_REVIVE));
+    CHECK(HasState(pCorpse, UNIT_STATE_CORPSEEXP));
     CHECK(abs(X(pRaised) - X(pCorpse)) <= 2);
     CHECK(abs(Y(pRaised) - Y(pCorpse)) <= 2);
     // A spent corpse raises nothing more; nor does an unknown class.

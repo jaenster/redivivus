@@ -3302,9 +3302,9 @@ void __fastcall FormatItemNameWithQuality(::UNIT * pUnit, uint16_t * wszText, in
         nColor = 4;
         break;
       default:
-        if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x5aa, ".\\UI\\ui.cpp")) {
+        if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_SOCKETED, 0x5aa, ".\\UI\\ui.cpp")) {
           nColor = 5;
-        } else if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0x5ae, ".\\UI\\ui.cpp")) {
+        } else if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_ETHEREAL, 0x5ae, ".\\UI\\ui.cpp")) {
           nColor = 5;
         }
         break;
@@ -3323,7 +3323,7 @@ void __fastcall FormatItemNameWithQuality(::UNIT * pUnit, uint16_t * wszText, in
 
     UiWideChar aName[0x80] = {0};
     uint16_t* wszName = &aName[0].wChar;
-    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Gold) {
+    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_GOLD) {
       char szGold[12];
       int nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       UiWideChar aGold[10];

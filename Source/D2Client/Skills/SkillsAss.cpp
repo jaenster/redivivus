@@ -212,7 +212,7 @@ BOOL __fastcall CltStFuncCheckAuraStateInactive(::UNIT * pUnit, eD2Skills eSkill
     return 0;
 }
 
-// Client-side function that initialises or refreshes the Assassin charge-up state (STATE_inferno) on a unit. On first charge: plays the skill's progress overlay and sound, allocates a permanent stat list, attaches it with SkillsAssStatExpireCallbackClearState as the expire callback, and sets STATE_inferno. On subsequent charges: advances the sequence frame (seqinput - 1), resets the frame counter to 0x800, and refreshes the stat list timeout to 7 frames. Returns 1 on success, 0 if the skill txt entry is missing or alloc fails.
+// Client-side function that initialises or refreshes the Assassin charge-up state (UNIT_STATE_INFERNO) on a unit. On first charge: plays the skill's progress overlay and sound, allocates a permanent stat list, attaches it with SkillsAssStatExpireCallbackClearState as the expire callback, and sets UNIT_STATE_INFERNO. On subsequent charges: advances the sequence frame (seqinput - 1), resets the frame counter to 0x800, and refreshes the stat list timeout to 7 frames. Returns 1 on success, 0 if the skill txt entry is missing or alloc fails.
 // 1.14d mac: 00085fe4
 BOOL __fastcall CltSetChargeUpState(::UNIT * pUnit, eD2Skills eSkill, int32_t nUnused) {
     D2SkillStrc* pSkill;
@@ -222,7 +222,7 @@ BOOL __fastcall CltSetChargeUpState(::UNIT * pUnit, eD2Skills eSkill, int32_t nU
       return 0;
     }
 
-    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (!eState) {
       nPrgOverlay = pSkillTxt->prgoverlay;
       if (nPrgOverlay > 0 && (int)nPrgOverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
@@ -233,7 +233,7 @@ BOOL __fastcall CltSetChargeUpState(::UNIT * pUnit, eD2Skills eSkill, int32_t nU
       }
     }
 
-    D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_inferno);
+    D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_INFERNO);
     if (!pStatListEx) {
       pStatListEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, 0x14, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatListEx) {
@@ -248,8 +248,8 @@ BOOL __fastcall CltSetChargeUpState(::UNIT * pUnit, eD2Skills eSkill, int32_t nU
       D2Common::Skills::SetParam1(pSkill, 0);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatListEx, 1);
       D2Common::Stats::StatsEx::SetExpireFunc(pStatListEx, SkillsAssStatExpireCallbackClearState);
-      D2Common::Stats::StatsEx::SetState(pStatListEx, STATE_inferno);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
+      D2Common::Stats::StatsEx::SetState(pStatListEx, UNIT_STATE_INFERNO);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 1);
     } else {
       D2Common::Units::SetSequenceFrame(pUnit, pSkillTxt->seqinput - 1);
       pUnit->nFrameCount = 0x800;
@@ -320,7 +320,7 @@ BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileCharge(::UNIT * pUnit, eD2Skill
       D2Common::Skills::SetParam1(pSkill, nChargeCount - 1);
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
       D2Common::Units::SetSequenceFrame(pUnit, pSkillTxt->seqinput - 1);
       pUnit->nFrameCount = 0x800;
     }

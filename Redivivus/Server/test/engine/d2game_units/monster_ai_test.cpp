@@ -64,7 +64,7 @@ bool Think(Duel & t) {
         return false;
     }
     if (t.pMonster->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Neutral ||
-        D2Common::DATATBLS::ItemStats::StatsGetState(t.pMonster, STATE_uninterruptable)) {
+        D2Common::DATATBLS::ItemStats::StatsGetState(t.pMonster, UNIT_STATE_UNINTERRUPTABLE)) {
         return true;
     }
     D2AiParamStrc tParam;

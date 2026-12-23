@@ -249,18 +249,18 @@ TEST_CASE("msg4: Charsi's imbue keeps the name of a personalized item") {
     QT::Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_FinishedInPreviousGame);
     UNIT * pItem = OnCursor(tPlayer, "ssd", QUALITY_NORMAL);
     REQUIRE(pItem != nullptr);
-    It::CItems::EditItemDataItemFlag(pItem, ITEMFLAG_PLAYERNAME, 1);
+    It::CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_PLAYERNAME, 1);
     It::CItems::SetPlayerName(pItem, (char *)"Engraver");
     const int32_t nClass = pItem->nClassId;
     const std::vector<uint32_t> aBefore = Carried(tPlayer);
     tPlayer.Drain();
     CHECK(Menu(tPlayer, 0, UnitGetId(tCharsi.Get()), UnitGetId(pItem)) == kOk);
     CHECK(AcceptType(tPlayer.Drain()) == 6);
-    // UseMenu copies the old name and writes it on the rare with ITEMFLAG_PLAYERNAME.
+    // UseMenu copies the old name and writes it on the rare with ITEM_FLAG_PLAYERNAME.
     UNIT * pRare = FindCarried(tPlayer, nClass, aBefore);
     REQUIRE(pRare != nullptr);
     CHECK(It::CItems::GetItemQuality(pRare) == QUALITY_RARE);
-    CHECK((It::CItems::GetItemDataD2ItemFlag(pRare) & ITEMFLAG_PLAYERNAME) != 0);
+    CHECK((It::CItems::GetItemDataD2ItemFlag(pRare) & ITEM_FLAG_PLAYERNAME) != 0);
     CHECK(strcmp(It::CItems::GetItemDataPlayerName(pRare), "Engraver") == 0);
 }
 

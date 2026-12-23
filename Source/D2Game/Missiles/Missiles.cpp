@@ -172,8 +172,8 @@ static void __stdcall sCalcPierce(::UNIT * pUnit, ::UNIT * pUnit2) {
       nVelocity = (pMissileTxt->Vel + pArgs->nSkillLevel * pMissileTxt->VelLev / 8) << 8;
     }
 
-    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3] && D2Common::DATATBLS::ItemStats::StatsGetState(pArgs->pOwner, STATE_slowmissiles)) {
-      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pArgs->pOwner, STATE_slowmissiles);
+    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3] && D2Common::DATATBLS::ItemStats::StatsGetState(pArgs->pOwner, UNIT_STATE_SLOWMISSILES)) {
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pArgs->pOwner, UNIT_STATE_SLOWMISSILES);
       if (pStatList) {
         nVelocity = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_skill_handofathena, 0) * nVelocity / 100;
       }

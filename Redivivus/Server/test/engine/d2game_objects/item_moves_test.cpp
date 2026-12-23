@@ -102,7 +102,7 @@ TEST_CASE("d2game objects: a two-handed weapon from the cursor takes the arm and
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "swaparm");
     REQUIRE(tHero.pPlayer != nullptr);
-    UNIT * pShield = WearItem(tHero.pPlayer, "buc", BODYLOC_L_ARM);
+    UNIT * pShield = WearItem(tHero.pPlayer, "buc", INVBODYLOC_LARM);
     REQUIRE(pShield != nullptr);
     UNIT * pBow = GroundItem("sbw");
     REQUIRE(pBow != nullptr);
@@ -110,15 +110,15 @@ TEST_CASE("d2game objects: a two-handed weapon from the cursor takes the arm and
     BOOL bBad = 0;
     // EquipItemToSwapBodyLoc: only the arms; the item in the other arm comes off to the cursor.
     // bSkipRequirementsCheck 1 keeps the bow's requirements out of this case.
-    CHECK(IMode::EquipItemToSwapBodyLoc(Town().pGame, tHero.pPlayer, UnitGetId(pBow), BODYLOC_R_ARM, 1, &bBad));
-    CHECK(Inv::GetItemByGridOffset(InvOf(tHero.pPlayer), BODYLOC_R_ARM) == pBow);
+    CHECK(IMode::EquipItemToSwapBodyLoc(Town().pGame, tHero.pPlayer, UnitGetId(pBow), INVBODYLOC_RARM, 1, &bBad));
+    CHECK(Inv::GetItemByGridOffset(InvOf(tHero.pPlayer), INVBODYLOC_RARM) == pBow);
     CHECK(ModeOf(pBow) == eD2ItemAnimMode_ns::Equipment);
-    CHECK(Inv::GetItemByGridOffset(InvOf(tHero.pPlayer), BODYLOC_L_ARM) == nullptr);
+    CHECK(Inv::GetItemByGridOffset(InvOf(tHero.pPlayer), INVBODYLOC_LARM) == nullptr);
     CHECK(CursorOf(tHero.pPlayer) == pShield);
     CHECK(ModeOf(pShield) == eD2ItemAnimMode_ns::Cursor);
     // Any other body location is bad parameters.
     bBad = 0;
-    CHECK_FALSE(IMode::EquipItemToSwapBodyLoc(Town().pGame, tHero.pPlayer, UnitGetId(pShield), BODYLOC_FEET, 1, &bBad));
+    CHECK_FALSE(IMode::EquipItemToSwapBodyLoc(Town().pGame, tHero.pPlayer, UnitGetId(pShield), INVBODYLOC_FEET, 1, &bBad));
     CHECK(bBad);
     CHECK(CursorOf(tHero.pPlayer) == pShield);
     Inv::SetCursorItem(InvOf(tHero.pPlayer), nullptr);
@@ -177,13 +177,13 @@ TEST_CASE("d2game objects: a bow put on the shield arm sends the weapon to the p
     D2InventoryStrc * pInv = InvOf(tHero.pPlayer);
     // The amazon's starting kit (charstats.txt) holds javelins in the right arm and a buckler in the
     // left; a sword and buckler are worn when a slot is empty.
-    UNIT * pSword = Inv::GetItemByGridOffset(pInv, BODYLOC_R_ARM);
+    UNIT * pSword = Inv::GetItemByGridOffset(pInv, INVBODYLOC_RARM);
     if (!pSword) {
-        pSword = WearItem(tHero.pPlayer, "ssd", BODYLOC_R_ARM);
+        pSword = WearItem(tHero.pPlayer, "ssd", INVBODYLOC_RARM);
     }
-    UNIT * pShield = Inv::GetItemByGridOffset(pInv, BODYLOC_L_ARM);
+    UNIT * pShield = Inv::GetItemByGridOffset(pInv, INVBODYLOC_LARM);
     if (!pShield) {
-        pShield = WearItem(tHero.pPlayer, "buc", BODYLOC_L_ARM);
+        pShield = WearItem(tHero.pPlayer, "buc", INVBODYLOC_LARM);
     }
     REQUIRE(pSword != nullptr);
     REQUIRE(pShield != nullptr);
@@ -192,15 +192,15 @@ TEST_CASE("d2game objects: a bow put on the shield arm sends the weapon to the p
     REQUIRE(PickUp(tHero.pPlayer, pBow));
     // sGetEquipSwapAction: the target arm is taken, the bow and the shield do not stack, an amazon
     // does not dual-wield, and the right-arm weapon fits the pack: action 7.
-    REQUIRE(Inv::GetEquipActionForBodySlot(tHero.pPlayer, BODYLOC_L_ARM, pBow, 1) == 7);
+    REQUIRE(Inv::GetEquipActionForBodySlot(tHero.pPlayer, INVBODYLOC_LARM, pBow, 1) == 7);
     int nToken = 0;
-    const BOOL bDone = IMode::EquipItemToBodyLoc2(Town().pGame, tHero.pPlayer, UnitGetId(pBow), BODYLOC_L_ARM, &nToken);
+    const BOOL bDone = IMode::EquipItemToBodyLoc2(Town().pGame, tHero.pPlayer, UnitGetId(pBow), INVBODYLOC_LARM, &nToken);
     REQUIRE(bDone);
     CHECK(nToken == 0);
     // The other arm's weapon goes to the inventory grid (AutoPlaceItemInGrid), the new item takes the
     // target arm, the item that was there ends on the cursor.
-    CHECK(Inv::GetItemByGridOffset(pInv, BODYLOC_L_ARM) == pBow);
-    CHECK(Inv::GetItemByGridOffset(pInv, BODYLOC_R_ARM) == nullptr);
+    CHECK(Inv::GetItemByGridOffset(pInv, INVBODYLOC_LARM) == pBow);
+    CHECK(Inv::GetItemByGridOffset(pInv, INVBODYLOC_RARM) == nullptr);
     CHECK(ModeOf(pSword) == eD2ItemAnimMode_ns::Container);
     CHECK(CItems::GetContainingInventoryPage(pSword) == INVPAGE_INVENTORY);
     CHECK(CursorOf(tHero.pPlayer) == pShield);

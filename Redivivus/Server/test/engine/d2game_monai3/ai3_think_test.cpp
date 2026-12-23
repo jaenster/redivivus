@@ -338,10 +338,10 @@ TEST_CASE("ai3 diablo: the inferno reset clears the state and keeps the home com
     REQUIRE(pHome != nullptr);
     const int nHomeX = pHome->nCmdArg[1];
     const int nHomeY = pHome->nCmdArg[2];
-    D2Common::DATATBLS::ItemStats::SetState(pMon, STATE_inferno, 1);
-    REQUIRE(D2Common::DATATBLS::ItemStats::StatsGetState(pMon, STATE_inferno));
+    D2Common::DATATBLS::ItemStats::SetState(pMon, UNIT_STATE_INFERNO, 1);
+    REQUIRE(D2Common::DATATBLS::ItemStats::StatsGetState(pMon, UNIT_STATE_INFERNO));
     Think(&AI::DiabloAiResetInfernoAndReattach, pGame, pMon, f.Player(), 5, 0);
-    CHECK_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pMon, STATE_inferno));
+    CHECK_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pMon, UNIT_STATE_INFERNO));
     // The command type 10 with the same spot is there after the AI was re-attached.
     pHome = D2Game::Ai::AiGeneral::FindMonsterAiCmd(pMon, 10, 0);
     REQUIRE(pHome != nullptr);

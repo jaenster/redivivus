@@ -89,10 +89,10 @@ TEST_CASE("d2common: the equipped weapon and shield are read from the arms") {
     // GetPrimaryWeapon returns the weapon in the other hand: there is none.
     CHECK(Inv::GetPrimaryWeapon(inv) == nullptr);
 
-    // A broken shield (ITEMFLAG_BROKEN 0x100) is no shield; a broken weapon is no weapon.
+    // A broken shield (ITEM_FLAG_BROKEN 0x100) is no shield; a broken weapon is no weapon.
     buckler->data.dwItemFlags = (eD2ItemFlag)0x100;
     CHECK(Inv::GetEquippedShield(inv, &pShield) == 0);
-    axe->data.dwItemFlags = (eD2ItemFlag)0x4000;   // ITEMFLAG_DISABLED
+    axe->data.dwItemFlags = (eD2ItemFlag)0x4000;   // ITEM_FLAG_DISABLED
     CHECK(Inv::GetEquippedWeaponInfo(inv, &pWeapon, &nLoc, &bPrimary) == 0);
     CHECK(pWeapon == nullptr);
 
@@ -234,7 +234,7 @@ TEST_CASE("d2common: worn items are found by item type and by code") {
     // itemtypes.txt: a helm is "Any Armor" (armo, 50) but not body armor (tors, 3).
     CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_AnyArmor, nullptr) == &cap->u);
     CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Armor, nullptr) == nullptr);
-    CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Weapon, nullptr) == nullptr);  // swap slot only
+    CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_WEAPON_TYPE, nullptr) == nullptr);  // swap slot only
     // Resuming starts at the given item itself.
     CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Ring, &cap->u) == &ring2->u);
     CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Ring, &ring1->u) == &ring1->u);

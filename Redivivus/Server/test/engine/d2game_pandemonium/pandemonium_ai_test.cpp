@@ -124,7 +124,7 @@ TEST_CASE("pandemonium engine: Uber Mephisto calls one skeleton a think up to 30
             UNIT * p = k.first == UNIT_MONSTER ? D2Game::UNIT::SUnit::FindUnitFromTable(f.Game(), UNIT_MONSTER, k.second) : nullptr;
             if (p && (int)UnitGetClass(p) >= kFirstSkeleton && (int)UnitGetClass(p) <= kLastSkeleton) {
                 CHECK((p->eUnitFlags & UNITFLAG_NOXP) != 0);
-                CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(p, STATE_uberminion) != 0);
+                CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(p, UNIT_STATE_UBERMINION) != 0);
             }
         }
     }

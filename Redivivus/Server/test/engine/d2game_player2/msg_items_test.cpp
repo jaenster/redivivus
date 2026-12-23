@@ -253,7 +253,7 @@ TEST_CASE("d2game player: 0x1D swaps the cursor item with a worn one and 0x1E ne
     TestPlayer tPlayer(4, "MsgSwapBody");
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
-    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pAxe != nullptr);
     UNIT * pSword = d2game_items::GiveItem(pUnit, "ssd", 0, 0);
     REQUIRE(pSword != nullptr);
@@ -262,24 +262,24 @@ TEST_CASE("d2game player: 0x1D swaps the cursor item with a worn one and 0x1E ne
     // Body location 0 and 11 fail PlrMsgCheckBodyLoc; an empty location (head, 1) is a bad target.
     CHECK(Send(tPlayer, Pkt(0x1d).U32(nSword).U32(0)) == kBadData);
     CHECK(Send(tPlayer, Pkt(0x1d).U32(nSword).U32(11)) == kBadData);
-    CHECK(Send(tPlayer, Pkt(0x1d).U32(nSword).U32(BODYLOC_HEAD)) == kBadTarget);
-    CHECK(Send(tPlayer, Pkt(0x1d).U32(nSword).U32(BODYLOC_R_ARM)) == kOk);
+    CHECK(Send(tPlayer, Pkt(0x1d).U32(nSword).U32(INVBODYLOC_HEAD)) == kBadTarget);
+    CHECK(Send(tPlayer, Pkt(0x1d).U32(nSword).U32(INVBODYLOC_RARM)) == kOk);
     // The short sword is in the right hand and the hand axe on the cursor.
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM) == pSword);
+    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM) == pSword);
     CHECK(HandItem(pUnit) == pAxe);
     // 0x1E takes only the hands (4, 5). A one-handed axe is no two-hand equip (GetEquipActionForBodySlot
     // is not 7), so EquipItemToBodyLoc2 does nothing and the handler answers ok.
-    CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pAxe)).U32(BODYLOC_HEAD)) == kBadParams);
-    CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pAxe)).U32(BODYLOC_L_ARM)) == kOk);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM) == pSword);
+    CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pAxe)).U32(INVBODYLOC_HEAD)) == kBadParams);
+    CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pAxe)).U32(INVBODYLOC_LARM)) == kOk);
+    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM) == pSword);
     CHECK(HandItem(pUnit) == pAxe);
     // 0x1B (EquipItemToSwapBodyLoc) only takes an arm, and only an equip that swaps out the other arm's
     // item (equip action 2): head is bad params, and the axe beside the buckler is no such equip.
     CHECK(Send(tPlayer, Pkt(0x1b).U32(UnitGetId(pAxe)).U32(12)) == kBadData);
-    CHECK(Send(tPlayer, Pkt(0x1b).U32(UnitGetId(pAxe)).U32(BODYLOC_HEAD)) == kBadParams);
-    CHECK(Send(tPlayer, Pkt(0x1b).U32(UnitGetId(pAxe)).U32(BODYLOC_R_ARM)) == kBadParams);
+    CHECK(Send(tPlayer, Pkt(0x1b).U32(UnitGetId(pAxe)).U32(INVBODYLOC_HEAD)) == kBadParams);
+    CHECK(Send(tPlayer, Pkt(0x1b).U32(UnitGetId(pAxe)).U32(INVBODYLOC_RARM)) == kBadParams);
     CHECK(HandItem(pUnit) == pAxe);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM) == pSword);
+    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM) == pSword);
 }
 
 TEST_CASE("d2game player: 0x1E puts a two-handed weapon in and the shield goes to the grid") {
@@ -287,8 +287,8 @@ TEST_CASE("d2game player: 0x1E puts a two-handed weapon in and the shield goes t
     TestPlayer tPlayer(4, "MsgTwoHand");
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
-    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
-    UNIT * pShield = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_L_ARM);
+    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
+    UNIT * pShield = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_LARM);
     REQUIRE(pAxe != nullptr);
     REQUIRE(pShield != nullptr);
     // Weapons.txt spr: a two-handed spear, required dexterity 20, the barbarian's starting dexterity.
@@ -297,16 +297,16 @@ TEST_CASE("d2game player: 0x1E puts a two-handed weapon in and the shield goes t
     CHECK(Send(tPlayer, Pkt(0x19).U32(UnitGetId(pSpear))) == kOk);
     // EquipItemToBodyLoc2: the other arm's shield is placed in the grid, the right arm's axe goes to
     // the cursor and the spear takes the right arm.
-    CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pSpear)).U32(BODYLOC_R_ARM)) == kOk);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM) == pSpear);
+    CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pSpear)).U32(INVBODYLOC_RARM)) == kOk);
+    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM) == pSpear);
     CHECK(UnitGetMode(pSpear) == eD2ItemAnimMode_ns::Equipment);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_L_ARM) == nullptr);
+    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_LARM) == nullptr);
     CHECK(UnitGetMode(pShield) == eD2ItemAnimMode_ns::Container);
     CHECK(CItems::GetContainingInventoryPage(pShield) == INVPAGE_INVENTORY);
     CHECK(HandItem(pUnit) == pAxe);
     CHECK(UnitGetMode(pAxe) == eD2ItemAnimMode_ns::Cursor);
     // With the left arm empty, 0x1E on it is a bad target.
-    CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pAxe)).U32(BODYLOC_L_ARM)) == kBadTarget);
+    CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pAxe)).U32(INVBODYLOC_LARM)) == kBadTarget);
 }
 
 TEST_CASE("d2game player: 0x1F exchanges the cursor item with a grid item") {

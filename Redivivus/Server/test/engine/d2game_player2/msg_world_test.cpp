@@ -40,7 +40,7 @@ TEST_CASE("d2game player: 0x5F ignores a near position, walks to a mid one and w
     tPlayer.Drain();
     const int32_t nFarX = tAt.x + 20;
     CHECK(Send(tPlayer, Pkt(0x5f).U16(nFarX).U16(tAt.y)) == kOk);
-    const bool bWarped = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_sync_warped) != 0;
+    const bool bWarped = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SYNC_WARPED) != 0;
     if (bWarped) {
         CHECK(PosOf(pUnit).x == nFarX);
         CHECK(PosOf(pUnit).y == tAt.y);
@@ -52,7 +52,7 @@ TEST_CASE("d2game player: 0x5F ignores a near position, walks to a mid one and w
         CHECK(D2GamePlayersTest::ReadU32(&aWarp[2]) == UnitGetId(pUnit));
         CHECK(D2GamePlayersTest::ReadU16(&aWarp[6]) == (uint16_t)tAt.x);
         // Mark the state as a warp would, so the next step takes the walking branch either way.
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_sync_warped, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SYNC_WARPED, 1);
     }
     // While sync_warped is set (or 5 to 14 tiles away) the player is sent walking to the point: mode
     // walk (2) or town walk (6) as PlrModesMoveToLocation picks it for the level.
@@ -60,7 +60,7 @@ TEST_CASE("d2game player: 0x5F ignores a near position, walks to a mid one and w
     CHECK(Send(tPlayer, Pkt(0x5f).U16(tNow.x - 20).U16(tNow.y)) == kOk);
     const uint32_t eWalk = UnitGetMode(pUnit);
     CHECK((eWalk == 2 || eWalk == 6));
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_sync_warped, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SYNC_WARPED, 0);
     if (bWarped) {
         D2Game::UNIT::SUnit::RelocateUnit(tPlayer.pGame, pUnit, nullptr, tAt.x, tAt.y, 1, 0);
     }

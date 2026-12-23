@@ -961,7 +961,7 @@ void __stdcall UpdateSelectedUnit() {
             nPriority = -8;
           }
 
-          if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_attached)) {
+          if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_ATTACHED)) {
             continue;
           }
         }

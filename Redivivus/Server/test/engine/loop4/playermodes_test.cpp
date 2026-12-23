@@ -65,11 +65,11 @@ TEST_CASE("loop4 modes: an emptied magic javelin stack breaks instead of leaving
     REQUIRE(CItems::CheckItemDataItemQualityIsMagicOrBetter(pHand));
     char szFile[] = "loop4_modes";
     SetStat(pHand, UNITSTAT_quantity, 0);
-    REQUIRE_FALSE(CItems::CheckItemFlag(pHand, ITEMFLAG_BROKEN, __LINE__, szFile));
-    // A weapon of magic quality or better: BreakItem (ITEMFLAG_BROKEN), and it stays in the slot.
+    REQUIRE_FALSE(CItems::CheckItemFlag(pHand, ITEM_FLAG_BROKEN, __LINE__, szFile));
+    // A weapon of magic quality or better: BreakItem (ITEM_FLAG_BROKEN), and it stays in the slot.
     Modes::PlrModesCheckWeaponQuantityAndDurability(Town().pGame, tHero.pPlayer);
     CHECK(InHand(tHero.pPlayer) == pHand);
-    CHECK(CItems::CheckItemFlag(pHand, ITEMFLAG_BROKEN, __LINE__, szFile));
+    CHECK(CItems::CheckItemFlag(pHand, ITEM_FLAG_BROKEN, __LINE__, szFile));
 }
 
 TEST_CASE("loop4 modes: the weapon check leaves the selected skills selected") {

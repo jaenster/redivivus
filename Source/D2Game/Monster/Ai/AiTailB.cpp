@@ -397,7 +397,7 @@ restore_target:
     return nResult;
 }
 
-// Makes a monster cast a skill (eSkill/nSubSkill) on a specific target unit if the caster is not in STATE_uninterruptable. Calls MonsterCastItemEffectSkill; on success queues a 0x99 packet to broadcast the cast to nearby clients, encoding target type/GUID or fallback SP1 coordinates. Returns 1 on success, 0 otherwise.
+// Makes a monster cast a skill (eSkill/nSubSkill) on a specific target unit if the caster is not in UNIT_STATE_UNINTERRUPTABLE. Calls MonsterCastItemEffectSkill; on success queues a 0x99 packet to broadcast the cast to nearby clients, encoding target type/GUID or fallback SP1 coordinates. Returns 1 on success, 0 otherwise.
 // Return: BOOL in EAX (XOR EAX,EAX at 5fdd16 / MOV EAX,1 at 5fdd47); ItemCastFireballOnTarget
 // passes it through as its own result. p4 (pTarget, Stack[0x8]) is reused as the UNIT_TYPE
 // out-argument of MonsterCastItemEffectSkill once its value is copied to EBX.
@@ -421,7 +421,7 @@ BOOL __fastcall SkillCastOnTargetUnit(::UNIT * pUnit, eD2Skills eSkill, int32_t 
         return 0;
       }
 
-      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
+      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE);
       if (eUnitState) {
         return 0;
       }
@@ -459,7 +459,7 @@ BOOL __fastcall CastItemEffectSkill(::UNIT * pUnit, eD2Skills eSkill, int32_t nS
       return 0;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
       return 0;
     }
 

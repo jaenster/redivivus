@@ -85,7 +85,7 @@ BOOL __fastcall SrvDoFuncSummonRaven(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     return 1;
 }
 
-// Server DoFunc for Druid skill 115 (Poison Creeper). Creates the vine summon via CreateSummon, attaches it to the owner's node table, applies STATE_vine_beast, sets its level from calc[1], then calls ApplySummonBuffs. Differs from Raven: no UNITFLAG_CANBEATTACKED clear, no HP-regen zero, mode fixed to 8. Returns TRUE on success.
+// Server DoFunc for Druid skill 115 (Poison Creeper). Creates the vine summon via CreateSummon, attaches it to the owner's node table, applies UNIT_STATE_VINE_BEAST, sets its level from calc[1], then calls ApplySummonBuffs. Differs from Raven: no UNITFLAG_CANBEATTACKED clear, no HP-regen zero, mode fixed to 8. Returns TRUE on success.
 // 1.14d mac: 00252e0d
 BOOL __fastcall SrvDoFuncSummonPoisonCreeper(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -122,7 +122,7 @@ BOOL __fastcall SrvDoFuncSummonPoisonCreeper(::SGAMEDATA * pGame, ::UNIT * pUnit
     }
 
     GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nListNo);
-    D2Common::DATATBLS::ItemStats::SetState(pSummon, STATE_vine_beast, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pSummon, UNIT_STATE_VINE_BEAST, 1);
     int32_t nSummonLvl = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
     if (nSummonLvl < 1) {
       nSummonLvl = 1;

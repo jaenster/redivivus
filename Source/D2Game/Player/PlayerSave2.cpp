@@ -439,7 +439,7 @@ int __fastcall SaveCorpseItems(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * 
         uint32_t nTotalCost = 1;
         for (; pItem; pItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem)) {
           ::UNIT* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
-          if (!D2Common::ITEMS::Items::ITEMSIsA(pCarriedItem, ITEMTYPE_Gold)) {
+          if (!D2Common::ITEMS::Items::ITEMSIsA(pCarriedItem, ITEMTYPE_GOLD)) {
             nTotalCost += D2Common::ITEMS::Items::CalcTransactionCostThunk(pUnit, pCarriedItem, 3, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), 0x201, 0);
           }
         }
@@ -1044,7 +1044,7 @@ extern "C" void _ReadWriteBarrier(void);
 #define PLRSAVE2_COMPILER_BARRIER() __asm__ __volatile__("" ::: "memory")
 #endif
 
-// Deserializes the player's saved corpse(s) from the .d2s save stream during game/character load. ppCorpseList points at the current read cursor; validates the 'JM' (0x4D4A) corpse block header and a count <2 (at most one corpse). For each corpse: creates a UNIT_PLAYER unit of the loading player's class, clears CANBEATTACKED, binds the owning client, copies the char name, seeds it from the game seed, sets STATE_playerbody, links its inventory owner GUID to the player, then loads the corpse's items via PlrSaveLoadItemsFromBuffer. Registers an inventory notification and sends the 0x8E corpse-assign packet. Advances *ppCorpseList past the consumed bytes. Returns 0 on success or 0x15 on error; on error writes a granular error code (0x65-0x6A or the item-load error) into *pnErrorCode when non-null.
+// Deserializes the player's saved corpse(s) from the .d2s save stream during game/character load. ppCorpseList points at the current read cursor; validates the 'JM' (0x4D4A) corpse block header and a count <2 (at most one corpse). For each corpse: creates a UNIT_PLAYER unit of the loading player's class, clears CANBEATTACKED, binds the owning client, copies the char name, seeds it from the game seed, sets UNIT_STATE_PLAYERBODY, links its inventory owner GUID to the player, then loads the corpse's items via PlrSaveLoadItemsFromBuffer. Registers an inventory notification and sends the 0x8E corpse-assign packet. Advances *ppCorpseList past the consumed bytes. Returns 0 on success or 0x15 on error; on error writes a granular error code (0x65-0x6A or the item-load error) into *pnErrorCode when non-null.
 // @sourcefile .\PLAYER\PlrSave2.cpp
 // 1.14d mac: 0020ca5f
 int __fastcall PlrSaveLoadCorpseFromBuffer(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * ppCorpseList, uint8_t * pOwnerUnit, uint32_t dwFileVersion, int * pnErrorCode) {
@@ -1114,7 +1114,7 @@ int __fastcall PlrSaveLoadCorpseFromBuffer(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       UNIT::SUnit::SetClient(pCorpseUnit, sFrame.pClient);
       D2Common::Units::SetNameInPlayerData(pCorpseUnit, GAME::Clients::GetCharName(sFrame.pClient));
       UNIT::SUnit::SetSeed(pCorpseUnit, &pGame->pGameSeed);
-      D2Common::DATATBLS::ItemStats::SetState(pCorpseUnit, STATE_playerbody, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pCorpseUnit, UNIT_STATE_PLAYERBODY, 1);
       pCorpseUnit->eUnitFlags &= ~UNITFLAG_INITSEEDSET;
       D2Common::INVENTORY::Inventory::SetOwnerGUID(pCorpseUnit->pInventory, D2Common::Units::GetGUID(pUnit));
       sFrame.nItemLoadError = 0;
@@ -1298,7 +1298,7 @@ BOOL __fastcall CreateItemIronGolemItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       }
     }
 
-    if (D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pGolemItem) & ITEMFLAG_RUNEWORD && !D2Common::ITEMS::Items::CalcRunewordByItem(pGolemItem)) {
+    if (D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pGolemItem) & ITEM_FLAG_RUNEWORD && !D2Common::ITEMS::Items::CalcRunewordByItem(pGolemItem)) {
       ITEMS::ItemMode::RemoveItemFromCurrentLocation(pGame, pUnit, pGolemItem);
       pGolemItem = nullptr;
     }

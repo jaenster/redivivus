@@ -42,7 +42,7 @@ namespace D2Game::SKILLS::SkillSor {
 
 static void sOnInfernoExpire(::UNIT * pUnit, ::SGAMEDATA * pGame) {
     uint32_t nFrames = 1;
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0);
     if (pUnit) {
       int nMonStatIdx;
@@ -106,7 +106,7 @@ BOOL __fastcall InfernoCastInfernoTick(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
     }
 
     pUnit->nGfxCurrentFrame = 0xb00;
-    if (pGame->dwGameFrame < D2Common::Skills::GetParam1(pSkill) && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno) != STATE_none) {
+    if (pGame->dwGameFrame < D2Common::Skills::GetParam1(pSkill) && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO) != UNIT_STATE_NONE) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
       GAME::Event::SetEvent(pGame, pUnit, 0, pGame->dwGameFrame + 2, 4, 0);
       return 1;
@@ -116,7 +116,7 @@ BOOL __fastcall InfernoCastInfernoTick(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
     return 1;
 }
 
-// Starts or sustains a channelled Inferno cast. On first call (no STATE_inferno stat list), allocates a stat list, schedules a 0xC event at frame+20, attaches it, sets the expire callback, and activates STATE_inferno. On subsequent calls, refreshes the stat-list timeout to frame+6, reschedules the event, and calls InfernoCastInfernoTick to spawn the next missile tick. For monster casters, nPar1 is set to game-frame + calc[1] duration.
+// Starts or sustains a channelled Inferno cast. On first call (no UNIT_STATE_INFERNO stat list), allocates a stat list, schedules a 0xC event at frame+20, attaches it, sets the expire callback, and activates UNIT_STATE_INFERNO. On subsequent calls, refreshes the stat-list timeout to frame+6, reschedules the event, and calls InfernoCastInfernoTick to spawn the next missile tick. For monster casters, nPar1 is set to game-frame + calc[1] duration.
 // 1.14d mac: 0026f075
 BOOL __fastcall InfernoBeginOrContinueChannel(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl2, eMissilesId eMissileId) {
     int nCalcDuration;
@@ -133,7 +133,7 @@ BOOL __fastcall InfernoBeginOrContinueChannel(::SGAMEDATA * pGame, ::UNIT * pUni
       D2Common::Skills::SetParam1(D2Common::Units::GetCurrentSkill(pUnit), pGame->dwGameFrame + nCalcDuration);
     }
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_inferno);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_INFERNO);
     if (!pStatList) {
       nCalcDuration = pGame->dwGameFrame + 0x14;
       pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nCalcDuration, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
@@ -144,8 +144,8 @@ BOOL __fastcall InfernoBeginOrContinueChannel(::SGAMEDATA * pGame, ::UNIT * pUni
       GAME::Event::SetEvent(pGame, pUnit, 0xc, nCalcDuration, 0, 0);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
       D2Common::Stats::StatsEx::SetExpireFunc(pStatList, SkillsSorStatExpireCallbackClearStateSetFlag);
-      D2Common::Stats::StatsEx::SetState(pStatList, STATE_inferno);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
+      D2Common::Stats::StatsEx::SetState(pStatList, UNIT_STATE_INFERNO);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 1);
       D2Common::Skills::SetParam1(D2Common::Units::GetCurrentSkill(pUnit), 0);
     } else {
       UNIT::SUnit::InitAnimTimerEventsWithDelay(pGame, pUnit, 1);
@@ -165,7 +165,7 @@ BOOL __fastcall SrvStFuncInfernoChannel(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
       return 0;
     }
 
-    BOOL bResult = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL bResult = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (!bResult) {
       int nMana;
       nMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
@@ -583,7 +583,7 @@ BOOL __fastcall SrvDoFuncTelekenis(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
       }
       case UNIT_ITEM:
         if (!D2Common::ITEMS::Items::ITEMSIsA(pTarget, ITEMTYPE_Scroll)
-            && !D2Common::ITEMS::Items::ITEMSIsA(pTarget, ITEMTYPE_Gold)
+            && !D2Common::ITEMS::Items::ITEMSIsA(pTarget, ITEMTYPE_GOLD)
             && !D2Common::ITEMS::Items::ITEMSIsA(pTarget, ITEMTYPE_MissilePotion)
             && !D2Common::ITEMS::Items::ITEMSIsA(pTarget, ITEMTYPE_Missile)
             && !D2Common::ITEMS::Items::ITEMSIsA(pTarget, ITEMTYPE_Potion)
@@ -676,7 +676,7 @@ BOOL __fastcall SrvDoFuncBlazeEnergyShield(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     return 1;
 }
 
-// Per-movement-tick callback for Sorceress Blaze. Called each frame the caster is walking/running. Checks that the dynamic path has non-zero movement flags and that the caster has STATE_blaze active. Reads the stored skill/level from the blaze stat list's modifier stats, looks up the server missile ID from skills.txt (srvmissilea), and if not in town, spawns one Blaze missile at the caster's current position via CreatingMissile.
+// Per-movement-tick callback for Sorceress Blaze. Called each frame the caster is walking/running. Checks that the dynamic path has non-zero movement flags and that the caster has UNIT_STATE_BLAZE active. Reads the stored skill/level from the blaze stat list's modifier stats, looks up the server missile ID from skills.txt (srvmissilea), and if not in town, spawns one Blaze missile at the caster's current position via CreatingMissile.
 // 1.14d mac: 0027078d
 void __fastcall BlazePath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
@@ -689,7 +689,7 @@ void __fastcall BlazePath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_blaze);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_BLAZE);
     if (!pStatList) {
       return;
     }

@@ -2583,7 +2583,7 @@ static void sDrawUnitMarker(::UNIT * pUnit) {
     }
 
     uint8_t nColor = 0;
-    if (eUnitType == UNIT_PLAYER && UNIT::CUnit::IsActive(pUnit) && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody)) {
+    if (eUnitType == UNIT_PLAYER && UNIT::CUnit::IsActive(pUnit) && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PLAYERBODY)) {
       return;
     }
 

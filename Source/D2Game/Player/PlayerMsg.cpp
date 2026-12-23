@@ -891,7 +891,7 @@ static D2_FORCEINLINE int GetHPRegenPerFrameInline(D2StatListExStrc * pStatList)
 static uint8_t sGetHPRegen(::UNIT * pUnit) {
     const int nHP = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
     const int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
-    D2StatListExStrc* pHpPotStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_healthpot);
+    D2StatListExStrc* pHpPotStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_HEALTHPOT);
     if (!pHpPotStatList || !nMaxHp) {
       return 0;
     }
@@ -909,7 +909,7 @@ using ::D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline;
 static uint8_t sGetMPRegen(::UNIT * pUnit) {
     int nMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
     int nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
-    D2StatListExStrc* pStatListMana = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_manapot);
+    D2StatListExStrc* pStatListMana = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_MANAPOT);
     if (!pStatListMana || !nMaxMana) {
       return 0;
     }
@@ -1450,9 +1450,9 @@ static eD2ServerIncomingStatus __stdcall sItemIsOfPlayerAndNotOnCursor(uint32_t 
     return (uint32_t)(pCursorItem_lcl != pItem);
 }
 
-// Rejects a body location outside BODYLOC_HEAD..BODYLOC_GLOVES (one unsigned compare).
+// Rejects a body location outside INVBODYLOC_HEAD..INVBODYLOC_GLOVES (one unsigned compare).
 static inline eD2ServerIncomingStatus PlrMsgCheckBodyLoc(uint32_t nBodyLoc) {
-    if (nBodyLoc - BODYLOC_HEAD > (uint32_t)(BODYLOC_GLOVES - BODYLOC_HEAD)) {
+    if (nBodyLoc - INVBODYLOC_HEAD > (uint32_t)(INVBODYLOC_GLOVES - INVBODYLOC_HEAD)) {
       return SERVERSTATUS_BAD_DATA;
     }
 
@@ -1842,7 +1842,7 @@ static D2SkillStrc * __stdcall sGetDualSwingSkill(D2SkillStrc * pSkill, ::UNIT *
         pLeftWeapon = 0;
       }
     }
-    if (pRightWeapon && pLeftWeapon && D2Common::ITEMS::Items::ITEMSIsA(pRightWeapon, ITEMTYPE_Weapon) && D2Common::ITEMS::Items::ITEMSIsA(pLeftWeapon, ITEMTYPE_Weapon)) {
+    if (pRightWeapon && pLeftWeapon && D2Common::ITEMS::Items::ITEMSIsA(pRightWeapon, ITEMTYPE_WEAPON_TYPE) && D2Common::ITEMS::Items::ITEMSIsA(pLeftWeapon, ITEMTYPE_WEAPON_TYPE)) {
 
     int32_t nDualSwingState = D2Common::Skills::GetParam4(pSkill);
     if (!nDualSwingState) {
@@ -1956,7 +1956,7 @@ static int __stdcall sProcessSkillOnEntity(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     ::UNIT* pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, eUnitType, nTargetGUID);
     if (pTargetUnit) {
       ::UNIT* pOwnerUnit;
-      bDualWieldOrMeleeCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, STATE_attached);
+      bDualWieldOrMeleeCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, UNIT_STATE_ATTACHED);
       if (bDualWieldOrMeleeCheck) {
         pOwnerUnit = UNIT::SUnit::GetOwnerUnit(pGame, pTargetUnit);
         if (pOwnerUnit) {
@@ -2257,14 +2257,14 @@ eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntityEx3(::SGAMEDATA * pG
 
 // C->S Packet 0x12 - Cancel Channeled Skill (1 byte)
 // [op:1]
-// Clears STATE_inferno to stop channeled skills.
+// Clears UNIT_STATE_INFERNO to stop channeled skills.
 // 1.14d mac: 00200bad
 eD2ServerIncomingStatus __fastcall ReceiveCancelChanneledSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, D2CCmdStopChannelSkillStrc * pPacket, uint32_t nSize) {
     if (nSize != 1) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     return SERVERSTATUS_OK;
 }
 
@@ -2623,7 +2623,7 @@ eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntityEx(::SGAMEDATA * pGa
     return InteractOrPick(pUnit, eUnitType, dwTargetGUID, bSetting, pGame);
 }
 
-// C2S packet 0x17 handler (5 bytes): [opcode:1][itemGUID:u32]. Drops item from cursor to ground. Validates item is on cursor via IsItemOnCursor, checks player is not in active trade, then calls DropItemFromPlayer which finds a collision-free tile near the player and spawns the item. Special handling for Horadric Cube (clears cube contents) and socketed items (sets ITEMFLAG_RELOAD).
+// C2S packet 0x17 handler (5 bytes): [opcode:1][itemGUID:u32]. Drops item from cursor to ground. Validates item is on cursor via IsItemOnCursor, checks player is not in active trade, then calls DropItemFromPlayer which finds a collision-free tile near the player and spawns the item. Special handling for Horadric Cube (clears cube contents) and socketed items (sets ITEM_FLAG_RECREATE).
 // 1.14d mac: 002012a9
 eD2ServerIncomingStatus __fastcall ReceiveDropItem(::SGAMEDATA * pGame, ::UNIT * pUnit, D2CCmdDropItemGroundStrc * pPacket, uint32_t nSize) {
     if (nSize != 5) {
@@ -2768,7 +2768,7 @@ eD2ServerIncomingStatus __fastcall ReceivePickUpToCursor(::SGAMEDATA * pGame, ::
 }
 
 static inline BOOL IsBodyLocValidInline(int nBodyLoc) {
-    return nBodyLoc >= BODYLOC_HEAD && nBodyLoc <= BODYLOC_GLOVES;
+    return nBodyLoc >= INVBODYLOC_HEAD && nBodyLoc <= INVBODYLOC_GLOVES;
 }
 
 // C->S 0x1A Equip Item (9 bytes)
@@ -3823,7 +3823,7 @@ eD2ServerIncomingStatus __fastcall ReceiveRefreshQuestData(::SGAMEDATA * pGame, 
     return SERVERSTATUS_OK;
 }
 
-// Server-side handler for client packet 0x41 (Resurrect). Validates packet size=1 and that the player unit is in Dead mode. Restores HP/mana/stamina to txt-table max, sets UNITFLAG_TARGETABLE, briefly toggles STATE_uninterruptable, warps the player to the act town (InitLevel + PlrModesMoveToLocation), and reselects their left/right skills. Disconnects flagged clients (file-flag 4). Returns SERVERSTATUS_OK.
+// Server-side handler for client packet 0x41 (Resurrect). Validates packet size=1 and that the player unit is in Dead mode. Restores HP/mana/stamina to txt-table max, sets UNITFLAG_TARGETABLE, briefly toggles UNIT_STATE_UNINTERRUPTABLE, warps the player to the act town (InitLevel + PlrModesMoveToLocation), and reselects their left/right skills. Disconnects flagged clients (file-flag 4). Returns SERVERSTATUS_OK.
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 00202dcd
 eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit, D2CCmdRestartStrc * pPacket, uint32_t nSize) {
@@ -3857,8 +3857,8 @@ eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, ::UNIT 
     SendAttributeUpdate(pUnit, 8, nValue, pUnit);
     SendAttributeUpdate(pUnit, 10, nMaxStamina, pUnit);
     pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_uninterruptable, 1);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_uninterruptable, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, 0);
     D2Common::Drlg::GetActNoFromLevelNumber(LEVEL_None);
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -4306,12 +4306,12 @@ static uint32_t __stdcall sCheckSyncWarpPath(::SGAMEDATA * pGame, ::UNIT * pUnit
     }
 
     BOOL eState;
-    eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
+    eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE);
     if (eState) {
       return 0;
     }
 
-    eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_sync_warped);
+    eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SYNC_WARPED);
     if (eState) {
       return 0;
     }
@@ -4359,7 +4359,7 @@ void __fastcall PlrModesStatExpireCallbackClearState(::UNIT * pUnit, eD2States e
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 
-// Relocates player to target position and applies STATE_sync_warped for a random duration. Records warp timestamp; if 5+ warps within 90 seconds on BNet, rolls penalty delay from weighted table: 50% chance 1500 frames (60s), 25% chance 3000 frames (2min), 25% chance 4500 frames (3min). Default delay 125 frames (5s) for non-BNet or under rate limit.
+// Relocates player to target position and applies UNIT_STATE_SYNC_WARPED for a random duration. Records warp timestamp; if 5+ warps within 90 seconds on BNet, rolls penalty delay from weighted table: 50% chance 1500 frames (60s), 25% chance 3000 frames (2min), 25% chance 4500 frames (3min). Default delay 125 frames (5s) for non-BNet or under rate limit.
 static BOOL __stdcall sRelocateAndApplySyncWarp(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nX, uint32_t nY) {
     // Static local variables (originally global data)
     static D2WarpChanceStrc gaWarpOffsetTable[3] = {
@@ -4396,16 +4396,16 @@ static BOOL __stdcall sRelocateAndApplySyncWarp(::SGAMEDATA * pGame, ::UNIT * pU
     }
 
     int32_t nExpireFrame = pGame->dwGameFrame + nDelayFrames;
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_sync_warped, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SYNC_WARPED, 1);
     D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
-    D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_sync_warped);
+    D2Common::Stats::StatsEx::SetState(pStatsEx, UNIT_STATE_SYNC_WARPED);
     D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, PlrModesStatExpireCallbackClearState);
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
     GAME::Event::SetEvent(pGame, pUnit, 0xc, nExpireFrame, 0, 0);
     return 1;
 }
 
-// Client-to-server position sync correction. When client detects desync with server position, sends [x:u16, y:u16]. Distance 15-45: validates walkable path then relocates instantly via RelocateUnit. Distance 5-14 or 46+: falls through to normal walk/run. Distance 0-4: rejected. On BNet, rate-limited: 5+ sync warps in 90 seconds triggers randomized lockout (50% 60s, 25% 2min, 25% 3min) via STATE_sync_warped.
+// Client-to-server position sync correction. When client detects desync with server position, sends [x:u16, y:u16]. Distance 15-45: validates walkable path then relocates instantly via RelocateUnit. Distance 5-14 or 46+: falls through to normal walk/run. Distance 0-4: rejected. On BNet, rate-limited: 5+ sync warps in 90 seconds triggers randomized lockout (50% 60s, 25% 2min, 25% 3min) via UNIT_STATE_SYNC_WARPED.
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 00203f13
 eD2ServerIncomingStatus __fastcall ReceiveSyncPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, char * pPacket, uint32_t nSize) {
@@ -4442,7 +4442,7 @@ eD2ServerIncomingStatus __fastcall ReceiveSyncPosition(::SGAMEDATA * pGame, ::UN
       return SERVERSTATUS_OK;
     }
 
-    bDead = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_sync_warped);
+    bDead = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SYNC_WARPED);
     if (!bDead && nErrLine >= 0xf && nErrLine <= 0x2d) {
       bPathReachable = sCheckSyncWarpPath(pGame, pUnit, nY, nX);
       if (bPathReachable) {
@@ -4554,7 +4554,7 @@ static BOOL __stdcall sMercSwapEquippedItem(::UNIT * pUnit, ::UNIT * pUnit1, ::S
 
       D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pOldItem, ITEMCMD_BODYLOC_TAKE_ITEM, 1);
       D2Common::INVENTORY::Inventory::UpsertToUpdateList(pMercInventory, pOldItem);
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pOldItem, ITEMFLAG_REMOVED, 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pOldItem, ITEM_FLAG_REMOVED, 1);
       D2Common::Units::RefreshInventory(pUnit2, 1);
     }
 
@@ -4610,7 +4610,7 @@ static eD2ServerIncomingStatus __stdcall sEquipOrUnequipMercItem(::UNIT * pUnit,
     D2InventoryStrc* pClonedItemResult = (D2InventoryStrc*)ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pEquippedItem, pUnit, 1);
     D2Common::INVENTORY::Inventory::SetCursorItem(pPlayerInv, (::UNIT*)pClonedItemResult);
     ITEMS::ItemMode::PutItemOnCursor(pGame, pUnit, (::UNIT*)pClonedItemResult);
-    D2Common::ITEMS::Items::EditItemDataItemFlag(pEquippedItem, ITEMFLAG_REMOVED, 1);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pEquippedItem, ITEM_FLAG_REMOVED, 1);
     ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pUnit2, 0, 0);
     ITEMS::ItemMode::RecalcAllEquippedStats(pGame, pUnit2);
     ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit2, 0);
@@ -4625,7 +4625,7 @@ static int32_t __stdcall sMercCanEquipItem(::UNIT * pUnit, ::SGAMEDATA * pGame, 
       return 3;
     }
 
-    if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_IDENTIFIED, 0x1728, ".\\PLAYER\\PlrMsg.cpp") || D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_BROKEN, 0x172b, ".\\PLAYER\\PlrMsg.cpp")) {
+    if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEM_FLAG_IDENTIFIED, 0x1728, ".\\PLAYER\\PlrMsg.cpp") || D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEM_FLAG_BROKEN, 0x172b, ".\\PLAYER\\PlrMsg.cpp")) {
       return 0;
     }
 

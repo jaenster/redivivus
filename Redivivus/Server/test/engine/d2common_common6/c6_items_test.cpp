@@ -40,7 +40,7 @@ void Stat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) 
 
 // The item's affix list (state none, flag 0x40), where prices and the loader put the mods.
 D2StatListExStrc * ModList(UNIT * pItem) {
-    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, STATE_none, 0x40);
+    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, UNIT_STATE_NONE, 0x40);
     if (!p) {
         p = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0x40, 0, UNIT_ITEM, 1);
         SE::AttachStatListToUnit(pItem, p, 1);
@@ -53,7 +53,7 @@ void Mod(UNIT * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
 }
 
 int ModOf(UNIT * pItem, eD2UnitStat eStat, uint16_t nLayer = 0) {
-    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, STATE_none, 0x40);
+    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, UNIT_STATE_NONE, 0x40);
     return p ? SE::GetBaseStatValue(p, eStat, nLayer) : -12345;
 }
 
@@ -113,7 +113,7 @@ const D2MagicAffixTxt * FirstWithMultiply(const D2MagicAffixTxt * pFrom, const D
 UNIT * NewCoat(eD2ItemQuality eQuality) {
     UNIT * p = D2cNewItemOfCode("xlt", eQuality);
     Stat(p, UNITSTAT_armorclass, D2cItemTxt("xlt")->dwMaxAc);
-    D2cItemFlag(p, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(p, ITEM_FLAG_IDENTIFIED);
     return p;
 }
 
@@ -327,8 +327,8 @@ TEST_CASE("d2common: c6 items an ear-flagged item saves its owner in the full la
     // a non-compact item with the body-part flag; DeserializeFromBitBuffer reads them back.
     UNIT * pAxe = D2cNewItemOfCode("hax");
     REQUIRE(D2cItemTxt("hax")->bCompactSave == 0);
-    D2cItemFlag(pAxe, ITEMFLAG_IDENTIFIED);
-    D2cItemFlag(pAxe, ITEMFLAG_BODYPART);
+    D2cItemFlag(pAxe, ITEM_FLAG_IDENTIFIED);
+    D2cItemFlag(pAxe, ITEM_FLAG_BODYPART);
     CItems::SetItemDataFileIndex(pAxe, 5);
     CItems::SetItemDataEarLevel(pAxe, 77);
     strcpy(CItems::GetItemDataPlayerName(pAxe), "Gheed");
@@ -343,7 +343,7 @@ TEST_CASE("d2common: c6 items an ear-flagged item saves its owner in the full la
     const int32_t nRead = CItems::LoadFromSaveData(pCopy, a, (size_t)n, 1, nullptr, 0x60, &nError);
     CHECK(nError == 0);
     CHECK(nRead == n);
-    CHECK(CItems::CheckItemFlag(pCopy, ITEMFLAG_BODYPART, 0, (char *)"") != 0);
+    CHECK(CItems::CheckItemFlag(pCopy, ITEM_FLAG_BODYPART, 0, (char *)"") != 0);
     CHECK(CItems::GetItemDataFileIndex(pCopy) == 5);
     CHECK(CItems::GetItemDataEarLevel(pCopy) == 77);
     CHECK(strcmp(CItems::GetItemDataPlayerName(pCopy), "Gheed") == 0);
@@ -369,7 +369,7 @@ TEST_CASE("d2common: c6 items 0x48..0x56 streams move the prefix id by each vers
     for (int i = 0; i < (int)_countof(aCases); ++i) {
         CAPTURE(aCases[i].nVersion);
         Writer w;
-        Header(w, ITEMFLAG_IDENTIFIED, "hax", 12, QUALITY_MAGIC);
+        Header(w, ITEM_FLAG_IDENTIFIED, "hax", 12, QUALITY_MAGIC);
         w.Put(0, 1);          // no automagic
         w.Put(0x300, 11);     // prefix
         w.Put(6, 11);         // suffix
@@ -399,7 +399,7 @@ TEST_CASE("d2common: c6 items a 0x5c stream puts the monster-type stats on class
     // Before 0x5d, stat ids 179 and 180 (attack/damage vs montype) are 3-bit druid and assassin
     // class skills (item_addclassskills layers 5 and 6).
     Writer w;
-    Header(w, ITEMFLAG_IDENTIFIED, "hax", 9, QUALITY_NORMAL);
+    Header(w, ITEM_FLAG_IDENTIFIED, "hax", 9, QUALITY_NORMAL);
     w.Put(0, 1);          // no automagic
     w.Put(0, 1);          // no realm data
     w.Put((uint32_t)StatCost(UNITSTAT_maxdurability)->saveAdd[1], StatCost(UNITSTAT_maxdurability)->saveBits[1]);
@@ -428,7 +428,7 @@ TEST_CASE("d2common: c6 items armor durability is 8 bits before 0x60") {
     const D2ItemStatCostTxt * pDur = StatCost(UNITSTAT_durability);
     REQUIRE(pDur->saveBits[0] != 8);
     Writer w;
-    Header(w, ITEMFLAG_IDENTIFIED, "cap", 3, QUALITY_NORMAL);
+    Header(w, ITEM_FLAG_IDENTIFIED, "cap", 3, QUALITY_NORMAL);
     w.Put(0, 1);          // no automagic
     w.Put(0, 1);          // no realm data
     w.Put((uint32_t)(4 + pAc->saveAdd[0]), pAc->saveBits[0]);
@@ -452,7 +452,7 @@ TEST_CASE("d2common: c6 items a stream with strength twice in a row is refused")
     const D2ItemStatCostTxt * pMax = StatCost(UNITSTAT_maxdurability);
     const D2ItemStatCostTxt * pStr = StatCost(UNITSTAT_strength);
     Writer w;
-    Header(w, ITEMFLAG_IDENTIFIED, "hax", 9, QUALITY_NORMAL);
+    Header(w, ITEM_FLAG_IDENTIFIED, "hax", 9, QUALITY_NORMAL);
     w.Put(0, 1);          // no automagic
     w.Put(0, 1);          // no realm data
     w.Put((uint32_t)pMax->saveAdd[0], pMax->saveBits[0]);
@@ -486,7 +486,7 @@ TEST_CASE("d2common: c6 items a unique id past the table loads as no unique, a m
     const D2ItemStatCostTxt * pMax = StatCost(UNITSTAT_maxdurability);
     {
         Writer w;
-        Header(w, ITEMFLAG_IDENTIFIED, "hax", 9, QUALITY_UNIQUE);
+        Header(w, ITEM_FLAG_IDENTIFIED, "hax", 9, QUALITY_UNIQUE);
         w.Put(0, 1);          // no automagic
         w.Put(0xfff, 12);
         w.Put(0, 1);          // no realm data
@@ -506,7 +506,7 @@ TEST_CASE("d2common: c6 items a unique id past the table loads as no unique, a m
         REQUIRE(ItemTbls::GetSetItemsLine(0xfff) == nullptr);
         REQUIRE(ItemTbls::GetSetsLine(0xfff) == nullptr);
         Writer w;
-        Header(w, ITEMFLAG_IDENTIFIED, "hax", 9, QUALITY_SET);
+        Header(w, ITEM_FLAG_IDENTIFIED, "hax", 9, QUALITY_SET);
         w.Put(0, 1);          // no automagic
         w.Put(0xfff, 12);
         w.Put(0, 1);
@@ -526,7 +526,7 @@ TEST_CASE("d2common: c6 items a compact item reports no socketed items") {
     // LoadFromSaveData (00176299): the compact path zeroes the socketed item count it is given.
     REQUIRE(D2cItemTxt("tsc")->bCompactSave != 0);
     UNIT * pScroll = D2cNewItemOfCode("tsc");
-    D2cItemFlag(pScroll, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pScroll, ITEM_FLAG_IDENTIFIED);
     D2StatListExStrc * const kSaveForm = reinterpret_cast<D2StatListExStrc *>(static_cast<uintptr_t>(1));
     uint8_t a[0x100];
     memset(a, 0, sizeof(a));
@@ -565,12 +565,12 @@ TEST_CASE("d2common: c6 items a worn throwing stack short of full is restocked b
     Stat(pPlayer, UNITSTAT_strength, 200);
     Stat(pPlayer, UNITSTAT_dexterity, 200);
     UNIT * pKnives = D2cNewItemOfCode(szCode);
-    D2cItemFlag(pKnives, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pKnives, ITEM_FLAG_IDENTIFIED);
     REQUIRE(CItems::CanBeRepaired(pKnives) == 1u);
     const int nMax = CItems::GetMaxStack(pKnives);
     const int nCost = D2cItemTxt(szCode)->dwCost;
     Stat(pKnives, UNITSTAT_quantity, nMax - 4);
-    D2cWear(pPlayer, pKnives, BODYLOC_R_ARM);
+    D2cWear(pPlayer, pKnives, INVBODYLOC_RARM);
     CHECK(CItems::CalcRepairAllCost(nullptr, pPlayer, kCharsi, 0, &q.tBuf, nullptr) == pNpc->repMult * nCost / 1024 * 4);
 
     Stat(pKnives, UNITSTAT_quantity, nMax + 10);

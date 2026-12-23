@@ -400,7 +400,7 @@ BOOL __fastcall CheckComponents(::UNIT * pUnit) {
     return 0;
 }
 
-// Creates an item from a class-code entry (ppItemId) and equips it to a monster unit at the body location encoded in the entry. Allocates inventory if needed, sets ITEMFLAG_MONSTER, calls EquipItemToBodyLoc, and initialises durability to max. Frees the item unit if equipping fails.
+// Creates an item from a class-code entry (ppItemId) and equips it to a monster unit at the body location encoded in the entry. Allocates inventory if needed, sets ITEM_FLAG_MONSTER, calls EquipItemToBodyLoc, and initialises durability to max. Frees the item unit if equipping fails.
 // 1.14d mac: 001d80c7
 void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, ::UNIT * pUnit, D2MonEquipEntryStrc * ppItemId, int32_t nItemLevel, eD2ItemQuality eQuality) {
     bool bEquipSuccess;
@@ -424,7 +424,7 @@ void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, ::UNIT * pUnit, D2MonEqu
       return;
     }
 
-    D2Common::ITEMS::Items::EditItemDataItemFlag(pItemUnit, ITEMFLAG_MONSTER, 1);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pItemUnit, ITEM_FLAG_MONSTER, 1);
     D2Common::ITEMS::Items::SetBodyLoc(pItemUnit, pItemCodeEntry->nBodyLoc);
     if (pItemCodeEntry->nBodyLoc == '\0') {
       return;

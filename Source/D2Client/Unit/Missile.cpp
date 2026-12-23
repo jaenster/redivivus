@@ -636,7 +636,7 @@ static uint32_t __stdcall sCanHitTarget(::UNIT * pUnit, ::UNIT * pUnit1, D2Missi
     if (!FlagBit_D2UnitStrc_eUnitFlags_2(pUnit1)) {
       return 0;
     }
-    if (pMissileTxt->NextHit && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit1, STATE_justhit)) {
+    if (pMissileTxt->NextHit && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit1, UNIT_STATE_JUSTHIT)) {
       return 0;
     }
     if (D2Common::Units::Missile::CheckUnitIfOwner(pUnit, pUnit1)) {
@@ -1012,8 +1012,8 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
 
     int32_t nSlowPct = 100;
     if (pSkillArg->pOwner && pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]
-        && D2Common::DATATBLS::ItemStats::StatsGetState(pSkillArg->pOwner, STATE_slowmissiles)) {
-      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pSkillArg->pOwner, STATE_slowmissiles);
+        && D2Common::DATATBLS::ItemStats::StatsGetState(pSkillArg->pOwner, UNIT_STATE_SLOWMISSILES)) {
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pSkillArg->pOwner, UNIT_STATE_SLOWMISSILES);
       if (pStatList) {
         nSlowPct = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_skill_handofathena, 0);
         nVelocity = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, nSlowPct, 100);
@@ -4664,7 +4664,7 @@ void __fastcall ClientFrameUpdate(::UNIT * pUnit) {
     (*MISSILESCLTDOFUNCS[nCltDoFuncIdx])(pUnit);
 }
 
-// Client-side missile collision/explosion resolver. Given the missile pUnit and an optional pTarget (NULL = environment/wall hit), looks up the missile's MissilesTxt row and runs hit logic: enforces NextHit/justhit dedup, owner/CollideFriend interaction checks, and pierce decrement (item_pierce stat / STATE_pierce). On a real hit it fires the per-missile CltHitFunc callback, plays HitSound, and spawns the ExplosionMissile child (positioning it at the missile, stopping it, and setting its facing direction). Stops the travel sound, validates the light map, and removes the missile from the client/server object table when its lifetime ends. Returns the spawned explosion unit (or NULL). __fastcall.
+// Client-side missile collision/explosion resolver. Given the missile pUnit and an optional pTarget (NULL = environment/wall hit), looks up the missile's MissilesTxt row and runs hit logic: enforces NextHit/justhit dedup, owner/CollideFriend interaction checks, and pierce decrement (item_pierce stat / UNIT_STATE_PIERCE). On a real hit it fires the per-missile CltHitFunc callback, plays HitSound, and spawns the ExplosionMissile child (positioning it at the missile, stopping it, and setting its facing direction). Stops the travel sound, validates the light map, and removes the missile from the client/server object table when its lifetime ends. Returns the spawned explosion unit (or NULL). __fastcall.
 // 1.14d mac: 001076a6
 ::UNIT * __fastcall ClientHitExplode(::UNIT * pUnit, ::UNIT * pTarget, int32_t bForceExplode) {
     // Static local variables (originally global data)
@@ -4760,7 +4760,7 @@ void __fastcall ClientFrameUpdate(::UNIT * pUnit) {
     ::UNIT* pExplosion = nullptr;
     if (pUnit) {
       if (pTarget) {
-        if (pMissileTxt->NextHit && D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_justhit)) {
+        if (pMissileTxt->NextHit && D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_JUSTHIT)) {
           return nullptr;
         }
 
@@ -4779,7 +4779,7 @@ void __fastcall ClientFrameUpdate(::UNIT * pUnit) {
       }
 
       if (pOwner && pTarget && (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && UnitGetType(pOwner) <= UNIT_MONSTER) {
-        if (D2Common::DATATBLS::ItemStats::StatsGetState(pOwner, STATE_pierce) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_pierce, 0)) {
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pOwner, UNIT_STATE_PIERCE) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_pierce, 0)) {
           nPierceResult = sCheckAndDecrementPierce(pUnit);
         }
       }
@@ -4788,10 +4788,10 @@ void __fastcall ClientFrameUpdate(::UNIT * pUnit) {
         if (pMissileTxt->NextHit && pTarget) {
           D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, (uint32_t)pMissileTxt->NextDelay, D2Common::Units::GetTypeInline(pTarget), D2Common::Units::GetGUIDInline(pTarget));
           if (pStatsEx) {
-            D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_justhit);
+            D2Common::Stats::StatsEx::SetState(pStatsEx, UNIT_STATE_JUSTHIT);
             D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, MissilesStatExpireCallbackClearState);
             D2Common::Stats::StatsEx::AttachStatListToUnit(pTarget, pStatsEx, 1);
-            D2Common::DATATBLS::ItemStats::SetState(pTarget, STATE_justhit, 1);
+            D2Common::DATATBLS::ItemStats::SetState(pTarget, UNIT_STATE_JUSTHIT, 1);
           }
         }
 

@@ -103,13 +103,13 @@ TEST_CASE("skills: the classic staff mods give up to three class skills of level
         CAPTURE(nSeed);
         UNIT * pStaff = Make("sst", nSeed);
         REQUIRE(pStaff != nullptr);
-        D2StatListExStrc * pBefore = D2Common::Stats::StatsEx::GetStatList(pStaff, STATE_none, 0x40);
+        D2StatListExStrc * pBefore = D2Common::Stats::StatsEx::GetStatList(pStaff, UNIT_STATE_NONE, 0x40);
         std::vector<int> aOld;
         for (int s = nFirst; s < nFirst + 25; s++) {
             aOld.push_back(pBefore ? D2Common::Stats::StatsEx::GetBaseStatValue(pBefore, UNITSTAT_item_singleskill, s) : 0);
         }
         GItems::RollStaffModSkills(pStaff, 30, nFirst);
-        D2StatListExStrc * pMods = D2Common::Stats::StatsEx::GetStatList(pStaff, STATE_none, 0x40);
+        D2StatListExStrc * pMods = D2Common::Stats::StatsEx::GetStatList(pStaff, UNIT_STATE_NONE, 0x40);
         int nAdded = 0;
         for (int s = nFirst; s < nFirst + 25 && pMods; s++) {
             const int nGain = D2Common::Stats::StatsEx::GetBaseStatValue(pMods, UNITSTAT_item_singleskill, s) - aOld[s - nFirst];

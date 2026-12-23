@@ -388,7 +388,7 @@ int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
       return 0;
     }
 
-    if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x3bb, ".\\UI\\Hireables.cpp") || D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x3bb, ".\\UI\\Hireables.cpp")) {
+    if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0x3bb, ".\\UI\\Hireables.cpp") || D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0x3bb, ".\\UI\\Hireables.cpp")) {
       if (bPlaySound) {
         UNIT::UnitSnd::PlaySoundForMercenary(nMercGUID, '\x01', 0x56);
       }

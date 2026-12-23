@@ -4002,7 +4002,7 @@ void __stdcall HireMerc() {
 }
 
 static BOOL sIsItemIdentified(::UNIT * pUnit) {
-    BOOL bIdentified = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp");
+    BOOL bIdentified = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp");
     return bIdentified;
 }
 
@@ -4012,7 +4012,7 @@ static int sCanItemBeRepaired(::UNIT * pUnit) {
     int nMaxStack;
     int nChargeCount;
     eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
-    if (eItemType == ITEMTYPE_Gold) {
+    if (eItemType == ITEMTYPE_GOLD) {
       return 0;
     }
 
@@ -4544,7 +4544,7 @@ BOOL __fastcall CalcItemTransactionCost(::UNIT * pUnit, int32_t nTransactionMode
     if (!pUnit) {
       return 0;
     }
-    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Gold) {
+    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_GOLD) {
       return 0;
     }
 
@@ -4565,7 +4565,7 @@ BOOL __fastcall CalcItemTransactionCost(::UNIT * pUnit, int32_t nTransactionMode
         case 0xf4:
         case 0xf5:
         case 0x109:
-          if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
+          if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
             memset(pszBuffer, 0, 2 * sizeof(*pszBuffer));
             return 1;
           }
@@ -4579,7 +4579,7 @@ BOOL __fastcall CalcItemTransactionCost(::UNIT * pUnit, int32_t nTransactionMode
         case 0x101:
         case 0x1ff:
           if (Inv::IsRepairMode()) {
-            if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x147b, ".\\UI\\npcmenu.cpp")) {
+            if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x147b, ".\\UI\\npcmenu.cpp")) {
               D2Lang::Unicode::UNISYS::toUnicode(pszBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xfb6));
               ui::AppendAsWideChar(pszBuffer, 1);
               return 1;
@@ -4681,7 +4681,7 @@ BOOL __stdcall ConfirmTransactionCallback() {
 
       HireMerc();
     } else {
-      if (sgUIState.CurrentState == NPCUI_CONFIRM_TRANSACTION) {
+      if (sgUIState.CurrentState == UIStateGraphicVerifyingAction) {
         if (sgUIState.hDialogConfirm) {
           Dialog::FreeDialogStrc(sgUIState.hDialogConfirm);
           sgUIState.hDialogConfirm = 0;
@@ -4692,7 +4692,7 @@ BOOL __stdcall ConfirmTransactionCallback() {
       }
 
       GAME::Select::ClearSelectedUnit();
-      if (sgUIState.CurrentState == NPCUI_CONFIRM_TRANSACTION) {
+      if (sgUIState.CurrentState == UIStateGraphicVerifyingAction) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14f9);
         exit(-1);
       }
@@ -4722,7 +4722,7 @@ void __stdcall ShowTransactionConfirmDialog() {
       exit(-1);
     }
 
-    sgUIState.CurrentState = NPCUI_CONFIRM_TRANSACTION;
+    sgUIState.CurrentState = UIStateGraphicVerifyingAction;
     sgUIState.hDialogConfirm = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), ConfirmTransactionReturn, nullptr, 0, 1, 1, 0, 0, 0, 1);
     Dialog::SetHighlightStyle(sgUIState.hDialogConfirm, 1);
     int32_t bService;
@@ -4977,7 +4977,7 @@ int __fastcall ShopAction(::UNIT * pUnit, ::UNIT * pItem, DWORD dwSell, DWORD un
       sgUIState.nPendingUnk = unk;
       sgUIState.nPendingItemCost = dwItemCost;
     } else {
-      if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_Gold) {
+      if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_GOLD) {
         return 0;
       }
       if (_2 && GetTickCount() - gdwNpcMenuLastClickTimestamp < 500) {
@@ -5032,7 +5032,7 @@ int __fastcall ShopAction(::UNIT * pUnit, ::UNIT * pItem, DWORD dwSell, DWORD un
           case 0xf6:
           case 0x109:
           case 0x208:
-            if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
+            if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
               return 0;
             }
             sgUIState.Transaction = 4;
@@ -5060,7 +5060,7 @@ int __fastcall ShopAction(::UNIT * pUnit, ::UNIT * pItem, DWORD dwSell, DWORD un
       GAME::Select::UpdateUnitSelection(nullptr);
       if (!((sgUIState.Transaction == 2 && _2) || (sgUIState.Transaction == 1 && _2))) {
         Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
-        sgUIState.CurrentState = NPCUI_CONFIRM_TRANSACTION;
+        sgUIState.CurrentState = UIStateGraphicVerifyingAction;
         ShowTransactionConfirmDialog();
         return 1;
       }

@@ -255,7 +255,7 @@ TEST_CASE("d2game player: cube Ort repairs a weapon that is not ethereal") {
         REQUIRE(nMax > 1);
         SetStat(pSword, UNITSTAT_durability, 1);
         if (nForm == 2) {
-            CItems::EditItemDataItemFlag(pSword, ITEMFLAG_ETHEREAL, 1);
+            CItems::EditItemDataItemFlag(pSword, ITEM_FLAG_ETHEREAL, 1);
         }
         REQUIRE(c.Put("r09") != nullptr);
         if (nForm == 1) {

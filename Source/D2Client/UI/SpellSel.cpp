@@ -499,7 +499,7 @@ void __fastcall DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId, int32_t 
               pPlayerUnit_lcl = pAltWeapon;
             }
             if (pPlayerUnit_lcl) {
-              bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pPlayerUnit_lcl, ITEMTYPE_Weapon);
+              bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pPlayerUnit_lcl, ITEMTYPE_WEAPON_TYPE);
               if (bIsWeaponType) {
                 bIsThrowable = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pPlayerUnit_lcl);
                 if (bIsThrowable) {
@@ -1212,7 +1212,7 @@ void __stdcall ClearWaitingForSkillFlag2() {
 int __stdcall IsWaitingForSkill() {
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
-      BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
+      BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE);
       if (!eState) {
         return BooleanWaitingForSkillingMaybe;
       }
@@ -1966,7 +1966,7 @@ void __stdcall DrawSkillSkillsWithAvailableSkills() {
     wsprintfA(szNewSkills, "%i", D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_newskills, 0));
     D2Lang::toUnicode(wszNewSkills, szNewSkills, _countof(wszNewSkills) - 1);
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
-    if ((pUnit && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) || BooleanWaitingForSkillingMaybe) {
+    if ((pUnit && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) || BooleanWaitingForSkillingMaybe) {
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszNewSkills, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x34, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, 1, 0);
     } else {
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszNewSkills, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x34, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 400, 0, 0);

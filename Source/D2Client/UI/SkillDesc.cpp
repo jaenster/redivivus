@@ -337,7 +337,7 @@ int32_t __stdcall GetAuraBonusDamage() {
     for (nStateIdx = 0; nStateIdx < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x04Size; nStateIdx++) {
       eD2States eState;
       eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId);
-      if (eState != STATE_none) {
+      if (eState != UNIT_STATE_NONE) {
         pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId);
         if (pStatList) {
           eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
@@ -1482,7 +1482,7 @@ static BOOL __stdcall sCalcAttackRateWithState(int * pnAttackRate, int32_t * pnC
     }
 
     int32_t nBonus = 0;
-    BOOL bHasArmorState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_throwingmastery);
+    BOOL bHasArmorState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, UNIT_STATE_THROWINGMASTERY);
     if (bHasArmorState) {
       nBonus = D2Common::Skills::GetItemBonusDamage(pUnit2, pUnit, pSkill, 0);
     }
@@ -1522,12 +1522,12 @@ static ::UNIT * sGetPrimaryWeapon(::UNIT * pUnit) {
     }
 
     int32_t eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pEquippedWeapon);
-    ::UNIT* pOffhandWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == BODYLOC_R_ARM ? 5 : 4);
+    ::UNIT* pOffhandWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == INVBODYLOC_RARM ? 5 : 4);
     if (!(pOffhandWeapon && pOffhandWeapon != pEquippedWeapon)) {
       return nullptr;
     }
 
-    uint32_t bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pOffhandWeapon, ITEMTYPE_Weapon);
+    uint32_t bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pOffhandWeapon, ITEMTYPE_WEAPON_TYPE);
     if (!bIsWeaponType) {
       return nullptr;
     }
@@ -1573,14 +1573,14 @@ static ::UNIT * sGetSecondaryWeapon(::UNIT * pUnit) {
     }
 
     int32_t eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pEquippedWeapon);
-    ::UNIT* pOffhandWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == BODYLOC_R_ARM ? 5 : 4);
+    ::UNIT* pOffhandWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == INVBODYLOC_RARM ? 5 : 4);
     if (!pOffhandWeapon || pOffhandWeapon == pEquippedWeapon) {
       if (D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pEquippedWeapon)) {
         D2Common::Stats::StatsEx::SetItemStatActive(pUnit, pEquippedWeapon, 1);
       }
       return pEquippedWeapon;
     }
-    if (!D2Common::ITEMS::Items::ITEMSIsA(pOffhandWeapon, ITEMTYPE_Weapon)) {
+    if (!D2Common::ITEMS::Items::ITEMSIsA(pOffhandWeapon, ITEMTYPE_WEAPON_TYPE)) {
       if (D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pEquippedWeapon)) {
         D2Common::Stats::StatsEx::SetItemStatActive(pUnit, pEquippedWeapon, 1);
       }
@@ -2135,7 +2135,7 @@ void __fastcall CalcAuraDamageRange(::UNIT * pUnit, int * pnMinDamage, int * pnM
     *pnMinDamage += *pnMinDamage * (nMinPercent + nStatBonus) / 100;
     *pnMaxDamage += *pnMaxDamage * (nMaxPercent + nStatBonus) / 100;
     int nSkillBonus = nAuraBonusPct;
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_throwingmastery)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_THROWINGMASTERY)) {
       nSkillBonus += D2Common::Skills::GetItemBonusDamage(pUnit, pUnit2, pSkill, 1);
     }
     *pnMinDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(*pnMinDamage, nSkillBonus, 100);
@@ -2209,7 +2209,7 @@ void __fastcall DrawSkillDmgAura(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsT
     nMinDamage2 += (nDmgPercentMin + nDmgBonus) * nMinDamage2 / 100;
     nMaxDamage += (nDmgPercentMax + nDmgBonus) * nMaxDamage / 100;
     nBonusApplied = 0;
-    eConcState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_throwingmastery);
+    eConcState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_THROWINGMASTERY);
     if (eConcState) {
       nBonusApplied = D2Common::Skills::GetItemBonusDamage(pUnit, nMinDamage, pSkill, 1);
     }
@@ -2463,7 +2463,7 @@ void __fastcall DrawSkillDmgThrow(::UNIT * pUnit, D2SkillStrc * pSkill, D2Skills
     int nMaxDamage = pShieldTxt->nMaxDam;
     int nMinDamage = pShieldTxt->nMinDam;
     D2SkillStrc* pHolyShield = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_HolyShield, -1);
-    if (pHolyShield && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_holyshield)) {
+    if (pHolyShield && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_HOLYSHIELD)) {
       int nHolyShieldLevel = D2Common::Skills::GetSkillLevel(pUnit, pHolyShield, 1);
       nMinDamage += D2Common::Skills::CalcMinDamage(pUnit, SKILL_HolyShield, nHolyShieldLevel, 1) >> 8;
       nMaxDamage += D2Common::Skills::CalcMaxDamage(pUnit, SKILL_HolyShield, nHolyShieldLevel, 1) >> 8;
@@ -2700,17 +2700,17 @@ void __fastcall DrawSkillDmgSummon(::UNIT * pUnit, D2SkillStrc * pSkill, D2Skill
       pUnit2 = 0;
       if (pPrimaryWeapon) {
         eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pPrimaryWeapon);
-        pUnit2 = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInvSaved, eBodyLoc == BODYLOC_R_ARM ? 5 : 4);
+        pUnit2 = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInvSaved, eBodyLoc == INVBODYLOC_RARM ? 5 : 4);
       }
 
-      uIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pPrimaryWeapon, ITEMTYPE_Weapon);
+      uIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pPrimaryWeapon, ITEMTYPE_WEAPON_TYPE);
       if (!uIsWeapon || (bWeaponEnabled = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pPrimaryWeapon) , !bWeaponEnabled) || (pWeaponOwner = D2Common::Stats::StatsEx::SeverItemGetOwner(pPrimaryWeapon, nullptr) , !pWeaponOwner)) {
         pPrimaryWeapon = 0;
       } else {
         D2Common::Stats::StatsEx::SetItemStatActive(pUnit, pPrimaryWeapon, 0);
       }
       if (pUnit2 && pUnit2 != pPrimaryWeapon) {
-        uIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon);
+        uIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_WEAPON_TYPE);
         if (uIsWeapon) {
           bWeaponEnabled = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pUnit2);
           if (bWeaponEnabled) {

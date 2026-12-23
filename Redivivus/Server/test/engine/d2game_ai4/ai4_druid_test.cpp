@@ -100,7 +100,7 @@ TEST_CASE("ai4 druid: the dire wolf rages on a corpse at its side and runs to on
     UNIT * pWolf = SpawnRing(f, kFenris, pCorpse, 1, 0x4605);
     REQUIRE(pWolf != nullptr);
     Own(f, pWolf);
-    REQUIRE_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pWolf, STATE_fenris_rage));
+    REQUIRE_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pWolf, UNIT_STATE_FENRIS_RAGE));
     AiOf(pWolf)->nArgs[0] = 1;
     Think(&AI::ThinkDruidWolfFenris, pGame, pWolf, nullptr, 0, 0);
     CHECK(CastSkill(pWolf) == Skill(pWolf, 1));

@@ -134,7 +134,7 @@ static int32_t __stdcall sDamageApplyHealingToUnit(int32_t nHealAmount, ::UNIT *
       return 0;
     }
 
-    _bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_death_delay);
+    _bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DEATH_DELAY);
     if (_bIsDead) {
       return 0;
     }
@@ -196,7 +196,7 @@ static uint32_t sDamageDrainStaminaFromUnit(uint32_t nStaminaDrain, ::UNIT * pUn
     return nNewStamina ? nStaminaDrain : 0;
 }
 
-// Applies the STATE_stunned state to pUnit2 for nStunFrames game-frames. Skips if nStunFrames &lt; 1, if the target is a non-stunable monster (boss, zero-velocity, or rolls against a 90% stun-chance for monster-type 8), or clamps mercs to 13 frames and others to 250. Re-uses an existing stun stat-list if present (updates timeout + event), otherwise allocates a new one and attaches it.
+// Applies the UNIT_STATE_STUNNED state to pUnit2 for nStunFrames game-frames. Skips if nStunFrames &lt; 1, if the target is a non-stunable monster (boss, zero-velocity, or rolls against a 90% stun-chance for monster-type 8), or clamps mercs to 13 frames and others to 250. Re-uses an existing stun stat-list if present (updates timeout + event), otherwise allocates a new one and attaches it.
 static void __stdcall sDamageApplyStun(::UNIT * pUnit, int32_t nStunFrames, ::UNIT * pUnit2) {
     if (nStunFrames <= 0) {
       return;
@@ -220,29 +220,29 @@ static void __stdcall sDamageApplyStun(::UNIT * pUnit, int32_t nStunFrames, ::UN
       nStunFrames = 0xfa;
     }
 
-    D2StatListExStrc* pStunStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, STATE_stunned);
+    D2StatListExStrc* pStunStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, UNIT_STATE_STUNNED);
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
     const int nTimeout = pGame->dwGameFrame + nStunFrames;
     if (!pStunStatList) {
       D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nTimeout, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nTimeout, 0, 0);
-      D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_stunned);
+      D2Common::Stats::StatsEx::SetState(pNewStatList, UNIT_STATE_STUNNED);
       D2Common::Stats::StatsEx::SetExpireFunc(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunc);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pNewStatList, 1);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_stunned, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit2, UNIT_STATE_STUNNED, 1);
     } else {
       D2Common::Stats::StatsEx::SetTimeoutWithFlag(pStunStatList, nTimeout);
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nTimeout, 0, 0);
     }
 }
 
-// Applies poison damage-over-time to pUnit2. nPoisonRate=drain rate (UNITSTAT_hpregen penalty per frame), nPoisonFrames=duration in frames. If no existing STATE_poison stat list, allocates a new one and sets it up with the attacker's GUID/type and expiry event. If one already exists, extends duration and stacks rate if the new hit is stronger. Triggers STATREGEN timer for monster targets.
+// Applies poison damage-over-time to pUnit2. nPoisonRate=drain rate (UNITSTAT_hpregen penalty per frame), nPoisonFrames=duration in frames. If no existing UNIT_STATE_POISON stat list, allocates a new one and sets it up with the attacker's GUID/type and expiry event. If one already exists, extends duration and stacks rate if the new hit is stronger. Triggers STATREGEN timer for monster targets.
 static void __stdcall sDamageApplyPoison(::UNIT * pUnit, ::UNIT * pUnit2, int32_t nPoisonRate, int32_t nPoisonFrames) {
     if (nPoisonFrames <= 0 || nPoisonRate <= 0) {
       return;
     }
 
-    D2StatListExStrc* pPoisonStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, STATE_poison);
+    D2StatListExStrc* pPoisonStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, UNIT_STATE_POISON);
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
     if (GetTypeInline(pUnit2) == UNIT_MONSTER) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_STATREGEN, 0);
@@ -251,11 +251,11 @@ static void __stdcall sDamageApplyPoison(::UNIT * pUnit, ::UNIT * pUnit2, int32_
 
     int nEndFrame = nPoisonFrames + pGame->dwGameFrame;
     if (!pPoisonStatList) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_poison, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit2, UNIT_STATE_POISON, 1);
       D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
       D2Common::Stats::StatsEx::SetStatValue(pNewStatList, UNITSTAT_hpregen, -nPoisonRate, 0);
-      D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_poison);
+      D2Common::Stats::StatsEx::SetState(pNewStatList, UNIT_STATE_POISON);
       D2Common::Stats::StatsEx::SetExpireFunc(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunc);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pNewStatList, 1);
     } else if (-D2Common::Stats::StatsEx::GetBaseStatValue(pPoisonStatList, UNITSTAT_hpregen, 0) <= nPoisonRate) {
@@ -280,19 +280,19 @@ void __fastcall DamageOnColdExpire(::UNIT * pUnit, eD2States eState, D2StatListE
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
     bIsDead = UnitIsDead(pUnit);
     if (!bIsDead) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_shatter, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SHATTER, 0);
     }
 
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\UNIT\\SUnitDmg.cpp", 0x152);
 }
 
-// Applies burning (fire DoT) damage to pUnit2, mirroring sDamageApplyPoison logic but for STATE_burning. nBurnRate=HP drain rate, nBurnFrames=duration frames. Allocates or updates a stat list on the target with hpregen penalty and expiry event; stacks rate/extends duration if new hit is stronger than current burn.
+// Applies burning (fire DoT) damage to pUnit2, mirroring sDamageApplyPoison logic but for UNIT_STATE_BURNING. nBurnRate=HP drain rate, nBurnFrames=duration frames. Allocates or updates a stat list on the target with hpregen penalty and expiry event; stacks rate/extends duration if new hit is stronger than current burn.
 static void __stdcall sDamageApplyBurning(::UNIT * pUnit, ::UNIT * pUnit2, int32_t nBurnRate, int32_t nBurnFrames) {
     if (nBurnFrames <= 0 || nBurnRate <= 0) {
       return;
     }
 
-    D2StatListExStrc* pBurnStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, STATE_burning);
+    D2StatListExStrc* pBurnStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, UNIT_STATE_BURNING);
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
     if (GetTypeInline(pUnit2) == UNIT_MONSTER) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_STATREGEN, 0);
@@ -301,11 +301,11 @@ static void __stdcall sDamageApplyBurning(::UNIT * pUnit, ::UNIT * pUnit2, int32
 
     int nEndFrame = nBurnFrames + pGame->dwGameFrame;
     if (!pBurnStatList) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_burning, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit2, UNIT_STATE_BURNING, 1);
       D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
       D2Common::Stats::StatsEx::SetStatValue(pNewStatList, UNITSTAT_hpregen, -nBurnRate, 0);
-      D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_burning);
+      D2Common::Stats::StatsEx::SetState(pNewStatList, UNIT_STATE_BURNING);
       D2Common::Stats::StatsEx::SetExpireFunc(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunc);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pNewStatList, 1);
     } else if (-D2Common::Stats::StatsEx::GetBaseStatValue(pBurnStatList, UNITSTAT_hpregen, 0) <= nBurnRate) {
@@ -316,7 +316,7 @@ static void __stdcall sDamageApplyBurning(::UNIT * pUnit, ::UNIT * pUnit2, int32
 }
 
 // Whether a cold hit may shatter pUnit: a monster whose MonStats2 deadCol flag is clear. Unreferenced in 1.14d;
-// sDamageApplyCold spells out the same check before setting STATE_shatter.
+// sDamageApplyCold spells out the same check before setting UNIT_STATE_SHATTER.
 static inline BOOL DamageCanShatter(::UNIT * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       return FALSE;
@@ -339,7 +339,7 @@ int32_t __fastcall DamageGetMonsterColdEffect(::SGAMEDATA * pGame, ::UNIT * pMon
     return -0x32;
 }
 
-// Applies cold slow to pUnit2 for nColdLength frames, sourced from attacker pUnit. Looks up MonStats ColdEffect per difficulty; divides duration for cold-immune monsters. Creates or extends STATE_cold stat list (velocity/attack/anim rate penalties), schedules expiry event, and probabilistically sets STATE_shatter on eligible monsters.
+// Applies cold slow to pUnit2 for nColdLength frames, sourced from attacker pUnit. Looks up MonStats ColdEffect per difficulty; divides duration for cold-immune monsters. Creates or extends UNIT_STATE_COLD stat list (velocity/attack/anim rate penalties), schedules expiry event, and probabilistically sets UNIT_STATE_SHATTER on eligible monsters.
 // @sourcefile .\UNIT\SUnitDmg.cpp
 // 1.14d mac: 0027e464
 static void __stdcall sDamageApplyCold(::UNIT * pUnit, int32_t nColdLength, ::UNIT * pUnit2) {
@@ -347,7 +347,7 @@ static void __stdcall sDamageApplyCold(::UNIT * pUnit, int32_t nColdLength, ::UN
       return;
     }
 
-    D2StatListExStrc* pColdStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, STATE_cold);
+    D2StatListExStrc* pColdStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, UNIT_STATE_COLD);
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
     int nColdEffectPct;
     if (!pUnit2 || UnitGetType(pUnit2) != UNIT_MONSTER) {
@@ -374,10 +374,10 @@ static void __stdcall sDamageApplyCold(::UNIT * pUnit, int32_t nColdLength, ::UN
     nColdLength = nColdLength > 1 ? nColdLength : 1;
     const int32_t nExpireFrame = pGame->dwGameFrame + nColdLength;
     if (!pColdStatList) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_cold, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit2, UNIT_STATE_COLD, 1);
       D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nExpireFrame, 0, 0);
-      D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_cold);
+      D2Common::Stats::StatsEx::SetState(pNewStatList, UNIT_STATE_COLD);
       D2Common::Stats::StatsEx::SetExpireFunc(pNewStatList, DamageOnColdExpire);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pNewStatList, 1);
       D2Common::Stats::StatsEx::SetStatValue(pNewStatList, UNITSTAT_velocitypercent, nColdEffectPct, 0);
@@ -390,11 +390,11 @@ static void __stdcall sDamageApplyCold(::UNIT * pUnit, int32_t nColdLength, ::UN
     }
 
     if ((int)(D2_SeedRoll(&pUnit2->sSeed) % 100) < 0x14 && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit2), deadCol)) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_shatter, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit2, UNIT_STATE_SHATTER, 1);
       return;
     }
 
-    D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_shatter, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit2, UNIT_STATE_SHATTER, 0);
 }
 
 // 1.14d mac: 0027b5dc
@@ -437,7 +437,7 @@ void __fastcall StatExpireCallbackResumeAI(::UNIT * pUnit, eD2States eState, D2S
     return;
 }
 
-// Server-side application of the Freeze effect to a target (pUnit2) from attacker pUnit for nFreezeFrames frames. Players and bosses/special/uninterruptable/merc monsters fall back to sDamageApplyCold instead of being frozen. For eligible monsters: bails if a monster delay-by-difficulty check passes, divides duration by the difficulty's nMonsterFreezeDivisor, and computes an expire game-frame. Creates+attaches a STATE_freeze statlist with expire callback StatExpireCallbackResumeAI (or extends an existing freeze's timeout to the later expiry). Fires game events: event 0xc with the expire frame, an AITHINK timer trigger, and event 2 one frame after expiry to resume AI. Halts via Fog::ErrorManager on a zero freeze divisor or a non-monster reaching the event stage.
+// Server-side application of the Freeze effect to a target (pUnit2) from attacker pUnit for nFreezeFrames frames. Players and bosses/special/uninterruptable/merc monsters fall back to sDamageApplyCold instead of being frozen. For eligible monsters: bails if a monster delay-by-difficulty check passes, divides duration by the difficulty's nMonsterFreezeDivisor, and computes an expire game-frame. Creates+attaches a UNIT_STATE_FREEZE statlist with expire callback StatExpireCallbackResumeAI (or extends an existing freeze's timeout to the later expiry). Fires game events: event 0xc with the expire frame, an AITHINK timer trigger, and event 2 one frame after expiry to resume AI. Halts via Fog::ErrorManager on a zero freeze divisor or a non-monster reaching the event stage.
 static void __stdcall sDamageApplyFreeze(::UNIT * pUnit, int32_t nFreezeFrames, ::UNIT * pUnit2) {
     if (nFreezeFrames <= 0) {
       return;
@@ -453,7 +453,7 @@ static void __stdcall sDamageApplyFreeze(::UNIT * pUnit, int32_t nFreezeFrames, 
         sDamageApplyCold(pUnit, nFreezeFrames, pUnit2);
         return;
       case UNIT_MONSTER:
-        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_uninterruptable)) {
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, UNIT_STATE_UNINTERRUPTABLE)) {
           return;
         }
         if (D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(!pUnit2 ? -1 : UnitGetClass(pUnit2)), pUnit2) || Monsters::CheckMonsterType(pUnit2, 8)) {
@@ -467,7 +467,7 @@ static void __stdcall sDamageApplyFreeze(::UNIT * pUnit, int32_t nFreezeFrames, 
         break;
     }
 
-    D2StatListExStrc* pFreezeStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, STATE_freeze);
+    D2StatListExStrc* pFreezeStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, UNIT_STATE_FREEZE);
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
     if (DamageGetMonsterColdEffect(pGame, pUnit2) >= 0) {
       return;
@@ -485,9 +485,9 @@ static void __stdcall sDamageApplyFreeze(::UNIT * pUnit, int32_t nFreezeFrames, 
 
     int nExpireFrame = pGame->dwGameFrame + nFreezeFrames;
     if (!pFreezeStatList) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_freeze, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit2, UNIT_STATE_FREEZE, 1);
       D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
-      D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_freeze);
+      D2Common::Stats::StatsEx::SetState(pNewStatList, UNIT_STATE_FREEZE);
       D2Common::Stats::StatsEx::SetExpireFunc(pNewStatList, StatExpireCallbackResumeAI);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pNewStatList, 1);
     } else {
@@ -903,7 +903,7 @@ static int32_t sDamageCalcResistance(D2ResistTableEntry * pEntry, D2DamageContex
       nResist = (nResist > -100 ? nResist : -100) < nMaxResist ? (nResist > -100 ? nResist : -100) : nMaxResist;
     }
 
-    if (pEntry->eResistStat == UNITSTAT_damageresist && D2Common::DATATBLS::ItemStats::StatsGetState(pCtx->pAttacker, STATE_sanctuary) && D2Common::Monsters::MONSTERS::IsMonsterUndead(pCtx->pDefender)) {
+    if (pEntry->eResistStat == UNITSTAT_damageresist && D2Common::DATATBLS::ItemStats::StatsGetState(pCtx->pAttacker, UNIT_STATE_SANCTUARY) && D2Common::Monsters::MONSTERS::IsMonsterUndead(pCtx->pDefender)) {
       nResist = 0;
     }
 
@@ -1040,7 +1040,7 @@ static int32_t sDamageCalcExperienceMultiplier(D2DamageContext * pCtx) {
     return 100;
 }
 
-// Zeroes out cold/freeze lengths if defender has UNITSTAT_item_cannotbefrozen, or halves them if they have UNITSTAT_item_halffreezeduration. Also clears poison DoT duration if defender has STATE_shrine_resist_poison, and burn duration if they have STATE_shrine_resist_fire. Modifies pCtx->pDamage in place.
+// Zeroes out cold/freeze lengths if defender has UNITSTAT_item_cannotbefrozen, or halves them if they have UNITSTAT_item_halffreezeduration. Also clears poison DoT duration if defender has UNIT_STATE_SHRINE_RESIST_POISON, and burn duration if they have UNIT_STATE_SHRINE_RESIST_FIRE. Modifies pCtx->pDamage in place.
 static void sDamageProcessFreezeAndPoisonImmunity(D2DamageContext * pCtx) {
     BOOL eStateResult;
     if (pCtx->pDamage->dwColdLength > 0 || pCtx->pDamage->dwFrzLength > 0) {
@@ -1058,7 +1058,7 @@ static void sDamageProcessFreezeAndPoisonImmunity(D2DamageContext * pCtx) {
       }
     }
     if (pCtx->pDamage->dwPoisLength > 0) {
-      eStateResult = D2Common::DATATBLS::ItemStats::StatsGetState(pCtx->pDefender, STATE_shrine_resist_poison);
+      eStateResult = D2Common::DATATBLS::ItemStats::StatsGetState(pCtx->pDefender, UNIT_STATE_SHRINE_RESIST_POISON);
       if (eStateResult) {
         pCtx->pDamage->dwPoisLength = 0;
       }
@@ -1067,7 +1067,7 @@ static void sDamageProcessFreezeAndPoisonImmunity(D2DamageContext * pCtx) {
       return;
     }
 
-    eStateResult = D2Common::DATATBLS::ItemStats::StatsGetState(pCtx->pDefender, STATE_shrine_resist_fire);
+    eStateResult = D2Common::DATATBLS::ItemStats::StatsGetState(pCtx->pDefender, UNIT_STATE_SHRINE_RESIST_FIRE);
     if (!eStateResult) {
       return;
     }
@@ -1636,7 +1636,7 @@ static void __stdcall sDamageAddDamageListEntry(::SGAMEDATA * nGamePtr, D2Damage
 // Returns 1 (no knockback) if unit is frozen, damage is pure poison, or total damage is below 256. Otherwise tests whether damage meets a fraction of max HP threshold (divisor varies by elemental type: physical=16, lightning/drain/burn=8, cold=32, poison=64) with probabilistic fallback rolls. Also checks a monster stat flag (index 3) to allow knockback immunity on specific monster types. Returns 0 if knockback should be applied.
 // 1.14d mac: 0027f333
 static BOOL __stdcall DamageShouldSkipHitRecovery(::UNIT * pUnit, D2DamageStrc * pDamage, int32_t nHitClass) {
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_FREEZE)) {
       return 1;
     }
 
@@ -1936,7 +1936,7 @@ static inline void DamageSetElementalHitClass(D2DamageStrc * pDamage) {
     }
 }
 
-// Server-side post-hit reaction dispatcher: given the resolved D2DamageStrc result flags, drives the victim's response. Early-outs if the victim is in town (unless attacker is an inTown monster) or has STATE_uninterruptable (only setting death_delay if the hit was lethal). For players, maps result flags to dodge/avoid/evade/block/gethit/knockback: sets the corresponding state, plays the avoid/evade skill sound, and starts the matching player mode (StartModeID/MoveToLocation), honoring faster-block-rate timing. For monsters, kills the victim on a lethal flag (KillMonster), or dispatches Knockback/GetHit/Block/death-special transitions through the monster AI lifecycle (SetCurrentSkill + ExecuteLifecycleTransition) and flags HP-percent resync. __fastcall(pGame,pUnit attacker,pVictim,pDamage); no return value, all effects are side-effects on pVictim.
+// Server-side post-hit reaction dispatcher: given the resolved D2DamageStrc result flags, drives the victim's response. Early-outs if the victim is in town (unless attacker is an inTown monster) or has UNIT_STATE_UNINTERRUPTABLE (only setting death_delay if the hit was lethal). For players, maps result flags to dodge/avoid/evade/block/gethit/knockback: sets the corresponding state, plays the avoid/evade skill sound, and starts the matching player mode (StartModeID/MoveToLocation), honoring faster-block-rate timing. For monsters, kills the victim on a lethal flag (KillMonster), or dispatches Knockback/GetHit/Block/death-special transitions through the monster AI lifecycle (SetCurrentSkill + ExecuteLifecycleTransition) and flags HP-percent resync. __fastcall(pGame,pUnit attacker,pVictim,pDamage); no return value, all effects are side-effects on pVictim.
 void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT * pVictim, D2DamageStrc * pDamage) {
     // pUnit is the attacker.
     if (D2Common::Units::UnitGetRoom(pVictim) && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pVictim))) {
@@ -1956,9 +1956,9 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
       pVictim->dwLastHitClass = pDamage->dwHitClass;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pVictim, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pVictim, UNIT_STATE_UNINTERRUPTABLE)) {
       if (pDamage->wResultFlags & 2) {
-        D2Common::DATATBLS::ItemStats::SetState(pVictim, STATE_death_delay, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pVictim, UNIT_STATE_DEATH_DELAY, 1);
       }
       return;
     }
@@ -1973,7 +1973,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
       {
         uint16_t wFlags = pDamage->wResultFlags;
         if (wFlags & 0x80) {
-          D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_dodge);
+          D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, UNIT_STATE_DODGE);
           if (!pStatList) {
             return;
           }
@@ -1989,7 +1989,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
         }
 
         if (wFlags & 0x100) {
-          D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_avoid);
+          D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, UNIT_STATE_AVOID);
           if (!pStatList) {
             return;
           }
@@ -2005,7 +2005,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
         }
 
         if (wFlags & 0x200) {
-          D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_evade);
+          D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, UNIT_STATE_EVADE);
           if (!pStatList) {
             return;
           }
@@ -2056,7 +2056,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
         }
 
         if (wFlags & 4) {
-          if (D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_stunned) || !DamageShouldSkipHitRecovery(pVictim, pDamage, pDamage->dwHitClass)) {
+          if (D2Common::Stats::StatsEx::GetStatsByState(pVictim, UNIT_STATE_STUNNED) || !DamageShouldSkipHitRecovery(pVictim, pDamage, pDamage->dwHitClass)) {
             PLAYER::PlayerModes::PlrModesMoveToLocation(pGameIn, pVictim, nullptr, 4, pDamage->dwDmgTotal, 0, 0);
             return;
           }
@@ -2117,7 +2117,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
         }
 
         if (wFlags & 4) {
-          if (D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_stunned) || !DamageShouldSkipHitRecovery(pVictim, pDamage, pDamage->dwHitClass)) {
+          if (D2Common::Stats::StatsEx::GetStatsByState(pVictim, UNIT_STATE_STUNNED) || !DamageShouldSkipHitRecovery(pVictim, pDamage, pDamage->dwHitClass)) {
             D2Game::Monster::MonsterMode::MonmodeInitModeChange(pVictim, eD2MonsterAnimMode_ns::GetHit, &sModeChange);
             D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
             Monsters::DispatchUModDamaged(pGameIn, pVictim);
@@ -2415,7 +2415,7 @@ static void sDamageCheckPreventHealAndSetState(::UNIT * pDefender, ::UNIT * pAtt
     sStateArg.nDurationInFrames = 120000;
     sStateArg.eStat = UNITSTAT_armorclass;
     sStateArg.nSkillCalc = 0;
-    sStateArg.eAuraState = STATE_preventheal;
+    sStateArg.eAuraState = UNIT_STATE_PREVENTHEAL;
     SKILLS::SkillsServer::SetStateWithExpiryTime(&sStateArg);
 }
 
@@ -3383,7 +3383,7 @@ uint16_t __fastcall DamageCalcHitCheck(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
       wHitFlags &= 0xfffe;
     }
     if (wHitFlags & 1) {
-      _bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_uninterruptable);
+      _bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, UNIT_STATE_UNINTERRUPTABLE);
       if (!_bInMeleeRange) {
         wHitFlags |= 4;
       }

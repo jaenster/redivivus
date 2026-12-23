@@ -112,13 +112,13 @@ TEST_CASE("skills: the Clay Golem slow caps at 50 for players and 90 for plain m
     FieldPlayer tVictim(4, "SkillClayVictim");
     REQUIRE(tVictim.Ok());
     // ItemEventItemSlowTarget (Clay Golem's auraeventfunc 27): the striker's item_slow, at most 50 on
-    // a player or a champion/unique and 90 on a plain monster, on STATE_slowed's three speed stats.
+    // a player or a champion/unique and 90 on a plain monster, on UNIT_STATE_SLOWED's three speed stats.
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_slow, 100, 0);
     for (UNIT * pTarget : {pMonster, tVictim.Unit()}) {
         const int nCap = pTarget == pMonster ? 90 : 50;
         CAPTURE(nCap);
         CHECK(SkNec::ItemEventItemSlowTarget(Game(), 0, pUnit, pTarget, nullptr, (eD2Skills)75, kLevel));
-        D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, STATE_slowed);
+        D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, UNIT_STATE_SLOWED);
         REQUIRE(pList != nullptr);
         CHECK(D2Common::Stats::StatsEx::GetStatByState(pList, UNITSTAT_velocitypercent) == -nCap);
         CHECK(D2Common::Stats::StatsEx::GetStatByState(pList, UNITSTAT_attackrate) == -nCap);

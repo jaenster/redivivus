@@ -1773,15 +1773,15 @@ static void __stdcall sStoreOwnerTypeAndGUID(UNIT * pUnit, UNIT_TYPE eUnitType, 
     pUnit->eOwnerType = eUnitType;
     pUnit->nOwnerGUID = nOwnerGUID;
     if (pUnit->pStatsEx) {
-      DATATBLS::ItemStats::SetState(pUnit, STATE_sourceunit, 1);
-      D2StatListExStrc* pStatsEx = Stats::StatsEx::GetStatsByState(pUnit, STATE_sourceunit);
+      DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SOURCEUNIT, 1);
+      D2StatListExStrc* pStatsEx = Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_SOURCEUNIT);
       if (!pStatsEx) {
         pStatsEx = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? nullptr : pUnit->pMemory, 0, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
         if (!pStatsEx) {
           return;
         }
 
-        Stats::StatsEx::SetState(pStatsEx, STATE_sourceunit);
+        Stats::StatsEx::SetState(pStatsEx, UNIT_STATE_SOURCEUNIT);
         Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
       }
 
@@ -1813,8 +1813,8 @@ void __stdcall StoreOwner(UNIT * pUnit, UNIT * pOwner) {
     pUnit->eOwnerType = UNIT_PLAYER;
     pUnit->nOwnerGUID = 0;
     if (pUnit->pStatsEx) {
-      DATATBLS::ItemStats::SetState(pUnit, STATE_sourceunit, 0);
-      pStatList = Stats::StatsEx::GetStatsByState(pUnit, STATE_sourceunit);
+      DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SOURCEUNIT, 0);
+      pStatList = Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_SOURCEUNIT);
       if (pStatList) {
         Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
         Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -2187,10 +2187,10 @@ int32_t __stdcall GetDefense(UNIT * pUnit) {
     nBaseArmor += nDexBonus / 4;
     nDexBonus = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_skill_armor_percent, 0);
     nDexBonus += Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_armor_percent, 0);
-    eHolyShieldState = DATATBLS::ItemStats::StatsGetState(pUnit, STATE_holyshield);
-    if (eHolyShieldState != STATE_none) {
+    eHolyShieldState = DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_HOLYSHIELD);
+    if (eHolyShieldState != UNIT_STATE_NONE) {
       eD2Skills eSkill;
-      pStatListEx = Stats::StatsEx::GetStatsByState(pUnit, STATE_holyshield);
+      pStatListEx = Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_HOLYSHIELD);
       if ((UNIT*)pStatListEx) {
         eSkill = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_skill, 0);
         nSkillLvl = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_level, 0);
@@ -3244,7 +3244,7 @@ UNIT * __stdcall GetWeaponBySkill(UNIT * pUnit, int32_t bCheckHand) {
           int32_t nSkillFlags = Skills::GetFlags(pSkill) & 0x2000;
           pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
           UNIT* pOtherWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
-          if (!pSelectedWeapon || !ITEMS::Items::ITEMSIsA(pSelectedWeapon, ITEMTYPE_Weapon) || pOtherWeapon && ITEMS::Items::ITEMSIsA(pOtherWeapon, ITEMTYPE_Weapon) && nSkillFlags) {
+          if (!pSelectedWeapon || !ITEMS::Items::ITEMSIsA(pSelectedWeapon, ITEMTYPE_WEAPON_TYPE) || pOtherWeapon && ITEMS::Items::ITEMSIsA(pOtherWeapon, ITEMTYPE_WEAPON_TYPE) && nSkillFlags) {
             pSelectedWeapon = pOtherWeapon;
           }
           break;
@@ -3273,13 +3273,13 @@ UNIT * __stdcall GetWeaponBySkill(UNIT * pUnit, int32_t bCheckHand) {
 
         default:
           pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
-          if (!pSelectedWeapon || !ITEMS::Items::ITEMSIsA(pSelectedWeapon, ITEMTYPE_Weapon)) {
+          if (!pSelectedWeapon || !ITEMS::Items::ITEMSIsA(pSelectedWeapon, ITEMTYPE_WEAPON_TYPE)) {
             pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
           }
           break;
       }
 
-      if (ITEMS::Items::ITEMSIsA(pSelectedWeapon, ITEMTYPE_Weapon) && ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pSelectedWeapon)) {
+      if (ITEMS::Items::ITEMSIsA(pSelectedWeapon, ITEMTYPE_WEAPON_TYPE) && ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pSelectedWeapon)) {
         return pSelectedWeapon;
       }
       return pEquippedWeapon;
@@ -3521,7 +3521,7 @@ uint8_t __stdcall GetItemComponent(UNIT * pUnit, UNIT * pItem) {
     BOOL bNotBroken;
     D2InventoryStrc* pInventory;
     int32_t eBodyLoc = ITEMS::Items::GetBodyLocation(pItem);
-    if (eBodyLoc == BODYLOC_L_ARM || eBodyLoc == BODYLOC_R_ARM) {
+    if (eBodyLoc == INVBODYLOC_LARM || eBodyLoc == INVBODYLOC_RARM) {
       UNIT* pRightArmItem;
       pInventory = pUnit->pInventory;
       pRightArmItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
@@ -3714,7 +3714,7 @@ void __stdcall UpdateAnimSpeed(UNIT * pUnit, char * szFile, int32_t nLine) {
     if (IsBlockMode(eUnitType, nAnimMode)) {
       int32_t nFasterBlockRate = sGetDiminishedStat(pUnit, 3);
       int32_t nBlockRate = 50;
-      if (DATATBLS::ItemStats::StatsGetState(pUnit, STATE_holyshield)) {
+      if (DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_HOLYSHIELD)) {
         nBlockRate = 100;
       }
 
@@ -3765,7 +3765,7 @@ void __stdcall UpdateAnimSpeed(UNIT * pUnit, char * szFile, int32_t nLine) {
           pLeftHandItem = nullptr;
         }
 
-        if (ITEMS::Items::ITEMSIsA(pRightHandItem, ITEMTYPE_Weapon) && ITEMS::Items::ITEMSIsA(pLeftHandItem, ITEMTYPE_Weapon)) {
+        if (ITEMS::Items::ITEMSIsA(pRightHandItem, ITEMTYPE_WEAPON_TYPE) && ITEMS::Items::ITEMSIsA(pLeftHandItem, ITEMTYPE_WEAPON_TYPE)) {
           int32_t nRightAttackRate = Stats::StatsEx::StatsGetCurrentStat(pRightHandItem, UNITSTAT_attackrate, 0);
           int32_t nLeftAttackRate = Stats::StatsEx::StatsGetCurrentStat(pLeftHandItem, UNITSTAT_attackrate, 0);
           nRate += (nRightAttackRate + nLeftAttackRate) / 2 - nRightAttackRate;

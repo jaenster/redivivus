@@ -1265,7 +1265,7 @@ void __stdcall DrawStatWindowI() {
           if (D2Common::DATATBLS::ItemStats::StatesHasArmBlueFlagState(pPlayer)) {
             nColor = 3;
           }
-          if (pPlayer->pInventory && D2Common::INVENTORY::Inventory::GetEquippedShield(pPlayer->pInventory, nullptr) && D2Common::DATATBLS::ItemStats::StatsGetState(pPlayer, STATE_holyshield)) {
+          if (pPlayer->pInventory && D2Common::INVENTORY::Inventory::GetEquippedShield(pPlayer->pInventory, nullptr) && D2Common::DATATBLS::ItemStats::StatsGetState(pPlayer, UNIT_STATE_HOLYSHIELD)) {
             nColor = 3;
           }
           if (D2Common::DATATBLS::ItemStats::StatesHasArmRedFlagState(pPlayer)) {

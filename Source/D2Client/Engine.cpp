@@ -647,7 +647,7 @@ void __stdcall PreloadMonsterCofsInAdjacentRooms() {
     for (nCount = 0; nCount < nRoomCount; nCount++) {
       for (pUnit = pAdjacentRooms[nCount]->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         if (GetTypeInline(pUnit) == UNIT_MONSTER) {
-          eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_dopplezon);
+          eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DOPPLEZON);
           if (eState) {
             Gfx::LoadUnitModeCof(pUnit, 0);
           }

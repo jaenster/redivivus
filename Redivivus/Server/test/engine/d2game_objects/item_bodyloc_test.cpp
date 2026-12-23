@@ -43,7 +43,7 @@ TEST_CASE("d2game objects: auto-equip puts every items.txt row on its itemtypes.
         if (!pItem) {
             continue;
         }
-        CItems::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+        CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 1);
         uint32_t nLoc = 0;
         const BOOL bFound = IMode::FindBestBodyLocForItem(tHero.pPlayer, pItem, &nLoc, 1);
         // FindBestBodyLocForItem with bAutoEquip: no slot for a type whose BodyLoc1 is none, for a
@@ -89,7 +89,7 @@ TEST_CASE("d2game objects: a second ring goes to the other hand and a third find
     for (int i = 0; i < 3; i++) {
         aRings[i] = NewItem("rin");
         REQUIRE(aRings[i] != nullptr);
-        CItems::EditItemDataItemFlag(aRings[i], ITEMFLAG_IDENTIFIED, 1);
+        CItems::EditItemDataItemFlag(aRings[i], ITEM_FLAG_IDENTIFIED, 1);
         aFound[i] = IMode::FindBestBodyLocForItem(tHero.pPlayer, aRings[i], &aLoc[i], 1);
         if (aFound[i]) {
             REQUIRE(IMode::EquipItemAtBestBodyLoc(Town().pGame, tHero.pPlayer, aRings[i], 1));

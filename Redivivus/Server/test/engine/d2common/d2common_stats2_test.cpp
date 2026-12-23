@@ -283,7 +283,7 @@ TEST_CASE("d2common: alignment comes from the alignment state list") {
     UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 1);
     CHECK(SE::StatsGetAlignment(mon) == 0);
     D2StatListExStrc * pAlign = Child(UNIT_MONSTER);
-    SE::SetState(pAlign, STATE_alignment);
+    SE::SetState(pAlign, UNIT_STATE_ALIGNMENT);
     SE::SetStatValue(pAlign, UNITSTAT_alignment, 1, 0);
     SE::AttachStatListToUnit(mon, pAlign, 1);
     CHECK(SE::StatsGetAlignment(mon) == 1);

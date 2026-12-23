@@ -103,11 +103,11 @@ TEST_CASE("ai3 hireling: a busy hireling near its player is rescheduled in 5 and
         }
         const int nDist = AI::GetDistance(pMon, f.Player());
         REQUIRE(nDist <= 16);
-        D2Common::DATATBLS::ItemStats::SetState(pMon, STATE_inferno, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pMon, UNIT_STATE_INFERNO, 1);
         // Owner a player, inside the near distance, mode GetHit: the inferno state is cleared, the
         // think timers removed and PlanNextAiMove(5).
         Think(&AI::ThinkHireable, f.Game(), pMon, f.Player(), nDist, 0);
-        CHECK_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pMon, STATE_inferno));
+        CHECK_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pMon, UNIT_STATE_INFERNO));
         CHECK(ThinkIn(f.Game(), pMon) == 5);
         CHECK(Mode(pMon) == kModeNeutral);
         FreeHireling(f, pMon);

@@ -141,12 +141,12 @@ TEST_CASE("ai2 umod: the kill-self handler kills a free monster, waits while it 
     REQUIRE(f.Ok());
     UNIT * pMon = f.Spawn(kSkeleton, 4, 0, 0x2a04);
     REQUIRE(pMon != nullptr);
-    // HandleMinionDeath (0x005a3aa0): STATE_uninterruptable defers it three frames (an event), the
+    // HandleMinionDeath (0x005a3aa0): UNIT_STATE_UNINTERRUPTABLE defers it three frames (an event), the
     // monster lives on.
-    D2Common::DATATBLS::ItemStats::SetState(pMon, STATE_uninterruptable, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pMon, UNIT_STATE_UNINTERRUPTABLE, 1);
     D2Game::Monsters::HandleMinionDeath(f.Game(), pMon, 0, 0);
     CHECK(!UnitIsDead(pMon));
-    D2Common::DATATBLS::ItemStats::SetState(pMon, STATE_uninterruptable, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pMon, UNIT_STATE_UNINTERRUPTABLE, 0);
     // Without the state and without a player owner: a Death mode change.
     D2Game::Monsters::HandleMinionDeath(f.Game(), pMon, 0, 0);
     CHECK(Mode(pMon) == eD2MonsterAnimMode_ns::Death);

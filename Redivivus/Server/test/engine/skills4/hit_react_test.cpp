@@ -52,8 +52,8 @@ TEST_CASE("skills4: GetHitCalculation starts the avoid skill in mode 0xd and fla
     Dmg::GetHitCalculation(Game(), pSkeleton, pUnit, &tDmg);
     CHECK(Mode(pUnit) == nModeBefore);
     SkSrv::SetSkill(pUnit, (eD2Skills)kAvoid, 1, 1);
-    REQUIRE(SkillTxt(kAvoid)->passivestate == STATE_avoid);
-    REQUIRE(HasState(pUnit, STATE_avoid));
+    REQUIRE(SkillTxt(kAvoid)->passivestate == UNIT_STATE_AVOID);
+    REQUIRE(HasState(pUnit, UNIT_STATE_AVOID));
     Dmg::GetHitCalculation(Game(), pSkeleton, pUnit, &tDmg);
     CHECK(Mode(pUnit) == 0xd);
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)kAvoid);
@@ -78,9 +78,9 @@ TEST_CASE("skills4: GetHitCalculation gives an evading player the remove-state e
     Dmg::GetHitCalculation(Game(), pSkeleton, pUnit, &tDmg);
     CHECK((pUnit->eUnitFlags & UNITFLAG_HASEVENTSOUND) == 0);
     SkSrv::SetSkill(pUnit, (eD2Skills)kEvade, 1, 1);
-    REQUIRE(SkillTxt(kEvade)->passivestate == STATE_evade);
+    REQUIRE(SkillTxt(kEvade)->passivestate == UNIT_STATE_EVADE);
     REQUIRE(SkillTxt(kEvade)->stsound > 0);
-    REQUIRE(HasState(pUnit, STATE_evade));
+    REQUIRE(HasState(pUnit, UNIT_STATE_EVADE));
     const int nModeBefore = Mode(pUnit);
     Dmg::GetHitCalculation(Game(), pSkeleton, pUnit, &tDmg);
     // InitUpdateEventAttachEventSound(victim, UNITEVENTCALLBACK_REMOVESTATE, victim); no mode change.

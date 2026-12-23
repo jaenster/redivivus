@@ -1416,7 +1416,7 @@ BOOL __fastcall SrvHitFuncBlockSelfHitByState(::SGAMEDATA * pGame, ::UNIT * pUni
       ::UNIT* pOwnerUnit;
       pOwnerUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
       if (pOwnerUnit && pTarget == pOwnerUnit) {
-        eState = D2Common::DATATBLS::ItemStats::StatsGetState(pOwnerUnit, STATE_blaze);
+        eState = D2Common::DATATBLS::ItemStats::StatsGetState(pOwnerUnit, UNIT_STATE_BLAZE);
         if (eState) {
           _bResult = 0;
         }
@@ -3898,7 +3898,7 @@ void __fastcall SrvDmgFuncRollMonsterSizeKnockbackChance(::SGAMEDATA * pGame, ::
     }
 }
 
-// Applies missile hit result flags and damage to the target. Sets wResultFlags bit 0 (hit occurred). If target is not in STATE_uninterruptable, applies stun (flag 0x40->bit2) or knock-back (flag 0x80->bit14) from MissilesTxt flags, and rolls KnockBack chance. Calls DamageCheckBlockAndEvasion to determine block/evade/deflect and folds those into wResultFlags. Copies the missile's hit-class into pEvent->dwHitClass. Applies critical damage, pierce percent (from UNITSTAT_damage_framerate), and finally calls DamageApplyDamageToUnit and GetHitCalculation.
+// Applies missile hit result flags and damage to the target. Sets wResultFlags bit 0 (hit occurred). If target is not in UNIT_STATE_UNINTERRUPTABLE, applies stun (flag 0x40->bit2) or knock-back (flag 0x80->bit14) from MissilesTxt flags, and rolls KnockBack chance. Calls DamageCheckBlockAndEvasion to determine block/evade/deflect and folds those into wResultFlags. Copies the missile's hit-class into pEvent->dwHitClass. Applies critical damage, pierce percent (from UNITSTAT_damage_framerate), and finally calls DamageApplyDamageToUnit and GetHitCalculation.
 void __fastcall ApplyMissileHitDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pEvent) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_MISSILE) {
       return;
@@ -3915,7 +3915,7 @@ void __fastcall ApplyMissileHitDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNI
     }
 
     pEvent->wResultFlags |= 1;
-    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_uninterruptable)) {
+    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_UNINTERRUPTABLE)) {
       if (pMissilesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[6]) {
         pEvent->wResultFlags |= 4;
       } else if (pMissilesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[7]) {
@@ -4098,10 +4098,10 @@ static void sApplyNextHitState(::UNIT * pUnit, ::UNIT * pTarget) {
     }
 
     GAME::Event::SetEvent(pGame, pTarget, 0xc, nNextHitFrame, 0, 0);
-    D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_justhit);
+    D2Common::Stats::StatsEx::SetState(pStatsEx, UNIT_STATE_JUSTHIT);
     D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, StatExpireCallbackClearState);
     D2Common::Stats::StatsEx::AttachStatListToUnit(pTarget, pStatsEx, 1);
-    D2Common::DATATBLS::ItemStats::SetState(pTarget, STATE_justhit, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pTarget, UNIT_STATE_JUSTHIT, 1);
 }
 
 // Server-side per-frame missile update dispatcher. For the given missile unit, looks up its MissilesTxt and validates its pSrvDoFunc index against MISSILESSRVDOFUNCS_SIZE. Resolves the missile's room (falling back to DungeonFindRoomGame from its coords) and its owner. If the missile would be in a town and isn't flagged to persist there (flags2 &4 / &8 logic), it is destroyed (FreeServerUnit). Otherwise it invokes the missile's server "do" callback MISSILESSRVDOFUNCS[pSrvDoFunc](pGame, pUnit); a return of 2 means the callback already handled/kept it, anything else falls through to FreeServerUnit. Side effects: may free the missile unit. Note: __fastcall-ish, pUnit in EDI, pGame on stack (custom convention).
@@ -4327,7 +4327,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, int32
     }
 
     if (pTarget) {
-      if (pMissilesTxt->NextHit && D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_justhit)) {
+      if (pMissilesTxt->NextHit && D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_JUSTHIT)) {
         return 1;
       }
       if (D2Common::Units::Missile::CheckUnitIfOwner(pUnit, pTarget)) {

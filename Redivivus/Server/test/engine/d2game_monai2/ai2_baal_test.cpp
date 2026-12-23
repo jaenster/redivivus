@@ -160,7 +160,7 @@ TEST_CASE("ai2 baal: a tentacle rises beside Baal, its kind from the seed's low 
         REQUIRE(pBaal != nullptr);
         D2Common::Seed::InitSeedParam666(&pBaal->sSeed, (int32_t)(nSeed * 2654435761u));
         // SpawnTentacle (0x005fd0f0): bit 0 of the next seed low word picks 0x2dc (mode Neutral) or
-        // 0x2db (mode 7); the tentacle is NOXP and in STATE_uberminion.
+        // 0x2db (mode 7); the tentacle is NOXP and in UNIT_STATE_UBERMINION.
         const int nExpect = (NextLow(pBaal->sSeed) & 1) ? 0x2db : 0x2dc;
         Baal::SpawnTentacle(f.Game(), pBaal);
         std::vector<UNIT *> a = NewMonsters(tScope, nExpect);
@@ -168,7 +168,7 @@ TEST_CASE("ai2 baal: a tentacle rises beside Baal, its kind from the seed's low 
         CHECK(aOther.empty());
         REQUIRE(a.size() == 1);
         CHECK((a[0]->eUnitFlags & UNITFLAG_NOXP) != 0);
-        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(a[0], STATE_uberminion));
+        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(a[0], UNIT_STATE_UBERMINION));
         CHECK(Distance(a[0], pBaal) <= 4);
     }
 }
@@ -222,7 +222,7 @@ TEST_CASE("ai2 baal: the random target is the player on Baal's level, one seed s
 TEST_CASE("ai2 baal: an Uber minion rises at the boss, its kind from the seed's low three bits") {
     UNITS_TEST_REQUIRE_WORLD();
     // UberBossSpawnMinion (0x005f7f10): classes 0x2d5, 0x2d5, 0x2d6, 0x2d6, 0x2d7, 0x2d8, 0x2d9, 0x2da by
-    // seed low & 7, all in mode 8, within 4 of the anchor, NOXP and STATE_uberminion.
+    // seed low & 7, all in mode 8, within 4 of the anchor, NOXP and UNIT_STATE_UBERMINION.
     const int kKinds[8] = {0x2d5, 0x2d5, 0x2d6, 0x2d6, 0x2d7, 0x2d8, 0x2d9, 0x2da};
     int nRisen = 0;
     for (uint32_t nSeed = 1; nSeed <= 8; nSeed++) {
@@ -243,7 +243,7 @@ TEST_CASE("ai2 baal: an Uber minion rises at the boss, its kind from the seed's 
         nRisen++;
         CHECK(Mode(a[0]) == 8);
         CHECK((a[0]->eUnitFlags & UNITFLAG_NOXP) != 0);
-        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(a[0], STATE_uberminion));
+        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(a[0], UNIT_STATE_UBERMINION));
         CHECK(Distance(a[0], nSeed % 2 ? pBoss : f.Player()) <= 6);
     }
     CHECK(nRisen >= 6);
@@ -264,9 +264,9 @@ TEST_CASE("ai2 baal: the inferno reset drops the state, keeps the think and give
     tAnchor.nCmdArg[1] = 0x1234;
     tAnchor.nCmdArg[2] = 0x2345;
     D2Game::Ai::AiGeneral::CreateAiCmdAndFill(f.Game(), pBaal, &tAnchor);
-    D2Common::DATATBLS::ItemStats::SetState(pBaal, STATE_inferno, 1);
-    REQUIRE(D2Common::DATATBLS::ItemStats::StatsGetState(pBaal, STATE_inferno));
-    // ResetInfernoAndReattach (0x005fcf30): saves the anchor command's spot, clears STATE_inferno,
+    D2Common::DATATBLS::ItemStats::SetState(pBaal, UNIT_STATE_INFERNO, 1);
+    REQUIRE(D2Common::DATATBLS::ItemStats::StatsGetState(pBaal, UNIT_STATE_INFERNO));
+    // ResetInfernoAndReattach (0x005fcf30): saves the anchor command's spot, clears UNIT_STATE_INFERNO,
     // re-attaches the think of the same function id, re-creates the anchor at the saved spot when it
     // is gone, and thinks again next frame. The crab's AI list entry (AiThink.cpp) has this function
     // as its fpSecondary, so the first re-attach, from ThinkBaalCrab, only swaps the think to it.
@@ -274,7 +274,7 @@ TEST_CASE("ai2 baal: the inferno reset drops the state, keeps the think and give
     memset(&tParam, 0, sizeof(tParam));
     tParam.ptAi = pAi;
     Baal::ResetInfernoAndReattach(f.Game(), pBaal, &tParam);
-    CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(pBaal, STATE_inferno));
+    CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(pBaal, UNIT_STATE_INFERNO));
     CHECK(V(pAi->nFunctionId) == nFunction);
     CHECK(V(pAi->pfnAi) == &Baal::ResetInfernoAndReattach);
     D2MonsterAiCmdStrc * pAnchor = D2Game::Ai::AiGeneral::FindMonsterAiCmd(pBaal, 10, 0);

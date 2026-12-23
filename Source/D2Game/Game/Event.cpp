@@ -641,7 +641,7 @@ static void __stdcall sSetEventInternal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     }
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && eTimerType == UNITEVENTCALLBACK_AITHINK) {
       BOOL eState;
-      eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
+      eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE);
       if (eState) {
         UNIT::SUnit::SetUninterruptableState(pUnit, 0);
       }

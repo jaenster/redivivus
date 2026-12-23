@@ -44,7 +44,7 @@ TEST_CASE("quests: QUESTS ItemRewardItemInInventory identifies an unidentified r
     UNIT * pRing = Q::ItemRewardItemInInventory(tPlayer.pGame, tPlayer.pUnit, (int32_t)kRing, 0, QUALITY_MAGIC, 0);
     REQUIRE(pRing);
     // placed in the inventory (00546f40 path), then CheckItemFlag(IDENTIFIED) fails -> IdentifyItem
-    CHECK(D2Common::ITEMS::Items::CheckItemFlag(pRing, ITEMFLAG_IDENTIFIED, 0, "") != 0);
+    CHECK(D2Common::ITEMS::Items::CheckItemFlag(pRing, ITEM_FLAG_IDENTIFIED, 0, "") != 0);
     CHECK(HasItem(tPlayer, kRing));
     Q::RemoveQuestItemFromPlayer(tPlayer.pGame, tPlayer.pUnit, kRing);
     CHECK_FALSE(HasItem(tPlayer, kRing));

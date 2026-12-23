@@ -198,7 +198,7 @@ TEST_CASE("npc2: Charsi imbues a normal item into a rare of the same class at cl
     UNIT * pRare = FindCarried(tPlayer, nClass, aBefore);
     REQUIRE(pRare != nullptr);
     CHECK(It::CItems::GetItemQuality(pRare) == QUALITY_RARE);
-    CHECK(It::CItems::CheckItemFlag(pRare, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
+    CHECK(It::CItems::CheckItemFlag(pRare, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
     CHECK(It::CItems::GetItemDataItemLevel(pRare) == 34);
     // DeactivateToolsOfTrade: completed, the pending reward cleared.
     CHECK(QT::Has(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed));
@@ -292,12 +292,12 @@ TEST_CASE("npc2: Larzuk sockets a normal item to its maximum and a rare with one
         UNIT * pNew = FindCarried(tPlayer, nClass, aBefore);
         REQUIRE(pNew != nullptr);
         CHECK(It::CItems::GetItemQuality(pNew) == r.eQuality);
-        CHECK(It::CItems::CheckItemFlag(pNew, ITEMFLAG_SOCKETED, __LINE__, (char *)__FILE__) != 0);
+        CHECK(It::CItems::CheckItemFlag(pNew, ITEM_FLAG_SOCKETED, __LINE__, (char *)__FILE__) != 0);
         CHECK(It::Stat(pNew, UNITSTAT_item_numsockets) == r.nSockets);
         // A5Q1 ClaimReward: completed, reward cleared.
         CHECK(QT::Has(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_Completed));
         CHECK_FALSE(QT::Has(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_RewardAwaits));
-        // A socketed item cannot be socketed again (CheckIfItemCanHaveSockets tests ITEMFLAG_SOCKETED).
+        // A socketed item cannot be socketed again (CheckIfItemCanHaveSockets tests ITEM_FLAG_SOCKETED).
         CHECK(It::CItems::CheckIfItemCanHaveSockets(pNew) == 0);
     }
 }
@@ -333,12 +333,12 @@ TEST_CASE("npc2: Anya writes the player's name on a nameable item") {
     CHECK(FindAccept(tPlayer.Drain()).nType == 6);
     UNIT * pNamed = FindCarried(tPlayer, nClass, aBefore);
     REQUIRE(pNamed != nullptr);
-    CHECK((It::CItems::GetItemDataD2ItemFlag(pNamed) & ITEMFLAG_PLAYERNAME) != 0);
+    CHECK((It::CItems::GetItemDataD2ItemFlag(pNamed) & ITEM_FLAG_PLAYERNAME) != 0);
     CHECK(strcmp(It::CItems::GetItemDataPlayerName(pNamed), D2Common::Units::GetPlayerData(tPlayer.pUnit)->szCharName) == 0);
     CHECK(QT::Has(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_Completed));
     CHECK_FALSE(QT::Has(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_RewardAwaits));
 
-    // A named item cannot be named twice (CheckIfItemCanBeNamed tests ITEMFLAG_PLAYERNAME).
+    // A named item cannot be named twice (CheckIfItemCanBeNamed tests ITEM_FLAG_PLAYERNAME).
     CHECK(It::CItems::CheckIfItemCanBeNamed(pNamed) == 0);
 }
 

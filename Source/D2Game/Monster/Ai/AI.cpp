@@ -632,7 +632,7 @@ void __fastcall ThinkFallen(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
     return 0;
 }
 
-// Per-frame server AI tick for the Sand Raider / Desert monster (the burrow-and-emerge attacker). Uses AiGeneral->nArgs[0] as a phase counter and nArgs[1] as the emerged/submerged flag: while submerged it applies STATE_blue/red (invisibility/burrow), counts up to a per-difficulty threshold, plays the emerge overlay (0x96 or 0x2e) and re-plans; once over the threshold it sets the visible state and engages. When low on life it seeks the nearest evil monster (ForEach + FindNearestEvilMonster) to retreat toward. Uses the unit RNG (sSeed LCG, multiplier 0x6ac690c5) for probabilistic approach/cast decisions, casts Skill1 via UnitCastSkill when engaged, and ends the burrow cycle (CalledOnEndAiFunction1) probabilistically. Side effects: sets states/overlays, RNG advance, walk/cast commands, resets phase counters.
+// Per-frame server AI tick for the Sand Raider / Desert monster (the burrow-and-emerge attacker). Uses AiGeneral->nArgs[0] as a phase counter and nArgs[1] as the emerged/submerged flag: while submerged it applies UNIT_STATE_BLUE/red (invisibility/burrow), counts up to a per-difficulty threshold, plays the emerge overlay (0x96 or 0x2e) and re-plans; once over the threshold it sets the visible state and engages. When low on life it seeks the nearest evil monster (ForEach + FindNearestEvilMonster) to retreat toward. Uses the unit RNG (sSeed LCG, multiplier 0x6ac690c5) for probabilistic approach/cast decisions, casts Skill1 via UnitCastSkill when engaged, and ends the burrow cycle (CalledOnEndAiFunction1) probabilistically. Side effects: sets states/overlays, RNG advance, walk/cast commands, resets phase counters.
 // Passes FindNearestEvilMonster by address.
 // 1.14d mac: 0028e06d
 void __fastcall ThinkSandRaider(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
@@ -648,8 +648,8 @@ void __fastcall ThinkSandRaider(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
     D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->ptAi;
     ::UNIT* pUnitCopy = pUnit;
     if (!pMonsterAiGeneral->nArgs[0]) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_blue, 0);
-      D2Common::DATATBLS::ItemStats::SetState(pUnitCopy, STATE_red, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_BLUE, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnitCopy, UNIT_STATE_RED, 0);
       pMonsterAiGeneral->nArgs[1] = 0;
     }
 
@@ -671,10 +671,10 @@ void __fastcall ThinkSandRaider(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
     if (pMonsterAiGeneral->nArgs[0] > nMulHighScratch) {
       switch (pMonStats->aip[5][pGame->nDifficulty]) {
         case 1:
-          D2Common::DATATBLS::ItemStats::SetState(pUnitCopy, STATE_blue, 1);
+          D2Common::DATATBLS::ItemStats::SetState(pUnitCopy, UNIT_STATE_BLUE, 1);
           break;
         default:
-          D2Common::DATATBLS::ItemStats::SetState(pUnitCopy, STATE_red, 1);
+          D2Common::DATATBLS::ItemStats::SetState(pUnitCopy, UNIT_STATE_RED, 1);
           break;
       }
 
@@ -1217,14 +1217,14 @@ void __fastcall ThinkClawViper(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
       switch (nStateType) {
         case 2:
           {
-            eStateColor = STATE_red;
-            D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_red, 0);
+            eStateColor = UNIT_STATE_RED;
+            D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_RED, 0);
             break;
           }
         default:
           {
-            eStateColor = STATE_blue;
-            D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_blue, 0);
+            eStateColor = UNIT_STATE_BLUE;
+            D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_BLUE, 0);
             break;
           }
         case 0:
@@ -1265,14 +1265,14 @@ void __fastcall ThinkClawViper(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
           switch (nStateType) {
             case 2:
               {
-                eStateColor = STATE_red;
-                D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_red, 1);
+                eStateColor = UNIT_STATE_RED;
+                D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_RED, 1);
                 break;
               }
             default:
               {
-                eStateColor = STATE_blue;
-                D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_blue, 1);
+                eStateColor = UNIT_STATE_BLUE;
+                D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_BLUE, 1);
                 break;
               }
             case 0:
@@ -1314,14 +1314,14 @@ void __fastcall ThinkClawViperEx(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
       switch (nStateType) {
         case 2:
           {
-            eStateColor = STATE_red;
-            D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_red, 0);
+            eStateColor = UNIT_STATE_RED;
+            D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_RED, 0);
             break;
           }
         default:
           {
-            eStateColor = STATE_blue;
-            D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_blue, 0);
+            eStateColor = UNIT_STATE_BLUE;
+            D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_BLUE, 0);
             break;
           }
         case 0:
@@ -1365,14 +1365,14 @@ void __fastcall ThinkClawViperEx(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
           switch (nStateType) {
             case 2:
               {
-                eStateColor = STATE_red;
-                D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_red, 1);
+                eStateColor = UNIT_STATE_RED;
+                D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_RED, 1);
                 break;
               }
             default:
               {
-                eStateColor = STATE_blue;
-                D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_blue, 1);
+                eStateColor = UNIT_STATE_BLUE;
+                D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_BLUE, 1);
                 break;
               }
             case 0:
@@ -2517,7 +2517,7 @@ void __fastcall ThinkArach(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
         if (!(nUnitLifePct >= pMonStats->aip[4][pGame->nDifficulty])) {
           pMonsterAiGeneral->nArgs[0] = 1;
           if (pMonStats->aSkill[0] >= 0) {
-            eSpiderLayState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_spiderlay);
+            eSpiderLayState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SPIDERLAY);
             if (!eSpiderLayState) {
               UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], nullptr, 0, 0);
               return;
@@ -4220,7 +4220,7 @@ pick_idle_state:
     pAiGeneral->nArgs[2] = nState;
 }
 
-// Spawns one Uber minion for an Uber boss (Tristram event). Builds a 16-entry table: indices 0-7 map to monster class IDs 0x2D5-0x2DA (Uber minion types), indices 8-15 all map to mode 8. Selects a random index (seed & 7), picks the corresponding class and mode, then calls SpawnMonster. Grants the spawned unit UNITFLAG_NOXP and STATE_uberminion. If no anchor unit is supplied, spawns relative to pUnit itself.
+// Spawns one Uber minion for an Uber boss (Tristram event). Builds a 16-entry table: indices 0-7 map to monster class IDs 0x2D5-0x2DA (Uber minion types), indices 8-15 all map to mode 8. Selects a random index (seed & 7), picks the corresponding class and mode, then calls SpawnMonster. Grants the spawned unit UNITFLAG_NOXP and UNIT_STATE_UBERMINION. If no anchor unit is supplied, spawns relative to pUnit itself.
 void __fastcall UberBossSpawnMinion(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pSpawnAtUnit) {
     UNIT_TYPE eUnitTypeTmp = UnitGetType(pUnit);
     if (eUnitTypeTmp != UNIT_OBJECT && ((int)eUnitTypeTmp <= 3 || (int)eUnitTypeTmp > 5) && pUnit->pPath.pDynamicPath) {
@@ -4264,7 +4264,7 @@ void __fastcall UberBossSpawnMinion(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     }
 
     pMinion->eUnitFlags |= UNITFLAG_NOXP;
-    D2Common::DATATBLS::ItemStats::SetState(pMinion, STATE_uberminion, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pMinion, UNIT_STATE_UBERMINION, 1);
 }
 
 // Scans all player unit slots (up to 8) for a valid random attack target for Baal. Filters by: same level ID as Baal, not dead (CheckForModeZeroDeath), and within collision distance 0x3FC. Among eligible players, applies a class-weight bias table (Amazon=0x23, Necromancer=0x28, Sorceress=0x1e, Paladin=0x14, Barbarian=0x19, Druid=10) and rolls Baal's internal LCG seed against the weight. Returns the last player that passes the weighted roll, or NULL if none qualify.
@@ -4948,9 +4948,9 @@ void __fastcall ThinkSkeletonMage(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
 // 1.14d mac: 00299531
 void __fastcall FetishShamanAiClearInfernoState(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->ptAi;
-    BOOL currentInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL currentInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (currentInfernoState) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     }
 
     AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->ptAi, pMonsterAiGeneral->nFunctionId);
@@ -5020,7 +5020,7 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
       nSkillLevel = 1;
     }
     if (pMonStats->aSkill[0] >= 0 && nDistance < nSkillLevel) {
-      eInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+      eInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
       if (!eInfernoState) {
         D2MonsterAiCmdStrc aiCmdArgs;
         aiCmdArgs.nCmdArg[0] = 1;
@@ -5034,9 +5034,9 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
       }
     }
 
-    eInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    eInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (eInfernoState) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 0);
     }
 
     sSummonScan.pNearestCorpse = 0;
@@ -5313,7 +5313,7 @@ void __fastcall ThinkFingerMage(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTarget, 0, 0);
         return;
       }
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_fingermagecurse)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_FINGERMAGECURSE)) {
         CommandWalkToUnit(pGame, pUnit, pTarget, 0);
         return;
       }
@@ -5794,7 +5794,7 @@ void __fastcall ThinkQuillMother(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     PlanNextAiMove(pGame, pUnit, pMonStats->aip[3][pGame->nDifficulty]);
 }
 
-// AI tick function for Evil Hole / Uber-portal spawner monsters. In Neutral mode closes with the target or casts skill 10. In Cast mode casts skill 0xb. In Throw mode (the spawn phase): on each spawn interval reads D2MonStatsTxt timing fields (difficulty-scaled), calls GetSpawnParameters, finds a nearby room, spawns a monster flagged NOXP|NOTC, and for class 0x2c7 (Uber portal) additionally sets STATE_uberminion and overlay 0xca. nArgs[0] = next spawn tick, nArgs[1] = remaining spawn count.
+// AI tick function for Evil Hole / Uber-portal spawner monsters. In Neutral mode closes with the target or casts skill 10. In Cast mode casts skill 0xb. In Throw mode (the spawn phase): on each spawn interval reads D2MonStatsTxt timing fields (difficulty-scaled), calls GetSpawnParameters, finds a nearby room, spawns a monster flagged NOXP|NOTC, and for class 0x2c7 (Uber portal) additionally sets UNIT_STATE_UBERMINION and overlay 0xca. nArgs[0] = next spawn tick, nArgs[1] = remaining spawn count.
 // 1.14d mac: 0029b81d
 void __fastcall ThinkEvilHole(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     int32_t nDistance = pAiParam->nDistanceToTarget;
@@ -5844,7 +5844,7 @@ void __fastcall ThinkEvilHole(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
             pAiGeneral->nArgs[1]--;
             pSpawnedUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
             if (pUnit && UnitGetClass(pUnit) == 0x2c7) {
-              D2Common::DATATBLS::ItemStats::SetState(pSpawnedUnit, STATE_uberminion, 1);
+              D2Common::DATATBLS::ItemStats::SetState(pSpawnedUnit, UNIT_STATE_UBERMINION, 1);
               D2Common::Units::SetOverlay(pSpawnedUnit, 0xca, 0);
             }
           }

@@ -72,7 +72,7 @@ TEST_CASE("items4: the stamina shrine's expiry fills stamina to its maximum") {
     REQUIRE(nMax > 256);
     StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, 256, 0);
     // 0x00583a40: DefaultExpireFunc, then SetUnitStat(stamina, GetMaxStaminaFromUnit).
-    OMode::ShrineOnStaminaExpire(pUnit, STATE_stamina, nullptr);
+    OMode::ShrineOnStaminaExpire(pUnit, UNIT_STATE_STAMINA, nullptr);
     CHECK(Base(pUnit, UNITSTAT_stamina) == nMax);
 }
 

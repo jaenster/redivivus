@@ -24,7 +24,7 @@ void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
 }
 
 bool Broken(UNIT * pItem) {
-    return CItems::CheckItemFlag(pItem, ITEMFLAG_BROKEN, __LINE__, (char *)__FILE__) != 0;
+    return CItems::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, __LINE__, (char *)__FILE__) != 0;
 }
 
 // The shared game as a classic game for the scope's lifetime: no expansion, item format 0.
@@ -72,7 +72,7 @@ TEST_CASE("d2game items3: armour wears at 10 in 100 hits, weapons at 4, from the
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pAxe != nullptr);
     UNIT * pCap = d2game_items::NewItem("cap");
     REQUIRE(pCap != nullptr);
@@ -133,7 +133,7 @@ TEST_CASE("d2game items3: a throwing weapon at its last point gives up one of it
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
     // The amazon's starting javelins (CharStats.txt), throwable and stackable, in the right hand.
-    UNIT * pJav = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pJav = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pJav != nullptr);
     REQUIRE(CItems::GetTxtItemTypesThrowable(pJav));
     REQUIRE(CItems::IsStackable(pJav));
@@ -173,7 +173,7 @@ TEST_CASE("d2game items3: a normal charm is given a magic affix") {
             CAPTURE(nSeed);
             UNIT * pCharm = Make(szCode, QUALITY_NORMAL, nSeed);
             REQUIRE(pCharm != nullptr);
-            CHECK(CItems::ITEMSIsA(pCharm, ITEMTYPE_Charm));
+            CHECK(CItems::ITEMSIsA(pCharm, ITEMTYPE_CHARM));
             CHECK((CItems::GetMagicPrefix(pCharm, 0) != 0 || CItems::GetMagicSuffix(pCharm, 0) != 0));
             d2game_items::FreeItem(pCharm);
         }

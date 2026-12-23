@@ -76,11 +76,11 @@ struct Hands {
 // with the state and the modifierlist skill and level, attached, and the state bit set.
 void GiveHolyShield(UNIT * pUnit, int nLevel) {
     D2StatListExStrc * pList = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_PLAYER, 1);
-    SE::SetState(pList, STATE_holyshield);
+    SE::SetState(pList, UNIT_STATE_HOLYSHIELD);
     SE::SetStatValue(pList, UNITSTAT_modifierlist_skill, SKILL_HolyShield, 0);
     SE::SetStatValue(pList, UNITSTAT_modifierlist_level, nLevel, 0);
     SE::AttachStatListToUnit(pUnit, pList, 1);
-    IS::SetState(pUnit, STATE_holyshield, 1);
+    IS::SetState(pUnit, UNIT_STATE_HOLYSHIELD, 1);
 }
 
 void SetMode(UNIT * pUnit, int nMode) {

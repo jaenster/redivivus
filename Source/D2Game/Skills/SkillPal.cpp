@@ -195,9 +195,9 @@ BOOL __fastcall SrvDoFuncSmite(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
 
       int nMinDamage = (uint32_t)pItemsTxt->nMinDam << 8;
       int nMaxDamage = (uint32_t)pItemsTxt->nMaxDam << 8;
-      bCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_holyshield);
+      bCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_HOLYSHIELD);
       if (bCheck) {
-        pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_holyshield);
+        pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_HOLYSHIELD);
         if (pStatList) {
           eShieldSkill = D2Common::Stats::StatsEx::GetSkillId(pStatList);
           nSkillLevel = D2Common::Stats::StatsEx::GetSkillLevel(pStatList);
@@ -233,9 +233,9 @@ BOOL __fastcall SrvDoFuncSmite(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
 // 1.14d mac: 00276505
 void __fastcall OnAuraExpire(::UNIT * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
-    BOOL eNoManaRegenState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_nomanaregen);
+    BOOL eNoManaRegenState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_NOMANAREGEN);
     if (eNoManaRegenState) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 0);
     }
 
     SkillsServer::ApplyAllPassiveStates(pUnit);
@@ -245,8 +245,8 @@ void __fastcall OnAuraExpire(::UNIT * pUnit, eD2States eState, D2StatListExStrc 
 // Paladin skill helper: reduces the remaining duration of active poison and curse states on pUnit by nPercent percent (via D2ApplyPercent). Iterates all states flagged as curse states (pAllStatesDataTblFlag0x0B) and adjusts each statlist timeout; reschedules the expiry event for each shortened state. Returns non-zero if at least one state was shortened.
 BOOL __stdcall ReducePoisonAndCurseDuration(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nPercent) {
     BOOL bReduced = 0;
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_poison)) {
-      D2StatListExStrc* pPoisonStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_poison);
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_POISON)) {
+      D2StatListExStrc* pPoisonStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_POISON);
       if (pPoisonStatList) {
         const int nGameFrame = pGame->dwGameFrame;
         const int nRemaining = D2Common::Stats::StatsEx::GetFullListPtr(pPoisonStatList) - nGameFrame;
@@ -387,7 +387,7 @@ int __fastcall ApplyAuraStateToTarget(D2SkillCallbackContextStrc * pContext, ::U
     return 1;
 }
 
-// Server skill DoFunc #65 (Paladin Prayer-family healing/regen auras): per-interval aura tick for pUnit. Validates eSkill, computes mana cost and the next per-delay interval, gathers the skill's aurastat/aurastatcalc list and (when mana permits) its passivestat/passivecalc list into a target statlist, applies the area effect to valid targets via ApplyAreaEffect filtered by SKILLPAL_IsHolyBoltValidTarget, and for players deducts mana / toggles STATE_nomanaregen. Returns 1. Note: the decompile shows pAuraStatList/nManaRemaining read before assignment (decompiler artifact / possible stack-slot aliasing) — behavior around the passive-stat branch is uncertain from pseudocode alone.
+// Server skill DoFunc #65 (Paladin Prayer-family healing/regen auras): per-interval aura tick for pUnit. Validates eSkill, computes mana cost and the next per-delay interval, gathers the skill's aurastat/aurastatcalc list and (when mana permits) its passivestat/passivecalc list into a target statlist, applies the area effect to valid targets via ApplyAreaEffect filtered by SKILLPAL_IsHolyBoltValidTarget, and for players deducts mana / toggles UNIT_STATE_NOMANAREGEN. Returns 1. Note: the decompile shows pAuraStatList/nManaRemaining read before assignment (decompiler artifact / possible stack-slot aliasing) — behavior around the passive-stat branch is uncertain from pseudocode alone.
 // 1.14d mac: 00272a9e
 BOOL __fastcall SrvDoFuncPrayer(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillAuraArgStrc sAuraArg;
@@ -444,10 +444,10 @@ BOOL __fastcall SrvDoFuncPrayer(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
     SkillsServer::ApplyAreaEffect(pGame, pUnit, 0, 0, nRange, pSkillTxt->aurafilter, (PFN_AreaEffectCallback)ApplyAuraStateToTarget, &sAuraArg, 1, ".\\SKILLS\\SkilPal.cpp", 0x1f6);
     if (nManaCost > 0 && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       if (sAuraArg.nAppliedCount > 0) {
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 1);
         SkillsServer::DeductManaCost(pUnit, nManaCost);
       } else {
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 0);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 0);
       }
     }
 
@@ -598,10 +598,10 @@ BOOL __fastcall SrvDoFuncConviction(::SGAMEDATA * pGame, ::UNIT * pCaster, eD2Sk
         return 1;
       }
       if (nAuraTargetStateId.nAppliedCount > 0) {
-        D2Common::DATATBLS::ItemStats::SetState(pCaster, STATE_nomanaregen, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pCaster, UNIT_STATE_NOMANAREGEN, 1);
         SkillsServer::DeductManaCost(pCaster, nManaCost);
       } else {
-        D2Common::DATATBLS::ItemStats::SetState(pCaster, STATE_nomanaregen, 0);
+        D2Common::DATATBLS::ItemStats::SetState(pCaster, UNIT_STATE_NOMANAREGEN, 0);
       }
       return 1;
     }
@@ -610,7 +610,7 @@ BOOL __fastcall SrvDoFuncConviction(::SGAMEDATA * pGame, ::UNIT * pCaster, eD2Sk
 }
 
 using ::D2Common::Units::GetGUIDInline;
-// Server start-func 31 for a Paladin charge-style movement skill. Validates the skill row and the unit's current skill/static path. If a target is in melee range it just force-attacks (players) or switches the monster into its attack anim and dispatches a monster AI lifecycle transition. Otherwise it stores the target's unit type/GUID into skill Param1/Param2 (or 6/0 when none), computes a charge velocity from the unit's RunVelocity (CharStats) or monster Run (MonStats) scaled by the velocity-percent stat and the skill's mana-cost multiplier, writes it onto the dynamic path, calculates the path, sets skill flags 0x1001 and applies STATE_skill_move. Returns TRUE.
+// Server start-func 31 for a Paladin charge-style movement skill. Validates the skill row and the unit's current skill/static path. If a target is in melee range it just force-attacks (players) or switches the monster into its attack anim and dispatches a monster AI lifecycle transition. Otherwise it stores the target's unit type/GUID into skill Param1/Param2 (or 6/0 when none), computes a charge velocity from the unit's RunVelocity (CharStats) or monster Run (MonStats) scaled by the velocity-percent stat and the skill's mana-cost multiplier, writes it onto the dynamic path, calculates the path, sets skill flags 0x1001 and applies UNIT_STATE_SKILL_MOVE. Returns TRUE.
 // 1.14d mac: 00273930
 BOOL __fastcall SrvStFuncCharge(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -651,7 +651,7 @@ BOOL __fastcall SrvStFuncCharge(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
         return Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
       }
 
-      if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_uninterruptable)) {
+      if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_UNINTERRUPTABLE)) {
         D2Common::Skills::SetParam1(pSkill, GetTypeInline(pTarget));
         D2Common::Skills::SetParam2(pSkill, GetGUIDInline(pTarget));
       } else {
@@ -692,7 +692,7 @@ BOOL __fastcall SrvStFuncCharge(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
     D2Common::PATH::DynamicPath::SetVelocities(pDynPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nBaseVel, D2Common::Skills::GetManaCostMultiplier(eSkill) + nVelocityPct, 100), ".\\SKILLS\\SkilPal.cpp", 0x330);
     D2Common::PATH::DynamicPath::CalcPath(pDynPath, pUnit, 0);
     D2Common::Skills::SetFlags(pSkill, 0x1001);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_skill_move, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SKILL_MOVE, 1);
     return 1;
 }
 
@@ -1046,7 +1046,7 @@ void __fastcall OnConversionExpire(::UNIT * pUnit, eD2States eState, D2StatListE
     UNIT::SUnit::SetAlignment(pUnit, '\0', 1);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     GAME::Targets::MonsterFreeUnitNodes(pGame, pUnit);
-    D2StatListExStrc* pConvSaveStats = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_conversion_save);
+    D2StatListExStrc* pConvSaveStats = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_CONVERSION_SAVE);
     if (!pConvSaveStats) {
       return;
     }
@@ -1100,7 +1100,7 @@ static BOOL __stdcall sCanConvertTarget(::UNIT * pUnit, int32_t nSkillLvl, int32
     return 1;
 }
 
-// Server-side skill DoFunc 79 (Paladin Conversion). Attempts to convert the caster's current target into a temporary ally. Resolves the target (GetTargetEx) and, if a combat-queue entry exists, checks sCanConvertTarget. On success: applies/refreshes the auratargetstate state-list on the target with a duration from D2GetSkillCalc(auralencalc) and an OnConversionExpire expire-function, sets a frame-12 event, frees the monster's own minions, sets the target's alignment to friendly (2), reparents it as the caster's unit-node, clears the caster's target, and strips flag-8 stat-lists. If the target's level exceeds the caster's, saves a STATE_conversion_save stat-list (conversion_level/conversion_maxhp) and rescales the target's level/HP/maxHP down to the caster via D2ApplyPercent. Returns 1 on conversion (or on plain combat-queue processing when state invalid), 0 on failure. Side effect: sets UNITFLAG_SKSRVDOFUNC on caster.
+// Server-side skill DoFunc 79 (Paladin Conversion). Attempts to convert the caster's current target into a temporary ally. Resolves the target (GetTargetEx) and, if a combat-queue entry exists, checks sCanConvertTarget. On success: applies/refreshes the auratargetstate state-list on the target with a duration from D2GetSkillCalc(auralencalc) and an OnConversionExpire expire-function, sets a frame-12 event, frees the monster's own minions, sets the target's alignment to friendly (2), reparents it as the caster's unit-node, clears the caster's target, and strips flag-8 stat-lists. If the target's level exceeds the caster's, saves a UNIT_STATE_CONVERSION_SAVE stat-list (conversion_level/conversion_maxhp) and rescales the target's level/HP/maxHP down to the caster via D2ApplyPercent. Returns 1 on conversion (or on plain combat-queue processing when state invalid), 0 on failure. Side effect: sets UNITFLAG_SKSRVDOFUNC on caster.
 // 1.14d mac: 00274f1e
 BOOL __fastcall SrvDoFuncConversion(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
@@ -1167,12 +1167,12 @@ ProcessCombatQueue:
 
     const int nTargetLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_level, 0);
     const int nUnitLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
-    if (nTargetLevel && nUnitLevel < nTargetLevel && !D2Common::Stats::StatsEx::GetStatsByState(pTarget, STATE_conversion_save)) {
+    if (nTargetLevel && nUnitLevel < nTargetLevel && !D2Common::Stats::StatsEx::GetStatsByState(pTarget, UNIT_STATE_CONVERSION_SAVE)) {
       const int32_t nTargetGUID = UnitGetId(pTarget);
       const UNIT_TYPE eTargetType = UnitGetType(pTarget);
       D2StatListExStrc* pSaveStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, eTargetType, nTargetGUID);
       if (pSaveStatList) {
-        D2Common::Stats::StatsEx::SetState(pSaveStatList, STATE_conversion_save);
+        D2Common::Stats::StatsEx::SetState(pSaveStatList, UNIT_STATE_CONVERSION_SAVE);
         D2Common::Stats::StatsEx::AttachStatListToUnit(pTarget, pSaveStatList, 1);
         const int nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0) >> 8;
         const int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pTarget) >> 8;
@@ -1252,13 +1252,13 @@ void __fastcall OnFreezeExpire(::UNIT * pUnit, eD2States eState, uint32_t dwUnus
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
     bIsModeZeroDead = UnitIsDead(pUnit);
     if (!bIsModeZeroDead) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_shatter, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SHATTER, 0);
     }
 
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\SKILLS\\SkilPal.cpp", 0x616);
 }
 
-// Per-target hit callback. Skips monsters already cold-affected for the current difficulty, copies damage params from the arg struct into a D2DamageStrc, optionally applies an aura state, then applies damage + hit calculation. Advances the unit RNG and sets/clears STATE_shatter on a 20% roll. Returns 1 when processed, 0 if skipped.
+// Per-target hit callback. Skips monsters already cold-affected for the current difficulty, copies damage params from the arg struct into a D2DamageStrc, optionally applies an aura state, then applies damage + hit calculation. Advances the unit RNG and sets/clears UNIT_STATE_SHATTER on a 20% roll. Returns 1 when processed, 0 if skipped.
 // 1.14d mac: 00275d19
 uint32_t __fastcall HitTargetApplyDamageAndShatter(D2SkillCallbackContextStrc * pContext, ::UNIT * pUnit) {
     ::SGAMEDATA* pGame = pContext->pGame;
@@ -1303,15 +1303,15 @@ uint32_t __fastcall HitTargetApplyDamageAndShatter(D2SkillCallbackContextStrc * 
 
     uint32_t sSeed = D2_SeedRoll(&pUnit->sSeed);
     if ((int)(sSeed % 100) < 0x14) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_shatter, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SHATTER, 1);
     } else {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_shatter, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SHATTER, 0);
     }
 
     return 1;
 }
 
-// Server-side skill DoFunc 081 (Paladin Holy Freeze aura). Validates the skill id and its aurastate, computes mana cost, builds a self-aura stat block (aurastate + passive stat/calc pairs) and applies it via InvokeCallbackNoTarget. When not in town it builds a target-aura stat/damage block from auratargetstate/aurastat/auratargetcalc plus skill HitClass/HitFlags, then ApplyAreaEffect spreads the chilling aura over aurarangecalc range. Deducts mana and toggles STATE_nomanaregen for player casters. Returns TRUE on success, FALSE if the skill record is invalid.
+// Server-side skill DoFunc 081 (Paladin Holy Freeze aura). Validates the skill id and its aurastate, computes mana cost, builds a self-aura stat block (aurastate + passive stat/calc pairs) and applies it via InvokeCallbackNoTarget. When not in town it builds a target-aura stat/damage block from auratargetstate/aurastat/auratargetcalc plus skill HitClass/HitFlags, then ApplyAreaEffect spreads the chilling aura over aurarangecalc range. Deducts mana and toggles UNIT_STATE_NOMANAREGEN for player casters. Returns TRUE on success, FALSE if the skill record is invalid.
 // 1.14d mac: 00275889
 BOOL __fastcall SrvDoFuncHolyFreeze(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
@@ -1375,10 +1375,10 @@ BOOL __fastcall SrvDoFuncHolyFreeze(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
       SkillsServer::ApplyAreaEffect(pGame, pUnit, 0, 0, nRange, pSkillTxt->aurafilter, HitTargetApplyDamageAndShatter, &sAuraTargetArg, 0, ".\\SKILLS\\SkilPal.cpp", 0x6ba);
       if (nManaCost > 0 && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
         if (sAuraTargetArg.nAppliedCount > 0) {
-          D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 1);
+          D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 1);
           SkillsServer::DeductManaCost(pUnit, nManaCost);
         } else {
-          D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 0);
+          D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 0);
         }
       }
 
@@ -1390,7 +1390,7 @@ BOOL __fastcall SrvDoFuncHolyFreeze(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
 
 using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
-// Redemption effect on one corpse. Checks pCorpse is a selectable corpse, optionally rolls a chance check against calc[0], then heals pUnit by calc[1] life and calc[2] mana (both capped to txt max), sets STATE_redeemed on the corpse, and clears its CANBEATTACKED/TARGETABLE flags. Returns 1 if redemption was applied.
+// Redemption effect on one corpse. Checks pCorpse is a selectable corpse, optionally rolls a chance check against calc[0], then heals pUnit by calc[1] life and calc[2] mana (both capped to txt max), sets UNIT_STATE_REDEEMED on the corpse, and clears its CANBEATTACKED/TARGETABLE flags. Returns 1 if redemption was applied.
 // Called from RedemptionHitNoMana/WithMana and AuraCallbackRedemption.
 inline BOOL __fastcall ApplyRedemptionEffect(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pCorpse, eD2Skills eSkill, int32_t nSkillLvl, int32_t bSkipChanceRoll) {
     D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
@@ -1425,12 +1425,12 @@ inline BOOL __fastcall ApplyRedemptionEffect(::SGAMEDATA * pGame, ::UNIT * pUnit
     }
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nNewMana, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pCorpse, STATE_redeemed, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pCorpse, UNIT_STATE_REDEEMED, 1);
     pCorpse->eUnitFlags &= ~(UNITFLAG_TARGETABLE | UNITFLAG_CANBEATTACKED);
     return 1;
 }
 
-// Redemption skill unit-iterator callback. For each pUnit corpse: checks it is a selectable corpse, rolls a chance against calc[0] using the caster's seed; on success heals the caster by calc[1] life and calc[2] mana (capped to txt max), sets STATE_redeemed on the corpse, clears its CANBEATTACKED/TARGETABLE flags, and increments the redemption counter in the callback args. Returns 1 if redeemed.
+// Redemption skill unit-iterator callback. For each pUnit corpse: checks it is a selectable corpse, rolls a chance against calc[0] using the caster's seed; on success heals the caster by calc[1] life and calc[2] mana (capped to txt max), sets UNIT_STATE_REDEEMED on the corpse, clears its CANBEATTACKED/TARGETABLE flags, and increments the redemption counter in the callback args. Returns 1 if redeemed.
 // Only reference: pushed in SrvDoFuncRedemption (0x005d100e).
 // 1.14d mac: 00276341
 uint32_t __fastcall AuraCallbackRedemption(D2SkillCallbackContextStrc * pContext, ::UNIT * pUnit) {
@@ -1501,10 +1501,10 @@ BOOL __fastcall SrvDoFuncRedemption(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
     if (nManaCost > 0) {
       if (pUnit && D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
         if (sRedemptionArgs.nHitCount > 0) {
-          D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 1);
+          D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 1);
           SkillsServer::DeductManaCost(pUnit, nManaCost);
         } else {
-          D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 0);
+          D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 0);
         }
       }
     }

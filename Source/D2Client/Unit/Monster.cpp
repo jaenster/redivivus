@@ -1223,7 +1223,7 @@ static void sProcessSkillAnimation(::UNIT * pUnit) {
 
           case 0x98: {
             D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(D2Common::Units::GetClassIdInline(pUnit));
-            if (pMonStats2 && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
+            if (pMonStats2 && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
               int nCurrentFrame = pUnit->nGfxCurrentFrame >> 8;
               if (nCurrentFrame >= pMonStats2->byInfernoAnim) {
                 SKILLS::Skills::CltSetSkillFromCurrent(pUnit);
@@ -1470,7 +1470,7 @@ static void sSpawnDeathEffectMissiles(::UNIT * pUnit) {
       return;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uberminion) && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UBERMINION) && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_FREEZE)) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x2020;
       sSkillArg.pOwner = pUnit;
@@ -2223,7 +2223,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
           }
         }
 
-        if (!GetNameModifierStringId(pUnit, 1) && Path::SetTargetAndCalc(pUnit, pParams->nSkillId, pParams->nItemId) && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_attached) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), 2)) {
+        if (!GetNameModifierStringId(pUnit, 1) && Path::SetTargetAndCalc(pUnit, pParams->nSkillId, pParams->nItemId) && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_ATTACHED) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), 2)) {
           UnitMode::SetAnimMode(pUnit, eD2MonsterAnimMode_ns::Walk);
         } else {
           sResetToNeutralFacingTarget(pUnit);
@@ -2509,7 +2509,7 @@ void __fastcall UpdateUnitNameplate(::UNIT * pDynamicPath) {
     }
 
     BOOL bIsCritter;
-    bIsCritter = D2Common::DATATBLS::ItemStats::StatsGetState(pDynamicPath, STATE_freeze);
+    bIsCritter = D2Common::DATATBLS::ItemStats::StatsGetState(pDynamicPath, UNIT_STATE_FREEZE);
     if (bIsCritter) {
       int nAnimMode;
       nAnimMode = CUnit::IsActive(pDynamicPath);

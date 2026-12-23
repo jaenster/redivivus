@@ -880,7 +880,7 @@ eD2ServerIncomingStatus __fastcall ReceiveCheckRangeThenRightSkillOnEntity(::SGA
 eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntityEx3(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdRPathSkillIDShiftStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x12 - Cancel Channeled Skill (1 byte)
 // [op:1]
-// Clears STATE_inferno to stop channeled skills.
+// Clears UNIT_STATE_INFERNO to stop channeled skills.
 eD2ServerIncomingStatus __fastcall ReceiveCancelChanneledSkill(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdStopChannelSkillStrc * pPacket, uint32_t nSize);
 // C->S 0x14 Overhead Chat (variable size)
 // [op:1][??:1][langCode:1][msg:str][sender:str]
@@ -916,7 +916,7 @@ eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntity(::SGAMEDATA * pGame
 // [op:1][unitType:u32][GUID:u32][bSetting:BOOL]
 // Prevents self-interaction on player units.
 eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntityEx(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdOperateItemStrc * pPacket, uint32_t nSize);
-// C2S packet 0x17 handler (5 bytes): [opcode:1][itemGUID:u32]. Drops item from cursor to ground. Validates item is on cursor via IsItemOnCursor, checks player is not in active trade, then calls DropItemFromPlayer which finds a collision-free tile near the player and spawns the item. Special handling for Horadric Cube (clears cube contents) and socketed items (sets ITEMFLAG_RELOAD).
+// C2S packet 0x17 handler (5 bytes): [opcode:1][itemGUID:u32]. Drops item from cursor to ground. Validates item is on cursor via IsItemOnCursor, checks player is not in active trade, then calls DropItemFromPlayer which finds a collision-free tile near the player and spawns the item. Special handling for Horadric Cube (clears cube contents) and socketed items (sets ITEM_FLAG_RECREATE).
 eD2ServerIncomingStatus __fastcall ReceiveDropItem(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdDropItemGroundStrc * pPacket, uint32_t nSize);
 // C->S 0x18 Item to Inventory (17 bytes)
 // [op:1][itemGUID:u32][x:u32][y:u32][bufferId:u32]
@@ -1029,7 +1029,7 @@ eD2ServerIncomingStatus __fastcall ReceiveQuestItemPickup(::SGAMEDATA * pGame, s
 // C->S 0x3F Play Emote (3B). Packet: [op:1][emoteId:u16]. Values 0x19-0x20 only. Blocked if unit has flag bit 10.
 eD2ServerIncomingStatus __fastcall ReceivePlayEmote(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdPlaySoundStrc * pPacket, uint32_t nSize);
 eD2ServerIncomingStatus __fastcall ReceiveRefreshQuestData(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdRequestQuestStatusStrc * pPacket, uint32_t nSize);
-// Server-side handler for client packet 0x41 (Resurrect). Validates packet size=1 and that the player unit is in Dead mode. Restores HP/mana/stamina to txt-table max, sets UNITFLAG_TARGETABLE, briefly toggles STATE_uninterruptable, warps the player to the act town (InitLevel + PlrModesMoveToLocation), and reselects their left/right skills. Disconnects flagged clients (file-flag 4). Returns SERVERSTATUS_OK.
+// Server-side handler for client packet 0x41 (Resurrect). Validates packet size=1 and that the player unit is in Dead mode. Restores HP/mana/stamina to txt-table max, sets UNITFLAG_TARGETABLE, briefly toggles UNIT_STATE_UNINTERRUPTABLE, warps the player to the act town (InitLevel + PlrModesMoveToLocation), and reselects their left/right skills. Disconnects flagged clients (file-flag 4). Returns SERVERSTATUS_OK.
 // @sourcefile .\PLAYER\PlrMsg.cpp
 eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdRestartStrc * pPacket, uint32_t nSize);
 // C->S 0x5D party-screen toggle (7B): [op:1][action:1][on/off:1][playerGUID:4]. Rejected when IsNoCubeRecipes is set; action > 10 is bad data. Dispatches through PartyScreenDispatchAction with the on/off byte (loot, mute, squelch, hostile).
@@ -1067,7 +1067,7 @@ eD2ServerIncomingStatus __fastcall ReceiveMarkQuestDone(::SGAMEDATA * pGame, str
 // C->S 0x59 Command NPC (17 bytes): [op:1][unitType:u32][unitGUID:u32][x:u32][y:u32]. Finds target unit within distance 0x32, verifies it is an interactable NPC (MonStats interact+npc flags), clears its path, fires AITHINK event, schedules next AI tick at gameFrame+1, and sets AI args 1/2/3 to 0x28/Y/X to direct the NPC toward the requested coordinates.
 eD2ServerIncomingStatus __fastcall ReceiveCommandNPC(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdMoveNPCStrc * pPacket, uint32_t nSize);
 void __fastcall PlrModesStatExpireCallbackClearState(struct UNIT * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
-// Client-to-server position sync correction. When client detects desync with server position, sends [x:u16, y:u16]. Distance 15-45: validates walkable path then relocates instantly via RelocateUnit. Distance 5-14 or 46+: falls through to normal walk/run. Distance 0-4: rejected. On BNet, rate-limited: 5+ sync warps in 90 seconds triggers randomized lockout (50% 60s, 25% 2min, 25% 3min) via STATE_sync_warped.
+// Client-to-server position sync correction. When client detects desync with server position, sends [x:u16, y:u16]. Distance 15-45: validates walkable path then relocates instantly via RelocateUnit. Distance 5-14 or 46+: falls through to normal walk/run. Distance 0-4: rejected. On BNet, rate-limited: 5+ sync warps in 90 seconds triggers randomized lockout (50% 60s, 25% 2min, 25% 3min) via UNIT_STATE_SYNC_WARPED.
 // @sourcefile .\PLAYER\PlrMsg.cpp
 eD2ServerIncomingStatus __fastcall ReceiveSyncPosition(::SGAMEDATA * pGame, struct UNIT * pUnit, char * pPacket, uint32_t nSize);
 eD2ServerIncomingStatus __fastcall ReceiveWeaponSwap(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CCmdWeaponSwapStrc * pPacket, uint32_t nSize);

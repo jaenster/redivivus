@@ -65,7 +65,7 @@ uint32_t Code(const char * sz) {
 // the storage field is the number of socket records that follow.
 std::vector<uint8_t> OldRecord(const char * szCode, int nMode, int nStorage, int nX, int nY, int nPage) {
     Bits b;
-    b.Put(ITEMFLAG_100000 | ITEMFLAG_IDENTIFIED, 32).Put(0x60, 10).Put(Code(szCode), 32).Put(0, 5).Put((uint32_t)nStorage, 3).Put(12, 12);
+    b.Put(ITEM_FLAG_100000 | ITEM_FLAG_IDENTIFIED, 32).Put(0x60, 10).Put(Code(szCode), 32).Put(0, 5).Put((uint32_t)nStorage, 3).Put(12, 12);
     b.Put((uint32_t)nMode, 3).Put(QUALITY_NORMAL, 4).Put(1, 20).Put(20, 8).Put(20, 8).Put((uint32_t)nX, 5).Put((uint32_t)nY, 3).Put(0, 10);
     b.Put(0x1111, 32).Put(0x2222, 32).Put((uint32_t)nPage, 8);
     std::vector<uint8_t> a = {'J', 'M'};
@@ -119,7 +119,7 @@ TEST_CASE("msg4: the page-handler item list restores grid, body and socket items
         It::SetStat(pUnit, UNITSTAT_level, 30);
         UNIT * pRing = It::GiveItem(pUnit, "rin", 5, 2, false, QUALITY_MAGIC);
         REQUIRE(pRing != nullptr);
-        UNIT * pCap = It::WearItem(pUnit, "cap", BODYLOC_HEAD);
+        UNIT * pCap = It::WearItem(pUnit, "cap", INVBODYLOC_HEAD);
         REQUIRE(pCap != nullptr);
         UNIT * pSword = It::GiveItem(pUnit, "lsd", 7, 0);
         REQUIRE(pSword != nullptr);
@@ -158,7 +158,7 @@ TEST_CASE("msg4: the page-handler item list restores grid, body and socket items
     // Every record is read whether or not its item was kept.
     CHECK(nConsumed == aList.size());
     CHECK(At(pUnit, It::ClassIdOf("rin"), INVPAGE_INVENTORY, 5, 2) != nullptr);
-    UNIT * pHead = It::Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_HEAD);
+    UNIT * pHead = It::Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_HEAD);
     REQUIRE(pHead != nullptr);
     CHECK(pHead->nClassId == It::ClassIdOf("cap"));
     // The second cap found its body location taken: refused (0xd) and freed, so one cap only.

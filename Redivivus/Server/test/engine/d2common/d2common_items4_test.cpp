@@ -43,7 +43,7 @@ void Stat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) 
 
 // A stat in the item's affix list (state none, flag 0x40), where the price and charge code look.
 void Mod(UNIT * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
-    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, STATE_none, 0x40);
+    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, UNIT_STATE_NONE, 0x40);
     if (!p) {
         p = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0x40, 0, UNIT_ITEM, 1);
         SE::AttachStatListToUnit(pItem, p, 1);
@@ -292,7 +292,7 @@ TEST_CASE("d2common: a gem in the first socket tints a normal item") {
     UNIT * pAxe = D2cNewItemOfCode("hax");
     Stat(pAxe, UNITSTAT_item_numsockets, 2);
     char cColour = 0;
-    D2cItemFlag(pAxe, ITEMFLAG_SOCKETED);
+    D2cItemFlag(pAxe, ITEM_FLAG_SOCKETED);
     CHECK(CItems::GetItemColor(nullptr, pAxe, &cColour, 0) == nullptr);   // empty sockets
     UNIT * pRuby = D2cNewItemOfCode("gcr");      // misc.txt Chipped Ruby
     D2GemsTxt * pGem = ItemTbls::GemsGetLine(D2cItemTxt("gcr")->dwGemOffset);
@@ -304,14 +304,14 @@ TEST_CASE("d2common: a gem in the first socket tints a normal item") {
     CHECK(cColour == ColourCode(pAxeTxt->bTransform, nGemColour));
     CHECK(CItems::GetItemColor(nullptr, pAxe, &cColour, 1) ==
           D2CMP::Pallete::PaletteGetItemPalette(pAxeTxt->bInvTrans, nGemColour));
-    D2cItemFlag(pAxe, ITEMFLAG_SOCKETED, false);    // the flag gates it
+    D2cItemFlag(pAxe, ITEM_FLAG_SOCKETED, false);    // the flag gates it
     CHECK(CItems::GetItemColor(nullptr, pAxe, &cColour, 0) == nullptr);
     D2cFreeItem(pRuby);
     D2cFreeItem(pAxe);
 
     UNIT * pSword = D2cNewItemOfCode("hax");
     Stat(pSword, UNITSTAT_item_numsockets, 1);
-    D2cItemFlag(pSword, ITEMFLAG_SOCKETED);
+    D2cItemFlag(pSword, ITEM_FLAG_SOCKETED);
     UNIT * pRune = D2cNewItemOfCode("r01");
     Socket(pSword, pRune);
     CHECK(CItems::GetItemColor(nullptr, pSword, &cColour, 0) == nullptr);
@@ -324,7 +324,7 @@ TEST_CASE("d2common: an owner's state with an item transform overrides the item 
     // The states listed in the states/item-type table whose states.txt itemtype the item is: the
     // item takes the state's itemtrans row in its transform palette.
     UNIT * pAxe = D2cNewItemOfCode("hax");
-    eD2States eState = STATE_none;
+    eD2States eState = UNIT_STATE_NONE;
     int nTrans = -1;
     for (int i = 0; i < D2cTables()->nStatesItemTypesDataTblSize; ++i) {
         const eD2States e = (eD2States)D2cTables()->pStatesItemTypesDataTbl[i];
@@ -493,7 +493,7 @@ TEST_CASE("d2common: an ear sells by its level and a body part by its monster's 
     Quests q;
     UNIT * pPlayer = NewPlayer(0, 10, 10, 10);
     UNIT * pEar = D2cNewItemOfCode("ear");
-    D2cItemFlag(pEar, ITEMFLAG_BODYPART);
+    D2cItemFlag(pEar, ITEM_FLAG_BODYPART);
     CItems::SetItemDataEarLevel(pEar, 30);
     const int nEarBase = 30 * D2cItemTxt("ear")->dwCost;
     REQUIRE(nEarBase <= 0xffff);
@@ -555,7 +555,7 @@ TEST_CASE("d2common: class items, socketed items and staff mods change an npc pr
     // Magic and unidentified: no staff mods (they count only once a magic item is identified).
     CItems::SetItemQuality(pWand, QUALITY_MAGIC);
     CHECK(Price(pPlayer, pWand, kTypeSell, q) == Mul1024(pNpc->sellMult, nWandCost));
-    D2cItemFlag(pWand, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pWand, ITEM_FLAG_IDENTIFIED);
     CHECK(Price(pPlayer, pWand, kTypeSell, q) > NpcMul(pNpc->sellMult, nWandBase));   // + stat costs
     D2cFreeItem(pWand);
     D2cFreeUnit(pPlayer);
@@ -567,7 +567,7 @@ TEST_CASE("d2common: an ethereal item at no durability is worth 1 to the npc") {
     Quests q;
     UNIT * pPlayer = NewPlayer(0, 10, 10, 10);
     UNIT * pAxe = D2cNewItemOfCode("hax");
-    D2cItemFlag(pAxe, ITEMFLAG_ETHEREAL);
+    D2cItemFlag(pAxe, ITEM_FLAG_ETHEREAL);
     Stat(pAxe, UNITSTAT_maxdurability, 28);
     Stat(pAxe, UNITSTAT_durability, 10);
     const int nCost = D2cItemTxt("hax")->dwCost;
@@ -627,7 +627,7 @@ TEST_CASE("d2common: a stack of throwing knives is repaired by the missing count
     REQUIRE(szCode != nullptr);
     CAPTURE(szCode);
     UNIT * pKnives = D2cNewItemOfCode(szCode);
-    D2cItemFlag(pKnives, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pKnives, ITEM_FLAG_IDENTIFIED);
     REQUIRE(CItems::CanBeRepaired(pKnives) == 1u);
     const int nMax = CItems::GetMaxStack(pKnives);
     REQUIRE(nMax > 4);
@@ -661,7 +661,7 @@ TEST_CASE("d2common: repairing an item recharges its charged skills at their cos
     Quests q;
     UNIT * pPlayer = NewPlayer(0, 10, 10, 10);
     UNIT * pAxe = D2cNewItemOfCode("hax");
-    D2cItemFlag(pAxe, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pAxe, ITEM_FLAG_IDENTIFIED);
     Stat(pAxe, UNITSTAT_maxdurability, 28);
     Stat(pAxe, UNITSTAT_durability, 28);
     Mod(pAxe, UNITSTAT_item_charged_skill, (15 << 8) | 7, ChargeLayer(42, 5));
@@ -669,7 +669,7 @@ TEST_CASE("d2common: repairing an item recharges its charged skills at their cos
     const int nCharges = ChargeCost(42, 5, 7, 15, 10000);
     CHECK(Price(pPlayer, pAxe, kTypeRepair, q) == (nCharges < 1 ? 1 : nCharges));
     // An ethereal item is never recharged by the price (and cannot be repaired at all).
-    D2cItemFlag(pAxe, ITEMFLAG_ETHEREAL);
+    D2cItemFlag(pAxe, ITEM_FLAG_ETHEREAL);
     CHECK(Price(pPlayer, pAxe, kTypeRepair, q) == 0);
     D2cFreeItem(pAxe);
     D2cFreeUnit(pPlayer);
@@ -687,14 +687,14 @@ TEST_CASE("d2common: equip checks leave out the strength and dexterity of socket
     REQUIRE(nReqDex > 10);
     UNIT * pPlayer = NewPlayer(1, 50, nReqStr + 5, nReqDex + 5, true);
     UNIT * pSword = D2cNewItemOfCode("2hs");
-    D2cItemFlag(pSword, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pSword, ITEM_FLAG_IDENTIFIED);
     Stat(pSword, UNITSTAT_item_numsockets, 1);
     UNIT * pJewel = D2cNewItemOfCode("jew");
     Stat(pJewel, UNITSTAT_strength, 10);
     Stat(pJewel, UNITSTAT_dexterity, 10);
     Socket(pSword, pJewel);
     pJewel->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)6;   // itemmodes: socketed
-    D2cWear(pPlayer, pSword, BODYLOC_R_ARM);
+    D2cWear(pPlayer, pSword, INVBODYLOC_RARM);
     SE::AttachStatListToUnit(pPlayer, pSword->pStatsEx, 1);   // worn: the player owns its stats
     REQUIRE(SE::SeverItemGetOwner(pSword, nullptr) == pPlayer);
     int nStr = -1;
@@ -732,11 +732,11 @@ TEST_CASE("d2common: the act 5 mercenary may wear barbarian class items, a book 
     Stat(pMerc, UNITSTAT_strength, 500);
     Stat(pMerc, UNITSTAT_dexterity, 500);
     UNIT * pHelm = D2cNewItemOfCode("ba1");   // armor.txt Jawbone Cap, itemtypes phlm class bar
-    D2cItemFlag(pHelm, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pHelm, ITEM_FLAG_IDENTIFIED);
     REQUIRE(CItems::ItemTypesGetClass(pHelm) == CLASS_BARBARIAN);
     CHECK(CItems::CheckEquipRequirements(pHelm, pMerc, 0, nullptr, nullptr, nullptr) == 1);
     UNIT * pOrb = D2cNewItemOfCode("ob1");    // weapons.txt Eagle Orb, class sor
-    D2cItemFlag(pOrb, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pOrb, ITEM_FLAG_IDENTIFIED);
     CHECK(CItems::CheckEquipRequirements(pOrb, pMerc, 0, nullptr, nullptr, nullptr) == 0);
     UNIT * pOther = D2cNewUnit(UNIT_MONSTER, 0, 3);   // a skeleton
     Stat(pOther, UNITSTAT_level, 99);
@@ -746,7 +746,7 @@ TEST_CASE("d2common: the act 5 mercenary may wear barbarian class items, a book 
 
     UNIT * pPlayer = NewPlayer(0, 10, 100, 100);
     UNIT * pBook = D2cNewItemOfCode("tbk");
-    D2cItemFlag(pBook, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pBook, ITEM_FLAG_IDENTIFIED);
     CHECK(CItems::CheckEquipRequirements(pBook, pPlayer, 0, nullptr, nullptr, nullptr) == 0);
     Stat(pBook, UNITSTAT_quantity, 3);
     CHECK(CItems::CheckEquipRequirements(pBook, pPlayer, 0, nullptr, nullptr, nullptr) == 1);
@@ -783,7 +783,7 @@ TEST_CASE("d2common: socketed items stop an imbue and a cube item counts as unid
     CItems::SetItemDataPage(pRing, INVPAGE_STASH);   // the stash is not counted
     CHECK(CItems::PlayerGetUnidentifiedItemsCount(pPlayer) == 0);
     CItems::SetItemDataPage(pRing, INVPAGE_CUBE);
-    D2cItemFlag(pRing, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pRing, ITEM_FLAG_IDENTIFIED);
     CHECK(CItems::PlayerGetUnidentifiedItemsCount(pPlayer) == 0);
     D2cFreeItem(pRing);
     D2cFreeUnit(pPlayer);

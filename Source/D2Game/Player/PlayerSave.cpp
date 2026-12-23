@@ -552,8 +552,8 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     pData += sizeof(uint16_t);
     if (pInventory) {
       ::UNIT* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
-      ::UNIT* pRightArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
-      ::UNIT* pLeftArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
+      ::UNIT* pRightArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_RARM);
+      ::UNIT* pLeftArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_LARM);
       ::UNIT* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
       if (pWeapon) {
         if (pRightArmItem == pWeapon) {
@@ -586,7 +586,7 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       for (::UNIT* pNode = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory); pNode; pNode = D2Common::INVENTORY::Inventory::GetNextItem(pNode)) {
         ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
         const EINVBODYLOC eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pItem);
-        if (D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pNode) != INVENTORY_GRID_TYPE_BODYLOC || eBodyLoc != BODYLOC_R_ARM && eBodyLoc != BODYLOC_L_ARM) {
+        if (D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pNode) != INVENTORY_GRID_TYPE_BODYLOC || eBodyLoc != INVBODYLOC_RARM && eBodyLoc != INVBODYLOC_LARM) {
           const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pItem, (char*)pData, nBufSize - (pData - pStart), bUseTradeCopy, bCheckCanSave, bSizingPass);
           if (nSize < 0) {
             return -1;
@@ -1424,7 +1424,7 @@ int __fastcall OldSaveGameLoadingPart6(::SGAMEDATA * pGame, SCLIENT * pClient, :
     return 0;
 }
 
-// Deserializes one item from a bit-packed save/network buffer into the item struct. Zeroes 0x48 bytes, inits a BitBuffer over szText (0x40 bytes), reads the 32-bit item flags first. Branches on ITEMFLAG_100000 (new format) vs legacy: new format reads full bit fields (format ver, 4-char code, equip loc, storage, ilvl, mode, quality, price, durability, position, fileIndex, init/mod seeds, page) with a COMPACT sub-path and a BODYPART ("ear ") sub-path that reads a 7-bit-per-char name. Legacy path is similar but resolves the item code via ItemsGetLine, also handling the "ear " body-part case. Resolves nItemClassid via ItemsConvertItemCodeToItemClassId. Returns the consumed bit count (new format) or constant 0x19 (legacy). Output: fully populated pItemUnknownStructure.
+// Deserializes one item from a bit-packed save/network buffer into the item struct. Zeroes 0x48 bytes, inits a BitBuffer over szText (0x40 bytes), reads the 32-bit item flags first. Branches on ITEM_FLAG_100000 (new format) vs legacy: new format reads full bit fields (format ver, 4-char code, equip loc, storage, ilvl, mode, quality, price, durability, position, fileIndex, init/mod seeds, page) with a COMPACT sub-path and a BODYPART ("ear ") sub-path that reads a 7-bit-per-char name. Legacy path is similar but resolves the item code via ItemsGetLine, also handling the "ear " body-part case. Resolves nItemClassid via ItemsConvertItemCodeToItemClassId. Returns the consumed bit count (new format) or constant 0x19 (legacy). Output: fully populated pItemUnknownStructure.
 int32_t __fastcall ParseItemFromBuffer(D2UnknownItemRelatedStruct * pItemUnknownStructure, char * szText) {
     uint32_t dwReadValue;
     uint32_t bIsCompact;
@@ -1442,10 +1442,10 @@ int32_t __fastcall ParseItemFromBuffer(D2UnknownItemRelatedStruct * pItemUnknown
     Fog::BitBuffer::InitBitBuffer(&bitBuffer, (uint8_t*)szText, 0x40);
     uint32_t dwItemFlags = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 0x20);
     pItemUnknownStructure->neD2ItemFlag = dwItemFlags;
-    uint32_t bHasNewFormat = D2Common::ITEMS::Items::CheckFlag(dwItemFlags, ITEMFLAG_100000);
+    uint32_t bHasNewFormat = D2Common::ITEMS::Items::CheckFlag(dwItemFlags, ITEM_FLAG_100000);
     if (bHasNewFormat) {
       uint32_t nBits;
-      nBits = D2Common::ITEMS::Items::CheckFlag(pItemUnknownStructure->neD2ItemFlag, ITEMFLAG_COMPACT);
+      nBits = D2Common::ITEMS::Items::CheckFlag(pItemUnknownStructure->neD2ItemFlag, ITEM_FLAG_COMPACT);
       if (nBits) {
         dwReadValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 10);
         pItemUnknownStructure->wItemFormat = (uint8_t)(uint16_t)dwReadValue;
@@ -1460,7 +1460,7 @@ int32_t __fastcall ParseItemFromBuffer(D2UnknownItemRelatedStruct * pItemUnknown
         pItemUnknownStructure->nPosY = (uint8_t)dwReadValue;
         dwReadValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 8);
         pItemUnknownStructure->pageMaybe = (char)dwReadValue;
-        dwReadValue = D2Common::ITEMS::Items::CheckFlag(pItemUnknownStructure->neD2ItemFlag, ITEMFLAG_BODYPART);
+        dwReadValue = D2Common::ITEMS::Items::CheckFlag(pItemUnknownStructure->neD2ItemFlag, ITEM_FLAG_BODYPART);
         if (dwReadValue) {
           memcpy(pItemUnknownStructure->szCode, "ear ", sizeof(pItemUnknownStructure->szCode));
           dwReadValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 3);
@@ -1519,7 +1519,7 @@ int32_t __fastcall ParseItemFromBuffer(D2UnknownItemRelatedStruct * pItemUnknown
     }
 
     pItemUnknownStructure->wItemFormat = 0;
-    dwReadValue = D2Common::ITEMS::Items::CheckFlag(pItemUnknownStructure->neD2ItemFlag, ITEMFLAG_BODYPART);
+    dwReadValue = D2Common::ITEMS::Items::CheckFlag(pItemUnknownStructure->neD2ItemFlag, ITEM_FLAG_BODYPART);
     if (dwReadValue) {
       dwReadValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 5);
       pItemUnknownStructure->nEquipLoc = (char)dwReadValue;
@@ -1769,7 +1769,7 @@ int __fastcall PlrSaveLoadItemListFromStream(::SGAMEDATA * pGame, ::UNIT * pUnit
         }
       }
 
-      if (pParent && (D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pParent) & ITEMFLAG_RUNEWORD) && !D2Common::ITEMS::Items::CalcRunewordByItem(pParent)) {
+      if (pParent && (D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pParent) & ITEM_FLAG_RUNEWORD) && !D2Common::ITEMS::Items::CalcRunewordByItem(pParent)) {
         ITEMS::ItemMode::RemoveItemFromCurrentLocation(pGame, pUnit, pParent);
       }
     }
@@ -1795,7 +1795,7 @@ int __fastcall PlrSaveDispatchItemLoadByFormat(::SGAMEDATA * pGame, ::UNIT * pUn
     return nResult;
 }
 
-// Creates a player corpse unit during save-game loading. Allocates a UNIT_PLAYER ghost with UNITFLAG_CANBEATTACKED cleared and STATE_playerbody set, copies client/name/seed from the live unit, sets inventory owner GUID, then restores the corpse's items from the save stream (either PlrSaveRestoreItemsFromStream for format 0x47 or PlrSaveLoadItemListFromStream for 0x48-0x60). On success appends an inventory notification and sends 0x8E CorpseAssign.
+// Creates a player corpse unit during save-game loading. Allocates a UNIT_PLAYER ghost with UNITFLAG_CANBEATTACKED cleared and UNIT_STATE_PLAYERBODY set, copies client/name/seed from the live unit, sets inventory owner GUID, then restores the corpse's items from the save stream (either PlrSaveRestoreItemsFromStream for format 0x47 or PlrSaveLoadItemListFromStream for 0x48-0x60). On success appends an inventory notification and sends 0x8E CorpseAssign.
 // @sourcefile .\PLAYER\PlrSave.cpp
 // 1.14d mac: 002098fe
 static int32_t __stdcall sOldSaveGameLoadingPart7Part1(uint8_t * pCorpseData, uint32_t nFormat, int32_t nSize, uint32_t * pnBytesConsumed, ::UNIT * pUnit, ::SGAMEDATA * pGame) {
@@ -1812,7 +1812,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart7Part1(uint8_t * pCorpseData, ui
     UNIT::SUnit::SetClient(pCorpseUnit, pClient);
     D2Common::Units::SetNameInPlayerData(pCorpseUnit, GAME::Clients::GetCharName(pClient));
     UNIT::SUnit::SetSeed(pCorpseUnit, &pGame->pGameSeed);
-    D2Common::DATATBLS::ItemStats::SetState(pCorpseUnit, STATE_playerbody, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pCorpseUnit, UNIT_STATE_PLAYERBODY, 1);
     pCorpseUnit->eUnitFlags &= ~UNITFLAG_INITSEEDSET;
     D2Common::INVENTORY::Inventory::SetOwnerGUID(pCorpseUnit->pInventory, !pUnit ? -1 : UnitGetId(pUnit));
     uint32_t nItemBytesRead = 0;

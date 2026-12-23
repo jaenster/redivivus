@@ -189,7 +189,7 @@ TEST_CASE("ai4 tail: casting on a unit or a point refuses an uninterruptable cas
     REQUIRE(pMon != nullptr);
     const POINT tPl = Coords(f.Player());
     // SkillCastOnTargetUnit (mac 0025caf0) and CastItemEffectSkill (mac 0025cc00): 1 when the cast
-    // spawned something, 0 for no unit, no ItemEffect, or STATE_uninterruptable.
+    // spawned something, 0 for no unit, no ItemEffect, or UNIT_STATE_UNINTERRUPTABLE.
     CHECK(AI::SkillCastOnTargetUnit(pMon, (eD2Skills)kFireBolt, 1, f.Player(), 0) == 1);
     CHECK(AI::SkillCastOnTargetUnit(pMon, (eD2Skills)kJab, 1, f.Player(), 0) == 0);
     CHECK(AI::SkillCastOnTargetUnit(pMon, (eD2Skills)kFireBolt, 1, nullptr, 0) == 0);
@@ -198,10 +198,10 @@ TEST_CASE("ai4 tail: casting on a unit or a point refuses an uninterruptable cas
     CHECK(AI::CastItemEffectSkill(pMon, (eD2Skills)kTeleport, 1, (uint32_t)tPl.x, (uint32_t)tPl.y, 0) == 1);
     CHECK(AI::CastItemEffectSkill(pMon, (eD2Skills)kJab, 1, (uint32_t)tPl.x, (uint32_t)tPl.y, 0) == 0);
     CHECK(AI::CastItemEffectSkill(nullptr, (eD2Skills)kFireBolt, 1, 0, 0, 0) == 0);
-    D2Common::DATATBLS::ItemStats::SetState(pMon, STATE_uninterruptable, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pMon, UNIT_STATE_UNINTERRUPTABLE, 1);
     CHECK(AI::SkillCastOnTargetUnit(pMon, (eD2Skills)kFireBolt, 1, f.Player(), 0) == 0);
     CHECK(AI::CastItemEffectSkill(pMon, (eD2Skills)kFireBolt, 1, (uint32_t)tPl.x, (uint32_t)tPl.y, 0) == 0);
-    D2Common::DATATBLS::ItemStats::SetState(pMon, STATE_uninterruptable, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pMon, UNIT_STATE_UNINTERRUPTABLE, 0);
     f.Free(pMon);
 }
 

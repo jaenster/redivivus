@@ -202,7 +202,7 @@ void __fastcall QueueUnitLifePercent(struct UNIT * pUnit, uint8_t nHpPercent128)
 // Allocates one 0x28-byte D2SUnitMsgStrc from pUnit->pMemory with packet id 0xA3 (unit message) and enqueues it on pUnit's message list (pMsgFirst/pMsgLast, +0xEC/+0xF0). First block carries nSkillId/nSkillLevel/nProgressParam and the source unit's type+GUID; second block carries dwTargetX/dwTargetY and the target unit (pTarget) type+GUID, or GUID -1 when pTarget is NULL. Marks pUnit dirty via RoomLinkUnitToUpdateList.
 // @sourcefile .\UNIT\SUnitMsg.cpp
 void __fastcall SendUnitMessagePacket(struct UNIT * pUnit, struct UNIT * pTarget, uint16_t nSkillId, uint16_t nSkillLevel, uint32_t dwTargetX, uint32_t dwTargetY, uint8_t nProgressParam);
-// Clears STATE_skill_move on pUnit, allocates a D2SUnitMsgStrc (packet 0xA5) from the unit's memory pool, fills in the unit type, GUID, and wParam, appends it to the unit's message queue (pMsgFirst/pMsgLast), then calls RoomLinkUnitToUpdateList to schedule the unit for a network update.
+// Clears UNIT_STATE_SKILL_MOVE on pUnit, allocates a D2SUnitMsgStrc (packet 0xA5) from the unit's memory pool, fills in the unit type, GUID, and wParam, appends it to the unit's message queue (pMsgFirst/pMsgLast), then calls RoomLinkUnitToUpdateList to schedule the unit for a network update.
 // @sourcefile .\UNIT\SUnitMsg.cpp
 void __fastcall QueueEndSkillMove(struct UNIT * pUnit, int wSkillId);
 // @sourcefile .\UNIT\SUnitMsg.cpp

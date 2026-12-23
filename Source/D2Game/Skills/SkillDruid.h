@@ -31,7 +31,7 @@ namespace D2Game::SKILLS::SkillDruid {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // Server DoFunc for Druid skill 114 (Raven). Resolves the raven monster class ID and pet type, sets UNITFLAG_SKSRVDOFUNC, creates the summon via CreateSummon, then clears UNITSTAT_hpregen and UNITFLAG_CANBEATTACKED on the raven. Applies SKILLNEC_ReviveCorpseAsMinion (level from calc[1]) and ApplySummonBuffs. Returns TRUE if the raven was created.
 BOOL __fastcall SrvDoFuncSummonRaven(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Server DoFunc for Druid skill 115 (Poison Creeper). Creates the vine summon via CreateSummon, attaches it to the owner's node table, applies STATE_vine_beast, sets its level from calc[1], then calls ApplySummonBuffs. Differs from Raven: no UNITFLAG_CANBEATTACKED clear, no HP-regen zero, mode fixed to 8. Returns TRUE on success.
+// Server DoFunc for Druid skill 115 (Poison Creeper). Creates the vine summon via CreateSummon, attaches it to the owner's node table, applies UNIT_STATE_VINE_BEAST, sets its level from calc[1], then calls ApplySummonBuffs. Differs from Raven: no UNITFLAG_CANBEATTACKED clear, no HP-regen zero, mode fixed to 8. Returns TRUE on success.
 BOOL __fastcall SrvDoFuncSummonPoisonCreeper(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // @sourcefile .\SKILLS\SkillDruid.cpp
 int32_t __fastcall GetTransformGfx(struct UNIT * pUnit, int32_t nDefaultGfx);

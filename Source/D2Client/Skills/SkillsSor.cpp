@@ -65,7 +65,7 @@ BOOL __fastcall CltDoFuncSorLinearMissileCount(::UNIT * pUnit, eD2Skills eSkill,
     return 0;
 }
 
-// Client StFunc for Sorceress Inferno. Checks if STATE_inferno is already active on pUnit; if not, adds the skill overlay and plays the prgsound. Retrieves or allocates a stat list for STATE_inferno, sets the expire callback to SkillsSorStatExpireCallbackClearState, attaches it to the unit, and sets the unit sequence frame to 8 with a frame count of 0x500. Maintains the continuous beam visual and state.
+// Client StFunc for Sorceress Inferno. Checks if UNIT_STATE_INFERNO is already active on pUnit; if not, adds the skill overlay and plays the prgsound. Retrieves or allocates a stat list for UNIT_STATE_INFERNO, sets the expire callback to SkillsSorStatExpireCallbackClearState, attaches it to the unit, and sets the unit sequence frame to 8 with a frame count of 0x500. Maintains the continuous beam visual and state.
 // 1.14d mac: 00092209
 BOOL __fastcall CltStFuncApplyInfernoState(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -73,7 +73,7 @@ BOOL __fastcall CltStFuncApplyInfernoState(::UNIT * pUnit, eD2Skills eSkill, int
       return 0;
     }
 
-    BOOL eCurrentState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL eCurrentState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (!eCurrentState) {
       short int nOverlayId;
       nOverlayId = pSkillTxt->prgoverlay;
@@ -85,7 +85,7 @@ BOOL __fastcall CltStFuncApplyInfernoState(::UNIT * pUnit, eD2Skills eSkill, int
       }
     }
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_inferno);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_INFERNO);
     if (!pStatList) {
       pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, 0x15, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatList) {
@@ -94,8 +94,8 @@ BOOL __fastcall CltStFuncApplyInfernoState(::UNIT * pUnit, eD2Skills eSkill, int
 
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
       D2Common::Stats::StatsEx::SetExpireFunc(pStatList, SkillsSorStatExpireCallbackClearState);
-      D2Common::Stats::StatsEx::SetState(pStatList, STATE_inferno);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
+      D2Common::Stats::StatsEx::SetState(pStatList, UNIT_STATE_INFERNO);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 1);
     } else {
       D2Common::Units::SetSequenceFrame(pUnit, 8);
       pUnit->nFrameCount = 0x500;
@@ -120,7 +120,7 @@ void __fastcall SetInfernoFrames(::UNIT * pUnit, int32_t nTotalFrames) {
     D2Common::Units::SetAnimationSpeed(pUnit, (int32_t)((pMissilesTxt->AnimLen << 8) / nTotalFrames));
 }
 
-// Client-side: spawns an Inferno (or Hydra-fire variant) missile for the Sorceress. Looks up cltmissilea/cltmissileb from SkillsTxt; randomly picks between them using the unit seed (50/50). Reads target coords via GetCooordinates, evaluates calc[0] for frame count (min 1), fires MakeMissile with nFlags=0x8020. If the missile is created and the unit has STATE_inferno active: advances the animation sequence to frame 8 (or decrements nGfxCurrentFrame by 0x200 if no anim sequence).
+// Client-side: spawns an Inferno (or Hydra-fire variant) missile for the Sorceress. Looks up cltmissilea/cltmissileb from SkillsTxt; randomly picks between them using the unit seed (50/50). Reads target coords via GetCooordinates, evaluates calc[0] for frame count (min 1), fires MakeMissile with nFlags=0x8020. If the missile is created and the unit has UNIT_STATE_INFERNO active: advances the animation sequence to frame 8 (or decrements nGfxCurrentFrame by 0x200 if no anim sequence).
 // 1.14d mac: 00092475
 ::UNIT * __fastcall CltCreateInfernoMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nTotalFrames;
@@ -173,7 +173,7 @@ void __fastcall SetInfernoFrames(::UNIT * pUnit, int32_t nTotalFrames) {
         SetInfernoFrames(pMissile, nTotalFrames);
       }
 
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
         if (pUnit->pAnimSeq) {
           D2Common::Units::SetSequenceFrame(pUnit, 8);
           pUnit->nFrameCount = 0x500;
@@ -468,7 +468,7 @@ BOOL __fastcall CltDoFuncSorSimpleMakeMissile(::UNIT * pUnit, eD2Skills eSkill, 
     return 0;
 }
 
-// Client-side per-frame tick for the Sorceress Blaze skill. Called when the unit is moving (dynamic path flags non-zero) and has the STATE_blaze stat list active. Reads the skill ID and level from the blaze stat list, looks up the skill's client missile entries (cltmissilea/b/c), and spawns a Blaze trail missile at the unit's current tile position via MakeMissile, randomly selecting among missile variants when multiple are configured. Skips spawn in town rooms.
+// Client-side per-frame tick for the Sorceress Blaze skill. Called when the unit is moving (dynamic path flags non-zero) and has the UNIT_STATE_BLAZE stat list active. Reads the skill ID and level from the blaze stat list, looks up the skill's client missile entries (cltmissilea/b/c), and spawns a Blaze trail missile at the unit's current tile position via MakeMissile, randomly selecting among missile variants when multiple are configured. Skips spawn in town rooms.
 // 1.14d mac: 00093142
 void __fastcall CltCreateBlazeMissile(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
@@ -481,7 +481,7 @@ void __fastcall CltCreateBlazeMissile(::UNIT * pUnit) {
       return;
     }
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_blaze);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_BLAZE);
     if (!pStatList) {
       return;
     }

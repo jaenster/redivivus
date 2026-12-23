@@ -130,8 +130,8 @@ struct FieldPlayer {
         }
         // Armed in town, where the item fixture drops what it hands over.
         if (tLoadout.szRight) {
-            bArmed = Replace(BODYLOC_L_ARM, nullptr) && Replace(BODYLOC_R_ARM, tLoadout.szRight) &&
-                     (!tLoadout.szLeft || Replace(BODYLOC_L_ARM, tLoadout.szLeft));
+            bArmed = Replace(INVBODYLOC_LARM, nullptr) && Replace(INVBODYLOC_RARM, tLoadout.szRight) &&
+                     (!tLoadout.szLeft || Replace(INVBODYLOC_LARM, tLoadout.szLeft));
         }
         bPlaced = D2Game::UNIT::SUnit::RelocateUnit(pWorld->pGame, tPlayer.pUnit, pWorld->pRoom, pWorld->nX, pWorld->nY, 1, 0) != 0;
         D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_strength, 200, 0);

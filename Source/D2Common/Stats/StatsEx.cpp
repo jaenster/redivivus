@@ -478,7 +478,7 @@ void __stdcall SetState(D2StatListExStrc * pStatsEx, eD2States eState) {
 // 1.14d mac: 00195950
 eD2States __stdcall GetState(D2StatListExStrc * pStatList) {
     if (!pStatList) {
-      return STATE_none;
+      return UNIT_STATE_NONE;
     }
 
     return pStatList->sStatList.eState;
@@ -612,7 +612,7 @@ D2StatListExStrc * __stdcall GetStatListByState(D2StatListExStrc * pStatsEx, eD2
     if (!pStatsEx) {
       return nullptr;
     }
-    if (eState == STATE_none) {
+    if (eState == UNIT_STATE_NONE) {
       return nullptr;
     }
     if (pStatsEx->sStatList.nFlags & 0x80000000) {
@@ -711,7 +711,7 @@ D2StatListExStrc * __stdcall GetStatListByStateOrFlagsIfNotExists(UNIT * pUnit, 
     if (!(pStatListEx->sStatList.nFlags & 0x80000000U)) {
       return nullptr;
     }
-    if (eState != STATE_none) {
+    if (eState != UNIT_STATE_NONE) {
       pStatListEx = GetStatListByState(pStatListEx, eState);
       return pStatListEx;
     }
@@ -866,7 +866,7 @@ int32_t __stdcall StatsGetAlignment(UNIT * pUnit) {
       return 0;
     }
     if (!(UnitGetType(pUnit) > UNIT_MONSTER)) {
-      D2StatListExStrc* pStatsEx = GetStatsByState(pUnit, STATE_alignment);
+      D2StatListExStrc* pStatsEx = GetStatsByState(pUnit, UNIT_STATE_ALIGNMENT);
       if (!pStatsEx) {
         return 0;
       }
@@ -948,15 +948,15 @@ void __stdcall SetUnitState(UNIT * pUnit, eD2States eState, int32_t bSet) {
 // 1.14d mac: 00196ee3
 eD2States __stdcall GetStateBitFlag(UNIT * pUnit, eD2States eState) {
     if (!pUnit) {
-      return STATE_none;
+      return UNIT_STATE_NONE;
     }
 
     D2StatListExStrc* pStatList = pUnit->pStatsEx;
     if ((pStatList && pStatList->sStatList.nFlags & 0x80000000U) == 0) {
-      return STATE_none;
+      return UNIT_STATE_NONE;
     }
 
-    return pStatList->pStateFlags[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
+    return pStatList->pStateFlags[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
 }
 
 // 1.14d mac: 00196f20
@@ -2085,7 +2085,7 @@ void __stdcall MarkUnitStatsChanged(UNIT * pUnit) {
       pActiveNext = pActiveStatList->sStatList.pPrevLink;
       if (pActiveStatList->sStatList.nFlags & 4) {
         eState = pActiveStatList->sStatList.eState;
-        if (eState != STATE_none) {
+        if (eState != UNIT_STATE_NONE) {
           DATATBLS::ItemStats::SetState(pUnit, eState, 0);
         }
         if (!(pActiveStatList->sStatList.nFlags & 0x80000000U)) {
@@ -2391,7 +2391,7 @@ void __stdcall SetItemStatActive(UNIT * pUnit, UNIT * pItem, int32_t bActive) {
     if (UnitGetType(pItem) == UNIT_ITEM) {
       EINVBODYLOC eItemBodyLoc;
       eItemBodyLoc = ITEMS::Items::GetBodyLocation(pItem);
-      if (eItemBodyLoc == BODYLOC_SWAPPED_R_ARM || eItemBodyLoc == BODYLOC_SWAPPED_L_ARM) {
+      if (eItemBodyLoc == INVBODYLOC_RARM2 || eItemBodyLoc == INVBODYLOC_LARM2) {
         DetachAndRecalc(pStatsEx);
         return;
       }
@@ -2416,7 +2416,7 @@ void __stdcall SetItemStatActive(UNIT * pUnit, UNIT * pItem, int32_t bActive) {
 
 // 1.14d mac: 00197315
 BOOL __stdcall ToggleStateDisabled(UNIT * pUnit, eD2States eState, int32_t bDisabled) {
-    if (eState == STATE_none) {
+    if (eState == UNIT_STATE_NONE) {
       return 0;
     }
 

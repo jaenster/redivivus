@@ -328,7 +328,7 @@ TEST_CASE("d2common: equip requirements check strength, dexterity, level and cla
     const int nReqStr = D2cItemTxt("bsd")->nReqStr;
     REQUIRE(nReqStr > 10);
     UNIT * pSword = D2cNewItemOfCode("bsd");
-    D2cItemFlag(pSword, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pSword, ITEM_FLAG_IDENTIFIED);
     UNIT * pPlayer = NewPlayer(0, 30, nReqStr, 10);
     int nStr = -1;
     int nDex = -1;
@@ -342,10 +342,10 @@ TEST_CASE("d2common: equip requirements check strength, dexterity, level and cla
     CHECK(nStr == 0);
     CHECK(nDex == 1);
     Stat(pPlayer, UNITSTAT_strength, nReqStr - 10);
-    D2cItemFlag(pSword, ITEMFLAG_ETHEREAL);
+    D2cItemFlag(pSword, ITEM_FLAG_ETHEREAL);
     CHECK(CItems::CheckEquipRequirements(pSword, pPlayer, 0, &nStr, nullptr, nullptr) == 1);
     CHECK(nStr == 1);
-    D2cItemFlag(pSword, ITEMFLAG_ETHEREAL, false);
+    D2cItemFlag(pSword, ITEM_FLAG_ETHEREAL, false);
     CHECK(CItems::CheckEquipRequirements(pSword, pPlayer, 0, nullptr, nullptr, nullptr) == 0);
     // item_req_percent -100 takes the whole requirement off.
     Stat(pSword, UNITSTAT_item_req_percent, -100);
@@ -360,16 +360,16 @@ TEST_CASE("d2common: equip requirements check strength, dexterity, level and cla
     CHECK(nDex == 0);
     Stat(pPlayer, UNITSTAT_dexterity, 100);
     // Unidentified: the flags pass but the item does not.
-    D2cItemFlag(pSword, ITEMFLAG_IDENTIFIED, false);
+    D2cItemFlag(pSword, ITEM_FLAG_IDENTIFIED, false);
     CHECK(CItems::CheckEquipRequirements(pSword, pPlayer, 0, &nStr, &nDex, &nLvl) == 0);
     CHECK(nStr == 1);
     CHECK(nDex == 1);
     CHECK(nLvl == 1);
-    D2cItemFlag(pSword, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pSword, ITEM_FLAG_IDENTIFIED);
 
     // Level: War Hat levelreq 22.
     UNIT * pHat = D2cNewItemOfCode("xap");
-    D2cItemFlag(pHat, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pHat, ITEM_FLAG_IDENTIFIED);
     Stat(pPlayer, UNITSTAT_level, 21);
     CHECK(CItems::CheckEquipRequirements(pHat, pPlayer, 0, nullptr, nullptr, &nLvl) == 0);
     CHECK(nLvl == 0);
@@ -379,14 +379,14 @@ TEST_CASE("d2common: equip requirements check strength, dexterity, level and cla
 
     // Class: a Katar (h2h, itemtypes class ass) only for an Assassin (6).
     UNIT * pKatar = D2cNewItemOfCode("ktr");
-    D2cItemFlag(pKatar, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pKatar, ITEM_FLAG_IDENTIFIED);
     UNIT * pAssassin = NewPlayer(6, 30, 100, 100);
     CHECK(CItems::CheckEquipRequirements(pKatar, pPlayer, 0, nullptr, nullptr, nullptr) == 0);
     CHECK(CItems::CheckEquipRequirements(pKatar, pAssassin, 0, nullptr, nullptr, nullptr) == 1);
 
     // A book needs charges: misc.txt tbk.
     UNIT * pBook = D2cNewItemOfCode("tbk");
-    D2cItemFlag(pBook, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pBook, ITEM_FLAG_IDENTIFIED);
     CHECK(CItems::CheckEquipRequirements(pBook, pPlayer, 0, nullptr, nullptr, nullptr) == 0);
     Stat(pBook, UNITSTAT_quantity, 5);
     CHECK(CItems::CheckEquipRequirements(pBook, pPlayer, 0, nullptr, nullptr, nullptr) == 1);
@@ -409,19 +409,19 @@ TEST_CASE("d2common: an active charm is an intact charm in the backpack its owne
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * pPlayer = NewPlayer(0, 99, 10, 10);
     UNIT * pCharm = D2cNewItemOfCode("cm1");
-    D2cItemFlag(pCharm, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pCharm, ITEM_FLAG_IDENTIFIED);
     CItems::SetItemDataPage(pCharm, INVPAGE_INVENTORY);
     CHECK(CItems::IsActiveCharm(pCharm, pPlayer) == 1u);
     CItems::SetItemDataPage(pCharm, INVPAGE_CUBE);
     CHECK(CItems::IsActiveCharm(pCharm, pPlayer) == 0u);
     CItems::SetItemDataPage(pCharm, INVPAGE_INVENTORY);
-    D2cItemFlag(pCharm, ITEMFLAG_DISABLED);
+    D2cItemFlag(pCharm, ITEM_FLAG_DISABLED);
     CHECK(CItems::IsActiveCharm(pCharm, pPlayer) == 0u);
-    D2cItemFlag(pCharm, ITEMFLAG_DISABLED, false);
-    D2cItemFlag(pCharm, ITEMFLAG_IDENTIFIED, false);
+    D2cItemFlag(pCharm, ITEM_FLAG_DISABLED, false);
+    D2cItemFlag(pCharm, ITEM_FLAG_IDENTIFIED, false);
     CHECK(CItems::IsActiveCharm(pCharm, pPlayer) == 0u);
     UNIT * pRing = D2cNewItemOfCode("rin");
-    D2cItemFlag(pRing, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pRing, ITEM_FLAG_IDENTIFIED);
     CHECK(CItems::IsActiveCharm(pRing, pPlayer) == 0u);
     CHECK(CItems::IsActiveCharm(nullptr, pPlayer) == 0u);
     D2cFreeItem(pRing);
@@ -446,9 +446,9 @@ TEST_CASE("d2common: npc prices of a plain item follow the npc.txt multipliers")
     CHECK(Price(pPlayer, pAxe, kTypeBuy, q) == (nBuy < 1 ? 1 : nBuy));
 
     // Ethereal: a quarter of the buy price.
-    D2cItemFlag(pAxe, ITEMFLAG_ETHEREAL);
+    D2cItemFlag(pAxe, ITEM_FLAG_ETHEREAL);
     CHECK(Price(pPlayer, pAxe, kTypeBuy, q) == Mul1024(pNpc->buyMult, nCost / 4));
-    D2cItemFlag(pAxe, ITEMFLAG_ETHEREAL, false);
+    D2cItemFlag(pAxe, ITEM_FLAG_ETHEREAL, false);
 
     // item_reducedprices takes its percent off what the NPC asks, at most 99.
     Stat(pPlayer, UNITSTAT_item_reducedprices, 50);
@@ -471,14 +471,14 @@ TEST_CASE("d2common: npc prices of a plain item follow the npc.txt multipliers")
     Quests q2;
     CItems::SetItemQuality(pAxe, QUALITY_LOW);
     CHECK(Price(pPlayer, pAxe, kTypeSell, q2) == nSell);
-    D2cItemFlag(pAxe, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pAxe, ITEM_FLAG_IDENTIFIED);
     CHECK(Price(pPlayer, pAxe, kTypeSell, q2) == Mul1024(pNpc->sellMult, nCost - nCost / 2));
     CItems::SetItemQuality(pAxe, QUALITY_NORMAL);
 
     // A beginner item costs 1; a non-item or no player can't be priced.
-    D2cItemFlag(pAxe, ITEMFLAG_BEGINNER);
+    D2cItemFlag(pAxe, ITEM_FLAG_BEGINNER);
     CHECK(Price(pPlayer, pAxe, kTypeSell, q2) == 1);
-    D2cItemFlag(pAxe, ITEMFLAG_BEGINNER, false);
+    D2cItemFlag(pAxe, ITEM_FLAG_BEGINNER, false);
     CHECK(CItems::CalcTransactionCost(nullptr, pAxe, 0, &q2.tBuf, kCharsi, kTypeSell) == 0x7fffffff);
     CHECK(CItems::CalcTransactionCostThunk(pPlayer, pPlayer, 0, &q2.tBuf, kCharsi, kTypeSell) == 0x7fffffff);
 
@@ -497,7 +497,7 @@ TEST_CASE("d2common: repair price scales with missing durability") {
     Stat(pAxe, UNITSTAT_maxdurability, 28);
     Stat(pAxe, UNITSTAT_durability, 14);
     CHECK(Price(pPlayer, pAxe, kTypeRepair, q) == 0);   // unidentified: CanBeRepaired fails
-    D2cItemFlag(pAxe, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pAxe, ITEM_FLAG_IDENTIFIED);
     const int nHalf = Mul1024(pNpc->repMult, (28 - 14) * nCost / 28);
     CHECK(Price(pPlayer, pAxe, kTypeRepair, q) == (nHalf < 1 ? 1 : nHalf));
     Stat(pAxe, UNITSTAT_durability, 0);
@@ -517,7 +517,7 @@ TEST_CASE("d2common: repair price scales with missing durability") {
     // CalcRepairAllCost (00175623) sums type-3 prices of the worn items that need it.
     UNIT * pOwner = NewPlayer(0, 10, 10, 10, true);
     Stat(pAxe, UNITSTAT_durability, 14);
-    D2cWear(pOwner, pAxe, BODYLOC_R_ARM);
+    D2cWear(pOwner, pAxe, INVBODYLOC_RARM);
     gnRepairCalls = 0;
     CHECK(CItems::CalcRepairAllCost(nullptr, pOwner, kCharsi, 0, &q.tBuf, &RepairCb) == nHalf);
     CHECK(gnRepairCalls == 1);
@@ -672,7 +672,7 @@ TEST_CASE("d2common: affixes and bonus stats raise the price of an identified it
     CItems::SetMagixPrefix(pAxe, (int16_t)AffixIndex(pP2), 1);   // a magic item reads slot 0 only
     // Unidentified: the plain price.
     CHECK(Price(pPlayer, pAxe, kTypeSell, q) == ExpectSell(pNpc, nCost));
-    D2cItemFlag(pAxe, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pAxe, ITEM_FLAG_IDENTIFIED);
     const int32_t nMagic = nCost + AffixShare(pP1, nCost) + AffixShare(pS1, nCost);
     REQUIRE(nMagic <= 0xffff);
     CHECK(Price(pPlayer, pAxe, kTypeSell, q) == ExpectSell(pNpc, nMagic));
@@ -723,12 +723,12 @@ TEST_CASE("d2common: unique and set prices take their row's cost mult and add") 
     UNIT * pGnasher = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pUnique->dwItemCode), QUALITY_UNIQUE);
     const int nUCost = ItemTbls::ItemsGetLine(pGnasher->nClassId)->dwCost;
     CItems::SetItemDataFileIndex(pGnasher, 0);
-    D2cItemFlag(pGnasher, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pGnasher, ITEM_FLAG_IDENTIFIED);
     const int32_t nU = nUCost + nUAdd + nUMul * nUCost / 1024;
     REQUIRE(nU <= 0xffff);
     CHECK(Price(pPlayer, pGnasher, kTypeSell, q) == ExpectSell(pNpc, nU));
     // Ethereal: the buy price is a quarter.
-    D2cItemFlag(pGnasher, ITEMFLAG_ETHEREAL);
+    D2cItemFlag(pGnasher, ITEM_FLAG_ETHEREAL);
     CHECK(Price(pPlayer, pGnasher, kTypeBuy, q) == ExpectBuy(pNpc, nU / 4));
 
     // Armor is priced by its defence: cost * armorclass / maxac. At maxac, the plain cost.
@@ -738,7 +738,7 @@ TEST_CASE("d2common: unique and set prices take their row's cost mult and add") 
     const int nMaxAc = pWardTxt->dwMaxAc;
     REQUIRE(nMaxAc > 1);
     CItems::SetItemDataFileIndex(pWard, 0);
-    D2cItemFlag(pWard, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pWard, ITEM_FLAG_IDENTIFIED);
     Stat(pWard, UNITSTAT_armorclass, nMaxAc);
     const int32_t nS = nWCost + nSAdd + nSMul * nWCost / 1024;
     REQUIRE(nS <= 0xffff);
@@ -879,16 +879,16 @@ TEST_CASE("d2common: the set mask has a bit per worn item of the same set") {
     CItems::SetItemDataFileIndex(pA, 0);
     CItems::SetItemDataFileIndex(pB, (DWORD)nOther);
     CHECK(CItems::GetEquippedSetItemsMask(pPlayer, pA, 1) == 0u);   // nothing worn yet
-    D2cWear(pPlayer, pA, BODYLOC_L_ARM);
-    D2cWear(pPlayer, pB, BODYLOC_R_ARM);
+    D2cWear(pPlayer, pA, INVBODYLOC_LARM);
+    D2cWear(pPlayer, pB, INVBODYLOC_RARM);
     CHECK(CItems::GetEquippedSetItemsMask(pPlayer, pA, 1) == ((1u << nBit0) | (1u << nBit1)));
     CHECK(CItems::GetEquippedSetItemsMask(pPlayer, pA, 0) == (1u << nBit1));
-    D2cItemFlag(pB, ITEMFLAG_BROKEN);
+    D2cItemFlag(pB, ITEM_FLAG_BROKEN);
     CHECK(CItems::GetEquippedSetItemsMask(pPlayer, pA, 1) == (1u << nBit0));
-    D2cItemFlag(pB, ITEMFLAG_BROKEN, false);
-    D2cItemFlag(pB, ITEMFLAG_DISABLED);
+    D2cItemFlag(pB, ITEM_FLAG_BROKEN, false);
+    D2cItemFlag(pB, ITEM_FLAG_DISABLED);
     CHECK(CItems::GetEquippedSetItemsMask(pPlayer, pA, 1) == (1u << nBit0));
-    D2cItemFlag(pB, ITEMFLAG_DISABLED, false);
+    D2cItemFlag(pB, ITEM_FLAG_DISABLED, false);
     // Not a set item, no inventory, or no unit: 0.
     CItems::SetItemQuality(pB, QUALITY_UNIQUE);
     CHECK(CItems::GetEquippedSetItemsMask(pPlayer, pB, 1) == 0u);
@@ -899,7 +899,7 @@ TEST_CASE("d2common: the set mask has a bit per worn item of the same set") {
 
     // PlayerGetUnidentifiedItemsCount: worn items count unless identified.
     CHECK(CItems::PlayerGetUnidentifiedItemsCount(pPlayer) == 2);
-    D2cItemFlag(pA, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pA, ITEM_FLAG_IDENTIFIED);
     CHECK(CItems::PlayerGetUnidentifiedItemsCount(pPlayer) == 1);
     CHECK(CItems::PlayerGetUnidentifiedItemsCount(pBare) == 0);
 

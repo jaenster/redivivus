@@ -215,7 +215,7 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
         Monsters::InitUmods(pGame, pMonster, 0xc, 1);
         Monsters::InitUmods(pGame, pMonster, 0x16, 1);
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_SistersBurialGrounds);
-        D2Common::DATATBLS::ItemStats::SetState(pMonster, STATE_corpse_noselect, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pMonster, UNIT_STATE_CORPSE_NOSELECT, 1);
         return;
       case MonsterUnitSandMaggotQueen:
         Monsters::InitUmods(pGame, pMonster, 0x17, 1);

@@ -492,7 +492,7 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, ::UNIT * pUnit) {
     }
     if (pGfxData->nMode == 4) {
       uint8_t nVariant = (uint8_t)D2Common::ITEMS::Items::GetItemDataVariant(pUnit);
-      if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x196, ".\\ENGINE\\GfxUtil.cpp") && D2Common::ITEMS::Items::GetItemQuality(pUnit) == 5) {
+      if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x196, ".\\ENGINE\\GfxUtil.cpp") && D2Common::ITEMS::Items::GetItemQuality(pUnit) == 5) {
         D2SetItemsTxt* pSetItemsTxt = D2Common::DATATBLS::ItemTbls::GetSetItemsLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit));
         if (pSetItemsTxt && pSetItemsTxt->invfile[0]) {
           pGfxData->dwFlags |= 0x10;
@@ -506,7 +506,7 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, ::UNIT * pUnit) {
         }
       }
 
-      if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x1ae, ".\\ENGINE\\GfxUtil.cpp") && D2Common::ITEMS::Items::GetItemQuality(pUnit) == 7) {
+      if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x1ae, ".\\ENGINE\\GfxUtil.cpp") && D2Common::ITEMS::Items::GetItemQuality(pUnit) == 7) {
         int nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
         if (nFileIndex > 0) {
           D2UniqueItemsTxt* pUniqueItemsTxt = D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(nFileIndex);
@@ -633,7 +633,7 @@ static int32_t sGetBodyLocWeaponToken(int32_t nBodyLoc, ::UNIT * pUnit) {
       if (nBodyLoc != 5 && nBodyLoc != 6) {
         holy_shield_or_none:
         if (nBodyLoc == 7) {
-          eHolyShieldState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_holyshield);
+          eHolyShieldState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_HOLYSHIELD);
           if (eHolyShieldState) {
             eHolyShieldState = D2Common::INVENTORY::Inventory::GetEquippedShield(pInventory, nullptr);
             if (eHolyShieldState) {
@@ -980,7 +980,7 @@ BOOL __fastcall GetEtherealTransparency(::UNIT * pUnit, int32_t nComponent, uint
               while (true) {
                 pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
                 if (pCarriedItem) {
-                  _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pCarriedItem, ITEMFLAG_ETHEREAL, 0x5e6, ".\\ENGINE\\GfxUtil.cpp");
+                  _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pCarriedItem, ITEM_FLAG_ETHEREAL, 0x5e6, ".\\ENGINE\\GfxUtil.cpp");
                   if (_bIsEthereal) {
                     break;
                   }
@@ -1029,7 +1029,7 @@ BOOL __fastcall GetEtherealTransparency(::UNIT * pUnit, int32_t nComponent, uint
         {
           pValue = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
           if (pValue) {
-            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pValue, ITEMFLAG_ETHEREAL, 0x611, ".\\ENGINE\\GfxUtil.cpp");
+            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pValue, ITEM_FLAG_ETHEREAL, 0x611, ".\\ENGINE\\GfxUtil.cpp");
             if (_bIsEthereal) {
               *pOutTransTable = 1;
               return 1;
@@ -1042,7 +1042,7 @@ BOOL __fastcall GetEtherealTransparency(::UNIT * pUnit, int32_t nComponent, uint
         {
           pValue = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
           if (pValue) {
-            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pValue, ITEMFLAG_ETHEREAL, 0x61c, ".\\ENGINE\\GfxUtil.cpp");
+            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pValue, ITEM_FLAG_ETHEREAL, 0x61c, ".\\ENGINE\\GfxUtil.cpp");
             if (_bIsEthereal) {
               *pOutTransTable = 1;
               return 1;
@@ -1055,7 +1055,7 @@ BOOL __fastcall GetEtherealTransparency(::UNIT * pUnit, int32_t nComponent, uint
         {
           pValue = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 7);
           if (pValue) {
-            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pValue, ITEMFLAG_ETHEREAL, 0x627, ".\\ENGINE\\GfxUtil.cpp");
+            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pValue, ITEM_FLAG_ETHEREAL, 0x627, ".\\ENGINE\\GfxUtil.cpp");
             if (_bIsEthereal) {
               *pOutTransTable = 2;
               return 1;
@@ -1096,12 +1096,12 @@ uint8_t * __fastcall GetItemColorForBodyLoc(::UNIT * pUnit, int32_t nBodyLoc, ui
         return pDefaultColor;
       }
 
-      _bIsBrokenOrDisabled = D2Common::ITEMS::Items::CheckItemFlag(pWornItem, ITEMFLAG_BROKEN, 0x656, ".\\ENGINE\\GfxUtil.cpp");
+      _bIsBrokenOrDisabled = D2Common::ITEMS::Items::CheckItemFlag(pWornItem, ITEM_FLAG_BROKEN, 0x656, ".\\ENGINE\\GfxUtil.cpp");
       if (_bIsBrokenOrDisabled) {
         return pDefaultColor;
       }
 
-      _bIsBrokenOrDisabled = D2Common::ITEMS::Items::CheckItemFlag(pWornItem, ITEMFLAG_DISABLED, 0x657, ".\\ENGINE\\GfxUtil.cpp");
+      _bIsBrokenOrDisabled = D2Common::ITEMS::Items::CheckItemFlag(pWornItem, ITEM_FLAG_DISABLED, 0x657, ".\\ENGINE\\GfxUtil.cpp");
       if (_bIsBrokenOrDisabled) {
         return pDefaultColor;
       }

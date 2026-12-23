@@ -704,7 +704,7 @@ uint32_t __fastcall CheckTargetFlags(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t n
           return 0;
         }
       }
-      if (!(nTargetFlags & 0x80000) || (bInTown = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_justhit) , !bInTown)) {
+      if (!(nTargetFlags & 0x80000) || (bInTown = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, UNIT_STATE_JUSTHIT) , !bInTown)) {
         if (!(nTargetFlags & 0x200)) {
           return 1;
         }
@@ -865,7 +865,7 @@ void __fastcall ApplyAreaEffect(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX,
     } while ((uintptr_t)nCallbackArg < (uint32_t)nRoomCount);
 }
 
-// Resolves and applies a skill hit to a target unit. Resolves missile owner if the attacker is a missile. Checks block/evasion (setting hit/block/evade/dodge flags in pDamage->wResultFlags). Sets interrupt flag if target lacks STATE_uninterruptable. Applies critical damage modifier, then calls DamageApplyDamageToUnit if the hit flag is set, followed by GetHitCalculation for post-hit effects.
+// Resolves and applies a skill hit to a target unit. Resolves missile owner if the attacker is a missile. Checks block/evasion (setting hit/block/evade/dodge flags in pDamage->wResultFlags). Sets interrupt flag if target lacks UNIT_STATE_UNINTERRUPTABLE. Applies critical damage modifier, then calls DamageApplyDamageToUnit if the hit flag is set, followed by GetHitCalculation for post-hit effects.
 // 1.14d mac: 0026859e
 void __fastcall ApplyDamageToTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTargetUnit, D2DamageStrc * pDamage, uint32_t dwUnused) {
     BOOL eUnitState;
@@ -900,7 +900,7 @@ void __fastcall ApplyDamageToTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
       pDamage->wResultFlags &= 0xfffe;
     }
     if (pDamage->wResultFlags & 1) {
-      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, STATE_uninterruptable);
+      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, UNIT_STATE_UNINTERRUPTABLE);
       if (!eUnitState) {
         pDamage->wResultFlags |= 4;
       }
@@ -1147,7 +1147,7 @@ static inline BOOL IsPlayerInline(::UNIT * pUnit) {
     return pUnit && UnitGetType(pUnit) == UNIT_PLAYER;
 }
 
-// Deducts mana cost for casting a skill, or converts it to life if the caster has STATE_blood_mana. For charged skills (owner GUID != -1) delegates to sUseChargedSkillCharge. Computes mana cost from SkillsTxt (mana + lvlmana*(level-1)) shifted by manashift, enforces minmana floor. Returns 1 on successful deduction or charge use, 0 if insufficient mana or no mana entry, 1 if unit is not a player.
+// Deducts mana cost for casting a skill, or converts it to life if the caster has UNIT_STATE_BLOOD_MANA. For charged skills (owner GUID != -1) delegates to sUseChargedSkillCharge. Computes mana cost from SkillsTxt (mana + lvlmana*(level-1)) shifted by manashift, enforces minmana floor. Returns 1 on successful deduction or charge use, 0 if insufficient mana or no mana entry, 1 if unit is not a player.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 002690e4
 BOOL __fastcall CalcManaUse(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel) {
@@ -1179,7 +1179,7 @@ BOOL __fastcall CalcManaUse(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkil
       nManaCost = nMinManaCost;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blood_mana)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_BLOOD_MANA)) {
       return SkillEMonst::ProcessBloodMana(pUnit, nManaCost);
     }
 
@@ -1197,7 +1197,7 @@ BOOL __fastcall DeductManaCost(::UNIT * pUnit, int32_t nManaCost) {
       return 1;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blood_mana)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_BLOOD_MANA)) {
       return SkillEMonst::ProcessBloodMana(pUnit, nManaCost);
     }
 
@@ -2237,22 +2237,22 @@ void __fastcall CreateMissileStar(::SGAMEDATA * pGame, int32_t nMissileCount, D2
     }
 }
 
-// Server-side: gives a player a temporary weapon item in the free weapon hand for skills that require one. Inspects the player's R_ARM/L_ARM body-loc items; if a hand is empty (or the held item is not a one-handed weapon) it generates a normal-quality item of szItemCode via CreateItemInstance at the appropriate ilvl and equips it to that body location (BODYLOC_R_ARM=4 / L_ARM=5) via EquipItemToBodyLoc. No-op for non-player units. Halts with Fog error 0xf4c (bad item code) or 0xf55 (item creation failed).
+// Server-side: gives a player a temporary weapon item in the free weapon hand for skills that require one. Inspects the player's R_ARM/L_ARM body-loc items; if a hand is empty (or the held item is not a one-handed weapon) it generates a normal-quality item of szItemCode via CreateItemInstance at the appropriate ilvl and equips it to that body location (INVBODYLOC_RARM=4 / L_ARM=5) via EquipItemToBodyLoc. No-op for non-player units. Halts with Fog error 0xf4c (bad item code) or 0xf55 (item creation failed).
 int32_t __fastcall SpawnWeaponForHand(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwItemCode) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
-      ::UNIT* pRightItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
-      ::UNIT* pLeftItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
+      ::UNIT* pRightItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_RARM);
+      ::UNIT* pLeftItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_LARM);
       eD2BodyLocDWORD eBodyLoc;
       BOOL bEquip = 0;
       if (!pRightItem && !pLeftItem) {
-        eBodyLoc = BODYLOC_R_ARM;
+        eBodyLoc = INVBODYLOC_RARM;
         bEquip = 1;
-      } else if (!pRightItem && pLeftItem && !D2Common::ITEMS::Items::IsTwoHanded(pLeftItem) && !D2Common::ITEMS::Items::ITEMSIsA(pLeftItem, ITEMTYPE_Weapon)) {
-        eBodyLoc = BODYLOC_R_ARM;
+      } else if (!pRightItem && pLeftItem && !D2Common::ITEMS::Items::IsTwoHanded(pLeftItem) && !D2Common::ITEMS::Items::ITEMSIsA(pLeftItem, ITEMTYPE_WEAPON_TYPE)) {
+        eBodyLoc = INVBODYLOC_RARM;
         bEquip = 1;
-      } else if (!pLeftItem && pRightItem && !D2Common::ITEMS::Items::IsTwoHanded(pRightItem) && !D2Common::ITEMS::Items::ITEMSIsA(pRightItem, ITEMTYPE_Weapon)) {
-        eBodyLoc = BODYLOC_L_ARM;
+      } else if (!pLeftItem && pRightItem && !D2Common::ITEMS::Items::IsTwoHanded(pRightItem) && !D2Common::ITEMS::Items::ITEMSIsA(pRightItem, ITEMTYPE_WEAPON_TYPE)) {
+        eBodyLoc = INVBODYLOC_LARM;
         bEquip = 1;
       }
 
@@ -2419,7 +2419,7 @@ static void __stdcall sInitSummonedPet(::UNIT * pUnit, ::SGAMEDATA * pGame, D2Mo
       nOwnerUnitGUID = !pOwner ? -1 : UnitGetId(pOwner);
 
       Ai::AiGeneral::AssignMinionOwner(pGame, pMonster, nOwnerUnitGUID, eUnitType, 0, 0);
-      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pMonster, STATE_uninterruptable);
+      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pMonster, UNIT_STATE_UNINTERRUPTABLE);
       if (eUnitState) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100c);
         exit(-1);
@@ -2824,7 +2824,7 @@ static inline int GetMonBaseIdInline(int nMonsterId) {
 BOOL __fastcall CanSwitchAi(::UNIT * pUnit, int32_t nAiSpecialState) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       int nBaseId = GetMonBaseIdInline(UnitGetClass(pUnit));
-      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nBaseId == eD2MonsterClassId_ns::MonsterUnitImp1 && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_attached)) {
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nBaseId == eD2MonsterClassId_ns::MonsterUnitImp1 && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_ATTACHED)) {
         return 0;
       }
     }
@@ -3163,7 +3163,7 @@ void __fastcall DefaultExpireFunc(::UNIT * pUnit, eD2States eState, D2StatListEx
     PLAYER::PlayerPets::PetsRecalculateAllPetLimits(pGame, pUnit);
 }
 
-// Server-side: applies a state/aura (e.g. a curse or buff) with an optional frame-based expiry onto pStateExArg->pTarget. Validates the state id and (for monster targets) that the monster is non-NPC and attackable. For curse states, reduces duration by the target's curse_resistance and aborts if resistance>=99 or the target has STATE_attract immunity. If an identical existing state (same state/skill/level) is present it just refreshes the timeout; a stronger existing level blocks the new one, a weaker one is removed. Allocates a fresh D2StatListExStrc, sets state/skill/level/stat, attaches it to the unit, schedules an expiry event (timer id 0xc), sets aura/expire flags, and installs the expire callback (DefaultExpireFunction if none given). Returns the resulting stat list, or NULL on rejection.
+// Server-side: applies a state/aura (e.g. a curse or buff) with an optional frame-based expiry onto pStateExArg->pTarget. Validates the state id and (for monster targets) that the monster is non-NPC and attackable. For curse states, reduces duration by the target's curse_resistance and aborts if resistance>=99 or the target has UNIT_STATE_ATTRACT immunity. If an identical existing state (same state/skill/level) is present it just refreshes the timeout; a stronger existing level blocks the new one, a weaker one is removed. Allocates a fresh D2StatListExStrc, sets state/skill/level/stat, attaches it to the unit, schedules an expiry event (timer id 0xc), sets aura/expire flags, and installs the expire callback (DefaultExpireFunction if none given). Returns the resulting stat list, or NULL on rejection.
 // 1.14d mac: 002696b5
 D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateExArg) {
     D2MonStats2Txt* pMonStats2Txt;
@@ -3225,7 +3225,7 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
         pStateExArg->nDurationInFrames = pExpiryFrame - nCurseResistVal;
       }
 
-      bHasCurseImmunityState = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_attract);
+      bHasCurseImmunityState = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_ATTRACT);
       if (bHasCurseImmunityState) {
         return nullptr;
       }
@@ -3503,17 +3503,17 @@ static void __stdcall sSetTimeoutEffect(::SGAMEDATA * pGame, int32_t timeoutFram
       return;
     }
 
-    D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_skilldelay);
+    D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_SKILLDELAY);
     if (!pStatsEx) {
       pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nFrame, GetTypeInline(pUnit), GetGUIDInline(pUnit));
       if (!pStatsEx) {
         return;
       }
 
-      D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_skilldelay);
+      D2Common::Stats::StatsEx::SetState(pStatsEx, UNIT_STATE_SKILLDELAY);
       D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, DefaultExpireFunc);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_skilldelay, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SKILLDELAY, 1);
     }
 
     D2Common::Stats::StatsEx::SetStatListTimeout(pStatsEx, nFrame);
@@ -4189,7 +4189,7 @@ BOOL __fastcall AllocSkillPoint(::UNIT * pUnit, eD2Skills eSkill) {
     int nNewLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
     GAME::SCmd::SendSetSkillLevel(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0xd73), pUnit, eSkill, nNewLevel, 0);
     eD2States eState = D2Common::Skills::GetPassiveState(eSkill);
-    if (eState != STATE_none) {
+    if (eState != UNIT_STATE_NONE) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
     }
 
@@ -4214,9 +4214,9 @@ void __fastcall SelectSkill(::UNIT * pUnit, int32_t leftOrRight, eD2Skills eSkil
     }
     if (!leftOrRight) {
       BOOL eStateNoManaRegen;
-      eStateNoManaRegen = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_nomanaregen);
+      eStateNoManaRegen = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_NOMANAREGEN);
       if (eStateNoManaRegen) {
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 0);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 0);
       }
     }
 
@@ -4306,13 +4306,13 @@ void __fastcall ClearSkills(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     ITEMS::ItemMode::UpdatePlayerItemState(pGame, pUnit, 1);
 }
 
-// Applies STATE_stunned to a non-boss, non-special monster unit. Skips if already STATE_uninterruptable. Allocates a stat list expiring in 100 game frames, attaches STATE_stunned state, schedules a game event, then interrupts the monster's current AI by calling SetCurrentSkill(Neutral) and ExecuteLifecycleTransition. Extends existing stun timeout if a stun statlist is already present.
+// Applies UNIT_STATE_STUNNED to a non-boss, non-special monster unit. Skips if already UNIT_STATE_UNINTERRUPTABLE. Allocates a stat list expiring in 100 game frames, attaches UNIT_STATE_STUNNED state, schedules a game event, then interrupts the monster's current AI by calling SetCurrentSkill(Neutral) and ExecuteLifecycleTransition. Extends existing stun timeout if a stun statlist is already present.
 // 1.14d mac: 0026e447
 void __fastcall ApplyStunState(::SGAMEDATA * pGame, ::UNIT * pAttacker, ::UNIT * pUnit, eD2States eState) {
     int pExtendedExpiryFrame;
     D2ModeChangeStrc sMonsterKill;
     ::SGAMEDATA* pGameSaved = pGame;
-    BOOL eExistingStunState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
+    BOOL eExistingStunState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE);
     if (!(!eExistingStunState && (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER)) {
       return;
     }
@@ -4335,10 +4335,10 @@ void __fastcall ApplyStunState(::SGAMEDATA * pGame, ::UNIT * pAttacker, ::UNIT *
       pGame = pGameSaved;
       if (pStatListEx) {
         GAME::Event::SetEvent(pGameSaved, pUnit, 0xc, dwStunExpireFrame, 0, 0);
-        D2Common::Stats::StatsEx::SetState(pStatListEx, STATE_stunned);
+        D2Common::Stats::StatsEx::SetState(pStatListEx, UNIT_STATE_STUNNED);
         D2Common::Stats::StatsEx::SetExpireFunc(pStatListEx, DefaultExpireFunc);
         D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatListEx, 1);
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_stunned, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_STUNNED, 1);
         pGame = pGameSaved;
       }
     } else {
@@ -4361,7 +4361,7 @@ static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
 
 void __fastcall StunExpireAndRestoreAi(::UNIT * pUnit, eD2States eState, D2StatListExStrc * pStatListEx) {
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    BOOL eUninterruptState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
+    BOOL eUninterruptState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE);
     if (eUninterruptState) {
       return;
     }

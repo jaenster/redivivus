@@ -369,7 +369,7 @@ static void __stdcall sMaximizeStatForEnhanced(eD2UnitStat eEnhancedProp, UNIT *
       case UNITSTAT_item_maxdamage_percent:
 
       case UNITSTAT_maxdamage:
-        bIsType = Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon);
+        bIsType = Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
       if (bIsType) {
         if (pItemsTxt->nMaxDam) {
           Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, (uint32_t)pItemsTxt->nMaxDam, 0);
@@ -389,7 +389,7 @@ static void __stdcall sMaximizeStatForEnhanced(eD2UnitStat eEnhancedProp, UNIT *
       case UNITSTAT_item_mindamage_percent:
 
       case UNITSTAT_mindamage:
-        bIsType = Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon);
+        bIsType = Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
       if (bIsType) {
         if (pItemsTxt->nMinDam) {
           Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, (uint32_t)pItemsTxt->nMinDam, 0);
@@ -560,7 +560,7 @@ static void __stdcall sPropertyFuncSimpleStatThunk1(int32_t bClearStat, int32_t 
 // - fparam: socket count value
 // Logic:
 // 1. Validate property pointer is not NULL
-// 2. Set ITEMFLAG_SOCKETED flag on item
+// 2. Set ITEM_FLAG_SOCKETED flag on item
 // 3. Call SetSocketCount with value from property.param
 // This function does NOT use the stat system - it directly modifies the item's
 // socketed flag and socket count fields.
@@ -578,7 +578,7 @@ int32_t __fastcall ApplySocketCount(int32_t nType, UNIT * pUnit, UNIT * pItemUni
       exit(-1);
     }
 
-    Items::EditItemDataItemFlag(pItemUnit, ITEMFLAG_SOCKETED, 1);
+    Items::EditItemDataItemFlag(pItemUnit, ITEM_FLAG_SOCKETED, 1);
     Items::SetSocketCount(pItemUnit, pProperty->fparam);
     return 1;
 }
@@ -740,13 +740,13 @@ int32_t __fastcall PropertyFuncMinDamage(int32_t nType, UNIT * pUnit, UNIT * pIt
     }
 
     D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
-    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->nMinDam || !pItemsTxt->n2HandMinDam) {
+    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->nMinDam || !pItemsTxt->n2HandMinDam) {
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_mindamage, dwStatListFlags);
     }
-    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->n2HandMinDam || !pItemsTxt->nMinDam) {
+    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->n2HandMinDam || !pItemsTxt->nMinDam) {
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_mindamage, dwStatListFlags);
     }
-    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || Items::GetTxtItemTypesThrowable(pItemUnit)) {
+    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || Items::GetTxtItemTypesThrowable(pItemUnit)) {
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_mindamage, dwStatListFlags);
     }
 
@@ -761,7 +761,7 @@ int32_t __fastcall PropertyFuncMinDamage(int32_t nType, UNIT * pUnit, UNIT * pIt
 // Logic:
 // Identical to PropertyFuncMinDamage but applies to maximum damage stats.
 // 1. Roll value from property.min/max range
-// 2. Determine if item is weapon (checks ITEMTYPE_Weapon)
+// 2. Determine if item is weapon (checks ITEMTYPE_WEAPON_TYPE)
 // 3. Check ItemsTxt fields (nMaxDam, n2HandMaxDam) to determine which stats to apply
 // 4. Apply to appropriate max damage stats based on weapon configuration
 // Handles same edge cases as MinDamage:
@@ -801,13 +801,13 @@ int32_t __fastcall PropertyFuncMaxDamage(int32_t nType, UNIT * pUnit, UNIT * pIt
     }
 
     D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
-    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
+    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
     }
-    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->n2HandMaxDam || !pItemsTxt->nMinDam) {
+    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->n2HandMaxDam || !pItemsTxt->nMinDam) {
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_maxdamage, dwStatListFlags);
     }
-    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || Items::GetTxtItemTypesThrowable(pItemUnit)) {
+    if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || Items::GetTxtItemTypesThrowable(pItemUnit)) {
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_maxdamage, dwStatListFlags);
     }
 
@@ -857,7 +857,7 @@ int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, UNIT * pUnit, UNIT 
       }
       int32_t nMaxDam = nMaxDamByte;
 
-      if (Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) && nMaxDam + nValue * nMaxDam / 100 <= nMaxDam) {
+      if (Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) && nMaxDam + nValue * nMaxDam / 100 <= nMaxDam) {
         if (pItemStats->nMinDam) {
           sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
         }
@@ -1047,11 +1047,11 @@ int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, UNIT * pUnit, UNI
     ScaleValueForStatType(eMaxStat, &nMax);
     if (eStatCode == UNITSTAT_mindamage) {
       D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
-      if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
+      if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
         sPropertyFuncSimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, UNITSTAT_mindamage, dwStatListFlags);
         sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
       }
-      if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->n2HandMaxDam || !pItemsTxt->nMinDam) {
+      if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->n2HandMaxDam || !pItemsTxt->nMinDam) {
         sPropertyFuncSimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_mindamage, dwStatListFlags);
         sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_maxdamage, dwStatListFlags);
       }
@@ -1292,8 +1292,8 @@ void __stdcall ApplyEtherealBonus(UNIT * pItem) {
       exit(-1);
     }
 
-    Items::EditItemDataItemFlag(pItem, ITEMFLAG_ETHEREAL, 1);
-    uint32_t bIsWeapon = Items::ITEMSIsA(pItem, ITEMTYPE_Weapon);
+    Items::EditItemDataItemFlag(pItem, ITEM_FLAG_ETHEREAL, 1);
+    uint32_t bIsWeapon = Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE);
     uint16_t nLayer = 0;
     if (bIsWeapon) {
       Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_mindamage, Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_mindamage, 0) * 3 / 2, nLayer);
@@ -1534,7 +1534,7 @@ uint32_t __stdcall MatchesRepairType(UNIT * pUnit, char * szRepairModes) {
     eD2ItemTypes eItemType = Items::GetItemDataType(pUnit);
     if (szRepairModes[1] != '\0') {
       uint32_t bIsTypeMatch;
-      bIsTypeMatch = Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon);
+      bIsTypeMatch = Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
       if (bIsTypeMatch && eItemType != ITEMTYPE_Staff && eItemType != ITEMTYPE_Bow && eItemType != ITEMTYPE_Crossbow && eItemType != ITEMTYPE_Scepter && eItemType != ITEMTYPE_Wand) {
         return 1;
       }
@@ -1728,7 +1728,7 @@ uint32_t __fastcall AddMinDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
     }
 
     int32_t nValue;
-    if (!Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon) || pItemsTxt->nMinDam || !pItemsTxt->n2HandMinDam) {
+    if (!Items::ITEMSIsA(pUnit2, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->nMinDam || !pItemsTxt->n2HandMinDam) {
       nValue = nRolledValue;
       if (pItemsTxt->nMinDam > 0 && (int)(pItemsTxt->nMinDam + nRolledValue) <= 0) {
         nValue = 1 - pItemsTxt->nMinDam;
@@ -1738,7 +1738,7 @@ uint32_t __fastcall AddMinDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
       }
     }
 
-    if (!Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon) || pItemsTxt->n2HandMinDam || !pItemsTxt->nMinDam) {
+    if (!Items::ITEMSIsA(pUnit2, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->n2HandMinDam || !pItemsTxt->nMinDam) {
       nValue = nRolledValue;
       if (pItemsTxt->n2HandMinDam > 0 && (int)(pItemsTxt->n2HandMinDam + nRolledValue) <= 0) {
         nValue = 1 - pItemsTxt->n2HandMinDam;
@@ -1748,7 +1748,7 @@ uint32_t __fastcall AddMinDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
       }
     }
 
-    if (Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon) && !Items::GetTxtItemTypesThrowable(pUnit2)) {
+    if (Items::ITEMSIsA(pUnit2, ITEMTYPE_WEAPON_TYPE) && !Items::GetTxtItemTypesThrowable(pUnit2)) {
       return nRolledValue;
     }
 
@@ -1782,7 +1782,7 @@ uint32_t __fastcall AddMaxDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
     }
 
     int32_t nValue;
-    if (!Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
+    if (!Items::ITEMSIsA(pUnit2, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
       nValue = nRolledValue;
       if (pItemsTxt->nMaxDam > 0 && (int)(pItemsTxt->nMaxDam + nRolledValue) <= 0) {
         nValue = -pItemsTxt->nMaxDam;
@@ -1792,7 +1792,7 @@ uint32_t __fastcall AddMaxDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
       }
     }
 
-    if (!Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon) || pItemsTxt->n2HandMaxDam || !pItemsTxt->nMaxDam) {
+    if (!Items::ITEMSIsA(pUnit2, ITEMTYPE_WEAPON_TYPE) || pItemsTxt->n2HandMaxDam || !pItemsTxt->nMaxDam) {
       nValue = nRolledValue;
       if (pItemsTxt->n2HandMaxDam > 0 && (int)(pItemsTxt->n2HandMaxDam + nRolledValue) <= 0) {
         nValue = -pItemsTxt->n2HandMaxDam;
@@ -1802,7 +1802,7 @@ uint32_t __fastcall AddMaxDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
       }
     }
 
-    if (Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon) && !Items::GetTxtItemTypesThrowable(pUnit2)) {
+    if (Items::ITEMSIsA(pUnit2, ITEMTYPE_WEAPON_TYPE) && !Items::GetTxtItemTypesThrowable(pUnit2)) {
       return nRolledValue;
     }
 
@@ -1842,7 +1842,7 @@ uint32_t __fastcall AddEnhancedDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit
 
     int nBaseClassId;
     D2ItemsTxt* pBaseTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
-    if (pBaseTxt && Items::ITEMSIsA(pItem, ITEMTYPE_Weapon)) {
+    if (pBaseTxt && Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE)) {
       if (pBaseTxt->nMinDam) {
         Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_mindamage, pBaseTxt->nMinDam, 0);
       }
@@ -1855,7 +1855,7 @@ uint32_t __fastcall AddEnhancedDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit
     }
 
     pBaseTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
-    if (pBaseTxt && Items::ITEMSIsA(pItem, ITEMTYPE_Weapon)) {
+    if (pBaseTxt && Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE)) {
       if (pBaseTxt->nMaxDam) {
         Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_maxdamage, pBaseTxt->nMaxDam, 0);
       }
@@ -1872,7 +1872,7 @@ uint32_t __fastcall AddEnhancedDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit
     DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
     DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
     int nMaxDam = pItemsTxt->n2HandMaxDam > pItemsTxt->nMaxDam ? pItemsTxt->n2HandMaxDam : pItemsTxt->nMaxDam;
-    if (Items::ITEMSIsA(pItem, ITEMTYPE_Weapon) && DATATBLS::DataTbls::D2ApplyPercent(nMaxDam, nPercent, 100) + nMaxDam <= nMaxDam) {
+    if (Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE) && DATATBLS::DataTbls::D2ApplyPercent(nMaxDam, nPercent, 100) + nMaxDam <= nMaxDam) {
       return AddMaxDamage(nType, pUnit, pItem, pProperty, nSet, nStatId, 0, 1, nState, dwFlags, pContextUnit);
     }
 
@@ -1994,7 +1994,7 @@ uint32_t __fastcall AddSkillOnEvent(uint32_t nType, UNIT * pUnit, UNIT * pUnit2,
     return AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, (int16_t)nStatId, (eSkill << 6) + (nSkillLevel & 0x3fU), nMaxCharges, nState);
 }
 
-// Sets the socket count on an item unit. Computes the socket cap from the item's grid dimensions (width*height, max 6) and the item's own max socket limit, rolls a random socket count if none supplied, clamps to [1, cap], then sets ITEMFLAG_SOCKETED and UNITSTAT_item_numsockets on the item. Returns the final socket count, or 0 if the item is invalid or has zero area.
+// Sets the socket count on an item unit. Computes the socket cap from the item's grid dimensions (width*height, max 6) and the item's own max socket limit, rolls a random socket count if none supplied, clamps to [1, cap], then sets ITEM_FLAG_SOCKETED and UNITSTAT_item_numsockets on the item. Returns the final socket count, or 0 if the item is invalid or has zero area.
 // 1.14d mac: 0016ce8c
 uint32_t __fastcall SetSockets(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, int nRolledValue, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     if (!pProperty) {
@@ -2028,7 +2028,7 @@ uint32_t __fastcall SetSockets(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2Se
       return 0;
     }
 
-    Items::EditItemDataItemFlag(pUnit2, ITEMFLAG_SOCKETED, 1);
+    Items::EditItemDataItemFlag(pUnit2, ITEM_FLAG_SOCKETED, 1);
     Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_item_numsockets, nCount, 0);
     return nCount;
 }
@@ -3440,12 +3440,12 @@ int __stdcall RollRunewordMostlikely(UNIT * pUnit, UNIT * pUnit2, uint32_t dwUnu
       return 0;
     }
 
-    D2StatListExStrc* pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_runeword, 0x40);
+    D2StatListExStrc* pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_RUNEWORD, 0x40);
     if (pStatList) {
       return 0;
     }
 
-    Items::EditItemDataItemFlag(pUnit, ITEMFLAG_RUNEWORD, 1);
+    Items::EditItemDataItemFlag(pUnit, ITEM_FLAG_RUNEWORD, 1);
     int32_t nPropIdx = 0;
     D2SetsTxtFStrc* pPropEntry = pRuneTable->sEntry;
     do {
@@ -3527,7 +3527,7 @@ void __stdcall ApplyRunewordProperties(UNIT * pUnit, D2SetsTxtFStrc * pProperty,
     }
 
     sApplyPropertyToUnitStats(7, nullptr, pUnit, pProperty, 0, 0, 0, pProperty, 0, 0x40, nullptr);
-    BOOL bIsEthereal = Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0x858, ".\\ITEMS\\ItemMods.cpp");
+    BOOL bIsEthereal = Items::CheckItemFlag(pUnit, ITEM_FLAG_ETHEREAL, 0x858, ".\\ITEMS\\ItemMods.cpp");
     if (!bIsEthereal) {
       return;
     }

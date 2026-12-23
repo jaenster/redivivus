@@ -99,7 +99,7 @@ BOOL __fastcall SrvStFuncPowerStrike(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
 static void __stdcall sUseQuanityAndDurability(::SGAMEDATA * pGame, int32_t nChancePct, int32_t nDurabilityLoss, ::UNIT * pUnit, ::UNIT * pUnit2) {
     int nCurrentDurability;
     uint32_t sNewSeed;
-    uint32_t bIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon);
+    uint32_t bIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_WEAPON_TYPE);
     if (!bIsWeapon) {
       return;
     }
@@ -939,7 +939,7 @@ BOOL __fastcall SrvDoFuncSummonDecoy(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     return 1;
 }
 
-// Summon Valkyrie do-func. Looks up the Valkyrie monster class via GetSummonMonsterClassId, creates the pet unit via CreateSummon, then: revives the corpse slot via SKILLNEC_ReviveCorpseAsMinion, applies summon buffs, fires the AI-think timer event, applies the STATE_valkyrie aura state, stores the owner, and adds the unit to the target node table.
+// Summon Valkyrie do-func. Looks up the Valkyrie monster class via GetSummonMonsterClassId, creates the pet unit via CreateSummon, then: revives the corpse slot via SKILLNEC_ReviveCorpseAsMinion, applies summon buffs, fires the AI-think timer event, applies the UNIT_STATE_VALKYRIE aura state, stores the owner, and adds the unit to the target node table.
 // 1.14d mac: 00248345
 BOOL __fastcall SrvDoFuncSummonValkyrie(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -982,7 +982,7 @@ BOOL __fastcall SrvDoFuncSummonValkyrie(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     SkillNec::ApplySummonBuffs(pGame, pUnit, pValkyrie, eSkill, nSkillLvl, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl));
     GAME::Event::RemoveUnitTimersByType(pGame, pValkyrie, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pValkyrie, 2, pGame->dwGameFrame + 0x14, 0, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pValkyrie, STATE_valkyrie, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pValkyrie, UNIT_STATE_VALKYRIE, 1);
     D2Common::Units::StoreOwner(pValkyrie, pUnit);
     GAME::Targets::CreateUnitNode(pGame, pValkyrie, nullptr, pUnit->nListNo);
     return 1;

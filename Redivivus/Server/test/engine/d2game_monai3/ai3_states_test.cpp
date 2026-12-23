@@ -32,10 +32,10 @@ void CheckSound(UNIT * pUnit) {
     CHECK(Mode(pUnit) < 16u);
 }
 
-// In a sequence (STATE_uninterruptable) no mode may be changed: ExecuteLifecycleTransition halts
+// In a sequence (UNIT_STATE_UNINTERRUPTABLE) no mode may be changed: ExecuteLifecycleTransition halts
 // (MonsterMode.cpp 0x753). Such a monster is replaced.
 bool Busy(UNIT * p) {
-    return D2Common::DATATBLS::ItemStats::StatsGetState(p, STATE_uninterruptable) != 0;
+    return D2Common::DATATBLS::ItemStats::StatsGetState(p, UNIT_STATE_UNINTERRUPTABLE) != 0;
 }
 
 // GetOwnerUnit finds the owner through the AI record's game, null on a plain spawn.

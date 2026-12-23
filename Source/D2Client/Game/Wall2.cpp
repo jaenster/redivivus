@@ -330,15 +330,15 @@ void __fastcall DrawWorldUnit(::UNIT * pUnit, uint32_t nGamma, uint32_t bForce) 
       return;
     }
 
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PLAYERBODY)) {
       return;
     }
 
     if (!bForce && pUnit && (int)UnitGetType(pUnit) > 0 && (int)UnitGetType(pUnit) <= 2) {
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_attached)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_ATTACHED)) {
         return;
       }
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INVIS)) {
         return;
       }
     }

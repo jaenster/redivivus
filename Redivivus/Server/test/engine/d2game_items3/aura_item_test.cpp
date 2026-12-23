@@ -28,7 +28,7 @@ UNIT * WearCap(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue, int32_t nLayer) 
         return nullptr;
     }
     BOOL bBad = 0;
-    if (!IMode::EquipItemToBodyLoc(d2game_items::Town().pGame, pUnit, UnitGetId(pItem), BODYLOC_HEAD, 1, &bBad)) {
+    if (!IMode::EquipItemToBodyLoc(d2game_items::Town().pGame, pUnit, UnitGetId(pItem), INVBODYLOC_HEAD, 1, &bBad)) {
         Inv::SetCursorItem(pUnit->pInventory, nullptr);
         d2game_items::FreeItem(pItem);
         return nullptr;
@@ -60,9 +60,9 @@ TEST_CASE("d2game items3: a worn item_aura stat runs the aura timer until the it
     // ProcessPeriodicAuraTick: event 9 (periodic stats) armed for the owner.
     CHECK(GetTimerFrameOrZero(pGame, pUnit) > pGame->dwGameFrame);
     // Off to the cursor (0x1C, head = 1): DeactivateAura clears the state and the timer.
-    CHECK(Send(tPlayer, Pkt(0x1c).U16(BODYLOC_HEAD)) == kOk);
+    CHECK(Send(tPlayer, Pkt(0x1c).U16(INVBODYLOC_HEAD)) == kOk);
     CHECK(HandItem(pUnit) == pCap);
-    CHECK_FALSE(HasState(pUnit, STATE_might));
+    CHECK_FALSE(HasState(pUnit, UNIT_STATE_MIGHT));
     CHECK(GetTimerFrameOrZero(pGame, pUnit) == 0u);
     Inv::SetCursorItem(pUnit->pInventory, nullptr);
     d2game_items::FreeItem(pCap);
@@ -73,13 +73,13 @@ TEST_CASE("d2game items3: a worn state stat gives the owner the state and taking
     TestPlayer tPlayer(4, "I3StateStat");
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
-    REQUIRE_FALSE(HasState(pUnit, STATE_conviction));
+    REQUIRE_FALSE(HasState(pUnit, UNIT_STATE_CONVICTION));
     // UNITSTAT_state, layer = the state: on with a non-zero value.
-    UNIT * pCap = WearCap(pUnit, UNITSTAT_state, 1, STATE_conviction);
+    UNIT * pCap = WearCap(pUnit, UNITSTAT_state, 1, UNIT_STATE_CONVICTION);
     REQUIRE(pCap != nullptr);
-    CHECK(HasState(pUnit, STATE_conviction));
-    CHECK(Send(tPlayer, Pkt(0x1c).U16(BODYLOC_HEAD)) == kOk);
-    CHECK_FALSE(HasState(pUnit, STATE_conviction));
+    CHECK(HasState(pUnit, UNIT_STATE_CONVICTION));
+    CHECK(Send(tPlayer, Pkt(0x1c).U16(INVBODYLOC_HEAD)) == kOk);
+    CHECK_FALSE(HasState(pUnit, UNIT_STATE_CONVICTION));
     Inv::SetCursorItem(pUnit->pInventory, nullptr);
     d2game_items::FreeItem(pCap);
 }

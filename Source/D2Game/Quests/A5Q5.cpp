@@ -127,8 +127,8 @@ static bool sKillAndRemoveAncient(::SGAMEDATA * pGame, DWORD nUnitGUID) {
       return false;
     }
 
-    eD2States eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pAncientUnit, STATE_uninterruptable);
-    if (eUnitState != STATE_none) {
+    eD2States eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pAncientUnit, UNIT_STATE_UNINTERRUPTABLE);
+    if (eUnitState != UNIT_STATE_NONE) {
       UNIT::SUnit::SetUninterruptableState(pAncientUnit, 0);
     }
 

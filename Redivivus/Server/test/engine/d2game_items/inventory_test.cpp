@@ -53,7 +53,7 @@ TEST_CASE("d2game items: starter items follow the charstats.txt item columns") {
                 } else {
                     CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Container);
                 }
-                CHECK(CItems::CheckItemFlag(pItem, ITEMFLAG_BEGINNER, __LINE__, (char *)__FILE__));
+                CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_BEGINNER, __LINE__, (char *)__FILE__));
             }
         }
         CHECK(CountItems(tHero.pPlayer) == nExpected);
