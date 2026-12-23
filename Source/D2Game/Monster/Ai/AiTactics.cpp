@@ -270,7 +270,7 @@ using ::D2Common::Units::GetAnimModeInline;
       return nullptr;
     }
 
-    if (!MonStatsFlagBit(!pUnit ? -1 : UnitGetClass(pUnit), interact)) {
+    if (!MonStatsFlagBit(!pUnit ? -1 : UnitGetClass(pUnit), MONFLAG_INTERACT)) {
       pSearchData->nBestDistance = nDistance;
       pSearchData->pBestUnit = pPlayerCandidate;
       return pPlayerCandidate;

@@ -420,7 +420,7 @@ ROOM * __fastcall FindSpawnLocationInLevel(DRLG * pDrlg, eD2LevelId eLevel, int3
 DRLG_ROOM * __fastcall AllocRoomEx(DRLG_LEVEL * pLevel, int nPresetType) {
     DRLG_ROOM* pRoomEx = D2_NEW_POOL_AT(pLevel->ptDrlg->pMemoryPool, DRLG_ROOM, ".\\DRLG\\DrlgRoom.cpp", 0x20);
     memset(pRoomEx, 0, sizeof(DRLG_ROOM));
-    pRoomEx->nPresetType = nPresetType;
+    pRoomEx->eRoomType = nPresetType;
     pRoomEx->ptDrlgLevel = pLevel;
     pRoomEx->fRoomStatus = '\x04';
     D2SeedStrc sNewSeed = D2_SEED_NEXT(pLevel->sSeed);
@@ -775,7 +775,7 @@ uint32_t __fastcall CheckWorldCoordsInRoomBounds(D2DrlgCoordsStrc * pRoomCoords,
 
 // 1.14d mac: 0014fe76
 uint32_t __fastcall CheckLOSDraw(DRLG_ROOM * pRoomEx) {
-    switch (pRoomEx->nPresetType) {
+    switch (pRoomEx->eRoomType) {
       case 1:
         {
           return 1;
@@ -792,12 +792,12 @@ uint32_t __fastcall CheckLOSDraw(DRLG_ROOM * pRoomEx) {
 }
 
 // Returns whether a RoomEx is preset type 1 and has the outdoor border flag.
-// Delegates to HasOutdoorBorderFlag if nPresetType == 1.
+// Delegates to HasOutdoorBorderFlag if eRoomType == 1.
 // Caller: DrlgRoomHasOutdoorBorder
 // 1.14d mac: 0014fe9c
 uint32_t __fastcall IsPresetWithOutdoorBorder(DRLG_ROOM * pRoomEx) {
     uint32_t bHasOutdoorBorder;
-    switch (pRoomEx->nPresetType) {
+    switch (pRoomEx->eRoomType) {
       case 1:
         {
           bHasOutdoorBorder = HasOutdoorBorderFlag(pRoomEx);
@@ -869,7 +869,7 @@ BOOL __fastcall HasWaypoint(DRLG_ROOM * pRoom) {
 }
 
 char * __fastcall GetPickedLevelPrestFilePathFromRoomEx(DRLG_ROOM * pRoomEx) {
-    if (pRoomEx->nPresetType == 2) {
+    if (pRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET) {
       char* szFilePath;
       szFilePath = Preset::GetPickedFilePathFromRoomEx(pRoomEx);
       return szFilePath;
@@ -1140,7 +1140,7 @@ DRLG * __fastcall GetDrlgFromRoomEx(DRLG_ROOM * pRoom) {
     }
 }
 
-// Fully tears down a DRLG_ROOM: frees tile data, nearby-room pointer array, outdoor or preset area data (by nPresetType), all preset units, all orth links (bidirectionally removing cross-references for type-1 orths), detaches the room from the level's linked list (decrementing nRoomExCount), frees room tiles and coord list, then frees the RoomEx struct itself from the pool.
+// Fully tears down a DRLG_ROOM: frees tile data, nearby-room pointer array, outdoor or preset area data (by eRoomType), all preset units, all orth links (bidirectionally removing cross-references for type-1 orths), detaches the room from the level's linked list (decrementing nRoomExCount), frees room tiles and coord list, then frees the RoomEx struct itself from the pool.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 // 1.14d mac: 0014f879
 void __fastcall FreeDrlgRoomEx2(DRLG_ROOM * pRoomEx) {
@@ -1152,7 +1152,7 @@ void __fastcall FreeDrlgRoomEx2(DRLG_ROOM * pRoomEx) {
       pRoomEx->pptVisibleRooms = 0;
     }
 
-    switch (pRoomEx->nPresetType) {
+    switch (pRoomEx->eRoomType) {
       case 1:
         OutRoom::FreeDrlgOutdoorRoomData(pRoomEx);
         break;

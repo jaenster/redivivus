@@ -367,17 +367,17 @@ static void __stdcall sFreeLevelSubStructs(D2PoolManagerStrc * pMemory, BOOL bFr
     }
 
     switch (pLevel->eDrlgType) {
-      case 1:
+      case DRLG_TYPE_MAZE:
         {
           Maze::ResetMazeRecord(pLevel, bFreeSubStructs);
           break;
         }
-      case 2:
+      case DRLG_TYPE_PRESET:
         {
           Preset::FreePresetLevelData(pLevel, bFreeSubStructs);
           break;
         }
-      case 3:
+      case DRLG_TYPE_OUTDOOR:
         {
           Outdoors::FreeOutdoorLevelData(pLevel, bFreeSubStructs);
           break;
@@ -573,19 +573,19 @@ void __stdcall InitLevel(DRLG_LEVEL * pLevel) {
     Seed::InitSeedParam666(&pLevel->sSeed, pLevel->ptDrlg->dwStartSeed + pLevel->eLevelId);
     int drlgType = pLevel->eDrlgType;
     switch (drlgType) {
-      case 1:
+      case DRLG_TYPE_MAZE:
         {
           Maze::GenerateLevel(pLevel);
           break;
         }
-      case 2:
+      case DRLG_TYPE_PRESET:
         {
           Preset::InitRoomEx(pLevel);
           sApplyRoomExStateFlags(pLevel);
           sInitLevelWarpCoordinates(pLevel);
           return;
         }
-      case 3:
+      case DRLG_TYPE_OUTDOOR:
         {
           Outdoors::GenerateLevel(pLevel);
           sApplyRoomExStateFlags(pLevel);
@@ -909,9 +909,9 @@ void __fastcall InitCache(DRLG * pDrlg, D2DrlgTileDataStrc * pTile) {
 
 // Allocates and initializes a DRLG_LEVEL (0x230 bytes).
 // Sets eDrlgType from LevelDefs.txt DrlgType, then dispatches:
-//   Type 1 (DRLGTYPE_RandomMaze): pDrlgLevelData = D2LvlMazeTxt* (from LvlMazeFindLineByLevelId)
-//   Type 2 (DRLGTYPE_PresetArea): pDrlgLevelData = D2DrlgLevelDataPresetArea* (8 bytes allocated)
-//   Type 3 (DRLGTYPE_WildernessLevel): pDrlgLevelData = D2DrlgLevelDataWildernessLevel* (0x268 bytes allocated)
+//   Type 1 (DRLG_TYPE_MAZE): pDrlgLevelData = D2LvlMazeTxt* (from LvlMazeFindLineByLevelId)
+//   Type 2 (DRLG_TYPE_PRESET): pDrlgLevelData = D2DrlgLevelDataPresetArea* (8 bytes allocated)
+//   Type 3 (DRLG_TYPE_OUTDOOR): pDrlgLevelData = D2DrlgLevelDataWildernessLevel* (0x268 bytes allocated)
 // 1.14d mac: 0014cdd0
 DRLG_LEVEL * __fastcall AllocDrlgLevel(DRLG * pDrlg, eD2LevelId eLevel) {
     DRLG_LEVEL* pLevel = D2_NEW_POOL_AT(pDrlg->pMemoryPool, DRLG_LEVEL, ".\\DRLG\\Drlg.cpp", 0x1a8);
@@ -929,17 +929,17 @@ DRLG_LEVEL * __fastcall AllocDrlgLevel(DRLG * pDrlg, eD2LevelId eLevel) {
     Seed::InitSeedParam666(&pLevel->sSeed, pLevel->ptDrlg->dwStartSeed + pLevel->eLevelId);
     eD2DrlgType nDrlgType = pLevel->eDrlgType;
     switch (nDrlgType) {
-      case DRLGTYPE_RandomMaze:
+      case DRLG_TYPE_MAZE:
         {
           Maze::InitLevel(pLevel);
           break;
         }
-      case DRLGTYPE_PresetArea:
+      case DRLG_TYPE_PRESET:
         {
           Preset::InitWithPresetArea(pLevel);
           break;
         }
-      case DRLGTYPE_WildernessLevel:
+      case DRLG_TYPE_OUTDOOR:
         {
           Outdoors::InitWithWildernessLevel(pLevel);
           break;

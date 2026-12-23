@@ -1154,7 +1154,7 @@ static void __stdcall sInteractWithUnitByType(UNIT_TYPE eTargetUnitType, int32_t
         }
         case UNIT_MONSTER: {
           D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
-          if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+          if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_INTERACT & 7])) {
             nInteractRange = 2;
           } else {
             nInteractRange = 5;
@@ -1577,7 +1577,7 @@ use_on_target_unit:
       }
 
       D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
-      if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+      if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_INTERACT & 7])) {
         sInteractWithUnitByType(UNIT_MONSTER, nTargetUnitGUID, pUnderMouse);
         return;
       }

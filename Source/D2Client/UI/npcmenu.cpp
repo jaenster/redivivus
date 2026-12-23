@@ -7039,7 +7039,7 @@ void __fastcall HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnitGUI
 
     nMessage = D2Common::Text::OverheadGetMessageType0(pOverheadTextPtr, 0);
     nLine = UnitGetClass(pNpcUnit);
-    bMonInteractFlag = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nLine, interact);
+    bMonInteractFlag = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nLine, MONFLAG_INTERACT);
     if (bMonInteractFlag && nLine != 0x219 && nLine != 0x21a && nLine != 0x21b && nLine != 0x20f) {
       UNIT::CUnit::FacePlayer(pNpcUnit);
     }
@@ -7089,7 +7089,7 @@ void __fastcall HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnitGUI
     }
 
     nLine = UnitGetClass(pNpcUnit);
-    bMonInteractFlag = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nLine, interact);
+    bMonInteractFlag = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nLine, MONFLAG_INTERACT);
     if (bMonInteractFlag) {
       bIsSideNpc = sInlineNPCIsInteractableSideNpc(nLine);
       if (bIsSideNpc) {

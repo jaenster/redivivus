@@ -1007,7 +1007,7 @@ void __fastcall CountWallTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pFl
 // 1.14d mac: 0016227b
 void __fastcall InitGridCells(DRLG_ROOM * pRoomEx) {
     Seed::InitSeedParam666(&pRoomEx->sSeed, pRoomEx->nSeed);
-    switch (pRoomEx->nPresetType) {
+    switch (pRoomEx->eRoomType) {
       case 1:
         {
           AllocAndInitRoomGrids(pRoomEx);
@@ -1022,7 +1022,7 @@ void __fastcall InitGridCells(DRLG_ROOM * pRoomEx) {
 }
 
 void __fastcall InitializorForDrlgType(DRLG_ROOM * pRoomEx) {
-    switch (pRoomEx->nPresetType) {
+    switch (pRoomEx->eRoomType) {
       case 1:
         {
           InitOutdoorRoom(pRoomEx);
@@ -1185,7 +1185,7 @@ void __fastcall FreeRoomEx(DRLG_ROOM * pRoomEx, BOOL bServerSide) {
     pRoomEx->eRoomExFlags ^= 0x100000;
     pDrlg->nRoomDataFreeGeneration++;
     RoomTile::FreeRoomTilesAll(pRoomEx);
-    switch (pRoomEx->nPresetType) {
+    switch (pRoomEx->eRoomType) {
       case 1:
         {
           OutRoom::FreeOutRoomEx(pRoomEx);

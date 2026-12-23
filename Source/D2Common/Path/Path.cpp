@@ -674,7 +674,7 @@ int32_t __stdcall GetInteractSize(UNIT * pUnit, int32_t nSizeX) {
     int nSize;
     if ((uint32_t)nSizeX <= 3) {
       nSize = gaUnitTypeInteractSizes[nSizeX];
-      if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && Monsters::MONSTERS::CanBeInTown(pUnit) && !DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pUnit), interact)) {
+      if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && Monsters::MONSTERS::CanBeInTown(pUnit) && !DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pUnit), MONFLAG_INTERACT)) {
         switch (nSize) {
           case 1:
             nSize = 3;

@@ -4414,9 +4414,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, int32
 }
 
 // A missile's mode word holds its Missiles.txt CollideType (clamped to 0..8 at load); it indexes
-// gaMissileSrvDoFuncTable. The tree has no enum for it yet, so the two values this TU tests are named here.
-constexpr uint32_t MISSILE_COLLIDE_NONE = 0;
-constexpr uint32_t MISSILE_COLLIDE_BARRIER = 6;
+// gaMissileSrvDoFuncTable. MISSILE_NOCOLLIDE and the names after it are its values.
 
 // Server-side per-frame "do" routine for a moving collision missile (fastcall pGame,pMissile). Validates the missile classid against MissilesTxt; advances movement (ProcessUnitMovement) and decrements the missile's frame counter, calling Hits (explode/expire, returns its code) when movement blocks, the timer runs out, or it leaves a valid room / hits a wall. While alive and not in Death/TownWalk mode, after the activation frame it walks the path's init-coords, runs CheckCollisionBlockAllWidth at each, and on collision invokes the per-anim-mode collision callback (gaMissileSrvDoFuncTable[mode]); if it returns a victim unit it calls Hits on that target (return code), and a wall collision triggers Hits(null)+return 2. Returns 1 normally, 2 on block/wall.
 
@@ -4438,7 +4436,7 @@ int __fastcall SrvDoFuncBasicMissile(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 
     const uint32_t nCollideType = D2Common::Units::GetAnimModeInline(pUnit);
-    if (nCollideType != MISSILE_COLLIDE_NONE) {
+    if (nCollideType != MISSILE_NOCOLLIDE) {
       ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
       if (!pRoom || !pDynamicPath) {
@@ -4450,7 +4448,7 @@ int __fastcall SrvDoFuncBasicMissile(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         return 2;
       }
 
-      if (nCollideType != MISSILE_COLLIDE_BARRIER && D2Common::Units::Missile::GetCurrentFrame(pUnit) <= D2Common::Units::Missile::GetActivateFrame(pUnit) && nCollision) {
+      if (nCollideType != MISSILE_BARRIERCOLLIDE && D2Common::Units::Missile::GetCurrentFrame(pUnit) <= D2Common::Units::Missile::GetActivateFrame(pUnit) && nCollision) {
         if (!gaMissileSrvDoFuncTable[nCollideType].pFunction) {
           return 2;
         }

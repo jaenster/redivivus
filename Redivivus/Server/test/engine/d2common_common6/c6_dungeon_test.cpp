@@ -128,7 +128,7 @@ TEST_CASE("d2common: c6 dungeon stairs find the destination's warp unit and free
     ROOM * pRoom = nullptr;
     D2DrlgRoomExRoomTileNodeStrc * pNode = nullptr;
     for (DRLG_ROOM * r = pMoor->ptRoomFirst; r && !pNode; r = r->pRoomExNext) {
-        if (r->nPresetType != 2) {
+        if (r->eRoomType != DRLG_ROOM_TYPE_PRESET) {
             continue;
         }
         ROOM * pLoaded = tAct.Load(r);

@@ -180,7 +180,7 @@ TEST_CASE("d2common: c6 drlg the DS1 cache holds a laid-out town's file and the 
     Act tAct(0, TRUE, 0x6161);
     DRLG_LEVEL * pTown = tAct.Level(LEVEL_RogueEncampment);
     REQUIRE(pTown != nullptr);
-    REQUIRE(pTown->eDrlgType == DRLGTYPE_PresetArea);
+    REQUIRE(pTown->eDrlgType == DRLG_TYPE_PRESET);
     D2DrlgMapStrc * pMap = pTown->pDrlgLevelData.pDrlgLevelPresetData->pDrlgMap;
     REQUIRE(pMap != nullptr);
     REQUIRE(pMap->ptFile != nullptr);
@@ -204,7 +204,7 @@ TEST_CASE("d2common: c6 drlg the DS1 cache holds a laid-out town's file and the 
     // 00667420: the level's map's vertex list.
     CHECK(Preset::GetPresetMapVertices(pTown) == (D2DrlgVertexStrc *)pMap->pVertices);
     for (DRLG_ROOM * r = pTown->ptRoomFirst; r; r = r->pRoomExNext) {
-        if (r->nPresetType == 2) {
+        if (r->eRoomType == DRLG_ROOM_TYPE_PRESET) {
             CHECK(Preset::GetPresetMazeGrid(r) == (D2DrlgGridStrc *)r->pRoomExData.pRoomExDataPreset->pMazeGrid);
         }
     }
@@ -213,7 +213,7 @@ TEST_CASE("d2common: c6 drlg the DS1 cache holds a laid-out town's file and the 
     REQUIRE(pMoor != nullptr);
     int nOutdoor = 0;
     for (DRLG_ROOM * r = pMoor->ptRoomFirst; r; r = r->pRoomExNext) {
-        if (r->nPresetType == 1) {
+        if (r->eRoomType == 1) {
             ++nOutdoor;
             CHECK(Preset::GetOrientationGridCellFlags(r) == (eD2GridCellFlags *)r->pRoomExData.pRoomExDataOutdoorRoom->pOrientationGrid.pCellsFlags);
         }

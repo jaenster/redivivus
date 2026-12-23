@@ -224,7 +224,7 @@ void __fastcall DrlgRoomExInitTileDataAndPresets(DRLG_ROOM * pRoomEx) {
     if (!(pRoomEx->eRoomExFlags & 0x1000000U)) {
       Drlg::InitTileData(pRoomEx);
     }
-    if (pRoomEx->nPresetType == 2 && !(pRoomEx->eRoomExFlags & 0x2000000U)) {
+    if (pRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET && !(pRoomEx->eRoomExFlags & 0x2000000U)) {
       Drlg::Preset::CreateMonsterPresets(pRoomEx);
     }
     if (3 >= pRoomEx->fRoomStatus) {
@@ -419,7 +419,7 @@ ROOM * __fastcall InitRoomEx(DRLG_ROOM * pRoomEx) {
     if (!(pRoomEx->eRoomExFlags & 0x1000000U)) {
       Drlg::InitTileData(pRoomEx);
     }
-    if (!(pRoomEx->eRoomExFlags & 0x2000000U) && pRoomEx->nPresetType == 2) {
+    if (!(pRoomEx->eRoomExFlags & 0x2000000U) && pRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET) {
       Drlg::Preset::CreateMonsterPresets(pRoomEx);
     }
     if (!(pRoomEx->eRoomExFlags & 0x100000U)) {
@@ -631,7 +631,7 @@ static void sDrlgRoomExDemoteAndActivate(DRLG_ROOM * pRoomExStrc) {
 // Conditionally demotes a RoomEx to priority 2 if tile data (flag 0x1000000) and presets (type 2 + flag 0x2000000) are already initialized, and current priority is above 2. Then activates if init ref count is non-zero.
 // 1.14d mac: 0014c30f
 void __fastcall DrlgRoomExDemoteIfReady(DRLG_ROOM * pRoomEx) {
-    if (!(pRoomEx->eRoomExFlags & 0x1000000U && (pRoomEx->nPresetType != 2 || pRoomEx->eRoomExFlags & 0x2000000U) && 2 < pRoomEx->fRoomStatus)) {
+    if (!(pRoomEx->eRoomExFlags & 0x1000000U && (pRoomEx->eRoomType != DRLG_ROOM_TYPE_PRESET || pRoomEx->eRoomExFlags & 0x2000000U) && 2 < pRoomEx->fRoomStatus)) {
       return;
     }
 

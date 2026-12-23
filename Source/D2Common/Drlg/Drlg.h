@@ -350,9 +350,9 @@ BOOL __fastcall CheckFlag0x1(struct DRLG * pDrlg);
 void __fastcall InitCache(struct DRLG * pDrlg, struct D2DrlgTileDataStrc * pTile);
 // Allocates and initializes a DRLG_LEVEL (0x230 bytes).
 // Sets eDrlgType from LevelDefs.txt DrlgType, then dispatches:
-//   Type 1 (DRLGTYPE_RandomMaze): pDrlgLevelData = D2LvlMazeTxt* (from LvlMazeFindLineByLevelId)
-//   Type 2 (DRLGTYPE_PresetArea): pDrlgLevelData = D2DrlgLevelDataPresetArea* (8 bytes allocated)
-//   Type 3 (DRLGTYPE_WildernessLevel): pDrlgLevelData = D2DrlgLevelDataWildernessLevel* (0x268 bytes allocated)
+//   Type 1 (DRLG_TYPE_MAZE): pDrlgLevelData = D2LvlMazeTxt* (from LvlMazeFindLineByLevelId)
+//   Type 2 (DRLG_TYPE_PRESET): pDrlgLevelData = D2DrlgLevelDataPresetArea* (8 bytes allocated)
+//   Type 3 (DRLG_TYPE_OUTDOOR): pDrlgLevelData = D2DrlgLevelDataWildernessLevel* (0x268 bytes allocated)
 struct DRLG_LEVEL * __fastcall AllocDrlgLevel(struct DRLG * pDrlg, eD2LevelId eLevel);
 // Finds a DRLG_LEVEL by level ID in the pDrlg->pLevel linked list. If not found, allocates a new level via AllocDrlgLevel.
 struct DRLG_LEVEL * __stdcall GetLevelAndAlloc(struct DRLG * pDrlg, int eLevelId);

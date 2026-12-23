@@ -2111,7 +2111,7 @@ int __fastcall CheckPlacementList2B(D2DrlgLevelPlacementStrc * pLevelPlacement, 
 // For outdoor (eDrlgType==3) Act 1 wilderness levels, walks the gaWildernessLevelSeedOffsets table and OR-writes orientation/connectivity flags into the level's pDrlgLevelData. Each 30-entry table record encodes five conditional rules matching level ID, excluded IDs, and two direction-table values; matching rules contribute a flag bit to the level data.
 // 1.14d mac: 0015b8f1
 void __fastcall SetWildernessLevelFlags(DRLG_LEVEL * pLevel, int nNodeOffset, int * nDirTableBase) {
-    if (pLevel->eDrlgType != 3) {
+    if (pLevel->eDrlgType != DRLG_TYPE_OUTDOOR) {
       return;
     }
 
@@ -2196,7 +2196,7 @@ static void __stdcall sParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelD
 
       pDrlgLevel = GetLevelAndAlloc(pDrlg, eLevelId);
       pDrlgLevel->sCoordinatesAndSize = tPlacement.aCoordsAndSize[nNode];
-      if (pDrlgLevel->eDrlgType == DRLGTYPE_PresetArea) {
+      if (pDrlgLevel->eDrlgType == DRLG_TYPE_PRESET) {
         pPreset = pDrlgLevel->pDrlgLevelData.pDrlgLevelPresetData;
         switch (pDrlgLevel->eLevelId) {
           case 1:
@@ -2279,7 +2279,7 @@ static void AllocOrthForAdjacentLevel(DRLG_LEVEL * pLevelData, eD2LevelId eLevel
     D2DrlgLevelDataWildernessLevel* pLevelDataBase = pLevelData->pDrlgLevelData.pDrlgLevelOutdoorsData;
     DRLG_LEVEL* pLevel = GetLevelAndAlloc(pLevelData->ptDrlg, eLevel);
     eDrlgDirection eDirection = GetDirectionFromCoordinates(&pLevelData->sCoordinatesAndSize, &pLevel->sCoordinatesAndSize);
-    DrlgRoom::AllocDrlgOrth(&pLevelDataBase->pOrthData, pLevel, eDirection, (uint32_t)(pLevel->eDrlgType == 2));
+    DrlgRoom::AllocDrlgOrth(&pLevelDataBase->pOrthData, pLevel, eDirection, (uint32_t)(pLevel->eDrlgType == DRLG_TYPE_PRESET));
 }
 
 // 1.14d mac: 0015ae54
@@ -2294,7 +2294,7 @@ static void __stdcall sAllocDrlgLevelFromLevelIdToLevelId(DRLG * pDrlg, eD2Level
     for (nLevelId = nLevelIdStart; (int)nLevelId <= (int)eLevel; nLevelId += LEVEL_RogueEncampment) {
       DRLG_LEVEL* pCurLevel;
       pCurLevel = GetLevelAndAlloc(pDrlg, nLevelId);
-      if (pCurLevel->eDrlgType == 3) {
+      if (pCurLevel->eDrlgType == DRLG_TYPE_OUTDOOR) {
         pVisArray = DrlgRoom::GetVisArrayFromLevelId(pDrlg, nLevelId);
         pWarpIds = DrlgRoom::GetWarpsIdIfExists(pDrlg, nLevelId);
         for (nVisCount = 0; nVisCount < 8; nVisCount++) {
@@ -2302,7 +2302,7 @@ static void __stdcall sAllocDrlgLevelFromLevelIdToLevelId(DRLG * pDrlg, eD2Level
             pLevelData = pCurLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
             pLevel = GetLevelAndAlloc(pCurLevel->ptDrlg, pVisArray[nVisCount]);
             eDirection = GetDirectionFromCoordinates(&pCurLevel->sCoordinatesAndSize, &pLevel->sCoordinatesAndSize);
-            DrlgRoom::AllocDrlgOrth(&pLevelData->pOrthData, pLevel, eDirection, (uint32_t)(pLevel->eDrlgType == 2));
+            DrlgRoom::AllocDrlgOrth(&pLevelData->pOrthData, pLevel, eDirection, (uint32_t)(pLevel->eDrlgType == DRLG_TYPE_PRESET));
           }
         }
       }

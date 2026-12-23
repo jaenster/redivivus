@@ -1010,7 +1010,7 @@ const F kFields49[] = {
     {"field_0x45", RP_OFF(R49, field_0x45), RP_SIZE(R49, field_0x45) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"field_0x46", RP_OFF(R49, field_0x46), RP_SIZE(R49, field_0x46) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"field_0x47", RP_OFF(R49, field_0x47), RP_SIZE(R49, field_0x47) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nPresetType", RP_OFF(R49, nPresetType), RP_SIZE(R49, nPresetType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"eRoomType", RP_OFF(R49, eRoomType), RP_SIZE(R49, eRoomType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pRoomTileNodes", RP_OFF(R49, pRoomTileNodes), RP_SIZE(R49, pRoomTileNodes) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 88, (uint32_t)sizeof(D2DrlgRoomExRoomTileNodeStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nDT1Mask", RP_OFF(R49, nDT1Mask), RP_SIZE(R49, nDT1Mask) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"ptDrlgTiles", RP_OFF(R49, ptDrlgTiles), RP_SIZE(R49, ptDrlgTiles) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 89, (uint32_t)sizeof(D2DrlgTileGridStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -6222,7 +6222,7 @@ const UnionRule kRules[] = {
     {"eUnitType", RP_OFF(R27, eUnitType), (uint8_t)RP_SIZE(R27, eUnitType), 1, kCases3, 5},
     {"nQuestNoInternal", RP_OFF(R32, nQuestNoInternal), (uint8_t)RP_SIZE(R32, nQuestNoInternal), 0, kCases4, 32},
     {"nOpcode", RP_OFF(R44, nOpcode), (uint8_t)RP_SIZE(R44, nOpcode), 0, kCases5, 9},
-    {"nPresetType", RP_OFF(R49, nPresetType), (uint8_t)RP_SIZE(R49, nPresetType), 0, kCases6, 2},
+    {"eRoomType", RP_OFF(R49, eRoomType), (uint8_t)RP_SIZE(R49, eRoomType), 0, kCases6, 2},
     {"eDrlgType", RP_OFF(R56, eDrlgType), (uint8_t)RP_SIZE(R56, eDrlgType), 0, kCases7, 3},
     {"always", 0, 0, 0, kCases8, 1},
     {"always", 0, 0, 0, kCases9, 1},
@@ -6275,8 +6275,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0x859f25f4bd52c2a4ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0xedb8c74d96b32047ull};
+        0xa6df280beb13ad0eull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0x4b1a11f146af2747ull};
     return s;
 }
 

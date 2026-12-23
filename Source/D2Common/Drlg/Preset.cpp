@@ -1267,7 +1267,7 @@ static void sAllocRoomExDataWorldPointsBurialGrounds(D2PoolManagerStrc * pMemory
 }
 
 void __fastcall GetTombStoneTileCoords(DRLG_ROOM * pRoomEx, D2CoordStrc * * ppTombStoneTiles, int * pnTombStoneTiles) {
-    if (pRoomEx->nPresetType != 2) {
+    if (pRoomEx->eRoomType != DRLG_ROOM_TYPE_PRESET) {
       *ppTombStoneTiles = 0;
       *pnTombStoneTiles = 0;
       return;
@@ -1585,7 +1585,7 @@ void __fastcall UpdatePops(DRLG_ROOM * pRoomEx, int32_t nX, int32_t nY, BOOL bOt
     DRLG_ROOM* pNearRoomEx;
     D2DrlgMapStrc* pNearMap;
     int nOrientation;
-    if (pRoomEx->nPresetType == 2) {
+    if (pRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET) {
       pDrlgMap = pRoomEx->pRoomExData.pRoomExDataPreset->pMap;
       for (i = 0; i < pDrlgMap->nPops; ++i) {
         D2DrlgCoordsStrc popBounds = { 0 };
@@ -1602,7 +1602,7 @@ void __fastcall UpdatePops(DRLG_ROOM * pRoomEx, int32_t nX, int32_t nY, BOOL bOt
 
     for (i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
       pNearRoomEx = pRoomEx->pptVisibleRooms[i];
-      if (pNearRoomEx->nPresetType == 2 && pNearRoomEx->pRoom) {
+      if (pNearRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET && pNearRoomEx->pRoom) {
         pNearMap = pNearRoomEx->pRoomExData.pRoomExDataPreset->pMap;
         for (j = 0; j < pNearMap->nPops; ++j) {
           nOrientation = pNearMap->pPopsOrientation[j];
@@ -1626,7 +1626,7 @@ void __fastcall UpdatePops(DRLG_ROOM * pRoomEx, int32_t nX, int32_t nY, BOOL bOt
     if (bUpdate) {
       for (i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
         pNearRoomEx = pRoomEx->pptVisibleRooms[i];
-        if (pNearRoomEx->nPresetType == 2) {
+        if (pNearRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET) {
           pNearMap = pNearRoomEx->pRoomExData.pRoomExDataPreset->pMap;
           for (j = 0; j < pNearMap->nPops; ++j) {
             if (pNearMap != pDrlgMap || pNearMap->pPopsIndex[j] != nPopIndex) {

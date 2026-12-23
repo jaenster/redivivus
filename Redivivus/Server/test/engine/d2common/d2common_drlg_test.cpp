@@ -69,11 +69,11 @@ std::vector<ROOM *> LoadRooms(DRLG_LEVEL * pLevel, bool (*pPick)(DRLG_ROOM *)) {
 }
 
 bool IsPresetRoom(DRLG_ROOM * p) {
-    return p->nPresetType == 2;
+    return p->eRoomType == DRLG_ROOM_TYPE_PRESET;
 }
 
 D2LvlPrestTxt * PrestRow(DRLG_ROOM * p) {
-    if (p->nPresetType != 2 || !p->pRoomExData.pRoomExDataPreset || !p->pRoomExData.pRoomExDataPreset->pMap) {
+    if (p->eRoomType != DRLG_ROOM_TYPE_PRESET || !p->pRoomExData.pRoomExDataPreset || !p->pRoomExData.pRoomExDataPreset->pMap) {
         return nullptr;
     }
     return p->pRoomExData.pRoomExDataPreset->pMap->pTxtLevelPrest;
@@ -434,7 +434,7 @@ TEST_CASE("d2common: the Burial Grounds' grave points lie in their rooms") {
         D2CoordStrc * pPoints = (D2CoordStrc *)&nPreset;
         int nPoints = -1;
         Dun::GetTombStoneTileCoords(pRoom, &pPoints, &nPoints);
-        if (pRoom->pRoomEx->nPresetType != 2) {
+        if (pRoom->pRoomEx->eRoomType != DRLG_ROOM_TYPE_PRESET) {
             // Outdoor rooms have none.
             CHECK(pPoints == nullptr);
             CHECK(nPoints == 0);
@@ -536,7 +536,7 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
                 CHECK(Dun::DrlgRoomCheckLOSDraw(pRoom) == (uint32_t)(pRoomEx->eRoomExFlags & 0x80000));
             } else {
                 CHECK(strcmp(szFile, "None") == 0);
-                CHECK(Dun::DrlgRoomCheckLOSDraw(pRoom) == (pRoomEx->nPresetType == 1 ? 1u : 0u));
+                CHECK(Dun::DrlgRoomCheckLOSDraw(pRoom) == (pRoomEx->eRoomType == 1 ? 1u : 0u));
             }
             const int nShadows = pRoomEx->ptDrlgTiles->nShadows;
             CHECK(Drlg::RoomTile::GetRoomShadowCount(pRoom) == nShadows);

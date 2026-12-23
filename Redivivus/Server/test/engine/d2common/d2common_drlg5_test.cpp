@@ -125,7 +125,7 @@ bool InPopBox(DRLG_ROOM * pRoomEx, const D2DrlgTileDataStrc * pTile, const D2Drl
 }
 
 D2DrlgMapStrc * MapOf(DRLG_ROOM * p) {
-    return p->nPresetType == 2 ? p->pRoomExData.pRoomExDataPreset->pMap : nullptr;
+    return p->eRoomType == DRLG_ROOM_TYPE_PRESET ? p->pRoomExData.pRoomExDataPreset->pMap : nullptr;
 }
 
 // The pop index UpdatePops picks for subtile (nX, nY): the first pop whose box, tile rect times

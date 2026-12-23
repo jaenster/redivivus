@@ -2866,13 +2866,13 @@ constexpr eD2DifficultyDWORD DIFFICULTY_HELL = 2;
 
 typedef uint32_t eD2DrlgType;
 namespace eD2DrlgType_ns {
-constexpr eD2DrlgType DRLGTYPE_RandomMaze = 1;
-constexpr eD2DrlgType DRLGTYPE_PresetArea = 2;
-constexpr eD2DrlgType DRLGTYPE_WildernessLevel = 3;
+constexpr eD2DrlgType DRLG_TYPE_MAZE = 1;
+constexpr eD2DrlgType DRLG_TYPE_PRESET = 2;
+constexpr eD2DrlgType DRLG_TYPE_OUTDOOR = 3;
 }
-using eD2DrlgType_ns::DRLGTYPE_RandomMaze;
-using eD2DrlgType_ns::DRLGTYPE_PresetArea;
-using eD2DrlgType_ns::DRLGTYPE_WildernessLevel;
+using eD2DrlgType_ns::DRLG_TYPE_MAZE;
+using eD2DrlgType_ns::DRLG_TYPE_PRESET;
+using eD2DrlgType_ns::DRLG_TYPE_OUTDOOR;
 
 typedef uint32_t eD2DynamicPathFlags;
 namespace eD2DynamicPathFlags_ns {
@@ -17959,7 +17959,7 @@ constexpr TxtMonStatsField0x0c BossXfer = 5;
 constexpr TxtMonStatsField0x0c boss = 6;
 constexpr TxtMonStatsField0x0c primeevil = 7;
 constexpr TxtMonStatsField0x0c npc = 8;
-constexpr TxtMonStatsField0x0c interact = 9;
+constexpr TxtMonStatsField0x0c MONFLAG_INTERACT = 9;
 constexpr TxtMonStatsField0x0c inTown = 10;
 constexpr TxtMonStatsField0x0c lUndead = 11;
 constexpr TxtMonStatsField0x0c hUndead = 12;
@@ -17989,7 +17989,7 @@ using TxtMonStatsField0x0c_ns::BossXfer;
 using TxtMonStatsField0x0c_ns::boss;
 using TxtMonStatsField0x0c_ns::primeevil;
 using TxtMonStatsField0x0c_ns::npc;
-using TxtMonStatsField0x0c_ns::interact;
+using TxtMonStatsField0x0c_ns::MONFLAG_INTERACT;
 using TxtMonStatsField0x0c_ns::inTown;
 using TxtMonStatsField0x0c_ns::lUndead;
 using TxtMonStatsField0x0c_ns::hUndead;

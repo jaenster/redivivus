@@ -156,7 +156,7 @@ std::string LevelLine(DRLG_LEVEL * pLevel) {
         l.UInt("seed", pRoomEx->sSeed.nSeedLow);
         // The dump's "nType" is the dword at 0x10: the activation counts awRoomsInList[2] and [3].
         l.Int("nType", (int32_t)((uint32_t)pRoomEx->awRoomsInList[2] | (uint32_t)pRoomEx->awRoomsInList[3] << 16));
-        l.Int("nPresetType", pRoomEx->nPresetType);
+        l.Int("nPresetType", pRoomEx->eRoomType);
         l.Int("flags", pRoomEx->eRoomExFlags);
         // The dump ran before sApplyRoomExStateFlags, which sets bit 0 of the rooms the
         // level's state flags name; InitLevel has run it here, so take that bit back out.
@@ -166,13 +166,13 @@ std::string LevelLine(DRLG_LEVEL * pLevel) {
         }
         l.Int("oflags", nOtherFlags);
         l.Int("dt1mask", pRoomEx->nDT1Mask);
-        if (pRoomEx->nPresetType == 2 && pRoomEx->pRoomExData.pRoomExDataPreset) {
+        if (pRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET && pRoomEx->pRoomExData.pRoomExDataPreset) {
             const D2DrlgPresetRoomStrc * pData = pRoomEx->pRoomExData.pRoomExDataPreset;
             l.Int("def", pData->nLevelPrest);
             // The dump read the fourth dword, where AllocRoomExTypePreset stores the
             // picked file (the tree names that slot nFlags).
             l.Int("pickedFile", (int32_t)pData->nFlags);
-        } else if (pRoomEx->nPresetType == 1 && pRoomEx->pRoomExData.pRoomExDataOutdoorRoom) {
+        } else if (pRoomEx->eRoomType == 1 && pRoomEx->pRoomExData.pRoomExDataOutdoorRoom) {
             const D2DrlgOutdoorRoomStrc * pData = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
             l.Int("subType", pData->nSubType);
             l.Int("subTheme", pData->nSubTheme);

@@ -443,7 +443,7 @@ D2DrlgRoomTilesStrc.pRoofTiles own_array len=nRoofTilesCount # alloc RoomTile.cp
 DRLG_ROOM.pOrth own # alloc DrlgRoom.cpp:499/617 / free DrlgRoom.cpp:1182 FreeRoomData
 DRLG_ROOM.pptVisibleRooms own_array len=nDrlgRoomsExNearCount of link # DRLG_ROOM*[nDrlgRoomsExNearCount] (alloc DrlgRoom.cpp:918 / free DrlgRoom.cpp:1150)
 DRLG_ROOM.pStatusNext link # activation priority list, sentinels in DRLG.aSubA0; unlinked Activate.cpp:160-163
-when DRLG_ROOM.pRoomExData on nPresetType 1->pRoomExDataOutdoorRoom 2->pRoomExDataPreset else=skip
+when DRLG_ROOM.pRoomExData on eRoomType 1->pRoomExDataOutdoorRoom 2->pRoomExDataPreset else=skip
 DRLG_ROOM.pRoomExNext link # next RoomEx in DRLG_LEVEL.ptRoomFirst list
 DRLG_ROOM.pRoom link # active room, owned by ACT.pRoom list; NULL when not tiled (DrlgRoom.cpp:1080, Drlg.cpp:502)
 DRLG_ROOM.pRoomTileNodes own # alloc DrlgRoom.cpp:998 sAllocRoomTile / free DrlgRoom.cpp:473 FreeDrlgRoomTile
