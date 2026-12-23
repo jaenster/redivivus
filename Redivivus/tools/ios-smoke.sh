@@ -75,6 +75,6 @@ else
     wait_for 10 "it comes back" said 'Win32Posix: back on the screen'
 fi
 sleep 2
-xcrun simctl spawn "$sim" launchctl list | grep -q "$id" || fail "it is still running"
+xcrun simctl spawn "$sim" launchctl list | grep "$id" >/dev/null || fail "it is still running"
 echo "ok   it is still running"
 [ -z "${SHOT:-}" ] || xcrun simctl io "$sim" screenshot "$SHOT" >/dev/null 2>&1
