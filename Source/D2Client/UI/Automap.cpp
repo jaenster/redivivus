@@ -790,7 +790,7 @@ static void __stdcall sRevealTile(D2DrlgTileDataStrc * pTileData, DRLG_ROOM * pR
     if (nY + 0x8000U <= 0xffff) {
       if (nX + 0x8000U <= 0xffff) {
         if (nCellNo + 0x8000U <= 0xffff) {
-          if (pTileData->eTileType >= 0x10) {
+          if (pTileData->eTileType >= TILETYPE_LEFTWALLDOWN) {
             nX += 0x18;
           }
 
