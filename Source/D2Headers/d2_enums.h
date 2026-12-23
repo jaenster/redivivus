@@ -5310,7 +5310,7 @@ using eD2ObjectClientFn_ns::OBJCLIENTFN_ZOO_KEEPER;
 typedef uint32_t eD2PathTypes;
 namespace eD2PathTypes_ns {
 constexpr eD2PathTypes PATH_TYPE_IDASTAR = 0;
-constexpr eD2PathTypes PATH_TYPE_ASTAR_ALT = 1;
+constexpr eD2PathTypes PATH_TYPE_ASTAR = 1;
 constexpr eD2PathTypes PATH_TYPE_TOWARD = 2;
 constexpr eD2PathTypes PATH_TYPE_DIRECT = 3;
 constexpr eD2PathTypes PATH_TYPE_MISSILE = 4;
@@ -5330,7 +5330,7 @@ constexpr eD2PathTypes PATH_TYPE_NONE = 100;
 constexpr eD2PathTypes PATH_TYPE_BEST = 101;
 }
 using eD2PathTypes_ns::PATH_TYPE_IDASTAR;
-using eD2PathTypes_ns::PATH_TYPE_ASTAR_ALT;
+using eD2PathTypes_ns::PATH_TYPE_ASTAR;
 using eD2PathTypes_ns::PATH_TYPE_TOWARD;
 using eD2PathTypes_ns::PATH_TYPE_DIRECT;
 using eD2PathTypes_ns::PATH_TYPE_MISSILE;
@@ -14348,6 +14348,27 @@ constexpr eD2TimerTypeDWORD UNITEVENTCALLBACK_UPDATETRADE = 13;
 constexpr eD2TimerTypeDWORD UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN = 14;
 constexpr eD2TimerTypeDWORD UNITEVENTCALLBACK_COUNT = 15;
 }
+
+// The client's trade window (g_nTradeWindowState); the server's side is eD2TradeState.
+typedef int32_t eD2ClientTradeState;
+namespace eD2ClientTradeState_ns {
+constexpr eD2ClientTradeState TRADE_IDLE = 0;
+constexpr eD2ClientTradeState TRADE_INITIATED_HERE = 1;
+constexpr eD2ClientTradeState TRADE_RECEIVED_REQUEST = 2;
+constexpr eD2ClientTradeState TRADE_WE_NO_THEY_NO = 3;
+constexpr eD2ClientTradeState TRADE_WE_APPROVED_THEY_NO = 4;
+constexpr eD2ClientTradeState TRADE_WE_NO_THEY_APPROVED = 5;
+constexpr eD2ClientTradeState TRADE_WE_APPROVED_THEY_APPROVED = 6;
+constexpr eD2ClientTradeState TRADE_WAITING_FOR_SERVER = 7;
+}
+using eD2ClientTradeState_ns::TRADE_IDLE;
+using eD2ClientTradeState_ns::TRADE_INITIATED_HERE;
+using eD2ClientTradeState_ns::TRADE_RECEIVED_REQUEST;
+using eD2ClientTradeState_ns::TRADE_WE_NO_THEY_NO;
+using eD2ClientTradeState_ns::TRADE_WE_APPROVED_THEY_NO;
+using eD2ClientTradeState_ns::TRADE_WE_NO_THEY_APPROVED;
+using eD2ClientTradeState_ns::TRADE_WE_APPROVED_THEY_APPROVED;
+using eD2ClientTradeState_ns::TRADE_WAITING_FOR_SERVER;
 
 typedef int32_t eD2TradeState;
 namespace eD2TradeState_ns {

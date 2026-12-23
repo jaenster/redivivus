@@ -34,7 +34,7 @@ namespace D2Client::UI::ui {
 
 // 1.14d mac: 000f3afc
 void __stdcall ResetTradeGlobals() {
-    Trade::g_nTradeWindowState = 0;
+    Trade::g_nTradeWindowState = TRADE_IDLE;
     Trade::gbTradeResetFlag = false;
 }
 
@@ -46,7 +46,7 @@ void __stdcall DrawTradePrompt() {
     nMouseX2 = Cursor::GetMouseX();
     int nMouseY;
     nMouseY = Cursor::GetMouseY();
-    if (Trade::g_nTradeWindowState > 2) {
+    if (Trade::g_nTradeWindowState > TRADE_RECEIVED_REQUEST) {
       bIsDialogActive = DrawIsDialogActive();
       if (!bIsDialogActive) {
         if (nMouseX2 >= Inv::gnPanelOffsetX + 0x111 && nMouseX2 <= Inv::gnPanelOffsetX + 0x133 && nMouseY >= 0xa8 - Inv::gnPanelOffsetY && nMouseY <= 0xca - Inv::gnPanelOffsetY) {
@@ -79,7 +79,7 @@ void __stdcall DrawTradePrompt() {
         SetUIFlag(UI_MPTRADE, UI_RESET, 0);
         Inv::ClearItemDescPending();
         Inv::ResetInventoryState();
-        Trade::g_nTradeWindowState = 0;
+        Trade::g_nTradeWindowState = TRADE_IDLE;
         return;
       }
       if (pCurrentRoom) {
@@ -90,15 +90,15 @@ void __stdcall DrawTradePrompt() {
         }
       }
     }
-    if (!((Trade::g_nTradeWindowState < 3 || Trade::g_nTradeWindowState > 6) && Trade::g_nTradeWindowState)) {
+    if (!((Trade::g_nTradeWindowState < TRADE_WE_NO_THEY_NO || Trade::g_nTradeWindowState > TRADE_WE_APPROVED_THEY_APPROVED) && Trade::g_nTradeWindowState != TRADE_IDLE)) {
       return;
     }
-    if (Trade::g_nTradeWindowState == 1) {
+    if (Trade::g_nTradeWindowState == TRADE_INITIATED_HERE) {
       if (Dialog::sghDialogWaitingForOther) {
         Dialog::DrawBackground(Dialog::sghDialogWaitingForOther);
         return;
       }
-    } else if (Trade::g_nTradeWindowState == 2 && Dialog::gpTradeAgreeDialog) {
+    } else if (Trade::g_nTradeWindowState == TRADE_RECEIVED_REQUEST && Dialog::gpTradeAgreeDialog) {
       Dialog::DrawBackground(Dialog::gpTradeAgreeDialog);
       return;
     }
@@ -122,7 +122,7 @@ void __fastcall CloseTradeWindow(int32_t bToggleInventory) {
       Dialog::FreeDialogStrc(Dialog::gpTradeAgreeDialog);
       Dialog::gpTradeAgreeDialog = 0;
     }
-    if (Trade::g_nTradeWindowState == 7) {
+    if (Trade::g_nTradeWindowState == TRADE_WAITING_FOR_SERVER) {
       return;
     }
 
@@ -142,12 +142,12 @@ void __fastcall CloseTradeWindow(int32_t bToggleInventory) {
         SetUIFlag(UI_CHATBOX, UI_RESET, 0);
       }
     }
-    if (!Trade::g_nTradeWindowState) {
+    if (Trade::g_nTradeWindowState == TRADE_IDLE) {
       return;
     }
 
     GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
-    Trade::g_nTradeWindowState = 0;
+    Trade::g_nTradeWindowState = TRADE_IDLE;
 }
 
 int IsTradeWindowClosed() {
@@ -156,7 +156,7 @@ int IsTradeWindowClosed() {
 
 // 1.14d mac: 000f3f1e
 int __stdcall TradeGetTradeStatus() {
-    if (Trade::g_nTradeWindowState != 1 && Trade::g_nTradeWindowState != 2) {
+    if (Trade::g_nTradeWindowState != TRADE_INITIATED_HERE && Trade::g_nTradeWindowState != TRADE_RECEIVED_REQUEST) {
       return 0;
     }
 
@@ -172,7 +172,7 @@ int __stdcall ConfirmExchange() {
     Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::FreeDialogStrc(Dialog::gpTradeAgreeDialog);
     Dialog::gpTradeAgreeDialog = 0;
-    g_nTradeWindowState = 3;
+    g_nTradeWindowState = TRADE_WE_NO_THEY_NO;
     GAME::Msg::D2GSSendShortShortShort(0x4f, 3, 0, 0);
     return 1;
 }
@@ -182,7 +182,7 @@ int __stdcall GetPlayerGoldAmount() {
     Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::FreeDialogStrc(Dialog::gpTradeAgreeDialog);
     Dialog::gpTradeAgreeDialog = 0;
-    g_nTradeWindowState = 7;
+    g_nTradeWindowState = TRADE_WAITING_FOR_SERVER;
     GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
     gdwTradeThrottleTimestamp = GetTickCount();
     return 1;
@@ -211,7 +211,7 @@ int __stdcall GetPartnerGoldAmount() {
     Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::FreeDialogStrc(Dialog::sghDialogWaitingForOther);
     Dialog::sghDialogWaitingForOther = 0;
-    g_nTradeWindowState = 7;
+    g_nTradeWindowState = TRADE_WAITING_FOR_SERVER;
     gdwTradeThrottleTimestamp = GetTickCount();
     GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
     return 1;
@@ -235,13 +235,13 @@ void __stdcall HandleTradeCancel() {
 // 1.14d mac: 000f3f38
 void __stdcall CloseTrade() {
     GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
-    if (g_nTradeWindowState == 7) {
+    if (g_nTradeWindowState == TRADE_WAITING_FOR_SERVER) {
       return;
     }
 
     gbTradeResetFlag = true;
     gdwTradeThrottleTimestamp = GetTickCount();
-    g_nTradeWindowState = 7;
+    g_nTradeWindowState = TRADE_WAITING_FOR_SERVER;
 }
 
 // 1.14d mac: 000f3f90
@@ -260,17 +260,17 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
         return;
 
       case 0xc:
-        g_nTradeWindowState = 0;
+        g_nTradeWindowState = TRADE_IDLE;
         ui::CloseTradeWindow(0);
         return;
 
       case 0xd:
-        g_nTradeWindowState = 0;
+        g_nTradeWindowState = TRADE_IDLE;
         ui::CloseTradeWindow(1);
         return;
 
       case 0:
-        if (!g_nTradeWindowState) {
+        if (g_nTradeWindowState == TRADE_IDLE) {
           if (!ui::GetUIFlag(UI_MPTRADE)) {
             if (!ui::SetUIFlag(UI_MPTRADE, UI_SET, 0)) {
               CloseTrade();
@@ -281,7 +281,7 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
             gdwTradeThrottleTimestamp = -1;
           }
 
-          g_nTradeWindowState = 1;
+          g_nTradeWindowState = TRADE_INITIATED_HERE;
           HandleTradeCancel();
           Inv::InitTradeMode(0);
           return;
@@ -303,7 +303,7 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
       }
 
       case 1:
-        if (!g_nTradeWindowState) {
+        if (g_nTradeWindowState == TRADE_IDLE) {
           D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
           if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory)) {
             GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
@@ -324,7 +324,7 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
             gdwTradeThrottleTimestamp = -1;
           }
 
-          g_nTradeWindowState = 2;
+          g_nTradeWindowState = TRADE_RECEIVED_REQUEST;
           Inv::InitTradeMode(0);
           return;
         }
@@ -345,19 +345,19 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
         gdwTradeThrottleTimestamp = -1;
         Inv::InitTradeMode(1);
         switch (g_nTradeWindowState) {
-          case 3:
-            g_nTradeWindowState = 5;
-          case 5:
+          case TRADE_WE_NO_THEY_NO:
+            g_nTradeWindowState = TRADE_WE_NO_THEY_APPROVED;
+          case TRADE_WE_NO_THEY_APPROVED:
             Inv::PlayTradeStatusSound(0, 1);
             return;
 
-          case 4:
-            g_nTradeWindowState = 6;
+          case TRADE_WE_APPROVED_THEY_NO:
+            g_nTradeWindowState = TRADE_WE_APPROVED_THEY_APPROVED;
             Inv::PlayTradeStatusSound(1, 1);
             return;
 
-          case 6:
-          case 7:
+          case TRADE_WE_APPROVED_THEY_APPROVED:
+          case TRADE_WAITING_FOR_SERVER:
             return;
 
           default:
@@ -374,23 +374,23 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
         gdwTradeThrottleTimestamp = -1;
         Inv::InitTradeMode(1);
         switch (g_nTradeWindowState) {
-          case 7:
-            g_nTradeWindowState = 3;
-          case 3:
+          case TRADE_WAITING_FOR_SERVER:
+            g_nTradeWindowState = TRADE_WE_NO_THEY_NO;
+          case TRADE_WE_NO_THEY_NO:
             Inv::PlayTradeStatusSound(0, 0);
             return;
 
-          case 4:
-          case 5:
-          case 6:
+          case TRADE_WE_APPROVED_THEY_NO:
+          case TRADE_WE_NO_THEY_APPROVED:
+          case TRADE_WE_APPROVED_THEY_APPROVED:
             Inv::PlayTradeStatusSound(0, 0);
-            g_nTradeWindowState = 3;
+            g_nTradeWindowState = TRADE_WE_NO_THEY_NO;
             return;
 
-          case 1:
+          case TRADE_INITIATED_HERE:
             gnTradeAcceptedFlags = 0;
             Inv::PlayTradeStatusSound(0, 0);
-            g_nTradeWindowState = 3;
+            g_nTradeWindowState = TRADE_WE_NO_THEY_NO;
             if (Dialog::sghDialogWaitingForOther) {
               Dialog::FreeDialogStrc(Dialog::sghDialogWaitingForOther);
               Dialog::sghDialogWaitingForOther = 0;
@@ -428,7 +428,7 @@ uint16_t * __stdcall GetTradeWindowPtr() {
 
 // 1.14d mac: 000f46fe
 void __fastcall AcceptTrade(int32_t nUnused) {
-    g_nTradeWindowState = 7;
+    g_nTradeWindowState = TRADE_WAITING_FOR_SERVER;
     GAME::Msg::D2GSSendShortShortShort(0x4f, 4, *(uint16_t*)((char*)&gnTradePlayerGoldAmount + 2), (int16_t)gnTradePlayerGoldAmount);
     gdwTradeThrottleTimestamp = -1;
 }
@@ -436,7 +436,7 @@ void __fastcall AcceptTrade(int32_t nUnused) {
 // 1.14d mac: 000f4763
 void __stdcall CancelTrade() {
     GAME::Msg::D2GSSendShortShortShort(0x4f, 7, 0, 0);
-    g_nTradeWindowState = 3;
+    g_nTradeWindowState = TRADE_WE_NO_THEY_NO;
 }
 
 void StaticInitGwszTradePartnerName() {

@@ -1709,7 +1709,7 @@ BOOL __fastcall SrvDoFuncChargeAndMeleeStrike(::SGAMEDATA * pGame, ::UNIT * pUni
 
       const int32_t nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VELOCITYPERCENT, 0);
       D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, nVelocityPct, 100), ".\\SKILLS\\SkillMonst.cpp", 0x731);
-      D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, PATH_TYPE_ASTAR_ALT);
+      D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, PATH_TYPE_ASTAR);
       D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
       D2Common::Skills::SetFlags(pSkill, 1);
       return 1;

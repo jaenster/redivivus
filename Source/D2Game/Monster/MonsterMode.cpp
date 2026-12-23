@@ -316,7 +316,7 @@ static void __stdcall sAddGamePathCount(int32_t ePathTypeOrEngaged, uint8_t byMo
       }
 
       nPathCount = sGetPathCount(ePathTypeOrEngaged, byMonStat2OrDist, pUnit, pPathParam);
-      if (nPathCount != PATH_TYPE_ASTAR_ALT) {
+      if (nPathCount != PATH_TYPE_ASTAR) {
         pTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath);
         if (pTargetUnit) {
           nDistToTarget = 10;
