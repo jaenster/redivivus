@@ -40,7 +40,7 @@ The build lands in `out/build/<preset>/`.
 |Preset|Compiler|Arch|Builds|
 |-|-|-|-|
 |`msvc-x86-debug`, `msvc-x86-release`|cl|x86|d2.exe|
-|`msvc-x64-debug`, `msvc-x64-release`|cl|x64|d2.exe (the 64-bit experiment)|
+|`msvc-x64-debug`, `msvc-x64-release`|cl|x64|d2.exe (64-bit)|
 |`clangcl-x86`, `clangcl-x64`|clang-cl|x86, x64|d2.exe|
 |`msvc-x86-server-debug`, `msvc-x64-server-debug`|cl|x86, x64|d2host.exe|
 |`clangcl-x86-server`, `clangcl-x64-server`|clang-cl|x86, x64|d2host.exe|

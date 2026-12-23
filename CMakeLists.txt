@@ -117,9 +117,9 @@ if(NOT WIN32 OR NOT (CMAKE_SIZEOF_VOID_P EQUAL 4 OR CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "Redivivus targets 32-bit Windows. Configure with "
         "-DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake (or a native i686 mingw-w64 g++).")
 endif()
-# The 64-bit build (cmake/mingw-x86_64.cmake) is an experiment beside the target:
+# The 64-bit build (cmake/mingw-x86_64.cmake) sits beside the 32-bit target:
 # it selects the shims in Redivivus/x64/ in place of the three licensed 32-bit DLLs
-# and leaves the 32-bit build untouched. Nothing in it is a release.
+# and leaves the 32-bit build untouched.
 if(CMAKE_SIZEOF_VOID_P EQUAL 8)
     set(D2_ARCH_X64 ON)
     message(STATUS "64-bit build: Bink, Smacker and IJL come from Redivivus/x64/ (FFmpeg at run time)")

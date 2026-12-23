@@ -9,7 +9,7 @@ clone ([.github/workflows/](../.github/workflows/)).
 |Build|Produces|Toolchain file|For|
 |-|-|-|-|
 |[Windows i686](#windows-i686)|`d2.exe`, `d2host.exe`|`cmake/mingw-i686.cmake`|shipping, the reference build|
-|[Windows x86-64](#windows-x86-64)|`d2.exe`, `d2host.exe` (64-bit)|`cmake/mingw-x86_64.cmake`|experiment, pointer-width work|
+|[Windows x86-64](#windows-x86-64)|`d2.exe`, `d2host.exe` (64-bit)|`cmake/mingw-x86_64.cmake`|the 64-bit Windows game and server|
 |[Visual Studio](#visual-studio)|`d2.exe`, `d2host.exe`|`CMakePresets.json`, `cmake/msvc.cmake`|debugging in the IDE|
 |[VC8 oracle](#vc8-byte-matching-oracle)|on the `byte-match` branch|Visual C++ 2005 SP1 under wine|byte-matching against `Game.exe`|
 |[Original Mac i386](#original-mac-i386)|objects (no link)|`cmake/mac-i386-clang425.cmake`|instruction-matching the Mac-only code|
@@ -58,8 +58,10 @@ clone ([.github/workflows/](../.github/workflows/)).
   ```
 
 - **Targets:** `d2.exe`, `d2host`, `x64deps_test`.
-- **For:** the 64-bit port: counting and fixing pointer-width casts.
-- **Status:** an experiment. See [building-x64.md](building-x64.md) for how far it gets. CI job
+- **For:** playing and hosting as a 64-bit Windows program.
+- **Status:** works; it passes the engine and map tests under Wine, and the server
+  starts and creates games (the server test plays its joins on macOS and Linux only). See
+  [building-x64.md](building-x64.md) for what replaces the 32-bit DLLs. CI job
   `mingw-x86_64-d2host` links `d2host` and checks it is a PE32+ file.
 
 ## Visual Studio
@@ -142,7 +144,7 @@ compilable under VC8; see that branch's `asm_matching/msvc8/README.md`.
   Saves, the registry and logs go to `~/Library/Application Support/Diablo II`.
 - **Run:** `-w` windowed, `-opengl` the D2OpenGL renderer; Cmd-F toggles full screen.
 - **For:** playing and testing on a current Mac.
-- **Status:** arm64 only for now (Homebrew's SDL3 is arm64). Reaches the main menu, Act 1, save and
-  load. The trade window crash at Charsi (superior item mods read through a wrapping index) is
-  fixed and covered by the engine test, not yet re-checked in game. D2OpenGL links but its first
-  frame is not verified. CI job `macos-arm64` builds the bundle and runs the tests.
+- **Status:** works; arm64 only for now (Homebrew's SDL3 is arm64). The trade window
+  crash at Charsi (superior item mods read through a wrapping index) is fixed and covered by the
+  engine test, not yet re-checked in game. D2OpenGL links but its first frame is not verified.
+  CI job `macos-arm64` builds the bundle and runs the tests.

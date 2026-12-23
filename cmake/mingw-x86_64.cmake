@@ -6,9 +6,8 @@
 # Needs x86_64-w64-mingw32-{gcc,g++,windres} on PATH (Homebrew: mingw-w64,
 # Debian/Ubuntu: g++-mingw-w64-x86-64). Override the prefix with -DD2_TOOL_PREFIX=.
 #
-# The 64-bit executable is an experiment beside the 32-bit target, not a release:
-# it builds strict, but code that still assumes the x86 ABI shows only at run time. The
-# three licensed 32-bit DLLs (Bink, Smacker, IJL) have no 64-bit originals; the
+# It builds strict and passes the engine and map tests. The three licensed 32-bit
+# DLLs (Bink, Smacker, IJL) have no 64-bit originals; the
 # build replaces them with the shims in Redivivus/x64/ (see docs/building.md).
 
 set(CMAKE_SYSTEM_NAME Windows)

@@ -1,8 +1,8 @@
-# Building: the licensed DLLs and the 64-bit experiment
+# Building: the licensed DLLs and the 64-bit Windows build
 
 The target is 32-bit Windows: the decompiled code assumes the MSVC x86 ABI. The build itself is
 in [building.md](building.md); this page covers the dependencies the executable has beyond the
-Windows SDK, and the 64-bit experiment.
+Windows SDK, and the 64-bit build.
 
 ## The three licensed DLLs (32-bit)
 
@@ -24,10 +24,9 @@ cmake --build build64 -t x64deps_test
 Needs `x86_64-w64-mingw32-g++` (Homebrew `mingw-w64`, Debian `g++-mingw-w64-x86-64`).
 It builds strict, without `-fpermissive` (checked 2026-12-13: `d2`, `d2host` and the test
 programs, 0 errors). The executable links with no undefined symbol and no import of the three
-32-bit DLLs, and is an experiment. The engine test passes on it under Wine, also with
-`D2_RESERVE_LOW4G=1` (every heap above 4 GiB); an earlier build faulted at startup in Storm's
-heap, which has not been re-checked in the executable itself. What the build proves is the
-dependency story below.
+32-bit DLLs. The engine and map tests pass on it under Wine, the engine test also with
+`D2_RESERVE_LOW4G=1` (every heap above 4 GiB). `d2.exe` starts and stays running (checked
+2026-12-23, under Wine).
 
 ### What replaces the DLLs
 

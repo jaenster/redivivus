@@ -71,7 +71,7 @@ Each module under `Source/` and `3rdparty/` builds into its own static library, 
 executable links them whole in the order of the 1.14d link. `-DREDIVIVUS_MODULE_LIBRARIES=OFF`
 compiles the tree into the executable directly instead.
 
-The three licensed DLLs the executable imports, and the experimental 64-bit build with its
+The three licensed DLLs the executable imports, and the 64-bit build with its
 FFmpeg-backed stand-ins for them, are covered in [building-x64.md](building-x64.md).
 
 A separate build directory can build `d2host.exe`, a console program that loads the game

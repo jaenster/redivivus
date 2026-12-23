@@ -46,9 +46,9 @@ There is no mod system in this tree.
 |-|-|-|-|
 |Windows 32-bit (mingw)|game, server|the reference build; plays|builds from a clean clone|
 |Windows, Visual Studio 2022 / 2026|game, server|for stepping through the source in the debugger|builds x86 and x64 debug|
-|macOS arm64|`Diablo II.app`, server|reaches Act 1, saves and loads; some 64-bit bugs left|builds, runs the tests|
-|Linux x86_64 and arm64 (clang)|game, server, server library|builds; the server starts in a slim container|builds, runs the tests, packs a tarball|
-|Windows 64-bit (mingw)|game, server|an experiment, not a release: the game plays under Wine, not yet tested on Windows|links the server|
+|macOS arm64|`Diablo II.app`, server|works|builds, runs the tests|
+|Linux x86_64 and arm64 (clang)|game, server, server library|works; the server starts in a slim container|builds, runs the tests, packs a tarball|
+|Windows 64-bit (mingw)|game, server|works; passes the engine and map tests under Wine|links the server|
 |Visual C++ 2005 SP1|objects only|the byte-matching measurement, on the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch|on `byte-match`|
 |Original Mac i386 compiler|objects only|compiles the Mac-only code; the comparison with the Mac release is on `byte-match`|none|
 
@@ -70,7 +70,7 @@ Copy `build/d2.exe` next to `Game.exe` in your Diablo II folder and run `d2.exe 
 |-|-|
 |[docs/building.md](docs/building.md)|the Windows build, step by step, and running it|
 |[docs/building-msvc.md](docs/building-msvc.md)|Visual Studio|
-|[docs/building-x64.md](docs/building-x64.md)|the 64-bit experiment and the video DLL replacements|
+|[docs/building-x64.md](docs/building-x64.md)|the 64-bit Windows build and the video DLL replacements|
 |[docs/build-targets.md](docs/build-targets.md)|macOS, Linux, the server and every other target|
 |[docs/original-compilers.md](docs/original-compilers.md)|building with the compilers that built the original|
 |[docs/testing.md](docs/testing.md)|the test programs|
