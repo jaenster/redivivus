@@ -1397,7 +1397,7 @@ static int32_t __stdcall DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile,
     nPosY <<= 13;
     nPosX <<= 13;
     int nType = pTile->nDirection;
-    if (nType < 0 || nType > 9) {
+    if (nType < 0 || nType >= NUMBER_OF_SUPPORTED_TILE_TYPES) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b4);
         exit(-1);
     }

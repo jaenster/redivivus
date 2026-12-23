@@ -318,7 +318,7 @@ static inline int DRLGLOGIC_IsPlainWallTileInline(D2DrlgTileDataStrc * pTileData
     if ((pTileData->nFlags & 0x1c000U) != 0x4000) {
       return 0;
     }
-    if (pTileData->eTileType == 0xf) {
+    if (pTileData->eTileType == BASE_ROOF) {
       return 0;
     }
 

@@ -139,7 +139,7 @@ static void sCompleteAsyncLoad(D2SoundsTxt * pHeader) {
     pHeader->pbWaveData = nAddress;
     size_t nReadSize = Fog::Src::AsyncData::GetReadSize((D2AsyncData_Line0x128*)pHeader->pAsyncData);
     pHeader->dwWaveSize = nReadSize;
-    pHeader->eDataState = 2;
+    pHeader->eDataState = ESOUNDDATASTATE_LOADED;
     GAME::Sound::ParseStreamWavHeader(pHeader);
     gnSoundAsyncLoadCount--;
 }
@@ -753,15 +753,15 @@ void __fastcall LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRes
       return;
     }
 
-    if (pSound->eDataState == 2) {
+    if (pSound->eDataState == ESOUNDDATASTATE_LOADED) {
       return;
     }
 
-    if (pSound->eDataState == 1 && !bForceSync) {
+    if (pSound->eDataState == ESOUNDDATASTATE_ASYNCLOADING && !bForceSync) {
       return;
     }
 
-    if (pSound->eDataState == 1 && bForceSync) {
+    if (pSound->eDataState == ESOUNDDATASTATE_ASYNCLOADING && bForceSync) {
       sCompleteAsyncLoad(pSound);
       return;
     }
@@ -797,7 +797,7 @@ void __fastcall LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRes
 
       gnSoundBufferBytesLoaded += pSound->dwWaveSize;
       UpdateLRUTimestamp(nSoundId);
-      pSound->eDataState = 2;
+      pSound->eDataState = ESOUNDDATASTATE_LOADED;
       GAME::Sound::ParseStreamWavHeader(pSound);
       return;
     }
@@ -827,7 +827,7 @@ void __fastcall ProcessAsyncLoads(int32_t dwTick) {
               continue;
             }
           }
-          if (pSoundRow->eDataState == 1 && Fog::Src::AsyncData::IsComplete((D2AsyncData_Line0x128*)pSoundRow->pAsyncData)) {
+          if (pSoundRow->eDataState == ESOUNDDATASTATE_ASYNCLOADING && Fog::Src::AsyncData::IsComplete((D2AsyncData_Line0x128*)pSoundRow->pAsyncData)) {
             sCompleteAsyncLoad(pSoundRow);
           }
         }

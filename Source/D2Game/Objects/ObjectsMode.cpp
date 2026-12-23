@@ -447,8 +447,8 @@ void __fastcall ObjmodeUpdateFillProgress(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     uint8_t byComponent = pUnit->uTypeData.pUnitDataObject->nShrineId;
     D2ObjectsTxt* pTypeData = D2Common::Units::GetObjectTxtRecordFromObject(pUnit);
     int bLeft = byComponent;
-    if (bLeft / pTypeData->Param[2] >= ObjectRegenerateModes()) {
-      if (bLeft / pTypeData->Param[2] >= ObjectRegenerateModes()) {
+    if (bLeft / pTypeData->Param[OBJECT_PARAM_WELL_REGEN_PER_MODE] >= ObjectRegenerateModes()) {
+      if (bLeft / pTypeData->Param[OBJECT_PARAM_WELL_REGEN_PER_MODE] >= ObjectRegenerateModes()) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdc);
         exit(-1);
       }
@@ -466,7 +466,7 @@ void __fastcall ObjmodeUpdateFillProgress(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         if (byComponent <= nDoubledTxtSize) {
           uint8_t nStep = nDoubledTxtSize / ObjectRegenerateModes();
           if (!(byComponent % nStep)) {
-            D2Common::Units::ChangeAnimMode(pUnit, ObjectRegenerateModes() - byComponent / pTypeData->Param[2]);
+            D2Common::Units::ChangeAnimMode(pUnit, ObjectRegenerateModes() - byComponent / pTypeData->Param[OBJECT_PARAM_WELL_REGEN_PER_MODE]);
           }
         }
 
@@ -535,7 +535,7 @@ void __fastcall ObjmodeUpdateTrapObject(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     GAME::Event::SetEvent(pGame, pUnit, 0, pGame->dwGameFrame + uRandLow / 0x23 * -0x23 + 0xf + uRandLow, 0, 0);
 }
 
-// Routes a chest-open event to the appropriate operate-callback based on chest type (Components[0] & 0x7f) and level ID. Type 8 in Act 4+ levels, type 3 in Act 1-3 outside TowerCellarLevel5, and types 1/4 in Act 1-3 all redirect to sgObjectTrapHandlers[2] (special chest handler). All other types dispatch through sgObjectTrapHandlers[chestType] directly. Halts via UnrecoverableInternalErrorHalt if any callback pointer fails IsBadCodePtr.
+// Routes a chest-open event to the appropriate operate-callback based on chest type (Components[0] & 0x7f) and level ID. Type 8 in Act 4+ levels, type 3 in Act 1-3 outside TowerCellarLevel5, and types 1/4 in Act 1-3 all redirect to sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT] (special chest handler). All other types dispatch through sgObjectTrapHandlers[chestType] directly. Halts via UnrecoverableInternalErrorHalt if any callback pointer fails IsBadCodePtr.
 // 1.14d mac: 001eebaa
 void __fastcall ObjmodeDispatchChestType(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     BOOL bBadCallback;
@@ -548,34 +548,34 @@ void __fastcall ObjmodeDispatchChestType(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
     if (byChestType == 8) {
       if ((int)eLevelId >= 0x4b) {
-        /* FARPROC lpfn for IsBadCodePtr */ bBadCallback = IsBadCodePtr((FARPROC)sgObjectTrapHandlers[2]);
+        /* FARPROC lpfn for IsBadCodePtr */ bBadCallback = IsBadCodePtr((FARPROC)sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT]);
         if (bBadCallback) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x161);
           exit(-1);
         }
 
-        (*sgObjectTrapHandlers[2])(pGame, pUnit);
+        (*sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT])(pGame, pUnit);
         return;
       }
     } else if (byChestType == 3) {
       if ((int)eLevelId < 0x28 && eLevelId != LEVEL_TowerCellarLevel5) {
-        /* FARPROC lpfn for IsBadCodePtr */ bBadCallback = IsBadCodePtr((FARPROC)sgObjectTrapHandlers[2]);
+        /* FARPROC lpfn for IsBadCodePtr */ bBadCallback = IsBadCodePtr((FARPROC)sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT]);
         if (bBadCallback) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16c);
           exit(-1);
         }
 
-        (*sgObjectTrapHandlers[2])(pGame, pUnit);
+        (*sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT])(pGame, pUnit);
         return;
       }
     } else if ((byChestType == 1 || byChestType == 4) && (int)eLevelId < 0x28) {
-      /* FARPROC lpfn for IsBadCodePtr */ bBadCallback = IsBadCodePtr((FARPROC)sgObjectTrapHandlers[2]);
+      /* FARPROC lpfn for IsBadCodePtr */ bBadCallback = IsBadCodePtr((FARPROC)sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT]);
       if (bBadCallback) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x176);
         exit(-1);
       }
 
-      (*sgObjectTrapHandlers[2])(pGame, pUnit);
+      (*sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT])(pGame, pUnit);
       return;
     }
 
@@ -2738,7 +2738,7 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pObjectParam) {
         return 0;
       }
 
-      if (pObjectParam->nObjectClassId == 0x3b) {
+      if (pObjectParam->nObjectClassId == OBJECTCLASS_TOWNPORTAL) {
         int32_t nPlayerPortalGUID = PLAYER::Player::GetPlayerUniqueId(pObjectParam->hPlayer);
         if (nPlayerPortalGUID != GetGUIDInline(pObjectParam->sArg.hObject) && pPairedPortal && nPlayerPortalGUID != D2Common::Units::GetGUID(pPairedPortal)) {
           if (pObjectParam->sArg.pGame->bExpansion) {
@@ -3279,7 +3279,7 @@ void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, ::UNIT * pOwner, 
     }
 
     ::UNIT* pBluePortal = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, dwBluePortalGUID);
-    if ((pBluePortal ? UnitGetClass(pBluePortal) : -1) != 0x3b) {
+    if ((pBluePortal ? UnitGetClass(pBluePortal) : -1) != OBJECTCLASS_TOWNPORTAL) {
       return;
     }
 
@@ -3291,7 +3291,7 @@ void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, ::UNIT * pOwner, 
     if (!pDstPortal) {
       return;
     }
-    if (UnitGetClass(pDstPortal) != 0x3b) {
+    if (UnitGetClass(pDstPortal) != OBJECTCLASS_TOWNPORTAL) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11ea);
       exit(-1);
     }
@@ -3424,7 +3424,7 @@ BOOL __fastcall OperateFuncActivateHealingWell(D2ObjectOperateFnArg * pOperation
         byChargesLeft--;
         uint8_t nDoubledSize = ObjectRegenerateMax(pTxtObjects);
         if (byChargesLeft <= nDoubledSize && !(byChargesLeft % (uint8_t)(nDoubledSize / ObjectRegenerateModes()))) {
-          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, ObjectRegenerateModes() - byChargesLeft / pTxtObjects->Param[2]);
+          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, ObjectRegenerateModes() - byChargesLeft / pTxtObjects->Param[OBJECT_PARAM_WELL_REGEN_PER_MODE]);
         }
 
         pOperation->sArg.hObject->uTypeData.pUnitDataObject->nShrineId = byChargesLeft;

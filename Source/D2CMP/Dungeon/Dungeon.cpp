@@ -26,13 +26,13 @@ int * __stdcall TileProjectAllocSlot(void * pTileLibrary, char * szName) {
     }
 
     D2TileLibraryHeaderStrc* pTileLibHeader;
-    for (i = 0; i < 0x20; i++) {
+    for (i = 0; i < MAX_TILEPROJECT; i++) {
       if (!((D2TileLibraryHashStrc**)pTileLibrary)[i]) {
         pTileLibHeader = SRC::TileProjects::Alloc((D2TileLibraryHashStrc**)pTileLibrary + i, szName);
         break;
       }
     }
-    if (!(i < 0x20)) {
+    if (!(i < MAX_TILEPROJECT)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a);
       exit(-1);
     }
@@ -53,7 +53,7 @@ void __stdcall TileProjectFreeSlot(D2TileLibraryHashStrc * * ppProjectSlots, D2T
     int nSlotIndex = 0;
     while (ppProjectSlots[nSlotIndex] != pProjectId) {
       nSlotIndex++;
-      if (nSlotIndex < 0x20) {
+      if (nSlotIndex < MAX_TILEPROJECT) {
         continue;
       }
 
@@ -86,7 +86,7 @@ uint32_t __stdcall TileProjectFindTilesInAllProjects(void * * pTileLibrary, int3
       }
 
       iProjectIdx++;
-    } while (iProjectIdx < 0x20);
+    } while (iProjectIdx < MAX_TILEPROJECT);
 
     return nMaxTiles - nRemaining;
 }

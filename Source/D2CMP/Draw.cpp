@@ -366,7 +366,7 @@ BOOL __stdcall InitPalette(LPCSTR pszPalette, int PaletteStartEntry, int Palette
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b8);
       exit(-1);
     } else {
-      if (!(PaletteEndEntry < 0x100)) {
+      if (!(PaletteEndEntry < NUMBER_PALETTE_ENTRIES)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b9);
         exit(-1);
       }

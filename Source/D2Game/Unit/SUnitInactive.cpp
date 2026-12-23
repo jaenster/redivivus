@@ -1003,7 +1003,7 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                                 if (nStage > nMaxStage) {
                                     nStage = nMaxStage;
                                 }
-                                pUnit->eAnimMode.eObjectMode = Objects::ObjectRegenerateModes() - nStage / pObjectsTxt->Param[2];
+                                pUnit->eAnimMode.eObjectMode = Objects::ObjectRegenerateModes() - nStage / pObjectsTxt->Param[OBJECT_PARAM_WELL_REGEN_PER_MODE];
                                 if (UnitGetMode(pUnit) > OBJECT_MODE_OPENED) {
                                     pUnit->eAnimMode.eObjectMode = OBJECT_MODE_NEUTRAL;
                                     pUnit->uTypeData.pUnitDataObject->nShrineId = nMaxStage;

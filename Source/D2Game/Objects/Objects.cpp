@@ -2204,7 +2204,7 @@ void __fastcall FreeObjects(::SGAMEDATA * pGame) {
 }
 
 int32_t __fastcall ObjectRegenerateMax(D2ObjectsTxt * pObjectsTxt) {
-    return pObjectsTxt->Param[2] * 2;
+    return pObjectsTxt->Param[OBJECT_PARAM_WELL_REGEN_PER_MODE] * 2;
 }
 
 uint8_t __stdcall ObjectRegenerateModes() {
@@ -2245,7 +2245,7 @@ int32_t __fastcall GetUnitGUIDFromUnitTimerArg(::UNIT * pUnit) {
 
 // 1.14d mac: 001ed75d
 void __fastcall InitFuncWell(D2ObjectInitFnArg * pInitArg) {
-    pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = (char)pInitArg->pObjectTxt->Param[2] * '\x02';
+    pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = (char)pInitArg->pObjectTxt->Param[OBJECT_PARAM_WELL_REGEN_PER_MODE] * '\x02';
 }
 
 // Server-side object spawner for one object class in a room. Reads ObjectsTxt for nObjectClassId (size/orientation/selectable), advances the room RNG seed, and decides whether to spawn: a density-region check (CheckDensityThreshold) either forces placement (up to 30 retries) or gates it on nChancePercent vs the seed roll. On success calls PlaceAtBiasedPosition near a spawn point, sets/clears UNITFLAG_TARGETABLE from the Selectable column, and for density spawns remaps to a shrine (sSelectRandomShrineType, ShrinesTxt line 2) and bumps the level spawn count. Finally records the placed object's X/Y into the level RNG point set via AddPointsToLevelRngPoints1.

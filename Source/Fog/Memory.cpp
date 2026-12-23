@@ -714,7 +714,7 @@ int InitPoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nM
 
     int nValue = sCalcSizeClassIndex(nMaxBlockSize);
     const int nPools = nValue + 1;
-    if (nPools > (int)_countof(pNewManager->pPools)) {
+    if (nPools > D2POOL_MAX_POOLS) {
       Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x866);
       exit(-1);
     }

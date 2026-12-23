@@ -330,7 +330,7 @@ uint8_t * NotifyBattleNetLoadComplete() {
 int GetActiveGameCount() {
     int nCount = 0;
     for (int nToken = 0; nToken < (int)(sizeof(hGameArray) / sizeof(hGameArray[0])); nToken++) {
-      if (hGameArray[nToken] && hGameArray[nToken] != 0xffffffff) {
+      if (hGameArray[nToken] && hGameArray[nToken] != RESERVED_SLOT) {
         nCount++;
       }
     }
@@ -358,7 +358,7 @@ uint32_t __fastcall IsTokenValid(uint16_t nToken) {
     }
     EnterCriticalSection(&gQServerGameListCs);
     uint32_t nTokenSlotValue = hGameArray[nToken - 1];
-    if (nTokenSlotValue && nTokenSlotValue != 0xffffffff) {
+    if (nTokenSlotValue && nTokenSlotValue != RESERVED_SLOT) {
       nResult = nTokenSlotValue;
     }
 
@@ -394,7 +394,7 @@ void __stdcall InitAsBnetServer(D2BattleNetEventCallbackTable * pBnetCallbacks) 
 // 1.14d mac: 001ac333
 void __stdcall QServerPutNewGameOnTokenList(uint32_t dwGameToken, uint16_t wGameId) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
-    if (hGameArray[wGameId - 1] == 0xffffffff) {
+    if (hGameArray[wGameId - 1] == RESERVED_SLOT) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ hGameArray[wGameId - 1] = dwGameToken;
       LeaveCriticalSection(&gQServerGameListCs);
       return;
@@ -427,7 +427,7 @@ uint16_t __stdcall QServerGenerateToken() {
       }
     }
 
-    hGameArray[nNextToken - 1] = 0xffffffff;
+    hGameArray[nNextToken - 1] = RESERVED_SLOT;
     LeaveCriticalSection(&gQServerGameListCs);
     return nNextToken;
 }
@@ -1543,7 +1543,7 @@ static void sSendNearbyUnitPositions(SCLIENT * pClient) {
       if ((int)nUpdateSize <= 0) {
         return;
       }
-      if (!(nUpdateSize <= 0x37)) {
+      if (!(nUpdateSize <= MAX_UPDATES)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf23);
         exit(-1);
       }
@@ -1602,7 +1602,7 @@ BOOL __fastcall ReceiveUploadedSave(uint32_t nClientId, D2GSMsg6CUploadSaveStrc 
 int GetActiveGameTokenCount() {
     int nCount = 0;
     for (int nToken = 0; nToken < (int)(sizeof(hGameArray) / sizeof(hGameArray[0])); nToken++) {
-      if (hGameArray[nToken] && hGameArray[nToken] != 0xffffffff) {
+      if (hGameArray[nToken] && hGameArray[nToken] != RESERVED_SLOT) {
         nCount++;
       }
     }
@@ -2093,7 +2093,7 @@ void __stdcall RequestHostedGames(void * pClientId) {
     const int32_t nClientId = (int32_t)(intptr_t)pClientId;
     for (int i = 0; i < (int)(sizeof(hGameArray) / sizeof(hGameArray[0])); i++) {
       const uint32_t nToken = hGameArray[i];
-      if (nToken && nToken != 0xffffffff) {
+      if (nToken && nToken != RESERVED_SLOT) {
         ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           const uint16_t nClientsCount = pGame->nClientsCount;
@@ -2125,7 +2125,7 @@ void __stdcall QServerShutdownAllGames() {
     do {
       uint32_t nToken;
       nToken = *pTokenCursor;
-      if (nToken && nToken != 0xffffffff) {
+      if (nToken && nToken != RESERVED_SLOT) {
         pGame = QServerFindAndLockGame(nToken);
         if (!pGame) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1206);
@@ -2162,7 +2162,7 @@ int32_t __stdcall QServerCountExpansionGames() {
     do {
       ::SGAMEDATA* pGame;
       uint32_t nToken = *pTokenEntry;
-      if (nToken && nToken != 0xffffffff) {
+      if (nToken && nToken != RESERVED_SLOT) {
         pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           if (pGame->bExpansion) {
@@ -2187,7 +2187,7 @@ void __stdcall QServerGetGameListByPlayerCount(short * pHistogramOut, int32_t nM
     do {
       ::SGAMEDATA* pGame;
       uint32_t nToken = *pTokenCursor;
-      if (nToken && nToken != 0xffffffff) {
+      if (nToken && nToken != RESERVED_SLOT) {
         pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           nClientsCount = pGame->nClientsCount;
@@ -2212,7 +2212,7 @@ void __stdcall QServerGetGameListByAge(short * pHistogramOut, int32_t nMaxMinute
     do {
       ::SGAMEDATA* pGame;
       uint32_t nToken = *pTokenCursor;
-      if (nToken && nToken != 0xffffffff) {
+      if (nToken && nToken != RESERVED_SLOT) {
         pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           nAgeMinutes = pGame->dwGameFrame / 25;
@@ -2234,7 +2234,7 @@ uint32_t __stdcall QServerGetClientCountByServerId(uint16_t nServerId) {
     uint32_t nToken = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
     uint32_t nSlotToken = hGameArray[nServerId - 1];
-    if (nSlotToken && nSlotToken != 0xffffffff) {
+    if (nSlotToken && nSlotToken != RESERVED_SLOT) {
       nToken = nSlotToken;
     }
 
@@ -2257,7 +2257,7 @@ BOOL __stdcall QServerExportGameStats(uint16_t nServerId, D2QServerGameStatsStrc
     uint32_t nToken = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
     uint32_t nSlotToken = hGameArray[nServerId - 1];
-    if (nSlotToken && nSlotToken != 0xffffffff) {
+    if (nSlotToken && nSlotToken != RESERVED_SLOT) {
       nToken = nSlotToken;
     }
 
@@ -2325,7 +2325,7 @@ int32_t __stdcall QServerFillServerTokenArray(uint16_t * pOutArray, int32_t nMax
       }
 
       uint32_t nToken = *pTokenSlot;
-      if (nToken && nToken != 0xffffffff) {
+      if (nToken && nToken != RESERVED_SLOT) {
         pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           pOutArray[nCount] = pGame->nServerToken;
@@ -2345,7 +2345,7 @@ int32_t __stdcall GetUnitCountByServerId(uint16_t nServerId) {
     uint32_t nToken = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
     uint32_t nSlotToken = hGameArray[nServerId - 1];
-    if (nSlotToken && nSlotToken != 0xffffffff) {
+    if (nSlotToken && nSlotToken != RESERVED_SLOT) {
       nToken = nSlotToken;
     }
 
@@ -2368,7 +2368,7 @@ int32_t __stdcall QServerExportUnitListByServerId(uint32_t nServerId, D2QServerU
     uint32_t nToken = 0;
     EnterCriticalSection(&gQServerGameListCs);
     uint32_t nSlotToken = hGameArray[(uint16_t)nServerId - 1];
-    if (nSlotToken && nSlotToken != 0xffffffff) {
+    if (nSlotToken && nSlotToken != RESERVED_SLOT) {
       nToken = nSlotToken;
     }
 
@@ -2411,7 +2411,7 @@ int32_t __stdcall QServerExportUnitListByServerId(uint32_t nServerId, D2QServerU
 void __stdcall GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatRoot, uint32_t nUnitId) {
     int nToken = 0;
     EnterCriticalSection(&gQServerGameListCs);
-    if (hGameArray[nServerId - 1] && hGameArray[nServerId - 1] != 0xffffffff) {
+    if (hGameArray[nServerId - 1] && hGameArray[nServerId - 1] != RESERVED_SLOT) {
       nToken = hGameArray[nServerId - 1];
     }
     LeaveCriticalSection(&gQServerGameListCs);
@@ -2468,7 +2468,7 @@ int32_t __stdcall QServerFindUnitsAndExportByServerId(uint16_t nServerId, int32_
     uint32_t nToken = 0;
     EnterCriticalSection(&gQServerGameListCs);
     uint32_t nSlotToken = hGameArray[nServerId - 1];
-    if (nSlotToken && nSlotToken != 0xffffffff) {
+    if (nSlotToken && nSlotToken != RESERVED_SLOT) {
       nToken = nSlotToken;
     }
 
@@ -2514,7 +2514,7 @@ void __stdcall QServerCountObjectsAndPlayersAllGames(int32_t * pBucketCountdown)
     do {
       ::SGAMEDATA* pGame;
       uint32_t nToken = *pTokenCursor;
-      if (nToken && nToken != 0xffffffff) {
+      if (nToken && nToken != RESERVED_SLOT) {
         pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           ppUnitBucketCursor = pGame->pUnitList[0];
@@ -2555,7 +2555,7 @@ void __stdcall QServerBroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEventP
     do {
       char szMessage[256];
       nToken = *pTokenCursor;
-      if (nToken && nToken != 0xffffffff) {
+      if (nToken && nToken != RESERVED_SLOT) {
         pGame = QServerFindAndLockGame(nToken);
         if (!pGame) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
@@ -2601,7 +2601,7 @@ void __stdcall QServerBroadcastChatByServerId(uint16_t nServerId, char * pMessag
     uint32_t nToken = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
     uint32_t nSlotToken = hGameArray[nServerId - 1];
-    if (nSlotToken && nSlotToken != 0xffffffff) {
+    if (nSlotToken && nSlotToken != RESERVED_SLOT) {
       nToken = nSlotToken;
     }
 
@@ -2628,7 +2628,7 @@ void __stdcall QServerBroadcastChatByServerId(uint16_t nServerId, char * pMessag
 ::SGAMEDATA * __stdcall QServerGetFirstActiveGame() {
     uint32_t nToken = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
-    if (hGameArray[0] && hGameArray[0] != 0xffffffff) {
+    if (hGameArray[0] && hGameArray[0] != RESERVED_SLOT) {
       nToken = hGameArray[0];
     }
 
@@ -2694,7 +2694,7 @@ uint32_t __fastcall QServerFindGameTokenByName(char * szGameName) {
 uint32_t __stdcall QServerGetFirstActiveGameSeed() {
     uint32_t nToken = 0;
     EnterCriticalSection(&gQServerGameListCs);
-    if (hGameArray[0] && hGameArray[0] != 0xffffffff) {
+    if (hGameArray[0] && hGameArray[0] != RESERVED_SLOT) {
       nToken = hGameArray[0];
     }
 
@@ -2717,7 +2717,7 @@ BOOL __fastcall CheckIfGameNameExistsSafely(char * szGameName) {
     do {
       ::SGAMEDATA* pFoundGame;
       uint32_t nToken = *pTokenCursor;
-      if (nToken && nToken != 0xffffffff) {
+      if (nToken && nToken != RESERVED_SLOT) {
         pFoundGame = QServerFindAndLockGame(nToken);
         if (pFoundGame) {
           nCmpResult = Storm::Source::SSTR::SStrCmpI(szGameName, pFoundGame->szGameName, sizeof(pFoundGame->szGameName));
@@ -2788,7 +2788,7 @@ void __fastcall SrvJoinGame(int32_t nClientId, uint16_t nGameToken, uint8_t byCh
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
     uint32_t nGameTokenLocal = (uint32_t)nGameToken;
     uint32_t nSlotToken = hGameArray[nGameTokenLocal - 1];
-    if (nSlotToken && nSlotToken != 0xffffffff) {
+    if (nSlotToken && nSlotToken != RESERVED_SLOT) {
       nToken = nSlotToken;
     }
 
@@ -2883,7 +2883,7 @@ int32_t __stdcall SrvProcessAllGames(int32_t bLimitFrameSkip) {
     LastUpdateTick = nNow - nLate;
     for (int i = 0; i < (int)_countof(hGameArray); ++i) {
       uint32_t nToken = hGameArray[i];
-      if (nToken && nToken != 0xffffffff) {
+      if (nToken && nToken != RESERVED_SLOT) {
         ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           bTickedAnyGame = TRUE;
@@ -2940,7 +2940,7 @@ int32_t __stdcall QServerDispatchAndCleanup(uint32_t * pTokenCursor, int32_t bFo
     pTokenCursor = hGameArray;
     do {
       uint32_t nToken = *pTokenCursor;
-      if (nToken && nToken != 0xffffffff) {
+      if (nToken && nToken != RESERVED_SLOT) {
         ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           bAnyGameDispatched = TRUE;

@@ -56,7 +56,7 @@ BOOL __stdcall IsInitializedForNpcSpeechItem() {
 // 1.14d mac: 000939b3
 BOOL __fastcall ParseStreamWavHeader(D2SoundsTxt * pHeader) {
     WAVEFORMATEX sWaveFormat;
-    if (pHeader->eDataState != 2) {
+    if (pHeader->eDataState != ESOUNDDATASTATE_LOADED) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d);
       exit(-1);
     }
@@ -519,7 +519,7 @@ TSOUNDCHANNEL * __fastcall PlaySoundWithPanning(TSOUNDINST * pMemory) {
     D2SoundsTxt* pSoundTxt = D2Client::Sound::SoundHdr::SoundsGetLineBySoundId(pMemory->nSoundId);
     pSoundsTxtLine->aRecentSoundHistory[1] = pSoundsTxtLine->aRecentSoundHistory[0];
     pSoundsTxtLine->aRecentSoundHistory[0] = pMemory->nSoundId;
-    if (!((pSoundTxt->Stream || pSoundTxt->eDataState == 2 || (D2Client::Sound::SoundHdr::LoadSoundFile(pMemory->nSoundId, (uint32_t)!pSoundTxt->Async_Only, 0) , pSoundTxt->eDataState == 2)) && !pSoundTxt->bFileNotFound)) {
+    if (!((pSoundTxt->Stream || pSoundTxt->eDataState == ESOUNDDATASTATE_LOADED || (D2Client::Sound::SoundHdr::LoadSoundFile(pMemory->nSoundId, (uint32_t)!pSoundTxt->Async_Only, 0) , pSoundTxt->eDataState == ESOUNDDATASTATE_LOADED)) && !pSoundTxt->bFileNotFound)) {
       return nullptr;
     }
 

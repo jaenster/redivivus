@@ -647,7 +647,7 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
       }
 
       if (!bSuffix) {
-        if (nPrefixes >= 3) {
+        if (nPrefixes >= MAX_MODS) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31d);
           exit(-1);
         }
@@ -656,7 +656,7 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
         if (nPrefix > 0) {
           D2Common::ITEMS::Items::SetMagixPrefix(pUnit, nPrefix, nPrefixes);
           ++nPrefixes;
-          if (nPrefixes >= 3) {
+          if (nPrefixes >= MAX_MODS) {
             bPrefixesDone = TRUE;
           }
         } else {
@@ -664,7 +664,7 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
           --nRoll;
         }
       } else {
-        if (nSuffixIndex >= 3) {
+        if (nSuffixIndex >= MAX_MODS) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x32e);
           exit(-1);
         }
@@ -673,7 +673,7 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
         if (nSuffix > 0) {
           D2Common::ITEMS::Items::SetMagicSuffix(pUnit, nSuffix, nSuffixIndex);
           ++nSuffixIndex;
-          if (nSuffixIndex >= 3) {
+          if (nSuffixIndex >= MAX_MODS) {
             bSuffixesDone = TRUE;
           }
         } else {

@@ -608,7 +608,7 @@ void __fastcall DestroyPortalPair(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
       }
 
       pPortal = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pPlayerInfo->dwUniqueId);
-      if (!(pPortal && UnitGetClass(pPortal) == 0x3b)) {
+      if (!(pPortal && UnitGetClass(pPortal) == OBJECTCLASS_TOWNPORTAL)) {
         return;
       }
 

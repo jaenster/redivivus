@@ -206,7 +206,7 @@ void __thiscall DrawTruncatedText(::ListBoxImplementation * pThis, uint16_t * ws
 
 // 1.14d mac: 000c109c D2Client::UI::ListBox::ListBoxImplementation::AddItem
 void __thiscall AddItem(::ListBoxImplementation * pThis, uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nColor, BOOL bUseDefaultColor, int nFont) {
-    if (pThis->mNumEntries >= 0x80) {
+    if (pThis->mNumEntries >= LISTBOX_MAX_ENTRIES) {
       return;
     }
 
@@ -469,10 +469,10 @@ int __thiscall GetValue(::ListBoxImplementation * pThis) {
 }
 
 uint32_t __thiscall GetItemUserData(::ListBoxImplementation * pThis, int Selection) {
-    if (Selection >= 0 && Selection < (int)(uint32_t)pThis->mNumEntries && Selection < 0x80) {
+    if (Selection >= 0 && Selection < (int)(uint32_t)pThis->mNumEntries && Selection < LISTBOX_MAX_ENTRIES) {
       return pThis->aItems[Selection].dwItemData;
     }
-    if (!(pThis->mNumEntries < 0x80)) {
+    if (!(pThis->mNumEntries < LISTBOX_MAX_ENTRIES)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46c);
       exit(-1);
     }
@@ -527,7 +527,7 @@ void __thiscall Draw(::ListBoxImplementation * pThis) {
     int nDrawnLines = 0;
     const int nVisibleItemCount = GetVisibleItemCount(pThis);
     int nRow = 0;
-    for (int nItemIdx = pThis->nFirstVisibleIndex; nItemIdx < pThis->nFirstVisibleIndex + nVisibleItemCount && nItemIdx < 0x80; nItemIdx++) {
+    for (int nItemIdx = pThis->nFirstVisibleIndex; nItemIdx < pThis->nFirstVisibleIndex + nVisibleItemCount && nItemIdx < LISTBOX_MAX_ENTRIES; nItemIdx++) {
       D2ListBoxItemStrc* pItem = &pThis->aItems[nItemIdx];
       uint32_t nTextColor;
       if (pThis->nSelectedIndex == nItemIdx && pThis->pfnOnItemActivated) {
@@ -618,7 +618,7 @@ int __thiscall HandleScrollTrackClick(::ListBoxImplementation * pThis, PARAMS * 
           }
         }
 
-        if (pThis->nSelectedIndex >= 0x80) {
+        if (pThis->nSelectedIndex >= LISTBOX_MAX_ENTRIES) {
           pThis->nSelectedIndex = nItemCount - 1 < 0 ? 0 : nItemCount - 1;
         }
 
@@ -757,7 +757,7 @@ ListBoxImplementationClass::ListBoxImplementationClass(int nPosX, int nPosY, int
     nFirstVisibleIndex = 0;
     nItemCount = 0;
     uint16_t (*pRowPtr)[1024] = aItems[0].wszText + 1;
-    int nItemIdx = 0x80;
+    int nItemIdx = LISTBOX_MAX_ENTRIES;
     do {
       ((D2ListBoxItemStrc*)(pRowPtr - 1))->wszText[0][0] = L'\0';
       (*pRowPtr)[0] = L'\0';

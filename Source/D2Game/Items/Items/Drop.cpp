@@ -282,12 +282,12 @@ static int32_t __stdcall sRollItemClassByLevel(::SGAMEDATA * pGame, D2SeedStrc *
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17f);
       exit(-1);
     }
-    if ((int32_t)nLevelId > 0x41) {
+    if ((int32_t)nLevelId > BASE_GOLD_RAND) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x180);
       exit(-1);
     }
 
-    const int32_t nGoldChance = 0x41 - nLevelId;
+    const int32_t nGoldChance = BASE_GOLD_RAND - nLevelId;
     const int32_t nHalfLevel = (int32_t)nLevelId >> 1;
     int32_t nWeaponSpan = nHalfLevel + 10;
     if ((int32_t)nLevelId % 2) {
@@ -2991,7 +2991,7 @@ static ::UNIT * __stdcall sCreateItemFromClassIdAndQuality(int32_t nItemClassId,
 // TC iteration engine. 64-deep stack for nested TCs. NoDrop scales exponentially with party size (ratio^players). Classic: linear weight scan. Expansion: binary search on cumulative weights. Quality modifiers propagate through nesting (max of parent/child). Handles gold (0x01), quiver (0x02), nested TC (0x04) flags. Item generation via sCreateItemFromClassIdAndQuality.
 // 1.14d mac: 001c6747
 void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttacker, D2ParsedTreasureClassStrc * pTreasure, eD2ItemQuality eQuality, int32_t nVictimLevel, int32_t bIsItemFindDrop, ::UNIT * * pUnitTable, int * pUnitIndex, int32_t nMaxItems) {
-    D2TCStackEntryStrc aTCStack[64];
+    D2TCStackEntryStrc aTCStack[MAX_TREASURECLASS_STACK];
     int nItemsDropped;
     int nTCStackTop = 0;
     const int bIsExpansion = pGame->bExpansion;
@@ -3137,7 +3137,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
               if (nPicksLeft > 0) {
                 nTCStackTop++;
               }
-              if (nTCStackTop >= 64) {
+              if (nTCStackTop >= MAX_TREASURECLASS_STACK) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfea);
                 exit(-1);
               }

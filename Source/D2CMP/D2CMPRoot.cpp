@@ -55,7 +55,7 @@ uint32_t __stdcall CelCmpAllocCelListKey(uint32_t format, uint32_t dwNumDirectio
       exit(-1);
     }
 
-    if ((int32_t)format >= 2) {
+    if ((int32_t)format >= NUM_CELFORMATS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
       exit(-1);
     }

@@ -59282,7 +59282,7 @@ void __fastcall LoadLocalizedImages(int * pMenuInfo, D2EscMenuItemStrc * pMenuIt
         sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuItem[nItemIndex].szLocalizedImagePath);
         pMenuItem[nItemIndex].pDC6Main = Core::Archive::ImageLoadDC6Ex(szImagePath, 0);
         if (pMenuItem[nItemIndex].nMenuItemType == 1) {
-          if (!(pMenuItem[nItemIndex].dwCount > 0 && pMenuItem[nItemIndex].dwCount <= 4)) {
+          if (!(pMenuItem[nItemIndex].dwCount > 0 && pMenuItem[nItemIndex].dwCount <= MAX_CHOICE)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fe);
             exit(-1);
           }
@@ -59384,7 +59384,7 @@ void __fastcall FreeLoadedImages(int * pMenuInfo, D2EscMenuItemStrc * pMenuItem)
         pMenuItem[i].pDC6Main = nullptr;
       }
       if (pMenuItem[i].nMenuItemType == 1) {
-        if (!((uint32_t)pMenuItem[i].dwCount > 0 && (uint32_t)pMenuItem[i].dwCount <= 4)) {
+        if (!((uint32_t)pMenuItem[i].dwCount > 0 && (uint32_t)pMenuItem[i].dwCount <= MAX_CHOICE)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x565);
           exit(-1);
         }

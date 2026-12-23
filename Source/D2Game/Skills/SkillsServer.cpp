@@ -2210,7 +2210,7 @@ void __fastcall CreateMissileStar(::SGAMEDATA * pGame, int32_t nMissiles, D2Skil
 
     int iRingCol;
     D2SkillArgStrc* pSkillArgCopy = pSkillArg;
-    if ((int)(nMissiles - 1) / 5 > 7) {
+    if ((int)(nMissiles - 1) / 5 > MISSILEARRAY_TABLE_LENGTH) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf0d);
       exit(-1);
     }

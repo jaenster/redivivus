@@ -252,7 +252,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2PoolManagerStrc {
     /* 0x0000 */ int nPoolId; // related to pool count..
     /* 0x0004 */ CRITICAL_SECTION pSync;
     /* 0x001C */ uint32_t nPools;
-    /* 0x0020 */ D2PoolStrc pPools[40];
+    /* 0x0020 */ D2PoolStrc pPools[D2POOL_MAX_POOLS];
     /* 0x07A0 */ uint32_t nBlocks;
     /* 0x07A4 */ uint32_t nTotalBlocks;
     /* 0x07A8 */ struct D2PoolBlockEntryStrc * pBlocks;
