@@ -368,10 +368,10 @@ TEST_CASE("quests: A4Q2 the seals and three seal bosses start Diablo's spawn tim
     for (int i = 0; i < 5; i++) {
         UNIT * pSeal = ObjectNear(pGame, tPlayer.pUnit, kSeal1 + i, 2 + i, -3);
         REQUIRE(pSeal != nullptr);
-        CHECK(UnitGetMode(pSeal) == 0);
+        CHECK(UnitGetMode(pSeal) == OBJECT_MODE_NEUTRAL);
         D2ObjectOperateFnArg tOp = Operate(pGame, pSeal, tPlayer.pUnit, kSeal1 + i);
         CHECK(A4Q2::OperateFuncDiabloSealActivateKillChaos(&tOp) == 0);
-        CHECK(UnitGetMode(pSeal) == 1);
+        CHECK(UnitGetMode(pSeal) == OBJECT_MODE_OPERATING);
         CHECK(pBlock->abSealActivated[i] == 1);
         // An operated seal (mode 1) is not operated again.
         pBlock->abSealActivated[i] = 0;
@@ -796,7 +796,7 @@ TEST_CASE("quests: A4Q2 the seal glows record the boss points and the seal bosse
         if (tUnits.AddedOfClass(UNIT_OBJECT, 0x83).size() == nMarkers + 1) {
             // The marker went in: the seal was then operated (mode 1, its flag).
             nPlaced++;
-            CHECK(UnitGetMode(pSeal) == 1);
+            CHECK(UnitGetMode(pSeal) == OBJECT_MODE_OPERATING);
             CHECK(pBlock->abSealActivated[g.nSeal] == 1);
         } else {
             // No free spot: the point is still the seal's coords + the offset.
@@ -805,7 +805,7 @@ TEST_CASE("quests: A4Q2 the seal glows record the boss points and the seal bosse
         }
         // An operated seal (mode 1) does nothing.
         const POINT tKeep = *g.pPoint;
-        D2Common::Units::ChangeAnimMode(pSeal, 1);
+        D2Common::Units::ChangeAnimMode(pSeal, OBJECT_MODE_OPERATING);
         g.pPoint->x = -1;
         g.fp(&tOp);
         CHECK(g.pPoint->x == -1);
@@ -861,10 +861,10 @@ TEST_CASE("quests: A4Q2 the seal glows record the boss points and the seal bosse
     D2ObjectInitFnArg tInit = Init(pGame, pPortal);
     pBlock->nLastPortalObjectMode = 0;
     A4Q3::InitFuncLastLastPortal(&tInit);
-    CHECK(UnitGetMode(pPortal) == 1);
+    CHECK(UnitGetMode(pPortal) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nLastPortalObjectMode == 2);
     A4Q3::InitFuncLastLastPortal(&tInit);
-    CHECK(UnitGetMode(pPortal) == 2);
+    CHECK(UnitGetMode(pPortal) == OBJECT_MODE_OPENED);
 }
 
 TEST_CASE("quests: A4Q2 the fortress gate to Harrogath stays shut until Diablo is dead") {

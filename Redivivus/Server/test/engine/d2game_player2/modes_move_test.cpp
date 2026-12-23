@@ -141,19 +141,19 @@ TEST_CASE("d2game player: cancelling a mode needs no uninterruptable state and a
     UNIT * pUnit = tPlayer.pUnit;
     const uint32_t eMode = UnitGetMode(pUnit);
     // Index 0 or no interrupt check: allowed; no current skill: allowed.
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 0, 1, nullptr) == 1);
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 0, nullptr) == 1);
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_DEATH, 1, nullptr) == 1);
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_WALK, 0, nullptr) == 1);
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == 1);
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_WALK, 1, nullptr) == 1);
     // Dying or dead: refused.
     D2Common::Units::ChangeAnimMode(pUnit, kDeath);
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == 0);
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_WALK, 1, nullptr) == 0);
     D2Common::Units::ChangeAnimMode(pUnit, kDead);
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == 0);
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_WALK, 1, nullptr) == 0);
     D2Common::Units::ChangeAnimMode(pUnit, eMode);
     // The uninterruptable state refuses everything.
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, 1);
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 0, 0, nullptr) == 0);
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_DEATH, 0, nullptr) == 0);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_UNINTERRUPTABLE, 0);
     // A current skill: from neutral the cancel puts the player to idle and allows it; in an attack
     // mode only near the end of the animation.
@@ -161,16 +161,16 @@ TEST_CASE("d2game player: cancelling a mode needs no uninterruptable state and a
     REQUIRE(pFireBolt != nullptr);
     D2Common::Units::ChangeAnimMode(pUnit, kNeutral);
     D2Common::Units::SetCurrentSkill(pUnit, pFireBolt);
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == 1);
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_WALK, 1, nullptr) == 1);
     D2Common::Units::ChangeAnimMode(pUnit, kCast);
     D2Common::Units::SetCurrentSkill(pUnit, pFireBolt);
     // Skills.txt flag byte 3 bit 7: without the concentrate state such a skill may always be cancelled.
     const bool bFlag = (D2Common::Skills::GetSkillsTxt(pFireBolt)->aFlagBytes[3] & 0x80) != 0;
     const int32_t bNearEnd = Modes::PlrModesHasAnimEventLastOrComing5Frames(pGame, pUnit);
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 10, 1, nullptr) == (bFlag ? 1 : bNearEnd));
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == (bFlag ? 1 : 0));
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_CAST, 1, nullptr) == (bFlag ? 1 : bNearEnd));
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_WALK, 1, nullptr) == (bFlag ? 1 : 0));
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     // In town the idle mode is TownNeutral (5) whatever is asked.
     CHECK(UnitGetMode(pUnit) == kTownNeutral);
 }
@@ -181,7 +181,7 @@ TEST_CASE("d2game player: walking in town ends idle at the target") {
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     POINT tTarget = {0, 0};
     REQUIRE(StartWalk(pGame, pUnit, kWalk, tTarget));
     // Walk is promoted to TownWalk (6) in town.
@@ -204,7 +204,7 @@ TEST_CASE("d2game player: running in town costs no stamina and needs some to sta
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     const int32_t nStamina = Stat(pUnit, UNITSTAT_stamina);
     REQUIRE(nStamina > 0);
     POINT tTarget = {0, 0};
@@ -215,12 +215,12 @@ TEST_CASE("d2game player: running in town costs no stamina and needs some to sta
     }
     // sPlrModesDrainStamina returns at once in town.
     CHECK(Stat(pUnit, UNITSTAT_stamina) == nStamina);
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     // Without stamina a run becomes a (town) walk.
     SetStat(pUnit, UNITSTAT_stamina, 0);
     REQUIRE(StartWalk(pGame, pUnit, kRun, tTarget));
     CHECK(UnitGetMode(pUnit) == kTownWalk);
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     SetStat(pUnit, UNITSTAT_stamina, nStamina);
 }
 
@@ -232,7 +232,7 @@ TEST_CASE("d2game player: StartModeID needs a target and the mode table dispatch
     REQUIRE(tOther.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     // A target that is not in the unit table: nothing happens.
     Modes::StartModeID(pGame, pUnit, nullptr, kWalk, UNIT_PLAYER, 0x7ffffff3, 1);
     CHECK(UnitGetMode(pUnit) == kTownNeutral);
@@ -242,7 +242,7 @@ TEST_CASE("d2game player: StartModeID needs a target and the mode table dispatch
     Modes::StartModeID(pGame, pUnit, nullptr, kWalk, UNIT_PLAYER, UnitGetId(tOther.pUnit), 1);
     CHECK(D2Common::Units::GetPlayerData(pUnit)->bHasPendingInteract == 0);
     CHECK((UnitGetMode(pUnit) == kTownNeutral || UnitGetMode(pUnit) == kTownWalk));
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     // Index 9 (Block) moves through PlrModesStartModeWithTarget; its end returns to idle.
     Modes::PlrModesMoveToLocation(pGame, pUnit, nullptr, kBlock, 0, 0, 1);
     CHECK(UnitGetMode(pUnit) == kBlock);
@@ -266,7 +266,7 @@ TEST_CASE("d2game player: StartModeID needs a target and the mode table dispatch
     CHECK(Modes::PlrModesModeCallbackDeathDead(pGame, pUnit, 0, 0) == 1);
     CHECK(Modes::PlrModesModeCallbackDeathDead2(pGame, pUnit, 0, 0) == 1);
     CHECK(Modes::PlrModesModeCallbackNeutral(pGame, pUnit, 0, 0) == 1);
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
 }
 
 TEST_CASE("d2game player: periodic regeneration of life, stamina and mana") {
@@ -275,7 +275,7 @@ TEST_CASE("d2game player: periodic regeneration of life, stamina and mana") {
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     REQUIRE(UnitGetMode(pUnit) == kTownNeutral);
     // Sorceress, CharStats.txt: 40 life, 35 mana, 74 stamina (8 fraction bits).
     const int32_t nMaxHp = StatsEx::GetMaxLifeFromUnit(pUnit);
@@ -340,7 +340,7 @@ TEST_CASE("d2game player: periodic regeneration of life, stamina and mana") {
     D2Common::Units::ChangeAnimMode(pUnit, kAttack1);
     Modes::PlrModesPeriodicStatRegen(pGame, pUnit, 0, 0);
     CHECK(Stat(pUnit, UNITSTAT_stamina) == 0x100 + (nMaxStamina >> 9));
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     Modes::PlrModesRemoveExpiredStatLists(pGame, pUnit, 0, 0);
     CHECK(Modes::PlrModesGetHpPercent128(nullptr) == 0x80);
 }
@@ -419,7 +419,7 @@ TEST_CASE("d2game player: a walk that ends with a pending interaction resolves i
     static const int32_t aQueued[2] = {70, -1};
     for (int32_t nQueued : aQueued) {
         INFO("queued " << nQueued);
-        Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+        Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
         POINT tTarget = {0, 0};
         REQUIRE(StartWalk(pGame, pUnit, kWalk, tTarget));
         pData->bHasPendingInteract = 1;
@@ -463,29 +463,29 @@ TEST_CASE("d2game player: cancelling a skill mode depends on Skills.txt flag byt
     // a move (index 2, not an attack index) is refused.
     D2Common::Units::SetCurrentSkill(pUnit, pAttack);
     D2Common::Units::ChangeAnimMode(pUnit, kNeutral);
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == 1);
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_WALK, 1, nullptr) == 1);
     CHECK(UnitGetMode(pUnit) == kTownNeutral);
     D2Common::Units::SetCurrentSkill(pUnit, pAttack);
     D2Common::Units::ChangeAnimMode(pUnit, kGetHit);
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == 0);
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_WALK, 1, nullptr) == 0);
     CHECK(UnitGetMode(pUnit) == kGetHit);
     // An attack index (7) is allowed exactly when the animation is near its end.
     const int32_t bNearEnd = Modes::PlrModesHasAnimEventLastOrComing5Frames(pGame, pUnit);
-    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 7, 1, nullptr) == bNearEnd);
+    CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_ATTACK1, 1, nullptr) == bNearEnd);
     // A flagged skill under the concentrate state (and no concentration aura) behaves like an
     // unflagged one: Neutral goes idle and allows it, GetHit refuses.
     if (D2Common::Skills::GetSkillsTxt(pFireBolt)->aFlagBytes[3] & 0x80) {
         D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CONCENTRATE, 1);
         D2Common::Units::SetCurrentSkill(pUnit, pFireBolt);
         D2Common::Units::ChangeAnimMode(pUnit, kGetHit);
-        CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == 0);
+        CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_WALK, 1, nullptr) == 0);
         D2Common::Units::ChangeAnimMode(pUnit, kNeutral);
-        CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 2, 1, nullptr) == 1);
+        CHECK(Modes::PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_WALK, 1, nullptr) == 1);
         CHECK(UnitGetMode(pUnit) == kTownNeutral);
         D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_CONCENTRATE, 0);
     }
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     CHECK(UnitGetMode(pUnit) == kTownNeutral);
 }
 
@@ -495,7 +495,7 @@ TEST_CASE("d2game player: without mana regeneration only manarecovery counts, an
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     // sPlrModesRegenMana: UNIT_STATE_NOMANAREGEN skips the CharStats.txt part; UNITSTAT_manarecovery is
     // added either way, and the result is clamped to [-mana, max - mana].
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_NOMANAREGEN, 1);

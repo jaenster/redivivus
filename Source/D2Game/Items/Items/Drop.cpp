@@ -2029,7 +2029,7 @@ void __fastcall DropItem(::SGAMEDATA * pGame, ::UNIT * pSourceUnit, ::UNIT * pUn
       pUnit->eUnitFlags |= UNITFLAG_SENDREFRESHMSG | UNITFLAG_TARGETABLE;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit, 3);
+    D2Common::Units::ChangeAnimMode(pUnit, ITEM_MODE_GROUND);
     D2Common::ITEMS::Items::SetItemDataPage(pUnit, INVPAGE_None);
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT;
@@ -2890,7 +2890,7 @@ using ::D2Common::Units::GetGUIDInline;
 
         pSocketDataCursor += nBytesConsumed;
         nSerializedSize -= nBytesConsumed;
-        D2Common::Units::ChangeAnimMode(pSocketedGem, 4);
+        D2Common::Units::ChangeAnimMode(pSocketedGem, ITEM_MODE_HAND);
         int32_t nPutResult;
         if (!ItemMode::PutItemInItem(pGame, pClonedItem, GetGUIDInline(pSocketedGem), D2Common::Units::GetGUID(pClonedItem), &nPutResult, 0, 1, 0, 0)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd4);

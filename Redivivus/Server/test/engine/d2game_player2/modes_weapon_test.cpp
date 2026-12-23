@@ -98,10 +98,10 @@ TEST_CASE("d2game player: an empty javelin stack is taken from the hand") {
     // At 0 the normal-quality stack is taken off the body (no reload stack is carried) and the
     // owner put to mode 1.
     StatsEx::SetUnitStat(pJav, UNITSTAT_quantity, 0, 0);
-    D2Common::Units::ChangeAnimMode(pUnit, 11);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_THROW);
     Modes::PlrModesOnModeComplete(pGame, pUnit, 0, 0);
     CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm) == nullptr);
-    CHECK(UnitGetMode(pUnit) == 5);
+    CHECK(UnitGetMode(pUnit) == PMODE_TOWNNEUTRAL);
     REQUIRE(D2Common::Units::GetRightSkill(pUnit) != nullptr);
     CHECK(D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), szFile, 0) == 1);
     // Not a player: nothing.
@@ -122,14 +122,14 @@ TEST_CASE("d2game player: a worn weapon at zero durability breaks once") {
     Modes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
     CHECK_FALSE(Broken(pStaff));
     StatsEx::SetUnitStat(pStaff, UNITSTAT_durability, 0, 0);
-    D2Common::Units::ChangeAnimMode(pUnit, 5);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNNEUTRAL);
     Modes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
     CHECK(Broken(pStaff));
     // The first break puts the owner to mode 1.
-    CHECK(UnitGetMode(pUnit) == 1);
-    D2Common::Units::ChangeAnimMode(pUnit, 5);
+    CHECK(UnitGetMode(pUnit) == PMODE_NEUTRAL);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNNEUTRAL);
     Modes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
-    CHECK(UnitGetMode(pUnit) == 5);
+    CHECK(UnitGetMode(pUnit) == PMODE_TOWNNEUTRAL);
     CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm) == pStaff);
 }
 
@@ -218,14 +218,14 @@ TEST_CASE("d2game player: casting Fire Bolt at a monster runs the cast mode to i
     REQUIRE(LeaveTown(pGame, pUnit));
     POINT tAt;
     D2Common::Units::GetCoords(pUnit, &tAt);
-    UNIT * pTarget = D2Game::Monsters::Spawn::SpawnMonster(pGame, D2Common::Units::UnitGetRoom(pUnit), 0, tAt.x + 4, tAt.y, 1);
+    UNIT * pTarget = D2Game::Monsters::Spawn::SpawnMonster(pGame, D2Common::Units::UnitGetRoom(pUnit), 0, tAt.x + 4, tAt.y, MMODE_NEUTRAL);
     REQUIRE(pTarget != nullptr);
     D2SkillStrc * pFireBolt = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)36);
     REQUIRE(pFireBolt != nullptr);
     const int32_t nMode = D2Common::Skills::GetSkillMode(pUnit, pFireBolt);
     // PlrMode.txt: Fire Bolt casts in mode 10 (SC).
-    CHECK(nMode == 10);
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    CHECK(nMode == PMODE_CAST);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     Modes::StartModeID(pGame, pUnit, pFireBolt, nMode, UNIT_MONSTER, UnitGetId(pTarget), 0);
     CHECK(UnitGetMode(pUnit) == (uint32_t)nMode);
     CHECK(D2Common::Units::GetCurrentSkill(pUnit) == pFireBolt);
@@ -239,7 +239,7 @@ TEST_CASE("d2game player: casting Fire Bolt at a monster runs the cast mode to i
     }
     CHECK(nFrames < 200);
     // Out of town the idle mode is Neutral (1).
-    CHECK(UnitGetMode(pUnit) == 1);
+    CHECK(UnitGetMode(pUnit) == PMODE_NEUTRAL);
     // The same at a point (PlrModesStartCastAtPosition).
     Modes::PlrModesMoveToLocation(pGame, pUnit, pFireBolt, nMode, tAt.x + 4, tAt.y + 1, 0);
     CHECK(UnitGetMode(pUnit) == (uint32_t)nMode);
@@ -248,8 +248,8 @@ TEST_CASE("d2game player: casting Fire Bolt at a monster runs the cast mode to i
         d2game_units::Tick(1);
         nFrames++;
     }
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
-    CHECK(UnitGetMode(pUnit) == 1);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
+    CHECK(UnitGetMode(pUnit) == PMODE_NEUTRAL);
     // No current skill: the callback reports the mode done (2).
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     CHECK(Modes::PlrModesModeCallbackAttackSkill(pGame, pUnit, 0, 0) == 2);
@@ -265,20 +265,20 @@ TEST_CASE("d2game player: running outside town drains twice CharStats.txt RunDra
     // No body armour worn, so the armour speed factor stays 1 (sPlrModesDrainStamina).
     REQUIRE(Inv::GetItemByGridOffset(pUnit->pInventory, 3) == nullptr);
     const int32_t nDrain = 2 * (int32_t)(D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + 1)->RunDrain;
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
-    REQUIRE(UnitGetMode(pUnit) == 1);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
+    REQUIRE(UnitGetMode(pUnit) == PMODE_NEUTRAL);
     // Starts a run, again whenever the last one ended: a short path can end early or be cut by
     // what other cases left on the ground, and only a running player drains.
     auto Run = [&]() {
-        if (UnitGetMode(pUnit) == 3) {
+        if (UnitGetMode(pUnit) == PMODE_RUN) {
             return true;
         }
         POINT tAt;
         D2Common::Units::GetCoords(pUnit, &tAt);
         static const int aOffsets[][2] = {{8, 0}, {0, 8}, {-8, 0}, {0, -8}, {6, 6}, {-6, -6}, {5, 0}, {0, 5}, {-5, 0}, {0, -5}};
         for (const auto & o : aOffsets) {
-            Modes::PlrModesMoveToLocation(pGame, pUnit, nullptr, 3, tAt.x + o[0], tAt.y + o[1], 0);
-            if (UnitGetMode(pUnit) == 3) {
+            Modes::PlrModesMoveToLocation(pGame, pUnit, nullptr, PMODE_RUN, tAt.x + o[0], tAt.y + o[1], 0);
+            if (UnitGetMode(pUnit) == PMODE_RUN) {
                 return true;
             }
         }
@@ -317,8 +317,8 @@ TEST_CASE("d2game player: running outside town drains twice CharStats.txt RunDra
     StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, 1, 0);
     Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
     CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == 0);
-    CHECK((UnitGetMode(pUnit) == 2 || UnitGetMode(pUnit) == 1));
-    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    CHECK((UnitGetMode(pUnit) == PMODE_WALK || UnitGetMode(pUnit) == PMODE_NEUTRAL));
+    Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
 }
 
 TEST_CASE("d2game player: with two hand axes the skill's weapon is chosen and only its stats count") {

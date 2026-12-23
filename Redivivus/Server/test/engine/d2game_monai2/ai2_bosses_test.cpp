@@ -180,7 +180,7 @@ TEST_CASE("ai2 bosses: a stored Diablo decision runs its skill on the next think
         int nDecision;
         uint32_t eMode;
     };
-    const Case kCases[] = {{13, 10}, {9, 10}, {1, MMODE_WALK}, {15, MMODE_NEUTRAL}};
+    const Case kCases[] = {{13, MMODE_SKILL3}, {9, MMODE_SKILL3}, {1, MMODE_WALK}, {15, MMODE_NEUTRAL}};
     for (const Case & c : kCases) {
         CAPTURE(c.nDecision);
         UnitScope tScope;

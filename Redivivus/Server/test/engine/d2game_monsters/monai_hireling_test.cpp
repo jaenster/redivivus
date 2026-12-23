@@ -117,7 +117,7 @@ TEST_CASE("monai: each hireling fights a hostile monster beside its owner") {
         MakeSturdy(pMerc);
         // monstats.txt row 2, zombie1, beside the owner.
         const POINT tNow = Coords(tArena.Player());
-        UNIT * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tNow.x - 3, tNow.y, 1);
+        UNIT * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tNow.x - 3, tNow.y, MMODE_NEUTRAL);
         REQUIRE(pFoe != nullptr);
         MakeSturdy(pFoe);
         const uint32_t nFoe = pFoe->dwId;

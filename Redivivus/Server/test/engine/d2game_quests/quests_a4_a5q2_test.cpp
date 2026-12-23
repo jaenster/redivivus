@@ -580,7 +580,7 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     // The barricade still standing (not Dead): no portal.
     A5Q2::OnBarricadeDestroyed(pGame, tPlayer.pUnit, pBarricade);
     CHECK(pBlock->abBarricadeGroupComplete[0] == 0);
-    D2Common::Units::ChangeAnimMode(pBarricade, 12);
+    D2Common::Units::ChangeAnimMode(pBarricade, MMODE_DEAD);
 
     // Dead, other groups still out: the group done, portal 189 two tiles east of the barricade with
     // its event 25 frames on, Step0x04 for the player, journal 2, the latch dropped.
@@ -645,22 +645,22 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     UNIT * pWalker = SpawnNear(pGame, tPlayer.pUnit, kPrisoner, -3, -3);
     REQUIRE(pWalker != nullptr);
     pBlock->anBarricadePortalGUID[1] = (int)UnitGetId(pWalker);
-    D2Common::Units::ChangeAnimMode(pWalker, 1);
+    D2Common::Units::ChangeAnimMode(pWalker, MMODE_NEUTRAL);
     A5Q2::PrisonerTimerCallback(pQuest, pWalker);
-    CHECK(UnitGetMode(pWalker) == 2);
+    CHECK(UnitGetMode(pWalker) == MMODE_WALK);
     CHECK(Event::GetTimerFrame(pGame, pWalker, 7) == pGame->dwGameFrame + 25);
     A5Q2::PrisonerTimerCallback(pQuest, pWalker);
     CHECK(pBlock->anPrisonerTimerCount[1] == 0);
-    CHECK(UnitGetMode(pWalker) == 2);
+    CHECK(UnitGetMode(pWalker) == MMODE_WALK);
     pBlock->abGroupWussiesKilled[1] = 1;
     for (int i = 0; i < 6; i++) {
         A5Q2::PrisonerTimerCallback(pQuest, pWalker);
     }
     CHECK(pBlock->anPrisonerTimerCount[1] == 6);
     CHECK(pBlock->abPrisonerArrivedAtPortal[1] == 1);
-    CHECK(UnitGetMode(pWalker) == 3);
+    CHECK(UnitGetMode(pWalker) == MMODE_GETHIT);
     A5Q2::PrisonerTimerCallback(pQuest, pWalker);
-    CHECK(UnitGetMode(pWalker) == 4);
+    CHECK(UnitGetMode(pWalker) == MMODE_ATTACK1);
     Event::RemoveUnitTimersByType(pGame, pWalker, 7, 0);
     // A unit that is no group's portal: no timer.
     pStranger = Stranger();

@@ -778,7 +778,7 @@ void __stdcall CmdStopRun() {
       return;
     }
 
-    UNIT::UnitMode::SetAnimMode(pUnit, MMODE_WALK);
+    UNIT::UnitMode::SetAnimMode(pUnit, PMODE_WALK);
     GAME::Msg::D2GSSendCmd(0x54);
 }
 

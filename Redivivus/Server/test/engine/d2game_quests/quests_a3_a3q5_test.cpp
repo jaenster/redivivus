@@ -535,7 +535,7 @@ TEST_CASE("quests: A3Q5 the Compelling Orb takes two blows with Khalim's Will") 
     CHECK(Has(pRecord, QUEST_KhalimsWill, QUESTSTATE_JustCompleted));
     CHECK_FALSE(Holds(tPlayer, kWill));
     CHECK(Has(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Completed));
-    CHECK(UnitGetMode(tOrb.Get()) == 1);
+    CHECK(UnitGetMode(tOrb.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->bOrbSmashed);
     CHECK_FALSE(Has(pMate, QUEST_KhalimsWill, QUESTSTATE_Completed));
     // A living (mode 1) orb ignores further blows.
@@ -583,11 +583,11 @@ TEST_CASE("quests: A3Q5 the orb and Mephisto door inits and the orb guardian's d
     D2ObjectInitFnArg tInit = MakeInitArg(tPlayer, tObj.Get());
     // The Mephisto door: mode 2 only once the orb is smashed.
     A3Q5::InitFuncMephistoDoor(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
     // The orb (read through the A2Q2 block shape: +0x0C smashed, +0x28 spawned, +0x2C GUID):
     // spawns monster 0x16e once, flagged NOTC, its GUID kept.
     A3Q5::InitFuncCompellingOrb(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
     CHECK(pBlock->bCompellingOrbSpawned != 0);
     UNIT * pGuard = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nCompellingOrbGUID);
     REQUIRE(pGuard != nullptr);
@@ -598,10 +598,10 @@ TEST_CASE("quests: A3Q5 the orb and Mephisto door inits and the orb guardian's d
     CHECK(pBlock->nCompellingOrbGUID == nGuid);
     pBlock->bOrbSmashed = true;
     A3Q5::InitFuncCompellingOrb(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     A3Q5::InitFuncMephistoDoor(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     // The orb guardian's own death only re-flags it NOTC: no drops, no council count.
     pBlock->nCouncilKillsRemaining = 1;
     pQuest->bIsNotIntroduction = 1;

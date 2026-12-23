@@ -272,11 +272,11 @@ void __fastcall ThinkBrute(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
         tSeed = D2_SEED_NEXT_VAL(tSeed);
         pUnit->sSeed = tSeed;
         if ((int)(tSeed.nSeedLow % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           return;
         }
 
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       }
 
@@ -317,11 +317,11 @@ void __fastcall ThinkSkeleton(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
         sNextSeed = D2_SEED_NEXT_VAL(sNextSeed);
         pUnit->sSeed = sNextSeed;
         if ((int)(sNextSeed.nSeedLow % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           return;
         }
 
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       }
 
@@ -353,11 +353,11 @@ void __fastcall ThinkZombie(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
     if (pAiParam->bEngagedInCombat) {
       seedNext = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(seedNext % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
-      ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
       return;
     }
 
@@ -393,18 +393,18 @@ void __fastcall ThinkBighead(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
     BOOL bInBurrowRange;
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (!bEngagedInCombat && IsMonsterAttacking(pUnit)) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
       return;
     }
 
     if (GetCurrentLifePercentageThunk(pUnit) >= pMonStats->aip[0][pGame->nDifficulty]) {
       if (bEngagedInCombat) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
       if (nAiParam < 0xf && FindTargetAndDistance(pGame, pUnit, &nAiParam, &bInBurrowRange) && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       }
 
@@ -413,7 +413,7 @@ void __fastcall ThinkBighead(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
       if (nAiParam < 3) {
         SetPathOverrides(pUnit, 0, 0x32, '\0');
         if (!WalkTowardsUnitOffset(pGame, pUnit, pTarget, '\x05', 1)) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         }
       } else {
         if (nAiParam > 0xf) {
@@ -422,7 +422,7 @@ void __fastcall ThinkBighead(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
         }
 
         if (FindTargetAndDistance(pGame, pUnit, &nAiParam, &bInBurrowRange) && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
           return;
         }
 
@@ -445,7 +445,7 @@ void __fastcall ThinkBloodHawk(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
     D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->ptAi;
     if (pMonsterAiGeneral->nArgs[0] == 1 && bEngagedInCombat) {
       pMonsterAiGeneral->nArgs[0] = 0;
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
       return;
     }
 
@@ -453,7 +453,7 @@ void __fastcall ThinkBloodHawk(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (bEngagedInCombat) {
       if ((int)(D2_SeedRoll(pSeed) % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
@@ -481,7 +481,7 @@ void __fastcall ThinkBloodHawk(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
     }
 
     if (!WalkTowardsUnitOffset(pGame, pUnit, pTarget, '\x04', 1)) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
     }
 }
 
@@ -552,22 +552,22 @@ void __fastcall ThinkFallen(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
           Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmdArgs);
           D2_UNWRITTEN_CMD_ARGS(0x5f04cb, sAiCmdArgs, 1, 4);  // ThinkFallen: the same struct
           Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &sAiCmdArgs);
-          ChangeModeAndTargetUnit(pGame, pUnit, 9, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_SKILL2, pTarget);
           return;
         }
         if (bEngagedInCombat) {
           if (pAiGeneral->nArgs[0] || (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[2][pGame->nDifficulty]) {
             pAiGeneral->nArgs[0] = 0;
             if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[3][pGame->nDifficulty]) {
-              ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+              ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
               return;
             }
 
-            ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
             return;
           }
           if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 0x1e) {
-            ChangeModeAndTargetUnit(pGame, pUnit, 9, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_SKILL2, pTarget);
           } else {
             PlanNextAiMove(pGame, pUnit, 10);
           }
@@ -587,11 +587,11 @@ void __fastcall ThinkFallen(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
         if (bEngagedInCombat) {
           if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[2][pGame->nDifficulty]) {
             if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[3][pGame->nDifficulty]) {
-              ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+              ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
               return;
             }
 
-            ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
             return;
           }
 
@@ -714,11 +714,11 @@ void __fastcall ThinkSandRaider(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
       if ((int)(sNewSeed % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
         nOverlay = D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100);
         if (!((int)nOverlay >= (int)pMonStats->aip[6][pGame->nDifficulty])) {
-          ChangeModeAndTargetUnit(pGame, pUnitCopy, 5, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnitCopy, MMODE_ATTACK2, pTarget);
           return;
         }
 
-        ChangeModeAndTargetUnit(pGame, pUnitCopy, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnitCopy, MMODE_ATTACK1, pTarget);
         return;
       }
     } else {
@@ -752,7 +752,7 @@ void __fastcall ThinkWraith(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       nDifficulty = (uint32_t)pGame->nDifficulty;
       if ((int)(dwRoll % 100) < (int)nMonStatsPtr->aip[2][nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTargetUnit);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTargetUnit);
         return;
       }
 
@@ -794,7 +794,7 @@ void __fastcall ThinkCorruptRogue(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
       sNextSeed = (D2SeedStrc)(nSeedProduct + (uint64_t)pUnit->sSeed.nSeedHigh);
       pUnit->sSeed = sNextSeed;
       if ((int)(sNextSeed.nSeedLow % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
@@ -859,11 +859,11 @@ void __fastcall ThinkBaboon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
         }
       } else if ((int32_t)(D2_SeedRoll(pSeed) % 100) < 0x21) {
         if ((int)(D2_SeedRoll(pSeed) % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           return;
         }
 
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       }
       if (nDistance >= 0x18 && !IsMonsterAttacking(pUnit)) {
@@ -879,11 +879,11 @@ void __fastcall ThinkBaboon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
       if (!WalkTowardsUnitOffset(pGame, pUnit, pTarget, '\x0f', 1)) {
         if (bEngagedInCombat) {
           if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-            ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
             return;
           }
 
-          ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
           return;
         }
 
@@ -929,11 +929,11 @@ void __fastcall ThinkBaboon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
 
     pMonsterAiGeneral->nArgs[1] = 1;
     if ((int)(D2_SeedRoll(pSeed) % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
       return;
     }
 
-    ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+    ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
 }
 
 // QuillRat melee-range AI tick (Function1 slot). Checks for a pending AI command unit; if found, transitions via CalledOnEndAiFunction1(5) and frees. If already engaged in combat or currently attacking, ends with mode 4 or 5. When outside attack range (MonStats aMinHP/aMaxHP-derived field per difficulty), rolls a RNG walk toward target with a min-walk-speed clamp; when inside range, calls CalledOnEndAiFunction1(5) to trigger attack. Uses pAiParam->pMonStats TreasureClass offsets as difficulty-scaled range/speed/chance params.
@@ -946,7 +946,7 @@ void __fastcall ThinkQuillRat(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::GetAiCmd(pUnit);
     if (pAiCmd) {
       if (UNIT::SUnit::FindUnitFromTable(pGame, pAiCmd->nCmdArg[1], pAiCmd->nCmdArg[2])) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         Ai::AiGeneral::FreeAi(pGame, pUnit);
         return;
       }
@@ -955,18 +955,18 @@ void __fastcall ThinkQuillRat(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     }
 
     if (bEngaged) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
       return;
     }
 
     if (IsMonsterAttacking(pUnit)) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
       return;
     }
 
     if (nDistanceToTarget < pMonStats->aip[0][pGame->nDifficulty]) {
       if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       }
 
@@ -975,7 +975,7 @@ void __fastcall ThinkQuillRat(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       }
 
       if (nDistanceToTarget < 4) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       }
     }
@@ -1000,7 +1000,7 @@ void __fastcall ThinkGoatman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       nDifficulty = (uint32_t)pGame->nDifficulty;
       if ((int)(dwRoll % 100) < (int)pMonStats->aip[2][nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
@@ -1024,7 +1024,7 @@ void __fastcall ThinkGoatman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
       int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate);
       if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && (nBaseId == 0x13 || nBaseId == 0x3a)
         && !D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate) && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate)
-        && !D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pCandidate) && GetAnimModeInline(pCandidate) == PMODE_KICK
+        && !D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pCandidate) && GetAnimModeInline(pCandidate) == MMODE_DEAD
         && !D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pCandidate)) {
         int32_t nDistToUnit = GetDistanceBetween(pUnit, pCandidate);
         if (nDistToUnit <= pScan->nMaxScanRadius && !Monsters::CheckMonsterType(pCandidate, 0xc)) {
@@ -1054,7 +1054,7 @@ void __fastcall ThinkFallenShaman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     if (pAiParam->bEngagedInCombat) {
       sNewSeed = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(sNewSeed % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
     }
@@ -1173,11 +1173,11 @@ void __fastcall ThinkSandMaggot(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
       return;
     }
     if (bEngagedInCombat && (int)(D2_SeedRoll(pSeed) % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pAttacker);
       return;
     }
     if (pNearTarget && (int)nNearTargetDistance < 0xf && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 5, pNearTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pNearTarget);
       return;
     }
     if ((int)(D2_SeedRoll(pSeed) % 100) < 0x14) {
@@ -1240,11 +1240,11 @@ void __fastcall ThinkClawViper(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
         tSeed = D2_SEED_NEXT_VAL(tSeed);
         pUnit->sSeed = tSeed;
         if ((int)(tSeed.nSeedLow % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           return;
         }
 
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       }
 
@@ -1333,7 +1333,7 @@ void __fastcall ThinkClawViperEx(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     if (bEngagedInCombat) {
       sNewSeed = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(sNewSeed % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       }
 
@@ -1344,7 +1344,7 @@ void __fastcall ThinkClawViperEx(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
       sNewSeed = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(sNewSeed % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
         if (pAiParam->ptAi->nArgs[1] < pGame->dwGameFrame) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           pAiParam->ptAi->nArgs[1] = (int)pMonStats->aip[7][pGame->nDifficulty] + pGame->dwGameFrame;
           return;
         }
@@ -1420,7 +1420,7 @@ void __fastcall ThinkSandLeaper(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
       tSeed = D2_SEED_NEXT(pUnit->sSeed);
       pUnit->sSeed = tSeed;
       if ((int)(tSeed.nSeedLow % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pAttacker);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pAttacker);
         return;
       }
 
@@ -1458,7 +1458,7 @@ void __fastcall ThinkPantherWoman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     if (bInCombat) {
       if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
@@ -1501,7 +1501,7 @@ void __fastcall ThinkSwarm(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       nSeedHighScratch = (uint32_t)pGame->nDifficulty;
       if ((int)(dwRoll % 100) < (int)pMonStats->aip[2][nSeedHighScratch]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
@@ -1597,11 +1597,11 @@ void __fastcall ThinkScarab(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
         tSeed = D2_SEED_NEXT(pUnit->sSeed);
         pUnit->sSeed = tSeed;
         if (!((int)(tSeed.nSeedLow % 100) >= (int)pMonStats->aip[1][pGame->nDifficulty])) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pAttacker);
           return;
         }
 
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pAttacker);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pAttacker);
         return;
       }
 
@@ -1657,11 +1657,11 @@ void __fastcall ThinkMummy(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
         tSeed = D2_SEED_NEXT_VAL(tSeed);
         pUnit->sSeed = tSeed;
         if ((int)(tSeed.nSeedLow % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           return;
         }
 
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       }
 
@@ -1716,7 +1716,7 @@ void __fastcall ThinkMummy(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
     }
 
     pScan->nInRangeCount++;
-    if (UnitGetMode(pCandidate) == PMODE_KICK) {
+    if (UnitGetMode(pCandidate) == MMODE_DEAD) {
       bIsAlly = D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pCandidate);
       if (!bIsAlly) {
         pScan->nMatchCount++;
@@ -1972,7 +1972,7 @@ void __fastcall ThinkVulture(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
         return;
       }
       if (ShrinkCollisionSize(pGame, pUnit)) {
-        MoveToDistance(pGame, pUnit, pUnit, 9, 2, 3);
+        MoveToDistance(pGame, pUnit, pUnit, MMODE_SKILL2, 2, 3);
         RestartAiThink(pGame, pUnit, 12);
         pAiGeneral->nArgs[0] = -1;
         return;
@@ -1984,7 +1984,7 @@ void __fastcall ThinkVulture(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
       if (D2Common::Units::UnitGetRoom(pTarget) != D2Common::Units::UnitGetRoom(pUnit) && bFar) {
         if (nFlightTurns >= 1) {
           if (ShrinkCollisionSize(pGame, pUnit)) {
-            MoveToDistance(pGame, pUnit, pUnit, 9, 2, 3);
+            MoveToDistance(pGame, pUnit, pUnit, MMODE_SKILL2, 2, 3);
             RestartAiThink(pGame, pUnit, 12);
             pAiGeneral->nArgs[0] = -1;
             return;
@@ -1998,7 +1998,7 @@ void __fastcall ThinkVulture(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
     if (!nFlightTurns && !Ai::AiGeneral::GetOwnerUnit(pUnit) && pTarget && bFar && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 60) {
       ClearCollisionAndResetPath(pGame, pUnit);
       pAiGeneral->nArgs[0] = D2Common::Seed::RngGetRandomInRange(pSeed, 8) + 24;
-      MoveToDistance(pGame, pUnit, pTarget, 8, 8, 8);
+      MoveToDistance(pGame, pUnit, pTarget, MMODE_SKILL1, 8, 8);
       RestartAiThink(pGame, pUnit, 12);
       return;
     }
@@ -2037,7 +2037,7 @@ void __fastcall ThinkVulture(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
           }
           --pAiGeneral->nArgs[0];
           SetPathOverrides(pUnit, 7, 0, '\0');
-          CommandMoveToPosition(pGame, pUnit, pAiGeneral->nArgs[1], pAiGeneral->nArgs[2], 8);
+          CommandMoveToPosition(pGame, pUnit, pAiGeneral->nArgs[1], pAiGeneral->nArgs[2], MMODE_SKILL1);
           RestartAiThink(pGame, pUnit, 12);
           return;
         }
@@ -2079,7 +2079,7 @@ void __fastcall ThinkVulture(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
         pAiGeneral->nArgs[1] = nMoveX;
         pAiGeneral->nArgs[2] = nMoveY;
         SetPathOverrides(pUnit, 1, 0, '\0');
-        CommandMoveToPosition(pGame, pUnit, nMoveX, nMoveY, 8);
+        CommandMoveToPosition(pGame, pUnit, nMoveX, nMoveY, MMODE_SKILL1);
         RestartAiThink(pGame, pUnit, 12);
         --pAiGeneral->nArgs[0];
         return;
@@ -2087,7 +2087,7 @@ void __fastcall ThinkVulture(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
     } else if (nFlightTurns >= 1) {
       try_landing:
       if (ShrinkCollisionSize(pGame, pUnit)) {
-        MoveToDistance(pGame, pUnit, pTarget, 9, 2, 3);
+        MoveToDistance(pGame, pUnit, pTarget, MMODE_SKILL2, 2, 3);
         RestartAiThink(pGame, pUnit, 12);
         pAiGeneral->nArgs[0] = -1;
         return;
@@ -2099,7 +2099,7 @@ void __fastcall ThinkVulture(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
       D2SeedStrc sNewSeed = D2_SEED_NEXT(*pSeed);
       *pSeed = sNewSeed;
       if ((int)(sNewSeed.nSeedLow % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
       } else {
         RestartAiThink(pGame, pUnit, (int)pMonStats->aip[1][pGame->nDifficulty]);
       }
@@ -2143,7 +2143,7 @@ void __fastcall ThinkMosquito(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
           }
         }
 
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pAttacker);
         return;
       }
 
@@ -2308,7 +2308,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
           return;
         }
 
-        CommandSkillInPlace(pGame, pUnit, nX, nY, 2);
+        CommandSkillInPlace(pGame, pUnit, nX, nY, MMODE_WALK);
         return;
       }
 
@@ -2324,7 +2324,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
 
         int32_t nStrikeX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anFormationStrike[pAiGeneral->nArgs[0] - 6][pAiGeneral->nArgs[2] - 1][0];
         int32_t nStrikeY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + anFormationStrike[pAiGeneral->nArgs[0] - 6][pAiGeneral->nArgs[2] - 1][1];
-        CommandSkillAtPosition(pGame, pUnit, 7, nStrikeX, nStrikeY);
+        CommandSkillAtPosition(pGame, pUnit, MMODE_CAST, nStrikeX, nStrikeY);
         ++pAiGeneral->nArgs[1];
         return;
       }
@@ -2366,7 +2366,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
             return;
           }
 
-          CommandSkillInPlace(pGame, pUnit, nX, nY, 2);
+          CommandSkillInPlace(pGame, pUnit, nX, nY, MMODE_WALK);
           return;
         }
       }
@@ -2384,7 +2384,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
         {
           int32_t nStrikeX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->nArgs[2] - 1][0];
           int32_t nStrikeY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->nArgs[2] - 1][1];
-          CommandSkillAtPosition(pGame, pUnit, 7, nStrikeX, nStrikeY);
+          CommandSkillAtPosition(pGame, pUnit, MMODE_CAST, nStrikeX, nStrikeY);
         }
         ++pAiGeneral->nArgs[1];
         return;
@@ -2413,13 +2413,13 @@ lIdleCircleSkip:
     if (pAiGeneral->nArgs[0] == 1) {
       if (pAiGeneral->nArgs[1] <= 0) {
         if (bEngagedInCombat) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 8, nullptr);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_SKILL1, nullptr);
           pAiGeneral->nArgs[0] = 3;
           return;
         }
 
         if ((int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[0][pGame->nDifficulty]) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 8, nullptr);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_SKILL1, nullptr);
           pAiGeneral->nArgs[0] = 2;
           return;
         }
@@ -2438,13 +2438,13 @@ lIdleCircleSkip:
     }
 
     if (!bEngagedInCombat && (pAiGeneral->nArgs[0] == 2 || (int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[0][pGame->nDifficulty])) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 7, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_CAST, pTarget);
       pAiGeneral->nArgs[0] = 0;
       return;
     }
 
     if (bEngagedInCombat && (pAiGeneral->nArgs[0] == 3 || (int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < pMonStats->aip[1][pGame->nDifficulty])) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
       pAiGeneral->nArgs[0] = 0;
       return;
     }
@@ -2491,7 +2491,7 @@ void __fastcall ThinkArach(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
       if (bEngagedInCombat && pMonStats->aip[0][pGame->nDifficulty] > 0x19) {
         nRoll = D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100);
         if ((int)nRoll < pMonStats->aip[0][pGame->nDifficulty] - 0x19) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pAttacker);
           return;
         }
       }
@@ -2511,7 +2511,7 @@ void __fastcall ThinkArach(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
       pMonsterAiGeneral->nArgs[0] = 2;
       dwRoll = D2_SeedRoll(pSeed);
       if ((int)(dwRoll % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pAttacker);
         return;
       } else {
         if (!(nUnitLifePct >= pMonStats->aip[4][pGame->nDifficulty])) {
@@ -2585,7 +2585,7 @@ void __fastcall ThinkThornHulk(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
     } else {
       int32_t bAnimEndTimer;
       if (pMonsterAiGeneral->nArgs[0] > 0) {
-        UnitCastSkill(pGame, pUnit, 5, (int)pMonStats->aSkill[0], pAttacker, 0, 0);
+        UnitCastSkill(pGame, pUnit, MMODE_ATTACK2, (int)pMonStats->aSkill[0], pAttacker, 0, 0);
         bAnimEndTimer = GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM);
         if (bAnimEndTimer > pGame->dwGameFrame) {
           RestartAiThink(pGame, pUnit, (int)pMonStats->aip[4][pGame->nDifficulty] - pGame->dwGameFrame + bAnimEndTimer);
@@ -2602,7 +2602,7 @@ void __fastcall ThinkThornHulk(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
           if (pMonsterAiGeneral->nArgs[1] <= 0) {
             nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
             if ((int)nRoll < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-              UnitCastSkill(pGame, pUnit, 5, (int)pMonStats->aSkill[0], pAttacker, 0, 0);
+              UnitCastSkill(pGame, pUnit, MMODE_ATTACK2, (int)pMonStats->aSkill[0], pAttacker, 0, 0);
               bAnimEndTimer = GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM);
               if (bAnimEndTimer > pGame->dwGameFrame) {
                 RestartAiThink(pGame, pUnit, (int)pMonStats->aip[4][pGame->nDifficulty] - pGame->dwGameFrame + bAnimEndTimer);
@@ -2616,11 +2616,11 @@ void __fastcall ThinkThornHulk(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
           pMonsterAiGeneral->nArgs[1]--;
           nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
           if (!((int)nRoll >= (int)pMonStats->aip[1][pGame->nDifficulty])) {
-            ChangeModeAndTargetUnit(pGame, pUnit, 5, pAttacker);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pAttacker);
             return;
           }
 
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pAttacker);
           return;
         }
 
@@ -2670,7 +2670,7 @@ void __fastcall ThinkVampire(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
             UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[3], (eD2Skills)pMonStats->aSkill[3], pTarget, 0, 0);
           }
         } else {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         }
         return;
       }
@@ -2734,7 +2734,7 @@ void __fastcall ThinkVampire(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
       pAiGeneral->nArgs[0] = 1;
       if ((int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
         if (!bVampireSkill || !pNearTarget || (int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) > 30) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           return;
         }
         if ((int32_t)nNearDistance <= 20) {
@@ -2812,14 +2812,14 @@ void __fastcall ThinkVampire(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
 // 1.14d mac: 00293c41
 void __fastcall BatDemonAiHandleThrowCompletion(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->ptAi;
-    if (pUnit && UnitGetMode(pUnit) == PMODE_THROW) {
+    if (pUnit && UnitGetMode(pUnit) == MMODE_SKILL4) {
       pMonsterAiGeneral->nArgs[0] = 1;
       RestartAiThink(pGame, pUnit, 1);
       return;
     }
     if (pMonsterAiGeneral->nArgs[0] == 4) {
       pMonsterAiGeneral->nArgs[0] = 1;
-      ChangeModeAndTargetUnit(pGame, pUnit, 10, nullptr);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_SKILL3, nullptr);
       return;
     }
 
@@ -2849,7 +2849,7 @@ void __fastcall ThinkBatDemon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     int nAiPhase;
     nAiPhase = pMonsterAiGeneral->nArgs[0];
     if (!nAiPhase || nAiPhase == 4) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 10, nullptr);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_SKILL3, nullptr);
       RestartAiThink(pGame, pUnit, 8);
       pMonsterAiGeneral->nArgs[0] = 1;
       pMonsterAiGeneral->nArgs[1] = 0;
@@ -2871,14 +2871,14 @@ void __fastcall ThinkBatDemon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
             D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hpregen, nCurHpRegen - pMonsterAiGeneral->nArgs[2], 0);
           }
 
-          ChangeModeAndTargetUnit(pGame, pUnit, 9, nullptr);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_SKILL2, nullptr);
           RestartAiThink(pGame, pUnit, 6);
           pMonsterAiGeneral->nArgs[0] = 3;
           return;
         }
       }
 
-      ChangeModeAndTargetUnit(pGame, pUnit, 0xb, nullptr);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_SKILL4, nullptr);
       if (!pMonsterAiGeneral->nArgs[1]) {
         RestartAiThink(pGame, pUnit, 10);
         pMonsterAiGeneral->nArgs[1]++;
@@ -2923,7 +2923,7 @@ void __fastcall ThinkBatDemon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
         return;
       }
       if (pMonsterAiGeneral->nArgs[1] > 0) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         pMonsterAiGeneral->nArgs[1] = 0;
         return;
       }
@@ -2940,11 +2940,11 @@ void __fastcall ThinkBatDemon(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
 
       if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
         if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
           return;
         }
 
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
@@ -3007,7 +3007,7 @@ void __fastcall ThinkFetish(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
           pMonsterAiGeneral->nArgs[1] = 0;
           pMonsterAiGeneral->nArgs[0] = 1;
           if ((int)(D2_SeedRoll(pSeed) % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-            ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
             return;
           }
 
@@ -3026,7 +3026,7 @@ void __fastcall ThinkFetish(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
         }
         if (bEngagedInCombat) {
           if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-            ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
             return;
           }
 
@@ -3122,7 +3122,7 @@ void __fastcall AndarielAiDecideSkillCast(::SGAMEDATA * pGame, ::UNIT * pUnit, D
         }
       }
 
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pAndarielTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pAndarielTarget);
       return;
     }
 
@@ -3179,7 +3179,7 @@ void __fastcall ThinkCorruptArcher(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
     if (!bEngaged) {
       bEngagedInCombat = IsMonsterAttacking(pUnitSelf);
       if (bEngagedInCombat) {
-        ChangeModeAndTargetUnit(pGame, pUnitSelf, 4, pAttacker);
+        ChangeModeAndTargetUnit(pGame, pUnitSelf, MMODE_ATTACK1, pAttacker);
         return;
       }
     }
@@ -3231,7 +3231,7 @@ void __fastcall ThinkCorruptArcher(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
         return;
       }
 
-      ChangeModeAndTargetUnit(pGame, pUnitSelf, 4, pAttacker);
+      ChangeModeAndTargetUnit(pGame, pUnitSelf, MMODE_ATTACK1, pAttacker);
       return;
     }
 
@@ -3288,7 +3288,7 @@ void __fastcall ThinkCorruptLancer(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
         }
       }
 
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pAttacker);
       return;
     }
 
@@ -3322,7 +3322,7 @@ void __fastcall ThinkSkeletonBow(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     if (bWasAttacking) {
       pNearestTarget = FindTargetAndDistance(pGame, pUnit, &nAiParam, nullptr);
       if (pNearestTarget) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pNearestTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pNearestTarget);
         return;
       }
     }
@@ -3343,7 +3343,7 @@ void __fastcall ThinkSkeletonBow(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     sNextSeed = D2_SEED_NEXT(pUnit->sSeed);
     pUnit->sSeed = sNextSeed;
     if ((int)(sNextSeed.nSeedLow % 100) < (int)pMonStatsTxt->aip[0][pGame->nDifficulty]) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pNearestTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pNearestTarget);
       return;
     }
 
@@ -3368,7 +3368,7 @@ void __fastcall ThinkMaggotLarva(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
         seedNext = D2_SeedRoll(&pUnit->sSeed);
         if ((int)(seedNext % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
           pMonsterAiGeneral->nArgs[0] = 1;
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           return;
         }
       }
@@ -3421,7 +3421,7 @@ void __fastcall ThinkPinHead(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
         }
       }
 
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pAttacker);
       return;
     }
 
@@ -3489,7 +3489,7 @@ void __fastcall ThinkFoulCrowNest(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
         pUnit->eUnitFlags |= UNITFLAG_NOTC;
       }
 
-      CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
+      CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
       return;
     }
 
@@ -3547,11 +3547,11 @@ void __fastcall ThinkDuriel(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
 
       sNewSeed = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(sNewSeed % 100) < (int)pDurielStats->aip[3][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pDurielTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pDurielTarget);
         return;
       }
 
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pDurielTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pDurielTarget);
       return;
     }
     if (pDurielStats->aSkill[0] >= 0) {
@@ -3582,7 +3582,7 @@ void __fastcall ThinkSarcophagus(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
         pUnit->eUnitFlags |= UNITFLAG_NOTC;
       }
 
-      CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
+      CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
       return;
     }
 
@@ -3618,7 +3618,7 @@ void __fastcall ThinkElementalBeast(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
       return;
     }
     if (!pMonsterAiGeneral->nArgs[0] && (nDistance < (int)pMonStats->aip[1][pGame->nDifficulty] || (bWasAttacking = IsMonsterAttacking(pUnit) , bWasAttacking != 0))) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 8, pAttacker);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_SKILL1, pAttacker);
       pMonsterAiGeneral->nArgs[0] = 1;
       return;
     }
@@ -3634,7 +3634,7 @@ void __fastcall ThinkElementalBeast(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
         return;
       }
 
-      ChangeModeAndTargetUnit(pGame, pUnit, 8, pAttacker);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_SKILL1, pAttacker);
       GAME::Event::SetEvent(pGame, pUnit, 0, pGame->dwGameFrame + 1, 0, 0);
       pMonsterAiGeneral->nArgs[0] = 2;
       return;
@@ -3655,7 +3655,7 @@ void __fastcall ThinkFlyingScimitar(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
       sNewSeed = D2_SEED_NEXT(pUnit->sSeed);
       pUnit->sSeed = sNewSeed;
       if ((int)(sNewSeed.nSeedLow % 100) < (int)nMonStatsBase->aip[1][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
@@ -3827,11 +3827,11 @@ void __fastcall ThinkZakarumZealot(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
       sNewSeed = D2_SEED_NEXT(*pSeed);
       *pSeed = sNewSeed;
       if ((int)(sNewSeed.nSeedLow % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 5, pTargetRaw);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTargetRaw);
         return;
       }
 
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pTargetRaw);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTargetRaw);
       return;
     }
 
@@ -3938,7 +3938,7 @@ void __fastcall ThinkZakarumPriest(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
       if (bInCombat) {
         sNewSeed = D2_SeedRoll(pSeed);
         if ((int)(sNewSeed % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-          ChangeModeAndTargetUnit(pGame, pSelf, 4, pTarget);
+          ChangeModeAndTargetUnit(pGame, pSelf, MMODE_ATTACK1, pTarget);
           return;
         }
       }
@@ -4180,7 +4180,7 @@ pick_idle_state:
         nState = 0;
         if ((int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < nInjury + 80) {
           if ((int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 80 - nInjury) {
-            ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
           } else {
             UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[2], (eD2Skills)pMonStats->aSkill[2], pTarget, 0, 0);
           }
@@ -4232,7 +4232,7 @@ void __fastcall UberBossSpawnMinion(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
       D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
     }
 
-    eD2MonsterAnimMode anMinionClassIds[8];
+    uint32_t anMinionClassIds[8];
     eD2MonsterAnimMode anMinionModes[8];
     anMinionClassIds[0] = 0x2d5;
     anMinionClassIds[1] = 0x2d5;
@@ -4242,14 +4242,14 @@ void __fastcall UberBossSpawnMinion(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     anMinionClassIds[5] = 0x2d8;
     anMinionClassIds[6] = 0x2d9;
     anMinionClassIds[7] = 0x2da;
-    anMinionModes[0] = 8;
-    anMinionModes[1] = 8;
-    anMinionModes[2] = 8;
-    anMinionModes[3] = 8;
-    anMinionModes[4] = 8;
-    anMinionModes[5] = 8;
-    anMinionModes[6] = 8;
-    anMinionModes[7] = 8;
+    anMinionModes[0] = MMODE_SKILL1;
+    anMinionModes[1] = MMODE_SKILL1;
+    anMinionModes[2] = MMODE_SKILL1;
+    anMinionModes[3] = MMODE_SKILL1;
+    anMinionModes[4] = MMODE_SKILL1;
+    anMinionModes[5] = MMODE_SKILL1;
+    anMinionModes[6] = MMODE_SKILL1;
+    anMinionModes[7] = MMODE_SKILL1;
     D2SeedStrc sSeed = D2_SEED_NEXT(pUnit->sSeed);
     pUnit->sSeed = sSeed;
     uint32_t nRandIdx = sSeed.nSeedLow & 7;
@@ -4657,7 +4657,7 @@ void __fastcall ThinkUberIzual(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
         pAiGeneral->nArgs[2]--;
       }
 
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
       return;
     }
 
@@ -4687,8 +4687,8 @@ void __fastcall ThinkTentacle(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       return;
     }
 
-    eD2PlayerAnimMode eOwnerAnimMode = UnitGetMode(pOwner);
-    if (eOwnerAnimMode == PMODE_KICK && (int32_t)(D2_SeedRoll(pSeed) % 100) < 0x28) {
+    eD2MonsterAnimMode eOwnerAnimMode = UnitGetMode(pOwner);
+    if (eOwnerAnimMode == MMODE_DEAD && (int32_t)(D2_SeedRoll(pSeed) % 100) < 0x28) {
       UNIT::SUnitDmg::KillMonster(pGame, pUnit, UNIT::SUnit::GetTargetEx(pGame, pOwner), 1);
       return;
     }
@@ -4700,14 +4700,14 @@ void __fastcall ThinkTentacle(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       pAiGeneral->nArgs[2] = 1;
       return;
     }
-    if (pMonStats->aSkill[0] >= 0 && pAiGeneral->nArgs[2] == 2 && pGame->dwGameFrame > pAiGeneral->nArgs[1] && (nDistance > pMonStats->aip[5][pGame->nDifficulty] || !bInCombat && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[1][pGame->nDifficulty] || eOwnerAnimMode == PMODE_SKILL2 && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 0x32)) {
+    if (pMonStats->aSkill[0] >= 0 && pAiGeneral->nArgs[2] == 2 && pGame->dwGameFrame > pAiGeneral->nArgs[1] && (nDistance > pMonStats->aip[5][pGame->nDifficulty] || !bInCombat && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[1][pGame->nDifficulty] || eOwnerAnimMode == MMODE_SEQUENCE && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 0x32)) {
       UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTarget, 0, 0);
       RestartAiThink(pGame, pUnit, 8);
       pAiGeneral->nArgs[1] = pMonStats->aip[2][pGame->nDifficulty] * 0x19 + pGame->dwGameFrame;
       pAiGeneral->nArgs[2] = 1;
       return;
     }
-    if (pMonStats->aSkill[1] >= 0 && pAiGeneral->nArgs[2] == 1 && pGame->dwGameFrame > pAiGeneral->nArgs[1] && (bInCombat || nDistance < pMonStats->aip[5][pGame->nDifficulty] || eOwnerAnimMode != PMODE_SKILL2 && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 5)) {
+    if (pMonStats->aSkill[1] >= 0 && pAiGeneral->nArgs[2] == 1 && pGame->dwGameFrame > pAiGeneral->nArgs[1] && (bInCombat || nDistance < pMonStats->aip[5][pGame->nDifficulty] || eOwnerAnimMode != MMODE_SEQUENCE && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 5)) {
       UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], pUnit, 0, 0);
       pAiGeneral->nArgs[1] = pMonStats->aip[3][pGame->nDifficulty] * 0x19 + pGame->dwGameFrame;
       pAiGeneral->nArgs[2] = 2;
@@ -4718,7 +4718,7 @@ void __fastcall ThinkTentacle(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       return;
     }
     if (bInCombat && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
       return;
     }
 
@@ -4914,14 +4914,14 @@ void __fastcall ThinkSkeletonMage(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
             return;
           }
 
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pFallbackTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pFallbackTarget);
           return;
         }
       }
       if (nAiParam < (int)pMonStats->aip[5][pGame->nDifficulty]) {
         sNextSeed = D2_SeedRoll(&pUnit->sSeed);
         if ((int)(sNextSeed % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-          ChangeModeAndTargetUnit(pGame, pUnit, 4, pFoundTarget);
+          ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pFoundTarget);
           return;
         }
       }
@@ -4989,7 +4989,7 @@ void __fastcall FetishShamanAiClearInfernoState(::SGAMEDATA * pGame, ::UNIT * pU
     if (nClassId > pScan->nMaxScanRadius) {
       return 0;
     }
-    if (UnitGetMode(pCandidateUnit) != PMODE_KICK) {
+    if (UnitGetMode(pCandidateUnit) != MMODE_DEAD) {
       pScan->nLivingCount++;
       if (nClassId < pScan->nNearestLivingDistance) {
         pScan->pNearestLiving = pCandidateUnit;
@@ -5089,7 +5089,7 @@ void __fastcall ThinkSandMaggotQueen(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
       return;
     }
     if (!pAiGeneral->nArgs[1] && pAiGeneral->nArgs[0] < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-      CommandMoveToPosition(pGame, pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 8);
+      CommandMoveToPosition(pGame, pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), MMODE_SKILL1);
       RestartAiThink(pGame, pUnit, (int)pMonStats->aip[1][pGame->nDifficulty]);
       pAiGeneral->nArgs[1] = 1;
       return;
@@ -5185,7 +5185,7 @@ void __fastcall ThinkVileMother(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
       sSeedResult = D2_SEED_NEXT(pUnit->sSeed);
       pUnit->sSeed = sSeedResult;
       if ((int)(sSeedResult.nSeedLow % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
@@ -5230,7 +5230,7 @@ void __fastcall ThinkVileDog(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
     if (t2_c5) {
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(dwRoll % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
@@ -5268,7 +5268,7 @@ void __fastcall ThinkFingerMage(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
     if (IsMonsterAttacking(pUnit)) {
       pAiGeneral->nArgs[0] = 0;
       if (bEngagedInCombat) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
       if (pMonStats->aSkill[0] >= 0 && nDistance < pMonStats->aip[4][pGame->nDifficulty]) {
@@ -5297,7 +5297,7 @@ void __fastcall ThinkFingerMage(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
     }
     if (bEngagedInCombat) {
       if ((int)(D2_SeedRoll(pSeed) % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
       if (pMonStats->aSkill[0] >= 0 && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
@@ -5522,7 +5522,7 @@ void __fastcall ThinkDoomKnight(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
     if (pAiParam->bEngagedInCombat) {
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(dwRoll % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 
@@ -5577,7 +5577,7 @@ void __fastcall ThinkAbyssKnight(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
       pSeed->nSeedHigh = tSeed.nSeedHigh;
       pSeed->nSeedLow = tSeed.nSeedLow;
       if ((int)(tSeed.nSeedLow % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pAttacker);
         return;
       }
 
@@ -5818,13 +5818,13 @@ void __fastcall ThinkEvilHole(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
         return;
       }
 
-      CommandSkillAtPosition(pGame, pUnit, 10, 0, 0);
+      CommandSkillAtPosition(pGame, pUnit, MMODE_SKILL3, 0, 0);
       RestartAiThink(pGame, pUnit, 20);
       return;
     }
 
     if (eAnimMode == MMODE_SKILL3) {
-      CommandSkillAtPosition(pGame, pUnit, 11, 0, 0);
+      CommandSkillAtPosition(pGame, pUnit, MMODE_SKILL4, 0, 0);
       RestartAiThink(pGame, pUnit, 20);
       return;
     }
@@ -5855,7 +5855,7 @@ void __fastcall ThinkEvilHole(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       return;
     }
 
-    CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
+    CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
 }
 
 // 1.14d mac: 0029bafb
@@ -5880,7 +5880,7 @@ void __fastcall ThinkTrapMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     }
 
     if (!pAiGeneral->nArgs[1]) {
-      ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+      ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
       pAiGeneral->nArgs[0]++;
       pAiGeneral->nArgs[1] = 1;
       return;
@@ -5943,7 +5943,7 @@ void __fastcall ThinkTrapRightArrow(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
           }
         default:
           {
-            ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
             return;
           }
       }
@@ -5988,7 +5988,7 @@ void __fastcall ThinkTrapLeftArrow(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
           }
         default:
           {
-            ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+            ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
             return;
           }
       }
@@ -6068,7 +6068,7 @@ void __fastcall ThinkTrapMelee(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
     if (pAiParam->bEngagedInCombat) {
       uint32_t newSeed = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(newSeed % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-        ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK1, pTarget);
         return;
       }
 

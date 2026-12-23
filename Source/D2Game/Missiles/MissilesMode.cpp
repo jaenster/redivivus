@@ -2873,9 +2873,9 @@ BOOL __fastcall SrvHitFuncActivateObjectOnWallHit(::SGAMEDATA * pGame, ::UNIT * 
     if (pRoom) {
       D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
     }
-    if (UnitGetMode(pObject) == MMODE_DEATH) {
+    if (UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL) {
       D2ObjectsTxt* pObjTxt;
-      D2Common::Units::ChangeAnimMode(pObject, 1);
+      D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
       pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pObject));
       if (pObjTxt) {
         GAME::Event::SetEvent(pGame, pObject, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
@@ -3365,7 +3365,7 @@ BOOL __fastcall SrvHitFuncSpawnMonsterFromSkillParam(::SGAMEDATA * pGame, ::UNIT
     if (pSkill) {
       int32_t nMonsterClassId;
       nMonsterClassId = D2Common::Skills::GetParam1(pSkill);
-      Monsters::Spawn::SpawnMonster(pGame, D2Common::Units::UnitGetRoom(pUnit), nMonsterClassId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 1);
+      Monsters::Spawn::SpawnMonster(pGame, D2Common::Units::UnitGetRoom(pUnit), nMonsterClassId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), MMODE_NEUTRAL);
     }
 
     return 1;

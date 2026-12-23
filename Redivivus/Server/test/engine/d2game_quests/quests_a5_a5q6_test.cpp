@@ -493,11 +493,11 @@ TEST_CASE("quests: A5Q6 the Worldstone objects, the zoo roll and Tyrael's arriva
     // Baal's portal and the last portal take their stored mode once, then store 2.
     pBlock->nBaalPortalObjectMode = 1;
     A5Q6::InitFuncBaalsPortal(&tInit);
-    CHECK(UnitGetMode(pObject) == 1);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nBaalPortalObjectMode == 2);
     pBlock->nLastPortalObjectMode = 0;
     A5Q6::InitFuncLastPortal(&tInit);
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     CHECK(pBlock->nLastPortalObjectMode == 2);
 
     // Tyrael's portal: not open (mode != 2) -> nothing; open without JustCompleted -> the locked sound

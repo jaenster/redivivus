@@ -113,7 +113,7 @@ TEST_CASE("unitgame: arena kills score from the game's arena.txt row") {
     {
         UnitScope tScope;
         ResetSeed(0xa001);
-        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
         REQUIRE(pMon != nullptr);
         pA->nScore = 10;
         Arena::KillHandler(pGame, tA.pUnit, pMon);

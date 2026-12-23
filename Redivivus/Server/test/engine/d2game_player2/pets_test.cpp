@@ -55,7 +55,7 @@ int32_t FindPetType(bool bWarp, bool bRange) {
 
 UNIT * SpawnPet(int nDx) {
     d2game_units::World * pWorld = d2game_units::GetWorld();
-    return D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX + nDx, pWorld->nY, 1);
+    return D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX + nDx, pWorld->nY, MMODE_NEUTRAL);
 }
 
 int32_t ListCount(UNIT * pUnit, int32_t nType) {

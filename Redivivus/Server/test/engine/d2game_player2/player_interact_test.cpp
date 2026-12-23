@@ -107,22 +107,22 @@ TEST_CASE("d2game player: ending an object interaction resets the object and cle
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     // Object class 0x98: ObjmodeHandleObjectDeactivation puts it back to mode 0 (its
     // ChangeAnimMode(pObject, 0) branch for 0x98).
-    UNIT * pObject = SUnit::CreateUnit(UNIT_OBJECT, 0x98, tAt.x + 2, tAt.y + 2, pGame, pRoom, 1, 1, 0);
+    UNIT * pObject = SUnit::CreateUnit(UNIT_OBJECT, 0x98, tAt.x + 2, tAt.y + 2, pGame, pRoom, 1, OBJECT_MODE_OPERATING, 0);
     REQUIRE(pObject != nullptr);
     const uint32_t nObject = UnitGetId(pObject);
-    D2Common::Units::ChangeAnimMode(pObject, 1);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
     SUnit::SetInteractInfo(pUnit, UNIT_OBJECT, nObject);
     REQUIRE(Interacting(pUnit));
     Player::EndInteraction(pGame, pUnit);
     CHECK_FALSE(Interacting(pUnit));
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     // Cancelling does the same and then sends 0x62 for the object (type 2).
-    D2Common::Units::ChangeAnimMode(pObject, 1);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
     SUnit::SetInteractInfo(pUnit, UNIT_OBJECT, nObject);
     tPlayer.Drain();
     Player::CancelInteraction(pGame, pUnit);
     CHECK_FALSE(Interacting(pUnit));
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     const std::vector<uint8_t> aStop = FindFramedPacket(tPlayer.Drain(), 0x62, 7);
     REQUIRE(aStop.size() == 7);
     CHECK(aStop[1] == UNIT_OBJECT);

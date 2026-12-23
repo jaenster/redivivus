@@ -267,7 +267,7 @@ inline UNIT * ObjectNear(::SGAMEDATA * pGame, UNIT * pNear, int nClass, int nDx 
     D2Common::Units::GetCoords(pNear, &tAt);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pNear);
     ROOM * pAt = D2Common::Collision::DungeonFindRoomGame(pRoom, tAt.x + nDx, tAt.y + nDy);
-    return SUnit::CreateUnit(UNIT_OBJECT, nClass, tAt.x + nDx, tAt.y + nDy, pGame, pAt ? pAt : pRoom, 1, 0, 0);
+    return SUnit::CreateUnit(UNIT_OBJECT, nClass, tAt.x + nDx, tAt.y + nDy, pGame, pAt ? pAt : pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
 }
 
 // The string ids an event 0 (npc activate) callback adds when the player speaks to pNpc.

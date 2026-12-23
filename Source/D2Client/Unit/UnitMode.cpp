@@ -201,7 +201,7 @@ void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
           memset(aSkillCastMsg, 0, sizeof(aSkillCastMsg));
           aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByEnum(pPlayerUnit, SKILL_Kick), ".\\UNIT\\UnitMode.cpp", 525);
           if (UnitGetClass(pTargetUnit) == 0x194) {
-            if (UnitGetMode(pTargetUnit) == MMODE_DEATH) {
+            if (UnitGetMode(pTargetUnit) == OBJECT_MODE_NEUTRAL) {
               ::UNIT* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
               if (!pWeapon || D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) != 0x20326671) {
                 UnitSnd::PlayPlayerSound(pPlayerUnit, 0x13);
@@ -211,12 +211,12 @@ void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
               aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_Attack, -1), ".\\UNIT\\UnitMode.cpp", 536);
             }
           } else if (UnitGetClass(pTargetUnit) == 0x178) {
-            if (UnitGetMode(pTargetUnit) == MMODE_DEATH) {
+            if (UnitGetMode(pTargetUnit) == OBJECT_MODE_NEUTRAL) {
               GAME::Msg::D2GSSendIntInt(0x13, eUnitType, nUnitGUID);
               return;
             }
 
-            if (UnitGetMode(pTargetUnit) == MMODE_WALK) {
+            if (UnitGetMode(pTargetUnit) == OBJECT_MODE_OPENED) {
               ::UNIT* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
               if (!pWeapon || D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) != 0x20686668) {
                 UnitSnd::PlayPlayerSound(pPlayerUnit, 0x13);
@@ -384,24 +384,24 @@ void __fastcall ShowElementalHitOverlay(::UNIT * pUnit, int32_t nAnimMode) {
       return;
     }
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
-      if (!nAnimMode || nAnimMode == 4) {
+      if (!nAnimMode || nAnimMode == PMODE_GETHIT) {
         goto add_hit_overlay;
       }
 
       bIsHitMode = false;
-      if (nAnimMode == 0x13) {
+      if (nAnimMode == PMODE_KNOCKBACK) {
         bIsHitMode = true;
       }
     } else {
       if (UnitGetType(pUnit) != UNIT_MONSTER) {
         return;
       }
-      if (!nAnimMode || nAnimMode == 3) {
+      if (!nAnimMode || nAnimMode == MMODE_GETHIT) {
         goto add_hit_overlay;
       }
 
       bIsHitMode = false;
-      if (nAnimMode == 0xd) {
+      if (nAnimMode == MMODE_KNOCKBACK) {
         bIsHitMode = true;
       }
     }

@@ -50,7 +50,7 @@ TEST_CASE("monai: every super unique spawns as superuniques.txt says and fights 
         ResetSeed(0xb000 + nRow);
         const POINT tAt = Coords(tArena.Player());
         // SpawnMonster takes a super unique as monstats rows + its superuniques.txt row.
-        UNIT * pBoss = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nMonStats + nRow, tAt.x + 6, tAt.y, 1);
+        UNIT * pBoss = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nMonStats + nRow, tAt.x + 6, tAt.y, MMODE_NEUTRAL);
         if (!pBoss) {
             continue;
         }
@@ -94,7 +94,7 @@ TEST_CASE("monai: the act bosses fight a player at close and middle range") {
             REQUIRE(tArena.Ok());
             ResetSeed(0xb100 + nClass + nRange);
             const POINT tAt = Coords(tArena.Player());
-            UNIT * pBoss = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + nRange, tAt.y, 1);
+            UNIT * pBoss = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + nRange, tAt.y, MMODE_NEUTRAL);
             REQUIRE(pBoss != nullptr);
             const uint32_t nBoss = pBoss->dwId;
             int nHurt = 0;

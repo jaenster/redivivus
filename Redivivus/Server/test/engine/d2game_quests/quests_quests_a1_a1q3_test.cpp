@@ -168,9 +168,9 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
 
     // A closed quest: the stand opens (mode 2), no Malus.
     pQuest->bIsNotIntroduction = 0;
-    D2Common::Units::ChangeAnimMode(tStand.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tStand.Get(), OBJECT_MODE_NEUTRAL);
     CHECK(A1Q3::OperateFuncUseMalus(&tOp) == 0);
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 2);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_OPENED);
     CHECK(tSpawns.Added(UNIT_ITEM).empty());
     pQuest->bIsNotIntroduction = 1;
     // Live, but the stand not neutral: nothing.
@@ -178,12 +178,12 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     SetLevel(tPlayer, 8);
     A1Q3::OperateFuncUseMalus(&tOp);
     CHECK(tSpawns.Added(UNIT_ITEM).empty());
-    D2Common::Units::ChangeAnimMode(tStand.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tStand.Get(), OBJECT_MODE_NEUTRAL);
     // Below level 8: no Malus (the "I can't" sound only).
     SetLevel(tPlayer, 7);
     A1Q3::OperateFuncUseMalus(&tOp);
     CHECK(tSpawns.Added(UNIT_ITEM).empty());
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
     // Completed or rewarded: nothing.
     SetLevel(tPlayer, 8);
     Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
@@ -201,7 +201,7 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     UNIT * pDropped = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);
     REQUIRE(pDropped != nullptr);
     CHECK(D2Common::ITEMS::Items::GetItemsTxtCode(pDropped) == kMalus);
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 2);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_OPENED);
     CHECK(pBlock->bMalusTaken == 1);
     CHECK(pBlock->nMalusMode == 2);
     CHECK(pBlock->nQuestItemCount == 1);
@@ -219,7 +219,7 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     CHECK(pBlock->nMalusMode == 0);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(pQuest->nStateFlagPrev == 1);
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
     // A stale stand GUID: bMalusTaken cleared.
     pBlock->nQuestItemCount = 1;
     pBlock->nMalusMode = 2;

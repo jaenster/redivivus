@@ -3446,7 +3446,7 @@ static uint32_t __stdcall sGetRosterPlayerInfoForDisplay(uint16_t * wszText, int
     if (nRosterGUID == -1) {
       return 0;
     }
-    if (!(pPetEntry && UnitGetMode(pPetEntry) != MMODE_DEATH && UnitGetMode(pPetEntry) != PMODE_KICK)) {
+    if (!(pPetEntry && UnitGetMode(pPetEntry) != MMODE_DEATH && UnitGetMode(pPetEntry) != MMODE_DEAD)) {
       return 1;
     }
 
@@ -4733,7 +4733,7 @@ void __fastcall DrawMonsterHealthBar(::UNIT * pUnit) {
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, UNIT::CUnit::GetName(pUnit));
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-      if (pUnit && UnitGetMode(pUnit) == PMODE_KICK) {
+      if (pUnit && UnitGetMode(pUnit) == MMODE_DEAD) {
         if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
           return;
         }

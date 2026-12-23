@@ -142,7 +142,7 @@ TEST_CASE("harness: PickUpDuringTrade puts a ground item on the cursor with a tr
     CHECK(EngineTest::PickUpDuringTrade(tA.pGame, tA.pUnit, pItem));
     CHECK(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(tA.pUnit->pInventory) == pItem);
     // PickToCursor sets the cursor mode (4) on the item.
-    CHECK(UnitGetMode(pItem) == 4);
+    CHECK(UnitGetMode(pItem) == ITEM_MODE_HAND);
     CHECK(TradeState(tA) == 3);
     UNIT_TYPE eAfter = NUM_UNITTYPE;
     uint32_t nAfter = 0;

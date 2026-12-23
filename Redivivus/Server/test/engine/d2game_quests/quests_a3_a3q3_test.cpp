@@ -573,7 +573,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     // objects.txt row 252 gidbinn: bOperateFunction 31, bInitFunction 25.
     ScopedObject tAltar(tPlayer, 252, 1, 1);
     REQUIRE(tAltar.Get() != nullptr);
-    D2Common::Units::ChangeAnimMode(tAltar.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tAltar.Get(), OBJECT_MODE_NEUTRAL);
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 0;
 
@@ -587,7 +587,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     A3Q3::InitFuncGidbinnAltar(&tInit);
     CHECK(pBlock->nSerpentObjectGUID == (int32_t)UnitGetId(tAltar.Get()));
     CHECK(pBlock->nAltarX == tInit.nX);
-    CHECK(UnitGetMode(tAltar.Get()) == 0);
+    CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_NEUTRAL);
 
     // A completed player: only a sound.
     D2ObjectOperateFnArg tOp = MakeOperateArg(tPlayer, tAltar.Get());
@@ -600,7 +600,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     D2QuestTimerStrc * pTimerBefore = tPlayer.pGame->pQuestControl->pTimer;
     CHECK(A3Q3::OperateFuncActivateGidbinn(&tOp) == 0);
     CHECK(pQuest->nStateFlag == 1);
-    CHECK(UnitGetMode(tAltar.Get()) == 1);
+    CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->bSerpentArrived);
     CHECK(pBlock->bSpawnTimerStarted == 1);
     D2QuestTimerStrc * pTimer = tPlayer.pGame->pQuestControl->pTimer;
@@ -644,16 +644,16 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     A3Q3::MonsterKilledCallback(pQuest, &tKill);
 
     // ActivateSerpentObject with the altar present: operating, stage 2.
-    D2Common::Units::ChangeAnimMode(tAltar.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tAltar.Get(), OBJECT_MODE_NEUTRAL);
     pBlock->bAltarCanBeActivated = 1;
     A3Q3::ActivateSerpentObject(tPlayer.pGame);
-    CHECK(UnitGetMode(tAltar.Get()) == 1);
+    CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nQuestStage == 2);
     CHECK(pBlock->bAltarCanBeActivated == 0);
     // InitFuncGidbinn not introduced: object mode 2.
     pQuest->bIsNotIntroduction = 0;
     A3Q3::InitFuncGidbinn(&tInit);
-    CHECK(UnitGetMode(tAltar.Get()) == 2);
+    CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_OPENED);
     ClearSlot(pRecord, QUEST_BladeOfTheOldReligion);
     CHECK(D2GamePlayersTest::RemoveGroundItemsExcept(tPlayer.pGame, aItems) >= 1);
     CHECK(FreeMonstersExcept(tPlayer.pGame, aMonsters) >= 1);

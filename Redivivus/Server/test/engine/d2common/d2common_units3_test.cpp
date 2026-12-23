@@ -420,7 +420,7 @@ TEST_CASE("d2common: a range cull with flag 0x2000 skips the town's rooms") {
     ROOM * pTown = D2Common::DUNGEON::Dungeon::SpawnUnit(pWorld->pGame->pAct[0], LEVEL_RogueEncampment, 0, &nX, &nY, 1);
     REQUIRE(pTown != nullptr);
     REQUIRE(D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTown) != 0);
-    UNIT * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kFallen, nX, nY, 1);
+    UNIT * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kFallen, nX, nY, MMODE_NEUTRAL);
     REQUIRE(pUnit != nullptr);
     D2UnitFindArgStrc arg;
     memset(&arg, 0, sizeof(arg));

@@ -245,7 +245,7 @@ inline UNIT * D2cSpawnMonsterAt(int nClass, int nX, int nY) {
     if (!pRoom) {
         return nullptr;
     }
-    return D2Game::Monsters::Spawn::SpawnMonster(D2cGetWorld()->pGame, pRoom, nClass, nX, nY, 1);
+    return D2Game::Monsters::Spawn::SpawnMonster(D2cGetWorld()->pGame, pRoom, nClass, nX, nY, MMODE_NEUTRAL);
 }
 
 // A monster of monstats.txt row nClass nDx/nDy tiles (0..7, 0..4) into the scope's free ground.

@@ -720,7 +720,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     if (pDurielRoom->bTyraelObjectPresent) {
       pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pDurielRoom->nTyraelObjectGUID);
       if (pUnit) {
-        D2Common::Units::ChangeAnimMode(pUnit, 1);
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
         int t2_c13 = UnitGetClass(pUnit);
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(t2_c13);
         GAME::Event::SetEvent(pQuestData->pGame, pUnit, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
@@ -1056,11 +1056,11 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
         pChamberObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pQuestSpecific->nChamberObjectGUID);
         if (pChamberObject) {
           nObjectsReady = 1;
-          if (UnitGetMode(pChamberObject) == MMODE_DEATH) {
+          if (UnitGetMode(pChamberObject) == OBJECT_MODE_NEUTRAL) {
             if (pQuestSpecific->nStateResumeFlag) {
-              D2Common::Units::ChangeAnimMode(pChamberObject, 2);
+              D2Common::Units::ChangeAnimMode(pChamberObject, OBJECT_MODE_OPENED);
             } else {
-              D2Common::Units::ChangeAnimMode(pChamberObject, 1);
+              D2Common::Units::ChangeAnimMode(pChamberObject, OBJECT_MODE_OPERATING);
               pOrificeTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pChamberObject));
               GAME::Event::SetEvent(pQuestData->pGame, pChamberObject, 1, (pOrificeTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
             }
@@ -1074,13 +1074,13 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
           nOrificeY = D2Common::Units::GetYPosFromDynamicPathUnit(pChamberObject) + 3;
           pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pChamberObject), nOrificeX, nOrificeY);
           if (pNearbyRoom) {
-            pUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 100, nOrificeX, nOrificeY, pGame, pNearbyRoom, 1, 1, 0);
+            pUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 100, nOrificeX, nOrificeY, pGame, pNearbyRoom, 1, OBJECT_MODE_OPERATING, 0);
             if (pUnit) {
               nObjectsReady++;
               if (pQuestSpecific->nStateResumeFlag) {
-                D2Common::Units::ChangeAnimMode(pUnit, 2);
+                D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
               } else {
-                D2Common::Units::ChangeAnimMode(pUnit, 1);
+                D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
                 D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pChamberObject), 1);
                 D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pNearbyRoom, 1);
               }
@@ -1120,7 +1120,7 @@ uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
     }
 
     ::UNIT* pVictim = pOperateArg->sArg.hObject;
-    if (!(pVictim && UnitGetMode(pVictim) == MMODE_WALK)) {
+    if (!(pVictim && UnitGetMode(pVictim) == OBJECT_MODE_OPENED)) {
       return 0;
     }
 
@@ -1137,16 +1137,16 @@ void __fastcall InitFuncTombChamberObject(D2ObjectInitFnArg * pInitArg) {
       pA2Q6Data->bChamberObjectPresent = 1;
       pA2Q6Data->nChamberObjectGUID = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
       if (!pQuestData->bIsNotIntroduction) {
-        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+        D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       } else if (pA2Q6Data->bPortalCreated == 1) {
-        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+        D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       } else if (pA2Q6Data->bPortalCreatePending == 1) {
-        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+        D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       } else {
-        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 0);
+        D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_NEUTRAL);
       }
     } else {
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
     }
 }
 
@@ -1169,7 +1169,7 @@ void __fastcall InitFuncTyraelsDoor(D2ObjectInitFnArg * pInitArg) {
 
     pA2Q6Data->nTyraelObjectGUID = nObjectGUID;
     if (pQuestData->bIsNotIntroduction == '\0') {
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
 
@@ -1212,11 +1212,11 @@ void __fastcall InitFuncHoradricOrifice(D2ObjectInitFnArg * pInitArg) {
     } else if (!pQuestSpecificData->bPortalCreated) {
       AddQuestTimer(pQuestData, TimerCreatePortal, 1);
       pQuestSpecificData->bPortalTimerArmed = 1;
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
 }
 
 // Q14 per-party-member callback: completes The Horadric Staff quest record for one player if not already complete and the player is in Act II. Sets Completed+JustCompleted and (unless mid-trade) strips the 3 staff component quest items (hsu/vip/msf). Invoked for every party member when the staff is placed in the orifice.
@@ -1281,7 +1281,7 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     case OBJECT_MODE_OPERATING:
       if (pVictim == pInteractedNpc) {
         UNIT::SUnit::ClearInteractInfo(pOperation->hPlayer);
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 2);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPENED);
       }
       return 0;
     default:
@@ -1308,7 +1308,7 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     }
 
     UNIT::SUnit::SetInteractInfo(pOperation->hPlayer, UNIT_OBJECT, nOrificeGUID);
-    D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 1);
+    D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
     pInteractedNpc = pOperation->sArg.hObject;
     sPacket.nPacketId = 'X';
     uint32_t nUnitGUIDValue;
@@ -1359,7 +1359,7 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
       pA2Q4Data->bPortalTimerArmed = 1;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit2, 1);
+    D2Common::Units::ChangeAnimMode(pUnit2, OBJECT_MODE_OPERATING);
     ROOM* pRoomObject = D2Common::Units::UnitGetRoom(pUnit2);
     if (!pRoomObject) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);

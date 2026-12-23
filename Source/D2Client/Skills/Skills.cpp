@@ -877,7 +877,7 @@ uint32_t __fastcall CheckTarget(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t nTarge
     bool bShouldReturn;
     POINT ptCaster;
     POINT ptTarget;
-    eD2PlayerAnimMode eAnimMode;
+    eD2MonsterAnimMode eAnimMode;
     eD2PlayerAnimMode ePlayerMode;
     ::UNIT* pCasterForY;
     ::UNIT* pCasterSaved = pUnit;
@@ -898,7 +898,7 @@ uint32_t __fastcall CheckTarget(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t nTarge
       if (ePlayerMode == PMODE_DEAD) {
         return 0;
       }
-      if (ePlayerMode == MMODE_DEATH) {
+      if (ePlayerMode == PMODE_DEATH) {
         return 0;
       }
 
@@ -911,11 +911,11 @@ uint32_t __fastcall CheckTarget(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t nTarge
         }
       eAnimMode = UnitGetMode(pUnit2);
       if (nTargetFlags & 0x1000) {
-        if (eAnimMode != PMODE_KICK) {
+        if (eAnimMode != MMODE_DEAD) {
           return 0;
         }
       } else {
-        if (eAnimMode == PMODE_KICK) {
+        if (eAnimMode == MMODE_DEAD) {
           return 0;
         }
         if (eAnimMode == MMODE_DEATH) {

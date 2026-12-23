@@ -64,7 +64,7 @@ TEST_CASE("quests: A3Q6 the hell gate portal on the Outer Steppes is only set to
         tInit.nX = tWild.X();
         tInit.nY = tWild.Y();
         A3Q6::InitFuncHellGatePortal(&tInit);
-        CHECK(UnitGetMode(pObject) == 2);
+        CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPENED);
         // returned before the block
         CHECK_FALSE(pBlock->bBridgeObjectValid);
         CHECK(pBlock->nBridgeObjectGUID == 0);

@@ -148,20 +148,20 @@ TEST_CASE("quests: A3Q7 the Guardian journal swap and the Khalim's Will bridge")
     A3Q7::HandleKhalimsWillCompletion(tPlayer.pGame, nullptr);
     CHECK(pBlock->nMephistoApproachMode == 2);
     CHECK(pBlock->nMephistoAnimMode == 2);
-    CHECK(UnitGetMode(tGate.Get()) == 0);
+    CHECK(UnitGetMode(tGate.Get()) == OBJECT_MODE_NEUTRAL);
     pBlock->bBridgeObjectValid = true;
     pBlock->nBridgeObjectGUID = UnitGetId(tGate.Get());
     pBlock->bBridge2Valid = true;
     pBlock->nBridge2ObjectGUID = (int32_t)UnitGetId(tBridge.Get());
     A3Q7::HandleKhalimsWillCompletion(tPlayer.pGame, nullptr);
-    CHECK(UnitGetMode(tGate.Get()) == 1);
-    CHECK(UnitGetMode(tBridge.Get()) == 2);
+    CHECK(UnitGetMode(tGate.Get()) == OBJECT_MODE_OPERATING);
+    CHECK(UnitGetMode(tBridge.Get()) == OBJECT_MODE_OPENED);
     // Stale GUIDs: nothing found, nothing changed.
     pBlock->nBridgeObjectGUID = 0x7ffffff0;
     pBlock->nBridge2ObjectGUID = 0x7ffffff0;
-    D2Common::Units::ChangeAnimMode(tGate.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tGate.Get(), OBJECT_MODE_NEUTRAL);
     A3Q7::HandleKhalimsWillCompletion(tPlayer.pGame, nullptr);
-    CHECK(UnitGetMode(tGate.Get()) == 0);
+    CHECK(UnitGetMode(tGate.Get()) == OBJECT_MODE_NEUTRAL);
 }
 
 TEST_CASE("quests: A3Q7 the Dark Wanderer's spawn point and his spawn") {

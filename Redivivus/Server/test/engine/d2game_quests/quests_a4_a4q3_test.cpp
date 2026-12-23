@@ -525,18 +525,18 @@ TEST_CASE("quests: A4Q3 the forge takes the soulstone and breaks on the third ha
     tInit.pObject = pForge;
     pQuest->bIsNotIntroduction = 0;
     A4Q3::InitFuncHellForge(&tInit);
-    CHECK(UnitGetMode(pForge) == 3);
+    CHECK(UnitGetMode(pForge) == OBJECT_MODE_SPECIAL0);
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlagPrev = 0;
     A4Q3::InitFuncHellForge(&tInit);
-    CHECK(UnitGetMode(pForge) == 0);
+    CHECK(UnitGetMode(pForge) == OBJECT_MODE_NEUTRAL);
     CHECK(pQuest->nStateFlagPrev == 2);
     pQuest->nStateFlagPrev = 0xd;
     pBlock->nForgeStage = 2;
     A4Q3::InitFuncHellForge(&tInit);
-    CHECK(UnitGetMode(pForge) == 2);
+    CHECK(UnitGetMode(pForge) == OBJECT_MODE_OPENED);
     CHECK(pQuest->nStateFlagPrev == 0xd);
-    D2Common::Units::ChangeAnimMode(pForge, 0);
+    D2Common::Units::ChangeAnimMode(pForge, OBJECT_MODE_NEUTRAL);
     pBlock->nForgeStage = 0;
 
     // Idle forge without the stone: the "can't" sound and state 0 -> 1.
@@ -545,11 +545,11 @@ TEST_CASE("quests: A4Q3 the forge takes the soulstone and breaks on the third ha
     pQuest->nStateFlagPrev = 0;
     CHECK(A4Q3::OperateFuncHellforgeSmash(&tOp) == 0);
     CHECK(pQuest->nStateFlag == 1);
-    CHECK(UnitGetMode(pForge) == 0);
+    CHECK(UnitGetMode(pForge) == OBJECT_MODE_NEUTRAL);
     // With the stone: mode 1, stage 2, journal 3, the stone consumed.
     REQUIRE(GiveSoulstone(pGame, tPlayer.pUnit) != nullptr);
     A4Q3::OperateFuncHellforgeSmash(&tOp);
-    CHECK(UnitGetMode(pForge) == 1);
+    CHECK(UnitGetMode(pForge) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nForgeStage == 2);
     CHECK(pQuest->nStateFlagPrev == 3);
     CHECK(D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, kSoulstone) == nullptr);
@@ -558,7 +558,7 @@ TEST_CASE("quests: A4Q3 the forge takes the soulstone and breaks on the third ha
     CHECK(pBlock->nHammerStrikeCount == 0);
 
     // Mode 2 (opened) without a hammer: the sound only.
-    D2Common::Units::ChangeAnimMode(pForge, 2);
+    D2Common::Units::ChangeAnimMode(pForge, OBJECT_MODE_OPENED);
     A4Q3::OperateFuncHellforgeSmash(&tOp);
     CHECK(pBlock->nHammerStrikeCount == 0);
     // A carried hammer that is not wielded: no strike.
@@ -574,12 +574,12 @@ TEST_CASE("quests: A4Q3 the forge takes the soulstone and breaks on the third ha
     A4Q3::OperateFuncHellforgeSmash(&tOp);
     A4Q3::OperateFuncHellforgeSmash(&tOp);
     CHECK(pBlock->nHammerStrikeCount == 2);
-    CHECK(UnitGetMode(pForge) == 2);
+    CHECK(UnitGetMode(pForge) == OBJECT_MODE_OPENED);
     tPlayer.Drain();
     tAway.Drain();
     A4Q3::OperateFuncHellforgeSmash(&tOp);
     CHECK(pBlock->nHammerStrikeCount == 3);
-    CHECK(UnitGetMode(pForge) == 3);
+    CHECK(UnitGetMode(pForge) == OBJECT_MODE_SPECIAL0);
     CHECK(pBlock->nForgeStage == 3);
     CHECK(D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, kHammer) == nullptr);
     CHECK(Has(pRecord, QUEST_HellsForge, QUESTSTATE_JustCompleted));
@@ -602,7 +602,7 @@ TEST_CASE("quests: A4Q3 the forge takes the soulstone and breaks on the third ha
     Event::RemoveUnitTimersByType(pGame, pForge, 1, 0);
     // Done: the forge only plays the sound.
     pBlock->nHammerStrikeCount = 0;
-    D2Common::Units::ChangeAnimMode(pForge, 2);
+    D2Common::Units::ChangeAnimMode(pForge, OBJECT_MODE_OPENED);
     A4Q3::OperateFuncHellforgeSmash(&tOp);
     CHECK(pBlock->nHammerStrikeCount == 0);
     Unset(pRecord, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
@@ -637,7 +637,7 @@ TEST_CASE("quests: A4Q3 the forge drops four passes of gems and then a rune") {
     // Inactive: nothing; bSetupUpdateFlag alone sets mode Special2 (4).
     pBlock->bSetupUpdateFlag = 1;
     A4Q3::TimerCallbackDropForgeRunes(pQuest, pForge);
-    CHECK(UnitGetMode(pForge) == 4);
+    CHECK(UnitGetMode(pForge) == OBJECT_MODE_SPECIAL1);
     CHECK(tUnits.GroundItemsAdded() == 0);
     // Out-of-table quality: returns before dropping.
     pBlock->bSetupUpdateFlag = 0;

@@ -83,8 +83,8 @@ TEST_CASE("quests: QUESTS CheckNearbyPrisoners finds a dead 0x1b2 in the unit's 
 
     // alive: the class matches but the mode is not Dead (12)
     CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 0);
-    const uint32_t nWas = pPrisoner->eAnimMode.ePlayerMode;
-    pPrisoner->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)MMODE_DEAD;
+    const uint32_t nWas = pPrisoner->eAnimMode.eMonsterMode;
+    pPrisoner->eAnimMode.eMonsterMode = MMODE_DEAD;
     CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 1);
     // no unit in a multiplayer game: the fallback's room is searched
     const eD2HostGameType eType = pGame->nGameType;
@@ -103,7 +103,7 @@ TEST_CASE("quests: QUESTS CheckNearbyPrisoners finds a dead 0x1b2 in the unit's 
         ClassAs tAs(pPrisoner, 0x1b1);
         CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 0);
     }
-    pPrisoner->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)nWas;
+    pPrisoner->eAnimMode.eMonsterMode = nWas;
 }
 
 TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion killers and forces quest superuniques") {
@@ -195,11 +195,11 @@ TEST_CASE("quests: QUESTS DispatchObjectEvent wakes the Spider Forest marker wit
     SpawnScope tSpawn(pGame);
     ScopedUnit tMarker(pGame, t.pRoom, UNIT_OBJECT, 0x83, t.nX, t.nY);
     REQUIRE(tMarker.Get());
-    Units::ChangeAnimMode(tMarker.Get(), 1);
+    Units::ChangeAnimMode(tMarker.Get(), OBJECT_MODE_OPERATING);
 
     Q::DispatchObjectEvent(pGame, tMarker.Get());
     // mode 1 -> 2, then SpawnMonsterAtUnit(pGame, pObject, 0x12d, ...) in Spider Forest
-    CHECK(Mode(tMarker.Get()) == 2);
+    CHECK(Mode(tMarker.Get()) == OBJECT_MODE_OPENED);
     CHECK(tSpawn.AddedOfClass(UNIT_MONSTER, 0x12d) == 1);
 }
 
@@ -219,15 +219,15 @@ TEST_CASE("quests: QUESTS DispatchObjectEvent runs the Act II prisoner and Harro
     D2QuestDataStrc * pRescue = Quest(pGame, QUESTINT_RescueOnMountArreat);
     REQUIRE(pRescue);
     pRescue->pQuestSpecificData.pA5Q2->anBarricadePortalGUID[0] = (int32_t)tPortal.Guid();
-    Units::ChangeAnimMode(tPortal.Get(), 1);
+    Units::ChangeAnimMode(tPortal.Get(), OBJECT_MODE_OPERATING);
     Q::DispatchObjectEvent(pGame, tPortal.Get());
-    CHECK(Mode(tPortal.Get()) == 2);  // a listed portal in Neutral (1) walks (2)
+    CHECK(Mode(tPortal.Get()) == OBJECT_MODE_OPENED);  // a listed portal in Neutral (1) walks (2)
     // with the Rescue quest gone nothing happens
     {
         Hidden tHide(pRescue);
-        Units::ChangeAnimMode(tPortal.Get(), 1);
+        Units::ChangeAnimMode(tPortal.Get(), OBJECT_MODE_OPERATING);
         Q::DispatchObjectEvent(pGame, tPortal.Get());
-        CHECK(Mode(tPortal.Get()) == 1);
+        CHECK(Mode(tPortal.Get()) == OBJECT_MODE_OPERATING);
     }
 
     // Harrogath -> A5Q3::AnyaTimerCallback: Neutral (1) -> Walk (2)
@@ -235,14 +235,14 @@ TEST_CASE("quests: QUESTS DispatchObjectEvent runs the Act II prisoner and Harro
     REQUIRE(tHarro.pRoom);
     ScopedUnit tAnya(pGame, tHarro.pRoom, UNIT_OBJECT, 0xbd, tHarro.nX, tHarro.nY);
     REQUIRE(tAnya.Get());
-    Units::ChangeAnimMode(tAnya.Get(), 1);
+    Units::ChangeAnimMode(tAnya.Get(), OBJECT_MODE_OPERATING);
     Q::DispatchObjectEvent(pGame, tAnya.Get());
-    CHECK(Mode(tAnya.Get()) == 2);
+    CHECK(Mode(tAnya.Get()) == OBJECT_MODE_OPENED);
     {
         Hidden tHide(Quest(pGame, QUESTINT_PrisonOfIce));
-        Units::ChangeAnimMode(tAnya.Get(), 1);
+        Units::ChangeAnimMode(tAnya.Get(), OBJECT_MODE_OPERATING);
         Q::DispatchObjectEvent(pGame, tAnya.Get());
-        CHECK(Mode(tAnya.Get()) == 1);
+        CHECK(Mode(tAnya.Get()) == OBJECT_MODE_OPERATING);
     }
 }
 
@@ -266,10 +266,10 @@ TEST_CASE("quests: QUESTS DispatchObjectEvent does nothing when the object's que
     // each class's quest lookup fails: the object is left as it was and nothing spawns
     static const uint32_t kClasses[] = {0x7a, 0xbd, 0x10c, 0x155, 0x16f, 0x178, 0x1da, 0x1db, 0x1dc};
     for (uint32_t nClass : kClasses) {
-        Units::ChangeAnimMode(tObject.Get(), 1);
+        Units::ChangeAnimMode(tObject.Get(), OBJECT_MODE_OPERATING);
         ClassAs tAs(tObject.Get(), nClass);
         Q::DispatchObjectEvent(pGame, tObject.Get());
-        CHECK(Mode(tObject.Get()) == 1);
+        CHECK(Mode(tObject.Get()) == OBJECT_MODE_OPERATING);
     }
     for (Hidden * p : aHidden) {
         delete p;

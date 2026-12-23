@@ -107,7 +107,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     const std::set<std::pair<int, uint32_t>> aBefore = d2game_units::AllUnits();
     Q::DispatchObjectEvent(pGame, pTree);
     CHECK(pA1Q4->sSub.nCairnAnimState == 3);
-    CHECK(Mode(pTree) == 3);
+    CHECK(Mode(pTree) == OBJECT_MODE_SPECIAL0);
     CHECK(pCain->nStateFlagPrev == 6);
     CHECK(NewUnits(aBefore, UNIT_MONSTER, 0x92).size() == 1);
 
@@ -138,13 +138,13 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     // compares against) goes to 2, other modes stay; nothing spawns.
     UNIT * pMarker = WorldObject(0x83, 4, 8);
     if (pMarker) {
-        Units::ChangeAnimMode(pMarker, 0);
+        Units::ChangeAnimMode(pMarker, OBJECT_MODE_NEUTRAL);
         const size_t nNow = d2game_units::AllUnits().size();
         Q::DispatchObjectEvent(pGame, pMarker);
-        CHECK(Mode(pMarker) == 0);
-        Units::ChangeAnimMode(pMarker, 1);
+        CHECK(Mode(pMarker) == OBJECT_MODE_NEUTRAL);
+        Units::ChangeAnimMode(pMarker, OBJECT_MODE_OPERATING);
         Q::DispatchObjectEvent(pGame, pMarker);
-        CHECK(Mode(pMarker) == 2);
+        CHECK(Mode(pMarker) == OBJECT_MODE_OPENED);
         CHECK(d2game_units::AllUnits().size() == nNow);
     }
 
@@ -153,18 +153,18 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     // re-arms at frame + 0x19 every time.
     UNIT * pPortal = WorldObject(0xbd, 8, 8);
     if (pPortal) {
-        Units::ChangeAnimMode(pPortal, 1);
+        Units::ChangeAnimMode(pPortal, OBJECT_MODE_OPERATING);
         Q::DispatchObjectEvent(pGame, pPortal);
-        CHECK(Mode(pPortal) == 2);
+        CHECK(Mode(pPortal) == OBJECT_MODE_OPENED);
         CHECK(TimerFrame(pPortal, 7) == pGame->dwGameFrame + 0x19);
         pA1Q4->sSub.bCainTristramPortalClosing = 0;
         Q::DispatchObjectEvent(pGame, pPortal);
-        CHECK(Mode(pPortal) == 2);
+        CHECK(Mode(pPortal) == OBJECT_MODE_OPENED);
         pA1Q4->sSub.bCainTristramPortalClosing = 1;
         Q::DispatchObjectEvent(pGame, pPortal);
-        CHECK(Mode(pPortal) == 3);
+        CHECK(Mode(pPortal) == OBJECT_MODE_SPECIAL0);
         Q::DispatchObjectEvent(pGame, pPortal);
-        CHECK(Mode(pPortal) == 4);
+        CHECK(Mode(pPortal) == OBJECT_MODE_SPECIAL1);
     }
 
     // 0x10c, Wirt's body (A1Q4 DropShieldRewards): an active drop with none left does nothing.
@@ -198,7 +198,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
         pA3Q2->nSewerStairsGUID = (int)pStairs->dwId;
         pA3Q2->nSewerStairsUpdateMode = 1;
         Q::DispatchObjectEvent(pGame, pStairs);
-        CHECK(Mode(pStairs) == 1);
+        CHECK(Mode(pStairs) == OBJECT_MODE_OPERATING);
         CHECK(pA3Q2->nSewerStairsUpdateMode == 2);
         CHECK(TimerFrame(pStairs, 1) == (D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(0x16f)->FrameCnt[1] >> 8) + nFrame);
         pA3Q2->nSewerStairsGUID = 0x7ffffff0;
@@ -228,13 +228,13 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
         CHECK(d2game_units::AllUnits().size() == nNow);
         pA5Q5->nSpawnedAncientCount = 0;
         pA5Q5->nResurrectionCount = 0;
-        Units::ChangeAnimMode(pStatue, 0);
+        Units::ChangeAnimMode(pStatue, OBJECT_MODE_NEUTRAL);
         Q::DispatchObjectEvent(pGame, pStatue);
         if (pA5Q5->nSpawnedAncientCount == 1) {
             CHECK(pA5Q5->abAncientSpawned[0] == 1);
             UNIT * pAncient = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pA5Q5->anAncientMonsterGUID[0]);
             REQUIRE(pAncient != nullptr);
-            CHECK(Mode(pStatue) == 4);
+            CHECK(Mode(pStatue) == OBJECT_MODE_SPECIAL1);
             CHECK(pA5Q5->anStatueMode[1] == 4);
             // The Ancients are superuniques of hcIdx 0x2b-0x2d: OnMonsterKilled forces event 8 to an
             // inactive quest for them (docs/quests.md, "Attachment").
@@ -298,9 +298,9 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     // The lookups find nothing when the quest is missing: the object is left as it was.
     if (pPortal) {
         HiddenQuest tHide(pCain);
-        Units::ChangeAnimMode(pPortal, 1);
+        Units::ChangeAnimMode(pPortal, OBJECT_MODE_OPERATING);
         Q::DispatchObjectEvent(pGame, pPortal);
-        CHECK(Mode(pPortal) == 1);
+        CHECK(Mode(pPortal) == OBJECT_MODE_OPERATING);
     }
     // A class with no hook does nothing.
     UNIT * pOther = WorldObject(1, 20, 4);
@@ -334,7 +334,7 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     pA1Q4->sSub.nCairnAnimState = 3;
     pA1Q4->sSub.bCairnStonesObjectSaved = 0;
     Q::InitFuncCainGibbet(&tArg);
-    CHECK(Mode(pObject) == 3);
+    CHECK(Mode(pObject) == OBJECT_MODE_SPECIAL0);
     CHECK(pA1Q4->sSub.bCairnStonesObjectSaved == 1);
     CHECK(pA1Q4->sSub.nCairnStonesObjectGUID == (int)pObject->dwId);
     // InitFuncMalus @00544950 -> A1Q4 UpdateCainNpcAnimState on Tools of the Trade: Malus taken, its
@@ -347,11 +347,11 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     Q::InitFuncMalus(&tArg);
     CHECK(pA1Q3->bMalusTaken == 1);
     CHECK(pA1Q3->nMalusGUID == (int)pObject->dwId);
-    CHECK(Mode(pObject) == 1);
+    CHECK(Mode(pObject) == OBJECT_MODE_OPERATING);
     pTools->bIsNotIntroduction = 0;
     Q::InitFuncMalus(&tArg);
     CHECK(pA1Q3->nMalusMode == 2);
-    CHECK(Mode(pObject) == 2);
+    CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
     // InitFuncTaintedSunAltar @00544910 -> A2Q3 OnViperAmuletInit (not introduced): the GUID and
     // the update mode.
     D2QuestDataStrc * pSun = Quest(pGame, QUESTINT_TheTaintedSun);
@@ -362,17 +362,17 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     Q::InitFuncTaintedSunAltar(&tArg);
     CHECK(pA2Q3->bViperAmuletInitialized);
     CHECK(pA2Q3->nViperAmuletUnitGUID == (int)pObject->dwId);
-    CHECK(Mode(pObject) == 3);
+    CHECK(Mode(pObject) == OBJECT_MODE_SPECIAL0);
     // InitFuncLamEsenTome @00544e30 -> A3Q1 InitObjectMode: mode 2 before the introduction, else the
     // tome mode.
     D2QuestDataStrc * pTome = Quest(pGame, QUESTINT_LamEsensTome);
     pTome->bIsNotIntroduction = 0;
     Q::InitFuncLamEsenTome(&tArg);
-    CHECK(Mode(pObject) == 2);
+    CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
     pTome->bIsNotIntroduction = 1;
     pTome->pQuestSpecificData.pA3Q1->nTomeObjectMode = 1;
     Q::InitFuncLamEsenTome(&tArg);
-    CHECK(Mode(pObject) == 1);
+    CHECK(Mode(pObject) == OBJECT_MODE_OPERATING);
 
     // Without their quest the three inits put the object in mode 2 unless it already is (the
     // fallback compares against Walk, 2).
@@ -382,14 +382,14 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
         HiddenQuest tHideSun(pSun);
         void(__fastcall * aInits[3])(D2ObjectInitFnArg *) = {Q::InitFuncCainGibbet, Q::InitFuncMalus, Q::InitFuncTaintedSunAltar};
         for (int i = 0; i < 3; i++) {
-            Units::ChangeAnimMode(pObject, 1);
+            Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
             aInits[i](&tArg);
-            CHECK(Mode(pObject) == 2);
-            Units::ChangeAnimMode(pObject, 0);
+            CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
+            Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
             aInits[i](&tArg);
-            CHECK(Mode(pObject) == 2);
+            CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
             aInits[i](&tArg);
-            CHECK(Mode(pObject) == 2);
+            CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
         }
     }
 
@@ -452,7 +452,7 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
         D2ObjectsTxt * pTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClass);
         tOperate.sArg.hObject = pChest;
         tOperate.nObjectClassId = nClass;
-        Units::ChangeAnimMode(pChest, 0);
+        Units::ChangeAnimMode(pChest, OBJECT_MODE_NEUTRAL);
         pChest->eUnitFlags |= UNITFLAG_TARGETABLE;
         CHECK(Q::OpenQuestChest(&tOperate) == 1);
         CHECK(Mode(pChest) == (pTxt->Mode[1] ? (uint32_t)OBJECT_MODE_OPERATING : (uint32_t)OBJECT_MODE_OPENED));

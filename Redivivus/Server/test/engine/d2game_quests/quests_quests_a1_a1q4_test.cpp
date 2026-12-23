@@ -451,13 +451,13 @@ TEST_CASE("quests: A1Q4 dropping the last scroll puts the quest back to the ston
     pBlock->sSub.bTreeObjectSaved = 1;
     pBlock->sSub.nTreeObjectGUID = (int32_t)tTree.Guid();
     pBlock->sSub.nStonesUnitGUID = 1;
-    D2Common::Units::ChangeAnimMode(tTree.Get(), 1);
+    D2Common::Units::ChangeAnimMode(tTree.Get(), OBJECT_MODE_OPERATING);
     A1Q4::PlayerDroppedWithQuestItemCallback(pQuest, &tArg);
     CHECK(pBlock->sSub.nRewardRetryCount == 0);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->sSub.nStonesUnitGUID == 0);
-    CHECK(tTree.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tTree.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
     CHECK(Has(pRecord, QUEST_TheSearchForCain, QUESTSTATE_Step0x03));
 
     // CallbackUnknown1 (event 6) without the tree: state 3, prev 1, stones GUID cleared.

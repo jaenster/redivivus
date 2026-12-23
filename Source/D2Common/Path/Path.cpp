@@ -1461,7 +1461,7 @@ void __stdcall PeriodicPathRecalc(UNIT * pUnit) {
       return;
     }
 
-    Units::ChangeAnimMode(pUnit, 2);
+    Units::ChangeAnimMode(pUnit, MMODE_WALK);
 }
 
 // @wasnamed GetDistance - one name on two different functions.
@@ -1576,7 +1576,7 @@ BOOL __stdcall RemoveUnitCollision(UNIT * pUnit, int32_t bForce) {
       case UNIT_PLAYER:
         if (pUnit) {
           eAnimMode = UnitGetMode(pUnit);
-          if (eAnimMode != PMODE_DEAD && eAnimMode != MMODE_DEATH) {
+          if (eAnimMode != PMODE_DEAD && eAnimMode != PMODE_DEATH) {
             goto remove_type_collision;
           }
         }
@@ -1584,7 +1584,7 @@ BOOL __stdcall RemoveUnitCollision(UNIT * pUnit, int32_t bForce) {
       case UNIT_MONSTER:
         if (pUnit) {
           eAnimMode = UnitGetMode(pUnit);
-          if (eAnimMode != PMODE_KICK && eAnimMode != MMODE_DEATH) {
+          if (eAnimMode != MMODE_DEAD && eAnimMode != MMODE_DEATH) {
             goto remove_type_collision;
           }
         }

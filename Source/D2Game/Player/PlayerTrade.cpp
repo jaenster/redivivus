@@ -805,7 +805,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
       if (pOutput->wFlagsAndUpgrade & 1) {
         ::UNIT* pInputItem = pMatchedItems->entry[nOutput].pUnit1;
         D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INVPAGE_None);
-        D2Common::Units::ChangeAnimMode(pInputItem, 4);
+        D2Common::Units::ChangeAnimMode(pInputItem, ITEM_MODE_HAND);
         ::UNIT* pItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pInputItem, nullptr, abRemoveInput[nOutput] == FALSE);
         int nClassId = 0;
         if (pOutput->nType == 0xfe) {
@@ -823,15 +823,15 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
 
         ITEMS::Items::Drop::InitItemBaseStats(pGame, &pItem, nullptr, 0);
         apOutputItems[nOutput] = pItem;
-        D2Common::Units::ChangeAnimMode(pItem, 4);
+        D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INVPAGE_CUBE);
       } else if (pOutput->nType == 0xfe) {
         ::UNIT* pInputItem = pMatchedItems->entry[nOutput].pUnit1;
         D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INVPAGE_None);
-        D2Common::Units::ChangeAnimMode(pInputItem, 4);
+        D2Common::Units::ChangeAnimMode(pInputItem, ITEM_MODE_HAND);
         ::UNIT* pItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pInputItem, nullptr, abRemoveInput[nOutput] == FALSE);
         apOutputItems[nOutput] = pItem;
-        D2Common::Units::ChangeAnimMode(pItem, 4);
+        D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INVPAGE_CUBE);
         if (pOutput->nQuality == QUALITY_TAMPERED) {
           uint16_t wRarePrefix = SKILLS::Items::SelectMagicAffixVersioned(pItem, 1);
@@ -932,7 +932,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
                   ::UNIT* pExtracted = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pSocketed, nullptr, 1);
                   if (pExtracted) {
                     D2Common::ITEMS::Items::SetItemDataPage(pExtracted, INVPAGE_None);
-                    D2Common::Units::ChangeAnimMode(pExtracted, 4);
+                    D2Common::Units::ChangeAnimMode(pExtracted, ITEM_MODE_HAND);
                     apExtractedItems[nExtractedItemCount++] = pExtracted;
                   }
                 }
@@ -1394,7 +1394,7 @@ void __fastcall TradeRestoreInventoryFromBackup(::SGAMEDATA * pGame, ::UNIT * pU
       PlayerSave::PlrSaveDispatchItemLoadByFormat(pGame, pUnit, pTradeRecord->pSaveBuffer, 0x60, 0x2000, 0, (uint32_t*)&pSavePtr);
       iInvPage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       uD2UnitMode t1_c1 = pUnit->eAnimMode;
-      if (!(iInvPage > 0 && t1_c1.ePlayerMode != MMODE_DEATH && t1_c1.ePlayerMode != PMODE_DEAD)) {
+      if (!(iInvPage > 0 && t1_c1.ePlayerMode != PMODE_DEATH && t1_c1.ePlayerMode != PMODE_DEAD)) {
         return;
       }
 
@@ -1530,7 +1530,7 @@ static uint8_t __stdcall sLoopsOverAllItemsAndPutInInventory(::SGAMEDATA * pGame
           ::UNIT* pClonedItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, nullptr, 0);
           if (pClonedItem) {
             sSetStatsOnEar(bHardcore, pItem, pClonedItem);
-            D2Common::Units::ChangeAnimMode(pClonedItem, 4);
+            D2Common::Units::ChangeAnimMode(pClonedItem, ITEM_MODE_HAND);
             D2Common::ITEMS::Items::SetItemDataPage(pClonedItem, INVPAGE_INVENTORY);
             const uint32_t nClonedItemGUID = UnitGetId(pClonedItem);
             if (!ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0x9cf, pGame, pUnit2, nClonedItemGUID, 0, 0, 1, 1, nullptr)) {
@@ -2327,7 +2327,7 @@ void __fastcall PlrTradeAddItemToTrade(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
     ::UNIT* pClonedItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, nullptr, 0);
     const int32_t nClonePosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem);
     const int32_t nClonePosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pItem);
-    D2Common::Units::ChangeAnimMode(pClonedItem, 4);
+    D2Common::Units::ChangeAnimMode(pClonedItem, ITEM_MODE_HAND);
     D2Common::ITEMS::Items::SetItemDataPage(pClonedItem, INVPAGE_TRADEGRID1);
 
     if (!ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0xcad, pGame, pTradePartner, D2Common::Units::GetGUIDInline(pClonedItem), nClonePosX, nClonePosY, 0, 1, nullptr)) {

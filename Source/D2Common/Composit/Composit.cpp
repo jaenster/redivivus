@@ -192,7 +192,7 @@ uint32_t __stdcall ResolveWeaponClass(UNIT * pUnit, int32_t nUnitType, int32_t n
           } else {
             pCharStatsTxt = ITEMS::Items::sgptDataTable->pTxtCharStats + nClassIndex;
           }
-          if (!nMode || nMode == 0x11 || !pEquippedItem || bHasComponent != '\x05' && bHasComponent != '\x06') {
+          if (!nMode || nMode == PMODE_DEAD || !pEquippedItem || bHasComponent != '\x05' && bHasComponent != '\x06') {
             *pnWeaponClassIndex = GetItemTypeIndex(*(int32_t*)pCharStatsTxt->basewclass);
             return *(uint32_t*)pCharStatsTxt->basewclass;
           }
@@ -271,7 +271,7 @@ uint32_t __stdcall ResolveWeaponClass(UNIT * pUnit, int32_t nUnitType, int32_t n
             *pnWeaponClassIndex = GetItemTypeIndex(0x20687468);
             return 0x20687468;
           }
-          if ((!nMode || nMode == 0xc) && !(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+          if ((!nMode || nMode == MMODE_DEAD) && !(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
             *pnWeaponClassIndex = GetItemTypeIndex(0x20687468);
             return 0x20687468;
           }

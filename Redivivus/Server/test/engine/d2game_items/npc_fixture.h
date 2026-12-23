@@ -30,7 +30,7 @@ struct Npc {
     explicit Npc(int32_t nClass, int nDx = 2, int nDy = 0) {
         Where & w = Town();
         if (w.pGame) {
-            pNpc = D2Game::Monsters::Spawn::SpawnMonster(w.pGame, w.pRoom, nClass, w.nX + nDx, w.nY + nDy, 1);
+            pNpc = D2Game::Monsters::Spawn::SpawnMonster(w.pGame, w.pRoom, nClass, w.nX + nDx, w.nY + nDy, MMODE_NEUTRAL);
         }
         // The vendor's stock lives in the game's NPC record, shared by every unit of the class: ask
         // for a restock, as the record's timer does (sunitproxy), so this unit gets a store.

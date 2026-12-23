@@ -62,7 +62,7 @@ TEST_CASE("items4: an obelisk opens for a player with a gem and closes on the se
     REQUIRE(nClass >= 0);
     UNIT * pObelisk = d2game_objects::SpawnObject(tPlayer.pUnit, nClass);
     REQUIRE(pObelisk != nullptr);
-    D2Common::Units::ChangeAnimMode(pObelisk, 0);
+    D2Common::Units::ChangeAnimMode(pObelisk, OBJECT_MODE_NEUTRAL);
     REQUIRE(d2game_items::GiveItem(tPlayer.pUnit, "gcv", 0, 0, true) != nullptr);
     D2ObjectOperateFnArg tArg = OperateArg(tPlayer.pUnit, pObelisk);
     // OperateFuncUseObelisk (0x00582610): mode 0 and a Gem-type item in the pack -> the player
@@ -108,7 +108,7 @@ TEST_CASE("items4: an opened waygate takes the warp in its room or a neighbour, 
     REQUIRE(nClass >= 0);
     UNIT * pGate = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 3, 3);
     REQUIRE(pGate != nullptr);
-    D2Common::Units::ChangeAnimMode(pGate, 2);
+    D2Common::Units::ChangeAnimMode(pGate, OBJECT_MODE_OPENED);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pGate);
     bool bWarp = HasWarp(pRoom);
     ROOM ** ppNear = nullptr;
@@ -126,11 +126,11 @@ TEST_CASE("items4: an opened waygate takes the warp in its room or a neighbour, 
         CHECK(EngineTest::PlayerLevel(tPlayer.pUnit) == LEVEL_ColdPlains);
         // OperateFuncUseStairAlias (0x00582180): a mode of 0 or anything but 2 answers 0; mode 2
         // jumps to OperateFuncUseWaygate.
-        D2Common::Units::ChangeAnimMode(pGate, 0);
+        D2Common::Units::ChangeAnimMode(pGate, OBJECT_MODE_NEUTRAL);
         CHECK(OMode::OperateFuncUseStairAlias(&tArg) == 0);
-        D2Common::Units::ChangeAnimMode(pGate, 1);
+        D2Common::Units::ChangeAnimMode(pGate, OBJECT_MODE_OPERATING);
         CHECK(OMode::OperateFuncUseStairAlias(&tArg) == 0);
-        D2Common::Units::ChangeAnimMode(pGate, 2);
+        D2Common::Units::ChangeAnimMode(pGate, OBJECT_MODE_OPENED);
         CHECK(OMode::OperateFuncUseStairAlias(&tArg) == 1);
         CHECK(EngineTest::PlayerLevel(tPlayer.pUnit) == LEVEL_ColdPlains);
     }

@@ -113,7 +113,7 @@ BOOL __fastcall SrvDoFuncSummonPoisonCreeper(::SGAMEDATA * pGame, ::UNIT * pUnit
     sPetCast.classId = nClassId;
     sPetCast.nFlags = 0;
     sPetCast.nFunctionId = 0;
-    sPetCast.nMode = 8;
+    sPetCast.nMode = MMODE_SKILL1;
     sPetCast.nType = byPetType;
     sPetCast.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->petmax, eSkill, nSkillLvl);
     ::UNIT* pSummon = SkillsServer::CreateSummon(pGame, &sPetCast);
@@ -169,7 +169,7 @@ void __fastcall OnShapeshiftExpire(::UNIT * pUnit, eD2States eState, D2StatListE
       return;
     }
 
-    uint32_t uGfxMode = GetTransformGfx(pUnit, 10);
+    uint32_t uGfxMode = GetTransformGfx(pUnit, PMODE_CAST);
     D2Common::Skills::SetSkillMode(pSkill, uGfxMode);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
@@ -275,7 +275,7 @@ BOOL __fastcall SrvDoFuncWerewolf(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
           D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_modifierlist_level, nSkillLvl, 0);
           pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
           if (pSkill) {
-            D2Common::Skills::SetSkillMode(pSkill, 10);
+            D2Common::Skills::SetSkillMode(pSkill, PMODE_CAST);
           }
 
           return 1;

@@ -1096,11 +1096,11 @@ void __fastcall InitFuncTaintedSunAltar(D2ObjectInitFnArg * pInitArg) {
     }
 
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) != MMODE_WALK)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != OBJECT_MODE_OPENED)) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit, 2);
+    D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
 }
 
 // 1.14d mac: 00215350
@@ -1117,11 +1117,11 @@ void __fastcall InitFuncMalus(D2ObjectInitFnArg * pInitArg) {
     }
 
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) != MMODE_WALK)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != OBJECT_MODE_OPENED)) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit, 2);
+    D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
 }
 
 // 1.14d mac: 002153a6
@@ -1138,11 +1138,11 @@ void __fastcall InitFuncCainGibbet(D2ObjectInitFnArg * pInitArg) {
     }
 
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) != MMODE_WALK)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != OBJECT_MODE_OPENED)) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit, 2);
+    D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
 }
 
 // Quest dispatcher keyed on a unit's monster/object class id. Given pGame and the triggering pUnit, looks up the unit's nClassId and routes to the matching act-quest timer/callback (e.g. Khalim's Will compelling orb 0x16f, Cain/Tower 0xbd by level, Countess 0x173, Hell's Forge 0x178, Anya/Nihlathak act-5 0x1cb-0x1cd, Ancients 0x1da-0x1dc). Walks pGame->pQuestControl->pQuestData list to find the relevant quest record before invoking its handler. No return; pure side-effecting quest progression.
@@ -1170,8 +1170,8 @@ void __fastcall DispatchObjectEvent(::SGAMEDATA * pGame, ::UNIT * pObject) {
         return;
       case 0x83:
         if (pRoom) {
-          if (pObject && UnitGetMode(pObject) == PMODE_NEUTRAL) {
-            D2Common::Units::ChangeAnimMode(pObject, 2);
+          if (pObject && UnitGetMode(pObject) == OBJECT_MODE_OPERATING) {
+            D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
           }
           eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
           switch (eLevelId) {
@@ -1975,7 +1975,7 @@ uint32_t __fastcall CheckSpecialLevelCondition(::SGAMEDATA * pGame, ::UNIT * pUn
     ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pPoint->x, pPoint->y);
     if (pRoom) {
       ::UNIT* pSpawnedMonster;
-      pSpawnedMonster = Monsters::Spawn::SpawnMonster(pGame, pRoom, nMonstatClassId, pPoint->x, pPoint->y, 1);
+      pSpawnedMonster = Monsters::Spawn::SpawnMonster(pGame, pRoom, nMonstatClassId, pPoint->x, pPoint->y, MMODE_NEUTRAL);
       return pSpawnedMonster;
     }
 

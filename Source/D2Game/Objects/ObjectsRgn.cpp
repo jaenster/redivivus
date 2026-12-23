@@ -247,8 +247,8 @@ void __fastcall InitFuncWaypoint(D2ObjectInitFnArg * pInitArg) {
       do {
         if (pSub0x1110->pRoom == pInitArg->pRoom || pInitArg->pRoom && (nCoord = pSub0x1110->sCoords.x , nCoord >= pInitArg->pRoom->tCoords.nBackCornerGameX) && nCoord < pInitArg->pRoom->tCoords.nSizeGameX + pInitArg->pRoom->tCoords.nBackCornerGameX && (nCoord = pSub0x1110->sCoords.y , nCoord >= pInitArg->pRoom->tCoords.nBackCornerGameY && nCoord < pInitArg->pRoom->tCoords.nSizeGameY + pInitArg->pRoom->tCoords.nBackCornerGameY)) {
           pUnit = pInitArg->pObject;
-          if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
-            D2Common::Units::ChangeAnimMode(pUnit, 1);
+          if (!pUnit || UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
             if (!pInitArg->pObject) {
               dwUnitClassId = -1;
             } else {
@@ -273,7 +273,7 @@ void __fastcall InitFuncWaypoint(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
 }
 
 // 1.14d mac: 001f5b85

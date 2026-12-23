@@ -261,7 +261,7 @@ static BOOL sPre0x9DAnd0x9CPacket(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pI
 
     bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0xb7, ".\\INVENTORY\\InvMode.cpp");
     if (bItemFlag) {
-      if (pUnit != pPlayer && !(pItem && UnitGetMode(pItem) == PMODE_NEUTRAL)) {
+      if (pUnit != pPlayer && !(pItem && UnitGetMode(pItem) == ITEM_MODE_INVBODY)) {
         return 0;
       }
 
@@ -271,7 +271,7 @@ static BOOL sPre0x9DAnd0x9CPacket(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pI
     } else {
       bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_RESTORED, 0xc5, ".\\INVENTORY\\InvMode.cpp");
       if (bItemFlag) {
-        if (pUnit != pPlayer && !(pItem && UnitGetMode(pItem) == PMODE_NEUTRAL)) {
+        if (pUnit != pPlayer && !(pItem && UnitGetMode(pItem) == ITEM_MODE_INVBODY)) {
           return 0;
         }
 

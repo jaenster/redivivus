@@ -87,7 +87,7 @@ BOOL __fastcall CreateObject0x235Tentacle4(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       pSpawnRoom = D2Common::Units::UnitGetRoom(pUnit);
       FindSpawnableLocation(pRoom, &ptSpawnPos, 5, 0x400, &pSpawnRoom, 0x12, 100);
       if (pSpawnRoom) {
-        UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x235, ptSpawnPos.x, ptSpawnPos.y, pGame, pSpawnRoom, 1, 1, 0);
+        UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x235, ptSpawnPos.x, ptSpawnPos.y, pGame, pSpawnRoom, 1, OBJECT_MODE_OPERATING, 0);
       }
 
       return 1;

@@ -51,7 +51,7 @@ std::vector<uint8_t> Bytes(const T * p) {
 // SpawnMonster with a plain class code goes through sSpawnMonsterWithCollisionObj and CreateMonster.
 UNIT * Spawn(int32_t nClass) {
     d2game_units::World * w = d2game_units::GetWorld();
-    return D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, nClass, w->nX, w->nY, 1);
+    return D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, nClass, w->nX, w->nY, MMODE_NEUTRAL);
 }
 
 }  // namespace harness_overrides
@@ -197,7 +197,7 @@ TEST_CASE("harness: SpawnRoom falls back to the level's entry room when no room 
     CHECK_FALSE(bPopulated);
     CHECK((int32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pTown) == kRogueEncampment);
     CHECK(D2Common::Collision::DungeonFindRoomGame(pTown, nX, nY) == pTown);
-    UNIT * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pTown, kFallen, nX, nY, 1);
+    UNIT * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pTown, kFallen, nX, nY, MMODE_NEUTRAL);
     CHECK(pMonster != nullptr);
     EngineTest::FreeUnitsExcept(pGame, tBefore);
     // A level with a populated room takes PopulatedRoom's.

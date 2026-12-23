@@ -806,7 +806,7 @@ static uint32_t __stdcall sIsValidTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
     if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
       BOOL bIsDoor;
       bIsDoor = D2Common::Units::IsDoor(pUnit);
-      if (bIsDoor && UnitGetMode(pUnit) == MMODE_DEATH) {
+      if (bIsDoor && UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
         pDistAsUnit = GetDistanceBetween(pUnit, (::UNIT*)pSourceUnit);
         if ((int)pDistAsUnit < (int)ppResults->nBestDistance) {
           ppResults->pBestUnit = pUnit;
@@ -823,7 +823,7 @@ static uint32_t __stdcall sIsValidTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
     int _bHasPassiveState;
     bool bHasPassiveState;
     int32_t pDistAsUnit = AI::GetDistance(pUnit, pOther);
-    if (pDistAsUnit <= pScan->nMaxScanRadius && (pOther ? UnitGetType(pOther) : NUM_UNITTYPE) == UNIT_MONSTER && UnitGetMode(pOther) == PMODE_KICK && FlagBit_D2UnitStrc_eUnitFlags_1(pOther)) {
+    if (pDistAsUnit <= pScan->nMaxScanRadius && (pOther ? UnitGetType(pOther) : NUM_UNITTYPE) == UNIT_MONSTER && UnitGetMode(pOther) == MMODE_DEAD && FlagBit_D2UnitStrc_eUnitFlags_1(pOther)) {
       ::UNIT* pOwner;
       _bHasPassiveState = D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pOther);
       if (!_bHasPassiveState) {

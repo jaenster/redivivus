@@ -104,13 +104,13 @@ TEST_CASE("items4: a finished waypoint goes back to mode 0 and object 0x151 only
     REQUIRE(nWaypoint != 0x151);
     UNIT * pWp = d2game_objects::SpawnObject(tPlayer.pUnit, nWaypoint, 4, 4);
     REQUIRE(pWp != nullptr);
-    D2Common::Units::ChangeAnimMode(pWp, 2);
+    D2Common::Units::ChangeAnimMode(pWp, OBJECT_MODE_OPENED);
     // 0x00585550: class != 0x151 -> ChangeAnimMode(unit, 0).
     OMode::ObjmodeOnWaypointFinish(tPlayer.pGame, pWp);
     CHECK(d2game_objects::ModeOf(pWp) == 0u);
     UNIT * p151 = d2game_objects::SpawnObject(tPlayer.pUnit, 0x151, -4, 4);
     REQUIRE(p151 != nullptr);
-    D2Common::Units::ChangeAnimMode(p151, 2);
+    D2Common::Units::ChangeAnimMode(p151, OBJECT_MODE_OPENED);
     OMode::ObjmodeOnWaypointFinish(tPlayer.pGame, p151);
     CHECK(d2game_objects::ModeOf(p151) == 2u);
 }
@@ -124,14 +124,14 @@ TEST_CASE("items4: the simple activator turns Neutral to Operating and Operating
     REQUIRE(nClass >= 0);
     UNIT * pObj = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 4, 4);
     REQUIRE(pObj != nullptr);
-    D2Common::Units::ChangeAnimMode(pObj, 0);
+    D2Common::Units::ChangeAnimMode(pObj, OBJECT_MODE_NEUTRAL);
     D2ObjectOperateFnArg tArg = OperateArg(tPlayer.pUnit, pObj);
     // 0x005843a0: switch on the mode, always answering 0.
     CHECK(OMode::OperateFuncActivateSimple(&tArg) == 0);
     CHECK(d2game_objects::ModeOf(pObj) == 1u);
     CHECK(OMode::OperateFuncActivateSimple(&tArg) == 0);
     CHECK(d2game_objects::ModeOf(pObj) == 0u);
-    D2Common::Units::ChangeAnimMode(pObj, 2);
+    D2Common::Units::ChangeAnimMode(pObj, OBJECT_MODE_OPENED);
     CHECK(OMode::OperateFuncActivateSimple(&tArg) == 0);
     CHECK(d2game_objects::ModeOf(pObj) == 2u);
 }
@@ -145,7 +145,7 @@ TEST_CASE("items4: the reward spawner drops a Wirt's Leg only from an unopened o
     REQUIRE(nClass >= 0);
     UNIT * pObj = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 4, 4);
     REQUIRE(pObj != nullptr);
-    D2Common::Units::ChangeAnimMode(pObj, 0);
+    D2Common::Units::ChangeAnimMode(pObj, OBJECT_MODE_NEUTRAL);
     D2ObjectOperateFnArg tArg = OperateArg(tPlayer.pUnit, pObj);
     // 0x00583e70: only in mode 0 (Death in the object sense); dwDropItemCode 'leg ', RewardItemToDrop,
     // then mode 1. It always answers 1.
@@ -174,7 +174,7 @@ TEST_CASE("items4: the Arcane Sanctuary portal opens from mode 0 and does nothin
     REQUIRE(nClass >= 0);
     UNIT * pObj = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 4, 4);
     REQUIRE(pObj != nullptr);
-    D2Common::Units::ChangeAnimMode(pObj, 0);
+    D2Common::Units::ChangeAnimMode(pObj, OBJECT_MODE_NEUTRAL);
     D2ObjectOperateFnArg tArg = OperateArg(tPlayer.pUnit, pObj);
     // 0x005846b0: mode 0 -> mode 1 with the open event; otherwise only levels 74 and 54 warp.
     CHECK(OMode::OperateFuncA2Q4ArcaneSanctuaryPortal(&tArg) == 0);
@@ -195,9 +195,9 @@ TEST_CASE("items4: the Hell portal to Act IV refuses a player without The Guardi
     REQUIRE(pObj != nullptr);
     D2ObjectOperateFnArg tArg = OperateArg(tPlayer.pUnit, pObj);
     // 0x00584750: mode 0 answers 0 at once; a new character has neither quest state of The Guardian.
-    D2Common::Units::ChangeAnimMode(pObj, 0);
+    D2Common::Units::ChangeAnimMode(pObj, OBJECT_MODE_NEUTRAL);
     CHECK(OMode::OperateFuncPortalToAct4(&tArg) == 0);
-    D2Common::Units::ChangeAnimMode(pObj, 2);
+    D2Common::Units::ChangeAnimMode(pObj, OBJECT_MODE_OPENED);
     D2BitBufferStrc * pQuests = D2Game::Quests::QUESTS::GetQuestBitBuffer(tPlayer.pGame, tPlayer.pUnit);
     REQUIRE(pQuests != nullptr);
     REQUIRE_FALSE(D2Common::QuestRecord::GetQuestState(pQuests, QUEST_TheGuardian, QUESTSTATE_Completed));

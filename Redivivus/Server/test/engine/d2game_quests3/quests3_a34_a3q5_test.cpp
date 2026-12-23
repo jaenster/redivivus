@@ -96,7 +96,7 @@ TEST_CASE("quests: A3Q5 the orb's second blow makes its guardian launch the orb 
     UNIT * pMist = quests3::AddedOfClass(pGame, tSpawn, UNIT_MISSILE, MISSILE_Orbmist);
     REQUIRE(pMist);
     CHECK((uint32_t)D2Common::Units::Missile::GetTargetX(pMist) == UnitGetId(tTarget.Get()));
-    CHECK(UnitGetMode(tOrb.Get()) == 1);
+    CHECK(UnitGetMode(tOrb.Get()) == OBJECT_MODE_OPERATING);
 }
 
 TEST_CASE("quests: A3Q5 the council kill credits a player in the council member's room") {

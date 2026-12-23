@@ -207,7 +207,7 @@ struct GridSnapshot {
 struct Monster {
     UNIT * pUnit;
     Monster(ROOM * pRoom, int nX, int nY) {
-        pUnit = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, kZombie1, nX, nY, 1);
+        pUnit = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, kZombie1, nX, nY, MMODE_NEUTRAL);
     }
     ~Monster() {
         if (pUnit) {

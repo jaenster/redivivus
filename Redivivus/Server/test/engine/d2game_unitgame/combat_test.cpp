@@ -51,8 +51,8 @@ struct Pair {
     explicit Pair(uint32_t nSeed, int nDistance = 2) {
         World * w = GetWorld();
         ResetSeed(nSeed);
-        pAttacker = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
-        pVictim = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + nDistance, w->nY, 1);
+        pAttacker = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
+        pVictim = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + nDistance, w->nY, MMODE_NEUTRAL);
         if (pVictim) {
             SUnit::SetAlignment(pVictim, kAlignGood, 0);
         }
@@ -515,7 +515,7 @@ TEST_CASE("unitgame: a solo kill gives the victim's experience at an equal level
     ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tP.pUnit);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 3, nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 3, nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     SetStat(pMon, UNITSTAT_level, 1);
     SetStat(pMon, UNITSTAT_experience, 300);
@@ -554,7 +554,7 @@ TEST_CASE("unitgame: a party kill shares 1 + 89/256 per extra member by level") 
         ROOM * pRoom = D2Common::Units::UnitGetRoom(tA.pUnit);
         const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tA.pUnit);
         const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tA.pUnit);
-        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kSkeleton, nX + 2, nY, 1);
+        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kSkeleton, nX + 2, nY, MMODE_NEUTRAL);
         REQUIRE(pMon != nullptr);
         SetStat(pMon, UNITSTAT_level, 1);
         SetStat(pMon, UNITSTAT_experience, 1000);
@@ -578,7 +578,7 @@ TEST_CASE("unitgame: a player's kill awards experience and starts the monster's 
     ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tP.pUnit);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 2, nY + 1, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 2, nY + 1, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     SetStat(pMon, UNITSTAT_level, 1);
     SetStat(pMon, UNITSTAT_experience, 77);

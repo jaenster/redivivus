@@ -68,7 +68,7 @@ TEST_CASE("unitgame: outside town a player gets hit or blocks by the result flag
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xb001);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(p);
 
@@ -113,7 +113,7 @@ TEST_CASE("unitgame: a player's life and mana leech scale by percent, the victim
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xb002);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kZombie, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kZombie, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     D2MonStatsTxt * pTxt = MonStats(kZombie);
     REQUIRE(pTxt != nullptr);

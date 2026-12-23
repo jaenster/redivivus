@@ -320,9 +320,9 @@ void __fastcall JoinRoomSetup(::UNIT * pUnit, ROOM * pRoom, int32_t nX, int32_t 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, 100, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
     gbPlayerInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
-    D2Common::Units::ChangeAnimMode(pUnit, 5);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNNEUTRAL);
     pUnit->eUnitFlags = pUnit->eUnitFlags & ~UNITFLAG_DRAWSHADOW | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
-    if (UnitGetMode(pUnit) == PMODE_DEAD || UnitGetMode(pUnit) == MMODE_DEATH) {
+    if (UnitGetMode(pUnit) == PMODE_DEAD || UnitGetMode(pUnit) == PMODE_DEATH) {
       D2Common::PATH::DynamicPath::RemoveUnitCollision(pUnit, 1);
       D2Common::PATH::DynamicPath::SetUnitCollisionPattern(pUnit, 5);
       D2Common::PATH::DynamicPath::ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x8000);
@@ -423,7 +423,7 @@ static void sResolvePlayerCollision(::UNIT * pUnit) {
     POINT sTilePos;
     UNIT_TYPE eUnitType;
     if (!pUnit) {
-      eAnimMode = MMODE_DEATH;
+      eAnimMode = PMODE_DEATH;
     } else {
       eAnimMode = UnitGetMode(pUnit);
     }
@@ -700,11 +700,11 @@ BOOL __fastcall PlayerMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMess
         return 1;
       case 0x13:
         pUnit->dwLastHitClass = pMessage->nTargetUnitType;
-        UnitMode::ShowElementalHitOverlay(pUnit, 0x13);
+        UnitMode::ShowElementalHitOverlay(pUnit, PMODE_KNOCKBACK);
         if (D2Common::DATATBLS::ItemStats::UnitsIsShapeshifted(pUnit)) {
-          UnitSnd::DispatchModeChangeSound(pUnit, 3, 1);
+          UnitSnd::DispatchModeChangeSound(pUnit, MMODE_GETHIT, 1);
         } else {
-          UnitSnd::DispatchModeChangeSound(pUnit, 0x13, 1);
+          UnitSnd::DispatchModeChangeSound(pUnit, PMODE_KNOCKBACK, 1);
         }
         Path::MoveUnitToPoint(pUnit, (uint16_t)pMessage->nSkillId, (uint16_t)pMessage->nItemId, 1, 0, 0);
         return 1;
@@ -744,7 +744,7 @@ BOOL __fastcall PlayerMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMess
           }
         }
         Path::MoveUnitToPoint(pUnit, (uint16_t)pMessage->nSkillId, (uint16_t)pMessage->nItemId, 0, 0, 0);
-        UnitMode::SetAnimMode(pUnit, MMODE_DEATH);
+        UnitMode::SetAnimMode(pUnit, PMODE_DEATH);
         sHandlePlayerDeath(pUnit);
         GAME::SCmd::ClearPlayerTradeFields(pUnit);
         return 1;
@@ -1182,7 +1182,7 @@ check_range:
         if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER && pTargetUnit->uTypeData.pUnitDataMonster) {
           pTargetUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags |= 1;
         }
-        UnitMode::SetAnimMode(pUnderMouse->hSelected, PMODE_NEUTRAL);
+        UnitMode::SetAnimMode(pUnderMouse->hSelected, MMODE_NEUTRAL);
       }
     }
 
@@ -1313,7 +1313,7 @@ static void sInputContinuePlayerMovement(D2UnderMouseStrc * pMouse) {
       case PMODE_RUN:
         nSkillActionMode = 3;
         break;
-      case MMODE_WALK:
+      case PMODE_WALK:
       case PMODE_TOWNWALK:
         nSkillActionMode = 1;
         break;
@@ -1623,7 +1623,7 @@ BOOL __fastcall IsUnitNotMoving(D2UnderMouseStrc * pUnderMouse) {
         return 1;
       }
       const eD2PlayerAnimMode eMode = UnitGetMode(pPlayer);
-      if (eMode == MMODE_WALK || eMode == PMODE_RUN || eMode == PMODE_TOWNWALK) {
+      if (eMode == PMODE_WALK || eMode == PMODE_RUN || eMode == PMODE_TOWNWALK) {
         return 0;
       }
     }
@@ -1971,7 +1971,7 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
 
     int nResult = CUnit::IsActive(pUnit);
     if (!nResult) {
-      UnitMode::SetAnimMode(pUnit, MMODE_DEATH);
+      UnitMode::SetAnimMode(pUnit, PMODE_DEATH);
     }
 
     ::UNIT* pKillerOrCorpse = GetPlayerUnitUI();

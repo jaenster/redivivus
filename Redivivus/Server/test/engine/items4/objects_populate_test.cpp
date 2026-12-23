@@ -191,7 +191,7 @@ TEST_CASE("items4: InitFuncUnknown1 times a town object and opens one in the fie
     REQUIRE(nClass >= 0);
     UNIT * pTown = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 4, 4);
     REQUIRE(pTown != nullptr);
-    D2Common::Units::ChangeAnimMode(pTown, 0);
+    D2Common::Units::ChangeAnimMode(pTown, OBJECT_MODE_NEUTRAL);
     D2ObjectInitFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.pGame = tPlayer.pGame;
@@ -205,7 +205,7 @@ TEST_CASE("items4: InitFuncUnknown1 times a town object and opens one in the fie
     REQUIRE(tField.Ok());
     UNIT * pField = d2game_objects::SpawnObject(tPlayer.pUnit, nClass, 4, 4);
     REQUIRE(pField != nullptr);
-    D2Common::Units::ChangeAnimMode(pField, 0);
+    D2Common::Units::ChangeAnimMode(pField, OBJECT_MODE_NEUTRAL);
     tArg.pObject = pField;
     tArg.pRoom = D2Common::Units::UnitGetRoom(pField);
     // Elsewhere: mode 2 and timer 0 at frame + 0x19.

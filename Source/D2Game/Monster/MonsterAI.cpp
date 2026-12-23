@@ -229,7 +229,7 @@ static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
     D2SCmdPresetTalkStrc npcInfoPkt;
     D2MonsterAiSubStrc* pAiSub = pAi->pAiSub;
     ::UNIT* pNpc = UNIT::SUnit::GetInteractedNpc(pGame, pPlayer);
-    if (!(!pNpc && pNpcUnit && UnitGetMode(pNpcUnit) != MMODE_DEATH && UnitGetMode(pNpcUnit) != PMODE_KICK)) {
+    if (!(!pNpc && pNpcUnit && UnitGetMode(pNpcUnit) != MMODE_DEATH && UnitGetMode(pNpcUnit) != MMODE_DEAD)) {
       return 0;
     }
 

@@ -175,7 +175,7 @@ TEST_CASE("d2common: player COF names join the class, mode and weapon tokens") {
     Comp::GetCofPathWithTransform(pl, sz, &nWeapon, 0, 0, nullptr, 11);
     CHECK(SameName(sz, "AMTH1SS"));
     // The mode override -1 takes the unit's own mode (walk, 2).
-    pl->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)2;
+    pl->eAnimMode.ePlayerMode = PMODE_WALK;
     Comp::GetCofPathWithTransform(pl, sz, &nWeapon, 0, 1, nullptr, (uint32_t)-1);
     CHECK(SameName(sz, "AMWLHTH"));
     D2cFreeUnit(pl);

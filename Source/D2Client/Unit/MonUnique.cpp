@@ -328,7 +328,7 @@ void __fastcall ApplyModifierBloodRaven(::UNIT * pUnit, int32_t eModifier, int32
     }
 
     D2Common::Skills::AddSkill(pUnit, SKILL_MonTeleport, 1, 1, ".\\UNIT\\MonUnique.cpp", 0x157);
-    D2Common::Skills::SetSkillMode(D2Common::Skills::GetSkillByEnum(pUnit, SKILL_MonTeleport), 4);
+    D2Common::Skills::SetSkillMode(D2Common::Skills::GetSkillByEnum(pUnit, SKILL_MonTeleport), MMODE_ATTACK1);
 }
 
 // Applies a unique/champion monster resistance modifier to a unit (eModifier = the monster modifier/affix id). For mod 0x1c (stone skin) also doubles armorclass. Reads the unit's current fire/light/cold/poison/magic/damage resists and counts how many are already >=100 (maxed); if 2+ are maxed it skips additive mods (prevents over-stacking). mod 8 = +40 cold/fire/light (cold-resistant style), mod 0x1b = +20 to those, mods 9/0x12/0x11/0x17 = +75 single elemental resist, 0x19 = +20 magic resist, 0x1c = +50 damage resist. Does nothing unless bApply is non-zero. Mutates unit stats via SetUnitStat and returns nothing. __fastcall: pUnit in ECX, eModifier in EDX, bApply on the stack.
@@ -679,7 +679,7 @@ void __fastcall MonUniqueDispatchDeathEffect(::UNIT * pUnit, int32_t nUMod, int3
         }
         break;
       case 0x11c:
-        if (UnitGetMode(pUnit) == PMODE_SKILL2) {
+        if (UnitGetMode(pUnit) == MMODE_SEQUENCE) {
           Source::ClientEngine::BossDeathSandMaggotQueen(pUnit);
         }
         break;
@@ -766,7 +766,7 @@ void __fastcall DurielDeathAndSpawn(::UNIT * pUnit, int32_t nUMod, int32_t nUnus
         pUnit->nActionFrame = 0;
         return;
       }
-    } else if (UnitGetMode(pUnit) == PMODE_KICK) {
+    } else if (UnitGetMode(pUnit) == MMODE_DEAD) {
       sNewSeed = D2_SeedRoll(&pUnit->sSeed);
       if (sNewSeed % 100 == 0 && pMonData->nDurielUnk < 100) {
         D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
@@ -835,7 +835,7 @@ void __fastcall ApplyModifierGriswold(::UNIT * pUnit, int32_t nUMod, int32_t bIs
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &bIsChampion, (int*)&nFrameCount);
-    if (!(pUnit && UnitGetMode(pUnit) == PMODE_RUN && bIsChampion == 2)) {
+    if (!(pUnit && UnitGetMode(pUnit) == MMODE_GETHIT && bIsChampion == 2)) {
       return;
     }
 
@@ -845,7 +845,7 @@ void __fastcall ApplyModifierGriswold(::UNIT * pUnit, int32_t nUMod, int32_t bIs
 
 // 1.14d mac: 0011de76
 void __fastcall ApplyModifierTheSmith(::UNIT * pUnit, int32_t nUMod, int32_t bIsChampion) {
-    if (!(bIsChampion && (!pUnit || UnitGetMode(pUnit) != PMODE_RUN))) {
+    if (!(bIsChampion && (!pUnit || UnitGetMode(pUnit) != MMODE_GETHIT))) {
       return;
     }
 
@@ -858,7 +858,7 @@ void __fastcall SpawnBugLightning(::UNIT * pUnit, int32_t nUMod, int32_t nUnused
     int nFrameCount;
     int nCurFrame;
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurFrame, &nFrameCount);
-    if (!((!pUnit || UnitGetMode(pUnit) == PMODE_RUN || UnitGetMode(pUnit) == MMODE_DEATH) && nCurFrame == 2)) {
+    if (!((!pUnit || UnitGetMode(pUnit) == MMODE_GETHIT || UnitGetMode(pUnit) == MMODE_DEATH) && nCurFrame == 2)) {
       return;
     }
 

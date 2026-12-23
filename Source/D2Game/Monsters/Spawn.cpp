@@ -450,14 +450,14 @@ static ::UNIT * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, ROO
     }
     if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nClassId == 0x1b0) {
       _bRescueQuestDone = 0;
-      UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x23b, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), pGame, pRoom, true, 0, _bRescueQuestDone);
+      UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x23b, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), pGame, pRoom, true, OBJECT_MODE_NEUTRAL, _bRescueQuestDone);
       return pMonster;
     }
 
     int32_t nValidatedClassId = D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassId);
     if (nValidatedClassId == 0x1b1) {
       _bRescueQuestDone = 0;
-      UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x23c, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), pGame, pRoom, true, 0, _bRescueQuestDone);
+      UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x23c, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), pGame, pRoom, true, OBJECT_MODE_NEUTRAL, _bRescueQuestDone);
     }
 
     return pMonster;
@@ -623,19 +623,19 @@ static inline int SPAWN_SanitizeClassId(int nClassId) {
               break;
             case 0x1d:
               nClassId = 0x1c5;
-              nMode = 12;
+              nMode = MMODE_DEAD;
               break;
             case 0x1e:
               nClassId = eLevelId == LEVEL_BloodyFoothills ? 0x211 : 0x1ec;
-              nMode = 12;
+              nMode = MMODE_DEAD;
               break;
             case 0x1f:
               nClassId = 0x20a;
-              nMode = 12;
+              nMode = MMODE_DEAD;
               break;
             case 0x20:
               nClassId = 0x1b6;
-              nMode = 12;
+              nMode = MMODE_DEAD;
               break;
             case 0x19:
             case 0x1b:
@@ -663,7 +663,7 @@ static inline int SPAWN_SanitizeClassId(int nClassId) {
             GAME::Event::SetEvent(pGame, pMonster, 7, nEventFrame, 0, 0);
           }
 
-          if (pMonster && nMode == 12) {
+          if (pMonster && nMode == MMODE_DEAD) {
             pMonster->eUnitFlags |= UNITFLAG_ISRESURRECT;
           }
           break;

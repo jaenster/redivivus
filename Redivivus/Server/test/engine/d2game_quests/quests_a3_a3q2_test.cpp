@@ -464,21 +464,21 @@ TEST_CASE("quests: A3Q2 the sewer lever opens the stairs and the inits restore t
     ScopedObject tStairs(tPlayer, 367, 2, 2);
     REQUIRE(tLever.Get() != nullptr);
     REQUIRE(tStairs.Get() != nullptr);
-    D2Common::Units::ChangeAnimMode(tLever.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tLever.Get(), OBJECT_MODE_NEUTRAL);
     D2ObjectOperateFnArg tOp = MakeOperateArg(tPlayer, tLever.Get());
     // Stairs not initialised: the lever does nothing.
     CHECK(A3Q2::OperateFuncPullSewerLever(&tOp) == 0);
-    CHECK(UnitGetMode(tLever.Get()) == 0);
+    CHECK(UnitGetMode(tLever.Get()) == OBJECT_MODE_NEUTRAL);
     // InitFuncSewerStairs: records the stairs; introduced -> the block's mode (0).
     pQuest->bIsNotIntroduction = 1;
     D2ObjectInitFnArg tInit = MakeInitArg(tPlayer, tStairs.Get());
     A3Q2::InitFuncSewerStairs(&tInit);
     CHECK(pBlock->bSewerStairsInitialized == 1);
     CHECK(pBlock->nSewerStairsGUID == (int32_t)UnitGetId(tStairs.Get()));
-    CHECK(UnitGetMode(tStairs.Get()) == 0);
+    CHECK(UnitGetMode(tStairs.Get()) == OBJECT_MODE_NEUTRAL);
     // The lever with the stairs present: lever operating (1), stairs mode 2 recorded.
     CHECK(A3Q2::OperateFuncPullSewerLever(&tOp) == 0);
-    CHECK(UnitGetMode(tLever.Get()) == 1);
+    CHECK(UnitGetMode(tLever.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nSewerStairsUpdateMode == 2);
     // A lever not in neutral mode is ignored.
     pBlock->nSewerStairsUpdateMode = 0;
@@ -488,10 +488,10 @@ TEST_CASE("quests: A3Q2 the sewer lever opens the stairs and the inits restore t
     // UpdateSewerStairsObject: the stairs take the block's mode; a mode other than 2 becomes 2.
     pBlock->nSewerStairsUpdateMode = 1;
     A3Q2::UpdateSewerStairsObject(pQuest, nullptr);
-    CHECK(UnitGetMode(tStairs.Get()) == 1);
+    CHECK(UnitGetMode(tStairs.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nSewerStairsUpdateMode == 2);
     A3Q2::UpdateSewerStairsObject(pQuest, nullptr);
-    CHECK(UnitGetMode(tStairs.Get()) == 2);
+    CHECK(UnitGetMode(tStairs.Get()) == OBJECT_MODE_OPENED);
     // Stairs gone: mode 2 without an object.
     pBlock->nSewerStairsUpdateMode = 0;
     pBlock->nSewerStairsGUID = -5;
@@ -505,18 +505,18 @@ TEST_CASE("quests: A3Q2 the sewer lever opens the stairs and the inits restore t
 
     // Not introduced: the stairs init and the lever init both show mode 2.
     pQuest->bIsNotIntroduction = 0;
-    D2Common::Units::ChangeAnimMode(tStairs.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tStairs.Get(), OBJECT_MODE_NEUTRAL);
     A3Q2::InitFuncSewerStairs(&tInit);
-    CHECK(UnitGetMode(tStairs.Get()) == 2);
-    D2Common::Units::ChangeAnimMode(tLever.Get(), 0);
+    CHECK(UnitGetMode(tStairs.Get()) == OBJECT_MODE_OPENED);
+    D2Common::Units::ChangeAnimMode(tLever.Get(), OBJECT_MODE_NEUTRAL);
     D2ObjectInitFnArg tLeverInit = MakeInitArg(tPlayer, tLever.Get());
     A3Q2::InitFuncSewerLever(&tLeverInit);
-    CHECK(UnitGetMode(tLever.Get()) == 2);
+    CHECK(UnitGetMode(tLever.Get()) == OBJECT_MODE_OPENED);
     // Introduced: the lever init leaves the lever alone.
     pQuest->bIsNotIntroduction = 1;
-    D2Common::Units::ChangeAnimMode(tLever.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tLever.Get(), OBJECT_MODE_NEUTRAL);
     A3Q2::InitFuncSewerLever(&tLeverInit);
-    CHECK(UnitGetMode(tLever.Get()) == 0);
+    CHECK(UnitGetMode(tLever.Get()) == OBJECT_MODE_NEUTRAL);
 }
 
 TEST_CASE("quests: A3Q2 the relic chests drop gold and one relic per player lacking it") {
@@ -539,14 +539,14 @@ TEST_CASE("quests: A3Q2 the relic chests drop gold and one relic per player lack
         CAPTURE(i);
         ScopedObject tChest(tPlayer, aChests[i].nClass, 1 + i, 1);
         REQUIRE(tChest.Get() != nullptr);
-        D2Common::Units::ChangeAnimMode(tChest.Get(), 0);
+        D2Common::Units::ChangeAnimMode(tChest.Get(), OBJECT_MODE_NEUTRAL);
         D2ObjectOperateFnArg tOp = MakeOperateArg(tPlayer, tChest.Get());
         const std::vector<uint32_t> aBefore = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
         CHECK(aChests[i].fpOperate(&tOp) == 0);
         // One player lacks the relic: nKhalimsEyeCount (the need counter) is 1.
         CHECK(pBlock->nKhalimsEyeCount == 1);
         // The chest is opened (not neutral, not targetable any more).
-        CHECK(UnitGetMode(tChest.Get()) != 0);
+        CHECK(UnitGetMode(tChest.Get()) != OBJECT_MODE_NEUTRAL);
         CHECK((tChest.Get()->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
         // 5..9 gold piles (seed % 5 + 5) and the relic, plus whatever the chest TC rolled.
         CHECK(D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM).size() >= aBefore.size() + 6);

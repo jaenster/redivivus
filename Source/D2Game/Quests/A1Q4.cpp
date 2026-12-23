@@ -587,7 +587,7 @@ static void __stdcall DeactivateCairnStones(D2QuestDataStrc * pQuestData) {
       ::UNIT* pUnit;
       pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pQuestSpecific->sSub.nTreeObjectGUID);
       if (pUnit && UnitGetClass(pUnit) == 0x1e) {
-        D2Common::Units::ChangeAnimMode(pUnit, 0);
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_NEUTRAL);
       }
 
       pQuestData->nQuestPacketFlags = '\0';
@@ -980,7 +980,7 @@ void __fastcall CreateTownPortalFromScroolTree(::SGAMEDATA * pGame, ::UNIT * pUn
       }
 
       pQuestSpecificData->sSub.nCairnAnimState = 3;
-      D2Common::Units::ChangeAnimMode(pUnit, 3);
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
       int32_t nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + 3;
       int32_t nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + 3;
       ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -1048,8 +1048,8 @@ BOOL __fastcall OperateFuncOpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
       ::UNIT* pUnit;
       pPlayerData = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       pUnit = pOperation->sArg.hObject;
-      if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
-        D2Common::Units::ChangeAnimMode(pUnit, 1);
+      if (!pUnit || UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
         pGame = pOperation->sArg.pGame;
         GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pPlayerData->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
         if (pA1Q4Data) {
@@ -1259,7 +1259,7 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
 
     D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
     if (pExistingPortal) {
-      D2Common::Units::ChangeAnimMode(pExistingPortal, 6);
+      D2Common::Units::ChangeAnimMode(pExistingPortal, OBJECT_MODE_SPECIAL3);
     }
 
     pA1Q4Data->sSub.bStoneSequenceComplete = 1;
@@ -1558,11 +1558,11 @@ void __fastcall InitFuncInifussTree(D2ObjectInitFnArg * pInitArg) {
     }
 
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) != MMODE_WALK)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != OBJECT_MODE_OPENED)) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit, 2);
+    D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
 }
 
 // A1Q4 — Objects_InitFn13: init callback that attaches the spawned object to the
@@ -1577,11 +1577,11 @@ void __fastcall InitFuncInvisibleObject(D2ObjectInitFnArg * pInitArg) {
     }
 
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) != MMODE_WALK)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != OBJECT_MODE_OPENED)) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit, 2);
+    D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
 }
 
 // A1Q4 — InitCainGibbetObject: anim-init helper for the Cain cage/gibbet
@@ -1724,7 +1724,7 @@ BOOL __fastcall CubeSpecialOutputQuest2(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // shortly in the future for the object. No quest-state logic.
 // 1.14d mac: 0021d78c
 void __fastcall InitFuncCainPortal(D2ObjectInitFnArg * pInitArg) {
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 1);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPERATING);
     GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 7, pInitArg->pGame->dwGameFrame + 0x19, 0, 0);
 }
 
@@ -1732,18 +1732,18 @@ void __fastcall InitFuncCainPortal(D2ObjectInitFnArg * pInitArg) {
 // Open in the Rogue Encampment it counts its updates and past 5 switches the town side to
 // SPECIAL1; elsewhere it follows the Tristram side's closing flag.
 void __fastcall UpdateCainPortalInTown(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) {
-    eD2MonsterAnimMode eUnitAnimMode;
+    eD2ObjectAnimMode eUnitAnimMode;
     if (!pUnit) {
-      eUnitAnimMode = MMODE_DEATH;
+      eUnitAnimMode = OBJECT_MODE_NEUTRAL;
     } else {
       eUnitAnimMode = UnitGetMode(pUnit);
     }
 
     switch (eUnitAnimMode) {
-      case MMODE_NEUTRAL:
-        D2Common::Units::ChangeAnimMode(pUnit, 2);
+      case OBJECT_MODE_OPERATING:
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
         break;
-      case MMODE_WALK:
+      case OBJECT_MODE_OPENED:
         {
           D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
           if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit)) == LEVEL_RogueEncampment) {
@@ -1752,16 +1752,16 @@ void __fastcall UpdateCainPortalInTown(D2QuestDataStrc * pQuestData, ::UNIT * pU
               pA1Q4Data->sSub.bCainTownPortalClosing = 1;
             }
             if (pA1Q4Data->sSub.bCainTownPortalClosing) {
-              D2Common::Units::ChangeAnimMode(pUnit, 3);
+              D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
             }
           } else if (pA1Q4Data->sSub.bCainTristramPortalClosing) {
-            D2Common::Units::ChangeAnimMode(pUnit, 3);
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
           }
 
           break;
         }
-      case MMODE_GETHIT:
-        D2Common::Units::ChangeAnimMode(pUnit, 4);
+      case OBJECT_MODE_SPECIAL0:
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL1);
         break;
     }
 
@@ -1811,7 +1811,7 @@ BOOL __fastcall SpawnCainCage(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return 1;
     }
 
-    ::UNIT* pCageUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, pA1Q4Data->ptCainPos.x, pA1Q4Data->ptCainPos.y, pGame, pSpawnRoom, 1, 1, 0);
+    ::UNIT* pCageUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, pA1Q4Data->ptCainPos.x, pA1Q4Data->ptCainPos.y, pGame, pSpawnRoom, 1, OBJECT_MODE_OPERATING, 0);
     if (pCageUnit) {
       *(uint8_t*)((intptr_t)&pA1Q4Data->sSub.dwCainPortalSpawnFlags + 1) = 1;
       pA1Q4Data->nCainPortalGUID = UnitGetId(pCageUnit);
@@ -1906,7 +1906,7 @@ void __fastcall InitTristramObjects(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    pFoundUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sCairnPos.x, sCairnPos.y, pGame, pCageRoom, 1, 1, 0);
+    pFoundUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sCairnPos.x, sCairnPos.y, pGame, pCageRoom, 1, OBJECT_MODE_OPERATING, 0);
     if (!pFoundUnit) {
       return;
     }
@@ -1996,8 +1996,8 @@ static void __stdcall sActivateCairnStonesAndTree(char bDeferGuardDespawn, char 
     D2QuestDataA1Q4Strc* pA1Q4Sub = pQuestData->pQuestSpecificData.pA1Q4;
     if (pA1Q4Sub->sSub.bCairnStonesObjectSaved == '\x01' && (pTreeUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA1Q4Sub->sSub.nCairnStonesObjectGUID) , pTreeUnit != 0) && UnitGetClass(pTreeUnit) == 0x1a) {
       uD2UnitMode t2_c8 = pTreeUnit->eAnimMode;
-      if (t2_c8.ePlayerMode != PMODE_RUN) {
-        D2Common::Units::ChangeAnimMode(pTreeUnit, 3);
+      if (t2_c8.eObjectMode != OBJECT_MODE_SPECIAL0) {
+        D2Common::Units::ChangeAnimMode(pTreeUnit, OBJECT_MODE_SPECIAL0);
         pA1Q4Sub->sSub.nCairnAnimState = 3;
       }
     } else {
@@ -2006,7 +2006,7 @@ static void __stdcall sActivateCairnStonesAndTree(char bDeferGuardDespawn, char 
     if (pA1Q4Sub->sSub.bTreeObjectSaved == '\x01') {
       pTreeUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA1Q4Sub->sSub.nTreeObjectGUID);
       if (pTreeUnit) {
-        D2Common::Units::ChangeAnimMode(pTreeUnit, 1);
+        D2Common::Units::ChangeAnimMode(pTreeUnit, OBJECT_MODE_OPERATING);
       }
     }
     if (bDeferGuardDespawn != '\0') {

@@ -122,10 +122,10 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
 
     {
         Difficulty tHell(pGame, 2);
-        Modes::PlrModesDeath(pGame, pUnit, 0, nullptr);
+        Modes::PlrModesDeath(pGame, pUnit, PMODE_DEATH, nullptr);
     }
     // Mode 0 (Death) with no life; the client's dead flag (8) is set.
-    CHECK(UnitGetMode(pUnit) == 0);
+    CHECK(UnitGetMode(pUnit) == PMODE_DEATH);
     CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 0);
     // sApplyGoldPenaltyOnDeath: min(level, 20) = 10% of the 1000 gold is lost, the other 900 is
     // dropped on the ground and the inventory gold zeroed; goldlost records the 100.
@@ -137,14 +137,14 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
 
     // The death animation ends: PlrModesHandlePlayerDeath makes the corpse and sets mode 0x11.
     Modes::PlrModesOnModeComplete(pGame, pUnit, 0, 0);
-    CHECK(UnitGetMode(pUnit) == 0x11);
+    CHECK(UnitGetMode(pUnit) == PMODE_DEAD);
     REQUIRE(Inv::GetCorpseCount(pUnit->pInventory) == 1);
     const uint32_t nCorpse = (uint32_t)Inv::RoomCorpseGetGUID(Inv::GetCorpse(pUnit->pInventory));
     UNIT * pCorpse = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nCorpse);
     REQUIRE(pCorpse != nullptr);
     CHECK(pCorpse != pUnit);
     CHECK(UnitGetClass(pCorpse) == 1);
-    CHECK(UnitGetMode(pCorpse) == 0x11);
+    CHECK(UnitGetMode(pCorpse) == PMODE_DEAD);
     CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pCorpse, UNIT_STATE_PLAYERBODY));
     CHECK((pCorpse->eUnitFlagsEx & UNITFLAGEX_ISCORPSE) != 0);
     CHECK((uint32_t)Inv::GetOwnerGUID(pCorpse->pInventory) == UnitGetId(pUnit));
@@ -160,7 +160,7 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
     // 0x41 resurrects in town with full life, mana and stamina.
     char aRestart[1] = {0x41};
     CHECK(D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(pGame, pUnit, aRestart, 1) == 0);
-    CHECK(UnitGetMode(pUnit) != 0x11);
+    CHECK(UnitGetMode(pUnit) != PMODE_DEAD);
     CHECK(Stat(pUnit, UNITSTAT_hitpoints) == StatsEx::GetMaxLifeFromUnit(pUnit));
     CHECK(Stat(pUnit, UNITSTAT_mana) == StatsEx::GetMaxManaFromUnit(pUnit));
 
@@ -307,10 +307,10 @@ TEST_CASE("d2game player: counting living players skips the dead and other level
         CHECK(Player::CountLivingPlayersInLevel(pGame, LEVEL_RogueEncampment) == nTown + 1);
         // Mode 0x11 (Dead) and 0 (Death) are not counted.
         const uint32_t eMode = UnitGetMode(tB.pUnit);
-        D2Common::Units::ChangeAnimMode(tB.pUnit, 0x11);
+        D2Common::Units::ChangeAnimMode(tB.pUnit, PMODE_DEAD);
         CHECK(Player::CountPlayers(pGame) == nAll);
         CHECK(Player::CountLivingPlayersInLevel(pGame, LEVEL_RogueEncampment) == nTown);
-        D2Common::Units::ChangeAnimMode(tB.pUnit, 0);
+        D2Common::Units::ChangeAnimMode(tB.pUnit, PMODE_DEATH);
         CHECK(Player::CountLivingPlayersInLevel(pGame, LEVEL_RogueEncampment) == nTown);
         D2Common::Units::ChangeAnimMode(tB.pUnit, eMode);
     }
@@ -426,8 +426,8 @@ TEST_CASE("d2game player: a player's kill drops the victim's ear and announces t
     SetStat(pUnit, UNITSTAT_gold, 0);
     tKiller.Drain();
     // Mode index 0 with a target is PlrModesDeath with the killer (StartModeID's mode table).
-    Modes::StartModeID(pGame, pUnit, nullptr, 0, UNIT_PLAYER, UnitGetId(tKiller.pUnit), 1);
-    CHECK(UnitGetMode(pUnit) == 0);
+    Modes::StartModeID(pGame, pUnit, nullptr, PMODE_DEATH, UNIT_PLAYER, UnitGetId(tKiller.pUnit), 1);
+    CHECK(UnitGetMode(pUnit) == PMODE_DEATH);
     // DropEarOnPvpDeath: an "ear " item of the victim's level on the ground.
     int nEars = 0;
     for (uint32_t nGuid : UnitGuids(pGame, UNIT_ITEM)) {
@@ -552,7 +552,7 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         REQUIRE(pLast != nullptr);
         POINT tPlace = tAt;
         Player::PlaceCorpse(pGame, pRoom, UnitGetId(pLast), &tPlace);
-        CHECK(UnitGetMode(pLast) == 0x11);
+        CHECK(UnitGetMode(pLast) == PMODE_DEAD);
         CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pLast, UNIT_STATE_PLAYERBODY));
         RemoveGroundItemsExcept(pGame, aItems);
     }
@@ -622,22 +622,22 @@ TEST_CASE("d2game player: a shapeshifted druid's death only ends the shapeshift"
     const int32_t nHp = Stat(pUnit, UNITSTAT_hitpoints);
     REQUIRE(nHp > 0);
     pUnit->eUnitFlagsEx = (decltype(pUnit->eUnitFlagsEx))(pUnit->eUnitFlagsEx | 8);
-    D2Common::Units::ChangeAnimMode(pUnit, 4);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_GETHIT);
     UNIT * pHeld = d2game_items::GroundItem("cap");
     REQUIRE(pHeld != nullptr);
     REQUIRE(d2game_items::PickUp(pUnit, pHeld));
-    Modes::PlrModesDeath(pGame, pUnit, 0, nullptr);
-    CHECK(UnitGetMode(pUnit) == 4);
+    Modes::PlrModesDeath(pGame, pUnit, PMODE_DEATH, nullptr);
+    CHECK(UnitGetMode(pUnit) == PMODE_GETHIT);
     CHECK(Stat(pUnit, UNITSTAT_hitpoints) == nHp);
     // Knock-back completion with an item on the cursor also does nothing.
-    D2Common::Units::ChangeAnimMode(pUnit, 19);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_KNOCKBACK);
     Modes::PlrModesOnModeComplete(pGame, pUnit, 0, 0);
-    CHECK(UnitGetMode(pUnit) == 19);
+    CHECK(UnitGetMode(pUnit) == PMODE_KNOCKBACK);
     Inv::SetCursorItem(pUnit->pInventory, nullptr);
     d2game_items::FreeItem(pHeld);
-    D2Common::Units::ChangeAnimMode(pUnit, 4);
-    Modes::PlrModesDeath(pGame, pUnit, 0, nullptr);
-    CHECK(UnitGetMode(pUnit) == 5);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_GETHIT);
+    Modes::PlrModesDeath(pGame, pUnit, PMODE_DEATH, nullptr);
+    CHECK(UnitGetMode(pUnit) == PMODE_TOWNNEUTRAL);
     CHECK(Stat(pUnit, UNITSTAT_hitpoints) == nHp);
     pUnit->eUnitFlagsEx = (decltype(pUnit->eUnitFlagsEx))(pUnit->eUnitFlagsEx & ~8u);
 }

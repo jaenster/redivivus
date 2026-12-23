@@ -182,7 +182,7 @@ TEST_CASE("quests: A2Q6 the tomb chamber object starts open unless the portal is
         pBlock->bPortalCreated = (uint8_t)aRows[i].bCreated;
         pBlock->bPortalCreatePending = (uint8_t)aRows[i].bPending;
         pBlock->bChamberObjectPresent = 0;
-        D2Common::Units::ChangeAnimMode(tObject.Get(), 1);
+        D2Common::Units::ChangeAnimMode(tObject.Get(), OBJECT_MODE_OPERATING);
         A2Q6::InitFuncTombChamberObject(&tArg);
         CHECK(UnitGetMode(tObject.Get()) == aRows[i].nMode);
         CHECK(pBlock->bChamberObjectPresent == 1);

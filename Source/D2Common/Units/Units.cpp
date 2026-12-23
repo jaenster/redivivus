@@ -1012,7 +1012,7 @@ void __stdcall SetAnimSpeedForMonster(UNIT * pUnit) {
 
           int nVelocityPct = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
           short int nBaseAnimSpeed;
-          if (UnitGetMode(pUnit) == PMODE_SKILL3) {
+          if (UnitGetMode(pUnit) == MMODE_RUN) {
             nBaseAnimSpeed = pMonStatsTxt->wRunAnimSpeed;
           } else {
             nBaseAnimSpeed = pMonStatsTxt->wWalkAnimSpeed;
@@ -1314,7 +1314,7 @@ static int32_t sGetAnimFrameTime(UNIT_TYPE eUnitType, int32_t nClassId, int32_t 
     switch (eUnitType) {
       case UNIT_PLAYER:
         {
-          return nAnimMode != 3 ? 0xd5 : 0x65;
+          return nAnimMode != PMODE_RUN ? 0xd5 : 0x65;
         }
       case UNIT_MONSTER:
         {
@@ -1323,7 +1323,7 @@ static int32_t sGetAnimFrameTime(UNIT_TYPE eUnitType, int32_t nClassId, int32_t 
           } else {
             pMonStatsTxt = ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
           }
-          if (nAnimMode != 0xf) {
+          if (nAnimMode != MMODE_RUN) {
             return (int)pMonStatsTxt->wWalkAnimSpeed;
           }
 
@@ -1462,10 +1462,10 @@ static int __stdcall sIsAnimModeSpeedFixed(UNIT_TYPE eUnitType, int32_t nAnimMod
 static BOOL sIsAnimSpeedSetByCastRate(UNIT_TYPE eUnitType, int32_t nAnimMode, UNIT * pUnit) {
     switch (eUnitType) {
       case UNIT_PLAYER:
-        if (nAnimMode == 10) {
+        if (nAnimMode == PMODE_CAST) {
           return 1;
         }
-        if (nAnimMode == 0x12 && pUnit) {
+        if (nAnimMode == PMODE_SEQUENCE && pUnit) {
           D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
           if (pSkill) {
             D2SkillsTxt* pSkillsTxt = Skills::GetLine(Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0xc48));
@@ -1477,7 +1477,7 @@ static BOOL sIsAnimSpeedSetByCastRate(UNIT_TYPE eUnitType, int32_t nAnimMode, UN
 
         break;
       case UNIT_MONSTER:
-        if (nAnimMode == 7) {
+        if (nAnimMode == MMODE_CAST) {
           return 1;
         }
 
@@ -1628,7 +1628,7 @@ int32_t __stdcall GetEventFrameInfo(UNIT * pUnit, int32_t nFrame) {
           bIsSequence = TRUE;
         }
       case UNIT_MONSTER:
-        if (UnitGetMode(pUnit) == PMODE_SKILL2) {
+        if (UnitGetMode(pUnit) == MMODE_SEQUENCE) {
           break;
         }
         if (bIsSequence) {
@@ -2621,7 +2621,7 @@ BOOL __stdcall IsInMovingMode(UNIT * pUnit) {
       case UNIT_PLAYER:
         {
           nAnimMode = GetAnimOrSeqMode(pUnit);
-          if (nAnimMode >= 2 && (nAnimMode <= 3 || nAnimMode == 6)) {
+          if (nAnimMode >= PMODE_WALK && (nAnimMode <= PMODE_RUN || nAnimMode == PMODE_TOWNWALK)) {
             return 1;
           }
 
@@ -2632,11 +2632,11 @@ BOOL __stdcall IsInMovingMode(UNIT * pUnit) {
           switch (GetAnimModeInline(pUnit)) {
             case MMODE_WALK:
 
-            case PMODE_SKILL3:
+            case MMODE_RUN:
               return 1;
-            case PMODE_ATTACK2:
+            case MMODE_SKILL1:
 
-            case PMODE_BLOCK:
+            case MMODE_SKILL2:
               nLine = DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
             nLine = DATATBLS::MonsterTbls::CheckClassId(nLine);
             return (uint32_t)(nLine == 0x6e);
@@ -3076,7 +3076,7 @@ BOOL __stdcall IsCorpseUseable(UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
-    if (UnitGetMode(pUnit) != PMODE_KICK) {
+    if (UnitGetMode(pUnit) != MMODE_DEAD) {
       return 0;
     }
 
@@ -3827,10 +3827,10 @@ BOOL __stdcall InitAnimMode(UNIT * pUnit) {
     Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0x958);
     switch (eUnitType) {
       case UNIT_PLAYER:
-        if (nAnimMode == 0x3 || nAnimMode == 0x13) {
+        if (nAnimMode == PMODE_RUN || nAnimMode == PMODE_KNOCKBACK) {
           sAddRunVelocityBonus(pUnit, nClassId);
         }
-        if (nAnimMode == 0x12) {
+        if (nAnimMode == PMODE_SEQUENCE) {
           InitSequence(pUnit);
           UpdateAnimSpeed(pUnit, ".\\UNITS\\Units.cpp", 0x967);
           return 1;
@@ -3843,13 +3843,13 @@ BOOL __stdcall InitAnimMode(UNIT * pUnit) {
       case UNIT_MONSTER:
         if (UnitGetType(pUnit) == UNIT_PLAYER && DATATBLS::ItemStats::UnitsIsShapeshifted(pUnit)) {
           switch (nAnimMode) {
-            case 0xd:
-            case 0xf:
+            case MMODE_KNOCKBACK:
+            case MMODE_RUN:
               sAddRunVelocityBonus(pUnit, UnitGetClass(pUnit));
               break;
           }
         }
-        if (nAnimMode == 0xe) {
+        if (nAnimMode == MMODE_SEQUENCE) {
           InitSequence(pUnit);
           UpdateAnimSpeed(pUnit, ".\\UNITS\\Units.cpp", 0x97e);
           return 1;
@@ -3887,12 +3887,12 @@ BOOL __stdcall InitAnimMode(UNIT * pUnit) {
       }
       case UNIT_ITEM:
         switch (nAnimMode) {
-          case 0x3:
+          case ITEM_MODE_GROUND:
             pUnit->nAnimSpeed = 0;
             pUnit->nFrameCount = 0x1100;
             pUnit->nGfxCurrentFrame = 0x1000;
             return 1;
-          case 0x5:
+          case ITEM_MODE_FLIPPY:
             pUnit->nAnimSpeed = 0x100;
             pUnit->nFrameCount = 0x1100;
             return 1;
@@ -3925,7 +3925,7 @@ int32_t __stdcall ChangeAnimMode(UNIT * pUnit, int32_t nMode) {
         InitAnimMode(pUnit);
         return 1;
       }
-      if (UnitGetType(pUnit) != UNIT_MONSTER || UnitGetMode(pUnit) != PMODE_NEUTRAL) {
+      if (UnitGetType(pUnit) != UNIT_MONSTER || UnitGetMode(pUnit) != MMODE_NEUTRAL) {
         Unit::RoomLinkUnitToUpdateList(pUnit);
         pUnit->eUnitFlags |= UNITFLAG_DOUPDATE;
       }

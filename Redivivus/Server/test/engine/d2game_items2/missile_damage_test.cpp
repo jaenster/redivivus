@@ -91,7 +91,7 @@ Shooter MakeShooter() {
     t.pGame = GetWorld()->pGame;
     ROOM * pRoom = EngineTest::PopulatedRoom(t.pGame, LEVEL_ColdPlains, &t.nX, &t.nY);
     if (pRoom) {
-        t.pMonster = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, pRoom, 0, t.nX, t.nY, 1);
+        t.pMonster = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, pRoom, 0, t.nX, t.nY, MMODE_NEUTRAL);
     }
     return t;
 }

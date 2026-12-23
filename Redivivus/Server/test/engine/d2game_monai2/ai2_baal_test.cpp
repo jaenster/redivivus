@@ -98,7 +98,7 @@ TEST_CASE("ai2 baal: the teleport action casts Baal Teleport, without a target i
     // action 0 when no spot is free.
     Baal::ExecuteAction(f.Game(), pBaal, AiOf(pBaal), f.Player(), 14, nullptr);
     const uint32_t e = Mode(pBaal);
-    CHECK((e == 4 || e == MMODE_NEUTRAL));
+    CHECK((e == MMODE_ATTACK1 || e == MMODE_NEUTRAL));
     f.Run(30);
 }
 

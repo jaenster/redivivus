@@ -64,7 +64,7 @@ TEST_CASE("unitgame: animation events are rescheduled from a percent, a frame or
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xf001);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     REQUIRE(pMon->pAnimSeq == nullptr);
     const int32_t nSpeed = pMon->nAnimSpeed;
@@ -114,7 +114,7 @@ TEST_CASE("unitgame: RelocateUnitToRoom moves a monster and an object to the giv
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xf002);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     pMon->eUnitFlagsEx |= UNITFLAGEX_HASBEENDELETED;
     D2Common::Unit::DrlgRoomClearUnitRoomLink(pMon);
@@ -128,7 +128,7 @@ TEST_CASE("unitgame: RelocateUnitToRoom moves a monster and an object to the giv
     CHECK((pMon->eUnitFlagsEx & UNITFLAGEX_HASBEENDELETED) == 0);
 
     // A dead monster comes back as a corpse.
-    UNIT * pDead = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 6, w->nY, 1);
+    UNIT * pDead = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 6, w->nY, MMODE_NEUTRAL);
     REQUIRE(pDead != nullptr);
     D2Game::UNIT::SUnitDmg::KillMonster(w->pGame, pDead, nullptr, 1);
     D2Common::Unit::DrlgRoomClearUnitRoomLink(pDead);
@@ -149,7 +149,7 @@ TEST_CASE("unitgame: RelocateUnit accepts a free spot, flags the teleport and re
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xf003);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     pMon->eUnitFlagsEx &= ~(UNITFLAGEX_TELEPORTED | 0x800);
     CHECK(SUnit::RelocateUnit(w->pGame, pMon, w->pRoom, w->nX + 2, w->nY + 2, 0, 0) == 1);
@@ -226,7 +226,7 @@ TEST_CASE("unitgame: the player and monster table iterator stops at the first un
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0xf004);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     Lookup t;
     t.nGuid = pMon->dwId;

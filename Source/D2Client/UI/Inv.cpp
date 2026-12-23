@@ -6804,7 +6804,7 @@ void __fastcall ItemBuildSetItemTooltip(::UNIT * pUnit) {
     wszItemBuffs[0] = L'\0';
     SkillDesc::AppendItemBuffText(pOwner, pItemToDescribe, wszItemBuffs, 0x200);
     wszSetStateBuffs[0] = L'\0';
-    if (pItemToDescribe && UnitGetMode(pItemToDescribe) == PMODE_NEUTRAL) {
+    if (pItemToDescribe && UnitGetMode(pItemToDescribe) == ITEM_MODE_INVBODY) {
       SkillDesc::AppendSetBonusTextByStateValue(pOwner, pItemToDescribe, wszSetStateBuffs, 0x200);
     }
 
@@ -7390,7 +7390,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
         }
 
         if (pItemStats->bQuest && pItemStats->dwCode != 0x2067656c) {
-          if (!sgInventoryMode && (!pItemToDescribe || UnitGetMode(pItemToDescribe) == MMODE_DEATH)) {
+          if (!sgInventoryMode && (!pItemToDescribe || UnitGetMode(pItemToDescribe) == ITEM_MODE_INVGRID)) {
             if (pItemStats->dwCode == 0x20646b62) {
               D2Lang::Unicode::UNISYS::strcpy(wszWorkBuf, szItemDescription);
               D2Lang::Unicode::UNISYS::strcpy(szItemDescription, D2Lang::StrTable::strtable::GetLocaleString(0x89d));

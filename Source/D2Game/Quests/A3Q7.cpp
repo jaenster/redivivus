@@ -106,7 +106,7 @@ void __fastcall HandleKhalimsWillCompletion(::SGAMEDATA * pGame, ::UNIT * nEvent
     if (pA3Q2Data->bBridgeObjectValid) {
       pQuestData = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA3Q2Data->nBridgeObjectGUID);
       if (pQuestData) {
-        D2Common::Units::ChangeAnimMode(pQuestData, 1);
+        D2Common::Units::ChangeAnimMode(pQuestData, OBJECT_MODE_OPERATING);
       }
     }
     if (!pA3Q2Data->bBridge2Valid) {
@@ -118,7 +118,7 @@ void __fastcall HandleKhalimsWillCompletion(::SGAMEDATA * pGame, ::UNIT * nEvent
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pQuestData, 2);
+    D2Common::Units::ChangeAnimMode(pQuestData, OBJECT_MODE_OPENED);
 }
 
 // A3Q7 / slot QUESTINT_TheGuardian. InitDarkWandererMapAi(pGame, pDrlgMap): stores the passed DRLG map pointer into quest data, then if the tracked "wanderer" monster exists, its map is valid, and the map hasn't been taken yet -> transfers (DRLGPRESET_TakeFileFromDrlgMap) the monster's map-AI DRLG file into quest data and marks bDrlgMapTaken. Binds the Mephisto/Act4-transition actor's generated map into the quest. No quest-state transitions.
@@ -356,7 +356,7 @@ uint8_t __fastcall TimerCallbackSpawnPortals(::SGAMEDATA * pGame, D2QuestDataStr
           ROOM* pSpawnRoom;
           FindSpawnableLocation(pRoom, &ptPortalPos, 3, 0x3f11, &pSpawnRoom, 0xb, 100);
           if (pSpawnRoom) {
-            UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x83, ptPortalPos.x, ptPortalPos.y, pGame, pSpawnRoom, 1, 0, 0);
+            UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x83, ptPortalPos.x, ptPortalPos.y, pGame, pSpawnRoom, 1, OBJECT_MODE_NEUTRAL, 0);
           }
         }
       }

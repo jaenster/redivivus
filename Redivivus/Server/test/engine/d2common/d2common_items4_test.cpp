@@ -693,7 +693,7 @@ TEST_CASE("d2common: equip checks leave out the strength and dexterity of socket
     Stat(pJewel, UNITSTAT_strength, 10);
     Stat(pJewel, UNITSTAT_dexterity, 10);
     Socket(pSword, pJewel);
-    pJewel->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)6;   // itemmodes: socketed
+    pJewel->eAnimMode.eItemMode = ITEM_MODE_ITEMINV;   // itemmodes: socketed
     D2cWear(pPlayer, pSword, INVBODYLOC_RARM);
     SE::AttachStatListToUnit(pPlayer, pSword->pStatsEx, 1);   // worn: the player owns its stats
     REQUIRE(SE::SeverItemGetOwner(pSword, nullptr) == pPlayer);

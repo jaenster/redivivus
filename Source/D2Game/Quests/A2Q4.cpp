@@ -195,7 +195,7 @@ static void __stdcall OnJournalActivate(D2QuestDataA2Q4Strc * pQuestData, D2Ques
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit, 2);
+    D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
     D2Common::Units::RemoveCollisionVector(pUnit);
 }
 
@@ -699,9 +699,9 @@ BOOL __fastcall OperateFuncReadHorazonsJournal(D2ObjectOperateFnArg * pOperation
     ROOM* pAltarRoom;
     D2QuestDataA2Q4Strc* pA2Q4Specific;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
+    if (!pUnit || UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
       D2ObjectsTxt* pTxtObjects;
-      D2Common::Units::ChangeAnimMode(pUnit, 1);
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
       pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       pGame = pOperation->sArg.pGame;
       GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pTxtObjects->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);

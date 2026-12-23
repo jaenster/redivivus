@@ -780,7 +780,7 @@ static D2_FORCEINLINE D2BitBufferStrc * A3Q5_GetQuestRecord(::SGAMEDATA * pGame,
 // Slot from objects.txt bOperateFunction 53.
 // 1.14d mac: 00231721
 BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation) {
-    if (!pOperation->sArg.hObject || UnitGetMode(pOperation->sArg.hObject) == MMODE_DEATH) {
+    if (!pOperation->sArg.hObject || UnitGetMode(pOperation->sArg.hObject) == OBJECT_MODE_NEUTRAL) {
       ::UNIT* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOperation->hPlayer->pInventory);
       if (pWeapon && D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) == 0x20326671) {
         D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheBlackenedTemple);
@@ -797,11 +797,11 @@ BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
 
           ::UNIT* pMonster = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_MONSTER, pA3Q5Data->nCompellingOrbGUID);
           if (pMonster) {
-            Monster::AI::CommandSkillAtPosition(pOperation->sArg.pGame, pMonster, 0, 0, 0);
+            Monster::AI::CommandSkillAtPosition(pOperation->sArg.pGame, pMonster, MMODE_DEATH, 0, 0);
             Monster::AI::BossLaunchOrbAtObject(pOperation->sArg.pGame, pMonster);
           }
 
-          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 1);
+          D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
           D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(!pOperation->sArg.hObject ? -1 : UnitGetClass(pOperation->sArg.hObject));
           ::SGAMEDATA* pGame = pOperation->sArg.pGame;
           GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
@@ -834,7 +834,7 @@ void __fastcall InitFuncMephistoDoor(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
 }
 
 // Objects_InitFn60 (BLACKENED TEMPLE) — object bInitFunction that spawns the Compelling-Orb amulet/guardian. If the in-memory init flag (bOrbSmashed) is set, marks the object updated. If the amulet hasn't been spawned yet (bHasViperAmulet false), spawns monster class 0x16e (the orb/amulet unit) Neutral, flags it, records its GUID, and marks bHasViperAmulet. No quest-record state calls.
@@ -843,7 +843,7 @@ void __fastcall InitFuncCompellingOrb(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheBlackenedTemple);
     D2QuestDataA2Q2Strc* pQuestSpecificData = (D2QuestDataA2Q2Strc*)pQuestData->pQuestSpecificData.pA2Q2;
     if ((char)pQuestSpecificData->field_0x0C != '\0') {
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
     }
     if (pQuestSpecificData->bHasViperAmulet) {
       return;

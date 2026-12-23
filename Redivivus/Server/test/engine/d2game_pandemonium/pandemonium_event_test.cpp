@@ -429,7 +429,7 @@ TEST_CASE("pandemonium engine: the portals belong to nobody, stay when the opene
             REQUIRE(pNear != nullptr);
             CHECK(std::abs(D2Common::Units::GetXPosFromDynamicPathUnit(pNear) - D2Common::Units::GetXPosFromDynamicPathUnit(tOpener.pUnit)) < 25);
             CHECK(std::abs(D2Common::Units::GetYPosFromDynamicPathUnit(pNear) - D2Common::Units::GetYPosFromDynamicPathUnit(tOpener.pUnit)) < 25);
-            CHECK(UnitGetMode(pNear) == 1);
+            CHECK(UnitGetMode(pNear) == OBJECT_MODE_OPERATING);
         }
         // the opener is gone, the pair is not: one in town named after the level, one there named after the town
         UNIT * pNear = Portal(tUnits, LEVEL_Harrogath, nLevel);
@@ -441,7 +441,7 @@ TEST_CASE("pandemonium engine: the portals belong to nobody, stay when the opene
             CHECK(D2Game::Objects::GetUnitGUIDFromUnitTimerArg(p) == -1);
         }
         CHECK((D2Common::Units::GetObjectPortalFlags(pFar) & 3) == 3);
-        CHECK(UnitGetMode(pFar) == 2);
+        CHECK(UnitGetMode(pFar) == OBJECT_MODE_OPENED);
         // a player of no party goes in, comes back, and goes in again
         REQUIRE(SUnit::GetPartyId(tOther.pUnit) == 0xffff);
         const uint32_t nNear = UnitGetId(pNear);

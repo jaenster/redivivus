@@ -433,7 +433,7 @@ static uint32_t __stdcall sIsDoorBlockingUnit(::UNIT * pUnit, ::UNIT * pUnit2) {
     D2CoordUnsignedStrc ptDoorCoord;
     D2CoordUnsignedStrc ptTargetCoord;
     D2CoordUnsignedStrc ptPlayerCoord;
-    if (!(!pUnit2 || UnitGetMode(pUnit2) == MMODE_DEATH)) {
+    if (!(!pUnit2 || UnitGetMode(pUnit2) == OBJECT_MODE_NEUTRAL)) {
       return 0;
     }
 
@@ -469,7 +469,7 @@ static uint32_t __stdcall sIsUnitBehindDoor(::UNIT * pUnit, ::UNIT * pUnit2) {
     POINT ptDoorCoord;
     POINT ptTargetCoord;
     POINT ptPlayerCoord;
-    if (pUnit2 && UnitGetMode(pUnit2) != MMODE_DEATH) {
+    if (pUnit2 && UnitGetMode(pUnit2) != OBJECT_MODE_NEUTRAL) {
       return 0;
     }
 

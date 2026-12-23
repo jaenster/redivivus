@@ -31,7 +31,7 @@ UNIT * SpawnShrine(UNIT * pPlayer, int nCode) {
     D2Common::Units::SetShrineTxtRecordInObjectData(pShrine, ShrineRow(nCode));
     pShrine->uTypeData.pUnitDataObject->nShrineId = (uint8_t)nCode;
     pShrine->uTypeData.pUnitDataObject->nActivatingPlayerGUID = 0;
-    D2Common::Units::ChangeAnimMode(pShrine, 0);
+    D2Common::Units::ChangeAnimMode(pShrine, OBJECT_MODE_NEUTRAL);
     return pShrine;
 }
 
@@ -69,7 +69,7 @@ TEST_CASE("d2game objects: a refill shrine fills life and mana and marks the shr
     CHECK(Stat(tHero.pUnit, UNITSTAT_mana) == StatsEx::GetMaxManaFromUnit(tHero.pUnit));
     // OperateFuncActivateShrine: activating GUID + 1, mode 1 (operating), the update flag.
     CHECK(pShrine->uTypeData.pUnitDataObject->nActivatingPlayerGUID == (int32_t)tHero.pUnit->dwId + 1);
-    CHECK(ModeOf(pShrine) == 1);
+    CHECK(ModeOf(pShrine) == OBJECT_MODE_OPERATING);
     CHECK((pShrine->eUnitFlags & UNITFLAG_DOUPDATE) != 0);
     CHECK(pShrine->pHoverText != nullptr);
     // A used shrine refuses a second activation (the nActivatingPlayerGUID guard).
@@ -312,7 +312,7 @@ TEST_CASE("d2game objects: CanTargetMonster accepts only a hostile living monste
     UnitScope tScope;
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     using D2Game::Objects::ObjectsMode::CanTargetMonster;
     // The checks in order: not itself, a monster, not an ally, alignment 0, alive, mode 0 or 2.
@@ -321,11 +321,11 @@ TEST_CASE("d2game objects: CanTargetMonster accepts only a hostile living monste
     const uint32_t nBase = CanTargetMonster(pMon, p);
     // monstats fallen (row 0): a plain hostile monster, so every check passes.
     CHECK(nBase == 1u);
-    D2Common::Units::ChangeAnimMode(pMon, 4);
+    D2Common::Units::ChangeAnimMode(pMon, MMODE_ATTACK1);
     CHECK(CanTargetMonster(pMon, p) == 0u);
-    D2Common::Units::ChangeAnimMode(pMon, 2);
+    D2Common::Units::ChangeAnimMode(pMon, MMODE_WALK);
     CHECK(CanTargetMonster(pMon, p) == nBase);
-    D2Common::Units::ChangeAnimMode(pMon, 1);
+    D2Common::Units::ChangeAnimMode(pMon, MMODE_NEUTRAL);
     D2Game::UNIT::SUnit::SetAlignment(pMon, 2, 0);
     CHECK(CanTargetMonster(pMon, p) == 0u);
 }
@@ -338,7 +338,7 @@ TEST_CASE("d2game objects: the monster shrine makes the nearest hostile monster 
     UnitScope tScope;
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY + 1, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY + 1, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2Game::Objects::ObjectsMode::CanTargetMonster(pMon, p) == 1u);
     REQUIRE((pMon->uTypeData.pUnitDataMonster->eMonsterType & 1) == 0);

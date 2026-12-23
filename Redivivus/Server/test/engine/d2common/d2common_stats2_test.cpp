@@ -303,7 +303,7 @@ TEST_CASE("d2common: a spawned monster's caps and an expiring list over frames")
     ENGINE_TEST_REQUIRE_DATA();
     World * w = GetWorld();
     REQUIRE(w != nullptr);
-    UNIT * mon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, 0, w->nX, w->nY, 1);
+    UNIT * mon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, 0, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(mon != nullptr);
     const int nMaxHp = SE::GetUnitStat(mon, UNITSTAT_maxhp, 0);
     CHECK(SE::GetMaxLifeFromUnit(mon) == nMaxHp);

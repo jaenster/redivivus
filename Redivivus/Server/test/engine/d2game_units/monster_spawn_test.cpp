@@ -59,7 +59,7 @@ Expected ExpectedStats(int nClass) {
 
 UNIT * Spawn(int nClass, int nDx = 0, int nDy = 0) {
     World * pWorld = GetWorld();
-    return D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, nClass, pWorld->nX + nDx, pWorld->nY + nDy, 1);
+    return D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, nClass, pWorld->nX + nDx, pWorld->nY + nDy, MMODE_NEUTRAL);
 }
 
 }  // namespace

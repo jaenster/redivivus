@@ -121,7 +121,7 @@ TEST_CASE("units: every monumod.txt modifier added to a skeleton lands in its mo
         CAPTURE(nMod);
         UnitScope tScope;
         ResetSeed(0x6000 + nMod);
-        UNIT * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX, pWorld->nY, 1);
+        UNIT * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX, pWorld->nY, MMODE_NEUTRAL);
         REQUIRE(pUnit != nullptr);
         uint8_t * pList = Mon::GetMonUModList(pUnit);
         REQUIRE(pList != nullptr);
@@ -145,7 +145,7 @@ TEST_CASE("units: a promoted monster is unique and rolls its modifiers") {
     World * pWorld = GetWorld();
     UnitScope tScope;
     ResetSeed(0x62);
-    UNIT * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 19, pWorld->nX, pWorld->nY, 1);
+    UNIT * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 19, pWorld->nX, pWorld->nY, MMODE_NEUTRAL);
     REQUIRE(pUnit != nullptr);
     Mon::PromoteToUnique(pWorld->pGame, pUnit);
     CHECK((MonsterType(pUnit) & kTypeUnique) != 0);

@@ -106,7 +106,7 @@ TEST_CASE("skills3: Impregnate marks a hostile monster pregnant and its death sp
     int nY = 0;
     ROOM * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
     REQUIRE(pRoom != nullptr);
-    UNIT * pVictim = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, 0, nX, nY, 1);
+    UNIT * pVictim = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, 0, nX, nY, MMODE_NEUTRAL);
     REQUIRE(pVictim != nullptr);
     Aim(pCaster, pVictim);
     REQUIRE(EMon::SrvDoFuncSetDeathSpawnState(pGame, pCaster, (eD2Skills)kImpregnate, 1) == 1);

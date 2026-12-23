@@ -103,7 +103,7 @@ TEST_CASE("loop4 clients: a moving unit stops being the target of the players an
     ROOM * pRoom = D2Common::Units::UnitGetRoom(tA.pUnit);
     REQUIRE(pRoom != nullptr);
     // A monster beside the players (monstats.txt 0, skeleton1), freed at the end of the case.
-    UNIT * pNpc = D2Game::Monsters::Spawn::SpawnMonster(tA.pGame, pRoom, 0, X(tA.pUnit) + 2, Y(tA.pUnit) + 2, 1);
+    UNIT * pNpc = D2Game::Monsters::Spawn::SpawnMonster(tA.pGame, pRoom, 0, X(tA.pUnit) + 2, Y(tA.pUnit) + 2, MMODE_NEUTRAL);
     REQUIRE(pNpc != nullptr);
     D2Common::Units::SetTargetUnitForDynamicUnit(tA.pUnit, tB.pUnit);
     D2Common::Units::SetTargetUnitForDynamicUnit(pNpc, tB.pUnit);

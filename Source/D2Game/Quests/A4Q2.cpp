@@ -184,7 +184,7 @@ static void __stdcall SpawnDiabloPortal(D2QuestArgStrc * pQuestArgs, D2QuestData
       return;
     }
 
-    pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x236, ptSpawnPos.x, ptSpawnPos.y, pQuestArgs->pGame, pPortalRoom, 1, 1, 0);
+    pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x236, ptSpawnPos.x, ptSpawnPos.y, pQuestArgs->pGame, pPortalRoom, 1, OBJECT_MODE_OPERATING, 0);
     if (!pPortalUnit) {
       return;
     }
@@ -992,8 +992,8 @@ void __fastcall InitFuncSeal(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 002377b9
 BOOL __fastcall OperateFuncDiabloSealActivateKillChaos(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (!pVictim || UnitGetMode(pVictim) == MMODE_DEATH) {
-      D2Common::Units::ChangeAnimMode(pVictim, 1);
+    if (!pVictim || UnitGetMode(pVictim) == OBJECT_MODE_NEUTRAL) {
+      D2Common::Units::ChangeAnimMode(pVictim, OBJECT_MODE_OPERATING);
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
       GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 7) + pGame->dwGameFrame, 0, 0);
@@ -1123,11 +1123,11 @@ void __fastcall InitFuncLastLastPortal(D2ObjectInitFnArg * pInitArg) {
     }
     if (pQuestData->pQuestSpecificData.pA4Q2->nLastPortalObjectMode != 2) {
       pQuestData->pQuestSpecificData.pA4Q2->nLastPortalObjectMode = 2;
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 1);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPERATING);
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
 }
 
 } // namespace D2Game::Quests::QUESTS::A4Q3

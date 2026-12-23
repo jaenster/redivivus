@@ -269,7 +269,7 @@ TEST_CASE("monai: each fighting summon attacks a hostile monster beside its owne
         REQUIRE(t.pfnDo(GetWorld()->pGame, tArena.Player(), (eD2Skills)t.nSkill, 10));
         const POINT tAt = Coords(tArena.Player());
         // monstats.txt row 2, zombie1: a slow melee monster of the Blood Moor.
-        UNIT * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, 2, tAt.x - 3, tAt.y, 1);
+        UNIT * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, 2, tAt.x - 3, tAt.y, MMODE_NEUTRAL);
         REQUIRE(pFoe != nullptr);
         MakeSturdy(pFoe);
         // Units without a parent seed draw theirs from gnSeedCounter (GetTickCount at start): seed
@@ -320,7 +320,7 @@ TEST_CASE("monai: each assassin trap set beside a hostile monster damages it") {
         REQUIRE(tArena.Ok());
         ResetSeed(0x8300 + t.nSkill);
         const POINT tAt = Coords(tArena.Player());
-        UNIT * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tAt.x + 4, tAt.y, 1);
+        UNIT * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tAt.x + 4, tAt.y, MMODE_NEUTRAL);
         REQUIRE(pFoe != nullptr);
         MakeSturdy(pFoe);
         const uint32_t nFoe = pFoe->dwId;

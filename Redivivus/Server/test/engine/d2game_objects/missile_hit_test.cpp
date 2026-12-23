@@ -37,8 +37,8 @@ struct Pair {
 Pair MakePair() {
     World * pWorld = GetWorld();
     Pair t;
-    t.pShooter = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX, pWorld->nY, 1);
-    t.pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX + 2, pWorld->nY, 1);
+    t.pShooter = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX, pWorld->nY, MMODE_NEUTRAL);
+    t.pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX + 2, pWorld->nY, MMODE_NEUTRAL);
     if (t.pTarget) {
         D2Game::UNIT::SUnit::SetAlignment(t.pTarget, 2, 0);
     }
@@ -156,7 +156,7 @@ TEST_CASE("d2game objects: every missile a player owns, forced onto a monster, r
         CAPTURE(nMissile);
         UnitScope tScope;
         ResetSeed(0x7800 + nMissile);
-        UNIT * pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pRoom, 0, nX + 3, nY, 1);
+        UNIT * pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pRoom, 0, nX + 3, nY, MMODE_NEUTRAL);
         if (!pTarget) {
             continue;
         }

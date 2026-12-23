@@ -613,7 +613,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     if (pQuestSpecificData->bBridgeObjectValid) {
       ::UNIT* pBridgeObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pQuestSpecificData->nBridgeObjectGUID);
       if (pBridgeObject) {
-        D2Common::Units::ChangeAnimMode(pBridgeObject, 1);
+        D2Common::Units::ChangeAnimMode(pBridgeObject, OBJECT_MODE_OPERATING);
         const int32_t nObjectClassId = UnitGetClass(pBridgeObject);
         D2ObjectsTxt* pBridgeObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nObjectClassId);
         GAME::Event::SetEvent(pQuestData->pGame, pBridgeObject, 1, pQuestData->pGame->dwGameFrame + (pBridgeObjectTxt->FrameCnt[1] >> 8), 0, 0);
@@ -642,7 +642,7 @@ void __fastcall TimerCallbackMephistoApproach(D2QuestDataStrc * pQuestData, ::UN
     D2QuestDataA3Q6Strc* pA3Q6Data = pQuestData->pQuestSpecificData.pA3Q6;
     if (pA3Q6Data->nMephistoApproachMode == 2) {
       const uint32_t eAnimMode = D2Common::Units::GetAnimModeInline(pUnit);
-      if (eAnimMode == MMODE_WALK) {
+      if (eAnimMode == OBJECT_MODE_OPENED) {
         return;
       }
 
@@ -653,12 +653,12 @@ void __fastcall TimerCallbackMephistoApproach(D2QuestDataStrc * pQuestData, ::UN
 
         const uint32_t nDist = D2Common::Collision::GetDistanceBetweenUnits(pRoomUnit, pUnit);
         if (nDist < 0x12) {
-          if (eAnimMode == MMODE_DEATH) {
+          if (eAnimMode == OBJECT_MODE_NEUTRAL) {
             pA3Q6Data->nMephistoAnimMode = 2;
-            D2Common::Units::ChangeAnimMode(pUnit, MMODE_NEUTRAL);
-          } else if (eAnimMode == MMODE_NEUTRAL) {
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
+          } else if (eAnimMode == OBJECT_MODE_OPERATING) {
             pA3Q6Data->nMephistoAnimMode = 2;
-            D2Common::Units::ChangeAnimMode(pUnit, MMODE_WALK);
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
             D2Common::Units::RemoveCollisionVector(pUnit);
           }
 
@@ -708,7 +708,7 @@ void __fastcall InitFuncHellGatePortal(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheGuardian);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pInitArg->pRoom);
     if (eLevelId == LEVEL_OuterSteppes) {
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
     if (!pQuestData) {

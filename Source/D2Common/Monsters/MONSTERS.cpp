@@ -458,7 +458,7 @@ BOOL __stdcall CheckIfMonsterIsDead(UNIT * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
-    if (!(UnitGetMode(pUnit) == MMODE_DEATH || UnitGetMode(pUnit) == PMODE_KICK)) {
+    if (!(UnitGetMode(pUnit) == MMODE_DEATH || UnitGetMode(pUnit) == MMODE_DEAD)) {
       return 0;
     }
 

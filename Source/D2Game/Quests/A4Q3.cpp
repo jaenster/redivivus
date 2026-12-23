@@ -58,7 +58,7 @@ BOOL __fastcall PlayerNotifyCompletedForge(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 void __fastcall InitFuncHellForge(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_HellsForge);
     if (!pQuestData || pQuestData->bIsNotIntroduction == '\0') {
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 3);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_SPECIAL0);
     } else {
       uint8_t nUpdateFlag;
       D2Common::Units::ChangeAnimMode(pInitArg->pObject, pQuestData->pQuestSpecificData.pA4Q3->nForgeStage);
@@ -204,7 +204,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
               /* HasQuestItem('mss '=0x2073736d, Mephisto's Soulstone): forge idle + player
                          carries soulstone -> place stone on anvil (internal state 2) */ pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x2073736d);
               if (pQuestItem) {
-                D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 1);
+                D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
                 pGame = pOperation->sArg.pGame;
                 GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
                 pA4Q3Data->nForgeStage = 2;
@@ -246,7 +246,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
                       return 0;
                     }
 
-                    D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 3);
+                    D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_SPECIAL0);
                     pA4Q3Data->nForgeStage = 3;
                     RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->hPlayer, 0x20686668);
                     pQuestBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->hPlayer);

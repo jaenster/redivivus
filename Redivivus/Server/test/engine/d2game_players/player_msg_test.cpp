@@ -209,16 +209,16 @@ TEST_CASE("d2game players: 0x53 and 0x54 switch between walk and run") {
     // Only a walking player (mode 2) with stamina starts running (mode 3); only a runner stops.
     CHECK(Send(tPlayer, {0x53}) == kOk);
     CHECK(UnitGetMode(pUnit) == eMode);
-    D2Common::Units::ChangeAnimMode(pUnit, 2);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_WALK);
     CHECK(Send(tPlayer, {0x53}) == kOk);
-    CHECK(UnitGetMode(pUnit) == 3);
+    CHECK(UnitGetMode(pUnit) == PMODE_RUN);
     CHECK(Send(tPlayer, {0x54}) == kOk);
-    CHECK(UnitGetMode(pUnit) == 2);
+    CHECK(UnitGetMode(pUnit) == PMODE_WALK);
     CHECK(Send(tPlayer, {0x54}) == kOk);
-    CHECK(UnitGetMode(pUnit) == 2);
+    CHECK(UnitGetMode(pUnit) == PMODE_WALK);
     StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, 0, 0);
     CHECK(Send(tPlayer, {0x53}) == kOk);
-    CHECK(UnitGetMode(pUnit) == 2);
+    CHECK(UnitGetMode(pUnit) == PMODE_WALK);
     D2Common::Units::ChangeAnimMode(pUnit, eMode);
 }
 

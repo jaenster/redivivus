@@ -425,11 +425,11 @@ void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 0);
       return;
     }
-    if (UnitGetMode(pPentagram) != MMODE_DEATH) {
+    if (UnitGetMode(pPentagram) != OBJECT_MODE_NEUTRAL) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pPentagram, 1);
+    D2Common::Units::ChangeAnimMode(pPentagram, OBJECT_MODE_OPERATING);
     D2ObjectsTxt* pPentagramTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(0x182);
     GAME::Event::SetEvent(pGame, pPentagram, 1, (pPentagramTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
 }

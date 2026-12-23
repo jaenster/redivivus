@@ -281,7 +281,7 @@ TEST_CASE("quests: A2Q6 the staff in the orifice completes The Horadric Staff fo
     CHECK(pTombs->bStaffInserted == 1);
     CHECK(pTombs->bPortalTimerArmed == 1);
     // ChangeAnimMode(pOrifice, 1)
-    CHECK(UnitGetMode(tOrifice.Get()) == 1);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_OPERATING);
 
     // Completed already: the party credit returns before touching the record or items.
     Clear(pB, QUEST_TheHoradricStaff);
@@ -322,7 +322,7 @@ TEST_CASE("quests: A2Q6 the portal timer opens the chamber object and places the
     ScopedUnit tChamber(tPlayer, 0x40, 2, -6);
     ScopedUnit tOrifice(tPlayer, 0x40, 8, 4);
     REQUIRE((tChamber.Get() && tOrifice.Get()));
-    D2Common::Units::ChangeAnimMode(tChamber.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tChamber.Get(), OBJECT_MODE_NEUTRAL);
     pTombs->bChamberObjectPresent = 1;
     pTombs->nChamberObjectGUID = (int)tChamber.Guid();
     pTombs->bOrificeObjectPresent = 1;
@@ -330,13 +330,13 @@ TEST_CASE("quests: A2Q6 the portal timer opens the chamber object and places the
     pTombs->nStateResumeFlag = 0;
     pTombs->bPortalCreated = 0;
     CHECK(A2Q6::TimerCreatePortal(pGame, pQuest) == 1);
-    CHECK(UnitGetMode(tChamber.Get()) == 1);
+    CHECK(UnitGetMode(tChamber.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pTombs->bPortalCreated == 1);
     CHECK(pTombs->bPortalCreatePending == 0);
     CHECK(pTombs->bPortalTimerArmed == 0);
     UNIT * pPortal = AddedOfClass(pGame, tSpawn, UNIT_OBJECT, 100);
     REQUIRE(pPortal);
-    CHECK(UnitGetMode(pPortal) == 1);
+    CHECK(UnitGetMode(pPortal) == OBJECT_MODE_OPERATING);
     POINT tAt;
     POINT tOri;
     D2Common::Units::GetCoords(pPortal, &tAt);
@@ -345,12 +345,12 @@ TEST_CASE("quests: A2Q6 the portal timer opens the chamber object and places the
     CHECK(tAt.y == tOri.y + 3);
 
     // The resume flag puts both in mode 2 instead.
-    D2Common::Units::ChangeAnimMode(tChamber.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tChamber.Get(), OBJECT_MODE_NEUTRAL);
     pTombs->nStateResumeFlag = 1;
     pTombs->bPortalCreatePending = 1;
     const int nPortalsBefore = tSpawn.AddedOfClass(UNIT_OBJECT, 100);
     CHECK(A2Q6::TimerCreatePortal(pGame, pQuest) == 1);
-    CHECK(UnitGetMode(tChamber.Get()) == 2);
+    CHECK(UnitGetMode(tChamber.Get()) == OBJECT_MODE_OPENED);
     CHECK(tSpawn.AddedOfClass(UNIT_OBJECT, 100) == nPortalsBefore + 1);
 }
 

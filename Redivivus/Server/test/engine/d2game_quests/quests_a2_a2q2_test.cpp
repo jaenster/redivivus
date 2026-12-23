@@ -318,7 +318,7 @@ TEST_CASE("quests: A2Q2 the quest chests drop one piece per player who needs it 
         std::vector<uint32_t> aBase = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
         ScopedObject tChest(tPlayer, 0x40);
         REQUIRE(tChest.Get() != nullptr);
-        D2Common::Units::ChangeAnimMode(tChest.Get(), 0);
+        D2Common::Units::ChangeAnimMode(tChest.Get(), OBJECT_MODE_NEUTRAL);
         D2ObjectOperateFnArg tOp;
         memset(&tOp, 0, sizeof(tOp));
         tOp.sArg.pGame = pGame;
@@ -332,7 +332,7 @@ TEST_CASE("quests: A2Q2 the quest chests drop one piece per player who needs it 
         CHECK(CountNewItems(pGame, aBase, c.dwCode) == 1);
         CHECK(CountNewItems(pGame, aBase, kGold) >= 5);
         const std::vector<uint32_t> aAfter = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
-        CHECK(UnitGetMode(tChest.Get()) != 0);
+        CHECK(UnitGetMode(tChest.Get()) != OBJECT_MODE_NEUTRAL);
         CHECK(c.fpOperate(&tOp) == 0);
         CHECK(D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM).size() == aAfter.size());
         D2GamePlayersTest::RemoveGroundItemsExcept(pGame, aBefore);

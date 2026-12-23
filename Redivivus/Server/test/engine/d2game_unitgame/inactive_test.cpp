@@ -65,7 +65,7 @@ TEST_CASE("unitgame: a live monster saved with its room returns with its GUID, p
     REQUIRE(pWorld->eLevel == LEVEL_BloodMoor);
     UnitScope tScope;
     ResetSeed(0x51a1);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 3, pWorld->nY + 2, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 3, pWorld->nY + 2, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     const int nX = X(pMon);
@@ -105,7 +105,7 @@ TEST_CASE("unitgame: a monster away for 7500 frames comes back at full life") {
     World * pWorld = GetWorld();
     UnitScope tScope;
     ResetSeed(0x51a2);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 3, pWorld->nY + 3, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 3, pWorld->nY + 3, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
@@ -127,7 +127,7 @@ TEST_CASE("unitgame: a killed monster is remembered as a corpse and comes back d
     World * pWorld = GetWorld();
     UnitScope tScope;
     ResetSeed(0x51a3);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 4, pWorld->nY + 2, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 4, pWorld->nY + 2, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     const int nX = X(pMon);
@@ -176,7 +176,7 @@ TEST_CASE("unitgame: a monster of a level that saves none is not remembered") {
     REQUIRE(pTown != nullptr);
     UnitScope tScope;
     ResetSeed(0x51a4);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kSkeleton, nX + 3, nY + 3, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kSkeleton, nX + 3, nY + 3, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
@@ -192,7 +192,7 @@ TEST_CASE("unitgame: RemoveInactiveUnitByTypeAndId drops a saved monster before 
     World * pWorld = GetWorld();
     UnitScope tScope;
     ResetSeed(0x51a5);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 2, pWorld->nY + 4, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 2, pWorld->nY + 4, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
@@ -251,7 +251,7 @@ TEST_CASE("unitgame: a chest is restored only while unopened (RestoreVirgins)") 
         const size_t nBefore = InRoom(pRoom, UNIT_OBJECT, kChest).size();
         if (nOpened) {
             // objmode 2, opened (objects.txt Mode2 1 for the chest).
-            D2Common::Units::ChangeAnimMode(pObj, 2);
+            D2Common::Units::ChangeAnimMode(pObj, OBJECT_MODE_OPENED);
         }
         Inactive::SaveOrFreeUnit(pWorld->pGame, pObj);
         Inactive::RoomInit(pWorld->pGame, pRoom);
@@ -299,7 +299,7 @@ TEST_CASE("unitgame: FreeAllInactiveLists forgets every saved unit") {
     World * pWorld = GetWorld();
     UnitScope tScope;
     ResetSeed(0x51c1);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 1, pWorld->nY + 4, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + 1, pWorld->nY + 4, MMODE_NEUTRAL);
     UNIT * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, kCasket, pWorld->nX + 6, pWorld->nY + 6, 0, 0);
     REQUIRE(pMon != nullptr);
     REQUIRE(pObj != nullptr);

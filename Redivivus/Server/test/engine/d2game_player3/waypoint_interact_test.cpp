@@ -37,7 +37,7 @@ UNIT * Waypoint(UNIT * pPlayer, int nDx, int nDy) {
     }
     UNIT * pWp = SpawnObject(pPlayer, nClass, nDx, nDy);
     if (pWp) {
-        D2Common::Units::ChangeAnimMode(pWp, 0);
+        D2Common::Units::ChangeAnimMode(pWp, OBJECT_MODE_NEUTRAL);
     }
     return pWp;
 }

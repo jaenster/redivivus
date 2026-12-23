@@ -1728,7 +1728,7 @@ static void __stdcall sDamageRemoveObjectAtSameCoords(int32_t nClassId, ::UNIT *
         D2Common::Units::GetCoords(pCurObj, &ptUnitPos);
         D2Common::Units::GetCoords(pUnit, &ptObjPos);
         if (ptUnitPos.x == ptObjPos.x && ptUnitPos.y == ptObjPos.y) {
-          D2Common::Units::ChangeAnimMode(pCurObj, 2);
+          D2Common::Units::ChangeAnimMode(pCurObj, OBJECT_MODE_OPENED);
           D2Common::Units::RemoveCollisionVector(pCurObj);
           return;
         }
@@ -1769,7 +1769,7 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttac
           if (!pUnit) {
             return;
           }
-          if (UnitGetMode(pUnit) == MMODE_DEATH) {
+          if (UnitGetMode(pUnit) == PMODE_DEATH) {
             return;
           }
           if (UnitGetMode(pUnit) == PMODE_DEAD) {
@@ -1790,7 +1790,7 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttac
           if (UnitGetMode(pUnit) == MMODE_DEATH) {
             return;
           }
-          if (UnitGetMode(pUnit) == PMODE_KICK) {
+          if (UnitGetMode(pUnit) == MMODE_DEAD) {
             return;
           }
 
@@ -1984,7 +1984,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
           }
 
           D2Common::Skills::SetFlags(pSkill, D2Common::Skills::GetFlags(pSkill) | 4);
-          PLAYER::PlayerModes::StartModeID(pGameIn, pVictim, pSkill, 0xd, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
+          PLAYER::PlayerModes::StartModeID(pGameIn, pVictim, pSkill, PMODE_SKILL1, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
           return;
         }
 
@@ -2000,7 +2000,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
           }
 
           D2Common::Skills::SetFlags(pSkill, D2Common::Skills::GetFlags(pSkill) | 4);
-          PLAYER::PlayerModes::StartModeID(pGameIn, pVictim, pSkill, 0xd, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
+          PLAYER::PlayerModes::StartModeID(pGameIn, pVictim, pSkill, PMODE_SKILL1, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
           return;
         }
 
@@ -2036,28 +2036,28 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
             return;
           }
 
-          PLAYER::PlayerModes::PlrModesMoveToLocation(pGameIn, pVictim, nullptr, 9, 0, 0, 0);
+          PLAYER::PlayerModes::PlrModesMoveToLocation(pGameIn, pVictim, nullptr, PMODE_BLOCK, 0, 0, 0);
           D2Common::Stats::StatsEx::SetUnitStat(pVictim, UNITSTAT_lastblockframe, pGameIn->dwGameFrame, 0);
           return;
         }
 
         if (wFlags & 2) {
-          if (!pVictim || UnitGetMode(pVictim) == MMODE_DEATH || UnitGetMode(pVictim) == PMODE_DEAD) {
+          if (!pVictim || UnitGetMode(pVictim) == PMODE_DEATH || UnitGetMode(pVictim) == PMODE_DEAD) {
             return;
           }
 
-          PLAYER::PlayerModes::StartModeID(pGameIn, pVictim, nullptr, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
+          PLAYER::PlayerModes::StartModeID(pGameIn, pVictim, nullptr, PMODE_DEATH, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
           return;
         }
 
         if (wFlags & 8) {
-          PLAYER::PlayerModes::StartModeID(pGameIn, pVictim, nullptr, 0x13, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
+          PLAYER::PlayerModes::StartModeID(pGameIn, pVictim, nullptr, PMODE_KNOCKBACK, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
           return;
         }
 
         if (wFlags & 4) {
           if (D2Common::Stats::StatsEx::GetStatsByState(pVictim, UNIT_STATE_STUNNED) || !DamageShouldSkipHitRecovery(pVictim, pDamage, pDamage->dwHitClass)) {
-            PLAYER::PlayerModes::PlrModesMoveToLocation(pGameIn, pVictim, nullptr, 4, pDamage->dwDmgTotal, 0, 0);
+            PLAYER::PlayerModes::PlrModesMoveToLocation(pGameIn, pVictim, nullptr, PMODE_GETHIT, pDamage->dwDmgTotal, 0, 0);
             return;
           }
         } else if (!(wFlags & 0x4000)) {
@@ -2277,7 +2277,7 @@ void __fastcall DamageProcessCombatQueueEntry(::SGAMEDATA * pGame, ::UNIT * pUni
         if (eEntryAttackerType != UNIT_OBJECT) {
           switch (eEntryAttackerType) {
           case UNIT_PLAYER:
-            if (UnitGetMode(pUnit) == MMODE_DEATH) {
+            if (UnitGetMode(pUnit) == PMODE_DEATH) {
               return;
             }
             break;
@@ -2306,7 +2306,7 @@ void __fastcall DamageProcessCombatQueueEntry(::SGAMEDATA * pGame, ::UNIT * pUni
         if (eEntryAttackerType != UNIT_OBJECT) {
           switch (eEntryAttackerType) {
           case UNIT_PLAYER:
-            if (UnitGetMode(pUnit) == MMODE_DEATH) {
+            if (UnitGetMode(pUnit) == PMODE_DEATH) {
               return;
             }
             break;
@@ -2771,7 +2771,7 @@ uint32_t __fastcall DamageCheckBlockAndEvasion(::SGAMEDATA * pGame, ::UNIT * pUn
     if (pDefUnit && UnitGetType(pDefUnit) == UNIT_PLAYER) {
       BOOL bIsMoving;
       bIsMoving = D2Common::Units::IsInMovingMode(pDefUnit);
-      if (bIsMoving && UnitGetMode(pDefUnit) != MMODE_WALK) {
+      if (bIsMoving && UnitGetMode(pDefUnit) != PMODE_WALK) {
         nBlockRate /= 3;
       }
     }

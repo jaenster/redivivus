@@ -205,7 +205,7 @@ TEST_CASE("unitgame: the targeted export names a monster through its monstats.tx
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0x5e01);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     uint32_t aTypes[1] = {UNIT_MONSTER};
     uint32_t aGuids[1] = {pMon->dwId};
@@ -225,7 +225,7 @@ TEST_CASE("unitgame: GetUnitList counts the units of one type per class and name
     UnitScope tScope;
     ResetSeed(0x5e02);
     for (int i = 0; i < 3; i++) {
-        REQUIRE(D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 2 * i, w->nY, 1) != nullptr);
+        REQUIRE(D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 2 * i, w->nY, MMODE_NEUTRAL) != nullptr);
     }
     const std::vector<UNIT *> aMonsters = UnitsOfType(UNIT_MONSTER);
     D2Game_Line0x13af tRoot;

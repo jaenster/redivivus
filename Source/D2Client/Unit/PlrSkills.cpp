@@ -41,9 +41,9 @@ static BOOL sStatesIsUnitTransformable(::UNIT * pUnit) {
 
     switch (eUnitType) {
       case UNIT_PLAYER:
-        return (!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == PMODE_SEQUENCE;
+        return (!pUnit ? PMODE_DEATH : UnitGetMode(pUnit)) == PMODE_SEQUENCE;
       case UNIT_MONSTER:
-        return (!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == PMODE_SKILL2;
+        return (!pUnit ? MMODE_DEATH : UnitGetMode(pUnit)) == MMODE_SEQUENCE;
       default:
         return 0;
     }
@@ -274,12 +274,12 @@ void __fastcall SetFuncChangeClass(::UNIT * pUnit, eD2States eState) {
     }
 
     int nMonClassId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_shortparam1, 0);
-    eD2PlayerAnimMode ePrevAnimMode = UnitGetMode(pUnit);
+    eD2MonsterAnimMode ePrevAnimMode = UnitGetMode(pUnit);
     Monster::TransformToClassId(pUnit, nMonClassId);
-    if (ePrevAnimMode == PMODE_ATTACK2) {
-      UnitMode::SetAnimMode(pUnit, PMODE_ATTACK2);
+    if (ePrevAnimMode == MMODE_SKILL1) {
+      UnitMode::SetAnimMode(pUnit, MMODE_SKILL1);
     } else {
-      UnitMode::SetAnimMode(pUnit, PMODE_NEUTRAL);
+      UnitMode::SetAnimMode(pUnit, MMODE_NEUTRAL);
     }
     if (nMonClassId == 0x21f) {
       D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
@@ -710,7 +710,7 @@ void __fastcall SetFuncShapeshift(::UNIT * pUnit, eD2States eState) {
 
 // 1.14d mac: 00125a52
 void __fastcall SetFuncRevive(::UNIT * pUnit, eD2States eState) {
-    UnitMode::SetAnimMode(pUnit, PMODE_NEUTRAL);
+    UnitMode::SetAnimMode(pUnit, MMODE_NEUTRAL);
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_ISREVIVE;
     }
@@ -989,7 +989,7 @@ void __fastcall StatesSetStateOnUnit(::UNIT * pUnit, eD2States eState) {
     if (!pStatesTxt) {
       return;
     }
-    if (pStatesTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7] && (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == PMODE_KICK || UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_DEAD)) {
+    if (pStatesTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7] && (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == MMODE_DEAD || UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_DEAD)) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
       return;
     }
@@ -1162,7 +1162,7 @@ void __fastcall StatesDispatchSetFunc(::UNIT * pUnit, eD2States eState) {
 }; D2_STATIC_GUARD(STATESSETFUNC, "D2Client::UNIT::PlrSkills::StatesDispatchSetFunc::STATESSETFUNC");
 
     D2StatesTxt* pStatesTxt = pUnit && (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nStates ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-    if (!(pStatesTxt && (!(pStatesTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) || (UnitGetType(pUnit) != UNIT_MONSTER || UnitGetMode(pUnit) != PMODE_KICK) && (UnitGetType(pUnit) != UNIT_PLAYER || UnitGetMode(pUnit) != PMODE_DEAD)))) {
+    if (!(pStatesTxt && (!(pStatesTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) || (UnitGetType(pUnit) != UNIT_MONSTER || UnitGetMode(pUnit) != MMODE_DEAD) && (UnitGetType(pUnit) != UNIT_PLAYER || UnitGetMode(pUnit) != PMODE_DEAD)))) {
       return;
     }
     if (pStatesTxt->setfunc >= 0 && pStatesTxt->setfunc < 0x1f && STATESSETFUNC[pStatesTxt->setfunc]) {

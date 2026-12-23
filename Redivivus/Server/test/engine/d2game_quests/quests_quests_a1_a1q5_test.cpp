@@ -55,24 +55,24 @@ TEST_CASE("quests: A1Q5 reading the tower tome starts the quest") {
     ScopedUnit tTome(tPlayer, kTowerTome);
     REQUIRE(tTome.Get() != nullptr);
     // InitFuncTowerTome (on spawn): a live quest leaves the tome neutral; a closed one: mode 3.
-    CHECK(tTome.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
     pQuest->bIsNotIntroduction = 0;
     D2ObjectInitFnArg tInit = InitArg(tPlayer.pGame, tTome.Get());
     A1Q5::InitFuncTowerTome(&tInit);
-    CHECK(tTome.Get()->eAnimMode.eObjectMode == 3);
+    CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_SPECIAL0);
     // Unknown1 does the same for a closed quest, nothing for a live one.
-    D2Common::Units::ChangeAnimMode(tTome.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tTome.Get(), OBJECT_MODE_NEUTRAL);
     A1Q5::Unknown1(pQuest, &tInit);
-    CHECK(tTome.Get()->eAnimMode.eObjectMode == 3);
+    CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_SPECIAL0);
     pQuest->bIsNotIntroduction = 1;
-    D2Common::Units::ChangeAnimMode(tTome.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tTome.Get(), OBJECT_MODE_NEUTRAL);
     A1Q5::Unknown1(pQuest, &tInit);
-    CHECK(tTome.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
 
     // OperateFuncReadTowerTome: a neutral tome opens (mode 1); state 0 -> 2; prev 0 -> the tome read.
     D2ObjectOperateFnArg tOp = OperateArg(tPlayer.pGame, tTome.Get(), tPlayer.pUnit);
     CHECK(A1Q5::OperateFuncReadTowerTome(&tOp) == 0);
-    CHECK(tTome.Get()->eAnimMode.eObjectMode == 1);
+    CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_OPERATING);
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pBlock->bTalkedToNPC == 1);
     // Past state 1 it does not move the state again.

@@ -693,7 +693,7 @@ void __fastcall FacePlayer(::UNIT * pUnit) {
       exit(-1);
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit, 1);
+    D2Common::Units::ChangeAnimMode(pUnit, MMODE_NEUTRAL);
     UNIT_TYPE eUnitType = UnitGetType(pPlayer);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetY = pPlayer->pPath.pStaticPath->nPosY;
@@ -772,7 +772,7 @@ BOOL __fastcall PlayerCanBeInterrupted(::UNIT * pUnit, D2SkillStrc * pSkill) {
     }
 
     switch (UnitGetMode(pUnit)) {
-      case MMODE_DEATH:
+      case PMODE_DEATH:
 
       case PMODE_GETHIT:
 
@@ -927,12 +927,12 @@ int __fastcall IsActive(::UNIT * pUnit) {
     eD2PlayerAnimMode nAnimMode = UnitGetMode(pUnit);
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
-        if (nAnimMode == MMODE_DEATH || nAnimMode == PMODE_DEAD) {
+        if (nAnimMode == PMODE_DEATH || nAnimMode == PMODE_DEAD) {
           return 1;
         }
         break;
       case UNIT_MONSTER:
-        if (nAnimMode == MMODE_DEATH || nAnimMode == PMODE_KICK) {
+        if (nAnimMode == MMODE_DEATH || nAnimMode == MMODE_DEAD) {
           return 1;
         }
         break;
@@ -960,16 +960,16 @@ int32_t __fastcall IsAlive(::UNIT * pUnit) {
 
       break;
       case UNIT_ITEM:
-        return (uint32_t)(nAnimMode == OBJECT_MODE_SPECIAL0);
+        return (uint32_t)(nAnimMode == ITEM_MODE_GROUND);
       case UNIT_MONSTER:
         _bIsUnflatDead = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), unflatDead);
-      if (!_bIsUnflatDead && nAnimMode == 0xc) {
+      if (!_bIsUnflatDead && nAnimMode == MMODE_DEAD) {
         return 1;
       }
 
       break;
       case UNIT_PLAYER:
-        if (nAnimMode == 0x11) {
+        if (nAnimMode == PMODE_DEAD) {
           return 1;
         }
       break;
@@ -1427,7 +1427,7 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
           switch (D2Common::Units::GetAnimMode(pServerUnit)) {
-            case MMODE_WALK:
+            case PMODE_WALK:
             case PMODE_TOWNWALK:
               switch (eMode) {
                 case PMODE_NEUTRAL:
@@ -1435,7 +1435,7 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
                   if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
                     D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNWALK);
                   } else {
-                    D2Common::Units::ChangeAnimMode(pUnit, MMODE_WALK);
+                    D2Common::Units::ChangeAnimMode(pUnit, PMODE_WALK);
                   }
                   break;
               }
@@ -1452,7 +1452,7 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
             case PMODE_NEUTRAL:
             case PMODE_TOWNNEUTRAL:
               switch (eMode) {
-                case MMODE_WALK:
+                case PMODE_WALK:
                 case PMODE_RUN:
                 case PMODE_TOWNWALK:
                   if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
@@ -1492,25 +1492,25 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
           break;
         case UNIT_MONSTER:
           switch (eServerMode) {
-            case 1:
+            case MMODE_NEUTRAL:
               switch (eMode) {
-                case 2:
-                case 15:
-                  D2Common::Units::ChangeAnimMode(pUnit, (eD2PlayerAnimMode)1);
+                case MMODE_WALK:
+                case MMODE_RUN:
+                  D2Common::Units::ChangeAnimMode(pUnit, MMODE_NEUTRAL);
                   break;
               }
               break;
-            case 2:
+            case MMODE_WALK:
               switch (eMode) {
-                case 1:
-                  D2Common::Units::ChangeAnimMode(pUnit, (eD2PlayerAnimMode)2);
+                case MMODE_NEUTRAL:
+                  D2Common::Units::ChangeAnimMode(pUnit, MMODE_WALK);
                   break;
               }
               break;
-            case 15:
+            case MMODE_RUN:
               switch (eMode) {
-                case 1:
-                  D2Common::Units::ChangeAnimMode(pUnit, (eD2PlayerAnimMode)15);
+                case MMODE_NEUTRAL:
+                  D2Common::Units::ChangeAnimMode(pUnit, MMODE_RUN);
                   break;
               }
               break;
@@ -1600,7 +1600,7 @@ void __fastcall TeleportUnitToPosition(::UNIT * pUnit, int32_t nX, int32_t nY, i
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
           {
-            if (eUnitAnimMode == MMODE_DEATH) {
+            if (eUnitAnimMode == PMODE_DEATH) {
               return;
             }
             if (eUnitAnimMode == PMODE_DEAD) {
@@ -1614,7 +1614,7 @@ void __fastcall TeleportUnitToPosition(::UNIT * pUnit, int32_t nX, int32_t nY, i
             if (eUnitAnimMode == MMODE_DEATH) {
               return;
             }
-            if (eUnitAnimMode != PMODE_KICK) {
+            if (eUnitAnimMode != MMODE_DEAD) {
               break;
             }
 
@@ -1958,12 +1958,12 @@ static D2_FORCEINLINE int CUNIT_IsActiveInline(::UNIT * pUnit) {
     eD2PlayerAnimMode nAnimMode = UnitGetMode(pUnit);
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
-        if (nAnimMode == MMODE_DEATH || nAnimMode == PMODE_DEAD) {
+        if (nAnimMode == PMODE_DEATH || nAnimMode == PMODE_DEAD) {
           return 1;
         }
         break;
       case UNIT_MONSTER:
-        if (nAnimMode == MMODE_DEATH || nAnimMode == PMODE_KICK) {
+        if (nAnimMode == MMODE_DEATH || nAnimMode == MMODE_DEAD) {
           return 1;
         }
         break;
@@ -2584,7 +2584,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
         }
         break;
       case UNIT_ITEM:
-        if (UnitGetMode(pUnit) != PMODE_RUN || UI::ui::GetUIFlag(UI_HOLDALT)) {
+        if (UnitGetMode(pUnit) != ITEM_MODE_GROUND || UI::ui::GetUIFlag(UI_HOLDALT)) {
           return 0;
         }
         break;
@@ -2600,7 +2600,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
           exit(-1);
         }
         if (pObjectData->IsDoor) {
-          if (UnitGetMode(pUnit) == MMODE_WALK || UnitGetMode(pUnit) == PMODE_GETHIT || UnitGetMode(pUnit) == PMODE_TOWNNEUTRAL) {
+          if (UnitGetMode(pUnit) == OBJECT_MODE_OPENED || UnitGetMode(pUnit) == OBJECT_MODE_SPECIAL1 || UnitGetMode(pUnit) == OBJECT_MODE_SPECIAL2) {
             return sIsClickInSpriteBounds(nClickY, pUnit, pObjectData, nClickX);
           }
         } else if (pObjectData->CollisionSubst) {

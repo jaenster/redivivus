@@ -158,7 +158,7 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         CHECK((pRoom->eFlags & 1) == 1);
         // A Fallen (monstats 19, Act I) the room will hold when it goes idle.
         constexpr int32_t kFallen = 19;
-        UNIT * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kFallen, nX, nY, 1);
+        UNIT * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kFallen, nX, nY, MMODE_NEUTRAL);
         REQUIRE(pMonster != nullptr);
         const uint32_t nGuid = UnitGetId(pMonster);
         const int32_t nFallen = MonstersOfClassIn(pRoom, kFallen);

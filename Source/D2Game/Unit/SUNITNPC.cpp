@@ -1110,7 +1110,7 @@ BOOL __fastcall RefreshHirelingItemStats(::UNIT * pHireling) {
       pMercForHire[nMercNameId - nMercActBase].bActive = 1;
     }
 
-    ::UNIT* pNewMerc = SUnit::CreateUnit(UNIT_MONSTER, nClassIdOverride, 0, 0, pGame, nullptr, 1, nReplaceFlag ? 0xc : 0x1, 0);
+    ::UNIT* pNewMerc = SUnit::CreateUnit(UNIT_MONSTER, nClassIdOverride, 0, 0, pGame, nullptr, 1, nReplaceFlag ? MMODE_DEAD : MMODE_NEUTRAL, 0);
     if (!pNewMerc) {
       return nullptr;
     }
@@ -1347,7 +1347,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
 
         D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
         pPlayerData->nInteractedNPCsRelated = GetGUIDInline(pItem);
-        D2Common::Units::ChangeAnimMode(pItem, 4);
+        D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         const uint32_t nItemClassId = UnitGetClass(pItem);
         if (D2Common::ITEMS::Items::InventoryCheckIfItemCanBeAutoBelted(pInventory, pItem)) {
           BOOL bBadParams;
@@ -2317,7 +2317,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
               return SERVERSTATUS_BAD_PARAMS;
             }
 
-            D2Common::Units::ChangeAnimMode(pResaleItem, 4);
+            D2Common::Units::ChangeAnimMode(pResaleItem, ITEM_MODE_HAND);
             const uint8_t nStorePage = GetItemStorePage(pResaleItem);
             if (nStorePage == INVPAGE_None) {
               ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pResaleItem);
@@ -2428,7 +2428,7 @@ void __fastcall ResurrectHireling(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT 
       SUnit::FreeServerUnit(pGame, pExistingMerc);
     }
 
-    D2Common::Units::ChangeAnimMode(pHireling, 1);
+    D2Common::Units::ChangeAnimMode(pHireling, MMODE_NEUTRAL);
     D2Common::Stats::StatsEx::SetUnitStat(pHireling, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pHireling), 0);
     PLAYER::PlayerPets::PetsResummonPetByUnit(pGame, pPlayer, pHireling);
     GAME::Targets::CreateUnitNode(pGame, pHireling, nullptr, pPlayer->nListNo);
@@ -2479,7 +2479,7 @@ void __fastcall ResurrectMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUI
     }
 
     pMerc->eUnitFlags &= ~UNITFLAG_ISDEAD;
-    D2Common::Units::ChangeAnimMode(pMerc, 1);
+    D2Common::Units::ChangeAnimMode(pMerc, MMODE_NEUTRAL);
     D2Common::Stats::StatsEx::SetUnitStat(pMerc, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc), 0);
     ResurrectHireling(pGame, pUnit, pMerc);
     GAME::SCmd::SendMercReviveCost(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x99d), 0xffff, 0);
@@ -2636,7 +2636,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
         }
 
         if (!ITEMS::ItemMode::ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xba9, pGame, pUnit, GetGUIDInline(pImbued), 0, 0, 1, 1, nullptr)) {
-          D2Common::Units::ChangeAnimMode(pImbued, 3);
+          D2Common::Units::ChangeAnimMode(pImbued, ITEM_MODE_GROUND);
           POINT ptPlayer;
           D2Common::Units::GetCoords(pUnit, &ptPlayer);
           ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -2738,7 +2738,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
         D2Common::ITEMS::Items::SetItemDataPage(pSocketed, INVPAGE_INVENTORY);
 
         if (!ITEMS::ItemMode::ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xc36, pGame, pUnit, GetGUIDInline(pSocketed), 0, 0, 1, 1, nullptr)) {
-          D2Common::Units::ChangeAnimMode(pSocketed, 3);
+          D2Common::Units::ChangeAnimMode(pSocketed, ITEM_MODE_GROUND);
           POINT ptPlayer;
           D2Common::Units::GetCoords(pUnit, &ptPlayer);
           ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -2801,7 +2801,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
         D2Common::ITEMS::Items::SetItemDataPage(pNamed, INVPAGE_INVENTORY);
 
         if (!ITEMS::ItemMode::ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xc91, pGame, pUnit, !pNamed ? -1 : UnitGetId(pNamed), 0, 0, 1, 1, nullptr)) {
-          D2Common::Units::ChangeAnimMode(pNamed, 3);
+          D2Common::Units::ChangeAnimMode(pNamed, ITEM_MODE_GROUND);
           POINT ptPlayer;
           D2Common::Units::GetCoords(pUnit, &ptPlayer);
           ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);

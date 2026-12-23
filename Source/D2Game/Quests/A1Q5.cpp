@@ -362,7 +362,7 @@ void __fastcall Unknown1(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pInit
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 3);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_SPECIAL0);
 }
 
 // A1Q5 at 0x594dd0 | "The Forgotten Tower" — reward-award pass (per-player iterator callback).
@@ -428,9 +428,9 @@ BOOL __fastcall SetRewardForPlayersInTower(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 BOOL __fastcall OperateFuncReadTowerTome(D2ObjectOperateFnArg * pOperation) {
     ::SGAMEDATA* pGame;
     ::UNIT* pUnit = pOperation->sArg.hObject;
-    if (!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) {
+    if (!pUnit || UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
       D2ObjectsTxt* pObjectsTxt;
-      D2Common::Units::ChangeAnimMode(pUnit, 1);
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
       pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       pGame = pOperation->sArg.pGame;
       GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
@@ -973,7 +973,7 @@ void __fastcall InitFuncTowerTome(D2ObjectInitFnArg * pInitArg) {
         return;
       }
 
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 3);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_SPECIAL0);
       return;
     }
 

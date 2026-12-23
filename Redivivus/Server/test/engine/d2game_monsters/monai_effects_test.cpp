@@ -27,7 +27,7 @@ int MissilesOf(UNIT * pOwner, int nMissile) {
 // monstats.txt row 0, skeleton1, three tiles east of the arena's player.
 UNIT * Skeleton(Arena & tArena) {
     const POINT tAt = Coords(tArena.Player());
-    return D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 0, tAt.x + 3, tAt.y, 1);
+    return D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 0, tAt.x + 3, tAt.y, MMODE_NEUTRAL);
 }
 
 }  // namespace

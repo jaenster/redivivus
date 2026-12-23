@@ -55,7 +55,7 @@ TEST_CASE("skills4: GetHitCalculation starts the avoid skill in mode 0xd and fla
     REQUIRE(SkillTxt(kAvoid)->passivestate == UNIT_STATE_AVOID);
     REQUIRE(HasState(pUnit, UNIT_STATE_AVOID));
     Dmg::GetHitCalculation(Game(), pSkeleton, pUnit, &tDmg);
-    CHECK(Mode(pUnit) == 0xd);
+    CHECK(Mode(pUnit) == PMODE_SKILL1);
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)kAvoid);
     REQUIRE(pSkill != nullptr);
     CHECK((D2Common::Skills::GetFlags(pSkill) & 4) != 0);

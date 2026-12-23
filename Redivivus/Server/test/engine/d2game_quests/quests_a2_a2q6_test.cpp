@@ -259,7 +259,7 @@ TEST_CASE("quests: A2Q6 Duriel's death credits the killer, arms the end timer an
     REQUIRE(tDuriel.Get() != nullptr);
     ScopedObject tDoor(tPlayer, 0x40);
     REQUIRE(tDoor.Get() != nullptr);
-    D2Common::Units::ChangeAnimMode(tDoor.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tDoor.Get(), OBJECT_MODE_NEUTRAL);
 
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 2;
@@ -285,7 +285,7 @@ TEST_CASE("quests: A2Q6 Duriel's death credits the killer, arms the end timer an
     CHECK(pBlock->pDurielKillRoom == D2Common::Units::UnitGetRoom(tDuriel.Get()));
     CHECK(pBlock->nDurielState == 2);
     // Tyrael's door goes to mode 1 (opening).
-    CHECK(UnitGetMode(tDoor.Get()) == 1);
+    CHECK(UnitGetMode(tDoor.Get()) == OBJECT_MODE_OPERATING);
     // NotifyPlayersAboutEvent(8): the 0x89 event trigger with type 8.
     CHECK(HasBytes(tPlayer.Drain(), {0x89, 8}));
 
@@ -688,31 +688,31 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     A2Q6::InitFuncTombChamberObject(&tInit);
     CHECK(pBlock->bChamberObjectPresent == 1);
     CHECK(pBlock->nChamberObjectGUID == nGuid);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     pQuest->bIsNotIntroduction = 1;
     pBlock->bPortalCreated = 0;
     pBlock->bPortalCreatePending = 0;
     A2Q6::InitFuncTombChamberObject(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
     pBlock->bPortalCreatePending = 1;
     A2Q6::InitFuncTombChamberObject(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     pBlock->bPortalCreatePending = 0;
     pBlock->bPortalCreated = 1;
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     A2Q6::InitFuncTombChamberObject(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
 
     // InitFuncTyraelsDoor: mode 2 when closed, else nDurielState.
     pQuest->bIsNotIntroduction = 0;
     A2Q6::InitFuncTyraelsDoor(&tInit);
     CHECK(pBlock->bTyraelObjectPresent == 1);
     CHECK(pBlock->nTyraelObjectGUID == nGuid);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     pQuest->bIsNotIntroduction = 1;
     pBlock->nDurielState = 0;
     A2Q6::InitFuncTyraelsDoor(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
 
     // InitFuncHoradricOrifice: resumed and no portal yet -> TimerCreatePortal armed (1 tick), mode 2.
     pBlock->nStateResumeFlag = 1;
@@ -725,15 +725,15 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     REQUIRE(pGame->pQuestControl->pTimer != nullptr);
     CHECK(pGame->pQuestControl->pTimer->pfUpdate == A2Q6::TimerCreatePortal);
     CHECK(pGame->pQuestControl->pTimer->dwTimeout == 1);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     // Not resumed, no portal: untouched mode; portal created: mode 2.
     pBlock->nStateResumeFlag = 0;
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     A2Q6::InitFuncHoradricOrifice(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
     pBlock->bPortalCreated = 1;
     A2Q6::InitFuncHoradricOrifice(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
 
     // IsPortalNotCreated: !bPortalCreated while live, 0 when closed.
     CHECK(A2Q6::IsPortalNotCreated(pGame) == 0);
@@ -754,7 +754,7 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     const ROOM * pRoomBefore = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     CHECK(A2Q6::OperateStairsToTombs(&tOp) == 0);
     pBlock->bPortalCreated = 1;
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     CHECK(A2Q6::OperateStairsToTombs(&tOp) == 0);
     CHECK(D2Common::Units::UnitGetRoom(tPlayer.pUnit) == pRoomBefore);
 }
@@ -789,20 +789,20 @@ TEST_CASE("quests: A2Q6 the portal timer opens the chamber once its objects exis
     // the portal is created, pending cleared and the timer removed.
     ScopedObject tChamber(tPlayer, 0x40);
     REQUIRE(tChamber.Get() != nullptr);
-    D2Common::Units::ChangeAnimMode(tChamber.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tChamber.Get(), OBJECT_MODE_NEUTRAL);
     pBlock->nChamberObjectGUID = (int32_t)UnitGetId(tChamber.Get());
     pBlock->nStateResumeFlag = 1;
     pBlock->bPortalCreated = 0;
     CHECK(A2Q6::TimerCreatePortal(pGame, pQuest) == 1);
-    CHECK(UnitGetMode(tChamber.Get()) == 2);
+    CHECK(UnitGetMode(tChamber.Get()) == OBJECT_MODE_OPENED);
     CHECK(pBlock->bPortalCreated == 1);
     CHECK(pBlock->bPortalCreatePending == 0);
     CHECK(pBlock->bPortalTimerArmed == 0);
     pBlock->bPortalCreatePending = 1;
     pBlock->nStateResumeFlag = 0;
-    D2Common::Units::ChangeAnimMode(tChamber.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tChamber.Get(), OBJECT_MODE_NEUTRAL);
     CHECK(A2Q6::TimerCreatePortal(pGame, pQuest) == 1);
-    CHECK(UnitGetMode(tChamber.Get()) == 1);
+    CHECK(UnitGetMode(tChamber.Get()) == OBJECT_MODE_OPERATING);
 }
 
 TEST_CASE("quests: A2Q6 the orifice wants the Horadric Staff and the staff opens the way") {
@@ -816,7 +816,7 @@ TEST_CASE("quests: A2Q6 the orifice wants the Horadric Staff and the staff opens
     D2BitBufferStrc * pRecord = Record(tPlayer);
     ScopedObject tOrifice(tPlayer, 0x40);
     REQUIRE(tOrifice.Get() != nullptr);
-    D2Common::Units::ChangeAnimMode(tOrifice.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tOrifice.Get(), OBJECT_MODE_NEUTRAL);
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
@@ -828,21 +828,21 @@ TEST_CASE("quests: A2Q6 the orifice wants the Horadric Staff and the staff opens
     tPlayer.pUnit->uSideData.pServerSide.nEventSound = 0;
     CHECK(A2Q6::OperateFuncUseHoradricOrifice(&tOp) == 1);
     CHECK(tPlayer.pUnit->uSideData.pServerSide.nEventSound == 0x13);
-    CHECK(UnitGetMode(tOrifice.Get()) == 0);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_NEUTRAL);
     // With the staff: interact with the orifice, mode 1 (operating), packet 0x58 {GUID, ui 0}; result 0.
     REQUIRE(GiveQuestItem(tPlayer, "hst") != nullptr);
     tPlayer.Drain();
     CHECK(A2Q6::OperateFuncUseHoradricOrifice(&tOp) == 0);
-    CHECK(UnitGetMode(tOrifice.Get()) == 1);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_OPERATING);
     const std::vector<uint8_t> aAccept = D2GamePlayersTest::FindPacket(tPlayer.Drain(), 0x58, 7);
     REQUIRE(aAccept.size() == 7);
     CHECK(D2GamePlayersTest::ReadU32(&aAccept[1]) == UnitGetId(tOrifice.Get()));
     // Operating and the player interacts with it: interaction cleared, mode 2.
     CHECK(A2Q6::OperateFuncUseHoradricOrifice(&tOp) == 0);
-    CHECK(UnitGetMode(tOrifice.Get()) == 2);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_OPENED);
     // Any other mode: 0, untouched.
     CHECK(A2Q6::OperateFuncUseHoradricOrifice(&tOp) == 0);
-    CHECK(UnitGetMode(tOrifice.Get()) == 2);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_OPENED);
 
     // OnStaffUsedInOrifice: Horadric Staff Completed + JustCompleted, the staff taken, event 3, and the
     // portal timer armed with (missiles row 0x152 Range - 0x4b) / 0x14 ticks; the orifice goes to mode 1.
@@ -863,7 +863,7 @@ TEST_CASE("quests: A2Q6 the orifice wants the Horadric Staff and the staff opens
     REQUIRE(pGame->pQuestControl->pTimer != nullptr);
     CHECK(pGame->pQuestControl->pTimer->pfUpdate == A2Q6::TimerCreatePortal);
     CHECK(pGame->pQuestControl->pTimer->dwTimeout == (pMissile->Range - 0x4b) / 0x14);
-    CHECK(UnitGetMode(tOrifice.Get()) == 1);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_OPERATING);
     // Armed already: no second timer.
     D2QuestTimerStrc * pHead = pGame->pQuestControl->pTimer;
     A2Q6::OnStaffUsedInOrifice(pGame, tPlayer.pUnit, tOrifice.Get());

@@ -289,7 +289,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // 1.14d mac: 0022df5f
 BOOL __fastcall OperateFuncUseStairDirect(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (pVictim && UnitGetMode(pVictim) == MMODE_WALK) {
+    if (pVictim && UnitGetMode(pVictim) == OBJECT_MODE_OPENED) {
       A2Q6::TakeStairs(pOperation);
     }
 
@@ -378,7 +378,7 @@ void __fastcall InitFuncSewerStairs(D2ObjectInitFnArg * pInitArg) {
 
     pA3Q2Data->nSewerStairsGUID = nObjectGUID;
     if (pQuest->bIsNotIntroduction == '\0') {
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
 
@@ -393,7 +393,7 @@ void __fastcall InitFuncSewerLever(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
 }
 
 // OnPlayerCubeKhalimsWill (Khalim's Will). Callback when a player has the assembled Khalim's Will (transmuting relics in the cube). Reads Completed (and RewardAwaits when not complete) and updates the quest GUID per-player counters tracking who has assembled the Will. State reads only; no SetQuestState.

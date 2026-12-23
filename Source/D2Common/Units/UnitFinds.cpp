@@ -318,7 +318,7 @@ int32_t __stdcall TestUnit(UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
         if (ePlayerMode == PMODE_DEAD) {
           return 0;
         }
-        if (ePlayerMode == MMODE_DEATH) {
+        if (ePlayerMode == PMODE_DEATH) {
           return 0;
         }
       }
@@ -339,11 +339,11 @@ int32_t __stdcall TestUnit(UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
 
       nMonsterMode = UnitGetMode(pTestUnit);
       if (nSearchFlags & 0x1000) {
-        if (nMonsterMode != 0xc) {
+        if (nMonsterMode != MMODE_DEAD) {
           return 0;
         }
       } else {
-        if (nMonsterMode == 0xc) {
+        if (nMonsterMode == MMODE_DEAD) {
           return 0;
         }
         if (!nMonsterMode) {

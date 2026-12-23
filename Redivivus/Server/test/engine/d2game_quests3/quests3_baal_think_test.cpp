@@ -122,7 +122,7 @@ Choice Select(::SGAMEDATA * pGame, UNIT * pBaal, const Anchor & a) {
         for (; pNode; pNode = pNode->pPrev) {
             UNIT * p = pNode->hUnit;
             int n;
-            if (bHead && (UnitGetMode(p) == PMODE_DEAD || UnitGetMode(p) == 0)) {
+            if (bHead && (UnitGetMode(p) == PMODE_DEAD || UnitGetMode(p) == PMODE_DEATH)) {
                 n = 0;
             } else {
                 n = Risk(pBaal, p, a);
@@ -398,7 +398,7 @@ UNIT * SpawnAt(Field & f, int nClass, int nDx, int nDy, uint32_t nSeed) {
         return nullptr;
     }
     d2game_units::ResetSeed(nSeed);
-    UNIT * p = D2Game::Monsters::Spawn::SpawnMonster(f.Game(), pRoom, nClass, t.x + nDx, t.y + nDy, 1);
+    UNIT * p = D2Game::Monsters::Spawn::SpawnMonster(f.Game(), pRoom, nClass, t.x + nDx, t.y + nDy, MMODE_NEUTRAL);
     if (p) {
         D2Common::Seed::InitSeedParam666(&p->sSeed, (int32_t)nSeed);
     }
@@ -692,8 +692,8 @@ TEST_CASE("quests: Baal AI with four candidates and monsters in the node tables"
     // A dead player's own node scores 0; a bone wall (monstats threat 1) hung on a player's node list
     // as its summons hang scores 0 too (sRiskAssignmentBaal returns 0 for threat <= 1).
     UNIT * pDead = aMore[0]->pUnit;
-    const uint32_t eDeadMode = pDead->eAnimMode.eMonsterMode;
-    pDead->eAnimMode.eMonsterMode = 0;  // PLAYERMODE Death
+    const uint32_t eDeadMode = pDead->eAnimMode.ePlayerMode;
+    pDead->eAnimMode.ePlayerMode = PMODE_DEATH;  // PLAYERMODE Death
     UNIT * pWall = f.Spawn(344, -3, 3, 0x5a003);
     if (pWall) {
         D2Game::GAME::Targets::CreateUnitNode(f.Game(), pWall, nullptr, V(aMore[1]->pUnit->nListNo));
@@ -706,7 +706,7 @@ TEST_CASE("quests: Baal AI with four candidates and monsters in the node tables"
         D2Game::GAME::Targets::UnitFreeUnitNodes(f.Game(), pWall);
         f.Free(pWall);
     }
-    pDead->eAnimMode.eMonsterMode = eDeadMode;
+    pDead->eAnimMode.ePlayerMode = eDeadMode;
 
     // A monster in table 8 (same act) is one more candidate, and beside Baal it outscores the far
     // players; one in table 9 beside Baal is the secondary the path test may swap in.
@@ -836,7 +836,7 @@ TEST_CASE("quests: Baal AI CountLivingMinions counts the living others only") {
     Baal::CountLivingMinions(pOther, &pSelf, &n);
     CHECK(n == 1);
     const uint32_t eMode = Mode(pOther);
-    pOther->eAnimMode.eMonsterMode = 0;  // Death
+    pOther->eAnimMode.eMonsterMode = MMODE_DEATH;  // Death
     Baal::CountLivingMinions(pOther, &pSelf, &n);
     CHECK(n == 1);
     pOther->eAnimMode.eMonsterMode = eMode;
@@ -856,7 +856,7 @@ TEST_CASE("quests: Baal AI ExecuteAction's fallbacks, the idle delay by difficul
     CHECK(UnitsOfType(UNIT_MISSILE).size() == nUnits);
     // 8 without a target becomes 0: PlanNextAiMove(5)
     Baal::ExecuteAction(pGame, pBaal, AiOf(pBaal), nullptr, 8, nullptr);
-    CHECK(Mode(pBaal) == 1);
+    CHECK(Mode(pBaal) == MMODE_NEUTRAL);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, pBaal, kAiThinkTimer) == pGame->dwGameFrame + 5);
     // 1: 35 frames on normal, 15 on nightmare, 5 on hell
     const uint8_t nDiff = V(pGame->nDifficulty);
@@ -918,8 +918,8 @@ TEST_CASE("quests: Baal AI only one clone at a time, and a clone without a livin
         for (int i = 0; i < 12; i++) {
             D2AiParamStrc tParam = Param(pClone);
             Baal::ThinkBaalCrabClone(pGame, pClone, &tParam);
-            CHECK(Mode(pClone) != 9);
-            pClone->eAnimMode.eMonsterMode = 1;
+            CHECK(Mode(pClone) != MMODE_SKILL2);
+            pClone->eAnimMode.eMonsterMode = MMODE_NEUTRAL;
         }
         // the owner dead (UNITFLAG_ISDEAD): KillMonster on the clone
         pBaal->eUnitFlags |= UNITFLAG_ISDEAD;

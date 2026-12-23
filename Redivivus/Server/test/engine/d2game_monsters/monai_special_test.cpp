@@ -58,7 +58,7 @@ TEST_CASE("monai: each special AI state installs its table think and runs") {
             REQUIRE(tArena.Ok());
             ResetSeed(0xa000 + nState * 16 + nClass);
             const POINT tAt = Coords(tArena.Player());
-            UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + 3, tAt.y, 1);
+            UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + 3, tAt.y, MMODE_NEUTRAL);
             REQUIRE(pMon != nullptr);
             const uint32_t nGuid = pMon->dwId;
             D2AiGeneralStrc * pAi = D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInline(pMon);

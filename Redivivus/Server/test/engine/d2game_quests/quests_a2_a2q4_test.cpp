@@ -347,7 +347,7 @@ TEST_CASE("quests: A2Q4 the npc answers move the quest and open the journal") {
     CHECK(pBlock->bDrognanSummonerHint == 1);
     CHECK(pBlock->nPortalPlacedState == 2);
     CHECK(pBlock->bHaremBlockerNeutral == 1);
-    CHECK(UnitGetMode(tBlocker.Get()) == 2);
+    CHECK(UnitGetMode(tBlocker.Get()) == OBJECT_MODE_OPENED);
     CHECK(Has(pRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x02));
 
     // NpcDeactivate: only Drognan with bAtmaSpokeToJerhyn: journal 2, slot 2 unhooked.
@@ -625,15 +625,15 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     tInit.pRoom = D2Common::Units::UnitGetRoom(tObj.Get());
     pBlock->nPortalPlacedState = 1;
     A2Q4::InitFuncHaremBlocker(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nJerhynObjectGUID == (int32_t)UnitGetId(tObj.Get()));
     pBlock->nPortalPlacedState = 2;
     A2Q4::InitFuncHaremBlocker(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
 
     // OperateFuncReadHorazonsJournal: the journal's room kept, the 0x18c info packet; live below 5 ->
     // state 5 and the lock-out for players who are not done (this one stands outside the sanctuary).
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 1);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_OPERATING);
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
@@ -651,9 +651,9 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     CHECK(Has(pRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_CannotCompleteQuestInGame));
     CHECK_FALSE(tPlayer.Drain().empty());
     // In mode 0 the journal starts operating: mode 1 and a timer of type 1.
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     CHECK(A2Q4::OperateFuncReadHorazonsJournal(&tOp) == 0);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, tObj.Get(), (eD2TimerTypeDWORD)1) != 0);
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, tObj.Get());
 
@@ -664,26 +664,26 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     tInit.pRoom = tSanctuary.pRoom;
     pBlock->nObjectOperateState1 = 1;
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nObjectOperateState1 == 2);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, tObj.Get(), (eD2TimerTypeDWORD)1) != 0);
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, tObj.Get());
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     Spot tCellar;
     REQUIRE(Act2Spot(pGame, LEVEL_PalaceCellarLevel3, tCellar));
     tInit.pRoom = tCellar.pRoom;
     pBlock->nObjectOperateState2 = 1;
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nObjectOperateState2 == 2);
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, tObj.Get());
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     tInit.pRoom = D2Common::Units::UnitGetRoom(tObj.Get());
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
 }
 
 TEST_CASE("quests: A2Q4 Jerhyn and the harem guard are placed by the palace objects") {

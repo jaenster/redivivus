@@ -676,7 +676,7 @@ void __fastcall LinkPlayerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT * 
     char* szName = GAME::Clients::GetCharName(pClient);
     D2Common::Units::SetNameInPlayerData(pUnit, szName);
     UNIT::SUnit::SetSeed(pUnit, &pGame->pGameSeed);
-    D2Common::Units::ChangeAnimMode(pUnit, 1);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     pPlayerData->hTrade = 0;
     pPlayerData->dwTradeState = 0;
@@ -691,7 +691,7 @@ static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, SCLIENT * 
     int32_t nClassIdx;
     GAME::Clients::SetCientFlag0x01(pSaveContext);
     uint32_t nClassId = GAME::Clients::GetPlayerClassId(pSaveContext);
-    ::UNIT* pUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nClassId, 0, 0, pGameStrc, nullptr, 0, 0, 0);
+    ::UNIT* pUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nClassId, 0, 0, pGameStrc, nullptr, 0, PMODE_DEATH, 0);
     LinkPlayerToUnit(pGameStrc, pUnit, pSaveContext);
     GAME::Clients::Unknown1(pSaveContext, 0, 1);
     UNIT::SUnitMsg::SendInitUnitPacket(pGameStrc, pUnit, pSaveContext);
@@ -786,7 +786,7 @@ int32_t __fastcall ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, SCLIENT * pClie
       pGame->pInitSeed.nSeedLow = pSaveFile->nInitSeed;
     }
 
-    *pOutUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nClass, 0, 0, pGame, nullptr, 0, 0, 0);
+    *pOutUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nClass, 0, 0, pGame, nullptr, 0, PMODE_DEATH, 0);
     LinkPlayerToUnit(pGame, *pOutUnit, pClient);
     UNIT::SUnitMsg::SendInitUnitPacket(GAME::Clients::GetGame(pClient), *pOutUnit, pClient);
     uint32_t nSkillId;
@@ -1101,7 +1101,7 @@ int __fastcall PlrSaveLoadCorpseFromBuffer(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       }
 
       sFrame.pItemData = pReadPtr + 12;
-      ::UNIT* pCorpseUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, D2Common::Units::GetClassId(pUnit), 0, 0, pGame, nullptr, 1, 0x11, 0);
+      ::UNIT* pCorpseUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, D2Common::Units::GetClassId(pUnit), 0, 0, pGame, nullptr, 1, PMODE_DEAD, 0);
       if (!pCorpseUnit) {
         if (pnErrorCode) {
           *pnErrorCode = 0x6a;
@@ -1190,7 +1190,7 @@ int __fastcall PlrSaveLoadCorpseFromBuffer(::SGAMEDATA * pGame, ::UNIT * pUnit, 
         if (bDead) {
           PlayerPets::ServerUnitRemovePetFromUnit(pGame, pUnit, pMerc);
           pMerc->eUnitFlags |= UNITFLAG_ISDEAD;
-          UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMerc, 0xc);
+          UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMerc, MMODE_DEAD);
           Monster::RemoveAiAndRegenTimers(pGame, pMerc);
         }
         if (!pMerc->pInventory) {
@@ -1345,7 +1345,7 @@ int __fastcall LoadGolem(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * ppRead
         return 0x17;
       }
 
-      D2Common::Units::ChangeAnimMode(pUnit2, 3);
+      D2Common::Units::ChangeAnimMode(pUnit2, ITEM_MODE_GROUND);
       if (!pGolem) {
         nGolemGUID = -1;
       } else {

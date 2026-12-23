@@ -61,24 +61,24 @@ TEST_CASE("quests: A1Q4 the Inifuss tree drops the Scroll of Inifuss once") {
     ScopedUnit tTree(tPlayer, kInifuss);
     REQUIRE(tTree.Get() != nullptr);
     CHECK(pBlock->sSub.bTreeObjectSaved == 1);
-    CHECK(Mode(tTree.Get()) == 0);
+    CHECK(Mode(tTree.Get()) == OBJECT_MODE_NEUTRAL);
     // On a closed quest it takes mode 1 (nStonesUnitGUID forced to 1).
     pQuest->bIsNotIntroduction = 0;
     D2ObjectInitFnArg tInit = InitArg(tPlayer.pGame, tTree.Get());
     A1Q4::InitFuncInifussTree(&tInit);
     CHECK(pBlock->sSub.nStonesUnitGUID == 1);
-    CHECK(Mode(tTree.Get()) == 1);
+    CHECK(Mode(tTree.Get()) == OBJECT_MODE_OPERATING);
 
     // OperateFuncActivateInifussTree: a closed quest just plays the tree (Operating).
-    D2Common::Units::ChangeAnimMode(tTree.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tTree.Get(), OBJECT_MODE_NEUTRAL);
     D2ObjectOperateFnArg tOp = OperateArg(tPlayer.pGame, tTree.Get(), tPlayer.pUnit);
     CHECK(A1Q4::OperateFuncActivateInifussTree(&tOp) == 0);
-    CHECK(Mode(tTree.Get()) == 1);
+    CHECK(Mode(tTree.Get()) == OBJECT_MODE_OPERATING);
     CHECK(tSpawns.Added(UNIT_ITEM).empty());
     // Live but past the rescue (state 6): nothing.
     pQuest->bIsNotIntroduction = 1;
     pBlock->sSub.nStonesUnitGUID = 0;
-    D2Common::Units::ChangeAnimMode(tTree.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tTree.Get(), OBJECT_MODE_NEUTRAL);
     pQuest->nStateFlag = 6;
     A1Q4::OperateFuncActivateInifussTree(&tOp);
     CHECK(pQuest->nStateFlag == 6);
@@ -114,7 +114,7 @@ TEST_CASE("quests: A1Q4 the Inifuss tree drops the Scroll of Inifuss once") {
     CHECK(pBlock->sSub.nStonesUnitGUID == 1);
     CHECK(pBlock->sSub.nRewardRetryCount == 1);
     CHECK(pBlock->sSub.nTreeObjectGUID == (int32_t)tTree.Guid());
-    CHECK(Mode(tTree.Get()) == 1);
+    CHECK(Mode(tTree.Get()) == OBJECT_MODE_OPERATING);
     // Operated once, the tree is no longer neutral: a second operate drops nothing.
     A1Q4::OperateFuncActivateInifussTree(&tOp);
     CHECK(tSpawns.Added(UNIT_ITEM).size() == 1);
@@ -149,7 +149,7 @@ TEST_CASE("quests: A1Q4 the Cairn Stones open in the rolled order with the decip
     for (int i = 0; i < 5; i++) {
         aStoneUnits.push_back(new ScopedUnit(tPlayer, kStoneAlpha + i, 2 + 2 * i, 3));
         REQUIRE(aStoneUnits.back()->Get() != nullptr);
-        CHECK(Mode(aStoneUnits.back()->Get()) == 0);
+        CHECK(Mode(aStoneUnits.back()->Get()) == OBJECT_MODE_NEUTRAL);
     }
     auto StoneOfClass = [&](int nClass) { return aStoneUnits[nClass - kStoneAlpha]->Get(); };
 
@@ -173,7 +173,7 @@ TEST_CASE("quests: A1Q4 the Cairn Stones open in the rolled order with the decip
     A1Q4::OperateFuncActivateCairnStone(&tWrong);
     CHECK(pQuest->nStateFlag == 5);
     CHECK(nIndex == 0);
-    CHECK(Mode(StoneOfClass(nWrong)) == 0);
+    CHECK(Mode(StoneOfClass(nWrong)) == OBJECT_MODE_NEUTRAL);
 
     // The right order: each stone Operating, the marker's mode the stone count.
     pBlock->sSub.nRewardRetryCount = 1;
@@ -181,7 +181,7 @@ TEST_CASE("quests: A1Q4 the Cairn Stones open in the rolled order with the decip
         D2ObjectOperateFnArg tOp = OperateArg(tPlayer.pGame, StoneOfClass(aStones[i]), tPlayer.pUnit);
         A1Q4::OperateFuncActivateCairnStone(&tOp);
         CHECK(nIndex == i + 1);
-        CHECK(Mode(StoneOfClass(aStones[i])) == 1);
+        CHECK(Mode(StoneOfClass(aStones[i])) == OBJECT_MODE_OPERATING);
         CHECK(Mode(tMarker.Get()) == i + 2);
     }
     CHECK(pBlock->sSub.bStoneSequenceComplete == 0);
@@ -191,7 +191,7 @@ TEST_CASE("quests: A1Q4 the Cairn Stones open in the rolled order with the decip
     A1Q4::OperateFuncActivateCairnStone(&tLast);
     CHECK(nIndex == 5);
     CHECK(pBlock->sSub.bStoneSequenceComplete == 1);
-    CHECK(Mode(tMarker.Get()) == 6);
+    CHECK(Mode(tMarker.Get()) == OBJECT_MODE_SPECIAL3);
     CHECK_FALSE(HasItem(tPlayer, kDecipheredScroll));
     CHECK(pBlock->sSub.nRewardRetryCount == 0);
     CHECK(pQuest->nStateFlagPrev == 4);
@@ -208,18 +208,18 @@ TEST_CASE("quests: A1Q4 the Cairn Stones open in the rolled order with the decip
     pBlock->sSub.bStonesSolved = 1;
     D2ObjectInitFnArg tInit = InitArg(tPlayer.pGame, StoneOfClass(kStoneAlpha + 1));
     A1Q4::InitFuncCairnStone(&tInit);
-    CHECK(Mode(StoneOfClass(kStoneAlpha + 1)) == 2);
+    CHECK(Mode(StoneOfClass(kStoneAlpha + 1)) == OBJECT_MODE_OPENED);
     pBlock->sSub.bStonesSolved = 0;
     pBlock->sSub.bQuestObjectsActivated = 1;
-    D2Common::Units::ChangeAnimMode(StoneOfClass(kStoneAlpha + 1), 0);
+    D2Common::Units::ChangeAnimMode(StoneOfClass(kStoneAlpha + 1), OBJECT_MODE_NEUTRAL);
     A1Q4::InitFuncCairnStone(&tInit);
-    CHECK(Mode(StoneOfClass(kStoneAlpha + 1)) == 2);
+    CHECK(Mode(StoneOfClass(kStoneAlpha + 1)) == OBJECT_MODE_OPENED);
     // A pending portal byte of the stone goes back to neutral and is cleared.
     pBlock->sSub.bQuestObjectsActivated = 0;
     pBlock->sSub.bPortalSpawnPending[1] = 1;
     A1Q4::InitFuncCairnStone(&tInit);
     CHECK(pBlock->sSub.bPortalSpawnPending[1] == 0);
-    CHECK(Mode(StoneOfClass(kStoneAlpha + 1)) == 0);
+    CHECK(Mode(StoneOfClass(kStoneAlpha + 1)) == OBJECT_MODE_NEUTRAL);
     // Restoring (a finished quest re-entered): StoneAlpha records its GUID for the portal and arms the
     // portal timer once; every stone opens.
     pBlock->sSub.bStonesRestorePending = 1;
@@ -232,7 +232,7 @@ TEST_CASE("quests: A1Q4 the Cairn Stones open in the rolled order with the decip
     CHECK((pBlock->sSub.nStoneAttemptCount & 0xff) == 1);
     REQUIRE(tPlayer.pGame->pQuestControl->pTimer != pTimerBefore);
     CHECK(tPlayer.pGame->pQuestControl->pTimer->pfUpdate == A1Q4::SpawnTristramPortal);
-    CHECK(Mode(StoneOfClass(kStoneAlpha)) == 2);
+    CHECK(Mode(StoneOfClass(kStoneAlpha)) == OBJECT_MODE_OPENED);
 
     // SpawnTristramPortal: a red portal (objects.txt 60) beside StoneAlpha; the spawned byte set.
     CHECK(A1Q4::SpawnTristramPortal(tPlayer.pGame, pQuest) == 1);
@@ -266,7 +266,7 @@ TEST_CASE("quests: A1Q4 opening the gibbet in Tristram credits the opener") {
     // InitFuncCainGibbet -> InitCainGibbetObject: mode = nCairnAnimState (0), saved with its GUID.
     ScopedUnit tGibbet(tPlayer, kGibbet);
     REQUIRE(tGibbet.Get() != nullptr);
-    CHECK(Mode(tGibbet.Get()) == 0);
+    CHECK(Mode(tGibbet.Get()) == OBJECT_MODE_NEUTRAL);
     CHECK(pBlock->sSub.bCairnStonesObjectSaved == 1);
     CHECK(pBlock->sSub.nCairnStonesObjectGUID == (int32_t)tGibbet.Guid());
 
@@ -278,18 +278,18 @@ TEST_CASE("quests: A1Q4 opening the gibbet in Tristram credits the opener") {
     Set(pRecord, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
     D2ObjectOperateFnArg tOp = OperateArg(tPlayer.pGame, tGibbet.Get(), tPlayer.pUnit);
     CHECK(A1Q4::OperateFuncOpenCainGibbet(&tOp) == 0);
-    CHECK(Mode(tGibbet.Get()) == 0);
+    CHECK(Mode(tGibbet.Get()) == OBJECT_MODE_NEUTRAL);
     CHECK(pBlock->sSub.nPlayerGUID == 0);
     Unset(pRecord, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
     // Past the rescue (state 6): nothing.
     pQuest->nStateFlag = 6;
     A1Q4::OperateFuncOpenCainGibbet(&tOp);
-    CHECK(Mode(tGibbet.Get()) == 0);
+    CHECK(Mode(tGibbet.Get()) == OBJECT_MODE_NEUTRAL);
     pQuest->nStateFlag = 4;
 
     // The opener: gibbet Operating, anim state 3, the opener's GUID, JustCompleted and RewardAwaits.
     A1Q4::OperateFuncOpenCainGibbet(&tOp);
-    CHECK(Mode(tGibbet.Get()) == 1);
+    CHECK(Mode(tGibbet.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->sSub.nCairnAnimState == 3);
     CHECK(pBlock->sSub.nPlayerGUID == (int32_t)UnitGetId(tPlayer.pUnit));
     CHECK(Has(pRecord, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted));
@@ -302,7 +302,7 @@ TEST_CASE("quests: A1Q4 opening the gibbet in Tristram credits the opener") {
     pBlock->sSub.nCairnAnimState = 0;
     A1Q4::CreateTownPortalFromScroolTree(tPlayer.pGame, tGibbet.Get());
     CHECK(pBlock->sSub.nCairnAnimState == 3);
-    CHECK(Mode(tGibbet.Get()) == 3);
+    CHECK(Mode(tGibbet.Get()) == OBJECT_MODE_SPECIAL0);
     CHECK(tSpawns.AddedOfClass(UNIT_MONSTER, 0x92) == 1);
     CHECK(Has(pRecord, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted));
     CHECK(Has(pRecord, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits));
@@ -360,7 +360,7 @@ TEST_CASE("quests: A1Q4 the guard timer removes Cain from Tristram") {
     CHECK(A1Q4::TimerRemoveCainFromTristram(tPlayer.pGame, pQuest) == 1);
     CHECK_FALSE(pBlock->sSub.bRogueGuardTimerArmed);
     if (!bHadSub) {
-        CHECK(tCain.Get()->eAnimMode.eMonsterMode == 0);
+        CHECK(tCain.Get()->eAnimMode.eMonsterMode == MMODE_DEATH);
         CHECK(pBlock->sSub.bPortalArmed == 1);
     }
     CHECK(A1Q4::RemoveCainFromTristram(tPlayer.pGame, tCain.Get(), nullptr) == 1);
@@ -386,9 +386,9 @@ TEST_CASE("quests: A1Q4 the forced starts activate the stones and the tree") {
     // mode 1, the guard timer armed, the objects activated, state 6, done once.
     D2QuestTimerStrc * pTimerBefore = tPlayer.pGame->pQuestControl->pTimer;
     A1Q4::ForceStartQuestProgression(tPlayer.pGame);
-    CHECK(Mode(tGibbet.Get()) == 3);
+    CHECK(Mode(tGibbet.Get()) == OBJECT_MODE_SPECIAL0);
     CHECK(pBlock->sSub.nCairnAnimState == 3);
-    CHECK(Mode(tTree.Get()) == 1);
+    CHECK(Mode(tTree.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->sSub.bRogueGuardTimerArmed);
     REQUIRE(tPlayer.pGame->pQuestControl->pTimer != pTimerBefore);
     CHECK(tPlayer.pGame->pQuestControl->pTimer->pfUpdate == A1Q4::TimerRemoveCainFromTristram);
@@ -552,21 +552,21 @@ TEST_CASE("quests: A1Q4 Cain's start position, cage and portal objects") {
     // Rogue Encampment counts updates and past 5 goes to mode 3.
     D2ObjectInitFnArg tPortalInit = InitArg(tPlayer.pGame, pCage);
     A1Q4::InitFuncCainPortal(&tPortalInit);
-    CHECK(Mode(pCage) == 1);
+    CHECK(Mode(pCage) == OBJECT_MODE_OPERATING);
     A1Q4::UpdateCainPortalInTown(pQuest, pCage);
-    CHECK(Mode(pCage) == 2);
+    CHECK(Mode(pCage) == OBJECT_MODE_OPENED);
     pBlock->sSub.nCainPortalUpdateCount = 0;
     pBlock->sSub.bCainTownPortalClosing = 0;
     for (int i = 1; i <= 5; i++) {
         A1Q4::UpdateCainPortalInTown(pQuest, pCage);
         CHECK(pBlock->sSub.nCainPortalUpdateCount == i);
-        CHECK(Mode(pCage) == 2);
+        CHECK(Mode(pCage) == OBJECT_MODE_OPENED);
     }
     A1Q4::UpdateCainPortalInTown(pQuest, pCage);
     CHECK(pBlock->sSub.bCainTownPortalClosing == 1);
-    CHECK(Mode(pCage) == 3);
+    CHECK(Mode(pCage) == OBJECT_MODE_SPECIAL0);
     A1Q4::UpdateCainPortalInTown(pQuest, pCage);
-    CHECK(Mode(pCage) == 4);
+    CHECK(Mode(pCage) == OBJECT_MODE_SPECIAL1);
 }
 
 TEST_CASE("quests: A1Q4 the Malus init and Wirt's gold") {
@@ -588,7 +588,7 @@ TEST_CASE("quests: A1Q4 the Malus init and Wirt's gold") {
     CHECK(pTools->pQuestSpecificData.pA1Q3->bMalusTaken == 1);
     CHECK(pTools->pQuestSpecificData.pA1Q3->nMalusGUID == (int32_t)tMalus.Guid());
     CHECK(pTools->pQuestSpecificData.pA1Q3->nMalusMode == 2);
-    CHECK(Mode(tMalus.Get()) == 2);
+    CHECK(Mode(tMalus.Get()) == OBJECT_MODE_OPENED);
 
     // DropShieldRewards (Wirt's body event): 10..19 drops armed (RollRange(10, 20)), the drop code
     // 'gld ', one gold pile dropped and counted down.

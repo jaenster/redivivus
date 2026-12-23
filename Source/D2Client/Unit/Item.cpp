@@ -742,14 +742,14 @@ void __fastcall SetAnimModeAndPlace(::UNIT * pUnit, ROOM * pRoom, int32_t nX, in
     if (nAnimMode >= 7) {
       return;
     }
-    if ((UnitGetMode(pUnit) == PMODE_TOWNNEUTRAL || UnitGetMode(pUnit) == PMODE_RUN) && nAnimMode != 5 && nAnimMode != 3) {
+    if ((UnitGetMode(pUnit) == ITEM_MODE_FLIPPY || UnitGetMode(pUnit) == ITEM_MODE_GROUND) && nAnimMode != ITEM_MODE_FLIPPY && nAnimMode != ITEM_MODE_GROUND) {
       D2Common::Units::RemoveCollisionVector(pUnit);
     }
 
-    pUnit->eAnimMode.ePlayerMode = nAnimMode;
+    pUnit->eAnimMode.eItemMode = nAnimMode;
     D2Common::Unit::DrlgRoomClearUnitRoomLink(pUnit);
     switch (UnitGetMode(pUnit)) {
-      case PMODE_TOWNNEUTRAL:
+      case ITEM_MODE_FLIPPY:
         D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
       D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
       D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
@@ -759,22 +759,22 @@ void __fastcall SetAnimModeAndPlace(::UNIT * pUnit, ROOM * pRoom, int32_t nX, in
       break;
       default:
         return;
-      case PMODE_RUN:
+      case ITEM_MODE_GROUND:
         D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
       D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
       D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
       D2Common::Units::InitAnimMode(pUnit);
       break;
-      case PMODE_GETHIT:
+      case ITEM_MODE_HAND:
         Sound::SoundPlaySound(SOUND_ITEM_WAND, nullptr, 0, 0, 0);
-      case MMODE_DEATH:
+      case ITEM_MODE_INVGRID:
 
-      case PMODE_NEUTRAL:
+      case ITEM_MODE_INVBODY:
 
-      case MMODE_WALK:
+      case ITEM_MODE_INVBELT:
 
-      case PMODE_TOWNWALK:
+      case ITEM_MODE_ITEMINV:
         pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       break;
     }
@@ -832,16 +832,16 @@ void __fastcall UpdateItemAnimation(::UNIT * pUnit) {
     {
       uint32_t bAtEndOfCycle;
       switch (UnitGetMode(pUnit)) {
-        case PMODE_TOWNNEUTRAL:
+        case ITEM_MODE_FLIPPY:
           bAtEndOfCycle = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
         if (bAtEndOfCycle) {
-          pUnit->eAnimMode.ePlayerMode = PMODE_RUN;
+          pUnit->eAnimMode.eItemMode = ITEM_MODE_GROUND;
           break;
         }
 
         D2Common::Units::UpdateFrame(pUnit);
         return;
-        case PMODE_RUN:
+        case ITEM_MODE_GROUND:
           pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
         bHasOverlay = Engine::Gfx::HasOverlayOfType(pUnit, 0x46);
         if (bHasOverlay) {
@@ -849,15 +849,15 @@ void __fastcall UpdateItemAnimation(::UNIT * pUnit) {
         }
 
         break;
-        case MMODE_DEATH:
+        case ITEM_MODE_INVGRID:
 
-        case PMODE_NEUTRAL:
+        case ITEM_MODE_INVBODY:
 
-        case MMODE_WALK:
+        case ITEM_MODE_INVBELT:
 
-        case PMODE_GETHIT:
+        case ITEM_MODE_HAND:
 
-        case PMODE_TOWNWALK:
+        case ITEM_MODE_ITEMINV:
           pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
         return;
         default:
@@ -1287,7 +1287,7 @@ void __fastcall HandleItemRepairBreak(D2SCmdSetItemBrokenStrc * pPacket) {
 
     *(uint8_t*)(char*)&nItemComponent = D2Common::Units::GetItemComponent(pUnit, pItem);
     nItemComponent = (uint32_t)(uint8_t)nItemComponent;
-    eD2PlayerAnimMode eAnimMode = UnitGetMode(pItem);
+    eD2ItemAnimMode eAnimMode = UnitGetMode(pItem);
     if (pPacket->dwItemState == 0x100) {
       D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_BROKEN, pPacket->dwBrokenFlag);
       Units::IfPlayer(pUnit);
@@ -1434,7 +1434,7 @@ void __fastcall HandleItemAddToGround(uint8_t * pBytes) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pItem, 5);
+    D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_FLIPPY);
     sPlayItemDropSound(pItem);
 }
 
@@ -1443,7 +1443,7 @@ void __fastcall HandleItemPickedFromGround(uint8_t * pBytes) {
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 8, pBytes[2] - 8, 0, &stItemDetails);
     D2InventoryStrc* pInventory = Player::GetPlayerUnitUI()->pInventory;
-    if (stItemDetails.nAnimMode != 4) {
+    if (stItemDetails.nAnimMode != ITEM_MODE_HAND) {
       return;
     }
     if (CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM)) {
@@ -2486,11 +2486,11 @@ void __fastcall HandleItemSwapInContainer(uint8_t * pPacket) {
     if (!pFoundItem) {
       return;
     }
-    if (UnitGetMode(pFoundItem) == MMODE_DEATH) {
+    if (UnitGetMode(pFoundItem) == ITEM_MODE_INVGRID) {
       sHandleSwapContainerOldItem(pPacket, &stItemDetails);
       return;
     }
-    if (UnitGetMode(pFoundItem) != PMODE_GETHIT) {
+    if (UnitGetMode(pFoundItem) != ITEM_MODE_HAND) {
       return;
     }
 
@@ -2704,11 +2704,11 @@ void __fastcall HandleItemSwapInBelt(uint8_t * pBytes) {
     if (!pFoundItem) {
       return;
     }
-    if (UnitGetMode(pFoundItem) == MMODE_WALK) {
+    if (UnitGetMode(pFoundItem) == ITEM_MODE_INVBELT) {
       HandleSwapBeltOldItem(pBytes, &stItemDetails);
       return;
     }
-    if (UnitGetMode(pFoundItem) != PMODE_GETHIT) {
+    if (UnitGetMode(pFoundItem) != ITEM_MODE_HAND) {
       return;
     }
 
@@ -2916,7 +2916,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
     BOOL bAnyItemChanged;
     D2UnitDataItemDetailsStrc stItemDetails;
     ::UNIT* pPlayerUnit_lcl;
-    eD2PlayerAnimMode eItemAnimMode;
+    eD2ItemAnimMode eItemAnimMode;
     int32_t nLine;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket + 0xd, pPacket[2] - 0xd, 0, &stItemDetails);
     pPlayerUnit_lcl = Player::GetPlayerUnitUI();
@@ -3021,7 +3021,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
     }
 
     const uint8_t nAnimMode = stItemDetails.nAnimMode;
-    if (pUnit == pLocalPlayer && nAnimMode == 0) {
+    if (pUnit == pLocalPlayer && nAnimMode == ITEM_MODE_INVGRID) {
       pGridItem = CUnit::UnitGetFromId(*(int32_t*)(pbPacket + 4), UNIT_ITEM);
       if (pGridItem) {
         ::UNIT* pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pGridItem);
@@ -3049,7 +3049,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
       }
 
       UI::ui::SendMouseMoveMessage();
-    } else if (nAnimMode == 1) {
+    } else if (nAnimMode == ITEM_MODE_INVBODY) {
       ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, stItemDetails.nBodyLoc);
       Units::IfPlayer(pUnit);
       if (!pBodyItem) {
@@ -3117,7 +3117,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
       sRecalcAllEquippedItemsEBX(pUnit);
       UI::ui::SendMouseMoveMessage();
     } else if (pUnit == pLocalPlayer) {
-      if (nAnimMode == 2) {
+      if (nAnimMode == ITEM_MODE_INVBELT) {
         pGridItem = CUnit::UnitGetFromId(*(int32_t*)(pbPacket + 4), UNIT_ITEM);
         if (pGridItem) {
           if (D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pGridItem) != pGridItem) {
@@ -3134,7 +3134,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
 
         UI::Panel::ClearBeltSlotHover();
         pGridItem = sCreateItemFromBodyPacket(0, 0, 0, pbPacket, &stItemDetails);
-        if (stItemDetails.nAnimMode != 2) {
+        if (stItemDetails.nAnimMode != ITEM_MODE_INVBELT) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc69);
           exit(-1);
         }
@@ -3162,7 +3162,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc89);
           exit(-1);
         }
-      } else if (nAnimMode == 4) {
+      } else if (nAnimMode == ITEM_MODE_HAND) {
         UI::Panel::ClearBeltSlotHover();
         ::UNIT* pOldItem = CUnit::UnitGetFromId(*(int32_t*)(pbPacket + 4), UNIT_ITEM);
         if (pOldItem) {

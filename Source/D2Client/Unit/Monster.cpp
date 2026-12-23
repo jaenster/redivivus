@@ -345,7 +345,7 @@ static void sResetToNeutralFacingTarget(::UNIT * pUnit) {
 
     CUnit::FaceTarget(pUnit, 0);
     Path::SnapPositionToTileThunk(pUnit);
-    UnitMode::SetAnimMode(pUnit, PMODE_NEUTRAL);
+    UnitMode::SetAnimMode(pUnit, MMODE_NEUTRAL);
 }
 
 // Allocates and attaches a D2LightMapStrc to a monster unit. Computes the final light radius as the max of the monster's equipment light and its MonStats2 byLight value; special-cases Den of Evil quest monsters (clamped to radius 3). Replaces any existing light map and updates the unit's stored light radius.
@@ -795,7 +795,7 @@ void __fastcall TransformToClassId(::UNIT * pUnit, int32_t nClassId) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_poisonresist, pMonStatsTxt->aResPo[nDifficulty], 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, 0x8000, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, 0x8000, 0);
-    D2Common::Units::ChangeAnimMode(pUnit, 1);
+    D2Common::Units::ChangeAnimMode(pUnit, MMODE_NEUTRAL);
     pUnit->nGfxCurrentFrame = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, pUnit->nFrameCount);
 
     if (pMonStats2Txt->aFlagBytes[TXTMonStats2Field0x04DWORD_ns::isSel >> 3] & Fog::BitBuffer::gadwBitMasks[TXTMonStats2Field0x04DWORD_ns::isSel & 7]) {
@@ -1361,7 +1361,7 @@ void __fastcall SpawnBloodParticles(::UNIT * pUnit, int nDefaultCount, int nBloo
       return;
     }
 
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == PMODE_RUN && D2_SeedRoll(&pUnit->sSeed) % 3) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == MMODE_GETHIT && D2_SeedRoll(&pUnit->sSeed) % 3) {
       return;
     }
 
@@ -2518,7 +2518,7 @@ void __fastcall UpdateUnitNameplate(::UNIT * pDynamicPath) {
       }
     }
 
-    eD2PlayerAnimMode eAnimMode;
+    eD2MonsterAnimMode eAnimMode;
     eAnimMode = UnitGetMode(pDynamicPath);
     if ((int)eAnimMode >= 0x10) {
       return;
@@ -2541,7 +2541,7 @@ void __fastcall UpdateUnitNameplate(::UNIT * pDynamicPath) {
         }
     }
 
-    if (eAnimMode == PMODE_NEUTRAL) {
+    if (eAnimMode == MMODE_NEUTRAL) {
       nCheckResult = GetNameModifierStringId(pDynamicPath, 1);
       if (!nCheckResult) {
         pUnitDynamicPath = pDynamicPath->pPath.pDynamicPath;
@@ -2569,7 +2569,7 @@ void __fastcall UpdateUnitNameplate(::UNIT * pDynamicPath) {
     }
     if (pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
       bIsCritter = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nClassId, TXTMonStats2Field0x04DWORD_ns::critter);
-      if (!bIsCritter && UnitGetMode(pDynamicPath) == PMODE_NEUTRAL) {
+      if (!bIsCritter && UnitGetMode(pDynamicPath) == MMODE_NEUTRAL) {
         nCheckResult = D2Common::Units::CheckFlags(pDynamicPath, UNITFLAG_ISMERC);
         if (!nCheckResult && nClassId != 0x219 && nClassId != 0x21a && nClassId != 0x21b) {
           pTargetUnit = Player::GetPlayerUnitUI();

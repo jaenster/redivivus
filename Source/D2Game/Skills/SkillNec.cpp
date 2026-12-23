@@ -205,7 +205,7 @@ BOOL __fastcall SrvStFuncIsGroundItemForIronGolem(::SGAMEDATA * pGame, ::UNIT * 
     if (UnitGetType(pTarget) != UNIT_ITEM) {
       return 0;
     }
-    if (UnitGetMode(pTarget) != PMODE_RUN) {
+    if (UnitGetMode(pTarget) != ITEM_MODE_GROUND) {
       return 0;
     }
 
@@ -1427,7 +1427,7 @@ BOOL __fastcall SrvDoFuncIronGolem(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
       EINVBODYLOC nBodyLoc1;
       EINVBODYLOC nBodyLoc2;
       D2Common::ITEMS::Items::GetTxtItemTypesBodyLoc1andBodyLoc2(pTargetItem, &nBodyLoc1, &nBodyLoc2);
-      D2Common::Units::ChangeAnimMode(pTargetItem, 4);
+      D2Common::Units::ChangeAnimMode(pTargetItem, ITEM_MODE_HAND);
       ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pGolem, !pTargetItem ? -1 : UnitGetId(pTargetItem), nBodyLoc1, 1, nullptr);
     }
 

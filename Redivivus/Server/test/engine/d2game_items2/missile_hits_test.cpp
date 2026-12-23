@@ -59,7 +59,7 @@ Shooter MakeShooter() {
     t.pGame = GetWorld()->pGame;
     t.pRoom = EngineTest::PopulatedRoom(t.pGame, LEVEL_ColdPlains, &t.nX, &t.nY);
     if (t.pRoom) {
-        t.pMonster = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, t.pRoom, 0, t.nX, t.nY, 1);
+        t.pMonster = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, t.pRoom, 0, t.nX, t.nY, MMODE_NEUTRAL);
     }
     return t;
 }
@@ -97,7 +97,7 @@ UNIT * SpawnKind(const Shooter & t, bool bUndead, bool bDemon, int nDx) {
         if (((b1 & 0x18) != 0) != bUndead || ((b1 & 0x20) != 0) != bDemon) {
             continue;
         }
-        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, t.pRoom, i, t.nX + nDx, t.nY + 2, 1);
+        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, t.pRoom, i, t.nX + nDx, t.nY + 2, MMODE_NEUTRAL);
         if (pMon) {
             return pMon;
         }
@@ -118,7 +118,7 @@ UNIT * SpawnSize(const Shooter & t, bool bSmall, bool bLarge, int nDx) {
         if (bIsSmall != bSmall || bIsLarge != bLarge) {
             continue;
         }
-        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, t.pRoom, i, t.nX + nDx, t.nY - 2, 1);
+        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, t.pRoom, i, t.nX + nDx, t.nY - 2, MMODE_NEUTRAL);
         if (pMon) {
             return pMon;
         }

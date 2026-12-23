@@ -443,7 +443,7 @@ TEST_CASE("quests: A3Q1 the tome object drops the tome once and opens the hand-i
     pBlock->nTomeObjectMode = 0;
     D2ObjectInitFnArg tInit = MakeInitArg(tPlayer, tTome.Get());
     A3Q1::InitObjectMode(pQuest, &tInit);
-    CHECK(UnitGetMode(tTome.Get()) == 0);
+    CHECK(UnitGetMode(tTome.Get()) == OBJECT_MODE_NEUTRAL);
     A3Q1::InitObjectMode(nullptr, &tInit);  // no quest: nothing, no crash
     // Completed: only a sound, no drop.
     D2ObjectOperateFnArg tOp = MakeOperateArg(tPlayer, tTome.Get());
@@ -456,7 +456,7 @@ TEST_CASE("quests: A3Q1 the tome object drops the tome once and opens the hand-i
     pQuest->nStateFlagPrev = 0;
     pBlock->nPlayersInArea = 0;
     CHECK(A3Q1::OperateFuncActivateLamEsensTome(&tOp) == 0);
-    CHECK(UnitGetMode(tTome.Get()) == 2);
+    CHECK(UnitGetMode(tTome.Get()) == OBJECT_MODE_OPENED);
     CHECK(pBlock->nPlayersInArea == 1);
     CHECK(pBlock->bNotifiedPlayers == 1);
     CHECK(bool(pBlock->bCheckPartyForTome));
@@ -475,7 +475,7 @@ TEST_CASE("quests: A3Q1 the tome object drops the tome once and opens the hand-i
     pBlock->nTomeObjectMode = 0;
     pQuest->bIsNotIntroduction = 0;
     A3Q1::InitObjectMode(pQuest, &tInit);
-    CHECK(UnitGetMode(tTome.Get()) == 2);
+    CHECK(UnitGetMode(tTome.Get()) == OBJECT_MODE_OPENED);
     // Not introduced: the operate function returns at once.
     CHECK(A3Q1::OperateFuncActivateLamEsensTome(&tOp) == 0);
 }

@@ -119,7 +119,7 @@ struct Spawned {
     UNIT * pUnit = nullptr;
     Spawned(int nClass, int nDx, int nDy) {
         World * w = GetWorld();
-        pUnit = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, nClass, w->nX + nDx, w->nY + nDy, 1);
+        pUnit = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, nClass, w->nX + nDx, w->nY + nDy, MMODE_NEUTRAL);
     }
     ~Spawned() {
         if (pUnit) {

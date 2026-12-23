@@ -39,11 +39,11 @@ UNIT * Find(uint32_t nGuid) {
 Duel MakeDuel(int nClass, int nDistance, int nTargetClass = 0) {
     World * pWorld = GetWorld();
     Duel t;
-    t.pMonster = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, nClass, pWorld->nX, pWorld->nY, 1);
+    t.pMonster = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, nClass, pWorld->nX, pWorld->nY, MMODE_NEUTRAL);
     if (!t.pMonster) {
         return t;
     }
-    t.pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, nTargetClass, pWorld->nX + nDistance, pWorld->nY, 1);
+    t.pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, nTargetClass, pWorld->nX + nDistance, pWorld->nY, MMODE_NEUTRAL);
     if (!t.pTarget) {
         return t;
     }

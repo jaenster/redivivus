@@ -1946,7 +1946,7 @@ void __fastcall FillCharacterPreviewInfo(SCLIENT * pClient, uint8_t * pPreview) 
       const uint32_t eMode = UnitGetMode(pUnit);
       const uint16_t wCharStatus = pClient->nCharacterStatus;
       uint32_t nCharStatus = wCharStatus;
-      if ((eMode == PMODE_DEAD || eMode == MMODE_DEATH) && (wCharStatus & 4)) {
+      if ((eMode == PMODE_DEAD || eMode == PMODE_DEATH) && (wCharStatus & 4)) {
         nCharStatus |= 8;
       } else {
         nCharStatus &= 0xfff7;

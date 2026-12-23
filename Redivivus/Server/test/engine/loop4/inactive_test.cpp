@@ -85,7 +85,7 @@ uint32_t Roll(uint32_t nLow, uint32_t nHigh) {
 
 UNIT * Skeleton(int nDX, int nDY) {
     World * pWorld = GetWorld();
-    return D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + nDX, pWorld->nY + nDY, 1);
+    return D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, kSkeleton, pWorld->nX + nDX, pWorld->nY + nDY, MMODE_NEUTRAL);
 }
 
 }  // namespace loop4_inactive
@@ -182,7 +182,7 @@ TEST_CASE("loop4 inactive: a resurrected monster is saved even in a level that s
     REQUIRE(pTown != nullptr);
     UnitScope tScope;
     ResetSeed(0x4c31);
-    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kSkeleton, nX + 3, nY + 4, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kSkeleton, nX + 3, nY + 4, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);

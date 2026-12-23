@@ -312,7 +312,7 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     pBlock->nTransformStep = 0;
     CHECK(A5Q3::TransformFrozenAnya(pGame, pQuest) == 0);
     CHECK(pBlock->nTransformStep == 1);
-    CHECK(UnitGetMode(pIce) == 2);
+    CHECK(UnitGetMode(pIce) == OBJECT_MODE_OPENED);
     CHECK(A5Q3::TransformFrozenAnya(pGame, pQuest) == 1);
     CHECK(pBlock->nTransformStep == 2);
     CHECK(pBlock->bAnyaTransformed == 1);

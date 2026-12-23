@@ -121,7 +121,7 @@ TEST_CASE("quests: A4Q3 the idle forge struck without the soulstone only opens a
     UNIT * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
     REQUIRE(pForge);
     const int32_t nModeWas = (int32_t)UnitGetMode(pForge);
-    D2Common::Units::ChangeAnimMode(pForge, 0);
+    D2Common::Units::ChangeAnimMode(pForge, OBJECT_MODE_NEUTRAL);
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
@@ -143,7 +143,7 @@ TEST_CASE("quests: A4Q3 the idle forge struck without the soulstone only opens a
     pQuest->nStateFlag = 0;
     CHECK(A4Q3::OperateFuncHellforgeSmash(&tOp) == 0);
     CHECK(pQuest->nStateFlag == 1);
-    CHECK(UnitGetMode(pForge) == 0);
+    CHECK(UnitGetMode(pForge) == OBJECT_MODE_NEUTRAL);
     // RewardAwaits: returns before looking at the forge
     pQuest->nStateFlag = 0;
     D2GamePlayersQuestTest::Set(pRecord, QUEST_HellsForge, QUESTSTATE_RewardAwaits);

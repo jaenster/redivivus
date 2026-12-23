@@ -264,7 +264,7 @@ static uint32_t __stdcall DrawWorldIsUnitInLineOfSight(::UNIT * pOtherUnit) {
       switch (UnitGetType(pOtherUnit)) {
         case UNIT_PLAYER:
           pUnit = UNIT::Player::UnitGetControlUnit();
-        if (pUnit == pOtherUnit || UnitGetMode(pOtherUnit) == MMODE_DEATH || UnitGetMode(pOtherUnit) == PMODE_DEAD) {
+        if (pUnit == pOtherUnit || UnitGetMode(pOtherUnit) == PMODE_DEATH || UnitGetMode(pOtherUnit) == PMODE_DEAD) {
           pOtherUnit->eUnitFlagsEx |= UNITFLAGEX_ISINLOS;
           return 1;
         }
@@ -276,7 +276,7 @@ static uint32_t __stdcall DrawWorldIsUnitInLineOfSight(::UNIT * pOtherUnit) {
             return 1;
           }
         case UNIT_MONSTER:
-          if (UnitGetMode(pOtherUnit) == MMODE_DEATH || UnitGetMode(pOtherUnit) == PMODE_KICK) {
+          if (UnitGetMode(pOtherUnit) == MMODE_DEATH || UnitGetMode(pOtherUnit) == MMODE_DEAD) {
             pOtherUnit->eUnitFlagsEx |= UNITFLAGEX_ISINLOS;
             return 1;
           }

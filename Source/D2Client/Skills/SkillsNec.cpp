@@ -498,7 +498,7 @@ BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(::UNIT * pUnit, eD2Ski
     if (!nItemBitField) {
       return 0;
     }
-    if (UnitGetMode(pTargetItem) != PMODE_RUN) {
+    if (UnitGetMode(pTargetItem) != ITEM_MODE_GROUND) {
       return 0;
     }
 

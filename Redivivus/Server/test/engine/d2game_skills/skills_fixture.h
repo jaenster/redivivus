@@ -178,7 +178,7 @@ inline int Y(UNIT * pUnit) {
 // A monster of class nClass nDx tiles east and nDy south of pNear (monsters spawn hostile to players).
 inline UNIT * SpawnNear(UNIT * pNear, int nClass, int nDx, int nDy) {
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pNear);
-    return D2Game::Monsters::Spawn::SpawnMonster(Game(), pRoom ? pRoom : GetWorld()->pRoom, nClass, X(pNear) + nDx, Y(pNear) + nDy, 1);
+    return D2Game::Monsters::Spawn::SpawnMonster(Game(), pRoom ? pRoom : GetWorld()->pRoom, nClass, X(pNear) + nDx, Y(pNear) + nDy, MMODE_NEUTRAL);
 }
 
 // A monster beside pNear killed by pKiller and left lying as a corpse (its death animation runs out on

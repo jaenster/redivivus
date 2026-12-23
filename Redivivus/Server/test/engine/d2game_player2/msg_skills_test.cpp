@@ -119,7 +119,7 @@ TEST_CASE("d2game player: outside town 0x05 starts an attack in place and it run
     REQUIRE(tMoor.bOk);
     d2game_units::UnitScope tScope;
     UNIT * pUnit = tPlayer.pUnit;
-    D2Common::Units::ChangeAnimMode(pUnit, 1);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
     const POINT tAt = At(pUnit);
     // The barbarian's left skill is Attack (CharStats.txt): PlrModesMoveToLocation starts attack 1 or 2.
     CHECK(Send(tPlayer, XY(0x05, tAt.x + 1, tAt.y)) == kOk);
@@ -130,10 +130,10 @@ TEST_CASE("d2game player: outside town 0x05 starts an attack in place and it run
     CHECK(UnitGetMode(pUnit) != kModeAttack1);
     CHECK(UnitGetMode(pUnit) != kModeAttack2);
     // A dead player casts nothing (sCastSkillOnLocation): the mode stays dead (17).
-    D2Common::Units::ChangeAnimMode(pUnit, 17);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_DEAD);
     CHECK(Send(tPlayer, XY(0x05, tAt.x + 1, tAt.y)) == kOk);
-    CHECK(UnitGetMode(pUnit) == 17);
-    D2Common::Units::ChangeAnimMode(pUnit, 1);
+    CHECK(UnitGetMode(pUnit) == PMODE_DEAD);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
 }
 
 TEST_CASE("d2game player: outside town 0x06 goes to a monster and attacks it") {
@@ -144,14 +144,14 @@ TEST_CASE("d2game player: outside town 0x06 goes to a monster and attacks it") {
     REQUIRE(tMoor.bOk);
     d2game_units::UnitScope tScope;
     UNIT * pUnit = tPlayer.pUnit;
-    D2Common::Units::ChangeAnimMode(pUnit, 1);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
     const POINT tAt = At(pUnit);
     // Far enough that the target is out of melee reach on whatever spot SpawnMonster settles it:
     // IsInMeleeRange (mac 0019242c) reaches GetMeleeRange + 2 past both units' sizes, a few subtiles.
     UNIT * pMonster = nullptr;
     const int aOff[4][2] = {{12, 0}, {-12, 0}, {0, 12}, {0, -12}};
     for (int k = 0; k < 4 && !pMonster; k++) {
-        pMonster = D2Game::Monsters::Spawn::SpawnMonster(tPlayer.pGame, D2Common::Units::UnitGetRoom(pUnit), 0, tAt.x + aOff[k][0], tAt.y + aOff[k][1], 1);
+        pMonster = D2Game::Monsters::Spawn::SpawnMonster(tPlayer.pGame, D2Common::Units::UnitGetRoom(pUnit), 0, tAt.x + aOff[k][0], tAt.y + aOff[k][1], MMODE_NEUTRAL);
         if (pMonster && abs(At(pMonster).x - tAt.x) < 8 && abs(At(pMonster).y - tAt.y) < 8) {
             D2Game::UNIT::SUnit::FreeServerUnit(tPlayer.pGame, pMonster);
             pMonster = nullptr;
@@ -162,7 +162,7 @@ TEST_CASE("d2game player: outside town 0x06 goes to a monster and attacks it") {
     // sProcessSkillOnEntity: out of melee range the player first goes to the target (walk 2 or run 3,
     // sStartModeID), and the attack starts once it is in range.
     uint32_t eMode = UnitGetMode(pUnit);
-    CHECK((eMode == 2 || eMode == 3));
+    CHECK((eMode == PMODE_WALK || eMode == PMODE_RUN));
     bool bAttacked = eMode == kModeAttack1 || eMode == kModeAttack2;
     for (int i = 0; i < 150 && !bAttacked; i++) {
         d2game_units::Tick(1);
@@ -182,7 +182,7 @@ TEST_CASE("d2game player: outside town the sorceress casts Fire Bolt with 0x0C a
     REQUIRE(tMoor.bOk);
     d2game_units::UnitScope tScope;
     UNIT * pUnit = tPlayer.pUnit;
-    D2Common::Units::ChangeAnimMode(pUnit, 1);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
     const POINT tAt = At(pUnit);
     // Fire Bolt (36) on the right hand, as 0x3C selects it.
     CHECK(Send(tPlayer, Pkt(0x3c).U16(36).U8(0).U8(0x00).U32(0xffffffff)) == kOk);
@@ -195,7 +195,7 @@ TEST_CASE("d2game player: outside town the sorceress casts Fire Bolt with 0x0C a
     CHECK(UnitGetMode(pUnit) != kModeCast);
     // Without mana the cast is refused (CanUseSkill): the mode does not become cast.
     StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, 0, 0);
-    D2Common::Units::ChangeAnimMode(pUnit, 1);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
     CHECK(Send(tPlayer, XY(0x0c, tAt.x + 5, tAt.y)) == kOk);
     CHECK(UnitGetMode(pUnit) != kModeCast);
 }

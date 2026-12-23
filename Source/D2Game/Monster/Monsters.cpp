@@ -1621,7 +1621,7 @@ void __fastcall TeleHeal(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     }
 
     SKILLS::SkillsServer::SetSkill(pUnit, SKILL_MonTeleport, 1, 1);
-    D2Common::Skills::SetSkillMode(D2Common::Skills::GetSkillByEnum(pUnit, SKILL_MonTeleport), 4);
+    D2Common::Skills::SetSkillMode(D2Common::Skills::GetSkillByEnum(pUnit, SKILL_MonTeleport), MMODE_ATTACK1);
     Monster::AI::SetUnsetAiFlags0x20(pUnit, 1);
 }
 
@@ -2430,7 +2430,7 @@ void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, ::UNIT * pUnit, ui
 
 // 1.14d mac: 001e7987
 void __fastcall CastLightningUniqueBoltsIfNotGetHit(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
-    if (!(bShouldTrigger && (!pUnit || UnitGetMode(pUnit) != PMODE_RUN))) {
+    if (!(bShouldTrigger && (!pUnit || UnitGetMode(pUnit) != MMODE_GETHIT))) {
       return;
     }
 
@@ -2710,7 +2710,7 @@ void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_
     for (int i = 0; i < 0x10; i++) {
       ::UNIT* pBeltItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, i);
       if (pBeltItem) {
-        if (UnitGetType(pBeltItem) != UNIT_ITEM || UnitGetMode(pBeltItem) != MMODE_WALK) {
+        if (UnitGetType(pBeltItem) != UNIT_ITEM || UnitGetMode(pBeltItem) != ITEM_MODE_INVBELT) {
           return;
         }
 
@@ -2895,7 +2895,7 @@ void __fastcall MissileSplitOnHit(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t 
 
 // 1.14d mac: 001e7728
 void __fastcall LightningEnchantedModeChange(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
-    if (!(bShouldTrigger && pUnit && UnitGetMode(pUnit) == PMODE_RUN)) {
+    if (!(bShouldTrigger && pUnit && UnitGetMode(pUnit) == MMODE_GETHIT)) {
       return;
     }
 
@@ -2982,7 +2982,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUn
       return;
     }
 
-    Monster::AI::UnitCastSkill(pGame, pUnit, 8, SKILL_SelfResurrect, nullptr, 0, 0);
+    Monster::AI::UnitCastSkill(pGame, pUnit, MMODE_SKILL1, SKILL_SelfResurrect, nullptr, 0, 0);
     if (pUnit) {
       pUnit->eUnitFlags &= ~(UNITFLAG_NOXP | UNITFLAG_NOTC);
     }

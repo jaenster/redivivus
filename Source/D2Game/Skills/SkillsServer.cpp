@@ -562,7 +562,7 @@ uint32_t __fastcall CheckTargetFlags(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t n
       if (eAnimMode == PMODE_DEAD) {
         return 0;
       }
-      if (eAnimMode == MMODE_DEATH) {
+      if (eAnimMode == PMODE_DEATH) {
         return 0;
       }
 
@@ -575,11 +575,11 @@ uint32_t __fastcall CheckTargetFlags(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t n
         }
       eAnimMode = UnitGetMode(pUnit2);
       if (nTargetFlags & 0x1000) {
-        if (eAnimMode != PMODE_KICK) {
+        if (eAnimMode != MMODE_DEAD) {
           return 0;
         }
       } else {
-        if (eAnimMode == PMODE_KICK) {
+        if (eAnimMode == MMODE_DEAD) {
           return 0;
         }
         if (eAnimMode == MMODE_DEATH) {
@@ -1839,7 +1839,7 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, ::UNIT * pUn
         nLine = UnitGetClass(pUnit);
       }
 
-      pNewPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nLine, ptPortalPos.x, ptPortalPos.y, pGame, pRoomDest, 1, 2, 0);
+      pNewPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nLine, ptPortalPos.x, ptPortalPos.y, pGame, pRoomDest, 1, OBJECT_MODE_OPENED, 0);
       if (!pNewPortal) {
         if (!pUnit) {
           nUnitGUID = -1;
@@ -1864,7 +1864,7 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, ::UNIT * pUn
       byPortalFlags = D2Common::Units::GetObjectPortalFlags(pNewPortal);
       byPortalFlags |= 3;
       D2Common::Units::SetObjectPortalFlags(pNewPortal, byPortalFlags);
-      D2Common::Units::ChangeAnimMode(pNewPortal, 2);
+      D2Common::Units::ChangeAnimMode(pNewPortal, OBJECT_MODE_OPENED);
       UNIT::SUnit::LinkPortalCoords(pUnit, pNewPortal);
       D2Common::Units::StoreOwner(pUnit, pNewPortal);
       D2Common::Units::StoreOwner(pNewPortal, pUnit);
@@ -1922,12 +1922,12 @@ BOOL __fastcall SpawnPortal(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom, i
           return 0;
         }
 
-        pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, nPosX, nPosY, pGame, pSpawnRoom, 1, 1, 0);
+        pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, nPosX, nPosY, pGame, pSpawnRoom, 1, OBJECT_MODE_OPERATING, 0);
         if (ppPortal) {
           *ppPortal = pPortal;
         }
 
-        D2Common::Units::ChangeAnimMode(pPortal, 1);
+        D2Common::Units::ChangeAnimMode(pPortal, OBJECT_MODE_OPERATING);
         pPortal = LinkPortal(pGame, pUnit, pPortal, eLevel, eLevelIdLocal);
         if (!pPortal) {
           return 0;
@@ -2793,7 +2793,7 @@ BOOL __fastcall ForceAttackTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * 
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
           {
-            PLAYER::PlayerModes::StartModeID(pGame, pUnit, pSkill, 7, GetTypeInline(pTarget), GetGUIDInline(pTarget), 1);
+            PLAYER::PlayerModes::StartModeID(pGame, pUnit, pSkill, PMODE_ATTACK1, GetTypeInline(pTarget), GetGUIDInline(pTarget), 1);
             break;
           }
         case UNIT_MONSTER:
@@ -3806,7 +3806,7 @@ BOOL __fastcall SrvStartSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSk
           return 0;
         }
 
-        PLAYER::PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, 5, 0, 0, 1);
+        PLAYER::PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, PMODE_TOWNNEUTRAL, 0, 0, 1);
         return 0;
       }
     }
@@ -3985,7 +3985,7 @@ int32_t __fastcall StartCurrentSkill(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     eD2Skills eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0xbff);
     if (!sCheckSkillTarget(pGame, pUnit, eSkill)) {
       if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-        PLAYER::PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, 5, 0, 0, 1);
+        PLAYER::PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, PMODE_TOWNNEUTRAL, 0, 0, 1);
       }
 
       return 0;
@@ -4014,7 +4014,7 @@ int32_t __fastcall StartCurrentSkill(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         D2Common::Units::SetCurrentSkill(pUnit, nullptr);
         switch (GetTypeInline(pUnit)) {
           case UNIT_PLAYER:
-            PLAYER::PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, 5, 0, 0, 1);
+            PLAYER::PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, PMODE_TOWNNEUTRAL, 0, 0, 1);
             break;
           case UNIT_MONSTER:
             return 0;
@@ -4026,7 +4026,7 @@ int32_t __fastcall StartCurrentSkill(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
     int32_t nResult = SrvStartSkill(pGame, pUnit, eSkill, nSkillLevel, 0);
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && !nResult) {
-      PLAYER::PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, 5, 0, 0, 1);
+      PLAYER::PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, PMODE_TOWNNEUTRAL, 0, 0, 1);
     }
 
     return nResult;

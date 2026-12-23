@@ -177,7 +177,7 @@ inline void D2cFreeItem(UNIT * pItem) {
 // Worn at a body location in equipment mode (itemmodes.txt 1), as the game records it.
 inline void D2cWear(UNIT * pPlayer, UNIT * pItem, int nLoc) {
     pItem->uTypeData.pUnitDataItem->eBodyLoc = (EINVBODYLOC)nLoc;
-    pItem->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)1;
+    pItem->eAnimMode.eItemMode = ITEM_MODE_INVBODY;
     REQUIRE(D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pPlayer->pInventory, pItem, nLoc) == 1);
 }
 

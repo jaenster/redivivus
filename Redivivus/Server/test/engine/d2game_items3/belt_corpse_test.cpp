@@ -90,7 +90,7 @@ TEST_CASE("d2game items3: corpse gear the player is too weak to wear goes into t
     StatsEx::SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
     {
         NormalDifficulty tNormal(pGame);
-        Modes::PlrModesDeath(pGame, pUnit, 0, nullptr);
+        Modes::PlrModesDeath(pGame, pUnit, PMODE_DEATH, nullptr);
         Modes::PlrModesOnModeComplete(pGame, pUnit, 0, 0);
     }
     REQUIRE(Inv::GetCorpseCount(pUnit->pInventory) == 1);

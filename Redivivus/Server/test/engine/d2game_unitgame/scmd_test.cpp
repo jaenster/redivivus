@@ -48,7 +48,7 @@ struct Setup {
     Setup(const char * szName, uint32_t nSeed) : tP(3, szName) {
         World * w = GetWorld();
         ResetSeed(nSeed);
-        pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+        pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
     }
 };
 

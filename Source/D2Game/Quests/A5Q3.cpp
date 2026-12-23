@@ -275,7 +275,7 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
     D2Common::Units::GetCoords(pAnya, &sCoords);
     ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pAnya), sCoords.x, sCoords.y);
     if (pRoom) {
-      ::UNIT* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sCoords.x, sCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
+      ::UNIT* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sCoords.x, sCoords.y, pQuestData->pGame, pRoom, 1, OBJECT_MODE_OPERATING, 0);
       if (pPortal) {
         pA5Q3->bPortalSpawned = 1;
         pA5Q3->nPortalGUID = D2Common::Units::GetGUIDInline(pPortal);
@@ -1227,7 +1227,7 @@ void __fastcall SpawnFrozenAnya(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    ::UNIT* pFrozenAnya = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x22e, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), pGame, D2Common::Units::UnitGetRoom(pUnit), true, 0, 0);
+    ::UNIT* pFrozenAnya = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x22e, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), pGame, D2Common::Units::UnitGetRoom(pUnit), true, OBJECT_MODE_NEUTRAL, 0);
     if (pFrozenAnya) {
       pFrozenAnya->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
       pQuestSpecificData->bFrozenAnyaSpawning = '\x01';
@@ -1319,7 +1319,7 @@ void __fastcall InitFuncNihlathakStartOutsideTown(D2ObjectInitFnArg * pInitArg) 
 
     const uint32_t nSuperUnique = static_cast<uint16_t>(D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x3c]);
     int32_t nMonsterClassId = D2Common::DATATBLS::MonsterTbls::MapSuperUniqueId(2, nSuperUnique);
-    ::UNIT* pSpawnedMonster = Monsters::Spawn::SpawnMonster(pInitArg->pGame, pInitArg->pRoom, nMonsterClassId, pInitArg->nX, pInitArg->nY, 1);
+    ::UNIT* pSpawnedMonster = Monsters::Spawn::SpawnMonster(pInitArg->pGame, pInitArg->pRoom, nMonsterClassId, pInitArg->nX, pInitArg->nY, MMODE_NEUTRAL);
     if (!pSpawnedMonster) {
       return;
     }
@@ -1332,23 +1332,23 @@ void __fastcall InitFuncNihlathakStartOutsideTown(D2ObjectInitFnArg * pInitArg) 
 // Neutral->Walk; while Walk in Harrogath counts ticks until bAnyaCanRun (then Run), elsewhere waits for bAnyaReachable;
 // Run->GetHit. Re-arms itself each frame (+0x19). Animates Anya's escort back to town.
 void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) {
-    eD2MonsterAnimMode eCurrentMode;
+    eD2ObjectAnimMode eCurrentMode;
     ROOM* pUnitRoom;
     eD2LevelId eLevelId;
     D2QuestDataA5Q3Strc* pA5Q3Data;
     if (!pUnit) {
-      eCurrentMode = MMODE_DEATH;
+      eCurrentMode = OBJECT_MODE_NEUTRAL;
     } else {
       eCurrentMode = UnitGetMode(pUnit);
     }
 
     switch (eCurrentMode) {
-      case MMODE_NEUTRAL:
+      case OBJECT_MODE_OPERATING:
         {
-          D2Common::Units::ChangeAnimMode(pUnit, MMODE_WALK);
+          D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
           break;
         }
-      case MMODE_WALK:
+      case OBJECT_MODE_OPENED:
         {
           pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
           pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -1359,10 +1359,10 @@ void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) 
               pA5Q3Data->bAnyaCanRun = 1;
             }
             if (pA5Q3Data->bAnyaCanRun) {
-              D2Common::Units::ChangeAnimMode(pUnit, MMODE_GETHIT);
+              D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
             }
           } else if (pA5Q3Data->bAnyaReachable) {
-            D2Common::Units::ChangeAnimMode(pUnit, MMODE_GETHIT);
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
           }
 
           break;
@@ -1371,9 +1371,9 @@ void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) 
         {
           break;
         }
-      case MMODE_GETHIT:
+      case OBJECT_MODE_SPECIAL0:
         {
-          D2Common::Units::ChangeAnimMode(pUnit, MMODE_ATTACK1);
+          D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL1);
           break;
         }
     }
@@ -1423,7 +1423,7 @@ BOOL __fastcall SpawnPortalNearAnya(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       pA5Q3Data->sAnyaPosition.x += 3;
       pA5Q3Data->sAnyaPosition.y += 3;
     } else {
-      pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, pA5Q3Data->sAnyaPosition.x, pA5Q3Data->sAnyaPosition.y, pGame, pNearbyRoom, 1, 1, 0);
+      pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, pA5Q3Data->sAnyaPosition.x, pA5Q3Data->sAnyaPosition.y, pGame, pNearbyRoom, 1, OBJECT_MODE_OPERATING, 0);
       if (pPortalUnit) {
         pA5Q3Data->bAnyaPositionStored = 1;
         pA5Q3Data->nAnyaPortalGUID = UnitGetId(pPortalUnit);
@@ -1573,7 +1573,7 @@ uint8_t __fastcall TransformFrozenAnya(::SGAMEDATA * pGame, D2QuestDataStrc * pQ
       int nFrozenAnyaGUID = pA1Q4Specific->nTransformStep;
       if (!nFrozenAnyaGUID) {
         if (pFrozenAnyaObj) {
-          D2Common::Units::ChangeAnimMode(pFrozenAnyaObj, 2);
+          D2Common::Units::ChangeAnimMode(pFrozenAnyaObj, OBJECT_MODE_OPENED);
           D2Common::Units::RemoveCollisionVector(pFrozenAnyaObj);
         }
 

@@ -311,7 +311,7 @@ TEST_CASE("quests: A3Q6 Mephisto's death completes, drops soulstones and opens t
     A3Q6::InitFuncHellGatePortal(&tInit);
     CHECK(pBlock->bBridgeObjectValid);
     CHECK(pBlock->nBridgeObjectGUID == UnitGetId(tGate.Get()));
-    CHECK(UnitGetMode(tGate.Get()) == 0);
+    CHECK(UnitGetMode(tGate.Get()) == OBJECT_MODE_NEUTRAL);
 
     D2QuestArgStrc tKill = MakeArg(tPlayer.pGame, 8, tPlayer.pUnit, tBoss.Get());
     A3Q6::MonsterKilledCallback(pQuest, &tKill);
@@ -327,7 +327,7 @@ TEST_CASE("quests: A3Q6 Mephisto's death completes, drops soulstones and opens t
     CHECK(Has(pMate, QUEST_TheGuardian, QUESTSTATE_CannotCompleteQuestInGame));
     CHECK(pBlock->bQuestTimerActive);
     CHECK(GameFlag(tPlayer.pGame, QUEST_TheGuardian, QUESTSTATE_JustCompleted));
-    CHECK(UnitGetMode(tGate.Get()) == 1);
+    CHECK(UnitGetMode(tGate.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nMephistoApproachMode == 2);
     CHECK(pBlock->nMephistoSoulstoneCount == 1);
     CHECK(pBlock->bMephistoSoulstoneDropped);
@@ -441,10 +441,10 @@ TEST_CASE("quests: A3Q6 Durance 3 completes on arrival and the bridge keeps Meph
     A3Q6::InitFuncMephistoBridge(&tInit);
     CHECK(pBlock->bBridge2Valid);
     CHECK(pBlock->nBridge2ObjectGUID == (int32_t)UnitGetId(tBridge.Get()));
-    CHECK(UnitGetMode(tBridge.Get()) == 0);
+    CHECK(UnitGetMode(tBridge.Get()) == OBJECT_MODE_NEUTRAL);
     pBlock->nMephistoAnimMode = 2;
     A3Q6::InitFuncMephistoBridge(&tInit);
-    CHECK(UnitGetMode(tBridge.Get()) == 2);
+    CHECK(UnitGetMode(tBridge.Get()) == OBJECT_MODE_OPENED);
 }
 
 TEST_CASE("quests: A3Q6 Mephisto's approach timer walks him toward a near player") {

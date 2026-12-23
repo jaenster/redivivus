@@ -490,7 +490,7 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, ::UNIT * pUnit) {
     if (!pItemsTxt) {
       return;
     }
-    if (pGfxData->nMode == 4) {
+    if (pGfxData->nMode == ITEM_MODE_HAND) {
       uint8_t nVariant = (uint8_t)D2Common::ITEMS::Items::GetItemDataVariant(pUnit);
       if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x196, ".\\ENGINE\\GfxUtil.cpp") && D2Common::ITEMS::Items::GetItemQuality(pUnit) == 5) {
         D2SetItemsTxt* pSetItemsTxt = D2Common::DATATBLS::ItemTbls::GetSetItemsLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit));
@@ -533,7 +533,7 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, ::UNIT * pUnit) {
       pGfxData->szFilename = pItemsTxt->szInvFile;
       return;
     }
-    if (pGfxData->nMode != 3) {
+    if (pGfxData->nMode != ITEM_MODE_GROUND) {
       return;
     }
 
@@ -893,12 +893,12 @@ static void __stdcall sUpdateDirectionForMode(uint32_t nDirection, int32_t nAnim
     D2Common::Skills::GetStateTransformGfx(pUnit, &eType, &nClassId, &nAnimMode, ".\\ENGINE\\GfxUtil.cpp", 0x53c);
     switch (eType) {
       case UNIT_PLAYER:
-        if ((!nAnimMode || nAnimMode == 0x11) && nPrevDirection != nNewDirection) {
+        if ((!nAnimMode || nAnimMode == PMODE_DEAD) && nPrevDirection != nNewDirection) {
           D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, nDirection);
         }
         break;
       case UNIT_MONSTER:
-        if ((!nAnimMode || nAnimMode == 0xc) && nPrevDirection != nNewDirection) {
+        if ((!nAnimMode || nAnimMode == MMODE_DEAD) && nPrevDirection != nNewDirection) {
           D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, nDirection);
         }
         break;
@@ -1272,7 +1272,7 @@ found_layer:
             GetArmorAppearanceFromTorso(pUnit, pInventory, eUnitType, aArmorTokens);
             ::UNIT* pItem = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, (uint32_t)pGfxData->nComponentType);
             if (D2Common::COMPOSIT::Composit::DoesBodyHaveAppearanceColors((uint32_t)pGfxData->nComponentType)) {
-              if (pGfxData->nMode != 0x11 && pGfxData->nMode != 0) {
+              if (pGfxData->nMode != PMODE_DEAD && pGfxData->nMode != PMODE_DEATH) {
                 pGfxData->nArmorToken = gArmTypeTokens[D2Common::COMPOSIT::Composit::GetBodyPartTransform((eD2BodyLocDWORD)pGfxData->nComponentType, aArmorTokens)];
               } else {
                 pGfxData->nArmorToken = 0x2074696c;
@@ -1409,7 +1409,7 @@ found:
       const int32_t nMonStatsId = pGfxData->nClassId;
       const uint32_t nComponentId = pGfxData->nComponentType;
       const uint8_t nVariant = *((uint8_t*)pComponentTable + 4 + nComponentRow * 0x10 + nComponentId);
-      if (nAnimMode != 0 && nAnimMode != 0xc) {
+      if (nAnimMode != MMODE_DEATH && nAnimMode != MMODE_DEAD) {
         pGfxData->nArmorToken = D2Common::DATATBLS::OverlayTbls::GetMonsterComponentOverlay(nMonStatsId, nComponentId, nVariant);
       } else if (D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nMonStatsId, compositeDeath)) {
         pGfxData->nArmorToken = D2Common::DATATBLS::OverlayTbls::GetMonsterComponentOverlay(nMonStatsId, nComponentId, nVariant);

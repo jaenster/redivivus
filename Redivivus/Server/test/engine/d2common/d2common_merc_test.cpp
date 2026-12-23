@@ -350,7 +350,7 @@ TEST_CASE("d2common: a monster's sequence skill gives its monseq frames and even
 
     // Entering the sequence mode (14) starts the sequence: its frames, at frame 0, sped 0x100.
     const int32_t nMode = pUnit->eAnimMode.field_1c;
-    REQUIRE(D2Common::Units::ChangeAnimMode(pUnit, 14) == 1);
+    REQUIRE(D2Common::Units::ChangeAnimMode(pUnit, MMODE_SEQUENCE) == 1);
     CHECK(pUnit->pAnimSeq == pTbl->pMonSeqTxt);
     const int32_t nSeqFrameCount = pUnit->nSeqFrameCount;
     const int32_t nFrameCount = pUnit->nFrameCount;

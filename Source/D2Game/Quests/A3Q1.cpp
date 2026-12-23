@@ -184,7 +184,7 @@ void __fastcall InitObjectMode(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg *
       return;
     }
     if (pQuestData->bIsNotIntroduction == '\0') {
-      D2Common::Units::ChangeAnimMode(pObjectInitFnArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pObjectInitFnArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
 
@@ -571,7 +571,7 @@ BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
     }
 
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (!pVictim || UnitGetMode(pVictim) == MMODE_DEATH) {
+    if (!pVictim || UnitGetMode(pVictim) == OBJECT_MODE_NEUTRAL) {
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
       D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pOperation->hPlayer)->pQuestRecord[pGame->nDifficulty];
       BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_LamEsensTome, QUESTSTATE_Completed);
@@ -584,7 +584,7 @@ BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
       pVictim = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
       if (pVictim) {
         int32_t nVictimGUID;
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 2);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPENED);
         pA1Q3Data = pQuestData->pQuestSpecificData.pA3Q1;
         pA1Q3Data->nPlayersInArea++;
         pA1Q3Data->bNotifiedPlayers = '\x01';

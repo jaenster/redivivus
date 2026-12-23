@@ -675,7 +675,7 @@ void __stdcall ToggleRunMode() {
     }
 
     uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (!(!bIsDead && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == MMODE_WALK)) {
+    if (!(!bIsDead && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_WALK)) {
       return;
     }
 

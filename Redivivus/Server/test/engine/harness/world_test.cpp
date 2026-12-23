@@ -162,7 +162,7 @@ TEST_CASE("harness: PopulatedRoom gives a room spawn code 3 rolls a Cold Plains 
     // levels.txt umon list.
     const std::set<std::pair<int32_t, uint32_t>> tBefore = EngineTest::GameUnits(pGame);
     const int32_t nCode = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats + D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount() + 3;
-    UNIT * pBoss = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, nCode, nX, nY, 1);
+    UNIT * pBoss = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, nCode, nX, nY, MMODE_NEUTRAL);
     REQUIRE(pBoss != nullptr);
     D2LevelsTxt * pLevels = D2Common::DATATBLS::LvlTbls::LevelsGetLine((eD2LevelId)kColdPlains);
     REQUIRE(pLevels->nValidUMonCount > 0);

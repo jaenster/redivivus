@@ -2018,7 +2018,7 @@ BOOL __fastcall SrvDoFuncDevourMinionForHP(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     uint32_t nMercOrPct = D2Common::Monsters::MONSTERS::GetMercType(pTarget);
-    if (!(!nMercOrPct && UnitGetMode(pTarget) == PMODE_KICK)) {
+    if (!(!nMercOrPct && UnitGetMode(pTarget) == MMODE_DEAD)) {
       return 0;
     }
 

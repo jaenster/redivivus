@@ -34,7 +34,7 @@ struct Setup {
         D2Common::Units::GetCoords(tP.pUnit, &tAt);
         ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
         for (int d = 2; d < 8 && !pMon; d++) {
-            pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kFallen, tAt.x + d, tAt.y, 1);
+            pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kFallen, tAt.x + d, tAt.y, MMODE_NEUTRAL);
         }
     }
 };

@@ -28,7 +28,7 @@ UNIT * SpawnShrine(UNIT * pPlayer, int nCode) {
     D2Common::Units::SetShrineTxtRecordInObjectData(pShrine, D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(nCode));
     pShrine->uTypeData.pUnitDataObject->nShrineId = (uint8_t)nCode;
     pShrine->uTypeData.pUnitDataObject->nActivatingPlayerGUID = 0;
-    D2Common::Units::ChangeAnimMode(pShrine, 0);
+    D2Common::Units::ChangeAnimMode(pShrine, OBJECT_MODE_NEUTRAL);
     return pShrine;
 }
 
@@ -113,13 +113,13 @@ TEST_CASE("d2game items3: stairs open to mode 2 and a waygate to mode 1 on first
     REQUIRE(nGate >= 0);
     UNIT * pStairs = SpawnObject(pUnit, nStairs, 3, 3);
     REQUIRE(pStairs != nullptr);
-    D2Common::Units::ChangeAnimMode(pStairs, 0);
+    D2Common::Units::ChangeAnimMode(pStairs, OBJECT_MODE_NEUTRAL);
     // OperateFuncUseStairway: Neutral -> Opened, answering 1.
     CHECK(Operate(pUnit, pStairs));
     CHECK(ModeOf(pStairs) == 2u);
     UNIT * pGate = SpawnObject(pUnit, nGate, -3, 3);
     REQUIRE(pGate != nullptr);
-    D2Common::Units::ChangeAnimMode(pGate, 0);
+    D2Common::Units::ChangeAnimMode(pGate, OBJECT_MODE_NEUTRAL);
     // OperateFuncUseWaygate: Neutral -> Operating with the open event after objects.txt FrameCnt1.
     CHECK(Operate(pUnit, pGate));
     CHECK(ModeOf(pGate) == 1u);
@@ -146,7 +146,7 @@ TEST_CASE("d2game items3: the super chest drops gold, potions or a magic item ev
         if (!pChest) {
             continue;
         }
-        D2Common::Units::ChangeAnimMode(pChest, 0);
+        D2Common::Units::ChangeAnimMode(pChest, OBJECT_MODE_NEUTRAL);
         pChest->uTypeData.pUnitDataObject->nShrineId = 0;
         pChest->eUnitFlags |= UNITFLAG_TARGETABLE;
         const size_t nBefore = AddedOfType(tScope, UNIT_ITEM).size();
@@ -189,10 +189,10 @@ TEST_CASE("d2game items3: a boss chest in the field opens only from mode 0 and d
     UNIT * pChest = SpawnObject(pUnit, nClass, 3, 3);
     REQUIRE(pChest != nullptr);
     // Not in mode 0: the handler answers 1 and drops nothing.
-    D2Common::Units::ChangeAnimMode(pChest, 2);
+    D2Common::Units::ChangeAnimMode(pChest, OBJECT_MODE_OPENED);
     CHECK(Operate(pUnit, pChest));
     CHECK(AddedOfType(tScope, UNIT_ITEM).empty());
-    D2Common::Units::ChangeAnimMode(pChest, 0);
+    D2Common::Units::ChangeAnimMode(pChest, OBJECT_MODE_NEUTRAL);
     pChest->eUnitFlags |= UNITFLAG_TARGETABLE;
     CHECK(Operate(pUnit, pChest));
     // RollChestDrops found the Cold Plains chest treasure: mode 1, no longer targetable.

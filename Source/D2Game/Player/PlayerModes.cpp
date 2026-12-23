@@ -183,20 +183,20 @@ static BOOL sPlrModesHasEndAnimEventAndSeqInput(::SGAMEDATA * pGame, ::UNIT * pU
 // Checks if the player unit can interrupt its current animation mode to start the specified new mode. Returns TRUE if the new mode can interrupt.
 // 1.14d mac: 001fe57c
 static BOOL sPlrModesCanInterruptCurrentMode(uint32_t nNewMode, ::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    if (pUnit->pInventory && D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory) && nNewMode && nNewMode != 0x11) {
+    if (pUnit->pInventory && D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory) && nNewMode && nNewMode != PMODE_DEAD) {
       return 0;
     }
 
     switch (nNewMode) {
-      case 0:
-      case 1:
-      case 5:
-      case 0x11:
+      case PMODE_DEATH:
+      case PMODE_NEUTRAL:
+      case PMODE_TOWNNEUTRAL:
+      case PMODE_DEAD:
         return 1;
     }
 
     switch (UnitGetMode(pUnit)) {
-      case MMODE_DEATH:
+      case PMODE_DEATH:
       case PMODE_GETHIT:
       case PMODE_BLOCK:
       case PMODE_DEAD:
@@ -205,7 +205,7 @@ static BOOL sPlrModesCanInterruptCurrentMode(uint32_t nNewMode, ::SGAMEDATA * pG
       case PMODE_ATTACK2:
       case PMODE_CAST:
       case PMODE_THROW:
-        if (!PlrModesHasAnimEventLastOrComing5Frames(pGame, pUnit) && nNewMode != 4 && nNewMode != 9) {
+        if (!PlrModesHasAnimEventLastOrComing5Frames(pGame, pUnit) && nNewMode != PMODE_GETHIT && nNewMode != PMODE_BLOCK) {
           return 0;
         }
         break;
@@ -245,7 +245,7 @@ int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, ::UNI
     if (!pUnit) {
       return 0;
     }
-    if (UnitGetMode(pUnit) == MMODE_DEATH) {
+    if (UnitGetMode(pUnit) == PMODE_DEATH) {
       return 0;
     }
     if (UnitGetMode(pUnit) == PMODE_DEAD) {
@@ -279,24 +279,24 @@ int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, ::UNI
         return 1;
       }
       if (GetAnimModeInline(pUnit) == PMODE_NEUTRAL) {
-        PlrModesMoveToLocation(pGame, pUnit, nullptr, 1, 0, 0, 1);
+        PlrModesMoveToLocation(pGame, pUnit, nullptr, PMODE_NEUTRAL, 0, 0, 1);
         return 1;
       }
 
       return 0;
     }
     if (GetAnimModeInline(pUnit) == PMODE_NEUTRAL) {
-      PlrModesMoveToLocation(pGame, pUnit, nullptr, 1, 0, 0, 1);
+      PlrModesMoveToLocation(pGame, pUnit, nullptr, PMODE_NEUTRAL, 0, 0, 1);
       return 1;
     }
 
     switch (nModeIndex) {
-      case 7:
-      case 8:
-      case 10:
-      case 0xb:
-      case 0xd:
-      case 0x12:
+      case PMODE_ATTACK1:
+      case PMODE_ATTACK2:
+      case PMODE_CAST:
+      case PMODE_THROW:
+      case PMODE_SKILL1:
+      case PMODE_SEQUENCE:
         if (PlrModesHasAnimEventLastOrComing5Frames(pGame, pUnit)) {
           return 1;
         }
@@ -351,12 +351,12 @@ static void __stdcall sPlrModesStartPathAndChangeMode(::SGAMEDATA * pGame, eD2Pl
         break;
       }
 
-      case MMODE_WALK:
+      case PMODE_WALK:
 
       case PMODE_TOWNWALK:
         pRoom = D2Common::Units::UnitGetRoom(pUnit);
       bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
-      eAnimMode = (bInTown ? 4 : 0) + MMODE_WALK;
+      eAnimMode = (bInTown ? 4 : 0) + PMODE_WALK;
       break;
       case PMODE_KNOCKBACK:
         D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 8);
@@ -367,7 +367,7 @@ static void __stdcall sPlrModesStartPathAndChangeMode(::SGAMEDATA * pGame, eD2Pl
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     nErrorLine = D2Common::PATH::DynamicPath::GetPathPointsSize(pDynamicPath);
     if (!nErrorLine) {
-      PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+      PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
       return;
     }
 
@@ -385,7 +385,7 @@ void __fastcall PlrModesSetTargetAndStartPath(::SGAMEDATA * pGame, ::UNIT * pUni
     }
 
     D2PathUnion t2_c3 = pUnit->pPath;
-    if (!(nModeIndex != 0x13 || UnitGetMode(pUnit) != PMODE_KNOCKBACK)) {
+    if (!(nModeIndex != PMODE_KNOCKBACK || UnitGetMode(pUnit) != PMODE_KNOCKBACK)) {
       return;
     }
 
@@ -582,7 +582,7 @@ static void __stdcall sPlrModesDropAllEquipmentAndGold(::SGAMEDATA * pGame, ::UN
           D2Common::INVENTORY::Inventory::UpsertToUpdateList(pHandInventory, pItem);
           D2Common::Units::RefreshInventory(pUnit, 1);
         } else {
-          if (UnitGetMode(pItem) != PMODE_NEUTRAL) {
+          if (UnitGetMode(pItem) != ITEM_MODE_INVBODY) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a8);
             exit(-1);
           }
@@ -900,7 +900,7 @@ void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, D
     bOverwriteSave = 0;
     PlayerSave::SaveGameAllGameTypes(pGame, pUnit, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x43a)), bOverwriteSave);
     skip_death_save:
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0x11);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, PMODE_DEAD);
     UNIT::SUnit::InitAnimFrame(pUnit);
     sPlrModesClearModeAndSetDead(pGame, pUnit);
     UNIT::SUnit::ClearAnimTimerEvents(pGame, pUnit);
@@ -1025,7 +1025,7 @@ static void __stdcall sPlrModesHandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame
       eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
       uint8_t nBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pUnit);
       uint32_t bReequip = D2Common::ITEMS::Items::GetTxtItemTypesReequip(pUnit);
-      D2Common::Units::ChangeAnimMode(pWeaponOwner, 1);
+      D2Common::Units::ChangeAnimMode(pWeaponOwner, PMODE_NEUTRAL);
       uint32_t bBadParams;
       ITEMS::ItemMode::TakeItemFromBodyLoc(pGame, pWeaponOwner, nBodyLoc, 1, &bBadParams);
       D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit, ITEMCMD_DELETE, 1);
@@ -1176,7 +1176,7 @@ void __fastcall PlrModesBreakZeroDurabilityWeapons(::SGAMEDATA * pGame, ::UNIT *
             && D2Common::Stats::StatsEx::StatsGetCurrentStat(pWeaponItem, UNITSTAT_durability, 0) <= 0
             && !D2Common::ITEMS::Items::CheckItemFlag(pWeaponItem, ITEM_FLAG_BROKEN, 0x5e9, ".\\PLAYER\\PlrModes.cpp")) {
           if (!bUpdatedUnit) {
-            D2Common::Units::ChangeAnimMode(pUnit, 1);
+            D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
             bUpdatedUnit = 1;
           }
 
@@ -1233,7 +1233,7 @@ static void sPlrModesRecoverStamina(::UNIT * pUnit) {
     int32_t nShiftAmount = 8;
     int nRecoveryBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_staminarecoverybonus, 0);
     if (!pUnit) {
-      eAnimMode = MMODE_DEATH;
+      eAnimMode = PMODE_DEATH;
     } else {
       eAnimMode = UnitGetMode(pUnit);
     }
@@ -1246,7 +1246,7 @@ static void sPlrModesRecoverStamina(::UNIT * pUnit) {
       case PMODE_TOWNWALK:
         nShiftAmount = 9;
       break;
-      case MMODE_WALK:
+      case PMODE_WALK:
         nShiftAmount = 9;
       if (nCurrentStamina & -256) {
         break;
@@ -1671,7 +1671,7 @@ int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, ::UNIT 
       SKILLS::SkillSor::BlazePath(pGame, pUnit);
     }
     if (pUnit && UnitGetMode(pUnit) == PMODE_RUN && !sPlrModesDrainStamina(pUnit)) {
-      sPlrModesStartPathAndChangeMode(pGame, MMODE_WALK, pUnit);
+      sPlrModesStartPathAndChangeMode(pGame, PMODE_WALK, pUnit);
     }
 
     int32_t nPathResult = UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
@@ -1735,11 +1735,11 @@ int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, ::UNIT 
             StartModeID(pGame, pUnit, pSkill, nSkillMode, (UNIT_TYPE)PLRMODES_GetPendingTargetType(pUnit), PLRMODES_GetPendingTargetGUID(pUnit), 0);
             nPathResult = 1;
           } else {
-            PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+            PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
           }
           nResult = nPathResult;
         } else {
-          PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+          PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
           PlayerMsg::InteractOrPick(pUnit, (UNIT_TYPE)PLRMODES_GetPendingTargetType(pUnit), PLRMODES_GetPendingTargetGUID(pUnit), (uint32_t)(nSkillId == -2), pGame);
           // codegen-chosen: volatile read of the path result
           nResult = *(volatile int32_t*)&nPathResult;
@@ -1754,7 +1754,7 @@ int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, ::UNIT 
         return nResult;
       }
 
-      PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+      PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     }
 
     return nPathResult;
@@ -1797,7 +1797,7 @@ void __fastcall PlrModesDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIn
     }
 
     Player::HandleDeathPenalties(pGame, pUnit, pTargetUnit);
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, PMODE_DEATH);
     SCLIENT* pClient;
     pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x40b);
     GAME::Clients::SetFlagIf(pClient, 8, 1);
@@ -1844,7 +1844,7 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
     int32_t nLine;
     if (!pUnit) {
       D2SkillStrc* pSkill;
-      nMode = MMODE_DEATH;
+      nMode = PMODE_DEATH;
       check_skill_durability:
       pSkill = D2Common::Units::GetCurrentSkill(pUnit);
       if (pSkill) {
@@ -1864,9 +1864,9 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
       PlrModesCheckWeaponQuantityAndDurability(pGame, pUnit);
       PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
     }
-    if (nMode != MMODE_DEATH) {
+    if (nMode != PMODE_DEATH) {
       if (nMode != PMODE_KNOCKBACK) {
-        PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+        PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
         return;
       }
       if (!pGame) {
@@ -1881,7 +1881,7 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
         }
         if (!false) {
           switch (UnitGetMode(pUnit)) {
-            case MMODE_DEATH:
+            case PMODE_DEATH:
 
             case PMODE_GETHIT:
 
@@ -1921,7 +1921,7 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
           }
         }
 
-        nMoveResult = PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 4, 1, nullptr);
+        nMoveResult = PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_GETHIT, 1, nullptr);
         if (!nMoveResult) {
           return;
         }
@@ -1937,7 +1937,7 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
       }
     }
 
-    PlrModesHandlePlayerDeath(pGame, pUnit, 0x11, 0, 0);
+    PlrModesHandlePlayerDeath(pGame, pUnit, PMODE_DEAD, 0, 0);
     return;
 }
 

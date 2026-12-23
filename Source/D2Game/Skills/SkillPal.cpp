@@ -635,7 +635,7 @@ BOOL __fastcall SrvStFuncCharge(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
           return SkillsServer::ForceAttackTarget(pGame, pUnit, pTarget);
         }
 
-        UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 1);
+        UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_NEUTRAL);
         D2Common::Units::SetCurrentSkill(pUnit, nullptr);
         int32_t nClassId = D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit));
         eD2MonsterAnimMode eAttackMode;

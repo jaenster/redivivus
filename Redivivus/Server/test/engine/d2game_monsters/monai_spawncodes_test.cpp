@@ -63,7 +63,7 @@ struct Code {
         }
         const int nFirst = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats + D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount();
         const POINT tAt = pRoom ? FreeSpotBeside(pRoom, Coords(tArena.Player())) : POINT();
-        pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, nFirst + nCode, tAt.x, tAt.y, 1);
+        pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, nFirst + nCode, tAt.x, tAt.y, MMODE_NEUTRAL);
     }
     ~Code() {
         if (pRoom) {

@@ -122,7 +122,7 @@ TEST_CASE("d2common: body armour sets the torso parts to its armtype columns plu
     }
 
     // Stored (mode 0) items are not worn: nothing is written.
-    armour->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)0;
+    armour->eAnimMode.eItemMode = ITEM_MODE_INVGRID;
     memset(a1, 0x55, sizeof(a1));
     Inv::SaveCharAppearance(pl, a1, a2);
     CHECK(a1[1] == 0x55);

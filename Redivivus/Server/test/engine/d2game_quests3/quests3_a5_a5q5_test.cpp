@@ -323,7 +323,7 @@ TEST_CASE("quests: A5Q5 the Worldstone portal and stairs open once the Ancients 
     pBlock->bAncientsDefeated = 1;
     pBlock->bAncientsSpawned = 1;
     pBlock->nSummitDoorObjectMode = 2;
-    D2Common::Units::ChangeAnimMode(tPortal.Get(), 2);
+    D2Common::Units::ChangeAnimMode(tPortal.Get(), OBJECT_MODE_OPENED);
     CHECK(A5Q5::OperateFuncWorldstoneStairPortal(&tOp) == 0);
     CHECK(tPortal.Get()->eAnimMode.field_1c == 0);
     CHECK(pBlock->nSummitDoorObjectMode == 0);
@@ -336,7 +336,7 @@ TEST_CASE("quests: A5Q5 the Worldstone portal and stairs open once the Ancients 
     Set(pRec, QUEST_RiteOfPassage, QUESTSTATE_Completed);
     pQuest->bIsNotIntroduction = 0;
     pBlock->bAncientsSpawned = 0;
-    D2Common::Units::ChangeAnimMode(tPortal.Get(), 2);
+    D2Common::Units::ChangeAnimMode(tPortal.Get(), OBJECT_MODE_OPENED);
     CHECK(A5Q5::OperateFuncWorldstonePortalActivate(&tOp) == 0);
     CHECK(tPortal.Get()->eAnimMode.field_1c == 2);
     CHECK(d2game_quests_a5::LevelOf(p->pUnit) == LEVEL_Harrogath);

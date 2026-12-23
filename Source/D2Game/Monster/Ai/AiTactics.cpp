@@ -349,7 +349,7 @@ void __fastcall PlanNextAiMove(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nFra
     if (!nFrames) {
       nFrames = 1;
     }
-    if (!pUnit || UnitGetMode(pUnit) != PMODE_NEUTRAL) {
+    if (!pUnit || UnitGetMode(pUnit) != MMODE_NEUTRAL) {
       D2ModeChangeStrc killInfo;
       MonsterMode::MonmodeInitModeChange(pUnit, MMODE_NEUTRAL, &killInfo);
       killInfo.pTargetUnit = pUnit;
@@ -584,7 +584,7 @@ int __fastcall MoveToDistance(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTar
 // Thin wrapper: tail-calls MoveAndCastSkill (already fixed to return int) with a fixed distance mode and drops the result as a bare statement.
 // 1.14d mac: 001a3d98
 int __fastcall CommandWalkToDistance(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, int nMaxStep, int nDistance) {
-    int nCastResult = MoveToDistance(pGame, pUnit, pTarget, 2, nMaxStep, nDistance);
+    int nCastResult = MoveToDistance(pGame, pUnit, pTarget, MMODE_WALK, nMaxStep, nDistance);
     return nCastResult;
 }
 
@@ -620,7 +620,7 @@ int32_t __fastcall WalkPartialTowardTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     switch (UnitGetType(pKillerUnit)) {
       case UNIT_PLAYER:
         {
-          if (UnitGetMode(pKillerUnit) != MMODE_DEATH && UnitGetMode(pKillerUnit) != PMODE_DEAD) {
+          if (UnitGetMode(pKillerUnit) != PMODE_DEATH && UnitGetMode(pKillerUnit) != PMODE_DEAD) {
             return pKillerUnit;
           }
 
@@ -628,7 +628,7 @@ int32_t __fastcall WalkPartialTowardTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, 
         }
       case UNIT_MONSTER:
         {
-          if (UnitGetMode(pKillerUnit) != MMODE_DEATH && UnitGetMode(pKillerUnit) != PMODE_KICK) {
+          if (UnitGetMode(pKillerUnit) != MMODE_DEATH && UnitGetMode(pKillerUnit) != MMODE_DEAD) {
             bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pKillerUnit);
             return bCanAttack ? (::UNIT*)pKillerUnit : nullptr;
           }

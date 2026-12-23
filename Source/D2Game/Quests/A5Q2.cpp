@@ -882,16 +882,16 @@ void __fastcall OnBarricadeDestroyed(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
 
       pA5Q2Data->abBarricadeGroupComplete[nGroupIndex] = 1;
       pRoom = D2Common::Collision::DungeonFindRoomGame(pPortalRoom, sPortalCoords.x, sPortalCoords.y);
-      ::UNIT* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
+      ::UNIT* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pRoom, 1, OBJECT_MODE_OPERATING, 0);
       if (!pPortal) {
-        pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x - 2, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
+        pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x - 2, sPortalCoords.y, pQuestData->pGame, pRoom, 1, OBJECT_MODE_OPERATING, 0);
         if (!pPortal && pRoom) {
           ROOM* pFreeRoom = pRoom;
           FindSpawnableLocation(pRoom, &sPortalCoords, 2, 0x8000, &pFreeRoom, 0x11, 100);
           if (pFreeRoom) {
-            pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pFreeRoom, 1, 1, 0);
+            pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pFreeRoom, 1, OBJECT_MODE_OPERATING, 0);
           } else {
-            pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
+            pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pRoom, 1, OBJECT_MODE_OPERATING, 0);
           }
         }
       }
@@ -977,10 +977,10 @@ void __fastcall PrisonerTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUn
     for (; nPrisonerGroupIdx < (int)_countof(pA5Q2Data->anBarricadePortalGUID); ++nPrisonerGroupIdx) {
       if (nUnitGUID == pA5Q2Data->anBarricadePortalGUID[nPrisonerGroupIdx]) {
         switch (GetAnimModeInline(pUnit)) {
-          case MMODE_NEUTRAL:
-            D2Common::Units::ChangeAnimMode(pUnit, MMODE_WALK);
+          case OBJECT_MODE_OPERATING:
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
             break;
-          case MMODE_WALK:
+          case OBJECT_MODE_OPENED:
             if (pA5Q2Data->abGroupWussiesKilled[nPrisonerGroupIdx] == 1) {
               pA5Q2Data->anPrisonerTimerCount[nPrisonerGroupIdx]++;
             }
@@ -990,11 +990,11 @@ void __fastcall PrisonerTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUn
             }
 
             if (pA5Q2Data->abPrisonerArrivedAtPortal[nPrisonerGroupIdx]) {
-              D2Common::Units::ChangeAnimMode(pUnit, MMODE_GETHIT);
+              D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
             }
             break;
-          case MMODE_GETHIT:
-            D2Common::Units::ChangeAnimMode(pUnit, MMODE_ATTACK1);
+          case OBJECT_MODE_SPECIAL0:
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL1);
             break;
         }
 

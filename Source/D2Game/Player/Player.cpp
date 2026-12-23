@@ -206,7 +206,7 @@ void __fastcall ClearTargetIfMatch(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT *
 
 // 1.14d mac: 001f711d
 void __fastcall MoveToLocationWithTimeout(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nTargetX, int32_t nTargetY) {
-    PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, 1, nTargetX, nTargetY, 1);
+    PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, PMODE_NEUTRAL, nTargetX, nTargetY, 1);
     GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 1, 0, 0);
     GAME::Event::SetEvent(pGame, pUnit, 0xb, pGame->dwGameFrame + 0xfa, 0, 0);
 }
@@ -540,7 +540,7 @@ void __fastcall PlaceCorpse(::SGAMEDATA * pGame, ROOM * pRoom, DWORD dwPlayerId,
 
     D2Common::PATH::Path::GetCollisionTypeAt(pUnit->pPath.pDynamicPath, pUnit, pRoom, pPoint->x, pPoint->y);
     pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
-    D2Common::Units::ChangeAnimMode(pUnit, 0x11);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_DEAD);
     pUnit->eUnitFlags &= ~UNITFLAG_ISVALIDTARGET;
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_PLAYERBODY, 1);
     pUnit->eUnitFlags |= UNITFLAG_INITSEEDSET;
@@ -727,7 +727,7 @@ int32_t __fastcall SetHotkey(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nHotke
 void __fastcall CountLivingPlayerInLevelCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, D2LevelPlayerCountArgStrc * pArgs) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eRoomLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (!(eRoomLevelId == pArgs->eLevelId && pUnit && UnitGetMode(pUnit) != MMODE_DEATH && UnitGetMode(pUnit) != PMODE_DEAD)) {
+    if (!(eRoomLevelId == pArgs->eLevelId && pUnit && UnitGetMode(pUnit) != PMODE_DEATH && UnitGetMode(pUnit) != PMODE_DEAD)) {
       return;
     }
 

@@ -166,7 +166,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn object hides when closed and calls the serpe
     // closed for the game: ChangeAnimMode(object, 2)
     pQuest->bIsNotIntroduction = 0;
     A3Q3::InitFuncGidbinn(&tInit);
-    CHECK(UnitGetMode(tObject.Get()) == 2);
+    CHECK(UnitGetMode(tObject.Get()) == OBJECT_MODE_OPENED);
 
     // live, serpent arrived and no drop yet: SpawnUniquePack(0x197) and the block records it
     pQuest->bIsNotIntroduction = 1;

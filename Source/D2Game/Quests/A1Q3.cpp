@@ -320,7 +320,7 @@ static bool __stdcall MallusHandler(D2QuestDataStrc * pQuestData) {
 
     ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA1Q3Data->nMalusGUID);
     if (pUnit && UnitGetClass(pUnit) == 0x6c) {
-      D2Common::Units::ChangeAnimMode(pUnit, 0);
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_NEUTRAL);
       return true;
     }
 
@@ -428,7 +428,7 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
       ePlayerAnimMode = UnitGetMode(pTemp);
     }
     if (pQuestData->bIsNotIntroduction == '\0') {
-      D2Common::Units::ChangeAnimMode(pTemp, 2);
+      D2Common::Units::ChangeAnimMode(pTemp, OBJECT_MODE_OPENED);
       UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
       return 0;
     }
@@ -457,7 +457,7 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
       pTemp = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
       if (pTemp) {
         int32_t nUnitGUID;
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 2);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPENED);
         pA1Q3Data = pQuestData->pQuestSpecificData.pA1Q3;
         pA1Q3Data->bMalusTaken = '\x01';
         pA1Q3Data->nMalusMode = 2;

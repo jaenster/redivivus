@@ -113,7 +113,7 @@ TEST_CASE("d2game items2: object 399 starts operating from neutral or opened on 
     for (int i = 0; i < 3; i++) {
         CAPTURE(aStart[i]);
         UnitScope tScope;
-        UNIT * pObject = D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, 399, t.nX, t.nY, t.pGame, t.pRoom, 1, 0, 0);
+        UNIT * pObject = D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, 399, t.nX, t.nY, t.pGame, t.pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
         REQUIRE(pObject != nullptr);
         D2Common::Units::ChangeAnimMode(pObject, aStart[i]);
         OMode::ObjmodeUpdateDayNightState(t.pGame, pObject);

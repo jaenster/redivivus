@@ -365,7 +365,7 @@ TEST_CASE("d2game player: the kf golem item loads only for an iron golem caster"
             }
         }
         REQUIRE(pRing != nullptr);
-        CHECK(UnitGetMode(pRing) == 3);
+        CHECK(UnitGetMode(pRing) == ITEM_MODE_GROUND);
         CHECK(d2game_items::CItems::GetItemQuality(pRing) == QUALITY_MAGIC);
         // No golem pet stands in the game (no frame ran to raise it), so SaveGolemItems writes "kf" 0.
         CHECK(D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, PETTYPE_golem, 1) == nullptr);

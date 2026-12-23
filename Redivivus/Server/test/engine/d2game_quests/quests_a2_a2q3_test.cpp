@@ -388,7 +388,7 @@ TEST_CASE("quests: A2Q3 a rejoining player resumes the darkness from the record"
     CHECK(pQuest->nStateFlag == 3);
     CHECK(pQuest->nStateFlagPrev == 1);  // BeginTaintedSun already broadcast journal state 1
     CHECK(pBlock->bSunDarkened);
-    CHECK(UnitGetMode(tAmulet.Get()) == 2);
+    CHECK(UnitGetMode(tAmulet.Get()) == OBJECT_MODE_OPENED);
     // Past state 1 with journal 0: only the journal moves to 2.
     pQuest->nStateFlagPrev = 0;
     A2Q3::OnViperAmuletInit(pQuest, &tInit);
@@ -400,7 +400,7 @@ TEST_CASE("quests: A2Q3 a rejoining player resumes the darkness from the record"
     pBlock->nViperAmuletUpdateFlag = 0;
     A2Q3::OnViperAmuletInit(pQuest, &tInit);
     CHECK(pQuest->nStateFlag == 0);
-    CHECK(UnitGetMode(tAmulet.Get()) == 0);
+    CHECK(UnitGetMode(tAmulet.Get()) == OBJECT_MODE_NEUTRAL);
 
     // SequenceFilter: live and not at 5 -> true; closed -> chains to the quest named by
     // nSequenceQuestId (11 = QUESTINT_TheArcaneSanctuary).
@@ -506,14 +506,14 @@ TEST_CASE("quests: A2Q3 the altar refuses a player with the amulet and drops it 
     Unset(pRecord, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
     Unset(pRecord, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
     // Not neutral: nothing.
-    D2Common::Units::ChangeAnimMode(tAltar.Get(), 2);
+    D2Common::Units::ChangeAnimMode(tAltar.Get(), OBJECT_MODE_OPENED);
     CHECK(A2Q3::OperateFuncActivateTaintedSunAltar(&tOp) == 0);
     CHECK(D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM).size() == aBefore.size());
 
     // Live quest: the altar room and level stored, state 4, the sun restored, the reward bits set
     // (the player stands in the altar's room level), one amulet per player lacking vip/hst with the
     // staff quest open, magic chest drops and 5..9 gold piles, nVipCount up, and the end timer.
-    D2Common::Units::ChangeAnimMode(tAltar.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tAltar.Get(), OBJECT_MODE_NEUTRAL);
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 3;
     tEnv.Get()->bEclipse = 1;
@@ -523,7 +523,7 @@ TEST_CASE("quests: A2Q3 the altar refuses a player with the amulet and drops it 
     Set(pRecord, QUEST_TheTaintedSun, QUESTSTATE_CannotCompleteQuestInGame);
     D2QuestTimerStrc * pHead = pGame->pQuestControl->pTimer;
     CHECK(A2Q3::OperateFuncActivateTaintedSunAltar(&tOp) == 0);
-    CHECK(UnitGetMode(tAltar.Get()) == 1);
+    CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->pAltarRoom == D2Common::Units::UnitGetRoom(tAltar.Get()));
     CHECK(pBlock->nAltarLevelId == D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pBlock->pAltarRoom));
     CHECK(pBlock->nViperAmuletUnitGUID == (int32_t)UnitGetId(tAltar.Get()));
@@ -546,13 +546,13 @@ TEST_CASE("quests: A2Q3 the altar refuses a player with the amulet and drops it 
     pUnit->uSideData.pServerSide.nEventSound = 0;
 
     // Closed quest: the amulet still drops for a needy player, no state change.
-    D2Common::Units::ChangeAnimMode(tAltar.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tAltar.Get(), OBJECT_MODE_NEUTRAL);
     pQuest->bIsNotIntroduction = 0;
     pQuest->nStateFlag = 0;
     pStaff->nVipCount = 0;
     Unset(pRecord, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
     CHECK(A2Q3::OperateFuncActivateTaintedSunAltar(&tOp) == 0);
-    CHECK(UnitGetMode(tAltar.Get()) == 1);
+    CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pQuest->nStateFlag == 0);
     CHECK(pBlock->nViperAmuletDropCount == 1);
     CHECK(CountNewItems(pGame, aBefore, kCodeVip) == 1);

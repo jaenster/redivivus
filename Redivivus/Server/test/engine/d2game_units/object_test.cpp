@@ -69,7 +69,7 @@ TEST_CASE("units: every objects.txt row spawns with its row, in a mode the row h
             if (bAnyMode && pTxt->Mode[0]) {
                 CHECK(pTxt->Mode[eMode]);
             } else if (!bAnyMode) {
-                CHECK(eMode == 0);
+                CHECK(eMode == OBJECT_MODE_NEUTRAL);
             }
         }
         tScope.FreeAdded();

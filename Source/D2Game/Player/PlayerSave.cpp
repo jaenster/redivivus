@@ -294,7 +294,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
 
     switch (eAnimMode) {
       case ITEM_MODE_INVGRID: {
-        D2Common::Units::ChangeAnimMode(pSourceItem, 4);
+        D2Common::Units::ChangeAnimMode(pSourceItem, ITEM_MODE_HAND);
         int32_t nItemGUID = !pSourceItem ? -1 : UnitGetId(pSourceItem);
         nPlaceResult = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0x13f, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pSourceItem), D2Common::Units::GetYPosFromDynamicPathUnit(pSourceItem), 0, 1, 0);
         if (!nPlaceResult) {
@@ -303,7 +303,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
         break;
       }
       case ITEM_MODE_INVBODY: {
-        D2Common::Units::ChangeAnimMode(pSourceItem, 4);
+        D2Common::Units::ChangeAnimMode(pSourceItem, ITEM_MODE_HAND);
         DWORD nItemGUID = !pSourceItem ? -1 : UnitGetId(pSourceItem);
         nPlaceResult = ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, nItemGUID, D2Common::ITEMS::Items::GetBodyLocation(pSourceItem), 1, (BOOL*)&eBodyLocation);
         if (!nPlaceResult) {
@@ -312,7 +312,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
         break;
       }
       case ITEM_MODE_INVBELT: {
-        D2Common::Units::ChangeAnimMode(pSourceItem, 4);
+        D2Common::Units::ChangeAnimMode(pSourceItem, ITEM_MODE_HAND);
         DWORD nItemGUID = !pSourceItem ? -1 : UnitGetId(pSourceItem);
         nPlaceResult = ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pSourceItem), 0, (BOOL*)&eBodyLocation);
         if (!nPlaceResult) {
@@ -321,7 +321,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
         break;
       }
       case ITEM_MODE_HAND:
-        D2Common::Units::ChangeAnimMode(pSourceItem, 4);
+        D2Common::Units::ChangeAnimMode(pSourceItem, ITEM_MODE_HAND);
         D2Common::INVENTORY::Inventory::SetCursorItem(pUnit->pInventory, pSourceItem);
         nPlaceResult = ITEMS::ItemMode::PutItemOnCursor(pGame, pUnit, pSourceItem);
         if (!nPlaceResult) {
@@ -329,7 +329,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
         }
         break;
       case ITEM_MODE_ITEMINV: {
-        D2Common::Units::ChangeAnimMode(pSourceItem, 4);
+        D2Common::Units::ChangeAnimMode(pSourceItem, ITEM_MODE_HAND);
         if (!eBodyLocation) {
           return 0xc;
         }
@@ -1061,7 +1061,7 @@ static void __stdcall sInitPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT *
     char* szName = GAME::Clients::GetCharName(pClient);
     D2Common::Units::SetNameInPlayerData(pUnit, szName);
     UNIT::SUnit::SetSeed(pUnit, &pGame->pGameSeed);
-    D2Common::Units::ChangeAnimMode(pUnit, 1);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     pPlayerData->hTrade = 0;
     pPlayerData->dwTradeState = 0;
@@ -1077,7 +1077,7 @@ static BOOL __stdcall sCreatePlayerUnit(::SGAMEDATA * pGameStrc, SCLIENT * pClie
     int nClassIdCheck;
     GAME::Clients::SetCientFlag0x01(pClient);
     uint32_t nPlayerClassId = GAME::Clients::GetPlayerClassId(pClient);
-    ::UNIT* pUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nPlayerClassId, 0, 0, pGameStrc, nullptr, 0, 0, 0);
+    ::UNIT* pUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nPlayerClassId, 0, 0, pGameStrc, nullptr, 0, PMODE_DEATH, 0);
     sInitPlayer(pGameStrc, pUnit, pClient);
     UNIT::SUnitMsg::SendInitUnitPacket(pGameStrc, pUnit, pClient);
     uint8_t byAct = GAME::Clients::GetAct(pClient);
@@ -1203,7 +1203,7 @@ int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, SCLIENT * pClient, in
       }
 
       GAME::Clients::SetAct(pClient, nAct);
-      *ppPlayer = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nClass, 0, 0, pGame, nullptr, 0, 0, 0);
+      *ppPlayer = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nClass, 0, 0, pGame, nullptr, 0, PMODE_DEATH, 0);
       sInitPlayer(pGame, *ppPlayer, pClient);
       UNIT::SUnitMsg::SendInitUnitPacket(GAME::Clients::GetGame(pClient), *ppPlayer, pClient);
       *pnSkillTabCount = 0x10;
@@ -1802,7 +1802,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart7Part1(uint8_t * pCorpseData, ui
     *pnBytesConsumed = 0;
     pCorpseData += 0xc;
     nSize -= 0xc;
-    ::UNIT* pCorpseUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, !pUnit ? -1 : UnitGetClass(pUnit), 0, 0, pGame, nullptr, 1, 0x11, 0);
+    ::UNIT* pCorpseUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, !pUnit ? -1 : UnitGetClass(pUnit), 0, 0, pGame, nullptr, 1, PMODE_DEAD, 0);
     if (!pCorpseUnit) {
       return 8;
     }

@@ -2370,7 +2370,7 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
     SetItemDataItemVersion(pItem, (int16_t)BitManipReadInline(pBitBuffer, 10));
 
     uint32_t nAnimMode = BitManipReadInline(pBitBuffer, 3);
-    if (nAnimMode == 3 || nAnimMode == 5) {
+    if (nAnimMode == ITEM_MODE_GROUND || nAnimMode == ITEM_MODE_FLIPPY) {
       Units::SetXForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 16));
       Units::SetYForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 16));
     } else {

@@ -42,8 +42,8 @@ struct Pair {
     explicit Pair(uint32_t nSeed) {
         World * w = GetWorld();
         ResetSeed(nSeed);
-        pAttacker = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
-        pVictim = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 2, w->nY, 1);
+        pAttacker = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
+        pVictim = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 2, w->nY, MMODE_NEUTRAL);
         if (pVictim) {
             SUnit::SetAlignment(pVictim, 2, 0);
         }

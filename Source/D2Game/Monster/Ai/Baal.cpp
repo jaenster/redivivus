@@ -153,7 +153,7 @@ static ::UNIT * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScor
         ::UNIT* pCandidate = pTargetNode->hUnit;
         if (pfnCull(pUnit2, pCandidate)) {
           int nRisk;
-          if (pCandidate && UnitGetMode(pCandidate) != PMODE_DEAD && UnitGetMode(pCandidate) != MMODE_DEATH) {
+          if (pCandidate && UnitGetMode(pCandidate) != PMODE_DEAD && UnitGetMode(pCandidate) != PMODE_DEATH) {
             nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           } else {
             nRisk = 0;
@@ -619,7 +619,7 @@ static int32_t __stdcall sEvaluateCombatAction(::UNIT * pUnit, ::SGAMEDATA * pGa
 
 // 1.14d mac: 0019f900
 void __fastcall CountLivingMinions(::UNIT * pMinion, ::UNIT * * ppSelf, int * pnCount) {
-    if (!(pMinion != *ppSelf && pMinion && UnitGetMode(pMinion) != MMODE_DEATH && UnitGetMode(pMinion) != PMODE_KICK)) {
+    if (!(pMinion != *ppSelf && pMinion && UnitGetMode(pMinion) != MMODE_DEATH && UnitGetMode(pMinion) != MMODE_DEAD)) {
       return;
     }
 
@@ -713,20 +713,20 @@ void __fastcall ExecuteAction(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralSt
         CommandWalkToDistance(pGame, pUnit, pTarget, 12, 0);
         return;
       case 9:
-        UnitCastSkill(pGame, pUnit, 9, SKILL_BaalTentacle, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, MMODE_SKILL2, SKILL_BaalTentacle, pTarget, 0, 0);
         return;
       case 11:
         D2Common::Skills::AddSkill(pUnit, SKILL_BaalNova, 1, 0, ".\\Ai\\AiBaal.cpp", 0x452);
-        UnitCastSkill(pGame, pUnit, 10, SKILL_BaalNova, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, MMODE_SKILL3, SKILL_BaalNova, pTarget, 0, 0);
         return;
       case 13:
-        UnitCastSkill(pGame, pUnit, 4, SKILL_BaalColdMissiles, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, SKILL_BaalColdMissiles, pTarget, 0, 0);
         return;
       case 10:
         ChangeModeAndTargetUnit(pGame, pUnit, MMODE_ATTACK2, pTarget);
         return;
       case 12:
-        UnitCastSkill(pGame, pUnit, 8, SKILL_BaalInferno, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, MMODE_SKILL1, SKILL_BaalInferno, pTarget, 0, 0);
         return;
       case 8:
         if (!pTarget) {
@@ -909,8 +909,8 @@ void __fastcall SpawnTentacle(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     aTentacleClassIds[1] = 0x2db;
     aTentacleClassIds[2] = 0x2dd;
     aeAnimModes[0] = MMODE_NEUTRAL;
-    aeAnimModes[1] = 7;
-    aeAnimModes[2] = 8;
+    aeAnimModes[1] = MMODE_CAST;
+    aeAnimModes[2] = MMODE_SKILL1;
     uint32_t nRandBit = sNewSeed.nSeedLow & 1;
     ROOM* pSpawnRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), pSpawnPoint, nUnitSize, eCollisionFlag, bAllowNeighboorRooms);
     if (!pSpawnRoom) {

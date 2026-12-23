@@ -77,7 +77,7 @@ TEST_CASE("d2game objects: every quest-free operate handler sets the mode object
         UnitScope tScope;
         d2game_units::ResetSeed(0x5000 + nClass);
         UNIT * pObject = SpawnObject(tPlayer.pUnit, nClass);
-        if (!pObject || ModeOf(pObject) != 0) {
+        if (!pObject || ModeOf(pObject) != OBJECT_MODE_NEUTRAL) {
             continue;
         }
         nOperated++;
@@ -88,16 +88,16 @@ TEST_CASE("d2game objects: every quest-free operate handler sets the mode object
         const uint32_t eMode = ModeOf(pObject);
         if (pExpect->nOperateFn == 4) {
             // A locked chest (nShrineId bit 0x80) needs a key, which the barbarian lacks.
-            CHECK(eMode == (bLocked ? 0u : (pTxt->Mode[1] ? 1u : 2u)));
+            CHECK(eMode == (bLocked ? OBJECT_MODE_NEUTRAL : (pTxt->Mode[1] ? OBJECT_MODE_OPERATING : OBJECT_MODE_OPENED)));
             if (!bLocked) {
                 CHECK((pObject->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
             }
         } else if (pExpect->nMode >= 0) {
             CHECK(eMode == (uint32_t)pExpect->nMode);
         } else if (pExpect->nOperateFn == 48) {
-            CHECK((eMode == 1 || eMode == 5));
+            CHECK((eMode == OBJECT_MODE_OPERATING || eMode == OBJECT_MODE_SPECIAL2));
         } else {
-            CHECK((eMode == 0 || eMode == 1));
+            CHECK((eMode == OBJECT_MODE_NEUTRAL || eMode == OBJECT_MODE_OPERATING));
         }
         if (pExpect->bUntargeted && pExpect->nOperateFn != 4) {
             CHECK((pObject->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
@@ -139,7 +139,7 @@ TEST_CASE("d2game objects: a locked chest stays shut for a player without a key 
         UnitScope tScope;
         UNIT * pChest = SpawnObject(tPlayer.pUnit, nClass);
         REQUIRE(pChest != nullptr);
-        D2Common::Units::ChangeAnimMode(pChest, 0);
+        D2Common::Units::ChangeAnimMode(pChest, OBJECT_MODE_NEUTRAL);
         pChest->uTypeData.pUnitDataObject->nShrineId |= 0x80;
         Operate(tPlayer.pUnit, pChest);
         if (nClassOfPlayer == 6) {
@@ -160,7 +160,7 @@ TEST_CASE("d2game objects: a door opens, then closes again once its debounce has
     UnitScope tScope;
     UNIT * pDoor = SpawnObject(tPlayer.pUnit, nClass, 6, 0);
     REQUIRE(pDoor != nullptr);
-    D2Common::Units::ChangeAnimMode(pDoor, 0);
+    D2Common::Units::ChangeAnimMode(pDoor, OBJECT_MODE_NEUTRAL);
     Operate(tPlayer.pUnit, pDoor);
     CHECK(ModeOf(pDoor) == 2u);
     // OperateFuncToggleDoor ignores a second operation within 500 ms of GetTickCount.

@@ -75,7 +75,7 @@ TEST_CASE("d2game objects: a waypoint opens on first use and sends the waypoint 
     UnitScope tScope;
     UNIT * pWp = SpawnObject(tPlayer.pUnit, nClass);
     REQUIRE(pWp != nullptr);
-    D2Common::Units::ChangeAnimMode(pWp, 0);
+    D2Common::Units::ChangeAnimMode(pWp, OBJECT_MODE_NEUTRAL);
     tPlayer.Drain();
     CHECK(Operate(tPlayer.pUnit, pWp));
     // OperateFuncActivateWaypoint: Neutral -> Operating, no list yet.
@@ -108,7 +108,7 @@ TEST_CASE("d2game objects: an obelisk refuses a player with no gem in the pack")
     UnitScope tScope;
     UNIT * pObelisk = SpawnObject(tPlayer.pUnit, nClass);
     REQUIRE(pObelisk != nullptr);
-    D2Common::Units::ChangeAnimMode(pObelisk, 0);
+    D2Common::Units::ChangeAnimMode(pObelisk, OBJECT_MODE_NEUTRAL);
     Operate(tPlayer.pUnit, pObelisk);
     // OperateFuncUseObelisk: without an item of type Gem only the sound plays; mode stays 0 and no
     // interaction starts.

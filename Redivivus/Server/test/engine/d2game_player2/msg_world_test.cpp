@@ -65,11 +65,11 @@ TEST_CASE("d2game player: 0x5F ignores a near position, walks to a mid one and w
         D2Game::UNIT::SUnit::RelocateUnit(tPlayer.pGame, pUnit, nullptr, tAt.x, tAt.y, 1, 0);
     }
     // A dead player is never synced.
-    D2Common::Units::ChangeAnimMode(pUnit, 17);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_DEAD);
     const POINT tDead = PosOf(pUnit);
     CHECK(Send(tPlayer, Pkt(0x5f).U16(tDead.x + 20).U16(tDead.y)) == kOk);
     CHECK(PosOf(pUnit).x == tDead.x);
-    CHECK(UnitGetMode(pUnit) == 17);
+    CHECK(UnitGetMode(pUnit) == PMODE_DEAD);
     D2Common::Units::ChangeAnimMode(pUnit, eMode);
 }
 

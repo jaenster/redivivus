@@ -137,8 +137,8 @@ bool ItemGame() {
     gEngine.nX = nX;
     gEngine.nY = nY;
     ResetGameRolls(1, 0);
-    gEngine.pVictim = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kVictimClass, nX, nY, 1);
-    gEngine.pAttacker = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kAttackerClass, nX + 2, nY + 2, 1);
+    gEngine.pVictim = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kVictimClass, nX, nY, MMODE_NEUTRAL);
+    gEngine.pAttacker = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kAttackerClass, nX + 2, nY + 2, MMODE_NEUTRAL);
     if (!gEngine.pVictim || !gEngine.pAttacker) {
         fprintf(stderr, "item cases: SpawnMonster failed\n");
         gEngine.pVictim = nullptr;

@@ -33,8 +33,8 @@ struct Volley {
 Volley MakeVolley() {
     World * pWorld = GetWorld();
     Volley t;
-    t.pShooter = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX, pWorld->nY, 1);
-    t.pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX + 6, pWorld->nY, 1);
+    t.pShooter = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX, pWorld->nY, MMODE_NEUTRAL);
+    t.pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX + 6, pWorld->nY, MMODE_NEUTRAL);
     if (t.pTarget) {
         D2Game::UNIT::SUnit::SetAlignment(t.pTarget, 2, 0);
     }

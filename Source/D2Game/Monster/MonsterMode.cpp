@@ -623,7 +623,7 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_
       UNIT::SUnitMsg::QueueUnitLifePercent(pUnit, nHpPct);
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, nHpPct, 0);
     }
-    if (nHp || !pUnit || UnitGetMode(pUnit) == MMODE_DEATH || UnitGetMode(pUnit) == PMODE_KICK) {
+    if (nHp || !pUnit || UnitGetMode(pUnit) == MMODE_DEATH || UnitGetMode(pUnit) == MMODE_DEAD) {
       return;
     }
 
@@ -761,7 +761,7 @@ static uint32_t sHasAnimModeSequence(::UNIT * pUnit, eD2MonsterAnimMode eAnimMod
 
     D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
     if (pMonStats2) {
-      return (uint32_t)pMonStats2->A1mv[(int)eAnimMode >> 3] & Fog::BitBuffer::gadwBitMasks[eAnimMode & MMODE_CAST];
+      return (uint32_t)pMonStats2->A1mv[(int)eAnimMode >> 3] & Fog::BitBuffer::gadwBitMasks[eAnimMode & 7U];
     }
 
     return 0;
@@ -941,7 +941,7 @@ void __stdcall MonmodeOwnerCastOrDie(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // 1.14d mac: 001dc19d
 BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
     ::UNIT* pUnit = pMonsterKill->pUnit;
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_DEATH);
     sOnDeath(pMonsterKill->nAnimatedMode1, pGame, pUnit);
     TryDropTreasure(pGame, pMonsterKill, 0);
     MonsterRegion::IncreaseMonKillCount(pGame->pMonsterRegion, pUnit);
@@ -997,7 +997,7 @@ void __fastcall MonmodeHandleSpecialEndDeath(::SGAMEDATA * pGame, ::UNIT * pUnit
       return;
     }
 
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xc);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_DEAD);
     UNIT::SUnitEvent::DispatchEventsByType(pGame, 0xd, pUnit, nullptr, nullptr);
     int nClassId = UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
@@ -1033,7 +1033,7 @@ void __fastcall MonmodeHandleSpecialEndDeath(::SGAMEDATA * pGame, ::UNIT * pUnit
 BOOL __fastcall MonmodeUpdateDeath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     BOOL bIsAndariel = D2Common::Monsters::MONSTERS::IsSandLeaper(pUnit, 0);
     if (!bIsAndariel) {
-      UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xc);
+      UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_DEAD);
       return 1;
     }
 
@@ -1046,7 +1046,7 @@ BOOL __fastcall MonmodeUpdateDeath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         return 1;
       }
     }
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xc);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_DEAD);
     return 1;
 }
 
@@ -1057,7 +1057,7 @@ BOOL __fastcall MonmodeStartDead(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonste
       sOnDeath(pMonsterKill->nAnimatedMode1, pGame, pUnit);
     }
 
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xc);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_DEAD);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, 0);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, 0);
     return 1;
@@ -1070,7 +1070,7 @@ BOOL __fastcall MonmodeStartNeutral(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
     bool bTimerExists;
     int32_t nAiDelay;
     ::UNIT* pUnit = pMonsterKill->pUnit;
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 1);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_NEUTRAL);
     _bTimerExists = GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_AITHINK);
     if (!(_bTimerExists <= pGame->dwGameFrame)) {
       return 1;
@@ -1105,7 +1105,7 @@ BOOL __fastcall MonmodeStartNeutral(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
 
 // 1.14d mac: 001dcc36
 BOOL __fastcall MonmodeStartSkill3(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMonsterKill->pUnit, 10);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMonsterKill->pUnit, MMODE_SKILL3);
     return 1;
 }
 
@@ -1115,7 +1115,7 @@ BOOL __fastcall MonmodeUpdateSkill3(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2Common::Units::AdvanceAnimFrame(pUnit);
     uint32_t bAtEndOfCycle = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
     if (bAtEndOfCycle) {
-      UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xb);
+      UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_SKILL4);
     }
 
     return 1;
@@ -1129,7 +1129,7 @@ void __fastcall Mode10OnEndFrame(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // 1.14d mac: 001dccb6
 BOOL __fastcall MonmodeStartSkill4(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
     ::UNIT* pUnit = pMonsterKill->pUnit;
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xb);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_SKILL4);
     GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 0xf, 0, 0);
     return 1;
 }
@@ -1142,7 +1142,7 @@ BOOL __fastcall MonmodeStartWalking(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
       return 0;
     }
 
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 2);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_WALK);
     return 1;
 }
 
@@ -1154,14 +1154,14 @@ BOOL __fastcall MonmodeStartRunning(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
       return 0;
     }
 
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xf);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_RUN);
     return 1;
 }
 
 // 1.14d mac: 001dcb59
 BOOL __fastcall MonmodeStartGetHit(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
     ::UNIT* pUnit = pMonsterKill->pUnit;
-    if (!(pUnit && UnitGetMode(pUnit) != MMODE_DEATH && UnitGetMode(pUnit) != PMODE_KICK)) {
+    if (!(pUnit && UnitGetMode(pUnit) != MMODE_DEATH && UnitGetMode(pUnit) != MMODE_DEAD)) {
       return 1;
     }
 
@@ -1170,7 +1170,7 @@ BOOL __fastcall MonmodeStartGetHit(::SGAMEDATA * pGame, D2ModeChangeStrc * pMons
       return 0;
     }
 
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 3);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_GETHIT);
     return 1;
 }
 
@@ -1257,7 +1257,7 @@ BOOL __fastcall MonmodeProcessSkillCast(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
 // 1.14d mac: 001dcc09
 BOOL __fastcall MonmodeStartBlock(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMonsterKill->pUnit, 6);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMonsterKill->pUnit, MMODE_BLOCK);
     return 1;
 }
 
@@ -1299,7 +1299,7 @@ BOOL __fastcall MonmodeStartKnockback(::SGAMEDATA * pGame, D2ModeChangeStrc * pM
       }
 
       D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
-      UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xd);
+      UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_KNOCKBACK);
     }
 
     return 1;
@@ -1308,7 +1308,7 @@ BOOL __fastcall MonmodeStartKnockback(::SGAMEDATA * pGame, D2ModeChangeStrc * pM
 // 1.14d mac: 001dd0c9
 BOOL __fastcall MonmodeStartSequence(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
     ::UNIT* pUnit = pMonsterKill->pUnit;
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xe);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_SEQUENCE);
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
@@ -1463,44 +1463,44 @@ D2MonModeTableRowStrc * __fastcall MonmodeGetModeTableRow(::UNIT * pUnit, uint32
     if (pMonStatsTxt->SplGetModeChart) {
       switch (nMonClassId) {
         case MonsterUnitTrappedSoul1:
-          if (nAnimMode == 4) {
+          if (nAnimMode == MMODE_ATTACK1) {
             return &gaMonModeTable[18];
           }
-          if (nAnimMode == 5) {
+          if (nAnimMode == MMODE_ATTACK2) {
             return &gaMonModeTable[18];
           }
-          if (nAnimMode == 9) {
+          if (nAnimMode == MMODE_SKILL2) {
             return &gaMonModeTable[19];
           }
-          if (nAnimMode == 8) {
+          if (nAnimMode == MMODE_SKILL1) {
             return &gaMonModeTable[19];
           }
           break;
         case MonsterUnitWarrior:
         case MonsterUnitMaster:
-          if (nAnimMode == 11) {
+          if (nAnimMode == MMODE_SKILL4) {
             return &gaMonModeTable[20];
           }
           break;
         case MonsterUnitDiablo:
         case MonsterUnitDiabloClone:
         case MonsterUnitUberDiablo:
-          if (nAnimMode == 11) {
+          if (nAnimMode == MMODE_SKILL4) {
             return &gaMonModeTable[16];
           }
-          if (nAnimMode == 10) {
+          if (nAnimMode == MMODE_SKILL3) {
             return &gaMonModeTable[17];
           }
           break;
         case MonsterUnitThroneBaal:
-          if (nAnimMode == 10) {
+          if (nAnimMode == MMODE_SKILL3) {
             return &gaMonModeTable[7];
           }
           break;
         case MonsterUnitCrab:
         case MonsterUnitClone:
         case MonsterUnitUberBaal:
-          if (nAnimMode == 10) {
+          if (nAnimMode == MMODE_SKILL3) {
             return &gaMonModeTable[7];
           }
           break;

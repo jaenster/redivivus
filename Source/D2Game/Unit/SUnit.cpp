@@ -598,7 +598,7 @@ void __fastcall InitAnimFrame(::UNIT * pUnit) {
     if (UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_SEQUENCE) {
       bIsSequenceMode = 1;
     }
-    if (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == PMODE_SKILL2 || bIsSequenceMode) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == MMODE_SEQUENCE || bIsSequenceMode) {
       pSeqTxt = D2Common::Merc::GetSequenceTxt(pUnit);
       if (pSeqTxt) {
         D2Common::Units::InitSequence(pUnit);
@@ -652,7 +652,7 @@ void __fastcall GetTarget(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       if (pFreshLookup != pCachedTarget) {
         D2Common::PATH::DynamicPath::SetTarget(pPath, nullptr);
       }
-      if (!(pFreshLookup && UnitGetType(pFreshLookup) == UNIT_ITEM && (UnitGetMode(pFreshLookup) == MMODE_WALK || UnitGetMode(pFreshLookup) == PMODE_NEUTRAL))) {
+      if (!(pFreshLookup && UnitGetType(pFreshLookup) == UNIT_ITEM && (UnitGetMode(pFreshLookup) == ITEM_MODE_INVBELT || UnitGetMode(pFreshLookup) == ITEM_MODE_INVBODY))) {
         return;
       }
 
@@ -1665,7 +1665,7 @@ void __fastcall PlaceUnitInRoom(::UNIT * pUnit, int32_t nX, int32_t nY, ::SGAMED
       D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
       break;
       case UNIT_ITEM:
-        if (UnitGetMode(pUnit) == PMODE_RUN) {
+        if (UnitGetMode(pUnit) == ITEM_MODE_GROUND) {
           D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
           D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
           if (pRoom) {
@@ -2056,7 +2056,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
     sD2SUnitStairs.pRoom = (ROOM*)UnitGetClient(pTarget, ".\\UNIT\\SUnit.cpp", 0x178);
     nFinalX = sD2SUnitStairs.pRoomEx->ExitWalkX + bRelocated;
     bRelocOk = sD2SUnitStairs.pRoomEx->ExitWalkY + bQuestCondMet;
-    PLAYER::PlayerModes::PlrModesMoveToLocation(sD2SUnitStairs.pGame, pTarget, nullptr, 2, nFinalX, bRelocOk, 0);
+    PLAYER::PlayerModes::PlrModesMoveToLocation(sD2SUnitStairs.pGame, pTarget, nullptr, PMODE_WALK, nFinalX, bRelocOk, 0);
     nLifePct = D2Common::Units::GetCurrentLifePercentage(pTarget);
     GAME::SCmd::SendUnitChangeXY((SCLIENT*)sD2SUnitStairs.pRoom, '\r', GetTypeInline(pTarget), GetGUIDInline(pTarget), '\x01', (uint16_t)nFinalX, (uint16_t)bRelocOk, '\0', nLifePct);
     return;
@@ -2142,7 +2142,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
                          place-in-room flag is set, calls PlaceUnitInRoom and applies
                          COLLIDE_CORPSE collision for dead/dying players or monsters whose MonStats2
                          deadCol flag is clear. */ PLAYER::Player::FillPlayerUnit(pGame, pAllocUnit, nUnitGUID);
-        if (nInitialMode != 0x11) {
+        if (nInitialMode != PMODE_DEAD) {
           GAME::Targets::AddTargetToTrackingList(pGame, pAllocUnit, nullptr);
         }
 
@@ -2152,7 +2152,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
                          UNIT_FillFunctions[eUnitType]). Sets initial anim mode from pMonsterData,
                          calls FillDataMonster, then conditionally places the unit in the room
                          and assigns COLLIDE_CORPSE for dead monsters whose MonStats2 deadCol flag is
-                         clear. */ pAllocUnit->eAnimMode.ePlayerMode = nInitialMode;
+                         clear. */ pAllocUnit->eAnimMode.eMonsterMode = nInitialMode;
         D2Game::Monster::FillDataMonster(pGame, pRoom, pAllocUnit, nUnitGUID);
         break;
         case UNIT_OBJECT:
@@ -2174,7 +2174,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
                          UNIT_FillFunctions[eUnitType]). Sets initial anim mode, allocates a static
                          path, calls InitDroppedItem, then conditionally places in room and
                          applies corpse collision (shared dead-unit logic with the other Fill*
-                         variants). */ pAllocUnit->eAnimMode.ePlayerMode = nInitialMode;
+                         variants). */ pAllocUnit->eAnimMode.eItemMode = nInitialMode;
         D2Common::Units::AllocStaticPath(pAllocUnit);
         ITEMS::Items::Drop::InitDroppedItem(pAllocUnit, pGame, nUnitGUID, pRoom);
         break;
@@ -2200,7 +2200,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
     switch (eUnitType) {
       case UNIT_PLAYER:
         {
-          if (UnitGetMode(pAllocUnit) == PMODE_DEAD || UnitGetMode(pAllocUnit) == MMODE_DEATH) {
+          if (UnitGetMode(pAllocUnit) == PMODE_DEAD || UnitGetMode(pAllocUnit) == PMODE_DEATH) {
             D2Common::PATH::DynamicPath::RemoveUnitCollision(pAllocUnit, 1);
             D2Common::PATH::DynamicPath::SetUnitCollisionPattern(pAllocUnit, 5);
             D2Common::PATH::DynamicPath::ChangeCollisionType(pAllocUnit->pPath.pDynamicPath, 0x8000);

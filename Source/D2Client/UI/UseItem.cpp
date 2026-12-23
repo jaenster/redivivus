@@ -410,14 +410,14 @@ void __stdcall DrawCash() {
       }
 
       Engine::GfxUtil::GetOverlayDimensions(pUnit, 0, 0, &nItemWidth, &nItemHeightPx);
-      D2Common::Units::ChangeAnimMode(pUnit, 0);
+      D2Common::Units::ChangeAnimMode(pUnit, ITEM_MODE_INVGRID);
       nYOffset = 0;
       if (nItemHeightPx < 0x70) {
         nYOffset = 0x72 - nItemHeightPx >> 1;
       }
 
       Engine::Gfx::DrawItemGfx(pUnit, 0xa7 - (nItemWidth >> 1), nYOffset + 0x6a);
-      D2Common::Units::ChangeAnimMode(pUnit, 4);
+      D2Common::Units::ChangeAnimMode(pUnit, ITEM_MODE_HAND);
       return;
     }
 

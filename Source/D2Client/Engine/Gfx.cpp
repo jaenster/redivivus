@@ -1174,7 +1174,7 @@ void __fastcall FreeNonBaseGfxInfoEntries(::UNIT * pUnit) {
     pPrev = 0;
     while (pCurrent) {
       pNext = pCurrent->pNext;
-      if (pCurrent->nAnimMode && pCurrent->nAnimMode != 0x11) {
+      if (pCurrent->nAnimMode && pCurrent->nAnimMode != PMODE_DEAD) {
         D2_FREE_AT(pCurrent, ".\\ENGINE\\Gfx.cpp", 0x847);
         if (!pPrev) {
           pGfxInfo->pGfxInfoUnk = pNext;
@@ -1729,20 +1729,20 @@ static void sLoadMonsterModeCofByState(::UNIT * pUnit, uint32_t nAnimMode) {
     nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x498);
     const uint32_t nSeqModeOrig = nSeqMode;
-    if (nAnimMode == 0xe) {
+    if (nAnimMode == MMODE_SEQUENCE) {
       nAnimMode = nSeqModeOrig;
     }
 
     if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, nAnimMode)) {
       return;
     }
-    if (nAnimMode == 0xc) {
+    if (nAnimMode == MMODE_DEAD) {
       FreeUnitGfxInfoList(pUnit);
       SetAllGfxInfoFlags(pUnit, '\0');
-      sLoadMonsterModeCof(pUnit, 0xc);
+      sLoadMonsterModeCof(pUnit, MMODE_DEAD);
       return;
     }
-    if (nAnimMode == 0xe) {
+    if (nAnimMode == MMODE_SEQUENCE) {
       nAnimMode = nSeqModeOrig;
     }
 
@@ -1974,7 +1974,7 @@ static void sUpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
         int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
         D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x7aa);
         if (eUnitType == UNIT_MONSTER) {
-          if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && (nSeqMode != 0xc || !g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[0xc])) {
+          if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && (nSeqMode != MMODE_DEAD || !g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[MMODE_DEAD])) {
             sPrecacheMonsterModeSprites(bShowLoadingUi, pUnit);
           }
         } else if (eUnitType == UNIT_PLAYER) {

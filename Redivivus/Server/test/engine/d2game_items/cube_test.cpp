@@ -55,7 +55,7 @@ struct Stash {
     UNIT * pStash = nullptr;
     Stash() {
         Where & w = Town();
-        pStash = SUnit::CreateUnit(UNIT_OBJECT, 0x10b, w.nX + 3, w.nY + 3, w.pGame, w.pRoom, 1, 0, 0);
+        pStash = SUnit::CreateUnit(UNIT_OBJECT, 0x10b, w.nX + 3, w.nY + 3, w.pGame, w.pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
     }
     ~Stash() {
         if (pStash) {

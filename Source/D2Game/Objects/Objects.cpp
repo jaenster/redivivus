@@ -386,7 +386,7 @@ namespace D2Game::Objects {
       exit(-1);
     }
 
-    return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nChestId, nPosX, nPosY, pGame, pRoom, 1, 0, 0);
+    return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nChestId, nPosX, nPosY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
 }
 
 // 1.14d mac: 001ee131
@@ -421,7 +421,7 @@ namespace D2Game::Objects {
       exit(-1);
     }
 
-    ::UNIT* pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nArkaneTombId, nPosX, nPosY, pGame, pRoom, 1, 0, 0);
+    ::UNIT* pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nArkaneTombId, nPosX, nPosY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
     return pPortalUnit;
 }
 
@@ -652,7 +652,7 @@ void __fastcall InitObject(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnitGUI
     }
 
     if (!bPreOperated && !D2Common::Seed::UnitGetModuloFromSeed(pSeed, 14)) {
-      D2Common::Units::ChangeAnimMode(pUnit, 2);
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
     }
 
     D2Common::Units::SetTimerArg(pUnit, AllocTimer(pGame));
@@ -698,7 +698,7 @@ void __fastcall InitFuncUnknown1(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
     GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 0, pInitArg->pGame->dwGameFrame + 0x19, 0, 0);
 }
 
@@ -710,11 +710,11 @@ void __fastcall InitFuncGoldPlaceholder(D2ObjectInitFnArg * pInitArg) {
     ROOM* pRoom;
     POINT ptSpawnPos;
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL)) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit, 2);
+    D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
     ptSpawnPos.x = pInitArg->nX;
     ptSpawnPos.y = pInitArg->nY;
     D2SeedStrc* pSeedCur = pInitArg->pSeed;
@@ -794,8 +794,8 @@ void __fastcall InitFuncFire(D2ObjectInitFnArg * pInitArg) {
     if (pInitArg->pObjectTxt->Mode[2]) {
       ::UNIT* pUnit;
       pUnit = pInitArg->pObject;
-      if ((!pUnit || UnitGetMode(pUnit) == MMODE_DEATH) && !pInitArg->pObjectTxt->Mode[0]) {
-        D2Common::Units::ChangeAnimMode(pUnit, 2);
+      if ((!pUnit || UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) && !pInitArg->pObjectTxt->Mode[0]) {
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
       }
     }
 
@@ -874,11 +874,11 @@ void __fastcall InitFuncFissure(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 001ee087
 void __fastcall InitFuncVileDogAfterglow(D2ObjectInitFnArg * pInitArg) {
     ::UNIT* pUnit = pInitArg->pObject;
-    if (!(!pUnit || UnitGetMode(pUnit) == MMODE_DEATH)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL)) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit, 1);
+    D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
     GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 7, pInitArg->pGame->dwGameFrame + 0x1b, 0, 0);
     GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 1, (pInitArg->pObjectTxt->FrameCnt[1] >> 8) + 1 + pInitArg->pGame->dwGameFrame, 0, 0);
 }
@@ -887,8 +887,8 @@ void __fastcall InitFuncVileDogAfterglow(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 001ed4d5
 void __fastcall InitFuncPermanentPortal(D2ObjectInitFnArg * pInitArg) {
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pInitArg->pRoom);
-    if (!pInitArg->pObject || UnitGetMode(pInitArg->pObject) == MMODE_DEATH) {
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 1);
+    if (!pInitArg->pObject || UnitGetMode(pInitArg->pObject) == OBJECT_MODE_NEUTRAL) {
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPERATING);
       D2Common::Units::BlockCollisionPath(pInitArg->pObject, pInitArg->pRoom, pInitArg->nX, pInitArg->nY);
       GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 1, (pInitArg->pObjectTxt->FrameCnt[1] >> 8) + 1 + pInitArg->pGame->dwGameFrame, 0, 0);
     }
@@ -973,17 +973,17 @@ void __fastcall InitFuncPermanentPortal(D2ObjectInitFnArg * pInitArg) {
 
 // 1.14d mac: 001ed341
 void __fastcall InitFuncTorch(D2ObjectInitFnArg * pInitArg) {
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
 }
 
 // 1.14d mac: 001ed73c
 void __fastcall InitFuncBrazier(D2ObjectInitFnArg * pInitArg) {
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 1);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPERATING);
 }
 
 // 1.14d mac: 001ed835
 void __fastcall InitFuncHellSkeletonSpawn(D2ObjectInitFnArg * pInitArg) {
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 1);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPERATING);
 }
 
 // 1.14d mac: 001eda79
@@ -994,7 +994,7 @@ void __fastcall InitFuncHellBrazier(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 1);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPERATING);
 }
 
 // 1.14d mac: 001ed33c
@@ -1014,7 +1014,7 @@ void __fastcall InitFuncTownPortal(D2ObjectInitFnArg * pInitArg) {
     }
 
     pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = (uint8_t)eLevelId;
-    if (GetAnimModeInline(pInitArg->pObject) != PMODE_NEUTRAL) {
+    if (GetAnimModeInline(pInitArg->pObject) != OBJECT_MODE_OPERATING) {
       return;
     }
 
@@ -1024,7 +1024,7 @@ void __fastcall InitFuncTownPortal(D2ObjectInitFnArg * pInitArg) {
 
 // 1.14d mac: 001edf81
 void __fastcall InitFuncTrappedSoul(D2ObjectInitFnArg * pInitArg) {
-    if (GetAnimModeInline(pInitArg->pObject) != MMODE_WALK && GetAnimModeInline(pInitArg->pObject) != PMODE_NEUTRAL) {
+    if (GetAnimModeInline(pInitArg->pObject) != OBJECT_MODE_OPENED && GetAnimModeInline(pInitArg->pObject) != OBJECT_MODE_OPERATING) {
       return;
     }
 
@@ -1102,7 +1102,7 @@ static BOOL __stdcall sRoomCheckSpawnCollisionSimple(ROOM * pRoom, int32_t nSize
       exit(-1);
     }
 
-    return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nX, nY, pGame, pRoom, 1, 0, 0);
+    return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nX, nY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
 }
 
 // Places a new object unit (UNIT_OBJECT) at a randomly chosen collision-free position within pRoom, subject to a caller-supplied acceptance callback. Reads room coordinates, retries up to 5 times picking random (X,Y) offsets inside the room boundary (excluding the 1-tile border), checks collision via CheckCollisionVector, and calls pFilter(X,Y) — only spawning if pFilter returns non-zero and no collision. Returns the spawned UNIT* or null if all retries fail or the room is too small for nSizeX×nSizeY.
@@ -1143,7 +1143,7 @@ static BOOL __stdcall sRoomCheckSpawnCollisionSimple(ROOM * pRoom, int32_t nSize
       exit(-1);
     }
 
-    return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nX, nY, pGame, pRoom, 1, 0, 0);
+    return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nX, nY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
 }
 
 // Object init/spawn handler (OBJINIT slot 46): seeds a room with a population of monsters (classes 0x193/0x194, chosen 50/50 per object seed) scaled to room area ((Xsize*Ysize>>7)*0x1e>>8). Using the object-control seed it picks random in-room spawn points (modulo room width/height, power-of-2 fast path), validates each via sRoomCheckSpawnCollision, and spawns a monster there with SpawnMonster (Neutral); on success it flags the spawner object (SetupUpdateFlag 2) and decrements the remaining count. Then it walks outward in seeded random directions (via gnDirectionXOffsets/gnDirectionYOffsets) to chain additional spawns around the first, retrying up to a bounded iteration count. Only runs while the object unit is null or dead. No return value.
@@ -1271,7 +1271,7 @@ void __fastcall InitFuncTrappedSoulPlaceholder(D2ObjectInitFnArg * pInitArg) {
       exit(-1);
     }
 
-    return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, nX, nY, pGame, pRoom, 1, 0, 0);
+    return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, nX, nY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
 }
 
 // Level-generation object populator: randomly scatters a class of decorative/destructible objects (barrels id3, racks id0x59, light id4, urns id0xd0/0xd1, etc.) across a DRLG room. Rolls the per-room spawn chance (nChancePercent) off the object control seed; if it passes, computes a target count from room area * nDensity, then repeatedly picks random in-room tiles, checks sRoomCheckSpawnCollision, and CreateUnit(UNIT_OBJECT) the chosen class id from the per-type id table. Supports chaining/clustering extra objects around the first via direction-offset spread. Server-side, called during room realization. No return.
@@ -1355,7 +1355,7 @@ void __fastcall InitFuncTrappedSoulPlaceholder(D2ObjectInitFnArg * pInitArg) {
           exit(-1);
         }
 
-        UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
+        UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
         int nClusterSize = 1;
         BOOL bCanPlace = TRUE;
         pLastSpawned = nullptr;
@@ -1382,7 +1382,7 @@ void __fastcall InitFuncTrappedSoulPlaceholder(D2ObjectInitFnArg * pInitArg) {
           }
           if (bCanPlace) {
             nClassId = pClassIds[D2_SeedRollLimited(pSeed, nClassIdCount)];
-            pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
+            pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
             ++nClusterSize;
           }
         }
@@ -1410,7 +1410,7 @@ void __stdcall SpawnFliesOnCorpse(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       exit(-1);
     }
 
-    UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x67, ptUnitPos.x, ptUnitPos.y, pGame, pRoom, 1, 0, 0);
+    UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x67, ptUnitPos.x, ptUnitPos.y, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
 }
 
 // DRLG room object-population spawner (object placement function variant 7). Uses the per-game object-control seed (GetObjectControlSeed) so spawns are deterministic. Rolls nChancePercent to decide whether to spawn at all; if so, picks a random spawn-offset group, reads the target object's SizeX/SizeY from ObjectsTxt, and tries up to 8 random positions within the room rectangle (DrlgRoomGetRoomCoordinates) checking sRoomCheckSpawnCollision. On a clear position it iterates the chosen offset table and, per slot, creates a UNIT_OBJECT (random class 0x39/0x3a) via CreateUnit and seeds a bonus chest (OBJECT_SpawnBonusChest). Halts (ERROR) on null room. Side-effecting; no return.
@@ -1453,7 +1453,7 @@ void __stdcall SpawnFliesOnCorpse(::SGAMEDATA * pGame, ::UNIT * pUnit) {
               exit(-1);
             }
 
-            pSpawnedUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, anOffsetCoord[0], anOffsetCoord[1], pGame, pRoom, 1, 0, 0);
+            pSpawnedUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, anOffsetCoord[0], anOffsetCoord[1], pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
             if (pSpawnedUnit) {
               SpawnFliesOnCorpse(pGame, pSpawnedUnit);
             }
@@ -1666,7 +1666,7 @@ using ::D2Common::Units::GetAnimModeInline;
           exit(-1);
         }
 
-        pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
+        pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
         int nClusterSize = 1;
         ++nTotalSpawned;
         if (nTotalSpawned >= 8) {
@@ -1701,7 +1701,7 @@ using ::D2Common::Units::GetAnimModeInline;
           } else {
             nNextClassId = 11;
           }
-          pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nNextClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
+          pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nNextClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
           ++nClusterSize;
           ++nTotalSpawned;
           if (nTotalSpawned >= 8) {
@@ -1758,7 +1758,7 @@ using ::D2Common::Units::GetAnimModeInline;
             exit(-1);
           }
 
-          UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
+          UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
           int nClusterSize = 1;
           BOOL bCanPlace = TRUE;
           pLastSpawned = nullptr;
@@ -1786,7 +1786,7 @@ using ::D2Common::Units::GetAnimModeInline;
               continue;
             }
 
-            pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
+            pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
             if (pLastSpawned) {
               ++nTotalSpawned;
               if (nTotalSpawned >= 8) {
@@ -1839,7 +1839,7 @@ int32_t __fastcall PopulateGridObjects(::SGAMEDATA * pGame, ROOM * pRoom, D2Drlg
               exit(-1);
             }
 
-            UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nPosX, nPosY, pGame, pRoom, 1, 0, 0);
+            UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nPosX, nPosY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
             ++nSpawnedCount;
             if (nSpawnedCount >= 0x20) {
               return 1;
@@ -1910,7 +1910,7 @@ static void __stdcall sSpawnArmorStandOrWeaponRack(::SGAMEDATA * pGame, ROOM * p
             exit(-1);
           }
 
-          UNIT::SUnit::CreateUnit(UNIT_OBJECT, RackType[nRackIndex], nX, nY, pGame, pRoom, 1, 0, 0);
+          UNIT::SUnit::CreateUnit(UNIT_OBJECT, RackType[nRackIndex], nX, nY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
         }
       }
     } else {
@@ -1924,7 +1924,7 @@ static void __stdcall sSpawnArmorStandOrWeaponRack(::SGAMEDATA * pGame, ROOM * p
             exit(-1);
           }
 
-          UNIT::SUnit::CreateUnit(UNIT_OBJECT, RackType[nIndex], nX, nY, pGame, pRoom, 1, 0, 0);
+          UNIT::SUnit::CreateUnit(UNIT_OBJECT, RackType[nIndex], nX, nY, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
         }
       }
     }

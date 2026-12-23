@@ -98,7 +98,7 @@ inline UNIT * NewPlayer(int32_t nClass = 0) {
     if (!w.pGame) {
         return nullptr;
     }
-    return SUnit::CreateUnit(UNIT_PLAYER, nClass, w.nX, w.nY, w.pGame, w.pRoom, 1, 1, 0);
+    return SUnit::CreateUnit(UNIT_PLAYER, nClass, w.nX, w.nY, w.pGame, w.pRoom, 1, PMODE_NEUTRAL, 0);
 }
 
 inline void FreePlayer(UNIT * pPlayer) {
@@ -128,7 +128,7 @@ struct Hero {
         if (!pClient) {
             return;
         }
-        pPlayer = SUnit::CreateUnit(UNIT_PLAYER, nClass, w.nX, w.nY, w.pGame, w.pRoom, 1, 1, 0);
+        pPlayer = SUnit::CreateUnit(UNIT_PLAYER, nClass, w.nX, w.nY, w.pGame, w.pRoom, 1, PMODE_NEUTRAL, 0);
         if (pPlayer) {
             D2Game::GAME::Clients::LinkServerPlayerUnitToClient(pClient, pPlayer);
             SUnit::SetClient(pPlayer, pClient);

@@ -577,7 +577,7 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, ::UNIT * pUnit, 
             D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_hitpoints, nHeal, 0);
           }
 
-          UnitCastSkill(pGame, pUnit, 4, SKILL_MonTeleport, nullptr, nSpawnX, nSpawnY);
+          UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, SKILL_MonTeleport, nullptr, nSpawnX, nSpawnY);
           return 1;
         }
       }

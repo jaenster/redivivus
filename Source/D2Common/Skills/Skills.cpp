@@ -1682,7 +1682,7 @@ void __stdcall GetStateTransformGfx(UNIT * pUnit, UNIT_TYPE * pUnitType, int * p
               *pGfxClass = nGfxClass;
               if (UnitGetType(pUnit) == UNIT_MONSTER) {
                 int32_t nAnimMode = *pAnimMode;
-                *pAnimMode = nGfxClass == 6 && nAnimMode == 4 ? 12 : ganMonModeToPlayerMode[nAnimMode];
+                *pAnimMode = nGfxClass == 6 && nAnimMode == MMODE_ATTACK1 ? (int)PMODE_KICK : ganMonModeToPlayerMode[nAnimMode];
               }
               return;
             }
@@ -1782,7 +1782,7 @@ static uint32_t __stdcall sCheckMonsterCorpseSelectable(int32_t bCheckDead, UNIT
     if (UnitGetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
-    if (!(UnitGetMode(pUnit) == PMODE_KICK || bCheckDead && UnitGetMode(pUnit) == MMODE_DEATH)) {
+    if (!(UnitGetMode(pUnit) == MMODE_DEAD || bCheckDead && UnitGetMode(pUnit) == MMODE_DEATH)) {
       return 0;
     }
 
@@ -1813,7 +1813,7 @@ uint32_t __stdcall D2CheckIfCorpseIsConsumable(UNIT * pUnit, int32_t bCheckDead)
 // 1.14d mac: 00189072
 uint32_t __stdcall IsCorpseValidForRevive(UNIT * pUnit) {
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == PMODE_KICK && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == MMODE_DEAD && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
       bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
     }
 
@@ -1835,7 +1835,7 @@ int __stdcall IsSelectableCorpse(UNIT * pUnit) {
 
 uint32_t __stdcall CanReviveMonster(UNIT * pUnit) {
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == PMODE_KICK && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == MMODE_DEAD && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
       bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
     }
 

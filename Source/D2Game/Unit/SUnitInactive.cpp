@@ -1104,8 +1104,8 @@ static void __stdcall sSaveInactiveUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
       case UNIT_OBJECT: {
         D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(UnitGetClass(pUnit));
-        if (UnitGetMode(pUnit) == PMODE_NEUTRAL && !pObjectsTxt->CycleAnim[1] && pObjectsTxt->Mode[2]) {
-          pUnit->eAnimMode.ePlayerMode = MMODE_WALK;
+        if (UnitGetMode(pUnit) == OBJECT_MODE_OPERATING && !pObjectsTxt->CycleAnim[1] && pObjectsTxt->Mode[2]) {
+          pUnit->eAnimMode.eObjectMode = OBJECT_MODE_OPENED;
         }
 
         pRecord->eAnimMode = pUnit->eAnimMode;
@@ -1231,7 +1231,7 @@ static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, ::UNIT 
     uint32_t sNewSeed;
     ROOM* pUnitRoom;
     pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
-    eD2PlayerAnimMode eAnimMode;
+    eD2MonsterAnimMode eAnimMode;
     eAnimMode = UnitGetMode(pUnit);
     BOOL bIsDead;
     bIsDead = FALSE;
@@ -1249,7 +1249,7 @@ static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, ::UNIT 
     if (pUnit->eUnitFlags & UNITFLAG_ISRESURRECT) {
       bShouldSave = TRUE;
     }
-    if (eAnimMode == PMODE_KICK) {
+    if (eAnimMode == MMODE_DEAD) {
       if (pUnitRoom) {
         pRoomSeed = &pUnitRoom->sSeed;
       } else {
@@ -1359,7 +1359,7 @@ void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         if (!pObjectTxt->Restore || (byFlags = SUnit::GetSparklyChestFlag(pUnit) , (byFlags & 2) != 0)) {
           bShouldSave = 0;
         }
-        if (pObjectTxt->RestoreVirgins && UnitGetMode(pUnit) != MMODE_DEATH) {
+        if (pObjectTxt->RestoreVirgins && UnitGetMode(pUnit) != OBJECT_MODE_NEUTRAL) {
           bShouldSave = 0;
         }
 

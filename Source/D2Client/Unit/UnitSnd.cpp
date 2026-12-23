@@ -4316,7 +4316,7 @@ static void __stdcall sPlayModeChangeSound(int32_t nMode, ::UNIT * pUnit) {
       if (!pMonSoundsLine) {
         goto record_sfx_time;
       }
-      if (nMode == 3 || nMode == 0xd) {
+      if (nMode == MMODE_GETHIT || nMode == MMODE_KNOCKBACK) {
         nSfxTick = Sound::FindChannelForSound(pUnit);
         if (nSfxTick) {
           goto record_sfx_time;
@@ -4348,7 +4348,7 @@ static void __stdcall sPlayModeChangeSound(int32_t nMode, ::UNIT * pUnit) {
       if (!pBaseSoundTable) {
         goto record_sfx_time;
       }
-      if (nMode == 4 || nMode == 0x13) {
+      if (nMode == PMODE_GETHIT || nMode == PMODE_KNOCKBACK) {
         nSfxTick = Sound::FindChannelForSound(pUnit);
         if (nSfxTick) {
           goto record_sfx_time;
@@ -4384,35 +4384,35 @@ void __fastcall DispatchModeChangeSound(::UNIT * pUnit, int32_t nAnimMode, int32
 
     if (eUnitType == UNIT_PLAYER) {
       switch (nAnimMode) {
-        case 0xf:
+        case PMODE_SKILL3:
           if (nClassId == 4) {
-            nAttackMode = 0xf;
+            nAttackMode = PMODE_SKILL3;
             goto play_attack_sound;
           }
           break;
-        case 0x10:
+        case PMODE_SKILL4:
           if (nClassId == 6) {
-            nAttackMode = 0x10;
+            nAttackMode = PMODE_SKILL4;
             goto play_attack_sound;
           }
           break;
-        case 9:
+        case PMODE_BLOCK:
           sPlayGetHitSound(pUnit);
           break;
-        case 0xc:
+        case PMODE_KICK:
           if (nClassId == 6) {
             Sound::SoundPlaySound(SOUND_WEAPON_1HS_LARGE_1, pUnit, 4, 0, 0);
           } else {
             Sound::SoundPlaySound(SOUND_WEAPON_1HS_LARGE_1, pUnit, 0, 0, 0);
           }
           break;
-        case 7:
-        case 8:
+        case PMODE_ATTACK1:
+        case PMODE_ATTACK2:
           nAttackMode = nAnimMode;
           goto play_attack_sound;
-        case 0:
-        case 4:
-        case 0x13:
+        case PMODE_DEATH:
+        case PMODE_GETHIT:
+        case PMODE_KNOCKBACK:
           sPlayModeChangeSound(nAnimMode, pUnit);
           break;
       }
@@ -4433,22 +4433,22 @@ void __fastcall DispatchModeChangeSound(::UNIT * pUnit, int32_t nAnimMode, int32
       }
 
       switch (nAnimMode) {
-        case 4:
-        case 5:
+        case MMODE_ATTACK1:
+        case MMODE_ATTACK2:
           nAttackMode = nAnimMode;
           goto play_attack_sound;
-        case 0:
-        case 3:
-        case 0xd:
+        case MMODE_DEATH:
+        case MMODE_GETHIT:
+        case MMODE_KNOCKBACK:
           sPlayModeChangeSound(nAnimMode, pUnit);
           break;
-        case 8:
-        case 9:
-        case 10:
-        case 0xb:
+        case MMODE_SKILL1:
+        case MMODE_SKILL2:
+        case MMODE_SKILL3:
+        case MMODE_SKILL4:
           sPlayMonsterSkillSound(pUnit, nAnimMode);
           break;
-        case 0xc:
+        case MMODE_DEAD:
           StopAllCombatSounds(pUnit);
           break;
       }

@@ -914,11 +914,11 @@ void __fastcall InitFuncGidbinn(D2ObjectInitFnArg * pInitArg) {
         return;
       }
 
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
     return;
 }
 
@@ -929,7 +929,7 @@ BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
     D2ObjectsTxt* pObjTxt;
     D2QuestDataA2Q3Strc* pA2Q3Data;
     ::UNIT* pVictim = pOperation->sArg.hObject;
-    if (!(!pVictim || UnitGetMode(pVictim) == MMODE_DEATH)) {
+    if (!(!pVictim || UnitGetMode(pVictim) == OBJECT_MODE_NEUTRAL)) {
       return 0;
     }
 
@@ -950,7 +950,7 @@ BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
             }
 
             pA2Q3Data = (D2QuestDataA2Q3Strc*)pQuestData->pQuestSpecificData.pA2Q3;
-            D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, 1);
+            D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
             pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
             pGame = pOperation->sArg.pGame;
             GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
@@ -1034,7 +1034,7 @@ void __fastcall ActivateSerpentObject(::SGAMEDATA * pGame) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pSerpentObj, 1);
+    D2Common::Units::ChangeAnimMode(pSerpentObj, OBJECT_MODE_OPERATING);
     int t2_c0 = UnitGetClass(pSerpentObj);
     D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(t2_c0);
     GAME::Event::SetEvent(pGame, pSerpentObj, 1, (pObjTxt->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);

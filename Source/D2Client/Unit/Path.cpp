@@ -263,17 +263,17 @@ void __fastcall MoveUnitToPoint(::UNIT * pUnit, uint16_t nX, uint16_t nY, uint32
           nArriveThreshold = 0xf;
           if (UnitGetType(pUnit) == UNIT_MONSTER) {
             switch (PATH_GetAnimModeForced(pUnit)) {
-              case PMODE_RUN:
-              case PMODE_GETHIT:
-              case PMODE_TOWNNEUTRAL:
+              case MMODE_GETHIT:
+              case MMODE_ATTACK1:
+              case MMODE_ATTACK2:
                 nArriveThreshold = 5;
                 break;
-              case PMODE_TOWNWALK:
-              case PMODE_ATTACK1:
-              case PMODE_ATTACK2:
-              case PMODE_BLOCK:
-              case PMODE_CAST:
-              case PMODE_THROW:
+              case MMODE_BLOCK:
+              case MMODE_CAST:
+              case MMODE_SKILL1:
+              case MMODE_SKILL2:
+              case MMODE_SKILL3:
+              case MMODE_SKILL4:
                 nArriveThreshold = 7;
                 break;
             }

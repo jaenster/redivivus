@@ -338,7 +338,7 @@ TEST_CASE("skills3: GetHitCalculation puts a dodging player in the dodge skill's
     REQUIRE(SkillTxt(kDodge)->passivestate == UNIT_STATE_DODGE);
     REQUIRE(HasState(pUnit, UNIT_STATE_DODGE));
     Dmg::GetHitCalculation(pGame, pSkeleton, pUnit, &tDmg);
-    CHECK(Mode(pUnit) == 0xd);
+    CHECK(Mode(pUnit) == PMODE_SKILL1);
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)kDodge);
     REQUIRE(pSkill != nullptr);
     CHECK((D2Common::Skills::GetFlags(pSkill) & 4) != 0);
