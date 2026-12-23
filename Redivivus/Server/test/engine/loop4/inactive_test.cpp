@@ -50,8 +50,8 @@ int Y(D2UnitStrc * p) {
 void Corner(ROOM * pRoom, int * pX, int * pY) {
     D2DrlgRoomCoordsStrc tCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
-    *pX = tCoords.dwXStart;
-    *pY = tCoords.dwYStart;
+    *pX = tCoords.nBackCornerGameX;
+    *pY = tCoords.nBackCornerGameY;
 }
 
 // Act I's unit records of a type and class (objects, warps, players).

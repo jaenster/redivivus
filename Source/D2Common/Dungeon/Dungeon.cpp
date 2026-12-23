@@ -257,7 +257,7 @@ void __stdcall DrlgRoomGetRoomCoordinates(ROOM * pRoom, D2DrlgRoomCoordsStrc * p
       return;
     }
 
-    *pCoords = pRoom->sCoords;
+    *pCoords = pRoom->tCoords;
 }
 
 // 1.14d mac: 001650a9
@@ -321,7 +321,7 @@ ROOM * __fastcall AllocRoom(D2DrlgActStrc * pDrlgAct, D2RoomExStrc * pRoomEx, D2
     pDrlgRoom->eFlags = eFlags;
     Seed::InitSeedParam666(&pDrlgRoom->sSeed, nInitSeed);
     pDrlgRoom->pRoomEx = pRoomEx;
-    D2DrlgRoomCoordsStrc* pDestCoords = &pDrlgRoom->sCoords;
+    D2DrlgRoomCoordsStrc* pDestCoords = &pDrlgRoom->tCoords;
     *pDestCoords = *pDrlgCoords;
     pDrlgRoom->pRoomTiles = pRoomTiles;
     pDrlgRoom->pDrlgRoomNext = pDrlgAct->pRoom;
@@ -350,22 +350,22 @@ uint32_t __stdcall DoRoomsTouchOrOverlap(ROOM * pRoom, ROOM * pRoom2) {
         exit(-1);
       }
 
-      nRoom2Start = pRoom2->sCoords.sTileRect.left;
-      nRoom1Left = pRoom->sCoords.sTileRect.left;
-      if (!(nRoom1Left <= pRoom2->sCoords.sTileRect.right + nRoom2Start)) {
+      nRoom2Start = pRoom2->tCoords.sTileRect.left;
+      nRoom1Left = pRoom->tCoords.sTileRect.left;
+      if (!(nRoom1Left <= pRoom2->tCoords.sTileRect.right + nRoom2Start)) {
         return 0;
       }
-      if (!(pRoom->sCoords.sTileRect.right + nRoom1Left >= nRoom2Start)) {
-        return 0;
-      }
-
-      nRoom2Start = pRoom2->sCoords.sTileRect.top;
-      nRoom1Left = pRoom->sCoords.sTileRect.top;
-      if (!(nRoom1Left <= pRoom2->sCoords.sTileRect.bottom + nRoom2Start)) {
+      if (!(pRoom->tCoords.sTileRect.right + nRoom1Left >= nRoom2Start)) {
         return 0;
       }
 
-      return (uint32_t)(pRoom->sCoords.sTileRect.bottom + nRoom1Left >= nRoom2Start);
+      nRoom2Start = pRoom2->tCoords.sTileRect.top;
+      nRoom1Left = pRoom->tCoords.sTileRect.top;
+      if (!(nRoom1Left <= pRoom2->tCoords.sTileRect.bottom + nRoom2Start)) {
+        return 0;
+      }
+
+      return (uint32_t)(pRoom->tCoords.sTileRect.bottom + nRoom1Left >= nRoom2Start);
     }
 }
 
@@ -375,10 +375,10 @@ BOOL __stdcall AreTileCoordinatesInsideRoom(ROOM * pRoom, int32_t nX, int32_t nY
       exit(-1);
     }
 
-    int nRectEdge = pRoom->sCoords.sTileRect.left;
-    if (nX >= nRectEdge && nX < pRoom->sCoords.sTileRect.right + nRectEdge) {
-      nRectEdge = pRoom->sCoords.sTileRect.top;
-      if (nY >= nRectEdge && nY < pRoom->sCoords.sTileRect.bottom + nRectEdge) {
+    int nRectEdge = pRoom->tCoords.sTileRect.left;
+    if (nX >= nRectEdge && nX < pRoom->tCoords.sTileRect.right + nRectEdge) {
+      nRectEdge = pRoom->tCoords.sTileRect.top;
+      if (nY >= nRectEdge && nY < pRoom->tCoords.sTileRect.bottom + nRectEdge) {
         return 1;
       }
     }
@@ -394,8 +394,8 @@ int32_t __stdcall DrlgRoomGetRoomShape(ROOM * pRoom, int32_t nMode) {
     }
 
     // The original compares the room's tile rect with itself (the second room is never read).
-    D2DrlgRoomCoordsStrc* pFirst = &pRoom->sCoords;
-    D2DrlgRoomCoordsStrc* pSecond = &pRoom->sCoords;
+    D2DrlgRoomCoordsStrc* pFirst = &pRoom->tCoords;
+    D2DrlgRoomCoordsStrc* pSecond = &pRoom->tCoords;
     int nX2 = pSecond->sTileRect.left;
     int nX1 = pFirst->sTileRect.left;
     if (nX1 > nX2 + pSecond->sTileRect.right) {
@@ -431,10 +431,10 @@ ROOM * __stdcall FindRoomByTileCoordinates(D2DrlgActStrc * pDrlgAct, int32_t nX,
         return nullptr;
       }
 
-      nRoomEdge = pCurRoom->sCoords.sTileRect.left;
-      if (nX >= nRoomEdge && nX < pCurRoom->sCoords.sTileRect.right + nRoomEdge) {
-        nRoomEdge = pCurRoom->sCoords.sTileRect.top;
-        if (nY >= nRoomEdge && nY < pCurRoom->sCoords.sTileRect.bottom + nRoomEdge) {
+      nRoomEdge = pCurRoom->tCoords.sTileRect.left;
+      if (nX >= nRoomEdge && nX < pCurRoom->tCoords.sTileRect.right + nRoomEdge) {
+        nRoomEdge = pCurRoom->tCoords.sTileRect.top;
+        if (nY >= nRoomEdge && nY < pCurRoom->tCoords.sTileRect.bottom + nRoomEdge) {
           break;
         }
       }
@@ -508,11 +508,11 @@ int32_t * __stdcall DrlgRoomGetMinimapRect(ROOM * pRoom, int32_t * pRect) {
     {
       int32_t* pY;
       pY = pRect + 1;
-      Drlg::Transform::SizeMiniMapToScreen(pRoom->sCoords.sTileRect.left, pRoom->sCoords.sTileRect.top, &nDummy, pY);
-      Drlg::Transform::SizeMiniMapToScreen(pRoom->sCoords.sTileRect.left, pRoom->sCoords.sTileRect.top + pRoom->sCoords.sTileRect.bottom, pRect, &nDummy);
+      Drlg::Transform::SizeMiniMapToScreen(pRoom->tCoords.sTileRect.left, pRoom->tCoords.sTileRect.top, &nDummy, pY);
+      Drlg::Transform::SizeMiniMapToScreen(pRoom->tCoords.sTileRect.left, pRoom->tCoords.sTileRect.top + pRoom->tCoords.sTileRect.bottom, pRect, &nDummy);
       pRect2 = pRect + 2;
-      Drlg::Transform::SizeMiniMapToScreen(pRoom->sCoords.sTileRect.right + pRoom->sCoords.sTileRect.left, pRoom->sCoords.sTileRect.top, (int32_t*)pRect2, &nDummy);
-      Drlg::Transform::SizeMiniMapToScreen(pRoom->sCoords.sTileRect.right + pRoom->sCoords.sTileRect.left, pRoom->sCoords.sTileRect.top + pRoom->sCoords.sTileRect.bottom, &nDummy, pRect + 3);
+      Drlg::Transform::SizeMiniMapToScreen(pRoom->tCoords.sTileRect.right + pRoom->tCoords.sTileRect.left, pRoom->tCoords.sTileRect.top, (int32_t*)pRect2, &nDummy);
+      Drlg::Transform::SizeMiniMapToScreen(pRoom->tCoords.sTileRect.right + pRoom->tCoords.sTileRect.left, pRoom->tCoords.sTileRect.top + pRoom->tCoords.sTileRect.bottom, &nDummy, pRect + 3);
       if (!(*pY <= pRect[3])) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1da);
         exit(-1);
@@ -532,10 +532,10 @@ void __stdcall GetSubtileRect(ROOM * pRoom, RECT * pRect) {
       exit(-1);
     }
 
-    pRect->top = pRoom->sCoords.dwYStart;
-    pRect->bottom = pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize;
-    pRect->left = pRoom->sCoords.dwXStart;
-    pRect->right = pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize;
+    pRect->top = pRoom->tCoords.nBackCornerGameY;
+    pRect->bottom = pRoom->tCoords.nBackCornerGameY + pRoom->tCoords.nSizeGameY;
+    pRect->left = pRoom->tCoords.nBackCornerGameX;
+    pRect->right = pRoom->tCoords.nBackCornerGameX + pRoom->tCoords.nSizeGameX;
     if (pRect->top > pRect->bottom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
       exit(-1);
@@ -558,8 +558,8 @@ ROOM * __stdcall FindRoomBySubtileCoordinates(D2DrlgActStrc * pDrlgAct, int32_t 
 
     // codegen-chosen: the original re-tests the room inside the loop, which drops the loop alignment
     for (ROOM* pCurRoom = pDrlgAct->pRoom; pCurRoom; pCurRoom = pCurRoom->pDrlgRoomNext) {
-      if (pCurRoom && nX >= pCurRoom->sCoords.dwXStart && nX < pCurRoom->sCoords.dwXStart + pCurRoom->sCoords.dwXSize
-          && nY >= pCurRoom->sCoords.dwYStart && nY < pCurRoom->sCoords.dwYStart + pCurRoom->sCoords.dwYSize) {
+      if (pCurRoom && nX >= pCurRoom->tCoords.nBackCornerGameX && nX < pCurRoom->tCoords.nBackCornerGameX + pCurRoom->tCoords.nSizeGameX
+          && nY >= pCurRoom->tCoords.nBackCornerGameY && nY < pCurRoom->tCoords.nBackCornerGameY + pCurRoom->tCoords.nSizeGameY) {
         return pCurRoom;
       }
     }

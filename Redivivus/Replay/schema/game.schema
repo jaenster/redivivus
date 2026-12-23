@@ -462,7 +462,7 @@ D2DrlgRoomExDataUnion.pRoomExDataPreset own # alloc Preset.cpp:1121 AllocRoomExD
 D2DrlgDeleteStrc.pNext link # pending-delete list owned by ROOM.pDrlgDelete
 
 # == D2RoomCollisionGridStrc ==
-D2RoomCollisionGridStrc.pMapStart own_array len=sCoords.dwXSize*sCoords.dwYSize # = &aMap[0], the block's tail (Collisn.cpp:214-219); an object inside the grid's own allocation
+D2RoomCollisionGridStrc.pMapStart own_array len=tCoords.nSizeGameX*tCoords.nSizeGameY # = &aMap[0], the block's tail (Collisn.cpp:214-219); an object inside the grid's own allocation
 
 # == D2RoomCoordListStrc ==
 D2RoomCoordListStrc.pNext link # list owned by D2DrlgCoordListStrc.pCoord (free loop DrlgLogic.cpp:252)

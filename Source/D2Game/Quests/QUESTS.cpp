@@ -1607,7 +1607,7 @@ void __fastcall FindSpawnableLocation(ROOM * pRoom, POINT * pPoint, uint32_t nSc
         sPos.y = nYStep + sCenter.y;
 
         ROOM* pRowRoom = pRoom;
-        if (sPos.y < sRoomCoords.dwYStart || sPos.y >= sRoomCoords.dwYStart + sRoomCoords.dwYSize) {
+        if (sPos.y < sRoomCoords.nBackCornerGameY || sPos.y >= sRoomCoords.nBackCornerGameY + sRoomCoords.nSizeGameY) {
           pRowRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, sPos.x, sPos.y);
         }
 
@@ -1618,13 +1618,13 @@ void __fastcall FindSpawnableLocation(ROOM * pRoom, POINT * pPoint, uint32_t nSc
 
             sPos.x = nXStep + sCenter.x;
 
-            if (sPos.x < sRoomCoords.dwXStart || sPos.y >= sRoomCoords.dwXStart + sRoomCoords.dwXSize) {
+            if (sPos.x < sRoomCoords.nBackCornerGameX || sPos.y >= sRoomCoords.nBackCornerGameX + sRoomCoords.nSizeGameX) {
               pCandidateRoom = D2Common::Collision::DungeonFindRoomGame(pRowRoom, sPos.x, sPos.y);
             }
 
             if (pCandidateRoom && !D2Common::Collision::CheckCollisionVector(pCandidateRoom, sPos.x, sPos.y, 2 * nScanRadius + 1, 2 * nScanRadius + 1, neCollisionFlags)
-                && (uint32_t)sPos.x >= (uint32_t)sRoomCoords.dwXStart && (uint32_t)sPos.x < (uint32_t)(sRoomCoords.dwXStart + sRoomCoords.dwXSize)
-                && (uint32_t)sPos.y >= (uint32_t)sRoomCoords.dwYStart && (uint32_t)sPos.y < (uint32_t)(sRoomCoords.dwYStart + sRoomCoords.dwYSize)) {
+                && (uint32_t)sPos.x >= (uint32_t)sRoomCoords.nBackCornerGameX && (uint32_t)sPos.x < (uint32_t)(sRoomCoords.nBackCornerGameX + sRoomCoords.nSizeGameX)
+                && (uint32_t)sPos.y >= (uint32_t)sRoomCoords.nBackCornerGameY && (uint32_t)sPos.y < (uint32_t)(sRoomCoords.nBackCornerGameY + sRoomCoords.nSizeGameY)) {
               pPoint->x = (nScanRadius >> 1) + sPos.x;
               pPoint->y = (nScanRadius >> 1) + sPos.y;
               *pRoomsNear = D2Common::Collision::DungeonFindRoomGame(pRoom, pPoint->x, pPoint->y);
@@ -1860,7 +1860,7 @@ D2UnitStrc * __fastcall SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpa
     sSpawnPoint.x = nSpawnX;
     sSpawnPoint.y = nSpawnY;
     int nOffsetAttempt = 0;
-    while (sSpawnPoint.x < sRoomCoords.dwXStart || sSpawnPoint.y < sRoomCoords.dwYStart || sSpawnPoint.x >= sRoomCoords.dwXStart + sRoomCoords.dwXSize - 1 || sSpawnPoint.y >= sRoomCoords.dwYStart + sRoomCoords.dwYSize - 1) {
+    while (sSpawnPoint.x < sRoomCoords.nBackCornerGameX || sSpawnPoint.y < sRoomCoords.nBackCornerGameY || sSpawnPoint.x >= sRoomCoords.nBackCornerGameX + sRoomCoords.nSizeGameX - 1 || sSpawnPoint.y >= sRoomCoords.nBackCornerGameY + sRoomCoords.nSizeGameY - 1) {
       ++nOffsetAttempt;
       ++sSpawnPoint.x;
       ++sSpawnPoint.y;

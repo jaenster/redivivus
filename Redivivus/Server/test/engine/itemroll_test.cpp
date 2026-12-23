@@ -99,7 +99,7 @@ void KeepFloor() {
     for (ROOM * p = gEngine.pRoom->pDrlgAct->pRoom; p; p = p->pDrlgRoomNext) {
         if (D2RoomCollisionGridStrc * g = p->pCollisionGrid) {
             const eCollisionFlags * a = g->pMapStart;
-            gEngine.aFloor.push_back(FloorGrid{p, g, std::vector<eCollisionFlags>(a, a + (size_t)g->sCoords.dwXSize * g->sCoords.dwYSize)});
+            gEngine.aFloor.push_back(FloorGrid{p, g, std::vector<eCollisionFlags>(a, a + (size_t)g->tCoords.nSizeGameX * g->tCoords.nSizeGameY)});
         }
     }
 }

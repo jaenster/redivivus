@@ -3035,8 +3035,8 @@ static D2DrlgTileDataStrc * sGetTileDataAtPosition(ROOM * pRoom, int32_t nPosX, 
     D2DrlgRoomCoordsStrc sRoomCoords;
     uint32_t nTileCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    int nTileX = (nPosX - sRoomCoords.dwXStart) / 5;
-    int nTileY = (nPosY - sRoomCoords.dwYStart) / 5;
+    int nTileX = (nPosX - sRoomCoords.nBackCornerGameX) / 5;
+    int nTileY = (nPosY - sRoomCoords.nBackCornerGameY) / 5;
     D2DrlgTileDataStrc* pTileData = D2Common::DUNGEON::Dungeon::DrlgRoomGetFloorTilesFromRoom(pRoom, (int*)&nTileCount);
     uint32_t nTileIdx = 0;
     if (nTileCount <= 0) {

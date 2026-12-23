@@ -806,31 +806,31 @@ int32_t __fastcall FindPathAStar2(D2PathTypeArg * pPathTypeArg) {
     if (pNextRoom && pPathTypeArg->pRoom != pNextRoom) {
       D2DrlgRoomCoordsStrc aNextRoomCoords;
       DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pNextRoom, &aNextRoomCoords);
-      if (aNextRoomCoords.dwXStart < aCoordsSnapshot[0]) {
-        aCurRoomCoords.dwXStart = aNextRoomCoords.dwXStart;
-        aCurRoomCoords.dwXSize = aCoordsSnapshot[2] - aNextRoomCoords.dwXStart + aCoordsSnapshot[0];
+      if (aNextRoomCoords.nBackCornerGameX < aCoordsSnapshot[0]) {
+        aCurRoomCoords.nBackCornerGameX = aNextRoomCoords.nBackCornerGameX;
+        aCurRoomCoords.nSizeGameX = aCoordsSnapshot[2] - aNextRoomCoords.nBackCornerGameX + aCoordsSnapshot[0];
       } else {
-        aCurRoomCoords.dwXStart = aCoordsSnapshot[0];
-        aCurRoomCoords.dwXSize = aNextRoomCoords.dwXSize - aCoordsSnapshot[0] + aNextRoomCoords.dwXStart;
+        aCurRoomCoords.nBackCornerGameX = aCoordsSnapshot[0];
+        aCurRoomCoords.nSizeGameX = aNextRoomCoords.nSizeGameX - aCoordsSnapshot[0] + aNextRoomCoords.nBackCornerGameX;
       }
-      if (aNextRoomCoords.dwYStart < aCoordsSnapshot[1]) {
-        aCurRoomCoords.dwYStart = aNextRoomCoords.dwYStart;
-        aCurRoomCoords.dwYSize = aCoordsSnapshot[3] - aNextRoomCoords.dwYStart + aCoordsSnapshot[1];
+      if (aNextRoomCoords.nBackCornerGameY < aCoordsSnapshot[1]) {
+        aCurRoomCoords.nBackCornerGameY = aNextRoomCoords.nBackCornerGameY;
+        aCurRoomCoords.nSizeGameY = aCoordsSnapshot[3] - aNextRoomCoords.nBackCornerGameY + aCoordsSnapshot[1];
       } else {
-        aCurRoomCoords.dwYStart = aCoordsSnapshot[1];
-        aCurRoomCoords.dwYSize = aNextRoomCoords.dwYSize - aCoordsSnapshot[1] + aNextRoomCoords.dwYStart;
+        aCurRoomCoords.nBackCornerGameY = aCoordsSnapshot[1];
+        aCurRoomCoords.nSizeGameY = aNextRoomCoords.nSizeGameY - aCoordsSnapshot[1] + aNextRoomCoords.nBackCornerGameY;
       }
-      if (aCurRoomCoords.dwXSize != aCoordsSnapshot[2]) {
+      if (aCurRoomCoords.nSizeGameX != aCoordsSnapshot[2]) {
         goto pad_y_and_search;
       }
     }
 
-    aCurRoomCoords.dwXStart += -10;
-    aCurRoomCoords.dwXSize += 0x14;
+    aCurRoomCoords.nBackCornerGameX += -10;
+    aCurRoomCoords.nSizeGameX += 0x14;
     pad_y_and_search:
-    if (aCurRoomCoords.dwYSize == aCoordsSnapshot[3]) {
-      aCurRoomCoords.dwYStart += -10;
-      aCurRoomCoords.dwYSize += 0x14;
+    if (aCurRoomCoords.nSizeGameY == aCoordsSnapshot[3]) {
+      aCurRoomCoords.nBackCornerGameY += -10;
+      aCurRoomCoords.nSizeGameY += 0x14;
     }
     nPathLen = FindPathAStar(&aCurRoomCoords, pPathTypeArg);
     return nPathLen;

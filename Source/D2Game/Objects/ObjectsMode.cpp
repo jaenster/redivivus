@@ -1161,7 +1161,7 @@ void __fastcall ObjmodeSpawnCompanionChests(::SGAMEDATA * pGame, D2UnitStrc * pU
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
     int nChestPosX = ptCoords.x + 1;
-    if (!(nChestPosX >= roomCoords.dwXStart && nChestPosX < roomCoords.dwXSize + roomCoords.dwXStart)) {
+    if (!(nChestPosX >= roomCoords.nBackCornerGameX && nChestPosX < roomCoords.nSizeGameX + roomCoords.nBackCornerGameX)) {
       return;
     }
 

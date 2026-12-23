@@ -153,18 +153,18 @@ TEST_CASE("unitgame: a killed monster is remembered as a corpse and comes back d
     // keyed by the room's start subtile: the record answers at the room's corner, not at the corpse.
     D2DrlgRoomCoordsStrc tCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
-    if (nX != tCoords.dwXStart || nY != tCoords.dwYStart) {
+    if (nX != tCoords.nBackCornerGameX || nY != tCoords.nBackCornerGameY) {
         CHECK_FALSE(Inactive::CheckDeadMonsterAtCoords(pWorld->pGame, pRoom, nX, nY, kSkeleton));
     }
-    CHECK(Inactive::CheckDeadMonsterAtCoords(pWorld->pGame, pRoom, tCoords.dwXStart, tCoords.dwYStart, kSkeleton));
-    CHECK_FALSE(Inactive::CheckDeadMonsterAtCoords(pWorld->pGame, pRoom, tCoords.dwXStart, tCoords.dwYStart, kSkeleton + 1));
+    CHECK(Inactive::CheckDeadMonsterAtCoords(pWorld->pGame, pRoom, tCoords.nBackCornerGameX, tCoords.nBackCornerGameY, kSkeleton));
+    CHECK_FALSE(Inactive::CheckDeadMonsterAtCoords(pWorld->pGame, pRoom, tCoords.nBackCornerGameX, tCoords.nBackCornerGameY, kSkeleton + 1));
 
     Inactive::RoomInit(pWorld->pGame, pRoom);
     D2UnitStrc * pBack = Monster(nGuid);
     REQUIRE(pBack != nullptr);
     CHECK(pBack->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead);
     tScope.FreeAdded();
-    CHECK_FALSE(Inactive::CheckDeadMonsterAtCoords(pWorld->pGame, pRoom, tCoords.dwXStart, tCoords.dwYStart, kSkeleton));
+    CHECK_FALSE(Inactive::CheckDeadMonsterAtCoords(pWorld->pGame, pRoom, tCoords.nBackCornerGameX, tCoords.nBackCornerGameY, kSkeleton));
 }
 
 TEST_CASE("unitgame: a monster of a level that saves none is not remembered") {

@@ -82,8 +82,8 @@ inline std::vector<ROOM *> D2cActRooms() {
 }
 
 inline bool D2cInside(ROOM * pRoom, int nX, int nY) {
-    return nX >= pRoom->sCoords.dwXStart && nX < pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize && nY >= pRoom->sCoords.dwYStart
-        && nY < pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize;
+    return nX >= pRoom->tCoords.nBackCornerGameX && nX < pRoom->tCoords.nBackCornerGameX + pRoom->tCoords.nSizeGameX && nY >= pRoom->tCoords.nBackCornerGameY
+        && nY < pRoom->tCoords.nBackCornerGameY + pRoom->tCoords.nSizeGameY;
 }
 
 // The loaded room near the world's room that holds subtile (nX, nY), or null.
@@ -109,7 +109,7 @@ inline bool D2cCellFree(int nX, int nY) {
         return false;
     }
     eCollisionFlags * pMap = p->pCollisionGrid->pMapStart;
-    const int n = pMap[(nY - p->sCoords.dwYStart) * p->sCoords.dwXSize + (nX - p->sCoords.dwXStart)];
+    const int n = pMap[(nY - p->tCoords.nBackCornerGameY) * p->tCoords.nSizeGameX + (nX - p->tCoords.nBackCornerGameX)];
     return (n & ~kD2cIgnoredBits & 0xffff) == 0;
 }
 
@@ -135,10 +135,10 @@ inline bool D2cClearRects(const int (*pRects)[4], int nRects, int * pX, int * pY
         if (!pRoom || !pRoom->pCollisionGrid) {
             continue;
         }
-        const int nX0 = pRoom->sCoords.dwXStart;
-        const int nY0 = pRoom->sCoords.dwYStart;
-        for (int y = nY0; y < nY0 + pRoom->sCoords.dwYSize; y++) {
-            for (int x = nX0; x < nX0 + pRoom->sCoords.dwXSize; x++) {
+        const int nX0 = pRoom->tCoords.nBackCornerGameX;
+        const int nY0 = pRoom->tCoords.nBackCornerGameY;
+        for (int y = nY0; y < nY0 + pRoom->tCoords.nSizeGameY; y++) {
+            for (int x = nX0; x < nX0 + pRoom->tCoords.nSizeGameX; x++) {
                 bool bFree = true;
                 for (int i = 0; bFree && i < nRects; i++) {
                     bFree = D2cAreaFree(x + pRects[i][0], y + pRects[i][1], pRects[i][2], pRects[i][3], 2);

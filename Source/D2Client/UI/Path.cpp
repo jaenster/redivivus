@@ -236,14 +236,14 @@ void __stdcall DrawDrawRoomCollisionGrid(ROOM * pRoom) {
     int nScreenY;
     int nScreenX;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-    int nY = roomCoords.dwYStart + 2;
-    if (!(nY < roomCoords.dwYSize + 5 + roomCoords.dwYStart)) {
+    int nY = roomCoords.nBackCornerGameY + 2;
+    if (!(nY < roomCoords.nSizeGameY + 5 + roomCoords.nBackCornerGameY)) {
       return;
     }
 
-    int nXStart = roomCoords.dwXStart;
-    int nXEnd = roomCoords.dwXSize + 5 + roomCoords.dwXStart;
-    int nYStart = roomCoords.dwYStart;
+    int nXStart = roomCoords.nBackCornerGameX;
+    int nXEnd = roomCoords.nSizeGameX + 5 + roomCoords.nBackCornerGameX;
+    int nYStart = roomCoords.nBackCornerGameY;
     do {
       int nX;
       nX = nXStart + 3;
@@ -261,13 +261,13 @@ void __stdcall DrawDrawRoomCollisionGrid(ROOM * pRoom) {
         nScreenY -= MouseYOffset;
         D2gfx::D2GFX::DrawString(nScreenX, nScreenY, "%d", nGridIndex);
         nX += 5;
-        nXEnd = roomCoords.dwXSize + 5 + roomCoords.dwXStart;
-        nXStart = roomCoords.dwXStart;
-        nYStart = roomCoords.dwYStart;
+        nXEnd = roomCoords.nSizeGameX + 5 + roomCoords.nBackCornerGameX;
+        nXStart = roomCoords.nBackCornerGameX;
+        nYStart = roomCoords.nBackCornerGameY;
       }
 
       nY += 5;
-    } while (nY < roomCoords.dwYSize + 5 + nYStart);
+    } while (nY < roomCoords.nSizeGameY + 5 + nYStart);
 }
 
 void __stdcall DrawDrawRoomWallTiles(ROOM * pRoom) {

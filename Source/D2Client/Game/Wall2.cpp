@@ -725,8 +725,8 @@ static int32_t __stdcall sIsTileOccludingPlayer(D2DrlgTileDataStrc * pTileData, 
 
     D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-    int nTileX = roomCoords.dwXStart + pTileData->nPosX * 5;
-    int nTileY = roomCoords.dwYStart + pTileData->nPosY * 5;
+    int nTileX = roomCoords.nBackCornerGameX + pTileData->nPosX * 5;
+    int nTileY = roomCoords.nBackCornerGameY + pTileData->nPosY * 5;
     int nPlayerX = UNIT_CenterXCoordsDiv5 * 5;
     int nPlayerY = UNIT_CenterYCoordsDiv5 * 5;
     if (nPlayerX < nTileX && nPlayerX > nTileX - 20) {
@@ -806,8 +806,8 @@ static void __stdcall sAddWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellS
     {
       D2DrlgRoomCoordsStrc roomCoords;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-      pEntry->nX = (roomCoords.dwXStart + pTileData->nPosX * 5) * 8;
-      pEntry->nY = (roomCoords.dwYStart + pTileData->nPosY * 5) * 8;
+      pEntry->nX = (roomCoords.nBackCornerGameX + pTileData->nPosX * 5) * 8;
+      pEntry->nY = (roomCoords.nBackCornerGameY + pTileData->nPosY * 5) * 8;
     }
     D2Wall2DrawEntryStrc* pCurNode = pWall2Cell->pWallList;
     if (!pCurNode) {
@@ -858,8 +858,8 @@ static void __stdcall sAddLowerWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2
     {
       D2DrlgRoomCoordsStrc roomCoords;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-      pEntry->nX = (roomCoords.dwXStart + pTileData->nPosX * 5) * 8;
-      pEntry->nY = (roomCoords.dwYStart + pTileData->nPosY * 5) * 8;
+      pEntry->nX = (roomCoords.nBackCornerGameX + pTileData->nPosX * 5) * 8;
+      pEntry->nY = (roomCoords.nBackCornerGameY + pTileData->nPosY * 5) * 8;
     }
     pDrawList->dwWall2PassMask |= Fog::BitBuffer::gadwBitMasks[0];
     D2Wall2DrawEntryStrc* pCurNode = pWall2Cell->pUnderFloorList;
@@ -907,8 +907,8 @@ static void __stdcall sAddRoofTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellS
     {
       D2DrlgRoomCoordsStrc roomCoords;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-      pEntry->nX = (roomCoords.dwXStart + pTileData->nPosX * 5) * 8;
-      pEntry->nY = (roomCoords.dwYStart + pTileData->nPosY * 5) * 8;
+      pEntry->nX = (roomCoords.nBackCornerGameX + pTileData->nPosX * 5) * 8;
+      pEntry->nY = (roomCoords.nBackCornerGameY + pTileData->nPosY * 5) * 8;
     }
     pDrawList->dwWall2PassMask |= Fog::BitBuffer::gadwBitMasks[1];
     D2Wall2DrawEntryStrc* pCurNode = pWall2Cell->pRoofPassList;
@@ -958,8 +958,8 @@ static void __stdcall sAddShadowPassTile(D2Wall2CellStrc * pWall2Cell, ROOM * pR
     {
       D2DrlgRoomCoordsStrc roomCoords;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-      pEntry->nX = (roomCoords.dwXStart + pTileData->nPosX * 5) * 8;
-      pEntry->nY = (roomCoords.dwYStart + pTileData->nPosY * 5) * 8;
+      pEntry->nX = (roomCoords.nBackCornerGameX + pTileData->nPosX * 5) * 8;
+      pEntry->nY = (roomCoords.nBackCornerGameY + pTileData->nPosY * 5) * 8;
     }
     pDrawList->dwWall2PassMask |= Fog::BitBuffer::gadwBitMasks[3];
     pCurNode = pWall2Cell->pShadowPassList;

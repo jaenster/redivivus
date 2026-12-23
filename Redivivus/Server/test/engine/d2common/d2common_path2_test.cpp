@@ -156,10 +156,10 @@ TEST_CASE("d2common: facing a target tile") {
 // no room), cleared otherwise.
 TEST_CASE("d2common: path points are checked against the room bounds") {
     ROOM * pRoom = (ROOM *)calloc(1, sizeof(ROOM));
-    pRoom->sCoords.dwXStart = 100;
-    pRoom->sCoords.dwYStart = 200;
-    pRoom->sCoords.dwXSize = 10;
-    pRoom->sCoords.dwYSize = 20;
+    pRoom->tCoords.nBackCornerGameX = 100;
+    pRoom->tCoords.nBackCornerGameY = 200;
+    pRoom->tCoords.nSizeGameX = 10;
+    pRoom->tCoords.nSizeGameY = 20;
     D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 0, 0);
     t->dyn.pRoom = pRoom;
     t->dyn.nFlags = 0x101;

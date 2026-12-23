@@ -30,10 +30,10 @@ D2UnitStrc * WorldObject(int nClass, int nDx, int nDy) {
     d2game_units::World * pWorld = d2game_units::GetWorld();
     D2DrlgRoomCoordsStrc tCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pWorld->pRoom, &tCoords);
-    const int nLeft = (int)tCoords.dwXStart + 1;
-    const int nTop = (int)tCoords.dwYStart + 1;
-    const int nRight = (int)(tCoords.dwXStart + tCoords.dwXSize) - 2;
-    const int nBottom = (int)(tCoords.dwYStart + tCoords.dwYSize) - 2;
+    const int nLeft = (int)tCoords.nBackCornerGameX + 1;
+    const int nTop = (int)tCoords.nBackCornerGameY + 1;
+    const int nRight = (int)(tCoords.nBackCornerGameX + tCoords.nSizeGameX) - 2;
+    const int nBottom = (int)(tCoords.nBackCornerGameY + tCoords.nSizeGameY) - 2;
     int nX = pWorld->nX + nDx;
     int nY = pWorld->nY + nDy;
     if (nX > nRight) {
@@ -589,7 +589,7 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
     // the search; a class MonStats lacks fails every retry and gives null.
     D2DrlgRoomCoordsStrc tCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pWorld->pRoom, &tCoords);
-    D2UnitStrc * pStepped = Q::SpawnMonsterNearCoords(pGame, tCoords.dwXStart - 2, tCoords.dwYStart - 2, pWorld->pRoom, 1, 0);
+    D2UnitStrc * pStepped = Q::SpawnMonsterNearCoords(pGame, tCoords.nBackCornerGameX - 2, tCoords.nBackCornerGameY - 2, pWorld->pRoom, 1, 0);
     if (pStepped) {
         CHECK((pStepped->eUnitFlags & (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT)) == (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT));
     }

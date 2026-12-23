@@ -64,14 +64,14 @@ struct Rooms {
         Col::FreeRoomCollisionGrid(nullptr, &b);
     }
     void Setup(ROOM * p, int nX) {
-        p->sCoords.dwXStart = nX;
-        p->sCoords.dwYStart = 200;
-        p->sCoords.dwXSize = 20;
-        p->sCoords.dwYSize = 20;
+        p->tCoords.nBackCornerGameX = nX;
+        p->tCoords.nBackCornerGameY = 200;
+        p->tCoords.nSizeGameX = 20;
+        p->tCoords.nSizeGameY = 20;
         p->pRoomTiles = &tiles;
     }
     uint16_t Cell(ROOM * p, int nX, int nY) {
-        return p->pCollisionGrid->pMapStart[(nY - 200) * 20 + (nX - p->sCoords.dwXStart)];
+        return p->pCollisionGrid->pMapStart[(nY - 200) * 20 + (nX - p->tCoords.nBackCornerGameX)];
     }
 };
 

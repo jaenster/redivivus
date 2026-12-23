@@ -86,8 +86,8 @@ World * GetWorld() {
     REQUIRE(GetWorld() != nullptr)
 
 bool Inside(ROOM * pRoom, int nX, int nY) {
-    return pRoom && nX >= pRoom->sCoords.dwXStart && nX < pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize
-        && nY >= pRoom->sCoords.dwYStart && nY < pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize;
+    return pRoom && nX >= pRoom->tCoords.nBackCornerGameX && nX < pRoom->tCoords.nBackCornerGameX + pRoom->tCoords.nSizeGameX
+        && nY >= pRoom->tCoords.nBackCornerGameY && nY < pRoom->tCoords.nBackCornerGameY + pRoom->tCoords.nSizeGameY;
 }
 
 // The raw collision cell at world subtile (nX, nY), read from whichever near room of pNear holds
@@ -98,7 +98,7 @@ bool Cell(ROOM * pNear, int nX, int nY, uint16_t * pCell) {
         if (Inside(p, nX, nY) && p->pCollisionGrid) {
             D2RoomCollisionGridStrc * g = p->pCollisionGrid;
             eCollisionFlags * pMap = g->pMapStart;
-            *pCell = pMap[(nY - p->sCoords.dwYStart) * p->sCoords.dwXSize + (nX - p->sCoords.dwXStart)];
+            *pCell = pMap[(nY - p->tCoords.nBackCornerGameY) * p->tCoords.nSizeGameX + (nX - p->tCoords.nBackCornerGameX)];
             return true;
         }
     }
@@ -131,7 +131,7 @@ struct LoadedNeighbours {
         const int nLY = pLevel->sCoordinatesAndSize.WorldPosition.y;
         const int nLW = pLevel->sCoordinatesAndSize.WorldSize.x;
         const int nLH = pLevel->sCoordinatesAndSize.WorldSize.y;
-        const RECT r = pRoom->sCoords.sTileRect;  // left, top, width, height in tiles
+        const RECT r = pRoom->tCoords.sTileRect;  // left, top, width, height in tiles
         for (int dy = -1; dy <= 1; ++dy) {
             for (int dx = -1; dx <= 1; ++dx) {
                 const int nTX = r.left + dx * r.right + r.right / 2;
@@ -186,7 +186,7 @@ struct GridSnapshot {
             }
             D2RoomCollisionGridStrc * g = p->pCollisionGrid;
             eCollisionFlags * pMap = g->pMapStart;
-            const int n = p->sCoords.dwXSize * p->sCoords.dwYSize;
+            const int n = p->tCoords.nSizeGameX * p->tCoords.nSizeGameY;
             tRooms.push_back(std::make_pair(p, std::vector<uint16_t>(pMap, pMap + n)));
         }
     }
@@ -420,8 +420,8 @@ TEST_CASE("d2common: walking into the next room moves the unit into that room's 
         int nTY = 0;
         bool bFound = false;
         for (int r = 0; r < 40 && !bFound; ++r) {
-            const int aX[4] = {pRoom->sCoords.dwXStart + 3, pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize - 4, pRoom->sCoords.dwXStart + r, pRoom->sCoords.dwXStart + r};
-            const int aY[4] = {pRoom->sCoords.dwYStart + r, pRoom->sCoords.dwYStart + r, pRoom->sCoords.dwYStart + 3, pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize - 4};
+            const int aX[4] = {pRoom->tCoords.nBackCornerGameX + 3, pRoom->tCoords.nBackCornerGameX + pRoom->tCoords.nSizeGameX - 4, pRoom->tCoords.nBackCornerGameX + r, pRoom->tCoords.nBackCornerGameX + r};
+            const int aY[4] = {pRoom->tCoords.nBackCornerGameY + r, pRoom->tCoords.nBackCornerGameY + r, pRoom->tCoords.nBackCornerGameY + 3, pRoom->tCoords.nBackCornerGameY + pRoom->tCoords.nSizeGameY - 4};
             for (int k = 0; k < 4 && !bFound; ++k) {
                 if (Inside(pRoom, aX[k], aY[k]) && AreaFree(pRoom, aX[k], aY[k], kPickMask)
                     && FindFreePoint(pRoom, aX[k], aY[k], 5, 7, true, &nTX, &nTY)
@@ -503,8 +503,8 @@ TEST_CASE("d2common: a step onto a free cell moves the unit and its collision, a
         // A cell with a wall bit refuses it, and the unit stays.
         int nWX = -1;
         int nWY = -1;
-        for (int y = p->pRoom->sCoords.dwYStart; y < p->pRoom->sCoords.dwYStart + p->pRoom->sCoords.dwYSize && nWX < 0; ++y) {
-            for (int x = p->pRoom->sCoords.dwXStart; x < p->pRoom->sCoords.dwXStart + p->pRoom->sCoords.dwXSize; ++x) {
+        for (int y = p->pRoom->tCoords.nBackCornerGameY; y < p->pRoom->tCoords.nBackCornerGameY + p->pRoom->tCoords.nSizeGameY && nWX < 0; ++y) {
+            for (int x = p->pRoom->tCoords.nBackCornerGameX; x < p->pRoom->tCoords.nBackCornerGameX + p->pRoom->tCoords.nSizeGameX; ++x) {
                 if (Cell(w->pRoom, x, y, &nCell) && (nCell & COLBIT_WALL)) {
                     nWX = x;
                     nWY = y;
@@ -693,14 +693,14 @@ TEST_CASE("d2common: the real collision grids match their rooms") {
         CAPTURE(i);
         REQUIRE(p->pCollisionGrid != nullptr);
         D2RoomCollisionGridStrc * g = p->pCollisionGrid;
-        const int nGX = g->sCoords.dwXStart;
-        const int nGY = g->sCoords.dwYStart;
-        const int nGW = g->sCoords.dwXSize;
-        const int nGH = g->sCoords.dwYSize;
-        CHECK(nGX == p->sCoords.dwXStart);
-        CHECK(nGY == p->sCoords.dwYStart);
-        CHECK(nGW == p->sCoords.dwXSize);
-        CHECK(nGH == p->sCoords.dwYSize);
+        const int nGX = g->tCoords.nBackCornerGameX;
+        const int nGY = g->tCoords.nBackCornerGameY;
+        const int nGW = g->tCoords.nSizeGameX;
+        const int nGH = g->tCoords.nSizeGameY;
+        CHECK(nGX == p->tCoords.nBackCornerGameX);
+        CHECK(nGY == p->tCoords.nBackCornerGameY);
+        CHECK(nGW == p->tCoords.nSizeGameX);
+        CHECK(nGH == p->tCoords.nSizeGameY);
         eCollisionFlags * pMap = g->pMapStart;
         CHECK(pMap == (eCollisionFlags *)((uint8_t *)g + offsetof(D2RoomCollisionGridStrc, aMap)));
         // The cell getters read the same array.
@@ -734,8 +734,8 @@ TEST_CASE("d2common: line tests on real rooms stop at the first cell carrying th
     int nClearLines = 0;
     for (int s = 0; s < 6; ++s) {
         // Six start points across the room, each line up to 15 subtiles long.
-        const int nX0 = pRoom->sCoords.dwXStart + 3 + s * (pRoom->sCoords.dwXSize - 6) / 5;
-        const int nY0 = pRoom->sCoords.dwYStart + 3 + ((s * 7) % 6) * (pRoom->sCoords.dwYSize - 6) / 5;
+        const int nX0 = pRoom->tCoords.nBackCornerGameX + 3 + s * (pRoom->tCoords.nSizeGameX - 6) / 5;
+        const int nY0 = pRoom->tCoords.nBackCornerGameY + 3 + ((s * 7) % 6) * (pRoom->tCoords.nSizeGameY - 6) / 5;
         for (int d = 0; d < 8; ++d) {
             for (int nLen = 0; nLen <= 15; nLen += 5) {
                 for (int k = 0; k < 3; ++k) {
@@ -793,8 +793,8 @@ TEST_CASE("d2common: the free-spot search on a real room takes the nearest free 
     ROOM * pRoom = w->pRoom;
     const int kMask = 0x1c09;  // what the act's spawn search uses (Dungeon SpawnUnit)
     int nSearched = 0;
-    for (int y = pRoom->sCoords.dwYStart + 8; y < pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize - 8 && nSearched < 12; y += 2) {
-        for (int x = pRoom->sCoords.dwXStart + 8; x < pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize - 8 && nSearched < 12; x += 2) {
+    for (int y = pRoom->tCoords.nBackCornerGameY + 8; y < pRoom->tCoords.nBackCornerGameY + pRoom->tCoords.nSizeGameY - 8 && nSearched < 12; y += 2) {
+        for (int x = pRoom->tCoords.nBackCornerGameX + 8; x < pRoom->tCoords.nBackCornerGameX + pRoom->tCoords.nSizeGameX - 8 && nSearched < 12; x += 2) {
             if (!Col::CheckCollisionBlockAllWidth(pRoom, x, y, 1, kMask)) {
                 // A free start is kept as it is.
                 if (nSearched == 0) {

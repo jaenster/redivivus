@@ -245,7 +245,7 @@ void __fastcall InitFuncWaypoint(D2ObjectInitFnArg * pInitArg) {
     if (pSub0x1110) {
       int32_t dwUnitClassId;
       do {
-        if (pSub0x1110->pRoom == pInitArg->pRoom || pInitArg->pRoom && (nCoord = pSub0x1110->sCoords.x , nCoord >= pInitArg->pRoom->sCoords.dwXStart) && nCoord < pInitArg->pRoom->sCoords.dwXSize + pInitArg->pRoom->sCoords.dwXStart && (nCoord = pSub0x1110->sCoords.y , nCoord >= pInitArg->pRoom->sCoords.dwYStart && nCoord < pInitArg->pRoom->sCoords.dwYSize + pInitArg->pRoom->sCoords.dwYStart)) {
+        if (pSub0x1110->pRoom == pInitArg->pRoom || pInitArg->pRoom && (nCoord = pSub0x1110->sCoords.x , nCoord >= pInitArg->pRoom->tCoords.nBackCornerGameX) && nCoord < pInitArg->pRoom->tCoords.nSizeGameX + pInitArg->pRoom->tCoords.nBackCornerGameX && (nCoord = pSub0x1110->sCoords.y , nCoord >= pInitArg->pRoom->tCoords.nBackCornerGameY && nCoord < pInitArg->pRoom->tCoords.nSizeGameY + pInitArg->pRoom->tCoords.nBackCornerGameY)) {
           pUnit = pInitArg->pObject;
           if (!pUnit || UnitGetMode(pUnit) == Death) {
             D2Common::Units::ChangeAnimMode(pUnit, 1);

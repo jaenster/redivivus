@@ -256,10 +256,10 @@ void __stdcall DenOfEvilSpecific(ROOM * pRoom) {
         return;
       }
 
-      nSavedX = D2_SeedRollLimited(&pPlayer->sSeed, sRoomCoords.dwXSize) + sRoomCoords.dwXStart; // steer-ok: X is kept in a slot across the Y roll
-      nRandCoord = D2_SeedRollLimited(&pPlayer->sSeed, sRoomCoords.dwYSize);
+      nSavedX = D2_SeedRollLimited(&pPlayer->sSeed, sRoomCoords.nSizeGameX) + sRoomCoords.nBackCornerGameX; // steer-ok: X is kept in a slot across the Y roll
+      nRandCoord = D2_SeedRollLimited(&pPlayer->sSeed, sRoomCoords.nSizeGameY);
       sSkillArg.nX = nSavedX;
-      sSkillArg.nY = nRandCoord + sRoomCoords.dwYStart;
+      sSkillArg.nY = nRandCoord + sRoomCoords.nBackCornerGameY;
       eCollision = D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, sSkillArg.nX, sSkillArg.nY, COLLIDE_WALL | COLLIDE_BLOCK_PLAYER);
       if (eCollision == COLLIDE_NONE) {
         UNIT::Missile::CreateMissile(&sSkillArg);
@@ -1075,10 +1075,10 @@ static void __stdcall sRoomFindSpawnPositionForMonster(ROOM * pRoom, int32_t nMo
     D2DrlgRoomCoordsStrc sRoomCoords;
     int nY;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    int nXStart = sRoomCoords.dwXStart;
-    int nYStart = sRoomCoords.dwYStart;
-    uint32_t nXRange = sRoomCoords.dwXSize - 1;
-    uint32_t nYRange = sRoomCoords.dwYSize - 1;
+    int nXStart = sRoomCoords.nBackCornerGameX;
+    int nYStart = sRoomCoords.nBackCornerGameY;
+    uint32_t nXRange = sRoomCoords.nSizeGameX - 1;
+    uint32_t nYRange = sRoomCoords.nSizeGameY - 1;
     if (!(nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
       return;
     }

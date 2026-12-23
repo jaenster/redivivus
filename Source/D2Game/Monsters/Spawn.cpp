@@ -28,10 +28,10 @@ static void __stdcall sGetRoomCorners(ROOM * pRoom, int * pnRight, int * pnLeft,
     D2DrlgRoomCoordsStrc pDrlgRoomCoords;
     if (!pCoordList) {
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &pDrlgRoomCoords);
-      *pnLeft = pDrlgRoomCoords.dwXStart + 1;
-      *pnTop = pDrlgRoomCoords.dwYStart + 1;
-      *pnRight = pDrlgRoomCoords.dwXSize - 1;
-      *pnBottom = pDrlgRoomCoords.dwYSize - 1;
+      *pnLeft = pDrlgRoomCoords.nBackCornerGameX + 1;
+      *pnTop = pDrlgRoomCoords.nBackCornerGameY + 1;
+      *pnRight = pDrlgRoomCoords.nSizeGameX - 1;
+      *pnBottom = pDrlgRoomCoords.nSizeGameY - 1;
       return;
     }
 

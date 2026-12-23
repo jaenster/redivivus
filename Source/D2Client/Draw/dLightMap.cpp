@@ -492,14 +492,14 @@ void __stdcall InitFromPlayerAndRooms(uint32_t bForceBlack) {
       uint32_t nColorARGB = nIntensity | ((uint8_t)nRed << 8) | ((uint8_t)nGreen << 0x10) | ((uint8_t)nBlue << 0x18);
       D2DrlgRoomCoordsStrc roomCoords;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(ppRoomList[i], &roomCoords);
-      int nXStart = roomCoords.dwXStart - gnLightmapWorldRefreshFlag;
-      int nXEnd = nXStart + roomCoords.dwXSize;
+      int nXStart = roomCoords.nBackCornerGameX - gnLightmapWorldRefreshFlag;
+      int nXEnd = nXStart + roomCoords.nSizeGameX;
       if (nXStart > 0x30 || nXEnd < 0) {
         continue;
       }
 
-      int nYStart = roomCoords.dwYStart - gnLightmapBufferState;
-      int nYEnd = nYStart + roomCoords.dwYSize;
+      int nYStart = roomCoords.nBackCornerGameY - gnLightmapBufferState;
+      int nYEnd = nYStart + roomCoords.nSizeGameY;
       if (nYStart > 0x30 || nYEnd < 0) {
         continue;
       }

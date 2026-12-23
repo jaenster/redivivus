@@ -443,7 +443,7 @@ void __thiscall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, D2GameView
         D2DrlgTileDataStrc* pTile = D2Common::DUNGEON::Dungeon::DrlgRoomGetFloorTilesFromRoom(ppRooms[nRoomIdx], &nTileCount);
         while (nTileCount) {
           if (((uint32_t)pTile->nFlags >> 0xe & 7) == nFloorLayer) {
-            DrawFloorTile(pDrawFloor, pTile, (void*)bFiltered, pDrawFloor->nX + pTile->nScreenX, pTile->nScreenY + pDrawFloor->nY, sRoomCoords.dwXStart + pTile->nPosX * 5, sRoomCoords.dwYStart + pTile->nPosY * 5);
+            DrawFloorTile(pDrawFloor, pTile, (void*)bFiltered, pDrawFloor->nX + pTile->nScreenX, pTile->nScreenY + pDrawFloor->nY, sRoomCoords.nBackCornerGameX + pTile->nPosX * 5, sRoomCoords.nBackCornerGameY + pTile->nPosY * 5);
           }
           nTileCount--;
           pTile++;

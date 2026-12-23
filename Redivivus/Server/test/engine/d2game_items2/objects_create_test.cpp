@@ -158,8 +158,8 @@ TEST_CASE("d2game items2: PopulateGridObjects fills the grid on a 2-subtile stri
     UnitScope tScope;
     D2DrlgRoomCoordsStrc sBounds = {};
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sBounds);
-    REQUIRE(sBounds.dwXSize >= 8);
-    REQUIRE(sBounds.dwYSize >= 8);
+    REQUIRE(sBounds.nSizeGameX >= 8);
+    REQUIRE(sBounds.nSizeGameY >= 8);
     // Always returns 1.
     CHECK(Obj::PopulateGridObjects(pGame, pRoom, &sBounds) == 1);
     // PopulateGridObjects (mac 001ec8dd): class 7 for three rolls in four, else 0xb, placed at
@@ -174,12 +174,12 @@ TEST_CASE("d2game items2: PopulateGridObjects fills the grid on a 2-subtile stri
         CHECK((p->nClassId == 7 || p->nClassId == 0xb));
         const int nObjX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
         const int nObjY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
-        CHECK((nObjX - sBounds.dwXStart) % 2 == 0);
-        CHECK((nObjY - sBounds.dwYStart) % 2 == 0);
-        CHECK(nObjX > sBounds.dwXStart + 2);
-        CHECK(nObjY > sBounds.dwYStart + 2);
-        CHECK(nObjX < sBounds.dwXStart + sBounds.dwXSize - (int)pRow7->SizeX);
-        CHECK(nObjY < sBounds.dwYStart + sBounds.dwYSize - (int)pRow7->SizeY);
+        CHECK((nObjX - sBounds.nBackCornerGameX) % 2 == 0);
+        CHECK((nObjY - sBounds.nBackCornerGameY) % 2 == 0);
+        CHECK(nObjX > sBounds.nBackCornerGameX + 2);
+        CHECK(nObjY > sBounds.nBackCornerGameY + 2);
+        CHECK(nObjX < sBounds.nBackCornerGameX + sBounds.nSizeGameX - (int)pRow7->SizeX);
+        CHECK(nObjY < sBounds.nBackCornerGameY + sBounds.nSizeGameY - (int)pRow7->SizeY);
     }
 }
 

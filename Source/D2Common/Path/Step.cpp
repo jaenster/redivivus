@@ -86,10 +86,10 @@ static void __stdcall sDrlgPathUpdateUnitRoom(ROOM * pRoom, D2DynamicPathStrc * 
     uint16_t nPosY = pDynamicPath->Coords.tSubtile.nPosY;
     if (pBetterRoom) {
       int nCoordStart;
-      nCoordStart = pBetterRoom->sCoords.dwXStart;
-      if ((int)(uint32_t)nPosX >= nCoordStart && (int)(uint32_t)nPosX < pBetterRoom->sCoords.dwXSize + nCoordStart) {
-        nCoordStart = pBetterRoom->sCoords.dwYStart;
-        if ((int)(uint32_t)nPosY >= nCoordStart && (int)(uint32_t)nPosY < pBetterRoom->sCoords.dwYSize + nCoordStart) {
+      nCoordStart = pBetterRoom->tCoords.nBackCornerGameX;
+      if ((int)(uint32_t)nPosX >= nCoordStart && (int)(uint32_t)nPosX < pBetterRoom->tCoords.nSizeGameX + nCoordStart) {
+        nCoordStart = pBetterRoom->tCoords.nBackCornerGameY;
+        if ((int)(uint32_t)nPosY >= nCoordStart && (int)(uint32_t)nPosY < pBetterRoom->tCoords.nSizeGameY + nCoordStart) {
           return;
         }
       }

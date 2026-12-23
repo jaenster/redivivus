@@ -31,7 +31,7 @@ struct Blocks {
     void Add(int nX, int nY) {
         ROOM * p = D2cRoomAt(nX, nY);
         REQUIRE(p != nullptr);
-        eCollisionFlags * pCell = &p->pCollisionGrid->pMapStart[(nY - p->sCoords.dwYStart) * p->sCoords.dwXSize + (nX - p->sCoords.dwXStart)];
+        eCollisionFlags * pCell = &p->pCollisionGrid->pMapStart[(nY - p->tCoords.nBackCornerGameY) * p->tCoords.nSizeGameX + (nX - p->tCoords.nBackCornerGameX)];
         tCells.push_back(pCell);
         tSaved.push_back(*pCell);
         *pCell = (eCollisionFlags)(*pCell | kBlockBit);

@@ -451,8 +451,8 @@ TEST_CASE("d2common: the Burial Grounds' grave points lie in their rooms") {
             const int nX = pPoints[i].nX;
             const int nY = pPoints[i].nY;
             CHECK(D2cInside(pRoom, nX, nY));
-            CHECK((nX - pRoom->sCoords.dwXStart) % 5 == 2);
-            CHECK((nY - pRoom->sCoords.dwYStart) % 5 == 2);
+            CHECK((nX - pRoom->tCoords.nBackCornerGameX) % 5 == 2);
+            CHECK((nY - pRoom->tCoords.nBackCornerGameY) % 5 == 2);
         }
     }
     CHECK(nPreset > 0);
@@ -474,7 +474,7 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
             CAPTURE(r);
             ROOM * pRoom = tRooms[r];
             D2RoomExStrc * pRoomEx = pRoom->pRoomEx;
-            const RECT tTile = pRoom->sCoords.sTileRect;
+            const RECT tTile = pRoom->tCoords.sTileRect;
             // The room lies in its level's box.
             CHECK(tTile.left >= tLevelBox.WorldPosition.x);
             CHECK(tTile.top >= tLevelBox.WorldPosition.y);

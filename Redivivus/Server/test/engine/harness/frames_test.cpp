@@ -175,7 +175,7 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         CHECK_FALSE(tFrames.RoomActive(pAct, pRoom));
         CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid) == nullptr);
         const int nAct = (int)D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)eLevel);
-        REQUIRE(InactiveNode(pGame, nAct, (int32_t)tCoords.dwXStart, (int32_t)tCoords.dwYStart) != nullptr);
+        REQUIRE(InactiveNode(pGame, nAct, (int32_t)tCoords.nBackCornerGameX, (int32_t)tCoords.nBackCornerGameY) != nullptr);
         // Activated again, the next frame's sInitNewRooms runs RoomInit on the new ROOM, which
         // takes the node off the list and respawns what it held. The level's rooms may be gone by now
         // (FreeInactiveLevelData, every 11th frame, once no room of it is active): PopulatedRoom lays
@@ -184,11 +184,11 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         REQUIRE(pAgain != nullptr);
         D2DrlgRoomCoordsStrc tAgain;
         Dungeon::DrlgRoomGetRoomCoordinates(pAgain, &tAgain);
-        REQUIRE(tAgain.dwXStart == tCoords.dwXStart);
-        REQUIRE(tAgain.dwYStart == tCoords.dwYStart);
-        CHECK(InactiveNode(pGame, nAct, (int32_t)tCoords.dwXStart, (int32_t)tCoords.dwYStart) != nullptr);
+        REQUIRE(tAgain.nBackCornerGameX == tCoords.nBackCornerGameX);
+        REQUIRE(tAgain.nBackCornerGameY == tCoords.nBackCornerGameY);
+        CHECK(InactiveNode(pGame, nAct, (int32_t)tCoords.nBackCornerGameX, (int32_t)tCoords.nBackCornerGameY) != nullptr);
         tFrames.Run(1);
-        CHECK(InactiveNode(pGame, nAct, (int32_t)tCoords.dwXStart, (int32_t)tCoords.dwYStart) == nullptr);
+        CHECK(InactiveNode(pGame, nAct, (int32_t)tCoords.nBackCornerGameX, (int32_t)tCoords.nBackCornerGameY) == nullptr);
         CHECK(MonstersOfClassIn(pAgain, kFallen) >= nFallen);
     }
     CHECK(EngineTest::GameUnits(pGame) == tBefore);

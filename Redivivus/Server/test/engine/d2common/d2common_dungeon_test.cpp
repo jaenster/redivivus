@@ -33,14 +33,14 @@ struct Room {
     ROOM r;
     Room(int nTX, int nTY, int nTW, int nTH) {
         memset(&r, 0, sizeof(r));
-        r.sCoords.sTileRect.left = nTX;
-        r.sCoords.sTileRect.top = nTY;
-        r.sCoords.sTileRect.right = nTW;
-        r.sCoords.sTileRect.bottom = nTH;
-        r.sCoords.dwXStart = nTX * 5;
-        r.sCoords.dwYStart = nTY * 5;
-        r.sCoords.dwXSize = nTW * 5;
-        r.sCoords.dwYSize = nTH * 5;
+        r.tCoords.sTileRect.left = nTX;
+        r.tCoords.sTileRect.top = nTY;
+        r.tCoords.sTileRect.right = nTW;
+        r.tCoords.sTileRect.bottom = nTH;
+        r.tCoords.nBackCornerGameX = nTX * 5;
+        r.tCoords.nBackCornerGameY = nTY * 5;
+        r.tCoords.nSizeGameX = nTW * 5;
+        r.tCoords.nSizeGameY = nTH * 5;
     }
 };
 
@@ -115,7 +115,7 @@ struct LoadedNeighbours {
         const int nLY = pLevel->sCoordinatesAndSize.WorldPosition.y;
         const int nLW = pLevel->sCoordinatesAndSize.WorldSize.x;
         const int nLH = pLevel->sCoordinatesAndSize.WorldSize.y;
-        const RECT r = pRoom->sCoords.sTileRect;
+        const RECT r = pRoom->tCoords.sTileRect;
         for (int dy = -1; dy <= 1; ++dy) {
             for (int dx = -1; dx <= 1; ++dx) {
                 const int nTX = r.left + dx * r.right + r.right / 2;
@@ -211,10 +211,10 @@ TEST_CASE("d2common: tile and subtile bounds of a room are half-open") {
 
     D2DrlgRoomCoordsStrc tCopy;
     Dun::DrlgRoomGetRoomCoordinates(p, &tCopy);
-    CHECK(memcmp(&tCopy, &p->sCoords, sizeof(tCopy)) == 0);
+    CHECK(memcmp(&tCopy, &p->tCoords, sizeof(tCopy)) == 0);
     Dun::DrlgRoomGetRoomCoordinates(nullptr, &tCopy);
-    const int nX = tCopy.dwXStart;
-    const int nW = tCopy.dwXSize;
+    const int nX = tCopy.nBackCornerGameX;
+    const int nW = tCopy.nSizeGameX;
     const LONG nRight = tCopy.sTileRect.right;
     CHECK(nX == 0);
     CHECK(nW == 0);
@@ -532,22 +532,22 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
             continue;
         }
         ++nBloodMoorRooms;
-        const int nTX = p->sCoords.sTileRect.left;
-        const int nTY = p->sCoords.sTileRect.top;
-        const int nTW = p->sCoords.sTileRect.right;
-        const int nTH = p->sCoords.sTileRect.bottom;
+        const int nTX = p->tCoords.sTileRect.left;
+        const int nTY = p->tCoords.sTileRect.top;
+        const int nTW = p->tCoords.sTileRect.right;
+        const int nTH = p->tCoords.sTileRect.bottom;
         // A tile is 5x5 subtiles.
-        CHECK(p->sCoords.dwXStart == nTX * 5);
-        CHECK(p->sCoords.dwYStart == nTY * 5);
-        CHECK(p->sCoords.dwXSize == nTW * 5);
-        CHECK(p->sCoords.dwYSize == nTH * 5);
+        CHECK(p->tCoords.nBackCornerGameX == nTX * 5);
+        CHECK(p->tCoords.nBackCornerGameY == nTY * 5);
+        CHECK(p->tCoords.nSizeGameX == nTW * 5);
+        CHECK(p->tCoords.nSizeGameY == nTH * 5);
         // Act I outdoors is built from 8x8-tile cells.
         CHECK(nTW == 8);
         CHECK(nTH == 8);
         CHECK(Dun::FindRoomByTileCoordinates(pAct, nTX, nTY) == p);
         CHECK(Dun::FindRoomByTileCoordinates(pAct, nTX + nTW - 1, nTY + nTH - 1) == p);
-        CHECK(Dun::FindRoomBySubtileCoordinates(pAct, p->sCoords.dwXStart, p->sCoords.dwYStart) == p);
-        CHECK(Dun::FindRoomBySubtileCoordinates(pAct, p->sCoords.dwXStart + p->sCoords.dwXSize - 1, p->sCoords.dwYStart + p->sCoords.dwYSize - 1) == p);
+        CHECK(Dun::FindRoomBySubtileCoordinates(pAct, p->tCoords.nBackCornerGameX, p->tCoords.nBackCornerGameY) == p);
+        CHECK(Dun::FindRoomBySubtileCoordinates(pAct, p->tCoords.nBackCornerGameX + p->tCoords.nSizeGameX - 1, p->tCoords.nBackCornerGameY + p->tCoords.nSizeGameY - 1) == p);
         CHECK(Dun::DrlgRoomGetRoomFromActAndCoord(pAct, nTX + 1, nTY + 1) == p);
         CHECK(Dun::DrlgRoomGetLevelIdFromRoom(p) == LEVEL_BloodMoor);
         // A room flagged 0x800000 (not populated, DrlgRoom.cpp line 0x26b) reports no level.
@@ -566,7 +566,7 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
             ROOM * q = p->ppRoomList[k];
             bSelf = bSelf || q == p;
             // GetAdjacentRoomByCoordinates finds each near room by one of its tiles.
-            CHECK(Dun::GetAdjacentRoomByCoordinates(p, q->sCoords.sTileRect.left + 2, q->sCoords.sTileRect.top + 2) == q);
+            CHECK(Dun::GetAdjacentRoomByCoordinates(p, q->tCoords.sTileRect.left + 2, q->tCoords.sTileRect.top + 2) == q);
             bool bWarpLinked = false;
             for (D2DrlgRoomExRoomTileNodeStrc * t = p->pRoomEx->pRoomTileNodes; t; t = t->pRoomTileNext) {
                 bWarpLinked = bWarpLinked || t->pRoomEx == q->pRoomEx;
@@ -585,7 +585,7 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
         Dun::CallRoomCallback(p, CountRooms, &nN);
         CHECK(nN == (int)p->nRoomListCount);
         CHECK(Dun::DrlgRoomGetCollisionGridFromRoom(p) == p->pCollisionGrid);
-        CHECK(Dun::GetGridIndex(p, p->sCoords.dwXStart + 1, p->sCoords.dwYStart + 1) >= 0);
+        CHECK(Dun::GetGridIndex(p, p->tCoords.nBackCornerGameX + 1, p->tCoords.nBackCornerGameY + 1) >= 0);
         CHECK(Dun::GetGridIndex(p, -100, -100) == 0);
     }
     CHECK(nBloodMoorRooms >= 1 + tNear.tNeighbours.size());

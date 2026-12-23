@@ -111,7 +111,7 @@ D2UnitStrc * __stdcall FindUnitInNeighboredRooms(ROOM * pRoom, eD2UnitType eUnit
 static BOOL sCheckRoomIfNotInRange(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nDistance) {
     D2DrlgRoomCoordsStrc pCoords;
     DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &pCoords);
-    if (nX - nDistance > pCoords.dwXStart && nY - nDistance > pCoords.dwYStart && nX + nDistance < pCoords.dwXSize + pCoords.dwXStart && nY + nDistance < pCoords.dwYSize + pCoords.dwYStart) {
+    if (nX - nDistance > pCoords.nBackCornerGameX && nY - nDistance > pCoords.nBackCornerGameY && nX + nDistance < pCoords.nSizeGameX + pCoords.nBackCornerGameX && nY + nDistance < pCoords.nSizeGameY + pCoords.nBackCornerGameY) {
       return 0;
     }
 
@@ -122,12 +122,12 @@ static BOOL sCheckRoomIfNotInRange(ROOM * pRoom, int32_t nX, int32_t nY, int32_t
 static BOOL sCheckRoomIfInRange(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nDistance) {
     D2DrlgRoomCoordsStrc pRoomCoords;
     DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &pRoomCoords);
-    if (!(nX + nDistance < pRoomCoords.dwXStart)) {
-      if (nY + nDistance >= pRoomCoords.dwYStart || nY - nDistance <= pRoomCoords.dwYSize + pRoomCoords.dwYStart) {
+    if (!(nX + nDistance < pRoomCoords.nBackCornerGameX)) {
+      if (nY + nDistance >= pRoomCoords.nBackCornerGameY || nY - nDistance <= pRoomCoords.nSizeGameY + pRoomCoords.nBackCornerGameY) {
         return 1;
       }
     } else {
-      if (nX - nDistance <= pRoomCoords.dwXSize + pRoomCoords.dwXStart && (nY + nDistance >= pRoomCoords.dwYStart || nY - nDistance <= pRoomCoords.dwYSize + pRoomCoords.dwYStart)) {
+      if (nX - nDistance <= pRoomCoords.nSizeGameX + pRoomCoords.nBackCornerGameX && (nY + nDistance >= pRoomCoords.nBackCornerGameY || nY - nDistance <= pRoomCoords.nSizeGameY + pRoomCoords.nBackCornerGameY)) {
         return 1;
       }
     }

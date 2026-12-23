@@ -178,10 +178,10 @@ TEST_CASE("units4: SpawnMonsterGroupAtRandom places the whole layout or reports 
     CHECK(a.empty());
     if (bOk) {
         // The base lies in the room.
-        CHECK(nX >= (int)pRoom->sCoords.dwXStart);
-        CHECK(nX < (int)(pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize));
-        CHECK(nY >= (int)pRoom->sCoords.dwYStart);
-        CHECK(nY < (int)(pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize));
+        CHECK(nX >= (int)pRoom->tCoords.nBackCornerGameX);
+        CHECK(nX < (int)(pRoom->tCoords.nBackCornerGameX + pRoom->tCoords.nSizeGameX));
+        CHECK(nY >= (int)pRoom->tCoords.nBackCornerGameY);
+        CHECK(nY < (int)(pRoom->tCoords.nBackCornerGameY + pRoom->tCoords.nSizeGameY));
         // As sSpawnMonsterFormation does: the layout spawned at the base (kind 0 members).
         const std::set<std::pair<int, uint32_t>> tMid = d2game_units::AllUnits();
         // Spawn flag 0x40 skips each member's own minion group (Create.cpp 845), so exactly three.

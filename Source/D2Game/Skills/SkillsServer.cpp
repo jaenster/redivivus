@@ -769,7 +769,7 @@ void __fastcall InvokeCallbackNoTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 static BOOL sIsRoomInRange(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nRadius) {
     D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-    if (!(nX + nRadius >= roomCoords.dwXStart ? (nY + nRadius >= roomCoords.dwYStart || nY - nRadius <= roomCoords.dwYSize + roomCoords.dwYStart) : (nX - nRadius <= roomCoords.dwXSize + roomCoords.dwXStart && (nY + nRadius >= roomCoords.dwYStart || nY - nRadius <= roomCoords.dwYSize + roomCoords.dwYStart)))) {
+    if (!(nX + nRadius >= roomCoords.nBackCornerGameX ? (nY + nRadius >= roomCoords.nBackCornerGameY || nY - nRadius <= roomCoords.nSizeGameY + roomCoords.nBackCornerGameY) : (nX - nRadius <= roomCoords.nSizeGameX + roomCoords.nBackCornerGameX && (nY + nRadius >= roomCoords.nBackCornerGameY || nY - nRadius <= roomCoords.nSizeGameY + roomCoords.nBackCornerGameY)))) {
       return 0;
     }
     return 1;

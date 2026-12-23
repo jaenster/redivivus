@@ -618,16 +618,16 @@ TEST_CASE("d2common: a room's shape against itself is 0 when its width or height
     // left + width, a negative height top past top + height.
     ROOM tRoom;
     memset(&tRoom, 0, sizeof(tRoom));
-    tRoom.sCoords.sTileRect.left = 40;
-    tRoom.sCoords.sTileRect.top = 60;
-    tRoom.sCoords.sTileRect.right = -1;
-    tRoom.sCoords.sTileRect.bottom = 8;
+    tRoom.tCoords.sTileRect.left = 40;
+    tRoom.tCoords.sTileRect.top = 60;
+    tRoom.tCoords.sTileRect.right = -1;
+    tRoom.tCoords.sTileRect.bottom = 8;
     CHECK(Dun::DrlgRoomGetRoomShape(&tRoom, 0) == 0);
-    tRoom.sCoords.sTileRect.right = 8;
-    tRoom.sCoords.sTileRect.bottom = -1;
+    tRoom.tCoords.sTileRect.right = 8;
+    tRoom.tCoords.sTileRect.bottom = -1;
     CHECK(Dun::DrlgRoomGetRoomShape(&tRoom, 0) == 0);
-    tRoom.sCoords.sTileRect.bottom = 0;
-    tRoom.sCoords.sTileRect.right = 0;
+    tRoom.tCoords.sTileRect.bottom = 0;
+    tRoom.tCoords.sTileRect.right = 0;
     // Width 0 is tested before height 0.
     CHECK(Dun::DrlgRoomGetRoomShape(&tRoom, 0) == 1);
 }
@@ -653,7 +653,7 @@ TEST_CASE("d2common: every room of Acts II to V builds inside its tile rect and 
                 CHECK(pRoom->pRoomEx == p);
                 CHECK(Dun::DrlgRoomGetLevelIdFromRoom(pRoom) == (eD2LevelId)nLevel);
                 const D2DrlgCoordsStrc c = p->sCoords;
-                const RECT r = pRoom->sCoords.sTileRect;
+                const RECT r = pRoom->tCoords.sTileRect;
                 CHECK(r.left == c.WorldPosition.x);
                 CHECK(r.top == c.WorldPosition.y);
                 CHECK(r.right == c.WorldSize.x);

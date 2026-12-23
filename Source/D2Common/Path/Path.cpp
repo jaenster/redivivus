@@ -373,14 +373,14 @@ void __fastcall CheckPathPointsInRoom(D2DynamicPathStrc * pPath) {
     while (pRoom) {
       uint32_t nPointX;
       nPointX = (uint32_t)t2_c0[i].nX;
-      nRoomStart = pRoom->sCoords.dwXStart;
-      if ((int)nPointX < nRoomStart || (int)nPointX >= pRoom->sCoords.dwXSize + nRoomStart) {
+      nRoomStart = pRoom->tCoords.nBackCornerGameX;
+      if ((int)nPointX < nRoomStart || (int)nPointX >= pRoom->tCoords.nSizeGameX + nRoomStart) {
         break;
       }
 
       nPointX = (uint32_t)t2_c0[i].nY;
-      nRoomStart = pRoom->sCoords.dwYStart;
-      if ((int)nPointX < nRoomStart || (int)nPointX >= pRoom->sCoords.dwYSize + nRoomStart) {
+      nRoomStart = pRoom->tCoords.nBackCornerGameY;
+      if ((int)nPointX < nRoomStart || (int)nPointX >= pRoom->tCoords.nSizeGameY + nRoomStart) {
         break;
       }
 
@@ -1523,8 +1523,8 @@ static uint32_t sBuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
 
     ROOM* pRoom = pDynamicPath->pRoom;
     if (!pRoom
-        || !(pDynamicPath->tTargetCoord.nX >= pRoom->sCoords.dwXStart && pDynamicPath->tTargetCoord.nX < pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize
-             && pDynamicPath->tTargetCoord.nY >= pRoom->sCoords.dwYStart && pDynamicPath->tTargetCoord.nY < pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize)) {
+        || !(pDynamicPath->tTargetCoord.nX >= pRoom->tCoords.nBackCornerGameX && pDynamicPath->tTargetCoord.nX < pRoom->tCoords.nBackCornerGameX + pRoom->tCoords.nSizeGameX
+             && pDynamicPath->tTargetCoord.nY >= pRoom->tCoords.nBackCornerGameY && pDynamicPath->tTargetCoord.nY < pRoom->tCoords.nBackCornerGameY + pRoom->tCoords.nSizeGameY)) {
       pDynamicPath->nFlags |= 1;
     }
 

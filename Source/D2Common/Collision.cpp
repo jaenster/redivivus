@@ -45,8 +45,8 @@ ROOM * __fastcall DungeonFindRoomGame(ROOM * pRoom, int32_t nX, int32_t nY) {
       return nullptr;
     }
 
-    int nCoord = pRoom->sCoords.dwXStart;
-    if (!(nX < nCoord || nX >= pRoom->sCoords.dwXSize + nCoord || (nCoord = pRoom->sCoords.dwYStart , nY < nCoord) || nY >= pRoom->sCoords.dwYSize + nCoord)) {
+    int nCoord = pRoom->tCoords.nBackCornerGameX;
+    if (!(nX < nCoord || nX >= pRoom->tCoords.nSizeGameX + nCoord || (nCoord = pRoom->tCoords.nBackCornerGameY , nY < nCoord) || nY >= pRoom->tCoords.nSizeGameY + nCoord)) {
       return pRoom;
     }
 
@@ -55,7 +55,7 @@ ROOM * __fastcall DungeonFindRoomGame(ROOM * pRoom, int32_t nX, int32_t nY) {
     DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx++) {
       if (ppRoomList[nRoomIdx]) {
-        if (nX >= ppRoomList[nRoomIdx]->sCoords.dwXStart && nX < ppRoomList[nRoomIdx]->sCoords.dwXSize + ppRoomList[nRoomIdx]->sCoords.dwXStart && nY >= ppRoomList[nRoomIdx]->sCoords.dwYStart && nY < ppRoomList[nRoomIdx]->sCoords.dwYSize + ppRoomList[nRoomIdx]->sCoords.dwYStart) {
+        if (nX >= ppRoomList[nRoomIdx]->tCoords.nBackCornerGameX && nX < ppRoomList[nRoomIdx]->tCoords.nSizeGameX + ppRoomList[nRoomIdx]->tCoords.nBackCornerGameX && nY >= ppRoomList[nRoomIdx]->tCoords.nBackCornerGameY && nY < ppRoomList[nRoomIdx]->tCoords.nSizeGameY + ppRoomList[nRoomIdx]->tCoords.nBackCornerGameY) {
           return ppRoomList[nRoomIdx];
         }
       }
@@ -268,11 +268,11 @@ uint32_t __stdcall IsUnitInRange(D2UnitStrc * pUnit, int * pnPosition, int32_t n
 static BOOL sCoordIsInRoom(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nSize) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    if (nX + nSize >= sRoomCoords.dwXStart) {
-      return nY + nSize >= sRoomCoords.dwYStart || nY - nSize <= sRoomCoords.dwYSize + sRoomCoords.dwYStart;
+    if (nX + nSize >= sRoomCoords.nBackCornerGameX) {
+      return nY + nSize >= sRoomCoords.nBackCornerGameY || nY - nSize <= sRoomCoords.nSizeGameY + sRoomCoords.nBackCornerGameY;
     }
-    if (nX - nSize <= sRoomCoords.dwXSize + sRoomCoords.dwXStart) {
-      return nY + nSize >= sRoomCoords.dwYStart || nY - nSize <= sRoomCoords.dwYSize + sRoomCoords.dwYStart;
+    if (nX - nSize <= sRoomCoords.nSizeGameX + sRoomCoords.nBackCornerGameX) {
+      return nY + nSize >= sRoomCoords.nBackCornerGameY || nY - nSize <= sRoomCoords.nSizeGameY + sRoomCoords.nBackCornerGameY;
     }
 
     return 0;

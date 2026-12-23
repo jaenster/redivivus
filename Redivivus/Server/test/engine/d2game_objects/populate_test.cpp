@@ -77,8 +77,8 @@ bool InRoom(ROOM * pRoom, D2UnitStrc * pUnit) {
     Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    return nX >= tCoords.dwXStart && nX < tCoords.dwXStart + tCoords.dwXSize && nY >= tCoords.dwYStart &&
-           nY < tCoords.dwYStart + tCoords.dwYSize;
+    return nX >= tCoords.nBackCornerGameX && nX < tCoords.nBackCornerGameX + tCoords.nSizeGameX && nY >= tCoords.nBackCornerGameY &&
+           nY < tCoords.nBackCornerGameY + tCoords.nSizeGameY;
 }
 
 }  // namespace

@@ -471,7 +471,7 @@ static void __stdcall SpawnDeckardCainNpc(::SGAMEDATA * pGame, ROOM * pRoom, int
     ptCainSpawnPos.y = nY;
     iRetry = 0;
     do {
-      if (ptCainSpawnPos.x >= sRoomCoords.dwXStart && ptCainSpawnPos.y >= sRoomCoords.dwYStart && ptCainSpawnPos.x < sRoomCoords.dwXSize - 1 + sRoomCoords.dwXStart && ptCainSpawnPos.y < sRoomCoords.dwYSize - 1 + sRoomCoords.dwYStart) {
+      if (ptCainSpawnPos.x >= sRoomCoords.nBackCornerGameX && ptCainSpawnPos.y >= sRoomCoords.nBackCornerGameY && ptCainSpawnPos.x < sRoomCoords.nSizeGameX - 1 + sRoomCoords.nBackCornerGameX && ptCainSpawnPos.y < sRoomCoords.nSizeGameY - 1 + sRoomCoords.nBackCornerGameY) {
         goto spawn_cain;
       }
 

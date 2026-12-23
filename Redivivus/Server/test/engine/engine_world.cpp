@@ -180,8 +180,8 @@ ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t 
     D2DrlgRoomCoordsStrc tCoords;
     Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
     POINT tAt;
-    tAt.x = tCoords.dwXStart + tCoords.dwXSize / 2;
-    tAt.y = tCoords.dwYStart + tCoords.dwYSize / 2;
+    tAt.x = tCoords.nBackCornerGameX + tCoords.nSizeGameX / 2;
+    tAt.y = tCoords.nBackCornerGameY + tCoords.nSizeGameY / 2;
     ROOM * pFree = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &tAt, 1, 0x1c09, 0);
     if (pFree != pRoom) {
         return nullptr;
@@ -692,8 +692,8 @@ void RoomSeedScope::Take(::SGAMEDATA * pGame) {
         for (ROOM * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
             Saved t;
             t.pRoom = p;
-            t.nX = (int32_t)p->sCoords.dwXStart;
-            t.nY = (int32_t)p->sCoords.dwYStart;
+            t.nX = (int32_t)p->tCoords.nBackCornerGameX;
+            t.nY = (int32_t)p->tCoords.nBackCornerGameY;
             memcpy(t.aSeed, &p->sSeed, sizeof(t.aSeed));
             m_aRooms.push_back(t);
         }
@@ -714,7 +714,7 @@ RoomSeedScope::~RoomSeedScope() {
         }
     }
     for (const Saved & t : m_aRooms) {
-        if (tActive.count(t.pRoom) && (int32_t)t.pRoom->sCoords.dwXStart == t.nX && (int32_t)t.pRoom->sCoords.dwYStart == t.nY) {
+        if (tActive.count(t.pRoom) && (int32_t)t.pRoom->tCoords.nBackCornerGameX == t.nX && (int32_t)t.pRoom->tCoords.nBackCornerGameY == t.nY) {
             memcpy(&t.pRoom->sSeed, t.aSeed, sizeof(t.aSeed));
         }
     }

@@ -346,17 +346,17 @@ static int32_t sExtractPathFromResult(D2PathTypeArg * nPathCtx, D2DrlgRoomAStarN
 
 // Top-level A* pathfinding function for PathTypeFunc_00. Initializes the search grid, computes initial heuristic, then iteratively expands the search with increasing cost limits. Extracts and returns the found path length (0 if no path found).
 int32_t __thiscall FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, D2PathTypeArg * pPathTypeArg) {
-    if (pRoomCoords->dwXSize * pRoomCoords->dwYSize > 50000) {
+    if (pRoomCoords->nSizeGameX * pRoomCoords->nSizeGameY > 50000) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x171);
       exit(-1);
     }
 
     D2DrlgAStarContextStrc sAStarCtx;
-    memset(sAStarCtx.aGridCells, 0, (pRoomCoords->dwXSize + 6) * (pRoomCoords->dwYSize + 6) * sizeof(int32_t));
-    sAStarCtx.nMinX = (uint16_t)pRoomCoords->dwXStart;
-    sAStarCtx.nMinY = (uint16_t)pRoomCoords->dwYStart;
-    sAStarCtx.nWidth = (uint16_t)pRoomCoords->dwXSize;
-    sAStarCtx.nHeight = (uint16_t)pRoomCoords->dwYSize;
+    memset(sAStarCtx.aGridCells, 0, (pRoomCoords->nSizeGameX + 6) * (pRoomCoords->nSizeGameY + 6) * sizeof(int32_t));
+    sAStarCtx.nMinX = (uint16_t)pRoomCoords->nBackCornerGameX;
+    sAStarCtx.nMinY = (uint16_t)pRoomCoords->nBackCornerGameY;
+    sAStarCtx.nWidth = (uint16_t)pRoomCoords->nSizeGameX;
+    sAStarCtx.nHeight = (uint16_t)pRoomCoords->nSizeGameY;
     sAStarCtx.nMaxX = sAStarCtx.nMinX + sAStarCtx.nWidth;
     sAStarCtx.nMaxY = sAStarCtx.nMinY + sAStarCtx.nHeight;
     sAStarCtx.nGridStride = sAStarCtx.nWidth + 6;

@@ -181,11 +181,11 @@ static void __stdcall sFindAndRemoveInactiveUnitsByRoom(D2InactiveUnitRecordStrc
 
     D2InactiveUnitListStrc* pPrevious = nullptr;
     for (D2InactiveUnitListStrc* pList = pGame->pInactiveUnitList[nAct]; pList; pList = pList->pNext) {
-      if (sRoomCoords.dwXStart > pList->nX) {
+      if (sRoomCoords.nBackCornerGameX > pList->nX) {
         return;
       }
 
-      if (sRoomCoords.dwXStart == pList->nX && sRoomCoords.dwYStart == pList->nY) {
+      if (sRoomCoords.nBackCornerGameX == pList->nX && sRoomCoords.nBackCornerGameY == pList->nY) {
         if (pPrevious) {
           pPrevious->pNext = pList->pNext;
         } else {
@@ -412,7 +412,7 @@ static inline D2InactiveUnitListStrc * __stdcall sAllocInactiveListForRoom(::SGA
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
-    return sAllocOrFindInactiveList(pGame, nAct, sRoomCoords.dwYStart, bCreate, sRoomCoords.dwXStart);
+    return sAllocOrFindInactiveList(pGame, nAct, sRoomCoords.nBackCornerGameY, bCreate, sRoomCoords.nBackCornerGameX);
 }
 
 using ::D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline;
@@ -1057,11 +1057,11 @@ static void __stdcall sSaveInactiveUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
     D2InactiveUnitListStrc* pList = pGame->pInactiveUnitList[nAct];
     D2InactiveUnitListStrc* pPrevious = nullptr;
     while (pList) {
-      if (sRoomCoords.dwXStart == pList->nX && sRoomCoords.dwYStart == pList->nY) {
+      if (sRoomCoords.nBackCornerGameX == pList->nX && sRoomCoords.nBackCornerGameY == pList->nY) {
         break;
       }
 
-      if (sRoomCoords.dwXStart > pList->nX) {
+      if (sRoomCoords.nBackCornerGameX > pList->nX) {
         break;
       }
 
@@ -1069,11 +1069,11 @@ static void __stdcall sSaveInactiveUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       pList = pList->pNext;
     }
 
-    if (!pList || sRoomCoords.dwXStart > pList->nX) {
+    if (!pList || sRoomCoords.nBackCornerGameX > pList->nX) {
       D2InactiveUnitListStrc* pNewList = D2_NEW_POOL_AT(pGame->pMemoryPool, D2InactiveUnitListStrc, ".\\UNIT\\SUnitInactive.cpp", 0x22e);
       memset(pNewList, 0, sizeof(*pNewList));
-      pNewList->nX = sRoomCoords.dwXStart;
-      pNewList->nY = sRoomCoords.dwYStart;
+      pNewList->nX = sRoomCoords.nBackCornerGameX;
+      pNewList->nY = sRoomCoords.nBackCornerGameY;
       pNewList->pNext = pList;
       if (pPrevious) {
         pPrevious->pNext = pNewList;

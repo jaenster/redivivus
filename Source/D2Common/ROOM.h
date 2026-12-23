@@ -29,9 +29,9 @@ typedef uint16_t eCollisionFlags;
 #ifndef D2_DEFINED_D2RoomCollisionGridStrc
 #define D2_DEFINED_D2RoomCollisionGridStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2RoomCollisionGridStrc {
-    /* 0x00 */ D2DrlgRoomCoordsStrc sCoords; // Subtile world position/size + tile rect, copied from room coords
+    /* 0x00 */ D2DrlgRoomCoordsStrc tCoords; // Subtile world position/size + tile rect, copied from room coords
     /* 0x20 */ eCollisionFlags * pMapStart; // Pointer to collision data array (eCollisionFlags[width*height]), points to &aMap[0]
-    /* 0x24 */ eCollisionFlags aMap[1]; // Variable-length collision flag array, indexed as [y*width+x], actual size = sCoords.dwXSize*sCoords.dwYSize
+    /* 0x24 */ eCollisionFlags aMap[1]; // Variable-length collision flag array, indexed as [y*width+x], actual size = tCoords.nSizeGameX*tCoords.nSizeGameY
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2RoomCollisionGridStrc
@@ -55,7 +55,7 @@ struct ROOM {
     /* 0x34 */ int eFlags; // Room flags: bit0=initialized, bit1=unitInactiveProcessed, bit2=updateLocked
     /* 0x38 */ uint32_t nLastDeadGUIDs[4]; // Ring of the last four dead unit GUIDs. DUNGEON 1875 does (&base)[idx] = nUnitGUID with idx advanced as (idx + 1) & 3, so this is one array, not four scalars.
     /* 0x48 */ struct D2ClientStrc * * pClients; // Array of client pointers (struct D2ClientStrc*[nClientsMax])
-    /* 0x4C */ D2DrlgRoomCoordsStrc sCoords; // Room coordinates in subtile and tile space
+    /* 0x4C */ D2DrlgRoomCoordsStrc tCoords; // Room coordinates in subtile and tile space
     /* 0x6C */ D2SeedStrc sSeed; // Room RNG seed
     /* 0x74 */ struct D2UnitStrc * pUnitList; // Head of unit linked list (via pRoomFirstUnit)
     /* 0x78 */ int nClientsCount; // Current number of clients in pClients array

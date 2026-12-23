@@ -213,8 +213,8 @@ TEST_CASE("pandemonium engine: the third of Uber Tristram's deaths drops one Tor
         D2PresetUnitStrc tCage = {};
         tCage.eType = UNIT_OBJECT;
         tCage.nClassId = 0x1a;
-        tCage.nPosX = tAt.x - tRoom.dwXStart;
-        tCage.nPosY = tAt.y - tRoom.dwYStart;
+        tCage.nPosX = tAt.x - tRoom.nBackCornerGameX;
+        tCage.nPosY = tAt.y - tRoom.nBackCornerGameY;
         REQUIRE(PE::HoldsBoss(pGame, pRoom, &tCage));
         PE::SpawnBosses(pGame, pRoom, &tCage);
 
@@ -491,8 +491,8 @@ TEST_CASE("pandemonium engine: Uber Duriel comes at the corner of the room whose
                 D2UnitStrc * p = k.first == UNIT_MONSTER ? SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second) : nullptr;
                 if (p && UnitGetClass(p) == 708) {
                     nFound++;
-                    CHECK(std::abs(D2Common::Units::GetXPosFromDynamicPathUnit(p) - (int)tRoom.dwXStart) <= 5);
-                    CHECK(std::abs(D2Common::Units::GetYPosFromDynamicPathUnit(p) - (int)tRoom.dwYStart) <= 5);
+                    CHECK(std::abs(D2Common::Units::GetXPosFromDynamicPathUnit(p) - (int)tRoom.nBackCornerGameX) <= 5);
+                    CHECK(std::abs(D2Common::Units::GetYPosFromDynamicPathUnit(p) - (int)tRoom.nBackCornerGameY) <= 5);
                 }
             }
             CHECK(nFound == 1);

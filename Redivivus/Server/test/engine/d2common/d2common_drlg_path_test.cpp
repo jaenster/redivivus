@@ -343,14 +343,14 @@ TEST_CASE("d2common: a room's shape against itself reads its zero width or heigh
     // 3 when it has no height, 4 otherwise.
     ROOM tRoom;
     memset(&tRoom, 0, sizeof(tRoom));
-    tRoom.sCoords.sTileRect.left = 40;
-    tRoom.sCoords.sTileRect.top = 60;
-    tRoom.sCoords.sTileRect.right = 8;
-    tRoom.sCoords.sTileRect.bottom = 8;
+    tRoom.tCoords.sTileRect.left = 40;
+    tRoom.tCoords.sTileRect.top = 60;
+    tRoom.tCoords.sTileRect.right = 8;
+    tRoom.tCoords.sTileRect.bottom = 8;
     CHECK(D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomShape(&tRoom, 0) == 4);
-    tRoom.sCoords.sTileRect.right = 0;
+    tRoom.tCoords.sTileRect.right = 0;
     CHECK(D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomShape(&tRoom, 0) == 1);
-    tRoom.sCoords.sTileRect.right = 8;
-    tRoom.sCoords.sTileRect.bottom = 0;
+    tRoom.tCoords.sTileRect.right = 8;
+    tRoom.tCoords.sTileRect.bottom = 0;
     CHECK(D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomShape(&tRoom, 1) == 3);
 }

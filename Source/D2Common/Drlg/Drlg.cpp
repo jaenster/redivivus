@@ -477,12 +477,12 @@ void __fastcall RollSeed(D2DrlgStrc * pDrlg, D2RoomExStrc * pRoomEx) {
     sCoordinatesAndSize.sTileRect.top = pRoomEx->sCoords.WorldPosition.y;
     sCoordinatesAndSize.sTileRect.right = pRoomEx->sCoords.WorldSize.x;
     sCoordinatesAndSize.sTileRect.bottom = pRoomEx->sCoords.WorldSize.y;
-    sCoordinatesAndSize.dwXStart = pRoomEx->sCoords.WorldPosition.x;
-    sCoordinatesAndSize.dwYStart = pRoomEx->sCoords.WorldPosition.y;
-    sCoordinatesAndSize.dwXSize = pRoomEx->sCoords.WorldSize.x;
-    sCoordinatesAndSize.dwYSize = pRoomEx->sCoords.WorldSize.y;
-    Transform::CoordsRoomToWorld(&sCoordinatesAndSize.dwXStart, &sCoordinatesAndSize.dwYStart);
-    Transform::CoordsRoomToWorld(&sCoordinatesAndSize.dwXSize, &sCoordinatesAndSize.dwYSize);
+    sCoordinatesAndSize.nBackCornerGameX = pRoomEx->sCoords.WorldPosition.x;
+    sCoordinatesAndSize.nBackCornerGameY = pRoomEx->sCoords.WorldPosition.y;
+    sCoordinatesAndSize.nSizeGameX = pRoomEx->sCoords.WorldSize.x;
+    sCoordinatesAndSize.nSizeGameY = pRoomEx->sCoords.WorldSize.y;
+    Transform::CoordsRoomToWorld(&sCoordinatesAndSize.nBackCornerGameX, &sCoordinatesAndSize.nBackCornerGameY);
+    Transform::CoordsRoomToWorld(&sCoordinatesAndSize.nSizeGameX, &sCoordinatesAndSize.nSizeGameY);
     D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
     if (!(pRoomTiles->nWallTilesCount || pRoomTiles->nFloorTilesCount)) {
       return;

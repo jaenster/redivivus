@@ -29,10 +29,10 @@ struct FourRooms {
         memset(&tiles, 0, sizeof(tiles));
         for (int i = 0; i < (int)_countof(r); ++i) {
             ROOM * p = &r[i];
-            p->sCoords.dwXStart = 100 + 20 * (i & 1);
-            p->sCoords.dwYStart = 200 + 20 * (i >> 1);
-            p->sCoords.dwXSize = 20;
-            p->sCoords.dwYSize = 20;
+            p->tCoords.nBackCornerGameX = 100 + 20 * (i & 1);
+            p->tCoords.nBackCornerGameY = 200 + 20 * (i >> 1);
+            p->tCoords.nSizeGameX = 20;
+            p->tCoords.nSizeGameY = 20;
             p->pRoomTiles = &tiles;
             p->ppRoomList = list;
             p->nRoomListCount = 4;
@@ -54,7 +54,7 @@ struct FourRooms {
     ROOM * D() { return &r[3]; }
     uint16_t & Cell(int nX, int nY) {
         ROOM * p = At(nX, nY);
-        return p->pCollisionGrid->pMapStart[(nY - p->sCoords.dwYStart) * 20 + (nX - p->sCoords.dwXStart)];
+        return p->pCollisionGrid->pMapStart[(nY - p->tCoords.nBackCornerGameY) * 20 + (nX - p->tCoords.nBackCornerGameX)];
     }
     void Fill(uint16_t n) {
         for (int y = 200; y < 240; ++y) {
@@ -130,10 +130,10 @@ TEST_CASE("d2common: a cross on a room one subtile wide is blocked") {
     ROOM * list[1] = {&a};
     memset(&a, 0, sizeof(a));
     memset(&tiles, 0, sizeof(tiles));
-    a.sCoords.dwXStart = 50;
-    a.sCoords.dwYStart = 60;
-    a.sCoords.dwXSize = 1;
-    a.sCoords.dwYSize = 10;
+    a.tCoords.nBackCornerGameX = 50;
+    a.tCoords.nBackCornerGameY = 60;
+    a.tCoords.nSizeGameX = 1;
+    a.tCoords.nSizeGameY = 10;
     a.pRoomTiles = &tiles;
     a.ppRoomList = list;
     a.nRoomListCount = 1;

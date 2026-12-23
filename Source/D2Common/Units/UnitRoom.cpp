@@ -42,7 +42,7 @@ static BOOL __stdcall sDrlgRoomCheckUnitPosition(int32_t bHaltIfPresent, ROOM * 
     } else {
       nUnitY = 0;
     }
-    if (!pRoom || (nRoomXStart = pRoom->sCoords.dwXStart , nUnitX < nRoomXStart) || nUnitX >= pRoom->sCoords.dwXSize + nRoomXStart || (nUnitX = pRoom->sCoords.dwYStart , nUnitY < nUnitX || nUnitY >= pRoom->sCoords.dwYSize + nUnitX)) {
+    if (!pRoom || (nRoomXStart = pRoom->tCoords.nBackCornerGameX , nUnitX < nRoomXStart) || nUnitX >= pRoom->tCoords.nSizeGameX + nRoomXStart || (nUnitX = pRoom->tCoords.nBackCornerGameY , nUnitY < nUnitX || nUnitY >= pRoom->tCoords.nSizeGameY + nUnitX)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e);
       exit(-1);
     } else {

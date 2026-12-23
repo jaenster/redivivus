@@ -124,10 +124,10 @@ public:
             D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
             int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + nDx;
             int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + nDy;
-            if (nX >= tCoords.dwXStart + tCoords.dwXSize) nX = tCoords.dwXStart + tCoords.dwXSize - 1;
-            if (nY >= tCoords.dwYStart + tCoords.dwYSize) nY = tCoords.dwYStart + tCoords.dwYSize - 1;
-            if (nX < tCoords.dwXStart) nX = tCoords.dwXStart;
-            if (nY < tCoords.dwYStart) nY = tCoords.dwYStart;
+            if (nX >= tCoords.nBackCornerGameX + tCoords.nSizeGameX) nX = tCoords.nBackCornerGameX + tCoords.nSizeGameX - 1;
+            if (nY >= tCoords.nBackCornerGameY + tCoords.nSizeGameY) nY = tCoords.nBackCornerGameY + tCoords.nSizeGameY - 1;
+            if (nX < tCoords.nBackCornerGameX) nX = tCoords.nBackCornerGameX;
+            if (nY < tCoords.nBackCornerGameY) nY = tCoords.nBackCornerGameY;
             mpUnit = D2Game::UNIT::SUnit::SpawnUnitByType(mpGame, pRoom, UNIT_OBJECT, nClass, nX, nY, 0, 0);
         }
     }

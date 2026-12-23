@@ -151,8 +151,8 @@ TEST_CASE("d2common: c6 dungeon stairs find the destination's warp unit and free
 
     // 006195a0: the first unit of the destination's list that is a warp (type 5) of class nOrth;
     // an object of that class in front of it is passed over.
-    const int nX = pDest->sCoords.dwXStart + 1;
-    const int nY = pDest->sCoords.dwYStart + 1;
+    const int nX = pDest->tCoords.nBackCornerGameX + 1;
+    const int nY = pDest->tCoords.nBackCornerGameY + 1;
     D2cTestUnit * pWarp = PlaceUnit(UNIT_WARP, nOrth, pDest, nX, nY);
     D2cTestUnit * pObject = PlaceUnit(UNIT_OBJECT, nOrth, pDest, nX + 1, nY);
     D2cTestUnit * pOtherWarp = PlaceUnit(UNIT_WARP, (nOrth + 1) & 0xff, pDest, nX, nY + 1);

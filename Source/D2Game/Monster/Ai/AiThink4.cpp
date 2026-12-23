@@ -7990,8 +7990,8 @@ int32_t __fastcall FindDeadMonsterNearby(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
     D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-    int nX = roomCoords.dwXStart;
-    int nY = roomCoords.dwYStart;
+    int nX = roomCoords.nBackCornerGameX;
+    int nY = roomCoords.nBackCornerGameY;
     uint32_t nDirX = 0;
     uint32_t nDirY = 0;
     D2Common::Monsters::MONSTERS::GetUpgradeSkillsAndCount(pUnit, &nDirX, &nDirY);
@@ -8000,8 +8000,8 @@ int32_t __fastcall FindDeadMonsterNearby(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     BOOL bFound = FALSE;
     const int nClassIdMod = (!pUnit ? -1 : UnitGetClass(pUnit)) - 0x13;
     for (int i = 0; !bFound && i < 3; ++i) {
-      nX += roomCoords.dwXSize * nDirX;
-      nY += roomCoords.dwYSize * nDirY;
+      nX += roomCoords.nSizeGameX * nDirX;
+      nY += roomCoords.nSizeGameY * nDirY;
       bFound = UNIT::SUnitInactive::CheckDeadMonsterAtCoords(pGame, pRoom, nX, nY, nClassIdMod);
     }
 

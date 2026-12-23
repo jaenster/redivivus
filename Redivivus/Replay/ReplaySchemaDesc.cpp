@@ -17,8 +17,8 @@ const char * const kLabelNames[] = {"none", "own", "ownarray", "link", "backref"
                                     "infra", "client", "undefined", "unread"};
 const char kKindLetters[] = {'S', 'P', 'F', 'T', 'U', 'K'};
 
-// Records the tree has renamed. A log describes its schema by the names of its day, and Migrate matches
-// records by name: a description is read with the current names.
+// Records and fields the tree has renamed. A log describes its schema by the names of its day, and Migrate matches
+// them by name: a description is read with the current names. A field stands under its record's current name.
 const struct {
     const char * szOld;
     const char * szNew;
@@ -26,10 +26,32 @@ const struct {
     {"D2RoomStrc", "ROOM"},
 };
 
+const struct {
+    const char * szRecord;
+    const char * szOld;
+    const char * szNew;
+} kRenamedFields[] = {
+    {"D2DrlgRoomCoordsStrc", "dwXStart", "nBackCornerGameX"},
+    {"D2DrlgRoomCoordsStrc", "dwYStart", "nBackCornerGameY"},
+    {"D2DrlgRoomCoordsStrc", "dwXSize", "nSizeGameX"},
+    {"D2DrlgRoomCoordsStrc", "dwYSize", "nSizeGameY"},
+    {"D2RoomCollisionGridStrc", "sCoords", "tCoords"},
+    {"ROOM", "sCoords", "tCoords"},
+};
+
 std::string CurrentRecordName(const std::string & sName) {
     for (const auto & r : kRenamedRecords) {
         if (sName == r.szOld) {
             return r.szNew;
+        }
+    }
+    return sName;
+}
+
+std::string CurrentFieldName(const std::string & sRecord, const std::string & sName) {
+    for (const auto & f : kRenamedFields) {
+        if (sRecord == f.szRecord && sName == f.szOld) {
+            return f.szNew;
         }
     }
     return sName;
@@ -184,7 +206,7 @@ bool ParseDesc(const std::string & sText, SchemaDesc * pDesc, std::string * psEr
                 return Fail("a field before any record");
             }
             DescField f;
-            f.sName = t[1];
+            f.sName = CurrentFieldName(pRec->sName, t[1]);
             const char * p = strchr(kKindLetters, t[2][0]);
             if (!p || t[2].size() != 1) {
                 return Fail("unknown kind " + t[2]);

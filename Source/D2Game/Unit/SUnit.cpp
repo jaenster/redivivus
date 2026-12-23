@@ -2415,8 +2415,8 @@ D2UnitStrc * __fastcall SpawnUnitByType(::SGAMEDATA * pGame, ROOM * pRoom, eD2Un
 void __fastcall SpawnPresetUnit(::SGAMEDATA * pGame, ROOM * pRoom, D2PresetUnitStrc * pPresetUnit) {
     D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-    int32_t nX = pPresetUnit->nPosX + roomCoords.dwXStart; // steer-ok: the original evaluates nY, then nMode, then nX for the spawn call
-    int32_t nY = pPresetUnit->nPosY + roomCoords.dwYStart; // steer-ok: the original evaluates nY, then nMode, then nX for the spawn call
+    int32_t nX = pPresetUnit->nPosX + roomCoords.nBackCornerGameX; // steer-ok: the original evaluates nY, then nMode, then nX for the spawn call
+    int32_t nY = pPresetUnit->nPosY + roomCoords.nBackCornerGameY; // steer-ok: the original evaluates nY, then nMode, then nX for the spawn call
     D2UnitStrc* pUnit = SpawnUnitByType(pGame, pRoom, pPresetUnit->eType, pPresetUnit->nClassId, nX, nY, pPresetUnit->nMode, 0);
     if (!pUnit) {
       return;

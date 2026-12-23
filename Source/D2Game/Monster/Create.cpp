@@ -657,10 +657,10 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
     if (!pMonsterSpawnData->pCoordList) {
       D2DrlgRoomCoordsStrc sRoomCoords;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-      sSpawnRect.bottom = sRoomCoords.dwYStart + sRoomCoords.dwYSize;
-      sSpawnRect.left = sRoomCoords.dwXStart;
-      sSpawnRect.right = sRoomCoords.dwXStart + sRoomCoords.dwXSize;
-      sSpawnRect.top = sRoomCoords.dwYStart;
+      sSpawnRect.bottom = sRoomCoords.nBackCornerGameY + sRoomCoords.nSizeGameY;
+      sSpawnRect.left = sRoomCoords.nBackCornerGameX;
+      sSpawnRect.right = sRoomCoords.nBackCornerGameX + sRoomCoords.nSizeGameX;
+      sSpawnRect.top = sRoomCoords.nBackCornerGameY;
       nGridZoneIdx = 0;
       bCheckGridZone = 0;
     } else {

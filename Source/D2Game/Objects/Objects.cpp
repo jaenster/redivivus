@@ -1071,7 +1071,7 @@ static BOOL __stdcall sRoomCheckSpawnCollisionSimple(ROOM * pRoom, int32_t nSize
 D2UnitStrc * __stdcall PlaceAtRandomPosition(::SGAMEDATA * pGame, int32_t nObjClassId, int32_t nXMargin, int32_t nYMargin, ROOM * pRoom) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    if (sRoomCoords.dwXSize < 2 || sRoomCoords.dwYSize < 2) {
+    if (sRoomCoords.nSizeGameX < 2 || sRoomCoords.nSizeGameY < 2) {
       return nullptr;
     }
 
@@ -1080,9 +1080,9 @@ D2UnitStrc * __stdcall PlaceAtRandomPosition(::SGAMEDATA * pGame, int32_t nObjCl
     int nX;
     int nY;
     while (true) {
-      nX = D2_SeedRollLimited(pCtrlSeed, sRoomCoords.dwXSize - nXMargin - 1) + sRoomCoords.dwXStart;
-      nY = D2_SeedRollLimited(pCtrlSeed, sRoomCoords.dwYSize - nYMargin - 1) + sRoomCoords.dwYStart;
-      if (nX && nY && (int)(uint16_t)nX >= sRoomCoords.dwXStart + 1 && (int)(uint16_t)nY >= sRoomCoords.dwYStart + 1 && (int)(uint16_t)nX < sRoomCoords.dwXStart - 1 + sRoomCoords.dwXSize && (int)(uint16_t)nY < sRoomCoords.dwYStart - 1 + sRoomCoords.dwYSize) {
+      nX = D2_SeedRollLimited(pCtrlSeed, sRoomCoords.nSizeGameX - nXMargin - 1) + sRoomCoords.nBackCornerGameX;
+      nY = D2_SeedRollLimited(pCtrlSeed, sRoomCoords.nSizeGameY - nYMargin - 1) + sRoomCoords.nBackCornerGameY;
+      if (nX && nY && (int)(uint16_t)nX >= sRoomCoords.nBackCornerGameX + 1 && (int)(uint16_t)nY >= sRoomCoords.nBackCornerGameY + 1 && (int)(uint16_t)nX < sRoomCoords.nBackCornerGameX - 1 + sRoomCoords.nSizeGameX && (int)(uint16_t)nY < sRoomCoords.nBackCornerGameY - 1 + sRoomCoords.nSizeGameY) {
         if (D2Common::Collision::CheckCollisionVector(pRoom, nX, nY, nXMargin + 6, nYMargin + 6, 0x3f11) == COLBIT_NONE) {
           break;
         }
@@ -1109,7 +1109,7 @@ D2UnitStrc * __stdcall PlaceAtRandomPosition(::SGAMEDATA * pGame, int32_t nObjCl
 D2UnitStrc * __stdcall PlaceWithCallback(::SGAMEDATA * pGame, int32_t nObjClassId, int32_t nSizeX, int32_t nSizeY, ROOM * pRoom, uint32_t nUnused, pfnObjectPlaceTestCallback pfnProc) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    if (sRoomCoords.dwXSize < 2 || sRoomCoords.dwYSize < 2 || sRoomCoords.dwXSize <= nSizeX || sRoomCoords.dwYSize <= nSizeY) {
+    if (sRoomCoords.nSizeGameX < 2 || sRoomCoords.nSizeGameY < 2 || sRoomCoords.nSizeGameX <= nSizeX || sRoomCoords.nSizeGameY <= nSizeY) {
       return nullptr;
     }
 
@@ -1118,11 +1118,11 @@ D2UnitStrc * __stdcall PlaceWithCallback(::SGAMEDATA * pGame, int32_t nObjClassI
     int nY;
     int i;
     for (i = 0; i < 5; ++i) {
-      nX = sRoomCoords.dwXStart + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.dwXSize - nSizeX - 1);
-      nY = sRoomCoords.dwYStart + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.dwYSize - nSizeY - 1);
+      nX = sRoomCoords.nBackCornerGameX + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.nSizeGameX - nSizeX - 1);
+      nY = sRoomCoords.nBackCornerGameY + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.nSizeGameY - nSizeY - 1);
       if (nX && nY
-          && (uint16_t)nX >= sRoomCoords.dwXStart + 1 && (uint16_t)nY >= sRoomCoords.dwYStart + 1
-          && (uint16_t)nX < sRoomCoords.dwXStart + sRoomCoords.dwXSize - 1 && (uint16_t)nY < sRoomCoords.dwYStart + sRoomCoords.dwYSize - 1) {
+          && (uint16_t)nX >= sRoomCoords.nBackCornerGameX + 1 && (uint16_t)nY >= sRoomCoords.nBackCornerGameY + 1
+          && (uint16_t)nX < sRoomCoords.nBackCornerGameX + sRoomCoords.nSizeGameX - 1 && (uint16_t)nY < sRoomCoords.nBackCornerGameY + sRoomCoords.nSizeGameY - 1) {
         if (IsBadCodePtr((FARPROC)pfnProc)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x588);
           exit(-1);
@@ -1157,7 +1157,7 @@ void __fastcall InitFuncTrappedSoulPlaceholder(D2ObjectInitFnArg * pInitArg) {
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pInitArg->pRoom, &sRoomCoords);
     D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pInitArg->pGame, pInitArg->pRoom);
     int nMaxRetries = 12;
-    int nRemainingToSpawn = 30 * (sRoomCoords.dwXSize * sRoomCoords.dwYSize >> 7) >> 8;
+    int nRemainingToSpawn = 30 * (sRoomCoords.nSizeGameX * sRoomCoords.nSizeGameY >> 7) >> 8;
     int nStepDistance = 5;
     while (nRemainingToSpawn > 0) {
       if (nMaxRetries <= 0) {
@@ -1165,12 +1165,12 @@ void __fastcall InitFuncTrappedSoulPlaceholder(D2ObjectInitFnArg * pInitArg) {
       }
 
       D2CoordStrc sBase;
-      sBase.nX = sRoomCoords.dwXStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwXSize - 4);
-      sBase.nY = sRoomCoords.dwYStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwYSize - 4);
+      sBase.nX = sRoomCoords.nBackCornerGameX + D2_SeedRollLimited(pSeed, sRoomCoords.nSizeGameX - 4);
+      sBase.nY = sRoomCoords.nBackCornerGameY + D2_SeedRollLimited(pSeed, sRoomCoords.nSizeGameY - 4);
       D2CoordStrc sSpawnCoord;
       sSpawnCoord.nX = sBase.nX;
       sSpawnCoord.nY = sBase.nY;
-      if (sRoomCheckSpawnCollision(pInitArg->pRoom, 3, &sRoomCoords.dwXStart, &sSpawnCoord.nX, 3) == 1) {
+      if (sRoomCheckSpawnCollision(pInitArg->pRoom, 3, &sRoomCoords.nBackCornerGameX, &sSpawnCoord.nX, 3) == 1) {
         uint32_t nRoll = D2_SeedRoll(pInitArg->pSeed);
         int nMonClassId = MonsterUnitTrappedSoul1;
         if (nRoll & 1) {
@@ -1197,7 +1197,7 @@ void __fastcall InitFuncTrappedSoulPlaceholder(D2ObjectInitFnArg * pInitArg) {
             sBase.nY += 2 * (D2_SeedRollLimited(pSeed, nStepDistance) + nStepDistance) * gnDirectionYOffsets[nDirection];
             sSpawnCoord.nX = sBase.nX;
             sSpawnCoord.nY = sBase.nY;
-            bCanPlace = sRoomCheckSpawnCollision(pInitArg->pRoom, 3, &sRoomCoords.dwXStart, &sSpawnCoord.nX, 3);
+            bCanPlace = sRoomCheckSpawnCollision(pInitArg->pRoom, 3, &sRoomCoords.nBackCornerGameX, &sSpawnCoord.nX, 3);
             ++nTries;
           }
           if (bCanPlace) {
@@ -1222,7 +1222,7 @@ void __fastcall InitFuncTrappedSoulPlaceholder(D2ObjectInitFnArg * pInitArg) {
 D2UnitStrc * __stdcall PlaceAtBiasedPosition(::SGAMEDATA * pGame, int32_t nClassId, int32_t nSizeX, int32_t nSizeY, ROOM * pRoom, int32_t nBiasMode, uint32_t dwCallbackArg, pfnObjectPlaceTestCallback pfnProc) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    if (sRoomCoords.dwXSize < nSizeX + 2 || sRoomCoords.dwYSize < nSizeY + 2) {
+    if (sRoomCoords.nSizeGameX < nSizeX + 2 || sRoomCoords.nSizeGameY < nSizeY + 2) {
       return nullptr;
     }
 
@@ -1233,24 +1233,24 @@ D2UnitStrc * __stdcall PlaceAtBiasedPosition(::SGAMEDATA * pGame, int32_t nClass
     for (i = 0; i < 5; ++i) {
       switch (nBiasMode) {
         case 1:
-          nX = sRoomCoords.dwXStart + sRoomCoords.dwXSize / 4 + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.dwXSize / 2);
-          nY = sRoomCoords.dwYStart + Seed::RollRange(pSeed, 1, 2);
+          nX = sRoomCoords.nBackCornerGameX + sRoomCoords.nSizeGameX / 4 + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.nSizeGameX / 2);
+          nY = sRoomCoords.nBackCornerGameY + Seed::RollRange(pSeed, 1, 2);
           break;
 
         case 2:
-          nX = sRoomCoords.dwXStart + Seed::RollRange(pSeed, 1, 2);
-          nY = sRoomCoords.dwYStart + sRoomCoords.dwYSize / 4 + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.dwYSize / 2);
+          nX = sRoomCoords.nBackCornerGameX + Seed::RollRange(pSeed, 1, 2);
+          nY = sRoomCoords.nBackCornerGameY + sRoomCoords.nSizeGameY / 4 + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.nSizeGameY / 2);
           break;
 
         default:
-          nX = sRoomCoords.dwXStart + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.dwXSize - nSizeX - 1);
-          nY = sRoomCoords.dwYStart + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.dwYSize - nSizeY - 1);
+          nX = sRoomCoords.nBackCornerGameX + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.nSizeGameX - nSizeX - 1);
+          nY = sRoomCoords.nBackCornerGameY + D2Common::Seed::RandomRandomNumberSelector(pSeed, sRoomCoords.nSizeGameY - nSizeY - 1);
           break;
       }
 
       if (nX && nY
-          && (uint16_t)nX >= sRoomCoords.dwXStart + 1 && (uint16_t)nY >= sRoomCoords.dwYStart + 1
-          && (uint16_t)nX < sRoomCoords.dwXStart + sRoomCoords.dwXSize - 1 && (uint16_t)nY < sRoomCoords.dwYStart + sRoomCoords.dwYSize - 1) {
+          && (uint16_t)nX >= sRoomCoords.nBackCornerGameX + 1 && (uint16_t)nY >= sRoomCoords.nBackCornerGameY + 1
+          && (uint16_t)nX < sRoomCoords.nBackCornerGameX + sRoomCoords.nSizeGameX - 1 && (uint16_t)nY < sRoomCoords.nBackCornerGameY + sRoomCoords.nSizeGameY - 1) {
         if (IsBadCodePtr((FARPROC)pfnProc)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x634);
           exit(-1);
@@ -1335,7 +1335,7 @@ D2UnitStrc * __fastcall PopulateFuncUrnsAndCaskets(::SGAMEDATA * pGame, ROOM * p
       return nullptr;
     }
 
-    int nClusters = (int)((sRoomCoords.dwXSize * sRoomCoords.dwYSize >> 7) * nDensity) >> 8;
+    int nClusters = (int)((sRoomCoords.nSizeGameX * sRoomCoords.nSizeGameY >> 7) * nDensity) >> 8;
     D2UnitStrc* pLastSpawned = nullptr;
     while (nClusters > 0) {
       if (nMaxRetries <= 0) {
@@ -1344,12 +1344,12 @@ D2UnitStrc * __fastcall PopulateFuncUrnsAndCaskets(::SGAMEDATA * pGame, ROOM * p
 
       int nClassId = pClassIds[D2_SeedRollLimited(pSeed, nClassIdCount)];
       D2CoordStrc sBase;
-      sBase.nX = sRoomCoords.dwXStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwXSize - nTxtSizeX - 1);
-      sBase.nY = sRoomCoords.dwYStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwYSize - nTxtSizeY - 1);
+      sBase.nX = sRoomCoords.nBackCornerGameX + D2_SeedRollLimited(pSeed, sRoomCoords.nSizeGameX - nTxtSizeX - 1);
+      sBase.nY = sRoomCoords.nBackCornerGameY + D2_SeedRollLimited(pSeed, sRoomCoords.nSizeGameY - nTxtSizeY - 1);
       D2CoordStrc sSpawnCoord;
       sSpawnCoord.nX = sBase.nX;
       sSpawnCoord.nY = sBase.nY;
-      if (sRoomCheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX, pObjectsTxt->SizeX) == 1) {
+      if (sRoomCheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &sRoomCoords.nBackCornerGameX, &sSpawnCoord.nX, pObjectsTxt->SizeX) == 1) {
         if (!pRoom) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x714);
           exit(-1);
@@ -1374,9 +1374,9 @@ D2UnitStrc * __fastcall PopulateFuncUrnsAndCaskets(::SGAMEDATA * pGame, ROOM * p
             sSpawnCoord.nX = sBase.nX;
             sSpawnCoord.nY = sBase.nY;
             if (bSimpleCollisionMode) {
-              bCanPlace = sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX);
+              bCanPlace = sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.nBackCornerGameX, &sSpawnCoord.nX);
             } else {
-              bCanPlace = sRoomCheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX, pObjectsTxt->SizeX);
+              bCanPlace = sRoomCheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &sRoomCoords.nBackCornerGameX, &sSpawnCoord.nX, pObjectsTxt->SizeX);
             }
             ++nTries;
           }
@@ -1435,14 +1435,14 @@ D2UnitStrc * __fastcall PopulateFuncCorpseOnStick(::SGAMEDATA * pGame, ROOM * pR
     int nTries = 8;
     D2UnitStrc* pSpawnedUnit = nullptr;
     do {
-      anSpawnCoord[0] = D2_SeedRollLimited(pSeed, sRoomCoords.dwXSize - nObjSizeX - 1) + sRoomCoords.dwXStart;
-      anSpawnCoord[1] = D2_SeedRollLimited(pSeed, sRoomCoords.dwYSize - nObjSizeY - 1) + sRoomCoords.dwYStart;
-      if (sRoomCheckSpawnCollision(pRoom, 5, &sRoomCoords.dwXStart, anSpawnCoord, 5) == 1) {
+      anSpawnCoord[0] = D2_SeedRollLimited(pSeed, sRoomCoords.nSizeGameX - nObjSizeX - 1) + sRoomCoords.nBackCornerGameX;
+      anSpawnCoord[1] = D2_SeedRollLimited(pSeed, sRoomCoords.nSizeGameY - nObjSizeY - 1) + sRoomCoords.nBackCornerGameY;
+      if (sRoomCheckSpawnCollision(pRoom, 5, &sRoomCoords.nBackCornerGameX, anSpawnCoord, 5) == 1) {
         for (int i = 0; i < gaObjectSpawnOffsetTables[nSpawnGroupIdx].nCount; i++) {
           int* pOffset = &gaObjectSpawnOffsetTables[nSpawnGroupIdx].pOffsets[i * 2];
           anOffsetCoord[0] = pOffset[0] + anSpawnCoord[0];
           anOffsetCoord[1] = pOffset[1] + anSpawnCoord[1];
-          if (sRoomCheckSpawnCollision(pRoom, nObjSizeY, &sRoomCoords.dwXStart, anOffsetCoord, nObjSizeX) == 1) {
+          if (sRoomCheckSpawnCollision(pRoom, nObjSizeY, &sRoomCoords.nBackCornerGameX, anOffsetCoord, nObjSizeX) == 1) {
             uint32_t nClassId = (D2_SeedRoll(pSeed) & 1) + 0x39;
             if (nClassId > 0x3a) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7dd);
@@ -1485,7 +1485,7 @@ D2UnitStrc * __fastcall PopulateFuncCommonObjects(::SGAMEDATA * pGame, ROOM * pR
       return nullptr;
     }
 
-    int nSpawnCount = (int)((sRoomCoords.dwXSize * sRoomCoords.dwYSize >> 7) * nDensity) >> 8;
+    int nSpawnCount = (int)((sRoomCoords.nSizeGameX * sRoomCoords.nSizeGameY >> 7) * nDensity) >> 8;
     D2UnitStrc* pSpawnedUnit = nullptr;
     for (; nSpawnCount > 0; nSpawnCount--) {
       pSpawnedUnit = PlaceAtRandomPosition(pGame, nObjectClassId, nObjSizeX, nObjSizeY, pRoom);
@@ -1529,7 +1529,7 @@ D2UnitStrc * __fastcall PopulateFuncTrappedSoul(::SGAMEDATA * pGame, ROOM * pRoo
       return nullptr;
     }
 
-    for (nSpawnTarget = (int)((sRoomCoords.dwXSize * sRoomCoords.dwYSize >> 7) * (uint32_t)nDensity) >> 8; nSpawnTarget > 0; nSpawnTarget--) {
+    for (nSpawnTarget = (int)((sRoomCoords.nSizeGameX * sRoomCoords.nSizeGameY >> 7) * (uint32_t)nDensity) >> 8; nSpawnTarget > 0; nSpawnTarget--) {
       pSpawnedUnit = PlaceAtRandomPosition(pGameSave, nObjectClassId, nObjSizeX, nObjSizeY, pRoom);
       if (pSpawnedUnit) {
         if (pObjectsTxt->Selectable[UnitGetMode(pSpawnedUnit)]) {
@@ -1644,7 +1644,7 @@ D2UnitStrc * __fastcall PopulateFuncBarrel(::SGAMEDATA * pGame, ROOM * pRoom, ui
 
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    int nClusters = (int)((sRoomCoords.dwXSize * sRoomCoords.dwYSize >> 7) * nDensity) >> 8;
+    int nClusters = (int)((sRoomCoords.nSizeGameX * sRoomCoords.nSizeGameY >> 7) * nDensity) >> 8;
     int nAttemptsLeft = 2 * nClusters;
     D2UnitStrc* pLastSpawned = nullptr;
     while (nClusters > 0 && nAttemptsLeft > 0) {
@@ -1655,12 +1655,12 @@ D2UnitStrc * __fastcall PopulateFuncBarrel(::SGAMEDATA * pGame, ROOM * pRoom, ui
         nClassId = 11;
       }
       D2CoordStrc sBase;
-      sBase.nX = sRoomCoords.dwXStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwXSize);
-      sBase.nY = sRoomCoords.dwYStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwYSize);
+      sBase.nX = sRoomCoords.nBackCornerGameX + D2_SeedRollLimited(pSeed, sRoomCoords.nSizeGameX);
+      sBase.nY = sRoomCoords.nBackCornerGameY + D2_SeedRollLimited(pSeed, sRoomCoords.nSizeGameY);
       D2CoordStrc sSpawnCoord;
       sSpawnCoord.nX = sBase.nX;
       sSpawnCoord.nY = sBase.nY;
-      if (sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX) == 1) {
+      if (sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.nBackCornerGameX, &sSpawnCoord.nX) == 1) {
         if (!pRoom) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98d);
           exit(-1);
@@ -1688,7 +1688,7 @@ D2UnitStrc * __fastcall PopulateFuncBarrel(::SGAMEDATA * pGame, ROOM * pRoom, ui
             sBase.nY += pObjectsTxt->YSpace * gnDirectionYOffsets[nDirection];
             sSpawnCoord.nX = sBase.nX;
             sSpawnCoord.nY = sBase.nY;
-            bCanPlace = sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX);
+            bCanPlace = sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.nBackCornerGameX, &sSpawnCoord.nX);
             ++nTries;
           }
           if (!bCanPlace) {
@@ -1733,7 +1733,7 @@ D2UnitStrc * __fastcall PopulateFuncCrate(::SGAMEDATA * pGame, ROOM * pRoom, uin
     int nTotalSpawned = 0;
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    int nClusters = (int)((sRoomCoords.dwXSize * sRoomCoords.dwYSize >> 7) * nDensity) >> 8;
+    int nClusters = (int)((sRoomCoords.nSizeGameX * sRoomCoords.nSizeGameY >> 7) * nDensity) >> 8;
     int nAttemptsLeft = 2 * nClusters;
     D2UnitStrc* pLastSpawned = nullptr;
     if (nClusters > 0) {
@@ -1744,12 +1744,12 @@ D2UnitStrc * __fastcall PopulateFuncCrate(::SGAMEDATA * pGame, ROOM * pRoom, uin
           nClassId = gaObjectSpawnChanceTbl[D2_SeedRollLimited(pSeed, gnObjectClassIdLight)];
         }
         D2CoordStrc sBase;
-        sBase.nX = sRoomCoords.dwXStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwXSize);
-        sBase.nY = sRoomCoords.dwYStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwYSize);
+        sBase.nX = sRoomCoords.nBackCornerGameX + D2_SeedRollLimited(pSeed, sRoomCoords.nSizeGameX);
+        sBase.nY = sRoomCoords.nBackCornerGameY + D2_SeedRollLimited(pSeed, sRoomCoords.nSizeGameY);
         D2CoordStrc sSpawnCoord;
         sSpawnCoord.nX = sBase.nX;
         sSpawnCoord.nY = sBase.nY;
-        if (sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX) == 1) {
+        if (sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.nBackCornerGameX, &sSpawnCoord.nX) == 1) {
           if (nClassId != 0x2e) {
             nClassId = gaObjectSpawnChanceTbl[D2Common::Seed::RandomRandomNumberSelector(pSeed, gnObjectClassIdLight)];
           }
@@ -1779,7 +1779,7 @@ D2UnitStrc * __fastcall PopulateFuncCrate(::SGAMEDATA * pGame, ROOM * pRoom, uin
               sBase.nY += pObjectsTxt->YSpace * gnDirectionYOffsets[nDirection];
               sSpawnCoord.nX = sBase.nX;
               sSpawnCoord.nY = sBase.nY;
-              bCanPlace = sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX);
+              bCanPlace = sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.nBackCornerGameX, &sSpawnCoord.nX);
               ++nTries;
             }
             if (!bCanPlace) {
@@ -1813,16 +1813,16 @@ int32_t __fastcall PopulateFuncNone(::SGAMEDATA * pGame, ROOM * pRoom, D2DrlgRoo
 // Fills a rectangular grid region (pGridBounds [xMin,yMin,xMax,yMax]) with barrel/urn objects on a 2-tile stride. For each cell, advances the object-control seed and selects object class 0x0b or 0x0f (3-in-4 vs 1-in-4 chance), then checks spawn collision; if clear, creates the unit at that position. Stops after 32 spawned objects. Always returns 1.
 // 1.14d mac: 001ec8dd
 int32_t __fastcall PopulateGridObjects(::SGAMEDATA * pGame, ROOM * pRoom, D2DrlgRoomCoordsStrc * pGridBounds) {
-    const uint32_t nXEnd = pGridBounds->dwXSize + pGridBounds->dwXStart + 1;
-    const uint32_t nYEnd = pGridBounds->dwYSize + pGridBounds->dwYStart + 1;
+    const uint32_t nXEnd = pGridBounds->nSizeGameX + pGridBounds->nBackCornerGameX + 1;
+    const uint32_t nYEnd = pGridBounds->nSizeGameY + pGridBounds->nBackCornerGameY + 1;
     int nSpawnedCount = 0;
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(7);
     D2SeedStrc* pCtrlSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
     D2CoordStrc sGridPos;
     int nObjClassId;
 
-    for (uint32_t nPosX = pGridBounds->dwXStart; nPosX < nXEnd; nPosX += 2) {
-      uint32_t nPosY = pGridBounds->dwYStart;
+    for (uint32_t nPosX = pGridBounds->nBackCornerGameX; nPosX < nXEnd; nPosX += 2) {
+      uint32_t nPosY = pGridBounds->nBackCornerGameY;
       if (nPosY < nYEnd) {
         sGridPos.nX = nPosX;
         do {
@@ -1833,7 +1833,7 @@ int32_t __fastcall PopulateGridObjects(::SGAMEDATA * pGame, ROOM * pRoom, D2Drlg
           }
 
           sGridPos.nY = nPosY;
-          if (sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &pGridBounds->dwXStart, &sGridPos.nX) == 1) {
+          if (sRoomCheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &pGridBounds->nBackCornerGameX, &sGridPos.nX) == 1) {
             if (!pRoom) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa88);
               exit(-1);
@@ -1860,14 +1860,14 @@ int32_t __fastcall PopulateGridItems(::SGAMEDATA * pGame, ROOM * pRoom, D2DrlgRo
     POINT sCellPos;
     uint32_t nGridPosX;
     uint32_t nGridPosY;
-    uint32_t nXEnd = pGridBounds->dwXStart + (pGridBounds->dwXSize > 0xc ? 0xc : pGridBounds->dwXSize);
-    uint32_t nYEnd = pGridBounds->dwYStart + (pGridBounds->dwYSize > 0xc ? 0xc : pGridBounds->dwYSize);
+    uint32_t nXEnd = pGridBounds->nBackCornerGameX + (pGridBounds->nSizeGameX > 0xc ? 0xc : pGridBounds->nSizeGameX);
+    uint32_t nYEnd = pGridBounds->nBackCornerGameY + (pGridBounds->nSizeGameY > 0xc ? 0xc : pGridBounds->nSizeGameY);
     int nSpawnedCount = 0;
-    for (nGridPosX = pGridBounds->dwXStart + 1; nGridPosX < nXEnd; nGridPosX += 2) {
-      for (nGridPosY = pGridBounds->dwYStart + 1; nGridPosY < nYEnd; nGridPosY += 2) {
+    for (nGridPosX = pGridBounds->nBackCornerGameX + 1; nGridPosX < nXEnd; nGridPosX += 2) {
+      for (nGridPosY = pGridBounds->nBackCornerGameY + 1; nGridPosY < nYEnd; nGridPosY += 2) {
         sCellPos.x = nGridPosX;
         sCellPos.y = nGridPosY;
-        if (sRoomCheckSpawnCollisionSimple(pRoom, 1, 1, &pGridBounds->dwXStart, (int*)&sCellPos.x) == 1) {
+        if (sRoomCheckSpawnCollisionSimple(pRoom, 1, 1, &pGridBounds->nBackCornerGameX, (int*)&sCellPos.x) == 1) {
           ITEMS::Items::Drop::SpawnRandomItemInRoom(pGame, pRoom, &sCellPos, nullptr);
           nSpawnedCount++;
           if (nSpawnedCount >= 0x20) {
@@ -1897,14 +1897,14 @@ static void __stdcall sSpawnArmorStandOrWeaponRack(::SGAMEDATA * pGame, ROOM * p
     int nRackIndex = nRackType * 2;
     int nIndex = bVertical + nRackIndex;
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(RackType[nIndex]);
-    uint32_t nXEnd = pDrlgCoords->dwXSize - pObjectsTxt->SizeX + pDrlgCoords->dwXStart;
-    uint32_t nYEnd = pDrlgCoords->dwYSize - pObjectsTxt->SizeY + pDrlgCoords->dwYStart;
+    uint32_t nXEnd = pDrlgCoords->nSizeGameX - pObjectsTxt->SizeX + pDrlgCoords->nBackCornerGameX;
+    uint32_t nYEnd = pDrlgCoords->nSizeGameY - pObjectsTxt->SizeY + pDrlgCoords->nBackCornerGameY;
     if (!bVertical) {
-      int nY = pDrlgCoords->dwYStart + 1;
-      for (uint32_t nX = pDrlgCoords->dwXStart + pObjectsTxt->SizeX; nX < nXEnd; nX += pObjectsTxt->SizeX * 2) {
+      int nY = pDrlgCoords->nBackCornerGameY + 1;
+      for (uint32_t nX = pDrlgCoords->nBackCornerGameX + pObjectsTxt->SizeX; nX < nXEnd; nX += pObjectsTxt->SizeX * 2) {
         sSpawnCoord.nX = nX;
         sSpawnCoord.nY = nY;
-        if (sRoomCheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &pDrlgCoords->dwXStart, &sSpawnCoord.nX, pObjectsTxt->SizeX) == 1) {
+        if (sRoomCheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &pDrlgCoords->nBackCornerGameX, &sSpawnCoord.nX, pObjectsTxt->SizeX) == 1) {
           if (!pRoom) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb12);
             exit(-1);
@@ -1914,11 +1914,11 @@ static void __stdcall sSpawnArmorStandOrWeaponRack(::SGAMEDATA * pGame, ROOM * p
         }
       }
     } else {
-      int nX = pDrlgCoords->dwXStart + 1;
-      for (uint32_t nY = pDrlgCoords->dwYStart + pObjectsTxt->SizeY; nY < nYEnd; nY += pObjectsTxt->SizeY * 2) {
+      int nX = pDrlgCoords->nBackCornerGameX + 1;
+      for (uint32_t nY = pDrlgCoords->nBackCornerGameY + pObjectsTxt->SizeY; nY < nYEnd; nY += pObjectsTxt->SizeY * 2) {
         sSpawnCoord.nX = nX;
         sSpawnCoord.nY = nY;
-        if (sRoomCheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &pDrlgCoords->dwXStart, &sSpawnCoord.nX, pObjectsTxt->SizeX) == 1) {
+        if (sRoomCheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &pDrlgCoords->nBackCornerGameX, &sSpawnCoord.nX, pObjectsTxt->SizeX) == 1) {
           if (!pRoom) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb25);
             exit(-1);

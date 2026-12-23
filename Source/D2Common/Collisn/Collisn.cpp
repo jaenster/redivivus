@@ -46,7 +46,7 @@ static void __stdcall sTileLibraryAddCollision(uint32_t nY, uint32_t nX, D2TileL
     }
 
     uint8_t* pTileFlags = D2CMP::DUNGEON::Dungeon::TileGetTileFlags(pTileLibraryEntry);
-    int nGridXSize = pCollisionMap->sCoords.dwXSize;
+    int nGridXSize = pCollisionMap->tCoords.nSizeGameX;
     int nColStart = (int)nY <= 0 ? 0 : nY;
     int nColEnd = nY + 5;
     int nRowEnd = nX + 5;
@@ -69,7 +69,7 @@ static void __stdcall sTileLibraryRemoveCollision(uint32_t nY, uint32_t nX, D2Ti
     }
 
     uint8_t* pTileFlags = D2CMP::DUNGEON::Dungeon::TileGetTileFlags(pTileLibraryEntry);
-    int nGridXSize = pCollisionMap->sCoords.dwXSize;
+    int nGridXSize = pCollisionMap->tCoords.nSizeGameX;
     int nRowStart = (int)nX <= 0 ? 0 : nX;
     int nColStart = (int)nY <= 0 ? 0 : nY;
     int nRowEnd = nX + 5;
@@ -92,7 +92,7 @@ static void __stdcall sTileLibrarySetCollision(D2TileLibraryEntryStrc * pTileLib
     }
 
     uint8_t* pTileFlags = D2CMP::DUNGEON::Dungeon::TileGetTileFlags(pTileLibraryEntry);
-    int nGridXSize = pCollisionMap->sCoords.dwXSize;
+    int nGridXSize = pCollisionMap->tCoords.nSizeGameX;
     int nRowStart = nY <= 0 ? 0 : nY;
     int nColStart = nX <= 0 ? 0 : nX;
     int nRowEnd = nY + 5;
@@ -114,7 +114,7 @@ static void __stdcall sAddCollisionFlagToCoords(int32_t nY, int32_t nX, D2RoomCo
       return;
     }
 
-    int nGridXSize = pCollisionMap->sCoords.dwXSize;
+    int nGridXSize = pCollisionMap->tCoords.nSizeGameX;
     int nRowStart = nX <= 0 ? 0 : nX;
     int nRowEnd = nX + 5;
     int nColStart = nY <= 0 ? 0 : nY;
@@ -132,12 +132,12 @@ static void __stdcall sAddCollisionFlagToCoords(int32_t nY, int32_t nX, D2RoomCo
 // Stamps collision flags from a tile library array (pTileData, nTilesSize tiles) into pCollisionMap for tiles that fall inside the room bounds. Derives eCollisionFlags from per-tile nFlags bits (COLLIDE_ALTERNATE_FLOOR / BLOCK_PLAYER / WALL). bReplace selects between AddCollision and SetCollision (overwrite vs. OR). Called during room collision grid build.
 static void __stdcall sTileLibraryInitCollision(D2DrlgTileDataStrc * pTileData, int32_t nTilesSize, D2RoomCollisionGridStrc * pCollisionMap, D2RoomCollisionGridStrc * pCollisionMapCurrent, BOOL bReplace) {
     for (int nTile = 0; nTile < nTilesSize; nTile++) {
-      int nWorldX = pTileData[nTile].nPosX + pCollisionMapCurrent->sCoords.sTileRect.left;
-      int nWorldY = pTileData[nTile].nPosY + pCollisionMapCurrent->sCoords.sTileRect.top;
+      int nWorldX = pTileData[nTile].nPosX + pCollisionMapCurrent->tCoords.sTileRect.left;
+      int nWorldY = pTileData[nTile].nPosY + pCollisionMapCurrent->tCoords.sTileRect.top;
       Drlg::Transform::CoordsRoomToWorld(&nWorldX, &nWorldY);
       if (DUNGEON::Dungeon::AreSubtileCoordinatesInsideRoom((D2DrlgCoordsStrc*)pCollisionMap, nWorldX, nWorldY)) {
-        int nRelX = nWorldX - pCollisionMap->sCoords.dwXStart;
-        int nRelY = nWorldY - pCollisionMap->sCoords.dwYStart;
+        int nRelX = nWorldX - pCollisionMap->tCoords.nBackCornerGameX;
+        int nRelY = nWorldY - pCollisionMap->tCoords.nBackCornerGameY;
         if (bReplace) {
           sTileLibrarySetCollision(pTileData[nTile].pTileLibraryEntry, nRelX, nRelY, pCollisionMap);
         } else {
@@ -172,8 +172,8 @@ void __fastcall TileLibraryUpdateCollision(ROOM * pRoom, D2DrlgTileDataStrc * pT
       return;
     }
 
-    int32_t nWorldX = pCollision->sCoords.sTileRect.left + pTileData->nPosX;
-    int32_t nWorldY = pCollision->sCoords.sTileRect.top + pTileData->nPosY;
+    int32_t nWorldX = pCollision->tCoords.sTileRect.left + pTileData->nPosX;
+    int32_t nWorldY = pCollision->tCoords.sTileRect.top + pTileData->nPosY;
     Drlg::Transform::CoordsRoomToWorld(&nWorldX, &nWorldY);
     ROOM* pBetterRoom = DungeonFindRoomGame(pRoom, nWorldX, nWorldY);
     if (!pBetterRoom) {
@@ -185,8 +185,8 @@ void __fastcall TileLibraryUpdateCollision(ROOM * pRoom, D2DrlgTileDataStrc * pT
       return;
     }
 
-    uint32_t nY = nWorldX - pCollision->sCoords.dwXStart;
-    uint32_t nX = nWorldY - pCollision->sCoords.dwYStart;
+    uint32_t nY = nWorldX - pCollision->tCoords.nBackCornerGameX;
+    uint32_t nX = nWorldY - pCollision->tCoords.nBackCornerGameY;
     sTileLibraryRemoveCollision(nY, nX, pTileData->pTileLibraryEntry, pCollision);
     if (!pTileLibraryEntry) {
       return;
@@ -211,8 +211,8 @@ void __fastcall AllocRoomCollisionGrid(D2PoolManagerStrc * pMemPool, ROOM * pRoo
 
     ROOM* pRoomSaved = pRoom;
     DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    int nRoomCoordsCount = sRoomCoords.dwXSize * sRoomCoords.dwYSize;
-    D2RoomCollisionGridStrc* pCollisionMapNew = (D2RoomCollisionGridStrc*)D2_ALLOC_POOL_AT(pMemPool, (nRoomCoordsCount + offsetof(D2RoomCollisionGridStrc, aMap) / sizeof(eCollisionFlags) + sRoomCoords.dwYSize * 2) * sizeof(eCollisionFlags), ".\\COLLISN\\Collisn.cpp", 0x185);
+    int nRoomCoordsCount = sRoomCoords.nSizeGameX * sRoomCoords.nSizeGameY;
+    D2RoomCollisionGridStrc* pCollisionMapNew = (D2RoomCollisionGridStrc*)D2_ALLOC_POOL_AT(pMemPool, (nRoomCoordsCount + offsetof(D2RoomCollisionGridStrc, aMap) / sizeof(eCollisionFlags) + sRoomCoords.nSizeGameY * 2) * sizeof(eCollisionFlags), ".\\COLLISN\\Collisn.cpp", 0x185);
     ROOM* pRoomAdj = pRoomSaved;
     D2DrlgRoomCoordsStrc* pCoordsIter = &sRoomCoords;
     int* pCollisionMapWriter = (int*)pCollisionMapNew;
@@ -258,7 +258,7 @@ static eCollisionFlags __stdcall sCollisnCheckCellMaskRegArgs(ROOM * pRoom, int3
 
     D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom);
     if (pCollisionMap && pCollisionMap->pMapStart) {
-      return pCollisionMap->pMapStart[(nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart + nX] & (eCollisionFlags)eCollisionFlag;
+      return pCollisionMap->pMapStart[(nY - pCollisionMap->tCoords.nBackCornerGameY) * pCollisionMap->tCoords.nSizeGameX - pCollisionMap->tCoords.nBackCornerGameX + nX] & (eCollisionFlags)eCollisionFlag;
     }
 
     return COLLISION_INVALID;
@@ -276,7 +276,7 @@ static void __stdcall sRemoveCollisionVector1(ROOM * pRoom, int32_t nX, int32_t 
       return;
     }
 
-    eCollisionFlags* peCollisionCell = pCollisionMap->pMapStart + ((nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart) + nX;
+    eCollisionFlags* peCollisionCell = pCollisionMap->pMapStart + ((nY - pCollisionMap->tCoords.nBackCornerGameY) * pCollisionMap->tCoords.nSizeGameX - pCollisionMap->tCoords.nBackCornerGameX) + nX;
     *peCollisionCell &= ~eCollisionFlag;
 }
 
@@ -292,7 +292,7 @@ static void __stdcall sAddCollisionVector1(ROOM * pRoom, int32_t nX, int32_t nY,
       return;
     }
 
-    eCollisionFlags* peCollisionCell = pCollisionMap->pMapStart + ((nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart) + nX;
+    eCollisionFlags* peCollisionCell = pCollisionMap->pMapStart + ((nY - pCollisionMap->tCoords.nBackCornerGameY) * pCollisionMap->tCoords.nSizeGameX - pCollisionMap->tCoords.nBackCornerGameX) + nX;
     *peCollisionCell |= eCollisionFlag;
 }
 
@@ -303,7 +303,7 @@ static inline eCollisionFlags COLLISN_GetCellMaskInline(ROOM * pRoom, int32_t nX
     if (pBetterRoom) {
       D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom);
       if (pCollisionMap && pCollisionMap->pMapStart) {
-        return pCollisionMap->pMapStart[(nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart + nX] & eCollisionFlag;
+        return pCollisionMap->pMapStart[(nY - pCollisionMap->tCoords.nBackCornerGameY) * pCollisionMap->tCoords.nSizeGameX - pCollisionMap->tCoords.nBackCornerGameX + nX] & eCollisionFlag;
       }
     }
 
@@ -325,7 +325,7 @@ void __stdcall AddCollision(ROOM * pRoom, int32_t nX, int32_t nY, eCollisionFlag
       return;
     }
 
-    eCollisionFlags* peTargetCell = pCollisionMap->pMapStart + ((nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart) + nX;
+    eCollisionFlags* peTargetCell = pCollisionMap->pMapStart + ((nY - pCollisionMap->tCoords.nBackCornerGameY) * pCollisionMap->tCoords.nSizeGameX - pCollisionMap->tCoords.nBackCornerGameX) + nX;
     *peTargetCell |= eCollisionFlag;
 }
 
@@ -340,18 +340,18 @@ void __stdcall RemoveCollision(ROOM * pRoom, int32_t nX, int32_t nY, int32_t eCo
       return;
     }
 
-    eCollisionFlags* peTargetCell = pCollisionMap->pMapStart + ((nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart) + nX;
+    eCollisionFlags* peTargetCell = pCollisionMap->pMapStart + ((nY - pCollisionMap->tCoords.nBackCornerGameY) * pCollisionMap->tCoords.nSizeGameX - pCollisionMap->tCoords.nBackCornerGameX) + nX;
     *peTargetCell &= ~(uint16_t)eCollisionFlag;
 }
 
 // 1.14d mac: 00138f48
 static eCollisionFlags __stdcall sCheckCollisionBoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, eCollisionFlags eCollisionFlag) {
     eCollisionFlags eResult = COLBIT_NONE;
-    int nEndY = pBoundingBox->nTop - pCollisionMap->sCoords.dwYStart;
-    int nBeginY = pBoundingBox->nBottom - pCollisionMap->sCoords.dwYStart;
-    int nEndX = pBoundingBox->nRight - pCollisionMap->sCoords.dwXStart;
-    int nBeginX = pBoundingBox->nLeft - pCollisionMap->sCoords.dwXStart;
-    int nRowSkip = pCollisionMap->sCoords.dwXSize;
+    int nEndY = pBoundingBox->nTop - pCollisionMap->tCoords.nBackCornerGameY;
+    int nBeginY = pBoundingBox->nBottom - pCollisionMap->tCoords.nBackCornerGameY;
+    int nEndX = pBoundingBox->nRight - pCollisionMap->tCoords.nBackCornerGameX;
+    int nBeginX = pBoundingBox->nLeft - pCollisionMap->tCoords.nBackCornerGameX;
+    int nRowSkip = pCollisionMap->tCoords.nSizeGameX;
     eCollisionFlags* pCell = &pCollisionMap->pMapStart[nBeginX + nBeginY * nRowSkip];
     nRowSkip -= nEndX - nBeginX + 1;
 
@@ -368,11 +368,11 @@ static eCollisionFlags __stdcall sCheckCollisionBoundingBox(D2RoomCollisionGridS
 }
 
 static void __stdcall sRemoveCollisionBoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
-    int nEndY = pBoundingBox->nTop - pCollisionMap->sCoords.dwYStart;
-    int nBeginY = pBoundingBox->nBottom - pCollisionMap->sCoords.dwYStart;
-    int nEndX = pBoundingBox->nRight - pCollisionMap->sCoords.dwXStart;
-    int nBeginX = pBoundingBox->nLeft - pCollisionMap->sCoords.dwXStart;
-    int nRowSkip = pCollisionMap->sCoords.dwXSize;
+    int nEndY = pBoundingBox->nTop - pCollisionMap->tCoords.nBackCornerGameY;
+    int nBeginY = pBoundingBox->nBottom - pCollisionMap->tCoords.nBackCornerGameY;
+    int nEndX = pBoundingBox->nRight - pCollisionMap->tCoords.nBackCornerGameX;
+    int nBeginX = pBoundingBox->nLeft - pCollisionMap->tCoords.nBackCornerGameX;
+    int nRowSkip = pCollisionMap->tCoords.nSizeGameX;
     eCollisionFlags* pCell = &pCollisionMap->pMapStart[nBeginX + nBeginY * nRowSkip];
     nRowSkip -= nEndX - nBeginX + 1;
     uint16_t nInvMask = ~(uint16_t)eCollisionFlag;
@@ -388,11 +388,11 @@ static void __stdcall sRemoveCollisionBoundingBox(D2RoomCollisionGridStrc * pCol
 }
 
 static void __stdcall sAddCollisionBoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
-    int nEndY = pBoundingBox->nTop - pCollisionMap->sCoords.dwYStart;
-    int nBeginY = pBoundingBox->nBottom - pCollisionMap->sCoords.dwYStart;
-    int nEndX = pBoundingBox->nRight - pCollisionMap->sCoords.dwXStart;
-    int nBeginX = pBoundingBox->nLeft - pCollisionMap->sCoords.dwXStart;
-    int nRowSkip = pCollisionMap->sCoords.dwXSize;
+    int nEndY = pBoundingBox->nTop - pCollisionMap->tCoords.nBackCornerGameY;
+    int nBeginY = pBoundingBox->nBottom - pCollisionMap->tCoords.nBackCornerGameY;
+    int nEndX = pBoundingBox->nRight - pCollisionMap->tCoords.nBackCornerGameX;
+    int nBeginX = pBoundingBox->nLeft - pCollisionMap->tCoords.nBackCornerGameX;
+    int nRowSkip = pCollisionMap->tCoords.nSizeGameX;
     eCollisionFlags* pCell = &pCollisionMap->pMapStart[nBeginX + nBeginY * nRowSkip];
     nRowSkip -= nEndX - nBeginX + 1;
 
@@ -424,8 +424,8 @@ static int32_t __stdcall sBoundnigBoxAdaptBoundingBoxToGrid(ROOM * pRoom, D2Boun
     pBoundingBox[0].nLeft = pBoundingBoxes->nLeft;
     pBoundingBox[0].nRight = pBoundingBoxes->nRight;
 
-    if (pBoundingBoxes->nRight >= pCollisionMap->sCoords.dwXStart + pCollisionMap->sCoords.dwXSize) {
-      pBoundingBox[0].nRight = pCollisionMap->sCoords.dwXStart + pCollisionMap->sCoords.dwXSize - 1;
+    if (pBoundingBoxes->nRight >= pCollisionMap->tCoords.nBackCornerGameX + pCollisionMap->tCoords.nSizeGameX) {
+      pBoundingBox[0].nRight = pCollisionMap->tCoords.nBackCornerGameX + pCollisionMap->tCoords.nSizeGameX - 1;
       pBoundingBox[nBoxes].nLeft = pBoundingBox[0].nRight + 1;
       pBoundingBox[nBoxes].nRight = pBoundingBoxes->nRight;
       pBoundingBox[nBoxes].nBottom = pBoundingBox[0].nBottom;
@@ -433,8 +433,8 @@ static int32_t __stdcall sBoundnigBoxAdaptBoundingBoxToGrid(ROOM * pRoom, D2Boun
       nBoxes++;
     }
 
-    if (pBoundingBoxes->nTop >= pCollisionMap->sCoords.dwYStart + pCollisionMap->sCoords.dwYSize) {
-      pBoundingBox[0].nTop = pCollisionMap->sCoords.dwYStart + pCollisionMap->sCoords.dwYSize - 1;
+    if (pBoundingBoxes->nTop >= pCollisionMap->tCoords.nBackCornerGameY + pCollisionMap->tCoords.nSizeGameY) {
+      pBoundingBox[0].nTop = pCollisionMap->tCoords.nBackCornerGameY + pCollisionMap->tCoords.nSizeGameY - 1;
       pBoundingBox[nBoxes].nLeft = pBoundingBox[0].nLeft;
       pBoundingBox[nBoxes].nRight = pBoundingBox[0].nRight;
       pBoundingBox[nBoxes].nBottom = pBoundingBox[0].nTop + 1;
@@ -588,24 +588,24 @@ static eCollisionFlags __stdcall sCheckCollisionCross(ROOM * pRoom, int32_t nX, 
         eCollisionFlags* pMapStart = pCollisionGrid->pMapStart;
         if (pMapStart) {
           int nEdgeCase = 0;
-          if (pCollisionGrid->sCoords.dwXStart >= nX) {
+          if (pCollisionGrid->tCoords.nBackCornerGameX >= nX) {
             nEdgeCase = 1;
           }
 
-          if (pCollisionGrid->sCoords.dwYStart >= nY) {
+          if (pCollisionGrid->tCoords.nBackCornerGameY >= nY) {
             nEdgeCase += 2;
           }
 
-          if (pCollisionGrid->sCoords.dwXStart + pCollisionGrid->sCoords.dwXSize <= nX + 1) {
+          if (pCollisionGrid->tCoords.nBackCornerGameX + pCollisionGrid->tCoords.nSizeGameX <= nX + 1) {
             nEdgeCase += 4;
           }
 
-          if (pCollisionGrid->sCoords.dwYStart + pCollisionGrid->sCoords.dwYSize <= nY + 1) {
+          if (pCollisionGrid->tCoords.nBackCornerGameY + pCollisionGrid->tCoords.nSizeGameY <= nY + 1) {
             nEdgeCase += 8;
           }
 
-          int nStride = pCollisionGrid->sCoords.dwXSize;
-          eCollisionFlags* pCell = &pMapStart[(nY - pCollisionGrid->sCoords.dwYStart) * nStride - pCollisionGrid->sCoords.dwXStart + nX];
+          int nStride = pCollisionGrid->tCoords.nSizeGameX;
+          eCollisionFlags* pCell = &pMapStart[(nY - pCollisionGrid->tCoords.nBackCornerGameY) * nStride - pCollisionGrid->tCoords.nBackCornerGameX + nX];
           int nResult;
           switch (nEdgeCase) {
             case 0:
@@ -674,25 +674,25 @@ static int32_t __stdcall sCheckCollisionBlockPlayerCross(ROOM * pRoom, int32_t n
     }
 
     int nEdgeCase = 0;
-    if (pCollisionGrid->sCoords.dwXStart >= nX) {
+    if (pCollisionGrid->tCoords.nBackCornerGameX >= nX) {
       nEdgeCase = 1;
     }
 
-    if (pCollisionGrid->sCoords.dwYStart >= nY) {
+    if (pCollisionGrid->tCoords.nBackCornerGameY >= nY) {
       nEdgeCase += 2;
     }
 
-    if (pCollisionGrid->sCoords.dwXStart + pCollisionGrid->sCoords.dwXSize <= nX + 1) {
+    if (pCollisionGrid->tCoords.nBackCornerGameX + pCollisionGrid->tCoords.nSizeGameX <= nX + 1) {
       nEdgeCase += 4;
     }
 
-    if (pCollisionGrid->sCoords.dwYStart + pCollisionGrid->sCoords.dwYSize <= nY + 1) {
+    if (pCollisionGrid->tCoords.nBackCornerGameY + pCollisionGrid->tCoords.nSizeGameY <= nY + 1) {
       nEdgeCase += 8;
     }
 
-    int nStride = pCollisionGrid->sCoords.dwXSize;
+    int nStride = pCollisionGrid->tCoords.nSizeGameX;
     eCollisionFlags eCollisionMask = (eCollisionFlags)eCollisionFlag;
-    eCollisionFlags* pCell = &pCollisionGrid->pMapStart[(nY - pCollisionGrid->sCoords.dwYStart) * nStride - pCollisionGrid->sCoords.dwXStart + nX];
+    eCollisionFlags* pCell = &pCollisionGrid->pMapStart[(nY - pCollisionGrid->tCoords.nBackCornerGameY) * nStride - pCollisionGrid->tCoords.nBackCornerGameX + nX];
     int32_t nResult;
     switch (nEdgeCase) {
       case 0:
@@ -912,30 +912,30 @@ static void __stdcall sRemoveCollisionCross(ROOM * pRoom1, int32_t nX, int32_t n
     nCellX = nX - 1;
     pRoom = DungeonFindRoomGame(pRoom1, nCellX, nY);
     if (pRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
-      pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nCellX);
+      pCell = pGrid->pMapStart + ((nY - pGrid->tCoords.nBackCornerGameY) * pGrid->tCoords.nSizeGameX - pGrid->tCoords.nBackCornerGameX + nCellX);
       *pCell &= ~eCollisionFlag;
     }
     pRoom = DungeonFindRoomGame(pRoom1, nX, nY);
     if (pRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
-      pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
+      pCell = pGrid->pMapStart + ((nY - pGrid->tCoords.nBackCornerGameY) * pGrid->tCoords.nSizeGameX - pGrid->tCoords.nBackCornerGameX + nX);
       *pCell &= ~eCollisionFlag;
     }
     nCellX = nX + 1;
     pRoom = DungeonFindRoomGame(pRoom1, nCellX, nY);
     if (pRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
-      pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nCellX);
+      pCell = pGrid->pMapStart + ((nY - pGrid->tCoords.nBackCornerGameY) * pGrid->tCoords.nSizeGameX - pGrid->tCoords.nBackCornerGameX + nCellX);
       *pCell &= ~eCollisionFlag;
     }
     nCellY = nY - 1;
     pRoom = DungeonFindRoomGame(pRoom1, nX, nCellY);
     if (pRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
-      pCell = pGrid->pMapStart + ((nCellY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
+      pCell = pGrid->pMapStart + ((nCellY - pGrid->tCoords.nBackCornerGameY) * pGrid->tCoords.nSizeGameX - pGrid->tCoords.nBackCornerGameX + nX);
       *pCell &= ~eCollisionFlag;
     }
     nCellY = nY + 1;
     pRoom = DungeonFindRoomGame(pRoom1, nX, nCellY);
     if (pRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
-      pCell = pGrid->pMapStart + ((nCellY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
+      pCell = pGrid->pMapStart + ((nCellY - pGrid->tCoords.nBackCornerGameY) * pGrid->tCoords.nSizeGameX - pGrid->tCoords.nBackCornerGameX + nX);
       *pCell &= ~eCollisionFlag;
     }
 }
@@ -951,7 +951,7 @@ static void __stdcall sCollisnClearCellMask(ROOM * pRoom, int32_t nX, int32_t nY
       return;
     }
 
-    eCollisionFlags* peTargetCell = pCollisionGrid->pMapStart + ((nY - pCollisionGrid->sCoords.dwYStart) * pCollisionGrid->sCoords.dwXSize - pCollisionGrid->sCoords.dwXStart) + nX;
+    eCollisionFlags* peTargetCell = pCollisionGrid->pMapStart + ((nY - pCollisionGrid->tCoords.nBackCornerGameY) * pCollisionGrid->tCoords.nSizeGameX - pCollisionGrid->tCoords.nBackCornerGameX) + nX;
     *peTargetCell &= ~eCollisionFlag;
 }
 
@@ -986,30 +986,30 @@ static void __stdcall sAddCollisionCross(ROOM * pRoom, int32_t nX, int32_t nY, e
     nCellX = nX - 1;
     pBetterRoom = DungeonFindRoomGame(pRoom, nCellX, nY);
     if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
-      pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nCellX);
+      pCell = pGrid->pMapStart + ((nY - pGrid->tCoords.nBackCornerGameY) * pGrid->tCoords.nSizeGameX - pGrid->tCoords.nBackCornerGameX + nCellX);
       *pCell |= eCollisionFlag;
     }
     pBetterRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
-      pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
+      pCell = pGrid->pMapStart + ((nY - pGrid->tCoords.nBackCornerGameY) * pGrid->tCoords.nSizeGameX - pGrid->tCoords.nBackCornerGameX + nX);
       *pCell |= eCollisionFlag;
     }
     nCellX = nX + 1;
     pBetterRoom = DungeonFindRoomGame(pRoom, nCellX, nY);
     if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
-      pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nCellX);
+      pCell = pGrid->pMapStart + ((nY - pGrid->tCoords.nBackCornerGameY) * pGrid->tCoords.nSizeGameX - pGrid->tCoords.nBackCornerGameX + nCellX);
       *pCell |= eCollisionFlag;
     }
     nCellY = nY - 1;
     pBetterRoom = DungeonFindRoomGame(pRoom, nX, nCellY);
     if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
-      pCell = pGrid->pMapStart + ((nCellY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
+      pCell = pGrid->pMapStart + ((nCellY - pGrid->tCoords.nBackCornerGameY) * pGrid->tCoords.nSizeGameX - pGrid->tCoords.nBackCornerGameX + nX);
       *pCell |= eCollisionFlag;
     }
     nCellY = nY + 1;
     pBetterRoom = DungeonFindRoomGame(pRoom, nX, nCellY);
     if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
-      pCell = pGrid->pMapStart + ((nCellY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
+      pCell = pGrid->pMapStart + ((nCellY - pGrid->tCoords.nBackCornerGameY) * pGrid->tCoords.nSizeGameX - pGrid->tCoords.nBackCornerGameX + nX);
       *pCell |= eCollisionFlag;
     }
 }
@@ -1025,7 +1025,7 @@ static void __stdcall sCollisnSetCellMask(ROOM * pRoom, int32_t nX, int32_t nY, 
       return;
     }
 
-    eCollisionFlags* peTargetCell = pCollisionGrid->pMapStart + ((nY - pCollisionGrid->sCoords.dwYStart) * pCollisionGrid->sCoords.dwXSize - pCollisionGrid->sCoords.dwXStart) + nX;
+    eCollisionFlags* peTargetCell = pCollisionGrid->pMapStart + ((nY - pCollisionGrid->tCoords.nBackCornerGameY) * pCollisionGrid->tCoords.nSizeGameX - pCollisionGrid->tCoords.nBackCornerGameX) + nX;
     *peTargetCell |= eCollisionFlag;
 }
 
@@ -1150,10 +1150,10 @@ ROOM * __stdcall GetFreeCoordinates(ROOM * pRoom, POINT * pPoint, POINT * pField
 BOOL __stdcall TestCollision(ROOM * pRoom, POINT * nIterY, POINT * pPoint2, int32_t eCollisionFlag) {
     // Room bounds of pRoom, reloaded each time the line crosses into another room.
 #define TESTCOLLISION_LOAD_ROOM()                          \
-    nRoomXStart = pRoom->sCoords.dwXStart;                 \
-    nRoomYStart = pRoom->sCoords.dwYStart;                 \
-    nRoomXEnd = nRoomXStart + pRoom->sCoords.dwXSize;      \
-    nRoomYEnd = nRoomYStart + pRoom->sCoords.dwYSize;
+    nRoomXStart = pRoom->tCoords.nBackCornerGameX;                 \
+    nRoomYStart = pRoom->tCoords.nBackCornerGameY;                 \
+    nRoomXEnd = nRoomXStart + pRoom->tCoords.nSizeGameX;      \
+    nRoomYEnd = nRoomYStart + pRoom->tCoords.nSizeGameY;
 #define TESTCOLLISION_IN_ROOM() (nX >= nRoomXStart && nX < nRoomXEnd && nY >= nRoomYStart && nY < nRoomYEnd)
 #define TESTCOLLISION_NEXT_ROOM()                                \
     pRoom = DungeonFindRoomGame(pRoom, nX, nY);        \
@@ -1200,7 +1200,7 @@ BOOL __stdcall TestCollision(ROOM * pRoom, POINT * nIterY, POINT * pPoint2, int3
     if (nDeltaX == 0) {
       if (nDeltaY == 0) {
         D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
-        if (eCollisionFlag & pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize]) {
+        if (eCollisionFlag & pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->tCoords.nSizeGameX]) {
           goto blocked;
         }
 
@@ -1224,8 +1224,8 @@ BOOL __stdcall TestCollision(ROOM * pRoom, POINT * nIterY, POINT * pPoint2, int3
         }
 
         D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
-        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
-        const int nStride = pRoom->sCoords.dwXSize * nDirY;
+        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->tCoords.nSizeGameX];
+        const int nStride = pRoom->tCoords.nSizeGameX * nDirY;
         eCollisionFlags* pCellEnd = pCell + nStride * nDeltaY;
         while (pCell != pCellEnd) {
           if (*pCell & eCollisionFlag) {
@@ -1263,7 +1263,7 @@ BOOL __stdcall TestCollision(ROOM * pRoom, POINT * nIterY, POINT * pPoint2, int3
         }
 
         D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
-        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
+        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->tCoords.nSizeGameX];
         eCollisionFlags* pCellEnd = pCell + nDirX * nDeltaX;
         while (pCell != pCellEnd) {
           if (*pCell & eCollisionFlag) {
@@ -1295,8 +1295,8 @@ BOOL __stdcall TestCollision(ROOM * pRoom, POINT * nIterY, POINT * pPoint2, int3
         }
 
         D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
-        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
-        const int nStride = pRoom->sCoords.dwXSize * nDirY;
+        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->tCoords.nSizeGameX];
+        const int nStride = pRoom->tCoords.nSizeGameX * nDirY;
         while (true) {
           if (*pCell & eCollisionFlag) {
             goto blocked;
@@ -1338,8 +1338,8 @@ BOOL __stdcall TestCollision(ROOM * pRoom, POINT * nIterY, POINT * pPoint2, int3
         }
 
         D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
-        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
-        const int nStride = pRoom->sCoords.dwXSize * nDirY;
+        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->tCoords.nSizeGameX];
+        const int nStride = pRoom->tCoords.nSizeGameX * nDirY;
         while (true) {
           if (*pCell & eCollisionFlag) {
             goto blocked;
@@ -1416,7 +1416,7 @@ void __fastcall FindFreeCoordSpiral(ROOM * pRoom, POINT * pPoint, int32_t nUnitS
       for (int nOffsetY = -nRadius; nOffsetY < nRadius; nOffsetY += 2) {
         ROOM* pRowRoom = pRoom;
         pPoint->y = nOffsetY + tCenter.y;
-        if (pPoint->y < sRoomCoords.dwYStart || pPoint->y >= sRoomCoords.dwYStart + sRoomCoords.dwYSize) {
+        if (pPoint->y < sRoomCoords.nBackCornerGameY || pPoint->y >= sRoomCoords.nBackCornerGameY + sRoomCoords.nSizeGameY) {
           pRowRoom = DungeonFindRoomGame(pRoom, pPoint->x, pPoint->y);
         }
 
@@ -1425,7 +1425,7 @@ void __fastcall FindFreeCoordSpiral(ROOM * pRoom, POINT * pPoint, int32_t nUnitS
             ROOM* pTestRoom = pRowRoom;
             DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRowRoom, &sRoomCoords);
             pPoint->x = nOffsetX + tCenter.x;
-            if (pPoint->x < sRoomCoords.dwXStart || pPoint->x >= sRoomCoords.dwXStart + sRoomCoords.dwXSize) {
+            if (pPoint->x < sRoomCoords.nBackCornerGameX || pPoint->x >= sRoomCoords.nBackCornerGameX + sRoomCoords.nSizeGameX) {
               pTestRoom = DungeonFindRoomGame(pRowRoom, pPoint->x, pPoint->y);
             }
 

@@ -29,8 +29,8 @@ struct TestRoom {
 TestRoom * NewRoom(int nSize) {
     TestRoom * t = (TestRoom *)calloc(1, sizeof(TestRoom));
     t->room.pDrlgAct = &t->act;
-    t->room.sCoords.dwXSize = nSize;
-    t->room.sCoords.dwYSize = nSize;
+    t->room.tCoords.nSizeGameX = nSize;
+    t->room.tCoords.nSizeGameY = nSize;
     return t;
 }
 

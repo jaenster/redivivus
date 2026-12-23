@@ -1010,12 +1010,12 @@ uint32_t __fastcall CheckTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_
 static uint32_t sRoomIsPointInRadius(ROOM * pRoom, int32_t nX, int32_t nY, int32_t nRadius) {
     D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-    if (nX + nRadius >= roomCoords.dwXStart) {
-      return nY + nRadius >= roomCoords.dwYStart || nY - nRadius <= roomCoords.dwYSize + roomCoords.dwYStart;
+    if (nX + nRadius >= roomCoords.nBackCornerGameX) {
+      return nY + nRadius >= roomCoords.nBackCornerGameY || nY - nRadius <= roomCoords.nSizeGameY + roomCoords.nBackCornerGameY;
     }
 
-    if (nX - nRadius <= roomCoords.dwXSize + roomCoords.dwXStart) {
-      return nY + nRadius >= roomCoords.dwYStart || nY - nRadius <= roomCoords.dwYSize + roomCoords.dwYStart;
+    if (nX - nRadius <= roomCoords.nSizeGameX + roomCoords.nBackCornerGameX) {
+      return nY + nRadius >= roomCoords.nBackCornerGameY || nY - nRadius <= roomCoords.nSizeGameY + roomCoords.nBackCornerGameY;
     }
 
     return 0;
