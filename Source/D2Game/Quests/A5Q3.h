@@ -70,7 +70,7 @@ void __fastcall SendQuestStatePacket(struct D2UnitStrc * pUnit);
 // If it still has an AI sub, clears it (SendQuestStatePacket cb). Otherwise forces Dead skill + lifecycle transition
 // (kills it) and marks pA5Q3->bFrozenAnyaDespawned=1. Used when reward is granted to despawn the captive Anya monster.
 BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-// SequenceFilter (PrisonOfIce): the quest's fpSequenceFilter. While quest active and stateFlag<5, bootstraps
+// SequenceFilter (PrisonOfIce): the quest's pSequence. While quest active and stateFlag<5, bootstraps
 // stateFlag 0->1. Once past that, chains to the next quest's sequence filter (nSequenceQuestId) so dependent quests
 // (Betrayal of Harrogath) get re-evaluated. Halts on IsBadCodePtr of the chained fn ptr.
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
@@ -135,7 +135,7 @@ void __fastcall CheckPlayerHasScrollOfResistance(::SGAMEDATA * pGame, struct D2U
 bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
 // InitData (PrisonOfIce constructor): allocates the 0x114-byte A5Q3 quest-specific block and wires the quest:
 // nQuestIdReal=QUEST_PrisonOfIce, state handlers (00/02/03/0a/0b/0d/0e), NPC gossip table (Malah 0x201 str 0x4e94),
-// fpStatusFilter/fpActiveFilter/fpSequenceFilter, nInitNo=5, nSequenceQuestId chain. Zeros Anya state fields.
+// fpStatusFilter/fpActiveFilter/pSequence, nInitNo=5, nSequenceQuestId chain. Zeros Anya state fields.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 // SpawnFrozenAnya (PrisonOfIce): creates the frozen-Anya OBJECT (classId 0x22e) at the unit's coords once, marking it

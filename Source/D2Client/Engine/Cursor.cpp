@@ -103,7 +103,7 @@ static D2CursorDataStrc CursorData[7] = {
         /* .szCursorname = */ gszCursorNameBuySell
     }
 }; D2_STATIC_GUARD(CursorData, "CursorData");
-static int gnCursorDataCount = 0x7; D2_STATIC_GUARD(gnCursorDataCount, "gnCursorDataCount");
+static int nCursorTableSize = 0x7; D2_STATIC_GUARD(nCursorTableSize, "nCursorTableSize");
 // The cursor table walk steps 7 dwords per D2CursorDataStrc from its szCursorname, which sits at +24; the
 // record holds two pointers on x64.
 #if D2_ARCH_X86
@@ -132,10 +132,10 @@ int ItemTypeOnHand = 0; D2_GLOBAL_GUARD(ItemTypeOnHand, "D2Client::Cursor::ItemT
 
 namespace D2Client::Cursor {
 
-// Returns CursorData[nCursor].bAnimated. Halts (Cursor.cpp line 132, assert NUM_CURSORS == nCursorTableSize) unless gnCursorDataCount is 7, and (line 133) when nCursor >= 7.
+// Returns CursorData[nCursor].bAnimated. Halts (Cursor.cpp line 132, assert NUM_CURSORS == nCursorTableSize) unless nCursorTableSize is 7, and (line 133) when nCursor >= 7.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static inline BOOL __stdcall IsAnimated(int nCursor) {
-    if (gnCursorDataCount != 7) {
+    if (nCursorTableSize != 7) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
     }
@@ -148,7 +148,7 @@ static inline BOOL __stdcall IsAnimated(int nCursor) {
 }
 
 static int sUIGetCursorFrameOffset(int32_t nCursorIndex) {
-    if (gnCursorDataCount != 7) {
+    if (nCursorTableSize != NUM_CURSORS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
     }
@@ -161,7 +161,7 @@ static int sUIGetCursorFrameOffset(int32_t nCursorIndex) {
 }
 
 static int32_t sUIGetCursorMaxFrames(int32_t nCursorIndex) {
-    if (gnCursorDataCount != 7) {
+    if (nCursorTableSize != NUM_CURSORS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a);
       exit(-1);
     }

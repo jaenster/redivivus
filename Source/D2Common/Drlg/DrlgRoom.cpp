@@ -1204,7 +1204,7 @@ void __fastcall FreeDrlgRoomEx2(D2RoomExStrc * pRoomEx) {
 
 // Links a RoomEx across levels using the vis arrays. For srcVisSlot (0..7), computes dst level id and ensures dst level is initialized. If a warp destination exists, align by matching the Nth occurrence of dst in src vis array with the Nth occurrence of src in dst vis array, then link via sLinkNearRoomByDirection. Fallback: scan dst vis array for src and link first match.
 static void __stdcall LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx, uint8_t srcVisSlot) {
-    if (!pRoomEx || srcVisSlot >= 8) {
+    if (!pRoomEx || srcVisSlot >= LEVEL_VIS_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x350);
       exit(-1);
     }

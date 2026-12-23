@@ -286,7 +286,7 @@ struct D2ItemWeaponClassCodeStrc {
 #define D2_DEFINED_D2MagicAffixTableStrc
 struct D2MagicAffixTableStrc {
     /* 0x00 */ int nSize; // total row count across all three sub-tables
-    /* 0x04 */ struct D2MagicAffixTxt * pTable; // base of the 0x90-byte row array
+    /* 0x04 */ struct D2MagicAffixTxt * ptItemMods; // base of the 0x90-byte row array
     /* 0x08 */ struct D2MagicAffixTxt * pSuffixStart; // magicsuffix rows; the suffix range runs from here to pPrefixStart
     /* 0x0C */ struct D2MagicAffixTxt * pPrefixStart; // magicprefix rows; the prefix range runs from here to pAutoMagicStart
     /* 0x10 */ struct D2MagicAffixTxt * pAutoMagicStart; // automagic rows; that range runs from here to pTable + nSize*0x90

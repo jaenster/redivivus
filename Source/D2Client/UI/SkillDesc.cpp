@@ -346,7 +346,7 @@ int32_t __stdcall GetAuraBonusDamage() {
             nStateCount = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
             if (nStateCount > 0 && pSkillsTxt->prgdam == '\x01') {
               nAuraStat = pSkillsTxt->aurastat[0];
-              if (nAuraStat >= 0 && (int)nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              if (nAuraStat >= 0 && (int)nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
                 nAuraDmgVal = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, (int)nAuraStat, 0);
                 if (nAuraDmgVal > 0) {
                   nAuraStatValue = D2Common::Skills::GetSkillRange(eSkill, nStateCount);
@@ -376,7 +376,7 @@ int __stdcall AccumulateAuraBonusDmg(D2UnitStrc * pUnit, int * pnMinDmgAcc, int 
               int nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
               if (nSkillLevel > 0) {
                 short int nAuraStat = pSkillsTxt->aurastat[0];
-                if (nAuraStat >= 0 && nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+                if (nAuraStat >= 0 && nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
                   int nAuraStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, nAuraStat, 0);
                   if (nAuraStatValue > 0) {
                     D2SkillDescTxt* pSkillDesc = D2Common::Skills::GetSkillDescription(eSkill);

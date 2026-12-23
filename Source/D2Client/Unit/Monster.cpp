@@ -609,7 +609,7 @@ void __fastcall InitMonsterUnit(D2UnitStrc * pUnit, ROOM * pRoom, int32_t nOverr
     }
 
     const int nDifficulty = GAME::Game::GetDificulity();
-    if (nDifficulty >= 3) {
+    if (nDifficulty >= NUM_DIFFICULTY_LEVELS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f0);
       exit(-1);
     }

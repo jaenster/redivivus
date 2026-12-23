@@ -2064,7 +2064,7 @@ static D2_FORCEINLINE void InitQuestDataInline(D2QuestDataStrc * pQuestData, ::S
     pQuestData->sQuestGUID.nPlayerCount = 0;
 }
 
-// Builds the game's quest-state object graph at game creation. Allocates one 0xF8-byte D2QuestDataStrc per entry in aQuestInitDataExtended (the real act quests) and per entry in QuestInitDataSimple (sub-quests/QUESTINT_SimpleQuest1+), linking them into a singly-linked list via pPrev, stamping nAct/nQuestNoInternal/pGame and calling each entry's fpQuestInit/fpQuestData callback (validated with IsBadCodePtr). Then allocates the 0x24-byte D2QuestControlStrc head (pQuestData=list, fresh seed derived from the game seed with nSeedHigh=0x29A, a quest-flag BitBuffer) and stores it in pGame->pQuestControl. Halts via ERROR_UnrecoverableInternalError on a bad callback pointer.
+// Builds the game's quest-state object graph at game creation. Allocates one 0xF8-byte D2QuestDataStrc per entry in sgQuestIntro (the real act quests) and per entry in QuestInitDataSimple (sub-quests/QUESTINT_SimpleQuest1+), linking them into a singly-linked list via pPrev, stamping nAct/nQuestNoInternal/pGame and calling each entry's pQuestInit/fpQuestData callback (validated with IsBadCodePtr). Then allocates the 0x24-byte D2QuestControlStrc head (pQuestData=list, fresh seed derived from the game seed with nSeedHigh=0x29A, a quest-flag BitBuffer) and stores it in pGame->pQuestControl. Halts via ERROR_UnrecoverableInternalError on a bad callback pointer.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00213579
 void __fastcall AllocQuestControl(::SGAMEDATA * pGame) {
@@ -2094,16 +2094,16 @@ void __fastcall AllocQuestControl(::SGAMEDATA * pGame) {
     int nIndex;
     for (nIndex = 0; nIndex < nQuestDataExtendedSize; ++nIndex) {
       pQuestData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataStrc, ".\\QUESTS\\QUESTS.CPP", 0x195);
-      InitQuestDataInline(pQuestData, pGame, aQuestInitDataExtended[nIndex].nQuestNoInternal, aQuestInitDataExtended[nIndex].nAct);
+      InitQuestDataInline(pQuestData, pGame, sgQuestIntro[nIndex].nQuestNoInternal, sgQuestIntro[nIndex].nAct);
       pQuestData->pPrev = pQuestDataPrev;
       pQuestDataPrev = pQuestData;
-      if (aQuestInitDataExtended[nIndex].fpQuestInit) {
-        if (IsBadCodePtr((FARPROC)aQuestInitDataExtended[nIndex].fpQuestInit)) {
+      if (sgQuestIntro[nIndex].pQuestInit) {
+        if (IsBadCodePtr((FARPROC)sgQuestIntro[nIndex].pQuestInit)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b);
           exit(-1);
         }
 
-        aQuestInitDataExtended[nIndex].fpQuestInit(pQuestData);
+        sgQuestIntro[nIndex].pQuestInit(pQuestData);
       }
     }
 
@@ -2261,7 +2261,7 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
     GAME::SCmd::SendPlayerQuestLog(pClientData, &sPacket52.byMsgId52);
 }
 
-// Server-side quest initialization run when a player joins/enters the game. On first call (bPickedSet==0) it picks the quest set: for fresh games (nExperienceFrame==0) handles reconnect carry-over of completed quests (gbQuestReconnectMode), fires each quest's join-init handler (state-fn index 0xD), then runs the act-quest sequence filters (Den of Evil, Radament, Golden Bird, Fallen Angel, Siege/Haggorath) via fpSequenceFilter. On subsequent calls fires handler index 0xE. Always sends the client its quest UI state: 0x5E (quest availability per extended quest's bIsNotIntroduction), 0x28 (PlayerQuestInfo from the difficulty's quest record), 0x29 (quest-log prep), and 0x89 (unique events) if Den-of-Evil QuestDataBool is set. Halts via ERROR_UnrecoverableInternalError on bad handler pointers.
+// Server-side quest initialization run when a player joins/enters the game. On first call (bPickedSet==0) it picks the quest set: for fresh games (nExperienceFrame==0) handles reconnect carry-over of completed quests (gbQuestReconnectMode), fires each quest's join-init handler (state-fn index 0xD), then runs the act-quest sequence filters (Den of Evil, Radament, Golden Bird, Fallen Angel, Siege/Haggorath) via pSequence. On subsequent calls fires handler index 0xE. Always sends the client its quest UI state: 0x5E (quest availability per extended quest's bIsNotIntroduction), 0x28 (PlayerQuestInfo from the difficulty's quest record), 0x29 (quest-log prep), and 0x89 (unique events) if Den-of-Evil QuestDataBool is set. Halts via ERROR_UnrecoverableInternalError on bad handler pointers.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00214836
 void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nExperienceFrame) {
@@ -2274,7 +2274,7 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
       if (!nExperienceFrame) {
         if (gbQuestReconnectMode) {
           for (int i = 0; i < nQuestDataExtendedSize; ++i) {
-            D2QuestInitDataExtended* pQuestInit = &aQuestInitDataExtended[i];
+            D2QuestInitDataExtended* pQuestInit = &sgQuestIntro[i];
             if (pQuestInit->nAct >= 5) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x637);
               exit(-1);
@@ -2285,7 +2285,7 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
                     || D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestInit->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame))) {
               sResetQuestDataForReconnect(pGame, pQuestInit->nQuestNoInternal);
               ++anActQuestCount[pQuestInit->nAct];
-              D2Common::QuestRecord::SetQuestState(pQuestControl->pQuestFlags, aQuestInitDataExtended[i].nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+              D2Common::QuestRecord::SetQuestState(pQuestControl->pQuestFlags, sgQuestIntro[i].nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
             }
           }
         }
@@ -2307,40 +2307,40 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
       }
 
       D2QuestDataStrc* pDenOfEvil = GetQuestDataInline(pGame, QUESTINT_DenOfEvil);
-      if (IsBadCodePtr((FARPROC)pDenOfEvil->fpSequenceFilter)) {
+      if (IsBadCodePtr((FARPROC)pDenOfEvil->pSequence)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64d);
         exit(-1);
       }
 
-      pDenOfEvil->fpSequenceFilter(pDenOfEvil);
+      pDenOfEvil->pSequence(pDenOfEvil);
       D2QuestDataStrc* pRadamentsLair = GetQuestDataInline(pGame, QUESTINT_RadamentsLair);
-      if (IsBadCodePtr((FARPROC)pRadamentsLair->fpSequenceFilter)) {
+      if (IsBadCodePtr((FARPROC)pRadamentsLair->pSequence)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x650);
         exit(-1);
       }
 
-      pRadamentsLair->fpSequenceFilter(pRadamentsLair);
+      pRadamentsLair->pSequence(pRadamentsLair);
       D2QuestDataStrc* pGoldenBird = GetQuestDataInline(pGame, QUESTINT_TheGoldenBird);
-      if (IsBadCodePtr((FARPROC)pGoldenBird->fpSequenceFilter)) {
+      if (IsBadCodePtr((FARPROC)pGoldenBird->pSequence)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x653);
         exit(-1);
       }
 
-      pGoldenBird->fpSequenceFilter(pGoldenBird);
+      pGoldenBird->pSequence(pGoldenBird);
       D2QuestDataStrc* pFallenAngel = GetQuestDataInline(pGame, QUESTINT_TheFallenAngel);
-      if (IsBadCodePtr((FARPROC)pFallenAngel->fpSequenceFilter)) {
+      if (IsBadCodePtr((FARPROC)pFallenAngel->pSequence)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x656);
         exit(-1);
       }
 
-      pFallenAngel->fpSequenceFilter(pFallenAngel);
+      pFallenAngel->pSequence(pFallenAngel);
       D2QuestDataStrc* pSiege = GetQuestDataInline(pGame, QUESTINT_SiegeOnHaggorath);
-      if (IsBadCodePtr((FARPROC)pSiege->fpSequenceFilter)) {
+      if (IsBadCodePtr((FARPROC)pSiege->pSequence)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65a);
         exit(-1);
       }
 
-      pSiege->fpSequenceFilter(pSiege);
+      pSiege->pSequence(pSiege);
     } else {
       for (D2QuestDataStrc* pQuestData = pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
         if (pQuestData->sStateFunctions.fpQuestStateHandler[14]) {
@@ -2361,7 +2361,7 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
     D2SCmdQuestPicksStrc sPacket0x5E;
     sPacket0x5E.nPacketId = 0x5e;
     for (int i = 0; i < nQuestDataExtendedSize; ++i) {
-      D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, aQuestInitDataExtended[i].nQuestNoInternal);
+      D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, sgQuestIntro[i].nQuestNoInternal);
       if (!pQuestData) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67c);
         exit(-1);
@@ -2689,9 +2689,9 @@ namespace D2Game::Quests::QUESTS {
 
 // Initialized data
 
-D2QuestInitDataExtended aQuestInitDataExtended[37] = {
+D2QuestInitDataExtended sgQuestIntro[37] = {
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q0::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A1Q0::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2701,7 +2701,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SpokeToWarriv
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q1::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A1Q1::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2711,7 +2711,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_DenOfEvil
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q2::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A1Q2::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2721,7 +2721,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SistersBurialGrounds
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q3::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A1Q3::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2731,7 +2731,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_ToolsOfTheTrade
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q4::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A1Q4::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2741,7 +2741,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheSearchForCain
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q5::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A1Q5::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2751,7 +2751,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_ForgottenTower
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q6::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A1Q6::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2761,7 +2761,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SistersToTheSlaughter
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q7::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A1Q7::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2771,7 +2771,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_Respec
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q0::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A2Q0::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2781,7 +2781,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SpokeToJerhyn
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q1::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A2Q1::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2791,7 +2791,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_RadamentsLair
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q2::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A2Q2::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2801,7 +2801,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheHoradricStaff
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q3::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A2Q3::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2811,7 +2811,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheTaintedSun
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2821,7 +2821,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheArcaneSanctuary
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q5::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A2Q5::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2831,7 +2831,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheSummoner
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q6::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A2Q6::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2841,7 +2841,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheSevenTombs
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q7::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A2Q7::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2851,7 +2851,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_Act2Guard4Gossip
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q8::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A2Q8::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2861,7 +2861,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_Act2Guard5Gossip
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q0::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A3Q0::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2871,7 +2871,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SpokeToHratli
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q1::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A3Q1::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2881,7 +2881,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_LamEsensTome
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q2::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A3Q2::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2891,7 +2891,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_KhalimsWill
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q3::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A3Q3::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2901,7 +2901,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_BladeOfTheOldReligion
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q4::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A3Q4::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2911,7 +2911,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheGoldenBird
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q5::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A3Q5::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2921,7 +2921,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheBlackenedTemple
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q6::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A3Q6::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2931,7 +2931,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheGuardian
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q7::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A3Q7::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2941,7 +2941,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_UnknownDuplicate1
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q0::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A4Q0::InitData,
         /* .nAct = */ 0x3,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2951,7 +2951,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SpokeToTyrael
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q1::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A4Q1::InitData,
         /* .nAct = */ 0x3,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -2961,7 +2961,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheFallenAngel
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q2::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A4Q2::InitData,
         /* .nAct = */ 0x3,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -2971,7 +2971,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TerrorsEnd
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q3::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A4Q3::InitData,
         /* .nAct = */ 0x3,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -2981,7 +2981,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_HellsForge
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q7::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A1Q7::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2991,7 +2991,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_UnknownDuplicate2
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q4::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A4Q4::InitData,
         /* .nAct = */ 0x3,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -3001,7 +3001,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SpokeToMalachai
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q1::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A5Q1::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -3011,7 +3011,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SiegeOnHaggorath
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q2::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A5Q2::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -3021,7 +3021,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_RescueOnMountArreat
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q3::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A5Q3::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -3031,7 +3031,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_PrisonOfIce
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q4::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A5Q4::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -3041,7 +3041,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_BetrayalOfHaggorath
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q5::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A5Q5::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -3051,7 +3051,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_RiteOfPassage
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q6::InitData,
+        /* .pQuestInit = */ &D2Game::Quests::QUESTS::A5Q6::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -3060,6 +3060,6 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestNoInternal = */ QUESTINT_EveOfDestruction,
         /* .nQuestIdReal = */ QUEST_EveOfDestruction
     }
-}; D2_GLOBAL_GUARD(aQuestInitDataExtended, "D2Game::Quests::QUESTS::aQuestInitDataExtended");
+}; D2_GLOBAL_GUARD(sgQuestIntro, "D2Game::Quests::QUESTS::sgQuestIntro");
 
 } // namespace D2Game::Quests::QUESTS

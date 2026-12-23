@@ -692,7 +692,7 @@ uint32_t __fastcall GetQuestSpecificFlag(D2QuestDataStrc * pQuestData) {
     return 1;
 }
 
-// A1Q6 fpSequenceFilter: if stateFlag==0 and quest is live (bIsNotIntroduction), schedules QuestUpdate on a 0x14-tick timer to introduce the quest. No quest-record access.
+// A1Q6 pSequence: if stateFlag==0 and quest is live (bIsNotIntroduction), schedules QuestUpdate on a 0x14-tick timer to introduce the quest. No quest-record access.
 // 1.14d mac: 0022026e
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
@@ -741,7 +741,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     pQuestData->nStateFlagPrev = 1;
 }
 
-// A1Q6 quest constructor (nInitNo 4). Zeroes the state-handler table then installs callbacks: slot0=Callback_00(gossip), 2=Callback_02(accept), 3=Callback_03(area), 8=Callback_08(Andariel death), 0xb=Callback_11(NPC gossip dispatch), 0xd=Callback_13(load). Sets fpSequenceFilter=SequenceFilter, fpActiveFilter=ActiveFilter, nQuestIdReal=SistersToTheSlaughter, nSequenceQuestId=PrisonOfIce, allocates 0x198-byte A1Q6 specific data and zeroes its GUID lists/flags. No quest-record state transitions.
+// A1Q6 quest constructor (nInitNo 4). Zeroes the state-handler table then installs callbacks: slot0=Callback_00(gossip), 2=Callback_02(accept), 3=Callback_03(area), 8=Callback_08(Andariel death), 0xb=Callback_11(NPC gossip dispatch), 0xd=Callback_13(load). Sets pSequence=SequenceFilter, fpActiveFilter=ActiveFilter, nQuestIdReal=SistersToTheSlaughter, nSequenceQuestId=PrisonOfIce, allocates 0x198-byte A1Q6 specific data and zeroes its GUID lists/flags. No quest-record state transitions.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q6.cpp
 // 1.14d mac: 0021f603
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -753,7 +753,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nQuestIdReal = QUEST_SistersToTheSlaughter;
     pQuestData->pNpcMessages = A1Q6::aNpcGossipData;
     pQuestData->bIsActive = '\x01';

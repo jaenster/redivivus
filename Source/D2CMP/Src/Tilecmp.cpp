@@ -580,7 +580,7 @@ static uint32_t __stdcall sExportCacheToBuffer(D2TileCmpTileSetListStrc * pTileS
         exit(-1);
       } else {
         memset(pExportHeader, 0, sizeof(*pExportHeader));
-        pExportHeader->nVersion = 7;
+        pExportHeader->dwVersion = 7;
         if (pTileSetList->dwFlags) {
           pExportHeader->dwFlags = 1;
         }
@@ -788,7 +788,7 @@ static inline int RelocateBlockPixelData(D2TileLibraryEntryStrc * pTile, uint8_t
 }
 
 void __stdcall FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHdr, D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText) {
-    if (pTileCmpHdr->nVersion != 7) {
+    if (pTileCmpHdr->dwVersion != TILEPROJECT_VERSION) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x348);
       exit(-1);
     }
@@ -852,7 +852,7 @@ static D2TileLibraryHeaderStrc * TILECMP_WidenTileLibrary(D2TileLibraryHeaderStr
 
 #endif
 void __stdcall FixupMinimalPointers(D2TileLibraryHeaderStrc * pTileCmpHdr, D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText) {
-    if (pTileCmpHdr->nVersion != 7) {
+    if (pTileCmpHdr->dwVersion != TILEPROJECT_VERSION) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37f);
       exit(-1);
     }

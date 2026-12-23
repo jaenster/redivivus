@@ -441,12 +441,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       SetStateFlag(pQuestData, 7, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x1ce);
     }
 
-    if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
+    if (IsBadCodePtr((FARPROC)pQuestData->pSequence)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d1);
       exit(-1);
     }
 
-    pQuestData->fpSequenceFilter(pQuestData);
+    pQuestData->pSequence(pQuestData);
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
     D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04);
     AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
@@ -459,7 +459,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
     ::D2Game::Quests::QUESTS::SetRewardAndFinishFlags(pQuestData, pQuestArgs);
 }
 
-// SequenceFilter (BLACKENED TEMPLE) — fpSequenceFilter chained to the next quest in the sequence (nSequenceQuestId = QUEST_TheGoldenBird). Only fires once this quest reaches nStateFlag 7 (fully complete) and is past intro; then looks up the sequenced quest's data and invokes its own sequence filter. No quest-record state calls.
+// SequenceFilter (BLACKENED TEMPLE) — pSequence chained to the next quest in the sequence (nSequenceQuestId = QUEST_TheGoldenBird). Only fires once this quest reaches nStateFlag 7 (fully complete) and is past intro; then looks up the sequenced quest's data and invokes its own sequence filter. No quest-record state calls.
 // 1.14d mac: 00232650
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag != 7 && pQuestData->bIsNotIntroduction != '\0') {
@@ -468,13 +468,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pSeqQuestData) {
-      BOOL bBadPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      BOOL bBadPtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bBadPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f5);
         exit(-1);
       }
 
-      bool bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+      bool bResult = pSeqQuestData->pSequence(pSeqQuestData);
       return bResult;
     }
 
@@ -807,12 +807,12 @@ BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
           GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
           pA3Q5Data->bOrbSmashed = true;
           NotifyPlayersAboutEvent(pQuestData->pGame, 10);
-          if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
+          if (IsBadCodePtr((FARPROC)pQuestData->pSequence)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x353);
             exit(-1);
           }
 
-          pQuestData->fpSequenceFilter(pQuestData);
+          pQuestData->pSequence(pQuestData);
           uint16_t nPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);
           if (nPartyId != 0xffff) {
             UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nPartyId, (::fpPartyMemberFunction)PlayerCompleteKhalimsWill, nullptr);
@@ -978,7 +978,7 @@ bool __thiscall StatusFilter(D2QuestDataStrc * pThis, uint32_t nUnused, D2BitBuf
     return true;
 }
 
-// InitData (BLACKENED TEMPLE) — quest constructor. Allocates 0x50-byte quest-specific data, installs the NPC gossip table (Ormus msg 0x252, menu), and wires the state-handler vtable: [0]=Q22_Callback_00 (gossip), [2]=set later by cb3, [3]=Q22_Callback_03, [8]=Q22_Callback_08 (council-kill drops), [0xb]=Q22_Callback_11 (Ormus dialog/complete), [0xd]=Q22_Callback_13 (load/resume), [10]=Q22_Callback_10 (participation). Sets fpSequenceFilter=SequenceFilter, nSequenceQuestId=QUEST_TheGoldenBird, fpActiveFilter=ActiveFilter, fpStatusFilter=null, nInitNo=6, and crucially nQuestIdReal=QUEST_TheBlackenedTemple (0x15) — confirming this file = quest "The Blackened Temple" (Travincal council kill). No quest-record state calls.
+// InitData (BLACKENED TEMPLE) — quest constructor. Allocates 0x50-byte quest-specific data, installs the NPC gossip table (Ormus msg 0x252, menu), and wires the state-handler vtable: [0]=Q22_Callback_00 (gossip), [2]=set later by cb3, [3]=Q22_Callback_03, [8]=Q22_Callback_08 (council-kill drops), [0xb]=Q22_Callback_11 (Ormus dialog/complete), [0xd]=Q22_Callback_13 (load/resume), [10]=Q22_Callback_10 (participation). Sets pSequence=SequenceFilter, nSequenceQuestId=QUEST_TheGoldenBird, fpActiveFilter=ActiveFilter, fpStatusFilter=null, nInitNo=6, and crucially nQuestIdReal=QUEST_TheBlackenedTemple (0x15) — confirming this file = quest "The Blackened Temple" (Travincal council kill). No quest-record state calls.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q5.cpp
 // 1.14d mac: 00231add
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -991,7 +991,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_TheGoldenBird;
     pQuestData->nStateFlag = 0;
     pQuestData->nQuestIdReal = QUEST_TheBlackenedTemple;

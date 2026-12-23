@@ -167,12 +167,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted)) {
       if (pQuestData->nStateFlag != 5) {
         SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q1.cpp", 0x109);
-        if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
+        if (IsBadCodePtr((FARPROC)pQuestData->pSequence)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10a);
           exit(-1);
         }
 
-        pQuestData->fpSequenceFilter(pQuestData);
+        pQuestData->pSequence(pQuestData);
         pQuestData->nQuestPacketFlags = '\0';
         SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteQuest, 0);
       }
@@ -500,7 +500,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     /* Otherwise: inactive */ return false;
 }
 
-// A1Q1 (Den of Evil) sequence-filter (SequenceFilter, fpSequenceFilter) -- chains quest activation. Only proceeds once Den of Evil is finished (nStateFlag==5 or fully introduced); then looks up the next quest in the chain (nSequenceQuestId = QUEST_SistersBurialGrounds, set in InitData) and invokes its sequence filter, so completing the Den unlocks/advances A1Q2. No direct quest-record state ops; it drives quest progression via the chain.
+// A1Q1 (Den of Evil) sequence-filter (SequenceFilter, pSequence) -- chains quest activation. Only proceeds once Den of Evil is finished (nStateFlag==5 or fully introduced); then looks up the next quest in the chain (nSequenceQuestId = QUEST_SistersBurialGrounds, set in InitData) and invokes its sequence filter, so completing the Den unlocks/advances A1Q2. No direct quest-record state ops; it drives quest progression via the chain.
 // 1.14d mac: 002183f3
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
@@ -509,13 +509,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pNextQuestData) {
-      BOOL bBadFnPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      BOOL bBadFnPtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bBadFnPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a7);
         exit(-1);
       }
 
-      bool bResult = pNextQuestData->fpSequenceFilter(pNextQuestData);
+      bool bResult = pNextQuestData->pSequence(pNextQuestData);
       return bResult;
     }
 
@@ -561,7 +561,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     pQuestData->nStateFlagPrev = 1;
 }
 
-// A1Q1 (Den of Evil) init (InitData) -- registers the quest. Allocates the A1Q1-specific data block, wires up the state-handler callback table (slot 0=Q01_Callback_00 gossip-line, 2=Q01_Callback_02 accept-ack, 3=Q01_Callback_03 entered-Den, 8=Q01_Callback_08 monster-kill/clear, 0x0a=Q01_Callback_10 player-left, 0x0b=Q01_Callback_11 Akara-dialog, 0x0d=Q01_Callback_13 reload), sets the Akara gossip table (NPC 0x94, string 0x40), and configures: nQuestIdReal=QUEST_DenOfEvil, nSubQuestId=QUEST_Respec (free respec), fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, nSequenceQuestId=QUEST_SistersBurialGrounds (next quest), initial nStateFlag=1. No quest-record state ops here -- pure registration.
+// A1Q1 (Den of Evil) init (InitData) -- registers the quest. Allocates the A1Q1-specific data block, wires up the state-handler callback table (slot 0=Q01_Callback_00 gossip-line, 2=Q01_Callback_02 accept-ack, 3=Q01_Callback_03 entered-Den, 8=Q01_Callback_08 monster-kill/clear, 0x0a=Q01_Callback_10 player-left, 0x0b=Q01_Callback_11 Akara-dialog, 0x0d=Q01_Callback_13 reload), sets the Akara gossip table (NPC 0x94, string 0x40), and configures: nQuestIdReal=QUEST_DenOfEvil, nSubQuestId=QUEST_Respec (free respec), fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_SistersBurialGrounds (next quest), initial nStateFlag=1. No quest-record state ops here -- pure registration.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q1.cpp
 // 1.14d mac: 002178b1
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -584,7 +584,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->fpStatusFilter = 0;
     pQuestData->nInitNo = 4;
     pQuestData->fpActiveFilter = ActiveFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SistersBurialGrounds;
     memset(pQuestSpecificData, 0, sizeof(D2QuestDataA1Q1Strc));
     SetPlayerCountToZero((D2QuestGUIDStrc*)pQuestSpecificData);

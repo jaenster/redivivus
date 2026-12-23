@@ -1482,14 +1482,14 @@ void __fastcall SCmdUnloadComplete(char * pBytes) {
 
 // 1.14d mac: 000778b3
 void __fastcall SCmdEndGame(char * pBytes) {
-    if (geGameType == GAMETYPE_OBNET_JOIN || geGameType == GAMETYPE_LAN_JOIN) {
+    if (gnGameType == GAMETYPE_OBNET_JOIN || gnGameType == GAMETYPE_LAN_JOIN) {
       BOOL bExitFlag;
       bExitFlag = Game::GetExitFlag2();
       if (!bExitFlag) {
         Game::ConnectionRefused(8);
       }
     }
-    if ((geGameType == GAMETYPE_BNET_BETA || geGameType == GAMETYPE_BNET) && Game::ServerLoadingComplete) {
+    if ((gnGameType == GAMETYPE_BNET_BETA || gnGameType == GAMETYPE_BNET) && Game::ServerLoadingComplete) {
       Game::ConnectionRefused(7);
     }
 
@@ -3261,7 +3261,7 @@ void __fastcall SCmdUnitStateOnValEx(D2SCmdUnitStateOnValExStrc * pBytes) {
       if (eUnitStat < 0) {
         return;
       }
-      if (eUnitStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (eUnitStat >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         return;
       }
 
@@ -3333,7 +3333,7 @@ void __fastcall SCmdUnitStateAllEx(D2SCmdUnitStateAllExStrc * pBytes) {
           if (eUnitStat < 0) {
             return;
           }
-          if (eUnitStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+          if (eUnitStat >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
             return;
           }
 
@@ -3500,7 +3500,7 @@ void __fastcall sSCmd_NewMonsterEx(char * pPacketData) {
 
     D2StatListExStrc* pStatList = nullptr;
     for (int nStat = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 9); nStat < 0x1ff; nStat = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 9)) {
-      if (nStat < 0 || nStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (nStat < 0 || nStat >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         return;
       }
 
@@ -3538,7 +3538,7 @@ void __fastcall sSCmd_NewMonsterEx(char * pPacketData) {
 
 // 1.14d mac: 0007aacc
 void __fastcall SCmdWardenData(D2SCmdWardenDataStrc * pBytes) {
-    if (geGameType != GAMETYPE_BNET_BETA && geGameType != GAMETYPE_BNET) {
+    if (gnGameType != GAMETYPE_BNET_BETA && gnGameType != GAMETYPE_BNET) {
       return;
     }
 

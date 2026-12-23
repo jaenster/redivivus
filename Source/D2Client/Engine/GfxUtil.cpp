@@ -1467,7 +1467,7 @@ int32_t __fastcall CalcMaxSpriteHeight(D2UnitStrc * pUnit, uint8_t * pbyLayerCou
       do {
         nCurLayerIdx = nLayerIdx;
         nLayerId = pLayerArray[nLayerIdx];
-        if (nLayerId >= 16) {
+        if (nLayerId >= NUM_COMPONENTS) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59d);
           exit(-1);
         }

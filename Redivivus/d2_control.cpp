@@ -490,7 +490,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // injected probe and diffed. Pointers differ between the two builds; row counts, table
     // sizes and struct fields do not, and that is what a diff is for.
     //   hex <hexaddr> <len>      arbitrary address
-    //   dt <off> <len>           bytes at &sgtDataTable + off  (the whole data-table struct)
+    //   dt <off> <len>           bytes at &sgtDataTables + off  (the whole data-table struct)
     //   sym <name>               address of a named global in THIS build
     if (!strncmp(line, "hex ", 4) || !strncmp(line, "dt ", 3) || !strncmp(line, "dt", 2)) {
         uintptr_t addr = 0; int len = 64, off = 0;
@@ -502,7 +502,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         } else {
             sscanf(line, "dt %d %d", &off, &len);
             if (len <= 0) len = 64;
-            addr = (uintptr_t)&D2Common::DATATBLS::MonsterTbls::sgtDataTable + off;
+            addr = (uintptr_t)&D2Common::DATATBLS::MonsterTbls::sgtDataTables + off;
         }
         if (len < 1) len = 1;
         if (len > 1024) len = 1024;
@@ -521,8 +521,8 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // here as a count of 0 or 1 where the original has hundreds.
     if (!strncmp(line, "sizes", 5)) {
         static char szOut[4096];
-        int u = wsprintfA(szOut, "{\"base\":\"0x%p\",\"sizes\":{", (void*)(uintptr_t)&D2Common::DATATBLS::MonsterTbls::sgtDataTable);
-        const D2DataTableTxtStrc& tbl = D2Common::DATATBLS::MonsterTbls::sgtDataTable;
+        int u = wsprintfA(szOut, "{\"base\":\"0x%p\",\"sizes\":{", (void*)(uintptr_t)&D2Common::DATATBLS::MonsterTbls::sgtDataTables);
+        const D2DataTableTxtStrc& tbl = D2Common::DATATBLS::MonsterTbls::sgtDataTables;
         const struct { const char* name; int size; } kSizes[] = {
             {"CompCode", tbl.nTxtCompCodeSize}, {"MonAi", tbl.nTxtMonAiSize},
             {"Properties", tbl.nTxtPropertiesSize}, {"States", tbl.nTxtStatesSize},
@@ -533,13 +533,13 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             {"SuperUniques", tbl.nTxtSuperUniquesSize}, {"Missiles", tbl.nTxtMissilesSize},
             {"MonLvl", tbl.nTxtMonLvlSize}, {"MonSeq", tbl.nTxtMonSeqSize},
             {"SkillDesc", tbl.nTxtSkillDescSize}, {"Overlay", tbl.nTxtOverlaySize},
-            {"CharStats", tbl.nTxtCharStatsSize}, {"ItemStatCost", tbl.nTxtItemStatCostSize},
+            {"CharStats", tbl.nTxtCharStatsSize}, {"ItemStatCost", tbl.nNumStats},
             {"MonEquip", tbl.nTxtMonEquipSize}, {"PetType", tbl.nTxtPetTypeSize},
             {"ItemTypes", tbl.nTxtItemTypesSize}, {"Sets", tbl.nTxtSetsSize},
             {"SetItems", tbl.nTxtSetItemsSize}, {"UniqueItems", tbl.nTxtUniqueItemsSize},
             {"MonProp", tbl.nTxtMonPropSize}, {"MonType", tbl.nTxtMonTypeSize},
             {"MonUmod", tbl.nTxtMonUmodSize}, {"Levels", tbl.nTxtLevelsSize},
-            {"LvlPrest", tbl.nTxtLvlPrestSize}, {"DifficultyLevels", tbl.nTxtDifficultyLevelsSize},
+            {"LvlPrest", tbl.nTxtLvlPrestSize}, {"DifficultyLevels", tbl.nNumDifficultyLevels},
         };
         for (int i = 0; i < (int)D2C_COUNTOF(kSizes); i++) {
             u += wsprintfA(szOut + u, "%s\"%s\":%d", i ? "," : "", kSizes[i].name, kSizes[i].size);

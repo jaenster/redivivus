@@ -348,7 +348,7 @@ TEST_CASE("d2cmp: a raw RGB cel file keeps its pixels and converts to palette in
     DC6 * pRaw = nullptr;
     REQUIRE(CelCmp::CreateCelFileFromCache(nKey, &pRaw) == 0);
     CelCmp::FreeCachedCelFrame(nKey);
-    CHECK(pRaw->nFlags == 4);
+    CHECK(pRaw->dwFlags == 4);
     std::vector<uint8_t> aCopy(nW * nH * 3, 0);
     CHECK(CelCmp::CopyCelDataToBuffer(pRaw, 0, 0, aCopy.data()) == 1);
     CHECK(aCopy == aRgb);
@@ -372,7 +372,7 @@ TEST_CASE("d2cmp: a raw RGB cel file keeps its pixels and converts to palette in
     CHECK(CelCmp::AllocDecodedCelFile(pRaw, &pIndexed, (uint8_t *)&RgbToIndex, dwKey) == 1);
     REQUIRE(pIndexed != nullptr);
     CHECK(pIndexed->nVersion == 6);
-    CHECK(pIndexed->nFlags == 0);
+    CHECK(pIndexed->dwFlags == 0);
     CHECK(pIndexed->nFormat == 0);
     CHECK(DrawFrame(pIndexed, 0, 0, 40, 40) == Expected(aIndex, nW, nH, 41, 42));
     FreeBuiltCelFile(pIndexed);
@@ -407,7 +407,7 @@ TEST_CASE("d2cmp: DC6 files from the MPQs prepare and draw as their headers say"
         DC6 * pDC6 = nullptr;
         CelCmp::FixupPointersAndPrepare((DC6 *)pFile, &pDC6, (char *)__FILE__, __LINE__, -1, (char *)szFile);
         REQUIRE(pDC6 != nullptr);
-        CHECK((pDC6->nFlags & 3) == 3);
+        CHECK((pDC6->dwFlags & 3) == 3);
         CHECK(pDC6->nDirections == nDirections);
         CHECK(CelCmp::ImageGetFramesCount(pDC6) == nFrames);
         for (int32_t i = 0; i < nDirections * nFrames; i++) {

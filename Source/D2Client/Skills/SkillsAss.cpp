@@ -132,7 +132,7 @@ int32_t __fastcall GetCltMissileByAuraLevel(D2UnitStrc * pUnit, int32_t nSkillId
     }
 
     short int sAuraState = pSkillTxt->aurastate;
-    if (!(sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
+    if (!(sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return (int)pSkillTxt->cltmissile[1];
     }
 
@@ -160,7 +160,7 @@ uint32_t __fastcall GetPrgCalcByAuraLevel(D2UnitStrc * pUnit, eD2Skills eSkill, 
     if (sAuraState < 0 || (int)sAuraState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->prgcalc[0], eSkill, nSkillLvl);
     }
-    if (pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+    if (pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)sAuraState);
       if (pStatListEx) {
         int nAuraStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->aurastat[0], 0);

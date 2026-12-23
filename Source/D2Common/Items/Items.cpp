@@ -3792,8 +3792,8 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
     }
 
     D2MagicAffixTableStrc* pAffixTable = DATATBLS::ItemTbls::MagicAffixesGetTableInfo();
-    int nPrefixOffset = pAffixTable->pPrefixStart - pAffixTable->pTable;
-    int nAutoMagicOffset = pAffixTable->pAutoMagicStart - pAffixTable->pTable;
+    int nPrefixOffset = pAffixTable->pPrefixStart - pAffixTable->ptItemMods;
+    int nAutoMagicOffset = pAffixTable->pAutoMagicStart - pAffixTable->ptItemMods;
     switch (nFileVersion) {
       case 0x48:
       case 0x49:
@@ -5668,8 +5668,8 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     }
 
     D2MagicAffixTableStrc* pMagicAffixTable = DATATBLS::ItemTbls::MagicAffixesGetTableInfo();
-    const int32_t nPrefixOffset = pMagicAffixTable->pPrefixStart - pMagicAffixTable->pTable;
-    const int32_t nAutoMagicOffset = pMagicAffixTable->pAutoMagicStart - pMagicAffixTable->pTable;
+    const int32_t nPrefixOffset = pMagicAffixTable->pPrefixStart - pMagicAffixTable->ptItemMods;
+    const int32_t nAutoMagicOffset = pMagicAffixTable->pAutoMagicStart - pMagicAffixTable->ptItemMods;
     uint16_t wAutoMagic = ITEMS_GetAutoMagicInline(pItemUnit);
     if (wAutoMagic > nAutoMagicOffset) {
       wAutoMagic -= nAutoMagicOffset;
@@ -5904,7 +5904,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
               goto NoRecord;
             }
           }
-          if (nStatId < sgptDataTable->nTxtItemStatCostSize) {
+          if (nStatId < sgptDataTable->nNumStats) {
             pStatCostTxt = sgptDataTable->pTxtItemStatCost + nStatId;
           } else {
 NoRecord:

@@ -257,12 +257,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
         if (!GetQuestRecordState(pQuestArgs->pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted)) {
           SetQuestRecordState(pQuestData->pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
-          if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
+          if (IsBadCodePtr((FARPROC)pQuestData->pSequence)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
             exit(-1);
           }
 
-          pQuestData->fpSequenceFilter(pQuestData);
+          pQuestData->pSequence(pQuestData);
         }
       }
 
@@ -1415,7 +1415,7 @@ void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
     }
 }
 
-// A1Q4 — SequenceFilter (fpSequenceFilter): drives quest-chain ordering.
+// A1Q4 — SequenceFilter (pSequence): drives quest-chain ordering.
 // If quest unstarted but begun (bIsNotIntroduction), logs "Started quest" and sets
 // step flag 1 (quest given). If finished (step 6) or not yet introduced, hands off to
 // the next quest in the chain (nSequenceQuestId = QUEST_ToolsOfTheTrade) by invoking
@@ -1434,13 +1434,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag == 6 || pQuestData->bIsNotIntroduction == '\0') {
       pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pSeqQuestData) {
-        /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+        /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
         if (bBadPtr) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x899);
           exit(-1);
         }
 
-        bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+        bResult = pSeqQuestData->pSequence(pSeqQuestData);
         return bResult;
       }
 
@@ -2248,7 +2248,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 //  [0]=Callback_00 (gossip select) [2]=Callback_02 [3]=Callback_03 [4]=Callback_04
 //  [6]=Callback_06 [8]=Callback_08 (cow) [9]=Callback_09 [10]=Callback_10
 //  [0xb]=Callback_11 (NPC dialogue) [0xd]=Callback_13 (resume) [0xe]=Callback_14.
-//  fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter,
+//  fpActiveFilter=ActiveFilter, pSequence=SequenceFilter,
 //  nSequenceQuestId=QUEST_ToolsOfTheTrade, nQuestIdReal=QUEST_TheSearchForCain.
 // Installs the Akara NPC gossip table and zero-inits all sub-flags/lists.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
@@ -2274,7 +2274,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_ToolsOfTheTrade;
     D2QuestDataA1Q4Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA1Q4Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x95f);
     pQuestData->pQuestSpecificData.pA1Q4 = pQuestSpecificData;

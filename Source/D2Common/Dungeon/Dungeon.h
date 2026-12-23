@@ -233,7 +233,7 @@ void __fastcall DrlgActMiscInitSubA0(struct D2DrlgStrc * pDrlg);
 struct ROOM * __fastcall DrlgRoomExGetCurrentSubA0(struct D2DrlgStrc * pDrlg);
 // Gets the ActMiscSubA0 for a specific RoomEx within its Drlg context. Checks the RoomEx's fRoomStatus priority and linked list position to determine the correct SubA0 entry. Returns NULL if at sentinel.
 struct ROOM * __fastcall DrlgRoomExGetSubA0ForRoom(struct D2DrlgStrc * pDrlg, struct D2RoomExStrc * pRoomEx);
-// Reads cached DrlgActMisc state from the static data table (sgtDataTable). Outputs nRoomDataGeneration and nRoomDataFreeGeneration values for both client-side (A) and server-side (B) actmisc instances.
+// Reads cached DrlgActMisc state from the static data table (sgtDataTables). Outputs nRoomDataGeneration and nRoomDataFreeGeneration values for both client-side (A) and server-side (B) actmisc instances.
 void __fastcall DrlgRoomGetActMiscCacheInfo(int32_t * pnCacheA, int32_t * pnCacheB, int32_t * pnCacheC, int32_t * pnCacheD);
 BOOL __fastcall DrlgRoomExTestCanUntile(struct D2RoomExStrc * pRoomEx);
 void __fastcall ToggleHasPortalFlag(struct D2RoomExStrc * pRoomEx, BOOL bReset);

@@ -279,7 +279,7 @@ int32_t __fastcall GetUnitStatValue(eD2UnitStat eUnitStat, int32_t nShiftCount, 
     }
 
     D2UnitStrc* pUnit = *ppContext;
-    if (!(pUnit && (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
+    if (!(pUnit && (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nNumStats)) {
       return 0;
     }
     if (eUnitStat == UNITSTAT_tohit) {
@@ -2832,7 +2832,7 @@ void __stdcall UpdatePassiveSkillStats(D2UnitStrc * pUnit, eD2Skills eSkill) {
     }
 
     for (int i = 0; i < (int)_countof(pSkillsTxt->passivestat); ++i) {
-      if (pSkillsTxt->passivestat[i] < 0 || pSkillsTxt->passivestat[i] >= ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (pSkillsTxt->passivestat[i] < 0 || pSkillsTxt->passivestat[i] >= ITEMS::Items::sgptDataTable->nNumStats) {
         break;
       }
 

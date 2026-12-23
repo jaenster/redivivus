@@ -304,7 +304,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     return false;
 }
 
-// A4Q3 Hell's Forge — SequenceFilter (fpSequenceFilter): quest-chain sequencer. If not yet started but introduced, sets internal stateFlag 1. If finished (stateFlag==5) or not introduced, looks up the next quest in the chain (nSequenceQuestId = QUEST_AbleGoToAct4) and invokes ITS sequence filter (with an IsBadCodePtr guard). Propagates quest unlocks down the Act4 chain. No QuestRecord writes.
+// A4Q3 Hell's Forge — SequenceFilter (pSequence): quest-chain sequencer. If not yet started but introduced, sets internal stateFlag 1. If finished (stateFlag==5) or not introduced, looks up the next quest in the chain (nSequenceQuestId = QUEST_AbleGoToAct4) and invokes ITS sequence filter (with an IsBadCodePtr guard). Propagates quest unlocks down the Act4 chain. No QuestRecord writes.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q3.cpp
 // 1.14d mac: 0023856e
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
@@ -318,13 +318,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag == 5 || pQuestData->bIsNotIntroduction == '\0') {
       pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pSeqQuestData) {
-        /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pSeqQuestData->fpSequenceFilter);
+        /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pSeqQuestData->pSequence);
         if (bBadCodePtr) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15d);
           exit(-1);
         }
 
-        bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+        bResult = pSeqQuestData->pSequence(pSeqQuestData);
         return bResult;
       }
 
@@ -454,13 +454,13 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           pQuestData->nQuestPacketFlags = '\0';
           SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompletedForge, 0);
           SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q3.cpp", 0x212);
-          /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+          /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->pSequence);
           if (bQuestState) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x213);
             exit(-1);
           }
 
-          pQuestData->fpSequenceFilter(pQuestData);
+          pQuestData->pSequence(pQuestData);
         }
 
         /* SetQuestState(QUEST_HellsForge=0x1b, Completed=0): Cain turn-in finalizes the
@@ -682,7 +682,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestSpecificData->nHammerDropCount++;
 }
 
-// A4Q3 Hell's Forge — InitData: quest constructor. Wires up the state-function table (slots 0,2,3,4,8,9,0xa,0xb,0xd,0xe -> the Q28 callbacks above), fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, nSequenceQuestId=QUEST_AbleGoToAct4, nQuestIdReal=QUEST_HellsForge, nInitNo=4, the single Cain (0xf6) gossip entry (string 0x2a6), then allocates and zero-inits the 0x20-byte D2QuestDataA4Q3Strc (forge flags: bForgeQuestAccepted, bGotHammer, drop counters, gem quality, etc).
+// A4Q3 Hell's Forge — InitData: quest constructor. Wires up the state-function table (slots 0,2,3,4,8,9,0xa,0xb,0xd,0xe -> the Q28 callbacks above), fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_AbleGoToAct4, nQuestIdReal=QUEST_HellsForge, nInitNo=4, the single Cain (0xf6) gossip entry (string 0x2a6), then allocates and zero-inits the 0x20-byte D2QuestDataA4Q3Strc (forge flags: bForgeQuestAccepted, bGotHammer, drop counters, gem quality, etc).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q3.cpp
 // 1.14d mac: 0023842f
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -694,7 +694,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlag = 0;
     pQuestData->pNpcMessages = A4Q3::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_AbleGoToAct4;
     pQuestData->nQuestIdReal = QUEST_HellsForge;
     pQuestData->nInitNo = 4;

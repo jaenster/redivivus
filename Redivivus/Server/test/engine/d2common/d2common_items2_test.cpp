@@ -56,7 +56,7 @@ void Socket(D2UnitStrc * pItem, D2UnitStrc * pChild) {
 
 // The 1-based index MagicaffixesGetLine takes for a row of the combined affix table.
 int AffixIndex(const D2MagicAffixTxt * pRow) {
-    return (int)(pRow - ItemTbls::MagicAffixesGetTableInfo()->pTable) + 1;
+    return (int)(pRow - ItemTbls::MagicAffixesGetTableInfo()->ptItemMods) + 1;
 }
 
 // The first prefix row matching a predicate.
@@ -187,7 +187,7 @@ TEST_CASE("d2common: a class-specific affix asks its classlevelreq only of that 
     // classlevelreq, anyone else (or no player) levelreq.
     D2MagicAffixTableStrc * pInfo = ItemTbls::MagicAffixesGetTableInfo();
     const D2MagicAffixTxt * pAffix = nullptr;
-    for (const D2MagicAffixTxt * p = pInfo->pTable; p < pInfo->pTable + pInfo->nSize; ++p) {
+    for (const D2MagicAffixTxt * p = pInfo->ptItemMods; p < pInfo->ptItemMods + pInfo->nSize; ++p) {
         if (p->class_ < 7 && p->classlevelreq != p->levelreq) {
             pAffix = p;
             break;

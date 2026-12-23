@@ -520,7 +520,7 @@ static inline void DrlgActMiscCopyRoomStatsInline(D2DrlgStrc * pDrlg) {
     }
 }
 
-// Reads cached DrlgActMisc state from the static data table (sgtDataTable). Outputs nRoomDataGeneration and nRoomDataFreeGeneration values for both client-side (A) and server-side (B) actmisc instances.
+// Reads cached DrlgActMisc state from the static data table (sgtDataTables). Outputs nRoomDataGeneration and nRoomDataFreeGeneration values for both client-side (A) and server-side (B) actmisc instances.
 void __fastcall DrlgRoomGetActMiscCacheInfo(int32_t * pnCacheA, int32_t * pnCacheB, int32_t * pnCacheC, int32_t * pnCacheD) {
     *pnCacheA = gnStatsClientAllocatedRooms;
     *pnCacheB = gnStatsClientFreedRooms;

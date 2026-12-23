@@ -2576,7 +2576,7 @@ static D2ProfilingDumpFrequency gaProfilingDumpFrequency[23] = {
     }
 }; D2_STATIC_GUARD(gaProfilingDumpFrequency, "gaProfilingDumpFrequency");
 namespace D2Common::ITEMS::Items {
-D2DataTableTxtStrc * sgptDataTable = (D2DataTableTxtStrc *)&D2Common::DATATBLS::MonsterTbls::sgtDataTable; D2_GLOBAL_GUARD(sgptDataTable, "D2Common::ITEMS::Items::sgptDataTable");
+D2DataTableTxtStrc * sgptDataTable = (D2DataTableTxtStrc *)&D2Common::DATATBLS::MonsterTbls::sgtDataTables; D2_GLOBAL_GUARD(sgptDataTable, "D2Common::ITEMS::Items::sgptDataTable");
 } // namespace D2Common::ITEMS::Items
 int gbTxtAllocCountHeader = 0x1; D2_GLOBAL_GUARD(gbTxtAllocCountHeader, "gbTxtAllocCountHeader");
 char * gaCommonLanguageNames[15] = { // 1.14d: 0074430c

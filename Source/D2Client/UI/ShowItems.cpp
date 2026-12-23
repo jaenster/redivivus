@@ -142,7 +142,7 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-static int gItemDrawFlags = 0; D2_STATIC_GUARD(gItemDrawFlags, "gItemDrawFlags");
+static int sgnNumShowItems = 0; D2_STATIC_GUARD(sgnNumShowItems, "sgnNumShowItems");
 static D2GroundItemLabelStrc gaGroundItemLabels[32] = {}; D2_STATIC_GUARD(gaGroundItemLabels, "gaGroundItemLabels");
 
 namespace D2Client::UI::ShowItems {
@@ -169,12 +169,12 @@ BOOL __fastcall DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, int *
       *pnY -= nDelta;
     }
 
-    if (gItemDrawFlags >= 0x20) {
+    if (sgnNumShowItems >= MAX_SHOW_ITEMS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47);
       exit(-1);
     }
 
-    for (int i = 0; i < gItemDrawFlags; i++) {
+    for (int i = 0; i < sgnNumShowItems; i++) {
       BOOL bOverlapX = *pnX <= gaGroundItemLabels[i].nRight && *pnRight >= gaGroundItemLabels[i].nLeft;
       BOOL bOverlapY = *pnY <= gaGroundItemLabels[i].nBottom && *pnBottom >= gaGroundItemLabels[i].nTop;
       if (bOverlapX && bOverlapY) {
@@ -233,15 +233,15 @@ void __stdcall DrawAltItems() {
     uint32_t nRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pPlayerRoom, &pRoomList, (int*)&nRoomCount);
     const uint8_t bColorKey = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0x40, 0x80);
-    gItemDrawFlags = 0;
+    sgnNumShowItems = 0;
     BOOL bFoundMatch = FALSE;
     for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
       for (D2UnitStrc* pItem = pRoomList[nRoomIndex]->pUnitList; pItem; pItem = pItem->ptRoomNext) {
-        if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pItem) || UnitGetType(pItem) != UNIT_ITEM || gItemDrawFlags >= 0x20) {
+        if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pItem) || UnitGetType(pItem) != UNIT_ITEM || sgnNumShowItems >= 0x20) {
           continue;
         }
 
-        D2GroundItemLabelStrc* pLabel = &gaGroundItemLabels[gItemDrawFlags];
+        D2GroundItemLabelStrc* pLabel = &gaGroundItemLabels[sgnNumShowItems];
         pLabel->pItem = pItem;
         int nX;
         int nY;
@@ -367,11 +367,11 @@ void __stdcall DrawAltItems() {
           pLabel->nTextColor = nColorIdx;
         }
 
-        gItemDrawFlags++;
+        sgnNumShowItems++;
       }
     }
 
-    for (int i = 0; i < gItemDrawFlags; i++) {
+    for (int i = 0; i < sgnNumShowItems; i++) {
       D2GroundItemLabelStrc* pLabel = &gaGroundItemLabels[i];
       D2Win::Src::D2WinFont::DrawTextWithBackgroundRect(pLabel->wszName, pLabel->nLeft, pLabel->nBottom, pLabel->nColorKey, pLabel->nDrawPosition, pLabel->nTextColor);
     }

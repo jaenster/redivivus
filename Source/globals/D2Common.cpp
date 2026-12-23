@@ -4057,7 +4057,7 @@ namespace D2Common::DATATBLS::MonsterTbls {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-D2DataTableTxtStrc sgtDataTable = {}; D2_GLOBAL_GUARD(sgtDataTable, "D2Common::DATATBLS::MonsterTbls::sgtDataTable");
+D2DataTableTxtStrc sgtDataTables = {}; D2_GLOBAL_GUARD(sgtDataTables, "D2Common::DATATBLS::MonsterTbls::sgtDataTables");
 
 // =============================================================================
 // Initialized scalars

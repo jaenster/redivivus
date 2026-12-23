@@ -707,7 +707,7 @@ when D2QuestDataStrc.pQuestSpecificData on nQuestNoInternal 1->pA1Q1 2->pA1Q2 3-
 D2QuestDataStrc.pNpcMessages asset gossip # static gossip tables in .data (A2Q8.cpp:115, A1Q5.cpp:951, one aNpcGossipData per quest file)
 D2QuestDataStrc.fpStatusFilter func # quest callback
 D2QuestDataStrc.fpActiveFilter func # quest callback
-D2QuestDataStrc.fpSequenceFilter func # quest callback
+D2QuestDataStrc.pSequence func # quest callback
 D2QuestDataStrc.pPrev link # quest list owned by D2QuestControlStrc: QUESTS.cpp:2119 / free :294-300
 # == D2QuestSpecificDataUnion ==
 D2QuestSpecificDataUnion.pA1Q1 own # alloc A1Q1 InitData / free QUESTS.cpp:296-297

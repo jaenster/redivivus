@@ -322,9 +322,9 @@ void __fastcall OnViperAmuletInit(D2QuestDataStrc * pQuestData, D2ObjectInitFnAr
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, pA2Q3Data->nViperAmuletUpdateFlag);
 }
 
-// A2Q3 - fpSequenceFilter (SequenceFilter): chains to the next quest in the sequence. When this quest's
+// A2Q3 - pSequence (SequenceFilter): chains to the next quest in the sequence. When this quest's
 // stateFlag==5 (finished) or intro not done, looks up the sequence-linked quest data and invokes its own
-// fpSequenceFilter (asserting the fn ptr is valid first). No quest-record access.
+// pSequence (asserting the fn ptr is valid first). No quest-record access.
 // 1.14d mac: 00224e35
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
@@ -333,13 +333,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pSeqQuestData) {
-      BOOL bIsBad = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      BOOL bIsBad = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bIsBad) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a5);
         exit(-1);
       }
 
-      bool bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+      bool bResult = pSeqQuestData->pSequence(pSeqQuestData);
       return bResult;
     }
 
@@ -748,12 +748,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         pQuestData->nQuestPacketFlags = 0;
         SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifyTaintedSunComplete, 0);
         SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0xdc);
-        if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
+        if (IsBadCodePtr((FARPROC)pQuestData->pSequence)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
           exit(-1);
         }
 
-        pQuestData->fpSequenceFilter(pQuestData);
+        pQuestData->pSequence(pQuestData);
       }
 
       SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
@@ -837,7 +837,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 // A2Q3 - InitData: one-time quest setup. Allocates A2Q3 quest-specific data (0xa0 bytes), wires the
 // quest-event callbacks (state 0/3/10/0xb/0xd -> Q11_Callback_00/03/10/11/13), installs the Viper-cult NPC
 // gossip message table (aNpcGossipData, 0xb entries: monStatsId->stringIndex), sets nQuestIdReal =
-// QUEST_TheTaintedSun, fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, initNo 4,
+// QUEST_TheTaintedSun, fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, initNo 4,
 // stateFlag 0, and zero-inits the participant GUID list. No quest-record access.
 // 1.14d mac: 002246e7
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -857,7 +857,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->fpStatusFilter = 0;
     pQuestData->nInitNo = 4;
     pQuestData->fpActiveFilter = ActiveFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_TheTaintedSun;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestSpecificData->nViperAmuletUpdateFlag = 0;

@@ -113,7 +113,7 @@ void __fastcall PlayerJoinedGameCallback(struct D2QuestDataStrc * pQuestData, st
 // 0x1c-byte D2QuestDataA3Q4Strc, installs the NPC gossip table (aNpcGossipData: Meshif 0xf5 str 0x20f
 // menu1, Cain 0xfc str 0x210 menu2), and wires all handlers into the quest dispatch table:
 //   nQuestIdReal = QUEST_TheGoldenBird; nSequenceQuestId = QUEST_SpokeToHratli (prereq).
-//   fpActiveFilter=ActiveFilter, fpStatusFilter=StatusFilter, fpSequenceFilter=SequenceFilter.
+//   fpActiveFilter=ActiveFilter, fpStatusFilter=StatusFilter, pSequence=SequenceFilter.
 //   state handlers: [0]=Callback_00(talk) [3]=Callback_03 [4]=Callback_04(item-gained)
 //   [9]=Callback_09(item-lost) [10]=Callback_10 [0xb]=Callback_11(NPC dialog SM)
 //   [0xd]=Callback_13(load-restore) [0xe]=Callback_14(item-recount).

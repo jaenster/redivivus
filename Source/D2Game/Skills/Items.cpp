@@ -253,7 +253,7 @@ uint16_t __stdcall RollMagicAffixLegacy(D2UnitStrc * pUnit, int32_t bSpawnableOn
       return 0;
     }
 
-    const int nBaseIndex = pAffixes - pTableInfo->pTable;
+    const int nBaseIndex = pAffixes - pTableInfo->ptItemMods;
     int nAffixIndex = -1;
     int nCandidates = 0;
     const uint32_t nRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit));
@@ -346,7 +346,7 @@ uint16_t __stdcall RollMagicAffix(D2UnitStrc * pItem, int32_t bSpawnableOnly, in
     int nAffixCount;
     if (nAutoMagicGroup) {
       pAffixes = pTableInfo->pAutoMagicStart;
-      pAffixesEnd = &pTableInfo->pTable[pTableInfo->nSize];
+      pAffixesEnd = &pTableInfo->ptItemMods[pTableInfo->nSize];
       nAffixCount = pAffixesEnd - pAffixes;
     } else if (bIsPrefix) {
       pAffixes = pTableInfo->pPrefixStart;
@@ -361,7 +361,7 @@ uint16_t __stdcall RollMagicAffix(D2UnitStrc * pItem, int32_t bSpawnableOnly, in
       return 0;
     }
 
-    const int nBaseIndex = pAffixes - pTableInfo->pTable;
+    const int nBaseIndex = pAffixes - pTableInfo->ptItemMods;
     int nAffixIndex = -1;
     int nCandidates = 0;
     const uint32_t nRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pItem));
@@ -519,10 +519,10 @@ uint16_t __thiscall GetMaxAffixGroupClassic(int32_t pThis, D2UnitStrc * pUnit) {
       return 0;
     }
 
-    int nFirstIndex = pFirstAffix - pRareAffixTableInfo->pTable;
+    int nFirstIndex = pFirstAffix - pRareAffixTableInfo->ptItemMods;
     int nCount = 0;
     if (pThis) {
-      nCount = &pRareAffixTableInfo->pTable[pRareAffixTableInfo->nSize] - pRareAffixTableInfo->pPrefixStart;
+      nCount = &pRareAffixTableInfo->ptItemMods[pRareAffixTableInfo->nSize] - pRareAffixTableInfo->pPrefixStart;
     } else {
       nCount = pRareAffixTableInfo->pPrefixStart - pRareAffixTableInfo->pSuffixStart;
     }
@@ -564,10 +564,10 @@ uint16_t __thiscall GetMaxToRoll(int32_t pThis, D2UnitStrc * pUnit) {
       return 0;
     }
 
-    int nFirstIndex = pFirstAffix - pRareAffixTableInfo->pTable;
+    int nFirstIndex = pFirstAffix - pRareAffixTableInfo->ptItemMods;
     int nCount = 0;
     if (pThis) {
-      nCount = &pRareAffixTableInfo->pTable[pRareAffixTableInfo->nSize] - pRareAffixTableInfo->pPrefixStart;
+      nCount = &pRareAffixTableInfo->ptItemMods[pRareAffixTableInfo->nSize] - pRareAffixTableInfo->pPrefixStart;
     } else {
       nCount = pRareAffixTableInfo->pPrefixStart - pRareAffixTableInfo->pSuffixStart;
     }
@@ -881,18 +881,18 @@ int32_t __fastcall GetScrollBookIndex(D2UnitStrc * pUnit, int32_t bMatchScrollCo
       return pBookTableInfo->nSize;
     }
 
-    if (!pBookTableInfo->pTable) {
+    if (!pBookTableInfo->ptItemMods) {
       return pBookTableInfo->nSize;
     }
 
     int nIndex = -1;
     for (int i = 0; i < pBookTableInfo->nSize; ++i) {
       if (bMatchScrollCode) {
-        if (pItemsTxt->dwCode == *(uint32_t*)pBookTableInfo->pTable[i].scrollspellcode) {
+        if (pItemsTxt->dwCode == *(uint32_t*)pBookTableInfo->ptItemMods[i].scrollspellcode) {
           nIndex = i;
           break;
         }
-      } else if (pItemsTxt->dwCode == *(uint32_t*)pBookTableInfo->pTable[i].bookspellcode) {
+      } else if (pItemsTxt->dwCode == *(uint32_t*)pBookTableInfo->ptItemMods[i].bookspellcode) {
         nIndex = i;
         break;
       }

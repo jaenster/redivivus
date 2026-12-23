@@ -37,7 +37,7 @@ int * __stdcall TileProjectAllocSlot(void * pTileProject, char * szFilename) {
       exit(-1);
     }
 
-    return &pTileLibHeader->nVersion;
+    return &pTileLibHeader->dwVersion;
 }
 
 void __stdcall TileProjectFreeSlot(D2TileLibraryHashStrc * * ppProjectSlots, D2TileLibraryHeaderStrc * pTileLibrary) {

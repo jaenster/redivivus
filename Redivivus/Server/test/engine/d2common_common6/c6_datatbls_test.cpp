@@ -4,7 +4,7 @@
 // with its record-count header, and the .txt parsed by Fog's Excel reader when
 // gbTxtAllocCountHeader is clear), and the teardown of tables compiled here: FreeMiscTxtTables
 // over the small code tables the bUseTxt build keeps, and FreePetTypeTxtTables. Every table is a
-// fresh copy; the live sgtDataTable is saved and put back, so the game never sees them.
+// fresh copy; the live sgtDataTables is saved and put back, so the game never sees them.
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2Common.globals.h"
@@ -28,9 +28,9 @@ namespace XL = Fog::Src::Excel;
 struct SavedTables {
     D2DataTableTxtStrc tables;
     int nHeader;
-    SavedTables() : nHeader(gbTxtAllocCountHeader) { memcpy(&tables, &MT::sgtDataTable, sizeof(tables)); }
+    SavedTables() : nHeader(gbTxtAllocCountHeader) { memcpy(&tables, &MT::sgtDataTables, sizeof(tables)); }
     ~SavedTables() {
-        memcpy(&MT::sgtDataTable, &tables, sizeof(tables));
+        memcpy(&MT::sgtDataTables, &tables, sizeof(tables));
         gbTxtAllocCountHeader = nHeader;
     }
 };
@@ -64,9 +64,9 @@ const SmallTable kSmall[] = {
 };
 const int kSmallCount = (int)(sizeof(kSmall) / sizeof(kSmall[0]));
 
-// The table pointer and link slot of kSmall[i] in sgtDataTable, in the same order.
+// The table pointer and link slot of kSmall[i] in sgtDataTables, in the same order.
 void ** TableSlot(int i) {
-    D2DataTableTxtStrc & t = MT::sgtDataTable;
+    D2DataTableTxtStrc & t = MT::sgtDataTables;
     void ** a[] = {
         (void **)&t.pTxtPlayerClass, (void **)&t.pTxtBodyLocs, (void **)&t.pTxtStorePage,
         (void **)&t.pTxtElemTypes, (void **)&t.pTxtHitClass, (void **)&t.pTxtColors,
@@ -78,7 +78,7 @@ void ** TableSlot(int i) {
 }
 
 D2TxtLinkStrc ** LinkSlot(int i) {
-    D2DataTableTxtStrc & t = MT::sgtDataTable;
+    D2DataTableTxtStrc & t = MT::sgtDataTables;
     D2TxtLinkStrc ** a[] = {
         &t.pTxtPlayerClassLink, &t.pTxtBodyLocsLink, &t.pTxtStorePageLink, &t.pTxtElemTypesLink,
         &t.pTxtHitClassLink, &t.pTxtColorsLink, &t.pTxtHireDescLink, &t.pTxtMonModeLink,
@@ -98,10 +98,10 @@ void * CompileSmall(int i, D2TxtLinkStrc ** ppLink, int * pnLines) {
     return DT::CompileTxt(nullptr, (char *)kSmall[i].szName, fields, pnLines, kSmall[i].nRecord);
 }
 
-// Compiles every small table and compcode into sgtDataTable, frees them with FreeMiscTxtTables
+// Compiles every small table and compcode into sgtDataTables, frees them with FreeMiscTxtTables
 // under bUseTxt (the build that loads them), and checks a few rows on the way.
 void CompileAndFreeAll() {
-    D2DataTableTxtStrc & t = MT::sgtDataTable;
+    D2DataTableTxtStrc & t = MT::sgtDataTables;
     t.bUseTxt = 0;   // only while compiling: CompileTxt writes .bin caches under bUseTxt
     int nCompCode = 0;
     D2TxtLinkStrc * pCompLink = nullptr;
@@ -142,7 +142,7 @@ using namespace c6_datatbls;
 TEST_CASE("d2common: c6 tables compile the same rows from the .txt as from the .bin") {
     ENGINE_TEST_REQUIRE_DATA();
     SavedTables saved;
-    MT::sgtDataTable.bUseTxt = 0;
+    MT::sgtDataTables.bUseTxt = 0;
     for (int i = 0; i < kSmallCount; ++i) {
         CAPTURE(i);
         gbTxtAllocCountHeader = 1;
@@ -209,13 +209,13 @@ TEST_CASE("d2common: c6 tables FreeMiscTxtTables frees the small tables in both 
     gbTxtAllocCountHeader = 1;
     int nCompCode = 0;
     D2BinFieldInputStrc comp[1] = {{(char *)"end", FIELDTYPE_END, 0, 0, nullptr}};
-    MT::sgtDataTable.bUseTxt = 0;
-    MT::sgtDataTable.pTxtCompCode = (D2CompCodeTxt *)DT::CompileTxt(nullptr, (char *)"compcode", comp, &nCompCode, 4);
-    MT::sgtDataTable.pTxtCompCodeLink = nullptr;
-    CHECK(nCompCode == ((int32_t *)MT::sgtDataTable.pTxtCompCode)[-1]);
+    MT::sgtDataTables.bUseTxt = 0;
+    MT::sgtDataTables.pTxtCompCode = (D2CompCodeTxt *)DT::CompileTxt(nullptr, (char *)"compcode", comp, &nCompCode, 4);
+    MT::sgtDataTables.pTxtCompCodeLink = nullptr;
+    CHECK(nCompCode == ((int32_t *)MT::sgtDataTables.pTxtCompCode)[-1]);
     DT::FreeMiscTxtTables();
-    MT::sgtDataTable.bUseTxt = 1;
-    MT::sgtDataTable.pTxtCompCode = nullptr;   // and a missing table is skipped
+    MT::sgtDataTables.bUseTxt = 1;
+    MT::sgtDataTables.pTxtCompCode = nullptr;   // and a missing table is skipped
     DT::FreeMiscTxtTables();
 }
 
@@ -224,7 +224,7 @@ TEST_CASE("d2common: c6 tables FreeMiscTxtTables frees the small tables in both 
 TEST_CASE("d2common: c6 tables pettype compiles alike from .txt and .bin and frees in both modes") {
     ENGINE_TEST_REQUIRE_DATA();
     SavedTables saved;
-    D2DataTableTxtStrc & t = MT::sgtDataTable;
+    D2DataTableTxtStrc & t = MT::sgtDataTables;
     t.bUseTxt = 0;
     gbTxtAllocCountHeader = 1;
     DT::AllocTxtPettype(nullptr);

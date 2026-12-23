@@ -164,7 +164,7 @@ TEST_CASE("d2cmp: a DT1 in its minimal form keeps the file's tile records and fi
         D2TileLibraryHeaderStrc * pLib = nullptr;
         Tilecmp::FixupMinimalPointers((D2TileLibraryHeaderStrc *)pRaw, &pLib, (char *)szFile);
         REQUIRE(pLib != nullptr);
-        CHECK(pLib->nVersion == 7);
+        CHECK(pLib->dwVersion == 7);
         CHECK(pLib->dwFlags == ((nFlags & ~2) | 4));
         CHECK(strcmp(pLib->szLibraryName, szFile) == 0);
         REQUIRE(pLib->nTiles == tFile.Tiles());
@@ -463,7 +463,7 @@ struct RgbLibrary {
     D2TileLibraryHeaderStrc * pLib;
     explicit RgbLibrary(int32_t nSubTiles) {
         pLib = (D2TileLibraryHeaderStrc *)Alloc(sizeof(D2TileLibraryHeaderStrc));
-        pLib->nVersion = 7;
+        pLib->dwVersion = 7;
         pLib->dwFlags = 1;
         pLib->nTiles = 1;
         pLib->pTiles = (D2TileLibraryEntryStrc *)Alloc(sizeof(D2TileLibraryEntryStrc));
@@ -582,7 +582,7 @@ TEST_CASE("d2cmp: DeepCopyWithRecompression indexes and packs every subtile form
     Tilecmp::DeepCopyWithRecompression(t.pLib, &pDst, (void *)&RgbToIndex);
     REQUIRE(pDst != nullptr);
     CHECK(pDst->dwFlags == 0);
-    CHECK(pDst->nVersion == 7);
+    CHECK(pDst->dwVersion == 7);
     REQUIRE(pDst->nTiles == 1);
     D2TileLibraryEntryStrc * pTile = pDst->pTiles;
     REQUIRE(pTile->nSubTiles == 5);
@@ -742,7 +742,7 @@ TEST_CASE("d2cmp: a tile library serialised into one block reads back in place")
     aTiles[1].nSubTiles = 1;
     aTiles[1].pSubTiles = &aSub[2];
     D2TileLibraryHeaderStrc tLib = {};
-    tLib.nVersion = 7;
+    tLib.dwVersion = 7;
     tLib.nTiles = 2;
     tLib.pTiles = aTiles;
 

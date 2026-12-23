@@ -38,6 +38,7 @@ const struct {
     {"D2RoomCollisionGridStrc", "sCoords", "tCoords"},
     {"ROOM", "sCoords", "tCoords"},
     {"D2UnitStrc", "eUnitType", "eType"},
+    {"D2QuestDataStrc", "fpSequenceFilter", "pSequence"},
     {"D2UnitStrc", "nUnitGUID", "dwId"},
     {"D2UnitStrc", "pRoomNext", "ptRoomNext"},
     {"D2ClientStrc", "nAct", "bAct"},

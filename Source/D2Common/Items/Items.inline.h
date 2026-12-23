@@ -64,7 +64,7 @@ static inline uint32_t ITEM_CheckItemDataFlagInline(D2UnitStrc * pItem, eD2ItemF
 }
 
 static inline D2ItemStatCostTxt * TXT_ItemStatCost_GetLineInline(eD2UnitStat eUnitStat) {
-    if ((int)eUnitStat >= 0 && (int)eUnitStat < sgptDataTable->nTxtItemStatCostSize) {
+    if ((int)eUnitStat >= 0 && (int)eUnitStat < sgptDataTable->nNumStats) {
       return sgptDataTable->pTxtItemStatCost + eUnitStat;
     }
 
@@ -75,7 +75,7 @@ static inline D2ItemStatCostTxt * TXT_ItemStatCost_GetLineInline(eD2UnitStat eUn
 // its own bounds-test order (the asm tells the three apart). The reader halts, so VC8 refuses a
 // plain inline there.
 static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetStatCostRecordInline(eD2UnitStat eUnitStat) {
-    if ((int)eUnitStat < sgptDataTable->nTxtItemStatCostSize && (int)eUnitStat >= 0) {
+    if ((int)eUnitStat < sgptDataTable->nNumStats && (int)eUnitStat >= 0) {
       return sgptDataTable->pTxtItemStatCost + eUnitStat;
     }
 
@@ -83,7 +83,7 @@ static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetStatCostRecordInline(eD2UnitS
 }
 
 static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetItemStatCostTxtInline(eD2UnitStat eUnitStat) {
-    if ((int)eUnitStat < 0 || (int)eUnitStat >= sgptDataTable->nTxtItemStatCostSize) {
+    if ((int)eUnitStat < 0 || (int)eUnitStat >= sgptDataTable->nNumStats) {
       return nullptr;
     }
 

@@ -29,7 +29,7 @@ struct D2TileLibraryHashStrc {
 #ifndef D2_DEFINED_D2TileLibraryHeaderStrc
 #define D2_DEFINED_D2TileLibraryHeaderStrc
 struct D2TileLibraryHeaderStrc {
-    /* 0x000 */ int nVersion; // DT1 header major version
+    /* 0x000 */ int dwVersion; // DT1 header major version
     /* 0x004 */ int dwFlags; // DT1 header second dword; FreeTileCache tests 4 (single block, free only the header) and 8 (halt)
     /* 0x008 */ char szLibraryName[260];
     /* 0x10C */ int nTiles; // tile count; FreeTileCache walks pTiles[0..nTiles)

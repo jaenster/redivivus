@@ -124,7 +124,7 @@ void __fastcall RemapFramePaletteIndices(DC6Block * pFrame, BYTE * pPaletteRemap
 void __fastcall ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, pfnRGBToPaletteIndex pfnPaletteRemap, uint32_t dwColorKey) {
     // The colour key is a packed RGB triple, compared byte by byte.
     const uint8_t* pKeyRGB = (const uint8_t*)&dwColorKey;
-    if (!(pDCC->nFlags & 4)) {
+    if (!(pDCC->dwFlags & CELFILE_24BIT)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
     }
@@ -1377,7 +1377,7 @@ void __fastcall DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int3
 
 // Decompress indexed RLE frames from a source DCC linked-list and write palette-converted DC6Block frames into a destination DC6 sprite
 void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pDCCDest) {
-    if (pDCCSrc->dwFlags & 4) {
+    if (pDCCSrc->dwFlags & CELFILE_24BIT) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
       exit(-1);
     }

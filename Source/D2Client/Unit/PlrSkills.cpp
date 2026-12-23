@@ -149,7 +149,7 @@ static void __stdcall sStatesRemoveOverlayById(D2UnitStrc * pUnit, int32_t nOver
 // 1.14d mac: 00125f1b
 void __fastcall SetFuncProgressiveCharge(D2UnitStrc * pUnit, eD2States eState) {
     D2StatesTxt* pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-    if (!(pStatesTxt && pStatesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pStatesTxt->pgsvoverlay > 0 && (int)pStatesTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize && pStatesTxt->stat >= 0 && (int)pStatesTxt->stat <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
+    if (!(pStatesTxt && pStatesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pStatesTxt->pgsvoverlay > 0 && (int)pStatesTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize && pStatesTxt->stat >= 0 && (int)pStatesTxt->stat <= D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return;
     }
 
@@ -170,7 +170,7 @@ void __fastcall SetFuncProgressiveCharge(D2UnitStrc * pUnit, eD2States eState) {
 // 1.14d mac: 0012614d
 void __fastcall RemFuncProgressiveCharge(D2UnitStrc * pUnit, eD2States eState) {
     D2StatesTxt* pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-    if (!(pStatesTxt && pStatesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pStatesTxt->pgsvoverlay > 0 && (int)pStatesTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize && pStatesTxt->stat >= 0 && (int)pStatesTxt->stat <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
+    if (!(pStatesTxt && pStatesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pStatesTxt->pgsvoverlay > 0 && (int)pStatesTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize && pStatesTxt->stat >= 0 && (int)pStatesTxt->stat <= D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return;
     }
 
@@ -1116,7 +1116,7 @@ D2StatListExStrc * __fastcall D2GSHandleAddSTatUnit(D2UnitStrc * pUnit, D2StatLi
     }
 
     D2ItemStatCostTxt* pItemStatCostTxt;
-    if ((pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr) && pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[1]) {
+    if ((pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr) && pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[1]) {
       D2Common::Units::UpdateAnimSpeed(pUnit, ".\\UNIT\\PlrSkills.cpp", 0x5d2);
     }
 

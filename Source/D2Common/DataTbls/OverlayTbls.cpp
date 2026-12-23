@@ -34,11 +34,11 @@ uint32_t gaOverlayVariantCodes2[12] = {
 
 namespace D2Common::DATATBLS::OverlayTbls {
 
-// Compiles Overlay.txt into the in-memory overlay table during data-table init. Declares the column schema (overlay name, filename, version, Frames, PreDraw, 1ofN, Dir, animrate, Beta, X/Yoffset, height/range/light fields, Trans, RGB color, NumDirections, LocalBlood) with field types and struct offsets, creates the overlay TxtLink lookup (CreateTxtLinkStrc) into sgtDataTable.pTxtOverlayLink, then calls DataTbls::CompileTxt (record size 0x84) storing the result in sgtDataTable.pTxtOverlay / nTxtOverlaySize. Allocates from pMemory. (Several column-name string literals decompile as raw global addresses; they are the in-binary .rdata column names.)
+// Compiles Overlay.txt into the in-memory overlay table during data-table init. Declares the column schema (overlay name, filename, version, Frames, PreDraw, 1ofN, Dir, animrate, Beta, X/Yoffset, height/range/light fields, Trans, RGB color, NumDirections, LocalBlood) with field types and struct offsets, creates the overlay TxtLink lookup (CreateTxtLinkStrc) into sgtDataTables.pTxtOverlayLink, then calls DataTbls::CompileTxt (record size 0x84) storing the result in sgtDataTables.pTxtOverlay / nTxtOverlaySize. Allocates from pMemory. (Several column-name string literals decompile as raw global addresses; they are the in-binary .rdata column names.)
 // 1.14d mac: 0014af34
 void __fastcall AllocTxtOverlay(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc aFieldDefs[26] = {
-      {"overlay", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtOverlayLink},
+      {"overlay", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTables.pTxtOverlayLink},
       {"Filename", FIELDTYPE_ASCII, 0x40, 2, 0},
       {"version", FIELDTYPE_SHORT, 0, 0x42, 0},
       {"Frames", FIELDTYPE_INT, 0, 0x44, 0},
@@ -65,15 +65,15 @@ void __fastcall AllocTxtOverlay(D2PoolManagerStrc * pMemory) {
       {"LocalBlood", FIELDTYPE_CHAR, 0, 0x81, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtOverlayLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\OverlayTbls.cpp", 0x38);
-    MonsterTbls::sgtDataTable.pTxtOverlay = (D2OverlayTxt*)DataTbls::CompileTxt(pMemory, "overlay", aFieldDefs, &MonsterTbls::sgtDataTable.nTxtOverlaySize, 0x84);
+    MonsterTbls::sgtDataTables.pTxtOverlayLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\OverlayTbls.cpp", 0x38);
+    MonsterTbls::sgtDataTables.pTxtOverlay = (D2OverlayTxt*)DataTbls::CompileTxt(pMemory, "overlay", aFieldDefs, &MonsterTbls::sgtDataTables.nTxtOverlaySize, 0x84);
 }
 
 // 1.14d mac: 0014afe1
 void __stdcall FreeOverlayTables() {
-    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtOverlayLink);
-    DataTbls::UnloadBin(MonsterTbls::sgtDataTable.pTxtOverlay);
-    MonsterTbls::sgtDataTable.pTxtOverlay = 0;
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTables.pTxtOverlayLink);
+    DataTbls::UnloadBin(MonsterTbls::sgtDataTables.pTxtOverlay);
+    MonsterTbls::sgtDataTables.pTxtOverlay = 0;
 }
 
 int32_t __stdcall GetFrames(int32_t nOverlayId) {

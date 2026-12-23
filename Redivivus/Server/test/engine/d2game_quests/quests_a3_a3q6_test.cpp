@@ -549,7 +549,7 @@ TEST_CASE("quests: A3Q6 rejoin restore and InitData") {
     CHECK(pQuest->nQuestIdReal == QUEST_TheGuardian);
     CHECK(pQuest->nInitNo == 6);
     CHECK(pQuest->fpActiveFilter == A3Q6::ActiveFilter);
-    CHECK(pQuest->fpSequenceFilter == A3Q6::SequenceFilter);
+    CHECK(pQuest->pSequence == A3Q6::SequenceFilter);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == A3Q6::MonsterKilledCallback);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == A3Q6::ChangedLevelCallback);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q6 != nullptr);

@@ -64,7 +64,7 @@ TEST_CASE("quests: A5Q2 InitData wires the Rescue on Mount Arreat slot") {
     CHECK(tQuest.nInitNo == 4);
     CHECK(tQuest.fpStatusFilter == nullptr);
     CHECK(tQuest.fpActiveFilter == A5Q2::ActiveFilter);
-    CHECK(tQuest.fpSequenceFilter == A5Q2::SequenceFilter);
+    CHECK(tQuest.pSequence == A5Q2::SequenceFilter);
     // Printed QUEST_SpokeToMalachai (33) is consumed as the internal slot 33, Prison of Ice.
     CHECK((int)tQuest.nSequenceQuestId == (int)QUESTINT_PrisonOfIce);
     CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0xe] == A5Q2::PlayerJoinedGameCallback);

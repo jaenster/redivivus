@@ -93,7 +93,7 @@ typedef void (__fastcall *fpFlagOperations)(int * pFlag, int nFlag);
 #define D2_DEFINED_D2GemsTableStrc
 struct D2GemsTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ D2GemsTxt * pTable;
+    /* 0x04 */ D2GemsTxt * ptItemMods;
 };
 #endif // D2_DEFINED_D2GemsTableStrc
 
@@ -130,9 +130,9 @@ namespace D2Common::DATATBLS::BeltsTbls {
 extern D2BeltsTxt * pTxtBelts;
 } // namespace D2Common::DATATBLS::BeltsTbls
 namespace D2Common::DATATBLS::ItemTbls {
-extern D2MagicAffixTableStrc gsMagicAffixTable;
+extern D2MagicAffixTableStrc sgtMagicItemModsDataTblDesc;
 extern D2MagicAffixTableStrc pTxtMagicAffixes;
-extern D2GemsTableStrc nTxtGemsSize;
+extern D2GemsTableStrc sgtGemItemModsDataTblDesc;
 } // namespace D2Common::DATATBLS::ItemTbls
 namespace D2Common::DATATBLS::LvlTbls {
 extern int nTxtLvlTypesSize;
@@ -144,7 +144,7 @@ extern D2LvlSubTxt * sgpTxtLvlSub;
 extern int nTxtLvlSubSize;
 } // namespace D2Common::DATATBLS::LvlTbls
 namespace D2Common::DATATBLS::MonsterTbls {
-extern D2DataTableTxtStrc sgtDataTable;
+extern D2DataTableTxtStrc sgtDataTables;
 extern unsigned int gnMonItemPercentTxtRecordCount;
 } // namespace D2Common::DATATBLS::MonsterTbls
 namespace D2Common::DATATBLS::ObjectTbls {

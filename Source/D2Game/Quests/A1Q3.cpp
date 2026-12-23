@@ -152,23 +152,23 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
               pA1Q3Data->bQuestAccepted = 1;
               /* SetQuestRecordState(QUEST_ToolsOfTheTrade, JustCompleted=0xd) — server-side
                          record mark on nStateFlag 4->5 */ SetQuestRecordState(pQuestData->pGame, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted);
-              /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+              /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->pSequence);
               if (bQuestState) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa);
                 exit(-1);
               }
 
-              pQuestData->fpSequenceFilter(pQuestData);
+              pQuestData->pSequence(pQuestData);
             } else if (pA1Q3Data->bSequenceReady) {
               pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
               if (pNextQuestData) {
-                /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+                /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->pSequence);
                 if (bQuestState) {
                   Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x102);
                   exit(-1);
                 }
 
-                pNextQuestData->fpSequenceFilter(pNextQuestData);
+                pNextQuestData->pSequence(pNextQuestData);
               }
             }
           }
@@ -598,7 +598,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
     return true;
 }
 
-// SequenceFilter (A1Q3) — quest-sequence advance hook. If nStateFlag==0 and in-introduction: set nStateFlag to 1 (kick the quest into started state). If nStateFlag==5 (done) or not in-introduction: chain to the next quest in the sequence (nSequenceQuestId = A1Q4 Sisters to the Slaughter) by calling its fpSequenceFilter. No quest-record writes.
+// SequenceFilter (A1Q3) — quest-sequence advance hook. If nStateFlag==0 and in-introduction: set nStateFlag to 1 (kick the quest into started state). If nStateFlag==5 (done) or not in-introduction: chain to the next quest in the sequence (nSequenceQuestId = A1Q4 Sisters to the Slaughter) by calling its pSequence. No quest-record writes.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp
 // 1.14d mac: 0021a139
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
@@ -612,13 +612,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag == 5 || pQuestData->bIsNotIntroduction == '\0') {
       pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pSeqQuestData) {
-        /* FARPROC lpfn for IsBadCodePtr */ bIsBad = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+        /* FARPROC lpfn for IsBadCodePtr */ bIsBad = IsBadCodePtr((FARPROC)pQuestData->pSequence);
         if (bIsBad) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x362);
           exit(-1);
         }
 
-        bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+        bResult = pSeqQuestData->pSequence(pSeqQuestData);
         return bResult;
       }
 
@@ -670,7 +670,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     pQuestData->nStateFlagPrev = 1;
 }
 
-// InitData (A1Q3) — quest constructor. Allocates the A1Q3-specific struct (0xa4 bytes), wires up the per-state handler table (slots 0,2,3,4,6,9,10,0xb,0xd,0xe -> the Q03_Callback_* fns), sets fpSequenceFilter/fpStatusFilter/fpActiveFilter, the Charsi NPC message table (mon 0x9a, string 0x92, menu), nQuestIdReal=ToolsOfTheTrade, nSequenceQuestId=A1Q4 SistersToTheSlaughter, nInitNo=5, bIsActive=true, nStateFlag=0, then zero-inits the struct (bMalusTaken/bCharsiNotified/bQuestAccepted/nMalusMode=0) and resets the participant GUID list. No quest-record writes.
+// InitData (A1Q3) — quest constructor. Allocates the A1Q3-specific struct (0xa4 bytes), wires up the per-state handler table (slots 0,2,3,4,6,9,10,0xb,0xd,0xe -> the Q03_Callback_* fns), sets pSequence/fpStatusFilter/fpActiveFilter, the Charsi NPC message table (mon 0x9a, string 0x92, menu), nQuestIdReal=ToolsOfTheTrade, nSequenceQuestId=A1Q4 SistersToTheSlaughter, nInitNo=5, bIsActive=true, nStateFlag=0, then zero-inits the struct (bMalusTaken/bCharsiNotified/bQuestAccepted/nMalusMode=0) and resets the participant GUID list. No quest-record writes.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp
 // 1.14d mac: 00219690
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -686,7 +686,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->pNpcMessages = A1Q3::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nQuestIdReal = QUEST_ToolsOfTheTrade;

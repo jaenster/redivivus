@@ -769,7 +769,7 @@ const F kFields32[] = {
     {"nSubQuestId", RP_OFF(R32, nSubQuestId), RP_SIZE(R32, nSubQuestId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"fpStatusFilter", RP_OFF(R32, fpStatusFilter), RP_SIZE(R32, fpStatusFilter) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"fpActiveFilter", RP_OFF(R32, fpActiveFilter), RP_SIZE(R32, fpActiveFilter) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"fpSequenceFilter", RP_OFF(R32, fpSequenceFilter), RP_SIZE(R32, fpSequenceFilter) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pSequence", RP_OFF(R32, pSequence), RP_SIZE(R32, pSequence) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pPrev", RP_OFF(R32, pPrev), RP_SIZE(R32, pPrev) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 32, (uint32_t)sizeof(D2QuestDataStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
@@ -6273,8 +6273,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0x2351c32126ff6b26ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0x698c313eff1e4651ull};
+        0x568f4e91e3a3cfaaull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0x9010f1e9bea18769ull};
     return s;
 }
 

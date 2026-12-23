@@ -752,7 +752,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GameListEntryStrc {
 #define D2_DEFINED_D2GemsTableStrc
 struct D2GemsTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ D2GemsTxt * pTable;
+    /* 0x04 */ D2GemsTxt * ptItemMods;
 };
 #endif // D2_DEFINED_D2GemsTableStrc
 

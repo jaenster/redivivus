@@ -159,7 +159,7 @@ int32_t __fastcall RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, i
     D2ItemClassCandidateStrc aCandidates[1024];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pArmor;
-    int nStartIdx = (int)(pItemTxt - pItemsTable->pItems);
+    int nStartIdx = (int)(pItemTxt - pItemsTable->ptItemStats);
     int nItemCount = (int)(pItemsTable->pMisc - pItemTxt);
     int nCandidates = 0;
     if (!pItemTxt) {
@@ -198,7 +198,7 @@ int32_t __fastcall RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, 
     D2ItemClassCandidateStrc aCandidates[1024];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pWeapons;
-    int nStartIdx = (int)(pItemTxt - pItemsTable->pItems);
+    int nStartIdx = (int)(pItemTxt - pItemsTable->ptItemStats);
     int nItemCount = (int)(pItemsTable->pArmor - pItemTxt);
     int nCandidates = 0;
     if (!pItemTxt) {
@@ -237,8 +237,8 @@ int32_t __fastcall RollMiscItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, in
     D2ItemClassCandidateStrc aiCandidateArr[1024];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pMisc;
-    int nFirstIndex = (int)(pItemTxt - pItemsTable->pItems);
-    int nItemCount = (int)(&pItemsTable->pItems[pItemsTable->nSize] - pItemTxt);
+    int nFirstIndex = (int)(pItemTxt - pItemsTable->ptItemStats);
+    int nItemCount = (int)(&pItemsTable->ptItemStats[pItemsTable->nSize] - pItemTxt);
     int nCandidateCount = 0;
     if (!pItemTxt) {
       return -1;

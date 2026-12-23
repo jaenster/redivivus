@@ -932,7 +932,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->fpActiveFilter = ActiveFilter;
     D2QuestDataA4Q2Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA4Q2Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x418);
     pQuestData->pQuestSpecificData.pA4Q2 = pQuestSpecificData;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
 }
 

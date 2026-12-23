@@ -1738,7 +1738,7 @@ void __fastcall ExecuteClientProgressWithAura(D2UnitStrc * pUnit, D2UnitStrc * p
     }
 
     short int nAuraState = pSkillTxt->aurastate;
-    if (!(nAuraState >= 0 && (int)nAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
+    if (!(nAuraState >= 0 && (int)nAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return;
     }
 

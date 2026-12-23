@@ -471,7 +471,7 @@ int32_t __fastcall ApplyCurseToUnit(D2UnitStrc * pUnit, D2NecroSkillArgStrc * pN
     }
 
     for (int i = 1; i < (int)_countof(pNecroSkillArg->eStat); ++i) {
-      if ((int)pNecroSkillArg->eStat[i] >= 0 && (int)pNecroSkillArg->eStat[i] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if ((int)pNecroSkillArg->eStat[i] >= 0 && (int)pNecroSkillArg->eStat[i] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         const int32_t nStatValue = ClampResistPenalty(pUnit, pNecroSkillArg->eStat[i], pNecroSkillArg->aSkillCalc[i]);
         if (nStatValue) {
           D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatListEx, pNecroSkillArg->eStat[i], nStatValue, 0);
@@ -510,7 +510,7 @@ BOOL __fastcall SrvDoFuncCastCurseAoE(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     if (!pSkillsTxt) {
       return 0;
     }
-    if (pSkillsTxt->aurastat[0] < -1 || (int)pSkillsTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+    if (pSkillsTxt->aurastat[0] < -1 || (int)pSkillsTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       return 0;
     }
     if (pSkillsTxt->auratargetstate < 0 || (int)pSkillsTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
@@ -537,7 +537,7 @@ BOOL __fastcall SrvDoFuncCastCurseAoE(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     sNecroArg.nDurationInFrames = nDuration;
     sNecroArg.bUpdateAnimSpeed = 0;
     for (int i = 0; i < (int)_countof(pSkillsTxt->aurastat); ++i) {
-      if (pSkillsTxt->aurastat[i] < 0 || (int)pSkillsTxt->aurastat[i] >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (pSkillsTxt->aurastat[i] < 0 || (int)pSkillsTxt->aurastat[i] >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         sNecroArg.eStat[i] = ~UNITSTAT_strength;
         break;
       }
@@ -585,13 +585,13 @@ void __fastcall ApplyDimVision(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitSt
       sNecroArg.bUpdateAnimSpeed = 0;
       for (int i = 0; i < (int)_countof(pSkillsTxt->aurastat); ++i) {
         const short nStatId = pSkillsTxt->aurastat[i];
-        if (nStatId < 0 || nStatId >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+        if (nStatId < 0 || nStatId >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
           sNecroArg.eStat[i] = ~UNITSTAT_strength;
           break;
         }
 
         eD2UnitStat eStat = (eD2UnitStat)nStatId;
-        D2ItemStatCostTxt* pItemStatCostTxt = (int)eStat >= 0 && (int)eStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStat : nullptr;
+        D2ItemStatCostTxt* pItemStatCostTxt = (int)eStat >= 0 && (int)eStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStat : nullptr;
         if (!pItemStatCostTxt) {
           break;
         }
@@ -653,7 +653,7 @@ BOOL __fastcall SrvDoFuncCastCorpseSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     if (!CheckCorpseTarget(pGame, pUnit, pCorpse)) {
       return 0;
     }
-    if (pSkillsTxt->aurastat[0] < -1 || (int)pSkillsTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize || pSkillsTxt->auratargetstate < 0 || (int)pSkillsTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if (pSkillsTxt->aurastat[0] < -1 || (int)pSkillsTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nNumStats || pSkillsTxt->auratargetstate < 0 || (int)pSkillsTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return 0;
     }
     if (pUnit) {
@@ -756,7 +756,7 @@ int32_t __fastcall ApplyConvertToUnit(D2UnitStrc * pUnit, D2SkillAuraCtxStrc * p
     int32_t* pStatIdCursor = &pCtx->anStatIds[1];
     for (int iStatLoop = 0; iStatLoop < 5; iStatLoop++) {
       eStatId = *pStatIdCursor;
-      if ((int)eStatId >= 0 && (int)eStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if ((int)eStatId >= 0 && (int)eStatId < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         nClampedStatCalc = ClampResistPenalty(pUnit, eStatId, pStatIdCursor[6]);
         if (nClampedStatCalc) {
           D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatListEx, *pStatIdCursor, nClampedStatCalc, 0);
@@ -789,7 +789,7 @@ BOOL __fastcall SrvDoFuncCastConvertAoE(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     short int wCurAuraStatId;
     short int* pSkill;
     pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (pSkillsTxt && pSkillsTxt->aurastat[0] >= -1 && (int)pSkillsTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize && pSkillsTxt->auratargetstate >= 0 && (int)pSkillsTxt->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if (pSkillsTxt && pSkillsTxt->aurastat[0] >= -1 && (int)pSkillsTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats && pSkillsTxt->auratargetstate >= 0 && (int)pSkillsTxt->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       int32_t nRadius;
       if (pUnit) {
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
@@ -810,7 +810,7 @@ BOOL __fastcall SrvDoFuncCastConvertAoE(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       pSkill = (short int*)&pSkillsTxt->aurastat[1];
       do {
         wCurAuraStatId = *pSkill;
-        if (wCurAuraStatId < 0 || (int)wCurAuraStatId >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+        if (wCurAuraStatId < 0 || (int)wCurAuraStatId >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
           pGameArg.anStatIds[iAuraStatIdx] = -1;
           break;
         }
@@ -1008,9 +1008,9 @@ BOOL __fastcall ApplySummonBuffs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
     }
 
     for (int i = 0; i < (int)_countof(pSkillsTxt->passivestat); i++) {
-      if (pSkillsTxt->passivestat[i] >= 0 && pSkillsTxt->passivestat[i] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (pSkillsTxt->passivestat[i] >= 0 && pSkillsTxt->passivestat[i] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         eD2UnitStat eStatId = (eD2UnitStat)pSkillsTxt->passivestat[i];
-        D2ItemStatCostTxt* pStatCostTxt = (int)eStatId >= 0 && (int)eStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStatId : nullptr;
+        D2ItemStatCostTxt* pStatCostTxt = (int)eStatId >= 0 && (int)eStatId < D2Common::ITEMS::Items::sgptDataTable->nNumStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStatId : nullptr;
         if (pStatCostTxt) {
           int32_t nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nSkillLvl);
           D2Common::Stats::StatsEx::AddUnitStat(pSummon, eStatId, nValue, 0);
@@ -1027,9 +1027,9 @@ BOOL __fastcall ApplySummonBuffs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
 
     D2StatListExStrc* pStatList = nullptr;
     for (int i = 0; i < (int)_countof(pSkillsTxt->aurastat); i++) {
-      if (pSkillsTxt->aurastat[i] >= 0 && pSkillsTxt->aurastat[i] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (pSkillsTxt->aurastat[i] >= 0 && pSkillsTxt->aurastat[i] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         eD2UnitStat eStatId = (eD2UnitStat)pSkillsTxt->aurastat[i];
-        D2ItemStatCostTxt* pStatCostTxt = (int)eStatId >= 0 && (int)eStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStatId : nullptr;
+        D2ItemStatCostTxt* pStatCostTxt = (int)eStatId >= 0 && (int)eStatId < D2Common::ITEMS::Items::sgptDataTable->nNumStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStatId : nullptr;
         if (pStatCostTxt) {
           int32_t nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], eSkill, nSkillLvl);
           if (nValue) {
@@ -1995,14 +1995,14 @@ BOOL __fastcall ItemEventBoneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEven
         }
 
         eAuraStat = (eD2UnitStat)pSkillTxt->aurastat[1];
-        if (!((int)eAuraStat >= 0 && (int)eAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
+        if (!((int)eAuraStat >= 0 && (int)eAuraStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
           return 0;
         }
 
         nAbsorbDelta = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eAuraStat, 0);
         if (nAbsorbDelta > 0) {
           eAuraStat = (eD2UnitStat)pSkillTxt->aurastat[0];
-          if ((int)eAuraStat < 0 || (int)eAuraStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+          if ((int)eAuraStat < 0 || (int)eAuraStat >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
             return 0;
           }
 

@@ -171,7 +171,7 @@ TEST_CASE("d2common: experience thresholds and levels from experience") {
 // difficultylevels.txt (1.13c/1.14d): ResistPenalty 0/-40/-100, DeathExpPenalty 0/5/10.
 TEST_CASE("d2common: difficulty rows are clamped to normal..hell") {
     ENGINE_TEST_REQUIRE_DATA();
-    REQUIRE(Data()->nTxtDifficultyLevelsSize == 3);
+    REQUIRE(Data()->nNumDifficultyLevels == 3);
     D2DifficultyLevelsTxt * pNormal = Tbls::GetDifficultyLevels(0);
     D2DifficultyLevelsTxt * pNightmare = Tbls::GetDifficultyLevels(1);
     D2DifficultyLevelsTxt * pHell = Tbls::GetDifficultyLevels(2);

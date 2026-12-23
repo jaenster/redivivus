@@ -153,12 +153,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted)) {
         if (pQuestData->nStateFlag != 5) {
           SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x128);
-          if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
+          if (IsBadCodePtr((FARPROC)pQuestData->pSequence)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
             exit(-1);
           }
 
-          pQuestData->fpSequenceFilter(pQuestData);
+          pQuestData->pSequence(pQuestData);
           pQuestData->nQuestPacketFlags = '\0';
           SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 0);
         }
@@ -564,7 +564,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     return false;
 }
 
-// SequenceFilter (A5Q2 Rescue on Mount Arreat) -- fpSequenceFilter, chains quest unlock progression.
+// SequenceFilter (A5Q2 Rescue on Mount Arreat) -- pSequence, chains quest unlock progression.
 // If this quest's server stateFlag isn't yet 5 (fully done) and it's in the log, ensures stateFlag is at least 1
 // and returns (don't unlock the next quest yet). Once done (stateFlag==5), looks up the next quest in the chain
 // (nSequenceQuestId) and invokes ITS sequence filter, propagating the "you may now start the next quest" unlock.
@@ -582,13 +582,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pSeqQuestData) {
-      BOOL bInvalidPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      BOOL bInvalidPtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bInvalidPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cd);
         exit(-1);
       }
 
-      bool nErrorLine = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+      bool nErrorLine = pSeqQuestData->pSequence(pSeqQuestData);
       return nErrorLine;
     }
 
@@ -651,7 +651,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // [0]=Callback_00 (gossip select), [2]=Callback_02, [3]=Callback_03, [8]=Callback_08 (deaths), [0xa]=Callback_10
 // (leave), [0xb]=Callback_11 (Qual-Kehk reward), [0xd]=Callback_13 (restore), [0xe]=Callback_14. Sets pNpcMessages
 // (line 0x4e80 for NPC 0x203 Qual-Kehk), bIsActive, stateFlag=0, nQuestIdReal=QUEST_RescueOnMountArreat, nInitNo=4,
-// fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, nSequenceQuestId=QUEST_SpokeToMalachai,
+// fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_SpokeToMalachai,
 // and zeroes the participant GUID list.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q2.cpp
 // 1.14d mac: 0023b303
@@ -675,7 +675,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->fpStatusFilter = 0;
     pQuestData->nInitNo = 4;
     pQuestData->fpActiveFilter = ActiveFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SpokeToMalachai;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);

@@ -87,7 +87,7 @@ BOOL __fastcall PlayerUpdateFallenAngelState(::SGAMEDATA * pGame, D2UnitStrc * p
     return 0;
 }
 
-// SequenceFilter — chains to the prerequisite quest's filter (nSequenceQuestId = QUEST_SpokeToTyrael). Runs only when this quest's stateflag==5 (finalized) or post-introduction; validates the linked quest's fpSequenceFilter ptr (halts on bad ptr) then invokes it. Propagates Fallen Angel completion into the Act 4 quest sequence/Tyrael dialog gating.
+// SequenceFilter — chains to the prerequisite quest's filter (nSequenceQuestId = QUEST_SpokeToTyrael). Runs only when this quest's stateflag==5 (finalized) or post-introduction; validates the linked quest's pSequence ptr (halts on bad ptr) then invokes it. Propagates Fallen Angel completion into the Act 4 quest sequence/Tyrael dialog gating.
 // 1.14d mac: 00235f36
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
@@ -96,13 +96,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pSeqQuestData) {
-      BOOL bIsBad = IsBadCodePtr((FARPROC)pSeqQuestData->fpSequenceFilter);
+      BOOL bIsBad = IsBadCodePtr((FARPROC)pSeqQuestData->pSequence);
       if (bIsBad) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
         exit(-1);
       }
 
-      bool bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+      bool bResult = pSeqQuestData->pSequence(pSeqQuestData);
       return bResult;
     }
 
@@ -161,13 +161,13 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           if (_bRewardOrCompletion) {
             if (pQuestData->nStateFlag != 5) {
               SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0xde);
-              /* FARPROC lpfn for IsBadCodePtr */ _bRewardOrCompletion = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+              /* FARPROC lpfn for IsBadCodePtr */ _bRewardOrCompletion = IsBadCodePtr((FARPROC)pQuestData->pSequence);
               if (_bRewardOrCompletion) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
                 exit(-1);
               }
 
-              pQuestData->fpSequenceFilter(pQuestData);
+              pQuestData->pSequence(pQuestData);
               pQuestData->nQuestPacketFlags = '\0';
               SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 0);
             }
@@ -599,7 +599,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->fpActiveFilter = ActiveFilter;
     D2QuestDataA4Q1Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA4Q1Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0x2a0);
     pQuestData->pQuestSpecificData.pA4Q1 = pQuestSpecificData;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SpokeToTyrael;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
 }

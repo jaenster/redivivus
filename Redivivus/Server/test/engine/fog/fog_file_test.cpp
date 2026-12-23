@@ -195,9 +195,9 @@ TEST_CASE("fog: a synchronous async-data read loads the whole file") {
     AsyncData::SetPriority(pData, -9);
     CHECK(pData->nPriority == -5);
     CHECK(pData->nPriorityBeforeDefer == -2);
-    CHECK((pData->nFlags & 8) != 0);
+    CHECK((pData->dwFlags & 8) != 0);
     AsyncData::DeferPriorityUpdates(0);
-    CHECK((pData->nFlags & 8) == 0);
+    CHECK((pData->dwFlags & 8) == 0);
     CHECK(pData->nPriorityBeforeDefer == 0);
     CHECK(pData->pNextDeferred == nullptr);
 

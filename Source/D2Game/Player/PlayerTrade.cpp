@@ -374,7 +374,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           switch (pRecord->nOp) {
           case 0xf: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -389,7 +389,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
           case 0x10: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -404,7 +404,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
           case 0x11: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -419,7 +419,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
           case 0x12: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -434,7 +434,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
           case 0x13: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -449,7 +449,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
           case 0x14: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -464,7 +464,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
           case 0x15: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -479,7 +479,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
           case 0x16: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -494,7 +494,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
           case 0x17: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -509,7 +509,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
           case 0x18: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -524,7 +524,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
           case 0x19: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -539,7 +539,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
           case 0x1a: {
             eStatId = pRecord->nOpParam;
-            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
@@ -689,7 +689,7 @@ uint16_t __fastcall ItemSelectRandomItemClassByType(::SGAMEDATA * pGame, int32_t
         bTypeMatch = D2Common::ITEMS::Items::ItemTypesCheckEquivalence(nCurrentId, eItemType);
         if (bTypeMatch) {
           const uint16_t nExpansionItemFormat = 100;
-          const D2ItemsTxt* pItemRecord = pItemTbl->pItems + nCurrentId;
+          const D2ItemsTxt* pItemRecord = pItemTbl->ptItemStats + nCurrentId;
           if (pItemRecord->bSpawnable != '\0' && ((uint16_t)pItemRecord->wVersion < nExpansionItemFormat || pGame->wItemFormat >= nExpansionItemFormat) && (int)(uint32_t)(uint8_t)pItemRecord->nLevel <= nItemLevel) {
             aCandidateIds[nCandidateCount] = (uint16_t)nCurrentId;
             nCandidateCount++;
@@ -1117,7 +1117,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 3:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;
@@ -1129,7 +1129,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 4:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;
@@ -1141,7 +1141,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 5:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;
@@ -1153,7 +1153,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 6:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;
@@ -1165,7 +1165,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 7:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;
@@ -1177,7 +1177,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 8:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;
@@ -1189,7 +1189,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 9:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;
@@ -1201,7 +1201,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 10:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;
@@ -1213,7 +1213,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 11:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;
@@ -1225,7 +1225,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 12:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;
@@ -1237,7 +1237,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 13:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;
@@ -1249,7 +1249,7 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             }
             break;
           case 14:
-            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (pRecipe->nOpParam >= 0 && pRecipe->nOpParam <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nOpParam);
               if (!pStatCostTxt) {
                 continue;

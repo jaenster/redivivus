@@ -312,7 +312,7 @@ int __fastcall ApplyAuraStateToTarget(D2SkillCallbackContextStrc * pContext, D2U
       }
 
       const int32_t nStat = *pAuraStat;
-      if (nStat <= 0 || nStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (nStat <= 0 || nStat >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         continue;
       }
 
@@ -358,7 +358,7 @@ int __fastcall ApplyAuraStateToTarget(D2SkillCallbackContextStrc * pContext, D2U
         const int32_t nOldValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, nStat, 0);
         nValue += nOldValue;
         const int32_t nMaxStat = pItemStatCostTxt->maxstat;
-        if (nMaxStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+        if (nMaxStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
           const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)nMaxStat, 0);
           if (nValue >= nMax) {
             nValue = nMax;
@@ -424,7 +424,7 @@ BOOL __fastcall SrvDoFuncPrayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
           for (int i = 0; i < (int)(sizeof(pSkillTxt->passivestat) / sizeof(pSkillTxt->passivestat[0])); i++) {
             eD2UnitStat eUnitStat = (eD2UnitStat)pSkillTxt->passivestat[i];
             int32_t nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->passivecalc[i], eSkill, nSkillLvl);
-            if (nValue && (int)eUnitStat > 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (nValue && (int)eUnitStat > 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               D2Common::Stats::StatsEx::D2AddStatToStatsListEx((D2StatListExStrc*)sAuraArg.pStatList, eUnitStat, nValue, 0);
             }
           }

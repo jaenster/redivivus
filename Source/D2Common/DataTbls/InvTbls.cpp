@@ -17,7 +17,7 @@
 #ifndef D2_FREE_POOL_AT
 #define D2_FREE_POOL_AT(pPool, p, szFile, nLine) Fog::Memory::FreeServerMemory((pPool), (p), (szFile), (nLine), 0)
 #endif
-static int nTxtInventorySize = 0; D2_STATIC_GUARD(nTxtInventorySize, "nTxtInventorySize");
+static int sgnInventoryInitStats = 0; D2_STATIC_GUARD(sgnInventoryInitStats, "sgnInventoryInitStats");
 static D2InventoryTxt * pTxtInventory = 0; D2_STATIC_GUARD(pTxtInventory, "pTxtInventory");
 
 
@@ -101,8 +101,8 @@ void __fastcall AllocTxtInventory(D2PoolManagerStrc * pMemory) {
       {"glovesHeight", FIELDTYPE_CHAR, 0, 0xed, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtInventory = (D2InventoryTxt*)DataTbls::CompileTxt(pMemory, "inventory", inventory, &nTxtInventorySize, 0xf0);
-    if (nTxtInventorySize == 0x20) {
+    pTxtInventory = (D2InventoryTxt*)DataTbls::CompileTxt(pMemory, "inventory", inventory, &sgnInventoryInitStats, 0xf0);
+    if (sgnInventoryInitStats == 0x20) {
       return;
     }
 
@@ -115,7 +115,7 @@ void __stdcall FreeInventoryTable() {
     DataTbls::UnloadBin(pTxtInventory);
 }
 
-// nIndex in EAX: returns &pTxtInventory[nIndex], or NULL when nIndex > nTxtInventorySize (the bound is inclusive in the binary). Halts (InvTbls.cpp line 127, sgptInventoryInitStats) when the table is not loaded.
+// nIndex in EAX: returns &pTxtInventory[nIndex], or NULL when nIndex > sgnInventoryInitStats (the bound is inclusive in the binary). Halts (InvTbls.cpp line 127, sgptInventoryInitStats) when the table is not loaded.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 001423bb
 static D2InventoryTxt * __stdcall InventoryGetLine(uint32_t nIndex) {
@@ -123,7 +123,7 @@ static D2InventoryTxt * __stdcall InventoryGetLine(uint32_t nIndex) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
     }
-    if (nIndex > (uint32_t)nTxtInventorySize) {
+    if (nIndex > (uint32_t)sgnInventoryInitStats) {
       return nullptr;
     }
 
@@ -138,7 +138,7 @@ void __stdcall GetInvDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2
       exit(-1);
     } else {
       D2InventoryTxt* pTxtEntry;
-      pTxtEntry = nTxtIndex > (uint32_t)nTxtInventorySize ? nullptr : pTxtInventory + nTxtIndex;
+      pTxtEntry = nTxtIndex > (uint32_t)sgnInventoryInitStats ? nullptr : pTxtInventory + nTxtIndex;
       if (!pTxtEntry) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
         exit(-1);
@@ -161,7 +161,7 @@ void __stdcall GetGridDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
       exit(-1);
     } else {
       D2InventoryTxt* pTxtEntry;
-      pTxtEntry = nTxtIndex > (uint32_t)nTxtInventorySize ? nullptr : pTxtInventory + nTxtIndex;
+      pTxtEntry = nTxtIndex > (uint32_t)sgnInventoryInitStats ? nullptr : pTxtInventory + nTxtIndex;
       if (!pTxtEntry) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
         exit(-1);
@@ -183,7 +183,7 @@ void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
       exit(-1);
     }
     D2InventoryTxt* pRow;
-    if (nTxtIndex > (uint32_t)nTxtInventorySize) {
+    if (nTxtIndex > (uint32_t)sgnInventoryInitStats) {
       goto bad_row;
     }
     pRow = pTxtInventory + nTxtIndex;

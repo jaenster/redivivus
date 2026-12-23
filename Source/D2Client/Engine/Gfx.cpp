@@ -273,7 +273,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p)
 static uint32_t sHashTextureName(char * pArchive) {
     char nChar;
     int nLen = (int)strlen(pArchive);
-    if ((uint32_t)nLen >= 8) {
+    if ((uint32_t)nLen >= MAX_COFDATA_FILENAME) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
       exit(-1);
     }
@@ -1054,7 +1054,7 @@ static D2_FORCEINLINE void ClearMonsterGfxComponents(D2UnitStrc * pUnit) {
 static void __stdcall sFreeAllGfxInfoEntries(int32_t nComponentCount, D2UnitStrc * pUnit) {
     D2GfxInfoUnkStrc* pMemoryToFree;
     D2GfxInfoUnkStrc* pNext;
-    if (!(nComponentCount < 0x10)) {
+    if (!(nComponentCount < NUM_COMPONENTS)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65f);
       exit(-1);
     }

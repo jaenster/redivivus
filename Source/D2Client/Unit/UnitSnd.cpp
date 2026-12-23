@@ -2554,7 +2554,7 @@ static int32_t sGetSndUnitMode(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00129248
 static int * sGetBaseSoundId(uint32_t nUnitClassId) {
-    if (nUnitClassId >= 7) {
+    if (nUnitClassId >= NUM_PLAYERCLASS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb22);
       exit(-1);
     }
@@ -3131,7 +3131,7 @@ int32_t __fastcall GetFootstepSound(D2UnitStrc * pUnit, int32_t bIsRunning) {
     if (eUnitType == UNIT_PLAYER) {
       DWORD nClassId;
       nClassId = sGetSndUnitClassId(pUnit);
-      if (nClassId >= 7) {
+      if (nClassId >= NUM_PLAYERCLASS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb22);
         exit(-1);
       }
@@ -3393,7 +3393,7 @@ void __stdcall StopAllCombatSounds(D2UnitStrc * pUnit) {
 
 static eD2Sounds __stdcall sGetModeChangeSound(int32_t nPrevMode, D2UnitStrc * pUnit, int32_t nNewMode) {
     DWORD nClassId = sGetSndUnitClassId(pUnit);
-    if (nClassId >= 0x23d || nNewMode >= 8) {
+    if (nClassId >= NUM_OBJECTS || nNewMode >= NUM_OBJECTMODES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe72);
       exit(-1);
     }
@@ -3428,7 +3428,7 @@ static eD2Sounds sGetSpecialSoundByMode(D2UnitStrc * pUnit, int32_t nMode) {
 }; D2_STATIC_GUARD(gaUnitSoundTableSpecialMode, "D2Client::UNIT::UnitSnd::sGetSpecialSoundByMode::gaUnitSoundTableSpecialMode");
 
     DWORD nSndClassId = sGetSndUnitClassId(pUnit);
-    if (nSndClassId >= 0x23d || nMode >= 8) {
+    if (nSndClassId >= NUM_OBJECTS || nMode >= NUM_OBJECTMODES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe86);
       exit(-1);
     }

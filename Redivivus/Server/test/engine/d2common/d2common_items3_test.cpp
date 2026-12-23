@@ -201,7 +201,7 @@ TEST_CASE("d2common: a magic weapon with paired damage and skill stats survives 
     CItems::SetItemDataItemLevel(pAxe, 30);
     pAxe->nInitSeed = 0x01234567;
     D2MagicAffixTableStrc * pAffixes = ItemTbls::MagicAffixesGetTableInfo();
-    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->pTable);
+    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->ptItemMods);
     CItems::SetMagixPrefix(pAxe, (int16_t)(nPrefixOffset + 5), 0);
     CItems::SetMagicSuffix(pAxe, 7, 0);
     SE::SetUnitStat(pAxe, UNITSTAT_maxdurability, 28, 0);
@@ -286,7 +286,7 @@ TEST_CASE("d2common: a personalized rare shield keeps its names, affixes, realm 
     CItems::SetRarePrefix(pShield, 12);
     CItems::SetRareSuffix(pShield, 34);
     D2MagicAffixTableStrc * pAffixes = ItemTbls::MagicAffixesGetTableInfo();
-    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->pTable);
+    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->ptItemMods);
     CItems::SetMagixPrefix(pShield, (int16_t)(nPrefixOffset + 3), 0);
     CItems::SetMagicSuffix(pShield, 9, 0);
     CItems::SetMagicSuffix(pShield, 11, 2);     // slot 1 empty, slot 2 a suffix only
@@ -451,7 +451,7 @@ TEST_CASE("d2common: a normal charm saves one affix and a bad quality saves as n
     ENGINE_TEST_REQUIRE_DATA();
     Blob b;
     D2MagicAffixTableStrc * pAffixes = ItemTbls::MagicAffixesGetTableInfo();
-    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->pTable);
+    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->ptItemMods);
     // A normal-quality charm writes a 1-bit "prefix" flag and one 11-bit affix.
     D2UnitStrc * pCharm = D2cNewItemOfCode("cm1");
     D2cItemFlag(pCharm, ITEMFLAG_IDENTIFIED);
@@ -735,8 +735,8 @@ TEST_CASE("d2common: a version 0x5c stream maps the old class-skill and skill st
     // 195..201 21-bit skill/level/chance, 204 a 30-bit charge, 188 a 10-bit skill tab. Five equal
     // class-skill layers become +all skills.
     D2MagicAffixTableStrc * pAffixes = ItemTbls::MagicAffixesGetTableInfo();
-    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->pTable);
-    const int nAutoOffset = (int)(pAffixes->pAutoMagicStart - pAffixes->pTable);
+    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->ptItemMods);
+    const int nAutoOffset = (int)(pAffixes->pAutoMagicStart - pAffixes->ptItemMods);
     const uint32_t nOld = 0x5c;
     Writer w;
     OldHeader(w, ITEMFLAG_IDENTIFIED, "hax", 20, QUALITY_MAGIC);
@@ -841,7 +841,7 @@ TEST_CASE("d2common: a version 0x50 stream reads the narrow pre-1.07 damage and 
     // and energy are followed by max life (<< 8) and max mana (<= 0x55); a freeze is 16 bits that
     // count as 1 (<= 0x59); hpregen is 5 bits less 10 (<= 0x59).
     D2MagicAffixTableStrc * pAffixes = ItemTbls::MagicAffixesGetTableInfo();
-    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->pTable);
+    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->ptItemMods);
     REQUIRE(D2cItemTxt("jav")->bStackable);
     Writer w;
     OldHeader(w, ITEMFLAG_IDENTIFIED, "jav", 12, QUALITY_MAGIC);
@@ -925,7 +925,7 @@ TEST_CASE("d2common: a version 0x57 rare stream adds one to its affix ids and re
     // hpregen 5 bits less 10, gold and magic find 8/7 bits less 20, cast rate 6 bits (<= 0x57);
     // before 0x5d ids 92/93, 97/98, 99/100, 101/102 and 103/104 were the faster-* rates.
     D2MagicAffixTableStrc * pAffixes = ItemTbls::MagicAffixesGetTableInfo();
-    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->pTable);
+    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->ptItemMods);
     Writer w;
     OldHeader(w, ITEMFLAG_IDENTIFIED, "hax", 30, QUALITY_RARE);
     w.Put(1, 1);
@@ -1063,7 +1063,7 @@ TEST_CASE("d2common: a version 0x58 set stream finds its set item by set and cod
 TEST_CASE("d2common: a version 0x59 stream adds one to its automagic id") {
     ENGINE_TEST_REQUIRE_DATA();
     D2MagicAffixTableStrc * pAffixes = ItemTbls::MagicAffixesGetTableInfo();
-    const int nAutoOffset = (int)(pAffixes->pAutoMagicStart - pAffixes->pTable);
+    const int nAutoOffset = (int)(pAffixes->pAutoMagicStart - pAffixes->ptItemMods);
     Writer w;
     OldHeader(w, ITEMFLAG_IDENTIFIED, "hax", 5, QUALITY_NORMAL);
     w.Put(1, 1);

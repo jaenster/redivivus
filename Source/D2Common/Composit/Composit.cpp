@@ -358,7 +358,7 @@ BOOL __stdcall HasWeaponDrawn(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00139bcb
 uint32_t __stdcall GetBodyPartTransform(eD2BodyLocDWORD nBodyIndex, uint8_t * pbyTransforms) {
-    if (!((int)nBodyIndex < 0x10)) {
+    if (!((int)nBodyIndex < NUM_COMPONENTS)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x265);
       exit(-1);
     }

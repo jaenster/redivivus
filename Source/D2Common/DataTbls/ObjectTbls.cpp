@@ -280,7 +280,7 @@ D2ObjGroupTxt * __stdcall GetObjGroupTxtRecord(int32_t nIndex) {
     return nullptr;
 }
 
-// Initialises and compiles the shrines.txt binary table into sgtDataTable. Declares an 11-entry D2BinFieldInputStrc descriptor array mapping shrines columns (Code, Arg0, Arg1, Duration in frames, reset time in minutes, rarity, view name, niftyphrase, effectclass, LevelMin) to their offsets within D2ShrinesTxt (row size 0xB8), then calls CompileTxt to parse and store the result in pTxtShrines/nTxtShrinesSize.
+// Initialises and compiles the shrines.txt binary table into sgtDataTables. Declares an 11-entry D2BinFieldInputStrc descriptor array mapping shrines columns (Code, Arg0, Arg1, Duration in frames, reset time in minutes, rarity, view name, niftyphrase, effectclass, LevelMin) to their offsets within D2ShrinesTxt (row size 0xB8), then calls CompileTxt to parse and store the result in pTxtShrines/nTxtShrinesSize.
 // 1.14d mac: 0014adfd
 void __fastcall AllocTxtShrines(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc shrines[11] = {

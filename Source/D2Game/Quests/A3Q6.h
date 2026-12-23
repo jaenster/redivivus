@@ -131,7 +131,7 @@ void __fastcall InitFuncMephistoBridge(struct D2ObjectInitFnArg * pInitArg);
 // Outer Steppes just sets update flag 2; otherwise records the object GUID into the A3Q6 quest struct and
 // sets its update flag. No quest-state record writes. (bMalusTaken/nMalusGUID are union-alias artifacts.)
 void __fastcall InitFuncHellGatePortal(struct D2ObjectInitFnArg * pInitArg);
-// [The Guardian (Q23)] fpSequenceFilter: when the player has the intro done (bIsNotIntroduction) but no
+// [The Guardian (Q23)] pSequence: when the player has the intro done (bIsNotIntroduction) but no
 // state flag yet, sets nStateFlag=1 and arms slot[2] (Q23_Callback_02). Bootstraps the acceptance step.
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // [The Guardian (Q23)] Quest-state handler slot[0xd]: RELOAD/REJOIN reconstruction. On game (re)entry,
@@ -144,7 +144,7 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 // the state-function table, installs the NPC gossip message table (NPC 0xff / string 0x274 = Mephisto-quest
 // dialog), and wires the handler slots: [0]=Callback_00 (dialog), [2 via filter]=Callback_02 (accept),
 // [3]=Callback_03 (progress), [8]=Callback_08 (Mephisto death + soulstone reward), [0xa]=Callback_10,
-// [0xb]=Callback_11 (accept/finalize), [0xd]=Callback_13 (reload rebuild); fpSequenceFilter, fpActiveFilter.
+// [0xb]=Callback_11 (accept/finalize), [0xd]=Callback_13 (reload rebuild); pSequence, fpActiveFilter.
 // Sets nQuestIdReal=QUEST_TheGuardian (this confirms the file is "The Guardian", kill Mephisto, opens Act4).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q6.cpp
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);

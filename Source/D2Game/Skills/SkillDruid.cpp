@@ -190,7 +190,7 @@ void __fastcall D2SetAurastatsFromSkills(D2UnitStrc * pUnit, D2StatListExStrc * 
     for (int i = 0; i < (int)_countof(pSkillsTxt->aurastat); ++i) {
       const eD2UnitStat eUnitStat = (eD2UnitStat)pSkillsTxt->aurastat[i];
       D2ItemStatCostTxt* pItemStatCostTxt = nullptr;
-      if ((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if ((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         pItemStatCostTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat;
       }
       if (pItemStatCostTxt) {
@@ -223,7 +223,7 @@ void __fastcall D2SetPassiveStatsFromSkills(D2UnitStrc * pUnit, D2StatListExStrc
     for (int i = 0; i < (int)_countof(pSkillsTxt->passivestat); ++i) {
       const eD2UnitStat eUnitStat = (eD2UnitStat)pSkillsTxt->passivestat[i];
       D2ItemStatCostTxt* pItemStatCostTxt = nullptr;
-      if ((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if ((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         pItemStatCostTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat;
       }
       if (pItemStatCostTxt) {
@@ -1148,7 +1148,7 @@ BOOL __fastcall ItemEventCycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnitE
     }
 
     const eD2UnitStat eMaxStat = (eD2UnitStat)pSkillTxt->aurastat[1];
-    if ((int)eMaxStat < 0 || (int)eMaxStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+    if ((int)eMaxStat < 0 || (int)eMaxStat >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       return 0;
     }
 
@@ -1158,7 +1158,7 @@ BOOL __fastcall ItemEventCycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnitE
     }
 
     const eD2UnitStat eAbsorbStat = (eD2UnitStat)pSkillTxt->aurastat[0];
-    if ((int)eAbsorbStat < 0 || (int)eAbsorbStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+    if ((int)eAbsorbStat < 0 || (int)eAbsorbStat >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       return 0;
     }
 

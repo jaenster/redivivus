@@ -139,7 +139,7 @@ const D2MagicAffixTxt * FindColoured(const D2MagicAffixTxt * pFrom, const D2Magi
 }
 
 int AffixIndex(const D2MagicAffixTxt * pRow) {
-    return (int)(pRow - ItemTbls::MagicAffixesGetTableInfo()->pTable) + 1;
+    return (int)(pRow - ItemTbls::MagicAffixesGetTableInfo()->ptItemMods) + 1;
 }
 
 // sCheckItemQualityCode: the palette set in bits 5..7 and the colour below, for a set 1..8 and a
@@ -170,7 +170,7 @@ TEST_CASE("d2common: an affix colour tints an item in its palette set") {
     D2MagicAffixTableStrc * pInfo = ItemTbls::MagicAffixesGetTableInfo();
     const D2MagicAffixTxt * pSuffix = FindColoured(pInfo->pSuffixStart, pInfo->pPrefixStart);
     const D2MagicAffixTxt * pPrefix = FindColoured(pInfo->pPrefixStart, pInfo->pAutoMagicStart);
-    const D2MagicAffixTxt * pAuto = FindColoured(pInfo->pAutoMagicStart, pInfo->pTable + pInfo->nSize);
+    const D2MagicAffixTxt * pAuto = FindColoured(pInfo->pAutoMagicStart, pInfo->ptItemMods + pInfo->nSize);
     REQUIRE(pSuffix != nullptr);
     REQUIRE(pPrefix != nullptr);
     const int nSuffixColour = pSuffix->transformcolor;
@@ -444,7 +444,7 @@ TEST_CASE("d2common: stat costs add to the three prices by each stat's encoding"
     // A by-time stat (encode 4): the average of its packed minimum and maximum, each 10 bits
     // biased by 256 (bits 2..11 and 12..21).
     int nByTime = -1;
-    for (int i = 0; i < D2cTables()->nTxtItemStatCostSize; ++i) {
+    for (int i = 0; i < D2cTables()->nNumStats; ++i) {
         const D2ItemStatCostTxt * p = D2cTables()->pTxtItemStatCost + i;
         if (p->encode == 4 && p->valshift == 0) {
             nByTime = i;
@@ -464,7 +464,7 @@ TEST_CASE("d2common: stat costs add to the three prices by each stat's encoding"
 
     // Encode 1: the stat's layer is a skill.
     int nSkillStat = -1;
-    for (int i = 0; i < D2cTables()->nTxtItemStatCostSize; ++i) {
+    for (int i = 0; i < D2cTables()->nNumStats; ++i) {
         const D2ItemStatCostTxt * p = D2cTables()->pTxtItemStatCost + i;
         if (p->encode == 1 && p->valshift == 0) {
             nSkillStat = i;

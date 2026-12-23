@@ -964,7 +964,7 @@ static void __stdcall sBuildStatListDesc(D2UnitStrc * pUnit, D2StatListExStrc * 
 static int32_t __stdcall sCalcStatGroupValue(int32_t nStatValue, D2ItemStatCostTxt * pItemStatCostTxt, D2UnitStrc * pUnit, eD2UnitStat eStat) {
     if (pItemStatCostTxt->op >= 2 && pItemStatCostTxt->op <= 5) {
       eD2UnitStat eBaseStat = (eD2UnitStat)pItemStatCostTxt->opBase;
-      D2ItemStatCostTxt* pBaseStatTxt = (int)eBaseStat >= 0 && (int)eBaseStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eBaseStat : nullptr;
+      D2ItemStatCostTxt* pBaseStatTxt = (int)eBaseStat >= 0 && (int)eBaseStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eBaseStat : nullptr;
       if (!pBaseStatTxt) {
         return 0;
       }
@@ -985,7 +985,7 @@ BOOL __stdcall CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStrc * pStatL
       return 0;
     }
 
-    for (int32_t nStatId = D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize - 1; nStatId >= 0; --nStatId) {
+    for (int32_t nStatId = D2Common::ITEMS::Items::sgptDataTable->nNumStats - 1; nStatId >= 0; --nStatId) {
       D2ItemStatCostTxt* pStatCostEntry = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStatId);
       if (!pStatCostEntry) {
         return 0;
@@ -1008,7 +1008,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
     static uint16_t gaMonsterBoss_Flags_Lo[4] = { 0x52f3, 0x52f5, 0x52f2, 0x52f4 }; D2_STATIC_GUARD(gaMonsterBoss_Flags_Lo, "D2Client::UI::SkillDesc::sItemStatCostDescFuncDGrpFunc::gaMonsterBoss_Flags_Lo");
 
     *wszOutputBuffer = L'\0';
-    D2ItemStatCostTxt* pStatCostLine = (nStatId >= 0 && nStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) ? &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStatId] : nullptr;
+    D2ItemStatCostTxt* pStatCostLine = (nStatId >= 0 && nStatId < D2Common::ITEMS::Items::sgptDataTable->nNumStats) ? &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStatId] : nullptr;
     if (!pStatCostLine) {
       return 0;
     }
@@ -1831,7 +1831,7 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
     BOOL bHasLine = FALSE;
     for (int i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nItemStatCostDescPrioritySize; i++) {
       const int32_t nStatId = (int32_t)D2Common::ITEMS::Items::sgptDataTable->pItemStatCostDescPriority[i];
-      if (nStatId < 0 || nStatId >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (nStatId < 0 || nStatId >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         continue;
       }
 

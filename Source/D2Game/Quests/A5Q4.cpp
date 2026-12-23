@@ -201,13 +201,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pSeqQuestData) {
-      BOOL bIsBad = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      BOOL bIsBad = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bIsBad) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf6);
         exit(-1);
       }
 
-      bool bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+      bool bResult = pSeqQuestData->pSequence(pSeqQuestData);
       return bResult;
     }
 
@@ -716,7 +716,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->fpStatusFilter = StatusFilter;
     pQuestData->nInitNo = 4;
     pQuestData->fpActiveFilter = ActiveFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SiegeOnHaggorath;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);

@@ -594,7 +594,7 @@ void __fastcall InitObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUni
       nAnimMode = 0;
     }
 
-    if (nAnimMode >= 8) {
+    if (nAnimMode >= NUM_OBJECTMODES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x240);
       exit(-1);
     }
@@ -1444,7 +1444,7 @@ D2UnitStrc * __fastcall PopulateFuncCorpseOnStick(::SGAMEDATA * pGame, ROOM * pR
           anOffsetCoord[1] = pOffset[1] + anSpawnCoord[1];
           if (sRoomCheckSpawnCollision(pRoom, nObjSizeY, &sRoomCoords.nBackCornerGameX, anOffsetCoord, nObjSizeX) == 1) {
             uint32_t nClassId = (D2_SeedRoll(pSeed) & 1) + 0x39;
-            if (nClassId > 0x3a) {
+            if (nClassId > OBJECTCLASS_ROGUESTAKEDCORPSE2) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7dd);
               exit(-1);
             }

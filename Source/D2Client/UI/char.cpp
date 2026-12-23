@@ -569,7 +569,7 @@ int32_t __stdcall BuildStatWindowDescriptions() {
     int nDefense = D2Common::Units::GetDefense(pUnit);
     nDefense += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_armorclass_vs_hth, 0);
     int nDifficulty = GAME::Game::GetDificulity();
-    if (nDifficulty >= 3) {
+    if (nDifficulty >= NUM_DIFFICULTY_LEVELS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d6);
       exit(-1);
     }

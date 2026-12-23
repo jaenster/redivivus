@@ -122,7 +122,7 @@ bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTarge
 // (make the quest available). If status flag==5 (fully turned in) or the quest is
 // not introduced, hands off to the next quest in the sequence
 // (nSequenceQuestId = QUEST_TheSearchForCain / A1Q3) by invoking its
-// fpSequenceFilter.
+// pSequence.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q2.cpp
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // A1Q2 Sisters' Burial Grounds, state-0xd (load/join reconcile) handler. Restores in-memory nStateFlag/nStateFlagPrev from persisted QuestRecord step bits for a joining or loading player. Skips if Completed or FinishedInPreviousGame. Step0x04 -> nStateFlag=3/prev=2; Step0x03 -> nStateFlag=3/prev=1; Step0x02 -> nStateFlag=2/prev=1. Reads record only.
@@ -133,7 +133,7 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 //   3=Callback_03 (area entry), 8=Callback_08 (BLOOD RAVEN KILLED),
 //   0xa=Callback_10 (player leaves), 0xb=Callback_11 (Kashya gossip/turn-in),
 //   0xd=Callback_13 (restore flags on load).
-// Sets fpSequenceFilter, fpActiveFilter, NPC gossip table (Kashya 0x96 / string
+// Sets pSequence, fpActiveFilter, NPC gossip table (Kashya 0x96 / string
 // 0x51), nQuestIdReal=QUEST_SistersBurialGrounds, nSequenceQuestId=
 // QUEST_TheSearchForCain (A1Q3), and zeroes the progress flags.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q2.cpp

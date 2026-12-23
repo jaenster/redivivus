@@ -543,7 +543,7 @@ uint32_t __fastcall IsUnitHostileToPlayer(D2UnitStrc * pUnit) {
     const int nOwnerGUID = GetRosterOwnerGUID(!pUnit ? -1 : UnitGetId(pUnit));
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     const int nPlayerGUID = pPlayer ? UnitGetId(pPlayer) : -1;
-    if (nPlayerGUID == -1) {
+    if (nPlayerGUID == INVALID_PLAYER_ID) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x225);
       exit(-1);
     }

@@ -36,7 +36,7 @@ void __fastcall LoadArenaTxt(D2PoolManagerStrc * pMemory) {
 
 // 1.14d mac: 0013a06d
 D2ArenaTxt * __fastcall GetArenaTxtRecord(int32_t nArenaType) {
-    if (nArenaType >= 1) {
+    if (nArenaType >= NUM_ARENA_TYPES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x41);
       exit(-1);
     }

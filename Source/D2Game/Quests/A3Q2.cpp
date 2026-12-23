@@ -132,13 +132,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pNextQuestData) {
-      BOOL bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      BOOL bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bBadCodePtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21b);
         exit(-1);
       }
 
-      bool bShouldSequence = pNextQuestData->fpSequenceFilter(pNextQuestData);
+      bool bShouldSequence = pNextQuestData->pSequence(pNextQuestData);
       return bShouldSequence;
     }
 
@@ -889,7 +889,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nInitNo = 0;
     pQuestData->fpStatusFilter = StatusFilter;
     pQuestData->fpActiveFilter = ActiveFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_AbleGoToAct3;
     pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;

@@ -169,7 +169,7 @@ void __stdcall FreeTxtObjects();
 void __stdcall FreeObjGroupTxt();
 // Builds the static D2BinFieldInputStrc field-descriptor table for objgroup.txt (8 object slots: ID0-7 INT, DENSITY0-7 CHAR, PROB0-7 CHAR, plus SHRINES and WELLS CHAR), each entry naming the column, its field type and byte offset within the record. Passes the table to DataTbls::CompileTxt(pMemory, "objgroup", ..., recordSize=0x34) to parse/compile objgroup.txt into the global pTxtObjGroup array (count in nTxtObjGroupSize). Called once during data-table load; pMemory is the pool allocator.
 void __fastcall AllocTxtObjgroup(struct D2PoolManagerStrc * pMemory);
-// Initialises and compiles the shrines.txt binary table into sgtDataTable. Declares an 11-entry D2BinFieldInputStrc descriptor array mapping shrines columns (Code, Arg0, Arg1, Duration in frames, reset time in minutes, rarity, view name, niftyphrase, effectclass, LevelMin) to their offsets within D2ShrinesTxt (row size 0xB8), then calls CompileTxt to parse and store the result in pTxtShrines/nTxtShrinesSize.
+// Initialises and compiles the shrines.txt binary table into sgtDataTables. Declares an 11-entry D2BinFieldInputStrc descriptor array mapping shrines columns (Code, Arg0, Arg1, Duration in frames, reset time in minutes, rarity, view name, niftyphrase, effectclass, LevelMin) to their offsets within D2ShrinesTxt (row size 0xB8), then calls CompileTxt to parse and store the result in pTxtShrines/nTxtShrinesSize.
 void __fastcall AllocTxtShrines(struct D2PoolManagerStrc * pMemory);
 void __stdcall ShrinesFree();
 #endif // D2_MODULE_D2Common

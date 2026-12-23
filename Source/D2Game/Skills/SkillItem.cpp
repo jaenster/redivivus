@@ -735,7 +735,7 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, D2UnitStrc * pUn
     for (int nIndex = 0; nIndex < 3; ++nIndex) {
       D2SeedStrc* pSeed = &pUnit->sSeed;
       const int nStat = *(short int*)(pItemTxt->szSetInvFile + (nIndex * 2 + 0x3e));
-      if (nStat < 0 || nStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (nStat < 0 || nStat >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         break;
       }
 
@@ -794,7 +794,7 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, D2UnitStrc * pUn
       if (nLength <= 0) {
         const int nCurrent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)nStat, 0);
         const int nMaxStat = pStatCost->maxstat;
-        if (nMaxStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+        if (nMaxStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
           const int nMaximum = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)nMaxStat, 0);
           if (nCurrent + nValue > nMaximum) {
             nValue = nMaximum - nCurrent;
@@ -880,7 +880,7 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, D2UnitStrc
     BOOL bLifeRestored = FALSE;
     for (int nIndex = 0; nIndex < 3; ++nIndex) {
       const int nStat = *(short int*)(pItemTxt->szSetInvFile + (nIndex * 2 + 0x3e));
-      if (nStat < 0 || nStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (nStat < 0 || nStat >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         break;
       }
 
@@ -912,7 +912,7 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, D2UnitStrc
       if (nLength <= 0) {
         const int nCurrent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)nStat, 0);
         const int nMaxStat = pStatCost->maxstat;
-        if (nMaxStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+        if (nMaxStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
           const int nMaximum = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)nMaxStat, 0);
           if (nCurrent + nValue > nMaximum) {
             nValue = nMaximum - nCurrent;
@@ -976,7 +976,7 @@ static D2_FORCEINLINE D2ItemStatCostTxt * SKILLITEM_GetItemStatCostLine(int nSta
     if (nStat < 0) {
       return nullptr;
     }
-    if (nStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+    if (nStat >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       return nullptr;
     }
     return &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStat];
@@ -1010,7 +1010,7 @@ BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * pU
     for (int i = 0; i < (int)_countof(pItemTxt->wStat); ++i) {
       const eD2UnitStat eUnitStat = (eD2UnitStat)pItemTxt->wStat[i];
       D2ItemStatCostTxt* pStatCost = SKILLITEM_GetItemStatCostLine(eUnitStat);
-      if (pStatCost && (int)(uint32_t)pStatCost->maxstat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (pStatCost && (int)(uint32_t)pStatCost->maxstat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         const int nPercent = D2Common::ITEMS::Items::EvaluateItemFormula(pUnit, pItem, pItemTxt->dwCalc[i]);
         if (nPercent > 0) {
           const int nMaxValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)pStatCost->maxstat, 0);
@@ -1139,7 +1139,7 @@ BOOL __fastcall ItemApplyTimedBuffStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     short int* pStatIdPtr = pItemTxt->wStat;
     for (nPrevBuffFrames = 0; nPrevBuffFrames < 3; nPrevBuffFrames++) {
       eUnitStat = (eD2UnitStat)*pStatIdPtr;
-      if ((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if ((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         pStatCost = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eUnitStat);
         if (pStatCost) {
           nItemDuration = D2Common::ITEMS::Items::EvaluateItemFormula(pUnit, pItem, *pCalcPtr);
@@ -1216,7 +1216,7 @@ BOOL __fastcall ItemRefreshBuffStates(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // 1.14d mac: 0025c1c4
 BOOL __fastcall PSpell08AddItemValueToStat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
     eD2UnitStat eUnitStat = D2Common::ITEMS::Items::GetItemDataFileIndex(pItem);
-    if (!((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
+    if (!((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return 0;
     }
 

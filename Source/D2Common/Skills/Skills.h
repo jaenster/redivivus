@@ -1231,7 +1231,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xBC8 */ int nTxtCharStatsSize;
     /* 0xBCC */ struct D2ItemStatCostTxt * pTxtItemStatCost;
     /* 0xBD0 */ struct D2TxtLinkStrc * pTxtItemStatCostLink;
-    /* 0xBD4 */ int nTxtItemStatCostSize;
+    /* 0xBD4 */ int nNumStats;
     /* 0xBD8 */ short * pItemStatCostDescPriority;
     /* 0xBDC */ int nItemStatCostDescPrioritySize;
     /* 0xBE0 */ struct D2MonEquipTxt * pTxtMonEquip;
@@ -1274,7 +1274,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xC74 */ struct D2AnimDataStrc * pAnimTbls;
     /* 0xC78 */ struct D2ExperienceTxt * pTxtExperience;
     /* 0xC7C */ struct D2DifficultyLevelsTxt * pTxtDifficultyLevels;
-    /* 0xC80 */ int nTxtDifficultyLevelsSize;
+    /* 0xC80 */ int nNumDifficultyLevels;
     /* 0xC84 */ BOOL bUseTxt;
     /* 0xC88 */ int nRoomDataGenerationB; // copied from D2DrlgStrc.nRoomDataGeneration; a counter, not a pointer
     /* 0xC8C */ int nRoomDataFreeGenerationB; // copied from D2DrlgStrc.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer

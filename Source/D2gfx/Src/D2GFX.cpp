@@ -2050,7 +2050,7 @@ void __stdcall InitLineBuffer() {
           nValue += nStep;
         }
 
-        if (nValue >> 0x18 != j) {
+        if (nValue >> GOURAUD_SHIFT != j) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x285);
           exit(-1);
         }

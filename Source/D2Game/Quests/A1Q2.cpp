@@ -164,13 +164,13 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       pQuestData->nQuestPacketFlags = '\0';
       SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 0);
       SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q2.cpp", 0xcd);
-      /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bQuestState) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
         exit(-1);
       }
 
-      pQuestData->fpSequenceFilter(pQuestData);
+      pQuestData->pSequence(pQuestData);
     }
 
     /* SetQuestState(QUESTSTATE_Completed=0): mark quest turned in */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
@@ -543,7 +543,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // (make the quest available). If status flag==5 (fully turned in) or the quest is
 // not introduced, hands off to the next quest in the sequence
 // (nSequenceQuestId = QUEST_TheSearchForCain / A1Q3) by invoking its
-// fpSequenceFilter.
+// pSequence.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q2.cpp
 // 1.14d mac: 00218e62
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
@@ -557,13 +557,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag == 5 || pQuestData->bIsNotIntroduction == '\0') {
       pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pNextQuestData) {
-        /* FARPROC lpfn for IsBadCodePtr */ bBadFnPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+        /* FARPROC lpfn for IsBadCodePtr */ bBadFnPtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
         if (bBadFnPtr) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23b);
           exit(-1);
         }
 
-        bResult = pNextQuestData->fpSequenceFilter(pNextQuestData);
+        bResult = pNextQuestData->pSequence(pNextQuestData);
         return bResult;
       }
 
@@ -620,7 +620,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 //   3=Callback_03 (area entry), 8=Callback_08 (BLOOD RAVEN KILLED),
 //   0xa=Callback_10 (player leaves), 0xb=Callback_11 (Kashya gossip/turn-in),
 //   0xd=Callback_13 (restore flags on load).
-// Sets fpSequenceFilter, fpActiveFilter, NPC gossip table (Kashya 0x96 / string
+// Sets pSequence, fpActiveFilter, NPC gossip table (Kashya 0x96 / string
 // 0x51), nQuestIdReal=QUEST_SistersBurialGrounds, nSequenceQuestId=
 // QUEST_TheSearchForCain (A1Q3), and zeroes the progress flags.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q2.cpp
@@ -635,7 +635,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->pNpcMessages = A1Q2::aNpcGossipData;
     pQuestData->nQuestIdReal = QUEST_SistersBurialGrounds;
     pQuestData->bIsActive = '\x01';

@@ -215,7 +215,7 @@ TEST_CASE("quests: framework AllocQuestControl builds the 37 table quests and 4 
     CHECK(Q::GetQuestControlSeed(pGame) == &pNew->sSeed);
 
     // The list runs newest first: the four intro quests (Quest40..37, acts 4, 2, 1, 0; active,
-    // no introduction), then the 37 rows of aQuestInitDataExtended backwards.
+    // no introduction), then the 37 rows of sgQuestIntro backwards.
     static const uint8_t aSimpleActs[4] = {4, 2, 1, 0};
     D2QuestDataStrc * p = pNew->pQuestData;
     for (int i = 0; i < 4; i++) {
@@ -229,8 +229,8 @@ TEST_CASE("quests: framework AllocQuestControl builds the 37 table quests and 4 
     }
     for (int i = 36; i >= 0; i--) {
         REQUIRE(p != nullptr);
-        CHECK(p->nQuestNoInternal == (int)Q::aQuestInitDataExtended[i].nQuestNoInternal);
-        CHECK(p->nAct == Q::aQuestInitDataExtended[i].nAct);
+        CHECK(p->nQuestNoInternal == (int)Q::sgQuestIntro[i].nQuestNoInternal);
+        CHECK(p->nAct == Q::sgQuestIntro[i].nAct);
         CHECK(p->pGame == pGame);
         CHECK(p->sQuestGUID.nPlayerCount == 0);
         p = p->pPrev;

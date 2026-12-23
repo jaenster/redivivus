@@ -3755,7 +3755,7 @@ void __stdcall DrawPlayerStateOverlays() {
           pStateTxt = D2Common::DATATBLS::DataTbls::StatesGetLine(eState);
           if (pStateTxt && pStateTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pStateTxt->pgsvoverlay > 0 && (int)pStateTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
             nStatId = pStateTxt->stat;
-            if (nStatId >= 0 && (int)nStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (nStatId >= 0 && (int)nStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayerUnit_lcl, (int)nStatId, 0);
               if (nStatValue >= 0x1 && nStatValue <= 0x3) {
                 Engine::Gfx::DrawOverlayOnUnit(pPlayerUnit_lcl, pStateTxt->pgsvoverlay - 1 + nStatValue, nScreenX, nScreenY);
@@ -4931,7 +4931,7 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
           uint16_t wszPortalOwner[0x80];
           Fog::File::CONTAINER_InitializeBuffer(wszPortalOwner, 2, 0x80, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           D2Lang::Unicode::UNISYS::strcpy(wszText, GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId));
-          if (geGameType != GT_SINGLE_PLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+          if (gnGameType != GT_SINGLE_PLAYER && gnGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
             char szOwner[0x80];
             char* pszOwnerName = GAME::Roster::GetPortalOwnerName(UnitGetId(pUnit));
             if (pszOwnerName) {

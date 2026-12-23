@@ -103,7 +103,7 @@ void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struc
 // A3Q3 \"Khalim's Will\" — item-acquired callback (slot 4). Fires when the player picks up / transmutes the Khalim's Will item (code 0x20333367 / \"ginbinn\"). During active play: broadcasts quest states 4 then 3 (log steps), latches Step0x09 on first pickup and plays the acquire sound (event 0x41), and sets nStateFlag=4. Always finishes by iterating all players through PlayerUpdateBladeState to refresh quest-log steps.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q3.cpp
 void __fastcall ItemPickedUpCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-// A3Q3 "Khalim's Will" — sequence filter (fpSequenceFilter). If not yet at nStateFlag 5 and during
+// A3Q3 "Khalim's Will" — sequence filter (pSequence). If not yet at nStateFlag 5 and during
 // real play: bump nStateFlag 0->1 and return. Once at step 5 (Will used), it looks up the chained
 // prerequisite quest (nSequenceQuestId = QUEST_AbleGoToAct3) and invokes that quest's own sequence
 // filter, propagating the completion forward in the quest chain.

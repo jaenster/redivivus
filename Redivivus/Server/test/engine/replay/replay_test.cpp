@@ -117,8 +117,8 @@ void PickQuestSet(::SGAMEDATA * pGame) {
                                                QUESTINT_TheFallenAngel, QUESTINT_SiegeOnHaggorath};
     for (eD2QuestsInternal nQuest : aHeads) {
         D2QuestDataStrc * pQuest = D2Game::Quests::QUESTS::GetQuestDataByQuestNoInternal(pGame, nQuest);
-        if (pQuest && pQuest->fpSequenceFilter) {
-            pQuest->fpSequenceFilter(pQuest);
+        if (pQuest && pQuest->pSequence) {
+            pQuest->pSequence(pQuest);
         }
     }
 }

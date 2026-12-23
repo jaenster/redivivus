@@ -1669,7 +1669,7 @@ static void __stdcall sCalcWeaponDamageRange(D2UnitStrc * pUnit, eD2UnitStat eMi
     }
 
     int nMaxDamageByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_maxdamage_bytime, 0);
-    if (nMaxDamageByTime && (int)UNITSTAT_item_maxdamage_bytime < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_maxdamage_bytime] && pUnit->pDrlgAct) {
+    if (nMaxDamageByTime && (int)UNITSTAT_item_maxdamage_bytime < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_maxdamage_bytime] && pUnit->pDrlgAct) {
       int nBaseTime = 0;
       int nPeriod = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(pUnit->pDrlgAct, &nBaseTime);
       int nTimeBonus = D2Common::ITEMS::ItemMods::GetByTimeAdjustment(nMaxDamageByTime, nPeriod, nBaseTime, nullptr, nullptr, nullptr);
@@ -1680,7 +1680,7 @@ static void __stdcall sCalcWeaponDamageRange(D2UnitStrc * pUnit, eD2UnitStat eMi
     }
 
     int nMaxDamagePercentByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_maxdamage_percent_bytime, 0);
-    if (nMaxDamagePercentByTime && (int)UNITSTAT_item_maxdamage_percent_bytime < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_maxdamage_percent_bytime] && pUnit->pDrlgAct) {
+    if (nMaxDamagePercentByTime && (int)UNITSTAT_item_maxdamage_percent_bytime < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_maxdamage_percent_bytime] && pUnit->pDrlgAct) {
       int nBaseTime = 0;
       int nPeriod = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(pUnit->pDrlgAct, &nBaseTime);
       int nTimeBonus = D2Common::ITEMS::ItemMods::GetByTimeAdjustment(nMaxDamagePercentByTime, nPeriod, nBaseTime, nullptr, nullptr, nullptr);
@@ -2047,7 +2047,7 @@ void __stdcall FormatArmorClassText(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uin
     }
 
     int nArmorByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_item_armor_bytime, 0);
-    if (nArmorByTime && (int)UNITSTAT_item_armor_bytime < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_armor_bytime] && pUnit->pDrlgAct) {
+    if (nArmorByTime && (int)UNITSTAT_item_armor_bytime < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_armor_bytime] && pUnit->pDrlgAct) {
       int nBaseTime = 0;
       int nPeriod = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(pUnit->pDrlgAct, &nBaseTime);
       int nTimeBonus = D2Common::ITEMS::ItemMods::GetByTimeAdjustment(nArmorByTime, nPeriod, nBaseTime, nullptr, nullptr, nullptr);
@@ -2058,7 +2058,7 @@ void __stdcall FormatArmorClassText(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uin
     }
 
     int nArmorPercentByTime = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_item_armorpercent_bytime, 0);
-    if (nArmorPercentByTime && (int)UNITSTAT_item_armorpercent_bytime < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_armorpercent_bytime] && pUnit->pDrlgAct) {
+    if (nArmorPercentByTime && (int)UNITSTAT_item_armorpercent_bytime < D2Common::ITEMS::Items::sgptDataTable->nNumStats && &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[UNITSTAT_item_armorpercent_bytime] && pUnit->pDrlgAct) {
       int nBaseTime = 0;
       int nPeriod = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(pUnit->pDrlgAct, &nBaseTime);
       int nTimeBonus = D2Common::ITEMS::ItemMods::GetByTimeAdjustment(nArmorPercentByTime, nPeriod, nBaseTime, nullptr, nullptr, nullptr);

@@ -1295,7 +1295,7 @@ void __stdcall SetIdaStarVariable(D2DynamicPathStrc * pDynamicPath, uint8_t bIda
 // raw address arithmetic instead of indexing it.
 // 1.14d mac: 0018109b
 int32_t __stdcall GetInitCoords(D2DynamicPathStrc * pDynamicPath, D2PathPointStrc * * ppPathPoints) {
-    if (!(pDynamicPath->nFlags & 0x20000U)) {
+    if (!(pDynamicPath->nFlags & PATH_SAVE_STEPS_MASK)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f4);
       exit(-1);
     }
@@ -1305,7 +1305,7 @@ int32_t __stdcall GetInitCoords(D2DynamicPathStrc * pDynamicPath, D2PathPointStr
 }
 
 int32_t __stdcall GetLastInitCoordX(D2DynamicPathStrc * pDynamicPath) {
-    if (!(pDynamicPath->nFlags & 0x20000U)) {
+    if (!(pDynamicPath->nFlags & PATH_SAVE_STEPS_MASK)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x902);
       exit(-1);
     }

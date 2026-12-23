@@ -130,7 +130,7 @@ namespace D2Client::Sound::SoundHdr {
 // 1.14d mac: 0009597c
 static void sCompleteAsyncLoad(D2SoundsTxt * pSoundHdr) {
     void* nAddress;
-    if (pSoundHdr->eDataState != 1) {
+    if (pSoundHdr->eDataState != ESOUNDDATASTATE_ASYNCLOADING) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
       exit(-1);
     }
@@ -686,7 +686,7 @@ void __fastcall BuildSoundPath(int32_t nSoundId, char * pszOutPath) {
     } else {
       strcat(pszOutPath, "\\SFX\\");
     }
-    if (!(strlen(pszOutPath) + strlen(pSound->szFilename) < 0x50)) {
+    if (!(strlen(pszOutPath) + strlen(pSound->szFilename) < MAX_SOUND_PATH)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ab);
       exit(-1);
     }

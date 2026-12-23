@@ -28,7 +28,7 @@ namespace D2GamePlayersQuestTest {
 
 namespace Q = D2Game::Quests::QUESTS;
 
-// The quest-specific block size of each entry of aQuestInitDataExtended, in table order (QUESTS.cpp:
+// The quest-specific block size of each entry of sgQuestIntro, in table order (QUESTS.cpp:
 // the InitData each entry names, and the block that InitData allocates; 0: it allocates none).
 inline size_t QuestSpecificSize(eD2QuestsInternal nQuest) {
     static const size_t aSizes[37] = {
@@ -45,7 +45,7 @@ inline size_t QuestSpecificSize(eD2QuestsInternal nQuest) {
         sizeof(D2QuestDataA5Q5Strc), sizeof(D2QuestDataA5Q6Strc),
     };
     for (int i = 0; i < 37; i++) {
-        if (Q::aQuestInitDataExtended[i].nQuestNoInternal == nQuest) {
+        if (Q::sgQuestIntro[i].nQuestNoInternal == nQuest) {
             return aSizes[i];
         }
     }

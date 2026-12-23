@@ -28,7 +28,7 @@ struct D2RareAffixTxt;
 #define D2_DEFINED_D2LowQualityItemsTableStrc
 struct D2LowQualityItemsTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ struct D2LowQualityItemsTxt * pTable;
+    /* 0x04 */ struct D2LowQualityItemsTxt * ptItemMods;
 };
 
 #endif // D2_DEFINED_D2LowQualityItemsTableStrc
@@ -58,7 +58,7 @@ struct D2RareAffixCandidateStrc {
 #define D2_DEFINED_D2RareAffixTableStrc
 struct D2RareAffixTableStrc {
     /* 0x00 */ int nSize; // row count; RareAffixesGetLine bounds-checks against this
-    /* 0x04 */ struct D2RareAffixTxt * pTable; // base of the 0x48-byte row array
+    /* 0x04 */ struct D2RareAffixTxt * ptItemMods; // base of the 0x48-byte row array
     /* 0x08 */ struct D2RareAffixTxt * pSuffixStart; // first suffix row; GetMaxToRoll(0) iterates from here to pPrefixStart
     /* 0x0C */ struct D2RareAffixTxt * pPrefixStart; // first prefix row; GetMaxToRoll(1) iterates from here to the end of the table
 };

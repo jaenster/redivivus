@@ -69,9 +69,9 @@ void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct 
 // darkened flags by its result and advances stateFlag to 3. If no prior stateFlag, broadcasts display state 2
 // (via SetStateAndBroadcast). Finally flags the unit for client update.
 void __fastcall OnViperAmuletInit(struct D2QuestDataStrc * pQuestData, struct D2ObjectInitFnArg * pInitArg);
-// A2Q3 - fpSequenceFilter (SequenceFilter): chains to the next quest in the sequence. When this quest's
+// A2Q3 - pSequence (SequenceFilter): chains to the next quest in the sequence. When this quest's
 // stateFlag==5 (finished) or intro not done, looks up the sequence-linked quest data and invokes its own
-// fpSequenceFilter (asserting the fn ptr is valid first). No quest-record access.
+// pSequence (asserting the fn ptr is valid first). No quest-record access.
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // A2Q3 - per-unit iterator cb (UpdateQuestRecord): mirrors the server quest stateFlag into each player's
 // saved quest record. If not yet Completed/RewardAwaits, reads the live stateFlag and writes the matching
@@ -122,7 +122,7 @@ void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct
 // A2Q3 - InitData: one-time quest setup. Allocates A2Q3 quest-specific data (0xa0 bytes), wires the
 // quest-event callbacks (state 0/3/10/0xb/0xd -> Q11_Callback_00/03/10/11/13), installs the Viper-cult NPC
 // gossip message table (aNpcGossipData, 0xb entries: monStatsId->stringIndex), sets nQuestIdReal =
-// QUEST_TheTaintedSun, fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, initNo 4,
+// QUEST_TheTaintedSun, fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, initNo 4,
 // stateFlag 0, and zero-inits the participant GUID list. No quest-record access.
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 #endif // D2_MODULE_D2Game

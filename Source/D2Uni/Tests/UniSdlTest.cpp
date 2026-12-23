@@ -285,7 +285,7 @@ static DC6 * WidenDc6(const uint8_t * pFile, size_t nFileSize) {
     }
     DC6 * pDc6 = (DC6 *)calloc(1, nAlloc);
     pDc6->nVersion = (int)ReadLe32(pFile + 0x00);
-    pDc6->nFlags = (int)ReadLe32(pFile + 0x04);
+    pDc6->dwFlags = (int)ReadLe32(pFile + 0x04);
     pDc6->nFormat = (int)ReadLe32(pFile + 0x08);
     pDc6->nDirections = (int)nDirections;
     pDc6->nFrames = (int)nFrames;
@@ -306,7 +306,7 @@ static DC6 * WidenDc6(const uint8_t * pFile, size_t nFileSize) {
         pCursor += sizeof(DC6Block) + (size_t)pBlock->nLength + kDc6FileTerminator;
     }
     // The renderers draw flags-1 (relocated) images of version 6 without raw data.
-    pDc6->nFlags &= ~4;
+    pDc6->dwFlags &= ~4;
     return pDc6;
 }
 

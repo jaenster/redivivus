@@ -108,7 +108,7 @@ struct D2ItemSpellStrc {
 #define D2_DEFINED_D2ItemsTableStrc
 struct D2ItemsTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ struct D2ItemsTxt * pItems;
+    /* 0x04 */ struct D2ItemsTxt * ptItemStats;
     /* 0x08 */ struct D2ItemsTxt * pWeapons;
     /* 0x0C */ int nWeaponsSize;
     /* 0x10 */ struct D2ItemsTxt * pArmor;

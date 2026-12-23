@@ -88,21 +88,21 @@ int __fastcall CheckCalcCode(char * szText, int * pOutHasResolvedToConstant, int
     char szCode[4];
     if (nAST == 1) {
       if (nKeywordNumber == 3) {
-        if (MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink) {
-          int nLinkIdx = Fog::Src::Excel::GetLinkNodeIndex(MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink, szText, 0);
+        if (MonsterTbls::sgtDataTables.pTxtSkillsHeaderLink) {
+          int nLinkIdx = Fog::Src::Excel::GetLinkNodeIndex(MonsterTbls::sgtDataTables.pTxtSkillsHeaderLink, szText, 0);
           if (nLinkIdx >= 0) {
             *pOutHasResolvedToConstant = 1;
             return nLinkIdx;
           }
 
           sPadCodeTo4Chars(szText, szCode);
-          int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtSkillCalcLink, *(int*)szCode, 1);
+          int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTables.pTxtSkillCalcLink, *(int*)szCode, 1);
           *pOutHasResolvedToConstant = 0;
           return nCalcId;
         }
       } else if (nKeywordNumber == 4) {
-        if (MonsterTbls::sgtDataTable.pTxtMissilesLink) {
-          int nLinkIdx = Fog::Src::Excel::GetLinkNodeIndex(MonsterTbls::sgtDataTable.pTxtMissilesLink, szText, 0);
+        if (MonsterTbls::sgtDataTables.pTxtMissilesLink) {
+          int nLinkIdx = Fog::Src::Excel::GetLinkNodeIndex(MonsterTbls::sgtDataTables.pTxtMissilesLink, szText, 0);
           if (nLinkIdx >= 0) {
             *pOutHasResolvedToConstant = 1;
             return nLinkIdx;
@@ -110,14 +110,14 @@ int __fastcall CheckCalcCode(char * szText, int * pOutHasResolvedToConstant, int
         }
 
         sPadCodeTo4Chars(szText, szCode);
-        int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtMissCalcLink, *(int*)szCode, 1);
+        int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTables.pTxtMissCalcLink, *(int*)szCode, 1);
         *pOutHasResolvedToConstant = 0;
         return nCalcId;
       }
     }
 
     sPadCodeTo4Chars(szText, szCode);
-    int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtMissCalcLink, *(int*)szCode, 1);
+    int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTables.pTxtMissCalcLink, *(int*)szCode, 1);
     *pOutHasResolvedToConstant = 0;
     return nCalcId;
 }
@@ -141,7 +141,7 @@ void __fastcall MissileCalcLinker(char * pSrc, void * pRecord, int32_t nOffset, 
       return;
     }
 
-    nParsedLen = DataTbls::AppendDataToBuffer(&MonsterTbls::sgtDataTable.pMissCode, &MonsterTbls::sgtDataTable.nMissCodeSize, &MonsterTbls::sgtDataTable.nMissCodeCapacity, byCalcBuf, nCalcCodeSize);
+    nParsedLen = DataTbls::AppendDataToBuffer(&MonsterTbls::sgtDataTables.pMissCode, &MonsterTbls::sgtDataTables.nMissCodeSize, &MonsterTbls::sgtDataTables.nMissCodeCapacity, byCalcBuf, nCalcCodeSize);
     *(int32_t*)(nOffset + (char*)pRecord) = nParsedLen;
     return;
 }
@@ -198,12 +198,12 @@ static __inline int __stdcall sCheckAndClampField(uint32_t eFieldType, int nMinV
 // codegen-chosen: one unused declaration sets VC8's symbol phase for the field table's register constants
 extern int gnMissileTblsSymbolPhase0;
 
-// Builds the 147-column field-descriptor table for Missiles.txt (boolean bit-flags packed at offset 4, client/server Do/Hit/Dmg function-pointer columns, param/calc columns wired through MissileCalcLinker, sub-missile and overlay name links, damage/elemental-damage-by-level rows, velocity/accel, graphics, and collision columns) and compiles it into sgtDataTable.pTxtMissiles via CompileTxt (row stride 0x1a4). Post-compile: clamps each row's CollideType into 0..8. Finally serializes the compiled missile code table to a bin file via SaveTableToBinFile ("misscode"). __fastcall, pMemory = data-table pool. Called once at data-table load.
+// Builds the 147-column field-descriptor table for Missiles.txt (boolean bit-flags packed at offset 4, client/server Do/Hit/Dmg function-pointer columns, param/calc columns wired through MissileCalcLinker, sub-missile and overlay name links, damage/elemental-damage-by-level rows, velocity/accel, graphics, and collision columns) and compiles it into sgtDataTables.pTxtMissiles via CompileTxt (row stride 0x1a4). Post-compile: clamps each row's CollideType into 0..8. Finally serializes the compiled missile code table to a bin file via SaveTableToBinFile ("misscode"). __fastcall, pMemory = data-table pool. Called once at data-table load.
 // @sourcefile .\DATATBLS\MissileTbls.cpp
 // 1.14d mac: 001469f9
 void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc missiles[147] = {
-      {"Missile", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
+      {"Missile", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
       {"LastCollide", FIELDTYPE_BIT, 0, 4, 0},
       {"Explosion", FIELDTYPE_BIT, 1, 4, 0},
       {"Pierce", FIELDTYPE_BIT, 2, 4, 0},
@@ -246,25 +246,25 @@ void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
       {"dParam1", FIELDTYPE_INT, 0, 0x78, 0},
       {"dParam2", FIELDTYPE_INT, 0, 0x7c, 0},
       {"DmgCalc1", FIELDTYPE_LINKER_INT, 0, 0x90, (void*)MissileCalcLinker},
-      {"TravelSound", FIELDTYPE_NAME_SHORT, 0, 0x12, &MonsterTbls::sgtDataTable.pTxtSoundsLink},
-      {"HitSound", FIELDTYPE_NAME_SHORT, 0, 0x14, &MonsterTbls::sgtDataTable.pTxtSoundsLink},
-      {"ProgSound", FIELDTYPE_NAME_SHORT, 0, 0x34, &MonsterTbls::sgtDataTable.pTxtSoundsLink},
-      {"ProgOverlay", FIELDTYPE_NAME_SHORT, 0, 0x36, &MonsterTbls::sgtDataTable.pTxtOverlayLink},
-      {"ExplosionMissile", FIELDTYPE_NAME_SHORT, 0, 0x16, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"SubMissile1", FIELDTYPE_NAME_SHORT, 0, 0x18, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"SubMissile2", FIELDTYPE_NAME_SHORT, 0, 0x1a, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"SubMissile3", FIELDTYPE_NAME_SHORT, 0, 0x1c, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"HitSubMissile1", FIELDTYPE_NAME_SHORT, 0, 0x24, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"HitSubMissile2", FIELDTYPE_NAME_SHORT, 0, 0x26, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"HitSubMissile3", FIELDTYPE_NAME_SHORT, 0, 0x28, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"HitSubMissile4", FIELDTYPE_NAME_SHORT, 0, 0x2a, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"CltSubMissile1", FIELDTYPE_NAME_SHORT, 0, 0x1e, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"CltSubMissile2", FIELDTYPE_NAME_SHORT, 0, 0x20, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"CltSubMissile3", FIELDTYPE_NAME_SHORT, 0, 0x22, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"CltHitSubMissile1", FIELDTYPE_NAME_SHORT, 0, 0x2c, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"CltHitSubMissile2", FIELDTYPE_NAME_SHORT, 0, 0x2e, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"CltHitSubMissile3", FIELDTYPE_NAME_SHORT, 0, 0x30, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
-      {"CltHitSubMissile4", FIELDTYPE_NAME_SHORT, 0, 0x32, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
+      {"TravelSound", FIELDTYPE_NAME_SHORT, 0, 0x12, &MonsterTbls::sgtDataTables.pTxtSoundsLink},
+      {"HitSound", FIELDTYPE_NAME_SHORT, 0, 0x14, &MonsterTbls::sgtDataTables.pTxtSoundsLink},
+      {"ProgSound", FIELDTYPE_NAME_SHORT, 0, 0x34, &MonsterTbls::sgtDataTables.pTxtSoundsLink},
+      {"ProgOverlay", FIELDTYPE_NAME_SHORT, 0, 0x36, &MonsterTbls::sgtDataTables.pTxtOverlayLink},
+      {"ExplosionMissile", FIELDTYPE_NAME_SHORT, 0, 0x16, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"SubMissile1", FIELDTYPE_NAME_SHORT, 0, 0x18, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"SubMissile2", FIELDTYPE_NAME_SHORT, 0, 0x1a, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"SubMissile3", FIELDTYPE_NAME_SHORT, 0, 0x1c, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"HitSubMissile1", FIELDTYPE_NAME_SHORT, 0, 0x24, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"HitSubMissile2", FIELDTYPE_NAME_SHORT, 0, 0x26, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"HitSubMissile3", FIELDTYPE_NAME_SHORT, 0, 0x28, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"HitSubMissile4", FIELDTYPE_NAME_SHORT, 0, 0x2a, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"CltSubMissile1", FIELDTYPE_NAME_SHORT, 0, 0x1e, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"CltSubMissile2", FIELDTYPE_NAME_SHORT, 0, 0x20, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"CltSubMissile3", FIELDTYPE_NAME_SHORT, 0, 0x22, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"CltHitSubMissile1", FIELDTYPE_NAME_SHORT, 0, 0x2c, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"CltHitSubMissile2", FIELDTYPE_NAME_SHORT, 0, 0x2e, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"CltHitSubMissile3", FIELDTYPE_NAME_SHORT, 0, 0x30, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
+      {"CltHitSubMissile4", FIELDTYPE_NAME_SHORT, 0, 0x32, &MonsterTbls::sgtDataTables.pTxtMissilesLink},
       {"ResultFlags", FIELDTYPE_SHORT, 0, 0xac, 0},
       {"HitFlags", FIELDTYPE_UINT, 0, 0xa8, 0},
       {"HitClass", FIELDTYPE_CHAR, 0, 0x94, 0},
@@ -276,7 +276,7 @@ void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
       {"yoffset", FIELDTYPE_SHORT, 0, 0xa4, 0},
       {"zoffset", FIELDTYPE_SHORT, 0, 0xa6, 0},
       {"MissileSkill", FIELDTYPE_BIT, 0xf, 4, 0},
-      {"Skill", FIELDTYPE_NAME_SHORT, 0, 0x194, &MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink},
+      {"Skill", FIELDTYPE_NAME_SHORT, 0, 0x194, &MonsterTbls::sgtDataTables.pTxtSkillsHeaderLink},
       {"MinDamage", FIELDTYPE_INT, 0, 0xb0, 0},
       {"MinLevDam1", FIELDTYPE_INT, 0, 0xb8, 0},
       {"MinLevDam2", FIELDTYPE_INT, 0, 0xbc, 0},
@@ -290,7 +290,7 @@ void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
       {"MaxLevDam4", FIELDTYPE_INT, 0, 0xd8, 0},
       {"MaxLevDam5", FIELDTYPE_INT, 0, 0xdc, 0},
       {"DmgSymPerCalc", FIELDTYPE_LINKER_INT, 0, 0xe0, (void*)MissileCalcLinker},
-      {"EType", FIELDTYPE_CODE_CHAR, 0, 0xe4, &MonsterTbls::sgtDataTable.pTxtElemTypesLink},
+      {"EType", FIELDTYPE_CODE_CHAR, 0, 0xe4, &MonsterTbls::sgtDataTables.pTxtElemTypesLink},
       {"EMin", FIELDTYPE_INT, 0, 0xe8, 0},
       {"MinELev1", FIELDTYPE_INT, 0, 0xf0, 0},
       {"MinELev2", FIELDTYPE_INT, 0, 0xf4, 0},
@@ -351,39 +351,39 @@ void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
       {"DamageRate", FIELDTYPE_INT, 0, 0x19c, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtMissilesLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MissileTbls.cpp", 0x189);
-    MonsterTbls::sgtDataTable.pTxtMissiles = (D2MissilesTxt*)DataTbls::CompileTxt(pMemory, "missiles", missiles, &MonsterTbls::sgtDataTable.nTxtMissilesSize, 0x1a4);
-    for (int nMissileIdx = 0; nMissileIdx < MonsterTbls::sgtDataTable.nTxtMissilesSize; nMissileIdx++) {
+    MonsterTbls::sgtDataTables.pTxtMissilesLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MissileTbls.cpp", 0x189);
+    MonsterTbls::sgtDataTables.pTxtMissiles = (D2MissilesTxt*)DataTbls::CompileTxt(pMemory, "missiles", missiles, &MonsterTbls::sgtDataTables.nTxtMissilesSize, 0x1a4);
+    for (int nMissileIdx = 0; nMissileIdx < MonsterTbls::sgtDataTables.nTxtMissilesSize; nMissileIdx++) {
       sCheckAndClampField(1, 0, 8, 0x183, missiles, nMissileIdx);
     }
 
-    DataTbls::SaveTableToBinFile(pMemory, "misscode", (ARCHIVEREC**)&MonsterTbls::sgtDataTable.pMissCode, &MonsterTbls::sgtDataTable.nMissCodeSize, &MonsterTbls::sgtDataTable.nMissCodeCapacity);
+    DataTbls::SaveTableToBinFile(pMemory, "misscode", (ARCHIVEREC**)&MonsterTbls::sgtDataTables.pMissCode, &MonsterTbls::sgtDataTables.nMissCodeSize, &MonsterTbls::sgtDataTables.nMissCodeCapacity);
 }
 
 // @sourcefile .\DATATBLS\MissileTbls.cpp
 // 1.14d mac: 00146b5b
 void __stdcall FreeTxt() {
-    if (MonsterTbls::sgtDataTable.pMissCode) {
-      D2_FREE_POOL_AT(nullptr, MonsterTbls::sgtDataTable.pMissCode, ".\\DATATBLS\\MissileTbls.cpp", 0x19e);
-      MonsterTbls::sgtDataTable.pMissCode = 0;
+    if (MonsterTbls::sgtDataTables.pMissCode) {
+      D2_FREE_POOL_AT(nullptr, MonsterTbls::sgtDataTables.pMissCode, ".\\DATATBLS\\MissileTbls.cpp", 0x19e);
+      MonsterTbls::sgtDataTables.pMissCode = 0;
     }
 
-    MonsterTbls::sgtDataTable.nMissCodeSize = 0;
-    MonsterTbls::sgtDataTable.nMissCodeCapacity = 0;
-    if (MonsterTbls::sgtDataTable.pTxtMissiles) {
-      DataTbls::UnloadBin(MonsterTbls::sgtDataTable.pTxtMissiles);
+    MonsterTbls::sgtDataTables.nMissCodeSize = 0;
+    MonsterTbls::sgtDataTables.nMissCodeCapacity = 0;
+    if (MonsterTbls::sgtDataTables.pTxtMissiles) {
+      DataTbls::UnloadBin(MonsterTbls::sgtDataTables.pTxtMissiles);
     }
-    if (MonsterTbls::sgtDataTable.pTxtMissilesLink) {
-      Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMissilesLink);
+    if (MonsterTbls::sgtDataTables.pTxtMissilesLink) {
+      Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTables.pTxtMissilesLink);
     }
 
-    MonsterTbls::sgtDataTable.nTxtMissilesSize = 0;
+    MonsterTbls::sgtDataTables.nTxtMissilesSize = 0;
 }
 
 // 1.14d mac: 00146be8
 int32_t __stdcall CalcVelocity(int32_t nMissileId, int32_t nLevel) {
     D2MissilesTxt* pMissileTxt;
-    pMissileTxt = nMissileId >= 0 && nMissileId < MonsterTbls::sgtDataTable.nTxtMissilesSize ? MonsterTbls::sgtDataTable.pTxtMissiles + nMissileId : nullptr;
+    pMissileTxt = nMissileId >= 0 && nMissileId < MonsterTbls::sgtDataTables.nTxtMissilesSize ? MonsterTbls::sgtDataTables.pTxtMissiles + nMissileId : nullptr;
     if (pMissileTxt) {
       int nVelLevProduct;
       nVelLevProduct = (uint32_t)pMissileTxt->VelLev * nLevel;

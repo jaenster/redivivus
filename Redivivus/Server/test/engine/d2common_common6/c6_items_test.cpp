@@ -95,7 +95,7 @@ int32_t AffixCost(int32_t nAdd, int32_t nMult, int32_t nPrice) {
 }
 
 int AffixIndex(const D2MagicAffixTxt * pRow) {
-    return (int)(pRow - ItemTbls::MagicAffixesGetTableInfo()->pTable) + 1;
+    return (int)(pRow - ItemTbls::MagicAffixesGetTableInfo()->ptItemMods) + 1;
 }
 
 // The first row in [pFrom, pTo) with a multiply.
@@ -287,7 +287,7 @@ TEST_CASE("d2common: c6 items stat costs shift a value and take a skill event's 
     // AddStatCostsToPrices (00171d23): a stat with a valshift adds its value shifted down; an
     // encode-2 stat (skill on an event) costs by its layer's skill level with the skill's columns.
     int nShifted = -1;
-    for (int i = 0; i < D2cTables()->nTxtItemStatCostSize; ++i) {
+    for (int i = 0; i < D2cTables()->nNumStats; ++i) {
         const D2ItemStatCostTxt * p = D2cTables()->pTxtItemStatCost + i;
         if (p->valshift > 0 && p->encode == 0 && p->multiply) {
             nShifted = i;
@@ -361,7 +361,7 @@ TEST_CASE("d2common: c6 items 0x48..0x56 streams move the prefix id by each vers
     // 0x295 (0x48..0x52), 0x2a2 (0x53, 0x54) or 0x2a3 (0x55..0x57); before 0x57 there is no realm
     // flag. Version 0x48 also reads a charged skill in 29 bits (<= 0x49).
     D2MagicAffixTableStrc * pAffixes = ItemTbls::MagicAffixesGetTableInfo();
-    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->pTable);
+    const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->ptItemMods);
     const struct {
         uint32_t nVersion;
         int nDelta;

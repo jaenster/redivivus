@@ -633,7 +633,7 @@ BOOL __fastcall SrvDoFuncBlazeEnergyShield(::SGAMEDATA * pGame, D2UnitStrc * pUn
     if (!pSkillTxt) {
       return 0;
     }
-    if (!(pSkillTxt->aurastat[0] >= -1 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize && pSkillTxt->aurastate >= 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    if (!(pSkillTxt->aurastat[0] >= -1 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats && pSkillTxt->aurastate >= 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
       return 0;
     }
 
@@ -810,7 +810,7 @@ BOOL __fastcall SrvDoFuncEnchant(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ski
     if (pSkillTxt->aurastat[0] < -1) {
       return 0;
     }
-    if ((int)pSkillTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+    if ((int)pSkillTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       return 0;
     }
     if (pSkillTxt->aurastate < 0) {
@@ -846,7 +846,7 @@ BOOL __fastcall SrvDoFuncEnchant(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ski
     int nAuraStatRemaining = 6;
     do {
       D2UnitStrc* pCaster = pUnit;
-      if (*psAuraStat >= 0 && (int)*psAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (*psAuraStat >= 0 && (int)*psAuraStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         nValue = D2Common::Skills::D2GetSkillCalc(pCaster, *piStatCalc, eSkill, nSkillLvl);
         if (nValue) {
           D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, (int)*psAuraStat, nValue, 0);

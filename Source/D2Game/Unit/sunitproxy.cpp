@@ -135,7 +135,7 @@ void __fastcall AddItemToNpcProxy(D2UnitStrc * pNpcUnit, ::SGAMEDATA * pGame, D2
 // 1.14d mac: 0028bf48
 static void sInitNpcTradeItems(int32_t nNpcTableIdx, ::SGAMEDATA * pGame, D2NpcItemTablesStrc * pTradeList) {
     void* nNpcTradeIdx;
-    if (nNpcTableIdx >= 0x11) {
+    if (nNpcTableIdx >= MAX_NPC_INVENTORY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa4);
       exit(-1);
     }
@@ -508,7 +508,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
       pNpc->pPlayerInteractions = 0;
       pNpc->pProxyInventories = 0;
       pNpc->bGambler = 0;
-      if (nNpcCount >= 0x40) {
+      if (nNpcCount >= MAX_NPC) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
         exit(-1);
       }
@@ -1079,9 +1079,9 @@ void __stdcall BuildNpcItemTables(int32_t nNpcIndex) {
     int nTradeCount = 0;
     int nQuestCount = 0;
     for (int i = 0; i < pItemTblSize->nSize; i++) {
-      if (pItemTblSize->pItems[i].bSpawnable &&
-          ((&pItemTblSize->pItems[i].bAkaraMax)[nNpcIndex] || (&pItemTblSize->pItems[i].bAkaraMagicMax)[nNpcIndex])) {
-        if (!pItemTblSize->pItems[i].bPermStoreItem) {
+      if (pItemTblSize->ptItemStats[i].bSpawnable &&
+          ((&pItemTblSize->ptItemStats[i].bAkaraMax)[nNpcIndex] || (&pItemTblSize->ptItemStats[i].bAkaraMagicMax)[nNpcIndex])) {
+        if (!pItemTblSize->ptItemStats[i].bPermStoreItem) {
           nTradeCount++;
         } else {
           nQuestCount++;
@@ -1102,18 +1102,18 @@ void __stdcall BuildNpcItemTables(int32_t nNpcIndex) {
     int nTradeIdx = 0;
     int nQuestIdx = 0;
     for (int i = 0; i < pItemTblSize->nSize; i++) {
-      if (pItemTblSize->pItems[i].bSpawnable &&
-          ((&pItemTblSize->pItems[i].bAkaraMax)[nNpcIndex] || (&pItemTblSize->pItems[i].bAkaraMagicMax)[nNpcIndex])) {
-        if (!pItemTblSize->pItems[i].bPermStoreItem) {
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMin = (&pItemTblSize->pItems[i].bAkaraMin)[nNpcIndex];
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMax = (&pItemTblSize->pItems[i].bAkaraMax)[nNpcIndex];
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicMin = (&pItemTblSize->pItems[i].bAkaraMagicMin)[nNpcIndex];
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicMax = (&pItemTblSize->pItems[i].bAkaraMagicMax)[nNpcIndex];
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicLvl = (&pItemTblSize->pItems[i].bAkaraMagicLvl)[nNpcIndex];
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].dwItemCode = pItemTblSize->pItems[i].dwCode;
+      if (pItemTblSize->ptItemStats[i].bSpawnable &&
+          ((&pItemTblSize->ptItemStats[i].bAkaraMax)[nNpcIndex] || (&pItemTblSize->ptItemStats[i].bAkaraMagicMax)[nNpcIndex])) {
+        if (!pItemTblSize->ptItemStats[i].bPermStoreItem) {
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMin = (&pItemTblSize->ptItemStats[i].bAkaraMin)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMax = (&pItemTblSize->ptItemStats[i].bAkaraMax)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicMin = (&pItemTblSize->ptItemStats[i].bAkaraMagicMin)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicMax = (&pItemTblSize->ptItemStats[i].bAkaraMagicMax)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicLvl = (&pItemTblSize->ptItemStats[i].bAkaraMagicLvl)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].dwItemCode = pItemTblSize->ptItemStats[i].dwCode;
           nTradeIdx++;
         } else {
-          ((uint32_t*)gaNpcItemTables[nNpcIndex].pQuestItems)[nQuestIdx] = pItemTblSize->pItems[i].dwCode;
+          ((uint32_t*)gaNpcItemTables[nNpcIndex].pQuestItems)[nQuestIdx] = pItemTblSize->ptItemStats[i].dwCode;
           nQuestIdx++;
         }
       }

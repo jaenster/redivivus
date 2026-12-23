@@ -916,7 +916,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataStrc {
     /* 0xE4 */ eD2Quests nSubQuestId;
     /* 0xE8 */ bool (__fastcall *fpStatusFilter)(struct D2QuestDataStrc *, struct D2UnitStrc *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
     /* 0xEC */ bool (__fastcall *fpActiveFilter)(struct D2QuestDataStrc *, int32_t, struct D2UnitStrc *, struct D2BitBufferStrc *, struct D2UnitStrc *);
-    /* 0xF0 */ bool (__fastcall *fpSequenceFilter)(struct D2QuestDataStrc *);
+    /* 0xF0 */ bool (__fastcall *pSequence)(struct D2QuestDataStrc *);
     /* 0xF4 */ struct D2QuestDataStrc * pPrev;
 }; D2_PACKED_END
 

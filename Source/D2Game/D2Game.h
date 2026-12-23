@@ -694,7 +694,7 @@ struct D2LinkNodeStrc {
 #define D2_DEFINED_D2LowQualityItemsTableStrc
 struct D2LowQualityItemsTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ struct D2LowQualityItemsTxt * pTable;
+    /* 0x04 */ struct D2LowQualityItemsTxt * ptItemMods;
 };
 #endif // D2_DEFINED_D2LowQualityItemsTableStrc
 #ifndef D2_DEFINED_D2LowQualityItemsTxt
@@ -2190,14 +2190,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataStrc {
     /* 0xE4 */ eD2Quests nSubQuestId;
     /* 0xE8 */ bool (__fastcall *fpStatusFilter)(struct D2QuestDataStrc *, struct D2UnitStrc *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
     /* 0xEC */ bool (__fastcall *fpActiveFilter)(struct D2QuestDataStrc *, int32_t, struct D2UnitStrc *, struct D2BitBufferStrc *, struct D2UnitStrc *);
-    /* 0xF0 */ bool (__fastcall *fpSequenceFilter)(struct D2QuestDataStrc *);
+    /* 0xF0 */ bool (__fastcall *pSequence)(struct D2QuestDataStrc *);
     /* 0xF4 */ struct D2QuestDataStrc * pPrev;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2QuestDataStrc
 #ifndef D2_DEFINED_D2QuestInitDataExtended
 #define D2_DEFINED_D2QuestInitDataExtended
 D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestInitDataExtended {
-    /* 0x00 */ void (__fastcall *fpQuestInit)(struct D2QuestDataStrc *);
+    /* 0x00 */ void (__fastcall *pQuestInit)(struct D2QuestDataStrc *);
     /* 0x04 */ uint8_t nAct; // read as a byte (cmp byte ptr, movzx)
     /* 0x05 */ uint8_t _pad05[3];
     /* 0x08 */ int field2_0x8;
@@ -2221,7 +2221,7 @@ struct D2QuestTimerStrc {
 #define D2_DEFINED_D2RareAffixTableStrc
 struct D2RareAffixTableStrc {
     /* 0x00 */ int nSize; // row count; RareAffixesGetLine bounds-checks against this
-    /* 0x04 */ struct D2RareAffixTxt * pTable; // base of the 0x48-byte row array
+    /* 0x04 */ struct D2RareAffixTxt * ptItemMods; // base of the 0x48-byte row array
     /* 0x08 */ struct D2RareAffixTxt * pSuffixStart; // first suffix row; GetMaxToRoll(0) iterates from here to pPrefixStart
     /* 0x0C */ struct D2RareAffixTxt * pPrefixStart; // first prefix row; GetMaxToRoll(1) iterates from here to the end of the table
 };

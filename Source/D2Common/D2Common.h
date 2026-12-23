@@ -405,7 +405,7 @@ struct D2BodyLocsTxt {
 #define D2_DEFINED_D2BooksTableStrc
 struct D2BooksTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ struct D2BooksTxt * pTable;
+    /* 0x04 */ struct D2BooksTxt * ptItemMods;
 };
 #endif // D2_DEFINED_D2BooksTableStrc
 #ifndef D2_DEFINED_D2BooksTxt
@@ -694,7 +694,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xBC8 */ int nTxtCharStatsSize;
     /* 0xBCC */ struct D2ItemStatCostTxt * pTxtItemStatCost;
     /* 0xBD0 */ struct D2TxtLinkStrc * pTxtItemStatCostLink;
-    /* 0xBD4 */ int nTxtItemStatCostSize;
+    /* 0xBD4 */ int nNumStats;
     /* 0xBD8 */ short * pItemStatCostDescPriority;
     /* 0xBDC */ int nItemStatCostDescPrioritySize;
     /* 0xBE0 */ struct D2MonEquipTxt * pTxtMonEquip;
@@ -737,7 +737,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xC74 */ struct D2AnimDataStrc * pAnimTbls;
     /* 0xC78 */ struct D2ExperienceTxt * pTxtExperience;
     /* 0xC7C */ struct D2DifficultyLevelsTxt * pTxtDifficultyLevels;
-    /* 0xC80 */ int nTxtDifficultyLevelsSize;
+    /* 0xC80 */ int nNumDifficultyLevels;
     /* 0xC84 */ BOOL bUseTxt;
     /* 0xC88 */ int nRoomDataGenerationB; // copied from D2DrlgStrc.nRoomDataGeneration; a counter, not a pointer
     /* 0xC8C */ int nRoomDataFreeGenerationB; // copied from D2DrlgStrc.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
@@ -2331,7 +2331,7 @@ struct D2LvlWarpTxt {
 #define D2_DEFINED_D2MagicAffixTableStrc
 struct D2MagicAffixTableStrc {
     /* 0x00 */ int nSize; // total row count across all three sub-tables
-    /* 0x04 */ struct D2MagicAffixTxt * pTable; // base of the 0x90-byte row array
+    /* 0x04 */ struct D2MagicAffixTxt * ptItemMods; // base of the 0x90-byte row array
     /* 0x08 */ struct D2MagicAffixTxt * pSuffixStart; // magicsuffix rows; the suffix range runs from here to pPrefixStart
     /* 0x0C */ struct D2MagicAffixTxt * pPrefixStart; // magicprefix rows; the prefix range runs from here to pAutoMagicStart
     /* 0x10 */ struct D2MagicAffixTxt * pAutoMagicStart; // automagic rows; that range runs from here to pTable + nSize*0x90
@@ -3145,7 +3145,7 @@ struct D2PropertiesTxt {
 #define D2_DEFINED_D2QualityItemsTableStrc
 struct D2QualityItemsTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ struct D2QualityItemsTxt * pTable;
+    /* 0x04 */ struct D2QualityItemsTxt * ptItemMods;
 };
 #endif // D2_DEFINED_D2QualityItemsTableStrc
 #ifndef D2_DEFINED_D2QualityItemsTxt
@@ -4434,7 +4434,7 @@ struct D2MagicAffixTxt * __stdcall MagicaffixesGetLine(int32_t nAffixIndex);
 struct D2RareAffixTableStrc * __stdcall RareAffixesGetTableInfo();
 // Returns rare affix group line for given 1-based index (72 bytes/entry). Used for rare item name generation (GetItemName).
 struct D2RareAffixTxt * __stdcall RareAffixesGetLine(int32_t nIndex);
-// Returns pointer to nTxtQualityItemsSize global. Used for unique/set item lookup.
+// Returns pointer to sgtHiqualityItemModsDataTblDesc global. Used for unique/set item lookup.
 struct D2QualityItemsTableStrc * __stdcall QualityItemsGetTableInfo();
 // Returns D2QualityItemsTxt* for given index. Used for unique/set item table lookup.
 struct D2QualityItemsTxt * __stdcall QualityItemsGetLine(int32_t nIndex);
@@ -4445,7 +4445,7 @@ struct D2GemsTxt * __stdcall GemsGetLine(int32_t nIndex);
 struct D2BooksTableStrc * __stdcall BooksGetTableInfo();
 // Returns book table line for given index (32 bytes/entry). Used for scroll/book skill ID lookup.
 struct D2BooksTxt * __stdcall BooksGetLine(int32_t nIndex);
-// Returns pointer to nTxtLowQualityItemsSize global. Used for crude/damaged quality item lookup.
+// Returns pointer to sgtLowQualityItemModsDataTblDesc global. Used for crude/damaged quality item lookup.
 struct D2LowQualityItemsTableStrc * __stdcall LowQualityItemsGetTableInfo();
 // Returns low quality item table line for given index (34 bytes/entry). Used for crude/damaged quality application.
 struct D2LowQualityItemsTxt * __stdcall LowQualityItemsGetLine(int32_t nIndex);
@@ -5692,7 +5692,7 @@ namespace D2Common::DATATBLS::ItemStats {
 #ifndef D2_DEFINED_INLINE_0045c4f0
 #define D2_DEFINED_INLINE_0045c4f0
 __attribute__((noinline)) inline D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat) {
-    if ((int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+    if ((int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nNumStats) {
       return ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat;
     }
 

@@ -365,7 +365,7 @@ BOOL __fastcall SrvDoFuncTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skill
     sCurseArgs.bUpdateAnimSpeed = 0;
     for (int nStatIdx = 0; nStatIdx < (int)(sizeof(pSkillsTxt->aurastat) / sizeof(pSkillsTxt->aurastat[0])); nStatIdx++) {
       short int eStatId = pSkillsTxt->aurastat[nStatIdx];
-      if (eStatId < 0 || (int)eStatId >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (eStatId < 0 || (int)eStatId >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         sCurseArgs.eStat[nStatIdx] = ~UNITSTAT_strength;
         break;
       }

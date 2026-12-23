@@ -1618,7 +1618,7 @@ int32_t __fastcall AddStatToItem(D2UnitStrc * pUnit2, uint32_t dwFlags, D2UnitSt
     }
 
     eD2UnitStat eTargetStat = (eD2UnitStat)nStatId;
-    D2ItemStatCostTxt* pItemStatCost = (int)eTargetStat >= 0 && (int)eTargetStat < Items::sgptDataTable->nTxtItemStatCostSize ? Items::sgptDataTable->pTxtItemStatCost + eTargetStat : nullptr;
+    D2ItemStatCostTxt* pItemStatCost = (int)eTargetStat >= 0 && (int)eTargetStat < Items::sgptDataTable->nNumStats ? Items::sgptDataTable->pTxtItemStatCost + eTargetStat : nullptr;
     if (!pItemStatCost) {
       return 0;
     }

@@ -33,7 +33,7 @@ namespace D2CMP::SRC::FindTiles {
 // Computes a 0-127 hash byte in AL/EAX (masked and range-checked before the halt-on-overflow guard); the caller reads it as a hash-table index (nHashIdx).
 int __fastcall CalcHash(int cSubIndex, int cIndex, int cTileSubType) {
     uint32_t uHash = (int)(uint8_t)((char)cSubIndex * '\x02' - cTileSubType + (char)cIndex) % 128;
-    if ((uint8_t)uHash >= 0x80) {
+    if ((uint8_t)uHash >= FIND_TILE_HASH_SIZE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e);
       exit(-1);
     }

@@ -372,7 +372,7 @@ BOOL __fastcall ReceiveNewsInfo(char * pBytes, uint32_t nSize) {
     pCursor += 4;
     const uint32_t dwNewestNewsTimestamp = *(const uint32_t*)pCursor;
     pCursor += 4;
-    if (nEntryCount > 0x100) {
+    if (nEntryCount > BATTLENETCHAT_NEWSTABLE_MAXITEMS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
       exit(-1);
     }

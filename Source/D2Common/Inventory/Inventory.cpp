@@ -3956,7 +3956,7 @@ void __stdcall InitItemTypeTable() {
 
       int nTableCount = 4;
       for (int nItemIndex = 0; nItemIndex < pItemsTable->nSize; nItemIndex++) {
-        D2ItemsTxt* pItemsTxt = &pItemsTable->pItems[nItemIndex];
+        D2ItemsTxt* pItemsTxt = &pItemsTable->ptItemStats[nItemIndex];
 
         int nCode;
         if (pItemsTxt->dwAlternateGfx) {

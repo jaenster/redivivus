@@ -441,13 +441,13 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           if (bQuestStateResult) {
             /* SetQuestRecordState(0x544720): QUEST_TheGoldenBird, JustCompleted(0xd) --
                          push completion to all clients */ SetQuestRecordState(pQuestArgs->pGame, QUEST_TheGoldenBird, QUESTSTATE_JustCompleted);
-            /* FARPROC lpfn for IsBadCodePtr */ bQuestStateResult = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+            /* FARPROC lpfn for IsBadCodePtr */ bQuestStateResult = IsBadCodePtr((FARPROC)pQuestData->pSequence);
             if (bQuestStateResult) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x221);
               exit(-1);
             }
 
-            pQuestData->fpSequenceFilter(pQuestData);
+            pQuestData->pSequence(pQuestData);
             return;
           }
         }
@@ -531,18 +531,18 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     D2QuestDataStrc* pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     bool cPrereqFilterResult = false;
     if (pNextQuestData) {
-      /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bBadCodePtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x284);
         exit(-1);
       }
 
-      cPrereqFilterResult = pNextQuestData->fpSequenceFilter(pNextQuestData);
+      cPrereqFilterResult = pNextQuestData->pSequence(pNextQuestData);
     }
 
     pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_BladeOfTheOldReligion);
     if (pNextQuestData) {
-      /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bBadCodePtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28a);
         exit(-1);
@@ -550,7 +550,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
       {
         bool cGidbinnFilterResult;
-        cGidbinnFilterResult = pNextQuestData->fpSequenceFilter(pNextQuestData);
+        cGidbinnFilterResult = pNextQuestData->pSequence(pNextQuestData);
         return cGidbinnFilterResult || cPrereqFilterResult;
       }
     }
@@ -682,7 +682,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // 0x1c-byte D2QuestDataA3Q4Strc, installs the NPC gossip table (aNpcGossipData: Meshif 0xf5 str 0x20f
 // menu1, Cain 0xfc str 0x210 menu2), and wires all handlers into the quest dispatch table:
 //   nQuestIdReal = QUEST_TheGoldenBird; nSequenceQuestId = QUEST_SpokeToHratli (prereq).
-//   fpActiveFilter=ActiveFilter, fpStatusFilter=StatusFilter, fpSequenceFilter=SequenceFilter.
+//   fpActiveFilter=ActiveFilter, fpStatusFilter=StatusFilter, pSequence=SequenceFilter.
 //   state handlers: [0]=Callback_00(talk) [3]=Callback_03 [4]=Callback_04(item-gained)
 //   [9]=Callback_09(item-lost) [10]=Callback_10 [0xb]=Callback_11(NPC dialog SM)
 //   [0xd]=Callback_13(load-restore) [0xe]=Callback_14(item-recount).
@@ -699,7 +699,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->fpActiveFilter = ActiveFilter;
     pQuestData->nInitNo = 0;
     pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SpokeToHratli;
     pQuestData->sStateFunctions.fpQuestStateHandler[4] = ItemPickedUpCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;

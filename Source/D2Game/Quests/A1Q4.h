@@ -196,7 +196,7 @@ BOOL __fastcall OperateFuncActivateInifussTree(struct D2ObjectOperateFnArg * pOp
 // and transmits. Lets the client highlight stones in the correct activation sequence.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// A1Q4 — SequenceFilter (fpSequenceFilter): drives quest-chain ordering.
+// A1Q4 — SequenceFilter (pSequence): drives quest-chain ordering.
 // If quest unstarted but begun (bIsNotIntroduction), logs "Started quest" and sets
 // step flag 1 (quest given). If finished (step 6) or not yet introduced, hands off to
 // the next quest in the chain (nSequenceQuestId = QUEST_ToolsOfTheTrade) by invoking
@@ -325,7 +325,7 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 //  [0]=Callback_00 (gossip select) [2]=Callback_02 [3]=Callback_03 [4]=Callback_04
 //  [6]=Callback_06 [8]=Callback_08 (cow) [9]=Callback_09 [10]=Callback_10
 //  [0xb]=Callback_11 (NPC dialogue) [0xd]=Callback_13 (resume) [0xe]=Callback_14.
-//  fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter,
+//  fpActiveFilter=ActiveFilter, pSequence=SequenceFilter,
 //  nSequenceQuestId=QUEST_ToolsOfTheTrade, nQuestIdReal=QUEST_TheSearchForCain.
 // Installs the Akara NPC gossip table and zero-inits all sub-flags/lists.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp

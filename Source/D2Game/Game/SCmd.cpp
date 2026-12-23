@@ -1065,7 +1065,7 @@ void __fastcall SendChatStart(D2ClientStrc * pClient, D2SCmdChatStartStrc * pPac
     D2SCmdChatStartStrc sPacket;
     char cCur;
     int nLen = (int)strlen(pPacket->szMessage);
-    if ((uint32_t)nLen >= 0x100) {
+    if ((uint32_t)nLen >= CHAT_MAX_CHAR_LENGTH) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ba);
       exit(-1);
     }
@@ -1094,7 +1094,7 @@ void __fastcall SendSystemMsg(D2ClientStrc * pClient, D2SCmdSystemMsgStrc * pEve
     uint8_t pktBuf[40];
     char cCur;
     int nLen = (int)strlen(pEventPacket->szName1);
-    if ((uint32_t)nLen >= 0x10) {
+    if ((uint32_t)nLen >= MAX_PLR_NAME_LEN) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5da);
       exit(-1);
     }
@@ -2259,7 +2259,7 @@ static D2_FORCEINLINE int32_t UnitIdOrMinusOne(D2UnitStrc * p) {
 
 // The stat's ItemStatCost record, or null for an id outside the table.
 static D2_FORCEINLINE D2ItemStatCostTxt * AddMonster_GetItemStatCostTxt(int nStat) {
-    if (nStat >= 0 && nStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+    if (nStat >= 0 && nStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       return &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStat];
     }
     return 0;

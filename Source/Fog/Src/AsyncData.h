@@ -60,7 +60,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncData_Line0x128 {
     /* 0x3C */ void * pReadBuffer; // result/read buffer; GetResult returns this. Also the key SetRequestPriorityByBuffer matches against each Storm request's buffer base (request +0x24, IssueRequest)
     /* 0x40 */ uint32_t nReadSize;
     /* 0x44 */ int nPriority; // Storm read priority, always <= 0 here (SetPriority halts on > 0, 0040a88d); WaitForCompletion passes 1 directly to SetRequestPriorityByBuffer to mark the reads urgent.
-    /* 0x48 */ int nFlags;
+    /* 0x48 */ int dwFlags;
     /* 0x4C */ int nPriorityBeforeDefer; // nPriority saved when SetPriority defers a change (0040a8b3); DeferPriorityUpdates re-applies nPriority on flush only if it differs (0040a933)
     /* 0x50 */ struct D2AsyncData_Line0x128 * pNextDeferred; // Next entry in the gpAsyncDataDeferredList list of deferred requests (nFlags & 8): pushed at 0040a8c1, unlinked by Free (0040ab58), walked at 0040a936
 }; D2_PACKED_END

@@ -189,7 +189,7 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t *
     for (int i = 0; i < (int)_countof(sSaveHeader.pHotKeys); i++) {
       uint32_t nHand;
       GAME::Clients::GetHotKey(pClient, i, &nSkillId, &nHand, &nItemGUID);
-      if (nSkillId >= 0x8000) {
+      if (nSkillId >= HOTKEY_LEFT_FLAG) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
         exit(-1);
       }

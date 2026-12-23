@@ -2115,7 +2115,7 @@ void __fastcall ApplyAmplifyDamageCurse(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     D2SkillsTxt* pSkillsTxt = 0x42 < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + 0x42 : nullptr;
-    if (!pSkillsTxt || pSkillsTxt->aurastat[0] < -1 || pSkillsTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize || pSkillsTxt->auratargetstate < 0 || pSkillsTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if (!pSkillsTxt || pSkillsTxt->aurastat[0] < -1 || pSkillsTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nNumStats || pSkillsTxt->auratargetstate < 0 || pSkillsTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return;
     }
 
@@ -2136,7 +2136,7 @@ void __fastcall ApplyAmplifyDamageCurse(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     for (int i = 1; i < (int)(sizeof(pSkillsTxt->aurastat) / sizeof(pSkillsTxt->aurastat[0])); i++) {
-      if (pSkillsTxt->aurastat[i] >= 0 && pSkillsTxt->aurastat[i] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (pSkillsTxt->aurastat[i] >= 0 && pSkillsTxt->aurastat[i] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         int nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], SKILL_AmplifyDamage, nSkillLevel);
         if (nValue) {
           D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStateStats, pSkillsTxt->aurastat[i], nValue, 0);

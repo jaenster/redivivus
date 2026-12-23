@@ -296,9 +296,9 @@ TEST_CASE("quests: framework OnPlayerJoinGame later joiner gets event 14 and the
     std::vector<uint8_t> a = tPlayer.Drain();
     REQUIRE(a.size() == 0x26 + 0x67 + 0x61);
     CHECK(a[0] == 0x5e);
-    // 0x5E: bIsNotIntroduction of each aQuestInitDataExtended row's quest, in table order.
+    // 0x5E: bIsNotIntroduction of each sgQuestIntro row's quest, in table order.
     for (int i = 0; i < 37; i++) {
-        CHECK(a[1 + i] == Quest(pGame, Q::aQuestInitDataExtended[i].nQuestNoInternal)->bIsNotIntroduction);
+        CHECK(a[1 + i] == Quest(pGame, Q::sgQuestIntro[i].nQuestNoInternal)->bIsNotIntroduction);
     }
     CHECK(a[0x26] == 0x28);
     CHECK(SameBytes(a, 0x26 + 7, RecordBytes(Record(tPlayer))));
@@ -327,7 +327,7 @@ TEST_CASE("quests: framework OnPlayerJoinGame first joiner picks the set, closes
     static const eD2QuestsInternal aHeads[5] = {QUESTINT_DenOfEvil, QUESTINT_RadamentsLair, QUESTINT_TheGoldenBird,
                                                 QUESTINT_TheFallenAngel, QUESTINT_SiegeOnHaggorath};
     for (eD2QuestsInternal nQuest : aHeads) {
-        Quest(pGame, nQuest)->fpSequenceFilter = SpySequence;
+        Quest(pGame, nQuest)->pSequence = SpySequence;
     }
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
     D2QuestDataStrc * pBurial = Quest(pGame, QUESTINT_SistersBurialGrounds);

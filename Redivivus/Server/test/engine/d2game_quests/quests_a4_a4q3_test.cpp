@@ -94,7 +94,7 @@ TEST_CASE("quests: A4Q3 InitData wires the Hell's Forge slot") {
     CHECK(tQuest.nInitNo == 4);
     CHECK(tQuest.fpStatusFilter == nullptr);
     CHECK(tQuest.fpActiveFilter == A4Q3::ActiveFilter);
-    CHECK(tQuest.fpSequenceFilter == A4Q3::SequenceFilter);
+    CHECK(tQuest.pSequence == A4Q3::SequenceFilter);
     // Printed QUEST_AbleGoToAct4 (23) is consumed as the internal slot 23, Terror's End.
     CHECK((int)tQuest.nSequenceQuestId == (int)QUESTINT_TerrorsEnd);
     CHECK(tQuest.sStateFunctions.fpQuestStateHandler[4] == A4Q3::ItemPickedUpCallback);

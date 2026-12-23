@@ -671,7 +671,7 @@ TEST_CASE("quests: A3Q5 rejoin restore, the sequence filter and InitData") {
     pQuest->nStateFlag = 7;
     D2QuestDataStrc * pNext = Quest(tPlayer.pGame, (eD2QuestsInternal)pQuest->nSequenceQuestId);
     REQUIRE(pNext != nullptr);
-    CHECK(A3Q5::SequenceFilter(pQuest) == pNext->fpSequenceFilter(pNext));
+    CHECK(A3Q5::SequenceFilter(pQuest) == pNext->pSequence(pNext));
 
     // PlayerLeavesGameCallback records the leaver through SetRewardAndFinishFlags without halting.
     D2QuestArgStrc tLeave = MakeArg(tPlayer.pGame, 10, tPlayer.pUnit, nullptr);

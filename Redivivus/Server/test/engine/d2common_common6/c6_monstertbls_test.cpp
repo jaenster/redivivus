@@ -2,7 +2,7 @@
 //
 // D2Common's monster tables (DataTbls/MonsterTbls.cpp): the per-table unloaders the game only
 // reaches through UnloadMonsterTxts at shutdown, each run over a fresh copy its loader compiles
-// here, and CompileUniqueTitleTxt. The live sgtDataTable is saved and put back around each case.
+// here, and CompileUniqueTitleTxt. The live sgtDataTables is saved and put back around each case.
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2Common.globals.h"
@@ -23,8 +23,8 @@ namespace MT = D2Common::DATATBLS::MonsterTbls;
 
 struct SavedTables {
     D2DataTableTxtStrc tables;
-    SavedTables() { memcpy(&tables, &MT::sgtDataTable, sizeof(tables)); }
-    ~SavedTables() { memcpy(&MT::sgtDataTable, &tables, sizeof(tables)); }
+    SavedTables() { memcpy(&tables, &MT::sgtDataTables, sizeof(tables)); }
+    ~SavedTables() { memcpy(&MT::sgtDataTables, &tables, sizeof(tables)); }
 };
 
 // A table compiled straight from its .bin (the record layout does not matter to a free).
@@ -44,7 +44,7 @@ using namespace c6_monstertbls;
 TEST_CASE("d2common: c6 tables monster unloaders free fresh copies of their tables") {
     ENGINE_TEST_REQUIRE_DATA();
     SavedTables saved;
-    D2DataTableTxtStrc & t = MT::sgtDataTable;
+    D2DataTableTxtStrc & t = MT::sgtDataTables;
     const D2DataTableTxtStrc & live = saved.tables;
 
     MT::AllocTxtMonumod(nullptr);

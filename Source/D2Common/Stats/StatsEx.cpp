@@ -206,7 +206,7 @@ static void __stdcall sTrackChangedStat(int32_t nShiftedStat, D2StatListExStrc *
         return;
     }
 
-    D2ItemStatCostTxt* pItemStatCostTxt = (int)nUnitStatId >= 0 && (int)nUnitStatId < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + nUnitStatId : nullptr;
+    D2ItemStatCostTxt* pItemStatCostTxt = (int)nUnitStatId >= 0 && (int)nUnitStatId < ITEMS::Items::sgptDataTable->nNumStats ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + nUnitStatId : nullptr;
     if (!pItemStatCostTxt) {
       return;
     }
@@ -309,7 +309,7 @@ int32_t __stdcall GetStatValueByIdAndLayer(D2StatListExStrc * pStatsEx, eD2UnitS
       return 0;
     }
 
-    D2ItemStatCostTxt* pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr;
+    D2ItemStatCostTxt* pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nNumStats ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr;
     if (!pItemStatCostTxt) {
       return 0;
     }
@@ -511,7 +511,7 @@ int32_t __stdcall GetStatFromBaseArray(D2StatListExStrc * pStatList, eD2UnitStat
       return 0;
     }
 
-    D2ItemStatCostTxt* pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr;
+    D2ItemStatCostTxt* pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nNumStats ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr;
     if (!pItemStatCostTxt) {
       return 0;
     }
@@ -1065,7 +1065,7 @@ int32_t __stdcall GetMaxLifeFromUnit(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
-    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nTxtItemStatCostSize > 7 ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 7 : nullptr;
+    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nNumStats > 7 ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 7 : nullptr;
     if (!pCostLine) {
       return 0;
     }
@@ -1078,7 +1078,7 @@ int32_t __stdcall GetMaxManaFromUnit(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
-    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nTxtItemStatCostSize > 9 ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 9 : nullptr;
+    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nNumStats > 9 ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 9 : nullptr;
     if (!pCostLine) {
       return 0;
     }
@@ -1091,7 +1091,7 @@ int32_t __stdcall GetMaxStaminaFromUnit(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
-    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nTxtItemStatCostSize > 0xb ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0xb : nullptr;
+    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nNumStats > 0xb ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0xb : nullptr;
     if (!pCostLine) {
       return 0;
     }
@@ -1114,7 +1114,7 @@ int32_t __stdcall GetMaxDamageFromUnit(D2UnitStrc * pUnit, BOOL bCheckSecondaryD
       if (!pUnit) {
         return 0;
       }
-      D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nTxtItemStatCostSize > 0x18
+      D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nNumStats > 0x18
           ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0x18 : nullptr;
       if (!pCostLine) {
         return 0;
@@ -1124,7 +1124,7 @@ int32_t __stdcall GetMaxDamageFromUnit(D2UnitStrc * pUnit, BOOL bCheckSecondaryD
     if (!pUnit) {
       return 0;
     }
-    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nTxtItemStatCostSize > 0x16
+    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nNumStats > 0x16
         ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0x16 : nullptr;
     if (!pCostLine) {
       return 0;
@@ -1138,7 +1138,7 @@ int32_t __stdcall GetMinDamageFromUnit(D2UnitStrc * pUnit, BOOL bCheckSecondaryD
       if (!pUnit) {
         return 0;
       }
-      D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nTxtItemStatCostSize > 0x17
+      D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nNumStats > 0x17
           ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0x17 : nullptr;
       if (!pCostLine) {
         return 0;
@@ -1148,7 +1148,7 @@ int32_t __stdcall GetMinDamageFromUnit(D2UnitStrc * pUnit, BOOL bCheckSecondaryD
     if (!pUnit) {
       return 0;
     }
-    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nTxtItemStatCostSize > 0x15
+    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nNumStats > 0x15
         ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0x15 : nullptr;
     if (!pCostLine) {
       return 0;
@@ -1160,7 +1160,7 @@ int32_t __stdcall GetMaxThrowDamageFromUnit(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
-    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nTxtItemStatCostSize > 0xa0 ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0xa0 : nullptr;
+    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nNumStats > 0xa0 ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0xa0 : nullptr;
     if (!pCostLine) {
       return 0;
     }
@@ -1172,7 +1172,7 @@ int32_t __stdcall GetMinThrowDamageFromUnit(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
-    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nTxtItemStatCostSize > 0x9f ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0x9f : nullptr;
+    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nNumStats > 0x9f ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0x9f : nullptr;
     if (!pCostLine) {
       return 0;
     }
@@ -1185,7 +1185,7 @@ int32_t __stdcall GetDefenseFromUnit(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
-    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nTxtItemStatCostSize > 0x1f ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0x1f : nullptr;
+    D2ItemStatCostTxt* pCostLine = pUnit->pStatsEx && ITEMS::Items::sgptDataTable->nNumStats > 0x1f ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0x1f : nullptr;
     if (!pCostLine) {
       return 0;
     }
@@ -1603,7 +1603,7 @@ void __fastcall PropagateStatChange(D2StatListExStrc * pStatsEx, int32_t nShifte
     }
 
     int nStatId = nShiftedStat >> 0x10 & 0xffff;
-    D2ItemStatCostTxt* pItemStatCostLine = nStatId >= 0 && nStatId < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + nStatId : nullptr;
+    D2ItemStatCostTxt* pItemStatCostLine = nStatId >= 0 && nStatId < ITEMS::Items::sgptDataTable->nNumStats ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + nStatId : nullptr;
     if (!pItemStatCostLine) {
       return;
     }
@@ -2553,7 +2553,7 @@ int32_t __fastcall UnitsGetStatValueByType(eD2UnitStat eUnitStat, int32_t nQuery
     }
 
     D2UnitStrc* pUnitDeref = *ppUnit;
-    if (!(pUnitDeref && (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
+    if (!(pUnitDeref && (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nNumStats)) {
       return 0;
     }
     if (eUnitStat == UNITSTAT_tohit) {
