@@ -329,7 +329,7 @@ static int32_t __stdcall sSelectWeightedAction(int * pnWeights, int32_t nWeightC
 // Already-documented — existing description accurately covers Baal Clone's weighted-random action selection. Builds a 16-entry weight table biased by difficulty, Baal Clone's current life percentage, cold state, and whether a sub-unit (pUnit2) is present; rolls against the total weight using pUnit2's seed; returns the chosen action index 0-15.
 static int32_t __stdcall sCloneChooseAction(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t bCollisionWithWall, ::UNIT * pUnit2) {
     int anWeights[16] = { 0, 0x32, 0, 0, 0, 0, 0, 0, 0x14, 0x1e, 0x96, 10, 10, 0x46, 0x28, 0 };
-    if (!pGame->nDifficulty) {
+    if (!pGame->bDifficultyLevel) {
       anWeights[1] = 0x4b;
       anWeights[0xd] = 0x2d;
     }
@@ -376,7 +376,7 @@ static int32_t __stdcall sCloneChooseAction(::SGAMEDATA * pGame, ::UNIT * pUnit,
 // Weighted random action selector for Baal's throne-room fight (custom regs: stack params pGame/pUnit/nCandidateCount/bVeryFarFromAnchor/bBeyondAnchorLimit, ESI=pUnit2=Baal). Builds a 16-entry weight table seeded with base action weights, boosting the "act" entry by (100-Baal's life pct) plus a difficulty-dependent base (125 on Normal else 100), and adjusting entries based on the flags nCandidateCount (wave count <2), bVeryFarFromAnchor, sHasPowerfulSkill, and bBeyondAnchorLimit. Sums total weight, draws a roll from pUnit2->sSeed (power-of-two fast path uses mask, else modulo), advancing the seed LCG, then walks the table accumulating weights and returns the index of the first bucket exceeding the roll (defaults to 1 if none). Return value is the chosen Baal action/skill index; no other side effects besides advancing Baal's seed.
 static int32_t __stdcall sThroneRoomChooseAction(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nCandidateCount, int32_t bVeryFarFromAnchor, int32_t bBeyondAnchorLimit, ::UNIT * pUnit2) {
     int anWeights[16] = { 0, 100, 0x14, 0x14, 0x14, 0, 0x14, 0, 0x50, 0x46, 0, 0, 0, 0, 0, 0 };
-    if (!pGame->nDifficulty) {
+    if (!pGame->bDifficultyLevel) {
       anWeights[1] = 0x7d;
     }
     if (nCandidateCount < 2) {
@@ -440,7 +440,7 @@ static int32_t __stdcall sSelectActionWeighted(::SGAMEDATA * pGame, D2AiGeneralS
     anWeights[0xc] = 0x50;
     anWeights[0xd] = 0x3c;
     anWeights[0xe] = 0x14;
-    if (!pGame->nDifficulty) {
+    if (!pGame->bDifficultyLevel) {
       anWeights[1] = 0x7d;
       anWeights[0xd] = 0x28;
     }
@@ -644,7 +644,7 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
     uint32_t nSpawnX;
     uint32_t nSpawnY;
     eD2MonsterAnimMode eSpawnMode = MMODE_NEUTRAL;
-    D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, &nCloneClassId, &nSpawnX, &nSpawnY, &eSpawnMode, pGame->nDifficulty, nullptr);
+    D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, &nCloneClassId, &nSpawnX, &nSpawnY, &eSpawnMode, pGame->bDifficultyLevel, nullptr);
     ::UNIT* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int32_t nX = pTarget ? D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int32_t nY = pTarget ? D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget) : D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
@@ -780,7 +780,7 @@ void __fastcall ExecuteAction(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralSt
       case 1:
         {
           int32_t nDelay = 35;
-          switch (pGame->nDifficulty) {
+          switch (pGame->bDifficultyLevel) {
             case 1:
               nDelay = 15;
               break;

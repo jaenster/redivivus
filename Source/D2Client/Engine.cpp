@@ -574,15 +574,15 @@ static uint32_t RunDrawModeGameLoopAlt(int32_t nDrawMode, uint32_t dwRetVal) {
 }
 
 void __fastcall SetUnitFlag(::UNIT * pUnit, uint16_t wFlag, BOOL bSet) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo)) {
       return;
     }
     if (bSet) {
-      pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags |= wFlag;
+      pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.wClientFlags |= wFlag;
       return;
     }
 
-    pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= ~wFlag;
+    pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.wClientFlags &= ~wFlag;
 }
 
 void __fastcall SetPlayerPendingInteract(::UNIT * pUnit, int bPendingInteract) {

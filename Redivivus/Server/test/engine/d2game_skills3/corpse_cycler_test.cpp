@@ -19,7 +19,7 @@ namespace StatsEx = D2Common::Stats::StatsEx;
 // The class skill whose summon column is nMonster, -1 for none.
 int SummonSkillOf(int nMonster) {
     for (int s = 0; s < SkillCount(); s++) {
-        if (SkillTxt(s)->summon == nMonster && SkillTxt(s)->charclass >= 0) {
+        if (SkillTxt(s)->wSummon == nMonster && SkillTxt(s)->charclass >= 0) {
             return s;
         }
     }

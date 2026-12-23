@@ -153,7 +153,7 @@ TEST_CASE("classsk4: an aura's periodic tick re-arms it and DeactivateAura takes
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
-    const int nState = SkillTxt(kMight)->aurastate;
+    const int nState = SkillTxt(kMight)->wAuraState;
     REQUIRE(nState > 0);
     Aim(pUnit, nullptr, X(pUnit), Y(pUnit));
     Cast(pUnit, kMight, 5);

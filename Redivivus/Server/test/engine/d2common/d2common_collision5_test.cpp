@@ -54,7 +54,7 @@ struct FourRooms {
     ROOM * D() { return &r[3]; }
     uint16_t & Cell(int nX, int nY) {
         ROOM * p = At(nX, nY);
-        return p->pCollisionGrid->pMapStart[(nY - p->tCoords.nBackCornerGameY) * 20 + (nX - p->tCoords.nBackCornerGameX)];
+        return p->pCollisionGrid->pwMap[(nY - p->tCoords.nBackCornerGameY) * 20 + (nX - p->tCoords.nBackCornerGameX)];
     }
     void Fill(uint16_t n) {
         for (int y = 200; y < 240; ++y) {

@@ -1384,7 +1384,7 @@ struct D2DynamicPathStrc {
     /* 0x01C */ struct ROOM * pRoom; // Current room the unit occupies
     /* 0x020 */ struct ROOM * pRoomNext; // Previous/next room during transitions
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array
-    /* 0x028 */ int dwPathPoints; // Number of path points (max 77)
+    /* 0x028 */ int nPathLength; // Number of path points (max 77)
     /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by SyncPathFromServer
     /* 0x030 */ struct UNIT * hUnit; // Unit that owns this path
     /* 0x034 */ int dwFlags; // eD2DynamicPathFlags bitmask
@@ -1569,7 +1569,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2HirelingTxt {
     /* 0x078 */ int nSkillId[6];
     /* 0x090 */ int nSkillChance[6];
     /* 0x0A8 */ int nSkillChanceRerLvl[6];
-    /* 0x0C0 */ uint8_t nSkillMode[6];
+    /* 0x0C0 */ uint8_t bSkillMode[6];
     /* 0x0C6 */ uint8_t nSkillLevel[6];
     /* 0x0CC */ uint8_t nSkillLvlPerLvl[6];
     /* 0x0D2 */ uint8_t hiredesc;
@@ -1668,7 +1668,7 @@ struct D2InventorySizesStrc {
 #ifndef D2_DEFINED_D2InventoryStrc
 #define D2_DEFINED_D2InventoryStrc
 struct D2InventoryStrc {
-    /* 0x00 */ int nSignatureMagic; // Always 0x01020304
+    /* 0x00 */ int dwDebugMagicTag; // Always 0x01020304
     /* 0x04 */ struct D2PoolManagerStrc * pMemory;
     /* 0x08 */ struct UNIT * pOwner;
     /* 0x0C */ struct UNIT * pFirstItem;
@@ -1714,7 +1714,7 @@ struct D2ItemCalcContextStrc {
 #ifndef D2_DEFINED_D2ItemInventoryNodeStrc
 #define D2_DEFINED_D2ItemInventoryNodeStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemInventoryNodeStrc {
-    /* 0x00 */ struct D2InventoryStrc * pInventory; // Socketed items inventory
+    /* 0x00 */ struct D2InventoryStrc * hContainer; // Socketed items inventory
     /* 0x04 */ struct UNIT * pPrevItem; // Previous item in linked list
     /* 0x08 */ struct UNIT * pNextItem; // Next item in linked list
     /* 0x0C */ eD2InventoryGrid eInventoryGrid; // Grid type
@@ -1740,10 +1740,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemStatCostTxt {
     /* 0x000 */ uint16_t stat;
     /* 0x002 */ uint16_t pad_02;
     /* 0x004 */ uint8_t aItemStatFlags[4]; // bit array: aItemStatFlags[n >> 3] & gadwBitMasks[n & 7]; bit n is D2ItemStatCostFlags (1 << n)
-    /* 0x008 */ uint8_t sendBits;
-    /* 0x009 */ uint8_t sendParamBits;
-    /* 0x00A */ char csvbits;
-    /* 0x00B */ char csvparam;
+    /* 0x008 */ uint8_t bSendBits;
+    /* 0x009 */ uint8_t bSendParamBits;
+    /* 0x00A */ char bCSaveBits;
+    /* 0x00B */ char bCSaveParamBits;
     /* 0x00C */ int divide;
     /* 0x010 */ int multiply;
     /* 0x014 */ int add;
@@ -1756,7 +1756,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemStatCostTxt {
     /* 0x02C */ int minaccr;
     /* 0x030 */ uint8_t encode;
     /* 0x031 */ uint8_t pad_31;
-    /* 0x032 */ uint16_t maxstat;
+    /* 0x032 */ uint16_t wMaxStat;
     /* 0x034 */ short descpriority;
     /* 0x036 */ uint8_t descfunc;
     /* 0x037 */ char descval;
@@ -2018,7 +2018,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemTypesTxt {
     /* 0x20 */ char costformula;
     /* 0x21 */ char _class;
     /* 0x22 */ char storepage;
-    /* 0x23 */ char varinvgfx;
+    /* 0x23 */ char bVarInvGfx;
     /* 0x24 */ char invgfx[6][32];
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2ItemTypesTxt
@@ -2083,7 +2083,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LevelsTxt {
     /* 0x030 */ char Quest;
     /* 0x031 */ char rangedspawn;
     /* 0x032 */ uint8_t NumMon;
-    /* 0x033 */ uint8_t nValidMonCount;
+    /* 0x033 */ uint8_t bMonTot;
     /* 0x034 */ uint8_t nValinNMonCount;
     /* 0x035 */ char nValidUMonCount;
     /* 0x036 */ short mon[25];
@@ -2887,7 +2887,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MonStatsTxt {
     /* 0x180 */ char aSkMode[8]; // Sk1mode..Sk8mode, indexed by monster skill slot (monstats.txt loader descriptors)
     /* 0x188 */ short aSkSeq[8]; // Sk1seq..Sk8seq, indexed by monster skill slot (monstats.txt loader descriptors)
     /* 0x198 */ char aSkLvl[8]; // Sk1lvl..Sk8lvl, indexed by monster skill slot (monstats.txt loader descriptors)
-    /* 0x1A0 */ int DamageRegen;
+    /* 0x1A0 */ int nRegenRate;
     /* 0x1A4 */ uint8_t SplEndDeath;
     /* 0x1A5 */ char SplGetModeChart;
     /* 0x1A6 */ char SplEndGeneric;
@@ -3177,7 +3177,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QualityItemsTxt {
 #define D2_DEFINED_D2RoomCollisionGridStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2RoomCollisionGridStrc {
     /* 0x00 */ D2DrlgRoomCoordsStrc tCoords; // Subtile world position/size + tile rect, copied from room coords
-    /* 0x20 */ eCollisionFlags * pMapStart; // Pointer to collision data array (eCollisionFlags[width*height]), points to &aMap[0]
+    /* 0x20 */ eCollisionFlags * pwMap; // Pointer to collision data array (eCollisionFlags[width*height]), points to &aMap[0]
     /* 0x24 */ eCollisionFlags aMap[1]; // Variable-length collision flag array, indexed as [y*width+x], actual size = tCoords.nSizeGameX*tCoords.nSizeGameY
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2RoomCollisionGridStrc
@@ -3469,7 +3469,7 @@ struct D2SkillDescTxt {
     /* 0x023 */ uint8_t field_0x23;
     /* 0x024 */ uint32_t dmmin[3];
     /* 0x030 */ uint32_t dmmax[3];
-    /* 0x03C */ short descmissile[3];
+    /* 0x03C */ short wDescMissile[3];
     /* 0x042 */ uint8_t descline[6];
     /* 0x048 */ uint8_t dsc2line[4];
     /* 0x04C */ uint8_t dsc3line[7];
@@ -3631,26 +3631,26 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillsTxt {
     /* 0x046 */ short srvmissile[4];
     /* 0x04E */ short srvoverlay;
     /* 0x050 */ int aurafilter;
-    /* 0x054 */ short aurastat[6];
+    /* 0x054 */ short wAuraStat[6];
     /* 0x060 */ int auralencalc;
     /* 0x064 */ int aurarangecalc;
     /* 0x068 */ int aurastatcalc[6];
-    /* 0x080 */ short aurastate;
-    /* 0x082 */ short auratargetstate;
+    /* 0x080 */ short wAuraState;
+    /* 0x082 */ short wAuraTargetState;
     /* 0x084 */ short auraevent[3];
     /* 0x08A */ short auraeventfunc[3];
     /* 0x090 */ short auratgtevent;
     /* 0x092 */ short auratgteventfunc;
-    /* 0x094 */ short passivestate;
+    /* 0x094 */ short wPassiveState;
     /* 0x096 */ short passiveitype;
-    /* 0x098 */ short passivestat[5];
+    /* 0x098 */ short wPassiveStat[5];
     /* 0x0A2 */ uint8_t field_0xa2;
     /* 0x0A3 */ uint8_t field_0xa3;
     /* 0x0A4 */ int passivecalc[5];
     /* 0x0B8 */ short passiveevent;
     /* 0x0BA */ short passiveeventfunc;
-    /* 0x0BC */ short summon;
-    /* 0x0BE */ char pettype;
+    /* 0x0BC */ short wSummon;
+    /* 0x0BE */ char bPetType;
     /* 0x0BF */ char summode;
     /* 0x0C0 */ int petmax;
     /* 0x0C4 */ short sumskill[5];
@@ -3692,7 +3692,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillsTxt {
     /* 0x148 */ int Param[8];
     /* 0x168 */ uint8_t weapsel;
     /* 0x169 */ uint8_t field_0x169;
-    /* 0x16A */ short ItemEffect;
+    /* 0x16A */ short nItemEffect;
     /* 0x16C */ short ItemCltEffect;
     /* 0x16E */ uint8_t field_0x16e;
     /* 0x16F */ uint8_t field_0x16f;
@@ -4196,9 +4196,9 @@ union D2UnitDataUnion {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
     /* 0x00 */ struct D2UnitDataPlayerStrc * ptPlrInfo;
-    /* 0x00 */ struct D2UnitDataMonsterStrc * pUnitDataMonster;
+    /* 0x00 */ struct D2UnitDataMonsterStrc * ptMonsterInfo;
     /* 0x00 */ struct D2UnitDataObjectStrc * pUnitDataObject;
-    /* 0x00 */ struct D2UnitDataMissileStrc * pUnitDataMissile;
+    /* 0x00 */ struct D2UnitDataMissileStrc * hMissileData;
     /* 0x00 */ struct D2UnitDataItemStrc * pUnitDataItem;
 };
 #endif // D2_DEFINED_D2UnitDataUnion
@@ -4676,7 +4676,7 @@ void __stdcall DrlgEnvTaintedSunEnd(struct ACT * pDrlgAct);
 namespace D2Common::INVENTORY::Inventory {
 // @sourcefile .\INVENTORY\Inventory.cpp
 struct D2InventoryStrc * __stdcall CreatePlayerInventory(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit);
-// Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on nSignatureMagic == 0x1020304.
+// Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on dwDebugMagicTag == 0x1020304.
 // @sourcefile .\INVENTORY\Inventory.cpp
 void __stdcall FreeInventory(struct D2InventoryStrc * pInventory);
 BOOL __stdcall CheckDoItemBelongToInventory(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
@@ -5549,7 +5549,7 @@ void __stdcall AdvanceAnimFrame(struct UNIT * pUnit);
 // Recomputes a unit's animation speed (nAnimSpeed / nSeqAnimSpeed) and movement velocities for its current anim mode. Resolves the effective composite anim-mode/class via GetStateTransformGfx + SetAnimData, then branches per mode: sequence-transition uses FRW-diminished rate; Block/TownWalk applies FBR (+holy shield bonus); GetHit/Run apply FHR; KnockBack/Skill1 use fixed frame time + 0x1000 velocity; walk modes scale base walk velocity by velocitypercent and set dynamic-path velocities; attack modes combine attackrate, dual-wield averaging of both weapon attackrates, sequence penalty, and CalcAttackFrames. All speeds clamped to [.. ,0x7FFF]. Pure recompute on pUnit fields; szFile/nLine are caller source-location for sub-calls. No-op if pUnit null or eUnitType>4 / ==missile.
 // @sourcefile .\UNITS\Units.cpp
 void __stdcall UpdateAnimSpeed(struct UNIT * pUnit, char * szFile, int32_t nLine);
-// Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
+// Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear hAnimSequence and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
 // @sourcefile .\UNITS\Units.cpp
 BOOL __stdcall InitAnimMode(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).

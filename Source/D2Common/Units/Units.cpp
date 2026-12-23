@@ -422,7 +422,7 @@ UNIT * __stdcall AllocUnit(D2PoolManagerStrc * pMemory, UNIT_TYPE eUnitType) {
       case UNIT_MONSTER:
         {
           pDataMonster = D2_NEW_POOL_AT(pMemory, D2UnitDataMonsterStrc, ".\\UNITS\\Units.cpp", 0x67b);
-          pUnit->uTypeData.pUnitDataMonster = pDataMonster;
+          pUnit->uTypeData.ptMonsterInfo = pDataMonster;
           memset(pDataMonster, 0, sizeof(D2UnitDataMonsterStrc));
           break;
         }
@@ -445,7 +445,7 @@ void __stdcall Free(UNIT * pUnit) {
     switch (UnitGetType(pUnit)) {
       case UNIT_MONSTER:
         {
-          D2_FREE_POOL_AT(!pUnit ? nullptr : pUnit->pMemory, pUnit->uTypeData.pUnitDataMonster, ".\\UNITS\\Units.cpp", 0x69a);
+          D2_FREE_POOL_AT(!pUnit ? nullptr : pUnit->pMemory, pUnit->uTypeData.ptMonsterInfo, ".\\UNITS\\Units.cpp", 0x69a);
           break;
         }
     }
@@ -1206,7 +1206,7 @@ int32_t __stdcall GetAnimOrSeqMode(UNIT * pUnit) {
     if (!pUnit) {
       return 0;
     }
-    if ((UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER) && pUnit->pAnimSeq) {
+    if ((UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER) && pUnit->hAnimSequence) {
       return pUnit->nSeqMode;
     }
 
@@ -1218,7 +1218,7 @@ void __stdcall SetAnimOrSeqMode(UNIT * pUnit, int32_t nAnimMode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xa92);
       exit(-1);
     }
-    if ((UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER) && pUnit->pAnimSeq) {
+    if ((UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER) && pUnit->hAnimSequence) {
       pUnit->nSeqMode = nAnimMode;
       return;
     }
@@ -1232,7 +1232,7 @@ static int32_t __stdcall sUpdateSequenceMode(UNIT * pUnit, uint32_t nSeqMode) {
     uint8_t byActionFrame[4];
     uint32_t nStartFrame;
     uint32_t nPrevSeqMode = pUnit->nSeqMode;
-    Merc::AnimGetSequenceFrameInfo(pUnit->pAnimSeq, pUnit->nSeqFrame, nSeqMode, &nSeqMode, &nStartFrame, &nFrameCount, (uint32_t*)byActionFrame);
+    Merc::AnimGetSequenceFrameInfo(pUnit->hAnimSequence, pUnit->nSeqFrame, nSeqMode, &nSeqMode, &nStartFrame, &nFrameCount, (uint32_t*)byActionFrame);
     pUnit->nGfxCurrentFrame = nStartFrame << 8;
     pUnit->nSeqMode = nSeqMode;
     pUnit->nActionFrame = byActionFrame[0];
@@ -1246,7 +1246,7 @@ void __stdcall InitSequence(UNIT * pUnit) {
     }
 
     D2MonSeqTxt* pSeqTxt = Merc::GetSequenceTxt(pUnit);
-    pUnit->pAnimSeq = pSeqTxt;
+    pUnit->hAnimSequence = pSeqTxt;
     if (!pSeqTxt) {
       return;
     }
@@ -1545,7 +1545,7 @@ uint32_t __stdcall IsAtEndOfFrameCycle(UNIT * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xd81);
       exit(-1);
     }
-    if (pUnit->pAnimSeq) {
+    if (pUnit->hAnimSequence) {
       return (uint32_t)(pUnit->nFrameCount <= 0);
     }
 
@@ -2266,7 +2266,7 @@ BOOL __fastcall HasShield(UNIT * pUnit) {
         return 0;
     }
 
-    uint8_t nComponent = pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster ? pUnit->uTypeData.pUnitDataMonster->Components[7] : 0;
+    uint8_t nComponent = pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo ? pUnit->uTypeData.ptMonsterInfo->Components[7] : 0;
     uint32_t dwItemCode = DATATBLS::OverlayTbls::MonsterGetComponentOverlay(pUnit, 7, nComponent);
     if (!dwItemCode) {
       return 0;
@@ -3561,7 +3561,7 @@ void __stdcall AdvanceAnimFrame(UNIT * pUnit) {
     int nPrevFrame;
     uint32_t nSeqMode;
     pUnit->nActionFrame = 0;
-    if (pUnit->pAnimSeq) {
+    if (pUnit->hAnimSequence) {
       int32_t bUpdated;
       nSeqMode = pUnit->nSeqFrame;
       pUnit->eUnitFlags &= ~UNITFLAG_SQGFXCHANGE;
@@ -3810,7 +3810,7 @@ void __stdcall UpdateAnimSpeed(UNIT * pUnit, char * szFile, int32_t nLine) {
     SetAnimationSpeed(pUnit, nOtherAnimRate * pAnimData->nAnimSpeed / 100);
 }
 
-// Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
+// Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear hAnimSequence and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018f4a4
 BOOL __stdcall InitAnimMode(UNIT * pUnit) {
@@ -3836,7 +3836,7 @@ BOOL __stdcall InitAnimMode(UNIT * pUnit) {
           return 1;
         }
 
-        pUnit->pAnimSeq = 0;
+        pUnit->hAnimSequence = 0;
         UpdateAnimSpeed(pUnit, ".\\UNITS\\Units.cpp", 0x96a);
         pUnit->nFrameCount = pUnit->pAnimData->nFrames << 8;
         return 1;
@@ -3856,7 +3856,7 @@ BOOL __stdcall InitAnimMode(UNIT * pUnit) {
         }
 
         UpdateAnimSpeed(pUnit, ".\\UNITS\\Units.cpp", 0x980);
-        pUnit->pAnimSeq = 0;
+        pUnit->hAnimSequence = 0;
         pUnit->nFrameCount = pUnit->pAnimData->nFrames << 8;
         return 1;
       case UNIT_OBJECT: {

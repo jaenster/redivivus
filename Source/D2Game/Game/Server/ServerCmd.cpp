@@ -47,8 +47,8 @@ void __fastcall WriteByteOrWordValue(D2BitBufferStrc * pBitBuffer, uint16_t nVal
 }
 
 int * __fastcall GetMonsterOwnerGuidPtr(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      return &pUnit->uTypeData.pUnitDataMonster->nOwnerGUID;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      return &pUnit->uTypeData.ptMonsterInfo->nOwnerGUID;
     }
 
     return 0;

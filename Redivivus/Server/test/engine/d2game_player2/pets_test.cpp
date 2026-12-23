@@ -103,7 +103,7 @@ TEST_CASE("d2game player: the necromancer's skeleton cap comes from Raise Skelet
     D2Common::Skills::AddSkill(pUnit, (eD2Skills)70, 1, 0, szFile, 0);
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)70);
     REQUIRE(pSkill != nullptr);
-    const int32_t nType = D2Common::Skills::GetSkillsTxt(pSkill)->pettype;
+    const int32_t nType = D2Common::Skills::GetSkillsTxt(pSkill)->bPetType;
     REQUIRE(nType > 0);
     Pets::PetsRecalculateAllPetLimits(tPlayer.pGame, pUnit);
     // Skills.txt, Raise Skeleton petmax: (lvl < 4) ? lvl : (2 + lvl / 3); level 1 gives 1.

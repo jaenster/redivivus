@@ -66,7 +66,7 @@ TEST_CASE("unitgame: animation events are rescheduled from a percent, a frame or
     ResetSeed(0xf001);
     UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
-    REQUIRE(pMon->pAnimSeq == nullptr);
+    REQUIRE(pMon->hAnimSequence == nullptr);
     const int32_t nSpeed = pMon->nAnimSpeed;
     const int32_t nCount = pMon->nFrameCount;
     REQUIRE(nSpeed > 0);

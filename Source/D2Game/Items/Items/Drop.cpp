@@ -167,7 +167,7 @@ int32_t __fastcall RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, i
     }
 
     for (int i = 0; i < nItemCount; i++) {
-      if (sIsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, &pItemTxt[i], nItemTypeFilter) && (pGame->bExpansion || (uint16_t)pItemTxt[i].wVersion < 100) && nCandidates < 0x3ff) {
+      if (sIsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, &pItemTxt[i], nItemTypeFilter) && (pGame->fExpansion || (uint16_t)pItemTxt[i].wVersion < 100) && nCandidates < 0x3ff) {
         aCandidates[nCandidates].pItemsTxt = &pItemTxt[i];
         aCandidates[nCandidates].nItemsTxtIdx = i + nStartIdx;
         nCandidates++;
@@ -206,7 +206,7 @@ int32_t __fastcall RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, 
     }
 
     for (int i = 0; i < nItemCount; i++) {
-      if (sIsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, &pItemTxt[i], nItemTypeFilter) && (pGame->bExpansion || (uint16_t)pItemTxt[i].wVersion < 100) && nCandidates < 0x3ff) {
+      if (sIsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, &pItemTxt[i], nItemTypeFilter) && (pGame->fExpansion || (uint16_t)pItemTxt[i].wVersion < 100) && nCandidates < 0x3ff) {
         aCandidates[nCandidates].pItemsTxt = &pItemTxt[i];
         aCandidates[nCandidates].nItemsTxtIdx = i + nStartIdx;
         nCandidates++;
@@ -245,7 +245,7 @@ int32_t __fastcall RollMiscItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, in
     }
 
     for (int nLoopIdx = 0; nLoopIdx < nItemCount; nLoopIdx++) {
-      if ((bIsMonsterDrop || pItemTxt->wType != 0x28) && sIsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, pItemTxt, nItemTypeFilter) && (pGame->bExpansion || (uint16_t)pItemTxt->wVersion < 100) && nCandidateCount < 0x3ff) {
+      if ((bIsMonsterDrop || pItemTxt->wType != 0x28) && sIsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, pItemTxt, nItemTypeFilter) && (pGame->fExpansion || (uint16_t)pItemTxt->wVersion < 100) && nCandidateCount < 0x3ff) {
         aiCandidateArr[nCandidateCount].pItemsTxt = pItemTxt;
         aiCandidateArr[nCandidateCount].nItemsTxtIdx = nLoopIdx + nFirstIndex;
         nCandidateCount++;
@@ -651,7 +651,7 @@ static void __stdcall RollSocketCount(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Ite
     }
 
     int nMaxSockCount = D2Common::ITEMS::Items::GetMaxSockCount(pUnit);
-    switch (pGame->nDifficulty) {
+    switch (pGame->bDifficultyLevel) {
       case 0:
         if (nMaxSockCount >= 3) {
           nMaxSockCount = 3;
@@ -855,7 +855,7 @@ uint32_t __stdcall RollItemQuality(::UNIT * pUnit, D2ItemGenContextStrc * pItemG
     }
 
     uint16_t nQualityTier = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1 ? 100 : 0;
-    D2ItemRatioTxt* pRatio = D2Common::DATATBLS::ItemTbls::QualityRatioGetLine(!pUnit ? -1 : UnitGetClass(pUnit), pGame->nDifficulty, nQualityTier);
+    D2ItemRatioTxt* pRatio = D2Common::DATATBLS::ItemTbls::QualityRatioGetLine(!pUnit ? -1 : UnitGetClass(pUnit), pGame->bDifficultyLevel, nQualityTier);
     if (!pRatio) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x486);
       exit(-1);
@@ -1357,7 +1357,7 @@ int __fastcall InitItemBaseStats(::SGAMEDATA * pGame, ::UNIT * * ppItem, D2ItemG
           D2Common::Stats::StatsEx::AttachStatListToUnit(*ppItem, pStatList, 1);
         }
 
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_QUESTITEMDIFFICULTY, pGame->nDifficulty, 0);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_QUESTITEMDIFFICULTY, pGame->bDifficultyLevel, 0);
         D2Common::ITEMS::Items::EditItemDataItemFlag(*ppItem, ITEM_FLAG_IDENTIFIED, 1);
       }
     }
@@ -1497,7 +1497,7 @@ BOOL __fastcall AlreadyHoldingItem(::UNIT * punit, ::UNIT * pItem, D2InventorySt
         }
 
         nQuestItemDifficulty = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUESTITEMDIFFICULTY, 0);
-        if ((int)(uint32_t)pGame->nDifficulty <= nQuestItemDifficulty) {
+        if ((int)(uint32_t)pGame->bDifficultyLevel <= nQuestItemDifficulty) {
           /* Iterate over all items in inventory and check them one by one: do code and
                          mode (norm, nightmare, hell) match ? */ return pItem;
         }
@@ -1534,7 +1534,7 @@ BOOL __fastcall AlreadyHoldingItem(::UNIT * punit, ::UNIT * pItem, D2InventorySt
           }
 
           nQuestItemDifficulty = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCarriedItem, STATS_QUESTITEMDIFFICULTY, 0);
-          if ((int)(uint32_t)pGame->nDifficulty <= nQuestItemDifficulty) {
+          if ((int)(uint32_t)pGame->bDifficultyLevel <= nQuestItemDifficulty) {
             return pCarriedItem;
           }
         }
@@ -1569,7 +1569,7 @@ int32_t __fastcall GetLevel(::UNIT * pUnit, eD2LevelId eLevel) {
 
     ::SGAMEDATA* pGame;
     pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    nLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    nLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->bDifficultyLevel, pGame->fExpansion);
     clamp_level:
     if (nLevel <= 1) {
       return 1;
@@ -1720,7 +1720,7 @@ int32_t __fastcall UnitGetMaxAvailableHPCharCode(::UNIT * pUnit) {
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    if (pGame && pGame->nDifficulty > 0) {
+    if (pGame && pGame->bDifficultyLevel > 0) {
       neAct += ACT_III;
     }
     if ((uint32_t)neAct >= (uint32_t)HPLISTSIZE) {
@@ -1747,7 +1747,7 @@ int32_t __fastcall UnitGetMaxAvailableMPCharCode(::UNIT * pUnit) {
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    if (pGame && pGame->nDifficulty > 0) {
+    if (pGame && pGame->bDifficultyLevel > 0) {
       neAct += ACT_III;
     }
     if ((uint32_t)neAct >= (uint32_t)MPLISTSIZE) {
@@ -1842,7 +1842,7 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
       return QUALITY_UNIQUE;
     }
 
-    D2ItemRatioTxt* pRatio = D2Common::DATATBLS::ItemTbls::QualityRatioGetLine(nItemClassId, pGame->nDifficulty, 100);
+    D2ItemRatioTxt* pRatio = D2Common::DATATBLS::ItemTbls::QualityRatioGetLine(nItemClassId, pGame->bDifficultyLevel, 100);
     if (!pRatio) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe8d);
       exit(-1);
@@ -2154,7 +2154,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 001c4169
 ::UNIT * __fastcall CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenCtx, int32_t bFromCustomData) {
-    if (!pGame->bExpansion) {
+    if (!pGame->fExpansion) {
       D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pItemGenCtx->nItemClassid);
       if (!pItemsTxt) {
         return nullptr;
@@ -2280,7 +2280,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // 1.14d mac: 001c4799
 ::UNIT * __fastcall SpawnRandomItemInRoom(::SGAMEDATA * pGame, ROOM * pRoom, POINT * pCoords, D2ItemGenContextStrc * pItemGenCtxOut) {
     const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId, pGame->nDifficulty, pGame->bExpansion);
+    int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId, pGame->bDifficultyLevel, pGame->fExpansion);
     if (nItemLevel > 1) {
       nItemLevel -= 1;
     }
@@ -2331,7 +2331,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2ItemGenContextStrc sItemGenCtx;
     POINT* pCoordsIn = pCoords;
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    int32_t nMonsterLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    int32_t nMonsterLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->bDifficultyLevel, pGame->fExpansion);
     if (nMonsterLevel > 1) {
       nMonsterLevel--;
     }
@@ -2382,7 +2382,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     POINT* pCoordsIn = pCoords;
     ::UNIT* pSourceUnit = pUnit;
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    int32_t nEffectiveItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId, pGame->nDifficulty, pGame->bExpansion);
+    int32_t nEffectiveItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId, pGame->bDifficultyLevel, pGame->fExpansion);
     if (nEffectiveItemLevel > 1) {
       nEffectiveItemLevel--;
     }
@@ -2423,7 +2423,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // 1.14d mac: 001c4e6a
 ::UNIT * __fastcall SpawnWeaponItem(::SGAMEDATA * pGame, ROOM * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, ::UNIT * pUnit) {
     const eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->bDifficultyLevel, pGame->fExpansion);
     if (nItemLevel > 1) {
       nItemLevel -= 1;
     }
@@ -2482,7 +2482,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (eLevel != LEVEL_ID_NONE) {
       _bIsTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
       if (!_bIsTown) {
-        nEffectiveMonLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+        nEffectiveMonLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->bDifficultyLevel, pGame->fExpansion);
         if (nEffectiveMonLevel > 1) {
           nEffectiveMonLevel--;
         }
@@ -2545,7 +2545,7 @@ static D2_FORCEINLINE int GetLevelInline(::UNIT * pUnit, eD2LevelId eLevel) {
     }
 
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    int nLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    int nLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->bDifficultyLevel, pGame->fExpansion);
     return nLevel > 1 ? nLevel : 1;
 }
 
@@ -2693,7 +2693,7 @@ void __fastcall ReduceDurability(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * p
       if (!_bIsThrowable) {
         goto roll_durability_loss;
       }
-      if (!pGame->bExpansion) {
+      if (!pGame->fExpansion) {
         return;
       }
     }
@@ -2968,7 +2968,7 @@ static ::UNIT * __stdcall sCreateItemFromClassIdAndQuality(int32_t nItemClassId,
         ROOM* pSpawnRoom = D2Common::Units::UnitGetRoom(pUnit);
         eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pSpawnRoom);
         pUnitGame = UNIT::SUnit::GetGamePointer(pUnit);
-        nItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId, pUnitGame->nDifficulty, pUnitGame->bExpansion);
+        nItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId, pUnitGame->bDifficultyLevel, pUnitGame->fExpansion);
       }
       if (nItemLevel <= 1) {
         nItemLevel = 1;
@@ -2994,7 +2994,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
     D2TCStackEntryStrc aTCStack[MAX_TREASURECLASS_STACK];
     int nItemsDropped;
     int nTCStackTop = 0;
-    const int bIsExpansion = pGame->bExpansion;
+    const int bIsExpansion = pGame->fExpansion;
     int nThrowableCount = 0;
     if (!pTreasure) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3a);
@@ -3207,7 +3207,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
             if (nChance > 0 && (D2_SeedRoll(&pUnit->sSeed) & 0x3ff) < nChance) {
               nDropFlags |= 0x10;
             }
-            if (!pGame->bExpansion && D2Common::ITEMS::Items::ItemTypesCheckIfTypeIsThrowable(D2Common::ITEMS::Items::GetType(nItemClassId))) {
+            if (!pGame->fExpansion && D2Common::ITEMS::Items::ItemTypesCheckIfTypeIsThrowable(D2Common::ITEMS::Items::GetType(nItemClassId))) {
               if (nThrowableCount++ < 10) {
                 ++aTCStack[nTCStackTop].nPicks;
                 continue;
@@ -3241,7 +3241,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
 // 1.14d mac: 001c76f7
 void __fastcall RollItemAndGetTreasureClass(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttacker, uint16_t nSelectedTC, eD2ItemQuality eQuality, int32_t nVictimLevel, BOOL bIsItemFindDrop, ::UNIT * * pUnitTable, int * pUnitIndex, int32_t nItemsCountToGenerate) {
     int pnMonsterLevel = 0;
-    if (pGame->bExpansion && pGame->nDifficulty > 0 && pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
+    if (pGame->fExpansion && pGame->bDifficultyLevel > 0 && pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       D2MonStatsTxt* pMonStatsTxt;
       pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
       if (pMonStatsTxt && !(Fog::BitBuffer::gadwBitMasks[2] & pMonStatsTxt->aFlagBytes[0]) && !(Fog::BitBuffer::gadwBitMasks[6] & pMonStatsTxt->aFlagBytes[0])) {

@@ -34,7 +34,7 @@ namespace D2Game::Quests::QUESTS::A1Q3 {
 // 1.14d mac: 00219349
 BOOL __fastcall NpcGossipHandler(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
     /* GetQuestState(FinishedInPreviousGame=0xf) */ /* GetQuestState(JustCompleted=0xd) — must NOT be set to send update */ /* GetQuestState(CannotCompleteQuestInGame=0xe) — must NOT be set */ if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted);
@@ -54,7 +54,7 @@ BOOL __fastcall NpcGossipHandler(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pAr
 // 1.14d mac: 0021929e
 BOOL __fastcall SyncQuestProgress(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pQuestData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestDone = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
     if (bQuestDone == 1) {
       return 0;
@@ -195,7 +195,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     uint8_t nStateFlag;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pMalusItem = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pMalusItem->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pMalusItem->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
     if (!pQuestArgs->pTarget) {
@@ -237,7 +237,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // 1.14d mac: 00218fbe
 void __fastcall DeactivateToolsOfTrade(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* SetQuestState(Completed=0) — finalize quest as done */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
     /* UnsetQuestState(RewardAwaits=1) — reward consumed/closed */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
     BOOL bFinishedInPrevGame = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_FinishedInPreviousGame);
@@ -275,7 +275,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
     pGame = pQuestArgs->pGame;
     pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* GetQuestState(nQuestIdReal, Completed=0) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     /* GetQuestState(nQuestIdReal, RewardAwaits=1) — proceed only if not done & no
                          reward pending */ if (bQuestState == 1) {
@@ -333,7 +333,7 @@ static bool __stdcall MallusHandler(D2QuestDataStrc * pQuestData) {
 void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bIsStep0x06 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Step0x06);
     if (!bIsStep0x06) {
       /* SetQuestState(Step0x06=6) — mark Malus-pickup sound fired (one-shot) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Step0x06);
@@ -435,7 +435,7 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
     if (ePlayerAnimMode == OBJECT_MODE_NEUTRAL) {
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
       D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer);
-      D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+      D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
       BOOL bQuestStateSet = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
       /* GetQuestState(RewardAwaits=1) — don't drop Malus if reward already pending
                           */ if (bQuestStateSet == 1) {
@@ -642,7 +642,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     ::UNIT* t2_c0 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(t2_c0);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (bQuestState) {
       return;

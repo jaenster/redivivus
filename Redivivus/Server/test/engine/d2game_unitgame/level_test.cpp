@@ -117,8 +117,8 @@ TEST_CASE("unitgame: a player's life and mana leech scale by percent, the victim
     REQUIRE(pMon != nullptr);
     D2MonStatsTxt * pTxt = MonStats(kZombie);
     REQUIRE(pTxt != nullptr);
-    const int nDrain = pTxt->aDrain[pGame->nDifficulty];
-    D2DifficultyLevelsTxt * pDiff = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pGame->nDifficulty);
+    const int nDrain = pTxt->aDrain[pGame->bDifficultyLevel];
+    D2DifficultyLevelsTxt * pDiff = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pGame->bDifficultyLevel);
     REQUIRE(pDiff != nullptr);
     // The physical damage is first cut to the victim's life, so the zombie gets plenty.
     const int32_t nPhys = 1000 << 8;

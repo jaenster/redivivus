@@ -607,7 +607,7 @@ void __fastcall InitAnimFrame(::UNIT * pUnit) {
       }
     }
 
-    pUnit->pAnimSeq = 0;
+    pUnit->hAnimSequence = 0;
     pUnit->nGfxCurrentFrame = 0;
     if (pUnit->pPath.pStaticPath) {
       D2Common::Units::UpdateAnimSpeed(pUnit, ".\\UNIT\\SUnit.cpp", 0x578);
@@ -878,7 +878,7 @@ void __fastcall ClearAnimTimerEvents(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
 }
 
-// Schedules animation-frame timer events for pUnit in pGame. Iterates over animation frames at the unit's current speed (or sequence speed if pAnimSeq is set), reads per-frame event types from the AnimData hash table (or via AnimGetEventFrame for sequences), and calls SetEvent for attack/sound/other (types 1/2/4/3). Sets nGfxCurrentFrame to the current game frame and always schedules a terminal event one frame past the last.
+// Schedules animation-frame timer events for pUnit in pGame. Iterates over animation frames at the unit's current speed (or sequence speed if hAnimSequence is set), reads per-frame event types from the AnimData hash table (or via AnimGetEventFrame for sequences), and calls SetEvent for attack/sound/other (types 1/2/4/3). Sets nGfxCurrentFrame to the current game frame and always schedules a terminal event one frame past the last.
 // 1.14d mac: 0027a2a7
 void __fastcall InitAnimTimerEvents(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int32_t nEventFrame = pGame->dwGameFrame;
@@ -886,7 +886,7 @@ void __fastcall InitAnimTimerEvents(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int32_t nAnimFrame = nFrameBonus;
     int32_t nAnimSpeed;
     int32_t nFrameCount;
-    if (pUnit->pAnimSeq) {
+    if (pUnit->hAnimSequence) {
       nAnimSpeed = pUnit->nSeqAnimSpeed;
       nFrameCount = pUnit->nSeqFrameCount;
     } else {
@@ -911,8 +911,8 @@ void __fastcall InitAnimTimerEvents(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         }
 
         int32_t nEventType;
-        if (pUnit->pAnimSeq) {
-          D2Common::Merc::AnimGetEventFrame(pUnit->pAnimSeq, nFrame << 8, &nEventType);
+        if (pUnit->hAnimSequence) {
+          D2Common::Merc::AnimGetEventFrame(pUnit->hAnimSequence, nFrame << 8, &nEventType);
         } else {
           nEventType = pAnimData->pFrameFlags[nFrame];
         }
@@ -951,7 +951,7 @@ void __fastcall InitAnimTimerEventsFromPercent(::SGAMEDATA * pGame, ::UNIT * pUn
     pUnit->nGfxCurrentFrame = (nEventFrame - nElapsed) << 8;
     int32_t nAnimSpeed;
     int32_t nFrameCount;
-    if (pUnit->pAnimSeq) {
+    if (pUnit->hAnimSequence) {
       nAnimSpeed = pUnit->nSeqAnimSpeed;
       nFrameCount = pUnit->nSeqFrameCount;
     } else {
@@ -972,8 +972,8 @@ void __fastcall InitAnimTimerEventsFromPercent(::SGAMEDATA * pGame, ::UNIT * pUn
       nAnimFrame += nAnimSpeed;
       while (nFrame <= nAnimFrame >> 8) {
         int32_t nEventType;
-        if (pUnit->pAnimSeq) {
-          D2Common::Merc::AnimGetEventFrame(pUnit->pAnimSeq, nFrame << 8, &nEventType);
+        if (pUnit->hAnimSequence) {
+          D2Common::Merc::AnimGetEventFrame(pUnit->hAnimSequence, nFrame << 8, &nEventType);
         } else {
           nEventType = pAnimData->pFrameFlags[nFrame];
         }
@@ -1012,7 +1012,7 @@ void __fastcall InitAnimTimerEventsWithDelay(::SGAMEDATA * pGame, ::UNIT * pUnit
     pUnit->nGfxCurrentFrame = (nEventFrame - nElapsed) << 8;
     int32_t nAnimSpeed;
     int32_t nFrameCount;
-    if (pUnit->pAnimSeq) {
+    if (pUnit->hAnimSequence) {
       nAnimSpeed = pUnit->nSeqAnimSpeed;
       nFrameCount = pUnit->nSeqFrameCount;
     } else {
@@ -1033,8 +1033,8 @@ void __fastcall InitAnimTimerEventsWithDelay(::SGAMEDATA * pGame, ::UNIT * pUnit
       nAnimFrame += nAnimSpeed;
       while (nFrame <= nAnimFrame >> 8) {
         int32_t nEventType;
-        if (pUnit->pAnimSeq) {
-          D2Common::Merc::AnimGetEventFrame(pUnit->pAnimSeq, nFrame << 8, &nEventType);
+        if (pUnit->hAnimSequence) {
+          D2Common::Merc::AnimGetEventFrame(pUnit->hAnimSequence, nFrame << 8, &nEventType);
         } else {
           nEventType = pAnimData->pFrameFlags[nFrame];
         }
@@ -1068,7 +1068,7 @@ void __fastcall InitAnimTimerEventsFromFrame(::SGAMEDATA * pGame, ::UNIT * pUnit
     pUnit->nGfxCurrentFrame = (nEventFrame - nFrame) << 8;
     int32_t nAnimSpeed;
     int32_t nFrameCount;
-    if (pUnit->pAnimSeq) {
+    if (pUnit->hAnimSequence) {
       nAnimSpeed = pUnit->nSeqAnimSpeed;
       nFrameCount = pUnit->nSeqFrameCount;
     } else {
@@ -1089,8 +1089,8 @@ void __fastcall InitAnimTimerEventsFromFrame(::SGAMEDATA * pGame, ::UNIT * pUnit
       nAnimFrame += nAnimSpeed;
       while (nIndex <= nAnimFrame >> 8) {
         int32_t nEventType;
-        if (pUnit->pAnimSeq) {
-          D2Common::Merc::AnimGetEventFrame(pUnit->pAnimSeq, nIndex << 8, &nEventType);
+        if (pUnit->hAnimSequence) {
+          D2Common::Merc::AnimGetEventFrame(pUnit->hAnimSequence, nIndex << 8, &nEventType);
         } else {
           nEventType = pAnimData->pFrameFlags[nIndex];
         }
@@ -1197,7 +1197,7 @@ void __fastcall SetNecroPet(::UNIT * pUnit, uint32_t nNecroPetGUID) {
       exit(-1);
     }
 
-    pUnit->uTypeData.pUnitDataMonster->nNecroPetGUID = nNecroPetGUID;
+    pUnit->uTypeData.ptMonsterInfo->nNecroPetGUID = nNecroPetGUID;
 }
 
 // 1.14d mac: 0027ad2f
@@ -1207,7 +1207,7 @@ int32_t __fastcall GetNecroPet(::UNIT * pUnit) {
       exit(-1);
     }
 
-    return pUnit->uTypeData.pUnitDataMonster->nNecroPetGUID;
+    return pUnit->uTypeData.ptMonsterInfo->nNecroPetGUID;
 }
 
 // 2022.01.09 - dzik
@@ -1520,7 +1520,7 @@ BOOL __fastcall SetDamageHitClass(D2DamageStrc * pEvent, uint32_t dwHitClass) {
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-      return pUnit->uTypeData.pUnitDataMonster;
+      return pUnit->uTypeData.ptMonsterInfo;
     }
 
     return nullptr;
@@ -2104,7 +2104,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
     pAllocUnit->nClassId = nClassId;
     pAllocUnit->pMemory = pGame->pMemoryPool;
     pAllocUnit->uSideData.pServerSide.pGame = pGame;
-    if (pGame->bExpansion) {
+    if (pGame->fExpansion) {
       pAllocUnit->eUnitFlagsEx |= UNITFLAGEX_ISEXPANSION;
     } else {
       pAllocUnit->eUnitFlagsEx &= ~UNITFLAGEX_ISEXPANSION;
@@ -2236,7 +2236,7 @@ static void sClearInteractOnFreePlayer(::UNIT * pUnit, ::SGAMEDATA * pGame) {
       if (pInteractedUnit) {
         switch (UnitGetType(pInteractedUnit)) {
           case UNIT_MONSTER:
-            D2Game::Monster::MonsterAI::FreeSpecificAiForUnit(pGame, pUnit, !pInteractedUnit->uTypeData.pUnitDataMonster ? nullptr : pInteractedUnit->uTypeData.pUnitDataMonster->pMonsterAi);
+            D2Game::Monster::MonsterAI::FreeSpecificAiForUnit(pGame, pUnit, !pInteractedUnit->uTypeData.ptMonsterInfo ? nullptr : pInteractedUnit->uTypeData.ptMonsterInfo->pMonsterAi);
             sunitproxy::RemovePlayerFromNpc(pGame, pUnit, pInteractedUnit);
             break;
 
@@ -2555,7 +2555,7 @@ void __fastcall FreeInventoryItems(::SGAMEDATA * pGame, ::UNIT * pUnit) {
           bIsActiveCharmResult = D2Common::ITEMS::Items::IsActiveCharm(pItem, pUnit);
           if (bIsActiveCharmResult) {
             eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
-            nTemp = D2Common::Units::GetInventoryRecordId(pUnit, eInvPage, pGame->bExpansion);
+            nTemp = D2Common::Units::GetInventoryRecordId(pUnit, eInvPage, pGame->fExpansion);
             eItemUnitType = UnitGetType(pItem);
             if (eItemUnitType == UNIT_OBJECT || (int)eItemUnitType > 3 && (int)eItemUnitType <= 5) {
               nItemPosY = pItem->pPath.pStaticPath->nPosY;

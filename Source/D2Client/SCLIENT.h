@@ -90,7 +90,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) SCLIENT {
     /* 0x004 */ int ConnectionState; // 0=init,3=loading,4=inGame,5=actChange
     /* 0x008 */ uint8_t nClass; // Player class ID
     /* 0x009 */ uint8_t nPad09;
-    /* 0x00A */ uint16_t nCharacterStatus; // Hardcore/expansion/ladder flags
+    /* 0x00A */ uint16_t wPlayerFlags; // Hardcore/expansion/ladder flags
     /* 0x00C */ uint8_t nCharTemplate; // Arena template class
     /* 0x00D */ char szCharName[16];
     /* 0x01D */ char szAccName[64];
@@ -117,7 +117,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) SCLIENT {
     /* 0x19C */ int dwAttachedUnitGUID;
     /* 0x1A0 */ int unk0x1A0;
     /* 0x1A4 */ int unk0x1A4;
-    /* 0x1A8 */ struct SGAMEDATA * pGame;
+    /* 0x1A8 */ struct SGAMEDATA * ptGame;
     /* 0x1AC */ uint8_t bAct; // every access is a byte (GetAct, SetAct, WarpToAct, SrvJoinGame)
     /* 0x1AD */ uint8_t unk0x1AD; // read/written only by GetUnk0x1AD/SetUnk0x1AD
     /* 0x1AE */ uint8_t nPad1AE[2];

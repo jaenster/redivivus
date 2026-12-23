@@ -34,7 +34,7 @@ TEST_CASE("ai3 umod: a promoted monster is a champion exactly when its first rol
     UNITS_TEST_REQUIRE_WORLD();
     Field f(1, "ai3umod");
     REQUIRE(f.Ok());
-    REQUIRE(f.Game()->nDifficulty == 0);
+    REQUIRE(f.Game()->bDifficultyLevel == 0);
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
     // Packed table fields are copied out: g++ binds no reference to one.
     const int nUmodRows = pTables->nTxtMonUmodSize;
@@ -49,7 +49,7 @@ TEST_CASE("ai3 umod: a promoted monster is a champion exactly when its first rol
         if (!pMon) {
             continue;
         }
-        D2UnitDataMonsterStrc * pData = pMon->uTypeData.pUnitDataMonster;
+        D2UnitDataMonsterStrc * pData = pMon->uTypeData.ptMonsterInfo;
         REQUIRE(pData != nullptr);
         if (CountMods(pData) != 0 || (pData->eMonsterType & (MONTYPE_CHAMPION | MONTYPE_UNIQUE))) {
             f.Free(pMon);

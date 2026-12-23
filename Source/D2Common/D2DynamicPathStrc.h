@@ -42,7 +42,7 @@ struct D2DynamicPathStrc {
     /* 0x01C */ struct ROOM * pRoom; // Current room the unit occupies
     /* 0x020 */ struct ROOM * pRoomNext; // Previous/next room during transitions
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array
-    /* 0x028 */ int dwPathPoints; // Number of path points (max 77)
+    /* 0x028 */ int nPathLength; // Number of path points (max 77)
     /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by SyncPathFromServer
     /* 0x030 */ struct UNIT * hUnit; // Unit that owns this path
     /* 0x034 */ int dwFlags; // eD2DynamicPathFlags bitmask

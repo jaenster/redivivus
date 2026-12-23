@@ -33,8 +33,8 @@ void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
 // The charges a skill holds: its aurastat[0] on the stat list of its aurastate (sAddChargeUpStack).
 int Charges(UNIT * pUnit, int nSkill) {
     const D2SkillsTxt * pTxt = SkillTxt(nSkill);
-    D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)pTxt->aurastate);
-    return pList ? D2Common::Stats::StatsEx::GetBaseStatValue(pList, (eD2UnitStat)pTxt->aurastat[0], 0) : 0;
+    D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)pTxt->wAuraState);
+    return pList ? D2Common::Stats::StatsEx::GetBaseStatValue(pList, (eD2UnitStat)pTxt->wAuraStat[0], 0) : 0;
 }
 
 // An Assassin with two claws and a sure-ish hit, a skeleton beside her with life enough for every
@@ -98,7 +98,7 @@ struct Dojo {
     bool Release(int nFinisher, int nCharged) {
         for (int i = 0; i < 30; i++) {
             Hit(nFinisher);
-            if (!HasState(Unit(), SkillTxt(nCharged)->aurastate)) {
+            if (!HasState(Unit(), SkillTxt(nCharged)->wAuraState)) {
                 return true;
             }
         }
@@ -115,9 +115,9 @@ TEST_CASE("skills: every Assassin charge skill builds to three charges under its
         Dojo t;
         REQUIRE(t.Ok());
         const D2SkillsTxt * pTxt = SkillTxt(nSkill);
-        REQUIRE(pTxt->aurastate > 0);
+        REQUIRE(pTxt->wAuraState > 0);
         CHECK(t.Charge(nSkill));
-        CHECK(HasState(t.Unit(), pTxt->aurastate));
+        CHECK(HasState(t.Unit(), pTxt->wAuraState));
         // A fourth hit keeps three.
         t.Hit(nSkill);
         CHECK(Charges(t.Unit(), nSkill) == 3);
@@ -174,7 +174,7 @@ TEST_CASE("skills: charges of two skills stack side by side and one finisher rel
     CHECK(Charges(t.Unit(), kTigerStrike) == 3);
     // ReleaseChargeUpAttack walks every charge state (the states.txt group of pAllStatesDataTblFlag0x04).
     CHECK(t.Release(kDragonTalon, kTigerStrike));
-    CHECK_FALSE(HasState(t.Unit(), SkillTxt(kClawsOfThunder)->aurastate));
+    CHECK_FALSE(HasState(t.Unit(), SkillTxt(kClawsOfThunder)->wAuraState));
 }
 
 TEST_CASE("skills: ClearAllChargeUpStates drops the remhit states and leaves the charges") {

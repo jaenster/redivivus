@@ -343,14 +343,14 @@ void __stdcall GetCompositeDimensions(uint8_t nDirection, int * pnOffsetX, int *
 
 // 1.14d mac: 0017c276
 void __fastcall SetSuperUniqueName(UNIT * pUnit, uint16_t * wszText) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster && wszText)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo && wszText)) {
       return;
     }
 
     int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszText);
     uint16_t* pNameBuf = (uint16_t*)D2_ALLOC_AT(nStrLen * sizeof(uint16_t) + sizeof(uint16_t), ".\\Monsters\\MONSTERS.CPP", 0xc3);
-    pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.wszMonsterName = pNameBuf;
-    D2Lang::Unicode::UNISYS::strcpy(pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.wszMonsterName, wszText);
+    pUnit->uTypeData.ptMonsterInfo->pPathParamOrName.wszMonsterName = pNameBuf;
+    D2Lang::Unicode::UNISYS::strcpy(pUnit->uTypeData.ptMonsterInfo->pPathParamOrName.wszMonsterName, wszText);
 }
 
 // The unit's UNITFLAG_ISREVIVE bit through an out parameter, as the game expanded it here: the
@@ -473,7 +473,7 @@ int32_t __stdcall SummonOrSpawnMode(UNIT * pUnit, int32_t bUseMonStatsSpawn, int
     int nSpawnId;
     if (!bUseMonStatsSpawn || !pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
-      if (pSkillsTxt && pSkillsTxt->summon >= 0 && (int)pSkillsTxt->summon < ITEMS::Items::sgptDataTable->nMonsterStats) {
+      if (pSkillsTxt && pSkillsTxt->wSummon >= 0 && (int)pSkillsTxt->wSummon < ITEMS::Items::sgptDataTable->nMonsterStats) {
         if (pnSpawnX) {
           *pnSpawnX = Units::GetXPosFromDynamicPathUnit(pUnit);
         }
@@ -488,7 +488,7 @@ int32_t __stdcall SummonOrSpawnMode(UNIT * pUnit, int32_t bUseMonStatsSpawn, int
           }
         }
 
-        return (int)pSkillsTxt->summon;
+        return (int)pSkillsTxt->wSummon;
       }
     } else {
       D2MonStatsTxt* pMonStatsTxt;
@@ -524,8 +524,8 @@ void __stdcall OnInitMonster3(UNIT * pUnit, uint32_t dwUnused) {
 
 // The monster components array, as the game expands its getter.
 static inline uint8_t * MONSTERS_GetComponentsInline(UNIT * pUnit) {
-    if (Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      return pUnit->uTypeData.pUnitDataMonster->Components;
+    if (Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      return pUnit->uTypeData.ptMonsterInfo->Components;
     }
 
     return nullptr;
@@ -562,7 +562,7 @@ uint8_t __stdcall GetMaxLightRadiusFromEquipment(UNIT * pUnit) {
 // 1.14d mac: 0017d288
 int32_t __stdcall GetMonsterBaseId(ROOM * pRoom, int32_t nMonsterId) {
     D2LevelsTxt* pLevelsTxt = DATATBLS::LvlTbls::LevelsGetLine(DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
-    uint8_t nValidMonCount = pLevelsTxt->nValidMonCount;
+    uint8_t nValidMonCount = pLevelsTxt->bMonTot;
     if (!nValidMonCount) {
       return nMonsterId;
     }

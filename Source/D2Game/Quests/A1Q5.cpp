@@ -88,7 +88,7 @@ static uint32_t __stdcall sIsPlayerGUIDInTrackingList(D2QuestDataA1Q5Strc * pLis
 // 1.14d mac: 0021dfad
 BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
     if (bQuestState) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_JustCompleted);
@@ -108,7 +108,7 @@ BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
 // 1.14d mac: 0021e03e
 BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return 0;
@@ -375,7 +375,7 @@ void __fastcall Unknown1(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pInit
 BOOL __fastcall SetRewardForPlayersInTower(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     int nPlayerGUID;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bPlayerAlreadyTracked = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
     if (bPlayerAlreadyTracked) {
       return 0;
@@ -458,7 +458,7 @@ BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, ::UNIT * pUni
     D2QuestDataA1Q5Strc* pA1Q5Data;
     D2QuestDataA1Q5Strc* pQuestSpecific;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
     if (bQuestCompleted == 1) {
       return 0;
@@ -581,7 +581,7 @@ void __fastcall CheckAndUpdateOnAreaEntry(::SGAMEDATA * pGame, ::UNIT * pUnit, i
     }
 
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -646,7 +646,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // 1.14d mac: 00220c7c
 BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
     if (bCompleted != 1) {
       D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_CannotCompleteQuestInGame);
@@ -659,7 +659,7 @@ BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, ::UNIT * pUnit, voi
 // 1.14d mac: 0021e188
 void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
     if (bQuestCompleted == 1) {
       return;
@@ -714,7 +714,7 @@ void __fastcall SetCompletionForTrackedPlayers(::SGAMEDATA * pGame, D2QuestGUIDS
       pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pQuestGUIDBase->aPlayerGUID[i]);
       if (pUnit) {
         pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-        pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+        pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
         bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, eQuest, QUESTSTATE_Completed);
         if (bCompleted != 1) {
           D2Common::QuestRecord::SetQuestState(pBitBuffer, eQuest, QUESTSTATE_JustCompleted);
@@ -887,7 +887,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (bQuestState) {
       return;

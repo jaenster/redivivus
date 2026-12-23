@@ -83,7 +83,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // 1.14d mac: 00225acb
 BOOL __fastcall NotifyArcaneComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
     if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
@@ -103,7 +103,7 @@ BOOL __fastcall NotifyArcaneComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void *
 // 1.14d mac: 0022b3ef
 BOOL __fastcall UpdateQuestRecord(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return 0;
@@ -278,7 +278,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     uint32_t seedNext;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pControlSeed = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pControlSeed->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pControlSeed->pQuestRecord[pGame->bDifficultyLevel];
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
@@ -347,7 +347,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // 1.14d mac: 002275cf
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits);
@@ -366,7 +366,7 @@ namespace D2Game {
 // 1.14d mac: 002259ac
 void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -686,7 +686,7 @@ BOOL __fastcall GetSummonerCoords(::SGAMEDATA * pGame, D2CoordStrc * pCoord) {
 // A2Q4 - CheckJustCompleted. Per-player iterator: reads (queries, does not write) the JustCompleted(0xd) bit of the Sanctuary record for each player. Side-effect-free probe used during the staff-altar operate flow alongside CheckArcaneAndReward/SetCannotComplete.
 // 1.14d mac: 00227646
 BOOL __fastcall CheckJustCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
     return 0;
 }
@@ -801,8 +801,8 @@ static void __stdcall sReplaceJerhyn(D2QuestDataStrc * pQuestData, ROOM * pRoom,
       D2MonsterAiStrc* pMonsterAi;
       pSevenTombsData = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pQuestSpecificData->nJerhynMonsterGUID);
       if (pSevenTombsData) {
-        if (UnitGetType(pSevenTombsData) == UNIT_MONSTER && pSevenTombsData->uTypeData.pUnitDataMonster) {
-          pMonsterAi = pSevenTombsData->uTypeData.pUnitDataMonster->pMonsterAi;
+        if (UnitGetType(pSevenTombsData) == UNIT_MONSTER && pSevenTombsData->uTypeData.ptMonsterInfo) {
+          pMonsterAi = pSevenTombsData->uTypeData.ptMonsterInfo->pMonsterAi;
         } else {
           pMonsterAi = 0;
         }
@@ -886,8 +886,8 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
         pA2Q4->bJerhynAiActive = '\0';
       } else {
         D2MonsterAiStrc* pMonsterAi;
-        if (UnitGetType(pJerhyn) == UNIT_MONSTER && pJerhyn->uTypeData.pUnitDataMonster) {
-          pMonsterAi = pJerhyn->uTypeData.pUnitDataMonster->pMonsterAi;
+        if (UnitGetType(pJerhyn) == UNIT_MONSTER && pJerhyn->uTypeData.ptMonsterInfo) {
+          pMonsterAi = pJerhyn->uTypeData.ptMonsterInfo->pMonsterAi;
         } else {
           pMonsterAi = 0;
         }

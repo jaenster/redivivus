@@ -122,7 +122,7 @@ TEST_CASE("skills3: Impregnate marks a hostile monster pregnant and its death sp
     pList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, UNIT_STATE_PREGNANT);
     REQUIRE(pList != nullptr);
     REQUIRE(D2Common::Stats::StatsEx::GetSkillId(pList) == (eD2Skills)kImpregnate);
-    const int nSummonRow = SkillTxt(kImpregnate)->summon > 0 ? SkillTxt(kImpregnate)->summon : 0x227;
+    const int nSummonRow = SkillTxt(kImpregnate)->wSummon > 0 ? SkillTxt(kImpregnate)->wSummon : 0x227;
     const int nSummon = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UnitGetRoom(pVictim), nSummonRow);
     const UnitSet tDead = d2game_units::AllUnits();
     EMon::OnDeathSpawnExpire(pVictim, UNIT_STATE_PREGNANT, pList);

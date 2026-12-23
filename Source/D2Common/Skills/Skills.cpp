@@ -218,7 +218,7 @@ int __stdcall GetPassiveState(int nSkillId) {
       return 0;
     }
 
-    short int nPassiveState = pSkillsTxt->passivestate;
+    short int nPassiveState = pSkillsTxt->wPassiveState;
     if (nPassiveState <= 0) {
       return 0;
     }
@@ -2547,7 +2547,7 @@ uint32_t __stdcall EvalDescCalcValue(UNIT * pUnit, uint8_t byCalcType, eD2Skills
           pSkillDescTxt = GetSkillDescription(eSkill);
         }
         if (pSkillDescTxt) {
-          nMissileId = pSkillDescTxt->descmissile[nIndex];
+          nMissileId = pSkillDescTxt->wDescMissile[nIndex];
           if (DATATBLS::MissileTbls::GetMissleById(nMissileId)) {
             nResult = Units::Missile::GetMinElemDamage(nullptr, pUnit, nMissileId, nSkillLevel) >> 8;
             break;
@@ -2563,7 +2563,7 @@ uint32_t __stdcall EvalDescCalcValue(UNIT * pUnit, uint8_t byCalcType, eD2Skills
           pSkillDescTxt = GetSkillDescription(eSkill);
         }
         if (pSkillDescTxt) {
-          nMissileId = pSkillDescTxt->descmissile[nIndex];
+          nMissileId = pSkillDescTxt->wDescMissile[nIndex];
           if (DATATBLS::MissileTbls::GetMissleById(nMissileId)) {
             nResult = Units::Missile::GetMaxElemDamage(nullptr, pUnit, nMissileId, nSkillLevel) >> 8;
             break;
@@ -2579,7 +2579,7 @@ uint32_t __stdcall EvalDescCalcValue(UNIT * pUnit, uint8_t byCalcType, eD2Skills
           pSkillDescTxt = GetSkillDescription(eSkill);
         }
         if (pSkillDescTxt) {
-          nMissileId = pSkillDescTxt->descmissile[nIndex];
+          nMissileId = pSkillDescTxt->wDescMissile[nIndex];
           if (DATATBLS::MissileTbls::GetMissleById(nMissileId)) {
             nResult = Units::Missile::GetElementalLength(nullptr, pUnit, nMissileId, nSkillLevel);
             break;
@@ -2592,7 +2592,7 @@ uint32_t __stdcall EvalDescCalcValue(UNIT * pUnit, uint8_t byCalcType, eD2Skills
       case 0x25: {
         pSkillDescTxt = GetSkillDescription(eSkill);
         if (pSkillDescTxt) {
-          D2MissilesTxt* pMissileTxt = DATATBLS::MissileTbls::GetMissleById(pSkillDescTxt->descmissile[nCalcIndex - 0x23]);
+          D2MissilesTxt* pMissileTxt = DATATBLS::MissileTbls::GetMissleById(pSkillDescTxt->wDescMissile[nCalcIndex - 0x23]);
           if (pMissileTxt) {
             nResult = pMissileTxt->Range + nSkillLevel * pMissileTxt->LevRange;
             break;
@@ -2639,7 +2639,7 @@ uint32_t __stdcall EvalDescCalcValue(UNIT * pUnit, uint8_t byCalcType, eD2Skills
           pSkillDescTxt = GetSkillDescription(eSkill);
         }
         if (pSkillDescTxt) {
-          nMissileId = pSkillDescTxt->descmissile[nIndex];
+          nMissileId = pSkillDescTxt->wDescMissile[nIndex];
           if (DATATBLS::MissileTbls::GetMissleById(nMissileId)) {
             nResult = Units::Missile::GetMinElemDamage(nullptr, pUnit, nMissileId, nSkillLevel);
             break;
@@ -2655,7 +2655,7 @@ uint32_t __stdcall EvalDescCalcValue(UNIT * pUnit, uint8_t byCalcType, eD2Skills
           pSkillDescTxt = GetSkillDescription(eSkill);
         }
         if (pSkillDescTxt) {
-          nMissileId = pSkillDescTxt->descmissile[nIndex];
+          nMissileId = pSkillDescTxt->wDescMissile[nIndex];
           if (DATATBLS::MissileTbls::GetMissleById(nMissileId)) {
             nResult = Units::Missile::GetMaxElemDamage(nullptr, pUnit, nMissileId, nSkillLevel);
             break;
@@ -2809,7 +2809,7 @@ void __stdcall UpdatePassiveSkillStats(UNIT * pUnit, eD2Skills eSkill) {
       return;
     }
 
-    short nPassiveState = pSkillsTxt->passivestate;
+    short nPassiveState = pSkillsTxt->wPassiveState;
     if (nPassiveState <= 0 || nPassiveState >= ITEMS::Items::sgptDataTable->nStates) {
       return;
     }
@@ -2820,33 +2820,33 @@ void __stdcall UpdatePassiveSkillStats(UNIT * pUnit, eD2Skills eSkill) {
       return;
     }
 
-    if (pSkillsTxt->aurastate > 0 && DATATBLS::ItemStats::StatsGetState(pUnit, pSkillsTxt->aurastate)) {
-      sGetOrAllocStateStatList(0, pUnit, (eD2States)pSkillsTxt->passivestate);
+    if (pSkillsTxt->wAuraState > 0 && DATATBLS::ItemStats::StatsGetState(pUnit, pSkillsTxt->wAuraState)) {
+      sGetOrAllocStateStatList(0, pUnit, (eD2States)pSkillsTxt->wPassiveState);
       return;
     }
 
     int32_t nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-    D2StatListExStrc* pStatList = sGetOrAllocStateStatList(nSkillLvl, pUnit, pSkillsTxt->passivestate);
+    D2StatListExStrc* pStatList = sGetOrAllocStateStatList(nSkillLvl, pUnit, pSkillsTxt->wPassiveState);
     if (!pStatList || Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0) == nSkillLvl) {
       return;
     }
 
-    for (int i = 0; i < (int)_countof(pSkillsTxt->passivestat); ++i) {
-      if (pSkillsTxt->passivestat[i] < 0 || pSkillsTxt->passivestat[i] >= ITEMS::Items::sgptDataTable->nNumStats) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->wPassiveStat); ++i) {
+      if (pSkillsTxt->wPassiveStat[i] < 0 || pSkillsTxt->wPassiveStat[i] >= ITEMS::Items::sgptDataTable->nNumStats) {
         break;
       }
 
       int32_t nValue = D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nSkillLvl);
       if (pSkillsTxt->passiveitype <= 0) {
-        Stats::StatsEx::D2AddStatToStatsListEx(pStatList, (eD2UnitStat)pSkillsTxt->passivestat[i], nValue, 0);
+        Stats::StatsEx::D2AddStatToStatsListEx(pStatList, (eD2UnitStat)pSkillsTxt->wPassiveStat[i], nValue, 0);
       } else {
-        Stats::StatsEx::D2AddStatToStatsListEx(pStatList, (eD2UnitStat)pSkillsTxt->passivestat[i], nValue, pSkillsTxt->passiveitype);
+        Stats::StatsEx::D2AddStatToStatsListEx(pStatList, (eD2UnitStat)pSkillsTxt->wPassiveStat[i], nValue, pSkillsTxt->passiveitype);
       }
     }
 
     Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_MODIFIERLIST_SKILL, eSkill, 0);
     Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_MODIFIERLIST_LEVEL, nSkillLvl, 0);
-    DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, pSkillsTxt->passivestate, 1);
+    DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, pSkillsTxt->wPassiveState, 1);
 }
 
 // 1.14d mac: 00186712
@@ -2857,7 +2857,7 @@ void __stdcall UpdateAllPassiveSkills(UNIT * pUnit) {
       eD2Skills eSkill = (eD2Skills)nSkillId;
       D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
       if (pSkillsTxt) {
-        short nPassiveState = pSkillsTxt->passivestate;
+        short nPassiveState = pSkillsTxt->wPassiveState;
         if (nPassiveState > 0 && GetSkillByEnum(pUnit, eSkill) && DATATBLS::ItemStats::StatsGetState(pUnit, nPassiveState)) {
           UpdatePassiveSkillStats(pUnit, eSkill);
         }
@@ -3570,8 +3570,8 @@ uint32_t __stdcall GetPassiveElementCalc(UNIT * pUnit, eD2Skills eSkill, int32_t
     }
 
     int i;
-    for (i = 0; i < (int)(sizeof(pSkillTxt->passivestat) / sizeof(pSkillTxt->passivestat[0])); i++) {
-      if (pSkillTxt->passivestat[i] == nMinStatId || pSkillTxt->passivestat[i] == nMaxStatId) {
+    for (i = 0; i < (int)(sizeof(pSkillTxt->wPassiveStat) / sizeof(pSkillTxt->wPassiveStat[0])); i++) {
+      if (pSkillTxt->wPassiveStat[i] == nMinStatId || pSkillTxt->wPassiveStat[i] == nMaxStatId) {
         break;
       }
     }

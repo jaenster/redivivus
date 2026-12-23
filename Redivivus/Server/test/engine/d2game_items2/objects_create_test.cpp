@@ -198,7 +198,7 @@ TEST_CASE("d2game items2: PopulateGridItems drops level-capped spawnable items o
     // SpawnRandomItemInRoom: item level = levels.txt MonLvl of the room's level less one (Cold Plains
     // normal: 2, so 1); sIsItemClassEligible keeps spawnable, non-quest rows with items.txt level
     // <= it (a level <= 0 counts as 1); a gold roll gives gold.
-    const int32_t nMonLvl = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(LEVEL_ColdPlains, pGame->nDifficulty, pGame->bExpansion);
+    const int32_t nMonLvl = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(LEVEL_ColdPlains, pGame->bDifficultyLevel, pGame->fExpansion);
     int32_t nItemLevel = nMonLvl > 1 ? nMonLvl - 1 : nMonLvl;
     if (nItemLevel <= 0) {
         nItemLevel = 1;
@@ -237,7 +237,7 @@ TEST_CASE("d2game items2: SpawnRandomItemInRoom reports the generation context i
     D2Common::Seed::InitSeedParam666(&pRoom->sSeed, 1);
     D2Common::Seed::InitSeedParam666(&pGame->pGameSeed, 1);
     UnitScope tScope;
-    const int32_t nMonLvl = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(LEVEL_ColdPlains, pGame->nDifficulty, pGame->bExpansion);
+    const int32_t nMonLvl = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(LEVEL_ColdPlains, pGame->bDifficultyLevel, pGame->fExpansion);
     for (int i = 0; i < 6; i++) {
         POINT tAt = {nX, nY};
         D2ItemGenContextStrc sCtx;

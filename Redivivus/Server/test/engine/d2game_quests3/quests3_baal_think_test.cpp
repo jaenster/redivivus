@@ -232,7 +232,7 @@ int Evaluate(::SGAMEDATA * pGame, UNIT * pBaal, D2AiGeneralStrc * pAi, const Cho
     if (bMelee) {
         // sCloneChooseAction (Baal.cpp:325)
         int w[16] = {0, 0x32, 0, 0, 0, 0, 0, 0, 0x14, 0x1e, 0x96, 10, 10, 0x46, 0x28, 0};
-        if (!pGame->nDifficulty) {
+        if (!pGame->bDifficultyLevel) {
             w[1] = 0x4b;
             w[0xd] = 0x2d;
         }
@@ -255,7 +255,7 @@ int Evaluate(::SGAMEDATA * pGame, UNIT * pBaal, D2AiGeneralStrc * pAi, const Cho
     if (bWall) {
         // sSelectActionWeighted (Baal.cpp:421)
         int w[16] = {0, 100, 5, 5, 5, 0, 5, 0, 0x28, 0x28, 0, 0x46, 0x50, 0x3c, 0x14, 0};
-        if (!pGame->nDifficulty) {
+        if (!pGame->bDifficultyLevel) {
             w[1] = 0x7d;
             w[0xd] = 0x28;
         }
@@ -308,7 +308,7 @@ int Evaluate(::SGAMEDATA * pGame, UNIT * pBaal, D2AiGeneralStrc * pAi, const Cho
     }
     // sThroneRoomChooseAction (Baal.cpp:372)
     int w[16] = {0, 100, 0x14, 0x14, 0x14, 0, 0x14, 0, 0x50, 0x46, 0, 0, 0, 0, 0, 0};
-    if (!pGame->nDifficulty) {
+    if (!pGame->bDifficultyLevel) {
         w[1] = 0x7d;
     }
     if (c.nCount < 2) {
@@ -859,14 +859,14 @@ TEST_CASE("quests: Baal AI ExecuteAction's fallbacks, the idle delay by difficul
     CHECK(Mode(pBaal) == MMODE_NEUTRAL);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, pBaal, kAiThinkTimer) == pGame->dwGameFrame + 5);
     // 1: 35 frames on normal, 15 on nightmare, 5 on hell
-    const uint8_t nDiff = V(pGame->nDifficulty);
+    const uint8_t nDiff = V(pGame->bDifficultyLevel);
     const int kDelay[3] = {35, 15, 5};
     for (int d = 0; d < 3; d++) {
-        pGame->nDifficulty = (decltype(pGame->nDifficulty))d;
+        pGame->bDifficultyLevel = (decltype(pGame->bDifficultyLevel))d;
         Baal::ExecuteAction(pGame, pBaal, AiOf(pBaal), f.Player(), 1, nullptr);
         CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, pBaal, kAiThinkTimer) == pGame->dwGameFrame + (uint32_t)kDelay[d]);
     }
-    pGame->nDifficulty = (decltype(pGame->nDifficulty))nDiff;
+    pGame->bDifficultyLevel = (decltype(pGame->bDifficultyLevel))nDiff;
     // 8 at a player whose mana is above its life: Skill7 when the row has one
     UNIT * pPl = f.Player();
     const int nMana = Stats::GetMaxManaFromUnit(pPl);

@@ -55,8 +55,8 @@ std::vector<uint32_t> GroundCodes(UnitScope & tUnits) {
 struct DifficultyScope {
     ::SGAMEDATA * pGame;
     uint8_t nWas;
-    DifficultyScope(::SGAMEDATA * p, uint8_t n) : pGame(p), nWas((uint8_t)p->nDifficulty) { pGame->nDifficulty = n; }
-    ~DifficultyScope() { pGame->nDifficulty = nWas; }
+    DifficultyScope(::SGAMEDATA * p, uint8_t n) : pGame(p), nWas((uint8_t)p->bDifficultyLevel) { pGame->bDifficultyLevel = n; }
+    ~DifficultyScope() { pGame->bDifficultyLevel = nWas; }
 };
 
 // aRunesListNightmare r12..r22 and aRunesListHell r15..r25.
@@ -76,7 +76,7 @@ TEST_CASE("quests: A4Q3 the forge's closing rune comes from the Nightmare and He
     quests3::UnitsKeep tKeepUnits(tPlayer.pGame);  // frees what the case leaves (objects, loose items)
     QuestScope tScope(tPlayer.pGame);
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    REQUIRE(pGame->bExpansion);
+    REQUIRE(pGame->fExpansion);
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_HellsForge);
     D2QuestDataA4Q3Strc * pBlock = pQuest->pQuestSpecificData.pA4Q3;
     const int32_t nForge = ForgeClass();

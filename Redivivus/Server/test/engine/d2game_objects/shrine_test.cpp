@@ -341,14 +341,14 @@ TEST_CASE("d2game objects: the monster shrine makes the nearest hostile monster 
     UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY + 1, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2Game::Objects::ObjectsMode::CanTargetMonster(pMon, p) == 1u);
-    REQUIRE((pMon->uTypeData.pUnitDataMonster->eMonsterType & 1) == 0);
+    REQUIRE((pMon->uTypeData.ptMonsterInfo->eMonsterType & 1) == 0);
     // sgcptShrineChart[20] is ShrinesWarpingShrineFunc (shrines.txt Monster shrine).
     UNIT * pShrine = SpawnShrine(p, 20);
     REQUIRE(pShrine != nullptr);
     Operate(p, pShrine);
     // GetNearestTestedUnit with CanTargetMonster finds it; PromoteToUnique sets the unique type bit
     // (eMonsterType |= 1) and the summoner flag.
-    CHECK((pMon->uTypeData.pUnitDataMonster->eMonsterType & 1) != 0);
+    CHECK((pMon->uTypeData.ptMonsterInfo->eMonsterType & 1) != 0);
     CHECK((pMon->eUnitFlags & UNITFLAG_SUMMONER) != 0);
     // A unique is a boss now, which CanTargetMonster turns away.
     CHECK(D2Game::Objects::ObjectsMode::CanTargetMonster(pMon, p) == 0u);

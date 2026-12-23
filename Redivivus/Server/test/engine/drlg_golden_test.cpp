@@ -266,7 +266,7 @@ std::map<int, std::string> GenerateSeed(::SGAMEDATA * pGame, uint32_t nSeed) {
             pGame->pAct[nAct] = nullptr;
         }
         // InitDrlgAct (D2Game Level.cpp), less the quest state it also sets.
-        ACT * pAct = Dungeon::AllocAct(nAct, pGame->pInitSeed.nSeedLow, FALSE, pGame, pGame->nDifficulty,
+        ACT * pAct = Dungeon::AllocAct(nAct, pGame->pInitSeed.nSeedLow, FALSE, pGame, pGame->bDifficultyLevel,
             pGame->pMemoryPool, Dungeon::GetTownLevelIdFromActNo(nAct), nullptr, nullptr);
         pGame->pAct[nAct] = pAct;
         DRLG * pDrlg = pAct->pDrlg;

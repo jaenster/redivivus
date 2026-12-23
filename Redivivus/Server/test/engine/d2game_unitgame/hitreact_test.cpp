@@ -170,7 +170,7 @@ TEST_CASE("unitgame: a monster's passive dodge, avoid and evade answer with thei
     D2Common::Units::ChangeAnimMode(t.pVictim, MMODE_NEUTRAL);
     SetStat(t.pVictim, STATS_PASSIVE_DODGE, 0);
     SetStat(t.pVictim, STATS_PASSIVE_AVOID, 0);
-    const int nRate = D2Common::Units::GetBlockRate(t.pVictim, pGame->bExpansion);
+    const int nRate = D2Common::Units::GetBlockRate(t.pVictim, pGame->fExpansion);
     int nBlocks = 0;
     for (int i = 0; i < 1000; i++) {
         nBlocks += Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 1) == 1u ? 1 : 0;

@@ -134,7 +134,7 @@ TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion kill
     CHECK(SpyCalls()[0].nEvent == 8);
 
     // a monster killer with a live AI and owner type 0 resolves to that player (GetOwnerData)
-    D2AiGeneralStrc * pAi = pMinion->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc * pAi = pMinion->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     REQUIRE(pAi);
     ::SGAMEDATA * pAiGameWas = pAi->pGame;
     const int nOwnerWas = pAi->nOwnerGUIDEx;
@@ -157,7 +157,7 @@ TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion kill
     pAi->eOwnerTypeEx = eOwnerTypeWas;
 
     // superunique with hcIdx 0x1a forces the event past an inactive quest; hcIdx 0 does not
-    D2UnitDataMonsterStrc * pData = pVictim->uTypeData.pUnitDataMonster;
+    D2UnitDataMonsterStrc * pData = pVictim->uTypeData.ptMonsterInfo;
     const uint16_t nTypeWas = pData->eMonsterType;
     const int16_t nBossWas = pData->nBossNo;
     const int nForced = RowWithHcIdx(0x1a);

@@ -50,7 +50,7 @@ BOOL __fastcall SendQuestBitsIfNeeded(::SGAMEDATA * pGame, ::UNIT * pUnit, void 
     BOOL _bQuestState;
     bool bQuestState;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — Baal quest already
                          done? */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     /* GetQuestState(QUEST_EveOfDestruction, 0xf=FinishedInPreviousGame) —
@@ -113,7 +113,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 BOOL __fastcall SetStep0x2And0x3(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     bool bQuestState;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     if (bResult == 1) {
       return 0;
@@ -267,7 +267,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     bool bQuestState;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     if (bResult == 1) {
       return;
@@ -297,7 +297,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     /* SetQuestState(QUEST_EveOfDestruction, 0=Completed) — mark party member's
                          Baal quest complete */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     /* SetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — trigger self-session completion FX/notify */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
-    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x180), 5, (uint32_t)pGame->nDifficulty);
+    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x180), 5, (uint32_t)pGame->bDifficultyLevel);
 }
 
 // A5Q6 Eve of Destruction (state-fn slot 0xa). Player-leaves cleanup: remove the player's GUID from both the quest's and the A5Q6-specific participant GUID lists (uses -1 if no player). Keeps the Baal-fight participant tracking consistent on disconnect/leave.
@@ -315,7 +315,7 @@ static void __stdcall sCompleteQuestAndSetStatus(::UNIT * pUnit, ::SGAMEDATA * p
     /* SetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — fire self-session Baal-kill completion */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
     /* SetQuestState(QUEST_EveOfDestruction, 0=Completed) — mark Baal quest
                          permanently complete */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
-    uint32_t nDifficulty = (uint32_t)pGame->nDifficulty;
+    uint32_t nDifficulty = (uint32_t)pGame->bDifficultyLevel;
     SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1a2);
     GAME::Clients::SetClientStatus(pClient, 5, nDifficulty);
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_EveOfDestruction);
@@ -349,7 +349,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pA
     BOOL _bQuestState;
     bool bQuestState;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* GetQuestState(QUEST_EveOfDestruction, ==1 RewardAwaits) — skip if reward
                          pending; else mark CannotComplete */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     if (_bQuestState != 1) {
@@ -368,7 +368,7 @@ BOOL __fastcall SendCompletionNotification(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     BOOL _bJustCompleted;
     bool bJustCompleted;
     /* GetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — only send
-                         completion FX/packet if just killed Baal */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+                         completion FX/packet if just killed Baal */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     _bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
     if (_bJustCompleted) {
       SCLIENT* pClient;
@@ -392,7 +392,7 @@ BOOL __fastcall CheckWorldstoneChamber(::SGAMEDATA * pGame, ::UNIT * pUnit, void
     bool bQuestState;
     D2BitBufferStrc* pBitBuffer;
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — bail if already
-                         complete */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+                         complete */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     _bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     if (_bQuestState == 1) {
       return 0;
@@ -404,7 +404,7 @@ BOOL __fastcall CheckWorldstoneChamber(::SGAMEDATA * pGame, ::UNIT * pUnit, void
     }
 
     D2UnitDataPlayerStrc* pPlayerData2 = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pPlayerQuestRecord = pPlayerData2->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pPlayerQuestRecord = pPlayerData2->pQuestRecord[pGame->bDifficultyLevel];
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — re-check in Worldstone
                          Chamber (lvl 0x84) before crediting */ if (eLevelId != LEVEL_TheWorldstoneChamber) {
@@ -464,7 +464,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotComplete);
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SendCompletionNotification);
         if (bPlayerNotYetComplete) {
-          nBaseGold = (uint32_t)pQuestData->pGame->nDifficulty * 6000;
+          nBaseGold = (uint32_t)pQuestData->pGame->bDifficultyLevel * 6000;
           int nMinGold = nBaseGold + 0x5dc;
           nGoldCap = nBaseGold + 3000;
           if (nGoldCap >= 0xffff) {
@@ -658,7 +658,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
     bool bQuestCompleted;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — only set Step0x10 once
                          quest complete */ _bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (!_bQuestCompleted) {
@@ -677,7 +677,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     bool bQuestState;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — if done, jump to set
                          Step0x10 + status 5 */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     /* GetQuestState(QUEST_EveOfDestruction, 0xf=FinishedInPreviousGame) — also
@@ -710,7 +710,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 
     /* SetQuestState(QUEST_EveOfDestruction, 0xa=Step0x10) — final "left act V"
                          bit for already-completed loader */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x10);
-    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x2fe), 5, (uint32_t)pQuestData->pGame->nDifficulty);
+    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x2fe), 5, (uint32_t)pQuestData->pGame->bDifficultyLevel);
 }
 
 // A5Q6 Eve of Destruction — quest INIT (nInitNo=4). Allocates the 0xa8-byte A5Q6 quest-specific struct, wires up the state-handler vtable (slots: 0=Callback_00 gossip, 2=Callback_02 tentacle, 3=Callback_03 accept, 8=Callback_08 Baal death, 0xa=Callback_10 leave, 0xb=Callback_11 dialog, 0xd=Callback_13 load, 0xe=Callback_14), sets the act-V NPC gossip table (monstats 0x1ff/0x208/0x201/0x203/0x200), nQuestIdReal=QUEST_EveOfDestruction, pActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_PrisonOfIce. Zeroes the struct + GUID list.
@@ -828,7 +828,7 @@ BOOL __fastcall OperateFuncTyraelPortalToEnd(D2ObjectOperateFnArg * pOperation) 
 
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       SCLIENT* pClient;

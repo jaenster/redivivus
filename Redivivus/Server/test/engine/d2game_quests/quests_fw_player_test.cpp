@@ -534,7 +534,7 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
 
     // Tyrael in an expansion game: Able to go to Act V, then 0x28, 0x5D {0x17, flags 2} and
     // CanGoToAct(5). It introduces Act II's npcs (ACT_II, @0054686c, docs/quests.md O52).
-    REQUIRE(pGame->bExpansion);
+    REQUIRE(pGame->fExpansion);
     UNIT * pTyrael = MonsterNear(tPlayer, MONSTERCLASS_TYRAELACT4, -3, 3);
     REQUIRE(pTyrael != nullptr);
     pData->bBusy = 0;

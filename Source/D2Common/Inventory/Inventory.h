@@ -202,7 +202,7 @@ namespace D2Common::INVENTORY::Inventory {
 // Function declarations
 // @sourcefile .\INVENTORY\Inventory.cpp
 struct D2InventoryStrc * __stdcall CreatePlayerInventory(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit);
-// Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on nSignatureMagic == 0x1020304.
+// Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on dwDebugMagicTag == 0x1020304.
 // @sourcefile .\INVENTORY\Inventory.cpp
 void __stdcall FreeInventory(struct D2InventoryStrc * pInventory);
 BOOL __stdcall CheckDoItemBelongToInventory(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);

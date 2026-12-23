@@ -195,7 +195,7 @@ namespace D2Game::PLAYER::PlayerPets {
 // 1.14d mac: 0028529d
 int32_t __fastcall GetHirelingNamesAndSize(::SGAMEDATA * pGame, int32_t nNcpClassId, int * pNameFirst, int * pNameLast, int * pClassId) {
     int32_t nCount;
-    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNcpClassId, 0, nullptr);
+    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->fExpansion, nNcpClassId, 0, nullptr);
     if (!pHirelingTxt) {
       *pNameFirst = 0;
       *pNameLast = 0;
@@ -374,8 +374,8 @@ static inline uint8_t GetItemStorePage(::UNIT * pItem) {
     int nItemId;
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwItemCode, &nItemId);
     uint32_t dwTargetItemCode = dwItemCode;
-    if (pGame->nDifficulty > 0 && nPlayerLevel > 25) {
-      if (pGame->nDifficulty == 1) {
+    if (pGame->bDifficultyLevel > 0 && nPlayerLevel > 25) {
+      if (pGame->bDifficultyLevel == 1) {
         const uint32_t nChance = D2Common::Seed::RandomRandomNumberSelector(sunitproxy::GetNpcControl(pGame), 100000);
         if (nChance < 64 * nItemLevel + 4000 && pItemsTxt->dwUberCode && pItemsTxt->dwUberCode != 0x20202020) {
           D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pItemsTxt->dwUberCode, &nItemId);
@@ -386,7 +386,7 @@ static inline uint8_t GetItemStorePage(::UNIT * pItem) {
         }
       } else {
         const uint32_t nChance = D2Common::Seed::RandomRandomNumberSelector(sunitproxy::GetNpcControl(pGame), 100000);
-        if (pGame->bExpansion && nChance < 16 * nItemLevel + 1000 && pItemsTxt->dwUltraCode && pItemsTxt->dwUltraCode != 0x20202020) {
+        if (pGame->fExpansion && nChance < 16 * nItemLevel + 1000 && pItemsTxt->dwUltraCode && pItemsTxt->dwUltraCode != 0x20202020) {
           D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pItemsTxt->dwUltraCode, &nItemId);
           dwTargetItemCode = pItemsTxt->dwUltraCode;
         } else if (nChance < 128 * nItemLevel + 5000 && pItemsTxt->dwUberCode != 0x20202020 && pItemsTxt->dwUberCode) {
@@ -565,7 +565,7 @@ int32_t __fastcall GetActCappedLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_
     int nNpcIndex;
     int32_t nEffectiveLevel;
     D2_UNINIT(nEffectiveLevel, nLevel);
-    if (pGame->nDifficulty) {
+    if (pGame->bDifficultyLevel) {
       return nEffectiveLevel;
     }
 
@@ -833,7 +833,7 @@ bool __fastcall CheckNpcCanSellItem(::SGAMEDATA * pGame, ::UNIT * pNpcUnit, ::UN
     }
 
     uint32_t nItemCode = D2Common::ITEMS::Items::GetItemsTxtCode(pUnit);
-    if (pGame->nDifficulty > 0 && (nItemCode == 0x20347068 || nItemCode == 0x20357068 || nItemCode == 0x2034706d || nItemCode == 0x2035706d)) {
+    if (pGame->bDifficultyLevel > 0 && (nItemCode == 0x20347068 || nItemCode == 0x20357068 || nItemCode == 0x2034706d || nItemCode == 0x2035706d)) {
       return true;
     }
 
@@ -981,9 +981,9 @@ void __fastcall ProcessMercHire(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pN
     }
 
     D2HirelingHireData sMercHireData;
-    const int32_t nMercAct = D2Common::Merc::GetMercAct(pGame->bExpansion, 0, pHireSlot->nNameStringId);
-    const uint32_t nDifficulty = pGame->nDifficulty;
-    if (!D2Common::Merc::RollMercStats(pGame->bExpansion, pUnit, pHireSlot->nSeed, nMercAct, nDifficulty, &sMercHireData)) {
+    const int32_t nMercAct = D2Common::Merc::GetMercAct(pGame->fExpansion, 0, pHireSlot->nNameStringId);
+    const uint32_t nDifficulty = pGame->bDifficultyLevel;
+    if (!D2Common::Merc::RollMercStats(pGame->fExpansion, pUnit, pHireSlot->nSeed, nMercAct, nDifficulty, &sMercHireData)) {
       return;
     }
 
@@ -1069,7 +1069,7 @@ BOOL __fastcall RefreshHirelingItemStats(::UNIT * pHireling) {
     D2MercForHire sHireInfo;
     int nSellerNpcIdx;
     ::UNIT* pUnitSave = pUnit;
-    uint32_t nMercAct = D2Common::Merc::GetMercAct(pGame->bExpansion, 0, nMercNameId);
+    uint32_t nMercAct = D2Common::Merc::GetMercAct(pGame->fExpansion, 0, nMercNameId);
     uint32_t nMercActBase = (uint32_t)pUnit->nAct;
     SCLIENT* pClient = SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x735);
     uint32_t nPlayerAct = nMercActBase;
@@ -1080,14 +1080,14 @@ BOOL __fastcall RefreshHirelingItemStats(::UNIT * pHireling) {
       nPlayerAct = (uint32_t)byClientAct;
     }
 
-    int nVersion = pGame->bExpansion;
+    int nVersion = pGame->fExpansion;
     if (!(nVersion || (int)nMercAct >= 0 && nPlayerAct == nMercAct)) {
       return nullptr;
     }
     if (nNameIdOverride != 0xffff) {
       pHireStats = D2Common::DATATBLS::MonsterTbls::GetHirelingText(nVersion, (uint32_t)nNameIdOverride, 1);
     } else {
-      pHireStats = D2Common::DATATBLS::MonsterTbls::GetHirelingDataTable(nVersion, nMercAct, (uint32_t)pGame->nDifficulty, nullptr);
+      pHireStats = D2Common::DATATBLS::MonsterTbls::GetHirelingDataTable(nVersion, nMercAct, (uint32_t)pGame->bDifficultyLevel, nullptr);
     }
     if (!pHireStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x744);
@@ -1236,7 +1236,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
         nNpcClassId = UnitGetClass(pNpc);
       }
 
-      uint32_t nDifficulty = pGame->nDifficulty;
+      uint32_t nDifficulty = pGame->bDifficultyLevel;
       D2BitBufferStrc* pQuestFlags = D2Common::Units::UnitGetPlayerInfo(pPlayer)->pQuestRecord[nDifficulty];
       int32_t nCost = D2Common::ITEMS::Items::CalcTransactionCostThunk(pPlayer, pStoreItem, nDifficulty, pQuestFlags, nNpcClassId, nTransactionType);
       int32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0);
@@ -1284,7 +1284,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
       if (bStackBuy && D2Common::ITEMS::Items::GetTxtItemTypesAutostack(pStoreItem)) {
         const int32_t nStoreQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pStoreItem, STATS_QUANTITY, 0);
         D2Common::Stats::StatsEx::SetUnitStat(pStoreItem, STATS_QUANTITY, 1, 0);
-        nCost = D2Common::ITEMS::Items::CalcTransactionCostThunk(pPlayer, pStoreItem, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : UnitGetClass(pNpc), 0);
+        nCost = D2Common::ITEMS::Items::CalcTransactionCostThunk(pPlayer, pStoreItem, pGame->bDifficultyLevel, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : UnitGetClass(pNpc), 0);
         D2Common::Stats::StatsEx::SetUnitStat(pStoreItem, STATS_QUANTITY, nStoreQuantity, 0);
         const int32_t nAffordable = (uint32_t)(nGold + nBankGold) / (uint32_t)nCost;
         int nStackSpace;
@@ -1464,7 +1464,7 @@ int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpc
 
     if (nRepairFlags & 0x80000000) {
       // codegen-chosen: the difficulty as an int and the vendor class in a local, as the original reads them.
-      const int32_t nDifficulty = pGame->nDifficulty;
+      const int32_t nDifficulty = pGame->bDifficultyLevel;
       D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[nDifficulty];
       const int32_t nVendorId = UnitGetClass(pNpcUnit);
       const int32_t nRepairCost = D2Common::ITEMS::Items::CalcRepairAllCost(pGame, pUnit, nVendorId, nDifficulty, pQuestRecord, nullptr);
@@ -1479,7 +1479,7 @@ int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpc
       }
 
       const uint32_t nNpcClassId = UnitGetClass(pNpcUnit);
-      D2Common::ITEMS::Items::CalcRepairAllCost(pGame, pUnit, nNpcClassId, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), (pfnItemTransactionCb)RepairAllItemCallback);
+      D2Common::ITEMS::Items::CalcRepairAllCost(pGame, pUnit, nNpcClassId, pGame->bDifficultyLevel, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), (pfnItemTransactionCb)RepairAllItemCallback);
       GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9e8), 0x2a, 2, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 1);
       return 0;
     }
@@ -1517,7 +1517,7 @@ NotRepairable:
     }
 
     const int32_t nVendorClassId = UnitGetClass(pNpcUnit);
-    const int32_t nCost = D2Common::ITEMS::Items::CalcTransactionCostThunk(pUnit, pItem, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), nVendorClassId, 3);
+    const int32_t nCost = D2Common::ITEMS::Items::CalcTransactionCostThunk(pUnit, pItem, pGame->bDifficultyLevel, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), nVendorClassId, 3);
     if (!CheckIfPlayerCanAffordCost(pGame, pUnit, nCost)) {
       const int32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
       if (nMaxDurability > nDurability) {
@@ -1630,7 +1630,7 @@ void __fastcall CheckCanIdentify(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nIte
 static uint32_t __stdcall sRepairAndRecharge(::SGAMEDATA * pGame, uint32_t nItemClassId, int32_t nUberChanceMult, int32_t nUltraChanceMult, int32_t nPlayerLevel) {
     uint32_t nUltraClassId;
     uint32_t nUberClassId;
-    if (!pGame->bExpansion) {
+    if (!pGame->fExpansion) {
       return nItemClassId;
     }
 
@@ -1695,7 +1695,7 @@ void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, ::UNIT * pUni
       return;
     }
 
-    D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
+    D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->bDifficultyLevel);
     if (!pDifficultyTxt) {
       return;
     }
@@ -1728,7 +1728,7 @@ void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, ::UNIT * pUni
 
       uint32_t nTableIdx = D2_SeedRollLimited(pSeed, pGambleTable->anLevelLimit[nItemLevel]);
       uint32_t nItemClassId = pGambleTable->pTable[nTableIdx];
-      if (!pGame->bExpansion) {
+      if (!pGame->fExpansion) {
         D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
         if (!pItemsTxt) {
           return;
@@ -2076,8 +2076,8 @@ void __fastcall HandleResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 void __fastcall CloseNpcInteraction(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pNpc) {
     SUnit::ClearInteractInfo(pUnit);
     D2MonsterAiStrc* pAi;
-    if (pNpc && UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.pUnitDataMonster) {
-      pAi = pNpc->uTypeData.pUnitDataMonster->pMonsterAi;
+    if (pNpc && UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.ptMonsterInfo) {
+      pAi = pNpc->uTypeData.ptMonsterInfo->pMonsterAi;
     } else {
       pAi = nullptr;
     }
@@ -2100,16 +2100,16 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, ::UNIT * pPlayer, int32_t n
       return;
     }
 
-    if (pGame->bExpansion && PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, EPETTYPE_HIREABLE, 1)) {
+    if (pGame->fExpansion && PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, EPETTYPE_HIREABLE, 1)) {
       ResetNpcHireListIfEmpty(pGame, nNpcClassId, pNpcData);
       return;
     }
 
-    if (!pGame->bExpansion && PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, EPETTYPE_HIREABLE, 0)) {
+    if (!pGame->fExpansion && PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, EPETTYPE_HIREABLE, 0)) {
       return;
     }
 
-    D2HirelingTxt* pHireStats = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNpcClassId, pGame->nDifficulty, nullptr);
+    D2HirelingTxt* pHireStats = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->fExpansion, nNpcClassId, pGame->bDifficultyLevel, nullptr);
     if (!pHireStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa2);
       exit(-1);
@@ -2270,7 +2270,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
             return SERVERSTATUS_BAD_PARAMS;
           }
 
-          int32_t nSellPrice = D2Common::ITEMS::Items::CalcTransactionCostThunk(pPlayer, pItem, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : UnitGetClass(pNpc), 1);
+          int32_t nSellPrice = D2Common::ITEMS::Items::CalcTransactionCostThunk(pPlayer, pItem, pGame->bDifficultyLevel, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : UnitGetClass(pNpc), 1);
           BOOL bResellable = 1;
           if (D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_LOW) {
             D2LowQualityItemsTxt* pLowQualityTxt = D2Common::DATATBLS::ItemTbls::LowQualityItemsGetLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pItem));
@@ -2337,7 +2337,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
                     D2Common::Stats::StatsEx::SetUnitStat(pResaleItem, STATS_DURABILITY, nMaxDurability, 0);
                     const int32_t nMaxStack = D2Common::ITEMS::Items::GetMaxStack(pResaleItem);
                     D2Common::Stats::StatsEx::SetUnitStat(pResaleItem, STATS_QUANTITY, nMaxStack, 0);
-                    const int32_t nResalePrice = D2Common::ITEMS::Items::CalcTransactionCostThunk(pPlayer, pResaleItem, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : UnitGetClass(pNpc), 1);
+                    const int32_t nResalePrice = D2Common::ITEMS::Items::CalcTransactionCostThunk(pPlayer, pResaleItem, pGame->bDifficultyLevel, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : UnitGetClass(pNpc), 1);
                     if (nSellPrice > nResalePrice) {
                       nSellPrice = nResalePrice;
                     }
@@ -2351,7 +2351,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
                 D2Common::Stats::StatsEx::SetUnitStat(pResaleItem, STATS_DURABILITY, nMaxDurability, 0);
                 const int32_t nMaxStack = D2Common::ITEMS::Items::GetMaxStack(pResaleItem);
                 D2Common::Stats::StatsEx::SetUnitStat(pResaleItem, STATS_QUANTITY, nMaxStack, 0);
-                const int32_t nResalePrice = D2Common::ITEMS::Items::CalcTransactionCostThunk(pPlayer, pResaleItem, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : UnitGetClass(pNpc), 1);
+                const int32_t nResalePrice = D2Common::ITEMS::Items::CalcTransactionCostThunk(pPlayer, pResaleItem, pGame->bDifficultyLevel, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : UnitGetClass(pNpc), 1);
                 if (nSellPrice > nResalePrice) {
                   nSellPrice = nResalePrice;
                 }
@@ -2514,12 +2514,12 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
       return 0;
     }
 
-    if (UnitGetType(pNpc) != UNIT_MONSTER || !pNpc->uTypeData.pUnitDataMonster || !pNpc->uTypeData.pUnitDataMonster->pMonsterAi) {
+    if (UnitGetType(pNpc) != UNIT_MONSTER || !pNpc->uTypeData.ptMonsterInfo || !pNpc->uTypeData.ptMonsterInfo->pMonsterAi) {
       return 0;
     }
 
     BOOL bSingleInteract = FALSE;
-    if (D2Game::Monster::MonsterAI::CountMonstersByAi(pNpc->uTypeData.pUnitDataMonster->pMonsterAi) == 1) {
+    if (D2Game::Monster::MonsterAI::CountMonstersByAi(pNpc->uTypeData.ptMonsterInfo->pMonsterAi) == 1) {
       bSingleInteract = TRUE;
     }
 
@@ -2657,7 +2657,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
       return 0;
     } else if (nNpcClassId == 0x94) {
       /* Akara resets skills and stats */
-      if (pGame->nDifficulty == 2
+      if (pGame->bDifficultyLevel == 2
           && D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_DenOfEvil, QUESTSTATE_Completed) == 1
           && !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_Respec, QUESTSTATE_RewardAwaits)
           && !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_Respec, QUESTSTATE_Completed)) {
@@ -2858,7 +2858,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
       return 0;
     } else if (nNpcClassId == 0x16f) {
       /* Tyrael, act 4 to act 5 */
-      if (pQState || !pGame->bExpansion || !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TerrorsEnd, QUESTSTATE_Completed)) {
+      if (pQState || !pGame->fExpansion || !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TerrorsEnd, QUESTSTATE_Completed)) {
         return 0;
       }
 

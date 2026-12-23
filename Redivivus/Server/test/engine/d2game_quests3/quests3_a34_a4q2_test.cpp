@@ -76,7 +76,7 @@ TEST_CASE("quests: A4Q2 the fortress gate grants Act V once Diablo is dead and s
     // EnableHarrogathWaypoint
     int16_t nWaypoint = 0;
     REQUIRE(D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_Harrogath, &nWaypoint));
-    D2WaypointStrc * pWaypoint = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pWaypoint[pGame->nDifficulty];
+    D2WaypointStrc * pWaypoint = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pWaypoint[pGame->bDifficultyLevel];
     CHECK(D2Common::Waypoints::CheckWaypoint(pWaypoint, (uint16_t)nWaypoint) != 0);
     D2Game::GAME::Clients::SetConnectionState(tPlayer.pClient, 4);
 }

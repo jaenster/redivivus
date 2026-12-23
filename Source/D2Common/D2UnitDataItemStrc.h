@@ -24,7 +24,7 @@ typedef uint8_t eD2InventoryGridType;
 #ifndef D2_DEFINED_D2ItemInventoryNodeStrc
 #define D2_DEFINED_D2ItemInventoryNodeStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemInventoryNodeStrc {
-    /* 0x00 */ struct D2InventoryStrc * pInventory; // Socketed items inventory
+    /* 0x00 */ struct D2InventoryStrc * hContainer; // Socketed items inventory
     /* 0x04 */ struct UNIT * pPrevItem; // Previous item in linked list
     /* 0x08 */ struct UNIT * pNextItem; // Next item in linked list
     /* 0x0C */ eD2InventoryGrid eInventoryGrid; // Grid type

@@ -248,11 +248,11 @@ BOOL __fastcall RemoveItemFromInventory(UNIT * pItem) {
         return 0;
       }
 
-      D2InventoryStrc* pInventory = pItemNode->pInventory;
+      D2InventoryStrc* pInventory = pItemNode->hContainer;
       if (!pInventory) {
         return 0;
       }
-      if (pInventory->nSignatureMagic != 0x1020304) {
+      if (pInventory->dwDebugMagicTag != 0x1020304) {
         return 0;
       }
       if ((char)pItemNode->eInventoryGrid > 0) {
@@ -268,7 +268,7 @@ BOOL __fastcall RemoveItemFromInventory(UNIT * pItem) {
         pInventory->nItemCount--;
       }
 
-      pItemNode->pInventory = nullptr;
+      pItemNode->hContainer = nullptr;
       pItemNode->eInventoryGrid = INVENTORY_GRID_BODYLOC;
       pItemNode->eInventoryGridType = INVENTORY_GRID_TYPE_NONE;
       ITEMS::Items::SetItemDataPlayerGUID(pItem, -1);
@@ -299,7 +299,7 @@ D2InventoryStrc * __stdcall CreatePlayerInventory(D2PoolManagerStrc * pMemory, U
     }
 
     memset(pInventoryStrc, 0, sizeof(D2InventoryStrc));
-    pInventoryStrc->nSignatureMagic = 0x1020304;
+    pInventoryStrc->dwDebugMagicTag = 0x1020304;
     pInventoryStrc->pMemory = pMemory;
     pInventoryStrc->pOwner = pUnit;
     if (pUnit) {
@@ -310,13 +310,13 @@ D2InventoryStrc * __stdcall CreatePlayerInventory(D2PoolManagerStrc * pMemory, U
     return pInventoryStrc;
 }
 
-// Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on nSignatureMagic == 0x1020304.
+// Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on dwDebugMagicTag == 0x1020304.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00167412
 void __stdcall FreeInventory(D2InventoryStrc * pInventory) {
     D2CorpseStrc* pNextCorpse;
     D2InventoryToBeUpdatedStrc* pNextUpdate;
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304)) {
       return;
     }
     if (pInventory->pCursorItem) {
@@ -379,7 +379,7 @@ BOOL __stdcall CheckDoItemBelongToInventory(D2InventoryStrc * pInventory, UNIT *
       return 0;
     }
 
-    return (uint32_t)(ppInventory->pInventory == pInventory);
+    return (uint32_t)(ppInventory->hContainer == pInventory);
 }
 
 // 1.14d mac: 001675c1
@@ -480,7 +480,7 @@ static void sAppendItemToList(D2InventoryStrc * pInventoryStrc, UNIT * pItem) {
 
     pInvNode->pPrevItem = pInventoryStrc->pLastItem;
     pInventoryStrc->pLastItem = pItem;
-    pInvNode->pInventory = pInventoryStrc;
+    pInvNode->hContainer = pInventoryStrc;
 }
 
 static void __stdcall sInsertItemInPageList(D2InventoryStrc * pInventory, UNIT * pItem, D2InventoryGridInfoStrc * pGridInfo) {
@@ -494,7 +494,7 @@ static void __stdcall sInsertItemInPageList(D2InventoryStrc * pInventory, UNIT *
     }
 
     D2ItemInventoryNodeStrc* pNode = &pItemData->sInvNode;
-    if (!pNode || pNode->pInventory != pInventory) {
+    if (!pNode || pNode->hContainer != pInventory) {
       return;
     }
 
@@ -521,7 +521,7 @@ static void __stdcall sInsertItemInPageList(D2InventoryStrc * pInventory, UNIT *
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00167cb1
 static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, UNIT * pUnit, int32_t nX, int32_t nY, int32_t nInventoryGrid, int32_t nInventoryPage) {
-    if (!pInventory || pInventory->nSignatureMagic != 0x1020304) {
+    if (!pInventory || pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
 
@@ -618,7 +618,7 @@ BOOL __stdcall PutItemInInventory(D2InventoryStrc * pInventory, UNIT * pUnit, ui
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
 
@@ -656,7 +656,7 @@ UNIT * __stdcall GetFirstItem(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -667,7 +667,7 @@ UNIT * __stdcall GetLastItem(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -877,7 +877,7 @@ int __stdcall FindItemGridPosition(D2InventoryStrc * pInventory, UNIT * pUnit, i
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
 
@@ -942,7 +942,7 @@ BOOL __stdcall CheckGridCollisions(D2InventoryStrc * pInventory, UNIT * pUnit, i
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
     if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
@@ -1005,7 +1005,7 @@ BOOL __stdcall CheckGridOccupancy(D2InventoryStrc * pInventory, UNIT * pUnit, in
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
     if (!pUnit || UnitGetType(pUnit) != UNIT_ITEM) {
@@ -1093,7 +1093,7 @@ UNIT * __stdcall GetUnitAndXAndY(D2InventoryStrc * pInventory, int32_t nGridX, i
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -1134,7 +1134,7 @@ UNIT * __stdcall INVENTORYGetBodyItemByLocation(D2InventoryStrc * pInventory, in
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -1166,7 +1166,7 @@ BOOL __stdcall HasEquippedWeaponClass(D2InventoryStrc * pInventory, int32_t Conf
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       pItem = 0;
     } else {
       pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
@@ -1180,7 +1180,7 @@ BOOL __stdcall HasEquippedWeaponClass(D2InventoryStrc * pInventory, int32_t Conf
     if (ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem) && ITEMS::Items::HasWeaponClass(pItem, ConfirmWClass)) {
       return 1;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       pItem = 0;
     } else {
       pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
@@ -1205,7 +1205,7 @@ UNIT * __stdcall GetEquipedWeapon(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
     if (pInventory->dwPrimaryWeaponGUID == -1) {
@@ -1220,7 +1220,7 @@ UNIT * __stdcall GetEquipedWeapon(D2InventoryStrc * pInventory) {
       }
     }
 
-    if (pInventory->nSignatureMagic == 0x1020304) {
+    if (pInventory->dwDebugMagicTag == 0x1020304) {
       pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (pGridInfo) {
         pUnit = pGridInfo->pGridCells[4];
@@ -1238,7 +1238,7 @@ UNIT * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
     if (pInventory->dwPrimaryWeaponGUID == -1) {
@@ -1276,7 +1276,7 @@ UNIT * __stdcall FindWornItemByType(D2InventoryStrc * pInventory, uint32_t nItem
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -1309,7 +1309,7 @@ UNIT * __stdcall FindWornItemByType(D2InventoryStrc * pInventory, uint32_t nItem
 
 // 1.14d mac: 00168810
 uint32_t __stdcall IsItemLocationValid(D2InventoryStrc * pInventory, UNIT * pItem) {
-    if (pInventory && pInventory->nSignatureMagic == 0x1020304 && pItem && UnitGetType(pItem) == UNIT_ITEM) {
+    if (pInventory && pInventory->dwDebugMagicTag == 0x1020304 && pItem && UnitGetType(pItem) == UNIT_ITEM) {
       uint32_t nXPos;
       nXPos = Units::GetXPosFromDynamicPathUnit(pItem);
       return (int)nXPos >= 11 ? 0 : nXPos;
@@ -1320,7 +1320,7 @@ uint32_t __stdcall IsItemLocationValid(D2InventoryStrc * pInventory, UNIT * pIte
 
 // 1.14d mac: 00168842
 int32_t __stdcall GetItemXPosition(D2InventoryStrc * pInventory, UNIT * pUnit) {
-    if (pInventory && pInventory->nSignatureMagic == 0x1020304 && pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
+    if (pInventory && pInventory->dwDebugMagicTag == 0x1020304 && pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       int32_t nXPos;
       nXPos = Units::GetXPosFromDynamicPathUnit(pUnit);
       return nXPos;
@@ -1332,7 +1332,7 @@ int32_t __stdcall GetItemXPosition(D2InventoryStrc * pInventory, UNIT * pUnit) {
 // 1.14d mac: 0016886a
 void __stdcall SetCursorItem(D2InventoryStrc * pInventory, UNIT * pItem) {
     D2ItemInventoryNodeStrc* ppInventory;
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304)) {
       return;
     }
     if (!pItem) {
@@ -1344,7 +1344,7 @@ void __stdcall SetCursorItem(D2InventoryStrc * pInventory, UNIT * pItem) {
       }
     } else if (UnitGetType(pItem) == UNIT_ITEM && pItem->uTypeData.pUnitDataItem && (ppInventory = &pItem->uTypeData.pUnitDataItem->sInvNode , ppInventory != 0)) {
       pInventory->pCursorItem = pItem;
-      ppInventory->pInventory = pInventory;
+      ppInventory->hContainer = pInventory;
     }
 }
 
@@ -1354,7 +1354,7 @@ UNIT * __stdcall INVENTORYGetHandItem(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -1368,7 +1368,7 @@ UNIT * __stdcall FindBackpackItemForStack(D2InventoryStrc * pInventory, UNIT * p
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -1437,7 +1437,7 @@ UNIT * __stdcall FindEquippedItemForStack(D2InventoryStrc * pInventory, UNIT * p
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -1499,7 +1499,7 @@ UNIT * __stdcall FindMatchingScrollBook(D2InventoryStrc * pInventory, UNIT * pSc
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -1564,7 +1564,7 @@ UNIT * __stdcall FindMatchingScrollBook(D2InventoryStrc * pInventory, UNIT * pSc
 
 // 1.14d mac: 00168c91
 static BOOL sPlaceItemInBeltSlot(int * pnBeltType, D2InventoryStrc * pInventory, uint32_t nBeltSlot) {
-    if (pnBeltType && pInventory && pInventory->nSignatureMagic == 4 && nBeltSlot <= 0xf) {
+    if (pnBeltType && pInventory && pInventory->dwDebugMagicTag == 4 && nBeltSlot <= 0xf) {
       BOOL nGridResult;
       nGridResult = sPlaceItemInGrid((D2InventoryStrc*)pnBeltType, (UNIT*)pInventory, nBeltSlot, 0, 1, 0);
       return nGridResult;
@@ -1590,7 +1590,7 @@ BOOL __stdcall CanPlaceItemInBelt(D2InventoryStrc * pInventory, UNIT * pUnit, ui
     ITEMS::Items::GetItemsTxtWidthAndHeight(pUnit, (char*)&pUnitSlot, &byItemHeight, ".\\INVENTORY\\Inventory.cpp", 0xaab);
     if ((uint8_t)pUnitSlot == '\x01' && byItemHeight == '\x01') {
       BOOL bPlaceResult;
-      bPlaceResult = sPlaceItemInBeltSlot(&pInventory->nSignatureMagic, (D2InventoryStrc*)pUnit, nBeltSlot);
+      bPlaceResult = sPlaceItemInBeltSlot(&pInventory->dwDebugMagicTag, (D2InventoryStrc*)pUnit, nBeltSlot);
       return bPlaceResult;
     }
 
@@ -1612,7 +1612,7 @@ BOOL __stdcall CanAutoBeltItem(D2InventoryStrc * pInventory, UNIT * pItem) {
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
     if ((pItem ? UnitGetType(pItem) : NUM_UNITTYPE) != UNIT_ITEM) {
@@ -1662,7 +1662,7 @@ BOOL __stdcall FindBeltSlotForPotion(D2InventoryStrc * pInventory, UNIT * pUnit,
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304 || (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_ITEM) {
+    if (pInventory->dwDebugMagicTag != 0x1020304 || (pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0;
     }
     if (!ITEMS::Items::GetTxtItemTypesBeltable(pUnit)) {
@@ -1730,7 +1730,7 @@ int __stdcall PlacePotionInBelt(D2InventoryStrc * pInventory, UNIT * pUnit) {
 
 // 1.14d mac: 00168f3e
 UNIT * __stdcall GetItemInBeltSlot(D2InventoryStrc * pInventory, uint32_t nBeltSlot) {
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304)) {
       return nullptr;
     }
 
@@ -1750,7 +1750,7 @@ BOOL __stdcall CheckBeltSlotAndGetItem(D2InventoryStrc * pInventory, UNIT * pIte
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
 
@@ -1799,7 +1799,7 @@ BOOL __stdcall GetEquippedShield(D2InventoryStrc * pInventory, UNIT * * ppUnit) 
     if (ppUnit) {
       *ppUnit = 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       pUnit = 0;
     } else {
       pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
@@ -1817,7 +1817,7 @@ BOOL __stdcall GetEquippedShield(D2InventoryStrc * pInventory, UNIT * * ppUnit) 
         goto return_shield;
       }
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       pUnit = 0;
     } else {
       pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
@@ -1857,7 +1857,7 @@ BOOL __stdcall GetEquippedWeaponInfo(D2InventoryStrc * pInventory, UNIT * * ppUn
 
     *bResult = 0;
     UNIT* pEquippedWeapon = GetEquipedWeapon(pInventory);
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       pItem = 0;
     } else {
       pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
@@ -1881,7 +1881,7 @@ BOOL __stdcall GetEquippedWeaponInfo(D2InventoryStrc * pInventory, UNIT * * ppUn
         return 1;
       }
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       pItem = 0;
     } else {
       pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
@@ -1911,7 +1911,7 @@ BOOL __stdcall GetEquippedWeaponInfo(D2InventoryStrc * pInventory, UNIT * * ppUn
 }
 
 BOOL __stdcall CheckHasArmorEquipped(D2InventoryStrc * pInventory) {
-    if (pInventory && pInventory->nSignatureMagic == 0x1020304) {
+    if (pInventory && pInventory->dwDebugMagicTag == 0x1020304) {
       D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (pGridInfo) {
         UNIT* pArmor = pGridInfo->pGridCells[3];
@@ -1930,7 +1930,7 @@ uint32_t __stdcall CanMoveEquippedToPage(D2InventoryStrc * pInventory, UNIT * pP
     UNIT* pItem;
     int nX;
     int nY;
-    if (!pInventory || pInventory->nSignatureMagic != 0x1020304 || nBodyLoc > 0xc) {
+    if (!pInventory || pInventory->dwDebugMagicTag != 0x1020304 || nBodyLoc > 0xc) {
       return 0;
     }
 
@@ -1947,7 +1947,7 @@ uint32_t __stdcall CanMoveEquippedToPage(D2InventoryStrc * pInventory, UNIT * pP
 
 // 1.14d mac: 0016924f
 void __stdcall RemoveAllItems(D2InventoryStrc * pInventory) {
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304)) {
       return;
     }
 
@@ -1963,7 +1963,7 @@ D2InventoryToBeUpdatedStrc * __stdcall GetUpdates(D2InventoryStrc * pInventory) 
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -1973,7 +1973,7 @@ D2InventoryToBeUpdatedStrc * __stdcall GetUpdates(D2InventoryStrc * pInventory) 
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00169293
 void __stdcall FreeUpdatesFromInventory(D2InventoryStrc * pInventory) {
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304)) {
       return;
     }
 
@@ -1991,7 +1991,7 @@ void __stdcall FreeUpdatesFromInventory(D2InventoryStrc * pInventory) {
 
 BOOL __stdcall IsInToBeUpdatedList(D2InventoryStrc * pInventory, int32_t nUnitGuid) {
     D2InventoryToBeUpdatedStrc* pUpdateEntry;
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304)) {
       return 0;
     }
 
@@ -2007,7 +2007,7 @@ BOOL __stdcall IsInToBeUpdatedList(D2InventoryStrc * pInventory, int32_t nUnitGu
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00169300
 void __stdcall UpsertToUpdateList(D2InventoryStrc * pInventory, UNIT * pItem) {
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304 && pItem && UnitGetType(pItem) == UNIT_ITEM)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304 && pItem && UnitGetType(pItem) == UNIT_ITEM)) {
       return;
     }
 
@@ -2057,7 +2057,7 @@ int32_t __stdcall ItemItemsInItem(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
 
@@ -2072,7 +2072,7 @@ UNIT * __stdcall FindItemByType(D2InventoryStrc * pInventory, int nItemType, UNI
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -2154,7 +2154,7 @@ UNIT * __stdcall GetEquippedItemByType(D2InventoryStrc * pInventory, eD2ItemType
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -2230,7 +2230,7 @@ UNIT * __stdcall FindItemByCodeInMain(D2InventoryStrc * pInventory, uint32_t nIt
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -2322,7 +2322,7 @@ UNIT * __stdcall FindItemByCodeInStash(D2InventoryStrc * pInventory, uint32_t nI
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -2418,7 +2418,7 @@ int32_t __stdcall CountEquippedSetItems(D2InventoryStrc * pInventory, int32_t nI
 
     int nCount;
     nCount = 0;
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nCount;
     }
 
@@ -2472,7 +2472,7 @@ int32_t __stdcall CountEquippedSetItems(D2InventoryStrc * pInventory, int32_t nI
 }
 
 void __fastcall SetOrClearCursorItem(D2InventoryStrc * pInventory, UNIT * pUnit, BOOL bSet) {
-    if (pInventory && pInventory->nSignatureMagic == 0x1020304 && pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
+    if (pInventory && pInventory->dwDebugMagicTag == 0x1020304 && pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       int32_t nUnitGUID = GetGUIDInline(pUnit);
       if (bSet) {
         pInventory->dwPrimaryWeaponGUID = nUnitGUID;
@@ -2529,7 +2529,7 @@ void __stdcall SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, UNIT * p
       return;
     }
 
-    if (pInventory->nSignatureMagic == 0x1020304 && UnitGetType(pUnit) == UNIT_ITEM && pInventory->dwPrimaryWeaponGUID == GetGUIDInline(pUnit)) {
+    if (pInventory->dwDebugMagicTag == 0x1020304 && UnitGetType(pUnit) == UNIT_ITEM && pInventory->dwPrimaryWeaponGUID == GetGUIDInline(pUnit)) {
       pInventory->dwPrimaryWeaponGUID = -1;
     }
 
@@ -2548,7 +2548,7 @@ void __stdcall SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, UNIT * p
     }
 
     BOOL bIsNotBroken = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pOtherArmWeapon);
-    if (!(bIsNotBroken && pInventory->nSignatureMagic == 0x1020304 && UnitGetType(pOtherArmWeapon) == UNIT_ITEM)) {
+    if (!(bIsNotBroken && pInventory->dwDebugMagicTag == 0x1020304 && UnitGetType(pOtherArmWeapon) == UNIT_ITEM)) {
       return;
     }
 
@@ -2562,7 +2562,7 @@ int __stdcall GetWeaponHandedness(UNIT * pUnit, D2InventoryStrc * pInventory) {
     UNIT* pLeftArmItem;
     UNIT* pRightArmItem;
     if (pInventory) {
-      if (pInventory->nSignatureMagic != 0x1020304) {
+      if (pInventory->dwDebugMagicTag != 0x1020304) {
         pLeftArmItem = 0;
       } else {
         pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
@@ -2572,7 +2572,7 @@ int __stdcall GetWeaponHandedness(UNIT * pUnit, D2InventoryStrc * pInventory) {
           pLeftArmItem = pGridInfo->pGridCells[5];
         }
       }
-      if (pInventory->nSignatureMagic != 0x1020304) {
+      if (pInventory->dwDebugMagicTag != 0x1020304) {
         pRightArmItem = 0;
       } else {
         pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
@@ -2603,7 +2603,7 @@ int __stdcall GetWeaponHandedness(UNIT * pUnit, D2InventoryStrc * pInventory) {
 
 // 1.14d mac: 0016969b
 void __stdcall SetOwnerGUID(D2InventoryStrc * pInventory, int32_t nUnitGUID) {
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304)) {
       return;
     }
 
@@ -2615,7 +2615,7 @@ int32_t __stdcall GetOwnerGUID(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return -1;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return -1;
     }
 
@@ -2626,7 +2626,7 @@ int32_t __stdcall GetOwnerGUID(D2InventoryStrc * pInventory) {
 // Appends a D2CorpseStrc {eUnitType, nUnitGUID, dwFlags, pNext} to pInventory->pCorpse/pCorpseLast and counts non-player corpses. The first arg carries the 0x1020304 inventory signature.
 // 1.14d mac: 001696d1
 void __stdcall AddCorpse(D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, UNIT_TYPE eUnitType) {
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304)) {
       return;
     }
 
@@ -2657,7 +2657,7 @@ BOOL __stdcall RemoveCorpse(D2InventoryStrc * pInventory, int32_t nGUID, int32_t
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
 
@@ -2700,7 +2700,7 @@ D2CorpseStrc * __stdcall GetCorpse(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return nullptr;
     }
 
@@ -2709,7 +2709,7 @@ D2CorpseStrc * __stdcall GetCorpse(D2InventoryStrc * pInventory) {
 
 // @sourcefile .\INVENTORY\Inventory.cpp
 void __stdcall FreeNotifications(D2InventoryStrc * pInventory) {
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304)) {
       return;
     }
 
@@ -2730,7 +2730,7 @@ uint32_t __stdcall GetCorpseCount(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
 
@@ -4381,7 +4381,7 @@ UNIT * __stdcall IsItemOwnedBy(D2InventoryStrc * pInventory, UNIT * pUnit) {
       D2ItemInventoryNodeStrc* ppTradeCopyInventory;
       ppTradeCopyInventory = &GetItemDataInline(pUnit)->sInvNode;
       if (ppTradeCopyInventory) {
-        return pInventory != ppTradeCopyInventory->pInventory ? nullptr : pUnit;
+        return pInventory != ppTradeCopyInventory->hContainer ? nullptr : pUnit;
       }
     }
 
@@ -4393,7 +4393,7 @@ BOOL __stdcall FreeRecursiveInventorysWithChilds(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
 
@@ -4420,7 +4420,7 @@ static BOOL CopyInventory(D2InventoryStrc * pInventory, UNIT * pUnit) {
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
 
@@ -4432,7 +4432,7 @@ static BOOL CopyInventory(D2InventoryStrc * pInventory, UNIT * pUnit) {
     }
 
     D2InventoryStrc* pSrcInventory = pUnit->pInventory;
-    if (!(pSrcInventory && pSrcInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pSrcInventory && pSrcInventory->dwDebugMagicTag == 0x1020304)) {
       return 0;
     }
 
@@ -4463,7 +4463,7 @@ static BOOL __stdcall sReserveGridCells(D2InventoryStrc * pInventory, UNIT * pUn
     if (!pInventory) {
       return 0;
     }
-    if (pInventory->nSignatureMagic != 0x1020304) {
+    if (pInventory->dwDebugMagicTag != 0x1020304) {
       return 0;
     }
 
@@ -4536,7 +4536,7 @@ BOOL __stdcall CanItemsBeTraded(D2PoolManagerStrc * pMemory, UNIT * pUnit, UNIT 
 
 // 1.14d mac: 001684a0
 void __stdcall GetCurrentItemOnBodyLocation(UNIT * pUnit, D2InventoryStrc * pInventory, UNIT * * ppUnit, uint32_t bodyLoc) {
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304)) {
       return;
     }
 
@@ -4564,7 +4564,7 @@ void __stdcall GetCurrentItemOnBodyLocation(UNIT * pUnit, D2InventoryStrc * pInv
 // 1.14d mac: 001698a1
 void __stdcall SaveCharAppearance(UNIT * pUnit, char * pArray1, char * pArray2) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!(pInventory && pInventory->dwDebugMagicTag == 0x1020304)) {
       return;
     }
 

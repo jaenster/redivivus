@@ -151,7 +151,7 @@ int32_t AuraState(const D2MonStatsTxt * pMonStats) {
     if (nSkill < 0 || nSkill >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         return -1;
     }
-    return D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[nSkill].aurastate;
+    return D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[nSkill].wAuraState;
 }
 
 // A boss made as a preset monster is, at (nX, nY) in the room.
@@ -239,7 +239,7 @@ BOOL Refuse(UNIT * pPlayer) {
 }
 
 bool InHellHarrogath(::SGAMEDATA * pGame, UNIT * pPlayer) {
-    return pGame->nDifficulty == 2 && LevelOf(pPlayer) == LEVEL_Harrogath;
+    return pGame->bDifficultyLevel == 2 && LevelOf(pPlayer) == LEVEL_Harrogath;
 }
 
 }  // namespace

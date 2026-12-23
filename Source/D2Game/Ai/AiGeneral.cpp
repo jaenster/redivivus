@@ -61,11 +61,11 @@ D2AiGeneralStrc * __fastcall AllocAiGeneral(::SGAMEDATA * pGame) {
 
 // 1.14d mac: 001a164d
 void __fastcall SetAiArgument(::UNIT * pMonster, int32_t nArgNumber, int32_t nValue) {
-    if (!((pMonster ? UnitGetType(pMonster) : NUM_UNITTYPE) == UNIT_MONSTER && pMonster->uTypeData.pUnitDataMonster)) {
+    if (!((pMonster ? UnitGetType(pMonster) : NUM_UNITTYPE) == UNIT_MONSTER && pMonster->uTypeData.ptMonsterInfo)) {
       return;
     }
 
-    D2AiGeneralStrc* pAiGeneral = pMonster->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc* pAiGeneral = pMonster->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     if (!pAiGeneral) {
       return;
     }
@@ -91,11 +91,11 @@ void __fastcall SetAiArgument(::UNIT * pMonster, int32_t nArgNumber, int32_t nVa
 
 // 1.14d mac: 001a168e
 int __fastcall GetAiArgument(::UNIT * pMonster, int32_t nArgNumber) {
-    if (!((pMonster ? UnitGetType(pMonster) : NUM_UNITTYPE) == UNIT_MONSTER && pMonster->uTypeData.pUnitDataMonster)) {
+    if (!((pMonster ? UnitGetType(pMonster) : NUM_UNITTYPE) == UNIT_MONSTER && pMonster->uTypeData.ptMonsterInfo)) {
       return 0;
     }
 
-    D2AiGeneralStrc* pAiGeneral = pMonster->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc* pAiGeneral = pMonster->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     if (!pAiGeneral) {
       return 0;
     }
@@ -122,8 +122,8 @@ int __fastcall GetAiArgument(::UNIT * pMonster, int32_t nArgNumber) {
 // 1.14d mac: 001a16ce
 D2MonsterAiCmdStrc * __fastcall CreateAiCmdStrc(::SGAMEDATA * pGame, ::UNIT * pMonster) {
     D2AiGeneralStrc* pGeneralStrc = nullptr;
-    if (pMonster && UnitGetType(pMonster) == UNIT_MONSTER && pMonster->uTypeData.pUnitDataMonster) {
-      pGeneralStrc = pMonster->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (pMonster && UnitGetType(pMonster) == UNIT_MONSTER && pMonster->uTypeData.ptMonsterInfo) {
+      pGeneralStrc = pMonster->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     }
     if (!pGeneralStrc) {
       return nullptr;
@@ -152,11 +152,11 @@ D2MonsterAiCmdStrc * __fastcall CreateAiCmdStrc(::SGAMEDATA * pGame, ::UNIT * pM
 // @sourcefile .\Ai\AiGeneral.cpp
 // 1.14d mac: 001a177f
 void __fastcall FreeAi(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo)) {
       return;
     }
 
-    D2AiGeneralStrc* pAiGeneral = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc* pAiGeneral = pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     if (!pAiGeneral) {
       return;
     }
@@ -210,19 +210,19 @@ static void sFreeAiCmds(D2AiGeneralStrc * pAiGeneral, ::SGAMEDATA * pGame) {
 // 1.14d mac: 001a1813
 void __fastcall ResetAiGeneralStrc(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2AiGeneralStrc* pMonAi2;
-    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo)) {
       return;
     }
 
-    D2AiGeneralStrc* pMonAi1 = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc* pMonAi1 = pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     if (!pMonAi1) {
       return;
     }
 
     D2MonsterAiCmdStrc* pCmd = pMonAi1->pCmdLast;
     while (pCmd) {
-      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-        pMonAi2 = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+        pMonAi2 = pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
         if (pMonAi2) {
           pCmd = pMonAi2->pCmdCurrent;
           if (pCmd) {
@@ -251,8 +251,8 @@ void __fastcall ResetAiGeneralStrc(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // 1.14d mac: 001a1859
 D2MonsterAiCmdStrc * __fastcall GetAiCmd(::UNIT * pUnit) {
     D2AiGeneralStrc* pAiGeneral = nullptr;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      pAiGeneral = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      pAiGeneral = pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     }
     if (!pAiGeneral) {
       return nullptr;
@@ -263,11 +263,11 @@ D2MonsterAiCmdStrc * __fastcall GetAiCmd(::UNIT * pUnit) {
 
 // 1.14d mac: 001a187d
 void __fastcall SetCurrentAiCommand(::UNIT * pUnit, int32_t nStepDelta, D2MonsterAiCmdStrc * pAiCmd) {
-    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo)) {
       return;
     }
 
-    D2AiGeneralStrc* pAiGeneral = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc* pAiGeneral = pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     if (!pAiGeneral) {
       return;
     }
@@ -298,7 +298,7 @@ void __fastcall SetCurrentAiCommand(::UNIT * pUnit, int32_t nStepDelta, D2Monste
 // Searches a monster's AI command ring for a node whose first arg (nCmdArg[0]) matches nCmdId. Starts from pCmdCurrent->pNext and wraps around. If bSetCurrent is non-zero, advances pCmdCurrent to the found node. Returns the matching D2MonsterAiCmdStrc* or NULL if not found or unit invalid.
 // 1.14d mac: 001a18c3
 D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(::UNIT * pUnit, int nCmdId, int32_t bSetCurrent) {
-    D2AiGeneralStrc* pAiGeneral = pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster ? pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
+    D2AiGeneralStrc* pAiGeneral = pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo ? pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
     if (!pAiGeneral) {
       return nullptr;
     }
@@ -354,7 +354,7 @@ D2MonsterAiCmdStrc * __fastcall CreateCmdIfNotExists(::SGAMEDATA * pGame, ::UNIT
 
 // 1.14d mac: 001a1c38
 D2MapAIStrc * * __stdcall GetMonsterMapAi(::UNIT * pMonster) {
-    return (D2MapAIStrc**)((uintptr_t)(pMonster && UnitGetType(pMonster) == UNIT_MONSTER && pMonster->uTypeData.pUnitDataMonster ? pMonster->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : 0) + offsetof(D2AiGeneralStrc, pMapAi));
+    return (D2MapAIStrc**)((uintptr_t)(pMonster && UnitGetType(pMonster) == UNIT_MONSTER && pMonster->uTypeData.ptMonsterInfo ? pMonster->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral : 0) + offsetof(D2AiGeneralStrc, pMapAi));
 }
 
 // 1.14d mac: 001a1c58
@@ -385,7 +385,7 @@ void __fastcall GetOwnerData(::UNIT * pUnit, uint32_t * pnOwnerGUID, int * peOwn
       return;
     }
 
-    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.ptMonsterInfo : nullptr;
     D2AiGeneralStrc* pAiGeneral = pMonsterData ? pMonsterData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
     if (!pAiGeneral->pGame) {
       *pnOwnerGUID = -1;
@@ -397,8 +397,8 @@ void __fastcall GetOwnerData(::UNIT * pUnit, uint32_t * pnOwnerGUID, int * peOwn
 }
 
 static inline D2AiGeneralStrc * GetAiGeneralInline(::UNIT * pUnit) {
-    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      return pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      return pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
     return nullptr;
@@ -432,7 +432,7 @@ using ::D2Common::Units::GetTypeInline;
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-        return pUnit->uTypeData.pUnitDataMonster;
+        return pUnit->uTypeData.ptMonsterInfo;
     }
     return nullptr;
 }
@@ -475,7 +475,7 @@ static D2_FORCEINLINE D2AiGeneralStrc * GetAiGeneralFromMonsterInline(::UNIT * p
       return nullptr;
     }
 
-    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
     if (!pMonsterData) {
       return nullptr;
     }
@@ -576,7 +576,7 @@ void __fastcall CallForEachMinion(::UNIT * pUnit, void * pContext, void * pArgum
       return;
     }
 
-    D2UnitDataMonsterStrc* pOwnerData = GetTypeInline(pOwnerUnit) == UNIT_MONSTER ? pOwnerUnit->uTypeData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pOwnerData = GetTypeInline(pOwnerUnit) == UNIT_MONSTER ? pOwnerUnit->uTypeData.ptMonsterInfo : nullptr;
     D2AiGeneralStrc* pOwnerAi = pOwnerData ? pOwnerData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
     ::SGAMEDATA* pGame = pOwnerAi->pGame;
     D2MonsterDataMinionList* pMinionNode = pOwnerAi->pMinionList;
@@ -600,8 +600,8 @@ void __fastcall GetAndRemoveMinionList(::UNIT * pUnit, int * pOwnerId, UNIT_TYPE
       *pOwnerId = -1;
       return;
     }
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      pAiGeneral = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      pAiGeneral = pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pAiGeneral = 0;
     }
@@ -677,10 +677,10 @@ static void __stdcall DetachMinionsFromAi(D2AiGeneralStrc * pAiGeneral) {
 // 1.14d mac: 001a20f7
 void __fastcall RemoveMinionsFromAiIfFlag1Set2Not(::UNIT * pUnit) {
     D2AiGeneralStrc* pAiGeneral;
-    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.ptMonsterInfo) {
       pAiGeneral = 0;
     } else {
-      pAiGeneral = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+      pAiGeneral = pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
     if (!Monster::AI::GetFlagBit(pAiGeneral, 1)) {
@@ -696,7 +696,7 @@ void __fastcall RemoveMinionsFromAiIfFlag1Set2Not(::UNIT * pUnit) {
 
 // 1.14d mac: 001a22a1
 int32_t __fastcall GetMinionSpawnClassId(::UNIT * pUnit) {
-    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.ptMonsterInfo : nullptr;
     D2AiGeneralStrc* pAiGeneral = pMonsterData ? pMonsterData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
     return pAiGeneral->nMinionSpawnClassId;
 }

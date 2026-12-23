@@ -264,8 +264,8 @@ D2RoomCoordListStrc * __fastcall GetSpawnCoordList(::UNIT * pUnit) {
       return nullptr;
     }
 
-    if (pUnit->uTypeData.pUnitDataMonster) {
-      return (D2RoomCoordListStrc*)pUnit->uTypeData.pUnitDataMonster->pVision;
+    if (pUnit->uTypeData.ptMonsterInfo) {
+      return (D2RoomCoordListStrc*)pUnit->uTypeData.ptMonsterInfo->pVision;
     }
 
     return nullptr;
@@ -1159,7 +1159,7 @@ void __fastcall SetUnsetAiFlags0x20(::UNIT * pUnit, BOOL bSet) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       pAiGeneral = nullptr;
     } else {
-      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
       pAiGeneral = pMonsterData ? pMonsterData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
     }
     if (bSet) {
@@ -1226,8 +1226,8 @@ void __fastcall SetOwnerGUIDAndType(::UNIT * pUnit, ::UNIT * pOwner) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
-    if (pUnit->uTypeData.pUnitDataMonster) {
-      pAiData = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (pUnit->uTypeData.ptMonsterInfo) {
+      pAiData = pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pAiData = 0;
     }
@@ -1538,10 +1538,10 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
         D2UnitNodeStrc* pNode = *ppNodeList;
         pBestTarget = nullptr;
         nBestDist = 35;
-        if (sIsUnitType(pUnit, UNIT_MONSTER) && pUnit->uTypeData.pUnitDataMonster) {
-          D2MonStatsTxt* pMonStatsTxt = pUnit->uTypeData.pUnitDataMonster->pMonStatsTxt;
+        if (sIsUnitType(pUnit, UNIT_MONSTER) && pUnit->uTypeData.ptMonsterInfo) {
+          D2MonStatsTxt* pMonStatsTxt = pUnit->uTypeData.ptMonsterInfo->pMonStatsTxt;
           if (pMonStatsTxt) {
-            const uint8_t nAiDist = pMonStatsTxt->aidist[pGame->nDifficulty];
+            const uint8_t nAiDist = pMonStatsTxt->aidist[pGame->bDifficultyLevel];
             if (nAiDist) {
               nBestDist = nAiDist;
             }
@@ -1759,8 +1759,8 @@ void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
     sStateArg.eAuraState = UNIT_STATE_TERROR;
     SKILLS::SkillsServer::SetStateWithExpiryTime(&sStateArg);
     D2Common::Units::SetTargetUnitForDynamicUnit(pTargetMonster, pUnit);
-    if (UnitGetType(pTargetMonster) == UNIT_MONSTER && pTargetMonster->uTypeData.pUnitDataMonster) {
-      pMonsterAiGeneral = pTargetMonster->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (UnitGetType(pTargetMonster) == UNIT_MONSTER && pTargetMonster->uTypeData.ptMonsterInfo) {
+      pMonsterAiGeneral = pTargetMonster->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pMonsterAiGeneral = 0;
     }

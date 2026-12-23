@@ -46,12 +46,12 @@ int aTimerIndexUnitTypeLookupTable[6] = { 0x0, 0x1, 0x3, 0x2, 0x4, -0x1 }; D2_GL
 namespace D2Game::GAME::Event {
 
 static D2TimerQueueStrc * GetTimerQueue(::SGAMEDATA * pGame) {
-    return pGame->pTimerQueue;
+    return pGame->hEvents;
 }
 
 static D2TimerStrc * * GetTimerListBucket(UNIT_TYPE eUnitType, int32_t nFrame, ::SGAMEDATA * pGame) {
     const int nTypeIndex = Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType];
-    D2TimerQueueStrc* pTimerQueue = pGame->pTimerQueue;
+    D2TimerQueueStrc* pTimerQueue = pGame->hEvents;
     if (nFrame == -1) {
       return &pTimerQueue->pTimerListByType[nTypeIndex];
     }
@@ -65,7 +65,7 @@ static D2TimerStrc * * __stdcall sGetDispatchBucketForFrame(UNIT_TYPE eUnitType,
     }
 
     uint32_t nBucketIndex = (int)nUnitGUID % 64;
-    return pGame->pTimerQueue->pDispatchedTimersByType[Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType]] + nBucketIndex;
+    return pGame->hEvents->pDispatchedTimersByType[Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType]] + nBucketIndex;
 }
 
 // Allocates a timer pool containing 600 D2TimerStrc slots linked as a free list. Pool size is 0x7088 bytes (600 * 48 bytes per timer + header). Multiple pools are chained together via pNextList when capacity is exhausted. Returns the first available timer from pFirstList.
@@ -174,7 +174,7 @@ static void sRemoveAndRecycleTimer(D2TimerStrc * pTimer, ::SGAMEDATA * pGame) {
 // Allocates a timer and attaches it to a unit's timer linked list. Calls sGetTimerOrAllocNew to obtain a recycled timer, links it via pNextTimerOnUnit (head insertion), and copies the unit's GUID and type to the timer structure. Returns the allocated D2TimerStrc ready for configuration.
 // 1.14d mac: 001abb32
 static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    struct D2TimerQueueStrc* t2_c0 = pGame->pTimerQueue;
+    struct D2TimerQueueStrc* t2_c0 = pGame->hEvents;
     D2TimerStrc* pTimer = sGetTimerOrAllocNew(pGame, t2_c0);
     pTimer->pUnit = pUnit;
     D2TimerStrc* pExistingHead = UNIT::SUnit::GetTimerList(pUnit);
@@ -500,7 +500,7 @@ static void __stdcall sDispatchItemTimers(D2TimerQueueStrc * pTimerQueue, ::SGAM
 // @sourcefile .\GAME\Event.cpp
 // 1.14d mac: 001aaf6a
 void __fastcall FreeTimerQueue(::SGAMEDATA * pGame) {
-    D2TimerQueueStrc* pMemoryToFree = pGame->pTimerQueue;
+    D2TimerQueueStrc* pMemoryToFree = pGame->hEvents;
     if (!pMemoryToFree) {
       return;
     }
@@ -514,7 +514,7 @@ void __fastcall FreeTimerQueue(::SGAMEDATA * pGame) {
     }
 
     D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree, ".\\GAME\\Event.cpp", 0x317);
-    pGame->pTimerQueue = 0;
+    pGame->hEvents = 0;
 }
 
 // Initializes the event/timer system for a new game. Frees any existing timer queue, allocates D2TimerQueueStrc (0xA20 = 5 unit types * 64 frame buckets * 4 bytes + metadata), allocates first 600-timer pool, and sets pGame->pTimerQueue. Called by CreateBattleNetGame and CreateSingleplayerGame.
@@ -522,7 +522,7 @@ void __fastcall FreeTimerQueue(::SGAMEDATA * pGame) {
 // 1.14d mac: 001ab00f
 void __fastcall AllocTimerQueue(::SGAMEDATA * pGame) {
     D2TimerListStrc* pFirstTimerPool;
-    if (pGame->pTimerQueue) {
+    if (pGame->hEvents) {
       FreeTimerQueue(pGame);
     }
 
@@ -530,14 +530,14 @@ void __fastcall AllocTimerQueue(::SGAMEDATA * pGame) {
     memset(pNewQueue, 0, sizeof(*pNewQueue));
     D2TimerListStrc* pTimerPool = sAllocTimerPool(pGame);
     pNewQueue->pTimerList = pTimerPool;
-    pGame->pTimerQueue = pNewQueue;
+    pGame->hEvents = pNewQueue;
 }
 
 // Main timer dispatch loop called every game frame at 25 FPS. Iterates all 5 unit types (missile→player→monster→object→item) and processes both immediate timers (pTimerListByType) and frame-scheduled timers (pActiveTimersByType bucket hash). Each unit type calls its type-specific dispatcher which invokes default callbacks or custom fpTimerFunction handlers.
 // 1.14d mac: 001ab110
 void __fastcall DispatchAllTimers(::SGAMEDATA * pGame) {
     uint32_t nFrameBucket = pGame->dwGameFrame % 64;
-    D2TimerQueueStrc* pTimerQueue = pGame->pTimerQueue;
+    D2TimerQueueStrc* pTimerQueue = pGame->hEvents;
     pTimerQueue->nIndex = nFrameBucket;
     sDispatchMissileTimers(pTimerQueue, pGame, pTimerQueue->pTimerListByType[2], 0);
     sDispatchMissileTimers(pTimerQueue, pGame, pTimerQueue->pActiveTimersByType[2][pTimerQueue->nIndex], 1);
@@ -595,7 +595,7 @@ static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, ::UNIT * pUnit,
       eUnitType = UnitGetType(pUnit);
     }
 
-    ppTimerListHead = pGame->pTimerQueue->pTimerListByType + Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType];
+    ppTimerListHead = pGame->hEvents->pTimerListByType + Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType];
     pPrevHead = *ppTimerListHead;
     pNewTimer->pNextTimerList = pPrevHead;
     pNewTimer->pPrevTimerList = 0;
@@ -657,7 +657,7 @@ static void __stdcall sSetEventInternal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
       ppDispatchBucket = 0;
     } else {
       nFrameBucket = nFrame % 64;
-      ppDispatchBucket = pGame->pTimerQueue->pDispatchedTimersByType[Dispatch::aTimerIndexUnitTypeLookupTable[pNewTimer->eUnitType]] + nFrameBucket;
+      ppDispatchBucket = pGame->hEvents->pDispatchedTimersByType[Dispatch::aTimerIndexUnitTypeLookupTable[pNewTimer->eUnitType]] + nFrameBucket;
     }
 
     pNewTimer->pNextTimerList = 0;

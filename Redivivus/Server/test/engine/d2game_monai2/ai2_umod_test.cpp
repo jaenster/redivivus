@@ -84,7 +84,7 @@ TEST_CASE("ai2 umod: a monster spawned with unique modifiers keeps the list and 
     REQUIRE(pMon != nullptr);
     // SpawnWithUniqueModifiers (0x005a46e0): the nine ids copied into MonUModList, 0x10 ORed into
     // eMonsterType.
-    D2UnitDataMonsterStrc * pData = pMon->uTypeData.pUnitDataMonster;
+    D2UnitDataMonsterStrc * pData = pMon->uTypeData.ptMonsterInfo;
     for (int i = 0; i < 9; i++) {
         CAPTURE(i);
         CHECK(V(pData->MonUModList[i]) == aList[i]);
@@ -105,16 +105,16 @@ TEST_CASE("ai2 umod: the champion modifier is the first champion row of the list
     UNIT * pMon = Umod(f, kSkeleton, aChamp);
     REQUIRE(pMon != nullptr);
     // GetChampionUMod (0x005a0280): 0 unless MONTYPE_CHAMPION (4) is set.
-    pMon->uTypeData.pUnitDataMonster->eMonsterType &= ~MONTYPE_CHAMPION;
+    pMon->uTypeData.ptMonsterInfo->eMonsterType &= ~MONTYPE_CHAMPION;
     CHECK(D2Game::Monsters::GetChampionUMod(pMon) == 0);
-    pMon->uTypeData.pUnitDataMonster->eMonsterType |= MONTYPE_CHAMPION;
+    pMon->uTypeData.ptMonsterInfo->eMonsterType |= MONTYPE_CHAMPION;
     // The first slot whose MonUMod.txt row has champion set: 37 (5 is not one).
     CHECK(D2Game::Monsters::GetChampionUMod(pMon) == 37);
     // The scan stops at the first empty slot: none after it counts.
     const uint8_t aPlain[9] = {5, 6, 0, 39, 0, 0, 0, 0, 0};
     UNIT * pOther = Umod(f, kSkeleton, aPlain);
     REQUIRE(pOther != nullptr);
-    pOther->uTypeData.pUnitDataMonster->eMonsterType |= MONTYPE_CHAMPION;
+    pOther->uTypeData.ptMonsterInfo->eMonsterType |= MONTYPE_CHAMPION;
     CHECK(D2Game::Monsters::GetChampionUMod(pOther) == 0);
     // A player is no monster.
     CHECK(D2Game::Monsters::GetChampionUMod(f.Player()) == 0);

@@ -30,7 +30,7 @@ typedef uint16_t eCollisionFlags;
 #define D2_DEFINED_D2RoomCollisionGridStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2RoomCollisionGridStrc {
     /* 0x00 */ D2DrlgRoomCoordsStrc tCoords; // Subtile world position/size + tile rect, copied from room coords
-    /* 0x20 */ eCollisionFlags * pMapStart; // Pointer to collision data array (eCollisionFlags[width*height]), points to &aMap[0]
+    /* 0x20 */ eCollisionFlags * pwMap; // Pointer to collision data array (eCollisionFlags[width*height]), points to &aMap[0]
     /* 0x24 */ eCollisionFlags aMap[1]; // Variable-length collision flag array, indexed as [y*width+x], actual size = tCoords.nSizeGameX*tCoords.nSizeGameY
 }; D2_PACKED_END
 

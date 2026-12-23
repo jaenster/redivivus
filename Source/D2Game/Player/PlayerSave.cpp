@@ -1141,10 +1141,10 @@ int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, SCLIENT * pClient, in
       uint16_t wCharFlags = (uint16_t)sOldSaveHeader.dwCharFlags;
       uint16_t wExpansion = wCharFlags & 0x20;
       if (wExpansion) {
-        if (!pGame->bExpansion) {
+        if (!pGame->fExpansion) {
           return 0x18;
         }
-      } else if (pGame->bExpansion) {
+      } else if (pGame->fExpansion) {
         return 0x17;
       }
       if (sOldSaveHeader.dwCharFlags & 4) {
@@ -1159,13 +1159,13 @@ int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, SCLIENT * pClient, in
       }
 
       int nProgress = wCharFlags >> 8 & 0x1f;
-      if (nProgress < 8 && pGame->nDifficulty > 1) {
+      if (nProgress < 8 && pGame->bDifficultyLevel > 1) {
         return 0x12;
       }
-      if ((wCharFlags & 0x20) && nProgress < 5 && pGame->nDifficulty > 0) {
+      if ((wCharFlags & 0x20) && nProgress < 5 && pGame->bDifficultyLevel > 0) {
         return 0x11;
       }
-      if (nProgress < 4 && pGame->nDifficulty > 0) {
+      if (nProgress < 4 && pGame->bDifficultyLevel > 0) {
         return 0x11;
       }
 
@@ -1195,10 +1195,10 @@ int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, SCLIENT * pClient, in
       if (nAct >= 5 || nDifficulty >= 3) {
         return 9;
       }
-      if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER && !pGame->bInitSeed && pGame->nDifficulty == nDifficulty) {
+      if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER && !pGame->bInitSeed && pGame->bDifficultyLevel == nDifficulty) {
         pGame->pInitSeed.nSeedLow = sOldSaveHeader.dwInitSeed;
       }
-      if (pGame->nDifficulty != nDifficulty) {
+      if (pGame->bDifficultyLevel != nDifficulty) {
         nAct = 0;
       }
 
@@ -1954,7 +1954,7 @@ uint32_t __fastcall OldSaveGameLoadingPart8Part1(::SGAMEDATA * pGame, uint16_t w
       nExpThreshold = OldSaveGameLoadingPart8Part1Part1(wHirelingId, nMercLevel + 1) * (nMercLevel + 2) * (nMercLevel + 1) * 3;
     }
 
-    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint32_t)wHirelingId, nMercLevel);
+    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->fExpansion, (uint32_t)wHirelingId, nMercLevel);
     if (pHirelingTxt) {
       nExpThreshold = D2Common::Merc::GetBaseExperience(nMercLevel, pHirelingTxt->expPerLvl);
       if (nExpThreshold > dwExperience) {
@@ -2011,7 +2011,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(::UNIT * pUnit, uint8_t * pdwR
         D2OldMercSaveStrc* pMercSave = (D2OldMercSaveStrc*)pdwReadPos;
         pdwReadPos += sizeof(D2OldMercSaveStrc);
         const uint32_t bDead = pMercSave->dwFlags & 0x10000;
-        D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pMercSave->wHirelingId, 1);
+        D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->fExpansion, pMercSave->wHirelingId, 1);
         if (!pHirelingTxt) {
           Fog::Src::LogManager::LogFileWriteStringToFile("Unable to load merc.");
           return 0xe;
@@ -2045,7 +2045,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(::UNIT * pUnit, uint8_t * pdwR
 
           UNIT::SUnitMsg::QueueUnitStat(pMerc, STATS_EXPERIENCE, dwExperience);
           while (true) {
-            D2HirelingTxt* pLevelTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pMercSave->wHirelingId, nLevel);
+            D2HirelingTxt* pLevelTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->fExpansion, pMercSave->wHirelingId, nLevel);
             if (!pLevelTxt) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1660);
               exit(-1);

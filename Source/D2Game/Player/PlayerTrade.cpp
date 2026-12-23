@@ -357,7 +357,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
         continue;
       }
 
-      if (pRecord->nOp == 0x1c && pCubeItemTxt->bQuest && pCubeItemTxt->bQuestDiffCheck && D2Common::Stats::StatsEx::StatsGetCurrentStat(pCubeItem, STATS_QUESTITEMDIFFICULTY, 0) < pGame->nDifficulty) {
+      if (pRecord->nOp == 0x1c && pCubeItemTxt->bQuest && pCubeItemTxt->bQuestDiffCheck && D2Common::Stats::StatsEx::StatsGetCurrentStat(pCubeItem, STATS_QUESTITEMDIFFICULTY, 0) < pGame->bDifficultyLevel) {
         continue;
       }
 
@@ -577,7 +577,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUberCode, 0);
               if (nUpgradeClassId >= 0) {
                 D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nUpgradeClassId);
-                if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
+                if (pUpgradeItemTxt && (pGame->fExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
                   pMatchedItems->entry[i].nClassId = nUpgradeClassId;
                 }
               }
@@ -587,7 +587,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUltraCode, 0);
               if (nUpgradeClassId >= 0) {
                 D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nUpgradeClassId);
-                if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
+                if (pUpgradeItemTxt && (pGame->fExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
                   pMatchedItems->entry[i].nClassId = nUpgradeClassId;
                 }
               }
@@ -601,7 +601,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUberCode, 0);
               if (nUpgradeClassId >= 0) {
                 D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nUpgradeClassId);
-                if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
+                if (pUpgradeItemTxt && (pGame->fExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
                   pMatchedItems->entry[i].nClassId = nUpgradeClassId;
                 }
               }
@@ -611,7 +611,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUltraCode, 0);
               if (nUpgradeClassId >= 0) {
                 D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nUpgradeClassId);
-                if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
+                if (pUpgradeItemTxt && (pGame->fExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
                   pMatchedItems->entry[i].nClassId = nUpgradeClassId;
                 }
               }
@@ -951,7 +951,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
               sProperty.fparam = pMod->nModParam;
               sProperty.nModMin = pMod->nModMin;
               sProperty.nModMax = pMod->nModMax;
-              D2Common::ITEMS::ItemMods::ApplyRunewordProperties(pItem, &sProperty, pGame->bExpansion);
+              D2Common::ITEMS::ItemMods::ApplyRunewordProperties(pItem, &sProperty, pGame->fExpansion);
             }
           }
         }
@@ -1097,9 +1097,9 @@ static void __stdcall sCubeMatchAndExecuteRecipe(::SGAMEDATA * pGame, ::UNIT * p
       }
 
       if ((pRecipe->nEnabled || gbCubeAllowDisabledRecipes)
-          && (pGame->bExpansion || pRecipe->wVersion < 100)
+          && (pGame->fExpansion || pRecipe->wVersion < 100)
           && (!GAME_IsSinglePlayer(pGame) || !pRecipe->nLadder)
-          && pRecipe->nMinDiff <= pGame->nDifficulty
+          && pRecipe->nMinDiff <= pGame->bDifficultyLevel
           && (pRecipe->nClass == 0xff || pRecipe->nClass == D2Common::Units::GetClassId(pPlayer))
           && pRecipe->nNumInputs == nCubeItemCount) {
         switch (pRecipe->nOp) {

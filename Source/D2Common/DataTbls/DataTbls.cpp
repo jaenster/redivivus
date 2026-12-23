@@ -1627,11 +1627,11 @@ void __stdcall AllocTxtSkillSkilldesc(D2PoolManagerStrc * pMemory) {
         (&MonsterTbls::sgtDataTables.pSkillsPerClassCounter->Amazon)[pSkillsTxt->charclass]++;
       }
       if (nSkill > 0) {
-        if (pSkillsTxt->passivestate < 0) {
+        if (pSkillsTxt->wPassiveState < 0) {
           goto next_skill;
         }
       } else {
-        if (pSkillsTxt->passivestate < 0) {
+        if (pSkillsTxt->wPassiveState < 0) {
           goto next_skill;
         }
       }
@@ -1662,15 +1662,15 @@ void __stdcall AllocTxtSkillSkilldesc(D2PoolManagerStrc * pMemory) {
         MonsterTbls::sgtDataTables.pSkillsPerClassStrc[pSkillsTxt->charclass * MonsterTbls::sgtDataTables.nSkillCountMaxPerClass + (&MonsterTbls::sgtDataTables.pSkillsPerClassCounter->Amazon)[pSkillsTxt->charclass]] = (int16_t)nSkill;
         (&MonsterTbls::sgtDataTables.pSkillsPerClassCounter->Amazon)[pSkillsTxt->charclass]++;
       }
-      if (pSkillsTxt->passivestate >= 0) {
+      if (pSkillsTxt->wPassiveState >= 0) {
         MonsterTbls::sgtDataTables.pPassiveSkillsPerClassStrc[MonsterTbls::sgtDataTables.nPassiveSkillsCount].nSkillId = (int16_t)nSkill;
         MonsterTbls::sgtDataTables.nPassiveSkillsCount++;
       }
     }
 
     for (int nSkill = 0; nSkill < MonsterTbls::gnTxtSkillsCount; nSkill++) {
-      if (MonsterTbls::gpTxtSkills[nSkill].pettype >= 0 && MonsterTbls::gpTxtSkills[nSkill].pettype < MonsterTbls::sgtDataTables.nPetTypes) {
-        D2PetTypeTxt* pPetTypeTxt = &MonsterTbls::sgtDataTables.pTxtPetType[MonsterTbls::gpTxtSkills[nSkill].pettype];
+      if (MonsterTbls::gpTxtSkills[nSkill].bPetType >= 0 && MonsterTbls::gpTxtSkills[nSkill].bPetType < MonsterTbls::sgtDataTables.nPetTypes) {
+        D2PetTypeTxt* pPetTypeTxt = &MonsterTbls::sgtDataTables.pTxtPetType[MonsterTbls::gpTxtSkills[nSkill].bPetType];
         if (pPetTypeTxt->nSkillIndexCounter < 15) {
           pPetTypeTxt->nSkillId[pPetTypeTxt->nSkillIndexCounter] = (short int)nSkill;
           pPetTypeTxt->nSkillIndexCounter++;

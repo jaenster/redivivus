@@ -76,8 +76,8 @@ TEST_CASE("d2common: the weapon and shield readers see nothing in an inventory w
     REQUIRE(Inv::GetEquippedShield(pInv, &pShield) == 1);
     REQUIRE(pShield == buckler);
 
-    const uint32_t nMagic = pInv->nSignatureMagic;
-    pInv->nSignatureMagic = 0x04030201;
+    const uint32_t nMagic = pInv->dwDebugMagicTag;
+    pInv->dwDebugMagicTag = 0x04030201;
     CHECK(Inv::HasEquippedWeaponClass(pInv, kClass1hs) == 0);
     pShield = buckler;
     CHECK(Inv::GetEquippedShield(pInv, &pShield) == 0);
@@ -98,7 +98,7 @@ TEST_CASE("d2common: the weapon and shield readers see nothing in an inventory w
     Inv::SaveCharAppearance(pl, a1, a2);
     CHECK(a1[5] == 0x55);
     CHECK(a2[6] == 0x55);
-    pInv->nSignatureMagic = nMagic;
+    pInv->dwDebugMagicTag = nMagic;
     CHECK(Inv::HasEquippedWeaponClass(nullptr, kClass1hs) == 0);
 
     D2cFreeItem(buckler);

@@ -262,8 +262,8 @@ static uint32_t sCalcTrapDamage(::UNIT * pUnit, ::UNIT * pVictim, uint32_t nMinD
     }
 
     D2ObjectsTxt* pObjectData = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
-    uint32_t nResult = (uint8_t)pObjectData->Damage * nDamage / 100;
-    if (!pObjectData->Damage) {
+    uint32_t nResult = (uint8_t)pObjectData->bDamage * nDamage / 100;
+    if (!pObjectData->bDamage) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b);
       exit(-1);
     }

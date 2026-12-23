@@ -182,7 +182,7 @@ struct CollisionKeep {
         aPlaced = PlacedUnits();
         for (ROOM * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
             if (D2RoomCollisionGridStrc * g = p->pCollisionGrid) {
-                const eCollisionFlags * a = g->pMapStart;
+                const eCollisionFlags * a = g->pwMap;
                 aGrids.push_back(Grid{p, g, std::vector<eCollisionFlags>(a, a + (size_t)g->tCoords.nSizeGameX * g->tCoords.nSizeGameY)});
             }
         }
@@ -222,7 +222,7 @@ struct CollisionKeep {
             }
             for (ROOM * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
                 if (p == t.pRoom && p->pCollisionGrid == t.pGrid) {
-                    memcpy(t.pGrid->pMapStart, t.aMap.data(), t.aMap.size() * sizeof(eCollisionFlags));
+                    memcpy(t.pGrid->pwMap, t.aMap.data(), t.aMap.size() * sizeof(eCollisionFlags));
                     break;
                 }
             }

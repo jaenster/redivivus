@@ -85,7 +85,7 @@ struct Code {
 
 TEST_CASE("monai: the fixed preset spawn codes make their monster") {
     UNITS_TEST_REQUIRE_WORLD();
-    REQUIRE(GetWorld()->pGame->nDifficulty == 0);
+    REQUIRE(GetWorld()->pGame->bDifficultyLevel == 0);
     // Code -> class from the SpawnMonster switch (1.14d mac, Monsters/Spawn): 4 0x10a, 5 0x10b, 8 0x11c,
     // 10 and 11 the Blood Moor's own step of 0x105 (no step outside the jungle and sewer levels).
     const int kFixed[5][2] = {{4, 0x10a}, {5, 0x10b}, {8, 0x11c}, {10, 0x105}, {11, 0x105}};
@@ -147,7 +147,7 @@ TEST_CASE("monai: the corpse preset codes rise in mode 12 flagged as resurrected
 
 TEST_CASE("monai: the group preset codes spawn a group on normal difficulty") {
     UNITS_TEST_REQUIRE_WORLD();
-    REQUIRE(GetWorld()->pGame->nDifficulty == 0);
+    REQUIRE(GetWorld()->pGame->bDifficultyLevel == 0);
     // 0x18 and 0x1a call sSpawnMonsterGroup and return no unit.
     for (int nCode : {0x18, 0x1a}) {
         CAPTURE(nCode);

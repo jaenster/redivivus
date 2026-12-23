@@ -29,8 +29,8 @@ D2DamageStrc NoDamage() {
 
 int32_t PoolStat(UNIT * pUnit, int nSkill, int nIndex) {
     const D2SkillsTxt * pTxt = SkillTxt(nSkill);
-    D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)pTxt->aurastate);
-    return pList ? D2Common::Stats::StatsEx::GetBaseStatValue(pList, (eD2UnitStat)pTxt->aurastat[nIndex], 0) : -1;
+    D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)pTxt->wAuraState);
+    return pList ? D2Common::Stats::StatsEx::GetBaseStatValue(pList, (eD2UnitStat)pTxt->wAuraStat[nIndex], 0) : -1;
 }
 
 struct Shielded {
@@ -59,7 +59,7 @@ TEST_CASE("skills: Bone Armor soaks physical damage from its pool and breaks whe
     SKILLS_TEST_REQUIRE_WORLD();
     Shielded t(2, kBoneArmor);
     REQUIRE(t.tPlayer.Ok());
-    REQUIRE(HasState(t.Unit(), SkillTxt(kBoneArmor)->aurastate));
+    REQUIRE(HasState(t.Unit(), SkillTxt(kBoneArmor)->wAuraState));
     // skills.txt Bone Armor: pool and its maximum (aurastat1 bonearmor, aurastat2 bonearmormax) are
     // (ln12 + (Bone Wall + Bone Prison levels) * par8) * 256; ln12 at level 5 = par1 + 4 * par2 =
     // 20 + 40 = 60, with neither bone skill.
@@ -77,7 +77,7 @@ TEST_CASE("skills: Bone Armor soaks physical damage from its pool and breaks whe
     tHit.dwPhysDamage = 80 << 8;
     CHECK(D2Game::SKILLS::SkillNec::ItemEventBoneArmorAbsorb(Game(), 0, t.Unit(), nullptr, &tHit, (eD2Skills)kBoneArmor, kLevel));
     CHECK(tHit.dwPhysDamage == 30 << 8);
-    CHECK_FALSE(HasState(t.Unit(), SkillTxt(kBoneArmor)->aurastate));
+    CHECK_FALSE(HasState(t.Unit(), SkillTxt(kBoneArmor)->wAuraState));
     // No armor left: the event does nothing.
     tHit.dwPhysDamage = 5 << 8;
     CHECK_FALSE(D2Game::SKILLS::SkillNec::ItemEventBoneArmorAbsorb(Game(), 0, t.Unit(), nullptr, &tHit, (eD2Skills)kBoneArmor, kLevel));
@@ -88,7 +88,7 @@ TEST_CASE("skills: Cyclone Armor soaks fire, cold and lightning in that order an
     SKILLS_TEST_REQUIRE_WORLD();
     Shielded t(5, kCycloneArmor);
     REQUIRE(t.tPlayer.Ok());
-    REQUIRE(HasState(t.Unit(), SkillTxt(kCycloneArmor)->aurastate));
+    REQUIRE(HasState(t.Unit(), SkillTxt(kCycloneArmor)->wAuraState));
     // skills.txt Cyclone Armor: pool (ln12 * (100 + wind skill levels * par8) / 100) * 256, ln12 at
     // level 5 = 40 + 4 * 12 = 88, no wind skills.
     CHECK(PoolStat(t.Unit(), kCycloneArmor, 0) == 88 << 8);
@@ -105,7 +105,7 @@ TEST_CASE("skills: Cyclone Armor soaks fire, cold and lightning in that order an
     CHECK(tHit.dwColdDmg == 0);
     CHECK(tHit.dwLtngDamage == 12 << 8);
     // The pool ran dry: the state is gone.
-    CHECK_FALSE(HasState(t.Unit(), SkillTxt(kCycloneArmor)->aurastate));
+    CHECK_FALSE(HasState(t.Unit(), SkillTxt(kCycloneArmor)->wAuraState));
 }
 
 TEST_CASE("skills: Cyclone Armor keeps its state while the pool lasts") {
@@ -117,7 +117,7 @@ TEST_CASE("skills: Cyclone Armor keeps its state while the pool lasts") {
     CHECK(D2Game::SKILLS::SkillDruid::ItemEventCycloneArmorAbsorb(Game(), 0, t.Unit(), nullptr, &tHit, (eD2Skills)kCycloneArmor, kLevel));
     CHECK(tHit.dwColdDmg == 0);
     CHECK(PoolStat(t.Unit(), kCycloneArmor, 0) == 80 << 8);
-    CHECK(HasState(t.Unit(), SkillTxt(kCycloneArmor)->aurastate));
+    CHECK(HasState(t.Unit(), SkillTxt(kCycloneArmor)->wAuraState));
     CHECK_FALSE(D2Game::SKILLS::SkillDruid::ItemEventCycloneArmorAbsorb(Game(), 0, t.Unit(), nullptr, nullptr, (eD2Skills)kCycloneArmor, kLevel));
 }
 
@@ -126,7 +126,7 @@ TEST_CASE("skills: Energy Shield pays for the damage it takes with mana at its s
     Shielded t(1, kEnergyShield);
     REQUIRE(t.tPlayer.Ok());
     UNIT * pUnit = t.Unit();
-    REQUIRE(HasState(pUnit, SkillTxt(kEnergyShield)->aurastate));
+    REQUIRE(HasState(pUnit, SkillTxt(kEnergyShield)->wAuraState));
     // skills.txt Energy Shield calc2 = par5 - Telekinesis level: the mana (in 1/16) a point of damage
     // costs; the Sorceress has no Telekinesis.
     const int32_t nRate = SkillTxt(kEnergyShield)->Param[4];
@@ -148,5 +148,5 @@ TEST_CASE("skills: Energy Shield pays for the damage it takes with mana at its s
     tHit.dwPhysDamage = 50 << 8;
     CHECK(D2Game::SKILLS::SkillSor::ItemEventSorAuraManaAbsorb(Game(), 0, pUnit, nullptr, &tHit, (eD2Skills)kEnergyShield, kLevel));
     CHECK(tHit.dwPhysDamage == 50 << 8);
-    CHECK_FALSE(HasState(pUnit, SkillTxt(kEnergyShield)->aurastate));
+    CHECK_FALSE(HasState(pUnit, SkillTxt(kEnergyShield)->wAuraState));
 }

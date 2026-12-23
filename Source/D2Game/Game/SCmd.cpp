@@ -232,8 +232,8 @@ void __fastcall SendNewGame(SCLIENT * pClient, uint8_t nPacketId, ::SGAMEDATA * 
     D2SCmdNewGameStrc aPacketBuf;
     aPacketBuf.nPacketId = nPacketId;
     aPacketBuf.dwArenaFlags = Arena::GetFlags(pGame);
-    aPacketBuf.nDifficulty = pGame->nDifficulty;
-    aPacketBuf.nExpansion = pGame->bExpansion != 0;
+    aPacketBuf.nDifficulty = pGame->bDifficultyLevel;
+    aPacketBuf.nExpansion = pGame->fExpansion != 0;
     aPacketBuf.nLadder = pGame->eGameType != GT_SINGLE_PLAYER;
     sQueuePacketForClient(pClient, &aPacketBuf.nPacketId, 8);
 }
@@ -1247,7 +1247,7 @@ static BOOL __stdcall sShouldSendPetLifeUpdate(::UNIT * pRecipient, ::UNIT * pPe
     if (pOwner != pRecipient) {
       return 0;
     }
-    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pPet) == UNIT_MONSTER ? pPet->uTypeData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pPet) == UNIT_MONSTER ? pPet->uTypeData.ptMonsterInfo : nullptr;
     if (!pMonsterData) {
       return 0;
     }
@@ -2336,8 +2336,8 @@ void __fastcall SendAddMonster(SCLIENT * pClient, ::UNIT * pUnit) {
     if (Monster::CheckComponents(pUnit)) {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
       uint8_t* pComponents = nullptr;
-      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-        pComponents = pUnit->uTypeData.pUnitDataMonster->Components;
+      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+        pComponents = pUnit->uTypeData.ptMonsterInfo->Components;
       }
       if (pComponents) {
         for (int i = 0; i < 16; i++) {
@@ -2406,18 +2406,18 @@ void __fastcall SendAddMonster(SCLIENT * pClient, ::UNIT * pUnit) {
           int nValue = aStats[i].nStatValue;
           // codegen-chosen: the record looked up from the buffer's stat id again, through a forced-inline getter
           D2ItemStatCostTxt* pItemStatCostTxt = AddMonster_GetItemStatCostTxt(aStats[i].uKey.sKey.wStatIndex);
-          if (pItemStatCostTxt && pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[0] && pItemStatCostTxt->sendBits > 0) {
+          if (pItemStatCostTxt && pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[0] && pItemStatCostTxt->bSendBits > 0) {
             if (!bStatsSent) {
               bStatsSent = TRUE;
               Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
             }
 
             Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nStat, 9);
-            if (pItemStatCostTxt->sendParamBits) {
-              Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nLayer, pItemStatCostTxt->sendParamBits);
+            if (pItemStatCostTxt->bSendParamBits) {
+              Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nLayer, pItemStatCostTxt->bSendParamBits);
             }
 
-            Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nValue, pItemStatCostTxt->sendBits);
+            Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nValue, pItemStatCostTxt->bSendBits);
           }
         }
 

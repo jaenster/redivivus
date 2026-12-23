@@ -49,11 +49,11 @@ TEST_CASE("monai: a lightning-enchanted burst fires eight bolts at most once in 
     // and the burst flag 0x100 of the monster type set.
     D2Game::Monsters::CastLightningUniqueBolts(pGame, pMon, 0, 1);
     CHECK(MissilesOf(pMon, MISSILE_LIGHTUNIQUE) == 8);
-    CHECK((pMon->uTypeData.pUnitDataMonster->eMonsterType & 0x100) != 0);
+    CHECK((pMon->uTypeData.ptMonsterInfo->eMonsterType & 0x100) != 0);
     // Again in the same frame: no bolts, the flag cleared.
     D2Game::Monsters::CastLightningUniqueBolts(pGame, pMon, 0, 1);
     CHECK(MissilesOf(pMon, MISSILE_LIGHTUNIQUE) == 8);
-    CHECK((pMon->uTypeData.pUnitDataMonster->eMonsterType & 0x100) == 0);
+    CHECK((pMon->uTypeData.ptMonsterInfo->eMonsterType & 0x100) == 0);
 }
 
 TEST_CASE("monai: the bug lightning death burst fires two bolts in each of four directions") {
@@ -94,7 +94,7 @@ TEST_CASE("monai: the amplify damage curse puts the skills.txt target state on t
     REQUIRE(pMon != nullptr);
     D2SkillsTxt * pSkill = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + SKILL_AMPLIFYDAMAGE;
     // skills.txt Amplify Damage: auratargetstate amplifydamage.
-    REQUIRE(pSkill->auratargetstate == UNIT_STATE_AMPLIFYDAMAGE);
+    REQUIRE(pSkill->wAuraTargetState == UNIT_STATE_AMPLIFYDAMAGE);
     CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), UNIT_STATE_AMPLIFYDAMAGE));
     D2Game::Monsters::ApplyAmplifyDamageCurse(GetWorld()->pGame, pMon, tArena.Player(), 3);
     CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), UNIT_STATE_AMPLIFYDAMAGE));

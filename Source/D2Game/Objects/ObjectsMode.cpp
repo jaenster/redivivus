@@ -2741,7 +2741,7 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pObjectParam) {
       if (pObjectParam->nObjectClassId == OBJECTCLASS_TOWNPORTAL) {
         int32_t nPlayerPortalGUID = PLAYER::Player::GetPlayerUniqueId(pObjectParam->hPlayer);
         if (nPlayerPortalGUID != GetGUIDInline(pObjectParam->sArg.hObject) && pPairedPortal && nPlayerPortalGUID != D2Common::Units::GetGUID(pPairedPortal)) {
-          if (pObjectParam->sArg.pGame->bExpansion) {
+          if (pObjectParam->sArg.pGame->fExpansion) {
             if (pTxtLevelDefs->QuestFlagEx > 0 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, (eD2Quests)pTxtLevelDefs->QuestFlagEx, QUESTSTATE_Completed)) {
               UNIT::SUnit::InitUpdateEventAttachEventSound(pObjectParam->hPlayer, 0x13, pObjectParam->hPlayer);
               return 0;
@@ -3558,10 +3558,10 @@ BOOL __fastcall OperateFuncActivateHealingWell(D2ObjectOperateFnArg * pOperation
 
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
-        nMonLvl = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+        nMonLvl = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->bDifficultyLevel, pGame->fExpansion);
         nAct = (uint32_t)neAct;
-        nActMonLvlMin = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId_ActLevels[nAct][0], pGame->nDifficulty, pGame->bExpansion);
-        nVictimLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId_ActLevels[nAct][1], pGame->nDifficulty, pGame->bExpansion);
+        nActMonLvlMin = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId_ActLevels[nAct][0], pGame->bDifficultyLevel, pGame->fExpansion);
+        nVictimLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId_ActLevels[nAct][1], pGame->bDifficultyLevel, pGame->fExpansion);
         nVictimLevel -= nActMonLvlMin;
         if (nVictimLevel < 0) {
           nVictimLevel = -nVictimLevel;
@@ -3574,7 +3574,7 @@ BOOL __fastcall OperateFuncActivateHealingWell(D2ObjectOperateFnArg * pOperation
           nVictimLevel = nMonLvl >= nActMonLvlMin + nVictimLevel * 2 ? 2 : 1;
         }
 
-        pTreasure = D2Common::DATATBLS::MonsterTbls::GetChestTreasureClass((uint32_t)pGame->nDifficulty, nAct, nVictimLevel);
+        pTreasure = D2Common::DATATBLS::MonsterTbls::GetChestTreasureClass((uint32_t)pGame->bDifficultyLevel, nAct, nVictimLevel);
         if (!pTreasure) {
           return nullptr;
         }

@@ -175,7 +175,7 @@ TEST_CASE("skills3: PeriodicStatsCallback drops its timer once the item aura is 
     SkSrv::PeriodicStatsCallback(pGame, pUnit, 11, SKILL_MIGHT);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS) == 0);
     // Smite has no aurastate (-1 in skills.txt): the same.
-    REQUIRE(SkillTxt(97)->aurastate < 0);
+    REQUIRE(SkillTxt(97)->wAuraState < 0);
     D2Game::GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, (int)pGame->dwGameFrame + 50, 12, 97);
     SkSrv::PeriodicStatsCallback(pGame, pUnit, 12, 97);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS) == 0);

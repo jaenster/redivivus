@@ -141,10 +141,10 @@ txt D2LvlWarpTxt lvlwarp | D2Common::DATATBLS::LvlTbls::sgptWarpDefs | D2Common:
 
 # == UNIT ==
 UNIT.pMemory infra # game pool manager
-when UNIT.uTypeData on eType 0->ptPlrInfo 1->pUnitDataMonster 2->pUnitDataObject 3->pUnitDataMissile 4->pUnitDataItem else=skip # warps (5) have no unit data; FreeServerUnit switch SUnit.cpp:2295
+when UNIT.uTypeData on eType 0->ptPlrInfo 1->ptMonsterInfo 2->pUnitDataObject 3->hMissileData 4->pUnitDataItem else=skip # warps (5) have no unit data; FreeServerUnit switch SUnit.cpp:2295
 UNIT.pDrlgAct backref # pGame->pAct[nAct] SUnit.cpp:1620/2100
 when UNIT.pPath on eType 0,1,3->pDynamicPath 2,4,5->pStaticPath else=skip # Units.cpp GetPrecisionX: dynamic unless OBJECT/ITEM/WARP; FreeServerUnit SUnit.cpp:2301-2332
-UNIT.pAnimSeq txt # Merc::GetSequenceTxt -> MonSeqMonsterTbls.pMonSeqTxt (row of pTxtMonSeq) Units.cpp:1239
+UNIT.hAnimSequence txt # Merc::GetSequenceTxt -> MonSeqMonsterTbls.pMonSeqTxt (row of pTxtMonSeq) Units.cpp:1239
 UNIT.pAnimData asset animdata # record of the loaded AnimData table (AnimTblsGet), AnimTbls.cpp:163; process-wide file data
 UNIT.pGfxInfo client # only set in D2Client (Wall2.cpp:211)
 UNIT.pGfxDataCopy client # only set in D2Client (CUnit.cpp:1168)
@@ -165,9 +165,9 @@ UNIT.pMsgLast link # tail of the pMsgFirst list
 
 # == D2UnitDataUnion ==
 D2UnitDataUnion.ptPlrInfo own # alloc Units::AllocPlayerData Units.cpp:1940 / free Units::FreePlayerData Units.cpp:1985
-D2UnitDataUnion.pUnitDataMonster own # alloc Units::AllocUnit Units.cpp:416 / free Units::Free Units.cpp:438
+D2UnitDataUnion.ptMonsterInfo own # alloc Units::AllocUnit Units.cpp:416 / free Units::Free Units.cpp:438
 D2UnitDataUnion.pUnitDataObject own # alloc SUnit.cpp:2146 / free SUnit.cpp:2319
-D2UnitDataUnion.pUnitDataMissile own # alloc Missile.cpp:61 / free Missiles::ClearMissileUnitData SUnit.cpp:2326
+D2UnitDataUnion.hMissileData own # alloc Missile.cpp:61 / free Missiles::ClearMissileUnitData SUnit.cpp:2326
 D2UnitDataUnion.pUnitDataItem own # alloc Items.cpp:166 / free Items::Free SUnit.cpp:2330
 
 # == D2PathUnion ==
@@ -340,7 +340,7 @@ D2MonsterAiStrc.pAiSub own # list head: alloc MonsterAI.cpp:268 / free MonsterAI
 D2MissileStreamStrc.pStream own_array len=nStreamSize # alloc nStreamSize*sizeof(int) MisStream.cpp:163, realloc MisStream.cpp:167
 
 # == D2ItemInventoryNodeStrc ==
-D2ItemInventoryNodeStrc.pInventory own # socket inventory: alloc CreatePlayerInventory ItemMode.cpp:5043 / free Drop::FreeItemInventoryAndTimers SUnit.cpp:2329
+D2ItemInventoryNodeStrc.hContainer own # socket inventory: alloc CreatePlayerInventory ItemMode.cpp:5043 / free Drop::FreeItemInventoryAndTimers SUnit.cpp:2329
 D2ItemInventoryNodeStrc.pPrevItem unit # inventory item link
 D2ItemInventoryNodeStrc.pNextItem unit # inventory item link
 D2ItemInventoryNodeStrc.pPrevItemInPage unit # inventory item link
@@ -462,7 +462,7 @@ D2DrlgRoomExDataUnion.pRoomExDataPreset own # alloc Preset.cpp:1121 AllocRoomExD
 D2DrlgDeleteStrc.pNext link # pending-delete list owned by ROOM.pDrlgDelete
 
 # == D2RoomCollisionGridStrc ==
-D2RoomCollisionGridStrc.pMapStart own_array len=tCoords.nSizeGameX*tCoords.nSizeGameY # = &aMap[0], the block's tail (Collisn.cpp:214-219); an object inside the grid's own allocation
+D2RoomCollisionGridStrc.pwMap own_array len=tCoords.nSizeGameX*tCoords.nSizeGameY # = &aMap[0], the block's tail (Collisn.cpp:214-219); an object inside the grid's own allocation
 
 # == D2RoomCoordListStrc ==
 D2RoomCoordListStrc.pNext link # list owned by D2DrlgCoordListStrc.pCoord (free loop DrlgLogic.cpp:252)
@@ -603,7 +603,7 @@ SGAMEDATA._ptLock infra # alloc Server.cpp:3210 / DeleteCriticalSection Server.c
 SGAMEDATA.pMemoryPool infra # the game's pool allocator; FreeMemoryPool Server.cpp:714
 SGAMEDATA.pBnetGameData infra # pointer in uint32: "Battle.net game data ptr from pEventCallbackTable->fpSetGameData()"
 SGAMEDATA.pClient own # head of the game client list: alloc Clients.cpp:1811 / FreeClientList Clients.cpp:337-342 (Server.cpp:695)
-SGAMEDATA.pTimerQueue own # alloc Event.cpp:528 AllocTimerQueue / FreeTimerQueue Event.cpp:516
+SGAMEDATA.hEvents own # alloc Event.cpp:528 AllocTimerQueue / FreeTimerQueue Event.cpp:516
 SGAMEDATA.pAct own # AllocAct Level.cpp:389 / FreeAct Server.cpp:705-707 (zeroed); EnsureDrlgActLoaded Level.cpp:523 relies on null
 SGAMEDATA.pInactiveUnitList own # alloc SUnitInactive.cpp:392,1072 / free SUnitInactive.cpp:196, FreeAllInactiveLists SUnitInactive.cpp:1143
 SGAMEDATA.pMonsterRegion own first=1 limit=@D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize # only [1,nTxtLevelsSize) allocated (MonsterRegion.cpp:129-130) and freed (:164-169); slot 0 and the tail of [1024] never written, SGAMEDATA comes unzeroed from TSHashTable::New
@@ -648,7 +648,7 @@ TSLink<struct SGAMEDATA>.m_prevlink infra # Storm hash-table link to other games
 SCLIENT.pRealm infra # pointer-sized uint, realm handle: Clients.cpp:1529
 SCLIENT.pPlayer unit # the client's player unit
 SCLIENT.pSaveGame infra # save file buffer: alloc Clients.cpp:1232,1293 / free Clients.cpp:1290,1309
-SCLIENT.pGame backref # owning game
+SCLIENT.ptGame backref # owning game
 SCLIENT.hRoom link # "Current room of player": Clients.cpp:453,708,2177
 SCLIENT.pDispatchList infra # queued wire packets: Clients.cpp:1468-1496
 SCLIENT.pPacketList infra # queued wire packets: Clients.cpp:1473-1492

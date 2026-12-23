@@ -41,7 +41,7 @@ TEST_CASE("d2common: a new inventory is signed, empty and tied to its owner") {
     UNIT * pl = MakePlayer(0, 77);
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, pl);
     REQUIRE(inv != nullptr);
-    CHECK(inv->nSignatureMagic == 0x1020304);
+    CHECK(inv->dwDebugMagicTag == 0x1020304);
     CHECK(inv->pOwner == pl);
     CHECK(pl->pInventory == inv);
     CHECK(Inv::GetOwnerGUID(inv) == 77);
@@ -54,7 +54,7 @@ TEST_CASE("d2common: a new inventory is signed, empty and tied to its owner") {
     CHECK(Inv::GetOwnerGUID(inv) == 5);
 
     // A wrong signature makes every accessor refuse.
-    inv->nSignatureMagic = 0;
+    inv->dwDebugMagicTag = 0;
     CHECK(Inv::GetOwnerGUID(inv) == -1);
     Inv::SetOwnerGUID(inv, 9);
     CHECK(inv->nOwnerGUID == 5);
@@ -62,7 +62,7 @@ TEST_CASE("d2common: a new inventory is signed, empty and tied to its owner") {
     CHECK(Inv::ItemItemsInItem(inv) == 0);
     Inv::FreeInventory(inv);   // refused too
     CHECK(pl->pInventory == inv);
-    inv->nSignatureMagic = 0x1020304;
+    inv->dwDebugMagicTag = 0x1020304;
 
     Inv::FreeInventory(inv);
     CHECK(pl->pInventory == nullptr);
@@ -172,7 +172,7 @@ TEST_CASE("d2common: the cursor item belongs to the inventory until it is let go
     CHECK(Inv::CheckDoItemBelongToInventory(inv, &it->u) == 0);
     Inv::SetCursorItem(inv, &it->u);
     CHECK(Inv::INVENTORYGetHandItem(inv) == &it->u);
-    CHECK(Node(it).pInventory == inv);
+    CHECK(Node(it).hContainer == inv);
     CHECK(Inv::CheckDoItemBelongToInventory(inv, &it->u) == 1);
     CHECK(Inv::CheckDoItemBelongToInventory(other, &it->u) == 0);
     CHECK(Inv::IsItemOwnedBy(inv, &it->u) == &it->u);
@@ -183,7 +183,7 @@ TEST_CASE("d2common: the cursor item belongs to the inventory until it is let go
     // Clearing the cursor takes the item out and forgets its owner.
     Inv::SetCursorItem(inv, nullptr);
     CHECK(Inv::INVENTORYGetHandItem(inv) == nullptr);
-    CHECK(Node(it).pInventory == nullptr);
+    CHECK(Node(it).hContainer == nullptr);
     CHECK(it->data.nPlayerGUID == -1);
     CHECK(Inv::CheckDoItemBelongToInventory(inv, &it->u) == 0);
 
@@ -195,7 +195,7 @@ TEST_CASE("d2common: the cursor item belongs to the inventory until it is let go
     CHECK(Inv::CheckDoItemBelongToInventory(nullptr, &it->u) == 0);
     Inv::SetCursorItem(inv, &it->u);
     Inv::FreeInventory(inv);   // frees with the cursor item still held
-    CHECK(Node(it).pInventory == nullptr);
+    CHECK(Node(it).hContainer == nullptr);
     Inv::FreeInventory(other);
     free(it);
     free(pl);
@@ -245,7 +245,7 @@ TEST_CASE("d2common: items put into an item's inventory are chained in order") {
     CHECK(Inv::RemoveItem(inv, &r2->u) == &r2->u);
     CHECK(Inv::ItemItemsInItem(inv) == 2);
     CHECK(Inv::GetNextItem(&r1->u) == &r3->u);
-    CHECK(Node(r2).pInventory == nullptr);
+    CHECK(Node(r2).hContainer == nullptr);
     CHECK(Node(r2).eInventoryGridType == INVENTORY_GRID_TYPE_NONE);
     CHECK(Inv::RemoveItem(inv, &r2->u) == nullptr);
 
@@ -375,7 +375,7 @@ TEST_CASE("d2common: a player's backpack places items by neighbour score") {
     }
     CHECK(Inv::ItemItemsInItem(inv) == 2);
     Inv::FreeInventory(inv);
-    CHECK(Node(r1).pInventory == nullptr);
+    CHECK(Node(r1).hContainer == nullptr);
     free(r1);
     free(r2);
     free(cap);
@@ -397,7 +397,7 @@ TEST_CASE("d2common: an ownerless grid takes the first free slot until it is ful
     CHECK(Inv::FindItemGridPosition(inv, &axe->u, 0, &nX, &nY, 0) == 1);
     CHECK(nX == 0);
     CHECK(nY == 0);
-    CHECK(Node(ring).pInventory == nullptr);   // finding places nothing
+    CHECK(Node(ring).hContainer == nullptr);   // finding places nothing
 
     // Ten caps (2x2) fill the 10x4 page column by column.
     D2cTestItem * aCaps[10];
@@ -432,7 +432,7 @@ TEST_CASE("d2common: placing at coordinates checks bounds and overlap") {
     CHECK(Inv::PlaceItemAtCoords(inv, &cap->u, -1, 0, 0, 0, 0) == 0);
     REQUIRE(Inv::PlaceItemAtCoords(inv, &cap->u, 3, 1, 0, 0, 0) == 1);
     CHECK(Inv::PlaceItemAtCoords(inv, &cap2->u, 4, 2, 0, 0, 0) == 0);   // overlaps (4,2)
-    CHECK(Node(cap2).pInventory == nullptr);
+    CHECK(Node(cap2).hContainer == nullptr);
 
     int nX = -1;
     int nY = -1;

@@ -218,7 +218,7 @@ void __fastcall LeaveGame(uint32_t *, int nGameId, int nClass, int nLevel, int n
 void __fastcall GetDatabaseCharacter(SCLIENT * pRealmField, LPCSTR szCharName, DWORD dwClientId, LPCSTR szAccount) {
     const SCLIENT * pClient = (const SCLIENT *)((const char *)pRealmField - offsetof(SCLIENT, pRealm));
     const uint32_t nCookie = pClient->dwPlayerData;
-    const rd_game_id nGameId = pClient->pGame ? pClient->pGame->nServerToken : 0;
+    const rd_game_id nGameId = pClient->ptGame ? pClient->ptGame->nServerToken : 0;
     const rd_request_id nRequestId = ((rd_request_id)nCookie << 32) | (uint32_t)dwClientId;
     {
         LockGuard tLock(gRealmLock);
@@ -614,7 +614,7 @@ static int32_t __fastcall Chat(::SGAMEDATA * pGame, UNIT * pUnit, const char * s
     t.account_name = tAccount.sz;
     t.char_class = pClient->nClass;
     t.char_level = (uint32_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
-    t.char_status = pClient->nCharacterStatus;
+    t.char_status = pClient->wPlayerFlags;
     t.act = pClient->bAct;
     t.area = pRoom ? (uint32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
     t.x = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);

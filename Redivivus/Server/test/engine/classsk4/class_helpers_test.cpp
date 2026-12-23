@@ -100,7 +100,7 @@ TEST_CASE("classsk4: Energy Shield's absorb refuses what it cannot pay for and s
     CHECK_FALSE(Sor::ItemEventSorAuraManaAbsorb(Game(), 0, pUnit, nullptr, &tDamage, (eD2Skills)kEnergyShield, 5));
     Aim(pUnit, nullptr, X(pUnit), Y(pUnit));
     Cast(pUnit, kEnergyShield, 5);
-    REQUIRE(HasState(pUnit, SkillTxt(kEnergyShield)->aurastate));
+    REQUIRE(HasState(pUnit, SkillTxt(kEnergyShield)->wAuraState));
     // Mana enough for every absorb below (the cap is mana * 16 / calc2 per field).
     const int32_t nMaxMana = Stat(pUnit, STATS_MAXMANA);
     StatsEx::SetUnitStat(pUnit, STATS_MAXMANA, 5000 << 8, 0);
@@ -125,7 +125,7 @@ TEST_CASE("classsk4: Energy Shield's absorb refuses what it cannot pay for and s
     tDamage.dwFireDmg = 40 << 8;
     CHECK(Sor::ItemEventSorAuraManaAbsorb(Game(), 0, pUnit, pMonster, &tDamage, (eD2Skills)kEnergyShield, 5));
     CHECK(tDamage.dwFireDmg == (40 << 8));
-    CHECK_FALSE(HasState(pUnit, SkillTxt(kEnergyShield)->aurastate));
+    CHECK_FALSE(HasState(pUnit, SkillTxt(kEnergyShield)->wAuraState));
     StatsEx::SetUnitStat(pUnit, STATS_MAXMANA, nMaxMana, 0);
     Uncast(pUnit, aBefore);
     tPlayer.Reset();

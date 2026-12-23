@@ -184,11 +184,11 @@ TEST_CASE("quests: A1Q4 the classic cow portal recipe needs Terror's End") {
     ClearCain(pRec);
     Unset(pRec, QUEST_TerrorsEnd, QUESTSTATE_Completed);
     Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_Step0x11);
-    const int bExpansion = tPlayer.pGame->bExpansion;
-    tPlayer.pGame->bExpansion = 0;
+    const int bExpansion = tPlayer.pGame->fExpansion;
+    tPlayer.pGame->fExpansion = 0;
     // classic game, Diablo not killed: refused (returns 0, no Step0x11 on the game record)
     const BOOL bResult = A1Q4::CubeSpecialOutputCowPortal(tPlayer.pGame, tPlayer.pUnit);
-    tPlayer.pGame->bExpansion = bExpansion;
+    tPlayer.pGame->fExpansion = bExpansion;
     CHECK(bResult == 0);
     CHECK_FALSE(GameFlag(tPlayer.pGame, QUEST_TheSearchForCain, QUESTSTATE_Step0x11));
 }
@@ -260,12 +260,12 @@ TEST_CASE("quests: A1Q4 Akara's reward is a rare level 30 ring in Nightmare and 
     QuestScope tScope(tPlayer.pGame);
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_TheSearchForCain);
     D2QuestDataA1Q4Strc * pData = pQuest->pQuestSpecificData.pA1Q4;
-    const uint8_t nDifficulty = tPlayer.pGame->nDifficulty;
+    const uint8_t nDifficulty = tPlayer.pGame->bDifficultyLevel;
     // the difficulty switch in ScrollMessageCallback (message 0x76): Nightmare rare/30, Hell rare/60
     const int aLevel[2] = {30, 60};
     for (int d = 1; d <= 2; d++) {
         CAPTURE(d);
-        tPlayer.pGame->nDifficulty = (uint8_t)d;
+        tPlayer.pGame->bDifficultyLevel = (uint8_t)d;
         D2BitBufferStrc * pRec = Record(tPlayer);  // the record of that difficulty
         ClearCain(pRec);
         Set(pRec, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
@@ -280,7 +280,7 @@ TEST_CASE("quests: A1Q4 Akara's reward is a rare level 30 ring in Nightmare and 
         const bool bCompleted = Has(pRec, QUEST_TheSearchForCain, QUESTSTATE_Completed);
         const bool bAwaits = Has(pRec, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
         ClearCain(pRec);
-        tPlayer.pGame->nDifficulty = nDifficulty;
+        tPlayer.pGame->bDifficultyLevel = nDifficulty;
         CHECK(bCompleted);
         CHECK_FALSE(bAwaits);
         // JustCompleted on the record: journal 0xd and state 6

@@ -186,7 +186,7 @@ TEST_CASE("items4: HandleItemPickup rolls a code from both pools and promotes it
     tTable.aPools[0].adwCodes[0] = Code("hp1");
     tTable.aPools[1].nCount = 1;
     tTable.aPools[1].adwCodes[0] = Code("hax");
-    const D2DifficultyLevelsTxt * pDiff = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pGame->nDifficulty);
+    const D2DifficultyLevelsTxt * pDiff = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pGame->bDifficultyLevel);
     REQUIRE(pDiff != nullptr);
     int nHp1 = 0;
     int nHax = 0;

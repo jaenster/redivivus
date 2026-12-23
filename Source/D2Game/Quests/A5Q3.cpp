@@ -48,7 +48,7 @@ namespace D2Game::Quests::QUESTS::A5Q3 {
 // 1.14d mac: 0023f111
 BOOL __fastcall NotifyQuestState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
     if (bQuestStateResult || (bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_FinishedInPreviousGame) , bQuestStateResult != 0)) {
       bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_JustCompleted);
@@ -70,7 +70,7 @@ BOOL __fastcall NotifyQuestState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pAr
 // 1.14d mac: 00244dfa
 BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return 0;
@@ -127,7 +127,7 @@ namespace D2Game {
 // 1.14d mac: 0023cc89
 void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -187,8 +187,8 @@ BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
     if (!pUnit || UnitGetClass(pUnit) != 0x20f) {
       return 0;
     }
-    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      pMonsterAi = pUnit->uTypeData.pUnitDataMonster->pMonsterAi;
+    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      pMonsterAi = pUnit->uTypeData.ptMonsterInfo->pMonsterAi;
     } else {
       pMonsterAi = 0;
     }
@@ -292,10 +292,10 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
 static void __fastcall KillMonsterInstantly(::UNIT * pUnitStrc, D2QuestDataStrc * pQuestData) {
     D2MonsterAiStrc* pMonsterAi;
     D2ModeChangeStrc sKillInfo;
-    if (!pUnitStrc || UnitGetType(pUnitStrc) != UNIT_MONSTER || !pUnitStrc->uTypeData.pUnitDataMonster) {
+    if (!pUnitStrc || UnitGetType(pUnitStrc) != UNIT_MONSTER || !pUnitStrc->uTypeData.ptMonsterInfo) {
       pMonsterAi = 0;
     } else {
-      pMonsterAi = pUnitStrc->uTypeData.pUnitDataMonster->pMonsterAi;
+      pMonsterAi = pUnitStrc->uTypeData.ptMonsterInfo->pMonsterAi;
     }
 
     BOOL bHasAiSub = Monster::MonsterAI::HasAiSub(pMonsterAi);
@@ -328,8 +328,8 @@ static void sCleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
       D2MonsterAiStrc* pMonsterAi;
       pAnyaUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pSpecificData->nFrozenAnyaGUID);
       if (pAnyaUnit) {
-        if (UnitGetType(pAnyaUnit) == UNIT_MONSTER && pAnyaUnit->uTypeData.pUnitDataMonster) {
-          pMonsterAi = pAnyaUnit->uTypeData.pUnitDataMonster->pMonsterAi;
+        if (UnitGetType(pAnyaUnit) == UNIT_MONSTER && pAnyaUnit->uTypeData.ptMonsterInfo) {
+          pMonsterAi = pAnyaUnit->uTypeData.ptMonsterInfo->pMonsterAi;
         } else {
           pMonsterAi = 0;
         }
@@ -609,7 +609,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
       D2Quest33RewardListStrc* pClassRewards = &D2Quest33RewardListStrc_NORMAL;
       uint32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, STATS_LEVEL, 0);
-      switch (pQuestArgs->pGame->nDifficulty) {
+      switch (pQuestArgs->pGame->bDifficultyLevel) {
         case 1:
           if (pQuestArgs->pGame->nGameType == SGAMETYPE_SINGLEPLAYER || nPlayerLevel > 45) {
             pClassRewards = &D2Quest33RewardListStrc_NIGHTMARE;
@@ -693,7 +693,7 @@ BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
 // 1.14d mac: 0023f5c9
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits);
@@ -728,7 +728,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     D2UnitDataPlayerStrc* pPlayerData;
     pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer;
-    pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bIsJustCompleted;
     bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     BOOL bIsCompleted;
@@ -887,7 +887,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       RemovePlayerFromQuest(pQuestData, pQuestArgs);
       if (pQuestData->nStateFlag == 2) {
         ::SGAMEDATA* pGame = pQuestArgs->pGame;
-        D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+        D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
         if (D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_Completed) == 1 || D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_RewardAwaits) == 1) {
           return;
         }
@@ -1060,7 +1060,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
     struct UNIT* t2_c1 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(t2_c1);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits);
     if (bQuestStateResult) {
       return;
@@ -1636,7 +1636,7 @@ BOOL __fastcall OperateFuncRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperatio
       ::UNIT* pAttacker = pOperation->hPlayer;
       pGame = pOperation->sArg.pGame;
       pPlayerData = D2Common::Units::UnitGetPlayerInfo(pAttacker);
-      pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+      pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
       bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pPrisonQuest->eFilter, QUESTSTATE_Completed);
       if (!bQuestStateResult) {
         bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pPrisonQuest->eFilter, QUESTSTATE_RewardAwaits);

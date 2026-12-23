@@ -196,8 +196,8 @@ void __fastcall Unknown1(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 }
 
 D2MonStatsTxt * __fastcall GetMonsterData(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      return pUnit->uTypeData.pUnitDataMonster->pMonStatsTxt;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      return pUnit->uTypeData.ptMonsterInfo->pMonStatsTxt;
     }
 
     return nullptr;
@@ -247,8 +247,8 @@ void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
             D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, min(max(nScaled, 1), nNewValue), 0);
             if (UnitGetType(pUnit) == UNIT_MONSTER) {
               D2MonStatsTxt* pMonStatsTxt = GetMonsterData(pUnit);
-              if (pMonStatsTxt && pMonStatsTxt->DamageRegen) {
-                D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HPREGEN, (nNewValue >> 8) * pMonStatsTxt->DamageRegen >> 4, 0);
+              if (pMonStatsTxt && pMonStatsTxt->nRegenRate) {
+                D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HPREGEN, (nNewValue >> 8) * pMonStatsTxt->nRegenRate >> 4, 0);
               }
             }
           }
@@ -1142,7 +1142,7 @@ BOOL __fastcall CheckIfPickable(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pI
 
     const uint32_t dwCode = pItemsTxt->dwCode;
     if (dwCode == 0x20737361) { // "ass"
-      D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
       if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RadamentsLair, QUESTSTATE_Step0x05)) {
         return 0;
       }
@@ -1182,7 +1182,7 @@ BOOL __fastcall CheckIfPickable(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pI
     } else {
       for (uint32_t nRule = 0; nRule < _countof(gaQuestItemPickupRules); ++nRule) {
         if (pItemsTxt->bQuest == gaQuestItemPickupRules[nRule].nQuestItemBit) {
-          D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+          D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
           if (D2Common::QuestRecord::GetQuestState(pQuestRecord, gaQuestItemPickupRules[nRule].eQuestId, QUESTSTATE_Completed)) {
             return 0;
           }
@@ -1987,7 +1987,7 @@ void __fastcall DeleteItemFromInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       }
 
       eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
-      nPageResult = D2Common::Units::GetInventoryRecordId(pUnit, eInvPage, pGame->bExpansion);
+      nPageResult = D2Common::Units::GetInventoryRecordId(pUnit, eInvPage, pGame->fExpansion);
       D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0xf7b, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nPageResult, 0, eInvPage);
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
       if (bSendRemovePacket) {
@@ -3250,7 +3250,7 @@ uint32_t __fastcall HandleItemPickup(::SGAMEDATA * pGame, D2ItemCodeTableStrc * 
       return dwItemCode;
     }
 
-    D2DifficultyLevelsTxt* pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
+    D2DifficultyLevelsTxt* pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->bDifficultyLevel);
     if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (bPreferGood ? pDiffLevels->UberCodeOddsGood : pDiffLevels->UberCodeOddsNormal)) {
       dwItemCode = pItemTxtLine->dwUberCode;
       if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < (bPreferGood ? pDiffLevels->UltraCodeOddsGood : pDiffLevels->UltraCodeOddsNormal)) {
@@ -3458,7 +3458,7 @@ static BOOL __stdcall sPlaceItemInInventoryPage(::SGAMEDATA * pGame, int32_t bRe
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x749);
         exit(-1);
       } else {
-        bPutResult = D2Common::INVENTORY::Inventory::AutoPlaceItemInGrid(pInventory, pUnit2, D2Common::Units::GetInventoryRecordId(pUnit, (eInventoryPage)nInvPage, pGame->bExpansion), 0, 0, szSourceFile, nLine);
+        bPutResult = D2Common::INVENTORY::Inventory::AutoPlaceItemInGrid(pInventory, pUnit2, D2Common::Units::GetInventoryRecordId(pUnit, (eInventoryPage)nInvPage, pGame->fExpansion), 0, 0, szSourceFile, nLine);
         if (bPutResult) {
           if (bRemoveFromRoom) {
             pRoom = D2Common::Units::UnitGetRoom(pUnit2);
@@ -3530,7 +3530,7 @@ static D2_FORCEINLINE int ITEMMODE_ItemToInventoryInline(char* szSourceFile, int
 
     BOOL bAddToTrade = FALSE;
     BOOL bClearCursor = TRUE;
-    int32_t nInvRecord = D2Common::Units::GetInventoryRecordId(pUnit, eSrcPage, pGame->bExpansion);
+    int32_t nInvRecord = D2Common::Units::GetInventoryRecordId(pUnit, eSrcPage, pGame->fExpansion);
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
       switch (eSrcPage) {
         case INVPAGE_TRADEGRID1:
@@ -3630,7 +3630,7 @@ int __fastcall ItemToInventory(char * szSourceFile, int32_t bAutoPlaceGrid2, ::S
 
     BOOL bAddToTrade = FALSE;
     BOOL bClearCursor = TRUE;
-    const int32_t nInvRecord = D2Common::Units::GetInventoryRecordId(pUnit, eSrcPage, pGame->bExpansion);
+    const int32_t nInvRecord = D2Common::Units::GetInventoryRecordId(pUnit, eSrcPage, pGame->fExpansion);
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
       switch (eSrcPage) {
         case INVPAGE_TRADEGRID1:
@@ -3782,7 +3782,7 @@ BOOL __fastcall TakeItemToCursor(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nIte
 
       RemoveItemStates(pUnit, pItem);
       eSrcPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
-      nPageResult = D2Common::Units::GetInventoryRecordId(pUnit, eSrcPage, pGame->bExpansion);
+      nPageResult = D2Common::Units::GetInventoryRecordId(pUnit, eSrcPage, pGame->fExpansion);
       bIsMercPage = false;
       bCopyInv = true;
       if (UnitGetType(pUnit) == UNIT_PLAYER) {
@@ -4256,7 +4256,7 @@ BOOL __fastcall EquipItemToBodyLoc2(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD n
     }
 
     SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xd60);
-    int32_t nRecordId = D2Common::Units::GetInventoryRecordId(pUnit, '\0', pGame->bExpansion);
+    int32_t nRecordId = D2Common::Units::GetInventoryRecordId(pUnit, '\0', pGame->fExpansion);
     D2InventoryStrc* pInventory = pUnit->pInventory;
     ::UNIT* pOpposite;
     eD2BodyLocDWORD nSwapBodyLoc;
@@ -4623,7 +4623,7 @@ int __fastcall ExchangeInventoryItem(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD 
     }
 
     UnequipItemStats(pGame, pGridItem, pUnit, 0, 1);
-    D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0xf15, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pGridItem), D2Common::Units::GetYPosFromDynamicPathUnit(pGridItem), (eInventoryPage)D2Common::Units::GetInventoryRecordId(pUnit, eSrcInvPage, pGame->bExpansion), 0, eSrcInvPage);
+    D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0xf15, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pGridItem), D2Common::Units::GetYPosFromDynamicPathUnit(pGridItem), (eInventoryPage)D2Common::Units::GetInventoryRecordId(pUnit, eSrcInvPage, pGame->fExpansion), 0, eSrcInvPage);
 
     D2Common::ITEMS::Items::SetItemDataPage(pGridItem, INVPAGE_None);
     D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pGridItem);
@@ -4641,7 +4641,7 @@ int __fastcall ExchangeInventoryItem(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD 
     }
 
     D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pGridItem);
-    if (D2Common::INVENTORY::Inventory::PlaceItemAtCoords(pInventory, pSrcItem, nDestX, nDestY, D2Common::Units::GetInventoryRecordId(pUnit, eSrcInvPage, pGame->bExpansion), 0, eSrcInvPage)) {
+    if (D2Common::INVENTORY::Inventory::PlaceItemAtCoords(pInventory, pSrcItem, nDestX, nDestY, D2Common::Units::GetInventoryRecordId(pUnit, eSrcInvPage, pGame->fExpansion), 0, eSrcInvPage)) {
       D2Common::ITEMS::Items::SetItemDataExchangePage(pSrcItem, 0);
       D2Common::ITEMS::Items::SetItemDataPage(pSrcItem, eSrcInvPage);
       D2Common::Units::SetXForStaticUnit(pSrcItem, nDestX);
@@ -4913,7 +4913,7 @@ BOOL __fastcall UseItemAtCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItem
     }
 
     ::UNIT* pTarget = pUnit;
-    if (bUseMerc && UnitGetType(pUnit) == UNIT_PLAYER && pGame->bExpansion) {
+    if (bUseMerc && UnitGetType(pUnit) == UNIT_PLAYER && pGame->fExpansion) {
       if (!D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_HealingPotion) && !D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_ThawingPotion) && !D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_AntidotePotion)) {
         return 0;
       }
@@ -4986,7 +4986,7 @@ void __fastcall IdentifyItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem
     UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, UNITEVENTCALLBACK_FREEHOVER, pUnit);
 }
 
-// Server-side: sockets an item (nItemGUID) into a socketed container item (nContainerGUID) found via FindUnitFromTable on pUnit's game. Validates both are UNIT_ITEM, identified, socketable, that the container has free sockets, then inserts via PutItemInInventory and applies the socketed bonuses (ApplySocketedItem + stat refresh). If the result completes a runeword (and not a single-player/ladder restriction), rolls the runeword and refreshes durability/quantity, optionally clearing the cursor item. Refreshes the owner's inventory. Returns 1 on success, 0 on any validation failure; sets pOutResult->nSignatureMagic (0=processed, 1=item-not-found).
+// Server-side: sockets an item (nItemGUID) into a socketed container item (nContainerGUID) found via FindUnitFromTable on pUnit's game. Validates both are UNIT_ITEM, identified, socketable, that the container has free sockets, then inserts via PutItemInInventory and applies the socketed bonuses (ApplySocketedItem + stat refresh). If the result completes a runeword (and not a single-player/ladder restriction), rolls the runeword and refreshes durability/quantity, optionally clearing the cursor item. Refreshes the owner's inventory. Returns 1 on success, 0 on any validation failure; sets pOutResult->dwDebugMagicTag (0=processed, 1=item-not-found).
 // @sourcefile .\ITEMS\ItemMode.cpp
 BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemGUID, DWORD nContainerGUID, int32_t * pnOutResult, int32_t bApplyRuneword, int32_t bCopyInv, int32_t bCheckAnimMode, int32_t bHandleCursor) {
     if (!pGame) {
@@ -5200,7 +5200,7 @@ BOOL __fastcall EquipStoredItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUn
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1513);
       exit(-1);
     } else {
-      nPageResult = D2Common::Units::GetInventoryRecordId(pUnit, '\0', pGame->bExpansion);
+      nPageResult = D2Common::Units::GetInventoryRecordId(pUnit, '\0', pGame->fExpansion);
       D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0x1515, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pGridItem), D2Common::Units::GetYPosFromDynamicPathUnit(pGridItem), (eInventoryPage)nPageResult, 0, '\0');
       D2Common::ITEMS::Items::SetItemDataPage(pGridItem, INVPAGE_None);
       nEquipResult = D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pInventory, pGridItem, (uint32_t)eBodyLoc);
@@ -5776,7 +5776,7 @@ static void __stdcall sRemoveItemsFromCube(::SGAMEDATA * pGame, ::UNIT * pCube, 
         }
 
         eInventoryPage ePage = D2Common::ITEMS::Items::GetContainingInventoryPage(pInvItem);
-        int32_t nInvRecord = D2Common::Units::GetInventoryRecordId(pPlayer, ePage, pGame->bExpansion);
+        int32_t nInvRecord = D2Common::Units::GetInventoryRecordId(pPlayer, ePage, pGame->fExpansion);
         D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0x813, pInventory, D2Common::Units::GetXPosFromDynamicPathUnitInline(pInvItem), D2Common::Units::GetYPosFromDynamicPathUnitInline(pInvItem), (eInventoryPage)nInvRecord, 0, ePage);
         D2Common::Units::ChangeAnimMode(pRemove, ITEM_MODE_HAND);
         D2Common::ITEMS::Items::SetItemDataPage(pInvItem, INVPAGE_INVENTORY);

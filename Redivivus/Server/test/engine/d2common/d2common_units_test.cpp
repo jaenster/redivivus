@@ -71,7 +71,7 @@ struct Rooms {
         p->pRoomTiles = &tiles;
     }
     uint16_t Cell(ROOM * p, int nX, int nY) {
-        return p->pCollisionGrid->pMapStart[(nY - 200) * 20 + (nX - p->tCoords.nBackCornerGameX)];
+        return p->pCollisionGrid->pwMap[(nY - 200) * 20 + (nX - p->tCoords.nBackCornerGameX)];
     }
 };
 
@@ -508,7 +508,7 @@ TEST_CASE("d2common: small unit getters and setters") {
     UNIT * pMonster = Units::AllocUnit(nullptr, UNIT_MONSTER);
     REQUIRE(pMonster != nullptr);
     CHECK(pMonster->eType == UNIT_MONSTER);
-    CHECK(pMonster->uTypeData.pUnitDataMonster != nullptr);
+    CHECK(pMonster->uTypeData.ptMonsterInfo != nullptr);
     CHECK(pMonster->pPath.pDynamicPath == nullptr);
     Units::Free(pMonster);
     UNIT * pItem = Units::AllocUnit(nullptr, UNIT_ITEM);

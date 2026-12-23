@@ -77,7 +77,7 @@ TEST_CASE("skills4: Iron Maiden hands a cursed monster twice its damage back") {
     d2game_units::UnitScope tScope;
     UNIT * pUnit = tPlayer.Unit();
     SkSrv::SetSkill(pUnit, (eD2Skills)kIronMaiden, 1, 1);
-    REQUIRE(SkillTxt(kIronMaiden)->auratargetstate == UNIT_STATE_IRONMAIDEN);
+    REQUIRE(SkillTxt(kIronMaiden)->wAuraTargetState == UNIT_STATE_IRONMAIDEN);
     UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     // No curse: 0 and no damage; no damage dealt: 0.

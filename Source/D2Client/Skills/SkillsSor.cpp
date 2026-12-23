@@ -174,7 +174,7 @@ void __fastcall SetInfernoFrames(::UNIT * pUnit, int32_t nTotalFrames) {
       }
 
       if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
-        if (pUnit->pAnimSeq) {
+        if (pUnit->hAnimSequence) {
           D2Common::Units::SetSequenceFrame(pUnit, 8);
           pUnit->nFrameCount = 0x500;
         } else {

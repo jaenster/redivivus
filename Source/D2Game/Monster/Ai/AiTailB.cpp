@@ -321,7 +321,7 @@ int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, ::UNIT * pUni
       return 0;
     }
 
-    if (!pSkillTxt->ItemEffect) {
+    if (!pSkillTxt->nItemEffect) {
       return 0;
     }
 

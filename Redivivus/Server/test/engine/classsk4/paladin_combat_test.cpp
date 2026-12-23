@@ -110,7 +110,7 @@ TEST_CASE("classsk4: Blessed Hammer hits harder under Concentration") {
     Aim(pUnit, nullptr, X(pUnit), Y(pUnit));
     Cast(pUnit, kConcentration, 20);
     d2game_units::Tick(30);
-    REQUIRE(HasState(pUnit, SkillTxt(kConcentration)->aurastate));
+    REQUIRE(HasState(pUnit, SkillTxt(kConcentration)->wAuraState));
     Aim(pUnit, nullptr, X(pUnit) + 3, Y(pUnit));
     const int32_t nConcentrated = HammerMinDamage(pUnit);
     CHECK(nConcentrated > nPlain);

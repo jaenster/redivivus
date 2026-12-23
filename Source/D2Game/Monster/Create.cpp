@@ -90,7 +90,7 @@ static void __fastcall EquipFromClassTable(::UNIT * pUnit) {
     do {
       D2MonEquipEntryStrc sEquipEntry = *pEquipEntry;
       D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pEquipEntry->dwItemCode, &nItemId);
-      switch (pGame->nDifficulty) {
+      switch (pGame->bDifficultyLevel) {
         case DIFFICULTY_NIGHTMARE:
           sEquipEntry.dwItemCode = pItemsTxt->dwUberCode;
           break;
@@ -1161,13 +1161,13 @@ BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, ROOM * pRoom, int32_t
 // 1.14d mac: 001e3245
 BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY) {
     D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
-    if (!pLevelTxt->nValidMonCount) {
+    if (!pLevelTxt->bMonTot) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f0);
       exit(-1);
     }
 
-    int nMonIndex = D2Common::Seed::RandomRandomNumberSelector(pRoom ? &pRoom->sSeed : nullptr, (uint32_t)pLevelTxt->nValidMonCount);
-    int nMonCount = pLevelTxt->nValidMonCount;
+    int nMonIndex = D2Common::Seed::RandomRandomNumberSelector(pRoom ? &pRoom->sSeed : nullptr, (uint32_t)pLevelTxt->bMonTot);
+    int nMonCount = pLevelTxt->bMonTot;
     int nClassId = -1;
     int i;
     for (i = 0; i < nMonCount; i++) {

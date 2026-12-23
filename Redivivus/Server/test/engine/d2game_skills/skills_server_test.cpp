@@ -141,8 +141,8 @@ TEST_CASE("skills: a skill point buys one skill level and a reset refunds every 
     CHECK(BaseLevel(pUnit, kFireBolt) == 2);
     CHECK_FALSE(SkSrv::AllocSkillPoint(pUnit, (eD2Skills)-1));
     // Warmth is a passive: its passivestate goes on with the first point (AllocSkillPoint).
-    if (SkillTxt(kWarmth)->passivestate > 0) {
-        CHECK(HasState(pUnit, SkillTxt(kWarmth)->passivestate));
+    if (SkillTxt(kWarmth)->wPassiveState > 0) {
+        CHECK(HasState(pUnit, SkillTxt(kWarmth)->wPassiveState));
     }
     // ClearSkills refunds the three levels and zeroes both skills.
     SkSrv::ClearSkills(Game(), pUnit);

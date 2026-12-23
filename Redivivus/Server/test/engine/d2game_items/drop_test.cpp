@@ -123,7 +123,7 @@ TEST_CASE("d2game items: the room spawners make ground items of the asked catego
     Where & w = Town();
     // Item type filter -1 takes any type (sIsItemClassEligible); a type with no candidate would make
     // the roll read an unfilled slot, so the cases only use -1 and types items.txt has at level 1.
-    const int32_t nTownLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(LEVEL_RogueEncampment, w.pGame->nDifficulty, w.pGame->bExpansion);
+    const int32_t nTownLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(LEVEL_RogueEncampment, w.pGame->bDifficultyLevel, w.pGame->fExpansion);
     const int32_t nItemLevel = nTownLevel > 1 ? nTownLevel - 1 : 1;
     for (int i = 0; i < 20; i++) {
         POINT tAt = {w.nX + 2, w.nY + 2};

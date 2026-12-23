@@ -46,7 +46,7 @@ struct Npc {
     }
 
     D2MonsterAiStrc * Ai() const {
-        return pNpc && pNpc->uTypeData.pUnitDataMonster ? pNpc->uTypeData.pUnitDataMonster->pMonsterAi : nullptr;
+        return pNpc && pNpc->uTypeData.ptMonsterInfo ? pNpc->uTypeData.ptMonsterInfo->pMonsterAi : nullptr;
     }
 
     D2GameNpcStrc * Data() const {

@@ -41,9 +41,9 @@ namespace D2Client::GAME::Game {
     pThis->nGameType = pSource->nGameType;
     pThis->nTemplateLevel = pSource->nTemplateLevel;
     pThis->nReserved = pSource->nReserved;
-    pThis->nDifficulty = pSource->nDifficulty;
+    pThis->bDifficultyLevel = pSource->bDifficultyLevel;
     pThis->nLadder = pSource->nLadder;
-    pThis->bExpansion = pSource->bExpansion;
+    pThis->fExpansion = pSource->fExpansion;
     pThis->eGameType = pSource->eGameType;
     pThis->wItemFormat = pSource->wItemFormat;
     pThis->pInitSeed.nSeedLow = pSource->pInitSeed.nSeedLow;
@@ -61,7 +61,7 @@ namespace D2Client::GAME::Game {
     pThis->dwCycleLastSecond = pSource->dwCycleLastSecond;
     pThis->dwCycleCount = pSource->dwCycleCount;
     pThis->dwTickCount = pSource->dwTickCount;
-    pThis->pTimerQueue = pSource->pTimerQueue;
+    pThis->hEvents = pSource->hEvents;
     pThis->pAct[0] = pSource->pAct[0];
     pThis->pAct[1] = pSource->pAct[1];
     pThis->pAct[2] = pSource->pAct[2];

@@ -351,7 +351,7 @@ TEST_CASE("d2common: a monster's sequence skill gives its monseq frames and even
     // Entering the sequence mode (14) starts the sequence: its frames, at frame 0, sped 0x100.
     const int32_t nMode = pUnit->eAnimMode.field_1c;
     REQUIRE(D2Common::Units::ChangeAnimMode(pUnit, MMODE_SEQUENCE) == 1);
-    CHECK(pUnit->pAnimSeq == pTbl->pMonSeqTxt);
+    CHECK(pUnit->hAnimSequence == pTbl->pMonSeqTxt);
     const int32_t nSeqFrameCount = pUnit->nSeqFrameCount;
     const int32_t nFrameCount = pUnit->nFrameCount;
     const int32_t nSeqFrame = pUnit->nSeqFrame;
@@ -365,7 +365,7 @@ TEST_CASE("d2common: a monster's sequence skill gives its monseq frames and even
     }
     CHECK(D2Common::Units::GetEventFrameInfo(pUnit, 0x90) == 0);
     REQUIRE(D2Common::Units::ChangeAnimMode(pUnit, nMode) == 1);
-    CHECK(pUnit->pAnimSeq == nullptr);
+    CHECK(pUnit->hAnimSequence == nullptr);
 }
 
 // The Jab sequence tables' first two rows point at records in 1.14d's .data at 00746708 (13) and

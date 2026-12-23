@@ -370,7 +370,7 @@ void __fastcall AttachToHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pHost
             GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
             GAME::Event::TriggerImmediate(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill, nSkillLevel);
             pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
-            Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) ? pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr, 0x10);
+            Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) ? pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral : nullptr, 0x10);
             break;
           }
     }
@@ -430,7 +430,7 @@ BOOL __fastcall SrvDoFuncAttachOrDetachFromHost(::SGAMEDATA * pGame, ::UNIT * pU
       return 0;
     }
 
-    short int eAuraState = pSkillsTxt->aurastate;
+    short int eAuraState = pSkillsTxt->wAuraState;
     if (eAuraState < 0 || (int)eAuraState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
@@ -552,7 +552,7 @@ static void __stdcall sApplyAuraBuff(::UNIT * pUnit, ::UNIT * pTarget, eD2Skills
     sStateExArg.nSkillLvl = nSkillLvl;
     sStateExArg.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->auralencalc, eSkill, nSkillLvl);
     sStateExArg.eStat = ~STATS_STRENGTH;
-    sStateExArg.eAuraState = (eD2States)pSkillRecord->auratargetstate;
+    sStateExArg.eAuraState = (eD2States)pSkillRecord->wAuraTargetState;
     D2StatListExStrc* pStatList = SkillsServer::SetStateWithExpiryTime(&sStateExArg);
     if (!pStatList) {
       return;
@@ -580,8 +580,8 @@ static void __stdcall sTransformMonsterClass(::UNIT * pUnit, DWORD dwSkillLvlOrM
     DWORD nUpgradedClassId = D2Common::Monsters::MONSTERS::GetMonsterClassByDifficulty(nNewClassId, nDifficulty);
     Monster::TransformMonsterClass(pGame, pUnit2, nUpgradedClassId, dwSkillLvlOrMode);
     D2AiGeneralStrc* pMonsterAiGeneral;
-    if (UnitGetType(pUnit2) == UNIT_MONSTER && pUnit2->uTypeData.pUnitDataMonster) {
-      pMonsterAiGeneral = pUnit2->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (UnitGetType(pUnit2) == UNIT_MONSTER && pUnit2->uTypeData.ptMonsterInfo) {
+      pMonsterAiGeneral = pUnit2->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pMonsterAiGeneral = 0;
     }
@@ -612,10 +612,10 @@ BOOL __fastcall SrvDoFuncConditionalTransformOrBuff(::SGAMEDATA * pGame, ::UNIT 
     if (!pSkillRecord) {
       return 0;
     }
-    if (pSkillRecord->auratargetstate < 0) {
+    if (pSkillRecord->wAuraTargetState < 0) {
       return 0;
     }
-    if ((int)pSkillRecord->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
+    if ((int)pSkillRecord->wAuraTargetState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
 
@@ -631,7 +631,7 @@ BOOL __fastcall SrvDoFuncConditionalTransformOrBuff(::SGAMEDATA * pGame, ::UNIT 
         sApplyAuraBuff(pUnit, pTarget, eSkill, nSkillLvl);
         return 1;
       }
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, (int)pSkillRecord->auratargetstate)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, (int)pSkillRecord->wAuraTargetState)) {
         sApplyAuraBuff(pUnit, pTarget, eSkill, nSkillLvl);
         return 1;
       }
@@ -713,7 +713,7 @@ void __fastcall OnDeathSpawnExpire(::UNIT * pUnit, eD2States eState, D2StatListE
       nSkillId = D2Common::Stats::StatsEx::GetSkillId(nStatListParam);
       pSkillRecord = (int)nSkillId >= 0 && (int)nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
       if (pSkillRecord) {
-        sSummonId = pSkillRecord->summon;
+        sSummonId = pSkillRecord->wSummon;
         if (sSummonId > 0 && (int)sSummonId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
           nSummonMonStatsId = (int)sSummonId;
         }
@@ -906,7 +906,7 @@ BOOL __fastcall SrvDoFuncCorpseConsumptionAura(::SGAMEDATA * pGame, ::UNIT * pUn
     if (!pSkillRecord) {
       return 0;
     }
-    if (pSkillRecord->aurastate < 0 || (int)pSkillRecord->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
+    if (pSkillRecord->wAuraState < 0 || (int)pSkillRecord->wAuraState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
     if (pUnit) {
@@ -921,7 +921,7 @@ BOOL __fastcall SrvDoFuncCorpseConsumptionAura(::SGAMEDATA * pGame, ::UNIT * pUn
 
     D2Common::DATATBLS::ItemStats::SetState(pTarget, UNIT_STATE_CORPSE_NODRAW, 1);
     D2Common::Unit::RoomLinkUnitToUpdateList(pTarget);
-    SkillsServer::CreateTimedAuraStatList(pGame, pUnit, pUnit, (int)pSkillRecord->aurastate, eSkill, nSkillLvl);
+    SkillsServer::CreateTimedAuraStatList(pGame, pUnit, pUnit, (int)pSkillRecord->wAuraState, eSkill, nSkillLvl);
     return 1;
 }
 
@@ -1138,10 +1138,10 @@ BOOL __fastcall SrvDoFuncBaalTentacle(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
     pUnit->sSeed.nSeedHigh = sNewSeed.nSeedHigh;
     pUnit->sSeed.nSeedLow = sNewSeed.nSeedLow;
     int32_t nSpawnCount;
-    nSpawnCount = (uint32_t)pGame->nDifficulty + (int)(sNewSeed.nSeedLow / 3) * -3 + 2 + sNewSeed.nSeedLow;
+    nSpawnCount = (uint32_t)pGame->bDifficultyLevel + (int)(sNewSeed.nSeedLow / 3) * -3 + 2 + sNewSeed.nSeedLow;
     ::SGAMEDATA* pGameLocal;
     pGameLocal = pGame;
-    D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, (int*)&nMonStatsId, &nOffsetX, &nOffsetY, &eSpawnAnimMode, (uint32_t)pGame->nDifficulty, nullptr);
+    D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, (int*)&nMonStatsId, &nOffsetX, &nOffsetY, &eSpawnAnimMode, (uint32_t)pGame->bDifficultyLevel, nullptr);
     ::UNIT* pSpawnedMinion;
     pSpawnedMinion = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     nBaseX = pSpawnedMinion ? D2Common::Units::GetXPosFromDynamicPathUnitInline(pSpawnedMinion) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);

@@ -204,7 +204,7 @@ TEST_CASE("pandemonium engine: Uber Baal raises a tentacle on his rolls, keeps h
     REQUIRE(pBaal != nullptr);
     const int32_t nArmor = Skill(pBaal, 8);
     REQUIRE(nArmor >= 0);
-    const int32_t nState = EngineTest::SkillsRow(nArmor)->aurastate;
+    const int32_t nState = EngineTest::SkillsRow(nArmor)->wAuraState;
     REQUIRE(nState >= 0);
 
     // no armour: the think puts it up and does nothing after

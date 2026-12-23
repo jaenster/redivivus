@@ -1179,8 +1179,8 @@ check_range:
         const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
         GAME::Msg::D2GSSendIntIntIntInt(0x59, eUnitType, nUnitId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->hSelected), nTargetY);
         pTargetUnit = pUnderMouse->hSelected;
-        if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER && pTargetUnit->uTypeData.pUnitDataMonster) {
-          pTargetUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags |= 1;
+        if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER && pTargetUnit->uTypeData.ptMonsterInfo) {
+          pTargetUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.wClientFlags |= 1;
         }
         UnitMode::SetAnimMode(pUnderMouse->hSelected, MMODE_NEUTRAL);
       }

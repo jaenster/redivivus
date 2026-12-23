@@ -1808,10 +1808,10 @@ BOOL __fastcall CltDoFuncMonComponentOffsetMissileA(::UNIT * pUnit, eD2Skills eS
     if (nMissileId < 0 || nMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
-    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.ptMonsterInfo) {
       byComponentIdx = 0;
     } else {
-      byComponentIdx = pUnit->uTypeData.pUnitDataMonster->Components[10];
+      byComponentIdx = pUnit->uTypeData.ptMonsterInfo->Components[10];
     }
 
     nMissileId += byComponentIdx;
@@ -1849,10 +1849,10 @@ BOOL __fastcall CltDoFuncMonComponentOffsetMissileB(::UNIT * pUnit, eD2Skills eS
     if (!(nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
-    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.ptMonsterInfo) {
       byComponentIdx = 0;
     } else {
-      byComponentIdx = pUnit->uTypeData.pUnitDataMonster->Components[0xb];
+      byComponentIdx = pUnit->uTypeData.ptMonsterInfo->Components[0xb];
     }
 
     nMissileId += byComponentIdx;

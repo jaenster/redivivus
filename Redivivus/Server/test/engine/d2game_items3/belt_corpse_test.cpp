@@ -31,8 +31,8 @@ int CountMode(UNIT * pUnit, const char * szCode, int nMode) {
 struct NormalDifficulty {
     ::SGAMEDATA * pGame;
     uint8_t nSaved;
-    explicit NormalDifficulty(::SGAMEDATA * p) : pGame(p), nSaved(p->nDifficulty) { pGame->nDifficulty = 0; }
-    ~NormalDifficulty() { pGame->nDifficulty = nSaved; }
+    explicit NormalDifficulty(::SGAMEDATA * p) : pGame(p), nSaved(p->bDifficultyLevel) { pGame->bDifficultyLevel = 0; }
+    ~NormalDifficulty() { pGame->bDifficultyLevel = nSaved; }
 };
 
 }  // namespace

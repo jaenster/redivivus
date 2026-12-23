@@ -15,14 +15,14 @@ namespace CItems = D2Common::ITEMS::Items;
 // Restores the game's expansion flag however the case leaves.
 class ClassicScope {
 public:
-    explicit ClassicScope(::SGAMEDATA * pGame) : m_pGame(pGame), m_bWas(pGame->bExpansion) { pGame->bExpansion = 0; }
-    ~ClassicScope() { m_pGame->bExpansion = m_bWas; }
+    explicit ClassicScope(::SGAMEDATA * pGame) : m_pGame(pGame), m_bWas(pGame->fExpansion) { pGame->fExpansion = 0; }
+    ~ClassicScope() { m_pGame->fExpansion = m_bWas; }
     ClassicScope(const ClassicScope &) = delete;
     ClassicScope & operator=(const ClassicScope &) = delete;
 
 private:
     ::SGAMEDATA * m_pGame;
-    decltype(SGAMEDATA::bExpansion) m_bWas;
+    decltype(SGAMEDATA::fExpansion) m_bWas;
 };
 
 }  // namespace

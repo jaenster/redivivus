@@ -298,7 +298,7 @@ TEST_CASE("quests: A5Q3 Anya's weapon tier follows difficulty and character leve
     D2QuestDataStrc * pQuest = Prison(pGame);
     ScopedNpc tAnya(*p, kAnya);
     REQUIRE(tAnya.Get() != nullptr);
-    const uint8_t nDifficulty = pGame->nDifficulty;
+    const uint8_t nDifficulty = pGame->bDifficultyLevel;
     // Nightmare above level 45: the exceptional barbarian helms ba6..baa; Hell above 65: the elite
     // bab..baf (the 1.14d tables ScrollMessageCallback picks for difficulty 1 and 2).
     struct Tier {
@@ -311,7 +311,7 @@ TEST_CASE("quests: A5Q3 Anya's weapon tier follows difficulty and character leve
         {2, 66, {"bab ", "bac ", "bad ", "bae ", "baf "}},
     };
     for (const Tier & t : aTiers) {
-        pGame->nDifficulty = t.nDifficulty;
+        pGame->bDifficultyLevel = t.nDifficulty;
         D2BitBufferStrc * pRecord = Record(*p);
         ClearQuest(pRecord, QUEST_PrisonOfIce);
         Set(pRecord, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits);
@@ -339,7 +339,7 @@ TEST_CASE("quests: A5Q3 Anya's weapon tier follows difficulty and character leve
         CHECK(NewUnits(pGame, UNIT_ITEM, aItems2).empty());
         ClearQuest(pRecord, QUEST_PrisonOfIce);
     }
-    pGame->nDifficulty = nDifficulty;
+    pGame->bDifficultyLevel = nDifficulty;
 }
 
 TEST_CASE("quests: A5Q3 the read Scroll of Resistance adds 10 resistance per difficulty") {

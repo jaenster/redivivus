@@ -106,9 +106,9 @@ union D2UnitDataUnion {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
     /* 0x00 */ struct D2UnitDataPlayerStrc * ptPlrInfo;
-    /* 0x00 */ struct D2UnitDataMonsterStrc * pUnitDataMonster;
+    /* 0x00 */ struct D2UnitDataMonsterStrc * ptMonsterInfo;
     /* 0x00 */ struct D2UnitDataObjectStrc * pUnitDataObject;
-    /* 0x00 */ struct D2UnitDataMissileStrc * pUnitDataMissile;
+    /* 0x00 */ struct D2UnitDataMissileStrc * hMissileData;
     /* 0x00 */ struct D2UnitDataItemStrc * pUnitDataItem;
 };
 
@@ -140,7 +140,7 @@ struct UNIT {
     /* 0x20 */ D2SeedStrc sSeed;
     /* 0x28 */ int nInitSeed;
     /* 0x2C */ D2PathUnion pPath;
-    /* 0x30 */ struct D2MonSeqTxt * pAnimSeq;
+    /* 0x30 */ struct D2MonSeqTxt * hAnimSequence;
     /* 0x34 */ int nSeqFrameCount;
     /* 0x38 */ int nSeqFrame;
     /* 0x3C */ uint32_t nSeqAnimSpeed;

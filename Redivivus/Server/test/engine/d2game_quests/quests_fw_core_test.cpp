@@ -290,7 +290,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
     // A monster killer resolves to its owner when the owner type is 0 (a player).
     UNIT * pMinion = MonsterNear(tPlayer, 0, -3, -3);
     REQUIRE(pMinion != nullptr);
-    D2AiGeneralStrc * pAi = pMinion->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc * pAi = pMinion->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     REQUIRE(pAi != nullptr);
     if (pAi->pGame) {
         const int nOwnerWas = pAi->nOwnerGUIDEx;
@@ -589,7 +589,7 @@ TEST_CASE("quests: framework the debug print, state setters and introduction loo
     CHECK(Q::GetSistersToTheSlaughterSpecificFlag(pGame) == 1);
     // GetPlayerInteractedNpcs @00543540: the player's table for the game's difficulty.
     CHECK(Q::GetPlayerInteractedNpcs(pGame, tPlayer.pUnit) ==
-          D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pInteractedNPCs[pGame->nDifficulty]);
+          D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pInteractedNPCs[pGame->bDifficultyLevel]);
     // FreeQuestDataList frees a unit's list: a list built by attaching, handed back.
     UNIT * pMonster = MonsterNear(tPlayer, 0);
     REQUIRE(pMonster != nullptr);

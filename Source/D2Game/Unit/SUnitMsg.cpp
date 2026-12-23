@@ -447,20 +447,20 @@ void __fastcall PlayerSendStateListToClient(::UNIT * pUnit, SCLIENT * pClient) {
               const uint16_t nLayer = aStats[j].uKey.sKey.wSubIndex;
               int nValue = aStats[j].nStatValue;
               D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
-              if (pItemStatCost && pItemStatCost->sendBits > 0) {
-                if (pItemStatCost->sendBits < 32) {
+              if (pItemStatCost && pItemStatCost->bSendBits > 0) {
+                if (pItemStatCost->bSendBits < 32) {
                   if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
-                    const int nMin = -1 << (pItemStatCost->sendBits - 1);
-                    nValue = D2_MIN(D2_MAX(nValue, nMin), (1 << (pItemStatCost->sendBits - 1)) - 1);
+                    const int nMin = -1 << (pItemStatCost->bSendBits - 1);
+                    nValue = D2_MIN(D2_MAX(nValue, nMin), (1 << (pItemStatCost->bSendBits - 1)) - 1);
                   } else {
-                    nValue = D2_MIN(D2_MAX(nValue, 0), (1 << pItemStatCost->sendBits) - 1);
+                    nValue = D2_MIN(D2_MAX(nValue, 0), (1 << pItemStatCost->bSendBits) - 1);
                   }
                 }
                 Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nStatId, 9);
-                if (pItemStatCost->sendParamBits) {
-                  Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nLayer, pItemStatCost->sendParamBits);
+                if (pItemStatCost->bSendParamBits) {
+                  Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nLayer, pItemStatCost->bSendParamBits);
                 }
-                Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nValue, pItemStatCost->sendBits);
+                Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nValue, pItemStatCost->bSendBits);
               }
             }
             Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, 0x1ff, 9);
@@ -520,20 +520,20 @@ void __fastcall PlayerSendStateDeltaToClient(::UNIT * pUnit, SCLIENT * pClient) 
                   const uint16_t nLayer = aStats[j].uKey.sKey.wSubIndex;
                   int nValue = aStats[j].nStatValue;
                   D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
-                  if (pItemStatCost && pItemStatCost->sendBits > 0) {
-                    if (pItemStatCost->sendBits < 32) {
+                  if (pItemStatCost && pItemStatCost->bSendBits > 0) {
+                    if (pItemStatCost->bSendBits < 32) {
                       if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
-                        const int nMin = -1 << (pItemStatCost->sendBits - 1);
-                        nValue = D2_MIN(D2_MAX(nValue, nMin), (1 << (pItemStatCost->sendBits - 1)) - 1);
+                        const int nMin = -1 << (pItemStatCost->bSendBits - 1);
+                        nValue = D2_MIN(D2_MAX(nValue, nMin), (1 << (pItemStatCost->bSendBits - 1)) - 1);
                       } else {
-                        nValue = D2_MIN(D2_MAX(nValue, 0), (1 << pItemStatCost->sendBits) - 1);
+                        nValue = D2_MIN(D2_MAX(nValue, 0), (1 << pItemStatCost->bSendBits) - 1);
                       }
                     }
                     Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nStatId, 9);
-                    if (pItemStatCost->sendParamBits) {
-                      Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nLayer, pItemStatCost->sendParamBits);
+                    if (pItemStatCost->bSendParamBits) {
+                      Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nLayer, pItemStatCost->bSendParamBits);
                     }
-                    Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nValue, pItemStatCost->sendBits);
+                    Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nValue, pItemStatCost->bSendBits);
                   }
                 }
                 Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, 0x1ff, 9);

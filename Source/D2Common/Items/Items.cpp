@@ -4732,7 +4732,7 @@ uint8_t __stdcall GetTxtItemTypesVarinvgfx(UNIT * pUnit) {
     eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
-      return pItemTypesTxt->varinvgfx;
+      return pItemTypesTxt->bVarInvGfx;
     }
 
     return 0;
@@ -4750,7 +4750,7 @@ D2Row_char_32 * __stdcall GetTxtItemTypesInvgfx(UNIT * pUnit, uint32_t nGfxIndex
     eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
-      return pItemTypesTxt->invgfx + min(max((int)nGfxIndex, 0), (uint8_t)pItemTypesTxt->varinvgfx - 1); // steer-ok: windef.h min/max macros
+      return pItemTypesTxt->invgfx + min(max((int)nGfxIndex, 0), (uint8_t)pItemTypesTxt->bVarInvGfx - 1); // steer-ok: windef.h min/max macros
     }
 
     return (D2Row_char_32*)(char (*)[32])gpszItemNoInvGfx;
