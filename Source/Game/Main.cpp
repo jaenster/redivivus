@@ -665,7 +665,7 @@ static _SERVICE_STATUS gszCommandLineLocaleCode = {}; D2_STATIC_GUARD(gszCommand
 #endif
 namespace Game::Main {
 fnAppModeRun * CurrentApplication = (fnAppModeRun *)0x00000000; D2_GLOBAL_GUARD(CurrentApplication, "Game::Main::CurrentApplication");
-eD2ApplicationMode geModState = APPMODE_mode0; D2_GLOBAL_GUARD(geModState, "Game::Main::geModState");
+MODSTATE geModState = APPMODE_mode0; D2_GLOBAL_GUARD(geModState, "Game::Main::geModState");
 #if defined(_WIN32)
 SERVICE_STATUS_HANDLE ghServiceCtrlHandler = nullptr; D2_GLOBAL_GUARD(ghServiceCtrlHandler, "Game::Main::ghServiceCtrlHandler");
 #endif
@@ -1701,7 +1701,7 @@ BOOL __stdcall LibLoadAdvapi32() {
 #endif
 #if !D2_MAC_CARBON
 // @sourcefile .\Main.cpp
-static int __stdcall sCheckIfApplicationModeIsInCommandLineAndSetItToArgument(eD2ApplicationMode * eAppMode, char * szText) {
+static int __stdcall sCheckIfApplicationModeIsInCommandLineAndSetItToArgument(MODSTATE * eAppMode, char * szText) {
     // Static local variables (originally global data)
     static char * gApplicationModeCommandLineArgumentArray[6] = { (char*)"modstate0", (char*)"client", (char*)"server", (char*)"multiplayer", (char*)"launcher", (char*)"expand" }; D2_STATIC_GUARD(gApplicationModeCommandLineArgumentArray, "Game::Main::sCheckIfApplicationModeIsInCommandLineAndSetItToArgument::gApplicationModeCommandLineArgumentArray");
 
@@ -1715,7 +1715,7 @@ static int __stdcall sCheckIfApplicationModeIsInCommandLineAndSetItToArgument(eD
     Storm::Source::SSTR::SStrCopy(szCmdLineCopy, szText, (int32_t)(nStrLen + 1));
     pszCmdToken = strtok(szCmdLineCopy, "-");
     while (pszCmdToken) {
-      eD2ApplicationMode eMode;
+      MODSTATE eMode;
       eMode = APPMODE_mode0;
       do {
         pszModeStr = gApplicationModeCommandLineArgumentArray[eMode];
@@ -1809,7 +1809,7 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv) {
     CreateRegedit();
 #endif
     char* szCommandLine = szRawCommandLine;
-    eD2ApplicationMode eAppMode = APPMODE_launcher;
+    MODSTATE eAppMode = APPMODE_launcher;
     sCheckIfApplicationModeIsInCommandLineAndSetItToArgument(&eAppMode, szRawCommandLine);
     InitD2IniAndIgnorelist(&pD2IniData, szCommandLine);
     pD2IniData.pTrueFunction = AllowExpansionCallback;

@@ -17,7 +17,7 @@
 // Names the original used for which the tree has no type yet are declared at the end, as incomplete
 // types only: the evidence gives their names (and some sizes), never their fields.
 //
-// ROOM, TCOFHEADER, ARCHIVEREC, FILEREC, REQUEST, AUDIOSTREAM and UNIT carry the original's name themselves and need no alias.
+// ROOM, TCOFHEADER, ARCHIVEREC, FILEREC, REQUEST, AUDIOSTREAM, UNIT and MODSTATE carry the original's name themselves and need no alias.
 //
 // Left out on purpose: names that already denote a different declaration in the tree. HANDLER is a tag of
 // its own there (a Storm TSList instance); WNDREC, BREAKCMD,
@@ -49,7 +49,6 @@ typedef struct TCOFHEADER *PTCOFHEADER;     // proven: `(PTCOFHEADER)lpbCofData`
 typedef eD2Sounds ESOUND;                        // strong: D2R SoundSelectRandom(ESOUND, ..)
 typedef struct HCELLIST__ *HCELLIST;             // proven: TSExportTableSync<CELLIST,HCELLIST__*,..>
 typedef struct HLOCKEDCELLIST__ *HLOCKEDCELLIST; // proven: same template
-typedef eD2ApplicationMode MODSTATE;             // strong: CommonMain(.., MODSTATE); geModState
 
 // ---- Storm -----------------------------------------------------------------------------------
 typedef struct ARCHIVEREC *HSARCHIVE;         // proven: Storm's signatures

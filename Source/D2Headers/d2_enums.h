@@ -2639,22 +2639,22 @@ using eCollisionFlags_ns::COLLIDE_CORPSE;
 using eCollisionFlags_ns::COLLISION_WARP;
 using eCollisionFlags_ns::COLLISION_ALL;
 
-typedef uint32_t eD2ApplicationMode;
-namespace eD2ApplicationMode_ns {
-constexpr eD2ApplicationMode APPMODE_mode0 = 0;
-constexpr eD2ApplicationMode APPMODE_client = 1;
-constexpr eD2ApplicationMode APPMODE_server = 2;
-constexpr eD2ApplicationMode APPMODE_multiplayer = 3;
-constexpr eD2ApplicationMode APPMODE_launcher = 4;
-constexpr eD2ApplicationMode APPMODE_expand = 5;
-constexpr eD2ApplicationMode APPMODE_COUNT = 6;
+typedef uint32_t MODSTATE;
+namespace MODSTATE_ns {
+constexpr MODSTATE APPMODE_mode0 = 0;
+constexpr MODSTATE APPMODE_client = 1;
+constexpr MODSTATE APPMODE_server = 2;
+constexpr MODSTATE APPMODE_multiplayer = 3;
+constexpr MODSTATE APPMODE_launcher = 4;
+constexpr MODSTATE APPMODE_expand = 5;
+constexpr MODSTATE APPMODE_COUNT = 6;
 }
-using eD2ApplicationMode_ns::APPMODE_mode0;
-using eD2ApplicationMode_ns::APPMODE_client;
-using eD2ApplicationMode_ns::APPMODE_server;
-using eD2ApplicationMode_ns::APPMODE_multiplayer;
-using eD2ApplicationMode_ns::APPMODE_launcher;
-using eD2ApplicationMode_ns::APPMODE_expand;
+using MODSTATE_ns::APPMODE_mode0;
+using MODSTATE_ns::APPMODE_client;
+using MODSTATE_ns::APPMODE_server;
+using MODSTATE_ns::APPMODE_multiplayer;
+using MODSTATE_ns::APPMODE_launcher;
+using MODSTATE_ns::APPMODE_expand;
 
 typedef uint32_t eD2ArenaFlags;
 namespace eD2ArenaFlags_ns {
