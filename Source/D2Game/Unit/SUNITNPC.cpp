@@ -435,7 +435,7 @@ static inline uint8_t GetItemStorePage(::UNIT * pItem) {
 
     if (pItem) {
       const eInventoryPage eStorePage = GetItemStorePage(pItem);
-      if (eStorePage == INVPAGE_None) {
+      if (eStorePage == INV_NO_PAGE) {
         ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pItem);
         return nullptr;
       }
@@ -2319,7 +2319,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
 
             D2Common::Units::ChangeAnimMode(pResaleItem, ITEM_MODE_HAND);
             const uint8_t nStorePage = GetItemStorePage(pResaleItem);
-            if (nStorePage == INVPAGE_None) {
+            if (nStorePage == INV_NO_PAGE) {
               ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pResaleItem);
               pResaleItem = nullptr;
             } else {

@@ -27,7 +27,7 @@ namespace D2Game::GAME::Event::Dispatch::Monster {
 void __fastcall RemoveStatListFromUnit(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nEventKey, int32_t nEventData);
 void __fastcall MonmodeUpdateHoverTextExpiry(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nEventKey, int32_t nEventData);
 void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nEventKey, int32_t nEventData);
-// Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (UNIT_STATE_FREEZE) or is in mode-zero-death before dispatching. Events beyond UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN are silently ignored.
+// Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (UNIT_STATE_FREEZE) or is in mode-zero-death before dispatching. Events beyond EVENT_CALLBACK are silently ignored.
 void __fastcall DefaultCallback(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nEventKey, int32_t nEventData);
 void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pAttacker, uint32_t dwUnused);
 // END-OF-FRAME AI DISPATCHER:

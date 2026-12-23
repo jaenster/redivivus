@@ -2521,7 +2521,7 @@ static ::UNIT * sGetSetItem(int32_t nId, D2InventoryStrc * pInventory) {
         bIdentified = D2Common::ITEMS::Items::CheckItemFlag(pCarriedItem, ITEM_FLAG_IDENTIFIED, 0xca1, ".\\UI\\inv.cpp");
         if (bIdentified) {
           eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pCarriedItem);
-          if ((eInvPage == INVPAGE_INVENTORY || eInvPage == INVPAGE_CUBE || eInvPage == INVPAGE_STASH || eInvPage == INVPAGE_None) && ((nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pUnit) , nGridType == 1 || nGridType == 3) || nGridType == 4)) {
+          if ((eInvPage == INVPAGE_INVENTORY || eInvPage == INVPAGE_CUBE || eInvPage == INVPAGE_STASH || eInvPage == INV_NO_PAGE) && ((nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pUnit) , nGridType == 1 || nGridType == 3) || nGridType == 4)) {
             nQuality = D2Common::ITEMS::Items::GetItemDataFileIndex(pCarriedItem);
             D2SetItemsTxt* pSetItemsTxt;
             if ((pSetItemsTxt = nQuality >= 0 && nQuality < D2Common::ITEMS::Items::sgptDataTable->nNumSetItems ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + nQuality : nullptr) && pSetItemsTxt->nId == nId) {

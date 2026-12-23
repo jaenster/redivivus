@@ -201,7 +201,7 @@ TEST_CASE("d2common: item data getters give their defaults for a non-item or a n
         CHECK(CItems::ITEMSDataTestCmdFlags(p, ITEMCMD_DELETE) == 0u);
         CHECK(CItems::GetItemDataD2ItemCmd(p) == 0);
         CHECK(CItems::GetItemDataItemLevel(p) == 1);
-        CHECK(CItems::GetContainingInventoryPage(p) == INVPAGE_None);
+        CHECK(CItems::GetContainingInventoryPage(p) == INV_NO_PAGE);
         CHECK(CItems::GetItemDataExchangePage(p) == 0xff);
         CHECK(CItems::GetItemDataPreviousPage(p) == 0xff);
         CHECK(CItems::GetItemDataPlayerName(p) == nullptr);

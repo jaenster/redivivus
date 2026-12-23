@@ -180,7 +180,7 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x00F0 */ struct D2MonsterRegionStrc * pMonsterRegion[1024];
     /* 0x10F0 */ struct D2ObjectControlStrc * pObjectControl;
     /* 0x10F4 */ struct D2QuestControlStrc * hsQuestList;
-    /* 0x10F8 */ struct D2UnitNodeStrc * pUnitNodes[D2_UNIT_NODE_LISTS]; // the players' lists, then the good and the neutral units' (D2MaxPlayers.h); the offsets after it are those of D2_MAX_PLAYERS 8
+    /* 0x10F8 */ struct D2UnitNodeStrc * pUnitNodes[TARGET_LISTNO_TOTAL]; // the players' lists, then the good and the neutral units' (D2MaxPlayers.h); the offsets after it are those of D2_MAX_PLAYERS 8
     /* 0x1120 */ struct UNIT * pUnitList[5][128]; // per unit type (player, monster, object, missile, item), 128 GUID hash buckets each; asm: memset/lea per type at +0x1120+type*0x200
     /* 0x1B20 */ struct UNIT * pWarpTileList;
     /* 0x1B24 */ uint32_t fUniqueSpawn[128];

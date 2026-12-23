@@ -497,7 +497,7 @@ eInventoryPage __stdcall GetContainingInventoryPage(UNIT * pUnit) {
       return pUnit->uTypeData.pUnitDataItem->ePage;
     }
 
-    return INVPAGE_None;
+    return INV_NO_PAGE;
 }
 
 // 1.14d mac: 0016fcbb
@@ -2155,7 +2155,7 @@ static inline eInventoryPage GetContainingInventoryPageInline(UNIT * pUnit) {
     if (GetTypeInline(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
         return pUnit->uTypeData.pUnitDataItem->ePage;
     }
-    return INVPAGE_None;
+    return INV_NO_PAGE;
 }
 
 // Counts unidentified items in a player's inventory and equipped slots. Iterates all inventory slots; counts carried items on INVENTORY_GRID_TYPE_INVENTORY pages (INVPAGE_INVENTORY or INVPAGE_CUBE) and body-loc slots whose ITEM_FLAG_IDENTIFIED is not set. Returns the count.
@@ -5582,13 +5582,13 @@ static D2_FORCEINLINE uint8_t ITEMS_GetInvPageInline(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       D2UnitDataItemStrc* pItemData = pUnit->uTypeData.pUnitDataItem;
       if (!pItemData) {
-        return INVPAGE_None;
+        return INV_NO_PAGE;
       }
 
       return pItemData->ePage;
     }
 
-    return INVPAGE_None;
+    return INV_NO_PAGE;
 }
 
 static D2_FORCEINLINE uint16_t ITEMS_GetAutoMagicInline(UNIT * pUnit) {

@@ -311,7 +311,7 @@ TEST_CASE("d2game items: dropping the cursor item puts it on the ground by the p
     CHECK(D2Common::Units::UnitGetRoom(pItem) != nullptr);
     CHECK(abs(GridX(pItem) - GridX(tHero.pPlayer)) <= 4);
     CHECK(abs(GridY(pItem) - GridY(tHero.pPlayer)) <= 4);
-    CHECK(CItems::GetContainingInventoryPage(pItem) == INVPAGE_None);
+    CHECK(CItems::GetContainingInventoryPage(pItem) == INV_NO_PAGE);
     FreeGround(pItem);
 }
 

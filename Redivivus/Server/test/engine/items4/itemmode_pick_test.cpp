@@ -91,7 +91,7 @@ TEST_CASE("items4: PickToInventory belts a potion into a free belt box") {
     CHECK(IMode::PickToInventory(tPlayer.pGame, pUnit, UnitGetId(pPotion), &nResult));
     CHECK(nResult == 0u);
     CHECK(UnitGetMode(pPotion) == ITEM_MODE_INVBELT);
-    CHECK(CItems::GetContainingInventoryPage(pPotion) == INVPAGE_None);
+    CHECK(CItems::GetContainingInventoryPage(pPotion) == INV_NO_PAGE);
     CHECK(D2Common::Units::UnitGetRoom(pPotion) == nullptr);
     CHECK(CountMode(pUnit, "mp1", ITEM_MODE_INVBELT) == 1);
     D2GamePlayersTest::RemoveGroundItemsExcept(tPlayer.pGame, aKeep);

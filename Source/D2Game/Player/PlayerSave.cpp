@@ -389,7 +389,7 @@ static int __stdcall sPlrSaveRestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
         D2Common::ITEMS::Items::SetBodyLoc(pItem, (EINVBODYLOC)nBodyLoc);
         pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
         D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_INVBODY);
-        D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
         D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_PUT_ITEM, 1);
         pItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
         D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
@@ -458,7 +458,7 @@ static int __stdcall sPlrSaveRestoreItemToBodyLoc(::UNIT * pUnit, ::SGAMEDATA * 
         }
 
         D2Common::Units::ChangeAnimMode(pUnit, ITEM_MODE_INVBODY);
-        D2Common::ITEMS::Items::SetItemDataPage(pUnit, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pUnit, INV_NO_PAGE);
         D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit, ITEMCMD_BODYLOC_PUT_ITEM, 1);
         if (pUnit) {
           pUnit->eUnitFlags &= ~UNITFLAG_ISRESURRECT;

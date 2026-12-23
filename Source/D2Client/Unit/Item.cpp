@@ -1713,7 +1713,7 @@ void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
         sDropItemToGroundWithMode(pItem, stItemDetails.x, stItemDetails.x, stItemDetails.bMode, 0, stItemDetails.bPage);
       }
 
-      D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+      D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
       D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pItem);
       Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
       RemoveUninterruptableState(pItem);
@@ -2331,7 +2331,7 @@ void __fastcall HandleItemInShop(uint8_t * pPacket) {
       }
 
       uint8_t nPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
-      if (nPage == INVPAGE_None) {
+      if (nPage == INV_NO_PAGE) {
         return;
       }
 

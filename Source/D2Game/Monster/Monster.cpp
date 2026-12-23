@@ -730,7 +730,7 @@ BOOL __fastcall TransformMonsterClass(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD
       if (!(pMonStatsTxt = (int)nMonStatId >= 0 && (int)nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatId : nullptr)) {
         return 0;
       }
-      if (!(pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+      if (!(pMonStatsTxt->aFlagBytes[MONFLAG_ENABLED >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_ENABLED & 7])) {
         return 0;
       }
 

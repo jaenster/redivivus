@@ -2030,7 +2030,7 @@ void __fastcall DropItem(::SGAMEDATA * pGame, ::UNIT * pSourceUnit, ::UNIT * pUn
     }
 
     D2Common::Units::ChangeAnimMode(pUnit, ITEM_MODE_GROUND);
-    D2Common::ITEMS::Items::SetItemDataPage(pUnit, INVPAGE_None);
+    D2Common::ITEMS::Items::SetItemDataPage(pUnit, INV_NO_PAGE);
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT;
     }
@@ -2199,7 +2199,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_NEW, 1);
     }
 
-    D2Common::ITEMS::Items::SetItemDataPage(pNewItem, INVPAGE_None);
+    D2Common::ITEMS::Items::SetItemDataPage(pNewItem, INV_NO_PAGE);
     if (!InitItemBaseStats(pGame, &pInitItem, pItemGenCtx, 1)) {
       UNIT::SUnit::FreeServerUnit(pGame, pNewItem);
       return nullptr;
@@ -3119,7 +3119,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
             } else {
               nIndex = 0;
               while (nIndex < pTC->nEntriesCount) {
-                if (!(pTC->pEntries[nIndex].nFlags & TC_Expansion) && (nIndex >= pTC->nEntriesCount - 1 || pTC->pEntries[nIndex + 1].nCumulativeWeightClassic > (int)nRoll)) {
+                if (!(pTC->pEntries[nIndex].nFlags & ETREASURE_CLASS_EXPANSION) && (nIndex >= pTC->nEntriesCount - 1 || pTC->pEntries[nIndex + 1].nCumulativeWeightClassic > (int)nRoll)) {
                   break;
                 }
 

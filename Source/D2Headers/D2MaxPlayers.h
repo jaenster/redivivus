@@ -14,7 +14,7 @@
 // lists and goes on into these two. A unit in no list holds TARGET_LISTNO_NULL (0xB in 1.14d).
 #define D2_UNIT_NODES_GOOD    (D2_MAX_PLAYERS)
 #define D2_UNIT_NODES_NEUTRAL (D2_MAX_PLAYERS + 1)
-#define D2_UNIT_NODE_LISTS    (D2_MAX_PLAYERS + 2)
+#define TARGET_LISTNO_TOTAL    (D2_MAX_PLAYERS + 2)
 #define TARGET_LISTNO_NULL    (D2_MAX_PLAYERS + 3)
 
 // The Forgotten Tower's two lists of players (A1Q5): twelve entries each in 1.14d, more than the

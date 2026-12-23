@@ -578,7 +578,7 @@ static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, ::UNIT * pUnit,
     UNIT_TYPE eUnitType;
     D2TimerStrc* pPrevHead;
     D2TimerStrc** ppTimerListHead;
-    if (nTimerType >= 0xf) {
+    if (nTimerType >= NUM_EVENTS) {
       return;
     }
 
@@ -629,7 +629,7 @@ void __fastcall TriggerWithCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Time
 static void __stdcall sSetEventInternal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nFrame, fpTimerFunctionUnit fpFunction, int32_t nEventKey, int32_t nEventData) {
     D2TimerStrc** ppDispatchBucket;
     uint32_t nFrameBucket;
-    if ((int)eTimerType >= 0xf) {
+    if ((int)eTimerType >= (int)NUM_EVENTS) {
       return;
     }
     if (nFrame == -1) {

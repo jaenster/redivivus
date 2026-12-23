@@ -3988,7 +3988,7 @@ static eD2ServerIncomingStatus __stdcall sCanInteractWithMerc(::SGAMEDATA * pGam
     sAiCmdArgs.nCmdArg[2] = nCmdArg2;
     D2_UNWRITTEN_CMD_ARGS(0x54c48f, sAiCmdArgs, 3, 4);  // sCanInteractWithMerc: args 0..2 stored
     Ai::AiGeneral::CreateAiCmdAndFill(pGame, pMercUnit, &sAiCmdArgs);
-    UNIT::SUnit::InitUpdateEventAttachEventSound(pMercUnit, UNITEVENTCALLBACK_COUNT, pUnit);
+    UNIT::SUnit::InitUpdateEventAttachEventSound(pMercUnit, 0xf, pUnit);
     return SERVERSTATUS_OK;
 }
 
@@ -4546,7 +4546,7 @@ static BOOL __stdcall sMercSwapEquippedItem(::UNIT * pUnit, ::UNIT * pUnit1, ::S
         D2Common::INVENTORY::Inventory::PutItemInInventory(pMercInventory, pOldItem, 3);
         D2Common::ITEMS::Items::SetBodyLoc(pOldItem, (EINVBODYLOC)nBodyLoc);
         D2Common::Units::ChangeAnimMode(pOldItem, ITEM_MODE_INVBODY);
-        D2Common::ITEMS::Items::SetItemDataPage(pOldItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pOldItem, INV_NO_PAGE);
         ITEMS::ItemMode::AddStatsListForMercSwap(pGame, pOldItem, pUnit2, 0);
         ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit2, 0);
         return 0;
@@ -4826,7 +4826,7 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, ::
       int nInventoryRecordId = D2Common::Units::GetInventoryRecordId(pUnit, nPage, pGame->fExpansion);
       D2Common::INVENTORY::Inventory::CheckDebug(".\\PLAYER\\PlrMsg.cpp", 0x1830, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), nInventoryRecordId, 0, nPage);
       D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, nPage);
-      D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+      D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
       GAME::SCmd::SendRemoveItemFromContainer(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1834), pUnit, pItem, 0);
       D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
       pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
@@ -4834,7 +4834,7 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, ::
       char nHeight;
       D2Common::ITEMS::Items::GetItemsTxtWidthAndHeight(pItem, &nWidth, &nHeight, ".\\PLAYER\\PlrMsg.cpp", 0x183b);
       if (D2Common::INVENTORY::Inventory::CanPlaceItemInBelt(pInventory, pItem, nBeltSlot)) {
-        D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
         if (D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, 2)) {
           D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_INVBELT);
           GAME::SCmd::SendItemPutInBelt(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1842), pUnit, pItem, 0);
