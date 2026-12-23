@@ -103,32 +103,32 @@ static inline __attribute__((always_inline)) SEvtType* SEVT_FindType(uint32_t dw
 }
 
 // 1.14d mac: 000110bc
-BOOL SEvtBreakHandlerChain(void* pData) {
+BOOL SEvtBreakHandlerChain(void* data) {
     pthread_mutex_lock(&s_tEventMutex);
     SEvtBreakCommand* pCommand = s_tBreakCommands.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
-    pCommand->pData = pData;
+    pCommand->pData = data;
     pthread_mutex_unlock(&s_tEventMutex);
     return 1;
 }
 
 // 1.14d mac: 000111df
-static void DeleteIdHashTable(SEvtHandlerTable* pTable) {
-    SEvtHandler** ppBuckets = pTable->ppBuckets;
-    uint32_t nBuckets = pTable->nBuckets;
+static void DeleteIdHashTable(SEvtHandlerTable* idhashtable) {
+    SEvtHandler** ppBuckets = idhashtable->ppBuckets;
+    uint32_t nBuckets = idhashtable->nBuckets;
     if (nBuckets != 0) {
         for (uint32_t nBucket = 0; nBucket < nBuckets; nBucket++) {
             SEvtHandler* pHandler = ppBuckets[nBucket];
             while (pHandler != NULL) {
                 ppBuckets[nBucket] = pHandler->pNext;
                 delete pHandler;
-                ppBuckets = pTable->ppBuckets;
+                ppBuckets = idhashtable->ppBuckets;
                 pHandler = ppBuckets[nBucket];
             }
-            nBuckets = pTable->nBuckets;
+            nBuckets = idhashtable->nBuckets;
         }
     }
     SMemFree(ppBuckets, SEVT_FILE, 0x5d, 0);
-    delete pTable;
+    delete idhashtable;
 }
 
 // 1.14d mac: 00011118
@@ -171,8 +171,8 @@ BOOL SEvtDestroy(void) {
 // 1.14d mac: 00011280
 // Calls the handlers registered for the key, highest registration order first. Each is
 // looked up again under the lock, so a handler may change the tables; a break command for
-// pData ends the chain.
-BOOL SEvtDispatch(uint32_t dwEventId, uint32_t dwSubId, uint32_t dwKey, void* pData) {
+// data ends the chain.
+BOOL SEvtDispatch(uint32_t type, uint32_t subtype, uint32_t id, void* data) {
     InterlockedIncrement(&s_nDispatchDepth);
     uint32_t nLastPriority = 0xffffffff;
     BOOL bResult = 0;
@@ -184,7 +184,7 @@ BOOL SEvtDispatch(uint32_t dwEventId, uint32_t dwSubId, uint32_t dwKey, void* pD
         bool bBreak = false;
         if (pBreak != NULL) {
             do {
-                if (pBreak->pData == pData) {
+                if (pBreak->pData == data) {
                     bBreak = true;
                     s_tBreakCommands.DeleteNode(pBreak);
                     pBreak = NULL;
@@ -198,7 +198,7 @@ BOOL SEvtDispatch(uint32_t dwEventId, uint32_t dwSubId, uint32_t dwKey, void* pD
             }
         }
         if (pHandler == NULL || (s_bTablesChanged & 1) != 0) {
-            SEvtType* pType = SEVT_FindType(dwEventId, dwSubId);
+            SEvtType* pType = SEVT_FindType(type, subtype);
             if (pType == NULL) {
                 pthread_mutex_unlock(&s_tEventMutex);
                 break;
@@ -209,10 +209,10 @@ BOOL SEvtDispatch(uint32_t dwEventId, uint32_t dwSubId, uint32_t dwKey, void* pD
                 break;
             }
             // the first handler for the key below the last priority called
-            SEvtHandler* pCursor = pTable->ppBuckets[(pTable->nBuckets - 1) & dwKey];
+            SEvtHandler* pCursor = pTable->ppBuckets[(pTable->nBuckets - 1) & id];
             pHandler = NULL;
             while (pCursor != NULL) {
-                if (pCursor->dwKey == dwKey && pCursor->nPriority < nLastPriority) {
+                if (pCursor->dwKey == id && pCursor->nPriority < nLastPriority) {
                     pHandler = pCursor;
                     break;
                 }
@@ -235,10 +235,10 @@ BOOL SEvtDispatch(uint32_t dwEventId, uint32_t dwSubId, uint32_t dwKey, void* pD
                 break;
             }
             pNextHandler = pHandler;
-        } while (pHandler->dwKey != dwKey);
+        } while (pHandler->dwKey != id);
         pthread_mutex_unlock(&s_tEventMutex);
         if (pfnHandler != NULL) {
-            pfnHandler(pData);
+            pfnHandler(data);
             bResult = 1;
         }
         pHandler = pNextHandler;
@@ -248,7 +248,7 @@ BOOL SEvtDispatch(uint32_t dwEventId, uint32_t dwSubId, uint32_t dwKey, void* pD
         pthread_mutex_lock(&s_tEventMutex);
         SEvtBreakCommand* pNode = s_tBreakCommands.Head();
         while (pNode != NULL) {
-            if (pNode->pData == pData) {
+            if (pNode->pData == data) {
                 pNode = s_tBreakCommands.DeleteNode(pNode);
             } else {
                 pNode = s_tBreakCommands.Next(pNode);
@@ -260,10 +260,10 @@ BOOL SEvtDispatch(uint32_t dwEventId, uint32_t dwSubId, uint32_t dwKey, void* pD
 }
 
 // 1.14d mac: 000115a5
-BOOL SEvtUnregisterType(uint32_t nEventId, uint32_t nSubId) {
+BOOL SEvtUnregisterType(uint32_t type, uint32_t subtype) {
     pthread_mutex_lock(&s_tEventMutex);
     BOOL bRemoved = 0;
-    SEvtType* pType = SEVT_FindType(nEventId, nSubId);
+    SEvtType* pType = SEVT_FindType(type, subtype);
     if (pType != NULL) {
         SEvtHandlerTable* pTable = pType->pHandlers;
         while (pTable != NULL) {
@@ -271,7 +271,7 @@ BOOL SEvtUnregisterType(uint32_t nEventId, uint32_t nSubId) {
             DeleteIdHashTable(pTable);
             pTable = pType->pHandlers;
         }
-        SEvtType** ppLink = &s_ppTypes[(s_nTypeBuckets - 1) & (nEventId ^ nSubId)];
+        SEvtType** ppLink = &s_ppTypes[(s_nTypeBuckets - 1) & (type ^ subtype)];
         SEvtType* pCursor = *ppLink;
         while (pCursor != NULL) {
             SEvtType* pNext = pCursor->pNext;
@@ -295,14 +295,14 @@ BOOL SEvtUnregisterType(uint32_t nEventId, uint32_t nSubId) {
 // 1.14d mac: 00011504
 // Drops the current handler table and goes back to the one pushed before it; without one
 // the event type goes.
-BOOL SEvtPopState(uint32_t nEventId, uint32_t nSubId) {
+BOOL SEvtPopState(uint32_t type, uint32_t subtype) {
     pthread_mutex_lock(&s_tEventMutex);
     BOOL bResult = 0;
-    SEvtType* pType = SEVT_FindType(nEventId, nSubId);
+    SEvtType* pType = SEVT_FindType(type, subtype);
     if (pType != NULL) {
         SEvtHandlerTable* pPrevious = pType->pHandlers->pPrev;
         if (pPrevious == NULL) {
-            bResult = SEvtUnregisterType(nEventId, nSubId);
+            bResult = SEvtUnregisterType(type, subtype);
         } else {
             DeleteIdHashTable(pType->pHandlers);
             pType->pHandlers = pPrevious;
@@ -315,10 +315,10 @@ BOOL SEvtPopState(uint32_t nEventId, uint32_t nSubId) {
 
 // 1.14d mac: 0001169c
 // Pushes a copy of the event's handler table; the old one is kept below it.
-BOOL SEvtPushState(uint32_t nEventId, uint32_t nSubId) {
+BOOL SEvtPushState(uint32_t type, uint32_t subtype) {
     pthread_mutex_lock(&s_tEventMutex);
     BOOL bResult = 0;
-    SEvtType* pType = SEVT_FindType(nEventId, nSubId);
+    SEvtType* pType = SEVT_FindType(type, subtype);
     if (pType != NULL) {
         SEvtHandlerTable* pSnapshot = (SEvtHandlerTable*)SMemAlloc(0x10, SEVT_FILE, 0x11f, 0);
         SEvtHandlerTable* pCurrent = pType->pHandlers;
@@ -347,14 +347,14 @@ BOOL SEvtPushState(uint32_t nEventId, uint32_t nSubId) {
 // 1.14d mac: 0001183c
 // The first handler registered for a type makes the type; the tables double when half full.
 // A handler goes at the head of its key's chain with the next registration order.
-BOOL SEvtRegisterHandler(uint32_t dwEventId, uint32_t dwSubId, uint32_t dwKey, int dwReserved,
-                         pfnSEvtHandler pfnHandler) {
-    if (dwReserved != 0 || pfnHandler == NULL) {
+BOOL SEvtRegisterHandler(uint32_t type, uint32_t subtype, uint32_t id, int flags,
+                         pfnSEvtHandler handler) {
+    if (flags != 0 || handler == NULL) {
         SErrSetLastError(0x57);
         return 0;
     }
     pthread_mutex_lock(&s_tEventMutex);
-    SEvtType* pType = SEVT_FindType(dwEventId, dwSubId);
+    SEvtType* pType = SEVT_FindType(type, subtype);
     if (pType == NULL) {
         uint32_t nBuckets = s_nTypeBuckets;
         SEvtType** ppBuckets = s_ppTypes;
@@ -386,9 +386,9 @@ BOOL SEvtRegisterHandler(uint32_t dwEventId, uint32_t dwSubId, uint32_t dwKey, i
         s_ppTypes = ppBuckets;
         s_nTypeBuckets = nBuckets;
         SEvtType* pNew = (SEvtType*)SMemAlloc(0x14, SEVT_FILE, 0x15f, 8);
-        uint32_t nHome = (s_nTypeBuckets - 1) & (dwEventId ^ dwSubId);
-        pNew->dwEventId = dwEventId;
-        pNew->dwSubId = dwSubId;
+        uint32_t nHome = (s_nTypeBuckets - 1) & (type ^ subtype);
+        pNew->dwEventId = type;
+        pNew->dwSubId = subtype;
         pNew->pHandlers = (SEvtHandlerTable*)SMemAlloc(0x10, SEVT_FILE, 0x162, 8);
         pNew->pNext = s_ppTypes[nHome];
         s_ppTypes[nHome] = pNew;
@@ -429,11 +429,11 @@ BOOL SEvtRegisterHandler(uint32_t dwEventId, uint32_t dwSubId, uint32_t dwKey, i
         pType->pHandlers->ppBuckets = ppNewBuckets;
         pType->pHandlers->nBuckets = nTableBuckets;
     }
-    uint32_t nHome = (nTableBuckets - 1) & dwKey;
+    uint32_t nHome = (nTableBuckets - 1) & id;
     SEvtHandler* pNewHandler = (SEvtHandler*)SMemAlloc(0x10, SEVT_FILE, 399, 8);
-    pNewHandler->dwKey = dwKey;
+    pNewHandler->dwKey = id;
     pNewHandler->nPriority = ++pType->nLastPriority;
-    pNewHandler->pfnHandler = pfnHandler;
+    pNewHandler->pfnHandler = handler;
     pNewHandler->pNext = pType->pHandlers->ppBuckets[nHome];
     pType->pHandlers->ppBuckets[nHome] = pNewHandler;
     pType->pHandlers->nHandlers++;
@@ -444,17 +444,17 @@ BOOL SEvtRegisterHandler(uint32_t dwEventId, uint32_t dwSubId, uint32_t dwKey, i
 
 // 1.14d mac: 00011c21
 // Removes the handlers of a key: all of them, or only the one with the given callback.
-BOOL SEvtUnregisterHandler(uint32_t dwType, uint32_t dwSubType, uint32_t dwId, pfnSEvtHandler pfnHandler) {
+BOOL SEvtUnregisterHandler(uint32_t type, uint32_t subtype, uint32_t id, pfnSEvtHandler handler) {
     pthread_mutex_lock(&s_tEventMutex);
     BOOL bResult = 0;
-    SEvtType* pType = SEVT_FindType(dwType, dwSubType);
+    SEvtType* pType = SEVT_FindType(type, subtype);
     if (pType != NULL) {
         SEvtHandlerTable* pTable = pType->pHandlers;
         if (pTable->ppBuckets != NULL && pTable->nBuckets != 0) {
-            SEvtHandler** ppLink = &pTable->ppBuckets[(pTable->nBuckets - 1) & dwId];
+            SEvtHandler** ppLink = &pTable->ppBuckets[(pTable->nBuckets - 1) & id];
             SEvtHandler* pHandler = *ppLink;
             while (pHandler != NULL) {
-                if (pHandler->dwKey == dwId && (pfnHandler == NULL || pHandler->pfnHandler == pfnHandler)) {
+                if (pHandler->dwKey == id && (handler == NULL || pHandler->pfnHandler == handler)) {
                     *ppLink = pHandler->pNext;
                     delete pHandler;
                     pHandler = *ppLink;

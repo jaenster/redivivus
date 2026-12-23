@@ -134,15 +134,15 @@
       "dh": "e65a2b09",
       "paramStorage": [
         [
-          "pDstBuf",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "pnBytesRequested",
+          "size",
           "Stack[0x8]:4"
         ],
         [
-          "pReadState",
+          "param",
           "Stack[0xc]:4"
         ]
       ]
@@ -168,15 +168,15 @@
       "dh": "ab31b86f",
       "paramStorage": [
         [
-          "pSrc",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "pnBytes",
+          "size",
           "Stack[0x8]:4"
         ],
         [
-          "pBufState",
+          "param",
           "Stack[0xc]:4"
         ]
       ]
@@ -204,15 +204,15 @@
       "dh": "1b5b798f",
       "paramStorage": [
         [
-          "pDstData",
+          "dest",
           "Stack[0x4]:4"
         ],
         [
-          "pSrcData",
+          "source",
           "Stack[0x8]:4"
         ],
         [
-          "nSrcSize",
+          "sourcebytes",
           "Stack[0xc]:4"
         ]
       ]
@@ -236,15 +236,15 @@
       "dh": "bc1b6bba",
       "paramStorage": [
         [
-          "nSeed",
+          "key",
           "ECX:4"
         ],
         [
-          "pData",
+          "data",
           "EDX:4"
         ],
         [
-          "nByteLen",
+          "bytes",
           "EAX:4"
         ]
       ]
@@ -270,11 +270,11 @@
       "dh": "93b386c6",
       "paramStorage": [
         [
-          "nHashKind",
+          "hashtype",
           "Stack[0x4]:4"
         ],
         [
-          "szText",
+          "filename",
           "EAX:4"
         ]
       ]
@@ -299,7 +299,7 @@
       "dh": "14d3d28b",
       "paramStorage": [
         [
-          "nSeed",
+          "seed",
           "EAX:4"
         ]
       ]
@@ -331,11 +331,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pOutputBuf",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBytesToRead",
+          "bytestoread",
           "Stack[0xc]:4"
         ],
         [
@@ -343,15 +343,15 @@
           "Stack[0x10]:4"
         ],
         [
-          "hFile",
+          "file",
           "EBX:4"
         ],
         [
-          "pdwBytesRead",
+          "bytesread",
           "ESI:4"
         ],
         [
-          "nFileOffset",
+          "position",
           "EDI:4"
         ]
       ]
@@ -453,19 +453,19 @@
       "dh": "04985ebc",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "ECX:4"
         ],
         [
-          "nLocale",
+          "languageId",
           "Stack[0x4]:2"
         ],
         [
-          "cPlatform",
+          "platformId",
           "Stack[0x8]:1"
         ],
         [
-          "szFileName",
+          "filename",
           "EAX:4"
         ]
       ]
@@ -664,7 +664,7 @@
       "dh": "5e545e2b",
       "paramStorage": [
         [
-          "szText",
+          "filename",
           "EAX:4"
         ]
       ]
@@ -722,7 +722,7 @@
       "dh": "b87b5bb7",
       "paramStorage": [
         [
-          "szText",
+          "path",
           "Stack[0x4]:4"
         ]
       ]
@@ -751,15 +751,15 @@
       "dh": "26c909dd",
       "paramStorage": [
         [
-          "bStripDir",
+          "strippath",
           "Stack[0x4]:4"
         ],
         [
-          "szFileName",
+          "inputpath",
           "ECX:4"
         ],
         [
-          "szOutPath",
+          "outputpath",
           "EDI:4"
         ]
       ]
@@ -792,11 +792,11 @@
           "Stack[0x4]:1"
         ],
         [
-          "szOutPath",
+          "localfilename",
           "EAX:4"
         ],
         [
-          "szFileName",
+          "filename",
           "ESI:4"
         ]
       ]
@@ -894,7 +894,7 @@
       "dh": "d875a912",
       "paramStorage": [
         [
-          "szFileName",
+          "filename",
           "Stack[0x4]:4"
         ]
       ]
@@ -918,11 +918,11 @@
       "dh": "f95a46bd",
       "paramStorage": [
         [
-          "pfnCallback",
+          "f",
           "Stack[0x4]:4"
         ],
         [
-          "pUserParam",
+          "opaqueData",
           "Stack[0x8]:4"
         ]
       ]
@@ -947,7 +947,7 @@
       "dh": "c6cbfd25",
       "paramStorage": [
         [
-          "lpDS",
+          "directsound",
           "Stack[0x4]:4"
         ]
       ]
@@ -1003,7 +1003,7 @@
       "dh": "4b554170",
       "paramStorage": [
         [
-          "D2Ini_bUseDirect",
+          "access",
           "Stack[0x4]:4"
         ]
       ]
@@ -1024,7 +1024,7 @@
       "dh": "03e127d1",
       "paramStorage": [
         [
-          "bEnable",
+          "enable",
           "Stack[0x4]:4"
         ]
       ]
@@ -1050,15 +1050,15 @@
       "dh": "f1c6762d",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "Stack[0x4]:4"
         ],
         [
-          "pnArchiveType",
+          "priority",
           "Stack[0x8]:4"
         ],
         [
-          "pnIsPriority",
+          "cdrom",
           "Stack[0xc]:4"
         ]
       ]
@@ -1086,15 +1086,15 @@
       "dh": "f959ba4a",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "Stack[0x4]:4"
         ],
         [
-          "szOutBuffer",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBufferSize",
+          "bufferchars",
           "Stack[0xc]:4"
         ]
       ]
@@ -1121,11 +1121,11 @@
       "dh": "82397c5b",
       "paramStorage": [
         [
-          "szText",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "nMaxLength",
+          "bufferchars",
           "Stack[0x8]:4"
         ]
       ]
@@ -1152,11 +1152,11 @@
       "dh": "b50dc00d",
       "paramStorage": [
         [
-          "pArchive",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pFileTime",
+          "filetime",
           "Stack[0x8]:4"
         ]
       ]
@@ -1241,15 +1241,15 @@
       "dh": "e8133f39",
       "paramStorage": [
         [
-          "pFile",
+          "file",
           "Stack[0x4]:4"
         ],
         [
-          "szText",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBufferSize",
+          "bufferchars",
           "Stack[0xc]:4"
         ]
       ]
@@ -1310,11 +1310,11 @@
       "dh": "6132ba97",
       "paramStorage": [
         [
-          "pArchive",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pdwSizeHigh",
+          "fileSizeHigh",
           "Stack[0x8]:4"
         ]
       ]
@@ -1340,11 +1340,11 @@
       "dh": "71065731",
       "paramStorage": [
         [
-          "pMPQFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pdwFileSizeHigh",
+          "filesizehigh",
           "Stack[0x8]:4"
         ]
       ]
@@ -1396,7 +1396,7 @@
       "dh": "1fc14702",
       "paramStorage": [
         [
-          "nBudgetBytesPerSec",
+          "bytesPerSec",
           "Stack[0x4]:4"
         ]
       ]
@@ -1426,7 +1426,7 @@
       "dh": "bd136ce4",
       "paramStorage": [
         [
-          "szText",
+          "path",
           "Stack[0x4]:4"
         ]
       ]
@@ -1451,7 +1451,7 @@
       "dh": "05b1c1a3",
       "paramStorage": [
         [
-          "nChunkSize",
+          "bytes",
           "Stack[0x4]:4"
         ]
       ]
@@ -1478,19 +1478,19 @@
       "dh": "58badd5b",
       "paramStorage": [
         [
-          "pMPQFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "nDistanceToMove",
+          "distancetomove",
           "Stack[0x8]:4"
         ],
         [
-          "pnDistanceToMoveHigh",
+          "distancetomovehigh",
           "Stack[0xc]:4"
         ],
         [
-          "dwMoveMethod",
+          "movemethod",
           "Stack[0x10]:4"
         ]
       ]
@@ -1515,11 +1515,11 @@
       "dh": "12b03c65",
       "paramStorage": [
         [
-          "nErrorMode",
+          "errormode",
           "Stack[0x4]:4"
         ],
         [
-          "pfnErrorHandler",
+          "errorproc",
           "Stack[0x8]:4"
         ]
       ]
@@ -1543,7 +1543,7 @@
       "dh": "f4224b54",
       "paramStorage": [
         [
-          "nLocale",
+          "lcid",
           "Stack[0x4]:2"
         ]
       ]
@@ -1564,7 +1564,7 @@
       "dh": "8c158240",
       "paramStorage": [
         [
-          "byPlatform",
+          "platformId",
           "Stack[0x4]:1"
         ]
       ]
@@ -1590,7 +1590,7 @@
       "dh": "ee681e77",
       "paramStorage": [
         [
-          "pFile",
+          "buffer",
           "Stack[0x4]:4"
         ]
       ]
@@ -2186,15 +2186,15 @@
           "Stack[0x4]:4"
         ],
         [
-          "nFileOffset",
+          "location",
           "Stack[0x8]:4"
         ],
         [
-          "pDstBuf",
+          "buffer",
           "Stack[0xc]:4"
         ],
         [
-          "nReadLen",
+          "bytes",
           "Stack[0x10]:4"
         ]
       ]
@@ -2221,11 +2221,11 @@
       "dh": "a04314da",
       "paramStorage": [
         [
-          "nAlignedOffset",
+          "location",
           "EDX:4"
         ],
         [
-          "pMPQFile",
+          "file",
           "ESI:4"
         ]
       ]
@@ -2256,19 +2256,19 @@
       "dh": "c5c4c6a8",
       "paramStorage": [
         [
-          "pMPQFile",
+          "file",
           "ECX:4"
         ],
         [
-          "pOutputBuf",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "nBytesToRead",
+          "bytes",
           "Stack[0x8]:4"
         ],
         [
-          "nFileOffset",
+          "location",
           "EAX:4"
         ]
       ]
@@ -2315,11 +2315,11 @@
       "dh": "00884bc3",
       "paramStorage": [
         [
-          "pArchive",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pdwAuthResult",
+          "extendedresult",
           "Stack[0x8]:4"
         ]
       ]
@@ -3223,15 +3223,15 @@
       "dh": "8f7e903f",
       "paramStorage": [
         [
-          "pArchive",
+          "archivehandle",
           "ECX:4"
         ],
         [
-          "ppBlockEntryOut",
+          "block",
           "EDX:4"
         ],
         [
-          "szFileName",
+          "filename",
           "Stack[0x4]:4"
         ],
         [
@@ -3239,11 +3239,11 @@
           "Stack[0x8]:1"
         ],
         [
-          "ppArchiveOut",
+          "archive",
           "Stack[0xc]:4"
         ],
         [
-          "szDiskPathOut",
+          "diskname",
           "Stack[0x10]:4"
         ]
       ]
@@ -3271,15 +3271,15 @@
       "dh": "38d53577",
       "paramStorage": [
         [
-          "pFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pdwCurrentPos",
+          "position",
           "Stack[0x8]:4"
         ],
         [
-          "pdwEndPos",
+          "maxposition",
           "Stack[0xc]:4"
         ]
       ]
@@ -3307,15 +3307,15 @@
       "dh": "0b6f88d4",
       "paramStorage": [
         [
-          "hFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "plVolume",
+          "volume",
           "Stack[0x8]:4"
         ],
         [
-          "plPan",
+          "pan",
           "Stack[0xc]:4"
         ]
       ]
@@ -3343,15 +3343,15 @@
       "dh": "9c691bc6",
       "paramStorage": [
         [
-          "hFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "lVolume",
+          "volume",
           "Stack[0x8]:4"
         ],
         [
-          "lPan",
+          "pan",
           "Stack[0xc]:4"
         ]
       ]
@@ -3379,11 +3379,11 @@
       "dh": "755d598a",
       "paramStorage": [
         [
-          "pArchive",
+          "archivehandle",
           "Stack[0x4]:4"
         ],
         [
-          "szFileName",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
@@ -4965,19 +4965,19 @@
       "dh": "d958f8ab",
       "paramStorage": [
         [
-          "pArchive",
+          "archivehandle",
           "Stack[0x4]:4"
         ],
         [
-          "szFileName",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "Stack[0xc]:4"
         ],
         [
-          "phFile",
+          "handle",
           "Stack[0x10]:4"
         ]
       ]
@@ -5136,59 +5136,59 @@
       "dh": "d727b6b3",
       "paramStorage": [
         [
-          "nFileOffset",
+          "offset",
           "Stack[0x4]:4"
         ],
         [
-          "pChunkWritePtr",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "pReadBufferBase",
+          "bufferbegin",
           "Stack[0xc]:4"
         ],
         [
-          "pStream",
+          "soundbuffer",
           "Stack[0x10]:4"
         ],
         [
-          "pUserCtx2",
+          "soundbufferoffset",
           "Stack[0x14]:4"
         ],
         [
-          "pParentStream",
+          "stream",
           "Stack[0x18]:4"
         ],
         [
-          "nChunkSize",
+          "bytestoread",
           "Stack[0x1c]:4"
         ],
         [
-          "nTimeoutMs",
+          "requiredms",
           "Stack[0x20]:4"
         ],
         [
-          "bUrgent",
+          "urgent",
           "Stack[0x24]:4"
         ],
         [
-          "hCompletionEvent",
+          "event",
           "Stack[0x28]:4"
         ],
         [
-          "bQueueImmediately",
+          "autodelrequest",
           "Stack[0x2c]:4"
         ],
         [
-          "bIsLastChunk",
+          "triggerreadthread",
           "Stack[0x30]:4"
         ],
         [
-          "pCompletion",
+          "asyncparam",
           "Stack[0x34]:4"
         ],
         [
-          "pMPQFile",
+          "file",
           "EDI:4"
         ]
       ]
@@ -5217,7 +5217,7 @@
       "dh": "32abc98e",
       "paramStorage": [
         [
-          "pMPQFile",
+          "handle",
           "Stack[0x4]:4"
         ]
       ]
@@ -5245,11 +5245,11 @@
       "dh": "e8c29949",
       "paramStorage": [
         [
-          "szFilename",
+          "filename",
           "Stack[0x4]:4"
         ],
         [
-          "ppFile",
+          "handle",
           "Stack[0x8]:4"
         ]
       ]
@@ -5339,7 +5339,7 @@
       "dh": "1bacab78",
       "paramStorage": [
         [
-          "pArchive",
+          "handle",
           "Stack[0x4]:4"
         ]
       ]
@@ -5597,11 +5597,11 @@
       "dh": "a6bd3341",
       "paramStorage": [
         [
-          "hFileHandle",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "pMPQFile",
+          "soundbuffer",
           "Stack[0x8]:4"
         ]
       ]
@@ -5630,23 +5630,23 @@
       "dh": "2f81d99b",
       "paramStorage": [
         [
-          "nFileHandle",
+          "lastarchive",
           "Stack[0x4]:4"
         ],
         [
-          "nCurrentFilePos",
+          "lastarchivelocation",
           "Stack[0x8]:4"
         ],
         [
-          "ppReadyRequest",
+          "nextreq",
           "Stack[0xc]:4"
         ],
         [
-          "ppTimeoutRequest",
+          "urgentreq",
           "Stack[0x10]:4"
         ],
         [
-          "ppMinTimeout",
+          "lowcompletetime",
           "Stack[0x14]:4"
         ]
       ]
@@ -5835,7 +5835,7 @@
       "dh": "cdb8d838",
       "paramStorage": [
         [
-          "hFile",
+          "handle",
           "Stack[0x4]:4"
         ]
       ]
@@ -5904,31 +5904,31 @@
       "dh": "2ce089c3",
       "paramStorage": [
         [
-          "pFileHandle",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pOutputBuffer",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBytesToRead",
+          "bytestoread",
           "Stack[0xc]:4"
         ],
         [
-          "pBytesRead",
+          "bytesread",
           "Stack[0x10]:4"
         ],
         [
-          "lpOverlapped",
+          "overlapped",
           "Stack[0x14]:4"
         ],
         [
-          "dwReadFlags",
+          "overlappedpriority",
           "Stack[0x18]:4"
         ],
         [
-          "pCompletion",
+          "asyncparam",
           "Stack[0x1c]:4"
         ]
       ]
@@ -5964,35 +5964,35 @@
       "dh": "44f83e0e",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "Stack[0x4]:4"
         ],
         [
-          "pFileHandle",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
-          "ppOutBuffer",
+          "buffer",
           "Stack[0xc]:4"
         ],
         [
-          "pdwOutSize",
+          "bytes",
           "Stack[0x10]:4"
         ],
         [
-          "nExtraPadBytes",
+          "extraBytes",
           "Stack[0x14]:4"
         ],
         [
-          "nSearchScope",
+          "flags",
           "Stack[0x18]:4"
         ],
         [
-          "nReadCtx",
+          "overlapped",
           "Stack[0x1c]:4"
         ],
         [
-          "nReadFlags",
+          "overlappedpriority",
           "Stack[0x20]:4"
         ]
       ]
@@ -6019,23 +6019,23 @@
       "dh": "3e8fd3c0",
       "paramStorage": [
         [
-          "pMPQFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pOutputBuffer",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBytesToRead",
+          "bytestoread",
           "Stack[0xc]:4"
         ],
         [
-          "pnSize",
+          "bytesread",
           "Stack[0x10]:4"
         ],
         [
-          "pAsyncReadCtx",
+          "overlapped",
           "Stack[0x14]:4"
         ]
       ]
@@ -6063,27 +6063,27 @@
       "dh": "cfacc77f",
       "paramStorage": [
         [
-          "pMPQFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pOutputBuffer",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBytesToRead",
+          "bytestoread",
           "Stack[0xc]:4"
         ],
         [
-          "pnSize",
+          "bytesread",
           "Stack[0x10]:4"
         ],
         [
-          "pAsyncReadCtx",
+          "overlapped",
           "Stack[0x14]:4"
         ],
         [
-          "pCompletion",
+          "asyncparam",
           "Stack[0x18]:4"
         ]
       ]
@@ -6117,7 +6117,7 @@
       "dh": "f0e92fd7",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "ECX:4"
         ],
         [
@@ -6125,7 +6125,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nNumEntries",
+          "dwBlockTblEntries",
           "Stack[0x8]:4"
         ]
       ]
@@ -6202,31 +6202,31 @@
       "dh": "7c1e643c",
       "paramStorage": [
         [
-          "hFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "dwBufferBytes",
+          "buffersize",
           "Stack[0x8]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "Stack[0xc]:4"
         ],
         [
-          "dwInitialPos",
+          "offset",
           "Stack[0x10]:4"
         ],
         [
-          "lVolume",
+          "volume",
           "Stack[0x14]:4"
         ],
         [
-          "lPan",
+          "pan",
           "Stack[0x18]:4"
         ],
         [
-          "lpDSB",
+          "soundbuffer",
           "Stack[0x1c]:4"
         ]
       ]
@@ -6255,23 +6255,23 @@
       "dh": "1f89a581",
       "paramStorage": [
         [
-          "pArchive",
+          "filename",
           "Stack[0x4]:4"
         ],
         [
-          "ppOutBuffer",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "pdwOutSize",
+          "bytes",
           "Stack[0xc]:4"
         ],
         [
-          "nSize",
+          "extraBytes",
           "Stack[0x10]:4"
         ],
         [
-          "nReadCtx",
+          "overlapped",
           "Stack[0x14]:4"
         ]
       ]
@@ -6299,31 +6299,31 @@
       "dh": "d8786718",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "Stack[0x4]:4"
         ],
         [
-          "pFileHandle",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
-          "ppOutBuffer",
+          "buffer",
           "Stack[0xc]:4"
         ],
         [
-          "pdwOutSize",
+          "bytes",
           "Stack[0x10]:4"
         ],
         [
-          "nExtraPadBytes",
+          "extraBytes",
           "Stack[0x14]:4"
         ],
         [
-          "nSearchScope",
+          "flags",
           "Stack[0x18]:4"
         ],
         [
-          "nReadCtx",
+          "overlapped",
           "Stack[0x1c]:4"
         ]
       ]
@@ -6404,15 +6404,15 @@
       "dh": "d7ebe945",
       "paramStorage": [
         [
-          "hFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "dwBufferBytes",
+          "buffersize",
           "Stack[0x8]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "Stack[0xc]:4"
         ]
       ]
@@ -6449,7 +6449,7 @@
       "dh": "82b9faa5",
       "paramStorage": [
         [
-          "szArchiveName",
+          "archivename",
           "Stack[0x4]:4"
         ],
         [
@@ -6457,11 +6457,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "nFlags",
+          "flags",
           "Stack[0xc]:4"
         ],
         [
-          "ppArchive",
+          "handle",
           "Stack[0x10]:4"
         ]
       ]
@@ -6505,7 +6505,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "szFileName",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
@@ -6513,11 +6513,11 @@
           "Stack[0xc]:4"
         ],
         [
-          "nFlags",
+          "flags",
           "Stack[0x10]:4"
         ],
         [
-          "ppArchive",
+          "handle",
           "Stack[0x14]:4"
         ]
       ]

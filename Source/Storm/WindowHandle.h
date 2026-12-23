@@ -37,33 +37,33 @@ namespace Storm::WindowHandle {
 
 // Function declarations
 // @blizzard SMsgPopRegisterState (SMSG.CPP)
-int __stdcall SMsgPopRegisterState(HWND hWnd);
+int __stdcall SMsgPopRegisterState(HWND window);
 // @blizzard SMsgPushRegisterState (SMSG.CPP)
-uint32_t __stdcall SMsgPushRegisterState(HWND nSubId);
+uint32_t __stdcall SMsgPushRegisterState(HWND window);
 // @blizzard SMsgDispatchMessage (SMSG.CPP)
-BOOL __stdcall SMsgDispatchMessage(HWND handle, UINT uMsg, WPARAM nWParam, LPARAM dwLParam, BOOL * pbHandled, LRESULT * plResult);
+BOOL __stdcall SMsgDispatchMessage(HWND window, UINT message, WPARAM wparam, LPARAM lparam, BOOL * useresult, LRESULT * result);
 // @blizzard SMsgRegisterCommand (SMSG.CPP)
-void __stdcall SMsgRegisterCommand(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterCommand(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgRegisterKeyDown (SMSG.CPP)
-void __stdcall SMsgRegisterKeyDown(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterKeyDown(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgRegisterKeyUp (SMSG.CPP)
-void __stdcall SMsgRegisterKeyUp(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterKeyUp(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgRegisterMessage (SMSG.CPP)
-void __stdcall SMsgRegisterMessage(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterMessage(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgUnregisterCommand (SMSG.CPP)
-void __stdcall SMsgUnregisterCommand(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
+void __stdcall SMsgUnregisterCommand(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgUnregisterKeyDown (SMSG.CPP)
-void __stdcall SMsgUnregisterKeyDown(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
+void __stdcall SMsgUnregisterKeyDown(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgUnregisterKeyUp (SMSG.CPP)
-void __stdcall SMsgUnregisterKeyUp(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
+void __stdcall SMsgUnregisterKeyUp(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgUnregisterMessage (SMSG.CPP)
-void __stdcall SMsgUnregisterMessage(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
+void __stdcall SMsgUnregisterMessage(HWND window, uint32_t id, pfnSEvtHandler handler);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 DWORD __stdcall SErrGetLastError();
 uint32_t __stdcall SErrIsErrorDialogActive();
 // @blizzard SMsgDoMessageLoop (SMSG.CPP)
-WPARAM __stdcall SMsgDoMessageLoop(pfnStormMsgIdleCallback pfnIdleCallback, uint32_t dwUnused);
+WPARAM __stdcall SMsgDoMessageLoop(pfnStormMsgIdleCallback idleproc, uint32_t cleanuponquit);
 HWND __stdcall WndGetActiveWindow();
 BOOL __stdcall WndSetActiveWindow(HWND pWindow);
 intptr_t __fastcall TSLinkNext(struct StormLinkStrc * pLink);
@@ -87,7 +87,7 @@ void __fastcall LinkedListUnlinkSelf3(struct StormLinkStrc * pNode);
 int * * __thiscall WndAllocRecord(int * * ppList, int32_t nMode, int32_t nSize, uint32_t dwFlags);
 StormWndRecStrc * __thiscall WndUnlinkAndFreeRecord(StormWndRecStrc * pRecord, uint8_t byFreeFlags);
 // @blizzard AddWindow (SMSG.CPP)
-void __stdcall AddWindow(HWND hWnd);
+void __stdcall AddWindow(HWND window);
 uintptr_t __thiscall WndRemoveAndFreeRecord(struct StormLinkedListStrc * pListHead, struct StormWndRecStrc * pRecord);
 // windows.h maps FindWindow to FindWindowA; the name here is Storm's own function
 #ifdef FindWindow
@@ -98,7 +98,7 @@ struct StormWndRecStrc * __fastcall FindWindow(HWND nHandle);
 int DeleteAllWindows();
 // Storm's registered window procedure; dispatches through SMsgDispatchMessage.
 // Name from the PowerPC 1.13c Storm traceback table (GenericWndProc @10026f30).
-LRESULT __stdcall GenericWndProc(HWND hWnd, uint32_t nMsg, WPARAM nWParam, LPARAM lParam);
+LRESULT __stdcall GenericWndProc(HWND window, uint32_t message, WPARAM wparam, LPARAM lparam);
 uint8_t * __stdcall WndGetWndProc(int32_t nResourceId);
 int __fastcall Unknown1(uint32_t * pData);
 int __fastcall BigBufferGetCount(struct BigBuffer * pBigBuffer);

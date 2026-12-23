@@ -559,61 +559,61 @@ static uint32_t __stdcall ADPCMDecode(short * pOut, uint32_t nOutSize, uint8_t *
 }
 
 // @blizzard PkwareBufferRead (SCOMP.CPP)
-uint32_t PkwareBufferRead(void * pDst, uint32_t * pnReqSize, PKWARE_STREAM * pStream) {
-    uint32_t nAvail = pStream->nInLen - pStream->nInPos;
-    uint32_t nSize = *pnReqSize < nAvail ? *pnReqSize : nAvail;
-    SMem::SMemCopy(pDst, (char*)pStream->pInBuf + pStream->nInPos, nSize);
-    pStream->nInPos += nSize;
+uint32_t PkwareBufferRead(void * buffer, uint32_t * size, PKWARE_STREAM * param) {
+    uint32_t nAvail = param->nInLen - param->nInPos;
+    uint32_t nSize = *size < nAvail ? *size : nAvail;
+    SMem::SMemCopy(buffer, (char*)param->pInBuf + param->nInPos, nSize);
+    param->nInPos += nSize;
     return nSize;
 }
 
 // @blizzard PkwareBufferWrite (SCOMP.CPP)
-void PkwareBufferWrite(void * pSrc, uint32_t * pnReqSize, PKWARE_STREAM * pStream) {
-    uint32_t nAvail = pStream->nOutLen - pStream->nOutPos;
-    uint32_t nSize = *pnReqSize < nAvail ? *pnReqSize : nAvail;
-    SMem::SMemCopy((char*)pStream->pOutBuf + pStream->nOutPos, pSrc, nSize);
-    pStream->nOutPos += nSize;
+void PkwareBufferWrite(void * buffer, uint32_t * size, PKWARE_STREAM * param) {
+    uint32_t nAvail = param->nOutLen - param->nOutPos;
+    uint32_t nSize = *size < nAvail ? *size : nAvail;
+    SMem::SMemCopy((char*)param->pOutBuf + param->nOutPos, buffer, nSize);
+    param->nOutPos += nSize;
 }
 
 // @sourcefile .\SOURCE\SCOMP.CPP
 // @blizzard PkwareCompress (SCOMP.CPP)
-void __fastcall PkwareCompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, int * pnMode, uint32_t dwUnused) {
+void __fastcall PkwareCompress(void * dest, uint32_t * destsize, void * source, uint32_t sourcesize, int * hint, uint32_t optimization) {
     PKWARE_STREAM Stream;
     uint32_t nDictSize;
     TCmpStruct* pWorkBuf = (TCmpStruct*)SMem::SMemAlloc(sizeof(TCmpStruct), ".\\SOURCE\\SCOMP.CPP", 0x440, 0);
-    Stream.pOutBuf = pOutBuf;
+    Stream.pOutBuf = dest;
     Stream.nOutPos = 0;
-    Stream.nOutLen = *pdwOutLength;
-    Stream.pInBuf = pInBuf;
+    Stream.nOutLen = *destsize;
+    Stream.pInBuf = source;
     Stream.nInPos = 0;
-    Stream.nInLen = nInLen;
-    uint32_t nCompType = (uint32_t)(*pnMode == 2);
-    if (nInLen >= 0xc00) {
+    Stream.nInLen = sourcesize;
+    uint32_t nCompType = (uint32_t)(*hint == 2);
+    if (sourcesize >= 0xc00) {
       nDictSize = 0x1000;
     } else {
-      nDictSize = nInLen < 0x600 ? 0x400 : 0x800;
+      nDictSize = sourcesize < 0x600 ? 0x400 : 0x800;
     }
 
     _3rdparty::PKWARE::implode::implode((pfnPkwareRead)PkwareBufferRead, (pfnPkwareWrite)PkwareBufferWrite, pWorkBuf, &Stream, &nCompType, &nDictSize);
     SMem::SMemFree(pWorkBuf, ".\\SOURCE\\SCOMP.CPP", 0x467, 0);
-    *pdwOutLength = Stream.nOutPos;
-    *pnMode = 0;
+    *destsize = Stream.nOutPos;
+    *hint = 0;
 }
 
 // @sourcefile .\SOURCE\SCOMP.CPP
 // @blizzard PkwareDecompress (SCOMP.CPP)
-void __fastcall PkwareDecompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, void * pvUnused) {
+void __fastcall PkwareDecompress(void * dest, uint32_t * destsize, void * source, uint32_t sourcesize, void * filename) {
     PKWARE_STREAM Stream;
     TDcmpStruct* pWorkBuf = (TDcmpStruct*)SMem::SMemAlloc(sizeof(TDcmpStruct), ".\\SOURCE\\SCOMP.CPP", 0x47b, 0);
-    Stream.nOutLen = *pdwOutLength;
-    Stream.pOutBuf = pOutBuf;
+    Stream.nOutLen = *destsize;
+    Stream.pOutBuf = dest;
     Stream.nOutPos = 0;
-    Stream.pInBuf = pInBuf;
+    Stream.pInBuf = source;
     Stream.nInPos = 0;
-    Stream.nInLen = nInLen;
+    Stream.nInLen = sourcesize;
     _3rdparty::PKWARE::explode::explode((pfnPkwareRead)PkwareBufferRead, (pfnPkwareWrite)PkwareBufferWrite, pWorkBuf, &Stream);
     SMem::SMemFree(pWorkBuf, ".\\SOURCE\\SCOMP.CPP", 0x48d, 0);
-    *pdwOutLength = Stream.nOutPos;
+    *destsize = Stream.nOutPos;
 }
 
 // @sourcefile .\SOURCE\SCOMP.CPP
@@ -828,7 +828,7 @@ static inline BOOL RangesOverlap(uint8_t* pA, uint8_t* pB, uint32_t nSize) {
 // @wasnamed SCOMP_Compress
 // @basis behaviour-confirmed. (dst, pdstlen, src, srclen, methodmask, level, userdata). Counts the set bits of the method mask, rejects any bit outside the supported set (mask & 0xffffff34), walks the codec dispatch table s_compressalgorithm forward applying each selected codec, ping-pongs between the destination and a scratch buffer from AllocDecompressBuffer, drops any codec that failed to shrink the data, and writes the surviving method mask as the FIRST OUTPUT BYTE - the byte SCompDecompress reads back.
 // @seealso SCompDecompress 0041e720
-BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSrc, uint32_t nSrcLen, uint32_t nMethodMask, uint32_t nLevel, uint32_t dwUserData) {
+BOOL __stdcall SCompCompress(uint8_t * dest, uint32_t * destsize, uint32_t * source, uint32_t sourcesize, uint32_t compressiontypes, uint32_t hint, uint32_t optimization) {
     static const COMPRESSALGORITHM s_compressalgorithm[5] = {
     {
         /* .id = */ 0x40,
@@ -853,20 +853,20 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
 }; D2_STATIC_GUARD(s_compressalgorithm, "Storm::Source::SComp::SCompCompress::s_compressalgorithm");
 
     D2_CHECKS_BEGIN;
-    D2_CHECK(pDst);
-    D2_CHECKS_ASSUME_(pDst);
-    D2_CHECK(pnDstLen);
-    D2_CHECKS_ASSUME_(pnDstLen);
-    D2_CHECK(*pnDstLen >= nSrcLen);
-    D2_CHECKS_ASSUME_(*pnDstLen >= nSrcLen);
-    D2_CHECK(pSrc);
-    D2_CHECKS_ASSUME_(pSrc);
+    D2_CHECK(dest);
+    D2_CHECKS_ASSUME_(dest);
+    D2_CHECK(destsize);
+    D2_CHECKS_ASSUME_(destsize);
+    D2_CHECK(*destsize >= sourcesize);
+    D2_CHECKS_ASSUME_(*destsize >= sourcesize);
+    D2_CHECK(source);
+    D2_CHECKS_ASSUME_(source);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
     uint32_t nPasses = 0;
-    uint32_t dwUnsupported = nMethodMask;
+    uint32_t dwUnsupported = compressiontypes;
     for (int i = 0; i < (int)_countof(s_compressalgorithm); i++) {
-      if (nMethodMask & s_compressalgorithm[i].id) {
+      if (compressiontypes & s_compressalgorithm[i].id) {
         nPasses++;
       }
       dwUnsupported &= ~s_compressalgorithm[i].id;
@@ -877,45 +877,45 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
 
     int32_t bTempBufShared = 0;
     uint8_t* pWorkBuf = nullptr;
-    if (nPasses >= 2 || RangesOverlap(pDst, (uint8_t*)pSrc, nSrcLen) && nPasses) {
-      pWorkBuf = (uint8_t*)AllocDecompressBuffer(nSrcLen, &bTempBufShared);
+    if (nPasses >= 2 || RangesOverlap(dest, (uint8_t*)source, sourcesize) && nPasses) {
+      pWorkBuf = (uint8_t*)AllocDecompressBuffer(sourcesize, &bTempBufShared);
     }
 
     // Passes alternate between the work buffer and the destination after its method byte.
-    uint8_t* pIn = (uint8_t*)pSrc;
-    uint32_t nInSize = nSrcLen;
+    uint8_t* pIn = (uint8_t*)source;
+    uint32_t nInSize = sourcesize;
     for (int i = 0; i < (int)_countof(s_compressalgorithm); i++) {
-      if (s_compressalgorithm[i].id & nMethodMask) {
+      if (s_compressalgorithm[i].id & compressiontypes) {
         nPasses--;
-        uint8_t* pOut = (nPasses & 1) ? pWorkBuf : pDst + 1;
+        uint8_t* pOut = (nPasses & 1) ? pWorkBuf : dest + 1;
         if (RangesOverlap(pOut, pIn, nInSize)) {
-          pOut = RangesOverlap(pOut, pWorkBuf, nInSize) ? pDst + 1 : pWorkBuf;
+          pOut = RangesOverlap(pOut, pWorkBuf, nInSize) ? dest + 1 : pWorkBuf;
         }
         uint32_t nOutSize = nInSize - 1;
-        s_compressalgorithm[i].func((short*)pOut, &nOutSize, (short*)pIn, nInSize, &nLevel, dwUserData);
+        s_compressalgorithm[i].func((short*)pOut, &nOutSize, (short*)pIn, nInSize, &hint, optimization);
         // A pass that does not shrink the data is dropped from the method byte.
         if (nOutSize + 1 < nInSize) {
           pIn = pOut;
           nInSize = nOutSize;
         } else {
-          nMethodMask &= ~s_compressalgorithm[i].id;
+          compressiontypes &= ~s_compressalgorithm[i].id;
         }
       }
     }
 
-    if (pIn != pDst) {
-      if (pIn == pDst + 1) {
-        *pDst = (uint8_t)nMethodMask;
+    if (pIn != dest) {
+      if (pIn == dest + 1) {
+        *dest = (uint8_t)compressiontypes;
         nInSize++;
-      } else if (nMethodMask) {
-        SMem::SMemCopy(pDst + 1, pIn, nInSize);
-        *pDst = (uint8_t)nMethodMask;
+      } else if (compressiontypes) {
+        SMem::SMemCopy(dest + 1, pIn, nInSize);
+        *dest = (uint8_t)compressiontypes;
         nInSize++;
       } else {
-        SMem::SMemCopy(pDst, pIn, nInSize);
+        SMem::SMemCopy(dest, pIn, nInSize);
       }
     }
-    *pnDstLen = nInSize;
+    *destsize = nInSize;
     ReleaseTempBuffer(bTempBufShared, pWorkBuf);
     return 1;
 }
@@ -3990,24 +3990,24 @@ D2HuffmanContextStrc * __fastcall HuffmanConstructorWithTable(D2HuffmanContextSt
 }
 
 // @blizzard HuffmanCompress (SCOMP.CPP)
-void __fastcall HuffmanCompress(uint8_t * pBitStreamCtx, uint32_t * pnBytesWritten, uint8_t * pbSrc, int32_t nSrcLen, uint8_t * pbTableSel, uint32_t dwFlags) {
+void __fastcall HuffmanCompress(uint8_t * dest, uint32_t * destsize, uint8_t * source, int32_t sourcesize, uint8_t * hint, uint32_t optimization) {
     D2CompressEncoderStrc aHuffCtx;
     D2BitStreamWriterStrc aBitStream;
-    LinkedListInsertAfter(&aBitStream, pBitStreamCtx, *pnBytesWritten);
+    LinkedListInsertAfter(&aBitStream, dest, *destsize);
     HuffmanInitContext(&aHuffCtx);
-    int nBytesWritten = CompressEncodeBuffer(&aHuffCtx, &aBitStream, pbSrc, nSrcLen, *pbTableSel);
-    *pnBytesWritten = nBytesWritten;
+    int nBytesWritten = CompressEncodeBuffer(&aHuffCtx, &aBitStream, source, sourcesize, *hint);
+    *destsize = nBytesWritten;
     CompressDestroyEncoderContext(&aHuffCtx);
 }
 
 // @blizzard HuffmanDecompress (SCOMP.CPP)
-void __fastcall HuffmanDecompress(uint8_t * pDst, int * pnDstSize, uint32_t * pBitStreamCtx, uint32_t dwFlags, void * pvParam) {
+void __fastcall HuffmanDecompress(uint8_t * dest, int * destsize, uint32_t * source, uint32_t sourcesize, void * filename) {
     D2HuffmanContextStrc aHuffCtx;
     D2BitStreamReaderStrc sListHead;
-    LinkedListUnlink(&sListHead, pBitStreamCtx);
+    LinkedListUnlink(&sListHead, source);
     HuffmanConstructorWithTable(&aHuffCtx);
-    int pBytesWritten = HuffmanDecompressBlock(&aHuffCtx, pDst, *pnDstSize, &sListHead);
-    *pnDstSize = pBytesWritten;
+    int pBytesWritten = HuffmanDecompressBlock(&aHuffCtx, dest, *destsize, &sListHead);
+    *destsize = pBytesWritten;
     CompressDestroyEncoderContext((D2CompressEncoderStrc*)&aHuffCtx);
 }
 

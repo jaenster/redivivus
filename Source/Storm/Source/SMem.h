@@ -131,28 +131,28 @@ namespace Storm::Source::SMem {
 // Global operator delete: frees p through Storm SMemFree with the delete source tag, and ignores null. Counterpart of OperatorNewShim.
 // The CRT and std scalar deleting destructors call it, so it is the linked global operator delete.
 __attribute__((noinline)) inline void OperatorDeleteShim(void * p);
-int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_t * * ppOutBlock, int * pnInfo);
-int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, struct SMEMHEAPDETAILS * pHeapDetails);
+int32_t __stdcall SMemFindNextBlock(HSHEAP heap, uint8_t * prevblock, uint8_t * * nextblock, int * details);
+int32_t __stdcall SMemFindNextHeap(HSHEAP prevheap, HSHEAP * nextheap, struct SMEMHEAPDETAILS * details);
 #if !defined(_WIN32) && D2_MAC_CARBON
-BOOL __stdcall SMemFree(void * pObject, const char * szFile, int32_t nLine, DWORD dwFlags);
+BOOL __stdcall SMemFree(void * ptr, const char * filename, int32_t linenumber, DWORD flags);
 #else
 // A Storm export with C linkage, as STORM.H declares it: under /EHsc VC8 then knows it cannot
 // throw, so ~BigData (00421d80) keeps one EH state around the inline frees, as 1.14d does.
-extern "C" BOOL __stdcall SMemFree(void * pObject, char * szFile, int32_t nLine, DWORD dwFlags);
+extern "C" BOOL __stdcall SMemFree(void * ptr, char * filename, int32_t linenumber, DWORD flags);
 #endif
-HSHEAP __stdcall SMemGetHeapByCaller(char * pszName, uint32_t dwHashSeed);
+HSHEAP __stdcall SMemGetHeapByCaller(char * filename, uint32_t linenumber);
 #if !defined(_WIN32) && D2_MAC_CARBON
-void * __stdcall SMemAlloc(uint32_t nSize, const char * szFile, uint32_t nLine, uint32_t nFlags);
+void * __stdcall SMemAlloc(uint32_t bytes, const char * filename, uint32_t linenumber, uint32_t flags);
 #else
 // C linkage, as STORM.H declares the Storm exports: under /EHsc VC8 then knows the call cannot
 // throw, and drops the EH states around the Storm containers' inline allocations.
-extern "C" void * __stdcall SMemAlloc(uint32_t nSize, char * szFile, uint32_t nLine, uint32_t nFlags);
+extern "C" void * __stdcall SMemAlloc(uint32_t bytes, char * filename, uint32_t linenumber, uint32_t flags);
 #endif
 // @blizzard SMemReAlloc (Storm assert string)
 #if !defined(_WIN32) && D2_MAC_CARBON
-void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, const char * szSourceFile, int32_t nSourceLine, uint32_t dwFlags);
+void * __stdcall SMemReAlloc(void * ptr, uint32_t bytes, const char * filename, int32_t linenumber, uint32_t flags);
 #else
-extern "C" void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile, int32_t nSourceLine, uint32_t dwFlags);
+extern "C" void * __stdcall SMemReAlloc(void * ptr, uint32_t bytes, char * filename, int32_t linenumber, uint32_t flags);
 #endif
 // Compares two memory blocks (Storm's memcmp).
 // Name from the PowerPC 1.13c Storm traceback table (exported SMemCmp @10025840, one run with SMemZero/Move/Fill/Copy).
@@ -165,33 +165,33 @@ void __stdcall SMemFill(void * pMemory, size_t nSize, uint8_t bValue);
 void __stdcall SMemZero(void * pMemory, size_t nSize);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-void * __fastcall GetPtrByBlockPtr(struct BLOCK * pBlockHdr);
+void * __fastcall GetPtrByBlockPtr(struct BLOCK * blockptr);
 uint32_t __stdcall ExtractBucketIndex(uint32_t nHeapId);
 // @blizzard ComputePageSize (SMEM.CPP)
 void __stdcall ComputePageSize();
 // @blizzard FreeHeap (SMEM.CPP)
-void __fastcall FreeHeap(struct HEAP * * ppListHead);
+void __fastcall FreeHeap(struct HEAP * * nextptr);
 // @blizzard SMemInitialize (SMEM.CPP)
 void __stdcall SMemInitialize();
-void __stdcall SMemSetDebugFlags(uint32_t dwFlags, uint8_t byMask);
+void __stdcall SMemSetDebugFlags(uint32_t flags, uint8_t changeMask);
 BOOL EnsureInitialized();
 // @blizzard DestroyHeap (SMEM.CPP)
-struct HEAP * * __fastcall DestroyHeap(struct HEAP * * ppHeap);
+struct HEAP * * __fastcall DestroyHeap(struct HEAP * * nextptr);
 // @blizzard FreeEmptyHeaps (SMEM.CPP)
 void __stdcall FreeEmptyHeaps();
 // @blizzard SMemDestroy (SMEM.CPP)
 BOOL __stdcall SMemDestroy();
-HSHEAP __stdcall SMemGetHeapByPtr(uint8_t * pObject);
-int32_t __stdcall SMemGetSize(void * pObject, char * szSourceFile, int32_t nSourceLine);
+HSHEAP __stdcall SMemGetHeapByPtr(uint8_t * ptr);
+int32_t __stdcall SMemGetSize(void * ptr, char * filename, int32_t linenumber);
 HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t dwUnused);
-int32_t __stdcall SMemHeapDestroy(HSHEAP nHeapId);
-BOOL __stdcall SMemHeapFree(HSHEAP nHeapId, uint32_t dwFlags, void * pObject);
-int32_t __stdcall SMemHeapSize(HSHEAP nHeapId, uint32_t dwFlags, void * pObject);
+int32_t __stdcall SMemHeapDestroy(HSHEAP handle);
+BOOL __stdcall SMemHeapFree(HSHEAP handle, uint32_t flags, void * ptr);
+int32_t __stdcall SMemHeapSize(HSHEAP nHeapId, uint32_t flags, void * ptr);
 BOOL __stdcall DumpState(pfnSMemDumpCallback pfnCallback, void * pCallbackArg);
 // @blizzard SMemHeapAlloc (SMEM.CPP)
-uint32_t * __stdcall SMemHeapAlloc(HSHEAP nHeapId, uint32_t dwAllocFlags, uint32_t nAllocSize);
+uint32_t * __stdcall SMemHeapAlloc(HSHEAP handle, uint32_t flags, uint32_t bytes);
 // @blizzard SMemHeapReAlloc (Storm assert string)
-uint32_t * __stdcall SMemHeapReAlloc(uint32_t nHeapId, uint32_t dwAllocFlags, uint32_t * pBlock, uint32_t nAllocSize);
+uint32_t * __stdcall SMemHeapReAlloc(uint32_t nHeapId, uint32_t flags, uint32_t * ptr, uint32_t bytes);
 // @blizzard SMemMove (Storm ordinal 493)
 void __stdcall SMemMove(void * pDest, void * pSrc, size_t nSize);
 #endif // D2_MODULE_Storm

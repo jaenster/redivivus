@@ -163,7 +163,7 @@ public:
         m_full.m_term.m_next = (uint32_t)&m_full.m_term | 1;
         m_full.m_linkoffset = 0xC;
     }
-    virtual void InternalDelete(RGN* pNode);
+    virtual void InternalDelete(RGN* ptr);
     virtual RGN* InternalNew(RgnList* pList, uint32_t nExtraBytes, uint32_t dwFlags);
     virtual ~RgnHashTable();
     virtual void Destroy();
@@ -177,7 +177,7 @@ public:
     RgnBlockList m_blocks;    // 0x38
 
     RgnHashTableReuse();
-    virtual void InternalDelete(RGN* pNode);
+    virtual void InternalDelete(RGN* ptr);
     virtual RGN* InternalNew(RgnList* pList, uint32_t nExtraBytes, uint32_t dwFlags);
     virtual ~RgnHashTableReuse();
     virtual void Destroy();
@@ -617,9 +617,9 @@ RGN_NOINLINE RGN* RgnHashTable_Ptr(RgnHashTable* pTable, uint32_t dwKey, const R
 }
 
 // 1.14d mac: 0001c2f4
-void RgnHashTable::InternalDelete(RGN* pNode) {
-    pNode->~RGN();
-    SMemFree(pNode, "", -2, 0);
+void RgnHashTable::InternalDelete(RGN* ptr) {
+    ptr->~RGN();
+    SMemFree(ptr, "", -2, 0);
 }
 
 // 1.14d mac: 0001c3ce
@@ -661,10 +661,10 @@ RgnHashTableReuse::RgnHashTableReuse() {
 }
 
 // 1.14d mac: 0001b408 RgnHashTableReuse::InternalDelete
-void RgnHashTableReuse::InternalDelete(RGN* pNode) {
-    RgnLink* pLink = pNode ? (RgnLink*)((char*)pNode + m_full.m_linkoffset) : &m_full.m_term;
+void RgnHashTableReuse::InternalDelete(RGN* ptr) {
+    RgnLink* pLink = ptr ? (RgnLink*)((char*)ptr + m_full.m_linkoffset) : &m_full.m_term;
     RgnLink_Unlink(pLink);
-    RgnList_LinkNode(&m_free, pNode, 1, NULL);
+    RgnList_LinkNode(&m_free, ptr, 1, NULL);
 }
 
 // 1.14d mac: 0001b452 RgnHashTableReuse::InternalNew
@@ -756,12 +756,12 @@ RGN_NOINLINE void RgnExportTable_DeleteUnlock(RgnExportTable* pTable, RGN* pEntr
 RgnExportTable g_tRgnTable;
 
 // 1.14d mac: 0001b087
-void SRgnDelete(int hRgn) {
-    if (hRgn == 0) {
+void SRgnDelete(int handle) {
+    if (handle == 0) {
         SErrSetLastError(0x57);
     } else {
         uint32_t dwLockState;
-        RGN* pRgn = RgnExportTable_Lock(&g_tRgnTable, hRgn, &dwLockState, 1);
+        RGN* pRgn = RgnExportTable_Lock(&g_tRgnTable, handle, &dwLockState, 1);
         RgnExportTable_DeleteUnlock(&g_tRgnTable, pRgn, dwLockState);
     }
 }

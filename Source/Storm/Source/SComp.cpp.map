@@ -440,15 +440,15 @@
       "dh": "94df2338",
       "paramStorage": [
         [
-          "pDst",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "pnReqSize",
+          "size",
           "Stack[0x8]:4"
         ],
         [
-          "pStream",
+          "param",
           "Stack[0xc]:4"
         ]
       ]
@@ -474,15 +474,15 @@
       "dh": "09ceb926",
       "paramStorage": [
         [
-          "pSrc",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "pnReqSize",
+          "size",
           "Stack[0x8]:4"
         ],
         [
-          "pStream",
+          "param",
           "Stack[0xc]:4"
         ]
       ]
@@ -511,27 +511,27 @@
       "dh": "5fc83457",
       "paramStorage": [
         [
-          "pOutBuf",
+          "dest",
           "ECX:4"
         ],
         [
-          "pdwOutLength",
+          "destsize",
           "EDX:4"
         ],
         [
-          "pInBuf",
+          "source",
           "Stack[0x4]:4"
         ],
         [
-          "nInLen",
+          "sourcesize",
           "Stack[0x8]:4"
         ],
         [
-          "pnMode",
+          "hint",
           "Stack[0xc]:4"
         ],
         [
-          "dwUnused",
+          "optimization",
           "Stack[0x10]:4"
         ]
       ]
@@ -560,19 +560,19 @@
       "dh": "96deffeb",
       "paramStorage": [
         [
-          "pOutBuf",
+          "dest",
           "ECX:4"
         ],
         [
-          "pdwOutLength",
+          "destsize",
           "EDX:4"
         ],
         [
-          "pInBuf",
+          "source",
           "Stack[0x4]:4"
         ],
         [
-          "nInLen",
+          "sourcesize",
           "Stack[0x8]:4"
         ],
         [
@@ -1084,31 +1084,31 @@
       "dh": "b36e04fb",
       "paramStorage": [
         [
-          "pDst",
+          "dest",
           "Stack[0x4]:4"
         ],
         [
-          "pnDstLen",
+          "destsize",
           "Stack[0x8]:4"
         ],
         [
-          "pSrc",
+          "source",
           "Stack[0xc]:4"
         ],
         [
-          "nSrcLen",
+          "sourcesize",
           "Stack[0x10]:4"
         ],
         [
-          "nMethodMask",
+          "compressiontypes",
           "Stack[0x14]:4"
         ],
         [
-          "nLevel",
+          "hint",
           "Stack[0x18]:4"
         ],
         [
-          "dwUserData",
+          "optimization",
           "Stack[0x1c]:4"
         ]
       ]
@@ -2178,27 +2178,27 @@
       "dh": "a6538ab9",
       "paramStorage": [
         [
-          "pBitStreamCtx",
+          "dest",
           "ECX:4"
         ],
         [
-          "pnBytesWritten",
+          "destsize",
           "EDX:4"
         ],
         [
-          "pbSrc",
+          "source",
           "Stack[0x4]:4"
         ],
         [
-          "nSrcLen",
+          "sourcesize",
           "Stack[0x8]:4"
         ],
         [
-          "pbTableSel",
+          "hint",
           "Stack[0xc]:4"
         ],
         [
-          "dwFlags",
+          "optimization",
           "Stack[0x10]:4"
         ]
       ]
@@ -2226,19 +2226,19 @@
       "dh": "293324e9",
       "paramStorage": [
         [
-          "pDst",
+          "dest",
           "ECX:4"
         ],
         [
-          "pnDstSize",
+          "destsize",
           "EDX:4"
         ],
         [
-          "pBitStreamCtx",
+          "source",
           "Stack[0x4]:4"
         ],
         [
-          "dwFlags",
+          "sourcesize",
           "Stack[0x8]:4"
         ],
         [

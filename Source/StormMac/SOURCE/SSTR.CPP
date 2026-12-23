@@ -29,70 +29,70 @@ static const uint32_t gnHashLowTable[16] = {
 };
 
 // 1.14d mac: 0001c730
-char* Storm::Source::SSTR::SStrChr(const char* szText, char cTarget) {
-    if (szText == NULL) {
+char* Storm::Source::SSTR::SStrChr(const char* string, char ch) {
+    if (string == NULL) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return NULL;
     }
-    for (; *szText != '\0'; szText++) {
-        if (*szText == cTarget) {
-            return (char*)szText;
+    for (; *string != '\0'; string++) {
+        if (*string == ch) {
+            return (char*)string;
         }
     }
     return NULL;
 }
 
 // 1.14d mac: 0001c766
-char* Storm::Source::SSTR::SStrChrR(const char* szText, char cTarget) {
+char* Storm::Source::SSTR::SStrChrR(const char* string, char ch) {
     char* pLastMatch;
-    if (szText == NULL) {
+    if (string == NULL) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return NULL;
     }
     pLastMatch = NULL;
-    for (; *szText != '\0'; szText++) {
-        if (*szText == cTarget) {
-            pLastMatch = (char*)szText;
+    for (; *string != '\0'; string++) {
+        if (*string == ch) {
+            pLastMatch = (char*)string;
         }
     }
     return pLastMatch;
 }
 
 // 1.14d mac: 0001c7a0
-int Storm::Source::SSTR::SStrCmp(const char* szString1, const char* szString2, uint32_t nMaxCount) {
-    if (szString2 == NULL || szString1 == NULL) {
+int Storm::Source::SSTR::SStrCmp(const char* string1, const char* string2, uint32_t maxchars) {
+    if (string2 == NULL || string1 == NULL) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
-        return (int)szString1 - (int)szString2;
+        return (int)string1 - (int)string2;
     }
-    return strncmp(szString1, szString2, nMaxCount);
+    return strncmp(string1, string2, maxchars);
 }
 
 // 1.14d mac: 0001c7d3
-int Storm::Source::SSTR::SStrCmpI(const char* szString1, const char* szString2, uint32_t nMaxCount) {
-    if (szString2 == NULL || szString1 == NULL) {
+int Storm::Source::SSTR::SStrCmpI(const char* string1, const char* string2, uint32_t maxchars) {
+    if (string2 == NULL || string1 == NULL) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
-        return (int)szString1 - (int)szString2;
+        return (int)string1 - (int)string2;
     }
-    return _strnicmp(szString1, szString2, nMaxCount);
+    return _strnicmp(string1, string2, maxchars);
 }
 
 // 1.14d mac: 0001c806
-uint32_t Storm::Source::SSTR::SStrCopy(char* szBufferOutput, const char* szBufferInput, int nBufferOutputLength) {
+uint32_t Storm::Source::SSTR::SStrCopy(char* dest, const char* source, int destsize) {
     int n;
-    if (szBufferInput == NULL || szBufferOutput == NULL) {
+    if (source == NULL || dest == NULL) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return 0;
     }
-    if (nBufferOutputLength == 0) {
+    if (destsize == 0) {
         return 0;
     }
-    for (n = 0; n < nBufferOutputLength - 1; n++) {
-        szBufferOutput[n] = szBufferInput[n];
-        if (szBufferInput[n] == '\0') {
+    for (n = 0; n < destsize - 1; n++) {
+        dest[n] = source[n];
+        if (source[n] == '\0') {
             return n;
         }
     }
-    szBufferOutput[n] = '\0';
+    dest[n] = '\0';
     return n;
 }
 
@@ -111,102 +111,102 @@ char* Storm::Source::SSTR::SStrDup(const char* szText) {
 }
 
 // 1.14d mac: 0001ca30
-uint32_t Storm::Source::SSTR::SStrLen(const char* szText) {
-    if (szText == NULL) {
+uint32_t Storm::Source::SSTR::SStrLen(const char* string) {
+    if (string == NULL) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return 0;
     }
-    const char* p = szText;
+    const char* p = string;
     while (*p != '\0') {
         p++;
     }
-    return p - szText;
+    return p - string;
 }
 
 // 1.14d mac: 0001caaf
-uint32_t Storm::Source::SSTR::SStrPack(char* szText, const char* szSource, uint32_t nBufferLength) {
-    if (szSource == NULL || szText == NULL) {
+uint32_t Storm::Source::SSTR::SStrPack(char* dest, const char* source, uint32_t destsize) {
+    if (source == NULL || dest == NULL) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return 0;
     }
-    if (nBufferLength == 0) {
+    if (destsize == 0) {
         return 0;
     }
-    char* pDstLast = szText + nBufferLength - 1;
-    if (nBufferLength != 0x7fffffff) {
+    char* pDstLast = dest + destsize - 1;
+    if (destsize != 0x7fffffff) {
         *pDstLast = '\0';
     }
-    char* pEnd = szText;
+    char* pEnd = dest;
     while (*pEnd != '\0') {
         pEnd++;
     }
     int n = 0;
     while (pEnd + n < pDstLast) {
-        pEnd[n] = szSource[n];
-        if (szSource[n] == '\0') {
-            return (pEnd + n) - szText;
+        pEnd[n] = source[n];
+        if (source[n] == '\0') {
+            return (pEnd + n) - dest;
         }
         n++;
     }
     *pDstLast = '\0';
-    return pDstLast - szText;
+    return pDstLast - dest;
 }
 
 // 1.14d mac: 0001ccd5
-uint32_t Storm::Source::SSTR::SStrPrintf(char* szOutput, uint32_t nSize, const char* szFormat, ...) {
+uint32_t Storm::Source::SSTR::SStrPrintf(char* dest, uint32_t maxchars, const char* format, ...) {
     size_t nWritten = 0;
-    if (szFormat == NULL || szOutput == NULL) {
+    if (format == NULL || dest == NULL) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return 0;
     }
-    if (nSize != 0) {
+    if (maxchars != 0) {
         va_list vaArgs;
-        va_start(vaArgs, szFormat);
-        nWritten = vsnprintf(szOutput, nSize, szFormat, vaArgs);
+        va_start(vaArgs, format);
+        nWritten = vsnprintf(dest, maxchars, format, vaArgs);
         va_end(vaArgs);
         if ((int)nWritten < 0) {
-            szOutput[nSize - 1] = '\0';
-            nWritten = nSize - 1;
+            dest[maxchars - 1] = '\0';
+            nWritten = maxchars - 1;
         }
     }
     return nWritten;
 }
 
 // 1.14d mac: 0001cd31
-uint32_t Storm::Source::SSTR::SStrVPrintf(char* szOutput, uint32_t nSize, const char* szFormat, va_list vaArgs) {
+uint32_t Storm::Source::SSTR::SStrVPrintf(char* dest, uint32_t maxchars, const char* format, va_list arglist) {
     uint32_t nWritten = 0;
-    if (szFormat == NULL || szOutput == NULL) {
+    if (format == NULL || dest == NULL) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return 0;
     }
-    if (nSize != 0) {
-        nWritten = vsnprintf(szOutput, nSize, szFormat, vaArgs);
+    if (maxchars != 0) {
+        nWritten = vsnprintf(dest, maxchars, format, arglist);
         if ((int)nWritten < 0) {
-            szOutput[nSize - 1] = '\0';
-            nWritten = nSize - 1;
+            dest[maxchars - 1] = '\0';
+            nWritten = maxchars - 1;
         }
     }
     return nWritten;
 }
 
 // 1.14d mac: 0001cd8c
-// Copies the next token of *ppszString into szBuffer. Characters of szWhitespace separate
+// Copies the next token of *string into buffer. Characters of whitespace separate
 // tokens; when the double quote is one of them, a quoted run is one token.
-void Storm::Source::SSTR::SStrTokenize(char** ppszString, char* szBuffer, uint32_t nBufferChars, const char* szWhitespace, uint32_t* pbQuoted) {
-    if (szWhitespace == NULL || *ppszString == NULL || ppszString == NULL || (nBufferChars != 0 && szBuffer == NULL)) {
+void Storm::Source::SSTR::SStrTokenize(char** string, char* buffer, uint32_t bufferchars, const char* whitespace, uint32_t* quoted) {
+    if (whitespace == NULL || *string == NULL || string == NULL || (bufferchars != 0 && buffer == NULL)) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return;
     }
-    char* pszCur = *ppszString;
+    char* pszCur = *string;
     uint32_t nLength = 0;
     int bQuoted = 0;
     bool bInQuotes = false;
-    char* pszQuoteSep = SStrChr(szWhitespace, '"');
+    char* pszQuoteSep = SStrChr(whitespace, '"');
 
     // skip the separators in front of the token
     for (;;) {
         char c = *pszCur;
-        if (c == '\0' || SStrChr(szWhitespace, c) == NULL) {
+        if (c == '\0' || SStrChr(whitespace, c) == NULL) {
             break;
         }
         pszCur++;
@@ -235,55 +235,55 @@ void Storm::Source::SSTR::SStrTokenize(char** ppszString, char* szBuffer, uint32
             bQuoted = 1;
             continue;
         }
-        if (!bInQuotes && SStrChr(szWhitespace, c) != NULL) {
+        if (!bInQuotes && SStrChr(whitespace, c) != NULL) {
             pszCur++;
             break;
         }
-        if (nLength + 1 < nBufferChars) {
-            szBuffer[nLength++] = c;
+        if (nLength + 1 < bufferchars) {
+            buffer[nLength++] = c;
         }
         pszCur++;
     }
-    if (nLength < nBufferChars) {
-        szBuffer[nLength] = '\0';
+    if (nLength < bufferchars) {
+        buffer[nLength] = '\0';
     }
-    *ppszString = pszCur;
-    if (pbQuoted != NULL) {
-        *pbQuoted = bQuoted;
+    *string = pszCur;
+    if (quoted != NULL) {
+        *quoted = bQuoted;
     }
 }
 
 // 1.14d mac: 0001ceaa
-uint32_t Storm::Source::SSTR::SStrHash(char* pszText, uint8_t bCaseSensitive, uint32_t nSeed) {
-    if (pszText == NULL) {
+uint32_t Storm::Source::SSTR::SStrHash(char* string, uint8_t flags, uint32_t seed) {
+    if (string == NULL) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return 0;
     }
-    if (nSeed == 0) {
-        nSeed = 0x7fed7fed;
+    if (seed == 0) {
+        seed = 0x7fed7fed;
     }
-    if ((bCaseSensitive & 1) == 0) {
+    if ((flags & 1) == 0) {
         int nAccum = -0x11111112;
-        for (uint32_t nChar = (uint8_t)*pszText; nChar != 0; nChar = (uint8_t)*pszText) {
-            pszText++;
+        for (uint32_t nChar = (uint8_t)*string; nChar != 0; nChar = (uint8_t)*string) {
+            string++;
             if (nChar >= 'a' && nChar <= 'z') {
                 nChar -= 0x20;
             }
             if (nChar == '/') {
                 nChar = '\\';
             }
-            nSeed = (nSeed + nAccum) ^ (gnHashLowTable[nChar >> 4] - gnHashLowTable[nChar & 0xf]);
-            nAccum = nSeed + 3 + nAccum * 0x21 + nChar;
+            seed = (seed + nAccum) ^ (gnHashLowTable[nChar >> 4] - gnHashLowTable[nChar & 0xf]);
+            nAccum = seed + 3 + nAccum * 0x21 + nChar;
         }
     } else {
         int nAccum = -0x11111112;
-        for (uint32_t nChar = (uint8_t)*pszText; nChar != 0; nChar = (uint8_t)*pszText) {
-            pszText++;
-            nSeed = (nSeed + nAccum) ^ (gnHashLowTable[nChar >> 4] - gnHashLowTable[nChar & 0xf]);
-            nAccum = nSeed + 3 + nAccum * 0x21 + nChar;
+        for (uint32_t nChar = (uint8_t)*string; nChar != 0; nChar = (uint8_t)*string) {
+            string++;
+            seed = (seed + nAccum) ^ (gnHashLowTable[nChar >> 4] - gnHashLowTable[nChar & 0xf]);
+            nAccum = seed + 3 + nAccum * 0x21 + nChar;
         }
     }
-    return nSeed + (nSeed == 0);
+    return seed + (seed == 0);
 }
 
 // Jenkins' mix: the table-key hash SStrHashHT runs over the folded key.
@@ -300,11 +300,11 @@ uint32_t Storm::Source::SSTR::SStrHash(char* pszText, uint8_t bCaseSensitive, ui
 
 // 1.14d mac: 0001cfaf
 // The key is upper-cased and '/' becomes '\\' in a 1024-byte buffer first.
-uint32_t Storm::Source::SSTR::SStrHashHT(uint8_t* szText) {
+uint32_t Storm::Source::SSTR::SStrHashHT(uint8_t* string) {
     uint8_t szUpper[1024];
     uint32_t nLen = 0;
     uint32_t a = 0x9e3779b9, b = 0x9e3779b9, c = 0;
-    uint8_t cChar = *szText;
+    uint8_t cChar = *string;
     while (cChar != 0 && nLen < 0x3ff) {
         if ((uint8_t)(cChar - 'a') < 26) {
             cChar -= 0x20;
@@ -312,7 +312,7 @@ uint32_t Storm::Source::SSTR::SStrHashHT(uint8_t* szText) {
             cChar = '\\';
         }
         szUpper[nLen++] = cChar;
-        cChar = szText[nLen];
+        cChar = string[nLen];
     }
     szUpper[nLen] = 0;
 
@@ -346,13 +346,13 @@ uint32_t Storm::Source::SSTR::SStrHashHT(uint8_t* szText) {
 }
 
 // 1.14d mac: 0001d2f0
-void Storm::Source::SSTR::SStrUpper(char* szText) {
-    _strupr(szText);
+void Storm::Source::SSTR::SStrUpper(char* string) {
+    _strupr(string);
 }
 
 // 1.14d mac: 0001d2f9
-void Storm::Source::SSTR::SStrLower(char* szText) {
-    _strlwr(szText);
+void Storm::Source::SSTR::SStrLower(char* string) {
+    _strlwr(string);
 }
 
 #endif  // D2_OS_MAC

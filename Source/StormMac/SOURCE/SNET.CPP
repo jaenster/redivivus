@@ -21,7 +21,7 @@
 // ---- what the file calls outside itself ----
 
 // 1.14d mac: 000115a5
-int SEvtUnregisterType(uint32_t nEventId, uint32_t nSubId);
+int SEvtUnregisterType(uint32_t type, uint32_t subtype);
 // 1.14d mac: 0002c035
 void Sleep(uint32_t dwMilliseconds);
 // 1.14d mac: 000217de
@@ -33,12 +33,12 @@ BOOL VirtualUnlock(void* pAddress, unsigned long dwSize);
 // 1.14d mac: 00028d2e
 BOOL VirtualFree(void* pAddress, unsigned long dwSize, uint32_t dwFreeType);
 // 1.14d mac: 0001839a
-void SLogDump(uint32_t nHandle, const uint8_t* pData, uint32_t nLength);
+void SLogDump(uint32_t log, const uint8_t* data, uint32_t bytes);
 // The log's indent: set to a column, or moved by a delta (named for what dump_packet does with them).
 // 1.14d mac: 00018872
-uint32_t SLogSetAbsIndent(uint32_t nHandle, uint32_t nIndent);
+uint32_t SLogSetAbsIndent(uint32_t log, uint32_t indent);
 // 1.14d mac: 0001891e
-void SLogSetTimestamp(uint32_t nHandle, uint32_t nValue);
+void SLogSetTimestamp(uint32_t log, uint32_t nValue);
 // 1.14d mac: 000176a0
 void CRITSECT_Init(pthread_mutex_t* pMutex);
 // 1.14d mac: 00016a72
@@ -80,7 +80,7 @@ public:
         }
     }
     void LinkNode(T* pNode, uint32_t nLinkType, T* pExisting);
-    T* NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags);
+    T* NewNode(uint32_t location, uint32_t extrabytes, uint32_t flags);
     T* DeleteNode(T* pNode);
     void Clear();
 };
@@ -107,11 +107,11 @@ void TSList<T>::LinkNode(T* pNode, uint32_t nLinkType, T* pExisting) {
 }
 
 template<class T>
-T* TSList<T>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
-    void* pMem = SMemAlloc(sizeof(T) + nExtraBytes, "", -2, dwFlags | SMEM_FLAG_ZEROMEMORY);
+T* TSList<T>::NewNode(uint32_t location, uint32_t extrabytes, uint32_t flags) {
+    void* pMem = SMemAlloc(sizeof(T) + extrabytes, "", -2, flags | SMEM_FLAG_ZEROMEMORY);
     T* pNode = pMem ? new (pMem) T : NULL;
-    if (nLinkType) {
-        LinkNode(pNode, nLinkType, NULL);
+    if (location) {
+        LinkNode(pNode, location, NULL);
     }
     return pNode;
 }

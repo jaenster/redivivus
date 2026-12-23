@@ -20,11 +20,11 @@
       "dh": "4274ecc0",
       "paramStorage": [
         [
-          "szText",
+          "string",
           "Stack[0x4]:4"
         ],
         [
-          "cTarget",
+          "ch",
           "Stack[0x8]:1"
         ]
       ]
@@ -46,11 +46,11 @@
       "dh": "ef931d2e",
       "paramStorage": [
         [
-          "szText",
+          "string",
           "Stack[0x4]:4"
         ],
         [
-          "cTarget",
+          "ch",
           "Stack[0x8]:1"
         ]
       ]
@@ -111,15 +111,15 @@
       "dh": "3e0868a1",
       "paramStorage": [
         [
-          "str_1",
+          "string1",
           "Stack[0x4]:4"
         ],
         [
-          "str_2",
+          "string2",
           "Stack[0x8]:4"
         ],
         [
-          "nMaxCount",
+          "maxchars",
           "Stack[0xc]:4"
         ]
       ]
@@ -145,15 +145,15 @@
       "dh": "76adde83",
       "paramStorage": [
         [
-          "str_1",
+          "string1",
           "Stack[0x4]:4"
         ],
         [
-          "str_2",
+          "string2",
           "Stack[0x8]:4"
         ],
         [
-          "nMaxCount",
+          "maxchars",
           "Stack[0xc]:4"
         ]
       ]
@@ -179,15 +179,15 @@
       "dh": "c83b30a7",
       "paramStorage": [
         [
-          "szBufferOutput",
+          "dest",
           "Stack[0x4]:4"
         ],
         [
-          "szBufferInput",
+          "source",
           "Stack[0x8]:4"
         ],
         [
-          "nBufferOutputLength",
+          "destsize",
           "Stack[0xc]:4"
         ]
       ]
@@ -212,7 +212,7 @@
       "dh": "49153362",
       "paramStorage": [
         [
-          "szText",
+          "string",
           "Stack[0x4]:4"
         ]
       ]
@@ -237,15 +237,15 @@
       "dh": "20730ad2",
       "paramStorage": [
         [
-          "szText",
+          "dest",
           "Stack[0x4]:4"
         ],
         [
-          "szSource",
+          "source",
           "Stack[0x8]:4"
         ],
         [
-          "nBufferLength",
+          "destsize",
           "Stack[0xc]:4"
         ]
       ]
@@ -272,19 +272,19 @@
       "dh": "c78c1074",
       "paramStorage": [
         [
-          "szFormat",
+          "format",
           "ECX:4"
         ],
         [
-          "nSize",
+          "maxchars",
           "ESI:4"
         ],
         [
-          "pBuffer",
+          "dest",
           "EDI:4"
         ],
         [
-          "pArgs",
+          "arglist",
           "EAX:4"
         ]
       ]
@@ -331,19 +331,19 @@
       "dh": "c3b8a323",
       "paramStorage": [
         [
-          "szOutput",
+          "dest",
           "Stack[0x4]:4"
         ],
         [
-          "nSize",
+          "maxchars",
           "Stack[0x8]:4"
         ],
         [
-          "szFormatString",
+          "format",
           "Stack[0xc]:4"
         ],
         [
-          "vaArgs",
+          "arglist",
           "Stack[0x10]:4"
         ]
       ]
@@ -369,7 +369,7 @@
       "dh": "a52e3703",
       "paramStorage": [
         [
-          "szText",
+          "string",
           "Stack[0x4]:4"
         ]
       ]
@@ -394,7 +394,7 @@
       "dh": "1dc4c086",
       "paramStorage": [
         [
-          "szText",
+          "string",
           "Stack[0x4]:4"
         ]
       ]
@@ -421,23 +421,23 @@
       "dh": "4c734f67",
       "paramStorage": [
         [
-          "ppszCursor",
+          "string",
           "Stack[0x4]:4"
         ],
         [
-          "szTokenOut",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nMaxLen",
+          "bufferchars",
           "Stack[0xc]:4"
         ],
         [
-          "szDelimiters",
+          "whitespace",
           "Stack[0x10]:4"
         ],
         [
-          "pbWasQuoted",
+          "quoted",
           "Stack[0x14]:4"
         ]
       ]
@@ -463,15 +463,15 @@
       "dh": "f8875758",
       "paramStorage": [
         [
-          "pszText",
+          "string",
           "Stack[0x4]:4"
         ],
         [
-          "bCaseSensitive",
+          "flags",
           "Stack[0x8]:1"
         ],
         [
-          "nSeed",
+          "seed",
           "Stack[0xc]:4"
         ]
       ]
@@ -500,15 +500,15 @@
       "dh": "53a7cc0f",
       "paramStorage": [
         [
-          "pszText",
+          "string",
           "Stack[0x4]:4"
         ],
         [
-          "bCaseSensitive",
+          "flags",
           "Stack[0x8]:1"
         ],
         [
-          "qwSeed",
+          "seed",
           "Stack[0xc]:8"
         ]
       ]
@@ -568,7 +568,7 @@
       "dh": "4132741c",
       "paramStorage": [
         [
-          "pszText",
+          "string",
           "Stack[0x4]:4"
         ]
       ]
@@ -590,7 +590,7 @@
       "dh": "daa2a8cf",
       "paramStorage": [
         [
-          "szText",
+          "string",
           "Stack[0x4]:4"
         ]
       ]
@@ -612,7 +612,7 @@
       "dh": "5f775c1f",
       "paramStorage": [
         [
-          "szText",
+          "string",
           "Stack[0x4]:4"
         ]
       ]
@@ -759,7 +759,7 @@
       "dh": "8f444b40",
       "paramStorage": [
         [
-          "pStr",
+          "string",
           "Stack[0x4]:4"
         ]
       ]
@@ -798,7 +798,7 @@
       "dh": "0d906840",
       "paramStorage": [
         [
-          "pStr",
+          "string",
           "Stack[0x4]:4"
         ]
       ]
@@ -826,7 +826,7 @@
       "dh": "723995da",
       "paramStorage": [
         [
-          "pStr",
+          "string",
           "Stack[0x4]:4"
         ]
       ]
@@ -885,27 +885,27 @@
       "dh": "4d3ffa49",
       "paramStorage": [
         [
-          "pbUTF8",
+          "dst",
           "Stack[0x4]:4"
         ],
         [
-          "nOutMaxChars",
+          "dstMaxChars",
           "Stack[0x8]:4"
         ],
         [
-          "pszUTF16Out",
+          "src",
           "Stack[0xc]:4"
         ],
         [
-          "nInBytes",
+          "srcMaxChars",
           "Stack[0x10]:4"
         ],
         [
-          "pnCharsWritten",
+          "dstChars",
           "Stack[0x14]:4"
         ],
         [
-          "pnBytesRead",
+          "srcChars",
           "Stack[0x18]:4"
         ]
       ]
@@ -1036,11 +1036,11 @@
       "dh": "69dfd39a",
       "paramStorage": [
         [
-          "uCodepoint",
+          "c",
           "Stack[0x4]:4"
         ],
         [
-          "pbOut",
+          "strptr",
           "Stack[0x8]:4"
         ]
       ]

@@ -158,10 +158,10 @@ void SFileEnableSeekOptimization(int);
 void CancelAsyncRequestNoReturn(void*);
 // The Mac units hold an archive as an opaque handle and the priority as the plain number it is
 // (Storm.h declares the priority a pointer, which the shared callers cast around).
-inline int SFileOpenArchive(const char* szArchiveName, int nPriority, uint32_t dwFlags, void** phArchive) {
-    return SFileOpenArchive((char*)szArchiveName, (int*)(intptr_t)nPriority, dwFlags, (ARCHIVEREC**)phArchive);
+inline int SFileOpenArchive(const char* archivename, int priority, uint32_t flags, void** handle) {
+    return SFileOpenArchive((char*)archivename, (int*)(intptr_t)priority, flags, (ARCHIVEREC**)handle);
 }
-inline int SFileCloseArchive(void* hArchive) { return SFileCloseArchive((ARCHIVEREC*)hArchive); }
+inline int SFileCloseArchive(void* handle) { return SFileCloseArchive((ARCHIVEREC*)handle); }
 }}}
 
 

@@ -120,48 +120,48 @@ struct FSSpec;
 static int SFILE_CancelAsyncRequest(HANDLE hBuffer, IDirectSoundBuffer* pStream);
 static void SFILE_InitCryptTable(void);
 
-uint32_t SFileAuthenticateArchiveEx(ARCHIVEREC* pArchive, uint32_t* pAuthResult, void* pModulusBytes,
-                                    uint32_t nModulusLen, void* pExponentBytes, uint32_t nExponentLen);
+uint32_t SFileAuthenticateArchiveEx(ARCHIVEREC* handle, uint32_t* extendedresult, void* modulus,
+                                    uint32_t modulusSize, void* exponent, uint32_t exponentSize);
 
 // 1.14d mac: 00011fec
-int Storm::Source::SFile::SFileAuthenticateArchive(ARCHIVEREC* pArchive, uint32_t* pAuthResult) {
-    if (SFileAuthenticateArchiveEx(pArchive, pAuthResult, NULL, 0, NULL, 0)) {
+int Storm::Source::SFile::SFileAuthenticateArchive(ARCHIVEREC* handle, uint32_t* extendedresult) {
+    if (SFileAuthenticateArchiveEx(handle, extendedresult, NULL, 0, NULL, 0)) {
         return 1;
     }
-    if (pAuthResult) {
-        *pAuthResult = 0;
+    if (extendedresult) {
+        *extendedresult = 0;
     }
     SErrSetLastError(0x4dc);
     return 0;
 }
 
 // 1.14d mac: 0001204e
-uint32_t SFileAuthenticateArchiveEx(ARCHIVEREC* pArchive, uint32_t* pAuthResult, void* pModulusBytes,
-                                    uint32_t nModulusLen, void* pExponentBytes, uint32_t nExponentLen) {
+uint32_t SFileAuthenticateArchiveEx(ARCHIVEREC* handle, uint32_t* extendedresult, void* modulus,
+                                    uint32_t modulusSize, void* exponent, uint32_t exponentSize) {
     uint32_t nDummy;
-    uint32_t* pnResult = pAuthResult ? pAuthResult : &nDummy;
+    uint32_t* pnResult = extendedresult ? extendedresult : &nDummy;
     *pnResult = 0;
     SSignatureData* pContext = NULL;
-    bool bCustom = pModulusBytes != NULL || pExponentBytes != NULL;
-    SSignatureVerifyStreamBegin(&pContext, bCustom ? nModulusLen : 0x100, bCustom ? nExponentLen : 4);
-    const void* pModulus = bCustom ? pModulusBytes : gaSFileSignatureRsaModulus;
-    const void* pExponent = bCustom ? pExponentBytes : gaSFileSignatureRsaExponent;
+    bool bCustom = modulus != NULL || exponent != NULL;
+    SSignatureVerifyStreamBegin(&pContext, bCustom ? modulusSize : 0x100, bCustom ? exponentSize : 4);
+    const void* pModulus = bCustom ? modulus : gaSFileSignatureRsaModulus;
+    const void* pExponent = bCustom ? exponent : gaSFileSignatureRsaExponent;
 
     SFILE_LOCK();
     uint8_t* pData = (uint8_t*)SMemAlloc(0x10000, SFILE_FILE, 0xa7f, 0x10000000);
-    DWORD dwSavedPos = SetFilePointer(pArchive->handle, 0, NULL, 1);
-    if (dwSavedPos != 0xFFFFFFFF && SetFilePointer(pArchive->handle, pArchive->startinglocation, NULL, 0) != 0xFFFFFFFF) {
-        uint32_t nRemaining = pArchive->header->archivesize + SSignatureVerifyStreamGetSignatureLength(pContext);
+    DWORD dwSavedPos = SetFilePointer(handle->handle, 0, NULL, 1);
+    if (dwSavedPos != 0xFFFFFFFF && SetFilePointer(handle->handle, handle->startinglocation, NULL, 0) != 0xFFFFFFFF) {
+        uint32_t nRemaining = handle->header->archivesize + SSignatureVerifyStreamGetSignatureLength(pContext);
         while (nRemaining) {
             size_t nRead = 0;
             uint32_t nChunk = nRemaining > 0x10000 ? 0x10000 : nRemaining;
-            if (!ReadFile(pArchive->handle, pData, nChunk, (LPDWORD)&nRead, 0) || nRead != nChunk) {
+            if (!ReadFile(handle->handle, pData, nChunk, (LPDWORD)&nRead, 0) || nRead != nChunk) {
                 goto done;
             }
             SSignatureVerifyStreamProvideData(pContext, pData, nChunk);
             nRemaining -= nChunk;
         }
-        SetFilePointer(pArchive->handle, dwSavedPos, NULL, 0);
+        SetFilePointer(handle->handle, dwSavedPos, NULL, 0);
     }
 done:
     SMemFree(pData, SFILE_FILE, 0xaa5, 0);
@@ -210,26 +210,26 @@ static int SFILE_CancelAsyncRequest(HANDLE hBuffer, IDirectSoundBuffer* pStream)
 }
 
 // 1.14d mac: 0001239c
-int Storm::Source::SFile::SFileCloseArchive(ARCHIVEREC* pArchive) {
+int Storm::Source::SFile::SFileCloseArchive(ARCHIVEREC* handle) {
     SFILE_LOCK();
-    if (pArchive->ownerarchivefile != NULL) {
-        SFileCloseFile(pArchive->ownerarchivefile);
+    if (handle->ownerarchivefile != NULL) {
+        SFileCloseFile(handle->ownerarchivefile);
     }
-    s_tArchiveList.UnlinkNode(pArchive);
-    if (--pArchive->refcount == 0) {
-        delete pArchive;
+    s_tArchiveList.UnlinkNode(handle);
+    if (--handle->refcount == 0) {
+        delete handle;
     }
     SFILE_UNLOCK();
     return 1;
 }
 
 // 1.14d mac: 00012401
-int Storm::Source::SFile::SFileCloseFile(FILEREC* pFile) {
+int Storm::Source::SFile::SFileCloseFile(FILEREC* handle) {
     SFILE_LOCK();
-    s_tFileList.UnlinkNode(pFile);
-    if (pFile != NULL) {
-        if (--pFile->refcount == 0) {
-            delete pFile;
+    s_tFileList.UnlinkNode(handle);
+    if (handle != NULL) {
+        if (--handle->refcount == 0) {
+            delete handle;
         }
     }
     SFILE_UNLOCK();
@@ -237,13 +237,13 @@ int Storm::Source::SFile::SFileCloseFile(FILEREC* pFile) {
 }
 
 // 1.14d mac: 000128ed
-BOOL Storm::Source::SFile::SFileDdaEnd(FILEREC* pFile) {
+BOOL Storm::Source::SFile::SFileDdaEnd(FILEREC* handle) {
     SFILE_LOCK();
     AUDIOSTREAM* pStream = s_tStreamList.Head();
     while (pStream != NULL) {
         FILEREC* pStreamFile = pStream->file;
         AUDIOSTREAM* pNextStream = s_tStreamList.Next(pStream);
-        if (pStreamFile == pFile) {
+        if (pStreamFile == handle) {
             if (s_pCurrentRequest != NULL && s_pCurrentRequest->soundbuffer != NULL &&
                 s_pCurrentRequest->soundbuffer == pStream->soundbuffer) {
                 s_pCurrentRequest->soundbuffer = NULL;
@@ -256,51 +256,51 @@ BOOL Storm::Source::SFile::SFileDdaEnd(FILEREC* pFile) {
         }
         pStream = pNextStream;
     }
-    pFile->dda = 0;
+    handle->dda = 0;
     SFILE_UNLOCK();
     return 1;
 }
 
 // 1.14d mac: 000129bc
-DWORD Storm::Source::SFile::SFileSetFilePointer(FILEREC* pMPQFile, int32_t nDistanceToMove, int* pnDistanceToMoveHigh,
-                          DWORD dwMoveMethod) {
-    if (pnDistanceToMoveHigh != NULL && *pnDistanceToMoveHigh != 0) {
+DWORD Storm::Source::SFile::SFileSetFilePointer(FILEREC* handle, int32_t distancetomove, int* distancetomovehigh,
+                          DWORD movemethod) {
+    if (distancetomovehigh != NULL && *distancetomovehigh != 0) {
         SErrSetLastError(0x57);
         return 0xFFFFFFFF;
     }
     SFILE_LOCK();
-    if (pMPQFile->handle != 0) {
+    if (handle->handle != 0) {
         SFILE_UNLOCK();
-        return SetFilePointer(pMPQFile->handle, nDistanceToMove, NULL, dwMoveMethod);
+        return SetFilePointer(handle->handle, distancetomove, NULL, movemethod);
     }
     uint32_t nFileSize;
-    if (dwMoveMethod == 0) {
-        pMPQFile->location = nDistanceToMove;
+    if (movemethod == 0) {
+        handle->location = distancetomove;
     } else {
-        if (dwMoveMethod == 1) {
-            nFileSize = pMPQFile->location;
-        } else if (dwMoveMethod == 2) {
-            nFileSize = pMPQFile->block->sizefile;
+        if (movemethod == 1) {
+            nFileSize = handle->location;
+        } else if (movemethod == 2) {
+            nFileSize = handle->block->sizefile;
         } else {
-            nDistanceToMove = pMPQFile->location;
+            distancetomove = handle->location;
             goto seeked;
         }
-        if (nDistanceToMove < 0 && nFileSize < (uint32_t)-nDistanceToMove) {
-            pMPQFile->location = 0;
-            nDistanceToMove = 0;
+        if (distancetomove < 0 && nFileSize < (uint32_t)-distancetomove) {
+            handle->location = 0;
+            distancetomove = 0;
         } else {
-            nDistanceToMove += nFileSize;
-            pMPQFile->location = nDistanceToMove;
+            distancetomove += nFileSize;
+            handle->location = distancetomove;
         }
     }
 seeked:
-    uint32_t nLast = pMPQFile->block->sizefile - 1;
-    if ((uint32_t)nDistanceToMove < nLast) {
-        nLast = nDistanceToMove;
+    uint32_t nLast = handle->block->sizefile - 1;
+    if ((uint32_t)distancetomove < nLast) {
+        nLast = distancetomove;
     }
-    pMPQFile->location = nLast;
-    pMPQFile->readaheadoffset = 0;
-    pMPQFile->readaheadbytes = 0;
+    handle->location = nLast;
+    handle->readaheadoffset = 0;
+    handle->readaheadbytes = 0;
     SFILE_UNLOCK();
     return nLast;
 }
@@ -368,7 +368,7 @@ BOOL Storm::Source::SFile::SFileDdaDestroy(void) {
 }
 
 // 1.14d mac: 000132d6
-BOOL Storm::Source::SFile::SFileDdaGetPos(FILEREC* pFile, uint32_t* pdwCurrentPos, uint32_t* pdwEndPos) {
+BOOL Storm::Source::SFile::SFileDdaGetPos(FILEREC* handle, uint32_t* position, uint32_t* maxposition) {
     SFILE_LOCK();
     BOOL nResult = 0;
     uint32_t nSize;
@@ -381,7 +381,7 @@ BOOL Storm::Source::SFile::SFileDdaGetPos(FILEREC* pFile, uint32_t* pdwCurrentPo
             nPosition = 0;
             break;
         }
-        if (pStream->file == pFile) {
+        if (pStream->file == handle) {
             nSize = pStream->wavedatasize;
             nResult = 1;
             nPosition = 0;
@@ -399,11 +399,11 @@ BOOL Storm::Source::SFile::SFileDdaGetPos(FILEREC* pFile, uint32_t* pdwCurrentPo
         }
         pStream = s_tStreamList.Next(pStream);
     }
-    if (pdwCurrentPos != NULL) {
-        *pdwCurrentPos = nPosition;
+    if (position != NULL) {
+        *position = nPosition;
     }
-    if (pdwEndPos != NULL) {
-        *pdwEndPos = nSize;
+    if (maxposition != NULL) {
+        *maxposition = nSize;
     }
     SFILE_UNLOCK();
     return nResult;
@@ -432,12 +432,12 @@ static int32_t GetStreamPosition(AUDIOSTREAM* pStream) {
 }
 
 // 1.14d mac: 00013418
-BOOL Storm::Source::SFile::SFileDdaInitialize(IDirectSound* pDirectSound) {
-    if (pDirectSound == NULL) {
+BOOL Storm::Source::SFile::SFileDdaInitialize(IDirectSound* directsound) {
+    if (directsound == NULL) {
         SErrSetLastError(0x57);
         return 0;
     }
-    s_pDirectSound = pDirectSound;
+    s_pDirectSound = directsound;
     return 1;
 }
 
@@ -495,35 +495,35 @@ int SFileDestroy(void) {
 }
 
 // 1.14d mac: 000136bd
-int32_t Storm::Source::SFile::SFileEnableDirectAccess(BOOL bUseDirect) {
-    s_dwDirectAccessFlags = bUseDirect;
+int32_t Storm::Source::SFile::SFileEnableDirectAccess(BOOL access) {
+    s_dwDirectAccessFlags = access;
     return 1;
 }
 
 // 1.14d mac: 000136d6
-void Storm::Source::SFile::SFileEnableSeekOptimization(BOOL bEnable) {
-    s_bSeekOptimization = bEnable;
+void Storm::Source::SFile::SFileEnableSeekOptimization(BOOL enable) {
+    s_bSeekOptimization = enable;
 }
 
-static void ConvertRelativePathName(const char* szFileName, char* szOutPath, int32_t bStripDir);
-static uint32_t CheckFileExistsOnDisk(const char* szFileName, uint32_t dwFlags, char* szOutPath);
+static void ConvertRelativePathName(const char* inputpath, char* outputpath, int32_t strippath);
+static uint32_t CheckFileExistsOnDisk(const char* filename, uint32_t dwFlags, char* localfilename);
 static BLOCKENTRY* GetFileBlockEntry(ARCHIVEREC* pArchive, const char* szFileName, uint32_t dwFlags,
                                               ARCHIVEREC** ppArchiveOut);
 static int SFILE_GetHashTableIndex(uint32_t nUnused, const char* szFileName, ARCHIVEREC* pArchive,
                                    uint16_t nLocale, uint8_t nPlatform);
 
 // 1.14d mac: 000136ea
-int SFileFileExistsEx(ARCHIVEREC* pArchive, const char* szFileName, uint32_t dwFlags) {
+int SFileFileExistsEx(ARCHIVEREC* archivehandle, const char* filename, uint32_t flags) {
     char szDiskPath[260];
     int nResult;
-    if (*szFileName == '\0' || szFileName == NULL) {
+    if (*filename == '\0' || filename == NULL) {
         SErrSetLastError(0x57);
         return 0;
     }
     SFILE_LOCK();
     SFILE_InitCryptTable();
-    if ((dwFlags & 3) == 0 || CheckFileExistsOnDisk(szFileName, dwFlags, szDiskPath) == 0) {
-        nResult = GetFileBlockEntry(pArchive, szFileName, dwFlags, NULL) != NULL;
+    if ((flags & 3) == 0 || CheckFileExistsOnDisk(filename, flags, szDiskPath) == 0) {
+        nResult = GetFileBlockEntry(archivehandle, filename, flags, NULL) != NULL;
     } else {
         nResult = 2;
     }
@@ -552,12 +552,12 @@ static void SFILE_InitCryptTable(void) {
 }
 
 // 1.14d mac: 0001387f
-static uint32_t CheckFileExistsOnDisk(const char* szFileName, uint32_t dwFlags, char* szOutPath) {
+static uint32_t CheckFileExistsOnDisk(const char* filename, uint32_t dwFlags, char* localfilename) {
     uint32_t nFound = 0;
     if ((dwFlags & 3) != 0) {
         if (dwFlags & 2) {
-            ConvertRelativePathName(szFileName, szOutPath, 1);
-            uint32_t dwAttributes = GetFileAttributes(szOutPath) >> 4;
+            ConvertRelativePathName(filename, localfilename, 1);
+            uint32_t dwAttributes = GetFileAttributes(localfilename) >> 4;
             uint32_t nIsDirectory = dwAttributes & 1;
             if ((dwAttributes & 1) == 0) {
                 nFound = nIsDirectory ^ 1;
@@ -565,12 +565,12 @@ static uint32_t CheckFileExistsOnDisk(const char* szFileName, uint32_t dwFlags, 
             }
         }
         if (dwFlags & 1) {
-            if (*szFileName == '\\' || strstr(szFileName, ":\\") != NULL || strstr(szFileName, "\\\\") != NULL) {
-                SStrCopy(szOutPath, szFileName, 0x104);
+            if (*filename == '\\' || strstr(filename, ":\\") != NULL || strstr(filename, "\\\\") != NULL) {
+                SStrCopy(localfilename, filename, 0x104);
             } else {
-                ConvertRelativePathName(szFileName, szOutPath, 0);
+                ConvertRelativePathName(filename, localfilename, 0);
             }
-            nFound = ((GetFileAttributes(szOutPath) >> 4) & 1) ^ 1;
+            nFound = ((GetFileAttributes(localfilename) >> 4) & 1) ^ 1;
         }
     }
 done:
@@ -635,31 +635,31 @@ void BuildDefaultBasePath(void) {
 }
 
 // 1.14d mac: 00013adb
-int Storm::Source::SFile::SFileGetFileName(FILEREC* pFile, char* szText, int32_t nBufferSize) {
-    if (szText == NULL) {
+int Storm::Source::SFile::SFileGetFileName(FILEREC* file, char* buffer, int32_t bufferchars) {
+    if (buffer == NULL) {
         SErrSetLastError(0x57);
         return 0;
     }
-    *szText = '\0';
+    *buffer = '\0';
     SFILE_LOCK();
-    SStrCopy(szText, pFile->name, nBufferSize);
+    SStrCopy(buffer, file->name, bufferchars);
     SFILE_UNLOCK();
     return 1;
 }
 
 // 1.14d mac: 00013b40
-DWORD Storm::Source::SFile::SFileGetFileSize(FILEREC* pMPQFile, LPDWORD pdwFileSizeHigh) {
+DWORD Storm::Source::SFile::SFileGetFileSize(FILEREC* handle, LPDWORD filesizehigh) {
     DWORD dwSize;
-    if (pdwFileSizeHigh != NULL) {
-        *pdwFileSizeHigh = 0;
+    if (filesizehigh != NULL) {
+        *filesizehigh = 0;
     }
     SFILE_LOCK();
-    if (pMPQFile->handle == 0) {
-        dwSize = pMPQFile->block->sizefile;
+    if (handle->handle == 0) {
+        dwSize = handle->block->sizefile;
         SFILE_UNLOCK();
     } else {
         SFILE_UNLOCK();
-        dwSize = GetFileSize(pMPQFile->handle, pdwFileSizeHigh);
+        dwSize = GetFileSize(handle->handle, filesizehigh);
     }
     return dwSize;
 }
@@ -668,15 +668,15 @@ uint32_t SFileLoadFileEx2(ARCHIVEREC* pArchive, const char* szFileName, void** p
                           size_t nExtraPadBytes, uint32_t nSearchScope, int32_t nReadCtx, int nReadFlags);
 
 // 1.14d mac: 00013bad
-uint32_t Storm::Source::SFile::SFileLoadFile(const char* szFileName, void** ppOutBuffer, DWORD* pdwOutSize, uint32_t nExtraPadBytes,
-                       OVERLAPPED* pReadCtx) {
-    int32_t nReadCtx = (int32_t)pReadCtx;
+uint32_t Storm::Source::SFile::SFileLoadFile(const char* filename, void** buffer, DWORD* bytes, uint32_t extraBytes,
+                       OVERLAPPED* overlapped) {
+    int32_t nReadCtx = (int32_t)overlapped;
     uint32_t nDiskScope = (s_dwDirectAccessFlags & 1) + 2;
     if ((s_dwDirectAccessFlags & 2) == 0) {
         nDiskScope = s_dwDirectAccessFlags & 1;
     }
     uint32_t nNoSource = !((s_dwDirectAccessFlags != 0) | !s_tArchiveList.IsEmpty());
-    return SFileLoadFileEx2(NULL, szFileName, ppOutBuffer, pdwOutSize, nExtraPadBytes, nNoSource | nDiskScope,
+    return SFileLoadFileEx2(NULL, filename, buffer, bytes, extraBytes, nNoSource | nDiskScope,
                             nReadCtx, 0);
 }
 
@@ -715,37 +715,37 @@ uint32_t SFileLoadFileEx2(ARCHIVEREC* pArchive, const char* szFileName, void** p
 }
 
 // 1.14d mac: 00013d8b
-uint32_t Storm::Source::SFile::SFileLoadFileEx(ARCHIVEREC* pArchive, const char* szFileName, void** ppOutBuffer, DWORD* pdwOutSize,
-                         uint32_t nExtraPadBytes, uint32_t nSearchScope, OVERLAPPED* pReadCtx) {
-    return SFileLoadFileEx2(pArchive, szFileName, ppOutBuffer, pdwOutSize, nExtraPadBytes, nSearchScope, (int32_t)pReadCtx, 0);
+uint32_t Storm::Source::SFile::SFileLoadFileEx(ARCHIVEREC* archive, const char* filename, void** buffer, DWORD* bytes,
+                         uint32_t extraBytes, uint32_t flags, OVERLAPPED* overlapped) {
+    return SFileLoadFileEx2(archive, filename, buffer, bytes, extraBytes, flags, (int32_t)overlapped, 0);
 }
 
 // 1.14d mac: 0001453f
-static void ConvertRelativePathName(const char* szFileName, char* szOutPath, int32_t bStripDir) {
+static void ConvertRelativePathName(const char* inputpath, char* outputpath, int32_t strippath) {
     char szPath[260];
     if (s_szBasePath[0] == '\0') {
         BuildDefaultBasePath();
     }
-    if (bStripDir != 0) {
-        char* pLastSlash = SStrChrR(szFileName, '\\');
+    if (strippath != 0) {
+        char* pLastSlash = SStrChrR(inputpath, '\\');
         if (pLastSlash != NULL) {
-            szFileName = pLastSlash + 1;
+            inputpath = pLastSlash + 1;
         }
     }
-    sprintf(szPath, "%s%s", s_szBasePath, szFileName);
-    PATH_MakeFullPath(szOutPath, szPath, 0x104);
+    sprintf(szPath, "%s%s", s_szBasePath, inputpath);
+    PATH_MakeFullPath(outputpath, szPath, 0x104);
 }
 
 // 1.14d mac: 00014d7d
-static void Decrypt(uint32_t* pData, uint32_t nByteLen, uint32_t nSeed) {
+static void Decrypt(uint32_t* data, uint32_t bytes, uint32_t key) {
     uint32_t nKey = 0xEEEEEEEE;
     uint32_t* pTable = s_pCryptTable;
-    for (uint32_t nCount = nByteLen >> 2; nCount != 0; nCount--) {
-        nKey += pTable[0x400 + (nSeed & 0xff)];
-        uint32_t nDecrypted = (nKey + nSeed) ^ *pData;
-        *pData++ = nDecrypted;
+    for (uint32_t nCount = bytes >> 2; nCount != 0; nCount--) {
+        nKey += pTable[0x400 + (key & 0xff)];
+        uint32_t nDecrypted = (nKey + key) ^ *data;
+        *data++ = nDecrypted;
         nKey = nDecrypted + 3 + (nKey << 5) + nKey;
-        nSeed = ((~nSeed) << 0x15) + 0x11111111 | (nSeed >> 0xb);
+        key = ((~key) << 0x15) + 0x11111111 | (key >> 0xb);
     }
 }
 typedef int (*PFNSFILEREADERROR)(const char* szFileName, DWORD dwLastError, int nRetryCount);
@@ -758,19 +758,19 @@ static int32_t s_nReadErrorMode = 2;
 static PFNSFILEREADERROR s_pfnReadError;
 
 // 1.14d mac: 00014c64
-static BOOL ReadFileChecked(int32_t nFileOffset, uint32_t* pFilePosOut, HANDLE hFile, void* pOutputBuf,
-                                  uint32_t nBytesToRead, uint32_t* pBytesRead, const char* szFileName) {
+static BOOL ReadFileChecked(int32_t position, uint32_t* currentposition, HANDLE file, void* buffer,
+                                  uint32_t bytestoread, uint32_t* bytesread, const char* filename) {
     int nRetryCount = 0;
     do {
         do {
             while (true) {
-                if (nFileOffset != -1) {
-                    SetFilePointer(hFile, nFileOffset, NULL, 0);
+                if (position != -1) {
+                    SetFilePointer(file, position, NULL, 0);
                 }
-                int nRead = ReadFile(hFile, pOutputBuf, nBytesToRead, pBytesRead, 0);
-                *pFilePosOut = *pBytesRead + nFileOffset;
+                int nRead = ReadFile(file, buffer, bytestoread, bytesread, 0);
+                *currentposition = *bytesread + position;
                 if (nRead != 0) {
-                    if (*pBytesRead == nBytesToRead) {
+                    if (*bytesread == bytestoread) {
                         return 1;
                     }
                     SErrSetLastError(0x26);
@@ -785,7 +785,7 @@ static BOOL ReadFileChecked(int32_t nFileOffset, uint32_t* pFilePosOut, HANDLE h
                         if (s_pfnReadError == NULL) {
                             return 0;
                         }
-                        int nRetry = s_pfnReadError(szFileName, dwLastError, nRetryCount);
+                        int nRetry = s_pfnReadError(filename, dwLastError, nRetryCount);
                         nRetryCount++;
                         if (nRetry == 0) {
                             return 0;
@@ -793,7 +793,7 @@ static BOOL ReadFileChecked(int32_t nFileOffset, uint32_t* pFilePosOut, HANDLE h
                     }
                     break;
                 }
-                SErrDisplayError(dwLastError, szFileName, -4, NULL, 0, 1);
+                SErrDisplayError(dwLastError, filename, -4, NULL, 0, 1);
             }
         } while (true);
     } while (true);
@@ -814,42 +814,42 @@ static BOOL SyncReadFile(FILEREC* pFileHandle, int32_t nFileOffset, void* pOutpu
 }
 
 // 1.14d mac: 00014de3
-int32_t Storm::Source::SFile::SFileOpenFile(const char* szFileName, FILEREC** ppFile) {
+int32_t Storm::Source::SFile::SFileOpenFile(const char* filename, FILEREC** handle) {
     uint32_t nDiskScope = (s_dwDirectAccessFlags & 1) + 2;
     if ((s_dwDirectAccessFlags & 2) == 0) {
         nDiskScope = s_dwDirectAccessFlags & 1;
     }
     uint32_t nNoSource = !((s_dwDirectAccessFlags != 0) | !s_tArchiveList.IsEmpty());
-    return SFileOpenFileEx(NULL, szFileName, nNoSource | nDiskScope, (void**)ppFile);
+    return SFileOpenFileEx(NULL, filename, nNoSource | nDiskScope, (void**)handle);
 }
 
 // 1.14d mac: 00014fbb
-int Storm::Source::SFile::SFileReadFile(FILEREC* pFile, void* pBuffer, uint32_t nBytesToRead, uint32_t* pnBytesRead,
-                  OVERLAPPED* pOverlapped) {
-    return SFileReadFileEx2(pFile, pBuffer, nBytesToRead, pnBytesRead, pOverlapped, 0, NULL);
+int Storm::Source::SFile::SFileReadFile(FILEREC* handle, void* buffer, uint32_t bytestoread, uint32_t* bytesread,
+                  OVERLAPPED* overlapped) {
+    return SFileReadFileEx2(handle, buffer, bytestoread, bytesread, overlapped, 0, NULL);
 }
 
 // 1.14d mac: 0001545d
-void Storm::Source::SFile::SFileSetAsyncBudget(uint32_t nBudgetBytesPerSec) {
-    s_nAsyncBudget = nBudgetBytesPerSec;
+void Storm::Source::SFile::SFileSetAsyncBudget(uint32_t bytesPerSec) {
+    s_nAsyncBudget = bytesPerSec;
 }
 
 // 1.14d mac: 00015471
-int32_t Storm::Source::SFile::SFileSetBasePath(const char* szText) {
-    if (szText == NULL) {
+int32_t Storm::Source::SFile::SFileSetBasePath(const char* path) {
+    if (path == NULL) {
         SErrSetLastError(0x57);
         return 0;
     }
-    if (*szText == '\0') {
+    if (*path == '\0') {
         s_szBasePath[0] = '\0';
     } else {
-        char cLastChar = szText[SStrLen(szText) - 1];
-        if (0x104 < SStrLen(szText) + 1 + (cLastChar != '\\')) {
+        char cLastChar = path[SStrLen(path) - 1];
+        if (0x104 < SStrLen(path) + 1 + (cLastChar != '\\')) {
             SErrSetLastError(0xa1);
             return 0;
         }
         SFILE_LOCK();
-        SStrCopy(s_szBasePath, szText, 0x104);
+        SStrCopy(s_szBasePath, path, 0x104);
         if (cLastChar != '\\') {
             SStrPack(s_szBasePath, "\\", 0x104);
         }
@@ -859,28 +859,28 @@ int32_t Storm::Source::SFile::SFileSetBasePath(const char* szText) {
 }
 
 // 1.14d mac: 0001553b
-void Storm::Source::SFile::SFileSetDataChunkSize(uint32_t nChunkSize) {
-    if ((nChunkSize & (nChunkSize - 1)) == 0) {
-        s_nDataChunkSize = nChunkSize;
+void Storm::Source::SFile::SFileSetDataChunkSize(uint32_t bytes) {
+    if ((bytes & (bytes - 1)) == 0) {
+        s_nDataChunkSize = bytes;
     } else {
         SErrSetLastError(0x57);
     }
 }
 
 // 1.14d mac: 0001556a
-BOOL Storm::Source::SFile::SFileSetIoErrorMode(int32_t nErrorMode, int (*pfnErrorHandler)(void*, uint32_t, int)) {
-    s_nReadErrorMode = nErrorMode;
+BOOL Storm::Source::SFile::SFileSetIoErrorMode(int32_t errormode, int (*pfnErrorHandler)(void*, uint32_t, int)) {
+    s_nReadErrorMode = errormode;
     s_pfnReadError = (PFNSFILEREADERROR)pfnErrorHandler;
     return 1;
 }
 
 // 1.14d mac: 0001558c
-int32_t Storm::Source::SFile::SFileUnloadFile(void* pFile) {
-    if (pFile == NULL) {
+int32_t Storm::Source::SFile::SFileUnloadFile(void* buffer) {
+    if (buffer == NULL) {
         SErrSetLastError(0x57);
         return 0;
     }
-    SMemFree(pFile, SFILE_FILE, 0x12ee, 0);
+    SMemFree(buffer, SFILE_FILE, 0x12ee, 0);
     return 1;
 }
 
@@ -888,21 +888,21 @@ static uint32_t InternalReadAligned(FILEREC* pMPQFile, uint32_t nAlignedOffset, 
                                           uint32_t nBytes);
 
 // 1.14d mac: 000155db
-static uint32_t InternalReadAlignedSector(FILEREC* pMPQFile, uint32_t nAlignedOffset) {
-    ARCHIVEREC* pArchive = pMPQFile->archive;
-    if (pArchive->sectorfile == pMPQFile && pArchive->sectorlocation == nAlignedOffset) {
+static uint32_t InternalReadAlignedSector(FILEREC* file, uint32_t location) {
+    ARCHIVEREC* pArchive = file->archive;
+    if (pArchive->sectorfile == file && pArchive->sectorlocation == location) {
         return pArchive->sectorbytesread;
     }
     uint32_t nBytes = pArchive->sectorsize;
-    uint32_t nFileSize = pMPQFile->block->sizefile;
-    if (nFileSize < nBytes + nAlignedOffset && (pMPQFile->block->flags & 0xff00) == 0) {
-        nBytes = nFileSize - nAlignedOffset;
+    uint32_t nFileSize = file->block->sizefile;
+    if (nFileSize < nBytes + location && (file->block->flags & 0xff00) == 0) {
+        nBytes = nFileSize - location;
     }
-    pArchive->sectorfile = pMPQFile;
-    pArchive = pMPQFile->archive;
-    pArchive->sectorlocation = nAlignedOffset;
-    uint32_t nResult = InternalReadAligned(pMPQFile, nAlignedOffset, pArchive->sectorbuffer, nBytes);
-    pMPQFile->archive->sectorbytesread = nResult;
+    pArchive->sectorfile = file;
+    pArchive = file->archive;
+    pArchive->sectorlocation = location;
+    uint32_t nResult = InternalReadAligned(file, location, pArchive->sectorbuffer, nBytes);
+    file->archive->sectorbytesread = nResult;
     return nResult;
 }
 
@@ -1071,22 +1071,22 @@ static uint32_t SFILE_HashFileKey(const char* szName) {
 // Opens a file from the disk when the flags allow and it is there, else from the archives.
 // Returns 2 for a disk file, 1 for an archive file, 0 on failure; with flag 4 the handle is
 // the raw file (positioned on the data for an archive file) instead of a record.
-int Storm::Source::SFile::SFileOpenFileEx(ARCHIVEREC* hArchive, const char* szFileName, uint32_t dwFlags, void** ppFileArg) {
-    FILEREC** ppFile = (FILEREC**)ppFileArg;
+int Storm::Source::SFile::SFileOpenFileEx(ARCHIVEREC* archivehandle, const char* filename, uint32_t flags, void** handle) {
+    FILEREC** ppFile = (FILEREC**)handle;
     char szDiskPath[260];
     ARCHIVEREC* pArchive;
     uint32_t nResult;
     if (ppFile != NULL) {
         *ppFile = NULL;
-        if (*szFileName != '\0' && szFileName != NULL) {
+        if (*filename != '\0' && filename != NULL) {
             if (s_pfnOpenCallback != NULL) {
-                s_pfnOpenCallback(szFileName, s_pOpenCallbackParam);
+                s_pfnOpenCallback(filename, s_pOpenCallbackParam);
             }
             SFILE_LOCK();
             SFILE_InitCryptTable();
             bool bFromArchive = true;
-            if ((dwFlags & 3) != 0) {
-                if (CheckFileExistsOnDisk(szFileName, dwFlags, szDiskPath) == 0) {
+            if ((flags & 3) != 0) {
+                if (CheckFileExistsOnDisk(filename, flags, szDiskPath) == 0) {
                     bFromArchive = true;
                 } else {
                     HANDLE hDisk = CreateFile(szDiskPath, 0x80000000, 1, 0, 3, 0x8000000, 0);
@@ -1095,9 +1095,9 @@ int Storm::Source::SFile::SFileOpenFileEx(ARCHIVEREC* hArchive, const char* szFi
                     } else {
                         bFromArchive = false;
                         void* pHandle = (void*)hDisk;
-                        if ((dwFlags & 4) == 0) {
+                        if ((flags & 4) == 0) {
                             FILEREC* pFile = s_tFileList.NewNode(STORM_LIST_LINK_AFTER, 0, 0);
-                            SStrCopy(pFile->name, szFileName, 0x104);
+                            SStrCopy(pFile->name, filename, 0x104);
                             pFile->actualName = SStrDup(szDiskPath);
                             pFile->handle = hDisk;
                             pFile->refcount = 1;
@@ -1110,11 +1110,11 @@ int Storm::Source::SFile::SFileOpenFileEx(ARCHIVEREC* hArchive, const char* szFi
                 }
             }
             if (bFromArchive) {
-                BLOCKENTRY* pBlockEntry = GetFileBlockEntry(hArchive, szFileName, dwFlags, &pArchive);
+                BLOCKENTRY* pBlockEntry = GetFileBlockEntry(archivehandle, filename, flags, &pArchive);
                 nResult = 0;
                 if (pBlockEntry != NULL) {
-                    if ((dwFlags & 4) == 0) {
-                        const char* szName = szFileName;
+                    if ((flags & 4) == 0) {
+                        const char* szName = filename;
                         char* pColon = SStrChrR(szName, ':');
                         if (pColon != NULL) {
                             szName = pColon + 1;
@@ -1134,7 +1134,7 @@ int Storm::Source::SFile::SFileOpenFileEx(ARCHIVEREC* hArchive, const char* szFi
                             pSectorOffsets = (uint32_t*)SMemAlloc(nSectors * 4 + 4, SFILE_FILE, 0x1118, 0);
                         }
                         FILEREC* pFile = s_tFileList.NewNode(STORM_LIST_LINK_AFTER, 0, 0);
-                        SStrCopy(pFile->name, szFileName, 0x104);
+                        SStrCopy(pFile->name, filename, 0x104);
                         pFile->handle = 0;
                         pFile->archive = pArchive;
                         pFile->block = pBlockEntry;
@@ -1399,12 +1399,12 @@ struct SFileOverlapped {
     HANDLE hEvent;     // 0x10
 };
 
-static REQUEST* IssueRequest(FILEREC* pFile, uint32_t nFileOffset, void* pChunkWritePtr,
-                                              void* pReadBufferBase, IDirectSoundBuffer* pStream,
-                                              uint32_t nStreamPos, AUDIOSTREAM* pParentStream,
-                                              uint32_t nBytesToRead, int32_t nTimeoutMs, int32_t nPriority,
-                                              HANDLE hCompletionEvent, BOOL bAutoFree, BOOL bQueueImmediately,
-                                              void* pCompletion);
+static REQUEST* IssueRequest(FILEREC* file, uint32_t offset, void* buffer,
+                                              void* bufferbegin, IDirectSoundBuffer* soundbuffer,
+                                              uint32_t soundbufferoffset, AUDIOSTREAM* stream,
+                                              uint32_t bytestoread, int32_t requiredms, int32_t urgent,
+                                              HANDLE event, BOOL autodelrequest, BOOL triggerreadthread,
+                                              void* asyncparam);
 static uint32_t InternalReadUnaligned(uint32_t nUnused, uint32_t nOffset, FILEREC* pFile,
                                              void* pDestination, uint32_t nBytes);
 
@@ -1413,69 +1413,69 @@ static uint32_t InternalReadUnaligned(uint32_t nUnused, uint32_t nOffset, FILERE
 // archive file is read through its read-ahead buffer; what is left is read directly or, for a
 // CD or an asynchronous read, queued in chunks for the I/O thread, which is waited for unless
 // the read is asynchronous.
-int Storm::Source::SFile::SFileReadFileEx2(FILEREC* hFile, void* pBuffer, uint32_t nBytesToRead, uint32_t* pnBytesRead,
-                     OVERLAPPED* pOverlappedArg, int nPriority, TASYNCPARAMBLOCK* ppCompletion) {
-    SFileOverlapped* pOverlapped = (SFileOverlapped*)pOverlappedArg;
-    uint8_t* pDest = (uint8_t*)pBuffer;
-    if (pnBytesRead != NULL) {
-        *pnBytesRead = 0;
+int Storm::Source::SFile::SFileReadFileEx2(FILEREC* handle, void* buffer, uint32_t bytestoread, uint32_t* bytesread,
+                     OVERLAPPED* overlapped, int overlappedpriority, TASYNCPARAMBLOCK* asyncparam) {
+    SFileOverlapped* pOverlapped = (SFileOverlapped*)overlapped;
+    uint8_t* pDest = (uint8_t*)buffer;
+    if (bytesread != NULL) {
+        *bytesread = 0;
     }
-    if (pBuffer == NULL) {
+    if (buffer == NULL) {
         SErrSetLastError(0x57);
         return 0;
     }
     SFILE_LOCK();
-    if (nBytesToRead == 0) {
+    if (bytestoread == 0) {
         if (pOverlapped != NULL && pOverlapped->hEvent != 0) {
             SetEvent(pOverlapped->hEvent);
         }
         SFILE_UNLOCK();
         return 1;
     }
-    if (hFile->handle != 0 && pOverlapped == NULL) {
-        BOOL bResult = SyncReadFile(hFile, -1, pBuffer, nBytesToRead, (uint32_t*)pnBytesRead);
+    if (handle->handle != 0 && pOverlapped == NULL) {
+        BOOL bResult = SyncReadFile(handle, -1, buffer, bytestoread, (uint32_t*)bytesread);
         SFILE_UNLOCK();
         return bResult;
     }
-    if (hFile->readaheadbuffer != NULL) {
-        uint32_t nConsumed = hFile->readaheadoffset;
-        if (nConsumed < hFile->readaheadbytes && pOverlapped == NULL) {
-            uint32_t nCached = hFile->readaheadbytes - nConsumed;
-            if (nBytesToRead < nCached) {
-                nCached = nBytesToRead;
+    if (handle->readaheadbuffer != NULL) {
+        uint32_t nConsumed = handle->readaheadoffset;
+        if (nConsumed < handle->readaheadbytes && pOverlapped == NULL) {
+            uint32_t nCached = handle->readaheadbytes - nConsumed;
+            if (bytestoread < nCached) {
+                nCached = bytestoread;
             }
             if (0 < (int)nCached) {
-                memmove(pBuffer, (uint8_t*)hFile->readaheadbuffer + nConsumed, nCached);
-                nConsumed = hFile->readaheadoffset;
+                memmove(buffer, (uint8_t*)handle->readaheadbuffer + nConsumed, nCached);
+                nConsumed = handle->readaheadoffset;
             }
-            hFile->location = hFile->location + nCached;
-            hFile->readaheadoffset = nConsumed + nCached;
-            if (pnBytesRead != NULL) {
-                *pnBytesRead = nCached;
+            handle->location = handle->location + nCached;
+            handle->readaheadoffset = nConsumed + nCached;
+            if (bytesread != NULL) {
+                *bytesread = nCached;
             }
-            if (nCached == nBytesToRead) {
-                if (hFile->crcavail != 0 && hFile->crcstate == 4 &&
-                    hFile->crc != hFile->block->crc) {
-                    SErrDisplayError(0x85100083, hFile->name, -4, NULL, 0, 1);
+            if (nCached == bytestoread) {
+                if (handle->crcavail != 0 && handle->crcstate == 4 &&
+                    handle->crc != handle->block->crc) {
+                    SErrDisplayError(0x85100083, handle->name, -4, NULL, 0, 1);
                 }
                 SFILE_UNLOCK();
                 return 1;
             }
-            nBytesToRead -= nCached;
-            pDest = (uint8_t*)pBuffer + nCached;
+            bytestoread -= nCached;
+            pDest = (uint8_t*)buffer + nCached;
         }
     }
-    uint32_t nReadLen = nBytesToRead;
+    uint32_t nReadLen = bytestoread;
     uint8_t* pReadBase = pDest;
     if (pOverlapped == NULL) {
-        uint32_t nSector = hFile->archive->sectorsize;
-        uint32_t nToBoundary = nSector - ((nSector - 1) & hFile->location);
+        uint32_t nSector = handle->archive->sectorsize;
+        uint32_t nToBoundary = nSector - ((nSector - 1) & handle->location);
         uint32_t nLimit = 0x1000;
         if (nToBoundary < 0x1001) {
             nLimit = nToBoundary;
         }
-        if (nBytesToRead < nLimit) {
-            pReadBase = (uint8_t*)hFile->readaheadbuffer;
+        if (bytestoread < nLimit) {
+            pReadBase = (uint8_t*)handle->readaheadbuffer;
             nReadLen = nLimit;
         }
     }
@@ -1486,15 +1486,15 @@ int Storm::Source::SFile::SFileReadFileEx2(FILEREC* hFile, void* pBuffer, uint32
         SFILE_UNLOCK();
         return 1;
     }
-    uint32_t* pPos = pOverlapped != NULL ? &pOverlapped->nOffset : &hFile->location;
+    uint32_t* pPos = pOverlapped != NULL ? &pOverlapped->nOffset : &handle->location;
     uint32_t nOffset = *pPos;
-    ARCHIVEREC* pArchive = hFile->archive;
-    if (hFile->handle == 0 && pArchive->nArchiveType == 0) {
-        nReadLen = InternalReadUnaligned(nReadLen, nOffset, hFile, pReadBase, nReadLen);
-        if (hFile->crcavail != 0 && hFile->crcstate == 2 &&
-            hFile->crcexpected == hFile->block->sizefile) {
-            STORM_Crc32(NULL, 0, &hFile->crc, 4);
-            hFile->crcstate = 4;
+    ARCHIVEREC* pArchive = handle->archive;
+    if (handle->handle == 0 && pArchive->nArchiveType == 0) {
+        nReadLen = InternalReadUnaligned(nReadLen, nOffset, handle, pReadBase, nReadLen);
+        if (handle->crcavail != 0 && handle->crcstate == 2 &&
+            handle->crcexpected == handle->block->sizefile) {
+            STORM_Crc32(NULL, 0, &handle->crc, 4);
+            handle->crcstate = 4;
         }
         if (pOverlapped != NULL && pOverlapped->hEvent != 0) {
             SetEvent(pOverlapped->hEvent);
@@ -1511,16 +1511,16 @@ int Storm::Source::SFile::SFileReadFileEx2(FILEREC* hFile, void* pBuffer, uint32
         REQUEST* pRequest = NULL;
         uint32_t nQueued = 0;
         if (nRequests != 0) {
-            int32_t nReqPriority = pOverlapped != NULL ? nPriority : 1;
+            int32_t nReqPriority = pOverlapped != NULL ? overlappedpriority : 1;
             int32_t nTimeoutMs = pOverlapped == NULL ? 0 : 0x7fffffff;
             uint32_t nPos = 0;
             for (uint32_t nIndex = 0; nIndex < nRequests; nIndex++) {
                 uint32_t nThis = nChunkSize < nReadLen ? nChunkSize : nReadLen;
                 bool bLast = nIndex == nRequests - 1;
                 nQueued += bLast ? 0 : nThis;
-                pRequest = IssueRequest(hFile, nOffset + nPos, pReadBase + nPos, pReadBase, NULL, 0, NULL, nThis,
+                pRequest = IssueRequest(handle, nOffset + nPos, pReadBase + nPos, pReadBase, NULL, 0, NULL, nThis,
                                         nTimeoutMs, nReqPriority, bLast ? hEvent : 0, pOverlapped != NULL || !bLast,
-                                        bLast, bLast ? ppCompletion : NULL);
+                                        bLast, bLast ? asyncparam : NULL);
                 nReadLen -= nChunkSize;
                 nPos += nChunkSize;
             }
@@ -1538,30 +1538,30 @@ int Storm::Source::SFile::SFileReadFileEx2(FILEREC* hFile, void* pBuffer, uint32
         }
     }
     uint32_t nGot = nReadLen;
-    if (nBytesToRead < nReadLen) {
-        nGot = nBytesToRead;
+    if (bytestoread < nReadLen) {
+        nGot = bytestoread;
     }
     if (pReadBase != pDest) {
         if (0 < (int)nGot) {
             memmove(pDest, pReadBase, nGot);
         }
-        hFile->readaheadoffset = nGot;
-        hFile->readaheadbytes = nReadLen;
+        handle->readaheadoffset = nGot;
+        handle->readaheadbytes = nReadLen;
     }
     if (pOverlapped == NULL) {
-        hFile->location += nGot;
+        handle->location += nGot;
     }
-    if (pnBytesRead != NULL) {
-        *pnBytesRead = *pnBytesRead + nGot;
+    if (bytesread != NULL) {
+        *bytesread = *bytesread + nGot;
     }
-    if (nGot != nBytesToRead) {
+    if (nGot != bytestoread) {
         SErrSetLastError(0x26);
         SFILE_UNLOCK();
         return 0;
     }
-    if (hFile->crcavail != 0 && hFile->crcstate == 4 &&
-        hFile->crc != hFile->block->crc) {
-        SErrDisplayError(0x85100083, hFile->name, -4, NULL, 0, 1);
+    if (handle->crcavail != 0 && handle->crcstate == 4 &&
+        handle->crc != handle->block->crc) {
+        SErrDisplayError(0x85100083, handle->name, -4, NULL, 0, 1);
     }
     SFILE_UNLOCK();
     return 1;
@@ -1570,8 +1570,8 @@ int Storm::Source::SFile::SFileReadFileEx2(FILEREC* hFile, void* pBuffer, uint32
 // 1.14d mac: 00014e4e
 // Sets the priority of the queued requests that read into a buffer. A request that becomes
 // urgent absorbs the request just before it when the two are one contiguous read.
-void SFilePrioritizeRequest(void* pReadBufferBase, int nPriority) {
-    if (pReadBufferBase == NULL) {
+void SFilePrioritizeRequest(void* buffer, int overlappedpriority) {
+    if (buffer == NULL) {
         SErrSetLastError(0x57);
         return;
     }
@@ -1580,12 +1580,12 @@ void SFilePrioritizeRequest(void* pReadBufferBase, int nPriority) {
     REQUEST* pPrevRequest = NULL;
     while (pRequest != NULL) {
         REQUEST* pMatched = pPrevRequest;
-        if (pRequest->bufferbegin == pReadBufferBase) {
+        if (pRequest->bufferbegin == buffer) {
             int nOldPriority = pRequest->urgent;
-            pRequest->urgent = nPriority;
+            pRequest->urgent = overlappedpriority;
             pMatched = pRequest;
-            if (0 < nPriority && pPrevRequest != NULL && nOldPriority < 1 &&
-                pPrevRequest->bufferbegin == pReadBufferBase) {
+            if (0 < overlappedpriority && pPrevRequest != NULL && nOldPriority < 1 &&
+                pPrevRequest->bufferbegin == buffer) {
                 if (pPrevRequest->bytestoread + pPrevRequest->location == pRequest->location &&
                     pPrevRequest->bytestoread + pRequest->bytestoread < 0x100001 && pPrevRequest->autodelrequest != 0 &&
                     pRequest->bytesread == 0 && pPrevRequest->bytesread == 0 &&
@@ -1605,52 +1605,52 @@ void SFilePrioritizeRequest(void* pReadBufferBase, int nPriority) {
         pPrevRequest = pMatched;
     }
     SFILE_UNLOCK();
-    if (0 < nPriority) {
+    if (0 < overlappedpriority) {
         SetEvent(s_hCdEvent);
     }
 }
 
 // 1.14d mac: 0001505d
 // Queues a read for the I/O thread.
-static REQUEST* IssueRequest(FILEREC* pFile, uint32_t nFileOffset, void* pChunkWritePtr,
-                                              void* pReadBufferBase, IDirectSoundBuffer* pStream,
-                                              uint32_t nStreamPos, AUDIOSTREAM* pParentStream,
-                                              uint32_t nBytesToRead, int32_t nTimeoutMs, int32_t nPriority,
-                                              HANDLE hCompletionEvent, BOOL bAutoFree, BOOL bQueueImmediately,
-                                              void* pCompletion) {
+static REQUEST* IssueRequest(FILEREC* file, uint32_t offset, void* buffer,
+                                              void* bufferbegin, IDirectSoundBuffer* soundbuffer,
+                                              uint32_t soundbufferoffset, AUDIOSTREAM* stream,
+                                              uint32_t bytestoread, int32_t requiredms, int32_t urgent,
+                                              HANDLE event, BOOL autodelrequest, BOOL triggerreadthread,
+                                              void* asyncparam) {
     REQUEST* pRequest;
-    if (pChunkWritePtr == NULL && pStream == NULL) {
+    if (buffer == NULL && soundbuffer == NULL) {
         SErrSetLastError(0x57);
         pRequest = NULL;
     } else {
         SFILE_LOCK();
         pRequest = s_tRequestQueue.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
         uint32_t nTick = GetTickCount();
-        pRequest->event = hCompletionEvent;
-        pRequest->file = pFile;
-        pRequest->location = nFileOffset;
-        if (pFile->handle == 0) {
-            nFileOffset = (nFileOffset >> 1) + pFile->block->offset;
+        pRequest->event = event;
+        pRequest->file = file;
+        pRequest->location = offset;
+        if (file->handle == 0) {
+            offset = (offset >> 1) + file->block->offset;
         }
-        pRequest->approxarchivelocation = nFileOffset;
-        pRequest->requiredcompletiontime = nTick + nTimeoutMs;
-        pRequest->urgent = nPriority;
-        pRequest->buffer = pChunkWritePtr;
-        pRequest->bufferbegin = pReadBufferBase;
-        pRequest->soundbuffer = pStream;
-        pRequest->soundbufferoffset = nStreamPos;
-        pRequest->stream = pParentStream;
-        pRequest->bytestoread = nBytesToRead;
-        pRequest->autodelrequest = bAutoFree;
-        pRequest->asyncparam = pCompletion;
-        if (pFile != NULL) {
-            pFile->refcount++;
+        pRequest->approxarchivelocation = offset;
+        pRequest->requiredcompletiontime = nTick + requiredms;
+        pRequest->urgent = urgent;
+        pRequest->buffer = buffer;
+        pRequest->bufferbegin = bufferbegin;
+        pRequest->soundbuffer = soundbuffer;
+        pRequest->soundbufferoffset = soundbufferoffset;
+        pRequest->stream = stream;
+        pRequest->bytestoread = bytestoread;
+        pRequest->autodelrequest = autodelrequest;
+        pRequest->asyncparam = asyncparam;
+        if (file != NULL) {
+            file->refcount++;
         }
-        if (pParentStream != NULL) {
-            pParentStream->refcount++;
+        if (stream != NULL) {
+            stream->refcount++;
         }
         SFILE_UNLOCK();
-        if (bQueueImmediately != 0) {
+        if (triggerreadthread != 0) {
             SetEvent(s_hCdEvent);
         }
     }
@@ -1810,20 +1810,20 @@ struct SFileWaveFormat {
 // 1.14d mac: 00012465
 // Starts streaming a RIFF wave file out of an MPQ through a DirectSound buffer, the caller's
 // or one made here.
-BOOL Storm::Source::SFile::SFileDdaBeginEx(FILEREC* hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos,
-                     int32_t lVolume, int32_t lPan, IDirectSoundBuffer* lpDSB) {
-    IDirectSoundBuffer* pBuffer = lpDSB;
+BOOL Storm::Source::SFile::SFileDdaBeginEx(FILEREC* handle, uint32_t buffersize, uint32_t flags, uint32_t offset,
+                     int32_t volume, int32_t pan, IDirectSoundBuffer* soundbuffer) {
+    IDirectSoundBuffer* pBuffer = soundbuffer;
     DWORD dwErrCode;
-    if (dwBufferBytes == 0) {
+    if (buffersize == 0) {
         dwErrCode = 0x57;
     } else if (s_pDirectSound == NULL) {
         dwErrCode = 0x85100071;
     } else {
         SFILE_LOCK();
-        if (hFile->dda != 0) {
-            SFileDdaEnd(hFile);
+        if (handle->dda != 0) {
+            SFileDdaEnd(handle);
         }
-        if (((s_dwDirectAccessFlags | dwFlags) & 1) == 0 && (hFile->handle != 0 || hFile->archive == NULL)) {
+        if (((s_dwDirectAccessFlags | flags) & 1) == 0 && (handle->handle != 0 || handle->archive == NULL)) {
             SErrSetLastError(0x8510006f);
             SFILE_UNLOCK();
             return 0;
@@ -1836,44 +1836,44 @@ BOOL Storm::Source::SFile::SFileDdaBeginEx(FILEREC* hFile, uint32_t dwBufferByte
         if (s_pWaveBuffer == NULL) {
             s_pWaveBuffer = SMemAlloc(s_nWaveChunkSize, SFILE_FILE, 0xba3, 0);
         }
-        ARCHIVEREC* pArchive = hFile->archive;
+        ARCHIVEREC* pArchive = handle->archive;
         if (pArchive != NULL && (uint32_t)pArchive->nArchiveType < 2) {
             pArchive->nArchiveType = 2;
         }
         SFILE_UNLOCK();
         uint32_t nChunk = s_nWaveChunkSize;
-        uint32_t nRemainder = (nChunk - 1) & dwBufferBytes;
+        uint32_t nRemainder = (nChunk - 1) & buffersize;
         if (nRemainder != 0) {
-            dwBufferBytes = (dwBufferBytes + nChunk) - nRemainder;
+            buffersize = (buffersize + nChunk) - nRemainder;
         }
-        SFileSetFilePointer(hFile, 0, NULL, 0);
+        SFileSetFilePointer(handle, 0, NULL, 0);
         uint32_t nBufferSize = nChunk * 2;
-        if (nChunk * 2 <= dwBufferBytes) {
-            nBufferSize = dwBufferBytes;
+        if (nChunk * 2 <= buffersize) {
+            nBufferSize = buffersize;
         }
         int32_t aRiffHeader[3];
-        if (SFileReadFileEx2(hFile, aRiffHeader, 0xc, NULL, NULL, 0, NULL) != 0 && aRiffHeader[0] == 0x46464952 &&
+        if (SFileReadFileEx2(handle, aRiffHeader, 0xc, NULL, NULL, 0, NULL) != 0 && aRiffHeader[0] == 0x46464952 &&
             aRiffHeader[2] == 0x45564157) {
             int aChunk[2];
             aChunk[1] = 0;
             aChunk[0] = 0;
-            uint32_t nFound = FindChunk(hFile, 0x20746d66, aChunk);
+            uint32_t nFound = FindChunk(handle, 0x20746d66, aChunk);
             uint32_t nFormatSize = aChunk[0];
             SFileWaveFormat tFormat;
             if (nFound != 0 && nFormatSize > 0xf &&
-                SFileReadFileEx2(hFile, &tFormat, 0x10, NULL, NULL, 0, NULL) != 0 &&
-                SFileSetFilePointer(hFile, nFormatSize - 0x10, NULL, 1) != 0xFFFFFFFF) {
+                SFileReadFileEx2(handle, &tFormat, 0x10, NULL, NULL, 0, NULL) != 0 &&
+                SFileSetFilePointer(handle, nFormatSize - 0x10, NULL, 1) != 0xFFFFFFFF) {
                 tFormat.cbSize = 0;
-                nFound = FindChunk(hFile, 0x61746164, aChunk);
+                nFound = FindChunk(handle, 0x61746164, aChunk);
                 int nDataOffset = aChunk[1];
                 uint32_t nDataSize = aChunk[0];
                 if (nFound != 0) {
-                    uint32_t nStartPos = dwInitialPos == 0 ? 0 : dwInitialPos % nDataSize;
+                    uint32_t nStartPos = offset == 0 ? 0 : offset % nDataSize;
                     bool bOwnBuffer = pBuffer == NULL;
                     if (bOwnBuffer) {
                         SFileDsBufferDesc tDesc;
                         tDesc.dwReserved = 0;
-                        tDesc.dwFlags = (dwFlags & 0x60) | 0x80;
+                        tDesc.dwFlags = (flags & 0x60) | 0x80;
                         tDesc.dwSize = 0x14;
                         tDesc.pWaveFormat = &tFormat;
                         tDesc.dwBufferBytes = nBufferSize;
@@ -1882,35 +1882,35 @@ BOOL Storm::Source::SFile::SFileDdaBeginEx(FILEREC* hFile, uint32_t dwBufferByte
                             return 0;
                         }
                     }
-                    if (lVolume != 0 && lVolume != 0x7fffffff) {
-                        pBuffer->SetVolume(lVolume);
+                    if (volume != 0 && volume != 0x7fffffff) {
+                        pBuffer->SetVolume(volume);
                     }
-                    if (lPan != 0 && lPan != 0x7fffffff) {
-                        pBuffer->SetPan(lPan);
+                    if (pan != 0 && pan != 0x7fffffff) {
+                        pBuffer->SetPan(pan);
                     }
                     SFILE_LOCK();
                     AUDIOSTREAM* pStream = s_tStreamList.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
-                    pStream->file = hFile;
+                    pStream->file = handle;
                     pStream->soundbuffersize = nBufferSize;
                     pStream->bytespersecond = tFormat.nAvgBytesPerSec;
-                    pStream->loop = (dwFlags >> 0x12) & 1;
+                    pStream->loop = (flags >> 0x12) & 1;
                     pStream->fillstatus = 0;
                     pStream->waveheadersize = nDataOffset;
                     pStream->wavedatasize = nDataSize;
                     pStream->startingoffset = nStartPos;
                     pStream->playcursor = nStartPos;
                     pStream->writecursor = nStartPos;
-                    pStream->volume = lVolume;
-                    pStream->pan = lPan;
+                    pStream->volume = volume;
+                    pStream->pan = pan;
                     pStream->soundbuffer = pBuffer;
                     pStream->soundbufferlocal = bOwnBuffer;
                     pStream->fillvalue = (tFormat.wBitsPerSample == 8) << 7;
                     pStream->refcount = 1;
-                    if (hFile != NULL) {
-                        hFile->refcount++;
+                    if (handle != NULL) {
+                        handle->refcount++;
                     }
                     pBuffer->SetCurrentPosition(0);
-                    hFile->dda = 1;
+                    handle->dda = 1;
                     SFILE_UNLOCK();
                     CreateCdThread();
                     SetEvent(s_hCdEvent);
@@ -1942,39 +1942,39 @@ struct SFileBlastContext {
 // Reads whole sectors, starting on a sector boundary, into pDstBuf: loads the sector offset table
 // of a compressed file on first use, decrypts, and decompresses sector by sector. Returns the
 // bytes made.
-static uint32_t InternalReadAligned(FILEREC* pFile, uint32_t nFileOffset, void* pDestination,
-                                                uint32_t nReadLen) {
-    uint8_t* pDstBuf = (uint8_t*)pDestination;
-    ARCHIVEREC* pArchive = pFile->archive;
+static uint32_t InternalReadAligned(FILEREC* file, uint32_t location, void* buffer,
+                                                uint32_t bytes) {
+    uint8_t* pDstBuf = (uint8_t*)buffer;
+    ARCHIVEREC* pArchive = file->archive;
     uint32_t nResult;
-    if ((nFileOffset & (pArchive->sectorsize - 1)) != 0) {
+    if ((location & (pArchive->sectorsize - 1)) != 0) {
         SErrSetLastError(0x57);
         return 0;
     }
     nResult = 0;
-    if (nReadLen == 0) {
+    if (bytes == 0) {
         return 0;
     }
-    BLOCKENTRY* pBlock = pFile->block;
+    BLOCKENTRY* pBlock = file->block;
     uint8_t cCompress = (uint8_t)(pBlock->flags >> 8);
-    if (cCompress != 0 && pFile->sectoroffsettablevalid == 0) {
+    if (cCompress != 0 && file->sectoroffsettablevalid == 0) {
         uint32_t nTableRead = 0;
-        if (!ReadFileChecked(pBlock->offset, &pArchive->lastlocation, pArchive->handle, pFile->sectoroffsettable,
-                                   pFile->sectors * 4 + 4, &nTableRead, pArchive->archivename)) {
+        if (!ReadFileChecked(pBlock->offset, &pArchive->lastlocation, pArchive->handle, file->sectoroffsettable,
+                                   file->sectors * 4 + 4, &nTableRead, pArchive->archivename)) {
             return 0;
         }
-        if ((pFile->block->flags & 0x10000) != 0) {
-            Decrypt(pFile->sectoroffsettable, nTableRead, pFile->key - 1);
+        if ((file->block->flags & 0x10000) != 0) {
+            Decrypt(file->sectoroffsettable, nTableRead, file->key - 1);
         }
         uint32_t nIndex = 0;
         while (true) {
-            if (pFile->sectors <= nIndex) {
-                pFile->sectoroffsettablevalid = 1;
-                pBlock = pFile->block;
+            if (file->sectors <= nIndex) {
+                file->sectoroffsettablevalid = 1;
+                pBlock = file->block;
                 cCompress = (uint8_t)(pBlock->flags >> 8);
                 break;
             }
-            if (pFile->sectoroffsettable[nIndex] > pFile->sectoroffsettable[nIndex + 1]) {
+            if (file->sectoroffsettable[nIndex] > file->sectoroffsettable[nIndex + 1]) {
                 return 0;
             }
             nIndex++;
@@ -1982,30 +1982,30 @@ static uint32_t InternalReadAligned(FILEREC* pFile, uint32_t nFileOffset, void* 
     }
 
     uint8_t* pReadBuffer = pDstBuf;
-    uint32_t nToRead = nReadLen;
-    uint32_t nBaseOffset = nFileOffset;
+    uint32_t nToRead = bytes;
+    uint32_t nBaseOffset = location;
     if (cCompress != 0) {
-        uint32_t nSector = pFile->archive->sectorsize;
-        nBaseOffset = pFile->sectoroffsettable[nFileOffset / nSector];
-        nToRead = pFile->sectoroffsettable[(nReadLen + nFileOffset) / nSector] - nBaseOffset;
+        uint32_t nSector = file->archive->sectorsize;
+        nBaseOffset = file->sectoroffsettable[location / nSector];
+        nToRead = file->sectoroffsettable[(bytes + location) / nSector] - nBaseOffset;
         pReadBuffer = (uint8_t*)SMemAlloc(nToRead + 4, SFILE_FILE, 0x360, 0x10000000);
-        pBlock = pFile->block;
+        pBlock = file->block;
     }
-    nResult = nReadLen;
+    nResult = bytes;
     uint32_t nBytesGot = 0;
-    pArchive = pFile->archive;
+    pArchive = file->archive;
     ReadFileChecked(pBlock->offset + nBaseOffset, &pArchive->lastlocation, pArchive->handle, pReadBuffer,
                           nToRead, &nBytesGot, pArchive->archivename);
-    uint32_t dwFlags = pFile->block->flags;
+    uint32_t dwFlags = file->block->flags;
     if (nBytesGot < nToRead) {
         if ((uint8_t)(dwFlags >> 8) == 0) {
             nResult = nBytesGot;
         } else {
-            uint32_t nSector = pFile->archive->sectorsize;
+            uint32_t nSector = file->archive->sectorsize;
             nResult = 0;
-            uint32_t nIndex = nFileOffset / nSector + 1;
-            while (nIndex <= pFile->sectors) {
-                if (nBytesGot < pFile->sectoroffsettable[nIndex] - nBaseOffset) {
+            uint32_t nIndex = location / nSector + 1;
+            while (nIndex <= file->sectors) {
+                if (nBytesGot < file->sectoroffsettable[nIndex] - nBaseOffset) {
                     break;
                 }
                 nResult += nSector;
@@ -2014,9 +2014,9 @@ static uint32_t InternalReadAligned(FILEREC* pFile, uint32_t nFileOffset, void* 
         }
     }
     if ((dwFlags & 0x10000) != 0) {
-        uint32_t nSectors = pFile->sectors;
-        uint32_t nSector = pFile->archive->sectorsize;
-        uint32_t nIndex = nFileOffset / nSector;
+        uint32_t nSectors = file->sectors;
+        uint32_t nSector = file->archive->sectorsize;
+        uint32_t nIndex = location / nSector;
         if (nIndex < nSectors) {
             int nPos = 0;
             int nCountdown = -(int)(((nResult - 1) + nSector) / nSector);
@@ -2025,15 +2025,15 @@ static uint32_t InternalReadAligned(FILEREC* pFile, uint32_t nFileOffset, void* 
                     break;
                 }
                 uint32_t nLength;
-                if ((uint8_t)(pFile->block->flags >> 8) == 0) {
-                    uint32_t nSectorSize = pFile->archive->sectorsize;
+                if ((uint8_t)(file->block->flags >> 8) == 0) {
+                    uint32_t nSectorSize = file->archive->sectorsize;
                     uint32_t nLeft = nResult - nPos;
                     if (nSectorSize < nLeft) {
                         nLeft = nSectorSize;
                     }
                     nLength = nLeft;
                     if (nIndex == nSectors - 1) {
-                        uint32_t nTail = (nSectorSize - 1) & pFile->block->sizefile;
+                        uint32_t nTail = (nSectorSize - 1) & file->block->sizefile;
                         if (nTail != 0) {
                             nLength = nTail;
                             if (nLeft < nTail) {
@@ -2042,21 +2042,21 @@ static uint32_t InternalReadAligned(FILEREC* pFile, uint32_t nFileOffset, void* 
                         }
                     }
                 } else {
-                    nLength = pFile->sectoroffsettable[nIndex + 1] - pFile->sectoroffsettable[nIndex];
+                    nLength = file->sectoroffsettable[nIndex + 1] - file->sectoroffsettable[nIndex];
                 }
-                Decrypt((uint32_t*)(pReadBuffer + nPos), nLength & 0xfffffffc, pFile->key + nIndex);
+                Decrypt((uint32_t*)(pReadBuffer + nPos), nLength & 0xfffffffc, file->key + nIndex);
                 nPos += nLength;
                 nCountdown++;
                 nIndex++;
-                nSectors = pFile->sectors;
+                nSectors = file->sectors;
             } while (nIndex < nSectors);
         }
-        dwFlags = pFile->block->flags;
+        dwFlags = file->block->flags;
     }
     if ((uint8_t)(dwFlags >> 8) != 0) {
-        uint32_t nSectors = pFile->sectors;
-        uint32_t nSector = pFile->archive->sectorsize;
-        uint32_t nIndex = nFileOffset / nSector;
+        uint32_t nSectors = file->sectors;
+        uint32_t nSector = file->archive->sectorsize;
+        uint32_t nIndex = location / nSector;
         if (nIndex < nSectors) {
             int nCountdown = -(int)(((nResult - 1) + nSector) / nSector);
             int nSrcPos = 0;
@@ -2065,33 +2065,33 @@ static uint32_t InternalReadAligned(FILEREC* pFile, uint32_t nFileOffset, void* 
                 if (nCountdown == 0) {
                     break;
                 }
-                uint32_t nCompressedLen = pFile->sectoroffsettable[nIndex + 1] - pFile->sectoroffsettable[nIndex];
+                uint32_t nCompressedLen = file->sectoroffsettable[nIndex + 1] - file->sectoroffsettable[nIndex];
                 bool bLast = nIndex == nSectors - 1;
                 nIndex++;
                 ARCHIVEREC* pMpq;
                 uint32_t nExpected;
                 if (bLast) {
-                    pMpq = pFile->archive;
+                    pMpq = file->archive;
                     nExpected = pMpq->sectorsize;
-                    uint32_t nFileSize = pFile->block->sizefile;
+                    uint32_t nFileSize = file->block->sizefile;
                     if (nFileSize == 0 || (nFileSize & (nExpected - 1)) != 0) {
                         nExpected = (nExpected - 1) & nFileSize;
                     }
                 } else {
-                    pMpq = pFile->archive;
+                    pMpq = file->archive;
                     nExpected = pMpq->sectorsize;
                 }
                 if (nCompressedLen < nExpected) {
-                    uint32_t nMethod = pFile->block->flags & 0xff00;
+                    uint32_t nMethod = file->block->flags & 0xff00;
                     if (nMethod == 0x200) {
-                        if (pFile->crcavail != 0 && pFile->crcstate != 1 &&
+                        if (file->crcavail != 0 && file->crcstate != 1 &&
                             0x3f < pReadBuffer[nSrcPos]) {
-                            pFile->crcstate = 1;
+                            file->crcstate = 1;
                         }
                         uint32_t nDestSize = nExpected;
                         if (SCompDecompress(pDstBuf + nDstPos, &nDestSize, pReadBuffer + nSrcPos, nCompressedLen,
                                             (uint32_t)pMpq->archivename) == 0) {
-                            SErrDisplayError(0x85100083, pFile->archive->archivename, -4, NULL, 0, 1);
+                            SErrDisplayError(0x85100083, file->archive->archivename, -4, NULL, 0, 1);
                         }
                     } else if (nMethod == 0x100) {
                         pthread_mutex_lock(&s_tQueueLock.m_tMutex);
@@ -2112,7 +2112,7 @@ static uint32_t InternalReadAligned(FILEREC* pFile, uint32_t nFileOffset, void* 
                 nSrcPos += nCompressedLen;
                 nDstPos += nExpected;
                 nCountdown++;
-                nSectors = pFile->sectors;
+                nSectors = file->sectors;
             } while (nIndex < nSectors);
         }
     }

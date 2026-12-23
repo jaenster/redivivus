@@ -435,11 +435,11 @@
       "dh": "346c4eb9",
       "paramStorage": [
         [
-          "pDstTable",
+          "dest",
           "Stack[0x4]:4"
         ],
         [
-          "pSrcTable",
+          "source",
           "Stack[0x8]:4"
         ]
       ]
@@ -467,7 +467,7 @@
       "dh": "def1db20",
       "paramStorage": [
         [
-          "pTable",
+          "idhashtable",
           "EDI:4"
         ]
       ]
@@ -492,11 +492,11 @@
       "dh": "7c107606",
       "paramStorage": [
         [
-          "nSubId",
+          "subtype",
           "EDX:4"
         ],
         [
-          "nEventId",
+          "type",
           "ESI:4"
         ]
       ]
@@ -546,11 +546,11 @@
       "dh": "214d638d",
       "paramStorage": [
         [
-          "nEventId",
+          "type",
           "Stack[0x4]:4"
         ],
         [
-          "nSubId",
+          "subtype",
           "Stack[0x8]:4"
         ]
       ]
@@ -584,23 +584,23 @@
       "dh": "96dfdcb7",
       "paramStorage": [
         [
-          "dwEventId",
+          "type",
           "Stack[0x4]:4"
         ],
         [
-          "dwSubId",
+          "subtype",
           "Stack[0x8]:4"
         ],
         [
-          "dwKey",
+          "id",
           "Stack[0xc]:4"
         ],
         [
-          "dwReserved",
+          "flags",
           "Stack[0x10]:4"
         ],
         [
-          "pfnHandler",
+          "handler",
           "Stack[0x14]:4"
         ]
       ]
@@ -630,19 +630,19 @@
       "dh": "0820fe62",
       "paramStorage": [
         [
-          "nEventId",
+          "type",
           "Stack[0x4]:4"
         ],
         [
-          "nSubId",
+          "subtype",
           "Stack[0x8]:4"
         ],
         [
-          "dwKey",
+          "id",
           "Stack[0xc]:4"
         ],
         [
-          "pfnHandler",
+          "handler",
           "Stack[0x10]:4"
         ]
       ]
@@ -671,11 +671,11 @@
       "dh": "e0189636",
       "paramStorage": [
         [
-          "nEventId",
+          "type",
           "Stack[0x4]:4"
         ],
         [
-          "nSubId",
+          "subtype",
           "Stack[0x8]:4"
         ]
       ]
@@ -1358,7 +1358,7 @@
       "dh": "48007d0a",
       "paramStorage": [
         [
-          "pUnderMouse",
+          "data",
           "Stack[0x4]:4"
         ]
       ]
@@ -1422,19 +1422,19 @@
       "dh": "d7b2637b",
       "paramStorage": [
         [
-          "dwEventId",
+          "type",
           "Stack[0x4]:4"
         ],
         [
-          "dwSubId",
+          "subtype",
           "Stack[0x8]:4"
         ],
         [
-          "dwKey",
+          "id",
           "Stack[0xc]:4"
         ],
         [
-          "pData",
+          "data",
           "Stack[0x10]:4"
         ]
       ]

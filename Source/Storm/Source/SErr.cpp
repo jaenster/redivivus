@@ -60,13 +60,13 @@ void __fastcall SErrSetBlizzardErrorFunction(pfnBlizzardError pfnFunc) {
     /* 0x1c0e0  17  ?SErrSetBlizzardErrorFunction@@YIXP6IXPBD0QAPBDII_N@Z@Z */ pfnBlizzardErrorCallback = pfnFunc;
 }
 
-// Walks s_msgsrchead to its tail and appends a 12-byte node {wModuleId, GetModuleHandleA(NULL), NULL}. Self-registration of the running module as a message source.
+// Walks s_msgsrchead to its tail and appends a 12-byte node {facility, GetModuleHandleA(NULL), NULL}. Self-registration of the running module as a message source.
 // @was SSYSTEM_RegisterErrorModule (pass 6, 2026.08.28) - operation verified from the body, only the module prefix was wrong.
 // @module Internal to SErr.cpp; only caller is SERR_RegisterDefaultModules 0041c140.
 // @oracle-negative It is NOT the export SErrRegisterMessageSource (that is 0041c2f0). Both write s_msgsrchead, but the oracle's SErrRegisterMessageSource @10015890 takes the critical section and does not call GetModuleHandle, while this one calls GetModuleHandleA and takes no lock. It also appends at the tail where the export pushes at the head.
 // @blizzard AddStormFacility (SERR.CPP)
 // 1.14d mac: 00010d08
-void __stdcall AddStormFacility(uint16_t wModuleId) {
+void __stdcall AddStormFacility(uint16_t facility) {
     MSGSRC** ppTailLink = &s_msgsrchead;
     MSGSRC* pNewNode;
     while (*ppTailLink) {
@@ -77,7 +77,7 @@ void __stdcall AddStormFacility(uint16_t wModuleId) {
     DWORD dwFlags = 4;
     /* HANDLE hHeap for HeapAlloc */ pNewNode = (MSGSRC*)HeapAlloc(GetProcessHeap(), dwFlags, dwBytes);
     *ppTailLink = pNewNode;
-    pNewNode->facility = wModuleId;
+    pNewNode->facility = facility;
     HMODULE hModule = SSystem::GetInstance();
     (*ppTailLink)->module = hModule;
     (*ppTailLink)->next = 0;
@@ -159,33 +159,33 @@ void __stdcall InternalLeaveCriticalSection() {
 // @was SSYSTEM_DemangleSymbolName (pass 6, 2026.08.28) - the module prefix was wrong and is corrected; SErr.cpp membership is established (its only caller is SErrDisplayError).
 // @caution The tail "DemangleSymbolName" is NOT verified. It was carried over unchanged rather than guessed at. Only the callee set was checked this pass, not the body. There is no oracle counterpart: MWCC inlined whatever this is into SErrDisplayError on the PPC, so the oracle offers no name for it. If a later pass reads the body, correct or confirm the tail here.
 // @blizzard UndecorateObjectName (SERR.CPP)
-static BOOL __stdcall UndecorateObjectName(LPSTR szSource, LPSTR szDest, DWORD nDestChars) {
-    uint32_t pcMarker = SSTR::SStrLen(szSource);
-    if (!(pcMarker >= 6 && *szSource == '.' && szSource[3] == 'U')) {
+static BOOL __stdcall UndecorateObjectName(LPSTR source, LPSTR dest, DWORD destchars) {
+    uint32_t pcMarker = SSTR::SStrLen(source);
+    if (!(pcMarker >= 6 && *source == '.' && source[3] == 'U')) {
       return 0;
     }
 
-    char* pSeparator = strpbrk(szSource + 4, "\?@");
+    char* pSeparator = strpbrk(source + 4, "\?@");
     if (!pSeparator) {
       return 0;
     }
 
-    SSTR::SStrCopy(szDest, szSource + 4, nDestChars);
-    pSeparator = strpbrk(szDest, "\?@");
+    SSTR::SStrCopy(dest, source + 4, destchars);
+    pSeparator = strpbrk(dest, "\?@");
     if (pSeparator) {
       *pSeparator = '\0';
       while (true) {
         pSeparator--;
-        if (!(pSeparator >= szDest && *pSeparator == '_')) {
+        if (!(pSeparator >= dest && *pSeparator == '_')) {
           break;
         }
 
         *pSeparator = '\0';
       }
 
-      SSTR::SStrPack(szDest, " (", nDestChars);
-      SSTR::SStrPack(szDest, szSource, nDestChars);
-      SSTR::SStrPack(szDest, ")", nDestChars);
+      SSTR::SStrPack(dest, " (", destchars);
+      SSTR::SStrPack(dest, source, destchars);
+      SSTR::SStrPack(dest, ")", destchars);
       return 1;
     }
 
@@ -196,40 +196,40 @@ static BOOL __stdcall UndecorateObjectName(LPSTR szSource, LPSTR szDest, DWORD n
 // @was SSYSTEM_SetThreadContext (pass 6, 2026.08.28) - the old name also collided with the Win32 API SetThreadContext, which this is not.
 // @oracle Storm 1.10b PPC export SErrPrepareAppFatal, code vector 10015af0 (TVector 100cbe9c).
 // @oracle-basis Callee set {EnterCriticalSection, GetCurrentThreadId, LeaveCriticalSection} is exactly the oracle's and is unique among all 19 SErr exports and all 82 functions of this namespace - the only other GetCurrentThreadId user, SErrDisplayAppFatal 0041d160, additionally calls memset/vsprintf/DisplayError/ExitProcess. Arity 2 = 2 (PPC prologue saves r3 and r4 only).
-void __stdcall SErrPrepareAppFatal(char * pszContext, int32_t nTraceFlags) {
+void __stdcall SErrPrepareAppFatal(char * filename, int32_t linenumber) {
     InternalEnterCriticalSection();
-    s_appFatInfo.filename = pszContext;
-    s_appFatInfo.linenumber = nTraceFlags;
+    s_appFatInfo.filename = filename;
+    s_appFatInfo.linenumber = linenumber;
     s_appFatInfo.threadId = GetCurrentThreadId();
     InternalLeaveCriticalSection();
 }
 
-// Heap-allocates a 12-byte node {wModuleId, hModule, pNext} and pushes it on s_msgsrchead, the list SErrGetErrorStr 0041c430 searches to pick FormatMessage's lpSource. Returns 1.
+// Heap-allocates a 12-byte node {facility, hModule, pNext} and pushes it on s_msgsrchead, the list SErrGetErrorStr 0041c430 searches to pick FormatMessage's lpSource. Returns 1.
 // @was SSYSTEM_RegisterErrorHandler (pass 6, 2026.08.28) - it registers a message source, not a handler; the real SErrRegisterHandler is 0041c900.
 // @oracle Storm 1.10b PPC export SErrRegisterMessageSource, code vector 10015890 (TVector 100cbeac).
-// @oracle-basis Callee set {EnterCriticalSection, GetProcessHeap, HeapAlloc, LeaveCriticalSection} is the oracle's exactly. The oracle prologue at 10015890 saves r3 and r4 and nothing else, so the true arity is 2; Ghidra's third parameter dwUnused is unused in the body and is spurious.
+// @oracle-basis Callee set {EnterCriticalSection, GetProcessHeap, HeapAlloc, LeaveCriticalSection} is the oracle's exactly. The oracle prologue at 10015890 saves r3 and r4 and nothing else, so the true arity is 2; Ghidra's third parameter reserved is unused in the body and is spurious.
 // @corroboration Its one caller is D2Client LoadLNG - D2 registering the loaded .LNG string table as an error message source. That is the API's documented purpose and it is a caller from outside Storm, as an export should have.
 // @oracle-note The rival SSYSTEM_RegisterErrorModule 0041c0f0 writes the same s_msgsrchead but calls GetModuleHandleA and takes no critical section, so it is the internal self-registration helper, not the export. Left under its descriptive name.
-int __stdcall SErrRegisterMessageSource(uint16_t wModuleId, HMODULE dwModuleBase, uint32_t dwUnused) {
+int __stdcall SErrRegisterMessageSource(uint16_t facility, HMODULE module, uint32_t reserved) {
     InternalEnterCriticalSection();
     SIZE_T dwBytes = sizeof(MSGSRC);
     DWORD dwFlags = 4;
     MSGSRC* pNewModule = (MSGSRC*)HeapAlloc(GetProcessHeap(), dwFlags, dwBytes);
-    pNewModule->facility = wModuleId;
-    pNewModule->module = dwModuleBase;
+    pNewModule->facility = facility;
+    pNewModule->module = module;
     pNewModule->next = s_msgsrchead;
     s_msgsrchead = pNewModule;
     InternalLeaveCriticalSection();
     return 1;
 }
 
-// Stores dwErrCode into Storm's own s_lasterror global and then forwards it to the Win32 SetLastError.
+// Stores errorcode into Storm's own s_lasterror global and then forwards it to the Win32 SetLastError.
 // @was SetLastError (pass 6, 2026.08.28) - the old name shadowed the Win32 import of the same name that this function calls, which made the decompilation read as infinite recursion.
 // @oracle Storm 1.10b PPC export SErrSetLastError, code vector 10015680 (TVector 100cbec4).
 // @oracle-basis The PPC body is 80 B whose only callee is .SetLastError, alongside a store to a module global - the same two-step. 102 callers here, spread across every Storm module, which is the profile of the API every Storm entry point uses to report failure, and matches the oracle's use of SErrSetLastError inside SFile/SBig/SMem guard clauses.
-void __stdcall SErrSetLastError(DWORD dwErrCode) {
-    /* DWORD dwErrCode for SetLastError */ s_lasterror = dwErrCode;
-    SetLastError(dwErrCode);
+void __stdcall SErrSetLastError(DWORD errorcode) {
+    /* DWORD errorcode for SetLastError */ s_lasterror = errorcode;
+    SetLastError(errorcode);
 }
 
 uintptr_t __thiscall SSystemListOffsetToPointer(StormLinkStrc * pNode, intptr_t pBase) {
@@ -250,17 +250,17 @@ void __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
     pList->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
-// Looks the message-source module for (dwMessageId >> 16) & 0xfff out of s_msgsrchead, then calls FormatMessageA with that module as lpSource. Returns nonzero on success.
+// Looks the message-source module for (errorcode >> 16) & 0xfff out of s_msgsrchead, then calls FormatMessageA with that module as lpSource. Returns nonzero on success.
 // @was FORMAT_FormatErrorMessage (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrGetErrorStr, code vector 10015c50 (TVector 100cbe7c).
-// @oracle-basis Arity 3 = 3 (dwMessageId, szText, nBufferSize). It is the ONLY function in the module in either build that calls FormatMessage, and the PPC SErrGetErrorStr calls it too. Both are called from SErrDisplayError. Both guard a null/zero buffer by setting last error 0x57 (ERROR_INVALID_PARAMETER).
+// @oracle-basis Arity 3 = 3 (errorcode, buffer, bufferchars). It is the ONLY function in the module in either build that calls FormatMessage, and the PPC SErrGetErrorStr calls it too. Both are called from SErrDisplayError. Both guard a null/zero buffer by setting last error 0x57 (ERROR_INVALID_PARAMETER).
 // @oracle-note The rival candidate SSYSTEM_LoadErrorString 0041c170 was ruled out: 1 parameter against the oracle's 3, and it calls LoadStringA rather than FormatMessage. It is a 1.14d-only helper that MWCC inlined into SErrDisplayError on the PPC side. Left under its descriptive name.
 // @corroboration Also called from Lng::FormatErrorMessageWithFallback, i.e. from D2 code outside the Storm module - the caller profile of an export.
 // 1.14d mac: 0001071c
-uint32_t __stdcall SErrGetErrorStr(DWORD dwMessageId, LPSTR szText, DWORD nBufferSize) {
+uint32_t __stdcall SErrGetErrorStr(DWORD errorcode, LPSTR buffer, DWORD bufferchars) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECK(nBufferSize);
+    D2_CHECK(buffer);
+    D2_CHECK(bufferchars);
     D2_CHECKS_END(SErrSetLastError(0x57), 0);
     InternalEnterCriticalSection();
     if (!s_msgsrcinit) {
@@ -268,7 +268,7 @@ uint32_t __stdcall SErrGetErrorStr(DWORD dwMessageId, LPSTR szText, DWORD nBuffe
       AddStormMessages();
     }
 
-    uint16_t wFacility = (uint16_t)((dwMessageId >> 0x10) & 0xfff);
+    uint16_t wFacility = (uint16_t)((errorcode >> 0x10) & 0xfff);
     HMODULE hModule = (HMODULE)0x0;
     {
       MSGSRC* pCur = s_msgsrchead;
@@ -281,8 +281,8 @@ uint32_t __stdcall SErrGetErrorStr(DWORD dwMessageId, LPSTR szText, DWORD nBuffe
     }
 
     InternalLeaveCriticalSection();
-    *szText = '\0';
-    return FormatMessageA(hModule ? 0x800 : 0x1000, (LPCVOID)hModule, dwMessageId, 0x400, szText, nBufferSize, nullptr) != 0;
+    *buffer = '\0';
+    return FormatMessageA(hModule ? 0x800 : 0x1000, (LPCVOID)hModule, errorcode, 0x400, buffer, bufferchars, nullptr) != 0;
 }
 
 int32_t __thiscall SSystemListGetPointer(int32_t pList, int32_t pNode) {
@@ -513,7 +513,7 @@ int * __thiscall SSystemListFreeNode(StormLinkStrc * pNode, uint8_t bFreeMemory)
 // @oracle Storm 1.10b PPC export SErrRegisterHandler, code vector 10015960 (TVector 100cbea4).
 // @oracle-basis Callee set {EnterCriticalSection, SMemAlloc, LeaveCriticalSection} is the oracle's exactly and is unique in the module - SErrRegisterMessageSource uses HeapAlloc, not SMemAlloc, which is what separates the two registration APIs in both builds. Arity 1 = 1.
 // @pairs-with SErrUnregisterHandler 0041d110, which walks the same list and removes the node whose +8 equals its argument.
-void __stdcall SErrRegisterHandler(pfnSErrDisplayCallback pfnCallback) {
+void __stdcall SErrRegisterHandler(pfnSErrDisplayCallback handler) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc** pPrevSlot;
     StormLinkStrc* pNewCallback;
@@ -554,7 +554,7 @@ void __stdcall SErrRegisterHandler(pfnSErrDisplayCallback pfnCallback) {
 
     *pPrevSlot = pNode;
     s_handlerlist.head.pNext = (intptr_t)pNewCallback;
-    *(pfnSErrDisplayCallback*)(pNewCallback + 1) = (pfnSErrDisplayCallback)pfnCallback;
+    *(pfnSErrDisplayCallback*)(pNewCallback + 1) = (pfnSErrDisplayCallback)handler;
     InternalLeaveCriticalSection();
 }
 
@@ -625,7 +625,7 @@ BOOL __stdcall SErrDestroy() {
 // @was SSYSTEM_DisplayErrorDialog (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrDisplayError, code vector 10015f80 (from the TVector export block at 100cbe6c).
 // @oracle-basis Callee set, near-identical across the two builds and unique in both: GetModuleFileName, memset, FindFirstFile, FindClose, SStrCopy, SStrChrR, LoadString, SStrLen, OutputDebugString, SStrPrintf/wsprintf, IsWindow, IsWindowVisible, MessageBox, the error critical-section pair, SErrGetErrorStr, and the process-exit tail (ExitProcess on PPC / TerminateProcess here). Arity 6 = 6. It is the largest function of the module in both builds (2384 B PPC / 1198 B here). Nine callers spanning SMem, SFile and SSystem, which is the profile of Storm's central error reporter.
-int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t nTraceFlags, char * pCustomMsg, int32_t nMessageFlags, UINT nExitCode) {
+int __stdcall SErrDisplayError(uint32_t errorcode, char * filename, int32_t linenumber, char * description, int32_t recoverable, UINT exitcode) {
     if (s_suppress) {
       return 0;
     }
@@ -658,14 +658,14 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
 
     char szErrorText[256];
     szErrorText[0] = '\0';
-    SErrGetErrorStr(nErrorCode, szErrorText, sizeof(szErrorText));
+    SErrGetErrorStr(errorcode, szErrorText, sizeof(szErrorText));
     if (!szErrorText[0]) {
-      wsprintfA(szErrorText, (LPCSTR)GetString(0), (uint16_t)nErrorCode, nErrorCode);
+      wsprintfA(szErrorText, (LPCSTR)GetString(0), (uint16_t)errorcode, errorcode);
     }
 
-    char* szObjectName = pStackTrace;
+    char* szObjectName = filename;
     char szDemangled[256];
-    if (szObjectName && *szObjectName && (nTraceFlags == -2 || nTraceFlags == -3) && UndecorateObjectName(szObjectName, szDemangled, sizeof(szDemangled))) {
+    if (szObjectName && *szObjectName && (linenumber == -2 || linenumber == -3) && UndecorateObjectName(szObjectName, szDemangled, sizeof(szDemangled))) {
       szObjectName = szDemangled;
     }
 
@@ -675,12 +675,12 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
       pWrite += SSTR::SStrCopy(pWrite, szObjectName, 0x7fffffff);
     }
 
-    if (nTraceFlags > 0) {
-      wsprintfA(pWrite, "(%u)", nTraceFlags);
+    if (linenumber > 0) {
+      wsprintfA(pWrite, "(%u)", linenumber);
       pWrite += SSTR::SStrLen(pWrite);
     }
 
-    wsprintfA(pWrite, " : error %u: ", (uint16_t)nErrorCode);
+    wsprintfA(pWrite, " : error %u: ", (uint16_t)errorcode);
     pWrite += SSTR::SStrLen(pWrite);
     SSTR::SStrCopy(pWrite, szErrorText, 0x7fffffff);
     OutputDebugStringA(szFullMessage);
@@ -689,7 +689,7 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
     wsprintfA(pWrite, (LPCSTR)GetString(2), szModuleFile);
     pWrite += SSTR::SStrLen(pWrite);
     if (szObjectName && *szObjectName) {
-      switch (nTraceFlags) {
+      switch (linenumber) {
         case -1:
           wsprintfA(pWrite, (LPCSTR)GetString(4), szObjectName);
           break;
@@ -703,21 +703,21 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
           wsprintfA(pWrite, (LPCSTR)GetString(11), szObjectName);
           break;
         default:
-          wsprintfA(pWrite, (LPCSTR)GetString(3), szObjectName, nTraceFlags);
+          wsprintfA(pWrite, (LPCSTR)GetString(3), szObjectName, linenumber);
           break;
       }
 
       pWrite += SSTR::SStrLen(pWrite);
     }
 
-    if (nErrorCode == 0x85100000) {
-      wsprintfA(pWrite, (LPCSTR)GetString(7), pCustomMsg ? pCustomMsg : "");
+    if (errorcode == 0x85100000) {
+      wsprintfA(pWrite, (LPCSTR)GetString(7), description ? description : "");
     } else {
-      wsprintfA(pWrite, (LPCSTR)GetString(8), pCustomMsg ? pCustomMsg : "");
+      wsprintfA(pWrite, (LPCSTR)GetString(8), description ? description : "");
     }
 
     pWrite += SSTR::SStrLen(pWrite);
-    if (nMessageFlags) {
+    if (recoverable) {
       SSTR::SStrCopy(pWrite, (char*)GetString(10), 0x7fffffff);
     } else {
       SSTR::SStrCopy(pWrite, (char*)GetString(9), 0x7fffffff);
@@ -725,11 +725,11 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
 
     if (pfnBlizzardErrorCallback) {
       char szSummary[MAX_PATH];
-      SSTR::SStrPrintf(szSummary, sizeof(szSummary), "%s %s:%i", szErrorText, szObjectName ? szObjectName : "", nTraceFlags);
-      (*pfnBlizzardErrorCallback)(szSummary, szFullMessage, nullptr, 0, nTraceFlags, false);
+      SSTR::SStrPrintf(szSummary, sizeof(szSummary), "%s %s:%i", szErrorText, szObjectName ? szObjectName : "", linenumber);
+      (*pfnBlizzardErrorCallback)(szSummary, szFullMessage, nullptr, 0, linenumber, false);
     }
 
-    UINT uMsgBoxFlags = (nMessageFlags ? MB_YESNOCANCEL : MB_OKCANCEL) | 0x52010;
+    UINT uMsgBoxFlags = (recoverable ? MB_YESNOCANCEL : MB_OKCANCEL) | 0x52010;
     int nResult = IDNO;
     StormSErrHandlerNode* pHandler = (StormSErrHandlerNode*)(s_handlerlist.head.pNext <= 0 ? 0 : s_handlerlist.head.pNext);
     for (;;) {
@@ -746,7 +746,7 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
         break;
       }
 
-      if (!pHandler->pfnHandler(nErrorCode, szErrorText, szObjectName, nTraceFlags, pCustomMsg ? pCustomMsg : (char*)"")) {
+      if (!pHandler->pfnHandler(errorcode, szErrorText, szObjectName, linenumber, description ? description : (char*)"")) {
         break;
       }
 
@@ -754,7 +754,7 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
     }
 
     InternalLeaveCriticalSection();
-    if (nMessageFlags && nResult == IDNO) {
+    if (recoverable && nResult == IDNO) {
       s_displaying = 0;
       return 1;
     }
@@ -767,7 +767,7 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
     {
       DWORD dwExitCode;
       if (!(GetVersion() & 0x80000000) || !GetExitCodeProcess(GetCurrentProcess(), &dwExitCode) || dwExitCode == STILL_ACTIVE) {
-        TerminateProcess(GetCurrentProcess(), nExitCode);
+        TerminateProcess(GetCurrentProcess(), exitcode);
       }
     }
 
@@ -778,12 +778,12 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
 // @was SSYSTEM_DisplayErrorDialogFormatted (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrDisplayErrorFmt, code vector 10015ed0 (TVector 100cbe74).
 // @oracle-basis Callee set is exactly {vsprintf-family, SErrDisplayError} in both builds and nothing else - the PPC body is 176 B calling ._vsnprintf then .SErrDisplayError, this one is 90 B calling _vsprintf then SErrDisplayError. __cdecl with varargs in both. It is the vararg wrapper of 0041caf0.
-void SErrDisplayErrorFmt(uint32_t nErrorCode, char * pStackTrace, int32_t nTraceFlags, int32_t nMessageFlags, UINT nExitCode, char * szFormat, ...) {
+void SErrDisplayErrorFmt(uint32_t errorcode, char * filename, int32_t linenumber, int32_t recoverable, UINT exitcode, char * format, ...) {
     va_list __va;
-    va_start(__va, szFormat);
+    va_start(__va, format);
     char szFormatted[1024];
-    vsprintf(szFormatted, szFormat, __va);
-    SErrDisplayError(nErrorCode, pStackTrace, nTraceFlags, szFormatted, nMessageFlags, nExitCode);
+    vsprintf(szFormatted, format, __va);
+    SErrDisplayError(errorcode, filename, linenumber, szFormatted, recoverable, exitcode);
 }
 
 // Reports a leaked resource. Formats "%s (%s)" from the description and the optional name, then either raises it through SErrDisplayError or, when the registry option is set, writes "Storm Error : handle never released -- %s" to the debugger.
@@ -791,7 +791,7 @@ void SErrDisplayErrorFmt(uint32_t nErrorCode, char * pStackTrace, int32_t nTrace
 // @oracle Storm 1.10b PPC export SErrReportNamedResourceLeak, code vector 100156d0 (TVector 100cbebc).
 // @oracle-basis Callee set identical to the oracle's and distinctive: SRegLoadValue (a registry read is unique to this function in the whole module, in both builds), SStrPrintf, SErrDisplayError, OutputDebugString. Arity 2 = 2. The literal "handle never released" confirms the operation independently of the oracle.
 // 1.14d mac: 00010bd1
-void __stdcall SErrReportNamedResourceLeak(char * szMessage, char * szText) {
+void __stdcall SErrReportNamedResourceLeak(char * handlename, char * resourcename) {
     // Static local variables (originally global data)
     static int gnDebugMemoryInitFlag; D2_STATIC_GUARD_BSS(gnDebugMemoryInitFlag, "Storm::Source::SErr::SErrReportNamedResourceLeak::gnDebugMemoryInitFlag");
     static uint32_t gbDebugMemoryInitialized; D2_STATIC_GUARD_BSS(gbDebugMemoryInitialized, "Storm::Source::SErr::SErrReportNamedResourceLeak::gbDebugMemoryInitialized");
@@ -803,10 +803,10 @@ void __stdcall SErrReportNamedResourceLeak(char * szMessage, char * szText) {
     }
     if (gnDebugMemoryInitFlag) {
       char szDebugOutput[200];
-      if (!szText || *szText == '\0') {
-        SSTR::SStrPrintf(szFormatted, sizeof(szFormatted), "%s", szMessage);
+      if (!resourcename || *resourcename == '\0') {
+        SSTR::SStrPrintf(szFormatted, sizeof(szFormatted), "%s", handlename);
       } else {
-        SSTR::SStrPrintf(szFormatted, sizeof(szFormatted), "%s (%s)", szMessage, szText);
+        SSTR::SStrPrintf(szFormatted, sizeof(szFormatted), "%s (%s)", handlename, resourcename);
       }
       if (!gnSSystemOption1) {
         SErrDisplayError(0x8510007f, szFormatted, -3, nullptr, 1, 1);
@@ -827,13 +827,13 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
 // @was SSYSTEM_UnregisterErrorCallback (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrUnregisterHandler, code vector 10015330 (TVector 100cbee4).
 // @oracle-basis Callee set {EnterCriticalSection, <free>, LeaveCriticalSection} with arity 1, operating on the same list SErrRegisterHandler 0041c900 builds. The oracle calls SMemFree directly; MSVC factored the unlink+free into SSystemListRemoveAndFree 0041ca10, which calls SMemFree - the same operation one level down. SSystemListRemoveAndFree has this function as its only caller.
-void __stdcall SErrUnregisterHandler(pfnSErrDisplayCallback nCallbackId) {
+void __stdcall SErrUnregisterHandler(pfnSErrDisplayCallback handler) {
     InternalEnterCriticalSection();
     // ITERATELIST: the macro's second loop variable iterate_delete marks the node to delete before the step.
     for (::HANDLER *piEntry = (::HANDLER*)STORMLIST_Head(&s_handlerlist), *iterate_delete = nullptr;
          (intptr_t)piEntry > 0;
          iterate_delete ? (piEntry = SSystemListRemoveAndFree(&s_handlerlist, &piEntry->m_link), iterate_delete = nullptr, piEntry) : piEntry = (::HANDLER*)piEntry->m_link.pNext) {
-      if (piEntry->pfnHandler == nCallbackId) {
+      if (piEntry->pfnHandler == handler) {
         iterate_delete = piEntry;
       }
     }
@@ -844,9 +844,9 @@ void __stdcall SErrUnregisterHandler(pfnSErrDisplayCallback nCallbackId) {
 // @was SSYSTEM_FatalAssert (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrDisplayAppFatal, code vector 100168d0 (TVector 100cbe64).
 // @oracle-basis Callee set matches seven for seven, in order, and is unique in both builds: EnterErrorCriticalSection, GetCurrentThreadId, memset, LeaveErrorCriticalSection, vsnprintf/vsprintf, SErrDisplayError, ExitProcess. No other function in either module combines GetCurrentThreadId with memset and a vararg format. The old name FatalAssert was descriptively close but this is the SErr export, not an assert macro.
-void __stdcall SErrDisplayAppFatal(char * szText, ...) {
+void __stdcall SErrDisplayAppFatal(char * format, ...) {
     va_list __va;
-    va_start(__va, szText);
+    va_start(__va, format);
     char szFormatted[1024];
     uint32_t* pContextCallback = nullptr;
     uint32_t nContextParam = 0;
@@ -858,7 +858,7 @@ void __stdcall SErrDisplayAppFatal(char * szText, ...) {
     }
 
     InternalLeaveCriticalSection();
-    vsprintf(szFormatted, szText, __va);
+    vsprintf(szFormatted, format, __va);
     SErrDisplayError(0x85100084, (char*)pContextCallback, nContextParam, szFormatted, 0, 1);
     /* UINT uExitCode for ExitProcess */ ExitProcess(1);
 }
@@ -866,9 +866,9 @@ void __stdcall SErrDisplayAppFatal(char * szText, ...) {
 // The unnamed form: forwards to SErrReportNamedResourceLeak 0041d010 with a NULL name.
 // @was SSYSTEM_DebugMemoryHandleError_Simple (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrReportResourceLeak, code vector 10015840 (TVector 100cbeb4).
-// @oracle-basis Instruction-for-instruction the same forwarder. The oracle body is li r4,0x0 ; bl 0x100156d0 (= SErrReportNamedResourceLeak) and nothing else; this one is DebugMemoryHandleError(szMessage, NULL). Same argument passed through in slot 1, same NULL in slot 2, same sole callee, one parameter against the target's two.
-void __stdcall SErrReportResourceLeak(char * szMessage) {
-    SErrReportNamedResourceLeak(szMessage, nullptr);
+// @oracle-basis Instruction-for-instruction the same forwarder. The oracle body is li r4,0x0 ; bl 0x100156d0 (= SErrReportNamedResourceLeak) and nothing else; this one is DebugMemoryHandleError(handlename, NULL). Same argument passed through in slot 1, same NULL in slot 2, same sole callee, one parameter against the target's two.
+void __stdcall SErrReportResourceLeak(char * handlename) {
+    SErrReportNamedResourceLeak(handlename, nullptr);
 }
 
 void StaticInitGStormErrorCallbackList() {

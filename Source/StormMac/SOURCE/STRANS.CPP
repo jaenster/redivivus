@@ -13,7 +13,7 @@
 #include "Source/StormMac/H/StormApi.h"
 
 // 1.14d mac: 00010bb3
-void SErrReportResourceLeak(const char* szMessage);
+void SErrReportResourceLeak(const char* handlename);
 
 // A transparency record: its link first, then the buffer it caches. The size of the record
 // is not known: the code that allocates it is not in this file's band.
@@ -218,15 +218,15 @@ int UTF8_IsValidString(char* szString) {
 // The Windows SSTR.cpp algorithm over a signed 16-bit input: the code unit is sign-extended
 // (movsx), so the surrogate pair test and the 4..6 byte forms fold away and a negative unit
 // becomes U+FFFD in two bytes.
-int Storm::Source::SSTR::SUniConvertUTF16to8(uint8_t* pbUTF8, int nOutMaxChars, uint16_t* pszUTF16Out, int nInBytes, int* pnCharsWritten, int* pnBytesRead) {
+int Storm::Source::SSTR::SUniConvertUTF16to8(uint8_t* dst, int dstMaxChars, uint16_t* src, int srcMaxChars, int* dstChars, int* srcChars) {
     int16_t* pInEnd;
-    if (nInBytes == 0x7fffffff) {
+    if (srcMaxChars == 0x7fffffff) {
         pInEnd = (int16_t*)-1;
     } else {
-        pInEnd = (int16_t*)pszUTF16Out + nInBytes;
+        pInEnd = (int16_t*)src + srcMaxChars;
     }
-    uint8_t* pOutCur = pbUTF8;
-    int16_t* pInCur = (int16_t*)pszUTF16Out;
+    uint8_t* pOutCur = dst;
+    int16_t* pInCur = (int16_t*)src;
     int nResult;
     while (pInCur < pInEnd) {
         uint32_t uCodepoint = *pInCur;
@@ -244,7 +244,7 @@ int Storm::Source::SSTR::SUniConvertUTF16to8(uint8_t* pbUTF8, int nOutMaxChars, 
         if (uCodepoint < 0x80) {
             nResult = 1;
             if (uCodepoint == 0) {
-                if (pOutCur < pbUTF8 + nOutMaxChars) {
+                if (pOutCur < dst + dstMaxChars) {
                     *pOutCur++ = 0;
                     nResult = 0;
                 }
@@ -265,7 +265,7 @@ int Storm::Source::SSTR::SUniConvertUTF16to8(uint8_t* pbUTF8, int nOutMaxChars, 
             nResult = 2;
         }
         uint8_t* pEnd = pOutCur + nResult;
-        if (pEnd > pbUTF8 + nOutMaxChars) {
+        if (pEnd > dst + dstMaxChars) {
             goto report_counts;
         }
         switch (nResult) {
@@ -292,11 +292,11 @@ int Storm::Source::SSTR::SUniConvertUTF16to8(uint8_t* pbUTF8, int nOutMaxChars, 
     }
     nResult = -1;
 report_counts:
-    if (pnBytesRead != NULL) {
-        *pnBytesRead = pInCur - (int16_t*)pszUTF16Out;
+    if (srcChars != NULL) {
+        *srcChars = pInCur - (int16_t*)src;
     }
-    if (pnCharsWritten != NULL) {
-        *pnCharsWritten = pOutCur - pbUTF8;
+    if (dstChars != NULL) {
+        *dstChars = pOutCur - dst;
     }
     return nResult;
 }

@@ -52,9 +52,9 @@ void __fastcall FreeBigNum(void * * pBigNum) {
     SBig::SBigDel((BigData*)*pBigNum);
 }
 
-static BOOL __stdcall HasMagic(uint32_t nTotalSize, int32_t nOffset, uint8_t * pBuffer, int * pnFoundOffset) {
+static BOOL __stdcall HasMagic(uint32_t nTotalSize, int32_t nOffset, uint8_t * data, int * pnFoundOffset) {
     *pnFoundOffset = nTotalSize - nOffset - 4;
-    if (nTotalSize >= nOffset + 4U && *(int*)(pBuffer + *pnFoundOffset) == 0x5349474e) {
+    if (nTotalSize >= nOffset + 4U && *(int*)(data + *pnFoundOffset) == 0x5349474e) {
       return 1;
     }
 
@@ -120,19 +120,19 @@ void __fastcall VerifyStreamProvideData(SSignatureData * pContext, uint8_t * pDa
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_SignData. Storm export (PPC vector 100cdff4 -> 100a3570). Basis: PPC reads r3..r10 = 8 args == 8 params here (no other SSignature function takes 8). Callee set: PPC {Sha1::Initialize, Sha1::Append, Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel} == 1.14d {HashData (= Init/Append/Finalize factored out), STORM_Memcpy, RsaKey::RsaKey, CryptRSAPrepare, CryptRSAProcess, RsaKey::~RsaKey}. Both search for the "SIGN" magic 0x5349474e in the buffer first.
 // [override: replace]
-int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * pModulusBytes, int32_t nKeySize, void * pPrivateExponent, uint32_t nPrivateExponentLen, void * pPublicExponent, uint32_t nPublicExponentLen) {
+int __fastcall SSignatureGenerate(uint8_t * data, uint32_t * size, void * modulus, int32_t modulusSize, void * privExponent, uint32_t privExponentSize, void * pubExponent, uint32_t pubExponentSize) {
     // Hand-supplied body. Ghidra address 0041d590.
     //
     // Same cause as VerifyStreamFinish: three _alloca regions
     // (__alloca_probe_16 @006869d0) make the stack spacebase untrackable, so the
     // outgoing-argument PUSHes and the CALL return-address pushes leak into the
     // body as stores to &stack0xffffffcc + <runtime>. Here Ghidra DOES track all
-    // three shifts correctly (-nKeySize, -2*nKeySize, -3*nKeySize), so the
+    // three shifts correctly (-modulusSize, -2*modulusSize, -3*modulusSize), so the
     // generated body is spatially right - it is only unspellable. The body below
     // therefore reproduces Ghidra's own relative layout, and nothing more is
     // claimed for it than that.
     //
-    // The three allocations, each nKeySize bytes:
+    // The three allocations, each modulusSize bytes:
     //
     //   0041d5c2  CALL __alloca_probe_16 ; 0041d5c7  MOV EDI,ESP  -> pHash
     //   0041d5e8  CALL __alloca_probe_16 ; 0041d5ed  MOV ESI,ESP  -> pSig1
@@ -151,41 +151,41 @@ int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * 
     BigData*  rsaPair2[2];   // RsaKey storage [EBP-0x20]
     int       nMarkerOffset;
 
-    uint8_t*  pDataBytes = (uint8_t*)pData;                      // 0041d5a6  MOV [EBP-0xc],ECX
-    uint32_t  nDataLen   = *pnDataLen;                           // 0041d5ad  MOV EDX,[EDX]
+    uint8_t*  pDataBytes = (uint8_t*)data;                      // 0041d5a6  MOV [EBP-0xc],ECX
+    uint32_t  nDataLen   = *size;                           // 0041d5ad  MOV EDX,[EDX]
 
     // HasMagic (0041d340) never writes EDX - it is a leaf that
-    // touches only EAX, ECX and [ESI] - so EDX still holds *pnDataLen at 0041d5bd.
+    // touches only EAX, ECX and [ESI] - so EDX still holds *size at 0041d5bd.
     // Ghidra's extra EDX output there is an artifact of not modelling that.
-    if (!HasMagic(nDataLen, nKeySize, pData, &nMarkerOffset)) // 0041d5b2-0041d5bb
+    if (!HasMagic(nDataLen, modulusSize, data, &nMarkerOffset)) // 0041d5b2-0041d5bb
       nMarkerOffset = (int)nDataLen;                             // 0041d5bd  MOV [EBP-0x8],EDX
 
-    uint8_t* pHash = (uint8_t*)__builtin_alloca(nKeySize);       // 0041d5c0-0041d5c7
-    SMem::SMemFill(pHash, nKeySize, 0xbb);              // 0041d5c9-0041d5d0
-    pHash[nKeySize - 1] = 0x0b;                                  // 0041d5dc
+    uint8_t* pHash = (uint8_t*)__builtin_alloca(modulusSize);       // 0041d5c0-0041d5c7
+    SMem::SMemFill(pHash, modulusSize, 0xbb);              // 0041d5c9-0041d5d0
+    pHash[modulusSize - 1] = 0x0b;                                  // 0041d5dc
     HashData((uint32_t)nMarkerOffset, pDataBytes, pHash); // 0041d5d5-0041d5e1
 
-    uint8_t* pSig1 = (uint8_t*)__builtin_alloca(nKeySize);       // 0041d5e6-0041d5ed
-    SMem::SMemCopy(pSig1, pHash, nKeySize);               // 0041d5ef-0041d5f2
+    uint8_t* pSig1 = (uint8_t*)__builtin_alloca(modulusSize);       // 0041d5e6-0041d5ed
+    SMem::SMemCopy(pSig1, pHash, modulusSize);               // 0041d5ef-0041d5f2
     new (rsaPair1) RsaKey;                                       // 0041d5f7 / 0041d5fa
-    CryptRSAPrepare(rsaPair1, pModulusBytes, nKeySize, pPrivateExponent, nPrivateExponentLen); // 0041d5ff-0041d60f
-    CryptRSAProcess(rsaPair1, pSig1, nKeySize);                 // 0041d614-0041d619
+    CryptRSAPrepare(rsaPair1, modulus, modulusSize, privExponent, privExponentSize); // 0041d5ff-0041d60f
+    CryptRSAProcess(rsaPair1, pSig1, modulusSize);                 // 0041d614-0041d619
 
-    uint8_t* pSig2 = (uint8_t*)__builtin_alloca(nKeySize);       // 0041d61e-0041d625
-    SMem::SMemCopy(pSig2, pSig1, nKeySize);               // 0041d627-0041d62d
+    uint8_t* pSig2 = (uint8_t*)__builtin_alloca(modulusSize);       // 0041d61e-0041d625
+    SMem::SMemCopy(pSig2, pSig1, modulusSize);               // 0041d627-0041d62d
     new (rsaPair2) RsaKey;                                       // 0041d632 / 0041d635
-    CryptRSAPrepare(rsaPair2, pModulusBytes, nKeySize, pPublicExponent, nPublicExponentLen); // 0041d63a-0041d64a
-    CryptRSAProcess(rsaPair2, pSig2, nKeySize);                 // 0041d64f-0041d657
+    CryptRSAPrepare(rsaPair2, modulus, modulusSize, pubExponent, pubExponentSize); // 0041d63a-0041d64a
+    CryptRSAProcess(rsaPair2, pSig2, modulusSize);                 // 0041d64f-0041d657
 
-    if (SMem::SMemCmp(pSig2, pHash, nKeySize)) {                // 0041d65c-0041d669
+    if (SMem::SMemCmp(pSig2, pHash, modulusSize)) {                // 0041d65c-0041d669
       ((RsaKey*)rsaPair2)->~RsaKey();                            // 0041d66b / 0041d66e
       ((RsaKey*)rsaPair1)->~RsaKey();                            // 0041d673 / 0041d676
       return 0;                                                  // 0041d67b  XOR EAX,EAX
     }
 
     *(uint32_t*)(pDataBytes + nMarkerOffset) = 0x5349474e;       // 0041d686  'SIGN'
-    SMem::SMemCopy(pDataBytes + nMarkerOffset + 4, pSig1, nKeySize); // 0041d685-0041d693
-    *pnDataLen = (uint32_t)(nMarkerOffset + nKeySize + 4);       // 0041d69b / 0041d69f
+    SMem::SMemCopy(pDataBytes + nMarkerOffset + 4, pSig1, modulusSize); // 0041d685-0041d693
+    *size = (uint32_t)(nMarkerOffset + modulusSize + 4);       // 0041d69b / 0041d69f
     ((RsaKey*)rsaPair2)->~RsaKey();                              // 0041d6a1 / 0041d6a4
     ((RsaKey*)rsaPair1)->~RsaKey();                              // 0041d6a9 / 0041d6ac
     return 1;                                                    // 0041d6b1  MOV EAX,0x1
@@ -259,13 +259,13 @@ int __fastcall VerifyStreamFinish(SSignatureData * pContext, void * pModulusByte
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_SignDataBlock. Storm export (PPC vector 100cdfe4 -> 100a3890). It is a VERIFY, not a sign. Basis: PPC body = inline Begin (operator new + SMemAlloc + Sha1::Initialize) then bl VerifyStreamProvideData then bl VerifyStreamFinish; this function = VerifyStreamBegin -> ...ProvideData -> ...Finish, the same three steps with MSVC keeping Begin out of line. PPC reads r3..r8 = 6 args == 6 params here.
-// Returns Finish's result in EAX (tail at 0041d7fe..0041d806 leaves it untouched): nonzero if the signature verifies. The nExponentLen stack slot is reused as the Begin context out-parameter.
-int __fastcall SSignatureVerify(uint8_t * pData, uint32_t nDataLen, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen) {
+// Returns Finish's result in EAX (tail at 0041d7fe..0041d806 leaves it untouched): nonzero if the signature verifies. The pubExponentSize stack slot is reused as the Begin context out-parameter.
+int __fastcall SSignatureVerify(uint8_t * data, uint32_t size, void * modulus, uint32_t modulusSize, void * pubExponent, uint32_t pubExponentSize) {
     SSignatureData* pSsigContext;
-    VerifyStreamBegin((SSignatureData**)&pSsigContext, nModulusLen, nExponentLen);
+    VerifyStreamBegin((SSignatureData**)&pSsigContext, modulusSize, pubExponentSize);
     SSignatureData* pSsigContext2 = pSsigContext;
-    VerifyStreamProvideData(pSsigContext, pData, nDataLen);
-    int bVerified = VerifyStreamFinish(pSsigContext2, pModulusBytes, pExponentBytes);
+    VerifyStreamProvideData(pSsigContext, data, size);
+    int bVerified = VerifyStreamFinish(pSsigContext2, modulus, pubExponent);
     return bVerified;
 }
 
@@ -276,7 +276,7 @@ namespace Storm::Source::SFile {
 // CRC-32 over a buffer, chained through a running value.
 // Name from the PowerPC 1.13c Storm traceback table (CrcBuffer @100a2330).
 // 1.14d mac: 00009830
-void __fastcall CrcBuffer(uint8_t * pbData, int32_t nLength, uint32_t * pdwCrc, uint8_t byFlags) {
+void __fastcall CrcBuffer(uint8_t * buffer, int32_t len, uint32_t * pcrc, uint8_t stage) {
     // Static local variables (originally global data)
     static uint32_t gdwSFileCompressionMethod[256] = {
     0x0,
@@ -538,27 +538,27 @@ void __fastcall CrcBuffer(uint8_t * pbData, int32_t nLength, uint32_t * pdwCrc, 
 }; D2_STATIC_GUARD(gdwSFileCompressionMethod, "Storm::Source::SFile::CrcBuffer::gdwSFileCompressionMethod");
 
     uint32_t dwCrc = 0;
-    if (pdwCrc) {
-      dwCrc = *pdwCrc;
+    if (pcrc) {
+      dwCrc = *pcrc;
     }
-    if (byFlags & 1) {
+    if (stage & 1) {
       dwCrc = -1;
     }
-    if (byFlags & 2) {
-      while (nLength) {
-        dwCrc = dwCrc >> 8 ^ gdwSFileCompressionMethod[(*pbData ^ dwCrc) & 0xff];
-        nLength--;
-        pbData++;
+    if (stage & 2) {
+      while (len) {
+        dwCrc = dwCrc >> 8 ^ gdwSFileCompressionMethod[(*buffer ^ dwCrc) & 0xff];
+        len--;
+        buffer++;
       }
     }
-    if (byFlags & 4) {
+    if (stage & 4) {
       dwCrc = ~dwCrc;
     }
-    if (!pdwCrc) {
+    if (!pcrc) {
       return;
     }
 
-    *pdwCrc = dwCrc;
+    *pcrc = dwCrc;
 }
 
 } // namespace Storm::Source::SFile

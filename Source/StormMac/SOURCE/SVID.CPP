@@ -11,12 +11,12 @@
 #include "Source/StormMac/H/StormApi.h"
 
 // 1.14d mac: 00010bb3
-void SErrReportResourceLeak(const char* szMessage);
+void SErrReportResourceLeak(const char* handlename);
 // 1.14d mac: 0000e610
 struct SCodeStream;
 int SCodeDelete(SCodeStream* pCodeStream);
 // 1.14d mac: 0001b087
-void SRgnDelete(int hRgn);
+void SRgnDelete(int handle);
 // 1.14d mac: 00029fec
 int FreeLibrary(int hModule);
 // 1.14d mac: 00029e4b

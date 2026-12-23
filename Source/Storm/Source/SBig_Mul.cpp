@@ -20,25 +20,25 @@ struct TSGrowableArray {
     T * pData;
     uint32_t nGrowStep;
 
-    uint32_t CalcChunkSize(uint32_t nValue);
+    uint32_t CalcChunkSize(uint32_t count);
 };
 
 template<class T>
-uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t nValue) {
-    if (nValue < 0x100 / sizeof(T)) {
-      while (nValue & nValue - 1) {
-        nValue &= nValue - 1;
+uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t count) {
+    if (count < 0x100 / sizeof(T)) {
+      while (count & count - 1) {
+        count &= count - 1;
       }
 
-      if (nValue < 1) {
+      if (count < 1) {
         return 1;
       }
     } else {
       nGrowStep = 0x100 / sizeof(T);
-      nValue = 0x100 / sizeof(T);
+      count = 0x100 / sizeof(T);
     }
 
-    return nValue;
+    return count;
 }
 
 // BigBuffer as Storm's container templates see it, with their inline members: the digit

@@ -173,13 +173,13 @@ uint32_t __fastcall NextPowerOf2(uint32_t nValue) {
 
 // @sourcefile .\SOURCE\SEVT.CPP
 // @blizzard CopyIdHashTable (SEVT.CPP)
-void __stdcall CopyIdHashTable(IDHASHTABLE * pDstTable, IDHASHTABLE * pSrcTable) {
-    pDstTable->size = pSrcTable->size;
-    pDstTable->used = pSrcTable->used;
-    pDstTable->data = (IDHASHENTRY**)SMem::SMemAlloc(pDstTable->size * sizeof(IDHASHENTRY*), ".\\SOURCE\\SEVT.CPP", 0x3e, 0);
-    for (uint32_t nBucket = 0; nBucket < pSrcTable->size; ++nBucket) {
-      IDHASHENTRY* pSrcHandler = pSrcTable->data[nBucket];
-      IDHASHENTRY** ppDstCursor = pDstTable->data + nBucket;
+void __stdcall CopyIdHashTable(IDHASHTABLE * dest, IDHASHTABLE * source) {
+    dest->size = source->size;
+    dest->used = source->used;
+    dest->data = (IDHASHENTRY**)SMem::SMemAlloc(dest->size * sizeof(IDHASHENTRY*), ".\\SOURCE\\SEVT.CPP", 0x3e, 0);
+    for (uint32_t nBucket = 0; nBucket < source->size; ++nBucket) {
+      IDHASHENTRY* pSrcHandler = source->data[nBucket];
+      IDHASHENTRY** ppDstCursor = dest->data + nBucket;
       while (pSrcHandler) {
         *ppDstCursor = (IDHASHENTRY*)SMem::SMemAlloc(sizeof(IDHASHENTRY), ".\\SOURCE\\SEVT.CPP", 0x45, 0);
         SMem::SMemCopy(*ppDstCursor, pSrcHandler, sizeof(IDHASHENTRY));
@@ -192,37 +192,37 @@ void __stdcall CopyIdHashTable(IDHASHTABLE * pDstTable, IDHASHTABLE * pSrcTable)
 
 // @sourcefile .\SOURCE\SEVT.CPP
 // @blizzard DeleteIdHashTable (SEVT.CPP)
-static void DeleteIdHashTable(IDHASHTABLE * pTable) {
+static void DeleteIdHashTable(IDHASHTABLE * idhashtable) {
     IDHASHENTRY** pBuckets;
     uint32_t nBucket = 0;
-    if (pTable->size > 0) {
+    if (idhashtable->size > 0) {
       IDHASHENTRY* pObject;
-      pBuckets = pTable->data;
+      pBuckets = idhashtable->data;
       do {
         pObject = pBuckets[nBucket];
         while (pObject) {
           pBuckets[nBucket] = pObject->next;
           SMem::SMemFree(pObject, "delete", -1, 0);
-          pBuckets = pTable->data;
+          pBuckets = idhashtable->data;
           pObject = pBuckets[nBucket];
         }
 
         nBucket++;
-      } while (nBucket < pTable->size);
+      } while (nBucket < idhashtable->size);
     }
 
-    SMem::SMemFree(pTable->data, ".\\SOURCE\\SEVT.CPP", 0x58, 0);
-    SMem::SMemFree(pTable, "delete", -1, 0);
+    SMem::SMemFree(idhashtable->data, ".\\SOURCE\\SEVT.CPP", 0x58, 0);
+    SMem::SMemFree(idhashtable, "delete", -1, 0);
 }
 
 // @blizzard FindTypeHashEntry (SEVT.CPP)
-static TYPEHASHENTRY * FindTypeHashEntry(uint32_t nEventId, uintptr_t nSubId) {
+static TYPEHASHENTRY * FindTypeHashEntry(uint32_t type, uintptr_t subtype) {
     if (!(s_typehashtable && s_typehashtablesize)) {
       return nullptr;
     }
 
-    TYPEHASHENTRY* pEntry = s_typehashtable[(nEventId ^ nSubId) & (s_typehashtablesize - 1)];
-    while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
+    TYPEHASHENTRY* pEntry = s_typehashtable[(type ^ subtype) & (s_typehashtablesize - 1)];
+    while (pEntry && (pEntry->type != type || pEntry->subtype != subtype)) {
       pEntry = pEntry->next;
     }
     return pEntry;
@@ -265,7 +265,7 @@ BOOL SEvtDestroy() {
 // @rename-basis Behaviour. It is the push half of a per-event handler-table stack: allocate, copy, chain the previous table, install. SEvtPopState 004269c0 is the exact inverse and is the only other user of that [3] predecessor link. The PPC SEvt module has exactly these two state functions and no other save/restore pair.
 // @former-name SEVT_SnapshotEventHandlers
 // @sourcefile .\SOURCE\SEVT.CPP
-BOOL __stdcall SEvtPushState(uint32_t nEventId, uintptr_t nSubId) {
+BOOL __stdcall SEvtPushState(uint32_t type, uintptr_t subtype) {
     BOOL bSuccess = FALSE;
     EnterCriticalSection(&s_critsect);
     do {
@@ -273,8 +273,8 @@ BOOL __stdcall SEvtPushState(uint32_t nEventId, uintptr_t nSubId) {
       if (!(s_typehashtable && s_typehashtablesize)) {
         pTypeEntry = nullptr;
       } else {
-        TYPEHASHENTRY* pEntry = s_typehashtable[(nEventId ^ nSubId) & (s_typehashtablesize - 1)];
-        while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
+        TYPEHASHENTRY* pEntry = s_typehashtable[(type ^ subtype) & (s_typehashtablesize - 1)];
+        while (pEntry && (pEntry->type != type || pEntry->subtype != subtype)) {
           pEntry = pEntry->next;
         }
         pTypeEntry = pEntry;
@@ -304,18 +304,18 @@ static inline uint32_t SEVT_ComputeNewTableSize(uint32_t nCurrent) {
     return nNewSize;
 }
 
-// Registers an event handler: allocates a handler node keyed by dwKey and links it into the handler table for (dwEventId, dwSubId); pfnHandler must be non-NULL and dwReserved zero. SEvtDispatch matches its key argument against the stored key.
+// Registers an event handler: allocates a handler node keyed by id and links it into the handler table for (type, subtype); handler must be non-NULL and flags zero. SEvtDispatch matches its key argument against the stored key.
 // Storm export SEvtRegisterHandler (export name list and Mac PPC 1.10b traceback).
-int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKey, int dwReserved, pfnSEvtHandler pfnHandler) {
+int __stdcall SEvtRegisterHandler(uint32_t type, uintptr_t subtype, uint32_t id, int flags, pfnSEvtHandler handler) {
     // codegen-chosen: the check mask kept live to the return, seeded from the handler through a 64-bit test
-    int nValid = (int64_t)(uintptr_t)pfnHandler ? -1 : 0;
-    nValid &= !dwReserved ? -1 : 0;
+    int nValid = (int64_t)(uintptr_t)handler ? -1 : 0;
+    nValid &= !flags ? -1 : 0;
     if (!nValid) {
       SErr::SErrSetLastError(0x57);
       return 0;
     }
     EnterCriticalSection(&s_critsect);
-    TYPEHASHENTRY* pEvent = FindTypeHashEntry(dwEventId, dwSubId);
+    TYPEHASHENTRY* pEvent = FindTypeHashEntry(type, subtype);
     if (!pEvent) {
       // Grow the type hash table when it is half full.
       if (s_typehashtableused >= s_typehashtablesize >> 1) {
@@ -340,10 +340,10 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
         s_typehashtablesize = nNewSize;
       }
 
-      uint32_t nSlot = (dwEventId ^ dwSubId) & (s_typehashtablesize - 1);
+      uint32_t nSlot = (type ^ subtype) & (s_typehashtablesize - 1);
       pEvent = (TYPEHASHENTRY*)SMem::SMemAlloc(sizeof(TYPEHASHENTRY), ".\\SOURCE\\SEVT.CPP", 0x15d, 8);
-      pEvent->type = dwEventId;
-      pEvent->subtype = dwSubId;
+      pEvent->type = type;
+      pEvent->subtype = subtype;
       pEvent->idhashtable = (IDHASHTABLE*)SMem::SMemAlloc(sizeof(IDHASHTABLE), ".\\SOURCE\\SEVT.CPP", 0x160, 8);
       ++s_typehashtableused;
       pEvent->next = s_typehashtable[nSlot];
@@ -383,11 +383,11 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
       pEvent->idhashtable->size = nNewSize;
     }
 
-    uint32_t nSlot = (pEvent->idhashtable->size - 1) & dwKey;
+    uint32_t nSlot = (pEvent->idhashtable->size - 1) & id;
     IDHASHENTRY* pNode = (IDHASHENTRY*)SMem::SMemAlloc(sizeof(IDHASHENTRY), ".\\SOURCE\\SEVT.CPP", 0x18d, 8);
-    pNode->id = dwKey;
+    pNode->id = id;
     pNode->sequence = ++pEvent->sequence;
-    pNode->handler = pfnHandler;
+    pNode->handler = handler;
     pNode->next = pEvent->idhashtable->data[nSlot];
     pEvent->idhashtable->data[nSlot] = pNode;
     ++pEvent->idhashtable->used;
@@ -399,10 +399,10 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
 // Removes one registered handler from an event type.
 // @oracle SEvtUnregisterHandler
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtUnregisterHandler @10017460 in Mac PPC 1.10b Storm
-// @rename-basis Behaviour plus argument count, both confirmed against the PPC. Four arguments here, and .SEvtUnregisterHandler reads exactly r3..r6. It finds the (eventId, subId) event, indexes its HANDLER table by dwKey and unlinks the handler nodes whose node[0] equals dwKey and whose node[2] - the callback stored by SEvtRegisterHandler - equals pfnHandler, decrementing the per-event handler count at pEvent[3]+8. The event record itself survives. SEvtUnregisterType 00426810 takes only two arguments (and .SEvtUnregisterType reads only r3, r4), frees every handler table and deletes the event record.
+// @rename-basis Behaviour plus argument count, both confirmed against the PPC. Four arguments here, and .SEvtUnregisterHandler reads exactly r3..r6. It finds the (eventId, subId) event, indexes its HANDLER table by id and unlinks the handler nodes whose node[0] equals id and whose node[2] - the callback stored by SEvtRegisterHandler - equals handler, decrementing the per-event handler count at pEvent[3]+8. The event record itself survives. SEvtUnregisterType 00426810 takes only two arguments (and .SEvtUnregisterType reads only r3, r4), frees every handler table and deletes the event record.
 // @former-name SEVT_RemoveEventCallback (invented)
-// @note Ghidra types node[0]/node[2]/node[3] through a bogus FILE* (_ptr/_base/_flag); the record is {key, priority, pfnHandler, next}.
-BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32_t dwKey, pfnSEvtHandler pfnHandler) {
+// @note Ghidra types node[0]/node[2]/node[3] through a bogus FILE* (_ptr/_base/_flag); the record is {key, priority, handler, next}.
+BOOL __stdcall SEvtUnregisterHandler(uint32_t type, uintptr_t subtype, uint32_t id, pfnSEvtHandler handler) {
     BOOL bSuccess = FALSE;
     EnterCriticalSection(&s_critsect);
     do {
@@ -410,8 +410,8 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
       if (!(s_typehashtable && s_typehashtablesize)) {
         pTypeEntry = nullptr;
       } else {
-        TYPEHASHENTRY* pEntry = s_typehashtable[(nEventId ^ nSubId) & (s_typehashtablesize - 1)];
-        while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
+        TYPEHASHENTRY* pEntry = s_typehashtable[(type ^ subtype) & (s_typehashtablesize - 1)];
+        while (pEntry && (pEntry->type != type || pEntry->subtype != subtype)) {
           pEntry = pEntry->next;
         }
         pTypeEntry = pEntry;
@@ -423,9 +423,9 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
       if (!(pTypeEntry->idhashtable->data && pTypeEntry->idhashtable->size)) {
         break;
       }
-      IDHASHENTRY** ppNext = pTypeEntry->idhashtable->data + (dwKey & (pTypeEntry->idhashtable->size - 1));
+      IDHASHENTRY** ppNext = pTypeEntry->idhashtable->data + (id & (pTypeEntry->idhashtable->size - 1));
       while (*ppNext) {
-        if ((*ppNext)->id == dwKey && (!pfnHandler || (*ppNext)->handler == pfnHandler)) {
+        if ((*ppNext)->id == id && (!handler || (*ppNext)->handler == handler)) {
           IDHASHENTRY* pCur = *ppNext;
           *ppNext = pCur->next;
           SMem::OperatorDeleteShim(pCur);
@@ -446,7 +446,7 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtUnregisterType @10017290 in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus argument count, both confirmed against the PPC. Two arguments here, and .SEvtUnregisterType reads only r3 and r4 and then computes "xor r28, r26, r27" - the same eventId ^ subId bucket hash this function uses. With two arguments it cannot name a handler. It walks the event's whole stack of handler tables freeing each with SEVT_FreeEventHandlerTable, then unlinks and frees the event record from its hash bucket and decrements s_typehashtableused. Removing the (eventId, subId) entry itself is what "type" means here.
 // @former-name SEVT_UnregisterEvent (invented)
-BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
+BOOL __stdcall SEvtUnregisterType(uint32_t type, uintptr_t subtype) {
     BOOL bSuccess = FALSE;
     EnterCriticalSection(&s_critsect);
     do {
@@ -454,8 +454,8 @@ BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
       if (!(s_typehashtable && s_typehashtablesize)) {
         pTypeEntry = nullptr;
       } else {
-        TYPEHASHENTRY* pEntry = s_typehashtable[(nEventId ^ nSubId) & (s_typehashtablesize - 1)];
-        while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
+        TYPEHASHENTRY* pEntry = s_typehashtable[(type ^ subtype) & (s_typehashtablesize - 1)];
+        while (pEntry && (pEntry->type != type || pEntry->subtype != subtype)) {
           pEntry = pEntry->next;
         }
         pTypeEntry = pEntry;
@@ -470,7 +470,7 @@ BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
         DeleteIdHashTable(pCurTable);
       }
 
-      TYPEHASHENTRY** ppNext = s_typehashtable + ((nEventId ^ nSubId) & (s_typehashtablesize - 1));
+      TYPEHASHENTRY** ppNext = s_typehashtable + ((type ^ subtype) & (s_typehashtablesize - 1));
       while (*ppNext) {
         if (*ppNext == pTypeEntry) {
           TYPEHASHENTRY* pCur = *ppNext;
@@ -540,7 +540,7 @@ void __fastcall InitTerminator(StormLinkedListStrc * pList) {
 // @oracle-source PEF traceback-table function name .SEvtPopState @10017bd0 in Mac PPC 1.10b Storm. Internal (not in the 337-name export table), but a first-party compiler-emitted symbol.
 // @rename-basis Behaviour. The exact inverse of SEvtPushState 00426370: it consumes the [3] predecessor link that only PushState writes. Two arguments (eventId, subId), so it names no handler. Not SEvtUnregisterType - it delegates to it in the no-predecessor case, so it cannot be it.
 // @former-name SEVT_UndoLastRegistration
-BOOL __stdcall SEvtPopState(uint32_t nEventId, uintptr_t nSubId) {
+BOOL __stdcall SEvtPopState(uint32_t type, uintptr_t subtype) {
     BOOL bSuccess = FALSE;
     EnterCriticalSection(&s_critsect);
     do {
@@ -548,8 +548,8 @@ BOOL __stdcall SEvtPopState(uint32_t nEventId, uintptr_t nSubId) {
       if (!(s_typehashtable && s_typehashtablesize)) {
         pTypeEntry = nullptr;
       } else {
-        TYPEHASHENTRY* pEntry = s_typehashtable[(nEventId ^ nSubId) & (s_typehashtablesize - 1)];
-        while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
+        TYPEHASHENTRY* pEntry = s_typehashtable[(type ^ subtype) & (s_typehashtablesize - 1)];
+        while (pEntry && (pEntry->type != type || pEntry->subtype != subtype)) {
           pEntry = pEntry->next;
         }
         pTypeEntry = pEntry;
@@ -559,7 +559,7 @@ BOOL __stdcall SEvtPopState(uint32_t nEventId, uintptr_t nSubId) {
       }
 
       if (!pTypeEntry->idhashtable->next) {
-        bSuccess = SEvtUnregisterType(nEventId, nSubId);
+        bSuccess = SEvtUnregisterType(type, subtype);
         break;
       }
 
@@ -840,7 +840,7 @@ int * __thiscall LinkedListUnlinkAndFree(StormLinkStrc * pNode, uint8_t bFreeMem
 // @former-name INPUT_AllocAndEnqueueCommand (invented, and in the wrong module - it has nothing to do with input)
 // @namespace-fix moved Global -> Storm::Source::SEVT
 // @todo the list head it writes is still labelled gnUnnamedMessageBoxType; it is the SEvt break-command list head at 007088e8.
-int __stdcall SEvtBreakHandlerChain(void * pUnderMouse) {
+int __stdcall SEvtBreakHandlerChain(void * data) {
     StormBreakCmdStrc* pNewNode;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&s_critsect);
     StormBreakCmdStrc* pNode = (StormBreakCmdStrc*)SMem::SMemAlloc(sizeof(StormBreakCmdStrc), gszTypeNameBREAKCMD, -2, 8);
@@ -867,7 +867,7 @@ int __stdcall SEvtBreakHandlerChain(void * pUnderMouse) {
     pNode->link.pNext = pNode->link.pPrevLink->pNext;
     pNode->link.pPrevLink->pNext = (intptr_t)pNewNode;
     s_breakcmdlist.head.pPrevLink = &pNode->link;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pNewNode->pData = pUnderMouse;
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pNewNode->pData = data;
     LeaveCriticalSection(&s_critsect);
     return 1;
 }
@@ -924,12 +924,12 @@ static D2_FORCEINLINE BREAKCMD* SEVT_DeleteBreakCmdInline(BREAKCMD* pBreakCmd) {
     return pNext;
 }
 
-// Dispatches an event: looks the (eventId, subId) pair up in the hash table and invokes every handler whose key matches dwKey, walking the chain in descending registration-counter (priority) order. Locks SEvt's critical section and drains the break-command queue that SEvtBreakHandlerChain 00426e80 feeds.
+// Dispatches an event: looks the (eventId, subId) pair up in the hash table and invokes every handler whose key matches id, walking the chain in descending registration-counter (priority) order. Locks SEvt's critical section and drains the break-command queue that SEvtBreakHandlerChain 00426e80 feeds.
 // @oracle SEvtDispatch
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtDispatch @10017d50 in Mac PPC 1.10b Storm
-// @rename-basis Behaviour. The only function in SEVT that invokes registered handler callbacks: SEVT_LookupEvent(dwEventId, dwSubId), then walks the event's handler table selecting nodes whose node[0] equals dwKey with a strictly decreasing node[1] priority, calling node[2] with pData as its single argument, and returning whether any handler ran. Nothing in the body is Windows-message specific - the old name's uMsg is the handler key that SEvtRegisterHandler stores at node[0], and the callback receives only pData.
+// @rename-basis Behaviour. The only function in SEVT that invokes registered handler callbacks: SEVT_LookupEvent(type, subtype), then walks the event's handler table selecting nodes whose node[0] equals id with a strictly decreasing node[1] priority, calling node[2] with data as its single argument, and returning whether any handler ran. Nothing in the body is Windows-message specific - the old name's uMsg is the handler key that SEvtRegisterHandler stores at node[0], and the callback receives only data.
 // @former-name SEVT_DispatchWindowMessage (invented. Its caller WND_DispatchWindowMessage 00420b00 is the Windows-message layer; this is not.)
-BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKey, void * pData) {
+BOOL __stdcall SEvtDispatch(uint32_t type, uintptr_t subtype, uint32_t id, void * data) {
     // Static local variables (originally global data)
     static LONG nDispatchesInProgress; D2_STATIC_GUARD_BSS(nDispatchesInProgress, "Storm::Source::SEVT::SEvtDispatch::nDispatchesInProgress");
 
@@ -952,7 +952,7 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
         int nDelete = 0;
         pBreakCmd = (BREAKCMD*)SEVT_BreakCmdHead();
         while ((intptr_t)pBreakCmd > 0) {
-          if (pBreakCmd->pData == pData) {
+          if (pBreakCmd->pData == data) {
             bBreak = 1;
             nDelete = -12;
           }
@@ -971,10 +971,10 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
       }
       if (!pHandlerNode || s_modified) {
         pHandlerNode = 0;
-        pEventEntry = FindTypeHashEntry(dwEventId, dwSubId);
+        pEventEntry = FindTypeHashEntry(type, subtype);
         if (pEventEntry && pEventEntry->idhashtable->data && pEventEntry->idhashtable->size) {
-          for (pHandlerNode = pEventEntry->idhashtable->data[(pEventEntry->idhashtable->size - 1) & dwKey]; pHandlerNode; pHandlerNode = pHandlerNode->next) {
-            if (pHandlerNode->id == dwKey && pHandlerNode->sequence < uLastPriority) {
+          for (pHandlerNode = pEventEntry->idhashtable->data[(pEventEntry->idhashtable->size - 1) & id]; pHandlerNode; pHandlerNode = pHandlerNode->next) {
+            if (pHandlerNode->id == id && pHandlerNode->sequence < uLastPriority) {
               break;
             }
           }
@@ -994,13 +994,13 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
           if (!pHandlerNode) {
             break;
           }
-        } while (pHandlerNode->id != dwKey);
+        } while (pHandlerNode->id != id);
       }
 
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&s_critsect);
       if (pfnHandler) {
         bResult = 1;
-        (*pfnHandler)(pData);
+        (*pfnHandler)(data);
       }
     } while (pHandlerNode);
 
@@ -1012,7 +1012,7 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
       for (nNode = (BREAKCMD*)STORMLIST_Head(&s_breakcmdlist), iterate_delete = nullptr;
            (intptr_t)nNode > 0;
            iterate_delete ? (nNode = LinkedListUnlinkFreeAndGetCount(&s_breakcmdlist, &nNode->m_link), iterate_delete = nullptr, nNode) : nNode = (BREAKCMD*)LinkedListGetValueAtIndex(&s_breakcmdlist, &nNode->m_link)) {
-        if (nNode->pData == pData) {
+        if (nNode->pData == data) {
           iterate_delete = nNode;
         }
       }

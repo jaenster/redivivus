@@ -27,9 +27,9 @@ namespace Storm::Source::SSTR {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CutStringBeginingTillFoundString
 #if !defined(_WIN32) && D2_MAC_CARBON
-char * __stdcall SStrChr(const char * szText, char cTarget);
+char * __stdcall SStrChr(const char * string, char ch);
 #else
-char * __stdcall SStrChr(char * szText, char cTarget);
+char * __stdcall SStrChr(char * string, char ch);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrChrR(const char *, char)
@@ -39,9 +39,9 @@ char * __stdcall SStrChr(char * szText, char cTarget);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_FindLastChar
 #if !defined(_WIN32) && D2_MAC_CARBON
-char * __stdcall SStrChrR(const char * szText, char cTarget);
+char * __stdcall SStrChrR(const char * string, char ch);
 #else
-char * __stdcall SStrChrR(char * szText, char cTarget);
+char * __stdcall SStrChrR(char * string, char ch);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrCmp(const char *, const char *, unsigned long)
@@ -50,9 +50,9 @@ char * __stdcall SStrChrR(char * szText, char cTarget);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CompareTwoStringCaseSensitive
 #if !defined(_WIN32) && D2_MAC_CARBON
-int32_t __stdcall SStrCmp(const char * str_1, const char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmp(const char * string1, const char * string2, uint32_t maxchars);
 #else
-int32_t __stdcall SStrCmp(char * str_1, char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmp(char * string1, char * string2, uint32_t maxchars);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrCmpI(const char *, const char *, unsigned long)
@@ -60,9 +60,9 @@ int32_t __stdcall SStrCmp(char * str_1, char * str_2, uint32_t nMaxCount);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CompareTwoStringNoCaseSensitive
 #if !defined(_WIN32) && D2_MAC_CARBON
-int32_t __stdcall SStrCmpI(const char * str_1, const char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmpI(const char * string1, const char * string2, uint32_t maxchars);
 #else
-int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmpI(char * string1, char * string2, uint32_t maxchars);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrCopy(char *, const char *, unsigned long)
@@ -72,9 +72,9 @@ int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CopyStringWithSetLength
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SStrCopy(char * szBufferOutput, const char * szBufferInput, int32_t nBufferOutputLength);
+uint32_t __stdcall SStrCopy(char * dest, const char * source, int32_t destsize);
 #else
-uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t nBufferOutputLength);
+uint32_t __stdcall SStrCopy(char * dest, char * source, int32_t destsize);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrLen(const char *)
@@ -82,9 +82,9 @@ uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed GetStringLength
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SStrLen(const char * szText);
+uint32_t __stdcall SStrLen(const char * string);
 #else
-uint32_t __stdcall SStrLen(char * szText);
+uint32_t __stdcall SStrLen(char * string);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrPack(char *, const char *, unsigned long)
@@ -94,9 +94,9 @@ uint32_t __stdcall SStrLen(char * szText);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_AppendStringOptimized
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SStrPack(LPSTR szText, const char * szSource, uint32_t nBufferLength);
+uint32_t __stdcall SStrPack(LPSTR dest, const char * source, uint32_t destsize);
 #else
-uint32_t __stdcall SStrPack(LPSTR szText, char * szSource, uint32_t nBufferLength);
+uint32_t __stdcall SStrPack(LPSTR dest, char * source, uint32_t destsize);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrPrintf(char *, unsigned long, const char *, ...)
@@ -106,9 +106,9 @@ uint32_t __stdcall SStrPack(LPSTR szText, char * szSource, uint32_t nBufferLengt
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_printfToPointer
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t SStrPrintf(char * szOutput, uint32_t nSize, const char * Format, ...);
+uint32_t SStrPrintf(char * dest, uint32_t maxchars, const char * format, ...);
 #else
-uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...);
+uint32_t SStrPrintf(char * dest, uint32_t maxchars, char * format, ...);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrVPrintf(char *, unsigned long, const char *, char *)
@@ -117,9 +117,9 @@ uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_Vsnprintf
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, const char * szFormatString, va_list vaArgs);
+uint32_t SStrVPrintf(char * dest, uint32_t maxchars, const char * format, va_list arglist);
 #else
-uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_list vaArgs);
+uint32_t SStrVPrintf(char * dest, uint32_t maxchars, char * format, va_list arglist);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrTokenize(const char **, char *, unsigned long, const char *, int *)
@@ -130,12 +130,12 @@ uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_ExtractQuotedToken
 #if !defined(_WIN32) && D2_MAC_CARBON
-void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMaxLen, const char * szDelimiters, uint32_t * pbWasQuoted);
+void __stdcall SStrTokenize(char * * string, char * buffer, uint32_t bufferchars, const char * whitespace, uint32_t * quoted);
 #else
-void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMaxLen, char * szDelimiters, uint32_t * pbWasQuoted);
+void __stdcall SStrTokenize(char * * string, char * buffer, uint32_t bufferchars, char * whitespace, uint32_t * quoted);
 #endif
 // @blizzard SStrHash (SSTR.CPP)
-uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSeed);
+uint32_t __stdcall SStrHash(char * string, uint8_t flags, uint32_t seed);
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrHashHT(const char *)
 // @oracle-basis One parameter, and the only one-argument hash in the module (SStrHash takes three, SStrHash64 four).
@@ -144,15 +144,15 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
 // Then it defers to the module's Jenkins hash with seed 0.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_HashStringCaseInsensitive
-int __stdcall SStrHashHT(uint8_t * pszText);
+int __stdcall SStrHashHT(uint8_t * string);
 // @renamed-from thunk___strupr (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SStrUpper__FPc -> 10047a10 is a 28-byte thunk whose only bl is ._strupr: no NULL guard, no SErrSetLastError, none of SSTR's house style. 1.14d 004141e0 is the same 19-byte bare thunk to __strupr. The shape that made passes 2 and 3 withhold is the shape the real export has.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SStrUpper(char * szText);
+void __stdcall SStrUpper(char * string);
 // @renamed-from thunk___strlwr (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SStrLower__FPc -> 100479c0 is a 28-byte thunk whose only bl is ._strlwr. 1.14d 00414200 is the same 19-byte bare thunk to __strlwr.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SStrLower(char * szText);
+void __stdcall SStrLower(char * string);
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrDup(const char *)
 // @oracle-basis One parameter. NULL guard, SStrLen, SMemAlloc(len+1, ".\\SOURCE\\SSTR.CPP", 0x1f2, 0), memcpy, return
@@ -164,7 +164,7 @@ char * __stdcall SStrDup(const char * szText);
 #else
 char * __stdcall SStrDup(char * szText);
 #endif
-int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead);
+int __stdcall SUniConvertUTF16to8(uint8_t * dst, int dstMaxChars, uint16_t * src, int srcMaxChars, int * dstChars, int * srcChars);
 // The source length and consumption count UTF-8 bytes. Output capacity and written length count WCHAR units. Success writes and counts the terminating NUL and leaves the source cursor at it. Returns zero after writing NUL, one when the output lacks room, or a negative value for an input failure.
 int __stdcall Utf8ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * pbUTF8In, int nInBytes, int * pnCodeUnitsWritten, int * pnBytesRead);
 int __stdcall TransTblLatin1ToUnicode(uint16_t * dest, uint8_t * src, int count);
@@ -177,17 +177,17 @@ char * __stdcall FindChar(char * szText, char cTarget, int32_t bFromEnd);
 // Signed conversion. Its neighbour has no sign handling at all and is SStrToUnsigned.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_AtoiSigned
-int32_t __stdcall SStrToInt(char * szText);
+int32_t __stdcall SStrToInt(char * string);
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrToUnsigned(const char *)
 // @oracle-basis One parameter. Identical digit loop to SStrToInt with the sign handling absent, so it cannot produce
 // a negative result. Unsigned conversion.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_AtoiUnsigned
-uint32_t __stdcall SStrToUnsigned(char * szText);
-// Storm 64-bit string hash: hash = (table[c>>4]-table[c&15]) ^ (seed2+hash); seed2 = seed2*33 + c + hash + 3, per char (upper-cased and '/'->'\\' unless bCaseSensitive); qwSeed 0 means 0x7fed7fed7fed7fed; a 0 result becomes 1.
+uint32_t __stdcall SStrToUnsigned(char * string);
+// Storm 64-bit string hash: hash = (table[c>>4]-table[c&15]) ^ (seed2+hash); seed2 = seed2*33 + c + hash + 3, per char (upper-cased and '/'->'\\' unless flags); seed 0 means 0x7fed7fed7fed7fed; a 0 result becomes 1.
 // Provenance: 1.14d asm 00413dc0-00413f2c (SUB/SBB [c*8+0x6cee70]/[+0x6cee74], __allmul by 0x21, RET 0x10).
-ULONGLONG __stdcall SStrHash64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGLONG qwSeed);
+ULONGLONG __stdcall SStrHash64(uint8_t * string, uint8_t flags, ULONGLONG seed);
 // Bob Jenkins hash over a byte buffer.
 // Name from the PowerPC 1.13c Storm traceback table (bjhash @10047b40).
 uint32_t __fastcall Bjhash(uint8_t * pData, uint32_t nLength, uint32_t nInitVal);
@@ -214,7 +214,7 @@ void __stdcall SStrInitialize();
 // total.
 // @caveat PPC SStrToInt64 @10048440 is a 36-byte delegation to an MSL routine whereas 1.14d hand-rolls
 // the parse; the implementations diverge even though the contract does not.
-int64_t __stdcall SStrToInt64(char * pStr);
+int64_t __stdcall SStrToInt64(char * string);
 // Converts a decimal string to a double. Handles a negative sign, overflow via double
 // accumulation, and the decimal point via the locale table.
 // @retype float@EAX -> double@ST0, 2026-08-28, from the disassembly - NOT from the comment and NOT
@@ -229,7 +229,7 @@ int64_t __stdcall SStrToInt64(char * pStr);
 // @oracle Real Storm export name. The PEF loader export table of 1.10b Storm_ppc32 holds 936 exports
 // (923 tvect + 13 data) and the build carries 1999 traceback names. An earlier note here cited a
 // "337-name TVector export table" and 1228 names; both were wrong.
-double __stdcall SStrToDouble(char * pStr);
+double __stdcall SStrToDouble(char * string);
 // Converts a decimal string to a float.
 // @retype storage only: float@EAX -> float@ST0, 2026-08-28. The TYPE was already correct and was NOT
 // changed; only the return STORAGE was wrong.
@@ -237,11 +237,11 @@ double __stdcall SStrToDouble(char * pStr);
 // leaving the narrowed result in ST(0), and the NULL path at 0041470f is FLDZ; RET 4. An x87 result is
 // returned in ST(0), never in EAX. That explicit 4-byte round-trip is also the evidence that its twin
 // SStrToDouble @004144c0, which has no such narrowing, returns a double.
-float __stdcall SStrToFloat(char * pStr);
+float __stdcall SStrToFloat(char * string);
 int __stdcall Utf16CalcUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCharsRead);
 int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRead);
 uint32_t __stdcall Utf8DecodeNextChar(uint8_t * pbText, int * pnBytesRead);
-void __stdcall SUniSPutUTF8(uint32_t uCodepoint, uint8_t * pbOut);
+void __stdcall SUniSPutUTF8(uint32_t c, uint8_t * strptr);
 // ECX is not an argument: neither this body nor Utf8AdvanceToCharBoundary reads it.
 int __stdcall Utf8StepBackOneChar(uint8_t * str_base, int position);
 // ECX is not an argument: neither this body nor Utf8AdvanceToCharBoundary reads it.

@@ -706,7 +706,7 @@ struct z_stream {
 // Functions
 namespace Storm {
 // @blizzard SMsgBreakHandlerChain (SMSG.CPP)
-int __stdcall SMsgBreakHandlerChain(void * pUnderMouse);
+int __stdcall SMsgBreakHandlerChain(void * params);
 } // namespace Storm
 namespace Storm::_3rdparty::PKWARE::explode {
 // PKWARE Data Compression Library explode(): callback-driven decompressor.
@@ -754,20 +754,20 @@ namespace Storm::Source {
 // @oracle-source Storm export vector SCmdRegisterArgument @100cbcac -> code 10008240 = the traceback-named function .SCmdRegisterArgument, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. .SCmdRegisterArgument is reached from .SCmdRegisterArgList @10008550 with all eight PowerPC argument registers r3..r10 loaded; this function has the same eight arguments and is called from SCmdRegisterArgList 006c4e50 with the same eight values in the same order, (rec[0], rec[1], rec[2], 0, 0, 1, -1, rec[3]).
 // @former-name SCMD_RegisterCommand
-BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szText, void * pVariable, uint32_t dwVariableBytes, uint32_t dwSetValue, uint32_t dwSetMask, SCMDCALLBACK pfnCallback);
+BOOL __stdcall SCmdRegisterArgument(uint32_t flags, uint32_t id, char * name, void * variableptr, uint32_t variablebytes, uint32_t setvalue, uint32_t setmask, SCMDCALLBACK callback);
 // Registers an array of dwCount command-argument definitions by calling SCmdRegisterArgument once per 16-byte record. NULL list -> SetLastError(0x57); stops and returns FALSE on the first failed registration.
 // @oracle SCmdRegisterArgList
 // @oracle-source Storm export vector SCmdRegisterArgList @100cbca4 -> code 10008550 in Mac PPC 1.10b Storm
 // @rename-basis Instruction-for-instruction cross-architecture match, the strongest available here. PPC 10008550: null-check the list pointer, else SetLastError(0x57) and return 0; loop dwCount times over 0x10-byte records loading +0, +4, +8, +0xc into r3, r4, r5, r10 with r6=0, r7=0, r8=1, r9=-1, and calling .SCmdRegisterArgument; bail out returning 0 on any failure; return 1. This function is the same loop with the same constants: SCmdRegisterArgument(rec[0], rec[1], rec[2], 0, 0, 1, -1, rec[3]) over records advanced by 4 dwords.
 // @former-name FOG_AppendToBuffer (invented, and in the wrong module - it is not Fog and it appends to nothing)
 // @namespace-fix moved Global -> Storm::Source::SCMD
-BOOL __stdcall SCmdRegisterArgList(struct ARGLIST * pArgList, uint32_t nCount);
+BOOL __stdcall SCmdRegisterArgList(struct ARGLIST * listptr, uint32_t numargs);
 // Tokenises a command string and dispatches each token against the registered command list, optionally skipping the first token. Reports 0x8510006d through the error callback when a required argument was not supplied.
 // @oracle SCmdProcess
 // @oracle-source Storm export vector SCmdProcess @100cbc94 -> code 100086c0 = the traceback-named function .SCmdProcess, in Mac PPC 1.10b Storm
-// @rename-basis Behaviour plus a cross-architecture body match. .SCmdProcess reads r3..r6, i.e. exactly four arguments, and is the target of the two-argument command-line wrapper at 10008640 which supplies its own second argument as the literal 1. This function has the same four arguments and is likewise the target of SCmdProcessCommandLine 006c50b0, which calls it as (GetCommandLineA(), 1, pfnUnknownCallback, pfnErrorCallback) - the same literal 1 in the same slot, which is the skip-argv[0] flag.
+// @rename-basis Behaviour plus a cross-architecture body match. .SCmdProcess reads r3..r6, i.e. exactly four arguments, and is the target of the two-argument command-line wrapper at 10008640 which supplies its own second argument as the literal 1. This function has the same four arguments and is likewise the target of SCmdProcessCommandLine 006c50b0, which calls it as (GetCommandLineA(), 1, extracallback, errorcallback) - the same literal 1 in the same slot, which is the skip-argv[0] flag.
 // @former-name SCMD_ParseCommandLine (also resolves a duplicate-name collision: 006c4a00 carried the same name)
-int __stdcall SCmdProcess(char * szCommandLine, int bSkipFirstToken, pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback);
+int __stdcall SCmdProcess(char * cmdline, int skipprogname, pfnSCmdUnknownArgCallback extracallback, pfnSCmdErrorCallback errorcallback);
 } // namespace Storm::Source
 namespace Storm::Source::SBig {
 // @caution Its only two callers are Fog::SHA::SHA1_ApplyBigInt and Fog::SHA::CompareBigInt, not SBig. It is a 9-byte thunk onto SBIG_BitSet_Compare, so it was moved with the rest, but it may in truth be a COMDAT of the Fog SHA translation unit. Unresolved.
@@ -780,60 +780,60 @@ int32_t __stdcall CompareBigBuffersForSha1(struct BigData * pBigA, struct BigDat
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SBigAdd -> 1009a250, 64B thunk, single bl .Add__FR9BigBufferRC9BigBufferRC9BigBuffer. 1.14d: 3-arg forwarder onto BigBufferAdd 00422300.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
 // @module-note 44 of Storm's 47 SBig* exports are present in 1.14d and are now named. SBigCompare, SBigIsEven and SBigToUnsigned have NO 1.14d counterpart: the C wrapper run 00423790-00423d60 is 32 consecutive functions with no gaps, and those three names have no slot in it. Their BigBuffer methods do survive, because other routines call them - Compare is BigBufferCompareUi 00422570, reached from BigBufferToStr. Also recorded here: in the PPC, BigBufferToBinary's sole callee is .ToBinaryAppend__FR29TSGrowableArray<Uc,8TSCD<Uc>>RC9BigBuffer and BigBufferToStream additionally calls .EncodeDataBytes__FR29TSGrowableArray<Uc,8TSCD<Uc>>Ui; the 1.14d counterparts are WND_ArrayByteAppendPackedBignum and WND_ArrayByteEncodeVarint, both currently misfiled under D2Client::WindowHandle. Not moved here - that is a whole TSGrowableArray module's worth of work.
-void __stdcall SBigAdd(struct BigData * pResult, struct BigData * pBigA, struct BigData * pBigB);
+void __stdcall SBigAdd(struct BigData * a, struct BigData * b, struct BigData * c);
 // @renamed-from SBIG_ImportBytesWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigFromBinary -> 10099cd0, single bl .FromBinary__FR9BigBufferPCvUi. 1.14d: 3-arg forwarder onto BigBufferFromBinary 00423380.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
 #if !defined(_WIN32) && D2_MAC_CARBON
-void __stdcall SBigFromBinary(struct BigData * pDstBignum, const void * pSrcBytes, uint32_t nByteCount);
+void __stdcall SBigFromBinary(struct BigData * num, const void * data, uint32_t bytes);
 #else
-void __stdcall SBigFromBinary(struct BigData * pDstBignum, void * pSrcBytes, uint32_t nByteCount);
+void __stdcall SBigFromBinary(struct BigData * num, void * data, uint32_t bytes);
 #endif
 // @renamed-from SBIG_SetValueWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigFromUnsigned -> 10099bf0, single bl .FromUnsigned__FR9BigBufferUi. 1.14d: 2-arg forwarder onto BigBufferFromUnsigned 00423540.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigFromUnsigned(struct BigData * pDstBignum, uint32_t dwValue);
+void __stdcall SBigFromUnsigned(struct BigData * num, uint32_t val);
 // @sourcefile .\SOURCE\SBig.cpp
 // @renamed-from SBIG_AllocNew (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigNew -> 100995c0, calls .SMemAlloc + .__construct_array. 1.14d: SMemAlloc(0x168, .\SOURCE\SBig.cpp:0x521) then the EH vector constructor. 12 callers outside SBig, pairing with SBigDel 00424e40.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigNew(struct BigData * * ppBigData);
+void __stdcall SBigNew(struct BigData * * num);
 // @renamed-from SBIG_ShiftLeftWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigShl -> 10099370, single bl .Shl__FR9BigBufferRC9BigBufferUi. 1.14d: 3-arg forwarder onto BigBufferShl 00422d00.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigShl(struct BigData * pnDst, struct BigData * pnSrc, uint32_t nShift);
+void __stdcall SBigShl(struct BigData * a, struct BigData * b, uint32_t c);
 // @renamed-from SBIG_SubWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigSub -> 100992a0, single bl .Sub__FR9BigBufferRC9BigBufferRC9BigBuffer. 1.14d: 3-arg forwarder onto BigBufferSub 00423100.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigSub(struct BigData * pResult, struct BigData * pBigA, struct BigData * pBigB);
+void __stdcall SBigSub(struct BigData * a, struct BigData * b, struct BigData * c);
 // @renamed-from SBIG_ExportBytesLimited (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigToBinaryBuffer -> 10098f00, 192B: .ToBinary + BlockMoveData into a caller buffer. 1.14d: 4 args, BigBufferToBinary then STORM_Memcpy. The memcpy is the discriminator against the Array and Ptr forms.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigToBinaryBuffer(struct BigData * pBigData, void * pDest, uint32_t nMaxBytes, uint32_t * pnSize);
+void __stdcall SBigToBinaryBuffer(struct BigData * num, void * data, uint32_t maxBytes, uint32_t * bytes);
 // @renamed-from SBIG_FreeAndDestruct (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigDel -> 10099e10, frees the buffer array then the object. 1.14d: __stdcall, 1 arg, ArrayContainerDestructor + SMemFree, 11 callers outside SBig pairing with SBigNew's 12. NOT 00423820, which takes this in ECX plus a delete-flags byte and is the compiler-generated scalar deleting destructor.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigDel(struct BigData * pBigData);
+void __stdcall SBigDel(struct BigData * num);
 // @renamed-from SBIG_DivModWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigDiv -> 10099d70, 160B, single bl .Div__FR9BigBufferR9BigBufferRC9BigBufferRC9BigBufferR8BigStack (quot, rem, a, b, stack). 1.14d passes the caller's destination in the QUOTIENT slot and a BigStack temp in the remainder slot - the mirror image of SBigMod 00424ed0.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigDiv(struct BigData * pResult, struct BigData * pBigA, struct BigData * pBigB);
+void __stdcall SBigDiv(struct BigData * a, struct BigData * b, struct BigData * c);
 // @renamed-from SBIG_DivModWrapperReverse (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigMod -> 10099900, 160B, single bl .Div (same method as SBigDiv). 1.14d passes the caller's destination in the REMAINDER slot. Slot order proved from BigBufferMulMod 004245f0, which reduces a product by calling Div with the product in the quotient slot and the result in the remainder slot.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigMod(struct BigData * pResult, struct BigData * pBigA, struct BigData * pBigB);
+void __stdcall SBigMod(struct BigData * a, struct BigData * b, struct BigData * c);
 // @renamed-from SBIG_MontgomeryMulWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigMul -> 100998c0, single bl .Mul__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack. 1.14d: 3-arg forwarder onto BigBufferMul 004242c0. Was SBIG_MontgomeryMulWrapper; there is no Montgomery arithmetic in Storm's bignum.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigMul(struct BigData * pResult, struct BigData * pBigA, struct BigData * pBigB);
+void __stdcall SBigMul(struct BigData * a, struct BigData * b, struct BigData * c);
 // @renamed-from SBIG_RSA_ModPow (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigPowMod -> 100994b0, single bl .PowMod__FR9BigBufferRC9BigBufferRC9BigBufferRC9BigBufferR8BigStackR (5 args -> 4-arg C API). 1.14d: 4-arg forwarder onto BigBufferPowMod 00425150, whose callee set {SetOne, MulMod, Square, Div} matches .PowMod's {SetOne, Mul, Div, Square}.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigPowMod(struct BigData * pResult, struct BigData * pBase, struct BigData * pExponent, struct BigData * pModulus);
+void __stdcall SBigPowMod(struct BigData * a, struct BigData * b, struct BigData * c, struct BigData * d);
 // @renamed-from SBIG_MillerRabinTestWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsPrime -> 100999e0, single bl .IsPrime__FRC9BigBufferR8BigStack (2 args -> 1-arg C API). 1.14d: 1-arg forwarder onto BigBufferIsPrime 00425350.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-BOOL __stdcall SBigIsPrime(struct BigData * pBigNum);
+BOOL __stdcall SBigIsPrime(struct BigData * a);
 } // namespace Storm::Source::SBig
 namespace Storm::Source::SBMP {
 // Decodes an image already held in memory. With nFormat 0 it sniffs the first two bytes via SBMP_DetectFormat, then dispatches to SBMP_LoadBMPFromMemory / SBMP_LoadGIFFromMemory / LoadFromMemory (TGA).
@@ -843,9 +843,9 @@ namespace Storm::Source::SBMP {
 // @former-name SBMP_LoadImageFromMemory
 // Returns BOOL. Selectors 1, 2 and 3 dispatch to the BMP, PCX and TGA memory decoders. The selector-2 branch calls DecodePcxMem at 006c6990.
 #if !defined(_WIN32) && D2_MAC_CARBON
-BOOL __stdcall SBmpDecodeImage(int nFormat, const void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
+BOOL __stdcall SBmpDecodeImage(int imagetype, const void * imagedata, uint32_t imagebytes, void * paletteentries, uint8_t * bitmapbits, int buffersize, uint32_t * width, uint32_t * height, uint32_t * bitdepth);
 #else
-BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
+BOOL __stdcall SBmpDecodeImage(int imagetype, void * imagedata, uint32_t imagebytes, void * paletteentries, uint8_t * bitmapbits, int buffersize, uint32_t * width, uint32_t * height, uint32_t * bitdepth);
 #endif
 } // namespace Storm::Source::SBMP
 namespace Storm::Source::SComp {
@@ -868,29 +868,29 @@ namespace Storm::Source::SErr {
 // Five of the eight have no callees at all, so callee-set fingerprinting cannot place them; they will need global-usage analysis instead.
 // @oracle-absent The PPC SErr.cpp also contains a crash-log writer that 1.14d does NOT have: .WriteErrorLog @10016bd0 (2 args, CreateFile/CreateDirectory/GetLocalTime), .WriteMessageToLog @10016e30, .LogComputerInfoHeader, .LogMachineState. 1.14d's SErrDisplayError has no counterpart call - it ends in TerminateProcess where the PPC ends in WriteErrorLog then ExitProcess. Do not go looking for these in 1.14d.
 void __fastcall SErrSetBlizzardErrorFunction(pfnBlizzardError pfnFunc);
-// Heap-allocates a 12-byte node {wModuleId, hModule, pNext} and pushes it on s_msgsrchead, the list SErrGetErrorStr 0041c430 searches to pick FormatMessage's lpSource. Returns 1.
+// Heap-allocates a 12-byte node {facility, hModule, pNext} and pushes it on s_msgsrchead, the list SErrGetErrorStr 0041c430 searches to pick FormatMessage's lpSource. Returns 1.
 // @was SSYSTEM_RegisterErrorHandler (pass 6, 2026.08.28) - it registers a message source, not a handler; the real SErrRegisterHandler is 0041c900.
 // @oracle Storm 1.10b PPC export SErrRegisterMessageSource, code vector 10015890 (TVector 100cbeac).
-// @oracle-basis Callee set {EnterCriticalSection, GetProcessHeap, HeapAlloc, LeaveCriticalSection} is the oracle's exactly. The oracle prologue at 10015890 saves r3 and r4 and nothing else, so the true arity is 2; Ghidra's third parameter dwUnused is unused in the body and is spurious.
+// @oracle-basis Callee set {EnterCriticalSection, GetProcessHeap, HeapAlloc, LeaveCriticalSection} is the oracle's exactly. The oracle prologue at 10015890 saves r3 and r4 and nothing else, so the true arity is 2; Ghidra's third parameter reserved is unused in the body and is spurious.
 // @corroboration Its one caller is D2Client LoadLNG - D2 registering the loaded .LNG string table as an error message source. That is the API's documented purpose and it is a caller from outside Storm, as an export should have.
 // @oracle-note The rival SSYSTEM_RegisterErrorModule 0041c0f0 writes the same s_msgsrchead but calls GetModuleHandleA and takes no critical section, so it is the internal self-registration helper, not the export. Left under its descriptive name.
-int __stdcall SErrRegisterMessageSource(uint16_t wModuleId, HMODULE dwModuleBase, uint32_t dwUnused);
-// Stores dwErrCode into Storm's own s_lasterror global and then forwards it to the Win32 SetLastError.
+int __stdcall SErrRegisterMessageSource(uint16_t facility, HMODULE module, uint32_t reserved);
+// Stores errorcode into Storm's own s_lasterror global and then forwards it to the Win32 SetLastError.
 // @was SetLastError (pass 6, 2026.08.28) - the old name shadowed the Win32 import of the same name that this function calls, which made the decompilation read as infinite recursion.
 // @oracle Storm 1.10b PPC export SErrSetLastError, code vector 10015680 (TVector 100cbec4).
 // @oracle-basis The PPC body is 80 B whose only callee is .SetLastError, alongside a store to a module global - the same two-step. 102 callers here, spread across every Storm module, which is the profile of the API every Storm entry point uses to report failure, and matches the oracle's use of SErrSetLastError inside SFile/SBig/SMem guard clauses.
-void __stdcall SErrSetLastError(DWORD dwErrCode);
-// Looks the message-source module for (dwMessageId >> 16) & 0xfff out of s_msgsrchead, then calls FormatMessageA with that module as lpSource. Returns nonzero on success.
+void __stdcall SErrSetLastError(DWORD errorcode);
+// Looks the message-source module for (errorcode >> 16) & 0xfff out of s_msgsrchead, then calls FormatMessageA with that module as lpSource. Returns nonzero on success.
 // @was FORMAT_FormatErrorMessage (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrGetErrorStr, code vector 10015c50 (TVector 100cbe7c).
-// @oracle-basis Arity 3 = 3 (dwMessageId, szText, nBufferSize). It is the ONLY function in the module in either build that calls FormatMessage, and the PPC SErrGetErrorStr calls it too. Both are called from SErrDisplayError. Both guard a null/zero buffer by setting last error 0x57 (ERROR_INVALID_PARAMETER).
+// @oracle-basis Arity 3 = 3 (errorcode, buffer, bufferchars). It is the ONLY function in the module in either build that calls FormatMessage, and the PPC SErrGetErrorStr calls it too. Both are called from SErrDisplayError. Both guard a null/zero buffer by setting last error 0x57 (ERROR_INVALID_PARAMETER).
 // @oracle-note The rival candidate SSYSTEM_LoadErrorString 0041c170 was ruled out: 1 parameter against the oracle's 3, and it calls LoadStringA rather than FormatMessage. It is a 1.14d-only helper that MWCC inlined into SErrDisplayError on the PPC side. Left under its descriptive name.
 // @corroboration Also called from Lng::FormatErrorMessageWithFallback, i.e. from D2 code outside the Storm module - the caller profile of an export.
-uint32_t __stdcall SErrGetErrorStr(DWORD dwMessageId, LPSTR szText, DWORD nBufferSize);
+uint32_t __stdcall SErrGetErrorStr(DWORD errorcode, LPSTR buffer, DWORD bufferchars);
 } // namespace Storm::Source::SErr
 namespace Storm::Source::SFile {
 // Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(ERROR_INVALID_PARAMETER) and otherwise stores it in g_pDirectSound. Counterpart of SFileDdaDestroy, which clears the same global.
-BOOL __stdcall SFileDdaInitialize(struct IDirectSound * lpDS);
+BOOL __stdcall SFileDdaInitialize(struct IDirectSound * directsound);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableDirectAccess
 // @oracle-basis Two independent facts. (1) The global it writes is read only inside Storm SFile: by
 // BuildDefaultOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
@@ -903,7 +903,7 @@ BOOL __stdcall SFileDdaInitialize(struct IDirectSound * lpDS);
 // @wasnamed D2GFX_SetUseDirect2
 // Enables direct (non-archive) file access. The stored value is consumed by
 // BuildDefaultOpenFlags as a bit field, so callers may pass more than 0/1.
-int32_t __stdcall SFileEnableDirectAccess(BOOL D2Ini_bUseDirect);
+int32_t __stdcall SFileEnableDirectAccess(BOOL access);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableSeekOptimization
 // @oracle-basis The global is read at exactly one site, in CheckRequests, as a pure boolean
 // gate: when it is zero the scheduler takes the first eligible request in queue order; when it is
@@ -914,7 +914,7 @@ int32_t __stdcall SFileEnableDirectAccess(BOOL D2Ini_bUseDirect);
 // that name belongs to 004164a0.
 // @wasnamed SFILE_SetAsyncThrottle
 // Enables seek-distance-ordered selection in the async request scheduler.
-void __stdcall SFileEnableSeekOptimization(BOOL bEnable);
+void __stdcall SFileEnableSeekOptimization(BOOL enable);
 // @oracle-basis PARTIAL - the old name is disproved, the new one is descriptive and deliberately makes
 // no Storm API claim. Established: this validates a FILE handle (SFILE_ValidateFileHandle), not an
 // archive handle, and bounded-copies the file record's name at +8. So SFILE_GetArchiveInfo was wrong on
@@ -929,9 +929,9 @@ void __stdcall SFileEnableSeekOptimization(BOOL bEnable);
 // @renamed-from SFILE_CopyFileRecordName (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SFileGetFileName -> 1001bd80, 140B: NullAppFatal, SErrSetLastError, EnterCriticalSection, SStrCopy, LeaveCriticalSection. D2's own PPC binary imports SFileGetFileName by name, so D2 source calls this API; in 1.14d the only file-name getter D2 code calls is this one (D2FileGetFileSize, D2FileSeekFile, D2FileReadFile). The rival 004162a0 has zero callers and stays descriptively named as the internal alias-aware variant.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-int __stdcall SFileGetFileName(struct FILEREC * pFile, char * szText, int32_t nBufferSize);
+int __stdcall SFileGetFileName(struct FILEREC * file, char * buffer, int32_t bufferchars);
 // @blizzard SFileGetFileSize (SFILE.CPP)
-DWORD __stdcall SFileGetFileSize(struct FILEREC * pMPQFile, LPDWORD pdwFileSizeHigh);
+DWORD __stdcall SFileGetFileSize(struct FILEREC * handle, LPDWORD filesizehigh);
 // @oracle PPC Mac Storm 1.10b export table: SFileSetAsyncBudget
 // @oracle-basis CONTRADICTION with the old name. The global is read at exactly one site, at the top of
 // SFILE_AsyncIOWorkerThread's loop:
@@ -943,131 +943,131 @@ DWORD __stdcall SFileGetFileSize(struct FILEREC * pMPQFile, LPDWORD pdwFileSizeH
 // numerator of the same expression.
 // @wasnamed SFILE_SetAsyncPriority
 // Sets the async I/O byte budget in bytes per second; the worker thread paces reads to it.
-void __stdcall SFileSetAsyncBudget(uint32_t nBudgetBytesPerSec);
+void __stdcall SFileSetAsyncBudget(uint32_t bytesPerSec);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetBasePath"
 // @wasnamed SFILE_SetMaxFileHandles
 // @basis behaviour-confirmed, and a hard contradiction of the old name. The single parameter is a PATH STRING, not a handle count: it is length-checked against MAX_PATH (0x104, SetLastError(0xa1) = ERROR_BAD_PATHNAME on overflow), copied into the global base-path buffer lpFilename_00778f28, and a trailing backslash is appended if absent. An empty string clears the base path. Nothing in the body touches a handle table. Counterpart of SFileGetBasePath (004160a0).
 #if !defined(_WIN32) && D2_MAC_CARBON
-int32_t __stdcall SFileSetBasePath(const char * szText);
+int32_t __stdcall SFileSetBasePath(const char * path);
 #else
-int32_t __stdcall SFileSetBasePath(char * szText);
+int32_t __stdcall SFileSetBasePath(char * path);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetDataChunkSize"
 // @wasnamed SFILE_GetMaxFileHandles
 // @basis behaviour-confirmed, and a hard contradiction of the old name in BOTH halves. It is a setter, not a getter - it writes its argument into the global. And the value is a chunk size, not a handle count: the argument is rejected unless it is a power of two ((n-1) & n == 0), and downstream the global is used as the read granularity in SFILE_ReadFile (nChunkCount = <global>) and as a byte-rate numerator in SFILE_AsyncIOWorkerThread (<global> * 1000 / gnSFileAsyncIOPriority). A maximum-file-handle count would need neither a power-of-two constraint nor a role in the read loop. NOTE: the global itself is still named gnSFileMaxFileHandles and inherits the same error; it should read s_dataChunkSize.
-void __stdcall SFileSetDataChunkSize(uint32_t nChunkSize);
+void __stdcall SFileSetDataChunkSize(uint32_t bytes);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetFilePointer". There is no "SFileSeekFile" on the 337-name list.
 // @wasnamed SFILE_SeekFile
-// @basis behaviour-confirmed. Win32 SetFilePointer semantics exactly: (hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD dwMoveMethod), returning the new position or 0xFFFFFFFF on failure, and rejecting a non-zero high dword with ERROR_INVALID_PARAMETER. Method 0/1/2 = FILE_BEGIN/FILE_CURRENT/FILE_END, applied to the MPQ file record's logical position field, and delegated straight to the Win32 SetFilePointer when the record wraps a plain OS handle (field 0x44 != -1). Also invalidates the record's cached sector on every move.
-DWORD __stdcall SFileSetFilePointer(struct FILEREC * pMPQFile, int32_t nDistanceToMove, int * pnDistanceToMoveHigh, DWORD dwMoveMethod);
-BOOL __stdcall SFileSetIoErrorMode(int32_t nErrorMode, pfnSFileReadError pfnErrorHandler);
+// @basis behaviour-confirmed. Win32 SetFilePointer semantics exactly: (hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD movemethod), returning the new position or 0xFFFFFFFF on failure, and rejecting a non-zero high dword with ERROR_INVALID_PARAMETER. Method 0/1/2 = FILE_BEGIN/FILE_CURRENT/FILE_END, applied to the MPQ file record's logical position field, and delegated straight to the Win32 SetFilePointer when the record wraps a plain OS handle (field 0x44 != -1). Also invalidates the record's cached sector on every move.
+DWORD __stdcall SFileSetFilePointer(struct FILEREC * handle, int32_t distancetomove, int * distancetomovehigh, DWORD movemethod);
+BOOL __stdcall SFileSetIoErrorMode(int32_t errormode, pfnSFileReadError errorproc);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileUnloadFile (Storm 1.10b PPC)
-int32_t __stdcall SFileUnloadFile(void * pFile);
+int32_t __stdcall SFileUnloadFile(void * buffer);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileAuthenticateArchive (SFILE.CPP)
-int __stdcall SFileAuthenticateArchive(struct ARCHIVEREC * pArchive, uint32_t * pdwAuthResult);
-BOOL __stdcall SFileDdaGetPos(struct FILEREC * pFile, uint32_t * pdwCurrentPos, uint32_t * pdwEndPos);
+int __stdcall SFileAuthenticateArchive(struct ARCHIVEREC * handle, uint32_t * extendedresult);
+BOOL __stdcall SFileDdaGetPos(struct FILEREC * handle, uint32_t * position, uint32_t * maxposition);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenFileEx (SFILE.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-int __stdcall SFileOpenFileEx(struct ARCHIVEREC * pArchive, const char * szFileName, uint32_t dwFlags, void * * phFile);
+int __stdcall SFileOpenFileEx(struct ARCHIVEREC * archivehandle, const char * filename, uint32_t flags, void * * handle);
 #else
-int __stdcall SFileOpenFileEx(struct ARCHIVEREC * pArchive, char * szFileName, uint32_t dwFlags, void * * phFile);
+int __stdcall SFileOpenFileEx(struct ARCHIVEREC * archivehandle, char * filename, uint32_t flags, void * * handle);
 #endif
 // @blizzard SFileCloseFile (SFILE.CPP)
-int __stdcall SFileCloseFile(struct FILEREC * pMPQFile);
+int __stdcall SFileCloseFile(struct FILEREC * handle);
 // @blizzard SFileOpenFile (SFILE.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-int32_t __stdcall SFileOpenFile(const char * szFilename, struct FILEREC * * ppFile);
+int32_t __stdcall SFileOpenFile(const char * filename, struct FILEREC * * handle);
 #else
-int32_t __stdcall SFileOpenFile(char * szFilename, struct FILEREC * * ppFile);
+int32_t __stdcall SFileOpenFile(char * filename, struct FILEREC * * handle);
 #endif
 // @blizzard SFileCloseArchive (SFILE.CPP)
-int __stdcall SFileCloseArchive(struct ARCHIVEREC * pArchive);
+int __stdcall SFileCloseArchive(struct ARCHIVEREC * handle);
 // Shuts down async I/O subsystem by setting gbSFileAsyncIOShutdown shutdown flag, waiting for gpCurrentAsyncIORequest to finish (10ms polling, timeout when worker thread dies), then iterating gSFileStreamRecordList.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
 BOOL __stdcall SFileDdaDestroy();
 // Cancels async request without returning status. Validates handle (sets ERROR_INVALID_PARAMETER if zero), then calls SFILE_CancelAsyncRequest(nAsyncHandle, 0). Called by Free to silently cancel pending I/O during cleanup.
 void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle);
 // Cancels all async I/O requests for a file handle. Validates handle, iterates gSFileStreamRecordList.pNext list, cancels any matching requests (including gpCurrentAsyncIORequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
-BOOL __stdcall SFileDdaEnd(struct FILEREC * hFile);
+BOOL __stdcall SFileDdaEnd(struct FILEREC * handle);
 // Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals ghAsyncIOEvent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.ptBuffer (+0x3c).
 void __stdcall SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority);
 // Synchronous or async file read from Storm archive - handles large files with chunked I/O
 // @blizzard SFileReadFileEx2 (Storm 1.10b PPC)
-int __stdcall SFileReadFileEx2(struct FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, int dwReadFlags, struct TASYNCPARAMBLOCK * pCompletion);
+int __stdcall SFileReadFileEx2(struct FILEREC * handle, void * buffer, uint32_t bytestoread, uint32_t * bytesread, LPOVERLAPPED overlapped, int overlappedpriority, struct TASYNCPARAMBLOCK * asyncparam);
 // @blizzard SFileReadFile (SFILE.CPP)
-int __stdcall SFileReadFile(struct FILEREC * pMPQFile, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pnSize, LPOVERLAPPED pAsyncReadCtx);
+int __stdcall SFileReadFile(struct FILEREC * handle, void * buffer, uint32_t bytestoread, uint32_t * bytesread, LPOVERLAPPED overlapped);
 // Open wave file as audio stream from MPQ archive. Parses RIFF/WAVE headers, allocates audio buffer, initializes DirectSound stream with frequency/channels settings. Starts async IO thread. Returns 1 on success, 0 on failure.
 // @sourcefile .\SOURCE\SFILE.CPP
-BOOL __stdcall SFileDdaBeginEx(struct FILEREC * hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos, int32_t lVolume, int32_t lPan, struct IDirectSoundBuffer * lpDSB);
+BOOL __stdcall SFileDdaBeginEx(struct FILEREC * handle, uint32_t buffersize, uint32_t flags, uint32_t offset, int32_t volume, int32_t pan, struct IDirectSoundBuffer * soundbuffer);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFile"
 // @wasnamed SFILE_LoadFileToMemory
 // @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = BuildDefaultOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped ARCHIVEREC *, and lands in the worker's filename slot.
 // @seealso SFileLoadFileEx 0041b680, SFileLoadFileEx2 0041af60
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SFileLoadFile(const char * pArchive, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nSize, LPOVERLAPPED nReadCtx);
+uint32_t __stdcall SFileLoadFile(const char * filename, void * * buffer, DWORD * bytes, uint32_t extraBytes, LPOVERLAPPED overlapped);
 #else
-uint32_t __stdcall SFileLoadFile(char * pArchive, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nSize, LPOVERLAPPED nReadCtx);
+uint32_t __stdcall SFileLoadFile(char * filename, void * * buffer, DWORD * bytes, uint32_t extraBytes, LPOVERLAPPED overlapped);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFileEx"
 // @wasnamed SFILE_LoadFileToMemory2
 // @basis behaviour-confirmed as part of a three-way arity lock. 7 parameters, positionally identical to SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback); the body forwards them unchanged to the 8-parameter worker with readflags = 0, which is exactly what distinguishes Ex from Ex2.
 // @seealso SFileLoadFile 0041b650, SFileLoadFileEx2 0041af60
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SFileLoadFileEx(struct ARCHIVEREC * pArchive, const char * pFileHandle, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nExtraPadBytes, uint32_t nSearchScope, LPOVERLAPPED nReadCtx);
+uint32_t __stdcall SFileLoadFileEx(struct ARCHIVEREC * archive, const char * filename, void * * buffer, DWORD * bytes, uint32_t extraBytes, uint32_t flags, LPOVERLAPPED overlapped);
 #else
-uint32_t __stdcall SFileLoadFileEx(struct ARCHIVEREC * pArchive, char * pFileHandle, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nExtraPadBytes, uint32_t nSearchScope, LPOVERLAPPED nReadCtx);
+uint32_t __stdcall SFileLoadFileEx(struct ARCHIVEREC * archive, char * filename, void * * buffer, DWORD * bytes, uint32_t extraBytes, uint32_t flags, LPOVERLAPPED overlapped);
 #endif
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenArchive (SFILE.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-int __stdcall SFileOpenArchive(const char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct ARCHIVEREC * * ppArchive);
+int __stdcall SFileOpenArchive(const char * archivename, uint32_t priority, uint32_t flags, struct ARCHIVEREC * * handle);
 #else
-int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct ARCHIVEREC * * ppArchive);
+int __stdcall SFileOpenArchive(char * archivename, uint32_t priority, uint32_t flags, struct ARCHIVEREC * * handle);
 #endif
 } // namespace Storm::Source::SFile
 namespace Storm::Source::SLog {
 // @blizzard SLogClose (SLOG.CPP)
-void __stdcall SLogClose(uint32_t nHandle);
+void __stdcall SLogClose(uint32_t log);
 // @blizzard SLogCreate (SLOG.CPP)
-BOOL __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOut);
-// Adds nDelta to the log's indent (LOG.indent) and returns the previous indent; 0 if nHandle has no log.
+BOOL __stdcall SLogCreate(LPCSTR filename, uint32_t flags, int * log);
+// Adds deltaIndent to the log's indent (LOG.indent) and returns the previous indent; 0 if log has no log.
 // Provenance: 1.14d asm 00420120 (LockLog, [ctx+0x14] += delta); caller LogIndent.
-int32_t __stdcall SLogSetIndent(uint32_t nHandle, int32_t nDelta);
+int32_t __stdcall SLogSetIndent(uint32_t log, int32_t deltaIndent);
 // @blizzard SLogWrite (SLOG.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-void SLogWrite(uint32_t nHandle, const char * szFormat, ...);
+void SLogWrite(uint32_t log, const char * format, ...);
 #else
-void SLogWrite(uint32_t nHandle, char * szFormat, ...);
+void SLogWrite(uint32_t log, char * format, ...);
 #endif
 } // namespace Storm::Source::SLog
 namespace Storm::Source::SMem {
 // Global operator delete: frees p through Storm SMemFree with the delete source tag, and ignores null. Counterpart of OperatorNewShim.
 // The CRT and std scalar deleting destructors call it, so it is the linked global operator delete.
 __attribute__((noinline)) inline void OperatorDeleteShim(void * p);
-int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_t * * ppOutBlock, int * pnInfo);
-int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, struct SMEMHEAPDETAILS * pHeapDetails);
+int32_t __stdcall SMemFindNextBlock(HSHEAP heap, uint8_t * prevblock, uint8_t * * nextblock, int * details);
+int32_t __stdcall SMemFindNextHeap(HSHEAP prevheap, HSHEAP * nextheap, struct SMEMHEAPDETAILS * details);
 #if !defined(_WIN32) && D2_MAC_CARBON
-BOOL __stdcall SMemFree(void * pObject, const char * szFile, int32_t nLine, DWORD dwFlags);
+BOOL __stdcall SMemFree(void * ptr, const char * filename, int32_t linenumber, DWORD flags);
 #else
 // A Storm export with C linkage, as STORM.H declares it: under /EHsc VC8 then knows it cannot
 // throw, so ~BigData (00421d80) keeps one EH state around the inline frees, as 1.14d does.
-extern "C" BOOL __stdcall SMemFree(void * pObject, char * szFile, int32_t nLine, DWORD dwFlags);
+extern "C" BOOL __stdcall SMemFree(void * ptr, char * filename, int32_t linenumber, DWORD flags);
 #endif
-HSHEAP __stdcall SMemGetHeapByCaller(char * pszName, uint32_t dwHashSeed);
+HSHEAP __stdcall SMemGetHeapByCaller(char * filename, uint32_t linenumber);
 #if !defined(_WIN32) && D2_MAC_CARBON
-void * __stdcall SMemAlloc(uint32_t nSize, const char * szFile, uint32_t nLine, uint32_t nFlags);
+void * __stdcall SMemAlloc(uint32_t bytes, const char * filename, uint32_t linenumber, uint32_t flags);
 #else
 // C linkage, as STORM.H declares the Storm exports: under /EHsc VC8 then knows the call cannot
 // throw, and drops the EH states around the Storm containers' inline allocations.
-extern "C" void * __stdcall SMemAlloc(uint32_t nSize, char * szFile, uint32_t nLine, uint32_t nFlags);
+extern "C" void * __stdcall SMemAlloc(uint32_t bytes, char * filename, uint32_t linenumber, uint32_t flags);
 #endif
 // @blizzard SMemReAlloc (Storm assert string)
 #if !defined(_WIN32) && D2_MAC_CARBON
-void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, const char * szSourceFile, int32_t nSourceLine, uint32_t dwFlags);
+void * __stdcall SMemReAlloc(void * ptr, uint32_t bytes, const char * filename, int32_t linenumber, uint32_t flags);
 #else
-extern "C" void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile, int32_t nSourceLine, uint32_t dwFlags);
+extern "C" void * __stdcall SMemReAlloc(void * ptr, uint32_t bytes, char * filename, int32_t linenumber, uint32_t flags);
 #endif
 // Compares two memory blocks (Storm's memcmp).
 // Name from the PowerPC 1.13c Storm traceback table (exported SMemCmp @10025840, one run with SMemZero/Move/Fill/Copy).
@@ -1087,9 +1087,9 @@ namespace Storm::Source::SReg {
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 #if !defined(_WIN32) && D2_MAC_CARBON
-BOOL __stdcall SRegDeleteValue(const char * pszSubKey, LPCSTR szValueName, DWORD byFlags);
+BOOL __stdcall SRegDeleteValue(const char * keyname, LPCSTR valuename, DWORD flags);
 #else
-BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFlags);
+BOOL __stdcall SRegDeleteValue(char * keyname, LPCSTR valuename, DWORD flags);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegLoadData"
 // @wasnamed SSTR_RegistryReadValueEx
@@ -1097,7 +1097,7 @@ BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFla
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFlags, LPBYTE pbData, DWORD dwBufSize, LPDWORD pdwDataLen);
+int32_t __stdcall SRegLoadData(char * keyname, char * valuename, int32_t flags, LPBYTE buffer, DWORD buffersize, LPDWORD bytesread);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegLoadString"
 // @wasnamed REGISTRY_ReadStringKeyToAndSeveItToPointer
 // @basis behaviour-confirmed. 5 params (keyname, valuename, flags, char *buffer, DWORD buffersize). After the worker read it branches on the returned REG type: type 1 (REG_SZ) NUL-terminates at min(len, size-1); type 4 (REG_DWORD) wsprintfA's the integer into the caller's char buffer. Producing a string from either stored type is the defining behaviour of SRegLoadString.
@@ -1105,9 +1105,9 @@ int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFl
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 #if !defined(_WIN32) && D2_MAC_CARBON
-BOOL __stdcall SRegLoadString(const char * szSubKey, const char * szValueName, int32_t nFlags, LPSTR szOutBuf, DWORD dwOutBufSize);
+BOOL __stdcall SRegLoadString(const char * keyname, const char * valuename, int32_t flags, LPSTR buffer, DWORD buffersize);
 #else
-BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlags, LPSTR szOutBuf, DWORD dwOutBufSize);
+BOOL __stdcall SRegLoadString(char * keyname, char * valuename, int32_t flags, LPSTR buffer, DWORD buffersize);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegLoadValue". Also one of the SReg names the PPC Diablo_II binary imports by name.
 // @wasnamed REGISTRY_ReadIntKeyToAndSaveItToPointer
@@ -1118,7 +1118,7 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
 #if !defined(_WIN32) && D2_MAC_CARBON
 BOOL __stdcall SRegLoadValue(const char * pTree, const char * pKey, int32_t byFlags, int32_t * pnOut);
 #else
-BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t * pnOut);
+BOOL __stdcall SRegLoadValue(char * keyname, char * valuename, uint8_t flags, int32_t * value);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveData"
 // @wasnamed RegStoringKeysConfiguration
@@ -1126,21 +1126,21 @@ BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveData(char * pszSubKey, LPCSTR szValueName, uint32_t nFlags, BYTE * pbData, DWORD dwDataLen);
+BOOL __stdcall SRegSaveData(char * keyname, LPCSTR valuename, uint32_t flags, BYTE * data, DWORD databytes);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveString"
 // @wasnamed REGISTRY_SaveStringKey
 // @basis behaviour-confirmed. 4 params (keyname, valuename, flags, const char *string); calls the RegSetValueExA worker at 00414c70 with a hardcoded REG type 1 (REG_SZ) and a length of strlen(string)+1.
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveString(char * pszSubKey, LPCSTR szValueName, int32_t nFlags, char * pszValue);
+BOOL __stdcall SRegSaveString(char * keyname, LPCSTR valuename, int32_t flags, char * string);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveValue"
 // @wasnamed REGISTRY_SaveIntKey
 // @basis behaviour-confirmed. 4 params (keyname, valuename, flags, DWORD value); calls the RegSetValueExA worker at 00414c70 with a hardcoded REG type 4 (REG_DWORD) and a length of 4, taking the address of its own by-value argument.
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveValue(char * szRegistry, LPCSTR szRegistryKey, int32_t nFlags, int32_t nValue);
+BOOL __stdcall SRegSaveValue(char * keyname, LPCSTR valuename, int32_t flags, int32_t value);
 } // namespace Storm::Source::SReg
 namespace Storm::Source::SSignature {
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
@@ -1167,9 +1167,9 @@ namespace Storm::Source::SSTR {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CutStringBeginingTillFoundString
 #if !defined(_WIN32) && D2_MAC_CARBON
-char * __stdcall SStrChr(const char * szText, char cTarget);
+char * __stdcall SStrChr(const char * string, char ch);
 #else
-char * __stdcall SStrChr(char * szText, char cTarget);
+char * __stdcall SStrChr(char * string, char ch);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrChrR(const char *, char)
@@ -1179,9 +1179,9 @@ char * __stdcall SStrChr(char * szText, char cTarget);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_FindLastChar
 #if !defined(_WIN32) && D2_MAC_CARBON
-char * __stdcall SStrChrR(const char * szText, char cTarget);
+char * __stdcall SStrChrR(const char * string, char ch);
 #else
-char * __stdcall SStrChrR(char * szText, char cTarget);
+char * __stdcall SStrChrR(char * string, char ch);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrCmp(const char *, const char *, unsigned long)
@@ -1190,9 +1190,9 @@ char * __stdcall SStrChrR(char * szText, char cTarget);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CompareTwoStringCaseSensitive
 #if !defined(_WIN32) && D2_MAC_CARBON
-int32_t __stdcall SStrCmp(const char * str_1, const char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmp(const char * string1, const char * string2, uint32_t maxchars);
 #else
-int32_t __stdcall SStrCmp(char * str_1, char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmp(char * string1, char * string2, uint32_t maxchars);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrCmpI(const char *, const char *, unsigned long)
@@ -1200,9 +1200,9 @@ int32_t __stdcall SStrCmp(char * str_1, char * str_2, uint32_t nMaxCount);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CompareTwoStringNoCaseSensitive
 #if !defined(_WIN32) && D2_MAC_CARBON
-int32_t __stdcall SStrCmpI(const char * str_1, const char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmpI(const char * string1, const char * string2, uint32_t maxchars);
 #else
-int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmpI(char * string1, char * string2, uint32_t maxchars);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrCopy(char *, const char *, unsigned long)
@@ -1212,9 +1212,9 @@ int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CopyStringWithSetLength
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SStrCopy(char * szBufferOutput, const char * szBufferInput, int32_t nBufferOutputLength);
+uint32_t __stdcall SStrCopy(char * dest, const char * source, int32_t destsize);
 #else
-uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t nBufferOutputLength);
+uint32_t __stdcall SStrCopy(char * dest, char * source, int32_t destsize);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrLen(const char *)
@@ -1222,9 +1222,9 @@ uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed GetStringLength
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SStrLen(const char * szText);
+uint32_t __stdcall SStrLen(const char * string);
 #else
-uint32_t __stdcall SStrLen(char * szText);
+uint32_t __stdcall SStrLen(char * string);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrPack(char *, const char *, unsigned long)
@@ -1234,9 +1234,9 @@ uint32_t __stdcall SStrLen(char * szText);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_AppendStringOptimized
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SStrPack(LPSTR szText, const char * szSource, uint32_t nBufferLength);
+uint32_t __stdcall SStrPack(LPSTR dest, const char * source, uint32_t destsize);
 #else
-uint32_t __stdcall SStrPack(LPSTR szText, char * szSource, uint32_t nBufferLength);
+uint32_t __stdcall SStrPack(LPSTR dest, char * source, uint32_t destsize);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrPrintf(char *, unsigned long, const char *, ...)
@@ -1246,9 +1246,9 @@ uint32_t __stdcall SStrPack(LPSTR szText, char * szSource, uint32_t nBufferLengt
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_printfToPointer
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t SStrPrintf(char * szOutput, uint32_t nSize, const char * Format, ...);
+uint32_t SStrPrintf(char * dest, uint32_t maxchars, const char * format, ...);
 #else
-uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...);
+uint32_t SStrPrintf(char * dest, uint32_t maxchars, char * format, ...);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrVPrintf(char *, unsigned long, const char *, char *)
@@ -1257,9 +1257,9 @@ uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_Vsnprintf
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, const char * szFormatString, va_list vaArgs);
+uint32_t SStrVPrintf(char * dest, uint32_t maxchars, const char * format, va_list arglist);
 #else
-uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_list vaArgs);
+uint32_t SStrVPrintf(char * dest, uint32_t maxchars, char * format, va_list arglist);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrTokenize(const char **, char *, unsigned long, const char *, int *)
@@ -1270,12 +1270,12 @@ uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_ExtractQuotedToken
 #if !defined(_WIN32) && D2_MAC_CARBON
-void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMaxLen, const char * szDelimiters, uint32_t * pbWasQuoted);
+void __stdcall SStrTokenize(char * * string, char * buffer, uint32_t bufferchars, const char * whitespace, uint32_t * quoted);
 #else
-void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMaxLen, char * szDelimiters, uint32_t * pbWasQuoted);
+void __stdcall SStrTokenize(char * * string, char * buffer, uint32_t bufferchars, char * whitespace, uint32_t * quoted);
 #endif
 // @blizzard SStrHash (SSTR.CPP)
-uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSeed);
+uint32_t __stdcall SStrHash(char * string, uint8_t flags, uint32_t seed);
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrHashHT(const char *)
 // @oracle-basis One parameter, and the only one-argument hash in the module (SStrHash takes three, SStrHash64 four).
@@ -1284,15 +1284,15 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
 // Then it defers to the module's Jenkins hash with seed 0.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_HashStringCaseInsensitive
-int __stdcall SStrHashHT(uint8_t * pszText);
+int __stdcall SStrHashHT(uint8_t * string);
 // @renamed-from thunk___strupr (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SStrUpper__FPc -> 10047a10 is a 28-byte thunk whose only bl is ._strupr: no NULL guard, no SErrSetLastError, none of SSTR's house style. 1.14d 004141e0 is the same 19-byte bare thunk to __strupr. The shape that made passes 2 and 3 withhold is the shape the real export has.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SStrUpper(char * szText);
+void __stdcall SStrUpper(char * string);
 // @renamed-from thunk___strlwr (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SStrLower__FPc -> 100479c0 is a 28-byte thunk whose only bl is ._strlwr. 1.14d 00414200 is the same 19-byte bare thunk to __strlwr.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SStrLower(char * szText);
+void __stdcall SStrLower(char * string);
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrDup(const char *)
 // @oracle-basis One parameter. NULL guard, SStrLen, SMemAlloc(len+1, ".\\SOURCE\\SSTR.CPP", 0x1f2, 0), memcpy, return
@@ -1304,7 +1304,7 @@ char * __stdcall SStrDup(const char * szText);
 #else
 char * __stdcall SStrDup(char * szText);
 #endif
-int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead);
+int __stdcall SUniConvertUTF16to8(uint8_t * dst, int dstMaxChars, uint16_t * src, int srcMaxChars, int * dstChars, int * srcChars);
 // The source length and consumption count UTF-8 bytes. Output capacity and written length count WCHAR units. Success writes and counts the terminating NUL and leaves the source cursor at it. Returns zero after writing NUL, one when the output lacks room, or a negative value for an input failure.
 int __stdcall Utf8ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * pbUTF8In, int nInBytes, int * pnCodeUnitsWritten, int * pnBytesRead);
 int __stdcall TransTblLatin1ToUnicode(uint16_t * dest, uint8_t * src, int count);
@@ -1318,27 +1318,27 @@ typedef void (__stdcall *pfnSEvtHandler)(void * pData);
 #endif
 namespace Storm::WindowHandle {
 // @blizzard SMsgPopRegisterState (SMSG.CPP)
-int __stdcall SMsgPopRegisterState(HWND hWnd);
+int __stdcall SMsgPopRegisterState(HWND window);
 // @blizzard SMsgPushRegisterState (SMSG.CPP)
-uint32_t __stdcall SMsgPushRegisterState(HWND nSubId);
+uint32_t __stdcall SMsgPushRegisterState(HWND window);
 // @blizzard SMsgDispatchMessage (SMSG.CPP)
-BOOL __stdcall SMsgDispatchMessage(HWND handle, UINT uMsg, WPARAM nWParam, LPARAM dwLParam, BOOL * pbHandled, LRESULT * plResult);
+BOOL __stdcall SMsgDispatchMessage(HWND window, UINT message, WPARAM wparam, LPARAM lparam, BOOL * useresult, LRESULT * result);
 // @blizzard SMsgRegisterCommand (SMSG.CPP)
-void __stdcall SMsgRegisterCommand(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterCommand(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgRegisterKeyDown (SMSG.CPP)
-void __stdcall SMsgRegisterKeyDown(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterKeyDown(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgRegisterKeyUp (SMSG.CPP)
-void __stdcall SMsgRegisterKeyUp(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterKeyUp(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgRegisterMessage (SMSG.CPP)
-void __stdcall SMsgRegisterMessage(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterMessage(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgUnregisterCommand (SMSG.CPP)
-void __stdcall SMsgUnregisterCommand(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
+void __stdcall SMsgUnregisterCommand(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgUnregisterKeyDown (SMSG.CPP)
-void __stdcall SMsgUnregisterKeyDown(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
+void __stdcall SMsgUnregisterKeyDown(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgUnregisterKeyUp (SMSG.CPP)
-void __stdcall SMsgUnregisterKeyUp(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
+void __stdcall SMsgUnregisterKeyUp(HWND window, uint32_t id, pfnSEvtHandler handler);
 // @blizzard SMsgUnregisterMessage (SMSG.CPP)
-void __stdcall SMsgUnregisterMessage(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
+void __stdcall SMsgUnregisterMessage(HWND window, uint32_t id, pfnSEvtHandler handler);
 } // namespace Storm::WindowHandle
 
 // Globals

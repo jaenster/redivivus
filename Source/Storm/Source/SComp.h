@@ -173,15 +173,15 @@ void __thiscall BitStreamWriteBits(struct D2BitStreamWriterStrc * pBitStream, in
 void __fastcall BitStreamFlush(struct D2BitStreamWriterStrc * pBitStream);
 void __thiscall BitStreamWriteLiteralByte(struct D2CompressEncoderStrc * pHuffState, struct D2BitStreamWriterStrc * pBitStream, int32_t nSymbol);
 // @blizzard PkwareBufferRead (SCOMP.CPP)
-uint32_t PkwareBufferRead(void * pDst, uint32_t * pnReqSize, struct PKWARE_STREAM * pStream);
+uint32_t PkwareBufferRead(void * buffer, uint32_t * size, struct PKWARE_STREAM * param);
 // @blizzard PkwareBufferWrite (SCOMP.CPP)
-void PkwareBufferWrite(void * pSrc, uint32_t * pnReqSize, struct PKWARE_STREAM * pStream);
+void PkwareBufferWrite(void * buffer, uint32_t * size, struct PKWARE_STREAM * param);
 // @sourcefile .\SOURCE\SCOMP.CPP
 // @blizzard PkwareCompress (SCOMP.CPP)
-void __fastcall PkwareCompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, int * pnMode, uint32_t dwUnused);
+void __fastcall PkwareCompress(void * dest, uint32_t * destsize, void * source, uint32_t sourcesize, int * hint, uint32_t optimization);
 // @sourcefile .\SOURCE\SCOMP.CPP
 // @blizzard PkwareDecompress (SCOMP.CPP)
-void __fastcall PkwareDecompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, void * pvUnused);
+void __fastcall PkwareDecompress(void * dest, uint32_t * destsize, void * source, uint32_t sourcesize, void * filename);
 // @sourcefile .\SOURCE\SCOMP.CPP
 void * __fastcall ArenaAlloc(struct D2ScompArenaStrc * pArenaState, int32_t nItems, int32_t nItemSize);
 // @sourcefile .\SOURCE\SCOMP.CPP
@@ -200,7 +200,7 @@ void __fastcall AdpcmStereoDecompress(short * pDst, uint32_t * pnDstLen, uint8_t
 // @wasnamed SCOMP_Compress
 // @basis behaviour-confirmed. (dst, pdstlen, src, srclen, methodmask, level, userdata). Counts the set bits of the method mask, rejects any bit outside the supported set (mask & 0xffffff34), walks the codec dispatch table s_compressalgorithm forward applying each selected codec, ping-pongs between the destination and a scratch buffer from AllocDecompressBuffer, drops any codec that failed to shrink the data, and writes the surviving method mask as the FIRST OUTPUT BYTE - the byte SCompDecompress reads back.
 // @seealso SCompDecompress 0041e720
-BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSrc, uint32_t nSrcLen, uint32_t nMethodMask, uint32_t nLevel, uint32_t dwUserData);
+BOOL __stdcall SCompCompress(uint8_t * dest, uint32_t * destsize, uint32_t * source, uint32_t sourcesize, uint32_t compressiontypes, uint32_t hint, uint32_t optimization);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SCompDecompress". SComp exports exactly two symbols, SCompCompress and SCompDecompress.
 // @wasnamed SCOMP_Decompress
 // @basis behaviour-confirmed and the exact inverse of SCompCompress. (dst, pdstsize, src, srcsize, flags). Reads the leading method byte that SCompCompress wrote, rejects unsupported bits (byte & 0x34), then walks the same codec dispatch table BACKWARDS - opposite direction to the compressor - ping-ponging between the destination and a scratch buffer. srcsize == dstsize short-circuits to a plain memcpy, which is the uncompressed-sector case.
@@ -242,9 +242,9 @@ int __thiscall CompressEncodeBuffer(struct D2CompressEncoderStrc * pHuffCtx, str
 struct D2CompressEncoderStrc * __fastcall HuffmanConstructor(struct D2CompressEncoderStrc * pEncoder);
 struct D2HuffmanContextStrc * __fastcall HuffmanConstructorWithTable(struct D2HuffmanContextStrc * pHuffCtx);
 // @blizzard HuffmanCompress (SCOMP.CPP)
-void __fastcall HuffmanCompress(uint8_t * pBitStreamCtx, uint32_t * pnBytesWritten, uint8_t * pbSrc, int32_t nSrcLen, uint8_t * pbTableSel, uint32_t dwFlags);
+void __fastcall HuffmanCompress(uint8_t * dest, uint32_t * destsize, uint8_t * source, int32_t sourcesize, uint8_t * hint, uint32_t optimization);
 // @blizzard HuffmanDecompress (SCOMP.CPP)
-void __fastcall HuffmanDecompress(uint8_t * pDst, int * pnDstSize, uint32_t * pBitStreamCtx, uint32_t dwFlags, void * pvParam);
+void __fastcall HuffmanDecompress(uint8_t * dest, int * destsize, uint32_t * source, uint32_t sourcesize, void * filename);
 void __fastcall LinkedListNodeDestructor6(struct StormLinkStrc * pNode);
 void StaticInitSCompCriticalSection();
 void StaticFiniSCompCriticalSection();

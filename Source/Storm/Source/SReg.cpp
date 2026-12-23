@@ -16,17 +16,17 @@ namespace Storm::Source::SReg {
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegGetBaseKey(uint8_t byFlags, char * szText, int32_t nBufSize) {
+BOOL __stdcall SRegGetBaseKey(uint8_t flags, char * buffer, int32_t bufferChars) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_ASSUME_(szText);
-    D2_CHECK(nBufSize);
-    D2_CHECKS_ASSUME_(nBufSize);
+    D2_CHECK(buffer);
+    D2_CHECKS_ASSUME_(buffer);
+    D2_CHECK(bufferChars);
+    D2_CHECKS_ASSUME_(bufferChars);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    if (byFlags & 2) {
-      SSTR::SStrCopy(szText, "Software\\Battle.net\\", nBufSize);
+    if (flags & 2) {
+      SSTR::SStrCopy(buffer, "Software\\Battle.net\\", bufferChars);
     } else {
-      SSTR::SStrCopy(szText, "Software\\Blizzard Entertainment\\", nBufSize);
+      SSTR::SStrCopy(buffer, "Software\\Blizzard Entertainment\\", bufferChars);
     }
 
     return 1;
@@ -39,19 +39,19 @@ BOOL __stdcall SRegGetBaseKey(uint8_t byFlags, char * szText, int32_t nBufSize) 
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 // Worker for SRegDeleteValue: deletes one registry value.
 // Name from the PowerPC 1.13c Storm traceback table (static InternalDeleteEntry @10037640).
-BOOL __fastcall InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR szValueName) {
-    LPCSTR szValue = szValueName;
+BOOL __fastcall InternalDeleteEntry(DWORD flags, char * keyname, LPCSTR valuename) {
+    LPCSTR szValue = valuename;
     BOOL bSuccess = FALSE;
     char szKeyPath[MAX_PATH];
     HKEY hKey;
     szKeyPath[0] = '\0';
-    if (!(byFlags & 0x10)) {
-      SRegGetBaseKey((uint8_t)byFlags, szKeyPath, sizeof(szKeyPath));
+    if (!(flags & 0x10)) {
+      SRegGetBaseKey((uint8_t)flags, szKeyPath, sizeof(szKeyPath));
     }
 
-    SSTR::SStrPack(szKeyPath, pszSubKey, sizeof(szKeyPath));
+    SSTR::SStrPack(szKeyPath, keyname, sizeof(szKeyPath));
     LSTATUS nUserError = 0;
-    if ((byFlags & 5) != 4) {
+    if ((flags & 5) != 4) {
       LSTATUS nError = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, 0x20019, &hKey);
       if (!nError) {
         nError = RegDeleteValueA(hKey, szValue);
@@ -72,7 +72,7 @@ BOOL __fastcall InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR szVa
     }
 
     LSTATUS nMachineError = 0;
-    if ((byFlags & 5) != 1) {
+    if ((flags & 5) != 1) {
       LSTATUS nError = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, 0x20019, &hKey);
       if (!nError) {
         nError = RegDeleteValueA(hKey, szValue);
@@ -109,32 +109,32 @@ BOOL __fastcall InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR szVa
 // @wasnamed SSTR_RegistryReadValue
 // @basis internal. NOT an exported Storm symbol: no such name on the 337-entry Storm 1.10b export table. Renamed only to correct the module prefix - this is SReg code, not SStr code. Register-convention worker shared by SRegLoadValue, SRegLoadString and SRegLoadData: RegQueryValueExA against HKCU then HKLM, returning the REG type and byte count to the caller, which is what interprets them.
 // @blizzard InternalLoadEntry (SREG.CPP)
-static BOOL __stdcall InternalLoadEntry(char * pszSubKey, LPCSTR szValueName, uint8_t byFlags, LPDWORD pdwType, LPBYTE pbData, DWORD dwBufSize, LPDWORD pdwDataLen) {
+static BOOL __stdcall InternalLoadEntry(char * keyname, LPCSTR valuename, uint8_t flags, LPDWORD datatype, LPBYTE buffer, DWORD bytes, LPDWORD bytesread) {
     char szKeyPath[260];
-    *pdwDataLen = 0;
+    *bytesread = 0;
     HKEY hKey;
     hKey = (HKEY)0x0;
     LSTATUS dwErrCode;
     dwErrCode = 0x3f3;
     szKeyPath[0] = '\0';
-    if (!(byFlags & 0x10)) {
-      SRegGetBaseKey(byFlags, szKeyPath, 0x104);
+    if (!(flags & 0x10)) {
+      SRegGetBaseKey(flags, szKeyPath, 0x104);
     }
 
-    SSTR::SStrPack(szKeyPath, pszSubKey, sizeof(szKeyPath));
-    if (!(byFlags & 4)) {
+    SSTR::SStrPack(szKeyPath, keyname, sizeof(szKeyPath));
+    if (!(flags & 4)) {
       dwErrCode = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, 0x20019, &hKey);
       if (!dwErrCode) {
-        *pdwDataLen = dwBufSize;
-        dwErrCode = RegQueryValueExA(hKey, szValueName, (LPDWORD)0x0, pdwType, pbData, pdwDataLen);
+        *bytesread = bytes;
+        dwErrCode = RegQueryValueExA(hKey, valuename, (LPDWORD)0x0, datatype, buffer, bytesread);
         RegCloseKey(hKey);
       }
     }
-    if (dwErrCode && !(byFlags & 1)) {
+    if (dwErrCode && !(flags & 1)) {
       dwErrCode = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, 0x20019, &hKey);
       if (!dwErrCode) {
-        *pdwDataLen = dwBufSize;
-        dwErrCode = RegQueryValueExA(hKey, szValueName, (LPDWORD)0x0, pdwType, pbData, pdwDataLen);
+        *bytesread = bytes;
+        dwErrCode = RegQueryValueExA(hKey, valuename, (LPDWORD)0x0, datatype, buffer, bytesread);
         RegCloseKey(hKey);
       }
     }
@@ -152,24 +152,24 @@ static BOOL __stdcall InternalLoadEntry(char * pszSubKey, LPCSTR szValueName, ui
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 // @blizzard InternalSaveEntry (SREG.CPP)
-static int __stdcall InternalSaveEntry(char * pszSubKey, LPCSTR szValueName, uint32_t dwType, uint8_t * pbData, uint32_t dwDataLen, uint32_t dwFlags) {
+static int __stdcall InternalSaveEntry(char * keyname, LPCSTR valuename, uint32_t datatype, uint8_t * buffer, uint32_t bytes, uint32_t flags) {
     DWORD dwDisposition;
     HKEY hKey;
     char szKeyPath[260];
     uint8_t* pbDataLocal;
-    pbDataLocal = pbData;
+    pbDataLocal = buffer;
     szKeyPath[0] = '\0';
-    if (!(dwFlags & 0x10)) {
-      SRegGetBaseKey((uint8_t)dwFlags, szKeyPath, 0x104);
+    if (!(flags & 0x10)) {
+      SRegGetBaseKey((uint8_t)flags, szKeyPath, 0x104);
     }
 
-    SSTR::SStrPack(szKeyPath, pszSubKey, sizeof(szKeyPath));
+    SSTR::SStrPack(szKeyPath, keyname, sizeof(szKeyPath));
     DWORD dwErrCode;
-    dwErrCode = RegCreateKeyExA((dwFlags & 4) != 0 ? HKEY_LOCAL_MACHINE : HKEY_CURRENT_USER, szKeyPath, 0, (LPSTR)0x0, 0, 0x20006, (LPSECURITY_ATTRIBUTES)0x0, &hKey, &dwDisposition);
+    dwErrCode = RegCreateKeyExA((flags & 4) != 0 ? HKEY_LOCAL_MACHINE : HKEY_CURRENT_USER, szKeyPath, 0, (LPSTR)0x0, 0, 0x20006, (LPSECURITY_ATTRIBUTES)0x0, &hKey, &dwDisposition);
     if (!dwErrCode) {
-      /* DWORD cbData for RegSetValueExA */ /* BYTE * lpData for RegSetValueExA */ /* DWORD dwType for RegSetValueExA */ /* DWORD Reserved for RegSetValueExA */ /* LPCSTR lpValueName for RegSetValueExA */ /* HKEY hKey for RegSetValueExA */ dwErrCode = RegSetValueExA(hKey, szValueName, 0, dwType, pbDataLocal, dwDataLen);
+      /* DWORD cbData for RegSetValueExA */ /* BYTE * lpData for RegSetValueExA */ /* DWORD datatype for RegSetValueExA */ /* DWORD Reserved for RegSetValueExA */ /* LPCSTR lpValueName for RegSetValueExA */ /* HKEY hKey for RegSetValueExA */ dwErrCode = RegSetValueExA(hKey, valuename, 0, datatype, pbDataLocal, bytes);
       if (!dwErrCode) {
-        if (dwFlags & 8) {
+        if (flags & 8) {
           /* HKEY hKey for RegFlushKey */ dwErrCode = RegFlushKey(hKey);
           if (dwErrCode) {
             goto close_key_and_fail;
@@ -196,18 +196,18 @@ static int __stdcall InternalSaveEntry(char * pszSubKey, LPCSTR szValueName, uin
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFlags) {
+BOOL __stdcall SRegDeleteValue(char * keyname, LPCSTR valuename, DWORD flags) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(pszSubKey);
-    D2_CHECKS_ASSUME_(pszSubKey);
-    D2_CHECK(*pszSubKey != '\0');
-    D2_CHECKS_ASSUME_(*pszSubKey != '\0');
-    D2_CHECK(szValueName);
-    D2_CHECKS_ASSUME_(szValueName);
-    D2_CHECK(*szValueName != '\0');
-    D2_CHECKS_ASSUME_(*szValueName != '\0');
+    D2_CHECK(keyname);
+    D2_CHECKS_ASSUME_(keyname);
+    D2_CHECK(*keyname != '\0');
+    D2_CHECKS_ASSUME_(*keyname != '\0');
+    D2_CHECK(valuename);
+    D2_CHECKS_ASSUME_(valuename);
+    D2_CHECK(*valuename != '\0');
+    D2_CHECKS_ASSUME_(*valuename != '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    int nResult = InternalDeleteEntry(byFlags, pszSubKey, szValueName);
+    int nResult = InternalDeleteEntry(flags, keyname, valuename);
     return nResult;
 }
 
@@ -217,23 +217,23 @@ BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFla
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFlags, LPBYTE pbData, DWORD dwBufSize, LPDWORD pdwDataLen) {
+int32_t __stdcall SRegLoadData(char * keyname, char * valuename, int32_t flags, LPBYTE buffer, DWORD buffersize, LPDWORD bytesread) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(pszSubKey);
-    D2_CHECKS_ASSUME_(pszSubKey);
-    D2_CHECK(*pszSubKey != '\0');
-    D2_CHECKS_ASSUME_(*pszSubKey != '\0');
-    D2_CHECK(szValueName);
-    D2_CHECKS_ASSUME_(szValueName);
-    D2_CHECK(*szValueName != '\0');
-    D2_CHECKS_ASSUME_(*szValueName != '\0');
+    D2_CHECK(keyname);
+    D2_CHECKS_ASSUME_(keyname);
+    D2_CHECK(*keyname != '\0');
+    D2_CHECKS_ASSUME_(*keyname != '\0');
+    D2_CHECK(valuename);
+    D2_CHECKS_ASSUME_(valuename);
+    D2_CHECK(*valuename != '\0');
+    D2_CHECKS_ASSUME_(*valuename != '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    LPDWORD pdwDataLenActual = pdwDataLen;
-    if (!pdwDataLen) {
-      pdwDataLenActual = (LPDWORD)&pszSubKey;
+    LPDWORD pdwDataLenActual = bytesread;
+    if (!bytesread) {
+      pdwDataLenActual = (LPDWORD)&keyname;
     }
 
-    BOOL nResult = InternalLoadEntry(pszSubKey, szValueName, (uint8_t)nFlags, (LPDWORD)&szValueName, pbData, dwBufSize, pdwDataLenActual);
+    BOOL nResult = InternalLoadEntry(keyname, valuename, (uint8_t)flags, (LPDWORD)&valuename, buffer, buffersize, pdwDataLenActual);
     return nResult;
 }
 
@@ -243,37 +243,37 @@ int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFl
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlags, LPSTR szOutBuf, DWORD dwOutBufSize) {
+BOOL __stdcall SRegLoadString(char * keyname, char * valuename, int32_t flags, LPSTR buffer, DWORD buffersize) {
     DWORD dwType;
     DWORD dwDataLen;
     D2_CHECKS_BEGIN;
-    D2_CHECK(szSubKey);
-    D2_CHECKS_ASSUME_(szSubKey);
-    D2_CHECK(*szSubKey != '\0');
-    D2_CHECKS_ASSUME_(*szSubKey != '\0');
-    D2_CHECK(szValueName);
-    D2_CHECKS_ASSUME_(szValueName);
-    D2_CHECK(*szValueName != '\0');
-    D2_CHECKS_ASSUME_(*szValueName != '\0');
-    D2_CHECK(szOutBuf);
-    D2_CHECKS_ASSUME_(szOutBuf);
-    D2_CHECK(dwOutBufSize);
-    D2_CHECKS_ASSUME_(dwOutBufSize);
+    D2_CHECK(keyname);
+    D2_CHECKS_ASSUME_(keyname);
+    D2_CHECK(*keyname != '\0');
+    D2_CHECKS_ASSUME_(*keyname != '\0');
+    D2_CHECK(valuename);
+    D2_CHECKS_ASSUME_(valuename);
+    D2_CHECK(*valuename != '\0');
+    D2_CHECKS_ASSUME_(*valuename != '\0');
+    D2_CHECK(buffer);
+    D2_CHECKS_ASSUME_(buffer);
+    D2_CHECK(buffersize);
+    D2_CHECKS_ASSUME_(buffersize);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    if (!InternalLoadEntry(szSubKey, szValueName, (uint8_t)nFlags, &dwType, (LPBYTE)szOutBuf, dwOutBufSize, &dwDataLen)) {
+    if (!InternalLoadEntry(keyname, valuename, (uint8_t)flags, &dwType, (LPBYTE)buffer, buffersize, &dwDataLen)) {
       return 0;
     }
 
     switch (dwType) {
       case 4: // REG_DWORD
         {
-          DWORD dwValue = *(LPDWORD)szOutBuf;
-          wsprintfA(szOutBuf, "%u", dwValue);
+          DWORD dwValue = *(LPDWORD)buffer;
+          wsprintfA(buffer, "%u", dwValue);
         }
         break;
 
       case 1: // REG_SZ
-        szOutBuf[dwOutBufSize - 1 < dwDataLen ? dwOutBufSize - 1 : dwDataLen] = '\0';
+        buffer[buffersize - 1 < dwDataLen ? buffersize - 1 : dwDataLen] = '\0';
         break;
     }
 
@@ -286,34 +286,34 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t * pnOut) {
+BOOL __stdcall SRegLoadValue(char * keyname, char * valuename, uint8_t flags, int32_t * value) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(pTree);
-    D2_CHECKS_ASSUME_(pTree);
-    D2_CHECK(*pTree != '\0');
-    D2_CHECKS_ASSUME_(*pTree != '\0');
-    D2_CHECK(pKey);
-    D2_CHECKS_ASSUME_(pKey);
-    D2_CHECK(*pKey != '\0');
-    D2_CHECKS_ASSUME_(*pKey != '\0');
-    D2_CHECK(pnOut);
-    D2_CHECKS_ASSUME_(pnOut);
+    D2_CHECK(keyname);
+    D2_CHECKS_ASSUME_(keyname);
+    D2_CHECK(*keyname != '\0');
+    D2_CHECKS_ASSUME_(*keyname != '\0');
+    D2_CHECK(valuename);
+    D2_CHECKS_ASSUME_(valuename);
+    D2_CHECK(*valuename != '\0');
+    D2_CHECKS_ASSUME_(*valuename != '\0');
+    D2_CHECK(value);
+    D2_CHECKS_ASSUME_(value);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     DWORD dwType;
     char szBuffer[256];
     DWORD dwDataLen;
     szBuffer[0] = '\0';
-    if (!InternalLoadEntry(pTree, pKey, byFlags, &dwType, (LPBYTE)szBuffer, 0x100, &dwDataLen)) {
+    if (!InternalLoadEntry(keyname, valuename, flags, &dwType, (LPBYTE)szBuffer, 0x100, &dwDataLen)) {
       return 0;
     }
 
     switch (dwType) {
       case 4: // REG_DWORD
-        *pnOut = *(int32_t*)szBuffer;
+        *value = *(int32_t*)szBuffer;
         break;
 
       case 1: // REG_SZ
-        *pnOut = strtoul(szBuffer, nullptr, 0);
+        *value = strtoul(szBuffer, nullptr, 0);
         break;
     }
 
@@ -326,22 +326,22 @@ BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveData(char * pszSubKey, LPCSTR szValueName, uint32_t nFlags, BYTE * pbData, DWORD dwDataLen) {
+BOOL __stdcall SRegSaveData(char * keyname, LPCSTR valuename, uint32_t flags, BYTE * data, DWORD databytes) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(pszSubKey);
-    D2_CHECKS_ASSUME_(pszSubKey);
-    D2_CHECK(*pszSubKey != '\0');
-    D2_CHECKS_ASSUME_(*pszSubKey != '\0');
-    D2_CHECK(szValueName);
-    D2_CHECKS_ASSUME_(szValueName);
-    D2_CHECK(*szValueName != '\0');
-    D2_CHECKS_ASSUME_(*szValueName != '\0');
+    D2_CHECK(keyname);
+    D2_CHECKS_ASSUME_(keyname);
+    D2_CHECK(*keyname != '\0');
+    D2_CHECKS_ASSUME_(*keyname != '\0');
+    D2_CHECK(valuename);
+    D2_CHECKS_ASSUME_(valuename);
+    D2_CHECK(*valuename != '\0');
+    D2_CHECKS_ASSUME_(*valuename != '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    if (!pbData) {
-      pbData = (uint8_t*)"";
+    if (!data) {
+      data = (uint8_t*)"";
     }
 
-    int nResult = InternalSaveEntry(pszSubKey, szValueName, (nFlags & 0x80 | 0x60) >> 5, pbData, dwDataLen, nFlags);
+    int nResult = InternalSaveEntry(keyname, valuename, (flags & 0x80 | 0x60) >> 5, data, databytes, flags);
     return nResult;
 }
 
@@ -351,20 +351,20 @@ BOOL __stdcall SRegSaveData(char * pszSubKey, LPCSTR szValueName, uint32_t nFlag
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveString(char * pszSubKey, LPCSTR szValueName, int32_t nFlags, char * pszValue) {
+BOOL __stdcall SRegSaveString(char * keyname, LPCSTR valuename, int32_t flags, char * string) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(pszSubKey);
-    D2_CHECKS_ASSUME_(pszSubKey);
-    D2_CHECK(*pszSubKey != '\0');
-    D2_CHECKS_ASSUME_(*pszSubKey != '\0');
-    D2_CHECK(szValueName);
-    D2_CHECKS_ASSUME_(szValueName);
-    D2_CHECK(*szValueName != '\0');
-    D2_CHECKS_ASSUME_(*szValueName != '\0');
-    D2_CHECK(pszValue);
-    D2_CHECKS_ASSUME_(pszValue);
+    D2_CHECK(keyname);
+    D2_CHECKS_ASSUME_(keyname);
+    D2_CHECK(*keyname != '\0');
+    D2_CHECKS_ASSUME_(*keyname != '\0');
+    D2_CHECK(valuename);
+    D2_CHECKS_ASSUME_(valuename);
+    D2_CHECK(*valuename != '\0');
+    D2_CHECKS_ASSUME_(*valuename != '\0');
+    D2_CHECK(string);
+    D2_CHECKS_ASSUME_(string);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    return InternalSaveEntry(pszSubKey, szValueName, 1, (uint8_t*)pszValue, SSTR::SStrLen(pszValue) + 1, nFlags);
+    return InternalSaveEntry(keyname, valuename, 1, (uint8_t*)string, SSTR::SStrLen(string) + 1, flags);
 }
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveValue"
@@ -373,18 +373,18 @@ BOOL __stdcall SRegSaveString(char * pszSubKey, LPCSTR szValueName, int32_t nFla
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveValue(char * szRegistry, LPCSTR szRegistryKey, int32_t nFlags, int32_t nValue) {
+BOOL __stdcall SRegSaveValue(char * keyname, LPCSTR valuename, int32_t flags, int32_t value) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(szRegistry);
-    D2_CHECKS_ASSUME_(szRegistry);
-    D2_CHECK(*szRegistry != '\0');
-    D2_CHECKS_ASSUME_(*szRegistry != '\0');
-    D2_CHECK(szRegistryKey);
-    D2_CHECKS_ASSUME_(szRegistryKey);
-    D2_CHECK(*szRegistryKey != '\0');
-    D2_CHECKS_ASSUME_(*szRegistryKey != '\0');
+    D2_CHECK(keyname);
+    D2_CHECKS_ASSUME_(keyname);
+    D2_CHECK(*keyname != '\0');
+    D2_CHECKS_ASSUME_(*keyname != '\0');
+    D2_CHECK(valuename);
+    D2_CHECKS_ASSUME_(valuename);
+    D2_CHECK(*valuename != '\0');
+    D2_CHECKS_ASSUME_(*valuename != '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    int nResult = InternalSaveEntry(szRegistry, szRegistryKey, 4, (uint8_t*)&nValue, 4, nFlags);
+    int nResult = InternalSaveEntry(keyname, valuename, 4, (uint8_t*)&value, 4, flags);
     return nResult;
 }
 

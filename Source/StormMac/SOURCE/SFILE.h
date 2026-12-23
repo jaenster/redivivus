@@ -199,8 +199,8 @@ uint32_t SSignatureVerifyStreamGetSignatureLength(SSignatureData* pContext);
 void SSignatureVerifyStreamProvideData(SSignatureData* pContext, uint8_t* pData, size_t nSize);
 int SSignatureVerifyStreamFinish(SSignatureData* pContext, void* pModulus, void* pExponent);
 
-int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTraceFlags, const char* pCustomMsg,
-                     int32_t nMessageFlags, UINT nExitCode);
+int SErrDisplayError(uint32_t errorcode, const char* filename, int32_t linenumber, const char* description,
+                     int32_t recoverable, UINT exitcode);
 // mode 1 starts a CRC, 2 adds data, 4 finishes it
 void STORM_Crc32(const uint8_t* pData, int nSize, uint32_t* pCrc, uint32_t nMode);
 uint8_t STORM_IsCDVolume(int16_t nVRefNum);

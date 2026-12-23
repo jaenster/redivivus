@@ -114,19 +114,19 @@ uint32_t g_dwLogSetting2;
 // Nonzero: log text also goes to OutputDebugString.
 extern uint32_t gbCompressionDebugOutput;
 
-static SLogRecord* LockLog(uint32_t nHandle, uint32_t* pnSlotOut, int32_t bAllocate);
-static void FlushLog(SLogRecord* pLog);
-static BOOL OpenLogFile(const char* szFileName, HANDLE* pnFileHandle, uint32_t dwFlags);
+static SLogRecord* LockLog(uint32_t log, uint32_t* lockedhandle, int32_t createifnecessary);
+static void FlushLog(SLogRecord* logptr);
+static BOOL OpenLogFile(const char* filename, HANDLE* file, uint32_t flags);
 static BOOL SLOG_PrepareLog(SLogRecord* pLog);
-static void OutputTime(SLogRecord* pLog, int32_t bHasData);
+static void OutputTime(SLogRecord* logptr, int32_t show);
 static void SLOG_WriteIndentSpaces(SLogRecord* pLog);
 static int STORM_GetMacPathPrefixLength(char* szPath);
 
 // 1.14d mac: 00017c32
-void Storm::Source::SLog::SLogClose(uint32_t nHandle) {
+void Storm::Source::SLog::SLogClose(uint32_t log) {
     if (s_bInitialized == 1) {
         uint32_t nSlot;
-        SLogRecord* pLog = LockLog(nHandle, &nSlot, 0);
+        SLogRecord* pLog = LockLog(log, &nSlot, 0);
         if (pLog) {
             if (pLog->hFile) {
                 FlushLog(pLog);
@@ -148,27 +148,27 @@ void Storm::Source::SLog::SLogClose(uint32_t nHandle) {
 }
 
 // 1.14d mac: 00017ccf
-static SLogRecord* LockLog(uint32_t nHandle, uint32_t* pnSlotOut, int32_t bAllocate) {
-    if (nHandle == 0) {
-        *pnSlotOut = 0xFFFFFFFF;
+static SLogRecord* LockLog(uint32_t log, uint32_t* lockedhandle, int32_t createifnecessary) {
+    if (log == 0) {
+        *lockedhandle = 0xFFFFFFFF;
         return NULL;
     }
-    uint32_t nSlot = nHandle & 3;
+    uint32_t nSlot = log & 3;
     EnterCriticalSection(&s_aCritSect[nSlot]);
-    *pnSlotOut = nSlot;
+    *lockedhandle = nSlot;
     SLogRecord** ppNext = &s_apHead[nSlot];
     SLogRecord* pLog;
     while ((pLog = *ppNext) != NULL) {
-        if (pLog->nHandle == nHandle) {
+        if (pLog->nHandle == log) {
             return pLog;
         }
         ppNext = &pLog->pNext;
     }
-    if (bAllocate) {
+    if (createifnecessary) {
         pLog = (SLogRecord*)VirtualAlloc(NULL, sizeof(SLogRecord), MEM_COMMIT, PAGE_READWRITE);
         *ppNext = pLog;
         if (pLog) {
-            pLog->nHandle = nHandle;
+            pLog->nHandle = log;
             pLog->pNext = NULL;
             pLog->szFileName[0] = '\0';
             pLog->hFile = 0;
@@ -178,44 +178,44 @@ static SLogRecord* LockLog(uint32_t nHandle, uint32_t* pnSlotOut, int32_t bAlloc
         }
     }
     LeaveCriticalSection(&s_aCritSect[nSlot]);
-    *pnSlotOut = 0xFFFFFFFF;
+    *lockedhandle = 0xFFFFFFFF;
     return NULL;
 }
 
 // 1.14d mac: 00017da7
-static void FlushLog(SLogRecord* pLog) {
+static void FlushLog(SLogRecord* logptr) {
     DWORD dwBytesWritten;
-    if (pLog->nUsed) {
-        WriteFile(pLog->hFile, pLog->acBuffer, pLog->nUsed, &dwBytesWritten, NULL);
-        FlushFileBuffers(pLog->hFile);
-        pLog->nUsed = 0;
-        pLog->nLineStart = 0;
+    if (logptr->nUsed) {
+        WriteFile(logptr->hFile, logptr->acBuffer, logptr->nUsed, &dwBytesWritten, NULL);
+        FlushFileBuffers(logptr->hFile);
+        logptr->nUsed = 0;
+        logptr->nLineStart = 0;
     }
 }
 
 // 1.14d mac: 00017e0d
-BOOL Storm::Source::SLog::SLogCreate(const char* szFileName, uint32_t dwFlags, int* pLogHandle) {
+BOOL Storm::Source::SLog::SLogCreate(const char* filename, uint32_t flags, int* log) {
     bool bEmpty;
-    if (!pLogHandle || (bEmpty = *szFileName == '\0', *pLogHandle = 0, bEmpty) || !szFileName) {
+    if (!log || (bEmpty = *filename == '\0', *log = 0, bEmpty) || !filename) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return 0;
     }
     const char* szName = "";
-    uint32_t dwUsedFlags = dwFlags & ~SLOG_FLAG_OPEN_NOW;
-    if (!(dwFlags & SLOG_FLAG_NO_NAME)) {
-        szName = szFileName;
-        dwUsedFlags = dwFlags;
+    uint32_t dwUsedFlags = flags & ~SLOG_FLAG_OPEN_NOW;
+    if (!(flags & SLOG_FLAG_NO_NAME)) {
+        szName = filename;
+        dwUsedFlags = flags;
     }
     HANDLE hFile = 0;
     if ((dwUsedFlags & SLOG_FLAG_OPEN_NOW) && !OpenLogFile(szName, &hFile, dwUsedFlags)) {
         return 0;
     }
     uint32_t nHandle = ++s_nLastHandle;
-    *pLogHandle = nHandle;
+    *log = nHandle;
     uint32_t nSlot;
     SLogRecord* pLog = LockLog(nHandle, &nSlot, 1);
     if (!pLog) {
-        *pLogHandle = 0;
+        *log = 0;
         return 0;
     }
     pLog->hFile = hFile;
@@ -230,14 +230,14 @@ BOOL Storm::Source::SLog::SLogCreate(const char* szFileName, uint32_t dwFlags, i
 // 1.14d mac: 00017f20
 // A bare name goes under the log directory or the executable's; every directory on the path
 // is created; the file is created, or with SLOG_FLAG_APPEND opened and positioned at its end.
-static BOOL OpenLogFile(const char* szFileName, HANDLE* pnFileHandle, uint32_t dwFlags) {
+static BOOL OpenLogFile(const char* filename, HANDLE* file, uint32_t flags) {
     char szFullPath[MAX_PATH];
     char szDirPath[MAX_PATH];
-    if (!szFileName || *szFileName == '\0') {
-        *pnFileHandle = 0;
+    if (!filename || *filename == '\0') {
+        *file = 0;
         return 0;
     }
-    if (szFileName[1] != ':' && !SStrChr(szFileName, '\\')) {
+    if (filename[1] != ':' && !SStrChr(filename, '\\')) {
         EnterCriticalSection(&s_tDirCritSect);
         if (s_szLogDirectory[0] == '\0') {
             GetModuleFileName(GetModuleHandle(NULL), szFullPath, MAX_PATH);
@@ -246,23 +246,23 @@ static BOOL OpenLogFile(const char* szFileName, HANDLE* pnFileHandle, uint32_t d
                 *pSlash = '\0';
             }
             SStrPack(szFullPath, "\\", MAX_PATH);
-            SStrPack(szFullPath, szFileName, MAX_PATH);
+            SStrPack(szFullPath, filename, MAX_PATH);
         } else {
             uint32_t nLen = SStrCopy(szFullPath, s_szLogDirectory, MAX_PATH);
-            SStrCopy(szFullPath + nLen, szFileName, MAX_PATH - nLen);
+            SStrCopy(szFullPath + nLen, filename, MAX_PATH - nLen);
         }
         LeaveCriticalSection(&s_tDirCritSect);
-        szFileName = szFullPath;
+        filename = szFullPath;
     }
     // New files are text files of Storm's creator while the log is created.
     DWORD dwSavedCreator = g_dwNewFileCreator;
     DWORD dwSavedType = g_dwNewFileType;
     g_dwNewFileCreator = 'ttxt';
     g_dwNewFileType = 'ttro';
-    if (!szFileName) {
+    if (!filename) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
     } else {
-        SStrCopy(szDirPath, szFileName, MAX_PATH);
+        SStrCopy(szDirPath, filename, MAX_PATH);
         char* pEnd = SStrChrR(szDirPath, '\\');
         char* pAltEnd = SStrChrR(szDirPath, '/');
         if (pEnd < pAltEnd) {
@@ -287,11 +287,11 @@ static BOOL OpenLogFile(const char* szFileName, HANDLE* pnFileHandle, uint32_t d
         }
         CreateDirectory(szDirPath, NULL);
     }
-    HANDLE hFile = CreateFile(szFileName, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
-                              ((dwFlags & SLOG_FLAG_APPEND) >> 1) + CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
-    *pnFileHandle = hFile;
+    HANDLE hFile = CreateFile(filename, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
+                              ((flags & SLOG_FLAG_APPEND) >> 1) + CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+    *file = hFile;
     BOOL bOpened = hFile != 0;
-    if ((dwFlags & SLOG_FLAG_APPEND) && bOpened) {
+    if ((flags & SLOG_FLAG_APPEND) && bOpened) {
         SetFilePointer(hFile, 0, NULL, FILE_END);
     }
     g_dwNewFileType = dwSavedType;
@@ -331,21 +331,21 @@ void Storm::Source::SLog::SLogFlushAll(void) {
 }
 
 // 1.14d mac: 0001839a
-void SLogDump(uint32_t nHandle, const uint8_t* pData, uint32_t nLength) {
+void SLogDump(uint32_t log, const uint8_t* data, uint32_t bytes) {
     uint32_t nSlot;
-    SLogRecord* pLog = LockLog(nHandle, &nSlot, 0);
+    SLogRecord* pLog = LockLog(log, &nSlot, 0);
     if (!pLog) {
         return;
     }
     if (SLOG_PrepareLog(pLog)) {
-        for (uint32_t nRow = 0; nRow < nLength; nRow += 8) {
+        for (uint32_t nRow = 0; nRow < bytes; nRow += 8) {
             OutputTime(pLog, 0);
             SLOG_WriteIndentSpaces(pLog);
             sprintf(pLog->acBuffer + pLog->nUsed, "%04lx: ", (unsigned long)nRow);
             pLog->nUsed += SStrLen(pLog->acBuffer + pLog->nUsed);
             for (uint32_t nCol = nRow; nCol < nRow + 8; nCol++) {
-                if (nCol < nLength) {
-                    sprintf(pLog->acBuffer + pLog->nUsed, "%02x ", (unsigned)pData[nCol]);
+                if (nCol < bytes) {
+                    sprintf(pLog->acBuffer + pLog->nUsed, "%02x ", (unsigned)data[nCol]);
                     pLog->nUsed += SStrLen(pLog->acBuffer + pLog->nUsed);
                 } else {
                     pLog->nUsed += SStrCopy(pLog->acBuffer + pLog->nUsed, "   ", 0x7FFFFFFF);
@@ -356,8 +356,8 @@ void SLogDump(uint32_t nHandle, const uint8_t* pData, uint32_t nLength) {
             }
             for (uint32_t nCol = nRow; nCol < nRow + 8; nCol++) {
                 char cByte = 0;
-                if (nCol < nLength) {
-                    cByte = pData[nCol];
+                if (nCol < bytes) {
+                    cByte = data[nCol];
                     if (cByte >= ' ' && cByte != 0x7F) {
                         pLog->acBuffer[pLog->nUsed] = cByte;
                         pLog->acBuffer[pLog->nUsed + 1] = '\0';
@@ -401,8 +401,8 @@ static BOOL SLOG_PrepareLog(SLogRecord* pLog) {
 }
 
 // 1.14d mac: 0001869c
-static void OutputTime(SLogRecord* pLog, int32_t bHasData) {
-    if (pLog->bTimestamps) {
+static void OutputTime(SLogRecord* logptr, int32_t show) {
+    if (logptr->bTimestamps) {
         DWORD dwTick = GetTickCount();
         if (dwTick != s_dwLastTick) {
             s_dwLastTick = dwTick;
@@ -413,14 +413,14 @@ static void OutputTime(SLogRecord* pLog, int32_t bHasData) {
                     (unsigned)tTime.wMilliseconds);
             s_nTimeStampLength = SStrLen(s_szTimeStamp);
         }
-        char* pOut = pLog->acBuffer + pLog->nUsed;
-        if (bHasData) {
+        char* pOut = logptr->acBuffer + logptr->nUsed;
+        if (show) {
             SMemCopy(pOut, s_szTimeStamp, s_nTimeStampLength + 1);
         } else {
             memset(pOut, ' ', s_nTimeStampLength);
-            pLog->acBuffer[pLog->nUsed + s_nTimeStampLength] = '\0';
+            logptr->acBuffer[logptr->nUsed + s_nTimeStampLength] = '\0';
         }
-        pLog->nUsed += s_nTimeStampLength;
+        logptr->nUsed += s_nTimeStampLength;
     }
 }
 
@@ -453,13 +453,13 @@ BOOL SLogIsInitialized(void) {
 
 // 1.14d mac: 00018872
 // Sets the indent; returns the old one.
-uint32_t SLogSetAbsIndent(uint32_t nHandle, uint32_t nIndent) {
+uint32_t SLogSetAbsIndent(uint32_t log, uint32_t indent) {
     uint32_t nSlot;
-    SLogRecord* pLog = LockLog(nHandle, &nSlot, 0);
+    SLogRecord* pLog = LockLog(log, &nSlot, 0);
     uint32_t nOld = 0;
     if (pLog) {
         nOld = pLog->nIndent;
-        pLog->nIndent = nIndent;
+        pLog->nIndent = indent;
         LeaveCriticalSection(&s_aCritSect[nSlot]);
     }
     return nOld;
@@ -467,24 +467,24 @@ uint32_t SLogSetAbsIndent(uint32_t nHandle, uint32_t nIndent) {
 
 // 1.14d mac: 000188c7
 // Moves the indent by a delta; returns the old one.
-uint32_t Storm::Source::SLog::SLogSetIndent(uint32_t nHandle, int32_t nDelta) {
+uint32_t Storm::Source::SLog::SLogSetIndent(uint32_t log, int32_t deltaIndent) {
     uint32_t nSlot;
-    SLogRecord* pLog = LockLog(nHandle, &nSlot, 0);
+    SLogRecord* pLog = LockLog(log, &nSlot, 0);
     uint32_t nOld = 0;
     if (pLog) {
         nOld = pLog->nIndent;
-        pLog->nIndent = nDelta + nOld;
+        pLog->nIndent = deltaIndent + nOld;
         LeaveCriticalSection(&s_aCritSect[nSlot]);
     }
     return nOld;
 }
 
 // 1.14d mac: 0001891e
-void SLogSetTimestamp(uint32_t nHandle, uint32_t bTimestamps) {
+void SLogSetTimestamp(uint32_t log, uint32_t timeStamp) {
     uint32_t nSlot;
-    SLogRecord* pLog = LockLog(nHandle, &nSlot, 0);
+    SLogRecord* pLog = LockLog(log, &nSlot, 0);
     if (pLog) {
-        pLog->bTimestamps = bTimestamps;
+        pLog->bTimestamps = timeStamp;
         LeaveCriticalSection(&s_aCritSect[nSlot]);
     }
 }
@@ -517,10 +517,10 @@ void SLogPend(uint32_t nHandle, const char* szFormat, va_list pArgList) {
 }
 
 // 1.14d mac: 00018a6f
-void Storm::Source::SLog::SLogWrite(uint32_t nHandle, const char* szFormat, ...) {
+void Storm::Source::SLog::SLogWrite(uint32_t log, const char* format, ...) {
     va_list pArgs;
-    va_start(pArgs, szFormat);
-    SLogPend(nHandle, szFormat, pArgs);
+    va_start(pArgs, format);
+    SLogPend(log, format, pArgs);
     va_end(pArgs);
 }
 

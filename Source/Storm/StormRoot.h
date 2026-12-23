@@ -44,6 +44,6 @@ namespace Storm {
 
 // Function declarations
 // @blizzard SMsgBreakHandlerChain (SMSG.CPP)
-int __stdcall SMsgBreakHandlerChain(void * pUnderMouse);
+int __stdcall SMsgBreakHandlerChain(void * params);
 
 } // namespace Storm

@@ -123,8 +123,8 @@ SBIG_LOCAL void SBIG_ToBinaryAppend(ByteArray* pBytes, BigBuffer* pBig);
 // ---- the exports ----
 
 // 1.14d mac: 0000a629
-void Storm::Source::SBig::SBigAdd(BigData* pResult, BigData* pBigA, BigData* pBigB) {
-    BigBufferAdd(&pResult->tResult, &pBigA->tResult, &pBigB->tResult);
+void Storm::Source::SBig::SBigAdd(BigData* a, BigData* b, BigData* c) {
+    BigBufferAdd(&a->tResult, &b->tResult, &c->tResult);
 }
 
 // 1.14d mac: 0000a645
@@ -158,8 +158,8 @@ SBIG_LOCAL int32_t BigBufferCompare(BigBuffer* pA, BigBuffer* pB) {
 
 // 1.14d mac: 0000a7b6
 // The array of each buffer is freed, then the object itself.
-void Storm::Source::SBig::SBigDel(BigData* pBig) {
-    delete pBig;
+void Storm::Source::SBig::SBigDel(BigData* num) {
+    delete num;
 }
 
 // 1.14d mac: 0000a87e
@@ -239,8 +239,8 @@ SBIG_LOCAL void BigBufferDiv(BigBuffer* pQuotient, BigBuffer* pRemainder, BigBuf
 }
 
 // 1.14d mac: 0000ace5
-void Storm::Source::SBig::SBigFromBinary(BigData* pDstBignum, const void* pSrcBytes, uint32_t nByteCount) {
-    BigBufferFromBinary(&pDstBignum->tResult, pSrcBytes, nByteCount);
+void Storm::Source::SBig::SBigFromBinary(BigData* num, const void* data, uint32_t bytes) {
+    BigBufferFromBinary(&num->tResult, data, bytes);
 }
 
 // 1.14d mac: 0000ad01
@@ -263,15 +263,15 @@ SBIG_LOCAL void BigBufferFromBinary(BigBuffer* pResult, const void* pSrcBytes, u
 }
 
 // 1.14d mac: 0000ada4
-void Storm::Source::SBig::SBigFromUnsigned(BigData* pDstBignum, uint32_t dwValue) {
-    TSBaseArrayUiCopy(&pDstBignum->tResult, pDstBignum->tResult.m_offset, (uint32_t*)1);
-    pDstBignum->tResult.pData[pDstBignum->tResult.m_offset] = dwValue;
-    GrowToIndexNoZero(&pDstBignum->tResult, 1);
+void Storm::Source::SBig::SBigFromUnsigned(BigData* num, uint32_t val) {
+    TSBaseArrayUiCopy(&num->tResult, num->tResult.m_offset, (uint32_t*)1);
+    num->tResult.pData[num->tResult.m_offset] = val;
+    GrowToIndexNoZero(&num->tResult, 1);
 }
 
 // 1.14d mac: 0000ade7
-void Storm::Source::SBig::SBigMul(BigData* pResult, BigData* pBigA, BigData* pBigB) {
-    BigBufferMul(&pResult->tResult, &pBigA->tResult, &pBigB->tResult, &pResult->tStack);
+void Storm::Source::SBig::SBigMul(BigData* a, BigData* b, BigData* c) {
+    BigBufferMul(&a->tResult, &b->tResult, &c->tResult, &a->tStack);
 }
 
 // 1.14d mac: 0000ae0a
@@ -308,14 +308,14 @@ SBIG_LOCAL void BigBufferMulMod(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB
 }
 
 // 1.14d mac: 0000b032
-void Storm::Source::SBig::SBigNew(BigData** ppBigData) {
+void Storm::Source::SBig::SBigNew(BigData** num) {
     void* pMem = SMemAlloc(sizeof(BigData), SBIG_FILE, 0x51e, 0);
-    *ppBigData = pMem ? new (pMem) BigData : NULL;
+    *num = pMem ? new (pMem) BigData : NULL;
 }
 
 // 1.14d mac: 0000b0fd
-void Storm::Source::SBig::SBigPowMod(BigData* pResult, BigData* pBase, BigData* pExponent, BigData* pModulus) {
-    BigBufferPowMod(&pResult->tResult, &pBase->tResult, &pExponent->tResult, &pModulus->tResult, &pResult->tStack);
+void Storm::Source::SBig::SBigPowMod(BigData* a, BigData* b, BigData* c, BigData* d) {
+    BigBufferPowMod(&a->tResult, &b->tResult, &c->tResult, &d->tResult, &a->tStack);
 }
 
 // 1.14d mac: 0000b127
@@ -469,8 +469,8 @@ SBIG_LOCAL void BigBufferSquare(BigBuffer* pResult, BigBuffer* pInput, BigStack*
 }
 
 // 1.14d mac: 0000b731
-void Storm::Source::SBig::SBigSub(BigData* pResult, BigData* pBigA, BigData* pBigB) {
-    BigBufferSub(&pResult->tResult, &pBigA->tResult, &pBigB->tResult);
+void Storm::Source::SBig::SBigSub(BigData* a, BigData* b, BigData* c) {
+    BigBufferSub(&a->tResult, &b->tResult, &c->tResult);
 }
 
 // 1.14d mac: 0000b74d
@@ -486,17 +486,17 @@ SBIG_LOCAL void BigBufferSub(BigBuffer* pResult, BigBuffer* pLhs, BigBuffer* pRh
 }
 
 // 1.14d mac: 0000b819
-void Storm::Source::SBig::SBigToBinaryBuffer(BigData* pBigNum, void* pDest, uint32_t nMaxBytes, uint32_t* pnSize) {
-    pBigNum->tBytes.nCount = 0;
-    SBIG_ToBinaryAppend(&pBigNum->tBytes, &pBigNum->tResult);
-    if (pBigNum->tBytes.nCount < nMaxBytes) {
-        nMaxBytes = pBigNum->tBytes.nCount;
+void Storm::Source::SBig::SBigToBinaryBuffer(BigData* num, void* data, uint32_t maxBytes, uint32_t* bytes) {
+    num->tBytes.nCount = 0;
+    SBIG_ToBinaryAppend(&num->tBytes, &num->tResult);
+    if (num->tBytes.nCount < maxBytes) {
+        maxBytes = num->tBytes.nCount;
     }
-    if (0 < (int)nMaxBytes) {
-        memmove(pDest, pBigNum->tBytes.pData, nMaxBytes);
+    if (0 < (int)maxBytes) {
+        memmove(data, num->tBytes.pData, maxBytes);
     }
-    if (pnSize != NULL) {
-        *pnSize = nMaxBytes;
+    if (bytes != NULL) {
+        *bytes = maxBytes;
     }
 }
 

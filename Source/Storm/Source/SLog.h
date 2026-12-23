@@ -33,36 +33,36 @@ namespace Storm::Source::SLog {
 
 // Function declarations
 // @blizzard SLogClose (SLOG.CPP)
-void __stdcall SLogClose(uint32_t nHandle);
+void __stdcall SLogClose(uint32_t log);
 // @blizzard SLogCreate (SLOG.CPP)
-BOOL __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOut);
-// Adds nDelta to the log's indent (LOG.indent) and returns the previous indent; 0 if nHandle has no log.
+BOOL __stdcall SLogCreate(LPCSTR filename, uint32_t flags, int * log);
+// Adds deltaIndent to the log's indent (LOG.indent) and returns the previous indent; 0 if log has no log.
 // Provenance: 1.14d asm 00420120 (LockLog, [ctx+0x14] += delta); caller LogIndent.
-int32_t __stdcall SLogSetIndent(uint32_t nHandle, int32_t nDelta);
+int32_t __stdcall SLogSetIndent(uint32_t log, int32_t deltaIndent);
 // @blizzard SLogWrite (SLOG.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-void SLogWrite(uint32_t nHandle, const char * szFormat, ...);
+void SLogWrite(uint32_t log, const char * format, ...);
 #else
-void SLogWrite(uint32_t nHandle, char * szFormat, ...);
+void SLogWrite(uint32_t log, char * format, ...);
 #endif
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 // @blizzard SLogDump (SLOG.CPP)
-void __stdcall SLogDump(uint32_t nHandle, uint8_t * pData, uint32_t nLength);
+void __stdcall SLogDump(uint32_t log, uint8_t * data, uint32_t bytes);
 // @blizzard SLogFlush (SLOG.CPP)
-void __stdcall SLogFlush(uint32_t nHandle);
+void __stdcall SLogFlush(uint32_t log);
 // @blizzard SLogFlushAll (SLOG.CPP)
 void __stdcall SLogFlushAll();
 // @blizzard Init (SLOG.CPP)
 void __stdcall Init();
 // @blizzard SLogPend (SLOG.CPP)
-void SLogPend(uint32_t nHandle, char * szFormat, ...);
-// Sets the log's indent (LOG.indent) to nIndent and returns the previous indent; 0 if nHandle has no log.
+void SLogPend(uint32_t log, char * format, ...);
+// Sets the log's indent (LOG.indent) to indent and returns the previous indent; 0 if log has no log.
 // Provenance: 1.14d asm 004200e0 (LockLog, [ctx+0x14] = value).
-int32_t __stdcall SLogSetAbsIndent(uint32_t nHandle, int32_t nIndent);
+int32_t __stdcall SLogSetAbsIndent(uint32_t log, int32_t indent);
 // Sets LOG.timeStamp, which makes OutputTime prefix each entry with the local time.
 // Provenance: 1.14d asm 00420160 (LockLog, [ctx+0x18] = flag); name from the Mac PPC Storm import list (SLogSetTimestamp).
-void __stdcall SLogSetTimestamp(uint32_t nHandle, uint32_t bTimestamps);
+void __stdcall SLogSetTimestamp(uint32_t log, uint32_t timeStamp);
 // @blizzard SLogDestroy (SLOG.CPP)
 void __stdcall SLogDestroy();
 #endif // D2_MODULE_Storm

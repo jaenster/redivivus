@@ -22,7 +22,7 @@
       "dh": "7fc784e6",
       "paramStorage": [
         [
-          "pLog",
+          "logptr",
           "ESI:4"
         ]
       ]
@@ -50,15 +50,15 @@
       "dh": "d7e36fb7",
       "paramStorage": [
         [
-          "pnSlotOut",
+          "lockedhandle",
           "Stack[0x4]:4"
         ],
         [
-          "bAllocate",
+          "createifnecessary",
           "Stack[0x8]:4"
         ],
         [
-          "nHandle",
+          "log",
           "EDI:4"
         ]
       ]
@@ -83,7 +83,7 @@
       "dh": "886f1cff",
       "paramStorage": [
         [
-          "pLog",
+          "logptr",
           "EDI:4"
         ]
       ]
@@ -108,7 +108,7 @@
       "dh": "9a6e881d",
       "paramStorage": [
         [
-          "pLog",
+          "logptr",
           "ESI:4"
         ]
       ]
@@ -140,11 +140,11 @@
       "dh": "c51fcc87",
       "paramStorage": [
         [
-          "bHasData",
+          "show",
           "Stack[0x4]:4"
         ],
         [
-          "pLog",
+          "logptr",
           "EAX:4"
         ]
       ]
@@ -170,11 +170,11 @@
       "dh": "a3667940",
       "paramStorage": [
         [
-          "pTarget",
+          "logptr",
           "EDX:4"
         ],
         [
-          "nSlot",
+          "lockedhandle",
           "ESI:4"
         ]
       ]
@@ -198,7 +198,7 @@
       "dh": "6e9c5b6e",
       "paramStorage": [
         [
-          "nSlot",
+          "lockedhandle",
           "EAX:4"
         ]
       ]
@@ -226,7 +226,7 @@
       "dh": "1781376b",
       "paramStorage": [
         [
-          "nHandle",
+          "log",
           "Stack[0x4]:4"
         ]
       ]
@@ -254,15 +254,15 @@
       "dh": "7ee336e2",
       "paramStorage": [
         [
-          "szFileName",
+          "filename",
           "Stack[0x4]:4"
         ],
         [
-          "dwUnused",
+          "flags",
           "Stack[0x8]:4"
         ],
         [
-          "pnHandleOut",
+          "log",
           "Stack[0xc]:4"
         ]
       ]
@@ -295,15 +295,15 @@
       "dh": "c0a47d39",
       "paramStorage": [
         [
-          "nHandle",
+          "log",
           "Stack[0x4]:4"
         ],
         [
-          "pData",
+          "data",
           "Stack[0x8]:4"
         ],
         [
-          "nLength",
+          "bytes",
           "Stack[0xc]:4"
         ]
       ]
@@ -331,7 +331,7 @@
       "dh": "b8f0dc6f",
       "paramStorage": [
         [
-          "nHandle",
+          "log",
           "Stack[0x4]:4"
         ]
       ]
@@ -424,11 +424,11 @@
       "dh": "6e0dfdb6",
       "paramStorage": [
         [
-          "nHandle",
+          "log",
           "Stack[0x4]:4"
         ],
         [
-          "nIndent",
+          "indent",
           "Stack[0x8]:4"
         ]
       ]
@@ -456,11 +456,11 @@
       "dh": "6740890a",
       "paramStorage": [
         [
-          "nHandle",
+          "log",
           "Stack[0x4]:4"
         ],
         [
-          "nDelta",
+          "deltaIndent",
           "Stack[0x8]:4"
         ]
       ]
@@ -487,11 +487,11 @@
       "dh": "f3151583",
       "paramStorage": [
         [
-          "nHandle",
+          "log",
           "Stack[0x4]:4"
         ],
         [
-          "bTimestamps",
+          "timeStamp",
           "Stack[0x8]:4"
         ]
       ]

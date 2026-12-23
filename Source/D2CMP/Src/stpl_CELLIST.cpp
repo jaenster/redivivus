@@ -263,7 +263,7 @@ template<> void TSExplicitList<CELLIST, -572662307>::UnlinkNode(::CELLIST * pNod
     pSlot->m_next = 0;
 }
 
-template void TSExplicitList<CELLIST, -572662307>::SetLinkOffset(int32_t nLinkOffset);
+template void TSExplicitList<CELLIST, -572662307>::SetLinkOffset(int32_t linkoffset);
 
 template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::Next(::CELLIST * pNode) {
     TSLink<::CELLIST>* pLink = pNode ? (TSLink<::CELLIST>*)((char*)pNode + this->m_linkoffset) : &this->m_terminator;
@@ -433,7 +433,7 @@ template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChun
     }
 }
 
-template void TSExplicitList<CELLIST, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
+template void TSExplicitList<CELLIST, -572662307>::ChangeLinkOffset(int32_t linkoffset);
 
 // The list constructor: an empty list with link offset 0.
 // 00602710 is an out-of-line COMDAT copy with no callers.
