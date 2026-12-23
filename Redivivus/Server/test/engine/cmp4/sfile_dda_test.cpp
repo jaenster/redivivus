@@ -253,7 +253,7 @@ TEST_CASE("storm: SFileDda streams a WAVE from an MPQ into a DirectSound buffer"
     CHECK(buf.nVolume == -600);
     CHECK(buf.nPan == 300);
     CHECK(buf.nSetPosition == 0u);
-    CHECK(h->bStreamActive == 1);
+    CHECK(h->dda == 1);
 
     // The first chunk holds all 0x3000 samples and 0x1000 bytes of 8-bit silence; once it is in,
     // the buffer plays, and the second chunk is silence too.
@@ -289,7 +289,7 @@ TEST_CASE("storm: SFileDda streams a WAVE from an MPQ into a DirectSound buffer"
     CHECK(nEnd == 0x3000u);
 
     CHECK(F::SFileDdaEnd(h));
-    CHECK(h->bStreamActive == 0);
+    CHECK(h->dda == 0);
     // Storm made the buffer, so it releases it.
     CHECK(WaitFor([&] { return buf.nReleases == 1; }));
     CHECK(!F::SFileDdaGetVolume(h, &nVol, &nPan));

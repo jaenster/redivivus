@@ -658,7 +658,7 @@ TEST_CASE("storm: SFileGetArchiveName copies the path the archive was opened wit
 }
 
 TEST_CASE("storm: SFileGetArchiveInfo reports the open priority and the CD-ROM type" * doctest::may_fail()) {
-    // 64-bit divergence: SFileGetArchiveInfo (00415fa0) reads dword 0x46 (+0x118, nArchivePriority) and
+    // 64-bit divergence: SFileGetArchiveInfo (00415fa0) reads dword 0x46 (+0x118, priority) and
     // dword 0x44 (+0x110, nArchiveType == 3) of the record; with 8-byte links and handle those move.
     ENGINE_TEST_REQUIRE_DATA();
     Archive a(kPatchMpq, 0);
@@ -698,7 +698,7 @@ TEST_CASE("storm: SSignatureGenerate appends NGIS and an RSA signature that SSig
     CHECK(memcmp(v.data() + sizeof(kMessage) - 1 + 4, kMessageSig, 64) == 0);
     CHECK(S::SSignatureVerify(v.data(), nLen, (void *)kModulus, 64, (void *)kPublic, 4));
     // Fed in pieces through the stream API, the same data verifies.
-    D2SsigContextStrc * pCtx = nullptr;
+    SSignatureData * pCtx = nullptr;
     S::VerifyStreamBegin(&pCtx, 64, 4);
     CHECK(S::VerifyStreamGetSignatureLength(pCtx) == 68);
     for (uint32_t i = 0; i < nLen; i += 7) {

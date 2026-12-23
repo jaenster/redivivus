@@ -68,25 +68,25 @@ static void __fastcall ConvertBool(CMDDEF * cmdDef, char * str, uint32_t * outCo
       bSetFlags = TRUE;
       *outConsumed = 1;
     } else {
-      bSetFlags = ((uint8_t)cmdDef->nArgTypeFlags & 1) != 1;
+      bSetFlags = ((uint8_t)cmdDef->flags & 1) != 1;
     }
 
-    cmdDef->uValue.dwUnsignedValue &= ~cmdDef->dwSetMask;
+    cmdDef->currvalue.unsignedvalue &= ~cmdDef->setmask;
     if (bSetFlags) {
-      cmdDef->uValue.dwUnsignedValue = cmdDef->dwSetValue | cmdDef->uValue.dwUnsignedValue;
+      cmdDef->currvalue.unsignedvalue = cmdDef->setvalue | cmdDef->currvalue.unsignedvalue;
     }
 
-    pTradeBitmask = (uint32_t*)cmdDef->pVariable;
+    pTradeBitmask = (uint32_t*)cmdDef->variableptr;
     if (!pTradeBitmask) {
       return;
     }
 
-    *pTradeBitmask &= ~cmdDef->dwSetMask;
+    *pTradeBitmask &= ~cmdDef->setmask;
     if (!bSetFlags) {
       return;
     }
 
-    *(uint32_t*)cmdDef->pVariable |= cmdDef->dwSetValue;
+    *(uint32_t*)cmdDef->variableptr |= cmdDef->setvalue;
 }
 
 // Parses command-line integer argument using strtol (signed) or strtoul (unsigned) based on command definition flags. Stores parsed value and reports consumed character count. Copies result to external buffer if provided.
@@ -94,12 +94,12 @@ static void __fastcall ConvertBool(CMDDEF * cmdDef, char * str, uint32_t * outCo
 static void __stdcall ConvertNumber(CMDDEF * cmdDef, char * str, int * outConsumed) {
     uint32_t uParsedValue;
     char* pcParseEnd = 0;
-    if (cmdDef->nArgTypeFlags & 1) {
+    if (cmdDef->flags & 1) {
       uParsedValue = strtol(str, &pcParseEnd, 0);
-      cmdDef->uValue.bValue = uParsedValue;
+      cmdDef->currvalue.boolvalue = uParsedValue;
     } else {
       uParsedValue = strtoul(str, &pcParseEnd, 0);
-      cmdDef->uValue.bValue = uParsedValue;
+      cmdDef->currvalue.boolvalue = uParsedValue;
     }
     if (pcParseEnd) {
       *outConsumed = (int)(pcParseEnd - str);
@@ -108,16 +108,16 @@ static void __stdcall ConvertNumber(CMDDEF * cmdDef, char * str, int * outConsum
       pcStrEnd = SSTR::SStrLen(str);
       *outConsumed = pcStrEnd;
     }
-    if (!cmdDef->pVariable) {
+    if (!cmdDef->variableptr) {
       return;
     }
 
-    uint32_t nCopySize = cmdDef->dwVariableBytes;
+    uint32_t nCopySize = cmdDef->variablebytes;
     if (nCopySize > 4) {
       nCopySize = 4;
     }
 
-    SMem::SMemCopy(cmdDef->pVariable, &cmdDef->uValue, nCopySize);
+    SMem::SMemCopy(cmdDef->variableptr, &cmdDef->currvalue, nCopySize);
 }
 
 // @sourcefile .\SOURCE\SCMD.CPP
@@ -125,21 +125,21 @@ static void __stdcall ConvertNumber(CMDDEF * cmdDef, char * str, int * outConsum
 static void __stdcall ConvertString(CMDDEF * cmdDef, char * str, uint32_t * outConsumed) {
     uint32_t nLen = SSTR::SStrLen(str);
     *outConsumed = nLen;
-    if (cmdDef->uValue.szStringValue) {
-      SMem::SMemFree(cmdDef->uValue.szStringValue, ".\\SOURCE\\SCMD.CPP", 0x8b, 0);
+    if (cmdDef->currvalue.stringvalue) {
+      SMem::SMemFree(cmdDef->currvalue.stringvalue, ".\\SOURCE\\SCMD.CPP", 0x8b, 0);
     }
 
     uint32_t nFlags = 0;
     uint32_t nLine = 0x8c;
     char* szValueCopy = ".\\SOURCE\\SCMD.CPP";
     szValueCopy = (char*)SMem::SMemAlloc(SSTR::SStrLen(str) + 1, szValueCopy, nLine, nFlags);
-    cmdDef->uValue.szStringValue = szValueCopy;
+    cmdDef->currvalue.stringvalue = szValueCopy;
     SSTR::SStrCopy(szValueCopy, str, 0x7fffffff);
-    if (!cmdDef->pVariable) {
+    if (!cmdDef->variableptr) {
       return;
     }
 
-    SSTR::SStrCopy((char*)cmdDef->pVariable, str, cmdDef->dwVariableBytes);
+    SSTR::SStrCopy((char*)cmdDef->variableptr, str, cmdDef->variablebytes);
 }
 
 // @blizzard GenerateError (SCMD.CPP)
@@ -183,14 +183,14 @@ static void __stdcall GenerateError(uint32_t errorCode, pfnSCmdErrorCallback pfn
 
     SErr::SErrSetLastError(errorCode);
     CMDERROR sCallbackArgs;
-    sCallbackArgs.dwErrorCode = errorCode;
-    sCallbackArgs.pszItem = szItem;
-    sCallbackArgs.pszErrorText = szFmtBuf;
-    (*pfnCallback)(&sCallbackArgs.dwErrorCode);
+    sCallbackArgs.errorcode = errorCode;
+    sCallbackArgs.itemstr = szItem;
+    sCallbackArgs.errorstr = szFmtBuf;
+    (*pfnCallback)(&sCallbackArgs.errorcode);
 }
 
 // @blizzard ProcessFile (SCMD.CPP)
-static BOOL __stdcall ProcessFile(char * filename, StormCmdProcessingStrc * pProcessing, CMDDEF * * dwCmdList, pfnSCmdUnknownArgCallback pfnCallback, pfnSCmdErrorCallback pfnErrorCallback) {
+static BOOL __stdcall ProcessFile(char * filename, PROCESSING * pProcessing, CMDDEF * * dwCmdList, pfnSCmdUnknownArgCallback pfnCallback, pfnSCmdErrorCallback pfnErrorCallback) {
     DWORD dwBytesRead;
     HANDLE hFile = CreateFileA(filename, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
     if (hFile == (HANDLE)-1) {
@@ -275,17 +275,17 @@ static CMDDEF * __stdcall FindFlagDef(CMDDEF * cmdList, char * str, int minLen) 
     int nBestLen = minLen - 1;
     CMDDEF* pBest = 0;
     for (CMDDEF* pCmd = cmdList; pCmd; pCmd = (intptr_t)pCmd->pNext <= 0 ? nullptr : pCmd->pNext) {
-      int nCmdLen = pCmd->nTextLen;
+      int nCmdLen = pCmd->namelength;
       if (nCmdLen > nBestLen && nCmdLen <= nStrLen) {
         BOOL bMatch;
-        if (pCmd->nArgTypeFlags & 0x100) {
-          bMatch = !strncmp(pCmd->szName, str, nCmdLen);
+        if (pCmd->flags & 0x100) {
+          bMatch = !strncmp(pCmd->name, str, nCmdLen);
         } else {
-          bMatch = !_strnicmp(pCmd->szName, str, nCmdLen);
+          bMatch = !_strnicmp(pCmd->name, str, nCmdLen);
         }
 
         if (bMatch) {
-          nBestLen = pCmd->nTextLen;
+          nBestLen = pCmd->namelength;
           pBest = pCmd;
         }
       }
@@ -436,19 +436,19 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
       gStormCmdListHeadBackslash.head.pPrevLink = (StormLinkStrc*)ppBackslashCmdNode;
     }
 
-    SSTR::SStrCopy(pPrevLink->szName, szText, sizeof(pPrevLink->szName));
-    pPrevLink->nCmdGroupId = dwId;
-    pPrevLink->nTextLen = nTextLen;
-    pPrevLink->nArgTypeFlags = dwFlags;
-    pPrevLink->pVariable = pVariable;
-    pPrevLink->dwVariableBytes = dwVariableBytes;
-    pPrevLink->dwSetMask = dwSetMask;
-    pPrevLink->dwSetValue = dwSetValue;
-    pPrevLink->pfnCallback = pfnCallback;
+    SSTR::SStrCopy(pPrevLink->name, szText, sizeof(pPrevLink->name));
+    pPrevLink->id = dwId;
+    pPrevLink->namelength = nTextLen;
+    pPrevLink->flags = dwFlags;
+    pPrevLink->variableptr = pVariable;
+    pPrevLink->variablebytes = dwVariableBytes;
+    pPrevLink->setmask = dwSetMask;
+    pPrevLink->setvalue = dwSetValue;
+    pPrevLink->callback = pfnCallback;
     if (!(dwFlags & 0x30000) && dwFlags & 1) {
-      pPrevLink->uValue.dwUnsignedValue = dwSetValue;
+      pPrevLink->currvalue.unsignedvalue = dwSetValue;
     } else {
-      pPrevLink->uValue.bValue = 0;
+      pPrevLink->currvalue.boolvalue = 0;
     }
     if ((dwFlags & 0x3000000) == 0x1000000) {
       gbScmdHasPriorityCommand = 1;
@@ -467,7 +467,7 @@ static BOOL __fastcall PerformConversion(char * str, CMDDEF * cmdDef, int * outC
     CMDDEF* pOtherCmd;
     char* szSrcFile;
     *outConsumed = 0;
-    uint32_t nArgTypeFlags = cmdDef->nArgTypeFlags & 0x30000;
+    uint32_t nArgTypeFlags = cmdDef->flags & 0x30000;
     if (nArgTypeFlags) {
       if (nArgTypeFlags != 0x10000) {
         if (nArgTypeFlags != 0x20000) {
@@ -482,17 +482,17 @@ static BOOL __fastcall PerformConversion(char * str, CMDDEF * cmdDef, int * outC
       ConvertBool(cmdDef, str, (uint32_t*)outConsumed);
     }
 
-    cmdDef->bSupplied = 1;
-    if (cmdDef->pfnCallback) {
+    cmdDef->found = 1;
+    if (cmdDef->callback) {
       BOOL nCbResult;
-      sParams.dwFlags = cmdDef->nArgTypeFlags;
-      sParams.dwId = cmdDef->nCmdGroupId;
-      sParams.szName = cmdDef->szName;
-      sParams.pVariable = cmdDef->pVariable;
-      sParams.dwSetValue = cmdDef->dwSetValue;
-      sParams.dwSetMask = cmdDef->dwSetMask;
-      sParams.uValue = cmdDef->uValue;
-      nCbResult = cmdDef->pfnCallback(&sParams, str);
+      sParams.dwFlags = cmdDef->flags;
+      sParams.dwId = cmdDef->id;
+      sParams.szName = cmdDef->name;
+      sParams.pVariable = cmdDef->variableptr;
+      sParams.dwSetValue = cmdDef->setvalue;
+      sParams.dwSetMask = cmdDef->setmask;
+      sParams.uValue = cmdDef->currvalue;
+      nCbResult = cmdDef->callback(&sParams, str);
       if (!nCbResult) {
         return 0;
       }
@@ -506,23 +506,23 @@ static BOOL __fastcall PerformConversion(char * str, CMDDEF * cmdDef, int * outC
       }
 
       for (pOtherCmd = (CMDDEF*)pListHead->head.pNext; (intptr_t)pOtherCmd > 0; pOtherCmd = pOtherCmd->pNext) {
-        if (pOtherCmd->nCmdGroupId == cmdDef->nCmdGroupId) {
-          nArgTypeFlags = pOtherCmd->nArgTypeFlags & 0x30000;
-          if (nArgTypeFlags == (cmdDef->nArgTypeFlags & 0x30000) && pOtherCmd != cmdDef) {
-            pOtherCmd->bSupplied = 1;
+        if (pOtherCmd->id == cmdDef->id) {
+          nArgTypeFlags = pOtherCmd->flags & 0x30000;
+          if (nArgTypeFlags == (cmdDef->flags & 0x30000) && pOtherCmd != cmdDef) {
+            pOtherCmd->found = 1;
             if (nArgTypeFlags == 0x20000) {
-              if (pOtherCmd->uValue.szStringValue) {
-                SMem::SMemFree(pOtherCmd->uValue.szStringValue, ".\\SOURCE\\SCMD.CPP", 0x120, 0);
+              if (pOtherCmd->currvalue.stringvalue) {
+                SMem::SMemFree(pOtherCmd->currvalue.stringvalue, ".\\SOURCE\\SCMD.CPP", 0x120, 0);
               }
 
               nFlags = 0;
               nLine = 0x121;
               szSrcFile = ".\\SOURCE\\SCMD.CPP";
-              szSrcFile = (char*)SMem::SMemAlloc(SSTR::SStrLen(cmdDef->uValue.szStringValue) + 1, szSrcFile, nLine, nFlags);
-              pOtherCmd->uValue.szStringValue = szSrcFile;
-              SSTR::SStrCopy(szSrcFile, cmdDef->uValue.szStringValue, 0x7fffffff);
+              szSrcFile = (char*)SMem::SMemAlloc(SSTR::SStrLen(cmdDef->currvalue.stringvalue) + 1, szSrcFile, nLine, nFlags);
+              pOtherCmd->currvalue.stringvalue = szSrcFile;
+              SSTR::SStrCopy(szSrcFile, cmdDef->currvalue.stringvalue, 0x7fffffff);
             } else {
-              pOtherCmd->uValue = cmdDef->uValue;
+              pOtherCmd->currvalue = cmdDef->currvalue;
             }
           }
         }
@@ -535,23 +535,23 @@ static BOOL __fastcall PerformConversion(char * str, CMDDEF * cmdDef, int * outC
 }
 
 // @blizzard ProcessCurrentFlag (SCMD.CPP)
-static BOOL __thiscall ProcessCurrentFlag(StormCmdProcessingStrc * pProcessing, char * szArgLine, int * outConsumed) {
+static BOOL __thiscall ProcessCurrentFlag(PROCESSING * pProcessing, char * szArgLine, int * outConsumed) {
     *outConsumed = 0;
-    CMDDEF* cmdDef = pProcessing->pCmdDef;
-    pProcessing->pCmdDef = 0;
+    CMDDEF* cmdDef = pProcessing->ptr;
+    pProcessing->ptr = 0;
     while (cmdDef) {
       int nArgConsumed;
       if (!PerformConversion(szArgLine, cmdDef, &nArgConsumed)) {
         return 0;
       }
       *outConsumed = *outConsumed > nArgConsumed ? *outConsumed : nArgConsumed;
-      cmdDef = FindFlagDef((intptr_t)cmdDef->pNext <= 0 ? nullptr : cmdDef->pNext, pProcessing->szName, pProcessing->nNameLen);
+      cmdDef = FindFlagDef((intptr_t)cmdDef->pNext <= 0 ? nullptr : cmdDef->pNext, pProcessing->name, pProcessing->namelength);
     }
     return 1;
 }
 
 // @blizzard ProcessFlags (SCMD.CPP)
-static BOOL __stdcall ProcessFlags(char * szText, StormCmdProcessingStrc * pProcessing, pfnSCmdErrorCallback pfnErrorCallback) {
+static BOOL __stdcall ProcessFlags(char * szText, PROCESSING * pProcessing, pfnSCmdErrorCallback pfnErrorCallback) {
     char szLastFlag[256];
     szLastFlag[0] = '\0';
     while (*szText) {
@@ -564,7 +564,7 @@ static BOOL __stdcall ProcessFlags(char * szText, StormCmdProcessingStrc * pProc
           SSTR::SStrCopy(szLastFlag + nFlagLen, szText, sizeof(szLastFlag));
           pCmdDef = FindFlagDef((CMDDEF*)STORMLIST_GetHead(&gStormCmdListHeadSlash), szLastFlag, 0);
           if (pCmdDef) {
-            nFlagLen = pCmdDef->nTextLen;
+            nFlagLen = pCmdDef->namelength;
             szLastFlag[nFlagLen] = '\0';
             break;
           }
@@ -583,11 +583,11 @@ static BOOL __stdcall ProcessFlags(char * szText, StormCmdProcessingStrc * pProc
         ++szText;
       }
 
-      pProcessing->pCmdDef = pCmdDef;
-      pProcessing->nNameLen = nFlagLen;
-      SSTR::SStrCopy(pProcessing->szName, szLastFlag, 0x7fffffff);
+      pProcessing->ptr = pCmdDef;
+      pProcessing->namelength = nFlagLen;
+      SSTR::SStrCopy(pProcessing->name, szLastFlag, 0x7fffffff);
       // A flag that takes data and has none here waits for the next token.
-      if (!*szText && (pCmdDef->nArgTypeFlags & 0x30000)) {
+      if (!*szText && (pCmdDef->flags & 0x30000)) {
         return 1;
       }
 
@@ -603,17 +603,17 @@ static BOOL __stdcall ProcessFlags(char * szText, StormCmdProcessingStrc * pProc
 }
 
 // @blizzard ProcessToken (SCMD.CPP)
-static BOOL __fastcall ProcessToken(char * str, int noFileExpand, StormCmdProcessingStrc * pProcessing, CMDDEF * * cmdDefPtr, pfnSCmdUnknownArgCallback unknownCb, pfnSCmdErrorCallback errorCb) {
+static BOOL __fastcall ProcessToken(char * str, int noFileExpand, PROCESSING * pProcessing, CMDDEF * * cmdDefPtr, pfnSCmdUnknownArgCallback unknownCb, pfnSCmdErrorCallback errorCb) {
     if (*str == '@' && !noFileExpand) {
       return ProcessFile(str + 1, pProcessing, cmdDefPtr, unknownCb, errorCb);
     }
 
     if (SSTR::SStrChr("-/", *str) && !noFileExpand) {
-      pProcessing->pCmdDef = 0;
+      pProcessing->ptr = 0;
       return ProcessFlags(str + 1, pProcessing, errorCb);
     }
 
-    if (pProcessing->pCmdDef) {
+    if (pProcessing->ptr) {
       int nDataChars;
       return ProcessCurrentFlag(pProcessing, str, &nDataChars);
     }
@@ -649,8 +649,8 @@ uint32_t __stdcall SCmdCheckId(int nCmdId) {
       }
 
       for (pCmdNode = (CMDDEF*)pListHead->head.pNext; (intptr_t)pCmdNode > 0; pCmdNode = pCmdNode->pNext) {
-        if (pCmdNode->nCmdGroupId == nCmdId) {
-          return pCmdNode->bSupplied;
+        if (pCmdNode->id == nCmdId) {
+          return pCmdNode->found;
         }
       }
 
@@ -677,9 +677,9 @@ uint32_t __stdcall SCmdDestroy() {
       }
 
       for (pNode = pListHead->head.pNext; pNode > 0; pNode = (intptr_t)((CMDDEF*)pNode)->pNext) {
-        if ((((CMDDEF*)pNode)->nArgTypeFlags & 0x30000) == 0x20000 && ((CMDDEF*)pNode)->uValue.szStringValue) {
-          SMem::SMemFree(((CMDDEF*)pNode)->uValue.szStringValue, ".\\SOURCE\\SCMD.CPP", 0x212, 0);
-          ((CMDDEF*)pNode)->uValue.szStringValue = 0;
+        if ((((CMDDEF*)pNode)->flags & 0x30000) == 0x20000 && ((CMDDEF*)pNode)->currvalue.stringvalue) {
+          SMem::SMemFree(((CMDDEF*)pNode)->currvalue.stringvalue, ".\\SOURCE\\SCMD.CPP", 0x212, 0);
+          ((CMDDEF*)pNode)->currvalue.stringvalue = 0;
         }
       }
 
@@ -708,8 +708,8 @@ int __stdcall SCmdGetNum(int nCmdId) {
       }
 
       for (pCmdNode = (CMDDEF*)pListHead->head.pNext; (intptr_t)pCmdNode > 0; pCmdNode = pCmdNode->pNext) {
-        if (pCmdNode->nCmdGroupId == nCmdId) {
-          return pCmdNode->uValue.bValue;
+        if (pCmdNode->id == nCmdId) {
+          return pCmdNode->currvalue.boolvalue;
         }
       }
 
@@ -744,9 +744,9 @@ uint32_t __stdcall SCmdGetString(int dwCmdId, char * szText, int dwBufferSize) {
       }
 
       for (pCmdNode = (CMDDEF*)pListHead->head.pNext; (intptr_t)pCmdNode > 0; pCmdNode = pCmdNode->pNext) {
-        if (pCmdNode->nCmdGroupId == dwCmdId) {
-          if (pCmdNode->uValue.szStringValue) {
-            SSTR::SStrCopy(szText, pCmdNode->uValue.szStringValue, dwBufferSize);
+        if (pCmdNode->id == dwCmdId) {
+          if (pCmdNode->currvalue.stringvalue) {
+            SSTR::SStrCopy(szText, pCmdNode->currvalue.stringvalue, dwBufferSize);
           }
 
           return 1;
@@ -776,7 +776,7 @@ BOOL __stdcall SCmdRegisterArgList(ARGLIST * pArgList, uint32_t nCount) {
 
     do {
       BOOL bRegistered;
-      bRegistered = SCmdRegisterArgument(pArgList->dwFlags, pArgList->dwId, pArgList->szName, nullptr, 0, 1, -1, pArgList->pfnCallback);
+      bRegistered = SCmdRegisterArgument(pArgList->flags, pArgList->id, pArgList->name, nullptr, 0, 1, -1, pArgList->callback);
       if (!bRegistered) {
         return 0;
       }
@@ -789,7 +789,7 @@ BOOL __stdcall SCmdRegisterArgList(ARGLIST * pArgList, uint32_t nCount) {
 }
 
 // @blizzard ProcessString (SCMD.CPP)
-BOOL __fastcall ProcessString(char * * ppszCursor, StormCmdProcessingStrc * pProcessing, CMDDEF * * pCmdList, pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback) {
+BOOL __fastcall ProcessString(char * * ppszCursor, PROCESSING * pProcessing, CMDDEF * * pCmdList, pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback) {
     while (**ppszCursor) {
       char* pszNext = *ppszCursor;
       char szTokenBuf[256];
@@ -827,7 +827,7 @@ int __stdcall SCmdProcess(char * szCommandLine, int bSkipFirstToken, pfnSCmdUnkn
       SSTR::SStrTokenize(&szCommandLine, nullptr, 0, " ,;\"\t\n\r\x1a", nullptr);
     }
 
-    StormCmdProcessingStrc sProcessing;
+    PROCESSING sProcessing;
     SMem::SMemZero(&sProcessing, sizeof(sProcessing));
     CMDDEF* pNextArg = (CMDDEF*)(gStormCmdListHeadBackslash.head.pNext <= 0 ? 0 : gStormCmdListHeadBackslash.head.pNext);
     if (!ProcessString(&szCommandLine, &sProcessing, &pNextArg, pfnUnknownCallback, pfnErrorCallback)) {
@@ -836,7 +836,7 @@ int __stdcall SCmdProcess(char * szCommandLine, int bSkipFirstToken, pfnSCmdUnkn
 
     BOOL bAllFilled = TRUE;
     while (pNextArg && bAllFilled) {
-      if ((pNextArg->nArgTypeFlags & 0x3000000) == 0x2000000) {
+      if ((pNextArg->flags & 0x3000000) == 0x2000000) {
         bAllFilled = FALSE;
       } else {
         pNextArg = (intptr_t)pNextArg->pNext <= 0 ? nullptr : pNextArg->pNext;

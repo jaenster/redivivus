@@ -50,7 +50,7 @@ and the row below says so.
 |`SFileOpenFile(Ex)`, `SFileOpenFileAsArchive`, `SFileLoadFileEx`|SFile: the name is hashed through `NormalizationTable` (SFile.cpp:1367), which upper-cases and turns `/` into `\`|The 1.14d functions of the same name, given the name with `/` turned into `\` (1.14d `Hash` upper-cases only)|
 |`SFileAuthenticateArchive`|SFile: the weak-signature key is the `BLIZZARDKEY` resource (type 256) of the executable|The 1.14d function, which reads the same resource. Only mocheck calls it, and `mocheck/mocheck.rc` carries the key, as the 2024 mocheck.exe does|
 |`SFileGetFileTime`|SFile|1.14d's internal `GetFileTimestamp`, which behaves the same|
-|`SFileGetFileCrc`|SFile: the `(attributes)` CRC of an archived file; 0 for a disk file|Read from the 1.14d block entry (`D2MPQBlockEntryStrc::dwCRC32`); 1.14d has no export for it|
+|`SFileGetFileCrc`|SFile: the `(attributes)` CRC of an archived file; 0 for a disk file|Read from the 1.14d block entry (`BLOCKENTRY::dwCRC32`); 1.14d has no export for it|
 |`SFileCalcFileCrc`|Opens the disk file (share 3), reads it in 0x8000-byte chunks, CRC-32; 0 on failure|Written in compat. The 1.14d one in `Source/Storm/Source/SFile.cpp` never returns its result|
 |`SFileReopenFileNative`|Refuses an entry with any of the flags 0x1ff00. Otherwise opens the loose file, or the archive positioned at the entry's data|Path and offset come from the 1.14d file record (`szFilePath`, or archive path plus `nArchiveOffset + dwFilePos`). It opens with `OsCreateFile`|
 |`MD5` class|SFileCommon.h, 16 bytes|Header only|

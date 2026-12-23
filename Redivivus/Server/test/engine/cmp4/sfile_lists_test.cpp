@@ -51,7 +51,7 @@ struct Records {
         list.head.pNext = ~(intptr_t)&list.head;
         for (int i = 0; i < 3; i++) {
             a[i] = (ARCHIVEREC *)calloc(1, sizeof(ARCHIVEREC));
-            a[i]->hFile = INVALID_HANDLE_VALUE;
+            a[i]->handle = INVALID_HANDLE_VALUE;
             StormLinkStrc * pLink = (StormLinkStrc *)a[i];
             pLink->pPrevLink = list.head.pPrevLink;
             pLink->pNext = list.head.pPrevLink->pNext;
@@ -148,11 +148,11 @@ TEST_CASE("storm: the archive record's delete wrappers unlink it and free it on 
         // Flag 1 frees the record through SMemFree.
         ARCHIVEREC * p = (ARCHIVEREC *)Storm::Source::SMem::SMemAlloc(sizeof(ARCHIVEREC), "cmp4", 0, 8);
         REQUIRE(p != nullptr);
-        p->hFile = INVALID_HANDLE_VALUE;
+        p->handle = INVALID_HANDLE_VALUE;
         CHECK(F::FreeArchiveRecord2(p, 1) == p);
         ARCHIVEREC * q = (ARCHIVEREC *)Storm::Source::SMem::SMemAlloc(sizeof(ARCHIVEREC), "cmp4", 0, 8);
         REQUIRE(q != nullptr);
-        q->hFile = INVALID_HANDLE_VALUE;
+        q->handle = INVALID_HANDLE_VALUE;
         CHECK(F::FreeArchiveRecord1(q, 1) == q);
     }
 }
@@ -160,14 +160,14 @@ TEST_CASE("storm: the archive record's delete wrappers unlink it and free it on 
 TEST_CASE("storm: archive references count up and the last release frees the record") {
     ARCHIVEREC * p = (ARCHIVEREC *)Storm::Source::SMem::SMemAlloc(sizeof(ARCHIVEREC), "cmp4", 0, 8);
     REQUIRE(p != nullptr);
-    p->hFile = INVALID_HANDLE_VALUE;
-    p->nRefCount = 1;
+    p->handle = INVALID_HANDLE_VALUE;
+    p->refcount = 1;
     F::AddRefArchiveRecord(p);
-    CHECK(p->nRefCount == 2);
+    CHECK(p->refcount == 2);
     F::AddRefArchiveRecord(nullptr);
     // DestroyFileRecord is the archive record's release: one reference left keeps it.
     F::DestroyFileRecord((FILEREC *)p);
-    CHECK(p->nRefCount == 1);
+    CHECK(p->refcount == 1);
     F::DestroyFileRecord((FILEREC *)p);
     F::DestroyFileRecord(nullptr);
 
@@ -178,8 +178,8 @@ TEST_CASE("storm: archive references count up and the last release frees the rec
     CHECK(F::CheckArchiveHasBaseArchive2((intptr_t)&t) == 0);
     CHECK(F::CheckArchiveDontCloseHandle((intptr_t)&t) == 0);
     CHECK(F::CheckArchiveDontCloseHandle2((intptr_t)&t) == 0);
-    t.pBaseArchive = &t;
-    t.bDontCloseHandle = (FILEREC *)&t;
+    t.parentArchive = &t;
+    t.ownerarchivefile = (FILEREC *)&t;
     CHECK(F::CheckArchiveHasBaseArchive((intptr_t)&t) == 1);
     CHECK(F::CheckArchiveHasBaseArchive2((intptr_t)&t) == 1);
     CHECK(F::CheckArchiveDontCloseHandle((intptr_t)&t) == 1);
@@ -223,10 +223,10 @@ TEST_CASE("storm: SFILE's list and link constructors build empty lists and unlin
     CHECK(F::InitFileRecord(&f) == &f);
     CHECK(f.pPrevLink == nullptr);
     CHECK(f.pNext == nullptr);
-    CHECK(f.hFile == INVALID_HANDLE_VALUE);
-    CHECK(f.pArchive == nullptr);
-    CHECK(f.pSectorTable == nullptr);
-    CHECK(f.pReadBuffer == nullptr);
+    CHECK(f.handle == INVALID_HANDLE_VALUE);
+    CHECK(f.archive == nullptr);
+    CHECK(f.sectoroffsettable == nullptr);
+    CHECK(f.readaheadbuffer == nullptr);
 }
 
 TEST_CASE("storm: the four-dword helpers and the null-link fallbacks") {

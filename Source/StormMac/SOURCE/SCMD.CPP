@@ -71,15 +71,15 @@ struct CMDDEF {
     CMDDEF* pNextElement;  // 0x04: next element; at the end the terminator link | 1
     uint32_t dwFlags;      // 0x08: 0x30000 value type (0 flag, 0x10000 number, 0x20000 string), 0x3000000 kind
     int32_t nGroupId;      // 0x0C
-    char szName[16];       // 0x10
+    char name[16];       // 0x10
     int32_t nNameLen;      // 0x20
-    uint32_t dwSetValue;   // 0x24
-    uint32_t dwSetMask;    // 0x28
-    void* pVariable;       // 0x2C
+    uint32_t setvalue;   // 0x24
+    uint32_t setmask;    // 0x28
+    void* variableptr;       // 0x2C
     int32_t nVariableSize; // 0x30
-    CMDCALLBACK pfnCallback;  // 0x34
-    int32_t bSupplied;     // 0x38
-    uintptr_t uValue;      // 0x3C
+    CMDCALLBACK callback;  // 0x34
+    int32_t found;     // 0x38
+    uintptr_t currvalue;      // 0x3C
 };
 
 // The cursor of a parse: the definition a switch matched, its text and length.
@@ -143,9 +143,9 @@ BOOL SCmdDestroy(void) {
     for (int nList = 0; nList != 2; nList++) {
         CMDLIST* pList = nList != 0 ? &s_tFlagList : &s_tArgList;
         for (CMDDEF* pFlag = ListElement(pList->pFirst); !ListIsTerminator(pFlag); pFlag = ListRawNext(pList, pFlag)) {
-            if ((pFlag->dwFlags & 0x30000) == 0x20000 && pFlag->uValue != 0) {
-                SMemFree((void*)pFlag->uValue, SCMD_FILE, 0x21a, 0);
-                pFlag->uValue = 0;
+            if ((pFlag->dwFlags & 0x30000) == 0x20000 && pFlag->currvalue != 0) {
+                SMemFree((void*)pFlag->currvalue, SCMD_FILE, 0x21a, 0);
+                pFlag->currvalue = 0;
             }
         }
     }
@@ -269,7 +269,7 @@ static BOOL ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, CMDDEF
                         SStrCopy(pProcessing->szName, szName, 0x7fffffff);
                         const char* pszArg = pszValue + nNameLen;
                         if (*pszArg == '\0' && (pFound->dwFlags & 0x30000) != 0) {
-                            pFound->bSupplied = 1;
+                            pFound->found = 1;
                             break;
                         }
                         int nUsed;
@@ -376,20 +376,20 @@ BOOL Storm::Source::SCmdRegisterArgument(uint32_t dwFlags, uint32_t nGroupId, ch
     } else {
         pDef = TSList_NewNode(&s_tArgList, 2, 0, 0);
     }
-    SStrCopy(pDef->szName, szName, 0x10);
+    SStrCopy(pDef->name, szName, 0x10);
     pDef->nGroupId = nGroupId;
     pDef->nNameLen = nNameLen;
     pDef->dwFlags = dwFlags;
-    pDef->pVariable = pVariable;
+    pDef->variableptr = pVariable;
     pDef->nVariableSize = nVariableSize;
-    pDef->dwSetValue = nSetValue;
-    pDef->dwSetMask = nSetMask;
-    pDef->pfnCallback = pfnCallback;
+    pDef->setvalue = nSetValue;
+    pDef->setmask = nSetMask;
+    pDef->callback = pfnCallback;
     int nInitial = 0;
     if ((dwFlags & 0x30001) == 1) {
         nInitial = nSetValue;
     }
-    pDef->uValue = nInitial;
+    pDef->currvalue = nInitial;
     if ((dwFlags & 0x3000000) == 0x1000000) {
         s_bAddedOptional = 1;
     }
@@ -398,10 +398,10 @@ BOOL Storm::Source::SCmdRegisterArgument(uint32_t dwFlags, uint32_t nGroupId, ch
 
 // One definition of the list SCmdRegisterArgList takes: the four words of an argument.
 struct ARGLIST {
-    uint32_t dwFlags;
+    uint32_t flags;
     uint32_t nGroupId;
     char* szText;
-    int (*pfnCallback)(CMDPARAMS*, char*);
+    int (*callback)(CMDPARAMS*, char*);
 };
 
 // 1.14d mac: 0000dc63
@@ -411,8 +411,8 @@ BOOL Storm::Source::SCmdRegisterArgList(ARGLIST* pCmdDefArray, uint32_t nCount) 
         return 0;
     }
     for (uint32_t nIndex = 0; nIndex < nCount; nIndex++) {
-        if (!SCmdRegisterArgument(pCmdDefArray->dwFlags, pCmdDefArray->nGroupId, pCmdDefArray->szText, NULL, 0, 1, -1,
-                                  pCmdDefArray->pfnCallback)) {
+        if (!SCmdRegisterArgument(pCmdDefArray->flags, pCmdDefArray->nGroupId, pCmdDefArray->szText, NULL, 0, 1, -1,
+                                  pCmdDefArray->callback)) {
             return 0;
         }
         pCmdDefArray++;
@@ -452,14 +452,14 @@ static void ConvertBool(CMDDEF* pDef, const char* szValue, uint32_t* pnConsumed)
     } else {
         bSet = true;
     }
-    pDef->uValue &= ~pDef->dwSetMask;
+    pDef->currvalue &= ~pDef->setmask;
     if (bSet) {
-        pDef->uValue |= pDef->dwSetValue;
+        pDef->currvalue |= pDef->setvalue;
     }
-    if (pDef->pVariable != NULL) {
-        *(uint32_t*)pDef->pVariable &= ~pDef->dwSetMask;
+    if (pDef->variableptr != NULL) {
+        *(uint32_t*)pDef->variableptr &= ~pDef->setmask;
         if (bSet) {
-            *(uint32_t*)pDef->pVariable |= pDef->dwSetValue;
+            *(uint32_t*)pDef->variableptr |= pDef->setvalue;
         }
     }
 }
@@ -468,15 +468,15 @@ static void ConvertBool(CMDDEF* pDef, const char* szValue, uint32_t* pnConsumed)
 static void ConvertNumber(CMDDEF* pDef, const char* szValue, uint32_t* pnConsumed) {
     char* pszEnd = NULL;
     if ((pDef->dwFlags & 1) != 0) {
-        pDef->uValue = strtol(szValue, &pszEnd, 0);
+        pDef->currvalue = strtol(szValue, &pszEnd, 0);
     } else {
-        pDef->uValue = strtoul(szValue, &pszEnd, 0);
+        pDef->currvalue = strtoul(szValue, &pszEnd, 0);
     }
     *pnConsumed = pszEnd != NULL ? (uint32_t)(pszEnd - szValue) : SStrLen(szValue);
-    if (pDef->pVariable != NULL) {
+    if (pDef->variableptr != NULL) {
         int nSize = (uint32_t)pDef->nVariableSize < sizeof(uint32_t) ? pDef->nVariableSize : (int)sizeof(uint32_t);
         if (nSize > 0) {
-            memmove(pDef->pVariable, &pDef->uValue, nSize);
+            memmove(pDef->variableptr, &pDef->currvalue, nSize);
         }
     }
 }
@@ -484,13 +484,13 @@ static void ConvertNumber(CMDDEF* pDef, const char* szValue, uint32_t* pnConsume
 // A string: the definition keeps its own copy; the variable takes one of its size.
 static void ConvertString(CMDDEF* pDef, const char* szValue, uint32_t* pnConsumed) {
     *pnConsumed = SStrLen(szValue);
-    if (pDef->uValue != 0) {
-        SMemFree((void*)pDef->uValue, SCMD_FILE, 0x8f, 0);
+    if (pDef->currvalue != 0) {
+        SMemFree((void*)pDef->currvalue, SCMD_FILE, 0x8f, 0);
     }
-    pDef->uValue = (uintptr_t)SMemAlloc(SStrLen(szValue) + 1, SCMD_FILE, 0x90, 0);
-    SStrCopy((char*)pDef->uValue, szValue, 0x7fffffff);
-    if (pDef->pVariable != NULL) {
-        SStrCopy((char*)pDef->pVariable, szValue, pDef->nVariableSize);
+    pDef->currvalue = (uintptr_t)SMemAlloc(SStrLen(szValue) + 1, SCMD_FILE, 0x90, 0);
+    SStrCopy((char*)pDef->currvalue, szValue, 0x7fffffff);
+    if (pDef->variableptr != NULL) {
+        SStrCopy((char*)pDef->variableptr, szValue, pDef->nVariableSize);
     }
 }
 
@@ -513,17 +513,17 @@ static int PerformConversion(CMDDEF* pDef, const char* szValue, uint32_t* pnCons
     default:
         return 0;
     }
-    pDef->bSupplied = 1;
-    if (pDef->pfnCallback != NULL) {
+    pDef->found = 1;
+    if (pDef->callback != NULL) {
         CMDPARAMS tParams;
         tParams.dwFlags = pDef->dwFlags;
         tParams.nGroupId = pDef->nGroupId;
-        tParams.szName = pDef->szName;
-        tParams.pVariable = pDef->pVariable;
-        tParams.dwSetValue = pDef->dwSetValue;
-        tParams.dwSetMask = pDef->dwSetMask;
-        tParams.uValue = pDef->uValue;
-        if (pDef->pfnCallback(&tParams, szValue) == 0) {
+        tParams.szName = pDef->name;
+        tParams.pVariable = pDef->variableptr;
+        tParams.dwSetValue = pDef->setvalue;
+        tParams.dwSetMask = pDef->setmask;
+        tParams.uValue = pDef->currvalue;
+        if (pDef->callback(&tParams, szValue) == 0) {
             return 0;
         }
     }
@@ -533,16 +533,16 @@ static int PerformConversion(CMDDEF* pDef, const char* szValue, uint32_t* pnCons
              pOther = ListRawNext(pList, pOther)) {
             if (pOther->nGroupId == pDef->nGroupId && ((pDef->dwFlags ^ pOther->dwFlags) & 0x30000) == 0 &&
                 pOther != pDef) {
-                pOther->bSupplied = 1;
+                pOther->found = 1;
                 if ((pOther->dwFlags & 0x30000) == 0x20000) {
-                    if (pOther->uValue != 0) {
-                        SMemFree((void*)pOther->uValue, SCMD_FILE, 0x126, 0);
+                    if (pOther->currvalue != 0) {
+                        SMemFree((void*)pOther->currvalue, SCMD_FILE, 0x126, 0);
                     }
-                    char* szCopy = (char*)SMemAlloc(SStrLen((const char*)pDef->uValue) + 1, SCMD_FILE, 0x127, 0);
-                    pOther->uValue = (uintptr_t)szCopy;
-                    SStrCopy(szCopy, (const char*)pDef->uValue, 0x7fffffff);
+                    char* szCopy = (char*)SMemAlloc(SStrLen((const char*)pDef->currvalue) + 1, SCMD_FILE, 0x127, 0);
+                    pOther->currvalue = (uintptr_t)szCopy;
+                    SStrCopy(szCopy, (const char*)pDef->currvalue, 0x7fffffff);
                 } else {
-                    pOther->uValue = pDef->uValue;
+                    pOther->currvalue = pDef->currvalue;
                 }
             }
         }
@@ -562,9 +562,9 @@ static CMDDEF* FindFlagDef(const char* szToken, CMDDEF* pFirstDef, int32_t nMinL
             if (nCmdLen > nBest && nCmdLen <= nTokenLen) {
                 int nCmp;
                 if ((pFirstDef->dwFlags & 0x100) == 0) {
-                    nCmp = _strnicmp(pFirstDef->szName, szToken, nCmdLen);
+                    nCmp = _strnicmp(pFirstDef->name, szToken, nCmdLen);
                 } else {
-                    nCmp = strncmp(pFirstDef->szName, szToken, nCmdLen);
+                    nCmp = strncmp(pFirstDef->name, szToken, nCmdLen);
                 }
                 if (nCmp == 0) {
                     nBest = pFirstDef->nNameLen;

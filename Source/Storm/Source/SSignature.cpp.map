@@ -109,7 +109,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2Sha1ContextStrc",
+        "Sha1",
         "uint32_t",
         "uint8_t"
       ],
@@ -145,8 +145,8 @@
         "Sha1Init"
       ],
       "usedTypes": [
-        "D2SsigContextStrc",
-        "D2SsigContextStrc *",
+        "SSignatureData",
+        "SSignatureData *",
         "uint32_t",
         "uint8_t"
       ],
@@ -180,7 +180,7 @@
         "VerifyStreamGetSignatureLength"
       ],
       "usedTypes": [
-        "D2SsigContextStrc",
+        "SSignatureData",
         "uint32_t"
       ],
       "dh": "09532965",
@@ -208,7 +208,7 @@
         "SMemMove"
       ],
       "usedTypes": [
-        "D2SsigContextStrc",
+        "SSignatureData",
         "uint32_t",
         "uint8_t"
       ],
@@ -356,7 +356,7 @@
       ],
       "usedTypes": [
         "BigData",
-        "D2SsigContextStrc",
+        "SSignatureData",
         "uint32_t"
       ],
       "dh": "e20abb0b",

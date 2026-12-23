@@ -20,7 +20,7 @@ struct FILEREC;
 struct ARCHIVEREC;
 struct AUDIOSTREAM;
 struct REQUEST;
-struct D2SsigContextStrc;
+struct SSignatureData;
 // The Mac DirectSound shim's buffer (Storm::IDirectSoundBuffer); only the calls this file makes.
 // The layer implements each method as a free function taking the object first
 // (Win32_DirectSound.cpp, Win32MacDirectSound.h); the members here are those functions: this
@@ -41,56 +41,56 @@ struct IDirectSoundBuffer {
         __asm__("__Z23IDirectSoundBuffer_PlayP18IDirectSoundBufferjjj");
 };
 
-struct D2MPQHashEntryStrc {
+struct HASHENTRY {
     uint32_t dwHashA;       // 0x00
     uint32_t dwHashB;       // 0x04
-    uint16_t wLocale;       // 0x08
-    uint16_t wPlatform;     // 0x0A
-    uint32_t dwBlockIndex;  // 0x0C
+    uint16_t languageId;       // 0x08
+    uint16_t platformId;     // 0x0A
+    uint32_t block;  // 0x0C
 };
 
-struct D2MPQHeaderStrc {
-    uint32_t dwMagic;            // 0x00  'MPQ\x1a'
-    uint32_t dwHeaderSize;       // 0x04
-    uint32_t dwArchiveSize;      // 0x08
-    uint16_t wFormatVersion;     // 0x0C
-    uint16_t wSectorSizeShift;   // 0x0E
-    uint32_t dwHashTablePos;     // 0x10
-    uint32_t dwBlockTablePos;    // 0x14
-    uint32_t dwHashTableSize;    // 0x18
-    uint32_t dwBlockTableSize;   // 0x1C
+struct ARCHIVEHEADER {
+    uint32_t signature;            // 0x00  'MPQ\x1a'
+    uint32_t headersize;       // 0x04
+    uint32_t archivesize;      // 0x08
+    uint16_t version;     // 0x0C
+    uint16_t sectorsizeid;   // 0x0E
+    uint32_t hashoffset;     // 0x10
+    uint32_t blockoffset;    // 0x14
+    uint32_t hashcount;    // 0x18
+    uint32_t blockcount;   // 0x1C
 };
 
 // The block table entry as held in memory: the 0x10-byte disk entry plus the attributes
 // (file time, CRC).
-struct D2MPQBlockEntryStrc {
-    uint32_t dwFilePos;           // 0x00
-    uint32_t dwCompressedSize;    // 0x04
-    uint32_t dwFileSize;          // 0x08
-    uint32_t dwFlags;             // 0x0C  0xff00 compressed, 0x10000 encrypted, 0x80000000 exists
-    FILETIME ftFileTime;          // 0x10
-    uint32_t dwCRC32;             // 0x18
+struct BLOCKENTRY {
+    uint32_t offset;           // 0x00
+    uint32_t sizealloc;    // 0x04
+    uint32_t sizefile;          // 0x08
+    uint32_t flags;             // 0x0C  0xff00 compressed, 0x10000 encrypted, 0x80000000 exists
+    FILETIME time;          // 0x10
+    uint32_t crc;             // 0x18
 };
 
 struct ARCHIVEREC {
     TSLink<ARCHIVEREC> m_link;            // 0x000  pPrev, pNext
-    char szArchivePath[260];                 // 0x008
-    HANDLE hFile;                            // 0x10C
+    char archivename[260];                 // 0x008
+    HANDLE handle;                            // 0x10C
     int nArchiveType;                        // 0x110  0 disk, 1 and 3 read by the I/O thread (3: on a CD)
-    int nPriority;                           // 0x114  the list is in descending priority
-    FILEREC* pLastReadFile;            // 0x118  file whose aligned run is cached in pSectorBuffer
-    uint32_t nLastReadOffset;                // 0x11C
-    uint32_t nSectorSize;                    // 0x120
-    void* pSectorBuffer;                     // 0x124
-    uint32_t nLastReadResult;                // 0x128
-    uint32_t nArchiveOffset;                 // 0x12C
-    uint32_t nArchiveFileSize;               // 0x130
-    D2MPQHeaderStrc* pMpqHeader;             // 0x134
-    D2MPQBlockEntryStrc* pBlockTable;        // 0x138
-    D2MPQHashEntryStrc* pHashTable;          // 0x13C
-    uint32_t nFilePos;                       // 0x140  where the last checked read ended
-    int nRefCount;                           // 0x144
-    FILEREC* pArchiveFile;             // 0x148  the archive opened as a file (closed with it)
+    int priority;                           // 0x114  the list is in descending priority
+    FILEREC* sectorfile;            // 0x118  file whose aligned run is cached in pSectorBuffer
+    uint32_t sectorlocation;                // 0x11C
+    uint32_t sectorsize;                    // 0x120
+    void* sectorbuffer;                     // 0x124
+    uint32_t sectorbytesread;                // 0x128
+    uint32_t startinglocation;                 // 0x12C
+    uint32_t endinglocation;               // 0x130
+    ARCHIVEHEADER* header;             // 0x134
+    BLOCKENTRY* blocktable;        // 0x138
+    HASHENTRY* hashtable;          // 0x13C
+    uint32_t lastlocation;                       // 0x140  where the last checked read ended
+    int refcount;                           // 0x144
+    FILEREC* ownerarchivefile;           // 0x148  the archive opened as a file (closed with it)
 
     ARCHIVEREC() {}
     ~ARCHIVEREC();
@@ -98,52 +98,52 @@ struct ARCHIVEREC {
 
 struct FILEREC {
     TSLink<FILEREC> m_link;        // 0x00  pPrev, pNext
-    char szFileName[260];                    // 0x008
-    char* szFilePath;                        // 0x10C
-    HANDLE hFile;                            // 0x110
-    ARCHIVEREC* pArchive;                 // 0x114
-    D2MPQBlockEntryStrc* pBlockEntry;        // 0x118
-    uint32_t nDecryptKey;                    // 0x11C
-    uint32_t nFilePos;                       // 0x120
-    uint32_t nLastFilePos;                   // 0x124
-    uint32_t nSectorCount;                   // 0x128
-    uint32_t* pSectorTable;                  // 0x12C
-    BOOL bSectorsLoaded;                     // 0x130
-    BOOL bStreamActive;                      // 0x134  a DirectSound stream reads this file
-    void* pReadBuffer;                       // 0x138
-    uint32_t nBytesRead;                     // 0x13C
-    uint32_t nBufferSize;                    // 0x140
-    uint32_t nRefCount;                      // 0x144
-    uint32_t dwComputedCRC;                  // 0x148
-    BOOL bChecksumEnabled;                   // 0x14C
-    uint32_t nChecksumState;                 // 0x150
-    uint32_t nExpectedFileSize;              // 0x154
+    char name[260];                    // 0x008
+    char* actualName;                        // 0x10C
+    HANDLE handle;                            // 0x110
+    ARCHIVEREC* archive;                 // 0x114
+    BLOCKENTRY* block;        // 0x118
+    uint32_t key;                    // 0x11C
+    uint32_t location;                       // 0x120
+    uint32_t lastlocation;                   // 0x124
+    uint32_t sectors;                   // 0x128
+    uint32_t* sectoroffsettable;                  // 0x12C
+    BOOL sectoroffsettablevalid;                     // 0x130
+    BOOL dda;                      // 0x134  a DirectSound stream reads this file
+    void* readaheadbuffer;                       // 0x138
+    uint32_t readaheadoffset;                     // 0x13C
+    uint32_t readaheadbytes;                    // 0x140
+    uint32_t refcount;                      // 0x144
+    uint32_t crc;                  // 0x148
+    BOOL crcavail;                   // 0x14C
+    uint32_t crcstate;                 // 0x150
+    uint32_t crcexpected;              // 0x154
 
-    FILEREC() : szFilePath(NULL), hFile(NULL), pArchive(NULL), pSectorTable(NULL), pReadBuffer(NULL) {}
+    FILEREC() : actualName(NULL), handle(NULL), archive(NULL), sectoroffsettable(NULL), readaheadbuffer(NULL) {}
     ~FILEREC();
 };
 
 struct AUDIOSTREAM {
     TSLink<AUDIOSTREAM> m_link;        // 0x00  pPrev, pNext
-    FILEREC* pMpqFile;                 // 0x08
-    uint32_t nWritePos;                      // 0x0C
-    uint32_t dwAvgBytesPerSec;               // 0x10
-    uint32_t nNoCleanupFlag;                 // 0x14
-    int nStreamType;                         // 0x18
-    uint32_t nBytesPastEnd;                  // 0x1C
-    uint32_t nDataChunkOffset;               // 0x20
-    uint32_t nDataChunkSize;                 // 0x24
-    uint32_t nInitialPos;                    // 0x28
-    uint32_t nCurrentPos;                    // 0x2C
-    uint32_t nBytePos;                       // 0x30
-    int lVolume;                             // 0x34
-    int lPan;                                // 0x38
-    IDirectSoundBuffer* pStream;             // 0x3C
-    uint32_t nBufferSize;                    // 0x40
-    uint32_t bAllocatedStream;               // 0x44
-    uint8_t bIs16Bit;                        // 0x48
+    FILEREC* file;                 // 0x08
+    uint32_t nextwrite;                      // 0x0C
+    uint32_t bytespersecond;               // 0x10
+    uint32_t loop;                 // 0x14
+    int fillstatus;                         // 0x18
+    uint32_t bytespastend;                  // 0x1C
+    uint32_t waveheadersize;               // 0x20
+    uint32_t wavedatasize;                 // 0x24
+    uint32_t startingoffset;                    // 0x28
+    uint32_t playcursor;                    // 0x2C
+    uint32_t writecursor;                       // 0x30
+    int volume;                             // 0x34
+    int pan;                                // 0x38
+    IDirectSoundBuffer* soundbuffer;             // 0x3C
+    uint32_t soundbuffersize;                    // 0x40
+    uint32_t soundbufferlocal;               // 0x44
+    uint8_t fillvalue;                        // 0x48
     uint8_t pad49[3];                        // 0x49
-    uint32_t nRefCount;                      // 0x4C
+    uint32_t refcount;                      // 0x4C
 
     AUDIOSTREAM() {}
     ~AUDIOSTREAM();
@@ -151,21 +151,21 @@ struct AUDIOSTREAM {
 
 struct REQUEST {
     TSLink<REQUEST> m_link;        // 0x00  pPrev, pNext
-    HANDLE hCompletionEvent;                 // 0x08
-    FILEREC* pFile;                    // 0x0C
-    int nFilePos;                            // 0x10
-    uint32_t nSeekFilePos;                   // 0x14
-    int dwDueTick;                           // 0x18
-    int nPriority;                           // 0x1C
-    void* pChunkWritePtr;                    // 0x20
-    void* pReadBufferBase;                   // 0x24
-    IDirectSoundBuffer* pStream;             // 0x28  the DirectSound buffer the request fills
-    uint32_t nStreamPos;                     // 0x2C
-    AUDIOSTREAM* pParentStream;    // 0x30
-    int nBytesToRead;                        // 0x34
-    uint32_t bAutoFree;                      // 0x38
-    uint32_t nChunkBytesRead;                // 0x3C
-    void* pCompletion;                       // 0x40
+    HANDLE event;                 // 0x08
+    FILEREC* file;                    // 0x0C
+    int location;                            // 0x10
+    uint32_t approxarchivelocation;                   // 0x14
+    int requiredcompletiontime;                           // 0x18
+    int urgent;                              // 0x1C
+    void* buffer;                    // 0x20
+    void* bufferbegin;                   // 0x24
+    IDirectSoundBuffer* soundbuffer;             // 0x28  the DirectSound buffer the request fills
+    uint32_t soundbufferoffset;                     // 0x2C
+    AUDIOSTREAM* stream;    // 0x30
+    int bytestoread;                        // 0x34
+    uint32_t autodelrequest;                      // 0x38
+    uint32_t bytesread;                // 0x3C
+    void* asyncparam;                       // 0x40
 
     REQUEST() {}
     ~REQUEST();
@@ -175,7 +175,7 @@ struct SFileEventNode : TSLinkedNode<SFileEventNode> {  // m_link at 0x00
     HANDLE hEvent;                  // 0x08
 };
 
-typedef char D2MPQ_size_block[(sizeof(D2MPQBlockEntryStrc) == 0x1c) ? 1 : -1];
+typedef char D2MPQ_size_block[(sizeof(BLOCKENTRY) == 0x1c) ? 1 : -1];
 typedef char D2MPQ_size_archive[(sizeof(ARCHIVEREC) == 0x14c) ? 1 : -1];
 typedef char D2MPQ_size_file[(sizeof(FILEREC) == 0x158) ? 1 : -1];
 typedef char D2MPQ_size_stream[(sizeof(AUDIOSTREAM) == 0x50) ? 1 : -1];
@@ -194,10 +194,10 @@ extern "C" {
 }
 void SErrReportResourceLeak(const char* szType);
 void SErrReportNamedResourceLeak(const char* szType, const char* szName);
-void SSignatureVerifyStreamBegin(D2SsigContextStrc** ppContext, uint32_t nModulusLen, uint32_t nExponentLen);
-uint32_t SSignatureVerifyStreamGetSignatureLength(D2SsigContextStrc* pContext);
-void SSignatureVerifyStreamProvideData(D2SsigContextStrc* pContext, uint8_t* pData, size_t nSize);
-int SSignatureVerifyStreamFinish(D2SsigContextStrc* pContext, void* pModulus, void* pExponent);
+void SSignatureVerifyStreamBegin(SSignatureData** ppContext, uint32_t nModulusLen, uint32_t nExponentLen);
+uint32_t SSignatureVerifyStreamGetSignatureLength(SSignatureData* pContext);
+void SSignatureVerifyStreamProvideData(SSignatureData* pContext, uint8_t* pData, size_t nSize);
+int SSignatureVerifyStreamFinish(SSignatureData* pContext, void* pModulus, void* pExponent);
 
 int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTraceFlags, const char* pCustomMsg,
                      int32_t nMessageFlags, UINT nExitCode);

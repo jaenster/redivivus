@@ -22,19 +22,19 @@ typedef uint32_t HSHEAP; // a Storm heap handle: the heap record's 32-bit hash (
 // A free-list link of the Storm heap on a 64-bit target: the next free block's
 // byte offset from its heap descriptor, so it fits the header's 32-bit link slot
 // wherever the heap is mapped, and the header keeps its 8-byte layout
-// (SMEM_LinkFromBlock in SMem.cpp). The x86 build spells it D2FogHeapBlockHdrStrc *,
+// (SMEM_LinkFromBlock in SMem.cpp). The x86 build spells it BLOCK *,
 // the block's address, as the original did.
 typedef uint32_t D2SMemLink;
 #endif // D2_DEFINED_D2SMemLink
 
 // Forward declarations
-struct SMemHeapDetailsStrc;
+struct SMEMHEAPDETAILS;
 #ifndef RECON_FPTD_pfnSMemDumpCallback
 #define RECON_FPTD_pfnSMemDumpCallback
 typedef void (__stdcall *pfnSMemDumpCallback)(void * pUserArg, char * szLine);
 #endif
 
-struct D2FogHeapBlockHdrStrc;
+struct BLOCK;
 
 // Data types
 #ifndef D2_DEFINED_D2FogHeapBlockLinkUnion
@@ -47,34 +47,34 @@ union D2FogHeapBlockLinkUnion {
 #if defined(_WIN64) || defined(__LP64__)
     /* 0x00 */ D2SMemLink pNextFree;
 #else
-    /* 0x00 */ struct D2FogHeapBlockHdrStrc * pNextFree;
+    /* 0x00 */ struct BLOCK * pNextFree;
 #endif
 };
 
 #endif // D2_DEFINED_D2FogHeapBlockLinkUnion
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-struct D2FogHeapDescStrc {
-    /* 0x00 */ struct D2FogHeapDescStrc * pNext; // next heap in bucket chain
-    /* 0x04 */ uint32_t nHash; // heap name hash (SMemHashHeapName)
-    /* 0x08 */ int nBucketIndex; // index into DebugMemoryCriticalSection / g_SMemHeapBuckets
-    /* 0x0C */ uint32_t dwSignature; // lo16=upper16(this),hi16=0x6f6d — embedded in block headers
-    /* 0x10 */ int bActive; // 1 = heap is current active arena
-    /* 0x14 */ int nAllocCount; // live allocation count
-    /* 0x18 */ int nBytesInUse; // sum of live user-allocation sizes
-    /* 0x1C */ void * pDataStart; // first block in the data region (region base)
-    /* 0x20 */ void * pWriteCursor; // high-watermark / next-free pointer
-    /* 0x24 */ int nFragCount; // fragmentation counter (dirty free pairs)
-    /* 0x28 */ uint32_t nPageAlignMask; // page size used for alignment (g_SMemPageSize)
-    /* 0x2C */ uint32_t nCommitted; // committed bytes (VirtualAlloc MEM_COMMIT)
-    /* 0x30 */ uint32_t nReserved; // reserved bytes (VirtualAlloc MEM_RESERVE)
-    /* 0x34 */ int nLargeBytes; // total bytes in large (VirtualAlloc) allocations
+struct HEAP {
+    /* 0x00 */ struct HEAP * next; // next heap in bucket chain
+    /* 0x04 */ uint32_t handle; // heap name hash (SMemHashHeapName)
+    /* 0x08 */ int slot; // index into DebugMemoryCriticalSection / g_SMemHeapBuckets
+    /* 0x0C */ uint32_t addrsig; // lo16=upper16(this),hi16=0x6f6d — embedded in block headers
+    /* 0x10 */ int active; // 1 = heap is current active arena
+    /* 0x14 */ int allocatedblocks; // live allocation count
+    /* 0x18 */ int allocatedbytes; // sum of live user-allocation sizes
+    /* 0x1C */ void * firstblock; // first block in the data region (region base)
+    /* 0x20 */ void * termblock; // high-watermark / next-free pointer
+    /* 0x24 */ int uncombinedfree; // fragmentation counter (dirty free pairs)
+    /* 0x28 */ uint32_t chunksize; // page size used for alignment (g_SMemPageSize)
+    /* 0x2C */ uint32_t committedbytes; // committed bytes (VirtualAlloc MEM_COMMIT)
+    /* 0x30 */ uint32_t reservedbytes; // reserved bytes (VirtualAlloc MEM_RESERVE)
+    /* 0x34 */ int externalbytes; // total bytes in large (VirtualAlloc) allocations
 #if defined(_WIN64) || defined(__LP64__)
-    /* 0x38 */ D2SMemLink aFreeBins[9];
+    /* 0x38 */ D2SMemLink firstfreeblock[9];
 #else
-    /* 0x38 */ struct D2FogHeapBlockHdrStrc * aFreeBins[9];
+    /* 0x38 */ struct BLOCK * firstfreeblock[9];
 #endif // free-list bin heads; bin = min(blockSize>>5, 8)
-    /* 0x5C */ int nSourceLine; // source line passed to SMemCreateHeapMetadata
-    /* 0x60 */ char szName[1]; // heap name, variable length: AllocateHeap allocates sizeof(header) + strlen(szName) = name bytes + 0x63, rounded up to 4
+    /* 0x5C */ int linenumber; // source line passed to SMemCreateHeapMetadata
+    /* 0x60 */ char filename[1]; // heap name, variable length: AllocateHeap allocates sizeof(header) + strlen(szName) = name bytes + 0x63, rounded up to 4
 };
 
 #endif // D2_MODULE_Storm
@@ -103,25 +103,25 @@ union SMemReallocInPlace_Slotm10 {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
     /* 0x00 */ int32_t nLayoutHigh;
-    /* 0x00 */ struct D2FogHeapBlockHdrStrc * pGrowEndBlock;
+    /* 0x00 */ struct BLOCK * pGrowEndBlock;
 };
 
 #endif // D2_MODULE_Storm
-#ifndef D2_DEFINED_D2FogHeapBlockHdrStrc
-#define D2_DEFINED_D2FogHeapBlockHdrStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2FogHeapBlockHdrStrc {
-    /* 0x00 */ uint16_t wBlockSize; // total block size in bytes (includes header)
-    /* 0x02 */ uint8_t byPadding; // extra padding bytes between header and user data
-    /* 0x03 */ uint8_t byFlags; // flags: bit0=debug-tail,bit1=free,bit2=large(VirtualAlloc),bit4=prev-free-adjacent,bit6=temp,bit7=leak-protected
+#ifndef D2_DEFINED_BLOCK
+#define D2_DEFINED_BLOCK
+D2_PACKED_BEGIN struct __attribute__((packed)) BLOCK {
+    /* 0x00 */ uint16_t bytes; // total block size in bytes (includes header)
+    /* 0x02 */ uint8_t padding; // extra padding bytes between header and user data
+    /* 0x03 */ uint8_t flags; // flags: bit0=debug-tail,bit1=free,bit2=large(VirtualAlloc),bit4=prev-free-adjacent,bit6=temp,bit7=leak-protected
     /* 0x04 */ D2FogHeapBlockLinkUnion uLink; // lo16=upper16(heap ptr),hi16=0x6f6d magic — written from heap+0x0c
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2FogHeapBlockHdrStrc
+#endif // D2_DEFINED_BLOCK
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2FogLargeBlockHdrStrc {
     /* 0x00 */ uint32_t nSize;
-    /* 0x04 */ struct D2FogHeapBlockHdrStrc * pAllocBlock;
-    /* 0x08 */ D2FogHeapBlockHdrStrc tHdr;
+    /* 0x04 */ struct BLOCK * pAllocBlock;
+    /* 0x08 */ BLOCK tHdr;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_Storm
@@ -132,7 +132,7 @@ namespace Storm::Source::SMem {
 // The CRT and std scalar deleting destructors call it, so it is the linked global operator delete.
 __attribute__((noinline)) inline void OperatorDeleteShim(void * p);
 int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_t * * ppOutBlock, int * pnInfo);
-int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, struct SMemHeapDetailsStrc * pHeapDetails);
+int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, struct SMEMHEAPDETAILS * pHeapDetails);
 #if !defined(_WIN32) && D2_MAC_CARBON
 BOOL __stdcall SMemFree(void * pObject, const char * szFile, int32_t nLine, DWORD dwFlags);
 #else
@@ -165,18 +165,18 @@ void __stdcall SMemFill(void * pMemory, size_t nSize, uint8_t bValue);
 void __stdcall SMemZero(void * pMemory, size_t nSize);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-void * __fastcall GetPtrByBlockPtr(struct D2FogHeapBlockHdrStrc * pBlockHdr);
+void * __fastcall GetPtrByBlockPtr(struct BLOCK * pBlockHdr);
 uint32_t __stdcall ExtractBucketIndex(uint32_t nHeapId);
 // @blizzard ComputePageSize (SMEM.CPP)
 void __stdcall ComputePageSize();
 // @blizzard FreeHeap (SMEM.CPP)
-void __fastcall FreeHeap(struct D2FogHeapDescStrc * * ppListHead);
+void __fastcall FreeHeap(struct HEAP * * ppListHead);
 // @blizzard SMemInitialize (SMEM.CPP)
 void __stdcall SMemInitialize();
 void __stdcall SMemSetDebugFlags(uint32_t dwFlags, uint8_t byMask);
 BOOL EnsureInitialized();
 // @blizzard DestroyHeap (SMEM.CPP)
-struct D2FogHeapDescStrc * * __fastcall DestroyHeap(struct D2FogHeapDescStrc * * ppHeap);
+struct HEAP * * __fastcall DestroyHeap(struct HEAP * * ppHeap);
 // @blizzard FreeEmptyHeaps (SMEM.CPP)
 void __stdcall FreeEmptyHeaps();
 // @blizzard SMemDestroy (SMEM.CPP)

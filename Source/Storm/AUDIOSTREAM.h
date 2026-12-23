@@ -31,25 +31,25 @@ struct TSLinkedNode {
 
 // Storm's audio stream. The name is the 1.14d type tag .?AUAUDIOSTREAM@@ it is allocated with.
 struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM> {
-    /* 0x08 */ struct FILEREC * pMpqFile; // source MPQ file record (compared as HSFILE)
-    /* 0x0C */ uint32_t nWritePos; // write cursor into the circular DirectSound buffer; passed to IDirectSoundBuffer::Lock, advanced by bytes written and wrapped by nBufferSize
-    /* 0x10 */ uint32_t dwAvgBytesPerSec; // WAVEFORMATEX.nAvgBytesPerSec parsed from the 'fmt ' chunk in SFileDdaBeginEx
-    /* 0x14 */ uint32_t nNoCleanupFlag; // nFlags>>0x12 & 1
-    /* 0x18 */ int nStreamType;
-    /* 0x1C */ uint32_t nBytesPastEnd;
-    /* 0x20 */ uint32_t nDataChunkOffset;
-    /* 0x24 */ uint32_t nDataChunkSize;
-    /* 0x28 */ uint32_t nInitialPos;
-    /* 0x2C */ uint32_t nCurrentPos;
-    /* 0x30 */ uint32_t nBytePos;
-    /* 0x34 */ int lVolume; // DSB SetVolume/GetVolume (vtbl slots 15/6); 0x7fffffff = leave unchanged
-    /* 0x38 */ int lPan; // DSB SetPan/GetPan (vtbl slots 16/7); 0x7fffffff = leave unchanged
-    /* 0x3C */ struct IDirectSoundBuffer * pStream; // IDirectSoundBuffer created by IDirectSound::CreateSoundBuffer (vtbl+0x0c)
-    /* 0x40 */ uint32_t nBufferSize;
-    /* 0x44 */ uint32_t bAllocatedStream;
-    /* 0x48 */ uint8_t bIs16Bit;
+    /* 0x08 */ struct FILEREC * file; // source MPQ file record (compared as HSFILE)
+    /* 0x0C */ uint32_t nextwrite; // write cursor into the circular DirectSound buffer; passed to IDirectSoundBuffer::Lock, advanced by bytes written and wrapped by nBufferSize
+    /* 0x10 */ uint32_t bytespersecond; // WAVEFORMATEX.nAvgBytesPerSec parsed from the 'fmt ' chunk in SFileDdaBeginEx
+    /* 0x14 */ uint32_t loop; // nFlags>>0x12 & 1
+    /* 0x18 */ int fillstatus;
+    /* 0x1C */ uint32_t bytespastend;
+    /* 0x20 */ uint32_t waveheadersize;
+    /* 0x24 */ uint32_t wavedatasize;
+    /* 0x28 */ uint32_t startingoffset;
+    /* 0x2C */ uint32_t playcursor;
+    /* 0x30 */ uint32_t writecursor;
+    /* 0x34 */ int volume; // DSB SetVolume/GetVolume (vtbl slots 15/6); 0x7fffffff = leave unchanged
+    /* 0x38 */ int pan; // DSB SetPan/GetPan (vtbl slots 16/7); 0x7fffffff = leave unchanged
+    /* 0x3C */ struct IDirectSoundBuffer * soundbuffer; // IDirectSoundBuffer created by IDirectSound::CreateSoundBuffer (vtbl+0x0c)
+    /* 0x40 */ uint32_t soundbuffersize;
+    /* 0x44 */ uint32_t soundbufferlocal;
+    /* 0x48 */ uint8_t fillvalue;
     /* 0x49 */ uint8_t field_0x49[3];
-    /* 0x4C */ uint32_t nRefCount; // SFileDdaBeginEx sets 1; ADD [rec+0x4c],-1 / JNZ before every destroy
+    /* 0x4C */ uint32_t refcount; // SFileDdaBeginEx sets 1; ADD [rec+0x4c],-1 / JNZ before every destroy
 
     ~AUDIOSTREAM();
 };

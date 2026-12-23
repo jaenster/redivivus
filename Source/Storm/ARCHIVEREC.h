@@ -15,11 +15,11 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2MPQBlockEntryStrc;
+struct BLOCKENTRY;
 struct FILEREC;
 
-struct D2MPQHeaderStrc;
-struct D2MPQHashEntryStrc;
+struct ARCHIVEHEADER;
+struct HASHENTRY;
 
 // Data types
 #ifndef D2_DEFINED_ARCHIVEREC
@@ -27,53 +27,53 @@ struct D2MPQHashEntryStrc;
 D2_PACKED_BEGIN struct __attribute__((packed)) ARCHIVEREC {
     /* 0x000 */ struct ARCHIVEREC * pPrevLink;
     /* 0x004 */ struct ARCHIVEREC * pNext;
-    /* 0x008 */ char szArchivePath[260];
-    /* 0x10C */ HANDLE hFile;
+    /* 0x008 */ char archivename[260];
+    /* 0x10C */ HANDLE handle;
     /* 0x110 */ int nArchiveType;
-    /* 0x114 */ int nFlags;
-    /* 0x118 */ int nArchivePriority; // SFileOpenArchive's priority; the archive list is kept sorted on it, highest first
-    /* 0x11C */ struct FILEREC * pLastReadFile; // MPQ file whose aligned run is cached in pSectorBuffer: set by InternalReadAlignedSector (00416ff8), cleared by FreeFileRecord (0041908f)
-    /* 0x120 */ uint32_t nLastReadOffset; // Sector-aligned byte offset of the cached run (stored 00417005, compared 00416fbe)
-    /* 0x124 */ uint32_t nSectorSize;
-    /* 0x128 */ void * pSectorBuffer;
-    /* 0x12C */ uint32_t nLastReadResult; // InternalReadAligned result for the cached run (stored 00417025); returned on a cache hit (00416fc6)
-    /* 0x130 */ uint32_t nArchiveOffset;
-    /* 0x134 */ uint32_t nArchiveFileSize;
-    /* 0x138 */ struct D2MPQHeaderStrc * pMpqHeader; // MPQ header, SMemAlloc'd copy
-    /* 0x13C */ struct D2MPQBlockEntryStrc * pBlockTable; // block table, dwBlockTableSize entries of 0x2c bytes
-    /* 0x140 */ struct D2MPQHashEntryStrc * pHashTable; // hash table, dwHashTableSize entries of 16 bytes
-    /* 0x144 */ uint32_t nFilePos; // end of the last checked read (ReadFileChecked position out-parameter)
-    /* 0x148 */ int nRefCount;
-    /* 0x14C */ struct FILEREC * bDontCloseHandle;
-    /* 0x150 */ struct ARCHIVEREC * pBaseArchive;
-    /* 0x154 */ char szInternalPrefix[260];
-    /* 0x258 */ int nPriority;
+    /* 0x114 */ int dontCheckDisk;
+    /* 0x118 */ int priority; // SFileOpenArchive's priority; the archive list is kept sorted on it, highest first
+    /* 0x11C */ struct FILEREC * sectorfile; // MPQ file whose aligned run is cached in pSectorBuffer: set by InternalReadAlignedSector (00416ff8), cleared by FreeFileRecord (0041908f)
+    /* 0x120 */ uint32_t sectorlocation; // Sector-aligned byte offset of the cached run (stored 00417005, compared 00416fbe)
+    /* 0x124 */ uint32_t sectorsize;
+    /* 0x128 */ void * sectorbuffer;
+    /* 0x12C */ uint32_t sectorbytesread; // InternalReadAligned result for the cached run (stored 00417025); returned on a cache hit (00416fc6)
+    /* 0x130 */ uint32_t startinglocation;
+    /* 0x134 */ uint32_t endinglocation;
+    /* 0x138 */ struct ARCHIVEHEADER * header; // MPQ header, SMemAlloc'd copy
+    /* 0x13C */ struct BLOCKENTRY * blocktable; // block table, dwBlockTableSize entries of 0x2c bytes
+    /* 0x140 */ struct HASHENTRY * hashtable; // hash table, dwHashTableSize entries of 16 bytes
+    /* 0x144 */ uint32_t lastlocation; // end of the last checked read (ReadFileChecked position out-parameter)
+    /* 0x148 */ int refcount;
+    /* 0x14C */ struct FILEREC * ownerarchivefile;
+    /* 0x150 */ struct ARCHIVEREC * parentArchive;
+    /* 0x154 */ char pathPrefix[260];
+    /* 0x258 */ int disableCount;
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_ARCHIVEREC
-#ifndef D2_DEFINED_D2MPQHashEntryStrc
-#define D2_DEFINED_D2MPQHashEntryStrc
-struct D2MPQHashEntryStrc {
+#ifndef D2_DEFINED_HASHENTRY
+#define D2_DEFINED_HASHENTRY
+struct HASHENTRY {
     /* 0x00 */ uint32_t dwHashA;
     /* 0x04 */ uint32_t dwHashB;
-    /* 0x08 */ uint16_t wLocale;
-    /* 0x0A */ uint16_t wPlatform;
-    /* 0x0C */ uint32_t dwBlockIndex; // index into the block table; read by GetBlockTableEntry
+    /* 0x08 */ uint16_t languageId;
+    /* 0x0A */ uint16_t platformId;
+    /* 0x0C */ uint32_t block; // index into the block table; read by GetBlockTableEntry
 };
 
-#endif // D2_DEFINED_D2MPQHashEntryStrc
-#ifndef D2_DEFINED_D2MPQHeaderStrc
-#define D2_DEFINED_D2MPQHeaderStrc
-struct D2MPQHeaderStrc {
-    /* 0x00 */ uint32_t dwMagic; // 'MPQ\x1a' (0x1a51504d), checked by OpenArchive
-    /* 0x04 */ uint32_t dwHeaderSize; // at least 0x20
-    /* 0x08 */ uint32_t dwArchiveSize;
-    /* 0x0C */ uint16_t wFormatVersion;
-    /* 0x0E */ uint16_t wSectorSizeShift; // sector size = 0x200 << (this & 0x1f)
-    /* 0x10 */ uint32_t dwHashTablePos;
-    /* 0x14 */ uint32_t dwBlockTablePos;
-    /* 0x18 */ uint32_t dwHashTableSize; // entries; also the hash mask base (size - 1)
-    /* 0x1C */ uint32_t dwBlockTableSize; // entries
+#endif // D2_DEFINED_HASHENTRY
+#ifndef D2_DEFINED_ARCHIVEHEADER
+#define D2_DEFINED_ARCHIVEHEADER
+struct ARCHIVEHEADER {
+    /* 0x00 */ uint32_t signature; // 'MPQ\x1a' (0x1a51504d), checked by OpenArchive
+    /* 0x04 */ uint32_t headersize; // at least 0x20
+    /* 0x08 */ uint32_t archivesize;
+    /* 0x0C */ uint16_t version;
+    /* 0x0E */ uint16_t sectorsizeid; // sector size = 0x200 << (this & 0x1f)
+    /* 0x10 */ uint32_t hashoffset;
+    /* 0x14 */ uint32_t blockoffset;
+    /* 0x18 */ uint32_t hashcount; // entries; also the hash mask base (size - 1)
+    /* 0x1C */ uint32_t blockcount; // entries
 };
 
-#endif // D2_DEFINED_D2MPQHeaderStrc
+#endif // D2_DEFINED_ARCHIVEHEADER

@@ -262,7 +262,7 @@
         "Sha1Init"
       ],
       "usedTypes": [
-        "D2Sha1ContextStrc"
+        "Sha1"
       ],
       "dh": "ddf3b33a",
       "paramStorage": [
@@ -287,7 +287,7 @@
         "Sha1Pump"
       ],
       "usedTypes": [
-        "D2Sha1ContextStrc",
+        "Sha1",
         "uint32_t",
         "uint8_t"
       ],
@@ -384,7 +384,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2Sha1ContextStrc",
+        "Sha1",
         "uint32_t",
         "uint8_t"
       ],

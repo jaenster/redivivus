@@ -49,9 +49,9 @@ std::vector<SeenError> gaErrors;
 int32_t __stdcall CollectError(uint32_t * pErrorInfo) {
     const CMDERROR * p = (const CMDERROR *)pErrorInfo;
     SeenError t;
-    t.dwCode = p->dwErrorCode;
-    t.sItem = p->pszItem ? p->pszItem : "";
-    t.sText = p->pszErrorText ? p->pszErrorText : "";
+    t.dwCode = p->errorcode;
+    t.sItem = p->itemstr ? p->itemstr : "";
+    t.sText = p->errorstr ? p->errorstr : "";
     gaErrors.push_back(t);
     return 0;
 }

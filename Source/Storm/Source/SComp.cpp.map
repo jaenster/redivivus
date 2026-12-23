@@ -278,7 +278,7 @@
       "usedTypes": [
         "D2BitStreamWriterStrc",
         "D2CompressEncoderStrc",
-        "D2CompressHuffNodeStrc",
+        "HUFFNODE",
         "int32_t",
         "uint32_t"
       ],
@@ -1627,7 +1627,7 @@
       ],
       "usedTypes": [
         "D2BitStreamReaderStrc",
-        "D2CompressHuffNodeStrc",
+        "HUFFNODE",
         "D2HuffmanContextStrc",
         "int32_t",
         "uint16_t",
@@ -1815,7 +1815,7 @@
         "LinkedListMoveNode"
       ],
       "usedTypes": [
-        "D2CompressHuffNodeStrc",
+        "HUFFNODE",
         "D2HuffmanContextStrc",
         "int32_t"
       ],
@@ -1847,8 +1847,8 @@
       ],
       "usedTypes": [
         "D2CompressEncoderStrc",
-        "D2CompressHuffNodeStrc",
-        "D2CompressHuffNodeStrc *",
+        "HUFFNODE",
+        "HUFFNODE *",
         "int *",
         "uint32_t"
       ],
@@ -1879,8 +1879,8 @@
       ],
       "usedTypes": [
         "D2CompressEncoderStrc",
-        "D2CompressHuffNodeStrc",
-        "D2CompressHuffNodeStrc *"
+        "HUFFNODE",
+        "HUFFNODE *"
       ],
       "dh": "06775690",
       "paramStorage": [
@@ -1962,8 +1962,8 @@
       ],
       "usedTypes": [
         "D2CompressEncoderStrc",
-        "D2CompressHuffNodeStrc",
-        "D2CompressHuffNodeStrc *",
+        "HUFFNODE",
+        "HUFFNODE *",
         "uint32_t"
       ],
       "dh": "a8a187e7",
@@ -1994,8 +1994,8 @@
       ],
       "usedTypes": [
         "D2CompressEncoderStrc",
-        "D2CompressHuffNodeStrc",
-        "D2CompressHuffNodeStrc *"
+        "HUFFNODE",
+        "HUFFNODE *"
       ],
       "dh": "efd5bb6d",
       "paramStorage": [

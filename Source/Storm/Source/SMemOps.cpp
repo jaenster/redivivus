@@ -9,10 +9,10 @@
 #include "Source/D2Headers/D2Arch.h"
 #include "Source/Storm/Source/SFile.data.h"
 #include "Source/Storm/Source/SMem.data.h"
-static_assert(sizeof(void*) != 4 || sizeof(D2FogHeapBlockHdrStrc) == 8, "the block header sits sizeof(D2FogHeapBlockHdrStrc) before the user pointer: 8 bytes on 32-bit");
-static_assert(sizeof(void*) != 4 || sizeof(((D2FogHeapDescStrc*)0)->aFreeBins) == 0x24, "aFreeBins is cleared whole: 9 bins of 4 bytes on 32-bit");
-static_assert(sizeof(void*) != 4 || offsetof(SMemBlockDetailsStrc, pBlock) == 4, "SMemFindNextBlock clears the details after dwSize");
-static_assert(sizeof(void*) != 4 || offsetof(SMemHeapDetailsStrc, hHeap) == 4, "SMemFindNextHeap clears the details after dwSize");
+static_assert(sizeof(void*) != 4 || sizeof(BLOCK) == 8, "the block header sits sizeof(BLOCK) before the user pointer: 8 bytes on 32-bit");
+static_assert(sizeof(void*) != 4 || sizeof(((HEAP*)0)->firstfreeblock) == 0x24, "aFreeBins is cleared whole: 9 bins of 4 bytes on 32-bit");
+static_assert(sizeof(void*) != 4 || offsetof(SMEMBLOCKDETAILS, ptr) == 4, "SMemFindNextBlock clears the details after dwSize");
+static_assert(sizeof(void*) != 4 || offsetof(SMEMHEAPDETAILS, handle) == 4, "SMemFindNextHeap clears the details after dwSize");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 

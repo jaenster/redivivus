@@ -414,7 +414,7 @@
       ],
       "usedTypes": [
         "ARCHIVEREC",
-        "D2MPQBlockEntryStrc",
+        "BLOCKENTRY",
         "int32_t"
       ],
       "dh": "1f2113d5",
@@ -445,7 +445,7 @@
       ],
       "usedTypes": [
         "ARCHIVEREC",
-        "D2MPQHashEntryStrc",
+        "HASHENTRY",
         "int16_t",
         "uint16_t",
         "uint32_t"
@@ -485,7 +485,7 @@
         "memmove"
       ],
       "usedTypes": [
-        "D2MPQBlockEntryStrc",
+        "BLOCKENTRY",
         "uint32_t",
         "uint8_t"
       ],
@@ -2296,7 +2296,7 @@
       ],
       "usedTypes": [
         "ARCHIVEREC",
-        "D2MPQBlockEntryStrc",
+        "BLOCKENTRY",
         "D2StormCryptApiStrc",
         "HGLOBAL",
         "HRSRC",
@@ -3215,8 +3215,8 @@
       "usedTypes": [
         "ARCHIVEREC",
         "ARCHIVEREC *",
-        "D2MPQBlockEntryStrc",
-        "D2MPQBlockEntryStrc *",
+        "BLOCKENTRY",
+        "BLOCKENTRY *",
         "uint32_t",
         "uint8_t"
       ],
@@ -4957,7 +4957,7 @@
       ],
       "usedTypes": [
         "ARCHIVEREC",
-        "D2MPQBlockEntryStrc",
+        "BLOCKENTRY",
         "FILEREC",
         "uint32_t",
         "void *"
@@ -5126,7 +5126,7 @@
       ],
       "usedTypes": [
         "FILEREC",
-        "D2StormAsyncCompletionStrc",
+        "TASYNCPARAMBLOCK",
         "REQUEST",
         "AUDIOSTREAM",
         "IDirectSoundBuffer",
@@ -5895,7 +5895,7 @@
       ],
       "usedTypes": [
         "FILEREC",
-        "D2StormAsyncCompletionStrc",
+        "TASYNCPARAMBLOCK",
         "REQUEST",
         "LPOVERLAPPED",
         "uint32_t",
@@ -6056,7 +6056,7 @@
       ],
       "usedTypes": [
         "FILEREC",
-        "D2StormAsyncCompletionStrc",
+        "TASYNCPARAMBLOCK",
         "LPOVERLAPPED",
         "uint32_t"
       ],
@@ -6109,7 +6109,7 @@
       ],
       "usedTypes": [
         "ARCHIVEREC",
-        "D2MPQBlockEntryStrc",
+        "BLOCKENTRY",
         "FILEREC",
         "uint32_t",
         "uint8_t"
@@ -6443,7 +6443,7 @@
       "usedTypes": [
         "ARCHIVEREC",
         "ARCHIVEREC *",
-        "D2MPQHeaderStrc",
+        "ARCHIVEHEADER",
         "uint32_t"
       ],
       "dh": "82b9faa5",
@@ -6495,7 +6495,7 @@
         "ARCHIVEREC *",
         "FILEREC",
         "FILEREC *",
-        "D2MPQHeaderStrc",
+        "ARCHIVEHEADER",
         "uint32_t"
       ],
       "dh": "ed474445",

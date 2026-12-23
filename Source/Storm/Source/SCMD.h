@@ -38,18 +38,18 @@ struct CMDDEF;
 #ifndef D2_DEFINED_ARGLIST
 #define D2_DEFINED_ARGLIST
 struct ARGLIST {
-    /* 0x00 */ uint32_t dwFlags;
-    /* 0x04 */ uint32_t dwId; // 0xffffffff = no id
-    /* 0x08 */ char * szName; // switch name without the leading dash
-    /* 0x0C */ BOOL (__stdcall *pfnCallback)(struct CMDPARAMS *, char *);
+    /* 0x00 */ uint32_t flags;
+    /* 0x04 */ uint32_t id; // 0xffffffff = no id
+    /* 0x08 */ char * name; // switch name without the leading dash
+    /* 0x0C */ BOOL (__stdcall *callback)(struct CMDPARAMS *, char *);
 };
 
 #endif // D2_DEFINED_ARGLIST
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 struct CMDERROR {
-    /* 0x00 */ uint32_t dwErrorCode;
-    /* 0x04 */ char * pszItem;
-    /* 0x08 */ char * pszErrorText;
+    /* 0x00 */ uint32_t errorcode;
+    /* 0x04 */ char * itemstr;
+    /* 0x08 */ char * errorstr;
 };
 
 #endif // D2_MODULE_Storm
@@ -58,18 +58,18 @@ struct CMDERROR {
 union CMDPARAMSVALUE {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
-    /* 0x00 */ BOOL bValue; // boolean argument
-    /* 0x00 */ int32_t nSignedValue; // numeric argument, signed
-    /* 0x00 */ uint32_t dwUnsignedValue; // numeric argument, unsigned
-    /* 0x00 */ char * szStringValue; // string argument
+    /* 0x00 */ BOOL boolvalue; // boolean argument
+    /* 0x00 */ int32_t signedvalue; // numeric argument, signed
+    /* 0x00 */ uint32_t unsignedvalue; // numeric argument, unsigned
+    /* 0x00 */ char * stringvalue; // string argument
 };
 
 #endif // D2_DEFINED_CMDPARAMSVALUE
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-struct StormCmdProcessingStrc {
-    /* 0x00 */ struct CMDDEF * pCmdDef;
-    /* 0x04 */ char szName[16];
-    /* 0x14 */ int nNameLen;
+struct PROCESSING {
+    /* 0x00 */ struct CMDDEF * ptr;
+    /* 0x04 */ char name[16];
+    /* 0x14 */ int namelength;
 };
 
 #endif // D2_MODULE_Storm
@@ -78,17 +78,17 @@ struct StormCmdProcessingStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) CMDDEF {
     /* 0x00 */ struct CMDDEF * pPrev; // list link; SCmdRegisterArgument @006c4580 writes *pNewNode and pNewNode[1] as the two link words
     /* 0x04 */ struct CMDDEF * pNext; // walked by SCMD_ParseArgument off gpStormCmdListHeadSlash / gpStormCmdListHeadBackslash
-    /* 0x08 */ uint32_t nArgTypeFlags; // &0x30000 selects bool (0) / int (0x10000) / string (0x20000)
-    /* 0x0C */ int nCmdGroupId; // command/group id used to match sibling records
-    /* 0x10 */ char szName[16]; // switch name, at most 15 chars. SCmdRegisterArgument: SStrCopy(node+0x10, szText, 0x10); PerformConversion passes its address as CMDPARAMS.szName
-    /* 0x20 */ uint32_t nTextLen; // SCmdRegisterArgument (006c4580): nTextLen = SStrLen(szText); stored as pPrevLink[8] on the fresh 64-byte node
-    /* 0x24 */ uint32_t dwSetValue; // value a boolean switch sets. SCmdRegisterArgument stores dwSetValue here (pPrevLink[9])
-    /* 0x28 */ uint32_t dwSetMask; // mask a boolean switch applies. SCmdRegisterArgument stores dwSetMask here (pPrevLink[10])
-    /* 0x2C */ void * pVariable; // caller's variable the parsed value is written to. SCmdRegisterArgument stores pVariable here (pPrevLink[0xb])
-    /* 0x30 */ uint32_t dwVariableBytes; // size of pVariable in bytes; a boolean switch requires 4. SCmdRegisterArgument stores dwVariableBytes here (pPrevLink[0xc])
-    /* 0x34 */ BOOL (__stdcall *pfnCallback)(struct CMDPARAMS *, char *); // SCMDCALLBACK called with a CMDPARAMS view; returning 0 aborts parsing. SCmdRegisterArgument stores pfnCallback here; called at 006c48ad
-    /* 0x38 */ int bSupplied; // set to 1 once the argument has been supplied
-    /* 0x3C */ CMDPARAMSVALUE uValue; // current value: dwSetValue default for a boolean, the number, or an SMemAlloc'd string (SCMD.CPP line 0x121)
+    /* 0x08 */ uint32_t flags; // &0x30000 selects bool (0) / int (0x10000) / string (0x20000)
+    /* 0x0C */ int id; // command/group id used to match sibling records
+    /* 0x10 */ char name[16]; // switch name, at most 15 chars. SCmdRegisterArgument: SStrCopy(node+0x10, szText, 0x10); PerformConversion passes its address as CMDPARAMS.szName
+    /* 0x20 */ uint32_t namelength; // SCmdRegisterArgument (006c4580): nTextLen = SStrLen(szText); stored as pPrevLink[8] on the fresh 64-byte node
+    /* 0x24 */ uint32_t setvalue; // value a boolean switch sets. SCmdRegisterArgument stores dwSetValue here (pPrevLink[9])
+    /* 0x28 */ uint32_t setmask; // mask a boolean switch applies. SCmdRegisterArgument stores dwSetMask here (pPrevLink[10])
+    /* 0x2C */ void * variableptr; // caller's variable the parsed value is written to. SCmdRegisterArgument stores pVariable here (pPrevLink[0xb])
+    /* 0x30 */ uint32_t variablebytes; // size of pVariable in bytes; a boolean switch requires 4. SCmdRegisterArgument stores dwVariableBytes here (pPrevLink[0xc])
+    /* 0x34 */ BOOL (__stdcall *callback)(struct CMDPARAMS *, char *); // SCMDCALLBACK called with a CMDPARAMS view; returning 0 aborts parsing. SCmdRegisterArgument stores pfnCallback here; called at 006c48ad
+    /* 0x38 */ int found; // set to 1 once the argument has been supplied
+    /* 0x3C */ CMDPARAMSVALUE currvalue; // current value: dwSetValue default for a boolean, the number, or an SMemAlloc'd string (SCMD.CPP line 0x121)
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_CMDDEF
@@ -145,7 +145,7 @@ int __stdcall SCmdGetNum(int nCmdId);
 // @namespace-fix moved Global -> Storm::Source::SCMD
 uint32_t __stdcall SCmdGetString(int dwCmdId, char * szText, int dwBufferSize);
 // @blizzard ProcessString (SCMD.CPP)
-BOOL __fastcall ProcessString(char * * ppszCursor, struct StormCmdProcessingStrc * pProcessing, struct CMDDEF * * pCmdList, pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback);
+BOOL __fastcall ProcessString(char * * ppszCursor, struct PROCESSING * pProcessing, struct CMDDEF * * pCmdList, pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback);
 // Returns TRUE when the registered command with this id has a non-zero value. Looks the id up with SCMD_FindCommandValueById 006c4d70 and normalises the result to 0/1 with NEG/SBB/NEG.
 // @oracle SCmdGetBool
 // @oracle-source Storm export vector SCmdGetBool @100cbc84 -> code 10008b10 in Mac PPC 1.10b Storm

@@ -624,11 +624,11 @@ int __fastcall Unknown1(uint32_t * pData) {
 }
 
 int __fastcall BigBufferGetCount(BigBuffer * pBigBuffer) {
-    return pBigBuffer->nCount - pBigBuffer->nStartWord;
+    return pBigBuffer->nCount - pBigBuffer->m_offset;
 }
 
 uint32_t __thiscall WndByteBufferHasRoom(uint8_t * pThis, int32_t nAddBytes) {
-    return (uint32_t)((uint32_t)(((BigBuffer*)pThis)->nStartWord + nAddBytes) < ((BigBuffer*)pThis)->nCount);
+    return (uint32_t)((uint32_t)(((BigBuffer*)pThis)->m_offset + nAddBytes) < ((BigBuffer*)pThis)->nCount);
 }
 
 BigBuffer * __thiscall WndEntryArrayAllocNext(BigStack * pThis, int * pnCount) {

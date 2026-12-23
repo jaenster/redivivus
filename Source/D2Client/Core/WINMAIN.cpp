@@ -214,7 +214,7 @@ void __stdcall CmdLineCallbackShowHelp(uint32_t * pnErrorCode) {
 // @provenance 1.14d asm 0044b5e0; the help text in CmdLineSetAppMode lists -set as "Set new default command line string".
 // 1.14d mac: 0005e109
 BOOL __stdcall CmdLineSaveDefaultCommandLine(CMDPARAMS * pParams, char * szCmdLine) {
-    int32_t bSaved = Storm::Source::SReg::SRegSaveString("Diablo II", "Default Command Line", 0, pParams->uValue.szStringValue);
+    int32_t bSaved = Storm::Source::SReg::SRegSaveString("Diablo II", "Default Command Line", 0, pParams->uValue.stringvalue);
     return bSaved;
 }
 
@@ -231,7 +231,7 @@ BOOL __stdcall CmdLineSetAppMode(CMDPARAMS * pParams, char * szCmdLine) {
     eD2ClientAppMode eAppMode = 0;
     do {
       if (gaClientModeHandlerTable[eAppMode]) {
-        nNameCmp = _stricmp(gaClientModeHandlerTable[eAppMode], pEntry->uValue.szStringValue);
+        nNameCmp = _stricmp(gaClientModeHandlerTable[eAppMode], pEntry->uValue.stringvalue);
         if (!nNameCmp) {
           gdwAppMode = eAppMode;
           return 1;

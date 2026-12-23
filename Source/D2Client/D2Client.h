@@ -3614,21 +3614,21 @@ D2_PACKED_BEGIN struct __attribute__((packed)) ScreenMessage_t {
     /* 0x22 */ struct ScreenMessage_t * pNext; // next message; every list walk reads +0x22
 }; D2_PACKED_END
 #endif // D2_DEFINED_ScreenMessage_t
-#ifndef D2_DEFINED_SMemHeapDetailsStrc
-#define D2_DEFINED_SMemHeapDetailsStrc
-struct SMemHeapDetailsStrc {
-    /* 0x000 */ uint32_t dwSize; // set to sizeof by the caller (0x128)
-    /* 0x004 */ uint32_t hHeap;
-    /* 0x008 */ char szFilename[260];
-    /* 0x10C */ int32_t nLineNumber;
-    /* 0x110 */ uint32_t nRegions;
-    /* 0x114 */ uint32_t dwCommittedBytes;
-    /* 0x118 */ uint32_t dwReservedBytes;
-    /* 0x11C */ uint32_t dwMaximumSize;
-    /* 0x120 */ uint32_t nAllocatedBlocks;
-    /* 0x124 */ uint32_t dwAllocatedBytes; // summed per region like the fields before it
+#ifndef D2_DEFINED_SMEMHEAPDETAILS
+#define D2_DEFINED_SMEMHEAPDETAILS
+struct SMEMHEAPDETAILS {
+    /* 0x000 */ uint32_t size; // set to sizeof by the caller (0x128)
+    /* 0x004 */ uint32_t handle;
+    /* 0x008 */ char filename[260];
+    /* 0x10C */ int32_t linenumber;
+    /* 0x110 */ uint32_t regions;
+    /* 0x114 */ uint32_t committedbytes;
+    /* 0x118 */ uint32_t reservedbytes;
+    /* 0x11C */ uint32_t maximumsize;
+    /* 0x120 */ uint32_t allocatedblocks;
+    /* 0x124 */ uint32_t allocatedbytes; // summed per region like the fields before it
 };
-#endif // D2_DEFINED_SMemHeapDetailsStrc
+#endif // D2_DEFINED_SMEMHEAPDETAILS
 #ifndef D2_DEFINED_SpinnerImplementation
 #define D2_DEFINED_SpinnerImplementation
 struct SpinnerImplementation {

@@ -659,8 +659,8 @@
         "ClearList"
       ],
       "usedTypes": [
-        "SMemBlockDetailsStrc",
-        "SMemHeapDetailsStrc",
+        "SMEMBLOCKDETAILS",
+        "SMEMHEAPDETAILS",
         "StormLinkedListStrc",
         "TALLOCREC",
         "int *",

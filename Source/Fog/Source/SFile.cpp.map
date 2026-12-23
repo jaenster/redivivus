@@ -107,7 +107,7 @@
       ],
       "usedTypes": [
         "FILEREC",
-        "D2StormAsyncCompletionStrc",
+        "TASYNCPARAMBLOCK",
         "LPOVERLAPPED",
         "uint32_t"
       ],

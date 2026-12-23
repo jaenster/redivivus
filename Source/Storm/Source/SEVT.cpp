@@ -6,9 +6,9 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SEVT.data.h"
 #include "Source/Storm/Source/SMem.inline.h"
-static_assert(sizeof(void*) != 4 || sizeof(D2SevtHandlerNodeStrc) == 0x10, "SMemAlloc(sizeof(D2SevtHandlerNodeStrc)): the 32-bit layout must be the 0x10 bytes 1.14d allocates");
-static_assert(sizeof(void*) != 4 || sizeof(D2SevtHandlerTableStrc) == 0x10, "SMemAlloc(sizeof(D2SevtHandlerTableStrc)): the 32-bit layout must be the 0x10 bytes 1.14d allocates");
-static_assert(sizeof(void*) != 4 || sizeof(D2SevtTypeEntryStrc) == 0x14, "SMemAlloc(sizeof(D2SevtTypeEntryStrc)): the 32-bit layout must be the 0x14 bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(IDHASHENTRY) == 0x10, "SMemAlloc(sizeof(IDHASHENTRY)): the 32-bit layout must be the 0x10 bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(IDHASHTABLE) == 0x10, "SMemAlloc(sizeof(IDHASHTABLE)): the 32-bit layout must be the 0x10 bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(TYPEHASHENTRY) == 0x14, "SMemAlloc(sizeof(TYPEHASHENTRY)): the 32-bit layout must be the 0x14 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(StormBreakCmdStrc) == 0xc, "SMemAlloc(sizeof(StormBreakCmdStrc)): the 32-bit layout must be the 0xc bytes 1.14d allocates");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -45,7 +45,7 @@ StormLinkedListStrc gpSevtBreakCmdListHead = {
     }
 }; D2_GLOBAL_GUARD(gpSevtBreakCmdListHead, "gpSevtBreakCmdListHead");
 static uint32_t gnSevtSnapshotActive = 0; D2_STATIC_GUARD(gnSevtSnapshotActive, "gnSevtSnapshotActive");
-static D2SevtTypeEntryStrc * * gpEventHashBuckets = 0; D2_STATIC_GUARD(gpEventHashBuckets, "gpEventHashBuckets");
+static TYPEHASHENTRY * * gpEventHashBuckets = 0; D2_STATIC_GUARD(gpEventHashBuckets, "gpEventHashBuckets");
 static uint32_t gaEventRegistryHead = 0; D2_STATIC_GUARD(gaEventRegistryHead, "gaEventRegistryHead");
 static uint32_t gnSevtRegisteredEventCount = 0; D2_STATIC_GUARD(gnSevtRegisteredEventCount, "gnSevtRegisteredEventCount");
 static _RTL_CRITICAL_SECTION gSevtCritSect = {}; D2_STATIC_GUARD(gSevtCritSect, "gSevtCritSect");
@@ -173,18 +173,18 @@ uint32_t __fastcall NextPowerOf2(uint32_t nValue) {
 
 // @sourcefile .\SOURCE\SEVT.CPP
 // @blizzard CopyIdHashTable (SEVT.CPP)
-void __stdcall CopyIdHashTable(D2SevtHandlerTableStrc * pDstTable, D2SevtHandlerTableStrc * pSrcTable) {
-    pDstTable->nBucketCount = pSrcTable->nBucketCount;
-    pDstTable->nHandlerCount = pSrcTable->nHandlerCount;
-    pDstTable->pBuckets = (D2SevtHandlerNodeStrc**)SMem::SMemAlloc(pDstTable->nBucketCount * sizeof(D2SevtHandlerNodeStrc*), ".\\SOURCE\\SEVT.CPP", 0x3e, 0);
-    for (uint32_t nBucket = 0; nBucket < pSrcTable->nBucketCount; ++nBucket) {
-      D2SevtHandlerNodeStrc* pSrcHandler = pSrcTable->pBuckets[nBucket];
-      D2SevtHandlerNodeStrc** ppDstCursor = pDstTable->pBuckets + nBucket;
+void __stdcall CopyIdHashTable(IDHASHTABLE * pDstTable, IDHASHTABLE * pSrcTable) {
+    pDstTable->size = pSrcTable->size;
+    pDstTable->used = pSrcTable->used;
+    pDstTable->data = (IDHASHENTRY**)SMem::SMemAlloc(pDstTable->size * sizeof(IDHASHENTRY*), ".\\SOURCE\\SEVT.CPP", 0x3e, 0);
+    for (uint32_t nBucket = 0; nBucket < pSrcTable->size; ++nBucket) {
+      IDHASHENTRY* pSrcHandler = pSrcTable->data[nBucket];
+      IDHASHENTRY** ppDstCursor = pDstTable->data + nBucket;
       while (pSrcHandler) {
-        *ppDstCursor = (D2SevtHandlerNodeStrc*)SMem::SMemAlloc(sizeof(D2SevtHandlerNodeStrc), ".\\SOURCE\\SEVT.CPP", 0x45, 0);
-        SMem::SMemCopy(*ppDstCursor, pSrcHandler, sizeof(D2SevtHandlerNodeStrc));
-        pSrcHandler = pSrcHandler->pNext;
-        ppDstCursor = &(*ppDstCursor)->pNext;
+        *ppDstCursor = (IDHASHENTRY*)SMem::SMemAlloc(sizeof(IDHASHENTRY), ".\\SOURCE\\SEVT.CPP", 0x45, 0);
+        SMem::SMemCopy(*ppDstCursor, pSrcHandler, sizeof(IDHASHENTRY));
+        pSrcHandler = pSrcHandler->next;
+        ppDstCursor = &(*ppDstCursor)->next;
       }
       *ppDstCursor = 0;
     }
@@ -192,38 +192,38 @@ void __stdcall CopyIdHashTable(D2SevtHandlerTableStrc * pDstTable, D2SevtHandler
 
 // @sourcefile .\SOURCE\SEVT.CPP
 // @blizzard DeleteIdHashTable (SEVT.CPP)
-static void DeleteIdHashTable(D2SevtHandlerTableStrc * pTable) {
-    D2SevtHandlerNodeStrc** pBuckets;
+static void DeleteIdHashTable(IDHASHTABLE * pTable) {
+    IDHASHENTRY** pBuckets;
     uint32_t nBucket = 0;
-    if (pTable->nBucketCount > 0) {
-      D2SevtHandlerNodeStrc* pObject;
-      pBuckets = pTable->pBuckets;
+    if (pTable->size > 0) {
+      IDHASHENTRY* pObject;
+      pBuckets = pTable->data;
       do {
         pObject = pBuckets[nBucket];
         while (pObject) {
-          pBuckets[nBucket] = pObject->pNext;
+          pBuckets[nBucket] = pObject->next;
           SMem::SMemFree(pObject, "delete", -1, 0);
-          pBuckets = pTable->pBuckets;
+          pBuckets = pTable->data;
           pObject = pBuckets[nBucket];
         }
 
         nBucket++;
-      } while (nBucket < pTable->nBucketCount);
+      } while (nBucket < pTable->size);
     }
 
-    SMem::SMemFree(pTable->pBuckets, ".\\SOURCE\\SEVT.CPP", 0x58, 0);
+    SMem::SMemFree(pTable->data, ".\\SOURCE\\SEVT.CPP", 0x58, 0);
     SMem::SMemFree(pTable, "delete", -1, 0);
 }
 
 // @blizzard FindTypeHashEntry (SEVT.CPP)
-static D2SevtTypeEntryStrc * FindTypeHashEntry(uint32_t nEventId, uintptr_t nSubId) {
+static TYPEHASHENTRY * FindTypeHashEntry(uint32_t nEventId, uintptr_t nSubId) {
     if (!(gpEventHashBuckets && gaEventRegistryHead)) {
       return nullptr;
     }
 
-    D2SevtTypeEntryStrc* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
-    while (pEntry && (pEntry->dwType != nEventId || pEntry->dwSubType != nSubId)) {
-      pEntry = pEntry->pNext;
+    TYPEHASHENTRY* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
+    while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
+      pEntry = pEntry->next;
     }
     return pEntry;
 }
@@ -236,13 +236,13 @@ static D2SevtTypeEntryStrc * FindTypeHashEntry(uint32_t nEventId, uintptr_t nSub
 BOOL SEvtDestroy() {
     EnterCriticalSection(&gSevtCritSect);
     for (uint32_t i = 0; i < gaEventRegistryHead; i++) {
-      for (D2SevtTypeEntryStrc* pEntry = gpEventHashBuckets[i]; pEntry; pEntry = gpEventHashBuckets[i]) {
-        for (D2SevtHandlerTableStrc* pTable = pEntry->pHandlerTable; pTable; pTable = pEntry->pHandlerTable) {
-          pEntry->pHandlerTable = pTable->pPrevState;
+      for (TYPEHASHENTRY* pEntry = gpEventHashBuckets[i]; pEntry; pEntry = gpEventHashBuckets[i]) {
+        for (IDHASHTABLE* pTable = pEntry->idhashtable; pTable; pTable = pEntry->idhashtable) {
+          pEntry->idhashtable = pTable->next;
           DeleteIdHashTable(pTable);
         }
 
-        gpEventHashBuckets[i] = pEntry->pNext;
+        gpEventHashBuckets[i] = pEntry->next;
         SMem::SMemFree(pEntry, "delete", -1, 0);
       }
     }
@@ -269,13 +269,13 @@ BOOL __stdcall SEvtPushState(uint32_t nEventId, uintptr_t nSubId) {
     BOOL bSuccess = FALSE;
     EnterCriticalSection(&gSevtCritSect);
     do {
-      D2SevtTypeEntryStrc* pTypeEntry;
+      TYPEHASHENTRY* pTypeEntry;
       if (!(gpEventHashBuckets && gaEventRegistryHead)) {
         pTypeEntry = nullptr;
       } else {
-        D2SevtTypeEntryStrc* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
-        while (pEntry && (pEntry->dwType != nEventId || pEntry->dwSubType != nSubId)) {
-          pEntry = pEntry->pNext;
+        TYPEHASHENTRY* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
+        while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
+          pEntry = pEntry->next;
         }
         pTypeEntry = pEntry;
       }
@@ -283,10 +283,10 @@ BOOL __stdcall SEvtPushState(uint32_t nEventId, uintptr_t nSubId) {
         break;
       }
 
-      D2SevtHandlerTableStrc* pNewTable = (D2SevtHandlerTableStrc*)SMem::SMemAlloc(sizeof(D2SevtHandlerTableStrc), ".\\SOURCE\\SEVT.CPP", 0x11c, 0);
-      CopyIdHashTable(pNewTable, pTypeEntry->pHandlerTable);
-      pNewTable->pPrevState = pTypeEntry->pHandlerTable;
-      pTypeEntry->pHandlerTable = pNewTable;
+      IDHASHTABLE* pNewTable = (IDHASHTABLE*)SMem::SMemAlloc(sizeof(IDHASHTABLE), ".\\SOURCE\\SEVT.CPP", 0x11c, 0);
+      CopyIdHashTable(pNewTable, pTypeEntry->idhashtable);
+      pNewTable->next = pTypeEntry->idhashtable;
+      pTypeEntry->idhashtable = pNewTable;
       gnSevtSnapshotActive = 1;
       bSuccess = TRUE;
     } while (false);
@@ -315,19 +315,19 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
       return 0;
     }
     EnterCriticalSection(&gSevtCritSect);
-    D2SevtTypeEntryStrc* pEvent = FindTypeHashEntry(dwEventId, dwSubId);
+    TYPEHASHENTRY* pEvent = FindTypeHashEntry(dwEventId, dwSubId);
     if (!pEvent) {
       // Grow the type hash table when it is half full.
       if (gnSevtRegisteredEventCount >= gaEventRegistryHead >> 1) {
         uint32_t nNewSize = SEVT_ComputeNewTableSize(gnSevtRegisteredEventCount);
-        D2SevtTypeEntryStrc** pNewBuckets = (D2SevtTypeEntryStrc**)SMem::SMemAlloc(nNewSize * sizeof(D2SevtTypeEntryStrc*), ".\\SOURCE\\SEVT.CPP", 0x143, 8);
+        TYPEHASHENTRY** pNewBuckets = (TYPEHASHENTRY**)SMem::SMemAlloc(nNewSize * sizeof(TYPEHASHENTRY*), ".\\SOURCE\\SEVT.CPP", 0x143, 8);
         if (gpEventHashBuckets && gaEventRegistryHead) {
           for (uint32_t nBucket = 0; nBucket < gaEventRegistryHead; ++nBucket) {
-            D2SevtTypeEntryStrc* pNext;
-            for (D2SevtTypeEntryStrc* pEntry = gpEventHashBuckets[nBucket]; pEntry; pEntry = pNext) {
-              uint32_t nSlot = (pEntry->dwSubType ^ pEntry->dwType) & (nNewSize - 1);
-              pNext = pEntry->pNext;
-              pEntry->pNext = pNewBuckets[nSlot];
+            TYPEHASHENTRY* pNext;
+            for (TYPEHASHENTRY* pEntry = gpEventHashBuckets[nBucket]; pEntry; pEntry = pNext) {
+              uint32_t nSlot = (pEntry->subtype ^ pEntry->type) & (nNewSize - 1);
+              pNext = pEntry->next;
+              pEntry->next = pNewBuckets[nSlot];
               pNewBuckets[nSlot] = pEntry;
             }
           }
@@ -341,56 +341,56 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
       }
 
       uint32_t nSlot = (dwEventId ^ dwSubId) & (gaEventRegistryHead - 1);
-      pEvent = (D2SevtTypeEntryStrc*)SMem::SMemAlloc(sizeof(D2SevtTypeEntryStrc), ".\\SOURCE\\SEVT.CPP", 0x15d, 8);
-      pEvent->dwType = dwEventId;
-      pEvent->dwSubType = dwSubId;
-      pEvent->pHandlerTable = (D2SevtHandlerTableStrc*)SMem::SMemAlloc(sizeof(D2SevtHandlerTableStrc), ".\\SOURCE\\SEVT.CPP", 0x160, 8);
+      pEvent = (TYPEHASHENTRY*)SMem::SMemAlloc(sizeof(TYPEHASHENTRY), ".\\SOURCE\\SEVT.CPP", 0x15d, 8);
+      pEvent->type = dwEventId;
+      pEvent->subtype = dwSubId;
+      pEvent->idhashtable = (IDHASHTABLE*)SMem::SMemAlloc(sizeof(IDHASHTABLE), ".\\SOURCE\\SEVT.CPP", 0x160, 8);
       ++gnSevtRegisteredEventCount;
-      pEvent->pNext = gpEventHashBuckets[nSlot];
+      pEvent->next = gpEventHashBuckets[nSlot];
       gpEventHashBuckets[nSlot] = pEvent;
     }
 
     // Grow the event's handler table when it is half full; rehashing keeps each chain's order.
-    if (pEvent->pHandlerTable->nHandlerCount >= pEvent->pHandlerTable->nBucketCount >> 1) {
+    if (pEvent->idhashtable->used >= pEvent->idhashtable->size >> 1) {
       // codegen-chosen: the doubling loop written out here, sized from twice the count plus two
       uint32_t nNewSize;
-      for (nNewSize = 1; nNewSize <= pEvent->pHandlerTable->nBucketCount * 2 + 2; nNewSize *= 2) {
+      for (nNewSize = 1; nNewSize <= pEvent->idhashtable->size * 2 + 2; nNewSize *= 2) {
       }
-      D2SevtHandlerNodeStrc** pNewBuckets = (D2SevtHandlerNodeStrc**)SMem::SMemAlloc(nNewSize * sizeof(D2SevtHandlerNodeStrc*), ".\\SOURCE\\SEVT.CPP", 0x16e, 8);
-      D2SevtHandlerNodeStrc*** pNewTails = (D2SevtHandlerNodeStrc***)SMem::SMemAlloc(nNewSize * sizeof(D2SevtHandlerNodeStrc**), ".\\SOURCE\\SEVT.CPP", 0x16f, 8);
+      IDHASHENTRY** pNewBuckets = (IDHASHENTRY**)SMem::SMemAlloc(nNewSize * sizeof(IDHASHENTRY*), ".\\SOURCE\\SEVT.CPP", 0x16e, 8);
+      IDHASHENTRY*** pNewTails = (IDHASHENTRY***)SMem::SMemAlloc(nNewSize * sizeof(IDHASHENTRY**), ".\\SOURCE\\SEVT.CPP", 0x16f, 8);
       for (uint32_t nBucket = 0; nBucket < nNewSize; ++nBucket) {
         pNewTails[nBucket] = &pNewBuckets[nBucket];
       }
-      if (pEvent->pHandlerTable->pBuckets && pEvent->pHandlerTable->nBucketCount) {
-        for (uint32_t nBucket = 0; nBucket < pEvent->pHandlerTable->nBucketCount; ++nBucket) {
-          D2SevtHandlerNodeStrc* pNext;
-          for (D2SevtHandlerNodeStrc* pNode = pEvent->pHandlerTable->pBuckets[nBucket]; pNode; pNode = pNext) {
-            uint32_t nSlot = pNode->dwKey & (nNewSize - 1);
-            pNext = pNode->pNext;
-            pNode->pNext = nullptr;
+      if (pEvent->idhashtable->data && pEvent->idhashtable->size) {
+        for (uint32_t nBucket = 0; nBucket < pEvent->idhashtable->size; ++nBucket) {
+          IDHASHENTRY* pNext;
+          for (IDHASHENTRY* pNode = pEvent->idhashtable->data[nBucket]; pNode; pNode = pNext) {
+            uint32_t nSlot = pNode->id & (nNewSize - 1);
+            pNext = pNode->next;
+            pNode->next = nullptr;
             *pNewTails[nSlot] = pNode;
-            pNewTails[nSlot] = &pNode->pNext;
+            pNewTails[nSlot] = &pNode->next;
           }
         }
       }
 
       SMem::SMemFree(pNewTails, ".\\SOURCE\\SEVT.CPP", 0x182, 0);
-      if (pEvent->pHandlerTable->pBuckets) {
-        SMem::SMemFree(pEvent->pHandlerTable->pBuckets, ".\\SOURCE\\SEVT.CPP", 0x184, 0);
+      if (pEvent->idhashtable->data) {
+        SMem::SMemFree(pEvent->idhashtable->data, ".\\SOURCE\\SEVT.CPP", 0x184, 0);
       }
 
-      pEvent->pHandlerTable->pBuckets = pNewBuckets;
-      pEvent->pHandlerTable->nBucketCount = nNewSize;
+      pEvent->idhashtable->data = pNewBuckets;
+      pEvent->idhashtable->size = nNewSize;
     }
 
-    uint32_t nSlot = (pEvent->pHandlerTable->nBucketCount - 1) & dwKey;
-    D2SevtHandlerNodeStrc* pNode = (D2SevtHandlerNodeStrc*)SMem::SMemAlloc(sizeof(D2SevtHandlerNodeStrc), ".\\SOURCE\\SEVT.CPP", 0x18d, 8);
-    pNode->dwKey = dwKey;
-    pNode->nPriority = ++pEvent->dwSequence;
-    pNode->pfnHandler = pfnHandler;
-    pNode->pNext = pEvent->pHandlerTable->pBuckets[nSlot];
-    pEvent->pHandlerTable->pBuckets[nSlot] = pNode;
-    ++pEvent->pHandlerTable->nHandlerCount;
+    uint32_t nSlot = (pEvent->idhashtable->size - 1) & dwKey;
+    IDHASHENTRY* pNode = (IDHASHENTRY*)SMem::SMemAlloc(sizeof(IDHASHENTRY), ".\\SOURCE\\SEVT.CPP", 0x18d, 8);
+    pNode->id = dwKey;
+    pNode->sequence = ++pEvent->sequence;
+    pNode->handler = pfnHandler;
+    pNode->next = pEvent->idhashtable->data[nSlot];
+    pEvent->idhashtable->data[nSlot] = pNode;
+    ++pEvent->idhashtable->used;
     gnSevtSnapshotActive = 1;
     LeaveCriticalSection(&gSevtCritSect);
     return nValid ? 1 : 0;
@@ -406,13 +406,13 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
     BOOL bSuccess = FALSE;
     EnterCriticalSection(&gSevtCritSect);
     do {
-      D2SevtTypeEntryStrc* pTypeEntry;
+      TYPEHASHENTRY* pTypeEntry;
       if (!(gpEventHashBuckets && gaEventRegistryHead)) {
         pTypeEntry = nullptr;
       } else {
-        D2SevtTypeEntryStrc* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
-        while (pEntry && (pEntry->dwType != nEventId || pEntry->dwSubType != nSubId)) {
-          pEntry = pEntry->pNext;
+        TYPEHASHENTRY* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
+        while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
+          pEntry = pEntry->next;
         }
         pTypeEntry = pEntry;
       }
@@ -420,20 +420,20 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
         break;
       }
 
-      if (!(pTypeEntry->pHandlerTable->pBuckets && pTypeEntry->pHandlerTable->nBucketCount)) {
+      if (!(pTypeEntry->idhashtable->data && pTypeEntry->idhashtable->size)) {
         break;
       }
-      D2SevtHandlerNodeStrc** ppNext = pTypeEntry->pHandlerTable->pBuckets + (dwKey & (pTypeEntry->pHandlerTable->nBucketCount - 1));
+      IDHASHENTRY** ppNext = pTypeEntry->idhashtable->data + (dwKey & (pTypeEntry->idhashtable->size - 1));
       while (*ppNext) {
-        if ((*ppNext)->dwKey == dwKey && (!pfnHandler || (*ppNext)->pfnHandler == pfnHandler)) {
-          D2SevtHandlerNodeStrc* pCur = *ppNext;
-          *ppNext = pCur->pNext;
+        if ((*ppNext)->id == dwKey && (!pfnHandler || (*ppNext)->handler == pfnHandler)) {
+          IDHASHENTRY* pCur = *ppNext;
+          *ppNext = pCur->next;
           SMem::OperatorDeleteShim(pCur);
           gnSevtSnapshotActive = 1;
           bSuccess = TRUE;
-          --pTypeEntry->pHandlerTable->nHandlerCount;
+          --pTypeEntry->idhashtable->used;
         } else {
-          ppNext = &(*ppNext)->pNext;
+          ppNext = &(*ppNext)->next;
         }
       }
     } while (false);
@@ -450,13 +450,13 @@ BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
     BOOL bSuccess = FALSE;
     EnterCriticalSection(&gSevtCritSect);
     do {
-      D2SevtTypeEntryStrc* pTypeEntry;
+      TYPEHASHENTRY* pTypeEntry;
       if (!(gpEventHashBuckets && gaEventRegistryHead)) {
         pTypeEntry = nullptr;
       } else {
-        D2SevtTypeEntryStrc* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
-        while (pEntry && (pEntry->dwType != nEventId || pEntry->dwSubType != nSubId)) {
-          pEntry = pEntry->pNext;
+        TYPEHASHENTRY* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
+        while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
+          pEntry = pEntry->next;
         }
         pTypeEntry = pEntry;
       }
@@ -464,21 +464,21 @@ BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
         break;
       }
 
-      D2SevtHandlerTableStrc* pCurTable;
-      while ((pCurTable = pTypeEntry->pHandlerTable) != nullptr) {
-        pTypeEntry->pHandlerTable = pCurTable->pPrevState;
+      IDHASHTABLE* pCurTable;
+      while ((pCurTable = pTypeEntry->idhashtable) != nullptr) {
+        pTypeEntry->idhashtable = pCurTable->next;
         DeleteIdHashTable(pCurTable);
       }
 
-      D2SevtTypeEntryStrc** ppNext = gpEventHashBuckets + ((nEventId ^ nSubId) & (gaEventRegistryHead - 1));
+      TYPEHASHENTRY** ppNext = gpEventHashBuckets + ((nEventId ^ nSubId) & (gaEventRegistryHead - 1));
       while (*ppNext) {
         if (*ppNext == pTypeEntry) {
-          D2SevtTypeEntryStrc* pCur = *ppNext;
-          *ppNext = pCur->pNext;
+          TYPEHASHENTRY* pCur = *ppNext;
+          *ppNext = pCur->next;
           SMem::OperatorDeleteShim(pCur);
           --gnSevtRegisteredEventCount;
         } else {
-          ppNext = &(*ppNext)->pNext;
+          ppNext = &(*ppNext)->next;
         }
       }
 
@@ -544,13 +544,13 @@ BOOL __stdcall SEvtPopState(uint32_t nEventId, uintptr_t nSubId) {
     BOOL bSuccess = FALSE;
     EnterCriticalSection(&gSevtCritSect);
     do {
-      D2SevtTypeEntryStrc* pTypeEntry;
+      TYPEHASHENTRY* pTypeEntry;
       if (!(gpEventHashBuckets && gaEventRegistryHead)) {
         pTypeEntry = nullptr;
       } else {
-        D2SevtTypeEntryStrc* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
-        while (pEntry && (pEntry->dwType != nEventId || pEntry->dwSubType != nSubId)) {
-          pEntry = pEntry->pNext;
+        TYPEHASHENTRY* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
+        while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
+          pEntry = pEntry->next;
         }
         pTypeEntry = pEntry;
       }
@@ -558,14 +558,14 @@ BOOL __stdcall SEvtPopState(uint32_t nEventId, uintptr_t nSubId) {
         break;
       }
 
-      if (!pTypeEntry->pHandlerTable->pPrevState) {
+      if (!pTypeEntry->idhashtable->next) {
         bSuccess = SEvtUnregisterType(nEventId, nSubId);
         break;
       }
 
-      D2SevtHandlerTableStrc* pNext = pTypeEntry->pHandlerTable->pPrevState;
-      DeleteIdHashTable(pTypeEntry->pHandlerTable);
-      pTypeEntry->pHandlerTable = pNext;
+      IDHASHTABLE* pNext = pTypeEntry->idhashtable->next;
+      DeleteIdHashTable(pTypeEntry->idhashtable);
+      pTypeEntry->idhashtable = pNext;
     } while (false);
     gnSevtSnapshotActive = 1;
     LeaveCriticalSection(&gSevtCritSect);
@@ -934,10 +934,10 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
     static LONG nDispatchesInProgress; D2_STATIC_GUARD_BSS(nDispatchesInProgress, "Storm::Source::SEVT::SEvtDispatch::nDispatchesInProgress");
 
     BREAKCMD* pBreakCmd;
-    D2SevtTypeEntryStrc* pEventEntry;
+    TYPEHASHENTRY* pEventEntry;
     pfnSEvtHandler pfnHandler;
     /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&nDispatchesInProgress);
-    D2SevtHandlerNodeStrc* pHandlerNode;
+    IDHASHENTRY* pHandlerNode;
     pHandlerNode = 0;
     BOOL bResult;
     bResult = 0;
@@ -972,9 +972,9 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
       if (!pHandlerNode || gnSevtSnapshotActive) {
         pHandlerNode = 0;
         pEventEntry = FindTypeHashEntry(dwEventId, dwSubId);
-        if (pEventEntry && pEventEntry->pHandlerTable->pBuckets && pEventEntry->pHandlerTable->nBucketCount) {
-          for (pHandlerNode = pEventEntry->pHandlerTable->pBuckets[(pEventEntry->pHandlerTable->nBucketCount - 1) & dwKey]; pHandlerNode; pHandlerNode = pHandlerNode->pNext) {
-            if (pHandlerNode->dwKey == dwKey && pHandlerNode->nPriority < uLastPriority) {
+        if (pEventEntry && pEventEntry->idhashtable->data && pEventEntry->idhashtable->size) {
+          for (pHandlerNode = pEventEntry->idhashtable->data[(pEventEntry->idhashtable->size - 1) & dwKey]; pHandlerNode; pHandlerNode = pHandlerNode->next) {
+            if (pHandlerNode->id == dwKey && pHandlerNode->sequence < uLastPriority) {
               break;
             }
           }
@@ -987,14 +987,14 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
 
       pfnHandler = 0;
       if (pHandlerNode) {
-        uLastPriority = pHandlerNode->nPriority;
-        pfnHandler = pHandlerNode->pfnHandler;
+        uLastPriority = pHandlerNode->sequence;
+        pfnHandler = pHandlerNode->handler;
         do {
-          pHandlerNode = pHandlerNode->pNext;
+          pHandlerNode = pHandlerNode->next;
           if (!pHandlerNode) {
             break;
           }
-        } while (pHandlerNode->dwKey != dwKey);
+        } while (pHandlerNode->id != dwKey);
       }
 
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSevtCritSect);

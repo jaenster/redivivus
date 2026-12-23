@@ -35,23 +35,23 @@ struct CMDPARAMS;
 union CMDPARAMSVALUE;
 struct ARCHIVEREC;
 struct D2CompressEncoderStrc;
-struct D2CompressHuffNodeStrc;
-struct D2FogHeapBlockHdrStrc;
+struct HUFFNODE;
+struct BLOCK;
 union D2FogHeapBlockLinkUnion;
-struct D2MPQBlockEntryStrc;
+struct BLOCKENTRY;
 struct FILEREC;
-struct D2MPQHashEntryStrc;
-struct D2MPQHeaderStrc;
-struct D2SevtHandlerNodeStrc;
-struct D2SevtHandlerTableStrc;
-struct D2Sha1ContextStrc;
-struct D2StormAsyncCompletionStrc;
+struct HASHENTRY;
+struct ARCHIVEHEADER;
+struct IDHASHENTRY;
+struct IDHASHTABLE;
+struct Sha1;
+struct TASYNCPARAMBLOCK;
 struct AUDIOSTREAM;
 struct IDirectDraw;
 struct IDirectSound;
 struct IDirectSoundBuffer;
 struct IDirectSoundBufferVtbl;
-struct SMemHeapDetailsStrc;
+struct SMEMHEAPDETAILS;
 struct StormLinkStrc;
 struct TCmpStruct;
 struct TDcmpStruct;
@@ -106,10 +106,10 @@ typedef int (__stdcall *pfnSFileReadError)(void * pnBytesRead, uint32_t dwLastEr
 #ifndef D2_DEFINED_ARGLIST
 #define D2_DEFINED_ARGLIST
 struct ARGLIST {
-    /* 0x00 */ uint32_t dwFlags;
-    /* 0x04 */ uint32_t dwId; // 0xffffffff = no id
-    /* 0x08 */ char * szName; // switch name without the leading dash
-    /* 0x0C */ BOOL (__stdcall *pfnCallback)(struct CMDPARAMS *, char *);
+    /* 0x00 */ uint32_t flags;
+    /* 0x04 */ uint32_t id; // 0xffffffff = no id
+    /* 0x08 */ char * name; // switch name without the leading dash
+    /* 0x0C */ BOOL (__stdcall *callback)(struct CMDPARAMS *, char *);
 };
 #endif // D2_DEFINED_ARGLIST
 #ifndef D2_DEFINED_BigBuffer
@@ -119,7 +119,7 @@ struct BigBuffer {
     /* 0x04 */ uint32_t nCount; // m_count - used element count
     /* 0x08 */ uint32_t * pData; // m_data - element array
     /* 0x0C */ uint32_t nGrowStep; // m_chunk - chunk granularity, capped at 256/sizeof(element); written by TSGrowableArray_*_CalcChunkSize
-    /* 0x10 */ uint32_t nStartWord; // m_offset - BigBuffer only; Count() is m_count - m_offset (oracle .Count__9BigBuffer)
+    /* 0x10 */ uint32_t m_offset; // m_offset - BigBuffer only; Count() is m_count - m_offset (oracle .Count__9BigBuffer)
 
     BigBuffer();
     ~BigBuffer();
@@ -151,10 +151,10 @@ public:
 union CMDPARAMSVALUE {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
-    /* 0x00 */ BOOL bValue; // boolean argument
-    /* 0x00 */ int32_t nSignedValue; // numeric argument, signed
-    /* 0x00 */ uint32_t dwUnsignedValue; // numeric argument, unsigned
-    /* 0x00 */ char * szStringValue; // string argument
+    /* 0x00 */ BOOL boolvalue; // boolean argument
+    /* 0x00 */ int32_t signedvalue; // numeric argument, signed
+    /* 0x00 */ uint32_t unsignedvalue; // numeric argument, unsigned
+    /* 0x00 */ char * stringvalue; // string argument
 };
 #endif // D2_DEFINED_CMDPARAMSVALUE
 #ifndef D2_DEFINED_CMDDEF
@@ -162,17 +162,17 @@ union CMDPARAMSVALUE {
 D2_PACKED_BEGIN struct __attribute__((packed)) CMDDEF {
     /* 0x00 */ struct CMDDEF * pPrev; // list link; SCmdRegisterArgument @006c4580 writes *pNewNode and pNewNode[1] as the two link words
     /* 0x04 */ struct CMDDEF * pNext; // walked by SCMD_ParseArgument off gpStormCmdListHeadSlash / gpStormCmdListHeadBackslash
-    /* 0x08 */ uint32_t nArgTypeFlags; // &0x30000 selects bool (0) / int (0x10000) / string (0x20000)
-    /* 0x0C */ int nCmdGroupId; // command/group id used to match sibling records
-    /* 0x10 */ char szName[16]; // switch name, at most 15 chars. SCmdRegisterArgument: SStrCopy(node+0x10, szText, 0x10); PerformConversion passes its address as CMDPARAMS.szName
-    /* 0x20 */ uint32_t nTextLen; // SCmdRegisterArgument (006c4580): nTextLen = SStrLen(szText); stored as pPrevLink[8] on the fresh 64-byte node
-    /* 0x24 */ uint32_t dwSetValue; // value a boolean switch sets. SCmdRegisterArgument stores dwSetValue here (pPrevLink[9])
-    /* 0x28 */ uint32_t dwSetMask; // mask a boolean switch applies. SCmdRegisterArgument stores dwSetMask here (pPrevLink[10])
-    /* 0x2C */ void * pVariable; // caller's variable the parsed value is written to. SCmdRegisterArgument stores pVariable here (pPrevLink[0xb])
-    /* 0x30 */ uint32_t dwVariableBytes; // size of pVariable in bytes; a boolean switch requires 4. SCmdRegisterArgument stores dwVariableBytes here (pPrevLink[0xc])
-    /* 0x34 */ BOOL (__stdcall *pfnCallback)(struct CMDPARAMS *, char *); // SCMDCALLBACK called with a CMDPARAMS view; returning 0 aborts parsing. SCmdRegisterArgument stores pfnCallback here; called at 006c48ad
-    /* 0x38 */ int bSupplied; // set to 1 once the argument has been supplied
-    /* 0x3C */ CMDPARAMSVALUE uValue; // current value: dwSetValue default for a boolean, the number, or an SMemAlloc'd string (SCMD.CPP line 0x121)
+    /* 0x08 */ uint32_t flags; // &0x30000 selects bool (0) / int (0x10000) / string (0x20000)
+    /* 0x0C */ int id; // command/group id used to match sibling records
+    /* 0x10 */ char name[16]; // switch name, at most 15 chars. SCmdRegisterArgument: SStrCopy(node+0x10, szText, 0x10); PerformConversion passes its address as CMDPARAMS.szName
+    /* 0x20 */ uint32_t namelength; // SCmdRegisterArgument (006c4580): nTextLen = SStrLen(szText); stored as pPrevLink[8] on the fresh 64-byte node
+    /* 0x24 */ uint32_t setvalue; // value a boolean switch sets. SCmdRegisterArgument stores dwSetValue here (pPrevLink[9])
+    /* 0x28 */ uint32_t setmask; // mask a boolean switch applies. SCmdRegisterArgument stores dwSetMask here (pPrevLink[10])
+    /* 0x2C */ void * variableptr; // caller's variable the parsed value is written to. SCmdRegisterArgument stores pVariable here (pPrevLink[0xb])
+    /* 0x30 */ uint32_t variablebytes; // size of pVariable in bytes; a boolean switch requires 4. SCmdRegisterArgument stores dwVariableBytes here (pPrevLink[0xc])
+    /* 0x34 */ BOOL (__stdcall *callback)(struct CMDPARAMS *, char *); // SCMDCALLBACK called with a CMDPARAMS view; returning 0 aborts parsing. SCmdRegisterArgument stores pfnCallback here; called at 006c48ad
+    /* 0x38 */ int found; // set to 1 once the argument has been supplied
+    /* 0x3C */ CMDPARAMSVALUE currvalue; // current value: dwSetValue default for a boolean, the number, or an SMemAlloc'd string (SCMD.CPP line 0x121)
 }; D2_PACKED_END
 #endif // D2_DEFINED_CMDDEF
 #ifndef D2_DEFINED_ct_data
@@ -189,40 +189,40 @@ struct ct_data {
 D2_PACKED_BEGIN struct __attribute__((packed)) ARCHIVEREC {
     /* 0x000 */ struct ARCHIVEREC * pPrevLink;
     /* 0x004 */ struct ARCHIVEREC * pNext;
-    /* 0x008 */ char szArchivePath[260];
-    /* 0x10C */ HANDLE hFile;
+    /* 0x008 */ char archivename[260];
+    /* 0x10C */ HANDLE handle;
     /* 0x110 */ int nArchiveType;
-    /* 0x114 */ int nFlags;
-    /* 0x118 */ int nArchivePriority; // SFileOpenArchive's priority; the archive list is kept sorted on it, highest first
-    /* 0x11C */ struct FILEREC * pLastReadFile; // MPQ file whose aligned run is cached in pSectorBuffer: set by InternalReadAlignedSector (00416ff8), cleared by FreeFileRecord (0041908f)
-    /* 0x120 */ uint32_t nLastReadOffset; // Sector-aligned byte offset of the cached run (stored 00417005, compared 00416fbe)
-    /* 0x124 */ uint32_t nSectorSize;
-    /* 0x128 */ void * pSectorBuffer;
-    /* 0x12C */ uint32_t nLastReadResult; // InternalReadAligned result for the cached run (stored 00417025); returned on a cache hit (00416fc6)
-    /* 0x130 */ uint32_t nArchiveOffset;
-    /* 0x134 */ uint32_t nArchiveFileSize;
-    /* 0x138 */ struct D2MPQHeaderStrc * pMpqHeader; // MPQ header, SMemAlloc'd copy
-    /* 0x13C */ struct D2MPQBlockEntryStrc * pBlockTable; // block table, dwBlockTableSize entries of 0x2c bytes
-    /* 0x140 */ struct D2MPQHashEntryStrc * pHashTable; // hash table, dwHashTableSize entries of 16 bytes
-    /* 0x144 */ uint32_t nFilePos; // end of the last checked read (ReadFileChecked position out-parameter)
-    /* 0x148 */ int nRefCount;
-    /* 0x14C */ struct FILEREC * bDontCloseHandle;
-    /* 0x150 */ struct ARCHIVEREC * pBaseArchive;
-    /* 0x154 */ char szInternalPrefix[260];
-    /* 0x258 */ int nPriority;
+    /* 0x114 */ int dontCheckDisk;
+    /* 0x118 */ int priority; // SFileOpenArchive's priority; the archive list is kept sorted on it, highest first
+    /* 0x11C */ struct FILEREC * sectorfile; // MPQ file whose aligned run is cached in pSectorBuffer: set by InternalReadAlignedSector (00416ff8), cleared by FreeFileRecord (0041908f)
+    /* 0x120 */ uint32_t sectorlocation; // Sector-aligned byte offset of the cached run (stored 00417005, compared 00416fbe)
+    /* 0x124 */ uint32_t sectorsize;
+    /* 0x128 */ void * sectorbuffer;
+    /* 0x12C */ uint32_t sectorbytesread; // InternalReadAligned result for the cached run (stored 00417025); returned on a cache hit (00416fc6)
+    /* 0x130 */ uint32_t startinglocation;
+    /* 0x134 */ uint32_t endinglocation;
+    /* 0x138 */ struct ARCHIVEHEADER * header; // MPQ header, SMemAlloc'd copy
+    /* 0x13C */ struct BLOCKENTRY * blocktable; // block table, dwBlockTableSize entries of 0x2c bytes
+    /* 0x140 */ struct HASHENTRY * hashtable; // hash table, dwHashTableSize entries of 16 bytes
+    /* 0x144 */ uint32_t lastlocation; // end of the last checked read (ReadFileChecked position out-parameter)
+    /* 0x148 */ int refcount;
+    /* 0x14C */ struct FILEREC * ownerarchivefile;
+    /* 0x150 */ struct ARCHIVEREC * parentArchive;
+    /* 0x154 */ char pathPrefix[260];
+    /* 0x258 */ int disableCount;
 }; D2_PACKED_END
 #endif // D2_DEFINED_ARCHIVEREC
-#ifndef D2_DEFINED_D2CompressHuffNodeStrc
-#define D2_DEFINED_D2CompressHuffNodeStrc
-struct D2CompressHuffNodeStrc {
-    /* 0x00 */ struct D2CompressHuffNodeStrc * pNext; // next sibling in sorted list (or 0)
-    /* 0x04 */ struct D2CompressHuffNodeStrc * nPrevOffset; // encoded back-link: if negative, ~value is absolute ptr; else relative offset from pNext to prev->pNext
-    /* 0x08 */ int nSymbol; // symbol value (0..0x101)
-    /* 0x0C */ uint32_t nWeight; // Huffman frequency/weight
-    /* 0x10 */ struct D2CompressHuffNodeStrc * pParent; // parent node in Huffman tree
-    /* 0x14 */ struct D2CompressHuffNodeStrc * pSibling; // sibling node in Huffman tree
+#ifndef D2_DEFINED_HUFFNODE
+#define D2_DEFINED_HUFFNODE
+struct HUFFNODE {
+    /* 0x00 */ struct HUFFNODE * pNext; // next sibling in sorted list (or 0)
+    /* 0x04 */ struct HUFFNODE * nPrevOffset; // encoded back-link: if negative, ~value is absolute ptr; else relative offset from pNext to prev->pNext
+    /* 0x08 */ int symbol; // symbol value (0..0x101)
+    /* 0x0C */ uint32_t weight; // Huffman frequency/weight
+    /* 0x10 */ struct HUFFNODE * parent; // parent node in Huffman tree
+    /* 0x14 */ struct HUFFNODE * child; // sibling node in Huffman tree
 };
-#endif // D2_DEFINED_D2CompressHuffNodeStrc
+#endif // D2_DEFINED_HUFFNODE
 #ifndef D2_DEFINED_StormLinkedListStrc
 #define D2_DEFINED_StormLinkedListStrc
 struct StormLinkedListStrc {
@@ -235,11 +235,11 @@ struct StormLinkedListStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CompressEncoderStrc {
     /* 0x0000 */ uint32_t nReserved00; // field at +0
     /* 0x0004 */ uint32_t nRootWeight; // set to 1 after init (root weight or ready flag)
-    /* 0x0008 */ D2CompressHuffNodeStrc aNodePool[515]; // Huffman node pool: 515*24=12360 bytes, ends at +0x304f
+    /* 0x0008 */ HUFFNODE aNodePool[515]; // Huffman node pool: 515*24=12360 bytes, ends at +0x304f
     /* 0x3050 */ StormLinkedListStrc sFreeList; // nodes free for reuse; CompressInitEncoderContext moves every node of sSortedList here, then takes from here before the pool
     /* 0x305C */ StormLinkedListStrc sSortedList; // Huffman nodes in weight order, lowest first (STORMLIST_GetHead)
     /* 0x3068 */ int nNodeCount; // +0x3068: nodes allocated from pool so far
-    /* 0x306C */ struct D2CompressHuffNodeStrc * apSymbolNodes[258]; // +0x306c: symbol-to-node lookup table (0x102 entries)
+    /* 0x306C */ struct HUFFNODE * apSymbolNodes[258]; // +0x306c: symbol-to-node lookup table (0x102 entries)
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2CompressEncoderStrc
 #ifndef D2_DEFINED_D2FogHeapBlockLinkUnion
@@ -252,82 +252,82 @@ union D2FogHeapBlockLinkUnion {
 #if defined(_WIN64) || defined(__LP64__)
     /* 0x00 */ D2SMemLink pNextFree;
 #else
-    /* 0x00 */ struct D2FogHeapBlockHdrStrc * pNextFree;
+    /* 0x00 */ struct BLOCK * pNextFree;
 #endif
 };
 #endif // D2_DEFINED_D2FogHeapBlockLinkUnion
-#ifndef D2_DEFINED_D2FogHeapBlockHdrStrc
-#define D2_DEFINED_D2FogHeapBlockHdrStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2FogHeapBlockHdrStrc {
-    /* 0x00 */ uint16_t wBlockSize; // total block size in bytes (includes header)
-    /* 0x02 */ uint8_t byPadding; // extra padding bytes between header and user data
-    /* 0x03 */ uint8_t byFlags; // flags: bit0=debug-tail,bit1=free,bit2=large(VirtualAlloc),bit4=prev-free-adjacent,bit6=temp,bit7=leak-protected
+#ifndef D2_DEFINED_BLOCK
+#define D2_DEFINED_BLOCK
+D2_PACKED_BEGIN struct __attribute__((packed)) BLOCK {
+    /* 0x00 */ uint16_t bytes; // total block size in bytes (includes header)
+    /* 0x02 */ uint8_t padding; // extra padding bytes between header and user data
+    /* 0x03 */ uint8_t flags; // flags: bit0=debug-tail,bit1=free,bit2=large(VirtualAlloc),bit4=prev-free-adjacent,bit6=temp,bit7=leak-protected
     /* 0x04 */ D2FogHeapBlockLinkUnion uLink; // lo16=upper16(heap ptr),hi16=0x6f6d magic — written from heap+0x0c
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2FogHeapBlockHdrStrc
-#ifndef D2_DEFINED_D2MPQBlockEntryStrc
-#define D2_DEFINED_D2MPQBlockEntryStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2MPQBlockEntryStrc {
-    /* 0x00 */ uint32_t dwFilePos; // offset of the file data in the archive
-    /* 0x04 */ uint32_t dwCompressedSize;
-    /* 0x08 */ uint32_t dwFileSize;
-    /* 0x0C */ uint32_t dwFlags; // 0xff00 compressed/imploded mask, 0x10000 encrypted
-    /* 0x10 */ FILETIME ftFileTime; // (attributes) bit 2
-    /* 0x18 */ uint32_t dwCRC32; // (attributes) bit 1
-    /* 0x1C */ uint8_t abMD5[16]; // (attributes) bit 4
+#endif // D2_DEFINED_BLOCK
+#ifndef D2_DEFINED_BLOCKENTRY
+#define D2_DEFINED_BLOCKENTRY
+D2_PACKED_BEGIN struct __attribute__((packed)) BLOCKENTRY {
+    /* 0x00 */ uint32_t offset; // offset of the file data in the archive
+    /* 0x04 */ uint32_t sizealloc;
+    /* 0x08 */ uint32_t sizefile;
+    /* 0x0C */ uint32_t flags; // 0xff00 compressed/imploded mask, 0x10000 encrypted
+    /* 0x10 */ FILETIME time; // (attributes) bit 2
+    /* 0x18 */ uint32_t crc; // (attributes) bit 1
+    /* 0x1C */ uint8_t md5[16]; // (attributes) bit 4
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2MPQBlockEntryStrc
+#endif // D2_DEFINED_BLOCKENTRY
 #ifndef D2_DEFINED_FILEREC
 #define D2_DEFINED_FILEREC
 D2_PACKED_BEGIN struct __attribute__((packed)) FILEREC {
     /* 0x000 */ struct FILEREC * pPrevLink;
     /* 0x004 */ struct FILEREC * pNext;
-    /* 0x008 */ char szFileName[260];
-    /* 0x10C */ char * szFilePath;
-    /* 0x110 */ HANDLE hFile;
-    /* 0x114 */ struct ARCHIVEREC * pArchive;
-    /* 0x118 */ struct D2MPQBlockEntryStrc * pBlockEntry; // This file's block-table entry (+8 file size, +0xc flags, +0x18 CRC32 read here)
-    /* 0x11C */ uint32_t nDecryptKey;
-    /* 0x120 */ uint32_t nFilePos;
-    /* 0x124 */ uint32_t nLastFilePos;
-    /* 0x128 */ uint32_t nSectorCount;
-    /* 0x12C */ uint32_t * pSectorTable;
-    /* 0x130 */ BOOL bSectorsLoaded;
-    /* 0x134 */ BOOL bStreamActive;
-    /* 0x138 */ void * pReadBuffer;
-    /* 0x13C */ uint32_t nBytesRead;
-    /* 0x140 */ uint32_t nBufferSize;
-    /* 0x144 */ uint32_t nRefCount;
-    /* 0x148 */ uint32_t dwComputedCRC;
-    /* 0x14C */ BOOL bChecksumEnabled; // Read and written as a dword (CMP dword [ESI+0x14c],0 in InternalReadUnaligned; SFileOpenFileEx stores a dword)
-    /* 0x150 */ uint32_t nChecksumState;
-    /* 0x154 */ uint32_t nExpectedFileSize;
+    /* 0x008 */ char name[260];
+    /* 0x10C */ char * actualName;
+    /* 0x110 */ HANDLE handle;
+    /* 0x114 */ struct ARCHIVEREC * archive;
+    /* 0x118 */ struct BLOCKENTRY * block; // This file's block-table entry (+8 file size, +0xc flags, +0x18 CRC32 read here)
+    /* 0x11C */ uint32_t key;
+    /* 0x120 */ uint32_t location;
+    /* 0x124 */ uint32_t lastlocation;
+    /* 0x128 */ uint32_t sectors;
+    /* 0x12C */ uint32_t * sectoroffsettable;
+    /* 0x130 */ BOOL sectoroffsettablevalid;
+    /* 0x134 */ BOOL dda;
+    /* 0x138 */ void * readaheadbuffer;
+    /* 0x13C */ uint32_t readaheadoffset;
+    /* 0x140 */ uint32_t readaheadbytes;
+    /* 0x144 */ uint32_t refcount;
+    /* 0x148 */ uint32_t crc;
+    /* 0x14C */ BOOL crcavail; // Read and written as a dword (CMP dword [ESI+0x14c],0 in InternalReadUnaligned; SFileOpenFileEx stores a dword)
+    /* 0x150 */ uint32_t crcstate;
+    /* 0x154 */ uint32_t crcexpected;
 }; D2_PACKED_END
 #endif // D2_DEFINED_FILEREC
-#ifndef D2_DEFINED_D2MPQHashEntryStrc
-#define D2_DEFINED_D2MPQHashEntryStrc
-struct D2MPQHashEntryStrc {
+#ifndef D2_DEFINED_HASHENTRY
+#define D2_DEFINED_HASHENTRY
+struct HASHENTRY {
     /* 0x00 */ uint32_t dwHashA;
     /* 0x04 */ uint32_t dwHashB;
-    /* 0x08 */ uint16_t wLocale;
-    /* 0x0A */ uint16_t wPlatform;
-    /* 0x0C */ uint32_t dwBlockIndex; // index into the block table; read by GetBlockTableEntry
+    /* 0x08 */ uint16_t languageId;
+    /* 0x0A */ uint16_t platformId;
+    /* 0x0C */ uint32_t block; // index into the block table; read by GetBlockTableEntry
 };
-#endif // D2_DEFINED_D2MPQHashEntryStrc
-#ifndef D2_DEFINED_D2MPQHeaderStrc
-#define D2_DEFINED_D2MPQHeaderStrc
-struct D2MPQHeaderStrc {
-    /* 0x00 */ uint32_t dwMagic; // 'MPQ\x1a' (0x1a51504d), checked by OpenArchive
-    /* 0x04 */ uint32_t dwHeaderSize; // at least 0x20
-    /* 0x08 */ uint32_t dwArchiveSize;
-    /* 0x0C */ uint16_t wFormatVersion;
-    /* 0x0E */ uint16_t wSectorSizeShift; // sector size = 0x200 << (this & 0x1f)
-    /* 0x10 */ uint32_t dwHashTablePos;
-    /* 0x14 */ uint32_t dwBlockTablePos;
-    /* 0x18 */ uint32_t dwHashTableSize; // entries; also the hash mask base (size - 1)
-    /* 0x1C */ uint32_t dwBlockTableSize; // entries
+#endif // D2_DEFINED_HASHENTRY
+#ifndef D2_DEFINED_ARCHIVEHEADER
+#define D2_DEFINED_ARCHIVEHEADER
+struct ARCHIVEHEADER {
+    /* 0x00 */ uint32_t signature; // 'MPQ\x1a' (0x1a51504d), checked by OpenArchive
+    /* 0x04 */ uint32_t headersize; // at least 0x20
+    /* 0x08 */ uint32_t archivesize;
+    /* 0x0C */ uint16_t version;
+    /* 0x0E */ uint16_t sectorsizeid; // sector size = 0x200 << (this & 0x1f)
+    /* 0x10 */ uint32_t hashoffset;
+    /* 0x14 */ uint32_t blockoffset;
+    /* 0x18 */ uint32_t hashcount; // entries; also the hash mask base (size - 1)
+    /* 0x1C */ uint32_t blockcount; // entries
 };
-#endif // D2_DEFINED_D2MPQHeaderStrc
+#endif // D2_DEFINED_ARCHIVEHEADER
 #include "Source/Storm/Source/SBMPPcx.h"
 #ifndef D2_DEFINED_D2SErrMessageSourceStrc
 #define D2_DEFINED_D2SErrMessageSourceStrc
@@ -339,43 +339,43 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SErrMessageSourceStrc {
     /* 0x08 */ struct D2SErrMessageSourceStrc * pNext;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SErrMessageSourceStrc
-#ifndef D2_DEFINED_D2SevtHandlerNodeStrc
-#define D2_DEFINED_D2SevtHandlerNodeStrc
-struct D2SevtHandlerNodeStrc {
-    /* 0x00 */ uint32_t dwKey; // handler key matched against SEvtDispatch dwKey
-    /* 0x04 */ uint32_t nPriority; // registration counter; chain is walked in descending order
-    /* 0x08 */ void (__stdcall *pfnHandler)(void *); // callback invoked with SEvtDispatch pData
-    /* 0x0C */ struct D2SevtHandlerNodeStrc * pNext; // next node in the hash bucket chain
+#ifndef D2_DEFINED_IDHASHENTRY
+#define D2_DEFINED_IDHASHENTRY
+struct IDHASHENTRY {
+    /* 0x00 */ uint32_t id; // handler key matched against SEvtDispatch dwKey
+    /* 0x04 */ uint32_t sequence; // registration counter; chain is walked in descending order
+    /* 0x08 */ void (__stdcall *handler)(void *); // callback invoked with SEvtDispatch pData
+    /* 0x0C */ struct IDHASHENTRY * next; // next node in the hash bucket chain
 };
-#endif // D2_DEFINED_D2SevtHandlerNodeStrc
-#ifndef D2_DEFINED_D2SevtHandlerTableStrc
-#define D2_DEFINED_D2SevtHandlerTableStrc
-struct D2SevtHandlerTableStrc {
-    /* 0x00 */ struct D2SevtHandlerNodeStrc * * pBuckets; // bucket heads, nBucketCount entries
-    /* 0x04 */ uint32_t nBucketCount; // power of two; bucket = key & (nBucketCount - 1)
-    /* 0x08 */ uint32_t nHandlerCount; // decremented by SEvtUnregisterHandler
-    /* 0x0C */ struct D2SevtHandlerTableStrc * pPrevState; // table saved by SEvtPushState, restored by SEvtPopState
+#endif // D2_DEFINED_IDHASHENTRY
+#ifndef D2_DEFINED_IDHASHTABLE
+#define D2_DEFINED_IDHASHTABLE
+struct IDHASHTABLE {
+    /* 0x00 */ struct IDHASHENTRY * * data; // bucket heads, nBucketCount entries
+    /* 0x04 */ uint32_t size; // power of two; bucket = key & (nBucketCount - 1)
+    /* 0x08 */ uint32_t used; // decremented by SEvtUnregisterHandler
+    /* 0x0C */ struct IDHASHTABLE * next; // table saved by SEvtPushState, restored by SEvtPopState
 };
-#endif // D2_DEFINED_D2SevtHandlerTableStrc
-#ifndef D2_DEFINED_D2SevtTypeEntryStrc
-#define D2_DEFINED_D2SevtTypeEntryStrc
-struct D2SevtTypeEntryStrc {
-    /* 0x00 */ uint32_t dwType;
-    /* 0x04 */ uintptr_t dwSubType;
-    /* 0x08 */ uint32_t dwSequence;
-    /* 0x0C */ struct D2SevtHandlerTableStrc * pHandlerTable;
-    /* 0x10 */ struct D2SevtTypeEntryStrc * pNext;
+#endif // D2_DEFINED_IDHASHTABLE
+#ifndef D2_DEFINED_TYPEHASHENTRY
+#define D2_DEFINED_TYPEHASHENTRY
+struct TYPEHASHENTRY {
+    /* 0x00 */ uint32_t type;
+    /* 0x04 */ uintptr_t subtype;
+    /* 0x08 */ uint32_t sequence;
+    /* 0x0C */ struct IDHASHTABLE * idhashtable;
+    /* 0x10 */ struct TYPEHASHENTRY * next;
 };
-#endif // D2_DEFINED_D2SevtTypeEntryStrc
-#ifndef D2_DEFINED_D2Sha1ContextStrc
-#define D2_DEFINED_D2Sha1ContextStrc
-struct D2Sha1ContextStrc {
-    /* 0x00 */ uint64_t qwBitCount; // message length in bits; Sha1Append adds to it with add/adc (00425def)
-    /* 0x08 */ uint32_t aState[5]; // H0..H4; Sha1Init stores 0x67452301..0xc3d2e1f0
-    /* 0x1C */ uint8_t aBuffer[64]; // partial 64-byte block; Sha1Append buffers at ctx+0x1c
+#endif // D2_DEFINED_TYPEHASHENTRY
+#ifndef D2_DEFINED_Sha1
+#define D2_DEFINED_Sha1
+struct Sha1 {
+    /* 0x00 */ uint64_t m_size; // message length in bits; Sha1Append adds to it with add/adc (00425def)
+    /* 0x08 */ uint32_t m_hash[5]; // H0..H4; Sha1Init stores 0x67452301..0xc3d2e1f0
+    /* 0x1C */ uint8_t m_data[64]; // partial 64-byte block; Sha1Append buffers at ctx+0x1c
     /* 0x5C */ uint32_t dwUnknown5C;
 };
-#endif // D2_DEFINED_D2Sha1ContextStrc
+#endif // D2_DEFINED_Sha1
 #ifndef D2_DEFINED_D2SLogStrc
 #define D2_DEFINED_D2SLogStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SLogStrc {
@@ -408,12 +408,12 @@ struct D2Srp {
     /* 0x48 */ uint32_t nBytesAvailable; // bytes left in output buffer
 };
 #endif // D2_DEFINED_D2Srp
-#ifndef D2_DEFINED_D2StormAsyncCompletionStrc
-#define D2_DEFINED_D2StormAsyncCompletionStrc
-struct D2StormAsyncCompletionStrc {
-    /* 0x00 */ uint32_t (__stdcall *pfnComplete)(void *, uint32_t, struct D2StormAsyncCompletionStrc *); // called from CdThreadProc @0041a7c6, callee pops 12 bytes
+#ifndef D2_DEFINED_TASYNCPARAMBLOCK
+#define D2_DEFINED_TASYNCPARAMBLOCK
+struct TASYNCPARAMBLOCK {
+    /* 0x00 */ uint32_t (__stdcall *pvCallback)(void *, uint32_t, struct TASYNCPARAMBLOCK *); // called from CdThreadProc @0041a7c6, callee pops 12 bytes
 };
-#endif // D2_DEFINED_D2StormAsyncCompletionStrc
+#endif // D2_DEFINED_TASYNCPARAMBLOCK
 struct REQUEST;
 struct AUDIOSTREAM;
 #ifndef D2_DEFINED_tree_desc
@@ -590,13 +590,13 @@ struct SCompCodecEntryStrc {
     /* 0x04 */ void (__fastcall *pfnCodec)(void *, uint32_t *, void *, uint32_t, void *);
 };
 #endif // D2_DEFINED_SCompCodecEntryStrc
-#ifndef D2_DEFINED_SCompEncodeCodecEntryStrc
-#define D2_DEFINED_SCompEncodeCodecEntryStrc
-struct SCompEncodeCodecEntryStrc {
-    /* 0x00 */ uint32_t dwMethodMask;
-    /* 0x04 */ void (__fastcall *pfnCodec)(short *, uint32_t *, short *, uint32_t, void *, uint32_t);
+#ifndef D2_DEFINED_COMPRESSALGORITHM
+#define D2_DEFINED_COMPRESSALGORITHM
+struct COMPRESSALGORITHM {
+    /* 0x00 */ uint32_t id;
+    /* 0x04 */ void (__fastcall *func)(short *, uint32_t *, short *, uint32_t, void *, uint32_t);
 };
-#endif // D2_DEFINED_SCompEncodeCodecEntryStrc
+#endif // D2_DEFINED_COMPRESSALGORITHM
 #ifndef D2_DEFINED_SErrAppFatalContextStrc
 #define D2_DEFINED_SErrAppFatalContextStrc
 struct SErrAppFatalContextStrc {
@@ -995,7 +995,7 @@ BOOL __stdcall SFileDdaEnd(struct FILEREC * hFile);
 void __stdcall SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority);
 // Synchronous or async file read from Storm archive - handles large files with chunked I/O
 // @blizzard SFileReadFileEx2 (Storm 1.10b PPC)
-int __stdcall SFileReadFileEx2(struct FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, int dwReadFlags, struct D2StormAsyncCompletionStrc * pCompletion);
+int __stdcall SFileReadFileEx2(struct FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, int dwReadFlags, struct TASYNCPARAMBLOCK * pCompletion);
 // @blizzard SFileReadFile (SFILE.CPP)
 int __stdcall SFileReadFile(struct FILEREC * pMPQFile, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pnSize, LPOVERLAPPED pAsyncReadCtx);
 // Open wave file as audio stream from MPQ archive. Parses RIFF/WAVE headers, allocates audio buffer, initializes DirectSound stream with frequency/channels settings. Starts async IO thread. Returns 1 on success, 0 on failure.
@@ -1047,7 +1047,7 @@ namespace Storm::Source::SMem {
 // The CRT and std scalar deleting destructors call it, so it is the linked global operator delete.
 __attribute__((noinline)) inline void OperatorDeleteShim(void * p);
 int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_t * * ppOutBlock, int * pnInfo);
-int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, struct SMemHeapDetailsStrc * pHeapDetails);
+int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, struct SMEMHEAPDETAILS * pHeapDetails);
 #if !defined(_WIN32) && D2_MAC_CARBON
 BOOL __stdcall SMemFree(void * pObject, const char * szFile, int32_t nLine, DWORD dwFlags);
 #else
@@ -1146,15 +1146,15 @@ namespace Storm::Source::SSignature {
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Init. Oracle ".Initialize__4Sha1Fv" @100a2e60. Basis: both take only 'this'; both write count[0]=count[1]=0 then the five SHA-1 IV words 0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0 at +8..+0x18 (the PPC builds the same five constants with lis/addi pairs). SHA-1 confirmed by constant, not by name.
-void __fastcall Sha1Init(struct D2Sha1ContextStrc * pCtx);
+void __fastcall Sha1Init(struct Sha1 * pCtx);
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Update. Oracle ".Append__4Sha1FPCvUl" @100a2c10 = Append(const void*, unsigned long). Basis: this+2 args in both; sole callee is Sha1Pump / Sha1::Pump in both; both update a 64-bit bit counter by (len<<3) with carry before buffering.
-void __thiscall Sha1Append(struct D2Sha1ContextStrc * pCtx, uint8_t * pData, uint32_t nLen);
+void __thiscall Sha1Append(struct Sha1 * pCtx, uint8_t * pData, uint32_t nLen);
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Final. Oracle ".Finalize__4Sha1FPUc" @100a2ae0 = Finalize(unsigned char*). Basis: this+1 arg in both; sole callee is Sha1Append / Sha1::Append in both; both emit the 8-byte big-endian bit length and then the 5 state words.
-void __thiscall Sha1Finalize(struct D2Sha1ContextStrc * pCtx, uint8_t * pDigest);
+void __thiscall Sha1Finalize(struct Sha1 * pCtx, uint8_t * pDigest);
 } // namespace Storm::Source::SSignature
 namespace Storm::Source::SSTR {
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.

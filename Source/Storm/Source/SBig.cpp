@@ -32,7 +32,7 @@ inline BigBuffer::BigBuffer() {
     nCount = 0;
     pData = 0;
     nGrowStep = 0;
-    nStartWord = 0;
+    m_offset = 0;
 }
 
 inline BigBuffer::~BigBuffer() {
@@ -232,7 +232,7 @@ static inline uint32_t D2_RoundUp(uint32_t n, uint32_t g) {
 }
 
 static inline uint32_t BigBuffer_Count(BigBuffer * pBig) {
-    return pBig->nCount - pBig->nStartWord;
+    return pBig->nCount - pBig->m_offset;
 }
 // BigData's scratch stack. 00420e60 and 00420e70 are two identical copies, with no callers.
 BigStack * __thiscall GetBigDataStack(BigData * pBigData) {
@@ -266,10 +266,10 @@ static inline uint32_t ExtractLowPartSigned(uint64_t * pnAccum) {
     return nLow;
 }
 static inline BOOL BigBuffer_IsUsed(BigBuffer * pBig, uint32_t nIndex) {
-    return nIndex + pBig->nStartWord < pBig->nCount;
+    return nIndex + pBig->m_offset < pBig->nCount;
 }
 static inline uint32_t BigBuffer_Get(BigBuffer * pBig, uint32_t nIndex) {
-    return BigBuffer_IsUsed(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
+    return BigBuffer_IsUsed(pBig, nIndex) ? pBig->pData[pBig->m_offset + nIndex] : 0;
 }
 static inline void BigBuffer_Reserve(BigBuffer * pBig, uint32_t nAdditional) {
     nAdditional += pBig->nCount;
@@ -287,8 +287,8 @@ static inline void BigBuffer_GrowToFit(BigBuffer * pBig, uint32_t nIndex) {
     pBig->nCount = nIndex + 1;
 }
 static inline uint32_t * BigBuffer_At(BigBuffer * pBig, uint32_t nIndex) {
-    BigBuffer_GrowToFit(pBig, pBig->nStartWord + nIndex);
-    return &pBig->pData[pBig->nStartWord + nIndex];
+    BigBuffer_GrowToFit(pBig, pBig->m_offset + nIndex);
+    return &pBig->pData[pBig->m_offset + nIndex];
 }
 // The array's own SetCount: grow (rounded to the chunk) when needed, then set the used length.
 static inline void BigBuffer_SetLength(BigBuffer * pBig, uint32_t nLength) {
@@ -299,7 +299,7 @@ static inline void BigBuffer_SetLength(BigBuffer * pBig, uint32_t nLength) {
 }
 // SetCount counts limbs from the offset.
 static inline void BigBuffer_SetCount(BigBuffer * pBig, uint32_t nCount) {
-    BigBuffer_SetLength(pBig, pBig->nStartWord + nCount);
+    BigBuffer_SetLength(pBig, pBig->m_offset + nCount);
 }
 
 
@@ -462,7 +462,7 @@ int32_t __stdcall BigBufferCompare(BigBuffer * pBitSetA, BigBuffer * pBitSetB) {
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 int32_t __stdcall BigBufferFindHighestBit(BigBuffer * pBitSet) {
     uint32_t nCount = pBitSet->nCount;
-    uint32_t nStart = pBitSet->nStartWord;
+    uint32_t nStart = pBitSet->m_offset;
     uint32_t nWords = nCount - nStart;
     for (uint32_t nWordIndex = nWords; nWordIndex != 0;) {
       nWordIndex--;
@@ -498,7 +498,7 @@ static BOOL __fastcall BigBufferIsLowestBitClear(BigBuffer * pBitSet) {
 // @oracle-method NOUN CORRECTION ONLY. Inlined on the oracle side. Tail unchanged and unverified.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 int32_t __stdcall BigBufferFindLowestBit(BigBuffer * pBitSet) {
-    uint32_t nStart = pBitSet->nStartWord;
+    uint32_t nStart = pBitSet->m_offset;
     uint32_t nWord = 0;
     uint32_t nWords = BigBuffer_Count(pBitSet);
     uint32_t nCount = pBitSet->nCount;
@@ -528,7 +528,7 @@ int32_t __stdcall BigBufferFindLowestBit(BigBuffer * pBitSet) {
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 static void BigBufferGetFirstWord(uint32_t * pOutWord, BigBuffer * pBitSet) {
     *pOutWord = 0;
-    *pOutWord = pBitSet->nStartWord < pBitSet->nCount ? pBitSet->pData[pBitSet->nStartWord] : 0;
+    *pOutWord = pBitSet->m_offset < pBitSet->nCount ? pBitSet->pData[pBitSet->m_offset] : 0;
 }
 
 // @caution Its only two callers are Fog::SHA::SHA1_ApplyBigInt and Fog::SHA::CompareBigInt, not SBig. It is a 9-byte thunk onto SBIG_BitSet_Compare, so it was moved with the rest, but it may in truth be a COMDAT of the Fog SHA translation unit. Unresolved.
@@ -611,7 +611,7 @@ static inline void BigBuffer_Assign(BigBuffer * pDest, BigBuffer * pSrc) {
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pDest, pSrc->nCount, pSrc->pData);
     }
     pDest->nGrowStep = pSrc->nGrowStep;
-    pDest->nStartWord = pSrc->nStartWord;
+    pDest->m_offset = pSrc->m_offset;
 }
 
 // The same assignment with the source limbs read into a {data, count} view first, which frees the
@@ -623,7 +623,7 @@ static inline void BigBuffer_AssignView(BigBuffer * pDest, BigBuffer * pSrc) {
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pDest, nCount, pData);
     }
     pDest->nGrowStep = pSrc->nGrowStep;
-    pDest->nStartWord = pSrc->nStartWord;
+    pDest->m_offset = pSrc->m_offset;
 }
 
 // @was SBIG_ArrayByteEnsureAdditional (pass 6, 2026.08.28)
@@ -1000,7 +1000,7 @@ struct SBigBinNum {
     }
 };
 // the digit array is packed so that a 64-bit target adds no tail padding before the start offset
-static_assert(sizeof(SBigBinNum) == sizeof(BigBuffer) && offsetof(SBigBinNum, nStart) == offsetof(BigBuffer, nStartWord), "SBigBinNum is a view of BigBuffer");
+static_assert(sizeof(SBigBinNum) == sizeof(BigBuffer) && offsetof(SBigBinNum, nStart) == offsetof(BigBuffer, m_offset), "SBigBinNum is a view of BigBuffer");
 
 struct SBigBinBytes {
     uint32_t nCapacity;
@@ -1192,7 +1192,7 @@ int32_t __thiscall AppendBytes(TSGrowableArray_Uc * pByteArray, uint32_t nByteCo
 
 void __thiscall GrowToIndex(BigBuffer * pDwordArray, int32_t nIndex) {
     uint32_t nNewCapacity;
-    uint32_t nTargetIndex = pDwordArray->nStartWord + nIndex;
+    uint32_t nTargetIndex = pDwordArray->m_offset + nIndex;
     if (nTargetIndex < pDwordArray->nCount) {
       return;
     }
@@ -1219,12 +1219,12 @@ void __thiscall GrowToIndex(BigBuffer * pDwordArray, int32_t nIndex) {
 
 uint32_t * __thiscall GetPtrAtOffset(BigBuffer * pBigNum, int32_t nIndex) {
     GrowToIndex(pBigNum, nIndex);
-    return pBigNum->pData + pBigNum->nStartWord + nIndex;
+    return pBigNum->pData + pBigNum->m_offset + nIndex;
 }
 
 void __fastcall TrimToOffset(BigBuffer * pDwordArray) {
     uint32_t nNewCapacity;
-    uint32_t nNewLen = pDwordArray->nStartWord;
+    uint32_t nNewLen = pDwordArray->m_offset;
     if (nNewLen > pDwordArray->nCount && nNewLen > pDwordArray->nCapacity) {
       uint32_t nGranularity;
       nGranularity = pDwordArray->nGrowStep;
@@ -1248,7 +1248,7 @@ void __thiscall GrowToIndexNoZero(BigBuffer * pDwordArray, int32_t nIndex) {
 }
 
 void __thiscall SetOffset(BigBuffer * pBigNum, int32_t nOffset) {
-    pBigNum->nStartWord = nOffset;
+    pBigNum->m_offset = nOffset;
     if (!nOffset) {
       return;
     }
@@ -1257,7 +1257,7 @@ void __thiscall SetOffset(BigBuffer * pBigNum, int32_t nOffset) {
 }
 
 void __fastcall TrimLeadingZeros(BigBuffer * pDwordArray) {
-    while (pDwordArray->nCount - pDwordArray->nStartWord != 0) {
+    while (pDwordArray->nCount - pDwordArray->m_offset != 0) {
       if (*TSBaseArrayUiTop(pDwordArray)) {
         return;
       }
@@ -1287,7 +1287,7 @@ void * __thiscall CopyAssign(BigBuffer * pDest, BigBuffer * pSource) {
     }
 
     pDest->nGrowStep = pSource->nGrowStep;
-    pDest->nStartWord = pSource->nStartWord;
+    pDest->m_offset = pSource->m_offset;
     return pDest;
 }
 
@@ -1315,7 +1315,7 @@ static void __stdcall BigBufferAdd(BigBuffer * pSourceA, BigBuffer * pSourceB, B
       *BigBuffer_At(pDest, i) = ExtractLowPart(&nCarry);
     }
 
-    uint32_t nNewCount = pDest->nStartWord + i;
+    uint32_t nNewCount = pDest->m_offset + i;
     if (nNewCount > pDest->nCount && nNewCount > pDest->nCapacity) {
       uint32_t nGranularity = pDest->nGrowStep;
       if (!nGranularity) {
@@ -1338,12 +1338,12 @@ static void __stdcall BigBufferAdd(BigBuffer * pSourceA, BigBuffer * pSourceB, B
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferAnd(BigBuffer * pSourceA, BigBuffer * pSourceB, BigBuffer * pDest) {
     uint32_t i;
-    for (i = 0; pSourceA->nStartWord + i < pSourceA->nCount || pSourceB->nStartWord + i < pSourceB->nCount; i++) {
-      uint32_t nWordIndex = pSourceA->nStartWord + i;
+    for (i = 0; pSourceA->m_offset + i < pSourceA->nCount || pSourceB->m_offset + i < pSourceB->nCount; i++) {
+      uint32_t nWordIndex = pSourceA->m_offset + i;
       uint32_t nWordA = nWordIndex < pSourceA->nCount ? pSourceA->pData[nWordIndex] : 0;
-      nWordIndex = pSourceB->nStartWord + i;
+      nWordIndex = pSourceB->m_offset + i;
       uint32_t nWordB = nWordIndex < pSourceB->nCount ? pSourceB->pData[nWordIndex] : 0;
-      nWordIndex = pDest->nStartWord + i;
+      nWordIndex = pDest->m_offset + i;
       if (nWordIndex >= pDest->nCount) {
         uint32_t nNewLen = nWordIndex + 1;
         if (nNewLen > pDest->nCapacity) {
@@ -1364,10 +1364,10 @@ static void __stdcall BigBufferAnd(BigBuffer * pSourceA, BigBuffer * pSourceB, B
         pDest->nCount = nNewLen;
       }
 
-      pDest->pData[pDest->nStartWord + i] = nWordB & nWordA;
+      pDest->pData[pDest->m_offset + i] = nWordB & nWordA;
     }
 
-    uint32_t nNewCount = pDest->nStartWord + i;
+    uint32_t nNewCount = pDest->m_offset + i;
     if (nNewCount > pDest->nCount && nNewCount > pDest->nCapacity) {
       uint32_t nGranularity = pDest->nGrowStep;
       if (!nGranularity) {
@@ -1391,7 +1391,7 @@ static void __stdcall BigBufferAnd(BigBuffer * pSourceA, BigBuffer * pSourceB, B
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static int32_t __stdcall BigBufferCompareUi(uint32_t nValue, BigBuffer * pBigIntArray) {
     TrimLeadingZeros(pBigIntArray);
-    uint32_t nStartWord = pBigIntArray->nStartWord;
+    uint32_t nStartWord = pBigIntArray->m_offset;
     if (pBigIntArray->nCount - nStartWord > 1) {
       return 1;
     }
@@ -1406,7 +1406,7 @@ static int32_t __stdcall BigBufferCompareUi(uint32_t nValue, BigBuffer * pBigInt
 // @oracle Mac PPC 1.10b Storm mangled symbol .Div__FR9BigBufferPUiRC9BigBufferUx @1009fdd0 -- scalar divide with a uint* remainder out-param and a 64-bit divisor; called by .ToStr, .IsPrime and .Div in the PPC exactly where 1.14d ToStr/IsPrime/Div call this. Was SBIG_DivModValue64.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferDivUx(uint32_t * pRemainderOut, BigBuffer * pDividend, uint64_t nDivisor, BigBuffer * pQuotient) {
-    BigBuffer_SetLength(pQuotient, (int)pQuotient->nStartWord - (int)pDividend->nStartWord + pDividend->nCount);
+    BigBuffer_SetLength(pQuotient, (int)pQuotient->m_offset - (int)pDividend->m_offset + pDividend->nCount);
     uint64_t nRem = 0;
     uint32_t nWordIndex = BigBuffer_Count(pDividend);
     while (nWordIndex) {
@@ -1425,7 +1425,7 @@ static void __stdcall BigBufferDivUx(uint32_t * pRemainderOut, BigBuffer * pDivi
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static BOOL BigBufferIsOdd(BigBuffer * pBignum) {
     TrimLeadingZeros(pBignum);
-    uint32_t nLowWord = pBignum->nStartWord;
+    uint32_t nLowWord = pBignum->m_offset;
     if (pBignum->nCount - nLowWord >= 1) {
       if (nLowWord < pBignum->nCount) {
         nLowWord = pBignum->pData[nLowWord];
@@ -1445,7 +1445,7 @@ static BOOL BigBufferIsOdd(BigBuffer * pBignum) {
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static BOOL BigBufferIsOne(BigBuffer * pBignum) {
     TrimLeadingZeros(pBignum);
-    uint32_t nStartWord = pBignum->nStartWord;
+    uint32_t nStartWord = pBignum->m_offset;
     if (pBignum->nCount - nStartWord == 1 && nStartWord < pBignum->nCount && pBignum->pData[nStartWord] == 1) {
       return 1;
     }
@@ -1458,7 +1458,7 @@ static BOOL BigBufferIsOne(BigBuffer * pBignum) {
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static uint32_t BigBufferIsZero(BigBuffer * pBignum) {
     TrimLeadingZeros(pBignum);
-    return pBignum->nCount - pBignum->nStartWord == 0;
+    return pBignum->nCount - pBignum->m_offset == 0;
 }
 
 // @renamed-from SBIG_MulValue64 (2026-08-28, Storm PowerPC oracle pass 4)
@@ -1479,10 +1479,10 @@ static void __stdcall BigBufferMulUx(BigBuffer * pDest, BigBuffer * pSource, uin
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferNot(BigBuffer * pSource, BigBuffer * pDest) {
     uint32_t i;
-    for (i = 0; pSource->nStartWord + i < pSource->nCount; i++) {
-      uint32_t nWordIndex = pSource->nStartWord + i;
+    for (i = 0; pSource->m_offset + i < pSource->nCount; i++) {
+      uint32_t nWordIndex = pSource->m_offset + i;
       uint32_t nWord = nWordIndex < pSource->nCount ? pSource->pData[nWordIndex] : 0;
-      nWordIndex = pDest->nStartWord + i;
+      nWordIndex = pDest->m_offset + i;
       if (nWordIndex >= pDest->nCount) {
         uint32_t nNewLen = nWordIndex + 1;
         if (nNewLen > pDest->nCapacity) {
@@ -1503,10 +1503,10 @@ static void __stdcall BigBufferNot(BigBuffer * pSource, BigBuffer * pDest) {
         pDest->nCount = nNewLen;
       }
 
-      pDest->pData[pDest->nStartWord + i] = ~nWord;
+      pDest->pData[pDest->m_offset + i] = ~nWord;
     }
 
-    uint32_t nNewCount = pDest->nStartWord + i;
+    uint32_t nNewCount = pDest->m_offset + i;
     if (nNewCount > pDest->nCount && nNewCount > pDest->nCapacity) {
       uint32_t nGranularity = pDest->nGrowStep;
       if (!nGranularity) {
@@ -1529,12 +1529,12 @@ static void __stdcall BigBufferNot(BigBuffer * pSource, BigBuffer * pDest) {
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferOr(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer * pResult) {
     uint32_t i;
-    for (i = 0; pLhs->nStartWord + i < pLhs->nCount || pRhs->nStartWord + i < pRhs->nCount; i++) {
-      uint32_t nWordIndex = pLhs->nStartWord + i;
+    for (i = 0; pLhs->m_offset + i < pLhs->nCount || pRhs->m_offset + i < pRhs->nCount; i++) {
+      uint32_t nWordIndex = pLhs->m_offset + i;
       uint32_t dwLhsWord = nWordIndex < pLhs->nCount ? pLhs->pData[nWordIndex] : 0;
-      nWordIndex = pRhs->nStartWord + i;
+      nWordIndex = pRhs->m_offset + i;
       uint32_t dwRhsWord = nWordIndex < pRhs->nCount ? pRhs->pData[nWordIndex] : 0;
-      nWordIndex = pResult->nStartWord + i;
+      nWordIndex = pResult->m_offset + i;
       if (nWordIndex >= pResult->nCount) {
         uint32_t nNewLen = nWordIndex + 1;
         if (nNewLen > pResult->nCapacity) {
@@ -1555,10 +1555,10 @@ static void __stdcall BigBufferOr(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer 
         pResult->nCount = nNewLen;
       }
 
-      pResult->pData[pResult->nStartWord + i] = dwRhsWord | dwLhsWord;
+      pResult->pData[pResult->m_offset + i] = dwRhsWord | dwLhsWord;
     }
 
-    uint32_t nNewCount = pResult->nStartWord + i;
+    uint32_t nNewCount = pResult->m_offset + i;
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
@@ -1582,7 +1582,7 @@ static void __stdcall BigBufferOr(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer 
 static void __stdcall BigBufferSet2Exp(uint32_t nBitPos, BigBuffer * pResult) {
     uint32_t i;
     for (i = 0; i < nBitPos >> 5; i++) {
-      uint32_t nWordIndex = pResult->nStartWord + i;
+      uint32_t nWordIndex = pResult->m_offset + i;
       if (nWordIndex >= pResult->nCount) {
         uint32_t nNewLen = nWordIndex + 1;
         if (nNewLen > pResult->nCapacity) {
@@ -1603,10 +1603,10 @@ static void __stdcall BigBufferSet2Exp(uint32_t nBitPos, BigBuffer * pResult) {
         pResult->nCount = nNewLen;
       }
 
-      pResult->pData[pResult->nStartWord + i] = 0;
+      pResult->pData[pResult->m_offset + i] = 0;
     }
 
-    uint32_t nWordIndex = pResult->nStartWord + i;
+    uint32_t nWordIndex = pResult->m_offset + i;
     if (nWordIndex >= pResult->nCount) {
       uint32_t nNewLen = nWordIndex + 1;
       if (nNewLen > pResult->nCapacity) {
@@ -1627,8 +1627,8 @@ static void __stdcall BigBufferSet2Exp(uint32_t nBitPos, BigBuffer * pResult) {
       pResult->nCount = nNewLen;
     }
 
-    pResult->pData[pResult->nStartWord + i] = 1 << (nBitPos & 0x1f);
-    uint32_t nNewCount = pResult->nStartWord + i + 1;
+    pResult->pData[pResult->m_offset + i] = 1 << (nBitPos & 0x1f);
+    uint32_t nNewCount = pResult->m_offset + i + 1;
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
@@ -1651,7 +1651,7 @@ static void __stdcall BigBufferSet2Exp(uint32_t nBitPos, BigBuffer * pResult) {
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void BigBufferSetOne(BigBuffer * pResult) {
     uint32_t nAlignedCount;
-    uint32_t nNeededCount = pResult->nStartWord + 1;
+    uint32_t nNeededCount = pResult->m_offset + 1;
     if (nNeededCount > pResult->nCount && nNeededCount > pResult->nCapacity) {
       uint32_t nChunkSize;
       nChunkSize = pResult->nGrowStep;
@@ -1669,7 +1669,7 @@ static void BigBufferSetOne(BigBuffer * pResult) {
 
     pResult->nCount = nNeededCount;
     GrowToIndex(pResult, 0);
-    pResult->pData[pResult->nStartWord] = 1;
+    pResult->pData[pResult->m_offset] = 1;
 }
 
 // @renamed-from SBIG_ShrinkToOffset (2026-08-28, Storm PowerPC oracle pass 4)
@@ -1677,7 +1677,7 @@ static void BigBufferSetOne(BigBuffer * pResult) {
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void BigBufferSetZero(BigBuffer * pResult) {
     uint32_t nAlignedCount;
-    uint32_t nValue = pResult->nStartWord;
+    uint32_t nValue = pResult->m_offset;
     if (nValue > pResult->nCount && nValue > pResult->nCapacity) {
       uint32_t nChunkSize;
       nChunkSize = pResult->nGrowStep;
@@ -1743,13 +1743,13 @@ static void __stdcall BigBufferSubUi(BigBuffer * pResult, BigBuffer * pSrc, uint
     uint64_t nAccum = ~(uint64_t)nSubtrahend + 1;
     uint32_t i = 0;
     uint32_t nSrcCount;
-    while (nSrcCount = pSrc->nCount, pSrc->nStartWord + i < nSrcCount) {
-      uint32_t nSrcIndex = pSrc->nStartWord + i;
+    while (nSrcCount = pSrc->nCount, pSrc->m_offset + i < nSrcCount) {
+      uint32_t nSrcIndex = pSrc->m_offset + i;
       uint32_t nSrcWord = nSrcIndex < nSrcCount ? pSrc->pData[nSrcIndex] : 0;
       nAccum += nSrcWord;
       uint32_t nResultWord = ExtractLowPartSigned(&nAccum);
 
-      uint32_t nDstIndex = pResult->nStartWord + i;
+      uint32_t nDstIndex = pResult->m_offset + i;
       if (nDstIndex >= pResult->nCount) {
         uint32_t nNewCount = nDstIndex + 1;
         if (nNewCount > pResult->nCapacity) {
@@ -1771,11 +1771,11 @@ static void __stdcall BigBufferSubUi(BigBuffer * pResult, BigBuffer * pSrc, uint
         pResult->nCount = nNewCount;
       }
 
-      pResult->pData[pResult->nStartWord + i] = nResultWord;
+      pResult->pData[pResult->m_offset + i] = nResultWord;
       i++;
     }
 
-    uint32_t nEnd = pResult->nStartWord + i;
+    uint32_t nEnd = pResult->m_offset + i;
     if (nEnd > pResult->nCount && nEnd > pResult->nCapacity) {
       uint32_t nChunkSize = pResult->nGrowStep;
       if (!nChunkSize) {
@@ -1867,7 +1867,7 @@ struct SBigSubNum {
 };
 
 // the digit array is packed so that a 64-bit target adds no tail padding before the start offset
-static_assert(sizeof(SBigSubNum) == sizeof(BigBuffer) && offsetof(SBigSubNum, nStart) == offsetof(BigBuffer, nStartWord), "SBigSubNum is a view of BigBuffer");
+static_assert(sizeof(SBigSubNum) == sizeof(BigBuffer) && offsetof(SBigSubNum, nStart) == offsetof(BigBuffer, m_offset), "SBigSubNum is a view of BigBuffer");
 
 // The low limb of a borrow accumulator, the remaining high part sign-extended.
 static inline uint32_t SBigSubLowPart(uint64_t & nBorrow) {
@@ -1900,12 +1900,12 @@ static void __stdcall BigBufferSub(BigBuffer * pResult, BigBuffer * pLhs, BigBuf
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferXor(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer * pResult) {
     uint32_t i;
-    for (i = 0; pLhs->nStartWord + i < pLhs->nCount || pRhs->nStartWord + i < pRhs->nCount; i++) {
-      uint32_t nWordIndex = pLhs->nStartWord + i;
+    for (i = 0; pLhs->m_offset + i < pLhs->nCount || pRhs->m_offset + i < pRhs->nCount; i++) {
+      uint32_t nWordIndex = pLhs->m_offset + i;
       uint32_t dwLhsWord = nWordIndex < pLhs->nCount ? pLhs->pData[nWordIndex] : 0;
-      nWordIndex = pRhs->nStartWord + i;
+      nWordIndex = pRhs->m_offset + i;
       uint32_t dwRhsWord = nWordIndex < pRhs->nCount ? pRhs->pData[nWordIndex] : 0;
-      nWordIndex = pResult->nStartWord + i;
+      nWordIndex = pResult->m_offset + i;
       if (nWordIndex >= pResult->nCount) {
         uint32_t nNewLen = nWordIndex + 1;
         if (nNewLen > pResult->nCapacity) {
@@ -1926,10 +1926,10 @@ static void __stdcall BigBufferXor(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer
         pResult->nCount = nNewLen;
       }
 
-      pResult->pData[pResult->nStartWord + i] = dwRhsWord ^ dwLhsWord;
+      pResult->pData[pResult->m_offset + i] = dwRhsWord ^ dwLhsWord;
     }
 
-    uint32_t nNewCount = pResult->nStartWord + i;
+    uint32_t nNewCount = pResult->m_offset + i;
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
@@ -1951,7 +1951,7 @@ static void __stdcall BigBufferXor(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer
 // @oracle Mac PPC 1.10b Storm mangled symbol .FromBinary__FR9BigBufferPCvUi @1009b7b0 -- sole target of SBigFromBinary's forwarder; also the sole bignum callee of .FromStream, matching 1.14d FromStream. Was SBIG_ImportBytes.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferFromBinary(void * pSrcBytes, uint32_t nByteCount, BigBuffer * pResult) {
-    uint32_t nNewCount = pResult->nStartWord;
+    uint32_t nNewCount = pResult->m_offset;
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
@@ -1974,12 +1974,12 @@ static void __stdcall BigBufferFromBinary(void * pSrcBytes, uint32_t nByteCount,
       uint32_t dwCurWord;
       if (nByteInWord) {
         GrowToIndex(pResult, nWordIndex);
-        dwCurWord = pResult->pData[pResult->nStartWord + nWordIndex];
+        dwCurWord = pResult->pData[pResult->m_offset + nWordIndex];
       } else {
         dwCurWord = 0;
       }
 
-      uint32_t nDestIndex = pResult->nStartWord + nWordIndex;
+      uint32_t nDestIndex = pResult->m_offset + nWordIndex;
       if (nDestIndex >= pResult->nCount) {
         uint32_t nNewLen = nDestIndex + 1;
         if (nNewLen > pResult->nCapacity) {
@@ -2000,7 +2000,7 @@ static void __stdcall BigBufferFromBinary(void * pSrcBytes, uint32_t nByteCount,
         pResult->nCount = nNewLen;
       }
 
-      pResult->pData[pResult->nStartWord + nWordIndex] = (nByte << nByteInWord * 8) + dwCurWord;
+      pResult->pData[pResult->m_offset + nWordIndex] = (nByte << nByteInWord * 8) + dwCurWord;
     }
 }
 
@@ -2039,7 +2039,7 @@ static void __stdcall BigBufferFromStream(BigBuffer * pResult, int * pnBytesRead
 static void __stdcall BigBufferFromUnsigned(uint32_t dwValue, BigBuffer * pResult) {
     uint32_t nChunkSize;
     uint32_t nNeededCount;
-    uint32_t nIndex = pResult->nStartWord;
+    uint32_t nIndex = pResult->m_offset;
     if (nIndex >= pResult->nCount) {
       uint32_t nAlignedCount;
       nNeededCount = nIndex + 1;
@@ -2061,8 +2061,8 @@ static void __stdcall BigBufferFromUnsigned(uint32_t dwValue, BigBuffer * pResul
       pResult->nCount = nNeededCount;
     }
 
-    pResult->pData[pResult->nStartWord] = dwValue;
-    nIndex = pResult->nStartWord + 1;
+    pResult->pData[pResult->m_offset] = dwValue;
+    nIndex = pResult->m_offset + 1;
     if (nIndex > pResult->nCount && nIndex > pResult->nCapacity) {
       nNeededCount = pResult->nGrowStep;
       if (!nNeededCount) {
@@ -2155,7 +2155,7 @@ static void __stdcall BigBufferToStr(BigStack * pStack, BigBuffer * pValue, TSGr
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pDividend, tView.nCount, tView.pData);
     }
     pDividend->nGrowStep = pValue->nGrowStep;
-    pDividend->nStartWord = pValue->nStartWord;
+    pDividend->m_offset = pValue->m_offset;
     pOutBuffer->nLen = 0;
     do {
       uint32_t nDigit;
@@ -2213,7 +2213,7 @@ void __stdcall SBigCopy(BigData * pDst, BigData * pSrc) {
     }
 
     pDst->sPrimary.nGrowStep = pSrc->sPrimary.nGrowStep;
-    pDst->sPrimary.nStartWord = pSrc->sPrimary.nStartWord;
+    pDst->sPrimary.m_offset = pSrc->sPrimary.m_offset;
 }
 
 // @renamed-from SBIG_Decrement (2026-08-28, Storm PowerPC oracle pass 4)
@@ -2489,12 +2489,12 @@ struct SBigCountCopy {
 // codegen-chosen: the count copied into a one-field struct first
 static D2_FORCEINLINE BOOL SBigIsUsedCopied(BigBuffer * pBig, uint32_t nIndex) {
     const SBigCountCopy tCount = *(const SBigCountCopy*)&pBig->nCount;
-    return nIndex + pBig->nStartWord < tCount.nCount;
+    return nIndex + pBig->m_offset < tCount.nCount;
 }
 
 // BigBuffer's digit nIndex past the offset, 0 beyond the stored digits, through the copied count.
 static D2_FORCEINLINE uint32_t SBigGetCopied(BigBuffer * pBig, uint32_t nIndex) {
-    return SBigIsUsedCopied(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
+    return SBigIsUsedCopied(pBig, nIndex) ? pBig->pData[pBig->m_offset + nIndex] : 0;
 }
 
 // BigBuffer::SetCount without the shrink test on the count alone: grow when past both the count and the capacity.
@@ -2525,7 +2525,7 @@ static D2_FORCEINLINE uint32_t SBigUiChunkSizeInline(BigBuffer * pBig, uint32_t 
 // BigBuffer::operator[] for writing, growing and zero-filling up to the digit, CalcChunkSize expanded.
 // codegen-chosen: forced inline with the chunk size expanded
 static D2_FORCEINLINE uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nIndex) {
-    const uint32_t nPosition = pBig->nStartWord + nIndex;
+    const uint32_t nPosition = pBig->m_offset + nIndex;
     if (nPosition >= pBig->nCount) {
       const uint32_t nNewCount = nPosition + 1;
       if (nNewCount > pBig->nCapacity) {
@@ -2535,7 +2535,7 @@ static D2_FORCEINLINE uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nInde
       SMem::SMemZero(&pBig->pData[pBig->nCount], (nPosition - pBig->nCount + 1) * sizeof(uint32_t));
       pBig->nCount = nPosition + 1;
     }
-    return pBig->pData[pBig->nStartWord + nIndex];
+    return pBig->pData[pBig->m_offset + nIndex];
 }
 
 // A view of a digit array: its data and its count.
@@ -2547,12 +2547,12 @@ struct SBigDigitView {
 // BigBuffer's digit nIndex for writing, grown through the out-of-line GrowToIndex.
 static inline uint32_t & SBigRef(BigBuffer * pBig, int nIndex) {
     GrowToIndex(pBig, nIndex);
-    return pBig->pData[pBig->nStartWord + nIndex];
+    return pBig->pData[pBig->m_offset + nIndex];
 }
 
 // BigBuffer::SetStart: move the offset, growing the array to cover the digit below it.
 static inline void SBigSetStart(BigBuffer * pBig, uint32_t nStart) {
-    pBig->nStartWord = nStart;
+    pBig->m_offset = nStart;
     if (nStart) {
       GrowToIndex(pBig, -1);
     }
@@ -2680,7 +2680,7 @@ static void __stdcall BigBufferPow(BigBuffer * pnResult, BigBuffer * pnBase, uin
 // BigBuffer::SetCount with the reserve and its chunk size expanded in place.
 // codegen-chosen: forced inline, the reserve written as the count added to the shortfall
 static D2_FORCEINLINE void SBigSetCountExpanded(BigBuffer * pBig, uint32_t nCount) {
-    const uint32_t nLength = pBig->nStartWord + nCount;
+    const uint32_t nLength = pBig->m_offset + nCount;
     if (nLength > pBig->nCount) {
       uint32_t nNeeded = nLength - pBig->nCount;
       nNeeded += pBig->nCount;
@@ -2694,7 +2694,7 @@ static D2_FORCEINLINE void SBigSetCountExpanded(BigBuffer * pBig, uint32_t nCoun
 
 // BigBuffer::SetCount with the chunk size read first and computed only when the array has none.
 static inline void SBigSetCountChunked(BigBuffer * pBig, uint32_t nCount) {
-    uint32_t nLength = pBig->nStartWord + nCount;
+    uint32_t nLength = pBig->m_offset + nCount;
     if (nLength > pBig->nCount) {
       uint32_t nNeeded = nLength - pBig->nCount;
       nNeeded += pBig->nCount;
@@ -2779,7 +2779,7 @@ void __stdcall BigBufferRand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBuf
     if (pnInput != &tWork) {
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pnInput, tWork.nCount, tWork.pData);
       pnInput->nGrowStep = tWork.nGrowStep;
-      pnInput->nStartWord = tWork.nStartWord;
+      pnInput->m_offset = tWork.m_offset;
       pStack->nUsed--;
     }
     if (pnResult != pnQuotient) {
@@ -2789,7 +2789,7 @@ void __stdcall BigBufferRand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBuf
       tView.nCount = pnQuotient->nCount;
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pnResult, tView.nCount, tView.pData);
       pnResult->nGrowStep = pnQuotient->nGrowStep;
-      pnResult->nStartWord = pnQuotient->nStartWord;
+      pnResult->m_offset = pnQuotient->m_offset;
       pStack->nUsed--;
     }
     pStack->nUsed -= 2;
@@ -2807,7 +2807,7 @@ void __stdcall BigBufferSquare(BigBuffer * pnResult, BigBuffer * pnInput, BigSta
       pnAcc = pnResult;
     }
 
-    SBigSetLengthBoth(pnAcc, pnAcc->nStartWord);
+    SBigSetLengthBoth(pnAcc, pnAcc->m_offset);
     for (uint32_t i = 0; SBigIsUsedCopied(pnInput, i); i++) {
       uint64_t nCarry = 0;
       uint32_t j;
@@ -2827,7 +2827,7 @@ void __stdcall BigBufferSquare(BigBuffer * pnResult, BigBuffer * pnInput, BigSta
     if (pnResult != pnAcc) {
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pnResult, pnAcc->nCount, pnAcc->pData);
       pnResult->nGrowStep = pnAcc->nGrowStep;
-      pnResult->nStartWord = pnAcc->nStartWord;
+      pnResult->m_offset = pnAcc->m_offset;
       D2_ASSUME(1 <= pStack->nUsed);
       pStack->nUsed--;
     }
@@ -2962,7 +2962,7 @@ static void __stdcall BigBufferPowMod(BigBuffer * pnResult, BigBuffer * pnBase, 
         const uint32_t nEnd = pnExponent->nCount;
         uint32_t dwDigit = BigBuffer_Get(pnExponent, i);
         uint32_t nBits = 32;
-        if (i + 1 == nEnd - pnExponent->nStartWord) {
+        if (i + 1 == nEnd - pnExponent->m_offset) {
           while (!(dwDigit & 0xC0000000)) {
             dwDigit <<= 2;
             nBits -= 2;
@@ -3193,7 +3193,7 @@ static int32_t __stdcall BigBufferIsPrime(BigStack * pStack, BigBuffer * pnCandi
     } else {
       // codegen-chosen: the low limb read through a {count, start} range temporary, count loaded first
       const uint32_t nCount = *(const volatile uint32_t*)&pnCandidate->nCount;
-      const uint32_t nStart = pnCandidate->nStartWord;
+      const uint32_t nStart = pnCandidate->m_offset;
       if (!((nStart < nCount ? pnCandidate->pData[nStart] : 0) & 1)) {
         bIsProbablePrime = 0;
       }

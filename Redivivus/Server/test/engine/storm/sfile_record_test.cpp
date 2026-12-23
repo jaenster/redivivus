@@ -64,7 +64,7 @@ TEST_CASE("storm: SFileGetArchiveName and SFileGetFileName copy the record's nam
     F::SFileCloseFile((FILEREC *)h);
 }
 
-// SFileGetArchiveInfo (00415fa0) reports nArchivePriority (+0x118 in 1.14d) and whether
+// SFileGetArchiveInfo (00415fa0) reports priority (+0x118 in 1.14d) and whether
 // nArchiveType (+0x110) is 3, the CD-ROM type.
 TEST_CASE("storm: SFileGetArchiveInfo reports the open priority and the CD-ROM type") {
     ENGINE_TEST_REQUIRE_DATA();

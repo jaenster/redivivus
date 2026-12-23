@@ -16,8 +16,8 @@ struct BigData;
 struct CMDPARAMS;
 struct ARCHIVEREC;
 struct FILEREC;
-struct D2Sha1ContextStrc;
-struct D2StormAsyncCompletionStrc;
+struct Sha1;
+struct TASYNCPARAMBLOCK;
 struct IDirectSound;
 struct IDirectSoundBuffer;
 struct OVERLAPPED;
@@ -48,8 +48,8 @@ int SMsgBreakHandlerChain(void*);
 }
 
 namespace Storm { namespace Source { namespace SSignature {
-void Sha1Append(D2Sha1ContextStrc*, uint8_t*, uint32_t);
-void Sha1Finalize(D2Sha1ContextStrc*, uint8_t*);
+void Sha1Append(Sha1*, uint8_t*, uint32_t);
+void Sha1Finalize(Sha1*, uint8_t*);
 }}}
 
 namespace Storm { namespace Source {
@@ -144,7 +144,7 @@ int32_t SFileUnloadFile(void*);
 int SFileGetFileName(FILEREC*, char*, int);
 uint32_t SFileGetFileSize(FILEREC*, uint32_t*);
 int SFileOpenArchive(const char*, int*, uint32_t, ARCHIVEREC**);
-int SFileReadFileEx2(FILEREC*, void*, uint32_t, uint32_t*, OVERLAPPED*, int, D2StormAsyncCompletionStrc*);
+int SFileReadFileEx2(FILEREC*, void*, uint32_t, uint32_t*, OVERLAPPED*, int, TASYNCPARAMBLOCK*);
 int32_t SFileSetBasePath(const char*);
 int SFileCloseArchive(ARCHIVEREC*);
 int SFileDdaInitialize(IDirectSound*);

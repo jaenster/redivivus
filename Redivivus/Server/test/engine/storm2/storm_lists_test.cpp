@@ -481,9 +481,9 @@ TEST_CASE("storm: every node allocator returns a cleared link and links it by mo
     Init(&list);
     FILEREC * pRec = FI::AllocFileRecord((int **)&list, 0, 0, 0);
     REQUIRE(pRec != nullptr);
-    CHECK(pRec->hFile == (HANDLE)-1);
-    CHECK(pRec->pArchive == nullptr);
-    CHECK(pRec->szFilePath == nullptr);
+    CHECK(pRec->handle == (HANDLE)-1);
+    CHECK(pRec->archive == nullptr);
+    CHECK(pRec->actualName == nullptr);
     EV::LinkedListUnlinkAndFree((StormLinkStrc *)pRec, 1);
 }
 

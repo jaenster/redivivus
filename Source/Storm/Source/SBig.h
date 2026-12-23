@@ -33,7 +33,7 @@ struct BigBuffer {
     /* 0x04 */ uint32_t nCount; // m_count - used element count
     /* 0x08 */ uint32_t * pData; // m_data - element array
     /* 0x0C */ uint32_t nGrowStep; // m_chunk - chunk granularity, capped at 256/sizeof(element); written by TSGrowableArray_*_CalcChunkSize
-    /* 0x10 */ uint32_t nStartWord; // m_offset - BigBuffer only; Count() is m_count - m_offset (oracle .Count__9BigBuffer)
+    /* 0x10 */ uint32_t m_offset; // m_offset - BigBuffer only; Count() is m_count - m_offset (oracle .Count__9BigBuffer)
 
     BigBuffer();
     ~BigBuffer();

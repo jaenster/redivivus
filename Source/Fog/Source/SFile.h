@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct FILEREC;
-struct D2StormAsyncCompletionStrc;
+struct TASYNCPARAMBLOCK;
 
 // Data types
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)  // the Win32 SDK / CRT on Windows, Win32Mac.h on the Mac
@@ -76,7 +76,7 @@ void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization);
 int32_t __fastcall SFileOpenFileThunk(char * szFilename, struct FILEREC * * ppFile);
 void __fastcall ErrorManagerFCloseFile(struct FILEREC * pMPQFile);
 // NOTE: Register params: pFileHandle (ECX): FILEREC *, pOutputBuffer (EDX): void *
-int __fastcall ErrorManagerFReadFile(struct FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags);
+int __fastcall ErrorManagerFReadFile(struct FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct TASYNCPARAMBLOCK * pCompletion, int dwReadFlags);
 // Thunk to Storm's SFILE_GetFileSize. PUSH EDX; PUSH ECX; CALL 00416370; RET - it tail-calls and returns that DWORD in EAX. Typed void, its callers dropped the result and tested an unassigned local, which fired the line-95 assert in the file-size path non-deterministically.
 DWORD __fastcall ErrorManagerFGetFileSize(struct FILEREC * pFileHandle, LPDWORD pdwFileSize);
 // @wasnamed SFILE_SeekFileWrapper

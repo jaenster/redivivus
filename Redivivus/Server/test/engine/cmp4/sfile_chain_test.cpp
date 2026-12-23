@@ -115,10 +115,10 @@ TEST_CASE("storm: SFile searches the open archives by priority and skips held on
     // SetArchivePriority(p, 0) raises the hold count: a held archive is passed over until it is
     // released with SetArchivePriority(p, 1).
     CHECK(F::SetArchivePriority(aHigh.p, 0));
-    CHECK(aHigh.p->nPriority == 1);
+    CHECK(aHigh.p->disableCount == 1);
     CHECK(ReadAll(nullptr, "cmp4\\shared.txt") == Text("from the low archive"));
     CHECK(F::SetArchivePriority(aHigh.p, 1));
-    CHECK(aHigh.p->nPriority == 0);
+    CHECK(aHigh.p->disableCount == 0);
     CHECK(ReadAll(nullptr, "cmp4\\shared.txt") == Text("from the high archive"));
 
     // SFileGetArchiveInfo reports the open priority; neither archive is a CD-ROM.
@@ -205,7 +205,7 @@ TEST_CASE("storm: SFile inflates zlib sectors, plain, encrypted and fix-key") {
         const std::vector<uint8_t> vImage = BuildMpq(v, 16, nShift);
         Archive a("cmp4_zlib.mpq", vImage, 0x7400);
         REQUIRE(a.p != nullptr);
-        CHECK(a.p->nSectorSize == nSector);
+        CHECK(a.p->sectorsize == nSector);
         CHECK(ReadAll(a.p, "z\\runs.bin") == vRuns);
         CHECK(ReadAll(a.p, "z\\full.bin") == vFull);
         CHECK(ReadAll(a.p, "z\\enc.bin") == vEnc);
@@ -348,7 +348,7 @@ TEST_CASE("storm: SFileOpenArchive flags and an archive closed under an open fil
         Archive a("cmp4_async.mpq", vImage, 0x7900, 2 | 4);
         REQUIRE(a.p != nullptr);
         CHECK(a.p->nArchiveType == 1);
-        CHECK(a.p->nFlags == 1);
+        CHECK(a.p->dontCheckDisk == 1);
         CHECK(ReadAll(a.p, "keep\\data.bin") == vData);
         CHECK(F::SFileFileExistsEx(a.p, (char *)"keep\\data.bin", 1) == 1);
     }

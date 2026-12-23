@@ -228,18 +228,18 @@ int FileNativeLocation(void *file, char *path, size_t pathsize, uint64_t *offset
     return 1;
 }
 
-static_assert(sizeof(D2Sha1ContextStrc) <= kSha1ContextSize, "Sha1 context");
+static_assert(sizeof(Sha1) <= kSha1ContextSize, "Sha1 context");
 
 void Sha1Initialize(void *context) {
-    Storm::Source::SSignature::Sha1Init((D2Sha1ContextStrc *)context);
+    Storm::Source::SSignature::Sha1Init((Sha1 *)context);
 }
 
 void Sha1Append(void *context, const void *data, uint32_t bytes) {
-    Storm::Source::SSignature::Sha1Append((D2Sha1ContextStrc *)context, (uint8_t *)const_cast<void *>(data), bytes);
+    Storm::Source::SSignature::Sha1Append((Sha1 *)context, (uint8_t *)const_cast<void *>(data), bytes);
 }
 
 void Sha1Finalize(void *context, unsigned char *digest) {
-    Storm::Source::SSignature::Sha1Finalize((D2Sha1ContextStrc *)context, digest);
+    Storm::Source::SSignature::Sha1Finalize((Sha1 *)context, digest);
 }
 
 void RsaNew(void *key[2]) {

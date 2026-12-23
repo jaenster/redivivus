@@ -427,9 +427,9 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "D2SevtHandlerNodeStrc",
-        "D2SevtHandlerNodeStrc *",
-        "D2SevtHandlerTableStrc",
+        "IDHASHENTRY",
+        "IDHASHENTRY *",
+        "IDHASHTABLE",
         "uint32_t"
       ],
       "dh": "346c4eb9",
@@ -459,9 +459,9 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2SevtHandlerNodeStrc",
-        "D2SevtHandlerNodeStrc *",
-        "D2SevtHandlerTableStrc",
+        "IDHASHENTRY",
+        "IDHASHENTRY *",
+        "IDHASHTABLE",
         "uint32_t"
       ],
       "dh": "def1db20",
@@ -486,7 +486,7 @@
         "FindTypeHashEntry"
       ],
       "usedTypes": [
-        "D2SevtTypeEntryStrc",
+        "TYPEHASHENTRY",
         "uint32_t"
       ],
       "dh": "7c107606",
@@ -517,8 +517,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2SevtHandlerTableStrc",
-        "D2SevtTypeEntryStrc",
+        "IDHASHTABLE",
+        "TYPEHASHENTRY",
         "uint32_t"
       ],
       "dh": "18bbe00a"
@@ -539,8 +539,8 @@
         "CopyIdHashTable"
       ],
       "usedTypes": [
-        "D2SevtHandlerTableStrc",
-        "D2SevtTypeEntryStrc",
+        "IDHASHTABLE",
+        "TYPEHASHENTRY",
         "uint32_t"
       ],
       "dh": "214d638d",
@@ -573,11 +573,11 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2SevtHandlerNodeStrc",
-        "D2SevtHandlerNodeStrc *",
-        "D2SevtHandlerNodeStrc * *",
-        "D2SevtTypeEntryStrc",
-        "D2SevtTypeEntryStrc *",
+        "IDHASHENTRY",
+        "IDHASHENTRY *",
+        "IDHASHENTRY * *",
+        "TYPEHASHENTRY",
+        "TYPEHASHENTRY *",
         "pfnSEvtHandler",
         "uint32_t"
       ],
@@ -620,10 +620,10 @@
         "OperatorDeleteShim"
       ],
       "usedTypes": [
-        "D2SevtHandlerNodeStrc",
-        "D2SevtHandlerNodeStrc *",
-        "D2SevtHandlerTableStrc",
-        "D2SevtTypeEntryStrc",
+        "IDHASHENTRY",
+        "IDHASHENTRY *",
+        "IDHASHTABLE",
+        "TYPEHASHENTRY",
         "pfnSEvtHandler",
         "uint32_t"
       ],
@@ -663,9 +663,9 @@
         "OperatorDeleteShim"
       ],
       "usedTypes": [
-        "D2SevtHandlerTableStrc",
-        "D2SevtTypeEntryStrc",
-        "D2SevtTypeEntryStrc *",
+        "IDHASHTABLE",
+        "TYPEHASHENTRY",
+        "TYPEHASHENTRY *",
         "uint32_t"
       ],
       "dh": "e0189636",
@@ -835,8 +835,8 @@
         "DeleteIdHashTable"
       ],
       "usedTypes": [
-        "D2SevtHandlerTableStrc",
-        "D2SevtTypeEntryStrc",
+        "IDHASHTABLE",
+        "TYPEHASHENTRY",
         "uint32_t"
       ],
       "dh": "f95f755c",
@@ -1414,8 +1414,8 @@
         "LinkedListGetValueAtIndex"
       ],
       "usedTypes": [
-        "D2SevtHandlerNodeStrc",
-        "D2SevtTypeEntryStrc",
+        "IDHASHENTRY",
+        "TYPEHASHENTRY",
         "pfnSEvtHandler",
         "uint32_t"
       ],

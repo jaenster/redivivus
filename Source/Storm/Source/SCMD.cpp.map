@@ -169,7 +169,7 @@
       ],
       "usedTypes": [
         "CMDDEF *",
-        "StormCmdProcessingStrc",
+        "PROCESSING",
         "pfnSCmdErrorCallback",
         "pfnSCmdUnknownArgCallback"
       ],
@@ -593,7 +593,7 @@
       ],
       "usedTypes": [
         "CMDDEF",
-        "StormCmdProcessingStrc"
+        "PROCESSING"
       ],
       "dh": "d7966c43",
       "paramStorage": [
@@ -633,7 +633,7 @@
       ],
       "usedTypes": [
         "CMDDEF",
-        "StormCmdProcessingStrc",
+        "PROCESSING",
         "pfnSCmdErrorCallback",
         "uint32_t"
       ],
@@ -674,7 +674,7 @@
       ],
       "usedTypes": [
         "CMDDEF *",
-        "StormCmdProcessingStrc",
+        "PROCESSING",
         "pfnSCmdErrorCallback",
         "pfnSCmdUnknownArgCallback"
       ],
@@ -861,7 +861,7 @@
       ],
       "usedTypes": [
         "CMDDEF *",
-        "StormCmdProcessingStrc",
+        "PROCESSING",
         "char *",
         "pfnSCmdErrorCallback",
         "pfnSCmdUnknownArgCallback",
@@ -934,7 +934,7 @@
       ],
       "usedTypes": [
         "CMDDEF",
-        "StormCmdProcessingStrc",
+        "PROCESSING",
         "pfnSCmdErrorCallback",
         "pfnSCmdUnknownArgCallback"
       ],

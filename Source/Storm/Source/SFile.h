@@ -17,7 +17,7 @@
 // Forward declarations
 struct ARCHIVEREC;
 struct FILEREC;
-struct D2StormAsyncCompletionStrc;
+struct TASYNCPARAMBLOCK;
 struct REQUEST;
 struct EHExceptionRecord;
 struct EHRegistrationNode;
@@ -166,19 +166,19 @@ struct D2LzwBufferStateStrc {
 };
 
 #endif // D2_MODULE_Storm
-#ifndef D2_DEFINED_D2MPQBlockEntryStrc
-#define D2_DEFINED_D2MPQBlockEntryStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2MPQBlockEntryStrc {
-    /* 0x00 */ uint32_t dwFilePos; // offset of the file data in the archive
-    /* 0x04 */ uint32_t dwCompressedSize;
-    /* 0x08 */ uint32_t dwFileSize;
-    /* 0x0C */ uint32_t dwFlags; // 0xff00 compressed/imploded mask, 0x10000 encrypted
-    /* 0x10 */ FILETIME ftFileTime; // (attributes) bit 2
-    /* 0x18 */ uint32_t dwCRC32; // (attributes) bit 1
-    /* 0x1C */ uint8_t abMD5[16]; // (attributes) bit 4
+#ifndef D2_DEFINED_BLOCKENTRY
+#define D2_DEFINED_BLOCKENTRY
+D2_PACKED_BEGIN struct __attribute__((packed)) BLOCKENTRY {
+    /* 0x00 */ uint32_t offset; // offset of the file data in the archive
+    /* 0x04 */ uint32_t sizealloc;
+    /* 0x08 */ uint32_t sizefile;
+    /* 0x0C */ uint32_t flags; // 0xff00 compressed/imploded mask, 0x10000 encrypted
+    /* 0x10 */ FILETIME time; // (attributes) bit 2
+    /* 0x18 */ uint32_t crc; // (attributes) bit 1
+    /* 0x1C */ uint8_t md5[16]; // (attributes) bit 4
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2MPQBlockEntryStrc
+#endif // D2_DEFINED_BLOCKENTRY
 #include "Source/Storm/AUDIOSTREAM.h"
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 struct D2StormCryptApiStrc {
@@ -385,7 +385,7 @@ BOOL __stdcall SFileDdaEnd(struct FILEREC * hFile);
 void __stdcall SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority);
 // Synchronous or async file read from Storm archive - handles large files with chunked I/O
 // @blizzard SFileReadFileEx2 (Storm 1.10b PPC)
-int __stdcall SFileReadFileEx2(struct FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, int dwReadFlags, struct D2StormAsyncCompletionStrc * pCompletion);
+int __stdcall SFileReadFileEx2(struct FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, int dwReadFlags, struct TASYNCPARAMBLOCK * pCompletion);
 // @blizzard SFileReadFile (SFILE.CPP)
 int __stdcall SFileReadFile(struct FILEREC * pMPQFile, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pnSize, LPOVERLAPPED pAsyncReadCtx);
 // Open wave file as audio stream from MPQ archive. Parses RIFF/WAVE headers, allocates audio buffer, initializes DirectSound stream with frequency/channels settings. Starts async IO thread. Returns 1 on success, 0 on failure.
@@ -440,7 +440,7 @@ void DecompressLzw_BufferWrite(void * pSrc, uint32_t * pnBytes, struct D2LzwBuff
 // so SFile owning its own explode wrapper alongside SComp's is the real structure, not an error.
 // @blizzard DecompressLzw (SFILE.CPP)
 int32_t __stdcall DecompressLzw(uint8_t * pDstData, uint8_t * pSrcData, int32_t nSrcSize);
-void __thiscall ShiftSectorTable(struct D2MPQBlockEntryStrc * pSectorTable, uint32_t nSectorCount);
+void __thiscall ShiftSectorTable(struct BLOCKENTRY * pSectorTable, uint32_t nSectorCount);
 void __fastcall AddRefArchiveRecord(struct ARCHIVEREC * pArchive);
 // @blizzard BuildDefaultBasePath (SFILE.CPP)
 void __stdcall BuildDefaultBasePath();
@@ -484,7 +484,7 @@ int32_t __stdcall SFileGetFileTime(struct FILEREC * pArchive, void * pFileTime);
 // Returns the open MPQ file's (attributes) CRC32 (block entry dwCRC32), not a locale.
 int32_t __stdcall GetFileCrc(struct FILEREC * hFile);
 // @wasnamed SFILE_GetFilePlatform
-// Copies the open MPQ file's 16-byte (attributes) MD5 (block entry abMD5), not a platform.
+// Copies the open MPQ file's 16-byte (attributes) MD5 (block entry md5), not a platform.
 int __stdcall GetFileMD5(struct FILEREC * hFile, uint32_t * pMD5Out);
 // @oracle-basis PARTIAL - the old name is disproved, the new one is descriptive and makes no Storm API
 // claim. Established: it validates a FILE handle, then bounded-copies the alternate name at +0x10c when
@@ -669,7 +669,7 @@ uint32_t __stdcall SFileLoadFileEx2(struct ARCHIVEREC * pArchive, char * pFileHa
 // Simplified wrapper for SFILE_ReadFile that passes 0 for the sixth parameter of SFileReadFileEx2 and pCompletion as the seventh. Used when caller doesn't need completion notification.
 // Exported forwarder to SFileReadFileEx2.
 // Name from the PowerPC 1.13c Storm traceback table (exported SFileReadFileEx @10019a10).
-void __stdcall SFileReadFileEx(struct FILEREC * pMPQFile, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pnSize, LPOVERLAPPED pAsyncReadCtx, struct D2StormAsyncCompletionStrc * pCompletion);
+void __stdcall SFileReadFileEx(struct FILEREC * pMPQFile, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pnSize, LPOVERLAPPED pAsyncReadCtx, struct TASYNCPARAMBLOCK * pCompletion);
 // Load MPQ attributes from (attributes) file in archive
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard s_OpenArchive (SFILE.CPP, Storm 1.10b PPC)

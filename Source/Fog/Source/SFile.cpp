@@ -45,7 +45,7 @@ void __fastcall ErrorManagerFCloseFile(FILEREC * pMPQFile) {
 
 // NOTE: Register params: pFileHandle (ECX): FILEREC *, pOutputBuffer (EDX): void *
 // 1.14d mac: 002ef51f
-int __fastcall ErrorManagerFReadFile(FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags) {
+int __fastcall ErrorManagerFReadFile(FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, TASYNCPARAMBLOCK * pCompletion, int dwReadFlags) {
     int nResult = Storm::Source::SFile::SFileReadFileEx2(pFileHandle, pOutputBuffer, nBytesToRead, pBytesRead, lpOverlapped, dwReadFlags, pCompletion);
     return nResult;
 }

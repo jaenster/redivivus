@@ -18,7 +18,8 @@
 // types only: the evidence gives their names (and some sizes), never their fields.
 //
 // ROOM, TCOFHEADER, ARCHIVEREC, FILEREC, REQUEST, AUDIOSTREAM, UNIT, MODSTATE, ACT, DRLG, DRLG_ROOM, DRLG_LEVEL, SCLIENT, TVIEWDATA, TSOUNDINST, TSOUNDCHANNEL,
-// UNIT_TYPE, PLAYER_CLASS, EINVBODYLOC and ESOUND carry the original's name themselves and need no alias.
+// UNIT_TYPE, PLAYER_CLASS, EINVBODYLOC, ESOUND, and Storm's HEAP, BLOCK, HASHENTRY, BLOCKENTRY, ARCHIVEHEADER, HUFFNODE, Sha1,
+// IDHASHTABLE, IDHASHENTRY, TYPEHASHENTRY, PROCESSING, GIFCOMPRESSREC, SMEMHEAPDETAILS and SMEMBLOCKDETAILS carry the original's name themselves and need no alias.
 //
 // Left out on purpose: names that already denote a different declaration in the tree. HANDLER is a tag of
 // its own there (a Storm TSList instance); WNDREC, BREAKCMD,
@@ -44,11 +45,10 @@ typedef struct HLOCKEDCELLIST__ *HLOCKEDCELLIST; // proven: same template
 // ---- Storm -----------------------------------------------------------------------------------
 typedef struct ARCHIVEREC *HSARCHIVE;         // proven: Storm's signatures
 typedef struct FILEREC *HSFILE;            // proven: Storm's signatures
-typedef struct D2FogHeapDescStrc *HEAPPTR;       // strong: Storm's signatures
-typedef struct StormCmdProcessingStrc *PROCESSINGPTR;   // strong: Storm's signatures
-typedef struct D2SevtHandlerTableStrc *IDHASHTABLEPTR;  // strong: Storm's signatures
-typedef struct D2GifLzwEncoderStrc GIFCOMPRESSREC;      // strong: Storm's signatures
-typedef struct SMemHeapDetailsStrc *LPSMEMHEAPDETAILS;  // strong: Storm's signatures
+typedef struct HEAP *HEAPPTR;       // strong: Storm's signatures
+typedef struct PROCESSING *PROCESSINGPTR;   // strong: Storm's signatures
+typedef struct IDHASHTABLE *IDHASHTABLEPTR;  // strong: Storm's signatures
+typedef struct SMEMHEAPDETAILS *LPSMEMHEAPDETAILS;  // strong: Storm's signatures
 // Storm's callback types. The original kept SEVTHANDLER and SMSGHANDLER apart; the tree has one.
 typedef void (__stdcall *SEVTHANDLER)(void *pData);                // = pfnSEvtHandler
 typedef void (__stdcall *SMSGHANDLER)(void *pData);                // = pfnSEvtHandler

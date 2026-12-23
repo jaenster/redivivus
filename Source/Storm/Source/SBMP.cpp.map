@@ -336,7 +336,7 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "D2GifLzwEncoderStrc",
+        "GIFCOMPRESSREC",
         "uint8_t *"
       ],
       "dh": "e1b37db6",
@@ -366,7 +366,7 @@
         "FlushPacket"
       ],
       "usedTypes": [
-        "D2GifLzwEncoderStrc",
+        "GIFCOMPRESSREC",
         "uint8_t *"
       ],
       "dh": "b4541925",
@@ -732,7 +732,7 @@
         "Output"
       ],
       "usedTypes": [
-        "D2GifLzwEncoderStrc",
+        "GIFCOMPRESSREC",
         "uint8_t *"
       ],
       "dh": "a870c0ee",
@@ -763,7 +763,7 @@
         "ClearBlock"
       ],
       "usedTypes": [
-        "D2GifLzwEncoderStrc",
+        "GIFCOMPRESSREC",
         "uint32_t",
         "uint8_t *"
       ],
@@ -804,7 +804,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2GifLzwEncoderStrc",
+        "GIFCOMPRESSREC",
         "uint8_t"
       ],
       "dh": "14a20ba8",

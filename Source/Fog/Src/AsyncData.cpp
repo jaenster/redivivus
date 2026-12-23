@@ -253,7 +253,7 @@ D2AsyncData_Line0x128 * __fastcall AllocAsyncDataLine0x128(D2PoolManagerStrc * p
       pAsyncData->tOverlapped.hEvent = pAsyncData->pSlot->hEvent;
       pFileHandle = pAsyncData->pFile;
       pAsyncData->tOverlapped.Offset = nFileOffset;
-      Source::SFile::ErrorManagerFReadFile(pFileHandle, pAsyncData->ptBuffer, pAsyncData->nReadSize, nullptr, &pAsyncData->tOverlapped, (D2StormAsyncCompletionStrc*)pCallback, nPriority);
+      Source::SFile::ErrorManagerFReadFile(pFileHandle, pAsyncData->ptBuffer, pAsyncData->nReadSize, nullptr, &pAsyncData->tOverlapped, (TASYNCPARAMBLOCK*)pCallback, nPriority);
       return pAsyncData;
     }
 }

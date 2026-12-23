@@ -35,7 +35,7 @@ struct BITMAPFILEHEADER {
 #endif // _WIN32
 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-struct D2GifLzwEncoderStrc {
+struct GIFCOMPRESSREC {
     /* 0x00 */ int32_t nCodeSize;
     /* 0x04 */ int32_t nMaxCode;
     /* 0x08 */ int32_t nInitCodeSize;

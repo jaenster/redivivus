@@ -17,20 +17,20 @@
 
 // Forward declarations
 struct FILEREC;
-struct D2StormAsyncCompletionStrc;
+struct TASYNCPARAMBLOCK;
 #ifndef RECON_FPTD_fnStormAsyncCompletion
 #define RECON_FPTD_fnStormAsyncCompletion
-typedef uint32_t (__stdcall *fnStormAsyncCompletion)(void * pReadBuffer, uint32_t nBytesRead, struct D2StormAsyncCompletionStrc * pSelf);
+typedef uint32_t (__stdcall *fnStormAsyncCompletion)(void * pReadBuffer, uint32_t nBytesRead, struct TASYNCPARAMBLOCK * pSelf);
 #endif
 
 // Data types
-#ifndef D2_DEFINED_D2StormAsyncCompletionStrc
-#define D2_DEFINED_D2StormAsyncCompletionStrc
-struct D2StormAsyncCompletionStrc {
-    /* 0x00 */ uint32_t (__stdcall *pfnComplete)(void *, uint32_t, struct D2StormAsyncCompletionStrc *); // called from CdThreadProc @0041a7c6, callee pops 12 bytes
+#ifndef D2_DEFINED_TASYNCPARAMBLOCK
+#define D2_DEFINED_TASYNCPARAMBLOCK
+struct TASYNCPARAMBLOCK {
+    /* 0x00 */ uint32_t (__stdcall *pvCallback)(void *, uint32_t, struct TASYNCPARAMBLOCK *); // called from CdThreadProc @0041a7c6, callee pops 12 bytes
 };
 
-#endif // D2_DEFINED_D2StormAsyncCompletionStrc
+#endif // D2_DEFINED_TASYNCPARAMBLOCK
 struct REQUEST;
 #ifndef D2_DEFINED_StormLinkedListStrc
 #define D2_DEFINED_StormLinkedListStrc

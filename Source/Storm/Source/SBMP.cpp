@@ -5,7 +5,7 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Source/SSTR.h"
 #include "Source/D2Headers/d2_platform.h"
-static_assert(sizeof(void*) != 4 || sizeof(D2GifLzwEncoderStrc) == 0x134, "SMemZero(sizeof(D2GifLzwEncoderStrc)): the 32-bit layout must be the 0x134 bytes 1.14d clears");
+static_assert(sizeof(void*) != 4 || sizeof(GIFCOMPRESSREC) == 0x134, "SMemZero(sizeof(GIFCOMPRESSREC)): the 32-bit layout must be the 0x134 bytes 1.14d clears");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -445,7 +445,7 @@ static void __stdcall FlipImage(void * dst, uint8_t * src, int dstSize, int rowW
 }
 
 // @blizzard FlushPacket (SBMP.CPP)
-static void __stdcall FlushPacket(D2GifLzwEncoderStrc * pState, uint8_t * * ppOutput) {
+static void __stdcall FlushPacket(GIFCOMPRESSREC * pState, uint8_t * * ppOutput) {
     if (!pState->nBlockLen) {
       return;
     }
@@ -457,7 +457,7 @@ static void __stdcall FlushPacket(D2GifLzwEncoderStrc * pState, uint8_t * * ppOu
 }
 
 // @blizzard Output (SBMP.CPP)
-static void __fastcall Output(D2GifLzwEncoderStrc * pState, uint8_t * * ppOutput, int value) {
+static void __fastcall Output(GIFCOMPRESSREC * pState, uint8_t * * ppOutput, int value) {
     int nTotalBits;
     pState->nBitAccum |= value << D2_SHIFT_COUNT(pState->nBitCount);
     nTotalBits = pState->nCodeSize + pState->nBitCount;
@@ -836,7 +836,7 @@ static int __stdcall EncodeBmp256File(uint8_t * nPalettePtr, uint32_t nSrcStride
 }
 
 // @blizzard ClearBlock (SBMP.CPP)
-static void __stdcall ClearBlock(D2GifLzwEncoderStrc * pState, uint8_t * * pDstBuf) {
+static void __stdcall ClearBlock(GIFCOMPRESSREC * pState, uint8_t * * pDstBuf) {
     SMem::SMemZero(pState->pHashTable, HSIZE * sizeof(*pState->pHashTable));
     pState->nNextCode = pState->nClearCode + 2;
     Output(pState, pDstBuf, pState->nClearCode);
@@ -845,7 +845,7 @@ static void __stdcall ClearBlock(D2GifLzwEncoderStrc * pState, uint8_t * * pDstB
 }
 
 // @blizzard CompressGifByte (SBMP.CPP)
-static void __stdcall CompressGifByte(D2GifLzwEncoderStrc * pState, uint8_t * * pDstBuf, uint32_t nNewCode) {
+static void __stdcall CompressGifByte(GIFCOMPRESSREC * pState, uint8_t * * pDstBuf, uint32_t nNewCode) {
     int nHashIndex;
     int nProbeStep;
     uint32_t nDictKey;
@@ -900,7 +900,7 @@ static void __stdcall CompressGifByte(D2GifLzwEncoderStrc * pState, uint8_t * * 
 int __fastcall CompressGifImage(int nSrcLen, uint8_t * pSrcPixels, uint8_t * pDstBuf) {
     uint8_t* pBaseDst = pDstBuf;
     uint8_t* pSrc = pSrcPixels;
-    D2GifLzwEncoderStrc sEncoder;
+    GIFCOMPRESSREC sEncoder;
     SMem::SMemZero(&sEncoder, sizeof(sEncoder));
     sEncoder.nCodeSize = 9;
     sEncoder.nInitCodeSize = 9;

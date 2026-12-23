@@ -125,7 +125,7 @@
         "GetPtrByBlockPtr"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc"
+        "BLOCK"
       ],
       "dh": "547f59c8",
       "paramStorage": [
@@ -173,8 +173,8 @@
         "LockHeapByBlockPtr"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "uint32_t"
       ],
       "dh": "640fd41b",
@@ -203,7 +203,7 @@
         "FindHeapByHash"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "int32_t",
         "uint32_t"
       ],
@@ -296,7 +296,7 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "int32_t",
         "uint32_t"
       ],
@@ -347,7 +347,7 @@
         "Warning"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
+        "BLOCK",
         "int32_t",
         "uint32_t"
       ],
@@ -455,8 +455,8 @@
         "FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "int32_t",
         "uint8_t"
       ],
@@ -519,8 +519,8 @@
         "FreeHeapBlock"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "intptr_t",
         "uint32_t"
       ],
@@ -550,7 +550,7 @@
         "GetBlockDataAndSize"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
+        "BLOCK",
         "uint8_t"
       ],
       "dh": "25537334",
@@ -587,7 +587,7 @@
         "GrowCommitSize"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "int32_t",
         "uint32_t"
       ],
@@ -619,8 +619,8 @@
         "FreeHeapBlock"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc"
+        "BLOCK",
+        "HEAP"
       ],
       "dh": "3c7fa082",
       "paramStorage": [
@@ -652,8 +652,8 @@
         "CoalesceFreeBlocks"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "uint32_t"
       ],
       "dh": "6bf3c203",
@@ -754,7 +754,7 @@
         "CombineFreeBlocks"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "uint16_t",
         "uint32_t",
         "void *"
@@ -785,8 +785,8 @@
         "FreeHeap"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "uint32_t",
         "uint8_t"
       ],
@@ -836,8 +836,8 @@
         "FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "SMemReallocInPlace_Slotm",
         "int32_t",
         "uint32_t"
@@ -879,8 +879,8 @@
         "FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -946,8 +946,8 @@
         "GetBlockDataAndSize"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "LPCRITICAL_SECTION",
         "int32_t",
         "uint16_t *",
@@ -993,8 +993,8 @@
         "SStrCopy"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
-        "SMemHeapDetailsStrc",
+        "HEAP",
+        "SMEMHEAPDETAILS",
         "int32_t",
         "uint32_t"
       ],
@@ -1032,8 +1032,8 @@
         "SatisfyFreeRequest"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "int32_t"
       ],
       "dh": "c221697b",
@@ -1133,7 +1133,7 @@
         "GetBlockDataAndSize"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
+        "BLOCK",
         "int32_t",
         "uint32_t"
       ],
@@ -1170,7 +1170,7 @@
         "AllocateHeap"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "int32_t",
         "uint32_t"
       ],
@@ -1238,7 +1238,7 @@
         "SatisfyFreeRequest"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
+        "BLOCK",
         "int32_t",
         "uint32_t"
       ],
@@ -1276,7 +1276,7 @@
         "GetBlockDataAndSize"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
+        "BLOCK",
         "int32_t"
       ],
       "dh": "80ea0d0d",
@@ -1317,8 +1317,8 @@
         "FreeHeapBlock"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "D2FogLargeBlockHdrStrc",
         "int32_t",
         "uint16_t",
@@ -1361,7 +1361,7 @@
         "SMemHeapAlloc"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "uint32_t",
         "uint8_t"
       ],
@@ -1460,7 +1460,7 @@
         "FreeEmptyHeaps"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "uint32_t"
       ],
       "dh": "58e0a4fe",
@@ -1502,7 +1502,7 @@
         "SMemFindNextHeap"
       ],
       "usedTypes": [
-        "SMemHeapDetailsStrc",
+        "SMEMHEAPDETAILS",
         "pfnSMemDumpCallback",
         "uint32_t"
       ],
@@ -1536,7 +1536,7 @@
         "FreeEmptyHeaps"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "uint32_t"
       ],
       "dh": "8c332888",
@@ -1576,8 +1576,8 @@
         "SMemHeapAlloc"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "uint32_t"
       ],
       "dh": "87a5416f",
@@ -1620,7 +1620,7 @@
         "SMemAlloc"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "int32_t",
         "uint32_t"
       ],

@@ -338,9 +338,9 @@ void WriteMemoryCheckReport() {
     sRecList.nLinkOffset = 0;
     sRecList.head.pPrevLink = &sRecList.head;
     sRecList.head.pNext = ~(intptr_t)&sRecList.head;
-    SMemHeapDetailsStrc sHeapDetails;
+    SMEMHEAPDETAILS sHeapDetails;
     HSHEAP nHeapId = 0;
-    sHeapDetails.dwSize = sizeof(sHeapDetails);
+    sHeapDetails.size = sizeof(sHeapDetails);
     while (Storm::Source::SMem::SMemFindNextHeap(nHeapId, &nHeapId, &sHeapDetails)) {
       TALLOCREC* pNewRec = (TALLOCREC*)Storm::Source::SMem::SMemAlloc(sizeof(TALLOCREC), gszTypeNameTALLOCREC, -2, 8);
       if (pNewRec) {
@@ -353,11 +353,11 @@ void WriteMemoryCheckReport() {
       pNewRec->sHeapDetails = sHeapDetails;
       TALLOCREC* pCurrent = ARCHIVE_HeadRec(&sRecList);
       if (pCurrent) {
-        if (pCurrent->sHeapDetails.dwAllocatedBytes < sHeapDetails.dwAllocatedBytes) {
+        if (pCurrent->sHeapDetails.allocatedbytes < sHeapDetails.allocatedbytes) {
           ARCHIVE_LinkRecToHead(&sRecList, pNewRec);
         } else {
           TALLOCREC* pNext;
-          while ((pNext = ARCHIVE_NextRec(pCurrent)) != 0 && pNext->sHeapDetails.dwAllocatedBytes > sHeapDetails.dwAllocatedBytes) {
+          while ((pNext = ARCHIVE_NextRec(pCurrent)) != 0 && pNext->sHeapDetails.allocatedbytes > sHeapDetails.allocatedbytes) {
             pCurrent = pNext;
           }
 
@@ -377,13 +377,13 @@ void WriteMemoryCheckReport() {
     int nHeapCount = 0;
     WriteFormattedText(hFile, "      SIZE|    BLOCKS|  RESERVED| COMMITTED|       MAX|   REGIONS|FILENAME:LINE\n");
     for (TALLOCREC* pRec = (TALLOCREC*)((((intptr_t)sRecList.head.pNext <= 0) - 1) & sRecList.head.pNext); (intptr_t)pRec > 0; pRec = (TALLOCREC*)pRec->m_link.m_next) {
-      WriteFormattedText(hFile, "%10d|%10d|%10d|%10d|%10d|%10d|%s:%d\n", pRec->sHeapDetails.dwAllocatedBytes, pRec->sHeapDetails.nAllocatedBlocks, pRec->sHeapDetails.dwReservedBytes, pRec->sHeapDetails.dwCommittedBytes, pRec->sHeapDetails.dwMaximumSize, pRec->sHeapDetails.nRegions, pRec->sHeapDetails.szFilename, pRec->sHeapDetails.nLineNumber);
-      nTotalBytes += pRec->sHeapDetails.dwAllocatedBytes;
-      nTotalBlocks += pRec->sHeapDetails.nAllocatedBlocks;
-      nTotalReserved += pRec->sHeapDetails.dwReservedBytes;
-      nTotalCommitted += pRec->sHeapDetails.dwCommittedBytes;
-      nTotalMax += pRec->sHeapDetails.dwMaximumSize;
-      nTotalRegions += pRec->sHeapDetails.nRegions;
+      WriteFormattedText(hFile, "%10d|%10d|%10d|%10d|%10d|%10d|%s:%d\n", pRec->sHeapDetails.allocatedbytes, pRec->sHeapDetails.allocatedblocks, pRec->sHeapDetails.reservedbytes, pRec->sHeapDetails.committedbytes, pRec->sHeapDetails.maximumsize, pRec->sHeapDetails.regions, pRec->sHeapDetails.filename, pRec->sHeapDetails.linenumber);
+      nTotalBytes += pRec->sHeapDetails.allocatedbytes;
+      nTotalBlocks += pRec->sHeapDetails.allocatedblocks;
+      nTotalReserved += pRec->sHeapDetails.reservedbytes;
+      nTotalCommitted += pRec->sHeapDetails.committedbytes;
+      nTotalMax += pRec->sHeapDetails.maximumsize;
+      nTotalRegions += pRec->sHeapDetails.regions;
       ++nHeapCount;
     }
 
@@ -398,19 +398,19 @@ void WriteMemoryCheckReport() {
     WriteFormattedText(hFile, "================================================\n\n");
 
     nHeapId = Storm::Source::SMem::SMemGetHeapByCaller("SOURCE\\D2HELL\\Src\\Archive.cpp", 0xf5);
-    SMemBlockDetailsStrc sBlockInfo;
-    sBlockInfo.dwSize = sizeof(SMemBlockDetailsStrc);
+    SMEMBLOCKDETAILS sBlockInfo;
+    sBlockInfo.size = sizeof(SMEMBLOCKDETAILS);
     uint8_t* pBlock = 0;
     uint32_t nAllocTotal = 0;
     uint32_t nAllocCount = 0;
     uint32_t nBlockTotal = 0;
     while (Storm::Source::SMem::SMemFindNextBlock(nHeapId, pBlock, &pBlock, (int*)&sBlockInfo)) {
-      if ((uint32_t)sBlockInfo.nBlockSize > 0x220 && sBlockInfo.bValid && sBlockInfo.bAllocated) {
-        for (uint32_t* pScan = (uint32_t*)pBlock; pScan < (uint32_t*)((char*)pBlock + sBlockInfo.nBlockSize); ++pScan) {
+      if ((uint32_t)sBlockInfo.bytes > 0x220 && sBlockInfo.valid && sBlockInfo.allocated) {
+        for (uint32_t* pScan = (uint32_t*)pBlock; pScan < (uint32_t*)((char*)pBlock + sBlockInfo.bytes); ++pScan) {
           if (pScan[0] == 0x4c4f4144 && pScan[1] == 0x4655434b && pScan[2] == 0x54484953 && pScan[3] == 0x4e4f5720) {
             WriteFormattedText(hFile, "%8d\t%50s\t(%s:%d)\n", pScan[5], (char*)(pScan + 0x47), (char*)(pScan + 6), pScan[4]);
             nAllocTotal += pScan[5];
-            nBlockTotal += sBlockInfo.nBlockSize;
+            nBlockTotal += sBlockInfo.bytes;
             ++nAllocCount;
             break;
           }

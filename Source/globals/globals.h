@@ -353,7 +353,7 @@ struct IDirectSoundBuffer;
 class IgnoreList;
 struct ListBoxWrapper;
 struct SCompCodecEntryStrc;
-struct SCompEncodeCodecEntryStrc;
+struct COMPRESSALGORITHM;
 struct SErrAppFatalContextStrc;
 struct SGAMEDATA;
 struct SMemHeapStatsStrc;

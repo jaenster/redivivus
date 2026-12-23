@@ -51,7 +51,7 @@ std::string StormTestHex(const uint8_t * p, size_t n) {
 }
 
 std::string StormTestSha1(const void * pData, uint32_t nLen) {
-    D2Sha1ContextStrc tCtx;
+    Sha1 tCtx;
     Storm::Source::SSignature::Sha1Init(&tCtx);
     Storm::Source::SSignature::Sha1Append(&tCtx, (uint8_t *)pData, nLen);
     uint8_t aDigest[20];
@@ -245,7 +245,7 @@ TEST_CASE("storm: Sha1 matches the FIPS 180 test vectors") {
     CHECK(StormTestSha1(szTwoBlock, (uint32_t)strlen(szTwoBlock)) == "84983e441c3bd26ebaae4aa1f95129e5e54670f1");
     // A million 'a', fed in uneven pieces.
     std::vector<uint8_t> v(1000, 'a');
-    D2Sha1ContextStrc tCtx;
+    Sha1 tCtx;
     Storm::Source::SSignature::Sha1Init(&tCtx);
     for (int i = 0; i < 1000; i++) {
         Storm::Source::SSignature::Sha1Append(&tCtx, v.data(), 999);

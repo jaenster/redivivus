@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct ARCHIVEREC;
-struct D2MPQBlockEntryStrc;
+struct BLOCKENTRY;
 
 // Data types
 #ifndef D2_DEFINED_FILEREC
@@ -24,26 +24,26 @@ struct D2MPQBlockEntryStrc;
 D2_PACKED_BEGIN struct __attribute__((packed)) FILEREC {
     /* 0x000 */ struct FILEREC * pPrevLink;
     /* 0x004 */ struct FILEREC * pNext;
-    /* 0x008 */ char szFileName[260];
-    /* 0x10C */ char * szFilePath;
-    /* 0x110 */ HANDLE hFile;
-    /* 0x114 */ struct ARCHIVEREC * pArchive;
-    /* 0x118 */ struct D2MPQBlockEntryStrc * pBlockEntry; // This file's block-table entry (+8 file size, +0xc flags, +0x18 CRC32 read here)
-    /* 0x11C */ uint32_t nDecryptKey;
-    /* 0x120 */ uint32_t nFilePos;
-    /* 0x124 */ uint32_t nLastFilePos;
-    /* 0x128 */ uint32_t nSectorCount;
-    /* 0x12C */ uint32_t * pSectorTable;
-    /* 0x130 */ BOOL bSectorsLoaded;
-    /* 0x134 */ BOOL bStreamActive;
-    /* 0x138 */ void * pReadBuffer;
-    /* 0x13C */ uint32_t nBytesRead;
-    /* 0x140 */ uint32_t nBufferSize;
-    /* 0x144 */ uint32_t nRefCount;
-    /* 0x148 */ uint32_t dwComputedCRC;
-    /* 0x14C */ BOOL bChecksumEnabled; // Read and written as a dword (CMP dword [ESI+0x14c],0 in InternalReadUnaligned; SFileOpenFileEx stores a dword)
-    /* 0x150 */ uint32_t nChecksumState;
-    /* 0x154 */ uint32_t nExpectedFileSize;
+    /* 0x008 */ char name[260];
+    /* 0x10C */ char * actualName;
+    /* 0x110 */ HANDLE handle;
+    /* 0x114 */ struct ARCHIVEREC * archive;
+    /* 0x118 */ struct BLOCKENTRY * block; // This file's block-table entry (+8 file size, +0xc flags, +0x18 CRC32 read here)
+    /* 0x11C */ uint32_t key;
+    /* 0x120 */ uint32_t location;
+    /* 0x124 */ uint32_t lastlocation;
+    /* 0x128 */ uint32_t sectors;
+    /* 0x12C */ uint32_t * sectoroffsettable;
+    /* 0x130 */ BOOL sectoroffsettablevalid;
+    /* 0x134 */ BOOL dda;
+    /* 0x138 */ void * readaheadbuffer;
+    /* 0x13C */ uint32_t readaheadoffset;
+    /* 0x140 */ uint32_t readaheadbytes;
+    /* 0x144 */ uint32_t refcount;
+    /* 0x148 */ uint32_t crc;
+    /* 0x14C */ BOOL crcavail; // Read and written as a dword (CMP dword [ESI+0x14c],0 in InternalReadUnaligned; SFileOpenFileEx stores a dword)
+    /* 0x150 */ uint32_t crcstate;
+    /* 0x154 */ uint32_t crcexpected;
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_FILEREC

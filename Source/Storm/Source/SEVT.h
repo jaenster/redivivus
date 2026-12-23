@@ -31,37 +31,37 @@ D2_PACKED_BEGIN struct __attribute__((packed)) BREAKCMD {
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_BREAKCMD
-#ifndef D2_DEFINED_D2SevtHandlerNodeStrc
-#define D2_DEFINED_D2SevtHandlerNodeStrc
-struct D2SevtHandlerNodeStrc {
-    /* 0x00 */ uint32_t dwKey; // handler key matched against SEvtDispatch dwKey
-    /* 0x04 */ uint32_t nPriority; // registration counter; chain is walked in descending order
-    /* 0x08 */ void (__stdcall *pfnHandler)(void *); // callback invoked with SEvtDispatch pData
-    /* 0x0C */ struct D2SevtHandlerNodeStrc * pNext; // next node in the hash bucket chain
+#ifndef D2_DEFINED_IDHASHENTRY
+#define D2_DEFINED_IDHASHENTRY
+struct IDHASHENTRY {
+    /* 0x00 */ uint32_t id; // handler key matched against SEvtDispatch dwKey
+    /* 0x04 */ uint32_t sequence; // registration counter; chain is walked in descending order
+    /* 0x08 */ void (__stdcall *handler)(void *); // callback invoked with SEvtDispatch pData
+    /* 0x0C */ struct IDHASHENTRY * next; // next node in the hash bucket chain
 };
 
-#endif // D2_DEFINED_D2SevtHandlerNodeStrc
-#ifndef D2_DEFINED_D2SevtHandlerTableStrc
-#define D2_DEFINED_D2SevtHandlerTableStrc
-struct D2SevtHandlerTableStrc {
-    /* 0x00 */ struct D2SevtHandlerNodeStrc * * pBuckets; // bucket heads, nBucketCount entries
-    /* 0x04 */ uint32_t nBucketCount; // power of two; bucket = key & (nBucketCount - 1)
-    /* 0x08 */ uint32_t nHandlerCount; // decremented by SEvtUnregisterHandler
-    /* 0x0C */ struct D2SevtHandlerTableStrc * pPrevState; // table saved by SEvtPushState, restored by SEvtPopState
+#endif // D2_DEFINED_IDHASHENTRY
+#ifndef D2_DEFINED_IDHASHTABLE
+#define D2_DEFINED_IDHASHTABLE
+struct IDHASHTABLE {
+    /* 0x00 */ struct IDHASHENTRY * * data; // bucket heads, nBucketCount entries
+    /* 0x04 */ uint32_t size; // power of two; bucket = key & (nBucketCount - 1)
+    /* 0x08 */ uint32_t used; // decremented by SEvtUnregisterHandler
+    /* 0x0C */ struct IDHASHTABLE * next; // table saved by SEvtPushState, restored by SEvtPopState
 };
 
-#endif // D2_DEFINED_D2SevtHandlerTableStrc
-#ifndef D2_DEFINED_D2SevtTypeEntryStrc
-#define D2_DEFINED_D2SevtTypeEntryStrc
-struct D2SevtTypeEntryStrc {
-    /* 0x00 */ uint32_t dwType;
-    /* 0x04 */ uintptr_t dwSubType;
-    /* 0x08 */ uint32_t dwSequence;
-    /* 0x0C */ struct D2SevtHandlerTableStrc * pHandlerTable;
-    /* 0x10 */ struct D2SevtTypeEntryStrc * pNext;
+#endif // D2_DEFINED_IDHASHTABLE
+#ifndef D2_DEFINED_TYPEHASHENTRY
+#define D2_DEFINED_TYPEHASHENTRY
+struct TYPEHASHENTRY {
+    /* 0x00 */ uint32_t type;
+    /* 0x04 */ uintptr_t subtype;
+    /* 0x08 */ uint32_t sequence;
+    /* 0x0C */ struct IDHASHTABLE * idhashtable;
+    /* 0x10 */ struct TYPEHASHENTRY * next;
 };
 
-#endif // D2_DEFINED_D2SevtTypeEntryStrc
+#endif // D2_DEFINED_TYPEHASHENTRY
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 D2_PACKED_BEGIN struct __attribute__((packed)) StormBreakCmdStrc {
     /* 0x00 */ StormLinkStrc link;
@@ -94,7 +94,7 @@ void __fastcall LinkedListUnlinkSelf4(struct StormLinkStrc * pNode);
 uint32_t __fastcall NextPowerOf2(uint32_t nValue);
 // @sourcefile .\SOURCE\SEVT.CPP
 // @blizzard CopyIdHashTable (SEVT.CPP)
-void __stdcall CopyIdHashTable(struct D2SevtHandlerTableStrc * pDstTable, struct D2SevtHandlerTableStrc * pSrcTable);
+void __stdcall CopyIdHashTable(struct IDHASHTABLE * pDstTable, struct IDHASHTABLE * pSrcTable);
 // Destroys all registered event handlers and cleans up the global event hash table. Iterates through all hash buckets, frees handler tables for each event, deallocates event structures, and resets global state. Thread-safe via critical section.
 // @oracle SEvtDestroy
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtDestroy @10018210 in Mac PPC 1.10b Storm

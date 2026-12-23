@@ -95,7 +95,7 @@
         "Sha1Finalize"
       ],
       "usedTypes": [
-        "D2Sha1ContextStrc",
+        "Sha1",
         "uint32_t",
         "uint8_t"
       ],
