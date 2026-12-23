@@ -206,7 +206,7 @@ static BOOL __stdcall sCreateSoundBuffer(uint32_t nFlags, D2SoundSmpStrc * pSoun
     tBufferDesc.dwBufferBytes = nBufSize;
     tBufferDesc.lpwfxFormat = &tWaveFormat;
     IDirectSound* pDSDevice = GetDirectSoundDevice();
-    HRESULT nHResult = pDSDevice->CreateSoundBuffer(&tBufferDesc, (void**)&pSoundSmp->pDSBuffer, nullptr);
+    HRESULT nHResult = pDSDevice->CreateSoundBuffer(&tBufferDesc, (void**)&pSoundSmp->ptSoundBuffer, nullptr);
     if (nHResult >= 0) {
       pSoundSmp->dwFlags = nFlags;
       pSoundSmp->nBufSize = nBufSize;

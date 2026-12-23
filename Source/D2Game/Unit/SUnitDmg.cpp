@@ -3089,7 +3089,7 @@ static void __stdcall sPartyShareExperience(::SGAMEDATA * pGame, ::UNIT * pUnit,
 #if D2_MAX_PLAYERS > 8
     // With more members the 32-bit product wraps for bases an eight-member party never reaches
     // (above 1.6 million experience at sixteen members), so it is taken in 64 bits.
-    int nExperience = (int)(nBaseExperience + 89 * (int64_t)nBaseExperience * (sParty.nPlayers - 1) / 256);
+    int nExperience = (int)(nBaseExperience + 89 * (int64_t)nBaseExperience * (sParty.nMembers - 1) / 256);
 #else
     int nExperience = nBaseExperience + 89 * nBaseExperience * (sParty.nMembers - 1) / 256;
 #endif

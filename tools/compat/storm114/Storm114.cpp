@@ -201,9 +201,9 @@ int FileGetFileTime(void *file, uint64_t *filetime) {
 // (attributes) CRC32, which is 0 when the archive has no (attributes).
 uint32_t FileGetFileCrc(void *file) {
     FILEREC *pFile = (FILEREC *)file;
-    if (!pFile || pFile->hFile != INVALID_HANDLE_VALUE || !pFile->pBlockEntry)
+    if (!pFile || pFile->handle != INVALID_HANDLE_VALUE || !pFile->block)
         return 0;
-    return pFile->pBlockEntry->dwCRC32;
+    return pFile->block->crc;
 }
 
 // 2024 SFileReopenFileNative refuses an entry whose block flags have any of 0x1ff00 set (imploded,
@@ -214,17 +214,17 @@ int FileNativeLocation(void *file, char *path, size_t pathsize, uint64_t *offset
     FILEREC *pFile = (FILEREC *)file;
     if (!pFile || !pathsize)
         return 0;
-    if (pFile->hFile != INVALID_HANDLE_VALUE) {
-        if (!pFile->szFilePath)
+    if (pFile->handle != INVALID_HANDLE_VALUE) {
+        if (!pFile->actualName)
             return 0;
-        Storm::Source::SSTR::SStrCopy(path, pFile->szFilePath, (int)pathsize);
+        Storm::Source::SSTR::SStrCopy(path, pFile->actualName, (int)pathsize);
         *offset = 0;
         return 1;
     }
-    if (!pFile->pBlockEntry || !pFile->pArchive || (pFile->pBlockEntry->dwFlags & 0x1ff00))
+    if (!pFile->block || !pFile->archive || (pFile->block->flags & 0x1ff00))
         return 0;
-    Storm::Source::SSTR::SStrCopy(path, pFile->pArchive->szArchivePath, (int)pathsize);
-    *offset = (uint64_t)pFile->pArchive->nArchiveOffset + pFile->pBlockEntry->dwFilePos;
+    Storm::Source::SSTR::SStrCopy(path, pFile->archive->archivename, (int)pathsize);
+    *offset = (uint64_t)pFile->archive->startinglocation + pFile->block->offset;
     return 1;
 }
 

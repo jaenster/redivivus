@@ -393,7 +393,7 @@ void __fastcall WaitForCompletion(D2AsyncData_Line0x128 * pAsyncData) {
       }
 
 #if D2_MAC_CARBON
-      SFilePrioritizeRequest(pAsyncData->pReadBuffer, 1);
+      SFilePrioritizeRequest(pAsyncData->ptBuffer, 1);
 #else
       Storm::Source::SFile::SetRequestPriorityByBuffer(pAsyncData->ptBuffer, 1);
 #endif

@@ -21,7 +21,7 @@ namespace D2Common::DATATBLS::DataTbls {
 #ifndef D2_DEFINED_INLINE_00452040
 #define D2_DEFINED_INLINE_00452040
 __attribute__((noinline)) inline D2StatesTxt * __fastcall StatesGetLine(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
       return ITEMS::Items::sgptDataTable->pTxtStates + eState;
     }
 
@@ -98,7 +98,7 @@ static inline D2CharStatsTxt * INV_GetCharStatsTxtLineInline(int32_t nClassId) {
 #ifndef D2_DEFINED_INLINE_004e6c70
 #define D2_DEFINED_INLINE_004e6c70
 inline int32_t __fastcall GetSkillParam4(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }

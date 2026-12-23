@@ -129,7 +129,7 @@ root SGAMEDATA
 unit UNIT type=eType guid=dwId
 
 # == txt tables ==
-txt D2MonStatsTxt monstats | D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats | D2Common::ITEMS::Items::sgptDataTable->nMonsterStats
+txt D2MonStatsTxt monstats | D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats | D2Common::ITEMS::Items::sgptDataTable->nMonsterStats
 txt D2MonSeqTxt monseq | D2Common::ITEMS::Items::sgptDataTable->pTxtMonSeq | D2Common::ITEMS::Items::sgptDataTable->nTxtMonSeqSize
 txt D2SkillsTxt skills | D2Common::ITEMS::Items::sgptDataTable->pTxtSkills | D2Common::ITEMS::Items::sgptDataTable->nNumSkills
 txt D2ObjectsTxt objects | D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.pTxtObjects | D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount
@@ -183,7 +183,7 @@ D2GfxInfoStrc.pParticle client # particle attachment
 D2StatListExStrc.pActiveHead link as D2StatListStrc poly=nFlags&0x80000000:D2StatListExStrc # chain of D2StatListExStrc (0x64, nFlags 0x80000000 set by AllocStatListEx StatsEx.cpp:1815) and plain D2StatListStrc (0x3c, AllocStatList StatsEx.cpp:424); the flag picks the record
 D2StatListExStrc.pInactiveHead link as D2StatListStrc poly=nFlags&0x80000000:D2StatListExStrc # same mixed chain as pActiveHead
 D2StatListExStrc.pOwner unit # the owning unit (AllocStatListEx StatsEx.cpp:1819)
-D2StatListExStrc.pStateFlags own_array len=2*@((D2Common::ITEMS::Items::sgptDataTable->nStates+31)/32) # alloc (nTxtStatesSize+0x1f)/32*8 bytes StatsEx.cpp:1819-1821 / free StatsEx.cpp:1763
+D2StatListExStrc.pStateFlags own_array len=2*@((D2Common::ITEMS::Items::sgptDataTable->nStates+31)/32) # alloc (nStates+0x1f)/32*8 bytes StatsEx.cpp:1819-1821 / free StatsEx.cpp:1763
 D2StatListExStrc.fpCallback func # header: only ItemMode::StatsListExFuncCallback
 D2StatListExStrc.pGame backref # game context
 
@@ -236,7 +236,7 @@ D2UnitDataPlayerStrc.pPartyData own # list via pPrev: free sFreePartyData Player
 D2UnitDataPlayerStrc.pClient link # the game's SCLIENT (SGAMEDATA client list), set by SUnit::SetClient SUnit.cpp:451
 
 # == D2UnitDataMonsterStrc ==
-D2UnitDataMonsterStrc.pMonStatsTxt txt # row of pTxtMonStats
+D2UnitDataMonsterStrc.pMonStatsTxt txt # row of ptMonsterStats
 when D2UnitDataMonsterStrc.pAiGeneralOrClientFlags always pAiGeneral # the server only ever stores pAiGeneral (AiGeneral alloc, freed Monster.cpp:203); the client flags are D2Client's
 when D2UnitDataMonsterStrc.pPathParamOrName always pPathParam # the server only ever stores pPathParam (Monster.cpp:674); wszMonsterName is set only via SetSuperUniqueName from D2Client
 D2UnitDataMonsterStrc.pMonsterAi own # free MonsterAI::FreeMonsterAi Monster.cpp:205

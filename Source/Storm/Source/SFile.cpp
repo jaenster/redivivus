@@ -506,7 +506,7 @@ static int32_t GetStreamPosition(AUDIOSTREAM * pStream) {
 static void HandleAsyncReadError(REQUEST * pAsyncOp) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     // codegen-chosen: assumed range facts the original's code relies on, and an early leave on a failed lock
-    D2_ASSUME(pAsyncOp->pParentStream->nBufferSize - pAsyncOp->nStreamPos >= WAVECHUNKSIZE);
+    D2_ASSUME(pAsyncOp->stream->soundbuffersize - pAsyncOp->soundbufferoffset >= WAVECHUNKSIZE);
     DWORD nBytesRead;
     void** const ppLockedBuffer = &pAsyncOp->buffer;
     if (pAsyncOp->soundbuffer->Lock(pAsyncOp->soundbufferoffset, WAVECHUNKSIZE, ppLockedBuffer, &nBytesRead, nullptr, nullptr, 0) < 0
@@ -526,7 +526,7 @@ static void HandleAsyncReadError(REQUEST * pAsyncOp) {
     }
 
     pAsyncOp->soundbuffer->Unlock(*ppLockedBuffer, nBytesRead, nullptr, 0);
-    D2_ASSUME(pAsyncOp->nFilePos - pAsyncOp->pParentStream->nDataChunkOffset == 0 || pAsyncOp->pParentStream->nBytePos <= pAsyncOp->nFilePos - pAsyncOp->pParentStream->nDataChunkOffset + nBytesRead);
+    D2_ASSUME(pAsyncOp->location - pAsyncOp->stream->waveheadersize == 0 || pAsyncOp->stream->writecursor <= pAsyncOp->location - pAsyncOp->stream->waveheadersize + nBytesRead);
     pAsyncOp->stream->writecursor = pAsyncOp->location - pAsyncOp->stream->waveheadersize + nBytesRead;
     if (pAsyncOp->stream->writecursor > pAsyncOp->stream->wavedatasize) {
       pAsyncOp->stream->bytespastend = pAsyncOp->stream->writecursor - pAsyncOp->stream->wavedatasize;

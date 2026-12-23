@@ -6273,8 +6273,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0x481bba57292580b8ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0xa2efec3cc8efdabdull};
+        0x75f68d984f80a46cull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0xc650db981b0b8801ull};
     return s;
 }
 

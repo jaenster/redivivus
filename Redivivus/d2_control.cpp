@@ -187,8 +187,8 @@ static const D2Wall2DrawEntryStrc* D2ControlWall2List(const D2Wall2CellStrc* pCe
 static int AmapCount(D2AutomapCellStrc* pCell, int nDepth, int* pnMaxDepth) {
     if (!pCell || nDepth > 4096 || IsBadReadPtr(pCell, sizeof(D2AutomapCellStrc))) return 0;
     if (nDepth > *pnMaxDepth) *pnMaxDepth = nDepth;
-    return 1 + AmapCount(pCell->pLess, nDepth + 1, pnMaxDepth)
-             + AmapCount(pCell->pMore, nDepth + 1, pnMaxDepth);
+    return 1 + AmapCount(pCell->ptLess, nDepth + 1, pnMaxDepth)
+             + AmapCount(pCell->ptMore, nDepth + 1, pnMaxDepth);
 }
 
 // Per-opcode counters for the `pkt` command. They live HERE, in harness code, not in a
@@ -289,10 +289,10 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         sscanf(line, "mon %d %d", &nStart, &nCount);
         static char monOut[8192];
         int u = wsprintfA(monOut, "{\"size\":%d,\"rows\":[",
-                          D2Common::ITEMS::Items::sgptDataTable ? (int)D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize : -1);
+                          D2Common::ITEMS::Items::sgptDataTable ? (int)D2Common::ITEMS::Items::sgptDataTable->nMonsterStats : -1);
         for (int i = nStart; D2Common::ITEMS::Items::sgptDataTable && i < nStart + nCount &&
-             i < (int)D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && u < (int)sizeof(monOut) - 200; i++) {
-            const D2MonStatsTxt* pRow = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[i];
+             i < (int)D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && u < (int)sizeof(monOut) - 200; i++) {
+            const D2MonStatsTxt* pRow = &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[i];
             char szName[40]; szName[0] = 0;
             const uint16_t* pwsz = D2Lang::StrTable::strtable::StrGetStringByIndex(pRow->NameStr);
             if (pwsz) { int k = 0; for (; k < 32 && pwsz[k]; k++) szName[k] = (char)(pwsz[k] & 0x7f); szName[k] = 0; }
@@ -334,8 +334,8 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 (int)pPath->tTargetCoord.nX, (int)pPath->tTargetCoord.nY,
                 (int)pPath->tSavedTargetCoord.nX, (int)pPath->tSavedTargetCoord.nY,
                 (int)pPath->dwPathPoints, (int)pPath->nPathPointIndex, (int)pPath->nSavedPathPoints,
-                (int)pPath->ePathType, (int)pPath->dwPrevPathType,
-                (unsigned)pPath->nFlags, (unsigned)pPath->nCollisionFlag,
+                (int)pPath->eType, (int)pPath->ePrevType,
+                (unsigned)pPath->dwFlags, (unsigned)pPath->nCollisionFlag,
                 (unsigned)pPath->nCollisionPattern, (unsigned)(unsigned short)pPath->eCollisionFlag,
                 (int)pPath->nUnitSize, (int)pPath->nDirection, (void*)pPath->pRoom);
         }
@@ -525,18 +525,18 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         const D2DataTableTxtStrc& tbl = D2Common::DATATBLS::MonsterTbls::sgtDataTables;
         const struct { const char* name; int size; } kSizes[] = {
             {"CompCode", tbl.nTxtCompCodeSize}, {"MonAi", tbl.nTxtMonAiSize},
-            {"Properties", tbl.nTxtPropertiesSize}, {"States", tbl.nTxtStatesSize},
+            {"Properties", tbl.nTxtPropertiesSize}, {"States", tbl.nStates},
             {"Sounds", tbl.nTxtSoundsSize}, {"Hireling", tbl.nTxtHirelingSize},
-            {"Npc", tbl.nTxtNpcSize}, {"TreasureClass", tbl.nParsedTreasureClassSize},
-            {"MonStats", tbl.nTxtMonStatsSize}, {"MonSounds", tbl.nTxtMonSoundsSize},
+            {"Npc", tbl.nTxtNpcSize}, {"TreasureClass", tbl.nTreasureClassExTbl},
+            {"MonStats", tbl.nMonsterStats}, {"MonSounds", tbl.nTxtMonSoundsSize},
             {"MonStatsEx", tbl.nTxtMonStatsExSize}, {"MonPlace", tbl.nTxtMonPlaceSize},
             {"SuperUniques", tbl.nTxtSuperUniquesSize}, {"Missiles", tbl.nTxtMissilesSize},
             {"MonLvl", tbl.nTxtMonLvlSize}, {"MonSeq", tbl.nTxtMonSeqSize},
-            {"SkillDesc", tbl.nTxtSkillDescSize}, {"Overlay", tbl.nTxtOverlaySize},
+            {"SkillDesc", tbl.nNumSkillDesc}, {"Overlay", tbl.nTxtOverlaySize},
             {"CharStats", tbl.nTxtCharStatsSize}, {"ItemStatCost", tbl.nNumStats},
-            {"MonEquip", tbl.nTxtMonEquipSize}, {"PetType", tbl.nTxtPetTypeSize},
-            {"ItemTypes", tbl.nTxtItemTypesSize}, {"Sets", tbl.nTxtSetsSize},
-            {"SetItems", tbl.nTxtSetItemsSize}, {"UniqueItems", tbl.nTxtUniqueItemsSize},
+            {"MonEquip", tbl.nMonEquip}, {"PetType", tbl.nPetTypes},
+            {"ItemTypes", tbl.nTxtItemTypesSize}, {"Sets", tbl.nNumSets},
+            {"SetItems", tbl.nNumSetItems}, {"UniqueItems", tbl.nNumUniqueItems},
             {"MonProp", tbl.nTxtMonPropSize}, {"MonType", tbl.nTxtMonTypeSize},
             {"MonUmod", tbl.nTxtMonUmodSize}, {"Levels", tbl.nTxtLevelsSize},
             {"LvlPrest", tbl.nTxtLvlPrestSize}, {"DifficultyLevels", tbl.nNumDifficultyLevels},
@@ -594,9 +594,9 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 if (nSeen <= nStart || nEmitted >= nCount || u > (int)sizeof(aiOut) - 220) continue;
                 char szName[34]; szName[0] = 0;
                 if (D2Common::ITEMS::Items::sgptDataTable && pUnit->nClassId >= 0 &&
-                    pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+                    pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
                     const uint16_t* pwsz = D2Lang::StrTable::strtable::StrGetStringByIndex(
-                        D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[pUnit->nClassId].NameStr);
+                        D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[pUnit->nClassId].NameStr);
                     if (pwsz) { int k = 0; for (; k < 26 && pwsz[k]; k++) szName[k] = (char)(pwsz[k] & 0x7f); szName[k] = 0; }
                 }
                 // fpFunction is the whole question: if it is null, AttachCorrectAiFunctionToMonster
@@ -606,15 +606,15 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     "%s{\"cls\":%d,\"guid\":%d,\"mode\":%d,\"x\":%d,\"y\":%d,\"tx\":%d,\"ty\":%d,"
                     "\"pts\":%d,\"idx\":%d,\"ptype\":%d,\"uf\":\"0x%X\","
                     "\"ai\":\"0x%p\",\"aifn\":\"0x%p\",\"aiid\":%d,\"aicmd\":\"0x%p\",\"n\":\"%s\"}",
-                    nEmitted ? "," : "", (int)pUnit->nClassId, (int)pUnit->nUnitGUID, nMode,
+                    nEmitted ? "," : "", (int)pUnit->nClassId, (int)pUnit->dwId, nMode,
                     pPath ? (int)pPath->Coords.tSubtile.nPosX : -1,
                     pPath ? (int)pPath->Coords.tSubtile.nPosY : -1,
                     pPath ? (int)pPath->tTargetCoord.nX : -1, pPath ? (int)pPath->tTargetCoord.nY : -1,
                     nPts, pPath ? (int)pPath->nPathPointIndex : -1,
-                    pPath ? (int)pPath->ePathType : -1,
+                    pPath ? (int)pPath->eType : -1,
                     (unsigned)pUnit->eUnitFlags,
                     (void*)pAi,
-                    (void*)(uintptr_t)(pAi ? (void*)pAi->fpFunction : 0),
+                    (void*)(uintptr_t)(pAi ? (void*)pAi->pfnAi : 0),
                     pAi ? (int)pAi->nFunctionId : -1,
                     (void*)(uintptr_t)(pAi ? (void*)pAi->pCmdCurrent : 0),
                     szName);
@@ -634,10 +634,10 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         static char wOut[1024];
         TVIEWDATA* pView = D2Client::GAME::Game::D2GameView;
         if (!pView) { lstrcpynA(reply, "{\"err\":\"no game view\"}", replyMax); return; }
-        int nCells = (int)pView->sWall2.nWall2GridDim * (int)pView->sWall2.nWall2GridDim;
+        int nCells = (int)pView->sWall2.dwSquareSide * (int)pView->sWall2.dwSquareSide;
         if (nCells < 0 || nCells > 65536) nCells = 0;
         int nUsed = 0, aHead[9] = { 0 };
-        const D2Wall2CellStrc* pGrid = pView->sWall2.pWall2;
+        const D2Wall2CellStrc* pGrid = pView->sWall2.pSquares;
         if (pGrid && !IsBadReadPtr(pGrid, (UINT_PTR)nCells * sizeof(D2Wall2CellStrc))) {
             for (int i = 0; i < nCells; i++) {
                 const D2Wall2CellStrc* pCell = &pGrid[i];
@@ -656,7 +656,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             "{\"alloc\":%u,\"entries\":%u,\"dim\":%u,\"width\":%d,\"originx\":%d,\"originy\":%d,"
             "\"grid\":\"0x%p\",\"cells\":%d,\"cellsused\":%d,\"heads\":[%d,%d,%d,%d,%d,%d,%d,%d,%d]}",
             (unsigned)pView->sWall2.dwWall2PassMask, (unsigned)pView->sWall2.nWall2EntryCount,
-            (unsigned)pView->sWall2.nWall2GridDim, (int)pView->sWall2.nWall2GridWidth,
+            (unsigned)pView->sWall2.dwSquareSide, (int)pView->sWall2.nWall2GridWidth,
             (int)pView->sWall2.nWall2GridOriginX, (int)pView->sWall2.nWall2GridOriginY,
             (void*)pGrid, nCells, nUsed,
             aHead[0], aHead[1], aHead[2], aHead[3], aHead[4],
@@ -673,7 +673,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         static char dOut[1024];
         TVIEWDATA* pView = D2Client::GAME::Game::D2GameView;
         if (!pView) { lstrcpynA(reply, "{\"err\":\"no game view\"}", replyMax); return; }
-        int nCells = (int)pView->sWall2.nWall2GridDim * (int)pView->sWall2.nWall2GridDim;
+        int nCells = (int)pView->sWall2.dwSquareSide * (int)pView->sWall2.dwSquareSide;
         if (nCells < 0 || nCells > 65536) nCells = 0;
         // The slot names a cell list by its x86 offset: 0x10 shadow pass, 0x14 the walls
         // dWallPass walks (default), 0x18 units below, 0x1c roofs, 0x20 under-floor. Each
@@ -682,7 +682,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         sscanf(line, "walldir %x", &kSlot);
         int aDir[17] = { 0 }, aOri[17] = { 0 }, nNodes = 0, nBadTile = 0, nDrawn = 0;
         int nZeroBlk = 0, nMaxBlk = 0, nNoLru = 0;
-        const D2Wall2CellStrc* pGrid = pView->sWall2.pWall2;
+        const D2Wall2CellStrc* pGrid = pView->sWall2.pSquares;
         if (pGrid && !IsBadReadPtr(pGrid, (UINT_PTR)nCells * sizeof(D2Wall2CellStrc))) {
             for (int i = 0; i < nCells; i++) {
                 const D2Wall2DrawEntryStrc* pNode = D2ControlWall2List(&pGrid[i], kSlot);
@@ -701,10 +701,10 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                             // nSubTiles is the DT1 block count. DrawWallTile bails before writing
                             // a single pixel when AllocEntry sees it as 0, so a
                             // zero here is a wall that is not black but absent.
-                            int nBlocks = pEntry->nSubTiles;
+                            int nBlocks = pEntry->nCompCount;
                             if (!nBlocks) nZeroBlk++;
                             if (nBlocks > nMaxBlk) nMaxBlk = nBlocks;
-                            if (!pEntry->pLruNode) nNoLru++;
+                            if (!pEntry->ptLRUCache) nNoLru++;
                         } else {
                             nBadTile++;
                         }
@@ -737,9 +737,9 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         static char lo[1024];
         TVIEWDATA* pView = D2Client::GAME::Game::D2GameView;
         if (!pView) { lstrcpynA(reply, "{\"err\":\"no game view\"}", replyMax); return; }
-        int nCells = (int)pView->sWall2.nWall2GridDim * (int)pView->sWall2.nWall2GridDim;
+        int nCells = (int)pView->sWall2.dwSquareSide * (int)pView->sWall2.dwSquareSide;
         if (nCells < 0 || nCells > 65536) nCells = 0;
-        const D2Wall2CellStrc* pGrid = pView->sWall2.pWall2;
+        const D2Wall2CellStrc* pGrid = pView->sWall2.pSquares;
         int u = wsprintfA(lo, "{\"samples\":[");
         int n = 0, nZero = 0, nLit = 0;
         if (pGrid && !IsBadReadPtr(pGrid, (UINT_PTR)nCells * sizeof(D2Wall2CellStrc))) {
@@ -788,15 +788,15 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             nRooms++;
             UNIT* pU = pR->pUnitList;
             for (int g = 0; pU && g < 4096; g++) {
-                if (IsBadReadPtr(pU, offsetof(UNIT, pRoomNext) + sizeof(pU->pRoomNext))) { nBad++; break; }
-                int t = (int)pU->eUnitType;
+                if (IsBadReadPtr(pU, offsetof(UNIT, ptRoomNext) + sizeof(pU->ptRoomNext))) { nBad++; break; }
+                int t = (int)pU->eType;
                 int c = (int)pU->nClassId;
                 nTotal++;
                 if (t >= 0 && t < 8 && c > aMax[t]) aMax[t] = c;
                 if (t == 2 && (c < 0 || c >= D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount)) {
                     nBad++; if (badType < 0) { badType = t; badCls = c; }
                 }
-                pU = pU->pRoomNext;
+                pU = pU->ptRoomNext;
             }
         }
         wsprintfA(ro,
@@ -823,7 +823,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             if (!strstr(base, szWant)) continue;
             D2DrlgFileStrc* pF = pN->pDrlgFile;
             if (!pF || IsBadReadPtr(pF, sizeof(*pF))) continue;
-            int nCells = (pF->nHeight + 1) * (pF->nWidth + 1);
+            int nCells = (pF->nSizeY + 1) * (pF->nSizeX + 1);
             if (nCells < 0 || nCells > 1 << 20) break;
             for (int L = 0; L < pF->nWallLayers && L < 4; L++) {
                 const int* p = (const int*)pF->pTileTypeLayer[L];
@@ -869,7 +869,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     if (cls != 409 && cls != 408) continue;
                     u += wsprintfA(og + u,
                         "%s{\"t\":%d,\"cls\":%d,\"guid\":%d,\"mode\":%d,\"anim\":\"%c\",\"gfx\":\"%c\",\"copy\":\"%c\"}",
-                        n ? "," : "", tbl, cls, (int)pU->nUnitGUID, (int)pU->eAnimMode.ePlayerMode,
+                        n ? "," : "", tbl, cls, (int)pU->dwId, (int)pU->eAnimMode.ePlayerMode,
                         pU->pAnimData ? 'Y' : 'n', pU->pGfxInfo ? 'Y' : 'n', pU->pGfxDataCopy ? 'Y' : 'n');
                     if (++n >= 14) break;
                 }
@@ -922,10 +922,10 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         // the player's room - a forward walk only sees the tail of the list.
         int nLevelRooms = -1;
         if (pEx0 && !IsBadReadPtr(pEx0, sizeof(DRLG_ROOM))) {
-            DRLG_LEVEL* pLvl = pEx0->pLevel;
-            if (pLvl && !IsBadReadPtr(pLvl, offsetof(DRLG_LEVEL, pRoomExFirst) + sizeof(pLvl->pRoomExFirst))) {
+            DRLG_LEVEL* pLvl = pEx0->ptDrlgLevel;
+            if (pLvl && !IsBadReadPtr(pLvl, offsetof(DRLG_LEVEL, ptRoomFirst) + sizeof(pLvl->ptRoomFirst))) {
                 nLevelRooms = pLvl->nRoomExCount;
-                DRLG_ROOM* pHead = pLvl->pRoomExFirst;
+                DRLG_ROOM* pHead = pLvl->ptRoomFirst;
                 if (pHead && !IsBadReadPtr(pHead, sizeof(DRLG_ROOM))) pEx0 = pHead;
             }
         }
@@ -935,7 +935,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             ROOM* pR = pEx->pRoom;
             if (!pR || IsBadReadPtr(pR, sizeof(ROOM))) continue;
             nActive++;
-            const D2DrlgTileGridStrc* pTG = pEx->pRoomTiles;
+            const D2DrlgTileGridStrc* pTG = pEx->ptDrlgTiles;
             int nW = 0;
             if (pTG && !IsBadReadPtr(pTG, sizeof(D2DrlgTileGridStrc))) nW = pTG->nWalls;
             if (nW < 0 || nW > 8192) nW = 0;
@@ -948,8 +948,8 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 const D2DrlgPresetRoomStrc* pData = pEx->pRoomExData.pRoomExDataPreset;
                 if (pt == 2 && pData && !IsBadReadPtr(pData, offsetof(D2DrlgPresetRoomStrc, pMap) + sizeof(pData->pMap))) {
                     const D2DrlgMapStrc* pMap = pData->pMap;
-                    if (pMap && !IsBadReadPtr(pMap, offsetof(D2DrlgMapStrc, pDrlgFile) + sizeof(pMap->pDrlgFile))) {
-                        const void* pDF = pMap->pDrlgFile;
+                    if (pMap && !IsBadReadPtr(pMap, offsetof(D2DrlgMapStrc, ptFile) + sizeof(pMap->ptFile))) {
+                        const void* pDF = pMap->ptFile;
                         for (D2DrlgFileCacheNodeStrc* pC = D2Common::Drlg::Preset::DRLGPRESET_GetFileCacheHead();
                              pC && !IsBadReadPtr(pC, sizeof(*pC)); pC = pC->pNext)
                             if ((const void*)pC->pDrlgFile == pDF) {
@@ -978,7 +978,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             const D2DrlgTileDataStrc* pWT = (pTG && nW) ? pTG->sRoomTiles.pWallTiles : nullptr;
             if (pWT && !IsBadReadPtr(pWT, (UINT_PTR)nW * sizeof(D2DrlgTileDataStrc)))
                 for (int k = 0; k < nW; k++) {
-                    int tt = pWT[k].nTileType;
+                    int tt = pWT[k].eTileType;
                     if (tt >= 0 && tt < 24) aT[tt]++;
                 }
             int mm[4] = { 0, 0, 0, 0 };
@@ -1040,7 +1040,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             if (!pR || IsBadReadPtr(pR, sizeof(ROOM))) continue;
             DRLG_ROOM* pEx = pR->pRoomEx;
             if (!pEx || IsBadReadPtr(pEx, sizeof(DRLG_ROOM))) continue;
-            const D2DrlgTileGridStrc* pTG = pEx->pRoomTiles;
+            const D2DrlgTileGridStrc* pTG = pEx->ptDrlgTiles;
             if (!pTG || IsBadReadPtr(pTG, sizeof(D2DrlgTileGridStrc))) continue;
             nRooms++;
             int nWalls = pTG->nWalls;
@@ -1049,7 +1049,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             if (IsBadReadPtr(pWT, (UINT_PTR)nWalls * sizeof(D2DrlgTileDataStrc))) continue;
             for (int k = 0; k < nWalls; k++) {
                 const D2DrlgTileDataStrc* pT = &pWT[k];
-                int t = pT->nTileType;
+                int t = pT->eTileType;
                 if (t >= 0 && t < 24) aType[t]++; else nOther++;
                 // The cull MOVZX-extends roofHeight, so a NEGATIVE value becomes ~65440 and
                 // the tile is culled off-screen. Count those, split by tile type.
@@ -1175,7 +1175,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 const char* base = nm;
                 for (const char* q = nm; *q; q++) if (*q == '\\' || *q == '/') base = q + 1;
                 u += wsprintfA(do_ + u, "%s{\"f\":\"%s\",\"w\":%d,\"h\":%d,\"wall\":%d,\"floor\":%d}",
-                               n ? "," : "", base, pF->nWidth, pF->nHeight,
+                               n ? "," : "", base, pF->nSizeX, pF->nSizeY,
                                pF->nWallLayers, pF->nFloorLayers);
             }
             n++;
@@ -1602,7 +1602,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                                      "\"los\":%d,\"txtid\":%d}",
                       nValid, nCode, nCast,
                       (int)(D2Common::ITEMS::Items::sgptDataTable && D2Common::ITEMS::Items::sgptDataTable->pTxtSkills
-                            && (int)msg.nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount
+                            && (int)msg.nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills
                             ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[msg.nSkillId].lineofsight : -1),
                       (int)msg.nSkillId);
         }
@@ -2459,13 +2459,13 @@ static int UnitsReply(char* out, int outMax, int nWantType, int nWantClass) {
                 // Object class ids are not memorable and the Objects.txt token is two bytes,
                 // so hunting a shrine by class id is guesswork; this makes the test exact.
                 int bShrine = -1;
-                if (pUnit->eUnitType == UNIT_OBJECT)
+                if (pUnit->eType == UNIT_OBJECT)
                     bShrine = D2Common::Units::IsShrine(pUnit) ? 1 : 0;
-                if (pUnit->eUnitType == UNIT_ITEM)
+                if (pUnit->eType == UNIT_ITEM)
                     nPage = (int)D2Common::ITEMS::Items::GetContainingInventoryPage(pUnit);
-                if (pUnit->eUnitType == UNIT_MONSTER && D2Common::ITEMS::Items::sgptDataTable &&
-                    pUnit->nClassId >= 0 && pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-                    const D2MonStatsTxt* pRow = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[pUnit->nClassId];
+                if (pUnit->eType == UNIT_MONSTER && D2Common::ITEMS::Items::sgptDataTable &&
+                    pUnit->nClassId >= 0 && pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
+                    const D2MonStatsTxt* pRow = &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[pUnit->nClassId];
                     bNpc = pRow->npc; bInteract = pRow->interact; bInTown = pRow->inTown;
                     const D2MonStats2Txt* p2 =
                         D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(pUnit->nClassId);
@@ -2476,8 +2476,8 @@ static int UnitsReply(char* out, int outMax, int nWantType, int nWantClass) {
                 used += wsprintfA(out + used,
                     "%s{\"tbl\":%d,\"t\":%d,\"cls\":%d,\"guid\":%d,\"x\":%d,\"y\":%d,\"p\":\"0x%p\",\"room\":%d,"
                     "\"npc\":%d,\"intr\":%d,\"town\":%d,\"uf\":\"0x%X\",\"isatt\":%d,\"issel\":%d,\"page\":%d,\"shrine\":%d,\"name\":\"%s\"}",
-                    nFound ? "," : "", nTable, (int)pUnit->eUnitType, (int)pUnit->nClassId,
-                    (int)pUnit->nUnitGUID, nX, nY, (void*)pUnit,
+                    nFound ? "," : "", nTable, (int)pUnit->eType, (int)pUnit->nClassId,
+                    (int)pUnit->dwId, nX, nY, (void*)pUnit,
                     D2Common::Units::UnitGetRoom(pUnit) ? 1 : 0, bNpc, bInteract, bInTown,
                     (unsigned)pUnit->eUnitFlags, bIsAtt, bIsSel, nPage, bShrine, szName);
                 nFound++;
@@ -2522,8 +2522,8 @@ static void WalkerScanForShop(void) {
         UNIT** ppTable = apTables[nTable][UNIT_MONSTER];
         for (int nBucket = 0; nBucket < 128; nBucket++) {
             for (UNIT* pUnit = ppTable[nBucket]; pUnit; pUnit = pUnit->pListNext) {
-                if (pUnit->nClassId < 0 || pUnit->nClassId >= (int)D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) continue;
-                const D2MonStatsTxt* pRow = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[pUnit->nClassId];
+                if (pUnit->nClassId < 0 || pUnit->nClassId >= (int)D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) continue;
+                const D2MonStatsTxt* pRow = &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[pUnit->nClassId];
                 if (!pRow->interact) continue;
                 if (pUnit->nClassId == 175) continue;          // Warriv: interactable, sells nothing
                 // Remember every class already reported, not just the last one: with several
@@ -2536,7 +2536,7 @@ static void WalkerScanForShop(void) {
                     if (g_nSeen < (int)(sizeof(g_aSeen) / sizeof(g_aSeen[0]))) g_aSeen[g_nSeen++] = (int)pUnit->nClassId;
                 }
                 g_foundCls  = (int)pUnit->nClassId;
-                g_foundGuid = (int)pUnit->nUnitGUID;
+                g_foundGuid = (int)pUnit->dwId;
                 g_foundX = D2Common::Units::GetScreenX(pUnit);
                 g_foundY = D2Common::Units::GetScreenY(pUnit);
                 const uint16_t* pwsz = D2Lang::StrTable::strtable::StrGetStringByIndex(pRow->NameStr);
@@ -2674,7 +2674,7 @@ extern "C" void D2CONTROL_Pump(void) {
                 UNIT** ppT = apT[t][(int)a.wp];
                 for (int b = 0; b < 128 && !pTarget; b++)
                     for (UNIT* p = ppT[b]; p; p = p->pListNext)
-                        if (p->nUnitGUID == (int)a.lp) { pTarget = p; break; }
+                        if (p->dwId == (int)a.lp) { pTarget = p; break; }
             }
             if (pTarget) {
                 // GetTargetX/Y minus the world offsets IS client screen space here - the
@@ -2742,7 +2742,7 @@ extern "C" void D2CONTROL_Pump(void) {
                  pIt && u < (int)sizeof(g_shopList) - 80;
                  pIt = D2Common::INVENTORY::Inventory::GetNextItem(pIt)) {
                 u += wsprintfA(g_shopList + u, "%s{\"guid\":%d,\"cls\":%d}",
-                               n++ ? "," : "", (int)pIt->nUnitGUID, (int)pIt->nClassId);
+                               n++ ? "," : "", (int)pIt->dwId, (int)pIt->nClassId);
             }
         }
         wsprintfA(g_shopList + u, "],\"n\":%d}", n);
@@ -2758,7 +2758,7 @@ extern "C" void D2CONTROL_Pump(void) {
                  pIt && u < (int)sizeof(g_myList) - 90;
                  pIt = D2Common::INVENTORY::Inventory::GetNextItem(pIt)) {
                 u += wsprintfA(g_myList + u, "%s{\"guid\":%d,\"cls\":%d,\"page\":%d}",
-                               n++ ? "," : "", (int)pIt->nUnitGUID, (int)pIt->nClassId,
+                               n++ ? "," : "", (int)pIt->dwId, (int)pIt->nClassId,
                                (int)D2Common::ITEMS::Items::GetContainingInventoryPage(pIt));
             }
         }
@@ -2783,7 +2783,7 @@ extern "C" void D2CONTROL_Pump(void) {
         // Exactly what the shop panel's click handler would set before calling the game's
         // own transaction function. The purchase itself is entirely the game's code: it
         // sends 0x32 NpcBuyConfirm and the server moves the item and the gold.
-        D2Client::UI::npcmenu::sgUIState.nTransactionType = (uint32_t)g_reqTxType;   // 1 buy, 2 sell, 3 gamble
+        D2Client::UI::npcmenu::sgUIState.Transaction = (uint32_t)g_reqTxType;   // 1 buy, 2 sell, 3 gamble
         D2Client::UI::npcmenu::gnNpcMenuTransactionItemGUID = (uint32_t)nBuy;
         D2Client::UI::npcmenu::gbNpcMenuTransactionPending = 1;
         D2Client::UI::npcmenu::ExecuteShopTransaction(0, 0);

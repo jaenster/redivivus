@@ -1831,7 +1831,7 @@ void __fastcall ProcessNpcAction(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * p
     }
 }
 
-// Strips all active hireable-only states (flag array 12) from a unit by iterating every state in sgptDataTable->nTxtStatesSize. For each active state that has the hireable flag set and owns a stat list, calls RemoveAndRecalc then FreeStatList. Returns non-zero if any state was removed.
+// Strips all active hireable-only states (flag array 12) from a unit by iterating every state in sgptDataTable->nStates. For each active state that has the hireable flag set and owns a stat list, calls RemoveAndRecalc then FreeStatList. Returns non-zero if any state was removed.
 // 1.14d mac: 0028b1b0
 BOOL __fastcall RemoveCurableStates(::UNIT * pUnit) {
     uint32_t bHasStateFlag;

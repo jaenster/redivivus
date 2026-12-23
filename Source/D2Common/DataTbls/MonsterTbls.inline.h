@@ -21,8 +21,8 @@ namespace D2Common::DATATBLS::MonsterTbls {
 #ifndef D2_DEFINED_INLINE_00451f80
 #define D2_DEFINED_INLINE_00451f80
 __attribute__((noinline)) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
-    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
+    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats) {
+      return ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId;
     }
 
     return nullptr;
@@ -53,7 +53,7 @@ __attribute__((noinline)) inline D2MonStats2Txt * __fastcall MonStatsGetMonStats
 #ifndef D2_DEFINED_INLINE_00457490
 #define D2_DEFINED_INLINE_00457490
 inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -99,7 +99,7 @@ __attribute__((noinline)) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitO
 #ifndef D2_DEFINED_INLINE_00463900
 #define D2_DEFINED_INLINE_00463900
 __attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassId) {
-    if (!(nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return nClassId;
     }
 
@@ -134,7 +134,7 @@ inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint3
 #ifndef D2_DEFINED_INLINE_004e6c50
 #define D2_DEFINED_INLINE_004e6c50
 inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId) {
-    if (!(nMonStatsId < 0 || nMonStatsId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nMonStatsId < 0 || nMonStatsId >= ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return nMonStatsId;
     }
 

@@ -627,7 +627,7 @@ DRLG_LEVEL * TreeLevel(::SGAMEDATA * pGame, int nAct, int nLevelId) {
         return nullptr;
     }
     for (DRLG_LEVEL * pLevel = pGame->pAct[nAct]->pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
-        if (pLevel->eD2LevelId == nLevelId) {
+        if (pLevel->eLevelId == nLevelId) {
             return pLevel;
         }
     }
@@ -637,7 +637,7 @@ DRLG_LEVEL * TreeLevel(::SGAMEDATA * pGame, int nAct, int nLevelId) {
 // The first field of one level where libd2 and the tree part, or empty.
 std::string Libd2LevelDiff(const Libd2DrlgApi & api, D2DrlgAct * pLibAct, int nIndex, DRLG_LEVEL * pLevel) {
     char aBuf[256];
-    if (!pLevel || !pLevel->pRoomExFirst) {
+    if (!pLevel || !pLevel->ptRoomFirst) {
         return "the tree did not generate it";
     }
     int32_t nX = 0, nY = 0, nW = 0, nH = 0;
@@ -658,7 +658,7 @@ std::string Libd2LevelDiff(const Libd2DrlgApi & api, D2DrlgAct * pLibAct, int nI
         return aBuf;
     }
     int i = 0;
-    for (DRLG_ROOM * pRoomEx = pLevel->pRoomExFirst; pRoomEx && i < nRooms; pRoomEx = pRoomEx->pRoomExNext, i++) {
+    for (DRLG_ROOM * pRoomEx = pLevel->ptRoomFirst; pRoomEx && i < nRooms; pRoomEx = pRoomEx->pRoomExNext, i++) {
         const D2DrlgRoom & r = aRooms[i];
         int32_t nPicked = -1;
         if (pRoomEx->nPresetType == 2 && pRoomEx->pRoomExData.pRoomExDataPreset) {
