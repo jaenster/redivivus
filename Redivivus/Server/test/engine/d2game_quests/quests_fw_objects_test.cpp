@@ -239,7 +239,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
             // The Ancients are superuniques of hcIdx 0x2b-0x2d: OnMonsterKilled forces event 8 to an
             // inactive quest for them (docs/quests.md, "Attachment").
             D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
-            pDen->sStateFunctions.fpQuestStateHandler[8] = SpyHandler;
+            pDen->sStateFunctions.pCallback[8] = SpyHandler;
             pDen->bIsActive = 0;
             Q::AttachToUnitByQuestId(pGame, pAncient, QUESTINT_DenOfEvil);
             SpyCalls().clear();

@@ -87,7 +87,7 @@ TEST_CASE("quests: A3Q5 golden bird hooks arm, confirm and clear the jade drop")
     pBlade->pQuestSpecificData.pA3Q3->nBladeGivenFlag = 0;
     // Armed: slot 8 is A3Q4's kill handler, the drop is spent, tracking on, the boss's GUID kept.
     CHECK(A3Q5::CheckGoldenBirdDropConditions(pBird, tBoss.Get()));
-    CHECK(pBird->sStateFunctions.fpQuestStateHandler[8] == D2Game::Quests::QUESTS::A3Q4::MonsterKilledCallback);
+    CHECK(pBird->sStateFunctions.pCallback[8] == D2Game::Quests::QUESTS::A3Q4::MonsterKilledCallback);
     CHECK(pBlock->bCanDropBird == 0);
     CHECK(pBlock->bBossKillTracking);
     CHECK(pBlock->nBirdKillerGUID == (int32_t)UnitGetId(tBoss.Get()));
@@ -240,9 +240,9 @@ TEST_CASE("quests: A3Q5 Ormus's charge, the deactivate broadcast and the docks e
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
-    for (size_t i = 0; i < _countof(pQuest->sStateFunctions.fpQuestStateHandler); i++) {
-        if (pQuest->sStateFunctions.fpQuestStateHandler[i] == A3Q5::NpcDeactivateCallback) {
-            pQuest->sStateFunctions.fpQuestStateHandler[i] = nullptr;
+    for (size_t i = 0; i < _countof(pQuest->sStateFunctions.pCallback); i++) {
+        if (pQuest->sStateFunctions.pCallback[i] == A3Q5::NpcDeactivateCallback) {
+            pQuest->sStateFunctions.pCallback[i] = nullptr;
         }
     }
 
@@ -250,7 +250,7 @@ TEST_CASE("quests: A3Q5 Ormus's charge, the deactivate broadcast and the docks e
     D2QuestArgStrc tEnter = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 0x51, 0x52);
     A3Q5::ChangedLevelCallback(pQuest, &tEnter);
     CHECK(pQuest->nStateFlag == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q5::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q5::NpcDeactivateCallback);
 
     // Ormus message 0x252 without Lam Esen's game JustCompleted: state 3 (a3q5.cpp:0x1b4), tracked flag.
     D2QuestArgStrc tCharge = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kOrmus, 0x252);
@@ -276,7 +276,7 @@ TEST_CASE("quests: A3Q5 Ormus's charge, the deactivate broadcast and the docks e
     A3Q5::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(pBlock->nTrackedCouncilByte0 == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     CHECK(Has(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x02));
     CHECK_FALSE(Has(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x03));
     A3Q5::NpcDeactivateCallback(pQuest, &tDeact);  // flag now clear: nothing
@@ -682,8 +682,8 @@ TEST_CASE("quests: A3Q5 rejoin restore, the sequence filter and InitData") {
     CHECK(pQuest->nSequenceQuestId == QUEST_TheGoldenBird);
     CHECK(pQuest->nInitNo == 6);
     CHECK(pQuest->pActiveFilter == A3Q5::ActiveFilter);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == A3Q5::MonsterKilledCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xd] == A3Q5::PlayerStartedGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == A3Q5::MonsterKilledCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] == A3Q5::PlayerStartedGameCallback);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q5 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q5->nCouncilKillCount == 0);
 }

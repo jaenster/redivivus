@@ -499,7 +499,7 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x184);
             exit(-1);
         }
-        if (pTexInfo->nTexArea > 0x10000) {
+        if (pTexInfo->nTexArea > DECOMPRESSION_BUFFER_SIZE) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x185);
             exit(-1);
         }
@@ -531,7 +531,7 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
                     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
                     exit(-1);
                 }
-                if (pTexInfo->nTexArea > 0x10000) {
+                if (pTexInfo->nTexArea > DECOMPRESSION_BUFFER_SIZE) {
                     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ae);
                     exit(-1);
                 }

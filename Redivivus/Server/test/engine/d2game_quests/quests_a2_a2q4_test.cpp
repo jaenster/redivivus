@@ -352,7 +352,7 @@ TEST_CASE("quests: A2Q4 the npc answers move the quest and open the journal") {
 
     // NpcDeactivate: only Drognan with bAtmaSpokeToJerhyn: journal 2, slot 2 unhooked.
     pQuest->nStateFlagPrev = 1;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A2Q4::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A2Q4::NpcDeactivateCallback;
     D2QuestArgStrc tOther = MakeArg(pGame, 2, tPlayer.pUnit, tPlayer.pUnit);
     A2Q4::NpcDeactivateCallback(pQuest, &tOther);
     CHECK(pQuest->nStateFlagPrev == 1);
@@ -360,7 +360,7 @@ TEST_CASE("quests: A2Q4 the npc answers move the quest and open the journal") {
     A2Q4::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(pBlock->bAtmaSpokeToJerhyn == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     pQuest->nStateFlagPrev = 1;
     A2Q4::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 1);

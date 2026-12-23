@@ -147,8 +147,8 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // 1.14d mac: 00239ea8
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
     pQuestData->pNpcMessages = Quest40::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;

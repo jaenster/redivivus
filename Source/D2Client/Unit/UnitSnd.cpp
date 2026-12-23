@@ -4100,7 +4100,7 @@ void __fastcall MuteOrUnmuteUnitSounds(::UNIT * pUnit, int32_t nMuteDelta) {
       }
     } else if (nUnitType == 2) {
       eUnitClass = sGetSndUnitClassId(pUnit);
-      if (eUnitClass >= 0x23d) {
+      if (eUnitClass >= NUM_OBJECTS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1213);
         exit(-1);
       }

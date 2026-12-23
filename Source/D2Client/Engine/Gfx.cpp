@@ -1608,7 +1608,7 @@ static void __stdcall sPrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt, u
 
     for (int nLayerIndex = 0; nLayerIndex < *pCofHeader; ++nLayerIndex) {
       const int nComponent = lpbCompByte[nLayerIndex];
-      if (nComponent >= 0x10) {
+      if (nComponent >= NUM_COMPONENTS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed7);
         exit(-1);
       }
@@ -1841,7 +1841,7 @@ static int __stdcall AsyncLoadUnitSprites(int32_t nAsyncBlockId, ::UNIT * pUnit,
 
     for (int nLayer = 0; nLayer < pCofHeader[0]; ++nLayer) {
       const int nComponent = lpbCompByte[nLayer];
-      if (nComponent >= 0x10) {
+      if (nComponent >= NUM_COMPONENTS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
         exit(-1);
       }
@@ -2936,7 +2936,7 @@ int32_t __fastcall DrawUnitShadows(::UNIT * pUnit) {
 
     for (uint32_t nLayer = 0; nLayer < pCofHeader[0]; nLayer++) {
       int eComponent = lpbCompByte[nLayer];
-      if (eComponent >= 0x10) {
+      if (eComponent >= NUM_COMPONENTS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x960);
         exit(-1);
       }

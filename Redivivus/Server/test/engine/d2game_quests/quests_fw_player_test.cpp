@@ -282,8 +282,8 @@ TEST_CASE("quests: framework OnPlayerJoinGame later joiner gets event 14 and the
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
     UnhookAll(pGame, 13);
     UnhookAll(pGame, 14);
-    pDen->sStateFunctions.fpQuestStateHandler[13] = SpyHandler;
-    pDen->sStateFunctions.fpQuestStateHandler[14] = SpyHandler;
+    pDen->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = SpyHandler;
+    pDen->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = SpyHandler;
     SpyCalls().clear();
     // Den of Evil below state 4: QuestDataBool is false, no 0x89.
     pDen->bIsNotIntroduction = 1;
@@ -334,8 +334,8 @@ TEST_CASE("quests: framework OnPlayerJoinGame first joiner picks the set, closes
     D2QuestDataStrc * pWarriv = Quest(pGame, QUESTINT_SpokeToWarriv);
     UnhookAll(pGame, 13);
     UnhookAll(pGame, 14);
-    pBurial->sStateFunctions.fpQuestStateHandler[13] = SpyHandler;
-    pBurial->sStateFunctions.fpQuestStateHandler[14] = SpyHandler;
+    pBurial->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = SpyHandler;
+    pBurial->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = SpyHandler;
 
     // A new character (nExperienceFrame 1): bPickedSet set, no close pass, no event 13, then the
     // five act-head sequence filters in order (docs/quests.md, "The sequence chain").
@@ -454,7 +454,7 @@ TEST_CASE("quests: framework Warriv opens Act II once, introduces Act I and repl
     D2QuestDataStrc * pAndy = Quest(pGame, QUESTINT_SistersToTheSlaughter);
     Set(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
     Set(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
-    pAndy->sStateFunctions.fpQuestStateHandler[3] = SpyHandler;
+    pAndy->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = SpyHandler;
     pAndy->bIsNotIntroduction = 1;
     SpyCalls().clear();
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pWarriv, 1, 0);

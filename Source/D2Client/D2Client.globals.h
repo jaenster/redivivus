@@ -275,7 +275,7 @@ extern int ScreenSizeY;
 extern int32_t gpInventoryContextUi;
 extern int gnPanelOffsetX;
 extern int gnPanelOffsetY;
-extern int g_nCurrentInventoryPage;
+extern int sgInventoryMode;
 extern uint32_t gbInvExpansionTabVisible;
 extern uint32_t gpInvItemDescPending;
 } // namespace D2Client::UI::Inv

@@ -97,10 +97,10 @@ TEST_CASE("quests: A4Q3 InitData wires the Hell's Forge slot") {
     CHECK(tQuest.pSequence == A4Q3::SequenceFilter);
     // Printed QUEST_AbleGoToAct4 (23) is consumed as the internal slot 23, Terror's End.
     CHECK((int)tQuest.nSequenceQuestId == (int)QUESTINT_TerrorsEnd);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[4] == A4Q3::ItemPickedUpCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[8] == A4Q3::MonsterKilledCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[9] == A4Q3::DecrementHellforgeWeaponCount);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0xe] == A4Q3::CheckIfGotHammerCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[4] == A4Q3::ItemPickedUpCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[8] == A4Q3::MonsterKilledCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] == A4Q3::DecrementHellforgeWeaponCount);
+    CHECK(tQuest.sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] == A4Q3::CheckIfGotHammerCallback);
     REQUIRE(tQuest.pQuestSpecificData.pA4Q3 != nullptr);
     CHECK(tQuest.pQuestSpecificData.pA4Q3->nHammerStrikeCount == 0);
     CHECK(GossipStrings(&tQuest, 0, kCain) == std::vector<int>{0x2a6});
@@ -213,11 +213,11 @@ TEST_CASE("quests: A4Q3 closing Cain's dialog broadcasts journal 1 or 4 and sync
     CHECK(pQuest->nStateFlagPrev == 0);
     // Accepted without the stone: journal 1, latch cleared, slot 2 unhooked; state 2 without the hammer
     // flag writes Step0x02.
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A4Q3::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A4Q3::NpcDeactivateCallback;
     A4Q3::NpcDeactivateCallback(pQuest, &tClose);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bForgeQuestAccepted == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     CHECK(Has(pRecord, QUEST_HellsForge, QUESTSTATE_Step0x02));
     // With it: journal 4 and Step0x05.
     pBlock->bForgeQuestAccepted = 1;

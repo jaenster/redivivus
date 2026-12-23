@@ -174,7 +174,7 @@ TEST_CASE("quests: A3Q1 Alkor accepts, then the tome hand-in credits Act III pla
     CHECK_FALSE(Holds(tPlayer, kTome));
     CHECK(pBlock->bTomePickedUp == 1);
     CHECK(pBlock->nTomePickerGUID == (int32_t)UnitGetId(tPlayer.pUnit));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q1::StateHandlerPlayTomeHandInSound);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q1::StateHandlerPlayTomeHandInSound);
     CHECK(pBlock->bCanComplete == 0);
     // CompleteQuestStates: the Act III player gets JustCompleted + Completed + RewardAwaits;
     // RewardStatPoints: +5 stat points (docs/quests.md) and RewardAwaits consumed.
@@ -415,10 +415,10 @@ TEST_CASE("quests: A3Q1 sequence filter and InitData") {
     A3Q1::InitData(pQuest);
     CHECK(pQuest->nQuestIdReal == QUEST_LamEsensTome);
     CHECK(pQuest->nSequenceQuestId == QUEST_BladeOfTheOldReligion);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[4] == A3Q1::ItemPickedUpCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[5] == A3Q1::ItemDroppedCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[9] == A3Q1::PlayerDroppedWithQuestItemCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xe] == A3Q1::PlayerJoinedGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[4] == A3Q1::ItemPickedUpCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[5] == A3Q1::ItemDroppedCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] == A3Q1::PlayerDroppedWithQuestItemCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] == A3Q1::PlayerJoinedGameCallback);
     CHECK(pQuest->pStatusFilter == A3Q1::StatusFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q1 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q1->bCanComplete == 1);
@@ -462,8 +462,8 @@ TEST_CASE("quests: A3Q1 the tome object drops the tome once and opens the hand-i
     CHECK(bool(pBlock->bCheckPartyForTome));
     CHECK(pBlock->nTomeObjectMode == 2);
     CHECK(pBlock->nTomeObjectGUID == (int32_t)UnitGetId(tTome.Get()));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0] == A3Q1::NpcActivateCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xb] == A3Q1::ScrollMessageCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0] == A3Q1::NpcActivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0xb] == A3Q1::ScrollMessageCallback);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(pQuest->nStateFlagPrev == 1);
     // A second operate on the opened object (mode 2, not neutral) drops nothing.

@@ -300,7 +300,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestData->nQuestPacketFlags = '\0';
     SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
     pA1Q2Data->bAcceptedQuest = '\0';
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // [The Guardian (Q23)] Quest-state handler slot[3]: main progression driver for the Cain/Ormus dialog
@@ -350,7 +350,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
     if (nNewLevel >= 0x62 && pQuestData->bIsNotIntroduction && !pQuestData->nStateFlag) {
       pQuestData->nStateFlag = 1;
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+      pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
     }
 
     if (nNewLevel == 100) {
@@ -587,7 +587,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     int32_t nDroppedItemGUID;
     DebugPrint(pQuestData->pGame, "killed boss for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x26b);
     SetStateFlag(pQuestData, 6, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x26c);
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
     D2QuestDataA3Q6Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q6;
     if (pQuestData->bIsNotIntroduction) {
       if (pQuestArgs->pPlayer && !D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Completed)) {
@@ -727,7 +727,7 @@ void __fastcall InitFuncHellGatePortal(D2ObjectInitFnArg * pInitArg) {
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction != '\0') {
       pQuestData->nStateFlag = 1;
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+      pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
     }
 
     return true;
@@ -831,12 +831,12 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     ::SGAMEDATA* pGame = pQuestData->pGame;
     pQuestData->pNpcMessages = A3Q6::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nStateFlag = 0;
     pQuestData->nQuestIdReal = QUEST_TheGuardian;

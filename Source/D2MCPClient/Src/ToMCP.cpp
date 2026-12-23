@@ -82,7 +82,7 @@ int32_t __fastcall SendStartUp(int * pnStartupInfo) {
     mcp0x01.MCPChunk2[11] = pnStartupInfo[0x11];
     sStringGetStringLength(mcp0x01.BnetName, (char*)(pnStartupInfo + 0x12), &pStrLen, 0x400);
     uint32_t dwSize = pStrLen + 0x41;
-    if (dwSize >= 0xffff) {
+    if (dwSize >= USHRT_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
       exit(-1);
     }
@@ -102,7 +102,7 @@ void __fastcall SendCharCreate2(char * szCharName, DWORD dwCharClassFlags, WORD 
     mcp0x02.wCharFlags = dwUnused;
     sStringGetStringLength(mcp0x02.szCharName, szCharName, &pStrLen, 0x400);
     uint32_t dwSize = pStrLen + 7;
-    if (dwSize >= 0xffff) {
+    if (dwSize >= USHRT_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e);
       exit(-1);
     }
@@ -118,7 +118,7 @@ void __fastcall SendCharLogon(char * szText) {
     byPacketId[0] = '\a';
     sStringGetStringLength(byPacketId + 1, szText, &pStrLen, 0x400);
     uint32_t dwSize = pStrLen + 1;
-    if (dwSize >= 0xffff) {
+    if (dwSize >= USHRT_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a);
       exit(-1);
     }
@@ -141,7 +141,7 @@ void __fastcall SendCreateGame(mcp0x03data * pMcpData, int16_t nRequestId) {
     pszBufCursor = sStringGetStringLength(pszBufCursor, pMcpData->szGamePassword, &pStrLen, 0x400);
     sStringGetStringLength(pszBufCursor, pMcpData->szGameDescription, &pStrLen, 0x400);
     uint32_t dwSize = pStrLen + 10;
-    if (dwSize >= 0xffff) {
+    if (dwSize >= USHRT_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc1);
       exit(-1);
     }
@@ -161,7 +161,7 @@ void __fastcall SendJoinGame(char * szGameName, char * szGamePassword, uint16_t 
     char* pszBufCursor = sStringGetStringLength(byPacketId.szData, szGameName, &pStrLen, 0x400);
     sStringGetStringLength(pszBufCursor, szGamePassword, &pStrLen, 0x400);
     uint32_t dwSize = pStrLen + 3;
-    if (dwSize >= 0xffff) {
+    if (dwSize >= USHRT_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
       exit(-1);
     }
@@ -204,7 +204,7 @@ void __fastcall SendUnknown1(char * szText, uint16_t wRequestIdArg) {
     byPacketId.wRequestId = wRequestIdArg;
     sStringGetStringLength(byPacketId.szData, szText, &pStrLen, 0x400);
     uint32_t dwSize = pStrLen + 3;
-    if (dwSize >= 0xffff) {
+    if (dwSize >= USHRT_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x148);
       exit(-1);
     }
@@ -221,7 +221,7 @@ void __fastcall SendUnknown2(char * szText, uint16_t wRequestIdArg) {
     byPacketId.wRequestId = wRequestIdArg;
     sStringGetStringLength(byPacketId.szData, szText, &pStrLen, 0x400);
     uint32_t dwSize = pStrLen + 3;
-    if (dwSize >= 0xffff) {
+    if (dwSize >= USHRT_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x169);
       exit(-1);
     }
@@ -258,7 +258,7 @@ void __fastcall SendUnknown3(char * szText1, char * szText2) {
     char* pszBufCursor = sStringGetStringLength(byPacketId + 1, szText1, &pStrLen, 0x400);
     sStringGetStringLength(pszBufCursor, szText2, &pStrLen, 0x400);
     uint32_t dwSize = pStrLen + 1;
-    if (dwSize >= 0xffff) {
+    if (dwSize >= USHRT_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c2);
       exit(-1);
     }
@@ -281,7 +281,7 @@ void __fastcall SendUnknown4(char * szText) {
     __frame0.byPacketId = '\f';
     sStringGetStringLength(__frame0.payloadBuffer, szText, &__frame0.pStrLen, 0x400);
     uint32_t dwSize = __frame0.pStrLen + 1;
-    if (dwSize >= 0xffff) {
+    if (dwSize >= USHRT_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1de);
       exit(-1);
     }
@@ -356,7 +356,7 @@ void __fastcall SendCharRank(char * szText, uint32_t bHardcore, uint32_t nLadder
     sPacket.nLadderRequestMode = nLadderRequestMode;
     sStringGetStringLength(sPacket.szData, szText, &nTextLength, 0x400);
     uint32_t dwSize = nTextLength + 9;
-    if (dwSize >= 0xffff) {
+    if (dwSize >= USHRT_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27b);
       exit(-1);
     }

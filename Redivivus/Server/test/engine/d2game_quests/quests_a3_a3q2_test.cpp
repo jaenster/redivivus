@@ -47,7 +47,7 @@ TEST_CASE("quests: A3Q2 Cain's relic lines write their record steps") {
     CHECK(pQuest->nStateFlag == 2);
     CHECK(Has(pRecord, QUEST_KhalimsWill, QUESTSTATE_Step0x02));
     CHECK(pQuest->pQuestSpecificData.pA3Q2->bQuestCompleted == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q2::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q2::NpcDeactivateCallback);
     // The relic lines: 0x221 -> 3, 0x220 -> 6, 0x222 -> 4, 0x223 -> 5, 0x224 -> 7.
     const struct { uint16_t nMsg; eD2QuestState eStep; } aLines[] = {
         {0x221, QUESTSTATE_Step0x03}, {0x220, QUESTSTATE_Step0x06}, {0x222, QUESTSTATE_Step0x04},
@@ -74,7 +74,7 @@ TEST_CASE("quests: A3Q2 Cain's relic lines write their record steps") {
     tPlayer.Drain();
     A3Q2::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     // PlayerNotifyKhalimsWill sent the unfinished player the 0x5D of internal 16.
     CHECK(HasQuestState(tPlayer.Drain(), QUESTINT_KhalimsWill));
     // A finished player is not notified.
@@ -152,9 +152,9 @@ TEST_CASE("quests: A3Q2 level change, sequence filter, rejoin and InitData") {
     CHECK(pQuest->nQuestIdReal == QUEST_KhalimsWill);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pQuest->nSequenceQuestId == QUEST_AbleGoToAct3);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[4] == A3Q2::ItemPickedUpCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == A3Q2::ChangedLevelCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[10] == A3Q2::PlayerLeavesGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[4] == A3Q2::ItemPickedUpCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == A3Q2::ChangedLevelCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[10] == A3Q2::PlayerLeavesGameCallback);
     CHECK(pQuest->pStatusFilter == A3Q2::StatusFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q2 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q2->nSewerStairsUpdateMode == 0);

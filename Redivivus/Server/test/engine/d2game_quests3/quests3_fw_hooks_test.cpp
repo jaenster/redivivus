@@ -114,7 +114,7 @@ TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion kill
     QuestScope tScope(pGame);
     SpawnScope tSpawn(pGame);
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
-    pDen->sStateFunctions.fpQuestStateHandler[8] = SpyHandler;
+    pDen->sStateFunctions.pCallback[8] = SpyHandler;
     pDen->bIsActive = 1;
     UNIT * pVictim = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
     UNIT * pMinion = MonsterBeside(tPlayer, MonsterUnitSkeleton1, -3, -3);
@@ -302,7 +302,7 @@ TEST_CASE("quests: QUESTS the Golden Bird drop arms on an Act III kill and the c
     Q::CheckGoldenBirdDrop(pGame, pMonster);
     // CheckGoldenBirdDropConditions: attach, handler 8, arm tracking, record the unit
     CHECK(OnEventList(pMonster, pBird));
-    CHECK(pBird->sStateFunctions.fpQuestStateHandler[8] == D2Game::Quests::QUESTS::A3Q4::MonsterKilledCallback);
+    CHECK(pBird->sStateFunctions.pCallback[8] == D2Game::Quests::QUESTS::A3Q4::MonsterKilledCallback);
     CHECK(pData->bCanDropBird == 0);
     CHECK(pData->bBossKillTracking == true);
     CHECK(pData->nBirdKillerGUID == (int32_t)UnitGetId(pMonster));

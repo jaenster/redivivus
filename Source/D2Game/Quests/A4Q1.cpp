@@ -173,7 +173,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             }
 
             eQuest = pQuestData->nQuestIdReal;
-            pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+            pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
             /* SetQuestRecordState(quest, JustCompleted=0xd) — turn-in: broadcast "just
                          finished now" so the completion fanfare/UI fires self game */ SetQuestRecordState(pQuestArgs->pGame, eQuest, QUESTSTATE_JustCompleted);
           }
@@ -447,9 +447,9 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     ::SGAMEDATA* pPlayerData;
     D2QuestDataA4Q1Strc* pA4Q1Data = pQuestData->pQuestSpecificData.pA4Q1;
     DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0x1ff);
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
     SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0x201);
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[8] = (QUESTCALLBACKFN)0x0;
     pA4Q1Data->pIzualUnit = pQuestArgs->pTarget;
     if (pQuestData->bIsNotIntroduction != '\0') {
       D2BitBufferStrc* pBitBuffer;
@@ -531,7 +531,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestData->nQuestPacketFlags = '\0';
     SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
     pA2Q1Data->bTalkedToTyrael = 0;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // Q26_Callback_13 — load/init-from-record handler (handler[0xd], reconstructs in-memory stateflag from saved QuestRecord on game load). If quest not Completed/FinishedInPreviousGame: Step0x04 -> stateflag 3 + bJerhynAiActive (prev 2); Step0x03 -> stateflag 3 (prev 1); Step0x02 -> stateflag 2 (prev 1). Restores Fallen Angel progress when a game (re)starts.
@@ -586,13 +586,13 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlag = 1;
     ::SGAMEDATA* pGame = pQuestData->pGame;
     pQuestData->pNpcMessages = A4Q1::aNpcGossipData;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
     pQuestData->nQuestIdReal = QUEST_TheFallenAngel;
     pQuestData->nInitNo = 4;
     pQuestData->pStatusFilter = 0;

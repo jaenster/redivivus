@@ -134,13 +134,13 @@ TEST_CASE("quests: A2Q7 guard 4 gossip records the greeting and arms its one-sho
     ClearGameFlag(pGame, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
 
     // Messages of another npc are ignored; 0x3b sets JustCompleted and hooks slot 2.
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = nullptr;
+    pQuest->sStateFunctions.pCallback[2] = nullptr;
     Message(A2Q7::ScrollMessageCallback, pQuest, tPlayer, kGuard5, 0x3b);
     CHECK_FALSE(Has(pRecord, QUEST_Act2Guard4Gossip, QUESTSTATE_JustCompleted));
     Message(A2Q7::ScrollMessageCallback, pQuest, tPlayer, kGuard4, 0x3b);
     CHECK(Has(pRecord, QUEST_Act2Guard4Gossip, QUESTSTATE_JustCompleted));
     CHECK_FALSE(Has(pRecord, QUEST_Act2Guard4Gossip, QUESTSTATE_Completed));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A2Q7::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A2Q7::NpcDeactivateCallback);
     // JustCompleted greeted: no "!" until Radament is done, then rows 2..4.
     CHECK_FALSE(A2Q7::ActiveFilter(pQuest, kGuard4, tPlayer.pUnit, pRecord, nullptr));
     CHECK(IsOneOfRows(Gossip(A2Q7::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()), pQuest, {2, 3, 4}, kGuard4));
@@ -170,7 +170,7 @@ TEST_CASE("quests: A2Q7 guard 4 gossip records the greeting and arms its one-sho
     D2QuestArgStrc tDeact = MakeArg(pGame, 2, tPlayer.pUnit, tGuard.Get());
     A2Q7::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->pQuestSpecificData.pA2Q7->bGossipAwaits == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     // Event 8 is an empty stub.
     D2QuestArgStrc tKill = MakeArg(pGame, 8, tPlayer.pUnit, tGuard.Get());
     A2Q7::MonsterKilledCallback(pQuest, &tKill);

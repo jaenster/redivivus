@@ -113,10 +113,10 @@ TEST_CASE("quests: A3Q0 InitData installs the three handlers and both filters") 
     D2QuestDataA3Q0Strc * pKeep = pQuest->pQuestSpecificData.pA3Q0;
     A3Q0::InitData(pQuest);
     // a3q0.cpp InitData: slots 0, 0xb, 0xd; record 16; active; a fresh zeroed block.
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0] == A3Q0::NpcActivateCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xb] == A3Q0::ScrollMessageCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xd] == A3Q0::PlayerStartedGameCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[0] == A3Q0::NpcActivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0xb] == A3Q0::ScrollMessageCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] == A3Q0::PlayerStartedGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == nullptr);
     CHECK(pQuest->nQuestIdReal == QUEST_SpokeToHratli);
     CHECK(pQuest->bIsActive == 1);
     CHECK(pQuest->pStatusFilter == A3Q0::StatusFilter);
@@ -205,8 +205,8 @@ TEST_CASE("quests: A3Q0 Quest39 InitData wires the intro slot to record 42") {
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_SimpleQuest3);
     REQUIRE(pQuest != nullptr);
     Quest39::InitData(pQuest);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0] == Quest39::NpcActivateCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xb] == Quest39::ScrollMessageCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0] == Quest39::NpcActivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0xb] == Quest39::ScrollMessageCallback);
     CHECK(pQuest->nQuestIdReal == QUEST_ActIntroduced);
     CHECK(pQuest->pQuestSpecificData.pA1Q1 == nullptr);
     CHECK(pQuest->pActiveFilter == Quest39::ActiveFilter);

@@ -264,7 +264,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     ::SGAMEDATA* pGame;
     int t2_c2 = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     if (pQuestData->bIsNotIntroduction == '\0') {
-      pQuestData->sStateFunctions.fpQuestStateHandler[3] = (QUESTCALLBACKFN)0x0;
+      pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = (QUESTCALLBACKFN)0x0;
       return;
     }
 
@@ -293,7 +293,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
     SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0x189);
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SyncQuestProgress);
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = (QUESTCALLBACKFN)0x0;
     return;
 }
 
@@ -676,16 +676,16 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[9] = PlayerDroppedWithQuestItemCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[4] = ItemPickedUpCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[6] = CallbackUnknown1;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] = PlayerDroppedWithQuestItemCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = PlayerJoinedGameCallback;
+    pQuestData->sStateFunctions.pCallback[4] = ItemPickedUpCallback;
+    pQuestData->sStateFunctions.pCallback[6] = CallbackUnknown1;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->pNpcMessages = A1Q3::aNpcGossipData;
     pQuestData->bIsActive = '\x01';

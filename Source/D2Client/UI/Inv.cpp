@@ -172,7 +172,7 @@ static BOOL gbInvItemUnderCursorExists = 0; D2_STATIC_GUARD(gbInvItemUnderCursor
 static uint32_t gbInvBodySlotUnderCursorExists = 0; D2_STATIC_GUARD(gbInvBodySlotUnderCursorExists, "gbInvBodySlotUnderCursorExists");
 static BOOL DrawShopRelated = 0; D2_STATIC_GUARD(DrawShopRelated, "DrawShopRelated");
 namespace D2Client::UI::Inv {
-int g_nCurrentInventoryPage = 0; D2_GLOBAL_GUARD(g_nCurrentInventoryPage, "D2Client::UI::Inv::g_nCurrentInventoryPage");
+int sgInventoryMode = 0; D2_GLOBAL_GUARD(sgInventoryMode, "D2Client::UI::Inv::sgInventoryMode");
 static ::UNIT * pItemToDescribe = 0; D2_STATIC_GUARD(pItemToDescribe, "pItemToDescribe");
 } // namespace D2Client::UI::Inv
 static ::UNIT * gpInvHoveredItem = 0; D2_STATIC_GUARD(gpInvHoveredItem, "gpInvHoveredItem");
@@ -308,7 +308,7 @@ void __stdcall InitializeiInventoryPages() {
     D2Common::DATATBLS::TokTbls::GetGridDimensions(0xb, nScreenMode, &pTrophyCasePageGridCoordinates);
     bInventoryScreenCoordinatesInitialized = 1;
     init_npc_coords:
-    if (!gbInvNpcScreenCoordsInitialized && g_nCurrentInventoryPage) {
+    if (!gbInvNpcScreenCoordsInitialized && sgInventoryMode) {
       bIsExpansion = npcmenu::GetInteractedUnitGuid(&nInteractedNpcGUID);
       if (bIsExpansion) {
         pNpc = UNIT::CUnit::UnitGetFromId(nInteractedNpcGUID, UNIT_MONSTER);
@@ -448,13 +448,13 @@ static void __stdcall sDrawGridPlacementHighlight(D2InventoryStrc * pInventory, 
     if (gpInventoryContextUi < 0 || gaInventorySelectState < 0) {
       return;
     }
-    if (g_nCurrentInventoryPage == 1 && Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
+    if (sgInventoryMode == 1 && Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
       return;
     }
     if (Cursor::GetMouseY() >= ScreenSizeY - 0x27) {
       return;
     }
-    if (g_nCurrentInventoryPage == 0x13 && Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
+    if (sgInventoryMode == 0x13 && Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
       return;
     }
     if (Cursor::GetMouseY() >= ScreenSizeY - 0x27) {
@@ -481,7 +481,7 @@ static void __stdcall sDrawGridPlacementHighlight(D2InventoryStrc * pInventory, 
 }
 
 BOOL __stdcall IsPlayerInventoryMode() {
-    if (g_nCurrentInventoryPage && g_nCurrentInventoryPage != 1 && g_nCurrentInventoryPage != 3 && g_nCurrentInventoryPage != 2 && g_nCurrentInventoryPage != 4) {
+    if (sgInventoryMode && sgInventoryMode != 1 && sgInventoryMode != 3 && sgInventoryMode != 2 && sgInventoryMode != 4) {
       return 0;
     }
 
@@ -1137,7 +1137,7 @@ void __stdcall DrawInventoryContent(::UNIT * pUnit) {
 
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
-    switch (g_nCurrentInventoryPage) {
+    switch (sgInventoryMode) {
       case 0xb:
         if (CurrentInventoryPage == INVPAGE_TRADEGRID1) {
           return;
@@ -1177,7 +1177,7 @@ void __stdcall DrawInventoryContent(::UNIT * pUnit) {
 // 1.14d mac: 000b4f8a
 static uint32_t __fastcall ItemCanTheseBeSocketed(::UNIT * pUnit, ::UNIT * pTargetItem) {
     D2InventoryStrc* pInventory;
-    if (pUnit && pTargetItem && g_nCurrentInventoryPage != 10 && g_nCurrentInventoryPage != 0xb
+    if (pUnit && pTargetItem && sgInventoryMode != 10 && sgInventoryMode != 0xb
         && D2Common::ITEMS::Items::IsSocketable(pUnit)
         && D2Common::ITEMS::Items::CheckItemFlag(pTargetItem, ITEM_FLAG_SOCKETED, 0x5cc, ".\\UI\\inv.cpp")
         && D2Common::ITEMS::Items::GetItemsTxtHasInv(pTargetItem)
@@ -1196,7 +1196,7 @@ static uint32_t __fastcall ItemCanTheseBeSocketed(::UNIT * pUnit, ::UNIT * pTarg
 }
 
 static void sDrawBodySlotCursorHighlight(D2InventoryStrc * pInventory) {
-    if (g_nCurrentInventoryPage == 1 && Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
+    if (sgInventoryMode == 1 && Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
       return;
     }
     if (Cursor::GetMouseY() >= ScreenSizeY - 0x27) {
@@ -2681,7 +2681,7 @@ int32_t __stdcall GetGoldButtonY() {
 
 // Returns whether the inventory is in an interactive (shop/stash/trade) mode. Thirty-three bytes that touch EAX only - a global load, a jump table and a return - so it preserves ECX. Declaring it __stdcall made the decompiler treat ECX as killed by the call, and ClickItemLeft carries a SETZ result in ECX across exactly this call. The lost register became an unassigned local, the pick-up branch was never taken, and clicking an inventory item stopped lifting it.
 BOOL __fastcall IsInteractiveMode() {
-    switch (g_nCurrentInventoryPage) {
+    switch (sgInventoryMode) {
       case 0:
 
       case 1:
@@ -2708,7 +2708,7 @@ BOOL __fastcall IsInteractiveMode() {
 }
 
 BOOL __stdcall IsInteractiveModeEx() {
-    switch (g_nCurrentInventoryPage) {
+    switch (sgInventoryMode) {
       case 0:
 
       case 1:
@@ -2811,7 +2811,7 @@ int __stdcall CheckActionThrottle() {
 }
 
 int Unknown1() {
-    return (uint32_t)(g_nCurrentInventoryPage != 0xb);
+    return (uint32_t)(sgInventoryMode != 0xb);
 }
 
 } // namespace D2Client::UI::Inv
@@ -2819,7 +2819,7 @@ int Unknown1() {
 namespace D2Client::UI::ui {
 
 int __stdcall InvIsCurrentInventoryPage1Or2() {
-    if (Inv::g_nCurrentInventoryPage != 1 && Inv::g_nCurrentInventoryPage != 2) {
+    if (Inv::sgInventoryMode != 1 && Inv::sgInventoryMode != 2) {
       return 0;
     }
 
@@ -2879,7 +2879,7 @@ static void __stdcall sHandleHighResDropClick(int32_t nMouseY, D2UIMouseMsgStrc 
     }
 
     eBorderType = Path::DrawGetTypeOfBorder();
-    if (!(eBorderType != 3 || g_nCurrentInventoryPage || nMouseX >= ui::ScreenSizeX / 2)) {
+    if (!(eBorderType != 3 || sgInventoryMode || nMouseX >= ui::ScreenSizeX / 2)) {
       return;
     }
 
@@ -2906,7 +2906,7 @@ void __stdcall HandleInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
 
       D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
     }
-    if (gnInvInventoryGold && !g_nCurrentInventoryPage) {
+    if (gnInvInventoryGold && !sgInventoryMode) {
       gnInvInventoryGold = 0;
       nResult = sIsMouseOverGoldButton(nX, nY);
       if (nResult && !gbInvGoldDialogOpen) {
@@ -3034,7 +3034,7 @@ static void __stdcall sUpdateBodySlotUnderCursor(int32_t nBodyLoc, ::UNIT * pUni
         pItem = pOtherHandItem;
       }
 
-      if (pOtherHandItem && !pItem && g_nCurrentInventoryPage == 4) {
+      if (pOtherHandItem && !pItem && sgInventoryMode == 4) {
         pItem = pOtherHandItem;
       }
     }
@@ -3101,7 +3101,7 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    if (g_nCurrentInventoryPage == 0xb) {
+    if (sgInventoryMode == 0xb) {
       const uint8_t nOldPage = CurrentInventoryPage;
       if (sIsInTradepage1ScreenRange(nX, nY)) {
         CurrentInventoryPage = 1;
@@ -3126,7 +3126,7 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    if (g_nCurrentInventoryPage == 0xc) {
+    if (sgInventoryMode == 0xc) {
       const uint8_t nOldPage = CurrentInventoryPage;
       if (sIsInBankPageScreenRange(nX, nY)) {
         CurrentInventoryPage = 4;
@@ -3148,7 +3148,7 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    if (g_nCurrentInventoryPage == 0xe) {
+    if (sgInventoryMode == 0xe) {
       const uint8_t nOldPage = CurrentInventoryPage;
       if (sIsInTransmogrifyScreenRange(nX, nY)) {
         CurrentInventoryPage = 3;
@@ -3346,7 +3346,7 @@ void __stdcall SetShopPageFromNpc(uint8_t byPage) {
 
 // 1.14d mac: 000b61d5
 void __stdcall ResetInventoryState() {
-    g_nCurrentInventoryPage = 0;
+    sgInventoryMode = 0;
     CurrentInventoryPage = 0;
     gnInvInventoryGold = 0;
     gnInvMouseX = 0;
@@ -3367,7 +3367,7 @@ void __stdcall SetRefreshFlag() {
 // 1.14d mac: 000b665a
 void __stdcall SetMercInventoryMode() {
     CurrentInventoryPage = 0;
-    g_nCurrentInventoryPage = 0x13;
+    sgInventoryMode = 0x13;
 }
 
 // 1.14d mac: 000b6a8c
@@ -3381,7 +3381,7 @@ static inline void __stdcall sHandleShopAction(DWORD dwMouseY, ::UNIT * pTarget,
       return;
     }
     if (!bSkipConfirm) {
-      g_nCurrentInventoryPage = 5;
+      sgInventoryMode = BUYSELL_VERIFY;
     }
 
     Cursor::ItemSetItemOnHand(nullptr);
@@ -3393,7 +3393,7 @@ int __stdcall EnterShopMode() {
     gaNpcShopButtons[1].nDrawCallback = 0;
     gaNpcShopButtons[2].nDrawCallback = 0;
     gaNpcShopButtons[3].nDrawCallback = 0;
-    g_nCurrentInventoryPage = 1;
+    sgInventoryMode = 1;
     // codegen-chosen: the inventory held in its own local
     D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
     Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
@@ -3402,7 +3402,7 @@ int __stdcall EnterShopMode() {
 
 // 1.14d mac: 000b6afc
 BOOL __stdcall CanReturnToShop() {
-    if (g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2 || g_nCurrentInventoryPage == 4 || g_nCurrentInventoryPage == 3) {
+    if (sgInventoryMode == 1 || sgInventoryMode == 2 || sgInventoryMode == 4 || sgInventoryMode == 3) {
       ::UNIT* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
       pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);
       if (pCursorItem_lcl) {
@@ -3422,7 +3422,7 @@ BOOL __stdcall CanReturnToShop() {
 
 // 1.14d mac: 000b6676
 void __stdcall ReturnToShopFromRepair() {
-    if (g_nCurrentInventoryPage != 5) {
+    if (sgInventoryMode != BUYSELL_VERIFY) {
       return;
     }
 
@@ -3431,21 +3431,21 @@ void __stdcall ReturnToShopFromRepair() {
 
 // 1.14d mac: 000b6693
 void __stdcall SetRepairMode() {
-    if (g_nCurrentInventoryPage != 5) {
+    if (sgInventoryMode != BUYSELL_VERIFY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ea1);
       exit(-1);
     }
 
-    g_nCurrentInventoryPage = 6;
+    sgInventoryMode = BUYSELL_WAITING_FOR_RESULTS;
 }
 
 // 1.14d mac: 000b66db
 BOOL __stdcall TrySetRepairMode() {
-    if (g_nCurrentInventoryPage == 6) {
+    if (sgInventoryMode == BUYSELL_WAITING_FOR_RESULTS) {
       return 0;
     }
 
-    g_nCurrentInventoryPage = 6;
+    sgInventoryMode = BUYSELL_WAITING_FOR_RESULTS;
     return 1;
 }
 
@@ -3464,12 +3464,12 @@ void __stdcall SelectDefaultNpcButton() {
 
 // 1.14d mac: 000b6744
 void __stdcall SetIdentifyMode() {
-    g_nCurrentInventoryPage = 7;
+    sgInventoryMode = BUYSELL_DISPLAYING_RESULTS;
 }
 
 // 1.14d mac: 000b6759
 void __stdcall ExitIdentifyMode() {
-    if (g_nCurrentInventoryPage != 7) {
+    if (sgInventoryMode != BUYSELL_DISPLAYING_RESULTS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ed3);
       exit(-1);
     }
@@ -3721,7 +3721,7 @@ void __stdcall DrawInventoryDrawShop() {
       gaNpcShopButtons[1].nDrawCallback = 0;
       gaNpcShopButtons[2].nDrawCallback = 0;
       gaNpcShopButtons[3].nDrawCallback = 0;
-      g_nCurrentInventoryPage = 1;
+      sgInventoryMode = 1;
       D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
       Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
       DrawShopRelated = 0;
@@ -3826,7 +3826,7 @@ void __stdcall DrawNpcButtonTooltip() {
 }
 
 int IsShopPage() {
-    if (g_nCurrentInventoryPage != 1 && g_nCurrentInventoryPage != 2 && g_nCurrentInventoryPage != 3 && g_nCurrentInventoryPage != 4 && g_nCurrentInventoryPage != 9) {
+    if (sgInventoryMode != 1 && sgInventoryMode != 2 && sgInventoryMode != 3 && sgInventoryMode != 4 && sgInventoryMode != 9) {
       return 0;
     }
 
@@ -3835,7 +3835,7 @@ int IsShopPage() {
 
 // 1.14d mac: 000b6b5a
 void __stdcall HandleShopEscapeKey(D2UIMouseMsgStrc * pMsg) {
-    if (!(g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2 || g_nCurrentInventoryPage == 3 || g_nCurrentInventoryPage == 4 || g_nCurrentInventoryPage == 9)) {
+    if (!(sgInventoryMode == 1 || sgInventoryMode == 2 || sgInventoryMode == 3 || sgInventoryMode == 4 || sgInventoryMode == 9)) {
       return;
     }
 
@@ -3872,7 +3872,7 @@ void __stdcall HandleShopMouseMove(D2UIMouseMsgStrc * pMsg) {
     D2InventoryStrc* pInventory;
     int32_t nMsg;
     D2UIMouseMsgStrc* pUnderMouse = pMsg;
-    if (!(!g_nCurrentInventoryPage || g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 3 || g_nCurrentInventoryPage == 2 || g_nCurrentInventoryPage == 4)) {
+    if (!(!sgInventoryMode || sgInventoryMode == 1 || sgInventoryMode == 3 || sgInventoryMode == 2 || sgInventoryMode == 4)) {
       return;
     }
 
@@ -3884,7 +3884,7 @@ void __stdcall HandleShopMouseMove(D2UIMouseMsgStrc * pMsg) {
     if (!(!pUnit || nMouseX < pNpcInventoryScreenCoordinates.nLeft || nMouseX > pNpcInventoryScreenCoordinates.nRight || nMouseY < pNpcInventoryScreenCoordinates.nTop || nMouseY > pNpcInventoryScreenCoordinates.nBottom)) {
       return;
     }
-    if (g_nCurrentInventoryPage) {
+    if (sgInventoryMode) {
       BOOL bHasGuid;
       bHasGuid = npcmenu::GetInteractedUnitGuid((int*)&nMsg);
       if (bHasGuid) {
@@ -3946,8 +3946,8 @@ void __stdcall HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
               return;
             }
 
-            g_nCurrentInventoryPage = pButton->nActionType;
-            if (TypeOfShopMaybe >= 5) {
+            sgInventoryMode = pButton->nActionType;
+            if (TypeOfShopMaybe >= MAX_INV_PAGES) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x22e0);
               exit(-1);
             }
@@ -4036,7 +4036,7 @@ void __stdcall HandleShopEnterKey(D2UIMouseMsgStrc * pMsg) {
 }
 
 void __stdcall HandleShopRightClick(D2UIMouseMsgStrc * pMsg) {
-    if ((g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2 || g_nCurrentInventoryPage == 3 || g_nCurrentInventoryPage == 4 || g_nCurrentInventoryPage == 9) && !(pMsg->uLParam.nLParam & 0x40000000U)) {
+    if ((sgInventoryMode == 1 || sgInventoryMode == 2 || sgInventoryMode == 3 || sgInventoryMode == 4 || sgInventoryMode == 9) && !(pMsg->uLParam.nLParam & 0x40000000U)) {
       ui::ToggleBeltRows();
     }
 
@@ -4058,7 +4058,7 @@ void __stdcall HandleShopReturnAction() {
       // codegen-chosen: the icon read through volatile so the page store waits for it
       const int nActionType = gaNpcShopButtons[gnInvShopButton].nActionType;
       const int nIconId = *(volatile int32_t*)&gaNpcShopButtons[gnInvShopButton].nIconId;
-      g_nCurrentInventoryPage = nActionType;
+      sgInventoryMode = nActionType;
       Cursor::UISetCursorToSpecialIcon(nIconId, 0);
     }
 
@@ -4208,14 +4208,14 @@ void __fastcall InitTradeMode(int32_t nTradeMode) {
     if (nTradeMode) {
       char szPathBuf[260];
       gdwInvLastActionTickCount = 0;
-      g_nCurrentInventoryPage = 0xb;
+      sgInventoryMode = 0xb;
       Path::TypeOfUiOverlayOverWorld(3);
       if (!gpInvShopTabImage) {
         Storm::Source::SSTR::SStrPrintf(szPathBuf, sizeof(szPathBuf), "%s\\ui\\panel\\trade", "DATA\\GLOBAL");
         gpInvShopTabImage = Core::Archive::ImageLoadDC6Ex(szPathBuf, 0);
       }
     } else {
-      g_nCurrentInventoryPage = 10;
+      sgInventoryMode = 10;
       Path::TypeOfUiOverlayOverWorld(0);
     }
 
@@ -4246,7 +4246,7 @@ static BOOL sIsMouseOverCancelTradeBtn(int32_t nMouseY, int32_t nMouseX) {
 
 // 1.14d mac: 000b7f42
 void __stdcall HandleTradeMouseMove(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xb) {
+    if (sgInventoryMode != 0xb) {
       return;
     }
 
@@ -4264,7 +4264,7 @@ void __stdcall HandleTradeMouseMove(D2UIMouseMsgStrc * pMsg) {
 // Handles left-click in trade window. Sets/clears gbInventoryDragInProgress based on cursor state. Picks up item from trade grid or places item, sends trade update packet to partner.
 // 1.14d mac: 000b83b9
 void __stdcall HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xb) {
+    if (sgInventoryMode != 0xb) {
       gShopTradeUIState = 0;
       return;
     }
@@ -4376,7 +4376,7 @@ void __stdcall HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 void __stdcall HandleTradeRightClick(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xb) {
+    if (sgInventoryMode != 0xb) {
       return;
     }
 
@@ -4387,7 +4387,7 @@ void __stdcall HandleTradeRightClick(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000b85ee
 void __stdcall HandleTradeEscapeKey(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xb) {
+    if (sgInventoryMode != 0xb) {
       return;
     }
 
@@ -4416,7 +4416,7 @@ void __fastcall PlayTradeStatusSound(int32_t bLocalAcceptState, int32_t bPartner
 
 // 1.14d mac: 000b86e5
 BOOL __stdcall IsShopBuySellMode() {
-    if (g_nCurrentInventoryPage != 1 && g_nCurrentInventoryPage != 2 && g_nCurrentInventoryPage != 3) {
+    if (sgInventoryMode != 1 && sgInventoryMode != 2 && sgInventoryMode != 3) {
       return 0;
     }
 
@@ -4425,7 +4425,7 @@ BOOL __stdcall IsShopBuySellMode() {
 
 // 1.14d mac: 000b86ff
 uint32_t __stdcall IsRepairMode() {
-    return (uint32_t)(g_nCurrentInventoryPage == 4);
+    return (uint32_t)(sgInventoryMode == 4);
 }
 
 // 1.14d mac: 000b871a
@@ -4435,18 +4435,18 @@ BOOL __stdcall GetGambleFlag() {
 
 void __stdcall StashOpened() {
     gbInvGoldDialogOpen = 0;
-    if (g_nCurrentInventoryPage != 0xd) {
+    if (sgInventoryMode != 0xd) {
       return;
     }
 
-    g_nCurrentInventoryPage = 0xc;
+    sgInventoryMode = 0xc;
 }
 
 // 1.14d mac: 000b8754
 void __fastcall StashOpenedWithGold(int nTransactionType) {
     gbInvGoldDialogOpen = 1;
-    if (g_nCurrentInventoryPage == 0xd) {
-      g_nCurrentInventoryPage = 0xc;
+    if (sgInventoryMode == 0xd) {
+      sgInventoryMode = 0xc;
     }
 
     ui::SetUIFlag(UI_CHATBOX, UI_RESET, 0);
@@ -4527,7 +4527,7 @@ void CloseStash3() {
 
 // 1.14d mac: 000b8814
 void __stdcall HandleStashMouseMove(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xc && g_nCurrentInventoryPage != 0xd) {
+    if (sgInventoryMode != 0xc && sgInventoryMode != 0xd) {
       return;
     }
 
@@ -4551,7 +4551,7 @@ void __stdcall HandleStashMouseMove(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000b8cce
 void __stdcall HandleStashLeftClick(D2UIMouseMsgStrc * pMsg) {
     BOOL nHitTest;
-    if (g_nCurrentInventoryPage != 0xc && g_nCurrentInventoryPage != 0xd) {
+    if (sgInventoryMode != 0xc && sgInventoryMode != 0xd) {
       gShopTradeUIState = 0;
       return;
     }
@@ -4661,7 +4661,7 @@ void __stdcall PanelKey(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000b8f24
 void __stdcall HandleStashEscapeKey(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xc) {
+    if (sgInventoryMode != 0xc) {
       return;
     }
 
@@ -4729,7 +4729,7 @@ void __stdcall CloseStash2() {
 
     gnInvCubeCloseClickState = 0;
     UNIT::CUnit::IterateItemsWithCallback((fnUnitIterCallback)SetStashNpcGuid);
-    g_nCurrentInventoryPage = 0xc;
+    sgInventoryMode = 0xc;
     GAME::Game::UIResetInputState();
     gnInvInventoryGold = 0;
     gnInvStashGold = 0;
@@ -4759,8 +4759,8 @@ void __stdcall LoadStashImages() {
 
 // 1.14d mac: 000b923e
 void __stdcall FreeStashImages() {
-    if (g_nCurrentInventoryPage == 0xc || g_nCurrentInventoryPage == 0xd) {
-      g_nCurrentInventoryPage = 0;
+    if (sgInventoryMode == 0xc || sgInventoryMode == 0xd) {
+      sgInventoryMode = 0;
       ui::SetUIFlag(UI_STASH, UI_RESET, 0);
       GAME::Msg::D2GSSendShortShortShort(0x4f, 0x12, 0, 0);
     }
@@ -4778,8 +4778,8 @@ void __stdcall FreeStashImages() {
 
 // 1.14d mac: 000b92e1
 void __stdcall CloseStash() {
-    if (g_nCurrentInventoryPage == 0xc || g_nCurrentInventoryPage == 0xd) {
-      g_nCurrentInventoryPage = 0;
+    if (sgInventoryMode == 0xc || sgInventoryMode == 0xd) {
+      sgInventoryMode = 0;
       ui::SetUIFlag(UI_STASH, UI_RESET, 0);
     }
     if (gpInvStashImage1) {
@@ -4843,7 +4843,7 @@ static inline BOOL INV_IsPointInBox(int nX, int nY, int nLeft, int nRight, int n
 
 // 1.14d mac: 000b9360
 void __stdcall HandleCubeMouseMove(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xe) {
+    if (sgInventoryMode != 0xe) {
       return;
     }
 
@@ -4864,7 +4864,7 @@ void __stdcall HandleCubeMouseMove(D2UIMouseMsgStrc * pMsg) {
 // Handles left-click in cube window. Sets/clears gbInventoryDragInProgress based on cursor state. Picks up item from cube grid or places item, validates cube placement rules.
 // 1.14d mac: 000b974f
 void __stdcall HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xe) {
+    if (sgInventoryMode != 0xe) {
       gShopTradeUIState = 0;
       return;
     }
@@ -4955,7 +4955,7 @@ void __stdcall HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 void __stdcall HandleCubeRightClick(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xe) {
+    if (sgInventoryMode != 0xe) {
       return;
     }
 
@@ -4966,7 +4966,7 @@ void __stdcall HandleCubeRightClick(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000b9a4d
 void __stdcall HandleCubeEscapeKey(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xe) {
+    if (sgInventoryMode != 0xe) {
       return;
     }
 
@@ -4998,7 +4998,7 @@ void __stdcall HandleCubeEscapeKey(D2UIMouseMsgStrc * pMsg) {
 // Calls SetUIFlag(UI_CUBE, UI_SET, 0) - and
 // SetUIFlag @00455f20 writes 1 into GFX_bShowUIFlag[eUI] for UI_SET, returning 1/0 for
 // accepted/rejected, not the previous state. On acceptance it initialises the cube page:
-// g_nCurrentInventoryPage = 0xE, gnInvCubeTransmuteClickState = 0, UIResetInputState(),
+// sgInventoryMode = 0xE, gnInvCubeTransmuteClickState = 0, UIResetInputState(),
 // and clears gbInvCubePageOpen/gbInvCubeTransmuteClicked/gbInvCubeWithdrawClicked.
 // Sole caller is SCmdTradeRequest, subcommand 0x15.
 // 0048a050 (CloseCube) is the close - SetUIFlag(UI_CUBE, UI_RESET, 0), plus the client-to-server
@@ -5011,7 +5011,7 @@ void __stdcall OpenCube() {
     }
 
     gnInvCubeTransmuteClickState = 0;
-    g_nCurrentInventoryPage = 0xe;
+    sgInventoryMode = 0xe;
     GAME::Game::UIResetInputState();
     gnInvInventoryGold = 0;
     gbInvCubePageOpen = 0;
@@ -5034,8 +5034,8 @@ void __stdcall LoadCubeImages() {
 
 // 1.14d mac: 000b9bfb
 void __stdcall FreeCubeImages() {
-    if (g_nCurrentInventoryPage == 0xe) {
-      g_nCurrentInventoryPage = 0;
+    if (sgInventoryMode == 0xe) {
+      sgInventoryMode = 0;
       CloseCube();
     }
     if (!gpInvCubeBgImage) {
@@ -5106,7 +5106,7 @@ void __stdcall FreeItemGfxCache() {
 // 1.14d mac: 000b9dbc
 void HandleGambleMessage() {
     D2SCmdSystemMsgStrc byMsgType;
-    g_nCurrentInventoryPage = 1;
+    sgInventoryMode = 1;
     ::UNIT* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
     pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);
     Cursor::ItemSetItemOnHand(pCursorItem_lcl);
@@ -5136,7 +5136,7 @@ namespace D2Client::UI::Inv {
 // 1.14d mac: 000b9e2e
 void __stdcall ResetShopState() {
     gShopTradeUIState = 0;
-    g_nCurrentInventoryPage = 0;
+    sgInventoryMode = 0;
     gnInvMouseX = 0;
     gnInvMouseY = 0;
     ::UNIT* pPlayerOrCursorItem = UNIT::Player::GetPlayerUnitUI();
@@ -6472,7 +6472,7 @@ static void __stdcall sFormatItemTooltipWithCost(uint16_t * wszSrc, uint16_t * w
     }
     uint16_t* pwSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     D2Lang::Unicode::UNISYS::strcpy(wszDest, wszSrc);
-    if (g_nCurrentInventoryPage == 4) {
+    if (sgInventoryMode == 4) {
       bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_ETHEREAL, 0xccc, ".\\UI\\inv.cpp");
       if (bIsEthereal) {
         uint16_t wszTooltipLineBuf[128];
@@ -6496,7 +6496,7 @@ static void __stdcall sFormatItemTooltipWithCost(uint16_t * wszSrc, uint16_t * w
       D2Lang::Unicode::UNISYS::toUnicode(wszDest, wszCostText);
       return;
     }
-    if (g_nCurrentInventoryPage != 4) {
+    if (sgInventoryMode != 4) {
       uint16_t wszSellText[64];
       for (int i = 0; i < (int)_countof(wszSellText); i++) {
         wszSellText[i] = L'\0';
@@ -6535,7 +6535,7 @@ void __stdcall ShowBookTooltip() {
         }
 
         sAppendQuanity(wszDescription, pItemToDescribe);
-        if (!g_nCurrentInventoryPage) {
+        if (!sgInventoryMode) {
           pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x89b);
           D2Lang::Unicode::UNISYS::toUnicode(wszDescription, pwLocaleStr);
           D2Lang::Unicode::UNISYS::toUnicode(wszDescription, pwSeparator);
@@ -6549,7 +6549,7 @@ void __stdcall ShowBookTooltip() {
         ui::MoveArgumentToEAX(wszItemName);
         D2Lang::Unicode::UNISYS::toUnicode(wszDescription, wszItemName);
         Fog::File::CONTAINER_InitializeBuffer(wszTooltip, 2, 0x400, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        if (g_nCurrentInventoryPage - 1U <= 8) {
+        if (sgInventoryMode - 1U <= 8) {
           sFormatItemTooltipWithCost(wszDescription, wszTooltip);
         } else {
           D2Lang::Unicode::UNISYS::strcpy(wszTooltip, wszDescription);
@@ -6841,8 +6841,8 @@ void __fastcall ItemBuildSetItemTooltip(::UNIT * pUnit) {
     D2Lang::Unicode::UNISYS::toUnicode(wszText, ui::AppendAsWideChar(wszStatBuffs, 3));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszStatsBlock);
 
-    if (g_nCurrentInventoryPage) {
-      switch (g_nCurrentInventoryPage) {
+    if (sgInventoryMode) {
+      switch (sgInventoryMode) {
         case 1:
         case 2:
         case 3:
@@ -6863,7 +6863,7 @@ void __fastcall ItemBuildSetItemTooltip(::UNIT * pUnit) {
             D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszTransactionCost);
           } else {
             D2Lang::Unicode::UNISYS::strcpy(wszTooltip, wszText);
-            if (g_nCurrentInventoryPage != 4) {
+            if (sgInventoryMode != 4) {
               uint16_t wszKeepInInv[64];
               Fog::File::CONTAINER_InitializeBuffer(wszKeepInInv, 2, 0x40, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               D2Lang::Unicode::UNISYS::strcpy(wszKeepInInv, D2Lang::StrTable::strtable::GetLocaleString(0xd05));
@@ -6955,7 +6955,7 @@ void __stdcall ShowTransmogrifyTooltip() {
         D2Lang::Unicode::UNISYS::toUnicode(__frame0.wszTextBuffer, __frame0.wszItemName);
         __frame0.wszFullTooltip = L'\0';
         Fog::File::CONTAINER_InitializeBuffer(__frame0.auContainerBuf, 2, 0x3ff, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        if (g_nCurrentInventoryPage - 1U <= 8) {
+        if (sgInventoryMode - 1U <= 8) {
           sFormatItemTooltipWithCost(__frame0.wszTextBuffer, &__frame0.wszFullTooltip);
         } else {
           D2Lang::Unicode::UNISYS::strcpy(&__frame0.wszFullTooltip, __frame0.wszTextBuffer);
@@ -7105,7 +7105,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
 
         if (sIsMouseInRect(ui::ScreenSizeX - gnPanelOffsetX - 0xed, gnPanelOffsetY + ScreenSizeY - 0x45, 0x14, 0x12) && !npcmenu::IsAnyNpcDialogOpen()) {
           uint16_t wStringId = 0x101d;
-          switch (g_nCurrentInventoryPage) {
+          switch (sgInventoryMode) {
             case 1:
               wStringId = 0x1003;
               break;
@@ -7153,7 +7153,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
 
         int nTextWidth;
         int nTextHeight;
-        if (gbInvItemUnderCursorExists && !gnItemDescTitleMaxWidth && npcmenu::GetCurrentShopMode() && g_nCurrentInventoryPage - 1U <= 8) {
+        if (gbInvItemUnderCursorExists && !gnItemDescTitleMaxWidth && npcmenu::GetCurrentShopMode() && sgInventoryMode - 1U <= 8) {
           GetItemName(pItemToDescribe, szItemName, 0x80);
           D2Lang::Unicode::UNISYS::strcpy(wszUnidentified, D2Lang::StrTable::strtable::GetLocaleString(0xd7f));
           D2Lang::Unicode::UNISYS::toUnicode(wszUnidentified, pwszNewLine);
@@ -7341,7 +7341,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
             break;
         }
 
-        if (!D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_IDENTIFIED, 0x105d, ".\\UI\\inv.cpp") && g_nCurrentInventoryPage - 1U <= 8 && !gnItemDescTitleMaxWidth) {
+        if (!D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_IDENTIFIED, 0x105d, ".\\UI\\inv.cpp") && sgInventoryMode - 1U <= 8 && !gnItemDescTitleMaxWidth) {
           nItemColor = 0;
         }
 
@@ -7383,14 +7383,14 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
           nItemColor = 1;
         }
         D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuf, ui::AppendAsWideChar(szItemName, nItemColor));
-        if (g_nCurrentInventoryPage && g_nCurrentInventoryPage - 1U <= 8) {
+        if (sgInventoryMode && sgInventoryMode - 1U <= 8) {
           sFormatItemTooltipWithCost(wszWorkBuf, szItemDescription);
         } else {
           D2Lang::Unicode::UNISYS::strcpy(szItemDescription, wszWorkBuf);
         }
 
         if (pItemStats->bQuest && pItemStats->dwCode != 0x2067656c) {
-          if (!g_nCurrentInventoryPage && (!pItemToDescribe || UnitGetMode(pItemToDescribe) == Death)) {
+          if (!sgInventoryMode && (!pItemToDescribe || UnitGetMode(pItemToDescribe) == Death)) {
             if (pItemStats->dwCode == 0x20646b62) {
               D2Lang::Unicode::UNISYS::strcpy(wszWorkBuf, szItemDescription);
               D2Lang::Unicode::UNISYS::strcpy(szItemDescription, D2Lang::StrTable::strtable::GetLocaleString(0x89d));
@@ -7443,11 +7443,11 @@ void __stdcall DrawInventory() {
     static uint32_t gShopItemNameOffsetX = 0x4; D2_STATIC_GUARD(gShopItemNameOffsetX, "D2Client::UI::Inv::DrawInventory::gShopItemNameOffsetX");
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
-    if (g_nCurrentInventoryPage == 10) {
+    if (sgInventoryMode == 10) {
       return;
     }
 
-    if (g_nCurrentInventoryPage >= 1 && g_nCurrentInventoryPage <= 9) {
+    if (sgInventoryMode >= 1 && sgInventoryMode <= 9) {
       if (GetTickCount() > gnInvShopPage) {
         gnInvShopPage = 0;
       }
@@ -7466,7 +7466,7 @@ void __stdcall DrawInventory() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
 
-    switch (g_nCurrentInventoryPage) {
+    switch (sgInventoryMode) {
       case 14:
         if (!GAME::Game::GetExitFlag3() && !UNIT::Player::IsPlayerDead()) {
           if (gpInvCubeBgImage) {
@@ -7698,7 +7698,7 @@ void __stdcall DrawInventory() {
       }
     }
 
-    if (g_nCurrentInventoryPage == 11 && gpInvShopTabImage) {
+    if (sgInventoryMode == 11 && gpInvShopTabImage) {
       sGfxData.pDC6 = gpInvShopTabImage;
       sGfxData.nFrameNumber = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
@@ -7794,7 +7794,7 @@ void __stdcall DrawInventory() {
     CurrentInventoryPage = nPrevPage;
 
     InitInventory();
-    if (g_nCurrentInventoryPage >= 1 && g_nCurrentInventoryPage <= 9) {
+    if (sgInventoryMode >= 1 && sgInventoryMode <= 9) {
       DrawNpcButtonTooltip();
     }
     DrawGold(1);
@@ -7805,7 +7805,7 @@ void __stdcall DrawInventory() {
 
     ::UNIT* pDescUnit = UNIT::Player::GetPlayerUnitUI();
     BOOL bOtherUnit = 0;
-    if (g_nCurrentInventoryPage >= 1 && g_nCurrentInventoryPage <= 9 && nMouseX < ui::ScreenSizeX / 2) {
+    if (sgInventoryMode >= 1 && sgInventoryMode <= 9 && nMouseX < ui::ScreenSizeX / 2) {
       int nUnitGuid;
       if (npcmenu::GetInteractedUnitGuid(&nUnitGuid)) {
         ::UNIT* pMonster = UNIT::CUnit::UnitGetFromId(nUnitGuid, UNIT_MONSTER);
@@ -7890,7 +7890,7 @@ static BOOL __stdcall sClickItemLeft(::UNIT * pUnit, D2InventoryStrc * pInventor
             bResult = 1;
             UNIT::RemoveClientSide(pItem);
           }
-        } else if (g_nCurrentInventoryPage < 0x13) {
+        } else if (sgInventoryMode < 0x13) {
           sHandleShopAction(y, pItem, pUnit, bIsPlayer, x, 0, 0);
         }
       }
@@ -7911,7 +7911,7 @@ static BOOL __stdcall sClickItemLeft(::UNIT * pUnit, D2InventoryStrc * pInventor
 
       if (pTarget && nCollisions == 1) {
         if (D2Common::ITEMS::Items::AreStackablesEqual(pHandItem, pTarget)) {
-          if (!UNIT::PlayerIsUnInterruptable(pHandItem) && CheckActionThrottle() && g_nCurrentInventoryPage != 0xb && nPage != 2) {
+          if (!UNIT::PlayerIsUnInterruptable(pHandItem) && CheckActionThrottle() && sgInventoryMode != 0xb && nPage != 2) {
             GAME::Msg::D2GSSendIntInt(0x21, !pHandItem ? -1 : UnitGetId(pHandItem), !pTarget ? -1 : UnitGetId(pTarget));
             UNIT::RemoveClientSide(pHandItem);
             Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pHandItem), nullptr, 0, 0, 0);
@@ -7928,7 +7928,7 @@ static BOOL __stdcall sClickItemLeft(::UNIT * pUnit, D2InventoryStrc * pInventor
 
           if (D2Common::ITEMS::Items::ITEMSIsA(pHandItem, ITEMTYPE_Scroll) && D2Common::ITEMS::Items::ITEMSIsA(pTarget, ITEMTYPE_BOOK)
               && D2Common::ITEMS::Items::GetMagicSuffix(pHandItem, 0) == D2Common::ITEMS::Items::GetMagicSuffix(pTarget, 0)
-              && !UNIT::PlayerIsUnInterruptable(pHandItem) && CheckActionThrottle() && g_nCurrentInventoryPage != 0xb) {
+              && !UNIT::PlayerIsUnInterruptable(pHandItem) && CheckActionThrottle() && sgInventoryMode != 0xb) {
             SpellSel::ClearChargedSkillBindings();
             /* scroll into its book */ GAME::Msg::D2GSSendIntInt(0x29, !pHandItem ? -1 : UnitGetId(pHandItem), !pTarget ? -1 : UnitGetId(pTarget));
             UNIT::RemoveClientSide(pHandItem);
@@ -8055,12 +8055,12 @@ uint32_t __fastcall EquipItemRight(::UNIT * pUnit, D2InventoryStrc * pInventory,
             DrawShopRelated = 1;
             bResult = 1;
           }
-        } else if (g_nCurrentInventoryPage < 0x13) {
+        } else if (sgInventoryMode < 0x13) {
           sHandleShopAction(gnInvMouseY, pRightArmItem, pUnit, 1, gnInvMouseX, 0, 0);
         }
         break;
       case 4:
-        if (g_nCurrentInventoryPage == 4) {
+        if (sgInventoryMode == 4) {
           sHandleShopAction(gnInvMouseY, pLeftArmItem, pUnit, 1, gnInvMouseX, 0, 0);
         } else if (!UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
           GAME::Msg::D2GSSendShort(0x1c, INVBODYLOC_LARM);
@@ -8087,7 +8087,7 @@ uint32_t __fastcall EquipItemRight(::UNIT * pUnit, D2InventoryStrc * pInventory,
         }
         break;
       case 6:
-        if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle() && g_nCurrentInventoryPage != 0xb) {
+        if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle() && sgInventoryMode != 0xb) {
           GAME::Msg::D2GSSendIntInt(0x21, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(pRightArmItem));
           UNIT::RemoveClientSide(pItem);
           Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
@@ -8160,12 +8160,12 @@ uint32_t __fastcall EquipItemLeft(::UNIT * pUnit, D2InventoryStrc * pInventory, 
             DrawShopRelated = 1;
             bResult = 1;
           }
-        } else if (g_nCurrentInventoryPage < 0x13) {
+        } else if (sgInventoryMode < 0x13) {
           sHandleShopAction(gnInvMouseY, pLeftArmItem, pUnit, 1, gnInvMouseX, 0, 0);
         }
         break;
       case 4:
-        if (g_nCurrentInventoryPage == 4) {
+        if (sgInventoryMode == 4) {
           sHandleShopAction(gnInvMouseY, pRightArmItem, pUnit, 1, gnInvMouseX, 0, 0);
         } else if (!UNIT::PlayerIsUnInterruptable(pRightArmItem) && CheckActionThrottle()) {
           GAME::Msg::D2GSSendShort(0x1c, INVBODYLOC_RARM);
@@ -8192,7 +8192,7 @@ uint32_t __fastcall EquipItemLeft(::UNIT * pUnit, D2InventoryStrc * pInventory, 
         }
         break;
       case 6:
-        if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle() && g_nCurrentInventoryPage != 0xb) {
+        if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle() && sgInventoryMode != 0xb) {
           GAME::Msg::D2GSSendIntInt(0x21, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(pLeftArmItem));
           UNIT::RemoveClientSide(pItem);
           Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
@@ -8253,7 +8253,7 @@ uint32_t __fastcall EquipItemDefault(::UNIT * pUnit, D2InventoryStrc * pInventor
               DrawShopRelated = 1;
               bResult = 1;
             }
-          } else if (g_nCurrentInventoryPage < 0x13) {
+          } else if (sgInventoryMode < 0x13) {
             pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, bodyLocation);
             sHandleShopAction(gnInvMouseY, pItem, pUnit, 1, gnInvMouseX, 0, 0);
           }
@@ -8308,12 +8308,12 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
     BOOL bHandled = FALSE;
     if (!Panel::GetBeltSlotHoverFlag()) {
-      if (sIsMouseOverGoldButton(nMouseX, nMouseY) && (!g_nCurrentInventoryPage || g_nCurrentInventoryPage == 0xb || g_nCurrentInventoryPage == 0xc || g_nCurrentInventoryPage == 0xf)) {
+      if (sIsMouseOverGoldButton(nMouseX, nMouseY) && (!sgInventoryMode || sgInventoryMode == 0xb || sgInventoryMode == 0xc || sgInventoryMode == 0xf)) {
         gnInvInventoryGold = 1;
         Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
 
-      if (IsMouseOverCloseButton(nMouseX, nMouseY) && (!g_nCurrentInventoryPage || g_nCurrentInventoryPage == 0x13)) {
+      if (IsMouseOverCloseButton(nMouseX, nMouseY) && (!sgInventoryMode || sgInventoryMode == 0x13)) {
         gbInvPanelButtonPressed = 1;
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
@@ -8324,7 +8324,7 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (Panel::CalcBeltSlotIndex(pMsg) || !IsInInventoryScreenRange(nMouseX, nMouseY)) {
-      switch (g_nCurrentInventoryPage) {
+      switch (sgInventoryMode) {
         case 0xb:
           if (nMouseX >= pTradePage2GridScreenCoordinates.nPixelLeft && nMouseX <= pTradePage2GridScreenCoordinates.nRight && nMouseY >= pTradePage2GridScreenCoordinates.nTop && nMouseY <= pTradePage2GridScreenCoordinates.nBottom) {
             BOOL bTraded = sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pTradePage2GridScreenCoordinates, '\x02');
@@ -8489,14 +8489,14 @@ void __stdcall InputInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
     if (nMouseX < pInventoryGridScreenCoordinated.nPixelLeft || nMouseX > pInventoryGridScreenCoordinated.nRight || nMouseY < pInventoryGridScreenCoordinated.nTop || nMouseY > pInventoryGridScreenCoordinated.nBottom) {
       pMsg->bHandled = 0;
     } else if (sClickItemRight(nMouseX, nMouseY, '\0', pPlayerUnit, pInventory)) {
-      if (g_nCurrentInventoryPage - 2U <= 2) {
+      if (sgInventoryMode - 2U <= 2) {
         EnterShopMode();
       }
 
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
-    if (g_nCurrentInventoryPage) {
+    if (sgInventoryMode) {
       if (Cursor::GetItemType() == 6) {
         ui::DropCursorItemOnGround();
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -8507,7 +8507,7 @@ void __stdcall InputInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
-      if (g_nCurrentInventoryPage - 2U <= 2) {
+      if (sgInventoryMode - 2U <= 2) {
         EnterShopMode();
       }
 
@@ -8540,7 +8540,7 @@ void __stdcall SelectDefaultTabForNPC() {
     }
 
     DrawShopRelated = 0;
-    g_nCurrentInventoryPage = 1;
+    sgInventoryMode = 1;
     InitNpcButtonsByClass();
     BOOL bHasNpcGuid;
     bHasNpcGuid = npcmenu::GetInteractedUnitGuid(&nNpcGuid);
@@ -8618,7 +8618,7 @@ void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
     } else if (Cursor::GetItemType() == 8) {
       GAME::Msg::D2GSSendInt(0x4c, -1);
     } else if (!D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pMyUnit->pInventory)) {
-      if (g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2) {
+      if (sgInventoryMode == 1 || sgInventoryMode == 2) {
         if (nMouseX >= 0 && nMouseX <= pInventoryScreenCoordinates.nLeft && nMouseY >= 0 && nMouseY <= pInventoryScreenCoordinates.nBottom) {
           pMsg->bHandled = 1;
           pMsg->dwResult = 0;
@@ -8642,11 +8642,11 @@ void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
             EnterShopMode();
           }
         }
-      } else if (g_nCurrentInventoryPage == 0xe) {
+      } else if (sgInventoryMode == 0xe) {
         if (sIsInTransmogrifyScreenRange(nMouseX, nMouseY)) {
           UNIT::UnitSnd::PlayPlayerSound(pMyUnit, 0x13);
         }
-      } else if (g_nCurrentInventoryPage == 0xc && sIsInBankPageScreenRange(nMouseX, nMouseY)) {
+      } else if (sgInventoryMode == 0xc && sIsInBankPageScreenRange(nMouseX, nMouseY)) {
         if (IsInInventoryScreenRange(nMouseX, nMouseY)) {
           InputInventoryRightClick(pMsg);
         } else if (sIsInBankPageScreenRange(nMouseX, nMouseY)) {
@@ -8654,11 +8654,11 @@ void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
         } else {
           UNIT::UnitSnd::PlayPlayerSound(pMyUnit, 0x13);
         }
-      } else if (INV_IsShopPageInline(g_nCurrentInventoryPage)) {
+      } else if (INV_IsShopPageInline(sgInventoryMode)) {
         EnterShopMode();
       }
     } else {
-      switch (g_nCurrentInventoryPage) {
+      switch (sgInventoryMode) {
         case 2:
         case 3:
         case 4:
@@ -8676,7 +8676,7 @@ void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
 void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
     const int x = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
     const int y = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (g_nCurrentInventoryPage != 0 && g_nCurrentInventoryPage != 1 && g_nCurrentInventoryPage != 3 && g_nCurrentInventoryPage != 2 && g_nCurrentInventoryPage != 4) {
+    if (sgInventoryMode != 0 && sgInventoryMode != 1 && sgInventoryMode != 3 && sgInventoryMode != 2 && sgInventoryMode != 4) {
       goto consume_click;
     }
 
@@ -8797,7 +8797,7 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
             if (bHasSelected == 1) {
               if (nClicked == nSelected) {
                 gaNpcShopButtons[nClicked].nDrawCallback = 0;
-                g_nCurrentInventoryPage = 1;
+                sgInventoryMode = 1;
                 if (UNIT::Player::GetPlayerUnitUI()) {
                   D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
                   if (pInventory && !D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory)) {
@@ -8832,7 +8832,7 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
 
     {
       int nNpcGuid;
-      if ((g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2) && x >= pNpcInventoryGridScreenCoordinates.nPixelLeft && x <= pNpcInventoryGridScreenCoordinates.nRight && y >= pNpcInventoryGridScreenCoordinates.nTop && y <= pNpcInventoryGridScreenCoordinates.nBottom && npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
+      if ((sgInventoryMode == 1 || sgInventoryMode == 2) && x >= pNpcInventoryGridScreenCoordinates.nPixelLeft && x <= pNpcInventoryGridScreenCoordinates.nRight && y >= pNpcInventoryGridScreenCoordinates.nTop && y <= pNpcInventoryGridScreenCoordinates.nBottom && npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
         ::UNIT* pNpc = UNIT::CUnit::UnitGetFromId(nNpcGuid, UNIT_MONSTER);
         if (pNpc) {
           sClickItemLeft(pNpc, pNpc->pInventory, x, y, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pNpcInventoryGridScreenCoordinates, CurrentInventoryPage);
@@ -8870,7 +8870,7 @@ BOOL __stdcall InputInventoryMouseMove(D2UIMouseMsgStrc * pMsg) {
 // Input handler for trade screen left-click. Maps mouse coords to trade grid, calls HandleTradeLeftClick. Clears gbInventoryDragInProgress on cancel, sets on drag start.
 // 1.14d mac: 000b807a
 void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xb) {
+    if (sgInventoryMode != 0xb) {
       return;
     }
 
@@ -8962,7 +8962,7 @@ void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
 // Input handler for stash left-click. Maps mouse coords to stash grid, calls HandleStashLeftClick. Clears gbInventoryDragInProgress on cancel, sets on drag start. Handles page switching.
 // 1.14d mac: 000b88d2
 void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xc && g_nCurrentInventoryPage != 0xd) {
+    if (sgInventoryMode != 0xc && sgInventoryMode != 0xd) {
       return;
     }
 
@@ -9088,7 +9088,7 @@ void __stdcall InputWeaponSwap(D2UIMouseMsgStrc * pMsg) {
 // Input handler for cube left-click. Maps mouse coords to cube grid, calls HandleCubeLeftClick. Clears gbInventoryDragInProgress on cancel, sets on drag start. Handles transmute button.
 // 1.14d mac: 000b9430
 void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
-    if (g_nCurrentInventoryPage != 0xe) {
+    if (sgInventoryMode != 0xe) {
       return;
     }
 

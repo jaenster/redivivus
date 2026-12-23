@@ -135,7 +135,7 @@ namespace D2Client::Cursor {
 // Returns CursorData[nCursor].bAnimated. Halts (Cursor.cpp line 132, assert NUM_CURSORS == nCursorTableSize) unless nCursorTableSize is 7, and (line 133) when nCursor >= 7.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static inline BOOL __stdcall IsAnimated(int nCursor) {
-    if (nCursorTableSize != 7) {
+    if (nCursorTableSize != NUM_CURSORS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
     }

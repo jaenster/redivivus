@@ -72,7 +72,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
     pQuestData->nQuestPacketFlags = '\0';
     SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyKhalimsWill, 1);
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // Q19_Callback_11 (Khalim's Will). NPC-gossip handler for Ormus-style relic NPC (monstat 0xf5). Maps the chosen dialog stringIndex to a QuestRecord sub-step bit: 0x21f=Step0x02 (intro/started; also sets StateFlag=2, marks bQuestCompleted, installs Q19_Callback_02), 0x220=Step0x06, 0x221=Step0x03, 0x222=Step0x04, 0x223=Step0x05, 0x224=Step0x07. Each step tracks which Khalim relic has been discussed/turned in.
@@ -95,7 +95,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       /* SetQuestState(KhalimsWill, Step0x02): dialog 0x21f -> mark quest
                          started/intro step set */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x02);
       pQuestData->pQuestSpecificData.pA3Q2->bQuestCompleted = '\x01';
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+      pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
       return;
       case 0x221:
         /* SetQuestState(KhalimsWill, Step0x03): dialog 0x221 -> Khalim's Eye step
@@ -891,12 +891,12 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_AbleGoToAct3;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[4] = ItemPickedUpCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[4] = ItemPickedUpCallback;
     D2QuestDataA3Q2Strc* pQuestSpecificData = D2_NEW_POOL_AT(pQuestDataInternal->pMemoryPool, D2QuestDataA3Q2Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q2.cpp", 0x39b);
     pQuestData->pQuestSpecificData.pA3Q2 = pQuestSpecificData;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));

@@ -92,7 +92,7 @@ bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 //   holds Jade ("j34"): nStateFlag/prev = 1 (Step0x02 unset) or 2 (set/given to Meshif).
 // No QuestRecord writes; read-only restore.
 void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-// Q21_Callback_10 -- Golden Bird quest event 10 handler (registered as fpQuestStateHandler[10] in
+// Q21_Callback_10 -- Golden Bird quest event 10 handler (registered as pCallback[10] in
 // InitData). 5-byte THUNK (jmp to the shared impl). On the Mac build the body checks the bird-killer
 // GUID vs the player and flags the kill; on Win it tail-jumps into that shared monster-kill tracking
 // routine. No QuestRecord (Get/Set)QuestState calls in this stub.

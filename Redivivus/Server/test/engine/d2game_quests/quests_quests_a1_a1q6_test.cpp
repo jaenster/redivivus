@@ -74,12 +74,12 @@ TEST_CASE("quests: A1Q6 Cain's offer, the town npcs' lines and Warriv's turn-in"
     CHECK(pBlock->bQuestAccepted == 1);
     CHECK(Has(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_Step0x02));
     // NpcDeactivateCallback on Cain after the offer: prev 1 broadcast, accepted cleared, slot 2 off.
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A1Q6::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A1Q6::NpcDeactivateCallback;
     D2QuestArgStrc tLeaveCain = MakeArg(tPlayer.pGame, 2, tPlayer.pUnit, tCain.Get());
     A1Q6::NpcDeactivateCallback(pQuest, &tLeaveCain);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bQuestAccepted == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     // Not accepted, or another npc: nothing.
     pQuest->nStateFlagPrev = 0;
     A1Q6::NpcDeactivateCallback(pQuest, &tLeaveCain);
@@ -357,8 +357,8 @@ TEST_CASE("quests: A1Q6 the Andariel kill rewards the player in Catacombs 4") {
     ScopedNpc tAndariel(tPlayer, kAndariel);
     REQUIRE(tAndariel.Get() != nullptr);
     pQuest->nStateFlag = 3;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A1Q6::NpcDeactivateCallback;
-    pQuest->sStateFunctions.fpQuestStateHandler[8] = A1Q6::MonsterKilledCallback;
+    pQuest->sStateFunctions.pCallback[2] = A1Q6::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[8] = A1Q6::MonsterKilledCallback;
 
     // MonsterKilledCallback by a player not done: JustCompleted + RewardAwaits, two 'g?? ' gems from
     // gaNpcGossipData_Q37 and one from gaNpcGossipData_Q06 dropped (three ground items), the drop code
@@ -381,9 +381,9 @@ TEST_CASE("quests: A1Q6 the Andariel kill rewards the player in Catacombs 4") {
     CHECK(pQuest->nStateFlag == 4);
     REQUIRE(tPlayer.pGame->pQuestControl->pTimer != pBefore);
     CHECK(tPlayer.pGame->pQuestControl->pTimer->pfUpdate == A1Q6::TimerSpawnPortalAndNotify);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[10] == A1Q6::PlayerLeavesGameCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[10] == A1Q6::PlayerLeavesGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
 
     // OnPlayerEnterCatacombsL4 directly for a fresh player there: the lists and the reward.
     ClearRecord(pRecord);

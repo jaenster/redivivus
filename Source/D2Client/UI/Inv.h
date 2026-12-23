@@ -247,7 +247,7 @@ void __stdcall HandleCubeEscapeKey(struct D2UIMouseMsgStrc * pMsg);
 // Calls SetUIFlag(UI_CUBE, UI_SET, 0) - and
 // SetUIFlag @00455f20 writes 1 into GFX_bShowUIFlag[eUI] for UI_SET, returning 1/0 for
 // accepted/rejected, not the previous state. On acceptance it initialises the cube page:
-// g_nCurrentInventoryPage = 0xE, gnInvCubeTransmuteClickState = 0, UIResetInputState(),
+// sgInventoryMode = 0xE, gnInvCubeTransmuteClickState = 0, UIResetInputState(),
 // and clears gbInvCubePageOpen/gbInvCubeTransmuteClicked/gbInvCubeWithdrawClicked.
 // Sole caller is SCmdTradeRequest, subcommand 0x15.
 // 0048a050 (CloseCube) is the close - SetUIFlag(UI_CUBE, UI_RESET, 0), plus the client-to-server

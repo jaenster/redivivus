@@ -419,7 +419,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     pQuestData->nStateFlag = 1;
 }
 
-// A2Q5 "The Summoner" - quest init/registration (nInitNo=2). Allocates the A2Q5-specific data struct (0xc bytes), zeroes the state-function table, installs the Arcane Sanctuary NPC gossip message table, and wires the handlers: pActiveFilter=ActiveFilter, fpQuestStateHandler[0]=Callback_00, [3]=Callback_03, [8]=Callback_08 (Summoner death), [0xa]=Callback_10 (participation tracking), [0xb]=Callback_11 (reward turn-in), [0xd]=Callback_13 (progress sync). Sets nQuestIdReal=TheSummoner (0xd), bIsActive, nStateFlag=0, and clears the per-quest kill/room fields. No GetQuestState/SetQuestState here.
+// A2Q5 "The Summoner" - quest init/registration (nInitNo=2). Allocates the A2Q5-specific data struct (0xc bytes), zeroes the state-function table, installs the Arcane Sanctuary NPC gossip message table, and wires the handlers: pActiveFilter=ActiveFilter, pCallback[0]=Callback_00, [3]=Callback_03, [8]=Callback_08 (Summoner death), [0xa]=Callback_10 (participation tracking), [0xb]=Callback_11 (reward turn-in), [0xd]=Callback_13 (progress sync). Sets nQuestIdReal=TheSummoner (0xd), bIsActive, nStateFlag=0, and clears the per-quest kill/room fields. No GetQuestState/SetQuestState here.
 // 1.14d mac: 002278f9
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
@@ -427,17 +427,17 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     D2QuestDataA2Q5Strc* pQuestSpecificData = D2_NEW_POOL_AT(pQuestData->pGame->pMemoryPool, D2QuestDataA2Q5Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q5.cpp", 0x212);
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
     pQuestData->pStatusFilter = 0;
     pQuestData->pQuestSpecificData.pA2Q5 = pQuestSpecificData;
     pQuestData->nQuestIdReal = QUEST_TheSummoner;
     pQuestData->nInitNo = 2;
     pQuestData->pActiveFilter = ActiveFilter;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
     pQuestSpecificData->bSummonerKilled = 0;
     pQuestSpecificData->bSummonerAiActivated = 0;
     pQuestSpecificData->bEndCallbackScheduled = 0;

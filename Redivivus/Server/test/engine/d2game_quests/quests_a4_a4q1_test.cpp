@@ -54,13 +54,13 @@ TEST_CASE("quests: A4Q1 InitData wires the Fallen Angel slot") {
     CHECK(tQuest.pSequence == A4Q1::SequenceFilter);
     // Printed QUEST_SpokeToTyrael (24) is consumed as the internal slot 24, Hell's Forge (docs/quests.md).
     CHECK((int)tQuest.nSequenceQuestId == 24);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0] == A4Q1::NpcActivateCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[2] == A4Q1::NpcDeactivateCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[3] == A4Q1::ChangedLevelCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[8] == A4Q1::MonsterKilledCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[10] == A4Q1::PlayerLeavesGameCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0xb] == A4Q1::ScrollMessageCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0xd] == A4Q1::PlayerStartedGameCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[0] == A4Q1::NpcActivateCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[2] == A4Q1::NpcDeactivateCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == A4Q1::ChangedLevelCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[8] == A4Q1::MonsterKilledCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[10] == A4Q1::PlayerLeavesGameCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[0xb] == A4Q1::ScrollMessageCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] == A4Q1::PlayerStartedGameCallback);
     REQUIRE(tQuest.pQuestSpecificData.pA4Q1 != nullptr);
     CHECK(tQuest.pQuestSpecificData.pA4Q1->pIzualUnit == nullptr);
     CHECK(tQuest.pQuestSpecificData.pA4Q1->bSpawnTimerAdded == 0);
@@ -101,7 +101,7 @@ TEST_CASE("quests: A4Q1 Tyrael's accept line moves to state 2 and the closing di
 
     // NpcDeactivateCallback: another npc changes nothing; Tyrael with the latch broadcasts journal 1,
     // clears the latch and unhooks slot 2.
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A4Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A4Q1::NpcDeactivateCallback;
     D2QuestArgStrc tOther = MakeArg(pGame, 2, tPlayer.pUnit, pCain);
     A4Q1::NpcDeactivateCallback(pQuest, &tOther);
     CHECK(pBlock->bTalkedToTyrael == 1);
@@ -110,7 +110,7 @@ TEST_CASE("quests: A4Q1 Tyrael's accept line moves to state 2 and the closing di
     A4Q1::NpcDeactivateCallback(pQuest, &tClose);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bTalkedToTyrael == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     // Without the latch a second close does nothing.
     pQuest->nStateFlagPrev = 0;
     A4Q1::NpcDeactivateCallback(pQuest, &tClose);
@@ -208,8 +208,8 @@ TEST_CASE("quests: A4Q1 Izual's death credits the killer, locks out others and a
     D2QuestArgStrc tKill = MakeArg(pGame, 8, tKiller.pUnit, pIzual);
     A4Q1::MonsterKilledCallback(pQuest, &tKill);
     // a4q1.cpp:0x1ff..: slots 2 and 8 unhooked, state 4, the unit and its coords stored.
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
     CHECK(pQuest->nStateFlag == 4);
     CHECK(pBlock->pIzualUnit == pIzual);
     CHECK(pBlock->bIzualLocationSet == 1);
@@ -307,13 +307,13 @@ TEST_CASE("quests: A4Q1 Tyrael's turn-in finishes the quest and grants two skill
     Set(pRecord, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits);
     Set(pRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
     Set(pRecord, QUEST_TheFallenAngel, QUESTSTATE_Step0x04);
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A4Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A4Q1::NpcDeactivateCallback;
     tPlayer.Drain();
     A4Q1::ScrollMessageCallback(pQuest, &tReward);
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pForge->nStateFlag == 1);
     CHECK(pQuest->nStateFlagPrev == 0xd);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     CHECK(GameFlag(pGame, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted));
     CHECK(Has(pRecord, QUEST_TheFallenAngel, QUESTSTATE_Completed));
     CHECK_FALSE(Has(pRecord, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits));

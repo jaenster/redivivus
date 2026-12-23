@@ -367,7 +367,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         if (pQuestData->nStateFlag == 1) {
           SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x1de);
           pA3Q4Data->bCainToldAboutTome = '\x01';
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+          pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
         }
 
         SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
@@ -401,7 +401,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
               /* SetQuestState RewardAwaits(1) -- gave Golden Bird to Alkor; reward now
                          pending */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_RewardAwaits);
               pA3Q4Data->bRewardGivenToAlchemist = '\x01';
-              pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+              pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
               pA3Q4Data->nGoldenBirdState = 1;
               PartySetGoldenBirdState(pQuestArgs->pGame, pQuestArgs->pPlayer);
               return;
@@ -455,7 +455,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     } else if (nNPCNo == 0x108 && nMsgId == 0x211) {
       pQuestItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2034336a);
       if (pQuestItem) {
-        pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+        pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
         RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2034336a);
         pA3Q4Data->nBirdItemCount--;
         pQuestItem = ItemRewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20343367, 0, QUALITY_NORMAL, 1);
@@ -463,7 +463,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           pA3Q4Data->nBirdItemCount++;
           SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x236);
           pA3Q4Data->bJadeGivenToMeshif = '\x01';
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+          pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
         }
       }
     }
@@ -701,14 +701,14 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pStatusFilter = StatusFilter;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SpokeToHratli;
-    pQuestData->sStateFunctions.fpQuestStateHandler[4] = ItemPickedUpCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[9] = PlayerDroppedWithQuestItemCallback;
+    pQuestData->sStateFunctions.pCallback[4] = ItemPickedUpCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = PlayerJoinedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] = PlayerDroppedWithQuestItemCallback;
     SetPlayerCountToZero(&pQuestData->sQuestGUID);
     D2QuestDataA3Q4Strc* pQuestSpecificData = D2_NEW_POOL_AT(pQuestData->pGame->pMemoryPool, D2QuestDataA3Q4Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x340);
     pQuestData->pQuestSpecificData.pA3Q4 = pQuestSpecificData;
@@ -743,7 +743,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestArgs->pTarget->dwDropItemCode = 0x2034336a;
     ::UNIT* pPlayerData = ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDroppedItemGUID, nullptr, -1, 0);
     if (pPlayerData) {
-      pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
+      pQuestData->sStateFunctions.pCallback[8] = (QUESTCALLBACKFN)0x0;
       pQuestSpecificDataA3Q5->nBirdItemCount++;
       pQuestSpecificDataA3Q5->bBirdDropEnabled = false;
       pQuestSpecificDataA3Q5->bBirdItemGiven = true;

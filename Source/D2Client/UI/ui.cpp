@@ -3932,7 +3932,7 @@ static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndice
 
 // 1.14d mac: 000f8f5e
 BOOL __fastcall GetUIFlag(eD2UIvars eUI) {
-    if (eUI >= UI_RECIPESCROLL + 1) {
+    if (eUI >= NUM_UI) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc34);
       exit(-1);
     }
@@ -5514,7 +5514,7 @@ void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel) {
 // 1.14d mac: 000f4df0
 DWORD __fastcall SetUIFlag(eD2UIvars nUIId, eD2UIvarsSetType nUIState, DWORD bAdjustMouse) {
     int nValue;
-    if (nUIId >= 0x26) {
+    if (nUIId >= NUM_UI) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fb);
       exit(-1);
     }

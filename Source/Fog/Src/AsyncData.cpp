@@ -294,7 +294,7 @@ void __fastcall SetPriority(D2AsyncData_Line0x128 * pAsyncData, int nPriority) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x1db);
       exit(-1);
     }
-    if (nPriority > 0) {
+    if (nPriority > ASYNC_DATA_PRIORITY_NORMAL) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x1dc);
       exit(-1);
     }
@@ -419,7 +419,7 @@ void * __fastcall GetResult(D2AsyncData_Line0x128 * pAsyncData) {
       if (!(pAsyncData->dwFlags & 1U)) {
         WaitForCompletion(pAsyncData);
       }
-      if (!(pAsyncData->dwFlags & 1)) {
+      if (!(pAsyncData->dwFlags & ASYNC_DATA_FLAGS_LOADED)) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x266);
         exit(-1);
       }
@@ -454,7 +454,7 @@ void __thiscall SetResult(D2AsyncData_Line0x128 * pAsyncData, void * pNewBuffer,
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x27f);
       exit(-1);
     } else {
-      if (!(pAsyncData->dwFlags & 1U)) {
+      if (!(pAsyncData->dwFlags & ASYNC_DATA_FLAGS_LOADED)) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x281);
         exit(-1);
       }

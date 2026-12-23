@@ -97,7 +97,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestData->nQuestPacketFlags = '\0';
     SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyRadamentComplete, 1);
     pQuestSpecificData->bSpokeToAtma = 0;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // A2Q1: mirror the internal quest progress (nStateFlag) into the per-player quest record bits. Run per-player via IteratePlayerOrMonsterUnits. No-op once the quest is Completed or RewardAwaits. Otherwise maps nStateFlag -> record state: 2 => Step0x02 (talked to Atma, quest introduced); 3 with nStateFlagPrev==1 => Step0x03 (entered sewers), else => Step0x04 (deeper progress). Keeps the persisted quest log in sync with the live quest-engine state machine.
@@ -171,7 +171,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         if (pQuestData->nStateFlag != 5) {
           pQuestData->nQuestPacketFlags = '\0';
           SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifyRadamentComplete, 1);
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+          pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
           SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0xfd);
           /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->pSequence);
           if (bQuestState) {
@@ -426,7 +426,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0x1f0);
     SetQuestRecordState(pQuestArgs->pGame, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
     D2QuestDataA2Q1Strc* pA2Q1Data = pQuestData->pQuestSpecificData.pA2Q1;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
     pA2Q1Data->bRadamentKilled = true;
     ROOM* pKillRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     pA2Q1Data->pRadamentRoom = pKillRoom;
@@ -577,13 +577,13 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 1;
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
     pQuestData->nSequenceQuestId = QUEST_TheSummoner;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->pNpcMessages = A2Q1::aNpcGossipData;

@@ -490,7 +490,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20626262);
       pA3Q1Data->bTomePickedUp = '\x01';
       pA3Q1Data->nTomePickerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = StateHandlerPlayTomeHandInSound;
+      pQuestData->sStateFunctions.pCallback[2] = StateHandlerPlayTomeHandInSound;
     }
     if (pA3Q1Data->bCanComplete == '\x01') {
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)CompleteQuestStates);
@@ -599,8 +599,8 @@ BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
 
         pA1Q3Data->nTomeObjectGUID = nVictimGUID;
         nPrevStateFlag = pQuestData->nStateFlag;
-        pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-        pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+        pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+        pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
         if (nPrevStateFlag != 3) {
           SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 699);
         }
@@ -791,15 +791,15 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nSequenceQuestId = QUEST_BladeOfTheOldReligion;
     D2QuestDataA3Q1Strc* pQuestSpecificData = D2_NEW_POOL_AT(pQuestData->pGame->pMemoryPool, D2QuestDataA3Q1Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x3ad);
     pQuestData->pQuestSpecificData.pA3Q1 = pQuestSpecificData;
-    pQuestData->sStateFunctions.fpQuestStateHandler[4] = ItemPickedUpCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[5] = ItemDroppedCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[9] = PlayerDroppedWithQuestItemCallback;
+    pQuestData->sStateFunctions.pCallback[4] = ItemPickedUpCallback;
+    pQuestData->sStateFunctions.pCallback[5] = ItemDroppedCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = PlayerJoinedGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] = PlayerDroppedWithQuestItemCallback;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestSpecificData->bCheckPartyForTome = false;
     pQuestSpecificData->bNotifiedPlayers = '\0';

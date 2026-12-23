@@ -618,7 +618,7 @@ static void sSpawnParticle(D2SeedStrc * pSeed) {
         ++pParticle->nLineIndex;
       }
 
-      if (!(pParticle->nLineIndex < 8 && pParticle->nLineIndex >= 0)) {
+      if (!(pParticle->nLineIndex < NUM_SNOW_SHAPES && pParticle->nLineIndex >= 0)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x390);
         exit(-1);
       }

@@ -344,14 +344,14 @@ static void __stdcall sDispatchBroadcast(bool bFlag1, uint8_t bFlag2, D2QuestArg
     }
 
     for (; pQuestData; pQuestData = pQuestData->pPrev) {
-      if (pQuestData->sStateFunctions.fpQuestStateHandler[pQuestArg->eCallback] && (bFlag1 || pQuestData->bIsActive == '\x01') && (ePlayerAct == ACT_NONE || ePlayerAct == pQuestData->nAct)) {
-        /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)pQuestData->sStateFunctions.fpQuestStateHandler[pQuestArg->eCallback]);
+      if (pQuestData->sStateFunctions.pCallback[pQuestArg->eCallback] && (bFlag1 || pQuestData->bIsActive == '\x01') && (ePlayerAct == ACT_NONE || ePlayerAct == pQuestData->nAct)) {
+        /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)pQuestData->sStateFunctions.pCallback[pQuestArg->eCallback]);
         if (bIsBadPtr) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x226);
           exit(-1);
         }
 
-        (*pQuestData->sStateFunctions.fpQuestStateHandler[pQuestArg->eCallback])(pQuestData, pQuestArg);
+        (*pQuestData->sStateFunctions.pCallback[pQuestArg->eCallback])(pQuestData, pQuestArg);
       }
     }
 }
@@ -367,14 +367,14 @@ static void __stdcall sDispatchToUnit(bool bForce, D2QuestArgStrc * pCall) {
       }
 
       pQuestData = pList->pQuestData;
-      if (pQuestData->sStateFunctions.fpQuestStateHandler[pCall->eCallback] && (pQuestData->bIsActive == '\x01' || bForce)) {
-        /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)pQuestData->sStateFunctions.fpQuestStateHandler[pCall->eCallback]);
+      if (pQuestData->sStateFunctions.pCallback[pCall->eCallback] && (pQuestData->bIsActive == '\x01' || bForce)) {
+        /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)pQuestData->sStateFunctions.pCallback[pCall->eCallback]);
         if (bIsBadPtr) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23e);
           exit(-1);
         }
 
-        (*pList->pQuestData->sStateFunctions.fpQuestStateHandler[pCall->eCallback])(pList->pQuestData, pCall);
+        (*pList->pQuestData->sStateFunctions.pCallback[pCall->eCallback])(pList->pQuestData, pCall);
       }
 
       pList = pList->pNext;
@@ -450,21 +450,21 @@ void __fastcall OnMonsterKilled(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pK
 void __fastcall OnPlayerEnteredArea(::SGAMEDATA * pGame, int32_t ePreviousLevelId, int32_t eEnteredLevelId, ::UNIT * pUnit) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
-    questArg.eCallback = 3;
+    questArg.eCallback = QUESTCALLBACK_CHANGEDLEVEL;
     questArg.sQuestArgs.sLevelChange.nOldLevel = ePreviousLevelId;
     questArg.sQuestArgs.sLevelChange.nNewLevel = eEnteredLevelId;
     questArg.pPlayer = pUnit;
     sDispatchBroadcast(true, '\0', &questArg);
 }
 
-// Quest system hook called when a player disconnects. Iterates all items in the player's inventory looking for carried quest items (pItemTxt-&gt;bQuest != 0); for each found quest item fires fpQuestStateHandler[9] (the disconnect event handler) of the matching quest data node, validating the callback pointer with IsBadCodePtr first (halts on bad ptr). After the item loop, broadcasts quest event 10 (QUEST_EVENT_DISCONNECT_POST) to all quests via sDispatchBroadcast.
+// Quest system hook called when a player disconnects. Iterates all items in the player's inventory looking for carried quest items (pItemTxt-&gt;bQuest != 0); for each found quest item fires pCallback[9] (the disconnect event handler) of the matching quest data node, validating the callback pointer with IsBadCodePtr first (halts on bad ptr). After the item loop, broadcasts quest event 10 (QUEST_EVENT_DISCONNECT_POST) to all quests via sDispatchBroadcast.
 // 1.14d mac: 00213bf6
 void __fastcall OnPlayerDisconnect(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
     D2QuestArgStrc sQuestArg;
     sQuestArg.pPlayer = pPlayer;
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     sQuestArg.pGame = pGame;
-    sQuestArg.eCallback = 9;
+    sQuestArg.eCallback = QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM;
     ::UNIT* pNextItem;
     for (::UNIT* pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory); pItem; pItem = pNextItem) {
       pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem);
@@ -473,13 +473,13 @@ void __fastcall OnPlayerDisconnect(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
       if (pItemTxt && pItemTxt->bQuest) {
         D2QuestDataStrc* pMatchedQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(pItemTxt->bQuest - 1));
         sQuestArg.pTarget = pCarriedItem;
-        if (pMatchedQuestData && pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9]) {
-          if (IsBadCodePtr((FARPROC)pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9])) {
+        if (pMatchedQuestData && pMatchedQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM]) {
+          if (IsBadCodePtr((FARPROC)pMatchedQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM])) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2de);
             exit(-1);
           }
 
-          pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9](pMatchedQuestData, &sQuestArg);
+          pMatchedQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM](pMatchedQuestData, &sQuestArg);
         }
       }
     }
@@ -640,7 +640,7 @@ void __fastcall GetQuestLogDisplayState(D2QuestDataStrc * pQuestData, uint8_t * 
     BOOL bCannotComplete = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_CannotCompleteQuestInGame);
     if (pQuestData->nStateFlag >= pQuestData->nInitNo) {
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted) == 1) {
-        if ((int)pQuestData->nQuestIdReal >= 0x29) {
+        if ((int)pQuestData->nQuestIdReal >= MAX_QUEST_STATUS) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x455);
           exit(-1);
         }
@@ -2203,7 +2203,7 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuest = pQuestControl->pQuestData;
     D2BitBufferStrc* pBitBuffer2 = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     /* Retrieve latest quest (in sequence) */ for (; pQuest; pQuest = pQuest->pPrev) {
-      if ((int)pQuest->nQuestNoInternal >= 0x29) {
+      if ((int)pQuest->nQuestNoInternal >= MAX_QUEST_STATUS) {
         /* End of quest array - matching quest not found - error */ Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b3);
         exit(-1);
       }
@@ -2275,7 +2275,7 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nE
         if (gbQuestReconnectMode) {
           for (int i = 0; i < nQuestDataExtendedSize; ++i) {
             D2QuestInitDataExtended* pQuestInit = &sgQuestInit[i];
-            if (pQuestInit->nAct >= 5) {
+            if (pQuestInit->nAct >= NUM_ACTS) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x637);
               exit(-1);
             }
@@ -2291,8 +2291,8 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nE
         }
 
         for (D2QuestDataStrc* pQuestData = pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
-          if (pQuestData->sStateFunctions.fpQuestStateHandler[13]) {
-            if (IsBadCodePtr((FARPROC)pQuestData->sStateFunctions.fpQuestStateHandler[13])) {
+          if (pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME]) {
+            if (IsBadCodePtr((FARPROC)pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME])) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x640);
               exit(-1);
             }
@@ -2300,8 +2300,8 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nE
             D2QuestArgStrc sQuestArgs;
             sQuestArgs.pGame = pGame;
             sQuestArgs.pPlayer = pUnit;
-            sQuestArgs.eCallback = 13;
-            pQuestData->sStateFunctions.fpQuestStateHandler[13](pQuestData, &sQuestArgs);
+            sQuestArgs.eCallback = QUESTCALLBACK_PLAYERSTARTEDGAME;
+            pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME](pQuestData, &sQuestArgs);
           }
         }
       }
@@ -2343,17 +2343,17 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nE
       pSiege->pSequence(pSiege);
     } else {
       for (D2QuestDataStrc* pQuestData = pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
-        if (pQuestData->sStateFunctions.fpQuestStateHandler[14]) {
-          if (IsBadCodePtr((FARPROC)pQuestData->sStateFunctions.fpQuestStateHandler[14])) {
+        if (pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME]) {
+          if (IsBadCodePtr((FARPROC)pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME])) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x666);
             exit(-1);
           }
 
           D2QuestArgStrc sQuestArgs;
           sQuestArgs.pGame = pGame;
-          sQuestArgs.eCallback = 14;
+          sQuestArgs.eCallback = QUESTCALLBACK_PLAYERJOINEDGAME;
           sQuestArgs.pPlayer = pUnit;
-          pQuestData->sStateFunctions.fpQuestStateHandler[14](pQuestData, &sQuestArgs);
+          pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME](pQuestData, &sQuestArgs);
         }
       }
     }
@@ -2491,9 +2491,9 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
                 }
 
                 if (pQuestDataIter->bIsNotIntroduction != '\0') {
-                  lpfn = pQuestDataIter->sStateFunctions.fpQuestStateHandler[3];
+                  lpfn = pQuestDataIter->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL];
                   pQuestCallback.pGame = pGame;
-                  pQuestCallback.eCallback = 3;
+                  pQuestCallback.eCallback = QUESTCALLBACK_CHANGEDLEVEL;
                   pQuestCallback.sQuestArgs.sLevelChange.nOldLevel = 1;
                   pQuestCallback.sQuestArgs.sLevelChange.nNewLevel = 0x28;
                   pQuestCallback.pPlayer = pUnit;
@@ -2504,7 +2504,7 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
                       exit(-1);
                     }
 
-                    (*pQuestDataIter->sStateFunctions.fpQuestStateHandler[3])(pQuestDataIter, &pQuestCallback);
+                    (*pQuestDataIter->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL])(pQuestDataIter, &pQuestCallback);
                   }
                 }
               }

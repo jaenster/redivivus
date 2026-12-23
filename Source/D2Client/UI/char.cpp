@@ -514,7 +514,7 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int nHitChance = 100;
     int nDifficultyLevel = GAME::Game::GetDificulity();
-    if (nDifficultyLevel >= 3) {
+    if (nDifficultyLevel >= NUM_DIFFICULTY_LEVELS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18e);
       exit(-1);
     }

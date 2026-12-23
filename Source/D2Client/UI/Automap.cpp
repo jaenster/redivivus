@@ -564,12 +564,12 @@ void __stdcall RebalanceTreeRight(D2AutomapCellStrc * * ppRootNode) {
     D2AutomapCellStrc* pGrandChild;
     D2AutomapCellStrc* pNode = *ppRootNode;
     D2AutomapCellStrc* pChild = pNode->ptLess;
-    if (pChild->sBalence != -1 && pChild->sBalence != 1) {
+    if (pChild->sBalence != BALANCE_LHIGH && pChild->sBalence != BALANCE_MHIGH) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
       exit(-1);
     }
 
-    if (pChild->sBalence == -1) {
+    if (pChild->sBalence == BALANCE_LHIGH) {
       pNode->sBalence = 0;
       pChild->sBalence = 0;
       RotateCellLeft(0, &pNode);
@@ -580,14 +580,14 @@ void __stdcall RebalanceTreeRight(D2AutomapCellStrc * * ppRootNode) {
         if (nBalanceFactor) {
           if (nBalanceFactor == 1) {
             pNode->sBalence = 0;
-            pChild->sBalence = -1;
+            pChild->sBalence = BALANCE_LHIGH;
           }
         } else {
           pNode->sBalence = 0;
           pChild->sBalence = 0;
         }
       } else {
-        pNode->sBalence = 1;
+        pNode->sBalence = BALANCE_MHIGH;
         pChild->sBalence = 0;
       }
 
@@ -605,12 +605,12 @@ void __stdcall RebalanceTreeLeft(D2AutomapCellStrc * * ppCell) {
     D2AutomapCellStrc* pRightLeft;
     D2AutomapCellStrc* pCell = *ppCell;
     D2AutomapCellStrc* pRight = pCell->ptMore;
-    if (pRight->sBalence != -1 && pRight->sBalence != 1) {
+    if (pRight->sBalence != BALANCE_LHIGH && pRight->sBalence != BALANCE_MHIGH) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x294);
       exit(-1);
     }
 
-    if (pRight->sBalence == 1) {
+    if (pRight->sBalence == BALANCE_MHIGH) {
       pCell->sBalence = 0;
       pRight->sBalence = 0;
       RotateCellRight(0, &pCell);
@@ -620,14 +620,14 @@ void __stdcall RebalanceTreeLeft(D2AutomapCellStrc * * ppCell) {
       switch (nGrandChildWeight) {
         case -1:
           pCell->sBalence = 0;
-          pRight->sBalence = 1;
+          pRight->sBalence = BALANCE_MHIGH;
           break;
         case 0:
           pCell->sBalence = 0;
           pRight->sBalence = 0;
           break;
         case 1:
-          pCell->sBalence = -1;
+          pCell->sBalence = BALANCE_LHIGH;
           pRight->sBalence = 0;
           break;
       }
@@ -679,7 +679,7 @@ int32_t __fastcall InsertCellIntoTree(D2AutomapCellStrc * pAutomapCell1, D2Autom
               nInserted = 0;
               break;
             case 0:
-              pNode->sBalence = -1;
+              pNode->sBalence = BALANCE_LHIGH;
               break;
             case 1:
               pNode->sBalence = 0;
@@ -696,7 +696,7 @@ int32_t __fastcall InsertCellIntoTree(D2AutomapCellStrc * pAutomapCell1, D2Autom
               nInserted = 0;
               break;
             case 0:
-              pNode->sBalence = 1;
+              pNode->sBalence = BALANCE_MHIGH;
               break;
             case 1:
               RebalanceTreeLeft(&pNode);
@@ -1642,15 +1642,15 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, i
           }
         }
 
-        if (nPixelX < -0x8000 || nPixelX > 0x7fff) {
+        if (nPixelX < SHRT_MIN || nPixelX > SHRT_MAX) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x777);
           exit(-1);
         }
-        if (nPixelY < -0x8000 || nPixelY > 0x7fff) {
+        if (nPixelY < SHRT_MIN || nPixelY > SHRT_MAX) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x778);
           exit(-1);
         }
-        if ((int)nCellNo < -0x8000 || (int)nCellNo > 0x7fff) {
+        if ((int)nCellNo < SHRT_MIN || (int)nCellNo > SHRT_MAX) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x779);
           exit(-1);
         }

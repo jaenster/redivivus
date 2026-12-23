@@ -1928,7 +1928,7 @@ void __fastcall PopulateComponentFromCOF(D2CharSelCompStrc * pCOFData, D2GfxData
       } else {
         pLayerEntry = lpbCofData + 0x1c;
         for (nLayerIndex = 0; nLayerIndex < *lpbCofData; nLayerIndex++) {
-          if ((int32_t)nComponentType >= 0x10) {
+          if ((int32_t)nComponentType >= NUM_COMPONENTS) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50e);
             exit(-1);
           }
@@ -2487,7 +2487,7 @@ static int32_t __stdcall sLoadLayerSpritesAndCalcHeight(uint8_t * pbLayerCount, 
       int nLoadedCount;
       do {
         eComponent = nLayerTypeArray[nLayerIndex];
-        if (eComponent >= 0x10) {
+        if (eComponent >= NUM_COMPONENTS) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58e);
           exit(-1);
         }
@@ -2560,7 +2560,7 @@ void __fastcall DrawUnitShadow(D2CharSelCompStrc * pCompositeUnit) {
 
     for (uint32_t nLayer = 0; nLayer < *pCofHeader; ++nLayer) {
       int nComponent = lpbCompByte[nLayer];
-      if (nComponent >= 0x10) {
+      if (nComponent >= NUM_COMPONENTS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5da);
         exit(-1);
       }
@@ -2732,7 +2732,7 @@ int32_t __stdcall TruncateStringToFitWidth(uint16_t * wszText, int32_t nMaxWidth
 // 1.14d mac: 000405b0
 void __stdcall AddTextLineToLayout(uint16_t * wszText, D2CompTextLineStrc * pLines, int * nStrCount, int * pnMaxWidth, int * pnTotalHeight) {
     D2CompTextLineStrc* pLineEntry = (D2CompTextLineStrc*)((uint8_t*)pLines + *nStrCount * sizeof(D2CompTextLineStrc));
-    if (*nStrCount >= 7) {
+    if (*nStrCount >= MAXIMUM_NUMBER_OF_EXTRA_DATA_STRINGS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x738);
       exit(-1);
     }
@@ -4003,7 +4003,7 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pCompositeUnit) {
     nXCenter += nShift;
 
     int nYPos = nTop + 3;
-    if (!(nLineCount <= 7)) {
+    if (!(nLineCount <= MAXIMUM_NUMBER_OF_EXTRA_DATA_STRINGS)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x804);
       exit(-1);
     }

@@ -50,7 +50,7 @@ BOOL __fastcall CheckGoldenBirdDropConditions(D2QuestDataStrc * pQuestData, ::UN
     }
 
     AttachToUnitByQuestId(pQuestData->pGame, pUnit, QUESTINT_TheGoldenBird);
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = A3Q4::MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[8] = A3Q4::MonsterKilledCallback;
     pQuestSpecificData->bCanDropBird = '\0';
     pQuestSpecificData->bBossKillTracking = true;
     pQuestSpecificData->nBirdKillerGUID = !pUnit ? -1 : UnitGetId(pUnit);
@@ -334,7 +334,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
     pA2Q3Data->nTrackedCouncilByte0 = '\0';
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateBlackenedTempleState);
 }
 
@@ -347,7 +347,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x52 && pQuestData->bIsNotIntroduction != '\0' && !pQuestData->nStateFlag) {
       pQuestData->nStateFlag = 1;
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+      pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
     }
     if (nOldLevel != 0x4b) {
       return;
@@ -985,12 +985,12 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     pQuestData->pNpcMessages = A3Q5::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_TheGoldenBird;
     pQuestData->nStateFlag = 0;

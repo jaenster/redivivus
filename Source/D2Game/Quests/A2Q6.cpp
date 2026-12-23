@@ -220,7 +220,7 @@ void __fastcall PlayCompletionSoundAll(::SGAMEDATA * pGame) {
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayCompletionSound);
 }
 
-// A2Q6 "The Seven Tombs" — talk callback for state 2 (slot fpQuestStateHandler[2]). On talking to Cain(0xfb): if bCainSaved, broadcasts quest state 4 then clears the slot. On talking to Jerhyn(0xc9): if bJerhynSpokeFlag set, broadcasts state 1; else if bDragoneyeSpokenFlag set, broadcasts state 6; then clears the slot and re-syncs every player's quest record via UpdateQuestRecordStep. Drives the post-Duriel Jerhyn/Cain dialogue that gates the reward & Act3 travel. (eFlags zeroed before each broadcast.)
+// A2Q6 "The Seven Tombs" — talk callback for state 2 (slot pCallback[2]). On talking to Cain(0xfb): if bCainSaved, broadcasts quest state 4 then clears the slot. On talking to Jerhyn(0xc9): if bJerhynSpokeFlag set, broadcasts state 1; else if bDragoneyeSpokenFlag set, broadcasts state 6; then clears the slot and re-syncs every player's quest record via UpdateQuestRecordStep. Drives the post-Duriel Jerhyn/Cain dialogue that gates the reward & Act3 travel. (eFlags zeroed before each broadcast.)
 // 1.14d mac: 002292ed
 void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame;
@@ -231,7 +231,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         pQuestData->nQuestPacketFlags = '\0';
         SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)NotifySevenTombsComplete, 1);
         pA2Q6Data->bTyraelPortalFlag = 0;
-        pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+        pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
         return;
       }
     } else if ((short int)nNpcClassId == 0xc9) {
@@ -250,7 +250,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
 
       pGame = pQuestData->pGame;
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+      pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestRecordStep);
     }
 }
@@ -453,7 +453,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotComplete);
           pSpecificData->bTyraelPortalSpawnLock = 1;
           pSpecificData->bTyraelPortalFlag = 1;
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+          pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
         }
 
         pSpecificData->bPortalSpawnInProgress = 0;
@@ -465,7 +465,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x254);
           pTaintedSunData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheTaintedSun);
           pSpecificData->bJerhynSpokeFlag = 1;
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+          pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
           if (!pTaintedSunData) {
             return;
           }
@@ -496,7 +496,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         }
 
         pSpecificData->bDragoneyeSpokenFlag = 1;
-        pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+        pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
         /* SetQuestState(TheSevenTombs, 4=Step0x04) — Jerhyn post-Duriel: advance
                          Step0x03 -> Step0x04 */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
         /* UnsetQuestState(TheSevenTombs, 3=Step0x03) — clear old Duriel-dead bit
@@ -710,8 +710,8 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     D2QuestDataA2Q6Strc* pDurielRoom = pQuestData->pQuestSpecificData.pA2Q6;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[8] = (QUESTCALLBACKFN)0x0;
     pDurielRoom->bTombEntered = 1;
     ROOM* pPlayerData = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     pDurielRoom->pDurielKillRoom = pPlayerData;
@@ -940,14 +940,14 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = PlayerJoinedGameCallback;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
     pQuestData->pNpcMessages = A2Q6::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;

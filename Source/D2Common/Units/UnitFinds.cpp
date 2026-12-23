@@ -154,7 +154,7 @@ int32_t __stdcall GetTestedUnitsFromRoom(ROOM * pRoom, UNIT * * ppUnitList, UNIT
       if (bPassed) {
         ppUnitList[nUnitIndex] = pUnit;
         nUnitIndex++;
-        if (nUnitIndex >= 0xf) {
+        if (nUnitIndex >= UNIT_FIND_ARRAY_SIZE) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78);
           exit(-1);
         }

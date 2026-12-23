@@ -264,7 +264,7 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x171);
       exit(-1);
     }
-    if (pTexInfo->nTexArea > 0x10000) {
+    if (pTexInfo->nTexArea > DECOMPRESSION_BUFFER_SIZE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x172);
       exit(-1);
     }
@@ -298,7 +298,7 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a);
             exit(-1);
           }
-          if (pTexInfo->nTexArea > 0x10000) {
+          if (pTexInfo->nTexArea > DECOMPRESSION_BUFFER_SIZE) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b);
             exit(-1);
           }

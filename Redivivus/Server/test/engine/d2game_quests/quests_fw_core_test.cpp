@@ -263,7 +263,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
 
     UNIT * pMonster = MonsterNear(tPlayer, 0);  // MonStats row 0, skeleton
     REQUIRE(pMonster != nullptr);
-    pDen->sStateFunctions.fpQuestStateHandler[8] = SpyHandler;
+    pDen->sStateFunctions.pCallback[8] = SpyHandler;
     pDen->bIsActive = 1;
     // No quest on the unit: nothing to tell.
     Q::OnMonsterKilled(pGame, pMonster, tPlayer.pUnit);
@@ -362,7 +362,7 @@ TEST_CASE("quests: framework the to-unit dispatchers honour bIsActive and the np
     REQUIRE(pMonster != nullptr);
     REQUIRE(Q::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_DenOfEvil) == 1);
     for (int nEvent : {0, 4, 5, 6}) {
-        pDen->sStateFunctions.fpQuestStateHandler[nEvent] = SpyHandler;
+        pDen->sStateFunctions.pCallback[nEvent] = SpyHandler;
     }
     // OnUnitInteraction (0), OnItemPickedUp (4), OnItemDropped (5), OnItemEvent (6): sDispatchToUnit
     // without force reaches only an active quest.
@@ -389,8 +389,8 @@ TEST_CASE("quests: framework the to-unit dispatchers honour bIsActive and the np
     // OnNpcDeactivate: event 2 broadcast to every quest with the handler, filtered to the act the
     // player stands in (Act I), active or not.
     UnhookAll(pGame, 2);
-    pDen->sStateFunctions.fpQuestStateHandler[2] = SpyHandler;
-    pRadament->sStateFunctions.fpQuestStateHandler[2] = SpyHandler;
+    pDen->sStateFunctions.pCallback[2] = SpyHandler;
+    pRadament->sStateFunctions.pCallback[2] = SpyHandler;
     pDen->bIsActive = 0;
     SpyCalls().clear();
     Q::OnNpcDeactivate(pGame, tPlayer.pUnit, pMonster);
@@ -401,8 +401,8 @@ TEST_CASE("quests: framework the to-unit dispatchers honour bIsActive and the np
     CHECK(SpyCalls()[0].pPlayer == tPlayer.pUnit);
     // OnPlayerEnteredArea broadcasts event 3 to every act (no player filter).
     UnhookAll(pGame, 3);
-    pDen->sStateFunctions.fpQuestStateHandler[3] = SpyHandler;
-    pRadament->sStateFunctions.fpQuestStateHandler[3] = SpyHandler;
+    pDen->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = SpyHandler;
+    pRadament->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = SpyHandler;
     SpyCalls().clear();
     Q::OnPlayerEnteredArea(pGame, 0x28, 0x29, tPlayer.pUnit);
     CHECK(SpyCount(pDen, 3) == 1);
@@ -431,9 +431,9 @@ TEST_CASE("quests: framework OnPlayerDisconnect tells a carried quest item's que
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
     UnhookAll(pGame, 9);
     UnhookAll(pGame, 10);
-    pCain->sStateFunctions.fpQuestStateHandler[9] = SpyHandler;
-    pDen->sStateFunctions.fpQuestStateHandler[10] = SpyHandler;
-    pCain->sStateFunctions.fpQuestStateHandler[10] = SpyHandler;
+    pCain->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] = SpyHandler;
+    pDen->sStateFunctions.pCallback[10] = SpyHandler;
+    pCain->sStateFunctions.pCallback[10] = SpyHandler;
     SpyCalls().clear();
     Q::OnPlayerDisconnect(pGame, tPlayer.pUnit);
     CHECK(SpyCount(pCain, 9) == 1);
@@ -446,7 +446,7 @@ TEST_CASE("quests: framework OnPlayerDisconnect tells a carried quest item's que
         CHECK(t.pPlayer == tPlayer.pUnit);
     }
     // A quest item whose quest has no handler 9 is skipped.
-    pCain->sStateFunctions.fpQuestStateHandler[9] = nullptr;
+    pCain->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] = nullptr;
     SpyCalls().clear();
     Q::OnPlayerDisconnect(pGame, tPlayer.pUnit);
     CHECK(SpyCount(pCain, 9) == 0);

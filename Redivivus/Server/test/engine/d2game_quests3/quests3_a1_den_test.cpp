@@ -63,8 +63,8 @@ TEST_CASE("quests: A1Q1 the last Den kill completes the quest for the killer and
     pData->sQuestGUID.nPlayerCount = 0;
     pData->bQuestCompleted = 0;
     pData->bNotifiedCompletion = 0;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A1Q1::NpcDeactivateCallback;
-    pQuest->sStateFunctions.fpQuestStateHandler[8] = A1Q1::MonsterKilledCallback;
+    pQuest->sStateFunctions.pCallback[2] = A1Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[8] = A1Q1::MonsterKilledCallback;
     ClearDen(Record(tPlayer));
     Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
     // every room counted (populated <= nRoomsCount) and kill == spawn
@@ -76,8 +76,8 @@ TEST_CASE("quests: A1Q1 the last Den kill completes the quest for the killer and
     CHECK(Listed(pData->sQuestGUID, tPlayer.pUnit->dwId));
     CHECK(pData->bQuestCompleted == 1);
     CHECK(pQuest->nStateFlag == 4);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
     CHECK(GameFlag(tPlayer.pGame, QUEST_DenOfEvil, QUESTSTATE_JustCompleted));
     // SetSuccessFinishStates: the listed killer gets JustCompleted + RewardAwaits
     CHECK(Has(Record(tPlayer), QUEST_DenOfEvil, QUESTSTATE_JustCompleted));
@@ -103,7 +103,7 @@ TEST_CASE("quests: A1Q1 five or fewer Den monsters left flags the journal with 0
     pQuest->nStateFlagPrev = 3;
     pQuest->nQuestPacketFlags = 0;
     pData->bQuestCompleted = 0;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A1Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A1Q1::NpcDeactivateCallback;
     tRegion.Set(10000, 30, 25);  // 5 left: the "<= 5" arm
 
     D2QuestArgStrc tArg = MakeArg(tPlayer.pGame, 8, nullptr, nullptr);
@@ -113,7 +113,7 @@ TEST_CASE("quests: A1Q1 five or fewer Den monsters left flags the journal with 0
     CHECK(pQuest->nQuestPacketFlags == 0x20);
     CHECK(pQuest->nStateFlagPrev == 4);
     CHECK(pQuest->nStateFlag == 3);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
 }
 
 TEST_CASE("quests: A1Q1 with rooms still unpopulated a kill only rebroadcasts when the journal shows 4") {

@@ -845,7 +845,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA5Q6Strc {
 #ifndef D2_DEFINED_D2QuestDataCallbacksStrc
 #define D2_DEFINED_D2QuestDataCallbacksStrc
 struct D2QuestDataCallbacksStrc {
-    /* 0x00 */ QUESTCALLBACKFN fpQuestStateHandler[15];
+    /* 0x00 */ QUESTCALLBACKFN pCallback[15];
 };
 
 #endif // D2_DEFINED_D2QuestDataCallbacksStrc

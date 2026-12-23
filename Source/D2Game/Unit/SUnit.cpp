@@ -262,7 +262,7 @@ void __fastcall SetItemSeeds(::UNIT * pUnit, D2SeedStrc * pSeed) {
 
 // Increments and returns pGame->anUnitGuidCounters[eTOU] (+0x90), skipping -1. The incremented value IS the new unit's GUID and is returned in EAX; typing it void made every caller read the GUID out of an unassigned local.
 uint32_t __fastcall IncrementUnitGUIDCounter(::SGAMEDATA * pGame, UNIT_TYPE eTOU) {
-    if ((int)eTOU >= 6) {
+    if ((int)eTOU >= (int)NUM_UNITTYPE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
       exit(-1);
     }
@@ -1395,7 +1395,7 @@ void __fastcall SetAlignment(::UNIT * pUnit, uint8_t nAlignment, int32_t nOldAli
     if (!pUnit) {
       return;
     }
-    if ((int32_t)nNewAlignment >= 3) {
+    if ((int32_t)nNewAlignment >= NUM_ALIGNMENT) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbb2);
       exit(-1);
     }
@@ -2258,7 +2258,7 @@ void __fastcall UnlinkUnitFromRoom(::UNIT * pUnit, ::SGAMEDATA * pGame, int32_t 
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ac);
       exit(-1);
     }
-    if ((int)UnitGetType(pUnit) >= 6) {
+    if ((int)UnitGetType(pUnit) >= (int)NUM_UNITTYPE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ad);
       exit(-1);
     }
@@ -2297,7 +2297,7 @@ void __fastcall FreeServerUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
       exit(-1);
     } else {
-      if (!((int)UnitGetType(pUnit) < 6)) {
+      if (!((int)UnitGetType(pUnit) < (int)NUM_UNITTYPE)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
         exit(-1);
       }

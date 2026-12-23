@@ -5752,7 +5752,7 @@ int __stdcall NpcmenuGetCurrentMenuId() {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd55);
       exit(-1);
     } else {
-      if (UI::npcmenu::sgUIState.CurrentState == 8) {
+      if (UI::npcmenu::sgUIState.CurrentState == UIStateHealPlayer) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd56);
         exit(-1);
       }

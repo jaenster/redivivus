@@ -94,7 +94,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestData->nQuestPacketFlags = '\0';
     SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 1);
     pA1Q6Data->bQuestAccepted = '\0';
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // A1Q6 per-player record-sync (IteratePlayerOrMonsterUnits callback). Mirrors the server quest stateFlag into each player's persisted quest record. If not already Completed/RewardAwaits: stateFlag 2 -> Step0x02; stateFlag 3 -> Step0x03 (if prev set) else Step0x04. Keeps client save bits in step with server progress.
@@ -583,7 +583,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     uint32_t sNextSeed;
     uint8_t bIsIntroduced = pQuestData->bIsNotIntroduction;
     D2QuestDataA1Q6Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q6;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
     if (bIsIntroduced != '\0') {
       BOOL bQuestState;
       if (pQuestArgs->pPlayer) {
@@ -634,8 +634,8 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
     pQuestSpecific->bAndarielKilled = true;
     SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x2b0);
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[8] = (QUESTCALLBACKFN)0x0;
 }
 
 // A1Q6 (Sisters to the Slaughter) pActiveFilter — read-only gate deciding whether a given NPC currently has quest dialogue for this player. Cain (0x109): active if player GUID is in the quest GUID list, or quest not Completed/RewardAwaits and stateFlag==1. Warriv (0x9b): active iff RewardAwaits and not Completed (Act II travel reward). Akara (0x94) / Kashya (0x96): active iff player GUID is in their respective completion lists. Returns false for all other targets.
@@ -747,12 +747,12 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nQuestIdReal = QUEST_SistersToTheSlaughter;
     pQuestData->pNpcMessages = A1Q6::aNpcGossipData;

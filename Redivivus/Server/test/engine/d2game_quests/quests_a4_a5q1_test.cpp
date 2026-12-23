@@ -50,7 +50,7 @@ TEST_CASE("quests: A5Q1 InitData wires the Siege on Harrogath slot") {
     CHECK(tQuest.pSequence == A5Q1::SequenceFilter);
     // Printed QUEST_UnknownDuplicate1 (32) is consumed as the internal slot 32, Rescue on Mount Arreat.
     CHECK((int)tQuest.nSequenceQuestId == (int)QUESTINT_RescueOnMountArreat);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[8] == A5Q1::MonsterKilledCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[8] == A5Q1::MonsterKilledCallback);
     REQUIRE(tQuest.pQuestSpecificData.pA5Q1 != nullptr);
     CHECK(tQuest.pQuestSpecificData.pA5Q1->bShenkSpawned == 0);
     CHECK(GossipStrings(&tQuest, 0, kLarzuk) == std::vector<int>{0x4e6d});

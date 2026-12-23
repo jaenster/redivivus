@@ -612,7 +612,7 @@ void __fastcall InitObject(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnitGUI
     pUnit->uTypeData.pUnitDataObject->nShrineId = 0;
     const int32_t nClassId = UnitGetClass(pUnit);
     GAME::Event::ClearTimerList(pGame, pUnit);
-    if ((uint16_t)nClassId >= 0x23d) {
+    if ((uint16_t)nClassId >= NUM_OBJECTS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x260);
       exit(-1);
     }

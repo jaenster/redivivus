@@ -2403,7 +2403,7 @@ static DRLG_LEVEL * sFixDrlgLevelForSpiderForest(DRLG_LEVEL * pLevel) {
         aSubLevels[nParent].apLinks[aSubLevels[nParent].nLinkCount] = pNew;
         pNew->pParent = &aSubLevels[nParent];
         aSubLevels[nParent].nLinkCount++;
-        if (aSubLevels[nParent].nLinkCount > 3) {
+        if (aSubLevels[nParent].nLinkCount > JUNGLE_MAX_ATTACH) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x63e);
             exit(-1);
         }
@@ -2758,7 +2758,7 @@ retry:
                     if (pFlagMap[y * nGridW + x] & 0x80) {
                         nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x69];
                     }
-                    if (!nTile) {
+                    if (nTile == PRESET_DEF_NONE) {
                         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78c);
                         exit(-1);
                     }
@@ -2767,7 +2767,7 @@ retry:
                 }
             } else if (pFlagMap[y * nGridW + x] >= 0x10) {
                 nTile = gaWildernessLevelSeedOffsets[(pFlagMap[y * nGridW + x] >> 4) + 0x59];
-                if (!nTile) {
+                if (nTile == PRESET_DEF_NONE) {
                     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x799);
                     exit(-1);
                 }

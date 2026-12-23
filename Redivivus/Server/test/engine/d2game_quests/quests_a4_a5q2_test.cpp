@@ -67,7 +67,7 @@ TEST_CASE("quests: A5Q2 InitData wires the Rescue on Mount Arreat slot") {
     CHECK(tQuest.pSequence == A5Q2::SequenceFilter);
     // Printed QUEST_SpokeToMalachai (33) is consumed as the internal slot 33, Prison of Ice.
     CHECK((int)tQuest.nSequenceQuestId == (int)QUESTINT_PrisonOfIce);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0xe] == A5Q2::PlayerJoinedGameCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] == A5Q2::PlayerJoinedGameCallback);
     REQUIRE(tQuest.pQuestSpecificData.pA5Q2 != nullptr);
     CHECK(tQuest.pQuestSpecificData.pA5Q2->sQuestGUID.nPlayerCount == 0);
     CHECK(tQuest.pQuestSpecificData.pA5Q2->nWussieMonsterCount == 0);
@@ -116,11 +116,11 @@ TEST_CASE("quests: A5Q2 Qual-Kehk accepts the quest and pays one to three runes 
     A5Q2::NpcDeactivateCallback(pQuest, &tClose);
     CHECK(pBlock->bQualKehkActivated == 1);
     pBlock->nPrisonersKilledByMonsters = 0;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A5Q2::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A5Q2::NpcDeactivateCallback;
     A5Q2::NpcDeactivateCallback(pQuest, &tClose);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bQualKehkActivated == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
 
     // 0x4e8e without RewardAwaits: only the gossip packet; another message: nothing.
     D2QuestArgStrc tReward = Message(pGame, tPlayer.pUnit, pQual, kQualKehk, 0x4e8e);
@@ -136,12 +136,12 @@ TEST_CASE("quests: A5Q2 Qual-Kehk accepts the quest and pays one to three runes 
     Set(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_JustCompleted);
     Set(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x05);
     pQuest->nStateFlag = 3;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A5Q2::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A5Q2::NpcDeactivateCallback;
     tPlayer.Drain();
     A5Q2::ScrollMessageCallback(pQuest, &tReward);
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pQuest->nStateFlagPrev == 0xd);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     CHECK(CarriedRunes(pGame, tPlayer.pUnit) == 3);
     CHECK(Has(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Completed));
     CHECK_FALSE(Has(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_RewardAwaits));
@@ -270,12 +270,12 @@ TEST_CASE("quests: A5Q2 levels, the sequence filter and the join and rejoin rest
         ClearRescue(pRecord);
         pQuest->nStateFlag = 2;
         pQuest->nStateFlagPrev = 0;
-        pQuest->sStateFunctions.fpQuestStateHandler[2] = A5Q2::NpcDeactivateCallback;
+        pQuest->sStateFunctions.pCallback[2] = A5Q2::NpcDeactivateCallback;
         D2QuestArgStrc t = Level(pGame, tPlayer.pUnit, 0x6e, nLevel);
         A5Q2::ChangedLevelCallback(pQuest, &t);
         CHECK(pQuest->nStateFlag == 3);
         CHECK(pQuest->nStateFlagPrev == 1);
-        CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+        CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
         CHECK(Has(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x03));
     }
     D2QuestArgStrc tHighlands = Level(pGame, tPlayer.pUnit, 0x6e, 0x6f);

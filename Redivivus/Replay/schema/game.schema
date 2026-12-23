@@ -746,7 +746,7 @@ D2QuestSpecificDataUnion.pA1Q0 undefined # "added: missing quest union member (a
 D2QuestSpecificDataUnion.pA4Q0 undefined # "added: missing quest union member (assigned =0 in code)"; never selected by the when rule
 D2QuestSpecificDataUnion.pA4Q4 undefined # "added: missing quest union member (assigned =0 in code)"; never selected by the when rule
 # == D2QuestDataCallbacksStrc ==
-D2QuestDataCallbacksStrc.fpQuestStateHandler func # quest state handler table
+D2QuestDataCallbacksStrc.pCallback func # quest state handler table
 # == D2BitBufferStrc ==
 D2BitBufferStrc.pBuffer own_array len=nBitLength/8 as uint8_t # the bit buffer's bytes; buffers are 0x60 (QuestRecord.cpp:78) or 8 (PlayerIntro.cpp:146), nBitLength their size in bits
 # == D2QuestTimerStrc ==

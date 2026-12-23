@@ -27,7 +27,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2WaypointStrc) == 0x10, "D2_NEW_AT
 
 
 namespace D2Common::Waypoints {
-int32_t nWaypointsBitMasksSize = 0x70; D2_GLOBAL_GUARD(nWaypointsBitMasksSize, "D2Common::Waypoints::nWaypointsBitMasksSize");
+int32_t sgNumAddress = MAX_WAYPOINT_FIELDS; D2_GLOBAL_GUARD(sgNumAddress, "D2Common::Waypoints::sgNumAddress");
 uint16_t aaWaypointsBitMasks[112][2] = {
     { 0x1, 0x1 },
     { 0x1, 0x2 },
@@ -193,11 +193,11 @@ uint32_t __stdcall CheckWaypoint(D2WaypointStrc * pHistory, uint16_t nWaypointId
     if (!pHistory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
       exit(-1);
-    } else if (nWaypointsBitMasksSize != 0x70) {
+    } else if (sgNumAddress != MAX_WAYPOINT_FIELDS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     } else {
-      if (!(nWaypointId < 112)) {
+      if (!(nWaypointId < MAX_WAYPOINT_FIELDS)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1);
         exit(-1);
       }
@@ -211,11 +211,11 @@ void __stdcall EnableWaypoint(D2WaypointStrc * pHistory, uint16_t nWaypointId) {
     if (!pHistory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed);
       exit(-1);
-    } else if (nWaypointsBitMasksSize != 0x70) {
+    } else if (sgNumAddress != MAX_WAYPOINT_FIELDS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xee);
       exit(-1);
     } else {
-      if (!(nWaypointId < 0x70)) {
+      if (!(nWaypointId < MAX_WAYPOINT_FIELDS)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf1);
         exit(-1);
       }

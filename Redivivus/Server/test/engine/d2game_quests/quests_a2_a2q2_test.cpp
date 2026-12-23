@@ -621,10 +621,10 @@ TEST_CASE("quests: A2Q2 Radament's AI tick in the sewers moves Radament's Lair t
     REQUIRE(tTown.Get() != nullptr);
     pRada->nStateFlag = 2;
     pRada->nStateFlagPrev = 1;
-    pRada->sStateFunctions.fpQuestStateHandler[2] = A2Q1::NpcDeactivateCallback;
+    pRada->sStateFunctions.pCallback[2] = A2Q1::NpcDeactivateCallback;
     A2Q2::AICallbackGreaterMummy(pGame, tTown.Get());
     CHECK(pRada->nStateFlag == 2);
-    CHECK(pRada->sStateFunctions.fpQuestStateHandler[2] == A2Q1::NpcDeactivateCallback);
+    CHECK(pRada->sStateFunctions.pCallback[2] == A2Q1::NpcDeactivateCallback);
 
     // In the sewers: slot 2 unhooked, state 3, prev 2 (first time notified), and UpdateQuestRecord
     // (state 3, prev 2) gives the player Step0x04.
@@ -634,15 +634,15 @@ TEST_CASE("quests: A2Q2 Radament's AI tick in the sewers moves Radament's Lair t
     REQUIRE(tRadament.Get() != nullptr);
     pRada->pQuestSpecificData.pA2Q1->bRadamentCompleteNotified = 0;
     A2Q2::AICallbackGreaterMummy(pGame, tRadament.Get());
-    CHECK(pRada->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pRada->sStateFunctions.pCallback[2] == nullptr);
     CHECK(pRada->nStateFlag == 3);
     CHECK(pRada->nStateFlagPrev == 2);
     CHECK(pRada->pQuestSpecificData.pA2Q1->bRadamentCompleteNotified == 1);
     CHECK(Has(pRecord, QUEST_RadamentsLair, QUESTSTATE_Step0x04));
     // Already at state 3 with prev 2: no more ticks.
-    pRada->sStateFunctions.fpQuestStateHandler[2] = A2Q1::NpcDeactivateCallback;
+    pRada->sStateFunctions.pCallback[2] = A2Q1::NpcDeactivateCallback;
     A2Q2::AICallbackGreaterMummy(pGame, tRadament.Get());
-    CHECK(pRada->sStateFunctions.fpQuestStateHandler[2] == A2Q1::NpcDeactivateCallback);
+    CHECK(pRada->sStateFunctions.pCallback[2] == A2Q1::NpcDeactivateCallback);
     // State 3 with prev 1: prev 2 again, but no new broadcast once notified.
     pRada->nStateFlagPrev = 1;
     A2Q2::AICallbackGreaterMummy(pGame, tRadament.Get());

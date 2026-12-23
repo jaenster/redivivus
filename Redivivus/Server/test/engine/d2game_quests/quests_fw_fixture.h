@@ -57,7 +57,7 @@ inline int SpyCount(D2QuestDataStrc * pQuest, int nEvent) {
 // case installs afterwards. QuestScope puts the handlers back.
 inline void UnhookAll(::SGAMEDATA * pGame, int nEvent) {
     for (D2QuestDataStrc * p = pGame->pQuestControl->pQuestData; p; p = p->pPrev) {
-        p->sStateFunctions.fpQuestStateHandler[nEvent] = nullptr;
+        p->sStateFunctions.pCallback[nEvent] = nullptr;
     }
 }
 

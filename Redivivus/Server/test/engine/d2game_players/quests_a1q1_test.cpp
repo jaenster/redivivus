@@ -53,11 +53,11 @@ TEST_CASE("d2game players: quests Den of Evil accepting from Akara moves to stat
     CHECK(pQuest->nStateFlag == 1);
 
     // NpcDeactivateCallback (00218027): only with Akara as the target; the player is not Akara.
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A1Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A1Q1::NpcDeactivateCallback;
     D2QuestArgStrc tDeact = MakeArg(tPlayer.pGame, 2, tPlayer.pUnit, tPlayer.pUnit);
     A1Q1::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->pQuestSpecificData.pA1Q1->bAcceptedQuest == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A1Q1::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A1Q1::NpcDeactivateCallback);
 }
 
 TEST_CASE("d2game players: quests Den of Evil reward from Akara completes the quest and grants a skill point") {
@@ -92,7 +92,7 @@ TEST_CASE("d2game players: quests Den of Evil reward from Akara completes the qu
     CHECK(Has(pRecord, QUEST_Respec, QUESTSTATE_RewardAwaits));
     CHECK(D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, UNITSTAT_newskills, 0) == nSkillsBefore + 1);
     CHECK(Q::HasPlayerParticipated(pQuest, UnitGetId(tPlayer.pUnit)));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_newskills, nSkillsBefore, 0);
 
     // The respec sub-quest helpers (00217633, 00217686).

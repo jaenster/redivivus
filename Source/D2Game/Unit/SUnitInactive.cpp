@@ -821,7 +821,7 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
             if (eOldAlign == 2) {
               GAME::Targets::AddNodeToTable(pGame, pMonster, nullptr, D2_UNIT_NODES_GOOD);
             } else {
-              if (eOldAlign != 1) {
+              if (eOldAlign != ALIGNMENT_NEUTRAL) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x691);
                 exit(-1);
               }

@@ -641,7 +641,7 @@ void __stdcall FreeTileCache(D2TileLibraryHeaderStrc * pProject, int32_t nUnused
         D2_FREE_AT(pProject, ".\\SRC\\Tilecmp.cpp", 0x262);
         return;
       }
-      if (pProject->dwFlags & 8U) {
+      if (pProject->dwFlags & TILEPROJECT_FEWBLOCKS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x267);
         exit(-1);
       }
@@ -985,7 +985,7 @@ void __stdcall ProcessAllTilePixels(D2TileLibraryHeaderStrc * pProject, void * p
       exit(-1);
     } else {
       D2TileLibraryEntryStrc* pTileEntry;
-      if (!(pProject->dwFlags & 1)) {
+      if (!(pProject->dwFlags & TILEPROJECT_FLAG_24BIT)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3eb);
         exit(-1);
       }
@@ -1057,7 +1057,7 @@ static void __stdcall sCompressSubTile(D2GroundSubTileStrc * pDstSubTile, D2Grou
       return;
     }
 
-    if (!(pDstSubTile->wFormat & 0x2000)) {
+    if (!(pDstSubTile->wFormat & TILECOMP_GAMESQUARE)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x43b);
       exit(-1);
     }
@@ -1072,7 +1072,7 @@ void __stdcall DeepCopyWithRecompression(D2TileLibraryHeaderStrc * pProject24, D
       exit(-1);
     }
 
-    if (!(pProject24->dwFlags & 1)) {
+    if (!(pProject24->dwFlags & TILEPROJECT_FLAG_24BIT)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x450);
       exit(-1);
     }

@@ -98,11 +98,11 @@ TEST_CASE("quests: A1Q4 the Inifuss tree drops the Scroll of Inifuss once") {
 
     // The first real operate: state 4, the scroll on the ground, prev 2, the drop handler (slot 9)
     // hooked, the scroll's GUID, one held item, the tree Operating and remembered.
-    pQuest->sStateFunctions.fpQuestStateHandler[9] = nullptr;
+    pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] = nullptr;
     A1Q4::OperateFuncActivateInifussTree(&tOp);
     CHECK(pQuest->nStateFlag == 4);
     CHECK(pQuest->nStateFlagPrev == 2);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[9] == A1Q4::PlayerDroppedWithQuestItemCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] == A1Q4::PlayerDroppedWithQuestItemCallback);
     const std::vector<uint32_t> aItems = tSpawns.Added(UNIT_ITEM);
     REQUIRE(aItems.size() == 1);
     UNIT * pDropped = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);

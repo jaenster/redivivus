@@ -5338,7 +5338,7 @@ BOOL __fastcall EquipItemAtBestBodyLoc(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, 
     if (nPutResult) {
       nPutResult = D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pInventory, pItem, eBodyLoc);
       if (nPutResult) {
-        if (eBodyLoc == 0xb || eBodyLoc == 0xc) {
+        if (eBodyLoc == INVBODYLOC_RARM2 || eBodyLoc == INVBODYLOC_LARM2) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1656);
           exit(-1);
         } else {

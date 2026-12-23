@@ -166,7 +166,7 @@ TEST_CASE("quests: A3Q4 the whole chain from Cain to Alkor's potion, copied to t
     CHECK(Has(pRecord, QUEST_TheGoldenBird, QUESTSTATE_Step0x02));
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pBlock->bCainToldAboutTome == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q4::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q4::NpcDeactivateCallback);
     CHECK(pBlock->nGoldenBirdState == 2);
     CHECK(Has(pMate, QUEST_TheGoldenBird, QUESTSTATE_Step0x02));
     // NpcDeactivate with Cain: journal 2, flag cleared.
@@ -273,9 +273,9 @@ TEST_CASE("quests: A3Q4 pickups, the boss drop and the carrier bookkeeping") {
     A3Q4::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pBlock->nBirdItemCount == 0);
     Unset(pRecord, QUEST_TheGoldenBird, QUESTSTATE_Completed);
-    pQuest->sStateFunctions.fpQuestStateHandler[8] = A3Q4::MonsterKilledCallback;
+    pQuest->sStateFunctions.pCallback[8] = A3Q4::MonsterKilledCallback;
     A3Q4::MonsterKilledCallback(pQuest, &tKill);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
     CHECK(pBlock->nBirdItemCount == 1);
     CHECK_FALSE(pBlock->bBirdDropEnabled);
     CHECK(pBlock->bBirdItemGiven);
@@ -424,8 +424,8 @@ TEST_CASE("quests: A3Q4 rejoin restore, the sequence filter and InitData") {
     A3Q4::InitData(pQuest);
     CHECK(pQuest->nQuestIdReal == QUEST_TheGoldenBird);
     CHECK(pQuest->nSequenceQuestId == QUEST_SpokeToHratli);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[9] == A3Q4::PlayerDroppedWithQuestItemCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[10] == A3Q4::PlayerLeavesGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] == A3Q4::PlayerDroppedWithQuestItemCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[10] == A3Q4::PlayerLeavesGameCallback);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q4 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q4->bCanDropBird == 1);
     CHECK(pQuest->pQuestSpecificData.pA3Q4->bBirdDropEnabled);

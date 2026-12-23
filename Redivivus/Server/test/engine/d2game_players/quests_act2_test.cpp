@@ -35,12 +35,12 @@ TEST_CASE("d2game players: quests Radament Atma's dialog accepts and rewards") {
     // NpcDeactivateCallback with Atma: broadcast prev 1, flag cleared, slot 2 unhooked.
     ScopedNpc tAtma(tPlayer, kAtma);
     REQUIRE(tAtma.Get() != nullptr);
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A2Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A2Q1::NpcDeactivateCallback;
     D2QuestArgStrc tDeact = MakeArg(tPlayer.pGame, 2, tPlayer.pUnit, tAtma.Get());
     A2Q1::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bSpokeToAtma == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
 
     // NpcActivateCallback: RewardAwaits -> row 3.
     Set(pRecord, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits);

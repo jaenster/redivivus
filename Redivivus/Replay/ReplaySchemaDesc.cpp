@@ -37,6 +37,7 @@ const struct {
     const char * szOld;
     const char * szNew;
 } kRenamedFields[] = {
+    {"D2QuestDataCallbacksStrc", "fpQuestStateHandler", "pCallback"},
     {"D2AiGeneralStrc", "fpFunction", "pfnAi"},
     {"DRLG_ROOM", "pRoomTiles", "ptDrlgTiles"},
     {"D2DynamicPathStrc", "pTargetUnit", "hTarget"},

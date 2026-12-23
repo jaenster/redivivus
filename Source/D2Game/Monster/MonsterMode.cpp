@@ -535,7 +535,7 @@ void __fastcall TryDropTreasure(::SGAMEDATA * pGame, D2ModeChangeStrc * pUnitKil
       if (FlagBit_D2UnitStrc_eUnitFlags_17(pUnit)) {
         return;
       }
-      /* bonewall */ if (UnitGetClass(pUnit) == 0x158) {
+      /* bonewall */ if (UnitGetClass(pUnit) == MONSTERCLASS_BONEWALL) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f8);
         exit(-1);
       } else {

@@ -514,7 +514,7 @@ static void __fastcall OnTowerComplete(D2QuestDataStrc * pQuestData) {
     if (!pQuestData->pQuestSpecificData.pA1Q5->nPlayersForRewardCount) {
       pQuestData->bIsActive = '\0';
     } else {
-      pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+      pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
     }
 }
 
@@ -852,7 +852,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     if (pQuestData->bIsNotIntroduction != '\0') {
       eD2Quests nQuestId;
       DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q5.cpp", 0x3b1);
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+      pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
       SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q5.cpp", 0x3b3);
       pA1Q5Data->bQuestCompleted = true;
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteForPlayersInTower);
@@ -860,12 +860,12 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       if (!pQuestData->pQuestSpecificData.pA1Q5->nPlayersForRewardCount) {
         pQuestData->bIsActive = '\0';
       } else {
-        pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+        pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
       }
 
       pA1Q5Data->bRewardDistributed = true;
       nQuestId = pQuestData->nQuestIdReal;
-      pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
+      pQuestData->sStateFunctions.pCallback[8] = (QUESTCALLBACKFN)0x0;
       SetQuestRecordState(pQuestArgs->pGame, nQuestId, QUESTSTATE_JustCompleted);
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetRewardForPlayersInTower);
       SetCompletionForTrackedPlayers(pQuestArgs->pGame, &pA1Q5Data->sQuestGUID, pQuestData->nQuestIdReal, 0x25);
@@ -942,12 +942,12 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
     pQuestData->nQuestIdReal = QUEST_ForgottenTower;
     pQuestData->pNpcMessages = A1Q5::aNpcGossipData;
     pQuestData->nStateFlagPrev = 0;

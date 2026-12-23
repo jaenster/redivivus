@@ -3861,7 +3861,7 @@ BOOL __stdcall InitAnimMode(UNIT * pUnit) {
         return 1;
       case UNIT_OBJECT: {
         int nNewMode = nAnimMode;
-        if (nNewMode >= 8) {
+        if (nNewMode >= NUM_OBJECTMODES) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x98a);
           exit(-1);
         }

@@ -315,7 +315,7 @@ void __stdcall RecordCurrentStep() {
     }
 
     int nPlaybackPos = gpCurrentGameRecord->nRecordReadCurr;
-    if (nPlaybackPos >= 500) {
+    if (nPlaybackPos >= RECORDS_PER_HOLDER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x189);
       exit(-1);
     }

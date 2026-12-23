@@ -764,7 +764,7 @@ void __fastcall SetAct(SCLIENT * pClient, uint8_t nAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ea);
       exit(-1);
     } else {
-      if (!(nAct < 5)) {
+      if (!(nAct < NUM_ACTS)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7eb);
         exit(-1);
       }

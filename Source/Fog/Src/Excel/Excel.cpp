@@ -514,7 +514,7 @@ D2BinFieldExcelStrc * __stdcall CreateBinFieldExcelAndFillData(char * pD2Archive
       D2_FREE_POOL_AT(nullptr, pBinFieldExcel, ".\\Src\\Excel\\Excel.cpp", 0x9b);
       return nullptr;
     }
-    if ((uint32_t)pBinFieldExcel->nColumnCount > 0x118) {
+    if ((uint32_t)pBinFieldExcel->nColumnCount > EXCELMAXCELLS) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x67);
       exit(-1);
     }
@@ -646,14 +646,14 @@ void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel
                   *(uint32_t*)pDst = *(uint32_t*)szCode;
                   break;
                 case FIELDTYPE_CODE1:
-                  if ((int)nIndex > 0xff) {
+                  if ((int)nIndex > UCHAR_MAX) {
                     ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x156);
                     exit(-1);
                   }
                   *pDst = szCode[0];
                   break;
                 case FIELDTYPE_CODE2:
-                  if ((int)nIndex > 0xffff) {
+                  if ((int)nIndex > USHRT_MAX) {
                     ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x15a);
                     exit(-1);
                   }

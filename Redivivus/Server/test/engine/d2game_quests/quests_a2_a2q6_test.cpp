@@ -135,14 +135,14 @@ TEST_CASE("quests: A2Q6 Jerhyn and Meshif dialogs move the state and complete th
     // Sun's sequence filter runs (A2Q3 SequenceFilter: live and not at 5, it returns without a change).
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 1;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = nullptr;
+    pQuest->sStateFunctions.pCallback[2] = nullptr;
     pSun->bIsNotIntroduction = 1;
     pSun->nStateFlag = 0;
     tPlayer.Drain();
     Message(A2Q6::ScrollMessageCallback, pQuest, tPlayer, kJerhyn, 0x1ae, tJerhyn.Get());
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pBlock->bJerhynSpokeFlag == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A2Q6::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A2Q6::NpcDeactivateCallback);
     CHECK(pSun->nStateFlag == 0);
     CHECK(HasBytes(tPlayer.Drain(), {0x27}));
 
@@ -152,7 +152,7 @@ TEST_CASE("quests: A2Q6 Jerhyn and Meshif dialogs move the state and complete th
     A2Q6::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bJerhynSpokeFlag == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     CHECK(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x02));
     // No flag set: nothing.
     pQuest->nStateFlagPrev = 0x22;
@@ -171,7 +171,7 @@ TEST_CASE("quests: A2Q6 Jerhyn and Meshif dialogs move the state and complete th
     CHECK(pBlock->bDragoneyeSpokenFlag == 1);
     CHECK(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x04));
     CHECK_FALSE(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x03));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A2Q6::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A2Q6::NpcDeactivateCallback);
     // Other Jerhyn messages are ignored.
     Message(A2Q6::ScrollMessageCallback, pQuest, tPlayer, kJerhyn, 0x1bb, tJerhyn.Get());
     CHECK(pQuest->nStateFlag == 5);
@@ -239,11 +239,11 @@ TEST_CASE("quests: A2Q6 Tyrael's portal is refused in town and the dialog close 
     A2Q6::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 0x22);
     pBlock->bTyraelPortalFlag = 1;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A2Q6::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A2Q6::NpcDeactivateCallback;
     A2Q6::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 4);
     CHECK(pBlock->bTyraelPortalFlag == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
 }
 
 TEST_CASE("quests: A2Q6 Duriel's death credits the killer, arms the end timer and opens Tyrael's door") {
@@ -265,8 +265,8 @@ TEST_CASE("quests: A2Q6 Duriel's death credits the killer, arms the end timer an
     pQuest->nStateFlag = 2;
     pBlock->bTyraelObjectPresent = 1;
     pBlock->nTyraelObjectGUID = (int32_t)UnitGetId(tDoor.Get());
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A2Q6::NpcDeactivateCallback;
-    pQuest->sStateFunctions.fpQuestStateHandler[8] = A2Q6::MonsterKilledCallback;
+    pQuest->sStateFunctions.pCallback[2] = A2Q6::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[8] = A2Q6::MonsterKilledCallback;
     tPlayer.Drain();
     D2QuestArgStrc tKill = MakeArg(pGame, 8, tPlayer.pUnit, tDuriel.Get());
     A2Q6::MonsterKilledCallback(pQuest, &tKill);
@@ -279,8 +279,8 @@ TEST_CASE("quests: A2Q6 Duriel's death credits the killer, arms the end timer an
     CHECK(pTimer->pQuest == pQuest);
     // The killer with no progress gets Step0x05 (tomb entered).
     CHECK(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x05));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
     CHECK(pBlock->bTombEntered == 1);
     CHECK(pBlock->pDurielKillRoom == D2Common::Units::UnitGetRoom(tDuriel.Get()));
     CHECK(pBlock->nDurielState == 2);

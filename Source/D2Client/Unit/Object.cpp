@@ -632,7 +632,7 @@ static void sUpdateAnimation(::UNIT * pUnit) {
 // Sets an object unit's animation mode and recomputes its collision/targetable/shadow state (used for portals and other interactive objects). nParam2 (0..7) selects the new ObjectAnimMode; handles special transitions (open<->close, death->operate) using the ObjectsTxt FrameCnt/Start frame tables. Toggles UNITFLAG_TARGETABLE from bTargetable, blocks or removes the unit's collision path on the relevant mode changes, reloads the unit COF, sets the starting GFX frame, and finally sets/clears UNITFLAG_DRAWSHADOW from the ObjectsTxt BlocksLight table for the current mode. Halts if nParam2 > 7.
 static void __stdcall sHandlePortalOpen(int32_t bTargetable, int32_t nParam2, ::UNIT * pUnit) {
     D2ObjectsTxt* pTxtLine = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine;
-    if (nParam2 >= 8) {
+    if (nParam2 >= NUM_OBJECTMODES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x210);
       exit(-1);
     }

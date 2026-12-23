@@ -22,7 +22,7 @@ D2QuestDataStrc * Guardian(TestPlayer & tPlayer) {
 }
 
 void ClearGuardianHooks(D2QuestDataStrc * pQuest) {
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = nullptr;
+    pQuest->sStateFunctions.pCallback[2] = nullptr;
 }
 
 }  // namespace
@@ -134,14 +134,14 @@ TEST_CASE("quests: A3Q6 Ormus's charge, the deactivate and the Durance level jou
     // SequenceFilter: introduced at state 0 -> state 1 and slot 2 hooked; always true.
     CHECK(A3Q6::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q6::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q6::NpcDeactivateCallback);
     pQuest->nStateFlag = 0;
     ClearGuardianHooks(pQuest);
     // Entering Durance 1 (0x62) does the same.
     D2QuestArgStrc tDurance1 = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 0x61, 0x62);
     A3Q6::ChangedLevelCallback(pQuest, &tDurance1);
     CHECK(pQuest->nStateFlag == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q6::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q6::NpcDeactivateCallback);
 
     // Ormus 0x274 without Lam Esen's game flag: state 3 (a3q6.cpp:0x1d3), accepted.
     D2QuestArgStrc tCharge = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kOrmus, 0x274);
@@ -166,7 +166,7 @@ TEST_CASE("quests: A3Q6 Ormus's charge, the deactivate and the Durance level jou
     A3Q6::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(pBlock->bAcceptedQuest == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     A3Q6::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 2);
 
@@ -319,7 +319,7 @@ TEST_CASE("quests: A3Q6 Mephisto's death completes, drops soulstones and opens t
     // Step0x11); the Act I mate is not in Act III, so CannotComplete; the timer started; the game's
     // JustCompleted; the gate mode 1; approach mode 2; one soulstone per counted player.
     CHECK(pQuest->nStateFlag == 6);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[10] == A3Q6::PlayerLeavesGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[10] == A3Q6::PlayerLeavesGameCallback);
     CHECK(Has(pRecord, QUEST_TheGuardian, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_TheGuardian, QUESTSTATE_JustCompleted));
     CHECK(Has(pRecord, QUEST_TheGuardian, QUESTSTATE_Step0x11));
@@ -550,8 +550,8 @@ TEST_CASE("quests: A3Q6 rejoin restore and InitData") {
     CHECK(pQuest->nInitNo == 6);
     CHECK(pQuest->pActiveFilter == A3Q6::ActiveFilter);
     CHECK(pQuest->pSequence == A3Q6::SequenceFilter);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == A3Q6::MonsterKilledCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == A3Q6::ChangedLevelCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == A3Q6::MonsterKilledCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == A3Q6::ChangedLevelCallback);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q6 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q6->nPlayerCount == 0);
 }

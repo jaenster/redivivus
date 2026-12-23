@@ -2121,7 +2121,7 @@ typedef void (__fastcall *QUESTCALLBACKFN)(struct D2QuestDataStrc * pQuestData, 
 #ifndef D2_DEFINED_D2QuestDataCallbacksStrc
 #define D2_DEFINED_D2QuestDataCallbacksStrc
 struct D2QuestDataCallbacksStrc {
-    /* 0x00 */ QUESTCALLBACKFN fpQuestStateHandler[15];
+    /* 0x00 */ QUESTCALLBACKFN pCallback[15];
 };
 #endif // D2_DEFINED_D2QuestDataCallbacksStrc
 #ifndef D2_DEFINED_D2QuestSpecificDataUnion

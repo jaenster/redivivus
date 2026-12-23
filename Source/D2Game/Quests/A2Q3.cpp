@@ -59,7 +59,7 @@ BOOL __fastcall NotifyTaintedSunComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
     return 0;
 }
 
-// A2Q3 "The Tainted Sun" - state-10 quest-event callback (registered in fpQuestStateHandler[10]).
+// A2Q3 "The Tainted Sun" - state-10 quest-event callback (registered in pCallback[10]).
 // Calls SetRewardAndFinishFlags then removes the acting player from the quest's participant GUID list
 // (or removes all, GUID -1, when pPlayer is null). No quest-record GetQuestState/SetQuestState here.
 // 1.14d mac: 00224c8d
@@ -177,7 +177,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     return false;
 }
 
-// A2Q3 - state-0 quest-event callback (fpQuestStateHandler[0], Q11_Callback_00): drives monster gossip
+// A2Q3 - state-0 quest-event callback (pCallback[0], Q11_Callback_00): drives monster gossip
 // about the Tainted Sun. If RewardAwaits -> gossip msg 3. Else if not CannotComplete: msg 4 if this player
 // already participated, otherwise pick a msg from gdwQ10QuestStateMessages[stateFlag] when the intro is done,
 // quest not Completed and stateFlag<=3. AddGossipMessageOnMonster shows the chosen line. Read-only on record.
@@ -403,7 +403,7 @@ static void __stdcall OnPlayerInteract(D2QuestDataStrc * pQuestData, ::UNIT * pU
     pA2Q3Data->bSunDarkened = true;
 }
 
-// A2Q3 - state-0xd quest-event callback (fpQuestStateHandler[0xd], Q11_Callback_13): re-syncs server
+// A2Q3 - state-0xd quest-event callback (pCallback[0xd], Q11_Callback_13): re-syncs server
 // stateFlag from a player's saved record on (re)entry. If record is Completed or RewardAwaits ->
 // SetQuestRecordState JustCompleted and return. Else only proceeds if Step0x02 is set: re-runs the start
 // (OnPlayerInteract) then sets stateFlag/prev from progress sub-states (Step0x04->3, Step0x03->2, else 1).
@@ -704,7 +704,7 @@ uint8_t __fastcall GetTaintedSunFlag(D2QuestDataStrc * pCallerQuestData) {
     return 0;
 }
 
-// A2Q3 - state-0xb quest-event callback (fpQuestStateHandler[0xb], Q11_Callback_11): handles NPC turn-in /
+// A2Q3 - state-0xb quest-event callback (pCallback[0xb], Q11_Callback_11): handles NPC turn-in /
 // gossip messages. msg 0x15c on class 0xb1 (Fara/quest NPC): advances display state to 2 and stateFlag to 2,
 // syncing records via UpdateQuestRecord. msgs 0x16a..0x174: if record is JustCompleted, broadcast display
 // state 0xd and set stateFlag 5 (finalize) + run sequence filter; then on RewardAwaits, flip the record to
@@ -802,7 +802,7 @@ static void __stdcall StartDarknessTimer(D2QuestDataStrc * pQuestData) {
     pQuestSpecificData->bDarknessTimerArmed = 1;
 }
 
-// A2Q3 - state-3 quest-event callback (fpQuestStateHandler[3], Q11_Callback_03): reacts to map/level enters.
+// A2Q3 - state-3 quest-event callback (pCallback[3], Q11_Callback_03): reacts to map/level enters.
 // On indices 0x2c/0x2d with stateFlag 0 and intro done -> StartDarknessTimer (schedule darkening). On index
 // 0x28 with bAcceptedQuest -> BeginTaintedSun and, on success, sync records (UpdateQuestRecord) and
 // clear bAcceptedQuest. On gossip control 0x28: remove player from GUID list and bump stateFlag 2->3. No record reads.
@@ -843,11 +843,11 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
     pQuestData->pNpcMessages = A2Q3::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;

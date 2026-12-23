@@ -195,7 +195,7 @@ static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint
       return 1;
     }
 
-    if (pnTestDir[2] == 0xff) {
+    if (pnTestDir[2] == PATH_DIR_NULL) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c);
       exit(-1);
     }

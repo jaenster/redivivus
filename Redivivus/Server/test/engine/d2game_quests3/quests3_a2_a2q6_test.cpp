@@ -70,7 +70,7 @@ TEST_CASE("quests: A2Q6 Tyrael's portal home moves the quest to 4 and locks the 
     pQuest->nStateFlag = 3;
     pBlock->bTyraelPortalSpawnLock = 0;
     pBlock->bTyraelPortalFlag = 0;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = nullptr;
+    pQuest->sStateFunctions.pCallback[2] = nullptr;
     // Another message from Tyrael: nothing.
     D2QuestArgStrc tOther = MakeMessageArg(pGame, tPlayer.pUnit, kTyrael, 0x12f);
     A2Q6::ScrollMessageCallback(pQuest, &tOther);
@@ -86,7 +86,7 @@ TEST_CASE("quests: A2Q6 Tyrael's portal home moves the quest to 4 and locks the 
     CHECK(pBlock->bTyraelPortalSpawnLock == 1);
     CHECK(pBlock->bTyraelPortalFlag == 1);
     CHECK(pBlock->bPortalSpawnInProgress == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A2Q6::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A2Q6::NpcDeactivateCallback);
     CHECK(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_CannotCompleteQuestInGame));
     CHECK_FALSE(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x03));
 

@@ -569,14 +569,14 @@ static D2CelFileCacheEntryStrc * __stdcall sLoadDCC(D2GfxDataStrc * pGfxData, ch
           pCelData->dwVersion = aHeader[0];
           pCelData->dwEncoding = aHeader[2];
           uint32_t dwTotalCels = pCelData->nFramesPerDirection * pCelData->nDirections;
-          if (dwTotalCels >= 0x4000) {
+          if (dwTotalCels >= OFFSET_ARRAYSIZE) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x444);
             exit(-1);
           }
 
           Fog::Source::SFile::ErrorManagerFReadFile((FILEREC*)szText, gdwSpriteCacheThreshold, dwTotalCels * sizeof(uint32_t), nullptr, nullptr, nullptr, 0);
           Fog::Source::SFile::ErrorManagerFCloseFile((FILEREC*)szText);
-          if (pCelData->nDirections >= 0x21) {
+          if (pCelData->nDirections >= MAX_DIROFFSETS) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x449);
             exit(-1);
           }
@@ -1346,7 +1346,7 @@ static int __stdcall sLoadCelFileAndCache(D2GfxDataStrc * pGfxData, int32_t nDir
     pGfxNode->tGfxBlock.nDirectionsPlus1 = (uint8_t)pCelEntry->nDirections + 1;
     const uint32_t nStartOffset = pCelEntry->adwDirectionOffsets[nStartFrame];
     for (uint32_t nFrame = nStartFrame; nFrame <= nEndFrame; nFrame++) {
-      if (nFrame >= 0x21) {
+      if (nFrame >= MAX_DIROFFSETS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34c);
         exit(-1);
       }
@@ -1434,7 +1434,7 @@ static uint32_t __stdcall sLoadFromArchive(D2CelFileCacheEntryStrc * pCelData, i
     pGfxNode->tGfxBlock.nDirectionsPlus1 = (uint8_t)pCelData->nDirections + 1;
     uint32_t nBaseOffset = pCelData->adwDirectionOffsets[nStartFrame];
     for (uint32_t nFrame = nStartFrame; nFrame <= nEndFrame; ++nFrame) {
-      if (nFrame >= 0x21) {
+      if (nFrame >= MAX_DIROFFSETS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c1);
         exit(-1);
       }

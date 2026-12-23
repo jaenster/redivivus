@@ -3626,7 +3626,7 @@ void __fastcall D2GSPacketHandleTo0xAF(char * pBytes, uint32_t nSize) {
       }
 
       const uint16_t nLength = (uint16_t)nPacketSize;
-      if (bCmd >= 0xaf) {
+      if (bCmd >= NUM_SCMDS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1449);
         exit(-1);
       }
@@ -3738,7 +3738,7 @@ void __fastcall ProcessIncomingPacketBuffer(::UNIT * pUnit) {
       }
 
       bCmd = *pBytes;
-      if (bCmd >= 0xaf) {
+      if (bCmd >= NUM_SCMDS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1531);
         exit(-1);
       }

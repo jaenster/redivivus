@@ -63,7 +63,7 @@ TEST_CASE("d2game players: quests entering an area reaches every level-change ca
     CHECK(pAndy->nStateFlag == 3);
     // A quest without a level handler slot is skipped: unhook A1Q2 and nothing moves it.
     pBurial->nStateFlag = 2;
-    pBurial->sStateFunctions.fpQuestStateHandler[3] = nullptr;
+    pBurial->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = nullptr;
     Q::OnPlayerEnteredArea(pGame, 3, 0x11, tPlayer.pUnit);
     CHECK(pBurial->nStateFlag == 2);
 
@@ -71,7 +71,7 @@ TEST_CASE("d2game players: quests entering an area reaches every level-change ca
     // quest at states 1..4. Only the quests that do not spawn on a level change take part.
     for (D2QuestDataStrc * p = pGame->pQuestControl->pQuestData; p; p = p->pPrev) {
         if (SpawnsOnLevelChange(p->nQuestNoInternal)) {
-            p->sStateFunctions.fpQuestStateHandler[3] = nullptr;
+            p->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = nullptr;
         }
     }
     for (uint8_t nState = 1; nState <= 4; nState++) {

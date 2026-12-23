@@ -52,8 +52,8 @@ TEST_CASE("quests: A4Q0 Tyrael's greeting shows until the message completes it")
 
     // InitData: slot 0 and 0xb, record 24, the table's one line Tyrael 0x298.
     CHECK(pQuest->nQuestIdReal == QUEST_SpokeToTyrael);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0] == A4Q0::NpcActivateCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xb] == A4Q0::ScrollMessageCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0] == A4Q0::NpcActivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0xb] == A4Q0::ScrollMessageCallback);
     CHECK(GossipStrings(pQuest, 0, kTyrael) == std::vector<int>{0x298});
 
     // NpcActivateCallback: Tyrael, not completed -> row 0; another npc -> nothing.

@@ -549,10 +549,10 @@ TEST_CASE("quests: A3Q3 sequence filter, InitData and the serpent accessors") {
 
     A3Q3::InitData(pQuest);
     CHECK(pQuest->nQuestIdReal == QUEST_BladeOfTheOldReligion);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q3::NpcDeactivateCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[9] == A3Q3::PlayerDroppedWithQuestItemCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xe] == A3Q3::PlayerJoinedGameCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q3::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] == A3Q3::PlayerDroppedWithQuestItemCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] == A3Q3::PlayerJoinedGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
     CHECK(pQuest->pActiveFilter == A3Q3::ActiveFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q3 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q3->nQuestStage == 0);
@@ -616,7 +616,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     CHECK(pBlock->bCanDropBlade);
     CHECK_FALSE(pBlock->bSerpentArrived);
     CHECK(pBlock->nBladeGivenFlag == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == A3Q3::MonsterKilledCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == A3Q3::MonsterKilledCallback);
     UNIT * pBoss = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nSerpentUnitGUID);
     REQUIRE(pBoss != nullptr);
     // A second update: the boss may already drop, no second pack.
@@ -636,7 +636,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     D2QuestArgStrc tKill = MakeArg(tPlayer.pGame, 8, tPlayer.pUnit, pBoss);
     A3Q3::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pBlock->bSerpentItemDropped == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
     CHECK(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x04));
     CHECK(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x02));
     // The boss may no longer drop: nothing.

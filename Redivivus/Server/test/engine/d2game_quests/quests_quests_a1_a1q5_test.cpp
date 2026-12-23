@@ -342,9 +342,9 @@ TEST_CASE("quests: A1Q5 the Countess kill credits the players in the cellar") {
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pBlock->bQuestCompleted);
     CHECK(pBlock->bRewardDistributed);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[10] == A1Q5::PlayerLeavesGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[10] == A1Q5::PlayerLeavesGameCallback);
     CHECK(pQuest->bIsActive == 1);
     CHECK(Has(pRecord, QUEST_ForgottenTower, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_ForgottenTower, QUESTSTATE_JustCompleted));

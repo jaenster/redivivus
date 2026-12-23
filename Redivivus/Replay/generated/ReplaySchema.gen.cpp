@@ -1220,7 +1220,7 @@ static_assert(sizeof(R62) == 132, "D2QuestGUIDStrc: the i686 layout moved; regen
 using R63 = D2QuestDataCallbacksStrc;
 // 63: D2QuestDataCallbacksStrc (i686 60, x86_64 120)
 const F kFields63[] = {
-    {"fpQuestStateHandler", RP_OFF(R63, fpQuestStateHandler), RP_SIZE(R63, fpQuestStateHandler) / 15, 15, {15, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pCallback", RP_OFF(R63, pCallback), RP_SIZE(R63, pCallback) / 15, 15, {15, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R63) == 60, "D2QuestDataCallbacksStrc: the i686 layout moved; regenerate the replay schema");
@@ -6273,8 +6273,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0xbcdcb1f861ea0ea7ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0x6d3f62b4dfdab10eull};
+        0xf71b73df76000807ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0x2708b2d389eb50d6ull};
     return s;
 }
 

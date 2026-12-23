@@ -447,15 +447,15 @@ TEST_CASE("quests: A1Q3 gossip, level change and the three filters") {
     ClearRecord(pRecord);
     pQuest->nStateFlag = 2;
     pQuest->nStateFlagPrev = 0;
-    pQuest->sStateFunctions.fpQuestStateHandler[3] = A1Q3::ChangedLevelCallback;
+    pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = A1Q3::ChangedLevelCallback;
     D2QuestArgStrc tLeave = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 1, 2);
     A1Q3::ChangedLevelCallback(pQuest, &tLeave);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(Has(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_Step0x03));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == nullptr);
     // Another level, another state, a Completed or rewarded player: nothing.
-    pQuest->sStateFunctions.fpQuestStateHandler[3] = A1Q3::ChangedLevelCallback;
+    pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = A1Q3::ChangedLevelCallback;
     pQuest->nStateFlag = 2;
     D2QuestArgStrc tOther = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 2, 3);
     A1Q3::ChangedLevelCallback(pQuest, &tOther);
@@ -465,11 +465,11 @@ TEST_CASE("quests: A1Q3 gossip, level change and the three filters") {
     Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
     A1Q3::ChangedLevelCallback(pQuest, &tLeave);
     CHECK(pQuest->nStateFlag == 2);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == A1Q3::ChangedLevelCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == A1Q3::ChangedLevelCallback);
     // A closed quest unhooks the slot.
     pQuest->bIsNotIntroduction = 0;
     A1Q3::ChangedLevelCallback(pQuest, &tLeave);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == nullptr);
 }
 
 TEST_CASE("quests: A1Q3 per-player journal helpers") {

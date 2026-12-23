@@ -414,7 +414,7 @@ void __fastcall CheckAndReset(D2LightMapStrc * pLight) {
     } else {
       pLight->bFading = 1;
       pLight->nRadiusY = 0;
-      if (pLight->nLightType == 2) {
+      if (pLight->nLightType == LIGHT_TYPE_STATIC) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 400);
         exit(-1);
       }

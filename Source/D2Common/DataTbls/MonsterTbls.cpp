@@ -1390,7 +1390,7 @@ void __fastcall AllocTxtSuperuniques(D2PoolManagerStrc * pMemory) {
     }
 
     for (int i = 0; i < (int)(sizeof(sgtDataTables.pwSuperUniqueLookup) / sizeof(sgtDataTables.pwSuperUniqueLookup[0])); i++) {
-      if ((uint16_t)sgtDataTables.pwSuperUniqueLookup[i] == 0xffff) {
+      if ((uint16_t)sgtDataTables.pwSuperUniqueLookup[i] == SUPERUNIQUE_NONE) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x782);
         exit(-1);
       }
@@ -1519,7 +1519,7 @@ void __fastcall AllocTxtHireling(D2PoolManagerStrc * pMemory) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x817);
           exit(-1);
         }
-        if (sgtDataTables.ptHirelingStats[ii].nId >= 0x100) {
+        if (sgtDataTables.ptHirelingStats[ii].nId >= MAX_HIRELING_ID) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x818);
           exit(-1);
         }

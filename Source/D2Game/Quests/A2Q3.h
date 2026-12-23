@@ -33,7 +33,7 @@ namespace D2Game::Quests::QUESTS::A2Q3 {
 // but NOT yet flagged JustCompleted and NOT flagged CannotComplete. Used to keep clients' quest UI in sync.
 // No state transitions written here - read-only gate, then SendQuestUpdateToPlayer(game,unit,10).
 BOOL __fastcall NotifyTaintedSunComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
-// A2Q3 "The Tainted Sun" - state-10 quest-event callback (registered in fpQuestStateHandler[10]).
+// A2Q3 "The Tainted Sun" - state-10 quest-event callback (registered in pCallback[10]).
 // Calls SetRewardAndFinishFlags then removes the acting player from the quest's participant GUID list
 // (or removes all, GUID -1, when pPlayer is null). No quest-record GetQuestState/SetQuestState here.
 void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
@@ -59,7 +59,7 @@ BOOL __fastcall SendSunRestoredPacket(::SGAMEDATA * pGame, struct UNIT * pUnit, 
 // and the target classId is one of the Viper-cult monsters (0xaf,0xb0,0xb1,0xc6,0xc7,0xc9,0xca,0xd2,0xf4,0xc8),
 // or class 0xb1 with the quest's stateFlag set. Read-only on the quest record.
 bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
-// A2Q3 - state-0 quest-event callback (fpQuestStateHandler[0], Q11_Callback_00): drives monster gossip
+// A2Q3 - state-0 quest-event callback (pCallback[0], Q11_Callback_00): drives monster gossip
 // about the Tainted Sun. If RewardAwaits -> gossip msg 3. Else if not CannotComplete: msg 4 if this player
 // already participated, otherwise pick a msg from gdwQ10QuestStateMessages[stateFlag] when the intro is done,
 // quest not Completed and stateFlag<=3. AddGossipMessageOnMonster shows the chosen line. Read-only on record.
@@ -77,7 +77,7 @@ bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // saved quest record. If not yet Completed/RewardAwaits, reads the live stateFlag and writes the matching
 // progress sub-state: any flag -> Step0x02, ==2 -> Step0x03, ==3 -> Step0x04. Keeps client save in sync.
 BOOL __fastcall UpdateQuestRecord(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
-// A2Q3 - state-0xd quest-event callback (fpQuestStateHandler[0xd], Q11_Callback_13): re-syncs server
+// A2Q3 - state-0xd quest-event callback (pCallback[0xd], Q11_Callback_13): re-syncs server
 // stateFlag from a player's saved record on (re)entry. If record is Completed or RewardAwaits ->
 // SetQuestRecordState JustCompleted and return. Else only proceeds if Step0x02 is set: re-runs the start
 // (OnPlayerInteract) then sets stateFlag/prev from progress sub-states (Step0x04->3, Step0x03->2, else 1).
@@ -106,7 +106,7 @@ void __fastcall InitTaintedSunForAct(::SGAMEDATA * pGame, char nActNo);
 // A2Q3 - GetTaintedSunFlag: accessor returning the A2Q3 bTaintedSunStartedFailed flag (low byte) from the
 // quest-specific data, or 0 if quest data missing. Read-only.
 uint8_t __fastcall GetTaintedSunFlag(struct D2QuestDataStrc * pCallerQuestData);
-// A2Q3 - state-0xb quest-event callback (fpQuestStateHandler[0xb], Q11_Callback_11): handles NPC turn-in /
+// A2Q3 - state-0xb quest-event callback (pCallback[0xb], Q11_Callback_11): handles NPC turn-in /
 // gossip messages. msg 0x15c on class 0xb1 (Fara/quest NPC): advances display state to 2 and stateFlag to 2,
 // syncing records via UpdateQuestRecord. msgs 0x16a..0x174: if record is JustCompleted, broadcast display
 // state 0xd and set stateFlag 5 (finalize) + run sequence filter; then on RewardAwaits, flip the record to
@@ -114,7 +114,7 @@ uint8_t __fastcall GetTaintedSunFlag(struct D2QuestDataStrc * pCallerQuestData);
 // JustCompleted. This is the reward/turn-in finalization path.
 void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 uint8_t __fastcall TimerCheckDarkness(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);
-// A2Q3 - state-3 quest-event callback (fpQuestStateHandler[3], Q11_Callback_03): reacts to map/level enters.
+// A2Q3 - state-3 quest-event callback (pCallback[3], Q11_Callback_03): reacts to map/level enters.
 // On indices 0x2c/0x2d with stateFlag 0 and intro done -> StartDarknessTimer (schedule darkening). On index
 // 0x28 with bAcceptedQuest -> BeginTaintedSun and, on success, sync records (UpdateQuestRecord) and
 // clear bAcceptedQuest. On gossip control 0x28: remove player from GUID list and bump stateFlag 2->3. No record reads.

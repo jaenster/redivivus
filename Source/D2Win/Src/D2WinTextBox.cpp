@@ -435,7 +435,7 @@ uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pChild, int32_t nLineNum
     }
 
     D2WinTextBoxLineStrc* pLine;
-    if (!(nColIndex < 5)) {
+    if (!(nColIndex < MAX_TEXTBOX_COLUMNS)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c5);
       exit(-1);
     }
