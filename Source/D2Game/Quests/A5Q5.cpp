@@ -341,7 +341,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
     if (nMessageIndex == 0x4eb9) {
       if (nNpcId == 0x203) {
-        if (pQuestData->bIsNotIntroduction == '\0') {
+        if (pQuestData->bInThisGame == '\0') {
           return;
         }
         if (pQuestData->nStateFlag != 1) {
@@ -361,7 +361,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     } else {
       int nAncientIdx;
       if (nMessageIndex == 0x4e22) {
-        if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 4 && pQuestData->nStateFlagPrev != 3) {
+        if (pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag < 4 && pQuestData->nStateFlagPrev != 3) {
           pQuestData->nQuestPacketFlags = '\0';
           SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
         }
@@ -438,7 +438,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
     const BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_Completed);
     const eD2MonsterClassId nNpcId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
-    if (!pQuestData->bIsNotIntroduction) {
+    if (!pQuestData->bInThisGame) {
       return;
     }
 
@@ -682,7 +682,7 @@ static void __stdcall sFireAncientDeathMissile(D2QuestArgStrc * pQuestArg, D2Que
     sSkillArg.nFlags = 0x420;
     sSkillArg.nMissileTxtNo = MISSILE_ANCIENTDEATHCENTER;
     sSkillArg.pOwner = pQuestArg->pTarget;
-    sSkillArg.pMissile = sSkillArg.pOwner;
+    sSkillArg.hSpawnLocation = sSkillArg.pOwner;
     UNIT_TYPE eUnitType = UnitGetType(pAncientUnit);
     int nUnitXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -770,7 +770,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     pQuestSpecificData->bAncientsDefeated = 1;
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
     if (pQuestArgs->pPlayer) {
@@ -822,7 +822,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x6d) {
       BOOL bIsCompleted;
       RemovePlayerFromQuest(pQuestData, pQuestArgs);
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         return;
       }
       if (pQuestData->nStateFlag == 2) {
@@ -883,7 +883,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // [A5Q5 = Rite of Passage] SequenceFilter: quest-chain gate. While nStateFlag != 5 (Ancients not dead), parks the quest at nStateFlag 1; once finished, chains into the next quest (nSequenceQuestId = RescueOnMountArreat) sequence filter. No quest-record writes.
 // 1.14d mac: 00241faf
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame != '\0') {
       if (!pQuestData->nStateFlag) {
         pQuestData->nStateFlag = 1;
       }
@@ -1067,7 +1067,7 @@ BOOL __fastcall AreAncientsReadyToFight(::SGAMEDATA * pGame) {
 // [A5Q5 = Rite of Passage] CheckQuestNotStarted: predicate (returns BOOL in EAX) — true if quest is active but the Ancients fight hasn't been started yet. No quest-state writes.
 BOOL __fastcall CheckQuestNotStarted(::SGAMEDATA * pGame, ::UNIT * pUnitStrc, uint32_t dwUnused) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return 0;
     }
 
@@ -1226,7 +1226,7 @@ BOOL __fastcall OperateFuncAncientsAltarActivate(D2ObjectOperateFnArg * pOperati
         return 0;
       }
 
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         if (pQuestSpecificData->nResurrectionCount > 0) {
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, nullptr, (::fpExecuteOnUnitFunction)BootPlayerFromSummit);
         }
@@ -1275,7 +1275,7 @@ BOOL __fastcall OperateFuncWorldstonePortalActivate(D2ObjectOperateFnArg * pOper
       }
 
       D2QuestDataA5Q5Strc* pA5Q5Specific = pQuestData->pQuestSpecificData.pA5Q5;
-      if (pQuestData->bIsNotIntroduction != '\0' && !pA5Q5Specific->bAncientsDefeated || pA5Q5Specific->bAncientsSpawned && !pA5Q5Specific->bAncientsDefeated) {
+      if (pQuestData->bInThisGame != '\0' && !pA5Q5Specific->bAncientsDefeated || pA5Q5Specific->bAncientsSpawned && !pA5Q5Specific->bAncientsDefeated) {
         PlayLockedSound(pOperation);
         return 0;
       }
@@ -1340,7 +1340,7 @@ void __fastcall OnPlayerLeavesSummit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0')) {
+    if (!(pQuestData && pQuestData->bInThisGame != '\0')) {
       return;
     }
 

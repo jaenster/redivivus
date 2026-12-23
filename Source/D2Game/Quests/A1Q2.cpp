@@ -35,7 +35,7 @@ namespace D2Game::Quests::QUESTS::A1Q2 {
 // the reward/turn-in stages 4/5). Used to gate whether the quest is finalizable.
 // 1.14d mac: 00218472
 bool __fastcall QuestDataBool(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag >= 4) {
+    if (pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag >= 4) {
       return true;
     }
 
@@ -431,7 +431,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, void
 // 1.14d mac: 00218830
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int32_t nTargetGUID;
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
@@ -464,7 +464,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // 1.14d mac: 002186d8
 void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
-    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x11 && pQuestData->bIsNotIntroduction == 1) {
+    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x11 && pQuestData->bInThisGame == 1) {
       bool bStateUpdated = false;
       if (pQuestData->nStateFlag < 3) {
         SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q2.cpp", 0x1e9);
@@ -550,11 +550,11 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     bool bResult;
     D2QuestDataStrc* pNextQuestData;
     BOOL bBadFnPtr;
-    if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
+    if (!pQuestData->nStateFlag && pQuestData->bInThisGame == '\x01') {
       SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q2.cpp", 0x230);
       return true;
     }
-    if (pQuestData->nStateFlag == 5 || pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->nStateFlag == 5 || pQuestData->bInThisGame == '\0') {
       pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pNextQuestData) {
         /* FARPROC lpfn for IsBadCodePtr */ bBadFnPtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);

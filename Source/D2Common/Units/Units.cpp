@@ -3838,7 +3838,7 @@ BOOL __stdcall InitAnimMode(UNIT * pUnit) {
 
         pUnit->hAnimSequence = 0;
         UpdateAnimSpeed(pUnit, ".\\UNITS\\Units.cpp", 0x96a);
-        pUnit->nFrameCount = pUnit->pAnimData->nFrames << 8;
+        pUnit->nFrameCount = pUnit->pAnimData->dwFrames << 8;
         return 1;
       case UNIT_MONSTER:
         if (UnitGetType(pUnit) == UNIT_PLAYER && DATATBLS::ItemStats::UnitsIsShapeshifted(pUnit)) {
@@ -3857,7 +3857,7 @@ BOOL __stdcall InitAnimMode(UNIT * pUnit) {
 
         UpdateAnimSpeed(pUnit, ".\\UNITS\\Units.cpp", 0x980);
         pUnit->hAnimSequence = 0;
-        pUnit->nFrameCount = pUnit->pAnimData->nFrames << 8;
+        pUnit->nFrameCount = pUnit->pAnimData->dwFrames << 8;
         return 1;
       case UNIT_OBJECT: {
         int nNewMode = nAnimMode;

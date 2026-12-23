@@ -70,7 +70,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 2);
         return;
       }
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         return;
       }
       if (!pQuestData->nStateFlag) {
@@ -361,7 +361,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pA
 // 1.14d mac: 00227d42
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ROOM* pRoom;
-    if (pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->bInThisGame != '\0') {
       D2QuestDataA2Q5Strc* pA2Q5Data;
       DebugPrint(pQuestData->pGame, "killed summoner for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q5.cpp", 0x1be);
       SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q5.cpp", 0x1bf);
@@ -385,7 +385,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
 // A2Q5 "The Summoner" - state-3 handler (sStateFunctions[3]). When the quest is introduced and the gossip args indicate a player-leave condition (nIndex > 0x27, pTextControl == 0x28 sentinel), removes the player from the quest participation GUID list (RemovePlayerFromList). Cleanup when a participant departs.
 void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestData->bIsNotIntroduction != '\0' && pQuestArgs->sQuestArgs.sLevelChange.nNewLevel >= 0x28 && pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x28)) {
+    if (!(pQuestData->bInThisGame != '\0' && pQuestArgs->sQuestArgs.sLevelChange.nNewLevel >= 0x28 && pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x28)) {
       return;
     }
 

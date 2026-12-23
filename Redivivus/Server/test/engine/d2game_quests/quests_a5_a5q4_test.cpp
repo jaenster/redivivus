@@ -47,7 +47,7 @@ TEST_CASE("quests: A5Q4 filters follow the Prison of Ice prerequisite and the re
     QuestScope tScope(p->pGame);
     D2QuestDataStrc * pQuest = Betrayal(p->pGame);
     D2BitBufferStrc * pRecord = Record(*p);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // StatusFilter: Completed -> 0; RewardAwaits/JustCompleted -> 4, or 5 with Step0x04; closed -> 0;
     // CannotComplete -> 0xc; state >= 4 -> 0; otherwise the journal byte.
@@ -62,9 +62,9 @@ TEST_CASE("quests: A5Q4 filters follow the Prison of Ice prerequisite and the re
     Set(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
     CHECK(Status(pQuest, *p) == 4);
     ClearQuest(pRecord, QUEST_BetrayalOfHaggorath);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Status(pQuest, *p) == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     Set(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_CannotCompleteQuestInGame);
     CHECK(Status(pQuest, *p) == 0xc);
     ClearQuest(pRecord, QUEST_BetrayalOfHaggorath);
@@ -108,7 +108,7 @@ TEST_CASE("quests: A5Q4 filters follow the Prison of Ice prerequisite and the re
     CHECK(A5Q4::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 2);
     pQuest->nStateFlag = 5;
-    pRite->bIsNotIntroduction = 1;
+    pRite->bInThisGame = 1;
     pRite->nStateFlag = 0;
     CHECK(A5Q4::SequenceFilter(pQuest));
     CHECK(pRite->nStateFlag == 1);
@@ -130,7 +130,7 @@ TEST_CASE("quests: A5Q4 Anya gives the quest, opens the temple portal and takes 
     REQUIRE(tAnya.Get() != nullptr);
     REQUIRE(tMalah.Get() != nullptr);
     PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(tAnya.Get()));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 0;
     memset(&pBlock->bAcceptedQuest, 0, 3);
@@ -148,10 +148,10 @@ TEST_CASE("quests: A5Q4 Anya gives the quest, opens the temple portal and takes 
     CHECK(pQuest->nStateFlag == 1);
     // 0x4ea9 (the quest given) on a closed quest: nothing.
     D2QuestArgStrc tGive = NpcMessage(pGame, p->pUnit, tAnya.Get(), kAnya, 0x4ea9);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q4::ScrollMessageCallback(pQuest, &tGive);
     CHECK(pQuest->nStateFlag == 1);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // Open: state 2, accepted, notified, and Step0x02 for a player with Prison done.
     A5Q4::ScrollMessageCallback(pQuest, &tGive);
     CHECK(pQuest->nStateFlag == 2);
@@ -221,10 +221,10 @@ TEST_CASE("quests: A5Q4 Anya gives the quest, opens the temple portal and takes 
     A5Q4::OnNihlathakAI(pGame, nullptr);
     CHECK(pQuest->nStateFlagPrev == 3);
     pQuest->nStateFlagPrev = 1;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q4::OnNihlathakAI(pGame, nullptr);
     CHECK(pQuest->nStateFlagPrev == 1);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 3;
 
     // Gossip after the kill: RewardAwaits -> row 3, with Step0x04 -> row 4.
@@ -238,10 +238,10 @@ TEST_CASE("quests: A5Q4 Anya gives the quest, opens the temple portal and takes 
     CHECK(pQuest->nStateFlag == 4);
     CHECK(Gossip(A5Q4::NpcActivateCallback, pQuest, *p, tMalah.Get()) == GossipStrings(pQuest, 4, kMalah));
     // Closed for the game but RewardAwaits: state 5 (and the chain runs).
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q4::ScrollMessageCallback(pQuest, &tReport);
     CHECK(pQuest->nStateFlag == 5);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // JustCompleted: state 5.
     pQuest->nStateFlag = 4;
     Set(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
@@ -293,7 +293,7 @@ TEST_CASE("quests: A5Q4 Nihlathak's death completes the quest near him and for t
     D2BitBufferStrc * pRecFar = Record(tFar);
     ScopedNpc tVictim(*pA, kQualKehk);
     REQUIRE(tVictim.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     pQuest->nStateFlagPrev = 3;
     pBlock->bNihlathakSpeakTimerAdded = 0;
@@ -302,10 +302,10 @@ TEST_CASE("quests: A5Q4 Nihlathak's death completes the quest near him and for t
 
     // Closed quest: nothing.
     D2QuestArgStrc tKill = MakeArg(pGame, 8, pA->pUnit, tVictim.Get());
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q4::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pQuest->nStateFlag == 3);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // The kill in the Harrogath rooms: both Act V players stand in or next to the room, so both get
     // RewardAwaits + JustCompleted; the Act I player is locked out (0x5D quest 0x22, status 0xc); the
@@ -443,7 +443,7 @@ TEST_CASE("quests: A5Q4 a rejoin restores the stage and the missing waypoint def
     D2QuestDataA5Q4Strc * pBlock = pQuest->pQuestSpecificData.pA5Q4;
     D2BitBufferStrc * pRecord = Record(*p);
     D2QuestArgStrc tStart = MakeArg(pGame, 0xd, p->pUnit, nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // Step0x03: notice pending, journal 2, state 3. Step0x02: journal 1, state 2. RewardAwaits: nothing.
     pBlock->bNotifiedCompletion = 0;
@@ -466,7 +466,7 @@ TEST_CASE("quests: A5Q4 a rejoin restores the stage and the missing waypoint def
 
     // Closed quest: state 5, and a fresh character lacks the Halls of Pain waypoint, so the portal is
     // deferred (bWaypointNotActivated).
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->bWaypointNotActivated = 0;
     A5Q4::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(pQuest->nStateFlag == 5);

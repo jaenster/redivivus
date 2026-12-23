@@ -32,7 +32,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     D2QuestDataStrc* pQ1Data = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_DenOfEvil);
     int bDenJustCompleted = GetQuestRecordState(pQuestArgs->pGame, QUEST_DenOfEvil, 0xd);
-    if (!bDenJustCompleted && pQ1Data->bIsNotIntroduction != '\0') {
+    if (!bDenJustCompleted && pQ1Data->bInThisGame != '\0') {
       D2UnitDataPlayerStrc* pPlayerData;
       pGame = pQuestArgs->pGame;
       pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
@@ -83,7 +83,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     if (nTargetClassId == 0x10a) {
       D2QuestDataStrc* pQ1Data;
       pQ1Data = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_DenOfEvil);
-      /* If not introduction to Q1 */ if (pQ1Data->bIsNotIntroduction != '\0') {
+      /* If not introduction to Q1 */ if (pQ1Data->bInThisGame != '\0') {
         /* GetQuestRecordState(Q1 DenOfEvil, 0xd): game-wide JustCompleted-in-game
                          flag; if set, gossip inactive. */ /* Check if game quest state for Q1 contains 13 (completed and reward used in
                          same game ?) */ nQ1RecordState = GetQuestRecordState(pQuestData->pGame, QUEST_DenOfEvil, 0xd);

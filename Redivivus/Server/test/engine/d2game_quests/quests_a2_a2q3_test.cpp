@@ -67,7 +67,7 @@ TEST_CASE("quests: A2Q3 Tainted Sun gossip follows the quest state") {
     auto Talk = [&]() { return Gossip(A2Q3::NpcActivateCallback, pQuest, tPlayer, tDrognan.Get()); };
 
     // States 1..3 map to rows 0..2 (gdwQ10QuestStateMessages {-1,0,1,2,3,0}); 0 and >= 4 are silent.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     CHECK(Talk().empty());
     for (uint8_t n = 1; n <= 3; n++) {
@@ -79,9 +79,9 @@ TEST_CASE("quests: A2Q3 Tainted Sun gossip follows the quest state") {
     CHECK(Talk().empty());
     // Closed or completed: silent.
     pQuest->nStateFlag = 1;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Talk().empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     Set(pRecord, QUEST_TheTaintedSun, QUESTSTATE_Completed);
     CHECK(Talk().empty());
     Unset(pRecord, QUEST_TheTaintedSun, QUESTSTATE_Completed);
@@ -237,7 +237,7 @@ TEST_CASE("quests: A2Q3 the sun darkens with Act II loaded and the timer and lev
 
     // TimerCheckDarkness: already dark -> nothing; else BeginTaintedSun (state 1, eclipse on) and the
     // records step.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
     pBlock->bDarknessTimerArmed = 1;
@@ -257,10 +257,10 @@ TEST_CASE("quests: A2Q3 the sun darkens with Act II loaded and the timer and lev
     CHECK_FALSE(A2Q3::IsTaintedSunComplete(pGame));
     pQuest->nStateFlag = 4;
     CHECK(A2Q3::IsTaintedSunComplete(pGame));
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 1;
     CHECK(A2Q3::IsTaintedSunComplete(pGame));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // InitTaintedSunForAct: Act II only, and only with the init pending.
     tEnv.Get()->bEclipse = 0;
@@ -284,15 +284,15 @@ TEST_CASE("quests: A2Q3 the sun darkens with Act II loaded and the timer and lev
     // timer of 15..17 seconds.
     pQuest->nStateFlag = 0;
     pBlock->bDarknessTimerArmed = 0;
-    D2QuestTimerStrc * pHead = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pHead = pGame->hsQuestList->pTimer;
     D2QuestArgStrc tOasis = MakeLevelArg(pGame, tPlayer.pUnit, 0x2b, 0x2c);
     A2Q3::ChangedLevelCallback(pQuest, &tOasis);
     CHECK(pBlock->bDarknessTimerArmed == 1);
-    CHECK(pGame->pQuestControl->pTimer != pHead);
-    D2QuestTimerStrc * pArmed = pGame->pQuestControl->pTimer;
+    CHECK(pGame->hsQuestList->pTimer != pHead);
+    D2QuestTimerStrc * pArmed = pGame->hsQuestList->pTimer;
     D2QuestArgStrc tCity = MakeLevelArg(pGame, tPlayer.pUnit, 0x2c, 0x2d);
     A2Q3::ChangedLevelCallback(pQuest, &tCity);
-    CHECK(pGame->pQuestControl->pTimer == pArmed);
+    CHECK(pGame->hsQuestList->pTimer == pArmed);
     // Entering Lut Gholein with the init pending darkens the sun and clears it.
     tEnv.Get()->bEclipse = 0;
     pBlock->bViperAmuletInitPending = 1;
@@ -332,9 +332,9 @@ TEST_CASE("quests: A2Q3 a rejoining player resumes the darkness from the record"
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheTaintedSun);
     D2QuestDataA2Q3Strc * pBlock = pQuest->pQuestSpecificData.pA2Q3;
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2BitBufferStrc * pFlags = pGame->pQuestControl->pQuestFlags;
+    D2BitBufferStrc * pFlags = pGame->hsQuestList->pQuestFlags;
     D2QuestArgStrc tStart = MakeArg(pGame, 0xd, tPlayer.pUnit, nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // No Step0x02: nothing.
     pQuest->nStateFlag = 0;
@@ -395,7 +395,7 @@ TEST_CASE("quests: A2Q3 a rejoining player resumes the darkness from the record"
     CHECK(pQuest->nStateFlag == 3);
     CHECK(pQuest->nStateFlagPrev == 2);
     // Closed quest: only the GUID and the mode.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
     pBlock->nViperAmuletUpdateFlag = 0;
     A2Q3::OnViperAmuletInit(pQuest, &tInit);
@@ -404,7 +404,7 @@ TEST_CASE("quests: A2Q3 a rejoining player resumes the darkness from the record"
 
     // SequenceFilter: live and not at 5 -> true; closed -> chains to the quest named by
     // nSequenceQuestId (11 = QUESTINT_TheArcaneSanctuary).
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 2;
     CHECK(A2Q3::SequenceFilter(pQuest));
 }
@@ -418,10 +418,10 @@ TEST_CASE("quests: A2Q3 Drognan's and the reward answers move the quest and clos
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheTaintedSun);
     D2QuestDataStrc * pArcane = Quest(pGame, QUESTINT_TheArcaneSanctuary);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2BitBufferStrc * pFlags = pGame->pQuestControl->pQuestFlags;
+    D2BitBufferStrc * pFlags = pGame->hsQuestList->pQuestFlags;
     ScopedNpc tDrognan(tPlayer, kDrognan);
     REQUIRE(tDrognan.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // 0x15c from another npc: nothing.
     pQuest->nStateFlag = 1;
@@ -448,14 +448,14 @@ TEST_CASE("quests: A2Q3 Drognan's and the reward answers move the quest and clos
     CHECK(pQuest->nStateFlag == 2);
     // With JustCompleted on a live quest: journal 0xd, state 5, the sequence filter runs. The chained
     // Arcane Sanctuary filter is kept live and short of its end so it returns at once.
-    pArcane->bIsNotIntroduction = 1;
+    pArcane->bInThisGame = 1;
     pArcane->nStateFlag = 1;
     Set(pRecord, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
     Message(A2Q3::ScrollMessageCallback, pQuest, tPlayer, kDrognan, 0x174, tDrognan.Get());
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pQuest->nStateFlagPrev == 0xd);
     // A closed quest with RewardAwaits: the game record gets JustCompleted.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     ClearGameFlag(pGame, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
     Unset(pRecord, QUEST_TheTaintedSun, QUESTSTATE_Completed);
     Set(pRecord, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
@@ -481,7 +481,7 @@ TEST_CASE("quests: A2Q3 the altar refuses a player with the amulet and drops it 
     D2QuestDataA2Q3Strc * pBlock = pQuest->pQuestSpecificData.pA2Q3;
     D2QuestDataA2Q2Strc * pStaff = Quest(pGame, QUESTINT_TheHoradricStaff)->pQuestSpecificData.pA2Q2;
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2BitBufferStrc * pFlags = pGame->pQuestControl->pQuestFlags;
+    D2BitBufferStrc * pFlags = pGame->hsQuestList->pQuestFlags;
     UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aBefore = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
     constexpr uint32_t kGold = 0x20646c67;  // "gld "
@@ -514,14 +514,14 @@ TEST_CASE("quests: A2Q3 the altar refuses a player with the amulet and drops it 
     // (the player stands in the altar's room level), one amulet per player lacking vip/hst with the
     // staff quest open, magic chest drops and 5..9 gold piles, nVipCount up, and the end timer.
     D2Common::Units::ChangeAnimMode(tAltar.Get(), OBJECT_MODE_NEUTRAL);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     tEnv.Get()->bEclipse = 1;
     pBlock->bSunDarkened = true;
     pStaff->nVipCount = 0;
     ClearGameFlag(pGame, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
     Set(pRecord, QUEST_TheTaintedSun, QUESTSTATE_CannotCompleteQuestInGame);
-    D2QuestTimerStrc * pHead = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pHead = pGame->hsQuestList->pTimer;
     CHECK(A2Q3::OperateFuncActivateTaintedSunAltar(&tOp) == 0);
     CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->pAltarRoom == D2Common::Units::UnitGetRoom(tAltar.Get()));
@@ -541,13 +541,13 @@ TEST_CASE("quests: A2Q3 the altar refuses a player with the amulet and drops it 
     CHECK(CountNewItems(pGame, aBefore, kCodeVip) == 1);
     CHECK(pStaff->nVipCount == 1);
     CHECK(CountNewItems(pGame, aBefore, kGold) >= 5);
-    CHECK(pGame->pQuestControl->pTimer != pHead);
+    CHECK(pGame->hsQuestList->pTimer != pHead);
     D2GamePlayersTest::RemoveGroundItemsExcept(pGame, aBefore);
     pUnit->uSideData.pServerSide.nEventSound = 0;
 
     // Closed quest: the amulet still drops for a needy player, no state change.
     D2Common::Units::ChangeAnimMode(tAltar.Get(), OBJECT_MODE_NEUTRAL);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
     pStaff->nVipCount = 0;
     Unset(pRecord, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);

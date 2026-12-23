@@ -77,7 +77,7 @@ struct D2CofTextureCacheEntryStrc {
     /* 0x14 */ uint8_t * pFileData;
     /* 0x18 */ uint8_t nNumLayers;
     /* 0x19 */ uint8_t field_0x19;
-    /* 0x1A */ uint8_t nNumDirections;
+    /* 0x1A */ uint8_t bNumDirections;
     /* 0x1B */ uint8_t field_0x1b;
 };
 

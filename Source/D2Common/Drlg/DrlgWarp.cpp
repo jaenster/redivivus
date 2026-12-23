@@ -105,12 +105,12 @@ D2LvlWarpTxt * __fastcall GetLvlWarpTxtForWarpUnit(DRLG_ROOM * pRoomEx, UNIT * p
     }
 
     while (pTileGrid) {
-      if (pTileGrid->pLvlWarpTxt->Id == (uint8_t)nClassId) {
+      if (pTileGrid->ptDef->Id == (uint8_t)nClassId) {
         if (!pTileGrid->bEnabled) {
           return nullptr;
         }
 
-        return pTileGrid->pLvlWarpTxt;
+        return pTileGrid->ptDef;
       }
 
       pTileGrid = pTileGrid->pRoomTileNext;

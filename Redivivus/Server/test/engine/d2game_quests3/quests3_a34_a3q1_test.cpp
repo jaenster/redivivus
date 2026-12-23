@@ -135,8 +135,8 @@ TEST_CASE("quests: A3Q1 Alkor's other messages and a hand-in without the tome") 
 
     // JustCompleted on the player and live state already 5: game record gets JustCompleted, state stays
     Set(pRecord, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
-    D2Common::QuestRecord::UnsetQuestState(pGame->pQuestControl->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
-    pQuest->bIsNotIntroduction = 1;
+    D2Common::QuestRecord::UnsetQuestState(pGame->hsQuestList->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 5;
     A3Q1::ScrollMessageCallback(pQuest, &tArg);
     CHECK(GameFlag(pGame, QUEST_LamEsensTome, QUESTSTATE_JustCompleted));
@@ -169,7 +169,7 @@ TEST_CASE("quests: A3Q1 drop, join, completion and sequence guards") {
 
     // ItemDropped while not live: the player leaves the tome list, the state stays
     Q::AddPlayerToList(&pBlock->sQuestGUID, nGuid);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 4;
     D2QuestArgStrc tArg = MakeArg(pGame, 5, tPlayer.pUnit, nullptr);
     A3Q1::ItemDroppedCallback(pQuest, &tArg);
@@ -182,7 +182,7 @@ TEST_CASE("quests: A3Q1 drop, join, completion and sequence guards") {
 
     // joined with the tome, but nobody left: the counter only
     REQUIRE(GiveQuestItem(tPlayer, kTome));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->nPlayersInArea = 0;
     pBlock->bAllPlayersLeft = 0;
     pQuest->nStateFlagPrev = 3;
@@ -228,7 +228,7 @@ TEST_CASE("quests: A3Q1 the status filter shows 2 when a party member carries th
     TakeQuestItem(tB, kTome);
 
     // nobody holds it: the flag is cleared and the live stage decides (state <= 3, no notice: 1)
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 2;
     pBlock->bNotifiedPlayers = 0;
     CHECK(A3Q1::StatusFilter(pQuest, tA.pUnit, nullptr, pRecord, &nCode));

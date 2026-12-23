@@ -449,7 +449,7 @@ static void __stdcall sSetWarpTileDirection(D2DrlgRoomExRoomTileNodeStrc * pWarp
       exit(-1);
     } else {
       D2LvlWarpTxt* pNewWarpEntry;
-      pNewWarpEntry = pWarp->pLvlWarpTxt;
+      pNewWarpEntry = pWarp->ptDef;
       if (!pNewWarpEntry) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x274);
         exit(-1);
@@ -466,7 +466,7 @@ static void __stdcall sSetWarpTileDirection(D2DrlgRoomExRoomTileNodeStrc * pWarp
       }
 
       pNewWarpEntry = DATATBLS::LvlTbls::LvlWarpInit(pNewWarpEntry->Id, nDirection);
-      pWarp->pLvlWarpTxt = pNewWarpEntry;
+      pWarp->ptDef = pNewWarpEntry;
       return;
     }
 }
@@ -497,7 +497,7 @@ static void __stdcall sInitWarpTile(DRLG_ROOM * pRoomExStrc, D2DrlgTileDataStrc 
     D2DrlgCoordsStrc* const pCoords = &pRoomExStrc->sCoords;
     D2DrlgRoomExRoomTileNodeStrc* pWarp = pRoomExStrc->pRoomTileNodes;
     const int nWarpDest = DrlgWarp::GetWarpDestinationFromArray(pRoomExStrc->ptDrlgLevel, (nGridInfo >> 0x14) & 0x3f);
-    while (pWarp && pWarp->pLvlWarpTxt->Id != nWarpDest) {
+    while (pWarp && pWarp->ptDef->Id != nWarpDest) {
       pWarp = pWarp->pRoomTileNext;
     }
 
@@ -516,7 +516,7 @@ static void __stdcall sInitWarpTile(DRLG_ROOM * pRoomExStrc, D2DrlgTileDataStrc 
     pTileData->pNext = pWarp->pTileListSetOnSelect;
     pWarp->pTileListSetOnSelect = pTileData;
 
-    D2LvlWarpTxt* pctWarpDef = pWarp->pLvlWarpTxt;
+    D2LvlWarpTxt* pctWarpDef = pWarp->ptDef;
     if (!pctWarpDef) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cb);
       exit(-1);
@@ -544,14 +544,14 @@ static void __stdcall sInitWarpCacheTiles(uint32_t nPackedTileFlags, DRLG_ROOM *
 
     D2DrlgRoomExRoomTileNodeStrc* pWarpNode = pRoomEx->pRoomTileNodes;
     int nDestLevelId = DrlgWarp::GetWarpDestinationFromArray(pRoomEx->ptDrlgLevel, (nPackedTileFlags >> 20) & 0x3f);
-    while (pWarpNode && pWarpNode->pLvlWarpTxt->Id != nDestLevelId) {
+    while (pWarpNode && pWarpNode->ptDef->Id != nDestLevelId) {
       pWarpNode = pWarpNode->pRoomTileNext;
     }
 
     if (pWarpNode) {
       sSetWarpTileDirection(pWarpNode, nTileType);
 
-      if (pWarpNode->pLvlWarpTxt->LitVersion) {
+      if (pWarpNode->ptDef->LitVersion) {
         uint8_t nTileSubIndex = (uint8_t)(nPackedTileFlags >> 8);
         for (int i = 0; i < 4; ++i) {
           uint32_t nGridFlags = (nTileSubIndex << 20) | ((i | 4) << 8);

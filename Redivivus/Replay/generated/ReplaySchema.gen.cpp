@@ -77,7 +77,7 @@ const F kFields0[] = {
     {"dwMonSeed", RP_OFF(R0, dwMonSeed), RP_SIZE(R0, dwMonSeed) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pMonsterRegion", RP_OFF(R0, pMonsterRegion), RP_SIZE(R0, pMonsterRegion) / 1024, 1024, {1024, 0, 0}, kPointer, Label::Own, 6, (uint32_t)sizeof(D2MonsterRegionStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 1, {1, 0, {{3, 4, 0u}, {0, 0, 0}}, 0u}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pObjectControl", RP_OFF(R0, pObjectControl), RP_SIZE(R0, pObjectControl) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 7, (uint32_t)sizeof(D2ObjectControlStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pQuestControl", RP_OFF(R0, pQuestControl), RP_SIZE(R0, pQuestControl) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 8, (uint32_t)sizeof(D2QuestControlStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"hsQuestList", RP_OFF(R0, hsQuestList), RP_SIZE(R0, hsQuestList) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 8, (uint32_t)sizeof(D2QuestControlStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitNodes", RP_OFF(R0, pUnitNodes), RP_SIZE(R0, pUnitNodes) / 10, 10, {10, 0, 0}, kPointer, Label::Own, 9, (uint32_t)sizeof(D2UnitNodeStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitList", RP_OFF(R0, pUnitList), RP_SIZE(R0, pUnitList) / 640, 640, {5, 128, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(UNIT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pWarpTileList", RP_OFF(R0, pWarpTileList), RP_SIZE(R0, pWarpTileList) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(UNIT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -708,8 +708,8 @@ static_assert(sizeof(R28) == 52, "D2MonsterRegionFieldStrc: the i686 layout move
 using R29 = D2ObjectRngShrines;
 // 29: D2ObjectRngShrines (i686 64, x86_64 96)
 const F kFields29[] = {
-    {"nShrinesCount", RP_OFF(R29, nShrinesCount), RP_SIZE(R29, nShrinesCount) / 8, 8, {8, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"aShrinesRng", RP_OFF(R29, aShrinesRng), RP_SIZE(R29, aShrinesRng) / 8, 8, {8, 0, 0}, kPointer, Label::OwnArray, -1, (uint32_t)sizeof(int32_t), -1, -1, {1, 0, {{2, (uint8_t)sizeof(((R29 *)nullptr)->nShrinesCount[0]), RP_OFF(R29, nShrinesCount)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"NumShrineSubTypes", RP_OFF(R29, NumShrineSubTypes), RP_SIZE(R29, NumShrineSubTypes) / 8, 8, {8, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"aShrinesRng", RP_OFF(R29, aShrinesRng), RP_SIZE(R29, aShrinesRng) / 8, 8, {8, 0, 0}, kPointer, Label::OwnArray, -1, (uint32_t)sizeof(int32_t), -1, -1, {1, 0, {{2, (uint8_t)sizeof(((R29 *)nullptr)->NumShrineSubTypes[0]), RP_OFF(R29, NumShrineSubTypes)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R29) == 64, "D2ObjectRngShrines: the i686 layout moved; regenerate the replay schema");
@@ -751,7 +751,7 @@ const F kFields32[] = {
     {"nQuestNoInternal", RP_OFF(R32, nQuestNoInternal), RP_SIZE(R32, nQuestNoInternal) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pGame", RP_OFF(R32, pGame), RP_SIZE(R32, pGame) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 0, (uint32_t)sizeof(SGAMEDATA), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nAct", RP_OFF(R32, nAct), RP_SIZE(R32, nAct) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"bIsNotIntroduction", RP_OFF(R32, bIsNotIntroduction), RP_SIZE(R32, bIsNotIntroduction) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"bInThisGame", RP_OFF(R32, bInThisGame), RP_SIZE(R32, bInThisGame) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"bIsActive", RP_OFF(R32, bIsActive), RP_SIZE(R32, bIsActive) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nStateFlagPrev", RP_OFF(R32, nStateFlagPrev), RP_SIZE(R32, nStateFlagPrev) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nStateFlag", RP_OFF(R32, nStateFlag), RP_SIZE(R32, nStateFlag) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -1768,7 +1768,7 @@ const F kFields88[] = {
     {"pRoomTileNext", RP_OFF(R88, pRoomTileNext), RP_SIZE(R88, pRoomTileNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 88, (uint32_t)sizeof(D2DrlgRoomExRoomTileNodeStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"bEnabled", RP_OFF(R88, bEnabled), RP_SIZE(R88, bEnabled) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pTileListSetOnSelect", RP_OFF(R88, pTileListSetOnSelect), RP_SIZE(R88, pTileListSetOnSelect) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 23, (uint32_t)sizeof(D2DrlgTileDataStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pLvlWarpTxt", RP_OFF(R88, pLvlWarpTxt), RP_SIZE(R88, pLvlWarpTxt) / 1, 1, {0, 0, 0}, kPointer, Label::Txt, -1, 0, -1, 7, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptDef", RP_OFF(R88, ptDef), RP_SIZE(R88, ptDef) / 1, 1, {0, 0, 0}, kPointer, Label::Txt, -1, 0, -1, 7, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pTileListClearedOnSelect", RP_OFF(R88, pTileListClearedOnSelect), RP_SIZE(R88, pTileListClearedOnSelect) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 23, (uint32_t)sizeof(D2DrlgTileDataStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
@@ -1812,7 +1812,7 @@ const F kFields91[] = {
     {"nListSize", RP_OFF(R91, nListSize), RP_SIZE(R91, nListSize) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sOrientationGrid", RP_OFF(R91, sOrientationGrid), RP_SIZE(R91, sOrientationGrid) / 1, 1, {0, 0, 0}, kStruct, Label::None, 171, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sCoordIndexGrid", RP_OFF(R91, sCoordIndexGrid), RP_SIZE(R91, sCoordIndexGrid) / 1, 1, {0, 0, 0}, kStruct, Label::None, 171, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 3, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pCoord", RP_OFF(R91, pCoord), RP_SIZE(R91, pCoord) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 142, (uint32_t)sizeof(D2RoomCoordListStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptLogicalSubsets", RP_OFF(R91, ptLogicalSubsets), RP_SIZE(R91, ptLogicalSubsets) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 142, (uint32_t)sizeof(D2RoomCoordListStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R91) == 52, "D2DrlgCoordListStrc: the i686 layout moved; regenerate the replay schema");
@@ -3441,7 +3441,7 @@ const F kFields179[] = {
     {"pGame", RP_OFF(R179, pGame), RP_SIZE(R179, pGame) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 0, (uint32_t)sizeof(SGAMEDATA), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nOwnerGUIDEx", RP_OFF(R179, nOwnerGUIDEx), RP_SIZE(R179, nOwnerGUIDEx) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eOwnerTypeEx", RP_OFF(R179, eOwnerTypeEx), RP_SIZE(R179, eOwnerTypeEx) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pMinionList", RP_OFF(R179, pMinionList), RP_SIZE(R179, pMinionList) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 57, (uint32_t)sizeof(D2MonsterDataMinionList), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptParty", RP_OFF(R179, ptParty), RP_SIZE(R179, ptParty) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 57, (uint32_t)sizeof(D2MonsterDataMinionList), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pMapAi", RP_OFF(R179, pMapAi), RP_SIZE(R179, pMapAi) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 58, (uint32_t)sizeof(D2MapAIStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nMinionSpawnClassId", RP_OFF(R179, nMinionSpawnClassId), RP_SIZE(R179, nMinionSpawnClassId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
@@ -6275,8 +6275,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0x3e4502b2e7551e50ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0x81a329d788128889ull};
+        0x859f25f4bd52c2a4ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0xedb8c74d96b32047ull};
     return s;
 }
 

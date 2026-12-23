@@ -307,7 +307,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AiGeneralStrc {
     /* 0x28 */ struct SGAMEDATA * pGame;
     /* 0x2C */ int nOwnerGUIDEx;
     /* 0x30 */ UNIT_TYPE eOwnerTypeEx;
-    /* 0x34 */ struct D2MonsterDataMinionList * pMinionList;
+    /* 0x34 */ struct D2MonsterDataMinionList * ptParty;
     /* 0x38 */ struct D2MapAIStrc * pMapAi;
     /* 0x3C */ int nMinionSpawnClassId;
 }; D2_PACKED_END

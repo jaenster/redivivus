@@ -647,7 +647,7 @@ static DC6Block * __stdcall sFindFrameBlock(D2GfxDataStrc * pGfxData, uint8_t * 
         return nullptr;
       }
       // the block header, then the RLE data and 3 bytes of padding
-      nFrameOffset += pFrameBlock->nLength + pFrameBlock->nAllocSize + (int)sizeof(DC6Block) + 3;
+      nFrameOffset += pFrameBlock->dwControlSize + pFrameBlock->nAllocSize + (int)sizeof(DC6Block) + 3;
       if (nFrameOffset < 0) {
         return nullptr;
       }
@@ -705,7 +705,7 @@ static void __stdcall sLoadAndCacheDC6(D2CelFileCacheEntryStrc * pCelEntry, D2Gf
 
     int nFrameDataOffset = pGfxNode->tGfxBlock.nOffsets[pGfxNode->tGfxBlock.nStartDir];
     DC6Block* pFrameBlock;
-    for (uint32_t nFrame = 0; nFrame < (uint32_t)(pGfxNode->tGfxBlock.nDirCount * pGfxNode->tGfxBlock.nFramesPerDir); ++nFrame, nFrameDataOffset += pFrameBlock->nLength + pFrameBlock->nAllocSize + (int)sizeof(DC6Block) + 3) {
+    for (uint32_t nFrame = 0; nFrame < (uint32_t)(pGfxNode->tGfxBlock.nDirCount * pGfxNode->tGfxBlock.nFramesPerDir); ++nFrame, nFrameDataOffset += pFrameBlock->dwControlSize + pFrameBlock->nAllocSize + (int)sizeof(DC6Block) + 3) {
       pFrameBlock = (DC6Block*)(lpbData + nFrameDataOffset);
       if (pFrameBlock->nFlip || (uint32_t)pFrameBlock->nWidth > 0x100 || (uint32_t)pFrameBlock->nHeight > 0x100) {
         sFindOrLoad(pCelContext, szDC6Path);
@@ -1277,7 +1277,7 @@ static uint32_t __stdcall SPRITECACHE_WidenRawDC6Frames(uint32_t * pReadBuffer, 
       uint32_t nTail = DC6_FILE_BLOCK_TERMINATOR + nLength + ((const DC6Block*)pSrc)->nAllocSize;
       memcpy(pBlock, pSrc, offsetof(DC6Block, nNextBlock));
       pBlock->nNextBlock = 0;
-      pBlock->nLength = nLength;
+      pBlock->dwControlSize = nLength;
       memcpy(pBlock->data, pSrc + DC6_FILE_BLOCK_HEADER, nTail);
       pCursor += sizeof(DC6Block) + nTail;
       nOffset += DC6_FILE_BLOCK_HEADER + nTail;

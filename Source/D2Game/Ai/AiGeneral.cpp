@@ -460,11 +460,11 @@ void __fastcall AddMinionToList(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pM
     }
 
     pNewNode->nMinionGUID = nMinionGUID;
-    if (pAiGeneral->pMinionList) {
-      pNewNode->pNext = pAiGeneral->pMinionList;
+    if (pAiGeneral->ptParty) {
+      pNewNode->pNext = pAiGeneral->ptParty;
     }
 
-    pAiGeneral->pMinionList = pNewNode;
+    pAiGeneral->ptParty = pNewNode;
 }
 
 // The monster's AI block, read the way the minion-list functions expand it: type test first, then the
@@ -494,7 +494,7 @@ void __fastcall FreeAiOfMinions(::UNIT * pUnit) {
 
     // codegen-chosen: the AI blocks through the type-first accessor, the list head read before the GUID
     D2AiGeneralStrc* pOwnerAi = GetAiGeneralFromMonsterInline(pOwner);
-    D2MonsterDataMinionList* pMinionNode = pOwnerAi->pMinionList;
+    D2MonsterDataMinionList* pMinionNode = pOwnerAi->ptParty;
     D2MonsterDataMinionList* pPrevNode = nullptr;
     const int32_t nUnitGUID = pUnit->dwId;
     ::SGAMEDATA* pGame = pOwnerAi->pGame;
@@ -511,7 +511,7 @@ void __fastcall FreeAiOfMinions(::UNIT * pUnit) {
         if (pPrevNode) {
           pPrevNode->pNext = pMinionNode->pNext;
         } else {
-          pOwnerAi->pMinionList = pMinionNode->pNext;
+          pOwnerAi->ptParty = pMinionNode->pNext;
         }
 
         D2_FREE_POOL_AT(pGame->pMemoryPool, pMinionNode, ".\\Ai\\AiGeneral.cpp", 0x217);
@@ -533,7 +533,7 @@ void __fastcall FreeAiOfMinionsLessSafe(::UNIT * pUnit) {
     }
 
     D2AiGeneralStrc* pOwnerAi = GetAiGeneralFromMonsterInline(pOwner);
-    D2MonsterDataMinionList* pMinionNode = pOwnerAi->pMinionList;
+    D2MonsterDataMinionList* pMinionNode = pOwnerAi->ptParty;
     ::SGAMEDATA* pGame = pOwnerAi->pGame;
     while (pMinionNode) {
       pNext = pMinionNode->pNext;
@@ -549,7 +549,7 @@ void __fastcall FreeAiOfMinionsLessSafe(::UNIT * pUnit) {
       pMinionNode = pNext;
     }
 
-    pOwnerAi->pMinionList = pNext;
+    pOwnerAi->ptParty = pNext;
 }
 
 // @sourcefile .\Ai\AiGeneral.cpp
@@ -579,7 +579,7 @@ void __fastcall CallForEachMinion(::UNIT * pUnit, void * pContext, void * pArgum
     D2UnitDataMonsterStrc* pOwnerData = GetTypeInline(pOwnerUnit) == UNIT_MONSTER ? pOwnerUnit->uTypeData.ptMonsterInfo : nullptr;
     D2AiGeneralStrc* pOwnerAi = pOwnerData ? pOwnerData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
     ::SGAMEDATA* pGame = pOwnerAi->pGame;
-    D2MonsterDataMinionList* pMinionNode = pOwnerAi->pMinionList;
+    D2MonsterDataMinionList* pMinionNode = pOwnerAi->ptParty;
     while (pMinionNode) {
       D2MonsterDataMinionList* pNextNode = pMinionNode->pNext;
       ::UNIT* pMinion = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionNode->nMinionGUID);
@@ -616,9 +616,9 @@ void __fastcall GetAndRemoveMinionList(::UNIT * pUnit, int * pOwnerId, UNIT_TYPE
     *nFlagBit1 = nFlagVal;
     nFlagVal = Monster::AI::GetFlagBit(pAiGeneral, 2);
     *nFlagBit2 = nFlagVal;
-    *pMinionList = pAiGeneral->pMinionList;
+    *pMinionList = pAiGeneral->ptParty;
     pAiGeneral->nOwnerGUIDEx = -1;
-    pAiGeneral->pMinionList = 0;
+    pAiGeneral->ptParty = 0;
 }
 
 // 1.14d mac: 001a208c
@@ -630,14 +630,14 @@ void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t n
     }
 
     D2AiGeneralStrc* pAiGeneral = GetAiGeneralFromMonsterInline(pUnit);
-    ClearMinionList(pGame, pAiGeneral->pMinionList);
+    ClearMinionList(pGame, pAiGeneral->ptParty);
     AssignMinionOwner(pGame, pUnit, nUnitGUID, eUnitType, bIsLeader, bTransferBoss);
-    pAiGeneral->pMinionList = pMinionList;
+    pAiGeneral->ptParty = pMinionList;
 }
 
 // Wires a newly joined monster into an existing AI minion group. Scans pTargetAi's minionList for the first live monster, promotes it to group leader (sets AI flags 1+2, eOwnerTypeEx/nOwnerGUIDEx), updates pOwner's AI back-link to point at the leader, calls AddMinionToList for the leader+owner pair, then iterates all remaining minion-list entries and chains each live non-leader monster to the leader via AddMinionToList.
 static void __stdcall sAddMinionToAi(::UNIT * pOwner, D2AiGeneralStrc * pTargetAi) {
-    D2MonsterDataMinionList* pMinionList = pTargetAi->pMinionList;
+    D2MonsterDataMinionList* pMinionList = pTargetAi->ptParty;
     if (!pMinionList) {
       return;
     }
@@ -665,7 +665,7 @@ static void __stdcall sAddMinionToAi(::UNIT * pOwner, D2AiGeneralStrc * pTargetA
 
 // Detaches every minion of pAiGeneral's list: resets each live monster minion's owner link.
 static void __stdcall DetachMinionsFromAi(D2AiGeneralStrc * pAiGeneral) {
-    D2MonsterDataMinionList* pMinionList = pAiGeneral->pMinionList;
+    D2MonsterDataMinionList* pMinionList = pAiGeneral->ptParty;
     ::SGAMEDATA* pGame = pAiGeneral->pGame;
     while (pMinionList) {
       AssignMinionOwner(pGame, UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionList->nMinionGUID), -1, UNIT_MONSTER, 0, 0);
@@ -714,7 +714,7 @@ void __fastcall CreateMinion(::SGAMEDATA * pGame, ::UNIT * pOwner, D2MonsterAiCm
       return;
     }
 
-    for (D2MonsterDataMinionList* pMinionNode = pAiOwner->pMinionList; pMinionNode; pMinionNode = pMinionNode->pNext) {
+    for (D2MonsterDataMinionList* pMinionNode = pAiOwner->ptParty; pMinionNode; pMinionNode = pMinionNode->pNext) {
       ::UNIT* pMinion = UNIT::SUnit::FindUnitFromTable(pAiOwner->pGame, UNIT_MONSTER, pMinionNode->nMinionGUID);
       if (pMinion) {
         D2MonsterAiCmdStrc* pCmd = CreateAiCmdStrc(pGame, pMinion);
@@ -735,7 +735,7 @@ void __fastcall FreeMonsterAi(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral)
       D2Common::Drlg::Preset::FreeSpawnPointList(pGame->pMemoryPool, pAiGeneral->pMapAi);
     }
 
-    D2MonsterDataMinionList* pMemoryToFree = pAiGeneral->pMinionList;
+    D2MonsterDataMinionList* pMemoryToFree = pAiGeneral->ptParty;
     while (pMemoryToFree) {
       D2MonsterDataMinionList* pNext;
       pNext = pMemoryToFree->pNext;

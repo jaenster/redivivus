@@ -162,7 +162,7 @@ void __fastcall ConvertDCCWithPaletteRemap(DC6 * pSrc, DC6 * pDCCDest, pfnRGBToP
       pNewFrame->nOffsetY = pSrc->pBlocks[nFrameIndex]->nOffsetY;
       pNewFrame->nAllocSize = 0;
       pNewFrame->nNextBlock = 0;
-      pNewFrame->nLength = nCompressedSize;
+      pNewFrame->dwControlSize = nCompressedSize;
       memcpy(pNewFrame->data, pCompressedData, nCompressedSize);
       D2_FREE_AT(pCompressedData, ".\\SRC\\FastCmp.cpp", 0xfd);
       pDCCDest->pBlocks[nFrameIndex] = pNewFrame;
@@ -1398,7 +1398,7 @@ void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pList, DC6 * pDCC
       pNewFrame->nOffsetY = pFrame->nOffsetY;
       pNewFrame->nAllocSize = 0;
       pNewFrame->nNextBlock = 0;
-      pNewFrame->nLength = nRLESize;
+      pNewFrame->dwControlSize = nRLESize;
       memcpy(pNewFrame->data, pRLEBuffer, nRLESize);
       D2_FREE_AT(pRLEBuffer, ".\\SRC\\FastCmp.cpp", 0x8d);
 

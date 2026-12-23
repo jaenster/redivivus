@@ -112,7 +112,7 @@ TEST_CASE("d2game players: quests Den of Evil active filter follows Akara and th
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_DenOfEvil);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     // ActiveFilter (00217820): Akara only; introduced and state 1 without a reward: active.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     CHECK(A1Q1::ActiveFilter(pQuest, kAkara, tPlayer.pUnit, pRecord, nullptr));
     CHECK_FALSE(A1Q1::ActiveFilter(pQuest, 0x96, tPlayer.pUnit, pRecord, nullptr));
@@ -167,7 +167,7 @@ TEST_CASE("d2game players: quests Den of Evil entering the den moves to state 3"
     QuestScope tScope(tPlayer.pGame);
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_DenOfEvil);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 0;
     // ChangedLevelCallback (00217a2a): new level 8 (Den of Evil) from state 1 -> 3, entered, prev 2.
@@ -253,7 +253,7 @@ TEST_CASE("d2game players: quests Den of Evil gossip picks the reward line when 
 
     // Introduced at state 2 without a reward: row gdwQuestCallbackAddressQ37[2] = 1.
     D2Common::QuestRecord::UnsetQuestState(pRecord, QUEST_DenOfEvil, QUESTSTATE_RewardAwaits);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 2;
     pList = D2Common::Text::AllocTxtMessageForPacket0x27(tPlayer.pGame->pMemoryPool);
     tArg.sQuestArgs.sNpcActivate.pTextControl = pList;

@@ -32,7 +32,7 @@ typedef uint32_t UNIT_TYPE;
 D2_PACKED_BEGIN struct __attribute__((packed)) TCOFHEADER {
     /* 0x00 */ uint8_t nLayers;
     /* 0x01 */ uint8_t nFrames;
-    /* 0x02 */ uint8_t nDirections;
+    /* 0x02 */ uint8_t bNumDirections;
     /* 0x03 */ uint8_t nVersion;
     /* 0x04 */ uint32_t dwUnk0x04;
     /* 0x08 */ int nXMin;

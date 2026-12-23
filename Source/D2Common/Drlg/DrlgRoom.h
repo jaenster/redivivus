@@ -58,7 +58,7 @@ struct D2DrlgRoomExRoomTileNodeStrc {
     /* 0x04 */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNext;
     /* 0x08 */ BOOL bEnabled; // AllocRoomTile sets 1; GetShadows returns no warp record while 0
     /* 0x0C */ struct D2DrlgTileDataStrc * pTileListSetOnSelect; // tile list (linked via D2DrlgTileDataStrc.pNext) whose nFlags bit 8 UpdateWarpRoomExSelect sets
-    /* 0x10 */ struct D2LvlWarpTxt * pLvlWarpTxt; // struct D2LvlWarpTxt* for the currently-selected warp tile (Id at +0, LitVersion at +0x24, Direction at +44 all confirmed)
+    /* 0x10 */ struct D2LvlWarpTxt * ptDef; // struct D2LvlWarpTxt* for the currently-selected warp tile (Id at +0, LitVersion at +0x24, Direction at +44 all confirmed)
     /* 0x14 */ struct D2DrlgTileDataStrc * pTileListClearedOnSelect; // tile list whose nFlags bit 8 UpdateWarpRoomExSelect clears
 };
 

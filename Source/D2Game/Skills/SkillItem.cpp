@@ -2375,7 +2375,7 @@ BOOL __fastcall ItemEventLaunchMissileOnOwner(::SGAMEDATA * pGame, uint32_t nUni
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x20;
       sSkillArg.pOwner = pUnitSaved;
-      sSkillArg.pMissile = pUnitSaved;
+      sSkillArg.hSpawnLocation = pUnitSaved;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nUnit;
       sSkillArg.nMissileTxtNo = eMissileIdA;

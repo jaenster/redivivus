@@ -159,7 +159,7 @@ TEST_CASE("quests: A1Q2 leaving the Rogue Encampment at state 2 advances to 3 un
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_SistersBurialGrounds);
     D2BitBufferStrc * pRec = Record(tPlayer);
     ClearBurial(pRec);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // old level 1 (town) to the Cold Plains, state 2, unfinished: SetStateFlag 3 and the step sync
     pQuest->nStateFlag = 2;
@@ -209,7 +209,7 @@ TEST_CASE("quests: A1Q2 the filters and Kashya's turn-in gates") {
     ClearBurial(pRec);
 
     // SequenceFilter (00218e62): mid-quest -> true; finished with no successor slot -> false
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 2;
     CHECK(A1Q2::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 2);

@@ -56,7 +56,7 @@ inline int SpyCount(D2QuestDataStrc * pQuest, int nEvent) {
 // Clears handler slot nEvent of every quest of the game, so a broadcast reaches only the spies a
 // case installs afterwards. QuestScope puts the handlers back.
 inline void UnhookAll(::SGAMEDATA * pGame, int nEvent) {
-    for (D2QuestDataStrc * p = pGame->pQuestControl->pQuestData; p; p = p->pPrev) {
+    for (D2QuestDataStrc * p = pGame->hsQuestList->pQuestData; p; p = p->pPrev) {
         p->sStateFunctions.pCallback[nEvent] = nullptr;
     }
 }

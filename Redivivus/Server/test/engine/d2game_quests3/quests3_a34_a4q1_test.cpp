@@ -133,7 +133,7 @@ TEST_CASE("quests: A4Q1 the party completion skips Completed players and those o
 
     CHECK(d2game_quests_a4::Gossip(A4Q1::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, nullptr).empty());
     pQuest->nStateFlag = 5;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nSequenceQuestId = (eD2Quests)77;
     CHECK_FALSE(A4Q1::SequenceFilter(pQuest));
 }

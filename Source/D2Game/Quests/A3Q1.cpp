@@ -183,7 +183,7 @@ void __fastcall InitObjectMode(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg *
     if (!pQuestData) {
       return;
     }
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       D2Common::Units::ChangeAnimMode(pObjectInitFnArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
@@ -285,7 +285,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 4);
         return;
       }
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         return;
       }
       if (pQuestData->nStateFlag >= 4) {
@@ -391,7 +391,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // 1.14d mac: 0022cea1
 void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
-    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x4f && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 1) {
+    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x4f && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag < 1) {
       pQuestData->nStateFlag = 1;
     }
     if (nOldLevel != 0x4b) {
@@ -506,7 +506,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
                          sequence if completed self game */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
     /* SetQuestRecordState(0x544720)(game, LamEsensTome, 0xd=JustCompleted) —
                          persist fresh-completion before advancing to live state 5 + sequence next
-                         quest */ if (!(bQuestState && pQuestData->bIsNotIntroduction != '\0')) {
+                         quest */ if (!(bQuestState && pQuestData->bInThisGame != '\0')) {
       return;
     }
 
@@ -530,7 +530,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // 1.14d mac: 0022cd50
 void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA3Q1Strc* pA3Q1Data = pQuestData->pQuestSpecificData.pA3Q1;
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
@@ -548,7 +548,7 @@ void __fastcall ItemDroppedCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     D2QuestSpecificDataUnion t2_c3 = pQuestData->pQuestSpecificData;
     int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
     RemovePlayerFromList(&t2_c3.pA3Q1->sQuestGUID, nPlayerGUID);
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
@@ -566,7 +566,7 @@ BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
     D2QuestDataA3Q1Strc* pA1Q3Data;
     uint8_t nPrevStateFlag;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_LamEsensTome);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0')) {
+    if (!(pQuestData && pQuestData->bInThisGame != '\0')) {
       return 0;
     }
 
@@ -620,7 +620,7 @@ void __fastcall PlayerDroppedWithQuestItemCallback(D2QuestDataStrc * pQuestData,
     D2QuestDataA3Q1Strc* pA2Q3Data = pQuestData->pQuestSpecificData.pA3Q1;
     int32_t* pnPlayersInArea = &pA2Q3Data->nPlayersInArea;
     (*pnPlayersInArea)--;
-    if (!(!*pnPlayersInArea && pQuestData->bIsNotIntroduction != '\0' && pA2Q3Data->bNotifiedPlayers != '\0' && pQuestData->nStateFlag <= 3)) {
+    if (!(!*pnPlayersInArea && pQuestData->bInThisGame != '\0' && pA2Q3Data->bNotifiedPlayers != '\0' && pQuestData->nStateFlag <= 3)) {
       return;
     }
 
@@ -639,7 +639,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
     }
 
     pA2Q3Data->nPlayersInArea++;
-    if (!(pA2Q3Data->nPlayersInArea == 1 && pQuestData->bIsNotIntroduction != '\0' && pA2Q3Data->bAllPlayersLeft)) {
+    if (!(pA2Q3Data->nPlayersInArea == 1 && pQuestData->bInThisGame != '\0' && pA2Q3Data->bAllPlayersLeft)) {
       return;
     }
 
@@ -695,7 +695,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // SequenceFilter — Lam Esen's Tome quest-chain link. Once this quest is fully complete (live nStateFlag==5, or not in intro), looks up the next quest (nSequenceQuestId = QUEST_BladeOfTheOldReligion) and invokes its sequence filter, propagating quest unlock down the chain. Halts via Fog ErrorManager if the next filter pointer is bad. No quest-record bits.
 // 1.14d mac: 0022ccd1
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame != '\0') {
       return true;
     }
 
@@ -756,7 +756,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
       }
     }
 
-    if (pQuestData->bIsNotIntroduction) {
+    if (pQuestData->bInThisGame) {
       if (pQuestData->nStateFlag <= 3) {
         *pbyStatusCode = 1;
         if (pLamEsenData->bNotifiedPlayers == 1 && !pLamEsenData->nPlayersInArea) {

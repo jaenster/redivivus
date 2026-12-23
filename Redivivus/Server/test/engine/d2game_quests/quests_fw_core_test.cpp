@@ -42,7 +42,7 @@ BOOL __fastcall CountUnit(::SGAMEDATA *, UNIT * pUnit, void * pArg) {
 
 int TimerCount(::SGAMEDATA * pGame) {
     int n = 0;
-    for (D2QuestTimerStrc * p = pGame->pQuestControl->pTimer; p; p = p->pNext) {
+    for (D2QuestTimerStrc * p = pGame->hsQuestList->pTimer; p; p = p->pNext) {
         n++;
     }
     return n;
@@ -118,7 +118,7 @@ TEST_CASE("quests: framework timers fire after timeout+1 ticks, re-arm unless do
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     QuestScope tScope(pGame);
-    D2QuestControlStrc * pControl = pGame->pQuestControl;
+    D2QuestControlStrc * pControl = pGame->hsQuestList;
     const int nTickWas = pControl->nTickcount;
     pControl->pTimer = nullptr;
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
@@ -193,11 +193,11 @@ TEST_CASE("quests: framework AllocQuestControl builds the 37 table quests and 4 
     ENGINE_TEST_REQUIRE_DATA();
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     REQUIRE(pGame != nullptr);
-    D2QuestControlStrc * pWas = pGame->pQuestControl;
+    D2QuestControlStrc * pWas = pGame->hsQuestList;
     const D2SeedStrc tGameSeedWas = pGame->pGameSeed;
 
     Q::AllocQuestControl(pGame);
-    D2QuestControlStrc * pNew = pGame->pQuestControl;
+    D2QuestControlStrc * pNew = pGame->hsQuestList;
     REQUIRE(pNew != nullptr);
     REQUIRE(pNew != pWas);
     CHECK(pNew->bPickedSet == 0);
@@ -223,7 +223,7 @@ TEST_CASE("quests: framework AllocQuestControl builds the 37 table quests and 4 
         CHECK(p->nQuestNoInternal == (eD2QuestsInternal)(QUESTINT_SimpleQuest1 + 3 - i));
         CHECK(p->nAct == aSimpleActs[i]);
         CHECK(p->bIsActive == 1);
-        CHECK(p->bIsNotIntroduction == 0);
+        CHECK(p->bInThisGame == 0);
         CHECK(p->pGame == pGame);
         p = p->pPrev;
     }
@@ -240,13 +240,13 @@ TEST_CASE("quests: framework AllocQuestControl builds the 37 table quests and 4 
 
     // No quest control at all: the lookups return null and the dispatch and timer entry points
     // return without touching anything.
-    pGame->pQuestControl = nullptr;
+    pGame->hsQuestList = nullptr;
     CHECK(Q::GetQuestDataByQuestNoInternal(pGame, QUESTINT_DenOfEvil) == nullptr);
     CHECK(Q::GetQuestSpecificDataPtr(pGame) == 0);
     Q::ProcessQuestTimers(pGame);
     Q::FreeQuestControl(pGame);
     Q::OnPlayerEnteredArea(pGame, 1, 2, nullptr);
-    pGame->pQuestControl = pWas;
+    pGame->hsQuestList = pWas;
     pGame->pGameSeed = tGameSeedWas;
     CHECK(Q::GetQuestSpecificDataPtr(pGame) == 1);  // @00544470 returns bPickedSet
 }
@@ -580,9 +580,9 @@ TEST_CASE("quests: framework the debug print, state setters and introduction loo
     CHECK(Q::CheckIntroductionFlagByInternalQuestId(pGame, (eD2QuestsInternal)60) == 1);
     // GetSistersToTheSlaughterSpecificFlag: 1 before the introduction, else Andariel's kill flag.
     D2QuestDataStrc * pAndy = Quest(pGame, QUESTINT_SistersToTheSlaughter);
-    pAndy->bIsNotIntroduction = 0;
+    pAndy->bInThisGame = 0;
     CHECK(Q::GetSistersToTheSlaughterSpecificFlag(pGame) == 1);
-    pAndy->bIsNotIntroduction = 1;
+    pAndy->bInThisGame = 1;
     pAndy->pQuestSpecificData.pA1Q6->bAndarielKilled = 0;
     CHECK(Q::GetSistersToTheSlaughterSpecificFlag(pGame) == 0);
     pAndy->pQuestSpecificData.pA1Q6->bAndarielKilled = 1;

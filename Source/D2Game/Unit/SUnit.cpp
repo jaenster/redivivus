@@ -615,7 +615,7 @@ void __fastcall InitAnimFrame(::UNIT * pUnit) {
       D2Common::Units::SetAnimData(pUnit, UnitGetType(pUnit), UnitGetClass(pUnit), UnitGetMode(pUnit));
     }
 
-    pUnit->nFrameCount = pUnit->pAnimData->nFrames << 8;
+    pUnit->nFrameCount = pUnit->pAnimData->dwFrames << 8;
 }
 
 // Validates and refreshes the target unit cached in pUnit's dynamic path. Re-looks up the target by type+GUID in the hash table; if the fresh pointer differs from the cached one the target is cleared. Also clears the target if it is an item in Walk or Neutral anim mode (i.e. already picked up / gone). Halts if pUnit, pGame, or the dynamic path is null.

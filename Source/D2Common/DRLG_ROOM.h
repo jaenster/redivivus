@@ -36,7 +36,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgCoordListStrc {
     /* 0x04 */ int nListSize; // Number of D2RoomCoordListStrc entries
     /* 0x08 */ D2DrlgGridStrc sOrientationGrid; // Grid for wall/orientation indices
     /* 0x1C */ D2DrlgGridStrc sCoordIndexGrid; // Grid mapping subtile positions to coord regions
-    /* 0x30 */ struct D2RoomCoordListStrc * pCoord; // Array of room coord list entries (size = nListSize)
+    /* 0x30 */ struct D2RoomCoordListStrc * ptLogicalSubsets; // Array of room coord list entries (size = nListSize)
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2DrlgCoordListStrc

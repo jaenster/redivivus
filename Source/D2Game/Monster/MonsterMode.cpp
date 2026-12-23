@@ -1537,12 +1537,12 @@ void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
       sMonmodeRequestNeutral(pGame, nCurrentAnimMode, pUnit);
       return;
     }
-    if (!pDropHandler->pfnUpdate) {
+    if (!pDropHandler->pfnDo) {
       sMonmodeRequestNeutral(pGame, nCurrentAnimMode, pUnit);
       return;
     }
 
-    pDropHandler->pfnUpdate(pGame, pUnit);
+    pDropHandler->pfnDo(pGame, pUnit);
     return;
 }
 

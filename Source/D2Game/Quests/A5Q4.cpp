@@ -62,7 +62,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
     if (!bResult) {
       bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
       if (!bResult) {
-        if (pQuestData->bIsNotIntroduction == '\0') {
+        if (pQuestData->bInThisGame == '\0') {
           return true;
         }
 
@@ -191,7 +191,7 @@ BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q4.cpp
 // 1.14d mac: 0024073a
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->nStateFlag < 4 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag < 4 && pQuestData->bInThisGame != '\0') {
       if (!pQuestData->nStateFlag) {
         SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0xff);
       }
@@ -228,7 +228,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       return;
     }
     if (nMsgIndex == 0x4ea9) {
-      if (pQuestData->bIsNotIntroduction != '\0') {
+      if (pQuestData->bInThisGame != '\0') {
         SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x11b);
         pPlayerData->bAcceptedQuest = 1;
         pPlayerData->bNotifiedCompletion = 1;
@@ -247,7 +247,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         SequenceFilter(pQuestData);
         return;
       }
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         eQuestState = QUESTSTATE_RewardAwaits;
         nQuestId = QUEST_BetrayalOfHaggorath;
         /* GetQuestState(Betrayal q0x26, RewardAwaits=1): intro-path fallback — reward
@@ -318,7 +318,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 4);
         return;
       }
-      if (bPrisonComplete != 1 && (pQuestData->nStateFlag < 4 || bIsCompleted) && pQuestData->bIsNotIntroduction != '\0') {
+      if (bPrisonComplete != 1 && (pQuestData->nStateFlag < 4 || bIsCompleted) && pQuestData->bInThisGame != '\0') {
         nMessageIndex = gdwQuestCallbackAddressQ34[pQuestData->nStateFlag];
         if (nMessageIndex != -1 && nMessageIndex < 8) {
           AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, nMessageIndex);
@@ -532,7 +532,7 @@ uint8_t __fastcall OnNihlathakSpeak(::SGAMEDATA * pGame, D2QuestDataStrc * pQues
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q4.cpp
 // 1.14d mac: 0023ff2d
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
@@ -636,7 +636,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     ::SGAMEDATA* pGame;
     D2QuestDataA5Q4Strc* pA5Q4Data = pQuestData->pQuestSpecificData.pA5Q4;
     int32_t nWaypointId;
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       D2WaypointStrc* pWaypoint;
       pQuestData->nStateFlag = 5;
       pGame = pQuestArgs->pGame;
@@ -739,7 +739,7 @@ void __fastcall ClaimReward(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // 1.14d mac: 00240859
 void __fastcall OnNihlathakAI(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_BetrayalOfHaggorath);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 3)) {
+    if (!(pQuestData && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev < 3)) {
       return;
     }
 

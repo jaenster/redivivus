@@ -876,7 +876,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
         if (bCreate) {
           D2ItemGenContextStrc sItemGenContext;
           memset(&sItemGenContext, 0, sizeof(sItemGenContext));
-          sItemGenContext.pUnit = pUnit;
+          sItemGenContext.hSpawner = pUnit;
           sItemGenContext.wItemFormat = pGame->wItemFormat;
           sItemGenContext.nItemClassid = nClassId;
           sItemGenContext.eQuality = (eD2ItemQuality)nQuality;
@@ -947,7 +947,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
             D2CubeOutputModStrc* pMod = &pOutput->aMods[i];
             if (pMod->nMod >= 0 && (pMod->nModChance <= 0 || pMod->nModChance >= 100 || (int)(D2_SeedRoll(&pItem->sSeed) % 100) <= pMod->nModChance)) {
               D2SetsTxtFStrc sProperty;
-              sProperty.fcode = pMod->nMod;
+              sProperty.nModOffset = pMod->nMod;
               sProperty.fparam = pMod->nModParam;
               sProperty.nModMin = pMod->nModMin;
               sProperty.nModMax = pMod->nModMax;

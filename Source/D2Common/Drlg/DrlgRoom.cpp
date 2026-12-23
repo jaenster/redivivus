@@ -59,7 +59,7 @@ ROOM * __fastcall GetWarpDestinationRoom(DRLG_ROOM * pRoomEx, eD2LevelId eLevel,
       if (!pRoomTileNode) {
         return nullptr;
       }
-      if (pRoomTileNode->pLvlWarpTxt->Id == eLevel) {
+      if (pRoomTileNode->ptDef->Id == eLevel) {
         break;
       }
 
@@ -74,8 +74,8 @@ ROOM * __fastcall GetWarpDestinationRoom(DRLG_ROOM * pRoomEx, eD2LevelId eLevel,
 
     do {
       if (pTileGrid->pRoomEx == pRoomEx) {
-        *ppOrth = pTileGrid->pLvlWarpTxt->Id;
-        *ppRoomEx = pTileGrid->pLvlWarpTxt;
+        *ppOrth = pTileGrid->ptDef->Id;
+        *ppRoomEx = pTileGrid->ptDef;
         if (!pDestRoomEx->pRoom) {
           DUNGEON::Dungeon::InitRoomEx(pDestRoomEx);
         }
@@ -103,7 +103,7 @@ void __fastcall SetAllWarpTilesSelectValue(DRLG_ROOM * pRoomEx, BOOL nSelectValu
 void __fastcall UpdateWarpRoomExSelect(DRLG_ROOM * pRoomEx, eD2LevelId eLevel) {
     D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pRoomEx->pRoomTileNodes;
     while (pTileGrid) {
-      if (pTileGrid->pLvlWarpTxt->Id == eLevel) {
+      if (pTileGrid->ptDef->Id == eLevel) {
         break;
       }
 
@@ -139,7 +139,7 @@ static inline ROOM * InitAndGetRoomInline(DRLG_ROOM * pRoomEx) {
 void __fastcall UpdateWarpRoomExDeselect(DRLG_ROOM * pRoomEx, eD2LevelId eLevel) {
     D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pRoomEx->pRoomTileNodes;
     while (pTileGrid) {
-      if (pTileGrid->pLvlWarpTxt->Id == eLevel) {
+      if (pTileGrid->ptDef->Id == eLevel) {
         break;
       }
 
@@ -999,7 +999,7 @@ static void __stdcall sAllocRoomTile(DRLG_ROOM * pLinkedRoomEx, uint8_t visSlot,
     memset(pTileGrid, 0, sizeof(*pTileGrid));
     pTileGrid->pRoomEx = pLinkedRoomEx;
     D2LvlWarpTxt* pLvlWarpTxt = GetWarpsIdIfExistsAndInit(pSrcRoomEx->ptDrlgLevel, visSlot, 0x62);
-    pTileGrid->pLvlWarpTxt = pLvlWarpTxt;
+    pTileGrid->ptDef = pLvlWarpTxt;
     pTileGrid->bEnabled = 1;
     pTileGrid->pRoomTileNext = pSrcRoomEx->pRoomTileNodes;
     pSrcRoomEx->pRoomTileNodes = pTileGrid;

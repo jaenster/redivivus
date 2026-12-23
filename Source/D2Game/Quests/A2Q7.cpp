@@ -40,7 +40,7 @@ namespace D2Game::Quests::QUESTS::A2Q7 {
 // 1.14d mac: 0022722e
 uint8_t __fastcall IsSevenTombsAtState1(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag == 1) {
+    if (pQuestData && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag == 1) {
       return '\x01';
     }
 
@@ -50,7 +50,7 @@ uint8_t __fastcall IsSevenTombsAtState1(::SGAMEDATA * pGame) {
 // Q14 predicate: returns false (0) whenever The Seven Tombs is introduced (the inner test is a decompiler tautology x||!x). Effectively: true (1) only if quest data missing or not introduced. Used as a "not active yet" gate.
 bool __fastcall IsSevenTombsProgressed(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0' && (pQuestData->nStateFlag == 1 || !pQuestData->nStateFlag)) {
+    if (pQuestData && pQuestData->bInThisGame != '\0' && (pQuestData->nStateFlag == 1 || !pQuestData->nStateFlag)) {
       return false;
     }
 
@@ -61,7 +61,7 @@ bool __fastcall IsSevenTombsProgressed(::SGAMEDATA * pGame) {
 // 1.14d mac: 002299da
 uint8_t __fastcall GetPortalCreatedFlag(D2QuestArgStrc * pQuestArgs) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pQuestArgs->pGame, QUESTINT_TheSevenTombs);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData && pQuestData->bInThisGame != '\0') {
       return pQuestData->pQuestSpecificData.pA2Q6->bPortalCreated;
     }
 
@@ -106,7 +106,7 @@ BOOL __fastcall IsNpcStationary(::SGAMEDATA * pGame, ::UNIT * pNpc) {
 // 1.14d mac: 0022a45c
 bool __fastcall IsSevenTombsLessThanState4(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 4) {
+    if (pQuestData && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag < 4) {
       return false;
     }
 
@@ -142,7 +142,7 @@ BOOL __fastcall GetTyraelSpawnCoords(::SGAMEDATA * pGame, POINT * pPoint, ROOM *
 // 1.14d mac: 0022a556
 void __fastcall SetTyraelState(D2QuestDataStrc * pQuestData, char bClear) {
     D2QuestDataStrc* pA4Q1Data = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheSevenTombs);
-    if (!(pA4Q1Data && pA4Q1Data->bIsNotIntroduction != '\0')) {
+    if (!(pA4Q1Data && pA4Q1Data->bInThisGame != '\0')) {
       return;
     }
 
@@ -223,7 +223,7 @@ RollPostRadament:
       }
 
       D2QuestDataStrc* pRadamentsQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_RadamentsLair);
-      if (pRadamentsQuestData && !pRadamentsQuestData->bIsNotIntroduction) {
+      if (pRadamentsQuestData && !pRadamentsQuestData->bInThisGame) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, D2Common::Seed::UnitGetModuloFromSeed(&pQuestArgs->pPlayer->sSeed, 3) + 2);
         return;
       }

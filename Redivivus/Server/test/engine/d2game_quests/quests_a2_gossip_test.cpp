@@ -118,16 +118,16 @@ TEST_CASE("quests: A2Q7 guard 4 gossip records the greeting and arms its one-sho
 
     // Not greeted, Radament untouched and live: the seeded roll picks row 0 or 1 (seed % 2).
     D2QuestDataStrc * pRada = Quest(pGame, QUESTINT_RadamentsLair);
-    pRada->bIsNotIntroduction = 1;
+    pRada->bInThisGame = 1;
     ClearGameFlag(pGame, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
     CHECK(IsOneOfRows(Gossip(A2Q7::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()), pQuest, {0, 1}, kGuard4));
     CHECK(A2Q7::ActiveFilter(pQuest, kGuard4, tPlayer.pUnit, pRecord, nullptr));
     CHECK_FALSE(A2Q7::ActiveFilter(pQuest, kGuard5, tPlayer.pUnit, pRecord, nullptr));
     CHECK_FALSE(A2Q7::StatusFilter(pQuest, tPlayer.pUnit, nullptr, pRecord, nullptr));
     // Radament closed for the game (not introduced): rows 2..4.
-    pRada->bIsNotIntroduction = 0;
+    pRada->bInThisGame = 0;
     CHECK(IsOneOfRows(Gossip(A2Q7::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()), pQuest, {2, 3, 4}, kGuard4));
-    pRada->bIsNotIntroduction = 1;
+    pRada->bInThisGame = 1;
     // Radament done by someone in this game: rows 2..4.
     Q::SetQuestRecordState(pGame, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
     CHECK(IsOneOfRows(Gossip(A2Q7::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()), pQuest, {2, 3, 4}, kGuard4));
@@ -187,7 +187,7 @@ TEST_CASE("quests: A2Q7 Seven Tombs predicates read the live stage and the Tyrae
     D2QuestDataA2Q6Strc * pBlock = pTombs->pQuestSpecificData.pA2Q6;
 
     // Introduced: AtState1 only at stage 1, Progressed false at 0/1, LessThanState4 false below 4.
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->nStateFlag = 1;
     CHECK(A2Q7::IsSevenTombsAtState1(pGame) == 1);
     CHECK_FALSE(A2Q7::IsSevenTombsProgressed(pGame));
@@ -200,7 +200,7 @@ TEST_CASE("quests: A2Q7 Seven Tombs predicates read the live stage and the Tyrae
     CHECK(A2Q7::IsSevenTombsProgressed(pGame));
     CHECK(A2Q7::IsSevenTombsLessThanState4(pGame));
     // Closed for the game: AtState1 0, the other two 1.
-    pTombs->bIsNotIntroduction = 0;
+    pTombs->bInThisGame = 0;
     pTombs->nStateFlag = 1;
     CHECK(A2Q7::IsSevenTombsAtState1(pGame) == 0);
     CHECK(A2Q7::IsSevenTombsProgressed(pGame));
@@ -209,7 +209,7 @@ TEST_CASE("quests: A2Q7 Seven Tombs predicates read the live stage and the Tyrae
     // GetPortalCreatedFlag: 1 when closed, else the block's bPortalCreated.
     D2QuestArgStrc tArg = MakeArg(pGame, 0, tPlayer.pUnit, nullptr);
     CHECK(A2Q7::GetPortalCreatedFlag(&tArg) == 1);
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pBlock->bPortalCreated = 0;
     CHECK(A2Q7::GetPortalCreatedFlag(&tArg) == 0);
     pBlock->bPortalCreated = 1;
@@ -228,7 +228,7 @@ TEST_CASE("quests: A2Q7 Seven Tombs predicates read the live stage and the Tyrae
     A2Q7::SetTyraelState(pTombs, 0);
     CHECK(pBlock->bIzualLocationSet == 0);
     pBlock->bStaffInserted = 0;
-    pTombs->bIsNotIntroduction = 0;
+    pTombs->bInThisGame = 0;
     A2Q7::SetTyraelState(pTombs, 0);
     CHECK(pBlock->bIzualLocationSet == 0);
 
@@ -273,20 +273,20 @@ TEST_CASE("quests: A2Q8 guard 5 gossips only between Tainted Sun and Duriel") {
     CHECK_FALSE(GossipStrings(pQuest, 0, kGuard5).empty());
 
     // Seven Tombs not started (closed): silent.
-    pTombs->bIsNotIntroduction = 0;
+    pTombs->bInThisGame = 0;
     CHECK(Gossip(A2Q8::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()).empty());
     CHECK_FALSE(A2Q8::ActiveFilter(pQuest, kGuard5, tPlayer.pUnit, pRecord, nullptr));
     // Seven Tombs live at stage 1, Tainted Sun still running (stage 2): silent.
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->nStateFlag = 1;
-    pSun->bIsNotIntroduction = 1;
+    pSun->bInThisGame = 1;
     pSun->nStateFlag = 2;
     CHECK(Gossip(A2Q8::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()).empty());
     // Tainted Sun past stage 4: row 0.
     pSun->nStateFlag = 4;
     CHECK(Gossip(A2Q8::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()) == GossipStrings(pQuest, 0, kGuard5));
     // Tainted Sun closed counts as done too.
-    pSun->bIsNotIntroduction = 0;
+    pSun->bInThisGame = 0;
     pSun->nStateFlag = 2;
     CHECK(Gossip(A2Q8::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()) == GossipStrings(pQuest, 0, kGuard5));
     // Another npc never.

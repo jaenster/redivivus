@@ -56,7 +56,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q2.cpp
 // 1.14d mac: 0022dba8
 void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x4d && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 3)) {
+    if (!(pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x4d && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag < 3)) {
       return;
     }
 
@@ -122,7 +122,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // SequenceFilter (Khalim's Will). Sequence-chain filter: if this quest not yet at StateFlag 5 and is active, bumps StateFlag 0->1 and returns. Otherwise chains to the next quest's (nSequenceQuestId=QUEST_AbleGoToAct3) sequence filter, halting on a bad fn ptr. Pure StateFlag gating; no QuestRecord writes.
 // 1.14d mac: 0022d67f
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame != '\0') {
       if (!pQuestData->nStateFlag) {
         pQuestData->nStateFlag = 1;
       }
@@ -299,7 +299,7 @@ BOOL __fastcall OperateFuncUseStairDirect(D2ObjectOperateFnArg * pOperation) {
 // IsKhalimsWillNotComplete (Khalim's Will). Predicate: returns true when the in-memory A3Q2 quest data exists, is active, and its GUID-tracked completion marker (aPlayerGUID[2]) != 2 (i.e. relic-pedestal sequence not finished). Reads quest data struct only.
 BOOL __fastcall IsKhalimsWillNotComplete(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_KhalimsWill);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData && pQuestData->bInThisGame != '\0') {
       return (uint32_t)(pQuestData->pQuestSpecificData.pA3Q2->nSewerStairsUpdateMode != 2);
     }
 
@@ -377,7 +377,7 @@ void __fastcall InitFuncSewerStairs(D2ObjectInitFnArg * pInitArg) {
     }
 
     pA3Q2Data->nSewerStairsGUID = nObjectGUID;
-    if (pQuest->bIsNotIntroduction == '\0') {
+    if (pQuest->bInThisGame == '\0') {
       D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
@@ -389,7 +389,7 @@ void __fastcall InitFuncSewerStairs(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 0022e1a9
 void __fastcall InitFuncSewerLever(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_KhalimsWill);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction == '\0')) {
+    if (!(pQuestData && pQuestData->bInThisGame == '\0')) {
       return;
     }
 
@@ -806,7 +806,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
 
     /* GetQuestState(KhalimsWill, Step0x02): quest-started bit gates the "in
                          progress" status flag */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_KhalimsWill, QUESTSTATE_Step0x02);
-    if (bQuestState || pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag >= 2) {
+    if (bQuestState || pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag >= 2) {
       *pbyStatusCode = '\x01';
     }
 

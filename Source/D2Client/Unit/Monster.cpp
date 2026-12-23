@@ -940,7 +940,7 @@ static void sCastMissileAtTarget(::UNIT * pUnit) {
     }
 
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nMissileTxtNo = eMissileId;
     sSkillArg.nSkillLevel = 1;
     ::UNIT* pTargetUnit = CUnit::GetConfirmedTargetUnit(pUnit);
@@ -1474,7 +1474,7 @@ static void sSpawnDeathEffectMissiles(::UNIT * pUnit) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x2020;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nSkillLevel = 1;
       sSkillArg.nMissileTxtNo = MISSILE_SUICIDEFIREEXPLODE;
       Missile::CreateMissile(&sSkillArg);
@@ -1487,7 +1487,7 @@ static void sSpawnDeathEffectMissiles(::UNIT * pUnit) {
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x2020;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nSkillLevel = 1;
     sSkillArg.nMissileTxtNo = nMissileId;
     Missile::CreateMissile(&sSkillArg);

@@ -50,7 +50,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheTaintedSun);
-    if (!(!pPlayerData || pPlayerData->bIsNotIntroduction == '\0' || pPlayerData->nStateFlag >= 4)) {
+    if (!(!pPlayerData || pPlayerData->bInThisGame == '\0' || pPlayerData->nStateFlag >= 4)) {
       return;
     }
 

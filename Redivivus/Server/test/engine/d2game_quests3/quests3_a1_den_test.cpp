@@ -59,14 +59,14 @@ TEST_CASE("quests: A1Q1 the last Den kill completes the quest for the killer and
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_DenOfEvil);
     REQUIRE(pQuest);
     D2QuestDataA1Q1Strc * pData = pQuest->pQuestSpecificData.pA1Q1;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pData->sQuestGUID.nPlayerCount = 0;
     pData->bQuestCompleted = 0;
     pData->bNotifiedCompletion = 0;
     pQuest->sStateFunctions.pCallback[2] = A1Q1::NpcDeactivateCallback;
     pQuest->sStateFunctions.pCallback[8] = A1Q1::MonsterKilledCallback;
     ClearDen(Record(tPlayer));
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
     // every room counted (populated <= nRoomsCount) and kill == spawn
     tRegion.Set(10000, 30, 30);
 
@@ -84,7 +84,7 @@ TEST_CASE("quests: A1Q1 the last Den kill completes the quest for the killer and
     CHECK(Has(Record(tPlayer), QUEST_DenOfEvil, QUESTSTATE_RewardAwaits));
     // the completion timer is armed once
     CHECK(pData->bNotifiedCompletion == 1);
-    CHECK(tPlayer.pGame->pQuestControl->pTimer != nullptr);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer != nullptr);
     ClearDen(Record(tPlayer));
 }
 
@@ -98,7 +98,7 @@ TEST_CASE("quests: A1Q1 five or fewer Den monsters left flags the journal with 0
     RegionSave tRegion(pRegion);
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_DenOfEvil);
     D2QuestDataA1Q1Strc * pData = pQuest->pQuestSpecificData.pA1Q1;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     pQuest->nStateFlagPrev = 3;
     pQuest->nQuestPacketFlags = 0;
@@ -126,7 +126,7 @@ TEST_CASE("quests: A1Q1 with rooms still unpopulated a kill only rebroadcasts wh
     RegionSave tRegion(pRegion);
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_DenOfEvil);
     D2QuestDataA1Q1Strc * pData = pQuest->pQuestSpecificData.pA1Q1;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pData->bQuestCompleted = 0;
     // nRoomsCount -1: populated rooms (>= 0) exceed it, so neither the finish nor the "<= 5" arm runs,
     // even with kill == spawn
@@ -148,7 +148,7 @@ TEST_CASE("quests: A1Q1 with rooms still unpopulated a kill only rebroadcasts wh
     CHECK(pQuest->nStateFlagPrev == 4);
 
     // a closed quest (bIsNotIntroduction 0) ignores the event
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pData->nDenMonstersLeftToKillCount = 77;
     A1Q1::MonsterKilledCallback(pQuest, &tArg);
     CHECK(pData->nDenMonstersLeftToKillCount == 77);

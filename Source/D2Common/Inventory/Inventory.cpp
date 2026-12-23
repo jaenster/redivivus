@@ -415,14 +415,14 @@ static D2InventoryGridInfoStrc * __stdcall sReinitializeInventoryGrid(int32_t nN
         }
       } else {
         if (!pGridInfo->pGridCells) {
-          pGridInfo->bWidth = pInventorySize->Width;
-          byWidth = pInventorySize->Height;
+          pGridInfo->bWidth = pInventorySize->bGridX;
+          byWidth = pInventorySize->bGridY;
           pGridInfo->bHeight = byWidth;
           pNewGrid = (UNIT**)D2_ALLOC_POOL_AT(pInventory->pMemory, (uint32_t)pGridInfo->bWidth * (uint32_t)byWidth * sizeof(UNIT*), ".\\INVENTORY\\Inventory.cpp", 0x2d1);
           pGridInfo->pGridCells = pNewGrid;
           memset(pNewGrid, 0, (uint32_t)pGridInfo->bWidth * (uint32_t)pGridInfo->bHeight * sizeof(UNIT*));
         }
-        if (pGridInfo->bWidth != pInventorySize->Width || pGridInfo->bHeight != pInventorySize->Height) {
+        if (pGridInfo->bWidth != pInventorySize->bGridX || pGridInfo->bHeight != pInventorySize->bGridY) {
           return nullptr;
         }
       }
@@ -436,8 +436,8 @@ static D2InventoryGridInfoStrc * __stdcall sReinitializeInventoryGrid(int32_t nN
       memset(pGridInfo + pInventory->nGridCount, 0, (nNewGridSize - pInventory->nGridCount + 1) * sizeof(D2InventoryGridInfoStrc));
       pInventory->nGridCount = nNewGridSize + 1;
       pGridInfo = pInventory->pGrids + nNewGridSize;
-      pGridInfo->bWidth = pInventorySize->Width;
-      pGridInfo->bHeight = pInventorySize->Height;
+      pGridInfo->bWidth = pInventorySize->bGridX;
+      pGridInfo->bHeight = pInventorySize->bGridY;
       pNewGrid = (UNIT**)D2_ALLOC_POOL_AT(pInventory->pMemory, (uint32_t)pGridInfo->bWidth * (uint32_t)pGridInfo->bHeight * sizeof(UNIT*), ".\\INVENTORY\\Inventory.cpp", 0x2eb);
       pGridInfo->pGridCells = pNewGrid;
       memset(pNewGrid, 0, (uint32_t)pGridInfo->bWidth * (uint32_t)pGridInfo->bHeight * sizeof(UNIT*));
@@ -541,7 +541,7 @@ static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, UNIT * pUni
     D2GridScreenCoordinates sGridDims;
     if (nInventoryGrid >= INVENTORY_GRID_INVENTORY) {
       DATATBLS::TokTbls::GetGridDimensions(nInventoryPage, 0, &sGridDims);
-      if (nX < 0 || nX + nWidth > sGridDims.nGridCols || nY < 0 || nY + nHeight > sGridDims.nGridRows) {
+      if (nX < 0 || nX + nWidth > sGridDims.bGridX || nY < 0 || nY + nHeight > sGridDims.bGridY) {
         return 0;
       }
 

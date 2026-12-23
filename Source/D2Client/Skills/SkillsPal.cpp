@@ -108,7 +108,7 @@ BOOL __fastcall CltDoFuncPalBlessedHammer(::UNIT * pUnit, eD2Skills eSkill, int3
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nUnitX = nDestX;
     sSkillArg.nUnitY = nDestY;
     sSkillArg.eSkillNo = eSkill;

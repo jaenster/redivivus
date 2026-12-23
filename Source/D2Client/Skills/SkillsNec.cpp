@@ -314,7 +314,7 @@ int __fastcall CltCreateTeethMissiles(::UNIT * pUnit, eD2Skills eSkill, int32_t 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x2021;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     uint32_t nSeedMod;
     nSeedMod = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 3);
     sSkillArg.nUnitX = nSeedMod - 1 + nTargetX;
@@ -591,7 +591,7 @@ BOOL __fastcall CltStFuncSelectReviveMissileByMonsterSize(::UNIT * pUnit, eD2Ski
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x2000;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pCorpse;
+      sSkillArg.hSpawnLocation = pCorpse;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.nMissileTxtNo = eMissileId;

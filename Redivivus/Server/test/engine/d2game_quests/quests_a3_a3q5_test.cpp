@@ -72,11 +72,11 @@ TEST_CASE("quests: A3Q5 golden bird hooks arm, confirm and clear the jade drop")
     REQUIRE(tBoss.Get() != nullptr);
     REQUIRE(tOther.Get() != nullptr);
     // Not introduced, drop disabled or already armed: refused.
-    pBird->bIsNotIntroduction = 0;
+    pBird->bInThisGame = 0;
     pBlock->bBirdDropEnabled = true;
     pBlock->bCanDropBird = 1;
     CHECK_FALSE(A3Q5::CheckGoldenBirdDropConditions(pBird, tBoss.Get()));
-    pBird->bIsNotIntroduction = 1;
+    pBird->bInThisGame = 1;
     pBlock->bCanDropBird = 0;
     CHECK_FALSE(A3Q5::CheckGoldenBirdDropConditions(pBird, tBoss.Get()));
     pBlock->bCanDropBird = 1;
@@ -145,7 +145,7 @@ TEST_CASE("quests: A3Q5 active and status filters and the completion notify") {
     // Completed 0xb / 0xd; not introduced overrides the in-progress codes with 0.
     CHECK(Code() == 0);
     Set(pRecord, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 3;
     CHECK(Code() == 3);
     Set(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04);
@@ -153,7 +153,7 @@ TEST_CASE("quests: A3Q5 active and status filters and the completion notify") {
     CHECK(Code() == 4);
     pBlock->bOrbSmashed = true;
     CHECK(Code() == 0xd);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Code() == 0);
     Set(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
     CHECK(Code() == 0xb);
@@ -195,10 +195,10 @@ TEST_CASE("quests: A3Q5 gossip rows follow the state table, Step0x04 and complet
     auto Talk = [&]() { return Gossip(A3Q5::NpcActivateCallback, pQuest, tPlayer, tOrmus.Get()); };
     auto Rows = [&](int nRow) { return GossipStrings(pQuest, nRow, kOrmus); };
     // Not introduced: nothing. Introduced: gdwQ19QuestStateMessages = {-1, 0, 1, 2, 3, 4, 5, 6}.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 2;
     CHECK(Talk().empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     CHECK(Talk().empty());
     for (int nState = 1; nState <= 5; ++nState) {
@@ -237,7 +237,7 @@ TEST_CASE("quests: A3Q5 Ormus's charge, the deactivate broadcast and the docks e
     ScopedNpc tOrmus(tPlayer, kOrmus);
     REQUIRE(tOrmus.Get() != nullptr);
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
     for (size_t i = 0; i < _countof(pQuest->sStateFunctions.pCallback); i++) {
@@ -292,7 +292,7 @@ TEST_CASE("quests: A3Q5 Ormus's charge, the deactivate broadcast and the docks e
     CHECK(pQuest->nStateFlag == 4);
     CHECK(Has(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x03));
     // State 3 with journal below 3 and no Lam Esen flag: journal 2 broadcast, state 5 (399).
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
     pQuest->nStateFlag = 3;
     pQuest->nStateFlagPrev = 1;
     A3Q5::ChangedLevelCallback(pQuest, &tLeave);
@@ -334,17 +334,17 @@ TEST_CASE("quests: A3Q5 council kills drop the flail and the cube and finish at 
     D2BitBufferStrc * pMate = Record(tMate);
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 0;
 
     // TrackCouncilKill: not introduced -> nothing; first killer listed, journal 1 broadcast (state
     // <= 1), state 5 without Lam Esen's flag (0x27a), Step0x03 resync; the same killer again is not
     // counted twice.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A3Q5::TrackCouncilKill(tPlayer.pGame, tPlayer.pUnit);
     CHECK(pBlock->nCouncilKillCount == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     A3Q5::TrackCouncilKill(tPlayer.pGame, tPlayer.pUnit);
     CHECK(pBlock->bCouncilTrackingActive);
     CHECK(pBlock->nCouncilKillCount == 1);
@@ -513,7 +513,7 @@ TEST_CASE("quests: A3Q5 the Compelling Orb takes two blows with Khalim's Will") 
     FreeMonstersExcept(tPlayer.pGame, aMonsters);
     memset(pBlock, 0, sizeof(*pBlock));
     pBlock->nCompellingOrbGUID = -1;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 6;
     D2ObjectOperateFnArg tOp = MakeOperateArg(tPlayer, tOrb.Get());
     // Bare-handed: only the "can't" sound, no count.
@@ -604,7 +604,7 @@ TEST_CASE("quests: A3Q5 the orb and Mephisto door inits and the orb guardian's d
     CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     // The orb guardian's own death only re-flags it NOTC: no drops, no council count.
     pBlock->nCouncilKillsRemaining = 1;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pGuard->eUnitFlags &= ~UNITFLAG_NOTC;
     D2QuestArgStrc tKill = MakeArg(tPlayer.pGame, 8, tPlayer.pUnit, pGuard);
     A3Q5::MonsterKilledCallback(pQuest, &tKill);
@@ -625,7 +625,7 @@ TEST_CASE("quests: A3Q5 rejoin restore, the sequence filter and InitData") {
     D2BitBufferStrc * pRecord = Record(tPlayer);
     D2QuestArgStrc tStart = MakeArg(tPlayer.pGame, 0xd, tPlayer.pUnit, nullptr);
     auto Start = [&]() {
-        pQuest->bIsNotIntroduction = 1;
+        pQuest->bInThisGame = 1;
         pQuest->nStateFlag = 0;
         pQuest->nStateFlagPrev = 0;
         A3Q5::PlayerStartedGameCallback(pQuest, &tStart);
@@ -658,14 +658,14 @@ TEST_CASE("quests: A3Q5 rejoin restore, the sequence filter and InitData") {
     Set(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04);
     Start();
     CHECK(pBlock->bOrbSmashed);
-    CHECK(pQuest->bIsNotIntroduction == 0);
+    CHECK(pQuest->bInThisGame == 0);
     CHECK(GameFlag(tPlayer.pGame, QUEST_TheBlackenedTemple, QUESTSTATE_JustCompleted));
     ClearSlot(pRecord, QUEST_KhalimsWill);
     ClearSlot(pRecord, QUEST_TheBlackenedTemple);
 
     // SequenceFilter: live and not at 7 -> true. At 7 it hands to internal id nSequenceQuestId
     // (20 = the Guardian) and returns that filter's answer.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     CHECK(A3Q5::SequenceFilter(pQuest));
     pQuest->nStateFlag = 7;

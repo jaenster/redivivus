@@ -368,7 +368,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataItemDetailsStrc {
     /* 0x0A */ uint8_t reserved_0A;
     /* 0x0B */ uint8_t reserved_0B;
     /* 0x0C */ eD2ItemFlag flags;
-    /* 0x10 */ uint8_t nInvPage;
+    /* 0x10 */ uint8_t bPage;
     /* 0x11 */ uint8_t nBodyLoc;
     /* 0x12 */ uint16_t reserved_12_13;
     /* 0x14 */ uint32_t usedSockets;

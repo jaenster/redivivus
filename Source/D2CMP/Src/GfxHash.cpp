@@ -74,7 +74,7 @@ void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerS
               pFrameBlock->nNextBlock = 0;
             }
 
-            nFrameByteOffset = nFrameByteOffset + sizeof(DC6Block) + 3 + pFrameBlock->nLength + pFrameBlock->nAllocSize;
+            nFrameByteOffset = nFrameByteOffset + sizeof(DC6Block) + 3 + pFrameBlock->dwControlSize + pFrameBlock->nAllocSize;
             nFrameIdx++;
           } while (nFrameIdx < (uint32_t)pCacheBlock->tGfxBlock.nFramesPerDir * (uint32_t)pCacheBlock->tGfxBlock.nDirCount);
         }

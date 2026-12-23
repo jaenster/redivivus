@@ -121,12 +121,12 @@ TEST_CASE("quests: A3Q7 the Guardian journal swap and the Khalim's Will bridge")
     D2QuestDataA3Q6Strc * pBlock = pGuardian->pQuestSpecificData.pA3Q6;
     memset(pBlock, 0, sizeof(*pBlock));
     // Not introduced, or at state 6+: nothing.
-    pGuardian->bIsNotIntroduction = 0;
+    pGuardian->bInThisGame = 0;
     pGuardian->nStateFlag = 2;
     pGuardian->nStateFlagPrev = 3;
     A3Q7::NotifyGuardianStateToPlayers(tPlayer.pGame, 0);
     CHECK(pGuardian->nStateFlagPrev == 3);
-    pGuardian->bIsNotIntroduction = 1;
+    pGuardian->bInThisGame = 1;
     pGuardian->nStateFlag = 6;
     A3Q7::NotifyGuardianStateToPlayers(tPlayer.pGame, 0);
     CHECK(pGuardian->nStateFlagPrev == 3);

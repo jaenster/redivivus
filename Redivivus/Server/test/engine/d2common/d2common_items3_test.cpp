@@ -673,7 +673,7 @@ TEST_CASE("d2common: an item on the ground saves its 16-bit world position") {
     const int nLoc = tDetails.nBodyLoc;
     const int nX = tDetails.x;
     const int nY = tDetails.y;
-    const int nPage = tDetails.nInvPage;
+    const int nPage = tDetails.bPage;
     CHECK(nLoc == INVBODYLOC_RARM);
     CHECK(nX == 3);
     CHECK(nY == 2);

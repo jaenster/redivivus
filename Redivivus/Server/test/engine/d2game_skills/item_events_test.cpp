@@ -444,7 +444,7 @@ TEST_CASE("skills: Chilling Armor answers a retaliable missile with a bolt at th
         D2SkillArgStrc tArg;
         memset(&tArg, 0, sizeof(tArg));
         tArg.pOwner = t.pTarget;
-        tArg.pMissile = t.pTarget;
+        tArg.hSpawnLocation = t.pTarget;
         tArg.nMissileTxtNo = (eMissilesId)nMissile;
         tArg.nUnitX = X(t.Attacker());
         tArg.nUnitY = Y(t.Attacker());

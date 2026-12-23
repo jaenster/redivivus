@@ -135,12 +135,12 @@ static void __stdcall sCalcPierce(::UNIT * pUnit, ::UNIT * pUnit2) {
       nPosX = pArgs->nX;
       nPosY = pArgs->nY;
     } else {
-      if (!pArgs->pMissile) {
+      if (!pArgs->hSpawnLocation) {
         return nullptr;
       }
 
-      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pArgs->pMissile);
-      nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pArgs->pMissile);
+      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pArgs->hSpawnLocation);
+      nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pArgs->hSpawnLocation);
     }
 
     ROOM* pSpawnRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pArgs->pOwner), nPosX, nPosY);
@@ -307,7 +307,7 @@ static void __stdcall sCalcPierce(::UNIT * pUnit, ::UNIT * pUnit2) {
 
     D2Common::Units::Missile::SetSkill(pUnit, pArgs->eSkillNo);
     D2Common::Units::Missile::SetLevel(pUnit, pArgs->nSkillLevel);
-    sEvalDamageAndSetStats(pArgs->pMissile, pArgs->pOwner, pUnit, pArgs->nSkillLevel);
+    sEvalDamageAndSetStats(pArgs->hSpawnLocation, pArgs->pOwner, pUnit, pArgs->nSkillLevel);
     D2Common::Units::StoreOwner(pUnit, pArgs->pOwner);
     pUnit->eUnitFlags &= ~UNITFLAG_ISVALIDTARGET;
     sCalcPierce(pUnit, pArgs->pOwner);

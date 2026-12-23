@@ -62,13 +62,13 @@ TEST_CASE("d2cmp: the LRU cache evicts its oldest entry when the count or the bu
     D2LRUCacheStrc tCache = {};
     gFreed.clear();
     LRU::Init(&tCache, nullptr, 0x100, OnFree, 4);
-    REQUIRE(tCache.pNodeBuffer != nullptr);
+    REQUIRE(tCache.ptBlocks != nullptr);
     CHECK(tCache.nCount == 0);
-    CHECK(tCache.pFreeHead == &tCache.pNodeBuffer[0]);
-    CHECK(tCache.pFreeTail == &tCache.pNodeBuffer[3]);
-    CHECK(tCache.pNodeBuffer[1].pPrev == &tCache.pNodeBuffer[0]);
-    CHECK(tCache.pNodeBuffer[1].pNext == &tCache.pNodeBuffer[2]);
-    CHECK(tCache.pNodeBuffer[3].pNext == nullptr);
+    CHECK(tCache.pFreeHead == &tCache.ptBlocks[0]);
+    CHECK(tCache.pFreeTail == &tCache.ptBlocks[3]);
+    CHECK(tCache.ptBlocks[1].pPrev == &tCache.ptBlocks[0]);
+    CHECK(tCache.ptBlocks[1].pNext == &tCache.ptBlocks[2]);
+    CHECK(tCache.ptBlocks[3].pNext == nullptr);
     CHECK(FreeCount(&tCache) == 4);
 
     // Each allocation takes the free head and appends it to the LRU tail.
@@ -77,8 +77,8 @@ TEST_CASE("d2cmp: the LRU cache evicts its oldest entry when the count or the bu
     D2LRUCacheNodeStrc * b = LRU::GetOrAlloc(&tCache, 0x20, &aUser[1]);
     D2LRUCacheNodeStrc * c = LRU::GetOrAlloc(&tCache, 0x30, nullptr);
     D2LRUCacheNodeStrc * d = LRU::GetOrAlloc(&tCache, 0x40, &aUser[3]);
-    CHECK(a == &tCache.pNodeBuffer[0]);
-    CHECK(d == &tCache.pNodeBuffer[3]);
+    CHECK(a == &tCache.ptBlocks[0]);
+    CHECK(d == &tCache.ptBlocks[3]);
     CHECK(a->nBufSize == 0x10);
     CHECK(a->pUserData == &aUser[0]);
     CHECK(a->pBuf != nullptr);
@@ -152,7 +152,7 @@ TEST_CASE("d2cmp: the LRU cache evicts its oldest entry when the count or the bu
     CHECK(gFreed == (std::vector<void *>{e}));
     CHECK(tCache.nCount == 0);
     CHECK(tCache.nBytesUsed == 0);
-    CHECK(tCache.pNodeBuffer == nullptr);
+    CHECK(tCache.ptBlocks == nullptr);
     // An empty cache: FreeEntry and MoveToFront do nothing.
     LRU::FreeEntry(&tCache, nullptr);
     LRU::MoveToFront(&tCache, e);

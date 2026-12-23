@@ -604,7 +604,7 @@ void __fastcall SetFuncRedeemed(::UNIT * pUnit, eD2States eState) {
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[1];
     sSkillArg.eSkillNo = (eD2Skills)pStatesTxt->skill;
     sSkillArg.nSkillLevel = 1;
@@ -814,7 +814,7 @@ void __fastcall SetFuncRestInPeace(::UNIT * pUnit, eD2States eState) {
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nMissileTxtNo = (eMissilesId)pStatesTxt->missile;
     if (pStatesTxt->skill >= 0) {
       sSkillArg.eSkillNo = (eD2Skills)pStatesTxt->skill;
@@ -837,7 +837,7 @@ void __fastcall SetFuncCorpseExp(::UNIT * pUnit, eD2States eState) {
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nMissileTxtNo = (eMissilesId)pStatesTxt->missile;
     if (pStatesTxt->skill >= 0) {
       sSkillArg.eSkillNo = (eD2Skills)pStatesTxt->skill;

@@ -333,7 +333,7 @@ void __fastcall MephistoSpawnDeathMissile(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     sSkillArg.nFlags = 0x8000;
     sSkillArg.nMissileTxtNo = MISSILE_MEPHISTODEATHCONTROL;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nSkillLevel = 1;
     sSkillArg.nTotalFrames = 100;
     MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
@@ -393,7 +393,7 @@ void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     sSkillArg.nFlags = 0x420;
     sSkillArg.nMissileTxtNo = MISSILE_ORBMIST;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     eObjectUnitType = UnitGetType(pPentagram);
     int nUnitXValue;
     if (eObjectUnitType == UNIT_OBJECT || (int)eObjectUnitType > 3 && (int)eObjectUnitType <= 5) {

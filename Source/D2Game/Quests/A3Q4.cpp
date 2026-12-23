@@ -282,7 +282,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
       *pbyStatusCode = bResult != 0 ? 2 : 1;
       return true;
     }
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return true;
     }
     if (pQuestData->nStateFlagPrev >= 6) {
@@ -394,7 +394,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             if (!bQuestStateResult) {
               RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20343367);
               pA3Q4Data->nBirdItemCount--;
-              if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag != 4) {
+              if (pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag != 4) {
                 SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x1fd);
               }
 
@@ -421,7 +421,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             /* UnsetQuestStepStates(0x65c3e0) -- clear all intermediate step bits now the
                          quest is done */ D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->eFilter);
             /* SetQuestState Step0x05(5) -- final/quest-log "done" display bit */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Step0x05);
-            if (pQuestData->bIsNotIntroduction != '\0') {
+            if (pQuestData->bInThisGame != '\0') {
               SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x218);
             }
 
@@ -524,7 +524,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 // 1.14d mac: 002301f9
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     BOOL bBadCodePtr;
-    if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame != '\0') {
       return true;
     }
 
@@ -573,7 +573,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     D2QuestDataA3Q4Strc* pGoldenBirdItem = pQuestData->pQuestSpecificData.pA3Q4;
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     /* GetQuestState RewardAwaits(1) -- reward pending: also deactivate intro */ if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_RewardAwaits) , bQuestState != 0)) {
-      pQuestData->bIsNotIntroduction = '\0';
+      pQuestData->bInThisGame = '\0';
       pGoldenBirdItem->bCanDropBird = '\0';
       pGoldenBirdItem->bBirdDropEnabled = false;
       return;
@@ -584,7 +584,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     /* GetQuestState RewardAwaits(1) -- re-check (has-Golden-Bird path): deactivate
                          if reward pending */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_RewardAwaits);
     if (bQuestState) {
-      pQuestData->bIsNotIntroduction = '\0';
+      pQuestData->bInThisGame = '\0';
       pGoldenBirdItem->bBirdDropEnabled = false;
       pGoldenBirdItem->bCanDropBird = '\0';
       return;
@@ -639,7 +639,7 @@ void __fastcall PlayerDroppedWithQuestItemCallback(D2QuestDataStrc * pQuestData,
     D2QuestDataA3Q4Strc* pA3Q4Data = pQuestData->pQuestSpecificData.pA3Q4;
     int32_t* pnBirdItemCount = &pA3Q4Data->nBirdItemCount;
     (*pnBirdItemCount)--;
-    if (!(!*pnBirdItemCount && pQuestData->bIsNotIntroduction != '\0' && pA3Q4Data->bBirdItemGiven && pQuestData->nStateFlag < 4)) {
+    if (!(!*pnBirdItemCount && pQuestData->bInThisGame != '\0' && pA3Q4Data->bBirdItemGiven && pQuestData->nStateFlag < 4)) {
       return;
     }
 
@@ -666,7 +666,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
       bHasSecondItem = true;
     }
 
-    if (pA3Q4Data->nBirdItemCount == 1 && pQuestData->bIsNotIntroduction && pA3Q4Data->bReShowPending) {
+    if (pA3Q4Data->nBirdItemCount == 1 && pQuestData->bInThisGame && pA3Q4Data->bReShowPending) {
       pA3Q4Data->bReShowPending = 0;
       pQuestData->nQuestPacketFlags = 0;
       int nState = 1;
@@ -726,7 +726,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     D2QuestArgStrc* pQuestArgsSaved = pQuestArgs;
     DebugPrint(pQuestData->pGame, "killed boss for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x354);
     D2QuestDataA3Q4Strc* pQuestSpecificDataA3Q5 = pQuestData->pQuestSpecificData.pA3Q4;
-    if (!(pQuestData->bIsNotIntroduction != '\0' && pQuestSpecificDataA3Q5->bBossKillTracking && pQuestSpecificDataA3Q5->bBirdDropEnabled)) {
+    if (!(pQuestData->bInThisGame != '\0' && pQuestSpecificDataA3Q5->bBossKillTracking && pQuestSpecificDataA3Q5->bBirdDropEnabled)) {
       return;
     }
     if (pQuestArgs->pPlayer) {

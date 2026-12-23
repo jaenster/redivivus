@@ -65,7 +65,7 @@ TEST_CASE("quests: A3Q4 a dropped bird item with another still out only counts, 
     pBlock->nBirdItemCount = 2;
     pBlock->bBirdItemGiven = true;
     pBlock->bReShowPending = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     D2QuestArgStrc tArg = MakeArg(pGame, 9, tPlayer.pUnit, nullptr);
     A3Q4::PlayerDroppedWithQuestItemCallback(pQuest, &tArg);

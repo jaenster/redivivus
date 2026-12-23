@@ -6902,7 +6902,7 @@ void __fastcall HandleOverheadTextPacket(D2SCmdPresetTalkStrc * pPacket) {
     if (pPacket->eUnitType == 1) {
       D2HoverTextStrc* pHoverText;
       pUnit = UNIT::CUnit::UnitGetFromId(pPacket->nUnitGUID, UNIT_MONSTER);
-      if (pUnit && pPacket->nMessageCount == 1 && pPacket->aMessages[0].bShow == '\x03') {
+      if (pUnit && pPacket->bCount == 1 && pPacket->aMessages[0].bShow == '\x03') {
         if (pUnit->pHoverText) {
           D2Common::Chat::Free(nullptr, pUnit->pHoverText);
         }
@@ -6917,7 +6917,7 @@ void __fastcall HandleOverheadTextPacket(D2SCmdPresetTalkStrc * pPacket) {
       }
 
       gpOverHeadStrc = D2Common::Text::AllocTxtMessageForPacket0x27(nullptr);
-      D2Common::Text::StoreMessages(gpOverHeadStrc, &pPacket->nMessageCount);
+      D2Common::Text::StoreMessages(gpOverHeadStrc, &pPacket->bCount);
       D2Common::Text::SortMessageList(gpOverHeadStrc);
       return;
     }

@@ -468,7 +468,7 @@ void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, ::UNIT * pNpc, ::
 
         sNpcInfoPacket.nUnitGUID = nUnitGUIDValue;
         sNpcInfoPacket.eUnitType = 1;
-        sNpcInfoPacket.nMessageCount = 1;
+        sNpcInfoPacket.bCount = 1;
         sNpcInfoPacket.aMessages[0].bShow = '\x03';
         sNpcInfoPacket.aMessages[0].nMessage = (short int)nMessageId;
         GAME::SCmd::SendNpcInfo(pClient, &sNpcInfoPacket);

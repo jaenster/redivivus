@@ -2944,21 +2944,21 @@ static void __stdcall sUpdateItemUnderCursor(::UNIT * pUnit, D2InventoryStrc * p
       if (nWidth % 2 == 0) {
         nCellX = ((nOverlayWidth >> 2) - pGridLayout->nPixelLeft + nMouseX) / pGridLayout->nCellWidth;
       }
-      if (nWidth == pGridLayout->nGridCols) {
-        nCellX = pGridLayout->nGridCols / 2;
+      if (nWidth == pGridLayout->bGridX) {
+        nCellX = pGridLayout->bGridX / 2;
       }
       if (nHeight % 2 == 0) {
         nCellY = ((nOverlayHeight >> 2) - pGridLayout->nTop + nMouseY) / pGridLayout->nCellHeight;
       }
-      if (nHeight == pGridLayout->nGridRows) {
-        nCellY = pGridLayout->nGridRows / 2;
+      if (nHeight == pGridLayout->bGridY) {
+        nCellY = pGridLayout->bGridY / 2;
       }
       if (nWidth > 1) {
         nCellX -= nWidth / 2;
         if (nCellX < 0) {
           nCellX = 0;
         }
-        if (nWidth + nCellX > pGridLayout->nGridCols) {
+        if (nWidth + nCellX > pGridLayout->bGridX) {
           return;
         }
       }
@@ -2967,7 +2967,7 @@ static void __stdcall sUpdateItemUnderCursor(::UNIT * pUnit, D2InventoryStrc * p
         if (nCellY < 0) {
           nCellY = 0;
         }
-        if (nHeight + nCellY > pGridLayout->nGridRows) {
+        if (nHeight + nCellY > pGridLayout->bGridY) {
           return;
         }
       }

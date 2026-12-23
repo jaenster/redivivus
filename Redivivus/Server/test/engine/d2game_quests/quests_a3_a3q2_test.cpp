@@ -94,7 +94,7 @@ TEST_CASE("quests: A3Q2 level change, sequence filter, rejoin and InitData") {
     D2QuestDataA3Q2Strc * pBlock = pQuest->pQuestSpecificData.pA3Q2;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     // ChangedLevelCallback: entering 0x4d (Great Marsh, level 77) below state 3 -> 1.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     D2QuestArgStrc tLevel = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 0x4c, 0x4d);
     A3Q2::ChangedLevelCallback(pQuest, &tLevel);
@@ -113,7 +113,7 @@ TEST_CASE("quests: A3Q2 level change, sequence filter, rejoin and InitData") {
     // Finished: chains to internal 15 (Lam Esen), whose filter is true while it is live.
     D2QuestDataStrc * pNext = Quest(tPlayer.pGame, QUESTINT_LamEsensTome);
     CHECK(pQuest->nSequenceQuestId == QUESTINT_LamEsensTome);
-    pNext->bIsNotIntroduction = 1;
+    pNext->bInThisGame = 1;
     pNext->nStateFlag = 1;
     pQuest->nStateFlag = 5;
     CHECK(A3Q2::SequenceFilter(pQuest));
@@ -360,7 +360,7 @@ TEST_CASE("quests: A3Q2 status filter journal codes for the relics") {
     CHECK(Code() == 0);
     Set(pRecord, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
     // Nothing: state > 1 gives 1, else 0.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 1;
     CHECK(Code() == 0);
     pQuest->nStateFlag = 2;
@@ -437,12 +437,12 @@ TEST_CASE("quests: A3Q2 relic counters, the cube hook and the orb count") {
     CHECK(bool(pBlock->bOrbCountUpdated));
 
     // IsKhalimsWillNotComplete: live and the stairs not opened (mode != 2) -> 1.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->nSewerStairsUpdateMode = 0;
     CHECK(A3Q2::IsKhalimsWillNotComplete(tPlayer.pGame) == 1);
     pBlock->nSewerStairsUpdateMode = 2;
     CHECK(A3Q2::IsKhalimsWillNotComplete(tPlayer.pGame) == 0);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->nSewerStairsUpdateMode = 0;
     CHECK(A3Q2::IsKhalimsWillNotComplete(tPlayer.pGame) == 0);
     // OperateFuncUseStairDirect: an object not in Walk mode is left alone.
@@ -470,7 +470,7 @@ TEST_CASE("quests: A3Q2 the sewer lever opens the stairs and the inits restore t
     CHECK(A3Q2::OperateFuncPullSewerLever(&tOp) == 0);
     CHECK(UnitGetMode(tLever.Get()) == OBJECT_MODE_NEUTRAL);
     // InitFuncSewerStairs: records the stairs; introduced -> the block's mode (0).
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     D2ObjectInitFnArg tInit = MakeInitArg(tPlayer, tStairs.Get());
     A3Q2::InitFuncSewerStairs(&tInit);
     CHECK(pBlock->bSewerStairsInitialized == 1);
@@ -504,7 +504,7 @@ TEST_CASE("quests: A3Q2 the sewer lever opens the stairs and the inits restore t
     CHECK(pBlock->nSewerStairsUpdateMode == 0);
 
     // Not introduced: the stairs init and the lever init both show mode 2.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     D2Common::Units::ChangeAnimMode(tStairs.Get(), OBJECT_MODE_NEUTRAL);
     A3Q2::InitFuncSewerStairs(&tInit);
     CHECK(UnitGetMode(tStairs.Get()) == OBJECT_MODE_OPENED);
@@ -513,7 +513,7 @@ TEST_CASE("quests: A3Q2 the sewer lever opens the stairs and the inits restore t
     A3Q2::InitFuncSewerLever(&tLeverInit);
     CHECK(UnitGetMode(tLever.Get()) == OBJECT_MODE_OPENED);
     // Introduced: the lever init leaves the lever alone.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     D2Common::Units::ChangeAnimMode(tLever.Get(), OBJECT_MODE_NEUTRAL);
     A3Q2::InitFuncSewerLever(&tLeverInit);
     CHECK(UnitGetMode(tLever.Get()) == OBJECT_MODE_NEUTRAL);

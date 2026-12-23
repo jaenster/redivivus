@@ -112,7 +112,7 @@ std::string LogPath(const char * szName) {
 
 // The quest set a first joiner picks (as engine_test_main.cpp's shared game does).
 void PickQuestSet(::SGAMEDATA * pGame) {
-    pGame->pQuestControl->bPickedSet = 1;
+    pGame->hsQuestList->bPickedSet = 1;
     static const eD2QuestsInternal aHeads[] = {QUESTINT_DenOfEvil, QUESTINT_RadamentsLair, QUESTINT_TheGoldenBird,
                                                QUESTINT_TheFallenAngel, QUESTINT_SiegeOnHaggorath};
     for (eD2QuestsInternal nQuest : aHeads) {

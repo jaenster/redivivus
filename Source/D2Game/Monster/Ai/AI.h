@@ -160,7 +160,7 @@ struct D2AiCorpseScanStrc {
 #define D2_DEFINED_D2AiListStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AiListStrc {
     /* 0x00 */ D2AITypes eAIType;
-    /* 0x04 */ void (__fastcall *fpInit)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
+    /* 0x04 */ void (__fastcall *pfnThinkInit)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
     /* 0x08 */ void (__fastcall *fpMain)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
     /* 0x0C */ void (__fastcall *fpSecondary)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
 }; D2_PACKED_END
@@ -414,7 +414,7 @@ uint32_t __fastcall ReturnFirstArgument(uint32_t * pdwValue);
 void __fastcall SetArgsIfNotNeg0x29a(struct D2AiGeneralStrc * pMonsterAi, int32_t nFirstArg, int32_t nSecondArg, int32_t nThirdArg);
 // EDX pMonStatsTxtRecord: callers pass MonStatsGetLine(pUnit->dwClassId); not read here.
 uint32_t __fastcall CanSwitchAi(struct UNIT * pUnit, struct D2MonStatsTxt * pMonStatsTxtRecord, int32_t nAiSpecialState, int32_t bBlockSuperUnique);
-// Assigns or switches the active AI function for a monster unit. Validates pGame/pUnit/pMonsterAiGeneral and that nFunctionId < 0x12. If the monster is in UNIT_STATE_UNINTERRUPTABLE, halts with an error. If the current fpFunction differs from the table entry or there is no secondary function, resets nArgs[0..2], calls ResetAiGeneralStrc, looks up the new AI entry, runs its fpInit initializer (populating a scratch D2AiParamStrc), then sets fpFunction to fpMain (or AI_Function1_Idle if null). If a valid secondary function exists, installs it instead without reinitializing.
+// Assigns or switches the active AI function for a monster unit. Validates pGame/pUnit/pMonsterAiGeneral and that nFunctionId < 0x12. If the monster is in UNIT_STATE_UNINTERRUPTABLE, halts with an error. If the current fpFunction differs from the table entry or there is no secondary function, resets nArgs[0..2], calls ResetAiGeneralStrc, looks up the new AI entry, runs its pfnThinkInit initializer (populating a scratch D2AiParamStrc), then sets fpFunction to fpMain (or AI_Function1_Idle if null). If a valid secondary function exists, installs it instead without reinitializing.
 void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2AiGeneralStrc * pMonsterAiGeneral, int32_t nFunctionId);
 BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2AiParamStrc * pAiParam);
 // AI tick for summoned monsters: verifies the owning unit is still alive and reachable. If owner is dead or not found, clears nOwnerGUID and returns 0. If alive and close (dist &lt; 2 and owner is player), walks toward owner; if distant (&gt;= 0x15) applies combat stat 7 and walks randomly around owner. Returns 1 when the summon moved, 0 otherwise.
@@ -633,7 +633,7 @@ void __fastcall ThinkOverseer(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D
 struct UNIT * __fastcall MinionSpawnerCountMinionsCallback(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pMonsterCandidate, int * pCounter);
 // Takes the address of a function whose signature changed in the 1167 issue batch.
 void __fastcall ThinkMinionSpawner(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2AiParamStrc * pAiParam);
-// Init function for Baal wave monster AI: selects a wave skill from gaBaalWaveSkillIndexTable via RNG and stores skill index + default state into pMonsterAiGeneral->nArgs[1]/nArgs[2]. Called as fpInit for BaalThrone entry.
+// Init function for Baal wave monster AI: selects a wave skill from gaBaalWaveSkillIndexTable via RNG and stores skill index + default state into pMonsterAiGeneral->nArgs[1]/nArgs[2]. Called as pfnThinkInit for BaalThrone entry.
 void __fastcall InitSpecialMounting(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2AiParamStrc * pAiParam);
 // AI phase-1 tick for a monster that attaches to and casts spells at its owner's target (e.g. Iron Maiden-style attached caster). If the monster has lost its UNIT_STATE_ATTACHED state or has no owner, falls back to its base AI via AttachCorrectAiFunctionToMonster. Otherwise: if target is farther than 24 units, casts a ranged spell at a random offset (MonStats row 0x1ec, Skill1). If target is near and owner is alive with nArgs[1] set, rolls a chance to cast a close-range skill at the target using nArgs[1]/nArgs[2] slot; otherwise 50% chance to reposition via CalledOnEndAiFunction1, else delays 20 ticks.
 void __fastcall ThinkSpecialMounting(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2AiParamStrc * pAiParam);

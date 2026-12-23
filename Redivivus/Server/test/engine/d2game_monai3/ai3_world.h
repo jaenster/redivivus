@@ -52,8 +52,8 @@ inline D2AiParamStrc Param(UNIT * pMon, UNIT * pTarget, int32_t nDistance, int32
     D2AiParamStrc t;
     memset(&t, 0, sizeof(t));
     t.ptAi = AiOf(pMon);
-    t.pMonStats = D2Game::Monster::MonsterMode::GetMonStatsTxtFromUnitInline(pMon);
-    t.pMonStats2 = D2Game::Monster::MonsterRegion::GetMonStats2TxtFromUnitInline(pMon);
+    t.ptStats = D2Game::Monster::MonsterMode::GetMonStatsTxtFromUnitInline(pMon);
+    t.ptStats2 = D2Game::Monster::MonsterRegion::GetMonStats2TxtFromUnitInline(pMon);
     t.pTarget = pTarget;
     t.nDistanceToTarget = nDistance;
     t.bEngagedInCombat = bEngaged;
@@ -71,7 +71,7 @@ inline void Think(ThinkFn pfn, ::SGAMEDATA * pGame, UNIT * pMon, UNIT * pTarget,
 inline void ThinkAs(ThinkFn pfn, ::SGAMEDATA * pGame, UNIT * pMon, int nRow, UNIT * pTarget,
                     int32_t nDistance, int32_t bEngaged) {
     D2AiParamStrc t = Param(pMon, pTarget, nDistance, bEngaged);
-    t.pMonStats = d2game_units::MonStats(nRow);
+    t.ptStats = d2game_units::MonStats(nRow);
     pfn(pGame, pMon, &t);
 }
 

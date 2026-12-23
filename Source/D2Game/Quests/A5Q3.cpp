@@ -111,7 +111,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
       pA5Q3Data->bMalachaiTalked = 0;
     }
-    if (!(pQuestData->bIsNotIntroduction != '\0' && pA5Q3Data->bIceScrollCollected && pQuestData->nStateFlagPrev < 4)) {
+    if (!(pQuestData->bInThisGame != '\0' && pA5Q3Data->bIceScrollCollected && pQuestData->nStateFlagPrev < 4)) {
       return;
     }
 
@@ -213,7 +213,7 @@ BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
 // (Betrayal of Harrogath) get re-evaluated. Halts on IsBadCodePtr of the chained fn ptr.
 // 1.14d mac: 0023e589
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->nStateFlag < 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag < 5 && pQuestData->bInThisGame != '\0') {
       if (!pQuestData->nStateFlag) {
         pQuestData->nStateFlag = 1;
       }
@@ -571,7 +571,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             // Both Malah's and Anya's parts are done: the quest is complete.
             D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits);
             D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Completed);
-          } else if (pQuestData->bIsNotIntroduction && pQuestData->nStateFlagPrev < 6) {
+          } else if (pQuestData->bInThisGame && pQuestData->nStateFlagPrev < 6) {
             pQuestData->nQuestPacketFlags = 0;
             SetStateAndBroadcast(pQuestData, 6, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
           }
@@ -657,7 +657,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       return;
     }
 
-    if (nMessageIndex == 0x4ea3 && pQuestData->bIsNotIntroduction) {
+    if (nMessageIndex == 0x4ea3 && pQuestData->bInThisGame) {
       if (pQuestData->nStateFlag <= 3) {
         SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x387);
         sCleanupQuestMonsters(pQuestData);
@@ -812,7 +812,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       if (pQuestData->nStateFlag >= 5 && !bIsCompleted) {
         return;
       }
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         return;
       }
 
@@ -861,11 +861,11 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     const int nNewLevel = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     const int nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x70) {
-      if (pQuestData->bIsNotIntroduction && !pQuestData->nStateFlag) {
+      if (pQuestData->bInThisGame && !pQuestData->nStateFlag) {
         pQuestData->nStateFlag = 1;
         sCleanupQuestMonsters(pQuestData);
       }
-    } else if ((pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x71 || pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x72) && pQuestData->bIsNotIntroduction) {
+    } else if ((pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x71 || pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x72) && pQuestData->bInThisGame) {
       bool bStateChanged = false;
       if (pQuestData->nStateFlag <= 2) {
         SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x451);
@@ -902,7 +902,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       }
     }
 
-    if (nNewLevel < 0x79 || nNewLevel > 0x7c || !pQuestData->bIsNotIntroduction || pQuestData->nStateFlag >= 5) {
+    if (nNewLevel < 0x79 || nNewLevel > 0x7c || !pQuestData->bInThisGame || pQuestData->nStateFlag >= 5) {
       return;
     }
 
@@ -935,7 +935,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
         return true;
       }
     } else if (nTargetClassId == 0x20f) {
-      if (pQuestData->bIsNotIntroduction && pQuestData->nStateFlag < 5 && !ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20656369)) {
+      if (pQuestData->bInThisGame && pQuestData->nStateFlag < 5 && !ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20656369)) {
         return true;
       }
     } else if (nTargetClassId == 0x200) {
@@ -1021,7 +1021,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
       pA5Q3Data->nAnyaStateExtra = 1;
       return;
     }
-    if (!pQuestData->bIsNotIntroduction) {
+    if (!pQuestData->bInThisGame) {
       return;
     }
 
@@ -1048,12 +1048,12 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
     if (pScrollItem) {
       pQuestData->pQuestSpecificData.pA5Q3->nIceItemCount++;
     }
-    if (!(pQuestData->bIsNotIntroduction == '\0' || pQuestData->nStateFlag >= 5)) {
+    if (!(pQuestData->bInThisGame == '\0' || pQuestData->nStateFlag >= 5)) {
       return;
     }
 
     D2QuestDataStrc* pDependentQuest = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_BetrayalOfHaggorath);
-    if (!(pDependentQuest && pDependentQuest->bIsNotIntroduction != '\0')) {
+    if (!(pDependentQuest && pDependentQuest->bInThisGame != '\0')) {
       return;
     }
 
@@ -1136,7 +1136,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
       uint32_t bPartyHasScroll;
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_PrisonOfIce, QUESTSTATE_JustCompleted);
       if (!bQuestState) {
-        if (pQuestData->bIsNotIntroduction == '\0') {
+        if (pQuestData->bInThisGame == '\0') {
           return true;
         }
 
@@ -1218,7 +1218,7 @@ using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 0023e797
 void __fastcall SpawnFrozenAnya(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0')) {
+    if (!(pQuestData && pQuestData->bInThisGame != '\0')) {
       return;
     }
 
@@ -1245,7 +1245,7 @@ void __fastcall InitFuncDrehyaStartOutsideTown(D2ObjectInitFnArg * pInitArg) {
     int32_t nObjectGUID;
     int32_t nFrozenAnyaGUID;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_PrisonOfIce);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0')) {
+    if (!(pQuestData && pQuestData->bInThisGame != '\0')) {
       return;
     }
 
@@ -1385,7 +1385,7 @@ void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) 
 // running. Used to locate the rescue portal.
 BOOL __thiscall GetAnyaCoordinates(::SGAMEDATA * pGame, int32_t * pOutCoords) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData && pQuestData->bInThisGame != '\0') {
       D2QuestDataA5Q3Strc* pA5Q3Data;
       pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
       if (pA5Q3Data->bPortalSpawned && !pA5Q3Data->bAnyaCanRun) {
@@ -1525,7 +1525,7 @@ uint32_t __fastcall IsFrozenAnyaAlive(::SGAMEDATA * pGame) {
 // 1.14d mac: 0023f0ad
 void __fastcall OnNpcNotifyPlayers(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 2)) {
+    if (!(pQuestData && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev < 2)) {
       return;
     }
 
@@ -1549,7 +1549,7 @@ void __fastcall InitFuncFrozenAnya(D2ObjectInitFnArg * pInitArg) {
     }
 
     pQuestData->pQuestSpecificData.pA5Q3->nPresetObjectUnit = nObjectGUID;
-    if (!(pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 2)) {
+    if (!(pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev < 2)) {
       return;
     }
 

@@ -37,7 +37,7 @@ namespace D2Game::Quests::QUESTS::A2Q2 {
 // 1.14d mac: 00222ca3
 void __fastcall AICallbackGreaterMummy(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RadamentsLair);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction == '\x01' && (pQuestData->nStateFlag < 3 || pQuestData->nStateFlagPrev < 2))) {
+    if (!(pQuestData && pQuestData->bInThisGame == '\x01' && (pQuestData->nStateFlag < 3 || pQuestData->nStateFlagPrev < 2))) {
       return;
     }
 
@@ -76,7 +76,7 @@ void __fastcall AICallbackGreaterMummy(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // 1.14d mac: 00222f19
 bool __fastcall IsRadamentCompleted(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RadamentsLair);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData && pQuestData->bInThisGame != '\0') {
       return pQuestData->nStateFlag == 5 ? true : false;
     }
 
@@ -829,7 +829,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     if (!pSevenTombsQuestData) {
       return;
     }
-    if (pSevenTombsQuestData->bIsNotIntroduction == '\0') {
+    if (pSevenTombsQuestData->bInThisGame == '\0') {
       return;
     }
     if (pSevenTombsQuestData->pQuestSpecificData.pA2Q6->bPortalCreated) {
@@ -894,7 +894,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
     }
 
     D2QuestDataStrc* pSevenTombsQuest = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheSevenTombs);
-    if (!(pSevenTombsQuest && pSevenTombsQuest->bIsNotIntroduction != '\0' && pSevenTombsQuest->pQuestSpecificData.pA2Q6->bStaffInserted != 1)) {
+    if (!(pSevenTombsQuest && pSevenTombsQuest->bInThisGame != '\0' && pSevenTombsQuest->pQuestSpecificData.pA2Q6->bStaffInserted != 1)) {
       return;
     }
 
@@ -940,7 +940,7 @@ void __fastcall PlayerDroppedWithQuestItemCallback(D2QuestDataStrc * pQuestData,
     }
 
     pOtherQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheSevenTombs);
-    if (pOtherQuestData && pOtherQuestData->bIsNotIntroduction != '\0') {
+    if (pOtherQuestData && pOtherQuestData->bInThisGame != '\0') {
       D2QuestDataA2Q6Strc* pSevenTombsData = pOtherQuestData->pQuestSpecificData.pA2Q6;
       if (pSevenTombsData->bStaffInserted != 1) {
         if (pOtherQuestData->pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {

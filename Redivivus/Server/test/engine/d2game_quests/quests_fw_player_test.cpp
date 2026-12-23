@@ -56,7 +56,7 @@ bool SameBytes(const std::vector<uint8_t> & aStream, size_t nAt, const std::vect
 }
 
 void SetAllPrev(::SGAMEDATA * pGame, uint8_t nPrev) {
-    for (D2QuestDataStrc * p = pGame->pQuestControl->pQuestData; p; p = p->pPrev) {
+    for (D2QuestDataStrc * p = pGame->hsQuestList->pQuestData; p; p = p->pPrev) {
         p->nStateFlagPrev = nPrev;
     }
 }
@@ -259,17 +259,17 @@ TEST_CASE("quests: framework SendQuestUpdateToPlayer uses the status filter and 
     D2Game::UNIT::SUnit::FreeServerUnit(pGame, pKashya);
 
     // NotifyPlayersAboutEvent @00545760: every player gets 0x28 then 0x89 {0x89, event}.
-    const uint8_t nEventWas = pGame->pQuestControl->nEventId;
+    const uint8_t nEventWas = pGame->hsQuestList->nEventId;
     tPlayer.Drain();
     Q::NotifyPlayersAboutEvent(pGame, 3);
-    CHECK(pGame->pQuestControl->nEventId == 3);
+    CHECK(pGame->hsQuestList->nEventId == 3);
     a = tPlayer.Drain();
     REQUIRE(a.size() == 0x67 + 2);
     CHECK(a[0] == 0x28);
     CHECK(a[0x67] == 0x89);
     CHECK(a[0x68] == 3);
     CHECK(Q::SendQuestInfoAndEventTrigger(pGame, tPlayer.pUnit, nullptr) == 0);
-    pGame->pQuestControl->nEventId = nEventWas;
+    pGame->hsQuestList->nEventId = nEventWas;
 }
 
 TEST_CASE("quests: framework OnPlayerJoinGame later joiner gets event 14 and the 0x5E, 0x28, 0x29, 0x89 packets") {
@@ -278,7 +278,7 @@ TEST_CASE("quests: framework OnPlayerJoinGame later joiner gets event 14 and the
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     QuestScope tScope(pGame);
-    REQUIRE(pGame->pQuestControl->bPickedSet == 1);
+    REQUIRE(pGame->hsQuestList->bPickedSet == 1);
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
     UnhookAll(pGame, 13);
     UnhookAll(pGame, 14);
@@ -286,7 +286,7 @@ TEST_CASE("quests: framework OnPlayerJoinGame later joiner gets event 14 and the
     pDen->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = SpyHandler;
     SpyCalls().clear();
     // Den of Evil below state 4: QuestDataBool is false, no 0x89.
-    pDen->bIsNotIntroduction = 1;
+    pDen->bInThisGame = 1;
     pDen->nStateFlag = 1;
     tPlayer.Drain();
     Q::OnPlayerJoinGame(pGame, tPlayer.pUnit, 1);
@@ -298,12 +298,12 @@ TEST_CASE("quests: framework OnPlayerJoinGame later joiner gets event 14 and the
     CHECK(a[0] == 0x5e);
     // 0x5E: bIsNotIntroduction of each sgQuestInit row's quest, in table order.
     for (int i = 0; i < 37; i++) {
-        CHECK(a[1 + i] == Quest(pGame, Q::sgQuestInit[i].nQuestNoInternal)->bIsNotIntroduction);
+        CHECK(a[1 + i] == Quest(pGame, Q::sgQuestInit[i].nQuestNoInternal)->bInThisGame);
     }
     CHECK(a[0x26] == 0x28);
     CHECK(SameBytes(a, 0x26 + 7, RecordBytes(Record(tPlayer))));
     CHECK(a[0x26 + 0x67] == 0x29);
-    CHECK(SameBytes(a, 0x26 + 0x67 + 1, RecordBytes(pGame->pQuestControl->pQuestFlags)));
+    CHECK(SameBytes(a, 0x26 + 0x67 + 1, RecordBytes(pGame->hsQuestList->pQuestFlags)));
     // Den of Evil at state 4 or later: 0x89 {0x89, 0} closes the join packets.
     pDen->nStateFlag = 4;
     Q::OnPlayerJoinGame(pGame, tPlayer.pUnit, 1);
@@ -312,7 +312,7 @@ TEST_CASE("quests: framework OnPlayerJoinGame later joiner gets event 14 and the
     CHECK(a[a.size() - 2] == 0x89);
     CHECK(a[a.size() - 1] == 0);
     // The first joiner's flag is untouched by a later join.
-    CHECK(pGame->pQuestControl->bPickedSet == 1);
+    CHECK(pGame->hsQuestList->bPickedSet == 1);
     SpyCalls().clear();
 }
 
@@ -339,12 +339,12 @@ TEST_CASE("quests: framework OnPlayerJoinGame first joiner picks the set, closes
 
     // A new character (nExperienceFrame 1): bPickedSet set, no close pass, no event 13, then the
     // five act-head sequence filters in order (docs/quests.md, "The sequence chain").
-    pGame->pQuestControl->bPickedSet = 0;
+    pGame->hsQuestList->bPickedSet = 0;
     gaSequence.clear();
     SpyCalls().clear();
     tPlayer.Drain();
     Q::OnPlayerJoinGame(pGame, tPlayer.pUnit, 1);
-    CHECK(pGame->pQuestControl->bPickedSet == 1);
+    CHECK(pGame->hsQuestList->bPickedSet == 1);
     CHECK(SpyCalls().empty());
     REQUIRE(gaSequence.size() == 5);
     for (int i = 0; i < 5; i++) {
@@ -358,24 +358,24 @@ TEST_CASE("quests: framework OnPlayerJoinGame first joiner picks the set, closes
     // goes to every quest with the handler.
     Set(pRecord, QUEST_DenOfEvil, QUESTSTATE_Completed);
     Set(pRecord, QUEST_SpokeToWarriv, QUESTSTATE_Completed);
-    pDen->bIsNotIntroduction = 1;
+    pDen->bInThisGame = 1;
     pDen->bIsActive = 1;
     pDen->nStateFlagPrev = 3;
-    pBurial->bIsNotIntroduction = 1;
-    pWarriv->bIsNotIntroduction = 1;
+    pBurial->bInThisGame = 1;
+    pWarriv->bInThisGame = 1;
     D2Game::gbQuestReconnectMode = 1;
-    pGame->pQuestControl->bPickedSet = 0;
+    pGame->hsQuestList->bPickedSet = 0;
     gaSequence.clear();
     SpyCalls().clear();
     tPlayer.Drain();
     Q::OnPlayerJoinGame(pGame, tPlayer.pUnit, 0);
-    CHECK(pDen->bIsNotIntroduction == 0);
+    CHECK(pDen->bInThisGame == 0);
     CHECK(pDen->bIsActive == 0);
     CHECK(pDen->nStateFlagPrev == 0);
     CHECK(GameFlag(pGame, QUEST_DenOfEvil, QUESTSTATE_FinishedInPreviousGame));
-    CHECK(pBurial->bIsNotIntroduction == 1);
+    CHECK(pBurial->bInThisGame == 1);
     CHECK(!GameFlag(pGame, QUEST_SistersBurialGrounds, QUESTSTATE_FinishedInPreviousGame));
-    CHECK(pWarriv->bIsNotIntroduction == 1);
+    CHECK(pWarriv->bInThisGame == 1);
     CHECK(!GameFlag(pGame, QUEST_SpokeToWarriv, QUESTSTATE_FinishedInPreviousGame));
     CHECK(SpyCount(pBurial, 13) == 1);
     CHECK(SpyCount(pBurial, 14) == 0);
@@ -386,13 +386,13 @@ TEST_CASE("quests: framework OnPlayerJoinGame first joiner picks the set, closes
     CHECK(aPicks[1 + 2] == 1);  // row 2, Sisters' Burial Grounds
 
     // Without reconnect mode nothing is closed.
-    pDen->bIsNotIntroduction = 1;
+    pDen->bInThisGame = 1;
     D2Game::gbQuestReconnectMode = 0;
-    pGame->pQuestControl->bPickedSet = 0;
+    pGame->hsQuestList->bPickedSet = 0;
     Q::OnPlayerJoinGame(pGame, tPlayer.pUnit, 0);
-    CHECK(pDen->bIsNotIntroduction == 1);
+    CHECK(pDen->bInThisGame == 1);
     D2Game::gbQuestReconnectMode = nReconnectWas;
-    pGame->pQuestControl->bPickedSet = 1;
+    pGame->hsQuestList->bPickedSet = 1;
     QR::UnsetQuestState(pRecord, QUEST_DenOfEvil, QUESTSTATE_Completed);
     QR::UnsetQuestState(pRecord, QUEST_SpokeToWarriv, QUESTSTATE_Completed);
     SpyCalls().clear();
@@ -455,19 +455,19 @@ TEST_CASE("quests: framework Warriv opens Act II once, introduces Act I and repl
     Set(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
     Set(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
     pAndy->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = SpyHandler;
-    pAndy->bIsNotIntroduction = 1;
+    pAndy->bInThisGame = 1;
     SpyCalls().clear();
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pWarriv, 1, 0);
     REQUIRE(SpyCount(pAndy, 3) == 1);
     CHECK(SpyCalls()[0].nLevelOld == 1);
     CHECK(SpyCalls()[0].nLevelNew == 0x28);
     CHECK(SpyCalls()[0].pPlayer == tPlayer.pUnit);
-    pAndy->bIsNotIntroduction = 0;
+    pAndy->bInThisGame = 0;
     SpyCalls().clear();
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pWarriv, 1, 0);
     CHECK(SpyCalls().empty());
     // Not just completed: no replay either.
-    pAndy->bIsNotIntroduction = 1;
+    pAndy->bInThisGame = 1;
     QR::UnsetQuestState(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pWarriv, 1, 0);
     CHECK(SpyCalls().empty());
@@ -765,12 +765,12 @@ TEST_CASE("quests: framework party credit, the client quest-item message and the
 
     // CheckSpecialLevelCondition @00545b80, one arm per warp (docs/quests.md, "Direct hooks").
     D2QuestDataStrc * pTombs = Quest(pGame, QUESTINT_TheSevenTombs);
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->pQuestSpecificData.pA2Q6->bPortalCreated = 0;
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_ID_ACT2_DURIELS_LAIR) == 1);
     pTombs->pQuestSpecificData.pA2Q6->bPortalCreated = 1;
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_ID_ACT2_DURIELS_LAIR) == 0);
-    pTombs->bIsNotIntroduction = 0;
+    pTombs->bInThisGame = 0;
     pTombs->pQuestSpecificData.pA2Q6->bPortalCreated = 0;
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_ID_ACT2_DURIELS_LAIR) == 0);
     D2QuestDataStrc * pTemple = Quest(pGame, QUESTINT_TheBlackenedTemple);
@@ -779,14 +779,14 @@ TEST_CASE("quests: framework party credit, the client quest-item message and the
     pTemple->pQuestSpecificData.pA3Q5->bOrbSmashed = 1;
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_DuranceOfHateLevel1) == 0);
     D2QuestDataStrc * pRite = Quest(pGame, QUESTINT_RiteOfPassage);
-    pRite->bIsNotIntroduction = 1;
+    pRite->bInThisGame = 1;
     pRite->pQuestSpecificData.pA5Q5->bAncientsDefeated = 0;
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ArreatSummit, LEVEL_TheWorldstoneKeepLevel1) == 1);
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ArreatSummit, LEVEL_AncientsWay) == 1);
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_DuranceOfHateLevel1, LEVEL_TheWorldstoneKeepLevel1) == 0);
     pRite->pQuestSpecificData.pA5Q5->bAncientsDefeated = 1;
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ArreatSummit, LEVEL_TheWorldstoneKeepLevel1) == 0);
-    pRite->bIsNotIntroduction = 0;
+    pRite->bInThisGame = 0;
     pRite->pQuestSpecificData.pA5Q5->bAncientsDefeated = 0;
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ArreatSummit, LEVEL_TheWorldstoneKeepLevel1) == 0);
     D2QuestDataA5Q6Strc * pA5Q6 = Quest(pGame, QUESTINT_EveOfDestruction)->pQuestSpecificData.pA5Q6;

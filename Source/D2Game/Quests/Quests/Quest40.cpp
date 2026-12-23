@@ -125,7 +125,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         if (nMsgIndex == 0x4e47 || nMsgIndex == 0x4e46 || nMsgIndex == 0x4e45) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
           D2QuestDataStrc* pSiegeQuestData = GetQuestDataByQuestNoInternal(pQuestArgs->pGame, QUESTINT_SiegeOnHaggorath);
-          if (pSiegeQuestData && !pSiegeQuestData->nStateFlag && pSiegeQuestData->bIsNotIntroduction) {
+          if (pSiegeQuestData && !pSiegeQuestData->nStateFlag && pSiegeQuestData->bInThisGame) {
             pSiegeQuestData->nStateFlag = 1;
           }
         }

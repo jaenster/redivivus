@@ -164,7 +164,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     nMsgId = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     D2QuestDataA1Q5Strc* pQuestSpecific;
     pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q5;
-    if (nMsgId == 0x7f && pQuestData->bIsNotIntroduction != '\0') {
+    if (nMsgId == 0x7f && pQuestData->bInThisGame != '\0') {
       bool bStateChanged;
       bStateChanged = false;
       if (pQuestSpecific->bTalkedToNPC == '\x01') {
@@ -284,7 +284,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     // Static local variables (originally global data)
     static int32_t gdwQuestDataIntialMask[6] = { -0x1, -0x1, 0x0, 0x1, 0x2, 0x3 }; D2_STATIC_GUARD(gdwQuestDataIntialMask, "D2Game::Quests::QUESTS::A1Q5::NpcActivateCallback::gdwQuestDataIntialMask");
 
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
@@ -358,7 +358,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 }
 
 void __fastcall Unknown1(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pInitArg) {
-    if (pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->bInThisGame != '\0') {
       return;
     }
 
@@ -437,7 +437,7 @@ BOOL __fastcall OperateFuncReadTowerTome(D2ObjectOperateFnArg * pOperation) {
     }
 
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_ForgottenTower);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData && pQuestData->bInThisGame != '\0') {
       SendNpcInfoPacket(pOperation->hPlayer, pOperation->sArg.hObject, 0x7f);
       if (pQuestData->nStateFlag <= 1) {
         SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q5.cpp", 0x202);
@@ -524,7 +524,7 @@ static void __fastcall OnTowerComplete(D2QuestDataStrc * pQuestData) {
 void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nNewLevel = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     int nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
-    if (pQuestData->bIsNotIntroduction) {
+    if (pQuestData->bInThisGame) {
       if (nNewLevel == 0x14) {
         int nNewState;
         if (!pQuestData->nStateFlag) {
@@ -565,7 +565,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       if (D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer), pQuestData->eFilter, QUESTSTATE_Completed) != 1) {
         SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q5.cpp", 0x28d);
       }
-    } else if (pQuestData->nStateFlag == 5 && pQuestData->bIsNotIntroduction) {
+    } else if (pQuestData->nStateFlag == 5 && pQuestData->bInThisGame) {
       D2QuestDataA1Q5Strc* pA1Q5Data = pQuestData->pQuestSpecificData.pA1Q5;
       if (sRemovePlayerFromTrackingList(0, pA1Q5Data, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer)) && !pA1Q5Data->nPlayersInTowerCount && !pA1Q5Data->nPlayersForRewardCount) {
         pQuestData->bIsActive = '\0';
@@ -576,7 +576,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q5.cpp
 void __fastcall CheckAndUpdateOnAreaEntry(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nAreaFlag) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_ForgottenTower);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 4)) {
+    if (!(pQuestData && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag < 4)) {
       return;
     }
 
@@ -604,10 +604,10 @@ void __fastcall CheckAndUpdateOnAreaEntry(::SGAMEDATA * pGame, ::UNIT * pUnit, i
 
 // 1.14d mac: 0021f1b6
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->nStateFlag < 2 && pQuestData->bIsNotIntroduction == '\x01') {
+    if (pQuestData->nStateFlag < 2 && pQuestData->bInThisGame == '\x01') {
       return true;
     }
-    if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame != '\0') {
       return true;
     }
 
@@ -849,7 +849,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     short int nRewardPlayerCount;
     D2QuestDataA1Q5Strc* pA1Q5Data = pQuestData->pQuestSpecificData.pA1Q5;
     D2Common::Units::GetCoords(pQuestArgs->pTarget, &pA1Q5Data->ptCountessDeath);
-    if (pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->bInThisGame != '\0') {
       eD2Quests nQuestId;
       DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q5.cpp", 0x3b1);
       pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
@@ -969,7 +969,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 void __fastcall InitFuncTowerTome(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_ForgottenTower);
     if (pQuestData) {
-      if (pQuestData->bIsNotIntroduction != '\0') {
+      if (pQuestData->bInThisGame != '\0') {
         return;
       }
 

@@ -33,10 +33,10 @@ bool SpawnsOnLevelChange(eD2QuestsInternal nQuest) {
 }
 
 void SetAllStates(::SGAMEDATA * pGame, uint8_t nState, uint8_t nPrev) {
-    for (D2QuestDataStrc * p = pGame->pQuestControl->pQuestData; p; p = p->pPrev) {
+    for (D2QuestDataStrc * p = pGame->hsQuestList->pQuestData; p; p = p->pPrev) {
         p->nStateFlag = nState;
         p->nStateFlagPrev = nPrev;
-        p->bIsNotIntroduction = 1;
+        p->bInThisGame = 1;
     }
 }
 
@@ -69,7 +69,7 @@ TEST_CASE("d2game players: quests entering an area reaches every level-change ca
 
     // The sweep: every level entered from the one before and left for the one after, with every
     // quest at states 1..4. Only the quests that do not spawn on a level change take part.
-    for (D2QuestDataStrc * p = pGame->pQuestControl->pQuestData; p; p = p->pPrev) {
+    for (D2QuestDataStrc * p = pGame->hsQuestList->pQuestData; p; p = p->pPrev) {
         if (SpawnsOnLevelChange(p->nQuestNoInternal)) {
             p->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = nullptr;
         }
@@ -192,7 +192,7 @@ TEST_CASE("d2game players: quests NpcWantsInteract asks the act's active filters
             for (uint8_t nState = 0; nState <= 5; nState++) {
                 SetAllStates(pGame, nState, 0);
                 bool bExpected = false;
-                for (D2QuestDataStrc * p = pGame->pQuestControl->pQuestData; p; p = p->pPrev) {
+                for (D2QuestDataStrc * p = pGame->hsQuestList->pQuestData; p; p = p->pPrev) {
                     if (p->nAct == nAct && p->pActiveFilter && p->pActiveFilter(p, kaNpcs[i], tPlayer.pUnit, pRecord, tNpc.Get())) {
                         bExpected = true;
                         break;
@@ -255,7 +255,7 @@ TEST_CASE("d2game players: quests SendQuestUpdateToPlayer and the quest log disp
 
     // SendQuestUpdateToPlayer: packet 0x5d {id, quest, flags, status, extra} for a quest of the act
     // the player stands in (Act I), nothing for another act's quest.
-    for (D2QuestDataStrc * p = pGame->pQuestControl->pQuestData; p; p = p->pPrev) {
+    for (D2QuestDataStrc * p = pGame->hsQuestList->pQuestData; p; p = p->pPrev) {
         for (uint8_t nState = 0; nState <= 6; nState++) {
             p->nStateFlag = nState;
             p->nQuestPacketFlags = 0;
@@ -275,8 +275,8 @@ TEST_CASE("d2game players: quests SendQuestUpdateToPlayer and the quest log disp
     Q::SetQuestRecordState(pGame, QUEST_SistersBurialGrounds, QUESTSTATE_Step0x07);
     CHECK(Q::GetQuestRecordState(pGame, QUEST_SistersBurialGrounds, QUESTSTATE_Step0x07) == 1);
     // CheckIntroductionFlagByInternalQuestId mirrors bIsNotIntroduction.
-    pBurial->bIsNotIntroduction = 1;
+    pBurial->bInThisGame = 1;
     CHECK(Q::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_SistersBurialGrounds) == 1);
-    pBurial->bIsNotIntroduction = 0;
+    pBurial->bInThisGame = 0;
     CHECK(Q::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_SistersBurialGrounds) == 0);
 }

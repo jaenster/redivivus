@@ -2259,7 +2259,7 @@ int32_t __fastcall SpawnWeaponForHand(::SGAMEDATA * pGame, ::UNIT * pUnit, uint3
       if (bEquip) {
         D2ItemGenContextStrc sItemGenCtx;
         memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-        sItemGenCtx.pUnit = pUnit;
+        sItemGenCtx.hSpawner = pUnit;
         sItemGenCtx.pGame = pGame;
         sItemGenCtx.wItemFormat = pGame->wItemFormat;
         sItemGenCtx.nItemClassid = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(dwItemCode);
@@ -2470,7 +2470,7 @@ static void __stdcall sInitSummonedPet(::UNIT * pUnit, ::SGAMEDATA * pGame, D2Mo
         memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
         sItemGenCtx.wItemFormat = pGame->wItemFormat;
         sItemGenCtx.nItemClassid = nItemClassId;
-        sItemGenCtx.pUnit = pUnit;
+        sItemGenCtx.hSpawner = pUnit;
         sItemGenCtx.pSeed = 0;
         sItemGenCtx.pGame = pGame;
         sItemGenCtx.dwMode = 3;
@@ -3448,7 +3448,7 @@ void __fastcall SetStateWithCurse(::UNIT * pUnitStrc, ::UNIT * pTarget, eD2Skill
     UNIT_TYPE eUnitType = UnitGetType(pUnit);
     sSkillArg.nFlags = 0x420;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     int nXValue;

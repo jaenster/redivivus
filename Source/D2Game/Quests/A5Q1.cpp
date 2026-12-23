@@ -69,7 +69,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
       *pbyIconFlag = '\x03';
       return true;
     }
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return true;
     }
 
@@ -226,7 +226,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       }
     } else {
       uint32_t nGossipLineIdx;
-      if (bCompleted != 1 && (pQuestData->nStateFlag < 4 || bJustCompleted) && pQuestData->bIsNotIntroduction != '\0') {
+      if (bCompleted != 1 && (pQuestData->nStateFlag < 4 || bJustCompleted) && pQuestData->bInThisGame != '\0') {
         nGossipLineIdx = gdwQuestCallbackAddressQ31[pQuestData->nStateFlag];
         if (nGossipLineIdx != -1 && nGossipLineIdx < 8) {
           AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, nGossipLineIdx);
@@ -377,7 +377,7 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * 
 // A5Q1 state-8 handler (Shenk dies). Caches Shenk's room, then fans out over all players/party: CheckNearShenk (set RewardAwaits/JustCompleted for nearby), PropagateCompleteToParty, SetCannotComplete (absent players), PlayCompletionSound; sets the shared quest-record JustCompleted(0xd), notifies players (event 0xf), and if progress<3 broadcasts state 3.
 // 1.14d mac: 0023a5df
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
@@ -410,7 +410,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       case 0x6e:
       case 0x6f:
       case 0x70:
-        if (pQuestData->bIsNotIntroduction != '\0' && (pQuestData->nStateFlag == 1 || pQuestData->nStateFlag == 2)) {
+        if (pQuestData->bInThisGame != '\0' && (pQuestData->nStateFlag == 1 || pQuestData->nStateFlag == 2)) {
           SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q1.cpp", 0x229);
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SyncQuestProgress);
         }
@@ -447,7 +447,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
           return true;
         }
       }
-      if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag == 1) {
+      if (pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag == 1) {
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
         if (!bQuestState) {
           bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
@@ -464,7 +464,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // A5Q1 sequence filter: chains to the next quest's sequence filter (nSequenceQuestId). Only proceeds when this quest reached stateFlag 5 (reward given) or intro shown; validates the chained fn ptr before calling. No quest-state bit reads.
 // 1.14d mac: 0023ace1
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame != '\0') {
       return true;
     }
 
@@ -484,7 +484,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 }
 
 void __fastcall Unknown1(D2QuestDataStrc * pQuestData) {
-    if (!(pQuestData->nStateFlag == '\0' && pQuestData->bIsNotIntroduction != '\0')) {
+    if (!(pQuestData->nStateFlag == '\0' && pQuestData->bInThisGame != '\0')) {
       return;
     }
 
@@ -534,7 +534,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     if (pQuestData->nStateFlag) {
       return;
     }
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
@@ -641,7 +641,7 @@ void __fastcall InitFuncLarzukStandard(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 0023af11
 void __fastcall OnOverseerDeath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_SiegeOnHaggorath);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 2)) {
+    if (!(pQuestData && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev < 2)) {
       return;
     }
 

@@ -256,7 +256,7 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
         }
     }
     REQUIRE(pNode != nullptr);
-    const int nWarpId = pNode->pLvlWarpTxt->Id;
+    const int nWarpId = pNode->ptDef->Id;
     CHECK(pNode->bEnabled == 1);
     // levels.txt: the Den of Evil is one of the Blood Moor's Vis columns, its Warp column is the
     // node's lvlwarp id and the room carries that column's vis bit (0x10 << column).
@@ -309,15 +309,15 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
 
     // A warp unit of the node's class finds the record while the node is enabled.
     D2cTestUnit * pUnit = D2cMakeUnit(UNIT_ROOMTILE, nWarpId, 1);
-    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) == pNode->pLvlWarpTxt);
+    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) == pNode->ptDef);
     Dun::DrlgRoomSetWarpTileSelect(pRoom, FALSE);
     CHECK(pNode->bEnabled == 0);
     CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) == nullptr);
     Dun::DrlgRoomSetWarpTileSelect(pRoom, TRUE);
     CHECK(pNode->bEnabled == 1);
-    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) == pNode->pLvlWarpTxt);
+    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) == pNode->ptDef);
     pUnit->u.nClassId = (nWarpId + 1) & 0xff;
-    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) != pNode->pLvlWarpTxt);
+    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) != pNode->ptDef);
     free(pUnit);
 }
 
@@ -347,7 +347,7 @@ TEST_CASE("d2common: selecting a warp swaps the hidden bit between its two tile 
     for (D2DrlgTileDataStrc * t = pNode->pTileListClearedOnSelect; t; t = t->pNext) {
         tSaved[t] = t->nFlags;
     }
-    const eD2LevelId eWarp = (eD2LevelId)pNode->pLvlWarpTxt->Id;
+    const eD2LevelId eWarp = (eD2LevelId)pNode->ptDef->Id;
     Dun::UpdateWarpRoomSelect(pRoom, eWarp);
     for (D2DrlgTileDataStrc * t = pNode->pTileListSetOnSelect; t; t = t->pNext) {
         CHECK((t->nFlags & 8) != 0);
@@ -400,7 +400,7 @@ TEST_CASE("d2common: every warp node of a crypt room matches the levels.txt vis 
                 CAPTURE(nDest);
                 bool bColumn = false;
                 for (int i = 0; i < (int)_countof(pDefs->Vis); ++i) {
-                    if (pDefs->Vis[i] == nDest && pDefs->Warp[i] == n->pLvlWarpTxt->Id) {
+                    if (pDefs->Vis[i] == nDest && pDefs->Warp[i] == n->ptDef->Id) {
                         bColumn = true;
                         CHECK((p->eRoomExFlags & (0x10 << i)) != 0);
                     }

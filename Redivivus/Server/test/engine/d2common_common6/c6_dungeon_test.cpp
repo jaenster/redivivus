@@ -141,7 +141,7 @@ TEST_CASE("d2common: c6 dungeon stairs find the destination's warp unit and free
         }
     }
     REQUIRE(pNode != nullptr);
-    const int nWarpId = pNode->pLvlWarpTxt->Id;
+    const int nWarpId = pNode->ptDef->Id;
     ROOM * pDest = tAct.Load(pNode->pRoomEx);
     REQUIRE(pDest != nullptr);
     int nOrth = -1;

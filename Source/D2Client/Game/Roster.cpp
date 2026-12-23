@@ -130,7 +130,7 @@ static void __stdcall InitFields(D2RosterStrc * pRoster, char * szPlayerName, ch
     pRoster->nCharType = nCharType;
     pRoster->nUnitLevel = nUnitLevel;
     pRoster->nPartyId = nPartyId;
-    pRoster->nPartyState = bInParty;
+    pRoster->eButton = bInParty;
     pRoster->nGuildFlags = nGuildFlags;
     strcpy(pRoster->szGuildTag, szClanTag);
     strcpy(pRoster->szGuildName, szGuildTag);
@@ -700,7 +700,7 @@ int __fastcall GetHostileFlag(D2RosterStrc * pRoster) {
 // 1.14d mac: 0007570b
 BOOL __fastcall GetRosterInPartyBool(D2RosterStrc * pRoster) {
     if (pRoster) {
-      return pRoster->nPartyState;
+      return pRoster->eButton;
     }
 
     return 1;
@@ -807,9 +807,9 @@ void __fastcall ClickPartyI(D2RosterStrc * pRoster) {
       return;
     }
 
-    switch (pRoster->nPartyState) {
+    switch (pRoster->eButton) {
       case 0:
-        pRoster->nPartyState = 4;
+        pRoster->eButton = 4;
       Msg::SendPartyAction(6, pRoster->nRosterGUID);
       RebuildPlayerParty();
       UI::Party::ResetPartyUi();
@@ -821,7 +821,7 @@ void __fastcall ClickPartyI(D2RosterStrc * pRoster) {
         nActionType = 8;
       break;
       case 4:
-        pRoster->nPartyState = 0;
+        pRoster->eButton = 0;
       Msg::SendPartyAction(7, pRoster->nRosterGUID);
       RebuildPlayerParty();
       UI::Party::ResetPartyUi();
@@ -833,7 +833,7 @@ void __fastcall ClickPartyI(D2RosterStrc * pRoster) {
       break;
     }
 
-    pRoster->nPartyState = 1;
+    pRoster->eButton = 1;
     send_party_action:
     Msg::SendPartyAction(nActionType, pRoster->nRosterGUID);
     RebuildPlayerParty();
@@ -857,7 +857,7 @@ D2RosterStrc * __stdcall LeaveParty2() {
     }
 
     pRoster->nPartyId = 0xffff;
-    pRoster->nPartyState = 1;
+    pRoster->eButton = 1;
     RebuildPlayerParty();
     UI::Party::ResetPartyUi();
     return pRoster;
@@ -1126,7 +1126,7 @@ void __fastcall SetRosterInParty(int32_t nRosterGUID, uint8_t bInParty) {
       return;
     }
 
-    pRoster->nPartyState = (uint32_t)bInParty;
+    pRoster->eButton = (uint32_t)bInParty;
     UI::Party::ResetPartyUi();
 }
 
@@ -1434,7 +1434,7 @@ void __fastcall UpdatePlayerPartyInfo(int32_t nUnitGuid, int16_t nPartyId, int16
 
     pRoster->nPartyId = nPartyId;
     pRoster->nUnitLevel = nUnitLevel;
-    pRoster->nPartyState = bInParty;
+    pRoster->eButton = bInParty;
     RosterPets::UpdateHostileColors();
     RebuildPlayerParty();
     UI::Party::ResetPartyUi();

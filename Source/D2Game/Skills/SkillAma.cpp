@@ -510,7 +510,7 @@ BOOL __fastcall SrvDoFuncMultipleShot(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x820;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.nMissileTxtNo = eMissileId;
@@ -606,7 +606,7 @@ BOOL __fastcall SrvDoFuncGuidedArrowLaunch(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.pTarget = pInitTarget;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nUnitX = nCursorX;
@@ -871,7 +871,7 @@ BOOL __fastcall SrvDoFuncLightningStrike(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nFlags = 0x20;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pTarget;
+      sSkillArg.hSpawnLocation = pTarget;
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.nMissileTxtNo = eMissileId;
       sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pAreaHitUnit);

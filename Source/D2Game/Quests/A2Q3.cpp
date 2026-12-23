@@ -223,7 +223,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       if (!pQuestData->nStateFlag) {
         return;
       }
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         return;
       }
 
@@ -300,7 +300,7 @@ void __fastcall OnViperAmuletInit(D2QuestDataStrc * pQuestData, D2ObjectInitFnAr
     }
 
     pA2Q3Data->nViperAmuletUnitGUID = nViperAmuletGUID;
-    if (pQuestData->bIsNotIntroduction == '\x01') {
+    if (pQuestData->bInThisGame == '\x01') {
       bool bDarkeningStarted;
       if (pQuestData->nStateFlag <= 1) {
         bDarkeningStarted = (bool)BeginTaintedSun(pQuestData);
@@ -327,7 +327,7 @@ void __fastcall OnViperAmuletInit(D2QuestDataStrc * pQuestData, D2ObjectInitFnAr
 // pSequence (asserting the fn ptr is valid first). No quest-record access.
 // 1.14d mac: 00224e35
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame != '\0') {
       return true;
     }
 
@@ -562,7 +562,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     }
 
     D2QuestDataA2Q3Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA2Q3;
-    if (!pQuestData->bIsNotIntroduction) {
+    if (!pQuestData->bInThisGame) {
       D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
       pQuestSpecific->nViperAmuletUpdateFlag = 2;
       pQuestSpecific->nViperAmuletDropCount = 0;
@@ -602,7 +602,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     pQuestSpecific->bViperAmuletInitialized = true;
     pQuestSpecific->nViperAmuletUnitGUID = D2Common::Units::GetGUIDInline(pOperation->sArg.hObject);
     pQuestSpecific->bTaintedSunStartedFailed = true;
-    if (pQuestData->bIsNotIntroduction) {
+    if (pQuestData->bInThisGame) {
       ::SGAMEDATA* pQuestGame = pQuestData->pGame;
       if (pQuestGame->pAct[1]) {
         pQuestData->pQuestSpecificData.pA2Q3->bSunDarkened = false;
@@ -617,7 +617,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
 
     pQuestSpecific->nViperAmuletDropCount = 0;
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)CountPlayersNeedingViperAmulet);
-    if (pQuestData->bIsNotIntroduction) {
+    if (pQuestData->bInThisGame) {
       if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed)) {
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
@@ -662,7 +662,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
 // 1.14d mac: 0022580c
 bool __fastcall IsTaintedSunComplete(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheTaintedSun);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData && pQuestData->bInThisGame != '\0') {
       return pQuestData->nStateFlag >= 4 ? true : false;
     }
 
@@ -715,7 +715,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     BOOL bScrollRead = FALSE;
     switch (pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex) {
       case 0x15c:
-        if (pQuestData->bIsNotIntroduction && pQuestArgs->sQuestArgs.sNpcGossip.nNpcClassId == 0xb1) {
+        if (pQuestData->bInThisGame && pQuestArgs->sQuestArgs.sNpcGossip.nNpcClassId == 0xb1) {
           if (pQuestData->nStateFlagPrev == 1) {
             pQuestData->nQuestPacketFlags = 0;
             SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifyTaintedSunComplete, 0);
@@ -744,7 +744,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     if (bScrollRead) {
       ::SGAMEDATA* pGame = pQuestArgs->pGame;
       D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
-      if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction == 1 && D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_JustCompleted)) {
+      if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame == 1 && D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_JustCompleted)) {
         pQuestData->nQuestPacketFlags = 0;
         SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifyTaintedSunComplete, 0);
         SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0xdc);
@@ -761,7 +761,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_TheTaintedSun, QUESTSTATE_Completed);
         D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
         AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
-        if (!pQuestData->bIsNotIntroduction) {
+        if (!pQuestData->bInThisGame) {
           SetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
         }
       }
@@ -811,7 +811,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     int nLevelIndex = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     D2QuestDataA2Q3Strc* pGossipControl = pQuestData->pQuestSpecificData.pA2Q3;
-    if ((nLevelIndex == 0x2c || nLevelIndex == 0x2d) && !pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
+    if ((nLevelIndex == 0x2c || nLevelIndex == 0x2d) && !pQuestData->nStateFlag && pQuestData->bInThisGame == '\x01') {
       StartDarknessTimer(pQuestData);
     }
     if (nLevelIndex == 0x28 && pGossipControl->bViperAmuletInitPending == '\x01') {

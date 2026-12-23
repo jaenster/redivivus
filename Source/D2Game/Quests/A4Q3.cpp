@@ -57,7 +57,7 @@ BOOL __fastcall PlayerNotifyCompletedForge(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 // 1.14d mac: 00237c9f
 void __fastcall InitFuncHellForge(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_HellsForge);
-    if (!pQuestData || pQuestData->bIsNotIntroduction == '\0') {
+    if (!pQuestData || pQuestData->bInThisGame == '\0') {
       D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_SPECIAL0);
     } else {
       uint8_t nUpdateFlag;
@@ -90,7 +90,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     }
 
     bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
-    if (!(!bQuestState && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev != 0xd && !pQuestData->nStateFlag)) {
+    if (!(!bQuestState && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev != 0xd && !pQuestData->nStateFlag)) {
       return;
     }
 
@@ -215,7 +215,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
               }
 
               UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
-              if (pForgeQuestData->bIsNotIntroduction == '\0') {
+              if (pForgeQuestData->bInThisGame == '\0') {
                 return 0;
               }
               if (pForgeQuestData->nStateFlag) {
@@ -295,7 +295,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
       if (!bQuestState) {
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
-        if (!bQuestState && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag == 1 && !pQuestData->pQuestSpecificData.pA4Q3->bGotHammer) {
+        if (!bQuestState && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag == 1 && !pQuestData->pQuestSpecificData.pA4Q3->bGotHammer) {
           return true;
         }
       }
@@ -311,11 +311,11 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     bool bResult;
     D2QuestDataStrc* pSeqQuestData;
     BOOL bBadCodePtr;
-    if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
+    if (!pQuestData->nStateFlag && pQuestData->bInThisGame == '\x01') {
       SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q3.cpp", 0x155);
       return true;
     }
-    if (pQuestData->nStateFlag == 5 || pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->nStateFlag == 5 || pQuestData->bInThisGame == '\0') {
       pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pSeqQuestData) {
         /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pSeqQuestData->pSequence);
@@ -526,7 +526,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       if (bIsCompleted) {
         return;
       }
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         return;
       }
       if (pQuestData->nStateFlag == 1) {
@@ -669,7 +669,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nQuestDataPtr;
     D2QuestDataA4Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q3;
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 

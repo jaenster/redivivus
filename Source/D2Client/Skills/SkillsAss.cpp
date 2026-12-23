@@ -304,7 +304,7 @@ BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileCharge(::UNIT * pUnit, eD2Skill
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x20;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nMissileTxtNo = (eMissilesId)nMissile;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;

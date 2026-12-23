@@ -2579,7 +2579,7 @@ BOOL __stdcall ITEMSReadInfoFromStreamVersioned(uint8_t * pBytesAfterId, size_t 
       t = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 4);
       itemData->y = (uint16_t)t;
       t = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 3);
-      itemData->nInvPage = (char)t - 1;
+      itemData->bPage = (char)t - 1;
     }
 
     uint32_t t2;

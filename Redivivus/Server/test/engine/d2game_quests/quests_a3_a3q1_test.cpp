@@ -72,11 +72,11 @@ TEST_CASE("quests: A3Q1 status filter journal codes") {
     CHECK(nCode == 2);
     TakeQuestItem(tPlayer, kTome);
     // Not introduced, no party: 0.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A3Q1::StatusFilter(pQuest, tPlayer.pUnit, nullptr, pRecord, &nCode);
     CHECK(nCode == 0);
     // Introduced at state <= 3: 1; the tome dropped and nobody holds one: 8 single player, else 9.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 2;
     pBlock->bNotifiedPlayers = 0;
     pBlock->nPlayersInArea = 0;
@@ -105,7 +105,7 @@ TEST_CASE("quests: A3Q1 Alkor's gossip rows by state, tome and completion") {
     D2BitBufferStrc * pRecord = Record(tPlayer);
     ScopedNpc tAlkor(tPlayer, kAlkor);
     REQUIRE(tAlkor.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // gdwQ16QuestStateMessages = {-1, 0, 1, 2, 3, 4}: state 0 none, 1..3 rows 0..2, 4 and up none.
     pQuest->nStateFlag = 0;
     CHECK(Gossip(A3Q1::NpcActivateCallback, pQuest, tPlayer, tAlkor.Get()).empty());
@@ -118,7 +118,7 @@ TEST_CASE("quests: A3Q1 Alkor's gossip rows by state, tome and completion") {
     pQuest->nStateFlag = 4;
     CHECK(Gossip(A3Q1::NpcActivateCallback, pQuest, tPlayer, tAlkor.Get()).empty());
     pQuest->nStateFlag = 2;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Gossip(A3Q1::NpcActivateCallback, pQuest, tPlayer, tAlkor.Get()).empty());
     // The tome: row 3.
     REQUIRE(GiveQuestItem(tPlayer, kTome) != nullptr);
@@ -147,7 +147,7 @@ TEST_CASE("quests: A3Q1 Alkor accepts, then the tome hand-in credits Act III pla
     D2BitBufferStrc * pAway = Record(tAway);
     ScopedNpc tAlkor(tPlayer, kAlkor);
     REQUIRE(tAlkor.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
 
     // Another npc or a completed player: nothing.
@@ -265,7 +265,7 @@ TEST_CASE("quests: A3Q1 level changes open the quest and leaving Lower Kurast ad
     QuestScope tScope(tPlayer.pGame);
     D2QuestDataStrc * pQuest = LamEsen(tPlayer);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     // Entering 0x4f (Lower Kurast, level 79): state 0 -> 1.
     D2QuestArgStrc tEnter = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 0x4e, 0x4f);
@@ -300,13 +300,13 @@ TEST_CASE("quests: A3Q1 tome pickup, drop, carrier leaving and rejoining") {
     D2QuestDataA3Q1Strc * pBlock = pQuest->pQuestSpecificData.pA3Q1;
     const uint32_t nGuid = UnitGetId(tPlayer.pUnit);
     // Not introduced: pickup does nothing.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 3;
     D2QuestArgStrc tArg = MakeArg(tPlayer.pGame, 4, tPlayer.pUnit, nullptr);
     A3Q1::ItemPickedUpCallback(pQuest, &tArg);
     CHECK(pQuest->nStateFlag == 3);
     // Pickup: journal 2, state 4, the picker listed.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     A3Q1::ItemPickedUpCallback(pQuest, &tArg);
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(pQuest->nStateFlag == 4);
@@ -393,7 +393,7 @@ TEST_CASE("quests: A3Q1 sequence filter and InitData") {
     QuestScope tScope(pGame);
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_LamEsensTome);
     // Unfinished and live: true, no state bump (unlike the other Act III filters).
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     CHECK(A3Q1::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 0);
@@ -403,12 +403,12 @@ TEST_CASE("quests: A3Q1 sequence filter and InitData") {
     REQUIRE(pNext != nullptr);
     CHECK(pNext->nQuestNoInternal == QUESTINT_TheBlackenedTemple);
     pQuest->nStateFlag = 5;
-    pNext->bIsNotIntroduction = 1;
+    pNext->bInThisGame = 1;
     pNext->nStateFlag = 0;
     CHECK(A3Q1::SequenceFilter(pQuest));
     CHECK(pNext->nStateFlag == 0);
     // Not live either: the same hand-over.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 1;
     CHECK(A3Q1::SequenceFilter(pQuest));
 
@@ -438,7 +438,7 @@ TEST_CASE("quests: A3Q1 the tome object drops the tome once and opens the hand-i
     // objects.txt row 193 LamTome: bOperateFunction 28, bInitFunction 23.
     ScopedObject tTome(tPlayer, 193);
     REQUIRE(tTome.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // InitObjectMode: introduced -> the block's mode (set it to 0 = neutral first).
     pBlock->nTomeObjectMode = 0;
     D2ObjectInitFnArg tInit = MakeInitArg(tPlayer, tTome.Get());
@@ -473,7 +473,7 @@ TEST_CASE("quests: A3Q1 the tome object drops the tome once and opens the hand-i
     CHECK(D2GamePlayersTest::RemoveGroundItemsExcept(tPlayer.pGame, aItems) == 1);
     // InitObjectMode, not introduced: mode 2 whatever the block says.
     pBlock->nTomeObjectMode = 0;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A3Q1::InitObjectMode(pQuest, &tInit);
     CHECK(UnitGetMode(tTome.Get()) == OBJECT_MODE_OPENED);
     // Not introduced: the operate function returns at once.
@@ -514,7 +514,7 @@ TEST_CASE("quests: A3Q1 Hratli's start and end object inits spawn him once") {
     // Start without JustCompleted: spawns Hratli at the start spot and records him; a second call
     // finds him alive and spawns no other.
     memset(pBlock, 0, sizeof(*pBlock));
-    D2Common::QuestRecord::UnsetQuestState(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_SpokeToHratli, QUESTSTATE_JustCompleted);
+    D2Common::QuestRecord::UnsetQuestState(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_SpokeToHratli, QUESTSTATE_JustCompleted);
     A3Q1::InitFuncHratliStart(&tInit);
     REQUIRE(bool(pBlock->bHratliSpawned));
     const int32_t nFirst = pBlock->nHratliGUID;

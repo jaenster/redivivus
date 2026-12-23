@@ -898,7 +898,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataStrc {
     /* 0x00 */ eD2QuestsInternal nQuestNoInternal;
     /* 0x04 */ struct SGAMEDATA * pGame;
     /* 0x08 */ uint8_t nAct;
-    /* 0x09 */ uint8_t bIsNotIntroduction;
+    /* 0x09 */ uint8_t bInThisGame;
     /* 0x0A */ uint8_t bIsActive;
     /* 0x0B */ uint8_t nStateFlagPrev;
     /* 0x0C */ uint8_t nStateFlag;

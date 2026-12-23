@@ -45,7 +45,7 @@ namespace D2Game::Quests::QUESTS::A2Q6 {
 // 1.14d mac: 00227e69
 void __fastcall AICallbackSummoner(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSummoner);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction == '\x01')) {
+    if (!(pQuestData && pQuestData->bInThisGame == '\x01')) {
       return;
     }
     if (!pQuestData->pQuestSpecificData.pA2Q5->bSummonerAiActivated) {
@@ -405,7 +405,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
       *pbyStatusCode = '\x06';
       return true;
     }
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return true;
     }
 
@@ -439,7 +439,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     D2QuestDataA2Q6Strc* pSpecificData = pQuestData->pQuestSpecificData.pA2Q6;
     if (nNpcNo == 0xfb) {
-      if (pQuestData->bIsNotIntroduction != '\0' && nMessageIndex == 0x12e && !pSpecificData->bTyraelPortalSpawnLock) {
+      if (pQuestData->bInThisGame != '\0' && nMessageIndex == 0x12e && !pSpecificData->bTyraelPortalSpawnLock) {
         bPortalSpawned = 0;
         nPortalClassId = 0x3b;
         ppSpawnedPortal = 0;
@@ -677,7 +677,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     D2ObjectsTxt* pObjectsTxt;
     ::SGAMEDATA* pGame;
     DebugPrint(pQuestData->pGame, "killed duriel for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x305);
-    if (pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->bInThisGame != '\0') {
       D2BitBufferStrc* pBitBuffer;
       SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x308);
       AddQuestTimer(pQuestData, OnEndCallback, 8);
@@ -740,7 +740,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x28) {
       RemovePlayerFromQuest(pQuestData, pQuestArgs);
     }
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
@@ -819,7 +819,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
       }
     } else if (nTargetClassId == MONSTERCLASS_TYRAEL) {
       D2QuestDataA2Q6Strc* pA2Q6Data = pQuestData->pQuestSpecificData.pA2Q6;
-      if (pQuestData->bIsNotIntroduction == '\x01' && pA2Q6Data->bTombEntered == 1 && !pA2Q6Data->bTyraelPortalSpawnLock) {
+      if (pQuestData->bInThisGame == '\x01' && pA2Q6Data->bTombEntered == 1 && !pA2Q6Data->bTyraelPortalSpawnLock) {
         return true;
       }
     } else if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted)) {
@@ -857,7 +857,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
 // 1.14d mac: 002297de
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     BOOL bIsBad;
-    if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
+    if (!pQuestData->nStateFlag && pQuestData->bInThisGame == '\x01') {
       SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x3e9);
     }
 
@@ -1115,7 +1115,7 @@ void __fastcall TakeStairs(D2ObjectOperateFnArg * pOperateArg) {
 // Q14 object bOperateFunction: stairs/warp into the Tal Rasha tombs. Allows traversal only if The Seven Tombs isn't introduced yet OR the Duriel-area portal has already been created (bPortalCreated), and the warp object is in Walk (open) anim. Calls TakeStairs. No quest-state transition.
 uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperateArg->sArg.pGame, QUESTINT_TheSevenTombs);
-    if (!(!pQuestData || pQuestData->bIsNotIntroduction != '\x01' || pQuestData->pQuestSpecificData.pA2Q6->bPortalCreated)) {
+    if (!(!pQuestData || pQuestData->bInThisGame != '\x01' || pQuestData->pQuestSpecificData.pA2Q6->bPortalCreated)) {
       return 0;
     }
 
@@ -1136,7 +1136,7 @@ void __fastcall InitFuncTombChamberObject(D2ObjectInitFnArg * pInitArg) {
       D2QuestDataA2Q6Strc* pA2Q6Data = pQuestData->pQuestSpecificData.pA2Q6;
       pA2Q6Data->bChamberObjectPresent = 1;
       pA2Q6Data->nChamberObjectGUID = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
-      if (!pQuestData->bIsNotIntroduction) {
+      if (!pQuestData->bInThisGame) {
         D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       } else if (pA2Q6Data->bPortalCreated == 1) {
         D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
@@ -1168,7 +1168,7 @@ void __fastcall InitFuncTyraelsDoor(D2ObjectInitFnArg * pInitArg) {
     }
 
     pA2Q6Data->nTyraelObjectGUID = nObjectGUID;
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
@@ -1180,7 +1180,7 @@ void __fastcall InitFuncTyraelsDoor(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 00229b32
 BOOL __fastcall IsPortalNotCreated(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData && pQuestData->bInThisGame != '\0') {
       return (uint32_t)!pQuestData->pQuestSpecificData.pA2Q6->bPortalCreated;
     }
 

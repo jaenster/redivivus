@@ -348,7 +348,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       }
     }
 
-    if (nNewLevel >= 0x62 && pQuestData->bIsNotIntroduction && !pQuestData->nStateFlag) {
+    if (nNewLevel >= 0x62 && pQuestData->bInThisGame && !pQuestData->nStateFlag) {
       pQuestData->nStateFlag = 1;
       pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
     }
@@ -589,7 +589,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     SetStateFlag(pQuestData, 6, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x26c);
     pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
     D2QuestDataA3Q6Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q6;
-    if (pQuestData->bIsNotIntroduction) {
+    if (pQuestData->bInThisGame) {
       if (pQuestArgs->pPlayer && !D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Completed)) {
         Unknown4(pQuestData, pQuestArgs, 0x3e);
         if (!D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Step0x11)) {
@@ -725,7 +725,7 @@ void __fastcall InitFuncHellGatePortal(D2ObjectInitFnArg * pInitArg) {
 // state flag yet, sets nStateFlag=1 and arms slot[2] (Q23_Callback_02). Bootstraps the acceptance step.
 // 1.14d mac: 002336ca
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction != '\0') {
+    if (!pQuestData->nStateFlag && pQuestData->bInThisGame != '\0') {
       pQuestData->nStateFlag = 1;
       pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
     }

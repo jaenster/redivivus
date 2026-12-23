@@ -668,11 +668,11 @@ static int32_t __stdcall sSelectRandomShrineType(::SGAMEDATA * pGame, uint32_t n
     }
 
     D2ObjectRngShrines* pShrinesRng = ObjectsRgn::GetShrinesRng(pGame);
-    if (pShrinesRng->nShrinesCount[byShrineCategory]) {
+    if (pShrinesRng->NumShrineSubTypes[byShrineCategory]) {
       int nMaxRetries = 8;
       do {
         D2SeedStrc* pObjSeed;
-        nRandIdx = pShrinesRng->nShrinesCount[byShrineCategory];
+        nRandIdx = pShrinesRng->NumShrineSubTypes[byShrineCategory];
         pObjSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
         nRandIdx = D2_SeedRollLimited(pObjSeed, nRandIdx);
         nShrineId = ((int*)pShrinesRng->aShrinesRng[byShrineCategory])[nRandIdx];

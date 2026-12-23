@@ -52,7 +52,7 @@ TEST_CASE("quests: A1Q4 ForceStartQuest jumps to state 7 and locks the unfinishe
     D2QuestDataA1Q4Strc * pData = pQuest->pQuestSpecificData.pA1Q4;
     D2BitBufferStrc * pRec = Record(tPlayer);
     ClearCain(pRec);
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
     pQuest->nStateFlag = 2;
     pData->sSub.bQuestObjectsActivated = 0;
     pData->sSub.bCairnStonesObjectSaved = 0;
@@ -183,7 +183,7 @@ TEST_CASE("quests: A1Q4 the classic cow portal recipe needs Terror's End") {
     D2BitBufferStrc * pRec = Record(tPlayer);
     ClearCain(pRec);
     Unset(pRec, QUEST_TerrorsEnd, QUESTSTATE_Completed);
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_Step0x11);
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_Step0x11);
     const int bExpansion = tPlayer.pGame->fExpansion;
     tPlayer.pGame->fExpansion = 0;
     // classic game, Diablo not killed: refused (returns 0, no Step0x11 on the game record)
@@ -222,7 +222,7 @@ TEST_CASE("quests: A1Q4 the fifth stone finds StoneLambda in the rooms when no t
     pBlock->sSub.bRescueArmed = 0;
     pBlock->sSub.bStoneSequenceComplete = 0;
     pBlock->sSub.nRewardRetryCount = 3;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 5;
     pQuest->nStateFlagPrev = 4;  // already 4: no rebroadcast, no Step0x04
     D2BitBufferStrc * pRec = Record(tPlayer);
@@ -270,7 +270,7 @@ TEST_CASE("quests: A1Q4 Akara's reward is a rare level 30 ring in Nightmare and 
         ClearCain(pRec);
         Set(pRec, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
         Set(pRec, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
-        Set(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
+        Set(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
         pData->sSub.bRewardReady = 1;
         pQuest->nStateFlag = 5;
         pQuest->nStateFlagPrev = 4;

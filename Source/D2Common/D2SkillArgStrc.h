@@ -29,7 +29,7 @@ typedef void (__fastcall *fpMissileInitFunction)(struct UNIT * pMissile, intptr_
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillArgStrc {
     /* 0x00 */ int nFlags;
     /* 0x04 */ struct UNIT * pOwner;
-    /* 0x08 */ struct UNIT * pMissile;
+    /* 0x08 */ struct UNIT * hSpawnLocation;
     /* 0x0C */ struct UNIT * pTarget; // target unit; MakeMissile/CreatingMissile pass it to GetXPos/GetYPosFromDynamicPathUnit
     /* 0x10 */ eMissilesId nMissileTxtNo;
     /* 0x14 */ int nX;

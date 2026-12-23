@@ -101,7 +101,7 @@ BOOL __fastcall SrvDoFuncCatapultFireBomb(::SGAMEDATA * pGame, ::UNIT * pUnit, e
     sSkillArg.nFlags = 2;
     sSkillArg.nMissileTxtNo = eMissileId;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nUnitX = nTargetX - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     sSkillArg.nUnitY = nTargetY - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
@@ -957,7 +957,7 @@ BOOL __fastcall SrvDoFuncFirePerpendicularMissileLine(::SGAMEDATA * pGame, ::UNI
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eMissileId;
@@ -1050,7 +1050,7 @@ BOOL __fastcall SrvStFuncCorpseCycler(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nMissileTxtNo = eMissileTxtNo;
       sSkillArg.pOwner = pOwner;
-      sSkillArg.pMissile = pTarget;
+      sSkillArg.hSpawnLocation = pTarget;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
       MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);

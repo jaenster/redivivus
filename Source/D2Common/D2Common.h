@@ -343,7 +343,7 @@ struct D2AllStatesDataTbl {
 #define D2_DEFINED_D2AnimDataRecordStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataRecordStrc {
     /* 0x00 */ char szAnimDataName[8];
-    /* 0x08 */ int nFrames;
+    /* 0x08 */ int dwFrames;
     /* 0x0C */ uint32_t nAnimSpeed;
     /* 0x10 */ uint8_t pFrameFlags[144];
 }; D2_PACKED_END
@@ -358,7 +358,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataBucketStrc {
 #ifndef D2_DEFINED_D2AnimDataStrc
 #define D2_DEFINED_D2AnimDataStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataStrc {
-    /* 0x000 */ struct D2AnimDataRecordStrc * pRecords;
+    /* 0x000 */ struct D2AnimDataRecordStrc * pbMemBlock;
     /* 0x004 */ struct D2AnimDataBucketStrc * pHashTable[256]; // 256 buckets indexed by the name hash; each points into the loaded AnimData.d2 image
     /* 0x404 */ D2AnimDataRecordStrc pDefaultRecord;
 }; D2_PACKED_END
@@ -841,7 +841,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgCoordListStrc {
     /* 0x04 */ int nListSize; // Number of D2RoomCoordListStrc entries
     /* 0x08 */ D2DrlgGridStrc sOrientationGrid; // Grid for wall/orientation indices
     /* 0x1C */ D2DrlgGridStrc sCoordIndexGrid; // Grid mapping subtile positions to coord regions
-    /* 0x30 */ struct D2RoomCoordListStrc * pCoord; // Array of room coord list entries (size = nListSize)
+    /* 0x30 */ struct D2RoomCoordListStrc * ptLogicalSubsets; // Array of room coord list entries (size = nListSize)
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2DrlgCoordListStrc
 #ifndef D2_DEFINED_D2DrlgCoordsStrc
@@ -1205,7 +1205,7 @@ struct D2DrlgRoomExRoomTileNodeStrc {
     /* 0x04 */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNext;
     /* 0x08 */ BOOL bEnabled; // AllocRoomTile sets 1; GetShadows returns no warp record while 0
     /* 0x0C */ struct D2DrlgTileDataStrc * pTileListSetOnSelect; // tile list (linked via D2DrlgTileDataStrc.pNext) whose nFlags bit 8 UpdateWarpRoomExSelect sets
-    /* 0x10 */ struct D2LvlWarpTxt * pLvlWarpTxt; // struct D2LvlWarpTxt* for the currently-selected warp tile (Id at +0, LitVersion at +0x24, Direction at +44 all confirmed)
+    /* 0x10 */ struct D2LvlWarpTxt * ptDef; // struct D2LvlWarpTxt* for the currently-selected warp tile (Id at +0, LitVersion at +0x24, Direction at +44 all confirmed)
     /* 0x14 */ struct D2DrlgTileDataStrc * pTileListClearedOnSelect; // tile list whose nFlags bit 8 UpdateWarpRoomExSelect clears
 };
 #endif // D2_DEFINED_D2DrlgRoomExRoomTileNodeStrc
@@ -1493,8 +1493,8 @@ struct D2GfxInfoStrc {
 #ifndef D2_DEFINED_D2GridScreenCoordinates
 #define D2_DEFINED_D2GridScreenCoordinates
 struct D2GridScreenCoordinates {
-    /* 0x00 */ uint8_t nGridCols; // Grid column count (low byte of former nGridX int)
-    /* 0x01 */ uint8_t nGridRows; // Grid row count (high byte of former nGridX int)
+    /* 0x00 */ uint8_t bGridX; // Grid column count (low byte of former nGridX int)
+    /* 0x01 */ uint8_t bGridY; // Grid row count (high byte of former nGridX int)
     /* 0x02 */ short pad_02; // Padding
     /* 0x04 */ int nPixelLeft; // Grid left pixel edge (screen X)
     /* 0x08 */ int nRight;
@@ -1661,8 +1661,8 @@ struct D2InventoryGridStrc {
 struct D2InventorySizesStrc {
     operator uint16_t() const { return *reinterpret_cast<const uint16_t*>(this); }
 
-    /* 0x00 */ uint8_t Width;
-    /* 0x01 */ uint8_t Height;
+    /* 0x00 */ uint8_t bGridX;
+    /* 0x01 */ uint8_t bGridY;
 };
 #endif // D2_DEFINED_D2InventorySizesStrc
 #ifndef D2_DEFINED_D2InventoryStrc
@@ -3285,7 +3285,7 @@ struct D2RunesTxtTableStrc {
 #ifndef D2_DEFINED_D2SetsTxtFStrc
 #define D2_DEFINED_D2SetsTxtFStrc
 struct D2SetsTxtFStrc {
-    /* 0x00 */ int fcode;
+    /* 0x00 */ int nModOffset;
     /* 0x04 */ int fparam;
     /* 0x08 */ int nModMin;
     /* 0x0C */ int nModMax;
@@ -3415,7 +3415,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SetsTxt {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillArgStrc {
     /* 0x00 */ int nFlags;
     /* 0x04 */ struct UNIT * pOwner;
-    /* 0x08 */ struct UNIT * pMissile;
+    /* 0x08 */ struct UNIT * hSpawnLocation;
     /* 0x0C */ struct UNIT * pTarget; // target unit; MakeMissile/CreatingMissile pass it to GetXPos/GetYPosFromDynamicPathUnit
     /* 0x10 */ eMissilesId nMissileTxtNo;
     /* 0x14 */ int nX;

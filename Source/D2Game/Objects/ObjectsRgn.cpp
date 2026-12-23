@@ -84,14 +84,14 @@ int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame) {
         pObjectControl->sShrinesRng.aShrinesRng[nClass] = D2_ALLOC_POOL_AT(pGame->pMemoryPool, sizeof(int32_t) * aShrineClassCounts[nClass], ".\\OBJECTS\\objrgn.cpp", 0x54);
         memset(pObjectControl->sShrinesRng.aShrinesRng[nClass], 0, sizeof(int32_t) * aShrineClassCounts[nClass]);
       }
-      pObjectControl->sShrinesRng.nShrinesCount[nClass] = 0;
+      pObjectControl->sShrinesRng.NumShrineSubTypes[nClass] = 0;
     }
 
     for (int nShrine = 0; nShrine < nShrinesTxtCount; nShrine++) {
       uint8_t nEffectClass = D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(nShrine)->nEffectClass;
       if (nEffectClass < (int)_countof(aShrineClassCounts)) {
-        ((int32_t*)pObjectControl->sShrinesRng.aShrinesRng[nEffectClass])[pObjectControl->sShrinesRng.nShrinesCount[nEffectClass]] = nShrine;
-        pObjectControl->sShrinesRng.nShrinesCount[nEffectClass] += 1;
+        ((int32_t*)pObjectControl->sShrinesRng.aShrinesRng[nEffectClass])[pObjectControl->sShrinesRng.NumShrineSubTypes[nEffectClass]] = nShrine;
+        pObjectControl->sShrinesRng.NumShrineSubTypes[nEffectClass] += 1;
       }
     }
 

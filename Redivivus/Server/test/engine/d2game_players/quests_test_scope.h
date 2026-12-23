@@ -55,7 +55,7 @@ inline size_t QuestSpecificSize(eD2QuestsInternal nQuest) {
 class QuestScope {
 public:
     explicit QuestScope(::SGAMEDATA * pGame) : mpGame(pGame) {
-        D2QuestControlStrc * pControl = pGame->pQuestControl;
+        D2QuestControlStrc * pControl = pGame->hsQuestList;
         mpTimer = pControl->pTimer;
         D2Common::QuestRecord::CopyQuestBitBuffer(pControl->pQuestFlags, maFlags, sizeof(maFlags), 0);
         for (D2QuestDataStrc * p = pControl->pQuestData; p; p = p->pPrev) {
@@ -76,7 +76,7 @@ public:
                 memcpy(s.pQuest->pQuestSpecificData.pA1Q1, s.aSpecific.data(), s.aSpecific.size());
             }
         }
-        D2QuestControlStrc * pControl = mpGame->pQuestControl;
+        D2QuestControlStrc * pControl = mpGame->hsQuestList;
         D2Common::QuestRecord::ReadQuestRecordFromBuffer(pControl->pQuestFlags, (char *)maFlags, sizeof(maFlags), 0);
         pControl->pTimer = mpTimer;
     }
@@ -213,7 +213,7 @@ inline std::vector<int> Gossip(QUESTCALLBACKFN fpCallback, D2QuestDataStrc * pQu
 }
 
 inline bool GameFlag(::SGAMEDATA * pGame, eD2Quests nQuest, eD2QuestState eState) {
-    return D2Common::QuestRecord::GetQuestState(pGame->pQuestControl->pQuestFlags, nQuest, eState) != 0;
+    return D2Common::QuestRecord::GetQuestState(pGame->hsQuestList->pQuestFlags, nQuest, eState) != 0;
 }
 
 inline D2QuestDataStrc * Quest(::SGAMEDATA * pGame, eD2QuestsInternal nQuest) {

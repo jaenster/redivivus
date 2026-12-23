@@ -516,7 +516,7 @@ BOOL __fastcall SrvDoFuncFireMissileFromBodyPart(::SGAMEDATA * pGame, ::UNIT * p
     sSkillArg.nUnitY = nY;
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eMissile;
     MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
@@ -1431,7 +1431,7 @@ BOOL __fastcall SrvDoFuncFireMissileRing8Dir(::SGAMEDATA * pGame, ::UNIT * pUnit
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x1f;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nMissileTxtNo = eSrvMissileId;
       sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
@@ -1539,7 +1539,7 @@ BOOL __fastcall SrvDoFuncFireDirectionalMissile(::SGAMEDATA * pGame, ::UNIT * pU
     sSkillArg.nMissileTxtNo = eSrvMissileId;
     sSkillArg.nFlags = 3;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     sSkillArg.eSkillNo = eSkill;
@@ -2074,7 +2074,7 @@ uint32_t __fastcall GetMonFrenzySequenceFrame(::UNIT * pUnit) {
     } else {
       nTotalFrames = pUnit->nFrameCount >> 8;
       nFrameIdx = pUnit->nGfxCurrentFrame >> 8;
-      if ((uint32_t)nTotalFrames <= (uint32_t)pUnit->pAnimData->nFrames) {
+      if ((uint32_t)nTotalFrames <= (uint32_t)pUnit->pAnimData->dwFrames) {
         nNextFrame = nFrameIdx + 1;
         if (nNextFrame < nTotalFrames) {
           byEventVal = pUnit->pAnimData->pFrameFlags[nFrameIdx];

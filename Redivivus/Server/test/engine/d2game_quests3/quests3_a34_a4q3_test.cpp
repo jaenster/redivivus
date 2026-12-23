@@ -130,12 +130,12 @@ TEST_CASE("quests: A4Q3 the idle forge struck without the soulstone only opens a
     tOp.nObjectClassId = nForge;
 
     // not introduced: the "can't" sound, the state kept
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
     CHECK(A4Q3::OperateFuncHellforgeSmash(&tOp) == 0);
     CHECK(pQuest->nStateFlag == 0);
     // introduced, already past 0: kept
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 2;
     CHECK(A4Q3::OperateFuncHellforgeSmash(&tOp) == 0);
     CHECK(pQuest->nStateFlag == 2);
@@ -170,7 +170,7 @@ TEST_CASE("quests: A4Q3 Cain with no npc, and the sequence filter's dead end") {
     Unset(pRecord, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
 
     pQuest->nStateFlag = 5;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nSequenceQuestId = (eD2Quests)77;
     CHECK_FALSE(A4Q3::SequenceFilter(pQuest));
 }

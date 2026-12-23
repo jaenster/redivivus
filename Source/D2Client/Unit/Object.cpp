@@ -792,7 +792,7 @@ void __fastcall SpawnExplosivePotionGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2Shr
       sSkillArg.nUnitX = anXOffsets[i] + sSkillArg.nX;
       sSkillArg.nUnitY = anYOffsets[i] + sSkillArg.nY;
       sSkillArg.pOwner = pPlayer;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nParticleParam = 1;
       sSkillArg.nMissileTxtNo = MISSILE_EXPLOSIVEPOTION;
       nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0) / 5;
@@ -844,7 +844,7 @@ void __fastcall SpawnChokingGasGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesT
       sSkillArg.nUnitX = anXOffsets[nIndex] + sSkillArg.nX;
       sSkillArg.nUnitY = anYOffsets[nIndex] + sSkillArg.nY;
       sSkillArg.pOwner = pPlayer;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nParticleParam = 1;
       sSkillArg.nMissileTxtNo = MISSILE_CHOKINGGASPOITION;
       nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0) / 5;

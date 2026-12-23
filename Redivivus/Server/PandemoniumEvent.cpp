@@ -294,7 +294,7 @@ void ThinkBaal(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam) {
         return;
     }
     D2AiGeneralStrc * pAiGeneral = pAiParam->ptAi;
-    const D2MonStatsTxt * pMonStats = pAiParam->pMonStats;
+    const D2MonStatsTxt * pMonStats = pAiParam->ptStats;
     int nScore = 0;
     int nCandidates = 0;
     UNIT * pTarget = AI::Baal::SelectTarget(pGame, pUnit, &nScore, &nCandidates);

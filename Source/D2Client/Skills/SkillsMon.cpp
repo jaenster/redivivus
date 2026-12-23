@@ -880,7 +880,7 @@ BOOL __fastcall CltDoFuncMonRingMissileSpray(::UNIT * pUnit, eD2Skills eSkill, i
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x1f;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nMissileTxtNo = nMissile;
       sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
@@ -1049,7 +1049,7 @@ BOOL __fastcall CltDoFuncMonDirectionalBeam(::UNIT * pUnit, eD2Skills eSkill, in
     sSkillArg.nMissileTxtNo = (eMissilesId)nMissile;
     sSkillArg.nFlags = 3;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     sSkillArg.eSkillNo = eSkill;
@@ -1594,7 +1594,7 @@ BOOL __fastcall CltDoFuncMonScatterDoubleMissile(::UNIT * pUnit, eD2Skills eSkil
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x2021;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       sSkillArg.nSkillLevel = nSkillLvl;

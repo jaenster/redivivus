@@ -218,7 +218,7 @@ D2SUnitMsgStrc.pNext link # list owned through UNIT.pMsgFirst
 when D2SUnitMsgStrc.uArgs on nOpcode 0x23->s23 0x99->s99 0x9a->s9A 0x9e->s9E 0xa1->sA1 0xa3->sA3 0xa4->sA4 0xa5->sA5 0xab->sAB else=skip # writers SUnitMsg.cpp:659-828 allocate 8+member size only
 
 # == D2MonsterDataMinionList ==
-D2MonsterDataMinionList.pNext link # list owned through D2AiGeneralStrc.pMinionList
+D2MonsterDataMinionList.pNext link # list owned through D2AiGeneralStrc.ptParty
 
 # == D2MapAIStrc ==
 D2MapAIStrc.pPosition own_array len=nSize # alloc Preset.cpp:933 CopyMapAI (nSize*sizeof(D2PathPosStrc)) / free Preset::FreeSpawnPointList AiGeneral.cpp:728
@@ -379,7 +379,7 @@ D2AiGeneralStrc.pfnAi func # AI function
 D2AiGeneralStrc.pCmdCurrent own # AI command list head: alloc AiGeneral.cpp:130 / free sFreeAiCmds AiGeneral.cpp:739
 D2AiGeneralStrc.pCmdLast link # tail of pCmdCurrent list
 D2AiGeneralStrc.pGame backref # game
-D2AiGeneralStrc.pMinionList own # alloc AiGeneral.cpp:460 / free AiGeneral.cpp:735
+D2AiGeneralStrc.ptParty own # alloc AiGeneral.cpp:460 / free AiGeneral.cpp:735
 D2AiGeneralStrc.pMapAi own # CopyMapAI Preset.cpp:929 / free Preset::FreeSpawnPointList AiGeneral.cpp:728
 
 # == D2MonsterPathParamStrc ==
@@ -416,7 +416,7 @@ ROOM.pUnitList unit # room unit list head
 ROOM.pDrlgRoomNext link # next room in ACT.pRoom list (Dungeon.cpp:327)
 
 # == D2DrlgTileDataStrc ==
-D2DrlgTileDataStrc.pRoomCoordList ref unread # a node of the room's D2DrlgCoordListStrc.pCoord chain (walked from there). Written for wall tiles only: FillTileGridFlags 0x66c9c0 loops pWallTiles (+0x14/+0x18 of the tile grid) and stores +0x10 at 0x66ca05/0x66ca0f/0x66ca29; CreateShadowTileData 0x66df40 writes every field of a roof tile but +0x10 and +0x2b, and GrowTileDataArray 0x66efb0 reallocs pRoofTiles leaving the tail as the pool had it, so a roof tile's value is whatever was there (the fourth original recording faulted following one). Read only for walls (client sIsTileOccludingPlayer 0x4dd060). Not walked: never dereferenced. Unread on the server: AllocTileDataArrays 0x66eee0 memsets the floor, wall and roof arrays (0x66ef27/0x66ef5e/0x66ef9c, the roof one only while still null, 0x66ef6d), GrowTileDataArray 0x66efb0 and CompactTileDataArray 0x66e090 realloc pRoofTiles (type 0xD shadow tiles) with the tail as it was; the only readers are the client's sIsTileOccludingPlayer 0x4dd072 (wall tiles, through sAddWallTile) and its debug overlay DrawDrawRoomWallTiles 0x45b5f0, no D2Game or D2Common code reads +0x10 of a tile
+D2DrlgTileDataStrc.pRoomCoordList ref unread # a node of the room's D2DrlgCoordListStrc.ptLogicalSubsets chain (walked from there). Written for wall tiles only: FillTileGridFlags 0x66c9c0 loops pWallTiles (+0x14/+0x18 of the tile grid) and stores +0x10 at 0x66ca05/0x66ca0f/0x66ca29; CreateShadowTileData 0x66df40 writes every field of a roof tile but +0x10 and +0x2b, and GrowTileDataArray 0x66efb0 reallocs pRoofTiles leaving the tail as the pool had it, so a roof tile's value is whatever was there (the fourth original recording faulted following one). Read only for walls (client sIsTileOccludingPlayer 0x4dd060). Not walked: never dereferenced. Unread on the server: AllocTileDataArrays 0x66eee0 memsets the floor, wall and roof arrays (0x66ef27/0x66ef5e/0x66ef9c, the roof one only while still null, 0x66ef6d), GrowTileDataArray 0x66efb0 and CompactTileDataArray 0x66e090 realloc pRoofTiles (type 0xD shadow tiles) with the tail as it was; the only readers are the client's sIsTileOccludingPlayer 0x4dd072 (wall tiles, through sAddWallTile) and its debug overlay DrawDrawRoomWallTiles 0x45b5f0, no D2Game or D2Common code reads +0x10 of a tile
 D2DrlgTileDataStrc.nFadeEndTime unread # +0x2C, the client's wall and roof fade: written only by the client's sAddWallTile 0x4dd220/0x4dd24f/0x4dd26b/0x4dd298 and by D2Common's sUpdatePopTiles 0x667060 (0x6670fc..0x6671bf, wall array) which only the client calls (UpdatePops 0x6671e0 <- 0x61acd0 <- client 0x4655e0/0x460e56); read only by the client's DRoofDraw 0x4deb37, DWallPass 0x4df25d/0x4df2c2, Wall2DrawWallTilesWithAlpha 0x4df00f/0x4df074. A server tile keeps the allocator's value: zero from the memset of AllocTileDataArrays 0x66eee0, or the realloc tail of pRoofTiles (GrowTileDataArray 0x66efb0)
 D2DrlgTileDataStrc.pTileLibraryEntry asset dt1 # DT1 tile library entry: a tile of a process-wide loaded tile project (TileProjects::Alloc), never freed by a game
 D2DrlgTileDataStrc.nIntensity unread # +0x2B: the only byte accesses at [reg+0x2b] in 1.14d are 0x53f152 ProcessClientMessageGameSetup, 0x59e9d6 PlayerJoinedGameCallback, 0x59ea64/0x59eae1/0x59eaed PlayerDroppedWithQuestItemCallback, 0x64f79a BuildCofPath (none on a tile); the tile initialisers write +0x28..+0x2a only, and roof tiles come from a realloc (RoomTile.cpp 0x25f/0x561) whose tail nothing fills
@@ -465,7 +465,7 @@ D2DrlgDeleteStrc.pNext link # pending-delete list owned by ROOM.pDrlgDelete
 D2RoomCollisionGridStrc.pwMap own_array len=tCoords.nSizeGameX*tCoords.nSizeGameY # = &aMap[0], the block's tail (Collisn.cpp:214-219); an object inside the grid's own allocation
 
 # == D2RoomCoordListStrc ==
-D2RoomCoordListStrc.pNext link # list owned by D2DrlgCoordListStrc.pCoord (free loop DrlgLogic.cpp:252)
+D2RoomCoordListStrc.pNext link # list owned by D2DrlgCoordListStrc.ptLogicalSubsets (free loop DrlgLogic.cpp:252)
 
 # == D2TileLibraryEntryStrc ==
 D2TileLibraryEntryStrc.ptCompArray infra # DT1 subtile block read from file (tile library cache)
@@ -497,7 +497,7 @@ D2DrlgOrthStrc.pNext link # orth list owned by DRLG_ROOM.pOrth / D2DrlgLevelData
 D2DrlgRoomExRoomTileNodeStrc.pRoomEx ref # cross-level warp target RoomEx (DrlgRoom.cpp:1005); not unlinked when the target is freed (FreeDrlgRoomEx2 frees only own nodes)
 D2DrlgRoomExRoomTileNodeStrc.pRoomTileNext link # list owned by DRLG_ROOM.pRoomTileNodes (free loop DrlgRoom.cpp:470)
 D2DrlgRoomExRoomTileNodeStrc.pTileListSetOnSelect link # tile list inside the room's tile arrays (header comment)
-D2DrlgRoomExRoomTileNodeStrc.pLvlWarpTxt txt # LvlWarp row from LvlWarpInit (DrlgWarp.cpp:94, DrlgRoom.cpp:1002)
+D2DrlgRoomExRoomTileNodeStrc.ptDef txt # LvlWarp row from LvlWarpInit (DrlgWarp.cpp:94, DrlgRoom.cpp:1002)
 D2DrlgRoomExRoomTileNodeStrc.pTileListClearedOnSelect link # tile list inside the room's tile arrays (header comment)
 
 # == D2DrlgTileGridStrc ==
@@ -510,7 +510,7 @@ D2PresetUnitStrc.pMapAI own # alloc Preset.cpp:856 / free Preset.cpp:2184 FreeDr
 
 # == D2DrlgCoordListStrc ==
 D2DrlgCoordListStrc.sCoordIndexGrid identities # each cell holds the D2RoomCoordListStrc* of the region that claimed it (0: none): BuildCoordRegions 0x66ca50 inits the grid (InitGridCells on +0x1C), reads a cell only for != 0, and for each region stores the new node into its cells: 0x66cbe0 ECX = pCoordList + 0x1C, PUSH 3 (OverwriteFlag 0x67c420, MOV [ECX],EDX through the table at 0x749bac), PUSH ESI (the node), CALL AlterGridFlag 0x67c4f0 at 0x66cbec. The values are 1.14d heap addresses in a recording and ours live: compared by which cells hold the same node
-D2DrlgCoordListStrc.pCoord own # array of nListSize (DrlgLogic.cpp:229/628) or pushed node list (DrlgLogic.cpp:387); one object + pNext chain is the safe walk; free DrlgLogic.cpp:256
+D2DrlgCoordListStrc.ptLogicalSubsets own # array of nListSize (DrlgLogic.cpp:229/628) or pushed node list (DrlgLogic.cpp:387); one object + pNext chain is the safe walk; free DrlgLogic.cpp:256
 
 # == D2GroundSubTileStrc ==
 D2GroundSubTileStrc.ptData infra # DT1 pixel data
@@ -608,7 +608,7 @@ SGAMEDATA.pAct own # AllocAct Level.cpp:389 / FreeAct Server.cpp:705-707 (zeroed
 SGAMEDATA.pInactiveUnitList own # alloc SUnitInactive.cpp:392,1072 / free SUnitInactive.cpp:196, FreeAllInactiveLists SUnitInactive.cpp:1143
 SGAMEDATA.pMonsterRegion own first=1 limit=@D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize # only [1,nTxtLevelsSize) allocated (MonsterRegion.cpp:129-130) and freed (:164-169); slot 0 and the tail of [1024] never written, SGAMEDATA comes unzeroed from TSHashTable::New
 SGAMEDATA.pObjectControl own # alloc ObjectsRgn.cpp:53 / free ObjectsRgn.cpp:138
-SGAMEDATA.pQuestControl own # alloc QUESTS.cpp:2131 / FreeQuestControl QUESTS.cpp:313
+SGAMEDATA.hsQuestList own # alloc QUESTS.cpp:2131 / FreeQuestControl QUESTS.cpp:313
 SGAMEDATA.pUnitNodes own # alloc Targets.cpp:101 AddNodeToTable / free UnitFreeUnitNodes Targets.cpp:120-142, all 10 slots walked by Targets.cpp:212
 SGAMEDATA.pUnitList own # unit hash table (brief); chained by UNIT.pListNext
 SGAMEDATA.pWarpTileList own # warp-tile unit chain head via pListNext: linked SUnit.cpp:288,357 / FreeServerUnit loop SUnit.cpp:2350-2357
@@ -693,7 +693,7 @@ D2InactiveUnitRecordStrc.pNext link # list-owned chain: alloc SUnitInactive.cpp:
 D2ObjectControlStrc.aLevelsRng own first=1 limit=@D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize # only [1,nTxtLevelsSize) allocated ObjectsRgn.cpp:60-67 / freed :125-126; the control block is not memset, tail of [1024] is garbage
 D2ObjectControlStrc.pSub0x1110 own # "Waypoint activation history list head": alloc ObjectsRgn.cpp:233 / free ObjectsRgn.cpp:116-119,262
 # == D2ObjectRngShrines ==
-D2ObjectRngShrines.aShrinesRng own_array len=nShrinesCount[i] as int32_t # int32 arrays of nShrinesCount[class] shrine rows, alloc ObjectsRgn.cpp:84 (filled :91-96) / free :132
+D2ObjectRngShrines.aShrinesRng own_array len=NumShrineSubTypes[i] as int32_t # int32 arrays of NumShrineSubTypes[class] shrine rows, alloc ObjectsRgn.cpp:84 (filled :91-96) / free :132
 # == D2ObjectControlSub0x1110 ==
 D2ObjectControlSub0x1110.pRoom ref # room saved at waypoint activation (ObjectsRgn.cpp:229), only compared later with coord fallback (:247); room lifetime not tied to the entry
 D2ObjectControlSub0x1110.pPrev link # list-owned chain, freed ObjectsRgn.cpp:116-120

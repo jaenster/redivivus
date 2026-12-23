@@ -63,7 +63,7 @@ TEST_CASE("d2game players: quests Burial Grounds killing the boss beside the pla
     D2BitBufferStrc * pRecord = Record(tPlayer);
     ScopedNpc tBoss(tPlayer, kKashya);
     REQUIRE(tBoss.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     // MonsterKilledCallback: state 4, the block's flags, the boss GUID; SetRewardForNearbyPlayers
     // credits a player in the boss's room or beside it (JustCompleted, RewardAwaits); the game's
@@ -107,7 +107,7 @@ TEST_CASE("d2game players: quests Burial Grounds reward, filters and journal res
 
     // SequenceFilter: state 0 and introduced -> state 1, true.
     pQuest->nStateFlag = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     CHECK(A1Q2::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 1);
 
@@ -205,7 +205,7 @@ TEST_CASE("d2game players: quests Sisters to the Slaughter level events and goss
     QuestScope tScope(tPlayer.pGame);
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_SistersToTheSlaughter);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // ChangedLevelCallback: Catacombs 2 (0x22) from state 1 with prev 0 -> state 3; prev set to 1
     // without a broadcast; the sync then records Step0x03.
     pQuest->nStateFlag = 1;

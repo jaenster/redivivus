@@ -92,7 +92,7 @@ BOOL __fastcall InfernoCastInfernoTick(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
       sSkillArg.nSkillLevel = nSkillLvl2;
       sSkillArg.nFlags = 0x8020;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nUnitX = nTargetX;
       sSkillArg.nUnitY = nTargetY;
       sSkillArg.nTotalFrames = nTotalFrames;

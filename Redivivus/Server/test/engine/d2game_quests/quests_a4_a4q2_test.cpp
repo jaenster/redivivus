@@ -193,7 +193,7 @@ TEST_CASE("quests: A4Q2 gossip follows the stage and the expansion follow-up ste
     REQUIRE(pTyrael != nullptr);
     REQUIRE(pCain != nullptr);
     ClearTerrorsEnd(pRecord);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     auto Says = [&](UNIT * pNpc) { return Gossip(A4Q2::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
 
     // gdwQ14QuestStateMessages {-1,0,1,-1,-1}: state 1 -> row 0 (0x2a9), state 2 -> row 1 (Tyrael
@@ -211,9 +211,9 @@ TEST_CASE("quests: A4Q2 gossip follows the stage and the expansion follow-up ste
     pQuest->nStateFlag = 4;
     CHECK(Says(pTyrael).empty());
     pQuest->nStateFlag = 1;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Says(pTyrael).empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // Expansion, Completed: without Step0x09 Tyrael row 4, Cain row 5; without Step0x08 Cain row 4,
     // Tyrael row 5. No dedupe in AddNewGossipText, so with neither bit Tyrael says 0x4e20 twice.
@@ -294,7 +294,7 @@ TEST_CASE("quests: A4Q2 entering the Chaos Sanctuary and leaving the fortress mo
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TerrorsEnd);
     D2BitBufferStrc * pRecord = tPlayer.Record();
     ClearTerrorsEnd(pRecord);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // From 103 at state 2: state 3, journal 1 (no broadcast), and the sync writes Step0x03 (journal 1).
     pQuest->nStateFlag = 2;
@@ -323,7 +323,7 @@ TEST_CASE("quests: A4Q2 entering the Chaos Sanctuary and leaving the fortress mo
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(Has(pRecord, QUEST_TerrorsEnd, QUESTSTATE_Step0x04));
     // Not introduced: 108 does nothing.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 1;
     A4Q2::ChangedLevelCallback(pQuest, &tChaos);
     CHECK(pQuest->nStateFlag == 1);
@@ -342,7 +342,7 @@ TEST_CASE("quests: A4Q2 entering the Chaos Sanctuary and leaving the fortress mo
     CHECK_FALSE(Has(pRecord, QUEST_TerrorsEnd, QUESTSTATE_Step0x02));
     // SequenceFilter: introduced at 0 -> 1; returns true always.
     pQuest->nStateFlag = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     CHECK(A4Q2::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 1);
     pQuest->nStateFlag = 3;
@@ -401,16 +401,16 @@ TEST_CASE("quests: A4Q2 the seals and three seal bosses start Diablo's spawn tim
     CHECK(pBlock->bWaitingForDiabloSpawn == 1);
     CHECK(pBlock->bDiabloSpawnStarted == 1);
     CHECK(pBlock->nDiabloKillTick == 0);
-    REQUIRE(pGame->pQuestControl->pTimer != nullptr);
-    CHECK(pGame->pQuestControl->pTimer->pfUpdate == A4Q2::QuitGameAfterDia);
-    CHECK(pGame->pQuestControl->pTimer->dwTimeout == 1);
+    REQUIRE(pGame->hsQuestList->pTimer != nullptr);
+    CHECK(pGame->hsQuestList->pTimer->pfUpdate == A4Q2::QuitGameAfterDia);
+    CHECK(pGame->hsQuestList->pTimer->dwTimeout == 1);
     CHECK(A4Q2::GetAllSealsActivated(pGame) == 1);
     // O39: a fourth kill makes the count 4, never 3 again.
     A4Q2::KillHandlerCallback(pQuest, &tKill);
     CHECK(pBlock->nSealBossKillCount == 4);
 
     // The same trigger from the last seal's operate (count already 3) and from the start point's init.
-    D2QuestTimerStrc * pTimer = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pTimer = pGame->hsQuestList->pTimer;
     pBlock->bAllSealsActivated = 0;
     pBlock->bDiabloSpawnStarted = 0;
     pBlock->nSealBossKillCount = 3;
@@ -420,8 +420,8 @@ TEST_CASE("quests: A4Q2 the seals and three seal bosses start Diablo's spawn tim
     A4Q2::OperateFuncDiabloSealActivateKillChaos(&tOp);
     CHECK(pBlock->bAllSealsActivated == 1);
     CHECK(pBlock->bDiabloSpawnStarted == 1);
-    CHECK(pGame->pQuestControl->pTimer != pTimer);
-    pTimer = pGame->pQuestControl->pTimer;
+    CHECK(pGame->hsQuestList->pTimer != pTimer);
+    pTimer = pGame->hsQuestList->pTimer;
 
     // InitFuncDiabloStartPoint: records the start point object; with all seals and 3 kills it starts
     // the spawn when it has not started; once Diablo spawned it does nothing.
@@ -434,12 +434,12 @@ TEST_CASE("quests: A4Q2 the seals and three seal bosses start Diablo's spawn tim
     CHECK(pBlock->bWaitingForSealSpawn == 1);
     CHECK(pBlock->nSealObjectGUID == (int)UnitGetId(pStart));
     CHECK(pBlock->bAllSealsActivated == 1);
-    CHECK(pGame->pQuestControl->pTimer != pTimer);
-    pTimer = pGame->pQuestControl->pTimer;
+    CHECK(pGame->hsQuestList->pTimer != pTimer);
+    pTimer = pGame->hsQuestList->pTimer;
     // Started already: no new timer.
     pBlock->bAllSealsActivated = 0;
     A4Q2::InitFuncDiabloStartPoint(&tInit);
-    CHECK(pGame->pQuestControl->pTimer == pTimer);
+    CHECK(pGame->hsQuestList->pTimer == pTimer);
     // A seal missing or a kill count other than 3: only the start point is recorded.
     pBlock->nSealBossKillCount = 2;
     pBlock->bAllSealsActivated = 0;
@@ -503,7 +503,7 @@ TEST_CASE("quests: A4Q2 Diablo's death credits the room, locks out others and ar
     REQUIRE(pDiablo != nullptr);
     CHECK((int)UnitGetClass(pDiablo) == kDiablo);
     CHECK(pBlock->bDiabloSpawned == 1);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     Set(pRecord, QUEST_TerrorsEnd, QUESTSTATE_Step0x04);
     tKiller.Drain();
     tAway.Drain();
@@ -521,8 +521,8 @@ TEST_CASE("quests: A4Q2 Diablo's death credits the room, locks out others and ar
     CHECK(pBlock->bSaveFileSent == 0);
     CHECK(pBlock->bDiabloSpawnStarted == 1);
     CHECK((DWORD)pBlock->nDiabloKillTick - dwBefore < 10000u);
-    REQUIRE(pGame->pQuestControl->pTimer != nullptr);
-    CHECK(pGame->pQuestControl->pTimer->pfUpdate == A4Q2::QuitGameAfterDia);
+    REQUIRE(pGame->hsQuestList->pTimer != nullptr);
+    CHECK(pGame->hsQuestList->pTimer->pfUpdate == A4Q2::QuitGameAfterDia);
     // Journal 0xd; the killer in Diablo's room completes it (SetTerrorsEndCompleted: JustCompleted +
     // Completed, steps cleared; expansion: no Step0x06/07); one completion counted; 0x5d alert 2.
     CHECK(pQuest->nStateFlagPrev == 0xd);
@@ -538,18 +538,18 @@ TEST_CASE("quests: A4Q2 Diablo's death credits the room, locks out others and ar
     CHECK(Contains(tAway.Drain(), {0x5d, 0x17, 0x00, 0x0c}));
 
     // Without a killer: no timer, and the room credit still runs.
-    D2QuestTimerStrc * pTimer = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pTimer = pGame->hsQuestList->pTimer;
     ClearTerrorsEnd(pRecord);
     pBlock->bDiabloSpawnStarted = 0;
     D2QuestArgStrc tNoKiller = MakeArg(pGame, 8, nullptr, pDiablo);
     A4Q2::KillHandlerCallback(pQuest, &tNoKiller);
-    CHECK(pGame->pQuestControl->pTimer == pTimer);
+    CHECK(pGame->hsQuestList->pTimer == pTimer);
     CHECK(Has(pRecord, QUEST_TerrorsEnd, QUESTSTATE_Completed));
     // Not introduced with a killer: the end timer only.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     ClearTerrorsEnd(pRecord);
     A4Q2::KillHandlerCallback(pQuest, &tKill);
-    CHECK(pGame->pQuestControl->pTimer != pTimer);
+    CHECK(pGame->hsQuestList->pTimer != pTimer);
     CHECK_FALSE(Has(pRecord, QUEST_TerrorsEnd, QUESTSTATE_Completed));
 }
 
