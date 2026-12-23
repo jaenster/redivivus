@@ -2543,7 +2543,13 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
       }
 
       // This is what pauses the game in single player: the (single player) server runs further down.
-      if ((UI::ui::GetFlag(UI_ESCMENU) || UI::ui::GetFlag(UI_CONFIG)) && pPlayer && UNIT::CUnit::GetCurrentRoom()) {
+#if !defined(_WIN32) && D2_BACKEND_POSIX
+      // A save asked for on the way to the background needs a frame of the server's.
+      const bool bSaveDue = Win32Posix_SaveRequested() != 0;
+#else
+      const bool bSaveDue = false;
+#endif
+      if (!bSaveDue && (UI::ui::GetFlag(UI_ESCMENU) || UI::ui::GetFlag(UI_CONFIG)) && pPlayer && UNIT::CUnit::GetCurrentRoom()) {
         gClientGameData.uGlobalElapsed = GetTickCount();
         gClientGameData.CurrentDrawFunction(0);
         D2Client::Sound::SoundHdr::DrawAfterDraw();
