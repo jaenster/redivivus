@@ -155,7 +155,6 @@ namespace D2Common::DATATBLS::OverlayTbls {
 extern uint32_t gaOverlayVariantCodes[43];
 } // namespace D2Common::DATATBLS::OverlayTbls
 namespace D2Common::DATATBLS::TokTbls {
-extern unsigned int nTxtMonModeSize;
 } // namespace D2Common::DATATBLS::TokTbls
 namespace D2Common::Drlg {
 extern uint8_t gaWallNeighborOrientTable[256];

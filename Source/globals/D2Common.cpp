@@ -4090,7 +4090,6 @@ namespace D2Common::DATATBLS::TokTbls {
 // Initialized scalars
 // =============================================================================
 
-unsigned int nTxtMonModeSize = {}; D2_GLOBAL_GUARD(nTxtMonModeSize, "D2Common::DATATBLS::TokTbls::nTxtMonModeSize");
 
 } // namespace D2Common::DATATBLS::TokTbls
 
