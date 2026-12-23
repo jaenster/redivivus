@@ -36,7 +36,7 @@ class SFileList : public TSExplicitList<T, 0> {};
 // 1.14d mac: 003f0500
 static TSExplicitList<ARCHIVEREC, 0> s_tArchiveList;
 // 1.14d mac: 003f050c
-static TSExplicitList<D2StormAsyncOpStrc, 0> s_tRequestQueue;
+static TSExplicitList<REQUEST, 0> s_tRequestQueue;
 // 1.14d mac: 003f0518
 static SFileCritSect s_tLock;
 // 1.14d mac: 003f0544
@@ -45,7 +45,7 @@ static TSExplicitList<FILEREC, 0> s_tFileList;
 // The completion events of cancelled requests, for the I/O thread to signal.
 static TSExplicitList<SFileEventNode, 0> s_tCompletionList;
 // 1.14d mac: 003f055c
-static TSExplicitList<D2StormAudioStreamRec, 0> s_tStreamList;
+static TSExplicitList<AUDIOSTREAM, 0> s_tStreamList;
 // 1.14d mac: 003f0568
 static SFileCritSect s_tQueueLock;
 
@@ -62,7 +62,7 @@ static uint8_t s_bCdThreadDraining;
 // 1.14d mac: 003f05b4
 static HANDLE s_hCdThread;
 // 1.14d mac: 003f05b8
-static D2StormAsyncOpStrc* s_pCurrentRequest;
+static REQUEST* s_pCurrentRequest;
 // 1.14d mac: 003f05bc
 static uint8_t s_bCdThreadExit;
 // 1.14d mac: 003f05c0
@@ -112,7 +112,7 @@ uint8_t gaSFileSignatureRsaExponent[4] = {0x01, 0x00, 0x01, 0x00};
 #define SFILE_LOCK() pthread_mutex_lock(&s_tLock.m_tMutex)
 #define SFILE_UNLOCK() pthread_mutex_unlock(&s_tLock.m_tMutex)
 
-static int32_t GetStreamPosition(D2StormAudioStreamRec* pStream);
+static int32_t GetStreamPosition(AUDIOSTREAM* pStream);
 int OpenArchive(ARCHIVEREC* pArchive, uint32_t nFlags, int32_t bAllowEmpty,
                         ARCHIVEREC** ppArchiveOut);
 static void CreateCdThread(void);
@@ -189,7 +189,7 @@ static int SFILE_CancelAsyncRequest(HANDLE hBuffer, IDirectSoundBuffer* pStream)
     if (pStream != NULL || hBuffer != 0) {
         SFILE_LOCK();
         nCancelled = 0;
-        D2StormAsyncOpStrc* pRequest = s_tRequestQueue.Head();
+        REQUEST* pRequest = s_tRequestQueue.Head();
         while (pRequest != NULL) {
             if ((hBuffer == 0 || pRequest->pReadBufferBase != (void*)hBuffer) &&
                 (pStream == NULL || pRequest->pStream != pStream)) {
@@ -239,10 +239,10 @@ int Storm::Source::SFile::SFileCloseFile(FILEREC* pFile) {
 // 1.14d mac: 000128ed
 BOOL Storm::Source::SFile::SFileDdaEnd(FILEREC* pFile) {
     SFILE_LOCK();
-    D2StormAudioStreamRec* pStream = s_tStreamList.Head();
+    AUDIOSTREAM* pStream = s_tStreamList.Head();
     while (pStream != NULL) {
         FILEREC* pStreamFile = pStream->pMpqFile;
-        D2StormAudioStreamRec* pNextStream = s_tStreamList.Next(pStream);
+        AUDIOSTREAM* pNextStream = s_tStreamList.Next(pStream);
         if (pStreamFile == pFile) {
             if (s_pCurrentRequest != NULL && s_pCurrentRequest->pStream != NULL &&
                 s_pCurrentRequest->pStream == pStream->pStream) {
@@ -352,9 +352,9 @@ BOOL Storm::Source::SFile::SFileDdaDestroy(void) {
         }
     }
     SFILE_LOCK();
-    D2StormAudioStreamRec* pStream = s_tStreamList.Head();
+    AUDIOSTREAM* pStream = s_tStreamList.Head();
     while (pStream != NULL) {
-        D2StormAudioStreamRec* pNextStream = s_tStreamList.Next(pStream);
+        AUDIOSTREAM* pNextStream = s_tStreamList.Next(pStream);
         s_tStreamList.UnlinkNode(pStream);
         if (--pStream->nRefCount == 0) {
             delete pStream;
@@ -373,7 +373,7 @@ BOOL Storm::Source::SFile::SFileDdaGetPos(FILEREC* pFile, uint32_t* pdwCurrentPo
     BOOL nResult = 0;
     uint32_t nSize;
     uint32_t nPosition;
-    D2StormAudioStreamRec* pStream = s_tStreamList.Head();
+    AUDIOSTREAM* pStream = s_tStreamList.Head();
     while (true) {
         if (pStream == NULL) {
             SErrSetLastError(0x85100072);
@@ -410,7 +410,7 @@ BOOL Storm::Source::SFile::SFileDdaGetPos(FILEREC* pFile, uint32_t* pdwCurrentPo
 }
 
 // 1.14d mac: 000133a1
-static int32_t GetStreamPosition(D2StormAudioStreamRec* pStream) {
+static int32_t GetStreamPosition(AUDIOSTREAM* pStream) {
     DWORD dwPlayCursor = 0;
     DWORD dwWriteCursor = 0;
     int nResult = pStream->pStream->GetCurrentPosition(&dwPlayCursor, &dwWriteCursor);
@@ -457,16 +457,16 @@ int SFileDestroy(void) {
             s_hCdThread = 0;
         }
     }
-    D2StormAsyncOpStrc* pCurrent = s_pCurrentRequest;
+    REQUEST* pCurrent = s_pCurrentRequest;
     if (pCurrent != NULL) {
         delete pCurrent;
         s_pCurrentRequest = NULL;
     }
-    D2StormAsyncOpStrc* pRequest;
+    REQUEST* pRequest;
     while ((pRequest = s_tRequestQueue.Head()) != NULL) {
         delete pRequest;
     }
-    D2StormAudioStreamRec* pStream = s_tStreamList.Head();
+    AUDIOSTREAM* pStream = s_tStreamList.Head();
     while (pStream != NULL) {
         SErrReportResourceLeak("AUDIOSTREAM");
         delete pStream;
@@ -1399,9 +1399,9 @@ struct SFileOverlapped {
     HANDLE hEvent;     // 0x10
 };
 
-static D2StormAsyncOpStrc* IssueRequest(FILEREC* pFile, uint32_t nFileOffset, void* pChunkWritePtr,
+static REQUEST* IssueRequest(FILEREC* pFile, uint32_t nFileOffset, void* pChunkWritePtr,
                                               void* pReadBufferBase, IDirectSoundBuffer* pStream,
-                                              uint32_t nStreamPos, D2StormAudioStreamRec* pParentStream,
+                                              uint32_t nStreamPos, AUDIOSTREAM* pParentStream,
                                               uint32_t nBytesToRead, int32_t nTimeoutMs, int32_t nPriority,
                                               HANDLE hCompletionEvent, BOOL bAutoFree, BOOL bQueueImmediately,
                                               void* pCompletion);
@@ -1508,7 +1508,7 @@ int Storm::Source::SFile::SFileReadFileEx2(FILEREC* hFile, void* pBuffer, uint32
         CreateCdThread();
         HANDLE hEvent = pOverlapped != NULL ? pOverlapped->hEvent : CreateEventA(0, 1, 0, NULL);
         uint32_t nRequests = ((nReadLen - 1) + nChunkSize) / nChunkSize;
-        D2StormAsyncOpStrc* pRequest = NULL;
+        REQUEST* pRequest = NULL;
         uint32_t nQueued = 0;
         if (nRequests != 0) {
             int32_t nReqPriority = pOverlapped != NULL ? nPriority : 1;
@@ -1576,10 +1576,10 @@ void SFilePrioritizeRequest(void* pReadBufferBase, int nPriority) {
         return;
     }
     SFILE_LOCK();
-    D2StormAsyncOpStrc* pRequest = s_tRequestQueue.Head();
-    D2StormAsyncOpStrc* pPrevRequest = NULL;
+    REQUEST* pRequest = s_tRequestQueue.Head();
+    REQUEST* pPrevRequest = NULL;
     while (pRequest != NULL) {
-        D2StormAsyncOpStrc* pMatched = pPrevRequest;
+        REQUEST* pMatched = pPrevRequest;
         if (pRequest->pReadBufferBase == pReadBufferBase) {
             int nOldPriority = pRequest->nPriority;
             pRequest->nPriority = nPriority;
@@ -1612,13 +1612,13 @@ void SFilePrioritizeRequest(void* pReadBufferBase, int nPriority) {
 
 // 1.14d mac: 0001505d
 // Queues a read for the I/O thread.
-static D2StormAsyncOpStrc* IssueRequest(FILEREC* pFile, uint32_t nFileOffset, void* pChunkWritePtr,
+static REQUEST* IssueRequest(FILEREC* pFile, uint32_t nFileOffset, void* pChunkWritePtr,
                                               void* pReadBufferBase, IDirectSoundBuffer* pStream,
-                                              uint32_t nStreamPos, D2StormAudioStreamRec* pParentStream,
+                                              uint32_t nStreamPos, AUDIOSTREAM* pParentStream,
                                               uint32_t nBytesToRead, int32_t nTimeoutMs, int32_t nPriority,
                                               HANDLE hCompletionEvent, BOOL bAutoFree, BOOL bQueueImmediately,
                                               void* pCompletion) {
-    D2StormAsyncOpStrc* pRequest;
+    REQUEST* pRequest;
     if (pChunkWritePtr == NULL && pStream == NULL) {
         SErrSetLastError(0x57);
         pRequest = NULL;
@@ -1754,8 +1754,8 @@ static uint32_t InternalReadUnaligned(uint32_t nUnused, uint32_t nOffset, FILERE
     return nResult;
 }
 
-// 1.14d mac: 00017484 D2StormAudioStreamRec::~D2StormAudioStreamRec[D2]
-D2StormAudioStreamRec::~D2StormAudioStreamRec() {
+// 1.14d mac: 00017484 AUDIOSTREAM::~AUDIOSTREAM[D2]
+AUDIOSTREAM::~AUDIOSTREAM() {
     if (pMpqFile != NULL) {
         if (--pMpqFile->nRefCount == 0) {
             delete pMpqFile;
@@ -1767,8 +1767,8 @@ D2StormAudioStreamRec::~D2StormAudioStreamRec() {
     m_link.Unlink();
 }
 
-// 1.14d mac: 000174ec D2StormAsyncOpStrc::~D2StormAsyncOpStrc[D2]
-D2StormAsyncOpStrc::~D2StormAsyncOpStrc() {
+// 1.14d mac: 000174ec REQUEST::~REQUEST[D2]
+REQUEST::~REQUEST() {
     if (pFile != NULL) {
         if (--pFile->nRefCount == 0) {
             delete pFile;
@@ -1889,7 +1889,7 @@ BOOL Storm::Source::SFile::SFileDdaBeginEx(FILEREC* hFile, uint32_t dwBufferByte
                         pBuffer->SetPan(lPan);
                     }
                     SFILE_LOCK();
-                    D2StormAudioStreamRec* pStream = s_tStreamList.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
+                    AUDIOSTREAM* pStream = s_tStreamList.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
                     pStream->pMpqFile = hFile;
                     pStream->nBufferSize = nBufferSize;
                     pStream->dwAvgBytesPerSec = tFormat.nAvgBytesPerSec;
@@ -2153,7 +2153,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
             pSignal = s_tCompletionList.DeleteNode(pSignal);
         }
         if (s_bCdThreadDraining == 0) {
-            D2StormAudioStreamRec* pStream = s_tStreamList.Head();
+            AUDIOSTREAM* pStream = s_tStreamList.Head();
             while (pStream != NULL) {
                 int nType = pStream->nStreamType;
                 if (nType == 3) {
@@ -2297,8 +2297,8 @@ static DWORD CdThreadProc(LPVOID pParam) {
 
         // Pick the next request.
         int nNow2 = GetTickCount();
-        D2StormAsyncOpStrc* pRequest = s_tRequestQueue.Head();
-        D2StormAsyncOpStrc* pBest = NULL;
+        REQUEST* pRequest = s_tRequestQueue.Head();
+        REQUEST* pBest = NULL;
         if (pRequest != NULL) {
             uint32_t nBestSeek = 0xffffffff;
             int nBest = 0x7fffffff;
@@ -2306,9 +2306,9 @@ static DWORD CdThreadProc(LPVOID pParam) {
             bool bPriority = false;
             bool bStream = false;
             do {
-                TSLink<D2StormAsyncOpStrc>* pPrevLink = pRequest->m_link.m_prevlink;
-                D2StormAsyncOpStrc* pPrev =
-                    pPrevLink == &s_tRequestQueue.m_terminator ? NULL : (D2StormAsyncOpStrc*)pPrevLink;
+                TSLink<REQUEST>* pPrevLink = pRequest->m_link.m_prevlink;
+                REQUEST* pPrev =
+                    pPrevLink == &s_tRequestQueue.m_terminator ? NULL : (REQUEST*)pPrevLink;
                 if (pRequest->pReadBufferBase == NULL || pPrev == NULL ||
                     pRequest->pReadBufferBase != pPrev->pReadBufferBase) {
                     int nDue = pRequest->dwDueTick - nNow2;
@@ -2381,7 +2381,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                 SFILE_UNLOCK();
 
                 // Perform it.
-                D2StormAsyncOpStrc* pCurrent = s_pCurrentRequest;
+                REQUEST* pCurrent = s_pCurrentRequest;
                 void** ppDest = &pCurrent->pChunkWritePtr;
                 if (pCurrent->pStream != NULL) {
                     ppDest = &s_pWaveBuffer;
@@ -2435,7 +2435,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                                        nLockedSize - nCopy);
                             }
                             pCurrent->pStream->Unlock();
-                            D2StormAudioStreamRec* pParent = pCurrent->pParentStream;
+                            AUDIOSTREAM* pParent = pCurrent->pParentStream;
                             uint32_t nBytePos = (pCurrent->nFilePos - pParent->nDataChunkOffset) + nLockedSize;
                             pParent->nBytePos = nBytePos;
                             uint32_t nDataSize = pParent->nDataChunkSize;
@@ -2474,7 +2474,7 @@ static DWORD CdThreadProc(LPVOID pParam) {
                 }
                 HANDLE hEvent = s_pCurrentRequest->hCompletionEvent;
                 SFILE_LOCK();
-                D2StormAsyncOpStrc* pDone = s_pCurrentRequest;
+                REQUEST* pDone = s_pCurrentRequest;
                 if (pDone->bAutoFree != 0 && pDone != NULL) {
                     delete pDone;
                 }
@@ -2516,13 +2516,13 @@ template ARCHIVEREC* TSExplicitList<ARCHIVEREC,0>::NewNode(uint32_t, uint32_t, u
 template ARCHIVEREC* TSExplicitList<ARCHIVEREC,0>::DeleteNode(ARCHIVEREC*);
 template TSExplicitList<ARCHIVEREC,0>::~TSExplicitList();
 
-template void TSLink<D2StormAsyncOpStrc>::Unlink();
-template TSLink<D2StormAsyncOpStrc>* TSLink<D2StormAsyncOpStrc>::NextLink(int);
-template void TSExplicitList<D2StormAsyncOpStrc,0>::UnlinkAll();
-template void TSExplicitList<D2StormAsyncOpStrc,0>::LinkNode(D2StormAsyncOpStrc*, uint32_t, D2StormAsyncOpStrc*);
-template D2StormAsyncOpStrc* TSExplicitList<D2StormAsyncOpStrc,0>::NewNode(uint32_t, uint32_t, uint32_t);
-template D2StormAsyncOpStrc* TSExplicitList<D2StormAsyncOpStrc,0>::DeleteNode(D2StormAsyncOpStrc*);
-template TSExplicitList<D2StormAsyncOpStrc,0>::~TSExplicitList();
+template void TSLink<REQUEST>::Unlink();
+template TSLink<REQUEST>* TSLink<REQUEST>::NextLink(int);
+template void TSExplicitList<REQUEST,0>::UnlinkAll();
+template void TSExplicitList<REQUEST,0>::LinkNode(REQUEST*, uint32_t, REQUEST*);
+template REQUEST* TSExplicitList<REQUEST,0>::NewNode(uint32_t, uint32_t, uint32_t);
+template REQUEST* TSExplicitList<REQUEST,0>::DeleteNode(REQUEST*);
+template TSExplicitList<REQUEST,0>::~TSExplicitList();
 
 template void TSLink<FILEREC>::Unlink();
 template TSLink<FILEREC>* TSLink<FILEREC>::NextLink(int);
@@ -2540,26 +2540,26 @@ template SFileEventNode* TSExplicitList<SFileEventNode,0>::NewNode(uint32_t, uin
 template SFileEventNode* TSExplicitList<SFileEventNode,0>::DeleteNode(SFileEventNode*);
 template TSExplicitList<SFileEventNode,0>::~TSExplicitList();
 
-template void TSLink<D2StormAudioStreamRec>::Unlink();
-template TSLink<D2StormAudioStreamRec>* TSLink<D2StormAudioStreamRec>::NextLink(int);
-template void TSExplicitList<D2StormAudioStreamRec,0>::UnlinkAll();
-template void TSExplicitList<D2StormAudioStreamRec,0>::LinkNode(D2StormAudioStreamRec*, uint32_t, D2StormAudioStreamRec*);
-template D2StormAudioStreamRec* TSExplicitList<D2StormAudioStreamRec,0>::NewNode(uint32_t, uint32_t, uint32_t);
-template D2StormAudioStreamRec* TSExplicitList<D2StormAudioStreamRec,0>::DeleteNode(D2StormAudioStreamRec*);
-template TSExplicitList<D2StormAudioStreamRec,0>::~TSExplicitList();
+template void TSLink<AUDIOSTREAM>::Unlink();
+template TSLink<AUDIOSTREAM>* TSLink<AUDIOSTREAM>::NextLink(int);
+template void TSExplicitList<AUDIOSTREAM,0>::UnlinkAll();
+template void TSExplicitList<AUDIOSTREAM,0>::LinkNode(AUDIOSTREAM*, uint32_t, AUDIOSTREAM*);
+template AUDIOSTREAM* TSExplicitList<AUDIOSTREAM,0>::NewNode(uint32_t, uint32_t, uint32_t);
+template AUDIOSTREAM* TSExplicitList<AUDIOSTREAM,0>::DeleteNode(AUDIOSTREAM*);
+template TSExplicitList<AUDIOSTREAM,0>::~TSExplicitList();
 
 // 1.14d mac: 00016a2e TSExplicitList<ARCHIVEREC,0>::~TSExplicitList[D2]
 // 1.14d mac: 000170de TSExplicitList<ARCHIVEREC,0>::UnlinkAll
 // 1.14d mac: 00016d72 TSLink<ARCHIVEREC>::Unlink
 // 1.14d mac: 00016db2 TSLink<ARCHIVEREC>::NextLink
 // 1.14d mac: 00016b6a TSExplicitList<ARCHIVEREC,0>::LinkNode
-// 1.14d mac: 00016a50 TSExplicitList<D2StormAsyncOpStrc,0>::~TSExplicitList[D2]
-// 1.14d mac: 00017020 TSExplicitList<D2StormAsyncOpStrc,0>::UnlinkAll
-// 1.14d mac: 00017068 TSLink<D2StormAsyncOpStrc>::Unlink
-// 1.14d mac: 000170a8 TSLink<D2StormAsyncOpStrc>::NextLink
-// 1.14d mac: 0001719c TSExplicitList<D2StormAsyncOpStrc,0>::LinkNode
-// 1.14d mac: 00017126 TSExplicitList<D2StormAsyncOpStrc,0>::NewNode
-// 1.14d mac: 00017210 TSExplicitList<D2StormAsyncOpStrc,0>::DeleteNode
+// 1.14d mac: 00016a50 TSExplicitList<REQUEST,0>::~TSExplicitList[D2]
+// 1.14d mac: 00017020 TSExplicitList<REQUEST,0>::UnlinkAll
+// 1.14d mac: 00017068 TSLink<REQUEST>::Unlink
+// 1.14d mac: 000170a8 TSLink<REQUEST>::NextLink
+// 1.14d mac: 0001719c TSExplicitList<REQUEST,0>::LinkNode
+// 1.14d mac: 00017126 TSExplicitList<REQUEST,0>::NewNode
+// 1.14d mac: 00017210 TSExplicitList<REQUEST,0>::DeleteNode
 // 1.14d mac: 00016a8e TSExplicitList<FILEREC,0>::~TSExplicitList[D2]
 // 1.14d mac: 00016fd8 TSExplicitList<FILEREC,0>::UnlinkAll
 // 1.14d mac: 00016cfc TSLink<FILEREC>::Unlink
@@ -2573,12 +2573,12 @@ template TSExplicitList<D2StormAudioStreamRec,0>::~TSExplicitList();
 // 1.14d mac: 0001762c TSExplicitList<SFileEventNode,0>::LinkNode
 // 1.14d mac: 000175b6 TSExplicitList<SFileEventNode,0>::NewNode
 // 1.14d mac: 00017546 TSExplicitList<SFileEventNode,0>::DeleteNode
-// 1.14d mac: 00016ad2 TSExplicitList<D2StormAudioStreamRec,0>::~TSExplicitList[D2]
-// 1.14d mac: 00016ed2 TSExplicitList<D2StormAudioStreamRec,0>::UnlinkAll
-// 1.14d mac: 00016de8 TSLink<D2StormAudioStreamRec>::Unlink
-// 1.14d mac: 00016e28 TSLink<D2StormAudioStreamRec>::NextLink
-// 1.14d mac: 00016e5e TSExplicitList<D2StormAudioStreamRec,0>::LinkNode
-// 1.14d mac: 00016af4 TSExplicitList<D2StormAudioStreamRec,0>::NewNode
+// 1.14d mac: 00016ad2 TSExplicitList<AUDIOSTREAM,0>::~TSExplicitList[D2]
+// 1.14d mac: 00016ed2 TSExplicitList<AUDIOSTREAM,0>::UnlinkAll
+// 1.14d mac: 00016de8 TSLink<AUDIOSTREAM>::Unlink
+// 1.14d mac: 00016e28 TSLink<AUDIOSTREAM>::NextLink
+// 1.14d mac: 00016e5e TSExplicitList<AUDIOSTREAM,0>::LinkNode
+// 1.14d mac: 00016af4 TSExplicitList<AUDIOSTREAM,0>::NewNode
 // 1.14d mac: 00017700 _GLOBAL__I_a
 
 #endif  // D2_OS_MAC

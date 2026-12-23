@@ -18,7 +18,7 @@
 struct ARCHIVEREC;
 struct FILEREC;
 struct D2StormAsyncCompletionStrc;
-struct D2StormAsyncOpStrc;
+struct REQUEST;
 struct EHExceptionRecord;
 struct EHRegistrationNode;
 struct IDirectSound;
@@ -179,33 +179,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MPQBlockEntryStrc {
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2MPQBlockEntryStrc
-#ifndef D2_DEFINED_D2StormAudioStreamRec
-#define D2_DEFINED_D2StormAudioStreamRec
-struct D2StormAudioStreamRec {
-    /* 0x00 */ struct D2StormAudioStreamRec * pPrevLink;
-    /* 0x04 */ struct D2StormAudioStreamRec * pNext;
-    /* 0x08 */ struct FILEREC * pMpqFile; // source MPQ file record (compared as HSFILE)
-    /* 0x0C */ uint32_t nWritePos; // write cursor into the circular DirectSound buffer; passed to IDirectSoundBuffer::Lock, advanced by bytes written and wrapped by nBufferSize
-    /* 0x10 */ uint32_t dwAvgBytesPerSec; // WAVEFORMATEX.nAvgBytesPerSec parsed from the 'fmt ' chunk in SFileDdaBeginEx
-    /* 0x14 */ uint32_t nNoCleanupFlag; // nFlags>>0x12 & 1
-    /* 0x18 */ int nStreamType;
-    /* 0x1C */ uint32_t nBytesPastEnd;
-    /* 0x20 */ uint32_t nDataChunkOffset;
-    /* 0x24 */ uint32_t nDataChunkSize;
-    /* 0x28 */ uint32_t nInitialPos;
-    /* 0x2C */ uint32_t nCurrentPos;
-    /* 0x30 */ uint32_t nBytePos;
-    /* 0x34 */ int lVolume; // DSB SetVolume/GetVolume (vtbl slots 15/6); 0x7fffffff = leave unchanged
-    /* 0x38 */ int lPan; // DSB SetPan/GetPan (vtbl slots 16/7); 0x7fffffff = leave unchanged
-    /* 0x3C */ struct IDirectSoundBuffer * pStream; // IDirectSoundBuffer created by IDirectSound::CreateSoundBuffer (vtbl+0x0c)
-    /* 0x40 */ uint32_t nBufferSize;
-    /* 0x44 */ uint32_t bAllocatedStream;
-    /* 0x48 */ uint8_t bIs16Bit;
-    /* 0x49 */ uint8_t field_0x49[3];
-    /* 0x4C */ uint32_t nRefCount; // SFileDdaBeginEx sets 1; ADD [rec+0x4c],-1 / JNZ before every destroy
-};
-
-#endif // D2_DEFINED_D2StormAudioStreamRec
+#include "Source/Storm/AUDIOSTREAM.h"
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 struct D2StormCryptApiStrc {
     /* 0x00 */ pfnCryptAcquireContextA pfnAcquireContext;
@@ -658,26 +632,26 @@ struct FILEREC * * __thiscall AllocFileRecord4(int * * ppArchive, int32_t nInser
 // Name from the PowerPC 1.13c Storm traceback table (AUDIOSTREAM::~AUDIOSTREAM @1001d280).
 // Scalar deleting destructor of the audio-stream record: SFILE_DestroyAudioStream, then frees it when bit0 of the flag is set; returns the record.
 // Provenance: CALL 004199a0, TEST [EBP+8],1, RET 4.
-struct D2StormAudioStreamRec * __thiscall DeleteAudioStream(struct D2StormAudioStreamRec * pAudioStream, uint8_t bDelete);
+struct AUDIOSTREAM * __thiscall DeleteAudioStream(struct AUDIOSTREAM * pAudioStream, uint8_t bDelete);
 // Stream-list delete-node: destroys and frees pNode, returns the next node (NULL at the list end).
 // Provenance: next = [node+4] (<=0 -> NULL), CALL 004199a0, SMemFree(node), RET 4.
-struct D2StormAudioStreamRec * __thiscall AudioStreamListDeleteNode(struct StormLinkedListStrc * pList, struct D2StormAudioStreamRec * pNode);
+struct AUDIOSTREAM * __thiscall AudioStreamListDeleteNode(struct StormLinkedListStrc * pList, struct AUDIOSTREAM * pNode);
 // CD-thread pass that issues refill requests for playing audio streams from their buffer position.
 // Name from the PowerPC 1.13c Storm traceback table (static CheckAudioStreams @1001fdd0).
 void __stdcall CheckAudioStreams();
-// Takes a D2StormAsyncOpStrc: drops the request's references to its file record (+0xc) and parent audio stream (+0x30), freeing either at zero, then unlinks the request from its list. Provenance: 1.14d asm 0041a04a/0041a077.
-// Deleting destructor of an async request (D2StormAsyncOpStrc): ~REQUEST, then SMemFree when bit 0 of byFlags is set. Provenance: 1.14d asm 0041a0e0; the record is allocated with the REQUEST tag.
-struct D2StormAsyncOpStrc * __thiscall DeleteAsyncRequest(struct D2StormAsyncOpStrc * pAsyncOp, uint8_t byFlags);
+// Takes a REQUEST: drops the request's references to its file record (+0xc) and parent audio stream (+0x30), freeing either at zero, then unlinks the request from its list. Provenance: 1.14d asm 0041a04a/0041a077.
+// Deleting destructor of an async request (REQUEST): ~REQUEST, then SMemFree when bit 0 of byFlags is set. Provenance: 1.14d asm 0041a0e0; the record is allocated with the REQUEST tag.
+struct REQUEST * __thiscall DeleteAsyncRequest(struct REQUEST * pAsyncOp, uint8_t byFlags);
 // Destroys SFile subsystem. Shuts down async I/O (sets gbAsyncIOWorkerShutdown, signals ghAsyncIOEvent, waits 1s for worker thread), frees gpCurrentAsyncIORequest and all linked lists (gSFileAsyncReqQueue.pNext, gSFileStreamRecordList.pNext pending requests, gSFileOpenFileList.pNext file records, g_pMpqArchiveListHead archives), and deallocates global buffers (g_pStormMpqCryptTable, gpSFileExplodeWorkBuffer, ghAsyncIOCompletionPort). Logs memory leaks via SSYSTEM_DebugMemoryHandleError.
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileDestroy (SFILE.CPP)
 int __stdcall SFileDestroy();
 // Releases and frees one async request (REQUEST tag) and returns the next link of the list it was on (0 at the end). Provenance: 1.14d asm 0041a2c0.
-struct D2StormAsyncOpStrc * __thiscall DeleteAsyncRequestGetNext(struct StormLinkedListStrc * pListContext, struct D2StormAsyncOpStrc * pAsyncOp);
+struct REQUEST * __thiscall DeleteAsyncRequestGetNext(struct StormLinkedListStrc * pListContext, struct REQUEST * pAsyncOp);
 // Cancels a pending async file request. The PPC second parameter is IDirectSoundBuffer*; the Windows typing is unchanged.
 // Name from the PowerPC 1.13c Storm traceback table (static CancelRequest @10020440).
 int __stdcall CancelRequest(void * hFileHandle, struct FILEREC * pMPQFile);
-void __stdcall CheckRequests(struct ARCHIVEREC * nFileHandle, uint32_t nCurrentFilePos, struct D2StormAsyncOpStrc * * ppReadyRequest, struct D2StormAsyncOpStrc * * ppTimeoutRequest, int32_t * ppMinTimeout);
+void __stdcall CheckRequests(struct ARCHIVEREC * nFileHandle, uint32_t nCurrentFilePos, struct REQUEST * * ppReadyRequest, struct REQUEST * * ppTimeoutRequest, int32_t * ppMinTimeout);
 // Async I/O worker thread (lpStartAddress for CreateThread). Main loop: process cancelled requests, select next request (priority vs normal queue), read file via SFILE_ReadFileBytes/SyncReadFile, invoke completion callbacks, signal hCompletionEvent, and free request when done. Throttles based on gnSFileDataChunkSize/gnSFileAsyncBudgetBytesPerSec. Exits when gbAsyncIOWorkerShutdown shutdown flag is set. Updates gpCurrentAsyncIORequest during execution.
 // @blizzard CdThreadProc (SFILE.CPP)
 DWORD __stdcall CdThreadProc(void * lpThreadParam);

@@ -17,11 +17,10 @@
 // Names the original used for which the tree has no type yet are declared at the end, as incomplete
 // types only: the evidence gives their names (and some sizes), never their fields.
 //
-// ROOM, TCOFHEADER, ARCHIVEREC and FILEREC carry the original's name themselves and need no alias.
+// ROOM, TCOFHEADER, ARCHIVEREC, FILEREC, REQUEST and AUDIOSTREAM carry the original's name themselves and need no alias.
 //
-// Left out on purpose: names that already denote a different declaration in the tree. HANDLER,
-// REQUEST and AUDIOSTREAM are tags of their own there (Storm's TSList and TSLinkedNode instances),
-// though the evidence proves the last two to be D2StormAsyncOpStrc and D2StormAudioStreamRec; WNDREC, BREAKCMD,
+// Left out on purpose: names that already denote a different declaration in the tree. HANDLER is a tag of
+// its own there (a Storm TSList instance); WNDREC, BREAKCMD,
 // EVENTREC and TALLOCREC are declared already. Also left out: names whose mapping is a guess, the
 // D2R-only spelling TSGAMEDATA, and the original's enum names that have no counterpart (an enum
 // cannot be declared without its values in C++03).

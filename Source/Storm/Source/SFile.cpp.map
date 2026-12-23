@@ -558,7 +558,7 @@
         "GetStreamPosition"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "int32_t",
         "uint32_t"
       ],
@@ -586,8 +586,8 @@
         "SMemFill"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc",
-        "D2StormAudioStreamRec",
+        "REQUEST",
+        "AUDIOSTREAM",
         "uint32_t",
         "void *"
       ],
@@ -3301,7 +3301,7 @@
       ],
       "usedTypes": [
         "FILEREC",
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "int32_t"
       ],
       "dh": "0b6f88d4",
@@ -3337,7 +3337,7 @@
       ],
       "usedTypes": [
         "FILEREC",
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "int32_t"
       ],
       "dh": "9c691bc6",
@@ -5127,8 +5127,8 @@
       "usedTypes": [
         "FILEREC",
         "D2StormAsyncCompletionStrc",
-        "D2StormAsyncOpStrc",
-        "D2StormAudioStreamRec",
+        "REQUEST",
+        "AUDIOSTREAM",
         "IDirectSoundBuffer",
         "int32_t",
         "uint32_t"
@@ -5270,8 +5270,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
-        "D2StormAudioStreamRec *",
+        "AUDIOSTREAM",
+        "AUDIOSTREAM *",
         "pfnEHHandlerRoutine",
         "uint32_t"
       ],
@@ -5299,7 +5299,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "uint8_t"
       ],
       "dh": "a41ab815",
@@ -5360,7 +5360,7 @@
         "AUDIOSTREAM_Destructor"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "StormLinkedListStrc"
       ],
       "dh": "7f8b17b9",
@@ -5391,7 +5391,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "uint32_t"
       ],
       "dh": "4dfea73c",
@@ -5420,7 +5420,7 @@
       ],
       "usedTypes": [
         "FILEREC",
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "SFILE_CheckAudioStreams_Slotmc",
         "int32_t",
         "uint32_t"
@@ -5443,8 +5443,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
-        "D2StormAudioStreamRec *",
+        "AUDIOSTREAM",
+        "AUDIOSTREAM *",
         "uint32_t"
       ],
       "dh": "c88c9601"
@@ -5466,7 +5466,7 @@
         "AUDIOSTREAM_Destructor"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc",
+        "REQUEST",
         "StormLinkStrc",
         "StormLinkStrc *",
         "pfnEHHandlerRoutine",
@@ -5496,7 +5496,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc",
+        "REQUEST",
         "uint8_t"
       ],
       "dh": "cf47a50d",
@@ -5534,7 +5534,7 @@
         "FreeArchiveRecord"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc",
+        "REQUEST",
         "intptr_t"
       ],
       "dh": "d2e77103"
@@ -5555,7 +5555,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc",
+        "REQUEST",
         "StormLinkedListStrc"
       ],
       "dh": "ff3a92f1",
@@ -5588,7 +5588,7 @@
       ],
       "usedTypes": [
         "FILEREC",
-        "D2StormAsyncOpStrc",
+        "REQUEST",
         "StormEventRecStrc",
         "StormLinkStrc",
         "StormLinkStrc *",
@@ -5622,8 +5622,8 @@
       ],
       "usedTypes": [
         "ARCHIVEREC",
-        "D2StormAsyncOpStrc",
-        "D2StormAsyncOpStrc *",
+        "REQUEST",
+        "REQUEST *",
         "int32_t",
         "uint32_t"
       ],
@@ -5678,7 +5678,7 @@
       ],
       "usedTypes": [
         "ARCHIVEREC",
-        "D2StormAsyncOpStrc",
+        "REQUEST",
         "StormEventRecStrc",
         "StormLinkStrc",
         "StormLinkStrc *",
@@ -5749,7 +5749,7 @@
         "SetRequestUrgentByBuffer"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc"
+        "REQUEST"
       ],
       "dh": "6e65eac7",
       "paramStorage": [
@@ -5828,8 +5828,8 @@
       ],
       "usedTypes": [
         "FILEREC",
-        "D2StormAudioStreamRec",
-        "D2StormAudioStreamRec *",
+        "AUDIOSTREAM",
+        "AUDIOSTREAM *",
         "uint32_t"
       ],
       "dh": "cdb8d838",
@@ -5896,7 +5896,7 @@
       "usedTypes": [
         "FILEREC",
         "D2StormAsyncCompletionStrc",
-        "D2StormAsyncOpStrc",
+        "REQUEST",
         "LPOVERLAPPED",
         "uint32_t",
         "uint8_t"
@@ -6193,7 +6193,7 @@
       ],
       "usedTypes": [
         "FILEREC",
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "IDirectSoundBuffer",
         "WAVEFORMATEX",
         "int32_t",

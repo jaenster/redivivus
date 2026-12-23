@@ -46,7 +46,7 @@ struct D2SevtHandlerNodeStrc;
 struct D2SevtHandlerTableStrc;
 struct D2Sha1ContextStrc;
 struct D2StormAsyncCompletionStrc;
-struct D2StormAudioStreamRec;
+struct AUDIOSTREAM;
 struct IDirectDraw;
 struct IDirectSound;
 struct IDirectSoundBuffer;
@@ -414,54 +414,8 @@ struct D2StormAsyncCompletionStrc {
     /* 0x00 */ uint32_t (__stdcall *pfnComplete)(void *, uint32_t, struct D2StormAsyncCompletionStrc *); // called from CdThreadProc @0041a7c6, callee pops 12 bytes
 };
 #endif // D2_DEFINED_D2StormAsyncCompletionStrc
-#ifndef D2_DEFINED_D2StormAsyncOpStrc
-#define D2_DEFINED_D2StormAsyncOpStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2StormAsyncOpStrc {
-    /* 0x00 */ struct StormLinkStrc * pPrevLink; // TSLink m_prevlink; the terminator's own address when empty
-    /* 0x04 */ struct D2StormAsyncOpStrc * pNext; // TSLink m_next; negative = ~&terminator, end of list
-    /* 0x08 */ HANDLE hCompletionEvent; // caller's completion event HANDLE; SetEvent on completion or cancellation
-    /* 0x0C */ struct FILEREC * pFile; // file record the request reads; SFILE_ReleaseFileHandle drops its nRefCount (+0x144) and frees it at 0 (asm 0041a04a)
-    /* 0x10 */ int nFilePos; // base file position / chunk start offset
-    /* 0x14 */ uint32_t nSeekFilePos; // absolute file byte position used for seek-order scheduling (CheckRequests)
-    /* 0x18 */ int dwDueTick; // GetTickCount() + caller timeout (IssueRequest 00419852-00419861); CheckRequests ranks by due tick minus now (0041a514)
-    /* 0x1C */ int bUrgent; // nonzero caps the scheduler's time-to-due at 1000 ms (0041a51a); set by IssueRequest (0041986d) and SetRequestUrgentByBuffer (0041a919)
-    /* 0x20 */ void * pChunkWritePtr; // write position of the current chunk
-    /* 0x24 */ void * pReadBufferBase; // start of the caller's buffer (IssueRequest)
-    /* 0x28 */ struct IDirectSoundBuffer * pStream; // IDirectSoundBuffer; +0x2c=Lock, +0x4c=Unlock, +0x48=Stop
-    /* 0x2C */ uint32_t nStreamPos; // stream read position param
-    /* 0x30 */ struct D2StormAudioStreamRec * pParentStream; // owning audio stream record; index 0xf = its pStream, 0x12 byte = bIs16Bit
-    /* 0x34 */ int nBytesToRead; // requested byte count; read length passed to the read at 0041a6a1/0041a70a
-    /* 0x38 */ uint32_t bAutoFree; // nonzero: CdThreadProc releases and SMemFrees the request after completion (0041a7e2-0041a7f9)
-    /* 0x3C */ uint32_t nChunkBytesRead; // bytes read for the current chunk (CdThreadProc)
-    /* 0x40 */ struct D2StormAsyncCompletionStrc * pCompletion; // optional completion object; IssueRequest stores its last argument here
-}; D2_PACKED_END
-#endif // D2_DEFINED_D2StormAsyncOpStrc
-#ifndef D2_DEFINED_D2StormAudioStreamRec
-#define D2_DEFINED_D2StormAudioStreamRec
-struct D2StormAudioStreamRec {
-    /* 0x00 */ struct D2StormAudioStreamRec * pPrevLink;
-    /* 0x04 */ struct D2StormAudioStreamRec * pNext;
-    /* 0x08 */ struct FILEREC * pMpqFile; // source MPQ file record (compared as HSFILE)
-    /* 0x0C */ uint32_t nWritePos; // write cursor into the circular DirectSound buffer; passed to IDirectSoundBuffer::Lock, advanced by bytes written and wrapped by nBufferSize
-    /* 0x10 */ uint32_t dwAvgBytesPerSec; // WAVEFORMATEX.nAvgBytesPerSec parsed from the 'fmt ' chunk in SFileDdaBeginEx
-    /* 0x14 */ uint32_t nNoCleanupFlag; // nFlags>>0x12 & 1
-    /* 0x18 */ int nStreamType;
-    /* 0x1C */ uint32_t nBytesPastEnd;
-    /* 0x20 */ uint32_t nDataChunkOffset;
-    /* 0x24 */ uint32_t nDataChunkSize;
-    /* 0x28 */ uint32_t nInitialPos;
-    /* 0x2C */ uint32_t nCurrentPos;
-    /* 0x30 */ uint32_t nBytePos;
-    /* 0x34 */ int lVolume; // DSB SetVolume/GetVolume (vtbl slots 15/6); 0x7fffffff = leave unchanged
-    /* 0x38 */ int lPan; // DSB SetPan/GetPan (vtbl slots 16/7); 0x7fffffff = leave unchanged
-    /* 0x3C */ struct IDirectSoundBuffer * pStream; // IDirectSoundBuffer created by IDirectSound::CreateSoundBuffer (vtbl+0x0c)
-    /* 0x40 */ uint32_t nBufferSize;
-    /* 0x44 */ uint32_t bAllocatedStream;
-    /* 0x48 */ uint8_t bIs16Bit;
-    /* 0x49 */ uint8_t field_0x49[3];
-    /* 0x4C */ uint32_t nRefCount; // SFileDdaBeginEx sets 1; ADD [rec+0x4c],-1 / JNZ before every destroy
-};
-#endif // D2_DEFINED_D2StormAudioStreamRec
+struct REQUEST;
+struct AUDIOSTREAM;
 #ifndef D2_DEFINED_tree_desc
 #define D2_DEFINED_tree_desc
 struct tree_desc {

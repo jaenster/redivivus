@@ -294,7 +294,7 @@ struct D2StatScreenButtonStrc;
 struct D2StatesDataTbls;
 struct D2StatesTxt;
 struct D2StorePageTxt;
-struct D2StormAsyncOpStrc;
+struct REQUEST;
 struct D2SuperUniquesTxt;
 struct D2SystemInfoStrc;
 struct D2TextBoxStrc;

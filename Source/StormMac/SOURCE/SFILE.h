@@ -18,8 +18,8 @@
 
 struct FILEREC;
 struct ARCHIVEREC;
-struct D2StormAudioStreamRec;
-struct D2StormAsyncOpStrc;
+struct AUDIOSTREAM;
+struct REQUEST;
 struct D2SsigContextStrc;
 // The Mac DirectSound shim's buffer (Storm::IDirectSoundBuffer); only the calls this file makes.
 // The layer implements each method as a free function taking the object first
@@ -123,8 +123,8 @@ struct FILEREC {
     ~FILEREC();
 };
 
-struct D2StormAudioStreamRec {
-    TSLink<D2StormAudioStreamRec> m_link;        // 0x00  pPrev, pNext
+struct AUDIOSTREAM {
+    TSLink<AUDIOSTREAM> m_link;        // 0x00  pPrev, pNext
     FILEREC* pMpqFile;                 // 0x08
     uint32_t nWritePos;                      // 0x0C
     uint32_t dwAvgBytesPerSec;               // 0x10
@@ -145,12 +145,12 @@ struct D2StormAudioStreamRec {
     uint8_t pad49[3];                        // 0x49
     uint32_t nRefCount;                      // 0x4C
 
-    D2StormAudioStreamRec() {}
-    ~D2StormAudioStreamRec();
+    AUDIOSTREAM() {}
+    ~AUDIOSTREAM();
 };
 
-struct D2StormAsyncOpStrc {
-    TSLink<D2StormAsyncOpStrc> m_link;        // 0x00  pPrev, pNext
+struct REQUEST {
+    TSLink<REQUEST> m_link;        // 0x00  pPrev, pNext
     HANDLE hCompletionEvent;                 // 0x08
     FILEREC* pFile;                    // 0x0C
     int nFilePos;                            // 0x10
@@ -161,14 +161,14 @@ struct D2StormAsyncOpStrc {
     void* pReadBufferBase;                   // 0x24
     IDirectSoundBuffer* pStream;             // 0x28  the DirectSound buffer the request fills
     uint32_t nStreamPos;                     // 0x2C
-    D2StormAudioStreamRec* pParentStream;    // 0x30
+    AUDIOSTREAM* pParentStream;    // 0x30
     int nBytesToRead;                        // 0x34
     uint32_t bAutoFree;                      // 0x38
     uint32_t nChunkBytesRead;                // 0x3C
     void* pCompletion;                       // 0x40
 
-    D2StormAsyncOpStrc() {}
-    ~D2StormAsyncOpStrc();
+    REQUEST() {}
+    ~REQUEST();
 };
 // What cancelling a request leaves for the I/O thread to signal.
 struct SFileEventNode : TSLinkedNode<SFileEventNode> {  // m_link at 0x00
@@ -178,8 +178,8 @@ struct SFileEventNode : TSLinkedNode<SFileEventNode> {  // m_link at 0x00
 typedef char D2MPQ_size_block[(sizeof(D2MPQBlockEntryStrc) == 0x1c) ? 1 : -1];
 typedef char D2MPQ_size_archive[(sizeof(ARCHIVEREC) == 0x14c) ? 1 : -1];
 typedef char D2MPQ_size_file[(sizeof(FILEREC) == 0x158) ? 1 : -1];
-typedef char D2MPQ_size_stream[(sizeof(D2StormAudioStreamRec) == 0x50) ? 1 : -1];
-typedef char D2MPQ_size_async[(sizeof(D2StormAsyncOpStrc) == 0x44) ? 1 : -1];
+typedef char D2MPQ_size_stream[(sizeof(AUDIOSTREAM) == 0x50) ? 1 : -1];
+typedef char D2MPQ_size_async[(sizeof(REQUEST) == 0x44) ? 1 : -1];
 
 // The Mac DirectSound shim's device (Storm::IDirectSound).
 struct IDirectSound {
