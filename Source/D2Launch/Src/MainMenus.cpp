@@ -4813,7 +4813,7 @@ void __stdcall UIMenuPleaseWaitWithCancelButton() {
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pBackgroundForm, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pCancelButton, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
-    uint16_t* wszPleaseWait = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+    uint16_t* wszPleaseWait = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, wszPleaseWait);
     gpCurrentUIMenuInstance = SetConnectFlag;
 }
@@ -4846,7 +4846,7 @@ void __stdcall UIMenuPleaseWaitWithWorkingCancelButton() {
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xe0);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
     FormsCreateAnyFormFromList(0xfb);
-    uint16_t* wszPleaseWait = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+    uint16_t* wszPleaseWait = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, wszPleaseWait);
 }
 
@@ -4870,9 +4870,9 @@ void __stdcall UIMenuDownloadingPatch() {
     }
 
     ::D2WinTextBox* pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x114);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x143a), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x143a), 0, false, 0);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x112);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x143b), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x143b), 0, false, 0);
     FormsCreateAnyFormFromListExEx(0x118);
     int nFrameCount = D2Win::Src::D2WinImage::GetFrameCount(gpCtlPatchProgressAnimImage);
     int32_t nAnimationFrame = nFrameCount * nProgressPercent / 100;
@@ -4967,10 +4967,10 @@ void __stdcall UIMenuMainScreenBeforeMenu() {
 
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     if (bIsExpansion) {
-      D2Lang::WideCharToUTF8(szUTF8Buffer, (const UnicodeChar*)D2Lang::StrTable::strtable::GetLocaleString(0x557a), 0x200);
+      D2Lang::WideCharToUTF8(szUTF8Buffer, (const UnicodeChar*)D2Lang::StrTable::strtable::StrGetStringByIndex(0x557a), 0x200);
       szYearPosition = "2001";
     } else {
-      D2Lang::WideCharToUTF8(szUTF8Buffer, (const UnicodeChar*)D2Lang::StrTable::strtable::GetLocaleString(0x13f0), 0x200);
+      D2Lang::WideCharToUTF8(szUTF8Buffer, (const UnicodeChar*)D2Lang::StrTable::strtable::StrGetStringByIndex(0x13f0), 0x200);
       szYearPosition = "2000";
     }
 
@@ -4984,7 +4984,7 @@ void __stdcall UIMenuMainScreenBeforeMenu() {
 
     D2Lang::toUnicode(wszWideBuffer, szUTF8Buffer, _countof(wszWideBuffer));
     D2Win::Src::D2WinTextBox::SetText(pTextControl, wszWideBuffer, 4, false, 0);
-    D2Win::Src::D2WinTextBox::SetText(pTextControl, D2Lang::StrTable::strtable::GetLocaleString(0x13f1), 4, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextControl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13f1), 4, false, 0);
     D2Win::Src::D2WinMain::SetCursorVisible(0);
     nBufferSize = D2Sound::Src::D2SoundFast::GetOptionsMusic();
     if (!nBufferSize) {
@@ -5127,7 +5127,7 @@ void __stdcall UpdateIPAddressDisplay() {
     bool bIsLoopback = !strcmp(szLocalIp, "127.0.0.1");
     if (bIsLoopback) {
       uint16_t* wszLocaleString;
-      wszLocaleString = D2Lang::StrTable::strtable::GetLocaleString(0x1404);
+      wszLocaleString = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1404);
       D2Win::Src::D2WinImage::SetTextW(gpCtlTcpIpLocalIpTextBox, wszLocaleString);
       D2Win::Src::D2WinMain::SetControlVisible(gpCtlTcpIpConnectButton, 0);
       D2Win::Src::D2WinMain::SetControlVisible(gpCtlTcpIpAddressButton, 0);
@@ -5155,18 +5155,18 @@ void __stdcall UIMenuTCPIPOptions() {
     SetPaletteForDraw("palette\\sky\\pal.dat", "palette\\sky\\pal.pl2");
     FormsCreateAnyFormFromListExEx(0x102);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x103);
-    uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x13fd);
+    uint16_t* pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13fd);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszText);
     gpCtlTcpIpConnectAddressLabel = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x104);
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1401);
+    pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1401);
     D2Win::Src::D2WinImage::SetTextW(gpCtlTcpIpConnectAddressLabel, pwszText);
     gpCtlTcpIpConnectButton = FormsCreateAnyFormFromListExEx(0x106);
     gpCtlTcpIpAddressButton = FormsCreateAnyFormFromListExEx(0x107);
     gpCtlTcpIpAddress = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x108);
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1402);
+    pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1402);
     D2Win::Src::D2WinImage::SetTextW(gpCtlTcpIpAddress, pwszText);
     gpCtlTcpIpPort = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x109);
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1403);
+    pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1403);
     D2Win::Src::D2WinImage::SetTextW(gpCtlTcpIpPort, pwszText);
     D2Win::Src::D2WinMain::SetControlActive(&gpCtlTcpIpAddress->sControl, 0);
     D2Win::Src::D2WinMain::SetControlActive(&gpCtlTcpIpPort->sControl, 0);
@@ -5209,22 +5209,22 @@ void __stdcall UIMenuCreateBattleNetAccount() {
     FormsCreateAnyFormFromListExEx(0x16);
     FormsCreateAnyFormFromListExEx(0x17);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1a);
-    uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1468);
+    uint16_t* pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1468);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszText);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1b);
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1469);
+    pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1469);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszText);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1c);
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x2a52);
+    pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2a52);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszText);
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     if (!bIsExpansion) {
       pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1f);
-      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1466), 0, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1466), 0, false, 0);
     }
 
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x20);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1467), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1467), 0, false, 0);
     gpBnetAccountEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x54);
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetAccountEditBox, CheckGameNameChar);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetAccountEditBox, 0x10);
@@ -5336,7 +5336,7 @@ void __stdcall UIMenuAreYouSureToCreateHardcoreCharacter() {
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pControl, 1);
     ::D2WinTextBox* pControl2 = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xd0);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pControl2, 1);
-    D2Win::Src::D2WinTextBox::SetText(pControl2, D2Lang::StrTable::strtable::GetLocaleString(0x14b7), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pControl2, D2Lang::StrTable::strtable::StrGetStringByIndex(0x14b7), 0, false, 0);
 }
 
 // Validates character name input as user types. First character must be a-z or A-Z (rejects '-' and '_' at start). If nTextLen is 0 (first char position), rejects non-alpha. Also rejects consecutive '-' or '_' characters by checking if previous character was the same special char. Returns 1 if valid, 0 if invalid.
@@ -5466,9 +5466,9 @@ int __fastcall SetClassDescriptionTooltip(int32_t bSetTooltip, int32_t nClassId,
     }
     if (bSetTooltip) {
       D2Win::Src::D2WinTextBox::ClearAllLines(gpCtlClassDescriptionTooltipPrimary);
-      D2Win::Src::D2WinTextBox::SetText(gpCtlClassDescriptionTooltipPrimary, D2Lang::StrTable::strtable::GetLocaleString(wPrimaryStrId), 0, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gpCtlClassDescriptionTooltipPrimary, D2Lang::StrTable::strtable::StrGetStringByIndex(wPrimaryStrId), 0, false, 0);
       D2Win::Src::D2WinTextBox::ClearAllLines(gpCtlClassDescriptionTooltipSecondary);
-      D2Win::Src::D2WinTextBox::SetText(gpCtlClassDescriptionTooltipSecondary, D2Lang::StrTable::strtable::GetLocaleString(wSecondaryStrId), 0, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gpCtlClassDescriptionTooltipSecondary, D2Lang::StrTable::strtable::StrGetStringByIndex(wSecondaryStrId), 0, false, 0);
       gnClassDescriptionTooltipClassId = nClassId;
       return 1;
     }
@@ -5578,7 +5578,7 @@ BOOL __stdcall FreeRealmList() {
       pList = sgptShardArray;
       for (i = 0; i < gnRealmListCount; i++) {
         if (pList[i]) {
-          pMemoryToFree = pList[i]->szDescription;
+          pMemoryToFree = pList[i]->pszDescription;
           if (!pMemoryToFree) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1139);
             exit(-1);
@@ -5633,7 +5633,7 @@ char * __fastcall GetRealmDescription(int nIndex) {
       exit(-1);
     }
 
-    return sgptShardArray[nIndex]->szDescription;
+    return sgptShardArray[nIndex]->pszDescription;
 }
 
 int __stdcall MenuFrameCallback(int nControlIndex) {
@@ -5947,7 +5947,7 @@ void __stdcall UIMenuSelectCinematics(int32_t nCineLevel) {
     FormsCreateAnyFormFromListExEx(8);
     FormsCreateAnyFormFromListExEx(0x3d);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x3e);
-    uint16_t* pwTitle = D2Lang::StrTable::strtable::GetLocaleString(0x13fa);
+    uint16_t* pwTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13fa);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pwTitle);
     FormsCreateAnyFormFromListExEx(0x3f);
     ::D2WinButton* pBtn1 = (::D2WinButton*)FormsCreateAnyFormFromListExEx(0x40);
@@ -5991,11 +5991,11 @@ void __fastcall UIMenuPleaseInsertExpansionCdWithNotWorkingCancelButton(int32_t 
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xd9);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1430), 0, (bool)0, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1430), 0, (bool)0, 0);
     if (nMode) {
-      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x5578), 0, (bool)0, 0);
+      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x5578), 0, (bool)0, 0);
     } else {
-      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1431), 0, (bool)0, 0);
+      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1431), 0, (bool)0, 0);
     }
 }
 
@@ -6039,7 +6039,7 @@ BOOL __stdcall ShowCinematicsMenu(D2ControlMsg * pControlMsg) {
 
     FormsCreateAnyFormFromListExEx(0x32);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x33);
-    D2Win::Src::D2WinImage::SetTextW(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x13fa));
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13fa));
     FormsCreateAnyFormFromListExEx(0x34);
     D2ControlStrc* pBtn1 = FormsCreateAnyFormFromListExEx(0x35);
     D2ControlStrc* pBtn2 = FormsCreateAnyFormFromListExEx(0x36);
@@ -6167,8 +6167,8 @@ void __stdcall UIMenuPleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons()
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xd9);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1430), 0, (bool)0, 0);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1432), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1430), 0, (bool)0, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1432), 0, false, 0);
 }
 
 #if !defined(_WIN32) && D2_OS_MAC
@@ -6249,7 +6249,7 @@ void __stdcall UIMenuShowRealmNameOnButton() {
     for (int i = 0; i < (int)_countof(awFormat); i++) {
       awFormat[i] = L'\0';
     }
-    D2Lang::Unicode::UNISYS::strcpy(awFormat, D2Lang::StrTable::strtable::GetLocaleString(0x2b29));
+    D2Lang::Unicode::UNISYS::strcpy(awFormat, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b29));
 
     uint16_t awButtonText[256];
     for (int i = 0; i < (int)_countof(awButtonText); i++) {
@@ -6329,7 +6329,7 @@ BOOL __stdcall UIMenuTCPIPAddressInput(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pControl, 0);
     FormsCreateAnyFormFromList(0x10e);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0x10c);
-    uint16_t* wszText = D2Lang::StrTable::strtable::GetLocaleString(0x2b1f);
+    uint16_t* wszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b1f);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, wszText);
     gpMainMenuFormPtrs = (::D2WinEditBox*)FormsCreateAnyFormFromList(0x10d);
     if (gszLastTcpIpAddress[0] == '\0') {
@@ -6488,16 +6488,16 @@ void __stdcall UIMenuChangePassword() {
     FormsCreateAnyFormFromListExEx(0x18);
     FormsCreateAnyFormFromListExEx(0x19);
     ::D2WinTextBox* pCheckboxCtl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1a);
-    uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1468);
+    uint16_t* pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1468);
     D2Win::Src::D2WinImage::SetTextW(pCheckboxCtl, pwszLabel);
     pCheckboxCtl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1b);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b2c);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b2c);
     D2Win::Src::D2WinImage::SetTextW(pCheckboxCtl, pwszLabel);
     pCheckboxCtl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1d);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b2d);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b2d);
     D2Win::Src::D2WinImage::SetTextW(pCheckboxCtl, pwszLabel);
     pCheckboxCtl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1e);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b2e);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b2e);
     D2Win::Src::D2WinImage::SetTextW(pCheckboxCtl, pwszLabel);
     if (Fog::D2CheckExpansionGame()) {
       pCheckboxCtl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x21);
@@ -6505,7 +6505,7 @@ void __stdcall UIMenuChangePassword() {
       pCheckboxCtl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1f);
     }
 
-    D2Win::Src::D2WinTextBox::SetText(pCheckboxCtl, D2Lang::StrTable::strtable::GetLocaleString(0x2b2b), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pCheckboxCtl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b2b), 0, false, 0);
     gpBnetAccountEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x59);
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetAccountEditBox, CheckGameNameChar);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetAccountEditBox, 0x10);
@@ -6684,19 +6684,19 @@ void __stdcall UIMenuPleaseReadAfterCreatingAccount() {
     FormsCreateAnyFormFromList(99);
     FormsCreateAnyFormFromList(100);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0x5f);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x146b), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x146b), 0, false, 0);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0x60);
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(5);
     uint32_t nFontHeight = D2Win::Src::D2WinFont::GetCurrentFontHeight();
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x146c), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x146c), 0, false, 0);
     int nLinePadding = (int)nFontHeight / -10;
     D2Win::Src::D2WinTextBox::SetLinePadding(pTextBox, nLinePadding, 0);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0x61);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x146d), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x146d), 0, false, 0);
     D2Win::Src::D2WinTextBox::SetLinePadding(pTextBox, nLinePadding, 0);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0x62);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x2b77), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b77), 0, false, 0);
 }
 
 // Extended image loader for additional UI assets beyond ImageLoadPredefinedImages. Loads character selection screens, button graphics, and expansion-specific UI elements. Uses the same wsprintfA path construction pattern with expansion detection for conditional asset loading.
@@ -7188,7 +7188,7 @@ BOOL __stdcall UIMenuShowTermsOfService() {
     }
 
     if (!Launcher::gpBNetCallbacks->pfnIsSocketConnected()) {
-      uint16_t* pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      uint16_t* pwszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
       ShowPopupDialog(pwszMessage, UIMenuMainMenu, 1);
       return 0;
     }
@@ -7199,7 +7199,7 @@ BOOL __stdcall UIMenuShowTermsOfService() {
     ::D2WinTextBox* pCtlTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x4e);
     HANDLE hFile = Fog::Source::SFile::CreateFileAThunk(szTosFileName, 0x80000000, 0, nullptr, 3, 0x8000000, nullptr);
     if (hFile == INVALID_HANDLE_VALUE) {
-      uint16_t* pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      uint16_t* pwszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
       ShowPopupDialog(pwszMessage, UIMenuMainMenu, 1);
       return 0;
     }
@@ -7283,7 +7283,7 @@ BOOL __stdcall UIMenuShowTermsOfService() {
     FormsCreateAnyFormFromListExEx(0x4f);
     FormsCreateAnyFormFromListExEx(0x50);
     ::D2WinTextBox* pCtlAcceptBtn = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x51);
-    D2Win::Src::D2WinTextBox::SetText(pCtlAcceptBtn, D2Lang::StrTable::strtable::GetLocaleString(0x143c), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pCtlAcceptBtn, D2Lang::StrTable::strtable::StrGetStringByIndex(0x143c), 0, false, 0);
     FormsCreateAnyFormFromListExEx(0x52);
     FormsCreateAnyFormFromListExEx(0x53);
     return 1;
@@ -7549,7 +7549,7 @@ void __stdcall QueryAndBuildRealmList() {
         pszSrc += nNameLen;
         size_t nDescLen = strlen((char*)pszSrc) + 1;
         pszCopy = (char*)D2_ALLOC_AT(nDescLen, ".\\Src\\MainMenus.cpp", 0x11a4);
-        pRealmEntry->szDescription = pszCopy;
+        pRealmEntry->pszDescription = pszCopy;
         Storm::Source::SSTR::SStrCopy(pszCopy, (char*)pszSrc, (int32_t)nDescLen);
         pszSrc += nDescLen;
         AddRealmToList(pRealmEntry);
@@ -7579,8 +7579,8 @@ BOOL InsertPlayCd() {
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xd9);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1430), 0, (bool)0, 0);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1431), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1430), 0, (bool)0, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1431), 0, false, 0);
     gbCinematicsMenuShown = 0;
     ::fpInsertPlayCd = 0;
     fpLoadAllMediaMpqCallback = D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles;
@@ -7713,10 +7713,10 @@ BOOL __stdcall OnPressReloadMediaMpqAndReturnToMainMenu(D2ControlMsg * pControlM
 BOOL __stdcall OnPressShowGatewaySelect(D2ControlMsg * pControlMsg) {
     Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
     FormsCreateAnyFormFromListExEx(0x47);
-    uint16_t* pszLocaleMsg = D2Lang::StrTable::strtable::GetLocaleString(0x2b2f);
+    uint16_t* pszLocaleMsg = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b2f);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x48);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pszLocaleMsg);
-    pszLocaleMsg = D2Lang::StrTable::strtable::GetLocaleString(0x2b30);
+    pszLocaleMsg = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b30);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x49);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pszLocaleMsg);
     gpMainMenuGatewayListTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x4a);
@@ -7810,7 +7810,7 @@ BOOL __stdcall UIMenuConnectToServerCallback(D2ControlStrc * pUnusedArg) {
     if (!gnTcpIpConnectionSuccessFlag) {
       D2Net::SRC::Client::ShutdownConnection();
       FormsFreeList();
-      pszEditValue = D2Lang::StrTable::strtable::GetLocaleString(0x145b);
+      pszEditValue = D2Lang::StrTable::strtable::StrGetStringByIndex(0x145b);
       ShowPopupDialog(pszEditValue, UIMenuTCPIPOptions, 1);
       return 1;
     }
@@ -7922,7 +7922,7 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
         case 1:
           return 0;
         case 2: {
-          uint16_t* pszLocaleMsg = D2Lang::StrTable::strtable::GetLocaleString(0x145b);
+          uint16_t* pszLocaleMsg = D2Lang::StrTable::strtable::StrGetStringByIndex(0x145b);
           ShowPopupDialog(pszLocaleMsg, CloseAndLaunchCharSelect, 1);
           return 1;
         }
@@ -7942,7 +7942,7 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
             nErrStringId = 0x145b;
             break;
         }
-        uint16_t* pszLocaleMsg = D2Lang::StrTable::strtable::GetLocaleString(nErrStringId);
+        uint16_t* pszLocaleMsg = D2Lang::StrTable::strtable::StrGetStringByIndex(nErrStringId);
         ShowPopupDialog(pszLocaleMsg, CloseAndLaunchCharSelect, 1);
         return 1;
       }
@@ -7953,7 +7953,7 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
       const int nJoinResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
       if (nJoinResult == 0x46 || !D2MCPClient::McpConnect::HasPeerName()) {
         FormsFreeList();
-        uint16_t* pszLocaleMsg = D2Lang::StrTable::strtable::GetLocaleString(0x140d);
+        uint16_t* pszLocaleMsg = D2Lang::StrTable::strtable::StrGetStringByIndex(0x140d);
         ShowPopupDialog(pszLocaleMsg, CloseAndLaunchCharSelect, 1);
         return 0;
       }
@@ -7965,7 +7965,7 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
         Fog::File::CONTAINER_InitializeBuffer(wszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, gptParams->szNAME, _countof(wszCharName));
         D2MCPClient::McpConnect::FreeMCP();
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszPopupMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), wszCharName);
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszPopupMsg, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b89), wszCharName);
         FormsFreeList();
         void* pSavedFontParams = gaPredefinedForms[0xe0].pFontOrCallback;
         gaPredefinedForms[0xe0].pFontOrCallback = gaMenuFormFontParamsFont1;
@@ -8043,7 +8043,7 @@ BOOL __stdcall UIMenuAndOneMorePleaseWait(D2ControlMsg * pControlMsg) {
     GetDiskFreeSpaceEx(szSavePath, &nFreeBytesAvailable, &nTotalBytes, &nTotalFreeBytes);
     BOOL nTosResult;
     if (nTotalFreeBytes < 5000) {
-      uint16_t* wszText = D2Lang::StrTable::strtable::GetLocaleString(0x141d);
+      uint16_t* wszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x141d);
       ShowPopupDialog(wszText, CloseAndLaunchCharSelect, 1);
       nTosResult = 1;
     } else {
@@ -8094,7 +8094,7 @@ BOOL __stdcall UIMenuAndOneMorePleaseWait(D2ControlMsg * pControlMsg) {
     dwTotalClusters = 0;
     GetDiskFreeSpaceA(szSavePath, &dwSectorsPerCluster, &dwBytesPerSector, &dwFreeClusters, &dwTotalClusters);
     if (dwFreeClusters * dwBytesPerSector * dwSectorsPerCluster < 5000) {
-      uint16_t* wszWaitText = D2Lang::StrTable::strtable::GetLocaleString(0x141d);
+      uint16_t* wszWaitText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x141d);
       // FormsFreeList, expanded in place as in the original.
       for (int nIndex = 0; nIndex < sgnNumSubChildren; nIndex++) {
         D2Win::Src::D2WinMain::FormsFreeAnyForm(&FORMS_pList[nIndex]);
@@ -8150,29 +8150,29 @@ BOOL __stdcall HandlePasswordChange(D2ControlStrc * pControl) {
     D2Lang::Unicode::UNISYS::WideToMultiByte(gszPasswordChangeNewPasswordMB, (uint16_t*)wszNewPasswordRaw, 0x100);
     int32_t nLength = D2Lang::Unicode::UNISYS::strlen(wszCurrentPassword);
     if (nLength < 2) {
-      uint16_t* wszError = D2Lang::StrTable::strtable::GetLocaleString(0x1460); // steer-ok: the original fetches the message before it pushes the popup flag argument
+      uint16_t* wszError = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1460); // steer-ok: the original fetches the message before it pushes the popup flag argument
       ShowPopupDialog(wszError, UIMenuChangePassword, 1);
       return 1;
     }
     if (nLength > 0xf) {
-      uint16_t* wszError = D2Lang::StrTable::strtable::GetLocaleString(0x1461); // steer-ok: the original fetches the message before it pushes the popup flag argument
+      uint16_t* wszError = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1461); // steer-ok: the original fetches the message before it pushes the popup flag argument
       ShowPopupDialog(wszError, UIMenuChangePassword, 1);
       return 1;
     }
     if (D2Lang::Unicode::UNISYS::CompareWideStringsNoCase((uint16_t*)wszConfirmPassword, (uint16_t*)wszConfirmPasswordRaw)) {
-      uint16_t* wszError = D2Lang::StrTable::strtable::GetLocaleString(0x1462); // steer-ok: the original fetches the message before it pushes the popup flag argument
+      uint16_t* wszError = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1462); // steer-ok: the original fetches the message before it pushes the popup flag argument
       ShowPopupDialog(wszError, UIMenuChangePassword, 1);
       return 1;
     }
 
     nLength = D2Lang::Unicode::UNISYS::strlen(wszConfirmPassword);
     if (nLength < 2) {
-      uint16_t* wszError = D2Lang::StrTable::strtable::GetLocaleString(0x1463); // steer-ok: the original fetches the message before it pushes the popup flag argument
+      uint16_t* wszError = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1463); // steer-ok: the original fetches the message before it pushes the popup flag argument
       ShowPopupDialog(wszError, UIMenuChangePassword, 1);
       return 1;
     }
     if (nLength > 0x14) {
-      uint16_t* wszError = D2Lang::StrTable::strtable::GetLocaleString(0x1464); // steer-ok: the original fetches the message before it pushes the popup flag argument
+      uint16_t* wszError = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1464); // steer-ok: the original fetches the message before it pushes the popup flag argument
       ShowPopupDialog(wszError, UIMenuChangePassword, 1);
       return 1;
     }
@@ -8292,18 +8292,18 @@ void __stdcall UIMenuMainMenuAgain() {
     FormsCreateAnyFormFromListExEx(0x15);
     FormsCreateAnyFormFromListExEx(0x16);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1a);
-    uint16_t* wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1468);
+    uint16_t* wszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1468);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, wszLabel);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1b);
-    wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1469);
+    wszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1469);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, wszLabel);
     if (!Fog::D2CheckExpansionGame()) {
       pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x1f);
-      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1454), 0, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1454), 0, false, 0);
     }
 
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x20);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1455), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1455), 0, false, 0);
     gpBnetAccountEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x22);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetAccountEditBox, 0x10);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpBnetAccountEditBox, EditboxCallbackMainMenuValidatePasswordChangeForm);
@@ -8327,7 +8327,7 @@ void __stdcall UIMenuMainMenuAgain() {
     ValidatePasswordChangeForm();
     if (gbMainMenuShowBNetRealmPanel) {
       pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x28);
-      wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b62);
+      wszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b62);
       D2Win::Src::D2WinImage::SetTextW(pTextBox, wszLabel);
     }
 
@@ -8350,12 +8350,12 @@ void __stdcall UIMenuCreateHeroSinglePlayer() {
     gpCtlClassDescriptionTooltipSecondary = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0xc6);
     ::D2WinTextBox* pTitleTextBox;
     pTitleTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0xae);
-    D2Win::Src::D2WinTextBox::SetText(pTitleTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1407), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTitleTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1407), 0, false, 0);
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
       gpCtlCharCreateBNetRealmTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(199);
       D2Win::Src::D2WinTextBox::SetLinePadding(gpCtlCharCreateBNetRealmTextBox, -6, 0);
-      D2Win::Src::D2WinTextBox::SetText(gpCtlCharCreateBNetRealmTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x2b87), 1, false, 0);
-      D2Win::Src::D2WinTextBox::SetText(gpCtlCharCreateBNetRealmTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x2b88), 1, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gpCtlCharCreateBNetRealmTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b87), 1, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gpCtlCharCreateBNetRealmTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b88), 1, false, 0);
     }
 
     D2ControlStrc* pBottomForm;
@@ -8363,7 +8363,7 @@ void __stdcall UIMenuCreateHeroSinglePlayer() {
     D2Win::Src::D2WinMain::ControlSetEscapeButton(pBottomForm);
     gpCtlCreateCharCancelButton = FormsCreateAnyFormFromListExEx(200);
     gpCtlCreateCharOKButton = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0xc9);
-    D2Win::Src::D2WinTextBox::SetText(gpCtlCreateCharOKButton, D2Lang::StrTable::strtable::GetLocaleString(0x1405), 4, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(gpCtlCreateCharOKButton, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1405), 4, false, 0);
     gpaCharNameBuffers = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0xcc);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpaCharNameBuffers, 0x10);
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpaCharNameBuffers, CheckCharacterName);
@@ -8372,14 +8372,14 @@ void __stdcall UIMenuCreateHeroSinglePlayer() {
     bIsExpansion = Fog::D2CheckExpansionGame();
     if (bIsExpansion) {
       gpCtlCreateCharExpClassPanel = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0xd3);
-      D2Win::Src::D2WinTextBox::SetText(gpCtlCreateCharExpClassPanel, D2Lang::StrTable::strtable::GetLocaleString(0x58cb), 4, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gpCtlCreateCharExpClassPanel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x58cb), 4, false, 0);
       D2Win::Src::D2WinMain::SetControlActive(&gpCtlCreateCharExpClassPanel->sControl, 0);
       gpCtlCreateCharExpansionCheckbox = (::D2WinButton*)FormsCreateAnyFormFromListExEx(0xd4);
       D2Win::Src::D2WinMain::SetControlActive((D2ControlStrc*)gpCtlCreateCharExpansionCheckbox, 0);
       gpCtlCreateCharExpansionCheckboxImage = FormsCreateAnyFormFromListExEx(0xd5);
       D2Win::Src::D2WinMain::SetControlActive(gpCtlCreateCharExpansionCheckboxImage, 0);
       gpCtlCreateCharHardcoreLabel = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0xbd);
-      D2Win::Src::D2WinTextBox::SetText(gpCtlCreateCharHardcoreLabel, D2Lang::StrTable::strtable::GetLocaleString(0x1406), 4, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gpCtlCreateCharHardcoreLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1406), 4, false, 0);
       gpCtlCreateCharHardcoreCheckbox = FormsCreateAnyFormFromListExEx(0xbe);
       if (OogCurrentCharSelectionMode != CHAR_SELECTION_BNET) {
         goto add_class_portraits;
@@ -8393,7 +8393,7 @@ void __stdcall UIMenuCreateHeroSinglePlayer() {
       }
     } else {
       gpCtlCreateCharHardcoreLabel = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0xca);
-      D2Win::Src::D2WinTextBox::SetText(gpCtlCreateCharHardcoreLabel, D2Lang::StrTable::strtable::GetLocaleString(0x1406), 4, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gpCtlCreateCharHardcoreLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1406), 4, false, 0);
       gpCtlCreateCharHardcoreCheckbox = FormsCreateAnyFormFromListExEx(0xcb);
       if (OogCurrentCharSelectionMode != CHAR_SELECTION_BNET) {
         goto add_class_portraits;
@@ -8409,7 +8409,7 @@ void __stdcall UIMenuCreateHeroSinglePlayer() {
 
     gpCtlCreateCharLadderCheckbox = (::D2WinButton*)FormsCreateAnyFormFromListExEx(nTextAlign);
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
-      D2Win::Src::D2WinTextBox::SetText(gpCtlCreateCharLadderLabel, D2Lang::StrTable::strtable::GetLocaleString(0x2aaf), 4, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gpCtlCreateCharLadderLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2aaf), 4, false, 0);
     }
 
     add_class_portraits:
@@ -8655,10 +8655,10 @@ void __stdcall MCPHandleCharCreation() {
               Fog::Src::LogManager::LogFileWriteStringToFile("Error from MCP trying to create \'%s\' (err=%d)", gptParams->szNAME, nJoinResult);
               D2MCPClient::McpConnect::FreeMCP();
               Fog::File::CONTAINER_InitializeBuffer(wszErrorMsg, 2, 0xff, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-              wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x145e);
+              wszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x145e);
               D2Lang::Unicode::UNISYS::strcpy(wszErrorMsg, wszMessage);
               Fog::File::CONTAINER_InitializeBuffer(wszErrorSuffix, 2, 0xff, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-              wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x145f);
+              wszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x145f);
               D2Lang::Unicode::UNISYS::strcpy(wszErrorSuffix, wszMessage);
               sprintf(szCharName, "%s", gptParams->szNAME);
               D2Lang::toUnicode(wszCharNameW, szCharName, _countof(wszCharNameW));
@@ -8672,7 +8672,7 @@ void __stdcall MCPHandleCharCreation() {
             Fog::File::CONTAINER_InitializeBuffer(wszPopupText, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
             Fog::File::CONTAINER_InitializeBuffer(wszCharNameForMsg, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
             D2Lang::Unicode::UNISYS::win2Unicode(wszCharNameForMsg, gptParams->szNAME, _countof(wszCharNameForMsg));
-            D2Lang::Unicode::UNISYS::sprintf(0x100, wszPopupText, D2Lang::StrTable::strtable::GetLocaleString(0x2b33), wszCharNameForMsg);
+            D2Lang::Unicode::UNISYS::sprintf(0x100, wszPopupText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b33), wszCharNameForMsg);
             ShowPopupDialog(wszPopupText, UIMenuCreateHeroSinglePlayer, 1);
             return;
           }
@@ -8694,7 +8694,7 @@ void __stdcall MCPHandleCharCreation() {
     switch (nJoinResult) {
       case 2:
         wErrorStringId = 0x145b;
-      wszMessage = D2Lang::StrTable::strtable::GetLocaleString(wErrorStringId);
+      wszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(wErrorStringId);
       ShowPopupDialog(wszMessage, CloseAndLaunchCharSelect, 1);
       return;
       case 10:
@@ -8702,20 +8702,20 @@ void __stdcall MCPHandleCharCreation() {
       case 0xb:
 
       case 0xc:
-        wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x145d);
+        wszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x145d);
       ShowPopupDialog(wszMessage, UIMenuCreateHeroSinglePlayer, 1);
       return;
       case 71:
         {
           wErrorStringId = 0x145c;
-          wszMessage = D2Lang::StrTable::strtable::GetLocaleString(wErrorStringId);
+          wszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(wErrorStringId);
           ShowPopupDialog(wszMessage, CloseAndLaunchCharSelect, 1);
           return;
         }
     }
 
     wErrorStringId = 0x145c;
-    wszMessage = D2Lang::StrTable::strtable::GetLocaleString(wErrorStringId);
+    wszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(wErrorStringId);
     ShowPopupDialog(wszMessage, CloseAndLaunchCharSelect, 1);
 }
 
@@ -8878,7 +8878,7 @@ void __stdcall UIMenuConfirmCreateCharacter() {
     char szCharNameUtf8[256];
     BOOL bSaveFileExists = CheckCharacterSaveFileExists();
     if (bSaveFileExists == 1 && OogCurrentCharSelectionMode != CHAR_SELECTION_BNET) {
-      wszCharName = D2Lang::StrTable::strtable::GetLocaleString(0x142d);
+      wszCharName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x142d);
       UIMenuCreateSmallPopup(wszCharName, FormsFreeList);
       return;
     }
@@ -8981,28 +8981,28 @@ BOOL __stdcall OnSubmitCreateBattleNetAccount(D2ControlStrc * pControl) {
     uint16_t* wszConfirmPassword = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpBnetPasswordConfirmEditBox->sControl);
     int32_t nLength = D2Lang::Unicode::UNISYS::strlen(wszAccount);
     if (nLength < 2) {
-      wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x1460);
+      wszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1460);
       ShowPopupDialog(wszMessage, UIMenuCreateBattleNetAccount, 1);
       return 1;
     }
     if (nLength > 0xf) {
-      wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x1461);
+      wszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1461);
       ShowPopupDialog(wszMessage, UIMenuCreateBattleNetAccount, 1);
       return 1;
     }
     if (D2Lang::Unicode::UNISYS::CompareWideStringsNoCase(wszPassword, wszConfirmPassword)) {
-      wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x1462);
+      wszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1462);
       ShowPopupDialog(wszMessage, UIMenuCreateBattleNetAccount, 1);
       return 1;
     }
     nLength = D2Lang::Unicode::UNISYS::strlen(wszPassword);
     if (nLength < 2) {
-      wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x1463);
+      wszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1463);
       ShowPopupDialog(wszMessage, UIMenuCreateBattleNetAccount, 1);
       return 1;
     }
     if (nLength > 0x14) {
-      wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x1464);
+      wszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1464);
       ShowPopupDialog(wszMessage, UIMenuCreateBattleNetAccount, 1);
       return 1;
     }
@@ -9046,7 +9046,7 @@ BOOL __stdcall OnPressCreateCharacterOk(D2ControlStrc * pControl) {
 #endif
     if (MAINMENU_SAVE_PATH_LOW_ON_SPACE) {
       uint16_t* wszPopupText;
-      wszPopupText = D2Lang::StrTable::strtable::GetLocaleString(0x141d);
+      wszPopupText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x141d);
       UIMenuCreateSmallPopup(wszPopupText, CloseAndLaunchCharSelect);
       return 1;
     }
@@ -9098,7 +9098,7 @@ void __stdcall BnetConnectionProgress() {
 
     D2Win::Src::D2WinTextBox::ClearAllLines(gpCtlBnetProgressBar);
     if (gbBnetProgressActive >= 0) {
-      D2Win::Src::D2WinTextBox::SetText(gpCtlBnetProgressBar, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gbBnetProgressActive), 0, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gpCtlBnetProgressBar, D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)gbBnetProgressActive), 0, false, 0);
     }
 
     DWORD dwTickCount = GetTickCount();
@@ -9136,7 +9136,7 @@ BOOL __stdcall OnPressConfirmSkipEmailPopup(D2ControlMsg * pControlMsg) {
     int32_t bEnableHotkeys = 0;
     OnPress pfnOnPress2 = (OnPress)DismissPopup;
     OnPress pfnOnPress1 = (OnPress)MainMenuOnPressSkipEmailAddress;
-    CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b5e), 0x2b61, 0x13ef, pfnOnPress1, pfnOnPress2, bEnableHotkeys, bSingleButtonEscape);
+    CreateMessageBox(nullptr, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b5e), 0x2b61, 0x13ef, pfnOnPress1, pfnOnPress2, bEnableHotkeys, bSingleButtonEscape);
     return 1;
 }
 
@@ -9168,18 +9168,18 @@ void __stdcall UIMenuEnterEmailAddress() {
     gbEmailAddressScreenReady = 0;
     Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x122);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x2b55), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b55), 0, false, 0);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x123);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x2b56), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b56), 0, false, 0);
     FormsCreateAnyFormFromListExEx(0x120);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x124);
-    uint16_t* wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b57);
+    uint16_t* wszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b57);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, wszLabel);
     gpnEmailBuffer = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x126);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpnEmailBuffer, EditboxCallbackMainMenuEnterEmailCleanup);
     FormsCreateAnyFormFromListExEx(0x121);
     pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x125);
-    wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b58);
+    wszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b58);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, wszLabel);
     gpCtlEnterEmailInput = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x127);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlEnterEmailInput, EditboxCallbackMainMenuEnterEmailCleanup);
@@ -9228,19 +9228,19 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet() {
     uint16_t* pwszText;
     BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
     if (!bConnected) {
-      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
       ShowPopupWithCancel(pwszText, UIMenuMainMenu);
       return;
     }
 
     Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
     ::D2WinTextBox* pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(299);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b6a), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b6a), 0, false, 0);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x12e);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b5f), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b5f), 0, false, 0);
     FormsCreateAnyFormFromListExEx(0x12f);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x130);
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1468);
+    pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1468);
     D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
     gpCharSelPasswordInputControl = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x131);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpCharSelPasswordInputControl, 0x10);
@@ -9248,7 +9248,7 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet() {
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpCharSelPasswordInputControl, EditboxCallbackMainMenuShowDisconnectMessage);
     FormsCreateAnyFormFromListExEx(0x132);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x133);
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x2b57);
+    pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b57);
     D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
     gpCtlDisconnectDialog = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x134);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlDisconnectDialog, EditboxCallbackMainMenuShowDisconnectMessage);
@@ -9266,20 +9266,20 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet2() {
     BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
     if (!bConnected) {
       uint16_t* pwszText;
-      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
       ShowPopupWithCancel(pwszText, UIMenuMainMenu);
       return;
     }
 
     Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
     ::D2WinTextBox* pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x135);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b65), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b65), 0, false, 0);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x136);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b66), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b66), 0, false, 0);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x137);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b67), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b67), 0, false, 0);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x138);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b68), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b68), 0, false, 0);
     FormsCreateAnyFormFromListExEx(0x139);
     FormsCreateAnyFormFromListExEx(0x13a);
     FormsCreateAnyFormFromListExEx(0x13b);
@@ -9342,19 +9342,19 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet3() {
     uint16_t* pwszText;
     BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
     if (!bConnected) {
-      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
       ShowPopupWithCancel(pwszText, UIMenuMainMenu);
       return;
     }
 
     Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
     ::D2WinTextBox* pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x13d);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b6c), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b6c), 0, false, 0);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x13e);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b70), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b70), 0, false, 0);
     FormsCreateAnyFormFromListExEx(0x13f);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x140);
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1468);
+    pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1468);
     D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
     gpCharSelAccountNameInputControl = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x141);
     D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpCharSelAccountNameInputControl, gptParams->szLastBnetAccount);
@@ -9363,19 +9363,19 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet3() {
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpCharSelAccountNameInputControl, EditboxCallbackMainMenuShowDisconnectMessage2);
     FormsCreateAnyFormFromListExEx(0x142);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x143);
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x2b6d);
+    pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b6d);
     D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
     gpCtlDisconnectMessage1 = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x144);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlDisconnectMessage1, EditboxCallbackMainMenuShowDisconnectMessage2);
     FormsCreateAnyFormFromListExEx(0x145);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x146);
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x2b6e);
+    pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b6e);
     D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
     gpCtlDisconnectMessage3 = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x147);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlDisconnectMessage3, EditboxCallbackMainMenuShowDisconnectMessage2);
     FormsCreateAnyFormFromListExEx(0x148);
     pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x149);
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x2b6f);
+    pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b6f);
     D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
     gpCtlDisconnectMessage2 = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x14a);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlDisconnectMessage2, EditboxCallbackMainMenuShowDisconnectMessage2);
@@ -9435,7 +9435,7 @@ void __stdcall UIMenuConnectinToBattleNetWitProgressDots() {
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pBackgroundControl, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xe4);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1433), 0, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1433), 0, false, 0);
     gpCtlBnetProgressBar = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xe5);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)gpCtlBnetProgressBar, 1);
     gpCtlBnetProgressText = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xe6);
@@ -9470,7 +9470,7 @@ BOOL __stdcall OnPressSubmitEmailAddress(D2ControlMsg * pControlMsg) {
         bInvalidEmailHotkeys = 1;
         nEmailCmp = 0x13ee;
         pfnBtn1Press = (OnPress)DismissPopup;
-        CreateMessageBox(D2Lang::StrTable::strtable::GetLocaleString(0x2b5c), D2Lang::StrTable::strtable::GetLocaleString(0x2b5d), nEmailCmp, 0, pfnBtn1Press, nullptr, bInvalidEmailHotkeys, 0);
+        CreateMessageBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b5c), D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b5d), nEmailCmp, 0, pfnBtn1Press, nullptr, bInvalidEmailHotkeys, 0);
         return 1;
       }
 
@@ -9482,7 +9482,7 @@ BOOL __stdcall OnPressSubmitEmailAddress(D2ControlMsg * pControlMsg) {
     bSingleButtonEscape = 0;
     bEnableHotkeys = 1;
     pfnOnPress1 = (OnPress)DismissPopup;
-    CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b5b), 0x13ee, 0, pfnOnPress1, nullptr, bEnableHotkeys, bSingleButtonEscape);
+    CreateMessageBox(nullptr, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b5b), 0x13ee, 0, pfnOnPress1, nullptr, bEnableHotkeys, bSingleButtonEscape);
     return 1;
 }
 
@@ -9542,7 +9542,7 @@ BOOL __stdcall HandleEmailChange(D2ControlStrc * pControl) {
               }
             }
 
-            pwszAccount = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+            pwszAccount = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
             ShowPopupWithCancel(pwszAccount, UIMenuMainMenu);
             return 0;
           }
@@ -9560,7 +9560,7 @@ BOOL __stdcall HandleEmailChange(D2ControlStrc * pControl) {
         nButton2LabelId = 0;
         nEmailCmp = 0x13ee;
         pfnBtn1Press = (OnPress)DismissPopup;
-        CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(nStrId), nEmailCmp, nButton2LabelId, pfnBtn1Press, pfnBtn2Press, bEnableHotkeys, bSingleButtonEscape);
+        CreateMessageBox(nullptr, D2Lang::StrTable::strtable::StrGetStringByIndex(nStrId), nEmailCmp, nButton2LabelId, pfnBtn1Press, pfnBtn2Press, bEnableHotkeys, bSingleButtonEscape);
         return 1;
       }
     }
@@ -9600,12 +9600,12 @@ BOOL __stdcall OnSubmitResetPassword(D2ControlStrc * pControl) {
             nButton2LabelId = 0;
             nButton1LabelId = 0x13ee;
             pfnBtn1Press = (OnPress)UIMenuMainMenuAgainThunk;
-            CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b60), nButton1LabelId, nButton2LabelId, pfnBtn1Press, pfnBtn2Press, bEnableHotkeys, bSingleButtonEscape);
+            CreateMessageBox(nullptr, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b60), nButton1LabelId, nButton2LabelId, pfnBtn1Press, pfnBtn2Press, bEnableHotkeys, bSingleButtonEscape);
             return 1;
           }
         }
 
-        pwszAccount = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+        pwszAccount = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
         ShowPopupWithCancel(pwszAccount, UIMenuMainMenu);
         return 0;
       }

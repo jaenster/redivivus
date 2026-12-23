@@ -781,7 +781,7 @@ void __stdcall SanitizeWideString(uint16_t * wszText) {
 
     {
       uint16_t* wszToken;
-      wszToken = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+      wszToken = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
       nLen = D2Lang::Unicode::UNISYS::strlen(wszToken);
       wszMatch = (uint16_t*)D2Lang::Unicode::UNISYS::strstr((uint16_t*)wszText, (uint16_t*)wszToken);
       while (wszMatch && wszMatch[nLen] != L'\0') {

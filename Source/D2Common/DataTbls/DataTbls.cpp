@@ -437,12 +437,12 @@ static void sGetMonsterClassIdToName(char * szResult, uint32_t nSize, int32_t nC
       return;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     if (pMonStatsTxt) {
       uint16_t* pwszLocaleName;
       wNameStr = pMonStatsTxt->NameStr;
       if (wNameStr != 0x1506) {
-        pwszLocaleName = D2Lang::StrTable::strtable::GetLocaleString(wNameStr);
+        pwszLocaleName = D2Lang::StrTable::strtable::StrGetStringByIndex(wNameStr);
         D2Lang::Unicode::UNISYS::WideToMultiByte(szResult, (uint16_t*)pwszLocaleName, nSize);
         return;
       }
@@ -471,7 +471,7 @@ static void sGetItemClassIdToName(char * szResult, uint32_t nSize, int32_t nClas
     D2ItemsTxt* pTxtItem = ItemTbls::ItemsGetLine(nClassId);
     if (pTxtItem && pTxtItem->wNameStr != 0x1506) {
       uint16_t* pwszLocaleName;
-      pwszLocaleName = D2Lang::StrTable::strtable::GetLocaleString(pTxtItem->wNameStr);
+      pwszLocaleName = D2Lang::StrTable::strtable::StrGetStringByIndex(pTxtItem->wNameStr);
       D2Lang::Unicode::UNISYS::WideToMultiByte(szResult, (uint16_t*)pwszLocaleName, nSize);
       return;
     }

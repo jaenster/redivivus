@@ -1006,7 +1006,7 @@ static int sTriggerModeChange(::UNIT * pUnit, ::SGAMEDATA * pGame) {
       int nMonStatsExIdx;
       nMonStatsExIdx = UnitGetClass(pUnit);
       if (nMonStatsExIdx >= 0 && nMonStatsExIdx < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-        nMonStatsExIdx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsExIdx].MonStatsEx;
+        nMonStatsExIdx = (int)D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatsExIdx].MonStatsEx;
         D2MonStats2Txt* pMonStatsExTxt = nMonStatsExIdx >= 0 && nMonStatsExIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExIdx : nullptr;
         if (pMonStatsExTxt) {
           nEventDelay = (uint32_t)pMonStatsExTxt->byInfernoLen;
@@ -1029,7 +1029,7 @@ void __fastcall SetInfernoFrame(D2SkillsTxt * pSkillsTxt, ::UNIT * pUnit) {
         return;
       }
 
-      nMonStats2Idx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStats2Idx].MonStatsEx;
+      nMonStats2Idx = (int)D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStats2Idx].MonStatsEx;
       pMonStatsEx = nMonStats2Idx >= 0 && nMonStats2Idx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Idx : nullptr;
       if (!pMonStatsEx) {
         return;

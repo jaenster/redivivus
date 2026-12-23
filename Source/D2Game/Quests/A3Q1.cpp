@@ -194,7 +194,7 @@ void __fastcall InitObjectMode(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg *
 // PlayerNotifyCompleted — Lam Esen's Tome. Broadcast callback (passed to SetStateAndBroadcast). For the given player, if the quest is Completed/FinishedInPreviousGame AND it has the JustCompleted or CannotCompleteQuestInGame transient flag set, push a quest update (msg 0xf) to that player; otherwise no-op. Read-only on the record.
 // 1.14d mac: 0022c975
 BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
     /* GetQuestState(LamEsensTome, state 0xf=FinishedInPreviousGame) — completed
@@ -251,7 +251,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     int32_t nTargetClassId;
     uint32_t nGossipIndex;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
@@ -314,7 +314,7 @@ BOOL __fastcall CompleteQuestStates(::SGAMEDATA * pGame, ::UNIT * pUnit, void * 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eAct ePlayerAct;
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
       pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
       /* GetQuestState(LamEsensTome, state 0=Completed) — bail if player already
                          completed */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
@@ -349,7 +349,7 @@ BOOL __fastcall CompleteQuestStates(::SGAMEDATA * pGame, ::UNIT * pUnit, void * 
 // RewardStatPoints — Lam Esen's Tome reward grant (run via IteratePlayerOrMonsterUnits, after CompleteQuestStates). If the player's record has RewardAwaits set, grant +5 stat points (UNITSTAT_statpts) — Lam Esen's reward — send quest update 0xf, then clear RewardAwaits so the reward is one-time. (NOTE: real-game Lam Esen reward is +5 stat points, matching code; the task's "Golden Bird +20 life" does not apply to this TU.)
 // 1.14d mac: 0023516a
 BOOL __fastcall RewardStatPoints(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
     if (bRewardAwaits == 1) {
@@ -365,7 +365,7 @@ BOOL __fastcall RewardStatPoints(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pAr
 // LockCompletingQuest — Lam Esen's Tome (run via IteratePlayerOrMonsterUnits). For any player who is neither Completed nor RewardAwaits at the moment the quest finalizes in this game, persist QUESTSTATE_CannotCompleteQuestInGame so latecomers cannot re-trigger completion/reward in the current game session.
 // 1.14d mac: 002351f6
 BOOL __fastcall LockCompletingQuest(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
     if (bQuestState != 1) {
@@ -405,16 +405,16 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
     struct UNIT* t2_c7 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(t2_c7);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(t2_c7);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (bQuestCompleted == 1) {
       return;
     }
 
     /* GetQuestState(nQuestIdReal [=LamEsensTome], state 0=Completed) — redundant
                          double-check (decompiler shows same call twice) before advancing to live
-                         state 3 */ bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+                         state 3 */ bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (bQuestCompleted == 1) {
       return;
     }
@@ -573,7 +573,7 @@ BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
     ::UNIT* pVictim = pOperation->sArg.hObject;
     if (!pVictim || UnitGetMode(pVictim) == OBJECT_MODE_NEUTRAL) {
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pOperation->hPlayer)->pQuestRecord[pGame->nDifficulty];
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer)->pQuestRecord[pGame->nDifficulty];
       BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_LamEsensTome, QUESTSTATE_Completed);
       if (bQuestCompleted == 1) {
         UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
@@ -652,7 +652,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // 1.14d mac: 0022cfd1
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
     if (bQuestState == 1) {
@@ -783,7 +783,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pNpcMessages = A3Q1::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
-    pQuestData->nQuestIdReal = QUEST_LamEsensTome;
+    pQuestData->eFilter = QUEST_LamEsensTome;
     pQuestData->nInitNo = 4;
     pQuestData->pStatusFilter = StatusFilter;
     pQuestData->pActiveFilter = ActiveFilter;

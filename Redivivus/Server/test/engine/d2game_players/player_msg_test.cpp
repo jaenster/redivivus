@@ -169,7 +169,7 @@ TEST_CASE("d2game players: 0x3C selects an owned skill on the hand bit 31 names"
     TestPlayer tPlayer(1, "TestMsgSelect");
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     REQUIRE(pData != nullptr);
     // Fire Bolt (36) on the right hand (bit 31 clear), owner -1.
     CHECK(Send(tPlayer, {0x3c, 36, 0, 0, 0x00, 0xff, 0xff, 0xff, 0xff}) == kOk);

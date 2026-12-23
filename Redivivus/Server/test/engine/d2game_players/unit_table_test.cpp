@@ -4,7 +4,7 @@
 // walk over every player meets players only. The 32-bit build reaches the tables through 1.14d's
 // byte offsets (SUnit.cpp ganUnitHashTableBaseOffsets), so a SGAMEDATA grown before pUnitList
 // (D2_MAX_PLAYERS, D2_NUM_ACTS) must move them with it, or the player table reads the monster
-// table's neighbour and PartyBroadcastPlayerToAllUnits halts in GetPlayerData on a non-player.
+// table's neighbour and PartyBroadcastPlayerToAllUnits halts in UnitGetPlayerInfo on a non-player.
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 #include "Redivivus/Server/test/engine/d2game_players/quests_test_scope.h"
 
@@ -63,7 +63,7 @@ TEST_CASE("unit tables: the player walk meets the players only, beside monsters"
         CHECK(UnitGetType(pUnit) == UNIT_PLAYER);
     }
 
-    // The join's broadcast (sUpdateClients): GetPlayerData halts on anything but a player.
+    // The join's broadcast (sUpdateClients): UnitGetPlayerInfo halts on anything but a player.
     D2Game::UNIT::PlayerList::PartyBroadcastPlayerToAllUnits(pGame, tTwo.pUnit);
     tOne.Drain();
     tTwo.Drain();

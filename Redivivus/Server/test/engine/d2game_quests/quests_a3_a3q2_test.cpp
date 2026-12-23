@@ -149,7 +149,7 @@ TEST_CASE("quests: A3Q2 level change, sequence filter, rejoin and InitData") {
     A3Q2::PlayerLeavesGameCallback(pQuest, &tLeave);
     A3Q2::PlayerLeavesGameCallback2(pQuest, &tLeave);
     A3Q2::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_KhalimsWill);
+    CHECK(pQuest->eFilter == QUEST_KhalimsWill);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pQuest->nSequenceQuestId == QUEST_AbleGoToAct3);
     CHECK(pQuest->sStateFunctions.pCallback[4] == A3Q2::ItemPickedUpCallback);

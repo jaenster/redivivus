@@ -410,7 +410,7 @@ BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, in
           break;
       }
 
-      for (int i = 0; i < pTile->nSubTiles; i++) {
+      for (int i = 0; i < pTile->nCompCount; i++) {
         D2GroundSubTileStrc* pSubTile = &pTile->ptCompArray[i];
         const int nSubtileX = pSubTile->nOffsetX + nPosX;
         const int nSubtileY = pTile->ptCompArray[i].nOffsetY + nPosY;
@@ -443,7 +443,7 @@ BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int
           break;
       }
 
-      for (int i = 0; i < pTile->nSubTiles; i++) {
+      for (int i = 0; i < pTile->nCompCount; i++) {
         const int nSubtileX = pTile->ptCompArray[i].nOffsetX + nPosX;
         const int nSubtileY = pTile->ptCompArray[i].nOffsetY + nPosY;
         if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
@@ -478,7 +478,7 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPos
           break;
       }
 
-      for (int i = 0; i < pTile->nSubTiles; i++) {
+      for (int i = 0; i < pTile->nCompCount; i++) {
         const int nSubtileX = pTile->ptCompArray[i].nOffsetX + nPosX;
         const int nSubtileY = pTile->ptCompArray[i].nOffsetY + nPosY;
         if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {

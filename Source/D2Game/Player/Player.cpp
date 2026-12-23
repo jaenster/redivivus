@@ -66,7 +66,7 @@ int32_t * HostPlayerCountOverride() {
 
 // 1.14d mac: 001f6df0
 void __fastcall AllocPlayerInteractedArray(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerData) {
       return;
     }
@@ -99,7 +99,7 @@ static void sFreePartyData(::SGAMEDATA * pGame, D2UnitDataPlayerStrc * pPlayerDa
 
 // 1.14d mac: 001f6e30
 void __fastcall FreeInteractions(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerDataStrc = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerDataStrc = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerDataStrc) {
       return;
     }
@@ -435,7 +435,7 @@ int32_t __fastcall GetPlayerTradeTickOrBusy(::UNIT * pPlayer) {
         return 1;
       }
 
-      pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pPlayer);
       return pPlayerData->bBusy;
     }
 
@@ -444,7 +444,7 @@ int32_t __fastcall GetPlayerTradeTickOrBusy(::UNIT * pPlayer) {
 
 // 1.14d mac: 001f7953
 void __fastcall ClearCutsceneFlag(::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerData->bBusy) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c7);
       exit(-1);
@@ -562,7 +562,7 @@ void __fastcall SetUniqueId(::UNIT * pPlayer, uint32_t dwUniqueId) {
       exit(-1);
     } else {
       D2UnitDataPlayerStrc* pPlayerInfo;
-      pPlayerInfo = D2Common::Units::GetPlayerData(pPlayer);
+      pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pPlayer);
       if (!pPlayerInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x243);
         exit(-1);
@@ -580,7 +580,7 @@ uint32_t __fastcall GetPlayerUniqueId(::UNIT * pPlayer) {
       exit(-1);
     } else {
       D2UnitDataPlayerStrc* pPlayerInfo;
-      pPlayerInfo = D2Common::Units::GetPlayerData(pPlayer);
+      pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pPlayer);
       if (!pPlayerInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x250);
         exit(-1);
@@ -601,7 +601,7 @@ void __fastcall DestroyPortalPair(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
       exit(-1);
     } else {
       D2UnitDataPlayerStrc* pPlayerInfo;
-      pPlayerInfo = D2Common::Units::GetPlayerData(pPlayer);
+      pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pPlayer);
       if (!pPlayerInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25d);
         exit(-1);
@@ -702,7 +702,7 @@ uint32_t __fastcall CheckItemMovePermission(::SGAMEDATA * pGame, ::UNIT * pUnit,
         case UNIT_MONSTER:
           return Monster::MonsterAI::NpcStateIsntZero(pInteractUnit, pUnit);
       }
-    } else if (D2Common::Units::GetPlayerData(pUnit)->bBusy) {
+    } else if (D2Common::Units::UnitGetPlayerInfo(pUnit)->bBusy) {
       return 0;
     }
 

@@ -271,7 +271,7 @@ void __fastcall EvictLRU(GlFloorCacheStrc * pCache) {
         exit(-1);
       }
 
-      tTempItem->pTile->nTextureCacheIndex = 0;
+      tTempItem->pTile->sCacheIndex = 0;
       tTempItem->pTile = 0;
       if (!pCache->pFreeHead) {
         pCache->nUsedCount--;
@@ -304,7 +304,7 @@ void __fastcall InvalidateByIndex(GlFloorCacheStrc * pCache, int nNodeIndex) {
         exit(-1);
       }
 
-      tTempItem->pTile->nTextureCacheIndex = 0;
+      tTempItem->pTile->sCacheIndex = 0;
       tTempItem->pTile = 0;
       if (!pCache->pFreeHead) {
         pCache->nUsedCount--;

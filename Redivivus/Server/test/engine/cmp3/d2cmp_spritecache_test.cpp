@@ -109,10 +109,10 @@ D2GfxDataStrc MonsterOy(int32_t nDirection, int32_t nFrame) {
     t.nClassId = 0;
     t.nMode = 0;
     t.dwUnitToken = Token("OY  ");
-    t.nCompositToken = Token("TR  ");
+    t.dwComponentToken = Token("TR  ");
     t.nArmorToken = Token("LIT ");
     t.nModeToken = Token("TN  ");
-    t.nWeaponClass = Token("HTH ");
+    t.dwWClassToken = Token("HTH ");
     t.nDirection = nDirection;
     t.nFrameNumber = nFrame;
     return t;

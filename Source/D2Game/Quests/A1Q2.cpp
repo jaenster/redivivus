@@ -51,7 +51,7 @@ bool __fastcall QuestDataBool(D2QuestDataStrc * pQuestData) {
 // 0xd=JustCompleted, 0xe=CannotCompleteInGame.
 // 1.14d mac: 0022127a
 BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersBurialGrounds, QUESTSTATE_Completed);
     /* GetQuestState(QUESTSTATE_FinishedInPreviousGame=0xf): carried over from a
@@ -72,7 +72,7 @@ BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
 
 // A1Q2 Sisters' Burial Grounds per-player iterate callback. Mirrors the global quest nStateFlag into the player's QuestRecord step bits, skipping players who are already Completed or RewardAwaits. nStateFlag==2 -> Step0x02 (quest accepted); nStateFlag==3 with prev==1 -> Step0x03; nStateFlag==3 otherwise -> Step0x04 (Blood Raven dead, return to Kashya). Called by IteratePlayerOrMonsterUnits after state transitions.
 BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersBurialGrounds, QUESTSTATE_Completed);
     if (bQuestState == 1) {
@@ -153,13 +153,13 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       return;
     }
 
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
     if (!bQuestState) {
       return;
     }
 
     /* GetQuestState(QUESTSTATE_JustCompleted=0xd): killed self session -> run
-                         completion broadcast/sound */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+                         completion broadcast/sound */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_JustCompleted);
     if (bQuestState && pQuestData->nStateFlag != 5) {
       pQuestData->nQuestPacketFlags = '\0';
       SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 0);
@@ -173,9 +173,9 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       pQuestData->pSequence(pQuestData);
     }
 
-    /* SetQuestState(QUESTSTATE_Completed=0): mark quest turned in */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    /* SetQuestState(QUESTSTATE_Completed=0): mark quest turned in */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     /* UnsetQuestState(QUESTSTATE_RewardAwaits=1): clear pending-reward now that
-                         it's claimed */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+                         it's claimed */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
     SendQuestInfoToUnit(pQuestData->pGame, pQuestArgs->pPlayer);
     if (!pQuestArgs->pPlayer) {
       nLine = -1;
@@ -205,8 +205,8 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     int32_t iTargetId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
-    BOOL bQuestState0 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    BOOL bQuestState1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+    BOOL bQuestState0 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
+    BOOL bQuestState1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
     if (bQuestState1) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, iTargetId, 3);
       return;
@@ -300,7 +300,7 @@ BOOL __fastcall SetRewardForNearbyPlayers(::SGAMEDATA * pGame, ::UNIT * pUnit, v
           }
         }
 
-        pPlayerData = D2Common::Units::GetPlayerData(pUnitLocal);
+        pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnitLocal);
         pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
         /* GetQuestState(QUESTSTATE_Completed=0): skip if already turned in */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersBurialGrounds, QUESTSTATE_Completed);
         /* GetQuestState(QUESTSTATE_RewardAwaits=1): skip if reward already pending */ if (!bQuestState) {
@@ -322,7 +322,7 @@ BOOL __fastcall SetRewardForNearbyPlayers(::SGAMEDATA * pGame, ::UNIT * pUnit, v
 
 // 1.14d mac: 0021848d
 void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersBurialGrounds, QUESTSTATE_Completed);
     if (bIsCompleted == 1) {
@@ -361,7 +361,7 @@ void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pA
 // State ids: 0=Completed,1=RewardAwaits,0xe=CannotCompleteQuestInGame.
 // 1.14d mac: 002215f2
 BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersBurialGrounds, QUESTSTATE_Completed);
     if (bQuestState != 1) {
@@ -383,7 +383,7 @@ BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, ::UNIT * pUnit, voi
 // 1.14d mac: 00221683
 BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     /* GetQuestState(QUESTSTATE_JustCompleted=0xd): play fanfare only for players
-                         credited self session */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+                         credited self session */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SistersBurialGrounds, QUESTSTATE_JustCompleted);
     if (bQuestState == 1) {
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x22, pUnit);
@@ -456,7 +456,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestSpecific->bBloodRavenKilled = true;
     pQuestSpecific->bNotifiedCompletion = 1;
     /* SetQuestRecordState(QUESTSTATE_JustCompleted=0xd): record the Blood
-                         Raven kill on self player */ SetQuestRecordState(pQuestArgs->pGame, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+                         Raven kill on self player */ SetQuestRecordState(pQuestArgs->pGame, pQuestData->eFilter, QUESTSTATE_JustCompleted);
 }
 
 // A1Q2 Sisters' Burial Grounds, state-fn slot 3. Handles area-entry trigger (index 0x11): if quest introduced and nStateFlag&lt;3, advances nStateFlag to 3 and broadcasts state 2 (NotifyQuestStateToPlayer), then syncs step bits to all players. Also handles player-leaves path (pTextControl==1): removes player from participant list and, if nStateFlag==2 and not Completed/RewardAwaits, advances nStateFlag to 3 and resyncs steps.
@@ -495,8 +495,8 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     {
       ::UNIT* pPlayer = pQuestArgs->pPlayer;
       ::SGAMEDATA* pGame = pQuestArgs->pGame;
-      D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pPlayer)->pQuestRecord[pGame->nDifficulty];
-      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) == 1 || D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) == 1) {
+      D2BitBufferStrc* pBitBuffer = D2Common::Units::UnitGetPlayerInfo(pPlayer)->pQuestRecord[pGame->nDifficulty];
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed) == 1 || D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits) == 1) {
         return;
       }
     }
@@ -515,21 +515,21 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     /* If target is Kashya */ if (nTargetClassId == 0x96) {
       BOOL bIsQuestInState;
-      /* GetQuestState(QUESTSTATE_Completed=0): if done, quest is inactive */ bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+      /* GetQuestState(QUESTSTATE_Completed=0): if done, quest is inactive */ bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
       /* If  state 0 (Completed): inactive */ if (bIsQuestInState == 1) {
         return false;
       }
       /* If quest has been given by NPC (status 1) and reward is not yet available:
                          active */ /* GetQuestState(QUESTSTATE_RewardAwaits=1): quest given & reward not yet
                          awaiting -> active */ if (pQuestData->nStateFlag == 1) {
-        bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+        bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
         if (!bIsQuestInState) {
           return true;
         }
       }
 
       /* GetQuestState(QUESTSTATE_RewardAwaits=1): reward awaiting -> active (ready to
-                         turn in) */ /* If reward is available: active */ bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+                         turn in) */ /* If reward is available: active */ bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
       if (bIsQuestInState == 1) {
         return true;
       }
@@ -577,14 +577,14 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 00218d8b
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (bQuestState) {
       return;
     }
 
-    /* GetQuestState(QUESTSTATE_FinishedInPreviousGame=0xf): nothing to restore */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+    /* GetQuestState(QUESTSTATE_FinishedInPreviousGame=0xf): nothing to restore */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame);
     if (bQuestState) {
       return;
     }
@@ -637,7 +637,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->pNpcMessages = A1Q2::aNpcGossipData;
-    pQuestData->nQuestIdReal = QUEST_SistersBurialGrounds;
+    pQuestData->eFilter = QUEST_SistersBurialGrounds;
     pQuestData->bIsActive = '\x01';
     D2QuestDataA1Q2Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA1Q2Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q2.cpp", 0x27f);
     pQuestData->pStatusFilter = 0;

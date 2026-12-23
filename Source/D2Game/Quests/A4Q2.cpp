@@ -134,7 +134,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // [A4Q3 Terror's End] Per-player: mirror the internal nStateFlag progress into the persisted QUEST_TerrorsEnd record. nStateFlag 2 -> set Step0x02; nStateFlag 3 -> Step0x03 (if prev set) else Step0x04. No-op once quest Completed.
 // 1.14d mac: 00239574
 BOOL __fastcall PlayerUpdateTerrorsEndState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
     if (bIsCompleted == 1) {
@@ -249,9 +249,9 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     int nTargetClassId;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
-    BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+    D2BitBufferStrc* pBitBuffer = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+    BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
+    BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_JustCompleted);
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
@@ -333,7 +333,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // [A4Q3 Terror's End] Per-player: if QUEST_TerrorsEnd not yet Completed, mark it CannotCompleteQuestInGame (you joined after Diablo was already killed) and send quest-state packet 0x17. Iterated over party on Diablo death.
 // 1.14d mac: 00239917
 BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
     if (bIsCompleted != 1) {
@@ -349,7 +349,7 @@ BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 0023998b
 BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       SCLIENT* pClient;
@@ -387,7 +387,7 @@ BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg
     D2SCmdQuestDataStrc sPacket50;
     memset(&sPacket50, 0, sizeof(sPacket50));
     PLAYER::Player::CancelInteraction(pGame, pUnit);
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     pPlayerData->bBusy = 1;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
     pQuestData->pQuestSpecificData.pA4Q2->pPlayerUnit = pUnit;
@@ -522,7 +522,7 @@ static void __stdcall SetTerrorsEndCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit
 // [A4Q3 Terror's End] Party-member callback: if QUEST_TerrorsEnd not Completed for this player and they are physically in Act IV, complete the quest via SetTerrorsEndCompleted. pGame is the SGAMEDATA.
 // 1.14d mac: 0023643e
 void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
     if (bIsCompleted == 1) {
@@ -562,7 +562,7 @@ BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 // [A4Q3 Terror's End] Per-player notify: send quest-update packet (quest 0x17) only when the quest is Completed/FinishedInPreviousGame AND freshly transitioned (JustCompleted or CannotCompleteQuestInGame); otherwise no-op. Used as the broadcast callback for SetStateAndBroadcast.
 // 1.14d mac: 002396e4
 BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
     if (bResult || (bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_FinishedInPreviousGame) , bResult != 0)) {
@@ -588,8 +588,8 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x67 && pQuestData->nStateFlag == 2) {
       ::SGAMEDATA* pGame;
       pGame = pQuestArgs->pGame;
-      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
-      bIsCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+      bIsCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_Completed);
       if (bIsCompleted == 1) {
         return;
       }
@@ -645,7 +645,7 @@ void __stdcall EnableHarrogathWaypoint(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    D2WaypointStrc* pWaypoint = D2Common::Units::GetPlayerData(pUnit)->pWaypoint[pGame->nDifficulty];
+    D2WaypointStrc* pWaypoint = D2Common::Units::UnitGetPlayerInfo(pUnit)->pWaypoint[pGame->nDifficulty];
     D2Common::Waypoints::EnableWaypoint(pWaypoint, nWaypointId);
 }
 
@@ -657,7 +657,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Step0x09);
     if (!bQuestState) {
@@ -677,7 +677,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     BOOL bQuestStateFlag;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     if (pQuestArgs->pGame->bExpansion) {
       /* GetQuestState(TerrorsEnd, Step0x09) — portal/go-to-Act5 flag set? */ bQuestStateFlag = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Step0x09);
@@ -690,12 +690,12 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
       }
     }
 
-    bQuestStateFlag = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    bQuestStateFlag = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (bQuestStateFlag) {
       return;
     }
 
-    bQuestStateFlag = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+    bQuestStateFlag = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame);
     if (bQuestStateFlag) {
       return;
     }
@@ -731,7 +731,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     ROOM** ppAdjacentRooms;
     uint32_t nAdjacentRoomCount;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
     if (bCompleted == 1) {
@@ -926,7 +926,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pNpcMessages = A4Q2::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
-    pQuestData->nQuestIdReal = QUEST_TerrorsEnd;
+    pQuestData->eFilter = QUEST_TerrorsEnd;
     pQuestData->nInitNo = 4;
     pQuestData->pStatusFilter = 0;
     pQuestData->pActiveFilter = ActiveFilter;
@@ -1144,7 +1144,7 @@ BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
       return 0;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->hPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
     /* GetQuestState(QUEST_TerrorsEnd=0x1a, JustCompleted=0xd): also accept
@@ -1175,7 +1175,7 @@ BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
                          to Act5/Harrogath */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
       /* SetQuestState(QUEST_AbleGoToAct5=0x1c, JustCompleted=0xd): mark newly-granted self game (drives the 0x5D/0x61 client packets below) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted);
       pPlayerClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x55a);
-      pPlayerData = D2Common::Units::GetPlayerData(pOperation->hPlayer);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer);
       if (pPlayerClient) {
         nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->hPlayer);
         if (!nTradeTick) {

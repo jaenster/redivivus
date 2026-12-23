@@ -113,7 +113,7 @@ BOOL __stdcall AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint
       LRUCache::MoveToFront(&gSpriteCacheLru, pTile->ptLRUCache);
       return 1;
     }
-    if (!pTile->nSubTiles) {
+    if (!pTile->nCompCount) {
       return 0;
     }
 
@@ -299,7 +299,7 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
               }
             }
           }
-          nToken = pGfxData->nCompositToken;
+          nToken = pGfxData->dwComponentToken;
           if ((char)nToken != ' ') {
             *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
@@ -329,7 +329,7 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
               }
             }
           }
-          nToken = pGfxData->nWeaponClass;
+          nToken = pGfxData->dwWClassToken;
           if ((char)nToken != ' ') {
             *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
@@ -1674,9 +1674,9 @@ static uint32_t __stdcall sLoadDCCAndCache(D2CelFileCacheEntryStrc * pCelEntry, 
     pCacheBlock->eUnitType = pGfxData->eUnitType;
     pCacheBlock->nUnitToken = pGfxData->dwUnitToken;
     pCacheBlock->nModeToken = pGfxData->nModeToken;
-    pCacheBlock->nCompositToken = pGfxData->nCompositToken;
+    pCacheBlock->nCompositToken = pGfxData->dwComponentToken;
     pCacheBlock->nArmorToken = pGfxData->nArmorToken;
-    pCacheBlock->nWeaponClass = pGfxData->nWeaponClass;
+    pCacheBlock->nWeaponClass = pGfxData->dwWClassToken;
     pCacheBlock->tGfxBlock.pCacheEntry = ppLruEntry;
     if (!(pCelEntry->byCacheFlags & 1)) {
       pCacheBlock->nClassId = pGfxData->nClassId;
@@ -1712,9 +1712,9 @@ static BOOL __stdcall sLoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int3
       memset(pCacheBlock, 0, sizeof(*pCacheBlock));
       pCacheBlock->nUnitToken = pGfxData->dwUnitToken;
       pCacheBlock->nModeToken = pGfxData->nModeToken;
-      pCacheBlock->nCompositToken = pGfxData->nCompositToken;
+      pCacheBlock->nCompositToken = pGfxData->dwComponentToken;
       pCacheBlock->nArmorToken = pGfxData->nArmorToken;
-      pCacheBlock->nWeaponClass = pGfxData->nWeaponClass;
+      pCacheBlock->nWeaponClass = pGfxData->dwWClassToken;
       pCacheBlock->tGfxBlock.pCacheEntry = pCacheEntry;
       uint32_t nLoadSize = 0;
       if (!(pCelEntry->byCacheFlags & 1)) {

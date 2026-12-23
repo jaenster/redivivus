@@ -215,14 +215,14 @@ DWORD __stdcall sServerThread(D2QServerStrc * pQServer) {
           if (pClient) {
             EnterCriticalSection(&pClient->clientLock);
             int nReceived = 0;
-            if (pClient->nBytesRead <= sizeof(pClient->aRecvBuffer)) {
-              nReceived = recv(hSocket, pClient->aRecvBuffer + pClient->nBytesRead, sizeof(pClient->aRecvBuffer) - pClient->nBytesRead, 0);
+            if (pClient->nMsgBuffSize <= sizeof(pClient->aRecvBuffer)) {
+              nReceived = recv(hSocket, pClient->aRecvBuffer + pClient->nMsgBuffSize, sizeof(pClient->aRecvBuffer) - pClient->nMsgBuffSize, 0);
             }
             LeaveCriticalSection(&pClient->clientLock);
             if (nReceived != -1) {
               if (nReceived) {
                 EnterCriticalSection(&pClient->clientLock);
-                pClient->nBytesRead += nReceived;
+                pClient->nMsgBuffSize += nReceived;
                 LeaveCriticalSection(&pClient->clientLock);
                 QSrvProcessMsg(pQServer, pClient);
                 SetEvent(pQServer->hEmptyEvent);

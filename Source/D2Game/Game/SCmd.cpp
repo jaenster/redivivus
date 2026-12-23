@@ -1064,13 +1064,13 @@ void __stdcall Unknown1(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3) {
 void __fastcall SendChatStart(SCLIENT * pClient, D2SCmdChatStartStrc * pPacket) {
     D2SCmdChatStartStrc sPacket;
     char cCur;
-    int nLen = (int)strlen(pPacket->szMessage);
+    int nLen = (int)strlen(pPacket->bCustomText);
     if ((uint32_t)nLen >= CHAT_MAX_CHAR_LENGTH) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ba);
       exit(-1);
     }
-    if (pPacket->szMessage[0xff] != '\0') {
-      pPacket->szMessage[0xff] = '\0';
+    if (pPacket->bCustomText[0xff] != '\0') {
+      pPacket->bCustomText[0xff] = '\0';
     }
 
     sPacket.nPacketId = pPacket->nPacketId;
@@ -1083,7 +1083,7 @@ void __fastcall SendChatStart(SCLIENT * pClient, D2SCmdChatStartStrc * pPacket) 
     uint32_t nNameLen = Storm::Source::SSTR::SStrCopy(sPacket.szName, pPacket->szName, sizeof(sPacket.szName));
     char* const pPacketBytes = reinterpret_cast<char*>(&sPacket);
     char* const pMessage = pPacketBytes + offsetof(D2SCmdChatStartStrc, szName) + nNameLen + 1;
-    const uint32_t nMsgLen = Storm::Source::SSTR::SStrCopy(pMessage, pPacket->szMessage, 0x100);
+    const uint32_t nMsgLen = Storm::Source::SSTR::SStrCopy(pMessage, pPacket->bCustomText, 0x100);
     const size_t nSize = nMsgLen + (pMessage - pPacketBytes) + 1;
     sQueuePacketForClient(pClient, &sPacket.nPacketId, nSize);
 }
@@ -1093,7 +1093,7 @@ void __fastcall SendSystemMsg(SCLIENT * pClient, D2SCmdSystemMsgStrc * pEventPac
     int nCopyCount;
     uint8_t pktBuf[40];
     char cCur;
-    int nLen = (int)strlen(pEventPacket->szName1);
+    int nLen = (int)strlen(pEventPacket->bPlayerName);
     if ((uint32_t)nLen >= MAX_PLR_NAME_LEN) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5da);
       exit(-1);
@@ -1126,7 +1126,7 @@ void __fastcall QueueThreeBytePacket(SCLIENT * pClient, uint8_t * pPacket) {
 // Sends opcode 0x5B player-join packet to pClient describing pUnit. Fills D2SCmdNewClientStrc with GUID, class, level, party ID, guild flags, character name, guild tag, and guild name from pOtherClient. After the join packet, also sends the pet list if pUnit is a player unit.
 void __fastcall SendPlayerJoin(SCLIENT * pClient, ::UNIT * pUnit, SCLIENT * pOtherClient) {
     D2SCmdNewClientStrc packet;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     memset(&packet, 0, sizeof(packet));
     packet.nPacketId = 0x5b;
     int nUnitGUID;
@@ -1276,7 +1276,7 @@ static BOOL __stdcall sShouldSendPartyLifeUpdate(::UNIT * pTarget, int32_t nLife
       return 0;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pRecipient);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pRecipient);
     if (!pPlayerData) {
       return 0;
     }
@@ -1970,7 +1970,7 @@ void __fastcall SendPortalOwnership(::SGAMEDATA * pGame, SCLIENT * pClient, uint
       nOwnerGUID = Objects::GetUnitGUIDFromUnitTimerArg(pUnit);
       pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nOwnerGUID);
       if (pUnit) {
-        Storm::Source::SSTR::SStrCopy((char*)(aPacket + 5), D2Common::Units::GetPlayerData(pUnit)->szCharName, 0x10);
+        Storm::Source::SSTR::SStrCopy((char*)(aPacket + 5), D2Common::Units::UnitGetPlayerInfo(pUnit)->szCharName, 0x10);
         *(uint32_t*)((char*)&aPacket + 1) = UnitGetId(pUnit);
         *(uint32_t*)((char*)&aPacket + 21) = dwPortalObjGUID;
         *(uint32_t*)((char*)&aPacket + 25) = dwPortalGUIDArg;
@@ -2536,7 +2536,7 @@ BOOL __fastcall SendAllSocketedItems(SCLIENT * pClient, ::UNIT * pUnit, uint32_t
     _bHasInv = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
     if (_bHasInv) {
       ::UNIT* pSocketItem;
-      nRemovedFlag = D2Common::ITEMS::Items::CheckFlag(eItemFlags, ITEM_FLAG_REMOVED);
+      nRemovedFlag = D2Common::ITEMS::Items::ITEMSTestFlags(eItemFlags, ITEM_FLAG_REMOVED);
       if (!nRemovedFlag && pUnit->pInventory) {
         for (pSocketItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pSocketItem; pSocketItem = D2Common::INVENTORY::Inventory::GetNextItem(pSocketItem)) {
           pSocketedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pSocketItem);

@@ -62,7 +62,7 @@ static uint32_t PlayerMultiplyer2[9] = {
 namespace D2Game::Monster {
 
 D2MonPropTxt * __fastcall GetMonPropTxtRecord(int32_t nClassId) {
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     if (pMonStatsTxt) {
       short int nMonPropIndex;
       nMonPropIndex = pMonStatsTxt->MonProp;
@@ -149,7 +149,7 @@ void __fastcall SetVelocityAndTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, in
       nClassId = UnitGetClass(pUnit);
       nUnitMode = UnitGetMode(pUnit);
       if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-        pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+        pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId;
         goto set_velocity_and_transition;
       }
     }
@@ -189,7 +189,7 @@ void __fastcall FreeAllResources(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     if (pUnit) {
       int nClassId = UnitGetClass(pUnit);
-      pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     }
     if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, interact)) {
       UNIT::SUnit::FreeInventoryItems(pGame, pUnit);
@@ -489,7 +489,7 @@ void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int3
 // MONSTER_GetMonStats2Txt: the monstats2 record of a monstats class, inlined into its callers.
 static D2_FORCEINLINE D2MonStats2Txt * MONSTER_GetMonStats2Txt(int nClassId) {
     if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-      int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+      int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId].MonStatsEx;
       if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
         return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nMonStats2Id];
       }
@@ -690,7 +690,7 @@ void __fastcall FillDataMonster(::SGAMEDATA * pGame, ROOM * pRoom, ::UNIT * pUni
     if (!pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = 0;
     } else {
-      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId;
     }
 
     pUnitDataMonster->pMonStatsTxt = pMonStatsTxt;
@@ -727,7 +727,7 @@ void __fastcall FillDataMonster(::SGAMEDATA * pGame, ROOM * pRoom, ::UNIT * pUni
 BOOL __fastcall TransformMonsterClass(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nMonStatId, DWORD nUpdateFlags) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       D2MonStatsTxt* pMonStatsTxt;
-      if (!(pMonStatsTxt = (int)nMonStatId >= 0 && (int)nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatId : nullptr)) {
+      if (!(pMonStatsTxt = (int)nMonStatId >= 0 && (int)nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatId : nullptr)) {
         return 0;
       }
       if (!(pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {

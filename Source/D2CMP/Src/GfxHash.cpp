@@ -170,7 +170,7 @@ static uint32_t sCalcHashKey(D2GfxDataStrc * pGfxData, uint32_t * pnDirectionDiv
       nHashAccum = Storm::Source::SSTR::SStrHash(pGfxData->szFilename, 1, 0);
       nHashAccum += *pnDirectionIndex;
     } else {
-      nHashAccum = pGfxData->nWeaponClass + pGfxData->nModeToken + pGfxData->nArmorToken + pGfxData->nCompositToken + pGfxData->dwUnitToken + nDirIdx;
+      nHashAccum = pGfxData->dwWClassToken + pGfxData->nModeToken + pGfxData->nArmorToken + pGfxData->dwComponentToken + pGfxData->dwUnitToken + nDirIdx;
     }
 
     return ((nHashAccum >> 8 ^ nHashAccum) >> 0x10 ^ nHashAccum >> 8 ^ nHashAccum) & 0x1fff;
@@ -179,21 +179,21 @@ static uint32_t sCalcHashKey(D2GfxDataStrc * pGfxData, uint32_t * pnDirectionDiv
 D2GfxHashEntryStrc * __fastcall FindEntryByGfxData(D2GfxHashTableStrc * pHashTable, D2GfxDataStrc * pGfxData, int * pnDirIdx, uint32_t * pnFrameStep, D2CelFileCacheEntryStrc * pCelEntry) {
     uint32_t nHashKey = sCalcHashKey(pGfxData, pnFrameStep, (uint32_t*)pnDirIdx, pCelEntry);
     int nUnitToken = pGfxData->dwUnitToken;
-    int nCompositToken = pGfxData->nCompositToken;
+    int nCompositToken = pGfxData->dwComponentToken;
     int nArmorToken = pGfxData->nArmorToken;
     for (D2GfxHashEntryStrc* pEntry = pHashTable->apBuckets[nHashKey]; pEntry; pEntry = pEntry->pNext) {
       if (pGfxData->eUnitType == NUM_UNITTYPE && (pGfxData->dwFlags & 2)) {
-        if (nUnitToken == pEntry->nUnitToken && nCompositToken == pEntry->nCompositToken && nArmorToken == pEntry->nArmorToken && pGfxData->nModeToken == pEntry->nModeToken && pGfxData->nWeaponClass == pEntry->nWeaponClass
+        if (nUnitToken == pEntry->nUnitToken && nCompositToken == pEntry->nCompositToken && nArmorToken == pEntry->nArmorToken && pGfxData->nModeToken == pEntry->nModeToken && pGfxData->dwWClassToken == pEntry->nWeaponClass
             && pGfxData->nOverlayId == pEntry->nClassOrOverlayId && *pnDirIdx == pEntry->nDirIndex) {
           return pEntry;
         }
       } else if (pGfxData->eUnitType == UNIT_ITEM || pGfxData->eUnitType == UNIT_MISSILE) {
-        if (nUnitToken == pEntry->nUnitToken && nCompositToken == pEntry->nCompositToken && nArmorToken == pEntry->nArmorToken && pGfxData->nModeToken == pEntry->nModeToken && pGfxData->nWeaponClass == pEntry->nWeaponClass
+        if (nUnitToken == pEntry->nUnitToken && nCompositToken == pEntry->nCompositToken && nArmorToken == pEntry->nArmorToken && pGfxData->nModeToken == pEntry->nModeToken && pGfxData->dwWClassToken == pEntry->nWeaponClass
             && pGfxData->nClassId == pEntry->nClassOrOverlayId && *pnDirIdx == pEntry->nDirIndex) {
           return pEntry;
         }
       } else {
-        if (nUnitToken == pEntry->nUnitToken && nCompositToken == pEntry->nCompositToken && nArmorToken == pEntry->nArmorToken && pGfxData->nModeToken == pEntry->nModeToken && pGfxData->nWeaponClass == pEntry->nWeaponClass
+        if (nUnitToken == pEntry->nUnitToken && nCompositToken == pEntry->nCompositToken && nArmorToken == pEntry->nArmorToken && pGfxData->nModeToken == pEntry->nModeToken && pGfxData->dwWClassToken == pEntry->nWeaponClass
             && *pnDirIdx == pEntry->nDirIndex) {
           return pEntry;
         }
@@ -212,10 +212,10 @@ D2GfxHashEntryStrc * __fastcall AllocCacheEntry(D2PoolManagerStrc * pMemory, D2G
     pCacheBlock = 0;
     uint32_t nHashKey = sCalcHashKey(pGfxData, (uint32_t*)&pCacheBlock, (uint32_t*)&pNewEntry->nDirIndex, pCelEntry);
     pNewEntry->nUnitToken = nGfxDataSaved->dwUnitToken;
-    pNewEntry->nCompositToken = nGfxDataSaved->nCompositToken;
+    pNewEntry->nCompositToken = nGfxDataSaved->dwComponentToken;
     pNewEntry->nArmorToken = nGfxDataSaved->nArmorToken;
     pNewEntry->nModeToken = nGfxDataSaved->nModeToken;
-    pNewEntry->nWeaponClass = nGfxDataSaved->nWeaponClass;
+    pNewEntry->nWeaponClass = nGfxDataSaved->dwWClassToken;
     UNIT_TYPE nEntryType = nGfxDataSaved->eUnitType;
     if (nEntryType == NUM_UNITTYPE && nGfxDataSaved->dwFlags & 2) {
       pNewEntry->nClassOrOverlayId = nGfxDataSaved->nOverlayId;

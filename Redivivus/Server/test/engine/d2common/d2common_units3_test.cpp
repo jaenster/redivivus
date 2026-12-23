@@ -101,7 +101,7 @@ TEST_CASE("d2common: a monster's walk speed is its monstats walk or run speed ti
     D2cScope tScope;
     UNIT * pUnit = D2cSpawnMonster(kSkeleton, 0, 0);
     REQUIRE(pUnit != nullptr);
-    D2MonStatsTxt * pTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + kSkeleton;
+    D2MonStatsTxt * pTxt = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + kSkeleton;
     const int nWalk = pTxt->wWalkAnimSpeed;
     const int nRun = pTxt->wRunAnimSpeed;
     const int16_t nSavedSpeed = pUnit->nAnimSpeed;
@@ -505,7 +505,7 @@ TEST_CASE("d2common: size, overlay, corpse and walk speed of a monster whose row
     D2StatListExStrc * pStats = pUnit->pStatsEx;
     pUnit->pStatsEx = nullptr;
     Units::SetAnimSpeedForMonster(pUnit);
-    const int nWalk = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[kSkeleton].wWalkAnimSpeed;
+    const int nWalk = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[kSkeleton].wWalkAnimSpeed;
     CHECK(pUnit->nAnimSpeed == nWalk);
     pUnit->pStatsEx = pStats;
 
@@ -547,7 +547,7 @@ TEST_CASE("d2common: CanSwitchAI is monstats switchai for non-bosses with a walk
     int nYes = 0;
     for (int i = 0; i < pTables->nMonsterStats; i++) {
         CAPTURE(i);
-        D2MonStatsTxt * p = pTables->pTxtMonStats + i;
+        D2MonStatsTxt * p = pTables->ptMonsterStats + i;
         const bool bExpected = MT::GetSomeMonsterStatFlag(i, 2) && !(p->aFlagBytes[0] & 0x40) && (p->aFlagBytes[2] & 0x01);
         CHECK(Units::CanSwitchAI(i) == (bExpected ? 1 : 0));
         nYes += bExpected ? 1 : 0;

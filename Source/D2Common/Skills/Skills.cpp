@@ -670,11 +670,11 @@ uint32_t __fastcall GetSequenceId(UNIT * pUnit, D2SkillStrc * pSkill) {
 static UNIT * __stdcall sGetWeaponByHand(int32_t nBodyLoc, D2InventoryStrc * pInventory) {
     UNIT* pWeapon;
     if (nBodyLoc == 5) {
-      pWeapon = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+      pWeapon = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
       return pWeapon;
     }
 
-    pWeapon = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    pWeapon = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
     return pWeapon;
 }
 
@@ -770,8 +770,8 @@ static BOOL __stdcall sCheckWeaponRequirements(UNIT * pUnit, D2SkillStrc * pSkil
       return 0;
     }
 
-    UNIT* pRightItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
-    pUnit = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    UNIT* pRightItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
+    pUnit = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
     if (psSkillFields->skill == 4 || psSkillFields->skill == 5) {
       UNIT* pActiveWeapon;
       pActiveWeapon = INVENTORY::Inventory::GetEquipedWeapon(pInventory);
@@ -1620,7 +1620,7 @@ int __stdcall CheckAnimModeForMonster(int32_t eAnimMode, int32_t nMonId) {
     uint32_t uAnimFlag = gdwAnimModeValidFlagsTable[eAnimMode];
     while (true) {
       if (nMonId >= 0 && nMonId < ITEMS::Items::sgptDataTable->nMonsterStats) {
-        int nMonStats2Id = ITEMS::Items::sgptDataTable->pTxtMonStats[nMonId].MonStatsEx;
+        int nMonStats2Id = ITEMS::Items::sgptDataTable->ptMonsterStats[nMonId].MonStatsEx;
         D2MonStats2Txt* pMonStats2 = nMonStats2Id >= 0 && nMonStats2Id < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id : nullptr;
         if (pMonStats2 ? pMonStats2->mDT[(int)uAnimFlag >> 3] & Fog::BitBuffer::gadwBitMasks[uAnimFlag & 7] : 0) {
           return uAnimFlag;
@@ -1806,7 +1806,7 @@ uint32_t __stdcall D2CheckIfCorpseIsConsumable(UNIT * pUnit, int32_t bCheckDead)
       return 0;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? &ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId] : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? &ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatsId] : nullptr;
     return pMonStatsTxt->Velocity != 0;
 }
 
@@ -2388,7 +2388,7 @@ void __stdcall CalcKickDamage(UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage
     UNIT* pOtherHand = nullptr;
     if (pWeapon) {
       int32_t eBodyLoc = ITEMS::Items::GetBodyLocation(pWeapon);
-      pOtherHand = INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == INVBODYLOC_RARM ? INVBODYLOC_LARM : INVBODYLOC_RARM);
+      pOtherHand = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eBodyLoc == INVBODYLOC_RARM ? INVBODYLOC_LARM : INVBODYLOC_RARM);
     }
 
     if (ITEMS::Items::ITEMSIsA(pWeapon, ITEMTYPE_WEAPON_TYPE) && ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pWeapon) && Stats::StatsEx::SeverItemGetOwner(pWeapon, nullptr)) {
@@ -2401,7 +2401,7 @@ void __stdcall CalcKickDamage(UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage
       Stats::StatsEx::SetItemStatActive(pUnit, pOtherHand, 0);
     }
 
-    UNIT* pBoots = INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_FEET);
+    UNIT* pBoots = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_FEET);
     if (pBoots && UnitGetType(pBoots) == UNIT_ITEM) {
       D2ItemsTxt* pBootsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pBoots));
       if (pBootsTxt) {

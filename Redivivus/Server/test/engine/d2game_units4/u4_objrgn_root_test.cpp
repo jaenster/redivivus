@@ -256,7 +256,7 @@ TEST_CASE("units4: Tools of the Trade auto-completes for a party member of level
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(0, "U4Tools");
     REQUIRE(tP.Ok());
-    D2BitBufferStrc * pRec = D2Common::Units::GetPlayerData(tP.pUnit)->pQuestRecord[tP.pGame->nDifficulty];
+    D2BitBufferStrc * pRec = D2Common::Units::UnitGetPlayerInfo(tP.pUnit)->pQuestRecord[tP.pGame->nDifficulty];
     REQUIRE(pRec != nullptr);
     namespace QR = D2Common::QuestRecord;
     // A fresh level-1 character: below 8 nothing changes (D2GameRoot AutoCompleteIfHighLevel).

@@ -330,7 +330,7 @@ int32_t __fastcall DamageGetMonsterColdEffect(::SGAMEDATA * pGame, ::UNIT * pMon
     if (pMonster && UnitGetType(pMonster) == UNIT_MONSTER) {
       int nVictimClassId;
       nVictimClassId = UnitGetClass(pMonster);
-      D2MonStatsTxt* pMonStatsTxt = nVictimClassId >= 0 && nVictimClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nVictimClassId : nullptr;
+      D2MonStatsTxt* pMonStatsTxt = nVictimClassId >= 0 && nVictimClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nVictimClassId : nullptr;
       if (pMonStatsTxt) {
         return (int)pMonStatsTxt->aColdEffect[pGame->nDifficulty];
       }
@@ -354,7 +354,7 @@ static void __stdcall sDamageApplyCold(::UNIT * pUnit, int32_t nColdLength, ::UN
       nColdEffectPct = -0x32;
     } else {
       const int nMonClassId = UnitGetClass(pUnit2);
-      D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
+      D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonClassId : nullptr;
       if (!pMonStatsTxt) {
         nColdEffectPct = -0x32;
       } else {
@@ -631,7 +631,7 @@ static void sDamageApplyUndeadBonusDamage(D2DamageStrc * pDamage, ::UNIT * pUnit
 static inline D2MonStatsTxt * DAMAGE_GetUnitMonStatsTxt(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       const int nClassId = UnitGetClass(pUnit);
-      return nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      return nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     }
     return nullptr;
 }
@@ -2209,7 +2209,7 @@ static void __stdcall sDamageReduceEquipmentDurability(::SGAMEDATA * pGame, ::UN
     }
 
     do {
-      pUnitResult = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, gaArmorDurabilityWeights[i * 2]);
+      pUnitResult = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, gaArmorDurabilityWeights[i * 2]);
       if (pUnitResult) {
         uRandSlot = D2Common::ITEMS::Items::ITEMSIsA(pUnitResult, ITEMTYPE_AnyArmor);
         if (uRandSlot) {
@@ -2631,8 +2631,8 @@ static int32_t sDamageGetPassiveWeaponBlock(::UNIT * pUnit) {
     ::UNIT* pRightWeapon = 0;
     ::UNIT* pLeftWeapon = 0;
     if (pInventory) {
-      pRightWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
-      pLeftWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+      pRightWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
+      pLeftWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
     }
 
     D2StatStrc aStatEntries[32];

@@ -1824,7 +1824,7 @@ int32_t __fastcall HirelingFollowOwnerAction(::SGAMEDATA * pGame, ::UNIT * pOwne
     D2SeedStrc* pSeed = &pMerc->sSeed;
     D2DynamicPathStrc* pOwnerPath = pOwner->pPath.pDynamicPath;
     eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOwner);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOwner);
     int32_t nOwnerTargetX = D2Common::PATH::DynamicPath::GetXSP3(pOwnerPath);
     int32_t nOwnerTargetY = D2Common::PATH::DynamicPath::GetYSP3(pOwnerPath);
     switch (nAction) {
@@ -2023,7 +2023,7 @@ int32_t __fastcall PetExecuteMovementBehavior(::SGAMEDATA * pGame, ::UNIT * pOwn
     eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
     uint32_t nTargetX = 0;
     uint32_t nTargetY = 0;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOwner);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOwner);
     int32_t nOwnerTargetX = D2Common::PATH::DynamicPath::GetXSP3(pOwnerPath);
     int32_t nOwnerTargetY = D2Common::PATH::DynamicPath::GetYSP3(pOwnerPath);
     int32_t nPetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
@@ -2254,7 +2254,7 @@ int __fastcall PetEvaluateMovementPriority(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     eD2PlayerAnimMode eOwnerAnimMode;
     eOwnerAnimMode = UnitGetMode(pOwner);
     D2UnitDataPlayerStrc* pOwnerData;
-    pOwnerData = D2Common::Units::GetPlayerData(pOwner);
+    pOwnerData = D2Common::Units::UnitGetPlayerInfo(pOwner);
     int32_t nPetCount;
     nPetCount = PLAYER::PlayerPets::PetsGetTotalPetCount(pOwner);
     pUnitDataPlayerInteractedNPC += nPetCount >> 1;
@@ -2851,7 +2851,7 @@ void __fastcall ThinkHireable(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     if (nDistance <= 1) {
       uint8_t nStepRadius = nSteps - 1;
       D2DynamicPathStrc* pOwnerPath = pOwner->pPath.pDynamicPath;
-      D2Common::Units::GetPlayerData(pOwner);
+      D2Common::Units::UnitGetPlayerInfo(pOwner);
       int32_t nTargetX = D2Common::PATH::DynamicPath::GetXSP3(pOwnerPath);
       int32_t nTargetY = D2Common::PATH::DynamicPath::GetYSP3(pOwnerPath);
       SetPathOverrides(pUnit, 7, 0, 0);
@@ -3096,7 +3096,7 @@ BOOL __fastcall TryCastRateLimitedSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
       if (nMapAiIdxOrFrameDiff > 700) {
         pAiGeneral->nArgs[0] = 0;
       }
-    } else if (pUnit && (nClassId = UnitGetClass(pUnit) , pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) && (eSkill = (eD2Skills)pMonStatsTxt->aSkill[0] , (int)eSkill >= 0) && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
+    } else if (pUnit && (nClassId = UnitGetClass(pUnit) , pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr) && (eSkill = (eD2Skills)pMonStatsTxt->aSkill[0] , (int)eSkill >= 0) && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       UnitCastSkill(pGame, pUnit, MMODE_ATTACK1, eSkill, nullptr, pMapAiData->pPosition[nMapAiIdxOrFrameDiff].nXpos, pMapAiData->pPosition[nMapAiIdxOrFrameDiff].nYpos);
       pAiGeneral->nArgs[0]++;
       pAiGeneral->nArgs[1] = pGame->dwGameFrame;
@@ -3298,7 +3298,7 @@ static inline D2MonStatsTxt * MonStatsLineSplitChecks(int nClassId) {
     if (!(nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return 0;
     }
-    return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+    return &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId];
 }
 
 static D2_FORCEINLINE uint32_t MonStatsGenericSpawnFlag(int nClassId) {
@@ -4798,7 +4798,7 @@ int32_t __fastcall CalcRiskAncientsAndDiablo(::SGAMEDATA * pGameStrc, ::UNIT * p
     // A monster target that is not in MonStats, or is harmless (npcs, critters, traps, hydras), carries no risk.
     if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER) {
       nMonClassId = UnitGetClass(pTargetUnit);
-      pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
+      pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonClassId : nullptr;
       if (!pMonStatsTxt) {
         return 0;
       }

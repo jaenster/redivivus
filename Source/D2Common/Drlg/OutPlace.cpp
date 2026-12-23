@@ -2400,10 +2400,10 @@ static DRLG_LEVEL * sFixDrlgLevelForSpiderForest(DRLG_LEVEL * pLevel) {
             continue;
         }
 
-        aSubLevels[nParent].apLinks[aSubLevels[nParent].nLinkCount] = pNew;
+        aSubLevels[nParent].apLinks[aSubLevels[nParent].nBranch] = pNew;
         pNew->pParent = &aSubLevels[nParent];
-        aSubLevels[nParent].nLinkCount++;
-        if (aSubLevels[nParent].nLinkCount > JUNGLE_MAX_ATTACH) {
+        aSubLevels[nParent].nBranch++;
+        if (aSubLevels[nParent].nBranch > JUNGLE_MAX_ATTACH) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x63e);
             exit(-1);
         }
@@ -2478,7 +2478,7 @@ retry:
                 pExitMap[(bRight ? -1 : 1) + nGridW * y + x] = 2;
             }
 
-            for (j = 0; j < aSubLevels[i].nLinkCount; j++) {
+            for (j = 0; j < aSubLevels[i].nBranch; j++) {
                 switch (aSubLevels[i].apLinks[j]->nDirection) {
                 case 0:
                     pExitMap[nGridY * nGridW + nGridX] = 1;

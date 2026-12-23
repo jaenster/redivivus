@@ -160,7 +160,7 @@ uint32_t __stdcall ResolveWeaponClass(UNIT * pUnit, int32_t nUnitType, int32_t n
         {
           pEquippedItem = 0;
           if (pInventory) {
-            pEquippedItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+            pEquippedItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
             if (pEquippedItem) {
               bItemValid = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pEquippedItem);
               if (bItemValid) {
@@ -175,7 +175,7 @@ uint32_t __stdcall ResolveWeaponClass(UNIT * pUnit, int32_t nUnitType, int32_t n
               }
             }
 
-            pEquippedItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+            pEquippedItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
             if (pEquippedItem) {
               bItemValid = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pEquippedItem);
               if (!bItemValid) {
@@ -197,13 +197,13 @@ uint32_t __stdcall ResolveWeaponClass(UNIT * pUnit, int32_t nUnitType, int32_t n
             return *(uint32_t*)pCharStatsTxt->basewclass;
           }
 
-          pRightArmItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+          pRightArmItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
           bItemValid = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightArmItem);
           if (!bItemValid) {
             pRightArmItem = 0;
           }
 
-          pLeftArmItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+          pLeftArmItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
           bItemValid = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftArmItem);
           if (!bItemValid) {
             pLeftArmItem = 0;

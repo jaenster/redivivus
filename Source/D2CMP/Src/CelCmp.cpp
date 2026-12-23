@@ -2262,7 +2262,7 @@ void __stdcall DrawCelFrameCentered(D2GfxDataStrc * pGfxData, int32_t nDrawX, in
     }
 }
 
-uint32_t __stdcall CheckGfxDataIndexInRange(D2GfxDataStrc * pGfxData) {
+uint32_t __stdcall ValidCelContext(D2GfxDataStrc * pGfxData) {
     DC6* pDC6 = pGfxData->pDC6;
     if (!pDC6) {
       return 0;
@@ -2289,7 +2289,7 @@ DC6Block * __stdcall GetDC6BlockFromGfxData(D2GfxDataStrc * pCelContext) {
       exit(-1);
     }
 
-    if (!CheckGfxDataIndexInRange(pCelContext)) {
+    if (!ValidCelContext(pCelContext)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x567);
       exit(-1);
     }

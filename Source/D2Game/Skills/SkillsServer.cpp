@@ -1315,12 +1315,12 @@ int32_t __fastcall RemoveQuanityOnUse(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       }
 
       D2InventoryStrc* pInventory = pUnit->pInventory;
-      ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+      ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
       if (pItem && (!bAmmoMustBeWeapon || pItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItem, UNITSTAT_item_throwable, 0))) {
         return BowDecreaseQuantity(pGame, pUnit, pItem);
       }
 
-      pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+      pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
       if (pItem && (!bAmmoMustBeWeapon || pItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItem, UNITSTAT_item_throwable, 0))) {
         return BowDecreaseQuantity(pGame, pUnit, pItem);
       }
@@ -1369,12 +1369,12 @@ BOOL __fastcall CheckThrowableAmmo(::UNIT * pUnit) {
       return 0;
     }
 
-    ::UNIT* pAmmoItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+    ::UNIT* pAmmoItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
     if (pAmmoItem && (!bAmmoMustBeWeapon || pAmmoItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pAmmoItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pAmmoItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAmmoItem, UNITSTAT_item_throwable, 0))) {
       return D2Common::ITEMS::Items::CheckItemQuantity(pAmmoItem);
     }
 
-    pAmmoItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    pAmmoItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
     if (pAmmoItem && (!bAmmoMustBeWeapon || pAmmoItem == pActiveWeapon) && (D2Common::ITEMS::Items::IsStackable(pAmmoItem) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pAmmoItem) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAmmoItem, UNITSTAT_item_throwable, 0))) {
       return D2Common::ITEMS::Items::CheckItemQuantity(pAmmoItem);
     }
@@ -1397,11 +1397,11 @@ void __fastcall ApplySkillToHitAndDamage(::UNIT * pUnit, ::UNIT * pUnit2, ::UNIT
 
 static void __stdcall sGetWeaponBySkillType(int32_t nSkillType, D2InventoryStrc * pInventory) {
     if (nSkillType == 5) {
-      D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+      D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
       return;
     }
 
-    D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
 }
 
 // @sourcefile .\SKILLS\Skills.cpp
@@ -2241,8 +2241,8 @@ void __fastcall CreateMissileStar(::SGAMEDATA * pGame, int32_t nMissiles, D2Skil
 int32_t __fastcall SpawnWeaponForHand(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwItemCode) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
-      ::UNIT* pRightItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_RARM);
-      ::UNIT* pLeftItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_LARM);
+      ::UNIT* pRightItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_RARM);
+      ::UNIT* pLeftItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_LARM);
       eD2BodyLocDWORD eBodyLoc;
       BOOL bEquip = 0;
       if (!pRightItem && !pLeftItem) {
@@ -2714,7 +2714,7 @@ void __thiscall CalcPetSkillDamage(::UNIT * pThis, int * pnDamageOut) {
     }
 
     int nClassId = UnitGetClass(pThis);
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     if (!pMonStatsTxt) {
       return;
     }
@@ -2955,7 +2955,7 @@ int32_t __fastcall GetUnitWalkVelocity(::UNIT * pUnit) {
         if (pCharStatsTxt) {
           return (uint32_t)pCharStatsTxt->WalkVelocity << 8;
         }
-      } else if (UnitGetType(pUnit) == UNIT_MONSTER && (nWalkVelocity = UnitGetClass(pUnit) , pMonStatsTxt = nWalkVelocity >= 0 && nWalkVelocity < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nWalkVelocity : nullptr)) {
+      } else if (UnitGetType(pUnit) == UNIT_MONSTER && (nWalkVelocity = UnitGetClass(pUnit) , pMonStatsTxt = nWalkVelocity >= 0 && nWalkVelocity < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nWalkVelocity : nullptr)) {
         return (int)pMonStatsTxt->Velocity << 8;
       }
     }
@@ -3196,7 +3196,7 @@ D2StatListExStrc * __fastcall SetStateWithExpiryTime(D2StateExArgStrc * pStateEx
         return nullptr;
       }
 
-      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId;
       if (!pMonStatsTxt) {
         return nullptr;
       }
@@ -3694,10 +3694,10 @@ BOOL __fastcall SrvDoFuncThrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
       if (!nActiveWeaponHand) {
         if (nActiveWeaponSlot == 5) {
           nThrowableStatVal = 4;
-          pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+          pWeaponItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
         } else {
           nThrowableStatVal = 5;
-          pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+          pWeaponItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
         }
       }
 
@@ -3747,10 +3747,10 @@ BOOL __fastcall SrvDoFuncLeftHandThrow(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
       if (nWeaponHand) {
         if (nWeaponSlot == 5) {
           nThrowableStat = 4;
-          pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+          pWeaponItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
         } else {
           nThrowableStat = 5;
-          pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+          pWeaponItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
         }
       }
 

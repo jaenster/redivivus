@@ -111,7 +111,7 @@ void __stdcall DrawTileSubBlocks(D2TileLibraryEntryStrc * pTileEntry, uint8_t * 
     uint8_t bySkip;
     memset(pbDstBuf, 0, 0x8000);
     int nSubBlockIdx = 0;
-    if (pTileEntry->nSubTiles <= 0) {
+    if (pTileEntry->nCompCount <= 0) {
       return;
     }
 
@@ -172,7 +172,7 @@ void __stdcall DrawTileSubBlocks(D2TileLibraryEntryStrc * pTileEntry, uint8_t * 
       }
 
       nSubBlockIdx++;
-    } while (nSubBlockIdx < pTileEntry->nSubTiles);
+    } while (nSubBlockIdx < pTileEntry->nCompCount);
 }
 
 BOOL __fastcall LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibraryEntry) {
@@ -182,15 +182,15 @@ BOOL __fastcall LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibraryEntry)
     BOOL bAllocOk = D2CMP::SRC::SpriteCache::AllocEntry(pTileLibraryEntry, 1, 0);
     if (bAllocOk) {
       short int nCacheSlot;
-      nCacheSlot = pTileLibraryEntry->nTextureCacheIndex;
+      nCacheSlot = pTileLibraryEntry->sCacheIndex;
       if (nCacheSlot < 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
         exit(-1);
       }
       if (!nCacheSlot) {
         DrawTileSubBlocks(pTileLibraryEntry, (uint8_t*)gpGlBlocksFloorBuffer);
-        pTileLibraryEntry->nTextureCacheIndex = glFloorCache::EnsureCapacity(&gGlideFloorTextureCache);
-        nNodeIndex = pTileLibraryEntry->nTextureCacheIndex - 1;
+        pTileLibraryEntry->sCacheIndex = glFloorCache::EnsureCapacity(&gGlideFloorTextureCache);
+        nNodeIndex = pTileLibraryEntry->sCacheIndex - 1;
         if (nNodeIndex < 0) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
           exit(-1);
@@ -200,12 +200,12 @@ BOOL __fastcall LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibraryEntry)
           exit(-1);
         }
 
-        gGlideFloorTextureCache.pNodes[pTileLibraryEntry->nTextureCacheIndex - 1].pTile = pTileLibraryEntry;
-        startAddress = gGlideFloorTextureCache.pNodes[pTileLibraryEntry->nTextureCacheIndex - 1].dwAddress;
+        gGlideFloorTextureCache.pNodes[pTileLibraryEntry->sCacheIndex - 1].pTile = pTileLibraryEntry;
+        startAddress = gGlideFloorTextureCache.pNodes[pTileLibraryEntry->sCacheIndex - 1].dwAddress;
         (*Renderer::Glide::GLIDEDLL_grTexDownloadMipMap_16)(gnGlideTMUId, startAddress, 3, &gTexInfoGlideSurfaceBlocks);
       } else {
         glFloorCache::PromoteNodeToMRU(&gGlideFloorTextureCache, (int)nCacheSlot);
-        startAddress = gGlideFloorTextureCache.pNodes[pTileLibraryEntry->nTextureCacheIndex - 1].dwAddress;
+        startAddress = gGlideFloorTextureCache.pNodes[pTileLibraryEntry->sCacheIndex - 1].dwAddress;
       }
 
       (*GLIDEDLL_grTexSource_16)(gnGlideTMUId, startAddress, 3, &gTexInfoGlideSurfaceBlocks);
@@ -253,12 +253,12 @@ void __fastcall LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) {
 }
 
 void __fastcall ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
-    if (pTile->nTextureCacheIndex > 0) {
-      glFloorCache::InvalidateByIndex(&gGlideFloorTextureCache, (int)(short int)(pTile->nTextureCacheIndex - 1));
+    if (pTile->sCacheIndex > 0) {
+      glFloorCache::InvalidateByIndex(&gGlideFloorTextureCache, (int)(short int)(pTile->sCacheIndex - 1));
     }
 
     int nSubBlockIdx = 0;
-    if (pTile->nSubTiles <= 0) {
+    if (pTile->nCompCount <= 0) {
       return;
     }
 
@@ -270,7 +270,7 @@ void __fastcall ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
       }
 
       nSubBlockIdx++;
-    } while (nSubBlockIdx < pTile->nSubTiles);
+    } while (nSubBlockIdx < pTile->nCompCount);
 }
 
 void __stdcall DrawBinkVideoFrame() {

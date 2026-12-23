@@ -1460,7 +1460,7 @@ static inline eD2ServerIncomingStatus PlrMsgCheckBodyLoc(uint32_t nBodyLoc) {
 }
 
 static BOOL __stdcall IsGridOffsetEmpty(::UNIT * pUnit, int32_t nGridOffset) {
-    ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nGridOffset);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, nGridOffset);
     return (uint32_t)!pItem;
 }
 
@@ -1469,7 +1469,7 @@ static int32_t __stdcall sPlrMsgCheckWeaponSlotEmpty(::UNIT * pUnit, int32_t nBo
       return 3;
     }
 
-    ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nBodyLoc);
+    ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, nBodyLoc);
     return (uint32_t)!pBodyItem;
 }
 
@@ -1677,7 +1677,7 @@ static int32_t __stdcall sPlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uin
     if (nAreaId >= D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
       return SERVERSTATUS_BAD_PARAMS;
     }
-    if (!D2Common::Units::GetPlayerData(pUnit)) {
+    if (!D2Common::Units::UnitGetPlayerInfo(pUnit)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x632);
       exit(-1);
     }
@@ -1701,7 +1701,7 @@ static int32_t __stdcall sCheckIfInrangeAndReassign(::SGAMEDATA * pGame, uint32_
       return 3;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerData) {
       return 2;
     }
@@ -1827,7 +1827,7 @@ static D2SkillStrc * __stdcall sGetDualSwingSkill(D2SkillStrc * pSkill, ::UNIT *
     if (D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrMsg.cpp", 0x70c) == SKILL_Attack) {
 
     D2InventoryStrc* pInventory = pPlayer->pInventory;
-    ::UNIT* pRightWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+    ::UNIT* pRightWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
     if (pRightWeapon) {
       bIsNotBroken = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightWeapon);
       if (!bIsNotBroken || (eWeaponType = D2Common::ITEMS::Items::ITEMSGetType(pRightWeapon) , eWeaponType == ITEMTYPE_MissilePotion)) {
@@ -1835,7 +1835,7 @@ static D2SkillStrc * __stdcall sGetDualSwingSkill(D2SkillStrc * pSkill, ::UNIT *
       }
     }
 
-    ::UNIT* pLeftWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    ::UNIT* pLeftWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
     if (pLeftWeapon) {
       bIsNotBroken = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftWeapon);
       if (!bIsNotBroken || (eWeaponType = D2Common::ITEMS::Items::ITEMSGetType(pLeftWeapon) , eWeaponType == ITEMTYPE_MissilePotion)) {
@@ -2470,7 +2470,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, ::UNI
     }
 #endif
 
-    memcpy(sPacket.szMessage, sChatMsg.szMessage, sizeof(sPacket.szMessage));
+    memcpy(sPacket.bCustomText, sChatMsg.szMessage, sizeof(sPacket.bCustomText));
     sPacket.nLanguage = sChatMsg.nLocale;
     sPacket.nMessageColor = '\0';
     sPacket.nPacketId = '&';
@@ -2497,18 +2497,18 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, ::UNI
         sEventPacket.nPacketId = 'Z';
         sEventPacket.nColor = '\0';
         sEventPacket.nMessageValue = 0;
-        Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, sChatMsg.szTarget, 0x7fffffff);
+        Storm::Source::SSTR::SStrCopy(sEventPacket.bPlayerName, sChatMsg.szTarget, 0x7fffffff);
         sEventPacket.nMessageType = '\r';
-        sEventPacket.szName1[15] = '\0';
+        sEventPacket.bPlayerName[15] = '\0';
         GAME::SCmd::SendSystemMsg(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa2c), &sEventPacket);
       } else if (!g_bWhisperDelivered) {
         memset(&sEventPacket, 0, sizeof(sEventPacket));
         sEventPacket.nPacketId = 'Z';
         sEventPacket.nColor = '\0';
         sEventPacket.nMessageValue = 0;
-        Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, sChatMsg.szTarget, 0x7fffffff);
+        Storm::Source::SSTR::SStrCopy(sEventPacket.bPlayerName, sChatMsg.szTarget, 0x7fffffff);
         sEventPacket.nMessageType = '\x04';
-        sEventPacket.szName1[15] = '\0';
+        sEventPacket.bPlayerName[15] = '\0';
         GAME::SCmd::SendSystemMsg(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa38), &sEventPacket);
       } else {
         sWhisperEchoPacket.nPacketId = '&';
@@ -2519,7 +2519,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, ::UNI
         Storm::Source::SSTR::SStrCopy(sWhisperEchoPacket.szName, sChatMsg.szTarget, 0x7fffffff);
         sWhisperEchoPacket.szName[0xf] = '\0';
         sWhisperEchoPacket.nLanguage = '\0';
-        memcpy(sWhisperEchoPacket.szMessage, sChatMsg.szMessage, sizeof(sWhisperEchoPacket.szMessage));
+        memcpy(sWhisperEchoPacket.bCustomText, sChatMsg.szMessage, sizeof(sWhisperEchoPacket.bCustomText));
         GAME::SCmd::SendChatStart(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa46), &sWhisperEchoPacket);
       }
     }
@@ -2539,7 +2539,7 @@ void __fastcall PrepareClientMessage(::SGAMEDATA * pGame, char * szMessage, uint
     aPacketBuf.nMessageColor = nColor;
     aPacketBuf.szName[0] = '\0';
     aPacketBuf.nLanguage = '\0';
-    memcpy(aPacketBuf.szMessage, szMessage, sizeof(aPacketBuf.szMessage));
+    memcpy(aPacketBuf.bCustomText, szMessage, sizeof(aPacketBuf.bCustomText));
     GAME::Server::ForEachClient(pGame, (fpForEachClientFn)SendChat, &aPacketBuf);
 }
 
@@ -2553,8 +2553,8 @@ void __fastcall ChatBroadcastMessageToAllClients(::SGAMEDATA * pGame, uint32_t *
     aPacketBuf.nMessageType = '\x04';
     aPacketBuf.nUnitGUID = 0;
     aPacketBuf.nMsgSubType = '\0';
-    char* pMsgBufDst = aPacketBuf.szMessage;
-    memcpy(pMsgBufDst, pdwMessage, sizeof(aPacketBuf.szMessage));
+    char* pMsgBufDst = aPacketBuf.bCustomText;
+    memcpy(pMsgBufDst, pdwMessage, sizeof(aPacketBuf.bCustomText));
     aPacketBuf.nLanguage = '\0';
     GAME::Server::ForEachClient(pGame, (fpForEachClientFn)SendChat, &aPacketBuf);
 }
@@ -2563,7 +2563,7 @@ void __fastcall ChatBroadcastMessageToAllClients(::SGAMEDATA * pGame, uint32_t *
 // 1.14d mac: 001fff8c
 void __fastcall BroadcastEventMessage(::SGAMEDATA * pGame, D2SCmdSystemMsgStrc * pEventData) {
     int nNameLen;
-    char* szName = pEventData->szName1;
+    char* szName = pEventData->bPlayerName;
     for (nNameLen = 0; nNameLen < 0x10; nNameLen++) {
       if (!szName[nNameLen]) {
         break;
@@ -2847,7 +2847,7 @@ eD2ServerIncomingStatus __fastcall ReceiveUnequipToCursor(::SGAMEDATA * pGame, :
       return eStatus;
     }
 
-    ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nBodyLoc);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, nBodyLoc);
     uint32_t nMovePermission = Player::CheckItemMovePermission(pGame, pUnit, pItem);
     if (!(nMovePermission && (nBodyLoc != 8 || (nTradeCheckResult = PlayerTrade::CheckNoEquippedTradeItems(pGame, pUnit) , nTradeCheckResult != 0)))) {
       return SERVERSTATUS_OK;
@@ -2885,13 +2885,13 @@ eD2ServerIncomingStatus __fastcall ReceiveSwapBodyItem(::SGAMEDATA * pGame, ::UN
       return eStatus;
     }
 
-    ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nGridOffset);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, nGridOffset);
     if (!pItem) {
       return SERVERSTATUS_BAD_TARGET;
     }
     if (nBodyLoc != '\b' || (nTradeCheck = PlayerTrade::CheckNoEquippedTradeItems(pGame, pUnit) , nTradeCheck != 0)) {
       uint32_t nMovePermission;
-      pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nGridOffset);
+      pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, nGridOffset);
       nMovePermission = Player::CheckItemMovePermission(pGame, pUnit, pItem);
       if (nMovePermission) {
         bBadParams = 0x0;
@@ -2932,13 +2932,13 @@ eD2ServerIncomingStatus __fastcall ReceiveEquipToWeaponSwap(::SGAMEDATA * pGame,
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nGridOffset);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, nGridOffset);
     eStatus = (eD2ServerIncomingStatus)(1 + (pItem ? -1 : 0));
     if (eStatus != SERVERSTATUS_OK) {
       return (eD2ServerIncomingStatus)eStatus;
     }
 
-    pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nGridOffset);
+    pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, nGridOffset);
     uint32_t bCanMoveItem = Player::CheckItemMovePermission(pGame, pUnit, pItem);
     if (bCanMoveItem) {
       BOOL nResult;
@@ -3575,7 +3575,7 @@ eD2ServerIncomingStatus __fastcall ReceiveGambleConfirm(::SGAMEDATA * pGame, ::U
       return SERVERSTATUS_BAD_DATA;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (pPlayerData->nInteractedNPCsRelated != dwFindGUID) {
       return SERVERSTATUS_BAD_PARAMS;
     }
@@ -4039,7 +4039,7 @@ eD2ServerIncomingStatus __fastcall ReceiveCutsceneOver(::SGAMEDATA * pGame, ::UN
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerData->bBusy) {
       return SERVERSTATUS_BAD_DATA;
     }
@@ -4245,7 +4245,7 @@ eD2ServerIncomingStatus __fastcall ReceiveMarkQuestDone(::SGAMEDATA * pGame, ::U
 
     int32_t nQuest = pPacket->nQuestId;
     if (nQuest < (int32_t)QUEST_ActIntroduced) {
-      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
       D2Common::QuestRecord::SetQuestState(pQuestRecord, (eD2Quests)nQuest, QUESTSTATE_BoxGrayed);
       return SERVERSTATUS_OK;
     }
@@ -4520,8 +4520,8 @@ static BOOL __stdcall sMercSwapEquippedItem(::UNIT * pUnit, ::UNIT * pUnit1, ::S
     EINVBODYLOC eBodyLoc2;
     EINVBODYLOC eBodyLoc1;
     D2Common::ITEMS::Items::GetTxtItemTypesBodyLoc1andBodyLoc2(pUnit1, &eBodyLoc1, &eBodyLoc2);
-    ::UNIT* pItem1 = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pMercInventory, eBodyLoc1);
-    ::UNIT* pItem2 = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pMercInventory, eBodyLoc2);
+    ::UNIT* pItem1 = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pMercInventory, eBodyLoc1);
+    ::UNIT* pItem2 = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pMercInventory, eBodyLoc2);
 
     ::UNIT* pOldItem;
     int nBodyLoc;
@@ -4592,7 +4592,7 @@ static eD2ServerIncomingStatus __stdcall sEquipOrUnequipMercItem(::UNIT * pUnit,
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    ::UNIT* pEquippedItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit2->pInventory, eBodyLoc);
+    ::UNIT* pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit2->pInventory, eBodyLoc);
     if ((pEquippedItem ? UnitGetMode(pEquippedItem) : ITEM_MODE_INVGRID) != ITEM_MODE_INVBODY) {
       return SERVERSTATUS_BAD_DATA;
     }
@@ -4946,9 +4946,9 @@ void __fastcall BroadcastPlayerSlain(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
     packet0x5a.szName2[0] = '\0';
     char* szCharName = GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pDead, ".\\PLAYER\\PlrMsg.cpp", 0x19c9));
     if (Storm::Source::SSTR::SStrLen(szCharName)) {
-      Storm::Source::SSTR::SStrCopy(packet0x5a.szName1, szCharName, sizeof(packet0x5a.szName1));
+      Storm::Source::SSTR::SStrCopy(packet0x5a.bPlayerName, szCharName, sizeof(packet0x5a.bPlayerName));
     } else {
-      packet0x5a.szName1[0] = '\0';
+      packet0x5a.bPlayerName[0] = '\0';
     }
 
     eUnitType = NUM_UNITTYPE;

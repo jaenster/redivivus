@@ -1266,7 +1266,7 @@ uint32_t __fastcall HitTargetApplyDamageAndShatter(D2SkillCallbackContextStrc * 
     ::UNIT* pCaster = pContext->pUnit;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       int nClassId = UnitGetClass(pUnit);
-      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
       if (!pMonStatsTxt) {
         return 0;
       }

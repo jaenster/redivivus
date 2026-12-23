@@ -90,7 +90,7 @@ TEST_CASE("quests: A4Q3 InitData wires the Hell's Forge slot") {
     A4Q3::InitData(&tQuest);
     CHECK(tQuest.bIsActive == 1);
     CHECK(tQuest.nStateFlag == 0);
-    CHECK(tQuest.nQuestIdReal == QUEST_HellsForge);
+    CHECK(tQuest.eFilter == QUEST_HellsForge);
     CHECK(tQuest.nInitNo == 4);
     CHECK(tQuest.pStatusFilter == nullptr);
     CHECK(tQuest.pActiveFilter == A4Q3::ActiveFilter);

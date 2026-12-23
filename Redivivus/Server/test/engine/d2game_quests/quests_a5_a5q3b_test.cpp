@@ -347,7 +347,7 @@ TEST_CASE("quests: A5Q3 the read Scroll of Resistance adds 10 resistance per dif
     std::unique_ptr<TestPlayer> p = MakeAct5Player(4, "qa5q3Resist");
     REQUIRE(p);
     REQUIRE(p->Ok());
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(p->pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(p->pUnit);
     const int32_t nFire = Stat(p->pUnit, UNITSTAT_fireresist);
     const int32_t nLight = Stat(p->pUnit, UNITSTAT_lightresist);
     const int32_t nCold = Stat(p->pUnit, UNITSTAT_coldresist);

@@ -302,7 +302,7 @@ TEST_CASE("d2game player: the header's merc record makes the merc and jf gives i
         CHECK(pPet->nType == 0);
         // The cap from the jf list is worn on the merc's head, and the merc is at full life.
         REQUIRE(pMerc->pInventory != nullptr);
-        UNIT * pWorn = d2game_items::Inv::GetItemByGridOffset(pMerc->pInventory, INVBODYLOC_HEAD);
+        UNIT * pWorn = d2game_items::Inv::INVENTORYGetBodyItemByLocation(pMerc->pInventory, INVBODYLOC_HEAD);
         REQUIRE(pWorn != nullptr);
         CHECK(pWorn->nClassId == ClassIdOf("cap"));
         CHECK(d2game_items::Stat(pMerc, UNITSTAT_hitpoints) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc));

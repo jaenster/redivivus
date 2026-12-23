@@ -647,7 +647,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x9BC */ struct D2ParsedTreasureClassStrc * pParsedTreasureClass;
     /* 0x9C0 */ int nTreasureClassExTbl;
     /* 0x9C4 */ D2ParsedDifficultyTreasureClassStrc pParsedTreasureClassDiffActChestABC;
-    /* 0xA78 */ struct D2MonStatsTxt * pTxtMonStats;
+    /* 0xA78 */ struct D2MonStatsTxt * ptMonsterStats;
     /* 0xA7C */ struct D2TxtLinkStrc * pTxtMonStatsLink;
     /* 0xA80 */ int nMonsterStats;
     /* 0xA84 */ struct D2MonSoundsTxt * pTxtMonSounds;
@@ -2350,7 +2350,7 @@ struct D2MagixAffixModStrc {
 #define D2_DEFINED_D2MagicAffixTxt
 D2_PACKED_BEGIN struct __attribute__((packed)) D2MagicAffixTxt {
     /* 0x00 */ char name[32];
-    /* 0x20 */ uint16_t wNameStr; // string table ID for affix name (GetLocaleString index)
+    /* 0x20 */ uint16_t wNameStr; // string table ID for affix name (StrGetStringByIndex index)
     /* 0x22 */ short version;
     /* 0x24 */ D2MagixAffixModStrc mod[3];
     /* 0x54 */ bool spawnable;
@@ -3969,11 +3969,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TileLibraryEntryStrc {
     /* 0x24 */ int transparentColorRGB24; // Transparent colour, RGB24
     /* 0x28 */ BYTE abSubTileFlags[25]; // 25 subtile flag bytes (5x5, +0x28..+0x40); sSerializeTileSet copies them as 6 dwords + 1 byte (00609c82..00609c92) from D2TileCmpTileSetStrc.abSubTileFlags; TileGetTileFlags returns this array.
     /* 0x41 */ uint8_t field_0x41;
-    /* 0x42 */ short nTextureCacheIndex; // 1-based floor-texture cache slot, 0 = not cached: word [tile+0x42] in LoadFloorTileTexture, DrawFloorTileToTexture, EvictLRU/InvalidateByIndex, D3DFLOOR_InvalidateByTilePtr/Free/EnsureAvailableNode.
+    /* 0x42 */ short sCacheIndex; // 1-based floor-texture cache slot, 0 = not cached: word [tile+0x42] in LoadFloorTileTexture, DrawFloorTileToTexture, EvictLRU/InvalidateByIndex, D3DFLOOR_InvalidateByTilePtr/Free/EnsureAvailableNode.
     /* 0x44 */ int field14_0x44;
     /* 0x48 */ int dwBlockDataOffset; // Archive byte offset of tile block data; passed to D2FileSeekFile in AllocEntry
     /* 0x4C */ int nBlockDataSize;
-    /* 0x50 */ int nSubTiles; // subtile record count; every tile renderer loops 0..nSubTiles over pSubTiles
+    /* 0x50 */ int nCompCount; // subtile record count; every tile renderer loops 0..nSubTiles over pSubTiles
     /* 0x54 */ struct D2GroundSubTileStrc * ptCompArray; // 0x14-byte subtile records (x,y at +0/+2, flags at +8, pixel data at +0x10) (D2GroundSubTileStrc; the renderers index it by byte offset)
     /* 0x58 */ char * szFilePath; // DT1 file path; AllocEntry passes it to CheckIfFileExists and reads nBlockDataSize bytes from it into pSubTiles
     /* 0x5C */ struct D2LRUCacheNodeStrc * ptLRUCache; // sprite-cache LRU node; AllocEntry moves it to front, FreeEntry frees it
@@ -4700,7 +4700,7 @@ void __stdcall CheckDebug(char * szFilename, uint32_t nLine, struct D2InventoryS
 void __stdcall GetResurrectLevelOverride(struct D2InventoryStrc * pInventory);
 struct UNIT * __stdcall GetUnitAndXAndY(struct D2InventoryStrc * pInventory, int32_t nGridX, int32_t nGridY, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize);
 BOOL __stdcall GetItemAtBodyLoc(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t eBodyLoc);
-struct UNIT * __stdcall GetItemByGridOffset(struct D2InventoryStrc * pInventory, int32_t nGridOffset);
+struct UNIT * __stdcall INVENTORYGetBodyItemByLocation(struct D2InventoryStrc * pInventory, int32_t nGridOffset);
 // @wasnamed NullSub - one name on two different functions.
 // @evidence Bare RET, 2 parameters. 0063bd00 is a bare RET with 1 parameter.
 void __stdcall Unknown5(struct D2InventoryStrc * pInventory, uint32_t nBodyLoc);
@@ -4832,7 +4832,7 @@ void __stdcall SetRareSuffix(struct UNIT * pUnit, int16_t wRareSuffix);
 BOOL __stdcall CheckItemFlag(struct UNIT * pUnit, eD2ItemFlag neD2ItemFlag, int32_t nLine, char * szText);
 void __stdcall EditItemDataItemFlag(struct UNIT * pUnit, eD2ItemFlag eItemFlag, BOOL bSet);
 eD2ItemFlag __stdcall GetItemDataD2ItemFlag(struct UNIT * pUnit);
-uint32_t __stdcall CheckItemDataD2ItemCmd(struct UNIT * pUnit, eD2ItemCmd eItemCmd);
+uint32_t __stdcall ITEMSDataTestCmdFlags(struct UNIT * pUnit, eD2ItemCmd eItemCmd);
 void __stdcall EditItemDataD2ItemCmd(struct UNIT * pUnit, eD2ItemCmd eItemCmd, BOOL bRemove);
 int32_t __stdcall GetItemDataItemLevel(struct UNIT * pUnit);
 void __stdcall SetItemDataItemLevel(struct UNIT * pUnit, int32_t nLevel);
@@ -4854,7 +4854,7 @@ uint8_t __stdcall GetItemsTxtComponent(struct UNIT * pItem);
 void __stdcall GetItemsTxtWidthAndHeight(struct UNIT * pUnit, char * pWidth, char * pHeight, char * szSourceFile, int32_t dwUnused2);
 eD2ItemTypes __stdcall GetType(uint32_t nItemClassId);
 uint8_t __stdcall GetItemsTxtLevel(struct UNIT * pItem);
-uint32_t __stdcall CheckFlag(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2);
+uint32_t __stdcall ITEMSTestFlags(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2);
 void __stdcall SetServerSideFlag(uint32_t * bFlagsByte, uint32_t nFlagMask, int32_t bSet);
 BOOL __stdcall ItemTypesCheckIfTypeIsThrowable(int32_t nItemType);
 uint32_t __stdcall GetItemsTxtMissileType(struct UNIT * pUnit);
@@ -5456,7 +5456,7 @@ void __stdcall SetAnimationSpeed(struct UNIT * pUnit, int32_t nSpeed);
 uint32_t __stdcall IsAtEndOfFrameCycle(struct UNIT * pUnit);
 void __stdcall GetShiftedFrameMetrics(struct UNIT * pUnit, int * pCurrentFrame, int * pFrameCount);
 BOOL __stdcall HasCollision(struct UNIT * pUnit);
-BOOL __stdcall IsDoor(struct UNIT * pUnit);
+BOOL __stdcall UnitIsDoor(struct UNIT * pUnit);
 BOOL __stdcall IsShrine(struct UNIT * pUnit);
 struct D2ObjectsTxt * __stdcall GetObjectTxtRecordFromObject(struct UNIT * pUnit);
 struct D2ShrinesTxt * __stdcall GetShrineTxtRecordFromObject(struct UNIT * pUnit);
@@ -5477,7 +5477,7 @@ void __stdcall AllocPlayerData(struct UNIT * pUnit);
 void __stdcall FreePlayerData(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit);
 void __stdcall SetNameInPlayerData(struct UNIT * pUnit, char * szName);
 char * __stdcall GetPlayerName(struct UNIT * pUnit);
-struct D2UnitDataPlayerStrc * __stdcall GetPlayerData(struct UNIT * pUnit);
+struct D2UnitDataPlayerStrc * __stdcall UnitGetPlayerInfo(struct UNIT * pUnit);
 void __stdcall SetPlayerPortalFlags(struct UNIT * pUnit, int32_t nPortalFlags);
 int32_t __stdcall GetPlayerPortalFlags(struct UNIT * pUnit);
 int32_t __stdcall GetNameOffsetFromObject(struct UNIT * pUnit);
@@ -5749,7 +5749,7 @@ namespace D2Common::DATATBLS::MonsterTbls {
 #define D2_DEFINED_INLINE_00451f80
 __attribute__((noinline)) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats) {
-      return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
+      return ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId;
     }
 
     return nullptr;
@@ -5758,7 +5758,7 @@ __attribute__((noinline)) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int3
 #ifndef D2_DEFINED_INLINE_00457490
 #define D2_DEFINED_INLINE_00457490
 inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -5794,7 +5794,7 @@ namespace D2Common::Monsters::MONSTERS {
 #define D2_DEFINED_INLINE_0054da60
 inline int32_t __fastcall GetMonsterClassByDifficulty(int32_t nMonstatId, int32_t nDifficulty) {
     int nDiffStep;
-    D2MonStatsTxt* pMonStatLine = nMonstatId >= 0 && nMonstatId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonstatId : nullptr;
+    D2MonStatsTxt* pMonStatLine = nMonstatId >= 0 && nMonstatId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonstatId : nullptr;
     if (!pMonStatLine) {
       return -1;
     }
@@ -5802,7 +5802,7 @@ inline int32_t __fastcall GetMonsterClassByDifficulty(int32_t nMonstatId, int32_
     int32_t nClassId = (int32_t)pMonStatLine->BaseId;
     for (nDiffStep = 0; nDiffStep < nDifficulty; nDiffStep++) {
       nClassId = (int32_t)pMonStatLine->NextInClass;
-      pMonStatLine = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      pMonStatLine = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
       if (!pMonStatLine) {
         return nClassId;
       }

@@ -45,7 +45,7 @@ namespace D2Game::Quests::QUESTS::A3Q3 {
 // States: 2/3/4 = log sub-steps shown to player; 5 = has quest item; 6 = Will done.
 // 1.14d mac: 00234b6b
 BOOL __fastcall PlayerUpdateBladeState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (bQuestState == 1) {
@@ -92,7 +92,7 @@ BOOL __fastcall PlayerUpdateBladeState(::SGAMEDATA * pGame, ::UNIT * pUnit, void
 // broadcast callback passed to SetStateAndBroadcast.
 // 1.14d mac: 00234c76
 BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
@@ -247,7 +247,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     int nNPCClassId;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (!pQuestArgs->pTarget) {
@@ -333,13 +333,13 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       D2BitBufferStrc* pBitBuffer;
       ::UNIT* t2_c0 = pQuestArgs->pPlayer;
       pGame = pQuestArgs->pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(t2_c0);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(t2_c0);
       pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
       /* GetQuestState Completed(0) keyed by dynamic nQuestIdReal (this quest): skip
-                         advancing if already done */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+                         advancing if already done */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
       if (bQuestState != 1) {
         /* GetQuestState FinishedInPreviousGame(0xf) keyed by nQuestIdReal: don't
-                         re-advance if carried over */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+                         re-advance if carried over */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame);
         if (bQuestState != 1) {
           SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q3.cpp", 0x1e2);
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateBladeState);
@@ -357,7 +357,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 // player who never collected the Will can't finish in the current game. Used as an iteration callback.
 // 1.14d mac: 00234d23
 BOOL __fastcall PlayerCheckBladeQuestCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (!bQuestState) {
@@ -389,7 +389,7 @@ void __fastcall PlayerCheckInAct3SetStep06(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return;
     }
 
-    D2UnitDataPlayerStrc* pQuestData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pQuestData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (bQuestState) {
@@ -605,7 +605,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       pQuestData->nQuestPacketFlags = '\0';
       SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
       pGameData = pQuestArgs->pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
       pBitBuffer = pPlayerData->pQuestRecord[pGameData->nDifficulty];
       /* GetQuestState Step0x09: first-pickup flag for the Will item (one-shot "item
                          acquired" sound) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x09);
@@ -695,7 +695,7 @@ void __fastcall PlayerDroppedWithQuestItemCallback(D2QuestDataStrc * pQuestData,
 // 1.14d mac: 0022f6b8
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     ::UNIT* pQuestItemUnit = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20333367);
     D2QuestDataA3Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q3;
@@ -778,7 +778,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pNpcMessages = A3Q3::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
-    pQuestData->nQuestIdReal = QUEST_BladeOfTheOldReligion;
+    pQuestData->eFilter = QUEST_BladeOfTheOldReligion;
     pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->nInitNo = 4;
     pQuestData->pStatusFilter = StatusFilter;

@@ -107,7 +107,7 @@ void __fastcall AllocTxtObjects(D2PoolManagerStrc * pMemory) {
       {"OrderFlag6", FIELDTYPE_CHAR, 0, 0x137, 0},
       {"OrderFlag7", FIELDTYPE_CHAR, 0, 0x138, 0},
       {"EnvEffect", FIELDTYPE_CHAR, 0, 0x139, 0},
-      {"IsDoor", FIELDTYPE_CHAR, 0, 0x13a, 0},
+      {"UnitIsDoor", FIELDTYPE_CHAR, 0, 0x13a, 0},
       {"BlocksVis", FIELDTYPE_CHAR, 0, 0x13b, 0},
       {"Orientation", FIELDTYPE_CHAR, 0, 0x13c, 0},
       {"Trans", FIELDTYPE_CHAR, 0, 0x13e, 0},

@@ -96,7 +96,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // AND NOT CannotCompleteQuestInGame. Used as the broadcast fn arg to SetStateAndBroadcast.
 // 1.14d mac: 00234830
 BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     /* GetQuestState FinishedInPreviousGame(0xf) -- carried-over completion also
@@ -122,7 +122,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     ::UNIT* pQuestItem;
     int nMonStatsId;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     if (!pQuestArgs->pTarget) {
@@ -306,7 +306,7 @@ void __fastcall PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, ::UNIT * pUni
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     if (bQuestState) {
@@ -419,7 +419,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             /* SetQuestState JustCompleted(0xd) -- trigger the just-completed completion
                          FX/notify */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_JustCompleted);
             /* UnsetQuestStepStates(0x65c3e0) -- clear all intermediate step bits now the
-                         quest is done */ D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->nQuestIdReal);
+                         quest is done */ D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->eFilter);
             /* SetQuestState Step0x05(5) -- final/quest-log "done" display bit */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Step0x05);
             if (pQuestData->bIsNotIntroduction != '\0') {
               SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x218);
@@ -475,7 +475,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     uint32_t nItemClassId;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     if (bQuestState) {
@@ -568,7 +568,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 00230c47
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pQuestSpecificData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pQuestSpecificData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pQuestSpecificData->pQuestRecord[pGame->nDifficulty];
     D2QuestDataA3Q4Strc* pGoldenBirdItem = pQuestData->pQuestSpecificData.pA3Q4;
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
@@ -695,7 +695,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pNpcMessages = A3Q4::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
-    pQuestData->nQuestIdReal = QUEST_TheGoldenBird;
+    pQuestData->eFilter = QUEST_TheGoldenBird;
     pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->nInitNo = 0;
     pQuestData->pStatusFilter = StatusFilter;
@@ -733,7 +733,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       BOOL bAlreadyCompleted;
       /* GetQuestState(nQuestIdReal=Golden Bird, Completed=0): bail if killer already
                          finished the quest, to avoid a duplicate Jade Figurine drop */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer);
-      bAlreadyCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+      bAlreadyCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_Completed);
       pQuestArgs = pQuestArgsSaved;
       if (bAlreadyCompleted) {
         return;

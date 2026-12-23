@@ -2992,7 +2992,7 @@ uint16_t * __fastcall AppendAsWideChar(uint16_t * wszText, int nColor) {
       for (int i = 1; i < (int)_countof(wszBuffer); i++) {
         wszBuffer[i] = 0;
       }
-      D2Lang::Unicode::UNISYS::strcpy(wszBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9a));
+      D2Lang::Unicode::UNISYS::strcpy(wszBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a));
       wszDigit[0] = L'\0';
       wszDigit[1] = 0;
       wszDigit[2] = 0;
@@ -3015,7 +3015,7 @@ uint16_t * __fastcall AppendColorCodeToString(uint16_t * wszText, int nColor) {
       exit(-1);
     }
 
-    uint16_t* pColorCode = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+    uint16_t* pColorCode = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pColorCode);
     wszDigit[0] = L'\0';
     wszDigit[1] = 0;
@@ -3038,7 +3038,7 @@ uint16_t * __fastcall RemoveColorCodesFromString(uint16_t * wszText) {
 
     {
       uint16_t* wszColorCode;
-      wszColorCode = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+      wszColorCode = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
       nLength = D2Lang::Unicode::UNISYS::strlen(wszColorCode);
       wszMatch = (uint16_t*)D2Lang::Unicode::UNISYS::strstr((uint16_t*)wszText, (uint16_t*)wszColorCode);
       while (wszMatch && wszMatch[nLength] != L'\0') {
@@ -3071,13 +3071,13 @@ uint16_t * __fastcall WrapStringWithColorCodes(uint16_t * wszText, int nStartCol
       wszDigit[0] = L'\0';
       wszDigit[1] = 0;
       wszDigit[2] = 0;
-      pColorCode = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+      pColorCode = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
       D2Lang::Unicode::UNISYS::strcpy(wszBuffer, pColorCode);
       wsprintfA(szDigit, "%c", (int)(char)(nStartColor + '0'));
       D2Lang::Unicode::UNISYS::win2Unicode(wszDigit, szDigit, 2);
       D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszDigit);
       D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszText);
-      pColorCode = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+      pColorCode = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
       D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, pColorCode);
       wsprintfA(szDigit, "%c", (int)(char)(cEndColor + '0'));
       D2Lang::Unicode::UNISYS::win2Unicode(wszDigit, szDigit, 2);
@@ -3231,8 +3231,8 @@ static void sBuildUberBossImmunityString(::UNIT * pUnit) {
       return;
     }
 
-    uint16_t* wszColorReset = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    uint16_t* wszSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
+    uint16_t* wszColorReset = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
+    uint16_t* wszSeparator = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0c);
     for (nResist = 0; nResist < (int)_countof(wszBuffer); nResist++) {
       wszBuffer[nResist] = L'\0';
     }
@@ -3252,7 +3252,7 @@ static void sBuildUberBossImmunityString(::UNIT * pUnit) {
           D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszColorReset);
         }
 
-        pWszFill = D2Lang::StrTable::strtable::GetLocaleString(*pImmunityTblEntry);
+        pWszFill = D2Lang::StrTable::strtable::StrGetStringByIndex(*pImmunityTblEntry);
         D2Lang::Unicode::UNISYS::strcpy(wszLine, pWszFill);
         AppendAsWideChar(wszLine, ((D2UberBossImmunityStrc*)(pImmunityTblEntry - 2))->nColor);
         D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszLine);
@@ -3331,7 +3331,7 @@ void __fastcall FormatItemNameWithQuality(::UNIT * pUnit, uint16_t * wszText, in
       wsprintfA(szGold, "%i", nGold);
       D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, 9);
       D2Lang::Unicode::UNISYS::strcpy(wszName, wszGold);
-      D2Lang::Unicode::UNISYS::toUnicode(wszName, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      D2Lang::Unicode::UNISYS::toUnicode(wszName, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
       D2Lang::Unicode::UNISYS::toUnicode(wszName, wszBaseName);
       if (!wszText) {
         D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColor, 1);
@@ -3381,7 +3381,7 @@ static void __stdcall sFormatPlayerNameAndStatus(::UNIT * pUnit, uint16_t * wszT
 
       D2Lang::Unicode::UNISYS::win2Unicode(wszDeadName, pRosterName, _countof(wszDeadName));
       nLangCode = D2Lang::StrTable::strtable::GetLanguageCode();
-      D2Lang::Unicode::UNISYS::Personalize(wszText, wszDeadName, D2Lang::StrTable::strtable::GetLocaleString(0x90b), nFormatMode, nLangCode);
+      D2Lang::Unicode::UNISYS::Personalize(wszText, wszDeadName, D2Lang::StrTable::strtable::StrGetStringByIndex(0x90b), nFormatMode, nLangCode);
       *pbIsPartied = 1;
       return;
     }
@@ -3633,12 +3633,12 @@ void __stdcall DrawDeathMessage() {
       }
       // codegen-chosen: one shared draw of the first message, skipped by goto when there is none
       if (ClientModeInGame::IsHardcoreCharacter()) {
-        D2Lang::Unicode::UNISYS::strcpy(wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e8));
+        D2Lang::Unicode::UNISYS::strcpy(wszDeathMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e8));
       } else {
         if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
           goto difficulty_message;
         }
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e6), D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0));
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszDeathMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e6), D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0));
       }
       nY += 0x30;
       D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
@@ -3650,11 +3650,11 @@ void __stdcall DrawDeathMessage() {
 difficulty_message:
       if (GAME::Game::GetDificulity() > DIFFICULTY_NORMAL && !ClientModeInGame::IsHardcoreCharacter()) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
-        const int nWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0x13e7));
+        const int nWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e7));
         // codegen-chosen: the column computed before the row advances
         const int nX = SpellSel::WindowSizeX / 2 - nWidth / 2;
         nY += 0x30;
-        D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13e7), nX, nY, 1, 1);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e7), nX, nY, 1, 1);
       }
     } else {
       gbDeathMessageActive = 0;
@@ -4125,7 +4125,7 @@ void __stdcall DrawPartyRoster() {
     int32_t nArenaScoreOrTemp;
     Engine::Gfx::DrawSolidRectExBySize(0x78, 0x1e, 400, 0x15e, 0, DRAW_VERYTRANSPARENT);
     D2RosterStrc* pRoster = GAME::Roster::GetNextRosterPlayer(nullptr);
-    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xfa4), 0x96, 0x37, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa4), 0x96, 0x37, 4, 0);
     int nRowBaseY = gnPartyRosterRowHeight * 2 + 0x1e;
     while (pRoster) {
       uint16_t nPartyId;
@@ -4142,14 +4142,14 @@ void __stdcall DrawPartyRoster() {
 
       nPartyId = GAME::Roster::GetRosterPartyId(pRoster);
       if (nPartyId == 0xffff) {
-        pwszPartyLabel = D2Lang::StrTable::strtable::GetLocaleString(0xfaf);
+        pwszPartyLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfaf);
       } else {
         wszPartyIdNum[0] = L'\0';
         wszPartyIdNum[1] = L'\0';
         wszPartyIdNum[2] = L'\0';
         wsprintfA(szPartyIdText, "%d", GAME::Roster::GetRosterPartyId(pRoster));
         D2Lang::Unicode::UNISYS::win2Unicode(wszPartyIdNum, szPartyIdText, _countof(wszPartyIdNum) - 1);
-        pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xfb0);
+        pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfb0);
         D2Lang::Unicode::UNISYS::strcpy(wszPartyText, pwszLabel);
         D2Lang::Unicode::UNISYS::toUnicode(wszPartyText, wszPartyIdNum);
         wszPartyText[19] = 0;
@@ -4225,18 +4225,18 @@ uint16_t * __fastcall GetLevelNameByLevelId(eD2LevelId eLevel) {
         uint32_t bQuestAvailable;
         bQuestAvailable = GetQuestAvailabilityByIndex(0, 1);
         if (bQuestAvailable) {
-          /* Den of Evil */ pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x13b8);
+          /* Den of Evil */ pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13b8);
           return pwszName;
         }
 
-        /* Cave Level 1 */ pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x13b7);
+        /* Cave Level 1 */ pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13b7);
         return pwszName;
       }
 
       return pLevelLine->wszLevelName;
     }
 
-    /* No Level Name */ pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x150d);
+    /* No Level Name */ pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x150d);
     return pwszName;
 }
 
@@ -4459,9 +4459,9 @@ void __fastcall ShowGoldTransactionDialog(int32_t nTransactionType) {
     if (nTransactionType == 5) {
         int nGoldBank = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0);
         nGoldBank += D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszPromptText, D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId), nGoldBank);
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszPromptText, D2Lang::StrTable::strtable::StrGetStringByIndex(wPromptLocaleId), nGoldBank);
     } else {
-        pwszPrompt = D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId);
+        pwszPrompt = D2Lang::StrTable::strtable::StrGetStringByIndex(wPromptLocaleId);
         D2Lang::Unicode::UNISYS::strcpy(wszPromptText, pwszPrompt);
     }
 
@@ -4717,7 +4717,7 @@ void __stdcall DrawMonsterUnderCursorImmunites() {
 void __fastcall DrawMonsterHealthBar(::UNIT * pUnit) {
     const int32_t nFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     const int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     BOOL bDead = 0;
     D2MonStats2Txt* pMonStats2;
     uint16_t wszNameBuf[0x800];
@@ -4729,31 +4729,31 @@ void __fastcall DrawMonsterHealthBar(::UNIT * pUnit) {
       if (pMonStats2) {
         gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
       }
-      D2Lang::Unicode::UNISYS::strcpy(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      D2Lang::Unicode::UNISYS::strcpy(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, UNIT::CUnit::GetName(pUnit));
-      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
       if (pUnit && UnitGetMode(pUnit) == MMODE_DEAD) {
         if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
           return;
         }
         bDead = 1;
         if (!D2Lang::StrTable::strtable::GetLanguageCode()) {
-          D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0x90b));
+          D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0x90b));
         } else {
           uint16_t wszParen[2];
           Fog::File::CONTAINER_InitializeBuffer(wszParen, 2, 2, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           char szParen[] = "(";
           D2Lang::Unicode::UNISYS::win2Unicode(wszParen, szParen, _countof(wszParen));
           D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, wszParen);
-          D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0x90b));
+          D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0x90b));
           strcpy(szParen, ")");
           D2Lang::Unicode::UNISYS::win2Unicode(wszParen, szParen, _countof(wszParen));
           D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, wszParen);
         }
-        D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
       }
-      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
       const int32_t nHpBarValue = GetMonsterHpBarValue(pUnit);
       int nNameColor = 0;
       if (UNIT::Monster::IsMonsterUnique(pUnit)) {
@@ -4784,14 +4784,14 @@ void __fastcall DrawMonsterHealthBar(::UNIT * pUnit) {
             if (wMonTypeStrId) {
               uint16_t wszDescBuf[0x200];
               Fog::File::CONTAINER_InitializeBuffer(wszDescBuf, 2, 0x200, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-              D2Lang::Unicode::UNISYS::strcpy(wszDescBuf, D2Lang::StrTable::strtable::GetLocaleString(wMonTypeStrId));
-              D2Lang::Unicode::UNISYS::toUnicode(wszDescBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+              D2Lang::Unicode::UNISYS::strcpy(wszDescBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(wMonTypeStrId));
+              D2Lang::Unicode::UNISYS::toUnicode(wszDescBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
               if (pMonStatsLine->DescStr != 0x1506) {
-                D2Lang::Unicode::UNISYS::toUnicode(wszDescBuf, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsLine->DescStr));
+                D2Lang::Unicode::UNISYS::toUnicode(wszDescBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStatsLine->DescStr));
               }
               StoreGlobalUIText(wszDescBuf, nNameColor);
             } else if (pMonStatsLine->DescStr != 0x1506) {
-              StoreGlobalUIText(D2Lang::StrTable::strtable::GetLocaleString(pMonStatsLine->DescStr), nNameColor);
+              StoreGlobalUIText(D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStatsLine->DescStr), nNameColor);
             }
           }
           sBuildUberBossImmunityString(pUnit);
@@ -4897,7 +4897,7 @@ void __fastcall DrawUnitUnderMouse(::UNIT * pUnit) {
         } else {
           D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
           if (pMonStats) {
-            D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(pMonStats->NameStr));
+            D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStats->NameStr));
             sShowMonsterNameBar(pUnit, 0);
           }
         }
@@ -4960,8 +4960,8 @@ void __fastcall DrawUnitUnderMouse(::UNIT * pUnit) {
 
           D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
           D2Lang::Unicode::UNISYS::strcpy(wszLine, pwszObjectName);
-          D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-          D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+          D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+          D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
           D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)pLevelsTxt->LevelName));
           D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszLine, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
           return;
@@ -4992,9 +4992,9 @@ void __fastcall DrawUnitUnderMouse(::UNIT * pUnit) {
         uint16_t* pwszWarpName = pLevelsTxt->wszLevelWarp;
         if (eDestLevel == LEVEL_DenOfEvil) {
           if (GetQuestAvailabilityByIndex(0, 1)) {
-            pwszWarpName = D2Lang::StrTable::strtable::GetLocaleString(0x13de);
+            pwszWarpName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13de);
           } else {
-            pwszWarpName = D2Lang::StrTable::strtable::GetLocaleString(0x13dd);
+            pwszWarpName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13dd);
           }
         }
 

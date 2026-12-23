@@ -270,7 +270,7 @@ TEST_CASE("d2common: the equip action of the arms follows dual wielding by class
     CHECK(Action(ama, kRightArm, axe) == 2);       // two axes: not an Amazon
     D2cWear(barb, D2cNewItemByCode(kHandAxe, 53), kLeftArm);
     CHECK(Action(barb, kRightArm, axe) == 1);      // a Barbarian dual-wields
-    UNIT * pBarbAxe = Inv::GetItemByGridOffset(barb->pInventory, kLeftArm);
+    UNIT * pBarbAxe = Inv::INVENTORYGetBodyItemByLocation(barb->pInventory, kLeftArm);
 
     UNIT * katar = D2cNewItemByCode(kKatar, 54);
     UNIT * katar2 = D2cNewItemByCode(kKatar, 55);

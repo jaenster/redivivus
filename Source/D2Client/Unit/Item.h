@@ -152,7 +152,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataItemDetailsStrc {
     /* 0x00 */ uint32_t classId;
     /* 0x04 */ uint16_t x;
     /* 0x06 */ uint16_t y;
-    /* 0x08 */ uint8_t nAnimMode;
+    /* 0x08 */ uint8_t bMode;
     /* 0x09 */ uint8_t reserved_09;
     /* 0x0A */ uint8_t reserved_0A;
     /* 0x0B */ uint8_t reserved_0B;

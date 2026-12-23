@@ -334,7 +334,7 @@ TEST_CASE("npc2: Anya writes the player's name on a nameable item") {
     UNIT * pNamed = FindCarried(tPlayer, nClass, aBefore);
     REQUIRE(pNamed != nullptr);
     CHECK((It::CItems::GetItemDataD2ItemFlag(pNamed) & ITEM_FLAG_PLAYERNAME) != 0);
-    CHECK(strcmp(It::CItems::GetItemDataPlayerName(pNamed), D2Common::Units::GetPlayerData(tPlayer.pUnit)->szCharName) == 0);
+    CHECK(strcmp(It::CItems::GetItemDataPlayerName(pNamed), D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->szCharName) == 0);
     CHECK(QT::Has(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_Completed));
     CHECK_FALSE(QT::Has(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_RewardAwaits));
 

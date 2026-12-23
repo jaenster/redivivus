@@ -28,7 +28,7 @@ constexpr uint32_t kLockFlag = 0x400000;    // eUnitFlagsEx bit the trade lock s
 constexpr uint32_t kLockFlags = 0xc00000;   // the lock bit and the refresh bit cleared on return to 3
 
 D2UnitDataPlayerStrc * Data(UNIT * pPlayer) {
-    return D2Common::Units::GetPlayerData(pPlayer);
+    return D2Common::Units::UnitGetPlayerInfo(pPlayer);
 }
 
 bool Has(const std::string & s, std::initializer_list<uint8_t> aBytes) {

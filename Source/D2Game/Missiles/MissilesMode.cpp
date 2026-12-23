@@ -445,7 +445,7 @@ void __fastcall SetDamage(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * pUnit, 
       }
       if (UnitGetType(pTarget) == UNIT_MONSTER) {
         nStatValue = UnitGetClass(pTarget);
-        D2MonStatsTxt* pMonStatsTxt = nStatValue >= 0 && nStatValue < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nStatValue : nullptr;
+        D2MonStatsTxt* pMonStatsTxt = nStatValue >= 0 && nStatValue < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nStatValue : nullptr;
         if (pMonStatsTxt) {
           if (pMonStatsTxt->MonType > 0) {
             nMonType = pMonStatsTxt->MonType;

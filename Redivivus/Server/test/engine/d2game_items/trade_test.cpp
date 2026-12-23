@@ -22,7 +22,7 @@ constexpr int32_t kAcceptTrade = 4;
 constexpr int32_t kOfferGold = 8;
 
 D2UnitDataPlayerStrc * Data(UNIT * pPlayer) {
-    return D2Common::Units::GetPlayerData(pPlayer);
+    return D2Common::Units::UnitGetPlayerInfo(pPlayer);
 }
 
 // The server flushes item updates to the client each tick; the trade buttons wait for that.

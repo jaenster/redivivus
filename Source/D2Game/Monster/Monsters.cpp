@@ -610,7 +610,7 @@ uint32_t __fastcall CheckMonTypeHasFlag(::UNIT * pUnit, int32_t nMonTypeFlag) {
     }
 
     int nMonStatId = UnitGetClass(pUnit);
-    pMonStatsTxt = nMonStatId >= 0 && nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatId : nullptr;
+    pMonStatsTxt = nMonStatId >= 0 && nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatId : nullptr;
     if (pMonStatsTxt && pMonStatsTxt->MonType >= 0 && (int)pMonStatsTxt->MonType < D2Common::ITEMS::Items::sgptDataTable->nTxtMonTypeSize && nMonTypeFlag >= 0 && nMonTypeFlag < D2Common::ITEMS::Items::sgptDataTable->nTxtMonTypeSize) {
       return *(uint32_t*)((uint8_t*)D2Common::ITEMS::Items::sgptDataTable->pTxtMonTypeUnknown + (D2Common::ITEMS::Items::sgptDataTable->nMonTypeEquivRowDwords * nMonTypeFlag + ((int)pMonStatsTxt->MonType >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[(int)pMonStatsTxt->MonType & 0x1f];
     }
@@ -1182,7 +1182,7 @@ static ::UNIT * __stdcall sSpawnMonsterInternal(int32_t nClassId, ::SGAMEDATA * 
 
 static int32_t sGetMinion1MonstatId(::UNIT * pUnit) {
     int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     if (pMonStatsTxt && pMonStatsTxt->minion1 >= 0 && pMonStatsTxt->minion1 < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return pMonStatsTxt->minion1;
     }
@@ -1331,7 +1331,7 @@ void __fastcall MonumodApplyChampionStats(::UNIT * pUnit, int32_t nIndex, BOOL b
     }
 
     int nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     if (!(pMonStatsTxt && bUnique)) {
       return;
     }
@@ -1816,7 +1816,7 @@ void __fastcall ExtraFast(::UNIT * pUnit, int32_t nIndex, BOOL bUnknown) {
     }
 
     int nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     if (!pMonStatsTxt) {
       return;
     }
@@ -2926,7 +2926,7 @@ void __fastcall OnDeathTryScheduleRevive(::SGAMEDATA * pGame, ::UNIT * pUnit, ui
     if (!pUnit || (nClassIdTmp = UnitGetClass(pUnit) , nClassIdTmp < 0) || nClassIdTmp >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = 0;
     } else {
-      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassIdTmp;
+      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassIdTmp;
     }
 
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MONUMOD, 0);
@@ -2944,7 +2944,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUn
     BOOL _bIsDead;
     bool bIsDead;
     int nClassId;
-    D2MonStatsTxt* pMonStatsTxt = !pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? 0 : D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+    D2MonStatsTxt* pMonStatsTxt = !pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? 0 : D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId;
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     _bIsDead = UnitIsDead(pUnit);
     if (!_bIsDead) {
@@ -3099,7 +3099,7 @@ void __fastcall AoEPhysicalDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t 
     if (!pUnit || (nMonStatsId = UnitGetClass(pUnit) , nMonStatsId < 0) || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = 0;
     } else {
-      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
+      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId;
     }
 
     uint32_t nDmgRange = (int)pMonStatsTxt->aEl1MaxD[0] - (int)pMonStatsTxt->aEl1MinD[0];
@@ -3162,7 +3162,7 @@ void __fastcall SuicideExplosion(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t n
     if (!pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = 0;
     } else {
-      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId;
     }
 
     int nDifficulty = (int)pGame->nDifficulty;
@@ -3963,7 +3963,7 @@ void __fastcall SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, ::UNIT * pAttack
       return;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = nClassId < pDataTables->nMonsterStats ? pDataTables->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId < pDataTables->nMonsterStats ? pDataTables->ptMonsterStats + nClassId : nullptr;
     if (pMonStatsTxt) {
       nClassId = (int)pMonStatsTxt->BaseId;
     }
@@ -3986,7 +3986,7 @@ void __fastcall ApplyDamageCritical(::UNIT * pAttacker, ::UNIT * pUnit, D2Damage
     }
 
     int nMonStatsId = UnitGetClass(pAttacker);
-    D2MonStatsTxt* pMonStats = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStats = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!(pMonStats && pMonStats->Crit != '\0')) {
       return;
     }

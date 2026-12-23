@@ -346,7 +346,7 @@ TEST_CASE("npc2: 0x61 gives the rogue hireling a bow and takes it back") {
     REQUIRE(It::CItems::CheckItemFlag(pBow, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
     CHECK(Send(tPlayer, aGive) == kOk);
     CHECK(It::Inv::INVENTORYGetHandItem(tPlayer.pUnit->pInventory) == nullptr);
-    UNIT * pWorn = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pMerc->pInventory, INVBODYLOC_RARM);
+    UNIT * pWorn = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pMerc->pInventory, INVBODYLOC_RARM);
     REQUIRE(pWorn != nullptr);
     CHECK(pWorn->nClassId == nBowClass);
 
@@ -356,7 +356,7 @@ TEST_CASE("npc2: 0x61 gives the rogue hireling a bow and takes it back") {
     UNIT * pHand = It::Inv::INVENTORYGetHandItem(tPlayer.pUnit->pInventory);
     REQUIRE(pHand != nullptr);
     CHECK(pHand->nClassId == nBowClass);
-    CHECK(D2Common::INVENTORY::Inventory::GetItemByGridOffset(pMerc->pInventory, INVBODYLOC_RARM) == nullptr);
+    CHECK(D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pMerc->pInventory, INVBODYLOC_RARM) == nullptr);
     // An empty slot: bad data (sEquipOrUnequipMercItem); a slot past 10: bad params.
     It::Inv::SetCursorItem(tPlayer.pUnit->pInventory, nullptr);
     It::FreeItem(pHand);

@@ -37,7 +37,7 @@ namespace D2Game::Quests::QUESTS::A5Q1 {
 // A5Q1 (Siege on Harrogath) NPC-gossip refresh hook. Iterated per player after a state change; if the quest is Completed/FinishedInPreviousGame but NOT JustCompleted and NOT CannotComplete, pushes a fresh quest log update (id 0x1f=31) to that player so the journal/Larzuk dialog state stays in sync. Returns 0 to continue iteration.
 // 1.14d mac: 0023af8a
 BOOL __fastcall NpcGossipHandler(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SiegeOnHaggorath, QUESTSTATE_Completed);
     if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SiegeOnHaggorath, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
@@ -60,7 +60,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
     *pbyIconFlag = '\0';
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_SiegeOnHaggorath, QUESTSTATE_RewardAwaits);
     if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_SiegeOnHaggorath, QUESTSTATE_JustCompleted) , bQuestState != 0)) {
-      bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, pQuestData->nQuestIdReal, QUESTSTATE_Step0x05);
+      bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, pQuestData->eFilter, QUESTSTATE_Step0x05);
       if (bQuestState) {
         *pbyIconFlag = '\x04';
         return true;
@@ -115,7 +115,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
 // A5Q1: persists the volatile in-memory quest progress (nStateFlag/nStateFlagPrev) into the player's saved quest-record Step bits. Skips if already Completed(0) or RewardAwaits(1). Mapping: stateFlag==2 -> Step0x02; stateFlag==3 with prev==2 -> Step0x04; stateFlag==3 otherwise -> Step0x03. Run per-player via IteratePlayerOrMonsterUnits after Larzuk talk / journal-open events. Returns 0.
 BOOL __fastcall SyncQuestProgress(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SiegeOnHaggorath, QUESTSTATE_Completed);
     if (bQuestState == 1) {
@@ -171,18 +171,18 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       return;
     }
 
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
     if (bQuestState != 1) {
       return;
     }
 
     pA5Q1Data->bRewardAccepted = 1;
     /* UnsetQuestStepStates: clear Step0x02..0x04 progress bits before setting
-                         reward marker */ D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->nQuestIdReal);
+                         reward marker */ D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->eFilter);
     /* SetQuestState Step0x05(5): "Larzuk reward given" marker (distinguishes
-                         reward-taken) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x05);
+                         reward-taken) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x05);
     /* GetQuestState JustCompleted(0xd): if completed self session, advance to
-                         finish/broadcast */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+                         finish/broadcast */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_JustCompleted);
     if (bQuestState && pQuestData->nStateFlag != 5) {
       SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q1.cpp", 0x108);
       /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->pSequence);
@@ -207,19 +207,19 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     int32_t nNPCClassId;
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+    BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
+    BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_JustCompleted);
     if (!pQuestArgs->pTarget) {
       nNPCClassId = -1;
     } else {
       nNPCClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
-    BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+    BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
     if (bRewardAwaits) {
-      bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x05);
+      bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x05);
       if (!bCompleted) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 3);
         return;
@@ -246,7 +246,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 BOOL __fastcall CheckNearShenk(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     ROOM** pAdjacentRooms;
     uint32_t nAdjRoomCount;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     /* GetQuestState Completed(0) on Q35/SiegeOnHarrogath: bail if reward already
@@ -275,7 +275,7 @@ BOOL __fastcall CheckNearShenk(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg)
       }
     }
 
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     if (bIsNearShenkRoom != '\0') {
       /* SetQuestState RewardAwaits(1): player saw Shenk die near his room -> Larzuk
@@ -290,7 +290,7 @@ BOOL __fastcall CheckNearShenk(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg)
 // A5Q1 party-member completion stamp: for each party member, if Siege not already Completed(0)/RewardAwaits(1)/JustCompleted(0xd) AND they are physically in Act 5, set RewardAwaits(1)+JustCompleted(0xd) so the whole party gets credit for Shenk's death.
 // 1.14d mac: 0023a1c1
 void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGameRaw, ::UNIT * pUnit, ::SGAMEDATA * pGame) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGameRaw->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SiegeOnHaggorath, QUESTSTATE_Completed);
     if (bQuestState == 1) {
@@ -345,7 +345,7 @@ BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
 // A5Q1: per-player, if not Completed(0)/RewardAwaits(1)/JustCompleted(0xd), set CannotCompleteQuestInGame(0xe) and push a quest-update packet (id 0x1f) - marks players who were not present for Shenk's kill as unable to finish this session.
 // 1.14d mac: 002454bb
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SiegeOnHaggorath, QUESTSTATE_Completed);
     if (bQuestState != 1) {
@@ -365,7 +365,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pA
 // A5Q1: per-player, if JustCompleted(0xd) play the quest-complete sound/event (SetupUpdateEvent 0x50). Iterator cb after Shenk's death.
 // 1.14d mac: 00245569
 BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_JustCompleted);
     if (bQuestState) {
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x50, pUnit);
@@ -420,7 +420,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
           RemovePlayerFromQuest(pQuestData, pQuestArgs);
           if (pQuestData->nStateFlag == 2) {
             D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
-            if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) != 1 && D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) != 1) {
+            if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed) != 1 && D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits) != 1) {
               SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q1.cpp", 0x23f);
               if (!pQuestData->nStateFlagPrev) {
                 pQuestData->nQuestPacketFlags = '\0';
@@ -440,17 +440,17 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == 0x1ff) {
       BOOL bQuestState;
-      bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+      bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
       if (bQuestState) {
-        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x05);
+        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x05);
         if (!bQuestState) {
           return true;
         }
       }
       if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag == 1) {
-        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
         if (!bQuestState) {
-          bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+          bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
           if (!bQuestState) {
             return true;
           }
@@ -495,24 +495,24 @@ void __fastcall Unknown1(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 0023aad3
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     /* GetQuestState FinishedInPreviousGame(0xf): carried-over completion -> prev=5
-                          */ /* GetQuestState RewardAwaits(1): kill done, awaiting Larzuk -> prev=5 */ if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0) || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) , bQuestState == 1)) {
+                          */ /* GetQuestState RewardAwaits(1): kill done, awaiting Larzuk -> prev=5 */ if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0) || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits) , bQuestState == 1)) {
       pQuestData->nStateFlagPrev = 5;
       return;
     }
 
     /* GetQuestState Step0x04(4): deepest progress -> nStateFlagPrev=2, nStateFlag=3
-                          */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x04);
+                          */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x04);
     if (bQuestState == 1) {
       pQuestData->nStateFlagPrev = 2;
       pQuestData->nStateFlag = 3;
       return;
     }
 
-    /* GetQuestState Step0x03(3): -> nStateFlagPrev=1, nStateFlag=3 */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x03);
+    /* GetQuestState Step0x03(3): -> nStateFlagPrev=1, nStateFlag=3 */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x03);
     if (bQuestState == 1) {
       pQuestData->nStateFlagPrev = 1;
       pQuestData->nStateFlag = 3;
@@ -520,7 +520,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     }
 
     /* GetQuestState Step0x02(2): talked-to-Larzuk -> nStateFlagPrev=1, nStateFlag=2
-                          */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x02);
+                          */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x02);
     if (bQuestState == 1) {
       pQuestData->nStateFlagPrev = 1;
       pQuestData->nStateFlag = 2;
@@ -559,7 +559,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlag = 0;
     D2QuestDataA5Q1Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA5Q1Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q1.cpp", 0x2d3);
     pQuestData->pQuestSpecificData.pA5Q1 = pQuestSpecificData;
-    pQuestData->nQuestIdReal = QUEST_SiegeOnHaggorath;
+    pQuestData->eFilter = QUEST_SiegeOnHaggorath;
     pQuestData->pStatusFilter = StatusFilter;
     pQuestData->nInitNo = 4;
     pQuestData->pActiveFilter = ActiveFilter;
@@ -571,7 +571,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 // A5Q1: finalize Siege on Harrogath when the player accepts Larzuk's reward (socketing). Sets Completed(0), clears RewardAwaits(1), then reads FinishedInPreviousGame(0xf): if NOT carried over from a prior game, asserts the live quest-data record exists (server consistency check). Larzuk then adds sockets to one item.
 // 1.14d mac: 0023ad60
 void __fastcall ClaimReward(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     /* SetQuestState Completed(0): quest fully done, reward accepted */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_SiegeOnHaggorath, QUESTSTATE_Completed);
     /* UnsetQuestState RewardAwaits(1): clear pending-reward flag now that it's

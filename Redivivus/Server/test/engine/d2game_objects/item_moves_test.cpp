@@ -111,9 +111,9 @@ TEST_CASE("d2game objects: a two-handed weapon from the cursor takes the arm and
     // EquipItemToSwapBodyLoc: only the arms; the item in the other arm comes off to the cursor.
     // bSkipRequirementsCheck 1 keeps the bow's requirements out of this case.
     CHECK(IMode::EquipItemToSwapBodyLoc(Town().pGame, tHero.pPlayer, UnitGetId(pBow), INVBODYLOC_RARM, 1, &bBad));
-    CHECK(Inv::GetItemByGridOffset(InvOf(tHero.pPlayer), INVBODYLOC_RARM) == pBow);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(InvOf(tHero.pPlayer), INVBODYLOC_RARM) == pBow);
     CHECK(ModeOf(pBow) == ITEM_MODE_INVBODY);
-    CHECK(Inv::GetItemByGridOffset(InvOf(tHero.pPlayer), INVBODYLOC_LARM) == nullptr);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(InvOf(tHero.pPlayer), INVBODYLOC_LARM) == nullptr);
     CHECK(CursorOf(tHero.pPlayer) == pShield);
     CHECK(ModeOf(pShield) == ITEM_MODE_HAND);
     // Any other body location is bad parameters.
@@ -177,11 +177,11 @@ TEST_CASE("d2game objects: a bow put on the shield arm sends the weapon to the p
     D2InventoryStrc * pInv = InvOf(tHero.pPlayer);
     // The amazon's starting kit (charstats.txt) holds javelins in the right arm and a buckler in the
     // left; a sword and buckler are worn when a slot is empty.
-    UNIT * pSword = Inv::GetItemByGridOffset(pInv, INVBODYLOC_RARM);
+    UNIT * pSword = Inv::INVENTORYGetBodyItemByLocation(pInv, INVBODYLOC_RARM);
     if (!pSword) {
         pSword = WearItem(tHero.pPlayer, "ssd", INVBODYLOC_RARM);
     }
-    UNIT * pShield = Inv::GetItemByGridOffset(pInv, INVBODYLOC_LARM);
+    UNIT * pShield = Inv::INVENTORYGetBodyItemByLocation(pInv, INVBODYLOC_LARM);
     if (!pShield) {
         pShield = WearItem(tHero.pPlayer, "buc", INVBODYLOC_LARM);
     }
@@ -199,8 +199,8 @@ TEST_CASE("d2game objects: a bow put on the shield arm sends the weapon to the p
     CHECK(nToken == 0);
     // The other arm's weapon goes to the inventory grid (AutoPlaceItemInGrid), the new item takes the
     // target arm, the item that was there ends on the cursor.
-    CHECK(Inv::GetItemByGridOffset(pInv, INVBODYLOC_LARM) == pBow);
-    CHECK(Inv::GetItemByGridOffset(pInv, INVBODYLOC_RARM) == nullptr);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pInv, INVBODYLOC_LARM) == pBow);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pInv, INVBODYLOC_RARM) == nullptr);
     CHECK(ModeOf(pSword) == ITEM_MODE_INVGRID);
     CHECK(CItems::GetContainingInventoryPage(pSword) == INVPAGE_INVENTORY);
     CHECK(CursorOf(tHero.pPlayer) == pShield);

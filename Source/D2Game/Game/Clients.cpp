@@ -1813,7 +1813,7 @@ int32_t __fastcall LoadCharacterAndSendGameData(SCLIENT * pClient, ::SGAMEDATA *
         pHotKey++;
       } while (nHotkeyIdx < 0x10);
 
-      pPlayerData = D2Common::Units::GetPlayerData(pPlayerUnitOut);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pPlayerUnitOut);
       if (pPlayerData) {
         uPortalFlags = !pPlayerUnitOut ? -1 : UnitGetId(pPlayerUnitOut);
         byUnitType = !pPlayerUnitOut ? '\x06' : UnitGetType(pPlayerUnitOut);

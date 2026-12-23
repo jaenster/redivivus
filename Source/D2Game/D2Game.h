@@ -415,7 +415,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg67GameLogonSPStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg6CUploadSaveStrc {
     /* 0x00 */ uint8_t nOpcode; // 0x6C
     /* 0x01 */ uint8_t nChunkSize;
-    /* 0x02 */ uint32_t nTotalSize; // halts if >= 0x2000
+    /* 0x02 */ uint32_t dwTotalSize; // halts if >= 0x2000
     /* 0x06 */ uint8_t aData[0]; // nChunkSize bytes
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2GSMsg6CUploadSaveStrc
@@ -452,7 +452,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdChatStartStrc {
     /* 0x08 */ uint8_t nMessageColor;
     /* 0x09 */ uint8_t nColor;
     /* 0x0A */ char szName[16];
-    /* 0x1A */ char szMessage[256];
+    /* 0x1A */ char bCustomText[256];
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdChatStartStrc
 #ifndef D2_DEFINED_D2SCmdPlaySoundStrc
@@ -1031,7 +1031,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x129 */ uint8_t Start[8];
     /* 0x131 */ char OrderFlag[8];
     /* 0x139 */ bool EnvEffect;
-    /* 0x13A */ bool IsDoor;
+    /* 0x13A */ bool UnitIsDoor;
     /* 0x13B */ bool BlocksVis;
     /* 0x13C */ char Orientation;
     /* 0x13D */ bool PreOperate;
@@ -1125,7 +1125,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSystemMsgStrc {
     /* 0x02 */ uint8_t nColor;
     /* 0x03 */ uint32_t nMessageValue;
     /* 0x07 */ uint8_t nArgTypes;
-    /* 0x08 */ char szName1[16];
+    /* 0x08 */ char bPlayerName[16];
     /* 0x18 */ char szName2[16];
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdSystemMsgStrc
@@ -2186,7 +2186,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataStrc {
     /* 0x1C */ D2QuestGUIDStrc sQuestGUID;
     /* 0xA0 */ D2QuestDataCallbacksStrc sStateFunctions;
     /* 0xDC */ struct D2NPCMessageTableStrc * pNpcMessages;
-    /* 0xE0 */ eD2Quests nQuestIdReal;
+    /* 0xE0 */ eD2Quests eFilter;
     /* 0xE4 */ eD2Quests nSubQuestId;
     /* 0xE8 */ bool (__fastcall *pStatusFilter)(struct D2QuestDataStrc *, struct UNIT *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
     /* 0xEC */ bool (__fastcall *pActiveFilter)(struct D2QuestDataStrc *, int32_t, struct UNIT *, struct D2BitBufferStrc *, struct UNIT *);

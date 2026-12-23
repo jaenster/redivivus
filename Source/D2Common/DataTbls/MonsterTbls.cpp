@@ -78,30 +78,30 @@ void __stdcall AllocTransformArrays(int32_t nMonStatsSize) {
     }
 
     do {
-      int nBaseMonStatsId = sgtDataTables.pTxtMonStats[nMonIdx].BaseId;
+      int nBaseMonStatsId = sgtDataTables.ptMonsterStats[nMonIdx].BaseId;
       if (nBaseMonStatsId < 0 || nBaseMonStatsId >= nMonStatsSize) {
-        sgtDataTables.pTxtMonStats[nMonIdx].BaseId = (short int)nMonIdx;
+        sgtDataTables.ptMonsterStats[nMonIdx].BaseId = (short int)nMonIdx;
         nBaseMonStatsId = nMonIdx;
       }
 
       D2AnimDataRecordStrc* pAnimData = AnimTbls::AnimDataGetAnimDataForUnit(nullptr, nBaseMonStatsId, 2, 1, nullptr);
       uint32_t nSpeed = pAnimData->nAnimSpeed;
-      if (nBaseMonStatsId != nMonIdx && sgtDataTables.pTxtMonStats[nBaseMonStatsId].Velocity > 0) {
-        nSpeed = sgtDataTables.pTxtMonStats[nMonIdx].Velocity * nSpeed / sgtDataTables.pTxtMonStats[nBaseMonStatsId].Velocity;
+      if (nBaseMonStatsId != nMonIdx && sgtDataTables.ptMonsterStats[nBaseMonStatsId].Velocity > 0) {
+        nSpeed = sgtDataTables.ptMonsterStats[nMonIdx].Velocity * nSpeed / sgtDataTables.ptMonsterStats[nBaseMonStatsId].Velocity;
       }
       nSpeed = nSpeed > 0 ? nSpeed : 0;
-      sgtDataTables.pTxtMonStats[nMonIdx].wWalkAnimSpeed = (short int)(nSpeed < 0x7fff ? nSpeed : 0x7fff);
+      sgtDataTables.ptMonsterStats[nMonIdx].wWalkAnimSpeed = (short int)(nSpeed < 0x7fff ? nSpeed : 0x7fff);
 
       if (nMonIdx >= 0x19a) {
         nSpeed = AnimTbls::AnimDataGetAnimDataForUnit(nullptr, nBaseMonStatsId, 0xf, 1, nullptr)->nAnimSpeed;
       } else {
-        nSpeed = sgtDataTables.pTxtMonStats[nBaseMonStatsId].wWalkAnimSpeed / 2;
+        nSpeed = sgtDataTables.ptMonsterStats[nBaseMonStatsId].wWalkAnimSpeed / 2;
       }
-      if (nBaseMonStatsId != nMonIdx && sgtDataTables.pTxtMonStats[nBaseMonStatsId].Run > 0) {
-        nSpeed = sgtDataTables.pTxtMonStats[nMonIdx].Run * nSpeed / sgtDataTables.pTxtMonStats[nBaseMonStatsId].Run;
+      if (nBaseMonStatsId != nMonIdx && sgtDataTables.ptMonsterStats[nBaseMonStatsId].Run > 0) {
+        nSpeed = sgtDataTables.ptMonsterStats[nMonIdx].Run * nSpeed / sgtDataTables.ptMonsterStats[nBaseMonStatsId].Run;
       }
       nSpeed = nSpeed > 0 ? nSpeed : 0;
-      sgtDataTables.pTxtMonStats[nMonIdx].wRunAnimSpeed = (short int)(nSpeed < 0x7fff ? nSpeed : 0x7fff);
+      sgtDataTables.ptMonsterStats[nMonIdx].wRunAnimSpeed = (short int)(nSpeed < 0x7fff ? nSpeed : 0x7fff);
       nMonIdx++;
     } while (nMonIdx < nMonStatsSize);
 }
@@ -109,7 +109,7 @@ void __stdcall AllocTransformArrays(int32_t nMonStatsSize) {
 void __stdcall FreeTransformArrays() {
     for (short int nMonIdx = 0; nMonIdx < sgtDataTables.nMonsterStats; nMonIdx++) {
       // codegen-chosen: the class member is carried zero-extended in a 32-bit temporary
-      uint16_t nNextInClass = sgtDataTables.pTxtMonStats[nMonIdx].BaseId;
+      uint16_t nNextInClass = sgtDataTables.ptMonsterStats[nMonIdx].BaseId;
       int nChainId = 0;
       uint32_t nClassMember = nNextInClass;
 #if defined(_MSC_VER)
@@ -118,10 +118,10 @@ void __stdcall FreeTransformArrays() {
 #endif
       do {
         if ((short int)nClassMember == nMonIdx) {
-          sgtDataTables.pTxtMonStats[nMonIdx].nChainId = (uint8_t)nChainId;
+          sgtDataTables.ptMonsterStats[nMonIdx].nChainId = (uint8_t)nChainId;
         }
 
-        nNextInClass = sgtDataTables.pTxtMonStats[(short int)nClassMember].NextInClass;
+        nNextInClass = sgtDataTables.ptMonsterStats[(short int)nClassMember].NextInClass;
         nChainId++;
         if ((short int)nClassMember == (short int)nNextInClass) {
           break;
@@ -133,7 +133,7 @@ void __stdcall FreeTransformArrays() {
         }
       } while ((short int)nClassMember >= 0);
 
-      sgtDataTables.pTxtMonStats[nMonIdx].nMaxChainId = (uint8_t)nChainId;
+      sgtDataTables.ptMonsterStats[nMonIdx].nMaxChainId = (uint8_t)nChainId;
     }
 }
 
@@ -141,13 +141,13 @@ void __stdcall FreeTransformArrays() {
 int32_t __stdcall GetUpgradeDataByMonStatsId(int32_t nMonStatsId, uint32_t * pnMaxChainId, int32_t * pnChainId) {
     if (nMonStatsId >= 0 && nMonStatsId < sgtDataTables.nMonsterStats) {
       if (pnMaxChainId) {
-        *pnMaxChainId = (uint32_t)sgtDataTables.pTxtMonStats[nMonStatsId].nMaxChainId;
+        *pnMaxChainId = (uint32_t)sgtDataTables.ptMonsterStats[nMonStatsId].nMaxChainId;
       }
       if (pnChainId) {
-        *pnChainId = (uint32_t)sgtDataTables.pTxtMonStats[nMonStatsId].nChainId;
+        *pnChainId = (uint32_t)sgtDataTables.ptMonsterStats[nMonStatsId].nChainId;
       }
 
-      return (uint32_t)sgtDataTables.pTxtMonStats[nMonStatsId].nChainId;
+      return (uint32_t)sgtDataTables.ptMonsterStats[nMonStatsId].nChainId;
     }
     if (pnMaxChainId) {
       *pnMaxChainId = 0;
@@ -449,12 +449,12 @@ void __fastcall AllocTxtMonstats(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     sgtDataTables.pTxtMonStatsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x209);
-    sgtDataTables.pTxtMonStats = (D2MonStatsTxt*)DataTbls::CompileTxt(pMemory, "monstats", monstats, &sgtDataTables.nMonsterStats, 0x1a8);
+    sgtDataTables.ptMonsterStats = (D2MonStatsTxt*)DataTbls::CompileTxt(pMemory, "monstats", monstats, &sgtDataTables.nMonsterStats, 0x1a8);
 #if !defined(_WIN32) && D2_OS_MAC
     {
       // The 16-bit fields of the record, as offset pairs the Mac build byte-swaps in place.
       int aSwapFields[] = {2, 0x188, 2, 0x18a, 2, 0x18c, 2, 0x18e, 2, 0x190, 2, 0x192, 2, 0x194, 2, 0x196, 0, 0};
-      DataTbls::DATATBLS_SwapTableRecords(aSwapFields, sgtDataTables.nMonsterStats, sgtDataTables.pTxtMonStats, 0x1a8);
+      DataTbls::DATATBLS_SwapTableRecords(aSwapFields, sgtDataTables.nMonsterStats, sgtDataTables.ptMonsterStats, 0x1a8);
     }
 #endif
     if (sgtDataTables.nMonsterStats >= 0x7fff) {
@@ -470,7 +470,7 @@ void __fastcall AllocTxtMonstats(D2PoolManagerStrc * pMemory) {
 // 1.14d mac: 00147118
 BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, uint32_t nDifficultyIdx, int32_t nMonLevel, uint32_t nStatFlags, D2MonStatsInitStrc * pOutStats) {
     int32_t nScaledStat;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -607,16 +607,16 @@ BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, ui
 
 // 1.14d mac: 0014809e
 void UnloadMonStatsTxt() {
-    if (sgtDataTables.pTxtMonStats) {
-      DataTbls::UnloadBin(sgtDataTables.pTxtMonStats);
+    if (sgtDataTables.ptMonsterStats) {
+      DataTbls::UnloadBin(sgtDataTables.ptMonsterStats);
       Fog::Src::Excel::FreeTxtLink(sgtDataTables.pTxtMonStatsLink);
     }
 
-    sgtDataTables.pTxtMonStats = 0;
+    sgtDataTables.ptMonsterStats = 0;
 }
 
 void __stdcall SetVelocityByIndex(int32_t nMonStatsId, int16_t nVelocity) {
-    if (!sgtDataTables.pTxtMonStats) {
+    if (!sgtDataTables.ptMonsterStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ef);
       exit(-1);
     }
@@ -624,7 +624,7 @@ void __stdcall SetVelocityByIndex(int32_t nMonStatsId, int16_t nVelocity) {
       return;
     }
 
-    sgtDataTables.pTxtMonStats[nMonStatsId].Velocity = nVelocity;
+    sgtDataTables.ptMonsterStats[nMonStatsId].Velocity = nVelocity;
 }
 
 void __fastcall CompileUniqueTitleTxt(D2PoolManagerStrc * pMemory, char * szText, uint32_t nTitleIdx) {
@@ -680,7 +680,7 @@ uint16_t * __fastcall GetRandomUniqueName(UNIT * pUnit, int nTableIndex) {
       return &gwMonsterTblsDefaultId;
     }
 
-    uint16_t* pwszUniqueName = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[nTableIndex][nRandomIndex]);
+    uint16_t* pwszUniqueName = D2Lang::StrTable::strtable::StrGetStringByIndex(gsTxtUniqueNameTables.apTable[nTableIndex][nRandomIndex]);
     if (!pwszUniqueName) {
       return &gwMonsterTblsDefaultId;
     }
@@ -698,7 +698,7 @@ uint16_t * __fastcall GetRandomUniquePrefix(UNIT * pUnit) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
 
-    uint16_t* pwszPrefix = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[0][nRandomIndex]);
+    uint16_t* pwszPrefix = D2Lang::StrTable::strtable::StrGetStringByIndex(gsTxtUniqueNameTables.apTable[0][nRandomIndex]);
     if (!pwszPrefix) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
@@ -717,7 +717,7 @@ uint16_t * __fastcall GetRandomUniquePrefix2(UNIT * pUnit) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
 
-    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[1][nRandIdx]);
+    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(gsTxtUniqueNameTables.apTable[1][nRandIdx]);
     if (!pLocaleStr) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
@@ -736,7 +736,7 @@ uint16_t * __fastcall GetRandomUniqueSuffix(UNIT * pUnit) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
 
-    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[2][nRandIdx]);
+    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(gsTxtUniqueNameTables.apTable[2][nRandIdx]);
     if (!pLocaleStr) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
@@ -755,7 +755,7 @@ uint16_t * __fastcall GetRandomUniqueAppelation(UNIT * pUnit) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
 
-    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[3][nRandIdx]);
+    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(gsTxtUniqueNameTables.apTable[3][nRandIdx]);
     if (!pLocaleStr) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
@@ -1772,9 +1772,9 @@ D2MonSoundsTxt * __stdcall TxtGetMonSoundsLine(int32_t nSoundId) {
 
 // 1.14d mac: 00149bb3
 D2MonSoundsTxt * __stdcall GetMonSoundsTxtRecord(int32_t nMonStatsId) {
-    if (sgtDataTables.pTxtMonSounds && sgtDataTables.pTxtMonStats && nMonStatsId < sgtDataTables.nMonsterStats) {
+    if (sgtDataTables.pTxtMonSounds && sgtDataTables.ptMonsterStats && nMonStatsId < sgtDataTables.nMonsterStats) {
       int nMonSoundId;
-      nMonSoundId = (int)sgtDataTables.pTxtMonStats[nMonStatsId].MonSound;
+      nMonSoundId = (int)sgtDataTables.ptMonsterStats[nMonStatsId].MonSound;
       if (nMonSoundId >= 0 && nMonSoundId < sgtDataTables.nTxtMonSoundsSize) {
         return sgtDataTables.pTxtMonSounds + nMonSoundId;
       }
@@ -2457,14 +2457,14 @@ void __fastcall AllocTxtMonEquip(D2PoolManagerStrc * pMemory) {
     }
 
     for (int nMonStatsId = 0; nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats; nMonStatsId++) {
-      sgtDataTables.pTxtMonStats[nMonStatsId].nMonEquipId = -1;
+      sgtDataTables.ptMonsterStats[nMonStatsId].nMonEquipId = -1;
     }
 
     for (int nEquipRow = 0; nEquipRow < sgtDataTables.nMonEquip; nEquipRow++) {
       D2MonEquipTxt* pMonEquipTxt = &sgtDataTables.pTxtMonEquip[nEquipRow];
       if (pMonEquipTxt->monster >= 0 && pMonEquipTxt->monster < ITEMS::Items::sgptDataTable->nMonsterStats) {
-        if (sgtDataTables.pTxtMonStats[pMonEquipTxt->monster].nMonEquipId < 0) {
-          sgtDataTables.pTxtMonStats[pMonEquipTxt->monster].nMonEquipId = (short int)nEquipRow;
+        if (sgtDataTables.ptMonsterStats[pMonEquipTxt->monster].nMonEquipId < 0) {
+          sgtDataTables.ptMonsterStats[pMonEquipTxt->monster].nMonEquipId = (short int)nEquipRow;
         }
 
         signed char* pLoc = pMonEquipTxt->loc;
@@ -2522,12 +2522,12 @@ void __stdcall UnloadMonsterTxts() {
     }
 
     sgtDataTables.nTxtMonUmodSize = 0;
-    if (sgtDataTables.pTxtMonStats) {
-      DataTbls::UnloadBin(sgtDataTables.pTxtMonStats);
+    if (sgtDataTables.ptMonsterStats) {
+      DataTbls::UnloadBin(sgtDataTables.ptMonsterStats);
       Fog::Src::Excel::FreeTxtLink(sgtDataTables.pTxtMonStatsLink);
     }
 
-    sgtDataTables.pTxtMonStats = 0;
+    sgtDataTables.ptMonsterStats = 0;
     if (sgtDataTables.pTxtMonStatsEx) {
       DataTbls::UnloadBin(sgtDataTables.pTxtMonStatsEx);
       Fog::Src::Excel::FreeTxtLink(sgtDataTables.pTxtMonStats2Link);

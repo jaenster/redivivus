@@ -1005,7 +1005,7 @@ void __stdcall DrawLoadingMessage() {
     D2gfx::D2GFX::ClearScreen(0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(3);
     uint16_t* wMessage;
-    wMessage = D2Lang::StrTable::strtable::GetLocaleString(gwLoadingMessageStringIds[gnConnectionRefusedReason]);
+    wMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(gwLoadingMessageStringIds[gnConnectionRefusedReason]);
     if (ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
       if (gnConnectionRefusedReason == 0x14) {
         nStringId = 0x5522;
@@ -1017,7 +1017,7 @@ void __stdcall DrawLoadingMessage() {
         nStringId = 0x5521;
       }
 
-      wMessage = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
+      wMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(nStringId);
     }
 
     draw_message:
@@ -1383,7 +1383,7 @@ int32_t __fastcall GetCenteredTextX(uint16_t nStringId, int32_t nCenterX) {
       wszText[iClear] = L'\0';
     }
 
-    uint16_t* pSourceStr = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
+    uint16_t* pSourceStr = D2Lang::StrTable::strtable::StrGetStringByIndex(nStringId);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pSourceStr);
     int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
     return nCenterX - nTextWidth;
@@ -1397,7 +1397,7 @@ void __stdcall DrawLoadingScreenText() {
       wszText[iLoop] = L'\0';
     }
 
-    uint16_t* pClearPtr = D2Lang::StrTable::strtable::GetLocaleString(0x13ea);
+    uint16_t* pClearPtr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ea);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pClearPtr);
     int32_t nTextWidth;
     int32_t nTextX = nCenterX - D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
@@ -1406,10 +1406,10 @@ void __stdcall DrawLoadingScreenText() {
       nTextY = 100;
     }
 
-    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ea), nTextX, nTextY, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ea), nTextX, nTextY, 4, 0);
     if (!gClientGameData.CLIENT_bExpansion) {
       nTextWidth = GetCenteredTextX(0x13eb, UI::ui::ScreenSizeX / 2);
-      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13eb), nTextWidth, 0x6b, 4, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13eb), nTextWidth, 0x6b, 4, 0);
     }
 
     nTextWidth = 0xe8;
@@ -1422,10 +1422,10 @@ void __stdcall DrawLoadingScreenText() {
       wszText[iLoop] = L'\0';
     }
 
-    pClearPtr = D2Lang::StrTable::strtable::GetLocaleString(0x13ec);
+    pClearPtr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ec);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pClearPtr);
     nTextX = nCenterX - D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
-    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ec), nTextX, nTextWidth, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ec), nTextX, nTextWidth, 4, 0);
 }
 
 // Set gExitCutscenePlayed flag.
@@ -2459,7 +2459,7 @@ uint32_t __stdcall DrawCongratz(uint32_t dwUnused) {
         nFrameOffset = 2;
       }
 
-      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ee), nQueryResult - nFrameOffset, UI::Inv::ScreenSizeY - 0x58 + nFrameOffset, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ee), nQueryResult - nFrameOffset, UI::Inv::ScreenSizeY - 0x58 + nFrameOffset, 0, 0);
       Cursor::DrawCursor();
       D2gfx::D2GFX::EndScene();
     }

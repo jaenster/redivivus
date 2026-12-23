@@ -1058,7 +1058,7 @@ void DrawOverlaySecondsLeftToGame() {
       wszText[nClearCount] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::sprintf(0x100, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x13e9), gnGameEndTime - nHighResTime);
+    D2Lang::Unicode::UNISYS::sprintf(0x100, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e9), gnGameEndTime - nHighResTime);
     int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszText);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszText, UI::ui::ScreenSizeX / 2 - nTextWidth / 2, 0x177, 9, 1);
@@ -1083,7 +1083,7 @@ static void __stdcall sRoomFindSpawnPositionForMonster(ROOM * pRoom, int32_t nMo
       return;
     }
 
-    int nSpawnX = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterClassId].MonStatsEx;
+    int nSpawnX = (int)D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonsterClassId].MonStatsEx;
     D2MonStats2Txt* pMonStatsExTxt = nSpawnX >= 0 && nSpawnX < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nSpawnX : nullptr;
     if (!pMonStatsExTxt) {
       return;
@@ -1174,7 +1174,7 @@ void __fastcall DrlgRoomSpawnRandomMonsters(ROOM * pRoom) {
         if (nSpawnCount < 0 || nSpawnCount >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
           pMonStats = 0;
         } else {
-          pMonStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nSpawnCount;
+          pMonStats = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nSpawnCount;
         }
 
         nSpawnCount = D2Common::Seed::RandomRandomNumberSelector(pSeed, (uint32_t)(uint8_t)pMonStats->MaxGrp - (uint32_t)pMonStats->MinGrp) + pMonStats->MinGrp;

@@ -44,7 +44,7 @@ const Expect kCmds[] = {
     {ITEMCMD_BELT_ADD_ITEM, 0x9c, 0x0e, true},
     {ITEMCMD_BELT_TAKE_ITEM, 0x9c, 0x0f, true},
     {ITEMCMD_BELT_EXCHANGE_ITEM, 0x9c, 0x10, true},
-    {ITEMCMD_CURSOR_SET_ITEM, 0x9c, 0x12, true},
+    {ITEM_CMDFLAG_SETHANDITEM, 0x9c, 0x12, true},
     {ITEMCMD_BODYLOC_SWAP_ITEMS, 0x9d, 0x17, false},
     {ITEMCMD_INVENTORY_SET_ITEM, 0x9d, 0x11, false},
     {ITEMCMD_INVENTORY_MOVE_ITEM_TO_BODYLOC, 0x9d, 0x14, false},
@@ -195,7 +195,7 @@ TEST_CASE("units4: processing the update list clears the commands and deletes it
     Inv::FreeUpdatesFromInventory(pInv);
     // Nothing listed: no pending updates.
     CHECK_FALSE(UItem::HasPendingInventoryUpdates(pGame, tHero.pPlayer));
-    CItems::EditItemDataD2ItemCmd(pItem, ITEMCMD_BELT_PUT_ITEM | ITEMCMD_CURSOR_SET_ITEM, 1);
+    CItems::EditItemDataD2ItemCmd(pItem, ITEMCMD_BELT_PUT_ITEM | ITEM_CMDFLAG_SETHANDITEM, 1);
     CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_RECREATE | ITEM_FLAG_BROKEN, 1);
     Inv::UpsertToUpdateList(pInv, pItem);
     CHECK(UItem::HasPendingInventoryUpdates(pGame, tHero.pPlayer));

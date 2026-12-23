@@ -546,7 +546,7 @@ TEST_CASE("quests: A3Q6 rejoin restore and InitData") {
     A3Q6::PlayerLeavesGameCallback(pQuest, &tLeave);
 
     A3Q6::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_TheGuardian);
+    CHECK(pQuest->eFilter == QUEST_TheGuardian);
     CHECK(pQuest->nInitNo == 6);
     CHECK(pQuest->pActiveFilter == A3Q6::ActiveFilter);
     CHECK(pQuest->pSequence == A3Q6::SequenceFilter);

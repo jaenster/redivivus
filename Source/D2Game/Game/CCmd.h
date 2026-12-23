@@ -63,7 +63,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg68GameLogonMultiStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg6CUploadSaveStrc {
     /* 0x00 */ uint8_t nOpcode; // 0x6C
     /* 0x01 */ uint8_t nChunkSize;
-    /* 0x02 */ uint32_t nTotalSize; // halts if >= 0x2000
+    /* 0x02 */ uint32_t dwTotalSize; // halts if >= 0x2000
     /* 0x06 */ uint8_t aData[0]; // nChunkSize bytes
 }; D2_PACKED_END
 

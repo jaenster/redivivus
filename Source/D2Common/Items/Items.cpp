@@ -406,7 +406,7 @@ eD2ItemFlag __stdcall GetItemDataD2ItemFlag(UNIT * pUnit) {
 }
 
 // 1.14d mac: 0016fbfb
-uint32_t __stdcall CheckItemDataD2ItemCmd(UNIT * pUnit, eD2ItemCmd eItemCmd) {
+uint32_t __stdcall ITEMSDataTestCmdFlags(UNIT * pUnit, eD2ItemCmd eItemCmd) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
       return pUnit->uTypeData.pUnitDataItem->eItemCmd & eItemCmd;
     }
@@ -766,7 +766,7 @@ uint8_t __stdcall GetItemsTxtLevel(UNIT * pItem) {
 }
 
 // 1.14d mac: 00170916
-uint32_t __stdcall CheckFlag(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2) {
+uint32_t __stdcall ITEMSTestFlags(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2) {
     return neD2ItemFlag & eD2ItemFlag2;
 }
 
@@ -2565,7 +2565,7 @@ BOOL __stdcall ITEMSReadInfoFromStreamVersioned(uint8_t * pBytesAfterId, size_t 
     /* ignore version & first 2 bits of destination */ Fog::BitBuffer::ReadUnsigned(&bitBuffer, 10);
     uint32_t t = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 3);
     uint8_t itemDestination = (uint8_t)t;
-    itemData->nAnimMode = itemDestination;
+    itemData->bMode = itemDestination;
     if (itemDestination == 3 || itemDestination == 5) {
       t = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 0x10);
       itemData->x = (uint16_t)t;
@@ -5416,7 +5416,7 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, UNIT * pPlayer, int32_t n
     int nGridOffset = 0;
     do {
       UNIT* pItem;
-      pItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, nGridOffset);
+      pItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nGridOffset);
       if (pItem) {
         bRepairNeeded = FALSE;
         bCanRepair = CanBeRepaired(pItem);

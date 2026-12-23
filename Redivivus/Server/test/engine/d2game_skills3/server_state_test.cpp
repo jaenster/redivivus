@@ -45,7 +45,7 @@ void EmptyHand(UNIT * pUnit, EINVBODYLOC eLoc) {
 }
 
 UNIT * Hand(UNIT * pUnit, EINVBODYLOC eLoc) {
-    return D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, eLoc);
+    return D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, eLoc);
 }
 
 int Calc(UNIT * pUnit, int32_t nCalc, int nSkill, int nLevel) {

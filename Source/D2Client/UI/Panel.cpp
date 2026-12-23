@@ -596,13 +596,13 @@ void __stdcall ShowRunButtonTooltip() {
       wszKeyLine[iFill] = L'\0';
     }
 
-    uint16_t* pwszCursor = D2Lang::StrTable::strtable::GetLocaleString(0x1053);
+    uint16_t* pwszCursor = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1053);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pwszCursor);
     uint16_t nKeyCode = CmdTbl::GetKeyForCommand(0x23, 1);
     if (nKeyCode != 0xffff) {
       memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pwszCursor = CmdTbl::GetKeyDescForCommand(0x23, 1);
-      D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pwszCursor);
+      D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1052), pwszCursor);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
     }
 
@@ -610,7 +610,7 @@ void __stdcall ShowRunButtonTooltip() {
     if (nKeyCode != 0xffff) {
       memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pwszCursor = CmdTbl::GetKeyDescForCommand(0x23, 0);
-      D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pwszCursor);
+      D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1052), pwszCursor);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
     }
 
@@ -713,7 +713,7 @@ void __stdcall DrawStaminaBar() {
       return;
     }
 
-    D2Lang::Unicode::UNISYS::sprintf(100, wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1044), nCurStaminaUnits, nMaxStaminaUnits);
+    D2Lang::Unicode::UNISYS::sprintf(100, wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1044), nCurStaminaUnits, nMaxStaminaUnits);
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, ui::ScreenSizeX / 2 - 0x4c, Inv::ScreenSizeY - 0x34, nCurStamina, 1);
 }
 
@@ -901,7 +901,7 @@ void __stdcall DrawExperienceBar() {
       Fog::File::CONTAINER_InitializeBuffer(__frame0.auCostText, 2, 0x3f, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       bIsMagicOrBetter = npcmenu::CalcItemTransactionCost(gpPanelBeltHoverItem, 1, &__frame0.nTransactionCost, &__frame0.auCostScratchBuf, 0x40);
       if (bIsMagicOrBetter && __frame0.auCostScratchBuf != L'\0') {
-        pwszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+        pwszStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszStr);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, &__frame0.auCostScratchBuf);
       }
@@ -1031,9 +1031,9 @@ void __stdcall DrawEquipmentNeedArrows() {
     pItem = UNIT::Player::GetPlayerUnitUI();
     D2InventoryStrc* pInventory;
     pInventory = pItem->pInventory;
-    pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+    pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
     ::UNIT* pOtherItem;
-    pOtherItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    pOtherItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
     if (!pItem || (bShoots = D2Common::ITEMS::Items::GetTxtItemTypesShoots(pItem) , !bShoots)) {
       check_second_hand:
       if (!pOtherItem || (bShoots = D2Common::ITEMS::Items::GetTxtItemTypesShoots(pOtherItem) , !bShoots)) {
@@ -1062,7 +1062,7 @@ void __stdcall DrawEquipmentNeedArrows() {
     }
 
     do {
-      pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, gaInventoryWarningBodyLocs[nSlotIndex]);
+      pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, gaInventoryWarningBodyLocs[nSlotIndex]);
       if (pItem) {
         bQntWarning = D2Common::ITEMS::Items::GetItemsTxtQntWarning(pItem);
         if (bQntWarning) {
@@ -1120,7 +1120,7 @@ void __stdcall DrawEquipmentNeedToRepairBody() {
     D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
     for (int nSlot = 0; nSlot < (int)_countof(gaBodySlotLocTable); nSlot++) {
       int nBodyLoc = gaBodySlotLocTable[nSlot];
-      ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+      ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
       if (!pItem || !D2Common::ITEMS::Items::CheckIfItemHasDurability(pItem) || D2Common::ITEMS::Items::IsStackable(pItem)) {
         continue;
       }
@@ -1132,7 +1132,7 @@ void __stdcall DrawEquipmentNeedToRepairBody() {
       if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0) * 100 / nMaxDurability <= 20) {
         for (int nSlotIdx = 0; nSlotIdx < (int)_countof(gaBodySlotLocTable); nSlotIdx++) {
           eD2BodyLocDWORD eEquipSlot = gaBodySlotLocTable[nSlotIdx];
-          ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eEquipSlot);
+          ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eEquipSlot);
           int32_t nRepairState = 0;
           BOOL bIsShield = 0;
           int32_t bIsQuiver = 0;
@@ -1191,7 +1191,7 @@ void __stdcall DrawPanelLayout() {
         nLife = 1;
       }
 
-      D2Lang::Unicode::UNISYS::sprintf(100, wszHpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1045), nLife, nMaxLife);
+      D2Lang::Unicode::UNISYS::sprintf(100, wszHpFormatted, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1045), nLife, nMaxLife);
       D2Lang::Unicode::UNISYS::toUnicode(wszHpText, wszHpFormatted);
       const int nHalfWidth = D2Win::Src::D2WinFont::DrawText0(wszHpText) / 2;
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszHpText, 0x41 - nHalfWidth, Inv::ScreenSizeY - 0x5f, 0, 0);
@@ -1199,7 +1199,7 @@ void __stdcall DrawPanelLayout() {
 
     if (bShowmpText || nMouseX >= ui::ScreenSizeX - 0x6f && nMouseX <= ui::ScreenSizeX - 0x1f && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
       int nMana = sGetSmoothedStatValue(UNITSTAT_mana) >> 8;
-      D2Lang::Unicode::UNISYS::sprintf(100, wszMpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1046), nMana, D2Common::Stats::StatsEx::GetMaxManaFromUnit(pPlayer) >> 8);
+      D2Lang::Unicode::UNISYS::sprintf(100, wszMpFormatted, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1046), nMana, D2Common::Stats::StatsEx::GetMaxManaFromUnit(pPlayer) >> 8);
       D2Lang::Unicode::UNISYS::toUnicode(wszMpText, wszMpFormatted);
       const int nHalfWidth = D2Win::Src::D2WinFont::DrawText0(wszMpText) / 2;
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszMpText, ui::ScreenSizeX - nHalfWidth - 0x50, Inv::ScreenSizeY - 0x5f, 0, 0);
@@ -1225,9 +1225,9 @@ void __stdcall DrawLife() {
     }
 
     if (ui::GetUIFlag(UI_MINIPANEL)) {
-      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1048), ui::ScreenSizeX / 2 - 1, Inv::ScreenSizeY - 0x27, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1048), ui::ScreenSizeX / 2 - 1, Inv::ScreenSizeY - 0x27, 0, 1);
     } else {
-      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1047), ui::ScreenSizeX / 2 - 1, Inv::ScreenSizeY - 0x27, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1047), ui::ScreenSizeX / 2 - 1, Inv::ScreenSizeY - 0x27, 0, 1);
     }
 }
 
@@ -1658,7 +1658,7 @@ void __stdcall DrawGoldAmount() {
     }
 
     if (nMouseX >= ui::ScreenSizeX / 2 - 0x92 && nMouseX <= ui::ScreenSizeX / 2 - 0x17 && nMouseY >= Inv::ScreenSizeY - 0x2b && nMouseY <= Inv::ScreenSizeY - 0x22) {
-      D2Lang::Unicode::UNISYS::sprintf(100, awsTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1043), nCurrentExp, nNextLevelExp);
+      D2Lang::Unicode::UNISYS::sprintf(100, awsTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1043), nCurrentExp, nNextLevelExp);
       D2Win::Src::D2WinFont::TextTooltipSetAttributes(awsTooltip, ui::ScreenSizeX / 2 - 0x92, Inv::ScreenSizeY - 0x33, 0, 1);
     }
     if (!nBarWidth) {
@@ -1706,7 +1706,7 @@ void __stdcall DrawBottomPanel() {
     UNIT_TYPE eUnitType;
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
-    ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 8);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 8);
     if (pItem) {
       if (D2Common::ITEMS::Items::ITEMSGetType(pItem) == ITEMTYPE_Belt) {
         nBeltState = D2Common::Units::GetBeltType(pItem);

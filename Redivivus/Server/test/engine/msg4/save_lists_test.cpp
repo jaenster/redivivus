@@ -158,7 +158,7 @@ TEST_CASE("msg4: the page-handler item list restores grid, body and socket items
     // Every record is read whether or not its item was kept.
     CHECK(nConsumed == aList.size());
     CHECK(At(pUnit, It::ClassIdOf("rin"), INVPAGE_INVENTORY, 5, 2) != nullptr);
-    UNIT * pHead = It::Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_HEAD);
+    UNIT * pHead = It::Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_HEAD);
     REQUIRE(pHead != nullptr);
     CHECK(pHead->nClassId == It::ClassIdOf("cap"));
     // The second cap found its body location taken: refused (0xd) and freed, so one cap only.

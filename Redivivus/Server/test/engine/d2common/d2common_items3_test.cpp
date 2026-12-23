@@ -91,7 +91,7 @@ UNIT * Load(uint8_t * pBytes, int32_t nSize, int32_t * pnBytes = nullptr, uint32
     REQUIRE(CItems::ITEMSReadInfoFromStreamVersioned(pBytes, (size_t)nSize, TRUE, &tDetails, (int32_t)nVersion) == 1);
     const int32_t nClass = (int32_t)tDetails.classId;
     UNIT * pItem = D2cNewItemOfClass(nClass);
-    pItem->eAnimMode.eItemMode = (eD2ItemAnimMode)tDetails.nAnimMode;
+    pItem->eAnimMode.eItemMode = (eD2ItemAnimMode)tDetails.bMode;
     int nError = -1;
     const int32_t n = CItems::LoadFromSaveData(pItem, pBytes, (size_t)nSize, 1, pnSockets, nVersion, &nError);
     CHECK(nError == 0);
@@ -646,7 +646,7 @@ TEST_CASE("d2common: an item on the ground saves its 16-bit world position") {
         Save(pItem, b);
         memset(&tDetails, 0, sizeof(tDetails));
         CItems::ExtractItemDetails(b.a, (size_t)b.n, TRUE, &tDetails);
-        const int nMode = tDetails.nAnimMode;
+        const int nMode = tDetails.bMode;
         const int nX = tDetails.x;
         const int nY = tDetails.y;
         CHECK(nMode == 3);

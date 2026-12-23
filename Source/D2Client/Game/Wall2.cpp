@@ -595,38 +595,38 @@ static void sAllocDrawList(TVIEWDATA * pGameView) {
     int nGridHeight = (pGameView->pView.bottom - pGameView->pView.top) / 0x50 + 0xc;
     int nGridDim = nGridHeight + nGridWidth - 1;
     int nGridCellCount = nGridDim * nGridDim;
-    if (!pGameView->sWall2.pWall2 || nGridCellCount != pGameView->sWall2.nWall2CellCount) {
-      if (pGameView->sWall2.pWall2) {
-        D2_FREE_AT(pGameView->sWall2.pWall2, ".\\GAME\\Wall2.cpp", 0x3a);
+    if (!pGameView->sWall2.pSquares || nGridCellCount != pGameView->sWall2.nWall2CellCount) {
+      if (pGameView->sWall2.pSquares) {
+        D2_FREE_AT(pGameView->sWall2.pSquares, ".\\GAME\\Wall2.cpp", 0x3a);
       }
 
-      pGameView->sWall2.pWall2 = (D2Wall2CellStrc*)D2_ALLOC_AT(nGridCellCount * sizeof(D2Wall2CellStrc), ".\\GAME\\Wall2.cpp", 0x3d);
+      pGameView->sWall2.pSquares = (D2Wall2CellStrc*)D2_ALLOC_AT(nGridCellCount * sizeof(D2Wall2CellStrc), ".\\GAME\\Wall2.cpp", 0x3d);
       pGameView->sWall2.nWall2CellCount = nGridCellCount;
     }
 
-    pGameView->sWall2.nWall2GridDim = nGridDim;
+    pGameView->sWall2.dwSquareSide = nGridDim;
     pGameView->sWall2.nWall2GridWidth = nGridWidth;
     pGameView->sWall2.nWall2GridHeight = nGridHeight;
 }
 
 // 1.14d mac: 0007dc88
 void __fastcall ResetWall2Data(TVIEWDATA * pGameView) {
-    pGameView->sWall2.nWall2GridDim = 0;
+    pGameView->sWall2.dwSquareSide = 0;
     pGameView->sWall2.nWall2EntryCount = 0;
     pGameView->sWall2.dwWall2PassMask = 0;
-    pGameView->sWall2.pWall2 = 0;
+    pGameView->sWall2.pSquares = 0;
 }
 
 // @sourcefile .\GAME\Wall2.cpp
 // 1.14d mac: 0007dcb5
 void __fastcall FreeWall2(TVIEWDATA * pGameView) {
-    D2Wall2CellStrc* pMemoryToFree = pGameView->sWall2.pWall2;
+    D2Wall2CellStrc* pMemoryToFree = pGameView->sWall2.pSquares;
     if (pMemoryToFree) {
       D2_FREE_AT(pMemoryToFree, ".\\GAME\\Wall2.cpp", 0x55);
     }
 
-    pGameView->sWall2.pWall2 = 0;
-    pGameView->sWall2.nWall2GridDim = 0;
+    pGameView->sWall2.pSquares = 0;
+    pGameView->sWall2.dwSquareSide = 0;
     pGameView->sWall2.nWall2EntryCount = 0;
     pGameView->sWall2.dwWall2PassMask = 0;
 }
@@ -641,11 +641,11 @@ static BOOL sIsInDrawGrid(D2Wall2DrawListStrc * pDrawList, int nX, int nY) {
     if (nRelY < 0) {
       return 0;
     }
-    if (!(nX < pDrawList->nWall2GridDim)) {
+    if (!(nX < pDrawList->dwSquareSide)) {
       return 0;
     }
 
-    if (!(nRelY < pDrawList->nWall2GridDim)) {
+    if (!(nRelY < pDrawList->dwSquareSide)) {
       return 0;
     }
 
@@ -1134,7 +1134,7 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
       }
       nIsoX -= pWall2->nWall2GridOriginX;
       nIsoY -= pWall2->nWall2GridOriginY;
-      D2Wall2CellStrc* pCell = &pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY];
+      D2Wall2CellStrc* pCell = &pWall2->pSquares[nIsoX + pWall2->dwSquareSide * nIsoY];
       pCell->dwFlags = 0;
       if (!(pTile->nFlags & 0x1c000)) {
         sAddShadowPassTile(pCell, pRoom, pTile, pWall2);
@@ -1181,7 +1181,7 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
       }
       nIsoX -= pWall2->nWall2GridOriginX;
       nIsoY -= pWall2->nWall2GridOriginY;
-      sAddShadowPassTile(&pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY], pRoom, pTile, pWall2);
+      sAddShadowPassTile(&pWall2->pSquares[nIsoX + pWall2->dwSquareSide * nIsoY], pRoom, pTile, pWall2);
     }
 
     if (pDrawContext->nTickCount) {
@@ -1197,15 +1197,15 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
       }
       nIsoX -= pWall2->nWall2GridOriginX;
       nIsoY -= pWall2->nWall2GridOriginY;
-      if (nIsoX < 0 || nIsoX >= pWall2->nWall2GridDim) {
+      if (nIsoX < 0 || nIsoX >= pWall2->dwSquareSide) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
         exit(-1);
       }
-      if (nIsoY < 0 || nIsoY >= pWall2->nWall2GridDim) {
+      if (nIsoY < 0 || nIsoY >= pWall2->dwSquareSide) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
         exit(-1);
       }
-      D2Wall2CellStrc* pCell = &pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY];
+      D2Wall2CellStrc* pCell = &pWall2->pSquares[nIsoX + pWall2->dwSquareSide * nIsoY];
       if (UNIT::CUnit::IsAlive(pUnit)) {
         sInsertUnitDraw(pWall2, pCell, pUnit);
       } else if (FlagBit_D2UnitStrc_eUnitFlags_20(pUnit)) {
@@ -1238,20 +1238,20 @@ void __fastcall BuildSceneDrawList(TVIEWDATA * pGameView, uint32_t nTickCount) {
     rcLastCull = sContext.rcCull;
     pGameView->sWall2.nWall2EntryCount = 0;
     pGameView->sWall2.dwWall2PassMask = 0;
-    if (!pGameView->sWall2.pWall2) {
+    if (!pGameView->sWall2.pSquares) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x33c);
       exit(-1);
     }
-    memset(pGameView->sWall2.pWall2, 0, pGameView->sWall2.nWall2CellCount * sizeof(D2Wall2CellStrc));
+    memset(pGameView->sWall2.pSquares, 0, pGameView->sWall2.nWall2CellCount * sizeof(D2Wall2CellStrc));
     D2CoordStrc sIsoOrigin;
     D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(pGameView->nCenterX, pGameView->nCenterY, &sIsoOrigin.nX, &sIsoOrigin.nY);
     sIsoOrigin.nX -= 3;
     sIsoOrigin.nY -= pGameView->sWall2.nWall2GridWidth;
     pGameView->sWall2.nWall2GridOriginX = sIsoOrigin.nX;
     pGameView->sWall2.nWall2GridOriginY = sIsoOrigin.nY;
-    D2Wall2CellStrc* pCell = pGameView->sWall2.pWall2;
-    for (uint32_t nRow = 0; nRow < (uint32_t)pGameView->sWall2.nWall2GridDim; nRow++) {
-      for (uint32_t nColumn = 0; nColumn < (uint32_t)pGameView->sWall2.nWall2GridDim; nColumn++) {
+    D2Wall2CellStrc* pCell = pGameView->sWall2.pSquares;
+    for (uint32_t nRow = 0; nRow < (uint32_t)pGameView->sWall2.dwSquareSide; nRow++) {
+      for (uint32_t nColumn = 0; nColumn < (uint32_t)pGameView->sWall2.dwSquareSide; nColumn++) {
         pCell->nGridIsoX = sIsoOrigin.nX + nColumn;
         pCell->nGridIsoY = sIsoOrigin.nY + nRow;
         pCell++;

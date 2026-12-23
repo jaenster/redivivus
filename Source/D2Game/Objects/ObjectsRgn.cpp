@@ -175,7 +175,7 @@ void __thiscall SendDebugMessageToEveryone(::SGAMEDATA * pThis, char * pMessage)
     memset(&__frame0.sPacket, 0, sizeof(__frame0.sPacket));
     __frame0.sPacket.szName[0] = '\0';
     __frame0.sPacket.nColor = '\0';
-    strcpy(__frame0.sPacket.szMessage, pMessage);
+    strcpy(__frame0.sPacket.bCustomText, pMessage);
 
     __frame0.sPacket.nMessageColor = '\0';
     __frame0.sPacket.nPacketId = '&';

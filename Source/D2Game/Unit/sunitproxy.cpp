@@ -485,7 +485,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
     for (int nMonStatsIdx = 0; nMonStatsIdx < nMonStatsTotal; ++nMonStatsIdx) {
       D2MonStatsTxt* pMonStatsTxtEntry = nullptr;
       if (nMonStatsIdx >= 0 && nMonStatsIdx < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-        pMonStatsTxtEntry = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsIdx];
+        pMonStatsTxtEntry = &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatsIdx];
       }
       int bInteract = 0;
       if (pMonStatsTxtEntry) {

@@ -251,7 +251,7 @@ static ::UNIT * __stdcall sSpawnMonsterGroup(::SGAMEDATA * pGame, ROOM * pRoom, 
     if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatLine = 0;
     } else {
-      pMonStatLine = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+      pMonStatLine = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId;
     }
 
     uint8_t byMinGrp = pMonStatLine->MinGrp;
@@ -333,7 +333,7 @@ static uint32_t __stdcall sSpawnUniquePackInRoom(ROOM * pRoom, ::SGAMEDATA * pGa
 
 // Resolves the effective monster class ID for spawning in a given level, handling variant substitution. For Fallen (baseId=0x13) and Zombie (baseId=0x3a), remaps to level-appropriate variants based on eLevelId (BlackMarsh, TamoeHighland, PitLevel1/2). Returns the original nClassId unchanged if no substitution applies or if out of MonStats bounds.
 static int32_t sCheckSpawnForLevel(int32_t nClassId, eD2LevelId eLevelId) {
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     int32_t nBaseId = !pMonStatsTxt ? nClassId : pMonStatsTxt->BaseId;
     if (nBaseId < 0) {
       return nClassId;
@@ -409,7 +409,7 @@ static ::UNIT * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, ROO
     BOOL _bObjColFlag;
     bool bRescueQuestDone;
     bool bObjColFlag;
-    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     if (!pMonStats) {
       return nullptr;
     }

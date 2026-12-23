@@ -422,7 +422,7 @@ TEST_CASE("quests: A3Q4 rejoin restore, the sequence filter and InitData") {
     CHECK(pBlade->nStateFlag == 1);
 
     A3Q4::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_TheGoldenBird);
+    CHECK(pQuest->eFilter == QUEST_TheGoldenBird);
     CHECK(pQuest->nSequenceQuestId == QUEST_SpokeToHratli);
     CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] == A3Q4::PlayerDroppedWithQuestItemCallback);
     CHECK(pQuest->sStateFunctions.pCallback[10] == A3Q4::PlayerLeavesGameCallback);

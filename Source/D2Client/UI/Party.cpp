@@ -272,7 +272,7 @@ static void __stdcall sDrawPartyMemberClass(int32_t nScreenY, int32_t nCharType,
     }
 
     BOOL bMultiLineCenter = 0;
-    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(nLocaleId), Inv::gnPanelOffsetX + 0x24, nScreenY - Inv::gnPanelOffsetY, nColor, bMultiLineCenter);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(nLocaleId), Inv::gnPanelOffsetX + 0x24, nScreenY - Inv::gnPanelOffsetY, nColor, bMultiLineCenter);
 }
 
 // 1.14d mac: 000d59d0
@@ -314,7 +314,7 @@ void __thiscall DrawPartyButtonLabelText(int32_t eButtonType, int32_t nBaseY, in
     }
 
     int nX_2 = Inv::gnPanelOffsetX + nX;
-    ui::DrawTextCentered(nX_2, nBaseY - Inv::gnPanelOffsetY - 2, nX_2 + 0x35, D2Lang::StrTable::strtable::GetLocaleString(nLocaleId), nTextFlags);
+    ui::DrawTextCentered(nX_2, nBaseY - Inv::gnPanelOffsetY - 2, nX_2 + 0x35, D2Lang::StrTable::strtable::StrGetStringByIndex(nLocaleId), nTextFlags);
 }
 
 void __stdcall DrawPartyLeaveButton() {
@@ -323,7 +323,7 @@ void __stdcall DrawPartyLeaveButton() {
     uint16_t nPartyId = GAME::Roster::GetRosterPartyId(pRoster);
     if (nPartyId != 0xffff) {
       sDrawPartyButtonFrame(pMenu_partybuttons, 0xe3, 0, 0x23);
-      ui::DrawTextCentered(Inv::gnPanelOffsetX + 0xe3, 0x21 - Inv::gnPanelOffsetY, Inv::gnPanelOffsetX + 0x118, D2Lang::StrTable::strtable::GetLocaleString(0x1038), 2);
+      ui::DrawTextCentered(Inv::gnPanelOffsetX + 0xe3, 0x21 - Inv::gnPanelOffsetY, Inv::gnPanelOffsetX + 0x118, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1038), 2);
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
@@ -537,7 +537,7 @@ int32_t __fastcall CalcCenteredTextXPosition(uint16_t nLocaleId, int32_t nCenter
       wszText[i] = L'\0';
     }
 
-    uint16_t* pSrc = D2Lang::StrTable::strtable::GetLocaleString(nLocaleId);
+    uint16_t* pSrc = D2Lang::StrTable::strtable::StrGetStringByIndex(nLocaleId);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pSrc);
     int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
     return nCenterX - nTextWidth;
@@ -551,7 +551,7 @@ static void __stdcall sShowToolTipOnPartyButtons(int16_t nLocaleIdLine1, int16_t
       wszLine1[nBoxY] = L'\0';
     }
 
-    uint16_t* pwszSrc = D2Lang::StrTable::strtable::GetLocaleString(nLocaleIdLine1);
+    uint16_t* pwszSrc = D2Lang::StrTable::strtable::StrGetStringByIndex(nLocaleIdLine1);
     D2Lang::Unicode::UNISYS::strcpy(wszLine1, pwszSrc);
     int32_t nWidth1 = D2Win::Src::D2WinFont::DrawText0(wszLine1);
     int32_t nWidth2 = 0;
@@ -561,7 +561,7 @@ static void __stdcall sShowToolTipOnPartyButtons(int16_t nLocaleIdLine1, int16_t
         wszLine2[nBoxY] = L'\0';
       }
 
-      pwszSrc = D2Lang::StrTable::strtable::GetLocaleString(nLocaleIdLine2);
+      pwszSrc = D2Lang::StrTable::strtable::StrGetStringByIndex(nLocaleIdLine2);
       D2Lang::Unicode::UNISYS::strcpy(wszLine2, pwszSrc);
       nWidth2 = D2Win::Src::D2WinFont::DrawText0(wszLine2);
     }
@@ -589,7 +589,7 @@ void __stdcall DrawPartyWindowII() {
       if (nMouseX >= Inv::gnPanelOffsetX + 0xe3 && nMouseX <= Inv::gnPanelOffsetX + 0x118 && nMouseY >= 0x18 - Inv::gnPanelOffsetY && nMouseY <= 0x23 - Inv::gnPanelOffsetY) {
         sShowToolTipOnPartyButtons(0x1018, 0, 0xd5, 0);
         int nTextX = CalcCenteredTextXPosition(0x1018, 0xd5);
-        D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1018), nTextX + Inv::gnPanelOffsetX, 0x37 - Inv::gnPanelOffsetY, 0, 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1018), nTextX + Inv::gnPanelOffsetX, 0x37 - Inv::gnPanelOffsetY, 0, 0);
       }
     }
 
@@ -608,29 +608,29 @@ void __stdcall DrawPartyWindowII() {
               wszLine1[i] = L'\0';
             }
 
-            D2Lang::Unicode::UNISYS::strcpy(wszLine1, D2Lang::StrTable::strtable::GetLocaleString(0x1004));
+            D2Lang::Unicode::UNISYS::strcpy(wszLine1, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1004));
             int nHalfWidth = D2Win::Src::D2WinFont::DrawText0(wszLine1) / 2;
-            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1004), Inv::gnPanelOffsetX - nHalfWidth + 0xda, 0x32 - Inv::gnPanelOffsetY, 0, 0);
+            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1004), Inv::gnPanelOffsetX - nHalfWidth + 0xda, 0x32 - Inv::gnPanelOffsetY, 0, 0);
             uint16_t wszLine2[100];
             for (int i = 0; i < (int)_countof(wszLine2); i++) {
               wszLine2[i] = L'\0';
             }
 
-            D2Lang::Unicode::UNISYS::strcpy(wszLine2, D2Lang::StrTable::strtable::GetLocaleString(0x1005));
+            D2Lang::Unicode::UNISYS::strcpy(wszLine2, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1005));
             nHalfWidth = D2Win::Src::D2WinFont::DrawText0(wszLine2) / 2;
-            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1005), Inv::gnPanelOffsetX - nHalfWidth + 0xda, 0x41 - Inv::gnPanelOffsetY, 0, 0);
+            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1005), Inv::gnPanelOffsetX - nHalfWidth + 0xda, 0x41 - Inv::gnPanelOffsetY, 0, 0);
           } else if (pRow->pPartyButtons[0].bIsActive == 2) {
             sShowToolTipOnPartyButtons(0x1006, 0x1007, 0xda, 1);
             int nTextX = CalcCenteredTextXPosition(0x1006, 0xda);
-            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1006), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
+            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1006), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
             nTextX = CalcCenteredTextXPosition(0x1007, 0xda);
-            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1007), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
+            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1007), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
           } else if (pRow->pPartyButtons[0].bIsActive == 4) {
             sShowToolTipOnPartyButtons(0x1008, 0x1009, 0xda, 1);
             int nTextX = CalcCenteredTextXPosition(0x1008, 0xda);
-            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1008), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
+            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1008), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
             nTextX = CalcCenteredTextXPosition(0x1009, 0xda);
-            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1009), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
+            D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1009), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
           }
         }
       }
@@ -647,15 +647,15 @@ static void __stdcall sDrawPartyButtonTextWithTooltip(uint16_t nLocaleId1, uint1
     if (!nLocaleId2) {
       sShowToolTipOnPartyButtons(nLocaleId1, 0, nOffsetX, 0);
       dwUnused = CalcCenteredTextXPosition(nLocaleId1, nOffsetX);
-      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(nLocaleId1), Inv::gnPanelOffsetX + dwUnused, nLine1Y - Inv::gnPanelOffsetY, nColor, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(nLocaleId1), Inv::gnPanelOffsetX + dwUnused, nLine1Y - Inv::gnPanelOffsetY, nColor, 0);
       return;
     }
 
     sShowToolTipOnPartyButtons(nLocaleId1, nLocaleId2, nOffsetX, 1);
     dwUnused = CalcCenteredTextXPosition(nLocaleId1, nOffsetX);
-    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(nLocaleId1), Inv::gnPanelOffsetX + dwUnused, nLine1Y - Inv::gnPanelOffsetY, nColor, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(nLocaleId1), Inv::gnPanelOffsetX + dwUnused, nLine1Y - Inv::gnPanelOffsetY, nColor, 0);
     dwUnused = CalcCenteredTextXPosition(nLocaleId2, nOffsetX);
-    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(nLocaleId2), Inv::gnPanelOffsetX + dwUnused, nLine2Y - Inv::gnPanelOffsetY, nColor, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(nLocaleId2), Inv::gnPanelOffsetX + dwUnused, nLine2Y - Inv::gnPanelOffsetY, nColor, 0);
 }
 
 static void sRosterDrawPlayerTooltip(D2RosterStrc * pRoster) {
@@ -700,17 +700,17 @@ static void sRosterDrawPlayerTooltip(D2RosterStrc * pRoster) {
     BOOL bIsFemale = GAME::Roster::RosterIsFemale(pRoster);
     if (bOutgoingHostile == bInHostile) {
       if (bIsFemale) {
-        pSrc = D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetX[bInHostile + bOutgoingHostile * 2]);
+        pSrc = D2Lang::StrTable::strtable::StrGetStringByIndex(gawRosterTooltipOffsetX[bInHostile + bOutgoingHostile * 2]);
         D2Lang::Unicode::UNISYS::strcpy(wszLine1, pSrc);
       } else {
-        pSrc = D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetY[bInHostile + bOutgoingHostile * 2]);
+        pSrc = D2Lang::StrTable::strtable::StrGetStringByIndex(gawRosterTooltipOffsetY[bInHostile + bOutgoingHostile * 2]);
         D2Lang::Unicode::UNISYS::strcpy(wszLine1, pSrc);
       }
     } else {
       if (bIsFemale) {
-        D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine1, D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetX[bInHostile + bOutgoingHostile * 2]), wszName);
+        D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine1, D2Lang::StrTable::strtable::StrGetStringByIndex(gawRosterTooltipOffsetX[bInHostile + bOutgoingHostile * 2]), wszName);
       } else {
-        D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine1, D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetY[bInHostile + bOutgoingHostile * 2]), wszName);
+        D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine1, D2Lang::StrTable::strtable::StrGetStringByIndex(gawRosterTooltipOffsetY[bInHostile + bOutgoingHostile * 2]), wszName);
       }
     }
 
@@ -720,18 +720,18 @@ static void sRosterDrawPlayerTooltip(D2RosterStrc * pRoster) {
       if (bOutLoot == bInLoot) {
         bIsFemale = GAME::Roster::RosterIsFemale(pRoster);
         if (bIsFemale) {
-          pSrc = D2Lang::StrTable::strtable::GetLocaleString(gwRosterCountMax[bOutLoot * 2 + bInLoot]);
+          pSrc = D2Lang::StrTable::strtable::StrGetStringByIndex(gwRosterCountMax[bOutLoot * 2 + bInLoot]);
           D2Lang::Unicode::UNISYS::strcpy(wszLine2, pSrc);
         } else {
-          pSrc = D2Lang::StrTable::strtable::GetLocaleString(gwRosterSizeMax[bInLoot + bOutLoot * 2]);
+          pSrc = D2Lang::StrTable::strtable::StrGetStringByIndex(gwRosterSizeMax[bInLoot + bOutLoot * 2]);
           D2Lang::Unicode::UNISYS::strcpy(wszLine2, pSrc);
         }
       } else {
         bIsFemale = GAME::Roster::RosterIsFemale(pRoster);
         if (bIsFemale) {
-          D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine2, D2Lang::StrTable::strtable::GetLocaleString(gwRosterCountMax[bOutLoot * 2 + bInLoot]), wszName);
+          D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine2, D2Lang::StrTable::strtable::StrGetStringByIndex(gwRosterCountMax[bOutLoot * 2 + bInLoot]), wszName);
         } else {
-          D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine2, D2Lang::StrTable::strtable::GetLocaleString(gwRosterSizeMax[bInLoot + bOutLoot * 2]), wszName);
+          D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine2, D2Lang::StrTable::strtable::StrGetStringByIndex(gwRosterSizeMax[bInLoot + bOutLoot * 2]), wszName);
         }
       }
     }
@@ -791,7 +791,7 @@ void __stdcall HandlePartyButtonTooltips() {
                     sShowToolTipOnPartyButtons(0x1019, 0, 0x6e, 0);
                     {
                       int nTextX = CalcCenteredTextXPosition(0x1019, 0x6e);
-                      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1019), nTextX + Inv::gnPanelOffsetX, 0x37 - Inv::gnPanelOffsetY, 1, 0);
+                      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1019), nTextX + Inv::gnPanelOffsetX, 0x37 - Inv::gnPanelOffsetY, 1, 0);
                     }
                     return;
                   }
@@ -806,11 +806,11 @@ void __stdcall HandlePartyButtonTooltips() {
                   sShowToolTipOnPartyButtons(0x101a, 0x101b, 0xa0, 1);
                   {
                     int nTextX = CalcCenteredTextXPosition(0x101a, 0xa0);
-                    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x101a), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
+                    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x101a), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
                   }
                   {
                     int nTextX = CalcCenteredTextXPosition(0x101b, 0xa0);
-                    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x101b), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
+                    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x101b), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
                   }
                   return;
               }
@@ -822,9 +822,9 @@ void __stdcall HandlePartyButtonTooltips() {
                   wszText[i] = L'\0';
                 }
 
-                D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x101a));
+                D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x101a));
                 int nHalfWidth = D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
-                D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x101a), Inv::gnPanelOffsetX - nHalfWidth + 0xa0, 0x32 - Inv::gnPanelOffsetY, 0, 0);
+                D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x101a), Inv::gnPanelOffsetX - nHalfWidth + 0xa0, 0x32 - Inv::gnPanelOffsetY, 0, 0);
               }
               {
                 uint16_t wszText[100];
@@ -832,9 +832,9 @@ void __stdcall HandlePartyButtonTooltips() {
                   wszText[i] = L'\0';
                 }
 
-                D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x101b));
+                D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x101b));
                 int nHalfWidth = D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
-                D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x101b), Inv::gnPanelOffsetX - nHalfWidth + 0xa0, 0x41 - Inv::gnPanelOffsetY, 0, 0);
+                D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x101b), Inv::gnPanelOffsetX - nHalfWidth + 0xa0, 0x41 - Inv::gnPanelOffsetY, 0, 0);
               }
               return;
             } else if (pRow->pPartyButtons[nButton].nButtonType == 2) {
@@ -843,11 +843,11 @@ void __stdcall HandlePartyButtonTooltips() {
                   sShowToolTipOnPartyButtons(0x1010, 0x1011, 0xff, 1);
                   {
                     int nTextX = CalcCenteredTextXPosition(0x1010, 0xff);
-                    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1010), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
+                    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1010), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
                   }
                   {
                     int nTextX = CalcCenteredTextXPosition(0x1011, 0xff);
-                    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1011), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
+                    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1011), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
                   }
                   return;
                 }
@@ -855,11 +855,11 @@ void __stdcall HandlePartyButtonTooltips() {
                 sShowToolTipOnPartyButtons(0x100e, 0x100f, 0xff, 1);
                 {
                   int nTextX = CalcCenteredTextXPosition(0x100e, 0xff);
-                  D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x100e), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
+                  D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x100e), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
                 }
                 {
                   int nTextX = CalcCenteredTextXPosition(0x100f, 0xff);
-                  D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x100f), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
+                  D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x100f), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
                 }
                 return;
               }
@@ -868,11 +868,11 @@ void __stdcall HandlePartyButtonTooltips() {
                 sShowToolTipOnPartyButtons(0x1012, 0x1013, 0x114, 1);
                 {
                   int nTextX = CalcCenteredTextXPosition(0x1012, 0x114);
-                  D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1012), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
+                  D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1012), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
                 }
                 {
                   int nTextX = CalcCenteredTextXPosition(0x1013, 0x114);
-                  D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1013), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
+                  D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1013), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
                 }
                 return;
               }
@@ -880,11 +880,11 @@ void __stdcall HandlePartyButtonTooltips() {
               sShowToolTipOnPartyButtons(0x1014, 0x1015, 0x114, 1);
               {
                 int nTextX = CalcCenteredTextXPosition(0x1014, 0x114);
-                D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1014), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
+                D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1014), nTextX + Inv::gnPanelOffsetX, 0x32 - Inv::gnPanelOffsetY, 0, 0);
               }
               {
                 int nTextX = CalcCenteredTextXPosition(0x1015, 0x114);
-                D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1015), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
+                D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1015), nTextX + Inv::gnPanelOffsetX, 0x41 - Inv::gnPanelOffsetY, 0, 0);
               }
               return;
             } else if (pRow->pPartyButtons[nButton].nButtonType == 4) {
@@ -892,7 +892,7 @@ void __stdcall HandlePartyButtonTooltips() {
                 sShowToolTipOnPartyButtons(0x1017, 0, 0x128, 0);
                 {
                   int nTextX = CalcCenteredTextXPosition(0x1017, 0x128);
-                  D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1017), nTextX + Inv::gnPanelOffsetX, 0x37 - Inv::gnPanelOffsetY, 0, 0);
+                  D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1017), nTextX + Inv::gnPanelOffsetX, 0x37 - Inv::gnPanelOffsetY, 0, 0);
                 }
                 return;
               }
@@ -900,7 +900,7 @@ void __stdcall HandlePartyButtonTooltips() {
               sShowToolTipOnPartyButtons(0x1016, 0, 0x128, 0);
               {
                 int nTextX = CalcCenteredTextXPosition(0x1016, 0x128);
-                D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1016), nTextX + Inv::gnPanelOffsetX, 0x37 - Inv::gnPanelOffsetY, 0, 0);
+                D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1016), nTextX + Inv::gnPanelOffsetX, 0x37 - Inv::gnPanelOffsetY, 0, 0);
               }
               return;
             }
@@ -1231,10 +1231,10 @@ static void __stdcall sDrawPartyMemberLevel(uint32_t nCharLevel, int32_t dwColor
     wszLevel[7] = 0;
     wszLevel[8] = 0;
     wszLevel[9] = 0;
-    D2Lang::Unicode::UNISYS::strncpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xd28), nMaxLen);
-    uint16_t* pwszCur = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
+    D2Lang::Unicode::UNISYS::strncpy(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd28), nMaxLen);
+    uint16_t* pwszCur = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d);
     D2Lang::Unicode::UNISYS::toUnicode(wszLine, pwszCur);
-    pwszCur = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+    pwszCur = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
     D2Lang::Unicode::UNISYS::toUnicode(wszLine, pwszCur);
     wsprintfA(szLevel, "%2u", nCharLevel);
     D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szLevel, _countof(wszLevel) - 1);
@@ -1321,7 +1321,7 @@ void __stdcall DrawPartyWindow() {
     nMouseY = 0x182 - Inv::gnPanelOffsetY;
     int32_t nTooltipFlag = 0;
     nMouseX = Inv::gnPanelOffsetX + 0x125;
-    D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x102f), nMouseX, nMouseY, nTooltipFlag, nTooltipFlag2);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x102f), nMouseX, nMouseY, nTooltipFlag, nTooltipFlag2);
 }
 
 static void * keep_0049a060 = (0 ? (sInitPartyButtonStruct(*(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0), (void *)0) : (void *)0);

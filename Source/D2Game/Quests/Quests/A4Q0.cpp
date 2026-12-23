@@ -19,7 +19,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* SetQuestState(record, 0x18=QUEST_SpokeToTyrael, 0=QUESTSTATE_Completed):
-                         closes the Speak-to-Tyrael quest after his dialog */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+                         closes the Speak-to-Tyrael quest after his dialog */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_SpokeToTyrael, QUESTSTATE_Completed);
 }
 
@@ -31,7 +31,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* GetQuestState(record, 0x18=QUEST_SpokeToTyrael, 0=QUESTSTATE_Completed): only
-                         offer Tyrael's gossip while quest not yet completed */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+                         offer Tyrael's gossip while quest not yet completed */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SpokeToTyrael, QUESTSTATE_Completed);
     if (bQuestState) {
       return;
@@ -72,7 +72,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA4Q0 = 0;
-    pQuestData->nQuestIdReal = QUEST_SpokeToTyrael;
+    pQuestData->eFilter = QUEST_SpokeToTyrael;
     pQuestData->pStatusFilter = StatusFilter;
     pQuestData->pActiveFilter = ActiveFilter;
 }

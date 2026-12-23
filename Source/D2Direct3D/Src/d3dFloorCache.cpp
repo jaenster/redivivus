@@ -274,7 +274,7 @@ inline void __fastcall EvictLRU(D3DFloorCacheStrc * pCache) {
     pEvictNode = PopUsedHead(pCache);
     if (pEvictNode) {
       if (pEvictNode->pTile) {
-        pEvictNode->pTile->nTextureCacheIndex = 0;
+        pEvictNode->pTile->sCacheIndex = 0;
         pEvictNode->pTile = 0;
       }
       if (!pCache->pFreeHead) {
@@ -303,7 +303,7 @@ void __fastcall InvalidateByIndex(D3DFloorCacheStrc * pCache, int nTileIndex) {
     D3DFloorCacheNodeStrc* pNode = RemoveNodeByIndex(pCache, nTileIndex);
     if (pNode) {
       if (pNode->pTile) {
-        pNode->pTile->nTextureCacheIndex = 0;
+        pNode->pTile->sCacheIndex = 0;
         pNode->pTile = 0;
       }
       if (!pCache->pFreeHead) {
@@ -394,12 +394,12 @@ int32_t __fastcall EnsureAvailableNode(D3DFloorCacheStrc * pCache) {
 }
 
 void __fastcall InvalidateTileCachesForEntry(D2TileLibraryEntryStrc * pTile) {
-    if (pTile->nTextureCacheIndex > 0) {
-      InvalidateByIndex(&gtFloorCache, (int)(short int)(pTile->nTextureCacheIndex - 1));
+    if (pTile->sCacheIndex > 0) {
+      InvalidateByIndex(&gtFloorCache, (int)(short int)(pTile->sCacheIndex - 1));
     }
 
     int nOpEntryIndex = 0;
-    if (pTile->nSubTiles <= 0) {
+    if (pTile->nCompCount <= 0) {
       return;
     }
 
@@ -411,7 +411,7 @@ void __fastcall InvalidateTileCachesForEntry(D2TileLibraryEntryStrc * pTile) {
       }
 
       nOpEntryIndex++;
-    } while (nOpEntryIndex < pTile->nSubTiles);
+    } while (nOpEntryIndex < pTile->nCompCount);
 }
 
 void __stdcall DrawBinkVideoFrame() {

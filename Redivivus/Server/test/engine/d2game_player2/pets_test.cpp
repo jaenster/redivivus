@@ -59,7 +59,7 @@ UNIT * SpawnPet(int nDx) {
 }
 
 int32_t ListCount(UNIT * pUnit, int32_t nType) {
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     return pData->pPets ? pData->pPets->pPetList[nType].nCurrent : -1;
 }
 
@@ -77,7 +77,7 @@ TEST_CASE("d2game player: new pet lists take each type's PetType.txt basemax") {
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
     Pets::AllocPets(tPlayer.pGame, pUnit);
-    REQUIRE(D2Common::Units::GetPlayerData(pUnit)->pPets != nullptr);
+    REQUIRE(D2Common::Units::UnitGetPlayerInfo(pUnit)->pPets != nullptr);
     for (int32_t n = 0; n < PetTypeCount(); n++) {
         INFO("pet type " << n);
         // PetsSetMaxAndTrimExcess sets type 1 only to a base of exactly 1; AllocPets starts at 0.
@@ -240,7 +240,7 @@ TEST_CASE("d2game player: the hireling is marked dead, revived and freed with th
     CHECK(Pets::GetUnitPetByTypeId(pGame, pUnit, kHireable, 0) == pMerc);
     // Freeing the lists frees the hireling's unit (FreePets passes "hireable" for type 7).
     Pets::FreePets(pGame, pUnit);
-    CHECK(D2Common::Units::GetPlayerData(pUnit)->pPets == nullptr);
+    CHECK(D2Common::Units::UnitGetPlayerInfo(pUnit)->pPets == nullptr);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nMerc) == nullptr);
     CHECK(Pets::PetsGetTotalPetCount(pUnit) == 0);
     CHECK(Pets::GetPlayersPetData(pUnit, nMerc) == nullptr);
@@ -306,7 +306,7 @@ TEST_CASE("d2game player: the carry-one flag is read from a unique's UniqueItems
     TestPlayer tPlayer(1, "TestP2Carry1");
     REQUIRE(tPlayer.Ok());
     CHECK(Pets::GetCarry1FlagOfitem(tPlayer.pUnit) == 0);
-    UNIT * pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(tPlayer.pUnit->pInventory, 4);
+    UNIT * pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(tPlayer.pUnit->pInventory, 4);
     REQUIRE(pItem != nullptr);
     CHECK(Pets::GetCarry1FlagOfitem(pItem) == 0);
     // Made unique (quality 7) with each UniqueItems.txt row in turn: in 1.14d only the three unique

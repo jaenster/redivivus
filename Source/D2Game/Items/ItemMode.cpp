@@ -726,8 +726,8 @@ static void sGetEquippedWeapons(::UNIT * * ppUnit1, ::UNIT * * ppUnit2, ::UNIT *
 
     ::UNIT* pRightArmItem = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
     *ppUnit1 = pRightArmItem;
-    pRightArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_RARM);
-    ::UNIT* pLeftArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_LARM);
+    pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_RARM);
+    ::UNIT* pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_LARM);
     if (*ppUnit1 == pRightArmItem) {
       *ppUnit2 = pLeftArmItem;
     } else {
@@ -1142,7 +1142,7 @@ BOOL __fastcall CheckIfPickable(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pI
 
     const uint32_t dwCode = pItemsTxt->dwCode;
     if (dwCode == 0x20737361) { // "ass"
-      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
       if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RadamentsLair, QUESTSTATE_Step0x05)) {
         return 0;
       }
@@ -1182,7 +1182,7 @@ BOOL __fastcall CheckIfPickable(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pI
     } else {
       for (uint32_t nRule = 0; nRule < _countof(gaQuestItemPickupRules); ++nRule) {
         if (pItemsTxt->bQuest == gaQuestItemPickupRules[nRule].nQuestItemBit) {
-          D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+          D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
           if (D2Common::QuestRecord::GetQuestState(pQuestRecord, gaQuestItemPickupRules[nRule].eQuestId, QUESTSTATE_Completed)) {
             return 0;
           }
@@ -1592,8 +1592,8 @@ BOOL __fastcall FindBestBodyLocForItem(::UNIT * pUnit, ::UNIT * pItem, uint32_t 
     }
 
     pInventory = pUnit->pInventory;
-    pRightArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_RARM);
-    pLeftArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_LARM);
+    pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_RARM);
+    pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_LARM);
     eItemType = D2Common::ITEMS::Items::ITEMSGetType(pItem);
     bIsQuiver = D2Common::ITEMS::Items::IsQuiver(eItemType);
     if (bIsQuiver) {
@@ -1618,15 +1618,15 @@ BOOL __fastcall FindBestBodyLocForItem(::UNIT * pUnit, ::UNIT * pItem, uint32_t 
     choose_body_loc:
     D2Common::ITEMS::Items::GetTxtItemTypesBodyLoc1andBodyLoc2(pItem, &eFirstBodyLoc, &eSecondBodyLoc);
     if (eFirstBodyLoc == eSecondBodyLoc) {
-      pRightArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eFirstBodyLoc);
+      pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eFirstBodyLoc);
       if (!pRightArmItem) {
         *pnBodyLoc = eFirstBodyLoc;
         return 1;
       }
     } else {
       sGetItemTypeFlags(pItem, aNewItemTypeFlags, pUnit);
-      pRightArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eFirstBodyLoc);
-      pSecondBodyLocItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eSecondBodyLoc);
+      pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eFirstBodyLoc);
+      pSecondBodyLocItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eSecondBodyLoc);
       if (pRightArmItem && pSecondBodyLocItem) {
         return 0;
       }
@@ -1789,9 +1789,9 @@ int32_t __fastcall CheckItemRequirements(::UNIT * pUnit, ::UNIT * pUnit2) {
     BOOL bMeetsEquipReqs = D2Common::ITEMS::Items::CheckEquipRequirements(pUnit2, pUnit, 0, nullptr, nullptr, nullptr);
     if (bMeetsEquipReqs && D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pUnit2)) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
-      ::UNIT* pEquippedItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_RARM);
+      ::UNIT* pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_RARM);
       if (pEquippedItem == pUnit2) {
-        pEquippedItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_LARM);
+        pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_LARM);
       }
 
       if (!pEquippedItem || !D2Common::ITEMS::Items::ITEMSIsA(pEquippedItem, D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pUnit2))) {
@@ -1855,7 +1855,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, ::UNIT * pUnit, in
     }
 
     for (int nBodyLoc = 1; nBodyLoc < 11; ++nBodyLoc) {
-      ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+      ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
       if (!pItem) {
         continue;
       }
@@ -1884,7 +1884,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, ::UNIT * pUnit, in
     do {
       bAnyItemReenabled = 0;
       for (int nBodyLoc = 1; nBodyLoc < 11; ++nBodyLoc) {
-        ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+        ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
         if (!pItem) {
           continue;
         }
@@ -1920,7 +1920,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, ::UNIT * pUnit, in
     } while (bAnyItemReenabled);
 
     for (int nBodyLoc = 1; nBodyLoc < 11; ++nBodyLoc) {
-      ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+      ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
       if (pItem && D2Common::ITEMS::Items::GetItemQuality(pItem) == 5 && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0xac2, ".\\ITEMS\\ItemMode.cpp") && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_DISABLED, 0xac3, ".\\ITEMS\\ItemMode.cpp")) {
         UnequipItemStats(pGame, pItem, pUnit, 1, 1);
         sITEMSAddStatsList(pGame, pItem, pUnit, 1);
@@ -2825,7 +2825,7 @@ static inline ::UNIT* ITEMMODE_GetAlternateBodyLocItemInline(D2InventoryStrc* pI
       return pDefault;
     }
 
-    return D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nAltBodyLoc);
+    return D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nAltBodyLoc);
 }
 
 ::UNIT * __fastcall CanEquipOnBodyLoc(D2InventoryStrc * pInventory, ::UNIT * pDefault, eD2BodyLocDWORD eBodyLoc) {
@@ -3217,7 +3217,7 @@ BOOL __fastcall PutItemOnCursor(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, ::UNIT 
       }
 
       D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
-      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_CURSOR_SET_ITEM, 1);
+      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEM_CMDFLAG_SETHANDITEM, 1);
       D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pItem);
       D2Common::Units::RefreshInventory(pUnit, 1);
       return 1;
@@ -4031,7 +4031,7 @@ BOOL __fastcall TakeItemFromBodyLoc(::SGAMEDATA * pGame, ::UNIT * pUnit, EINVBOD
     }
 
     nBodyLoc = (eD2BodyLocDWORD)eBodyLoc;
-    pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+    pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
     if (!pItem) {
       *pbBadParams = 0;
       return 0;
@@ -4145,7 +4145,7 @@ BOOL __fastcall Swap2HandItem(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemGU
       D2Common::Units::SetWeaponGUID(pUnit, pPrimaryWeapon);
     }
 
-    ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+    ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
     D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &pBodyItem, nBodyLoc);
     // codegen-chosen: the two failure tests share one block through a goto
     if (!pBodyItem) {
@@ -4261,10 +4261,10 @@ BOOL __fastcall EquipItemToBodyLoc2(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD n
     ::UNIT* pOpposite;
     eD2BodyLocDWORD nSwapBodyLoc;
     if (eTargetBodyLoc == INVBODYLOC_LARM) {
-      pOpposite = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_RARM);
+      pOpposite = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_RARM);
       nSwapBodyLoc = INVBODYLOC_RARM;
     } else {
-      pOpposite = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_LARM);
+      pOpposite = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_LARM);
       nSwapBodyLoc = INVBODYLOC_LARM;
     }
 
@@ -4321,7 +4321,7 @@ BOOL __fastcall EquipItemToBodyLoc2(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD n
       }
     }
 
-    ::UNIT* pSelected = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, (eD2BodyLocDWORD)eTargetBodyLoc);
+    ::UNIT* pSelected = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, (eD2BodyLocDWORD)eTargetBodyLoc);
     if (!pSelected) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9f);
       exit(-1);
@@ -4434,7 +4434,7 @@ BOOL __fastcall WeaponSwap(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL * pbSwapDon
     i = 0;
     if (i < 4) {
       do {
-        aSwapSlots[i].pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, aSwapSlots[i].eSourceBodyLoc);
+        aSwapSlots[i].pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, aSwapSlots[i].eSourceBodyLoc);
         if (aSwapSlots[i].pItem) {
           D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &aSwapSlots[i].pItem, aSwapSlots[i].eSourceBodyLoc);
           if (!aSwapSlots[i].pItem || aSwapSlots[i].pItem->eAnimMode.eItemMode != ITEM_MODE_INVBODY) {
@@ -4968,7 +4968,7 @@ void __fastcall IdentifyItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem
       return;
     }
 
-    _bHasCursorCmd = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_CURSOR_SET_ITEM);
+    _bHasCursorCmd = D2Common::ITEMS::Items::ITEMSDataTestCmdFlags(pItem, ITEM_CMDFLAG_SETHANDITEM);
     if (_bHasCursorCmd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1383);
       exit(-1);
@@ -5399,7 +5399,7 @@ int32_t __fastcall EquipCorpseItems(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
       nRemaining = 0;
       for (int32_t nBodyLoc = INVBODYLOC_HEAD; nBodyLoc < NUM_BODYLOCS; ++nBodyLoc) {
         eD2BodyLocDWORD eEquipLoc = (eD2BodyLocDWORD)nBodyLoc;
-        ::UNIT* pCorpseItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pCorpseInventory, nBodyLoc);
+        ::UNIT* pCorpseItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pCorpseInventory, nBodyLoc);
         if (!pCorpseItem) {
           continue;
         }
@@ -5409,7 +5409,7 @@ int32_t __fastcall EquipCorpseItems(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
           continue;
         }
 
-        ::UNIT* pEquipped = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+        ::UNIT* pEquipped = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
         ::UNIT* pOtherEquipped = ITEMMODE_GetAlternateBodyLocItemInline(pInventory, pEquipped, (eD2BodyLocDWORD)nBodyLoc);
         BOOL bMoved = FALSE;
         if (!ResolveEquipConflict(pUnit, pCorpseItem, &pEquipped, &pOtherEquipped, &eEquipLoc)) {
@@ -5420,7 +5420,7 @@ int32_t __fastcall EquipCorpseItems(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
           }
         } else {
           const eD2BodyLocDWORD eResolvedLoc = eEquipLoc;
-          if (D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eResolvedLoc)) {
+          if (D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eResolvedLoc)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1775);
             exit(-1);
           }
@@ -5900,7 +5900,7 @@ BOOL __fastcall EquipItemToSwapBodyLoc(::SGAMEDATA * pGame, ::UNIT * pUnit, DWOR
     }
 
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    ::UNIT* pOpposite = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nSwapBodyLoc);
+    ::UNIT* pOpposite = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nSwapBodyLoc);
     if (!pOpposite) {
       *pbBadParams = 1;
       return 0;

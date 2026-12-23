@@ -82,13 +82,13 @@ TEST_CASE("d2game player: an empty javelin stack is taken from the hand") {
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
     // CharStats.txt: the amazon starts with javelins ("jav") in the right hand.
-    UNIT * pJav = Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm);
+    UNIT * pJav = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm);
     REQUIRE(pJav != nullptr);
     REQUIRE((int32_t)UnitGetClass(pJav) == ClassOf("jav"));
     // With some left nothing happens.
     REQUIRE(StatsEx::GetUnitStat(pJav, UNITSTAT_quantity, 0) > 0);
     Modes::PlrModesCheckWeaponQuantityAndDurability(pGame, pUnit);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm) == pJav);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm) == pJav);
     // The right skill is Kick (skill 1, ownerless): whatever taking the stack off does to the
     // skill slots, sPlrModesRestoreSwappedSkill selects the saved one again.
     D2Game::SKILLS::SkillsServer::SelectSkill(pUnit, 0, (eD2Skills)1, 0xffffffffu);
@@ -100,7 +100,7 @@ TEST_CASE("d2game player: an empty javelin stack is taken from the hand") {
     StatsEx::SetUnitStat(pJav, UNITSTAT_quantity, 0, 0);
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_THROW);
     Modes::PlrModesOnModeComplete(pGame, pUnit, 0, 0);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm) == nullptr);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm) == nullptr);
     CHECK(UnitGetMode(pUnit) == PMODE_TOWNNEUTRAL);
     REQUIRE(D2Common::Units::GetRightSkill(pUnit) != nullptr);
     CHECK(D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), szFile, 0) == 1);
@@ -116,7 +116,7 @@ TEST_CASE("d2game player: a worn weapon at zero durability breaks once") {
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
     // The sorceress's short staff ("sst").
-    UNIT * pStaff = Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm);
+    UNIT * pStaff = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm);
     REQUIRE(pStaff != nullptr);
     REQUIRE((int32_t)UnitGetClass(pStaff) == ClassOf("sst"));
     Modes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
@@ -130,7 +130,7 @@ TEST_CASE("d2game player: a worn weapon at zero durability breaks once") {
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNNEUTRAL);
     Modes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
     CHECK(UnitGetMode(pUnit) == PMODE_TOWNNEUTRAL);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm) == pStaff);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm) == pStaff);
 }
 
 TEST_CASE("d2game player: the weapon a skill uses follows Skills.txt weapsel") {
@@ -140,7 +140,7 @@ TEST_CASE("d2game player: the weapon a skill uses follows Skills.txt weapsel") {
     UNIT * pUnit = tPlayer.pUnit;
     REQUIRE(D2Common::Units::CanDualWield(pUnit));
     // CharStats.txt: the barbarian's hand axe ("hax") in the right hand, a buckler in the left.
-    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm);
+    UNIT * pAxe = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm);
     REQUIRE(pAxe != nullptr);
     REQUIRE((int32_t)UnitGetClass(pAxe) == ClassOf("hax"));
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
@@ -173,7 +173,7 @@ TEST_CASE("d2game player: the weapon stat helpers switch the hand axe's stat lis
     TestPlayer tPlayer(4, "TestP2WeapStat");
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
-    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm);
+    UNIT * pAxe = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm);
     REQUIRE(pAxe != nullptr);
     REQUIRE(pAxe->pStatsEx != nullptr);
     REQUIRE_FALSE(StatsInactive(pAxe));
@@ -192,13 +192,13 @@ TEST_CASE("d2game player: the weapon stat helpers switch the hand axe's stat lis
     Player::EquipmentRecalcDualWieldWeaponStats(pUnit, 1);
     CHECK_FALSE(StatsInactive(pAxe));
     // The buckler is not a weapon and is left alone.
-    UNIT * pShield = Inv::GetItemByGridOffset(pUnit->pInventory, kLeftArm);
+    UNIT * pShield = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kLeftArm);
     REQUIRE(pShield != nullptr);
     CHECK_FALSE(StatsInactive(pShield));
     // A sorceress cannot dual wield: only the reset part runs, which deactivates the staff.
     TestPlayer tSorc(1, "TestP2WeapSorc");
     REQUIRE(tSorc.Ok());
-    UNIT * pStaff = Inv::GetItemByGridOffset(tSorc.pUnit->pInventory, kRightArm);
+    UNIT * pStaff = Inv::INVENTORYGetBodyItemByLocation(tSorc.pUnit->pInventory, kRightArm);
     REQUIRE(pStaff != nullptr);
     REQUIRE_FALSE(D2Common::Units::CanDualWield(tSorc.pUnit));
     Player::EquipmentRecalcDualWieldWeaponStats(tSorc.pUnit, 1);
@@ -263,7 +263,7 @@ TEST_CASE("d2game player: running outside town drains twice CharStats.txt RunDra
     UNIT * pUnit = tPlayer.pUnit;
     REQUIRE(LeaveTown(pGame, pUnit));
     // No body armour worn, so the armour speed factor stays 1 (sPlrModesDrainStamina).
-    REQUIRE(Inv::GetItemByGridOffset(pUnit->pInventory, 3) == nullptr);
+    REQUIRE(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, 3) == nullptr);
     const int32_t nDrain = 2 * (int32_t)(D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + 1)->RunDrain;
     Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     REQUIRE(UnitGetMode(pUnit) == PMODE_NEUTRAL);
@@ -329,15 +329,15 @@ TEST_CASE("d2game player: with two hand axes the skill's weapon is chosen and on
     UNIT * pUnit = tPlayer.pUnit;
     // The buckler goes to the grid, a second hand axe into the left hand.
     uint32_t nBad = 0;
-    UNIT * pShield = Inv::GetItemByGridOffset(pUnit->pInventory, kLeftArm);
+    UNIT * pShield = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kLeftArm);
     REQUIRE(pShield != nullptr);
     REQUIRE(D2Game::ITEMS::ItemMode::TakeItemFromBodyLoc(pGame, pUnit, kLeftArm, 0, &nBad));
     REQUIRE(d2game_items::ToGrid(pUnit, pShield, 0, 0, true));
     REQUIRE(d2game_items::WearItem(pUnit, "hax", INVBODYLOC_LARM) != nullptr);
     UNIT * pPrimary = Inv::GetEquipedWeapon(pUnit->pInventory);
     REQUIRE(pPrimary != nullptr);
-    UNIT * pRight = Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm);
-    UNIT * pLeft = Inv::GetItemByGridOffset(pUnit->pInventory, kLeftArm);
+    UNIT * pRight = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm);
+    UNIT * pLeft = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kLeftArm);
     REQUIRE(pRight != nullptr);
     REQUIRE(pLeft != nullptr);
     UNIT * pOther = pPrimary == pRight ? pLeft : pRight;

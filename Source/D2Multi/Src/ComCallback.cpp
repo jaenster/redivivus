@@ -925,7 +925,7 @@ void __fastcall FormatWhisperFrom(uint16_t * wszText, int szSenderName) {
     wszConverted[0] = L'\0';
     wszConverted[1] = 0;
     wszConverted[2] = 0;
-    uint16_t* pStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+    uint16_t* pStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
     D2Lang::Unicode::UNISYS::strcpy(wszBuffer, pStr);
     wsprintfA(szFormatted, "%d", szSenderName);
     D2Lang::toUnicode(wszConverted, szFormatted, 2);
@@ -957,7 +957,7 @@ void __fastcall FormatWhisperTo(uint16_t * wszText, int szTargetName) {
     wszConverted[0] = L'\0';
     wszConverted[1] = 0;
     wszConverted[2] = 0;
-    uint16_t* pStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+    uint16_t* pStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
     D2Lang::Unicode::UNISYS::strcpy(wszBuffer, pStr);
     wsprintfA(szFormatted, "%d", szTargetName);
     D2Lang::toUnicode(wszConverted, szFormatted, 2);
@@ -1774,7 +1774,7 @@ BOOL __stdcall HandleGameListError1(D2ControlMsg * pControlMsg) {
     BOOL nSendResult = pNetworkUnknown->pfnIsSocketConnected();
     if (!nSendResult) {
       uint16_t* wszTitle;
-      wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+      wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
       ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
       return 0;
     }
@@ -1820,7 +1820,7 @@ BOOL __stdcall HandleGameListError2(D2ControlMsg * pControlMsg) {
     BOOL nSendResult = pNetworkUnknown->pfnIsSocketConnected();
     if (!nSendResult) {
       uint16_t* wszTitle;
-      wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+      wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
       ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
       return 0;
     }

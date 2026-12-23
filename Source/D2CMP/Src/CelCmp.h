@@ -73,7 +73,7 @@ BOOL __stdcall SerializeCelFileToMemory(struct DC6 * pDCCSrc, uint32_t * ppDCCDe
 void __stdcall FreeCelFileMemory(void * pSerializedFile);
 void __stdcall InvokeFormatSpecificCleanup(struct DC6 * pCelFile, BYTE * pPaletteRemap);
 BOOL __stdcall CopyCelDataToBuffer(struct DC6 * pCelFile, int32_t nDirection, int32_t nFrame, void * pDstBuffer);
-uint32_t __stdcall CheckGfxDataIndexInRange(struct D2GfxDataStrc * pGfxData);
+uint32_t __stdcall ValidCelContext(struct D2GfxDataStrc * pGfxData);
 intptr_t __stdcall GetDC6BlockDataPointer(intptr_t pCel);
 int32_t __stdcall GetDC6DirectionCount(struct DC6 * pFile);
 pfnCelPixelDataFree __fastcall GetPixelDataFreeCallback(void * pUnusedEcx);

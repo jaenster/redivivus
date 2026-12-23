@@ -1476,317 +1476,317 @@ uint16_t * __fastcall GetKeyNameForCommand(int32_t nCmdIndex, int32_t nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
       if ((intptr_t)pBinding >= (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + 6)) {
-        pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb2);
+        pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb2);
         return pName;
       }
     }
 
     uint16_t wKeyLookup = sgCurrCmdMapping[nIndex].wKeyCode;
     if (wKeyLookup == 0xffff) {
-      pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb2);
+      pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb2);
       return pName;
     }
     if (wKeyLookup > 0xdf) {
       switch (wKeyLookup) {
         case 0x103:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb9);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb9);
         return pName;
         case 0x104:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeba);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeba);
         return pName;
         case 0x100:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb6);
         return pName;
         case 0x101:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb7);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb7);
         return pName;
         case 0x102:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb8);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb8);
         return pName;
       }
     } else {
       switch (wKeyLookup) {
         case 1:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb3);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb3);
         return pName;
         case 2:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb4);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb4);
         return pName;
         case 3:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb5);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb5);
         return pName;
         case 4:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb6);
         return pName;
         case 0x15:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xebb);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xebb);
         return pName;
         case 0x17:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xebc);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xebc);
         return pName;
         case 0x18:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xebd);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xebd);
         return pName;
         case 0x19:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xebe);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xebe);
         return pName;
         case 0x1b:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xebf);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xebf);
         return pName;
         case 0x1c:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec0);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec0);
         return pName;
         case 0x1d:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec1);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec1);
         return pName;
         case 0x1e:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec2);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec2);
         return pName;
         case 0x1f:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec3);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec3);
         return pName;
         case 0x25:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec4);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec4);
         return pName;
         case 0x26:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec5);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec5);
         return pName;
         case 0x27:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec6);
         return pName;
         case 0x28:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec7);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec7);
         return pName;
         case 0x29:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec8);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec8);
         return pName;
         case 0x2b:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec9);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec9);
         return pName;
         case 0x5b:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeca);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeca);
         return pName;
         case 0x5c:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xecb);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xecb);
         return pName;
         case 0x5d:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xecc);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xecc);
         return pName;
         case 0x90:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xecd);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xecd);
         return pName;
         case 8:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xece);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xece);
         return pName;
         case 9:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xecf);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xecf);
         return pName;
         case 0xc:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed0);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed0);
         return pName;
         case 0xd:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed1);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed1);
         return pName;
         case 0x10:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed2);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed2);
         return pName;
         case 0x11:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed3);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed3);
         return pName;
         case 0x12:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed4);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed4);
         return pName;
         case 0x13:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed5);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed5);
         return pName;
         case 0x14:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed6);
         return pName;
         case 0x20:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed7);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed7);
         return pName;
         case 0x21:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed8);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed8);
         return pName;
         case 0x22:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed9);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed9);
         return pName;
         case 0x23:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeda);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeda);
         return pName;
         case 0x24:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xedb);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xedb);
         return pName;
         case 0x2a:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xedc);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xedc);
         return pName;
         case 0x2c:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xedd);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xedd);
         return pName;
         case 0x2d:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xede);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xede);
         return pName;
         case 0x2e:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xedf);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xedf);
         return pName;
         case 0x2f:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee0);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee0);
         return pName;
         case 0x60:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee1);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee1);
         return pName;
         case 0x61:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee2);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee2);
         return pName;
         case 0x62:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee3);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee3);
         return pName;
         case 99:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee4);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee4);
         return pName;
         case 100:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee5);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee5);
         return pName;
         case 0x65:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee6);
         return pName;
         case 0x66:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee7);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee7);
         return pName;
         case 0x67:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee8);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee8);
         return pName;
         case 0x68:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee9);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee9);
         return pName;
         case 0x69:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeea);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeea);
         return pName;
         case 0x6a:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeeb);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeeb);
         return pName;
         case 0x6b:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeec);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeec);
         return pName;
         case 0x6c:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeed);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeed);
         return pName;
         case 0x6d:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeee);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeee);
         return pName;
         case 0x6e:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeef);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeef);
         return pName;
         case 0x6f:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef0);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef0);
         return pName;
         case 0x70:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef1);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef1);
         return pName;
         case 0x71:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef2);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef2);
         return pName;
         case 0x72:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef3);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef3);
         return pName;
         case 0x73:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef4);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef4);
         return pName;
         case 0x74:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef5);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef5);
         return pName;
         case 0x75:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef6);
         return pName;
         case 0x76:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef7);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef7);
         return pName;
         case 0x77:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef8);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef8);
         return pName;
         case 0x78:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef9);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef9);
         return pName;
         case 0x79:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xefa);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xefa);
         return pName;
         case 0x7a:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xefb);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xefb);
         return pName;
         case 0x7b:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xefc);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xefc);
         return pName;
         case 0x7c:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xefd);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xefd);
         return pName;
         case 0x7d:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xefe);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xefe);
         return pName;
         case 0x7e:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeff);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeff);
         return pName;
         case 0x7f:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf00);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf00);
         return pName;
         case 0x80:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf01);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf01);
         return pName;
         case 0x81:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf02);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf02);
         return pName;
         case 0x82:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf03);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf03);
         return pName;
         case 0x83:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf04);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf04);
         return pName;
         case 0x84:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf05);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf05);
         return pName;
         case 0x85:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf06);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf06);
         return pName;
         case 0x86:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf07);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf07);
         return pName;
         case 0x87:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf08);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf08);
         return pName;
         case 0x91:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf09);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf09);
         return pName;
         case 0xba:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0a);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0a);
         return pName;
         case 0xbb:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0b);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0b);
         return pName;
         case 0xbc:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0c);
         return pName;
         case 0xbd:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0d);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0d);
         return pName;
         case 0xbe:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0e);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0e);
         return pName;
         case 0xbf:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0f);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0f);
         return pName;
         case 0xc0:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf10);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf10);
         return pName;
         case 0xdb:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf11);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf11);
         return pName;
         case 0xdc:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf12);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf12);
         return pName;
         case 0xdd:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf13);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf13);
         return pName;
         case 0xde:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf14);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf14);
         return pName;
       }
     }
@@ -1813,97 +1813,97 @@ uint16_t * __fastcall GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot) {
         {
           switch (wKeyCode) {
             case 0x100:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf15);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf15);
             return pwszKeyDesc;
             case 0x101:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf16);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf16);
             return pwszKeyDesc;
             case 0x102:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf17);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf17);
             return pwszKeyDesc;
             case 0x103:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf18);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf18);
             return pwszKeyDesc;
             case 0x104:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf19);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf19);
             return pwszKeyDesc;
             case 0x11:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf30);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf30);
             return pwszKeyDesc;
             case 0x21:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf34);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf34);
             return pwszKeyDesc;
             case 0x22:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf35);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf35);
             return pwszKeyDesc;
             case 0x1b:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf1e);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf1e);
             return pwszKeyDesc;
             case 0x90:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf2b);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf2b);
             return pwszKeyDesc;
             case 8:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf2c);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf2c);
             return pwszKeyDesc;
             case 0x10:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf2f);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf2f);
             return pwszKeyDesc;
             case 0x60:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf3b);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf3b);
             return pwszKeyDesc;
             case 0x61:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf3c);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf3c);
             return pwszKeyDesc;
             case 0x62:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf3d);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf3d);
             return pwszKeyDesc;
             case 99:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf3e);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf3e);
             return pwszKeyDesc;
             case 100:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf3f);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf3f);
             return pwszKeyDesc;
             case 0x65:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf40);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf40);
             return pwszKeyDesc;
             case 0x66:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf41);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf41);
             return pwszKeyDesc;
             case 0x67:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf42);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf42);
             return pwszKeyDesc;
             case 0x68:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf43);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf43);
             return pwszKeyDesc;
             case 0x69:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf44);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf44);
             return pwszKeyDesc;
             case 0x6a:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf45);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf45);
             return pwszKeyDesc;
             case 0x6b:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf46);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf46);
             return pwszKeyDesc;
             case 0x6c:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf48);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf48);
             return pwszKeyDesc;
             case 0x6d:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf47);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf47);
             return pwszKeyDesc;
             case 0x6f:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf49);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf49);
             return pwszKeyDesc;
             case 0x91:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf4a);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf4a);
             return pwszKeyDesc;
             case 0x2c:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf37);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf37);
             return pwszKeyDesc;
             case 0x2d:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf38);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf38);
             return pwszKeyDesc;
             case 0x2e:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf39);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf39);
             return pwszKeyDesc;
           }
         }

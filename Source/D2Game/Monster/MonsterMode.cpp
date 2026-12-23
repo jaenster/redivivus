@@ -377,7 +377,7 @@ static void __stdcall sOnDeath(uint8_t nDirection, ::SGAMEDATA * pGame, ::UNIT *
     if (pUnit) {
       int nSuperUniqueId;
       nSuperUniqueId = UnitGetClass(pUnit);
-      pMonStats = nSuperUniqueId >= 0 && nSuperUniqueId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nSuperUniqueId : nullptr;
+      pMonStats = nSuperUniqueId >= 0 && nSuperUniqueId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nSuperUniqueId : nullptr;
     } else {
       pMonStats = 0;
     }
@@ -441,7 +441,7 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL bIsItem
         nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         D2Common::Drlg::DrlgGetActNum(nLevelId);
         nMonClassId = UnitGetClass(pUnit);
-        pMonsterStats = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
+        pMonsterStats = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonClassId : nullptr;
         if (!pMonsterStats) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a);
           exit(-1);
@@ -897,7 +897,7 @@ void __stdcall MonmodeOwnerCastOrDie(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     eCollisionFlags eCollisionFlag;
     ::UNIT* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     int nOwnerMonClassId;
-    D2MonStatsTxt* pMonStats = pOwner && (nOwnerMonClassId = UnitGetClass(pOwner)) >= 0 && nOwnerMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nOwnerMonClassId : nullptr;
+    D2MonStatsTxt* pMonStats = pOwner && (nOwnerMonClassId = UnitGetClass(pOwner)) >= 0 && nOwnerMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nOwnerMonClassId : nullptr;
     if (!pMonStats) {
       return;
     }
@@ -1000,7 +1000,7 @@ void __fastcall MonmodeHandleSpecialEndDeath(::SGAMEDATA * pGame, ::UNIT * pUnit
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_DEAD);
     UNIT::SUnitEvent::DispatchEventsByType(pGame, 0xd, pUnit, nullptr, nullptr);
     int nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     if (!pMonStats) {
       return;
     }
@@ -1455,7 +1455,7 @@ D2MonModeTableRowStrc * __fastcall MonmodeGetModeTableRow(::UNIT * pUnit, uint32
     }
 
     int nMonClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonClassId : nullptr;
     if (!pMonStatsTxt || nAnimMode > 15) {
       return nullptr;
     }

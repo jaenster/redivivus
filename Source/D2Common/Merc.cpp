@@ -604,7 +604,7 @@ uint16_t * __fastcall GetMercTypeString(uint32_t nIndex) {
 
     if ((int)nIndex >= 0 && nIndex < 9 && aMercTypeLocaleStringIds[nIndex]) {
       uint16_t* pszMercType;
-      pszMercType = D2Lang::StrTable::strtable::GetLocaleString(aMercTypeLocaleStringIds[nIndex]);
+      pszMercType = D2Lang::StrTable::strtable::StrGetStringByIndex(aMercTypeLocaleStringIds[nIndex]);
       return pszMercType;
     }
 

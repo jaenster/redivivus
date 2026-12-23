@@ -1184,7 +1184,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x9BC */ struct D2ParsedTreasureClassStrc * pParsedTreasureClass;
     /* 0x9C0 */ int nTreasureClassExTbl;
     /* 0x9C4 */ D2ParsedDifficultyTreasureClassStrc pParsedTreasureClassDiffActChestABC;
-    /* 0xA78 */ struct D2MonStatsTxt * pTxtMonStats;
+    /* 0xA78 */ struct D2MonStatsTxt * ptMonsterStats;
     /* 0xA7C */ struct D2TxtLinkStrc * pTxtMonStatsLink;
     /* 0xA80 */ int nMonsterStats;
     /* 0xA84 */ struct D2MonSoundsTxt * pTxtMonSounds;

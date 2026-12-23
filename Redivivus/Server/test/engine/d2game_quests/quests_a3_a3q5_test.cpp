@@ -678,7 +678,7 @@ TEST_CASE("quests: A3Q5 rejoin restore, the sequence filter and InitData") {
     A3Q5::PlayerLeavesGameCallback(pQuest, &tLeave);
 
     A3Q5::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_TheBlackenedTemple);
+    CHECK(pQuest->eFilter == QUEST_TheBlackenedTemple);
     CHECK(pQuest->nSequenceQuestId == QUEST_TheGoldenBird);
     CHECK(pQuest->nInitNo == 6);
     CHECK(pQuest->pActiveFilter == A3Q5::ActiveFilter);

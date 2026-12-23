@@ -31,7 +31,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* SetQuestState(QUEST_Act2Guard5Gossip, QUESTSTATE_Completed): record that self
-                         guard's gossip line has been spoken (won't re-offer) */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+                         guard's gossip line has been spoken (won't re-offer) */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_Act2Guard5Gossip, QUESTSTATE_Completed);
 }
 
@@ -40,7 +40,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nTargetClassId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     if (nTargetClassId != 0x17a) {
       return;
     }
@@ -83,7 +83,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     if (nTargetClassId == 0x17a) {
       D2BitBufferStrc* pQuestRecord;
       pGame = pQuestData->pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
       pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
       if (!A2Q7::IsSevenTombsNotStarted(pQuestData->pGame)) {
         /* GetQuestRecordState(QUEST_TheTaintedSun, 0xd=JustCompleted): require
@@ -120,7 +120,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pQuestSpecificData.pA2Q8 = pQuestSpecificData;
     pQuestSpecificData->field_0x0 = 0;
     pQuestSpecificData->field_0x1 = 0;
-    pQuestData->nQuestIdReal = QUEST_Act2Guard5Gossip;
+    pQuestData->eFilter = QUEST_Act2Guard5Gossip;
     pQuestData->pStatusFilter = StatusFilter;
     pQuestData->pActiveFilter = ActiveFilter;
 }

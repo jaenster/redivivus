@@ -165,7 +165,7 @@ TEST_CASE("unitgame: RelocateUnit on a player records the spot in its position h
     TestPlayer tP(0, "HopAma");
     REQUIRE(tP.Ok());
     UNIT * p = tP.pUnit;
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(p);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(p);
     REQUIRE(pData != nullptr);
     const uint8_t nIndex = pData->nPosHistoryIndex;
     const int nX = X(p);

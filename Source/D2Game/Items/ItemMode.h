@@ -31,7 +31,7 @@ typedef uint8_t EINVBODYLOC;
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2WeaponSwapSlotStrc {
-    /* 0x00 */ eD2BodyLocDWORD eSourceBodyLoc; // Slot the item is moved OUT of. Passed to GetItemByGridOffset and Unknown5.
+    /* 0x00 */ eD2BodyLocDWORD eSourceBodyLoc; // Slot the item is moved OUT of. Passed to INVENTORYGetBodyItemByLocation and Unknown5.
     /* 0x04 */ struct UNIT * pItem; // The item found in eSourceBodyLoc, filled in by the first loop.
     /* 0x08 */ eD2BodyLocDWORD eTargetBodyLoc; // Slot the item is moved INTO. Passed to GetItemAtBodyLoc and SetBodyLoc.
     /* 0x0C */ int32_t nPutItemParam; // Fourth dword, passed to PutItemInInventory (4 on the outbound pair, 3 on the return pair).

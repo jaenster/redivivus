@@ -929,7 +929,7 @@ void __fastcall ResetNpcHireListIfEmpty(::SGAMEDATA * pGame, int32_t nNpcClassId
 // 1.14d mac: 0028748e
 void __fastcall ProcessMercHire(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pNPC, uint16_t nMarcNameId) {
     const int32_t nPlayerLevel = GetActCappedLevel(pGame, pNPC, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0));
-    D2Common::Units::GetPlayerData(pUnit);
+    D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (pNPC) {
       /* Qualkehk */ if (UnitGetClass(pNPC) == 0x203) {
         if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_RescueOnMountArreat, QUESTSTATE_Completed)) {
@@ -1237,7 +1237,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
       }
 
       uint32_t nDifficulty = pGame->nDifficulty;
-      D2BitBufferStrc* pQuestFlags = D2Common::Units::GetPlayerData(pPlayer)->pQuestRecord[nDifficulty];
+      D2BitBufferStrc* pQuestFlags = D2Common::Units::UnitGetPlayerInfo(pPlayer)->pQuestRecord[nDifficulty];
       int32_t nCost = D2Common::ITEMS::Items::CalcTransactionCostThunk(pPlayer, pStoreItem, nDifficulty, pQuestFlags, nNpcClassId, nTransactionType);
       int32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_gold, 0);
       const int32_t nBankGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_goldbank, 0);
@@ -1345,7 +1345,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
           return 0;
         }
 
-        D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
+        D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pPlayer);
         pPlayerData->nInteractedNPCsRelated = GetGUIDInline(pItem);
         D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         const uint32_t nItemClassId = UnitGetClass(pItem);
@@ -1465,7 +1465,7 @@ int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpc
     if (nRepairFlags & 0x80000000) {
       // codegen-chosen: the difficulty as an int and the vendor class in a local, as the original reads them.
       const int32_t nDifficulty = pGame->nDifficulty;
-      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[nDifficulty];
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[nDifficulty];
       const int32_t nVendorId = UnitGetClass(pNpcUnit);
       const int32_t nRepairCost = D2Common::ITEMS::Items::CalcRepairAllCost(pGame, pUnit, nVendorId, nDifficulty, pQuestRecord, nullptr);
       if (!nRepairCost) {
@@ -1608,7 +1608,7 @@ static BOOL __stdcall sUnitHasItemInInventory(int32_t guid, ::UNIT * pUnit) {
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028abe9
 void __fastcall CheckCanIdentify(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemGUID) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (pPlayerData->nInteractedNPCsRelated != nItemGUID) {
       return;
     }
@@ -2493,7 +2493,7 @@ void __fastcall ResurrectMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUI
 static inline int SUNITNPC_CheckMonStatsFlag(int nClassId, int nFlag) {
     D2MonStatsTxt* pMonStats = nullptr;
     if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-      pMonStats = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+      pMonStats = &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId];
     }
 
     if (!pMonStats) {
@@ -2607,7 +2607,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
 
       bool bPersonalized = false;
       char szPlayerName[100];
-      if (D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem), ITEM_FLAG_PLAYERNAME)) {
+      if (D2Common::ITEMS::Items::ITEMSTestFlags(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem), ITEM_FLAG_PLAYERNAME)) {
         bPersonalized = true;
         strcpy(szPlayerName, D2Common::ITEMS::Items::GetItemDataPlayerName(pItem));
       }
@@ -2811,7 +2811,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
         }
 
         D2Common::ITEMS::Items::EditItemDataItemFlag(pNamed, ITEM_FLAG_PLAYERNAME, 1);
-        D2Common::ITEMS::Items::SetPlayerName(pNamed, D2Common::Units::GetPlayerData(pUnit)->szCharName);
+        D2Common::ITEMS::Items::SetPlayerName(pNamed, D2Common::Units::UnitGetPlayerInfo(pUnit)->szCharName);
         Quests::QUESTS::A5Q4::ClaimReward(pGame, pUnit);
         sPacket.nUIType = 6;
         GAME::SCmd::SendItemAccept(pClient, &sPacket);

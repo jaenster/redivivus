@@ -38,7 +38,7 @@ TEST_CASE("quests: Quest40 the hardcoded superunique index and the filters") {
     QuestScope tScope(t.pGame);
     D2QuestDataStrc * pQuest = Intro(t.pGame);
     REQUIRE(pQuest != nullptr);
-    CHECK(pQuest->nQuestIdReal == QUEST_ActIntroduced);
+    CHECK(pQuest->eFilter == QUEST_ActIntroduced);
     // StatusFilter: always byte 0 and false.
     BYTE nCode = 0xff;
     CHECK_FALSE(Q40::StatusFilter(pQuest, t.pUnit, Record(t), Record(t), &nCode));

@@ -31,7 +31,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     if (nNPCNo == 0xc9) {
       if (nMessageIndex == 0xfd) {
         pPlayerData = pQuestArgs->pGame;
-        D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pPlayerData->nDifficulty];
+        D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pPlayerData->nDifficulty];
         D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_SpokeToJerhyn, QUESTSTATE_Completed);
         SetQuestRecordState(pQuestArgs->pGame, QUEST_SpokeToJerhyn, QUESTSTATE_JustCompleted);
       }
@@ -55,7 +55,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* const pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
     if (nTargetClassId == 0xc9) {
       /* GetQuestState(rec, QUEST_SpokeToJerhyn, QUESTSTATE_Completed=0) — if NOT
@@ -119,7 +119,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* GetQuestState(rec, QUEST_SpokeToJerhyn, QUESTSTATE_Completed=0) — if
-                         already done, re-fire JustCompleted */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+                         already done, re-fire JustCompleted */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SpokeToJerhyn, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       return;
@@ -143,7 +143,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA2Q0 = 0;
-    pQuestData->nQuestIdReal = QUEST_SpokeToJerhyn;
+    pQuestData->eFilter = QUEST_SpokeToJerhyn;
     pQuestData->pStatusFilter = StatusFilter;
     pQuestData->pActiveFilter = ActiveFilter;
     D2QuestDataA2Q0Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGameData->pMemoryPool, D2QuestDataA2Q0Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q0.cpp", 0xac);

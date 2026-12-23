@@ -513,10 +513,10 @@ void __fastcall DWallPass(TVIEWDATA * pGameView) {
     uint8_t byGreen;
     uint8_t byBlue;
     D2Wall2DrawEntryStrc* pUnitNode;
-    int nGridCount = pGameView->sWall2.nWall2GridDim;
+    int nGridCount = pGameView->sWall2.dwSquareSide;
     nGridCount *= nGridCount;
     // codegen-chosen: the cell array read before the empty-grid test
-    D2Wall2CellStrc* pWall2Entry = pGameView->sWall2.pWall2;
+    D2Wall2CellStrc* pWall2Entry = pGameView->sWall2.pSquares;
     if (!nGridCount) {
       return;
     }
@@ -537,8 +537,8 @@ void __fastcall DWallPass(TVIEWDATA * pGameView) {
 }
 
 void __fastcall UnderFloor(TVIEWDATA * pGameView) {
-    int nGridCount = pGameView->sWall2.nWall2GridDim;
-    D2Wall2CellStrc* pWall2Entry = pGameView->sWall2.pWall2;
+    int nGridCount = pGameView->sWall2.dwSquareSide;
+    D2Wall2CellStrc* pWall2Entry = pGameView->sWall2.pSquares;
     nGridCount *= nGridCount;
     while (nGridCount) {
       nGridCount--;
@@ -577,9 +577,9 @@ void __fastcall DShadowPass(TVIEWDATA * pGameView) {
     uint8_t byGreen;
     uint8_t byBlue;
     D2Wall2DrawEntryStrc* pShadowNode;
-    int nGridCount = pGameView->sWall2.nWall2GridDim;
+    int nGridCount = pGameView->sWall2.dwSquareSide;
     nGridCount *= nGridCount;
-    pWall2Entry = pGameView->sWall2.pWall2;
+    pWall2Entry = pGameView->sWall2.pSquares;
     nScreenPanels = UI::Path::DrawGetTypeOfBorder();
     while (nGridCount) {
       nGridCount--;

@@ -497,8 +497,8 @@ void __fastcall SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int nWorldY
 
     uint32_t sSeedNew = D2_SeedRoll(pSeed);
     nSlot = (sSeedNew & 1) + 2;
-    pSplash->nDC6Index = nSlot;
-    if (pSplash->nDC6Index < 0 || pSplash->nDC6Index >= 4) {
+    pSplash->nWhichRain = nSlot;
+    if (pSplash->nWhichRain < 0 || pSplash->nWhichRain >= 4) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ea);
       exit(-1);
     }
@@ -542,7 +542,7 @@ void __fastcall SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY
 
     pBubble->nPosY = nPosY;
 
-    pBubble->nDC6Index = 2;
+    pBubble->nWhichRain = 2;
     pBubble->nFrameNumber = 0;
     pBubble->_pad1 = 2;
 }
@@ -994,7 +994,7 @@ void __fastcall DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
           D2gfx::D2GFX::AdjustPerspectivePosition(pEntry->nPosX, pEntry->nPosY, 0, &nScreenX, &nScreenY);
           nScreenX += nXOffset;
           if (nScreenX >= nMinX && nScreenX < nMaxX && nScreenY >= 0 && nScreenY < nMaxY) {
-            sGfxData.pDC6 = pDC6Table[pEntry->nDC6Index];
+            sGfxData.pDC6 = pDC6Table[pEntry->nWhichRain];
             sGfxData.nFrameNumber = pEntry->nFrameNumber;
             if (D2gfx::D2GFX::DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr)) {
               continue;
@@ -1006,7 +1006,7 @@ void __fastcall DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
         int nScreenX = pEntry->nPosX + nXOffset;
         int nScreenY = pEntry->nPosY;
         if (nScreenX >= nMinX && nScreenX < nMaxX && nScreenY >= 0 && nScreenY < nMaxY) {
-          sGfxData.pDC6 = pDC6Table[pEntry->nDC6Index];
+          sGfxData.pDC6 = pDC6Table[pEntry->nWhichRain];
           sGfxData.nFrameNumber = pEntry->nFrameNumber;
           D2gfx::D2GFX::DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
         }

@@ -59,7 +59,7 @@ TEST_CASE("player3: a waypoint request is checked for the hostile delay, the way
     UnitScope tScope;
     UNIT * pWp = Waypoint(tPlayer.pUnit, 3, 3);
     REQUIRE(pWp != nullptr);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit);
     REQUIRE(pData != nullptr);
     // Turned hostile less than 10 s ago: refused with BAD_TARGET.
     const DWORD nSavedDelay = pData->dwHostileDelayTick;

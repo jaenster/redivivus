@@ -233,7 +233,7 @@ TEST_CASE("skills4: Unsummon picks an owned pet whose pet type allows it") {
     d2game_units::UnitScope tScope;
     UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
-    if (!D2Common::Units::GetPlayerData(pUnit)->pPets) {
+    if (!D2Common::Units::UnitGetPlayerInfo(pUnit)->pPets) {
         Pets::AllocPets(pGame, pUnit);
     }
     // PetType.txt rows with and without the unsummon bit (flag byte 0, bit 3).

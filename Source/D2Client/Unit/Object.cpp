@@ -546,7 +546,7 @@ static void sUpdateAnimation(::UNIT * pUnit) {
 
     const int bCycleAnim = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->CycleAnim[eAnimMode];
     if (!bCycleAnim) {
-      if (pTxtLine->IsDoor) {
+      if (pTxtLine->UnitIsDoor) {
         sAnimateDoorTransition(pUnit);
         return;
       }
@@ -683,7 +683,7 @@ static void __stdcall sHandlePortalOpen(int32_t bTargetable, int32_t nParam2, ::
 
 static void sUpdateModeAndProperties(::UNIT * pUnit, D2ServerMessageHandleStrc * pMessage) {
     D2ObjectsTxt* pObjectsTxt = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine;
-    if (pObjectsTxt->IsDoor) {
+    if (pObjectsTxt->UnitIsDoor) {
       sHandlePortalOpen(pMessage->nSkillId, pMessage->nItemId, pUnit);
     } else {
       int nObjClassId;
@@ -720,7 +720,7 @@ static void sUpdateModeAndProperties(::UNIT * pUnit, D2ServerMessageHandleStrc *
 // Gloaming shrine (nCode=16) server callback: reverses the activating player's character name string as an Easter egg effect
 // 1.14d mac: 00120931
 void __fastcall ShrineGloamingReversePlayerName(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesTxt * pShrinesTxt) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pPlayer);
     if (!pPlayerData) {
       return;
     }

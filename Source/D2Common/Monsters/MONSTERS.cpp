@@ -104,7 +104,7 @@ eMissilesId __stdcall GetMissileForAnimEvent(UNIT * pUnit, int32_t pCurrentFrame
     }
     D2MonStatsTxt* pMonStatsTxt;
     if (pUnit && UnitGetClass(pUnit) >= 0 && UnitGetClass(pUnit) < ITEMS::Items::sgptDataTable->nMonsterStats) {
-      pMonStatsTxt = &ITEMS::Items::sgptDataTable->pTxtMonStats[UnitGetClass(pUnit)];
+      pMonStatsTxt = &ITEMS::Items::sgptDataTable->ptMonsterStats[UnitGetClass(pUnit)];
     } else {
       pMonStatsTxt = nullptr;
     }
@@ -367,7 +367,7 @@ uint32_t __fastcall CanBeInTown(UNIT * pUnit) {
     }
 
     int32_t nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -390,7 +390,7 @@ BOOL __stdcall IsSandLeaper(UNIT * pUnit, int32_t bSkip) {
       nBaseId = -1;
     } else {
       nBaseId = UnitGetClass(pUnit);
-      D2MonStatsTxt* pMonStatsTxt = nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nBaseId : nullptr;
+      D2MonStatsTxt* pMonStatsTxt = nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nBaseId : nullptr;
       if (pMonStatsTxt) {
         nBaseId = (int)pMonStatsTxt->BaseId;
       }
@@ -409,7 +409,7 @@ uint32_t __stdcall IsDemon(UNIT * pUnit) {
     }
 
     int pMonStatsTxt = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt2 = pMonStatsTxt >= 0 && pMonStatsTxt < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + pMonStatsTxt : nullptr;
+    D2MonStatsTxt* pMonStatsTxt2 = pMonStatsTxt >= 0 && pMonStatsTxt < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + pMonStatsTxt : nullptr;
     if (!pMonStatsTxt2) {
       return 0;
     }
@@ -424,7 +424,7 @@ BOOL __stdcall IsMonsterUndead(UNIT * pUnit) {
     }
 
     int pMonStatsTxt = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt2 = pMonStatsTxt >= 0 && pMonStatsTxt < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + pMonStatsTxt : nullptr;
+    D2MonStatsTxt* pMonStatsTxt2 = pMonStatsTxt >= 0 && pMonStatsTxt < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + pMonStatsTxt : nullptr;
     if (!pMonStatsTxt2) {
       return 0;
     }
@@ -442,7 +442,7 @@ uint32_t __stdcall UnitIsMarkedBoss(D2MonStatsTxt * pMonStatsTxt, UNIT * pUnit) 
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       if (!pMonStatsTxt) {
         int nClassId = UnitGetClass(pUnit);
-        pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+        pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
       }
       if (pMonStatsTxt) {
         return pMonStatsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[6];
@@ -493,7 +493,7 @@ int32_t __stdcall SummonOrSpawnMode(UNIT * pUnit, int32_t bUseMonStatsSpawn, int
     } else {
       D2MonStatsTxt* pMonStatsTxt;
       nSumModeOrSpawnMode = UnitGetClass(pUnit);
-      pMonStatsTxt = nSumModeOrSpawnMode >= 0 && nSumModeOrSpawnMode < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nSumModeOrSpawnMode : nullptr;
+      pMonStatsTxt = nSumModeOrSpawnMode >= 0 && nSumModeOrSpawnMode < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nSumModeOrSpawnMode : nullptr;
       if (pMonStatsTxt) {
         nSpawnId = pMonStatsTxt->spawn;
         if (pnSpawnX) {
@@ -567,16 +567,16 @@ int32_t __stdcall GetMonsterBaseId(ROOM * pRoom, int32_t nMonsterId) {
       return nMonsterId;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = nMonsterId >= 0 && nMonsterId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonsterId >= 0 && nMonsterId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonsterId : nullptr;
     int nBaseId = !pMonStatsTxt ? nMonsterId : pMonStatsTxt->BaseId;
-    D2MonStatsTxt* pBaseTxt = nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nBaseId : nullptr;
+    D2MonStatsTxt* pBaseTxt = nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nBaseId : nullptr;
     if (!pBaseTxt) {
       return nMonsterId;
     }
 
     for (int i = 0; i < nValidMonCount; i++) {
       int nLevelMonId = pLevelsTxt->mon[i];
-      D2MonStatsTxt* pLevelMonTxt = nLevelMonId >= 0 && nLevelMonId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nLevelMonId : nullptr;
+      D2MonStatsTxt* pLevelMonTxt = nLevelMonId >= 0 && nLevelMonId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nLevelMonId : nullptr;
       if ((!pLevelMonTxt ? nLevelMonId : pLevelMonTxt->BaseId) == nBaseId) {
         return nLevelMonId;
       }
@@ -586,7 +586,7 @@ int32_t __stdcall GetMonsterBaseId(ROOM * pRoom, int32_t nMonsterId) {
     uint32_t nUpgradeCount;
     DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(nMonsterId, &nUpgradeCount, nullptr);
     for (int i = 0; i < (int)nUpgradeCount; i++) {
-      D2MonStatsTxt* pNextTxt = nNextInClass >= 0 && nNextInClass < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nNextInClass : nullptr;
+      D2MonStatsTxt* pNextTxt = nNextInClass >= 0 && nNextInClass < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nNextInClass : nullptr;
       if (!pNextTxt) {
         return nMonsterId;
       }
@@ -609,7 +609,7 @@ uint32_t __stdcall CheckMonStatFlag0xcBit7(UNIT * pUnit) {
     }
 
     int pMonStatsTxt = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt2 = pMonStatsTxt >= 0 && pMonStatsTxt < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + pMonStatsTxt : nullptr;
+    D2MonStatsTxt* pMonStatsTxt2 = pMonStatsTxt >= 0 && pMonStatsTxt < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + pMonStatsTxt : nullptr;
     if (!pMonStatsTxt2) {
       return 0;
     }
@@ -732,7 +732,7 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
     int32_t nBaseId = -1;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       int32_t nClassId = UnitGetClass(pUnit);
-      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
       if (!pMonStatsTxt) {
         nBaseId = nClassId;
       } else {

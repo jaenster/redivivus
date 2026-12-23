@@ -71,7 +71,7 @@ BOOL __fastcall UniDrawShadowTile(D2TileLibraryEntryStrc * pTile, int nPosX, int
         nClipLeft = 0x120;
     }
 
-    for (int i = 0; i < pTile->nSubTiles; i++) {
+    for (int i = 0; i < pTile->nCompCount; i++) {
         D2GroundSubTileStrc * pSubTile = &pTile->ptCompArray[i];
         int nX = nPosX + pSubTile->nOffsetX;
         int nY = nPosY + pSubTile->nOffsetY;
@@ -107,7 +107,7 @@ BOOL __fastcall UniDrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, 
     }
 
     const DWORD * pColumnLight = (const DWORD *)pLight;
-    for (int i = 0; i < pTile->nSubTiles; i++) {
+    for (int i = 0; i < pTile->nCompCount; i++) {
         D2GroundSubTileStrc * pSubTile = &pTile->ptCompArray[i];
         int nX = nPosX + pSubTile->nOffsetX;
         int nY = nPosY + pSubTile->nOffsetY;
@@ -143,7 +143,7 @@ BOOL __fastcall UniDrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int n
     }
 
     const DWORD * pColumnLight = (const DWORD *)pLight;
-    for (int i = 0; i < pTile->nSubTiles; i++) {
+    for (int i = 0; i < pTile->nCompCount; i++) {
         D2GroundSubTileStrc * pSubTile = &pTile->ptCompArray[i];
         int nX = nPosX + pSubTile->nOffsetX;
         int nY = nPosY + pSubTile->nOffsetY;

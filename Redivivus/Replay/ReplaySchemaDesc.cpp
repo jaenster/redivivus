@@ -37,6 +37,7 @@ const struct {
     const char * szOld;
     const char * szNew;
 } kRenamedFields[] = {
+    {"D2QuestDataStrc", "nQuestIdReal", "eFilter"},
     {"D2UnitNodeStrc", "pUnit", "hUnit"},
     {"D2DrlgTileDataStrc", "nTileType", "eTileType"},
     {"D2UnitDataPlayerStrc", "pTradeCopyInventory", "hTrade"},

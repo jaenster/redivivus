@@ -35,7 +35,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     if (!bDenJustCompleted && pQ1Data->bIsNotIntroduction != '\0') {
       D2UnitDataPlayerStrc* pPlayerData;
       pGame = pQuestArgs->pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
       pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
       /* GetQuestState(player, Q1 DenOfEvil, QUESTSTATE_Completed=0): is Q1 fully done
                          for self player? */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_Completed);
@@ -89,7 +89,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
                          same game ?) */ nQ1RecordState = GetQuestRecordState(pQuestData->pGame, QUEST_DenOfEvil, 0xd);
         /* If yes ? */ if (!nQ1RecordState) {
           pGame = pQuestData->pGame;
-          pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+          pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
           pPlayerBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
           /* GetQuestState(player, Q1 DenOfEvil, QUESTSTATE_Completed=0): Q1 fully done
                          for self player? */ bQuestState = D2Common::QuestRecord::GetQuestState(pPlayerBitBuffer, QUEST_DenOfEvil, QUESTSTATE_Completed);
@@ -123,7 +123,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
-    pQuestData->nQuestIdReal = QUEST_UnknownDuplicate2;
+    pQuestData->eFilter = QUEST_UnknownDuplicate2;
     pQuestData->pStatusFilter = StatusFilter;
     pQuestData->pActiveFilter = ActiveFilter;
 }

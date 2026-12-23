@@ -25,7 +25,7 @@ struct MonsterRow {
 
 // The monstats slot of the first monster with the skill (MonsterWithSkill picks the same row).
 int SkillSlot(int nMonster, int nSkill) {
-    const D2MonStatsTxt * pTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonster];
+    const D2MonStatsTxt * pTxt = &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonster];
     for (int k = 0; k < 8; k++) {
         if (pTxt->aSkill[k] == nSkill) {
             return k;
@@ -51,7 +51,7 @@ void MonsterModeSweep(int nDistance) {
             continue;
         }
         const int nSlot = SkillSlot(nMonster, nSkill);
-        const int nMode = (uint8_t)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonster].aSkMode[nSlot];
+        const int nMode = (uint8_t)D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonster].aSkMode[nSlot];
         if (nMode <= 1 || nMode >= 0x10) {
             continue;  // a skill used in Neutral or no mode at all: not a cast animation
         }

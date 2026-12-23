@@ -242,9 +242,9 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * errInfo) {
       }
 
       D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, (char*)errInfo->parm, _countof(awszCharName));
-      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147f), _countof(awszTitle));
-      D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(errInfo->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), _countof(awszBody));
-      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString(0x1451), _countof(awszFooter));
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::StrGetStringByIndex(0x147f), _countof(awszTitle));
+      D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::StrGetStringByIndex(errInfo->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), _countof(awszBody));
+      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1451), _countof(awszFooter));
       MainMenus::UIMenuCrashingCantTestIt(awszTitle, awszBody, awszCharName, awszFooter, MainMenus::UIMenuMainMenu);
       return 0;
       case OOG_ERROR_11:
@@ -366,7 +366,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * errInfo) {
       break;
       case OOG_ERROR_CUSTOM_MESSAGE:
         D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszBody, (char*)errInfo->parm, 0x200);
-      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147c), _countof(awszTitle));
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::StrGetStringByIndex(0x147c), _countof(awszTitle));
       MainMenus::UIMenuCreatePopupWithContent(awszTitle, awszBody, MainMenus::UIMenuMainMenuAgain);
       return 0;
       default:
@@ -376,12 +376,12 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * errInfo) {
       nPopupType = 2;
     }
 
-    D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(nBodyStrId), _countof(awszBody));
+    D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::StrGetStringByIndex(nBodyStrId), _countof(awszBody));
     if (nFooterStrId != -1) {
-      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nFooterStrId), _countof(awszFooter));
+      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)nFooterStrId), _countof(awszFooter));
     }
     if (nTitleStrId != -1) {
-      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nTitleStrId), _countof(awszTitle));
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)nTitleStrId), _countof(awszTitle));
     }
     if (!nPopupType) {
       MainMenus::ShowPopupWithCancel(awszBody, pfnOnClose);
@@ -518,7 +518,7 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     BOOL bSocketConnected;
     bSocketConnected = gpBNetCallbacks->pfnIsSocketConnected();
     if (!bSocketConnected) {
-      pwszPopupText = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      pwszPopupText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
       MainMenus::ShowPopupWithCancel(pwszPopupText, MainMenus::UIMenuMainMenu);
       return 0;
     }

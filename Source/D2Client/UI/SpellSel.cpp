@@ -493,8 +493,8 @@ void __fastcall DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId, int32_t 
           case 4:
           {
             pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
-            pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
-            pAltWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+            pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
+            pAltWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
             if (pEquippedWeapon == pPlayerUnit_lcl) {
               pPlayerUnit_lcl = pAltWeapon;
             }
@@ -919,19 +919,19 @@ void __fastcall DrawSkillRequirementTooltip(short * pwSkillId, int32_t bMouseOve
       return;
     }
 
-    uint16_t* pWszSep = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    uint16_t* pWszSep = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     for (nMouseX = 0; nMouseX < (int)_countof(wszTooltip); nMouseX++) {
       wszTooltip[nMouseX] = L'\0';
     }
 
     uint16_t wStatName2Idx = SkillDesc::GetStatNameString((int)*pSkillId, 0);
     uint16_t wStatName1Idx = SkillDesc::GetStatNameString((int)*pSkillId, 1);
-    uint16_t* pWszStr = D2Lang::StrTable::strtable::GetLocaleString(wStatName1Idx);
+    uint16_t* pWszStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wStatName1Idx);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pWszStr);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszSep);
-    pWszStr = D2Lang::StrTable::strtable::GetLocaleString(0x105c);
+    pWszStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x105c);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszStr);
-    pWszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
+    pWszStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszStr);
     wszNumBuf[0] = L'\0';
     wszNumBuf[1] = 0;
@@ -947,7 +947,7 @@ void __fastcall DrawSkillRequirementTooltip(short * pwSkillId, int32_t bMouseOve
     D2Lang::toUnicode(wszNumBuf, szNumBuf, _countof(wszNumBuf) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszNumBuf);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszSep);
-    pWszStr = D2Lang::StrTable::strtable::GetLocaleString(wStatName2Idx);
+    pWszStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wStatName2Idx);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszStr);
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, nScreenX, nBoxBottomY - 0x32, bMouseOverIn, 1);
 }
@@ -1314,72 +1314,72 @@ void __stdcall DrawSkilltreeBackground(DC6 * pDC6, int32_t nSkillTreeTab) {
 }
 
 void __stdcall DrawSkillsWindowII() {
-    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1083), 0x19);
-    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1084), 0x25);
-    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1085), 0x31);
+    DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1083), 0x19);
+    DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1084), 0x25);
+    DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1085), 0x31);
     if (gbPlayerType == CLASS_AMAZON) {
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1088), 0x96);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1089), 0xa2);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0xae);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108a), 0x102);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108b), 0x10e);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x11a);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108c), 0x167);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108d), 0x173);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17f);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1088), 0x96);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1089), 0xa2);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1086), 0xae);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x108a), 0x102);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x108b), 0x10e);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1086), 0x11a);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x108c), 0x167);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x108d), 0x173);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1086), 0x17f);
       return;
     }
     if (gbPlayerType == CLASS_PALADIN) {
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108e), 0x9c);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108f), 0xa8);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1090), 0x108);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108f), 0x114);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1091), 0x172);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17e);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x108e), 0x9c);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x108f), 0xa8);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1090), 0x108);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x108f), 0x114);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1091), 0x172);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1086), 0x17e);
       return;
     }
     if (gbPlayerType == CLASS_NECROMANCER) {
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1092), 0x9c);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0xa8);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1093), 0x102);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1094), 0x10e);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x11a);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1095), 0x178);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1092), 0x9c);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1087), 0xa8);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1093), 0x102);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1094), 0x10e);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1087), 0x11a);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1095), 0x178);
       return;
     }
     if (gbPlayerType == CLASS_BARBARIAN) {
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1096), 0xa2);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1097), 0x108);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1098), 0x114);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1097), 0x172);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17e);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1096), 0xa2);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1097), 0x108);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1098), 0x114);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1097), 0x172);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1086), 0x17e);
       return;
     }
     if (gbPlayerType == CLASS_SORCERESS) {
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1099), 0x9c);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0xa8);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x109a), 0x108);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x114);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x109b), 0x172);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x17e);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1099), 0x9c);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1087), 0xa8);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x109a), 0x108);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1087), 0x114);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x109b), 0x172);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1087), 0x17e);
       return;
     }
     if (gbPlayerType == CLASS_ASSASSIN) {
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f4), 0x96);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f5), 0xa2);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f2), 0x108);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f3), 0x114);
-      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f1), 0x172);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x57f4), 0x96);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x57f5), 0xa2);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x57f2), 0x108);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x57f3), 0x114);
+      DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x57f1), 0x172);
       return;
     }
     if (gbPlayerType != CLASS_DRUID) {
       return;
     }
 
-    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f0), 0xa2);
-    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ee), 0x108);
-    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ef), 0x114);
-    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ed), 0x172);
+    DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x57f0), 0xa2);
+    DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x57ee), 0x108);
+    DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x57ef), 0x114);
+    DrawTabHeader(D2Lang::StrTable::strtable::StrGetStringByIndex(0x57ed), 0x172);
 }
 
 // 1.14d mac: 000e9eed
@@ -1448,13 +1448,13 @@ draw:
 
     Engine::Gfx::DrawSolidRectExBySize(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 5, 0x5a, 0x14, (uint32_t)gnSpellSelTabHighlightColor, DRAW_DARKERSOLID);
     if (bBottomTabHovered) {
-      ui::DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1082), 0);
+      ui::DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1082), 0);
     }
     if (bMiddleTabHovered) {
-      ui::DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1081), 0);
+      ui::DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1081), 0);
     }
     if (bTopTabHovered) {
-      ui::DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1080), 0);
+      ui::DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1080), 0);
     }
 }
 
@@ -1529,7 +1529,7 @@ void __stdcall SkilltreeDrawSkillTree() {
         return;
       }
 
-      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x86, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x86, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
     } else if (gnSkillTreeHighlightIndex == 2) {
       nTooltipY = Inv::gnPanelOffsetY - 0x3f + Inv::ScreenSizeY;
       nScreenX = ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xdc;
@@ -1539,7 +1539,7 @@ void __stdcall SkilltreeDrawSkillTree() {
         return;
       }
 
-      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xcd, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xcd, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
     } else {
       if (gnSkillTreeHighlightIndex != 3) {
         return;
@@ -1550,7 +1550,7 @@ void __stdcall SkilltreeDrawSkillTree() {
         return;
       }
 
-      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x122, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x122, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
     }
 
 }

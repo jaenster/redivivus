@@ -764,7 +764,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdChatStartStrc {
     /* 0x08 */ uint8_t nMessageColor;
     /* 0x09 */ uint8_t nColor;
     /* 0x0A */ char szName[16];
-    /* 0x1A */ char szMessage[256];
+    /* 0x1A */ char bCustomText[256];
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SCmdChatStartStrc

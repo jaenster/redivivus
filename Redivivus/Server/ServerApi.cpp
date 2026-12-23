@@ -958,7 +958,7 @@ RD_SERVER_API rd_result RD_CALL rd_player_message(rd_server * pServer, const cha
         tPacket.nMessageType = 4;
         tPacket.nMessageColor = 4;  // gold
     }
-    CopyField(tPacket.szMessage, sizeof(tPacket.szMessage), szText);
+    CopyField(tPacket.bCustomText, sizeof(tPacket.bCustomText), szText);
     D2Game::GAME::SCmd::SendChatStart(pClient, &tPacket);
     GS::Unlock(pGame);
     return RD_OK;

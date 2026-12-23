@@ -516,7 +516,7 @@ FrameScope::~FrameScope() {
 
 D2MonStatsTxt * MonStatsRow(int32_t nClass) {
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
-    return pTables && nClass >= 0 && nClass < pTables->nMonsterStats ? pTables->pTxtMonStats + nClass : nullptr;
+    return pTables && nClass >= 0 && nClass < pTables->nMonsterStats ? pTables->ptMonsterStats + nClass : nullptr;
 }
 
 D2MonStats2Txt * MonStats2Row(int32_t nClass) {
@@ -624,7 +624,7 @@ bool PickUpDuringTrade(::SGAMEDATA * pGame, UNIT * pPlayer, UNIT * pItem) {
     UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     const BOOL bInteracting = D2Game::UNIT::SUnit::GetInteractInfo(pPlayer, &eType, &nGuid);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pPlayer);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(pPlayer);
     const int32_t bCutscene = pData ? pData->bBusy : 0;
     D2Game::UNIT::SUnit::ClearInteractInfo(pPlayer);
     if (pData) {

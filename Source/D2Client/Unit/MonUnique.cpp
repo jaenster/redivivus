@@ -190,7 +190,7 @@ void __fastcall DefineSuperMonster(::UNIT * pUnit, int32_t eModifier, int32_t bA
       if (!wNameId) {
         wNameId = 0x1506;
       }
-      D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(wNameId));
+      D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(wNameId));
       return;
     }
 
@@ -204,59 +204,59 @@ void __fastcall DefineSuperMonster(::UNIT * pUnit, int32_t eModifier, int32_t bA
       }
 
       D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
-      UI::Inv::FormatWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x2b40), D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gaChampionModifierTitles[nChampTitleIdx * 2 + 1]), D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), nullptr);
+      UI::Inv::FormatWideString(wszName, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b40), D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)gaChampionModifierTitles[nChampTitleIdx * 2 + 1]), D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStatsTxt->NameStr), nullptr);
       D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, wszName);
       return;
     }
 
     D2Common::Seed::InitSeedParam666(pSeed, nNameSeed);
     if (eModifier == 0xc) {
-      D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xc27));
+      D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0xc27));
       return;
     }
 
     switch (nClassId) {
       case 0x9c:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xbcd));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0xbcd));
         return;
       case 0xd3:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xbee));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0xbee));
         return;
       case 0xf2:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xbf6));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0xbf6));
         return;
       case 0x100:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0x3f6));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0x3f6));
         return;
       case 0xf3:
       case 0x14d:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xbf4));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0xbf4));
         return;
       case 0x220:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xbf5));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0xbf5));
         return;
       case 0x2c3:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0x2b92));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b92));
         return;
       case 0x2c4:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xbee));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0xbee));
         return;
       case 0x2c0:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xbf6));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0xbf6));
         return;
       case 0x2c2:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0x3f6));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0x3f6));
         return;
       case 0x2c1:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xbf4));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0xbf4));
         return;
       case 0x2c5:
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xbf5));
+        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(0xbf5));
         return;
       default:
-        UI::Inv::FormatWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x6b9), D2Common::DATATBLS::MonsterTbls::GetRandomUniquePrefix2(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueSuffix(pUnit), nullptr);
+        UI::Inv::FormatWideString(wszName, D2Lang::StrTable::strtable::StrGetStringByIndex(0x6b9), D2Common::DATATBLS::MonsterTbls::GetRandomUniquePrefix2(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueSuffix(pUnit), nullptr);
         if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 50) {
-          UI::Inv::FormatWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x6ba), D2Common::DATATBLS::MonsterTbls::GetRandomUniquePrefix2(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueSuffix(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueAppelation(pUnit), nullptr);
+          UI::Inv::FormatWideString(wszName, D2Lang::StrTable::strtable::StrGetStringByIndex(0x6ba), D2Common::DATATBLS::MonsterTbls::GetRandomUniquePrefix2(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueSuffix(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueAppelation(pUnit), nullptr);
         }
         D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, wszName);
         return;
@@ -985,7 +985,7 @@ void __fastcall SpawnSuicideExplosion(::UNIT * pUnit, int32_t nUMod, uint32_t nU
     if (!pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = 0;
     } else {
-      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+      pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId;
     }
 
     uint8_t nDifficulty;
@@ -1411,11 +1411,11 @@ void __fastcall BuildUniqueName(::UNIT * pUnit, uint16_t * wszText, int32_t nPre
 
     if (IsMonsterMinion(pUnit)) {
       if (nSuffixId) {
-        D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xc95));
+        D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(nSuffixId));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xc95));
       } else {
-        D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xc95));
+        D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xc95));
       }
       return;
     }
@@ -1426,9 +1426,9 @@ void __fastcall BuildUniqueName(::UNIT * pUnit, uint16_t * wszText, int32_t nPre
     int nTotalWideLen = 0;
     if (nSuffixId) {
       nWordCount = 1;
-      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
-      nTotalWideLen = D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
-      nTotalPixelWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
+      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(nSuffixId));
+      nTotalWideLen = D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(nSuffixId));
+      nTotalPixelWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::StrGetStringByIndex(nSuffixId));
     }
 
     switch (UnitGetClass(pUnit)) {
@@ -1454,7 +1454,7 @@ void __fastcall BuildUniqueName(::UNIT * pUnit, uint16_t * wszText, int32_t nPre
       }
 
       if (nTotalWideLen < nPrefixId - 1) {
-        uint16_t* wszModName = D2Lang::StrTable::strtable::GetLocaleString(gwMonsterSoundTableSize[nModId]);
+        uint16_t* wszModName = D2Lang::StrTable::strtable::StrGetStringByIndex(gwMonsterSoundTableSize[nModId]);
         if (D2Lang::Unicode::UNISYS::strlen(wszModName) + nTotalWideLen < nPrefixId - 1) {
           nTotalWideLen += D2Lang::Unicode::UNISYS::strlen(wszModName);
           nTotalPixelWidth += D2Win::Src::D2WinFont::DrawText0(wszModName);

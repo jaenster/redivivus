@@ -124,7 +124,7 @@ UNIT * ToCursor(TestPlayer & tPlayer, const char * szCode) {
 }
 
 UNIT * Worn(UNIT * pMerc, EINVBODYLOC eLoc) {
-    return pMerc->pInventory ? Inv::GetItemByGridOffset(pMerc->pInventory, eLoc) : nullptr;
+    return pMerc->pInventory ? Inv::INVENTORYGetBodyItemByLocation(pMerc->pInventory, eLoc) : nullptr;
 }
 
 // 0x61 with the cursor item: [op][body loc u16 = 0].

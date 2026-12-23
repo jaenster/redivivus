@@ -32,7 +32,7 @@ __attribute__((noinline)) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int3
 // MonStatsGetLine as the game inlines it at its call sites.
 static inline D2MonStatsTxt * TXT_MonStats_GetLineInline(int32_t nMonStatsId) {
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats) {
-      return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
+      return ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId;
     }
 
     return nullptr;
@@ -41,7 +41,7 @@ static inline D2MonStatsTxt * TXT_MonStats_GetLineInline(int32_t nMonStatsId) {
 __attribute__((noinline)) inline D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats) {
       int nMonStats2Id;
-      nMonStats2Id = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+      nMonStats2Id = (int)ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId].MonStatsEx;
       if (nMonStats2Id >= 0 && nMonStats2Id < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
         return ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id;
       }
@@ -78,7 +78,7 @@ __attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(UNIT * pUn
     }
 
     int nClassId = pUnit->nClassId;
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     return !pMonStatsTxt ? nClassId : (int)pMonStatsTxt->BaseId;
 }
 
@@ -86,7 +86,7 @@ __attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(UNIT * pUn
 __attribute__((noinline)) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset) {
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats) {
-      int nMonStats2Id = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
+      int nMonStats2Id = (int)ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatsId].MonStatsEx;
       pMonStatsExTxt = nMonStats2Id >= 0 && nMonStats2Id < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id : nullptr;
     }
     if (!pMonStatsExTxt) {
@@ -121,7 +121,7 @@ static inline int32_t ValidateClassIdInline(int32_t nClassId) {
 inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint32_t nStatBitIndex) {
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
     if (nMonsterClassId >= 0 && nMonsterClassId < ITEMS::Items::sgptDataTable->nMonsterStats) {
-      int nMonStatsExIndex = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterClassId].MonStatsEx;
+      int nMonStatsExIndex = (int)ITEMS::Items::sgptDataTable->ptMonsterStats[nMonsterClassId].MonStatsEx;
       pMonStatsExTxt = nMonStatsExIndex >= 0 && nMonStatsExIndex < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExIndex : nullptr;
     }
     if (!pMonStatsExTxt) {

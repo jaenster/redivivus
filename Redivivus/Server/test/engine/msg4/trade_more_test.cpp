@@ -29,7 +29,7 @@ namespace Trade = D2Game::PLAYER::PlayerTrade;
 namespace SUnit = D2Game::UNIT::SUnit;
 
 D2UnitDataPlayerStrc * Data(UNIT * p) {
-    return D2Common::Units::GetPlayerData(p);
+    return D2Common::Units::UnitGetPlayerInfo(p);
 }
 
 // The 0x5A event message in the stream: [5a][type][color][arg u32][arg types][name1 16][name2 16].

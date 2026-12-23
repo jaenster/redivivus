@@ -90,7 +90,7 @@ inline D2MonStatsTxt * MonStats(int nClass) {
     if (nClass < 0 || nClass >= pTables->nMonsterStats) {
         return nullptr;
     }
-    return pTables->pTxtMonStats + nClass;
+    return pTables->ptMonsterStats + nClass;
 }
 
 inline int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {

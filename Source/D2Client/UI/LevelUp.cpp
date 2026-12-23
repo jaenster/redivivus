@@ -380,7 +380,7 @@ void __stdcall DrawLevelUpButtonLeft() {
       BOOL bEscMenuOpen;
       bEscMenuOpen = GetUIFlag(UI_ESCMENU);
       if (!bEscMenuOpen) {
-        D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0xf92), ScreenSizeX / 2 - 0xb3, Inv::ScreenSizeY - 0x32, bEscMenuOpen, true);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf92), ScreenSizeX / 2 - 0xb3, Inv::ScreenSizeY - 0x32, bEscMenuOpen, true);
       }
     }
 
@@ -408,9 +408,9 @@ void __stdcall DrawNewStatPointsII() {
     sGfxData.pDC6 = gpUIStatLevelUpButtonImages;
     sGfxData.nFrameNumber = 0;
     int nButtonWidth = D2CMP::SRC::CelCmp::GetDC6Width(D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData));
-    int nTextWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0xf92));
+    int nTextWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf92));
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
-      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf92), nButtonWidth / 2 - nTextWidth / 2 + nButtonX + 1, Inv::ScreenSizeY - 0x8e, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf92), nButtonWidth / 2 - nTextWidth / 2 + nButtonX + 1, Inv::ScreenSizeY - 0x8e, 0, 0);
       D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX, Inv::ScreenSizeY - 0x69, -1, DRAW_SOLID, nullptr);
     }
 
@@ -431,14 +431,14 @@ void __stdcall DrawNewStatPointsII() {
       }
     }
     D2CMP::SRC::CelCmp::GetDC6Width(D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData));
-    D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0xf92));
+    D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf92));
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
       D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX + 3, Inv::ScreenSizeY - 0x6d, -1, DRAW_SOLID, nullptr);
       return;
     }
 
     if (GetNewStatPointsCount() && !GetUIFlag(UI_ESCMENU)) {
-      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0xf92), ScreenSizeX / 2 - 0xb3, Inv::ScreenSizeY - 0x32, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf92), ScreenSizeX / 2 - 0xb3, Inv::ScreenSizeY - 0x32, 0, 1);
     }
     D2gfx::D2GFX::DrawImage(&sGfxData, ScreenSizeX / 2 - 0xc2, Inv::ScreenSizeY - 8, -1, DRAW_SOLID, nullptr);
 }
@@ -481,7 +481,7 @@ void __stdcall DrawLevelUpButtonRight() {
       BOOL bEscMenuOpen;
       bEscMenuOpen = GetUIFlag(UI_ESCMENU);
       if (!bEscMenuOpen) {
-        D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0xf93), ScreenSizeX / 2 + 0xb2, Inv::ScreenSizeY - 0x32, bEscMenuOpen, true);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf93), ScreenSizeX / 2 + 0xb2, Inv::ScreenSizeY - 0x32, bEscMenuOpen, true);
       }
     }
 
@@ -509,9 +509,9 @@ void __stdcall DrawUINewStatPoints() {
     sGfxData.pDC6 = gpUIStatLevelUpButtonImages;
     sGfxData.nFrameNumber = 0;
     int nButtonWidth = D2CMP::SRC::CelCmp::GetDC6Width(D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData));
-    int nTextWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0xf93));
+    int nTextWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf93));
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
-      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf93), nButtonWidth / 2 - nTextWidth / 2 + nButtonX + 1, Inv::ScreenSizeY - 0x8e, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf93), nButtonWidth / 2 - nTextWidth / 2 + nButtonX + 1, Inv::ScreenSizeY - 0x8e, 0, 0);
       D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX, Inv::ScreenSizeY - 0x69, -1, DRAW_SOLID, nullptr);
     }
 
@@ -532,14 +532,14 @@ void __stdcall DrawUINewStatPoints() {
       }
     }
     D2CMP::SRC::CelCmp::GetDC6Width(D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData));
-    D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0xf93));
+    D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf93));
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
       D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX + 3, Inv::ScreenSizeY - 0x6d, -1, DRAW_SOLID, nullptr);
       return;
     }
 
     if (GetNewSkillPointsCount() && !GetUIFlag(UI_ESCMENU)) {
-      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0xf93), ScreenSizeX / 2 + 0xb2, Inv::ScreenSizeY - 0x32, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf93), ScreenSizeX / 2 + 0xb2, Inv::ScreenSizeY - 0x32, 0, 1);
     }
     D2gfx::D2GFX::DrawImage(&sGfxData, ScreenSizeX / 2 + 0xa3, Inv::ScreenSizeY - 8, -1, DRAW_SOLID, nullptr);
 }

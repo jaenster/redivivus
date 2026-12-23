@@ -549,7 +549,7 @@ int32_t __fastcall BuildShadowTileVertices(D2TileLibraryEntryStrc * pTileLibrary
     }
 
     nTilePosY += 32;
-    for (int i = 0; i < pTileLibraryEntryStrc->nSubTiles; ++i) {
+    for (int i = 0; i < pTileLibraryEntryStrc->nCompCount; ++i) {
       const int nLeft = pTileLibraryEntryStrc->ptCompArray[i].nOffsetX + nTilePosX;
       const int nBottom = pTileLibraryEntryStrc->ptCompArray[i].nOffsetY + nTilePosY;
       if (nLeft >= tClip.left && nLeft < tClip.right && nBottom >= tClip.top && nBottom < tClip.bottom) {
@@ -589,7 +589,7 @@ int __fastcall DrawShadowTileWithPerspective(D2TileLibraryEntryStrc * pTileEntry
     CalcViewportRect(nScreenSplitIndex, &tViewport, &nPanelXOffset, 1);
     nTilePosX <<= 13;
     nTilePosY <<= 13;
-    for (int nSubtileIndex = 0; nSubtileIndex < pTileEntry->nSubTiles; ++nSubtileIndex) {
+    for (int nSubtileIndex = 0; nSubtileIndex < pTileEntry->nCompCount; ++nSubtileIndex) {
       const int nSubtileCol = pTileEntry->ptCompArray[nSubtileIndex].nOffsetX >> 5;
       const int nSubtileRow = (pTileEntry->ptCompArray[nSubtileIndex].nOffsetY + 0x60) >> 5;
       const int nCornerX = ((nSubtileCol + 2 * nSubtileRow) << 16) - 0x38000;
@@ -692,7 +692,7 @@ static BOOL __stdcall BuildWallTileVerticesNoPerspective(D2TileLibraryEntryStrc 
     // The original walks pSubTiles by a byte offset with its own stack slot, zeroed only once the loop is
     // known to run. Indexing pSubTiles[i] lets VC8 keep i * sizeof in a register across the back edge.
     int i = 0;
-    if (pTile->nSubTiles > 0) {
+    if (pTile->nCompCount > 0) {
       int nSubTileOffset = 0;
       do {
         const int nOffsetX = ((D2GroundSubTileStrc*)((char*)pTile->ptCompArray + nSubTileOffset))->nOffsetX;
@@ -722,7 +722,7 @@ static BOOL __stdcall BuildWallTileVerticesNoPerspective(D2TileLibraryEntryStrc 
         }
         nSubTileOffset += sizeof(D2GroundSubTileStrc);
         ++i;
-      } while (i < pTile->nSubTiles);
+      } while (i < pTile->nCompCount);
     }
 
     return bRendered;
@@ -743,7 +743,7 @@ static BOOL __stdcall DrawWallTileWithPerspective(D2TileLibraryEntryStrc * pTile
         exit(-1);
     }
 
-    for (int i = 0; i < pTile->nSubTiles; ++i) {
+    for (int i = 0; i < pTile->nCompCount; ++i) {
         int nCol = pTile->ptCompArray[i].nOffsetX >> 5;
         int nHeight = pTile->ptCompArray[i].nOffsetY;
         if (nCol < 0 || nCol > 4) {

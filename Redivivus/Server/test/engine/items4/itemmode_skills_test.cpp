@@ -14,7 +14,7 @@ namespace IMode = D2Game::ITEMS::ItemMode;
 
 // Takes the item off its body location and frees it.
 void Strip(UNIT * pUnit, EINVBODYLOC eLoc) {
-    UNIT * pItem = Inv::GetItemByGridOffset(pUnit->pInventory, eLoc);
+    UNIT * pItem = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, eLoc);
     if (!pItem) {
         return;
     }
@@ -42,8 +42,8 @@ TEST_CASE("items4: throwing potions in both hands select Throw and Left Hand Thr
     // The barbarian starts with a hand axe and a buckler (charstats.txt item1/item2).
     Strip(pUnit, INVBODYLOC_RARM);
     Strip(pUnit, INVBODYLOC_LARM);
-    REQUIRE(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM) == nullptr);
-    REQUIRE(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_LARM) == nullptr);
+    REQUIRE(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM) == nullptr);
+    REQUIRE(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_LARM) == nullptr);
     REQUIRE(SkillIdOf(D2Common::Units::GetLeftSkill(pUnit)) == SKILL_Attack);
     // weapons.txt ops (Oil Potion): type tpot. With Attack selected, sCanUseSkillWithWeapon answers 0
     // (skills.txt Attack has no thrown itypea1), so the left skill is re-initialised to Throw.

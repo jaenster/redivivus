@@ -52,7 +52,7 @@ std::vector<uint8_t> BaseImage(uint8_t nClass, const char * szName) {
 // Takes the starting weapon and shield off the body, so the hands hold only what the case puts there.
 void EmptyHands(TestPlayer & tPlayer) {
     for (int nLoc : {INVBODYLOC_RARM, INVBODYLOC_LARM}) {
-        UNIT * pItem = It::Inv::GetItemByGridOffset(tPlayer.pUnit->pInventory, nLoc);
+        UNIT * pItem = It::Inv::INVENTORYGetBodyItemByLocation(tPlayer.pUnit->pInventory, nLoc);
         if (pItem) {
             It::Inv::RemoveItem(tPlayer.pUnit->pInventory, pItem);
             It::SUnit::FreeServerUnit(tPlayer.pGame, pItem);
@@ -114,8 +114,8 @@ TEST_CASE("player3: a save writes the bow hand before the quiver hand, the curso
     TestPlayer tLoaded(aSave.data(), (uint32_t)aSave.size(), 0, "P3SaveBow");
     INFO("join result " << tLoaded.nJoinResult);
     REQUIRE(tLoaded.Ok());
-    UNIT * pBow = It::Inv::GetItemByGridOffset(tLoaded.pUnit->pInventory, INVBODYLOC_LARM);
-    UNIT * pQuiver = It::Inv::GetItemByGridOffset(tLoaded.pUnit->pInventory, INVBODYLOC_RARM);
+    UNIT * pBow = It::Inv::INVENTORYGetBodyItemByLocation(tLoaded.pUnit->pInventory, INVBODYLOC_LARM);
+    UNIT * pQuiver = It::Inv::INVENTORYGetBodyItemByLocation(tLoaded.pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pBow != nullptr);
     REQUIRE(pQuiver != nullptr);
     CHECK(pBow->nClassId == It::ClassIdOf("sbw"));

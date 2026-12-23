@@ -88,7 +88,7 @@ std::vector<UNIT *> NewMissiles(const std::set<std::pair<int, uint32_t>> & tBefo
 UNIT * SpawnKind(const Shooter & t, bool bUndead, bool bDemon, int nDx) {
     const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int i = 0; i < nRows && i < 400; i++) {
-        D2MonStatsTxt * p = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + i;
+        D2MonStatsTxt * p = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + i;
         const uint8_t b0 = p->aFlagBytes[0];
         const uint8_t b1 = p->aFlagBytes[1];
         if ((b0 & 0xd0) || (b1 & 0x01) || !(b1 & 0x80)) {
@@ -109,7 +109,7 @@ UNIT * SpawnKind(const Shooter & t, bool bUndead, bool bDemon, int nDx) {
 UNIT * SpawnSize(const Shooter & t, bool bSmall, bool bLarge, int nDx) {
     const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int i = 0; i < nRows && i < 400; i++) {
-        D2MonStatsTxt * p = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + i;
+        D2MonStatsTxt * p = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + i;
         if ((p->aFlagBytes[0] & 0xd0) || (p->aFlagBytes[1] & 0x01) || !(p->aFlagBytes[1] & 0x80)) {
             continue;
         }

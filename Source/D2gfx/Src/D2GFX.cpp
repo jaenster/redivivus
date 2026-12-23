@@ -2561,7 +2561,7 @@ static inline int D2GFX_AbsLightDelta(int nLight, int nOther) {
 void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t nScreenX, int32_t nScreenY, D2GfxLightExStrc * nLightTablePtr) {
     int nSubTileX = 0;
     uint8_t* pScreen = gtCmnInfo.nPitch * nScreenY + gtCmnInfo.pbBuffer + nScreenX;
-    for (int i = 0; i < nTileBlockPtr->nSubTiles; i++) {
+    for (int i = 0; i < nTileBlockPtr->nCompCount; i++) {
       D2GroundSubTileStrc* pSubTile = &nTileBlockPtr->ptCompArray[i];
       uint8_t* pDst = pSubTile->nOffsetY * gtCmnInfo.nPitch + pSubTile->nOffsetX + pScreen;
       if (!(pSubTile->wFormat & 1)) {

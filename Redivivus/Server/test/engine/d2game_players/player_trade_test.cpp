@@ -50,7 +50,7 @@ int32_t Button(TestPlayer & tPlayer, uint16_t nButton, uint32_t nValue = 0) {
 }
 
 int32_t TradeState(const TestPlayer & tPlayer) {
-    return D2Common::Units::GetPlayerData(tPlayer.pUnit)->dwTradeState;
+    return D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->dwTradeState;
 }
 
 int32_t Gold(const TestPlayer & tPlayer) {

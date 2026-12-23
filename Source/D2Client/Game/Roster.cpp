@@ -1032,7 +1032,7 @@ char * __fastcall GetPlayerRosterName(::UNIT * pPlayer) {
 
       pRoster = sGetRosterPlayerByGUID(UnitGetId(pPlayer));
       if (!pRoster) {
-        pPlayerInfo = D2Common::Units::GetPlayerData(pPlayer);
+        pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pPlayer);
         if (!pPlayerInfo) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5e5);
           exit(-1);

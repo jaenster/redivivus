@@ -238,9 +238,9 @@ TEST_CASE("d2game player: StartModeID needs a target and the mode table dispatch
     CHECK(UnitGetMode(pUnit) == kTownNeutral);
     // Index 2 with a target walks toward the unit (PlrModesSetTargetAndStartPath) and clears the
     // pending interaction; a target one tile away needs no path, so the player stays idle.
-    D2Common::Units::GetPlayerData(pUnit)->bHasPendingInteract = 1;
+    D2Common::Units::UnitGetPlayerInfo(pUnit)->bHasPendingInteract = 1;
     Modes::StartModeID(pGame, pUnit, nullptr, kWalk, UNIT_PLAYER, UnitGetId(tOther.pUnit), 1);
-    CHECK(D2Common::Units::GetPlayerData(pUnit)->bHasPendingInteract == 0);
+    CHECK(D2Common::Units::UnitGetPlayerInfo(pUnit)->bHasPendingInteract == 0);
     CHECK((UnitGetMode(pUnit) == kTownNeutral || UnitGetMode(pUnit) == kTownWalk));
     Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     // Index 9 (Block) moves through PlrModesStartModeWithTarget; its end returns to idle.

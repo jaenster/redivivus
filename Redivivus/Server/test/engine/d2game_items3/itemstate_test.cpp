@@ -90,7 +90,7 @@ TEST_CASE("d2game items3: a broken weapon is restored to full durability by the 
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    UNIT * pWeapon = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
+    UNIT * pWeapon = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pWeapon != nullptr);
     const int32_t nMax = StatsEx::GetMaxDurabilityFromUnit(pWeapon);
     REQUIRE(nMax > 0);
@@ -120,7 +120,7 @@ TEST_CASE("d2game items3: the replenish stats add one durability or one quantity
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    UNIT * pWeapon = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
+    UNIT * pWeapon = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pWeapon != nullptr);
     const int32_t nMax = StatsEx::GetMaxDurabilityFromUnit(pWeapon);
     REQUIRE(nMax > 2);

@@ -32,7 +32,7 @@
 namespace D2Game::Monster::Create {
 
 int32_t __fastcall MonStatsGetBaseIdNoChecks(int32_t nMonsterId) {
-    D2MonStatsTxt* pMonStatsTxt = nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonsterId : nullptr;
     if (pMonStatsTxt) {
       nMonsterId = (int32_t)pMonStatsTxt->BaseId;
     }
@@ -258,7 +258,7 @@ static void sApplySpecialUmods(::UNIT * pUnit, D2UnknownCreateMonsterStrc * pCre
     nClassId = pCreateData->nClassId;
     ::SGAMEDATA* pGame;
     pGame = pCreateData->pGame;
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     int32_t nBaseId = !pMonStatsTxt ? nClassId : pMonStatsTxt->BaseId;
     if (nBaseId < 0) {
       return;
@@ -543,7 +543,7 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, ::UNIT * pUnit
     BOOL bMinionIsLeader;
     int32_t bIsLeader;
     int32_t nPartySize = pGame->nClassId;
-    D2MonStatsTxt* pMonStats = nPartySize >= 0 && nPartySize < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nPartySize : nullptr;
+    D2MonStatsTxt* pMonStats = nPartySize >= 0 && nPartySize < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nPartySize : nullptr;
     if (!pMonStats) {
       return;
     }
@@ -605,7 +605,7 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, ::UNIT * pUnit
 
 static D2_FORCEINLINE D2MonStatsTxt * CreateMonster_GetMonStatsTxt(int nClassId) {
     if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+      return &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId];
     }
     return nullptr;
 }
@@ -614,7 +614,7 @@ static D2_FORCEINLINE D2MonStats2Txt * CreateMonster_GetMonStats2Txt(int nClassI
     if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return nullptr;
     }
-    const int nIndex = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+    const int nIndex = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId].MonStatsEx;
     if (nIndex < 0 || nIndex >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
       return nullptr;
     }
@@ -1177,7 +1177,7 @@ BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX
       }
 
       nClassId = pLevelTxt->mon[nMonIndex];
-      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr; // steer-ok: the inlined monstats getter's result
+      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr; // steer-ok: the inlined monstats getter's result
       if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
         break;
       }

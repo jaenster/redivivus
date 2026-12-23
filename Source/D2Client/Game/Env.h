@@ -27,7 +27,7 @@ struct D2WeatherBubbleStrc {
     /* 0x02 */ short _pad0; // Padding
     /* 0x04 */ int nPosX; // Screen X position
     /* 0x08 */ int nPosY; // Screen Y position
-    /* 0x0C */ int nDC6Index; // Index into pDC6Table for sprite selection
+    /* 0x0C */ int nWhichRain; // Index into pDC6Table for sprite selection
     /* 0x10 */ int nFrameNumber; // DC6 animation frame number
     /* 0x14 */ int _pad1; // Padding to 24 bytes
 };

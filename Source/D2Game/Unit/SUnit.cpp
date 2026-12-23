@@ -464,7 +464,7 @@ void __fastcall SetClient(::UNIT * pUnit, SCLIENT * pClient) {
         exit(-1);
       }
 
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
       pPlayerData->pClient = pClient;
       return;
     }
@@ -475,7 +475,7 @@ void __fastcall SetClient(::UNIT * pUnit, SCLIENT * pClient) {
 SCLIENT * __fastcall UnitGetClient(::UNIT * pUnit, char * szFile, int32_t nLine) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       D2UnitDataPlayerStrc* pPlayerData;
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
       return pPlayerData->pClient;
     }
 
@@ -1136,7 +1136,7 @@ void __fastcall GetTypeAndMode(::UNIT * pUnit, D2QServerUnitRecordStrc * pInfo) 
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9ab);
         exit(-1);
       }
-      if (UnitGetType(pUnit) == UNIT_PLAYER && (pPlayerData = D2Common::Units::GetPlayerData(pUnit) , pPlayerData != 0)) {
+      if (UnitGetType(pUnit) == UNIT_PLAYER && (pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit) , pPlayerData != 0)) {
         const char* pSource = pPlayerData->szCharName;
         char* pDestination = pInfo->szCharName;
         do {
@@ -1249,7 +1249,7 @@ void __stdcall SetInteractInfo(::UNIT * pUnit, UNIT_TYPE eInteractUnitType, uint
     char szMessage[80];
     if (pUnit->uSideData.pServerSide.bInteracting) {
       if (UnitGetType(pUnit) == UNIT_PLAYER) {
-        pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+        pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
         if (pPlayerData) {
           sprintf(szMessage, "Player %s attempted to operate while busy\n", pPlayerData->szCharName);
           return;
@@ -1468,7 +1468,7 @@ BOOL __fastcall PlayerCancelMapReveal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ti
       return 0;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (pPlayerData) {
       pPlayerData->nRevealingMapRelated = 0;
       pPlayerData->nRevealingMapRelated2 = 0;
@@ -1954,7 +1954,7 @@ BOOL __fastcall RelocateUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom, 
         }
 
         UpdateRoomClientVisibility(pGameLocal, pUnit, nullptr);
-        pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+        pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
         nPosHistoryIndex = pPlayerData->nPosHistoryIndex;
         pPlayerData->nRevealingMapRelated = ptTarget.x;
         pPlayerData->nRevealingMapRelated2 = ptTarget.y;
@@ -2087,7 +2087,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
       case UNIT_MONSTER:
         {
           D2MonStatsTxt* pMonStatsTxt;
-          if (!(pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) || !(pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+          if (!(pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr) || !(pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
             return nullptr;
           }
 

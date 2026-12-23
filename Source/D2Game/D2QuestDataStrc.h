@@ -912,7 +912,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataStrc {
     /* 0x1C */ D2QuestGUIDStrc sQuestGUID;
     /* 0xA0 */ D2QuestDataCallbacksStrc sStateFunctions;
     /* 0xDC */ struct D2NPCMessageTableStrc * pNpcMessages;
-    /* 0xE0 */ eD2Quests nQuestIdReal;
+    /* 0xE0 */ eD2Quests eFilter;
     /* 0xE4 */ eD2Quests nSubQuestId;
     /* 0xE8 */ bool (__fastcall *pStatusFilter)(struct D2QuestDataStrc *, struct UNIT *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
     /* 0xEC */ bool (__fastcall *pActiveFilter)(struct D2QuestDataStrc *, int32_t, struct UNIT *, struct D2BitBufferStrc *, struct UNIT *);

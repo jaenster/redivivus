@@ -47,7 +47,7 @@ void CheckTurnedAway(D2InventoryStrc * pInv, UNIT * pItem, UNIT * pOwner) {
     CHECK(Inv::CheckGridOccupancy(pInv, pItem, 0, 0, 0, &pOut, 0, 0) == 0);
     CHECK(pOut == nullptr);
     CHECK(Inv::GetUnitAndXAndY(pInv, 0, 0, &nX, &nY, 0, 0) == nullptr);
-    CHECK(Inv::GetItemByGridOffset(pInv, 0) == nullptr);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pInv, 0) == nullptr);
     CHECK(Inv::GetEquipedWeapon(pInv) == nullptr);
     CHECK(Inv::GetPrimaryWeapon(pInv) == nullptr);
     CHECK(Inv::FindWornItemByType(pInv, 5) == nullptr);

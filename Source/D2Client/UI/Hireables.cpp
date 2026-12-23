@@ -191,7 +191,7 @@ static void __stdcall sGetAndDrawHirelingName(int32_t nX, int32_t nY, int32_t nP
     }
 
     Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x20, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-    uint16_t* pwszName = D2Lang::StrTable::strtable::GetLocaleString(pPetTypeTxt->name);
+    uint16_t* pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(pPetTypeTxt->name);
     D2Lang::Unicode::UNISYS::strcpy(wszName, pwszName);
     sDrawHirelingName(nX, nY, 0, wszName);
 }
@@ -861,9 +861,9 @@ void __stdcall DrawHireableIcons() {
         uint16_t wszTooltip[0x100];
         Fog::File::CONTAINER_InitializeBuffer(wszTooltip, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         wszTooltip[0] = L'\0';
-        uint16_t* pwszSuffix = D2Lang::StrTable::strtable::GetLocaleString(0x58a2);
-        uint16_t* pwszFormat = D2Lang::StrTable::strtable::GetLocaleString(0x58a3);
-        uint16_t* pwszMiddle = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+        uint16_t* pwszSuffix = D2Lang::StrTable::strtable::StrGetStringByIndex(0x58a2);
+        uint16_t* pwszFormat = D2Lang::StrTable::strtable::StrGetStringByIndex(0x58a3);
+        uint16_t* pwszMiddle = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
         D2Lang::Unicode::UNISYS::sprintf(0x100, wszTooltip, pwszFormat, CmdTbl::GetKeyDescForCommand(0x36, 1));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszMiddle);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszSuffix);

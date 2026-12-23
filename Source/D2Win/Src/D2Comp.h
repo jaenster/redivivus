@@ -49,7 +49,7 @@ struct D2CompCofCacheEntryStrc {
 #ifndef D2_DEFINED_D2CompCofListNodeStrc
 #define D2_DEFINED_D2CompCofListNodeStrc
 struct D2CompCofListNodeStrc {
-    /* 0x00 */ struct D2CompCofCacheEntryStrc * pCacheEntry;
+    /* 0x00 */ struct D2CompCofCacheEntryStrc * ptCofNode;
     /* 0x04 */ struct D2CompCofListNodeStrc * pNext;
 };
 

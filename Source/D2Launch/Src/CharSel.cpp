@@ -305,35 +305,35 @@ static void sGetClassNameString(int nClassId, uint16_t * wszText) {
     uint16_t* pwszName;
     switch (nClassId) {
       case 0:
-        pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xfab);
+        pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfab);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 1:
-        pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xfaa);
+        pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfaa);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 2:
-        pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xfa9);
+        pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa9);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 3:
-        pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xfa8);
+        pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa8);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 4:
-        pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xfa7);
+        pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa7);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 5:
-        pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x2771);
+        pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2771);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 6:
-        pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x2772);
+        pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2772);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       default:
-        pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x1507);
+        pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1507);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
     }
@@ -425,7 +425,7 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
 
         D2Win::Src::D2Comp::SetFlags(pCharSel->hUnit, dwCompFlags);
         if (pCharSel->nEntryType == 2) {
-          D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2b3b), 1, false, 0);
+          D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b3b), 1, false, 0);
         } else if (!pCharSel->nEntryType) {
           const int nPlayerClass = pCharSel->ePlayerClassID;
           char szNameBuf[100];
@@ -473,15 +473,15 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
 
           sprintf(szNameBuf, " %d ", pCharSel->nLevel);
           D2Lang::Unicode::UNISYS::win2Unicode(wszLevelStr, szNameBuf, _countof(wszLevelStr) - 1);
-          D2Lang::Unicode::UNISYS::strcpy(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
+          D2Lang::Unicode::UNISYS::strcpy(wszLineBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfd9));
           D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszLevelStr);
           D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszClassName);
           D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], wszLineBuf, 0, false, 0);
           if (pCharSel->nCharacterFlags & 0x20) {
-            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x58cb), 2, false, 0);
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::StrGetStringByIndex(0x58cb), 2, false, 0);
           }
           if (pCharSel->bAct) {
-            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2aaf), 4, false, 0);
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::StrGetStringByIndex(0x2aaf), 4, false, 0);
           }
 
           // sGetDaysUntilExpiry's body in place: 1.14d expands it here (the expiry is read
@@ -510,7 +510,7 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
               }
             }
 
-            D2Lang::Unicode::UNISYS::sprintf(100, wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(wExpireStrIndex), nDaysUntilExpire);
+            D2Lang::Unicode::UNISYS::sprintf(100, wszLineBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(wExpireStrIndex), nDaysUntilExpire);
             D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], wszLineBuf, nColor, false, 0);
           }
         }
@@ -539,7 +539,7 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
     int nSlotBoxY = gnCharSlotYPositions[0] - 0xd;
     int nCharIndex = 0;
     char szRetrievingMsg[256];
-    D2Lang::WideCharToUTF8(szRetrievingMsg, (const UnicodeChar*)D2Lang::StrTable::strtable::GetLocaleString(0x1419), 256);
+    D2Lang::WideCharToUTF8(szRetrievingMsg, (const UnicodeChar*)D2Lang::StrTable::strtable::StrGetStringByIndex(0x1419), 256);
     D2Win::Src::D2WinMain::SetControlActive(gpControlCharSelArrows, 0);
     for (int i = 0; i < gnCharSelScreenSlotCount; i++) {
       D2Win::Src::D2WinTextBox::ClearAllLines(gaCharSelScreenSlotControls[i]);
@@ -563,12 +563,12 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
           D2Win::Src::D2Comp::SetFlags(pCharEntry->hUnit, 0);
           D2Win::Src::D2WinImage::SetPosition((::D2WinImage*)gpControlCharSelArrows, 0x200, gnCharSlotYPositions[nRow] - 3);
           D2Win::Src::D2WinMain::SetControlActive(gpControlCharSelArrows, 1);
-          D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x1419), 1, false, 0);
+          D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::StrGetStringByIndex(0x1419), 1, false, 0);
           if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET && gnCharSelLoadedCharCount) {
-            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x1416), 0, false, 0);
-            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x1417), 0, false, 0);
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::StrGetStringByIndex(0x1416), 0, false, 0);
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::StrGetStringByIndex(0x1417), 0, false, 0);
           } else {
-            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x1418), 0, false, 0);
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::StrGetStringByIndex(0x1418), 0, false, 0);
             D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], (uint16_t*)pCharEntry->szCommandStringTable, 0, false, 0);
           }
         } else {
@@ -586,7 +586,7 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
           }
           D2Win::Src::D2Comp::SetFlags(pCharEntry->hUnit, dwCompFlags);
           if (pCharEntry->nEntryType == 2) {
-            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2b3b), 1, false, 0);
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b3b), 1, false, 0);
           } else {
             if (pCharEntry->nEntryType) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b0);
@@ -627,15 +627,15 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
             wszLevelStr[9] = 0;
             sprintf(szText, " %d ", (uint32_t)pCharEntry->nLevel);
             D2Lang::Unicode::UNISYS::win2Unicode(wszLevelStr, szText, _countof(wszLevelStr) - 1);
-            D2Lang::Unicode::UNISYS::strcpy(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
+            D2Lang::Unicode::UNISYS::strcpy(wszLineBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfd9));
             D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszLevelStr);
             D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszClassName);
             D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], wszLineBuf, 0, false, 0);
             if (pCharEntry->nCharacterFlags & 0x20) {
-              D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2b45), 2, false, 0);
+              D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b45), 2, false, 0);
             }
             if (pCharEntry->bAct) {
-              D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2aaf), 4, false, 0);
+              D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::StrGetStringByIndex(0x2aaf), 4, false, 0);
             }
 
             uint32_t nDaysLeft = sGetDaysUntilExpiry(pCharEntry->dwRealmParam);
@@ -652,7 +652,7 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
                   nColor = 0;
                 }
               }
-              D2Lang::Unicode::UNISYS::sprintf(100, wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(wExpireStrIndex), nDaysLeft);
+              D2Lang::Unicode::UNISYS::sprintf(100, wszLineBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(wExpireStrIndex), nDaysLeft);
               D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], wszLineBuf, nColor, false, 0);
             }
           }
@@ -1054,7 +1054,7 @@ BOOL __stdcall UpdateSelectedCharDisplay() {
       Fog::File::CONTAINER_InitializeBuffer(wszLevelStr, 2, 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       sprintf(szTmpBuf, " %d ", (uint32_t)pSelectedChar->nLevel);
       D2Lang::Unicode::UNISYS::win2Unicode(wszLevelStr, szTmpBuf, 9);
-      D2Lang::Unicode::UNISYS::strcpy(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
+      D2Lang::Unicode::UNISYS::strcpy(wszLineBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfd9));
       D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszLevelStr);
       D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszClassName);
       D2Win::Src::D2WinTextBox::SetText(gpCharSelDeleteButton, wszLineBuf, 0, false, 0);
@@ -1062,7 +1062,7 @@ BOOL __stdcall UpdateSelectedCharDisplay() {
       if (*(uint16_t*)sgptSelected->szCommandStringTable) {
         D2Win::Src::D2WinTextBox::SetText(gpCharSelExpansionToggle, (uint16_t*)sgptSelected->szCommandStringTable, 0, false, 0);
       } else {
-        D2Win::Src::D2WinTextBox::SetText(gpCharSelExpansionToggle, D2Lang::StrTable::strtable::GetLocaleString(0x142c), 0, false, 0);
+        D2Win::Src::D2WinTextBox::SetText(gpCharSelExpansionToggle, D2Lang::StrTable::strtable::StrGetStringByIndex(0x142c), 0, false, 0);
       }
       if (pSelectedChar->nCharacterFlags & 0x20) {
         D2Win::Src::D2WinMain::SetControlVisible(gpCtlCharSelDeleteButton, 0);
@@ -1070,7 +1070,7 @@ BOOL __stdcall UpdateSelectedCharDisplay() {
       return 1;
     }
 
-    D2Win::Src::D2WinTextBox::SetText(gpaCharSelectDisplay, D2Lang::StrTable::strtable::GetLocaleString(wLocaleStrId), 1, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(gpaCharSelectDisplay, D2Lang::StrTable::strtable::StrGetStringByIndex(wLocaleStrId), 1, false, 0);
     D2Win::Src::D2WinTextBox::ClearAllLines(gpCharSelDeleteButton);
     D2Win::Src::D2WinTextBox::ClearAllLines(gpCharSelExpansionToggle);
     return 1;
@@ -1083,7 +1083,7 @@ void __fastcall UIMenuSelectDifficultySinglePlayerOrTcpip(int32_t nCharLevel, in
     D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pFormControl, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xab);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x2723), 7, (bool)0, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2723), 7, (bool)0, 0);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
     pFormControl = MainMenus::FormsCreateAnyFormFromList(0xa8);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
@@ -1118,8 +1118,8 @@ BOOL __stdcall SelectCharHandler(D2ControlMsg * pControlMsg) {
       }
     } else if (nSelectedCharIndex == gnCharSelLoadingEntryIndex) {
       D2Win::Src::D2WinTextBox::ClearAllLines(gnCharSelScrollOffset);
-      D2Win::Src::D2WinTextBox::SetText(gnCharSelScrollOffset, D2Lang::StrTable::strtable::GetLocaleString(0x2b3c), 0, false, 0);
-      D2Win::Src::D2WinTextBox::SetText(gnCharSelScrollOffset, D2Lang::StrTable::strtable::GetLocaleString(0x2b3d), 0, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gnCharSelScrollOffset, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b3c), 0, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gnCharSelScrollOffset, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b3d), 0, false, 0);
       return 1;
     } else if (nSelectedCharIndex != -1) {
       D2CharSelStrc* pSelectedChar = D2CharSelStrcFirst;
@@ -1148,7 +1148,7 @@ BOOL __stdcall SelectCharHandler(D2ControlMsg * pControlMsg) {
       }
 
       if (pSelectedChar->nCharacterFlags & 4 && pSelectedChar->nCharacterFlags & 8 && (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_SP || MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_TCP_IP)) {
-        MainMenus::ShowPopupWithCancel(D2Lang::StrTable::strtable::GetLocaleString(0x14b8), MainMenus::FormsFreeList);
+        MainMenus::ShowPopupWithCancel(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14b8), MainMenus::FormsFreeList);
         return 1;
       }
 
@@ -1229,9 +1229,9 @@ BOOL __stdcall MainMenuOnPressShowExpansionCreditsPage(D2ControlMsg * pControlMs
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
       pTextBox = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xdd);
       D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
-      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x58ce), 0, false, 0);
-      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x58cf), 0, false, 0);
-      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x58d0), 0, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x58ce), 0, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x58cf), 0, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x58d0), 0, false, 0);
     }
 
     return 1;
@@ -1258,7 +1258,7 @@ void __stdcall UIMenuAreYouSureWouWantToDeleteThisCharacter() {
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xd9);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x142b), 0, (bool)0, 0);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x142b), 0, (bool)0, 0);
 }
 
 // 1.14d mac: 002c01a9
@@ -1480,7 +1480,7 @@ static void sSetStatusMessage(int32_t nStatusCode) {
     gbCharSelArrowsHidden = 1;
     gnCharSelBNetLoadState = 0;
     D2Win::Src::D2WinTextBox::ClearAllLines(gpCharSelStatusTextBox);
-    D2Win::Src::D2WinTextBox::SetText(gpCharSelStatusTextBox, D2Lang::StrTable::strtable::GetLocaleString(wLocaleStrId), 4, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(gpCharSelStatusTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(wLocaleStrId), 4, false, 0);
     D2Win::Src::D2WinMain::SetControlVisible(gpControlCharSelArrows, 0);
     ResetRealmLineColors();
 }
@@ -1493,7 +1493,7 @@ void __stdcall ShowWaitTimeout() {
       return;
     }
 
-    D2Win::Src::D2WinTextBox::SetText(gpCharSelStatusTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x2b39), 4, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(gpCharSelStatusTextBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b39), 4, false, 0);
 }
 
 // 1.14d mac: 002c0c44
@@ -1513,7 +1513,7 @@ BOOL __stdcall InitRealmSelection() {
           MainMenus::FormsCreateAnyFormFromListExEx(0x69);
           gpControlRealmSelectDropdown = MainMenus::FormsCreateAnyFormFromListExEx(0x6b);
           gpControlCharSelList = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6c);
-          D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6a), D2Lang::StrTable::strtable::GetLocaleString(0x2b32), 4, false, 0);
+          D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6a), D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b32), 4, false, 0);
           if (!Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, sizeof(PreferredClosedRealm)) || !sFindRealmByName(PreferredClosedRealm)) {
             D2BNetGatewayAccessStr* pBNetGateway = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
             const int nGatewayIdx = pBNetGateway->nCurGatewayIdx;
@@ -1540,7 +1540,7 @@ BOOL __stdcall InitRealmSelection() {
     return 1;
 
 fail:
-    MainMenus::ShowPopupWithCancel(D2Lang::StrTable::strtable::GetLocaleString(wErrorStrId), MainMenus::UIMenuMainMenu);
+    MainMenus::ShowPopupWithCancel(D2Lang::StrTable::strtable::StrGetStringByIndex(wErrorStrId), MainMenus::UIMenuMainMenu);
     return 0;
 }
 
@@ -1592,20 +1592,20 @@ int __stdcall CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandStrin
 
 // 1.14d mac: 002c0bdd
 void __stdcall AddCreateNewEntry() {
-    uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x1419);
+    uint16_t* pwszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1419);
     uint16_t wCommandStrId = 0x141b;
     if (MainMenus::OogCurrentCharSelectionMode != CHAR_SELECTION_BNET) {
       wCommandStrId = 0x141a;
     }
 
-    uint16_t* pwszCommandString = D2Lang::StrTable::strtable::GetLocaleString(wCommandStrId);
+    uint16_t* pwszCommandString = D2Lang::StrTable::strtable::StrGetStringByIndex(wCommandStrId);
     gnCharSelLoadMoreEntryIndex = TotalCurrentChars;
     CreateCharEntry(pwszTitle, pwszCommandString, 1, '\f');
 }
 
 void __stdcall AddRetrievingEntry() {
     uint16_t wszEmptyCommand[2];
-    uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x2b3b);
+    uint16_t* pwszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b3b);
     wszEmptyCommand[0] = 0;
     gnCharSelLoadingEntryIndex = TotalCurrentChars;
     CreateCharEntry(pwszTitle, wszEmptyCommand, 2, '\x12');
@@ -1688,7 +1688,7 @@ void __stdcall UIMenuChangeHavingMultipleRealmsAsia123() {
         D2Win::Src::D2WinMain::SetUnsetFlag0x08(gnCharSelImageOffset, 1);
       }
 
-      D2Win::Src::D2WinTextBox::SetText(gpCtlRealmSelectionLabel, D2Lang::StrTable::strtable::GetLocaleString(0x2b31), 0, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gpCtlRealmSelectionLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b31), 0, false, 0);
       D2Win::Src::D2WinTextBox::SetLinePadding(gpControlRealmSelect, -6, 0);
       for (int i = 0;; i++) {
         char* szRealmName = i < MainMenus::GetRealmCount() ? MainMenus::GetRealmName(i) : nullptr;
@@ -1885,7 +1885,7 @@ static void sRequestRealmCharList(char * szRealmName) {
     BOOL bIsConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
     if (!bIsConnected) {
       uint16_t* pwszErrorMsg;
-      pwszErrorMsg = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      pwszErrorMsg = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
       MainMenus::ShowPopupWithCancel(pwszErrorMsg, MainMenus::UIMenuMainMenu);
       return;
     }
@@ -2012,14 +2012,14 @@ void __stdcall UIMenuCharacterSelectAllGameTypes() {
         case -1:
           {
             Launcher::DisconnectFromBnet();
-            pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+            pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
             MainMenus::ShowPopupWithCancel(pwszLabel, MainMenus::UIMenuMainMenu);
             return;
           }
         case 0:
           {
             Launcher::DisconnectFromBnet();
-            pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14aa);
+            pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14aa);
             MainMenus::ShowPopupWithCancel(pwszLabel, MainMenus::UIMenuMainMenu);
             return;
           }
@@ -2072,7 +2072,7 @@ void __stdcall UIMenuCharacterSelectAllGameTypes() {
       MainMenus::FormsCreateAnyFormFromListExEx(0x65);
       gpControlRealmSelectDropdown = MainMenus::FormsCreateAnyFormFromListExEx(0x67);
       gpControlCharSelList = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x68);
-      D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x66), D2Lang::StrTable::strtable::GetLocaleString(0x2b32) /* Current Realm */, 4, false, 0);
+      D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x66), D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b32) /* Current Realm */, 4, false, 0);
       bIsExpansion = 0;
       if (Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, sizeof(PreferredClosedRealm))) {
         bIsExpansion = sFindRealmByName(PreferredClosedRealm);
@@ -2187,7 +2187,7 @@ BOOL __stdcall HandleUpdateToExpansion(D2ControlMsg * pControlMsg) {
               CharSel::DrawLocalCharsInSelectionScreen0();
               MainMenus::FormsFreeList();
             } else {
-              MainMenus::UIMenuAnotherSmallPopupWithContentAndSomeKindofTypeSelection(D2Lang::StrTable::strtable::GetLocaleString(0x5570), CharSel::UIMenuCharacterSelectAllGameTypes, 1);
+              MainMenus::UIMenuAnotherSmallPopupWithContentAndSomeKindofTypeSelection(D2Lang::StrTable::strtable::StrGetStringByIndex(0x5570), CharSel::UIMenuCharacterSelectAllGameTypes, 1);
             }
             break;
           }
@@ -2195,12 +2195,12 @@ BOOL __stdcall HandleUpdateToExpansion(D2ControlMsg * pControlMsg) {
           D2Lang::Unicode::UNISYS::WideToMultiByte((char*)aszCommandAnsi, (uint16_t*)pwszCommandString, 0xff);
           if (!MainMenus::UpgradeCharacterToExpansion(pSelectedCharacter, aszCommandAnsi)) {
             if (D2MCPClient::McpConnect::GetD2GSJoinResult() != 0x7b) {
-              MainMenus::ShowPopupWithCancel(D2Lang::StrTable::strtable::GetLocaleString(0x145b), CharSel::UIMenuCharacterSelectAllGameTypes);
+              MainMenus::ShowPopupWithCancel(D2Lang::StrTable::strtable::StrGetStringByIndex(0x145b), CharSel::UIMenuCharacterSelectAllGameTypes);
             } else {
               Fog::File::CONTAINER_InitializeBuffer(awszFormattedMsg, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               Fog::File::CONTAINER_InitializeBuffer(awszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, pSelectedCharacter->szCharname, _countof(awszCharName));
-              D2Lang::Unicode::UNISYS::sprintf(0x100, awszFormattedMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), awszCharName);
+              D2Lang::Unicode::UNISYS::sprintf(0x100, awszFormattedMsg, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b89), awszCharName);
               MainMenus::ShowPopupWithCancel(awszFormattedMsg, CharSel::UIMenuCharacterSelectAllGameTypes);
             }
 
@@ -2255,7 +2255,7 @@ BOOL __stdcall StartGameWithSelectedCharacter(D2ControlMsg * pControlMsg) {
           gnCharSelLoadedCharCount = 0;
           pbCommandAnsi = (char*)aszCommandAnsi;
         } else {
-          pwszErrorMsg = D2Lang::StrTable::strtable::GetLocaleString(0x145b);
+          pwszErrorMsg = D2Lang::StrTable::strtable::StrGetStringByIndex(0x145b);
           MainMenus::ShowPopupWithCancel(pwszErrorMsg, CharSel::UIMenuCharacterSelectAllGameTypes);
           gbCharSelectInProgress = 0;
           return 1;

@@ -608,7 +608,7 @@ static void sDrawCursor(int32_t nPosY, int32_t nPosX, int32_t nColor) {
     static unsigned int gnIMECursorBlinkTime; D2_STATIC_GUARD_BSS(gnIMECursorBlinkTime, "D2Client::UI::Chat::sDrawCursor::gnIMECursorBlinkTime");
 
     if (gnIMECursorVisible == 1) {
-      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xd4c), nPosX + 0x83, nPosY, nColor, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0xd4c), nPosX + 0x83, nPosY, nColor, 0);
     }
 
     DWORD dwTickCount = GetTickCount();
@@ -1075,9 +1075,9 @@ BOOL __stdcall ProcessBattleNetMessage() {
           wszPrefixW[0x153] = L'\0';
           wszMessageW[0x153] = L'\0';
           if (nEventId == 10) {
-            D2Lang::Unicode::UNISYS::sprintf(0x153, wszFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x14d5), wszPrefixW, wszMessageW);
+            D2Lang::Unicode::UNISYS::sprintf(0x153, wszFormatted, D2Lang::StrTable::strtable::StrGetStringByIndex(0x14d5), wszPrefixW, wszMessageW);
           } else {
-            D2Lang::Unicode::UNISYS::sprintf(0x153, wszFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x14d4), wszPrefixW, wszMessageW);
+            D2Lang::Unicode::UNISYS::sprintf(0x153, wszFormatted, D2Lang::StrTable::strtable::StrGetStringByIndex(0x14d4), wszPrefixW, wszMessageW);
           }
           wszFormatted[0x153] = L'\0';
           Text::PrintGameString(wszFormatted, 2);
@@ -1307,9 +1307,9 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         D2Lang::toUnicode(wszText, "<BattleNet>: ", sizeof(wszText));
         pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->GetPersistentSetting()) {
-          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba1));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba1));
         } else {
-          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba2));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba2));
         }
 
         Text::PrintGameString(wszText, 3);
@@ -1327,9 +1327,9 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
           D2Lang::toUnicode(wszName, szName, _countof(wszName));
           ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
           if (pIgnoreList->AddByPattern(szName)) {
-            D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszName);
+            D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba3), wszName);
           } else {
-            D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba4), wszName);
+            D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba4), wszName);
           }
 
           D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszText);
@@ -1349,9 +1349,9 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         D2Lang::toUnicode(wszName, szName, _countof(wszName));
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->RemoveByPattern(szName)) {
-          D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszName);
+          D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba5), wszName);
         } else {
-          D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba6), wszName);
+          D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba6), wszName);
         }
 
         D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszText);
@@ -1364,9 +1364,9 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         D2Lang::toUnicode(wszText, "<BattleNet>: ", _countof(wszText));
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->AddByAccountName(szFilter)) {
-          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba7));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba7));
         } else {
-          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba8));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba8));
         }
 
         Text::PrintGameString(wszText, 3);
@@ -1378,9 +1378,9 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         D2Lang::toUnicode(wszText, "<BattleNet>: ", sizeof(wszText));
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->RemoveByAccountName(szFilter)) {
-          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba9));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba9));
         } else {
-          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2baa));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2baa));
         }
 
         Text::PrintGameString(wszText, 3);

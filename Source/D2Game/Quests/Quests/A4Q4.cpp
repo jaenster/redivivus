@@ -34,7 +34,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
     /* GetQuestState(HellsForge[0x1b], state 1=RewardAwaits) — forge done, reward
@@ -79,7 +79,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     if (nTargetClassId == 0x198) {
       D2BitBufferStrc* pQuestRecord;
       pGame = pQuestData->pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
       pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
       /* GetQuestState(HellsForge[0x1b], 0=Completed) */ bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_HellsForge, QUESTSTATE_Completed);
       /* GetQuestState(HellsForge[0x1b], 1=RewardAwaits) */ /* GetQuestState(HellsForge[0x1b], 0xd=JustCompleted) — if none set, forge not
@@ -122,7 +122,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA4Q4 = 0;
-    pQuestData->nQuestIdReal = QUEST_SpokeToMalachai;
+    pQuestData->eFilter = QUEST_SpokeToMalachai;
     pQuestData->pStatusFilter = StatusFilter;
     pQuestData->pActiveFilter = ActiveFilter;
 }

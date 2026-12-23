@@ -548,7 +548,7 @@ uint32_t __fastcall GetThreatLevel(::UNIT * pUnit) {
       case UNIT_MONSTER:
         {
           int pAiGeneral = UnitGetClass(pUnit);
-          D2MonStatsTxt* pMonStatsTxt = pAiGeneral >= 0 && pAiGeneral < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + pAiGeneral : nullptr;
+          D2MonStatsTxt* pMonStatsTxt = pAiGeneral >= 0 && pAiGeneral < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + pAiGeneral : nullptr;
           if (!pMonStatsTxt) {
             return 0;
           }
@@ -805,7 +805,7 @@ static uint32_t __stdcall sIsValidTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
     uint32_t pDistAsUnit;
     if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
       BOOL bIsDoor;
-      bIsDoor = D2Common::Units::IsDoor(pUnit);
+      bIsDoor = D2Common::Units::UnitIsDoor(pUnit);
       if (bIsDoor && UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
         pDistAsUnit = GetDistanceBetween(pUnit, (::UNIT*)pSourceUnit);
         if ((int)pDistAsUnit < (int)ppResults->nBestDistance) {
@@ -1200,7 +1200,7 @@ BOOL __fastcall HasSkillInSlots(::UNIT * pUnit, int32_t nSkillId) {
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int nClassId = UnitGetClass(pUnit);
-      pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     }
     if (!pMonStatsTxt) {
       return 0;

@@ -72,7 +72,7 @@ TEST_CASE("d2game items3: armour wears at 10 in 100 hits, weapons at 4, from the
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
+    UNIT * pAxe = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pAxe != nullptr);
     UNIT * pCap = d2game_items::NewItem("cap");
     REQUIRE(pCap != nullptr);
@@ -133,7 +133,7 @@ TEST_CASE("d2game items3: a throwing weapon at its last point gives up one of it
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
     // The amazon's starting javelins (CharStats.txt), throwable and stackable, in the right hand.
-    UNIT * pJav = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
+    UNIT * pJav = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pJav != nullptr);
     REQUIRE(CItems::GetTxtItemTypesThrowable(pJav));
     REQUIRE(CItems::IsStackable(pJav));

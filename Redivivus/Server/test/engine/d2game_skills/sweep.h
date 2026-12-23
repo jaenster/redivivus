@@ -53,7 +53,7 @@ inline int MonsterWithSkill(int nSkill) {
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
     for (int m = 0; m < pTables->nMonsterStats; m++) {
         for (int k = 0; k < 8; k++) {
-            if (pTables->pTxtMonStats[m].aSkill[k] == nSkill) {
+            if (pTables->ptMonsterStats[m].aSkill[k] == nSkill) {
                 return m;
             }
         }

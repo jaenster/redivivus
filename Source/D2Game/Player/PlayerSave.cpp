@@ -552,8 +552,8 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     pData += sizeof(uint16_t);
     if (pInventory) {
       ::UNIT* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
-      ::UNIT* pRightArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_RARM);
-      ::UNIT* pLeftArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, INVBODYLOC_LARM);
+      ::UNIT* pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_RARM);
+      ::UNIT* pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_LARM);
       ::UNIT* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
       if (pWeapon) {
         if (pRightArmItem == pWeapon) {
@@ -1062,7 +1062,7 @@ static void __stdcall sInitPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT *
     D2Common::Units::SetNameInPlayerData(pUnit, szName);
     UNIT::SUnit::SetSeed(pUnit, &pGame->pGameSeed);
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     pPlayerData->hTrade = 0;
     pPlayerData->dwTradeState = 0;
     pPlayerData->nAcceptTradeTick = 0;
@@ -1083,7 +1083,7 @@ static BOOL __stdcall sCreatePlayerUnit(::SGAMEDATA * pGameStrc, SCLIENT * pClie
     uint8_t byAct = GAME::Clients::GetAct(pClient);
     UNIT::SUnitMsg::PlayerInitBaseStats(pGameStrc, pUnit, byAct);
     Player::CreateAllStarterItems(pUnit, pGameStrc, byAct);
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     pPlayerData->eLeftSkillId = SKILL_Attack;
     pPlayerData->eRightSkillId = SKILL_Attack;
     if (!byAct && pUnit) {
@@ -1277,7 +1277,7 @@ int __fastcall OldSaveGameLoadingPart2(::UNIT * pUnit, int * pnSaveData, uint32_
       return 2;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     for (int nAct = 0; nAct < (int)(sizeof(pPlayerData->pQuestRecord) / sizeof(pPlayerData->pQuestRecord[0])); nAct++) {
       D2Common::QuestRecord::ReadQuestRecordFromBuffer(pPlayerData->pQuestRecord[nAct], pQuestData->pActQuests[nAct], 0x60, 1);
     }
@@ -1293,7 +1293,7 @@ int __fastcall OldSaveGameLoadingPart3(::UNIT * pUnit, uint32_t * pdwSaveData, u
     *pnBytesConsumed = 0;
     D2SaveFileWaypointsStrc* pCopyDst = &aWaypointBlock;
     memcpy(pCopyDst, pdwSaveData, sizeof(*pCopyDst));
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (aWaypointBlock.szMagic != 0x5357) {
       return 3;
     }
@@ -1325,8 +1325,8 @@ int __fastcall OldSaveGameLoadingPart4(::UNIT * pUnit, uint32_t * pdwSaveCursor,
     }
 
     for (int i = 0; i < (int)(sizeof(aIntroBlock.pActNpcData) / sizeof(aIntroBlock.pActNpcData[0])); i++) {
-      PlayerIntro::CopyIntroData8Bytes(D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[i], (uint32_t*)aIntroBlock.pActNpcData[i]);
-      PlayerIntro::CopyIntroDataIndirect(D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[i], (uint32_t*)aIntroBlock.pActNpcBitInfo[i]);
+      PlayerIntro::CopyIntroData8Bytes(D2Common::Units::UnitGetPlayerInfo(pUnit)->pInteractedNPCs[i], (uint32_t*)aIntroBlock.pActNpcData[i]);
+      PlayerIntro::CopyIntroDataIndirect(D2Common::Units::UnitGetPlayerInfo(pUnit)->pInteractedNPCs[i], (uint32_t*)aIntroBlock.pActNpcBitInfo[i]);
     }
 
     *pnBytesConsumed = 0x34;
@@ -1442,10 +1442,10 @@ int32_t __fastcall ParseItemFromBuffer(D2UnknownItemRelatedStruct * pItemUnknown
     Fog::BitBuffer::InitBitBuffer(&bitBuffer, (uint8_t*)szText, 0x40);
     uint32_t dwItemFlags = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 0x20);
     pItemUnknownStructure->neD2ItemFlag = dwItemFlags;
-    uint32_t bHasNewFormat = D2Common::ITEMS::Items::CheckFlag(dwItemFlags, ITEM_FLAG_100000);
+    uint32_t bHasNewFormat = D2Common::ITEMS::Items::ITEMSTestFlags(dwItemFlags, ITEM_FLAG_100000);
     if (bHasNewFormat) {
       uint32_t nBits;
-      nBits = D2Common::ITEMS::Items::CheckFlag(pItemUnknownStructure->neD2ItemFlag, ITEM_FLAG_COMPACT);
+      nBits = D2Common::ITEMS::Items::ITEMSTestFlags(pItemUnknownStructure->neD2ItemFlag, ITEM_FLAG_COMPACT);
       if (nBits) {
         dwReadValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 10);
         pItemUnknownStructure->wItemFormat = (uint8_t)(uint16_t)dwReadValue;
@@ -1460,7 +1460,7 @@ int32_t __fastcall ParseItemFromBuffer(D2UnknownItemRelatedStruct * pItemUnknown
         pItemUnknownStructure->nPosY = (uint8_t)dwReadValue;
         dwReadValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 8);
         pItemUnknownStructure->pageMaybe = (char)dwReadValue;
-        dwReadValue = D2Common::ITEMS::Items::CheckFlag(pItemUnknownStructure->neD2ItemFlag, ITEM_FLAG_BODYPART);
+        dwReadValue = D2Common::ITEMS::Items::ITEMSTestFlags(pItemUnknownStructure->neD2ItemFlag, ITEM_FLAG_BODYPART);
         if (dwReadValue) {
           memcpy(pItemUnknownStructure->szCode, "ear ", sizeof(pItemUnknownStructure->szCode));
           dwReadValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 3);
@@ -1519,7 +1519,7 @@ int32_t __fastcall ParseItemFromBuffer(D2UnknownItemRelatedStruct * pItemUnknown
     }
 
     pItemUnknownStructure->wItemFormat = 0;
-    dwReadValue = D2Common::ITEMS::Items::CheckFlag(pItemUnknownStructure->neD2ItemFlag, ITEM_FLAG_BODYPART);
+    dwReadValue = D2Common::ITEMS::Items::ITEMSTestFlags(pItemUnknownStructure->neD2ItemFlag, ITEM_FLAG_BODYPART);
     if (dwReadValue) {
       dwReadValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 5);
       pItemUnknownStructure->nEquipLoc = (char)dwReadValue;
@@ -2226,7 +2226,7 @@ int32_t __fastcall SeverLoadFromOldSavegame(::SGAMEDATA * pGame, SCLIENT * pClie
       SKILLS::SkillsServer::SelectSkill(pUnit, 0, eRightSkill, -1);
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     pPlayerData->eLeftSkillId = eLeftSkill;
     pPlayerData->eRightSkillId = eRightSkill;
     nSavefileSize -= nRead;

@@ -135,7 +135,7 @@ struct D2CompCofCacheEntryStrc {
 #ifndef D2_DEFINED_D2CompCofListNodeStrc
 #define D2_DEFINED_D2CompCofListNodeStrc
 struct D2CompCofListNodeStrc {
-    /* 0x00 */ struct D2CompCofCacheEntryStrc * pCacheEntry;
+    /* 0x00 */ struct D2CompCofCacheEntryStrc * ptCofNode;
     /* 0x04 */ struct D2CompCofListNodeStrc * pNext;
 };
 #endif // D2_DEFINED_D2CompCofListNodeStrc
@@ -261,11 +261,11 @@ struct D2WinTextBoxListStateStrc {
     /* 0x08 */ struct D2WinTextBoxLineStrc * pLineHead;
     /* 0x0C */ struct D2WinTextBoxLineStrc * pLineTail;
     /* 0x10 */ struct D2WinTextBoxLineStrc * pTopLine;
-    /* 0x14 */ int nLineCount;
+    /* 0x14 */ int nNumLines;
     /* 0x18 */ int nTopLineIndex;
     /* 0x1C */ uint32_t dwStyleFlags;
     /* 0x20 */ int nSelectedLine;
-    /* 0x24 */ int nColumnCount;
+    /* 0x24 */ int nNumColumns;
     /* 0x28 */ int anColumnX[5];
     /* 0x3C */ uint32_t adwColumnFlags[5];
 };

@@ -27,7 +27,7 @@ typedef uint8_t eAct;
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgSubLevelPlaceStrc {
     /* 0x00 */ D2DrlgCoordsStrc sCoords;
     /* 0x10 */ int32_t nDirection;
-    /* 0x14 */ int32_t nLinkCount;
+    /* 0x14 */ int32_t nBranch;
     /* 0x18 */ struct D2DrlgSubLevelPlaceStrc * pParent;
     /* 0x1C */ struct D2DrlgSubLevelPlaceStrc * apLinks[3];
     /* 0x28 */ int32_t nGridX;

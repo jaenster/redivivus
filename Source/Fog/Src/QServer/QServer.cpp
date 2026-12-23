@@ -1751,7 +1751,7 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
     int nSpamCharge = 0;
     while (pQServer->pfnPacketClassifier) {
       EnterCriticalSection(&pClient->clientLock);
-      uint32_t nByteCount = pClient->nBytesRead;
+      uint32_t nByteCount = pClient->nMsgBuffSize;
       LeaveCriticalSection(&pClient->clientLock);
       int32_t nClassifyResult = pQServer->pfnPacketClassifier((uint8_t*)pClient->aRecvBuffer, nByteCount, &nPacketEnd, &nPayloadStart, &nQueueModeIdx, &nSpamCharge, pClient->nClientToken, pClient->nServerToken, pClient->ipAddress.S_un.S_addr);
       switch (nClassifyResult) {
@@ -1816,13 +1816,13 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
       }
 
       EnterCriticalSection(&pClient->clientLock);
-      pClient->nBytesRead -= nPacketEnd;
-      if ((int)(pClient->nBytesRead + nPacketEnd) > 0x5b4) {
+      pClient->nMsgBuffSize -= nPacketEnd;
+      if ((int)(pClient->nMsgBuffSize + nPacketEnd) > 0x5b4) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x6ad);
         exit(-1);
       }
 
-      memmove(pClient->aRecvBuffer, pClient->aRecvBuffer + nPacketEnd, pClient->nBytesRead);
+      memmove(pClient->aRecvBuffer, pClient->aRecvBuffer + nPacketEnd, pClient->nMsgBuffSize);
       LeaveCriticalSection(&pClient->clientLock);
       nPayloadStart = 0;
       nPacketEnd = 0;

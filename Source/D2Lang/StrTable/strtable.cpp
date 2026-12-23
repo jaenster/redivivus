@@ -36,7 +36,7 @@ namespace D2Lang::StrTable::strtable {
 uint16_t * __fastcall GetStringByIndex(D2StringTableTblFileStrc * pStrTable, uint16_t * * ppEntryTable, uint16_t wRawIndex);
 
 // 1.14d mac: 002b914c
-uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex) {
+uint16_t * __fastcall StrGetStringByIndex(uint16_t nStringIndex) {
     uint16_t* pResult;
     if (nStringIndex >= 20000) {
       if (!sghExpansionStringTable) {
@@ -1035,25 +1035,25 @@ void __stdcall FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32
 
 static void sLoadAbbreviationSymbols() {
     char szAbbrevBuf[8];
-    Unicode::UNISYS::WideToMultiByte(szAbbrevBuf, GetLocaleString(0x14d0), 5);
+    Unicode::UNISYS::WideToMultiByte(szAbbrevBuf, StrGetStringByIndex(0x14d0), 5);
     if (strlen(szAbbrevBuf) > 1) {
       gcAbbrevKilSymbol = 'K';
     } else {
       gcAbbrevKilSymbol = szAbbrevBuf[0];
     }
-    Unicode::UNISYS::WideToMultiByte(szAbbrevBuf, GetLocaleString(0x14d1), 5);
+    Unicode::UNISYS::WideToMultiByte(szAbbrevBuf, StrGetStringByIndex(0x14d1), 5);
     if (strlen(szAbbrevBuf) > 1) {
       gcAbbrevMilSymbol = 'M';
     } else {
       gcAbbrevMilSymbol = szAbbrevBuf[0];
     }
-    Unicode::UNISYS::WideToMultiByte(szAbbrevBuf, GetLocaleString(0x14d2), 5);
+    Unicode::UNISYS::WideToMultiByte(szAbbrevBuf, StrGetStringByIndex(0x14d2), 5);
     if (strlen(szAbbrevBuf) > 1) {
       gcAbbrevBilSymbol = 'B';
     } else {
       gcAbbrevBilSymbol = szAbbrevBuf[0];
     }
-    Unicode::UNISYS::WideToMultiByte(szAbbrevBuf, GetLocaleString(0x14d3), 5);
+    Unicode::UNISYS::WideToMultiByte(szAbbrevBuf, StrGetStringByIndex(0x14d3), 5);
     if (strlen(szAbbrevBuf) > 1) {
       gcAbbrevTrilSymbol = 'T';
     } else {

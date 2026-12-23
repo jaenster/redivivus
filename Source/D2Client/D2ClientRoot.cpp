@@ -708,7 +708,7 @@ void __stdcall ToggleBeltRows() {
       return;
     }
 
-    pUnit = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, 8);
+    pUnit = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, 8);
     if (!pUnit) {
       return;
     }

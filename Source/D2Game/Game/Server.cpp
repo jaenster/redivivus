@@ -954,7 +954,7 @@ void __fastcall DisconnectClient(::SGAMEDATA * pGame, SCLIENT * pClient, uint8_t
       Clients::GetAccountName(pClient, packet0x5a.szName2);
       nCleanupFlag = 0x10;
       packet0x5a.szName2[sizeof(packet0x5a.szName2) - 1] = '\0';
-      Storm::Source::SSTR::SStrCopy(packet0x5a.szName1, Clients::GetCharName(pClient), nCleanupFlag);
+      Storm::Source::SSTR::SStrCopy(packet0x5a.bPlayerName, Clients::GetCharName(pClient), nCleanupFlag);
       PLAYER::PlayerMsg::BroadcastEventMessage(pGame, &packet0x5a);
       Clients::CleanUpClient(pGame, Clients::GetClientNo(pClient), 1);
       ServerCmd::SendConnectionTerminated(nClientId);
@@ -1354,7 +1354,7 @@ static void sUpdateClients(::SGAMEDATA * pGame) {
                 packet0x5a.szName2[15] = '\0';
               }
 
-              Storm::Source::SSTR::SStrCopy(packet0x5a.szName1, pClient->szCharName, sizeof(packet0x5a.szName1));
+              Storm::Source::SSTR::SStrCopy(packet0x5a.bPlayerName, pClient->szCharName, sizeof(packet0x5a.bPlayerName));
               PLAYER::PlayerMsg::BroadcastEventMessage(pGame, &packet0x5a);
             }
 
@@ -1593,7 +1593,7 @@ BOOL __fastcall IsUploadedSaveAllowed(uint32_t nClientId) {
 
 // 1.14d mac: 001aeb42
 BOOL __fastcall ReceiveUploadedSave(uint32_t nClientId, D2GSMsg6CUploadSaveStrc * pMsg) {
-    int bResult = Clients::AccumulateSaveData(nClientId, pMsg + 1, (uint32_t)pMsg->nChunkSize, pMsg->nTotalSize, 0, 0, 0);
+    int bResult = Clients::AccumulateSaveData(nClientId, pMsg + 1, (uint32_t)pMsg->nChunkSize, pMsg->dwTotalSize, 0, 0, 0);
     return bResult;
 }
 
@@ -1728,10 +1728,10 @@ void __fastcall GetPlayerClassName(char * szText, int32_t nId) {
 }
 
 void __fastcall MonsterIdToName(char * szText, int32_t nId) {
-    D2MonStatsTxt* pMonStatsTxt = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nId : nullptr;
     if (pMonStatsTxt) {
       uint16_t* pwszSrc;
-      pwszSrc = D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr);
+      pwszSrc = D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStatsTxt->NameStr);
       D2Lang::Unicode::UNISYS::WideToMultiByte(szText, (uint16_t*)pwszSrc, 0x40);
       return;
     }
@@ -1753,7 +1753,7 @@ void __fastcall ItemIdToName(char * szText, int32_t nId) {
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nId);
     if (pItemsTxt) {
       uint16_t* pwszSrc;
-      pwszSrc = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
+      pwszSrc = D2Lang::StrTable::strtable::StrGetStringByIndex(pItemsTxt->wNameStr);
       D2Lang::Unicode::UNISYS::WideToMultiByte(szText, (uint16_t*)pwszSrc, 0x40);
       return;
     }
@@ -3106,7 +3106,7 @@ void __stdcall QServerDisconnectClientFromGame(uint32_t nClientId) {
         byPacketType.nColor = 4;
         byPacketType.nMessageValue = 0;
         byPacketType.szName2[0] = '\0';
-        Storm::Source::SSTR::SStrCopy(byPacketType.szName1, Clients::GetCharName(pClient), nCopyLen);
+        Storm::Source::SSTR::SStrCopy(byPacketType.bPlayerName, Clients::GetCharName(pClient), nCopyLen);
         PLAYER::PlayerMsg::BroadcastEventMessage(pGame, &byPacketType);
         Clients::CleanUpClient(pGame, Clients::GetClientNo(pClient), 1);
 
@@ -3144,7 +3144,7 @@ void __fastcall LeaveServer2(uint32_t nClientId, int32_t bBroadcastLeave) {
           Clients::GetAccountName(pClient, sEvent.szName2);
           nAddress = 0x10;
           sEvent.szName2[15] = '\0';
-          Storm::Source::SSTR::SStrCopy(sEvent.szName1, Clients::GetCharName(pClient), nAddress);
+          Storm::Source::SSTR::SStrCopy(sEvent.bPlayerName, Clients::GetCharName(pClient), nAddress);
           Clients::CleanUpClient(pGame, nClientId, (uint32_t)!bSaveComplete);
           if (bBroadcastLeave) {
             PLAYER::PlayerMsg::BroadcastEventMessage(pGame, &sEvent);

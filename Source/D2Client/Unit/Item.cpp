@@ -298,14 +298,14 @@ static ::UNIT * __stdcall sCreateItemFromGroundPacket(uint16_t nItemX, uint16_t 
       pUnitDataItemDetails = &itemDetails;
     }
 
-    ::UNIT* pUnit = CUnit::CreateWarp(*(int32_t*)(pPacketData + 4), pUnitDataItemDetails->classId, (uint32_t)nItemX, (uint32_t)nItemY, UNIT_ITEM, (uint32_t)pUnitDataItemDetails->nAnimMode);
+    ::UNIT* pUnit = CUnit::CreateWarp(*(int32_t*)(pPacketData + 4), pUnitDataItemDetails->classId, (uint32_t)nItemX, (uint32_t)nItemY, UNIT_ITEM, (uint32_t)pUnitDataItemDetails->bMode);
     D2Common::ITEMS::Items::LoadFromSaveData(pUnit, pPacketData + 8, nDataSize, 0, nullptr, 0x60, &bLoadFailed);
     if (bLoadFailed) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacketData + 4), UNIT_ITEM);
       return nullptr;
     }
 
-    uint32_t bBoughtFlag = D2Common::ITEMS::Items::CheckFlag(pUnitDataItemDetails->flags, ITEM_FLAG_BOUGHT);
+    uint32_t bBoughtFlag = D2Common::ITEMS::Items::ITEMSTestFlags(pUnitDataItemDetails->flags, ITEM_FLAG_BOUGHT);
     if (bBoughtFlag) {
       BOOL bIdentified;
       D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEM_FLAG_BOUGHT, 0);
@@ -331,14 +331,14 @@ static ::UNIT * __stdcall sCreateItemFromBodyPacket(uint16_t nItemX, uint16_t nI
       pUnitDataItemDetails = &itemDetails;
     }
 
-    ::UNIT* pUnit = CUnit::CreateWarp(*(int32_t*)(pPacketData + 4), pUnitDataItemDetails->classId, (uint32_t)nItemX, (uint32_t)nItemY, UNIT_ITEM, (uint32_t)pUnitDataItemDetails->nAnimMode);
+    ::UNIT* pUnit = CUnit::CreateWarp(*(int32_t*)(pPacketData + 4), pUnitDataItemDetails->classId, (uint32_t)nItemX, (uint32_t)nItemY, UNIT_ITEM, (uint32_t)pUnitDataItemDetails->bMode);
     D2Common::ITEMS::Items::LoadFromSaveData(pUnit, pPacketData + 0xd, nDataSize, 0, nullptr, 0x60, &bLoadFailed);
     if (bLoadFailed) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacketData + 4), UNIT_ITEM);
       return nullptr;
     }
 
-    uint32_t bBoughtFlag = D2Common::ITEMS::Items::CheckFlag(pUnitDataItemDetails->flags, ITEM_FLAG_BOUGHT);
+    uint32_t bBoughtFlag = D2Common::ITEMS::Items::ITEMSTestFlags(pUnitDataItemDetails->flags, ITEM_FLAG_BOUGHT);
     if (bBoughtFlag) {
       BOOL bIdentified;
       D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEM_FLAG_BOUGHT, 0);
@@ -373,9 +373,9 @@ int32_t __fastcall CheckItemEquipRequirements(::UNIT * pUnit, ::UNIT * pUnit2) {
     BOOL bMeetsEquipReq = D2Common::ITEMS::Items::CheckEquipRequirements(pUnit2, pUnit, 0, nullptr, nullptr, nullptr);
     if (bMeetsEquipReq && D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pUnit2)) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
-      ::UNIT* pOtherHandItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+      ::UNIT* pOtherHandItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
       if (pOtherHandItem == pUnit2) {
-        pOtherHandItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+        pOtherHandItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
       }
 
       if (!pOtherHandItem || !D2Common::ITEMS::Items::ITEMSIsA(pOtherHandItem, D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pUnit2))) {
@@ -552,7 +552,7 @@ static void sRecalcAllEquippedItemsEBX(::UNIT * pUnit) {
     }
 
     for (int i = 0; i < 0xb; i++) {
-      ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, i);
+      ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, i);
       if (!pItem) {
         continue;
       }
@@ -578,7 +578,7 @@ static void sRecalcAllEquippedItemsEBX(::UNIT * pUnit) {
     do {
       bMore = FALSE;
       for (int i = 0; i < 0xb; i++) {
-        ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, i);
+        ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, i);
         if (!pItem) {
           continue;
         }
@@ -600,7 +600,7 @@ static void sRecalcAllEquippedItemsEBX(::UNIT * pUnit) {
     } while (bMore && nTries--);
 
     for (int i = 0; i < 0xb; i++) {
-      ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, i);
+      ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, i);
       if (pItem && D2Common::ITEMS::Items::GetItemQuality(pItem) == 5 && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0x247, ".\\UNIT\\Item.cpp")
         && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_DISABLED, 0x248, ".\\UNIT\\Item.cpp")) {
         RemoveItemStatsFromOwner(pItem, pUnit, 1, 0);
@@ -940,7 +940,7 @@ uint32_t __fastcall SetItemInBodyLocation(D2InventoryStrc * pInventory, ::UNIT *
       return 0;
     }
 
-    ::UNIT* pExistingItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc);
+    ::UNIT* pExistingItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eBodyLoc);
     if (pExistingItem) {
       D2Common::INVENTORY::Inventory::Unknown5(pInventory, eBodyLoc);
     }
@@ -1443,7 +1443,7 @@ void __fastcall HandleItemPickedFromGround(uint8_t * pBytes) {
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 8, pBytes[2] - 8, 0, &stItemDetails);
     D2InventoryStrc* pInventory = Player::GetPlayerUnitUI()->pInventory;
-    if (stItemDetails.nAnimMode != ITEM_MODE_HAND) {
+    if (stItemDetails.bMode != ITEM_MODE_HAND) {
       return;
     }
     if (CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM)) {
@@ -1477,7 +1477,7 @@ void __fastcall HandleItemDroppedToGround(uint8_t * pBytes) {
         Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
       }
 
-      if (D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
+      if (D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
         CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
         pItem = sCreateItemFromGroundPacket(stItemDetails.x, stItemDetails.y, 0, pBytes, &stItemDetails);
       }
@@ -1603,7 +1603,7 @@ void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
     ::UNIT* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
     ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (pItem) {
-      if (D2Common::ITEMS::Items::CheckFlag(sItemDetails.flags, ITEM_FLAG_RECREATE)) {
+      if (D2Common::ITEMS::Items::ITEMSTestFlags(sItemDetails.flags, ITEM_FLAG_RECREATE)) {
         if (D2Common::INVENTORY::Inventory::RemoveItem(pPlayerUnit_lcl->pInventory, pItem)) {
           eInventoryPage eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
           int32_t nRecordId = D2Common::Units::GetInventoryRecordId(pPlayerUnit_lcl, eInvPage, GAME::Game::CheckExpansion());
@@ -1618,7 +1618,7 @@ void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
           return;
         }
       } else {
-        sDropItemToGroundWithMode(pItem, sItemDetails.x, sItemDetails.y, sItemDetails.nAnimMode, 0, sItemDetails.nInvPage);
+        sDropItemToGroundWithMode(pItem, sItemDetails.x, sItemDetails.y, sItemDetails.bMode, 0, sItemDetails.nInvPage);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, 0xffffffff, 0);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, sItemDetails.flags, 1);
       }
@@ -1701,8 +1701,8 @@ void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
     UI::Inv::ResetHoverAndContextState();
     RemoveItemStatsFromOwner(pItem, pOwnerUnit, 0, 0);
 
-    if (!D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_REMOVED)) {
-      if (D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
+    if (!D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_REMOVED)) {
+      if (D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
         CUnit::RemoveObjectFromServerObjectTable(pPacket->nItemGUID, UNIT_ITEM);
         pItem = sCreateItemFromBodyPacket(0, 0, 0, (uint8_t*)pPacket, &stItemDetails);
         if (!pItem) {
@@ -1710,7 +1710,7 @@ void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
           exit(-1);
         }
       } else {
-        sDropItemToGroundWithMode(pItem, stItemDetails.x, stItemDetails.x, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
+        sDropItemToGroundWithMode(pItem, stItemDetails.x, stItemDetails.x, stItemDetails.bMode, 0, stItemDetails.nInvPage);
       }
 
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
@@ -1756,11 +1756,11 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
 
     ::UNIT* pItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (pItem) {
-      if (D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
+      if (D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
         sRemoveEquippedItemForSwap(pItem, pOwnerUnit);
         pItem = sCreateItemFromBodyPacket(0, 0, 0, pBytes, &stItemDetails);
       } else {
-        sDropItemToGroundWithMode(pItem, 0, 0, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
+        sDropItemToGroundWithMode(pItem, 0, 0, stItemDetails.bMode, 0, stItemDetails.nInvPage);
       }
     } else {
       pItem = sCreateItemFromBodyPacket(0, 0, pOwnerUnit == pLocalPlayer, pBytes, &stItemDetails);
@@ -1807,7 +1807,7 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
     Engine::Gfx::LoadUnitModeCof(pOwnerUnit, 0);
     if (pOwnerUnit == pLocalPlayer) {
       sSaveWeaponHandClassId(pItem, stItemDetails.nBodyLoc);
-      bResult = D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_IGNORE);
+      bResult = D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_IGNORE);
       pInventory = pOwnerInventory;
       if (!bResult) {
         D2Common::INVENTORY::Inventory::SetCursorItem(pOwnerInventory, nullptr);
@@ -1863,7 +1863,7 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
     }
 
     D2InventoryStrc* pInventory = pOwnerUnit->pInventory;
-    ::UNIT* pOpposite = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nSwappedBodyLoc);
+    ::UNIT* pOpposite = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nSwappedBodyLoc);
     if (!pOpposite) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ef);
       exit(-1);
@@ -1904,7 +1904,7 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
     RemoveUninterruptableState(pOpposite);
     ::UNIT* pHandItem = CUnit::UnitGetFromId(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (pHandItem) {
-      if (D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
+      if (D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
         CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
         pHandItem = sCreateItemFromBodyPacket(0, 0, 0, pBytes, &stItemDetails);
         if (!pHandItem) {
@@ -1912,7 +1912,7 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
           exit(-1);
         }
       } else {
-        sDropItemToGroundWithMode(pHandItem, 0, 0, (uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
+        sDropItemToGroundWithMode(pHandItem, 0, 0, (uint32_t)stItemDetails.bMode, 0, stItemDetails.nInvPage);
       }
     } else {
       pHandItem = sCreateItemFromBodyPacket(0, 0, 0, pBytes, &stItemDetails);
@@ -1978,7 +1978,7 @@ void __fastcall HandleItemUnequip(uint8_t * pBytes) {
       exit(-1);
     }
 
-    ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, stItemDetails.nBodyLoc);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, stItemDetails.nBodyLoc);
     if (!pItem) {
       return;
     }
@@ -2003,8 +2003,8 @@ void __fastcall HandleItemUnequip(uint8_t * pBytes) {
         gnWeaponHandClassId_Left = 0;
       }
 
-      if (!D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_REMOVED)) {
-        if (D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
+      if (!D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_REMOVED)) {
+        if (D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
           CUnit::RemoveObjectFromServerObjectTable(pPacket->nItemGUID, UNIT_ITEM);
           pItem = sCreateItemFromBodyPacket(0, 0, 0, (uint8_t*)pPacket, &stItemDetails);
           if (!pItem) {
@@ -2012,7 +2012,7 @@ void __fastcall HandleItemUnequip(uint8_t * pBytes) {
             exit(-1);
           }
         } else {
-          sDropItemToGroundWithMode(pItem, 0, 0, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
+          sDropItemToGroundWithMode(pItem, 0, 0, stItemDetails.bMode, 0, stItemDetails.nInvPage);
         }
 
         D2Common::ITEMS::Items::SetBodyLoc(pItem, INVBODYLOC_NONE);
@@ -2049,7 +2049,7 @@ void __stdcall HandleSwapBodyEquipItem(uint8_t * pPacket, D2UnitDataItemDetailsS
     }
 
     ::UNIT* pHandItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
-    if (D2Common::ITEMS::Items::CheckFlag(pItemDetails->flags, ITEM_FLAG_RECREATE)) {
+    if (D2Common::ITEMS::Items::ITEMSTestFlags(pItemDetails->flags, ITEM_FLAG_RECREATE)) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacket + 4), UNIT_ITEM);
       pHandItem = sCreateItemFromBodyPacket(0, 0, 0, pPacket, pItemDetails);
       if (!pHandItem) {
@@ -2057,7 +2057,7 @@ void __stdcall HandleSwapBodyEquipItem(uint8_t * pPacket, D2UnitDataItemDetailsS
         exit(-1);
       }
     } else {
-      sDropItemToGroundWithMode(pHandItem, 0, 0, pItemDetails->nAnimMode, 0, pItemDetails->nInvPage);
+      sDropItemToGroundWithMode(pHandItem, 0, 0, pItemDetails->bMode, 0, pItemDetails->nInvPage);
     }
 
     D2Common::ITEMS::Items::SetBodyLoc(pHandItem, pItemDetails->nBodyLoc);
@@ -2110,7 +2110,7 @@ static void __stdcall sHandleSwapBodyUnequipItem(uint8_t * pPacketData, D2UnitDa
       exit(-1);
     }
 
-    ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, (uint32_t)pUnitDataItemDetails->nBodyLoc);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, (uint32_t)pUnitDataItemDetails->nBodyLoc);
     Units::IfPlayer(pUnit);
     D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pItem);
     Engine::Gfx::ClearAllModeFlags(pUnit, (uint32_t)pPacketData[3]);
@@ -2128,7 +2128,7 @@ static void __stdcall sHandleSwapBodyUnequipItem(uint8_t * pPacketData, D2UnitDa
 
     D2Common::ProcessSetItemEquip(pUnit, pRemove, 1, 1);
     D2Common::INVENTORY::Inventory::Unknown5(pInventory, (uint32_t)pUnitDataItemDetails->nBodyLoc);
-    if (D2Common::ITEMS::Items::CheckFlag(pUnitDataItemDetails->flags, ITEM_FLAG_RECREATE)) {
+    if (D2Common::ITEMS::Items::ITEMSTestFlags(pUnitDataItemDetails->flags, ITEM_FLAG_RECREATE)) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacketData + 4), UNIT_ITEM);
       if (pUnit == Player::GetPlayerUnitUI()) {
         pItem = sCreateItemFromBodyPacket(0, 0, 0, pPacketData, pUnitDataItemDetails);
@@ -2138,7 +2138,7 @@ static void __stdcall sHandleSwapBodyUnequipItem(uint8_t * pPacketData, D2UnitDa
         }
       }
     } else {
-      sDropItemToGroundWithMode(pItem, 0, 0, (uint32_t)pUnitDataItemDetails->nAnimMode, 0, pUnitDataItemDetails->nInvPage);
+      sDropItemToGroundWithMode(pItem, 0, 0, (uint32_t)pUnitDataItemDetails->bMode, 0, pUnitDataItemDetails->nInvPage);
     }
     if (pUnit != Player::GetPlayerUnitUI()) {
       return;
@@ -2155,13 +2155,13 @@ static void __stdcall sHandleSwapBodyUnequipItem(uint8_t * pPacketData, D2UnitDa
 void __fastcall HandleItemSwapBodyItem(uint8_t * pBytes) {
     D2UnitDataItemDetailsStrc stItemDetails;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 0xd, pBytes[2] - 0xd, 0, &stItemDetails);
-    uint32_t nFlagResult = D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_ADDED);
+    uint32_t nFlagResult = D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_ADDED);
     if (nFlagResult) {
       HandleSwapBodyEquipItem(pBytes, &stItemDetails);
       return;
     }
 
-    nFlagResult = D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_TAKEN);
+    nFlagResult = D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_TAKEN);
     if (!nFlagResult) {
       return;
     }
@@ -2188,7 +2188,7 @@ static void __stdcall sHandleWeaponSwitchItems(D2UnitDataItemDetailsStrc * pUnit
       exit(-1);
     }
 
-    if (!D2Common::ITEMS::Items::CheckFlag(pUnitDataItemDetails->flags, ITEM_FLAG_RECREATE)) {
+    if (!D2Common::ITEMS::Items::ITEMSTestFlags(pUnitDataItemDetails->flags, ITEM_FLAG_RECREATE)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x755);
       exit(-1);
     }
@@ -2199,7 +2199,7 @@ static void __stdcall sHandleWeaponSwitchItems(D2UnitDataItemDetailsStrc * pUnit
       sRemoveEquippedItemForSwap(pOldItem, pUnit);
     }
 
-    ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, (uint32_t)pUnitDataItemDetails->nBodyLoc);
+    ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, (uint32_t)pUnitDataItemDetails->nBodyLoc);
     if (pBodyItem) {
       sRemoveEquippedItemForSwap(pBodyItem, pUnit);
     }
@@ -2274,7 +2274,7 @@ void __fastcall D2GSHandleItemAddQuantity(uint8_t * pPacket) {
       }
 
       eD2ItemFlag2 = ITEM_FLAG_IGNORE;
-      bIsIgnore = D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem), eD2ItemFlag2);
+      bIsIgnore = D2Common::ITEMS::Items::ITEMSTestFlags(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem), eD2ItemFlag2);
       if (!bIsIgnore) {
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
         pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
@@ -2352,7 +2352,7 @@ void __fastcall HandleItemInShop(uint8_t * pPacket) {
       D2Common::ITEMS::Items::SetItemDataPage(pItem, stItemDetails.nInvPage);
     } else {
       D2Common::INVENTORY::Inventory::CheckDoItemBelongToInventory(pInventory, pItem);
-      if (D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
+      if (D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_RECREATE)) {
         CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacket + 4), UNIT_ITEM);
         pItem = sCreateItemFromGroundPacket(0, 0, 0, pPacket, &stItemDetails);
         if (!pItem) {
@@ -2388,7 +2388,7 @@ static void sHandleSwapContainerNewItem(uint8_t * pPacketData, D2UnitDataItemDet
     }
 
     ::UNIT* pHandItem = CUnit::UnitGetFromId(*(int32_t*)(pPacketData + 4), UNIT_ITEM);
-    if (D2Common::ITEMS::Items::CheckFlag(pUnitDataItemDetails->flags, ITEM_FLAG_RECREATE)) {
+    if (D2Common::ITEMS::Items::ITEMSTestFlags(pUnitDataItemDetails->flags, ITEM_FLAG_RECREATE)) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacketData + 4), UNIT_ITEM);
       pHandItem = sCreateItemFromGroundPacket(0, 0, 0, pPacketData, pUnitDataItemDetails);
       if (!pHandItem) {
@@ -2396,7 +2396,7 @@ static void sHandleSwapContainerNewItem(uint8_t * pPacketData, D2UnitDataItemDet
         exit(-1);
       }
     } else {
-      sDropItemToGroundWithMode(pHandItem, 0, 0, pUnitDataItemDetails->nAnimMode, 0, pUnitDataItemDetails->nInvPage);
+      sDropItemToGroundWithMode(pHandItem, 0, 0, pUnitDataItemDetails->bMode, 0, pUnitDataItemDetails->nInvPage);
     }
 
     D2InventoryStrc* pInventory = pUnit->pInventory;
@@ -2462,7 +2462,7 @@ static void __stdcall sHandleSwapContainerOldItem(uint8_t * pPacketData, D2UnitD
     int nRecordId = D2Common::Units::GetInventoryRecordId(pUnit, nInvPage, GAME::Game::CheckExpansion());
     D2Common::INVENTORY::Inventory::CheckDebug(".\\UNIT\\Item.cpp", 0x8b4, pInventory, (uint32_t)pUnitDataItemDetails->x, (uint32_t)pUnitDataItemDetails->y, (eInventoryPage)nRecordId, 1, nInvPage);
     UI::Inv::ResetHoverAndContextState();
-    if (D2Common::ITEMS::Items::CheckFlag(pUnitDataItemDetails->flags, ITEM_FLAG_RECREATE)) {
+    if (D2Common::ITEMS::Items::ITEMSTestFlags(pUnitDataItemDetails->flags, ITEM_FLAG_RECREATE)) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacketData + 4), UNIT_ITEM);
       pItem = sCreateItemFromGroundPacket(0, 0, 0, pPacketData, pUnitDataItemDetails);
       if (!pItem) {
@@ -2470,7 +2470,7 @@ static void __stdcall sHandleSwapContainerOldItem(uint8_t * pPacketData, D2UnitD
         exit(-1);
       }
     } else {
-      sDropItemToGroundWithMode(pItem, 0, 0, (uint32_t)pUnitDataItemDetails->nAnimMode, 0, pUnitDataItemDetails->nInvPage);
+      sDropItemToGroundWithMode(pItem, 0, 0, (uint32_t)pUnitDataItemDetails->bMode, 0, pUnitDataItemDetails->nInvPage);
     }
 
     D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pItem);
@@ -2515,7 +2515,7 @@ void __fastcall HandleItemPutInBelt(uint8_t * pPacket) {
       ::UNIT* pUnit;
       pUnit = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
       if (pUnit) {
-        sDropItemToGroundWithMode(pUnit, 0, 0, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
+        sDropItemToGroundWithMode(pUnit, 0, 0, stItemDetails.bMode, 0, stItemDetails.nInvPage);
       } else {
         pUnit = sCreateItemFromGroundPacket(0, 0, 1, pPacket, &stItemDetails);
       }
@@ -2601,9 +2601,9 @@ void __fastcall HandleItemRemoveFromBelt(uint8_t * pPacket) {
       UI::Panel::SetBeltSlotHasItem((uint32_t)stItemDetails.x, 0);
       RemoveItemStatsFromOwner(pBeltItem, pUnit, 0, 0);
 
-      bIsRemoved = D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_REMOVED);
+      bIsRemoved = D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_REMOVED);
       if (!bIsRemoved) {
-        sDropItemToGroundWithMode(pBeltItem, 0, 0, (uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
+        sDropItemToGroundWithMode(pBeltItem, 0, 0, (uint32_t)stItemDetails.bMode, 0, stItemDetails.nInvPage);
         pInventory = pInventorySaved;
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventorySaved, pBeltItem);
         pUnit = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
@@ -2631,7 +2631,7 @@ static void __stdcall sHandleSwapBeltNewItem(uint8_t * pPacket, D2UnitDataItemDe
       return;
     }
 
-    sDropItemToGroundWithMode(pItem, 0, 0, pItemDetails->nAnimMode, 0, pItemDetails->nInvPage);
+    sDropItemToGroundWithMode(pItem, 0, 0, pItemDetails->bMode, 0, pItemDetails->nInvPage);
     D2InventoryStrc* pInventory = pUnit->pInventory;
     if (!pInventory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x963);
@@ -2686,7 +2686,7 @@ void __stdcall HandleSwapBeltOldItem(uint8_t * pBytes, D2UnitDataItemDetailsStrc
         RemoveItemStatsFromOwner(pItem, pPlayer, 0, 0);
 
         D2Common::INVENTORY::Inventory::OnBeltChanged(pInventory, (uint32_t)itemDetails->x);
-        sDropItemToGroundWithMode(pItem, 0, 0, (uint32_t)itemDetails->nAnimMode, 0, itemDetails->nInvPage);
+        sDropItemToGroundWithMode(pItem, 0, 0, (uint32_t)itemDetails->bMode, 0, itemDetails->nInvPage);
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pItem);
         pPlayer = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
         Cursor::ItemSetItemOnHand(pPlayer);
@@ -2793,7 +2793,7 @@ void __fastcall HandleItemAutoUnequip(uint8_t * pPacketData) {
       exit(-1);
     } else {
       ::UNIT* pRemove;
-      pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, (uint32_t)*(uint32_t*)((char*)&sItemDetails + 16) >> 8 & 0xff);
+      pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, (uint32_t)*(uint32_t*)((char*)&sItemDetails + 16) >> 8 & 0xff);
       if (!pItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaa9);
         exit(-1);
@@ -2817,7 +2817,7 @@ void __fastcall HandleItemAutoUnequip(uint8_t * pPacketData) {
           RemoveUninterruptableState(pRemove);
           D2Common::INVENTORY::Inventory::Unknown5(pInventory, (uint32_t)*(uint32_t*)((char*)&sItemDetails + 16) >> 8 & 0xff);
           Engine::Gfx::LoadUnitModeCof(pOwnerUnit, 0);
-          nItemComponent = D2Common::ITEMS::Items::CheckFlag(sItemDetails.flags, ITEM_FLAG_RECREATE);
+          nItemComponent = D2Common::ITEMS::Items::ITEMSTestFlags(sItemDetails.flags, ITEM_FLAG_RECREATE);
           if (nItemComponent) {
             CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacketData + 4), UNIT_ITEM);
             pPlayer = Player::GetPlayerUnitUI();
@@ -2829,7 +2829,7 @@ void __fastcall HandleItemAutoUnequip(uint8_t * pPacketData) {
               }
             }
           } else {
-            sDropItemToGroundWithMode(pItem, 0, 0, (uint32_t)sItemDetails.nAnimMode, 0, sItemDetails.nInvPage);
+            sDropItemToGroundWithMode(pItem, 0, 0, (uint32_t)sItemDetails.bMode, 0, sItemDetails.nInvPage);
           }
 
           pRemove = Player::GetPlayerUnitUI();
@@ -2880,7 +2880,7 @@ void __fastcall HandleItemInSocket(uint8_t * pPacket) {
 
     ::UNIT* pSocketItem = CUnit::UnitGetFromId(*(int32_t*)(pPacket + 4), UNIT_ITEM);
     if (pSocketItem) {
-      sDropItemToGroundWithMode(pSocketItem, stItemDetails.x, stItemDetails.y, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
+      sDropItemToGroundWithMode(pSocketItem, stItemDetails.x, stItemDetails.y, stItemDetails.bMode, 0, stItemDetails.nInvPage);
     } else {
       pSocketItem = sCreateItemFromBodyPacket(0, 0, 0, pPacket, &stItemDetails);
     }
@@ -2890,7 +2890,7 @@ void __fastcall HandleItemInSocket(uint8_t * pPacket) {
     }
 
     if (D2Common::INVENTORY::Inventory::PutItemInInventory(pOwner->pInventory, pSocketItem, 1)) {
-      if (!D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_IGNORE)) {
+      if (!D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_IGNORE)) {
         ::UNIT* pLocalPlayer = Player::GetPlayerUnitUI();
         D2InventoryStrc* pCtrlInventory = pLocalPlayer->pInventory;
         if (!pCtrlInventory) {
@@ -2952,7 +2952,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
       UI::ui::SendMouseMoveMessage();
     }
 
-    uint32_t bIsReload = D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_RECREATE);
+    uint32_t bIsReload = D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_RECREATE);
     if (bIsReload) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacket + 4), UNIT_ITEM);
       pGridItem = sCreateItemFromBodyPacket(0, 0, 0, pPacket, &stItemDetails);
@@ -2968,7 +2968,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
           exit(-1);
         }
       } else {
-        sDropItemToGroundWithMode(pGridItem, 0, 0, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
+        sDropItemToGroundWithMode(pGridItem, 0, 0, stItemDetails.bMode, 0, stItemDetails.nInvPage);
       }
     }
 
@@ -3020,7 +3020,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
       return nullptr;
     }
 
-    const uint8_t nAnimMode = stItemDetails.nAnimMode;
+    const uint8_t nAnimMode = stItemDetails.bMode;
     if (pUnit == pLocalPlayer && nAnimMode == ITEM_MODE_INVGRID) {
       pGridItem = CUnit::UnitGetFromId(*(int32_t*)(pbPacket + 4), UNIT_ITEM);
       if (pGridItem) {
@@ -3050,7 +3050,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
 
       UI::ui::SendMouseMoveMessage();
     } else if (nAnimMode == ITEM_MODE_INVBODY) {
-      ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, stItemDetails.nBodyLoc);
+      ::UNIT* pBodyItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, stItemDetails.nBodyLoc);
       Units::IfPlayer(pUnit);
       if (!pBodyItem) {
         return nullptr;
@@ -3106,7 +3106,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       if (pUnit == pLocalPlayer) {
         sSaveWeaponHandClassId(pGridItem, stItemDetails.nBodyLoc);
-        if (!D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_IGNORE)) {
+        if (!D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_IGNORE)) {
           D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
           Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
         }
@@ -3134,7 +3134,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
 
         UI::Panel::ClearBeltSlotHover();
         pGridItem = sCreateItemFromBodyPacket(0, 0, 0, pbPacket, &stItemDetails);
-        if (stItemDetails.nAnimMode != ITEM_MODE_INVBELT) {
+        if (stItemDetails.bMode != ITEM_MODE_INVBELT) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc69);
           exit(-1);
         }
@@ -3155,7 +3155,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
 
           UI::Panel::SetBeltSlotHasItem(D2Common::Units::GetXPosFromDynamicPathUnit(pGridItem), 1);
           UI::ui::SendMouseMoveMessage();
-          if (D2Common::ITEMS::Items::CheckFlag(stItemDetails.flags, ITEM_FLAG_SORTED)) {
+          if (D2Common::ITEMS::Items::ITEMSTestFlags(stItemDetails.flags, ITEM_FLAG_SORTED)) {
             Engine::Gfx::AddOverlayToUnit(pGridItem, OVERLAY_itemgleam, 2, 0, 0, 0, 0, 0);
           }
         } else {

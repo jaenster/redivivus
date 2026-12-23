@@ -307,7 +307,7 @@ TEST_CASE("d2game items2: EquipStoredItem moves a pack item onto the body when t
     REQUIRE(IMode::EquipStoredItem(Town().pGame, pPlayer, (int32_t)UnitGetId(pCap), INVBODYLOC_HEAD) == 1);
     CHECK(ModeOf(pCap) == ITEM_MODE_INVBODY);
     CHECK(CItems::GetBodyLocation(pCap) == INVBODYLOC_HEAD);
-    CHECK(Inv::GetItemByGridOffset(InvOf(pPlayer), INVBODYLOC_HEAD) == pCap);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(InvOf(pPlayer), INVBODYLOC_HEAD) == pCap);
     // The cap's armor class counts on the player now.
     CHECK(Stat(pPlayer, UNITSTAT_armorclass) >= Stat(pCap, UNITSTAT_armorclass));
 }

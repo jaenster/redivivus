@@ -25,7 +25,7 @@ constexpr int32_t kUnaccept = 7;
 constexpr int32_t kOfferGold = 8;
 
 D2UnitDataPlayerStrc * Data(UNIT * pPlayer) {
-    return D2Common::Units::GetPlayerData(pPlayer);
+    return D2Common::Units::UnitGetPlayerInfo(pPlayer);
 }
 
 std::string Bytes(std::initializer_list<uint8_t> a) {

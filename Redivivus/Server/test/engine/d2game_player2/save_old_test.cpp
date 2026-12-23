@@ -194,7 +194,7 @@ TEST_CASE("d2game player: a version 0x5b save loads through the old-format reade
         REQUIRE(pFire != nullptr);
         CHECK(D2Common::Skills::GetSkillLevel(pUnit, pMagic, 0) == 3);
         CHECK(D2Common::Skills::GetSkillLevel(pUnit, pFire, 0) == 1);
-        CHECK(D2Common::Units::GetPlayerData(pUnit)->eRightSkillId == 6);
+        CHECK(D2Common::Units::UnitGetPlayerInfo(pUnit)->eRightSkillId == 6);
         int nSkill = 0;
         uint32_t nHand = 0;
         int nItem = 0;

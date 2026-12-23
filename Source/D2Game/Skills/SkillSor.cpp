@@ -48,7 +48,7 @@ static void sOnInfernoExpire(::UNIT * pUnit, ::SGAMEDATA * pGame) {
       int nMonStatIdx;
       nMonStatIdx = UnitGetClass(pUnit);
       if (nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-        nMonStatIdx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatIdx].MonStatsEx;
+        nMonStatIdx = (int)D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatIdx].MonStatsEx;
         D2MonStats2Txt* pMonStatsExTxt = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatIdx : nullptr;
         if (pMonStatsExTxt) {
           nFrames = (uint32_t)pMonStatsExTxt->byInfernoLen;

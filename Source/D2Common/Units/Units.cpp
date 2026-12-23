@@ -812,7 +812,7 @@ int32_t __fastcall GetCollisionType(UNIT * pUnit) {
       case UNIT_OBJECT:
         {
           pObjectsTxt = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine;
-          if (pObjectsTxt->IsDoor) {
+          if (pObjectsTxt->UnitIsDoor) {
             if (pObjectsTxt->BlocksVis) {
               return 0x806;
             }
@@ -999,7 +999,7 @@ void __stdcall SetAnimSpeedForMonster(UNIT * pUnit) {
           int nClassId = UnitGetClass(pUnit);
           D2MonStatsTxt* pMonStatsTxt = nullptr;
           if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats) {
-            pMonStatsTxt = &ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+            pMonStatsTxt = &ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId];
           }
           if (!pMonStatsTxt) {
             pUnit->nAnimSpeed = 0;
@@ -1300,7 +1300,7 @@ static int32_t __stdcall sGetBaseWalkVelocity(UNIT_TYPE eUnitType, int32_t nClas
         }
       case UNIT_MONSTER:
         {
-          D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr; // steer-ok: row select before the field load, as the asm computes it
+          D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr; // steer-ok: row select before the field load, as the asm computes it
           return pMonStatsTxt->Velocity << 8;
         }
       default:
@@ -1321,7 +1321,7 @@ static int32_t sGetAnimFrameTime(UNIT_TYPE eUnitType, int32_t nClassId, int32_t 
           if (nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nMonsterStats) {
             pMonStatsTxt = 0;
           } else {
-            pMonStatsTxt = ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+            pMonStatsTxt = ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId;
           }
           if (nAnimMode != MMODE_RUN) {
             return (int)pMonStatsTxt->wWalkAnimSpeed;
@@ -1676,13 +1676,13 @@ D2SkillStrc * __stdcall GetSkillFromSkillId(UNIT * pUnit, eD2Skills eSkill) {
 }
 
 // 1.14d mac: 00190958
-BOOL __stdcall IsDoor(UNIT * pUnit) {
+BOOL __stdcall UnitIsDoor(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe10);
       exit(-1);
     }
     if (UnitGetType(pUnit) == UNIT_OBJECT) {
-      return (uint32_t)pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->IsDoor;
+      return (uint32_t)pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->UnitIsDoor;
     }
 
     return 0;
@@ -2035,7 +2035,7 @@ char * __stdcall GetPlayerName(UNIT * pUnit) {
 }
 
 // 1.14d mac: 00191451
-D2UnitDataPlayerStrc * __stdcall GetPlayerData(UNIT * pUnit) {
+D2UnitDataPlayerStrc * __stdcall UnitGetPlayerInfo(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb4);
       exit(-1);
@@ -2321,7 +2321,7 @@ int32_t __stdcall GetBlockRate(UNIT * pUnit, BOOL bExpansion) {
         nShieldFlag = 0;
         if (pUnit) {
           nClassId = UnitGetClass(pUnit);
-          pMonStats = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+          pMonStats = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
           if (pMonStats) {
             nShieldFlag = (uint32_t)pMonStats->aFlagBytes[3] & Fog::BitBuffer::gadwBitMasks[2];
           }
@@ -2975,7 +2975,7 @@ uint32_t __stdcall GetStashGoldLimit(UNIT * pUnit) {
 
 // 1.14d mac: 00192f6f
 BOOL __fastcall CanSwitchAI(int32_t nMonsterId) {
-    D2MonStatsTxt* pMonStats = nMonsterId >= 0 && nMonsterId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterId : nullptr;
+    D2MonStatsTxt* pMonStats = nMonsterId >= 0 && nMonsterId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonsterId : nullptr;
     if (!pMonStats) {
       return 0;
     }
@@ -3524,13 +3524,13 @@ uint8_t __stdcall GetItemComponent(UNIT * pUnit, UNIT * pItem) {
     if (eBodyLoc == INVBODYLOC_LARM || eBodyLoc == INVBODYLOC_RARM) {
       UNIT* pRightArmItem;
       pInventory = pUnit->pInventory;
-      pRightArmItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+      pRightArmItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
       bNotBroken = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightArmItem);
       if (!bNotBroken) {
         pRightArmItem = 0;
       }
 
-      pLeftArmItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+      pLeftArmItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
       bNotBroken = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftArmItem);
       if (!bNotBroken) {
         pLeftArmItem = 0;
@@ -3755,12 +3755,12 @@ void __stdcall UpdateAnimSpeed(UNIT * pUnit, char * szFile, int32_t nLine) {
       int32_t nRate = nFasterAttackRate + Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_attackrate, 0);
       if (CanDualWield(pUnit)) {
         D2InventoryStrc* pInventory = pUnit->pInventory;
-        UNIT* pRightHandItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+        UNIT* pRightHandItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
         if (!ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightHandItem)) {
           pRightHandItem = nullptr;
         }
 
-        UNIT* pLeftHandItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+        UNIT* pLeftHandItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
         if (!ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftHandItem)) {
           pLeftHandItem = nullptr;
         }

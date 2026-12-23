@@ -411,7 +411,7 @@ void __fastcall CelCmpCompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pSr
       exit(-1);
     }
 
-    for (int iFrame = 0; iFrame < pSrcCelFile->nSubTiles; iFrame++) {
+    for (int iFrame = 0; iFrame < pSrcCelFile->nCompCount; iFrame++) {
       D2GroundSubTileStrc* pDstFrame = &pDstCelFile->ptCompArray[iFrame];
       D2GroundSubTileStrc* pSrcFrameData = &pSrcCelFile->ptCompArray[iFrame];
       *pDstFrame = *pSrcFrameData;

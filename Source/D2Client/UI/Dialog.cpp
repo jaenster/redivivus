@@ -149,11 +149,11 @@ static void sScrollNpcMenuList(D2DialogStrc * pDialog, int32_t nScrollDelta) {
     int iSelectedIndex = pDialog->nSelectedLine;
     do {
       iSelectedIndex += nScrollDelta;
-      if (!(iSelectedIndex < pDialog->nSubCounter)) {
+      if (!(iSelectedIndex < pDialog->NumLines)) {
         iSelectedIndex = 0;
       } else {
         if (iSelectedIndex < 0) {
-          iSelectedIndex = pDialog->nSubCounter - 1;
+          iSelectedIndex = pDialog->NumLines - 1;
         }
       }
     } while (!pDialog->aStringData[iSelectedIndex].nCallbackParam);
@@ -164,7 +164,7 @@ static void sScrollNpcMenuList(D2DialogStrc * pDialog, int32_t nScrollDelta) {
 
 // Selects the dialog's first line that can be clicked.
 static D2_FORCEINLINE void SelectFirstClickableLine(D2DialogStrc * pDialog) {
-    for (int nLine = 0; nLine < pDialog->nSubCounter; nLine++) {
+    for (int nLine = 0; nLine < pDialog->NumLines; nLine++) {
       if (pDialog->aStringData[nLine].nCallbackParam) {
         pDialog->nSelectedLine = nLine;
         return;
@@ -178,7 +178,7 @@ static int32_t sHandleMouseUpEvent(D2DialogStrc * pDialog, PARAMS * pMsg) {
       const int nMouseX = pMsg->lparam.sMousePos.nMouseX;
       const int nMouseY = pMsg->lparam.sMousePos.nMouseY;
       int nScrollOffset = 0;
-      for (int i = 0; i < pDialog->nSubCounter; i++) {
+      for (int i = 0; i < pDialog->NumLines; i++) {
         if (pDialog->aStringData[i].nCallbackParam == 1 && nMouseX > pDialog->pCoords2.x + 0xf && nMouseX < pDialog->pCoords2.x + pDialog->nBackgroundWidth - 0xf
           && nMouseY > pDialog->pCoords2.y + pDialog->aStringData[i].nYPos + nScrollOffset - 0xb
           && nMouseY < pDialog->pCoords2.y + pDialog->aStringData[i].nYPos + nScrollOffset + 4) {
@@ -288,7 +288,7 @@ void __stdcall InputDialogMouseUp(PARAMS * pMsg) {
       }
 
       nLine = sHandleMouseUpEvent(pDialog, pMsg);
-      if (pDialog->nHighlightFrame != nLine || nLine < 0 || nLine >= pDialog->nSubCounter || (pfnOnClick = pDialog->aStringData[pDialog->nSelectedLine].fpOnClick , !pfnOnClick)) {
+      if (pDialog->nHighlightFrame != nLine || nLine < 0 || nLine >= pDialog->NumLines || (pfnOnClick = pDialog->aStringData[pDialog->nSelectedLine].fpOnClick , !pfnOnClick)) {
         pDialog->nDrawMode = 0;
         return;
       }
@@ -672,7 +672,7 @@ void __stdcall InputDialogEnterKey(PARAMS * pMsg) {
     }
 
     iSelectedLine = pDialog->nSelectedLine;
-    if (iSelectedLine < 0 || iSelectedLine >= pDialog->nSubCounter) {
+    if (iSelectedLine < 0 || iSelectedLine >= pDialog->NumLines) {
       SelectFirstClickableLine(pDialog);
     } else {
       pfnCallback = pDialog->aStringData[iSelectedLine].fpOnClick;
@@ -755,13 +755,13 @@ static void InitDialog(D2DialogStrc * pDialog) {
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->nBackgroundWidth = 0;
     pDialog->nBackgroundHeight = 0;
-    pDialog->nSubCounter = 0;
+    pDialog->NumLines = 0;
     pDialog->nClickableCount = 0;
     pDialog->pCoords2.x = 0;
     pDialog->pCoords2.y = 0;
     pDialog->pDialogSub = 0;
     pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
+    pDialog->eHighlight = 2;
 }
 
 // 1.14d mac: 000a32a7
@@ -828,16 +828,16 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->nBackgroundWidth = 0;
     pDialog->nBackgroundHeight = 0;
-    pDialog->nSubCounter = 0;
+    pDialog->NumLines = 0;
     pDialog->nClickableCount = 0;
     pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
+    pDialog->eHighlight = 2;
     pDialog->pCoords2.x = 0;
     pDialog->pCoords2.y = 0;
     pDialog->pDialogSub = 0;
     pDialog->fpDialogFunc1 = nfpDialogFunc;
     pDialog->fpDialogFunc2 = fpDialogFunc2;
-    pDialog->nAutoLayout = 0;
+    pDialog->bAutoSize = 0;
     pDialog->nLayoutMode = 0;
     DWORD nTickcount = GetTickCount();
     pDialog->nTickcount = nTickcount;
@@ -898,12 +898,12 @@ D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc f
     pDialog->pCoords2.x = nX;
     pDialog->fpDialogFunc1 = fpDialogFunc1;
     pDialog->fpDialogFunc2 = fpDialogFunc2;
-    pDialog->nAutoLayout = nAutoLayout;
+    pDialog->bAutoSize = nAutoLayout;
     pDialog->nBackgroundHeight = 0;
-    pDialog->nSubCounter = 0;
+    pDialog->NumLines = 0;
     pDialog->nClickableCount = 0;
     pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
+    pDialog->eHighlight = 2;
     pDialog->pDialogSub = 0;
     pDialog->pCoords.y = nY;
     pDialog->pCoords2.y = nY;
@@ -1020,7 +1020,7 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
       nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
       nYAccum = 0;
       nStringIdx = 0;
-      if (pDialog->nSubCounter > 0) {
+      if (pDialog->NumLines > 0) {
         do {
           nFont = pDialog->aStringData[nStringIdx].nLineType;
           D2Win::Src::D2WinFont::SetAndReturnLastFont(pDialog->aStringData[nStringIdx].nFont);
@@ -1030,10 +1030,10 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
           nColor_lcl += pDialog->aStringData[nStringIdx].nYPos;
           nBottom = pDialog->aStringData[nStringIdx].nXOffset + pDialog->pCoords2.x;
           if (pDialog->nSelectedLine == nStringIdx) {
-            if (pDialog->nHighlightStyle == 1) {
+            if (pDialog->eHighlight == 1) {
               nFont = 3;
             }
-            if (pDialog->nHighlightStyle == 2) {
+            if (pDialog->eHighlight == 2) {
               sGfxData.pDC6 = ui::GetCursorIconDC6();
               sGfxData.nFrameNumber = gnDialogBackgroundFrame % 7;
               D2gfx::D2GFX::DrawImage(&sGfxData, nBottom - 0x18, nColor_lcl + 4, -1, DRAW_SOLID, nullptr);
@@ -1045,7 +1045,7 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
           D2Win::Src::D2WinFont::D2WinFontDrawText(pDialog->aStringData[nStringIdx].szString, nBottom, nColor_lcl, nFont, 0);
           nYAccum += pDialog->aStringData[nStringIdx].nYPos;
           nStringIdx++;
-        } while (nStringIdx < pDialog->nSubCounter);
+        } while (nStringIdx < pDialog->NumLines);
       }
 
       D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
@@ -1059,7 +1059,7 @@ void __fastcall SetSelectedLine(D2DialogStrc * pDialog, int32_t index) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e7);
       exit(-1);
     }
-    if (!(index < pDialog->nSubCounter)) {
+    if (!(index < pDialog->NumLines)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ed);
       exit(-1);
     }
@@ -1068,7 +1068,7 @@ void __fastcall SetSelectedLine(D2DialogStrc * pDialog, int32_t index) {
       return;
     }
 
-    for (int32_t iSubIndex = 0; iSubIndex < pDialog->nSubCounter; iSubIndex++) {
+    for (int32_t iSubIndex = 0; iSubIndex < pDialog->NumLines; iSubIndex++) {
       const int32_t* pnCallbackParam = &pDialog->aStringData[iSubIndex].nCallbackParam;
       if (index == iSubIndex) {
         if (*pnCallbackParam) {
@@ -1092,7 +1092,7 @@ void __fastcall SetHighlightStyle(D2DialogStrc * pDialog, int32_t nStyle) {
       exit(-1);
     }
 
-    pDialog->nHighlightStyle = nStyle;
+    pDialog->eHighlight = nStyle;
 }
 
 static void sCenterStringLine(D2DialogStrc * pDialog, int32_t nIndex) {
@@ -1113,14 +1113,14 @@ static void sCenterStringLine(D2DialogStrc * pDialog, int32_t nIndex) {
 void __fastcall RecalculateLayout(D2DialogStrc * pDialog) {
     int nMaxTextWidth = 0;
     int nHeight = 0;
-    if (!pDialog->nAutoLayout) {
+    if (!pDialog->bAutoSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59f);
       exit(-1);
     }
 
     int32_t nFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     int nNonClickableCount = 0;
-    for (int i = 0; i < pDialog->nSubCounter; i++) {
+    for (int i = 0; i < pDialog->NumLines; i++) {
       int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(pDialog->aStringData[i].szString);
       if (nTextWidth > nMaxTextWidth) {
         nMaxTextWidth = nTextWidth;
@@ -1171,7 +1171,7 @@ void __fastcall RecalculateLayout(D2DialogStrc * pDialog) {
 
     pDialog->nBackgroundWidth = nMaxTextWidth;
     pDialog->nBackgroundHeight = nHeight;
-    for (int i = 0; i < pDialog->nSubCounter; i++) {
+    for (int i = 0; i < pDialog->NumLines; i++) {
       sCenterStringLine(pDialog, i);
     }
 }
@@ -1186,7 +1186,7 @@ int32_t __fastcall GetSelectedIndex(D2DialogStrc * pDialog) {
 }
 
 D2DialogStringData * __fastcall GetStringData(D2DialogStrc * pDialog, int nIndex) {
-    if (pDialog && nIndex >= 0 && nIndex < pDialog->nSubCounter) {
+    if (pDialog && nIndex >= 0 && nIndex < pDialog->NumLines) {
       return pDialog->aStringData + nIndex;
     }
 
@@ -1213,7 +1213,7 @@ int __stdcall GetDialogCounter() {
 void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint32_t nYPos, uint32_t nColor, int32_t nLineType, uint32_t nFont, fpDialogFunc pfnOnClick, int32_t nCallbackParam) {
     RECT nDialogX;
     int32_t nErrLine;
-    int nIndex = pDialog->nSubCounter;
+    int nIndex = pDialog->NumLines;
     if (!(nIndex < 10)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x552);
       exit(-1);
@@ -1221,12 +1221,12 @@ void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint3
 
     {
       size_t nStrLen;
-      pDialog->nSubCounter = nIndex + 1;
+      pDialog->NumLines = nIndex + 1;
       pDialog->aStringData[nIndex].nYPos = nYPos;
       pDialog->aStringData[nIndex].nXOffset = 0;
       pDialog->aStringData[nIndex].nColor = nColor;
       pDialog->aStringData[nIndex].nFont = nFont;
-      if (!(nLineType != 3 || pDialog->nHighlightStyle != 1)) {
+      if (!(nLineType != 3 || pDialog->eHighlight != 1)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55e);
         exit(-1);
       }
@@ -1245,7 +1245,7 @@ void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint3
       if (nCallbackParam) {
         pDialog->nClickableCount++;
       }
-      if (pDialog->nAutoLayout) {
+      if (pDialog->bAutoSize) {
         RecalculateLayout(pDialog);
       } else {
         sCenterStringLine(pDialog, nIndex);

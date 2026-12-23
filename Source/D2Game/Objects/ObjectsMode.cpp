@@ -1458,7 +1458,7 @@ void __fastcall ShrinesManaExchangeFunc(D2ObjectOperateFnArg * pArguments, D2Shr
 
 // 1.14d mac: 001f4117
 void __fastcall ShrinesShrineOfEnirhsFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pArguments->hPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pArguments->hPlayer);
     if (!pPlayerData) {
       return;
     }
@@ -2516,7 +2516,7 @@ BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, ::UNIT * pUnit, uint16_t
     D2ObjectsTxt* pTypeData = D2Common::Units::GetObjectTxtRecordFromObject(pObject);
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       UNIT_TYPE eInteractType;
-      if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, (uint32_t*)&pUId) || D2Common::Units::GetPlayerData(pUnit)->bBusy) {
+      if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, (uint32_t*)&pUId) || D2Common::Units::UnitGetPlayerInfo(pUnit)->bBusy) {
         return 0;
       }
 

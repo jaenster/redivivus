@@ -375,7 +375,7 @@ int32_t __fastcall GetUnitToken(::UNIT * pUnitStrc, UNIT_TYPE eUnitType, int nId
         }
       case UNIT_MONSTER:
         {
-          D2MonStatsTxt* pMonStatsTxt = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nId] : nullptr;
+          D2MonStatsTxt* pMonStatsTxt = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nId] : nullptr;
           if (!pMonStatsTxt) {
             return 0;
           }
@@ -430,7 +430,7 @@ void __fastcall GetArmorAppearanceFromTorso(::UNIT * pUnitStrc, D2InventoryStrc 
       return;
     }
 
-    ::UNIT* pTorsoItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 3);
+    ::UNIT* pTorsoItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 3);
     if (!bCheckBroken && (bNotBrokenNotDisabled = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pTorsoItem) , bNotBrokenNotDisabled != 0)) {
       D2ItemsTxt* pItemsTxt;
       if (!pTorsoItem) {
@@ -1224,10 +1224,10 @@ static BOOL __stdcall sBuildCofParams(::UNIT * pUnit, D2GfxDataStrc * pGfxData, 
       case UNIT_OBJECT: {
         *pOutItemClassId = -1;
         D2InventoryStrc* pInventory = GFXUTIL_GetCompositeInventory(pUnit);
-        pGfxData->nCompositToken = gTxtCompositTokens[pGfxData->nComponentType];
+        pGfxData->dwComponentToken = gTxtCompositTokens[pGfxData->nComponentType];
         uint32_t nWeaponClassId;
-        pGfxData->nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassId, pGfxData->nMode, 0);
-        if (!Gfx::FindGfxInfoByModeAndWeapon(pUnit, pGfxData->nWeaponClass, pGfxData->nMode) && !Gfx::EnsureUnitCofLoaded(pUnit, pGfxData->nWeaponClass, pGfxData->nMode)) {
+        pGfxData->dwWClassToken = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassId, pGfxData->nMode, 0);
+        if (!Gfx::FindGfxInfoByModeAndWeapon(pUnit, pGfxData->dwWClassToken, pGfxData->nMode) && !Gfx::EnsureUnitCofLoaded(pUnit, pGfxData->dwWClassToken, pGfxData->nMode)) {
           return 0;
         }
 
@@ -1312,8 +1312,8 @@ found_layer:
 
         int32_t nPadToken = 0;
         sPadTokenString(pLayer->szWeaponClass, (char*)&nPadToken);
-        pGfxData->nWeaponClass = nPadToken;
-        if (!pGfxData->nCompositToken || !pGfxData->dwUnitToken || !nPadToken) {
+        pGfxData->dwWClassToken = nPadToken;
+        if (!pGfxData->dwComponentToken || !pGfxData->dwUnitToken || !nPadToken) {
           return 0;
         }
 
@@ -1378,8 +1378,8 @@ static BOOL __stdcall sBuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFi
     pGfxData->nMode = nAnimMode;
     const uint8_t nComponent = pGfxData->nComponentType;
     pGfxData->eUnitType = UNIT_MONSTER;
-    pGfxData->nCompositToken = gTxtCompositTokens[nComponent];
-    pGfxData->nWeaponClass = dwWClass;
+    pGfxData->dwComponentToken = gTxtCompositTokens[nComponent];
+    pGfxData->dwWClassToken = dwWClass;
     pGfxData->nArmorToken = 0x2074696c;
     pGfxData->dwUnitToken = *(int*)pMonStatsTxt->Code;
 
@@ -1417,8 +1417,8 @@ found:
 
       int nCode = 0;
       sPadTokenString((char*)(pCofLayer + 5), (char*)&nCode);
-      pGfxData->nWeaponClass = nCode;
-      if (!pGfxData->nCompositToken) {
+      pGfxData->dwWClassToken = nCode;
+      if (!pGfxData->dwComponentToken) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x425);
         exit(-1);
       }

@@ -407,7 +407,7 @@ TEST_CASE("quests: framework Warriv opens Act II once, introduces Act I and repl
     d2game_units::UnitScope tUnits;
     QuestScope tScope(pGame);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit);
     UNIT * pWarriv = MonsterNear(tPlayer, MONSTERCLASS_WARRIV);
     REQUIRE(pWarriv != nullptr);
     // The Search for Cain done keeps A1Q4::ForceStartQuest out of the way.
@@ -489,7 +489,7 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
     d2game_units::UnitScope tUnits;
     QuestScope tScope(pGame);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit);
     UNIT * pMeshif = MonsterNear(tPlayer, MONSTERCLASS_MESHIF);
     REQUIRE(pMeshif != nullptr);
     UNIT * pAmulet = d2game_items::GiveItem(tPlayer.pUnit, "vip", 0, 0, true);
@@ -561,7 +561,7 @@ TEST_CASE("quests: framework the Durance portal completes Khalim's Will, takes h
     ::SGAMEDATA * pGame = tPlayer.pGame;
     QuestScope tScope(pGame);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit);
     REQUIRE(d2game_items::GiveItem(tPlayer.pUnit, "qey", 0, 0, true) != nullptr);
     REQUIRE(d2game_items::GiveItem(tPlayer.pUnit, "qhr", 0, 0, true) != nullptr);
     REQUIRE(d2game_items::GiveItem(tPlayer.pUnit, "qbr", 0, 0, true) != nullptr);

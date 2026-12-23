@@ -103,7 +103,7 @@ TEST_CASE("items4: PickToInventory wears gear on an empty body location and pack
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aKeep = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    REQUIRE(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
+    REQUIRE(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
     // armor.txt cap: no requirements; a normal item is identified. FindBestBodyLocForItem(.., 0) gives
     // the head (BodyLoc1 == BodyLoc2 == head, empty), GetEquipActionForBodySlot answers 1, then
     // EquipItemAtBestBodyLoc wears it.
@@ -111,7 +111,7 @@ TEST_CASE("items4: PickToInventory wears gear on an empty body location and pack
     REQUIRE(pCap != nullptr);
     uint32_t nResult = 7;
     CHECK(IMode::PickToInventory(tPlayer.pGame, pUnit, UnitGetId(pCap), &nResult));
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_HEAD) == pCap);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_HEAD) == pCap);
     CHECK(UnitGetMode(pCap) == ITEM_MODE_INVBODY);
     CHECK(D2Common::Units::UnitGetRoom(pCap) == nullptr);
     // A second cap: the head is taken, so it goes to the pack (sPlaceItemInInventoryPage).
@@ -120,7 +120,7 @@ TEST_CASE("items4: PickToInventory wears gear on an empty body location and pack
     CHECK(IMode::PickToInventory(tPlayer.pGame, pUnit, UnitGetId(pCap2), &nResult));
     CHECK(UnitGetMode(pCap2) == ITEM_MODE_INVGRID);
     CHECK(CItems::GetContainingInventoryPage(pCap2) == INVPAGE_INVENTORY);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_HEAD) == pCap);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_HEAD) == pCap);
     // A helm the player is too weak for (armor.txt hlm: strength 26) is not worn: FindBestBodyLocForItem
     // fails CheckEquipRequirements.
     REQUIRE(d2game_items::ItemsTxt("hlm")->nReqStr == 26);
@@ -283,7 +283,7 @@ TEST_CASE("items4: RemoveItemFromCurrentLocation takes an item out of the pack, 
     REQUIRE(pWorn != nullptr);
     const uint32_t nWorn = UnitGetId(pWorn);
     IMode::RemoveItemFromCurrentLocation(pGame, pUnit, pWorn);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
     UNIT * pStill = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nWorn);
     if (pStill && HandItem(pUnit) == pStill) {
         Inv::SetCursorItem(pUnit->pInventory, nullptr);

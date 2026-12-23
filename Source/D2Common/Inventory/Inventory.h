@@ -227,7 +227,7 @@ void __stdcall CheckDebug(char * szFilename, uint32_t nLine, struct D2InventoryS
 void __stdcall GetResurrectLevelOverride(struct D2InventoryStrc * pInventory);
 struct UNIT * __stdcall GetUnitAndXAndY(struct D2InventoryStrc * pInventory, int32_t nGridX, int32_t nGridY, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize);
 BOOL __stdcall GetItemAtBodyLoc(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t eBodyLoc);
-struct UNIT * __stdcall GetItemByGridOffset(struct D2InventoryStrc * pInventory, int32_t nGridOffset);
+struct UNIT * __stdcall INVENTORYGetBodyItemByLocation(struct D2InventoryStrc * pInventory, int32_t nGridOffset);
 // @wasnamed NullSub - one name on two different functions.
 // @evidence Bare RET, 2 parameters. 0063bd00 is a bare RET with 1 parameter.
 void __stdcall Unknown5(struct D2InventoryStrc * pInventory, uint32_t nBodyLoc);

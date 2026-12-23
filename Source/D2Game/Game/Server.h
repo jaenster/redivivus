@@ -78,7 +78,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSystemMsgStrc {
     /* 0x02 */ uint8_t nColor;
     /* 0x03 */ uint32_t nMessageValue;
     /* 0x07 */ uint8_t nArgTypes;
-    /* 0x08 */ char szName1[16];
+    /* 0x08 */ char bPlayerName[16];
     /* 0x18 */ char szName2[16];
 }; D2_PACKED_END
 

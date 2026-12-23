@@ -1143,7 +1143,7 @@ uint32_t __fastcall CalcChargeSkillDuration(::UNIT * pMonUnit, int32_t nSkillId)
     if (pMonUnit) {
       nSkillSlot = UnitGetClass(pMonUnit);
       if (nSkillSlot >= 0 && nSkillSlot < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-        pMonStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nSkillSlot;
+        pMonStats = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nSkillSlot;
       }
     }
     if (!pMonStats) {

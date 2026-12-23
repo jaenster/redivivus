@@ -37,7 +37,7 @@ typedef BOOL (*fpRequiredUserAction)();
 #define D2_DEFINED_D2BNetRealmEntryStrc
 struct D2BNetRealmEntryStrc {
     /* 0x00 */ char * szName; // realm name, AllocClientMemory copy (QueryAndBuildRealmList 0x119f); qsort key of CompareRealmNames
-    /* 0x04 */ char * szDescription; // realm description (0x11a4)
+    /* 0x04 */ char * pszDescription; // realm description (0x11a4)
 };
 #endif // D2_DEFINED_D2BNetRealmEntryStrc
 #ifndef D2_DEFINED_D2CharSelCompStrc

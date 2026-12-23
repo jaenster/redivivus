@@ -756,7 +756,7 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
       wszTooltip[i] = L'\0';
     }
 
-    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nStringIndex);
+    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(nStringIndex);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pLocaleStr);
     if (bHasCommand && nCommandId != 0x39) {
       uint16_t wszKeyText[30];
@@ -765,7 +765,7 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, sizeof(wszKeyText));
         pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 1);
-        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
+        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1052), pLocaleStr);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
       }
 
@@ -773,7 +773,7 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, sizeof(wszKeyText));
         pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 0);
-        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
+        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1052), pLocaleStr);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
       }
     }

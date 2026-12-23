@@ -46,7 +46,7 @@ constexpr int kUberBaal = 709;
 constexpr uint32_t kAiThinkTimer = 2;  // SetEvent(pGame, pUnit, 2, ...) in PlanNextAiMove / RestartAiThink
 
 const D2MonStatsTxt * MonStats(int nClass) {
-    return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClass;
+    return D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClass;
 }
 
 int AttackRank(D2SkillStrc * pSkill) {

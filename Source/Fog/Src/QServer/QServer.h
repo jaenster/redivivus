@@ -337,7 +337,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerClientConnectionStrc {
     /* 0x9C */ uint32_t dwLastRecvTick;
     /* 0xA0 */ uint32_t dwLastSendTick;
     /* 0xA4 */ uint32_t dwReservedInitTickA4;
-    /* 0xA8 */ int nBytesRead;
+    /* 0xA8 */ int nMsgBuffSize;
     /* 0xAC */ uint32_t dwReadTransferSize;
     /* 0xB0 */ char aRecvBuffer[1460];
 }; D2_PACKED_END

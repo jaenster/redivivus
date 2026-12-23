@@ -85,7 +85,7 @@ TEST_CASE("d2game player: cancelling a Horadric Cube interaction closes it and t
     CHECK_FALSE(Interacting(pUnit));
     CHECK(NoInteractStop(tPlayer.Drain()));
     // Any other item: both return without touching the interaction, and no 0x62 goes out.
-    UNIT * pWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, 4);
+    UNIT * pWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, 4);
     REQUIRE(pWeapon != nullptr);
     SUnit::SetInteractInfo(pUnit, UNIT_ITEM, UnitGetId(pWeapon));
     Player::CancelInteraction(pGame, pUnit);

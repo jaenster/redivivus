@@ -253,7 +253,7 @@ TEST_CASE("d2game player: 0x1D swaps the cursor item with a worn one and 0x1E ne
     TestPlayer tPlayer(4, "MsgSwapBody");
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
-    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
+    UNIT * pAxe = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pAxe != nullptr);
     UNIT * pSword = d2game_items::GiveItem(pUnit, "ssd", 0, 0);
     REQUIRE(pSword != nullptr);
@@ -265,13 +265,13 @@ TEST_CASE("d2game player: 0x1D swaps the cursor item with a worn one and 0x1E ne
     CHECK(Send(tPlayer, Pkt(0x1d).U32(nSword).U32(INVBODYLOC_HEAD)) == kBadTarget);
     CHECK(Send(tPlayer, Pkt(0x1d).U32(nSword).U32(INVBODYLOC_RARM)) == kOk);
     // The short sword is in the right hand and the hand axe on the cursor.
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM) == pSword);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM) == pSword);
     CHECK(HandItem(pUnit) == pAxe);
     // 0x1E takes only the hands (4, 5). A one-handed axe is no two-hand equip (GetEquipActionForBodySlot
     // is not 7), so EquipItemToBodyLoc2 does nothing and the handler answers ok.
     CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pAxe)).U32(INVBODYLOC_HEAD)) == kBadParams);
     CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pAxe)).U32(INVBODYLOC_LARM)) == kOk);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM) == pSword);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM) == pSword);
     CHECK(HandItem(pUnit) == pAxe);
     // 0x1B (EquipItemToSwapBodyLoc) only takes an arm, and only an equip that swaps out the other arm's
     // item (equip action 2): head is bad params, and the axe beside the buckler is no such equip.
@@ -279,7 +279,7 @@ TEST_CASE("d2game player: 0x1D swaps the cursor item with a worn one and 0x1E ne
     CHECK(Send(tPlayer, Pkt(0x1b).U32(UnitGetId(pAxe)).U32(INVBODYLOC_HEAD)) == kBadParams);
     CHECK(Send(tPlayer, Pkt(0x1b).U32(UnitGetId(pAxe)).U32(INVBODYLOC_RARM)) == kBadParams);
     CHECK(HandItem(pUnit) == pAxe);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM) == pSword);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM) == pSword);
 }
 
 TEST_CASE("d2game player: 0x1E puts a two-handed weapon in and the shield goes to the grid") {
@@ -287,8 +287,8 @@ TEST_CASE("d2game player: 0x1E puts a two-handed weapon in and the shield goes t
     TestPlayer tPlayer(4, "MsgTwoHand");
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
-    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
-    UNIT * pShield = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_LARM);
+    UNIT * pAxe = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
+    UNIT * pShield = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_LARM);
     REQUIRE(pAxe != nullptr);
     REQUIRE(pShield != nullptr);
     // Weapons.txt spr: a two-handed spear, required dexterity 20, the barbarian's starting dexterity.
@@ -298,9 +298,9 @@ TEST_CASE("d2game player: 0x1E puts a two-handed weapon in and the shield goes t
     // EquipItemToBodyLoc2: the other arm's shield is placed in the grid, the right arm's axe goes to
     // the cursor and the spear takes the right arm.
     CHECK(Send(tPlayer, Pkt(0x1e).U32(UnitGetId(pSpear)).U32(INVBODYLOC_RARM)) == kOk);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM) == pSpear);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM) == pSpear);
     CHECK(UnitGetMode(pSpear) == ITEM_MODE_INVBODY);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_LARM) == nullptr);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_LARM) == nullptr);
     CHECK(UnitGetMode(pShield) == ITEM_MODE_INVGRID);
     CHECK(CItems::GetContainingInventoryPage(pShield) == INVPAGE_INVENTORY);
     CHECK(HandItem(pUnit) == pAxe);

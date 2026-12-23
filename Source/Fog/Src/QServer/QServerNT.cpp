@@ -71,8 +71,8 @@ void __fastcall AwaitAndClose(D2QServerStrc * pQserver) {
 static BOOL __stdcall BeginAsyncReadForClient(D2QServerStrc * pQServer, D2QServerClientConnectionStrc * pClient) {
     CRITICAL_SECTION* pLock = &pClient->clientLock;
     EnterCriticalSection(pLock);
-    char* pReadPos = &pClient->aRecvBuffer[pClient->nBytesRead];
-    DWORD nRoom = sizeof(pClient->aRecvBuffer) - pClient->nBytesRead;
+    char* pReadPos = &pClient->aRecvBuffer[pClient->nMsgBuffSize];
+    DWORD nRoom = sizeof(pClient->aRecvBuffer) - pClient->nMsgBuffSize;
     if (!nRoom) {
       QSrvCloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x3ed);
       LeaveCriticalSection(pLock);
@@ -479,7 +479,7 @@ int __fastcall NTRdQ(D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTime
         } else if (bIsRead) {
           EnterCriticalSection(&pClient->clientLock);
           pClient->dwReadFlags &= ~QSRV_READFLAG_PENDING_IO;
-          pClient->nBytesRead += dwBytesTransferred;
+          pClient->nMsgBuffSize += dwBytesTransferred;
           pClient->dwLastRecvTick = LogManager::GetHighResolutionTime();
           LeaveCriticalSection(&pClient->clientLock);
           QSrvProcessMsg(pQServer, pClient);

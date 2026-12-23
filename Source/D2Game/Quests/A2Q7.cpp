@@ -185,7 +185,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
     if (nMessageIndex != 0x3b && nMessageIndex != 0x3c) {
       D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_Act2Guard4Gossip, QUESTSTATE_Completed);
@@ -204,7 +204,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_Act2Guard4Gossip, QUESTSTATE_Completed)) {
       // codegen-chosen: one test per Radament state, each jumping to its own roll, as the original lays it out.
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed)) {
@@ -258,7 +258,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     if (nTargetClassId == 0x179) {
       D2UnitDataPlayerStrc* pPlayerData;
       pGame = pQuestData->pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
       pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
       /* GetQuestState(QUEST_Act2Guard4Gossip=0x1e, Completed=0) -> if neither
                          Completed nor JustCompleted, Jerhyn gossip is active */ bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_Act2Guard4Gossip, QUESTSTATE_Completed);
@@ -299,7 +299,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     D2QuestDataA2Q7Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA2Q7Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q7.cpp", 0xc2);
     pQuestData->pQuestSpecificData.pA2Q7 = pQuestSpecificData;
     pQuestSpecificData->bGossipAwaits = '\0';
-    pQuestData->nQuestIdReal = QUEST_Act2Guard4Gossip;
+    pQuestData->eFilter = QUEST_Act2Guard4Gossip;
     pQuestData->pStatusFilter = StatusFilter;
     pQuestData->pActiveFilter = ActiveFilter;
 }

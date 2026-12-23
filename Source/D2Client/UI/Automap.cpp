@@ -1318,7 +1318,7 @@ void __stdcall RevealUnitsInRoom(ROOM * pRoom, D2AutomapCellStrc * * pAutomapCel
           if (pUnit) {
             int nClassId = UnitGetClass(pUnit);
             if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-              int nMonStatsEx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+              int nMonStatsEx = (int)D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId].MonStatsEx;
               D2MonStats2Txt* pMonStatsExTxt = nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsEx : nullptr;
               if (pMonStatsExTxt && pMonStatsExTxt->nAutomapCel) {
                 sAddCellForUnit(pMonStatsExTxt->nAutomapCel, pAutomapCell, pUnit);
@@ -2106,7 +2106,7 @@ void __stdcall DrawGamePassword() {
     } else {
       sprintf(szPassUtf8, "%s", szPassPart1);
       D2Lang::toUnicode(wPassWide, szPassUtf8, _countof(wPassWide) - 1);
-      pZeroFill = D2Lang::StrTable::strtable::GetLocaleString(0x1055);
+      pZeroFill = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1055);
       D2Lang::Unicode::UNISYS::strcpy(wszPasswordLine, pZeroFill);
       D2Lang::Unicode::UNISYS::toUnicode(wszPasswordLine, wPassWide);
       bMultiLineCenter = 0;
@@ -2122,7 +2122,7 @@ void __stdcall DrawGamePassword() {
 
     sprintf(szPassUtf8, "%s", szPassPart1);
     D2Lang::toUnicode(wPassWide, szPassUtf8, _countof(wPassWide) - 1);
-    pZeroFill = D2Lang::StrTable::strtable::GetLocaleString(0x1056);
+    pZeroFill = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1056);
     D2Lang::Unicode::UNISYS::strcpy(wszPasswordLine, pZeroFill);
     D2Lang::Unicode::UNISYS::toUnicode(wszPasswordLine, wPassWide);
     bMultiLineCenter = 0;
@@ -2138,7 +2138,7 @@ void __stdcall DrawExpansionTag() {
       wText[nY] = L'\0';
     }
 
-    uint16_t* pZeroFill = D2Lang::StrTable::strtable::GetLocaleString(0x58ca);
+    uint16_t* pZeroFill = D2Lang::StrTable::strtable::StrGetStringByIndex(0x58ca);
     D2Lang::Unicode::UNISYS::strcpy(wText, pZeroFill);
     BOOL bMultiLineCenter = 0;
     int32_t dwColor = 4;
@@ -2222,13 +2222,13 @@ void __stdcall DrawDifficulty() {
     }
 
     uint16_t* pZeroFill;
-    if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::GetLocaleString(nDiffStringId)) + D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::GetLocaleString(0x1057)) + 3 >= 300) {
+    if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(nDiffStringId)) + D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1057)) + 3 >= 300) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb2a);
       exit(-1);
     }
 
-    pZeroFill = D2Lang::StrTable::strtable::GetLocaleString(nDiffStringId);
-    D2Lang::Unicode::UNISYS::sprintf(300, wText, D2Lang::StrTable::strtable::GetLocaleString(0x1057), pZeroFill);
+    pZeroFill = D2Lang::StrTable::strtable::StrGetStringByIndex(nDiffStringId);
+    D2Lang::Unicode::UNISYS::sprintf(300, wText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1057), pZeroFill);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wText, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DrawText0(wText) - 0x10, AUTOMAP_TextHeightOffset, 4, 0);
     AUTOMAP_TextHeightOffset += 0x10;
     return;
@@ -2608,10 +2608,10 @@ static void sDrawUnitMarker(::UNIT * pUnit) {
         if (AutoMapPartyNames && nAutoMapParty && pUnit != UNIT::Player::GetPlayerUnitUI()) {
           if (nColor == nAutoMapColorParty) {
             if (nAutoMapParty) {
-              sDrawTextCentered(2, D2Common::Units::GetPlayerData(pUnit)->szCharName, nX, nY);
+              sDrawTextCentered(2, D2Common::Units::UnitGetPlayerInfo(pUnit)->szCharName, nX, nY);
             }
           } else {
-            sDrawTextCentered(1, D2Common::Units::GetPlayerData(pUnit)->szCharName, nX, nY);
+            sDrawTextCentered(1, D2Common::Units::UnitGetPlayerInfo(pUnit)->szCharName, nX, nY);
           }
         }
         break;
@@ -2648,7 +2648,7 @@ static void sDrawUnitMarker(::UNIT * pUnit) {
             break;
           }
 
-          sDrawTextCentered(1, D2Common::Units::GetPlayerData(pOwner)->szCharName, nX, nY);
+          sDrawTextCentered(1, D2Common::Units::UnitGetPlayerInfo(pOwner)->szCharName, nX, nY);
         }
         break;
       }
@@ -2656,7 +2656,7 @@ static void sDrawUnitMarker(::UNIT * pUnit) {
       case UNIT_OBJECT:
         if (AutoMapPartyNames && pUnit && UnitGetClass(pUnit) == 0x10b) {
           int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-          uint16_t* wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xcf3);
+          uint16_t* wszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xcf3);
           D2Win::Src::D2WinFont::D2WinFontDrawText(wszLabel, nX - D2Win::Src::D2WinFont::DrawText0(wszLabel) / 2, nY - 10, nColor, 0);
           D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
         } else {

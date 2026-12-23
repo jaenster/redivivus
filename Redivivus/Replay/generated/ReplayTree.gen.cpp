@@ -120,7 +120,7 @@ namespace Replay {
 bool TreeTxtRange(uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
     switch (nTable) {
     case 0: {
-        const void * pBase = (const void *)(D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats);
+        const void * pBase = (const void *)(D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats);
         if (!pBase) return false;
         *ppBase = pBase;
         *pnCount = (uint32_t)(D2Common::ITEMS::Items::sgptDataTable->nMonsterStats);

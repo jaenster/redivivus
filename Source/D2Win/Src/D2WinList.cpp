@@ -479,7 +479,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
 
     for (const D2WinListItemDefStrc* pItemDef = (const D2WinListItemDefStrc*)pnItemArray; pItemDef->nStringId; ++pItemDef) {
       D2WinListEntry* pNewEntry = D2_NEW_AT(D2WinListEntry, ".\\Src\\D2WinList.cpp", 0x56);
-      uint16_t* pszStr = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pItemDef->nStringId);
+      uint16_t* pszStr = D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)pItemDef->nStringId);
       if (D2Lang::Unicode::UNISYS::strlen(pszStr) >= MAX_LIST_STRCHARS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58);
         exit(-1);

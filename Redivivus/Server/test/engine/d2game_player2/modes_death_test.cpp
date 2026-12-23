@@ -54,7 +54,7 @@ void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
 std::vector<int32_t> Worn(UNIT * pUnit) {
     std::vector<int32_t> a;
     for (int nLoc = 1; nLoc < 13; nLoc++) {
-        UNIT * pItem = Inv::GetItemByGridOffset(pUnit->pInventory, nLoc);
+        UNIT * pItem = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, nLoc);
         a.push_back(pItem ? (int32_t)UnitGetClass(pItem) : -1);
     }
     return a;
@@ -346,7 +346,7 @@ TEST_CASE("d2game player: interaction helpers and the unique id") {
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     // Idle: not busy. A pending cutscene is returned as is.
     CHECK(Player::GetPlayerTradeTickOrBusy(pUnit) == 0);
     pData->bBusy = 1;
@@ -533,7 +533,7 @@ TEST_CASE("d2game player: after sixteen corpses the next death makes no corpse a
         CHECK(Stat(pUnit, UNITSTAT_gold) == 0);
         CHECK(NewGroundGold(pGame, aItems) == 0);
         // Both caps (worn and held) are copied onto the ground; head and cursor are empty.
-        CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
+        CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
         CHECK(Inv::INVENTORYGetHandItem(pUnit->pInventory) == nullptr);
         int nCaps = 0;
         for (uint32_t nGuid : UnitGuids(pGame, UNIT_ITEM)) {

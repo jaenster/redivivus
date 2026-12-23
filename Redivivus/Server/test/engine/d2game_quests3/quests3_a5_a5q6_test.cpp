@@ -158,7 +158,7 @@ TEST_CASE("quests: A5Q6 Tyrael's portal sends a player who just finished home wi
     D2QuestDataA5Q6Strc * pBlock = pQuest->pQuestSpecificData.pA5Q6;
     D2BitBufferStrc * pRec = Record(*p);
     ClearQuest(pRec, QUEST_EveOfDestruction);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(p->pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(p->pUnit);
     const int32_t bCutscene = pData->bBusy;
     D2ObjectOperateFnArg tOp = OperateArg(pGame, nullptr, p->pUnit);
 

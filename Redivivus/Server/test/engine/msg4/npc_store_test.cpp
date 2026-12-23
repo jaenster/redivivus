@@ -100,7 +100,7 @@ TEST_CASE("msg4: 0x37 identifies the gambled item the player was shown and nothi
     UNIT * pItem = It::NewItem("rin", QUALITY_MAGIC);
     REQUIRE(pItem != nullptr);
     CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit);
     const uint32_t nSaved = pData->nInteractedNPCsRelated;
     // [op][item guid]: an unknown item is bad data, a known one the player was not given bad params.
     pData->nInteractedNPCsRelated = 0;
@@ -180,7 +180,7 @@ TEST_CASE("msg4: RemoveStoreItem frees an item at once or queues its delete") {
     NPC::RemoveStoreItem(v.Unit(), pQueued, tPlayer.pGame, 1);
     CHECK(!Holds(v.Unit(), pQueued));
     CHECK((pQueued->eUnitFlagsEx & UNITFLAGEX_ITEMINIT) != 0);
-    CHECK(CItems::CheckItemDataD2ItemCmd(pQueued, ITEMCMD_DELETE) != 0);
+    CHECK(CItems::ITEMSDataTestCmdFlags(pQueued, ITEMCMD_DELETE) != 0);
     EngineTest::SettleItemCommands(tPlayer.pGame, v.Unit());
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, nQueued) == nullptr);
 }

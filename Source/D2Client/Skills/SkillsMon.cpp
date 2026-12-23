@@ -940,7 +940,7 @@ void __fastcall SetMonsterDeathFrame(D2SkillsTxt * pSkillsTxt, ::UNIT * pUnit) {
         return;
       }
 
-      nMonStatsEx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsEx].MonStatsEx;
+      nMonStatsEx = (int)D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatsEx].MonStatsEx;
       pMonStats2Txt = nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsEx : nullptr;
       if (!pMonStats2Txt) {
         return;

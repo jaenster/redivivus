@@ -50,7 +50,7 @@ TEST_CASE("quests: A3Q7 filters, InitData and the rejoin latch") {
     CHECK_FALSE(A3Q7::ActiveFilter(pQuest, kNatalya, tPlayer.pUnit, pRecord, nullptr));
 
     A3Q7::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_SpokeToHratli);
+    CHECK(pQuest->eFilter == QUEST_SpokeToHratli);
     CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] == A3Q7::PlayerStartedGameCallback);
     CHECK(pQuest->pNpcMessages == nullptr);
     CHECK(pQuest->pStatusFilter == A3Q7::StatusFilter);

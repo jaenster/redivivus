@@ -24,7 +24,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     ::UNIT* pPlayer = pQuestArgs->pPlayer;
     /* SetQuestState(QUEST_SpokeToWarriv, QUESTSTATE_Completed): set the one-shot
                          "already greeted Warriv" bit after Warriv's intro dialog. Reused as a flag,
-                         not a rewarded completion. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pPlayer)->pQuestRecord[pGameData->nDifficulty];
+                         not a rewarded completion. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pPlayer)->pQuestRecord[pGameData->nDifficulty];
     D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_SpokeToWarriv, QUESTSTATE_Completed);
 }
 
@@ -38,7 +38,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     ::SGAMEDATA* pGameData = pQuestData->pGame;
     /* GetQuestState(QUEST_SpokeToWarriv, QUESTSTATE_Completed): test the "already
-                         greeted Warriv" bit; if clear (0), queue the first-greeting gossip line. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGameData->nDifficulty];
+                         greeted Warriv" bit; if clear (0), queue the first-greeting gossip line. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGameData->nDifficulty];
     BOOL bQuestState0 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SpokeToWarriv, QUESTSTATE_Completed);
     if (bQuestState0) {
       return;
@@ -80,7 +80,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA1Q0 = 0;
-    pQuestData->nQuestIdReal = QUEST_SpokeToWarriv;
+    pQuestData->eFilter = QUEST_SpokeToWarriv;
     pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
     pQuestData->pNpcMessages = A1Q0::aNpcGossipData;
     pQuestData->bIsActive = '\x01';

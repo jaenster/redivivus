@@ -395,7 +395,7 @@ int __fastcall CltCreateBoneSpearMissile(::UNIT * pUnit, eD2Skills eSkill, int32
     if (nMissile < 0 || nMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
-    D2MonStatsTxt* pMonStatsTxt = nTargetClassId >= 0 && nTargetClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nTargetClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nTargetClassId >= 0 && nTargetClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nTargetClassId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }

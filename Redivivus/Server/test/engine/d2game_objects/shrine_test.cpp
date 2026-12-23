@@ -193,7 +193,7 @@ TEST_CASE("d2game objects: the shrine of Enirhs reverses the character's name") 
     TestPlayer tHero(2, "abcdef");
     REQUIRE(tHero.Ok());
     UnitScope tScope;
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tHero.pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(tHero.pUnit);
     REQUIRE(pData != nullptr);
     std::string sName = pData->szCharName;
     REQUIRE(sName.size() > 1);

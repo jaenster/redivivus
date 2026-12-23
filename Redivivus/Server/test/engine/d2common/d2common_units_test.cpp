@@ -234,7 +234,7 @@ TEST_CASE("d2common: unit sizes and collision types by unit type") {
 
     // Objects (GetCollisionType, 1.14d mac 0018f03b): doors 0x806 / 0x804 / 0x400, subclass 4
     // 0x8000, missile-blockers 0x404, the rest 0x400.
-    ob->objTxt.IsDoor = true;
+    ob->objTxt.UnitIsDoor = true;
     ob->objTxt.BlocksVis = true;
     CHECK(Units::GetCollisionType(&ob->u) == 0x806);
     ob->objTxt.BlocksVis = false;
@@ -242,7 +242,7 @@ TEST_CASE("d2common: unit sizes and collision types by unit type") {
     CHECK(Units::GetCollisionType(&ob->u) == 0x804);
     ob->objTxt.BlockMissile = 0;
     CHECK(Units::GetCollisionType(&ob->u) == 0x400);
-    ob->objTxt.IsDoor = false;
+    ob->objTxt.UnitIsDoor = false;
     ob->objTxt.SubClass = 4;
     CHECK(Units::GetCollisionType(&ob->u) == 0x8000);
     ob->objTxt.SubClass = 0;
@@ -258,10 +258,10 @@ TEST_CASE("d2common: unit sizes and collision types by unit type") {
 TEST_CASE("d2common: object lines answer door, shrine, orientation and portal questions") {
     D2cTestUnit * ob = D2cMakeUnitAt(UNIT_OBJECT, 0, 0);
     D2cTestUnit * pl = D2cMakeUnitAt(UNIT_PLAYER, 0, 0);
-    CHECK(Units::IsDoor(&ob->u) == 0);
-    ob->objTxt.IsDoor = true;
-    CHECK(Units::IsDoor(&ob->u) == 1);
-    CHECK(Units::IsDoor(&pl->u) == 0);
+    CHECK(Units::UnitIsDoor(&ob->u) == 0);
+    ob->objTxt.UnitIsDoor = true;
+    CHECK(Units::UnitIsDoor(&ob->u) == 1);
+    CHECK(Units::UnitIsDoor(&pl->u) == 0);
 
     CHECK(Units::IsShrine(&ob->u) == 0);
     ob->objTxt.SubClass = 1;

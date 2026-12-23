@@ -310,8 +310,8 @@ TEST_CASE("d2common: small item helpers on inventories") {
     CHECK(Inv::IsItemLocationValid(inv, &it->u) == 0);
     CHECK(Inv::GetItemXPosition(inv, &it->u) == 11);
     CHECK(Inv::IsItemLocationValid(inv, pl) == 0);
-    CHECK(Inv::GetItemByGridOffset(inv, 13) == nullptr);
-    CHECK(Inv::GetItemByGridOffset(inv, 4) == nullptr);   // allocates the empty body grid
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(inv, 13) == nullptr);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(inv, 4) == nullptr);   // allocates the empty body grid
     CHECK(inv->nGridCount == 1);
     CHECK(inv->pGrids[0].bWidth == 13);
     CHECK(inv->pGrids[0].bHeight == 1);
@@ -483,7 +483,7 @@ TEST_CASE("d2common: body-location slots take one item each and mark swap slots"
     D2cTestItem * ring2 = D2cMakeItemByCode(kRing, 2);
     D2cTestItem * axe = D2cMakeItemByCode(kHandAxe, 3);
     REQUIRE(Inv::GetItemAtBodyLoc(inv, &ring->u, 6) == 1);
-    CHECK(Inv::GetItemByGridOffset(inv, 6) == &ring->u);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(inv, 6) == &ring->u);
     CHECK(Node(ring).eInventoryGrid == INVENTORY_GRID_BODYLOC + 1);
     CHECK(Node(ring).eInventoryGridType == INVENTORY_GRID_TYPE_BODYLOC);
     CHECK(ring->path.nPosX == 6);
@@ -492,7 +492,7 @@ TEST_CASE("d2common: body-location slots take one item each and mark swap slots"
     CHECK(Node(axe).eInventoryGridType == INVENTORY_GRID_TYPE_SWAPPED);
     CHECK(inv->pGrids[0].pFirstItem == &ring->u);
     CHECK(Inv::RemoveItem(inv, &ring->u) == &ring->u);
-    CHECK(Inv::GetItemByGridOffset(inv, 6) == nullptr);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(inv, 6) == nullptr);
     CHECK(Inv::GetItemAtBodyLoc(inv, &ring2->u, 6) == 1);
     Inv::FreeInventory(inv);
     free(ring);

@@ -124,11 +124,11 @@ TEST_CASE("d2common: c6 tables monster unloaders free fresh copies of their tabl
 
     // monstats: UnloadMonStatsTxt (0014809e) frees table and link and nulls the table.
     int nMonStats = 0;
-    t.pTxtMonStats = (D2MonStatsTxt *)CompileBin("monstats", &nMonStats);
+    t.ptMonsterStats = (D2MonStatsTxt *)CompileBin("monstats", &nMonStats);
     t.pTxtMonStatsLink = Fog::Src::Excel::CreateTxtLinkStrc((char *)__FILE__, __LINE__);
     CHECK(nMonStats == live.nMonsterStats);
     MT::UnloadMonStatsTxt();
-    CHECK(t.pTxtMonStats == nullptr);
+    CHECK(t.ptMonsterStats == nullptr);
     MT::UnloadMonStatsTxt();
 
     // sounds: only the bUseTxt build loads it; FreeTxtSounds frees whatever is there.

@@ -77,7 +77,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x129 */ uint8_t Start[8];
     /* 0x131 */ char OrderFlag[8];
     /* 0x139 */ bool EnvEffect;
-    /* 0x13A */ bool IsDoor;
+    /* 0x13A */ bool UnitIsDoor;
     /* 0x13B */ bool BlocksVis;
     /* 0x13C */ char Orientation;
     /* 0x13D */ bool PreOperate;

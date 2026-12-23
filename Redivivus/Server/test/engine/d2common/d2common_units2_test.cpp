@@ -64,7 +64,7 @@ TEST_CASE("d2common: player name, portal flags and weapon guid live in the playe
     Units::SetNameInPlayerData(&pl->u, szName);
     CHECK(strcmp(Units::GetPlayerName(&pl->u), "Tyrael") == 0);
     CHECK(Units::GetPlayerName(&pl->u) == pl->player.szCharName);
-    CHECK(Units::GetPlayerData(&pl->u) == &pl->player);
+    CHECK(Units::UnitGetPlayerInfo(&pl->u) == &pl->player);
     Units::SetPlayerPortalFlags(&pl->u, 0x15);
     CHECK(Units::GetPlayerPortalFlags(&pl->u) == 0x15);
     int32_t nFlags = pl->player.nPortalFlags;

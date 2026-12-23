@@ -60,7 +60,7 @@ TEST_CASE("quests: A5Q2 InitData wires the Rescue on Mount Arreat slot") {
     A5Q2::InitData(&tQuest);
     CHECK(tQuest.bIsActive == 1);
     CHECK(tQuest.nStateFlag == 0);
-    CHECK(tQuest.nQuestIdReal == QUEST_RescueOnMountArreat);
+    CHECK(tQuest.eFilter == QUEST_RescueOnMountArreat);
     CHECK(tQuest.nInitNo == 4);
     CHECK(tQuest.pStatusFilter == nullptr);
     CHECK(tQuest.pActiveFilter == A5Q2::ActiveFilter);

@@ -1647,12 +1647,12 @@ static void __stdcall sPrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt, u
 
 // 1.14d mac: 00068515
 void __fastcall PrecacheMonsterAllModes(int32_t nMonsterClassId, int32_t nFlags) {
-    D2MonStatsTxt* pMonStats = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterClassId : nullptr;
+    D2MonStatsTxt* pMonStats = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonsterClassId : nullptr;
     if (!pMonStats) {
       return;
     }
 
-    D2MonStatsTxt* pMonStatsAgain = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterClassId : nullptr;
+    D2MonStatsTxt* pMonStatsAgain = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonsterClassId : nullptr;
     int nIndex = (int)pMonStatsAgain->MonStatsEx;
     D2MonStats2Txt* pMonStatsEx = nIndex >= 0 && nIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nIndex : nullptr;
     if (!pMonStatsEx) {
@@ -1895,7 +1895,7 @@ static void __stdcall sPrecacheMonsterModeSprites(int32_t nAsyncBlockId, ::UNIT 
       return;
     }
 
-    const int nMonStatsExId = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+    const int nMonStatsExId = (int)D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId].MonStatsEx;
     if (nMonStatsExId < 0 || nMonStatsExId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
       return;
     }

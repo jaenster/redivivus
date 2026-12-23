@@ -491,7 +491,7 @@ void __fastcall NPCBeginInteractionFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit,
 static BOOL __stdcall sUnitHasSwitchAiSet(::UNIT * pMonster) {
     if ((pMonster ? UnitGetType(pMonster) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int32_t nClassId = UnitGetClass(pMonster);
-      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
       if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, switchai)) {
         return 1;
       }

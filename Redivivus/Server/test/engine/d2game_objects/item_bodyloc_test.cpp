@@ -59,14 +59,14 @@ TEST_CASE("d2game objects: auto-equip puts every items.txt row on its itemtypes.
         REQUIRE(bFound);
         CHECK(nLoc == pType->bodyloc1);
         REQUIRE(IMode::EquipItemAtBestBodyLoc(Town().pGame, tHero.pPlayer, pItem, 1));
-        CHECK(Inv::GetItemByGridOffset(pInv, (EINVBODYLOC)nLoc) == pItem);
+        CHECK(Inv::INVENTORYGetBodyItemByLocation(pInv, (EINVBODYLOC)nLoc) == pItem);
         CHECK(ModeOf(pItem) == ITEM_MODE_INVBODY);
         CHECK((pItem->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
         nWorn++;
         uint32_t bBad = 0;
         REQUIRE(IMode::TakeItemFromBodyLoc(Town().pGame, tHero.pPlayer, (EINVBODYLOC)nLoc, 0, &bBad));
         CHECK(Inv::INVENTORYGetHandItem(pInv) == pItem);
-        CHECK(Inv::GetItemByGridOffset(pInv, (EINVBODYLOC)nLoc) == nullptr);
+        CHECK(Inv::INVENTORYGetBodyItemByLocation(pInv, (EINVBODYLOC)nLoc) == nullptr);
         Inv::SetCursorItem(pInv, nullptr);
         FreeItem(pItem);
     }

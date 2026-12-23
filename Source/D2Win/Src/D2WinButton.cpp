@@ -88,7 +88,7 @@ void __fastcall SetTextWithFont(::D2WinButton * pButton, int32_t nFontId, uint16
     D2Lang::Unicode::UNISYS::strcpy(pButton->wszLabel, wszText);
 }
 
-// Sets button text from string table ID, font ID (field 0x18), and text color (field 0x99). Wrapper around SetTextWithFont using GetLocaleString.
+// Sets button text from string table ID, font ID (field 0x18), and text color (field 0x99). Wrapper around SetTextWithFont using StrGetStringByIndex.
 void __fastcall SetLocalizedTextWithFont(::D2WinButton * pButton, int32_t nFontId, uint16_t wStringId, int32_t nTextColor) {
     if (pButton->sControl.eType != D2WIN_BUTTON) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96);
@@ -97,7 +97,7 @@ void __fastcall SetLocalizedTextWithFont(::D2WinButton * pButton, int32_t nFontI
 
     pButton->nFontId = nFontId;
     pButton->nTextColor = nTextColor;
-    uint16_t* wSource = D2Lang::StrTable::strtable::GetLocaleString(wStringId);
+    uint16_t* wSource = D2Lang::StrTable::strtable::StrGetStringByIndex(wStringId);
     D2Lang::Unicode::UNISYS::strcpy(pButton->wszLabel, wSource);
 }
 
@@ -230,7 +230,7 @@ static void __stdcall D2WinButtonDrawText(::D2WinButton * pButton, int nOffsetY)
 
       nX = pButton->sControl.dwPosX + nCenterOffsetX;
       nY = pButton->sControl.dwPosY - 2 * ((pButton->sControl.dwSizeY - nFontHeight) / 3);
-      int nHotkeyOffsetX = (pButton->sControl.dwSizeX - D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pButton->nHotkeyStringId))) / 2;
+      int nHotkeyOffsetX = (pButton->sControl.dwSizeX - D2WinFont::DrawText0(D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)pButton->nHotkeyStringId))) / 2;
       if (nHotkeyOffsetX < 0) {
         nHotkeyOffsetX = 0;
       }
@@ -245,7 +245,7 @@ static void __stdcall D2WinButtonDrawText(::D2WinButton * pButton, int nOffsetY)
         nHotkeyY += 2;
       }
 
-      D2WinFont::DrawTextWithOptionalBackground(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pButton->nHotkeyStringId), nHotkeyX, nHotkeyY, pButton->nTextColor, 0, DRAW_DARKTRANSPARENT);
+      D2WinFont::DrawTextWithOptionalBackground(D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)pButton->nHotkeyStringId), nHotkeyX, nHotkeyY, pButton->nTextColor, 0, DRAW_DARKTRANSPARENT);
     }
 
     D2WinFont::DrawTextWithOptionalBackground(pButton->wszLabel, nX, nY, pButton->nTextColor, 0, DRAW_DARKTRANSPARENT);
@@ -490,7 +490,7 @@ BOOL __stdcall HandleHotkey(D2ControlMsg * pControlMsg) {
     pNewButton->nHotkeyVK = nHotkeyVK;
     pNewButton->nCurrentImageIndex = nInitialImageIndex;
     if (wLabelStringId) {
-      D2Lang::Unicode::UNISYS::strcpy(pNewButton->wszLabel, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)wLabelStringId));
+      D2Lang::Unicode::UNISYS::strcpy(pNewButton->wszLabel, D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)wLabelStringId));
     }
 
     int nColumns = nSizeX + 0xff >> 8;

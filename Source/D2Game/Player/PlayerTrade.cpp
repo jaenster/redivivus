@@ -1302,7 +1302,7 @@ static void sCubeHandleTransmuteButtonClick(::SGAMEDATA * pGame, ::UNIT * pPlaye
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 00211bdd
 static bool sInitCopyInventoryForTrade(::SGAMEDATA * pGame, ::UNIT * pUnitStrc) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnitStrc);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnitStrc);
     if (!pPlayerData->hTrade) {
       D2TradeRecordStrc* pCopy = D2_NEW_POOL_AT(pGame->pMemoryPool, D2TradeRecordStrc, ".\\PLAYER\\PlrTrade.cpp", 0x806);
       void* pSaveBuffer = D2_ALLOC_POOL_AT(pGame->pMemoryPool, 0x2000, ".\\PLAYER\\PlrTrade.cpp", 0x807);
@@ -1330,7 +1330,7 @@ static bool sInitCopyInventoryForTrade(::SGAMEDATA * pGame, ::UNIT * pUnitStrc) 
 // 1.14d mac: 0020f70d
 void __fastcall PlrTradeFreeTradeCopyInventory(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2TradeRecordStrc* pMemoryToFree;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2TradeRecordStrc* pTradeCopy = pPlayerData->hTrade;
     if (!pTradeCopy) {
       return;
@@ -1372,7 +1372,7 @@ void __fastcall TradeRestoreInventoryFromBackup(::SGAMEDATA * pGame, ::UNIT * pU
     int i;
     short int* pSavePtr;
     D2TradeRecordStrc* pTradeRecord;
-    D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x880);
       exit(-1);
@@ -1415,10 +1415,10 @@ void __fastcall SendEventMsg(::UNIT * pUnit, uint8_t nMessageType, char * szName
     sEventPacket.nColor = '\0';
     sEventPacket.nMessageValue = 0;
     if (szName) {
-      Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, szName, 0x7fffffff);
-      sEventPacket.szName1[sizeof(sEventPacket.szName1) - 1] = 0;
+      Storm::Source::SSTR::SStrCopy(sEventPacket.bPlayerName, szName, 0x7fffffff);
+      sEventPacket.bPlayerName[sizeof(sEventPacket.bPlayerName) - 1] = 0;
     } else {
-      sEventPacket.szName1[0] = 0;
+      sEventPacket.bPlayerName[0] = 0;
     }
 
     SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x8ce);
@@ -1452,8 +1452,8 @@ void __fastcall CheckIfCanStartTradeWithPlayer(::SGAMEDATA * pGame, ::UNIT * pUn
     }
 
     uint32_t dwTick = GetTickCount();
-    D2UnitDataPlayerStrc* pDataOther = D2Common::Units::GetPlayerData(pOtherUnit);
-    D2UnitDataPlayerStrc* pDataSelf = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pDataOther = D2Common::Units::UnitGetPlayerInfo(pOtherUnit);
+    D2UnitDataPlayerStrc* pDataSelf = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (Player::GetPlayerTradeTickOrBusy(pOtherUnit)) {
       if (dwTick - pDataSelf->nAiState > 1000) {
         SendEventMsg(pUnit, '\b', pDataOther->szCharName);
@@ -1598,7 +1598,7 @@ void __fastcall CubeOnCubeInteractionEnd(::SGAMEDATA * pGame, ::UNIT * pPlayer) 
 
 // @sourcefile .\PLAYER\PlrTrade.cpp
 static void __stdcall sCreateStructure0xc(::SGAMEDATA * pGame, int nUID, uint32_t nUIDOther, ::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerData) {
       return;
     }
@@ -1617,7 +1617,7 @@ static void __stdcall sCreateStructure0xc(::SGAMEDATA * pGame, int nUID, uint32_
 
 // Walks pUnit's trade copy item-pair list to its end without acting on any entry.
 static D2_FORCEINLINE void WalkUidPairs(::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (pPlayerData && pPlayerData->hTrade) {
       for (D2TradeItemUidPairStrc* pUidPair = pPlayerData->hTrade->pUidPairList; pUidPair; pUidPair = pUidPair->pNext) {}
     }
@@ -1625,7 +1625,7 @@ static D2_FORCEINLINE void WalkUidPairs(::UNIT * pUnit) {
 
 static bool __stdcall sSetUidOther(int * pnUIDOther, int32_t szText, ::UNIT * pUnit) {
     D2TradeItemUidPairStrc* pUidPair;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!(pPlayerData && pPlayerData->hTrade)) {
       return false;
     }
@@ -1682,8 +1682,8 @@ void __fastcall TradeTransferItemToCursor(::SGAMEDATA * pGame, ::UNIT * pUnit, :
       }
     }
 
-    pDataSelf = D2Common::Units::GetPlayerData(pUnit);
-    D2UnitDataPlayerStrc* pOtherPlayerData = D2Common::Units::GetPlayerData(pOtherUnit);
+    pDataSelf = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2UnitDataPlayerStrc* pOtherPlayerData = D2Common::Units::UnitGetPlayerInfo(pOtherUnit);
     pTradeRecord = pDataSelf->hTrade; // steer-ok: both trade records are fetched before the shared tick stamps them
     pTradeCopyOther = pOtherPlayerData->hTrade;
     dwTick = GetTickCount();
@@ -1708,7 +1708,7 @@ void __fastcall TradeTransferItemToCursor(::SGAMEDATA * pGame, ::UNIT * pUnit, :
 // 1.14d mac: 00212508 D2Game::PLAYER::PlayerTrade::CopyInventory
 int32_t __fastcall CopyInventory(::UNIT * pUnit, uint8_t * pBuffer, int32_t nBufSize) {
     D2TradeRecordStrc* pTradeCopy2;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2TradeRecordStrc* pTradeCopy = pPlayerData->hTrade;
     if (!pTradeCopy) {
       return 0;
@@ -1736,7 +1736,7 @@ uint32_t __fastcall PlrTradeCheckAndInitiateTrade(::SGAMEDATA * pGame, ::UNIT * 
     UNIT_TYPE eInteractType;
     D2ItemsTxt* pItemTxt;
     uint32_t bTradeAllowed;
-    D2UnitDataPlayerStrc* pPlayerInfo1 = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerInfo1 = D2Common::Units::UnitGetPlayerInfo(pUnit);
     _bInteractValid = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, &dwInteractGUID);
     if (_bInteractValid) {
       if (eInteractType != UNIT_PLAYER) {
@@ -1746,7 +1746,7 @@ uint32_t __fastcall PlrTradeCheckAndInitiateTrade(::SGAMEDATA * pGame, ::UNIT * 
     ::UNIT* pOtherUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwInteractGUID);
       if (pOtherUnit) {
         D2UnitDataPlayerStrc* pOtherData;
-        pOtherData = D2Common::Units::GetPlayerData(pOtherUnit);
+        pOtherData = D2Common::Units::UnitGetPlayerInfo(pOtherUnit);
         if (!pOtherData->hTrade) {
           return 0;
         }
@@ -1861,7 +1861,7 @@ BOOL __fastcall IsInteractingWithPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, uin
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 0020f7d9
 void __fastcall RemoveTradeItemMabye(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUnused) {
-    if (!D2Common::Units::GetPlayerData(pUnit)->hTrade) {
+    if (!D2Common::Units::UnitGetPlayerInfo(pUnit)->hTrade) {
       return;
     }
 
@@ -2100,8 +2100,8 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, ::UNIT * pUn
 
       ::UNIT* pTradePartner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwInteractGUID);
       if (pTradePartner) {
-        D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-        D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::GetPlayerData(pTradePartner);
+        D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+        D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::UnitGetPlayerInfo(pTradePartner);
         switch (nButtonId) {
           case 2: {
             if ((pPlayerData->dwTradeState != 2 && pPlayerData->dwTradeState != 1) || (pPartnerData->dwTradeState != 2 && pPartnerData->dwTradeState != 1)) {
@@ -2286,7 +2286,7 @@ void __fastcall PlrTradeAbortTrade(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData2 = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData2 = D2Common::Units::UnitGetPlayerInfo(pUnit);
     pPlayerData2->dwTradeState = 9;
     GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
     RemoveTradeItemMabye(pGame, pUnit, 0);
@@ -2296,7 +2296,7 @@ void __fastcall PlrTradeAbortTrade(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xc2f);
     GAME::SCmd::SendTradeRequest(pClient, 0xc);
     UNIT::SUnit::ClearInteractInfo(pTradePartner);
-    pPlayerData2 = D2Common::Units::GetPlayerData(pTradePartner);
+    pPlayerData2 = D2Common::Units::UnitGetPlayerInfo(pTradePartner);
     pPlayerData2->dwTradeState = 9;
     GAME::Event::SetEvent(pGame, pTradePartner, 0xd, pGame->dwGameFrame + 1, 0, 0);
 }
@@ -2332,8 +2332,8 @@ void __fastcall PlrTradeAddItemToTrade(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
 
     if (!ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0xcad, pGame, pTradePartner, D2Common::Units::GetGUIDInline(pClonedItem), nClonePosX, nClonePosY, 0, 1, nullptr)) {
       ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pClonedItem);
-      D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::GetPlayerData(pTradePartner);
+      D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+      D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::UnitGetPlayerInfo(pTradePartner);
       PlrTradeCancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
       return;
     }
@@ -2344,8 +2344,8 @@ void __fastcall PlrTradeAddItemToTrade(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
 
     const int32_t nCloneGUID = D2Common::Units::GetGUIDInline(pClonedItem);
     sCreateStructure0xc(pGame, D2Common::Units::GetGUIDInline(pItem), nCloneGUID, pUnit);
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::GetPlayerData(pTradePartner);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::UnitGetPlayerInfo(pTradePartner);
     if (pPlayerData->dwTradeState == 4 || pPartnerData->dwTradeState == 4) {
       GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcc7), 0, '\0');
       GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcc8), 0, '\x01');
@@ -2358,7 +2358,7 @@ void __fastcall PlrTradeAddItemToTrade(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 002128ef
 void __fastcall PlrTradeProcessTradeStateTick(::SGAMEDATA * pGame, ::UNIT * pUnit, D2UnitDataPlayerStrc * pPlayerData1, D2UnitDataPlayerStrc * pPlayerData2) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (pPlayerData->dwTradeState <= TRADESTATE_PLAYER_ACCEPTED) {
       return;
     }
@@ -2406,8 +2406,8 @@ void __fastcall PlrTradeProcessTradeStateTick(::SGAMEDATA * pGame, ::UNIT * pUni
       if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, &nInteractGUID) && eInteractType == UNIT_PLAYER) {
         ::UNIT* pPartner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nInteractGUID);
         if (pPartner) {
-          D2UnitDataPlayerStrc* pUnitData = D2Common::Units::GetPlayerData(pUnit);
-          D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::GetPlayerData(pPartner);
+          D2UnitDataPlayerStrc* pUnitData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+          D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::UnitGetPlayerInfo(pPartner);
           if ((pUnitData->dwTradeState == TRADESTATE_INIT_SIDE_B || pUnitData->dwTradeState == TRADESTATE_INIT_SIDE_A) && (pPartnerData->dwTradeState == TRADESTATE_INIT_SIDE_B || pPartnerData->dwTradeState == TRADESTATE_INIT_SIDE_A)) {
             PlrTradeCancelTradeAndCleanup(pGame, pUnit, pPartner, pUnitData, pPartnerData, TRADESTATE_ABORT_BEGIN);
             const DWORD dwTick = GetTickCount();

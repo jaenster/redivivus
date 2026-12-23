@@ -214,9 +214,9 @@ TEST_CASE("d2common: merc type strings and the hireling act by class or name") {
     CHECK(Merc::GetMercTypeString(0) == nullptr);
     CHECK(Merc::GetMercTypeString(9) == nullptr);
     CHECK(Merc::GetMercTypeString((uint32_t)-1) == nullptr);
-    CHECK(Merc::GetMercTypeString(1) == D2Lang::StrTable::strtable::GetLocaleString(0xd2b));
-    CHECK(Merc::GetMercTypeString(3) == D2Lang::StrTable::strtable::GetLocaleString(0x2b52));
-    CHECK(Merc::GetMercTypeString(8) == D2Lang::StrTable::strtable::GetLocaleString(0xd2f));
+    CHECK(Merc::GetMercTypeString(1) == D2Lang::StrTable::strtable::StrGetStringByIndex(0xd2b));
+    CHECK(Merc::GetMercTypeString(3) == D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b52));
+    CHECK(Merc::GetMercTypeString(8) == D2Lang::StrTable::strtable::StrGetStringByIndex(0xd2f));
     CHECK(Merc::GetMercTypeString(8) != nullptr);
     // hireling.txt Class: roguehire 271 act 1, act2hire 338 act 2, act3hire 359 act 3, act5hire2 561 act 5.
     CHECK(Merc::GetMercAct(1, 271, 0) == 0);
@@ -326,7 +326,7 @@ TEST_CASE("d2common: a monster's sequence skill gives its monseq frames and even
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
     // monstats.txt skeleton1 (row 0): Skill1 158, Sk1mode SQ, Sk1seq 8.
-    D2MonStatsTxt * pTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats;
+    D2MonStatsTxt * pTxt = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats;
     REQUIRE(pTxt->aSkill[0] == 158);
     REQUIRE(pTxt->aSkSeq[0] == 8);
     UNIT * pUnit = D2cSpawnMonster(0, 0, 0);

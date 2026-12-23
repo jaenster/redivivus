@@ -94,7 +94,7 @@ TEST_CASE("player3: a worn ring sells off the body") {
     int nType = -1;
     CHECK(TxnResult(tHero.TakePackets(), &nType) == 1);
     CHECK(nType == 3);
-    CHECK(Inv::GetItemByGridOffset(InvOf(tHero.pPlayer), INVBODYLOC_LRING) == nullptr);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(InvOf(tHero.pPlayer), INVBODYLOC_LRING) == nullptr);
     // TakeItemFromBodyLoc with bRemoveItem marks it ITEM_FLAG_REMOVED instead of putting it on the
     // cursor; the frame loop frees removed items, which these cases do not run, so it is freed here.
     CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == nullptr);

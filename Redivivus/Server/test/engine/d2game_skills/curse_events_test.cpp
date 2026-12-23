@@ -143,7 +143,7 @@ TEST_CASE("skills: the Blood Golem leech heals the striker from what the hit dre
     // target's monstats Drain for the difficulty, times the leech percent (diminishing returns from
     // skills.txt par1 = min % life stolen to par2 = max), onto the striker (an owner, when there is
     // one, takes its par3 share first).
-    const int nDrain = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[kFallen].aDrain[0];
+    const int nDrain = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[kFallen].aDrain[0];
     REQUIRE(nDrain > 0);
     D2DamageStrc tHit = PhysHit(100 << 8);
     CHECK(SkNec::ItemEventBloodGolemLifeSteal(Game(), 0, pUnit, pMonster, &tHit, (eD2Skills)85, kLevel));

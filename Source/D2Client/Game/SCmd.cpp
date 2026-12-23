@@ -3399,7 +3399,7 @@ static __forceinline D2MonStats2Txt* SCMD_GetMonStats2TxtInline(int nMonStatsId)
     if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return nullptr;
     }
-    const int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
+    const int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatsId].MonStatsEx;
     if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
       return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id;
     }

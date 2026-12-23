@@ -589,7 +589,7 @@ TEST_CASE("quests: framework the debug print, state setters and introduction loo
     CHECK(Q::GetSistersToTheSlaughterSpecificFlag(pGame) == 1);
     // GetPlayerInteractedNpcs @00543540: the player's table for the game's difficulty.
     CHECK(Q::GetPlayerInteractedNpcs(pGame, tPlayer.pUnit) ==
-          D2Common::Units::GetPlayerData(tPlayer.pUnit)->pInteractedNPCs[pGame->nDifficulty]);
+          D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pInteractedNPCs[pGame->nDifficulty]);
     // FreeQuestDataList frees a unit's list: a list built by attaching, handed back.
     UNIT * pMonster = MonsterNear(tPlayer, 0);
     REQUIRE(pMonster != nullptr);

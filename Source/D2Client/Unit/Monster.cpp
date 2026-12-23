@@ -252,7 +252,7 @@ void __fastcall SetMonStatsTxtAndType(::UNIT * pUnit, uint16_t wParam) {
 
     pMonsterData->pAiGeneralOrClientFlags.wClientFlags = wParam;
     int nClassId = UnitGetClass(pUnit);
-    pMonsterData->pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : 0;
+    pMonsterData->pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : 0;
 }
 
 } // namespace D2Client::UNIT::Monster
@@ -358,7 +358,7 @@ void __fastcall InitLightMap(::UNIT * pUnit) {
     }
 
     int nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     if (!pMonStatsTxt) {
       return;
     }
@@ -875,7 +875,7 @@ void __fastcall TransformToClassId(::UNIT * pUnit, int32_t nClassId) {
 
 static D2_FORCEINLINE D2MonStatsTxt * MONSTER_GetMonStatsLineForced(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-      return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+      return D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId;
     }
     return nullptr;
 }
@@ -1374,7 +1374,7 @@ void __fastcall SpawnBloodParticles(::UNIT * pUnit, int nDefaultCount, int nBloo
     D2MonStats2Txt* pMonStats2 = nullptr;
     if (pUnit) {
       if (UnitGetClass(pUnit) >= 0 && UnitGetClass(pUnit) < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-        int nMonStatsEx = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[UnitGetClass(pUnit)].MonStatsEx;
+        int nMonStatsEx = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[UnitGetClass(pUnit)].MonStatsEx;
         pMonStats2 = nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsEx : nullptr;
       }
     }
@@ -1616,7 +1616,7 @@ static void sHandleBurrowTransition(::UNIT * pUnit, int32_t nMsgType) {
 // The monstats.txt row for a class id, or null when the id is out of range.
 static inline D2MonStatsTxt * MONSTER_GetMonStatsTxt(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+      return &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId];
     }
 
     return nullptr;
@@ -1625,7 +1625,7 @@ static inline D2MonStatsTxt * MONSTER_GetMonStatsTxt(int32_t nClassId) {
 // The monstats2.txt row a class id's MonStatsEx column names, or null when either id is out of range.
 static inline D2MonStats2Txt * MONSTER_GetMonStats2Txt(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-      const int32_t nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+      const int32_t nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId].MonStatsEx;
       if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
         return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nMonStats2Id];
       }
@@ -2381,7 +2381,7 @@ void __fastcall MercInitFromPacket(::UNIT * pUnit, D2MercInitArgStrc * pMercInit
       nNameId = 0x2b0d;
     }
 
-    D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(nNameId));
+    D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(nNameId));
     RecalcAllEquippedItemsECX(pUnit);
 }
 

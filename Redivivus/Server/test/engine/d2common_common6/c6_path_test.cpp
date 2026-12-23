@@ -111,14 +111,14 @@ struct RestoresGround {
 
 D2cTestUnit * Door(int nX, int nY, int nOrientation) {
     D2cTestUnit * t = D2cMakeUnitAt(UNIT_OBJECT, nX, nY);
-    t->objTxt.IsDoor = 1;
+    t->objTxt.UnitIsDoor = 1;
     t->objTxt.Orientation = (uint8_t)nOrientation;
     return t;
 }
 
 }  // namespace c6path
 
-// sResolveTargetPosition takes the target unit's cell; for a door (objects.txt IsDoor) it aims
+// sResolveTargetPosition takes the target unit's cell; for a door (objects.txt UnitIsDoor) it aims
 // two subtiles past it on the side the unit stands (AimAtDoorSide): along y for orientation 1,
 // along x otherwise, minus 2 when the unit is before the door, plus 2 when not. Another object
 // and an item are aimed at as they stand.

@@ -504,14 +504,14 @@ void __fastcall DRoofDraw(TVIEWDATA * pGameView) {
     BOOL bLowQuality = D2gfx::D2GFX::GetLowQuality();
     int nOffsetX = 0x50 - pGameView->nCenterX;
     int nOffsetY = -0x50 - pGameView->nCenterY;
-    uint32_t nCellCount = pGameView->sWall2.nWall2GridDim * pGameView->sWall2.nWall2GridDim;
+    uint32_t nCellCount = pGameView->sWall2.dwSquareSide * pGameView->sWall2.dwSquareSide;
     uint32_t nBorderType = UI::Path::DrawGetTypeOfBorder();
     D2GfxLightExStrc aRoofLightGrid8x8[64];
     D2GfxLightExStrc aRoofLightGrid6x6[36];
 
     for (uint32_t nRenderLayer = 1; nRenderLayer <= 4; nRenderLayer++) {
       uint32_t nLayerMask = nRenderLayer << 14;
-      D2Wall2CellStrc* pCell = pGameView->sWall2.pWall2;
+      D2Wall2CellStrc* pCell = pGameView->sWall2.pSquares;
       uint32_t nCellsLeft = nCellCount;
       while (nCellsLeft--) {
         for (D2Wall2DrawEntryStrc* pRoofNode = pCell->pRoofPassList; pRoofNode; pRoofNode = pRoofNode->pNext) {

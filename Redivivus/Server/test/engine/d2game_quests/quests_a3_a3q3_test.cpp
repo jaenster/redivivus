@@ -548,7 +548,7 @@ TEST_CASE("quests: A3Q3 sequence filter, InitData and the serpent accessors") {
     CHECK(pBlock->nQuestStage == 0);
 
     A3Q3::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_BladeOfTheOldReligion);
+    CHECK(pQuest->eFilter == QUEST_BladeOfTheOldReligion);
     CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q3::NpcDeactivateCallback);
     CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] == A3Q3::PlayerDroppedWithQuestItemCallback);
     CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] == A3Q3::PlayerJoinedGameCallback);

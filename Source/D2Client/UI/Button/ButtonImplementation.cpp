@@ -196,7 +196,7 @@ void __thiscall Draw(::ButtonImplementation * pThis) {
     }
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    uint16_t* pszLabel = D2Lang::StrTable::strtable::GetLocaleString(gaButtonDescriptors[pThis->nButtonKind * 2 + 1]);
+    uint16_t* pszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(gaButtonDescriptors[pThis->nButtonKind * 2 + 1]);
     int32_t nLabelPixelWidth = D2Win::Src::D2WinFont::DrawText0(pszLabel);
     D2Win::Src::D2WinFont::D2WinFontDrawText(pszLabel, (pThis->nWidth - nLabelPixelWidth) / 2 + pThis->nPosX, pThis->nPosY - pThis->nHeight - 5, 0, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);

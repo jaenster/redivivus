@@ -2125,7 +2125,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       pnItemsTxtSize = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
       nItemsTableSize = !pnItemsTxtSize ? 0 : pnItemsTxtSize->nSize; // steer-ok: the table size is loaded before the classId compare, as the asm orders it
       if ((int)pDetails->classId < nItemsTableSize) {
-        pUnit = UNIT::SUnit::CreateUnit(UNIT_ITEM, pDetails->classId, (uint32_t)pDetails->x, (uint32_t)pDetails->y, pGame, pRoom, 1, (uint32_t)pDetails->nAnimMode, 0);
+        pUnit = UNIT::SUnit::CreateUnit(UNIT_ITEM, pDetails->classId, (uint32_t)pDetails->x, (uint32_t)pDetails->y, pGame, pRoom, 1, (uint32_t)pDetails->bMode, 0);
         if (!pUnit) {
           return nullptr;
         }
@@ -2206,9 +2206,9 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 
     if (pItemGenCtx->bFromCustomData) {
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_IDENTIFIED, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_IDENTIFIED));
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_MONSTER, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_MONSTER));
-      if (!D2Common::ITEMS::Items::GetItemDataItemVersion(pNewItem) && !D2Common::ITEMS::Items::ITEMSIsA(pNewItem, ITEMTYPE_Armor) && D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_SOCKETED) && !D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pNewItem), ITEM_FLAG_SOCKETED)) {
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_IDENTIFIED, D2Common::ITEMS::Items::ITEMSTestFlags(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_IDENTIFIED));
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_MONSTER, D2Common::ITEMS::Items::ITEMSTestFlags(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_MONSTER));
+      if (!D2Common::ITEMS::Items::GetItemDataItemVersion(pNewItem) && !D2Common::ITEMS::Items::ITEMSIsA(pNewItem, ITEMTYPE_Armor) && D2Common::ITEMS::Items::ITEMSTestFlags(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_SOCKETED) && !D2Common::ITEMS::Items::ITEMSTestFlags(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pNewItem), ITEM_FLAG_SOCKETED)) {
         if (D2Common::ITEMS::Items::GetMaxSockCount(pNewItem)) {
           D2Common::ITEMS::Items::RollSocketCount(pNewItem, D2Common::ITEMS::Items::GetModSeed(pNewItem) % D2Common::ITEMS::Items::GetMaxSockCount(pNewItem) + 1);
         } else {
@@ -2216,9 +2216,9 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         }
       }
 
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_SOCKETED, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_SOCKETED));
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_BROKEN, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_BROKEN));
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_BEGINNER, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_BEGINNER));
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_SOCKETED, D2Common::ITEMS::Items::ITEMSTestFlags(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_SOCKETED));
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_BROKEN, D2Common::ITEMS::Items::ITEMSTestFlags(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_BROKEN));
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_BEGINNER, D2Common::ITEMS::Items::ITEMSTestFlags(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_BEGINNER));
       if (D2Common::ITEMS::Items::ITEMSGetType(pNewItem) == ITEMTYPE_GOLD) {
         GAME::Server::SetStat(pNewItem, UNITSTAT_gold, pItemGenCtx->nQuantity);
       } else {
@@ -2235,14 +2235,14 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       if (pItemGenCtx->bFromCustomData) {
         D2Common::ITEMS::Items::SetPlayerName(pNewItem, pItemGenCtx->szCustomName);
         D2Common::ITEMS::Items::SetItemDataEarLevel(pNewItem, pItemGenCtx->bGrade);
-        D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_HARDCORE, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_HARDCORE));
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_HARDCORE, D2Common::ITEMS::Items::ITEMSTestFlags(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_HARDCORE));
       } else {
         if (!pItemGenCtx->pUnit || UnitGetType(pItemGenCtx->pUnit) != UNIT_PLAYER) {
           UNIT::SUnit::FreeServerUnit(pGame, pNewItem);
           return nullptr;
         }
 
-        D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::GetPlayerData(pItemGenCtx->pUnit);
+        D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pItemGenCtx->pUnit);
         if (!pPlayerInfo) {
           UNIT::SUnit::FreeServerUnit(pGame, pNewItem);
           return nullptr;
@@ -2257,11 +2257,11 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       }
     }
 
-    if (D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pNewItem), ITEM_FLAG_PLAYERNAME)) {
+    if (D2Common::ITEMS::Items::ITEMSTestFlags(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pNewItem), ITEM_FLAG_PLAYERNAME)) {
       if (pItemGenCtx->bFromCustomData) {
         D2Common::ITEMS::Items::SetPlayerName(pNewItem, pItemGenCtx->szCustomName);
       } else {
-        D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::GetPlayerData(pItemGenCtx->pUnit);
+        D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pItemGenCtx->pUnit);
         if (!pPlayerInfo) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x892);
           exit(-1);

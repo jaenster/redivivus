@@ -648,7 +648,7 @@ BOOL __fastcall CltCheckThrowableAmmo(::UNIT * pUnit) {
       return 0;
     }
 
-    ::UNIT* pAmmoItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+    ::UNIT* pAmmoItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
     if (pAmmoItem && (!bWeaponIsAmmo || pAmmoItem == pWeapon)) {
       nMagicArrowStat = D2Common::ITEMS::Items::IsStackable(pAmmoItem);
       if (nMagicArrowStat || (nShoots = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pAmmoItem) , nShoots || (nShoots = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAmmoItem, UNITSTAT_item_throwable, 0) , nShoots != 0))) {
@@ -657,7 +657,7 @@ BOOL __fastcall CltCheckThrowableAmmo(::UNIT * pUnit) {
       }
     }
 
-    pAmmoItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    pAmmoItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
     if (!pAmmoItem || bWeaponIsAmmo && pAmmoItem != pWeapon) {
       return 0;
     }
@@ -1844,7 +1844,7 @@ static void __stdcall sHandleDualWieldWeaponSwap(int * pSwapState, ::UNIT * pUni
     }
 
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    ::UNIT* pRightArm = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+    ::UNIT* pRightArm = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
     if (pRightArm) {
       bIsUsable = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightArm);
       if (!bIsUsable || (eItemType = D2Common::ITEMS::Items::ITEMSGetType(pRightArm) , eItemType == ITEMTYPE_MissilePotion)) {
@@ -1852,7 +1852,7 @@ static void __stdcall sHandleDualWieldWeaponSwap(int * pSwapState, ::UNIT * pUni
       }
     }
 
-    ::UNIT* pLeftArm = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    ::UNIT* pLeftArm = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
     if (pLeftArm) {
       bIsUsable = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftArm);
       if (!bIsUsable || (eItemType = D2Common::ITEMS::Items::ITEMSGetType(pLeftArm) , eItemType == ITEMTYPE_MissilePotion)) {

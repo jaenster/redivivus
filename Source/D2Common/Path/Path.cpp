@@ -630,7 +630,7 @@ static int32_t sGetMoveTestCollisionMaskFromMonStats(UNIT * pUnit) {
     if (!pUnit || (nMonStatsIdx = UnitGetClass(pUnit) , nMonStatsIdx < 0) || nMonStatsIdx >= ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = 0;
     } else {
-      pMonStatsTxt = ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsIdx;
+      pMonStatsTxt = ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsIdx;
     }
     if (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) {
       return 0x1804;
@@ -645,7 +645,7 @@ int32_t __stdcall GetDynamicPathField(int32_t nMonStatsIdx) {
     int nMonStatsExId;
     pMonStatsEx = 0;
     if (nMonStatsIdx >= 0 && nMonStatsIdx < ITEMS::Items::sgptDataTable->nMonsterStats) {
-      nMonStatsExId = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsIdx].MonStatsEx;
+      nMonStatsExId = (int)ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatsIdx].MonStatsEx;
       pMonStatsEx = nMonStatsExId >= 0 && nMonStatsExId < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExId : nullptr;
     }
     int nSizeX;
@@ -1656,7 +1656,7 @@ static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     UNIT* pTarget = pDynamicPath->hTarget;
     D2_STALE_TARGET_READ("AimAtDoorSide", pDynamicPath);
-    if (!Units::IsDoor(pTarget)) {
+    if (!Units::UnitIsDoor(pTarget)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x215);
       exit(-1);
     }
@@ -1700,7 +1700,7 @@ static uint8_t sResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t nDis
         return 2;
 
       case UNIT_OBJECT:
-        if (Units::IsDoor(pTargetUnit)) {
+        if (Units::UnitIsDoor(pTargetUnit)) {
           return AimAtDoorSide(pPathTypeArg);
         }
 

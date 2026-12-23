@@ -181,7 +181,7 @@ TEST_CASE("d2cmp: a DT1 in its minimal form keeps the file's tile records and fi
             CHECK(memcmp((const uint8_t *)pTile + 0x28, pRec + 0x28, 25) == 0);
             CHECK(pTile->dwBlockDataOffset == Int(pRec + 0x48));
             CHECK(pTile->nBlockDataSize == Int(pRec + 0x4c));
-            CHECK(pTile->nSubTiles == Int(pRec + 0x50));
+            CHECK(pTile->nCompCount == Int(pRec + 0x50));
             CHECK(pTile->ptCompArray == nullptr);
             CHECK(pTile->ptLRUCache == nullptr);
             CHECK(pTile->szFilePath == pLib->szLibraryName);
@@ -219,7 +219,7 @@ TEST_CASE("d2cmp: a DT1 in its minimal form keeps the file's tile records and fi
         CHECK(pShallow->nNumTiles == pLib->nNumTiles);
         CHECK((void *)pShallow->ptTileArray == (void *)(pShallow + 1));
         for (int32_t i = 0; i < pShallow->nNumTiles; i++) {
-            CHECK(pShallow->ptTileArray[i].nSubTiles == 0);
+            CHECK(pShallow->ptTileArray[i].nCompCount == 0);
             CHECK(pShallow->ptTileArray[i].ptCompArray == nullptr);
             CHECK(pShallow->ptTileArray[i].nIndex == (int32_t)pLib->ptTileArray[i].nIndex);
         }
@@ -256,7 +256,7 @@ TEST_CASE("d2cmp: tiles page their subtile blocks into the tile LRU as the file 
         for (int32_t i = 0; i < pLib->nNumTiles; i++) {
             CAPTURE(i);
             D2TileLibraryEntryStrc * pTile = &pLib->ptTileArray[i];
-            if (!pTile->nSubTiles) {
+            if (!pTile->nCompCount) {
                 CHECK(SpriteCache::AllocEntry(pTile, 0, 0) == 0);
                 continue;
             }
@@ -266,7 +266,7 @@ TEST_CASE("d2cmp: tiles page their subtile blocks into the tile LRU as the file 
             REQUIRE(pTile->ptCompArray != nullptr);
             CHECK(pTile->ptLRUCache != nullptr);
             const uint8_t * pBlock = &tFile.aFile[pTile->dwBlockDataOffset];
-            for (int32_t s = 0; s < pTile->nSubTiles; s++) {
+            for (int32_t s = 0; s < pTile->nCompCount; s++) {
                 const D2GroundSubTileStrc * pSub = &pTile->ptCompArray[s];
                 const uint8_t * pRec = tFile.SubTile(i, s);
                 CHECK(pSub->nOffsetX == Short(pRec));
@@ -468,7 +468,7 @@ struct RgbLibrary {
         pLib->nNumTiles = 1;
         pLib->ptTileArray = (D2TileLibraryEntryStrc *)Alloc(sizeof(D2TileLibraryEntryStrc));
         pLib->ptTileArray->transparentColorRGB24 = (int)kKey;
-        pLib->ptTileArray->nSubTiles = nSubTiles;
+        pLib->ptTileArray->nCompCount = nSubTiles;
         pLib->ptTileArray->ptCompArray = (D2GroundSubTileStrc *)Alloc(nSubTiles * sizeof(D2GroundSubTileStrc));
     }
     D2GroundSubTileStrc * Sub(int32_t i) {
@@ -585,7 +585,7 @@ TEST_CASE("d2cmp: DeepCopyWithRecompression indexes and packs every subtile form
     CHECK(pDst->dwVersion == 7);
     REQUIRE(pDst->nNumTiles == 1);
     D2TileLibraryEntryStrc * pTile = pDst->ptTileArray;
-    REQUIRE(pTile->nSubTiles == 5);
+    REQUIRE(pTile->nCompCount == 5);
     CHECK(pTile->transparentColorRGB24 == (int)kKey);
     // The pixel-less block skips ConvertToIndexed, so only its format, length and pointer are written.
     for (int32_t i = 0; i < 4; i++) {
@@ -661,7 +661,7 @@ TEST_CASE("d2cmp: CelCmpCompressAllFramesWithColorKey packs isometric RGB blocks
     D2TileLibraryEntryStrc * pSrcTile = tSrc.pLib->ptTileArray;
     pSrcTile->field14_0x44 = 8 << 16;
     D2TileLibraryEntryStrc * pDstTile = (D2TileLibraryEntryStrc *)Alloc(sizeof(D2TileLibraryEntryStrc));
-    pDstTile->nSubTiles = 3;
+    pDstTile->nCompCount = 3;
     pDstTile->ptCompArray = (D2GroundSubTileStrc *)Alloc(3 * sizeof(D2GroundSubTileStrc));
     SubTile::CelCmpCompressAllFramesWithColorKey(pSrcTile, pDstTile, kKey, (uint8_t *)&RgbToIndex);
 
@@ -735,11 +735,11 @@ TEST_CASE("d2cmp: a tile library serialised into one block reads back in place")
     D2TileLibraryEntryStrc aTiles[2] = {};
     aTiles[0].nOrientation = 3;
     aTiles[0].nIndex = 7;
-    aTiles[0].nSubTiles = 2;
+    aTiles[0].nCompCount = 2;
     aTiles[0].ptCompArray = &aSub[0];
     aTiles[1].nOrientation = 0;
     aTiles[1].nIndex = 9;
-    aTiles[1].nSubTiles = 1;
+    aTiles[1].nCompCount = 1;
     aTiles[1].ptCompArray = &aSub[2];
     D2TileLibraryHeaderStrc tLib = {};
     tLib.dwVersion = 7;
@@ -773,11 +773,11 @@ TEST_CASE("d2cmp: a tile library serialised into one block reads back in place")
         D2TileLibraryEntryStrc * pTile = &pHdr->ptTileArray[t];
         CHECK((int)pTile->nOrientation == (int)aTiles[t].nOrientation);
         CHECK((int)pTile->nIndex == (int)aTiles[t].nIndex);
-        CHECK((int)pTile->nSubTiles == (int)aTiles[t].nSubTiles);
+        CHECK((int)pTile->nCompCount == (int)aTiles[t].nCompCount);
         CHECK(pTile->szFilePath == pHdr->szLibraryName);
         REQUIRE((uint8_t *)pTile->ptCompArray > (uint8_t *)pBlock);
         REQUIRE((uint8_t *)pTile->ptCompArray < pEnd);
-        for (int i = 0; i < pTile->nSubTiles; i++, nSub++) {
+        for (int i = 0; i < pTile->nCompCount; i++, nSub++) {
             CAPTURE(i);
             D2GroundSubTileStrc * p = &pTile->ptCompArray[i];
             CHECK(p->nOffsetX == aSub[nSub].nOffsetX);

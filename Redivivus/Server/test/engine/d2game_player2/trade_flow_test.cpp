@@ -24,7 +24,7 @@ constexpr int32_t kCancel = 2;
 constexpr int32_t kAcceptRequest = 3;
 
 D2UnitDataPlayerStrc * Data(UNIT * pPlayer) {
-    return D2Common::Units::GetPlayerData(pPlayer);
+    return D2Common::Units::UnitGetPlayerInfo(pPlayer);
 }
 
 bool Has(const std::string & s, std::initializer_list<uint8_t> aBytes) {

@@ -56,7 +56,7 @@ typedef void (__fastcall *PFN_StatExpireCallback)(::UNIT * pUnit, eD2States eSta
 namespace D2Game::SKILLS::SkillAss {
 
 D2MonEquipTxt * __fastcall GetVelocityAndSpreadForMissile(int32_t nMonStatsId) {
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return nullptr;
     }
@@ -222,8 +222,8 @@ BOOL __fastcall SrvDoFuncChargeUpStackMelee(::SGAMEDATA * pGame, ::UNIT * pUnit,
 BOOL __fastcall SrvDoFuncElementalChargeRelease(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
     if (pInventory) {
-      ::UNIT* pRightHandItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
-      ::UNIT* pLeftHandItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+      ::UNIT* pRightHandItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
+      ::UNIT* pLeftHandItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
       if (pRightHandItem == pLeftHandItem || !pRightHandItem || !pLeftHandItem
         || !D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightHandItem)
         || !D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftHandItem)
@@ -1161,7 +1161,7 @@ static void __stdcall sFillKickDamage(::SGAMEDATA * pGame, D2DamageStrc * pDamag
     if (pMainWeapon) {
       int32_t eBodyLoc;
       eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pMainWeapon);
-      pUnit3 = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == INVBODYLOC_RARM ? 5 : 4);
+      pUnit3 = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eBodyLoc == INVBODYLOC_RARM ? 5 : 4);
     }
 
     bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pMainWeapon, ITEMTYPE_WEAPON_TYPE);
@@ -1898,7 +1898,7 @@ void __fastcall EquipSummonItems(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * 
       if (nSlots > 0) {
         int nSlot = D2_SeedRollLimited(&pUnit->sSeed, nSlots);
         int nBodyLoc = pEquipTableRow->loc[nSlot];
-        if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc)) {
+        if (!D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc)) {
           int nQuality = pEquipTableRow->mod[nSlot];
           if (nQuality < 0 || nQuality >= 8) {
             nQuality = 0;
@@ -1910,7 +1910,7 @@ void __fastcall EquipSummonItems(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * 
               continue;
             }
 
-            ::UNIT* pOwnerItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pOwner->pInventory, nBodyLoc);
+            ::UNIT* pOwnerItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pOwner->pInventory, nBodyLoc);
             if (!pOwnerItem) {
               continue;
             }

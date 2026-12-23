@@ -1129,7 +1129,7 @@ BOOL __stdcall GetItemAtBodyLoc(D2InventoryStrc * pInventory, UNIT * pUnit, int3
 }
 
 // 1.14d mac: 00168455
-UNIT * __stdcall GetItemByGridOffset(D2InventoryStrc * pInventory, int32_t nGridOffset) {
+UNIT * __stdcall INVENTORYGetBodyItemByLocation(D2InventoryStrc * pInventory, int32_t nGridOffset) {
     D2InventoryGridStrc* pInventoryGrid;
     if (!pInventory) {
       return nullptr;
@@ -1245,7 +1245,7 @@ UNIT * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
       return nullptr;
     }
 
-    UNIT* pItem = GetItemByGridOffset(pInventory, INVBODYLOC_LARM);
+    UNIT* pItem = INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_LARM);
     UNIT* pLeftItem;
     if (pItem) {
       pLeftItem = pItem;
@@ -1256,7 +1256,7 @@ UNIT * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
       pLeftItem = nullptr;
     }
 
-    UNIT* pRightItem = GetItemByGridOffset(pInventory, INVBODYLOC_RARM);
+    UNIT* pRightItem = INVENTORYGetBodyItemByLocation(pInventory, INVBODYLOC_RARM);
     if (!pRightItem || !ITEMS::Items::ITEMSIsA(pRightItem, ITEMTYPE_WEAPON_TYPE)) {
       pRightItem = nullptr;
     }
@@ -1674,7 +1674,7 @@ BOOL __stdcall FindBeltSlotForPotion(D2InventoryStrc * pInventory, UNIT * pUnit,
       return 0;
     }
 
-    pBeltItem = GetItemByGridOffset(pInventory, 8);
+    pBeltItem = INVENTORYGetBodyItemByLocation(pInventory, 8);
     nBeltTypeId = 2;
     if (pBeltItem) {
       nBeltTypeId = Units::GetBeltType(pBeltItem);
@@ -2535,13 +2535,13 @@ void __stdcall SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, UNIT * p
 
     int32_t eOtherArmLoc = ITEMS::Items::GetBodyLocation(pUnit);
     if (eOtherArmLoc == INVBODYLOC_RARM) {
-      pOtherArmWeapon = GetItemByGridOffset(pInventory, 5);
+      pOtherArmWeapon = INVENTORYGetBodyItemByLocation(pInventory, 5);
     } else {
       if (eOtherArmLoc != INVBODYLOC_LARM) {
         return;
       }
 
-      pOtherArmWeapon = GetItemByGridOffset(pInventory, 4);
+      pOtherArmWeapon = INVENTORYGetBodyItemByLocation(pInventory, 4);
     }
     if (!pOtherArmWeapon) {
       return;
@@ -4288,21 +4288,21 @@ int32_t __stdcall GetEquipActionForBodySlot(UNIT * pUnit, eD2BodyLocDWORD nBodyL
 
       case INVBODYLOC_LARM:
         uEquipAction = nBodyLoc != INVBODYLOC_LARM ? 5 : 4;
-      pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
-      pPairedSlotItem = GetItemByGridOffset(pInventory, uEquipAction);
+      pCurrentSlotItem = INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
+      pPairedSlotItem = INVENTORYGetBodyItemByLocation(pInventory, uEquipAction);
       uEquipAction = sGetEquipSwapAction(pUnit, uEquipAction, pItem, pCurrentSlotItem, pPairedSlotItem);
       return uEquipAction;
       case INVBODYLOC_RARM2:
 
       case INVBODYLOC_LARM2:
         nPairedBodyLoc = nBodyLoc != INVBODYLOC_LARM2 ? 0xc : 0xb;
-      pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
-      pPairedSlotItem = GetItemByGridOffset(pInventory, nPairedBodyLoc);
+      pCurrentSlotItem = INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
+      pPairedSlotItem = INVENTORYGetBodyItemByLocation(pInventory, nPairedBodyLoc);
       uEquipAction = sGetEquipSwapAction(pUnit, nPairedBodyLoc, pItem, pCurrentSlotItem, pPairedSlotItem);
       return uEquipAction;
     }
 
-    pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
+    pCurrentSlotItem = INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
     if (pItem) {
       return pCurrentSlotItem != 0 ? 0x5U : 0x1U;
     }

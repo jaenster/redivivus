@@ -190,7 +190,7 @@ int __fastcall GetMonStats2Component(int nMonStatsId, int nIndex) {
 
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats) {
-      int nMonStatsExIdx = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
+      int nMonStatsExIdx = (int)ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatsId].MonStatsEx;
       pMonStatsExTxt = nMonStatsExIdx >= 0 && nMonStatsExIdx < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExIdx : nullptr;
     }
     if (!pMonStatsExTxt) {
@@ -277,7 +277,7 @@ uint32_t __stdcall GetMonsterComponentOverlay(int32_t nMonStatId, uint32_t nComp
 
     D2MonStats2Txt* pMonStats2 = nullptr;
     if (nMonStatId >= 0 && nMonStatId < ITEMS::Items::sgptDataTable->nMonsterStats) {
-      int nMonStats2Idx = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatId].MonStatsEx;
+      int nMonStats2Idx = (int)ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatId].MonStatsEx;
       pMonStats2 = nMonStats2Idx >= 0 && nMonStats2Idx < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Idx : nullptr;
     }
     if (!pMonStats2) {

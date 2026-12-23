@@ -70,7 +70,7 @@ void __fastcall FreeArenaControl(::SGAMEDATA * pGame) {
 void __fastcall AllocPlayerArena(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitDataPlayerArenaStrc* pArena = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitDataPlayerArenaStrc, ".\\GAME\\Arena.cpp", 0x47);
     memset(pArena, 0, sizeof(*pArena));
-    D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
       exit(-1);
@@ -82,7 +82,7 @@ void __fastcall AllocPlayerArena(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // @sourcefile .\GAME\Arena.cpp
 // 1.14d mac: 001a70b7
 void __fastcall FreePlayerArena(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
       exit(-1);
@@ -130,7 +130,7 @@ static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, :
       exit(-1);
     }
 
-    pPlayerData = D2Common::Units::GetPlayerData(pDestUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pDestUnit);
     pArenaUnit = pPlayerData->pArena;
     if (!pArenaUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
@@ -153,7 +153,7 @@ static void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, ::UNIT * pUnit, :
         break;
       case 2:
       case 5:
-        pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+        pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
         if (!pPlayerData->pArena) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
           exit(-1);
@@ -182,7 +182,7 @@ void __fastcall KillHandler(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pVicti
 
     switch (D2Common::Units::GetTypeInline(pUnit)) {
       case UNIT_PLAYER:
-        if (!D2Common::Units::GetPlayerData(pUnit)->pArena) {
+        if (!D2Common::Units::UnitGetPlayerInfo(pUnit)->pArena) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
           exit(-1);
         }
@@ -214,7 +214,7 @@ void __fastcall ClearScoreDirty(::SGAMEDATA * pGameStrc, ::UNIT * pUnit) {
       exit(-1);
     } else {
       D2UnitDataPlayerStrc* pPlayerData;
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
       if (!pPlayerData->pArena) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc9);
         exit(-1);
@@ -236,7 +236,7 @@ void __fastcall ClearUpdateFlag(::SGAMEDATA * pGame) {
 
 // 1.14d mac: 001a7506
 static int sIsScoreDirty(::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerData->pArena) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdb);
       exit(-1);
@@ -246,7 +246,7 @@ static int sIsScoreDirty(::UNIT * pUnit) {
 }
 
 static void __stdcall sUpdatePlayerKillCount(SCLIENT * pClient, ::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2UnitDataPlayerArenaStrc* pArenaUnit = pPlayerData->pArena;
     if (!pArenaUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
@@ -271,7 +271,7 @@ static void __stdcall sBroadcastKillToPlayers(::SGAMEDATA * pGame, int32_t nBroa
       if (pClientIter->ConnectionState == 4 && pUnit) {
         if (!nBroadcastMode) {
           if (pUnit != pKillerUnit) {
-            pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+            pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
             if (!pPlayerData->pArena) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdb);
               exit(-1);

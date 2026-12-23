@@ -40,7 +40,7 @@ namespace D2Game::UNIT::PlayerList {
 static DWORD * FindEntry(::UNIT * pUnit, ::UNIT * pUnit2) {
     D2UnitPlayerListStrc* pEntry;
     int nTargetGUID;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pUnit2) {
       nTargetGUID = -1;
     } else {
@@ -66,7 +66,7 @@ static DWORD * FindEntry(::UNIT * pUnit, ::UNIT * pUnit2) {
 // 1.14d mac: 00277419
 void __fastcall AddPlayerEntry(::SGAMEDATA * pGame, ::UNIT * pUnit1, ::UNIT * pUnit2) {
     int32_t nTargetGUID;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit1);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit1);
     if (pUnit1 == pUnit2) {
       return;
     }
@@ -106,7 +106,7 @@ void __fastcall AddPlayerEntry(::SGAMEDATA * pGame, ::UNIT * pUnit1, ::UNIT * pU
 // 1.14d mac: 00277541
 void __fastcall RemoveFromList(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pOtherPlayer) {
     int nOtherGUID;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2UnitPlayerListStrc* pPrevEntry = 0;
     if (!pOtherPlayer) {
       nOtherGUID = -1;
@@ -150,7 +150,7 @@ void __fastcall SendRelationshipStatus(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
     uint32_t nOtherUnitGUID;
     int nOtherGUID;
     D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pTargetUnit) {
       nOtherGUID = -1;
     } else {
@@ -186,7 +186,7 @@ uint32_t __fastcall GetFlagsMasked(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t nMa
     D2UnitPlayerListStrc* pListEntry;
     int nUnit2GUID;
     D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
@@ -212,7 +212,7 @@ uint32_t __fastcall GetFlagsMasked(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t nMa
 uint16_t __fastcall GetFlags(::UNIT * pUnit, ::UNIT * pUnit2) {
     D2UnitPlayerListStrc* pListEntry;
     int nUnit2GUID;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
@@ -243,7 +243,7 @@ void __fastcall SetPlayerRelationship(::UNIT * pUnit, ::UNIT * pUnit2, int32_t n
     D2UnitPlayerListStrc* pListEntry;
     int nUnit2GUID;
     D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
@@ -270,7 +270,7 @@ uint16_t __fastcall IsPartied(::UNIT * pUnit, ::UNIT * pUnit2) {
     uint16_t wPtrHigh;
     int nUnit2GUID;
     D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
@@ -305,7 +305,7 @@ void __fastcall SendRelationshipStatus2(::UNIT * pUnit, ::UNIT * pUnit2) {
     int nUnit2GUID;
     uint32_t dwTargetArg;
     D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pUnit2) {
       nOtherGUID = -1;
     } else {
@@ -348,7 +348,7 @@ void __fastcall SendRelationshipStatus2(::UNIT * pUnit, ::UNIT * pUnit2) {
 void __fastcall PartySendRelationshipForPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pOtherUnit) {
     uint32_t nOtherUnitGUID;
     int nOtherGUID;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pOtherUnit) {
       nOtherGUID = -1;
     } else {
@@ -390,7 +390,7 @@ void __fastcall AddBothWays(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pOther
     AddPlayerEntry(pGame, pOtherPlayer, pUnit);
     GAME::SCmd::SendPlayerParty(pOtherPlayer, pUnit);
     D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pOtherPlayer) {
       nOtherGUID = -1;
     } else {
@@ -418,7 +418,7 @@ void __fastcall AddBothWays(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pOther
 
     SendRelationshipStatus2(pOtherPlayer, pUnit);
     SendRelationshipStatus2(pUnit, pOtherPlayer);
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     for (pListEntry = pPlayerData->pPlayerList; pListEntry; pListEntry = pListEntry->pNext) {
       GAME::SCmd::SendPlayerFlags(pOtherPlayer, nUnitGUID, pListEntry->nUnitGUID, (uint16_t)pListEntry->nRelationshipFlags);
     }
@@ -439,7 +439,7 @@ void __fastcall PartyRefreshPlayerListRelationships(::SGAMEDATA * pGame, ::UNIT 
     int16_t nFoundPartyId;
     ::UNIT* pListedPlayer;
     D2UnitPlayerListStrc* pPlayerListEntry;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     for (pPlayerListEntry = pPlayerData->pPlayerList; pPlayerListEntry; pPlayerListEntry = pPlayerListEntry->pNext) {
       if (pPlayerListEntry->bIsPartied == 2) {
         pListedPlayer = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pPlayerListEntry->nUnitGUID);
@@ -458,13 +458,13 @@ DWORD __fastcall GetHostileDelay(::UNIT * pUnit, ::UNIT * pPlayer) {
     int nPlayerGUID;
     D2UnitPlayerListStrc* pListEntry;
     if (!pPlayer) {
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
       if (pPlayerData) {
         return pPlayerData->dwHostileDelayTick;
       }
     }
 
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayer) {
       nPlayerGUID = -1;
     } else {
@@ -486,7 +486,7 @@ DWORD __fastcall GetHostileDelay(::UNIT * pUnit, ::UNIT * pPlayer) {
 // 1.14d mac: 002779c2
 void __fastcall SetHostileDelay(::UNIT * pUnit, ::UNIT * pUnit2, int32_t nDelayFrames) {
     int nUnit2GUID;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
@@ -502,7 +502,7 @@ void __fastcall SetHostileDelay(::UNIT * pUnit, ::UNIT * pUnit2, int32_t nDelayF
       }
     }
 
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerData) {
       return;
     }
@@ -519,7 +519,7 @@ void __fastcall RemoveFromListCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
 // @sourcefile .\UNIT\PlayerList.cpp
 // 1.14d mac: 0027738d
 void __fastcall PlayerDataFreePlayerList(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)RemoveFromListCallback, pUnit);
     D2UnitPlayerListStrc* pMemoryToFree = pPlayerData->pPlayerList;
     while (pMemoryToFree) {

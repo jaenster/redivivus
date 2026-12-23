@@ -430,7 +430,7 @@ static BOOL sPlrModesDrainStamina(::UNIT * pUnit) {
       return 0;
     }
 
-    ::UNIT* pArmorItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, 3);
+    ::UNIT* pArmorItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, 3);
     if (pArmorItem) {
       D2ItemsTxt* pArmorTxt;
       pArmorTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pArmorItem));
@@ -569,7 +569,7 @@ static void __stdcall sPlrModesDropAllEquipmentAndGold(::SGAMEDATA * pGame, ::UN
       if (nBodyLoc == -1) {
         pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
       } else {
-        pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+        pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
       }
 
       if (pItem) {
@@ -691,7 +691,7 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, ::U
       if (nBodyLoc == -1) {
         pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
       } else {
-        pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+        pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
       }
 
       if (!pItem) {
@@ -989,7 +989,7 @@ static void __stdcall sPlrModesReequipWeaponAfterThrow(::SGAMEDATA * pGame, uint
           bHasBodyLoc = ITEMS::ItemMode::FindBestBodyLocForItem(pUnit, pWeaponItem, &nBestBodyLoc, 0);
           if (bHasBodyLoc) {
             nBodyLocFlags = (uint8_t)nBestBodyLoc;
-            pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBestBodyLoc);
+            pWeaponItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBestBodyLoc);
             if (pWeaponItem) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ea);
               exit(-1);
@@ -1039,7 +1039,7 @@ static void __stdcall sPlrModesHandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame
         }
 
         if (pReloadItem) {
-          if (D2Common::Units::GetClassIdInline(pUnit) == UnitGetClass(pReloadItem) && !D2Common::INVENTORY::Inventory::GetItemByGridOffset(pWeaponOwner->pInventory, nBodyLoc) && ITEMS::ItemMode::EquipStoredItem(pGame, pWeaponOwner, D2Common::Units::GetGUIDInline(pReloadItem), nBodyLoc)) {
+          if (D2Common::Units::GetClassIdInline(pUnit) == UnitGetClass(pReloadItem) && !D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pWeaponOwner->pInventory, nBodyLoc) && ITEMS::ItemMode::EquipStoredItem(pGame, pWeaponOwner, D2Common::Units::GetGUIDInline(pReloadItem), nBodyLoc)) {
             return;
           }
         }
@@ -1145,12 +1145,12 @@ void __fastcall PlrModesCheckWeaponQuantityAndDurability(::SGAMEDATA * pGame, ::
     }
 
     sPlrModesCheckSwapWeaponSkill((eD2Skills*)aSwappedSkillState, pUnit);
-    ::UNIT* pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+    ::UNIT* pWeaponItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
     if (pWeaponItem) {
       sPlrModesHandleDepletedAmmoOrThrowable(pGame, pWeaponItem, pUnit);
     }
 
-    pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    pWeaponItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
     if (pWeaponItem) {
       sPlrModesHandleDepletedAmmoOrThrowable(pGame, pWeaponItem, pUnit);
     }
@@ -1676,7 +1676,7 @@ int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, ::UNIT 
 
     int32_t nPathResult = UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
     const DWORD dwTickCount = GetTickCount();
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (dwTickCount > pPlayerData->dwPosHistoryTick + 0x19) {
       const uint8_t byHistoryIndex = pPlayerData->nPosHistoryIndex;
       uint8_t byPrevSlot;

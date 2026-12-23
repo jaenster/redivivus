@@ -98,7 +98,7 @@ TEST_CASE("d2game items3: corpse gear the player is too weak to wear goes into t
         pGame, UNIT_PLAYER, (uint32_t)Inv::RoomCorpseGetGUID(Inv::GetCorpse(pUnit->pInventory)));
     REQUIRE(pCorpse != nullptr);
     // The corpse wears the helm at the head (PlrModesCreateDeadBody moves the gear by body location).
-    UNIT * pCorpseHelm = Inv::GetItemByGridOffset(pCorpse->pInventory, INVBODYLOC_HEAD);
+    UNIT * pCorpseHelm = Inv::INVENTORYGetBodyItemByLocation(pCorpse->pInventory, INVBODYLOC_HEAD);
     REQUIRE(pCorpseHelm != nullptr);
     REQUIRE(pCorpseHelm->nClassId == d2game_items::ClassIdOf("hlm"));
     char aRestart[1] = {0x41};
@@ -109,13 +109,13 @@ TEST_CASE("d2game items3: corpse gear the player is too weak to wear goes into t
     StatsEx::SetUnitStat(pUnit, UNITSTAT_strength, 10, 0);
     Modes::PlrModesPickupCorpse(pGame, pUnit, pCorpse);
     CHECK(Inv::GetCorpseCount(pUnit->pInventory) == 0);
-    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_HEAD) == nullptr);
     UNIT * pBack = FindCarried(pUnit, "hlm");
     REQUIRE(pBack != nullptr);
     CHECK(UnitGetMode(pBack) == ITEM_MODE_INVGRID);
     CHECK(CItems::GetContainingInventoryPage(pBack) == INVPAGE_INVENTORY);
     // The axe the barbarian can still wield went back to the right hand.
-    UNIT * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, INVBODYLOC_RARM);
+    UNIT * pAxe = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pAxe != nullptr);
     CHECK(UnitGetMode(pAxe) == ITEM_MODE_INVBODY);
 

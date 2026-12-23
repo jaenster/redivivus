@@ -1229,7 +1229,7 @@ BOOL __fastcall DrawShadowTileSimple(D2TileLibraryEntryStrc * pTile, int32_t nPo
     }
 
     nPosY += 32;
-    for (int i = 0; i < pTile->nSubTiles; ++i) {
+    for (int i = 0; i < pTile->nCompCount; ++i) {
       const int nLeft = pTile->ptCompArray[i].nOffsetX + nPosX;
       const int nBottom = pTile->ptCompArray[i].nOffsetY + nPosY;
       if (nLeft >= tClip.left && nLeft < tClip.right && nBottom >= tClip.top && nBottom < tClip.bottom) {
@@ -1269,7 +1269,7 @@ BOOL __fastcall DrawShadowTilePerspective(D2TileLibraryEntryStrc * pTile, int32_
     sCalcScreenBounds(1, nScreenPanels, &tBounds, &nScreenXOffset);
     nPosX <<= 13;
     nPosY <<= 13;
-    for (int nSubtileIdx = 0; nSubtileIdx < pTile->nSubTiles; ++nSubtileIdx) {
+    for (int nSubtileIdx = 0; nSubtileIdx < pTile->nCompCount; ++nSubtileIdx) {
       const int nSubtileCol = pTile->ptCompArray[nSubtileIdx].nOffsetX >> 5;
       const int nSubtileRow = (pTile->ptCompArray[nSubtileIdx].nOffsetY + 0x60) >> 5;
       const int nCornerX = ((nSubtileCol + nSubtileRow * 2) << 16) - 0x38000;
@@ -1356,7 +1356,7 @@ static BOOL __thiscall sDrawWallTileSimple(int32_t nScreenPanels, D2TileLibraryE
     RECT tBounds;
     sCalcScreenBounds(0, nScreenPanels, &tBounds, nullptr);
     nPosY += 0x20;
-    for (int i = 0; i < pTile->nSubTiles; i++) {
+    for (int i = 0; i < pTile->nCompCount; i++) {
       int nSubtileX = pTile->ptCompArray[i].nOffsetX;
       int nScreenX = nPosX + nSubtileX;
       int nScreenY = pTile->ptCompArray[i].nOffsetY + nPosY;
@@ -1402,7 +1402,7 @@ static int32_t __stdcall DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile,
         exit(-1);
     }
 
-    for (int i = 0; i < pTile->nSubTiles; ++i) {
+    for (int i = 0; i < pTile->nCompCount; ++i) {
         int nOffsetX = pTile->ptCompArray[i].nOffsetX >> 5;
         int nHeight = pTile->ptCompArray[i].nOffsetY;
         if (nOffsetX < 0 || nOffsetX > 4) {

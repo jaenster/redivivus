@@ -278,7 +278,7 @@ static void sSetSelectedUnitI(::UNIT * pUnit) {
         }
         break;
       case UNIT_OBJECT:
-        if (D2Common::Units::IsDoor(pUnit) && UnitGetMode(pUnit) != OBJECT_MODE_SPECIAL1) {
+        if (D2Common::Units::UnitIsDoor(pUnit) && UnitGetMode(pUnit) != OBJECT_MODE_SPECIAL1) {
           const DWORD dwTickCount = GetTickCount();
           if (dwTickCount - pUnit->dwTickCount > 500) {
             sprintf(szDebugString, "msg at %d\n", dwTickCount);
@@ -973,7 +973,7 @@ void __stdcall UpdateSelectedUnit() {
         // codegen-chosen: the door cases as the original orders them, the plain priority test reached by a goto
         if (nUnitType != UNIT_OBJECT) {
           if (nBestType == UNIT_OBJECT) {
-            if (D2Common::Units::IsDoor(pBestUnit)) {
+            if (D2Common::Units::UnitIsDoor(pBestUnit)) {
               if (sIsDoorBlockingUnit(pUnit, pBestUnit)) {
                 pBestUnit = pUnit;
               }
@@ -982,7 +982,7 @@ void __stdcall UpdateSelectedUnit() {
             goto pick_higher_priority;
           }
         } else if (nBestType != UNIT_OBJECT) {
-          if (D2Common::Units::IsDoor(pUnit)) {
+          if (D2Common::Units::UnitIsDoor(pUnit)) {
             if (sIsUnitBehindDoor(pBestUnit, pUnit) && nBestPriority < nPriority) {
               pBestUnit = pUnit;
             }

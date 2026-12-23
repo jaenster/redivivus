@@ -294,7 +294,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
              i < (int)D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && u < (int)sizeof(monOut) - 200; i++) {
             const D2MonStatsTxt* pRow = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[i];
             char szName[40]; szName[0] = 0;
-            const uint16_t* pwsz = D2Lang::StrTable::strtable::GetLocaleString(pRow->NameStr);
+            const uint16_t* pwsz = D2Lang::StrTable::strtable::StrGetStringByIndex(pRow->NameStr);
             if (pwsz) { int k = 0; for (; k < 32 && pwsz[k]; k++) szName[k] = (char)(pwsz[k] & 0x7f); szName[k] = 0; }
             u += wsprintfA(monOut + u,
                 "%s{\"i\":%d,\"Id\":%d,\"NameStr\":%d,\"npc\":%d,\"intr\":%d,\"town\":%d,\"n\":\"%s\"}",
@@ -595,7 +595,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 char szName[34]; szName[0] = 0;
                 if (D2Common::ITEMS::Items::sgptDataTable && pUnit->nClassId >= 0 &&
                     pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-                    const uint16_t* pwsz = D2Lang::StrTable::strtable::GetLocaleString(
+                    const uint16_t* pwsz = D2Lang::StrTable::strtable::StrGetStringByIndex(
                         D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[pUnit->nClassId].NameStr);
                     if (pwsz) { int k = 0; for (; k < 26 && pwsz[k]; k++) szName[k] = (char)(pwsz[k] & 0x7f); szName[k] = 0; }
                 }
@@ -1484,9 +1484,9 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         for (int i = 0; i < 12 && szCof[i]; i++)
             u += wsprintfA(cnOut + u, "%02X", (unsigned char)szCof[i]);
         UNIT* pRight = pPl->pInventory
-            ? D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPl->pInventory, 4) : nullptr;
+            ? D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pPl->pInventory, 4) : nullptr;
         UNIT* pLeft = pPl->pInventory
-            ? D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPl->pInventory, 5) : nullptr;
+            ? D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pPl->pInventory, 5) : nullptr;
         wsprintfA(cnOut + u, "\",\"wc\":\"%08X\",\"resolve\":\"%08X\",\"scratch\":\"%08X\","
                   "\"r\":\"%p\",\"rcomp\":%d,\"rwcl\":\"%08X\",\"rwcl2h\":\"%08X\","
                   "\"l\":\"%p\",\"lcomp\":%d,\"hand\":%d}",
@@ -2470,7 +2470,7 @@ static int UnitsReply(char* out, int outMax, int nWantType, int nWantClass) {
                     const D2MonStats2Txt* p2 =
                         D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(pUnit->nClassId);
                     if (p2) { bIsAtt = p2->isAtt; bIsSel = p2->isSel; }
-                    const uint16_t* pwsz = D2Lang::StrTable::strtable::GetLocaleString(pRow->NameStr);
+                    const uint16_t* pwsz = D2Lang::StrTable::strtable::StrGetStringByIndex(pRow->NameStr);
                     if (pwsz) { int k = 0; for (; k < 32 && pwsz[k]; k++) szName[k] = (char)(pwsz[k] & 0x7f); szName[k] = 0; }
                 }
                 used += wsprintfA(out + used,
@@ -2539,7 +2539,7 @@ static void WalkerScanForShop(void) {
                 g_foundGuid = (int)pUnit->nUnitGUID;
                 g_foundX = D2Common::Units::GetScreenX(pUnit);
                 g_foundY = D2Common::Units::GetScreenY(pUnit);
-                const uint16_t* pwsz = D2Lang::StrTable::strtable::GetLocaleString(pRow->NameStr);
+                const uint16_t* pwsz = D2Lang::StrTable::strtable::StrGetStringByIndex(pRow->NameStr);
                 int k = 0; if (pwsz) for (; k < 32 && pwsz[k]; k++) g_foundName[k] = (char)(pwsz[k] & 0x7f);
                 g_foundName[k] = 0;
                 D2TraceFmt("WALKER found cls=%d guid=%d at %d,%d '%s'",

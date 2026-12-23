@@ -121,10 +121,10 @@ TEST_CASE("d2common: item data setters and getters round trip on a hand-built it
     // Item commands: bRemove set ORs the bits in, clear masks them out.
     CItems::EditItemDataD2ItemCmd(pItem, ITEMCMD_DELETE | ITEMCMD_BELT_ADD_ITEM, TRUE);
     CHECK(CItems::GetItemDataD2ItemCmd(pItem) == (ITEMCMD_DELETE | ITEMCMD_BELT_ADD_ITEM));
-    CHECK(CItems::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BELT_ADD_ITEM) == (uint32_t)ITEMCMD_BELT_ADD_ITEM);
+    CHECK(CItems::ITEMSDataTestCmdFlags(pItem, ITEMCMD_BELT_ADD_ITEM) == (uint32_t)ITEMCMD_BELT_ADD_ITEM);
     CItems::EditItemDataD2ItemCmd(pItem, ITEMCMD_DELETE, FALSE);
     CHECK(CItems::GetItemDataD2ItemCmd(pItem) == ITEMCMD_BELT_ADD_ITEM);
-    CHECK(CItems::CheckItemDataD2ItemCmd(pItem, ITEMCMD_DELETE) == 0u);
+    CHECK(CItems::ITEMSDataTestCmdFlags(pItem, ITEMCMD_DELETE) == 0u);
 
     D2cFreeItem(pItem);
 }
@@ -154,8 +154,8 @@ TEST_CASE("d2common: item flags set, clear and read back through every flag gett
     CHECK(CItems::GetItemDataD2ItemFlag(pItem) == ITEM_FLAG_IDENTIFIED);
 
     // The two pure flag helpers (00170916, 00170921).
-    CHECK(CItems::CheckFlag(ITEM_FLAG_IDENTIFIED | ITEM_FLAG_NEW, ITEM_FLAG_NEW) == (uint32_t)ITEM_FLAG_NEW);
-    CHECK(CItems::CheckFlag(ITEM_FLAG_IDENTIFIED, ITEM_FLAG_NEW) == 0u);
+    CHECK(CItems::ITEMSTestFlags(ITEM_FLAG_IDENTIFIED | ITEM_FLAG_NEW, ITEM_FLAG_NEW) == (uint32_t)ITEM_FLAG_NEW);
+    CHECK(CItems::ITEMSTestFlags(ITEM_FLAG_IDENTIFIED, ITEM_FLAG_NEW) == 0u);
     uint32_t nFlags = 0x10;
     CItems::SetServerSideFlag(&nFlags, 0x101, TRUE);
     CHECK(nFlags == 0x111u);
@@ -198,7 +198,7 @@ TEST_CASE("d2common: item data getters give their defaults for a non-item or a n
         CHECK(CItems::GetRareSuffix(p) == 0);
         CHECK(CItems::CheckItemFlag(p, ITEM_FLAG_IDENTIFIED, 0, nullptr) == 0);
         CHECK(CItems::GetItemDataD2ItemFlag(p) == 0);   // ~(every flag)
-        CHECK(CItems::CheckItemDataD2ItemCmd(p, ITEMCMD_DELETE) == 0u);
+        CHECK(CItems::ITEMSDataTestCmdFlags(p, ITEMCMD_DELETE) == 0u);
         CHECK(CItems::GetItemDataD2ItemCmd(p) == 0);
         CHECK(CItems::GetItemDataItemLevel(p) == 1);
         CHECK(CItems::GetContainingInventoryPage(p) == INVPAGE_None);

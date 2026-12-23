@@ -2309,35 +2309,35 @@ static void sLauncherGetDifficultyNameStringId(int32_t nDifficulty, uint16_t * w
     uint16_t* pwszLocaleStr;
     switch (nDifficulty) {
       case 0:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfab);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfab);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 1:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfaa);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfaa);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 2:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa9);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa9);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 3:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa8);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa8);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 4:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa7);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa7);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 5:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x2771);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2771);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 6:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x2772);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2772);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       default:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x1507);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1507);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
     }
@@ -2396,30 +2396,30 @@ void __stdcall UIMenuCantTestItBeacuseItCrash() {
     uint8_t nLevel = OOGUtilities::D2IniData_multiplayer->nSelCharLevel;
     sprintf(szText, " %d ", nLevel ? nLevel : 1);
     D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szText, _countof(aLevel) - 1);
-    D2Lang::Unicode::UNISYS::strcpy(wszLevelLine, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
+    D2Lang::Unicode::UNISYS::strcpy(wszLevelLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfd9));
     D2Lang::Unicode::UNISYS::toUnicode(wszLevelLine, wszLevel);
     D2Lang::Unicode::UNISYS::toUnicode(wszLevelLine, wszClassName);
     D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, wszLevelLine, 0, false, 0);
-    /* Last Difficulty Setting Completed: */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x2b74), 0, false, 0);
+    /* Last Difficulty Setting Completed: */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b74), 0, false, 0);
     // codegen-chosen: the status read twice from the record in the switch, without a local
     switch ((OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus >> 8 & 0x1f) / (OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion ? 5 : 4)) {
       case 0:
-        /* None */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x2b75), 0, false, 0);
+        /* None */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b75), 0, false, 0);
         break;
       case 1:
-        /* Normal */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x1424), 0, false, 0);
+        /* Normal */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1424), 0, false, 0);
         break;
       case 2:
-        /* Nightmare */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x1423), 0, false, 0);
+        /* Nightmare */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1423), 0, false, 0);
         break;
       default:
-        /* Hell */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x1422), 0, false, 0);
+        /* Hell */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1422), 0, false, 0);
         break;
     }
 
     BattleNetNews = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x17);
     if (BattleNetNews) {
-      /* Battle.net News Updates */ D2Win::Src::D2WinTextBox::SetText(BattleNetNews, D2Lang::StrTable::strtable::GetLocaleString(0x2b73), 3, false, 0);
+      /* Battle.net News Updates */ D2Win::Src::D2WinTextBox::SetText(BattleNetNews, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b73), 3, false, 0);
     }
 }
 
@@ -2917,7 +2917,7 @@ BOOL __stdcall InvokeCallbackIfSet(D2ControlMsg * pControlMsg) {
 void __stdcall OpenLadderTypeMenu() {
     sFormsCreateAnyFormFromListEx(0x5d);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x5e);
-    uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c5);
+    uint16_t* pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14c5);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszLabel);
     sFormsCreateAnyFormFromListEx(0x5f);
     sFormsCreateAnyFormFromListEx(0x61);
@@ -3034,7 +3034,7 @@ void __stdcall UIMenuLadderBoardPrintClassButtonLabels() {
     gpCtlLadderBtnOverall = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x6e);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnOverall, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x76);
-    uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14ce);
+    uint16_t* pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14ce);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszLabel);
     gpCtlLadderBtnAmazon = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x6f);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAmazon, 0);
@@ -3352,19 +3352,19 @@ BOOL __stdcall ToggleLadderNews(D2ControlMsg * pControlMsg) {
     if (gbLadderNewsExpanded) {
       D2Win::Src::D2WinButton::SetImageIndex(gpCtlLobbyLadderNewsToggle, 0);
       gbLadderNewsExpanded = 0;
-      CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d7), 0xb);
+      CHATDLG_PrintChatText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14d7), 0xb);
     } else {
       D2Win::Src::D2WinButton::SetImageIndex(gpCtlLobbyLadderNewsToggle, 2);
       gbLadderNewsExpanded = 1;
       if (rand() % 1000 == 0) {
-        CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d8), 0xb);
+        CHATDLG_PrintChatText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14d8), 0xb);
       } else if (rand() % 1000 == 0 && rand() % 1000 == 0) {
         uint16_t awszMessage[20];
         Fog::File::CONTAINER_InitializeBuffer(awszMessage, 2, 0x14, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         D2Lang::toUnicode(awszMessage, "Moooooooo!", 0xc);
         CHATDLG_PrintChatText(awszMessage, 9);
       } else {
-        CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d6), 0xb);
+        CHATDLG_PrintChatText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14d6), 0xb);
       }
     }
 
@@ -3666,7 +3666,7 @@ uint32_t __fastcall CreateGame(mcp0x03data * pMcpData, char * szServerIp) {
       }
 
       OOGUtilities::gpChatFormList = 0;
-      /* No new games can be created right now, Please Join a game or try later. */ pwszError = D2Lang::StrTable::strtable::GetLocaleString(0x2b0c);
+      /* No new games can be created right now, Please Join a game or try later. */ pwszError = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b0c);
       UIMenuDrawSpecificJoinGameError(pwszError, OOGUtilities::DisableControlCallback);
       return 0;
     }
@@ -3701,7 +3701,7 @@ BOOL __fastcall JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, 
       }
 
       OOGUtilities::gpChatFormList = 0;
-      UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1413), OOGUtilities::DisableControlCallback);
+      UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413), OOGUtilities::DisableControlCallback);
       return FALSE;
     }
 
@@ -3944,22 +3944,22 @@ void __stdcall UIMenuLadderBoardPrintClassesAndTableHeaders() {
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x67);
     uint16_t* pwszLabel;
     if (D2Lang::StrTable::strtable::GetLanguageCode() == 3) {
-      pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b54);
+      pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b54);
     } else {
-      pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c8);
+      pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14c8);
     }
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x68);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c9);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14c9);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x69);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14ca);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14ca);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x6b);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14cc);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14cc);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x6a);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xfd9);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfd9);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     g_pLadderBoardTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x6c);
     D2Win::Src::D2WinTextBox::SetScrollbarStyle(g_pLadderBoardTextBox, 0x10);
@@ -3998,7 +3998,7 @@ void __stdcall OpenLadderClassicSoftcore() {
       int32_t nHasPeer;
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
-        pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
+        pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413);
         UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
@@ -4006,7 +4006,7 @@ void __stdcall OpenLadderClassicSoftcore() {
 
     sFormsCreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c5);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14c5);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
@@ -4034,7 +4034,7 @@ void __stdcall OpenLadderClassicHardcore() {
       int32_t nHasPeer;
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
-        pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
+        pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413);
         UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
@@ -4042,7 +4042,7 @@ void __stdcall OpenLadderClassicHardcore() {
 
     sFormsCreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c6);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14c6);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
@@ -4070,7 +4070,7 @@ void __stdcall OpenLadderExpansionSoftcore() {
       int32_t nHasPeer;
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
-        pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
+        pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413);
         UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
@@ -4078,7 +4078,7 @@ void __stdcall OpenLadderExpansionSoftcore() {
 
     sFormsCreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x276a);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x276a);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
@@ -4106,7 +4106,7 @@ void __stdcall OpenLadderExpansionHardcore() {
       int32_t nHasPeer;
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
-        pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
+        pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413);
         UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
@@ -4114,7 +4114,7 @@ void __stdcall OpenLadderExpansionHardcore() {
 
     sFormsCreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x276b);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x276b);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
@@ -4166,7 +4166,7 @@ uint32_t __fastcall ReadUserProfile(char * szAccount, char * szSex, char * szLoc
     gapszProfileReadBuffers[2] = szDescription;
     pNetworkUnknown->pfnSendReadUserData(szAccount, 3, 1, gaszChatDlgProfileKeys);
     gbChatOptionButtonState = 0;
-    uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+    uint16_t* pwszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
     UIMenuPrintSmallTitleOnCenterScreen(pwszTitle, (ChatDlgCallback)OOG::ChatDlg::PrintCallbackSetFlag);
     D2Win::Src::D2WinMain::MessagePump(PollUserProfileReply);
     FormsFreeListEx();
@@ -4223,7 +4223,7 @@ namespace D2Multi {
 
 // 1.14d mac: 002cdcb0
 BOOL __stdcall ChatDlgShowGatewaySelectTitle(D2ControlMsg * pControlMsg) {
-    uint16_t* wszText = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+    uint16_t* wszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
     ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(wszText, nullptr);
     gnOpenBNetMode = 4;
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
@@ -4250,7 +4250,7 @@ int __stdcall OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
 
     if (::STORM_LaunchURL(pszUrl)) {
       pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, 1);
-      ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14dc), nullptr);
+      ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14dc), nullptr);
       return 0;
     }
 
@@ -4296,7 +4296,7 @@ int __stdcall OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     }
 
     if (!bLaunched) {
-      ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14dc), nullptr);
+      ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14dc), nullptr);
     }
     pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, (uint32_t)!bLaunched);
     return 1;
@@ -4311,13 +4311,13 @@ void __stdcall OpenChannelDialog() {
     uint8_t* pbCmpB;
     gpCtlChannelDlgBackground = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x38);
     gpCtlChannelDlgTitle = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x39);
-    uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148d);
+    uint16_t* pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x148d);
     D2Win::Src::D2WinImage::SetTextW(gpCtlChannelDlgTitle, pwszLabel);
     gpCtlChannelNameLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3a);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148e);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x148e);
     D2Win::Src::D2WinImage::SetTextW(gpCtlChannelNameLabel, pwszLabel);
     gpCtlChannelListLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3b);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148f);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x148f);
     D2Win::Src::D2WinImage::SetTextW(gpCtlChannelListLabel, pwszLabel);
     gpCtlChannelOkButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3f);
     gpCtlChannelDlgCancelButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 100);
@@ -4402,7 +4402,7 @@ int __stdcall JoinDefaultChannel(D2ControlMsg * pControlMsg) {
     BOOL nIsConnected = pNetworkUnknown->pfnIsSocketConnected();
     if (!nIsConnected) {
       uint16_t* wszTitle;
-      wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+      wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
       ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
     } else {
       pNetworkUnknown->pfnNewsShutdown();
@@ -4472,13 +4472,13 @@ void __stdcall AbleToJoinGameOrBanned(int32_t bBanned) {
       int32_t bHasPeer;
       bHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!bHasPeer) {
-        /*  Lost Connection to battle.net. */ pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+        /*  Lost Connection to battle.net. */ pwszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
         ChatDlg::UIMenuDrawTitleOnCenterSmaller(pwszMessage, OOG::DrawCallbackSetModeAndClearMsgLoop);
         return;
       }
 
       gpChatFormList = 0;
-      /* No new games can be created right now, Please Join a game or try later. */ pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x2b0c);
+      /* No new games can be created right now, Please Join a game or try later. */ pwszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b0c);
       ChatDlg::UIMenuDrawSpecificJoinGameError(pwszMessage, DisableControlCallback);
       if (pGameListCache) {
         D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 0);
@@ -4536,7 +4536,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
       if (GetTickCount() - gdwGameJoinRequestTick > 30000) {
         gpChatFormList = 0;
         /* Join Failed */
-        ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), nullptr);
+        ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1415), nullptr);
         gdwGameJoinRequestTick = 0;
       }
     }
@@ -4605,72 +4605,72 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
                 case 0x2a:
                   gpChatFormList = 0;
                   /* Game does not exist. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1427), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1427), DisableControlCallback);
                   break;
                 case 0x29:
                   gpChatFormList = 0;
                   /* Game name and password don't match. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1428), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1428), DisableControlCallback);
                   break;
                 case 0x2b:
                   gpChatFormList = 0;
                   /* Game is Full. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1429), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1429), DisableControlCallback);
                   break;
                 case 0x2c:
                   gpChatFormList = 0;
                   /* You do not meet the level restrictions for this game. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x142a), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x142a), DisableControlCallback);
                   break;
                 case 0x73:
                   gpChatFormList = 0;
                   if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
                     /* Your character must kill Baal to play in a Nightmare game. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5522), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x5522), DisableControlCallback);
                   } else {
                     /* Your character must kill Diablo to play in a Nightmare game. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f4), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14f4), DisableControlCallback);
                   }
                   break;
                 case 0x74:
                   gpChatFormList = 0;
                   if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
                     /* Your character must kill Baal in Nightmare difficulty to play in a Hell game. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5521), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x5521), DisableControlCallback);
                   } else {
                     /* Your character must kill Diablo in Nightmare difficulty to play in a Hell game. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f3), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14f3), DisableControlCallback);
                   }
                   break;
                 case 0x7d:
                   gpChatFormList = 0;
                   if (D2IniData_multiplayer->isLadder) {
                     /* A Non-Ladder character cannot join a game created by a Ladder character. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab1), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ab1), DisableControlCallback);
                   } else {
                     /* A Ladder character cannot join a game created by a Non-Ladder character. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab2), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ab2), DisableControlCallback);
                   }
                   break;
                 case 0x71:
                   gpChatFormList = 0;
                   /* Hardcore and Normal Characters may not be in the same game. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1426), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1426), DisableControlCallback);
                   break;
                 case 0x78:
                   gpChatFormList = 0;
                   /* A Diablo II character cannot join a game created by a Diablo II Expansion character. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2775), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2775), DisableControlCallback);
                   break;
                 case 0x79:
                   gpChatFormList = 0;
                   /* A Diablo II Expansion character cannot join a game created by a Diablo II character. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2776), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2776), DisableControlCallback);
                   break;
                 default:
                   gpChatFormList = 0;
                   /* Join Failed */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1415), DisableControlCallback);
                   break;
               }
             }
@@ -4695,22 +4695,22 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
                 case 0x1e:
                   gpChatFormList = 0;
                   /* Invalid Game Name */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1411), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1411), DisableControlCallback);
                   break;
                 case 0x1f:
                   gpChatFormList = 0;
                   /* A Game Already Exists With That Name */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1412), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1412), DisableControlCallback);
                   break;
                 case 0x20:
                   gpChatFormList = 0;
                   /* Server Down */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1413), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413), DisableControlCallback);
                   break;
                 default:
                   gpChatFormList = 0;
                   /* Error Creating Game */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1414), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1414), DisableControlCallback);
                   break;
               }
             }
@@ -4777,7 +4777,7 @@ uint32_t __stdcall RestoreMCPConnection() {
     }
 
     gnMCPConnectionRestoreResult = nResult;
-    uint16_t* pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+    uint16_t* pwszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
     ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszMessage, OOG::PrintCallbackSetFlag);
     uint32_t* pPeerData = (uint32_t*)pNetworkUnknown->pfnSendLogonRealmEx(D2IniData_multiplayer->szCharacterRealm, "password");
     if (!(pPeerData && *pPeerData > 8)) {
@@ -5110,7 +5110,7 @@ static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
           return 1;
         }
         if (!pNetworkUnknown->pfnIsSocketConnected()) {
-          UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
+          UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
           return 1;
         }
 
@@ -5173,9 +5173,9 @@ void __fastcall HandleChatCommands(char * szText) {
     if (!sSomeStrCompare(szText, "/ignorepersist")) {
       D2Common::Chat::Ignorelist::GetIgnorelist()->SavePersistentSetting(!D2Common::Chat::Ignorelist::GetIgnorelist()->GetPersistentSetting());
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->GetPersistentSetting()) {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba1), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba1), 3);
       } else {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba2), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba2), 3);
       }
       return;
     }
@@ -5195,9 +5195,9 @@ void __fastcall HandleChatCommands(char * szText) {
 
       D2Lang::toUnicode(wszNameWide, szName, _countof(wszNameWide));
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->AddByPattern(szName)) {
-        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba3), wszNameWide);
       } else {
-        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba4), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba4), wszNameWide);
       }
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszFormatBuffer);
       AppendTextToTextBox(wszOutputBuffer, 3);
@@ -5215,9 +5215,9 @@ void __fastcall HandleChatCommands(char * szText) {
       sParseCommandArgument(0x11, szText, szName);
       D2Lang::toUnicode(wszNameWide, szName, _countof(wszNameWide));
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->RemoveByPattern(szName)) {
-        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba5), wszNameWide);
       } else {
-        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba6), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba6), wszNameWide);
       }
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszFormatBuffer);
       AppendTextToTextBox(wszOutputBuffer, 3);
@@ -5228,9 +5228,9 @@ void __fastcall HandleChatCommands(char * szText) {
       char szFilter[0x104];
       sParseCommandArgument(0x104, szText, szFilter);
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->AddByAccountName(szFilter)) {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba7), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba7), 3);
       } else {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba8), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba8), 3);
       }
       return;
     }
@@ -5239,9 +5239,9 @@ void __fastcall HandleChatCommands(char * szText) {
       char szFilter[0x104];
       sParseCommandArgument(0x104, szText, szFilter);
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->RemoveByAccountName(szFilter)) {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba9), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba9), 3);
       } else {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2baa), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2baa), 3);
       }
       return;
     }
@@ -5265,7 +5265,7 @@ void __fastcall HandleChatCommands(char * szText) {
     }
 
     if (!pNetworkUnknown->pfnIsSocketConnected()) {
-      UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
+      UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
       return;
     }
 
@@ -5285,7 +5285,7 @@ int __stdcall ChatSendOutOfGameMessage() {
       BOOL bConnected;
       bConnected = pNetworkUnknown->pfnIsSocketConnected();
       if (!bConnected) {
-        wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+        wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
         ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
         return 1;
       }
@@ -5328,13 +5328,13 @@ int __fastcall SendChatMessage(char * szText, int32_t bUseChannelPrefix) {
     }
 
     if (sFindSubstringMatch(szText, *(int32_t*)OOGUtilities::D2IniData_multiplayer->abPasswordHashAndLength, *(int32_t*)(OOGUtilities::D2IniData_multiplayer->abPasswordHashAndLength + 4))) {
-      UIMenuDrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b37), D2Lang::StrTable::strtable::GetLocaleString(0x2b38));
+      UIMenuDrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b37), D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b38));
       OOGUtilities::gszOogChatInputBuffer[0] = '\0';
       return 0;
     }
 
     if (DetectCDKeyInString(szText)) {
-      UIMenuDrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b7a), D2Lang::StrTable::strtable::GetLocaleString(0x2b7b));
+      UIMenuDrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b7a), D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b7b));
       OOGUtilities::gszOogChatInputBuffer[0] = '\0';
       return 0;
     }

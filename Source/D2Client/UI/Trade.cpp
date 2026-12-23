@@ -50,13 +50,13 @@ void __stdcall DrawTradePrompt() {
       bIsDialogActive = DrawIsDialogActive();
       if (!bIsDialogActive) {
         if (nMouseX2 >= Inv::gnPanelOffsetX + 0x111 && nMouseX2 <= Inv::gnPanelOffsetX + 0x133 && nMouseY >= 0xa8 - Inv::gnPanelOffsetY && nMouseY <= 0xca - Inv::gnPanelOffsetY) {
-          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1023), Inv::gnPanelOffsetX + 0xef, 0xa7 - Inv::gnPanelOffsetY, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1023), Inv::gnPanelOffsetX + 0xef, 0xa7 - Inv::gnPanelOffsetY, 0, 0);
         }
         if (nMouseX2 >= Inv::gnPanelOffsetX + 0xdd && nMouseX2 <= Inv::gnPanelOffsetX + 0xff && nMouseY >= 0x17f - Inv::gnPanelOffsetY && nMouseY <= 0x1a1 - Inv::gnPanelOffsetY) {
-          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1023), Inv::gnPanelOffsetX + 0xbb, 0x17e - Inv::gnPanelOffsetY, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1023), Inv::gnPanelOffsetX + 0xbb, 0x17e - Inv::gnPanelOffsetY, 0, 0);
         }
         if (nMouseX2 >= Inv::gnPanelOffsetX + 0x111 && nMouseX2 <= Inv::gnPanelOffsetX + 0x133 && nMouseY >= 0x17f - Inv::gnPanelOffsetY && nMouseY <= 0x1a1 - Inv::gnPanelOffsetY) {
-          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1022), Inv::gnPanelOffsetX + 0x107, 0x17e - Inv::gnPanelOffsetY, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1022), Inv::gnPanelOffsetX + 0x107, 0x17e - Inv::gnPanelOffsetY, 0, 0);
         }
       }
     }
@@ -195,13 +195,13 @@ int __stdcall DrawAgreeToTrade() {
 
     Dialog::gpTradeAgreeDialog = Dialog::AllocDialogStrc(0x140, 100, GetPlayerGoldAmount, GetPlayerGoldAmount, 0, 1, 1, 0, 0, 0, 1);
     Dialog::SetHighlightStyle(Dialog::gpTradeAgreeDialog, 1);
-    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::GetLocaleString(0xfca), 0xf, 0, 0, 1, 0, 0);
+    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfca), 0xf, 0, 0, 1, 0, 0);
     int32_t nLineNum = 1;
     fpDialogFunc pfnConfirmOnClick = ConfirmExchange;
-    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd49), 0xf, 0, 0, 1, pfnConfirmOnClick, nLineNum);
+    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd49), 0xf, 0, 0, 1, pfnConfirmOnClick, nLineNum);
     nLineNum = 1;
     fpDialogFunc pfnCancelOnClick = GetPlayerGoldAmount;
-    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd48), 0xf, 0, 0, 1, pfnCancelOnClick, nLineNum);
+    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd48), 0xf, 0, 0, 1, pfnCancelOnClick, nLineNum);
     Dialog::SetSelectedLine(Dialog::gpTradeAgreeDialog, -1);
     return 1;
 }
@@ -225,10 +225,10 @@ void __stdcall HandleTradeCancel() {
 
     Dialog::sghDialogWaitingForOther = Dialog::AllocDialogStrc(0x140, 100, GetPartnerGoldAmount, GetPartnerGoldAmount, 0, 1, 1, 0, 0, 0, 1);
     Dialog::SetHighlightStyle(Dialog::sghDialogWaitingForOther, 1);
-    Dialog::AddStringData(Dialog::sghDialogWaitingForOther, D2Lang::StrTable::strtable::GetLocaleString(0xfcb), 0xf, 0, 0, 1, 0, 0);
+    Dialog::AddStringData(Dialog::sghDialogWaitingForOther, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfcb), 0xf, 0, 0, 1, 0, 0);
     int32_t nOnClickParam = 1;
     fpDialogFunc fpCancelCallback = GetPartnerGoldAmount;
-    Dialog::AddStringData(Dialog::sghDialogWaitingForOther, D2Lang::StrTable::strtable::GetLocaleString(0xd48), 0xf, 0, 0, 1, fpCancelCallback, nOnClickParam);
+    Dialog::AddStringData(Dialog::sghDialogWaitingForOther, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd48), 0xf, 0, 0, 1, fpCancelCallback, nOnClickParam);
     Dialog::SetSelectedLine(Dialog::sghDialogWaitingForOther, -1);
 }
 

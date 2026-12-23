@@ -126,7 +126,7 @@ TEST_CASE("d2common: monster type nesting stops at the end of the table") {
 TEST_CASE("d2common: monster velocity is set by monstats row and restored") {
     ENGINE_TEST_REQUIRE_DATA();
     const int kZombie1 = 7;  // monstats.txt hcIdx
-    D2MonStatsTxt * pZombie = Data()->pTxtMonStats + kZombie1;
+    D2MonStatsTxt * pZombie = Data()->ptMonsterStats + kZombie1;
     const short nOld = pZombie->Velocity;
     MonTbls::SetVelocityByIndex(kZombie1, 13);
     const short nSet = pZombie->Velocity;
@@ -135,10 +135,10 @@ TEST_CASE("d2common: monster velocity is set by monstats row and restored") {
     CHECK(nSet == 13);
     CHECK(nBack == nOld);
     // Out of range: ignored.
-    const short nFirst = Data()->pTxtMonStats[0].Velocity;
+    const short nFirst = Data()->ptMonsterStats[0].Velocity;
     MonTbls::SetVelocityByIndex(-1, 99);
     MonTbls::SetVelocityByIndex(Data()->nMonsterStats, 99);
-    const short nFirstAfter = Data()->pTxtMonStats[0].Velocity;
+    const short nFirstAfter = Data()->ptMonsterStats[0].Velocity;
     CHECK(nFirstAfter == nFirst);
 }
 

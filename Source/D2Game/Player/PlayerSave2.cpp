@@ -243,7 +243,7 @@ int32_t __fastcall SaveQuests(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * p
       return 1;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerData) {
       return 2;
     }
@@ -279,7 +279,7 @@ int32_t __fastcall SaveWaypoints(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * 
       return 1;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerData) {
       return 2;
     }
@@ -312,7 +312,7 @@ int32_t __fastcall SaveNPC(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * pSta
       return 1;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (!pPlayerData) {
       return 2;
     }
@@ -677,7 +677,7 @@ void __fastcall LinkPlayerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT * 
     D2Common::Units::SetNameInPlayerData(pUnit, szName);
     UNIT::SUnit::SetSeed(pUnit, &pGame->pGameSeed);
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     pPlayerData->hTrade = 0;
     pPlayerData->dwTradeState = 0;
     pPlayerData->nAcceptTradeTick = 0;
@@ -698,7 +698,7 @@ static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, SCLIENT * 
     uint8_t byAct = GAME::Clients::GetAct(pSaveContext);
     UNIT::SUnitMsg::PlayerInitBaseStats(pGameStrc, pUnit, byAct);
     Player::CreateAllStarterItems(pUnit, pGameStrc, byAct);
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     pPlayerData->eLeftSkillId = SKILL_Attack;
     pPlayerData->eRightSkillId = SKILL_Attack;
     if (!byAct && pUnit) {
@@ -797,7 +797,7 @@ int32_t __fastcall ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, SCLIENT * pClie
       GAME::Clients::SetGotkeyInfo(pClient, i, nSkillId, nHand, nItemGUID);
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(*pOutUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(*pOutUnit);
     if (!pPlayerData) {
       return 4;
     }
@@ -832,7 +832,7 @@ int __fastcall PlrSaveReadQuestsFromBuffer(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return 0xf;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     for (int nActCount = 0; nActCount < (int)(sizeof(pPlayerData->pQuestRecord) / sizeof(pPlayerData->pQuestRecord[0])); nActCount++) {
       D2Common::QuestRecord::ReadQuestRecordFromBuffer(pPlayerData->pQuestRecord[nActCount], (char*)pBufStart + 10 + nActCount * 0x60, 0x60, 1);
     }
@@ -850,7 +850,7 @@ int __fastcall ReadWaypoints(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, short * * 
       return 0x10;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (*pBufStart != 0x5357) {
       return 0x10;
     }
@@ -883,7 +883,7 @@ int __fastcall LoadPlayerIntro(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, short * 
       return 0x11;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     for (int nActCount = 0; nActCount < (int)(sizeof(pPlayerData->pInteractedNPCs) / sizeof(pPlayerData->pInteractedNPCs[0])); nActCount++) {
       PlayerIntro::CopyIntroData8Bytes(pPlayerData->pInteractedNPCs[nActCount], (uint32_t*)((D2SaveFileNpcStrc*)pBufStart)->pActNpcData[nActCount]);
       PlayerIntro::CopyIntroDataIndirect(pPlayerData->pInteractedNPCs[nActCount], (uint32_t*)((D2SaveFileNpcStrc*)pBufStart)->pActNpcBitInfo[nActCount]);
@@ -1408,7 +1408,7 @@ void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, int3
     SCLIENT* pClientLocal;
     pClientLocal = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x8ae);
     D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     int iHotkey;
     iHotkey = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
     if ((iHotkey < 0 || (nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit) , iHotkey > (int)nGoldLimit)) && pUnit) {

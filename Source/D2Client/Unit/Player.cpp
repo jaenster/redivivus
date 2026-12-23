@@ -1073,7 +1073,7 @@ BOOL __stdcall CheckPendingInteraction(int32_t nTargetType, int32_t nTargetGUID)
 // codegen-chosen: the monstats line lookup as the original expands it in the shared range check
 static D2_FORCEINLINE D2MonStatsTxt * PLAYER_GetMonStatsLineInline(int nClassId) {
     if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+      return &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId];
     }
     return 0;
 }
@@ -1925,8 +1925,8 @@ uint8_t __stdcall GetWeaponTypeForAnimation(::UNIT * pPlayerUnit, ::UNIT * pUnit
     if (eBodyLoc == INVBODYLOC_LARM || eBodyLoc == INVBODYLOC_RARM) {
       ::UNIT* pRightArmItem;
       pPlayerInventory = pPlayerUnit->pInventory;
-      pRightArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPlayerInventory, 4);
-      pLeftArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPlayerInventory, 5);
+      pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pPlayerInventory, 4);
+      pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pPlayerInventory, 5);
       if (pRightArmItem && pLeftArmItem) {
         bIsTwoHanded = D2Common::ITEMS::Items::IsTwoHanded(pRightArmItem);
         if (!bIsTwoHanded) {

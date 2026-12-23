@@ -18,7 +18,7 @@ namespace Modes = D2Game::PLAYER::PlayerModes;
 constexpr EINVBODYLOC kRightArm = (EINVBODYLOC)4;  // BODYLOC_RARM, the slot the check reads first
 
 UNIT * InHand(UNIT * pPlayer) {
-    return Inv::GetItemByGridOffset(InvOf(pPlayer), kRightArm);
+    return Inv::INVENTORYGetBodyItemByLocation(InvOf(pPlayer), kRightArm);
 }
 
 }  // namespace loop4_modes

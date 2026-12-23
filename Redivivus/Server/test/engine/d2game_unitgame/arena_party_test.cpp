@@ -24,7 +24,7 @@ using D2GamePlayersTest::TestPlayer;
 constexpr int kSkeleton = 0;
 
 D2UnitDataPlayerArenaStrc * ArenaOf(UNIT * p) {
-    return D2Common::Units::GetPlayerData(p)->pArena;
+    return D2Common::Units::UnitGetPlayerInfo(p)->pArena;
 }
 
 void SetGold(UNIT * p, int32_t n) {

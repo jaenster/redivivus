@@ -1097,7 +1097,7 @@ uint16_t * __fastcall GetName(::UNIT * pUnit) {
           }
         }
 
-        if (pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->IsDoor) {
+        if (pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->UnitIsDoor) {
           eD2ObjectAnimMode eMode = UnitGetMode(pUnit);
           uint16_t nStrId = 0xc9b;
           if (eMode == OBJECT_MODE_SPECIAL2 || eMode == OBJECT_MODE_SPECIAL1) {
@@ -1108,16 +1108,16 @@ uint16_t * __fastcall GetName(::UNIT * pUnit) {
             nStrId = 0xc9d;
           }
 
-          return D2Lang::StrTable::strtable::GetLocaleString(nStrId);
+          return D2Lang::StrTable::strtable::StrGetStringByIndex(nStrId);
         }
 
         if (D2Common::Units::IsShrine(pUnit)) {
-          return D2Lang::StrTable::strtable::GetLocaleString(pUnit->uTypeData.pUnitDataObject->nShrineId + 0x2a39);
+          return D2Lang::StrTable::strtable::StrGetStringByIndex(pUnit->uTypeData.pUnitDataObject->nShrineId + 0x2a39);
         }
 
         D2UnitDataObjectStrc* pObjectData = pUnit->uTypeData.pUnitDataObject;
         if (pObjectData->pTxtObjectsLine->Lockable && pObjectData->nShrineId & 0x80) {
-          return D2Lang::StrTable::strtable::GetLocaleString(0xcbe);
+          return D2Lang::StrTable::strtable::StrGetStringByIndex(0xcbe);
         }
 
         return pObjectData->pTxtObjectsLine->NameWideString;
@@ -1125,7 +1125,7 @@ uint16_t * __fastcall GetName(::UNIT * pUnit) {
       case UNIT_MONSTER: {
         uint16_t* pwszName = Player::GetMonsterOwnerId(pUnit);
         if (!D2Lang::Unicode::UNISYS::strlen(pwszName)) {
-          return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit))->NameStr);
+          return D2Lang::StrTable::strtable::StrGetStringByIndex(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit))->NameStr);
         }
 
         return pwszName;
@@ -1136,7 +1136,7 @@ uint16_t * __fastcall GetName(::UNIT * pUnit) {
         return nullptr;
       case UNIT_ITEM: {
         const uint32_t nClassId = UnitGetClass(pUnit); // steer-ok: the asm keeps the class id in esi (a named local), not a scratch register
-        return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId)->wNameStr);
+        return D2Lang::StrTable::strtable::StrGetStringByIndex(D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId)->wNameStr);
       }
     }
 
@@ -2313,8 +2313,8 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     D2MonStats2Txt* pMonStats2Txt = nullptr;
     if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-      pMonStatsTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
-      const int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+      pMonStatsTxt = &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId];
+      const int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId].MonStatsEx;
       pMonStats2Txt = nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nMonStats2Id] : nullptr;
     }
     if (!pMonStats2Txt) {
@@ -2352,7 +2352,7 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
     }
 
     Monster::SetOwnerGUID(pUnit, pCreateData->nOwnerGUID);
-    D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr));
+    D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStatsTxt->NameStr));
     if (pMonUModList) {
       MonUnique::SetNameSeed(pUnit, (uint16_t)nNameSeed);
       uint8_t* pDstUModList = MonUnique::GetMonUModList(pUnit);
@@ -2579,7 +2579,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
         break;
       case UNIT_OBJECT:
         pObjectData = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
-        if (!Engine::Gfx::IsUnitInsideBounds(pUnit, nScreenX, nScreenY, nClickX, nClickY) && !pObjectData->IsDoor && !pObjectData->CollisionSubst) {
+        if (!Engine::Gfx::IsUnitInsideBounds(pUnit, nScreenX, nScreenY, nClickX, nClickY) && !pObjectData->UnitIsDoor && !pObjectData->CollisionSubst) {
           return 0;
         }
         break;
@@ -2599,7 +2599,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x741);
           exit(-1);
         }
-        if (pObjectData->IsDoor) {
+        if (pObjectData->UnitIsDoor) {
           if (UnitGetMode(pUnit) == OBJECT_MODE_OPENED || UnitGetMode(pUnit) == OBJECT_MODE_SPECIAL1 || UnitGetMode(pUnit) == OBJECT_MODE_SPECIAL2) {
             return sIsClickInSpriteBounds(nClickY, pUnit, pObjectData, nClickX);
           }

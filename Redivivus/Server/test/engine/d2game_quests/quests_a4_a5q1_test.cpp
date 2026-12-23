@@ -43,7 +43,7 @@ TEST_CASE("quests: A5Q1 InitData wires the Siege on Harrogath slot") {
     A5Q1::InitData(&tQuest);
     CHECK(tQuest.bIsActive == 1);
     CHECK(tQuest.nStateFlag == 0);
-    CHECK(tQuest.nQuestIdReal == QUEST_SiegeOnHaggorath);
+    CHECK(tQuest.eFilter == QUEST_SiegeOnHaggorath);
     CHECK(tQuest.nInitNo == 4);
     CHECK(tQuest.pStatusFilter == A5Q1::StatusFilter);
     CHECK(tQuest.pActiveFilter == A5Q1::ActiveFilter);

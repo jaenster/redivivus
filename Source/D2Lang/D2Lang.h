@@ -80,7 +80,7 @@ uint16_t * __fastcall toUnicode(uint16_t * wszText, char * szText, int32_t nMaxW
 char * __fastcall WideCharToUTF8(char * pDest, const UnicodeChar * pSrc, int nMaxBytes);
 } // namespace D2Lang
 namespace D2Lang::StrTable::strtable {
-uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex);
+uint16_t * __fastcall StrGetStringByIndex(uint16_t nStringIndex);
 uint16_t __stdcall FindString(uint8_t * pbKey, uint16_t * * ppwszText);
 uint16_t * __fastcall GetStringByKey(uint8_t * szKey);
 // @sourcefile .\StrTable\strtable.cpp

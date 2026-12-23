@@ -195,7 +195,7 @@ void __stdcall TaskInitClock() {
 
 // 1.14d mac: 00218f12
 void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
     if (bResult == 1) {
@@ -221,7 +221,7 @@ void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, voi
 // so partymates near the destroyed altar also get the Tainted-Sun reward credit.
 // 1.14d mac: 0022436f
 void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
     if (bResult == 1) {

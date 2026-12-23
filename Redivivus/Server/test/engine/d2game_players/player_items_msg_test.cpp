@@ -32,7 +32,7 @@ int32_t SendItemMsg(TestPlayer & tPlayer, const std::vector<uint8_t> & aBytes) {
 }
 
 UNIT * ItemAtBodyLoc(UNIT * pUnit, uint32_t nBodyLoc) {
-    return D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nBodyLoc);
+    return D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, nBodyLoc);
 }
 
 std::vector<uint8_t> At(uint8_t nOpcode, uint16_t nX, uint16_t nY) {

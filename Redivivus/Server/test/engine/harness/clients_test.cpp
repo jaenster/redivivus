@@ -46,7 +46,7 @@ int32_t SendBytes(TestPlayer & tPlayer, const std::vector<uint8_t> & aBytes) {
 }
 
 int32_t TradeState(const TestPlayer & tPlayer) {
-    return D2Common::Units::GetPlayerData(tPlayer.pUnit)->dwTradeState;
+    return D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->dwTradeState;
 }
 
 }  // namespace harness_clients
@@ -161,7 +161,7 @@ TEST_CASE("harness: SettleItemCommands clears the commands a GiveItem leaves que
     UNIT * pItem = d2game_items::GiveItem(tPlayer.pUnit, "hp1", 0, 0, true);
     REQUIRE(pItem != nullptr);
     // PickToCursor set ITEMCMD_CURSOR_PICKUP_ITEM and queued the item on the update list.
-    CHECK(D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_CURSOR_PICKUP_ITEM) != 0);
+    CHECK(D2Common::ITEMS::Items::ITEMSDataTestCmdFlags(pItem, ITEMCMD_CURSOR_PICKUP_ITEM) != 0);
     CHECK(D2Common::INVENTORY::Inventory::GetUpdates(tPlayer.pUnit->pInventory) != nullptr);
     EngineTest::SettleItemCommands(tPlayer.pGame, tPlayer.pUnit);
     // ClearFlagsAndCommands clears every command but ITEMCMD_DELETE (1), which the item lacks;

@@ -84,7 +84,7 @@ TEST_CASE("quests: A4Q2 InitData wires the Terror's End slot") {
     A4Q2::InitData(&tQuest);
     CHECK(tQuest.bIsActive == 1);
     CHECK(tQuest.nStateFlag == 0);
-    CHECK(tQuest.nQuestIdReal == QUEST_TerrorsEnd);
+    CHECK(tQuest.eFilter == QUEST_TerrorsEnd);
     CHECK(tQuest.nInitNo == 4);
     CHECK(tQuest.pActiveFilter == A4Q2::ActiveFilter);
     CHECK(tQuest.pSequence == A4Q2::SequenceFilter);
@@ -582,10 +582,10 @@ TEST_CASE("quests: A4Q2 the end timer saves, re-enters and leaves at 75, 90 and 
     {
         ExpansionScope tClassic(pGame, 0);
         pBlock->bDiabloDeathNotified = 1;
-        D2Common::Units::GetPlayerData(tPlayer.pUnit)->bBusy = 0;
+        D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->bBusy = 0;
         CHECK(A4Q2::QuitGameAfterDia(pGame, pQuest) == 0);
         CHECK(pBlock->bDiabloDeathNotified == 0);
-        CHECK(D2Common::Units::GetPlayerData(tPlayer.pUnit)->bBusy == 1);
+        CHECK(D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->bBusy == 1);
         CHECK(pBlock->pPlayerUnit == tPlayer.pUnit);
     }
     // Past 95 s with the leave latch (expansion): all latches cleared and done, no LeaveServer.
@@ -687,9 +687,9 @@ TEST_CASE("quests: A4Q2 per-player completion, notify and the enter-game packets
 
     // PlayerEnterGame: not JustCompleted -> the 0x50 quest-special packet with type 0x17; JustCompleted ->
     // back to the fortress town (InitLevel, same act) and 0x5d alert 1.
-    D2Common::Units::GetPlayerData(tPlayer.pUnit)->bBusy = 0;
+    D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->bBusy = 0;
     CHECK(A4Q2::PlayerEnterGame(pGame, tPlayer.pUnit, nullptr) == 0);
-    CHECK(D2Common::Units::GetPlayerData(tPlayer.pUnit)->bBusy == 1);
+    CHECK(D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->bBusy == 1);
     CHECK(pBlock->pPlayerUnit == tPlayer.pUnit);
     CHECK(Contains(tPlayer.Drain(), {0x50, 0x17, 0x00}));
     Set(pRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
@@ -700,7 +700,7 @@ TEST_CASE("quests: A4Q2 per-player completion, notify and the enter-game packets
     // EnableHarrogathWaypoint: the Harrogath waypoint (Levels.txt 109) turns on.
     int16_t nWp = 0;
     REQUIRE(D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_Harrogath, &nWp));
-    D2WaypointStrc * pWp = D2Common::Units::GetPlayerData(tPlayer.pUnit)->pWaypoint[pGame->nDifficulty];
+    D2WaypointStrc * pWp = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pWaypoint[pGame->nDifficulty];
     A4Q2::EnableHarrogathWaypoint(pGame, tPlayer.pUnit);
     CHECK(D2Common::Waypoints::CheckWaypoint(pWp, (uint16_t)nWp) != 0);
 

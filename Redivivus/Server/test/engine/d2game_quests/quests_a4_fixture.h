@@ -350,7 +350,7 @@ inline UNIT * Wear(::SGAMEDATA * pGame, UNIT * pPlayer, const char * szCode, EIN
 // that Wear can put a weapon of either grip there.
 inline void EmptyHands(::SGAMEDATA * pGame, UNIT * pPlayer) {
     for (int nLoc = 4; nLoc <= 5; nLoc++) {
-        UNIT * pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPlayer->pInventory, nLoc);
+        UNIT * pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pPlayer->pInventory, nLoc);
         if (pItem) {
             D2Game::ITEMS::ItemMode::DeleteItemFromInventory(pGame, pPlayer, pItem, 1);
         }

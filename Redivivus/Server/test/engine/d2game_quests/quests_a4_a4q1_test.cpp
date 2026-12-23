@@ -47,7 +47,7 @@ TEST_CASE("quests: A4Q1 InitData wires the Fallen Angel slot") {
     A4Q1::InitData(&tQuest);
     CHECK(tQuest.bIsActive == 1);
     CHECK(tQuest.nStateFlag == 1);
-    CHECK(tQuest.nQuestIdReal == QUEST_TheFallenAngel);
+    CHECK(tQuest.eFilter == QUEST_TheFallenAngel);
     CHECK(tQuest.nInitNo == 4);
     CHECK(tQuest.pStatusFilter == nullptr);
     CHECK(tQuest.pActiveFilter == A4Q1::ActiveFilter);

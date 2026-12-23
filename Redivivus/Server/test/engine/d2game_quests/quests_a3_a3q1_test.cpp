@@ -413,7 +413,7 @@ TEST_CASE("quests: A3Q1 sequence filter and InitData") {
     CHECK(A3Q1::SequenceFilter(pQuest));
 
     A3Q1::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_LamEsensTome);
+    CHECK(pQuest->eFilter == QUEST_LamEsensTome);
     CHECK(pQuest->nSequenceQuestId == QUEST_BladeOfTheOldReligion);
     CHECK(pQuest->sStateFunctions.pCallback[4] == A3Q1::ItemPickedUpCallback);
     CHECK(pQuest->sStateFunctions.pCallback[5] == A3Q1::ItemDroppedCallback);

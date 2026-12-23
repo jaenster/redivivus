@@ -605,8 +605,8 @@ void __fastcall PlayerSendHoverTextToClient(::UNIT * pUnit, SCLIENT * pClient) {
       sPacket.szName[0] = '\0';
       sPacket.nMessageType = 5;
       sPacket.nLanguage = D2Common::Chat::GetLanguageCode(pHoverText);
-      memset(sPacket.szMessage, 0, sizeof(sPacket.szMessage));
-      D2Common::Chat::TextCopyHoverMessageString(pHoverText, sPacket.szMessage);
+      memset(sPacket.bCustomText, 0, sizeof(sPacket.bCustomText));
+      D2Common::Chat::TextCopyHoverMessageString(pHoverText, sPacket.bCustomText);
       GAME::SCmd::SendChatStart(pClient, &sPacket);
     } else {
       GAME::SCmd::SendCmdByteInt(pClient, 0x76, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));

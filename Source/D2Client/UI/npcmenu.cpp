@@ -3971,7 +3971,7 @@ int __stdcall RequestMercResurrect() {
     sgUIState.nCurrentNpcClassId = dwTickCount + 60000;
     sgUIState.nCurrentNpcGUID = 0;
     Dialog::SetHighlightStyle(sgUIState.hDialogWaiting, 0);
-    Dialog::AddStringData(sgUIState.hDialogWaiting, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
+    Dialog::AddStringData(sgUIState.hDialogWaiting, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd19), 0xf, 0, 0, 1, 0, 0);
     return 1;
 }
 
@@ -3998,7 +3998,7 @@ void __stdcall HireMerc() {
     sgUIState.nCurrentNpcClassId = dwTickCount + 60000;
     sgUIState.nCurrentNpcGUID = 0;
     Dialog::SetHighlightStyle(sgUIState.hDialogWaiting, 0);
-    Dialog::AddStringData(sgUIState.hDialogWaiting, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
+    Dialog::AddStringData(sgUIState.hDialogWaiting, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd19), 0xf, 0, 0, 1, 0, 0);
 }
 
 static BOOL sIsItemIdentified(::UNIT * pUnit) {
@@ -4075,7 +4075,7 @@ int __stdcall CainIdentifyOptionCallback() {
     sgUIState.nCurrentNpcClassId = dwTickCount + 60000;
     sgUIState.nCurrentNpcGUID = 0;
     Dialog::SetHighlightStyle(sgUIState.hDialogWaiting, 0);
-    Dialog::AddStringData(sgUIState.hDialogWaiting, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
+    Dialog::AddStringData(sgUIState.hDialogWaiting, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd19), 0xf, 0, 0, 1, 0, 0);
     sgUIState.CurrentState = NPCUI_WAIT_SERVER;
     sgUIState.Transaction = 4;
     sgUIState.nActiveContainer = 0;
@@ -4428,7 +4428,7 @@ void __stdcall ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMode) {
     sgUIState.nCurrentNpcClassId = GetTickCount() + 60000;
     sgUIState.nCurrentNpcGUID = 0;
     Dialog::SetHighlightStyle(sgUIState.hDialogWaiting, 0);
-    Dialog::AddStringData(sgUIState.hDialogWaiting, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
+    Dialog::AddStringData(sgUIState.hDialogWaiting, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd19), 0xf, 0, 0, 1, 0, 0);
 }
 
 void __stdcall CancelShopTransaction() {
@@ -4580,7 +4580,7 @@ BOOL __fastcall CalcItemTransactionCost(::UNIT * pUnit, int32_t nTransactionMode
         case 0x1ff:
           if (Inv::IsRepairMode()) {
             if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x147b, ".\\UI\\npcmenu.cpp")) {
-              D2Lang::Unicode::UNISYS::toUnicode(pszBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xfb6));
+              D2Lang::Unicode::UNISYS::toUnicode(pszBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfb6));
               ui::AppendAsWideChar(pszBuffer, 1);
               return 1;
             }
@@ -4630,7 +4630,7 @@ BOOL __fastcall CalcItemTransactionCost(::UNIT * pUnit, int32_t nTransactionMode
       return 0;
     }
 
-    uint16_t* pszCostLabel = D2Lang::StrTable::strtable::GetLocaleString(nStrTableId);
+    uint16_t* pszCostLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nStrTableId);
     if (D2Lang::Unicode::UNISYS::strlen(pszCostLabel) + 10 > nBufferMaxLen) {
       return 0;
     }
@@ -4729,23 +4729,23 @@ void __stdcall ShowTransactionConfirmDialog() {
     BOOL bShowItem = TRUE;
     switch (sgUIState.Transaction) {
       case 1:
-        Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd14), 0x15, 0, 4, 1, nullptr, 0);
+        Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd14), 0x15, 0, 4, 1, nullptr, 0);
         bService = 0;
         break;
       case 2:
-        Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd13), 0x15, 0, 4, 1, nullptr, 0);
+        Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd13), 0x15, 0, 4, 1, nullptr, 0);
         bService = 1;
         break;
       case 3:
         bService = 1;
-        Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd17), 0x15, 0, 4, 1, nullptr, 0);
+        Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd17), 0x15, 0, 4, 1, nullptr, 0);
         break;
       case 4:
         bService = 1;
-        Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd16), 0x15, 0, 4, 1, nullptr, 0);
+        Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd16), 0x15, 0, 4, 1, nullptr, 0);
         break;
       case 5:
-        Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd18), 0x15, 0, 4, 1, nullptr, 0);
+        Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd18), 0x15, 0, 4, 1, nullptr, 0);
         bShowItem = FALSE;
         break;
       default:
@@ -4786,12 +4786,12 @@ void __stdcall ShowTransactionConfirmDialog() {
       wsprintfA(szCost, "%d", nCost);
       D2Lang::Unicode::UNISYS::win2Unicode(wszCost, szCost, _countof(wszCost) - 1);
       D2Lang::Unicode::UNISYS::strcpy(gNpcMenuConfirmDialogStrings, wszCost);
-      Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd12), 0xf, 0, 4, 1, (fpDialogFunc)ConfirmTransactionCallback, 0);
+      Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd12), 0xf, 0, 4, 1, (fpDialogFunc)ConfirmTransactionCallback, 0);
       Dialog::AddStringData(sgUIState.hDialogConfirm, gNpcMenuConfirmDialogStrings, 0xf, 0, 4, 1, (fpDialogFunc)ConfirmTransactionCallback, 0);
     }
 
-    Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd10), 0xf, 0, 0, 1, (fpDialogFunc)ConfirmTransactionCallback, 1);
-    Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::GetLocaleString(0xd11), 0xf, 0, 0, 1, ConfirmTransactionReturn, 1);
+    Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd10), 0xf, 0, 0, 1, (fpDialogFunc)ConfirmTransactionCallback, 1);
+    Dialog::AddStringData(sgUIState.hDialogConfirm, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd11), 0xf, 0, 0, 1, ConfirmTransactionReturn, 1);
 }
 
 // 1.14d mac: 000c8c9d
@@ -5656,12 +5656,12 @@ void __stdcall OpenInteractionDialog() {
       const uint16_t nStringId = NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption];
       int32_t bEnabled = 1;
       if (nStringId == 0x1507) {
-        uint16_t* pwszMercName = D2Lang::StrTable::strtable::GetLocaleString(0x2b0d);
+        uint16_t* pwszMercName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b0d);
         if ((uint16_t)nMercNameId != 0x421) {
-          pwszMercName = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nMercNameId);
+          pwszMercName = D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)nMercNameId);
         }
 
-        D2Lang::Unicode::UNISYS::sprintf(0x200, wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0x58a8), pwszMercName, D2Client::Merc::nMercReviveCost);
+        D2Lang::Unicode::UNISYS::sprintf(0x200, wszOptionText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x58a8), pwszMercName, D2Client::Merc::nMercReviveCost);
       } else if (nStringId == 0xd09) {
         const int nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_hitpoints, 0);
         if (nHitpoints >= D2Common::Stats::StatsEx::GetMaxLifeFromUnit(UNIT::Player::GetPlayerUnitUI())) {
@@ -5673,7 +5673,7 @@ void __stdcall OpenInteractionDialog() {
           nHealCost = 1;
         }
 
-        D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption]));
+        D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::StrGetStringByIndex(NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption]));
         uint16_t wszCost[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
         char szCost[12];
         wsprintfA(szCost, "%d", nHealCost);
@@ -5692,7 +5692,7 @@ void __stdcall OpenInteractionDialog() {
         if (nUnidentified) {
           NPC::D2NpcMenuOptions[nMenuIndex].nOptionsCount = 3;
           if (bChargeForIdentify) {
-            D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0xfb5));
+            D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfb5));
             uint16_t wszCost[10];
             Fog::File::CONTAINER_InitializeBuffer(wszCost, sizeof(wszCost[0]), 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
             char szCost[12];
@@ -5701,7 +5701,7 @@ void __stdcall OpenInteractionDialog() {
             D2Lang::Unicode::UNISYS::win2Unicode(wszCost, szCost, _countof(wszCost) - 1);
             D2Lang::Unicode::UNISYS::toUnicode(wszOptionText, wszCost);
           } else {
-            D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0xfb4));
+            D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfb4));
           }
         } else {
           NPC::D2NpcMenuOptions[nMenuIndex].nOptionsCount = 2;
@@ -5718,15 +5718,15 @@ void __stdcall OpenInteractionDialog() {
           }
         }
 
-        D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption]));
+        D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::StrGetStringByIndex(NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption]));
       } else {
-        D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
+        D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::StrGetStringByIndex(nStringId));
       }
 
       Dialog::AddStringData(sgUIState.hDialogMainMenu, wszOptionText, 0xf, 0, 0, 1, (fpDialogFunc)NPC::D2NpcMenuOptions[nMenuIndex].nOptionCallback[nOption], bEnabled);
     }
 
-    Dialog::AddStringData(sgUIState.hDialogMainMenu, D2Lang::StrTable::strtable::GetLocaleString(0x102e), 0xf, 0, 0, 1, GambleDrawCallback, 1);
+    Dialog::AddStringData(sgUIState.hDialogMainMenu, D2Lang::StrTable::strtable::StrGetStringByIndex(0x102e), 0xf, 0, 0, 1, GambleDrawCallback, 1);
 }
 
 } // namespace D2Client::UI::npcmenu
@@ -5809,8 +5809,8 @@ void __stdcall ShowMainMenuDialog() {
     aGreetingStrIds[nGreetings++] = 0xd3e;
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     uint32_t nGreeting = D2_SeedRoll(&pPlayer->sSeed) % nGreetings;
-    Dialog::AddStringData(sgUIState.hDialogInterrupt, D2Lang::StrTable::strtable::GetLocaleString(aGreetingStrIds[nGreeting]), 0xf, 0, 0, 1, TradeDrawCallback, 1);
-    Dialog::AddStringData(sgUIState.hDialogInterrupt, D2Lang::StrTable::strtable::GetLocaleString(0x102e), 0xf, 0, 0, 1, RepairDrawCallback, 1);
+    Dialog::AddStringData(sgUIState.hDialogInterrupt, D2Lang::StrTable::strtable::StrGetStringByIndex(aGreetingStrIds[nGreeting]), 0xf, 0, 0, 1, TradeDrawCallback, 1);
+    Dialog::AddStringData(sgUIState.hDialogInterrupt, D2Lang::StrTable::strtable::StrGetStringByIndex(0x102e), 0xf, 0, 0, 1, RepairDrawCallback, 1);
     Dialog::SetSelectedLine(sgUIState.hDialogInterrupt, 1);
 }
 
@@ -6102,8 +6102,8 @@ void __stdcall HandleTradeAccepted() {
 
         sgUIState.hDialogResults = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), NpcmenuGetCurrentMenuId, 0, 0, 1, 1, 0, 0, 0, 1);
         Dialog::SetHighlightStyle(sgUIState.hDialogResults, 1);
-        Dialog::AddStringData(sgUIState.hDialogResults, D2Lang::StrTable::strtable::GetLocaleString(nErrorStringId), 0x15, 0, 1, 1, 0, 0);
-        Dialog::AddStringData(sgUIState.hDialogResults, D2Lang::StrTable::strtable::GetLocaleString(0xd4b), 0xf, 0, 0, 1, NpcmenuGetCurrentMenuId, 1);
+        Dialog::AddStringData(sgUIState.hDialogResults, D2Lang::StrTable::strtable::StrGetStringByIndex(nErrorStringId), 0x15, 0, 1, 1, 0, 0);
+        Dialog::AddStringData(sgUIState.hDialogResults, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd4b), 0xf, 0, 0, 1, NpcmenuGetCurrentMenuId, 1);
         return;
       }
     }
@@ -6155,8 +6155,8 @@ void __stdcall HandleTradeRejected() {
 
         sgUIState.hDialogResults = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), NpcmenuGetCurrentMenuId, 0, 0, 1, 1, 0, 0, 0, 1);
         Dialog::SetHighlightStyle(sgUIState.hDialogResults, 1);
-        Dialog::AddStringData(sgUIState.hDialogResults, D2Lang::StrTable::strtable::GetLocaleString(nErrorStringId), 0x15, 0, 1, 1, 0, 0);
-        Dialog::AddStringData(sgUIState.hDialogResults, D2Lang::StrTable::strtable::GetLocaleString(0xd4b), 0xf, 0, 0, 1, NpcmenuGetCurrentMenuId, 1);
+        Dialog::AddStringData(sgUIState.hDialogResults, D2Lang::StrTable::strtable::StrGetStringByIndex(nErrorStringId), 0x15, 0, 1, 1, 0, 0);
+        Dialog::AddStringData(sgUIState.hDialogResults, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd4b), 0xf, 0, 0, 1, NpcmenuGetCurrentMenuId, 1);
         return;
       }
     } else {
@@ -6249,7 +6249,7 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
     sCalcDialogPosition(&sDialogPos);
     sgUIState.hDialogTalkMenu = Dialog::AllocDialogStrc(sDialogPos.x, sDialogPos.y, MercDrawCallback1, CloseGossipDialog, 0, 0, 1, 0, 0, 0, 1);
     Dialog::SetHighlightStyle(sgUIState.hDialogTalkMenu, 1);
-    Dialog::AddStringData(sgUIState.hDialogTalkMenu, D2Lang::StrTable::strtable::GetLocaleString(nTitleStringId), 0x15, 0, 4, 1, 0, 0);
+    Dialog::AddStringData(sgUIState.hDialogTalkMenu, D2Lang::StrTable::strtable::StrGetStringByIndex(nTitleStringId), 0x15, 0, 4, 1, 0, 0);
     D2SCmdPresetTalkMessageListStrc* pMsgLog = Text::GetOverheadGlobalPointer();
     if (!pMsgLog) {
       nEnabled = 1;
@@ -6258,7 +6258,7 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
       uint32_t dwColorArg = 0;
       dwFontArg = 0xf;
       fpDialogFunc pfnMercOnClick = MercDrawCallback1;
-      uint16_t* pszDialogLine = D2Lang::StrTable::strtable::GetLocaleString(0xd48);
+      uint16_t* pszDialogLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0xd48);
       Dialog::AddStringData(sgUIState.hDialogTalkMenu, pszDialogLine, dwFontArg, dwColorArg, nErrorLine, dwEnabledArg, pfnMercOnClick, nEnabled);
     } else {
       uint16_t nSoundId;
@@ -6267,12 +6267,12 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
       if (!D2NPCSpeech[nSpeechIdx].bNoIntro) {
         nAddStringEnabled = 1;
         pfnDrawCallback = CainIdentifyCallback;
-        Dialog::AddStringData(sgUIState.hDialogTalkMenu, D2Lang::StrTable::strtable::GetLocaleString(0xd47), 0xf, 0, 0, 1, pfnDrawCallback, nAddStringEnabled);
+        Dialog::AddStringData(sgUIState.hDialogTalkMenu, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd47), 0xf, 0, 0, 1, pfnDrawCallback, nAddStringEnabled);
       }
 
       nAddStringEnabled = 1;
       pfnShowCurrentGossip = (fpDialogFunc)ShowCurrentGossipCallback;
-      Dialog::AddStringData(sgUIState.hDialogTalkMenu, D2Lang::StrTable::strtable::GetLocaleString(0xd43), 0xf, 0, 0, 1, pfnShowCurrentGossip, nAddStringEnabled);
+      Dialog::AddStringData(sgUIState.hDialogTalkMenu, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd43), 0xf, 0, 0, 1, pfnShowCurrentGossip, nAddStringEnabled);
       for (nMsgLoopIdx = 0; nMsgLoopIdx < nErrorLine; nMsgLoopIdx++) {
         nSoundId = D2Common::Text::GetMessageByIndex(pMsgLog, nMsgLoopIdx);
         nAddStringEnabled = 1;
@@ -6283,7 +6283,7 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
       if (sgUIState.nCurrentInteractedNpcClassId == 0xc9) {
         nEnabled = 1;
         pfnShowGossip = ShowGossipDialog;
-        Dialog::AddStringData(sgUIState.hDialogTalkMenu, D2Lang::StrTable::strtable::GetLocaleString(0xd40), 0xf, 0, 0, 1, pfnShowGossip, nEnabled);
+        Dialog::AddStringData(sgUIState.hDialogTalkMenu, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd40), 0xf, 0, 0, 1, pfnShowGossip, nEnabled);
       }
       if (sgUIState.nCurrentInteractedNpcClassId == 0x109 || sgUIState.nCurrentInteractedNpcClassId == 0xf4 || sgUIState.nCurrentInteractedNpcClassId == 0xf5 || sgUIState.nCurrentInteractedNpcClassId == 0x208 || sgUIState.nCurrentInteractedNpcClassId == 0xf6) {
         pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
@@ -6295,7 +6295,7 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
               if (dwFontArg == 0x20786f62) {
                 nEnabled = 1;
                 pfnShowIntroduce = ShowIntroduceDialog;
-                Dialog::AddStringData(sgUIState.hDialogTalkMenu, D2Lang::StrTable::strtable::GetLocaleString(0x8b7), 0xf, 0, 0, 1, pfnShowIntroduce, nEnabled);
+                Dialog::AddStringData(sgUIState.hDialogTalkMenu, D2Lang::StrTable::strtable::StrGetStringByIndex(0x8b7), 0xf, 0, 0, 1, pfnShowIntroduce, nEnabled);
                 break;
               }
             }
@@ -6309,7 +6309,7 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
       uint32_t dwColorArg = 0;
       dwFontArg = 0xf;
       fpDialogFunc pfnMercOnClick = MercDrawCallback1;
-      uint16_t* pszDialogLine = D2Lang::StrTable::strtable::GetLocaleString(0xd48);
+      uint16_t* pszDialogLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0xd48);
       Dialog::AddStringData(sgUIState.hDialogTalkMenu, pszDialogLine, dwFontArg, dwColorArg, nErrorLine, dwEnabledArg, pfnMercOnClick, nEnabled);
     }
 }
@@ -6329,13 +6329,13 @@ void __stdcall ShowNpcActionConfirmDialog(uint16_t nTitleStringId) {
     sCalcDialogPosition(&sDialogPos);
     sgUIState.pActionConfirmDialog = Dialog::AllocDialogStrc(sDialogPos.x, sDialogPos.y, ConfirmDialogCancelCallback, CloseConfirmDialogAndInteraction, 0, 0, 1, 0, 0, 0, 1);
     Dialog::SetHighlightStyle(sgUIState.pActionConfirmDialog, 1);
-    Dialog::AddStringData(sgUIState.pActionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(nTitleStringId), 0x15, 0, 4, 1, 0, 0);
+    Dialog::AddStringData(sgUIState.pActionConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(nTitleStringId), 0x15, 0, 4, 1, 0, 0);
     int32_t nCallbackParam = 1;
     fpDialogFunc pfnDrawCallback = (fpDialogFunc)ConfirmDialogOkCallback;
-    Dialog::AddStringData(sgUIState.pActionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd49), 0xf, 0, 0, 1, pfnDrawCallback, nCallbackParam);
+    Dialog::AddStringData(sgUIState.pActionConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd49), 0xf, 0, 0, 1, pfnDrawCallback, nCallbackParam);
     nCallbackParam = 1;
     fpDialogFunc pfnCancelOnClick = ConfirmDialogCancelCallback;
-    Dialog::AddStringData(sgUIState.pActionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd48), 0xf, 0, 0, 1, pfnCancelOnClick, nCallbackParam);
+    Dialog::AddStringData(sgUIState.pActionConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd48), 0xf, 0, 0, 1, pfnCancelOnClick, nCallbackParam);
 }
 
 // Sets the NPC UI state to menu, re-points the trade menu at the interacted NPC's D2NPCSpeech entry and reopens the talk dialog (string 3381). Same tail as TalkOptionCallback; sends nothing.
@@ -6398,9 +6398,9 @@ int __stdcall BuildMercHireMenu() {
     for (int i = 0; i < (int)_countof(wszGold); i++) {
       wszGold[i] = 0;
     }
-    D2Lang::Unicode::UNISYS::sprintf(300, wszGold, D2Lang::StrTable::strtable::GetLocaleString(0xd24), D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0) + D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0));
+    D2Lang::Unicode::UNISYS::sprintf(300, wszGold, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd24), D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0) + D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0));
     Dialog::AddStringData(sgUIState.pMercListDialog, wszGold, 0x15, 0, 4, 1, nullptr, 0);
-    Dialog::AddStringData(sgUIState.pMercListDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd48), 0x13b, 0, 0, 1, MercListDrawCallback, 1);
+    Dialog::AddStringData(sgUIState.pMercListDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd48), 0x13b, 0, 0, 1, MercListDrawCallback, 1);
 
     sgUIState.pMercListBox = (::ListBoxWrapper*)new ListBoxWrapperClass((ui::ScreenSizeX - 0x1ea) / 2, ui::WindowSizeY / 2 - 0xa0, 0x1ea, 0x118, 6, 0, 1, (fpListBoxItemActivated)Merc::ShowMercResurrectDialog, false);
     if (!sgUIState.pMercListBox) {
@@ -6440,10 +6440,10 @@ int __stdcall BuildMercHireMenu() {
         if (nNameStringId == 0x421) {
           nNameStringId = 0x2b0d;
         }
-        D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(nNameStringId));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9c));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(nNameStringId));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9c));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
 
         uint16_t wszLabel[20];
         for (int i = 0; i < (int)_countof(wszLabel); i++) {
@@ -6461,42 +6461,42 @@ int __stdcall BuildMercHireMenu() {
         wszNumber[8] = 0;
         wszNumber[9] = 0;
         char szNumber[10];
-        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd28), _countof(wszLabel));
+        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd28), _countof(wszLabel));
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLabel);
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
         wsprintfA(szNumber, "%2u", nLevel);
         D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, _countof(wszNumber) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumber);
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd26), _countof(wszLabel));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd26), _countof(wszLabel));
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLabel);
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
         wsprintfA(szNumber, "%2u", nHp);
         D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, _countof(wszNumber) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumber);
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd27), _countof(wszLabel));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd27), _countof(wszLabel));
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLabel);
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
         wsprintfA(szNumber, "%2u", nDefense);
         D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, _countof(wszNumber) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumber);
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd29), _countof(wszLabel));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd29), _countof(wszLabel));
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLabel);
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
         wsprintfA(szNumber, "%2u", nCost);
         D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, _countof(wszNumber) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumber);
-        D2Lang::Unicode::UNISYS::toUnicode(wszHover, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::toUnicode(wszHover, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszHover, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszHover, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
         if (D2Common::Merc::GetMercTypeString(nHireDescription)) {
           uint16_t wszDesc[150];
           Fog::File::CONTAINER_InitializeBuffer(wszDesc, 2, 150, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
@@ -6515,7 +6515,7 @@ int __stdcall BuildMercHireMenu() {
     if (!nActiveMercCount) {
       // codegen-chosen: the vtable is held in a local and the slot read at the call, as a virtual call loads it
       ListBoxWrapperVtable* pListVtable = sgUIState.pMercListBox->pVtable;
-      pListVtable->AddItem(sgUIState.pMercListBox, D2Lang::StrTable::strtable::GetLocaleString(0xd25), nullptr, nullptr, nullptr, nullptr, nullptr, 10, 0, 1, 0xe);
+      pListVtable->AddItem(sgUIState.pMercListBox, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd25), nullptr, nullptr, nullptr, nullptr, nullptr, 10, 0, 1, 0xe);
     }
 
     Dialog::SetSelectedLine(sgUIState.pMercListDialog, -1);
