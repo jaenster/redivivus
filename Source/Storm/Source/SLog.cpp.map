@@ -17,7 +17,7 @@
         "FlushLog"
       ],
       "usedTypes": [
-        "D2SLogStrc"
+        "LOG"
       ],
       "dh": "7fc784e6",
       "paramStorage": [
@@ -41,8 +41,8 @@
         "LockLog"
       ],
       "usedTypes": [
-        "D2SLogStrc",
-        "D2SLogStrc *",
+        "LOG",
+        "LOG *",
         "LPCRITICAL_SECTION",
         "int32_t",
         "uint32_t"
@@ -78,7 +78,7 @@
         "memset"
       ],
       "usedTypes": [
-        "D2SLogStrc"
+        "LOG"
       ],
       "dh": "886f1cff",
       "paramStorage": [
@@ -103,7 +103,7 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "D2SLogStrc"
+        "LOG"
       ],
       "dh": "9a6e881d",
       "paramStorage": [
@@ -132,7 +132,7 @@
         "SMemFill"
       ],
       "usedTypes": [
-        "D2SLogStrc",
+        "LOG",
         "_SYSTEMTIME",
         "int32_t",
         "uint32_t"
@@ -163,8 +163,8 @@
         "UnlockDeleteLog"
       ],
       "usedTypes": [
-        "D2SLogStrc",
-        "D2SLogStrc *",
+        "LOG",
+        "LOG *",
         "int32_t"
       ],
       "dh": "a3667940",
@@ -220,7 +220,7 @@
         "UnlockDeleteLog"
       ],
       "usedTypes": [
-        "D2SLogStrc",
+        "LOG",
         "uint32_t"
       ],
       "dh": "1781376b",
@@ -248,7 +248,7 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2SLogStrc",
+        "LOG",
         "uint32_t"
       ],
       "dh": "7ee336e2",
@@ -288,7 +288,7 @@
         "UnlockLog"
       ],
       "usedTypes": [
-        "D2SLogStrc",
+        "LOG",
         "uint32_t",
         "uint8_t"
       ],
@@ -325,7 +325,7 @@
         "UnlockLog"
       ],
       "usedTypes": [
-        "D2SLogStrc",
+        "LOG",
         "uint32_t"
       ],
       "dh": "b8f0dc6f",
@@ -352,7 +352,7 @@
       ],
       "usedTypes": [
         "CRITICAL_SECTION",
-        "D2SLogStrc",
+        "LOG",
         "uint32_t"
       ],
       "dh": "3aa8d8ac"
@@ -396,7 +396,7 @@
         "UnlockLog"
       ],
       "usedTypes": [
-        "D2SLogStrc",
+        "LOG",
         "uint32_t"
       ],
       "dh": "73c76053"
@@ -417,7 +417,7 @@
         "UnlockLog"
       ],
       "usedTypes": [
-        "D2SLogStrc",
+        "LOG",
         "int32_t",
         "uint32_t"
       ],
@@ -449,7 +449,7 @@
         "UnlockLog"
       ],
       "usedTypes": [
-        "D2SLogStrc",
+        "LOG",
         "int32_t",
         "uint32_t"
       ],
@@ -481,7 +481,7 @@
         "UnlockLog"
       ],
       "usedTypes": [
-        "D2SLogStrc",
+        "LOG",
         "uint32_t"
       ],
       "dh": "f3151583",
@@ -517,7 +517,7 @@
         "UnlockLog"
       ],
       "usedTypes": [
-        "D2SLogStrc",
+        "LOG",
         "uint32_t"
       ],
       "dh": "cc42a4bf"
@@ -540,8 +540,8 @@
       ],
       "usedTypes": [
         "CRITICAL_SECTION",
-        "D2SLogStrc",
-        "D2SLogStrc *"
+        "LOG",
+        "LOG *"
       ],
       "dh": "70eca22b"
     }

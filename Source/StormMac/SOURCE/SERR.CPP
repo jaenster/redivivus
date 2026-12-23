@@ -68,7 +68,7 @@ extern "C" void* __dso_handle;
 // STORM.CPP's option words: [1] non-zero when the debugger-only leak output is on,
 // [5] non-zero when no error log is written.
 extern uint32_t gnSSystemOption1;
-extern BOOL gbSSystemShutdownInProgress;
+extern BOOL s_suppress;
 
 // 1.14d mac: 003dfb14
 // The application's extra-information writer for the error log, or null.
@@ -147,7 +147,7 @@ static char s_szStringBuffer[0x100];
 // 1.14d mac: 003f02fc
 BOOL gbSuppressErrors;
 // 1.14d mac: 003f02f8
-bool gbSSystemErrorDialogActive;
+bool s_displaying;
 // 1.14d mac: 003f0300
 DWORD gdwStormLastErrorCode;
 
@@ -213,10 +213,10 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
     } tFindData;
     char szCallbackTitle[260];
 
-    if (gbSuppressErrors != 0 || gbSSystemErrorDialogActive) {
+    if (gbSuppressErrors != 0 || s_displaying) {
         return 0;
     }
-    gbSSystemErrorDialogActive = true;
+    s_displaying = true;
     InternalEnterCriticalSection();
     SLogFlushAll();
     szModuleFile[0] = '\0';
@@ -380,7 +380,7 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
         nMsgResult = MessageBox(hWnd, szFullMessage, szModuleName, nStyle | nIcon);
     }
     LeaveCriticalSection(&s_tCriticalSection);
-    if (gbSSystemShutdownInProgress == 0) {
+    if (s_suppress == 0) {
         pthread_mutex_lock(&s_tLogMutex);
         pthread_mutex_unlock(&s_tLogMutex);
         *pCursor = '\0';
@@ -391,10 +391,10 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
     } else if (nMsgResult != nButton) {
         gbSuppressErrors = 1;
         ExitProcess(nExitCode);
-        gbSSystemErrorDialogActive = false;
+        s_displaying = false;
         return 0;
     }
-    gbSSystemErrorDialogActive = false;
+    s_displaying = false;
     return 1;
 }
 

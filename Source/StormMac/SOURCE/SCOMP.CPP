@@ -186,7 +186,7 @@ static const uint8_t gaCompressHuffmanWeightTables[2322] = {
 };
 // 1.14d mac: 0032066c
 // The ADPCM step sizes.
-static const uint32_t gdwADPCMCoefficient[89] = {
+static const uint32_t s_ima_steptable[89] = {
     0x7, 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe,
     0x10, 0x11, 0x13, 0x15, 0x17, 0x19, 0x1c, 0x1f,
     0x22, 0x25, 0x29, 0x2d, 0x32, 0x37, 0x3c, 0x42,
@@ -841,7 +841,7 @@ static uint32_t ADPCM_Decompress(int16_t* pOutBuffer, uint32_t nOutSize, const u
             {
                 uint8_t byCode = *pIn;
                 int nIndex = aiStepIndex[nChannel];
-                uint32_t nStep = gdwADPCMCoefficient[nIndex];
+                uint32_t nStep = s_ima_steptable[nIndex];
                 int nDelta = (nStep >> (pInBuffer[1] & 0x1f)) + ((int)((uint32_t)byCode << 31) >> 31 & nStep);
                 if ((byCode & 2) != 0) {
                     nDelta += nStep >> 1;

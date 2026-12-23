@@ -98,7 +98,7 @@ void __stdcall CopyIdHashTable(struct IDHASHTABLE * pDstTable, struct IDHASHTABL
 // Destroys all registered event handlers and cleans up the global event hash table. Iterates through all hash buckets, frees handler tables for each event, deallocates event structures, and resets global state. Thread-safe via critical section.
 // @oracle SEvtDestroy
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtDestroy @10018210 in Mac PPC 1.10b Storm
-// @rename-basis Behaviour, confirmed against the PPC body. The only SEvt function that tears the whole module down: walks every hash bucket, frees every handler table and every event record, then frees the bucket array itself and zeroes gpEventHashBuckets, gaEventRegistryHead and gnSevtRegisteredEventCount. Takes no arguments and returns 1. .SEvtDestroy likewise reads no PowerPC argument register at all before entering the critical section. Zero xrefs in Game.exe, consistent with an exported entry point that the statically linked game never calls.
+// @rename-basis Behaviour, confirmed against the PPC body. The only SEvt function that tears the whole module down: walks every hash bucket, frees every handler table and every event record, then frees the bucket array itself and zeroes s_typehashtable, s_typehashtablesize and s_typehashtableused. Takes no arguments and returns 1. .SEvtDestroy likewise reads no PowerPC argument register at all before entering the critical section. Zero xrefs in Game.exe, consistent with an exported entry point that the statically linked game never calls.
 // @former-name SEVT_DestroyAllEvents (invented)
 BOOL SEvtDestroy();
 // Pushes a saved copy of an event type's handler table. Finds the (eventId, subId) event, allocates a new 0x10-byte table, duplicates the current one into it with SEVT_CopyEventHandlerTable, links the old table as its predecessor at [3], and installs the copy as the event's current table.
@@ -121,7 +121,7 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
 // Removes an entire event type and all of its handlers.
 // @oracle SEvtUnregisterType
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtUnregisterType @10017290 in Mac PPC 1.10b Storm
-// @rename-basis Behaviour plus argument count, both confirmed against the PPC. Two arguments here, and .SEvtUnregisterType reads only r3 and r4 and then computes "xor r28, r26, r27" - the same eventId ^ subId bucket hash this function uses. With two arguments it cannot name a handler. It walks the event's whole stack of handler tables freeing each with SEVT_FreeEventHandlerTable, then unlinks and frees the event record from its hash bucket and decrements gnSevtRegisteredEventCount. Removing the (eventId, subId) entry itself is what "type" means here.
+// @rename-basis Behaviour plus argument count, both confirmed against the PPC. Two arguments here, and .SEvtUnregisterType reads only r3 and r4 and then computes "xor r28, r26, r27" - the same eventId ^ subId bucket hash this function uses. With two arguments it cannot name a handler. It walks the event's whole stack of handler tables freeing each with SEVT_FreeEventHandlerTable, then unlinks and frees the event record from its hash bucket and decrements s_typehashtableused. Removing the (eventId, subId) entry itself is what "type" means here.
 // @former-name SEVT_UnregisterEvent (invented)
 BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId);
 void * __fastcall LinkGetNext(struct StormLinkStrc * pLink);
@@ -172,7 +172,7 @@ int * __thiscall LinkedListUnlinkAndFree(struct StormLinkStrc * pNode, uint8_t b
 // Requests that the handler chain currently being dispatched for a given pData be abandoned. Under SEvt's critical section it allocates a 0xc-byte node tagged __AUBREAKCMD__, links it into the break-command list and stores the caller's pData at node[2].
 // @oracle SEvtBreakHandlerChain
 // @oracle-source PEF traceback-table function name .SEvtBreakHandlerChain @10018360 in Mac PPC 1.10b Storm. Internal (not in the 337-name export table), but a first-party compiler-emitted symbol.
-// @rename-basis Behaviour, and the two halves are in this binary. This is the only producer of the break-command queue that SEvtDispatch 00426f90 consumes: SEvtDispatch scans that same list for an entry whose node[2] equals its own pData argument and, on a hit, unlinks it and stops walking the handler chain. Both sides take the same lock, gSevtCritSect, which is SEvt's - not the input or window system's.
+// @rename-basis Behaviour, and the two halves are in this binary. This is the only producer of the break-command queue that SEvtDispatch 00426f90 consumes: SEvtDispatch scans that same list for an entry whose node[2] equals its own pData argument and, on a hit, unlinks it and stops walking the handler chain. Both sides take the same lock, s_critsect, which is SEvt's - not the input or window system's.
 // @former-name INPUT_AllocAndEnqueueCommand (invented, and in the wrong module - it has nothing to do with input)
 // @namespace-fix moved Global -> Storm::Source::SEVT
 // @todo the list head it writes is still labelled gnUnnamedMessageBoxType; it is the SEvt break-command list head at 007088e8.

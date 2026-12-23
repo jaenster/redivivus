@@ -84,14 +84,14 @@ struct PKWARE_STREAM {
 };
 
 #endif // D2_MODULE_Storm
-#ifndef D2_DEFINED_SCompCodecEntryStrc
-#define D2_DEFINED_SCompCodecEntryStrc
-struct SCompCodecEntryStrc {
-    /* 0x00 */ uint32_t dwMethodMask;
-    /* 0x04 */ void (__fastcall *pfnCodec)(void *, uint32_t *, void *, uint32_t, void *);
+#ifndef D2_DEFINED_DECOMPRESSALGORITHM
+#define D2_DEFINED_DECOMPRESSALGORITHM
+struct DECOMPRESSALGORITHM {
+    /* 0x00 */ uint32_t id;
+    /* 0x04 */ void (__fastcall *func)(void *, uint32_t *, void *, uint32_t, void *);
 };
 
-#endif // D2_DEFINED_SCompCodecEntryStrc
+#endif // D2_DEFINED_DECOMPRESSALGORITHM
 #ifndef D2_DEFINED_COMPRESSALGORITHM
 #define D2_DEFINED_COMPRESSALGORITHM
 struct COMPRESSALGORITHM {
@@ -198,7 +198,7 @@ void __fastcall AdpcmStereoCompress(short * pDst, uint32_t * pnDstLen, short * p
 void __fastcall AdpcmStereoDecompress(short * pDst, uint32_t * pnDstLen, uint8_t * pSrc, int32_t nSrcLen, void * pUserData);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SCompCompress". SComp exports exactly two symbols, SCompCompress and SCompDecompress.
 // @wasnamed SCOMP_Compress
-// @basis behaviour-confirmed. (dst, pdstlen, src, srclen, methodmask, level, userdata). Counts the set bits of the method mask, rejects any bit outside the supported set (mask & 0xffffff34), walks the codec dispatch table paSCompCompressCodecTable forward applying each selected codec, ping-pongs between the destination and a scratch buffer from AllocDecompressBuffer, drops any codec that failed to shrink the data, and writes the surviving method mask as the FIRST OUTPUT BYTE - the byte SCompDecompress reads back.
+// @basis behaviour-confirmed. (dst, pdstlen, src, srclen, methodmask, level, userdata). Counts the set bits of the method mask, rejects any bit outside the supported set (mask & 0xffffff34), walks the codec dispatch table s_compressalgorithm forward applying each selected codec, ping-pongs between the destination and a scratch buffer from AllocDecompressBuffer, drops any codec that failed to shrink the data, and writes the surviving method mask as the FIRST OUTPUT BYTE - the byte SCompDecompress reads back.
 // @seealso SCompDecompress 0041e720
 BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSrc, uint32_t nSrcLen, uint32_t nMethodMask, uint32_t nLevel, uint32_t dwUserData);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SCompDecompress". SComp exports exactly two symbols, SCompCompress and SCompDecompress.

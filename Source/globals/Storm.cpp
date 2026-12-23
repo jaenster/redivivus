@@ -227,7 +227,7 @@ namespace Storm::Source {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char * gaSCMD_FallbackMessages[3] = { (char*)"Invalid argument: %s", (char*)"The syntax of the command is incorrect.", (char*)"Unable to open response file: %s" }; D2_GLOBAL_GUARD(gaSCMD_FallbackMessages, "Storm::Source::gaSCMD_FallbackMessages");
+char * s_errorstr[3] = { (char*)"Invalid argument: %s", (char*)"The syntax of the command is incorrect.", (char*)"Unable to open response file: %s" }; D2_GLOBAL_GUARD(s_errorstr, "Storm::Source::s_errorstr");
 
 } // namespace Storm::Source
 
@@ -385,9 +385,9 @@ char sRTTI_AUDIOSTREAM_AllocTag[20] = {
 // Initialized scalars
 // =============================================================================
 
-uint32_t gnSFileDataChunkSize = 0x20000; D2_GLOBAL_GUARD(gnSFileDataChunkSize, "Storm::Source::SFile::gnSFileDataChunkSize");
-uint32_t gnSFileReadErrorMode = 0x2; D2_GLOBAL_GUARD(gnSFileReadErrorMode, "Storm::Source::SFile::gnSFileReadErrorMode");
-uint32_t gbSFileSeekOptimization = 0x1; D2_GLOBAL_GUARD(gbSFileSeekOptimization, "Storm::Source::SFile::gbSFileSeekOptimization");
+uint32_t s_dataChunkSize = 0x20000; D2_GLOBAL_GUARD(s_dataChunkSize, "Storm::Source::SFile::s_dataChunkSize");
+uint32_t s_ioerrormode = 0x2; D2_GLOBAL_GUARD(s_ioerrormode, "Storm::Source::SFile::s_ioerrormode");
+uint32_t s_seekOptimize = 0x1; D2_GLOBAL_GUARD(s_seekOptimize, "Storm::Source::SFile::s_seekOptimize");
 
 // =============================================================================
 // Uninitialized data (BSS)
@@ -419,13 +419,13 @@ namespace Storm::Source::SErr {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-StormLinkedListStrc gnStormErrorCallbackCount = {
+StormLinkedListStrc s_handlerlist = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
-        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SErr::gnStormErrorCallbackCount.head.pPrevLink,
+        /* .pPrevLink = */ (StormLinkStrc*)&Storm::Source::SErr::s_handlerlist.head.pPrevLink,
         /* .pNext = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gnStormErrorCallbackCount, "Storm::Source::SErr::gnStormErrorCallbackCount");
+}; D2_GLOBAL_GUARD(s_handlerlist, "Storm::Source::SErr::s_handlerlist");
 
 char gszSSystemListAllocTag[14] = {
     '.',

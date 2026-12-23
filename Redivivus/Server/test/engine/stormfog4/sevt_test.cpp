@@ -72,27 +72,27 @@ TEST_CASE("storm: a break request for data that is not being dispatched is dropp
     REQUIRE(E::SEvtRegisterHandler(kEvent, kSub, 7, 0, HandlerA));
     // Queued outside any dispatch, for nOther.
     CHECK(E::SEvtBreakHandlerChain(&nOther) == 1);
-    CHECK(gpSevtBreakCmdListHead.head.pNext > 0);
+    CHECK(s_breakcmdlist.head.pNext > 0);
     // A dispatch with other data is not stopped; afterwards the queue is cleared of nMine only, so
     // the request for nOther stays.
     CHECK(E::SEvtDispatch(kEvent, kSub, 7, &nMine));
     CHECK(gnCallsA == 1);
-    CHECK(gpSevtBreakCmdListHead.head.pNext > 0);
+    CHECK(s_breakcmdlist.head.pNext > 0);
     // A dispatch with nOther meets the request before its first handler: nothing runs, and the
     // request is used up.
     ResetCalls();
     CHECK(!E::SEvtDispatch(kEvent, kSub, 7, &nOther));
     CHECK(gnCallsA == 0);
-    CHECK(gpSevtBreakCmdListHead.head.pNext <= 0);
+    CHECK(s_breakcmdlist.head.pNext <= 0);
     // Two requests for the same data: the dispatch takes one before it starts and the clean-up
     // after it drops the other.
     CHECK(E::SEvtBreakHandlerChain(&nMine) == 1);
     CHECK(E::SEvtBreakHandlerChain(&nOther) == 1);
     CHECK(E::SEvtBreakHandlerChain(&nOther) == 1);
     CHECK(!E::SEvtDispatch(kEvent, kSub, 7, &nOther));
-    CHECK(gpSevtBreakCmdListHead.head.pNext > 0);
+    CHECK(s_breakcmdlist.head.pNext > 0);
     CHECK(!E::SEvtDispatch(kEvent, kSub, 7, &nMine));
-    CHECK(gpSevtBreakCmdListHead.head.pNext <= 0);
+    CHECK(s_breakcmdlist.head.pNext <= 0);
     CHECK(E::SEvtUnregisterType(kEvent, kSub));
 }
 
@@ -114,18 +114,18 @@ TEST_CASE("storm: SEvtDestroy removes every event and the static set-up starts a
 
     // The break list's tear-down unlinks its head; set up again it is empty and usable.
     E::StaticFiniGSevtBreakCmdList();
-    CHECK(gpSevtBreakCmdListHead.head.pPrevLink == nullptr);
-    CHECK(gpSevtBreakCmdListHead.head.pNext == 0);
-    gpSevtBreakCmdListHead.head.pPrevLink = &gpSevtBreakCmdListHead.head;
+    CHECK(s_breakcmdlist.head.pPrevLink == nullptr);
+    CHECK(s_breakcmdlist.head.pNext == 0);
+    s_breakcmdlist.head.pPrevLink = &s_breakcmdlist.head;
     E::StaticInitGSevtBreakCmdList();
-    CHECK(gpSevtBreakCmdListHead.head.pNext == ~(intptr_t)&gpSevtBreakCmdListHead.head);
+    CHECK(s_breakcmdlist.head.pNext == ~(intptr_t)&s_breakcmdlist.head);
     // The lock, deleted and made again, still guards a dispatch.
     E::StaticFiniSEvtCriticalSection();
     E::StaticInitSEvtCriticalSection();
     int n = 0;
     CHECK(E::SEvtBreakHandlerChain(&n) == 1);
     CHECK(!E::SEvtDispatch(kEvent, kSub, 1, &n));
-    CHECK(gpSevtBreakCmdListHead.head.pNext <= 0);
+    CHECK(s_breakcmdlist.head.pNext <= 0);
 }
 
 TEST_CASE("storm: SEVT's head readers, dword constructors and power of two") {

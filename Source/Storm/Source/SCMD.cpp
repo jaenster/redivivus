@@ -38,21 +38,21 @@ static char gszSCMD_Delim_1[9] = {
     '\x1a',
     '\x00'
 }; D2_STATIC_GUARD(gszSCMD_Delim_1, "gszSCMD_Delim_1");
-StormLinkedListStrc gStormCmdListHeadBackslash = {
+StormLinkedListStrc s_arglist = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
-        /* .pPrevLink = */ (StormLinkStrc*)&gStormCmdListHeadBackslash.head.pPrevLink,
+        /* .pPrevLink = */ (StormLinkStrc*)&s_arglist.head.pPrevLink,
         /* .pNext = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gStormCmdListHeadBackslash, "gStormCmdListHeadBackslash");
-StormLinkedListStrc gStormCmdListHeadSlash = {
+}; D2_GLOBAL_GUARD(s_arglist, "s_arglist");
+StormLinkedListStrc s_flaglist = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
-        /* .pPrevLink = */ (StormLinkStrc*)&gStormCmdListHeadSlash.head.pPrevLink,
+        /* .pPrevLink = */ (StormLinkStrc*)&s_flaglist.head.pPrevLink,
         /* .pNext = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gStormCmdListHeadSlash, "gStormCmdListHeadSlash");
-static uint32_t gbScmdHasPriorityCommand = 0; D2_STATIC_GUARD(gbScmdHasPriorityCommand, "gbScmdHasPriorityCommand");
+}; D2_GLOBAL_GUARD(s_flaglist, "s_flaglist");
+static uint32_t s_addedoptional = 0; D2_STATIC_GUARD(s_addedoptional, "s_addedoptional");
 
 namespace Storm::Source {
 
@@ -169,7 +169,7 @@ static void __stdcall GenerateError(uint32_t errorCode, pfnSCmdErrorCallback pfn
       szMsgBuf[0] = '\0';
       LoadStringA(SSystem::GetInstance(), uID, szMsgBuf, _countof(szMsgBuf));
       if (!szMsgBuf[0]) {
-        SSTR::SStrCopy(szMsgBuf, gaSCMD_FallbackMessages[nMsgIdx], sizeof(szMsgBuf));
+        SSTR::SStrCopy(szMsgBuf, s_errorstr[nMsgIdx], sizeof(szMsgBuf));
       }
       if (strstr(szMsgBuf, "%s")) {
         wsprintfA(szFmtBuf, szMsgBuf, szItem);
@@ -378,7 +378,7 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
     D2_CHECKS_BEGIN;
     D2_CHECK(nTextLen < 0x10);
     D2_CHECK(!dwVariableBytes || pVariable);
-    D2_CHECK((dwFlags & 0x3000000) != 0x2000000 || !gbScmdHasPriorityCommand);
+    D2_CHECK((dwFlags & 0x3000000) != 0x2000000 || !s_addedoptional);
     D2_CHECK((dwFlags & 0x3000000) || nTextLen > 0);
     D2_CHECK((dwFlags & 0x30000) || !pVariable || dwVariableBytes == 4);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
@@ -392,7 +392,7 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
         pPrevLink = pNewNode;
       } else {
         pPrevLink = 0;
-        pNewNode = (CMDDEF*)&gStormCmdListHeadSlash.head;
+        pNewNode = (CMDDEF*)&s_flaglist.head;
       }
 
       pListHead = pNewNode->pPrev;
@@ -404,11 +404,11 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
         pNewNode->pNext = 0;
       }
 
-      StormLinkStrc* pTail = gStormCmdListHeadSlash.head.pPrevLink;
+      StormLinkStrc* pTail = s_flaglist.head.pPrevLink;
       pNewNode->pPrev = (CMDDEF*)pTail;
       pNewNode->pNext = (CMDDEF*)pTail->pNext;
       pTail->pNext = (intptr_t)pPrevLink;
-      gStormCmdListHeadSlash.head.pPrevLink = (StormLinkStrc*)pNewNode;
+      s_flaglist.head.pPrevLink = (StormLinkStrc*)pNewNode;
     } else {
       ppBackslashCmdNode = (CMDDEF*)SMem::SMemAlloc(sizeof(CMDDEF), gszTypeNameCMDDEF, -2, 8);
       if (ppBackslashCmdNode) {
@@ -417,7 +417,7 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
         pPrevLink = ppBackslashCmdNode;
       } else {
         pPrevLink = 0;
-        ppBackslashCmdNode = (CMDDEF*)&gStormCmdListHeadBackslash.head;
+        ppBackslashCmdNode = (CMDDEF*)&s_arglist.head;
       }
 
       pListHead = ppBackslashCmdNode->pPrev;
@@ -429,11 +429,11 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
         ppBackslashCmdNode->pNext = 0;
       }
 
-      StormLinkStrc* pTail = gStormCmdListHeadBackslash.head.pPrevLink;
+      StormLinkStrc* pTail = s_arglist.head.pPrevLink;
       ppBackslashCmdNode->pPrev = (CMDDEF*)pTail;
       ppBackslashCmdNode->pNext = (CMDDEF*)pTail->pNext;
       pTail->pNext = (intptr_t)pPrevLink;
-      gStormCmdListHeadBackslash.head.pPrevLink = (StormLinkStrc*)ppBackslashCmdNode;
+      s_arglist.head.pPrevLink = (StormLinkStrc*)ppBackslashCmdNode;
     }
 
     SSTR::SStrCopy(pPrevLink->name, szText, sizeof(pPrevLink->name));
@@ -451,7 +451,7 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
       pPrevLink->currvalue.boolvalue = 0;
     }
     if ((dwFlags & 0x3000000) == 0x1000000) {
-      gbScmdHasPriorityCommand = 1;
+      s_addedoptional = 1;
     }
 
     return 1;
@@ -500,9 +500,9 @@ static BOOL __fastcall PerformConversion(char * str, CMDDEF * cmdDef, int * outC
 
     int i = 0;
     do {
-      pListHead = &gStormCmdListHeadSlash;
+      pListHead = &s_flaglist;
       if (!i) {
-        pListHead = &gStormCmdListHeadBackslash;
+        pListHead = &s_arglist;
       }
 
       for (pOtherCmd = (CMDDEF*)pListHead->head.pNext; (intptr_t)pOtherCmd > 0; pOtherCmd = pOtherCmd->pNext) {
@@ -562,7 +562,7 @@ static BOOL __stdcall ProcessFlags(char * szText, PROCESSING * pProcessing, pfnS
       while (nFlagLen--) {
         if (nTextLen + nFlagLen < (int)sizeof(szLastFlag)) {
           SSTR::SStrCopy(szLastFlag + nFlagLen, szText, sizeof(szLastFlag));
-          pCmdDef = FindFlagDef((CMDDEF*)STORMLIST_GetHead(&gStormCmdListHeadSlash), szLastFlag, 0);
+          pCmdDef = FindFlagDef((CMDDEF*)STORMLIST_GetHead(&s_flaglist), szLastFlag, 0);
           if (pCmdDef) {
             nFlagLen = pCmdDef->namelength;
             szLastFlag[nFlagLen] = '\0';
@@ -643,9 +643,9 @@ uint32_t __stdcall SCmdCheckId(int nCmdId) {
     int nListIndex = 0;
     do {
       StormLinkedListStrc* pListHead;
-      pListHead = &gStormCmdListHeadSlash;
+      pListHead = &s_flaglist;
       if (!nListIndex) {
-        pListHead = &gStormCmdListHeadBackslash;
+        pListHead = &s_arglist;
       }
 
       for (pCmdNode = (CMDDEF*)pListHead->head.pNext; (intptr_t)pCmdNode > 0; pCmdNode = pCmdNode->pNext) {
@@ -660,7 +660,7 @@ uint32_t __stdcall SCmdCheckId(int nCmdId) {
     return 0;
 }
 
-// Tears the SCmd module down: frees the allocated string value at +0x3c of every string-typed command node in both lists, frees every node in both lists, and clears gbScmdHasPriorityCommand. No arguments.
+// Tears the SCmd module down: frees the allocated string value at +0x3c of every string-typed command node in both lists, frees every node in both lists, and clears s_addedoptional. No arguments.
 // @oracle SCmdDestroy
 // @oracle-source PEF traceback-table function name .SCmdDestroy @10008d10 in Mac PPC 1.10b Storm. Internal (not in the 337-name export table), but a first-party compiler-emitted symbol.
 // @rename-basis Behaviour. The only zero-argument SCmd function, and the only one that tears the whole module down rather than acting on one command. The PPC SCmd module contains exactly one such function and it is named .SCmdDestroy.
@@ -671,9 +671,9 @@ uint32_t __stdcall SCmdDestroy() {
     int nListIndex = 0;
     do {
       StormLinkedListStrc* pListHead;
-      pListHead = &gStormCmdListHeadSlash;
+      pListHead = &s_flaglist;
       if (!nListIndex) {
-        pListHead = &gStormCmdListHeadBackslash;
+        pListHead = &s_arglist;
       }
 
       for (pNode = pListHead->head.pNext; pNode > 0; pNode = (intptr_t)((CMDDEF*)pNode)->pNext) {
@@ -686,9 +686,9 @@ uint32_t __stdcall SCmdDestroy() {
       nListIndex++;
     } while (nListIndex <= 1);
 
-    ((TSList<CMDDEF, TSGetLink<CMDDEF>>*)&gStormCmdListHeadBackslash)->Clear();
-    ((TSList<CMDDEF, TSGetLink<CMDDEF>>*)&gStormCmdListHeadSlash)->Clear();
-    gbScmdHasPriorityCommand = 0;
+    ((TSList<CMDDEF, TSGetLink<CMDDEF>>*)&s_arglist)->Clear();
+    ((TSList<CMDDEF, TSGetLink<CMDDEF>>*)&s_flaglist)->Clear();
+    s_addedoptional = 0;
     return 1;
 }
 
@@ -702,9 +702,9 @@ int __stdcall SCmdGetNum(int nCmdId) {
     int nListIndex = 0;
     do {
       StormLinkedListStrc* pListHead;
-      pListHead = &gStormCmdListHeadSlash;
+      pListHead = &s_flaglist;
       if (!nListIndex) {
-        pListHead = &gStormCmdListHeadBackslash;
+        pListHead = &s_arglist;
       }
 
       for (pCmdNode = (CMDDEF*)pListHead->head.pNext; (intptr_t)pCmdNode > 0; pCmdNode = pCmdNode->pNext) {
@@ -738,9 +738,9 @@ uint32_t __stdcall SCmdGetString(int dwCmdId, char * szText, int dwBufferSize) {
     int nListIndex = 0;
     do {
       StormLinkedListStrc* pListHead;
-      pListHead = &gStormCmdListHeadSlash;
+      pListHead = &s_flaglist;
       if (!nListIndex) {
-        pListHead = &gStormCmdListHeadBackslash;
+        pListHead = &s_arglist;
       }
 
       for (pCmdNode = (CMDDEF*)pListHead->head.pNext; (intptr_t)pCmdNode > 0; pCmdNode = pCmdNode->pNext) {
@@ -829,7 +829,7 @@ int __stdcall SCmdProcess(char * szCommandLine, int bSkipFirstToken, pfnSCmdUnkn
 
     PROCESSING sProcessing;
     SMem::SMemZero(&sProcessing, sizeof(sProcessing));
-    CMDDEF* pNextArg = (CMDDEF*)(gStormCmdListHeadBackslash.head.pNext <= 0 ? 0 : gStormCmdListHeadBackslash.head.pNext);
+    CMDDEF* pNextArg = (CMDDEF*)(s_arglist.head.pNext <= 0 ? 0 : s_arglist.head.pNext);
     if (!ProcessString(&szCommandLine, &sProcessing, &pNextArg, pfnUnknownCallback, pfnErrorCallback)) {
       return 0;
     }
@@ -859,43 +859,43 @@ void __stdcall SCmdProcessCommandLine(pfnSCmdUnknownArgCallback pfnUnknownCallba
 }
 
 void StaticInitGStormCmdListBackslash() {
-    gStormCmdListHeadBackslash.head.pNext = ~(uintptr_t)&gStormCmdListHeadBackslash.head;
+    s_arglist.head.pNext = ~(uintptr_t)&s_arglist.head;
     atexit(StaticFiniGStormCmdListBackslash);
 }
 
 void StaticInitGStormCmdListSlash() {
-    gStormCmdListHeadSlash.head.pNext = ~(uintptr_t)&gStormCmdListHeadSlash.head;
+    s_flaglist.head.pNext = ~(uintptr_t)&s_flaglist.head;
     atexit(StaticFiniGStormCmdListSlash);
 }
 
-// Runs at exit: removes every element from the Storm command-argument list gStormCmdListHeadBackslash, then unlinks the list head itself.
+// Runs at exit: removes every element from the Storm command-argument list s_arglist, then unlinks the list head itself.
 void StaticFiniGStormCmdListBackslash() {
     StormLinkStrc** pBackLink;
-    ((TSList<CMDDEF, TSGetLink<CMDDEF>>*)&gStormCmdListHeadBackslash)->UnlinkAll();
-    if (!gStormCmdListHeadBackslash.head.pPrevLink) {
+    ((TSList<CMDDEF, TSGetLink<CMDDEF>>*)&s_arglist)->UnlinkAll();
+    if (!s_arglist.head.pPrevLink) {
       return;
     }
 
-    pBackLink = (StormLinkStrc**)D2_StormNextLink(&gStormCmdListHeadBackslash.head, -1);
-    *pBackLink = gStormCmdListHeadBackslash.head.pPrevLink;
-    gStormCmdListHeadBackslash.head.pPrevLink->pNext = gStormCmdListHeadBackslash.head.pNext;
-    gStormCmdListHeadBackslash.head.pPrevLink = 0;
-    gStormCmdListHeadBackslash.head.pNext = 0;
+    pBackLink = (StormLinkStrc**)D2_StormNextLink(&s_arglist.head, -1);
+    *pBackLink = s_arglist.head.pPrevLink;
+    s_arglist.head.pPrevLink->pNext = s_arglist.head.pNext;
+    s_arglist.head.pPrevLink = 0;
+    s_arglist.head.pNext = 0;
 }
 
-// Runs at exit: removes every element from the Storm command-argument list gStormCmdListHeadSlash, then unlinks the list head itself.
+// Runs at exit: removes every element from the Storm command-argument list s_flaglist, then unlinks the list head itself.
 void StaticFiniGStormCmdListSlash() {
     StormLinkStrc** pBackLink;
-    ((TSList<CMDDEF, TSGetLink<CMDDEF>>*)&gStormCmdListHeadSlash)->UnlinkAll();
-    if (!gStormCmdListHeadSlash.head.pPrevLink) {
+    ((TSList<CMDDEF, TSGetLink<CMDDEF>>*)&s_flaglist)->UnlinkAll();
+    if (!s_flaglist.head.pPrevLink) {
       return;
     }
 
-    pBackLink = (StormLinkStrc**)D2_StormNextLink(&gStormCmdListHeadSlash.head, -1);
-    *pBackLink = gStormCmdListHeadSlash.head.pPrevLink;
-    gStormCmdListHeadSlash.head.pPrevLink->pNext = gStormCmdListHeadSlash.head.pNext;
-    gStormCmdListHeadSlash.head.pPrevLink = 0;
-    gStormCmdListHeadSlash.head.pNext = 0;
+    pBackLink = (StormLinkStrc**)D2_StormNextLink(&s_flaglist.head, -1);
+    *pBackLink = s_flaglist.head.pPrevLink;
+    s_flaglist.head.pPrevLink->pNext = s_flaglist.head.pNext;
+    s_flaglist.head.pPrevLink = 0;
+    s_flaglist.head.pNext = 0;
 }
 
 } // namespace Storm::Source

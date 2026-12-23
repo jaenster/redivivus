@@ -78,7 +78,7 @@ static int gnSSCompDeflateFlags[32] = {
     -0x1,
     0x8
 }; D2_STATIC_GUARD(gnSSCompDeflateFlags, "gnSSCompDeflateFlags");
-static uint32_t gdwADPCMCoefficient[89] = {
+static uint32_t s_ima_steptable[89] = {
     0x7,
     0x8,
     0x9,
@@ -168,31 +168,31 @@ static uint32_t gdwADPCMCoefficient[89] = {
     0x69ce,
     0x7462,
     0x7fff
-}; D2_STATIC_GUARD(gdwADPCMCoefficient, "gdwADPCMCoefficient");
-static const SCompCodecEntryStrc paSCompDecompressCodecTable[5] = {
+}; D2_STATIC_GUARD(s_ima_steptable, "s_ima_steptable");
+static const DECOMPRESSALGORITHM s_decompressalgorithm[5] = {
     {
-        /* .dwMethodMask = */ 0x40,
-        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::AdpcmMonoDecompress
+        /* .id = */ 0x40,
+        /* .func = */ (pfnSCompCodec)&Storm::Source::SComp::AdpcmMonoDecompress
     },
     {
-        /* .dwMethodMask = */ 0x80,
-        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::AdpcmStereoDecompress
+        /* .id = */ 0x80,
+        /* .func = */ (pfnSCompCodec)&Storm::Source::SComp::AdpcmStereoDecompress
     },
     {
-        /* .dwMethodMask = */ 0x1,
-        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::HuffmanDecompress
+        /* .id = */ 0x1,
+        /* .func = */ (pfnSCompCodec)&Storm::Source::SComp::HuffmanDecompress
     },
     {
-        /* .dwMethodMask = */ 0x2,
-        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::Bzip2Decompress
+        /* .id = */ 0x2,
+        /* .func = */ (pfnSCompCodec)&Storm::Source::SComp::Bzip2Decompress
     },
     {
-        /* .dwMethodMask = */ 0x8,
-        /* .pfnCodec = */ &Storm::Source::SComp::PkwareDecompress
+        /* .id = */ 0x8,
+        /* .func = */ &Storm::Source::SComp::PkwareDecompress
     }
-}; D2_STATIC_GUARD(paSCompDecompressCodecTable, "paSCompDecompressCodecTable");
-static void * gpScompTempBuffer = 0; D2_STATIC_GUARD(gpScompTempBuffer, "gpScompTempBuffer");
-static uint32_t gnScompTempBufferOwnerThreadId = 0; D2_STATIC_GUARD(gnScompTempBufferOwnerThreadId, "gnScompTempBufferOwnerThreadId");
+}; D2_STATIC_GUARD(s_decompressalgorithm, "s_decompressalgorithm");
+static void * s_DecompressBuffer = 0; D2_STATIC_GUARD(s_DecompressBuffer, "s_DecompressBuffer");
+static uint32_t s_DecompressBufferTID = 0; D2_STATIC_GUARD(s_DecompressBufferTID, "s_DecompressBufferTID");
 static _RTL_CRITICAL_SECTION gSCompBufferCritSect = {}; D2_STATIC_GUARD(gSCompBufferCritSect, "gSCompBufferCritSect");
 
 namespace Storm::Source::SComp {
@@ -371,7 +371,7 @@ static uint32_t __stdcall ADPCMEncode(uint32_t nMaxOutSize, short * pInSamples, 
       aSample[nChannel] = *pInSamples++;
       const uint32_t nDelta = abs(aSample[nChannel] - aPredicted[nChannel]);
       const int nSignBit = aSample[nChannel] >= aPredicted[nChannel] ? 0 : 0x40;
-      uint32_t nStepSize = gdwADPCMCoefficient[aStepIndex[nChannel]];
+      uint32_t nStepSize = s_ima_steptable[aStepIndex[nChannel]];
       if (nDelta < (nStepSize >> nBitsPerSample)) {
         if (aStepIndex[nChannel]) {
           aStepIndex[nChannel]--;
@@ -385,7 +385,7 @@ static uint32_t __stdcall ADPCMEncode(uint32_t nMaxOutSize, short * pInSamples, 
         if (aStepIndex[nChannel] > 0x58) {
           aStepIndex[nChannel] = 0x58;
         }
-        nStepSize = gdwADPCMCoefficient[aStepIndex[nChannel]];
+        nStepSize = s_ima_steptable[aStepIndex[nChannel]];
         *pOut++ = 0x81;
         nGrowLeft--;
       }
@@ -504,7 +504,7 @@ static uint32_t __stdcall ADPCMDecode(short * pOut, uint32_t nOutSize, uint8_t *
           nChannel = (nChannel == 0);
         }
       } else {
-        const uint32_t nStepSize = gdwADPCMCoefficient[aStepIndex[nChannel]];
+        const uint32_t nStepSize = s_ima_steptable[aStepIndex[nChannel]];
         uint32_t nDelta = nStepSize >> D2_SHIFT_COUNT(pInBase[1]);
         if (byCode & 1) {
           nDelta += nStepSize;
@@ -778,25 +778,25 @@ static uint32_t * AllocDecompressBuffer(uint32_t nSize, int32_t * pbShared) {
     uint32_t* pBuf;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSCompBufferCritSect);
     DWORD nThreadId = GetCurrentThreadId();
-    if (!gpScompTempBuffer) {
+    if (!s_DecompressBuffer) {
       gnScompTempBufferCapacity = nSize;
-      gpScompTempBuffer = SMem::SMemAlloc(nSize, ".\\SOURCE\\SCOMP.CPP", 0x620, 0);
-      gnScompTempBufferOwnerThreadId = 0;
-    } else if (gnScompTempBufferOwnerThreadId) {
+      s_DecompressBuffer = SMem::SMemAlloc(nSize, ".\\SOURCE\\SCOMP.CPP", 0x620, 0);
+      s_DecompressBufferTID = 0;
+    } else if (s_DecompressBufferTID) {
       pBuf = (uint32_t*)SMem::SMemAlloc(nSize, ".\\SOURCE\\SCOMP.CPP", 0x626, 0);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ *pbShared = 0;
       LeaveCriticalSection(&gSCompBufferCritSect);
       return pBuf;
     }
     if (gnScompTempBufferCapacity < nSize) {
-      SMem::SMemFree(gpScompTempBuffer, ".\\SOURCE\\SCOMP.CPP", 0x62f, 0);
+      SMem::SMemFree(s_DecompressBuffer, ".\\SOURCE\\SCOMP.CPP", 0x62f, 0);
       gnScompTempBufferCapacity = nSize;
-      gpScompTempBuffer = SMem::SMemAlloc(nSize, ".\\SOURCE\\SCOMP.CPP", 0x631, 0);
+      s_DecompressBuffer = SMem::SMemAlloc(nSize, ".\\SOURCE\\SCOMP.CPP", 0x631, 0);
     }
 
-    void* pSharedBuffer = gpScompTempBuffer;
+    void* pSharedBuffer = s_DecompressBuffer;
     *pbShared = 1;
-    gnScompTempBufferOwnerThreadId = nThreadId;
+    s_DecompressBufferTID = nThreadId;
     LeaveCriticalSection(&gSCompBufferCritSect);
     return (uint32_t*)pSharedBuffer;
 }
@@ -810,7 +810,7 @@ static void __stdcall ReleaseTempBuffer(int32_t bShared, void * pBuf) {
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSCompBufferCritSect);
     if (bShared) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gnScompTempBufferOwnerThreadId = 0;
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ s_DecompressBufferTID = 0;
       LeaveCriticalSection(&gSCompBufferCritSect);
       return;
     }
@@ -826,31 +826,31 @@ static inline BOOL RangesOverlap(uint8_t* pA, uint8_t* pB, uint32_t nSize) {
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SCompCompress". SComp exports exactly two symbols, SCompCompress and SCompDecompress.
 // @wasnamed SCOMP_Compress
-// @basis behaviour-confirmed. (dst, pdstlen, src, srclen, methodmask, level, userdata). Counts the set bits of the method mask, rejects any bit outside the supported set (mask & 0xffffff34), walks the codec dispatch table paSCompCompressCodecTable forward applying each selected codec, ping-pongs between the destination and a scratch buffer from AllocDecompressBuffer, drops any codec that failed to shrink the data, and writes the surviving method mask as the FIRST OUTPUT BYTE - the byte SCompDecompress reads back.
+// @basis behaviour-confirmed. (dst, pdstlen, src, srclen, methodmask, level, userdata). Counts the set bits of the method mask, rejects any bit outside the supported set (mask & 0xffffff34), walks the codec dispatch table s_compressalgorithm forward applying each selected codec, ping-pongs between the destination and a scratch buffer from AllocDecompressBuffer, drops any codec that failed to shrink the data, and writes the surviving method mask as the FIRST OUTPUT BYTE - the byte SCompDecompress reads back.
 // @seealso SCompDecompress 0041e720
 BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSrc, uint32_t nSrcLen, uint32_t nMethodMask, uint32_t nLevel, uint32_t dwUserData) {
-    static const COMPRESSALGORITHM paSCompCompressCodecTable[5] = {
+    static const COMPRESSALGORITHM s_compressalgorithm[5] = {
     {
-        /* .dwMethodMask = */ 0x40,
-        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::AdpcmMonoCompress
+        /* .id = */ 0x40,
+        /* .func = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::AdpcmMonoCompress
     },
     {
-        /* .dwMethodMask = */ 0x80,
-        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::AdpcmStereoCompress
+        /* .id = */ 0x80,
+        /* .func = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::AdpcmStereoCompress
     },
     {
-        /* .dwMethodMask = */ 0x1,
-        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::HuffmanCompress
+        /* .id = */ 0x1,
+        /* .func = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::HuffmanCompress
     },
     {
-        /* .dwMethodMask = */ 0x2,
-        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::ZlibCompressWithLevel
+        /* .id = */ 0x2,
+        /* .func = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::ZlibCompressWithLevel
     },
     {
-        /* .dwMethodMask = */ 0x8,
-        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::PkwareCompress
+        /* .id = */ 0x8,
+        /* .func = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::PkwareCompress
     }
-}; D2_STATIC_GUARD(paSCompCompressCodecTable, "Storm::Source::SComp::SCompCompress::paSCompCompressCodecTable");
+}; D2_STATIC_GUARD(s_compressalgorithm, "Storm::Source::SComp::SCompCompress::s_compressalgorithm");
 
     D2_CHECKS_BEGIN;
     D2_CHECK(pDst);
@@ -865,11 +865,11 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
 
     uint32_t nPasses = 0;
     uint32_t dwUnsupported = nMethodMask;
-    for (int i = 0; i < (int)_countof(paSCompCompressCodecTable); i++) {
-      if (nMethodMask & paSCompCompressCodecTable[i].id) {
+    for (int i = 0; i < (int)_countof(s_compressalgorithm); i++) {
+      if (nMethodMask & s_compressalgorithm[i].id) {
         nPasses++;
       }
-      dwUnsupported &= ~paSCompCompressCodecTable[i].id;
+      dwUnsupported &= ~s_compressalgorithm[i].id;
     }
     if (dwUnsupported) {
       return 0;
@@ -884,21 +884,21 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
     // Passes alternate between the work buffer and the destination after its method byte.
     uint8_t* pIn = (uint8_t*)pSrc;
     uint32_t nInSize = nSrcLen;
-    for (int i = 0; i < (int)_countof(paSCompCompressCodecTable); i++) {
-      if (paSCompCompressCodecTable[i].id & nMethodMask) {
+    for (int i = 0; i < (int)_countof(s_compressalgorithm); i++) {
+      if (s_compressalgorithm[i].id & nMethodMask) {
         nPasses--;
         uint8_t* pOut = (nPasses & 1) ? pWorkBuf : pDst + 1;
         if (RangesOverlap(pOut, pIn, nInSize)) {
           pOut = RangesOverlap(pOut, pWorkBuf, nInSize) ? pDst + 1 : pWorkBuf;
         }
         uint32_t nOutSize = nInSize - 1;
-        paSCompCompressCodecTable[i].func((short*)pOut, &nOutSize, (short*)pIn, nInSize, &nLevel, dwUserData);
+        s_compressalgorithm[i].func((short*)pOut, &nOutSize, (short*)pIn, nInSize, &nLevel, dwUserData);
         // A pass that does not shrink the data is dropped from the method byte.
         if (nOutSize + 1 < nInSize) {
           pIn = pOut;
           nInSize = nOutSize;
         } else {
-          nMethodMask &= ~paSCompCompressCodecTable[i].id;
+          nMethodMask &= ~s_compressalgorithm[i].id;
         }
       }
     }
@@ -953,11 +953,11 @@ BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t *
     uint32_t nOperations = 0;
     uint32_t dwUnknown = dwMethods;
     int i;
-    for (i = _countof(paSCompDecompressCodecTable) - 1; i >= 0; --i) {
-      if (dwMethods & paSCompDecompressCodecTable[i].dwMethodMask) {
+    for (i = _countof(s_decompressalgorithm) - 1; i >= 0; --i) {
+      if (dwMethods & s_decompressalgorithm[i].id) {
         ++nOperations;
       }
-      dwUnknown &= ~paSCompDecompressCodecTable[i].dwMethodMask;
+      dwUnknown &= ~s_decompressalgorithm[i].id;
     }
     if (dwUnknown) {
       return 0;
@@ -972,8 +972,8 @@ BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t *
     // Apply each method, last table entry first, alternating between the destination and the work buffer.
     uint8_t* pCurrent = (uint8_t*)pSrc;
     uint32_t nCurrentSize = nSrcSizeIn;
-    for (i = _countof(paSCompDecompressCodecTable) - 1; i >= 0; --i) {
-      if (dwMethods & paSCompDecompressCodecTable[i].dwMethodMask) {
+    for (i = _countof(s_decompressalgorithm) - 1; i >= 0; --i) {
+      if (dwMethods & s_decompressalgorithm[i].id) {
         --nOperations;
         uint8_t* pTarget = (nOperations & 1) ? (uint8_t*)pWorkBuf : (uint8_t*)pDst;
         if (RangesOverlap(pTarget, pCurrent, nCurrentSize)) {
@@ -981,7 +981,7 @@ BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t *
         }
 
         uint32_t nTargetSize = nDestSize;
-        paSCompDecompressCodecTable[i].pfnCodec(pTarget, &nTargetSize, pCurrent, nCurrentSize, pvUserData);
+        s_decompressalgorithm[i].func(pTarget, &nTargetSize, pCurrent, nCurrentSize, pvUserData);
         pCurrent = pTarget;
         nCurrentSize = nTargetSize;
       }
@@ -997,9 +997,9 @@ BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t *
 
 // @sourcefile .\SOURCE\SCOMP.CPP
 BOOL __stdcall FreeTempBuffer() {
-    if (gpScompTempBuffer) {
-      SMem::SMemFree(gpScompTempBuffer, ".\\SOURCE\\SCOMP.CPP", 0x733, 0);
-      gpScompTempBuffer = 0;
+    if (s_DecompressBuffer) {
+      SMem::SMemFree(s_DecompressBuffer, ".\\SOURCE\\SCOMP.CPP", 0x733, 0);
+      s_DecompressBuffer = 0;
     }
 
     return 1;

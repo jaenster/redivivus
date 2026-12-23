@@ -74,7 +74,7 @@ static uint32_t s_nAsyncBudget;
 // 1.14d mac: 003f06cc
 static uint32_t s_nIoErrorMode;
 // 1.14d mac: 003f06d0
-uint16_t gnSFileSearchLocale;
+uint16_t s_languageId;
 // 1.14d mac: 003f06d2
 static uint8_t s_nSearchPlatform;
 // 1.14d mac: 003f06d4
@@ -590,7 +590,7 @@ static BLOCKENTRY* GetFileBlockEntry(ARCHIVEREC* pArchive, const char* szFileNam
         pArchive = s_tArchiveList.Head();
         if (pArchive != NULL && s_pCryptTable != NULL) {
             while (pArchive != NULL) {
-                nHashIndex = SFILE_GetHashTableIndex(gnSFileSearchLocale, szFileName, pArchive, gnSFileSearchLocale, s_nSearchPlatform);
+                nHashIndex = SFILE_GetHashTableIndex(s_languageId, szFileName, pArchive, s_languageId, s_nSearchPlatform);
                 if (nHashIndex != -1) {
                     goto found;
                 }
@@ -598,7 +598,7 @@ static BLOCKENTRY* GetFileBlockEntry(ARCHIVEREC* pArchive, const char* szFileNam
             }
         }
     } else {
-        nHashIndex = SFILE_GetHashTableIndex(gnSFileSearchLocale, szFileName, pArchive, gnSFileSearchLocale, s_nSearchPlatform);
+        nHashIndex = SFILE_GetHashTableIndex(s_languageId, szFileName, pArchive, s_languageId, s_nSearchPlatform);
         if (nHashIndex != -1) {
         found:
             int nBlockIndex = pArchive->hashtable[nHashIndex].block;

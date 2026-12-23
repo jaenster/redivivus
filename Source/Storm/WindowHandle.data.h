@@ -16,4 +16,4 @@
 // Forward declarations
 struct StormLinkedListStrc;
 
-extern StormLinkedListStrc gpWndTrackingListHead;
+extern StormLinkedListStrc s_wndlist;

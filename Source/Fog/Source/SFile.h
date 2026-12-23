@@ -49,14 +49,14 @@ struct _WIN32_FIND_DATAA {
 
 #endif // _WIN32
 
-#ifndef D2_DEFINED_D2SFileSignatureKeyStrc
-#define D2_DEFINED_D2SFileSignatureKeyStrc
-struct D2SFileSignatureKeyStrc {
-    /* 0x00 */ char * szKeyResourceName; // resource name of the public key blob passed to FindResourceA ("BLIZZARDKEY")
-    /* 0x04 */ uint32_t dwAuthResult; // value written to *pdwAuthResult when the signature verifies with this key (5)
+#ifndef D2_DEFINED_AUTHCOMPANYINFO
+#define D2_DEFINED_AUTHCOMPANYINFO
+struct AUTHCOMPANYINFO {
+    /* 0x00 */ char * keyname; // resource name of the public key blob passed to FindResourceA ("BLIZZARDKEY")
+    /* 0x04 */ uint32_t authresult; // value written to *pdwAuthResult when the signature verifies with this key (5)
 };
 
-#endif // D2_DEFINED_D2SFileSignatureKeyStrc
+#endif // D2_DEFINED_AUTHCOMPANYINFO
 #ifndef D2_DEFINED_D2SystemInfoStrc
 #define D2_DEFINED_D2SystemInfoStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SystemInfoStrc {

@@ -100,7 +100,7 @@ int STransDestroy(void) {
 static const uint32_t gdwUTF8FirstByteMark[7] = { 0, 0, 0xC0, 0xE0, 0xF0, 0xF8, 0xFC };
 // How many continuation bytes follow a lead byte; continuation bytes count 0.
 // 1.14d mac: 00321a80
-static const uint8_t gaUTF8ByteCountTable[256] = {
+static const uint8_t bytesFromUTF8[256] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -119,10 +119,10 @@ static const uint8_t gaUTF8ByteCountTable[256] = {
     3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5,
 };
 // 1.14d mac: 00321b80
-static const int gdwUTF8ConversionTab[6] = { 0x0, 0x3080, 0xe2080, 0x3c82080, -0x5f7df80, -0x7df7df80 };
+static const int offsetsFromUTF8[6] = { 0x0, 0x3080, 0xe2080, 0x3c82080, -0x5f7df80, -0x7df7df80 };
 // Windows-1252 as Unicode: the Latin-1 table of the Storm code pages.
 // 1.14d mac: 00321b98
-uint16_t gszUnicodeLatin1_1[256] = {
+uint16_t CP1252[256] = {
     0x0000, 0x0001, 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007,
     0x0008, 0x0009, 0x000a, 0x000b, 0x000c, 0x000d, 0x000e, 0x000f,
     0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017,
@@ -316,7 +316,7 @@ int Storm::Source::SSTR::Utf8ToUTF16(uint16_t* pszUTF16Out, int nOutMaxCodeUnits
     uint16_t* pOutCur = pszUTF16Out;
     int nResult;
     while (pInCur < pInEnd) {
-        uint32_t uByteCount = gaUTF8ByteCountTable[*pInCur];
+        uint32_t uByteCount = bytesFromUTF8[*pInCur];
         if (pInCur + uByteCount >= pInEnd) {
             nResult = -1 - uByteCount;
             goto report_counts;
@@ -338,7 +338,7 @@ int Storm::Source::SSTR::Utf8ToUTF16(uint16_t* pszUTF16Out, int nOutMaxCodeUnits
         case 0:
             nAccum += pInCur[nUsed++];
         }
-        uint32_t uCodepoint = nAccum - gdwUTF8ConversionTab[uByteCount];
+        uint32_t uCodepoint = nAccum - offsetsFromUTF8[uByteCount];
         if (pOutCur >= pszUTF16Out + nOutMaxCodeUnits) {
         output_full:
             nResult = 1;
@@ -407,7 +407,7 @@ static int TransTblSingleByteToUnicode(const uint16_t* pXlatTbl, uint16_t* pDest
 
 // 1.14d mac: 0001ddd4
 int Storm::Source::SSTR::TransTblLatin1ToUnicode(uint16_t* pDest, uint8_t* pbSrc, int nCount) {
-    return TransTblSingleByteToUnicode(gszUnicodeLatin1_1, pDest, pbSrc, nCount);
+    return TransTblSingleByteToUnicode(CP1252, pDest, pbSrc, nCount);
 }
 
 #endif  // D2_OS_MAC

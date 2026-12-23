@@ -43,8 +43,8 @@
         "GetInstance"
       ],
       "usedTypes": [
-        "D2SErrMessageSourceStrc",
-        "D2SErrMessageSourceStrc *",
+        "MSGSRC",
+        "MSGSRC *",
         "uint16_t"
       ],
       "dh": "d8bfd66b",
@@ -209,7 +209,7 @@
         "InternalLeaveCriticalSection"
       ],
       "usedTypes": [
-        "D2SErrMessageSourceStrc",
+        "MSGSRC",
         "uint16_t"
       ],
       "dh": "e9eb5269",

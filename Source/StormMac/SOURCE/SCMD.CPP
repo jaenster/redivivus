@@ -43,7 +43,7 @@ BOOL ReadFile(HANDLE hFile, void* pBuffer, DWORD nBytes, DWORD* pnRead, OVERLAPP
 // 1.14d mac: 003cf6e8
 // The messages for the errors 0x85100065, 0x8510006d and 0x6e, in that order. The table is in
 // __const and GenerateError, its only reader, indexes it off the PIC base: a file-local constant.
-static const char* const gaSCMD_FallbackMessages[3] = {
+static const char* const s_errorstr[3] = {
     "Invalid argument: %s",
     "The syntax of the command is incorrect.",
     "Unable to open response file: %s",
@@ -335,7 +335,7 @@ static void GenerateError(CMDERRORCALLBACK pfnError, DWORD dwError, const char* 
     char szMessage[256];
     char szFormat[256];
     szFormat[0] = '\0';
-    SStrCopy(szFormat, gaSCMD_FallbackMessages[nMessage], 0x100);
+    SStrCopy(szFormat, s_errorstr[nMessage], 0x100);
     if (strstr(szFormat, "%s") == NULL) {
         SStrCopy(szMessage, szFormat, 0x100);
     } else {

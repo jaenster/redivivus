@@ -586,13 +586,13 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SaveFileHeaderStrc {
 }; D2_PACKED_END
 static_assert(sizeof(D2SaveFileHeaderStrc) == 0x14F, "the .d2s header is 0x14F bytes on every ABI");
 #endif // D2_DEFINED_D2SaveFileHeaderStrc
-#ifndef D2_DEFINED_D2SFileSignatureKeyStrc
-#define D2_DEFINED_D2SFileSignatureKeyStrc
-struct D2SFileSignatureKeyStrc {
-    /* 0x00 */ char * szKeyResourceName; // resource name of the public key blob passed to FindResourceA ("BLIZZARDKEY")
-    /* 0x04 */ uint32_t dwAuthResult; // value written to *pdwAuthResult when the signature verifies with this key (5)
+#ifndef D2_DEFINED_AUTHCOMPANYINFO
+#define D2_DEFINED_AUTHCOMPANYINFO
+struct AUTHCOMPANYINFO {
+    /* 0x00 */ char * keyname; // resource name of the public key blob passed to FindResourceA ("BLIZZARDKEY")
+    /* 0x04 */ uint32_t authresult; // value written to *pdwAuthResult when the signature verifies with this key (5)
 };
-#endif // D2_DEFINED_D2SFileSignatureKeyStrc
+#endif // D2_DEFINED_AUTHCOMPANYINFO
 #ifndef D2_DEFINED_D2SSCompDeflateBlockEntryStrc
 #define D2_DEFINED_D2SSCompDeflateBlockEntryStrc
 struct D2SSCompDeflateBlockEntryStrc {

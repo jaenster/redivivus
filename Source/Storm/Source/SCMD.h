@@ -124,7 +124,7 @@ struct StormLinkStrc * __fastcall Constructor2(struct StormLinkStrc * pLink);
 CMDDEF * __thiscall SCmdFreeNode(CMDDEF * pThis, uint8_t bFreeMemory);
 // @blizzard SCmdCheckId (SCMD.CPP)
 uint32_t __stdcall SCmdCheckId(int nCmdId);
-// Tears the SCmd module down: frees the allocated string value at +0x3c of every string-typed command node in both lists, frees every node in both lists, and clears gbScmdHasPriorityCommand. No arguments.
+// Tears the SCmd module down: frees the allocated string value at +0x3c of every string-typed command node in both lists, frees every node in both lists, and clears s_addedoptional. No arguments.
 // @oracle SCmdDestroy
 // @oracle-source PEF traceback-table function name .SCmdDestroy @10008d10 in Mac PPC 1.10b Storm. Internal (not in the 337-name export table), but a first-party compiler-emitted symbol.
 // @rename-basis Behaviour. The only zero-argument SCmd function, and the only one that tears the whole module down rather than acting on one command. The PPC SCmd module contains exactly one such function and it is named .SCmdDestroy.
@@ -160,9 +160,9 @@ BOOL __stdcall SCmdGetBool(int nCmdId);
 void __stdcall SCmdProcessCommandLine(pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback);
 void StaticInitGStormCmdListBackslash();
 void StaticInitGStormCmdListSlash();
-// Runs at exit: removes every element from the Storm command-argument list gStormCmdListHeadBackslash, then unlinks the list head itself.
+// Runs at exit: removes every element from the Storm command-argument list s_arglist, then unlinks the list head itself.
 void StaticFiniGStormCmdListBackslash();
-// Runs at exit: removes every element from the Storm command-argument list gStormCmdListHeadSlash, then unlinks the list head itself.
+// Runs at exit: removes every element from the Storm command-argument list s_flaglist, then unlinks the list head itself.
 void StaticFiniGStormCmdListSlash();
 #endif // D2_MODULE_Storm
 // 9 internal functions (defined in .cpp)

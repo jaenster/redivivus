@@ -325,7 +325,7 @@ DWORD __stdcall SFileGetFileSize(struct FILEREC * pMPQFile, LPDWORD pdwFileSizeH
 // @oracle PPC Mac Storm 1.10b export table: SFileSetAsyncBudget
 // @oracle-basis CONTRADICTION with the old name. The global is read at exactly one site, at the top of
 // SFILE_AsyncIOWorkerThread's loop:
-//     delay = 0; if (g != 0) delay = (gnSFileDataChunkSize * 1000) / g;
+//     delay = 0; if (g != 0) delay = (s_dataChunkSize * 1000) / g;
 // and the worker then refuses to start the next read until (now - lastReadTick) >= delay. That is
 // milliseconds-per-chunk = chunk_bytes * 1000 / bytes_per_second, so the value is a bytes-per-second
 // rate budget. It is a divisor in a byte-rate computation; nothing anywhere near it sets a thread
@@ -344,7 +344,7 @@ int32_t __stdcall SFileSetBasePath(char * szText);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetDataChunkSize"
 // @wasnamed SFILE_GetMaxFileHandles
-// @basis behaviour-confirmed, and a hard contradiction of the old name in BOTH halves. It is a setter, not a getter - it writes its argument into the global. And the value is a chunk size, not a handle count: the argument is rejected unless it is a power of two ((n-1) & n == 0), and downstream the global is used as the read granularity in SFILE_ReadFile (nChunkCount = <global>) and as a byte-rate numerator in SFILE_AsyncIOWorkerThread (<global> * 1000 / gnSFileAsyncIOPriority). A maximum-file-handle count would need neither a power-of-two constraint nor a role in the read loop. NOTE: the global itself is still named gnSFileMaxFileHandles and inherits the same error; it should read gnSFileDataChunkSize.
+// @basis behaviour-confirmed, and a hard contradiction of the old name in BOTH halves. It is a setter, not a getter - it writes its argument into the global. And the value is a chunk size, not a handle count: the argument is rejected unless it is a power of two ((n-1) & n == 0), and downstream the global is used as the read granularity in SFILE_ReadFile (nChunkCount = <global>) and as a byte-rate numerator in SFILE_AsyncIOWorkerThread (<global> * 1000 / gnSFileAsyncIOPriority). A maximum-file-handle count would need neither a power-of-two constraint nor a role in the read loop. NOTE: the global itself is still named gnSFileMaxFileHandles and inherits the same error; it should read s_dataChunkSize.
 void __stdcall SFileSetDataChunkSize(uint32_t nChunkSize);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetFilePointer". There is no "SFileSeekFile" on the 337-name list.
 // @wasnamed SFILE_SeekFile
@@ -457,7 +457,7 @@ uint32_t __stdcall AuthenticateArchiveEx(struct ARCHIVEREC * pArchive, uint32_t 
 uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileRegisterLoadNotifyProc"
 // @wasnamed SFILE_SetFileOpenCallback
-// @basis behaviour-confirmed. Stores a (procedure, user-parameter) pair into fpSFileOpenCallback / gpSFileOpenCallbackParam. That pair is invoked from exactly one site, at the tail of SFILE_OpenFileEx and only when the open succeeded - i.e. it is a notification fired after a file is loaded. SFileRegisterLoadNotifyProc is the only registration entry point in the SFile API and the only one taking a proc plus an opaque parameter.
+// @basis behaviour-confirmed. Stores a (procedure, user-parameter) pair into s_loadNotifyProc / s_loadNotifyData. That pair is invoked from exactly one site, at the tail of SFILE_OpenFileEx and only when the open succeeded - i.e. it is a notification fired after a file is loaded. SFileRegisterLoadNotifyProc is the only registration entry point in the SFile API and the only one taking a proc plus an opaque parameter.
 void __stdcall SFileRegisterLoadNotifyProc(pfnSFileOpenCallback pfnCallback, void * pUserParam);
 // Sets archive priority by modifying the refcount at offset 0x258. Validates archive handle, then increments refcount if bDecrement==0, decrements if bDecrement!=0. Thread-safe via gSFileCritSect. Returns 1 on success, 0 on invalid handle.
 int __stdcall SetArchivePriority(struct ARCHIVEREC * pArchive, int32_t bDecrement);
@@ -511,7 +511,7 @@ int __stdcall GetFileTimestamp(struct FILEREC * pArchive, LPFILETIME pFileTime);
 void __stdcall SFileSetLocale(uint16_t nLocale);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetPlatform"
 // @wasnamed SFILE_SetErrorCallback
-// @basis behaviour-confirmed and sibling-corroborated, contradicting the old name. The body sets one global scalar and registers nothing - there is no function pointer and no error path in it, so it cannot be a callback setter. The global it writes (gnSFileSearchHashOffset) is consumed in exactly one place, GetFileBlockEntry, as the argument immediately after gnSFileSearchLocale. gnSFileSearchLocale is written by SFileSetLocale at 004166d0, i.e. the adjacent function. The real API contains exactly one such pair, SFileSetLocale / SFileSetPlatform, and locale + platform are the two MPQ hash-table search selectors.
+// @basis behaviour-confirmed and sibling-corroborated, contradicting the old name. The body sets one global scalar and registers nothing - there is no function pointer and no error path in it, so it cannot be a callback setter. The global it writes (s_platformId) is consumed in exactly one place, GetFileBlockEntry, as the argument immediately after s_languageId. s_languageId is written by SFileSetLocale at 004166d0, i.e. the adjacent function. The real API contains exactly one such pair, SFileSetLocale / SFileSetPlatform, and locale + platform are the two MPQ hash-table search selectors.
 void __stdcall SFileSetPlatform(uint8_t byPlatform);
 uintptr_t __thiscall CompareFileTime1(struct StormLinkStrc * pLink, intptr_t pLeft);
 intptr_t __fastcall TSLinkNext(struct StormLinkStrc * pLink);
@@ -652,7 +652,7 @@ struct REQUEST * __thiscall DeleteAsyncRequestGetNext(struct StormLinkedListStrc
 // Name from the PowerPC 1.13c Storm traceback table (static CancelRequest @10020440).
 int __stdcall CancelRequest(void * hFileHandle, struct FILEREC * pMPQFile);
 void __stdcall CheckRequests(struct ARCHIVEREC * nFileHandle, uint32_t nCurrentFilePos, struct REQUEST * * ppReadyRequest, struct REQUEST * * ppTimeoutRequest, int32_t * ppMinTimeout);
-// Async I/O worker thread (lpStartAddress for CreateThread). Main loop: process cancelled requests, select next request (priority vs normal queue), read file via SFILE_ReadFileBytes/SyncReadFile, invoke completion callbacks, signal hCompletionEvent, and free request when done. Throttles based on gnSFileDataChunkSize/gnSFileAsyncBudgetBytesPerSec. Exits when gbAsyncIOWorkerShutdown shutdown flag is set. Updates gpCurrentAsyncIORequest during execution.
+// Async I/O worker thread (lpStartAddress for CreateThread). Main loop: process cancelled requests, select next request (priority vs normal queue), read file via SFILE_ReadFileBytes/SyncReadFile, invoke completion callbacks, signal hCompletionEvent, and free request when done. Throttles based on s_dataChunkSize/s_asyncBudget. Exits when gbAsyncIOWorkerShutdown shutdown flag is set. Updates gpCurrentAsyncIORequest during execution.
 // @blizzard CdThreadProc (SFILE.CPP)
 DWORD __stdcall CdThreadProc(void * lpThreadParam);
 // @blizzard CreateCdThread (SFILE.CPP)

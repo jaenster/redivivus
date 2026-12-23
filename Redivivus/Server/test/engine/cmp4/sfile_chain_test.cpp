@@ -134,7 +134,7 @@ TEST_CASE("storm: SFile searches the open archives by priority and skips held on
 }
 
 TEST_CASE("storm: SFile picks a hash entry by locale and platform, neutral as the fallback") {
-    const uint16_t nSavedLocale = gnSFileSearchLocale;
+    const uint16_t nSavedLocale = s_languageId;
     std::vector<Entry> v;
     Entry eNeutral = Make("cmp4\\loc.txt", Text("neutral"));
     Entry eGerman = Make("cmp4\\loc.txt", Text("deutsch"));
@@ -164,7 +164,7 @@ TEST_CASE("storm: SFile picks a hash entry by locale and platform, neutral as th
 
     // An exact locale match wins; another locale falls back to the neutral entry.
     F::SFileSetLocale(0x407);
-    CHECK(gnSFileSearchLocale == 0x407);
+    CHECK(s_languageId == 0x407);
     CHECK(ReadAll(a.p, "cmp4\\loc.txt") == Text("deutsch"));
     CHECK(ReadAll(a.p, "cmp4\\de.txt") == Text("nur deutsch"));
     F::SFileSetLocale(0x40c);

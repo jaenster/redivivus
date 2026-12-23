@@ -27,17 +27,17 @@ typedef BOOL (__stdcall *pfnSErrDisplayCallback)(uint32_t dwErrorCode, char * sz
 #endif
 
 // Data types
-#ifndef D2_DEFINED_D2SErrMessageSourceStrc
-#define D2_DEFINED_D2SErrMessageSourceStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2SErrMessageSourceStrc {
-    /* 0x00 */ uint16_t wModuleId;
+#ifndef D2_DEFINED_MSGSRC
+#define D2_DEFINED_MSGSRC
+D2_PACKED_BEGIN struct __attribute__((packed)) MSGSRC {
+    /* 0x00 */ uint16_t facility;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ HMODULE hModule;
-    /* 0x08 */ struct D2SErrMessageSourceStrc * pNext;
+    /* 0x04 */ HMODULE module;
+    /* 0x08 */ struct MSGSRC * next;
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2SErrMessageSourceStrc
+#endif // D2_DEFINED_MSGSRC
 #ifndef D2_DEFINED_HANDLER
 #define D2_DEFINED_HANDLER
 D2_PACKED_BEGIN struct __attribute__((packed)) HANDLER {
@@ -46,15 +46,15 @@ D2_PACKED_BEGIN struct __attribute__((packed)) HANDLER {
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_HANDLER
-#ifndef D2_DEFINED_SErrAppFatalContextStrc
-#define D2_DEFINED_SErrAppFatalContextStrc
-struct SErrAppFatalContextStrc {
-    /* 0x00 */ char * pszContext; // SErrPrepareAppFatal arg 1
-    /* 0x04 */ int32_t nTraceFlags; // SErrPrepareAppFatal arg 2
-    /* 0x08 */ DWORD dwThreadId; // GetCurrentThreadId of the preparer
+#ifndef D2_DEFINED_APPFATINFO
+#define D2_DEFINED_APPFATINFO
+struct APPFATINFO {
+    /* 0x00 */ char * filename; // SErrPrepareAppFatal arg 1
+    /* 0x04 */ int32_t linenumber; // SErrPrepareAppFatal arg 2
+    /* 0x08 */ DWORD threadId; // GetCurrentThreadId of the preparer
 };
 
-#endif // D2_DEFINED_SErrAppFatalContextStrc
+#endif // D2_DEFINED_APPFATINFO
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 struct StormSErrHandlerNode {
     /* 0x00 */ void * pPrevLink; // TSLink prev (Storm list: may hold ~&link)
@@ -72,7 +72,7 @@ namespace Storm::Source::SErr {
 // @module-note SErr.cpp is now mapped. 11 of the 19 Storm 1.10b SErr exports were bound to 1.14d functions in pass 6 and the whole module moved from Storm::Source::SSystem to Storm::Source::SErr (18 functions). This function is a 1.14d-only addition on top of the Storm 1.10b API.
 // @oracle-unplaced 8 of the 19 SErr exports have NO 1.14d counterpart identified. Do not re-derive these from scratch; this is where the remaining yield is. With their PPC code-vector address, size, arity and callee set:
 //   SErrSuppressErrors 10015510, 48 B, 1 arg, no callees - stores a bool read by SErrDisplayError. Refuted here; look for a WRITE-only global that SErrDisplayError branches on.
-//   SErrGetLastError 10015c20, 48 B, 0 args, no callees - reads Storm's dwLastErrorCode global, the one SErrSetLastError 0041c340 writes. Search writers/readers of that global.
+//   SErrGetLastError 10015c20, 48 B, 0 args, no callees - reads Storm's s_lasterror global, the one SErrSetLastError 0041c340 writes. Search writers/readers of that global.
 //   SErrIsDisplayingError 10015bf0, 48 B, 0 args, no callees.
 //   SErrCatchUnhandledExceptions 10015bb0, 64 B, no callees.
 //   SErrCheckDebugSymbolLibrary 10016b90, 64 B, 0 args, no callees.
@@ -82,19 +82,19 @@ namespace Storm::Source::SErr {
 // Five of the eight have no callees at all, so callee-set fingerprinting cannot place them; they will need global-usage analysis instead.
 // @oracle-absent The PPC SErr.cpp also contains a crash-log writer that 1.14d does NOT have: .WriteErrorLog @10016bd0 (2 args, CreateFile/CreateDirectory/GetLocalTime), .WriteMessageToLog @10016e30, .LogComputerInfoHeader, .LogMachineState. 1.14d's SErrDisplayError has no counterpart call - it ends in TerminateProcess where the PPC ends in WriteErrorLog then ExitProcess. Do not go looking for these in 1.14d.
 void __fastcall SErrSetBlizzardErrorFunction(pfnBlizzardError pfnFunc);
-// Heap-allocates a 12-byte node {wModuleId, hModule, pNext} and pushes it on gpErrorModuleList, the list SErrGetErrorStr 0041c430 searches to pick FormatMessage's lpSource. Returns 1.
+// Heap-allocates a 12-byte node {wModuleId, hModule, pNext} and pushes it on s_msgsrchead, the list SErrGetErrorStr 0041c430 searches to pick FormatMessage's lpSource. Returns 1.
 // @was SSYSTEM_RegisterErrorHandler (pass 6, 2026.08.28) - it registers a message source, not a handler; the real SErrRegisterHandler is 0041c900.
 // @oracle Storm 1.10b PPC export SErrRegisterMessageSource, code vector 10015890 (TVector 100cbeac).
 // @oracle-basis Callee set {EnterCriticalSection, GetProcessHeap, HeapAlloc, LeaveCriticalSection} is the oracle's exactly. The oracle prologue at 10015890 saves r3 and r4 and nothing else, so the true arity is 2; Ghidra's third parameter dwUnused is unused in the body and is spurious.
 // @corroboration Its one caller is D2Client LoadLNG - D2 registering the loaded .LNG string table as an error message source. That is the API's documented purpose and it is a caller from outside Storm, as an export should have.
-// @oracle-note The rival SSYSTEM_RegisterErrorModule 0041c0f0 writes the same gpErrorModuleList but calls GetModuleHandleA and takes no critical section, so it is the internal self-registration helper, not the export. Left under its descriptive name.
+// @oracle-note The rival SSYSTEM_RegisterErrorModule 0041c0f0 writes the same s_msgsrchead but calls GetModuleHandleA and takes no critical section, so it is the internal self-registration helper, not the export. Left under its descriptive name.
 int __stdcall SErrRegisterMessageSource(uint16_t wModuleId, HMODULE dwModuleBase, uint32_t dwUnused);
-// Stores dwErrCode into Storm's own dwLastErrorCode global and then forwards it to the Win32 SetLastError.
+// Stores dwErrCode into Storm's own s_lasterror global and then forwards it to the Win32 SetLastError.
 // @was SetLastError (pass 6, 2026.08.28) - the old name shadowed the Win32 import of the same name that this function calls, which made the decompilation read as infinite recursion.
 // @oracle Storm 1.10b PPC export SErrSetLastError, code vector 10015680 (TVector 100cbec4).
 // @oracle-basis The PPC body is 80 B whose only callee is .SetLastError, alongside a store to a module global - the same two-step. 102 callers here, spread across every Storm module, which is the profile of the API every Storm entry point uses to report failure, and matches the oracle's use of SErrSetLastError inside SFile/SBig/SMem guard clauses.
 void __stdcall SErrSetLastError(DWORD dwErrCode);
-// Looks the message-source module for (dwMessageId >> 16) & 0xfff out of gpErrorModuleList, then calls FormatMessageA with that module as lpSource. Returns nonzero on success.
+// Looks the message-source module for (dwMessageId >> 16) & 0xfff out of s_msgsrchead, then calls FormatMessageA with that module as lpSource. Returns nonzero on success.
 // @was FORMAT_FormatErrorMessage (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrGetErrorStr, code vector 10015c50 (TVector 100cbe7c).
 // @oracle-basis Arity 3 = 3 (dwMessageId, szText, nBufferSize). It is the ONLY function in the module in either build that calls FormatMessage, and the PPC SErrGetErrorStr calls it too. Both are called from SErrDisplayError. Both guard a null/zero buffer by setting last error 0x57 (ERROR_INVALID_PARAMETER).
@@ -103,13 +103,13 @@ void __stdcall SErrSetLastError(DWORD dwErrCode);
 uint32_t __stdcall SErrGetErrorStr(DWORD dwMessageId, LPSTR szText, DWORD nBufferSize);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-// Walks gpErrorModuleList to its tail and appends a 12-byte node {wModuleId, GetModuleHandleA(NULL), NULL}. Self-registration of the running module as a message source.
+// Walks s_msgsrchead to its tail and appends a 12-byte node {wModuleId, GetModuleHandleA(NULL), NULL}. Self-registration of the running module as a message source.
 // @was SSYSTEM_RegisterErrorModule (pass 6, 2026.08.28) - operation verified from the body, only the module prefix was wrong.
 // @module Internal to SErr.cpp; only caller is SERR_RegisterDefaultModules 0041c140.
-// @oracle-negative It is NOT the export SErrRegisterMessageSource (that is 0041c2f0). Both write gpErrorModuleList, but the oracle's SErrRegisterMessageSource @10015890 takes the critical section and does not call GetModuleHandle, while this one calls GetModuleHandleA and takes no lock. It also appends at the tail where the export pushes at the head.
+// @oracle-negative It is NOT the export SErrRegisterMessageSource (that is 0041c2f0). Both write s_msgsrchead, but the oracle's SErrRegisterMessageSource @10015890 takes the critical section and does not call GetModuleHandle, while this one calls GetModuleHandleA and takes no lock. It also appends at the tail where the export pushes at the head.
 // @blizzard AddStormFacility (SERR.CPP)
 void __stdcall AddStormFacility(uint16_t wModuleId);
-// Registers Storm's built-in message-source modules via SERR_RegisterErrorModule. Run once, behind the gbFormatErrorModulesInitialized latch in SErrGetErrorStr 0041c430, which is its only caller.
+// Registers Storm's built-in message-source modules via SERR_RegisterErrorModule. Run once, behind the s_msgsrcinit latch in SErrGetErrorStr 0041c430, which is its only caller.
 // @was SSYSTEM_RegisterDefaultModules (pass 6, 2026.08.28) - operation verified, only the module prefix was wrong.
 // @module Internal to SErr.cpp. Not on the Storm 1.10b export table.
 // @blizzard AddStormMessages (SERR.CPP)

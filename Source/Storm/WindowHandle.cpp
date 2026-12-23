@@ -41,23 +41,23 @@ static char gszTypeNameWNDREC[16] = {
     '\x00',
     '\x00'
 }; D2_STATIC_GUARD(gszTypeNameWNDREC, "gszTypeNameWNDREC");
-StormLinkedListStrc gpWndTrackingListHead = {
+StormLinkedListStrc s_wndlist = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
-        /* .pPrevLink = */ (StormLinkStrc*)&gpWndTrackingListHead.head.pPrevLink,
+        /* .pPrevLink = */ (StormLinkStrc*)&s_wndlist.head.pPrevLink,
         /* .pNext = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gpWndTrackingListHead, "gpWndTrackingListHead");
+}; D2_GLOBAL_GUARD(s_wndlist, "s_wndlist");
 static HWND gpActiveWindow = 0; D2_STATIC_GUARD(gpActiveWindow, "gpActiveWindow");
 
 namespace Storm::WindowHandle {
 
 DWORD __stdcall SErrGetLastError() {
-    return dwLastErrorCode;
+    return s_lasterror;
 }
 
 uint32_t __stdcall SErrIsErrorDialogActive() {
-    return gbSSystemErrorDialogActive;
+    return s_displaying;
 }
 
 // @blizzard SMsgDoMessageLoop (SMSG.CPP)
@@ -387,7 +387,7 @@ void __stdcall AddWindow(HWND hWnd) {
       pEntry = pRecord;
     } else {
       pEntry = 0;
-      pRecord = (StormWndRecStrc*)&gpWndTrackingListHead.head;
+      pRecord = (StormWndRecStrc*)&s_wndlist.head;
     }
 
     StormLinkStrc* nNext = pRecord->link.pPrevLink;
@@ -400,10 +400,10 @@ void __stdcall AddWindow(HWND hWnd) {
       pRecord->link.pNext = 0;
     }
 
-    pRecord->link.pPrevLink = gpWndTrackingListHead.head.pPrevLink;
+    pRecord->link.pPrevLink = s_wndlist.head.pPrevLink;
     pRecord->link.pNext = pRecord->link.pPrevLink->pNext;
     pRecord->link.pPrevLink->pNext = (intptr_t)pEntry;
-    gpWndTrackingListHead.head.pPrevLink = &pRecord->link;
+    s_wndlist.head.pPrevLink = &pRecord->link;
     pEntry->hWnd = hWnd;
 }
 
@@ -433,7 +433,7 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
 // @blizzard FindWindow (SMSG.CPP)
 StormWndRecStrc * __fastcall FindWindow(HWND nHandle) {
     // ITERATELIST(WNDREC, s_wndlist, curr): the macro's second loop variable iterate_delete is never set here.
-    for (StormWndRecStrc *nRecord = (StormWndRecStrc*)STORMLIST_Head(&gpWndTrackingListHead), *iterate_delete = nullptr;
+    for (StormWndRecStrc *nRecord = (StormWndRecStrc*)STORMLIST_Head(&s_wndlist), *iterate_delete = nullptr;
          (intptr_t)nRecord > 0;
          iterate_delete ? (nRecord = nullptr, iterate_delete = nullptr, nRecord) : nRecord = (StormWndRecStrc*)nRecord->link.pNext) {
       if (nRecord->hWnd == nHandle) {
@@ -459,7 +459,7 @@ static void DeleteWindow(HWND hWnd) {
     Source::SEVT::SEvtUnregisterType(0x534d5348, (uintptr_t)hWnd);
     Source::SEVT::SEvtUnregisterType(0x534d534a, (uintptr_t)hWnd);
     Source::SEVT::SEvtUnregisterType(0x534d5349, (uintptr_t)hWnd);
-    WndRemoveAndFreeRecord(&gpWndTrackingListHead, pRecord);
+    WndRemoveAndFreeRecord(&s_wndlist, pRecord);
 }
 
 // @blizzard InternalRegister (SMSG.CPP)
@@ -487,7 +487,7 @@ static void __stdcall InternalUnregister(uint32_t nEventId, uint32_t dwKey, pfnS
 }
 
 int DeleteAllWindows() {
-    while (StormWndRecStrc* pRecord = (StormWndRecStrc*)STORMLIST_Head(&gpWndTrackingListHead)) {
+    while (StormWndRecStrc* pRecord = (StormWndRecStrc*)STORMLIST_Head(&s_wndlist)) {
       DeleteWindow(pRecord->hWnd);
     }
 
@@ -652,23 +652,23 @@ BigBuffer * __thiscall WndEntryArrayAllocOrReuse(BigStack * pThis, BigBuffer * p
 }
 
 void StaticInitGWndTrackingList() {
-    gpWndTrackingListHead.head.pNext = ~(uintptr_t)&gpWndTrackingListHead.head;
+    s_wndlist.head.pNext = ~(uintptr_t)&s_wndlist.head;
     atexit(StaticFiniGWndTrackingList);
 }
 
 // Runs at exit: removes every element from the tracked window list, then unlinks the list head itself.
 void StaticFiniGWndTrackingList() {
     StormLinkStrc** pNextLink;
-    ((TSList<WNDREC, TSGetLink<WNDREC>>*)&gpWndTrackingListHead)->UnlinkAll();
-    if (!gpWndTrackingListHead.head.pPrevLink) {
+    ((TSList<WNDREC, TSGetLink<WNDREC>>*)&s_wndlist)->UnlinkAll();
+    if (!s_wndlist.head.pPrevLink) {
       return;
     }
 
-    pNextLink = (StormLinkStrc**)D2_StormNextLink(&gpWndTrackingListHead.head, -1);
-    *pNextLink = gpWndTrackingListHead.head.pPrevLink;
-    gpWndTrackingListHead.head.pPrevLink->pNext = gpWndTrackingListHead.head.pNext;
-    gpWndTrackingListHead.head.pPrevLink = 0;
-    gpWndTrackingListHead.head.pNext = 0;
+    pNextLink = (StormLinkStrc**)D2_StormNextLink(&s_wndlist.head, -1);
+    *pNextLink = s_wndlist.head.pPrevLink;
+    s_wndlist.head.pPrevLink->pNext = s_wndlist.head.pNext;
+    s_wndlist.head.pPrevLink = 0;
+    s_wndlist.head.pNext = 0;
 }
 
 } // namespace Storm::WindowHandle

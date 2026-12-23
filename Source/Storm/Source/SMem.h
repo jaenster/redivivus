@@ -56,7 +56,7 @@ union D2FogHeapBlockLinkUnion {
 struct HEAP {
     /* 0x00 */ struct HEAP * next; // next heap in bucket chain
     /* 0x04 */ uint32_t handle; // heap name hash (SMemHashHeapName)
-    /* 0x08 */ int slot; // index into DebugMemoryCriticalSection / g_SMemHeapBuckets
+    /* 0x08 */ int slot; // index into s_critsect / s_heaphead
     /* 0x0C */ uint32_t addrsig; // lo16=upper16(this),hi16=0x6f6d — embedded in block headers
     /* 0x10 */ int active; // 1 = heap is current active arena
     /* 0x14 */ int allocatedblocks; // live allocation count
@@ -64,7 +64,7 @@ struct HEAP {
     /* 0x1C */ void * firstblock; // first block in the data region (region base)
     /* 0x20 */ void * termblock; // high-watermark / next-free pointer
     /* 0x24 */ int uncombinedfree; // fragmentation counter (dirty free pairs)
-    /* 0x28 */ uint32_t chunksize; // page size used for alignment (g_SMemPageSize)
+    /* 0x28 */ uint32_t chunksize; // page size used for alignment (s_pagesize)
     /* 0x2C */ uint32_t committedbytes; // committed bytes (VirtualAlloc MEM_COMMIT)
     /* 0x30 */ uint32_t reservedbytes; // reserved bytes (VirtualAlloc MEM_RESERVE)
     /* 0x34 */ int externalbytes; // total bytes in large (VirtualAlloc) allocations

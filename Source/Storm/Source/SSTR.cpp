@@ -11,8 +11,8 @@
 
 
 static uint64_t cSStrAtoDecimalPoint = 0x41f0000000000000; D2_STATIC_GUARD(cSStrAtoDecimalPoint, "cSStrAtoDecimalPoint");
-static int gdwUTF8ConversionTab[6] = { 0x0, 0x3080, 0xe2080, 0x3c82080, -0x5f7df80, -0x7df7df80 }; D2_STATIC_GUARD(gdwUTF8ConversionTab, "gdwUTF8ConversionTab");
-static uint8_t gaUTF8ByteCountTable[256] = {
+static int offsetsFromUTF8[6] = { 0x0, 0x3080, 0xe2080, 0x3c82080, -0x5f7df80, -0x7df7df80 }; D2_STATIC_GUARD(offsetsFromUTF8, "offsetsFromUTF8");
+static uint8_t bytesFromUTF8[256] = {
     0x0,
     0x0,
     0x0,
@@ -269,9 +269,9 @@ static uint8_t gaUTF8ByteCountTable[256] = {
     0x5,
     0x5,
     0x5
-}; D2_STATIC_GUARD(gaUTF8ByteCountTable, "gaUTF8ByteCountTable");
-int gaUTF8LeadByteMarks[8] = { 0x0, 0x0, 0xc0, 0xe0, 0xf0, 0xf8, 0xfc, 0x0 }; D2_GLOBAL_GUARD(gaUTF8LeadByteMarks, "gaUTF8LeadByteMarks");
-static uint16_t gszUnicodeLatin1_1[256] = {
+}; D2_STATIC_GUARD(bytesFromUTF8, "bytesFromUTF8");
+int firstByteMark[8] = { 0x0, 0x0, 0xc0, 0xe0, 0xf0, 0xf8, 0xfc, 0x0 }; D2_GLOBAL_GUARD(firstByteMark, "firstByteMark");
+static uint16_t CP1252[256] = {
     0x0,
     0x1,
     0x2,
@@ -528,8 +528,8 @@ static uint16_t gszUnicodeLatin1_1[256] = {
     0xfd,
     0xfe,
     0xff
-}; D2_STATIC_GUARD(gszUnicodeLatin1_1, "gszUnicodeLatin1_1");
-static uint16_t gszUnicodeLatin2_1[256] = {
+}; D2_STATIC_GUARD(CP1252, "CP1252");
+static uint16_t CP10000[256] = {
     0x0,
     0x1,
     0x2,
@@ -786,8 +786,8 @@ static uint16_t gszUnicodeLatin2_1[256] = {
     0x2dd,
     0x2db,
     0x2c7
-}; D2_STATIC_GUARD(gszUnicodeLatin2_1, "gszUnicodeLatin2_1");
-static uint16_t gszUnicodeKorean_1[256] = {
+}; D2_STATIC_GUARD(CP10000, "CP10000");
+static uint16_t CP437[256] = {
     0x0,
     0x1,
     0x2,
@@ -1044,10 +1044,10 @@ static uint16_t gszUnicodeKorean_1[256] = {
     0xb2,
     0x25a0,
     0xa0
-}; D2_STATIC_GUARD(gszUnicodeKorean_1, "gszUnicodeKorean_1");
+}; D2_STATIC_GUARD(CP437, "CP437");
 static unsigned int guStringAlignmentTemp = {}; D2_STATIC_GUARD(guStringAlignmentTemp, "guStringAlignmentTemp");
-static uint32_t gbSStrConversionTablesInitialized = 0; D2_STATIC_GUARD(gbSStrConversionTablesInitialized, "gbSStrConversionTablesInitialized");
-static double gdPow10Table[200] = {}; D2_STATIC_GUARD(gdPow10Table, "gdPow10Table");
+static uint32_t s_initialized = 0; D2_STATIC_GUARD(s_initialized, "s_initialized");
+static double s_realDigit[200] = {}; D2_STATIC_GUARD(s_realDigit, "s_realDigit");
 
 namespace Storm::Source::SSTR {
 
@@ -1867,7 +1867,7 @@ double PowDoubleInt(double dBase, int nExp) {
 void __stdcall InitializeFloatDigits() {
     for (int nExp = 0; nExp < 20; nExp++) {
       for (int nDigit = 0; nDigit < 10; nDigit++) {
-        gdPow10Table[nExp * 10 + nDigit] = pow(10.0, -(nExp + 1)) * nDigit;
+        s_realDigit[nExp * 10 + nDigit] = pow(10.0, -(nExp + 1)) * nDigit;
       }
     }
 }
@@ -1890,7 +1890,7 @@ char * __stdcall SStrDup(char * szText) {
 
 void __stdcall SStrInitialize() {
     InitializeFloatDigits();
-    gbSStrConversionTablesInitialized = 1;
+    s_initialized = 1;
 }
 
 // Converts a decimal string to a SIGNED 64-bit integer returned in EDX:EAX. Handles a
@@ -1953,7 +1953,7 @@ int64_t __stdcall SStrToInt64(char * pStr) {
 
 // Builds the conversion tables on first use. Nothing in 1.14d calls it.
 void __stdcall EnsureInitialized() {
-    if (!gbSStrConversionTablesInitialized) {
+    if (!s_initialized) {
       SStrInitialize();
     }
 }
@@ -1976,7 +1976,7 @@ double __stdcall SStrToDouble(char * pStr) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pStr);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
-    if (!gbSStrConversionTablesInitialized) {
+    if (!s_initialized) {
       SStrInitialize();
     }
 
@@ -2018,7 +2018,7 @@ double __stdcall SStrToDouble(char * pStr) {
         if (nFracDigit >= 20) {
           dResult += pow(10.0, -1 - nFracDigit) * nDigit;
         } else {
-          dResult += gdPow10Table[nFracDigit * 10 + nDigit];
+          dResult += s_realDigit[nFracDigit * 10 + nDigit];
         }
       }
     }
@@ -2048,7 +2048,7 @@ float __stdcall SStrToFloat(char * pStr) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pStr);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
-    if (!gbSStrConversionTablesInitialized) {
+    if (!s_initialized) {
       SStrInitialize();
     }
 
@@ -2090,7 +2090,7 @@ float __stdcall SStrToFloat(char * pStr) {
         if (nFracDigit >= 20) {
           dResult += pow(10.0, -1 - nFracDigit) * nDigit;
         } else {
-          dResult += gdPow10Table[nFracDigit * 10 + nDigit];
+          dResult += s_realDigit[nFracDigit * 10 + nDigit];
         }
       }
     }
@@ -2247,7 +2247,7 @@ int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t *
           *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
           uCodepoint >>= 6;
         case 1:
-          *--pbUTF8 = (uint8_t)(gaUTF8LeadByteMarks[nBytes] | uCodepoint);
+          *--pbUTF8 = (uint8_t)(firstByteMark[nBytes] | uCodepoint);
       }
 
       pszUTF16Out += nUnits;
@@ -2282,7 +2282,7 @@ int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRea
         break;
       }
 
-      uint32_t nExtraBytes = gaUTF8ByteCountTable[*szText];
+      uint32_t nExtraBytes = bytesFromUTF8[*szText];
       if (szText + nExtraBytes >= pEnd) {
         nUTF16Len = -1 - nExtraBytes;
         break;
@@ -2309,7 +2309,7 @@ int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRea
           uCodepoint += *szText++;
       }
 
-      uCodepoint -= gdwUTF8ConversionTab[nExtraBytes];
+      uCodepoint -= offsetsFromUTF8[nExtraBytes];
       if (uCodepoint <= 0xffff) {
         nUTF16Len++;
         if (!uCodepoint) {
@@ -2338,7 +2338,7 @@ int __stdcall Utf8ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * p
     int nResult = 0;
 
     while (pbUTF8In < pInEnd) {
-      uint32_t nExtra = gaUTF8ByteCountTable[*pbUTF8In];
+      uint32_t nExtra = bytesFromUTF8[*pbUTF8In];
       if (pbUTF8In + nExtra >= pInEnd) {
         nResult = -1 - nExtra;
         goto report_counts;
@@ -2355,7 +2355,7 @@ int __stdcall Utf8ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * p
         case 0: ch += pbUTF8In[nRead++];
       }
 
-      ch -= gdwUTF8ConversionTab[nExtra];
+      ch -= offsetsFromUTF8[nExtra];
       if (pszUTF16Out >= pOutEnd) {
         nResult = 1;
         goto report_counts;
@@ -2592,31 +2592,31 @@ static int __fastcall TransTblSingleByteToUnicode(uint8_t * pbSrc, int nCount, u
 }
 
 void __stdcall TransTblUnicodeToLatin1(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
-    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, gszUnicodeLatin1_1, pbOut, nCount);
+    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, CP1252, pbOut, nCount);
 }
 
 void __stdcall TransTblUnicodeToLatin2(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
-    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, gszUnicodeLatin2_1, pbOut, nCount);
+    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, CP10000, pbOut, nCount);
 }
 
 void __stdcall TransTblUnicodeToKorean(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
-    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, gszUnicodeKorean_1, pbOut, nCount);
+    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, CP437, pbOut, nCount);
 }
 
 // 1.14d mac: 0001ddd4
 int __stdcall TransTblLatin1ToUnicode(uint16_t * dest, uint8_t * src, int count) {
-    int nCharsWritten = TransTblSingleByteToUnicode(src, count, dest, gszUnicodeLatin1_1);
+    int nCharsWritten = TransTblSingleByteToUnicode(src, count, dest, CP1252);
     return nCharsWritten;
 }
 
 // ECX is not an argument: neither this body nor TransTblSingleByteToUnicode reads it.
 void __stdcall TransTblLatin2ToUnicode(uint16_t * dest, uint8_t * src, int count) {
-    TransTblSingleByteToUnicode(src, count, dest, gszUnicodeLatin2_1);
+    TransTblSingleByteToUnicode(src, count, dest, CP10000);
 }
 
 // ECX is not an argument: neither this body nor TransTblSingleByteToUnicode reads it.
 void __stdcall TransTblKoreanToUnicode(uint16_t * dest, uint8_t * src, int count) {
-    TransTblSingleByteToUnicode(src, count, dest, gszUnicodeKorean_1);
+    TransTblSingleByteToUnicode(src, count, dest, CP437);
 }
 
 } // namespace Storm::Source::SSTR

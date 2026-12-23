@@ -75,7 +75,7 @@ void ErrSetLastError(uint32_t code) {
 
 // 1.14d has the global but no reconstructed SErrGetLastError export (Storm.h, the SErr notes).
 uint32_t ErrGetLastError() {
-    return dwLastErrorCode;
+    return s_lasterror;
 }
 
 int ErrGetErrorStr(uint32_t code, char *buffer, uint32_t size) {

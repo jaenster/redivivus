@@ -256,7 +256,7 @@ TEST_CASE("storm: SCmdRegisterArgList registers bool flags and a callback can st
 TEST_CASE("storm: an optional positional argument rules out a required one after it") {
     char szA[8] = {}, szB[8] = {};
     REQUIRE(C::SCmdRegisterArgument(0x1020000, 351, nullptr, szA, sizeof(szA), 0, 0, nullptr));
-    // gbScmdHasPriorityCommand is set by the optional one.
+    // s_addedoptional is set by the optional one.
     CHECK(C::SCmdRegisterArgument(0x2020000, 352, nullptr, szB, sizeof(szB), 0, 0, nullptr) == 0);
     CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
     // A positional argument without a name is fine, a flag without one is not.
@@ -347,15 +347,15 @@ TEST_CASE("storm: the command-list teardown and set-up leave empty lists that st
     C::StaticFiniGStormCmdListSlash();
     C::StaticFiniGStormCmdListBackslash();
     // Unlinked, the heads are cleared.
-    CHECK(gStormCmdListHeadSlash.head.pNext == 0);
-    CHECK(gStormCmdListHeadSlash.head.pPrevLink == nullptr);
+    CHECK(s_flaglist.head.pNext == 0);
+    CHECK(s_flaglist.head.pPrevLink == nullptr);
     // Set up again: an empty list points at itself (the static constructor's list state).
-    gStormCmdListHeadSlash.head.pPrevLink = &gStormCmdListHeadSlash.head;
-    gStormCmdListHeadBackslash.head.pPrevLink = &gStormCmdListHeadBackslash.head;
+    s_flaglist.head.pPrevLink = &s_flaglist.head;
+    s_arglist.head.pPrevLink = &s_arglist.head;
     C::StaticInitGStormCmdListSlash();
     C::StaticInitGStormCmdListBackslash();
-    CHECK(gStormCmdListHeadSlash.head.pNext == ~(intptr_t)&gStormCmdListHeadSlash.head);
-    CHECK(gStormCmdListHeadBackslash.head.pNext == ~(intptr_t)&gStormCmdListHeadBackslash.head);
+    CHECK(s_flaglist.head.pNext == ~(intptr_t)&s_flaglist.head);
+    CHECK(s_arglist.head.pNext == ~(intptr_t)&s_arglist.head);
     uint32_t dwBits = 0;
     REQUIRE(C::SCmdRegisterArgument(0, 361, (char *)"again", &dwBits, 4, 1, 1, nullptr));
     char szLine[] = "-again";

@@ -37,18 +37,18 @@ static char gszTypeNameBREAKCMD[16] = {
     '\x00',
     '\x00'
 }; D2_STATIC_GUARD(gszTypeNameBREAKCMD, "gszTypeNameBREAKCMD");
-StormLinkedListStrc gpSevtBreakCmdListHead = {
+StormLinkedListStrc s_breakcmdlist = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
-        /* .pPrevLink = */ (StormLinkStrc*)&gpSevtBreakCmdListHead.head.pPrevLink,
+        /* .pPrevLink = */ (StormLinkStrc*)&s_breakcmdlist.head.pPrevLink,
         /* .pNext = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gpSevtBreakCmdListHead, "gpSevtBreakCmdListHead");
-static uint32_t gnSevtSnapshotActive = 0; D2_STATIC_GUARD(gnSevtSnapshotActive, "gnSevtSnapshotActive");
-static TYPEHASHENTRY * * gpEventHashBuckets = 0; D2_STATIC_GUARD(gpEventHashBuckets, "gpEventHashBuckets");
-static uint32_t gaEventRegistryHead = 0; D2_STATIC_GUARD(gaEventRegistryHead, "gaEventRegistryHead");
-static uint32_t gnSevtRegisteredEventCount = 0; D2_STATIC_GUARD(gnSevtRegisteredEventCount, "gnSevtRegisteredEventCount");
-static _RTL_CRITICAL_SECTION gSevtCritSect = {}; D2_STATIC_GUARD(gSevtCritSect, "gSevtCritSect");
+}; D2_GLOBAL_GUARD(s_breakcmdlist, "s_breakcmdlist");
+static uint32_t s_modified = 0; D2_STATIC_GUARD(s_modified, "s_modified");
+static TYPEHASHENTRY * * s_typehashtable = 0; D2_STATIC_GUARD(s_typehashtable, "s_typehashtable");
+static uint32_t s_typehashtablesize = 0; D2_STATIC_GUARD(s_typehashtablesize, "s_typehashtablesize");
+static uint32_t s_typehashtableused = 0; D2_STATIC_GUARD(s_typehashtableused, "s_typehashtableused");
+static _RTL_CRITICAL_SECTION s_critsect = {}; D2_STATIC_GUARD(s_critsect, "s_critsect");
 
 namespace Storm::Source::SEVT {
 
@@ -217,11 +217,11 @@ static void DeleteIdHashTable(IDHASHTABLE * pTable) {
 
 // @blizzard FindTypeHashEntry (SEVT.CPP)
 static TYPEHASHENTRY * FindTypeHashEntry(uint32_t nEventId, uintptr_t nSubId) {
-    if (!(gpEventHashBuckets && gaEventRegistryHead)) {
+    if (!(s_typehashtable && s_typehashtablesize)) {
       return nullptr;
     }
 
-    TYPEHASHENTRY* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
+    TYPEHASHENTRY* pEntry = s_typehashtable[(nEventId ^ nSubId) & (s_typehashtablesize - 1)];
     while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
       pEntry = pEntry->next;
     }
@@ -231,31 +231,31 @@ static TYPEHASHENTRY * FindTypeHashEntry(uint32_t nEventId, uintptr_t nSubId) {
 // Destroys all registered event handlers and cleans up the global event hash table. Iterates through all hash buckets, frees handler tables for each event, deallocates event structures, and resets global state. Thread-safe via critical section.
 // @oracle SEvtDestroy
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtDestroy @10018210 in Mac PPC 1.10b Storm
-// @rename-basis Behaviour, confirmed against the PPC body. The only SEvt function that tears the whole module down: walks every hash bucket, frees every handler table and every event record, then frees the bucket array itself and zeroes gpEventHashBuckets, gaEventRegistryHead and gnSevtRegisteredEventCount. Takes no arguments and returns 1. .SEvtDestroy likewise reads no PowerPC argument register at all before entering the critical section. Zero xrefs in Game.exe, consistent with an exported entry point that the statically linked game never calls.
+// @rename-basis Behaviour, confirmed against the PPC body. The only SEvt function that tears the whole module down: walks every hash bucket, frees every handler table and every event record, then frees the bucket array itself and zeroes s_typehashtable, s_typehashtablesize and s_typehashtableused. Takes no arguments and returns 1. .SEvtDestroy likewise reads no PowerPC argument register at all before entering the critical section. Zero xrefs in Game.exe, consistent with an exported entry point that the statically linked game never calls.
 // @former-name SEVT_DestroyAllEvents (invented)
 BOOL SEvtDestroy() {
-    EnterCriticalSection(&gSevtCritSect);
-    for (uint32_t i = 0; i < gaEventRegistryHead; i++) {
-      for (TYPEHASHENTRY* pEntry = gpEventHashBuckets[i]; pEntry; pEntry = gpEventHashBuckets[i]) {
+    EnterCriticalSection(&s_critsect);
+    for (uint32_t i = 0; i < s_typehashtablesize; i++) {
+      for (TYPEHASHENTRY* pEntry = s_typehashtable[i]; pEntry; pEntry = s_typehashtable[i]) {
         for (IDHASHTABLE* pTable = pEntry->idhashtable; pTable; pTable = pEntry->idhashtable) {
           pEntry->idhashtable = pTable->next;
           DeleteIdHashTable(pTable);
         }
 
-        gpEventHashBuckets[i] = pEntry->next;
+        s_typehashtable[i] = pEntry->next;
         SMem::SMemFree(pEntry, "delete", -1, 0);
       }
     }
 
-    if (gpEventHashBuckets) {
-      SMem::SMemFree(gpEventHashBuckets, "delete", -1, 0);
+    if (s_typehashtable) {
+      SMem::SMemFree(s_typehashtable, "delete", -1, 0);
     }
 
-    gpEventHashBuckets = 0;
-    gaEventRegistryHead = 0;
-    gnSevtRegisteredEventCount = 0;
-    gnSevtSnapshotActive = 1;
-    LeaveCriticalSection(&gSevtCritSect);
+    s_typehashtable = 0;
+    s_typehashtablesize = 0;
+    s_typehashtableused = 0;
+    s_modified = 1;
+    LeaveCriticalSection(&s_critsect);
     return 1;
 }
 
@@ -267,13 +267,13 @@ BOOL SEvtDestroy() {
 // @sourcefile .\SOURCE\SEVT.CPP
 BOOL __stdcall SEvtPushState(uint32_t nEventId, uintptr_t nSubId) {
     BOOL bSuccess = FALSE;
-    EnterCriticalSection(&gSevtCritSect);
+    EnterCriticalSection(&s_critsect);
     do {
       TYPEHASHENTRY* pTypeEntry;
-      if (!(gpEventHashBuckets && gaEventRegistryHead)) {
+      if (!(s_typehashtable && s_typehashtablesize)) {
         pTypeEntry = nullptr;
       } else {
-        TYPEHASHENTRY* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
+        TYPEHASHENTRY* pEntry = s_typehashtable[(nEventId ^ nSubId) & (s_typehashtablesize - 1)];
         while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
           pEntry = pEntry->next;
         }
@@ -287,10 +287,10 @@ BOOL __stdcall SEvtPushState(uint32_t nEventId, uintptr_t nSubId) {
       CopyIdHashTable(pNewTable, pTypeEntry->idhashtable);
       pNewTable->next = pTypeEntry->idhashtable;
       pTypeEntry->idhashtable = pNewTable;
-      gnSevtSnapshotActive = 1;
+      s_modified = 1;
       bSuccess = TRUE;
     } while (false);
-    LeaveCriticalSection(&gSevtCritSect);
+    LeaveCriticalSection(&s_critsect);
     return bSuccess;
 }
 
@@ -314,17 +314,17 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
       SErr::SErrSetLastError(0x57);
       return 0;
     }
-    EnterCriticalSection(&gSevtCritSect);
+    EnterCriticalSection(&s_critsect);
     TYPEHASHENTRY* pEvent = FindTypeHashEntry(dwEventId, dwSubId);
     if (!pEvent) {
       // Grow the type hash table when it is half full.
-      if (gnSevtRegisteredEventCount >= gaEventRegistryHead >> 1) {
-        uint32_t nNewSize = SEVT_ComputeNewTableSize(gnSevtRegisteredEventCount);
+      if (s_typehashtableused >= s_typehashtablesize >> 1) {
+        uint32_t nNewSize = SEVT_ComputeNewTableSize(s_typehashtableused);
         TYPEHASHENTRY** pNewBuckets = (TYPEHASHENTRY**)SMem::SMemAlloc(nNewSize * sizeof(TYPEHASHENTRY*), ".\\SOURCE\\SEVT.CPP", 0x143, 8);
-        if (gpEventHashBuckets && gaEventRegistryHead) {
-          for (uint32_t nBucket = 0; nBucket < gaEventRegistryHead; ++nBucket) {
+        if (s_typehashtable && s_typehashtablesize) {
+          for (uint32_t nBucket = 0; nBucket < s_typehashtablesize; ++nBucket) {
             TYPEHASHENTRY* pNext;
-            for (TYPEHASHENTRY* pEntry = gpEventHashBuckets[nBucket]; pEntry; pEntry = pNext) {
+            for (TYPEHASHENTRY* pEntry = s_typehashtable[nBucket]; pEntry; pEntry = pNext) {
               uint32_t nSlot = (pEntry->subtype ^ pEntry->type) & (nNewSize - 1);
               pNext = pEntry->next;
               pEntry->next = pNewBuckets[nSlot];
@@ -332,22 +332,22 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
             }
           }
         }
-        if (gpEventHashBuckets) {
-          SMem::SMemFree(gpEventHashBuckets, ".\\SOURCE\\SEVT.CPP", 0x154, 0);
+        if (s_typehashtable) {
+          SMem::SMemFree(s_typehashtable, ".\\SOURCE\\SEVT.CPP", 0x154, 0);
         }
 
-        gpEventHashBuckets = pNewBuckets;
-        gaEventRegistryHead = nNewSize;
+        s_typehashtable = pNewBuckets;
+        s_typehashtablesize = nNewSize;
       }
 
-      uint32_t nSlot = (dwEventId ^ dwSubId) & (gaEventRegistryHead - 1);
+      uint32_t nSlot = (dwEventId ^ dwSubId) & (s_typehashtablesize - 1);
       pEvent = (TYPEHASHENTRY*)SMem::SMemAlloc(sizeof(TYPEHASHENTRY), ".\\SOURCE\\SEVT.CPP", 0x15d, 8);
       pEvent->type = dwEventId;
       pEvent->subtype = dwSubId;
       pEvent->idhashtable = (IDHASHTABLE*)SMem::SMemAlloc(sizeof(IDHASHTABLE), ".\\SOURCE\\SEVT.CPP", 0x160, 8);
-      ++gnSevtRegisteredEventCount;
-      pEvent->next = gpEventHashBuckets[nSlot];
-      gpEventHashBuckets[nSlot] = pEvent;
+      ++s_typehashtableused;
+      pEvent->next = s_typehashtable[nSlot];
+      s_typehashtable[nSlot] = pEvent;
     }
 
     // Grow the event's handler table when it is half full; rehashing keeps each chain's order.
@@ -391,8 +391,8 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
     pNode->next = pEvent->idhashtable->data[nSlot];
     pEvent->idhashtable->data[nSlot] = pNode;
     ++pEvent->idhashtable->used;
-    gnSevtSnapshotActive = 1;
-    LeaveCriticalSection(&gSevtCritSect);
+    s_modified = 1;
+    LeaveCriticalSection(&s_critsect);
     return nValid ? 1 : 0;
 }
 
@@ -404,13 +404,13 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
 // @note Ghidra types node[0]/node[2]/node[3] through a bogus FILE* (_ptr/_base/_flag); the record is {key, priority, pfnHandler, next}.
 BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32_t dwKey, pfnSEvtHandler pfnHandler) {
     BOOL bSuccess = FALSE;
-    EnterCriticalSection(&gSevtCritSect);
+    EnterCriticalSection(&s_critsect);
     do {
       TYPEHASHENTRY* pTypeEntry;
-      if (!(gpEventHashBuckets && gaEventRegistryHead)) {
+      if (!(s_typehashtable && s_typehashtablesize)) {
         pTypeEntry = nullptr;
       } else {
-        TYPEHASHENTRY* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
+        TYPEHASHENTRY* pEntry = s_typehashtable[(nEventId ^ nSubId) & (s_typehashtablesize - 1)];
         while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
           pEntry = pEntry->next;
         }
@@ -429,7 +429,7 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
           IDHASHENTRY* pCur = *ppNext;
           *ppNext = pCur->next;
           SMem::OperatorDeleteShim(pCur);
-          gnSevtSnapshotActive = 1;
+          s_modified = 1;
           bSuccess = TRUE;
           --pTypeEntry->idhashtable->used;
         } else {
@@ -437,24 +437,24 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
         }
       }
     } while (false);
-    LeaveCriticalSection(&gSevtCritSect);
+    LeaveCriticalSection(&s_critsect);
     return bSuccess;
 }
 
 // Removes an entire event type and all of its handlers.
 // @oracle SEvtUnregisterType
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtUnregisterType @10017290 in Mac PPC 1.10b Storm
-// @rename-basis Behaviour plus argument count, both confirmed against the PPC. Two arguments here, and .SEvtUnregisterType reads only r3 and r4 and then computes "xor r28, r26, r27" - the same eventId ^ subId bucket hash this function uses. With two arguments it cannot name a handler. It walks the event's whole stack of handler tables freeing each with SEVT_FreeEventHandlerTable, then unlinks and frees the event record from its hash bucket and decrements gnSevtRegisteredEventCount. Removing the (eventId, subId) entry itself is what "type" means here.
+// @rename-basis Behaviour plus argument count, both confirmed against the PPC. Two arguments here, and .SEvtUnregisterType reads only r3 and r4 and then computes "xor r28, r26, r27" - the same eventId ^ subId bucket hash this function uses. With two arguments it cannot name a handler. It walks the event's whole stack of handler tables freeing each with SEVT_FreeEventHandlerTable, then unlinks and frees the event record from its hash bucket and decrements s_typehashtableused. Removing the (eventId, subId) entry itself is what "type" means here.
 // @former-name SEVT_UnregisterEvent (invented)
 BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
     BOOL bSuccess = FALSE;
-    EnterCriticalSection(&gSevtCritSect);
+    EnterCriticalSection(&s_critsect);
     do {
       TYPEHASHENTRY* pTypeEntry;
-      if (!(gpEventHashBuckets && gaEventRegistryHead)) {
+      if (!(s_typehashtable && s_typehashtablesize)) {
         pTypeEntry = nullptr;
       } else {
-        TYPEHASHENTRY* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
+        TYPEHASHENTRY* pEntry = s_typehashtable[(nEventId ^ nSubId) & (s_typehashtablesize - 1)];
         while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
           pEntry = pEntry->next;
         }
@@ -470,22 +470,22 @@ BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
         DeleteIdHashTable(pCurTable);
       }
 
-      TYPEHASHENTRY** ppNext = gpEventHashBuckets + ((nEventId ^ nSubId) & (gaEventRegistryHead - 1));
+      TYPEHASHENTRY** ppNext = s_typehashtable + ((nEventId ^ nSubId) & (s_typehashtablesize - 1));
       while (*ppNext) {
         if (*ppNext == pTypeEntry) {
           TYPEHASHENTRY* pCur = *ppNext;
           *ppNext = pCur->next;
           SMem::OperatorDeleteShim(pCur);
-          --gnSevtRegisteredEventCount;
+          --s_typehashtableused;
         } else {
           ppNext = &(*ppNext)->next;
         }
       }
 
-      gnSevtSnapshotActive = 1;
+      s_modified = 1;
       bSuccess = TRUE;
     } while (false);
-    LeaveCriticalSection(&gSevtCritSect);
+    LeaveCriticalSection(&s_critsect);
     return bSuccess;
 }
 
@@ -542,13 +542,13 @@ void __fastcall InitTerminator(StormLinkedListStrc * pList) {
 // @former-name SEVT_UndoLastRegistration
 BOOL __stdcall SEvtPopState(uint32_t nEventId, uintptr_t nSubId) {
     BOOL bSuccess = FALSE;
-    EnterCriticalSection(&gSevtCritSect);
+    EnterCriticalSection(&s_critsect);
     do {
       TYPEHASHENTRY* pTypeEntry;
-      if (!(gpEventHashBuckets && gaEventRegistryHead)) {
+      if (!(s_typehashtable && s_typehashtablesize)) {
         pTypeEntry = nullptr;
       } else {
-        TYPEHASHENTRY* pEntry = gpEventHashBuckets[(nEventId ^ nSubId) & (gaEventRegistryHead - 1)];
+        TYPEHASHENTRY* pEntry = s_typehashtable[(nEventId ^ nSubId) & (s_typehashtablesize - 1)];
         while (pEntry && (pEntry->type != nEventId || pEntry->subtype != nSubId)) {
           pEntry = pEntry->next;
         }
@@ -567,8 +567,8 @@ BOOL __stdcall SEvtPopState(uint32_t nEventId, uintptr_t nSubId) {
       DeleteIdHashTable(pTypeEntry->idhashtable);
       pTypeEntry->idhashtable = pNext;
     } while (false);
-    gnSevtSnapshotActive = 1;
-    LeaveCriticalSection(&gSevtCritSect);
+    s_modified = 1;
+    LeaveCriticalSection(&s_critsect);
     return bSuccess;
 }
 
@@ -836,13 +836,13 @@ int * __thiscall LinkedListUnlinkAndFree(StormLinkStrc * pNode, uint8_t bFreeMem
 // Requests that the handler chain currently being dispatched for a given pData be abandoned. Under SEvt's critical section it allocates a 0xc-byte node tagged __AUBREAKCMD__, links it into the break-command list and stores the caller's pData at node[2].
 // @oracle SEvtBreakHandlerChain
 // @oracle-source PEF traceback-table function name .SEvtBreakHandlerChain @10018360 in Mac PPC 1.10b Storm. Internal (not in the 337-name export table), but a first-party compiler-emitted symbol.
-// @rename-basis Behaviour, and the two halves are in this binary. This is the only producer of the break-command queue that SEvtDispatch 00426f90 consumes: SEvtDispatch scans that same list for an entry whose node[2] equals its own pData argument and, on a hit, unlinks it and stops walking the handler chain. Both sides take the same lock, gSevtCritSect, which is SEvt's - not the input or window system's.
+// @rename-basis Behaviour, and the two halves are in this binary. This is the only producer of the break-command queue that SEvtDispatch 00426f90 consumes: SEvtDispatch scans that same list for an entry whose node[2] equals its own pData argument and, on a hit, unlinks it and stops walking the handler chain. Both sides take the same lock, s_critsect, which is SEvt's - not the input or window system's.
 // @former-name INPUT_AllocAndEnqueueCommand (invented, and in the wrong module - it has nothing to do with input)
 // @namespace-fix moved Global -> Storm::Source::SEVT
 // @todo the list head it writes is still labelled gnUnnamedMessageBoxType; it is the SEvt break-command list head at 007088e8.
 int __stdcall SEvtBreakHandlerChain(void * pUnderMouse) {
     StormBreakCmdStrc* pNewNode;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSevtCritSect);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&s_critsect);
     StormBreakCmdStrc* pNode = (StormBreakCmdStrc*)SMem::SMemAlloc(sizeof(StormBreakCmdStrc), gszTypeNameBREAKCMD, -2, 8);
     if (pNode) {
       pNode->link.pPrevLink = 0;
@@ -850,7 +850,7 @@ int __stdcall SEvtBreakHandlerChain(void * pUnderMouse) {
       pNewNode = pNode;
     } else {
       pNewNode = 0;
-      pNode = (StormBreakCmdStrc*)&gpSevtBreakCmdListHead.head;
+      pNode = (StormBreakCmdStrc*)&s_breakcmdlist.head;
     }
 
     StormLinkStrc* nNextNode = pNode->link.pPrevLink;
@@ -863,12 +863,12 @@ int __stdcall SEvtBreakHandlerChain(void * pUnderMouse) {
       pNode->link.pNext = 0;
     }
 
-    pNode->link.pPrevLink = gpSevtBreakCmdListHead.head.pPrevLink;
+    pNode->link.pPrevLink = s_breakcmdlist.head.pPrevLink;
     pNode->link.pNext = pNode->link.pPrevLink->pNext;
     pNode->link.pPrevLink->pNext = (intptr_t)pNewNode;
-    gpSevtBreakCmdListHead.head.pPrevLink = &pNode->link;
+    s_breakcmdlist.head.pPrevLink = &pNode->link;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pNewNode->pData = pUnderMouse;
-    LeaveCriticalSection(&gSevtCritSect);
+    LeaveCriticalSection(&s_critsect);
     return 1;
 }
 
@@ -905,13 +905,13 @@ static D2_FORCEINLINE char* SEVT_LinkNext(const StormLinkStrc* pLink) {
 // The first break command, or 0.
 // codegen-chosen: the head read through a local of its own, so it stays a value and is not folded into the loop test
 static D2_FORCEINLINE char* SEVT_BreakCmdHead() {
-    char* pHead = SEVT_LinkNext(&gpSevtBreakCmdListHead.head);
+    char* pHead = SEVT_LinkNext(&s_breakcmdlist.head);
     return pHead;
 }
 
 // Takes a break command out of the list and frees it, returning the node after it.
 static D2_FORCEINLINE BREAKCMD* SEVT_DeleteBreakCmdInline(BREAKCMD* pBreakCmd) {
-    StormLinkStrc* pLink = pBreakCmd ? &pBreakCmd->m_link : &gpSevtBreakCmdListHead.head;
+    StormLinkStrc* pLink = pBreakCmd ? &pBreakCmd->m_link : &s_breakcmdlist.head;
     BREAKCMD* pNext = pLink->pNext > 0 ? (BREAKCMD*)pLink->pNext : nullptr;
     StormLinkStrc* pPrev = pBreakCmd->m_link.pPrevLink;
     if (pPrev) {
@@ -944,7 +944,7 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
     uint32_t uLastPriority;
     uLastPriority = -1;
     do {
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSevtCritSect);
+      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&s_critsect);
       // codegen-chosen: the list's delete-while-iterating walk, with the node taken out and freed in place;
       // a match deletes it and ends the walk, as the original does
       int bBreak = 0;
@@ -966,10 +966,10 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
         }
       }
       if (bBreak) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSevtCritSect);
+        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&s_critsect);
         break;
       }
-      if (!pHandlerNode || gnSevtSnapshotActive) {
+      if (!pHandlerNode || s_modified) {
         pHandlerNode = 0;
         pEventEntry = FindTypeHashEntry(dwEventId, dwSubId);
         if (pEventEntry && pEventEntry->idhashtable->data && pEventEntry->idhashtable->size) {
@@ -980,7 +980,7 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
           }
 
           if (nDispatchesInProgress == 1) {
-            gnSevtSnapshotActive = 0;
+            s_modified = 0;
           }
         }
       }
@@ -997,7 +997,7 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
         } while (pHandlerNode->id != dwKey);
       }
 
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSevtCritSect);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&s_critsect);
       if (pfnHandler) {
         bResult = 1;
         (*pfnHandler)(pData);
@@ -1005,19 +1005,19 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
     } while (pHandlerNode);
 
     /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&nDispatchesInProgress);
-    if (SEVT_LinkNext(&gpSevtBreakCmdListHead.head)) {
+    if (SEVT_LinkNext(&s_breakcmdlist.head)) {
       BREAKCMD* nNode;
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSevtCritSect);
+      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&s_critsect);
       BREAKCMD* iterate_delete;
-      for (nNode = (BREAKCMD*)STORMLIST_Head(&gpSevtBreakCmdListHead), iterate_delete = nullptr;
+      for (nNode = (BREAKCMD*)STORMLIST_Head(&s_breakcmdlist), iterate_delete = nullptr;
            (intptr_t)nNode > 0;
-           iterate_delete ? (nNode = LinkedListUnlinkFreeAndGetCount(&gpSevtBreakCmdListHead, &nNode->m_link), iterate_delete = nullptr, nNode) : nNode = (BREAKCMD*)LinkedListGetValueAtIndex(&gpSevtBreakCmdListHead, &nNode->m_link)) {
+           iterate_delete ? (nNode = LinkedListUnlinkFreeAndGetCount(&s_breakcmdlist, &nNode->m_link), iterate_delete = nullptr, nNode) : nNode = (BREAKCMD*)LinkedListGetValueAtIndex(&s_breakcmdlist, &nNode->m_link)) {
         if (nNode->pData == pData) {
           iterate_delete = nNode;
         }
       }
 
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSevtCritSect);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&s_critsect);
     }
 
     return bResult;
@@ -1287,32 +1287,32 @@ void __fastcall LinkedListUnlinkSelf24(StormLinkStrc * pNode) {
 }
 
 void StaticInitGSevtBreakCmdList() {
-    gpSevtBreakCmdListHead.head.pNext = ~(uintptr_t)&gpSevtBreakCmdListHead.head;
+    s_breakcmdlist.head.pNext = ~(uintptr_t)&s_breakcmdlist.head;
     atexit(StaticFiniGSevtBreakCmdList);
 }
 
 void StaticInitSEvtCriticalSection() {
-    InitializeCriticalSection(&gSevtCritSect);
+    InitializeCriticalSection(&s_critsect);
     atexit(StaticFiniSEvtCriticalSection);
 }
 
 void StaticFiniSEvtCriticalSection() {
-    DeleteCriticalSection(&gSevtCritSect);
+    DeleteCriticalSection(&s_critsect);
 }
 
 // Runs at exit: removes every element from the SEvt break command list, then unlinks the list head itself.
 void StaticFiniGSevtBreakCmdList() {
     StormLinkStrc** pBackLink;
-    ((TSList<BREAKCMD, TSGetLink<BREAKCMD>>*)&gpSevtBreakCmdListHead)->UnlinkAll();
-    if (!gpSevtBreakCmdListHead.head.pPrevLink) {
+    ((TSList<BREAKCMD, TSGetLink<BREAKCMD>>*)&s_breakcmdlist)->UnlinkAll();
+    if (!s_breakcmdlist.head.pPrevLink) {
       return;
     }
 
-    pBackLink = (StormLinkStrc**)D2_StormNextLink(&gpSevtBreakCmdListHead.head, -1);
-    *pBackLink = gpSevtBreakCmdListHead.head.pPrevLink;
-    gpSevtBreakCmdListHead.head.pPrevLink->pNext = gpSevtBreakCmdListHead.head.pNext;
-    gpSevtBreakCmdListHead.head.pPrevLink = 0;
-    gpSevtBreakCmdListHead.head.pNext = 0;
+    pBackLink = (StormLinkStrc**)D2_StormNextLink(&s_breakcmdlist.head, -1);
+    *pBackLink = s_breakcmdlist.head.pPrevLink;
+    s_breakcmdlist.head.pPrevLink->pNext = s_breakcmdlist.head.pNext;
+    s_breakcmdlist.head.pPrevLink = 0;
+    s_breakcmdlist.head.pNext = 0;
 }
 
 } // namespace Storm::Source::SEVT
