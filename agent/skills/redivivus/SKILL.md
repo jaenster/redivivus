@@ -224,8 +224,11 @@ because the call would bind to ours.
 
 ## Types, fields, enums
 
-- Structs: `D2<Thing>Strc` (`D2UnitStrc`, `ROOM`), compatible with D2MOO and PlugY.
-- Fields use the variable prefixes: `pNext`, `nNumClients`, `dwFlags`, `char szName[N]`.
+- The original's own name comes first, spelled exactly, for types, fields, globals and constants: `UNIT`, `ROOM`,
+  `DRLG_ROOM`, `ptRoomNext`, `sgptActiveWnd`. It needs evidence: an assert, RTTI, a symbol.
+- A struct without a known name is `D2<Thing>Strc`. Do not make up a name that looks original.
+- A variable or parameter the original writes `ptX` or `hX` is `pX` here (`pUnit`).
+- Other fields use the variable prefixes: `pNext`, `nNumClients`, `dwFlags`, `char szName[N]`.
 - Enums: an `eD2<Thing>` type with ALLCAPS constants under a family prefix: `UNIT_PLAYER`.
 
 ## Evidence, strongest first
