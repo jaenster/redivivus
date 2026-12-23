@@ -1079,7 +1079,7 @@ static void __stdcall sRoomFindSpawnPositionForMonster(ROOM * pRoom, int32_t nMo
     int nYStart = sRoomCoords.nBackCornerGameY;
     uint32_t nXRange = sRoomCoords.nSizeGameX - 1;
     uint32_t nYRange = sRoomCoords.nSizeGameY - 1;
-    if (!(nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return;
     }
 
@@ -1171,7 +1171,7 @@ void __fastcall DrlgRoomSpawnRandomMonsters(ROOM * pRoom) {
       newSeed = D2_SeedRoll(pSeed);
       if (newSeed % 100 < (uint32_t)(int)pMonsterPtr[4]) {
         nSpawnCount = (int)*pMonsterPtr;
-        if (nSpawnCount < 0 || nSpawnCount >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        if (nSpawnCount < 0 || nSpawnCount >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
           pMonStats = 0;
         } else {
           pMonStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nSpawnCount;

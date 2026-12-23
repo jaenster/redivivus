@@ -57,13 +57,13 @@ D2PathTypeArg PathArg(D2cTestUnit * pOwner, int nX, int nY, int nTargetX, int nT
     memset(&t, 0, sizeof(t));
     t.tStartCoord = Point(nX, nY);
     t.tTargetCoord = Point(nTargetX, nTargetY);
-    t.pRoom = D2cRoomAt(nX, nY);
+    t.hRoomStart = D2cRoomAt(nX, nY);
     t.nCollisionPattern = COLLISION_PATTERN_NONE;
     t.nUnitSize = COLLISION_UNIT_SIZE_NONE;
     t.nCollisionMask = kBlockBit;
     t.nDistMax = 20;
     t.ptPath = &pOwner->dyn;
-    pOwner->dyn.pRoom = t.pRoom;
+    pOwner->dyn.pRoom = t.hRoomStart;
     pOwner->dyn.nCollisionPattern = COLLISION_PATTERN_NONE;
     pOwner->dyn.nMoveTestCollisionMask = kBlockBit;
     return t;

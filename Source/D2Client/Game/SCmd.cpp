@@ -1170,7 +1170,7 @@ void __fastcall SetOrClearBitFlag(::UNIT * pUnit, uint32_t dwFlagMask, int32_t b
 }
 
 int32_t __stdcall GetTxtMonStatsSize() {
-    return D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    return D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
 }
 
 void __fastcall ClearPlayerTradeFields(::UNIT * pUnit) {
@@ -1185,7 +1185,7 @@ void __fastcall ClearPlayerTradeFields(::UNIT * pUnit) {
 }
 
 int GetSkillsCount() {
-    return D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount;
+    return D2Common::ITEMS::Items::sgptDataTable->nNumSkills;
 }
 
 // Writes the character save data to disk. Constructs the full .d2s file path from the save directory and character name, validates the save buffer signature (0xaa55aa55), extracts the player status byte from the appropriate offset based on version (offset 0x18 for version <92, 0x24 for version >=92), then writes the entire raw save buffer to the file.
@@ -2108,7 +2108,7 @@ void __fastcall SCmdForceStopSkill(D2SCmdForceStopSkillStrc * pBytes) {
     }
 
     eD2Skills eSkill = (eD2Skills)nSkill;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
     }
@@ -2134,7 +2134,7 @@ void __fastcall SCmdForceStopSkill(D2SCmdForceStopSkillStrc * pBytes) {
 // 1.14d mac: 00079f37
 void __fastcall SCmdPreloadMonster(char * pBytes) {
     uint16_t nMonStatsId = *(uint16_t*)(pBytes + 1);
-    if (nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return;
     }
 
@@ -2942,7 +2942,7 @@ void __fastcall SCmdSyncHotkeys(D2SCmdSyncHotkeysStrc * pBytes) {
     uint16_t wSkillId = pBytes->wSkillId;
     int nRightHandBit = wSkillId & 0x8000; // steer-ok: the original masks the hand bit before the skill id
     int nSkillId = wSkillId & 0xfff;
-    if (nSkillId > D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if (nSkillId > D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       nSkillId = -1;
     }
 
@@ -3396,7 +3396,7 @@ void __fastcall SCmdUpdateLifePercent(D2SCmdHealthUpdateStrc * pBytes) {
 }
 
 static __forceinline D2MonStats2Txt* SCMD_GetMonStats2TxtInline(int nMonStatsId) {
-    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return nullptr;
     }
     const int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;

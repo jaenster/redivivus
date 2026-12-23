@@ -182,7 +182,7 @@ void __fastcall MercApplyLevelStats(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNI
     D2Common::Stats::StatsEx::SetUnitStat(pMerc, UNITSTAT_hpregen, nHpRegen, 0);
 
     for (int i = 0; i < (int)(sizeof(pHirelingTxt->nSkillId) / sizeof(pHirelingTxt->nSkillId[0])); i++) {
-      if ((int)pHirelingTxt->nSkillId[i] <= 0 || (int)pHirelingTxt->nSkillId[i] >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount || (char)pHirelingTxt->nSkillMode[i] >= 16) {
+      if ((int)pHirelingTxt->nSkillId[i] <= 0 || (int)pHirelingTxt->nSkillId[i] >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills || (char)pHirelingTxt->nSkillMode[i] >= 16) {
         return;
       }
 
@@ -491,7 +491,7 @@ void __fastcall NPCBeginInteractionFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit,
 static BOOL __stdcall sUnitHasSwitchAiSet(::UNIT * pMonster) {
     if ((pMonster ? UnitGetType(pMonster) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int32_t nClassId = UnitGetClass(pMonster);
-      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
       if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, switchai)) {
         return 1;
       }

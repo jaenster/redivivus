@@ -89,7 +89,7 @@ void __fastcall AllocPartyControl(::SGAMEDATA * pGame) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18);
       exit(-1);
-    } else if (pGame->pPartyControl) {
+    } else if (pGame->hParty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
       exit(-1);
     } else {
@@ -101,7 +101,7 @@ void __fastcall AllocPartyControl(::SGAMEDATA * pGame) {
 
       memset(pPartyControl, 0, sizeof(*pPartyControl));
       pPartyControl->nPartyId = 3;
-      pGame->pPartyControl = pPartyControl;
+      pGame->hParty = pPartyControl;
       return;
     }
 }
@@ -117,7 +117,7 @@ void __fastcall FreePartyControl(::SGAMEDATA * pGame) {
       exit(-1);
     }
 
-    D2UnitPartyControl* pPartyControl = pGame->pPartyControl;
+    D2UnitPartyControl* pPartyControl = pGame->hParty;
     if (!pPartyControl) {
       return;
     }
@@ -137,11 +137,11 @@ void __fastcall FreePartyControl(::SGAMEDATA * pGame) {
     }
 
     D2_FREE_POOL_AT(pGame->pMemoryPool, pPartyControl, ".\\UNIT\\Party.cpp", 0x47);
-    pGame->pPartyControl = 0;
+    pGame->hParty = 0;
 }
 
 static uint16_t sUpdateNextPartyId(::SGAMEDATA * pGame) {
-    D2UnitPartyControl* pPartyControl = pGame->pPartyControl;
+    D2UnitPartyControl* pPartyControl = pGame->hParty;
     uint16_t nPartyId = pPartyControl->nPartyId;
     if (nPartyId < 3) {
       nPartyId = 3;
@@ -171,7 +171,7 @@ static uint16_t sUpdateNextPartyId(::SGAMEDATA * pGame) {
 // 1.14d mac: 00276834
 int16_t __fastcall CreateParty(::SGAMEDATA * pGame) {
     D2UnitPartyControlSub* pNewSub;
-    D2UnitPartyControl* pPartyCtrl = pGame->pPartyControl;
+    D2UnitPartyControl* pPartyCtrl = pGame->hParty;
     if (!pPartyCtrl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
@@ -230,7 +230,7 @@ static void __stdcall sFreePartyMembers(D2UnitPartyControlSub * pPartyControlSub
 // Removes a party sub-record matching nPartyId from the game's party control linked list and frees its members. Walks the pSub chain, unlinks the matching entry by patching the predecessor's pPrev pointer (or updating pPartyControl->pSub for the head), then calls sFreePartyMembers. Halts with an internal error if pPartyControl is null.
 // 1.14d mac: 00276929
 void __fastcall DisbandParty(::SGAMEDATA * pGame, int16_t nPartyId) {
-    D2UnitPartyControl* pPartyControl = pGame->pPartyControl;
+    D2UnitPartyControl* pPartyControl = pGame->hParty;
     D2UnitPartyControlSub* pPrevSub = nullptr;
     if (!pPartyControl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
@@ -258,12 +258,12 @@ void __fastcall DisbandParty(::SGAMEDATA * pGame, int16_t nPartyId) {
 // 1.14d mac: 00276c1e
 static inline D2UnitPartyControlSub * sFindPartyControlSub(::SGAMEDATA * pGame, int16_t nPartyId) {
     short int* pnPartyId;
-    if (!pGame->pPartyControl) {
+    if (!pGame->hParty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
       exit(-1);
     }
 
-    for (D2UnitPartyControlSub* pSub = pGame->pPartyControl->pSub; pSub; pSub = pSub->pPrev) {
+    for (D2UnitPartyControlSub* pSub = pGame->hParty->pSub; pSub; pSub = pSub->pPrev) {
       if (pSub->nPartyId == (uint16_t)nPartyId) {
         return pSub;
       }
@@ -508,11 +508,11 @@ int16_t __fastcall GetPartyIdFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x27c);
         exit(-1);
       }
-      if (!pGame->pPartyControl) {
+      if (!pGame->hParty) {
         return -1;
       }
 
-      for (pSub = pGame->pPartyControl->pSub; pSub; pSub = pSub->pPrev) {
+      for (pSub = pGame->hParty->pSub; pSub; pSub = pSub->pPrev) {
         for (pSubSub = pSub->pSub; pSubSub; pSubSub = pSubSub->pNext) {
           if (pSubSub->nUnitGUID == nSearchGUID) {
             return pSub->nPartyId;

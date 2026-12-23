@@ -21,7 +21,7 @@
 #if D2_ARCH_X86
 static_assert(sizeof(D2LvlSubTxt) == 0x15c, "D2LvlSubTxt: lvlsub.bin is loaded in place, so the record must be the 0x15c bytes on disk");
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
-static_assert(offsetof(D2LvlSubTxt, pDrlgFile) == 0x50, "D2LvlSubTxt: the data fields before pDrlgFile keep their on-disk offsets");
+static_assert(offsetof(D2LvlSubTxt, ptFile) == 0x50, "D2LvlSubTxt: the data fields before ptFile keep their on-disk offsets");
 #endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E

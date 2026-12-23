@@ -287,7 +287,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
     return 0;
 }
 
-// A4Q3 Hell's Forge — ActiveFilter (fpActiveFilter): predicate deciding if the quest is "active" for a target. True only for Deckard Cain (monstats 0xf6) when Hell's Forge is not Completed/RewardAwaits, the quest is introduced, the internal stateFlag is set, and the player hasn't yet received the hammer (bGotHammer==0). Gates Cain's give-the-hammer gossip. No state writes.
+// A4Q3 Hell's Forge — ActiveFilter (pActiveFilter): predicate deciding if the quest is "active" for a target. True only for Deckard Cain (monstats 0xf6) when Hell's Forge is not Completed/RewardAwaits, the quest is introduced, the internal stateFlag is set, and the player hasn't yet received the hammer (bGotHammer==0). Gates Cain's give-the-hammer gossip. No state writes.
 // 1.14d mac: 002383bf
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == 0xf6) {
@@ -682,13 +682,13 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestSpecificData->nHammerDropCount++;
 }
 
-// A4Q3 Hell's Forge — InitData: quest constructor. Wires up the state-function table (slots 0,2,3,4,8,9,0xa,0xb,0xd,0xe -> the Q28 callbacks above), fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_AbleGoToAct4, nQuestIdReal=QUEST_HellsForge, nInitNo=4, the single Cain (0xf6) gossip entry (string 0x2a6), then allocates and zero-inits the 0x20-byte D2QuestDataA4Q3Strc (forge flags: bForgeQuestAccepted, bGotHammer, drop counters, gem quality, etc).
+// A4Q3 Hell's Forge — InitData: quest constructor. Wires up the state-function table (slots 0,2,3,4,8,9,0xa,0xb,0xd,0xe -> the Q28 callbacks above), pActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_AbleGoToAct4, nQuestIdReal=QUEST_HellsForge, nInitNo=4, the single Cain (0xf6) gossip entry (string 0x2a6), then allocates and zero-inits the 0x20-byte D2QuestDataA4Q3Strc (forge flags: bForgeQuestAccepted, bGotHammer, drop counters, gem quality, etc).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q3.cpp
 // 1.14d mac: 0023842f
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pQuestSpecificData.pA4Q3 = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->nStateFlag = 0;
@@ -698,7 +698,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nSequenceQuestId = QUEST_AbleGoToAct4;
     pQuestData->nQuestIdReal = QUEST_HellsForge;
     pQuestData->nInitNo = 4;
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->pStatusFilter = 0;
     pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;

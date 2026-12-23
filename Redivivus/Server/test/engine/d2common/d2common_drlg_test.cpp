@@ -40,7 +40,7 @@ D2DrlgActStrc * WorldAct() {
 // The level, laid out if it was not yet (its layout comes from the act seed and its id).
 D2DrlgLevelStrc * GetLevel(eD2LevelId eLevel) {
     D2DrlgLevelStrc * pLevel = Drlg::GetLevelAndAlloc(WorldAct()->pDrlg, eLevel);
-    if (pLevel && !pLevel->pRoomExFirst) {
+    if (pLevel && !pLevel->ptRoomFirst) {
         Drlg::InitLevel(pLevel);
     }
     return pLevel;
@@ -57,7 +57,7 @@ void LoadRoomEx(D2RoomExStrc * p) {
 // of the level, the ones loaded before included. D2cScope removes the ones loaded here.
 std::vector<ROOM *> LoadRooms(D2DrlgLevelStrc * pLevel, bool (*pPick)(D2RoomExStrc *)) {
     std::vector<ROOM *> t;
-    for (D2RoomExStrc * p = pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
+    for (D2RoomExStrc * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
         if (!pPick || pPick(p)) {
             LoadRoomEx(p);
         }
@@ -604,7 +604,7 @@ TEST_CASE("d2common: adding and removing room data leaves the activation counts 
     ROOM * pRoom = tRooms[0];
     D2RoomExStrc * pRoomEx = pRoom->pRoomEx;
     std::map<D2RoomExStrc *, std::vector<int> > tBefore;
-    for (D2RoomExStrc * p = pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
+    for (D2RoomExStrc * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
         std::vector<int> v;
         for (int i = 0; i < (int)_countof(p->awRoomsInList); ++i) {
             v.push_back(p->awRoomsInList[i]);
@@ -620,7 +620,7 @@ TEST_CASE("d2common: adding and removing room data leaves the activation counts 
     CHECK(pRoomEx->fRoomStatus <= 1);
     Dun::RemoveRoomData(pAct, LEVEL_Crypt, nTX, nTY, pRoom);
     if (!nHeld) {
-        for (D2RoomExStrc * p = pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
+        for (D2RoomExStrc * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
             for (int i = 0; i < (int)_countof(p->awRoomsInList); ++i) {
                 CHECK(p->awRoomsInList[i] == tBefore[p][i]);
             }
@@ -661,7 +661,7 @@ TEST_CASE("d2common: spawn locations land in their level and at the waypoint whe
             const int nCX = b.WorldPosition.x + b.WorldSize.x / 2 - 2 + d;
             const int nCY = b.WorldPosition.y + b.WorldSize.y / 2 - 2 - d;
             D2RoomExStrc * pWant = nullptr;
-            for (D2RoomExStrc * p = pLevel->pRoomExFirst; p && !pWant; p = p->pRoomExNext) {
+            for (D2RoomExStrc * p = pLevel->ptRoomFirst; p && !pWant; p = p->pRoomExNext) {
                 const D2DrlgCoordsStrc c = p->sCoords;
                 if (nCX >= c.WorldPosition.x && nCX < c.WorldPosition.x + c.WorldSize.x && nCY >= c.WorldPosition.y && nCY < c.WorldPosition.y + c.WorldSize.y) {
                     pWant = p;

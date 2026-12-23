@@ -17,7 +17,7 @@ namespace D2Common::DATATBLS::MonsterTbls {
 
 // MonStatsGetMonStats2 as the game inlines it: the MonStats2 record of a MonStats line.
 static D2_FORCEINLINE D2MonStats2Txt * TXT_MonStats_GetMonStats2Inline(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats) {
       const int32_t nMonStats2Id = ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
       if (nMonStats2Id >= 0 && nMonStats2Id < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
         return ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id;
@@ -41,7 +41,7 @@ static D2_FORCEINLINE int32_t TXT_MonStats_GetBaseIdInline(int32_t nClassId) {
 static D2_FORCEINLINE int32_t TXT_MonStats_GetUnitBaseIdInline(UNIT * pUnit) {
     if (Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
       const int32_t nBaseId = TXT_MonStats_GetBaseIdInline(pUnit->nClassId);
-      if (nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      if (nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nMonsterStats) {
         return nBaseId;
       }
     }

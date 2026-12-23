@@ -248,7 +248,7 @@ static ::UNIT * __stdcall sSpawnMonsterGroup(::SGAMEDATA * pGame, ROOM * pRoom, 
     ::UNIT* pUnit;
     uint32_t nMinionCount;
     int32_t nMinionIdx;
-    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatLine = 0;
     } else {
       pMonStatLine = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
@@ -333,13 +333,13 @@ static uint32_t __stdcall sSpawnUniquePackInRoom(ROOM * pRoom, ::SGAMEDATA * pGa
 
 // Resolves the effective monster class ID for spawning in a given level, handling variant substitution. For Fallen (baseId=0x13) and Zombie (baseId=0x3a), remaps to level-appropriate variants based on eLevelId (BlackMarsh, TamoeHighland, PitLevel1/2). Returns the original nClassId unchanged if no substitution applies or if out of MonStats bounds.
 static int32_t sCheckSpawnForLevel(int32_t nClassId, eD2LevelId eLevelId) {
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     int32_t nBaseId = !pMonStatsTxt ? nClassId : pMonStatsTxt->BaseId;
     if (nBaseId < 0) {
       return nClassId;
     }
 
-    int32_t nMonStatsSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    int32_t nMonStatsSize = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     if (nBaseId >= nMonStatsSize) {
       return nClassId;
     }
@@ -374,7 +374,7 @@ static int32_t sCheckSpawnForLevel(int32_t nClassId, eD2LevelId eLevelId) {
 
 // dummy_ClampIndex: the index check ahead of dummy's switch, an inline function with two returns as the original inlined it.
 static inline int dummy_ClampIndex(int nIndex) {
-    if (nIndex < 0 || nIndex >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nIndex < 0 || nIndex >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
         return -1;
     }
     return nIndex;
@@ -409,7 +409,7 @@ static ::UNIT * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, ROO
     BOOL _bObjColFlag;
     bool bRescueQuestDone;
     bool bObjColFlag;
-    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     if (!pMonStats) {
       return nullptr;
     }
@@ -448,7 +448,7 @@ static ::UNIT * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, ROO
     if (!_bObjColFlag) {
       return pMonster;
     }
-    if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nClassId == 0x1b0) {
+    if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nClassId == 0x1b0) {
       _bRescueQuestDone = 0;
       UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x23b, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), pGame, pRoom, true, 0, _bRescueQuestDone);
       return pMonster;
@@ -467,7 +467,7 @@ static ::UNIT * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, ROO
 // 1.14d mac: 001de3b6
 // SPAWN_SanitizeClassId: a monstats class id, or -1 when it is out of range; inlined into its callers.
 static inline int SPAWN_SanitizeClassId(int nClassId) {
-    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return -1;
     }
 
@@ -481,8 +481,8 @@ static inline int SPAWN_SanitizeClassId(int nClassId) {
 
     ::UNIT* pMonster = nullptr;
     BOOL bMonStatsId = TRUE;
-    if (nMonCode >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      nMonCode -= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    if (nMonCode >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
+      nMonCode -= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
       int nSuperUniques = D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount();
       if (nMonCode >= nSuperUniques) {
         nMonCode -= nSuperUniques;
@@ -882,7 +882,7 @@ static void __stdcall sInitWanderingForLevel(::SGAMEDATA * pGame, eD2LevelId eLe
 
 // 1.14d mac: 001df94d
 void __fastcall TrySpawnWanderingMonster(::SGAMEDATA * pGame, ROOM * pRoom) {
-    if ((D2_SeedRoll(pRoom ? &pRoom->sSeed : nullptr) & 0x7fff) || pRoom->nClientsCount) {
+    if ((D2_SeedRoll(pRoom ? &pRoom->sSeed : nullptr) & 0x7fff) || pRoom->nNumClients) {
       return;
     }
 

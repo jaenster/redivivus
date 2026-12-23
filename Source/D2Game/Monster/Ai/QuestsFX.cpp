@@ -295,7 +295,7 @@ static void __stdcall sQuestFxKillMonstersAroundBoss(::SGAMEDATA * pGame, ::UNIT
       D2Common::Units::UnitFinds::InitUnitFindData(pGame->pMemoryPool, &sUnitFindData, pRoom, nPosX, nTargetPosY, nRadius, nullptr, &sUnitFindArg);
       D2Common::Units::UnitFinds::UnitFindCullRange(&sUnitFindData);
       for (nPosX = 0; nPosX < sUnitFindData.nCountedUnits; nPosX++) {
-        pFoundUnit = sUnitFindData.pUnitsArray->aFoundUnitsList[nPosX];
+        pFoundUnit = sUnitFindData.phUnitsArray->aFoundUnitsList[nPosX];
         if (pFoundUnit && UnitGetType(pFoundUnit) == UNIT_MONSTER) {
           nErrorLine = D2Common::Stats::StatsEx::StatsGetAlignment(pFoundUnit);
           bIsNeutral = FALSE;

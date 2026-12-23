@@ -154,7 +154,7 @@ int __stdcall FindChargedSkill(UNIT * pUnit, int32_t nSkillId, int32_t nSkillLev
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0;
     }
-    if (nSkillId < 0 || nSkillId >= Items::sgptDataTable->nTxtSkillsCount || nSkillLevel <= 0 || nSkillLevel > 63) {
+    if (nSkillId < 0 || nSkillId >= Items::sgptDataTable->nNumSkills || nSkillLevel <= 0 || nSkillLevel > 63) {
       return 0;
     }
 
@@ -931,7 +931,7 @@ int32_t __fastcall PropertyFuncCharges(int32_t nType, UNIT * pUnit, UNIT * pItem
 
     const eD2Skills eSkill = pProperty->fparam;
     // codegen-chosen: the skills-record lookup written out in place, its record-pointer test kept
-    if ((int)eSkill >= 0 && (int)eSkill < Items::sgptDataTable->nTxtSkillsCount && &Items::sgptDataTable->pTxtSkills[eSkill]) {
+    if ((int)eSkill >= 0 && (int)eSkill < Items::sgptDataTable->nNumSkills && &Items::sgptDataTable->pTxtSkills[eSkill]) {
       int nSkillLevel = pProperty->nModMax;
       if (!nSkillLevel) {
         nSkillLevel = (Items::GetItemDataItemLevel(pItemUnit) - Skills::GetReqLevel(eSkill)) / 4 + 1;
@@ -1125,7 +1125,7 @@ int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, UNIT * pUnit, UNI
     int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->nModMin, pProperty->nModMax);
 
     int32_t nSkillId = pProperty->fparam;
-    if (nSkillId < 0 || nSkillId >= Items::sgptDataTable->nTxtSkillsCount) {
+    if (nSkillId < 0 || nSkillId >= Items::sgptDataTable->nNumSkills) {
       return 0;
     }
 
@@ -1907,7 +1907,7 @@ uint32_t __fastcall AddSkillBonus(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D
     }
 
     uint32_t nSkillId = pProperty->fparam;
-    if (!((int)nSkillId >= 0 && (int)nSkillId < Items::sgptDataTable->nTxtSkillsCount)) {
+    if (!((int)nSkillId >= 0 && (int)nSkillId < Items::sgptDataTable->nNumSkills)) {
       return 0;
     }
 
@@ -1956,7 +1956,7 @@ uint32_t __fastcall AddSkillOnEvent(uint32_t nType, UNIT * pUnit, UNIT * pUnit2,
     }
 
     eD2Skills eSkill = pProperty->fparam;
-    if ((int)eSkill < 0 || (int)eSkill >= Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill < 0 || (int)eSkill >= Items::sgptDataTable->nNumSkills) {
       return 0;
     }
 
@@ -2047,7 +2047,7 @@ uint32_t __fastcall AddSkillCharges(uint32_t nType, UNIT * pUnit, UNIT * pUnit2,
     }
 
     const eD2Skills eSkill = pProperty->fparam;
-    if ((int)eSkill < 0 || (int)eSkill >= Items::sgptDataTable->nTxtSkillsCount || !Skills::GetLine(eSkill)) {
+    if ((int)eSkill < 0 || (int)eSkill >= Items::sgptDataTable->nNumSkills || !Skills::GetLine(eSkill)) {
       return 0;
     }
 

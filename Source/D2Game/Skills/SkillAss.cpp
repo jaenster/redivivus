@@ -56,7 +56,7 @@ typedef void (__fastcall *PFN_StatExpireCallback)(::UNIT * pUnit, eD2States eSta
 namespace D2Game::SKILLS::SkillAss {
 
 D2MonEquipTxt * __fastcall GetVelocityAndSpreadForMissile(int32_t nMonStatsId) {
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return nullptr;
     }
@@ -141,7 +141,7 @@ BOOL __fastcall SrvStFuncMartialArtsCharge(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 // Adds one charge level (max 3) to an Assassin charge-up state (eState) on pUnit. Allocates a new stat list if none exists for the state, attaches skill/level modifier stats, and sets a decay timer via auralencalc. On each new charge level increments the eUnitStat counter and evaluates aurastat[1]/aurastatcalc[1] to add the bonus stat value. Triggers SetState and D2StatesTogglegfx to show the visual charge state.
 static BOOL __stdcall sAddChargeUpStack(::SGAMEDATA * pGame, eD2Skills eSkill, int32_t nSkillLevel, eD2States eState, eD2UnitStat eUnitStat, ::UNIT * pUnit) {
     short int sAuraStat;
-    D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillRecord) {
       return 0;
     }
@@ -194,8 +194,8 @@ BOOL __fastcall SrvDoFuncChargeUpStackMelee(::SGAMEDATA * pGame, ::UNIT * pUnit,
       return 0;
     }
 
-    pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (pSkillRecord && pSkillRecord->aurastate >= 0 && (int)pSkillRecord->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && pSkillRecord->aurastat[0] >= 0 && (int)pSkillRecord->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
+    pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (pSkillRecord && pSkillRecord->aurastate >= 0 && (int)pSkillRecord->aurastate < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillRecord->aurastat[0] >= 0 && (int)pSkillRecord->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       uint8_t* pCombatQueueEntry;
       memset(&sDamage, 0, sizeof(sDamage));
       sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
@@ -250,7 +250,7 @@ BOOL __fastcall SrvDoFuncElementalChargeRelease(::SGAMEDATA * pGame, ::UNIT * pU
 static void __stdcall sHandleWarCryStun(D2StatListExStrc * pStatList, D2DamageStrc * pDamage, ::UNIT * pUnit) {
     ::UNIT* pTarget;
     eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
     }
@@ -332,7 +332,7 @@ static void __stdcall AddChargeUpDamageRange(::UNIT * pUnit, D2StatListExStrc * 
 // Charge-up on-event damage applier (prgdam==3). Reads skill/level/charge-count from pStatList, calls SetDamageOnEvent to stamp elemental damage onto pDamage, and for Cold-type skills at charge 2-3 adds a freeze duration bonus (cold length / SkilParam1). Sets result flag 0x4000.
 void __stdcall ApplyChargeUpDamage(::UNIT * pUnit, D2StatListExStrc * pStatList, D2DamageStrc * pDamage) {
     eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
     }
@@ -378,7 +378,7 @@ static void __stdcall sApplyChargeUpConvertDamage(::UNIT * pUnit, D2StatListExSt
     int32_t nPhysConvertPct;
     int32_t nValue;
     eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return;
     }
@@ -450,7 +450,7 @@ void __fastcall ApplyProgressiveDamageToTarget(::UNIT * pUnit, D2DamageStrc * pD
         pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nChargeStateIdx].nStateId);
         if (pStatList) {
           eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-          if ((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+          if ((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
             pSkillTxt = D2Common::Skills::GetLine(eSkill);
             if (pSkillTxt) {
               switch (pSkillTxt->prgdam) {
@@ -490,7 +490,7 @@ void __fastcall DispatchChargeUpDamage(::UNIT * pUnit, D2DamageStrc * pDamage) {
         pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nChargeStateIdx].nStateId);
         if (pStatList) {
           eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-          if ((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+          if ((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
             pSkillTxt = D2Common::Skills::GetLine(eSkill);
             if (pSkillTxt) {
               nProgressiveDamageType = pSkillTxt->prgdam;
@@ -533,7 +533,7 @@ uint32_t __fastcall AreaCallbackApplyCopiedDamage(D2SkillCallbackContextStrc * p
 
 // 1.14d mac: 0024969f
 int32_t __fastcall GetChargeUpMissile(::UNIT * pUnit, int32_t nSkillId) {
-    D2SkillsTxt* pSkillTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillTxt) {
       return -1;
     }
@@ -542,7 +542,7 @@ int32_t __fastcall GetChargeUpMissile(::UNIT * pUnit, int32_t nSkillId) {
     }
 
     short int eAuraState = pSkillTxt->aurastate;
-    if (!(eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
+    if (!(eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return (int)pSkillTxt->srvmissile[1];
     }
 
@@ -558,7 +558,7 @@ int32_t __fastcall GetChargeUpMissile(::UNIT * pUnit, int32_t nSkillId) {
 // Returns the charge-level-indexed prgcalc value for a charge-up skill. If the skill has the charge-up flag (bit 2) and a valid aurastate with an active stat list, selects prgcalc[0..2] by clamped charge level (1/2/3); otherwise falls back to prgcalc[0]. Returns 0 if skill id is out of range.
 // 1.14d mac: 00249777
 uint32_t __fastcall GetChargeUpCalcValue(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -567,7 +567,7 @@ uint32_t __fastcall GetChargeUpCalcValue(::UNIT * pUnit, eD2Skills eSkill, int32
     }
 
     short int eAuraState = pSkillTxt->aurastate;
-    if (eAuraState < 0 || (int)eAuraState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if (eAuraState < 0 || (int)eAuraState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->prgcalc[0], eSkill, nSkillLvl);
     }
     if (pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
@@ -591,7 +591,7 @@ BOOL __fastcall SrvDoFuncChargeReleaseAreaExplosion(::SGAMEDATA * pGame, ::UNIT 
     uint32_t nTargetX;
     uint32_t nTargetY;
     eD2Skills eSkillSaved = eSkill;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -632,7 +632,7 @@ BOOL __fastcall SrvDoFuncChargeReleaseCircleSpawn(::SGAMEDATA * pGame, ::UNIT * 
     uint32_t nTargetX;
     uint32_t nTargetY;
     uint32_t sSeedAdvanced = D2_SeedRoll(&pUnit->sSeed);
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -875,7 +875,7 @@ BOOL __fastcall SrvDoFuncChargeReleaseMissileRing(::SGAMEDATA * pGame, ::UNIT * 
       return 0;
     }
 
-    D2SkillsTxt* pSkillTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxtBase) {
       return 0;
     }
@@ -896,7 +896,7 @@ BOOL __fastcall SrvDoFuncChargeReleaseMultiElementScatter(::SGAMEDATA * pGame, :
     uint32_t nTargetX;
     eD2Skills eSkillSlot;
     uint32_t dwSeed = D2_SeedRoll(&pUnit->sSeed);
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -926,7 +926,7 @@ BOOL __fastcall SrvDoFuncChargeReleaseGroundStrike(::SGAMEDATA * pGame, ::UNIT *
     uint32_t nTargetX;
     eD2Skills eSkillSlot;
     uint32_t dwSeed = D2_SeedRoll(&pUnit->sSeed);
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -985,7 +985,7 @@ BOOL __fastcall SrvDoFuncChargeReleaseRandomMissileBurst(::SGAMEDATA * pGame, ::
     uint32_t dwSeed = D2_SeedRoll(&pUnit->sSeed);
     ::SGAMEDATA* pGameCopy = pGame;
     D2Common::Seed::InitSeedParam666(&sSeedCopy, dwSeed);
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -1203,7 +1203,7 @@ static void __stdcall sD2CalcKickDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, D2S
         sDamage.wResultFlags |= 0xc;
       }
 
-      D2SkillsTxt* pKickTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+      D2SkillsTxt* pKickTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
       int nEnDmgPct;
       if (!pKickTxt) {
         nEnDmgPct = 0;
@@ -1228,7 +1228,7 @@ static void __stdcall sD2CalcKickDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, D2S
 
 // 1.14d mac: 0024aa12
 BOOL __fastcall SrvStFuncDragonTalon(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkilsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkilsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkilsTxt) {
       return 0;
     }
@@ -1349,7 +1349,7 @@ BOOL __fastcall CastScatterMissiles(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
 
 // 1.14d mac: 0024b100
 BOOL __fastcall SrvDoFuncChargeReleaseScatterMissiles(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxtBase) {
       return 0;
     }
@@ -1374,12 +1374,12 @@ BOOL __fastcall SrvDoFuncChargeReleaseScatterMissiles(::SGAMEDATA * pGame, ::UNI
 ::UNIT * __fastcall CreateSummon(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nX, uint32_t nSpawnY, D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLvl) {
     eD2MonsterAnimMode eAnimMode;
     const int32_t nMonClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, (int*)&eAnimMode, nullptr, nullptr);
-    if (nMonClassId < 0 || nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nMonClassId < 0 || nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return nullptr;
     }
 
     int32_t nPetType = pSkillsTxt->pettype;
-    if (nPetType < 0 || nPetType >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
+    if (nPetType < 0 || nPetType >= D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
       nPetType = 0;
     }
 
@@ -1442,7 +1442,7 @@ BOOL __fastcall SrvDoFuncSummonBladeSentinel(::SGAMEDATA * pGame, ::UNIT * pUnit
     int32_t nAnimMode;
     uint32_t nTargetY;
     uint32_t nTargetX;
-    D2SkillsTxt* pSkillTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxtBase) {
       return 0;
     }
@@ -1485,7 +1485,7 @@ BOOL __fastcall SrvDoFuncSummonBladeSentinel(::SGAMEDATA * pGame, ::UNIT * pUnit
 BOOL __fastcall SrvDoFuncSummonTrapSentry(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nTargetX;
     eD2Skills eSkillSlot;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -1504,7 +1504,7 @@ BOOL __fastcall SrvDoFuncSummonTrapSentry(::SGAMEDATA * pGame, ::UNIT * pUnit, e
 // Generic Assassin skill melee attack resolver. Computes to-hit (CalcToHit + progressive_tohit stat), runs DamageCalcHitCheck; on hit applies progressive damage, elemental enhancement, conversion percent, SetDamageOnEvent, offensive damage calculation, and DispatchChargeUpDamage. Always finalises with DamageCalcAndApplyDamage.
 static void __stdcall sSkillMeleeAttack(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nSkillLvl, eD2Skills eSkill, ::UNIT * pUnit2) {
     D2DamageStrc sDamage;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return;
     }
@@ -1587,7 +1587,7 @@ void __fastcall ClearAllChargeUpStates(::UNIT * pUnit) {
     }
 
     int* pStateFlags = D2Common::DATATBLS::ItemStats::UnitGetStateListStateFlagsThunk(pUnit);
-    int nStateWordCount = D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f;
+    int nStateWordCount = D2Common::ITEMS::Items::sgptDataTable->nStates + 0x1f;
     nStateWordCount = nStateWordCount / 32;
     memcpy(aStateBitWords, pStateFlags, nStateWordCount * sizeof(aStateBitWords[0]));
     int nStateIdBitBase = 0;
@@ -1692,7 +1692,7 @@ uint32_t __fastcall ApplyTimedStateWithCurseExpiry(D2SkillCallbackContextStrc * 
 // 1.14d mac: 0024bc9a
 BOOL __fastcall SrvDoFuncCloakOfShadows(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
-    if (!pSkillTxt || pSkillTxt->aurastate < 0 || pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pSkillTxt->aurastate)) {
+    if (!pSkillTxt || pSkillTxt->aurastate < 0 || pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nStates || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pSkillTxt->aurastate)) {
       return 0;
     }
 
@@ -1724,7 +1724,7 @@ BOOL __fastcall SrvDoFuncCloakOfShadows(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkill, 0);
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
     D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, pSkillTxt->aurastate, 1);
-    if (pSkillTxt->auratargetstate < 0 || pSkillTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if (pSkillTxt->auratargetstate < 0 || pSkillTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
 
@@ -1934,7 +1934,7 @@ static void __stdcall sApplyLevelScaledBuffs(::SGAMEDATA * pGame, D2SkillsTxt * 
       return;
     }
 
-    D2SkillsTxt* pSkillsTxt2 = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt2 = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt2) {
       nHpBonusPerLevelPct = 0;
     } else {
@@ -1984,7 +1984,7 @@ BOOL __fastcall SrvDoFuncSummonShadowClone(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -1996,7 +1996,7 @@ BOOL __fastcall SrvDoFuncSummonShadowClone(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     uint8_t byPetType = pSkillTxt->pettype;
-    if (byPetType >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
+    if (byPetType >= D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
       byPetType = 0;
     }
 
@@ -2020,7 +2020,7 @@ BOOL __fastcall SrvDoFuncSummonShadowClone(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     EquipSummonItems(pGame, pUnit, pSummon, eSkill, nSkillLvl, nLevel, 0);
     GAME::Event::RemoveUnitTimersByType(pGame, pSummon, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pSummon, 2, pGame->dwGameFrame + 0x14, 0, 0);
-    if (pSkillTxt->aurastate > 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if (pSkillTxt->aurastate > 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nStates) {
       D2Common::DATATBLS::ItemStats::SetState(pSummon, (int)pSkillTxt->aurastate, 1);
     }
 
@@ -2088,7 +2088,7 @@ BOOL __fastcall SrvDoFuncDragonTailFireExplosion(::SGAMEDATA * pGame, ::UNIT * p
     D2DamageStrc sDamage;
     D2DamageStrc sFireExplosionDamage;
     D2DamageStrc* pExplosionDamage;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -2285,7 +2285,7 @@ BOOL __fastcall SrvDoFuncMindBlast(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     uint32_t nCursorY;
     uint32_t nCursorX;
     int32_t nSkillLvlOrig = nSkillLvl;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -2310,7 +2310,7 @@ BOOL __fastcall SrvDoFuncMindBlast(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     sDamage.dwHitFlags |= pSkillTxt->HitFlags;
     sMindBlastArgs.pDamage = &sDamage;
     sMindBlastArgs.nConvertChance = D2Common::Skills::GetParam45WithDiminishing(nSkillLvlOrig, eSkill);
-    D2SkillsTxt* pSkillsTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     int32_t nConvertChanceValue;
     if (!pSkillsTxt) {
       nConvertChanceValue = 0;
@@ -2319,7 +2319,7 @@ BOOL __fastcall SrvDoFuncMindBlast(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     }
 
     sMindBlastArgs.nConvertLength = nConvertChanceValue;
-    D2SkillsTxt* pSkillsTxt2 = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt2 = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     int32_t nStunChanceValue;
     if (!pSkillsTxt2) {
       nStunChanceValue = 0;
@@ -2390,7 +2390,7 @@ BOOL __fastcall SrvDoFuncDragonFlight(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
 // SrvStFunc for charge-up state application (index 28). Validates the charge-up missile via GetChargeUpMissile; if present, evaluates auralencalc for duration, refreshes the aura state via D2UpdateState, allocates a timed stat list via SetStateWithExpiryTime, populates it with aura stats + modifierlist_skill/level, and toggles the state GFX. Returns 1 on success.
 // 1.14d mac: 0024e2bb
 BOOL __fastcall SrvStFuncBladeShield(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -2411,7 +2411,7 @@ BOOL __fastcall SrvStFuncBladeShield(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     }
 
     short int sAuraState = pSkillsTxt->aurastate;
-    if (!(sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    if (!(sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
       return 0;
     }
 
@@ -2442,7 +2442,7 @@ BOOL __fastcall SrvStFuncBladeShield(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
 BOOL __fastcall SrvDoFuncVenomBladeShieldAreaPulse(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
     eD2Skills eSkillOrig = eSkill;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -2494,7 +2494,7 @@ BOOL __fastcall SrvDoFuncBladeShieldSpinDamage(::SGAMEDATA * pGame, ::UNIT * pUn
     D2DamageStrc sDamage;
     D2SkillAreaDamageArgStrc sAreaDamageArgs;
     eD2Skills eSkillId = eSkill;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -2528,13 +2528,13 @@ BOOL __fastcall SrvDoFuncBladeShieldSpinDamage(::SGAMEDATA * pGame, ::UNIT * pUn
 // 1.14d mac: 0024e8cc
 BOOL __fastcall SrvDoFuncBladeShieldActivate(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL bIsInTown;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
 
     short int eAuraState = pSkillsTxt->aurastate;
-    if (!(eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    if (!(eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
       return 0;
     }
 

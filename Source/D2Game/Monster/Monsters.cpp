@@ -610,7 +610,7 @@ uint32_t __fastcall CheckMonTypeHasFlag(::UNIT * pUnit, int32_t nMonTypeFlag) {
     }
 
     int nMonStatId = UnitGetClass(pUnit);
-    pMonStatsTxt = nMonStatId >= 0 && nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatId : nullptr;
+    pMonStatsTxt = nMonStatId >= 0 && nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatId : nullptr;
     if (pMonStatsTxt && pMonStatsTxt->MonType >= 0 && (int)pMonStatsTxt->MonType < D2Common::ITEMS::Items::sgptDataTable->nTxtMonTypeSize && nMonTypeFlag >= 0 && nMonTypeFlag < D2Common::ITEMS::Items::sgptDataTable->nTxtMonTypeSize) {
       return *(uint32_t*)((uint8_t*)D2Common::ITEMS::Items::sgptDataTable->pTxtMonTypeUnknown + (D2Common::ITEMS::Items::sgptDataTable->nMonTypeEquivRowDwords * nMonTypeFlag + ((int)pMonStatsTxt->MonType >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[(int)pMonStatsTxt->MonType & 0x1f];
     }
@@ -1182,8 +1182,8 @@ static ::UNIT * __stdcall sSpawnMonsterInternal(int32_t nClassId, ::SGAMEDATA * 
 
 static int32_t sGetMinion1MonstatId(::UNIT * pUnit) {
     int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
-    if (pMonStatsTxt && pMonStatsTxt->minion1 >= 0 && pMonStatsTxt->minion1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    if (pMonStatsTxt && pMonStatsTxt->minion1 >= 0 && pMonStatsTxt->minion1 < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return pMonStatsTxt->minion1;
     }
 
@@ -1201,7 +1201,7 @@ static void __stdcall sSpawnMinionsForBoss(D2RoomCoordListStrc * pCoordList, int
     }
 
     int32_t nMinion1ClassId = sGetMinion1MonstatId(pUnit);
-    if (!(nMinion1ClassId >= 0 && nMinion1ClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nMinion1ClassId >= 0 && nMinion1ClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return;
     }
 
@@ -1331,7 +1331,7 @@ void __fastcall MonumodApplyChampionStats(::UNIT * pUnit, int32_t nIndex, BOOL b
     }
 
     int nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     if (!(pMonStatsTxt && bUnique)) {
       return;
     }
@@ -1800,7 +1800,7 @@ void __fastcall ExtraStrong(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
       nDamageBonus = pDiffLevels->ChampionDamageBonus * nDamageBonus / 100;
       nToHitBonus = pDiffLevels->ChampionDamageBonus * nToHitBonus / 100;
       int32_t nBaseClassId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
-      if (nBaseClassId >= 0 && nBaseClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseClassId == 0x76) {
+      if (nBaseClassId >= 0 && nBaseClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nBaseClassId == 0x76) {
         nDamageBonus /= 2;
       }
     }
@@ -1816,7 +1816,7 @@ void __fastcall ExtraFast(::UNIT * pUnit, int32_t nIndex, BOOL bUnknown) {
     }
 
     int nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     if (!pMonStatsTxt) {
       return;
     }
@@ -2114,8 +2114,8 @@ void __fastcall ApplyAmplifyDamageCurse(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       return;
     }
 
-    D2SkillsTxt* pSkillsTxt = 0x42 < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + 0x42 : nullptr;
-    if (!pSkillsTxt || pSkillsTxt->aurastat[0] < -1 || pSkillsTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nNumStats || pSkillsTxt->auratargetstate < 0 || pSkillsTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    D2SkillsTxt* pSkillsTxt = 0x42 < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + 0x42 : nullptr;
+    if (!pSkillsTxt || pSkillsTxt->aurastat[0] < -1 || pSkillsTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nNumStats || pSkillsTxt->auratargetstate < 0 || pSkillsTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return;
     }
 
@@ -2161,7 +2161,7 @@ void __fastcall CastAmplifyDamageOnHit(::SGAMEDATA * pGame, ::UNIT * pUnit, uint
     if (nAmplifySkillLvl < 1) {
       nAmplifySkillLvl = 1;
     }
-    D2SkillsTxt* pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount > (int)SKILL_AmplifyDamage ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[SKILL_AmplifyDamage] : nullptr;
+    D2SkillsTxt* pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->nNumSkills > (int)SKILL_AmplifyDamage ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[SKILL_AmplifyDamage] : nullptr;
     if (!pSkillsTxt) {
       return;
     }
@@ -2923,7 +2923,7 @@ void __fastcall OnDeathTryScheduleRevive(::SGAMEDATA * pGame, ::UNIT * pUnit, ui
     if (nAlignment) {
       return;
     }
-    if (!pUnit || (nClassIdTmp = UnitGetClass(pUnit) , nClassIdTmp < 0) || nClassIdTmp >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (!pUnit || (nClassIdTmp = UnitGetClass(pUnit) , nClassIdTmp < 0) || nClassIdTmp >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = 0;
     } else {
       pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassIdTmp;
@@ -2944,7 +2944,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUn
     BOOL _bIsDead;
     bool bIsDead;
     int nClassId;
-    D2MonStatsTxt* pMonStatsTxt = !pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? 0 : D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+    D2MonStatsTxt* pMonStatsTxt = !pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? 0 : D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     _bIsDead = UnitIsDead(pUnit);
     if (!_bIsDead) {
@@ -3096,7 +3096,7 @@ void __fastcall AoEPhysicalDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t 
     D2DamageStrc sDamage;
     int32_t nRadius;
     int nMonStatsId;
-    if (!pUnit || (nMonStatsId = UnitGetClass(pUnit) , nMonStatsId < 0) || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (!pUnit || (nMonStatsId = UnitGetClass(pUnit) , nMonStatsId < 0) || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = 0;
     } else {
       pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
@@ -3159,7 +3159,7 @@ void __fastcall SuicideExplosion(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t n
     int32_t bIsMultiplayer;
     int32_t nMonClassId;
     D2MonStatsTxt* pMonStatsTxt;
-    if (!pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (!pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = 0;
     } else {
       pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
@@ -3963,11 +3963,11 @@ void __fastcall SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, ::UNIT * pAttack
       return;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = nClassId < pDataTables->nTxtMonStatsSize ? pDataTables->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId < pDataTables->nMonsterStats ? pDataTables->pTxtMonStats + nClassId : nullptr;
     if (pMonStatsTxt) {
       nClassId = (int)pMonStatsTxt->BaseId;
     }
-    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nClassId != 0x4e) {
+    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats || nClassId != 0x4e) {
       return;
     }
 
@@ -3986,7 +3986,7 @@ void __fastcall ApplyDamageCritical(::UNIT * pAttacker, ::UNIT * pUnit, D2Damage
     }
 
     int nMonStatsId = UnitGetClass(pAttacker);
-    D2MonStatsTxt* pMonStats = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStats = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!(pMonStats && pMonStats->Crit != '\0')) {
       return;
     }

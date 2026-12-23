@@ -32,7 +32,7 @@ __attribute__((noinline)) inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSki
 
 // GetLine as the game inlines it at its call sites.
 static inline D2SkillsTxt * TXT_Skills_GetLineInline(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills) {
       return ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
     }
 

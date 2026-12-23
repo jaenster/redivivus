@@ -132,7 +132,7 @@ TEST_CASE("d2common: monster missiles per animation mode") {
     // Every monster's A1 column reads its own missile field, a missiles.txt row or -1.
     const int nMissiles = D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize;
     int nShooters = 0;
-    for (int nClass = 0; nClass < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize; nClass += 3) {
+    for (int nClass = 0; nClass < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats; nClass += 3) {
         t->u.nClassId = nClass;
         t->u.eAnimMode.field_1c = 4;
         const int nMissile = Mon::GetMissileForAnimEvent(&t->u, 0);
@@ -265,7 +265,7 @@ TEST_CASE("d2common: summon and spawn modes come from skills.txt and monstats.tx
     CHECK(Mon::SummonOrSpawnMode(&t->u, 0, -1, 0, &nMode, &nX, &nY) == -1);
 
     // The monstats.txt spawn columns, offset from the monster.
-    for (int nClass = 0; nClass < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize; nClass += 5) {
+    for (int nClass = 0; nClass < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats; nClass += 5) {
         t->u.nClassId = nClass;
         D2MonStatsTxt * p = MonTbls::MonStatsGetLine(nClass);
         nMode = -5;

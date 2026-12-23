@@ -557,8 +557,8 @@ void __fastcall ItemDroppedCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
 }
 
-// A3Q1 Lam Esen's Tome operate fn (OperateFn 28). When the source unit is dead/absent and the attacker has not completed the quest, drops the tome (item code 0x20626262) via RewardItemToDrop, installs the gossip/NPC handlers (Q18_Callback_00/_11), advances the state flag to 3 and broadcasts state 1. If already completed it only plays a sound.
-// Slot from objects.txt OperateFn 28.
+// A3Q1 Lam Esen's Tome operate fn (bOperateFunction 28). When the source unit is dead/absent and the attacker has not completed the quest, drops the tome (item code 0x20626262) via RewardItemToDrop, installs the gossip/NPC handlers (Q18_Callback_00/_11), advances the state flag to 3 and broadcasts state 1. If already completed it only plays a sound.
+// Slot from objects.txt bOperateFunction 28.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 // 1.14d mac: 0022c369
 BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperation) {
@@ -785,8 +785,8 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlag = 0;
     pQuestData->nQuestIdReal = QUEST_LamEsensTome;
     pQuestData->nInitNo = 4;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_BladeOfTheOldReligion;
     D2QuestDataA3Q1Strc* pQuestSpecificData = D2_NEW_POOL_AT(pQuestData->pGame->pMemoryPool, D2QuestDataA3Q1Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x3ad);

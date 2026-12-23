@@ -40,7 +40,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2RoomCollisionGridStrc {
 #pragma pack(push, 1)
 struct ROOM {
     /* 0x00 */ struct ROOM * * ppRoomList; // Array of adjacent/near active rooms
-    /* 0x04 */ uint32_t nClientsMax; // Capacity of phClients array
+    /* 0x04 */ uint32_t nMaxClients; // Capacity of phClients array
     /* 0x08 */ struct D2DrlgRoomTilesStrc * pRoomTiles; // Wall/floor/roof tile data arrays
     /* 0x0C */ int nIdleTicks; // Ticks since last client present (0 when clients in room)
     /* 0x10 */ struct D2RoomExStrc * pRoomEx; // Back-pointer to DRLG room
@@ -54,11 +54,11 @@ struct ROOM {
     /* 0x30 */ int dwUnk0x30; // Unknown field
     /* 0x34 */ int eFlags; // Room flags: bit0=initialized, bit1=unitInactiveProcessed, bit2=updateLocked
     /* 0x38 */ uint32_t nLastDeadGUIDs[4]; // Ring of the last four dead unit GUIDs. DUNGEON 1875 does (&base)[idx] = nUnitGUID with idx advanced as (idx + 1) & 3, so this is one array, not four scalars.
-    /* 0x48 */ struct D2ClientStrc * * phClients; // Array of client pointers (struct D2ClientStrc*[nClientsMax])
+    /* 0x48 */ struct D2ClientStrc * * phClients; // Array of client pointers (struct D2ClientStrc*[nMaxClients])
     /* 0x4C */ D2DrlgRoomCoordsStrc tCoords; // Room coordinates in subtile and tile space
     /* 0x6C */ D2SeedStrc sSeed; // Room RNG seed
     /* 0x74 */ struct UNIT * pUnitList; // Head of unit linked list (via pRoomFirstUnit)
-    /* 0x78 */ int nClientsCount; // Current number of clients in phClients array
+    /* 0x78 */ int nNumClients; // Current number of clients in phClients array
     /* 0x7C */ struct ROOM * pDrlgRoomNext; // Next room in act room linked list (D2DrlgActStrc.pRoom)
 };
 #pragma pack(pop)

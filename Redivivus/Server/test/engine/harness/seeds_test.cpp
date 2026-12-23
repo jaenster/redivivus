@@ -77,7 +77,7 @@ TEST_CASE("harness: WorldPlayer stands a joined player in the Blood Moor and tak
         CHECK(tPlayer.X() == nX);
         CHECK(tPlayer.Y() == nY);
         CHECK(tPlayer.Room() == D2cRoomAt(nX, nY));
-        CHECK(tPlayer.Client()->pRoom == tPlayer.Room());
+        CHECK(tPlayer.Client()->hRoom == tPlayer.Room());
         // No active room that far out.
         CHECK_FALSE(tPlayer.MoveTo(nX + 100000, nY));
     }

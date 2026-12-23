@@ -48,7 +48,7 @@ bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTarge
 // installs Q30_Callback_00 as state handler[0], points pNpcMessages at aNpcGossipData (Tyrael 0x198,
 // gossip string 0x29c, menu entry), marks bIsActive, clears state flags + per-quest union, and sets
 // nQuestIdReal=QUEST_SpokeToMalachai (internal Q30, the hidden Act-4 Tyrael Act4->Act5 transition slot;
-// NOT one of the 3 public Act-4 quests). Wires fpStatusFilter=StatusFilter, fpActiveFilter=ActiveFilter.
+// NOT one of the 3 public Act-4 quests). Wires pStatusFilter=StatusFilter, pActiveFilter=ActiveFilter.
 // No quest-state reads/writes here — pure registration.
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 #endif // D2_MODULE_D2Game

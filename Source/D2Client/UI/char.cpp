@@ -575,7 +575,7 @@ int32_t __stdcall BuildStatWindowDescriptions() {
     }
 
     int nMonIdx = GAME::Select::GetConstant13Y();
-    D2MonStatsTxt* pMonStatsTxt = nMonIdx >= 0 && nMonIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonIdx : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonIdx >= 0 && nMonIdx < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonIdx : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -829,7 +829,7 @@ static void __stdcall sDrawStatWindowII(int32_t bUpperEnabled, int32_t bLowerEna
     int nX = gaStatWindowRowLayout[nBtnIndex * 6 + 2] + Inv::gnPanelOffsetX;
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x103f), nX, nY, 0, 0);
     int nMonsterIdx = GAME::Select::GetConstant13X();
-    D2MonStatsTxt* pMonStatsTxt = nMonsterIdx >= 0 && nMonsterIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterIdx : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonsterIdx >= 0 && nMonsterIdx < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterIdx : nullptr;
     if (!pMonStatsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
       exit(-1);

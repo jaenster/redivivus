@@ -193,7 +193,7 @@ TEST_CASE("d2game players: quests NpcWantsInteract asks the act's active filters
                 SetAllStates(pGame, nState, 0);
                 bool bExpected = false;
                 for (D2QuestDataStrc * p = pGame->pQuestControl->pQuestData; p; p = p->pPrev) {
-                    if (p->nAct == nAct && p->fpActiveFilter && p->fpActiveFilter(p, kaNpcs[i], tPlayer.pUnit, pRecord, tNpc.Get())) {
+                    if (p->nAct == nAct && p->pActiveFilter && p->pActiveFilter(p, kaNpcs[i], tPlayer.pUnit, pRecord, tNpc.Get())) {
                         bExpected = true;
                         break;
                     }

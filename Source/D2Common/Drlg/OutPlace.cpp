@@ -2277,7 +2277,7 @@ static void __stdcall sSetWarpConnectionsBetweenTwoAreas(D2DrlgStrc * pDrlgStrc,
 static void AllocOrthForAdjacentLevel(D2DrlgLevelStrc * pLevelData, eD2LevelId eLevel) {
     D2DrlgStrc* pDrlg;
     D2DrlgLevelDataWildernessLevel* pLevelDataBase = pLevelData->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    D2DrlgLevelStrc* pLevel = GetLevelAndAlloc(pLevelData->pDrlg, eLevel);
+    D2DrlgLevelStrc* pLevel = GetLevelAndAlloc(pLevelData->ptDrlg, eLevel);
     eDrlgDirection eDirection = GetDirectionFromCoordinates(&pLevelData->sCoordinatesAndSize, &pLevel->sCoordinatesAndSize);
     DrlgRoom::AllocDrlgOrth(&pLevelDataBase->pOrthData, pLevel, eDirection, (uint32_t)(pLevel->eDrlgType == 2));
 }
@@ -2300,7 +2300,7 @@ static void __stdcall sAllocDrlgLevelFromLevelIdToLevelId(D2DrlgStrc * pDrlg, eD
         for (nVisCount = 0; nVisCount < 8; nVisCount++) {
           if (pVisArray[nVisCount] && pWarpIds[nVisCount] == -1) {
             pLevelData = pCurLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-            pLevel = GetLevelAndAlloc(pCurLevel->pDrlg, pVisArray[nVisCount]);
+            pLevel = GetLevelAndAlloc(pCurLevel->ptDrlg, pVisArray[nVisCount]);
             eDirection = GetDirectionFromCoordinates(&pCurLevel->sCoordinatesAndSize, &pLevel->sCoordinatesAndSize);
             DrlgRoom::AllocDrlgOrth(&pLevelData->pOrthData, pLevel, eDirection, (uint32_t)(pLevel->eDrlgType == 2));
           }
@@ -2372,7 +2372,7 @@ static D2DrlgLevelStrc * sFixDrlgLevelForSpiderForest(D2DrlgLevelStrc * pLevel) 
 
     D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_SpiderForest);
     int nPlaced = 1;
-    D2DrlgStrc* pDrlg = pLevel->pDrlg;
+    D2DrlgStrc* pDrlg = pLevel->ptDrlg;
     D2PoolManagerStrc* pMemPool = pDrlg->pMemoryPool;
     int nSizeX = pLevelDefs->SizeX[pDrlg->nDifficulty];
     int nSizeY = pLevelDefs->SizeY[pDrlg->nDifficulty];
@@ -2823,7 +2823,7 @@ retry:
 
 D2DrlgLevelStrc * __stdcall FixDrlgLevelForLowerKurast(D2DrlgLevelStrc * pLevel) {
     D2DrlgLevelStrc* pSubLevel;
-    D2DrlgStrc* pDrlgActMisc = pLevel->pDrlg;
+    D2DrlgStrc* pDrlgActMisc = pLevel->ptDrlg;
     int nHalfParentSizeX = pLevel->sCoordinatesAndSize.WorldSize.x / 2;
     int nYOffset = 0;
     eD2LevelId eLevel = LEVEL_LowerKurast;

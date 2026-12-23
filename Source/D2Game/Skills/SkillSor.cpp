@@ -47,7 +47,7 @@ static void sOnInfernoExpire(::UNIT * pUnit, ::SGAMEDATA * pGame) {
     if (pUnit) {
       int nMonStatIdx;
       nMonStatIdx = UnitGetClass(pUnit);
-      if (nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      if (nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
         nMonStatIdx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatIdx].MonStatsEx;
         D2MonStats2Txt* pMonStatsExTxt = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatIdx : nullptr;
         if (pMonStatsExTxt) {
@@ -63,7 +63,7 @@ using ::D2Common::Units::GetTypeInline;
 
 // Per-tick server handler for the Sorceress Inferno skill. Validates the skill/missile records, retrieves the cursor target position, then spawns an Inferno missile each tick for as many frames as the calc specifies. For monsters using Inferno it manages the inferno state and schedules the end-anim event via SetEvent; for players it sets up the anim timer events.
 BOOL __fastcall InfernoCastInfernoTick(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl2, eMissilesId eMissileId) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt || (int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
@@ -120,7 +120,7 @@ BOOL __fastcall InfernoCastInfernoTick(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
 // 1.14d mac: 0026f075
 BOOL __fastcall InfernoBeginOrContinueChannel(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl2, eMissilesId eMissileId) {
     int nCalcDuration;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -160,7 +160,7 @@ BOOL __fastcall InfernoBeginOrContinueChannel(::SGAMEDATA * pGame, ::UNIT * pUni
 
 // 1.14d mac: 0026f2d8
 BOOL __fastcall SrvStFuncInfernoChannel(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -195,7 +195,7 @@ BOOL __fastcall SrvStFuncTargetInAuraRange(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -251,7 +251,7 @@ BOOL __fastcall SrvStFuncTargetInAuraRange(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
 // 1.14d mac: 0026f54b
 BOOL __fastcall SrvStFuncThunderStorm(::SGAMEDATA * pGame, ::UNIT * pAttacker, eD2Skills eD2Skill, int nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eD2Skill >= 0 && (int)eD2Skill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eD2Skill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eD2Skill >= 0 && (int)eD2Skill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eD2Skill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -319,7 +319,7 @@ BOOL __fastcall SrvDoFuncChargedBolt(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -374,8 +374,8 @@ void __fastcall SetFrozenArmorState(::UNIT * pUnit, eD2States eState, D2StatList
 BOOL __fastcall SrvDoFuncArmor(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2StatListExStrc* pStatsEx;
     int iAuraEvent;
-    /* Set State (Armor buff), set Auratarget event, event, event func */ D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillTxt && pSkillTxt->aurastate >= 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    /* Set State (Armor buff), set Auratarget event, event, event func */ D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (!(pSkillTxt && pSkillTxt->aurastate >= 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
       return 0;
     }
     if (pUnit) {
@@ -429,7 +429,7 @@ BOOL __fastcall SrvDoFuncArmor(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
 // 1.14d mac: 0026fbd3
 BOOL __fastcall SrvDoFuncInferno(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL bResult;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       eMissilesId eMissileId;
       eMissileId = (eMissilesId)pSkillsTxt->srvmissile[1];
@@ -503,7 +503,7 @@ uint32_t __fastcall ApplyStaticFieldToUnit(D2SkillCallbackContextStrc * pContext
 // 1.14d mac: 0026fc47
 BOOL __fastcall SrvDoFuncStatic(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2StaticFieldArgStrc sStaticArgs;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -530,7 +530,7 @@ BOOL __fastcall SrvDoFuncStatic(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
 // Server-side skill DoFunc 21 (Telekinesis). Validates the casting player isn't busy/trading and has a target. On a player/monster target: rejects town targets and attacker/target, rolls vs skill Param1 for a knockback chance, builds a D2DamageStrc via AddRandomSkillDamage, applies skill ResultFlags/HitFlags/HitClass (plus knockback flag 9), then applies damage and hit calc. On an object target: triggers InteractWithObject (remote use). On an item target: telekinetically picks up the item to inventory if it is a scroll/gold/potion/missile/key type, else plays a deny sound. Returns TRUE on success, FALSE on validation failure.
 // 1.14d mac: 00270145
 BOOL __fastcall SrvDoFuncTelekenis(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt || !pUnit || UnitGetType(pUnit) != UNIT_PLAYER || PLAYER::Player::GetPlayerTradeTickOrBusy(pUnit)) {
       return 0;
     }
@@ -609,7 +609,7 @@ BOOL __fastcall SrvDoFuncNovaFrostNova(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2SkillsTxt* pSkillTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxtBase) {
       return 0;
     }
@@ -629,11 +629,11 @@ BOOL __fastcall SrvDoFuncNovaFrostNova(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
 // Server do-func shared by Blaze and Energy Shield (skill 23 dispatch). Validates the skill's aurastat and aurastate entries in skills.txt, allocates a timed stat list via SetStateWithExpiryTime (duration = auralencalc), applies passive stats via D2SetPassiveStatsFromSkills, records skill/level modifier stats, then iterates the up-to-3 auraevent entries to register aura target events via D2SetAuraTargetEvent and D2SetAuraEvent.
 // 1.14d mac: 00270593
 BOOL __fastcall SrvDoFuncBlazeEnergyShield(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
-    if (!(pSkillTxt->aurastat[0] >= -1 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats && pSkillTxt->aurastate >= 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    if (!(pSkillTxt->aurastat[0] >= -1 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats && pSkillTxt->aurastate >= 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
       return 0;
     }
 
@@ -696,7 +696,7 @@ void __fastcall BlazePath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
     eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
     int nSkillLvlSaved = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
-    if (!((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
+    if (!((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills)) {
       return;
     }
     if (nSkillLvlSaved < 0) {
@@ -803,7 +803,7 @@ BOOL __fastcall SrvDoFuncEnchant(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills 
     int32_t nValue;
     D2StateExArgStrc sStateArg;
     ::UNIT* pEnchantTarget;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -816,7 +816,7 @@ BOOL __fastcall SrvDoFuncEnchant(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills 
     if (pSkillTxt->aurastate < 0) {
       return 0;
     }
-    if ((int)pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
 
@@ -864,7 +864,7 @@ BOOL __fastcall SrvDoFuncEnchant(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills 
 
 // 1.14d mac: 00270e38
 BOOL __fastcall SrvDoFuncChainLighting(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -890,7 +890,7 @@ BOOL __fastcall SrvDoFuncChainLighting(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
 // Generic server do-func (skill 151) that fires a single directional missile from a skill's srvmissilea entry. Sets UNITFLAG_SKSRVDOFUNC, evaluates calc[0] as a target-distance parameter stored on the missile via SetTargetX, computes delta-X/Y from caster to target unit (GetTargetEx), spawns the missile via CreatingAMissile with those deltas, and stores the calc[0] value as the missile's target-X to drive its range cutoff.
 // 1.14d mac: 00270f3a
 BOOL __fastcall SrvDoFuncFireDirectionalMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -952,7 +952,7 @@ BOOL __fastcall SrvDoFuncTeleport(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
 BOOL __fastcall SrvDoFuncMeteorBlizzard(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t _bCollisionOk;
     bool bCollisionOk;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -1008,7 +1008,7 @@ BOOL __fastcall SrvDoFuncThunderStorm(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
     }
 
     const eMissilesId eMissileId = (eMissilesId)pSkillsTxt->srvmissile[1];
-    if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || pSkillsTxt->aurastate < 0 || pSkillsTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || pSkillsTxt->aurastate < 0 || pSkillsTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
 
@@ -1105,7 +1105,7 @@ BOOL __fastcall ItemEventSorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEv
     if (!pSkillTxt) {
       return 0;
     }
-    if (pSkillTxt->aurastate < 0 || pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize || !D2Common::Stats::StatsEx::GetStatsByState(pUnit, pSkillTxt->aurastate)) {
+    if (pSkillTxt->aurastate < 0 || pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nStates || !D2Common::Stats::StatsEx::GetStatsByState(pUnit, pSkillTxt->aurastate)) {
       return 0;
     }
 
@@ -1174,7 +1174,7 @@ BOOL __fastcall SrvDoFuncHydra(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
     // Static local variables (originally global data)
     static uint32_t gnSkillMissileCount_Hydra[3] = { 0xffffffff, 0x0, 0x1 }; D2_STATIC_GUARD(gnSkillMissileCount_Hydra, "D2Game::SKILLS::SkillSor::SrvDoFuncHydra::gnSkillMissileCount_Hydra");
 
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -1186,7 +1186,7 @@ BOOL __fastcall SrvDoFuncHydra(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
     }
 
     const int nPetType = (char)pSkillTxt->pettype;
-    if (nPetType < 0 || nPetType >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
+    if (nPetType < 0 || nPetType >= D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
       return 0;
     }
 

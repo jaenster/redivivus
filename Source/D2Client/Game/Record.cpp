@@ -86,7 +86,7 @@ namespace D2Client::GAME::Record {
 void __stdcall AllocGameRecord() {
     D2GameRecordStrc* pRecord = D2_NEW_AT(D2GameRecordStrc, ".\\GAME\\Record.cpp", 0x35);
     pRecord->nEntrySize = 0;
-    pRecord->nPlaybackIndex = 0;
+    pRecord->nRecordReadCurr = 0;
     gpCurrentGameRecord->pNext = pRecord;
     pRecord->pNext = 0;
     gpCurrentGameRecord = pRecord;
@@ -136,13 +136,13 @@ void __stdcall SaveGameRecordToFile() {
     HANDLE hFile = CreateFileA("Record.dr1", 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
     D2GameRecordStrc* pBlock = &gsGameRecordContext;
     sHeader.nVersion = 1;
-    sHeader.nBlockCount = 1;
+    sHeader.nHolders = 1;
     while (pBlock->pNext) {
-      ++sHeader.nBlockCount;
+      ++sHeader.nHolders;
       pBlock = pBlock->pNext;
     }
 
-    sHeader.nLastBlockEntries = pBlock->nEntrySize - 500 + sHeader.nBlockCount * 500;
+    sHeader.nLastBlockEntries = pBlock->nEntrySize - 500 + sHeader.nHolders * 500;
     sHeader.nStepCount = Game::GetEntryIndex();
     sHeader.dwSeed = D2Common::DUNGEON::Dungeon::GetInitSeedFromAct(Game::ghAct);
     uint32_t dwHeaderSize = 0x14;
@@ -175,18 +175,18 @@ void __stdcall LoadGameRecordFromFile() {
       /* HANDLE hObject for CloseHandle */ gbIsRecording = 0;
       gbIsPlaybackActive = 0;
     } else {
-      for (nBlockIndex = 0; nBlockIndex < gGameRecordHeader.nBlockCount; nBlockIndex++) {
+      for (nBlockIndex = 0; nBlockIndex < gGameRecordHeader.nHolders; nBlockIndex++) {
         if (nBlockIndex) {
           pBlock = D2_NEW_AT(D2GameRecordStrc, ".\\GAME\\Record.cpp", 0x35);
           pBlock->nEntrySize = 0;
-          pBlock->nPlaybackIndex = 0;
+          pBlock->nRecordReadCurr = 0;
           gpCurrentGameRecord->pNext = pBlock;
           pBlock->pNext = 0;
           gpCurrentGameRecord = pBlock;
         }
         if (gGameRecordHeader.nLastBlockEntries <= 0x1f4) {
           gsGameRecordContext.nEntrySize = gGameRecordHeader.nLastBlockEntries;
-          if (nBlockIndex + 1 != gGameRecordHeader.nBlockCount) {
+          if (nBlockIndex + 1 != gGameRecordHeader.nHolders) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100);
             exit(-1);
           }
@@ -314,7 +314,7 @@ void __stdcall RecordCurrentStep() {
       return;
     }
 
-    int nPlaybackPos = gpCurrentGameRecord->nPlaybackIndex;
+    int nPlaybackPos = gpCurrentGameRecord->nRecordReadCurr;
     if (nPlaybackPos >= 500) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x189);
       exit(-1);
@@ -331,11 +331,11 @@ void __stdcall RecordCurrentStep() {
     while (true) {
       ReplayRecordedWindowMessage(pEntry);
       pBlock = gpCurrentGameRecord;
-      gpCurrentGameRecord->nPlaybackIndex++;
-      if (!pBlock->pNext && pBlock->nEntrySize == pBlock->nPlaybackIndex) {
+      gpCurrentGameRecord->nRecordReadCurr++;
+      if (!pBlock->pNext && pBlock->nEntrySize == pBlock->nRecordReadCurr) {
         break;
       }
-      if (pBlock->nPlaybackIndex >= 500) {
+      if (pBlock->nRecordReadCurr >= 500) {
         pBlock = pBlock->pNext;
         gpCurrentGameRecord = pBlock;
       }
@@ -343,7 +343,7 @@ void __stdcall RecordCurrentStep() {
         return;
       }
 
-      pEntry = pBlock->pEntry + pBlock->nPlaybackIndex;
+      pEntry = pBlock->pEntry + pBlock->nRecordReadCurr;
       if (pEntry->nGameIndex > nEntryIndex) {
         return;
       }

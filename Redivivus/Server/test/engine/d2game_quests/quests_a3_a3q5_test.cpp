@@ -681,7 +681,7 @@ TEST_CASE("quests: A3Q5 rejoin restore, the sequence filter and InitData") {
     CHECK(pQuest->nQuestIdReal == QUEST_TheBlackenedTemple);
     CHECK(pQuest->nSequenceQuestId == QUEST_TheGoldenBird);
     CHECK(pQuest->nInitNo == 6);
-    CHECK(pQuest->fpActiveFilter == A3Q5::ActiveFilter);
+    CHECK(pQuest->pActiveFilter == A3Q5::ActiveFilter);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == A3Q5::MonsterKilledCallback);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xd] == A3Q5::PlayerStartedGameCallback);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q5 != nullptr);

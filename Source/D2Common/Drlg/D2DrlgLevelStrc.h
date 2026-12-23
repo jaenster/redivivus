@@ -63,14 +63,14 @@ struct D2DrlgLevelStrc {
     /* 0x004 */ uint32_t dwFlags;
     /* 0x008 */ int nRoomExCount;
     /* 0x00C */ uint32_t nActiveCount;
-    /* 0x010 */ struct D2RoomExStrc * pRoomExFirst;
+    /* 0x010 */ struct D2RoomExStrc * ptRoomFirst;
     /* 0x014 */ D2DrlgLevelDataUnion pDrlgLevelData; // Union: struct D2LvlMazeTxt* (maze), struct D2DrlgLevelDataPresetArea* (preset), struct D2DrlgLevelDataWildernessLevel* (wilderness)
     /* 0x018 */ uint32_t nUnknown_018;
     /* 0x01C */ D2DrlgCoordsStrc sCoordinatesAndSize;
     /* 0x02C */ D2DrlgSpawnPointStrc aSpawnPoints[32]; // D2DrlgSpawnPointStrc[32] - 32 spawn points, 12 bytes each = 384 total
     /* 0x1AC */ struct D2DrlgLevelStrc * pLevelNext;
     /* 0x1B0 */ struct D2DrlgMapStrc * pDrlgMapFirst; // Head of linked list of DrlgMap entries for this level
-    /* 0x1B4 */ struct D2DrlgStrc * pDrlg;
+    /* 0x1B4 */ struct D2DrlgStrc * ptDrlg;
     /* 0x1B8 */ uint32_t nSpecialPresetCellCount;
     /* 0x1BC */ void * pnJungleDefs;
     /* 0x1C0 */ int nLevelType;

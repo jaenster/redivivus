@@ -175,7 +175,7 @@ struct UNIT {
     /* 0xD4 */ uint32_t dwTickCount;
     /* 0xD8 */ struct D2ServerCmdStrc * pServerCmd; // dwSrvTickCount(server) / pPacketList(client)
     /* 0xDC */ struct D2TimerStrc * pTimerList; // head of this unit's timer list (D2TimerStrc.pNextTimerOnUnit chain)
-    /* 0xE0 */ struct UNIT * pChangeNextUnit; // pUnitNext_0 - change list next
+    /* 0xE0 */ struct UNIT * ptChangedNext; // pUnitNext_0 - change list next
     /* 0xE4 */ struct UNIT * pListNext; // pUnitNext - hash table next
     /* 0xE8 */ struct UNIT * ptRoomNext; // pRoomFirstUnit - room unit list next
     /* 0xEC */ struct D2SUnitMsgStrc * pMsgFirst; // SUnitMsgActual

@@ -19,9 +19,9 @@
 #define D2_DEFINED_D2DataArrayStrc
 struct D2DataArrayStrc {
     /* 0x000 */ char szName[256];
-    /* 0x100 */ int numObjects; // Total capacity
+    /* 0x100 */ int nMaximumCount; // Total capacity
     /* 0x104 */ int nObjectSize; // Size of each element in bytes
-    /* 0x108 */ int bInitialized; // 0=uninitialized, 1=initialized; InitDataArray checks this
+    /* 0x108 */ int fValid; // 0=uninitialized, 1=initialized; InitDataArray checks this
     /* 0x10C */ int nNextFreeIndex; // Zeroed on init
     /* 0x110 */ int nHighestUsedIndex; // Set to -1 on init (free list head?)
     /* 0x114 */ int nTotalCount; // Zeroed on init

@@ -24,7 +24,7 @@ namespace D2Client::SKILLS::SkillsNec {
 
 // 1.14d mac: 0008fdd8
 BOOL __fastcall CltStFuncSpawnCltMissileC(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -44,7 +44,7 @@ BOOL __fastcall CltDoFuncNecCurseCenterStreamMissile(::UNIT * pUnit, eD2Skills e
     D2SkillArgStrc sSkillArg;
     int nTargetY;
     int nTargetX;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -169,7 +169,7 @@ static uint32_t __stdcall sCltSetBoneWallGfx(eD2Skills eSkill, int32_t nSkillLev
 // 1.14d mac: 0008ffe5
 BOOL __fastcall CltStFuncSpawnCltMissileCTowardTarget(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t bResult;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       eMissilesId eCltMissileC;
       eCltMissileC = (eMissilesId)pSkillsTxt->cltmissile[3];
@@ -208,7 +208,7 @@ BOOL __fastcall CltStFuncCheckCorpseSetPositionParams(::UNIT * pUnit, eD2Skills 
 
 // 1.14d mac: 000902cb
 BOOL __fastcall CltDoFuncNecTargetedMissileAtParam(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -291,7 +291,7 @@ BOOL __fastcall CltStFuncCheckSelectableCorpseSetParams(::UNIT * pUnit, eD2Skill
 int __fastcall CltCreateTeethMissiles(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t nTargetX, int32_t nTargetY, int32_t nTargetClassId) {
     D2SkillArgStrc sSkillArg;
     D2SkillsTxt* pSkillsTxt;
-    pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -386,7 +386,7 @@ BOOL __fastcall CltDoFuncNecCorpseExplosion(::UNIT * pUnit, eD2Skills eSkill, in
 int __fastcall CltCreateBoneSpearMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t nTargetX, int32_t nTargetY, int32_t nTargetClassId) {
     ::UNIT* pConfirmedTarget;
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -395,7 +395,7 @@ int __fastcall CltCreateBoneSpearMissile(::UNIT * pUnit, eD2Skills eSkill, int32
     if (nMissile < 0 || nMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
-    D2MonStatsTxt* pMonStatsTxt = nTargetClassId >= 0 && nTargetClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nTargetClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nTargetClassId >= 0 && nTargetClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nTargetClassId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -458,7 +458,7 @@ BOOL __fastcall CltDoFuncNecPoisonExplosion(::UNIT * pUnit, eD2Skills eSkill, in
 BOOL __fastcall CltStFuncCheckCasterRoomNotInTownNec(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nTargetX;
     int32_t nTargetY;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -542,7 +542,7 @@ BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(::UNIT * pUnit, eD2Ski
 // Client start-function for Necromancer Revive. Validates that the confirmed target is a revivable, consumable, convertible monster, then selects a missile type from the skill txt (cltmissilea/b/c) based on the monster's overlayHeight size class (1=medium, 3=large). Launches the selected missile with the corpse as target. Returns 1 on success, 0 if any check fails.
 // 1.14d mac: 00090c6c
 BOOL __fastcall CltStFuncSelectReviveMissileByMonsterSize(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }

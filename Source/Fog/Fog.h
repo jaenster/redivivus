@@ -110,7 +110,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncData_Line0x128 {
     /* 0x08 */ _OVERLAPPED tOverlapped; // Offset = file position, hEvent = slot event (0040a77d/0040a787)
     /* 0x1C */ D2AsyncDataCallbackStrc tCallback; // copy of the caller's completion block
     /* 0x38 */ struct D2AsyncDataSlotStrc * pSlot;
-    /* 0x3C */ void * pReadBuffer; // result/read buffer; GetResult returns this. Also the key SetRequestPriorityByBuffer matches against each Storm request's buffer base (request +0x24, IssueRequest)
+    /* 0x3C */ void * ptBuffer; // result/read buffer; GetResult returns this. Also the key SetRequestPriorityByBuffer matches against each Storm request's buffer base (request +0x24, IssueRequest)
     /* 0x40 */ uint32_t nReadSize;
     /* 0x44 */ int nPriority; // Storm read priority, always <= 0 here (SetPriority halts on > 0, 0040a88d); WaitForCompletion passes 1 directly to SetRequestPriorityByBuffer to mark the reads urgent.
     /* 0x48 */ int dwFlags;
@@ -190,9 +190,9 @@ struct D2CrashReportStrc {
 #define D2_DEFINED_D2DataArrayStrc
 struct D2DataArrayStrc {
     /* 0x000 */ char szName[256];
-    /* 0x100 */ int numObjects; // Total capacity
+    /* 0x100 */ int nMaximumCount; // Total capacity
     /* 0x104 */ int nObjectSize; // Size of each element in bytes
-    /* 0x108 */ int bInitialized; // 0=uninitialized, 1=initialized; InitDataArray checks this
+    /* 0x108 */ int fValid; // 0=uninitialized, 1=initialized; InitDataArray checks this
     /* 0x10C */ int nNextFreeIndex; // Zeroed on init
     /* 0x110 */ int nHighestUsedIndex; // Set to -1 on init (free list head?)
     /* 0x114 */ int nTotalCount; // Zeroed on init

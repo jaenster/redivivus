@@ -400,7 +400,7 @@ static void sSpawnTownTransitionsAndCaves(D2DrlgLevelStrc * pLevel) {
       return;
     }
     if (pLevel->eLevelId == 2) {
-      D2DrlgCoordStrc* pCoords = (D2DrlgCoordStrc*)&GetLevelAndAlloc(pLevel->pDrlg, 1)->sCoordinatesAndSize;
+      D2DrlgCoordStrc* pCoords = (D2DrlgCoordStrc*)&GetLevelAndAlloc(pLevel->ptDrlg, 1)->sCoordinatesAndSize;
       nMidColumn = Outdoors::SpawnPresetFarAway(pLevel, pCoords, 0x34, -1, 1, 0xf);
     } else {
       nMidColumn = Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x33, -1, 1, 0xf);

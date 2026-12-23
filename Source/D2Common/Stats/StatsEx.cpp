@@ -931,7 +931,7 @@ void __stdcall SetUnitState(UNIT * pUnit, eD2States eState, int32_t bSet) {
       return;
     }
 
-    pStatsEx->pStateFlags[(ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f) / 32 + ((int)eState >> 5)] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
+    pStatsEx->pStateFlags[(ITEMS::Items::sgptDataTable->nStates + 0x1f) / 32 + ((int)eState >> 5)] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
     D2StatesTxt* pStatesTxtLine = DATATBLS::DataTbls::StatesGetLine(eState);
     if (!pStatesTxtLine) {
       return;
@@ -990,7 +990,7 @@ int * __stdcall GetUnitGfxFlags(UNIT * pUnit) {
       return nullptr;
     }
 
-    int nStatesSize = ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f;
+    int nStatesSize = ITEMS::Items::sgptDataTable->nStates + 0x1f;
     return pStatsEx->pStateFlags + nStatesSize / 32;
 }
 
@@ -1816,7 +1816,7 @@ D2StatListExStrc * __stdcall AllocStatListEx(UNIT * pUnit, uint32_t dwFlags, fpS
     pStatsEx->fpCallback = pfnStatChangeCb;
     pStatsEx->pGame = pGame;
     pStatsEx->pOwner = pUnit;
-    int nStatesSizePadded = ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f;
+    int nStatesSizePadded = ITEMS::Items::sgptDataTable->nStates + 0x1f;
     size_t nStateFlagsAllocSize = nStatesSizePadded / 32 * 8;
     int* pStateFlags = (int*)D2_ALLOC_POOL_AT(pUnit->pMemory, nStateFlagsAllocSize, ".\\Stats\\StatsEx.cpp", 0x593);
     pStatsEx->pStateFlags = pStateFlags;

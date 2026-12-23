@@ -107,7 +107,7 @@ struct Preset {
 std::vector<Preset> MakeLevel(::SGAMEDATA * pGame, UNIT * pUnit) {
     std::vector<Preset> aPresets;
     D2DrlgLevelStrc * pLevel = D2Common::Units::UnitGetRoom(pUnit)->pRoomEx->ptDrlgLevel;
-    for (D2RoomExStrc * rx = pLevel->pRoomExFirst; rx; rx = rx->pRoomExNext) {
+    for (D2RoomExStrc * rx = pLevel->ptRoomFirst; rx; rx = rx->pRoomExNext) {
         ROOM * pRoom = D2Common::DUNGEON::Dungeon::InitRoomEx(rx);
         if (pRoom && !(pRoom->eFlags & 1)) {
             for (D2PresetUnitStrc * p = rx->pPresetUnit; p; p = p->pPresetUnitNext) {

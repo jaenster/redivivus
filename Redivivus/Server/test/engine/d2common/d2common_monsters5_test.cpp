@@ -189,7 +189,7 @@ TEST_CASE("d2common: a monster's missile comes on the frame of its attack event"
     // A monster whose A1 column names a missile.
     int nShooter = -1;
     short nMissile = -1;
-    for (int n = 0; n < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize; ++n) {
+    for (int n = 0; n < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats; ++n) {
         const short nA1 = MonTbls::MonStatsGetLine(n)->MissA1;
         if (nA1 > 0) {
             nShooter = n;

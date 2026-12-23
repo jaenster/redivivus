@@ -420,9 +420,9 @@ BOOL __fastcall SetRewardForPlayersInTower(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     return 0;
 }
 
-// A1Q5 "The Forgotten Tower" - Tower Tome operate fn (OperateFn 6), the book that starts the quest.
+// A1Q5 "The Forgotten Tower" - Tower Tome operate fn (bOperateFunction 6), the book that starts the quest.
 // Plays the object's open animation (SetEvent) when the operator unit is null/dead, makes sure the quest exists and is past introduction, sends the NPC-info packet (0x7f) to the operator and moves the quest state flag to 2 (quest log entry granted), setting bTalkedToNPC on the first transition.
-// Slot from objects.txt OperateFn 6.
+// Slot from objects.txt bOperateFunction 6.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q5.cpp
 // 1.14d mac: 0021debb
 BOOL __fastcall OperateFuncReadTowerTome(D2ObjectOperateFnArg * pOperation) {
@@ -936,7 +936,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     return;
 }
 
-// A1Q5 (The Forgotten Tower) per-game quest registration. Zeroes the state-handler table then wires the per-state callbacks: [0]=Callback_00 (gossip), [3]=Callback_03 (area/tower entry), [8]=Callback_08 (Countess/clear), [0xa]=Callback_10 (player left), [0xb]=Callback_11 (Akara dialog/turn-in), [0xd]=Callback_13 (reload). Sets nQuestIdReal=QUEST_ForgottenTower, installs the NPC gossip table (aNpcGossipData), fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_ToolsOfTheTrade (next quest), nInitNo=4, fpStatusFilter=null. Allocates the 0x120-byte (at up to twelve players) A1Q5-specific data from the game memory pool, zeroes it, and inits its GUID player-count list (SetPlayerCountToZero). Pure registration; no quest-record state I/O.
+// A1Q5 (The Forgotten Tower) per-game quest registration. Zeroes the state-handler table then wires the per-state callbacks: [0]=Callback_00 (gossip), [3]=Callback_03 (area/tower entry), [8]=Callback_08 (Countess/clear), [0xa]=Callback_10 (player left), [0xb]=Callback_11 (Akara dialog/turn-in), [0xd]=Callback_13 (reload). Sets nQuestIdReal=QUEST_ForgottenTower, installs the NPC gossip table (aNpcGossipData), pActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_ToolsOfTheTrade (next quest), nInitNo=4, pStatusFilter=null. Allocates the 0x120-byte (at up to twelve players) A1Q5-specific data from the game memory pool, zeroes it, and inits its GUID player-count list (SetPlayerCountToZero). Pure registration; no quest-record state I/O.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q5.cpp
 // 1.14d mac: 0021e6ca
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -953,9 +953,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlagPrev = 0;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->pStatusFilter = 0;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pSequence = SequenceFilter;
     D2QuestDataA1Q5Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA1Q5Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q5.cpp", 0x40f);
     pQuestData->pQuestSpecificData.pA1Q5 = pQuestSpecificData;

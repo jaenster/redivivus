@@ -208,7 +208,7 @@ D2MonsterRegionFieldStrc * __fastcall InitSpawnCount(D2MonsterRegionStrc * * ppM
       return nullptr;
     }
 
-    if (nMonStatId >= 0 && nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nMonStatId >= 0 && nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       int nMonStatsExId = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatId].MonStatsEx;
       D2MonStats2Txt* pMonStatsExTxt = nMonStatsExId >= 0 && nMonStatsExId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExId : nullptr;
       if (pMonStatsExTxt && (uint8_t)pMonStatsExTxt->TotalPieces > 2) {

@@ -375,7 +375,7 @@ int32_t __fastcall GetUnitToken(::UNIT * pUnitStrc, eD2UnitType eUnitType, int n
         }
       case UNIT_MONSTER:
         {
-          D2MonStatsTxt* pMonStatsTxt = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nId] : nullptr;
+          D2MonStatsTxt* pMonStatsTxt = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nId] : nullptr;
           if (!pMonStatsTxt) {
             return 0;
           }
@@ -1476,8 +1476,8 @@ int32_t __fastcall CalcMaxSpriteHeight(::UNIT * pUnit, uint8_t * pbyLayerCount, 
         nBuilt = DC6AssignParams(&sGfxData, pUnit, nullptr, nPaletteShift, nFrame, &nOutItemClassId, nLayerId, -1);
         if (nBuilt) {
           nSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
-          if (nSpriteLoaded && sGfxData.pDC6Block) {
-            nOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(sGfxData.pDC6Block);
+          if (nSpriteLoaded && sGfxData.hCel) {
+            nOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(sGfxData.hCel);
             nOffsetY -= UI::Path::DrawGetWorldOffsetY();
             nSpriteY = D2Common::Units::GetScreenY(pUnit) + nOffsetY;
             if (nSpriteY > *pOutMaxY) {
@@ -1523,13 +1523,13 @@ void __fastcall GetOverlayDimensions(::UNIT * pUnit, int nPaletteShift, uint32_t
     }
 
     int nCofBuilt = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
-    if (!(nCofBuilt && sGfxData.pDC6Block)) {
+    if (!(nCofBuilt && sGfxData.hCel)) {
       return;
     }
 
-    uint32_t nWidth = D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.pDC6Block);
+    uint32_t nWidth = D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.hCel);
     *pOutWidth = nWidth;
-    int32_t nHeight = D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block);
+    int32_t nHeight = D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.hCel);
     *pOutHeight = nHeight;
 }
 
@@ -1544,8 +1544,8 @@ uint32_t __fastcall IsUnitSpriteOnScreen(::UNIT * pUnit, int32_t nWorldX, int32_
       D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
       if (DC6AssignParams(&sGfxData, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), nFrameNumber, &nWorldY, 1, -1) && D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1)) {
-        if (sGfxData.pDC6Block) {
-          return IsDC6BlockOnScreen(sGfxData.pDC6Block, nScreenX, nScreenY, 0);
+        if (sGfxData.hCel) {
+          return IsDC6BlockOnScreen(sGfxData.hCel, nScreenX, nScreenY, 0);
         }
       }
     }

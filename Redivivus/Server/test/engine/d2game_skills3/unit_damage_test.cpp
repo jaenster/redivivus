@@ -352,7 +352,7 @@ namespace d2game_skills3_dmg {
 D2HirelingTxt * FirstRogue() {
     for (int nId = 0; nId < 64; nId++) {
         D2HirelingTxt * p = D2Common::DATATBLS::MonsterTbls::GetHirelingText(1, nId, 1);
-        if (p && p->id == nId) {
+        if (p && p->nId == nId) {
             return p;
         }
     }
@@ -370,13 +370,13 @@ TEST_CASE("skills3: DamageSetUnitToLevel gives a mercenary twice the experience 
     ::SGAMEDATA * pGame = Game();
     D2HirelingTxt * pRow = FirstRogue();
     REQUIRE(pRow != nullptr);
-    UNIT * pMerc = D2Game::UNIT::SUNITNPC::CreateMerc(pGame, pOwner, (uint16_t)pRow->nNameFirst, 0x1234, (uint16_t)pRow->id, pRow->classId, 0);
+    UNIT * pMerc = D2Game::UNIT::SUNITNPC::CreateMerc(pGame, pOwner, (uint16_t)pRow->wNameFirst, 0x1234, (uint16_t)pRow->nId, pRow->classId, 0);
     REQUIRE(pMerc != nullptr);
     D2PetDataStrc tPet;
     memset(&tPet, 0, sizeof(tPet));
     tPet.nSeed = 0x1234;
-    tPet.nNameId = pRow->nNameFirst;
-    tPet.nType = pRow->id;
+    tPet.nNameId = pRow->wNameFirst;
+    tPet.nType = pRow->nId;
     D2Game::PLAYER::PlayerPets::PetsUpdatePetData(pOwner, PETTYPE_hireable, (int32_t)pMerc->dwId, &tPet);
     const int nLevel = pRow->level + 2;
     D2Game::Monster::MonsterAI::MercApplyLevelStats(pGame, pOwner, pMerc, nLevel);
@@ -384,7 +384,7 @@ TEST_CASE("skills3: DamageSetUnitToLevel gives a mercenary twice the experience 
     const int32_t nOwnerLevel = Stat(pOwner, UNITSTAT_level);
     // The owner has to be above the mercenary (0x0057e860 returns otherwise).
     SetStat(pOwner, UNITSTAT_level, 40);
-    D2HirelingTxt * pAt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(1, pRow->id, nLevel);
+    D2HirelingTxt * pAt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(1, pRow->nId, nLevel);
     REQUIRE(pAt != nullptr);
     const uint32_t nOld = (uint32_t)StatsEx::GetUnitStat(pMerc, UNITSTAT_experience, 0);
     const int nTarget = nLevel + 3;

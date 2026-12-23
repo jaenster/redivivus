@@ -121,7 +121,7 @@ BOOL __fastcall IsCharacterNameFree(char * szCharName, char * szCharNameOut);
 // FALSE when nobody holds the name.
 BOOL __fastcall FindSeatByName(const char * szCharName, int32_t * pnClientNo, uint32_t * pnGameToken);
 #endif
-// Appends an incoming save-data chunk to the client's in-progress save buffer. Looks up the client by nClientId in the QServer bucket table (under critical section), allocates pSaveGame on the first chunk, memcpys the chunk, advances nSaveOpenSize. When nSaveOpenSize reaches nTotalSize the save is complete: sets fClientFlags bit 3, runs PLAYERSAVE_CRC32MissileTable, and returns 1. Returns 0 if the QServer tables are uninitialised or the client is not found.
+// Appends an incoming save-data chunk to the client's in-progress save buffer. Looks up the client by nClientId in the QServer bucket table (under critical section), allocates pSaveGame on the first chunk, memcpys the chunk, advances nOpenSize. When nOpenSize reaches nTotalSize the save is complete: sets fClientFlags bit 3, runs PLAYERSAVE_CRC32MissileTable, and returns 1. Returns 0 if the QServer tables are uninitialised or the client is not found.
 // @sourcefile .\GAME\Clients.cpp
 int __fastcall AccumulateSaveData(uint32_t nClientId, void * buffer, uint32_t size, uint32_t nTotalSize, uint32_t dwSaveFlags, uint32_t dwUnused, uint32_t dwUnused2);
 struct D2SaveFileHeaderStrc * __fastcall GetSaveGame(struct D2ClientStrc * pClient);

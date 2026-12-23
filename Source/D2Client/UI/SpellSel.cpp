@@ -432,13 +432,13 @@ void __fastcall DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId, int32_t 
     D2GfxDataStrc sGfxData;
     D2InventoryStrc* pInventory;
     int nMouseXCheck = (int)*pSkillId;
-    D2SkillsTxt* pSkillsTxt = nMouseXCheck >= 0 && nMouseXCheck < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nMouseXCheck : nullptr;
+    D2SkillsTxt* pSkillsTxt = nMouseXCheck >= 0 && nMouseXCheck < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nMouseXCheck : nullptr;
     if (!pSkillsTxt) {
       return;
     }
 
     nMouseXCheck = (int)pSkillsTxt->skilldesc;
-    D2SkillDescTxt* pSkillDescTxt = nMouseXCheck >= 0 && nMouseXCheck < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nMouseXCheck : nullptr;
+    D2SkillDescTxt* pSkillDescTxt = nMouseXCheck >= 0 && nMouseXCheck < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nMouseXCheck : nullptr;
     if (!pSkillDescTxt) {
       return;
     }
@@ -534,13 +534,13 @@ void __fastcall DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int32_t nSki
     }
 
     int nSkill = *pSkillId;
-    D2SkillsTxt* pSkillsTxt = nSkill >= 0 && nSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[nSkill] : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkill >= 0 && nSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[nSkill] : nullptr;
     if (!pSkillsTxt) {
       return;
     }
 
     int nSkillDesc = pSkillsTxt->skilldesc;
-    D2SkillDescTxt* pSkillDescTxt = nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc[nSkillDesc] : nullptr;
+    D2SkillDescTxt* pSkillDescTxt = nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc[nSkillDesc] : nullptr;
     if (!pSkillDescTxt) {
       return;
     }
@@ -975,11 +975,11 @@ void __fastcall DrawSkillGrid(::UNIT * pUnit, int32_t nGridStartX, BOOL bWeaponS
           continue;
         }
         int nSkillId = pSkillsTxt->skill;
-        D2SkillsTxt* pSkillsTxt2 = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+        D2SkillsTxt* pSkillsTxt2 = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
         D2SkillDescTxt* pSkillDescTxt = nullptr;
         if (pSkillsTxt2) {
           int nDescId = pSkillsTxt2->skilldesc;
-          pSkillDescTxt = nDescId >= 0 && nDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nDescId : nullptr;
+          pSkillDescTxt = nDescId >= 0 && nDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nDescId : nullptr;
         }
         if (!pSkillDescTxt) {
           continue;

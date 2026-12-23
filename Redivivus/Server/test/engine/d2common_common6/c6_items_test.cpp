@@ -70,7 +70,7 @@ struct Quests {
         memset(aBytes, 0, sizeof(aBytes));
         memset(&tBuf, 0, sizeof(tBuf));
         tBuf.pBuffer = aBytes;
-        tBuf.nBitsInBuffer = 8 * (uint32_t)sizeof(aBytes);
+        tBuf.nBitLength = 8 * (uint32_t)sizeof(aBytes);
     }
 };
 
@@ -225,7 +225,7 @@ TEST_CASE("d2common: c6 items unique and set prices past 0xffff use the row's co
     Stat(pPlayer, UNITSTAT_level, 10);
 
     int nUnique = -1;
-    for (int i = 0; i < D2cTables()->nTxtUniqueItemsSize; ++i) {
+    for (int i = 0; i < D2cTables()->nNumUniqueItems; ++i) {
         const D2UniqueItemsTxt * p = ItemTbls::InvGetUniqueItemsTxtLine(i);
         if (p && p->costMult) {
             nUnique = i;
@@ -240,7 +240,7 @@ TEST_CASE("d2common: c6 items unique and set prices past 0xffff use the row's co
     D2cFreeItem(pUnique);
 
     int nSet = -1;
-    for (int i = 0; i < D2cTables()->nTxtSetItemsSize; ++i) {
+    for (int i = 0; i < D2cTables()->nNumSetItems; ++i) {
         const D2SetItemsTxt * p = ItemTbls::GetSetItemsLine(i);
         if (p && p->costMult) {
             nSet = i;
@@ -482,7 +482,7 @@ TEST_CASE("d2common: c6 items a unique id past the table loads as no unique, a m
     ENGINE_TEST_REQUIRE_DATA();
     // DeserializeFromBitBuffer: a unique's 12-bit id at or past uniqueitems.txt's size becomes -1;
     // a set id with no setitems.txt row (from 0x5d) or no sets.txt row (before) is an error.
-    REQUIRE(D2cTables()->nTxtUniqueItemsSize < 0xfff);
+    REQUIRE(D2cTables()->nNumUniqueItems < 0xfff);
     const D2ItemStatCostTxt * pMax = StatCost(UNITSTAT_maxdurability);
     {
         Writer w;

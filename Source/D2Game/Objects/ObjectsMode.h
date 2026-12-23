@@ -98,8 +98,8 @@ void __fastcall ObjmodeSpawnSiegeMonsterA(::SGAMEDATA * pGame, struct UNIT * pUn
 void __fastcall ObjmodeSpawnSiegeMonsterB(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall ObjmodeSpawnSiegeMonsterC(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall ObjmodeSpawnSiegeMonsterD(::SGAMEDATA * pGame, struct UNIT * pUnit);
-// Obelisk operate fn (OperateFn 17). If the object is closed and the player is not trading, checks the player's inventory for a gem; without one it plays a sound, with one it sets the interact target, marks the object open (update flag 3) and sends SCMD 0x58 to open the UI. When open and matching the current interaction it closes it.
-// Slot from objects.txt OperateFn 17.
+// Obelisk operate fn (bOperateFunction 17). If the object is closed and the player is not trading, checks the player's inventory for a gem; without one it plays a sound, with one it sets the interact target, marks the object open (update flag 3) and sends SCMD 0x58 to open the UI. When open and matching the current interaction it closes it.
+// Slot from objects.txt bOperateFunction 17.
 // @sourcefile .\OBJECTS\ObjMode.cpp
 BOOL __fastcall OperateFuncUseObelisk(struct D2ObjectOperateFnArg * pOperation);
 uint32_t __fastcall UnitIsAlive(struct UNIT * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
@@ -141,7 +141,7 @@ BOOL __fastcall OperateFuncSpawnWeaponDrop(struct D2ObjectOperateFnArg * pOperat
 BOOL __fastcall OperateFuncDetonateExplosiveBarrel(struct D2ObjectOperateFnArg * pOperation);
 BOOL __fastcall OperateFuncActivateSimple(struct D2ObjectOperateFnArg * pOperation);
 BOOL __fastcall OperateFuncUnknown1(struct D2ObjectOperateFnArg * pOperation);
-// Server entry-point for a player interacting with a world object. Looks up the object unit by nUnitId/pUId, reads its ObjectsTxt record, and guards against interaction while the player is trading, has interact state set, or is holding a cursor item (except for class 0x10b). Dispatches to OBJECTSOPERATEFN[pTxt->OperateFn] with a fully populated D2ObjectOperateFnArg. Skips classes 0x79, 0x7a, and 0x16. Halts with an unrecoverable error if OperateFn >= 0x65.
+// Server entry-point for a player interacting with a world object. Looks up the object unit by nUnitId/pUId, reads its ObjectsTxt record, and guards against interaction while the player is trading, has interact state set, or is holding a cursor item (except for class 0x10b). Dispatches to OBJECTSOPERATEFN[pTxt->bOperateFunction] with a fully populated D2ObjectOperateFnArg. Skips classes 0x79, 0x7a, and 0x16. Halts with an unrecoverable error if bOperateFunction >= 0x65.
 BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, struct UNIT * pUnit, uint16_t nUnitId, DWORD pUId, int * pTxt);
 ::SGAMEDATA * __fastcall Interact(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nObjectType, DWORD nGid);
 void __fastcall UpdateCollisionOnModeChange(::SGAMEDATA * pGame, struct UNIT * pPlayer, DWORD nGid);
@@ -198,7 +198,7 @@ struct UNIT * * __fastcall ObjmodeRollChestDrops(struct D2ObjectOperateFnArg * p
 BOOL __fastcall OperateFuncOpenChestNoMonster(struct D2ObjectOperateFnArg * pOperation);
 BOOL __fastcall OperateFuncOpenContainer(struct D2ObjectOperateFnArg * pOperation);
 void __fastcall ObjmodeRollChestLoot(::SGAMEDATA * pGame, struct UNIT * pUnit);
-// OperateFn for trap-chest objects. When the chest object is in Death mode (closed/triggered): if the operating player has the Kick skill, sets the chest as skill target and starts the Kick mode via StartModeID. Clears UNITFLAG_TARGETABLE and removes collision on the chest. Rolls two seeds: one to conditionally spawn a monster (sObjmodeSpawnMonsterFromObject, p < 1/10000), one to drop items (RollChestDrops, p < 21%). Schedules an object-mode event after FrameCnt[1] frames. When chest returns to Neutral, clears player interact info.
+// bOperateFunction for trap-chest objects. When the chest object is in Death mode (closed/triggered): if the operating player has the Kick skill, sets the chest as skill target and starts the Kick mode via StartModeID. Clears UNITFLAG_TARGETABLE and removes collision on the chest. Rolls two seeds: one to conditionally spawn a monster (sObjmodeSpawnMonsterFromObject, p < 1/10000), one to drop items (RollChestDrops, p < 21%). Schedules an object-mode event after FrameCnt[1] frames. When chest returns to Neutral, clears player interact info.
 BOOL __fastcall OperateFuncOpenTrapChestSkillTrigger(struct D2ObjectOperateFnArg * pOperation);
 // Object operate callback for an unlocked (no-lock) chest. Advances the chest's D2SeedStrc RNG, then on a roll below 90/100 calls RollChestDrops (ITEMTYPE_None1) and sets update-flag 5 on success. On a failed roll (empty chest): sets update-flag 1 and schedules two game events — a frame-delayed open-animation event and a loot-despawn event 20 frames later. Returns 0 in all paths.
 BOOL __fastcall OperateFuncOpenUnlockedChest(struct D2ObjectOperateFnArg * pOperation);

@@ -87,7 +87,7 @@ inline void FreeUnit(UNIT * pUnit) {
 
 inline D2MonStatsTxt * MonStats(int nClass) {
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
-    if (nClass < 0 || nClass >= pTables->nTxtMonStatsSize) {
+    if (nClass < 0 || nClass >= pTables->nMonsterStats) {
         return nullptr;
     }
     return pTables->pTxtMonStats + nClass;

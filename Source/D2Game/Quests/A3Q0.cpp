@@ -116,8 +116,8 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pQuestSpecificData.pA3Q0 = pQuestSpecificData;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestData->nQuestIdReal = QUEST_SpokeToHratli;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
 }
 
 } // namespace D2Game::Quests::QUESTS::A3Q0

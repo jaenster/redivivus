@@ -28,7 +28,7 @@ namespace D2Client::SKILLS::SkillsSor {
 // 1.14d mac: 0009208b
 BOOL __fastcall CltDoFuncSorLinearMissileCount(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillsTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxtBase) {
       return 0;
     }
@@ -68,7 +68,7 @@ BOOL __fastcall CltDoFuncSorLinearMissileCount(::UNIT * pUnit, eD2Skills eSkill,
 // Client StFunc for Sorceress Inferno. Checks if STATE_inferno is already active on pUnit; if not, adds the skill overlay and plays the prgsound. Retrieves or allocates a stat list for STATE_inferno, sets the expire callback to SkillsSorStatExpireCallbackClearState, attaches it to the unit, and sets the unit sequence frame to 8 with a frame count of 0x500. Maintains the continuous beam visual and state.
 // 1.14d mac: 00092209
 BOOL __fastcall CltStFuncApplyInfernoState(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -128,7 +128,7 @@ void __fastcall SetInfernoFrames(::UNIT * pUnit, int32_t nTotalFrames) {
     D2SkillArgStrc sSkillArg;
     int nTargetY;
     int nTargetX;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return nullptr;
     }
@@ -230,7 +230,7 @@ BOOL __fastcall CltStFuncCheckTargetInAuraRange(::UNIT * pUnit, eD2Skills eSkill
 // 1.14d mac: 00092808
 BOOL __fastcall CltDoFuncNova(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nBonusVelocity;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -258,7 +258,7 @@ BOOL __fastcall CltDoFuncSorFireWall(::UNIT * pUnit, eD2Skills eSkill, int32_t n
     D2SkillArgStrc sSkillArg;
     int32_t nTargetPosX;
     int32_t nCoordsX;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -323,7 +323,7 @@ BOOL __fastcall CltDoFuncSorFireWall(::UNIT * pUnit, eD2Skills eSkill, int32_t n
 
 // 1.14d mac: 00092bb3
 BOOL __fastcall CltDoFuncSorMissileWithChargeCount(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -350,7 +350,7 @@ BOOL __fastcall CltDoFuncSorMissileWithChargeCount(::UNIT * pUnit, eD2Skills eSk
 // 1.14d mac: 00092c91
 BOOL __fastcall CltDoFuncSorOffsetMissileCount(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -396,7 +396,7 @@ BOOL __fastcall CltDoFuncSorOffsetMissileCount(::UNIT * pUnit, eD2Skills eSkill,
 
 // 1.14d mac: 00092edf
 BOOL __fastcall CltDoFuncSorCollisionCheckedMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -436,7 +436,7 @@ BOOL __fastcall CltStFuncCheckCasterHasRoomNotInTown(::UNIT * pUnit, eD2Skills e
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -449,7 +449,7 @@ BOOL __fastcall CltStFuncCheckCasterHasRoomNotInTown(::UNIT * pUnit, eD2Skills e
 
 // 1.14d mac: 000930b2
 BOOL __fastcall CltDoFuncSorSimpleMakeMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -488,7 +488,7 @@ void __fastcall CltCreateBlazeMissile(::UNIT * pUnit) {
 
     eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
     int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
-    if (!((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
+    if (!((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills)) {
       return;
     }
     if (nSkillLvl < 0) {
@@ -550,7 +550,7 @@ void __fastcall CltCreateBlazeMissile(::UNIT * pUnit) {
 // 1.14d mac: 00093359
 BOOL __fastcall CltDoFuncSorThunderStormBolt(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }

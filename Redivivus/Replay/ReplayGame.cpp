@@ -559,12 +559,12 @@ RestoreReport RestoreFrameZero(Player & tPlayer, ::SGAMEDATA * pGame, const Func
     for (D2ClientStrc * p = pGame->pClient; p; p = p->pNext) {
         int nBucket = (int)(p->nClientNo & 0xff);
         EnterCriticalSection(&gQServerClientByIdCs);
-        p->pServerNext = QServerClientBucketById[nBucket];
+        p->ptSrvNext = QServerClientBucketById[nBucket];
         QServerClientBucketById[nBucket] = p;
         LeaveCriticalSection(&gQServerClientByIdCs);
         nBucket = Fog::SMem::HashForName(p->szCharName) & 0xff;
         EnterCriticalSection(pByNameLock);
-        p->pNextInListByName = pByName[nBucket];
+        p->ptSrvByNameNext = pByName[nBucket];
         pByName[nBucket] = p;
         LeaveCriticalSection(pByNameLock);
         D2Net::Game::Server::AssignClientToToken((int32_t)p->nClientNo, pGame->m_hashval);

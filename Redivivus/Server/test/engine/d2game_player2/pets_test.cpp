@@ -35,7 +35,7 @@ namespace Pets = D2Game::PLAYER::PlayerPets;
 constexpr int32_t kHireable = 7;  // PetType.txt row 7, "hireable": the mercenary list.
 
 int32_t PetTypeCount() {
-    return D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    return D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
 }
 
 D2PetTypeTxt * PetType(int32_t n) {
@@ -317,7 +317,7 @@ TEST_CASE("d2game player: the carry-one flag is read from a unique's UniqueItems
     D2Common::ITEMS::Items::SetItemDataFileIndex(pItem, (DWORD)-1);
     CHECK(Pets::GetCarry1FlagOfitem(pItem) == 0);
     int nCarry1 = 0;
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nNumUniqueItems;
     for (int nRow = 0; nRow < nRows; nRow++) {
         const D2UniqueItemsTxt * pRow = D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + nRow;
         const bool bCharm = strcmp(pRow->index, "Annihilus") == 0 || strcmp(pRow->index, "Hellfire Torch") == 0 ||

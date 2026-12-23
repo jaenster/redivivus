@@ -49,7 +49,7 @@ TEST_CASE("d2common: SetDirection leaves a missile with path flag 0x40 facing wh
     Dyn::SetDirection(&m->dyn, 20);
     int nDir = m->dyn.nDirection;
     CHECK(nDir == 20);
-    m->dyn.nFlags |= 0x40;
+    m->dyn.dwFlags |= 0x40;
     Dyn::SetDirection(&m->dyn, 33);
     nDir = m->dyn.nDirection;
     CHECK(nDir == 20);
@@ -68,9 +68,9 @@ TEST_CASE("d2common: SetDirection leaves a missile with path flag 0x40 facing wh
 
 TEST_CASE("d2common: path flag 0x20 clears and the null-path setters do nothing") {
     D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 10, 10);
-    t->dyn.nFlags = 0x21;
+    t->dyn.dwFlags = 0x21;
     Dyn::SetUnsetFlags0x20(&t->dyn, 0);
-    int nFlags = t->dyn.nFlags;
+    int nFlags = t->dyn.dwFlags;
     CHECK(nFlags == 0x1);
     CHECK(Dyn::GetFlags0x20(&t->dyn) == 0);
     Dyn::SetUnsetFlags0x20(&t->dyn, 1);
@@ -98,23 +98,23 @@ TEST_CASE("d2common: changing the collision type of a roomless path only stores 
 // path goes back to its previous type only under flag 0x2000.
 TEST_CASE("d2common: a monster path without flag 0x2000 keeps its type when restored") {
     D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 10, 10);
-    t->dyn.ePathType = 7;
-    t->dyn.dwPrevPathType = 2;
+    t->dyn.eType = 7;
+    t->dyn.ePrevType = 2;
     t->dyn.dwVelocity = 0x100;
     t->dyn.nCurrentVelocity = 0x900;
-    t->dyn.nFlags = 0x8000;
+    t->dyn.dwFlags = 0x8000;
     Dyn::RestoreVelocityAndPathType(&t->dyn);
-    int nType = t->dyn.ePathType;
+    int nType = t->dyn.eType;
     int nVel = t->dyn.dwVelocity;
     CHECK(nType == 7);
     CHECK(nVel == 0x900);
 
     // Without 0x8000 the velocity stays.
-    t->dyn.nFlags = 0;
+    t->dyn.dwFlags = 0;
     t->dyn.dwVelocity = 0x100;
     Dyn::RestoreVelocityAndPathType(&t->dyn);
     nVel = t->dyn.dwVelocity;
-    nType = t->dyn.ePathType;
+    nType = t->dyn.eType;
     CHECK(nVel == 0x100);
     CHECK(nType == 7);
     free(t);
@@ -204,16 +204,16 @@ TEST_CASE("d2common: a missile's circular path has 77 points and its direct path
     REQUIRE(pMissile != nullptr);
     D2DynamicPathStrc * p = pMissile->pPath.pDynamicPath;
     REQUIRE(p != nullptr);
-    REQUIRE((p->nFlags & 0x40000) != 0);
+    REQUIRE((p->dwFlags & 0x40000) != 0);
     const int nX0 = D2cX(pMissile);
     const int nY0 = D2cY(pMissile);
 
-    p->ePathType = 0xe;
+    p->eType = 0xe;
     const uint32_t nPoints = Dyn::CalcPath(p, pMissile, 0);
     CHECK(nPoints == 77);
     int nCount = p->dwPathPoints;
     CHECK(nCount == 77);
-    CHECK((p->nFlags & 0x20) != 0);
+    CHECK((p->dwFlags & 0x20) != 0);
     // An outward spiral: no point repeats the one before it, and it ends farther out than it began.
     int nPrevX = nX0;
     int nPrevY = nY0;
@@ -227,16 +227,16 @@ TEST_CASE("d2common: a missile's circular path has 77 points and its direct path
     CHECK(Dist2(nX0, nY0, nPrevX, nPrevY) > Dist2(nX0, nY0, p->PathPoints[0].nX, p->PathPoints[0].nY));
 
     // Direct: 100 subtiles or more on one axis is too far (sBuildDirectPathToTarget).
-    p->ePathType = 4;
+    p->eType = 4;
     p->pTargetUnit = nullptr;
     p->tTargetCoord = Pt(nX0 + 100, nY0);
     CHECK(Dyn::CalcPath(p, pMissile, 0) == 0);
-    CHECK((p->nFlags & 0x20) == 0);
+    CHECK((p->dwFlags & 0x20) == 0);
     p->tTargetCoord = Pt(nX0, nY0 - 100);
     CHECK(Dyn::CalcPath(p, pMissile, 0) == 0);
     p->tTargetCoord = Pt(nX0 + 5, nY0 + 3);
     CHECK(Dyn::CalcPath(p, pMissile, 0) == 1);
-    CHECK((p->nFlags & 0x20) != 0);
+    CHECK((p->dwFlags & 0x20) != 0);
     int nTX = p->PathPoints[0].nX;
     int nTY = p->PathPoints[0].nY;
     CHECK(nTX == nX0 + 5);
@@ -284,11 +284,11 @@ TEST_CASE("d2common: path acceleration clamps the velocity to its maximum and to
     UNIT * pMissile = D2cFire(pMon, kArrow, 1, D2cX(pMon) + 7, D2cY(pMon));
     REQUIRE(pMissile != nullptr);
     D2DynamicPathStrc * p = pMissile->pPath.pDynamicPath;
-    REQUIRE((p->nFlags & 0x40000) != 0);
+    REQUIRE((p->dwFlags & 0x40000) != 0);
     const int nX0 = D2cX(pMissile);
     const int nY0 = D2cY(pMissile);
 
-    p->ePathType = 4;
+    p->eType = 4;
     p->pTargetUnit = nullptr;
     p->tTargetCoord = Pt(nX0 + 7, nY0);
     REQUIRE(Dyn::CalcPath(p, pMissile, 0) == 1);
@@ -312,7 +312,7 @@ TEST_CASE("d2common: path acceleration clamps the velocity to its maximum and to
     CHECK(D2Common::PATH::Path::AdvanceUnitAlongPath(pMissile, 0) == 0);
     nVel = p->dwVelocity;
     CHECK(nVel == 0);
-    CHECK((p->nFlags & 0x20) == 0);
+    CHECK((p->dwFlags & 0x20) == 0);
     nCounter = p->dwPathPoints;
     CHECK(nCounter == 0);
 }

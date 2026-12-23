@@ -155,7 +155,7 @@ TEST_CASE("d2common: CheckRequiredAttributes refuses a skill id outside skills.t
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SE::SetUnitStat(pUnit, UNITSTAT_level, 99, 0);
     CHECK(SK::CheckRequiredAttributes(pUnit, (eD2Skills)-1) == 0);
-    CHECK(SK::CheckRequiredAttributes(pUnit, (eD2Skills)D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) == 0);
+    CHECK(SK::CheckRequiredAttributes(pUnit, (eD2Skills)D2Common::ITEMS::Items::sgptDataTable->nNumSkills) == 0);
     D2cFreeUnit(pUnit);
 }
 
@@ -165,7 +165,7 @@ TEST_CASE("d2common: CheckRequiredAttributes refuses a skill id outside skills.t
 // asks for it (D2CheckIfCorpseIsConsumable's bCheckDead).
 TEST_CASE("d2common: dead monsters are corpses by their monstats2 flags") {
     ENGINE_TEST_REQUIRE_DATA();
-    const int nMonStats = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nMonStats = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     int nSelectable = 0;
     int nRevivable = 0;
     int nConsumable = 0;

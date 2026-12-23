@@ -160,13 +160,13 @@ D2QuestLogStrc * __fastcall InitMissileBuffers(D2QuestLogStrc * pQuestLog) {
 uint16_t __fastcall GetStatNameString(int32_t nSkillId, int32_t nStatOffset) {
     int nSkillDescId;
     D2SkillDescTxt* pSkillDescTxt;
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       goto missing_stat_name;
     }
 
     nSkillDescId = (int)pSkillsTxt->skilldesc;
-    pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+    pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     if (!pSkillDescTxt) {
       goto missing_stat_name;
     }
@@ -179,10 +179,10 @@ uint16_t __fastcall GetStatNameString(int32_t nSkillId, int32_t nStatOffset) {
 
 static uint16_t GetSkillNameDescription(eD2Skills eSkill) {
     D2SkillDescTxt* pSkillDescTxt = nullptr;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       int nSkillDescId = (int)pSkillsTxt->skilldesc;
-      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     }
 
     if (!pSkillDescTxt) {
@@ -194,10 +194,10 @@ static uint16_t GetSkillNameDescription(eD2Skills eSkill) {
 
 static int16_t GetSkillShortDescription(eD2Skills eSkill) {
     D2SkillDescTxt* pSkillDescTxt = nullptr;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       int nSkillDescId = (int)pSkillsTxt->skilldesc;
-      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     }
 
     if (!pSkillDescTxt) {
@@ -209,10 +209,10 @@ static int16_t GetSkillShortDescription(eD2Skills eSkill) {
 
 static int16_t sGetSkillLongDescription(eD2Skills eSkill) {
     D2SkillDescTxt* pSkillDescTxt = nullptr;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       int nSkillDescId = (int)pSkillsTxt->skilldesc;
-      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     }
 
     if (!pSkillDescTxt) {
@@ -224,10 +224,10 @@ static int16_t sGetSkillLongDescription(eD2Skills eSkill) {
 
 static int16_t sGetAltSkillDescription(eD2Skills eSkillId) {
     D2SkillDescTxt* pSkillDescTxt = nullptr;
-    D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (pSkillsTxt) {
       int nSkillDescId = (int)pSkillsTxt->skilldesc;
-      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     }
 
     if (!pSkillDescTxt) {
@@ -341,7 +341,7 @@ int32_t __stdcall GetAuraBonusDamage() {
         pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId);
         if (pStatList) {
           eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-          pSkillsTxt = (int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+          pSkillsTxt = (int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
           if (pSkillsTxt) {
             nStateCount = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
             if (nStateCount > 0 && pSkillsTxt->prgdam == '\x01') {
@@ -2613,7 +2613,7 @@ void __fastcall DrawSkillDmgTrap(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsT
     int32_t nElemType = 0;
     sCalcWeaponDamageRange(&nMinDmgAccum, &nSkillsTxt, &nElemType, 0, pSkill, 0, nullptr, 0, pUnit, 0);
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0xd40);
-    D2SkillsTxt* pSkillsTxt2 = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt2 = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillsTxt2) {
       nTrapDmgBonus = 0;
     } else {
@@ -2791,7 +2791,7 @@ void __fastcall DrawSkillDmgProgElem(::UNIT * pUnit, D2SkillStrc * pSkill, D2Ski
 
 static void __stdcall sDescLineDAppendDuration(uint16_t * wszText, int32_t nMonStatsId, int32_t nLifePercent, int32_t nLifeBonus) {
     D2MonStatsInitStrc sMonStats;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return;
     }
@@ -3205,7 +3205,7 @@ static int __stdcall sDescLineCalcByIndex(uint16_t * wszText, int pSkillDescShor
 
 static BOOL __stdcall sDescLineSkillElemCalc(::UNIT * pUnit, uint16_t * pOutText, eD2Skills eSkill, int32_t nCalcInputA, D2SkillsTxt * pSkillsTxt) {
     int nMonStatsId = (int)pSkillsTxt->summon;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -3242,7 +3242,7 @@ static BOOL __stdcall sDescLineSkillElemCalc(::UNIT * pUnit, uint16_t * pOutText
 
 BOOL __stdcall DescLineFormatMonster(uint16_t * wszText, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nMaxDmgBonus) {
     int nMonStatsId = (int)pSkillsTxt->summon;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -3250,7 +3250,7 @@ BOOL __stdcall DescLineFormatMonster(uint16_t * wszText, D2SkillsTxt * pSkillsTx
     D2MonStatsInitStrc sMonStats;
     int nDifficulty = GAME::Game::GetDificulity();
     memset(&sMonStats, 0, sizeof(sMonStats));
-    int nMonsterId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x124 ? -1 : 0x124;
+    int nMonsterId = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats <= 0x124 ? -1 : 0x124;
     D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonsterId, GAME::Game::GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 8, &sMonStats);
     int nMin = sMonStats.nA1MinD + nSkillLevel;
     int nMax = sMonStats.nA1MaxD + nMaxDmgBonus;
@@ -3271,7 +3271,7 @@ static inline int32_t SKILLDESC_GetPassivePct(D2SkillsTxt * pSkillsTxt, int32_t 
 static int sDescLine2DSkillPassive(int32_t nSkillId, int32_t nSkillLevel, uint16_t * wszText) {
     if (nSkillLevel > 1) {
       const int nLevel = nSkillLevel - 1;
-      D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+      D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
 
       sFormatValuePercentage(wszText, 0x10d5, SKILLDESC_GetPassivePct(pSkillsTxt, nLevel), 0);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x110d));
@@ -3283,7 +3283,7 @@ static int sDescLine2DSkillPassive(int32_t nSkillId, int32_t nSkillLevel, uint16
 
 static BOOL __stdcall DescLineSkillSynergies(::UNIT * pUnit, uint16_t * wszText, eD2Skills eSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel) {
     int nMonStatsId = pSkillsTxt->summon;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -3351,7 +3351,7 @@ int __stdcall HasAnyClassSkill(::UNIT * pUnit) {
       return 1;
     }
 
-    for (int nSkillId = 0; nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount; nSkillId++) {
+    for (int nSkillId = 0; nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills; nSkillId++) {
       D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
       if (pSkillTxt && pSkillTxt->charclass == (char)D2Common::Units::GetClassId(pUnit)) {
         D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkillId, -1);
@@ -4150,7 +4150,7 @@ void __fastcall BuildSkillTooltip(::UNIT * pUnit, eD2Skills eSkill, int32_t nSki
       return;
     }
 
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
     }
@@ -4250,9 +4250,9 @@ void __fastcall BuildSkillTooltip(::UNIT * pUnit, eD2Skills eSkill, int32_t nSki
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     }
 
-    D2SkillsTxt* pDescSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pDescSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     int nSkillDescId;
-    D2SkillDescTxt* pSkillDescTxt = pDescSkillsTxt && (nSkillDescId = pDescSkillsTxt->skilldesc , nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+    D2SkillDescTxt* pSkillDescTxt = pDescSkillsTxt && (nSkillDescId = pDescSkillsTxt->skilldesc , nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc) ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strLong));
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     uint16_t wszSkillName[1024];
@@ -4260,8 +4260,8 @@ void __fastcall BuildSkillTooltip(::UNIT * pUnit, eD2Skills eSkill, int32_t nSki
       wszSkillName[i] = L'\0';
     }
 
-    pDescSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    pSkillDescTxt = pDescSkillsTxt && (nSkillDescId = pDescSkillsTxt->skilldesc , nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+    pDescSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    pSkillDescTxt = pDescSkillsTxt && (nSkillDescId = pDescSkillsTxt->skilldesc , nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc) ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     D2Lang::Unicode::UNISYS::strcpy(wszSkillName, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strName));
     ui::AppendAsWideChar(wszSkillName, 2);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszSkillName);
@@ -4282,7 +4282,7 @@ void __fastcall BuildSkillTooltip(::UNIT * pUnit, eD2Skills eSkill, int32_t nSki
 }
 
 static inline D2SkillsTxt* SKILLDESC_GetSkillsTxt(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
     }
 
@@ -4293,7 +4293,7 @@ static inline D2SkillDescTxt* SKILLDESC_GetSkillDescTxt(eD2Skills eSkill) {
     D2SkillsTxt* pSkillsTxt = SKILLDESC_GetSkillsTxt(eSkill);
     if (pSkillsTxt) {
       int nDesc = pSkillsTxt->skilldesc;
-      if (nDesc >= 0 && nDesc < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
+      if (nDesc >= 0 && nDesc < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc) {
         return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc[nDesc];
       }
     }
@@ -4302,7 +4302,7 @@ static inline D2SkillDescTxt* SKILLDESC_GetSkillDescTxt(eD2Skills eSkill) {
 }
 
 static inline int SKILLDESC_GetMaxSkillLevel(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       int nMaxLevel = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill].maxlvl;
       if (nMaxLevel > 0) {
         return nMaxLevel;
@@ -4456,7 +4456,7 @@ void __fastcall BuildSkillShortTooltip(::UNIT * pUnit, eD2Skills eSkill, int32_t
       return;
     }
 
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
     }
@@ -4495,11 +4495,11 @@ void __fastcall BuildSkillShortTooltip(::UNIT * pUnit, eD2Skills eSkill, int32_t
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
     }
 
-    D2SkillsTxt* pSkillTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     D2SkillDescTxt* pSkillDescTxt = nullptr;
     if (pSkillTxt) {
       int nSkillDesc = pSkillTxt->skilldesc;
-      if (nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
+      if (nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc) {
         pSkillDescTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDesc;
       }
     }
@@ -4515,11 +4515,11 @@ void __fastcall BuildSkillShortTooltip(::UNIT * pUnit, eD2Skills eSkill, int32_t
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
     pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
-    pSkillTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    pSkillTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     pSkillDescTxt = nullptr;
     if (pSkillTxt) {
       int nSkillDesc = pSkillTxt->skilldesc;
-      if (nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
+      if (nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc) {
         pSkillDescTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDesc;
       }
     }

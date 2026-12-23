@@ -2125,7 +2125,7 @@ D2SetItemsTxt * __stdcall GetSetItemsLine(UNIT * pUnit) {
     }
 
     int nSetItemId = GetItemDataFileIndex(pUnit);
-    if (nSetItemId >= 0 && nSetItemId < sgptDataTable->nTxtSetItemsSize) {
+    if (nSetItemId >= 0 && nSetItemId < sgptDataTable->nNumSetItems) {
       return sgptDataTable->pTxtSetItems + nSetItemId;
     }
 
@@ -2693,7 +2693,7 @@ int32_t __stdcall GetTxtSetItemsSetIndex(UNIT * pUnit) {
     }
 
     int nFileIndex = GetItemDataFileIndex(pUnit);
-    D2SetItemsTxt* pSetItemsTxt = nFileIndex >= 0 && nFileIndex < sgptDataTable->nTxtSetItemsSize ? sgptDataTable->pTxtSetItems + nFileIndex : nullptr;
+    D2SetItemsTxt* pSetItemsTxt = nFileIndex >= 0 && nFileIndex < sgptDataTable->nNumSetItems ? sgptDataTable->pTxtSetItems + nFileIndex : nullptr;
     if (pSetItemsTxt) {
       return (int)pSetItemsTxt->setIndex;
     }
@@ -3921,7 +3921,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(UNIT * pUnit, D2BitBufferStrc 
           if (nFileIndex < 0) {
             nFileIndex = -1;
           }
-          if (nFileIndex >= sgptDataTable->nTxtUniqueItemsSize) {
+          if (nFileIndex >= sgptDataTable->nNumUniqueItems) {
             nFileIndex = -1;
           }
           SetItemDataFileIndex(pUnit, nFileIndex);

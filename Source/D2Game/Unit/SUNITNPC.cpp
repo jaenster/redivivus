@@ -202,8 +202,8 @@ int32_t __fastcall GetHirelingNamesAndSize(::SGAMEDATA * pGame, int32_t nNcpClas
       *pClassId = 0;
       nCount = -1;
     } else {
-      *pNameFirst = pHirelingTxt->nNameFirst;
-      *pNameLast = pHirelingTxt->nNameLast;
+      *pNameFirst = pHirelingTxt->wNameFirst;
+      *pNameLast = pHirelingTxt->wNameLast;
       if (pClassId) {
         *pClassId = pHirelingTxt->classId;
       }
@@ -1095,12 +1095,12 @@ BOOL __fastcall RefreshHirelingItemStats(::UNIT * pHireling) {
     }
 
     int t2_c5 = pHirelingTxt->seller;
-    uint16_t nNameFirst = pHirelingTxt->nNameFirst;
+    uint16_t nNameFirst = pHirelingTxt->wNameFirst;
     nMercActBase = (uint32_t)nNameFirst;
     if (!nClassIdOverride) {
       nClassIdOverride = pHirelingTxt->classId;
     }
-    if (nMercNameId < nNameFirst || nMercNameId > pHirelingTxt->nNameLast) {
+    if (nMercNameId < nNameFirst || nMercNameId > pHirelingTxt->wNameLast) {
       nMercNameId = nNameFirst;
     }
 
@@ -1840,7 +1840,7 @@ BOOL __fastcall RemoveCurableStates(::UNIT * pUnit) {
     BOOL bAnyStateRemoved = 0;
     BOOL bStateRemoved = 0;
     eState = STATE_none;
-    if (D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize > 0) {
+    if (D2Common::ITEMS::Items::sgptDataTable->nStates > 0) {
       BOOL eActiveState;
       do {
         eActiveState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, eState);
@@ -1858,7 +1858,7 @@ BOOL __fastcall RemoveCurableStates(::UNIT * pUnit) {
 
         eState += STATE_freeze;
         bAnyStateRemoved = bStateRemoved;
-      } while ((int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize);
+      } while ((int)eState < D2Common::ITEMS::Items::sgptDataTable->nStates);
     }
 
     return bAnyStateRemoved;
@@ -2115,8 +2115,8 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, ::UNIT * pPlayer, int32_t n
       exit(-1);
     }
 
-    const int nNameLast = pHirelingTxt->nNameLast;
-    const int nNameFirst = pHirelingTxt->nNameFirst;
+    const int nNameLast = pHirelingTxt->wNameLast;
+    const int nNameFirst = pHirelingTxt->wNameFirst;
     const int nMercClassId = pHirelingTxt->classId;
     const int nCount = nNameLast - nNameFirst + 1;
     int nName = nNameFirst;
@@ -2492,7 +2492,7 @@ void __fastcall ResurrectMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUI
 // One monstats flag bit of a monster class; 0 for a class outside the table.
 static inline int SUNITNPC_CheckMonStatsFlag(int nClassId, int nFlag) {
     D2MonStatsTxt* pMonStats = nullptr;
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStats = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
     }
 

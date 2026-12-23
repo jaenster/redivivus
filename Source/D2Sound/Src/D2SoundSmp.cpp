@@ -461,8 +461,8 @@ uint32_t __fastcall GetStreamProgress(D2SoundSmpStrc * pSound) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (pSound->pStreamFile) {
-      bStreamInfoOk = Storm::Source::SFile::SFileDdaGetPos(pSound->pStreamFile, &nByteOffset, &nStreamSizeBytes);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (pSound->hStreamFile) {
+      bStreamInfoOk = Storm::Source::SFile::SFileDdaGetPos(pSound->hStreamFile, &nByteOffset, &nStreamSizeBytes);
       if (bStreamInfoOk) {
         LeaveCriticalSection(&gSoundSmpCs);
         return nByteOffset >> 2;
@@ -558,7 +558,7 @@ uint32_t __fastcall IsStreaming(D2SoundSmpStrc * pSound) {
       exit(-1);
     }
 
-    return (uint32_t)(pSound->pStreamFile != 0);
+    return (uint32_t)(pSound->hStreamFile != 0);
 }
 
 // 1.14d mac: 002e9778
@@ -639,7 +639,7 @@ BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szTe
       return 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pSoundSmp->pStreamFile = pArchive;
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pSoundSmp->hStreamFile = pArchive;
     pSoundSmp->bIsPlaying = 0x1;
     pSoundSmp->nLoopEnd = -1;
     LeaveCriticalSection(&gSoundSmpCs);
@@ -650,11 +650,11 @@ BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szTe
 void __fastcall CancelStream(D2SoundSmpStrc * pSoundSmp) {
     if (pSoundSmp && pSoundSmp->ptSoundBuffer) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
-      if (pSoundSmp->pStreamFile) {
-        Storm::Source::SFile::SFileDdaEnd(pSoundSmp->pStreamFile);
+      if (pSoundSmp->hStreamFile) {
+        Storm::Source::SFile::SFileDdaEnd(pSoundSmp->hStreamFile);
         pSoundSmp->ptSoundBuffer->Stop();
-        Fog::Source::SFile::ErrorManagerFCloseFile(pSoundSmp->pStreamFile);
-        pSoundSmp->pStreamFile = 0;
+        Fog::Source::SFile::ErrorManagerFCloseFile(pSoundSmp->hStreamFile);
+        pSoundSmp->hStreamFile = 0;
         pSoundSmp->bIsPlaying = 0;
       }
 
@@ -670,7 +670,7 @@ void __fastcall CancelStream(D2SoundSmpStrc * pSoundSmp) {
 void __fastcall Stop(D2SoundSmpStrc * pSoundSmp) {
     if (pSoundSmp && pSoundSmp->ptSoundBuffer) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
-      if (pSoundSmp->pStreamFile) {
+      if (pSoundSmp->hStreamFile) {
         CancelStream(pSoundSmp);
       }
 
@@ -803,7 +803,7 @@ void __fastcall D2SoundSmpReset(D2SoundSmpStrc * pSoundSmp) {
       exit(-1);
     } else {
       uint32_t nFlags;
-      if (pSoundSmp->pStreamFile) {
+      if (pSoundSmp->hStreamFile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x227);
         exit(-1);
       }
@@ -887,10 +887,10 @@ DWORD __stdcall SoundUpdateThreadProc(void * lpThreadParam) {
             pSoundSmp->bFadeActive = 0;
           }
         }
-        if (pSoundSmp->pStreamFile) {
+        if (pSoundSmp->hStreamFile) {
           uint32_t nStreamPos;
           uint32_t nStreamEnd;
-          if (!Storm::Source::SFile::SFileDdaGetPos(pSoundSmp->pStreamFile, &nStreamPos, &nStreamEnd)) {
+          if (!Storm::Source::SFile::SFileDdaGetPos(pSoundSmp->hStreamFile, &nStreamPos, &nStreamEnd)) {
             Stop(pSoundSmp);
           }
         } else if (pSoundSmp->bIsPlaying) {

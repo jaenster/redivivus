@@ -1207,8 +1207,8 @@ int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, D2ClientStrc * pClien
       sInitPlayer(pGame, *ppPlayer, pClient);
       UNIT::SUnitMsg::SendInitUnitPacket(GAME::Clients::GetGame(pClient), *ppPlayer, pClient);
       *pnSkillTabCount = 0x10;
-      *pnSkillCount = D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount;
-      if (sOldSaveHeader.wSkillTabCount > 0x10 || sOldSaveHeader.wTxtSkillsCount > D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      *pnSkillCount = D2Common::ITEMS::Items::sgptDataTable->nNumSkills;
+      if (sOldSaveHeader.wSkillTabCount > 0x10 || sOldSaveHeader.wTxtSkillsCount > D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         if (BattleNetServerService) {
           *pbCreateNew = 1;
           return 0;
@@ -1219,7 +1219,7 @@ int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, D2ClientStrc * pClien
       if (sOldSaveHeader.wSkillTabCount != 0x10) {
         *pnSkillTabCount = sOldSaveHeader.wSkillTabCount;
       }
-      if (sOldSaveHeader.wTxtSkillsCount != D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      if (sOldSaveHeader.wTxtSkillsCount != D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         *pnSkillCount = sOldSaveHeader.wTxtSkillsCount;
       }
 
@@ -2021,9 +2021,9 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(::UNIT * pUnit, uint8_t * pdwR
           pMercSave->dwExperience = OldSaveGameLoadingPart8Part1(pGame, pMercSave->wHirelingId, pMercSave->dwExperience);
         }
 
-        pMercSave->wNameIndex += pHirelingTxt->nNameFirst;
-        if (pMercSave->wNameIndex > pHirelingTxt->nNameLast) {
-          pMercSave->wNameIndex = pHirelingTxt->nNameFirst;
+        pMercSave->wNameIndex += pHirelingTxt->wNameFirst;
+        if (pMercSave->wNameIndex > pHirelingTxt->wNameLast) {
+          pMercSave->wNameIndex = pHirelingTxt->wNameFirst;
         }
 
         ::UNIT* pMerc = UNIT::SUNITNPC::CreateMerc(pGame, pUnit, pMercSave->wNameIndex, pMercSave->dwSeed, pMercSave->wHirelingId, pHirelingTxt->classId, bDead);

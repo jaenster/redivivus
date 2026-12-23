@@ -1701,7 +1701,7 @@ static uint32_t __stdcall sLoadDCCAndCache(D2CelFileCacheEntryStrc * pCelEntry, 
     }
 
     DC6Block* hFrameResult = sGetFrameBlock(pGfxData, pCacheBlock);
-    pGfxData->pDC6Block = hFrameResult;
+    pGfxData->hCel = hFrameResult;
     return (uint32_t)(hFrameResult != 0);
 }
 
@@ -1819,9 +1819,9 @@ int __stdcall GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int3
       return 0;
     }
 
-    pGfxData->pDC6Block = 0;
+    pGfxData->hCel = 0;
     if (pGfxData->pDC6) {
-      pGfxData->pDC6Block = CelCmp::GetDC6BlockFromGfxData(pGfxData);
+      pGfxData->hCel = CelCmp::GetDC6BlockFromGfxData(pGfxData);
       return 1;
     }
 
@@ -1875,8 +1875,8 @@ int __stdcall GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int3
         sLoadAndCacheDC6(pCodecHeader, pGfxData, pCacheBlock);
       }
 
-      pGfxData->pDC6Block = sGetFrameBlock(pGfxData, pCacheBlock);
-      if (!pGfxData->pDC6Block) {
+      pGfxData->hCel = sGetFrameBlock(pGfxData, pCacheBlock);
+      if (!pGfxData->hCel) {
         if (!gbSpriteCachePaletteReloadNeeded) {
           gbSpriteCachePaletteReloadNeeded = 1;
         }
@@ -1922,7 +1922,7 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
     }
     if (pGfxData->pDC6) {
       nDC6BlockResult = CelCmp::GetDC6BlockFromGfxData(pGfxData);
-      pGfxData->pDC6Block = nDC6BlockResult;
+      pGfxData->hCel = nDC6BlockResult;
       return 1;
     }
 

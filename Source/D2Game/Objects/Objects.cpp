@@ -493,7 +493,7 @@ void __fastcall FrreeTimer(::SGAMEDATA * pGame, void * * ppTimerList) {
     D2_FREE_POOL_AT(pGame->pMemoryPool, ppTimerList, ".\\OBJECTS\\Objects.cpp", 0x1d1);
 }
 
-// Server-side initializer for a freshly created object unit. Looks up the unit's ObjectsTxt record, assigns its GUID, clears the sparkly-chest flag, and sets/clears CANBEATTACKED and TARGETABLE unit flags from the txt (IsAttackable / Selectable[animMode]). Validates class id < 0x23d and anim mode < 8 (halts via ErrorManager otherwise). Clears the unit's timer list, then dispatches to the per-object init function in the OBJECTSINITFN table (index = ObjectsTxt.InitFn, bounds-checked < 0x50, IsBadCodePtr-guarded) passing a D2ObjectInitFnArg with game/room/x/y/seed/txt. Rolls a 1-in-0xe seed chance to put a not-yet-preoperated PreOperate object into mode 2, and allocates+attaches a timer arg. Inputs: pGame, pUnit, nUnitGUID, pRoom, nX, nY.
+// Server-side initializer for a freshly created object unit. Looks up the unit's ObjectsTxt record, assigns its GUID, clears the sparkly-chest flag, and sets/clears CANBEATTACKED and TARGETABLE unit flags from the txt (IsAttackable / Selectable[animMode]). Validates class id < 0x23d and anim mode < 8 (halts via ErrorManager otherwise). Clears the unit's timer list, then dispatches to the per-object init function in the OBJECTSINITFN table (index = ObjectsTxt.bInitFunction, bounds-checked < 0x50, IsBadCodePtr-guarded) passing a D2ObjectInitFnArg with game/room/x/y/seed/txt. Rolls a 1-in-0xe seed chance to put a not-yet-preoperated PreOperate object into mode 2, and allocates+attaches a timer arg. Inputs: pGame, pUnit, nUnitGUID, pRoom, nX, nY.
 void __fastcall InitObject(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnitGUID, ROOM * pRoom, int32_t nX, int32_t nY) {
     // Static local variables (originally global data)
     static D2ObjectsInitFnFunc OBJECTSINITFN[80] = {
@@ -617,14 +617,14 @@ void __fastcall InitObject(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnitGUI
       exit(-1);
     }
 
-    if (pObjectsTxt->InitFn >= 0x50) {
+    if (pObjectsTxt->bInitFunction >= 0x50) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x262);
       exit(-1);
     }
 
     D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
-    if (pObjectsTxt->InitFn < 0x50 && OBJECTSINITFN[pObjectsTxt->InitFn]) {
-      if (IsBadCodePtr((FARPROC)OBJECTSINITFN[pObjectsTxt->InitFn])) {
+    if (pObjectsTxt->bInitFunction < 0x50 && OBJECTSINITFN[pObjectsTxt->bInitFunction]) {
+      if (IsBadCodePtr((FARPROC)OBJECTSINITFN[pObjectsTxt->bInitFunction])) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26a);
         exit(-1);
       }
@@ -637,7 +637,7 @@ void __fastcall InitObject(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnitGUI
       sInitArg.pObjectTxt = pObjectsTxt;
       sInitArg.nX = nX;
       sInitArg.nY = nY;
-      OBJECTSINITFN[pObjectsTxt->InitFn](&sInitArg);
+      OBJECTSINITFN[pObjectsTxt->bInitFunction](&sInitArg);
     }
 
     if (pObjectsTxt->Selectable[nAnimMode]) {
@@ -2033,7 +2033,7 @@ static BOOL __stdcall sPopulateRoomSpecialObjects(::SGAMEDATA * pGame, D2LevelsT
     return 1;
 }
 
-// Populates a room with objects drawn from the level's ObjGrp/ObjPrb table entries. For each of up to 8 group slots, rolls the room seed, checks spawn density constraints, then picks one object from the group's weighted probability list and invokes its PopulateFn dispatch (via OBJECTSPOPULATEFN table). Falls through special-object population first via sPopulateRoomSpecialObjects.
+// Populates a room with objects drawn from the level's ObjGrp/ObjPrb table entries. For each of up to 8 group slots, rolls the room seed, checks spawn density constraints, then picks one object from the group's weighted probability list and invokes its bPopulateFunction dispatch (via OBJECTSPOPULATEFN table). Falls through special-object population first via sPopulateRoomSpecialObjects.
 // 1.14d mac: 001e9cb1
 void __fastcall PopulateRoomObjects(::SGAMEDATA * pGame, ROOM * pRoom) {
     // Static local variables (originally global data)
@@ -2077,23 +2077,23 @@ void __fastcall PopulateRoomObjects(::SGAMEDATA * pGame, ROOM * pRoom) {
           nProbAccum += pObjGroupTxt->nProbability[j];
           D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nObjClassId);
           if (nRoll < nProbAccum && pObjectsTxt->Gore <= gbObjectPopulateInitialized) {
-            if (pObjectsTxt->PopulateFn >= 10) {
+            if (pObjectsTxt->bPopulateFunction >= 10) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc43);
               exit(-1);
             }
 
-            if (OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]) {
-              if (IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])) {
+            if (OBJECTSPOPULATEFN[pObjectsTxt->bPopulateFunction]) {
+              if (IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->bPopulateFunction])) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc46);
                 exit(-1);
               }
 
-              if (pObjGroupTxt->nDensity[j] >= 0x80) {
+              if (pObjGroupTxt->bDensity[j] >= 0x80) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc47);
                 exit(-1);
               }
 
-              (*OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])(pGame, pRoom, pObjGroupTxt->nDensity[j], nObjClassId, 100);
+              (*OBJECTSPOPULATEFN[pObjectsTxt->bPopulateFunction])(pGame, pRoom, pObjGroupTxt->bDensity[j], nObjClassId, 100);
             }
 
             break;
@@ -2112,24 +2112,24 @@ void __fastcall CallPopulateFunc(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nObj
     }
 
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nObjectClassId);
-    if (pObjectsTxt->PopulateFn >= 10) {
+    if (pObjectsTxt->bPopulateFunction >= 10) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc7d);
       exit(-1);
     }
-    if (!OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]) {
+    if (!OBJECTSPOPULATEFN[pObjectsTxt->bPopulateFunction]) {
       return;
     }
 
-    /* FARPROC lpfn for IsBadCodePtr */ _bBadCodePtr = IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]);
+    /* FARPROC lpfn for IsBadCodePtr */ _bBadCodePtr = IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->bPopulateFunction]);
     if (_bBadCodePtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc80);
       exit(-1);
     }
 
-    (*OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])(pGame, pRoom, gbObjectInitTableSetup, nObjectClassId, 100);
+    (*OBJECTSPOPULATEFN[pObjectsTxt->bPopulateFunction])(pGame, pRoom, gbObjectInitTableSetup, nObjectClassId, 100);
 }
 
-// Spawns one object from an ObjGroup.txt group entry into pRoom during level population. Rolls the game control seed against a cumulative probability table (up to 8 entries); on a hit, looks up the Objects.txt PopulateFn index and dispatches to OBJECTSPOPULATEFN[fn](pGame, pRoom, density, classId, 100). Validates the fn index and code pointer; halts with a fatal error on invalid entries. Skips if the room has no valid level ID.
+// Spawns one object from an ObjGroup.txt group entry into pRoom during level population. Rolls the game control seed against a cumulative probability table (up to 8 entries); on a hit, looks up the Objects.txt bPopulateFunction index and dispatches to OBJECTSPOPULATEFN[fn](pGame, pRoom, density, classId, 100). Validates the fn index and code pointer; halts with a fatal error on invalid entries. Skips if the room has no valid level ID.
 void __fastcall PopulateFromObjGroup(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nObjGroupId) {
     if (D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom) == LEVEL_None) {
       return;
@@ -2152,26 +2152,26 @@ void __fastcall PopulateFromObjGroup(::SGAMEDATA * pGame, ROOM * pRoom, int32_t 
       nProbAccum += pObjGroupTxt->nProbability[i];
       if (nProbability < nProbAccum) {
         D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nObjClassId);
-        if (!(pObjectsTxt->PopulateFn < 10)) {
+        if (!(pObjectsTxt->bPopulateFunction < 10)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca8);
           exit(-1);
         }
 
-        if (!OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]) {
+        if (!OBJECTSPOPULATEFN[pObjectsTxt->bPopulateFunction]) {
           return;
         }
 
-        if (IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])) {
+        if (IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->bPopulateFunction])) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcab);
           exit(-1);
         }
 
-        if (!(pObjGroupTxt->nDensity[i] < 0x80)) {
+        if (!(pObjGroupTxt->bDensity[i] < 0x80)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcac);
           exit(-1);
         }
 
-        (*OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])(pGame, pRoom, pObjGroupTxt->nDensity[i], nObjClassId, 100);
+        (*OBJECTSPOPULATEFN[pObjectsTxt->bPopulateFunction])(pGame, pRoom, pObjGroupTxt->bDensity[i], nObjClassId, 100);
         return;
       }
     }

@@ -2101,7 +2101,7 @@ void __stdcall DrawCelFrame(D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nD
       exit(-1);
     }
 
-    DC6Block* pBlock = pGfxData->pDC6Block;
+    DC6Block* pBlock = pGfxData->hCel;
     if (!pBlock) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x459);
       exit(-1);
@@ -2176,7 +2176,7 @@ void __stdcall DrawCelFrameFromGfxData(D2GfxDataStrc * pGfxData, int32_t nDrawX,
       exit(-1);
     }
 
-    DC6Block* pBlock = pGfxData->pDC6Block;
+    DC6Block* pBlock = pGfxData->hCel;
     if (!pBlock) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4cd);
       exit(-1);
@@ -2229,7 +2229,7 @@ void __stdcall DrawCelFrameCentered(D2GfxDataStrc * pGfxData, int32_t nDrawX, in
       exit(-1);
     } else {
       int nCenteredY;
-      pFrameBlock = pGfxData->pDC6Block;
+      pFrameBlock = pGfxData->hCel;
       if (!pFrameBlock) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x514);
         exit(-1);

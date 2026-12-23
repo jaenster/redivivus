@@ -765,7 +765,7 @@ void __fastcall SetRescueTrigger(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestDa
     pA1Q4Data->sSub.nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
 }
 
-// A1Q4 — ActiveFilter (fpActiveFilter): decides whether an NPC shows the quest
+// A1Q4 — ActiveFilter (pActiveFilter): decides whether an NPC shows the quest
 // as "active" (offers dialogue) for this player. Akara(0x94): active if the red
 // Tristram portal is open (step 4) and player still holds the Horadric/Inifuss scroll,
 // OR quest given (step>0) & not done, OR Cain freed (step 6 & JustCompleted), OR
@@ -1026,8 +1026,8 @@ void __fastcall CreateTownPortalFromScroolTree(::SGAMEDATA * pGame, ::UNIT * pUn
     exit(-1);
 }
 
-// A1Q4 Gibbet operate fn (OperateFn 10), the cage holding Deckard Cain in Tristram. If the quest is active and not done: plays the open animation, schedules its event frames, toggles the room's has-portal flag, marks JustCompleted and RewardAwaits, pushes quest info, credits the party via AutoCompleteForActIPlayer and records the attacker's GUID. Freeing Cain completes The Search for Cain.
-// Slot from objects.txt OperateFn 10.
+// A1Q4 Gibbet operate fn (bOperateFunction 10), the cage holding Deckard Cain in Tristram. If the quest is active and not done: plays the open animation, schedules its event frames, toggles the room's has-portal flag, marks JustCompleted and RewardAwaits, pushes quest info, credits the party via AutoCompleteForActIPlayer and records the attacker's GUID. Freeing Cain completes The Search for Cain.
+// Slot from objects.txt bOperateFunction 10.
 // 1.14d mac: 0021ac6e
 BOOL __fastcall OperateFuncOpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
     BOOL _bQuestState;
@@ -1160,8 +1160,8 @@ void __fastcall HandleNpcInteraction(::SGAMEDATA * pGame, ::UNIT * pUnit, void *
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Step0x04);
 }
 
-// A1Q4 Cairn Stones operate fn (OperateFn 9): lazily rolls the stone order, requires the deciphered scroll ('bkd ') and accepts the stones only in the rolled order. When all five are touched it consumes the scroll, opens the red portal to Tristram and sets step 4.
-// Slot from objects.txt OperateFn 9.
+// A1Q4 Cairn Stones operate fn (bOperateFunction 9): lazily rolls the stone order, requires the deciphered scroll ('bkd ') and accepts the stones only in the rolled order. When all five are touched it consumes the scroll, opens the red portal to Tristram and sets step 4.
+// Slot from objects.txt bOperateFunction 9.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0021b0e5
 BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation) {
@@ -1321,8 +1321,8 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     return 0;
 }
 
-// A1Q4 Tree of Inifuss operate fn (OperateFn 12). If the quest is active, not done and the player holds no scroll: plays the use animation, drops the Bark Scroll ('bks '), hooks Callback_09 to watch it, broadcasts step 2 and arms the Cairn Stones sub-flags. The scroll is an item, deciphered at Akara.
-// Slot from objects.txt OperateFn 12.
+// A1Q4 Tree of Inifuss operate fn (bOperateFunction 12). If the quest is active, not done and the player holds no scroll: plays the use animation, drops the Bark Scroll ('bks '), hooks Callback_09 to watch it, broadcasts step 2 and arms the Cairn Stones sub-flags. The scroll is an item, deciphered at Akara.
+// Slot from objects.txt bOperateFunction 12.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0021b669
 BOOL __fastcall OperateFuncActivateInifussTree(D2ObjectOperateFnArg * pOperation) {
@@ -1566,7 +1566,7 @@ void __fastcall InitFuncInifussTree(D2ObjectInitFnArg * pInitArg) {
 }
 
 // A1Q4 — Objects_InitFn13: init callback that attaches the spawned object to the
-// A1Q4 quest (AttachToUnitByQuestId) so its OperateFn/events route to this quest;
+// A1Q4 quest (AttachToUnitByQuestId) so its bOperateFunction/events route to this quest;
 // otherwise sets a default render flag. No quest-state transition.
 // 1.14d mac: 0021cf49
 void __fastcall InitFuncInvisibleObject(D2ObjectInitFnArg * pInitArg) {
@@ -2248,7 +2248,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 //  [0]=Callback_00 (gossip select) [2]=Callback_02 [3]=Callback_03 [4]=Callback_04
 //  [6]=Callback_06 [8]=Callback_08 (cow) [9]=Callback_09 [10]=Callback_10
 //  [0xb]=Callback_11 (NPC dialogue) [0xd]=Callback_13 (resume) [0xe]=Callback_14.
-//  fpActiveFilter=ActiveFilter, pSequence=SequenceFilter,
+//  pActiveFilter=ActiveFilter, pSequence=SequenceFilter,
 //  nSequenceQuestId=QUEST_ToolsOfTheTrade, nQuestIdReal=QUEST_TheSearchForCain.
 // Installs the Akara NPC gossip table and zero-inits all sub-flags/lists.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
@@ -2266,9 +2266,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nQuestIdReal = QUEST_TheSearchForCain;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->bIsActive = '\x01';
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->pStatusFilter = 0;
     pQuestData->nInitNo = 6;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;

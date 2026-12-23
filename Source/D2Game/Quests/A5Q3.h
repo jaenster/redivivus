@@ -111,7 +111,7 @@ void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, st
 // SetStateFlag 3 + cleanup. (Decompiler duplicated the shared tail across branches.)
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-// fpActiveFilter callback for A5Q3 Prison of Ice: decides per-NPC whether a quest interaction icon is shown. Malah (0x201): show if RewardAwaits and Step0x08 not set; hide if Completed or RewardAwaits without active state; show on stateFlag==1; gate on scroll count when stateFlag==4. Frozen Anya monster (0x20f): show only while quest is active (bIsNotIntroduction), stateFlag<=4, and the player does not carry the ice scroll. Rescued Anya (0x200): show if RewardAwaits and Step0x09 not set.
+// pActiveFilter callback for A5Q3 Prison of Ice: decides per-NPC whether a quest interaction icon is shown. Malah (0x201): show if RewardAwaits and Step0x08 not set; hide if Completed or RewardAwaits without active state; show on stateFlag==1; gate on scroll count when stateFlag==4. Frozen Anya monster (0x20f): show only while quest is active (bIsNotIntroduction), stateFlag<=4, and the player does not carry the ice scroll. Rescued Anya (0x200): show if RewardAwaits and Step0x09 not set.
 bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // AddBonusResistances (PrisonOfIce reward effect): allocates a stat list and grants +nBonusValue to all four resistances
 // (fire/light/cold/poison) on the player, then sends the four attribute updates. This is the Scroll of Resistance reward.
@@ -131,11 +131,11 @@ void __fastcall PlayerJoinedGameCallback(struct D2QuestDataStrc * pQuestData, st
 // sets the shared flag pA5Q3->bScrollOfResistanceFound=1 (note: reads the quest data via QUESTINT_ToolsOfTheTrade internal-no which the
 // union aliases here). Used to test whether anyone in the party still carries the Scroll of Resistance.
 void __fastcall CheckPlayerHasScrollOfResistance(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
-// A5Q3 (Prison of Ice) fpStatusFilter callback. Writes a quest-log display sub-state byte into *nUnknown based on the player's per-difficulty bit-buffer. If Completed: returns true with *nUnknown=0. If RewardAwaits/JustCompleted: maps Step0x08/Step0x09 flags to values 5/6/0xd. Otherwise: checks party for Scroll of Resistance (4), CannotComplete (0xc), or falls back to nStateFlagPrev. Always returns true.
+// A5Q3 (Prison of Ice) pStatusFilter callback. Writes a quest-log display sub-state byte into *nUnknown based on the player's per-difficulty bit-buffer. If Completed: returns true with *nUnknown=0. If RewardAwaits/JustCompleted: maps Step0x08/Step0x09 flags to values 5/6/0xd. Otherwise: checks party for Scroll of Resistance (4), CannotComplete (0xc), or falls back to nStateFlagPrev. Always returns true.
 bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
 // InitData (PrisonOfIce constructor): allocates the 0x114-byte A5Q3 quest-specific block and wires the quest:
 // nQuestIdReal=QUEST_PrisonOfIce, state handlers (00/02/03/0a/0b/0d/0e), NPC gossip table (Malah 0x201 str 0x4e94),
-// fpStatusFilter/fpActiveFilter/pSequence, nInitNo=5, nSequenceQuestId chain. Zeros Anya state fields.
+// pStatusFilter/pActiveFilter/pSequence, nInitNo=5, nSequenceQuestId chain. Zeros Anya state fields.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 // SpawnFrozenAnya (PrisonOfIce): creates the frozen-Anya OBJECT (classId 0x22e) at the unit's coords once, marking it

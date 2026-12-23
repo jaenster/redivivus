@@ -676,7 +676,7 @@ void __fastcall SendStateToClient(::UNIT * pUnit, D2ClientStrc * pClient) {
         D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
         uint8_t nCode = 0;
         if (pShrinesTxt) {
-          nCode = pShrinesTxt->nCode;
+          nCode = pShrinesTxt->bCode;
         }
 
         int nActivatingGUID = pUnit->pUnitData.pUnitDataObject->nActivatingPlayerGUID;
@@ -1102,7 +1102,7 @@ static BOOL __stdcall sObjmodeCheckSpawnMonsterFromSkeletonActRestriction(ROOM *
 // 1.14d mac: 001f3636
 static void sObjmodeSpawnMonsterFromObject(D2ObjectModeArg * pObjectModeArg, int32_t nMonsterId, eD2MonsterAnimMode eMonsterAnimMode) {
     eD2LevelId eLevel;
-    if (!(nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return;
     }
 
@@ -1139,7 +1139,7 @@ void __fastcall ObjmodeSpawnRandomMonsters(::SGAMEDATA * pGame, ::UNIT * pUnit) 
     uint32_t seedNext = D2_SeedRoll(sOperation.pSeed);
     int nSpawnCount = (seedNext & 1) + 1;
     int32_t nMonClassId = ObjectsRgn::GetTrapMonsterClassId(&sOperation.sArg);
-    if (!(nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return;
     }
 
@@ -1255,8 +1255,8 @@ static BOOL sObjmodeCheckInventoryHasItemType(eD2ItemTypes eItemType, ::UNIT * p
     return 1;
 }
 
-// Obelisk operate fn (OperateFn 17). If the object is closed and the player is not trading, checks the player's inventory for a gem; without one it plays a sound, with one it sets the interact target, marks the object open (update flag 3) and sends SCMD 0x58 to open the UI. When open and matching the current interaction it closes it.
-// Slot from objects.txt OperateFn 17.
+// Obelisk operate fn (bOperateFunction 17). If the object is closed and the player is not trading, checks the player's inventory for a gem; without one it plays a sound, with one it sets the interact target, marks the object open (update flag 3) and sends SCMD 0x58 to open the UI. When open and matching the current interaction it closes it.
+// Slot from objects.txt bOperateFunction 17.
 // @sourcefile .\OBJECTS\ObjMode.cpp
 // 1.14d mac: 001f202f
 BOOL __fastcall OperateFuncUseObelisk(D2ObjectOperateFnArg * pOperation) {
@@ -1661,7 +1661,7 @@ void __fastcall ShrinesStormShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shri
     D2Common::Units::UnitFinds::InitUnitFindData(pArguments->sArg.pGame->pMemoryPool, &unitFindData, uSlotC.pRoom, nUnitIdx, nPosY, sUnitFindArg.nDistance, (UNITFINDTEST)UnitIsAlive, &sUnitFindArg);
     D2Common::Units::UnitFinds::UnitFindCullRange(&unitFindData);
     for (nUnitIdx = 0; nUnitIdx < unitFindData.nCountedUnits; nUnitIdx++) {
-      pTargetUnit = unitFindData.pUnitsArray->aFoundUnitsList[nUnitIdx];
+      pTargetUnit = unitFindData.phUnitsArray->aFoundUnitsList[nUnitIdx];
       if (pTargetUnit && (UnitGetType(pTargetUnit) == UNIT_MONSTER || UnitGetType(pTargetUnit) == UNIT_PLAYER)) {
         bIsDead = UnitIsDead(pTargetUnit);
         if (!bIsDead) {
@@ -2090,12 +2090,12 @@ static int32_t __stdcall sObjmodeGetModifiedStatValueFromShrine(eD2UnitStat eUni
 
 // 1.14d mac: 001f3e45
 void __fastcall ShrinesCombatBoostFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    if (pTxtShrines->nCode >= SHRINESCOUNT) {
+    if (pTxtShrines->bCode >= SHRINESCOUNT) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c1);
       exit(-1);
     }
 
-    D2ShrinesTableEntryStrc* pShrine = &OBJECTSHRINEFUNCTION[pTxtShrines->nCode];
+    D2ShrinesTableEntryStrc* pShrine = &OBJECTSHRINEFUNCTION[pTxtShrines->bCode];
     int32_t nValue = sObjmodeGetModifiedStatValueFromShrine(UNITSTAT_tohit, pTxtShrines->dwArg0, pArguments->pAttacker);
     D2StatListExStrc* pStatEx = ApplyShrineBonus(pArguments->sArg.pVictim, pArguments->pAttacker, pTxtShrines->dwDurationInFrames, pTxtShrines->dwArg1, UNITSTAT_damagepercent, pShrine->nState, nullptr);
     D2Common::Stats::StatsEx::SetStatValue(pStatEx, UNITSTAT_tohit, nValue, 0);
@@ -2110,12 +2110,12 @@ void __fastcall ShrineOnStaminaExpire(::UNIT * pUnit, eD2States eState, D2StatLi
 
 // 1.14d mac: 001f3fd0
 void __fastcall ShrinesStaminaBoostFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    if (pTxtShrines->nCode >= SHRINESCOUNT) {
+    if (pTxtShrines->bCode >= SHRINESCOUNT) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9e7);
       exit(-1);
     }
 
-    D2ShrinesTableEntryStrc* pShrine = &OBJECTSHRINEFUNCTION[pTxtShrines->nCode];
+    D2ShrinesTableEntryStrc* pShrine = &OBJECTSHRINEFUNCTION[pTxtShrines->bCode];
     int32_t nMaxStamina = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pArguments->pAttacker);
     D2Common::Stats::StatsEx::SetUnitStat(pArguments->pAttacker, UNITSTAT_stamina, nMaxStamina, 0);
     int32_t nValue = sObjmodeGetModifiedStatValueFromShrine(pShrine->eStat, pTxtShrines->dwArg0, pArguments->pAttacker);
@@ -2126,12 +2126,12 @@ void __fastcall ShrinesStaminaBoostFunc(D2ObjectOperateFnArg * pArguments, D2Shr
 
 // 1.14d mac: 001f3d62
 void __fastcall ShrinesStatBoostFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    if (pTxtShrines->nCode >= SHRINESCOUNT) {
+    if (pTxtShrines->bCode >= SHRINESCOUNT) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f9);
       exit(-1);
     }
 
-    D2ShrinesTableEntryStrc* pShrine = &OBJECTSHRINEFUNCTION[pTxtShrines->nCode];
+    D2ShrinesTableEntryStrc* pShrine = &OBJECTSHRINEFUNCTION[pTxtShrines->bCode];
     int32_t nValue = pShrine->eStat != ~UNITSTAT_strength ? sObjmodeGetModifiedStatValueFromShrine(pShrine->eStat, pTxtShrines->dwArg0, pArguments->pAttacker) : 0;
     ApplyShrineBonus(pArguments->sArg.pVictim, pArguments->pAttacker, pTxtShrines->dwDurationInFrames, nValue, pShrine->eStat, pShrine->nState, nullptr);
 }
@@ -2157,7 +2157,7 @@ void __fastcall ShrinesSkillBoostFunc(D2ObjectOperateFnArg * pArguments, D2Shrin
     stateArg.nDurationInFrames = pTxtShrines->dwDurationInFrames;
     stateArg.nSkillCalc = 0;
     stateArg.eStat = UNITSTAT_maxstamina;
-    stateArg.eAuraState = OBJECTSHRINEFUNCTION[pTxtShrines->nCode].nState;
+    stateArg.eAuraState = OBJECTSHRINEFUNCTION[pTxtShrines->bCode].nState;
     stateArg.pFunction = ShrineOnSkillExpire;
     SKILLS::SkillsServer::SetStateWithExpiryTime(&stateArg);
     SKILLS::SkillsServer::UpdatePassivesAndPets(pArguments->pAttacker);
@@ -2223,7 +2223,7 @@ BOOL __fastcall OperateFuncActivateShrine(D2ObjectOperateFnArg * pOperation) {
     }
 
     pTxtShrines_lcl = D2Common::Units::GetShrineTxtRecordFromObject(pShrineObject);
-    nShrineCode = pTxtShrines_lcl->nCode;
+    nShrineCode = pTxtShrines_lcl->bCode;
     if (nShrineCode >= 0 && nShrineCode < SHRINESCOUNT) {
       lpfn = OBJECTSHRINEFUNCTION[nShrineCode].fpShrineHandler;
       if (lpfn) {
@@ -2507,7 +2507,7 @@ BOOL __fastcall OperateFuncUnknown1(D2ObjectOperateFnArg * pOperation) {
     return 1;
 }
 
-// Server entry-point for a player interacting with a world object. Looks up the object unit by nUnitId/pUId, reads its ObjectsTxt record, and guards against interaction while the player is trading, has interact state set, or is holding a cursor item (except for class 0x10b). Dispatches to OBJECTSOPERATEFN[pTxt->OperateFn] with a fully populated D2ObjectOperateFnArg. Skips classes 0x79, 0x7a, and 0x16. Halts with an unrecoverable error if OperateFn >= 0x65.
+// Server entry-point for a player interacting with a world object. Looks up the object unit by nUnitId/pUId, reads its ObjectsTxt record, and guards against interaction while the player is trading, has interact state set, or is holding a cursor item (except for class 0x10b). Dispatches to OBJECTSOPERATEFN[pTxt->bOperateFunction] with a fully populated D2ObjectOperateFnArg. Skips classes 0x79, 0x7a, and 0x16. Halts with an unrecoverable error if bOperateFunction >= 0x65.
 // 1.14d mac: 001ef9ca
 BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, ::UNIT * pUnit, uint16_t nUnitId, DWORD pUId, int * pTxt) {
     *pTxt = 1;
@@ -2526,17 +2526,17 @@ BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, ::UNIT * pUnit, uint16_t
       }
     }
 
-    if ((uint8_t)pObjTxt->OperateFn < 0x65 && nClassId != 0x79 && nClassId != 0x7a && nClassId != 0x16 && OBJECTSOPERATEFN[(uint8_t)pObjTxt->OperateFn]) {
+    if ((uint8_t)pObjTxt->bOperateFunction < 0x65 && nClassId != 0x79 && nClassId != 0x7a && nClassId != 0x16 && OBJECTSOPERATEFN[(uint8_t)pObjTxt->bOperateFunction]) {
       D2ObjectOperateFnArg sOperation;
       sOperation.sArg.pGame = pGame;
       sOperation.sArg.pVictim = pObject;
       sOperation.pAttacker = pUnit;
       sOperation.pSeed = ObjectsRgn::GetObjectControlSeed(pGame, D2Common::Units::UnitGetRoom(pObject));
       sOperation.nObjectClassId = nClassId;
-      return (*OBJECTSOPERATEFN[(uint8_t)pObjTxt->OperateFn])(&sOperation);
+      return (*OBJECTSOPERATEFN[(uint8_t)pObjTxt->bOperateFunction])(&sOperation);
     }
 
-    if (!((uint8_t)pObjTxt->OperateFn < 0x65)) {
+    if (!((uint8_t)pObjTxt->bOperateFunction < 0x65)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf8);
       exit(-1);
     }
@@ -2924,7 +2924,7 @@ void __fastcall TakeWaypoint(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nwpId, u
     }
 
     D2ObjectsTxt* pTxtObjects = D2Common::Units::GetObjectTxtRecordFromObject(pWaypoint);
-    if (!(pTxtObjects && (uint8_t)pTxtObjects->OperateFn < 0x65 && OBJECTSOPERATEFN[(uint8_t)pTxtObjects->OperateFn] == OperateFuncActivateWaypoint)) {
+    if (!(pTxtObjects && (uint8_t)pTxtObjects->bOperateFunction < 0x65 && OBJECTSOPERATEFN[(uint8_t)pTxtObjects->bOperateFunction] == OperateFuncActivateWaypoint)) {
       return;
     }
 
@@ -4060,7 +4060,7 @@ void __fastcall ObjmodeRollChestLoot(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     RollChestDrops(&sOperation, QUALITY_INVALID);
 }
 
-// OperateFn for trap-chest objects. When the chest object is in Death mode (closed/triggered): if the operating player has the Kick skill, sets the chest as skill target and starts the Kick mode via StartModeID. Clears UNITFLAG_TARGETABLE and removes collision on the chest. Rolls two seeds: one to conditionally spawn a monster (sObjmodeSpawnMonsterFromObject, p < 1/10000), one to drop items (RollChestDrops, p < 21%). Schedules an object-mode event after FrameCnt[1] frames. When chest returns to Neutral, clears player interact info.
+// bOperateFunction for trap-chest objects. When the chest object is in Death mode (closed/triggered): if the operating player has the Kick skill, sets the chest as skill target and starts the Kick mode via StartModeID. Clears UNITFLAG_TARGETABLE and removes collision on the chest. Rolls two seeds: one to conditionally spawn a monster (sObjmodeSpawnMonsterFromObject, p < 1/10000), one to drop items (RollChestDrops, p < 21%). Schedules an object-mode event after FrameCnt[1] frames. When chest returns to Neutral, clears player interact info.
 // 1.14d mac: 001f125c
 BOOL __fastcall OperateFuncOpenTrapChestSkillTrigger(D2ObjectOperateFnArg * pOperation) {
     ROOM* pRoom;

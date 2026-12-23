@@ -405,7 +405,7 @@ void __stdcall DrawCash() {
       }
 
       nSpriteHandleResult = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
-      if (!(nSpriteHandleResult && sGfxData.pDC6Block)) {
+      if (!(nSpriteHandleResult && sGfxData.hCel)) {
         return;
       }
 

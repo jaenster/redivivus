@@ -58,7 +58,7 @@ namespace D2Client::UI::Hireables {
 // The number of PetType.txt records.
 // 00492bc0 is the out-of-line copy, with no callers; the hireling icon functions expand it.
 int __fastcall GetPetTypeTxtCount() {
-    return D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    return D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
 }
 
 // The hireling icon's hit test: every edge inclusive.

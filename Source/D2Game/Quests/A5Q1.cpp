@@ -560,9 +560,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     D2QuestDataA5Q1Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA5Q1Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q1.cpp", 0x2d3);
     pQuestData->pQuestSpecificData.pA5Q1 = pQuestSpecificData;
     pQuestData->nQuestIdReal = QUEST_SiegeOnHaggorath;
-    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->pStatusFilter = StatusFilter;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_UnknownDuplicate1;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));

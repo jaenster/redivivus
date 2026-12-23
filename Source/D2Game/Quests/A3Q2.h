@@ -50,14 +50,14 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 BOOL __fastcall OperateFuncUseStairDirect(struct D2ObjectOperateFnArg * pOperation);
 // IsKhalimsWillNotComplete (Khalim's Will). Predicate: returns true when the in-memory A3Q2 quest data exists, is active, and its GUID-tracked completion marker (aPlayerGUID[2]) != 2 (i.e. relic-pedestal sequence not finished). Reads quest data struct only.
 BOOL __fastcall IsKhalimsWillNotComplete(::SGAMEDATA * pGame);
-// A3Q2 Kurast sewer lever operate fn (OperateFn 45). When triggered and the quest event flag is set, finds the sewer stairs object (GUID stored by InitFuncSewerStairs), schedules its operate and death events, sets the stairs update mode to 2 and calls NotifyPlayersAboutEvent(9).
-// Slot from objects.txt OperateFn 45.
+// A3Q2 Kurast sewer lever operate fn (bOperateFunction 45). When triggered and the quest event flag is set, finds the sewer stairs object (GUID stored by InitFuncSewerStairs), schedules its operate and death events, sets the stairs update mode to 2 and calls NotifyPlayersAboutEvent(9).
+// Slot from objects.txt bOperateFunction 45.
 BOOL __fastcall OperateFuncPullSewerLever(struct D2ObjectOperateFnArg * pOperation);
 // A3Q2 updater for the Kurast sewer stairs object. If the stairs event flag is set, finds the stairs unit (GUID stored by InitFuncSewerStairs), syncs its update flag and schedules its operate event when it changed. Runs only from the sewer lever's timer event.
 // Registers: pQuestData in ECX; pMonster in EDX is passed by the caller but not read.
 void __fastcall UpdateSewerStairsObject(struct D2QuestDataStrc * pQuestData, struct UNIT * pMonster);
-// Object init for the Kurast sewer stairs (InitFn 41): sets the stairs event flag, records the object's GUID and sets its update flag (2 during the intro, else the tracked GUID).
-// Slot from objects.txt InitFn 41.
+// Object init for the Kurast sewer stairs (bInitFunction 41): sets the stairs event flag, records the object's GUID and sets its update flag (2 during the intro, else the tracked GUID).
+// Slot from objects.txt bInitFunction 41.
 void __fastcall InitFuncSewerStairs(struct D2ObjectInitFnArg * pInitArg);
 // Objects_InitFn42 (Khalim's Will, InitFn42). Object init for a related quest object: while quest is still in intro state, sets the object update flag to 2. No QuestRecord transitions.
 void __fastcall InitFuncSewerLever(struct D2ObjectInitFnArg * pInitArg);

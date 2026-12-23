@@ -33,7 +33,7 @@ TEST_CASE("items4: a classic game's treasure classes drop no expansion item and 
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     const std::vector<uint32_t> aKeep = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
-    const int nTCs = CItems::sgptDataTable->nParsedTreasureClassSize;
+    const int nTCs = CItems::sgptDataTable->nTreasureClassExTbl;
     REQUIRE(nTCs > 1);
     int nItems = 0;
     {

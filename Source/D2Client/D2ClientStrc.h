@@ -108,7 +108,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x174 */ struct UNIT * pPlayer;
     /* 0x178 */ int dwSave; // Save type flags
     /* 0x17C */ struct D2SaveFileHeaderStrc * pSaveGame;
-    /* 0x180 */ int nSaveOpenSize; // Bytes received so far
+    /* 0x180 */ int nOpenSize; // Bytes received so far
     /* 0x184 */ int nSaveCurrentSize;
     /* 0x188 */ int nFileSize;
     /* 0x18C */ int32_t nSaveChecksum;
@@ -122,7 +122,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x1AD */ uint8_t unk0x1AD; // read/written only by GetUnk0x1AD/SetUnk0x1AD
     /* 0x1AE */ uint8_t nPad1AE[2];
     /* 0x1B0 */ int dwRoomTicker; // Incremented each game loop
-    /* 0x1B4 */ struct ROOM * pRoom; // Current room of player
+    /* 0x1B4 */ struct ROOM * hRoom; // Current room of player
     /* 0x1B8 */ struct D2PacketListStrc * pDispatchList;
     /* 0x1BC */ struct D2PacketListStrc * pPacketList;
     /* 0x1C0 */ struct D2PacketListStrc * pEmpty; // Free packet list pool
@@ -143,8 +143,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x488 */ int dwCreateTime; // Character creation timestamp
     /* 0x48C */ D2PlayerBasicsData tPlayerBasics; // held in place: GetPlayerBasicsData returns pClient + 0x48C (LEA 0x539353); 0x1C bytes, pNext follows
     /* 0x4A8 */ struct D2ClientStrc * pNext; // Next in game client list
-    /* 0x4AC */ struct D2ClientStrc * pServerNext; // Next in server bucket by ID
-    /* 0x4B0 */ struct D2ClientStrc * pNextInListByName; // Next in server bucket by name hash
+    /* 0x4AC */ struct D2ClientStrc * ptSrvNext; // Next in server bucket by ID
+    /* 0x4B0 */ struct D2ClientStrc * ptSrvByNameNext; // Next in server bucket by name hash
     /* 0x4B4 */ D2QServerClientStrcExt tQServerExt; // QSERVER-only runtime heartbeat/ping extension block
     /* 0x508 */ int nExpLoss;
     /* 0x50C */ int dwLangId;

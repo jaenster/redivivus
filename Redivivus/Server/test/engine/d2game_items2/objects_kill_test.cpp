@@ -40,7 +40,7 @@ int FirstPlainRow(bool bWithOpenMode) {
     const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
     for (int i = 1; i < nRows; i++) {
         D2ObjectsTxt * p = ObjTxt(i);
-        if (p->InitFn == 0 && p->OperateFn == 0 && p->PopulateFn == 0 && (p->Mode[1] != 0) == bWithOpenMode) {
+        if (p->bInitFunction == 0 && p->bOperateFunction == 0 && p->bPopulateFunction == 0 && (p->Mode[1] != 0) == bWithOpenMode) {
             return i;
         }
     }

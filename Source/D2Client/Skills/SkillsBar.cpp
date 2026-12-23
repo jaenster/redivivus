@@ -62,7 +62,7 @@ BOOL __fastcall CltDoFuncBarBloodParticlesOnTarget(::UNIT * pUnit, eD2Skills eSk
 
 // 1.14d mac: 0008782e
 BOOL __fastcall CltStFuncAllocStatListByCltCalc(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -177,7 +177,7 @@ BOOL __fastcall CltDoFuncBarSoftMonsterBloodParticles(::UNIT * pUnit, eD2Skills 
 // 1.14d mac: 00087b7e
 BOOL __fastcall CltDoFuncBarGrimWard(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     POINT nFreeCoordTmp;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -247,7 +247,7 @@ BOOL __fastcall CltDoFuncBarGrimWard(::UNIT * pUnit, eD2Skills eSkill, int32_t n
 
 // Resolves a valid teleport/move-skill landing tile for pUnit toward the requested destination (*pnDestX,*pnDestY). Clamps the destination to the skill's aurarangecalc max range, then probes up to 3 candidate tiles (the clamped point and two offsets), each requiring: a free collision coordinate in the room/neighbors, no blocking collision, line-of-sight from the unit, and distance within range. On success writes the accepted tile back into *pnDestX/*pnDestY and returns 1. On failure plays the player's "cannot move there" sound (0x13) and returns 0. eSkill passed in EAX.
 static BOOL __stdcall sCheckTeleportDestination(::UNIT * pUnit, int32_t nSkillLevel, int * pnDestX, int * pnDestY, eD2Skills eSkill) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -308,7 +308,7 @@ static BOOL __stdcall sCheckTeleportDestination(::UNIT * pUnit, int32_t nSkillLe
 }
 
 static BOOL __stdcall sCanUseAtLocation(::UNIT * pUnit, int32_t nX, int32_t nY, eD2Skills eSkill) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
     if (!pSkillTxt) {
       return 0;
     }

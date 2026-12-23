@@ -501,8 +501,8 @@ TEST_CASE("d2common: hireling rows by act, seller and name id") {
     // Name ids: the rogue rows span a range of merc name strings.
     D2HirelingTxt * pRogue = MonTbls::GetHirelingEntryByClassId(TRUE, kRogueHire, nullptr);
     REQUIRE(pRogue != nullptr);
-    const uint16_t nFirst = pRogue->nNameFirst;
-    const uint16_t nLast = pRogue->nNameLast;
+    const uint16_t nFirst = pRogue->wNameFirst;
+    const uint16_t nLast = pRogue->wNameLast;
     CHECK(nFirst <= nLast);
     for (int nName = nFirst; nName <= nLast; nName += (nLast - nFirst) / 2 + 1) {
         D2HirelingTxt * p = MonTbls::GetHirelingEntryByNameId(TRUE, (uint16_t)nName, nullptr);
@@ -540,7 +540,7 @@ TEST_CASE("d2common: monster upgrade chains are numbered") {
     CHECK(MonTbls::GetUpgradeDataByMonStatsId(-1, &nMax, &nChain) == 0);
     CHECK(nMax == 0u);
     CHECK(nChain == 0);
-    CHECK(MonTbls::GetUpgradeDataByMonStatsId(Data()->nTxtMonStatsSize, nullptr, nullptr) == 0);
+    CHECK(MonTbls::GetUpgradeDataByMonStatsId(Data()->nMonsterStats, nullptr, nullptr) == 0);
 }
 
 // CalcLevelScaledStats (1.14d mac 00147118): monlvl.txt percentages of the monstats.txt values,
@@ -551,7 +551,7 @@ TEST_CASE("d2common: level-scaled monster stats follow monlvl and clamp their in
     D2MonStatsInitStrc tOut;
     memset(&tOut, 0x5a, sizeof(tOut));
     CHECK(MonTbls::CalcLevelScaledStats(-1, 0, 0, 1, 0x1ff, &tOut) == 0);
-    CHECK(MonTbls::CalcLevelScaledStats(Data()->nTxtMonStatsSize, 0, 0, 1, 0x1ff, &tOut) == 0);
+    CHECK(MonTbls::CalcLevelScaledStats(Data()->nMonsterStats, 0, 0, 1, 0x1ff, &tOut) == 0);
     CHECK(MonTbls::CalcLevelScaledStats(kZombie1, 0, 0, -1, 0x1ff, &tOut) == 0);   // no monlvl row
     CHECK(tOut.nMinHP == 0x5a5a5a5a);
 
@@ -621,7 +621,7 @@ TEST_CASE("d2common: level-scaled monster stats follow monlvl and clamp their in
     }
 
     // A NoRatio monster takes its monstats.txt numbers as they are.
-    for (int i = 0; i < Data()->nTxtMonStatsSize; ++i) {
+    for (int i = 0; i < Data()->nMonsterStats; ++i) {
         D2MonStatsTxt * p = MonTbls::MonStatsGetLine(i);
         if (!(p->aFlagBytes[0] & 4) || p->aMaxHP[1] <= 0) {
             continue;
@@ -646,7 +646,7 @@ TEST_CASE("d2common: level-scaled monster stats follow monlvl and clamp their in
 // level does not exceed the asked one; ungrouped classes and level 0 give the class itself.
 TEST_CASE("d2common: treasure class groups pick the highest member at or below the level") {
     ENGINE_TEST_REQUIRE_DATA();
-    const int nTCs = Data()->nParsedTreasureClassSize;
+    const int nTCs = Data()->nTreasureClassExTbl;
     D2ParsedTreasureClassStrc * pBase = Data()->pParsedTreasureClass;
     REQUIRE(nTCs > 100);
     int nGroups = 0;
@@ -713,7 +713,7 @@ TEST_CASE("d2common: small monster table getters check their range") {
     D2MonStatsTxt * pZombie = MonTbls::MonStatsGetLine(kZombie1);
     const int nSound = pZombie->MonSound;
     CHECK(MonTbls::GetMonSoundsTxtRecord(kZombie1) == MonTbls::TxtGetMonSoundsLine(nSound));
-    CHECK(MonTbls::GetMonSoundsTxtRecord(Data()->nTxtMonStatsSize) == nullptr);
+    CHECK(MonTbls::GetMonSoundsTxtRecord(Data()->nMonsterStats) == nullptr);
 }
 
 // The random unique-monster names come from uniqueprefix/suffix/appellation.txt by the unit's

@@ -67,11 +67,11 @@ void __stdcall InitPal() {
     int i;
     FILEREC* pGreenBloodFile;
     FILEREC* pRandTransformFile;
-    size_t nAllocSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize * sizeof(D2MonsterPalShiftSlotStrc);
+    size_t nAllocSize = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats * sizeof(D2MonsterPalShiftSlotStrc);
     D2MonsterPalShiftSlotStrc* pPalShiftList = (D2MonsterPalShiftSlotStrc*)D2_ALLOC_AT(nAllocSize, ".\\GAME\\PalShift.cpp", 99);
     gpMonsterPalShiftList = pPalShiftList;
     memset(pPalShiftList, 0, nAllocSize);
-    int nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    int nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (i = 0; i < nMonStatsCount; i++) {
       pPalShiftList[i].nMonsterId = i;
     }
@@ -216,7 +216,7 @@ void __stdcall InitPalShiftTable() {
       gpPalShiftEntryListHead = pEntry;
     }
 
-    const int nTxtMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nTxtMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     D2MonsterPalShiftSlotStrc* pPalShiftList = gpMonsterPalShiftList;
     const size_t nPalShiftBytes = nTxtMonStatsCount * sizeof(*pPalShiftList);
     if (!pPalShiftList) {

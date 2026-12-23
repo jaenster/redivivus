@@ -156,7 +156,7 @@ static BOOL sTryStepWithFallbackDirections(D2PathTypeArg * pPathTypeArg, D2DrlgP
     { -0x1, -0x1 }
 }; D2_STATIC_GUARD(gnPathDirectionTripletXOffsets, "D2Common::Drlg::Path::sTryStepWithFallbackDirections::gnPathDirectionTripletXOffsets");
 
-    ROOM* pRoom = pPathTypeArg->pRoom;
+    ROOM* pRoom = pPathTypeArg->hRoomStart;
     const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
     const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
     if (!(Units::GetTypeInline(pPathTypeArg->ptPath->hUnit) == UNIT_PLAYER || Units::GetTypeInline(pPathTypeArg->ptPath->hUnit) == UNIT_MONSTER)) {
@@ -484,10 +484,10 @@ int32_t __fastcall FindPathTowardFallback(D2PathTypeArg * pPathTypeArg) {
       exit(-1);
     }
 
-    ROOM* pRoom = pPathTypeArg->pRoom;
+    ROOM* pRoom = pPathTypeArg->hRoomStart;
     const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
     const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
-    const uint8_t nDist = pDynamicPath->nDistMax;
+    const uint8_t nDist = pDynamicPath->bDistMax;
     int i = 0;
     const D2PathPointStrc tStart = pPathTypeArg->tStartCoord;
     const D2PathPointStrc tTarget = pPathTypeArg->tTargetCoord;

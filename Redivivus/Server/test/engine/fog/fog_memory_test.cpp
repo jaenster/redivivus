@@ -317,12 +317,12 @@ TEST_CASE("fog: a data array hands out handles of slot index and a wrapping id")
     D2DataArrayStrc * pArray = DataArrays::CreateDataArray((char *)"fog test array", 4, 12);
     REQUIRE(pArray != nullptr);
     CHECK(strcmp(pArray->szName, "fog test array") == 0);
-    CHECK(pArray->numObjects == 4);
+    CHECK(pArray->nMaximumCount == 4);
     CHECK(pArray->nObjectSize == 12);
     CHECK(pArray->pData == (uint8_t *)(pArray + 1));
-    CHECK(pArray->bInitialized == 0);
+    CHECK(pArray->fValid == 0);
     DataArrays::CloseDataArray(pArray);
-    CHECK(pArray->bInitialized == 1);
+    CHECK(pArray->fValid == 1);
     CHECK(pArray->nHighestUsedIndex == -1);
     CHECK(pArray->nTotalCount == 0);
 

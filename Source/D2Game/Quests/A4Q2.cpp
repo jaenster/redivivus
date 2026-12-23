@@ -928,8 +928,8 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlag = 0;
     pQuestData->nQuestIdReal = QUEST_TerrorsEnd;
     pQuestData->nInitNo = 4;
-    pQuestData->fpStatusFilter = 0;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = 0;
+    pQuestData->pActiveFilter = ActiveFilter;
     D2QuestDataA4Q2Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA4Q2Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x418);
     pQuestData->pQuestSpecificData.pA4Q2 = pQuestSpecificData;
     pQuestData->pSequence = SequenceFilter;
@@ -1071,12 +1071,12 @@ void __fastcall SpawnSealBoss(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     ::UNIT* pBoss;
     // codegen-chosen: the original tests the second seal's x alone and repeats the third seal's arm and the retry under it.
     if (sUnitCoords.x == pQuestSpecificData->sInfectorCoords.x && sUnitCoords.y == pQuestSpecificData->sInfectorCoords.y) {
-      pBoss = SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sInfectorCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x24]);
+      pBoss = SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sInfectorCoords, 2, D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x24]);
     } else if (sUnitCoords.x == pQuestSpecificData->sSeisCoords.x) {
       if (sUnitCoords.y == pQuestSpecificData->sSeisCoords.y) {
-        pBoss = SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sSeisCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x25]);
+        pBoss = SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sSeisCoords, 2, D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x25]);
       } else if (sUnitCoords.x == pQuestSpecificData->sVisierCoords.x && sUnitCoords.y == pQuestSpecificData->sVisierCoords.y) {
-        const int nSuperUniqueId = D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x26];
+        const int nSuperUniqueId = D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x26];
         pBoss = SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sVisierCoords, 2, nSuperUniqueId);
       } else {
         return;
@@ -1088,7 +1088,7 @@ void __fastcall SpawnSealBoss(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
       return;
     } else if (sUnitCoords.x == pQuestSpecificData->sVisierCoords.x && sUnitCoords.y == pQuestSpecificData->sVisierCoords.y) {
-      const int nSuperUniqueId = D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x26];
+      const int nSuperUniqueId = D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x26];
       pBoss = SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sVisierCoords, 2, nSuperUniqueId);
     } else {
       return;

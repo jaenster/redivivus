@@ -38,7 +38,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LightMapStrc {
     /* 0x26 */ uint8_t nGreen;
     /* 0x27 */ uint8_t nBlue;
     /* 0x28 */ struct D2LightMapStrc * pPrev;
-    /* 0x2C */ int bPixelMapReady; // 0=pixel map needs rebuild (collision occlusion); 1=pixel map cached and ready
+    /* 0x2C */ int fStaticValid; // 0=pixel map needs rebuild (collision occlusion); 1=pixel map cached and ready
     /* 0x30 */ int * pnStaticMap;
 }; D2_PACKED_END
 

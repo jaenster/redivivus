@@ -1321,7 +1321,7 @@ static void sUpdateClients(::SGAMEDATA * pGame) {
         case 3:
           {
             Clients::UpdateSingleClient(pGame, pClient);
-            if (D2Common::DUNGEON::Dungeon::DrlgRoomAreAllNearRoomsActive(pClient->pRoom) && Clients::ClientGetControlUnit(pClient, 0)) {
+            if (D2Common::DUNGEON::Dungeon::DrlgRoomAreAllNearRoomsActive(pClient->hRoom) && Clients::ClientGetControlUnit(pClient, 0)) {
               SrvLog(6, "[JOIN 6] %d clientid, sUpdateClients: SCMD_STARTACT - Player(%s)", pClient->nClientNo, pClient->szCharName);
               SCmd::SendStateCommand(pClient, 4);
               Clients::SetConnectionState(pClient, 4);
@@ -1368,7 +1368,7 @@ static void sUpdateClients(::SGAMEDATA * pGame) {
         case 5:
           {
             Clients::UpdateSingleClient(pGame, pClient);
-            if (D2Common::DUNGEON::Dungeon::DrlgRoomAreAllNearRoomsActive(pClient->pRoom)) {
+            if (D2Common::DUNGEON::Dungeon::DrlgRoomAreAllNearRoomsActive(pClient->hRoom)) {
               SCmd::SendStateCommand(pClient, 4);
               Clients::SetConnectionState(pClient, 4);
               ::UNIT* pPlayer = Clients::ClientGetControlUnit(pClient, 0);
@@ -1728,7 +1728,7 @@ void __fastcall GetPlayerClassName(char * szText, int32_t nId) {
 }
 
 void __fastcall MonsterIdToName(char * szText, int32_t nId) {
-    D2MonStatsTxt* pMonStatsTxt = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nId : nullptr;
     if (pMonStatsTxt) {
       uint16_t* pwszSrc;
       pwszSrc = D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr);
@@ -1810,7 +1810,7 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, ::UNIT * pUnit) {
     }
 
     ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
-    ROOM* pClientRoom = pClient->pRoom;
+    ROOM* pClientRoom = pClient->hRoom;
     if (!pClientRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15be);
       exit(-1);
@@ -1887,7 +1887,7 @@ static void __stdcall SendSendSaveFile(::SGAMEDATA * pGame, D2ClientStrc * pClie
     }
 
     char* pReadCursor = pClient->pSaveGame->szCharacterName + (pClient->nFileSize - 0x14);
-    int nSendSize = pClient->nSaveOpenSize - pClient->nFileSize;
+    int nSendSize = pClient->nOpenSize - pClient->nFileSize;
     if (nSendSize >= 0xff) {
       nSendSize = 0xff;
     }
@@ -1896,7 +1896,7 @@ static void __stdcall SendSendSaveFile(::SGAMEDATA * pGame, D2ClientStrc * pClie
     *pBytes = -0x4d;
     pBytes[1] = (char)nSendSize;
     pBytes[2] = !pClient->nFileSize;
-    *(int*)(pBytes + 3) = pClient->nSaveOpenSize;
+    *(int*)(pBytes + 3) = pClient->nOpenSize;
     char* pWriteCursor = pBytes + 7;
     if (nSendSize > 0) {
       int nBytesLeft = nSendSize;
@@ -1911,7 +1911,7 @@ static void __stdcall SendSendSaveFile(::SGAMEDATA * pGame, D2ClientStrc * pClie
     int32_t nSendResult = D2Net::Game::Server::SendPacketToClient('\0', pClient->nClientNo, pBytes, nSendSize + 7);
     if (nSendResult) {
       pClient->nFileSize += nSendSize;
-      if (pClient->nFileSize == pClient->nSaveOpenSize) {
+      if (pClient->nFileSize == pClient->nOpenSize) {
         Clients::DeleteCurrentSave(pClient);
       }
 

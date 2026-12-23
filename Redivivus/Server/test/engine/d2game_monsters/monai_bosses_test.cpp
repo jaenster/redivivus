@@ -35,7 +35,7 @@ bool IsType(UNIT * p, uint16_t eType) {
 TEST_CASE("monai: every super unique spawns as superuniques.txt says and fights soundly") {
     UNITS_TEST_REQUIRE_WORLD();
     const int nRows = D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount();
-    const int nMonStats = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nMonStats = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     // superuniques.txt 1.14d: 66 hardcoded bosses plus the Uber ones.
     REQUIRE(nRows >= 66);
     int nSpawned = 0;

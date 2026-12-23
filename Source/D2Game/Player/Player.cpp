@@ -291,7 +291,7 @@ static ::UNIT * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t nIte
         D2Common::Stats::StatsEx::RemoveAndRecalc(pCreatedItem, pStatList);
         D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
       }
-      if (!nItemIndex && pTemplateTxt->StartSkill >= 0 && (int)pTemplateTxt->StartSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      if (!nItemIndex && pTemplateTxt->StartSkill >= 0 && (int)pTemplateTxt->StartSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         // codegen-chosen: the unit's null guards spelled out on the allocation arguments
         pStatList = D2Common::Stats::StatsEx::GetStatList(pCreatedItem, STATE_none, 0x40);
         if (!pStatList) {

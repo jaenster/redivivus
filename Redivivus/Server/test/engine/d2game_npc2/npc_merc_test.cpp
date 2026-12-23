@@ -191,8 +191,8 @@ TEST_CASE("npc2: Kashya's hire list and a hire at the hireling.txt price") {
     CHECK((int)tHire.aList.size() == nOpen);
     D2HirelingTxt * pTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(1, kKashya, 0, nullptr);
     REQUIRE(pTxt != nullptr);
-    const int nFirst = pTxt->nNameFirst;
-    const int nLast = pTxt->nNameLast;
+    const int nFirst = pTxt->wNameFirst;
+    const int nLast = pTxt->wNameLast;
     for (const auto & e : tHire.aList) {
         CHECK((int)e.first >= nFirst);
         CHECK((int)e.first <= nLast);
@@ -216,7 +216,7 @@ TEST_CASE("npc2: Kashya's hire list and a hire at the hireling.txt price") {
     D2HirelingTxt * pRow = nullptr;
     for (D2HirelingTxt * p = D2Common::DATATBLS::MonsterTbls::GetHirelingDataTable(1, 0, 0, nullptr); p;
          p = D2Common::DATATBLS::MonsterTbls::GetHirelingDataTable(1, 0, 0, p)) {
-        if (p->id == pPet->nType) {
+        if (p->nId == pPet->nType) {
             pRow = p;
         }
     }

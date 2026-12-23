@@ -638,7 +638,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
 }
 
-// A1Q6 (Sisters to the Slaughter) fpActiveFilter — read-only gate deciding whether a given NPC currently has quest dialogue for this player. Cain (0x109): active if player GUID is in the quest GUID list, or quest not Completed/RewardAwaits and stateFlag==1. Warriv (0x9b): active iff RewardAwaits and not Completed (Act II travel reward). Akara (0x94) / Kashya (0x96): active iff player GUID is in their respective completion lists. Returns false for all other targets.
+// A1Q6 (Sisters to the Slaughter) pActiveFilter — read-only gate deciding whether a given NPC currently has quest dialogue for this player. Cain (0x109): active if player GUID is in the quest GUID list, or quest not Completed/RewardAwaits and stateFlag==1. Warriv (0x9b): active iff RewardAwaits and not Completed (Act II travel reward). Akara (0x94) / Kashya (0x96): active iff player GUID is in their respective completion lists. Returns false for all other targets.
 // 1.14d mac: 0021f4e2
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     BOOL bResult;
@@ -741,7 +741,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     pQuestData->nStateFlagPrev = 1;
 }
 
-// A1Q6 quest constructor (nInitNo 4). Zeroes the state-handler table then installs callbacks: slot0=Callback_00(gossip), 2=Callback_02(accept), 3=Callback_03(area), 8=Callback_08(Andariel death), 0xb=Callback_11(NPC gossip dispatch), 0xd=Callback_13(load). Sets pSequence=SequenceFilter, fpActiveFilter=ActiveFilter, nQuestIdReal=SistersToTheSlaughter, nSequenceQuestId=PrisonOfIce, allocates 0x198-byte A1Q6 specific data and zeroes its GUID lists/flags. No quest-record state transitions.
+// A1Q6 quest constructor (nInitNo 4). Zeroes the state-handler table then installs callbacks: slot0=Callback_00(gossip), 2=Callback_02(accept), 3=Callback_03(area), 8=Callback_08(Andariel death), 0xb=Callback_11(NPC gossip dispatch), 0xd=Callback_13(load). Sets pSequence=SequenceFilter, pActiveFilter=ActiveFilter, nQuestIdReal=SistersToTheSlaughter, nSequenceQuestId=PrisonOfIce, allocates 0x198-byte A1Q6 specific data and zeroes its GUID lists/flags. No quest-record state transitions.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q6.cpp
 // 1.14d mac: 0021f603
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -762,9 +762,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     D2QuestDataA1Q6Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA1Q6Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x345);
     pQuestData->pQuestSpecificData.pA1Q6 = pQuestSpecificData;
     pQuestData->nInitNo = 4;
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->pStatusFilter = 0;
     pQuestData->nSequenceQuestId = QUEST_PrisonOfIce;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestSpecificData->nAndarielGUID = 0;
     pQuestSpecificData->nPortalTimer = 0;
     pQuestSpecificData->nDeathEventCounter = 0;

@@ -31,7 +31,7 @@ inline D2ObjectsTxt * ObjTxt(int nClass) {
 inline int FirstWithOperateFn(int nOperateFn, int nFrom = 0) {
     const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
     for (int i = nFrom; i < nRows; i++) {
-        if ((uint8_t)ObjTxt(i)->OperateFn == nOperateFn) {
+        if ((uint8_t)ObjTxt(i)->bOperateFunction == nOperateFn) {
             return i;
         }
     }

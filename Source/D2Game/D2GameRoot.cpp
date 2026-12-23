@@ -167,7 +167,7 @@ int __stdcall QServerCountClientsWithStatusFlag0x20() {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerClientByIdCs);
     D2ClientStrc** ppClientBucket = QServerClientBucketById;
     do {
-      for (pClient = *ppClientBucket; pClient; pClient = pClient->pServerNext) {
+      for (pClient = *ppClientBucket; pClient; pClient = pClient->ptSrvNext) {
         if (pClient->nCharacterStatus & 0x20) {
           nMatchCount++;
         }

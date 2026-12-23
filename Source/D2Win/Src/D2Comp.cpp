@@ -2500,8 +2500,8 @@ static int32_t __stdcall sLoadLayerSpritesAndCalcHeight(uint8_t * pbLayerCount, 
         PopulateComponentFromCOF(nCOFContext, &sGfxData);
         sGfxData.dwRenderFlags |= 2;
         nLoadedCount = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
-        if (nLoadedCount && sGfxData.pDC6Block) {
-          nLoadedCount = D2CMP::SRC::CelCmp::GetDC6OffsetY(sGfxData.pDC6Block);
+        if (nLoadedCount && sGfxData.hCel) {
+          nLoadedCount = D2CMP::SRC::CelCmp::GetDC6OffsetY(sGfxData.hCel);
           nLoadedCount += nCOFContext->nScreenX;
           if (nLoadedCount > *pnMaxHeight) {
             *pnMaxHeight = nLoadedCount;

@@ -250,14 +250,14 @@ using ::D2Common::Units::GetAnimModeInline;
 // Server-side: tests whether a monster of nMonsterClassId may be placed at (nX,nY) in pRoom, with size-specific offset/collision rules for a few large/special monsters. Resolves the class to its BaseId, then for known oversized types (e.g. 0xCE, 0xE4, 0x12A, 0x14E, 0x210) it nudges the test coords and finds a better nearby room (DungeonFindRoomGame). Returns 1 (allowed) for ordinary monsters or when bAllowSpecialCase bypasses the 0x12A case; returns 0 if no room found or CheckCollisionBlockAllWidth reports any blocking collision. Pure placement validation, no spawn side effects.
 // 1.14d mac: 001e03a3
 BOOL __fastcall CanSpawnMonsterAt(int32_t nMonsterClassId, ROOM * pRoom, int32_t nX, int32_t nY, int32_t bAllowSpecialCase) {
-    D2MonStatsTxt* pMonStatsTxt = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterClassId] : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterClassId] : nullptr;
     int nBaseId;
     if (!pMonStatsTxt) {
       nBaseId = nMonsterClassId;
     } else {
       nBaseId = pMonStatsTxt->BaseId;
     }
-    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       nBaseId = -1;
     }
 
@@ -442,13 +442,13 @@ uint32_t __fastcall GetResurrectMode(::UNIT * pUnit, int32_t bUseResurrectConfig
       if (pUnit) {
         int nClassId = UnitGetClass(pUnit);
         D2MonStats2Txt* pMonStatsEx = nullptr;
-        if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
           int nMonStatsEx = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
           pMonStatsEx = nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsEx : nullptr;
         }
         if (pMonStatsEx) {
           uint16_t wResurrectSkill = pMonStatsEx->wResurrectSkill;
-          if (wResurrectSkill > 0 && (int)wResurrectSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+          if (wResurrectSkill > 0 && (int)wResurrectSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
             D2Common::Units::SetCurrentSkill(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)wResurrectSkill));
           }
           if ((uint8_t)pMonStatsEx->byResurrectMode < 0x10) {

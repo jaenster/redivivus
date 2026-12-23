@@ -63,7 +63,7 @@ struct SweepResult {
 // the monster wounded.
 SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, uint32_t nSeedBase) {
     SweepResult tResult;
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     const POINT tAt = Coords(tArena.Player());
     const eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(tArena.Player()));
     for (int nClass = 0; nClass < nRows; nClass++) {

@@ -18,7 +18,7 @@ constexpr int16_t kFlavie = 0x10a;  // MonStats 266: flavie
 D2QuestDataStrc * FlavieQuest(::SGAMEDATA * pGame) {
     for (eD2QuestsInternal n : {QUESTINT_Respec, QUESTINT_UnknownDuplicate2}) {
         D2QuestDataStrc * p = Quest(pGame, n);
-        if (p && p->fpActiveFilter == A1Q7::ActiveFilter) {
+        if (p && p->pActiveFilter == A1Q7::ActiveFilter) {
             return p;
         }
     }

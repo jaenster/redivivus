@@ -93,7 +93,7 @@ struct Line {
 // distance test they use (IsWithinDistance).
 std::vector<D2RoomExStrc *> NearRooms(D2RoomExStrc * pRoomEx) {
     std::vector<D2RoomExStrc *> aNear;
-    for (D2RoomExStrc * p = pRoomEx->ptDrlgLevel->pRoomExFirst; p; p = p->pRoomExNext) {
+    for (D2RoomExStrc * p = pRoomEx->ptDrlgLevel->ptRoomFirst; p; p = p->pRoomExNext) {
         int nX;
         int nY;
         if (!D2Common::Drlg::DrlgRoom::IsWithinDistance(&pRoomEx->sCoords, &p->sCoords, 6, &nX, &nY)) {
@@ -117,7 +117,7 @@ std::vector<D2RoomExStrc *> NearRooms(D2RoomExStrc * pRoomEx) {
 
 int RoomIndex(D2DrlgLevelStrc * pLevel, D2RoomExStrc * pTarget) {
     int i = 0;
-    for (D2RoomExStrc * p = pLevel->pRoomExFirst; p && i < kRoomCap; p = p->pRoomExNext, i++) {
+    for (D2RoomExStrc * p = pLevel->ptRoomFirst; p && i < kRoomCap; p = p->pRoomExNext, i++) {
         if (p == pTarget) {
             return i;
         }
@@ -132,7 +132,7 @@ std::string LevelLine(D2DrlgLevelStrc * pLevel) {
     l.Int("levelId", pLevel->eLevelId);
     l.Int("drlgType", pLevel->eDrlgType);
     // The level's first seed: InitLevel seeds it from dwStartSeed plus the level id.
-    l.UInt("seed", pLevel->pDrlg->dwStartSeed + (uint32_t)pLevel->eLevelId);
+    l.UInt("seed", pLevel->ptDrlg->dwStartSeed + (uint32_t)pLevel->eLevelId);
     l.Int("roomCount", pLevel->nRoomExCount);
     l.Key("coords");
     l.s += '{';
@@ -144,7 +144,7 @@ std::string LevelLine(D2DrlgLevelStrc * pLevel) {
     l.Key("rooms");
     l.s += '[';
     int nIndex = 0;
-    for (D2RoomExStrc * pRoomEx = pLevel->pRoomExFirst; pRoomEx && nIndex < kRoomCap; pRoomEx = pRoomEx->pRoomExNext, nIndex++) {
+    for (D2RoomExStrc * pRoomEx = pLevel->ptRoomFirst; pRoomEx && nIndex < kRoomCap; pRoomEx = pRoomEx->pRoomExNext, nIndex++) {
         if (nIndex) {
             l.s += ',';
         }
@@ -249,7 +249,7 @@ void ActLevelRange(uint8_t nAct, int & nLo, int & nHi) {
 // while it made another is written once the outer call returns.
 void TakeNewLevels(D2DrlgStrc * pDrlg, std::map<int, std::string> & tLines) {
     for (D2DrlgLevelStrc * pLevel = pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
-        if (pLevel->pRoomExFirst && !tLines.count(pLevel->eLevelId)) {
+        if (pLevel->ptRoomFirst && !tLines.count(pLevel->eLevelId)) {
             tLines[pLevel->eLevelId] = LevelLine(pLevel);
         }
     }
@@ -276,7 +276,7 @@ std::map<int, std::string> GenerateSeed(::SGAMEDATA * pGame, uint32_t nSeed) {
         ActLevelRange(nAct, nLo, nHi);
         for (int nLevel = nLo; nLevel <= nHi; nLevel++) {
             D2DrlgLevelStrc * pLevel = Drlg::GetLevelAndAlloc(pDrlg, nLevel);
-            if (pLevel && !pLevel->pRoomExFirst) {
+            if (pLevel && !pLevel->ptRoomFirst) {
                 Drlg::InitLevel(pLevel);
                 TakeNewLevels(pDrlg, tLines);
             }

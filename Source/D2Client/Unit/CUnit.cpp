@@ -518,7 +518,7 @@ static uint32_t __stdcall sCalcSpriteBounds(::UNIT * pUnit, uint32_t nAnimMode, 
       memset(&sGfxData, 0, sizeof(sGfxData));
       int nFrameCount;
       if (Engine::GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), nFrame, &nFrameCount, (uint8_t)nAnimMode, -1) && D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1)) {
-        DC6Block* pDC6Block = sGfxData.pDC6Block;
+        DC6Block* pDC6Block = sGfxData.hCel;
         if (pDC6Block) {
           if (nFrame > sGfxData.nFrameCount) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5df);
@@ -594,7 +594,7 @@ int __fastcall SkillSelectProcIsConvertibleCorpse(::UNIT * pUnit, ::UNIT * pTarg
     }
 
     int32_t nMonStatsId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pTargetUnit);
-    if (!(nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nMonStatsId != 0x4e)) {
+    if (!(nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats || nMonStatsId != 0x4e)) {
       return 0;
     }
 
@@ -613,7 +613,7 @@ static uint32_t __stdcall sSkillExecuteSelectProc(::UNIT * pUnit, eD2Skills eSki
     static int g_nSkillSelectProcCount = 0x7; D2_STATIC_GUARD(g_nSkillSelectProcCount, "D2Client::UNIT::CUnit::sSkillExecuteSelectProc::g_nSkillSelectProcCount");
 
     uint8_t bySelectProc;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       int nProcResult;
       bySelectProc = pSkillsTxt->SelectProc;
@@ -1316,7 +1316,7 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(::UNIT * pUnit, ::UNIT * pTarget) {
     if (pSkill) {
       eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\CUnit.cpp", 0xb7f);
       D2SkillsTxt* pSkillsTxt;
-      if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
         bHasAlliedSkill = 1;
       }
     }
@@ -1324,7 +1324,7 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(::UNIT * pUnit, ::UNIT * pTarget) {
     pSkill = D2Common::Units::GetRightSkill(pUnit);
     if (pSkill) {
       eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\CUnit.cpp", 0xb88);
-      D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+      D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
       if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
         bHasAlliedSkill = 1;
       }
@@ -1396,7 +1396,7 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
     pDstPath->nMaxVelocity = pSrcPath->nMaxVelocity;
     pDstPath->nAcceleration = pSrcPath->nAcceleration;
     pDstPath->nAccelerationCounter = pSrcPath->nAccelerationCounter;
-    pDstPath->nDistMax = pSrcPath->nDistMax;
+    pDstPath->bDistMax = pSrcPath->bDistMax;
     pDstPath->nIdaStarVariable = pSrcPath->nIdaStarVariable;
     pDstPath->nStepNum = pSrcPath->nStepNum;
     pDstPath->nDistance = pSrcPath->nDistance;
@@ -1411,14 +1411,14 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
     }
 
     pDstPath->nSaveCoordsSize = pSrcPath->nSaveCoordsSize;
-    if (pSrcPath->ePathType != 8 && pSrcPath->ePathType != 0xb) {
-      pDstPath->ePathType = pSrcPath->ePathType;
+    if (pSrcPath->eType != 8 && pSrcPath->eType != 0xb) {
+      pDstPath->eType = pSrcPath->eType;
     }
-    if (pSrcPath->dwPrevPathType != 8 && pSrcPath->dwPrevPathType != 0xb) {
-      pDstPath->dwPrevPathType = pSrcPath->dwPrevPathType;
+    if (pSrcPath->ePrevType != 8 && pSrcPath->ePrevType != 0xb) {
+      pDstPath->ePrevType = pSrcPath->ePrevType;
     }
 
-    pDstPath->dwPrevPathType = pSrcPath->dwPrevPathType;
+    pDstPath->ePrevType = pSrcPath->ePrevType;
     pDstPath->nUnitSize = pSrcPath->nUnitSize;
     D2Common::PATH::DynamicPath::SetUnsetFlags0x20(pDstPath, D2Common::PATH::DynamicPath::GetFlags0x20(pSrcPath));
     eD2PlayerAnimMode eMode = UnitGetMode(pUnit);
@@ -2312,7 +2312,7 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
     const int nClassId = pCreateData->nMonstatId;
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     D2MonStats2Txt* pMonStats2Txt = nullptr;
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
       const int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
       pMonStats2Txt = nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nMonStats2Id] : nullptr;

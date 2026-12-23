@@ -98,7 +98,7 @@ struct LocalAct {
     D2DrlgStrc * Drlg() const { return p->pDrlg; }
     D2DrlgLevelStrc * Level(int nLevel) const {
         D2DrlgLevelStrc * pLevel = Drlg::GetLevelAndAlloc(p->pDrlg, nLevel);
-        if (pLevel && !pLevel->pRoomExFirst) {
+        if (pLevel && !pLevel->ptRoomFirst) {
             Drlg::InitLevel(pLevel);
         }
         return pLevel;
@@ -180,7 +180,7 @@ TEST_CASE("d2common: a standalone act frees cleanly and rolls its act-specific t
         CHECK(Drlg::CheckFlag0x1(pDrlg) == 0);
         // The server act lays out its town (Lut Gholein) at once.
         D2DrlgLevelStrc * pTown = Drlg::GetLevelAndAlloc(pDrlg, LEVEL_LutGholein);
-        CHECK(pTown->pRoomExFirst != nullptr);
+        CHECK(pTown->ptRoomFirst != nullptr);
         CHECK(Dun::GetTownLevelIdFromAct(tAct.p) == LEVEL_LutGholein);
     }
     LocalAct tJungle(kAct3, TRUE, 77, nullptr, nullptr);
@@ -189,7 +189,7 @@ TEST_CASE("d2common: a standalone act frees cleanly and rolls its act-specific t
     // A client act (flag 1) lays out nothing until asked.
     CHECK(Drlg::CheckFlag0x1(tJungle.Drlg()) == 1);
     D2DrlgLevelStrc * pDocks = Drlg::GetLevelAndAlloc(tJungle.Drlg(), LEVEL_KurastDocktown);
-    CHECK(pDocks->pRoomExFirst == nullptr);
+    CHECK(pDocks->ptRoomFirst == nullptr);
 }
 
 TEST_CASE("d2common: the town automap callback gets Lut Gholein's picked file and centre") {
@@ -239,7 +239,7 @@ TEST_CASE("d2common: an automapped preset level hands every room to the automap 
         }
     }
     std::vector<ROOM *> tWant;
-    for (D2RoomExStrc * p = pTown->pRoomExFirst; p; p = p->pRoomExNext) {
+    for (D2RoomExStrc * p = pTown->ptRoomFirst; p; p = p->pRoomExNext) {
         CHECK(p->pRoom != nullptr);
         tWant.push_back(p->pRoom);
     }
@@ -249,7 +249,7 @@ TEST_CASE("d2common: an automapped preset level hands every room to the automap 
     D2LevelDefsTxt * pDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_RogueEncampment);
     for (int i = 0; i < (int)_countof(pDefs->Vis); ++i) {
         if (pDefs->Vis[i] != LEVEL_None) {
-            CHECK(Drlg::GetLevelAndAlloc(tAct.Drlg(), pDefs->Vis[i])->pRoomExFirst != nullptr);
+            CHECK(Drlg::GetLevelAndAlloc(tAct.Drlg(), pDefs->Vis[i])->ptRoomFirst != nullptr);
         }
     }
 }
@@ -260,12 +260,12 @@ TEST_CASE("d2common: a client act activates a room and its neighbours and lets t
     D2DrlgStrc * pDrlg = tAct.Drlg();
     D2DrlgLevelStrc * pMoor = tAct.Level(LEVEL_BloodMoor);
     REQUIRE(pMoor != nullptr);
-    D2RoomExStrc * pFirst = pMoor->pRoomExFirst;
+    D2RoomExStrc * pFirst = pMoor->ptRoomFirst;
     REQUIRE(pFirst != nullptr);
     const int nX = pFirst->sCoords.WorldPosition.x;
     const int nY = pFirst->sCoords.WorldPosition.y;
     // Every room of a fresh level is off the lists (status 4).
-    for (D2RoomExStrc * p = pMoor->pRoomExFirst; p; p = p->pRoomExNext) {
+    for (D2RoomExStrc * p = pMoor->ptRoomFirst; p; p = p->pRoomExNext) {
         CHECK(p->fRoomStatus == 4);
         CHECK(!HasRefs(p));
     }
@@ -308,7 +308,7 @@ TEST_CASE("d2common: a client act activates a room and its neighbours and lets t
     CHECK(nB == pDrlg->nRoomDataFreeGeneration);
     std::vector<D2RoomExStrc *> tHeld;
     for (D2DrlgLevelStrc * pLevel = pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
-        for (D2RoomExStrc * p = pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
+        for (D2RoomExStrc * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
             if (HasRefs(p)) {
                 tHeld.push_back(p);
             }
@@ -342,7 +342,7 @@ TEST_CASE("d2common: a town can be untiled only when none of its rooms is active
     LocalAct tAct(kAct1, FALSE, 0x5150, nullptr, nullptr);
     D2DrlgLevelStrc * pTown = tAct.Level(LEVEL_RogueEncampment);
     REQUIRE(pTown != nullptr);
-    D2RoomExStrc * pFirst = pTown->pRoomExFirst;
+    D2RoomExStrc * pFirst = pTown->ptRoomFirst;
     REQUIRE(pFirst != nullptr);
     REQUIRE(pFirst->pRoomExNext != nullptr);
     // A room far from the first, so the first's activation does not reach it.
@@ -351,7 +351,7 @@ TEST_CASE("d2common: a town can be untiled only when none of its rooms is active
         pOther = p;
     }
     // Nothing is active: every town room is above status 1.
-    for (D2RoomExStrc * p = pTown->pRoomExFirst; p; p = p->pRoomExNext) {
+    for (D2RoomExStrc * p = pTown->ptRoomFirst; p; p = p->pRoomExNext) {
         CHECK(p->fRoomStatus > 1);
     }
     CHECK(Dun::DrlgRoomExTestCanUntile(pOther) == 1);
@@ -385,7 +385,7 @@ TEST_CASE("d2common: lava tiles of the River of Flame cycle one visible frame at
     ROOM * pRoom = nullptr;
     // Animate is set on the River of Flame's lvlprest rows; the counting pass of InitPresetRoom
     // flags a room 0x8000000 once its tiles hold an animated one.
-    for (D2RoomExStrc * p = pLevel->pRoomExFirst; p && !pRoom; p = p->pRoomExNext) {
+    for (D2RoomExStrc * p = pLevel->ptRoomFirst; p && !pRoom; p = p->pRoomExNext) {
         ROOM * pMade = tAct.Room(p);
         if (pMade && (p->eRoomExFlags & 0x8000000) && p->pRoomTiles && p->pRoomTiles->pAnimTiles) {
             pRoom = pMade;
@@ -484,14 +484,14 @@ TEST_CASE("d2common: standing under a Kurast Docks roof pop fades it out and lea
     LocalAct tAct(kAct3, FALSE, 0x3131, nullptr, nullptr);
     D2DrlgLevelStrc * pLevel = tAct.Level(LEVEL_KurastDocktown);
     REQUIRE(pLevel != nullptr);
-    for (D2RoomExStrc * p = pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
+    for (D2RoomExStrc * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
         tAct.Room(p);
     }
     // A docks room holding the corner of a pop of its map (the lvlprest rows of the docks set
     // Pops) of non-zero index, which a point outside every pop (index 0) does not match.
     D2RoomExStrc * pRoomEx = nullptr;
     int nPop = -1;
-    for (D2RoomExStrc * p = pLevel->pRoomExFirst; p && nPop < 0; p = p->pRoomExNext) {
+    for (D2RoomExStrc * p = pLevel->ptRoomFirst; p && nPop < 0; p = p->pRoomExNext) {
         D2DrlgMapStrc * pMap = MapOf(p);
         if (!pMap || !p->pRoom) {
             continue;
@@ -585,7 +585,7 @@ TEST_CASE("d2common: a room ex lookup tries its hint, then the hint's near rooms
     D2DrlgStrc * pDrlg = tAct.Drlg();
     D2DrlgLevelStrc * pMoor = tAct.Level(LEVEL_BloodMoor);
     REQUIRE(pMoor != nullptr);
-    D2RoomExStrc * pFirst = pMoor->pRoomExFirst;
+    D2RoomExStrc * pFirst = pMoor->ptRoomFirst;
     REQUIRE(pFirst != nullptr);
     tAct.Room(pFirst);
     REQUIRE(pFirst->nDrlgRoomsExNearCount > 0);
@@ -646,7 +646,7 @@ TEST_CASE("d2common: every room of Acts II to V builds inside its tile rect and 
             REQUIRE(pLevel != nullptr);
             const D2DrlgCoordsStrc tBox = pLevel->sCoordinatesAndSize;
             int nRooms = 0;
-            for (D2RoomExStrc * p = pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
+            for (D2RoomExStrc * p = pLevel->ptRoomFirst; p; p = p->pRoomExNext) {
                 ++nRooms;
                 ROOM * pRoom = tAct.Room(p);
                 REQUIRE(pRoom != nullptr);

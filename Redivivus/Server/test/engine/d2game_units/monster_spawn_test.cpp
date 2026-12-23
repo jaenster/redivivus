@@ -102,7 +102,7 @@ TEST_CASE("units: Andariel spawns with her fixed monstats.txt hit points") {
 TEST_CASE("units: every monstats row spawns findable, in the Blood Moor, with its stats, and is gone once freed") {
     UNITS_TEST_REQUIRE_WORLD();
     World * pWorld = GetWorld();
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     CHECK(nRows == 734);  // monstats.txt 1.14d: 734 rows, hcIdx 0..733
     int nSpawned = 0;
     for (int nClass = 0; nClass < nRows; nClass++) {

@@ -155,7 +155,7 @@ TEST_CASE("quests: A3Q2 level change, sequence filter, rejoin and InitData") {
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[4] == A3Q2::ItemPickedUpCallback);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == A3Q2::ChangedLevelCallback);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[10] == A3Q2::PlayerLeavesGameCallback);
-    CHECK(pQuest->fpStatusFilter == A3Q2::StatusFilter);
+    CHECK(pQuest->pStatusFilter == A3Q2::StatusFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q2 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q2->nSewerStairsUpdateMode == 0);
 }
@@ -459,7 +459,7 @@ TEST_CASE("quests: A3Q2 the sewer lever opens the stairs and the inits restore t
     D2QuestDataStrc * pQuest = Khalim(tPlayer);
     D2QuestDataA3Q2Strc * pBlock = pQuest->pQuestSpecificData.pA3Q2;
     memset(pBlock, 0, sizeof(*pBlock));
-    // objects.txt row 367: sewer lever (OperateFn 45, InitFn 42). Any object stands in for the stairs.
+    // objects.txt row 367: sewer lever (bOperateFunction 45, bInitFunction 42). Any object stands in for the stairs.
     ScopedObject tLever(tPlayer, 367, 1, 1);
     ScopedObject tStairs(tPlayer, 367, 2, 2);
     REQUIRE(tLever.Get() != nullptr);
@@ -528,7 +528,7 @@ TEST_CASE("quests: A3Q2 the relic chests drop gold and one relic per player lack
     D2QuestDataA3Q2Strc * pBlock = Khalim(tPlayer)->pQuestSpecificData.pA3Q2;
     memset(pBlock, 0, sizeof(*pBlock));
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    // objects.txt rows 405/407/406: the chests with OperateFn 57/58/59.
+    // objects.txt rows 405/407/406: the chests with bOperateFunction 57/58/59.
     struct Chest { int nClass; BOOL (__fastcall * fpOperate)(D2ObjectOperateFnArg *); };
     const Chest aChests[3] = {
         {405, A3Q2::OperateFuncKhalimsRelicPortalDrop1},

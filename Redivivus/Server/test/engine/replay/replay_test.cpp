@@ -1531,7 +1531,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a roof tile's coord-list pointer is 
     REQUIRE(pRoomEx);
     D2DrlgTileGridStrc * pTileGrid = pRoomEx->pRoomTiles;
     const Replay::Snapshot tBefore = Replay::Take(Replay::GeneratedSchema(), s.pGame);
-    D2Common::Drlg::RoomTile::GrowTileDataArray(pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool, pTileGrid, 1);
+    D2Common::Drlg::RoomTile::GrowTileDataArray(pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool, pTileGrid, 1);
     D2DrlgTileDataStrc * pTail = &pTileGrid->sRoomTiles.pRoofTiles[pTileGrid->sRoomTiles.nRoofTilesCount - 1];
     memset(pTail, 0, sizeof(*pTail));
     // Inside the first 64 KiB (never mapped on Windows) and under __PAGEZERO on the Mac.

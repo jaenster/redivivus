@@ -252,7 +252,7 @@ void __fastcall SetMonStatsTxtAndType(::UNIT * pUnit, uint16_t wParam) {
 
     pMonsterData->pAiGeneralOrClientFlags.wClientFlags = wParam;
     int nClassId = UnitGetClass(pUnit);
-    pMonsterData->pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : 0;
+    pMonsterData->pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : 0;
 }
 
 } // namespace D2Client::UNIT::Monster
@@ -358,7 +358,7 @@ void __fastcall InitLightMap(::UNIT * pUnit) {
     }
 
     int nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     if (!pMonStatsTxt) {
       return;
     }
@@ -572,7 +572,7 @@ uint32_t __fastcall CheckCatapultFiringPosition(::UNIT * pUnit, ::UNIT * pUnit2,
     }
 
     int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(UnitGetClass(pUnit2));
-    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != MonsterUnitFleshSpawner1) {
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats || nBaseId != MonsterUnitFleshSpawner1) {
       return 0;
     }
 
@@ -839,7 +839,7 @@ void __fastcall TransformToClassId(::UNIT * pUnit, int32_t nClassId) {
       nPalShiftIdx = pMonStatsTxt->TransLvl + 2;
     }
 
-    const int nValidClassId = UnitGetClass(pUnit) >= 0 && UnitGetClass(pUnit) < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? UnitGetClass(pUnit) : -1;
+    const int nValidClassId = UnitGetClass(pUnit) >= 0 && UnitGetClass(pUnit) < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? UnitGetClass(pUnit) : -1;
     switch (nValidClassId) {
       case 0x9c:
       case 0xd3:
@@ -874,7 +874,7 @@ void __fastcall TransformToClassId(::UNIT * pUnit, int32_t nClassId) {
 }
 
 static D2_FORCEINLINE D2MonStatsTxt * MONSTER_GetMonStatsLineForced(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
     }
     return nullptr;
@@ -887,7 +887,7 @@ void __stdcall SpawnFetishMissileSpread(::UNIT * pUnit, eMissilesId nMissileId, 
     }
 
     const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(UnitGetClass(pUnit));
-    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != MonsterUnitQuillRat1) {
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats || nBaseId != MonsterUnitQuillRat1) {
       return;
     } else {
       // codegen-chosen: the else arm of the base test and a forced-inline record lookup; VC8 then re-reads the table size
@@ -1180,7 +1180,7 @@ static void sProcessSkillAnimation(::UNIT * pUnit) {
     }
 
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\Monster.cpp", 0x3b5);
-    D2SkillsTxt* pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillTxt) {
       return;
     }
@@ -1263,7 +1263,7 @@ static void sHandleSkillAnimEnd(::UNIT * pUnit) {
     }
 
     int nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
-    int nMonsterId = nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? nBaseId : -1;
+    int nMonsterId = nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? nBaseId : -1;
     if (eAnimMode == eD2MonsterAnimMode_ns::Knockback && nMonsterId != 0x4e) {
       D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
       if (pDynamicPath) {
@@ -1373,7 +1373,7 @@ void __fastcall SpawnBloodParticles(::UNIT * pUnit, int nDefaultCount, int nBloo
 
     D2MonStats2Txt* pMonStats2 = nullptr;
     if (pUnit) {
-      if (UnitGetClass(pUnit) >= 0 && UnitGetClass(pUnit) < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      if (UnitGetClass(pUnit) >= 0 && UnitGetClass(pUnit) < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
         int nMonStatsEx = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[UnitGetClass(pUnit)].MonStatsEx;
         pMonStats2 = nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsEx : nullptr;
       }
@@ -1615,7 +1615,7 @@ static void sHandleBurrowTransition(::UNIT * pUnit, int32_t nMsgType) {
 
 // The monstats.txt row for a class id, or null when the id is out of range.
 static inline D2MonStatsTxt * MONSTER_GetMonStatsTxt(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
     }
 
@@ -1624,7 +1624,7 @@ static inline D2MonStatsTxt * MONSTER_GetMonStatsTxt(int32_t nClassId) {
 
 // The monstats2.txt row a class id's MonStatsEx column names, or null when either id is out of range.
 static inline D2MonStats2Txt * MONSTER_GetMonStats2Txt(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       const int32_t nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
       if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
         return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nMonStats2Id];
@@ -1686,7 +1686,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
       return;
     }
 
-    const int32_t nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int32_t nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
     if (nBaseId >= 0 && nBaseId < nMonStatsCount) {
       nMonId = nBaseId;
@@ -1947,7 +1947,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
 
         switch (pMonStats->SplEndDeath) {
           case 1:
-            if (pMonStats->minion1 >= 0 && pMonStats->minion1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+            if (pMonStats->minion1 >= 0 && pMonStats->minion1 < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
               ::UNIT* pSpawned = CUnit::CreateMissileOrMonster(nValue, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), UNIT_MONSTER, 0);
               if (pSpawned) {
                 pSpawned->eUnitFlags &= ~UNITFLAG_TARGETABLE;
@@ -2362,7 +2362,7 @@ void __fastcall MercInitFromPacket(::UNIT * pUnit, D2MercInitArgStrc * pMercInit
 
     for (int nSkillIdx = 0; nSkillIdx < (int)(sizeof(pHirelingTxt->nSkillId) / sizeof(pHirelingTxt->nSkillId[0])); nSkillIdx++) {
       eD2Skills eSkill = (eD2Skills)pHirelingTxt->nSkillId[nSkillIdx];
-      if ((int)eSkill <= 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      if ((int)eSkill <= 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         break;
       }
 

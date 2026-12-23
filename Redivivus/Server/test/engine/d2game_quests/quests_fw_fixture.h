@@ -36,7 +36,7 @@ inline std::vector<SpyCall> & SpyCalls() {
 inline void __fastcall SpyHandler(D2QuestDataStrc * pQuest, D2QuestArgStrc * pArg) {
     SpyCall t;
     t.pQuest = pQuest;
-    t.nEvent = pArg->nEvent;
+    t.nEvent = pArg->eCallback;
     t.pTarget = pArg->pTarget;
     t.pPlayer = pArg->pPlayer;
     t.nLevelOld = pArg->sQuestArgs.sLevelChange.nOldLevel;

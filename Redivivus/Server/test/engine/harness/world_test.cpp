@@ -88,7 +88,7 @@ TEST_CASE("harness: WildernessScope takes a test player to the Cold Plains and b
         REQUIRE(tScope.Ok());
         pWild = tScope.Room();
         CHECK(EngineTest::PlayerLevel(tPlayer.pUnit) == kColdPlains);
-        CHECK(tPlayer.pClient->pRoom == pWild);
+        CHECK(tPlayer.pClient->hRoom == pWild);
         CHECK(InRoomList(pWild, tPlayer.pUnit));
         CHECK_FALSE(InRoomList(pHome, tPlayer.pUnit));
         // RelocateUnit (SUnit.cpp line 0xc3c) tells the client of the room it landed in.
@@ -96,7 +96,7 @@ TEST_CASE("harness: WildernessScope takes a test player to the Cold Plains and b
     }
     CHECK(EngineTest::PlayerLevel(tPlayer.pUnit) == kRogueEncampment);
     CHECK(D2Common::Units::UnitGetRoom(tPlayer.pUnit) == pHome);
-    CHECK(tPlayer.pClient->pRoom == pHome);
+    CHECK(tPlayer.pClient->hRoom == pHome);
     CHECK(Coords(tPlayer.pUnit).x == tHome.x);
     CHECK(Coords(tPlayer.pUnit).y == tHome.y);
     CHECK(InRoomList(pHome, tPlayer.pUnit));
@@ -161,7 +161,7 @@ TEST_CASE("harness: PopulatedRoom gives a room spawn code 3 rolls a Cold Plains 
     // MonRegionRollRandomMonsterType (0x005bde80), which on normal difficulty picks from the level's
     // levels.txt umon list.
     const std::set<std::pair<int32_t, uint32_t>> tBefore = EngineTest::GameUnits(pGame);
-    const int32_t nCode = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize + D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount() + 3;
+    const int32_t nCode = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats + D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount() + 3;
     UNIT * pBoss = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, nCode, nX, nY, 1);
     REQUIRE(pBoss != nullptr);
     D2LevelsTxt * pLevels = D2Common::DATATBLS::LvlTbls::LevelsGetLine((eD2LevelId)kColdPlains);
@@ -191,9 +191,9 @@ TEST_CASE("harness: PopulateScope puts the town waypoint beside the waypoint spa
         CHECK((pRoom->eFlags & 1) == 1);
         UNIT * pWaypoint = EngineTest::FindObjectNear(pRoom, EngineTest::kOperateFnWaypoint);
         REQUIRE(pWaypoint != nullptr);
-        // objects.txt: the waypoint's OperateFn is 23, the slot of OperateFuncActivateWaypoint in
+        // objects.txt: the waypoint's bOperateFunction is 23, the slot of OperateFuncActivateWaypoint in
         // OBJECTSOPERATEFN, which TakeWaypoint (0x00584f60) requires.
-        CHECK(D2Common::Units::GetObjectTxtRecordFromObject(pWaypoint)->OperateFn == 23);
+        CHECK(D2Common::Units::GetObjectTxtRecordFromObject(pWaypoint)->bOperateFunction == 23);
     }
     CHECK(EngineTest::GameUnits(tPlayer.pGame) == tBefore);
     CHECK((pRoom->eFlags & 1) == 0);

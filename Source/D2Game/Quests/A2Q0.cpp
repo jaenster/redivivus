@@ -86,13 +86,13 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 }
 
-// A2Q0 QUEST_SpokeToJerhyn — fpStatusFilter. Always returns false: this pseudo-quest has no journal/status entry to filter.
+// A2Q0 QUEST_SpokeToJerhyn — pStatusFilter. Always returns false: this pseudo-quest has no journal/status entry to filter.
 // 1.14d mac: 002220be
 bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
-// A2Q0 QUEST_SpokeToJerhyn — fpActiveFilter. For Jerhyn (nTargetClassId 0xc9): quest is "active" (return true) only while SpokeToJerhyn is not yet Completed. All other NPCs / completed -> false.
+// A2Q0 QUEST_SpokeToJerhyn — pActiveFilter. For Jerhyn (nTargetClassId 0xc9): quest is "active" (return true) only while SpokeToJerhyn is not yet Completed. All other NPCs / completed -> false.
 // 1.14d mac: 002220c5
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == 0xc9) {
@@ -144,8 +144,8 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA2Q0 = 0;
     pQuestData->nQuestIdReal = QUEST_SpokeToJerhyn;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     D2QuestDataA2Q0Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGameData->pMemoryPool, D2QuestDataA2Q0Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q0.cpp", 0xac);
     pQuestData->pQuestSpecificData.pA2Q0 = pQuestSpecificData;
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);

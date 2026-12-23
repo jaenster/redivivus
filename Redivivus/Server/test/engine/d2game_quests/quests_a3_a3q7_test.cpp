@@ -53,8 +53,8 @@ TEST_CASE("quests: A3Q7 filters, InitData and the rejoin latch") {
     CHECK(pQuest->nQuestIdReal == QUEST_SpokeToHratli);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xd] == A3Q7::PlayerStartedGameCallback);
     CHECK(pQuest->pNpcMessages == nullptr);
-    CHECK(pQuest->fpStatusFilter == A3Q7::StatusFilter);
-    CHECK(pQuest->fpActiveFilter == A3Q7::ActiveFilter);
+    CHECK(pQuest->pStatusFilter == A3Q7::StatusFilter);
+    CHECK(pQuest->pActiveFilter == A3Q7::ActiveFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q7 != nullptr);
     D2QuestDataA3Q7Strc * pBlock = pQuest->pQuestSpecificData.pA3Q7;
     CHECK(pBlock->bQuestCompleted);

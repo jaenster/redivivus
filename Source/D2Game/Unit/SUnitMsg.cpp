@@ -398,7 +398,7 @@ BOOL __fastcall PlayerAssignStatPoint(::UNIT * pUnit, uint32_t eStatType) {
 
 // The number of 32-bit words a unit's state flag array holds, one bit per States.txt row.
 static inline int GetStateFlagWordCount() {
-    return (D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f) / 32;
+    return (D2Common::ITEMS::Items::sgptDataTable->nStates + 0x1f) / 32;
 }
 
 // Send all active buff/debuff states for unit to client. Iterates state flags, encodes state list via bit buffer with per-state stat lists using ItemStatCost config. Sends via 0xA8 opcode.
@@ -984,7 +984,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Client
             for (; i < 8; ++i, ++pSkillId) {
               if (pMonStatsTxt->SendSkills[i >> 3] & Fog::BitBuffer::gadwBitMasks[i & 7]) {
                 const uint16_t nSkillId = *pSkillId;
-                if ((int16_t)nSkillId >= 0 && (int16_t)nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+                if ((int16_t)nSkillId >= 0 && (int16_t)nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
                   D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (int16_t)nSkillId);
                   if (pSkill) {
                     GAME::SCmd::SendSetSkillLevel(pClient, pUnit, nSkillId, D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0), 0);

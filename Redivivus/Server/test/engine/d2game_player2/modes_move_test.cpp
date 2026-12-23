@@ -451,7 +451,7 @@ TEST_CASE("d2game player: cancelling a skill mode depends on Skills.txt flag byt
     // The first skill without the flag (Skills.txt aFlagBytes[3] bit 7).
     char szFile[] = "modes_move_test";
     D2SkillStrc * pAttack = nullptr;
-    const int nSkills = D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount;
+    const int nSkills = D2Common::ITEMS::Items::sgptDataTable->nNumSkills;
     for (int nSkill = 1; nSkill < nSkills && !pAttack; nSkill++) {
         if (!(D2Common::Skills::GetLine((eD2Skills)nSkill)->aFlagBytes[3] & 0x80)) {
             D2Common::Skills::AddSkill(pUnit, (eD2Skills)nSkill, 1, 0, szFile, 0);

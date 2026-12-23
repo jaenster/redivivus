@@ -256,7 +256,7 @@ using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
 static inline int MONSTERAI_ValidateMonStatsId(int nMonStatsId) {
-    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return -1;
     }
 
@@ -342,7 +342,7 @@ void __fastcall InitBoneWall(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
     }
 
     int nSkillId = nFirstSkill;
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     pAiGeneral->nArgs[0] = pGame->dwGameFrame + (!pSkillsTxt ? 0 : pSkillsTxt->Param[1]);
 }
 
@@ -1330,7 +1330,7 @@ void __fastcall HirelingRandomMoveCheck(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
     if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int32_t nBaseId;
       nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate);
-      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseId == 0x1c5) {
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nBaseId == 0x1c5) {
         bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
         if (!bIsDead) {
           _bCanAttackTarget = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pCandidate);
@@ -1452,7 +1452,7 @@ void __fastcall ThinkOverseer(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pMonsterCandidate);
       if (!bIsDead) {
         nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pMonsterCandidate);
-        if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
           nBaseId = -1;
         }
 
@@ -1949,7 +1949,7 @@ int32_t __fastcall HirelingFollowOwnerAction(::SGAMEDATA * pGame, ::UNIT * pOwne
         D2RoomCoordListStrc* pCoordList = D2Common::DUNGEON::Dungeon::DrlgRoomGetCoordListFromSubtilePos(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner));
         int32_t nSpawnX;
         int32_t nSpawnY;
-        int32_t nMonsterId = 0x16b >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? -1 : 0x16b;
+        int32_t nMonsterId = 0x16b >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? -1 : 0x16b;
         if (!Monsters::Spawn::FindRandomPositionForMonster(pGame, pRoom, pCoordList, nMonsterId, &nSpawnX, &nSpawnY, 0)) {
           return 0;
         }
@@ -2008,7 +2008,7 @@ int32_t __fastcall HirelingFollowOwnerAction(::SGAMEDATA * pGame, ::UNIT * pOwne
 // Execute pet AI movement behavior (6 modes). Mode 0: explore around unit. Mode 1: follow nearby NPCs. Mode 2: random wander. Mode 3: teleport to random loc. Mode 4: check adjacent units. Mode 5: random walk around player. Returns 1 if movement started, 0 if blocked/idle.
 // ValidateClassId as its callers expanded it in place.
 static D2_FORCEINLINE int32_t ValidateMonStatsIdInline(int32_t nMonStatsId) {
-    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return -1;
     }
     return nMonStatsId;
@@ -2565,7 +2565,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
     int32_t nSkillChances[6];
     for (int32_t i = 0; i < (int32_t)_countof(pHirelingTxt->nSkillId); ++i) {
-      if (pHirelingTxt->nSkillId[i] <= 0 || pHirelingTxt->nSkillId[i] >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      if (pHirelingTxt->nSkillId[i] <= 0 || pHirelingTxt->nSkillId[i] >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         break;
       }
 
@@ -2581,7 +2581,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, 
         continue;
       }
 
-      if (pSkillsTxt->aitype == 1 && pSkillsTxt->aurastate >= 0 && pSkillsTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pSkillsTxt->aurastate)) {
+      if (pSkillsTxt->aitype == 1 && pSkillsTxt->aurastate >= 0 && pSkillsTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nStates && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pSkillsTxt->aurastate)) {
         continue;
       }
 
@@ -3096,7 +3096,7 @@ BOOL __fastcall TryCastRateLimitedSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
       if (nMapAiIdxOrFrameDiff > 700) {
         pAiGeneral->nArgs[0] = 0;
       }
-    } else if (pUnit && (nClassId = UnitGetClass(pUnit) , pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) && (eSkill = (eD2Skills)pMonStatsTxt->aSkill[0] , (int)eSkill >= 0) && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    } else if (pUnit && (nClassId = UnitGetClass(pUnit) , pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) && (eSkill = (eD2Skills)pMonStatsTxt->aSkill[0] , (int)eSkill >= 0) && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       UnitCastSkill(pGame, pUnit, 4, eSkill, nullptr, pMapAiData->pPosition[nMapAiIdxOrFrameDiff].nXpos, pMapAiData->pPosition[nMapAiIdxOrFrameDiff].nYpos);
       pAiGeneral->nArgs[0]++;
       pAiGeneral->nArgs[1] = pGame->dwGameFrame;
@@ -3295,7 +3295,7 @@ static inline D2MonStatsTxt * MonStatsLineSplitChecks(int nClassId) {
     if (!(nClassId >= 0)) {
       return 0;
     }
-    if (!(nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return 0;
     }
     return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
@@ -3312,7 +3312,7 @@ static D2_FORCEINLINE uint32_t MonStatsGenericSpawnFlag(int nClassId) {
 // Picks a random spawnable monster class from the current level's MonsterRegion table for use by generic-spawner AI. Uses pUnit's RNG seed to select an entry with genericSpawn=1; falls back to a linear scan if the random pick is invalid. Writes the chosen classId to *pClassId (the caller passes the AI's nMinionSpawnClassId). Always returns true.
 // 1.14d mac: 002a3c73
 bool __fastcall GetRandomMonsterClassForLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, int * pClassId) {
-    *pClassId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x1c5 ? -1 : 0x1c5;
+    *pClassId = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats <= 0x1c5 ? -1 : 0x1c5;
     const eD2LevelId eLevel = GetMonsterArea(pUnit);
     D2MonsterRegionStrc* pMonsterRegion = MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, eLevel);
     const int nClassId = pMonsterRegion->pMonData[D2_SeedRollLimited(&pUnit->sSeed, pMonsterRegion->nCounter)].nClassId;
@@ -3329,7 +3329,7 @@ bool __fastcall GetRandomMonsterClassForLevel(::SGAMEDATA * pGame, ::UNIT * pUni
       }
     }
 
-    *pClassId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x1f0 ? -1 : 0x1f0;
+    *pClassId = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats <= 0x1f0 ? -1 : 0x1f0;
     return true;
 }
 
@@ -3376,7 +3376,7 @@ void __fastcall ThinkGenericSpawner(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
         }
         if (nDistToTarget >= pMonStats->aip[0][pGame->nDifficulty]) {
           pAiGeneral->nArgs[0] = pGame->dwGameFrame;
-          const int32_t nSpawnClassId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x210 ? -1 : 0x210;
+          const int32_t nSpawnClassId = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats <= 0x210 ? -1 : 0x210;
           bCanSpawn = CanSpawnMonsterAt(nSpawnClassId, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0);
           if (bCanSpawn) {
             pAiGeneral->nArgs[1]++;
@@ -4776,7 +4776,7 @@ int32_t __fastcall CalcRiskAncientsAndDiablo(::SGAMEDATA * pGameStrc, ::UNIT * p
     if (pLeftSkill) {
       nLeftSkillLevel = D2Common::Skills::GetSkillLevel(pTargetUnit, pLeftSkill, 1);
       eSkillId = D2Common::Skills::GetSkillId(pLeftSkill, ".\\Ai\\AiThink4.cpp", 0x225);
-      pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+      pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
       byLeftSkillAttackRank = pSkillTxt->attackrank;
     }
 
@@ -4784,7 +4784,7 @@ int32_t __fastcall CalcRiskAncientsAndDiablo(::SGAMEDATA * pGameStrc, ::UNIT * p
     if (pRightSkill) {
       nRightSkillLevel = D2Common::Skills::GetSkillLevel(pTargetUnit, pRightSkill, 1);
       eSkillId = D2Common::Skills::GetSkillId(pRightSkill, ".\\Ai\\AiThink4.cpp", 0x22b);
-      pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+      pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
       byRightSkillAttackRank = pSkillTxt->attackrank;
     }
 
@@ -4798,7 +4798,7 @@ int32_t __fastcall CalcRiskAncientsAndDiablo(::SGAMEDATA * pGameStrc, ::UNIT * p
     // A monster target that is not in MonStats, or is harmless (npcs, critters, traps, hydras), carries no risk.
     if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER) {
       nMonClassId = UnitGetClass(pTargetUnit);
-      pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
+      pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
       if (!pMonStatsTxt) {
         return 0;
       }
@@ -5267,7 +5267,7 @@ void __fastcall ThinkDiablo(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
     // Diablo has no eighth skill in monstats; the clone (Diablogeddon) does.
     if (nDecision != 5 && pMonStat->aSkill[7] >= 0) {
       int nSkillIdx = (int)pMonStat->aSkill[7];
-      D2SkillsTxt* pSkillsTxt = nSkillIdx >= 0 && nSkillIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillIdx : nullptr;
+      D2SkillsTxt* pSkillsTxt = nSkillIdx >= 0 && nSkillIdx < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillIdx : nullptr;
       if (pSkillsTxt && pSkillsTxt->aurastate >= 0 && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)pSkillsTxt->aurastate)) {
         if (UnitCastSkill(pGame, pUnit, pMonStat->aSkMode[7], (int)pMonStat->aSkill[7], pTarget, 0, 0)) {
           pAiGeneral->nArgs[0] = 0;
@@ -5930,7 +5930,7 @@ BOOL __fastcall SummonCheckSkillCooldownTimer(::SGAMEDATA * pGame, ::UNIT * pUni
     D2AiGeneralStrc* pAiGeneral = pSkillCooldownTable->pMonsterAiGeneral;
     if (pAiGeneral->nArgs[1] < 0) {
       const eD2Skills eSkill = (eD2Skills)pSkillCooldownTable->pMonStats->aSkill[0];
-      D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+      D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
       if (!pSkillsTxt) {
         CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
         return 1;
@@ -6196,7 +6196,7 @@ void __fastcall ThinkDeathSentry(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
 // 1.14d mac: 002a97b4
 BOOL __fastcall CanSummonPetType(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * pTarget, int32_t nSkillId) {
     uint32_t nExistingPetClass;
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -6213,7 +6213,7 @@ BOOL __fastcall CanSummonPetType(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * 
     }
 
     int nPetType = (int)pSkillsTxt->pettype;
-    if (nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize && pOwner) {
+    if (nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes && pOwner) {
       int32_t nOwnerPetType;
       if (!pTarget) {
         nOwnerPetType = PLAYER::PlayerPets::GetOwnersPetType(pOwner, -1);
@@ -6237,7 +6237,7 @@ int __fastcall CheckSkillConditions(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     char cAiType;
     int nContextModeFlag = pAiParam->bEngagedInCombat;
     ::UNIT* pAuraStatList = pAiParam->pTarget;
-    pSkillTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    pSkillTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (pSkillTxt) {
       BOOL bCanSummon;
       bCanSummon = CanSummonPetType(pGame, pUnit, pTargetUnit, nSkillId);
@@ -6623,7 +6623,7 @@ uint32_t __fastcall IsValidResurrectionTarget(::UNIT * pUnit, ::UNIT * pUnit2) {
       bIsAlly = D2Common::PATH::Path::IsAllyOf(pUnit, pOtherUnit);
       if (bIsAlly) {
         nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pOtherUnit);
-        if ((int)nBaseId < 0 || (int)nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        if ((int)nBaseId < 0 || (int)nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
           nBaseId = ~MonsterUnitSkeleton1;
         }
 
@@ -6697,7 +6697,7 @@ BOOL __fastcall HasConflictingStateInGroup(::UNIT * pUnit, eD2States eState) {
     int nStateTxtOffset = 0;
     if ((int)eState >= 0) {
       D2StatesTxt* pStateTxt;
-      nTxtStatesSize = D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize;
+      nTxtStatesSize = D2Common::ITEMS::Items::sgptDataTable->nStates;
       D2StatesTxt* pStatesTxt = (int)eState < nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
       if (pStatesTxt) {
         if (pStatesTxt->group) {
@@ -6708,7 +6708,7 @@ BOOL __fastcall HasConflictingStateInGroup(::UNIT * pUnit, eD2States eState) {
           if (nTxtStatesSize > 0) {
             do {
               if (eGroupState != eState) {
-                if ((int)eGroupState < 0 || (int)eGroupState >= pDataTable->nTxtStatesSize) {
+                if ((int)eGroupState < 0 || (int)eGroupState >= pDataTable->nStates) {
                   pStateTxt = 0;
                 } else {
                   pStateTxt = &pDataTable->pTxtStates[nStateTxtOffset];
@@ -6827,7 +6827,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     if (!pTarget) {
       for (D2SkillStrc* pSkill = D2Common::Skills::GetFirstSkill(pSkillsList); pSkill; pSkill = D2Common::Skills::GetNext(pSkill)) {
         eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xd73);
-        D2SkillsTxt* pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+        D2SkillsTxt* pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
         if (pSkillTxt) {
           switch (pSkillTxt->aitype) {
             case 1:
@@ -6976,7 +6976,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     for (D2SkillStrc* pSkill = D2Common::Skills::GetFirstSkill(pSkillsList); pSkill; pSkill = D2Common::Skills::GetNext(pSkill)) {
       eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xe3d);
       int nResist = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-      D2SkillsTxt* pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+      D2SkillsTxt* pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
       if (pSkillTxt) {
         ::UNIT* pSkillTarget = pTarget;
         int nScore = 0;
@@ -7337,7 +7337,7 @@ void __fastcall ThinkCycleOfLife(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     }
     if (pMonStats->aSkill[0] > 0) {
       eD2Skills eSkill = (eD2Skills)pMonStats->aSkill[0];
-      D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+      D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
       D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
       if (pSkillTxt && pSkill) {
         int nRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, pMonStats->aSkill[0], D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1));
@@ -8404,9 +8404,9 @@ void __fastcall ThinkAncientTalic(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     }
 
     eSkill1 = (eD2Skills)eAuraState->aSkill[0];
-    if ((int)eSkill1 > 0 && (int)eSkill1 < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill1 > 0 && (int)eSkill1 < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill1;
-      if (pSkillTxt && ((nAuraState = pSkillTxt->aurastate , nAuraState <= 0 || (int)nAuraState > D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) || (bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)nAuraState) , !bInMeleeRange)) && ((nAuraState = pSkillTxt->auratargetstate , nAuraState <= 0 || (int)nAuraState > D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) || (bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, (int)nAuraState) , !bInMeleeRange))) {
+      if (pSkillTxt && ((nAuraState = pSkillTxt->aurastate , nAuraState <= 0 || (int)nAuraState > D2Common::ITEMS::Items::sgptDataTable->nStates) || (bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)nAuraState) , !bInMeleeRange)) && ((nAuraState = pSkillTxt->auratargetstate , nAuraState <= 0 || (int)nAuraState > D2Common::ITEMS::Items::sgptDataTable->nStates) || (bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, (int)nAuraState) , !bInMeleeRange))) {
         seedNext = D2_SeedRoll(&pUnit->sSeed);
         if ((int)(seedNext % 100) < (int)eAuraState->aip[2][pGame->nDifficulty]) {
           bInMeleeRange = UnitCastSkill(pGame, pUnit, eAuraState->aSkMode[0], eSkill1, nullptr, 0, 0);
@@ -8642,8 +8642,8 @@ void __fastcall ThinkBaalThrone(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
     if (pMonStats->aSkill[0] > 0 && pTarget) {
       D2SkillsTxt* pTxtSkill = D2Common::Skills::GetLine(pMonStats->aSkill[0]);
       if (pTxtSkill
-          && !(pTxtSkill->aurastate >= 0 && pTxtSkill->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pTxtSkill->aurastate))
-          && !(pTxtSkill->auratargetstate >= 0 && pTxtSkill->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, pTxtSkill->auratargetstate))
+          && !(pTxtSkill->aurastate >= 0 && pTxtSkill->aurastate < D2Common::ITEMS::Items::sgptDataTable->nStates && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pTxtSkill->aurastate))
+          && !(pTxtSkill->auratargetstate >= 0 && pTxtSkill->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nStates && D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, pTxtSkill->auratargetstate))
           && (int32_t)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[0][pGame->nDifficulty]) {
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pTarget, 0, 0);
         return;

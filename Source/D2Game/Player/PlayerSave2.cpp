@@ -125,7 +125,7 @@ void __fastcall SaveMercData(::SGAMEDATA * pGame, ::UNIT * pUnit, D2SaveFileHead
     uint32_t dwMercExperience = D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, UNITSTAT_experience, 0);
     pSaveHeader->sMerc.dwExperience = dwMercExperience;
     pSaveHeader->sMerc.dwFlags = 0;
-    pSaveHeader->sMerc.wNameIndex -= pHirelingTxt->nNameFirst;
+    pSaveHeader->sMerc.wNameIndex -= pHirelingTxt->wNameFirst;
     bIsDead = UnitIsDead(pMerc);
     if (!bIsDead) {
       return;
@@ -1158,9 +1158,9 @@ int __fastcall PlrSaveLoadCorpseFromBuffer(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return nullptr;
     }
 
-    sMercSave.wNameIndex += pHirelingTxt->nNameFirst;
-    if (sMercSave.wNameIndex > pHirelingTxt->nNameLast) {
-      sMercSave.wNameIndex = pHirelingTxt->nNameFirst;
+    sMercSave.wNameIndex += pHirelingTxt->wNameFirst;
+    if (sMercSave.wNameIndex > pHirelingTxt->wNameLast) {
+      sMercSave.wNameIndex = pHirelingTxt->wNameFirst;
     }
 
     uint32_t bDead = sMercSave.dwFlags & 0x10000;

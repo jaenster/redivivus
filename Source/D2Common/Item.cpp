@@ -166,7 +166,7 @@ BOOL __fastcall ManageSetBonusStatList(UNIT * pUnit, UNIT * pUnit2, int32_t nMod
     }
 
     const int nSetId = pSetItemTxt->set;
-    if (nSetId < 0 || nSetId >= ITEMS::Items::sgptDataTable->nTxtSetsSize) {
+    if (nSetId < 0 || nSetId >= ITEMS::Items::sgptDataTable->nNumSets) {
       return 0;
     }
 

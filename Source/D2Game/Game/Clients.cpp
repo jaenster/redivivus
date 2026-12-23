@@ -212,7 +212,7 @@ D2ClientStrc * __fastcall GetClientByToken(uint32_t nToken) {
         break;
       }
 
-      pClient = pClient->pServerNext;
+      pClient = pClient->ptSrvNext;
     }
 
     return pClient;
@@ -356,11 +356,11 @@ void __fastcall FreeClientList(::SGAMEDATA * pGame) {
 
 // Updates the player's portal-visited bitmask: gets the level ID of the player's current room, maps it to the corresponding portal flag, and OR's it into the player's persistent portal flags. No-op if room or player unit is null.
 static void __stdcall UpdatePortalFlags(D2ClientStrc * gameContext) {
-    if (!(gameContext->pRoom && gameContext->pPlayer)) {
+    if (!(gameContext->hRoom && gameContext->pPlayer)) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(gameContext->pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(gameContext->hRoom);
     uint32_t nCurrentPortalFlags = D2Common::Units::GetPlayerPortalFlags(gameContext->pPlayer);
     nCurrentPortalFlags |= D2Common::DUNGEON::Dungeon::GetPortalFlagFromLevelId(eLevel);
     D2Common::Units::SetPlayerPortalFlags(gameContext->pPlayer, nCurrentPortalFlags);
@@ -375,7 +375,7 @@ static void __stdcall sOnClientRoomChange(ROOM * pRoom, D2ClientStrc * pClient) 
     }
 
     ROOM* pPreviousRoom;
-    pPreviousRoom = pClient->pRoom;
+    pPreviousRoom = pClient->hRoom;
     if (pPreviousRoom == pRoom) {
       return;
     }
@@ -437,7 +437,7 @@ static void __stdcall sOnClientRoomChange(ROOM * pRoom, D2ClientStrc * pClient) 
 
         Level::RoomClearForClientAndHideMap(pClient->pGame, ppOldAdjacentRooms[nNewRoomIdx], pClient);
         nNewRoomCount = nNewRoomCountTmp;
-        if (pClient->pRoom == ppOldAdjacentRooms[nNewRoomIdx]) {
+        if (pClient->hRoom == ppOldAdjacentRooms[nNewRoomIdx]) {
           if (pClient->fClientFlags & 1) {
             pUnit = pClient->pPlayer;
           } else {
@@ -461,7 +461,7 @@ static void __stdcall sOnClientRoomChange(ROOM * pRoom, D2ClientStrc * pClient) 
       } while (nNewRoomIdx < nOldRoomCount);
     }
 
-    pClient->pRoom = pRoom;
+    pClient->hRoom = pRoom;
     if (!(pRoom && pClient->pPlayer)) {
       return;
     }
@@ -604,12 +604,12 @@ void __fastcall CollectNearbyUnitPositions(D2ClientStrc * pClient, uint32_t nUni
     ROOM** ppAdjacentRooms;
     uint32_t nRoomIdx;
     uint32_t nMaxUnits = nUnitLimit;
-    if (!pClient->pRoom) {
+    if (!pClient->hRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70b);
       exit(-1);
     } else {
       ::UNIT* pPlayerUnit_lcl;
-      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClient->pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClient->hRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
       if (!ppAdjacentRooms) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70d);
         exit(-1);
@@ -652,7 +652,7 @@ void __fastcall UpdateSingleClient(::SGAMEDATA * pGame, D2ClientStrc * pClient) 
       return;
     }
 
-    ROOM* pOldRoom = pClient->pRoom;
+    ROOM* pOldRoom = pClient->hRoom;
     ::UNIT* pUnit = ClientGetControlUnit(pClient, 0);
     if (!pUnit) {
       return;
@@ -712,11 +712,11 @@ void __fastcall SetRoom(D2ClientStrc * pClient, ROOM * pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79f);
       exit(-1);
     }
-    if (pRoom != pClient->pRoom) {
+    if (pRoom != pClient->hRoom) {
       sOnClientRoomChange(pRoom, pClient);
     }
 
-    pClient->pRoom = pRoom;
+    pClient->hRoom = pRoom;
 }
 
 // Returns pClient->pRoom (the field SetRoom writes); halts (Clients.cpp line 1966, ptClient) on NULL.
@@ -727,7 +727,7 @@ ROOM * __fastcall GetRoom(D2ClientStrc * pClient) {
       exit(-1);
     }
 
-    return pClient->pRoom;
+    return pClient->hRoom;
 }
 
 // 1.14d mac: 001a9d1a
@@ -818,7 +818,7 @@ void __fastcall InitUnitForClient(D2ClientStrc * pClient, ::UNIT * pUnit) {
       return;
     }
 
-    ROOM* pClientRoom = pClient->pRoom;
+    ROOM* pClientRoom = pClient->hRoom;
     if (!pClientRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83b);
       exit(-1);
@@ -856,12 +856,12 @@ void __fastcall RemoveUnitForClient(D2ClientStrc * pClient, ::UNIT * pUnit) {
     } else {
       ROOM* pUnitRoom;
       pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
-      if (!pClient->pRoom) {
+      if (!pClient->hRoom) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x859);
         exit(-1);
       }
 
-      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClient->pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClient->hRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
       nRoomIdx = 0;
       if (nAdjacentRoomCount > 0) {
         while (true) {
@@ -1038,7 +1038,7 @@ BOOL __fastcall IsUnitNearClient(::UNIT * pUnit, D2ClientStrc * pClient) {
       return 0;
     }
 
-    uint32_t nClientsCount = pRoom->nClientsCount;
+    uint32_t nClientsCount = pRoom->nNumClients;
     D2ClientStrc** ppClients = pRoom->phClients;
     for (uint32_t nClientIdx = 0; nClientIdx < nClientsCount; nClientIdx++) {
       if (ppClients[nClientIdx] == pClient) {
@@ -1104,7 +1104,7 @@ uint32_t __fastcall QServerIsClientAllowedToJoin(uint32_t nClientId, uint32_t nE
 
     uint32_t bResult = 0;
     EnterCriticalSection(&gQServerClientByIdCs);
-    for (D2ClientStrc* pClient = QServerClientBucketById[nClientId & 0xff]; pClient; pClient = pClient->pServerNext) {
+    for (D2ClientStrc* pClient = QServerClientBucketById[nClientId & 0xff]; pClient; pClient = pClient->ptSrvNext) {
       if (pClient->nClientNo == nClientId) {
         bResult = pClient->ConnectionState == nExpectedState;
         break;
@@ -1139,7 +1139,7 @@ void __fastcall SendPongByClientId(uint32_t nClientId, int32_t dwSendTick, int32
       Server::Unlock(pGame);
     } else if (gQServerClientTablesInitialized) {
       EnterCriticalSection(&gQServerClientByIdCs);
-      for (D2ClientStrc* pClient = QServerClientBucketById[nClientId & 0xff]; pClient; pClient = pClient->pServerNext) {
+      for (D2ClientStrc* pClient = QServerClientBucketById[nClientId & 0xff]; pClient; pClient = pClient->ptSrvNext) {
         if (pClient->nClientNo == nClientId) {
           const DWORD dwNowTick = GetTickCount();
           if (pClient->tQServerExt.nHeartbeatSampleCount < 10) {
@@ -1179,7 +1179,7 @@ BOOL __fastcall GetPlayerNameByClientId(int32_t nClientId, char * szPlayerName) 
         _bNotFound = 0;
       }
 
-      pClient = pClient->pServerNext;
+      pClient = pClient->ptSrvNext;
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByIdCs);
@@ -1198,7 +1198,7 @@ int32_t __fastcall GetClientId(char * szCharName) {
         nFoundClientId = pClient->nClientNo;
       }
 
-      pClient = pClient->pNextInListByName;
+      pClient = pClient->ptSrvByNameNext;
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByNameCs);
@@ -1210,7 +1210,7 @@ BOOL __fastcall IsCharacterNameFree(char * szCharName, char * szCharNameOut) {
     int bNotFound = 1;
     int nBucket = (uint16_t)Fog::SMem::HashForName(szCharName) & 0xff;
     EnterCriticalSection(&gQServerClientByNameCs);
-    for (D2ClientStrc* pClient = QServerClientBucketByName[nBucket]; pClient; pClient = pClient->pNextInListByName) {
+    for (D2ClientStrc* pClient = QServerClientBucketByName[nBucket]; pClient; pClient = pClient->ptSrvByNameNext) {
       if (!Storm::Source::SSTR::SStrCmpI(pClient->szCharName, szCharName, sizeof(pClient->szCharName))) {
         if (szCharNameOut) {
           Storm::Source::SSTR::SStrCopy(szCharNameOut, pClient->szCharName, 0x10);
@@ -1231,7 +1231,7 @@ BOOL __fastcall FindSeatByName(const char * szCharName, int32_t * pnClientNo, ui
     BOOL bFound = FALSE;
     int nBucket = (uint16_t)Fog::SMem::HashForName((char *)szCharName) & 0xff;
     EnterCriticalSection(&gQServerClientByNameCs);
-    for (D2ClientStrc* pClient = QServerClientBucketByName[nBucket]; pClient; pClient = pClient->pNextInListByName) {
+    for (D2ClientStrc* pClient = QServerClientBucketByName[nBucket]; pClient; pClient = pClient->ptSrvByNameNext) {
       if (!Storm::Source::SSTR::SStrCmpI(pClient->szCharName, (char *)szCharName, sizeof(pClient->szCharName))) {
         *pnClientNo = pClient->nClientNo;
         *pnGameToken = pClient->pGame ? pClient->pGame->m_hashval : 0;
@@ -1245,7 +1245,7 @@ BOOL __fastcall FindSeatByName(const char * szCharName, int32_t * pnClientNo, ui
 }
 #endif
 
-// Appends an incoming save-data chunk to the client's in-progress save buffer. Looks up the client by nClientId in the QServer bucket table (under critical section), allocates pSaveGame on the first chunk, memcpys the chunk, advances nSaveOpenSize. When nSaveOpenSize reaches nTotalSize the save is complete: sets fClientFlags bit 3, runs PLAYERSAVE_CRC32MissileTable, and returns 1. Returns 0 if the QServer tables are uninitialised or the client is not found.
+// Appends an incoming save-data chunk to the client's in-progress save buffer. Looks up the client by nClientId in the QServer bucket table (under critical section), allocates pSaveGame on the first chunk, memcpys the chunk, advances nOpenSize. When nOpenSize reaches nTotalSize the save is complete: sets fClientFlags bit 3, runs PLAYERSAVE_CRC32MissileTable, and returns 1. Returns 0 if the QServer tables are uninitialised or the client is not found.
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001aa430
 int __fastcall AccumulateSaveData(uint32_t nClientId, void * buffer, uint32_t size, uint32_t nTotalSize, uint32_t dwSaveFlags, uint32_t dwUnused, uint32_t dwUnused2) {
@@ -1257,25 +1257,25 @@ int __fastcall AccumulateSaveData(uint32_t nClientId, void * buffer, uint32_t si
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerClientByIdCs);
-    for (D2ClientStrc* pClient = QServerClientBucketById[nClientId & 0xff]; pClient; pClient = pClient->pServerNext) {
+    for (D2ClientStrc* pClient = QServerClientBucketById[nClientId & 0xff]; pClient; pClient = pClient->ptSrvNext) {
       if (pClient->nClientNo == nClientId) {
-        if (!pClient->nSaveOpenSize) {
+        if (!pClient->nOpenSize) {
           pSaveBuffer = (D2SaveFileHeaderStrc*)D2_ALLOC_POOL_AT(pClient->pGame->pMemoryPool, nTotalSize, ".\\GAME\\Clients.cpp", 0xb2a);
           pClient->pSaveGame = pSaveBuffer;
         } else {
-          pSaveBuffer = (D2SaveFileHeaderStrc*)(pClient->pSaveGame->szCharacterName + (pClient->nSaveOpenSize - 0x14));
+          pSaveBuffer = (D2SaveFileHeaderStrc*)(pClient->pSaveGame->szCharacterName + (pClient->nOpenSize - 0x14));
         }
-        if ((int)(pClient->nSaveOpenSize + size) > (int)nTotalSize) {
+        if ((int)(pClient->nOpenSize + size) > (int)nTotalSize) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb2f);
           exit(-1);
         }
 
         memcpy(pSaveBuffer, buffer, size);
-        pClient->nSaveOpenSize += size;
+        pClient->nOpenSize += size;
         pClient->dwSave = dwSaveFlags;
-        if (pClient->nSaveOpenSize == nTotalSize) {
+        if (pClient->nOpenSize == nTotalSize) {
           pClient->fClientFlags |= 8;
-          pSavePacketList = PLAYER::PlayerSave::CalcChecksum(pClient->pSaveGame, pClient->nSaveOpenSize);
+          pSavePacketList = PLAYER::PlayerSave::CalcChecksum(pClient->pSaveGame, pClient->nOpenSize);
           pClient->nSaveChecksum = pSavePacketList;
           bComplete = 1;
         }
@@ -1305,7 +1305,7 @@ uint32_t __fastcall GetSaveGameSize(D2ClientStrc * pClient) {
       exit(-1);
     }
 
-    return pClient->nSaveOpenSize;
+    return pClient->nOpenSize;
 }
 
 // @sourcefile .\GAME\Clients.cpp
@@ -1316,14 +1316,14 @@ void __fastcall CopySafeBuffer(D2ClientStrc * pClient, void * pSaveBuffer, uint3
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb69);
       exit(-1);
     }
-    if (pClient->nSaveOpenSize != nSaveSize || pClient->pSaveGame) {
+    if (pClient->nOpenSize != nSaveSize || pClient->pSaveGame) {
       if (pClient->pSaveGame) {
         D2_FREE_POOL_AT(pClient->pGame->pMemoryPool, pClient->pSaveGame, ".\\GAME\\Clients.cpp", 0xb6e);
       }
 
       pNewSaveGame = (D2SaveFileHeaderStrc*)D2_ALLOC_POOL_AT(pClient->pGame->pMemoryPool, nSaveSize, ".\\GAME\\Clients.cpp", 0xb70);
       pClient->pSaveGame = pNewSaveGame;
-      pClient->nSaveOpenSize = nSaveSize;
+      pClient->nOpenSize = nSaveSize;
     }
 
     memcpy(pClient->pSaveGame, pSaveBuffer, nSaveSize);
@@ -1342,7 +1342,7 @@ void __fastcall DeleteCurrentSave(D2ClientStrc * pClient) {
     }
 
     pClient->fClientFlags &= -17;
-    pClient->nSaveOpenSize = 0;
+    pClient->nOpenSize = 0;
     pClient->nFileSize = 0;
     pClient->nSaveCurrentSize = 0;
 }
@@ -1805,7 +1805,7 @@ int32_t __fastcall LoadCharacterAndSendGameData(D2ClientStrc * pClient, ::SGAMED
       pHotKey = pClient->pHotKeys;
       do {
         wSkillId = pHotKey->wSkillId;
-        if (wSkillId >= 0 && (int)wSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+        if (wSkillId >= 0 && (int)wSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
           SCmd::SendSyncHotkeys(pClient, (uint8_t)nHotkeyIdx, (int)wSkillId, (uint32_t)pHotKey->byHand, pHotKey->nItemGUID);
         }
 
@@ -1882,13 +1882,13 @@ D2ClientStrc * __fastcall CreateClient(::SGAMEDATA * pGame, uint32_t nClientId, 
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ pGame->pClient = pClient;
       int nBucket = nClientId & 0xff;
       EnterCriticalSection(&gQServerClientByIdCs);
-      pClient->pServerNext = QServerClientBucketById[nBucket];
+      pClient->ptSrvNext = QServerClientBucketById[nBucket];
       QServerClientBucketById[nBucket] = pClient;
       LeaveCriticalSection(&gQServerClientByIdCs);
       wNameHash = Fog::SMem::HashForName(pCharName);
       nBucket = wNameHash & 0xff;
       EnterCriticalSection(&gQServerClientByNameCs);
-      pClient->pNextInListByName = QServerClientBucketByName[nBucket];
+      pClient->ptSrvByNameNext = QServerClientBucketByName[nBucket];
       QServerClientBucketByName[nBucket] = pClient;
       LeaveCriticalSection(&gQServerClientByNameCs);
       pGame->nClientsCount++;
@@ -2014,18 +2014,18 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       if (pBucketClient) {
         if (pBucketClient->nClientNo == (int)(intptr_t)hClientId) {
           strcpy(szCharName, pBucketClient->szCharName);
-          QServerClientBucketById[nIdBucket] = pBucketClient->pServerNext;
+          QServerClientBucketById[nIdBucket] = pBucketClient->ptSrvNext;
         } else {
           D2ClientStrc* pPrevious = QServerClientBucketById[nIdBucket];
-          while (pPrevious->pServerNext->nClientNo != (int)(intptr_t)hClientId) {
-            pPrevious = pPrevious->pServerNext;
+          while (pPrevious->ptSrvNext->nClientNo != (int)(intptr_t)hClientId) {
+            pPrevious = pPrevious->ptSrvNext;
           }
-          if (!pPrevious->pServerNext) {
+          if (!pPrevious->ptSrvNext) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ef);
             exit(-1);
           }
-          strcpy(szCharName, pPrevious->pServerNext->szCharName);
-          pPrevious->pServerNext = pPrevious->pServerNext->pServerNext;
+          strcpy(szCharName, pPrevious->ptSrvNext->szCharName);
+          pPrevious->ptSrvNext = pPrevious->ptSrvNext->ptSrvNext;
         }
       }
       LeaveCriticalSection(&gQServerClientByIdCs);
@@ -2053,21 +2053,21 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       EnterCriticalSection(&gQServerClientByNameCs);
       if (QServerClientBucketByName[nNameBucket]) {
         if (!Storm::Source::SSTR::SStrCmpI(QServerClientBucketByName[nNameBucket]->szCharName, szCharName, sizeof(QServerClientBucketByName[nNameBucket]->szCharName))) {
-          QServerClientBucketByName[nNameBucket] = QServerClientBucketByName[nNameBucket]->pNextInListByName;
+          QServerClientBucketByName[nNameBucket] = QServerClientBucketByName[nNameBucket]->ptSrvByNameNext;
         } else {
           D2ClientStrc* pNamed = QServerClientBucketByName[nNameBucket];
-          if (!pNamed->pNextInListByName) {
+          if (!pNamed->ptSrvByNameNext) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x526);
             exit(-1);
           }
-          while (Storm::Source::SSTR::SStrCmpI(pNamed->pNextInListByName->szCharName, szCharName, sizeof(pNamed->pNextInListByName->szCharName))) {
-            pNamed = pNamed->pNextInListByName;
-            if (!pNamed->pNextInListByName) {
+          while (Storm::Source::SSTR::SStrCmpI(pNamed->ptSrvByNameNext->szCharName, szCharName, sizeof(pNamed->ptSrvByNameNext->szCharName))) {
+            pNamed = pNamed->ptSrvByNameNext;
+            if (!pNamed->ptSrvByNameNext) {
               break;
             }
           }
-          if (pNamed->pNextInListByName) {
-            pNamed->pNextInListByName = pNamed->pNextInListByName->pNextInListByName;
+          if (pNamed->ptSrvByNameNext) {
+            pNamed->ptSrvByNameNext = pNamed->ptSrvByNameNext->ptSrvByNameNext;
           }
         }
       }
@@ -2123,8 +2123,8 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       }
     }
 
-    if (pClient->pRoom) {
-      Level::RemoveFromAdjacentRooms(pClient->pRoom, pClient);
+    if (pClient->hRoom) {
+      Level::RemoveFromAdjacentRooms(pClient->hRoom, pClient);
     }
     if (pClient->pSaveGame) {
       D2_FREE_POOL_AT(pClient->pGame->pMemoryPool, pClient->pSaveGame, ".\\GAME\\Clients.cpp", 0x5f5);
@@ -2209,11 +2209,11 @@ void __fastcall ClientJoinGame(D2ClientStrc * pClient, int nClass) {
     LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
     PlacePlayerInRoom(pClient, pClient->pPlayer, pGame, pRoom, nSpawnX, nSpawnY);
     pClient->fClientFlags &= -2;
-    if (pRoom != pClient->pRoom) {
+    if (pRoom != pClient->hRoom) {
       sOnClientRoomChange(pRoom, pClient);
     }
 
-    pClient->pRoom = pRoom;
+    pClient->hRoom = pRoom;
     return;
 }
 

@@ -137,8 +137,8 @@ TEST_CASE("d2game items3: the super chest drops gold, potions or a magic item ev
     UnitScope tScope;
     UNIT * pUnit = tPlayer.pUnit;
     d2game_units::ResetSeed(0x397);
-    // objects.txt 397: OperateFn 4 (OperateFuncOpenSparklyChest) with its own roll out of 10000.
-    REQUIRE((uint8_t)d2game_objects::ObjTxt(397)->OperateFn == 4);
+    // objects.txt 397: bOperateFunction 4 (OperateFuncOpenSparklyChest) with its own roll out of 10000.
+    REQUIRE((uint8_t)d2game_objects::ObjTxt(397)->bOperateFunction == 4);
     int nOpened = 0;
     for (int i = 0; i < 40; i++) {
         CAPTURE(i);

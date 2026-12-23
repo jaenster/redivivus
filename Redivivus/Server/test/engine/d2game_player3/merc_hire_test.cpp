@@ -142,8 +142,8 @@ TEST_CASE("player3: a hire is refused below level 8, outside the name range, for
     const uint16_t nName = tKashya.aList[0];
     D2HirelingTxt * pTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(1, kKashya, 0, nullptr);
     REQUIRE(pTxt != nullptr);
-    const int nFirst = pTxt->nNameFirst;
-    const int nLast = pTxt->nNameLast;
+    const int nFirst = pTxt->wNameFirst;
+    const int nLast = pTxt->wNameLast;
     // No gold: 0xc, nothing hired.
     CHECK(tKashya.Hire(nName) == 0xc);
     CHECK(Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0) == nullptr);

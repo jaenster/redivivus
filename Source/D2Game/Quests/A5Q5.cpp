@@ -251,13 +251,13 @@ void __fastcall SpawnAncientTimer(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) 
     switch (nClassId) {
       case 0x1da:
         {
-          nSuperUniqueId = (uint32_t)D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x2d];
+          nSuperUniqueId = (uint32_t)D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x2d];
           nAncientSlot = 1;
           break;
         }
       case 0x1db:
         {
-          nSuperUniqueId = (uint32_t)D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x2b];
+          nSuperUniqueId = (uint32_t)D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x2b];
           nAncientSlot = 0;
           break;
         }
@@ -267,7 +267,7 @@ void __fastcall SpawnAncientTimer(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) 
         }
       case 0x1dc:
         {
-          nSuperUniqueId = (uint32_t)D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x2c];
+          nSuperUniqueId = (uint32_t)D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x2c];
           nAncientSlot = 2;
           break;
         }
@@ -937,7 +937,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     pQuestData->nStateFlag = 2;
 }
 
-// [A5Q5 = Rite of Passage] InitData: quest table init. Allocates A5Q5 quest-specific data, wires sub-handlers (00/02/03/08/0b/0d), sets nQuestIdReal=QUEST_RiteOfPassage, fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=RescueOnMountArreat, and the altar gossip table (npc 0x203 -> string 0x4eb9).
+// [A5Q5 = Rite of Passage] InitData: quest table init. Allocates A5Q5 quest-specific data, wires sub-handlers (00/02/03/08/0b/0d), sets nQuestIdReal=QUEST_RiteOfPassage, pActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=RescueOnMountArreat, and the altar gossip table (npc 0x203 -> string 0x4eb9).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q5.cpp
 // 1.14d mac: 00241035
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -956,9 +956,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     D2QuestDataA5Q5Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA5Q5Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x41d);
     pQuestData->pQuestSpecificData.pA5Q5 = pQuestSpecificData;
     pQuestData->nQuestIdReal = QUEST_RiteOfPassage;
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->pStatusFilter = 0;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_RescueOnMountArreat;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));

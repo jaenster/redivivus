@@ -245,7 +245,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LvlSubTxt {
     /* 0x044 */ int BordType;
     /* 0x048 */ int Dt1Mask;
     /* 0x04C */ int GridSize;
-    /* 0x050 */ struct D2DrlgFileStrc * pDrlgFile;
+    /* 0x050 */ struct D2DrlgFileStrc * ptFile;
     /* 0x054 */ D2DrlgGridStrc pTileTypeGrid[4];
     /* 0x0A4 */ D2DrlgGridStrc pWallGrid[4];
     /* 0x0F4 */ D2DrlgGridStrc pFloorGrid;

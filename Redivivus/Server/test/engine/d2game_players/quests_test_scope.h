@@ -100,7 +100,7 @@ inline D2QuestArgStrc MakeArg(::SGAMEDATA * pGame, int nEvent, UNIT * pPlayer, U
     D2QuestArgStrc tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.pGame = pGame;
-    tArg.nEvent = nEvent;
+    tArg.eCallback = nEvent;
     tArg.pPlayer = pPlayer;
     tArg.pTarget = pTarget;
     return tArg;

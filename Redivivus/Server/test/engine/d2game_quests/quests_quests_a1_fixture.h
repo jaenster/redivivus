@@ -32,7 +32,7 @@ constexpr uint32_t kDecipheredScroll = 0x20646b62;  // 'bkd '
 constexpr uint32_t kMalus = 0x206d6468;             // 'hdm '
 
 // A unit of type eType and class nClass spawned at (nX, nY) in pRoom through SpawnUnitByType, the
-// path the level loader takes (it runs the object's InitFn), and removed the way CleanUpClient
+// path the level loader takes (it runs the object's bInitFunction), and removed the way CleanUpClient
 // removes one: AllocDrlgDelete, then FreeServerUnit. Not freed again if the case already freed it.
 class ScopedUnit {
 public:

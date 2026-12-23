@@ -532,7 +532,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     }
 }
 
-// ActiveFilter (A5Q2 Rescue on Mount Arreat) -- fpActiveFilter: should this unit be quest-active for the player?
+// ActiveFilter (A5Q2 Rescue on Mount Arreat) -- pActiveFilter: should this unit be quest-active for the player?
 // For Qual-Kehk (0x203): if quest underway (stateFlag!=0) returns true while quest is neither Completed(0) nor
 // RewardAwaits(1); if stateFlag==0 returns true only if RewardAwaits(1) (so he offers the reward dialog).
 // For caged barbarian prisoner (0x216): active (true) only while quest not Completed(0) and not RewardAwaits(1),
@@ -651,7 +651,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // [0]=Callback_00 (gossip select), [2]=Callback_02, [3]=Callback_03, [8]=Callback_08 (deaths), [0xa]=Callback_10
 // (leave), [0xb]=Callback_11 (Qual-Kehk reward), [0xd]=Callback_13 (restore), [0xe]=Callback_14. Sets pNpcMessages
 // (line 0x4e80 for NPC 0x203 Qual-Kehk), bIsActive, stateFlag=0, nQuestIdReal=QUEST_RescueOnMountArreat, nInitNo=4,
-// fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_SpokeToMalachai,
+// pActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_SpokeToMalachai,
 // and zeroes the participant GUID list.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q2.cpp
 // 1.14d mac: 0023b303
@@ -672,9 +672,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     D2QuestDataA5Q2Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA5Q2Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x323);
     pQuestData->pQuestSpecificData.pA5Q2 = pQuestSpecificData;
     pQuestData->nQuestIdReal = QUEST_RescueOnMountArreat;
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->pStatusFilter = 0;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SpokeToMalachai;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));

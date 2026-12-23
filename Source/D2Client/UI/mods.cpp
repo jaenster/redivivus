@@ -1253,7 +1253,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(::UNIT * pUnit, D2StatListEx
       {
         const int nSkillId = nStatParam >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
         const int nSkillLevel = nStatParam & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
-        if (nSkillId <= 0 || nSkillId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+        if (nSkillId <= 0 || nSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
           return 0;
         }
 
@@ -2020,7 +2020,7 @@ void __fastcall AppendSetBonusTextByStateValue(::UNIT * pUnit, ::UNIT * pUnit2, 
     }
 
     nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit2);
-    D2SetItemsTxt* pSetItemsTxt = nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtSetItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + nFileIndex : nullptr;
+    D2SetItemsTxt* pSetItemsTxt = nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nNumSetItems ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + nFileIndex : nullptr;
     if (!pSetItemsTxt) {
       return;
     }

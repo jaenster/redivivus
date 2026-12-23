@@ -1003,10 +1003,10 @@ bool NamedIn(const char * const (&a)[N], const char * szIndex) {
 // Whether the unique or set item row an item rolled is one of those with indestruct.
 bool RowCarriesIndestructible(int nQuality, int nFile) {
     const D2DataTableTxtStrc * pTables = CItems::sgptDataTable;
-    if (nQuality == QUALITY_UNIQUE && nFile >= 0 && nFile < pTables->nTxtUniqueItemsSize) {
+    if (nQuality == QUALITY_UNIQUE && nFile >= 0 && nFile < pTables->nNumUniqueItems) {
         return NamedIn(kIndestructibleUniques, pTables->pTxtUniqueItems[nFile].index);
     }
-    if (nQuality == QUALITY_SET && nFile >= 0 && nFile < pTables->nTxtSetItemsSize) {
+    if (nQuality == QUALITY_SET && nFile >= 0 && nFile < pTables->nNumSetItems) {
         return NamedIn(kIndestructibleSetItems, pTables->pTxtSetItems[nFile].index);
     }
     return false;

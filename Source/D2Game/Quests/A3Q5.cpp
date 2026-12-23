@@ -95,7 +95,7 @@ void __fastcall ClearGoldenBirdQuestFlag(::SGAMEDATA * pGame) {
     pQuestData->pQuestSpecificData.pA3Q4->bBirdDropped = '\0';
 }
 
-// ActiveFilter (BLACKENED TEMPLE, real quest id 0x15=21) — fpActiveFilter: decides whether the quest log entry is "active"/should react for a given target. Returns false once the quest is Completed. Otherwise: target 0xff (special/self) is active while internal nStateFlag!=0; target 0xf5 (Ormus NPC class) is active only when quest is at Step0x04 AND Jerhyn/Ormus AI not yet active (bOrbSmashed==0). Read-only quest-record probe.
+// ActiveFilter (BLACKENED TEMPLE, real quest id 0x15=21) — pActiveFilter: decides whether the quest log entry is "active"/should react for a given target. Returns false once the quest is Completed. Otherwise: target 0xff (special/self) is active while internal nStateFlag!=0; target 0xf5 (Ormus NPC class) is active only when quest is at Step0x04 AND Jerhyn/Ormus AI not yet active (bOrbSmashed==0). Read-only quest-record probe.
 // 1.14d mac: 00231134
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
@@ -776,8 +776,8 @@ static D2_FORCEINLINE D2BitBufferStrc * A3Q5_GetQuestRecord(::SGAMEDATA * pGame,
 }
 
 // codegen-chosen: no inline expansion in this function, so the last two quest-record reads stay calls as in the original; the first three use the forced-inline read.
-// A3Q5 Compelling Orb operate fn (OperateFn 53, Travincal): the player smashes the orb with Khalim's Will (flail 'qf2'). Needs Khalim's Will equipped and two uses (counter at 0x38); on the second use it completes Khalim's Will, removes the flail, promotes The Blackened Temple from step 4 to completed and triggers the orb effect.
-// Slot from objects.txt OperateFn 53.
+// A3Q5 Compelling Orb operate fn (bOperateFunction 53, Travincal): the player smashes the orb with Khalim's Will (flail 'qf2'). Needs Khalim's Will equipped and two uses (counter at 0x38); on the second use it completes Khalim's Will, removes the flail, promotes The Blackened Temple from step 4 to completed and triggers the orb effect.
+// Slot from objects.txt bOperateFunction 53.
 // 1.14d mac: 00231721
 BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation) {
     if (!pOperation->sArg.pVictim || UnitGetMode(pOperation->sArg.pVictim) == Death) {
@@ -826,7 +826,7 @@ BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
     return 0;
 }
 
-// Objects_InitFn53 (BLACKENED TEMPLE) — object InitFn for the Compelling Orb altar. If Jerhyn/Ormus AI is active (bOrbSmashed in quest-specific data), sets the object's update flag 2 (post-completion appearance). No quest-record state calls.
+// Objects_InitFn53 (BLACKENED TEMPLE) — object bInitFunction for the Compelling Orb altar. If Jerhyn/Ormus AI is active (bOrbSmashed in quest-specific data), sets the object's update flag 2 (post-completion appearance). No quest-record state calls.
 // 1.14d mac: 00231a0b
 void __fastcall InitFuncMephistoDoor(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheBlackenedTemple);
@@ -837,7 +837,7 @@ void __fastcall InitFuncMephistoDoor(D2ObjectInitFnArg * pInitArg) {
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
 }
 
-// Objects_InitFn60 (BLACKENED TEMPLE) — object InitFn that spawns the Compelling-Orb amulet/guardian. If the in-memory init flag (bOrbSmashed) is set, marks the object updated. If the amulet hasn't been spawned yet (bHasViperAmulet false), spawns monster class 0x16e (the orb/amulet unit) Neutral, flags it, records its GUID, and marks bHasViperAmulet. No quest-record state calls.
+// Objects_InitFn60 (BLACKENED TEMPLE) — object bInitFunction that spawns the Compelling-Orb amulet/guardian. If the in-memory init flag (bOrbSmashed) is set, marks the object updated. If the amulet hasn't been spawned yet (bHasViperAmulet false), spawns monster class 0x16e (the orb/amulet unit) Neutral, flags it, records its GUID, and marks bHasViperAmulet. No quest-record state calls.
 // 1.14d mac: 00231a49
 void __fastcall InitFuncCompellingOrb(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheBlackenedTemple);
@@ -948,7 +948,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 }
 
-// StatusFilter (BLACKENED TEMPLE) — fpStatusFilter: computes the quest-log status icon/string byte for this quest. If the player cannot yet reach Act III (QUEST_AbleGoToAct3 not Completed) writes 0 (hidden). Else starts from a base byte; if the quest is Completed, writes 0xb (or 0xd when JustCompleted just fired); else if at Step0x04 writes 0xd or 0x4 by the council-tracking flag. (NB: InitData actually assigns fpStatusFilter=null, so this is the historical/Mac status handler.) Read-only quest-record probes.
+// StatusFilter (BLACKENED TEMPLE) — pStatusFilter: computes the quest-log status icon/string byte for this quest. If the player cannot yet reach Act III (QUEST_AbleGoToAct3 not Completed) writes 0 (hidden). Else starts from a base byte; if the quest is Completed, writes 0xb (or 0xd when JustCompleted just fired); else if at Step0x04 writes 0xd or 0x4 by the council-tracking flag. (NB: InitData actually assigns pStatusFilter=null, so this is the historical/Mac status handler.) Read-only quest-record probes.
 bool __thiscall StatusFilter(D2QuestDataStrc * pThis, uint32_t nUnused, D2BitBufferStrc * pBitBuffer, char * szText) {
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
     if (!bQuestState) {
@@ -978,7 +978,7 @@ bool __thiscall StatusFilter(D2QuestDataStrc * pThis, uint32_t nUnused, D2BitBuf
     return true;
 }
 
-// InitData (BLACKENED TEMPLE) — quest constructor. Allocates 0x50-byte quest-specific data, installs the NPC gossip table (Ormus msg 0x252, menu), and wires the state-handler vtable: [0]=Q22_Callback_00 (gossip), [2]=set later by cb3, [3]=Q22_Callback_03, [8]=Q22_Callback_08 (council-kill drops), [0xb]=Q22_Callback_11 (Ormus dialog/complete), [0xd]=Q22_Callback_13 (load/resume), [10]=Q22_Callback_10 (participation). Sets pSequence=SequenceFilter, nSequenceQuestId=QUEST_TheGoldenBird, fpActiveFilter=ActiveFilter, fpStatusFilter=null, nInitNo=6, and crucially nQuestIdReal=QUEST_TheBlackenedTemple (0x15) — confirming this file = quest "The Blackened Temple" (Travincal council kill). No quest-record state calls.
+// InitData (BLACKENED TEMPLE) — quest constructor. Allocates 0x50-byte quest-specific data, installs the NPC gossip table (Ormus msg 0x252, menu), and wires the state-handler vtable: [0]=Q22_Callback_00 (gossip), [2]=set later by cb3, [3]=Q22_Callback_03, [8]=Q22_Callback_08 (council-kill drops), [0xb]=Q22_Callback_11 (Ormus dialog/complete), [0xd]=Q22_Callback_13 (load/resume), [10]=Q22_Callback_10 (participation). Sets pSequence=SequenceFilter, nSequenceQuestId=QUEST_TheGoldenBird, pActiveFilter=ActiveFilter, pStatusFilter=null, nInitNo=6, and crucially nQuestIdReal=QUEST_TheBlackenedTemple (0x15) — confirming this file = quest "The Blackened Temple" (Travincal council kill). No quest-record state calls.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q5.cpp
 // 1.14d mac: 00231add
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -995,9 +995,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nSequenceQuestId = QUEST_TheGoldenBird;
     pQuestData->nStateFlag = 0;
     pQuestData->nQuestIdReal = QUEST_TheBlackenedTemple;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->nInitNo = 6;
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->pStatusFilter = 0;
     D2QuestDataA3Q5Strc* pQuestSpecificData = D2_NEW_POOL_AT(pQuestData->pGame->pMemoryPool, D2QuestDataA3Q5Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x425);
     pQuestData->pQuestSpecificData.pA3Q5 = pQuestSpecificData;
     /* Stupid... Why double memset here ? */ memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));

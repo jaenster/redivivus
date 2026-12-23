@@ -595,8 +595,8 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
     pQuestData->nQuestIdReal = QUEST_TheFallenAngel;
     pQuestData->nInitNo = 4;
-    pQuestData->fpStatusFilter = 0;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = 0;
+    pQuestData->pActiveFilter = ActiveFilter;
     D2QuestDataA4Q1Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA4Q1Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0x2a0);
     pQuestData->pQuestSpecificData.pA4Q1 = pQuestSpecificData;
     pQuestData->pSequence = SequenceFilter;

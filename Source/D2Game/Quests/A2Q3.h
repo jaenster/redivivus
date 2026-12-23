@@ -54,7 +54,7 @@ BOOL __fastcall SendDarknessPacket(::SGAMEDATA * pGame, struct UNIT * pUnit, voi
 // "darkness" env packet (subcmd 2 = restore daylight) when the Tainted Sun Altar is destroyed.
 // No quest-record access; mirror of SendDarknessPacket that lifts the darkness.
 BOOL __fastcall SendSunRestoredPacket(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
-// A2Q3 - fpActiveFilter (ActiveFilter): decides whether a Claw-Viper-cult monster/NPC class
+// A2Q3 - pActiveFilter (ActiveFilter): decides whether a Claw-Viper-cult monster/NPC class
 // should react/gossip about the quest. Returns true only when quest is NOT Completed but IS RewardAwaits
 // and the target classId is one of the Viper-cult monsters (0xaf,0xb0,0xb1,0xc6,0xc7,0xc9,0xca,0xd2,0xf4,0xc8),
 // or class 0xb1 with the quest's stateFlag set. Read-only on the quest record.
@@ -93,8 +93,8 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, struct UNIT * pUnit, vo
 // For a player NOT holding the 'vip ' or 'hst ' quest item and whose Horadric-Staff quest isn't Completed,
 // increments the A2Q3 nQuestItemCount (drives how many reward items the altar drops). Read of HoradricStaff only.
 BOOL __fastcall CountPlayersNeedingViperAmulet(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
-// A2Q3 Tainted Sun altar operate fn (OperateFn 24, Claw Viper Temple). If the player already finished or holds the staff/amulet items it only plays a sound. Otherwise it ends the darkening (DrlgEnvTaintedSunEnd and the sun-restored packets), sets state flag 4 and marks the players' records RewardAwaits and JustCompleted.
-// Slot from objects.txt OperateFn 24.
+// A2Q3 Tainted Sun altar operate fn (bOperateFunction 24, Claw Viper Temple). If the player already finished or holds the staff/amulet items it only plays a sound. Otherwise it ends the darkening (DrlgEnvTaintedSunEnd and the sun-restored packets), sets state flag 4 and marks the players' records RewardAwaits and JustCompleted.
+// Slot from objects.txt bOperateFunction 24.
 BOOL __fastcall OperateFuncActivateTaintedSunAltar(struct D2ObjectOperateFnArg * pOperation);
 // A2Q3 - IsTaintedSunComplete: returns true if the Tainted Sun quest has progressed past stateFlag 3
 // (i.e. altar destroyed / quest finished), or true if quest data missing / intro not started. Read-only.
@@ -122,7 +122,7 @@ void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct
 // A2Q3 - InitData: one-time quest setup. Allocates A2Q3 quest-specific data (0xa0 bytes), wires the
 // quest-event callbacks (state 0/3/10/0xb/0xd -> Q11_Callback_00/03/10/11/13), installs the Viper-cult NPC
 // gossip message table (aNpcGossipData, 0xb entries: monStatsId->stringIndex), sets nQuestIdReal =
-// QUEST_TheTaintedSun, fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, initNo 4,
+// QUEST_TheTaintedSun, pActiveFilter=ActiveFilter, pSequence=SequenceFilter, initNo 4,
 // stateFlag 0, and zero-inits the participant GUID list. No quest-record access.
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 #endif // D2_MODULE_D2Game

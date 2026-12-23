@@ -382,7 +382,7 @@ void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
         break;
       case UNITSTAT_state: {
         eD2States eState = (eD2States)(uint16_t)eSkill;
-        if ((int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+        if ((int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nStates) {
           BOOL bStateActive = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, eState);
           if (nNewValue) {
             if (bStateActive) {
@@ -1032,7 +1032,7 @@ static D2_FORCEINLINE uint8_t ITEMMODE_GetQuestIndexInline(const D2ItemsTxt * pI
 
 // codegen-chosen: the unique-items row and the item test, forced inline as the original expands them
 static D2_FORCEINLINE D2UniqueItemsTxt * ITEMMODE_GetUniqueItemsLineInline(int32_t nFileIndex) {
-    if (nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize) {
+    if (nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nNumUniqueItems) {
       return &D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems[nFileIndex];
     }
     return nullptr;

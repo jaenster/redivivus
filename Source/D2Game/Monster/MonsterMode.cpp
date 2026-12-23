@@ -377,7 +377,7 @@ static void __stdcall sOnDeath(uint8_t nDirection, ::SGAMEDATA * pGame, ::UNIT *
     if (pUnit) {
       int nSuperUniqueId;
       nSuperUniqueId = UnitGetClass(pUnit);
-      pMonStats = nSuperUniqueId >= 0 && nSuperUniqueId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nSuperUniqueId : nullptr;
+      pMonStats = nSuperUniqueId >= 0 && nSuperUniqueId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nSuperUniqueId : nullptr;
     } else {
       pMonStats = 0;
     }
@@ -441,7 +441,7 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL bIsItem
         nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pDrlgRoom);
         D2Common::Drlg::GetActNoFromLevelNumber(nLevelId);
         nMonClassId = UnitGetClass(pUnit);
-        pMonStats = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
+        pMonStats = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
         if (!pMonStats) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a);
           exit(-1);
@@ -781,7 +781,7 @@ static D2_FORCEINLINE void MISSILE_GetMaggotTargetCoords(::UNIT * pTarget, D2Dyn
 // Spawns a burst of missiles from a Sand Maggot (BaseId 0x3f) monster. Temporarily clears the unit's path target, seeds an RNG from the unit GUID, then fires a number of missiles (from MonStats TreasureClass field scaled by difficulty) each at a randomly perturbed ±5-tile offset around the target or saved path SP1 position. Restores the original path target after the loop.
 void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, ::UNIT * pUnit, eMissilesId eMissileId) {
     const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit);
-    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != 0x3f) {
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats || nBaseId != 0x3f) {
       return;
     }
 
@@ -897,7 +897,7 @@ void __stdcall MonmodeOwnerCastOrDie(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     eCollisionFlags eCollisionFlag;
     ::UNIT* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     int nOwnerMonClassId;
-    D2MonStatsTxt* pMonStats = pOwner && (nOwnerMonClassId = UnitGetClass(pOwner)) >= 0 && nOwnerMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nOwnerMonClassId : nullptr;
+    D2MonStatsTxt* pMonStats = pOwner && (nOwnerMonClassId = UnitGetClass(pOwner)) >= 0 && nOwnerMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nOwnerMonClassId : nullptr;
     if (!pMonStats) {
       return;
     }
@@ -1000,7 +1000,7 @@ void __fastcall MonmodeHandleSpecialEndDeath(::SGAMEDATA * pGame, ::UNIT * pUnit
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0xc);
     UNIT::SUnitEvent::DispatchEventsByType(pGame, 0xd, pUnit, nullptr, nullptr);
     int nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     if (!pMonStats) {
       return;
     }
@@ -1009,7 +1009,7 @@ void __fastcall MonmodeHandleSpecialEndDeath(::SGAMEDATA * pGame, ::UNIT * pUnit
       case '\x01':
         {
           nMinionClassId = pMonStats->minion1;
-          if (nMinionClassId >= 0 && (int)nMinionClassId <= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+          if (nMinionClassId >= 0 && (int)nMinionClassId <= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
             TransformMonsterClass(pGame, pUnit, (int)nMinionClassId, 1);
             RescheduleThink(pGame, pUnit);
             return;
@@ -1186,7 +1186,7 @@ BOOL __fastcall MonmodeStartAttackOrSkill(::SGAMEDATA * pGame, D2ModeChangeStrc 
       nPathPoints = D2Common::PATH::DynamicPath::GetPathPointsSize(pDynamicPath);
       if (!nPathPoints) {
         nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
-        if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseId == 0x6e) {
+        if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nBaseId == 0x6e) {
           D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
           UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, pMonsterKill->nUnitMode);
           return 1;
@@ -1292,7 +1292,7 @@ BOOL __fastcall MonmodeStartKnockback(::SGAMEDATA * pGame, D2ModeChangeStrc * pM
       pDynamicPath = pUnit->pPath.pDynamicPath;
       D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 8);
       nMonStatsRow = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
-      if ((nMonStatsRow < 0 || nMonStatsRow >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nMonStatsRow != 0x4e) != 0) {
+      if ((nMonStatsRow < 0 || nMonStatsRow >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats || nMonStatsRow != 0x4e) != 0) {
         D2Common::PATH::DynamicPath::SetDistance(pDynamicPath, 5);
       } else {
         D2Common::PATH::DynamicPath::SetDistance(pDynamicPath, 10);
@@ -1455,7 +1455,7 @@ D2MonModeTableRowStrc * __fastcall MonmodeGetModeTableRow(::UNIT * pUnit, uint32
     }
 
     int nMonClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
     if (!pMonStatsTxt || nAnimMode > 15) {
       return nullptr;
     }

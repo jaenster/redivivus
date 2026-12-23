@@ -92,7 +92,7 @@ struct Quests {
         memset(aBytes, 0, sizeof(aBytes));
         memset(&tBuf, 0, sizeof(tBuf));
         tBuf.pBuffer = aBytes;
-        tBuf.nBitsInBuffer = 8 * (uint32_t)sizeof(aBytes);
+        tBuf.nBitLength = 8 * (uint32_t)sizeof(aBytes);
     }
 };
 
@@ -214,7 +214,7 @@ TEST_CASE("d2common: an affix colour tints an item in its palette set") {
 TEST_CASE("d2common: unique and set items take their row's character and inventory transform") {
     ENGINE_TEST_REQUIRE_DATA();
     // uniqueitems.txt / setitems.txt chrtransform and invtransform; a negative one means none.
-    const int nUniques = D2cTables()->nTxtUniqueItemsSize;
+    const int nUniques = D2cTables()->nNumUniqueItems;
     int nUnique = -1;
     int nPlain = -1;
     for (int i = 0; i < nUniques; ++i) {
@@ -253,7 +253,7 @@ TEST_CASE("d2common: unique and set items take their row's character and invento
     CHECK(CItems::GetItemColor(nullptr, pAxe, &cColour, 0) == nullptr);
     D2cFreeItem(pAxe);
 
-    const int nSets = D2cTables()->nTxtSetItemsSize;
+    const int nSets = D2cTables()->nNumSetItems;
     int nSet = -1;
     int nPlainSet = -1;
     for (int i = 0; i < nSets; ++i) {

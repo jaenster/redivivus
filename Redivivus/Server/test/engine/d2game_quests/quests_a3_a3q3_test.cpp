@@ -553,7 +553,7 @@ TEST_CASE("quests: A3Q3 sequence filter, InitData and the serpent accessors") {
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[9] == A3Q3::PlayerDroppedWithQuestItemCallback);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xe] == A3Q3::PlayerJoinedGameCallback);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
-    CHECK(pQuest->fpActiveFilter == A3Q3::ActiveFilter);
+    CHECK(pQuest->pActiveFilter == A3Q3::ActiveFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q3 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q3->nQuestStage == 0);
 }
@@ -570,7 +570,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     memset(pBlock, 0, sizeof(*pBlock));
     const std::vector<uint32_t> aMonsters = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_MONSTER);
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    // objects.txt row 252 gidbinn: OperateFn 31, InitFn 25.
+    // objects.txt row 252 gidbinn: bOperateFunction 31, bInitFunction 25.
     ScopedObject tAltar(tPlayer, 252, 1, 1);
     REQUIRE(tAltar.Get() != nullptr);
     D2Common::Units::ChangeAnimMode(tAltar.Get(), 0);

@@ -23,7 +23,7 @@ std::vector<D2HirelingTxt *> OneRowPerClass() {
     std::vector<int> tClasses;
     for (int nId = 0; nId < 64; nId++) {
         D2HirelingTxt * p = D2Common::DATATBLS::MonsterTbls::GetHirelingText(1, nId, 1);
-        if (!p || p->id != nId) {
+        if (!p || p->nId != nId) {
             continue;
         }
         bool bSeen = false;
@@ -41,14 +41,14 @@ std::vector<D2HirelingTxt *> OneRowPerClass() {
 // A mercenary hired as the save loader hires one (PlayerSave2 after CreateMerc): the pet record
 // takes the hireling id, MercApplyLevelStats sets the stats of nLevel and the join places it.
 UNIT * Hire(Arena & tArena, D2HirelingTxt * pRow, int nLevel) {
-    UNIT * pMerc = D2Game::UNIT::SUNITNPC::CreateMerc(GetWorld()->pGame, tArena.Player(), (uint16_t)pRow->nNameFirst, 0x1234, (uint16_t)pRow->id, pRow->classId, 0);
+    UNIT * pMerc = D2Game::UNIT::SUNITNPC::CreateMerc(GetWorld()->pGame, tArena.Player(), (uint16_t)pRow->wNameFirst, 0x1234, (uint16_t)pRow->nId, pRow->classId, 0);
     if (!pMerc) {
         return nullptr;
     }
     D2PetDataStrc tPet;
     tPet.nSeed = 0x1234;
-    tPet.nNameId = pRow->nNameFirst;
-    tPet.nType = pRow->id;
+    tPet.nNameId = pRow->wNameFirst;
+    tPet.nType = pRow->nId;
     D2Game::PLAYER::PlayerPets::PetsUpdatePetData(tArena.Player(), PETTYPE_hireable, (int32_t)pMerc->dwId, &tPet);
     D2Game::Monster::MonsterAI::MercApplyLevelStats(GetWorld()->pGame, tArena.Player(), pMerc, nLevel);
     // The join places the merc beside its player (PlacePlayerInRoom).
@@ -75,11 +75,11 @@ TEST_CASE("monai: hireling.txt has the four mercenary classes and each hires as 
     CHECK(tRows[0]->classId == 271);
     CHECK(tRows[0]->act == 1);
     for (D2HirelingTxt * pRow : tRows) {
-        CAPTURE(pRow->id);
+        CAPTURE(pRow->nId);
         UnitScope tScope;
         Arena tArena(0, "MercOwner");
         REQUIRE(tArena.Ok());
-        ResetSeed(0x9000 + pRow->id);
+        ResetSeed(0x9000 + pRow->nId);
         const int nLevel = pRow->level + 5;
         UNIT * pMerc = Hire(tArena, pRow, nLevel);
         REQUIRE(pMerc != nullptr);
@@ -88,7 +88,7 @@ TEST_CASE("monai: hireling.txt has the four mercenary classes and each hires as 
         // MercApplyLevelStats (0x001d850e mac): base column plus per-level column times the levels
         // above the row's, strength and dexterity per-level in eighths and at least 10, hit points
         // at least 40.
-        D2HirelingTxt * pAt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(1, pRow->id, nLevel);
+        D2HirelingTxt * pAt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(1, pRow->nId, nLevel);
         REQUIRE(pAt != nullptr);
         const int nUps = nLevel - pAt->level;
         CHECK(Stat(pMerc, UNITSTAT_level) == nLevel);
@@ -106,11 +106,11 @@ TEST_CASE("monai: each hireling fights a hostile monster beside its owner") {
     const std::vector<D2HirelingTxt *> tRows = OneRowPerClass();
     REQUIRE(tRows.size() >= 4);
     for (D2HirelingTxt * pRow : tRows) {
-        CAPTURE(pRow->id);
+        CAPTURE(pRow->nId);
         UnitScope tScope;
         Arena tArena(4, "MercBoss");
         REQUIRE(tArena.Ok());
-        ResetSeed(0x9100 + pRow->id);
+        ResetSeed(0x9100 + pRow->nId);
         UNIT * pMerc = Hire(tArena, pRow, pRow->level + 10);
         REQUIRE(pMerc != nullptr);
         const uint32_t nMerc = pMerc->dwId;

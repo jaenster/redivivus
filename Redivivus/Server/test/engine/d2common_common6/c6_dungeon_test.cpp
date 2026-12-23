@@ -43,7 +43,7 @@ struct Act {
     }
     D2DrlgLevelStrc * Level(int nLevel) const {
         D2DrlgLevelStrc * pLevel = Drlg::GetLevelAndAlloc(p->pDrlg, nLevel);
-        if (pLevel && !pLevel->pRoomExFirst) {
+        if (pLevel && !pLevel->ptRoomFirst) {
             Drlg::InitLevel(pLevel);
         }
         return pLevel;
@@ -89,11 +89,11 @@ TEST_CASE("d2common: c6 dungeon the act callback sees every room AllocRoom makes
     Act tAct(0, TRUE, 0x51515);
     D2DrlgLevelStrc * pMoor = tAct.Level(LEVEL_BloodMoor);
     REQUIRE(pMoor != nullptr);
-    REQUIRE(pMoor->pRoomExFirst != nullptr);
+    REQUIRE(pMoor->ptRoomFirst != nullptr);
     const int nBefore = tAct.CountRooms();
     // SetActCallbackFunc stores it; AllocRoom (00619890) calls it with each new room.
     Dun::SetActCallbackFunc(tAct.p, OnRoom);
-    ROOM * pRoom = tAct.Load(pMoor->pRoomExFirst);
+    ROOM * pRoom = tAct.Load(pMoor->ptRoomFirst);
     REQUIRE(pRoom != nullptr);
     const int nMade = tAct.CountRooms() - nBefore;
     CHECK(nMade >= 1);
@@ -108,8 +108,8 @@ TEST_CASE("d2common: c6 dungeon the act callback sees every room AllocRoom makes
     // Cleared, it is not called.
     Dun::SetActCallbackFunc(tAct.p, nullptr);
     const size_t nCalls = Calls().size();
-    D2RoomExStrc * pLast = pMoor->pRoomExFirst;
-    for (D2RoomExStrc * r = pMoor->pRoomExFirst; r; r = r->pRoomExNext) {
+    D2RoomExStrc * pLast = pMoor->ptRoomFirst;
+    for (D2RoomExStrc * r = pMoor->ptRoomFirst; r; r = r->pRoomExNext) {
         pLast = r;
     }
     const int nBefore2 = tAct.CountRooms();
@@ -127,7 +127,7 @@ TEST_CASE("d2common: c6 dungeon stairs find the destination's warp unit and free
     // The Blood Moor room whose warp node leads into the Den of Evil (levels.txt Vis/Warp).
     ROOM * pRoom = nullptr;
     D2DrlgRoomExRoomTileNodeStrc * pNode = nullptr;
-    for (D2RoomExStrc * r = pMoor->pRoomExFirst; r && !pNode; r = r->pRoomExNext) {
+    for (D2RoomExStrc * r = pMoor->ptRoomFirst; r && !pNode; r = r->pRoomExNext) {
         if (r->nPresetType != 2) {
             continue;
         }

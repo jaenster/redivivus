@@ -26,7 +26,7 @@ constexpr int kBloodGolem = 85;
 // A monstats row with Drain (normal) at 100 (bFull) or strictly between 0 and 100, -1 for none.
 // 1.14d has no row of the second kind.
 int DrainRow(bool bFull) {
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int i = 0; i < nRows; i++) {
         const D2MonStatsTxt * p = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(i);
         if (!p || !p->enabled || p->BaseId != i) {

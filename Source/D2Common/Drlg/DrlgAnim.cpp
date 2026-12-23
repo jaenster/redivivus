@@ -149,7 +149,7 @@ void __fastcall AnimateTiles(D2RoomExStrc * pRoomEx) {
 // codegen-chosen: file-local and not inlined, parameters ordered room first, so VC8 picks the
 // original's registers (grids in ecx, room in edx); the last parameter is unused.
 static __attribute__((noinline)) void __fastcall AllocAnimatedTiles(D2RoomExStrc * pRoomEx, int nFrameStep, D2DrlgTileDataStrc * pTiles, int nTileCount, D2DrlgGridStrc * pGrids, int nUnused) {
-    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool;
     if (!pTiles) {
       return;
     }

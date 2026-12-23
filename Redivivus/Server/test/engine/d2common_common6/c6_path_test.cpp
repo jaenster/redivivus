@@ -33,18 +33,18 @@ struct SavedTarget {
 // cell it stored in tSavedTargetCoord; the path's own fields are put back afterwards.
 SavedTarget AimAt(UNIT * pMon, UNIT * pTarget) {
     D2DynamicPathStrc * p = pMon->pPath.pDynamicPath;
-    const int nType = p->ePathType;
-    const uint32_t nFlags = p->nFlags;
-    p->ePathType = 2;
-    p->nFlags &= ~(0x800u | 0x1000u);
+    const int nType = p->eType;
+    const uint32_t nFlags = p->dwFlags;
+    p->eType = 2;
+    p->dwFlags &= ~(0x800u | 0x1000u);
     p->pTargetUnit = pTarget;
     p->tSavedTargetCoord.nX = 0;
     p->tSavedTargetCoord.nY = 0;
     Dyn::CalcPath(p, pMon, 1);
     SavedTarget t = {p->tSavedTargetCoord.nX, p->tSavedTargetCoord.nY};
     p->pTargetUnit = nullptr;
-    p->ePathType = nType;
-    p->nFlags = nFlags;
+    p->eType = nType;
+    p->dwFlags = nFlags;
     p->dwPathPoints = 0;
     p->nPathPointIndex = 0;
     return t;
@@ -57,14 +57,14 @@ SavedTarget AimAt(UNIT * pMon, UNIT * pTarget) {
 SavedTarget AroundWall(UNIT * pMon, int nTx, int nTy, int nWx, int nWy) {
     D2DynamicPathStrc * p = pMon->pPath.pDynamicPath;
     ROOM * pRoom = p->pRoom;
-    const int nType = p->ePathType;
-    const uint32_t nFlags = p->nFlags;
+    const int nType = p->eType;
+    const uint32_t nFlags = p->dwFlags;
     const eD2CollisionShapeType ePattern = p->nCollisionPattern;
     const int nMask = p->nMoveTestCollisionMask;
     D2Common::Collision::AddCollision(pRoom, nTx, nTy, (eCollisionFlags)1);
     D2Common::Collision::AddCollision(pRoom, nWx, nWy, (eCollisionFlags)1);
-    p->ePathType = 2;
-    p->nFlags = (nFlags & ~0x800u) | 0x1000u;
+    p->eType = 2;
+    p->dwFlags = (nFlags & ~0x800u) | 0x1000u;
     p->nCollisionPattern = COLLISION_PATTERN_NONE;
     p->nMoveTestCollisionMask = 1;
     p->pTargetUnit = nullptr;
@@ -78,8 +78,8 @@ SavedTarget AroundWall(UNIT * pMon, int nTx, int nTy, int nWx, int nWy) {
     SavedTarget t = {p->tSavedTargetCoord.nX, p->tSavedTargetCoord.nY};
     D2Common::Collision::RemoveCollision(pRoom, nWx, nWy, 1);
     D2Common::Collision::RemoveCollision(pRoom, nTx, nTy, 1);
-    p->ePathType = nType;
-    p->nFlags = nFlags;
+    p->eType = nType;
+    p->dwFlags = nFlags;
     p->nCollisionPattern = ePattern;
     p->nMoveTestCollisionMask = nMask;
     p->dwPathPoints = 0;

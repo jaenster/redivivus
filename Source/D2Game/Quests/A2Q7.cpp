@@ -300,8 +300,8 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pQuestSpecificData.pA2Q7 = pQuestSpecificData;
     pQuestSpecificData->bGossipAwaits = '\0';
     pQuestData->nQuestIdReal = QUEST_Act2Guard4Gossip;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
 }
 
 } // namespace D2Game::Quests::QUESTS::A2Q7

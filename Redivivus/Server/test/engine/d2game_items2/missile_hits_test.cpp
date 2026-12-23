@@ -86,7 +86,7 @@ std::vector<UNIT *> NewMissiles(const std::set<std::pair<int, uint32_t>> & tBefo
 // A plain monstats.txt row (not an npc, boss or prime evil, killable) with the monstats flag byte 0x0d
 // bits wanted: lUndead 0x08, hUndead 0x10, demon 0x20.
 UNIT * SpawnKind(const Shooter & t, bool bUndead, bool bDemon, int nDx) {
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int i = 0; i < nRows && i < 400; i++) {
         D2MonStatsTxt * p = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + i;
         const uint8_t b0 = p->aFlagBytes[0];
@@ -107,7 +107,7 @@ UNIT * SpawnKind(const Shooter & t, bool bUndead, bool bDemon, int nDx) {
 
 // A monster whose monstats2.txt small / large flags are as wanted.
 UNIT * SpawnSize(const Shooter & t, bool bSmall, bool bLarge, int nDx) {
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int i = 0; i < nRows && i < 400; i++) {
         D2MonStatsTxt * p = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + i;
         if ((p->aFlagBytes[0] & 0xd0) || (p->aFlagBytes[1] & 0x01) || !(p->aFlagBytes[1] & 0x80)) {

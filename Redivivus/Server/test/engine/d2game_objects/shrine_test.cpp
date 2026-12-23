@@ -18,7 +18,7 @@ D2ShrinesTxt * ShrineRow(int nCode) {
     return D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(nCode);
 }
 
-// A shrine object (objects.txt OperateFn 2) set to the shrines.txt row, in mode 0 as the init leaves it.
+// A shrine object (objects.txt bOperateFunction 2) set to the shrines.txt row, in mode 0 as the init leaves it.
 UNIT * SpawnShrine(UNIT * pPlayer, int nCode) {
     const int nClass = FirstWithOperateFn(2);
     if (nClass < 0) {
@@ -52,7 +52,7 @@ TEST_CASE("d2game objects: shrines.txt has the 23 1.14d shrines with their Arg0 
     CHECK(ShrineRow(8)->dwArg0 == 75);
     CHECK(ShrineRow(8)->dwDurationInFrames == 3600);
     for (int i = 0; i < 23; i++) {
-        CHECK(ShrineRow(i)->nCode == i);
+        CHECK(ShrineRow(i)->bCode == i);
     }
 }
 

@@ -409,7 +409,7 @@ static BOOL __stdcall sMarkUniqueAsDropped(::SGAMEDATA * pGame, ::UNIT * pUnit) 
     }
 
     uint32_t nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
-    D2UniqueItemsTxt* pUniqueItemsTxt = (int)nFileIndex >= 0 && (int)nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + nFileIndex : nullptr;
+    D2UniqueItemsTxt* pUniqueItemsTxt = (int)nFileIndex >= 0 && (int)nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nNumUniqueItems ? D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + nFileIndex : nullptr;
     if (pUniqueItemsTxt) {
       if (pUniqueItemsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         return 1;
@@ -505,7 +505,7 @@ BOOL __stdcall RollUniqueItem(::SGAMEDATA * pGame, ::UNIT * pUnit, D2ItemGenCont
 
     D2UniqueItemsTxt* pUniqueItemsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems;
     if (!wItemVersion) {
-      for (int nUniqueIdx = 0; nUniqueIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize; nUniqueIdx++) {
+      for (int nUniqueIdx = 0; nUniqueIdx < D2Common::ITEMS::Items::sgptDataTable->nNumUniqueItems; nUniqueIdx++) {
         D2UniqueItemsTxt* pRecord = &D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems[nUniqueIdx];
         // codegen-chosen: one nested test per condition, as the original compiles the scan
         if ((uint16_t)pRecord->version < 100) {
@@ -530,7 +530,7 @@ BOOL __stdcall RollUniqueItem(::SGAMEDATA * pGame, ::UNIT * pUnit, D2ItemGenCont
     int nCandidates = 0;
     int nTotalRarity = 0;
     int nSelected = -1;
-    for (int nUniqueIdx = 0; nUniqueIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize; nUniqueIdx++, pUniqueItemsTxt++) {
+    for (int nUniqueIdx = 0; nUniqueIdx < D2Common::ITEMS::Items::sgptDataTable->nNumUniqueItems; nUniqueIdx++, pUniqueItemsTxt++) {
       if ((uint16_t)pUniqueItemsTxt->version >= 100 && wItemVersion < 100) {
         continue;
       }

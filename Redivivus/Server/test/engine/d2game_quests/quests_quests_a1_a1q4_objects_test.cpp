@@ -17,10 +17,10 @@ using namespace d2game_quests_a1;
 namespace {
 
 namespace A1Q4 = D2Game::Quests::QUESTS::A1Q4;
-constexpr int kStoneAlpha = 17;  // objects.txt 17..21: StoneAlpha..StoneLambda, OperateFn 9, InitFn 6
-constexpr int kGibbet = 26;      // objects.txt 26: OperateFn 10, InitFn 7
-constexpr int kInifuss = 30;     // objects.txt 30: OperateFn 12, InitFn 9
-constexpr int kDummySS = 61;     // objects.txt 61: InitFn 13 (the rescue marker)
+constexpr int kStoneAlpha = 17;  // objects.txt 17..21: StoneAlpha..StoneLambda, bOperateFunction 9, bInitFunction 6
+constexpr int kGibbet = 26;      // objects.txt 26: bOperateFunction 10, bInitFunction 7
+constexpr int kInifuss = 30;     // objects.txt 30: bOperateFunction 12, bInitFunction 9
+constexpr int kDummySS = 61;     // objects.txt 61: bInitFunction 13 (the rescue marker)
 constexpr int kCainPortal = 189; // objects.txt 189 (0xbd): the portal Cain leaves Tristram by
 constexpr int kWirt = 268;       // objects.txt 268: wirt's body
 constexpr int kMalusObject = 108;

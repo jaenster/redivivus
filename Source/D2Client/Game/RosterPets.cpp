@@ -248,7 +248,7 @@ int __fastcall GetPetOwnershipRelation(int32_t nRosterGUID) {
 
     if (pPet) {
       int nPetType = pPet->nSkillID;
-      D2PetTypeTxt* pPetTypeTxt = nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nPetType : nullptr;
+      D2PetTypeTxt* pPetTypeTxt = nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nPetType : nullptr;
       if (!pPetTypeTxt) {
         return 3;
       }

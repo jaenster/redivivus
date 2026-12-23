@@ -178,7 +178,7 @@ static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint
       exit(-1);
     }
 
-    ROOM* pRoom = pPathTypeArg->pRoom;
+    ROOM* pRoom = pPathTypeArg->hRoomStart;
     const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
     const int nCollisionMask = pPathTypeArg->nCollisionMask;
     const int nX0 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[0]].x);
@@ -394,7 +394,7 @@ static BOOL sCheckTargetReachable(D2PathPointStrc * pTargetPos, D2DynamicPathStr
       exit(-1);
     }
 
-    if (pDynamicPath->ePathType == PATHTYPE_MISSILE) {
+    if (pDynamicPath->eType == PATHTYPE_MISSILE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x145);
       exit(-1);
     }
@@ -732,7 +732,7 @@ int __fastcall BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedSt
       -1, 1,
     };
 
-    int nMaxPathPoints = pPathStrc->nDistMax >> 1;
+    int nMaxPathPoints = pPathStrc->bDistMax >> 1;
     int nPointIndex = 0;
     D2PathPointStrc tPoint;
     tPoint.nX = pPathStrc->Coords.tSubtile.nPosX;

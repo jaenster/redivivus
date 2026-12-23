@@ -164,7 +164,7 @@ TEST_CASE("units: archers shoot their monstats.txt missile at a target out of me
 
 TEST_CASE("units: every monster's AI against a hostile target keeps both units sound") {
     UNITS_TEST_REQUIRE_WORLD();
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     int nDuels = 0;
     for (int nClass = 0; nClass < nRows; nClass++) {
         if (NeedsQuestsOrPlayer(nClass)) {

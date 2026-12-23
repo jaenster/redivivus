@@ -186,7 +186,7 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x1B24 */ uint32_t fUniqueSpawn[128];
     /* 0x1D24 */ struct D2GameNpcControlStrc * pNpcControl;
     /* 0x1D28 */ struct D2ArenaControlStrc * pArenaCtrl;
-    /* 0x1D2C */ struct D2UnitPartyControl * pPartyControl;
+    /* 0x1D2C */ struct D2UnitPartyControl * hParty;
     /* 0x1D30 */ uint8_t nBossFlagList[64];
     /* 0x1D70 */ uint32_t nPathCount[17];
     /* 0x1DB4 */ int nPathCountCount;

@@ -75,7 +75,7 @@ struct OldSave {
         strncpy(szName, sName.c_str(), 15);
         a.insert(a.end(), szName, szName + 16);
         U32(a, nFlags);
-        U16(a, (uint16_t)D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount);
+        U16(a, (uint16_t)D2Common::ITEMS::Items::sgptDataTable->nNumSkills);
         U16(a, 0x10);
         U16(a, nSkillList);
         U16(a, nClass);

@@ -41,7 +41,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActStrc {
     /* 0x18 */ D2DrlgTileDataStrc sTileCache; // Cached tile data, initialized via InitCache
     /* 0x48 */ struct D2DrlgStrc * pDrlg; // DRLG act misc controller
     /* 0x4C */ void (__fastcall *pCallback)(struct ROOM *); // Room allocation callback function
-    /* 0x50 */ int bClientSide; // BOOL - TRUE if client-side act
+    /* 0x50 */ int fClient; // BOOL - TRUE if client-side act
     /* 0x54 */ int bRoomDirty; // BOOL - Set to 1 when a room is allocated (AllocRoom)
     /* 0x58 */ int bDrlgDeleteIsSet; // BOOL - Set when DRLG delete is pending
     /* 0x5C */ struct D2PoolManagerStrc * pMemory; // Server memory pool manager

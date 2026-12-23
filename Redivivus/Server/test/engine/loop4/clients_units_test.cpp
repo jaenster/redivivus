@@ -177,7 +177,7 @@ TEST_CASE("loop4 clients: ClientJoinGame2 rebuilds the client's player as the gi
     CHECK(tPlayer.pUnit->nClassId == 6u);
     CHECK(tPlayer.pClient->nClass == 6);
     CHECK((tPlayer.pClient->fClientFlags & 1) == 0);
-    CHECK(tPlayer.pClient->pRoom == pRoom);
+    CHECK(tPlayer.pClient->hRoom == pRoom);
     CHECK(X(tPlayer.pUnit) == nX);
     CHECK(Y(tPlayer.pUnit) == nY);
     tPlayer.Drain();

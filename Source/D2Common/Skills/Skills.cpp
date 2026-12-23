@@ -166,7 +166,7 @@ int32_t __stdcall D2GetSkillCalc(UNIT * pUnit, int32_t calc, eD2Skills eSkill, i
 
 // Calculates a skill parameter value using Param[6] and Param[7] from SkillsTxt. Formula: (level - 1) * Param[7] + Param[6]. Returns 0 if skill ID or level is invalid.
 int32_t __fastcall CalcSkillParam(eD2Skills eSkill, int32_t nSkillLevel) {
-    const D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    const D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -213,7 +213,7 @@ static inline D2StatListExStrc * __stdcall sGetOrAllocStateStatList(int32_t bAll
 // Returns the passivestate field from D2SkillsTxt for the given skill ID. Returns 0 if invalid or no passive state.
 // 1.14d mac: 00184ecc
 int __stdcall GetPassiveState(int nSkillId) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -555,7 +555,7 @@ BOOL __stdcall SetCharges(D2SkillStrc * pSkill, int32_t nCharges) {
 
 // 1.14d mac: 00186b3c
 void __stdcall SelectSkillLeft(UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x668);
       exit(-1);
@@ -590,7 +590,7 @@ void __stdcall SelectSkillLeft(UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUI
 
 // 1.14d mac: 00186bd2
 void __stdcall SelectSkillRight(UNIT * pUnit, int32_t nSkillId, int32_t nOwnerGUID) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67f);
       exit(-1);
@@ -879,7 +879,7 @@ static int32_t __stdcall sGetLevelBonus(D2SkillStrc * pSkill, UNIT * pUnit) {
 
     D2SkillsTxt* pSkillsTxt = pSkill->pRecord;
     int32_t nSkillId = pSkillsTxt->skill;
-    if (nSkillId < 0 || nSkillId >= ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if (nSkillId < 0 || nSkillId >= ITEMS::Items::sgptDataTable->nNumSkills) {
       return 0;
     }
 
@@ -1152,7 +1152,7 @@ static int32_t sUnitGetSkillBySkillId(UNIT * pUnit, D2SkillsTxt * pSkillsTxt) {
 
 // 1.14d mac: 00188074
 int32_t __stdcall GetReqLevel(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0x7fffffff;
     }
@@ -1162,7 +1162,7 @@ int32_t __stdcall GetReqLevel(eD2Skills eSkill) {
 
 // 1.14d mac: 001880b7
 int32_t __stdcall GetRequiredLevel(UNIT * pUnit, eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0x7fffffff;
     }
@@ -1255,7 +1255,7 @@ BOOL __stdcall SkillCalcIfWeCanSkillThisSkill(UNIT * pUnit, eD2Skills eSkill) {
 
 // 1.14d mac: 00188363
 uint32_t __stdcall CheckRequiredAttributes(UNIT * pUnit, eD2Skills eSkill) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -1342,7 +1342,7 @@ int32_t __stdcall GetTotalSkillLevel(UNIT * pUnit, eD2Skills eSkill) {
 // Heart of skill scaling system.
 // 1.14d mac: 001884d9
 int32_t __stdcall CalcManaCost(eD2Skills eSkillId, int32_t nSkillLevel) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -1437,7 +1437,7 @@ static int32_t sApplyElementalMasteryBonus(eD2ElementalDamageTypeDWORD eElementT
 // 1.14d mac: 00185a77
 int32_t __stdcall MinDamage(UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, BOOL bApplyMastery) {
     int32_t nElemMasteryBonus;
-    D2SkillsTxt* pSkillTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    D2SkillsTxt* pSkillTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -1470,7 +1470,7 @@ int32_t __stdcall MinDamage(UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel,
 // 1.14d mac: 00185c08
 int32_t __stdcall MaxDamage(UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t bApplyElemBonus) {
     int32_t nElemMasteryBonus;
-    D2SkillsTxt* pSkillTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    D2SkillsTxt* pSkillTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -1533,7 +1533,7 @@ int32_t __stdcall GetElementalLength(UNIT * pUnit, int32_t eSkillId, int32_t nSk
 // 1.14d mac: 00188be7
 int32_t __stdcall GetCharClassFromSkillId(int32_t eSkillId) {
     const D2SkillsTxt* pSkill;
-    if (eSkillId < 0 || eSkillId >= ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if (eSkillId < 0 || eSkillId >= ITEMS::Items::sgptDataTable->nNumSkills) {
       pSkill = 0;
     } else {
       pSkill = ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId;
@@ -1551,7 +1551,7 @@ uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pOut
       exit(-1);
     }
 
-    D2SkillsTxt* pSkillsTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &ITEMS::Items::sgptDataTable->pTxtSkills[eSkillId] : nullptr;
+    D2SkillsTxt* pSkillsTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? &ITEMS::Items::sgptDataTable->pTxtSkills[eSkillId] : nullptr;
     int nCharClass;
     if (pSkillsTxt && pSkillsTxt->charclass >= 0) {
       nCharClass = pSkillsTxt->charclass;
@@ -1619,7 +1619,7 @@ int __stdcall CheckAnimModeForMonster(int32_t eAnimMode, int32_t nMonId) {
 
     uint32_t uAnimFlag = gdwAnimModeValidFlagsTable[eAnimMode];
     while (true) {
-      if (nMonId >= 0 && nMonId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      if (nMonId >= 0 && nMonId < ITEMS::Items::sgptDataTable->nMonsterStats) {
         int nMonStats2Id = ITEMS::Items::sgptDataTable->pTxtMonStats[nMonId].MonStatsEx;
         D2MonStats2Txt* pMonStats2 = nMonStats2Id >= 0 && nMonStats2Id < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id : nullptr;
         if (pMonStats2 ? pMonStats2->mDT[(int)uAnimFlag >> 3] & Fog::BitBuffer::gadwBitMasks[uAnimFlag & 7] : 0) {
@@ -1806,7 +1806,7 @@ uint32_t __stdcall D2CheckIfCorpseIsConsumable(UNIT * pUnit, int32_t bCheckDead)
       return 0;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? &ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId] : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? &ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId] : nullptr;
     return pMonStatsTxt->Velocity != 0;
 }
 
@@ -2044,7 +2044,7 @@ uint32_t __stdcall HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, UNIT * pUnit, in
 int32_t __stdcall CalcManaCostShifted(int32_t eSkillId, int32_t nSkillLevel) {
     D2SkillsTxt* pSkillsTxt;
     int32_t nLine;
-    pSkillsTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    pSkillsTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100c);
       exit(-1);
@@ -2089,7 +2089,7 @@ int32_t __stdcall CalcDiminishingReturns(int32_t nLevel, int32_t nMinVal, int32_
 
 // 1.14d mac: 001858c8
 int32_t __stdcall GetParam01WithDiminishing(int32_t nLevel, int32_t nSkillId) {
-    const D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    const D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -2103,7 +2103,7 @@ int32_t __stdcall GetParam01WithDiminishing(int32_t nLevel, int32_t nSkillId) {
 
 // 1.14d mac: 00185943
 int32_t __stdcall GetParam23WithDiminishing(int32_t nLevel, int32_t nSkillId) {
-    const D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    const D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -2117,7 +2117,7 @@ int32_t __stdcall GetParam23WithDiminishing(int32_t nLevel, int32_t nSkillId) {
 
 // 1.14d mac: 001859be
 int32_t __stdcall GetParam45WithDiminishing(int32_t nLevel, int32_t nSkillId) {
-    const D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    const D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -2273,7 +2273,7 @@ int __stdcall GetArrowModifierSkill(UNIT * pUnit, int * pnStatLevel) {
 
 // 1.14d mac: 0018991d
 uint32_t __stdcall CheckSkillFlagBit1(int32_t nSkillId) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -2364,7 +2364,7 @@ int32_t __stdcall GetConcentrationDamageBonus(UNIT * pUnit, int32_t nSkillId) {
     }
 
     int32_t nDamagePct = Stats::StatsEx::GetBaseStatValue(pConcentrationStatList, UNITSTAT_damagepercent, 0);
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     return (!pSkillsTxt ? 0 : pSkillsTxt->Param[0]) * nDamagePct / 8;
 }
 
@@ -2442,7 +2442,7 @@ void __stdcall CalcKickDamage(UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage
 // Evaluates one skill-description calc code (byCalcType selects which, 0..0x48) for skill eSkill at level/param nSkillLevel, optionally for unit pUnit; returns the computed value. Dispatches a large switch over the calc selector to skill range, mana cost (and shifted variants), to-hit, min/max/synergy damage (>>8 for display scaling), per-element min/max damage and length from the skill's descmissile entries, missile range, unit level/skill-level, aura/passive radii, and the raw skills.txt calc-column fields (auralencalc, calc[0..3], aurarangecalc, aurastatcalc[0..5], passivecalc[0..4], petmax, skpoints). For the raw-field cases it then runs the value through SKILLS_CompileSkillFormula against the skills calc-code blob. Bounds-checks eSkill; returns 0 on invalid skill/missile or out-of-range selector.
 // 1.14d mac: 00184f13
 uint32_t __stdcall EvalDescCalcValue(UNIT * pUnit, uint8_t byCalcType, eD2Skills eSkill, int nSkillLevel) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -2810,7 +2810,7 @@ void __stdcall UpdatePassiveSkillStats(UNIT * pUnit, eD2Skills eSkill) {
     }
 
     short nPassiveState = pSkillsTxt->passivestate;
-    if (nPassiveState <= 0 || nPassiveState >= ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if (nPassiveState <= 0 || nPassiveState >= ITEMS::Items::sgptDataTable->nStates) {
       return;
     }
 
@@ -2855,7 +2855,7 @@ void __stdcall UpdateAllPassiveSkills(UNIT * pUnit) {
     for (int i = 0; i < nCount; i++) {
       short nSkillId = i < 0 || i >= ITEMS::Items::sgptDataTable->nPassiveSkillsCount ? -1 : ITEMS::Items::sgptDataTable->pPassiveSkillsPerClassStrc[i].nSkillId;
       eD2Skills eSkill = (eD2Skills)nSkillId;
-      D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+      D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
       if (pSkillsTxt) {
         short nPassiveState = pSkillsTxt->passivestate;
         if (nPassiveState > 0 && GetSkillByEnum(pUnit, eSkill) && DATATBLS::ItemStats::StatsGetState(pUnit, nPassiveState)) {
@@ -2944,7 +2944,7 @@ D2SkillStrc * __stdcall AllocSkill(UNIT * pUnit, eD2Skills eSkill) {
       return nullptr;
     }
 
-    D2SkillsTxt* pSkillListStrc = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillListStrc = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillListStrc) {
       return nullptr;
     }
@@ -3048,7 +3048,7 @@ void __stdcall AddOrRemoveItemSkill(UNIT * pUnit, int32_t nOwnerGUID, eD2Skills 
       return;
     }
 
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return;
     }
@@ -3451,7 +3451,7 @@ void __stdcall AdjustSkillLevelBonus(UNIT * pUnit, eD2Skills eSkill, int32_t nDe
 // Calculates the minimum damage for a skill at a given level. For kick skills (skills.txt Kick flag, D2SkillsTxt byte +5 mask 0x2), derives base from STR+DEX-20 (player) or level×3 (non-player), floored at 1, returned as /4 shifted left 8. For other skills, optionally sources weapon min-damage (SrcDam scaled by percentage) using two-handed detection; adds MinDam txt value plus level-breakpoint bonus (MinLevDam). If DmgSymPerCalc is set, adds a skill-calc percentage bonus. Returns the result shifted left by HitShift bits.
 // 1.14d mac: 001885c4
 int32_t __stdcall CalcMinDamage(UNIT * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage) {
-    D2SkillsTxt* pSkillTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillTxt) {
       return 1;
     }
@@ -3502,7 +3502,7 @@ int32_t __stdcall CalcMinDamage(UNIT * pUnit, int32_t nSkillId, int32_t nSkillLe
 // Calculates the maximum damage for a skill at a given level. For kick skills (skills.txt Kick flag, D2SkillsTxt byte +5 mask 0x2), delegates to sCalcBaseDamageFromStats: STR+DEX-20 (player) or level×3, floored at 1, /3 shifted left 8. Otherwise, optionally scales weapon max damage by SrcDam (handling two-handed weapons), adds MaxLev breakpoint bonus and MaxDam base, optionally applies DmgSymPerCalc formula percent modifier, and finally left-shifts by HitShift. bUseWeaponDamage controls whether weapon damage contributes.
 // 1.14d mac: 0018887b
 int32_t __stdcall CalcMaxDamage(UNIT * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage) {
-    D2SkillsTxt* pSkillTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillTxt) {
       return 2;
     }
@@ -3542,7 +3542,7 @@ int32_t __stdcall CalcMaxDamage(UNIT * pUnit, int32_t nSkillId, int32_t nSkillLe
 // Evaluates a passive skill's elemental calc value for a specific element type (0=min fire/0x156, 1=min cold/0x157, 2=min lightning/0x158). Searches the skill's passivestat array for the matching stat ID, then calls D2GetSkillCalc on the corresponding passivecalc slot. Returns 0 if the skill/level is invalid or the element type is not found in passivestat.
 // 1.14d mac: 00185f71
 uint32_t __stdcall GetPassiveElementCalc(UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nElementType) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -3613,7 +3613,7 @@ void __stdcall FillSkillsList(UNIT * pUnit) {
     for (nUnitClassId = 0; nUnitClassId < 10; nUnitClassId++) {
       short int nClassSkillId;
       nClassSkillId = *pClassSkillEntry;
-      if (nClassSkillId >= 0 && (int)nClassSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      if (nClassSkillId >= 0 && (int)nClassSkillId < ITEMS::Items::sgptDataTable->nNumSkills) {
         AllocSkill(pUnit, (int)nClassSkillId);
       }
 

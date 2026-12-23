@@ -41,7 +41,7 @@ UNIT * GiveSoulstone(::SGAMEDATA * pGame, UNIT * pPlayer) {
 int ForgeClass() {
     for (int i = 0; i < 600; i++) {
         D2ObjectsTxt * p = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(i);
-        if (p && p->OperateFn == 49 && p->InitFn == 48) {
+        if (p && p->bOperateFunction == 49 && p->bInitFunction == 48) {
             return i;
         }
     }
@@ -92,8 +92,8 @@ TEST_CASE("quests: A4Q3 InitData wires the Hell's Forge slot") {
     CHECK(tQuest.nStateFlag == 0);
     CHECK(tQuest.nQuestIdReal == QUEST_HellsForge);
     CHECK(tQuest.nInitNo == 4);
-    CHECK(tQuest.fpStatusFilter == nullptr);
-    CHECK(tQuest.fpActiveFilter == A4Q3::ActiveFilter);
+    CHECK(tQuest.pStatusFilter == nullptr);
+    CHECK(tQuest.pActiveFilter == A4Q3::ActiveFilter);
     CHECK(tQuest.pSequence == A4Q3::SequenceFilter);
     // Printed QUEST_AbleGoToAct4 (23) is consumed as the internal slot 23, Terror's End.
     CHECK((int)tQuest.nSequenceQuestId == (int)QUESTINT_TerrorsEnd);

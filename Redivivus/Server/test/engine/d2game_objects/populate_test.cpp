@@ -1,7 +1,7 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
 // Room population (D2Game Objects CallPopulateFunc, PopulateRoomObjects and the PopulateFunc*
-// spawners, ObjectsRgn's per-level placement records): every objects.txt row with a PopulateFn run
+// spawners, ObjectsRgn's per-level placement records): every objects.txt row with a bPopulateFunction run
 // into wilderness rooms of Act I, the spawned objects checked to lie in the room asked for, and the
 // level records checked against their capacities. The object-control seed, the room seeds and the
 // level records are put back afterwards, so later cases see the shared game unchanged.
@@ -94,7 +94,7 @@ TEST_CASE("d2game objects: every PopulateFn row spawns only objects inside the r
         const eD2LevelId eLevel = Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         CAPTURE(eLevel);
         for (int nClass = 0; nClass < nRows; nClass++) {
-            if (ObjTxt(nClass)->PopulateFn == 0 || ObjTxt(nClass)->PopulateFn >= 10) {
+            if (ObjTxt(nClass)->bPopulateFunction == 0 || ObjTxt(nClass)->bPopulateFunction >= 10) {
                 continue;
             }
             CAPTURE(nClass);
@@ -128,7 +128,7 @@ TEST_CASE("d2game objects: a populated well records its position as a level excl
     REQUIRE_FALSE(tRooms.empty());
     const int nWell = FirstWithOperateFn(22);
     REQUIRE(nWell >= 0);
-    REQUIRE(ObjTxt(nWell)->PopulateFn == 8);
+    REQUIRE(ObjTxt(nWell)->bPopulateFunction == 8);
     int nPlaced = 0;
     for (ROOM * pRoom : tRooms) {
         const eD2LevelId eLevel = Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);

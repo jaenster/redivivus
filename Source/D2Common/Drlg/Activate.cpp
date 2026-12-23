@@ -140,7 +140,7 @@ static inline void DrlgRoomExResetActivationCountdown(D2DrlgStrc * pDrlg) {
 // Initializes a RoomEx's runtime data: sets up near rooms and vis tiles if not already done, initializes grid cells, sets up tile data for DRLG type, rolls the room seed, and increments the actmisc activation counters.
 // 1.14d mac: 0014bd95
 static void sDrlgRoomExInitRoomExData(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx) {
-    D2DrlgStrc* pDrlg = pRoomEx->ptDrlgLevel->pDrlg;
+    D2DrlgStrc* pDrlg = pRoomEx->ptDrlgLevel->ptDrlg;
     if (!pRoomEx->nDrlgRoomsExNearCount) {
       Drlg::DrlgRoom::InitNearRoomsAndVisTiles(pMemory, pRoomEx);
     }
@@ -169,7 +169,7 @@ static D2RoomExStrc * sDrlgRoomExMoveToActivationList(D2RoomExStrc * pRoomEx, ui
       D2RoomExStrc* pSentinel;
       DrlgRoomExUnlinkFromStatusListInline(pRoomEx);
       if (nNewStatus < 4) {
-        pSentinel = pRoomEx->ptDrlgLevel->pDrlg->aSubA0 + nNewStatus;
+        pSentinel = pRoomEx->ptDrlgLevel->ptDrlg->aSubA0 + nNewStatus;
         pRoomEx->pStatusNext = pSentinel;
         pRoomEx->pStatusPrev = pSentinel->pStatusPrev;
         pSentinel->pStatusPrev->pStatusNext = pRoomEx;
@@ -207,7 +207,7 @@ void __fastcall ActivationHandler0SetRoomExPriority0(D2RoomExStrc * pRoomEx) {
 void __fastcall DrlgRoomExActivateRoomEx(D2RoomExStrc * pRoomEx) {
     D2DrlgStrc* pDrlg;
     if (!pRoomEx->pRoom && !(pRoomEx->eRoomExFlags & 0x100000U)) {
-      pDrlg = pRoomEx->ptDrlgLevel->pDrlg;
+      pDrlg = pRoomEx->ptDrlgLevel->ptDrlg;
       sDrlgRoomExInitRoomExData(pDrlg->pMemoryPool, pRoomEx);
       DrlgRoomExResetActivationCountdown(pDrlg);
     }
@@ -276,7 +276,7 @@ void __fastcall InitNearRooms(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomE
 
 // Initializes room data for the given room extension at the specified recursion depth. Allocates near rooms and populates tile data via preset/outdoor/maze handlers.
 static void sAddRoomDataActual(D2RoomExStrc * pRoomEx, uint8_t nInitDepth) {
-    InitNearRooms(pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool, pRoomEx, nInitDepth + 1);
+    InitNearRooms(pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool, pRoomEx, nInitDepth + 1);
     DrlgRoomExActivateIfUnreferencedInline(pRoomEx, nInitDepth);
     ++pRoomEx->awRoomsInList[nInitDepth];
 }
@@ -325,7 +325,7 @@ void __fastcall ClearRoomExIfFlag0x01(D2RoomExStrc * pRoomEx) {
       return;
     }
 
-    BOOL bHasFlag0x1 = Drlg::CheckFlag0x1(pRoomEx->ptDrlgLevel->pDrlg);
+    BOOL bHasFlag0x1 = Drlg::CheckFlag0x1(pRoomEx->ptDrlgLevel->ptDrlg);
     if (!bHasFlag0x1) {
       return;
     }
@@ -424,7 +424,7 @@ ROOM * __fastcall InitRoomEx(D2RoomExStrc * pRoomEx) {
     }
     if (!(pRoomEx->eRoomExFlags & 0x100000U)) {
       D2DrlgStrc* pDrlg;
-      pDrlg = pRoomEx->ptDrlgLevel->pDrlg;
+      pDrlg = pRoomEx->ptDrlgLevel->ptDrlg;
       if (!pRoomEx->nDrlgRoomsExNearCount) {
         Drlg::DrlgRoom::InitNearRoomsAndVisTiles(pDrlg->pMemoryPool, pRoomEx);
       }
@@ -595,7 +595,7 @@ BOOL __fastcall DrlgRoomExTestCanUntile(D2RoomExStrc * pRoomEx) {
       return 1;
     }
 
-    for (pRoomExIter = pRoomEx->ptDrlgLevel->pRoomExFirst; pRoomExIter; pRoomExIter = pRoomExIter->pRoomExNext) {
+    for (pRoomExIter = pRoomEx->ptDrlgLevel->ptRoomFirst; pRoomExIter; pRoomExIter = pRoomExIter->pRoomExNext) {
       if (pRoomExIter->fRoomStatus <= 1) {
         return 0;
       }

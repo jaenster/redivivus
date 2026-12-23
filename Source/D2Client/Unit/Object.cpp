@@ -862,7 +862,7 @@ void __fastcall SpawnChokingGasGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesT
 }
 
 void __fastcall UpdateShrineOverlay(::UNIT * pUnit, D2ShrinesTxt * pShrinesTxt) {
-    uint32_t nShrineCode = (uint32_t)pShrinesTxt->nCode;
+    uint32_t nShrineCode = (uint32_t)pShrinesTxt->bCode;
     if ((int)nShrineCode >= nShrineDispatchTableSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x337);
       exit(-1);
@@ -893,12 +893,12 @@ static void __stdcall sPlayShrineSound(::UNIT * pUnit, ::UNIT * pSourceUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34d);
       exit(-1);
     } else {
-      if (!((int)(uint32_t)pShrinesTxt->nCode < nShrineDispatchTableSize)) {
+      if (!((int)(uint32_t)pShrinesTxt->bCode < nShrineDispatchTableSize)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34e);
         exit(-1);
       }
 
-      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrinesTxt->nCode];
+      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrinesTxt->bCode];
       if (t2_r0->nSoundId == SOUND_NONE) {
         return;
       }
@@ -908,7 +908,7 @@ static void __stdcall sPlayShrineSound(::UNIT * pUnit, ::UNIT * pSourceUnit) {
     }
 }
 
-// Server-side shrine/well activation dispatch: looks up D2ShrinesTxt.nCode or D2ObjectsTxt.ShrineFunction, finds the activating player, calls fpServerActivate callback, then plays activation sound
+// Server-side shrine/well activation dispatch: looks up D2ShrinesTxt.bCode or D2ObjectsTxt.ShrineFunction, finds the activating player, calls fpServerActivate callback, then plays activation sound
 static void __stdcall sDispatchShrineServerActivate(int * pMessage, ::UNIT * pUnit) {
     D2ObjectsTxt* pObjectsTxt;
     int byShrineCode;
@@ -916,7 +916,7 @@ static void __stdcall sDispatchShrineServerActivate(int * pMessage, ::UNIT * pUn
     BOOL bIsShrine = D2Common::Units::IsShrine(pUnit);
     if (bIsShrine) {
       pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
-      byShrineCode = pShrinesTxt->nCode;
+      byShrineCode = pShrinesTxt->bCode;
     } else {
       int32_t dwUnitClassId = !pUnit ? -1 : UnitGetClass(pUnit);
       pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(dwUnitClassId);
@@ -942,12 +942,12 @@ static void sDispatchShrineClientFunc(::UNIT * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37a);
       exit(-1);
     } else {
-      if (!((int)(uint32_t)pShrinesTxt->nCode < nShrineDispatchTableSize)) {
+      if (!((int)(uint32_t)pShrinesTxt->bCode < nShrineDispatchTableSize)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37b);
         exit(-1);
       }
 
-      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrinesTxt->nCode];
+      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrinesTxt->bCode];
       if (!t2_r0->fpClientOverlayUpdate) {
         return;
       }
@@ -987,7 +987,7 @@ void __fastcall ObjectMessage(int32_t eMessageType, ::UNIT * pUnit, D2ServerMess
     return;
 }
 
-// ClientFn 0x2 handler, slot 2 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Enters mode OP once every 64 calls (counter in dwTickCount, random start 0..63 on first call, flag at +0xc8); on mode ON re-seeds the counter and returns to NU.
+// bClientProcessFunction 0x2 handler, slot 2 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Enters mode OP once every 64 calls (counter in dwTickCount, random start 0..63 on first call, flag at +0xc8); on mode ON re-seeds the counter and returns to NU.
 // Provenance: 1.14d asm 004bd730.
 // 1.14d mac: 0011ff9a
 bool __fastcall ClientFuncPeriodicOperate(::UNIT * pUnit) {
@@ -1013,7 +1013,7 @@ bool __fastcall ClientFuncPeriodicOperate(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0x3 handler, slot 3 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). ClientFuncPeriodicOperate followed by UpdateUnitSfxOnModeChange.
+// bClientProcessFunction 0x3 handler, slot 3 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). ClientFuncPeriodicOperate followed by UpdateUnitSfxOnModeChange.
 // Provenance: 1.14d asm 004bd7c0.
 // 1.14d mac: 00120042
 bool __fastcall ClientFuncPeriodicOperateWithSound(::UNIT * pUnit) {
@@ -1040,7 +1040,7 @@ bool __fastcall ClientFuncPeriodicOperateWithSound(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0x4 handler, slot 4 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 7..12 s (RollRange) plays mode S1 from Start[5]; back to NU once the frame reaches FrameCnt[3]-0x100; then UpdateUnitSfxOnModeChange. Returns FALSE.
+// bClientProcessFunction 0x4 handler, slot 4 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 7..12 s (RollRange) plays mode S1 from Start[5]; back to NU once the frame reaches FrameCnt[3]-0x100; then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd860.
 // 1.14d mac: 001200f2
 bool __fastcall ClientFuncTimedSpecial1Every7To12s(::UNIT * pUnit) {
@@ -1067,7 +1067,7 @@ bool __fastcall ClientFuncTimedSpecial1Every7To12s(::UNIT * pUnit) {
     return false;
 }
 
-// ClientFn 0x5 handler, slot 5 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 23..33 s plays S1 or S2 (seed parity); back to NU at the end of that mode's frames; then UpdateUnitSfxOnModeChange. Returns FALSE.
+// bClientProcessFunction 0x5 handler, slot 5 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 23..33 s plays S1 or S2 (seed parity); back to NU at the end of that mode's frames; then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd900.
 // 1.14d mac: 001201ca
 bool __fastcall ClientFuncTimedSpecial1Or2Every23To33s(::UNIT * pUnit) {
@@ -1107,7 +1107,7 @@ bool __fastcall ClientFuncTimedSpecial1Or2Every23To33s(::UNIT * pUnit) {
     return false;
 }
 
-// ClientFn 0x6 handler, slot 6 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 20..30 s plays mode S1; back to NU when the frame equals the end of the current mode (>= S1); then UpdateUnitSfxOnModeChange. Returns FALSE.
+// bClientProcessFunction 0x6 handler, slot 6 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 20..30 s plays mode S1; back to NU when the frame equals the end of the current mode (>= S1); then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd9c0.
 // 1.14d mac: 001202d7
 bool __fastcall ClientFuncTimedSpecial1Every20To30s(::UNIT * pUnit) {
@@ -1134,7 +1134,7 @@ bool __fastcall ClientFuncTimedSpecial1Every20To30s(::UNIT * pUnit) {
     return false;
 }
 
-// ClientFn 0x7 handler, slot 7 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). From NU: enters OP for 10 s; from OP/ON: back to NU after 4.5..7.5 s (RollRange).
+// bClientProcessFunction 0x7 handler, slot 7 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). From NU: enters OP for 10 s; from OP/ON: back to NU after 4.5..7.5 s (RollRange).
 // Provenance: 1.14d asm 004bda60.
 // 1.14d mac: 001203b2
 bool __fastcall ClientFuncOperateCycle10s(::UNIT * pUnit) {
@@ -1158,14 +1158,14 @@ bool __fastcall ClientFuncOperateCycle10s(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0xb handler, slot 11 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Does nothing; returns TRUE.
+// bClientProcessFunction 0xb handler, slot 11 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Does nothing; returns TRUE.
 // Provenance: 1.14d asm 004bdaf0.
 // 1.14d mac: 001205b1
 bool __fastcall ClientFuncUnknown1(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0xa handler, slot 10 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). From NU: enters OP for 3 s; from OP/ON: back to NU after 2.5..7.5 s (RollRange).
+// bClientProcessFunction 0xa handler, slot 10 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). From NU: enters OP for 3 s; from OP/ON: back to NU after 2.5..7.5 s (RollRange).
 // Provenance: 1.14d asm 004bdb00.
 // 1.14d mac: 001204fc
 bool __fastcall ClientFuncOperateCycle3s(::UNIT * pUnit) {
@@ -1189,14 +1189,14 @@ bool __fastcall ClientFuncOperateCycle3s(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0x1 handler, slot 1 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Does nothing; returns TRUE.
+// bClientProcessFunction 0x1 handler, slot 1 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Does nothing; returns TRUE.
 // Provenance: 1.14d asm 004bdb90.
 // 1.14d mac: 0011ff90
 bool __fastcall ClientFuncUnknown2(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0x9 handler, slot 9 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Once a second, removes the object from the client hash table when the player is more than 25 (GetCollisionDistance) away; returns FALSE when removed.
+// bClientProcessFunction 0x9 handler, slot 9 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Once a second, removes the object from the client hash table when the player is more than 25 (GetCollisionDistance) away; returns FALSE when removed.
 // Provenance: 1.14d asm 004bdba0.
 // 1.14d mac: 00120489
 bool __fastcall ClientFuncRemoveWhenPlayerFar(::UNIT * pUnit) {
@@ -1220,7 +1220,7 @@ bool __fastcall ClientFuncRemoveWhenPlayerFar(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0xc handler, slot 12 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). If the unit is not in mode NU, calls PlayActBossCinematic.
+// bClientProcessFunction 0xc handler, slot 12 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). If the unit is not in mode NU, calls PlayActBossCinematic.
 // Provenance: 1.14d asm 004bdbf0.
 // 1.14d mac: 001205bb
 bool __fastcall ClientFuncPlayActBossCinematic(::UNIT * pUnit) {
@@ -1231,7 +1231,7 @@ bool __fastcall ClientFuncPlayActBossCinematic(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0xd handler, slot 13 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Rite of Passage (quest record 0x27): once the quest is started and flag 4 is clear, with the player within 25, stops the player's path and sends ExecuteSkillAction(0x13, player, 2, guid), then sets mode ON.
+// bClientProcessFunction 0xd handler, slot 13 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Rite of Passage (quest record 0x27): once the quest is started and flag 4 is clear, with the player within 25, stops the player's path and sends ExecuteSkillAction(0x13, player, 2, guid), then sets mode ON.
 // Provenance: 1.14d asm 004bdc10.
 // 1.14d mac: 001205dd
 bool __fastcall ClientFuncRiteOfPassageAncients(::UNIT * pUnit) {
@@ -1256,7 +1256,7 @@ bool __fastcall ClientFuncRiteOfPassageAncients(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0x8 handler, slot 8 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). If the unit is not in mode NU, calls PlayLevelUpCinematic.
+// bClientProcessFunction 0x8 handler, slot 8 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). If the unit is not in mode NU, calls PlayLevelUpCinematic.
 // Provenance: 1.14d asm 004bdca0.
 // 1.14d mac: 00120467
 bool __fastcall ClientFuncPlayLevelUpCinematic(::UNIT * pUnit) {
@@ -1267,7 +1267,7 @@ bool __fastcall ClientFuncPlayLevelUpCinematic(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0xe handler, slot 14 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 500 ms calls CheckAutoLight.
+// bClientProcessFunction 0xe handler, slot 14 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 500 ms calls CheckAutoLight.
 // Provenance: 1.14d asm 004bdcc0.
 // 1.14d mac: 001206c3
 bool __fastcall ClientFuncAutoLightPulse(::UNIT * pUnit) {
@@ -1281,7 +1281,7 @@ bool __fastcall ClientFuncAutoLightPulse(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0xf handler, slot 15 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 500 ms adds overlay 0x48 to the object while it is in mode NU, removes it otherwise.
+// bClientProcessFunction 0xf handler, slot 15 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 500 ms adds overlay 0x48 to the object while it is in mode NU, removes it otherwise.
 // Provenance: 1.14d asm 004bdcf0.
 // 1.14d mac: 00120705
 bool __fastcall ClientFuncNeutralModeOverlay(::UNIT * pUnit) {
@@ -1320,7 +1320,7 @@ bool __fastcall ClientFuncZooKeeper(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0x10 handler, slot 16 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). In mode OP at frame Start[1]<<8, switches to mode ON at frame 0 (LoadUnitModeCof, InitAnimMode).
+// bClientProcessFunction 0x10 handler, slot 16 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). In mode OP at frame Start[1]<<8, switches to mode ON at frame 0 (LoadUnitModeCof, InitAnimMode).
 // Provenance: 1.14d asm 004bde00.
 // 1.14d mac: 00120797
 bool __fastcall ClientFuncOperateToOpened(::UNIT * pUnit) {
@@ -1370,11 +1370,11 @@ bool __fastcall ClientFuncZoo(::UNIT * pUnit) {
     return true;
 }
 
-// Runs the object's client-side per-frame behaviour: looks up D2ObjectsTxt.ClientFn (+0x1b4) for the unit's class, halts if >= 0x13 (line 0x546), and for a non-zero value tail-calls gpObjectClientFunctionDispatchTable[ClientFn](pUnit), returning its result; ClientFn 0 returns TRUE.
+// Runs the object's client-side per-frame behaviour: looks up D2ObjectsTxt.bClientProcessFunction (+0x1b4) for the unit's class, halts if >= 0x13 (line 0x546), and for a non-zero value tail-calls gpObjectClientFunctionDispatchTable[bClientProcessFunction](pUnit), returning its result; bClientProcessFunction 0 returns TRUE.
 // Provenance: 1.14d asm 004bdf19-004bdf26 (MOV EAX,[EDX*4+0x7277f0]; MOV ECX,ESI; POP ESI; JMP EAX).
 bool __fastcall ExecuteClientFunc(::UNIT * pUnit) {
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(UnitGetClass(pUnit));
-    eD2ObjectClientFn byClientFn = pObjectsTxt->ClientFn;
+    eD2ObjectClientFn byClientFn = pObjectsTxt->bClientProcessFunction;
     if (byClientFn >= sizeof(gpObjectClientFunctionDispatchTable) / sizeof(gpObjectClientFunctionDispatchTable[0])) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x546);
       exit(-1);
@@ -1434,7 +1434,7 @@ void __fastcall SetObjectDataOwnerName(::UNIT * pUnit, char * szOwnerName) {
 
 void __fastcall UpdateAndExecuteClient(::UNIT * pUnit) {
     sUpdateAnimation(pUnit);
-    if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->ClientFn > OBJCLIENTFN_RANDOM_IDLE_ANIM_SFX) {
+    if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->bClientProcessFunction > OBJCLIENTFN_RANDOM_IDLE_ANIM_SFX) {
       bool bExecuted;
       bExecuted = ExecuteClientFunc(pUnit);
       if (!bExecuted) {

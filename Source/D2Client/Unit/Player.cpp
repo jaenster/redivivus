@@ -1072,7 +1072,7 @@ BOOL __stdcall CheckPendingInteraction(int32_t nTargetType, int32_t nTargetGUID)
 
 // codegen-chosen: the monstats line lookup as the original expands it in the shared range check
 static D2_FORCEINLINE D2MonStatsTxt * PLAYER_GetMonStatsLineInline(int nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
     }
     return 0;
@@ -1397,7 +1397,7 @@ static uint32_t sSkillIsPassiveSkill(D2SkillStrc * pSkill) {
     if (pSkill) {
       eD2Skills eSkillId;
       eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\Player.cpp", 0x75a);
-      if ((int)eSkillId < 0 || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      if ((int)eSkillId < 0 || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         pSkillsTxt = 0;
       } else {
         pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId;
@@ -1762,7 +1762,7 @@ static BOOL sClickMapRightSkill(D2UnderMouseStrc * pUnderMouse) {
       bCanAct = CUnit::PlayerCanBeInterrupted(pUnderMouse->pPlayer, pRightSkill);
       if (bCanAct) {
         eSkillId = D2Common::Skills::GetSkillId(pUnderMouse->pSkill, ".\\UNIT\\Player.cpp", 0x9dd);
-        if ((int)eSkillId < 0 || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+        if ((int)eSkillId < 0 || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
           pSkillsTxt = 0;
         } else {
           pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId;
@@ -1794,7 +1794,7 @@ static BOOL sInputHandleRightClickRepeat(D2UnderMouseStrc * pUnderMouse) {
       bCanAct = CUnit::PlayerCanBeInterrupted(pUnderMouse->pPlayer, pRightSkill);
       if (bCanAct) {
         eSkillId = D2Common::Skills::GetSkillId(pUnderMouse->pSkill, ".\\UNIT\\Player.cpp", 0x9fd);
-        if ((int)eSkillId < 0 || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+        if ((int)eSkillId < 0 || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
           pSkillsTxt = 0;
         } else {
           pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId;

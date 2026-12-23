@@ -123,7 +123,7 @@ bool TreeTxtRange(uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
         const void * pBase = (const void *)(D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats);
         if (!pBase) return false;
         *ppBase = pBase;
-        *pnCount = (uint32_t)(D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize);
+        *pnCount = (uint32_t)(D2Common::ITEMS::Items::sgptDataTable->nMonsterStats);
         return true;
     }
     case 1: {
@@ -137,7 +137,7 @@ bool TreeTxtRange(uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
         const void * pBase = (const void *)(D2Common::ITEMS::Items::sgptDataTable->pTxtSkills);
         if (!pBase) return false;
         *ppBase = pBase;
-        *pnCount = (uint32_t)(D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount);
+        *pnCount = (uint32_t)(D2Common::ITEMS::Items::sgptDataTable->nNumSkills);
         return true;
     }
     case 3: {

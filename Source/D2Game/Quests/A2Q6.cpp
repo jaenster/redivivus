@@ -375,7 +375,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pA
     return 0;
 }
 
-// A2Q6 "The Seven Tombs" — fpStatusFilter: computes the journal status code (*nUnknown) shown for this quest. Gated on QUEST_AbleGoToAct2 Completed. If Jerhyn's gate already opened, uses cached code; else derives from TheSevenTombs record: Step0x03 -> 5, Step0x04 -> 6, Step0x05 -> nStateFlagPrev, nStateFlag<3 -> nStateFlagPrev, else 0xc. Read-only on quest state.
+// A2Q6 "The Seven Tombs" — pStatusFilter: computes the journal status code (*nUnknown) shown for this quest. Gated on QUEST_AbleGoToAct2 Completed. If Jerhyn's gate already opened, uses cached code; else derives from TheSevenTombs record: Step0x03 -> 5, Step0x04 -> 6, Step0x05 -> nStateFlagPrev, nStateFlag<3 -> nStateFlagPrev, else 0xc. Read-only on quest state.
 // 1.14d mac: 0022824b
 bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct2, QUESTSTATE_Completed);
@@ -800,7 +800,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     UpdateQuestRecordStep(pQuestArgs->pGame, pQuestArgs->pPlayer, nullptr);
 }
 
-// A2Q6 "The Seven Tombs" — fpActiveFilter: decides whether a given NPC currently has active quest dialogue. Jerhyn(0xc9): active only while not Completed and (flag set & not Step0x03 & not Step0x04) OR record Step0x03. Drognan(0xd2): active iff record Step0x04. Cain(0xfb): active iff bIsNotIntroduction & specific-data bTombEntered & !bJerhynInitial. Other NPCs (Tyrael 0xb1, Meshif 0xb0, Geglash 0xaf, Warriv 0xca, Lysander 0xf4, Fara 0xb2): active only post-JustCompleted and only if their per-NPC "talked" record bit (Step0x06..0x11) is NOT yet set. Read-only on quest state.
+// A2Q6 "The Seven Tombs" — pActiveFilter: decides whether a given NPC currently has active quest dialogue. Jerhyn(0xc9): active only while not Completed and (flag set & not Step0x03 & not Step0x04) OR record Step0x03. Drognan(0xd2): active iff record Step0x04. Cain(0xfb): active iff bIsNotIntroduction & specific-data bTombEntered & !bJerhynInitial. Other NPCs (Tyrael 0xb1, Meshif 0xb0, Geglash 0xaf, Warriv 0xca, Lysander 0xf4, Fara 0xb2): active only post-JustCompleted and only if their per-NPC "talked" record bit (Step0x06..0x11) is NOT yet set. Read-only on quest state.
 // 1.14d mac: 00228424
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == MonsterUnitJerhyn) {
@@ -935,7 +935,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     return;
 }
 
-// A2Q6 "The Seven Tombs" — InitData: per-game quest init. Allocates the 0x68-byte A2Q6 specific-data block, wires the state-handler table (slot0=Callback_00 gossip, 2=Callback_02, 3=Callback_03, 8=Callback_08 chamber-enter, 0xa=Callback_10 participation, 0xb=Callback_11 main dialogue, 0xd=Callback_13 join, 0xe=Callback_14 staff-cleanup), sets fpStatusFilter/fpActiveFilter/pSequence, nQuestIdReal=QUEST_TheSevenTombs, nInitNo=4, the NPC gossip table (Jerhyn 0xc9 / string 0x1ae), zeroes the block, nStateFlag=0. No record reads/writes here.
+// A2Q6 "The Seven Tombs" — InitData: per-game quest init. Allocates the 0x68-byte A2Q6 specific-data block, wires the state-handler table (slot0=Callback_00 gossip, 2=Callback_02, 3=Callback_03, 8=Callback_08 chamber-enter, 0xa=Callback_10 participation, 0xb=Callback_11 main dialogue, 0xd=Callback_13 join, 0xe=Callback_14 staff-cleanup), sets pStatusFilter/pActiveFilter/pSequence, nQuestIdReal=QUEST_TheSevenTombs, nInitNo=4, the NPC gossip table (Jerhyn 0xc9 / string 0x1ae), zeroes the block, nStateFlag=0. No record reads/writes here.
 // 1.14d mac: 002285f4
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
@@ -954,9 +954,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     D2QuestDataA2Q6Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA2Q6Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x442);
     pQuestData->pQuestSpecificData.pA2Q6 = pQuestSpecificData;
     pQuestData->nQuestIdReal = QUEST_TheSevenTombs;
-    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->pStatusFilter = StatusFilter;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = (QUESTACTIVE)ActiveFilter;
+    pQuestData->pActiveFilter = (QUESTACTIVE)ActiveFilter;
     pQuestData->pSequence = SequenceFilter;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestSpecificData->bTombEntered = 0;
@@ -1112,7 +1112,7 @@ void __fastcall TakeStairs(D2ObjectOperateFnArg * pOperateArg) {
     }
 }
 
-// Q14 object OperateFn: stairs/warp into the Tal Rasha tombs. Allows traversal only if The Seven Tombs isn't introduced yet OR the Duriel-area portal has already been created (bPortalCreated), and the warp object is in Walk (open) anim. Calls TakeStairs. No quest-state transition.
+// Q14 object bOperateFunction: stairs/warp into the Tal Rasha tombs. Allows traversal only if The Seven Tombs isn't introduced yet OR the Duriel-area portal has already been created (bPortalCreated), and the warp object is in Walk (open) anim. Calls TakeStairs. No quest-state transition.
 uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperateArg->sArg.pGame, QUESTINT_TheSevenTombs);
     if (!(!pQuestData || pQuestData->bIsNotIntroduction != '\x01' || pQuestData->pQuestSpecificData.pA2Q6->bPortalCreated)) {
@@ -1128,7 +1128,7 @@ uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
     return 0;
 }
 
-// Q14 object InitFn (InitFuncTombChamberObject): on spawn of a Q14 quest object, records its GUID into A2Q6 data (nChamberObjectGUID) and marks it present (bChamberObjectPresent=1). Sets the object's client visibility/update mode: hidden(2) if quest not introduced or already-portal-created flag set, else visible(0). No quest-record state change.
+// Q14 object bInitFunction (InitFuncTombChamberObject): on spawn of a Q14 quest object, records its GUID into A2Q6 data (nChamberObjectGUID) and marks it present (bChamberObjectPresent=1). Sets the object's client visibility/update mode: hidden(2) if quest not introduced or already-portal-created flag set, else visible(0). No quest-record state change.
 // 1.14d mac: 00229a5b
 void __fastcall InitFuncTombChamberObject(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSevenTombs);
@@ -1150,7 +1150,7 @@ void __fastcall InitFuncTombChamberObject(D2ObjectInitFnArg * pInitArg) {
     }
 }
 
-// Q14 object InitFn (Objects_InitFn38): records this object's GUID into A2Q6 data and sets bAllPlayersLeft. Update mode = hidden(2) if quest not introduced, else nDurielState. No quest-record state change.
+// Q14 object bInitFunction (Objects_InitFn38): records this object's GUID into A2Q6 data and sets bAllPlayersLeft. Update mode = hidden(2) if quest not introduced, else nDurielState. No quest-record state change.
 // 1.14d mac: 00229ad1
 void __fastcall InitFuncTyraelsDoor(D2ObjectInitFnArg * pInitArg) {
     int nObjectGUID;
@@ -1187,7 +1187,7 @@ BOOL __fastcall IsPortalNotCreated(::SGAMEDATA * pGame) {
     return 0;
 }
 
-// Q14 object InitFn (Objects_InitFn21): orifice/Tal Rasha chamber object init. Records GUID, marks present. If the staff has been used (state byte [3]) but portal not yet created ([0xb]==0), schedules the TimerCreatePortal timer to spawn the portals and marks timer-armed. Sets object hidden(2). No quest-record state change.
+// Q14 object bInitFunction (Objects_InitFn21): orifice/Tal Rasha chamber object init. Records GUID, marks present. If the staff has been used (state byte [3]) but portal not yet created ([0xb]==0), schedules the TimerCreatePortal timer to spawn the portals and marks timer-armed. Sets object hidden(2). No quest-record state change.
 // 1.14d mac: 00229b68
 void __fastcall InitFuncHoradricOrifice(D2ObjectInitFnArg * pInitArg) {
     int nStaffUsedFlag;
@@ -1254,8 +1254,8 @@ void __fastcall CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, ::UNIT *
     RemoveQuestItemFromPlayer(pGame, pUnit, 0x2066736d);
 }
 
-// A2Q6 Horadric orifice operate fn (OperateFn 25, Tal Rasha's tomb). If the object is closed and the player is not trading: with the assembled Horadric Staff ('hsu ') it sets the interact target and sends 0x58 to open the staff-insert UI, otherwise it plays the "can't do that" sound. Closes the interaction when the object returns to Neutral; the quest record changes in OnStaffUsedInOrifice.
-// Slot from objects.txt OperateFn 25.
+// A2Q6 Horadric orifice operate fn (bOperateFunction 25, Tal Rasha's tomb). If the object is closed and the player is not trading: with the assembled Horadric Staff ('hsu ') it sets the interact target and sends 0x58 to open the staff-insert UI, otherwise it plays the "can't do that" sound. Closes the interaction when the object returns to Neutral; the quest record changes in OnStaffUsedInOrifice.
+// Slot from objects.txt bOperateFunction 25.
 // 1.14d mac: 00229fa9
 BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation) {
     uint32_t nOrificeGUID;

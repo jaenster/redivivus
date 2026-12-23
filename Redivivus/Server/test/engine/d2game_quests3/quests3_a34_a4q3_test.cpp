@@ -24,7 +24,7 @@ namespace Event = D2Game::GAME::Event;
 int32_t ForgeClass() {
     for (int32_t i = 0; i < 600; i++) {
         D2ObjectsTxt * p = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(i);
-        if (p && p->OperateFn == 49 && p->InitFn == 48) {
+        if (p && p->bOperateFunction == 49 && p->bInitFunction == 48) {
             return i;
         }
     }

@@ -55,7 +55,7 @@ D2MercRolledStatsStrc Roll(int nSeed, int nClass, int nDifficulty, uint32_t * pR
 }
 
 D2HirelingTxt * Hireling(int nRow) {
-    return D2Common::ITEMS::Items::sgptDataTable->pTxtHireling + nRow;
+    return D2Common::ITEMS::Items::sgptDataTable->ptHirelingStats + nRow;
 }
 
 // The current skill of a monster, put back when done.
@@ -227,7 +227,7 @@ TEST_CASE("d2common: merc type strings and the hireling act by class or name") {
     // Not a hireling class: by the name id range instead (the first act 2 row), else act 1.
     D2HirelingTxt * pAct2 = Hireling(24);
     REQUIRE(pAct2->act == 2);
-    const uint16_t nName = pAct2->nNameFirst;
+    const uint16_t nName = pAct2->wNameFirst;
     CHECK(Merc::GetMercAct(0, 0, nName) == 1);
     CHECK(Merc::GetMercAct(1, 0, 0) == 0);
 }
@@ -269,7 +269,7 @@ TEST_CASE("d2common: RollMercStats picks a hireling.txt row and levels it to the
             REQUIRE((nId == 0 || nId == 1));
             aSeen[nId] = true;
             D2HirelingTxt * p = Hireling(nId == 0 ? 12 : 15);
-            REQUIRE(p->id == nId);
+            REQUIRE(p->nId == nId);
             REQUIRE(p->level == 3);
             // The level is the buyer's minus 5 plus 0..4, at least 2.
             const int32_t nLevel = t.nLevel;

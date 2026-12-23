@@ -738,14 +738,14 @@ void __fastcall AllocTxtUniqueitems(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     MonsterTbls::sgtDataTables.pTxtUniqueItemsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\ItemTbls.cpp", 0x37a);
-    MonsterTbls::sgtDataTables.pTxtUniqueItems = (D2UniqueItemsTxt*)DataTbls::CompileTxt(pMemory, "uniqueitems", uniqueitems, &MonsterTbls::sgtDataTables.nTxtUniqueItemsSize, 0x14c);
-    if (MonsterTbls::sgtDataTables.nTxtUniqueItemsSize >= 0x7fff) {
+    MonsterTbls::sgtDataTables.pTxtUniqueItems = (D2UniqueItemsTxt*)DataTbls::CompileTxt(pMemory, "uniqueitems", uniqueitems, &MonsterTbls::sgtDataTables.nNumUniqueItems, 0x14c);
+    if (MonsterTbls::sgtDataTables.nNumUniqueItems >= 0x7fff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37c);
       exit(-1);
     }
 
     int nIdx = 0;
-    if (MonsterTbls::sgtDataTables.nTxtUniqueItemsSize <= 0) {
+    if (MonsterTbls::sgtDataTables.nNumUniqueItems <= 0) {
       return;
     }
 
@@ -760,14 +760,14 @@ void __fastcall AllocTxtUniqueitems(D2PoolManagerStrc * pMemory) {
       }
 
       nIdx++;
-    } while (nIdx < MonsterTbls::sgtDataTables.nTxtUniqueItemsSize);
+    } while (nIdx < MonsterTbls::sgtDataTables.nNumUniqueItems);
 }
 
 // 1.14d mac: 00143433
 void __stdcall FreeUniqueItems() {
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTables.pTxtUniqueItemsLink);
     DataTbls::UnloadBin(MonsterTbls::sgtDataTables.pTxtUniqueItems);
-    MonsterTbls::sgtDataTables.nTxtUniqueItemsSize = 0;
+    MonsterTbls::sgtDataTables.nNumUniqueItems = 0;
 }
 
 // codegen-chosen: sixteen unused declarations set VC8's symbol phase for the set tables' register constants
@@ -869,16 +869,16 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
     };
     D2PoolManagerStrc* pPoolManager = pMemory;
     MonsterTbls::sgtDataTables.pTxtSetsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\ItemTbls.cpp", 0x3f2);
-    MonsterTbls::sgtDataTables.pTxtSets = (D2SetsTxt*)DataTbls::CompileTxt(pPoolManager, "sets", sets, &MonsterTbls::sgtDataTables.nTxtSetsSize, 0x128);
+    MonsterTbls::sgtDataTables.pTxtSets = (D2SetsTxt*)DataTbls::CompileTxt(pPoolManager, "sets", sets, &MonsterTbls::sgtDataTables.nNumSets, 0x128);
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     {
       static const DataTbls::D2BinRecordSpanStrc aSetsSpans[] = {
         {0, 0, 0x110}
       };
-      MonsterTbls::sgtDataTables.pTxtSets = (D2SetsTxt*)DataTbls::WidenBinTable(MonsterTbls::sgtDataTables.pTxtSets, MonsterTbls::sgtDataTables.nTxtSetsSize, 0x128, sizeof(D2SetsTxt), aSetsSpans, 1);
+      MonsterTbls::sgtDataTables.pTxtSets = (D2SetsTxt*)DataTbls::WidenBinTable(MonsterTbls::sgtDataTables.pTxtSets, MonsterTbls::sgtDataTables.nNumSets, 0x128, sizeof(D2SetsTxt), aSetsSpans, 1);
     }
 #endif
-    if (!(MonsterTbls::sgtDataTables.nTxtSetsSize < 0x7fff)) {
+    if (!(MonsterTbls::sgtDataTables.nNumSets < 0x7fff)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f4);
       exit(-1);
     }
@@ -980,14 +980,14 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
         {"end", FIELDTYPE_END, 0, 0, 0}
       };
       MonsterTbls::sgtDataTables.pTxtSetItemsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\ItemTbls.cpp", 0x45d);
-      MonsterTbls::sgtDataTables.pTxtSetItems = (D2SetItemsTxt*)DataTbls::CompileTxt(pPoolManager, "setitems", setitems, &MonsterTbls::sgtDataTables.nTxtSetItemsSize, 0x1b8);
-      if (!(MonsterTbls::sgtDataTables.nTxtSetItemsSize < 0x7fff)) {
+      MonsterTbls::sgtDataTables.pTxtSetItems = (D2SetItemsTxt*)DataTbls::CompileTxt(pPoolManager, "setitems", setitems, &MonsterTbls::sgtDataTables.nNumSetItems, 0x1b8);
+      if (!(MonsterTbls::sgtDataTables.nNumSetItems < 0x7fff)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45f);
         exit(-1);
       }
 
       nIdx = 0;
-      if (MonsterTbls::sgtDataTables.nTxtSetItemsSize <= 0) {
+      if (MonsterTbls::sgtDataTables.nNumSetItems <= 0) {
         return;
       }
 
@@ -1003,7 +1003,7 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
 
         if (pCurSetItem->set >= 0) {
           nSetIdx = (int)pCurSetItem->set;
-          if (nSetIdx < MonsterTbls::sgtDataTables.nTxtSetsSize) {
+          if (nSetIdx < MonsterTbls::sgtDataTables.nNumSets) {
             D2SetsTxt* pSet = &MonsterTbls::sgtDataTables.pTxtSets[nSetIdx];
             if (pSet->nTxtSetItemsCount < 6) {
               pCurSetItem->version = pSet->version;
@@ -1016,7 +1016,7 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
         }
 
         nIdx++;
-      } while (nIdx < MonsterTbls::sgtDataTables.nTxtSetItemsSize);
+      } while (nIdx < MonsterTbls::sgtDataTables.nNumSetItems);
 
       return;
     }
@@ -1028,8 +1028,8 @@ void __stdcall FreeSetsAndSetItems() {
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTables.pTxtSetItemsLink);
     DataTbls::UnloadBin(MonsterTbls::sgtDataTables.pTxtSetItems);
     DataTbls::UnloadBin(MonsterTbls::sgtDataTables.pTxtSets);
-    MonsterTbls::sgtDataTables.nTxtSetsSize = 0;
-    MonsterTbls::sgtDataTables.nTxtSetItemsSize = 0;
+    MonsterTbls::sgtDataTables.nNumSets = 0;
+    MonsterTbls::sgtDataTables.nNumSetItems = 0;
 }
 
 // Compiles QualityItems.txt into the in-memory pTxtQualityItems table during data-table init. Declares the column schema (nummods, mod1/2 code+param+min+max, effect1/effect2 strings, and the per-equipment-type applicability flags armor/weapon/shield/scepter/wand/staff/bow/boots/gloves/belt) with field types and struct offsets, linking mod codes to the Properties table, then calls DataTbls::CompileTxt (record size 0x70). Post-process: for each row resolves the effect1/effect2 string-table keys via FindString and writes the looked-up string indices back into the record. Side effect: sets the global pTxtQualityItems / sgtHiqualityItemModsDataTblDesc. Allocates from pMemory.

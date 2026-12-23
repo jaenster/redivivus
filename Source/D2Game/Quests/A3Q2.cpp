@@ -306,8 +306,8 @@ BOOL __fastcall IsKhalimsWillNotComplete(::SGAMEDATA * pGame) {
     return 0;
 }
 
-// A3Q2 Kurast sewer lever operate fn (OperateFn 45). When triggered and the quest event flag is set, finds the sewer stairs object (GUID stored by InitFuncSewerStairs), schedules its operate and death events, sets the stairs update mode to 2 and calls NotifyPlayersAboutEvent(9).
-// Slot from objects.txt OperateFn 45.
+// A3Q2 Kurast sewer lever operate fn (bOperateFunction 45). When triggered and the quest event flag is set, finds the sewer stairs object (GUID stored by InitFuncSewerStairs), schedules its operate and death events, sets the stairs update mode to 2 and calls NotifyPlayersAboutEvent(9).
+// Slot from objects.txt bOperateFunction 45.
 // 1.14d mac: 0022df85
 BOOL __fastcall OperateFuncPullSewerLever(D2ObjectOperateFnArg * pOperation) {
     if (D2Common::Units::GetAnimModeInline(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Neutral) {
@@ -358,8 +358,8 @@ void __fastcall UpdateSewerStairsObject(D2QuestDataStrc * pQuestData, ::UNIT * p
     GAME::Event::SetEvent(pQuestData->pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
 }
 
-// Object init for the Kurast sewer stairs (InitFn 41): sets the stairs event flag, records the object's GUID and sets its update flag (2 during the intro, else the tracked GUID).
-// Slot from objects.txt InitFn 41.
+// Object init for the Kurast sewer stairs (bInitFunction 41): sets the stairs event flag, records the object's GUID and sets its update flag (2 during the intro, else the tracked GUID).
+// Slot from objects.txt bInitFunction 41.
 // 1.14d mac: 0022e149
 void __fastcall InitFuncSewerStairs(D2ObjectInitFnArg * pInitArg) {
     int32_t nObjectGUID;
@@ -887,8 +887,8 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlag = 0;
     pQuestData->nQuestIdReal = QUEST_KhalimsWill;
     pQuestData->nInitNo = 0;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_AbleGoToAct3;
     pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;

@@ -90,14 +90,14 @@ static int32_t __stdcall sRiskAssignmentBaal(::UNIT * pUnit, ::UNIT * pTarget, D
     if (pSkill) {
       nLeftSkillLevel = D2Common::Skills::GetSkillLevel(pTarget, pSkill, 1);
       eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiBaal.cpp", 0x75);
-      nLeftAttackRank = ((int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr)->attackrank;
+      nLeftAttackRank = ((int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr)->attackrank;
     }
 
     D2SkillStrc* pRightSkill = D2Common::Units::GetRightSkill(pTarget);
     if (pRightSkill) {
       nRightSkillLevel = D2Common::Skills::GetSkillLevel(pTarget, pRightSkill, 1);
       eD2Skills eSkillId = D2Common::Skills::GetSkillId(pRightSkill, ".\\Ai\\AiBaal.cpp", 0x7b);
-      nRightAttackRank = ((int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr)->attackrank;
+      nRightAttackRank = ((int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr)->attackrank;
     }
 
     int nThreatScore = (int)(nRightAttackRank * nRightSkillLevel + nLeftAttackRank * nLeftSkillLevel) / 4;
@@ -109,7 +109,7 @@ static int32_t __stdcall sRiskAssignmentBaal(::UNIT * pUnit, ::UNIT * pTarget, D
     }
     if (pTarget && UnitGetType(pTarget) == UNIT_MONSTER) {
       int nMonClassId = UnitGetClass(pTarget);
-      D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
+      D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
       if (!pMonStatsTxt) {
         return 0;
       }

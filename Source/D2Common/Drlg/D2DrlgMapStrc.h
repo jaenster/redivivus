@@ -29,7 +29,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgMapStrc {
     /* 0x00 */ int nNumber; // LvlPrest ID
     /* 0x04 */ int nRandomMapFileSelector; // Randomly selected file index from pTxtLevelPrest->Files
     /* 0x08 */ struct D2LvlPrestTxt * pTxtLevelPrest;
-    /* 0x0C */ struct D2DrlgFileStrc * pDrlgFile; // Loaded DS1 file data
+    /* 0x0C */ struct D2DrlgFileStrc * ptFile; // Loaded DS1 file data
     /* 0x10 */ int nRealOffsetX; // World X position
     /* 0x14 */ int nRealOffsetY; // World Y position
     /* 0x18 */ int nSizeX; // Width in tiles

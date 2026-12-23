@@ -4717,7 +4717,7 @@ void __stdcall DrawMonsterUnderCursorImmunites() {
 void __fastcall DrawMonsterHealthBar(::UNIT * pUnit) {
     const int32_t nFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     const int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     BOOL bDead = 0;
     D2MonStats2Txt* pMonStats2;
     uint16_t wszNameBuf[0x800];

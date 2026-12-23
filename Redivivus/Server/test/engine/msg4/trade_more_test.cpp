@@ -162,13 +162,13 @@ TEST_CASE("msg4: during a trade GetCopyInventory hands out the trade copy when t
     Trade::ClickButton(tA.pGame, tB.pUnit, 3, 0);
     D2TradeRecordStrc * pCopy = pA->pTradeCopyInventory;
     REQUIRE(pCopy != nullptr);
-    REQUIRE(pCopy->nSaveSize > 0);
+    REQUIRE(pCopy->nSaveLen > 0);
     // A buffer that holds the copy gets it byte for byte.
-    CHECK(D2Game::PLAYER::PlayerSave::GetCopyInventory(tA.pGame, tA.pUnit, (uint16_t *)aBuf.data(), 0x2000, 1, 0, 0) == pCopy->nSaveSize);
-    CHECK(memcmp(aBuf.data(), pCopy->pSaveBuffer, (size_t)pCopy->nSaveSize) == 0);
+    CHECK(D2Game::PLAYER::PlayerSave::GetCopyInventory(tA.pGame, tA.pUnit, (uint16_t *)aBuf.data(), 0x2000, 1, 0, 0) == pCopy->nSaveLen);
+    CHECK(memcmp(aBuf.data(), pCopy->pSaveBuffer, (size_t)pCopy->nSaveLen) == 0);
     // One byte too small: CopyInventory refuses (0) and the live inventory is serialized instead.
-    CHECK(Trade::CopyInventory(tA.pUnit, aBuf.data(), pCopy->nSaveSize - 1) == 0);
-    CHECK(Trade::CopyInventory(tA.pUnit, aBuf.data(), pCopy->nSaveSize) == pCopy->nSaveSize);
+    CHECK(Trade::CopyInventory(tA.pUnit, aBuf.data(), pCopy->nSaveLen - 1) == 0);
+    CHECK(Trade::CopyInventory(tA.pUnit, aBuf.data(), pCopy->nSaveLen) == pCopy->nSaveLen);
     // Cancel (button 2) frees both copies.
     Trade::ClickButton(tA.pGame, tA.pUnit, 2, 0);
     CHECK(pA->pTradeCopyInventory == nullptr);

@@ -41,7 +41,7 @@ int PlainRow() {
     const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
     for (int i = 1; i < nRows; i++) {
         D2ObjectsTxt * p = ObjTxt(i);
-        if (p->InitFn == 0 && p->OperateFn == 0 && p->PopulateFn == 0) {
+        if (p->bInitFunction == 0 && p->bOperateFunction == 0 && p->bPopulateFunction == 0) {
             return i;
         }
     }

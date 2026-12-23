@@ -329,7 +329,7 @@ int __fastcall CommandSkillAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, int32
 int32_t __fastcall CommandSkillSequence(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, ::UNIT * pTarget, int32_t nX, int32_t nY) {
     int32_t nResult;
     D2ModeChangeStrc sKillInfo;
-    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       D2SkillStrc* pSkill;
       MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Sequence, &sKillInfo);
       pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);

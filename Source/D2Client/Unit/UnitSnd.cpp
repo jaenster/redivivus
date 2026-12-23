@@ -2577,7 +2577,7 @@ static D2MonSoundsTxt * sTxtGetSoundIdLineFromUnit(::UNIT * pUnit) {
     }
 
     DWORD nMonStatsId = sGetSndUnitClassId(pUnit);
-    if ((int)nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if ((int)nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonSoundsResult = D2Common::DATATBLS::MonsterTbls::TxtGetMonSoundsLine(0);
       return pMonSoundsResult;
     } else {
@@ -3181,7 +3181,7 @@ void __fastcall PlayUnitFootstepSound(::UNIT * pUnit) {
     int32_t nUnitMode = sGetSndUnitMode(pUnit);
     if (eUnitType == UNIT_MONSTER) {
       int32_t nMonClassId = sGetSndUnitClassId(pUnit);
-      if (nMonClassId < 0 || nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      if (nMonClassId < 0 || nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
         nMonClassId = -1;
       }
 
@@ -3523,7 +3523,7 @@ void __fastcall UpdateUnitSfxOnModeChange(::UNIT * pUnit) {
 
     int nBaseId;
     nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
-    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       nBaseId = -1;
     }
 

@@ -533,11 +533,11 @@ uint16_t * __fastcall GetStringByIndex(D2StringTableTblFileStrc * pStrTable, uin
     }
 
     const int nStringIdx = pIndices[wRawIndex];
-    if (!(nStringIdx < pStrTable->nNodeCount)) {
+    if (!(nStringIdx < pStrTable->iHashTableSize)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x102);
       exit(-1);
     }
-    if (!((char*)&pNodes[nStringIdx] < (char*)pStrTable + pStrTable->dwFileSize)) {
+    if (!((char*)&pNodes[nStringIdx] < (char*)pStrTable + pStrTable->dwFileLen)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
       exit(-1);
     }
@@ -603,7 +603,7 @@ uint16_t * __fastcall GetTranslatedString(uint8_t * pbKey) {
 static uint16_t __stdcall sFindStringByKey(uint16_t * * ppHashTable, uint8_t * pbKey, uint16_t * * pnTextOut, D2StringTableTblFileStrc * pStrTable) {
     D2StringTableTblNodeStrc* pNodes = (D2StringTableTblNodeStrc*)((uint16_t*)(pStrTable + 1) + pStrTable->wIndexCount);
     uint32_t nProbeCount = 0;
-    int nHashIdx = HashString((char*)pbKey, pStrTable->nNodeCount);
+    int nHashIdx = HashString((char*)pbKey, pStrTable->iHashTableSize);
     while (nProbeCount < pStrTable->nHashMaxTries) {
       nProbeCount++;
       if (pNodes[nHashIdx].bUsed == 1 && !strcmp((char*)pStrTable + pNodes[nHashIdx].dwKeyOffset, (char*)pbKey)) {
@@ -616,7 +616,7 @@ static uint16_t __stdcall sFindStringByKey(uint16_t * * ppHashTable, uint8_t * p
         return pNodes[nHashIdx].wIndex;
       }
 
-      nHashIdx = (nHashIdx + 1) % pStrTable->nNodeCount;
+      nHashIdx = (nHashIdx + 1) % pStrTable->iHashTableSize;
     }
 
     return 0xffff;
@@ -1066,7 +1066,7 @@ static void sLoadAbbreviationSymbols() {
 static uint16_t * __fastcall LoadStringTableFile(char * szFileName) {
     uint32_t wComputedCRC;
     D2StringTableTblFileStrc* pArchive = (D2StringTableTblFileStrc*)D2Hell::D2FileAllocAndLoadD2File((D2PoolManagerStrc*)MPQ_d2data, szFileName, nullptr, ".\\StrTable\\strtable.cpp", 0xc0);
-    CalcCRC((uint16_t*)&wComputedCRC, (uint8_t*)pArchive, pArchive->dwDataStartOffset, pArchive->dwFileSize);
+    CalcCRC((uint16_t*)&wComputedCRC, (uint8_t*)pArchive, pArchive->dwDataStartOffset, pArchive->dwFileLen);
     if ((uint16_t)wComputedCRC != pArchive->usCRC) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
@@ -1074,19 +1074,19 @@ static uint16_t * __fastcall LoadStringTableFile(char * szFileName) {
 
     D2StringTableTblNodeStrc* pNodeTable = (D2StringTableTblNodeStrc*)((uint8_t*)&pArchive[1] + (uint32_t)pArchive->wIndexCount * sizeof(uint16_t));
     int i = 0;
-    if (pArchive->nNodeCount > 0) {
+    if (pArchive->iHashTableSize > 0) {
       do {
-        if (pNodeTable[i].dwKeyOffset >= pArchive->dwFileSize) {
+        if (pNodeTable[i].dwKeyOffset >= pArchive->dwFileLen) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
           exit(-1);
         }
-        if (pNodeTable[i].dwStringOffset >= pArchive->dwFileSize) {
+        if (pNodeTable[i].dwStringOffset >= pArchive->dwFileLen) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1);
           exit(-1);
         }
 
         i++;
-      } while (i < pArchive->nNodeCount);
+      } while (i < pArchive->iHashTableSize);
     }
 
     return &pArchive->usCRC;
@@ -1134,21 +1134,21 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
     }
 
     D2StringTableTblFileStrc* pTable = sghStringTable;
-    uint16_t** ppIndex = (uint16_t**)D2_ALLOC_AT(pTable->nNodeCount * sizeof(uint16_t*), ".\\StrTable\\strtable.cpp", 0x18f);
+    uint16_t** ppIndex = (uint16_t**)D2_ALLOC_AT(pTable->iHashTableSize * sizeof(uint16_t*), ".\\StrTable\\strtable.cpp", 0x18f);
     gpStringIndexBase = ppIndex;
-    memset(ppIndex, 0, pTable->nNodeCount * sizeof(uint16_t*));
+    memset(ppIndex, 0, pTable->iHashTableSize * sizeof(uint16_t*));
     gnStringTableRefCount++;
 
     D2StringTableTblNodeStrc* pNodes = (D2StringTableTblNodeStrc*)((uint16_t*)(sghStringTable + 1) + pTable->wIndexCount);
     int nTotalChars = 0;
-    for (int i = 0; i < pTable->nNodeCount; ++i) {
+    for (int i = 0; i < pTable->iHashTableSize; ++i) {
       char* szString = (char*)sghStringTable + pNodes[i].dwStringOffset;
       nTotalChars += Unicode::UNISYS::unicodeWidth(szString, pNodes[i].wStringLength) + 1;
     }
 
     gpStringBufferBase = (uint16_t*)D2_ALLOC_AT(nTotalChars * sizeof(uint16_t), ".\\StrTable\\strtable.cpp", 0x1a9);
     uint16_t* pBuffer = gpStringBufferBase;
-    for (int i = 0; i < pTable->nNodeCount; ++i) {
+    for (int i = 0; i < pTable->iHashTableSize; ++i) {
       gpStringIndexBase[i] = pBuffer;
       char* szString = (char*)sghStringTable + pNodes[i].dwStringOffset;
       int nChars = Unicode::UNISYS::unicodeWidth(szString, pNodes[i].wStringLength) + 1;
@@ -1165,21 +1165,21 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
     }
 
     pTable = sghPatchStringTable;
-    ppIndex = (uint16_t**)D2_ALLOC_AT(pTable->nNodeCount * sizeof(uint16_t*), ".\\StrTable\\strtable.cpp", 0x1c5);
+    ppIndex = (uint16_t**)D2_ALLOC_AT(pTable->iHashTableSize * sizeof(uint16_t*), ".\\StrTable\\strtable.cpp", 0x1c5);
     gpStringIndexPatchD2 = ppIndex;
-    memset(ppIndex, 0, pTable->nNodeCount * sizeof(uint16_t*));
+    memset(ppIndex, 0, pTable->iHashTableSize * sizeof(uint16_t*));
 
     pTable = sghPatchStringTable;
     pNodes = (D2StringTableTblNodeStrc*)((uint16_t*)(pTable + 1) + pTable->wIndexCount);
     nTotalChars = 0;
-    for (int i = 0; i < pTable->nNodeCount; ++i) {
+    for (int i = 0; i < pTable->iHashTableSize; ++i) {
       char* szString = (char*)sghPatchStringTable + pNodes[i].dwStringOffset;
       nTotalChars += Unicode::UNISYS::unicodeWidth(szString, pNodes[i].wStringLength) + 1;
     }
 
     gpStringBufferPatchD2 = (uint16_t*)D2_ALLOC_AT(nTotalChars * sizeof(uint16_t), ".\\StrTable\\strtable.cpp", 0x1dc);
     pBuffer = gpStringBufferPatchD2;
-    for (int i = 0; i < pTable->nNodeCount; ++i) {
+    for (int i = 0; i < pTable->iHashTableSize; ++i) {
       gpStringIndexPatchD2[i] = pBuffer;
       char* szString = (char*)sghPatchStringTable + pNodes[i].dwStringOffset;
       int nChars = Unicode::UNISYS::unicodeWidth(szString, pNodes[i].wStringLength) + 1;
@@ -1197,21 +1197,21 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
       }
 
       pTable = gpStringTableExpansion;
-      ppIndex = (uint16_t**)D2_ALLOC_AT(pTable->nNodeCount * sizeof(uint16_t*), ".\\StrTable\\strtable.cpp", 0x1f8);
+      ppIndex = (uint16_t**)D2_ALLOC_AT(pTable->iHashTableSize * sizeof(uint16_t*), ".\\StrTable\\strtable.cpp", 0x1f8);
       gpStringIndexExpansion = ppIndex;
-      memset(ppIndex, 0, pTable->nNodeCount * sizeof(uint16_t*));
+      memset(ppIndex, 0, pTable->iHashTableSize * sizeof(uint16_t*));
 
       pTable = gpStringTableExpansion;
       pNodes = (D2StringTableTblNodeStrc*)((uint16_t*)(pTable + 1) + pTable->wIndexCount);
       nTotalChars = 0;
-      for (int i = 0; i < pTable->nNodeCount; ++i) {
+      for (int i = 0; i < pTable->iHashTableSize; ++i) {
         char* szString = (char*)gpStringTableExpansion + pNodes[i].dwStringOffset;
       nTotalChars += Unicode::UNISYS::unicodeWidth(szString, pNodes[i].wStringLength) + 1;
       }
 
       gpStringBufferExpansion = (uint16_t*)D2_ALLOC_AT(nTotalChars * sizeof(uint16_t), ".\\StrTable\\strtable.cpp", 0x20f);
       pBuffer = gpStringBufferExpansion;
-      for (int i = 0; i < pTable->nNodeCount; ++i) {
+      for (int i = 0; i < pTable->iHashTableSize; ++i) {
         gpStringIndexExpansion[i] = pBuffer;
         char* szString = (char*)gpStringTableExpansion + pNodes[i].dwStringOffset;
         int nChars = Unicode::UNISYS::unicodeWidth(szString, pNodes[i].wStringLength) + 1;

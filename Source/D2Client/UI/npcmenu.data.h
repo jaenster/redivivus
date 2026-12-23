@@ -101,7 +101,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NpcMenuStateStrc {
     /* 0x107 */ D2DialogStrc * pGossipDialog;
     /* 0x10B */ D2DialogStrc * pActionConfirmDialog;
     /* 0x10F */ D2DialogStrc * pMercListDialog;
-    /* 0x113 */ D2DialogStrc * pMainMenuDialog;
+    /* 0x113 */ D2DialogStrc * hDialogMainMenu;
     /* 0x117 */ uint32_t nTransactionCost;
     /* 0x11B */ ::ListBoxWrapper * pMercListBox;
     /* 0x11F */ D2SCmdTransactionResultsStrc tTradePacket;

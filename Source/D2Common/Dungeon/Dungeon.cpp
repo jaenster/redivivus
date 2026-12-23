@@ -133,7 +133,7 @@ D2DrlgActStrc * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClient
     D2DrlgActStrc* pAct = D2_NEW_POOL_AT(pMemory, D2DrlgActStrc, ".\\DUNGEON\\Dungeon.cpp", 0x19);
     memset(pAct, 0, sizeof(D2DrlgActStrc));
     pAct->dwInitSeed = dwInitSeed;
-    pAct->bClientSide = bClientSide;
+    pAct->fClient = bClientSide;
     pAct->nActNo = nActNo;
     pAct->pMemory = pMemory;
     if (bClientSide) {
@@ -885,7 +885,7 @@ BOOL __stdcall DrlgRoomTestRoomCanUntile(D2DrlgActStrc * pDrlgAct, ROOM * pRoom)
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3dd);
       exit(-1);
-    } else if (pDrlgAct->bClientSide) {
+    } else if (pDrlgAct->fClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3de);
       exit(-1);
     } else {
@@ -966,7 +966,7 @@ void __stdcall DrlgRoomSetUnitInactiveProcessed(ROOM * pRoom, BOOL bSet) {
 static BOOL __fastcall DrlgRoomCheckClientList(ROOM * pRoom) {
     D2ClientStrc** pClientIter;
     uint32_t i = 0;
-    if ((uint32_t)pRoom->nClientsCount > 0) {
+    if ((uint32_t)pRoom->nNumClients > 0) {
       pClientIter = pRoom->phClients;
       do {
         if (!*pClientIter) {
@@ -976,7 +976,7 @@ static BOOL __fastcall DrlgRoomCheckClientList(ROOM * pRoom) {
 
         i++;
         pClientIter++;
-      } while (i < (uint32_t)pRoom->nClientsCount);
+      } while (i < (uint32_t)pRoom->nNumClients);
     }
 
     return 1;
@@ -990,7 +990,7 @@ static void sDrlgRoomSortClientList(ROOM * pRoom) {
       exit(-1);
     }
 
-    for (int nLast = pRoom->nClientsCount - 1; nLast > 0; nLast--) {
+    for (int nLast = pRoom->nNumClients - 1; nLast > 0; nLast--) {
       BOOL bSwapped = FALSE;
       for (int i = 0; i < nLast; i++) {
         if (pRoom->phClients[i] > pRoom->phClients[i + 1]) {
@@ -1006,7 +1006,7 @@ static void sDrlgRoomSortClientList(ROOM * pRoom) {
       }
     }
 
-    for (uint32_t i = 0; i < (uint32_t)pRoom->nClientsCount; i++) {
+    for (uint32_t i = 0; i < (uint32_t)pRoom->nNumClients; i++) {
       if (!pRoom->phClients[i]) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x453);
         exit(-1);
@@ -1014,7 +1014,7 @@ static void sDrlgRoomSortClientList(ROOM * pRoom) {
     }
 }
 
-// Adds nClientId to the room's phClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nClientsMax). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
+// Adds nClientId to the room's phClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nMaxClients). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
 // @sourcefile .\DUNGEON\Dungeon.cpp
 // 1.14d mac: 00165df9
 void __stdcall DrlgRoomAddClientToRoom(ROOM * pRoom, D2ClientStrc * nClientId) {
@@ -1033,20 +1033,20 @@ void __stdcall DrlgRoomAddClientToRoom(ROOM * pRoom, D2ClientStrc * nClientId) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x475);
         exit(-1);
       } else {
-        int t2_c1 = pRoom->nClientsCount;
-        nClientsMaxSnapshot = pRoom->nClientsMax;
+        int t2_c1 = pRoom->nNumClients;
+        nClientsMaxSnapshot = pRoom->nMaxClients;
         if (!((uint32_t)t2_c1 <= nClientsMaxSnapshot)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x477);
           exit(-1);
         }
         if (t2_c1 == nClientsMaxSnapshot) {
-          pRoom->nClientsMax = nClientsMaxSnapshot + 4;
+          pRoom->nMaxClients = nClientsMaxSnapshot + 4;
           pNewClients = (D2ClientStrc**)D2_REALLOC_POOL_AT(pRoom->pDrlgAct->pMemory, pRoom->phClients, (nClientsMaxSnapshot + 4) * sizeof(D2ClientStrc*), ".\\DUNGEON\\Dungeon.cpp", 0x47b);
           pRoom->phClients = pNewClients;
         }
 
-        pRoom->phClients[pRoom->nClientsCount] = nClientId;
-        pRoom->nClientsCount++;
+        pRoom->phClients[pRoom->nNumClients] = nClientId;
+        pRoom->nNumClients++;
         sDrlgRoomSortClientList(pRoom);
         return;
       }
@@ -1069,19 +1069,19 @@ void __stdcall DrlgRoomRemoveClientFromRoom(ROOM * pRoom, D2ClientStrc * nClient
     }
 
     uint32_t i;
-    for (i = 0; i < (uint32_t)pRoom->nClientsCount; i++) {
+    for (i = 0; i < (uint32_t)pRoom->nNumClients; i++) {
       if (pRoom->phClients[i] == nClientId) {
         break;
       }
     }
 
-    if (i >= (uint32_t)pRoom->nClientsCount) {
+    if (i >= (uint32_t)pRoom->nNumClients) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x490);
       exit(-1);
     }
 
-    pRoom->phClients[i] = pRoom->phClients[pRoom->nClientsCount - 1];
-    pRoom->nClientsCount--;
+    pRoom->phClients[i] = pRoom->phClients[pRoom->nNumClients - 1];
+    pRoom->nNumClients--;
     sDrlgRoomSortClientList(pRoom);
 }
 
@@ -1097,7 +1097,7 @@ int32_t __stdcall DrlgRoomGetIdleTicks(ROOM * pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ae);
       exit(-1);
     }
-    if (pRoom->nClientsCount) {
+    if (pRoom->nNumClients) {
       pRoom->nIdleTicks = 0;
     } else {
       pRoom->nIdleTicks++;
@@ -1108,14 +1108,14 @@ int32_t __stdcall DrlgRoomGetIdleTicks(ROOM * pRoom) {
 
 // Checks whether room2's client list contains any client ID not present in room1's list. Returns 1 if a unique client is found, 0 otherwise.
 BOOL __fastcall DrlgRoomHasUniqueClient(ROOM * pRoom1, ROOM * pRoom2) {
-    for (int i = 0; i < pRoom2->nClientsCount; i++) {
+    for (int i = 0; i < pRoom2->nNumClients; i++) {
       int j;
-      for (j = 0; j < pRoom1->nClientsCount; j++) {
+      for (j = 0; j < pRoom1->nNumClients; j++) {
         if (pRoom1->phClients[j] == pRoom2->phClients[i]) {
           break;
         }
       }
-      if (j >= pRoom1->nClientsCount) {
+      if (j >= pRoom1->nNumClients) {
         return 1;
       }
     }
@@ -1211,7 +1211,7 @@ void __stdcall DrlgRoomRemoveRoomFromAct(D2DrlgActStrc * pDrlgAct, ROOM * pRoom)
       }
     }
 
-    Drlg::DrlgRoom::FreeDrlgRoomEx(pRoom->pRoomEx, pDrlgAct->bClientSide, pRoom->eFlags);
+    Drlg::DrlgRoom::FreeDrlgRoomEx(pRoom->pRoomEx, pDrlgAct->fClient, pRoom->eFlags);
     FreeRoom(pDrlgAct->pMemory, pRoom);
 }
 

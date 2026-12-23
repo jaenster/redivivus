@@ -137,7 +137,7 @@ TEST_CASE("d2common: monster velocity is set by monstats row and restored") {
     // Out of range: ignored.
     const short nFirst = Data()->pTxtMonStats[0].Velocity;
     MonTbls::SetVelocityByIndex(-1, 99);
-    MonTbls::SetVelocityByIndex(Data()->nTxtMonStatsSize, 99);
+    MonTbls::SetVelocityByIndex(Data()->nMonsterStats, 99);
     const short nFirstAfter = Data()->pTxtMonStats[0].Velocity;
     CHECK(nFirstAfter == nFirst);
 }

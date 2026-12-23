@@ -166,7 +166,7 @@ static void __stdcall sSendRoomUnitUpdates(::SGAMEDATA * pGame, ROOM * pRoomNode
 
     ::UNIT* pUnit = pRoomNode->pUnitUpdate;
     while (pUnit) {
-      pNextUnit = pUnit->pChangeNextUnit;
+      pNextUnit = pUnit->ptChangedNext;
       sDispatchUnitUpdate(pGame, pClient, pUnit);
       pUnit = pNextUnit;
     }
@@ -298,7 +298,7 @@ void __fastcall RevealRoomAndSendUnits(::SGAMEDATA * pGame, ROOM * pRoom, D2Clie
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
       SCmd::SendMapReveal(pClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
       D2Common::DUNGEON::Dungeon::DrlgRoomAddClientToRoom(pRoom, pClient);
-      if ((uint32_t)pRoom->nClientsCount <= 1) {
+      if ((uint32_t)pRoom->nNumClients <= 1) {
         RescheduleRoomMonsterThink(pGameSave, pRoom);
       }
 
@@ -330,7 +330,7 @@ void __fastcall RoomClearForClientAndHideMap(::SGAMEDATA * pGame, ROOM * pRoom, 
       }
 
       D2Common::DUNGEON::Dungeon::DrlgRoomRemoveClientFromRoom(pRoom, pClient);
-      if (!pRoom->nClientsCount) {
+      if (!pRoom->nNumClients) {
         RemoveRoomMonsterTimers(pGameSave, pRoom);
       }
 
@@ -547,7 +547,7 @@ void __fastcall ProcessUnitUpdateFlags(::SGAMEDATA * pGame) {
       pDrlgAct = *act;
       if (pDrlgAct && pDrlgAct->eLevelIdFirst != LEVEL_None) {
         for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
-          for (pUnit = pRoom->pUnitUpdate; pUnit; pUnit = pUnit->pChangeNextUnit) {
+          for (pUnit = pRoom->pUnitUpdate; pUnit; pUnit = pUnit->ptChangedNext) {
             UNIT::SUnit::ClearUpdateData(pGame, pUnit);
           }
 

@@ -653,7 +653,7 @@ static int32_t sGetItemDropSound(uint32_t * pnDropSfxFrame, ::UNIT * pUnit) {
       eItemQuality = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
       if (eItemQuality >= 0) {
         eItemQuality = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
-        pUniqueItemsTxt = eItemQuality >= 0 && eItemQuality < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + eItemQuality : nullptr;
+        pUniqueItemsTxt = eItemQuality >= 0 && eItemQuality < D2Common::ITEMS::Items::sgptDataTable->nNumUniqueItems ? D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + eItemQuality : nullptr;
         if (pUniqueItemsTxt && pUniqueItemsTxt->dropsound > 0) {
           if (pnDropSfxFrame && (uint8_t)pUniqueItemsTxt->dropsfxframe > 0) {
             *pnDropSfxFrame = (uint32_t)(uint8_t)pUniqueItemsTxt->dropsfxframe;
@@ -666,7 +666,7 @@ static int32_t sGetItemDropSound(uint32_t * pnDropSfxFrame, ::UNIT * pUnit) {
       eItemQuality = D2Common::ITEMS::Items::GetItemQuality(pUnit);
       if (eItemQuality == 5) {
         eItemQuality = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
-        pSetItemsTxt = eItemQuality >= 0 && eItemQuality < D2Common::ITEMS::Items::sgptDataTable->nTxtSetItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + eItemQuality : nullptr;
+        pSetItemsTxt = eItemQuality >= 0 && eItemQuality < D2Common::ITEMS::Items::sgptDataTable->nNumSetItems ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + eItemQuality : nullptr;
         if (pSetItemsTxt && pSetItemsTxt->dropsound > 0) {
           if (pnDropSfxFrame && (uint8_t)pSetItemsTxt->dropsfxframe > 0) {
             *pnDropSfxFrame = (uint32_t)(uint8_t)pSetItemsTxt->dropsfxframe;
@@ -701,7 +701,7 @@ static int32_t sGetItemUseSound(::UNIT * pUnit) {
     if (eQuality == 7) {
       D2UniqueItemsTxt* pUniqueItemsTxt;
       eQuality = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
-      pUniqueItemsTxt = eQuality >= 0 && eQuality < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + eQuality : nullptr;
+      pUniqueItemsTxt = eQuality >= 0 && eQuality < D2Common::ITEMS::Items::sgptDataTable->nNumUniqueItems ? D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + eQuality : nullptr;
       if (pUniqueItemsTxt && pUniqueItemsTxt->dropsound > 0) {
         nSoundId = (int)pUniqueItemsTxt->usesound;
       }
@@ -709,7 +709,7 @@ static int32_t sGetItemUseSound(::UNIT * pUnit) {
       eQuality = D2Common::ITEMS::Items::GetItemQuality(pUnit);
       if (eQuality == 5) {
         eQuality = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
-        pSetItemsTxt = eQuality >= 0 && eQuality < D2Common::ITEMS::Items::sgptDataTable->nTxtSetItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + eQuality : nullptr;
+        pSetItemsTxt = eQuality >= 0 && eQuality < D2Common::ITEMS::Items::sgptDataTable->nNumSetItems ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + eQuality : nullptr;
         if (pSetItemsTxt && pSetItemsTxt->dropsound > 0) {
           nSoundId = (int32_t)pSetItemsTxt->usesound;
         }
@@ -996,7 +996,7 @@ int32_t __fastcall SoundGetIdFromUnit(::UNIT * pUnit) {
       }
 
       eQuality = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
-      D2UniqueItemsTxt* pUniqueItemsTxt = eQuality >= 0 && eQuality < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + eQuality : nullptr;
+      D2UniqueItemsTxt* pUniqueItemsTxt = eQuality >= 0 && eQuality < D2Common::ITEMS::Items::sgptDataTable->nNumUniqueItems ? D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + eQuality : nullptr;
       if (!pUniqueItemsTxt) {
         return nSoundId;
       }
@@ -1009,7 +1009,7 @@ int32_t __fastcall SoundGetIdFromUnit(::UNIT * pUnit) {
       }
 
       eQuality = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
-      D2SetItemsTxt* pSetItemsTxt = eQuality >= 0 && eQuality < D2Common::ITEMS::Items::sgptDataTable->nTxtSetItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + eQuality : nullptr;
+      D2SetItemsTxt* pSetItemsTxt = eQuality >= 0 && eQuality < D2Common::ITEMS::Items::sgptDataTable->nNumSetItems ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + eQuality : nullptr;
       if (!pSetItemsTxt) {
         return nSoundId;
       }

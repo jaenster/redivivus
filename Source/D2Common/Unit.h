@@ -334,9 +334,9 @@ union D2UnitEvent {
 #define D2_DEFINED_D2UnitFindDataStrc
 struct D2UnitFindDataStrc {
     /* 0x00 */ struct D2PoolManagerStrc * pMemory;
-    /* 0x04 */ struct D2UnitFindsStrc * pUnitsArray;
+    /* 0x04 */ struct D2UnitFindsStrc * phUnitsArray;
     /* 0x08 */ struct ROOM * pRoom;
-    /* 0x0C */ int (__fastcall *fpUnitTest)(struct UNIT *, struct D2UnitFindArgStrc *);
+    /* 0x0C */ int (__fastcall *pfnUnitTest)(struct UNIT *, struct D2UnitFindArgStrc *);
     /* 0x10 */ struct D2UnitFindArgStrc * pUnitFindArg;
     /* 0x14 */ int nFlags;
     /* 0x18 */ int nCountedUnits;

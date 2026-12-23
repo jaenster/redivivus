@@ -810,7 +810,7 @@ TEST_CASE("d2common: a range cull collects matching units and grows its array") 
         nSeen |= 0;
         bool bFound = false;
         for (int j = 0; j < 22; ++j) {
-            if (data.pUnitsArray->aFoundUnitsList[j] == &aUnits[i]->u) {
+            if (data.phUnitsArray->aFoundUnitsList[j] == &aUnits[i]->u) {
                 bFound = true;
             }
         }
@@ -820,7 +820,7 @@ TEST_CASE("d2common: a range cull collects matching units and grows its array") 
     }
     CHECK(nSeen == 22);
     Finds::FreeUnitFindData(&data);
-    CHECK(data.pUnitsArray == nullptr);
+    CHECK(data.phUnitsArray == nullptr);
     Finds::FreeUnitFindData(&data);
 
     // A small circle well inside room A searches A only, with the caller's test.

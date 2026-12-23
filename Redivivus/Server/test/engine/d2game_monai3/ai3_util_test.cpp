@@ -130,10 +130,10 @@ TEST_CASE("ai3 skillcond: the aitype gates a skill by engagement and by a second
     // Out of range ids: 0.
     D2AiParamStrc tParam = Param(pMon, f.Player(), 3, 0);
     CHECK(AI::CheckSkillConditions(pGame, f.Player(), pMon, -1, &tParam) == 0);
-    CHECK(AI::CheckSkillConditions(pGame, f.Player(), pMon, pTables->nTxtSkillsCount, &tParam) == 0);
+    CHECK(AI::CheckSkillConditions(pGame, f.Player(), pMon, pTables->nNumSkills, &tParam) == 0);
     int nChecked = 0;
     int nAllowed = 0;
-    for (int nSkill = 0; nSkill < pTables->nTxtSkillsCount; nSkill++) {
+    for (int nSkill = 0; nSkill < pTables->nNumSkills; nSkill++) {
         if (!AI::CanSummonPetType(pGame, f.Player(), pMon, nSkill)) {
             continue;
         }
@@ -183,7 +183,7 @@ TEST_CASE("ai3 skillcond: an aitype 1 skill whose aura state the target has is r
     ::SGAMEDATA * pGame = f.Game();
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
     int nFound = 0;
-    for (int nSkill = 0; nSkill < pTables->nTxtSkillsCount && nFound < 5; nSkill++) {
+    for (int nSkill = 0; nSkill < pTables->nNumSkills && nFound < 5; nSkill++) {
         const D2SkillsTxt * pTxt = pTables->pTxtSkills + nSkill;
         if (pTxt->aitype != 1 || pTxt->aurastate <= 0 || !AI::CanSummonPetType(pGame, f.Player(), pMon, nSkill)) {
             continue;

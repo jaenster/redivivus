@@ -37,9 +37,9 @@ void __fastcall NotifyGuardianStateToPlayers(::SGAMEDATA * pGame, char bRestoreP
 void __fastcall HandleKhalimsWillCompletion(::SGAMEDATA * pGame, struct UNIT * nEventCode);
 // A3Q7 / slot QUESTINT_TheGuardian. InitDarkWandererMapAi(pGame, pDrlgMap): stores the passed DRLG map pointer into quest data, then if the tracked "wanderer" monster exists, its map is valid, and the map hasn't been taken yet -> transfers (DRLGPRESET_TakeFileFromDrlgMap) the monster's map-AI DRLG file into quest data and marks bDrlgMapTaken. Binds the Mephisto/Act4-transition actor's generated map into the quest. No quest-state transitions.
 void __thiscall InitDarkWandererMapAi(void * pThis, struct D2MapAIStrc * pMapAI);
-// A3Q7 / slot QUESTINT_TheGuardian. StatusFilter: quest status-string filter callback (installed by InitData into fpStatusFilter). Stub - always returns false (no special status-bit suppression for this slot).
+// A3Q7 / slot QUESTINT_TheGuardian. StatusFilter: quest status-string filter callback (installed by InitData into pStatusFilter). Stub - always returns false (no special status-bit suppression for this slot).
 bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
-// A3Q7 / slot QUESTINT_TheGuardian. ActiveFilter: quest active/monster filter callback (installed by InitData into fpActiveFilter). Stub - always returns false.
+// A3Q7 / slot QUESTINT_TheGuardian. ActiveFilter: quest active/monster filter callback (installed by InitData into pActiveFilter). Stub - always returns false.
 bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // Uses the A3Q7 data of quest slot QUESTINT_UnknownDuplicate1 (D2QuestDataA3Q7Strc).
 // Returns 0 if that quest data is missing or bHasSpawnCoords (+0) is false. Otherwise writes

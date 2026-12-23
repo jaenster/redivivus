@@ -1022,7 +1022,7 @@ void __fastcall ThinkGoatman(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc 
 ::UNIT * __fastcall FindFallenForRevival(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pCandidate, D2AiCorpseScanStrc * pScan) {
     if (pUnit != pCandidate && GetTypeInline(pCandidate) == UNIT_MONSTER) {
       int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate);
-      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && (nBaseId == 0x13 || nBaseId == 0x3a)
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && (nBaseId == 0x13 || nBaseId == 0x3a)
         && !D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate) && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate)
         && !D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pCandidate) && GetAnimModeInline(pCandidate) == Kick
         && !D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pCandidate)) {
@@ -2199,7 +2199,7 @@ uint32_t __fastcall IsSpecificMonsterAlive(::UNIT * pUnit, D2UnitFindArgStrc * p
     }
 
     int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
-    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       nBaseId = -1;
     }
 
@@ -2263,10 +2263,10 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
       D2Common::Units::UnitFinds::UnitFindCullRange(&sUnitFindData);
       if (sUnitFindData.nCountedUnits == 4) {
         for (int32_t i = 0; i < 4; ++i) {
-          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 1, 6);
-          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 2, 0);
-          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 3, i + 1);
-          PlanNextAiMove(pGame, sUnitFindData.pUnitsArray->aFoundUnitsList[i], 337 - pGame->dwGameFrame % 337);
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.phUnitsArray->aFoundUnitsList[i], 1, 6);
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.phUnitsArray->aFoundUnitsList[i], 2, 0);
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.phUnitsArray->aFoundUnitsList[i], 3, i + 1);
+          PlanNextAiMove(pGame, sUnitFindData.phUnitsArray->aFoundUnitsList[i], 337 - pGame->dwGameFrame % 337);
         }
 
         PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
@@ -2276,10 +2276,10 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
 
       if (sUnitFindData.nCountedUnits == 5) {
         for (int32_t i = 0; i < 5; ++i) {
-          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 1, 5);
-          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 2, 0);
-          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 3, i + 1);
-          PlanNextAiMove(pGame, sUnitFindData.pUnitsArray->aFoundUnitsList[i], 337 - pGame->dwGameFrame % 337);
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.phUnitsArray->aFoundUnitsList[i], 1, 5);
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.phUnitsArray->aFoundUnitsList[i], 2, 0);
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.phUnitsArray->aFoundUnitsList[i], 3, i + 1);
+          PlanNextAiMove(pGame, sUnitFindData.phUnitsArray->aFoundUnitsList[i], 337 - pGame->dwGameFrame % 337);
         }
 
         PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
@@ -3500,7 +3500,7 @@ void __fastcall ThinkFoulCrowNest(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     if (pMonStats->aSkill[0] >= 0 && nFramesSinceLastSpawn >= pMonStats->aip[0][pGame->nDifficulty]) {
       BOOL bCanSpawn;
       pMonsterAiGeneral->nArgs[0] = pGame->dwGameFrame;
-      nFramesSinceLastSpawn = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+      nFramesSinceLastSpawn = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
       int nSpawnClass = nFramesSinceLastSpawn <= 0xce ? -1 : 0xce;
       bCanSpawn = CanSpawnMonsterAt(nSpawnClass, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0);
       if (bCanSpawn) {
@@ -3591,7 +3591,7 @@ void __fastcall ThinkSarcophagus(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
       nFramesSinceLastSpawn = -nFramesSinceLastSpawn;
     }
     if (pMonStats->aSkill[0] >= 0 && nFramesSinceLastSpawn >= pMonStats->aip[0][pGame->nDifficulty]) {
-      int nMonsterId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0xe4 ? -1 : 0xe4;
+      int nMonsterId = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats <= 0xe4 ? -1 : 0xe4;
       if (CanSpawnMonsterAt(nMonsterId, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0)) {
         pMonsterAiGeneral->nArgs[0] = pGame->dwGameFrame;
         pMonsterAiGeneral->nArgs[1]++;
@@ -4610,7 +4610,7 @@ void __fastcall ThinkUberIzual(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr
 
     if (pMonStats->aSkill[1] >= 0) {
       int nAuraSkillId = (int)pMonStats->aSkill[1];
-      D2SkillsTxt* pSkillsTxt = nAuraSkillId >= 0 && nAuraSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nAuraSkillId : nullptr;
+      D2SkillsTxt* pSkillsTxt = nAuraSkillId >= 0 && nAuraSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nAuraSkillId : nullptr;
       if (pSkillsTxt) {
         short int nAuraState = pSkillsTxt->aurastate;
         if (nAuraState >= 0 && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)nAuraState)) {
@@ -5159,7 +5159,7 @@ void __fastcall ThinkVileMother(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
     }
 
     int nDifficulty = D2Common::DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(nAlignment, nullptr, nullptr);
-    int pSpawnClass = D2Common::Monsters::MONSTERS::GetMonsterClassByDifficulty(D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x12d ? -1 : 0x12d, nDifficulty);
+    int pSpawnClass = D2Common::Monsters::MONSTERS::GetMonsterClassByDifficulty(D2Common::ITEMS::Items::sgptDataTable->nMonsterStats <= 0x12d ? -1 : 0x12d, nDifficulty);
     if (pAiGeneral->nArgs[0] < (int)pMonStats->aip[0][pGame->nDifficulty]) {
       BOOL bCastResult;
       nAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
@@ -5557,7 +5557,7 @@ void __fastcall ThinkAbyssKnight(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     if (pMonStats->aSkill[1] >= 0) {
       int nAuraSkillId;
       nAuraSkillId = (int)pMonStats->aSkill[1];
-      D2SkillsTxt* pSkillsTxt = nAuraSkillId >= 0 && nAuraSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nAuraSkillId : nullptr;
+      D2SkillsTxt* pSkillsTxt = nAuraSkillId >= 0 && nAuraSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nAuraSkillId : nullptr;
       if (pSkillsTxt) {
         nAuraStateId = pSkillsTxt->aurastate;
         if (nAuraStateId >= 0) {
@@ -5626,7 +5626,7 @@ void __fastcall ThinkAbyssKnight(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     }
 
     int32_t nResult = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate);
-    if (!(nResult >= 0 && nResult < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nResult == 0x136)) {
+    if (!(nResult >= 0 && nResult < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nResult == 0x136)) {
       return 0;
     }
 

@@ -779,9 +779,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nQuestIdReal = QUEST_BladeOfTheOldReligion;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->nInitNo = 4;
-    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->pStatusFilter = StatusFilter;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_AbleGoToAct3;
     pQuestData->sStateFunctions.fpQuestStateHandler[4] = ItemPickedUpCallback;
@@ -922,8 +922,8 @@ void __fastcall InitFuncGidbinn(D2ObjectInitFnArg * pInitArg) {
     return;
 }
 
-// A3Q3 Gidbinn object operate fn (OperateFn 31, The Blade of the Old Religion). Fires when the object's victim is null/dead and the attacker's quest is not completed nor at steps 7/8: bumps the state flag 0->1, schedules the object's open event, sets the pending flag and on first use installs the QuestUpdate timer.
-// Slot from objects.txt OperateFn 31.
+// A3Q3 Gidbinn object operate fn (bOperateFunction 31, The Blade of the Old Religion). Fires when the object's victim is null/dead and the attacker's quest is not completed nor at steps 7/8: bumps the state flag 0->1, schedules the object's open event, sets the pending flag and on first use installs the QuestUpdate timer.
+// Slot from objects.txt bOperateFunction 31.
 // 1.14d mac: 0022f9f0
 BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
     D2ObjectsTxt* pObjTxt;

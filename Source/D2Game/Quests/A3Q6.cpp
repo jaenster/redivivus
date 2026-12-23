@@ -822,7 +822,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // the state-function table, installs the NPC gossip message table (NPC 0xff / string 0x274 = Mephisto-quest
 // dialog), and wires the handler slots: [0]=Callback_00 (dialog), [2 via filter]=Callback_02 (accept),
 // [3]=Callback_03 (progress), [8]=Callback_08 (Mephisto death + soulstone reward), [0xa]=Callback_10,
-// [0xb]=Callback_11 (accept/finalize), [0xd]=Callback_13 (reload rebuild); pSequence, fpActiveFilter.
+// [0xb]=Callback_11 (accept/finalize), [0xd]=Callback_13 (reload rebuild); pSequence, pActiveFilter.
 // Sets nQuestIdReal=QUEST_TheGuardian (this confirms the file is "The Guardian", kill Mephisto, opens Act4).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q6.cpp
 // 1.14d mac: 00232a8a
@@ -841,8 +841,8 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlag = 0;
     pQuestData->nQuestIdReal = QUEST_TheGuardian;
     pQuestData->nInitNo = 6;
-    pQuestData->fpStatusFilter = 0;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = 0;
+    pQuestData->pActiveFilter = ActiveFilter;
     D2QuestDataA3Q6Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA3Q6Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x380);
     pQuestData->pQuestSpecificData.pA3Q6 = pQuestSpecificData;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));

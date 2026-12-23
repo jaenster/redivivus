@@ -16,7 +16,7 @@ namespace D2Common::DATATBLS::ItemStats {
 
 // 1.14d mac: 0018a185 D2Common::DATATBLS::ItemStats::SetState
 void __stdcall SetState(UNIT * pUnit, eD2States eState, int32_t bSet) {
-    if (!((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    if (!((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates)) {
       return;
     }
 
@@ -31,7 +31,7 @@ BOOL __stdcall StatsGetState(UNIT * pUnit, eD2States eState) {
     if (pUnit) {
       eD2States eStateResult;
       eUnitType = UnitGetType(pUnit);
-      if ((int)eUnitType >= 0 && ((int)eUnitType <= 1 || eUnitType == UNIT_MISSILE) && (int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      if ((int)eUnitType >= 0 && ((int)eUnitType <= 1 || eUnitType == UNIT_MISSILE) && (int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
         eStateResult = Stats::StatsEx::GetStateBitFlag(pUnit, eState);
         return eStateResult;
       }
@@ -43,7 +43,7 @@ BOOL __stdcall StatsGetState(UNIT * pUnit, eD2States eState) {
 // 1.14d mac: 0018a209
 void __stdcall D2StatesTogglegfx(UNIT * pUnit, int32_t nStateId, int32_t bSet) {
     int* pGfxFlags = Stats::StatsEx::GetUnitGfxFlags(pUnit);
-    if (!(pGfxFlags && nStateId >= 0 && nStateId < ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    if (!(pGfxFlags && nStateId >= 0 && nStateId < ITEMS::Items::sgptDataTable->nStates)) {
       return;
     }
     if (bSet) {
@@ -56,7 +56,7 @@ void __stdcall D2StatesTogglegfx(UNIT * pUnit, int32_t nStateId, int32_t bSet) {
 }
 
 uint32_t __stdcall GetStateGfxFlag(UNIT * pUnit, eD2States eState) {
-    if (!((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    if (!((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates)) {
       return 0;
     }
 
@@ -70,7 +70,7 @@ uint32_t __stdcall GetStateGfxFlag(UNIT * pUnit, eD2States eState) {
 
 // The number of 32-bit words a unit's state flag arrays hold, one bit per States.txt row.
 inline int StatesGetFlagWordCount() {
-    return (ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f) / 32;
+    return (ITEMS::Items::sgptDataTable->nStates + 0x1f) / 32;
 }
 
 void __stdcall StatesClearGfxFlags(UNIT * pUnit) {
@@ -79,7 +79,7 @@ void __stdcall StatesClearGfxFlags(UNIT * pUnit) {
       return;
     }
 
-    int nBufSize = ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f;
+    int nBufSize = ITEMS::Items::sgptDataTable->nStates + 0x1f;
     memset(pGfxFlags, 0, nBufSize / (int)(sizeof(uint32_t) * CHAR_BIT) * sizeof(uint32_t));
 }
 
@@ -181,7 +181,7 @@ void __stdcall StatesMoveToGfxFlags(UNIT * pUnit, uint32_t * pMaskWords) {
 }
 
 uint32_t __stdcall CheckStateFlagArray1(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
       return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[1]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
     }
 
@@ -195,7 +195,7 @@ BOOL __stdcall StatesHasAuraFlagState(UNIT * pUnit) {
 }
 
 uint32_t __stdcall CheckStateFlagArray4(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
       return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[4]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
     }
 
@@ -270,7 +270,7 @@ BOOL __stdcall UnitsIsShapeshifted(UNIT * pUnit) {
 
 // 1.14d mac: 0018a6a6
 uint32_t __stdcall CheckStateFlagArray11(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
       return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xb]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
     }
 
@@ -279,7 +279,7 @@ uint32_t __stdcall CheckStateFlagArray11(eD2States eState) {
 
 // 1.14d mac: 0018a6e6
 uint32_t __stdcall CheckStateFlagArray12(uint32_t nStateId) {
-    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nStates) {
       return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xc]->nStateBitmask[(int)nStateId >> 5] & Fog::BitBuffer::gadwBitMasks[nStateId & 0x1f];
     }
 
@@ -288,7 +288,7 @@ uint32_t __stdcall CheckStateFlagArray12(uint32_t nStateId) {
 
 // 1.14d mac: 0018a726
 uint32_t __stdcall StatesDoesStateStayOnDeath(UNIT * pUnit, int nStateId) {
-    if (nStateId < 0 || nStateId >= ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if (nStateId < 0 || nStateId >= ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
@@ -377,7 +377,7 @@ BOOL __stdcall StatesHasExpFlagState(UNIT * pUnit) {
 
 // 1.14d mac: 0018a90b
 uint32_t __stdcall CheckStateFlagArray30(uint32_t nStateId) {
-    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nStates) {
       return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1e]->nStateBitmask[(int)nStateId >> 5] & Fog::BitBuffer::gadwBitMasks[nStateId & 0x1f];
     }
 
@@ -391,7 +391,7 @@ BOOL __stdcall StatesHasShatterFlagState(UNIT * pUnit) {
 }
 
 uint32_t __stdcall CheckStateFlagArray31(uint32_t nStateId) {
-    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nStates) {
       return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1f]->nStateBitmask[(int)nStateId >> 5] & Fog::BitBuffer::gadwBitMasks[nStateId & 0x1f];
     }
 

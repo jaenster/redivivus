@@ -667,7 +667,7 @@ BOOL __fastcall RollMercStats(int32_t nVersion, UNIT * pUnit, int32_t nMercSeed,
     }
 
     D2HirelingTxt* pHirelingTxt = pHirelingList[Seed::RandomRandomNumberSelector(&tSeed, nEntries)];
-    pHireData->nId = pHirelingTxt->id;
+    pHireData->nId = pHirelingTxt->nId;
 
     int32_t nBaseLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) - 5;
     int32_t nLevel = nBaseLevel + D2_SeedRoll(&tSeed) % 5;

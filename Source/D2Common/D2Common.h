@@ -389,9 +389,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2BinFieldExcelStrc {
 #define D2_DEFINED_D2BitBufferStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2BitBufferStrc {
     /* 0x00 */ uint8_t * pBuffer;
-    /* 0x04 */ uint32_t nBitsInBuffer;
-    /* 0x08 */ uint32_t nCurrentPos;
-    /* 0x0C */ uint32_t nBitsAtPos;
+    /* 0x04 */ uint32_t nBitLength;
+    /* 0x08 */ uint32_t nCurByte;
+    /* 0x0C */ uint32_t nCurBit;
     /* 0x10 */ BOOL bEnd;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2BitBufferStrc
@@ -610,7 +610,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x0B8 */ struct D2TxtLinkStrc * pTxtHireDescLink;
     /* 0x0BC */ struct D2StatesTxt * pTxtStates;
     /* 0x0C0 */ struct D2TxtLinkStrc * pTxtStatesLink;
-    /* 0x0C4 */ int nTxtStatesSize;
+    /* 0x0C4 */ int nStates;
     /* 0x0C8 */ struct D2StatesDataTbls * pStatesDataTbls;
     /* 0x0CC */ struct D2StatesDataTbls * pSingleStateDataTbl[40];
     /* 0x16C */ struct D2AllStatesDataTbl * pAllStatesDataTblFlag0x04;
@@ -636,7 +636,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x194 */ struct D2SoundsTxtSmall * pTxtSounds;
     /* 0x198 */ struct D2TxtLinkStrc * pTxtSoundsLink;
     /* 0x19C */ int nTxtSoundsSize;
-    /* 0x1A0 */ struct D2HirelingTxt * pTxtHireling;
+    /* 0x1A0 */ struct D2HirelingTxt * ptHirelingStats;
     /* 0x1A4 */ int nTxtHirelingSize;
     /* 0x1A8 */ int nTxtHirelingIdLines[512];
     /* 0x9A8 */ struct D2NpcTxt * pTxtNpc;
@@ -645,11 +645,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x9B4 */ struct D2TxtLinkStrc * pTxtColorsLink;
     /* 0x9B8 */ struct D2TxtLinkStrc * pTxtMonsterTblsLink;
     /* 0x9BC */ struct D2ParsedTreasureClassStrc * pParsedTreasureClass;
-    /* 0x9C0 */ int nParsedTreasureClassSize;
+    /* 0x9C0 */ int nTreasureClassExTbl;
     /* 0x9C4 */ D2ParsedDifficultyTreasureClassStrc pParsedTreasureClassDiffActChestABC;
     /* 0xA78 */ struct D2MonStatsTxt * pTxtMonStats;
     /* 0xA7C */ struct D2TxtLinkStrc * pTxtMonStatsLink;
-    /* 0xA80 */ int nTxtMonStatsSize;
+    /* 0xA80 */ int nMonsterStats;
     /* 0xA84 */ struct D2MonSoundsTxt * pTxtMonSounds;
     /* 0xA88 */ struct D2TxtLinkStrc * pTxtMonSoundsLink;
     /* 0xA8C */ int nTxtMonSoundsSize;
@@ -665,7 +665,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xAD4 */ struct D2SuperUniquesTxt * pTxtSuperUniques;
     /* 0xAD8 */ struct D2TxtLinkStrc * pTxtSuperUniquesLink;
     /* 0xADC */ int nTxtSuperUniquesSize;
-    /* 0xAE0 */ uint16_t aTxtSuperUniquesHardcoded[66];
+    /* 0xAE0 */ uint16_t pwSuperUniqueLookup[66];
     /* 0xB64 */ struct D2MissilesTxt * pTxtMissiles;
     /* 0xB68 */ struct D2TxtLinkStrc * pTxtMissilesLink;
     /* 0xB6C */ int nTxtMissilesSize;
@@ -678,10 +678,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xB88 */ int nMonSeqMonsterTblsSize;
     /* 0xB8C */ struct D2SkillDescTxt * pTxtSkillDesc;
     /* 0xB90 */ struct D2TxtLinkStrc * pTxtSkillDescLink;
-    /* 0xB94 */ int nTxtSkillDescSize;
+    /* 0xB94 */ int nNumSkillDesc;
     /* 0xB98 */ struct D2SkillsTxt * pTxtSkills;
     /* 0xB9C */ struct D2TxtLinkStrc * pTxtSkillsLink;
-    /* 0xBA0 */ int nTxtSkillsCount;
+    /* 0xBA0 */ int nNumSkills;
     /* 0xBA4 */ struct D2SkillsPerClassCounter * pSkillsPerClassCounter;
     /* 0xBA8 */ int nSkillCountMaxPerClass;
     /* 0xBAC */ int16_t * pSkillsPerClassStrc;
@@ -698,10 +698,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xBD8 */ short * pItemStatCostDescPriority;
     /* 0xBDC */ int nItemStatCostDescPrioritySize;
     /* 0xBE0 */ struct D2MonEquipTxt * pTxtMonEquip;
-    /* 0xBE4 */ int nTxtMonEquipSize;
+    /* 0xBE4 */ int nMonEquip;
     /* 0xBE8 */ struct D2PetTypeTxt * pTxtPetType;
     /* 0xBEC */ struct D2TxtLinkStrc * pTxtPetTypeLink;
-    /* 0xBF0 */ int nTxtPetTypeSize;
+    /* 0xBF0 */ int nPetTypes;
     /* 0xBF4 */ struct D2TxtLinkStrc * pTxtItemTypesLink;
     /* 0xBF8 */ struct D2ItemTypesTxt * pTxtItemTypes;
     /* 0xBFC */ int nTxtItemTypesSize;
@@ -709,13 +709,13 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xC04 */ void * pTxtItemTypesUnknown;
     /* 0xC08 */ struct D2TxtLinkStrc * pTxtSetsLink;
     /* 0xC0C */ struct D2SetsTxt * pTxtSets;
-    /* 0xC10 */ int nTxtSetsSize;
+    /* 0xC10 */ int nNumSets;
     /* 0xC14 */ struct D2TxtLinkStrc * pTxtSetItemsLink;
     /* 0xC18 */ struct D2SetItemsTxt * pTxtSetItems;
-    /* 0xC1C */ int nTxtSetItemsSize;
+    /* 0xC1C */ int nNumSetItems;
     /* 0xC20 */ struct D2TxtLinkStrc * pTxtUniqueItemsLink;
     /* 0xC24 */ struct D2UniqueItemsTxt * pTxtUniqueItems;
-    /* 0xC28 */ int nTxtUniqueItemsSize;
+    /* 0xC28 */ int nNumUniqueItems;
     /* 0xC2C */ struct D2TxtLinkStrc * pTxtMonPropLink;
     /* 0xC30 */ struct D2MonPropTxt * pTxtMonProp; // structure need to be checked if it spawns properly
     /* 0xC34 */ int nTxtMonPropSize;
@@ -786,7 +786,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActStrc {
     /* 0x18 */ D2DrlgTileDataStrc sTileCache; // Cached tile data, initialized via InitCache
     /* 0x48 */ struct D2DrlgStrc * pDrlg; // DRLG act misc controller
     /* 0x4C */ void (__fastcall *pCallback)(struct ROOM *); // Room allocation callback function
-    /* 0x50 */ int bClientSide; // BOOL - TRUE if client-side act
+    /* 0x50 */ int fClient; // BOOL - TRUE if client-side act
     /* 0x54 */ int bRoomDirty; // BOOL - Set to 1 when a room is allocated (AllocRoom)
     /* 0x58 */ int bDrlgDeleteIsSet; // BOOL - Set when DRLG delete is pending
     /* 0x5C */ struct D2PoolManagerStrc * pMemory; // Server memory pool manager
@@ -907,8 +907,8 @@ struct D2DrlgFileStrc {
     /* 0x00 */ int nAct; // DS1 act field (version >= 10). Values 1 or 2 enable tag/subst layer.
     /* 0x04 */ void * pDS1File; // Raw loaded DS1 file buffer. Freed with FreeClientMemory.
     /* 0x08 */ int unk0x08; // Unused/zeroed. Never written after memset init.
-    /* 0x0C */ int nWidth; // DS1 width in cells (from DS1 header DWORD at +0x04)
-    /* 0x10 */ int nHeight; // DS1 height in cells (from DS1 header DWORD at +0x08)
+    /* 0x0C */ int nSizeX; // DS1 width in cells (from DS1 header DWORD at +0x04)
+    /* 0x10 */ int nSizeY; // DS1 height in cells (from DS1 header DWORD at +0x08)
     /* 0x14 */ int nWallLayers; // Number of wall layers (1-4, capped at 4)
     /* 0x18 */ int nFloorLayers; // Number of floor layers (1-2, default 1)
     /* 0x1C */ void * pTileTypeLayer[4]; // Wall orientation/direction data pointers per wall layer
@@ -1037,14 +1037,14 @@ struct D2DrlgLevelStrc {
     /* 0x004 */ uint32_t dwFlags;
     /* 0x008 */ int nRoomExCount;
     /* 0x00C */ uint32_t nActiveCount;
-    /* 0x010 */ struct D2RoomExStrc * pRoomExFirst;
+    /* 0x010 */ struct D2RoomExStrc * ptRoomFirst;
     /* 0x014 */ D2DrlgLevelDataUnion pDrlgLevelData; // Union: struct D2LvlMazeTxt* (maze), struct D2DrlgLevelDataPresetArea* (preset), struct D2DrlgLevelDataWildernessLevel* (wilderness)
     /* 0x018 */ uint32_t nUnknown_018;
     /* 0x01C */ D2DrlgCoordsStrc sCoordinatesAndSize;
     /* 0x02C */ D2DrlgSpawnPointStrc aSpawnPoints[32]; // D2DrlgSpawnPointStrc[32] - 32 spawn points, 12 bytes each = 384 total
     /* 0x1AC */ struct D2DrlgLevelStrc * pLevelNext;
     /* 0x1B0 */ struct D2DrlgMapStrc * pDrlgMapFirst; // Head of linked list of DrlgMap entries for this level
-    /* 0x1B4 */ struct D2DrlgStrc * pDrlg;
+    /* 0x1B4 */ struct D2DrlgStrc * ptDrlg;
     /* 0x1B8 */ uint32_t nSpecialPresetCellCount;
     /* 0x1BC */ void * pnJungleDefs;
     /* 0x1C0 */ int nLevelType;
@@ -1065,7 +1065,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgMapStrc {
     /* 0x00 */ int nNumber; // LvlPrest ID
     /* 0x04 */ int nRandomMapFileSelector; // Randomly selected file index from pTxtLevelPrest->Files
     /* 0x08 */ struct D2LvlPrestTxt * pTxtLevelPrest;
-    /* 0x0C */ struct D2DrlgFileStrc * pDrlgFile; // Loaded DS1 file data
+    /* 0x0C */ struct D2DrlgFileStrc * ptFile; // Loaded DS1 file data
     /* 0x10 */ int nRealOffsetX; // World X position
     /* 0x14 */ int nRealOffsetY; // World Y position
     /* 0x18 */ int nSizeX; // Width in tiles
@@ -1386,10 +1386,10 @@ struct D2DynamicPathStrc {
     /* 0x028 */ int dwPathPoints; // Number of path points (max 77)
     /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by SyncPathFromServer
     /* 0x030 */ struct UNIT * hUnit; // Unit that owns this path
-    /* 0x034 */ int nFlags; // eD2DynamicPathFlags bitmask
+    /* 0x034 */ int dwFlags; // eD2DynamicPathFlags bitmask
     /* 0x038 */ int nSavedPathPoints; // Saved path point count, cleared during recalc
-    /* 0x03C */ int ePathType; // eD2PathTypes - current path type
-    /* 0x040 */ int dwPrevPathType; // eD2PathTypes - previous path type
+    /* 0x03C */ int eType; // eD2PathTypes - current path type
+    /* 0x040 */ int ePrevType; // eD2PathTypes - previous path type
     /* 0x044 */ int nUnitSize; // Unit collision size (from GetUnitSizeX)
     /* 0x048 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width
     /* 0x04C */ int nCollisionFlag; // Collision flag for this unit type (0x80=player, 0x100=monster)
@@ -1416,7 +1416,7 @@ struct D2DynamicPathStrc {
     /* 0x088 */ int nAcceleration; // Acceleration per tick
     /* 0x08C */ int nAccelerationCounter; // Ticks since last accel step (triggers at >4)
     /* 0x090 */ uint8_t nDist; // Dist value (settable)
-    /* 0x091 */ uint8_t nDistMax; // Max IDA* search distance
+    /* 0x091 */ uint8_t bDistMax; // Max IDA* search distance
     /* 0x092 */ uint8_t nIdaStarVariable; // IDA* search depth variable
     /* 0x093 */ uint8_t nStepNum; // Step number counter
     /* 0x094 */ uint8_t nDistance; // Distance traveled (0-255)
@@ -1536,7 +1536,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2HirelingTxt {
     /* 0x000 */ uint16_t version;
     /* 0x002 */ uint8_t field_0x2;
     /* 0x003 */ uint8_t field_0x3;
-    /* 0x004 */ int id;
+    /* 0x004 */ int nId;
     /* 0x008 */ int classId;
     /* 0x00C */ int act;
     /* 0x010 */ int difficulty;
@@ -1575,8 +1575,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2HirelingTxt {
     /* 0x0D3 */ char namefirst[32];
     /* 0x0F3 */ char namelast[32];
     /* 0x113 */ char namelastNul; // the NUL CompileTxt writes after column namelast
-    /* 0x114 */ uint16_t nNameFirst;
-    /* 0x116 */ uint16_t nNameLast;
+    /* 0x114 */ uint16_t wNameFirst;
+    /* 0x116 */ uint16_t wNameLast;
 }; D2_PACKED_END
 static_assert(sizeof(D2HirelingTxt) == 0x118, "D2HirelingTxt is 0x118 bytes");
 #endif // D2_DEFINED_D2HirelingTxt
@@ -2153,7 +2153,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LvlSubTxt {
     /* 0x044 */ int BordType;
     /* 0x048 */ int Dt1Mask;
     /* 0x04C */ int GridSize;
-    /* 0x050 */ struct D2DrlgFileStrc * pDrlgFile;
+    /* 0x050 */ struct D2DrlgFileStrc * ptFile;
     /* 0x054 */ D2DrlgGridStrc pTileTypeGrid[4];
     /* 0x0A4 */ D2DrlgGridStrc pWallGrid[4];
     /* 0x0F4 */ D2DrlgGridStrc pFloorGrid;
@@ -3196,7 +3196,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2RoomCoordListStrc {
 #pragma pack(push, 1)
 struct ROOM {
     /* 0x00 */ struct ROOM * * ppRoomList; // Array of adjacent/near active rooms
-    /* 0x04 */ uint32_t nClientsMax; // Capacity of phClients array
+    /* 0x04 */ uint32_t nMaxClients; // Capacity of phClients array
     /* 0x08 */ struct D2DrlgRoomTilesStrc * pRoomTiles; // Wall/floor/roof tile data arrays
     /* 0x0C */ int nIdleTicks; // Ticks since last client present (0 when clients in room)
     /* 0x10 */ struct D2RoomExStrc * pRoomEx; // Back-pointer to DRLG room
@@ -3210,11 +3210,11 @@ struct ROOM {
     /* 0x30 */ int dwUnk0x30; // Unknown field
     /* 0x34 */ int eFlags; // Room flags: bit0=initialized, bit1=unitInactiveProcessed, bit2=updateLocked
     /* 0x38 */ uint32_t nLastDeadGUIDs[4]; // Ring of the last four dead unit GUIDs. DUNGEON 1875 does (&base)[idx] = nUnitGUID with idx advanced as (idx + 1) & 3, so this is one array, not four scalars.
-    /* 0x48 */ struct D2ClientStrc * * phClients; // Array of client pointers (struct D2ClientStrc*[nClientsMax])
+    /* 0x48 */ struct D2ClientStrc * * phClients; // Array of client pointers (struct D2ClientStrc*[nMaxClients])
     /* 0x4C */ D2DrlgRoomCoordsStrc tCoords; // Room coordinates in subtile and tile space
     /* 0x6C */ D2SeedStrc sSeed; // Room RNG seed
     /* 0x74 */ struct UNIT * pUnitList; // Head of unit linked list (via pRoomFirstUnit)
-    /* 0x78 */ int nClientsCount; // Current number of clients in phClients array
+    /* 0x78 */ int nNumClients; // Current number of clients in phClients array
     /* 0x7C */ struct ROOM * pDrlgRoomNext; // Next room in act room linked list (D2DrlgActStrc.pRoom)
 };
 #pragma pack(pop)
@@ -4205,9 +4205,9 @@ union D2UnitDataUnion {
 #define D2_DEFINED_D2UnitFindDataStrc
 struct D2UnitFindDataStrc {
     /* 0x00 */ struct D2PoolManagerStrc * pMemory;
-    /* 0x04 */ struct D2UnitFindsStrc * pUnitsArray;
+    /* 0x04 */ struct D2UnitFindsStrc * phUnitsArray;
     /* 0x08 */ struct ROOM * pRoom;
-    /* 0x0C */ int (__fastcall *fpUnitTest)(struct UNIT *, struct D2UnitFindArgStrc *);
+    /* 0x0C */ int (__fastcall *pfnUnitTest)(struct UNIT *, struct D2UnitFindArgStrc *);
     /* 0x10 */ struct D2UnitFindArgStrc * pUnitFindArg;
     /* 0x14 */ int nFlags;
     /* 0x18 */ int nCountedUnits;
@@ -4610,7 +4610,7 @@ BOOL __stdcall DrlgRoomTestRoomCanUntile(struct D2DrlgActStrc * pDrlgAct, struct
 BOOL __stdcall DrlgRoomAreAllNearRoomsActive(struct ROOM * pRoom);
 int32_t __stdcall DrlgRoomIsUnitInactiveProcessed(struct ROOM * pRoom);
 void __stdcall DrlgRoomSetUnitInactiveProcessed(struct ROOM * pRoom, BOOL bSet);
-// Adds nClientId to the room's phClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nClientsMax). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
+// Adds nClientId to the room's phClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nMaxClients). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
 // @sourcefile .\DUNGEON\Dungeon.cpp
 void __stdcall DrlgRoomAddClientToRoom(struct ROOM * pRoom, struct D2ClientStrc * nClientId);
 // Removes nClientId from the room's phClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
@@ -5618,7 +5618,7 @@ void __stdcall InitUnitFindData(struct D2PoolManagerStrc * pMemPool, struct D2Un
 void __stdcall FreeUnitFindData(struct D2UnitFindDataStrc * pUnitFindData);
 // Predicate callback for the unit-find / nearby-unit search system. Tests one candidate pUnit against the search criteria in pUnitFindArg (center nX/nY, radius nDistance, type/state bitmask nFlags). Rejects on: result array full; out of squared range; unit type not enabled by flags; wrong life/death state (flag 0x1000 inverts to require dead); monster undead-only filter (4); missile non-targetable; not attackable (high bit) / not valid target (0x400); in-town exclusion (0x100); and a line-of-sight wall check (0x200) stepping cells via StepFieldTowardsPoint + CheckCollisionBlockPlayerMissile. Optionally invokes a custom fpUnitTest (0x800). On pass, increments pUnitFindArg->nIndex and returns 1; else 0.
 int32_t __stdcall TestUnit(struct UNIT * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
-// Searches the room containing pUnitFindData->pRoom and all adjacent rooms for units passing a caller-supplied filter. If the source room is out of the search range only the source room is checked; otherwise DrlgRoomGetAdjacentRoomsList is used. For each in-range room iterates the room's unit linked-list, calling fpUnitTest (or TestUnit if NULL), accumulating matching units in pUnitFindData->pUnitsArray (auto-expanded via ExpandUnitFinds). Returns and stores the total found count. Aborts with an unrecoverable error if pUnitFindData is NULL or fpUnitTest fails IsBadCodePtr.
+// Searches the room containing pUnitFindData->pRoom and all adjacent rooms for units passing a caller-supplied filter. If the source room is out of the search range only the source room is checked; otherwise DrlgRoomGetAdjacentRoomsList is used. For each in-range room iterates the room's unit linked-list, calling fpUnitTest (or TestUnit if NULL), accumulating matching units in pUnitFindData->phUnitsArray (auto-expanded via ExpandUnitFinds). Returns and stores the total found count. Aborts with an unrecoverable error if pUnitFindData is NULL or fpUnitTest fails IsBadCodePtr.
 // @blizzard UnitFindCullRange
 int32_t __stdcall UnitFindCullRange(struct D2UnitFindDataStrc * pUnitFindData);
 } // namespace D2Common::Units::UnitFinds
@@ -5648,7 +5648,7 @@ namespace D2Common::DATATBLS::DataTbls {
 #ifndef D2_DEFINED_INLINE_00452040
 #define D2_DEFINED_INLINE_00452040
 __attribute__((noinline)) inline D2StatesTxt * __fastcall StatesGetLine(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
       return ITEMS::Items::sgptDataTable->pTxtStates + eState;
     }
 
@@ -5679,7 +5679,7 @@ __attribute__((noinline)) inline int32_t __fastcall D2ApplyPercent(int32_t nValu
 #ifndef D2_DEFINED_INLINE_004e6c70
 #define D2_DEFINED_INLINE_004e6c70
 inline int32_t __fastcall GetSkillParam4(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5704,7 +5704,7 @@ namespace D2Common::DATATBLS::ItemTbls {
 #ifndef D2_DEFINED_INLINE_00483410
 #define D2_DEFINED_INLINE_00483410
 __attribute__((noinline)) inline D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId) {
-    if (nSetId >= 0 && nSetId < ITEMS::Items::sgptDataTable->nTxtSetsSize) {
+    if (nSetId >= 0 && nSetId < ITEMS::Items::sgptDataTable->nNumSets) {
       return ITEMS::Items::sgptDataTable->pTxtSets + nSetId;
     }
 
@@ -5714,7 +5714,7 @@ __attribute__((noinline)) inline D2SetsTxt * __fastcall GetSetsLine(int32_t nSet
 #ifndef D2_DEFINED_INLINE_00483440
 #define D2_DEFINED_INLINE_00483440
 __attribute__((noinline)) inline D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId) {
-    if (nSetItemId >= 0 && nSetItemId < ITEMS::Items::sgptDataTable->nTxtSetItemsSize) {
+    if (nSetItemId >= 0 && nSetItemId < ITEMS::Items::sgptDataTable->nNumSetItems) {
       return ITEMS::Items::sgptDataTable->pTxtSetItems + nSetItemId;
     }
 
@@ -5724,7 +5724,7 @@ __attribute__((noinline)) inline D2SetItemsTxt * __fastcall GetSetItemsLine(int3
 #ifndef D2_DEFINED_INLINE_00483470
 #define D2_DEFINED_INLINE_00483470
 inline D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFileIndex) {
-    if (nFileIndex >= 0 && nFileIndex < ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize) {
+    if (nFileIndex >= 0 && nFileIndex < ITEMS::Items::sgptDataTable->nNumUniqueItems) {
       return ITEMS::Items::sgptDataTable->pTxtUniqueItems + nFileIndex;
     }
 
@@ -5748,7 +5748,7 @@ namespace D2Common::DATATBLS::MonsterTbls {
 #ifndef D2_DEFINED_INLINE_00451f80
 #define D2_DEFINED_INLINE_00451f80
 __attribute__((noinline)) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
-    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats) {
       return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
     }
 
@@ -5758,7 +5758,7 @@ __attribute__((noinline)) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int3
 #ifndef D2_DEFINED_INLINE_00457490
 #define D2_DEFINED_INLINE_00457490
 inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -5769,7 +5769,7 @@ inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonSt
 #ifndef D2_DEFINED_INLINE_00463900
 #define D2_DEFINED_INLINE_00463900
 __attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassId) {
-    if (!(nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return nClassId;
     }
 
@@ -5780,7 +5780,7 @@ __attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassI
 #ifndef D2_DEFINED_INLINE_004e6c50
 #define D2_DEFINED_INLINE_004e6c50
 inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId) {
-    if (!(nMonStatsId < 0 || nMonStatsId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nMonStatsId < 0 || nMonStatsId >= ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return nMonStatsId;
     }
 
@@ -5794,7 +5794,7 @@ namespace D2Common::Monsters::MONSTERS {
 #define D2_DEFINED_INLINE_0054da60
 inline int32_t __fastcall GetMonsterClassByDifficulty(int32_t nMonstatId, int32_t nDifficulty) {
     int nDiffStep;
-    D2MonStatsTxt* pMonStatLine = nMonstatId >= 0 && nMonstatId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonstatId : nullptr;
+    D2MonStatsTxt* pMonStatLine = nMonstatId >= 0 && nMonstatId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonstatId : nullptr;
     if (!pMonStatLine) {
       return -1;
     }
@@ -5802,7 +5802,7 @@ inline int32_t __fastcall GetMonsterClassByDifficulty(int32_t nMonstatId, int32_
     int32_t nClassId = (int32_t)pMonStatLine->BaseId;
     for (nDiffStep = 0; nDiffStep < nDifficulty; nDiffStep++) {
       nClassId = (int32_t)pMonStatLine->NextInClass;
-      pMonStatLine = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      pMonStatLine = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
       if (!pMonStatLine) {
         return nClassId;
       }
@@ -5853,7 +5853,7 @@ namespace D2Common::Skills {
 #ifndef D2_DEFINED_INLINE_0045c4b0
 #define D2_DEFINED_INLINE_0045c4b0
 __attribute__((noinline)) inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills) {
       return ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
     }
 
@@ -5863,11 +5863,11 @@ __attribute__((noinline)) inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSki
 #ifndef D2_DEFINED_INLINE_004a89d0
 #define D2_DEFINED_INLINE_004a89d0
 inline D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (pSkillsTxt) {
       int nSkillDescIdx;
       nSkillDescIdx = (int)pSkillsTxt->skilldesc;
-      if (nSkillDescIdx >= 0 && nSkillDescIdx < ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
+      if (nSkillDescIdx >= 0 && nSkillDescIdx < ITEMS::Items::sgptDataTable->nNumSkillDesc) {
         return ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescIdx;
       }
     }
@@ -5879,7 +5879,7 @@ inline D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId) {
 #define D2_DEFINED_INLINE_004aa8b0
 __attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId) {
     int32_t nMaxLevel;
-    if (!(skillId < 0 || skillId >= ITEMS::Items::sgptDataTable->nTxtSkillsCount || (nMaxLevel = (int32_t)ITEMS::Items::sgptDataTable->pTxtSkills[skillId].maxlvl , nMaxLevel <= 0))) {
+    if (!(skillId < 0 || skillId >= ITEMS::Items::sgptDataTable->nNumSkills || (nMaxLevel = (int32_t)ITEMS::Items::sgptDataTable->pTxtSkills[skillId].maxlvl , nMaxLevel <= 0))) {
       return nMaxLevel;
     }
 
@@ -5890,7 +5890,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t 
 #ifndef D2_DEFINED_INLINE_004c9460
 #define D2_DEFINED_INLINE_004c9460
 inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5901,7 +5901,7 @@ inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId) {
 #ifndef D2_DEFINED_INLINE_004cc7c0
 #define D2_DEFINED_INLINE_004cc7c0
 inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel) {
-    D2SkillsTxt* pSkillsTxtLine = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxtLine = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxtLine) {
       return 0;
     }
@@ -5915,7 +5915,7 @@ inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLe
 #ifndef D2_DEFINED_INLINE_004e6ca0
 #define D2_DEFINED_INLINE_004e6ca0
 __attribute__((noinline)) inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel) {
-    D2SkillsTxt* pSkillsTxtLine = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxtLine = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxtLine) {
       return 0;
     }
@@ -5929,7 +5929,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetSkillRange(eD2Skills eSki
 #ifndef D2_DEFINED_INLINE_004efc20
 #define D2_DEFINED_INLINE_004efc20
 inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5940,7 +5940,7 @@ inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill) {
 #ifndef D2_DEFINED_INLINE_004efc50
 #define D2_DEFINED_INLINE_004efc50
 __attribute__((noinline)) inline int32_t __fastcall GetSkilParam2(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5951,7 +5951,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetSkilParam2(eD2Skills eSki
 #ifndef D2_DEFINED_INLINE_004efc80
 #define D2_DEFINED_INLINE_004efc80
 __attribute__((noinline)) inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5962,7 +5962,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetSkilParam3(eD2Skills eSki
 #ifndef D2_DEFINED_INLINE_004efcb0
 #define D2_DEFINED_INLINE_004efcb0
 inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5976,7 +5976,7 @@ inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) 
 #ifndef D2_DEFINED_INLINE_004f4110
 #define D2_DEFINED_INLINE_004f4110
 __attribute__((noinline)) inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }

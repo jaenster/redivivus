@@ -31,7 +31,7 @@ __attribute__((noinline)) inline D2StatesTxt * __fastcall StatesGetLine(eD2State
 
 // StatesGetLine as the game inlines it at its call sites.
 static inline D2StatesTxt * TXT_States_GetLineInline(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
       return ITEMS::Items::sgptDataTable->pTxtStates + eState;
     }
 

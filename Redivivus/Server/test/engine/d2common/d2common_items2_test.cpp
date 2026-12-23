@@ -99,7 +99,7 @@ struct Quests {
         memset(aBytes, 0, sizeof(aBytes));
         memset(&tBuf, 0, sizeof(tBuf));
         tBuf.pBuffer = aBytes;
-        tBuf.nBitsInBuffer = 8 * (uint32_t)sizeof(aBytes);
+        tBuf.nBitLength = 8 * (uint32_t)sizeof(aBytes);
     }
 };
 
@@ -272,7 +272,7 @@ TEST_CASE("d2common: unique and set items take the lvl req of their row") {
     // GetSetItemsLine / GetTxtSetItemsSetIndex read the same row for a set item only.
     CHECK(CItems::GetSetItemsLine(pWard) == pSet);
     CHECK(CItems::GetTxtSetItemsSetIndex(pWard) == pSet->setIndex);
-    CItems::SetItemDataFileIndex(pWard, (DWORD)D2cTables()->nTxtSetItemsSize);
+    CItems::SetItemDataFileIndex(pWard, (DWORD)D2cTables()->nNumSetItems);
     CHECK(CItems::GetSetItemsLine(pWard) == nullptr);
     CHECK(CItems::GetTxtSetItemsSetIndex(pWard) == -1);
     CHECK(CItems::GetSetItemsLine(pGnasher) == nullptr);
@@ -860,7 +860,7 @@ TEST_CASE("d2common: the set mask has a bit per worn item of the same set") {
     ENGINE_TEST_REQUIRE_DATA();
     // Two rows of setitems.txt in one set (Civerb's Vestments starts the file).
     const D2SetItemsTxt * pFirst = D2cTables()->pTxtSetItems;
-    const int nCount = D2cTables()->nTxtSetItemsSize;
+    const int nCount = D2cTables()->nNumSetItems;
     int nOther = -1;
     for (int i = 1; i < nCount; ++i) {
         if (pFirst[i].set == pFirst[0].set) {

@@ -1308,7 +1308,7 @@ static bool sInitCopyInventoryForTrade(::SGAMEDATA * pGame, ::UNIT * pUnitStrc) 
       void* pSaveBuffer = D2_ALLOC_POOL_AT(pGame->pMemoryPool, 0x2000, ".\\PLAYER\\PlrTrade.cpp", 0x807);
       pCopy->pSaveBuffer = pSaveBuffer;
       int32_t pCopyInventory = PlayerSave::GetCopyInventory(pGame, pUnitStrc, (uint16_t*)pSaveBuffer, 0x2000, 0, 0, 0);
-      pCopy->nSaveSize = pCopyInventory;
+      pCopy->nSaveLen = pCopyInventory;
       if (pCopyInventory <= 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x809);
         exit(-1);
@@ -1713,12 +1713,12 @@ int32_t __fastcall CopyInventory(::UNIT * pUnit, uint8_t * pBuffer, int32_t nBuf
     if (!pTradeCopy) {
       return 0;
     }
-    if (!(nBufSize >= pTradeCopy->nSaveSize)) {
+    if (!(nBufSize >= pTradeCopy->nSaveLen)) {
       return 0;
     }
 
-    memcpy(pBuffer, pTradeCopy->pSaveBuffer, pTradeCopy->nSaveSize);
-    return pTradeCopy->nSaveSize;
+    memcpy(pBuffer, pTradeCopy->pSaveBuffer, pTradeCopy->nSaveLen);
+    return pTradeCopy->nSaveLen;
 }
 
 using ::D2Common::Units::GetClassIdInline;

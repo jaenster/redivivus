@@ -129,7 +129,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2HirelingTxt {
     /* 0x000 */ uint16_t version;
     /* 0x002 */ uint8_t field_0x2;
     /* 0x003 */ uint8_t field_0x3;
-    /* 0x004 */ int id;
+    /* 0x004 */ int nId;
     /* 0x008 */ int classId;
     /* 0x00C */ int act;
     /* 0x010 */ int difficulty;
@@ -168,8 +168,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2HirelingTxt {
     /* 0x0D3 */ char namefirst[32];
     /* 0x0F3 */ char namelast[32];
     /* 0x113 */ char namelastNul; // the NUL CompileTxt writes after column namelast
-    /* 0x114 */ uint16_t nNameFirst;
-    /* 0x116 */ uint16_t nNameLast;
+    /* 0x114 */ uint16_t wNameFirst;
+    /* 0x116 */ uint16_t wNameLast;
 }; D2_PACKED_END
 static_assert(sizeof(D2HirelingTxt) == 0x118, "D2HirelingTxt is 0x118 bytes");
 
@@ -1147,7 +1147,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x0B8 */ struct D2TxtLinkStrc * pTxtHireDescLink;
     /* 0x0BC */ struct D2StatesTxt * pTxtStates;
     /* 0x0C0 */ struct D2TxtLinkStrc * pTxtStatesLink;
-    /* 0x0C4 */ int nTxtStatesSize;
+    /* 0x0C4 */ int nStates;
     /* 0x0C8 */ struct D2StatesDataTbls * pStatesDataTbls;
     /* 0x0CC */ struct D2StatesDataTbls * pSingleStateDataTbl[40];
     /* 0x16C */ struct D2AllStatesDataTbl * pAllStatesDataTblFlag0x04;
@@ -1173,7 +1173,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x194 */ struct D2SoundsTxtSmall * pTxtSounds;
     /* 0x198 */ struct D2TxtLinkStrc * pTxtSoundsLink;
     /* 0x19C */ int nTxtSoundsSize;
-    /* 0x1A0 */ struct D2HirelingTxt * pTxtHireling;
+    /* 0x1A0 */ struct D2HirelingTxt * ptHirelingStats;
     /* 0x1A4 */ int nTxtHirelingSize;
     /* 0x1A8 */ int nTxtHirelingIdLines[512];
     /* 0x9A8 */ struct D2NpcTxt * pTxtNpc;
@@ -1182,11 +1182,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x9B4 */ struct D2TxtLinkStrc * pTxtColorsLink;
     /* 0x9B8 */ struct D2TxtLinkStrc * pTxtMonsterTblsLink;
     /* 0x9BC */ struct D2ParsedTreasureClassStrc * pParsedTreasureClass;
-    /* 0x9C0 */ int nParsedTreasureClassSize;
+    /* 0x9C0 */ int nTreasureClassExTbl;
     /* 0x9C4 */ D2ParsedDifficultyTreasureClassStrc pParsedTreasureClassDiffActChestABC;
     /* 0xA78 */ struct D2MonStatsTxt * pTxtMonStats;
     /* 0xA7C */ struct D2TxtLinkStrc * pTxtMonStatsLink;
-    /* 0xA80 */ int nTxtMonStatsSize;
+    /* 0xA80 */ int nMonsterStats;
     /* 0xA84 */ struct D2MonSoundsTxt * pTxtMonSounds;
     /* 0xA88 */ struct D2TxtLinkStrc * pTxtMonSoundsLink;
     /* 0xA8C */ int nTxtMonSoundsSize;
@@ -1202,7 +1202,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xAD4 */ struct D2SuperUniquesTxt * pTxtSuperUniques;
     /* 0xAD8 */ struct D2TxtLinkStrc * pTxtSuperUniquesLink;
     /* 0xADC */ int nTxtSuperUniquesSize;
-    /* 0xAE0 */ uint16_t aTxtSuperUniquesHardcoded[66];
+    /* 0xAE0 */ uint16_t pwSuperUniqueLookup[66];
     /* 0xB64 */ struct D2MissilesTxt * pTxtMissiles;
     /* 0xB68 */ struct D2TxtLinkStrc * pTxtMissilesLink;
     /* 0xB6C */ int nTxtMissilesSize;
@@ -1215,10 +1215,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xB88 */ int nMonSeqMonsterTblsSize;
     /* 0xB8C */ struct D2SkillDescTxt * pTxtSkillDesc;
     /* 0xB90 */ struct D2TxtLinkStrc * pTxtSkillDescLink;
-    /* 0xB94 */ int nTxtSkillDescSize;
+    /* 0xB94 */ int nNumSkillDesc;
     /* 0xB98 */ struct D2SkillsTxt * pTxtSkills;
     /* 0xB9C */ struct D2TxtLinkStrc * pTxtSkillsLink;
-    /* 0xBA0 */ int nTxtSkillsCount;
+    /* 0xBA0 */ int nNumSkills;
     /* 0xBA4 */ struct D2SkillsPerClassCounter * pSkillsPerClassCounter;
     /* 0xBA8 */ int nSkillCountMaxPerClass;
     /* 0xBAC */ int16_t * pSkillsPerClassStrc;
@@ -1235,10 +1235,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xBD8 */ short * pItemStatCostDescPriority;
     /* 0xBDC */ int nItemStatCostDescPrioritySize;
     /* 0xBE0 */ struct D2MonEquipTxt * pTxtMonEquip;
-    /* 0xBE4 */ int nTxtMonEquipSize;
+    /* 0xBE4 */ int nMonEquip;
     /* 0xBE8 */ struct D2PetTypeTxt * pTxtPetType;
     /* 0xBEC */ struct D2TxtLinkStrc * pTxtPetTypeLink;
-    /* 0xBF0 */ int nTxtPetTypeSize;
+    /* 0xBF0 */ int nPetTypes;
     /* 0xBF4 */ struct D2TxtLinkStrc * pTxtItemTypesLink;
     /* 0xBF8 */ struct D2ItemTypesTxt * pTxtItemTypes;
     /* 0xBFC */ int nTxtItemTypesSize;
@@ -1246,13 +1246,13 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xC04 */ void * pTxtItemTypesUnknown;
     /* 0xC08 */ struct D2TxtLinkStrc * pTxtSetsLink;
     /* 0xC0C */ struct D2SetsTxt * pTxtSets;
-    /* 0xC10 */ int nTxtSetsSize;
+    /* 0xC10 */ int nNumSets;
     /* 0xC14 */ struct D2TxtLinkStrc * pTxtSetItemsLink;
     /* 0xC18 */ struct D2SetItemsTxt * pTxtSetItems;
-    /* 0xC1C */ int nTxtSetItemsSize;
+    /* 0xC1C */ int nNumSetItems;
     /* 0xC20 */ struct D2TxtLinkStrc * pTxtUniqueItemsLink;
     /* 0xC24 */ struct D2UniqueItemsTxt * pTxtUniqueItems;
-    /* 0xC28 */ int nTxtUniqueItemsSize;
+    /* 0xC28 */ int nNumUniqueItems;
     /* 0xC2C */ struct D2TxtLinkStrc * pTxtMonPropLink;
     /* 0xC30 */ struct D2MonPropTxt * pTxtMonProp; // structure need to be checked if it spawns properly
     /* 0xC34 */ int nTxtMonPropSize;

@@ -60,7 +60,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
     static const int kDistanceSets[3][3] = {{2, 10, 25}, {1, 6, 16}, {2, 10, 25}};
     const int(&kDistances)[3] = kDistanceSets[nVariant];
     const int nStates = nVariant == 1 ? 12 : 7;
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     const eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(f.Room());
     for (int nClass = nFirst; nClass <= nLast && nClass < nRows; nClass++) {
         if (Skips(nClass)) {

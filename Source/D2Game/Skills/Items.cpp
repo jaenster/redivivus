@@ -920,7 +920,7 @@ static BOOL __stdcall sGenerateSetItem(D2ItemGenContextStrc * pItemGenContext, :
     uint32_t nItemCode = pItemsTxt->dwCode;
     int32_t nItemLvl = D2Common::ITEMS::Items::GetItemDataItemLevel(pUnit);
     D2SetItemsTxt* pSetItemTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems;
-    int nSetItemsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtSetItemsSize;
+    int nSetItemsCount = D2Common::ITEMS::Items::sgptDataTable->nNumSetItems;
     int nSetItemIdx = 0;
     if (nSetItemsCount <= 0) {
       return 0;
@@ -1003,7 +1003,7 @@ BOOL __stdcall GenerateLegacySetItem(::UNIT * pItem) {
     D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_maxdurability, nNewMaxDurability, 0);
     D2SetsTxt* pSetsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSets;
     int nSet = 0;
-    for (; nSet < D2Common::ITEMS::Items::sgptDataTable->nTxtSetsSize; nSet++) {
+    for (; nSet < D2Common::ITEMS::Items::sgptDataTable->nNumSets; nSet++) {
       if (pSetsTxt[nSet].version >= 100) {
         break;
       }

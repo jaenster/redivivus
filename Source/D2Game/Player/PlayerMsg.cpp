@@ -1570,7 +1570,7 @@ static int32_t sCheckIfCanBeSkilled(::UNIT * pUnit, eD2Skills eSkill) {
     BOOL _bCanSkill;
     bool bSkillBound;
     bool bCanSkill;
-    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       _bSkillBound = SKILLS::SkillsServer::IsSkillBoundToClass(pUnit, eSkill);
       if (!_bSkillBound) {
         return 3;
@@ -1590,7 +1590,7 @@ static int32_t sCheckIfCanBeSkilled(::UNIT * pUnit, eD2Skills eSkill) {
 
 // Rejects a skill id outside Skills.txt, one the unit does not own from dwOwnerGUID, or one it has no level in.
 static inline eD2ServerIncomingStatus PlrMsgCheckOwnedSkill(::UNIT * pUnit, int nSkillId, uint32_t dwOwnerGUID) {
-    if (nSkillId < 0 || nSkillId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if (nSkillId < 0 || nSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
@@ -4083,7 +4083,7 @@ eD2ServerIncomingStatus __fastcall ReceiveResetNpcIntroFlag(::SGAMEDATA * pGame,
     if (nSize != 3) {
       return eResult;
     }
-    if ((int)(uint32_t)pPacket->nNpcId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if ((int)(uint32_t)pPacket->nNpcId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return SERVERSTATUS_BAD_DATA;
     }
 
@@ -4188,9 +4188,9 @@ eD2ServerIncomingStatus __fastcall ReceiveSetHotkey(::SGAMEDATA * pGame, ::UNIT 
     if (nRawSkillData >> 0x10 <= 0xf) {
       D2SkillStrc* pSkill;
       eSkill = nRawSkillData & 0x7fff;
-      if ((int)eSkill > D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      if ((int)eSkill > D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         eSkill = ~SKILL_Attack;
-      } else if (eSkill != ~SKILL_Attack && ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount || (pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, nHotkeyResult) , !pSkill))) {
+      } else if (eSkill != ~SKILL_Attack && ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills || (pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, nHotkeyResult) , !pSkill))) {
         return SERVERSTATUS_BAD_PARAMS;
       }
 

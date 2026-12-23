@@ -86,7 +86,7 @@ TEST_CASE("quests: A4Q2 InitData wires the Terror's End slot") {
     CHECK(tQuest.nStateFlag == 0);
     CHECK(tQuest.nQuestIdReal == QUEST_TerrorsEnd);
     CHECK(tQuest.nInitNo == 4);
-    CHECK(tQuest.fpActiveFilter == A4Q2::ActiveFilter);
+    CHECK(tQuest.pActiveFilter == A4Q2::ActiveFilter);
     CHECK(tQuest.pSequence == A4Q2::SequenceFilter);
     CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0] == A4Q2::NpcActivateCallback);
     CHECK(tQuest.sStateFunctions.fpQuestStateHandler[2] == A4Q2::NpcDeactivateCallback);

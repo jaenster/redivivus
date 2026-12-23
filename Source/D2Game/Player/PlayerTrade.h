@@ -48,7 +48,7 @@ struct D2TradeItemUidPairStrc {
 #ifndef D2_DEFINED_D2TradeRecordStrc
 #define D2_DEFINED_D2TradeRecordStrc
 struct D2TradeRecordStrc {
-    /* 0x00 */ int32_t nSaveSize;
+    /* 0x00 */ int32_t nSaveLen;
     /* 0x04 */ void * pSaveBuffer;
     /* 0x08 */ struct D2TradeItemUidPairStrc * pUidPairList;
     /* 0x0C */ uint32_t nGoldOffered;

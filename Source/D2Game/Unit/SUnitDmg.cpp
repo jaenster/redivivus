@@ -330,7 +330,7 @@ int32_t __fastcall DamageGetMonsterColdEffect(::SGAMEDATA * pGame, ::UNIT * pMon
     if (pMonster && UnitGetType(pMonster) == UNIT_MONSTER) {
       int nVictimClassId;
       nVictimClassId = UnitGetClass(pMonster);
-      D2MonStatsTxt* pMonStatsTxt = nVictimClassId >= 0 && nVictimClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nVictimClassId : nullptr;
+      D2MonStatsTxt* pMonStatsTxt = nVictimClassId >= 0 && nVictimClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nVictimClassId : nullptr;
       if (pMonStatsTxt) {
         return (int)pMonStatsTxt->aColdEffect[pGame->nDifficulty];
       }
@@ -354,7 +354,7 @@ static void __stdcall sDamageApplyCold(::UNIT * pUnit, int32_t nColdLength, ::UN
       nColdEffectPct = -0x32;
     } else {
       const int nMonClassId = UnitGetClass(pUnit2);
-      D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
+      D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
       if (!pMonStatsTxt) {
         nColdEffectPct = -0x32;
       } else {
@@ -631,7 +631,7 @@ static void sDamageApplyUndeadBonusDamage(D2DamageStrc * pDamage, ::UNIT * pUnit
 static inline D2MonStatsTxt * DAMAGE_GetUnitMonStatsTxt(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       const int nClassId = UnitGetClass(pUnit);
-      return nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      return nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     }
     return nullptr;
 }
@@ -1811,7 +1811,7 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttac
     if (pAttacker) {
       Monsters::AwardKillExperience(pAttacker, pUnit, pGame);
       GAME::Arena::KillHandler(pGame, pAttacker, pUnit);
-      if ((uint32_t)UnitGetClass(pUnit) < (uint32_t)D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && UnitGetType(pAttacker) == UNIT_PLAYER) {
+      if ((uint32_t)UnitGetClass(pUnit) < (uint32_t)D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && UnitGetType(pAttacker) == UNIT_PLAYER) {
         D2Common::Txt::Cube::DebugTraceHitRoll(pAttacker, UnitGetClass(pUnit));
       }
     }
@@ -2816,9 +2816,9 @@ BOOL __fastcall DamageApplyAreaOfEffectDamage(::SGAMEDATA * pGame, ::UNIT * pUni
     }
 
     for (int i = 0; i < sUnitFindData.nCountedUnits; i++) {
-      if ((pOwnerOwner != sUnitFindData.pUnitsArray->aFoundUnitsList[i] || bHitOwnerOwner) && (pOwner != sUnitFindData.pUnitsArray->aFoundUnitsList[i] || bHitOwner)
-          && SUnit::CheckIfCanAttackTarget(pGame, pOwner, sUnitFindData.pUnitsArray->aFoundUnitsList[i])
-          && D2Common::Skills::HasLineOfSightToUnit(nCenterX, nCenterY, sUnitFindData.pUnitsArray->aFoundUnitsList[i], 0x805)) {
+      if ((pOwnerOwner != sUnitFindData.phUnitsArray->aFoundUnitsList[i] || bHitOwnerOwner) && (pOwner != sUnitFindData.phUnitsArray->aFoundUnitsList[i] || bHitOwner)
+          && SUnit::CheckIfCanAttackTarget(pGame, pOwner, sUnitFindData.phUnitsArray->aFoundUnitsList[i])
+          && D2Common::Skills::HasLineOfSightToUnit(nCenterX, nCenterY, sUnitFindData.phUnitsArray->aFoundUnitsList[i], 0x805)) {
         D2DamageStrc sDamage = *pDamage;
         if (pfnProc) {
           if (IsBadCodePtr((FARPROC)pfnProc)) {
@@ -2826,12 +2826,12 @@ BOOL __fastcall DamageApplyAreaOfEffectDamage(::SGAMEDATA * pGame, ::UNIT * pUni
             exit(-1);
           }
 
-          if (pfnProc(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i])) {
-            MISSILES::MissilesMode::ApplyMissileHitDamage(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i], &sDamage);
+          if (pfnProc(pGame, pUnit, sUnitFindData.phUnitsArray->aFoundUnitsList[i])) {
+            MISSILES::MissilesMode::ApplyMissileHitDamage(pGame, pUnit, sUnitFindData.phUnitsArray->aFoundUnitsList[i], &sDamage);
             bAnyHit = TRUE;
           }
         } else {
-          MISSILES::MissilesMode::ApplyMissileHitDamage(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i], &sDamage);
+          MISSILES::MissilesMode::ApplyMissileHitDamage(pGame, pUnit, sUnitFindData.phUnitsArray->aFoundUnitsList[i], &sDamage);
           bAnyHit = TRUE;
         }
       }
@@ -2849,7 +2849,7 @@ void __fastcall DamageAddSkillBonusDamage(::UNIT * pUnit, eD2Skills eSkill, int3
 
 // 1.14d mac: 00280969
 void __fastcall SkillCalcDamageForEvent(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, eD2Skills eSkill, int32_t nSkillLevel, D2DamageStrc * pDamage) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
     }
@@ -3059,15 +3059,15 @@ void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, ::UNIT * pUnit, D
         return;
       }
     }
-    if (pPartyExp->nPlayers >= D2_MAX_PLAYERS) {
+    if (pPartyExp->nMembers >= D2_MAX_PLAYERS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf25);
       exit(-1);
     }
 
-    pPartyExp->pPlayers[pPartyExp->nPlayers] = pUnit;
-    pPartyExp->nPlayerLevels[pPartyExp->nPlayers] = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
-    pPartyExp->nPlayerLevelSum += pPartyExp->nPlayerLevels[pPartyExp->nPlayers];
-    pPartyExp->nPlayers++;
+    pPartyExp->pPlayers[pPartyExp->nMembers] = pUnit;
+    pPartyExp->nPlayerLevels[pPartyExp->nMembers] = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    pPartyExp->nPlayerLevelSum += pPartyExp->nPlayerLevels[pPartyExp->nMembers];
+    pPartyExp->nMembers++;
 }
 
 // Distributes kill XP among all party members near the victim. Calls ExperienceLoopOverPlayers to collect eligible players into D2PartyExperienceStrc. For a solo kill, computes and grants XP directly. For parties, computes each member's share proportionally by level and calls sPlayerUpdateExperience per member.
@@ -3077,11 +3077,11 @@ static void __stdcall sPartyShareExperience(::SGAMEDATA * pGame, ::UNIT * pUnit,
     memset(&sParty, 0, sizeof(sParty));
     sParty.pVictim = pVictim;
     Party::IteratePartyMembersInSameLevel(pGame, pUnit, (pfnPartyMemberFilter)ExperienceLoopOverPlayers, &sParty);
-    if (sParty.nPlayers <= 0 || sParty.nPlayerLevelSum <= 0) {
+    if (sParty.nMembers <= 0 || sParty.nPlayerLevelSum <= 0) {
       return;
     }
 
-    if (sParty.nPlayers == 1) {
+    if (sParty.nMembers == 1) {
       sPlayerUpdateExperience(pGame, pUnit, nAttackerLevel, sCalcExperienceForUnit(pGame, pUnit, nAttackerLevel, nVictimLevel, nBaseExperience));
       return;
     }
@@ -3091,10 +3091,10 @@ static void __stdcall sPartyShareExperience(::SGAMEDATA * pGame, ::UNIT * pUnit,
     // (above 1.6 million experience at sixteen members), so it is taken in 64 bits.
     int nExperience = (int)(nBaseExperience + 89 * (int64_t)nBaseExperience * (sParty.nPlayers - 1) / 256);
 #else
-    int nExperience = nBaseExperience + 89 * nBaseExperience * (sParty.nPlayers - 1) / 256;
+    int nExperience = nBaseExperience + 89 * nBaseExperience * (sParty.nMembers - 1) / 256;
 #endif
     float fMultiplier = (float)nExperience / (float)sParty.nPlayerLevelSum;
-    for (int i = 0; i < sParty.nPlayers; ++i) {
+    for (int i = 0; i < sParty.nMembers; ++i) {
       int32_t nPlayerLevel = sParty.nPlayerLevels[i];
       ::UNIT* pPartyPlayer = sParty.pPlayers[i];
       uint32_t nXpForPlayer = sCalcExperienceForUnit(pGame, pPartyPlayer, nPlayerLevel, nVictimLevel, (int)((float)nPlayerLevel * fMultiplier));

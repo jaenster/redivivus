@@ -312,8 +312,8 @@ struct D2AutomapCellStrc {
     /* 0x06 */ short xPixel;
     /* 0x08 */ short yPixel;
     /* 0x0A */ short sBalence;
-    /* 0x0C */ struct D2AutomapCellStrc * pLess;
-    /* 0x10 */ struct D2AutomapCellStrc * pMore;
+    /* 0x0C */ struct D2AutomapCellStrc * ptLess;
+    /* 0x10 */ struct D2AutomapCellStrc * ptMore;
 };
 #endif // D2_DEFINED_D2AutomapCellStrc
 #ifndef D2_DEFINED_D2AutomapLayerStrc
@@ -663,7 +663,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x174 */ struct UNIT * pPlayer;
     /* 0x178 */ int dwSave; // Save type flags
     /* 0x17C */ struct D2SaveFileHeaderStrc * pSaveGame;
-    /* 0x180 */ int nSaveOpenSize; // Bytes received so far
+    /* 0x180 */ int nOpenSize; // Bytes received so far
     /* 0x184 */ int nSaveCurrentSize;
     /* 0x188 */ int nFileSize;
     /* 0x18C */ int32_t nSaveChecksum;
@@ -677,7 +677,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x1AD */ uint8_t unk0x1AD; // read/written only by GetUnk0x1AD/SetUnk0x1AD
     /* 0x1AE */ uint8_t nPad1AE[2];
     /* 0x1B0 */ int dwRoomTicker; // Incremented each game loop
-    /* 0x1B4 */ struct ROOM * pRoom; // Current room of player
+    /* 0x1B4 */ struct ROOM * hRoom; // Current room of player
     /* 0x1B8 */ struct D2PacketListStrc * pDispatchList;
     /* 0x1BC */ struct D2PacketListStrc * pPacketList;
     /* 0x1C0 */ struct D2PacketListStrc * pEmpty; // Free packet list pool
@@ -698,8 +698,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x488 */ int dwCreateTime; // Character creation timestamp
     /* 0x48C */ D2PlayerBasicsData tPlayerBasics; // held in place: GetPlayerBasicsData returns pClient + 0x48C (LEA 0x539353); 0x1C bytes, pNext follows
     /* 0x4A8 */ struct D2ClientStrc * pNext; // Next in game client list
-    /* 0x4AC */ struct D2ClientStrc * pServerNext; // Next in server bucket by ID
-    /* 0x4B0 */ struct D2ClientStrc * pNextInListByName; // Next in server bucket by name hash
+    /* 0x4AC */ struct D2ClientStrc * ptSrvNext; // Next in server bucket by ID
+    /* 0x4B0 */ struct D2ClientStrc * ptSrvByNameNext; // Next in server bucket by name hash
     /* 0x4B4 */ D2QServerClientStrcExt tQServerExt; // QSERVER-only runtime heartbeat/ping extension block
     /* 0x508 */ int nExpLoss;
     /* 0x50C */ int dwLangId;
@@ -958,7 +958,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GameRecordEntryStrc {
 #define D2_DEFINED_D2GameRecordFileHeaderStrc
 struct D2GameRecordFileHeaderStrc {
     /* 0x00 */ int nVersion; // must be 1
-    /* 0x04 */ int nBlockCount; // signed JLE/JL loop bound
+    /* 0x04 */ int nHolders; // signed JLE/JL loop bound
     /* 0x08 */ int nLastBlockEntries;
     /* 0x0C */ int nStepCount;
     /* 0x10 */ uint32_t dwSeed; // SetupRecording pushes it after loading
@@ -969,7 +969,7 @@ struct D2GameRecordFileHeaderStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GameRecordStrc {
     /* 0x0000 */ D2GameRecordEntryStrc pEntry[500];
     /* 0x1F40 */ int nEntrySize;
-    /* 0x1F44 */ int nPlaybackIndex;
+    /* 0x1F44 */ int nRecordReadCurr;
     /* 0x1F48 */ struct D2GameRecordStrc * pNext;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2GameRecordStrc
@@ -1055,7 +1055,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxDataStrc {
     /* 0x30 */ uint32_t nFrameCount; // frames in the loaded sprite: SPRITECACHE_FindByHash copies it from the cache entry byte +0x24; sCalcSpriteBounds halts (line 0x5df) when the requested frame exceeds it
     /* 0x34 */ struct DC6 * pDC6; // DC6 sprite file pointer
     /* 0x38 */ int bLoaded; // Sprite loaded/valid flag
-    /* 0x3C */ struct DC6Block * pDC6Block; // DC6 frame block (specific frame data, loaded by sprite cache)
+    /* 0x3C */ struct DC6Block * hCel; // DC6 frame block (specific frame data, loaded by sprite cache)
     /* 0x40 */ int nDirection; // direction in 1/64 turns (0..0x3f): scaled nDirection*nDirections>>6 to a sprite direction (GetOrLoadSprite/PrecacheSpriteSync), bounded < 0x40 in GetDC6BlockFromGfxData; used directly as the frame for UNIT_ITEM in LoadCelFileAndCache
     /* 0x44 */ uint32_t dwRenderFlags; // Rendering flags: bit1=apply palette color transform
 }; D2_PACKED_END
@@ -2168,7 +2168,7 @@ struct D2ItemWeaponClassCodeStrc {
 #ifndef D2_DEFINED_D2KeyBindStrc
 #define D2_DEFINED_D2KeyBindStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2KeyBindStrc {
-    /* 0x00 */ int32_t nCmdIndex; // command index (0..0x38); every access is a dword (CMP dword [EAX-6] in the lookup loops, MOV EAX,[ESI*2+0x7a6f90])
+    /* 0x00 */ int32_t eCmd; // command index (0..0x38); every access is a dword (CMP dword [EAX-6] in the lookup loops, MOV EAX,[ESI*2+0x7a6f90])
     /* 0x04 */ uint16_t wKeyCode; // VK code of bound key; 0xFFFF = unbound
     /* 0x06 */ int32_t nSlot; // binding slot 0 or 1, unaligned dword (CMP dword [EAX] at +6 in GetKeyForCommand 00469aad and siblings)
 }; D2_PACKED_END
@@ -2205,7 +2205,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LightMapStrc {
     /* 0x26 */ uint8_t nGreen;
     /* 0x27 */ uint8_t nBlue;
     /* 0x28 */ struct D2LightMapStrc * pPrev;
-    /* 0x2C */ int bPixelMapReady; // 0=pixel map needs rebuild (collision occlusion); 1=pixel map cached and ready
+    /* 0x2C */ int fStaticValid; // 0=pixel map needs rebuild (collision occlusion); 1=pixel map cached and ready
     /* 0x30 */ int * pnStaticMap;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2LightMapStrc
@@ -2936,7 +2936,7 @@ struct D2ServerMessageHandleStrc {
 #ifndef D2_DEFINED_D2ShrinesTxt
 #define D2_DEFINED_D2ShrinesTxt
 struct D2ShrinesTxt {
-    /* 0x00 */ uint8_t nCode;
+    /* 0x00 */ uint8_t bCode;
     /* 0x01 */ uint8_t pad0x01[3];
     /* 0x04 */ uint32_t dwArg0;
     /* 0x08 */ uint32_t dwArg1;
@@ -3068,7 +3068,7 @@ struct D2SoundSmpStrc {
     /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SetEaxObstruction stores fObstruction here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fObstruction) clamped 0..1; SetVolume attenuates by (1 - this)
     /* 0x40 */ int bLooping; // was pDS3DBufferAlt; never called through - zeroed by D2SoundSmpReset, gates write-pos wraparound in WriteToBuffer
     /* 0x44 */ uint32_t nMinBufSize; // minimum buffer size threshold
-    /* 0x48 */ struct FILEREC * pStreamFile; // SFile async-stream handle; SFILE_CancelAsyncRequestsForHandle/CloseFileWrapper/GetStreamInfo
+    /* 0x48 */ struct FILEREC * hStreamFile; // SFile async-stream handle; SFILE_CancelAsyncRequestsForHandle/CloseFileWrapper/GetStreamInfo
     /* 0x4C */ uint32_t bFadeActive; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
     /* 0x50 */ int32_t nFadeStartVolume; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
     /* 0x54 */ int32_t nFadeTargetVolume; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
@@ -3749,7 +3749,7 @@ fnAppModeRun * (__fastcall AppModeClientInit)(HMODULE hModule);
 void __stdcall AppModeClientShutdown();
 } // namespace D2Client::ClientModeInGame
 namespace D2Client::Draw::LightMap {
-// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks bPixelMapReady=0 so the renderer will rebuild the pixel map for that room on the next frame.
+// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks fStaticValid=0 so the renderer will rebuild the pixel map for that room on the next frame.
 void __fastcall ActCallbackFunc(struct ROOM * pRoom);
 } // namespace D2Client::Draw::LightMap
 namespace D2Client::Engine {

@@ -37,7 +37,7 @@ namespace D2Common::Drlg {
 // 1.14d mac: 0015bd24
 void __fastcall AllocAndInitRoomGrids(D2RoomExStrc * pRoomEx) {
     D2DrlgLevelStrc* pLevel = pRoomEx->ptDrlgLevel;
-    D2PoolManagerStrc* pMemory = pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pLevel->ptDrlg->pMemoryPool;
     eD2LevelId eLevel = pLevel->eLevelId;
     eAct nAct = GetActNoFromLevelNumber(eLevel);
     D2DrlgOutdoorRoomStrc* pOutdoorRoom = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
@@ -139,7 +139,7 @@ static inline void FreeOutdoorGridsAndVertices(D2PoolManagerStrc * pMemory, D2Dr
 // 1.14d mac: 0015c09e
 void __fastcall FreeDrlgOutdoorRoomData(D2RoomExStrc * pRoomEx) {
     D2DrlgOutdoorRoomStrc* pGrid = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
-    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool;
     if (!pGrid) {
       return;
     }
@@ -156,14 +156,14 @@ void __fastcall FreeOutRoomEx(D2RoomExStrc * pRoomEx) {
       return;
     }
 
-    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool;
     FreeOutdoorGridsAndVertices(pMemory, pGrid);
 }
 
 // @sourcefile .\DRLG\OutRoom.cpp
 // 1.14d mac: 0015c189
 void __fastcall AllocOutdoorRoomData(D2RoomExStrc * pRoomEx) {
-    D2DrlgOutdoorRoomStrc* pRoomExDataOutRoom = D2_NEW_POOL_AT(pRoomEx->ptDrlgLevel->pDrlg->pMemoryPool, D2DrlgOutdoorRoomStrc, ".\\DRLG\\OutRoom.cpp", 0xc5);
+    D2DrlgOutdoorRoomStrc* pRoomExDataOutRoom = D2_NEW_POOL_AT(pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool, D2DrlgOutdoorRoomStrc, ".\\DRLG\\OutRoom.cpp", 0xc5);
     memset(pRoomExDataOutRoom, 0, sizeof(D2DrlgOutdoorRoomStrc));
     pRoomEx->pRoomExData.pRoomExDataOutdoorRoom = pRoomExDataOutRoom;
 }

@@ -23,7 +23,7 @@ namespace D2Game::Quests::QUESTS::Quest40 {
 
 uint32_t __fastcall SuperUniquesHardcodedGetSuperUniqueIndex(uint32_t nHardcodedIndex) {
     if (nHardcodedIndex <= 0x41) {
-      return (uint32_t)D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[nHardcodedIndex];
+      return (uint32_t)D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[nHardcodedIndex];
     }
 
     return -1;
@@ -155,8 +155,8 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA1Q1 = 0;
     pQuestData->nQuestIdReal = QUEST_ActIntroduced;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
 }
 
 using ::D2Common::Units::GetGUIDInline;

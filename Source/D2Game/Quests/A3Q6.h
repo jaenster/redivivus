@@ -144,7 +144,7 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 // the state-function table, installs the NPC gossip message table (NPC 0xff / string 0x274 = Mephisto-quest
 // dialog), and wires the handler slots: [0]=Callback_00 (dialog), [2 via filter]=Callback_02 (accept),
 // [3]=Callback_03 (progress), [8]=Callback_08 (Mephisto death + soulstone reward), [0xa]=Callback_10,
-// [0xb]=Callback_11 (accept/finalize), [0xd]=Callback_13 (reload rebuild); pSequence, fpActiveFilter.
+// [0xb]=Callback_11 (accept/finalize), [0xd]=Callback_13 (reload rebuild); pSequence, pActiveFilter.
 // Sets nQuestIdReal=QUEST_TheGuardian (this confirms the file is "The Guardian", kill Mephisto, opens Act4).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q6.cpp
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);

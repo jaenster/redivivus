@@ -55,7 +55,7 @@ const BarracksCase kCases[] = {
 
 D2DrlgLevelStrc * InitLevel(D2DrlgStrc * pDrlg, int nLevel) {
     D2DrlgLevelStrc * pLevel = D2Common::Drlg::GetLevelAndAlloc(pDrlg, nLevel);
-    if (!pLevel->pRoomExFirst) {
+    if (!pLevel->ptRoomFirst) {
         D2Common::Drlg::InitLevel(pLevel);
     }
     return pLevel;
@@ -64,7 +64,7 @@ D2DrlgLevelStrc * InitLevel(D2DrlgStrc * pDrlg, int nLevel) {
 // Rooms of pLevel that list a room of nOther among their near rooms.
 int CountRoomsLinkedTo(D2DrlgStrc * pDrlg, D2DrlgLevelStrc * pLevel, int nOther) {
     int nLinked = 0;
-    for (D2RoomExStrc * pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+    for (D2RoomExStrc * pRoomEx = pLevel->ptRoomFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
         if (!pRoomEx->nDrlgRoomsExNearCount) {
             D2Common::Drlg::DrlgRoom::InitNearRoomsAndVisTiles(pDrlg->pMemoryPool, pRoomEx);
         }

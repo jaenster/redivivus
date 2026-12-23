@@ -69,7 +69,7 @@ int * __fastcall GetWarpsIdIfExists(D2DrlgStrc * pDrlg, eD2LevelId eLevel) {
 
 // The warp-id array of the level.
 inline int * __fastcall GetWarpsIdInline(D2DrlgLevelStrc * pLevel) {
-    return GetWarpsIdIfExists(pLevel->pDrlg, pLevel->eLevelId);
+    return GetWarpsIdIfExists(pLevel->ptDrlg, pLevel->eLevelId);
 }
 
 } // namespace D2Common::Drlg::DrlgRoom
@@ -138,7 +138,7 @@ static int sFindNthVisEntryForLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevelIdVis, 
 
 static inline D2RoomExStrc * FindRoomExWithWarpSlotInline(D2DrlgLevelStrc * pLevel, int nVisSlot) {
     int nWarpFlag = 1 << (nVisSlot + 4);
-    for (D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+    for (D2RoomExStrc* pRoomEx = pLevel->ptRoomFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (pRoomEx->eRoomExFlags & nWarpFlag) {
         return pRoomEx;
       }
@@ -164,12 +164,12 @@ void __fastcall FindWarpPresetUnit(D2RoomExStrc * pRoomEx) {
 void __fastcall InitWarpConnectionsBetweenLevels(D2DrlgStrc * pDrlg, uint8_t nActNo, eD2LevelId eLevel, eD2LevelId eLevelTarget) {
     OutPlace::AllocDrlgLevelForAct(pDrlg, nActNo);
     D2DrlgLevelStrc* pSrcLevel = GetLevelAndAlloc(pDrlg, eLevel);
-    if (!pSrcLevel->pRoomExFirst) {
+    if (!pSrcLevel->ptRoomFirst) {
       D2Common::Drlg::InitLevel(pSrcLevel);
     }
 
     D2DrlgLevelStrc* pDstLevel = GetLevelAndAlloc(pDrlg, eLevelTarget);
-    if (!pDstLevel->pRoomExFirst) {
+    if (!pDstLevel->ptRoomFirst) {
       D2Common::Drlg::InitLevel(pDstLevel);
     }
 

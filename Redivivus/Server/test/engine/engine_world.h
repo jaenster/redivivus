@@ -122,7 +122,7 @@ D2MonsterRegionStrc * MonsterRegion(::SGAMEDATA * pGame, int32_t eLevel);
 // as SpawnUnit activates one, without a player in it.
 ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY);
 
-// The first object in pRoom or its adjacent rooms whose objects.txt OperateFn is nOperateFn (23 is
+// The first object in pRoom or its adjacent rooms whose objects.txt bOperateFunction is nOperateFn (23 is
 // the waypoint), null when there is none.
 UNIT * FindObjectNear(ROOM * pRoom, int32_t nOperateFn);
 constexpr int32_t kOperateFnWaypoint = 23;

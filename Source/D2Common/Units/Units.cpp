@@ -998,7 +998,7 @@ void __stdcall SetAnimSpeedForMonster(UNIT * pUnit) {
         {
           int nClassId = UnitGetClass(pUnit);
           D2MonStatsTxt* pMonStatsTxt = nullptr;
-          if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+          if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats) {
             pMonStatsTxt = &ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
           }
           if (!pMonStatsTxt) {
@@ -1300,7 +1300,7 @@ static int32_t __stdcall sGetBaseWalkVelocity(eD2UnitType eUnitType, int32_t nCl
         }
       case UNIT_MONSTER:
         {
-          D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr; // steer-ok: row select before the field load, as the asm computes it
+          D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr; // steer-ok: row select before the field load, as the asm computes it
           return pMonStatsTxt->Velocity << 8;
         }
       default:
@@ -1318,7 +1318,7 @@ static int32_t sGetAnimFrameTime(eD2UnitType eUnitType, int32_t nClassId, int32_
         }
       case UNIT_MONSTER:
         {
-          if (nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+          if (nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nMonsterStats) {
             pMonStatsTxt = 0;
           } else {
             pMonStatsTxt = ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
@@ -1656,7 +1656,7 @@ BOOL __stdcall HasCollision(UNIT * pUnit) {
 }
 
 D2SkillStrc * __stdcall GetSkillFromSkillId(UNIT * pUnit, eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxtRecord = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
+    D2SkillsTxt* pSkillsTxtRecord = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? &ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
     if (!pSkillsTxtRecord) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdfb);
       exit(-1);
@@ -2321,7 +2321,7 @@ int32_t __stdcall GetBlockRate(UNIT * pUnit, BOOL bExpansion) {
         nShieldFlag = 0;
         if (pUnit) {
           nClassId = UnitGetClass(pUnit);
-          pMonStats = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+          pMonStats = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
           if (pMonStats) {
             nShieldFlag = (uint32_t)pMonStats->aFlagBytes[3] & Fog::BitBuffer::gadwBitMasks[2];
           }
@@ -2579,7 +2579,7 @@ BOOL __stdcall IsInMeleeRange(UNIT * pUnit, UNIT * pTarget, int32_t nAttackerExt
     }
     if (GetTypeInline(pTarget) == UNIT_MONSTER) {
       int nBaseId = DATATBLS::MonsterTbls::MonStatsGetBaseId(pTarget);
-      if (nBaseId < 0 || nBaseId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      if (nBaseId < 0 || nBaseId >= ITEMS::Items::sgptDataTable->nMonsterStats) {
         nBaseId = -1;
       }
 
@@ -2975,7 +2975,7 @@ uint32_t __stdcall GetStashGoldLimit(UNIT * pUnit) {
 
 // 1.14d mac: 00192f6f
 BOOL __fastcall CanSwitchAI(int32_t nMonsterId) {
-    D2MonStatsTxt* pMonStats = nMonsterId >= 0 && nMonsterId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterId : nullptr;
+    D2MonStatsTxt* pMonStats = nMonsterId >= 0 && nMonsterId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterId : nullptr;
     if (!pMonStats) {
       return 0;
     }
@@ -3046,7 +3046,7 @@ BOOL __stdcall CanDualWield(UNIT * pUnit) {
     }
     switch (eUnitType) {
       case UNIT_MONSTER:
-        if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats) {
           // Only MonsterUnitWarrior and MonsterUnitMaster, the shadow warrior and master, wield two weapons.
           if (nClassId < 0x1a1) {
             return 0;

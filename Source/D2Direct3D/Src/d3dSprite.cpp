@@ -160,20 +160,20 @@ static BOOL __stdcall ExtractSpriteInfo(D2GfxDataStrc * pSprite, D2D3DSpriteInfo
     if (!bSpriteLoaded) {
       return 0;
     }
-    if (!pSprite->pDC6Block) {
+    if (!pSprite->hCel) {
       Fog::Src::LogManager::LogFileWriteStringToFile("error loading sprite unit:%d  class:%d  mode:%d  %s", pSprite->eUnitType, pSprite->nClassId, pSprite->nMode, pSprite->szFilename);
       return 0;
     }
 
     int32_t nWidth;
     pOutput->pSprite = pSprite;
-    nWidth = D2CMP::SRC::CelCmp::GetDC6Width(pSprite->pDC6Block);
+    nWidth = D2CMP::SRC::CelCmp::GetDC6Width(pSprite->hCel);
     pOutput->nWidth = nWidth;
-    nOffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pSprite->pDC6Block);
+    nOffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pSprite->hCel);
     pOutput->nOffsetX = nOffsetX;
-    nHeight = D2CMP::SRC::CelCmp::GetDC6Height(pSprite->pDC6Block);
+    nHeight = D2CMP::SRC::CelCmp::GetDC6Height(pSprite->hCel);
     pOutput->nHeight = nHeight;
-    nOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pSprite->pDC6Block);
+    nOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pSprite->hCel);
     pOutput->nOffsetY = nOffsetY;
     return 1;
 }
@@ -195,7 +195,7 @@ static void __stdcall CalcTextureSize(D2D3DSpriteInfoStrc * pStruct) {
 
 // Direct3D texture cache: uploads a DC6 frame to video memory. Determines mipmap level based on size, allocates cache slot, renders frame to memory surface, copies to texture via LockRect/memcpy, and sets as active texture.
 static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BYTE * pPalette, uint8_t nOutlineColor, int32_t nMode) {
-    DC6Block* pDC6Block = pTexInfo->pSprite->pDC6Block;
+    DC6Block* pDC6Block = pTexInfo->pSprite->hCel;
     if (!pDC6Block) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11e);
       exit(-1);

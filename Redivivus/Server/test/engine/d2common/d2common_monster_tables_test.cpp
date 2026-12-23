@@ -120,7 +120,7 @@ TEST_CASE("d2common: the act bosses' monster levels per difficulty") {
         }
     }
     CHECK(MonTbls::MonStatsGetLine(-1) == nullptr);
-    CHECK(MonTbls::MonStatsGetLine(D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) == nullptr);
+    CHECK(MonTbls::MonStatsGetLine(D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) == nullptr);
 }
 
 // monstats.txt baseid / NextInClass: fallen1..fallen5 are rows 19..23 of one class.
@@ -217,7 +217,7 @@ TEST_CASE("d2common: superunique rows name their monster class") {
     CHECK(MonTbls::SuperUniquesGetLine(nCount - 1) != nullptr);
 
     // MapSuperUniqueId offsets type 2 by the monstats count and type 0 by both counts.
-    const int nMonStats = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nMonStats = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     CHECK(MonTbls::MapSuperUniqueId(2, 5) == 5 + nMonStats);
     CHECK(MonTbls::MapSuperUniqueId(0, 5) == 5 + nMonStats + nCount);
     CHECK(MonTbls::MapSuperUniqueId(1, 5) == 5);
@@ -242,13 +242,13 @@ TEST_CASE("d2common: hireling, npc and sound rows are found by their keys") {
     CHECK(MonTbls::GetHirelingEntryByClassId(TRUE, kAndariel, nullptr) == nullptr);
 
     // GetHirelingText: the highest row of that id at or below the level.
-    D2HirelingTxt * pByLevel = MonTbls::GetHirelingText(TRUE, pRogue->id, 50);
+    D2HirelingTxt * pByLevel = MonTbls::GetHirelingText(TRUE, pRogue->nId, 50);
     REQUIRE(pByLevel != nullptr);
     // The txt structs are packed: fields are copied before CHECK takes them by reference.
-    const int nRogueId = pRogue->id;
+    const int nRogueId = pRogue->nId;
     const int nRogueLevel = pRogue->level;
     const int nFoundLevel = pByLevel->level;
-    CHECK(pByLevel->id == nRogueId);
+    CHECK(pByLevel->nId == nRogueId);
     CHECK(nFoundLevel <= 50);
     CHECK(nFoundLevel >= nRogueLevel);
     CHECK(MonTbls::GetHirelingText(TRUE, 0x100, 1) == nullptr);
@@ -260,7 +260,7 @@ TEST_CASE("d2common: hireling, npc and sound rows are found by their keys") {
     CHECK(MonTbls::NpcGetLine(kAndariel) == nullptr);
 
     CHECK(MonTbls::TxtGetMonSoundsLine(-1) == nullptr);
-    CHECK(MonTbls::GetMonSoundsTxtRecord(D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) == nullptr);
+    CHECK(MonTbls::GetMonSoundsTxtRecord(D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) == nullptr);
 }
 
 // treasureclassex.txt has a row per act boss ("Andariel", "Duriel", ...).

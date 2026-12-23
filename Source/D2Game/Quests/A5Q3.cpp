@@ -915,7 +915,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     }
 }
 
-// fpActiveFilter callback for A5Q3 Prison of Ice: decides per-NPC whether a quest interaction icon is shown. Malah (0x201): show if RewardAwaits and Step0x08 not set; hide if Completed or RewardAwaits without active state; show on stateFlag==1; gate on scroll count when stateFlag==4. Frozen Anya monster (0x20f): show only while quest is active (bIsNotIntroduction), stateFlag<=4, and the player does not carry the ice scroll. Rescued Anya (0x200): show if RewardAwaits and Step0x09 not set.
+// pActiveFilter callback for A5Q3 Prison of Ice: decides per-NPC whether a quest interaction icon is shown. Malah (0x201): show if RewardAwaits and Step0x08 not set; hide if Completed or RewardAwaits without active state; show on stateFlag==1; gate on scroll count when stateFlag==4. Frozen Anya monster (0x20f): show only while quest is active (bIsNotIntroduction), stateFlag<=4, and the player does not carry the ice scroll. Rescued Anya (0x200): show if RewardAwaits and Step0x09 not set.
 // 1.14d mac: 0023ce82
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == 0x201) {
@@ -1121,7 +1121,7 @@ static uint32_t sCheckPartyHasScrollOfResistance(D2QuestDataStrc * pQuestData, :
     return (uint32_t)(pnQuestSpecificData->bScrollOfResistanceFound != 0);
 }
 
-// A5Q3 (Prison of Ice) fpStatusFilter callback. Writes a quest-log display sub-state byte into *nUnknown based on the player's per-difficulty bit-buffer. If Completed: returns true with *nUnknown=0. If RewardAwaits/JustCompleted: maps Step0x08/Step0x09 flags to values 5/6/0xd. Otherwise: checks party for Scroll of Resistance (4), CannotComplete (0xc), or falls back to nStateFlagPrev. Always returns true.
+// A5Q3 (Prison of Ice) pStatusFilter callback. Writes a quest-log display sub-state byte into *nUnknown based on the player's per-difficulty bit-buffer. If Completed: returns true with *nUnknown=0. If RewardAwaits/JustCompleted: maps Step0x08/Step0x09 flags to values 5/6/0xd. Otherwise: checks party for Scroll of Resistance (4), CannotComplete (0xc), or falls back to nStateFlagPrev. Always returns true.
 // 1.14d mac: 0023e3e7
 bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     bool bQuestStateResult;
@@ -1181,7 +1181,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
 
 // InitData (PrisonOfIce constructor): allocates the 0x114-byte A5Q3 quest-specific block and wires the quest:
 // nQuestIdReal=QUEST_PrisonOfIce, state handlers (00/02/03/0a/0b/0d/0e), NPC gossip table (Malah 0x201 str 0x4e94),
-// fpStatusFilter/fpActiveFilter/pSequence, nInitNo=5, nSequenceQuestId chain. Zeros Anya state fields.
+// pStatusFilter/pActiveFilter/pSequence, nInitNo=5, nSequenceQuestId chain. Zeros Anya state fields.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 // 1.14d mac: 0023d219
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -1200,9 +1200,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     D2QuestDataA5Q3Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGameTmp->pMemoryPool, D2QuestDataA5Q3Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x5ca);
     pQuestData->pQuestSpecificData.pA5Q3 = pQuestSpecificData;
     pQuestData->nQuestIdReal = QUEST_PrisonOfIce;
-    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->pStatusFilter = StatusFilter;
     pQuestData->nInitNo = 5;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_Act4Traversed;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
@@ -1317,7 +1317,7 @@ void __fastcall InitFuncNihlathakStartOutsideTown(D2ObjectInitFnArg * pInitArg) 
       return;
     }
 
-    const uint32_t nSuperUnique = static_cast<uint16_t>(D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x3c]);
+    const uint32_t nSuperUnique = static_cast<uint16_t>(D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x3c]);
     int32_t nMonsterClassId = D2Common::DATATBLS::MonsterTbls::MapSuperUniqueId(2, nSuperUnique);
     ::UNIT* pSpawnedMonster = Monsters::Spawn::SpawnMonster(pInitArg->pGame, pInitArg->pRoom, nMonsterClassId, pInitArg->nX, pInitArg->nY, 1);
     if (!pSpawnedMonster) {

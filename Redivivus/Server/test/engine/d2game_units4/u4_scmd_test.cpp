@@ -77,7 +77,7 @@ TEST_CASE("units4: the 0x16 nearby-players packet lists the nearest players firs
     REQUIRE(tA.Ok());
     TestPlayer tB(3, "U4NearB", tA);
     REQUIRE(tB.Ok());
-    REQUIRE(tA.pClient->pRoom != nullptr);
+    REQUIRE(tA.pClient->hRoom != nullptr);
 
     // An empty buffer sends nothing (0053e130 returns on count 0).
     tA.Drain();

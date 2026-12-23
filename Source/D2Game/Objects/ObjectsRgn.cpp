@@ -422,7 +422,7 @@ int32_t __fastcall GetTrapMonsterClassId(D2ObjectModeArg * pObjectModeArg) {
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pObjectModeArg->pVictim));
     eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     pLevelRng = pObjectModeArg->pGame->pObjectControl->aLevelsRng[eLevel];
-    if (pLevelRng->nMonClassId < 0 || pLevelRng->nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (pLevelRng->nMonClassId < 0 || pLevelRng->nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       nDefaultMonId = 5;
       nAct2MonId = 0x60;
       anActMonIds[0] = 0;

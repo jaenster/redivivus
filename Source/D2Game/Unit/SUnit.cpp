@@ -448,7 +448,7 @@ static int32_t sIsRoomOccupied(::UNIT * pUnit) {
       return 0;
     }
 
-    return (uint32_t)(pRoom->nClientsCount != 0);
+    return (uint32_t)(pRoom->nNumClients != 0);
 }
 
 // 2022.01.09 - dzik
@@ -1337,7 +1337,7 @@ using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 0027af78
 BOOL __fastcall CheckSkillTargetAlignment(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, ::UNIT * pTarget, eD2Skills eSkill) {
     if (pUnit && pTarget && (GetTypeInline(pUnit) == UNIT_PLAYER || GetTypeInline(pTarget) == UNIT_MONSTER)) {
-      D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
+      D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
       if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         // The owner type is written as an int into the low half of the pTarget slot; test only that half.
         Ai::AiGeneral::GetOwnerData(pTarget, &eSkill, (int*)&pTarget);
@@ -1552,14 +1552,14 @@ void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     uint32_t nNewClients = 0;
     if (pCurrentRoom) {
       ppNewClients = pCurrentRoom->phClients;
-      nNewClients = pCurrentRoom->nClientsCount;
+      nNewClients = pCurrentRoom->nNumClients;
     }
 
     D2ClientStrc** ppOldClients = 0;
     uint32_t nOldClients = 0;
     if (pRoom) {
       ppOldClients = pRoom->phClients;
-      nOldClients = pRoom->nClientsCount;
+      nOldClients = pRoom->nNumClients;
     }
 
     uint32_t nNew = 0;
@@ -2087,7 +2087,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pObject
       case UNIT_MONSTER:
         {
           D2MonStatsTxt* pMonStatsTxt;
-          if (!(pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) || !(pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+          if (!(pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) || !(pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
             return nullptr;
           }
 

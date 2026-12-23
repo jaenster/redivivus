@@ -28,7 +28,7 @@ static const int gaUniPaletteTableKinds[7] = {2, 2, 2, 1, 1, 0, 1}; // 104420f8
 
 static inline DC6Block * UniGetCel(D2GfxDataStrc * pData) {
 #if D2_BACKEND_POSIX
-    return pData->pDC6Block;
+    return pData->hCel;
 #else
     return *(DC6Block **)pData;
 #endif

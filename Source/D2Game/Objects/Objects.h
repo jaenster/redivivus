@@ -137,10 +137,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x1A8 */ int Width;
     /* 0x1AC */ int Height;
     /* 0x1B0 */ char Beta;
-    /* 0x1B1 */ uint8_t InitFn;
-    /* 0x1B2 */ uint8_t PopulateFn;
-    /* 0x1B3 */ char OperateFn;
-    /* 0x1B4 */ eD2ObjectClientFn ClientFn;
+    /* 0x1B1 */ uint8_t bInitFunction;
+    /* 0x1B2 */ uint8_t bPopulateFunction;
+    /* 0x1B3 */ char bOperateFunction;
+    /* 0x1B4 */ eD2ObjectClientFn bClientProcessFunction;
     /* 0x1B5 */ bool Overlay;
     /* 0x1B6 */ char BlockMissile;
     /* 0x1B7 */ uint8_t DrawUnder;
@@ -157,7 +157,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2ObjectsTxt) == 0x1C0, "D2ObjectsTxt
 #define D2_DEFINED_D2ObjGroupTxt
 struct D2ObjGroupTxt {
     /* 0x00 */ uint32_t dwId[8];
-    /* 0x20 */ uint8_t nDensity[8];
+    /* 0x20 */ uint8_t bDensity[8];
     /* 0x28 */ uint8_t nProbability[8];
     /* 0x30 */ uint8_t nShrines;
     /* 0x31 */ uint8_t nWells;
@@ -191,7 +191,7 @@ struct UNIT * __fastcall InitUnitObject(::SGAMEDATA * pGame, struct ROOM * pRoom
 struct D2TimerArgStrc * __fastcall AllocTimer(::SGAMEDATA * pGame);
 // @sourcefile .\OBJECTS\Objects.cpp
 void __fastcall FrreeTimer(::SGAMEDATA * pGame, void * * ppTimerList);
-// Server-side initializer for a freshly created object unit. Looks up the unit's ObjectsTxt record, assigns its GUID, clears the sparkly-chest flag, and sets/clears CANBEATTACKED and TARGETABLE unit flags from the txt (IsAttackable / Selectable[animMode]). Validates class id < 0x23d and anim mode < 8 (halts via ErrorManager otherwise). Clears the unit's timer list, then dispatches to the per-object init function in the OBJECTSINITFN table (index = ObjectsTxt.InitFn, bounds-checked < 0x50, IsBadCodePtr-guarded) passing a D2ObjectInitFnArg with game/room/x/y/seed/txt. Rolls a 1-in-0xe seed chance to flag a PreOperate object for update, and allocates+attaches a timer arg. Inputs: pGame, pUnit, nAnimModeOrGUID (used as GUID), pRoom, nX, nY.
+// Server-side initializer for a freshly created object unit. Looks up the unit's ObjectsTxt record, assigns its GUID, clears the sparkly-chest flag, and sets/clears CANBEATTACKED and TARGETABLE unit flags from the txt (IsAttackable / Selectable[animMode]). Validates class id < 0x23d and anim mode < 8 (halts via ErrorManager otherwise). Clears the unit's timer list, then dispatches to the per-object init function in the OBJECTSINITFN table (index = ObjectsTxt.bInitFunction, bounds-checked < 0x50, IsBadCodePtr-guarded) passing a D2ObjectInitFnArg with game/room/x/y/seed/txt. Rolls a 1-in-0xe seed chance to flag a PreOperate object for update, and allocates+attaches a timer arg. Inputs: pGame, pUnit, nAnimModeOrGUID (used as GUID), pRoom, nX, nY.
 void __fastcall InitObject(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nAnimModeOrGUID, struct ROOM * pRoom, int32_t nX, int32_t nY);
 void __fastcall InitFuncUnknown1(struct D2ObjectInitFnArg * pInitArg);
 // Init callback for gold-pile scatter objects (object class group 28). When the object is in its Death/default state, rolls a random count (1–9) from the room seed, then for each pile picks a random ±3-tile offset, checks the nearest room and collision via CheckCollisionVector, and spawns a gold pile via SpawnGoldInRoom if the tile is clear.
@@ -247,10 +247,10 @@ int32_t __fastcall PopulateGridObjects(::SGAMEDATA * pGame, struct ROOM * pRoom,
 int32_t __fastcall PopulateGridItems(::SGAMEDATA * pGame, struct ROOM * pRoom, struct D2DrlgRoomCoordsStrc * pGridBounds);
 int32_t __fastcall RollArmorStand(::SGAMEDATA * pGame, struct ROOM * pRoom, struct D2DrlgRoomCoordsStrc * pDrlgCoords);
 int32_t __fastcall RollWeaponRack(::SGAMEDATA * pGame, struct ROOM * pRoom, struct D2DrlgRoomCoordsStrc * pDrlgCoords);
-// Populates a room with objects drawn from the level's ObjGrp/ObjPrb table entries. For each of up to 8 group slots, rolls the room seed, checks spawn density constraints, then picks one object from the group's weighted probability list and invokes its PopulateFn dispatch (via OBJECTSPOPULATEFN table). Falls through special-object population first via sPopulateRoomSpecialObjects.
+// Populates a room with objects drawn from the level's ObjGrp/ObjPrb table entries. For each of up to 8 group slots, rolls the room seed, checks spawn density constraints, then picks one object from the group's weighted probability list and invokes its bPopulateFunction dispatch (via OBJECTSPOPULATEFN table). Falls through special-object population first via sPopulateRoomSpecialObjects.
 void __fastcall PopulateRoomObjects(::SGAMEDATA * pGame, struct ROOM * pRoom);
 void __fastcall CallPopulateFunc(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nObjectClassId);
-// Spawns one object from an ObjGroup.txt group entry into pRoom during level population. Rolls the game control seed against a cumulative probability table (up to 8 entries); on a hit, looks up the Objects.txt PopulateFn index and dispatches to OBJECTSPOPULATEFN[fn](pGame, pRoom, density, classId, 100). Validates the fn index and code pointer; halts with a fatal error on invalid entries. Skips if the room has no valid level ID.
+// Spawns one object from an ObjGroup.txt group entry into pRoom during level population. Rolls the game control seed against a cumulative probability table (up to 8 entries); on a hit, looks up the Objects.txt bPopulateFunction index and dispatches to OBJECTSPOPULATEFN[fn](pGame, pRoom, density, classId, 100). Validates the fn index and code pointer; halts with a fatal error on invalid entries. Skips if the room has no valid level ID.
 void __fastcall PopulateFromObjGroup(::SGAMEDATA * pGame, struct ROOM * pRoom, int32_t nObjGroupId);
 void __fastcall FreeObjectData(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall FreeObjects(::SGAMEDATA * pGame);

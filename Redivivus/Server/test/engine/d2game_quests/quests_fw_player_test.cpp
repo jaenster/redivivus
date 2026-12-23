@@ -113,13 +113,13 @@ TEST_CASE("quests: framework RefreshQuestDataForUnit sends 0x28, the 0x52 log by
     D2QuestDataStrc * pTools = Quest(pGame, QUESTINT_ToolsOfTheTrade);
     D2QuestDataStrc * pRescue = Quest(pGame, QUESTINT_RescueOnMountArreat);
     pDen->nStateFlagPrev = 2;
-    pDen->fpStatusFilter = SpyStatusFilter;
+    pDen->pStatusFilter = SpyStatusFilter;
     pTools->nStateFlagPrev = 2;
-    pTools->fpStatusFilter = SpyStatusFilter;
+    pTools->pStatusFilter = SpyStatusFilter;
     gnFilterStatus = 9;
     gbFilterAnswer = true;
     pBurial->nStateFlagPrev = 3;
-    pBurial->fpStatusFilter = nullptr;
+    pBurial->pStatusFilter = nullptr;
     pBurial->nStateFlag = 0;
     REQUIRE(pBurial->nInitNo > 0);
     pDen->pQuestSpecificData.pA1Q1->nDenMonstersLeftToKillCount = 17;
@@ -150,10 +150,10 @@ TEST_CASE("quests: framework RefreshQuestDataForUnit sends 0x28, the 0x52 log by
     // Rescue on Mount Arreat shown: the third payload word is the prisoners left (A5Q2: 5 per
     // group not all freed, plus total - freed - killed).
     gbFilterAnswer = true;
-    pDen->fpStatusFilter = nullptr;
+    pDen->pStatusFilter = nullptr;
     pDen->nStateFlagPrev = 0;
     pRescue->nStateFlagPrev = 2;
-    pRescue->fpStatusFilter = SpyStatusFilter;
+    pRescue->pStatusFilter = SpyStatusFilter;
     D2QuestDataA5Q2Strc * pA5Q2 = pRescue->pQuestSpecificData.pA5Q2;
     pA5Q2->abGroupAllFreed[0] = 1;
     pA5Q2->abGroupAllFreed[1] = 0;
@@ -192,7 +192,7 @@ TEST_CASE("quests: framework SendQuestUpdateToPlayer uses the status filter and 
     ::SGAMEDATA * pGame = tPlayer.pGame;
     QuestScope tScope(pGame);
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
-    pDen->fpStatusFilter = SpyStatusFilter;
+    pDen->pStatusFilter = SpyStatusFilter;
     pDen->nQuestPacketFlags = 0x10;
     pDen->pQuestSpecificData.pA1Q1->nDenMonstersLeftToKillCount = 23;
     // SendQuestUpdateToPlayer @00544190: {0x5d, internal id, flags, filter byte, u16 extra}.

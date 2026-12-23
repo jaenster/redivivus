@@ -45,10 +45,10 @@ struct D2DynamicPathStrc {
     /* 0x028 */ int dwPathPoints; // Number of path points (max 77)
     /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by SyncPathFromServer
     /* 0x030 */ struct UNIT * hUnit; // Unit that owns this path
-    /* 0x034 */ int nFlags; // eD2DynamicPathFlags bitmask
+    /* 0x034 */ int dwFlags; // eD2DynamicPathFlags bitmask
     /* 0x038 */ int nSavedPathPoints; // Saved path point count, cleared during recalc
-    /* 0x03C */ int ePathType; // eD2PathTypes - current path type
-    /* 0x040 */ int dwPrevPathType; // eD2PathTypes - previous path type
+    /* 0x03C */ int eType; // eD2PathTypes - current path type
+    /* 0x040 */ int ePrevType; // eD2PathTypes - previous path type
     /* 0x044 */ int nUnitSize; // Unit collision size (from GetUnitSizeX)
     /* 0x048 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width
     /* 0x04C */ int nCollisionFlag; // Collision flag for this unit type (0x80=player, 0x100=monster)
@@ -75,7 +75,7 @@ struct D2DynamicPathStrc {
     /* 0x088 */ int nAcceleration; // Acceleration per tick
     /* 0x08C */ int nAccelerationCounter; // Ticks since last accel step (triggers at >4)
     /* 0x090 */ uint8_t nDist; // Dist value (settable)
-    /* 0x091 */ uint8_t nDistMax; // Max IDA* search distance
+    /* 0x091 */ uint8_t bDistMax; // Max IDA* search distance
     /* 0x092 */ uint8_t nIdaStarVariable; // IDA* search depth variable
     /* 0x093 */ uint8_t nStepNum; // Step number counter
     /* 0x094 */ uint8_t nDistance; // Distance traveled (0-255)

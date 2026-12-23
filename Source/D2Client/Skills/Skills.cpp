@@ -478,7 +478,7 @@ namespace D2Client::SKILLS::Skills {
 
 // The number of States.txt records. Unreferenced in 1.14d.
 int GetStatesTxtRecordCount() {
-    return D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize;
+    return D2Common::ITEMS::Items::sgptDataTable->nStates;
 }
 
 // Computes a world-tile coordinate one step in front of pUnit based on its facing direction. Reads the 3-bit direction (GetDirection >> 3), applies precomputed cos/sin offset tables (8 directions), and writes result to *pX/*pY. Handles both dynamic-path and static-path units (objects/missiles). Falls back to (0, offsetY) if pDynamicPath is null.
@@ -808,7 +808,7 @@ static int32_t sCanTargetDeadMonster(::UNIT * pUnit, eD2Skills eSkills) {
       return 1;
     }
 
-    D2SkillsTxt* pSkillTxt = (int)eSkills >= 0 && (int)eSkills < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkills : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkills >= 0 && (int)eSkills < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkills : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -1194,7 +1194,7 @@ BOOL __fastcall CltStFuncCheckTargetIsPetWithFlag(::UNIT * pUnit, eD2Skills eSki
 
     int t2_c0 = UnitGetId(pTargetUnit);
     int32_t nPetTypeIdx = GAME::RosterPets::GetSkillId(t2_c0);
-    D2PetTypeTxt* pPetTypeTxt = nPetTypeIdx >= 0 && nPetTypeIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nPetTypeIdx : nullptr;
+    D2PetTypeTxt* pPetTypeTxt = nPetTypeIdx >= 0 && nPetTypeIdx < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nPetTypeIdx : nullptr;
     if (!pPetTypeTxt) {
       return 0;
     }
@@ -1660,7 +1660,7 @@ void __fastcall ExecuteClientProgressFunc(::UNIT * pUnit, ::UNIT * pUnit2, eD2Sk
     if ((int)eSkill < 0) {
       return;
     }
-    if ((int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       return;
     }
 
@@ -1732,13 +1732,13 @@ void __fastcall ExecuteClientProgressWithAura(::UNIT * pUnit, ::UNIT * pUnit2, e
     int nPrgStep;
     int32_t nSavedSP1X;
     int32_t nSavedSP1Y;
-    D2SkillsTxt* pSkillTxt = pUnit && (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = pUnit && (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return;
     }
 
     short int nAuraState = pSkillTxt->aurastate;
-    if (!(nAuraState >= 0 && (int)nAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
+    if (!(nAuraState >= 0 && (int)nAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return;
     }
 
@@ -2271,7 +2271,7 @@ void __fastcall CltProcessActiveSkill(::UNIT * pUnit, eD2Skills eExpiredSkill, D
     }
 
     eD2Skills eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x93d);
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
     }

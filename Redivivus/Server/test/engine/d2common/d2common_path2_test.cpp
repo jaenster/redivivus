@@ -58,9 +58,9 @@ TEST_CASE("d2common: a monster outside town keeps its plain interact size") {
 TEST_CASE("d2common: the monster path size field stays among the interact sizes") {
     ENGINE_TEST_REQUIRE_DATA();
     CHECK(Dyn::GetDynamicPathField(-1) == 1);
-    CHECK(Dyn::GetDynamicPathField(D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) == 1);
+    CHECK(Dyn::GetDynamicPathField(D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) == 1);
     int nSeen[5] = { 0, 0, 0, 0, 0 };
-    for (int nClass = 0; nClass < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize; ++nClass) {
+    for (int nClass = 0; nClass < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats; ++nClass) {
         const int nSize = Dyn::GetDynamicPathField(nClass);
         CAPTURE(nClass);
         REQUIRE(nSize >= 0);
@@ -162,7 +162,7 @@ TEST_CASE("d2common: path points are checked against the room bounds") {
     pRoom->tCoords.nSizeGameY = 20;
     D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 0, 0);
     t->dyn.pRoom = pRoom;
-    t->dyn.nFlags = 0x101;
+    t->dyn.dwFlags = 0x101;
     t->dyn.dwPathPoints = 3;
     t->dyn.PathPoints[0].nX = 100;
     t->dyn.PathPoints[0].nY = 200;
@@ -171,26 +171,26 @@ TEST_CASE("d2common: path points are checked against the room bounds") {
     t->dyn.PathPoints[2].nX = 105;
     t->dyn.PathPoints[2].nY = 210;
     Path::CheckPathPointsInRoom(&t->dyn);
-    CHECK(t->dyn.nFlags == 0x100);
+    CHECK(t->dyn.dwFlags == 0x100);
 
     t->dyn.PathPoints[1].nX = 110;   // one past the right edge
     Path::CheckPathPointsInRoom(&t->dyn);
-    CHECK(t->dyn.nFlags == 0x101);
+    CHECK(t->dyn.dwFlags == 0x101);
     t->dyn.PathPoints[1].nX = 109;
     t->dyn.PathPoints[2].nY = 199;   // one above the top
     Path::CheckPathPointsInRoom(&t->dyn);
-    CHECK(t->dyn.nFlags == 0x101);
+    CHECK(t->dyn.dwFlags == 0x101);
     t->dyn.PathPoints[2].nY = 220;   // one below the bottom
     Path::CheckPathPointsInRoom(&t->dyn);
-    CHECK(t->dyn.nFlags == 0x101);
+    CHECK(t->dyn.dwFlags == 0x101);
 
     t->dyn.pRoom = nullptr;
     t->dyn.PathPoints[2].nY = 210;
     Path::CheckPathPointsInRoom(&t->dyn);
-    CHECK(t->dyn.nFlags == 0x101);
+    CHECK(t->dyn.dwFlags == 0x101);
     t->dyn.dwPathPoints = 0;          // no points: only the clear
     Path::CheckPathPointsInRoom(&t->dyn);
-    CHECK(t->dyn.nFlags == 0x100);
+    CHECK(t->dyn.dwFlags == 0x100);
     free(t);
     free(pRoom);
 }
@@ -245,14 +245,14 @@ TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
     CHECK(tSaved.nY == 10);
     const int nUnitSize = p->nUnitSize;
     CHECK(nUnitSize == 2);        // GetUnitSizeX: players are 2
-    const uint8_t nDistMax = p->nDistMax;
+    const uint8_t nDistMax = p->bDistMax;
     CHECK(nDistMax == 73);
     // Fixed 0x148000 >> 11 = 656 and 0xa8000 >> 11 = 336; screen x = (656 - 336) >> 1 = 160,
     // y = (656 + 336) >> 2 = 248.
     POINT tScreen = p->ScreenPos;
     CHECK(tScreen.x == 160);
     CHECK(tScreen.y == 248);
-    CHECK((p->nFlags & 0x10) == 0);
+    CHECK((p->dwFlags & 0x10) == 0);
     Dyn::FreePath(nullptr, p);
 
     UNIT * pMonster = (UNIT *)calloc(1, sizeof(UNIT));
@@ -261,9 +261,9 @@ TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
     Dyn::AllocDynamicPath(nullptr, nullptr, 5, 6, pMonster, 1);
     p = pMonster->pPath.pDynamicPath;
     REQUIRE(p != nullptr);
-    const uint8_t nMonDistMax = p->nDistMax;
+    const uint8_t nMonDistMax = p->bDistMax;
     CHECK(nMonDistMax == 14);
-    const int nMonFlags = p->nFlags;
+    const int nMonFlags = p->dwFlags;
     CHECK((nMonFlags & 0x10) != 0);
     const int nCollisionFlag = p->nCollisionFlag;
     CHECK(nCollisionFlag == 0x100);   // COLLIDE_MONSTER
@@ -280,20 +280,20 @@ TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
 // always drops flag 8, and a path that isn't moving is reset to its tile centre.
 TEST_CASE("d2common: only an active path with points and speed is moving") {
     D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 7, 8);
-    t->dyn.nFlags = 0x28;
+    t->dyn.dwFlags = 0x28;
     t->dyn.dwPathPoints = 2;
     t->dyn.dwVelocity = 0x800;
     CHECK(Path::Get8FlagsFromDynamicPath(&t->dyn) == 8u);
     CHECK(Path::GetMovingDynamicPath(&t->u) == &t->dyn);
     CHECK(Path::Get8FlagsFromDynamicPath(&t->dyn) == 0u);
-    CHECK(t->dyn.nFlags == 0x20);
+    CHECK(t->dyn.dwFlags == 0x20);
     CHECK(Path::Get8FlagsFromDynamicPath(nullptr) == 0u);
 
     t->dyn.dwVelocity = 0;
     t->dyn.Coords.tFixed.x = (7 << 16) | 0x1234;
     CHECK(Path::GetMovingDynamicPath(&t->u) == nullptr);
     CHECK(t->dyn.dwPathPoints == 0);
-    CHECK((t->dyn.nFlags & 0x20) == 0);
+    CHECK((t->dyn.dwFlags & 0x20) == 0);
     const uint32_t nX = t->dyn.Coords.tFixed.x;
     CHECK(nX == ((7u << 16) | 0x8000u));
 

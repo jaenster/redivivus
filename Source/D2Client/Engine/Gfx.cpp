@@ -1268,7 +1268,7 @@ uint32_t __fastcall DrawItemGfx(::UNIT * pUnit, int32_t nX, int32_t nY) {
     }
 
     int nDrawX = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
-    uint32_t bOnScreen = nDrawX ? GfxUtil::IsDC6BlockOnScreen(sGfxData.pDC6Block, nX, D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) + nY, 0) : 0;
+    uint32_t bOnScreen = nDrawX ? GfxUtil::IsDC6BlockOnScreen(sGfxData.hCel, nX, D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.hCel) + nY, 0) : 0;
     if (!bOnScreen) {
       return 0;
     }
@@ -1280,8 +1280,8 @@ uint32_t __fastcall DrawItemGfx(::UNIT * pUnit, int32_t nX, int32_t nY) {
       eDrawMode = DRAW_TRANSPARENT;
     }
 
-    D2gfx::D2GFX::DrawImage(&sGfxData, nSavedX, D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) + nY, -1, eDrawMode, pPalette);
-    DrawUnitStates(pUnit, 0xff, 0, ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.pDC6Block) >> 1) + nSavedX, ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) >> 1) + nY, 0);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nSavedX, D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.hCel) + nY, -1, eDrawMode, pPalette);
+    DrawUnitStates(pUnit, 0xff, 0, ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.hCel) >> 1) + nSavedX, ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.hCel) >> 1) + nY, 0);
     return 1;
 }
 
@@ -1647,12 +1647,12 @@ static void __stdcall sPrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt, u
 
 // 1.14d mac: 00068515
 void __fastcall PrecacheMonsterAllModes(int32_t nMonsterClassId, int32_t nFlags) {
-    D2MonStatsTxt* pMonStats = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterClassId : nullptr;
+    D2MonStatsTxt* pMonStats = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterClassId : nullptr;
     if (!pMonStats) {
       return;
     }
 
-    D2MonStatsTxt* pMonStatsAgain = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterClassId : nullptr;
+    D2MonStatsTxt* pMonStatsAgain = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterClassId : nullptr;
     int nIndex = (int)pMonStatsAgain->MonStatsEx;
     D2MonStats2Txt* pMonStatsEx = nIndex >= 0 && nIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nIndex : nullptr;
     if (!pMonStatsEx) {
@@ -1872,7 +1872,7 @@ static void __stdcall sAsyncLoadMonsterSprites(int32_t nAsyncBlockId, int32_t nM
     int nClassId = GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x70a);
-    if (nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nModeIndex]) {
+    if (nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats || g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nModeIndex]) {
       return;
     }
 
@@ -1891,7 +1891,7 @@ static void __stdcall sAsyncLoadMonsterSprites(int32_t nAsyncBlockId, int32_t nM
 // 1.14d mac: 00068d66
 static void __stdcall sPrecacheMonsterModeSprites(int32_t nAsyncBlockId, ::UNIT * pUnit) {
     const int nClassId = (int)Source::ClientEngine::GetEffectiveClassId(pUnit);
-    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return;
     }
 
@@ -1974,7 +1974,7 @@ static void sUpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
         int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
         D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x7aa);
         if (eUnitType == UNIT_MONSTER) {
-          if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && (nSeqMode != 0xc || !g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[0xc])) {
+          if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && (nSeqMode != 0xc || !g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[0xc])) {
             sPrecacheMonsterModeSprites(bShowLoadingUi, pUnit);
           }
         } else if (eUnitType == UNIT_PLAYER) {
@@ -2000,7 +2000,7 @@ void __fastcall InitCofSystem(int nCofCacheMemLimit) {
     memset(&gPlayerCofCache, 0, sizeof(gPlayerCofCache));
     memset(&gMonsterCofCache, 0, sizeof(gMonsterCofCache));
     memset(gaSpriteLoadStatusTable, 0, sizeof(gaSpriteLoadStatusTable));
-    size_t nMonSpriteTableSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize * 0xa0;
+    size_t nMonSpriteTableSize = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats * 0xa0;
     g_pMonsterSpriteCofStatusTable = (D2MonsterCofStatusEntryStrc*)D2_ALLOC_POOL_AT(nullptr, nMonSpriteTableSize, ".\\ENGINE\\Gfx.cpp", 0x7e1);
     memset(g_pMonsterSpriteCofStatusTable, 0, nMonSpriteTableSize);
     gnGfxDirectionCountCache = D2Win::Src::D2WinArchive::GetArchiveHandle();
@@ -2262,13 +2262,13 @@ void __fastcall GetUnitSpriteOffset(::UNIT * pUnit, int byComponent, int32_t * p
     if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sSpriteParams, 0, 1)) {
       return;
     }
-    if (!sSpriteParams.pDC6Block) {
+    if (!sSpriteParams.hCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7a);
       exit(-1);
     }
 
-    *pOffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(sSpriteParams.pDC6Block);
-    *pOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(sSpriteParams.pDC6Block);
+    *pOffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(sSpriteParams.hCel);
+    *pOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(sSpriteParams.hCel);
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
@@ -2397,7 +2397,7 @@ void __fastcall AnimResetMonsterFrameCache(::UNIT * pUnit) {
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x1072);
     switch (eUnitType) {
       case UNIT_MONSTER:
-        if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
           g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nSeqMode] = 0;
           g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nSeqMode] = 0;
           int32_t bShowLoadingUi = 1;

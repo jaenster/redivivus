@@ -49,8 +49,8 @@ TEST_CASE("quests: A4Q1 InitData wires the Fallen Angel slot") {
     CHECK(tQuest.nStateFlag == 1);
     CHECK(tQuest.nQuestIdReal == QUEST_TheFallenAngel);
     CHECK(tQuest.nInitNo == 4);
-    CHECK(tQuest.fpStatusFilter == nullptr);
-    CHECK(tQuest.fpActiveFilter == A4Q1::ActiveFilter);
+    CHECK(tQuest.pStatusFilter == nullptr);
+    CHECK(tQuest.pActiveFilter == A4Q1::ActiveFilter);
     CHECK(tQuest.pSequence == A4Q1::SequenceFilter);
     // Printed QUEST_SpokeToTyrael (24) is consumed as the internal slot 24, Hell's Forge (docs/quests.md).
     CHECK((int)tQuest.nSequenceQuestId == 24);

@@ -525,7 +525,7 @@ TEST_CASE("quests: A5Q6 the Worldstone objects, the zoo roll and Tyrael's arriva
     CHECK(pBlock->bZooInitialized == 1);
     const int32_t nZoo = pBlock->nZooMonsterId;
     CHECK(nZoo >= 0);
-    CHECK(nZoo < (int32_t)D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize);
+    CHECK(nZoo < (int32_t)D2Common::ITEMS::Items::sgptDataTable->nMonsterStats);
     if (nZoo > 0) {
         D2MonStatsTxt * pLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nZoo);
         REQUIRE(pLine != nullptr);

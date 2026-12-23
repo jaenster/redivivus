@@ -121,31 +121,31 @@ void __stdcall InitBitBuffer(D2BitBufferStrc * pBitBuffer, uint8_t * pBytes, uin
     }
 
     pBitBuffer->pBuffer = pBytes;
-    pBitBuffer->nBitsInBuffer = nSize * 8;
-    pBitBuffer->nCurrentPos = 0;
-    pBitBuffer->nBitsAtPos = 0;
+    pBitBuffer->nBitLength = nSize * 8;
+    pBitBuffer->nCurByte = 0;
+    pBitBuffer->nCurBit = 0;
     pBitBuffer->bEnd = 0;
 }
 
 // 1.14d mac: 002ec7b0
 int32_t __stdcall GetNextPositon(D2BitBufferStrc * pBitBuffer) {
-    if (pBitBuffer->nBitsAtPos) {
-      return (uint32_t)((uint32_t)pBitBuffer->nCurrentPos + 1);
+    if (pBitBuffer->nCurBit) {
+      return (uint32_t)((uint32_t)pBitBuffer->nCurByte + 1);
     }
 
-    return (uint32_t)pBitBuffer->nCurrentPos;
+    return (uint32_t)pBitBuffer->nCurByte;
 }
 
 // 1.14d mac: 002ec7c2
 void __stdcall WriteValueToBitBuffer(D2BitBufferStrc * pBitBuffer, int32_t nValue, int32_t nSizeInBits) {
-    uint32_t nCapacityBits = pBitBuffer->nBitsInBuffer;
-    /* check if there is room */ if ((int)(pBitBuffer->nBitsAtPos + pBitBuffer->nCurrentPos * 8 + nSizeInBits) > (int)nCapacityBits) {
+    uint32_t nCapacityBits = pBitBuffer->nBitLength;
+    /* check if there is room */ if ((int)(pBitBuffer->nCurBit + pBitBuffer->nCurByte * 8 + nSizeInBits) > (int)nCapacityBits) {
       pBitBuffer->bEnd = 1;
-      pBitBuffer->nCurrentPos = (int)nCapacityBits / 8;
-      pBitBuffer->nBitsAtPos = 0;
+      pBitBuffer->nCurByte = (int)nCapacityBits / 8;
+      pBitBuffer->nCurBit = 0;
       return;
     }
-    if (!pBitBuffer->nBitsAtPos) {
+    if (!pBitBuffer->nCurBit) {
       *pBitBuffer->pBuffer = 0;
     }
 
@@ -155,21 +155,21 @@ void __stdcall WriteValueToBitBuffer(D2BitBufferStrc * pBitBuffer, int32_t nValu
         return;
       }
 
-      nBitsThisStep = 8 - pBitBuffer->nBitsAtPos;
+      nBitsThisStep = 8 - pBitBuffer->nCurBit;
       if (nBitsThisStep > nSizeInBits) {
         nBitsThisStep = nSizeInBits;
       }
 
-      *pBitBuffer->pBuffer |= ((uint8_t)gdwBitBufferSeed[nBitsThisStep] & (uint8_t)nValue) << D2_SHIFT_COUNT(pBitBuffer->nBitsAtPos);
-      pBitBuffer->nBitsAtPos += nBitsThisStep;
-      if (pBitBuffer->nBitsAtPos != 8) {
+      *pBitBuffer->pBuffer |= ((uint8_t)gdwBitBufferSeed[nBitsThisStep] & (uint8_t)nValue) << D2_SHIFT_COUNT(pBitBuffer->nCurBit);
+      pBitBuffer->nCurBit += nBitsThisStep;
+      if (pBitBuffer->nCurBit != 8) {
         break;
       }
 
-      pBitBuffer->nCurrentPos++;
+      pBitBuffer->nCurByte++;
       pBitBuffer->pBuffer++;
-      pBitBuffer->nBitsAtPos = 0;
-      if ((int)(pBitBuffer->nCurrentPos * 8) < (int)pBitBuffer->nBitsInBuffer) {
+      pBitBuffer->nCurBit = 0;
+      if ((int)(pBitBuffer->nCurByte * 8) < (int)pBitBuffer->nBitLength) {
         *pBitBuffer->pBuffer = 0;
       }
 
@@ -196,7 +196,7 @@ int32_t __stdcall Read(D2BitBufferStrc * pBitBuffer, int32_t nSize) {
     0x0
 }; D2_STATIC_GUARD(gbGameSaveFileMarker, "Fog::BitBuffer::Read::gbGameSaveFileMarker");
 
-    int nOverflow = pBitBuffer->nBitsAtPos + nSize + 8 * pBitBuffer->nCurrentPos - pBitBuffer->nBitsInBuffer;
+    int nOverflow = pBitBuffer->nCurBit + nSize + 8 * pBitBuffer->nCurByte - pBitBuffer->nBitLength;
     if (nOverflow < 0) {
       nOverflow = 0;
     }
@@ -211,20 +211,20 @@ int32_t __stdcall Read(D2BitBufferStrc * pBitBuffer, int32_t nSize) {
     int nBitsLeft = nSize;
     if (nBitsLeft > 0) {
       do {
-        int nBitsThisStep = 8 - pBitBuffer->nBitsAtPos;
+        int nBitsThisStep = 8 - pBitBuffer->nCurBit;
         if (nBitsThisStep > nBitsLeft) {
           nBitsThisStep = nBitsLeft;
         }
 
-        const int nBitsAtPos = pBitBuffer->nBitsAtPos;
+        const int nBitsAtPos = pBitBuffer->nCurBit;
         nValue += (gdwBitBufferSeed[nBitsThisStep] & ((uint8_t)(*pBitBuffer->pBuffer & gbGameSaveFileMarker[nBitsAtPos]) >> D2_SHIFT_COUNT(nBitsAtPos))) << D2_SHIFT_COUNT(nShift);
         nBitsLeft -= nBitsThisStep;
         nShift += nBitsThisStep;
-        pBitBuffer->nBitsAtPos += nBitsThisStep;
-        if (pBitBuffer->nBitsAtPos == 8) {
+        pBitBuffer->nCurBit += nBitsThisStep;
+        if (pBitBuffer->nCurBit == 8) {
           pBitBuffer->pBuffer++;
-          pBitBuffer->nCurrentPos++;
-          pBitBuffer->nBitsAtPos = 0;
+          pBitBuffer->nCurByte++;
+          pBitBuffer->nCurBit = 0;
         }
       } while (nBitsLeft > 0);
     }
@@ -250,14 +250,14 @@ int32_t __stdcall ReadSigned(D2BitBufferStrc * pBitBuffer, int32_t nSize) {
 
 // 1.14d mac: 002ec9cf
 void __stdcall BitBufferEndCurrentByte(D2BitBufferStrc * pBitBuffer) {
-    if (!pBitBuffer->nBitsAtPos) {
+    if (!pBitBuffer->nCurBit) {
       return;
     }
 
-    pBitBuffer->nCurrentPos++;
+    pBitBuffer->nCurByte++;
     pBitBuffer->pBuffer++;
-    pBitBuffer->nBitsAtPos = 0;
-    if ((int)(pBitBuffer->nCurrentPos * 8) >= (int)pBitBuffer->nBitsInBuffer) {
+    pBitBuffer->nCurBit = 0;
+    if ((int)(pBitBuffer->nCurByte * 8) >= (int)pBitBuffer->nBitLength) {
       return;
     }
 
@@ -274,13 +274,13 @@ int32_t __stdcall ReadHuffmanValue(D2BitBufferStrc * pBitBuffer, int32_t * pHuff
     int nNodeBase = 0;
     while (true) {
       int nTreeIndex;
-      nBitsAtPos = pBitBuffer->nBitsAtPos;
+      nBitsAtPos = pBitBuffer->nCurBit;
       nBit = (gadwBitMasks[nBitsAtPos] & (uint32_t)*pBitBuffer->pBuffer) >> D2_SHIFT_COUNT(nBitsAtPos);
-      pBitBuffer->nBitsAtPos = nBitsAtPos + 1;
+      pBitBuffer->nCurBit = nBitsAtPos + 1;
       if (nBitsAtPos + 1 == 8) {
         pBitBuffer->pBuffer++;
-        pBitBuffer->nCurrentPos++;
-        pBitBuffer->nBitsAtPos = 0;
+        pBitBuffer->nCurByte++;
+        pBitBuffer->nCurBit = 0;
       }
 
       nTreeIndex = nBit + nNodeBase;

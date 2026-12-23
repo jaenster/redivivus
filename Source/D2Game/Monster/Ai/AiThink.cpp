@@ -361,7 +361,7 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit
     }
 
     const int nMonsterClassId = UnitGetClass(pUnit);
-    if (nMonsterClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nMonsterClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       nFunctionId = 1;
     }
 
@@ -513,7 +513,7 @@ BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, ::UNIT 
 
     isBoss = TRUE;
     react_to_close_player:
-    /* 0xfa == 250 == summoner */ if ((pUnit && (nClassId = UnitGetClass(pUnit) , nClassId >= 0) && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nClassId == 0xfa || isBoss) && (uint32_t)pAiParam->nDistanceToTarget < 0x14 && pAiParam->pTarget && UnitGetType(pAiParam->pTarget) == UNIT_PLAYER) {
+    /* 0xfa == 250 == summoner */ if ((pUnit && (nClassId = UnitGetClass(pUnit) , nClassId >= 0) && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nClassId == 0xfa || isBoss) && (uint32_t)pAiParam->nDistanceToTarget < 0x14 && pAiParam->pTarget && UnitGetType(pAiParam->pTarget) == UNIT_PLAYER) {
       bBossCheck = GetFlagBit(pAiParam->pMonsterAiGeneral, 0x10);
       if (!bBossCheck) {
         UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x10, nullptr);
@@ -541,7 +541,7 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     const int nId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
-    const int nBaseMonId = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? nId : -1;
+    const int nBaseMonId = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? nId : -1;
     BOOL bNoHeal = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(!pUnit ? -1 : UnitGetClass(pUnit), isMelee);
     if (nBaseMonId == 10 || nBaseMonId == 0x159 || nBaseMonId == 0x22d) {
       bNoHeal = 1;

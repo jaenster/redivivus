@@ -58,7 +58,7 @@ std::vector<uint8_t> DrawFrame(DC6 * pDC6, int32_t nDirection, int32_t nFrame, i
     tGfx.pDC6 = pDC6;
     tGfx.nDirection = nDirection;
     tGfx.nFrameNumber = nFrame;
-    tGfx.pDC6Block = CelCmp::GetDC6BlockFromGfxData(&tGfx);
+    tGfx.hCel = CelCmp::GetDC6BlockFromGfxData(&tGfx);
     std::vector<uint8_t> aCanvas(kCanvasW * kCanvasH, 0);
     CelCmp::DrawCelFrame(&tGfx, nX, nY, 0, 0, aCanvas.data(), kCanvasH, kCanvasW, nullptr, nullptr, nullptr);
     return aCanvas;
@@ -225,7 +225,7 @@ TEST_CASE("d2cmp: DrawCelFrameFromGfxData draws the rows between its two clip ro
     CelCmp::FreeCachedCelFrame(nKey);
     D2GfxDataStrc tGfx = {};
     tGfx.pDC6 = pDC6;
-    tGfx.pDC6Block = CelCmp::GetDC6BlockFromGfxData(&tGfx);
+    tGfx.hCel = CelCmp::GetDC6BlockFromGfxData(&tGfx);
 
     // Clip rows 0 and nH: the whole frame, as DrawCelFrame draws it.
     std::vector<uint8_t> aCanvas(kCanvasW * kCanvasH, 0);
@@ -255,7 +255,7 @@ TEST_CASE("d2cmp: DrawCelFrameCentered draws the frame's shadow in one colour") 
     CelCmp::FreeCachedCelFrame(nKey);
     D2GfxDataStrc tGfx = {};
     tGfx.pDC6 = pDC6;
-    tGfx.pDC6Block = CelCmp::GetDC6BlockFromGfxData(&tGfx);
+    tGfx.hCel = CelCmp::GetDC6BlockFromGfxData(&tGfx);
     std::vector<uint8_t> aCanvas(kCanvasW * kCanvasH, 0);
     CelCmp::DrawCelFrameCentered(&tGfx, 40, 50, 0, 0, aCanvas.data(), kCanvasH, kCanvasW, nullptr, 0x77);
     // A solid frame: nH/2 rows of nW pixels, each row one up and one left of the previous.

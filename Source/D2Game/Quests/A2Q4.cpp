@@ -691,8 +691,8 @@ BOOL __fastcall CheckJustCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
     return 0;
 }
 
-// A2Q4 Horazon's Journal operate fn (OperateFn 42, Arcane Sanctuary). Sets the object death/update event, sends NPC-info packet 0x18c, records the room, and if the quest is introduced and below state 5 advances it to 5 and runs the per-player iterators CheckArcaneAndReward, SetCannotComplete and CheckJustCompleted. Reading it opens the way to the Canyon of the Magi.
-// Slot from objects.txt OperateFn 42.
+// A2Q4 Horazon's Journal operate fn (bOperateFunction 42, Arcane Sanctuary). Sets the object death/update event, sends NPC-info packet 0x18c, records the room, and if the quest is introduced and below state 5 advances it to 5 and runs the per-player iterators CheckArcaneAndReward, SetCannotComplete and CheckJustCompleted. Reading it opens the way to the Canyon of the Magi.
+// Slot from objects.txt bOperateFunction 42.
 // 1.14d mac: 00227311
 BOOL __fastcall OperateFuncReadHorazonsJournal(D2ObjectOperateFnArg * pOperation) {
     ::SGAMEDATA* pGame;
@@ -924,7 +924,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)A2Q4::UpdateQuestRecord);
 }
 
-// A2Q4 - InitData. Quest registration/init. Allocates the A2Q4 quest-specific data block (0x48), zeroes state functions, wires the gossip table and the state-handler callbacks (0->Callback_00, 2->Callback_02, 3->Callback_03, 0xa->Callback_10, 0xb->Callback_11, 0xd->Callback_13), sets nQuestIdReal=TheArcaneSanctuary, fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=TheSummoner, and clears the Summoner/sun sub-flags.
+// A2Q4 - InitData. Quest registration/init. Allocates the A2Q4 quest-specific data block (0x48), zeroes state functions, wires the gossip table and the state-handler callbacks (0->Callback_00, 2->Callback_02, 3->Callback_03, 0xa->Callback_10, 0xb->Callback_11, 0xd->Callback_13), sets nQuestIdReal=TheArcaneSanctuary, pActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=TheSummoner, and clears the Summoner/sun sub-flags.
 // 1.14d mac: 00225c09
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
@@ -941,9 +941,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     D2QuestDataA2Q4Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA2Q4Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q4.cpp", 0x3dd);
     pQuestData->pQuestSpecificData.pA2Q4 = pQuestSpecificData;
     pQuestData->nQuestIdReal = QUEST_TheArcaneSanctuary;
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->pStatusFilter = 0;
     pQuestData->nInitNo = 5;
-    pQuestData->fpActiveFilter = A2Q4::ActiveFilter;
+    pQuestData->pActiveFilter = A2Q4::ActiveFilter;
     pQuestData->pSequence = A2Q4::SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_TheSummoner;
     SetPlayerCountToZero(&pQuestData->sQuestGUID);

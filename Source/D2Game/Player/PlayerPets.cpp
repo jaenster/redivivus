@@ -151,7 +151,7 @@ typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, ::UNIT * p
 namespace D2Game::PLAYER::PlayerPets {
 
 D2PetTypeTxt * __fastcall GetPetTypeTxtById(int32_t nPetId) {
-    if (nPetId >= 0 && nPetId < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
+    if (nPetId >= 0 && nPetId < D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
       return D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nPetId;
     }
 
@@ -187,7 +187,7 @@ static void sKillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
 
     int32_t nClassId = UnitGetClass(pUnit);
     pUnit->eUnitFlags |= UNITFLAG_NOXP;
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     uint32_t nKillable = 0;
     if (pMonStatsTxt) {
       nKillable = (uint32_t)pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[7];
@@ -206,7 +206,7 @@ static void sKillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
 }
 
 static D2PetListStrc * __stdcall sGetPetListFromId(D2UnitDataPlayerPetsStrc * pPet, int32_t nMinionId) {
-    if (nMinionId >= 0 && nMinionId < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
+    if (nMinionId >= 0 && nMinionId < D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
       return pPet->pPetList + nMinionId;
     }
 
@@ -282,7 +282,7 @@ void __fastcall FreePets(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         return;
       }
 
-      nTxtPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+      nTxtPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
       nPetTypeIndex = 1;
       if (1 < nTxtPetTypeSize) {
         do {
@@ -293,7 +293,7 @@ void __fastcall FreePets(::SGAMEDATA * pGame, ::UNIT * pUnit) {
           }
 
           sPetsFreeOrKillPetList(pUnit, pPetList, (uint32_t)(nPetTypeIndex == 7), 0, pGame);
-          nTxtPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+          nTxtPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
           nPetTypeIndex++;
         } while (nPetTypeIndex < nTxtPetTypeSize);
       }
@@ -317,7 +317,7 @@ static int32_t sGetPetUidByIndex(int32_t nIndex, ::UNIT * pUnit) {
     if (nIndex < 0) {
       return -1;
     }
-    if (!(nIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize)) {
+    if (!(nIndex < D2Common::ITEMS::Items::sgptDataTable->nPetTypes)) {
       return -1;
     }
 
@@ -337,7 +337,7 @@ static int32_t sGetPetUidByIndex(int32_t nIndex, ::UNIT * pUnit) {
 int __fastcall GetPetTypeMaxCount(::UNIT * pUnit, int nPetType) {
     int nMax = 0;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2PetListStrc* pPetList = pPlayerData && pPlayerData->pPets && nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPlayerData->pPets->pPetList + nPetType : nullptr;
+    D2PetListStrc* pPetList = pPlayerData && pPlayerData->pPets && nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? pPlayerData->pPets->pPetList + nPetType : nullptr;
     if (pPetList) {
       nMax = pPetList->nMax;
     }
@@ -410,7 +410,7 @@ void __fastcall SendPetUpdateCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Pet
 void __fastcall PetsUpdatePetData(::UNIT * pUnit, ePetType nPetType, int32_t nTargetPetGUID, D2PetDataStrc * pNewPetData) {
     D2PetStrc* pPet;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2PetListStrc* pPetListEntry = pPlayerData->pPets && (int)nPetType >= 0 && (int)nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPlayerData->pPets->pPetList + nPetType : nullptr;
+    D2PetListStrc* pPetListEntry = pPlayerData->pPets && (int)nPetType >= 0 && (int)nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? pPlayerData->pPets->pPetList + nPetType : nullptr;
     if (!pPetListEntry) {
       return;
     }
@@ -439,7 +439,7 @@ int32_t __fastcall GetOwnersPetType(::UNIT * pUnit, int32_t nUnitGUID) {
     }
 
     int i = 1;
-    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
     if (1 >= nPetTypeSize) {
       return 0;
     }
@@ -476,7 +476,7 @@ BOOL __fastcall PetsResummonPetByUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNI
       return 0;
     }
 
-    const int nPetTypeCount = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    const int nPetTypeCount = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
     for (int nPetType = 1; nPetType < nPetTypeCount; nPetType++) {
       D2PetListStrc* pPetList = nPetType >= 0 && nPetType < nPetTypeCount ? pPlayerPets->pPetList + nPetType : nullptr;
       if (!pPetList) {
@@ -517,7 +517,7 @@ D2PetDataStrc * __fastcall GetPlayersPetData(::UNIT * pUnit, int32_t nPetGUID) {
       return nullptr;
     }
 
-    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
     int nPetTypeIdx = 1;
     if (1 >= nPetTypeSize) {
       return nullptr;
@@ -625,7 +625,7 @@ void __fastcall PetsForEach(::SGAMEDATA * pGame, ::UNIT * pUnit, pfnPetForEachCa
       return;
     }
 
-    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
     int nPetTypeSize2 = 1;
     if (1 >= nPetTypeSize) {
       return;
@@ -646,7 +646,7 @@ void __fastcall PetsForEach(::SGAMEDATA * pGame, ::UNIT * pUnit, pfnPetForEachCa
         }
       }
 
-      nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+      nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
       nPetTypeSize2++;
     } while (nPetTypeSize2 < nPetTypeSize);
 }
@@ -656,7 +656,7 @@ void __fastcall PetsForEach(::SGAMEDATA * pGame, ::UNIT * pUnit, pfnPetForEachCa
     ::UNIT* pFoundUnit;
     D2PetStrc* pPet;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!(pPlayerData && (int)nePetType >= 0 && (int)nePetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize && pPlayerData->pPets)) {
+    if (!(pPlayerData && (int)nePetType >= 0 && (int)nePetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes && pPlayerData->pPets)) {
       return nullptr;
     }
 
@@ -689,7 +689,7 @@ int32_t __fastcall PetsGetTotalPetCount(::UNIT * pUnit) {
       return 0;
     }
 
-    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
     if (nPetTypeSize > 0) {
       D2PetListStrc* pPetList = pPlayerData->pPets->pPetList;
       do {
@@ -726,7 +726,7 @@ void __fastcall SendPetListToClient(D2ClientStrc * pClient, ::UNIT * pUnit) {
     }
 
     int nPetTypeIdx = 0;
-    if (D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize <= 0) {
+    if (D2Common::ITEMS::Items::sgptDataTable->nPetTypes <= 0) {
       return;
     }
 
@@ -750,7 +750,7 @@ void __fastcall SendPetListToClient(D2ClientStrc * pClient, ::UNIT * pUnit) {
       }
 
       nPetTypeIdx++;
-    } while (nPetTypeIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize);
+    } while (nPetTypeIdx < D2Common::ITEMS::Items::sgptDataTable->nPetTypes);
 }
 
 // @sourcefile .\PLAYER\PlayerPets.cpp
@@ -764,7 +764,7 @@ BOOL __fastcall PetsHasMercenary(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 
     UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlayerPets.cpp", 0x66e);
-    if (D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize <= 7) {
+    if (D2Common::ITEMS::Items::sgptDataTable->nPetTypes <= 7) {
       paMercPetList = 0;
     } else {
       paMercPetList = pPets->pPetList + 7;
@@ -805,7 +805,7 @@ void __fastcall RemovePetByGuidAndNotify(::SGAMEDATA * pGame, ::UNIT * pPlayer, 
       return;
     }
 
-    D2PetListStrc* pPetListRecord = nErrLine < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPets->pPetList + nErrLine : nullptr;
+    D2PetListStrc* pPetListRecord = nErrLine < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? pPets->pPetList + nErrLine : nullptr;
     if (!pPetListRecord) {
       return;
     }
@@ -845,7 +845,7 @@ void __fastcall ServerUnitRemovePetFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit,
       RemovePetByGuidAndNotify(pGame, pUnit, nPetGUID, 0);
     }
 
-    D2PetListStrc* pPetListEntry = nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPets->pPetList + nPetType : nullptr;
+    D2PetListStrc* pPetListEntry = nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? pPets->pPetList + nPetType : nullptr;
     if (!pPetListEntry) {
       return;
     }
@@ -890,7 +890,7 @@ BOOL __fastcall PetsHandleDeadPet(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT 
       RemovePetByGuidAndNotify(pGame, pPlayer, nPetGUID, 0);
     }
 
-    D2PetListStrc* paPetList = nErrLine >= 0 && nErrLine < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPets->pPetList + nErrLine : nullptr;
+    D2PetListStrc* paPetList = nErrLine >= 0 && nErrLine < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? pPets->pPetList + nErrLine : nullptr;
     if (!paPetList) {
       return 0;
     }
@@ -979,7 +979,7 @@ void __fastcall PetsManagePetsByType(::SGAMEDATA * pGame, ::UNIT * pUnit, uint16
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
     int nPetTypeIdx = 1;
     if (1 >= nPetTypeSize) {
       return;
@@ -1005,7 +1005,7 @@ void __fastcall PetsManagePetsByType(::SGAMEDATA * pGame, ::UNIT * pUnit, uint16
         }
       }
 
-      nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+      nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
       nPetTypeIdx++;
     } while (nPetTypeIdx < nPetTypeSize);
 }
@@ -1017,7 +1017,7 @@ static void __stdcall sPetsRemoveDeadPets(::UNIT * pUnit, D2UnitDataPlayerPetsSt
     BOOL bIsDead;
     D2PetStrc* pPetNode;
     D2PetStrc* pNextNode;
-    int32_t nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    int32_t nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
     int nPetTypeIdx = 1;
     if (1 >= nPetTypeSize) {
       return;
@@ -1038,7 +1038,7 @@ static void __stdcall sPetsRemoveDeadPets(::UNIT * pUnit, D2UnitDataPlayerPetsSt
         }
       }
 
-      nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+      nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
       nPetTypeIdx++;
     } while (nPetTypeIdx < nPetTypeSize);
 }
@@ -1054,7 +1054,7 @@ void __fastcall SendAllyInfo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
     sPetsRemoveDeadPets(pUnit, pPets, pGame);
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlayerPets.cpp", 0x583);
-    for (int nPetType = 1; nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize; nPetType++) {
+    for (int nPetType = 1; nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes; nPetType++) {
       D2PetListStrc* pPetList = sGetPetListFromId(pPets, nPetType);
       if (pPetList) {
         D2PetTypeTxt* pPetTypeTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetType];
@@ -1076,7 +1076,7 @@ void __fastcall SendAllyInfo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // codegen-chosen: forced-inline twin of an out-of-line function
 static D2_FORCEINLINE ::UNIT * PLAYERPETS_GetFirstPetInline(::SGAMEDATA * pGame, ::UNIT * pUnit, ePetType nePetType, int32_t bIncludeDead) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!(pPlayerData && (int)nePetType >= 0 && (int)nePetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize && pPlayerData->pPets)) {
+    if (!(pPlayerData && (int)nePetType >= 0 && (int)nePetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes && pPlayerData->pPets)) {
       return nullptr;
     }
 
@@ -1100,7 +1100,7 @@ static void __stdcall sRemoveConflictingPetsByGroup(ePetType nPetType, ::SGAMEDA
       return;
     }
 
-    D2PetTypeTxt* pPetTypeTxt = (int)nPetType >= 0 && (int)nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetType] : nullptr;
+    D2PetTypeTxt* pPetTypeTxt = (int)nPetType >= 0 && (int)nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetType] : nullptr;
     if (!pPetTypeTxt) {
       return;
     }
@@ -1110,9 +1110,9 @@ static void __stdcall sRemoveConflictingPetsByGroup(ePetType nPetType, ::SGAMEDA
       return;
     }
 
-    for (int nOtherPetType = 0; nOtherPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize; ++nOtherPetType) {
+    for (int nOtherPetType = 0; nOtherPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes; ++nOtherPetType) {
       if (nOtherPetType != nPetType) {
-        D2PetTypeTxt* pOtherPetTypeTxt = nOtherPetType >= 0 && nOtherPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nOtherPetType] : nullptr;
+        D2PetTypeTxt* pOtherPetTypeTxt = nOtherPetType >= 0 && nOtherPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nOtherPetType] : nullptr;
         if (pOtherPetTypeTxt && pOtherPetTypeTxt->group == nGroup) {
           for (::UNIT* pOtherPet = GetUnitPetByTypeId(pGame, pUnit, (ePetType)nOtherPetType, 1); pOtherPet; pOtherPet = PLAYERPETS_GetFirstPetInline(pGame, pUnit, (ePetType)nOtherPetType, 1)) {
             // codegen-chosen: the id read keeps its null guard
@@ -1130,7 +1130,7 @@ void __fastcall PetsSetMaxAndTrimExcess(::SGAMEDATA * pGame, ::UNIT * pUnit, int
       exit(-1);
     }
 
-    D2PetListStrc* pPetListEntry = (nIndex != 1 || nBaseMax == 1) && pPlayerData->pPets && nIndex >= 0 && nIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPlayerData->pPets->pPetList + nIndex : nullptr;
+    D2PetListStrc* pPetListEntry = (nIndex != 1 || nBaseMax == 1) && pPlayerData->pPets && nIndex >= 0 && nIndex < D2Common::ITEMS::Items::sgptDataTable->nPetTypes ? pPlayerData->pPets->pPetList + nIndex : nullptr;
     if (!pPetListEntry) {
       return;
     }
@@ -1178,9 +1178,9 @@ void __fastcall PetsRecalculateAllPetLimits(::SGAMEDATA * pGame, ::UNIT * pUnit)
       nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
       pSkill = pNextSkillIter;
       pCurSkillIter = pNextSkillIter;
-      if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         pTxtSkill = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
-        if (pTxtSkill && pTxtSkill->pettype > '\0' && (int)pTxtSkill->pettype < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
+        if (pTxtSkill && pTxtSkill->pettype > '\0' && (int)pTxtSkill->pettype < D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
           nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pTxtSkill->petmax, eSkill, nSkillLvl);
           pUnitOwner = pUnit;
           if (nSkillCalc < 1) {
@@ -1197,7 +1197,7 @@ void __fastcall PetsRecalculateAllPetLimits(::SGAMEDATA * pGame, ::UNIT * pUnit)
       }
     }
 
-    for (nPetId = 0; nPetId < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize; nPetId++) {
+    for (nPetId = 0; nPetId < D2Common::ITEMS::Items::sgptDataTable->nPetTypes; nPetId++) {
       if (nPetMaxByType[nPetId] <= 0) {
         pTxtPetType = GetPetTypeTxtById(nPetId);
         if (pTxtPetType) {
@@ -1209,7 +1209,7 @@ void __fastcall PetsRecalculateAllPetLimits(::SGAMEDATA * pGame, ::UNIT * pUnit)
 
 void __fastcall PetsResetAllPetLimitsToBase(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2PetTypeTxt* pTxtPetTypeEntry;
-    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
     int nIndex = 0;
     if (nPetTypeSize <= 0) {
       return;
@@ -1226,7 +1226,7 @@ void __fastcall PetsResetAllPetLimitsToBase(::SGAMEDATA * pGame, ::UNIT * pUnit)
         }
       }
 
-      nPetTypeSize = pDataTable->nTxtPetTypeSize;
+      nPetTypeSize = pDataTable->nPetTypes;
       nIndex++;
       pTxtPetType++;
     } while (nIndex < nPetTypeSize);
@@ -1247,9 +1247,9 @@ void __fastcall AllocPets(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitDataPlayerPetsStrc* pNewPets = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitDataPlayerPetsStrc, ".\\PLAYER\\PlayerPets.cpp", 0xa2);
     pNewPets->pPetList = 0;
     pPlayerData->pPets = pNewPets;
-    D2PetListStrc* pPet = (D2PetListStrc*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize * sizeof(D2PetListStrc), ".\\PLAYER\\PlayerPets.cpp", 0xa6);
+    D2PetListStrc* pPet = (D2PetListStrc*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, D2Common::ITEMS::Items::sgptDataTable->nPetTypes * sizeof(D2PetListStrc), ".\\PLAYER\\PlayerPets.cpp", 0xa6);
     pNewPets->pPetList = pPet;
-    memset(pPet, 0, D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize * sizeof(D2PetListStrc));
+    memset(pPet, 0, D2Common::ITEMS::Items::sgptDataTable->nPetTypes * sizeof(D2PetListStrc));
     PetsResetAllPetLimitsToBase(pGame, pUnit);
 }
 
@@ -1272,7 +1272,7 @@ void __fastcall PetsFreeAllPetsByType(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         return;
       }
 
-      nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+      nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
       nPetTypeIdx = 1;
       if (1 < nPetTypeSize) {
         do {
@@ -1283,7 +1283,7 @@ void __fastcall PetsFreeAllPetsByType(::SGAMEDATA * pGame, ::UNIT * pUnit) {
           }
 
           sPetsFreeOrKillPetList(pUnit, pPetList, (uint32_t)(nPetTypeIdx == 7), (uint32_t)(nPetTypeIdx == 7), pGame);
-          nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+          nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
           nPetTypeIdx++;
         } while (nPetTypeIdx < nPetTypeSize);
       }
@@ -1355,7 +1355,7 @@ void __fastcall SkillResummonPet(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * 
       return;
     }
 
-    if (nPetTypeId <= 0 || nPetTypeId >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
+    if (nPetTypeId <= 0 || nPetTypeId >= D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
       return;
     }
 
@@ -1398,7 +1398,7 @@ void __fastcall RecastPetAndAssign(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT
     }
 
     D2PetListStrc* pPetList;
-    if (!(pPlayerData->pPets && nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize)) {
+    if (!(pPlayerData->pPets && nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes)) {
       return;
     }
 

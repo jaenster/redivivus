@@ -51,7 +51,7 @@ inline std::vector<Loadout> ClassLoadouts(int nClass) {
 // The first monstats row whose Skill1..Skill8 names the skill, -1 when none does.
 inline int MonsterWithSkill(int nSkill) {
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
-    for (int m = 0; m < pTables->nTxtMonStatsSize; m++) {
+    for (int m = 0; m < pTables->nMonsterStats; m++) {
         for (int k = 0; k < 8; k++) {
             if (pTables->pTxtMonStats[m].aSkill[k] == nSkill) {
                 return m;

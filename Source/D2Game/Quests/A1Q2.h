@@ -133,7 +133,7 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 //   3=Callback_03 (area entry), 8=Callback_08 (BLOOD RAVEN KILLED),
 //   0xa=Callback_10 (player leaves), 0xb=Callback_11 (Kashya gossip/turn-in),
 //   0xd=Callback_13 (restore flags on load).
-// Sets pSequence, fpActiveFilter, NPC gossip table (Kashya 0x96 / string
+// Sets pSequence, pActiveFilter, NPC gossip table (Kashya 0x96 / string
 // 0x51), nQuestIdReal=QUEST_SistersBurialGrounds, nSequenceQuestId=
 // QUEST_TheSearchForCain (A1Q3), and zeroes the progress flags.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q2.cpp

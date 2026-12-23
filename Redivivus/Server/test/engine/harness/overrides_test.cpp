@@ -71,7 +71,7 @@ TEST_CASE("harness: TxtRowScope gives skills, missiles and monstats rows back, a
     CHECK(pMissile->Missile == 0);
     CHECK(pMonStats->Id == kFallen);
     CHECK(EngineTest::SkillsRow(-1) == nullptr);
-    CHECK(EngineTest::SkillsRow(D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) == nullptr);
+    CHECK(EngineTest::SkillsRow(D2Common::ITEMS::Items::sgptDataTable->nNumSkills) == nullptr);
     const std::vector<uint8_t> aSkill = Bytes(pSkill);
     const std::vector<uint8_t> aMissile = Bytes(pMissile);
     const std::vector<uint8_t> aMonStats = Bytes(pMonStats);

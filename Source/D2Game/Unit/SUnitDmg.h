@@ -90,7 +90,7 @@ struct D2PartyExperienceStrc {
     /* 0x00 */ struct UNIT * pVictim;
     /* 0x04 */ struct UNIT * pPlayers[D2_MAX_PLAYERS];
     /* 0x24 */ int nPlayerLevels[D2_MAX_PLAYERS];
-    /* 0x44 */ int nPlayers; // the offsets from here are those of D2_MAX_PLAYERS 8
+    /* 0x44 */ int nMembers; // the offsets from here are those of D2_MAX_PLAYERS 8
     /* 0x48 */ int nPlayerLevelSum;
 };
 

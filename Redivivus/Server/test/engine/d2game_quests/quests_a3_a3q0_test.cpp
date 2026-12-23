@@ -119,8 +119,8 @@ TEST_CASE("quests: A3Q0 InitData installs the three handlers and both filters") 
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == nullptr);
     CHECK(pQuest->nQuestIdReal == QUEST_SpokeToHratli);
     CHECK(pQuest->bIsActive == 1);
-    CHECK(pQuest->fpStatusFilter == A3Q0::StatusFilter);
-    CHECK(pQuest->fpActiveFilter == A3Q0::ActiveFilter);
+    CHECK(pQuest->pStatusFilter == A3Q0::StatusFilter);
+    CHECK(pQuest->pActiveFilter == A3Q0::ActiveFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q0 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q0->bHratliSpawned == 0);
     // The scope restores the block pointer; the new block stays in the game's pool.
@@ -209,5 +209,5 @@ TEST_CASE("quests: A3Q0 Quest39 InitData wires the intro slot to record 42") {
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xb] == Quest39::ScrollMessageCallback);
     CHECK(pQuest->nQuestIdReal == QUEST_ActIntroduced);
     CHECK(pQuest->pQuestSpecificData.pA1Q1 == nullptr);
-    CHECK(pQuest->fpActiveFilter == Quest39::ActiveFilter);
+    CHECK(pQuest->pActiveFilter == Quest39::ActiveFilter);
 }

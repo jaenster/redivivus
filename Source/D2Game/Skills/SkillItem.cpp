@@ -720,7 +720,7 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     D2StatListExStrc* pStatList = nullptr;
     int nRemainingFrames = 0;
     if (nLength > 0) {
-      if (nState <= 0 || nState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      if (nState <= 0 || nState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
         return FALSE;
       }
 
@@ -866,7 +866,7 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, ::UNIT * p
     D2StatListExStrc* pStatList = nullptr;
     int nRemainingFrames = 0;
     if (nLength > 0) {
-      if (nState <= 0 || nState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      if (nState <= 0 || nState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
         return FALSE;
       }
 
@@ -995,7 +995,7 @@ BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, ::UNIT * pUnit,
     D2StatListExStrc* pStatList = nullptr;
     int nRemainingFrames = 0;
     if (nDuration > 0) {
-      if ((int)eState <= 0 || (int)eState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      if ((int)eState <= 0 || (int)eState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
         return 0;
       }
 
@@ -1100,7 +1100,7 @@ BOOL __fastcall ItemApplyTimedBuffStats(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
     }
 
     eD2States eState = (eD2States)pItemTxt->wState;
-    if ((int)eState <= 0 || (int)eState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)eState <= 0 || (int)eState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
 
@@ -1186,7 +1186,7 @@ BOOL __fastcall ItemRefreshBuffStates(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNI
     do {
       eD2States eState;
       eState = (eD2States)*pClearStatePtr;
-      if ((int)eState > 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      if ((int)eState > 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nStates) {
         pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
         if (pStatList) {
           D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
@@ -1482,8 +1482,8 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
 
 // 1.14d mac: 00258f7e
 void __fastcall ProcessPeriodicAuraTick(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nOwnerGUID, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = pUnit && (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillTxt && pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && pSkillTxt->aurastate >= 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    D2SkillsTxt* pSkillTxt = pUnit && (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (!(pSkillTxt && pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && pSkillTxt->aurastate >= 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
       return;
     }
 
@@ -1499,13 +1499,13 @@ void __fastcall ProcessPeriodicAuraTick(::SGAMEDATA * pGame, ::UNIT * pUnit, int
 
 // 1.14d mac: 002590be
 void __fastcall DeactivateAura(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nOwnerGUID, eD2Skills eSkill) {
-    D2SkillsTxt* pSkillTxt = pUnit && (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = pUnit && (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!(pSkillTxt && pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5])) {
       return;
     }
 
     short int eAuraState = pSkillTxt->aurastate;
-    if (!(eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    if (!(eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
       return;
     }
 
@@ -2199,7 +2199,7 @@ BOOL __fastcall ItemEventCastOnDeath(::SGAMEDATA * pGame, uint32_t nUnitEvent, :
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = (int)eProcSkill >= 0 && (int)eProcSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eProcSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eProcSkill >= 0 && (int)eProcSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eProcSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -2248,7 +2248,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     if (nMonsterClassId < 0) {
       return 0;
     }
-    if (!(nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return 0;
     }
 
@@ -2403,7 +2403,7 @@ BOOL __fastcall ItemEventApplyFreezeDamage(::SGAMEDATA * pGame, uint32_t nUnitEv
     }
 
     int32_t nLevel = nSkillLvl; // steer-ok: the original reads nSkillLvl before the skill table lookup
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -2436,7 +2436,7 @@ BOOL __fastcall ItemEventApplyHitDamage(::SGAMEDATA * pGame, uint32_t nUnitEvent
     }
 
     int32_t nUnit = nSkillLvl;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }

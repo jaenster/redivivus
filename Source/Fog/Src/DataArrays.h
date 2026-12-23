@@ -32,7 +32,7 @@ void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData,
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
 // Returns the entry of pDataArray addressed by nHandle (high word = slot index, low word = the entry's 16-bit id; low word 0 matches any), or NULL for handle -1, an empty slot or an id mismatch. Halts (lines 219/222) on an index outside numObjects or an uninitialised array.
-// Provenance: asm 006bcc10..006bcc83 (+0x100 numObjects, +0x108 bInitialized, pData + index * nObjectSize); the argument is a D2DataArrayStrc.
+// Provenance: asm 006bcc10..006bcc83 (+0x100 nMaximumCount, +0x108 bInitialized, pData + index * nObjectSize); the argument is a D2DataArrayStrc.
 short * __fastcall GetDataArrayEntry(struct D2DataArrayStrc * pDataArray, int nHandle);
 // Returns GetDataArrayEntry(pDataArray, nHandle); halts (line 253) when that returns NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.

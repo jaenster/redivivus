@@ -37,7 +37,7 @@ UNIT * Make(const char * szCode, eD2ItemQuality eQuality, int32_t nLevel, int32_
 std::set<int> UniqueRows(uint32_t nCode, int32_t nLevel) {
     std::set<int> tRows;
     D2DataTableTxtStrc * pTables = CItems::sgptDataTable;
-    for (int i = 0; i < pTables->nTxtUniqueItemsSize; i++) {
+    for (int i = 0; i < pTables->nNumUniqueItems; i++) {
         const D2UniqueItemsTxt * p = pTables->pTxtUniqueItems + i;
         const uint8_t nFlags = p->aFlagBytes[0];
         const uint32_t nRowCode = p->dwItemCode;
@@ -135,7 +135,7 @@ TEST_CASE("d2game items2: a set item takes a setitems.txt row of its base, else 
         CAPTURE(szCode);
         const uint32_t nCode = CodeOf(szCode);
         int nRows = 0;
-        for (int i = 0; i < pTables->nTxtSetItemsSize; i++) {
+        for (int i = 0; i < pTables->nNumSetItems; i++) {
             const uint32_t nRowCode = pTables->pTxtSetItems[i].dwItemCode;
             nRows += nRowCode == nCode ? 1 : 0;
         }
@@ -148,7 +148,7 @@ TEST_CASE("d2game items2: a set item takes a setitems.txt row of its base, else 
         if (CItems::GetItemQuality(pItem) == QUALITY_SET) {
             const int nRow = (int)CItems::GetItemDataFileIndex(pItem);
             REQUIRE(nRow >= 0);
-            REQUIRE(nRow < (int)pTables->nTxtSetItemsSize);
+            REQUIRE(nRow < (int)pTables->nNumSetItems);
             const uint32_t nRowCode = pTables->pTxtSetItems[nRow].dwItemCode;
             const int nLvl = pTables->pTxtSetItems[nRow].lvl;
             CHECK(nRowCode == nCode);

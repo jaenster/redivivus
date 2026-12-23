@@ -167,12 +167,12 @@ TEST_CASE("d2common: adding units to a room prepends them, links the update list
     CHECK(r->room.nPlayerUnits == 1);
     // Both went on the update list, newest first, flagged.
     CHECK(r->room.pUnitUpdate == &player->u);
-    CHECK(player->u.pChangeNextUnit == &item->u);
+    CHECK(player->u.ptChangedNext == &item->u);
     CHECK((item->u.eUnitFlags & UNITFLAG_ISLINKREFRESHMSG) != 0);
     // Linking again does nothing: the flag says it is already there.
     URoom::RoomLinkUnitToUpdateList(&item->u);
     CHECK(r->room.pUnitUpdate == &player->u);
-    CHECK(item->u.pChangeNextUnit == nullptr);
+    CHECK(item->u.ptChangedNext == nullptr);
 
     // Removing the player unlinks it from both lists, drops the count and its room.
     URoom::RemoveUnitFromRoom(&player->u);
@@ -225,11 +225,11 @@ TEST_CASE("d2common: DrlgRoomRemoveUnitFromUpdateList unlinks the head, a middle
     URoom::DrlgRoomRemoveUnitFromUpdateList(&stranger->u);
     CHECK(r->room.pUnitUpdate == &c->u);
     URoom::DrlgRoomRemoveUnitFromUpdateList(&b->u);
-    CHECK(c->u.pChangeNextUnit == &a->u);
-    CHECK(b->u.pChangeNextUnit == nullptr);
+    CHECK(c->u.ptChangedNext == &a->u);
+    CHECK(b->u.ptChangedNext == nullptr);
     URoom::DrlgRoomRemoveUnitFromUpdateList(&c->u);
     CHECK(r->room.pUnitUpdate == &a->u);
-    CHECK(c->u.pChangeNextUnit == nullptr);
+    CHECK(c->u.ptChangedNext == nullptr);
     // A unit with no room and no link: nothing to do.
     D2cTestUnit * loose = NewStatic(1, 1, 0);
     URoom::DrlgRoomRemoveUnitFromUpdateList(&loose->u);
@@ -283,7 +283,7 @@ TEST_CASE("d2common: DrlgRoomClearUnitRoomLink clears a dynamic unit's position 
     CHECK(nScreenY == 0);
     CHECK(nPoints == 0);
     CHECK(p->dyn.pRoomNext == &r->room);
-    CHECK((p->dyn.nFlags & 2) != 0);
+    CHECK((p->dyn.dwFlags & 2) != 0);
     CHECK(p->dyn.pRoom == nullptr);
     CHECK(r->room.pUnitList == nullptr);
     CHECK(r->room.nPlayerUnits == 0);

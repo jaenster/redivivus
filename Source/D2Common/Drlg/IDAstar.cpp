@@ -252,7 +252,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall sAStarExpandNode(int32_t nMaxCost, D2
       tNeighbor.nX = pCurNode->tCoord.nX + gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x20];
       tNeighbor.nY = pCurNode->tCoord.nY + gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x21];
       int32_t* pCellCost = &pAStarCtx->aGridCells[tNeighbor.nX + pAStarCtx->nGridOffsetX + pAStarCtx->nGridStride * (tNeighbor.nY + pAStarCtx->nGridOffsetY)];
-      if (!*pCellCost && Collision::CheckCollisionBlockPlayerType(pPathTypeArg->pRoom, tNeighbor.nX, tNeighbor.nY, pPathTypeArg->nCollisionPattern, pPathTypeArg->nCollisionMask)) {
+      if (!*pCellCost && Collision::CheckCollisionBlockPlayerType(pPathTypeArg->hRoomStart, tNeighbor.nX, tNeighbor.nY, pPathTypeArg->nCollisionPattern, pPathTypeArg->nCollisionMask)) {
         *pCellCost = 1;
       } else {
         const short nStepCost = (pCurNode->tCoord.nX == tNeighbor.nX || pCurNode->tCoord.nY == tNeighbor.nY) ? 2 : 3;

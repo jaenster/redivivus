@@ -148,7 +148,7 @@ int32_t BaalDecideAction(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, UNIT
 // The aura state of the boss's eighth skill, -1 when he has no such skill or it has no aura.
 int32_t AuraState(const D2MonStatsTxt * pMonStats) {
     const int32_t nSkill = pMonStats->aSkill[7];
-    if (nSkill < 0 || nSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if (nSkill < 0 || nSkill >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         return -1;
     }
     return D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[nSkill].aurastate;

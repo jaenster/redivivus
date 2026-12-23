@@ -154,7 +154,7 @@ BOOL __fastcall SendSunRestoredPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, void 
     return 0;
 }
 
-// A2Q3 - fpActiveFilter (ActiveFilter): decides whether a Claw-Viper-cult monster/NPC class
+// A2Q3 - pActiveFilter (ActiveFilter): decides whether a Claw-Viper-cult monster/NPC class
 // should react/gossip about the quest. Returns true only when quest is NOT Completed but IS RewardAwaits
 // and the target classId is one of the Viper-cult monsters (0xaf,0xb0,0xb1,0xc6,0xc7,0xc9,0xca,0xd2,0xf4,0xc8),
 // or class 0xb1 with the quest's stateFlag set. Read-only on the quest record.
@@ -541,8 +541,8 @@ BOOL __fastcall CountPlayersNeedingViperAmulet(::SGAMEDATA * pGame, ::UNIT * pUn
     return 0;
 }
 
-// A2Q3 Tainted Sun altar operate fn (OperateFn 24, Claw Viper Temple). If the player already finished or holds the staff/amulet items it only plays a sound. Otherwise it ends the darkening (DrlgEnvTaintedSunEnd and the sun-restored packets), sets state flag 4 and marks the players' records RewardAwaits and JustCompleted.
-// Slot from objects.txt OperateFn 24.
+// A2Q3 Tainted Sun altar operate fn (bOperateFunction 24, Claw Viper Temple). If the player already finished or holds the staff/amulet items it only plays a sound. Otherwise it ends the darkening (DrlgEnvTaintedSunEnd and the sun-restored packets), sets state flag 4 and marks the players' records RewardAwaits and JustCompleted.
+// Slot from objects.txt bOperateFunction 24.
 // 1.14d mac: 00224eb4
 BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheTaintedSun);
@@ -837,7 +837,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 // A2Q3 - InitData: one-time quest setup. Allocates A2Q3 quest-specific data (0xa0 bytes), wires the
 // quest-event callbacks (state 0/3/10/0xb/0xd -> Q11_Callback_00/03/10/11/13), installs the Viper-cult NPC
 // gossip message table (aNpcGossipData, 0xb entries: monStatsId->stringIndex), sets nQuestIdReal =
-// QUEST_TheTaintedSun, fpActiveFilter=ActiveFilter, pSequence=SequenceFilter, initNo 4,
+// QUEST_TheTaintedSun, pActiveFilter=ActiveFilter, pSequence=SequenceFilter, initNo 4,
 // stateFlag 0, and zero-inits the participant GUID list. No quest-record access.
 // 1.14d mac: 002246e7
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -854,9 +854,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     D2QuestDataA2Q3Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA2Q3Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x323);
     pQuestData->pQuestSpecificData.pA2Q3 = pQuestSpecificData;
     pQuestData->nQuestIdReal = QUEST_TheTaintedSun;
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->pStatusFilter = 0;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_TheTaintedSun;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));

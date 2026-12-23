@@ -333,7 +333,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
     POINT tAt;
     tAt.x = D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) - 4;
     tAt.y = D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 4;
-    const int nAncient = D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x2b];
+    const int nAncient = D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x2b];
     UNIT * pBoss = Q::SpawnSuperUniqueAtPoint(pGame, tPlayer.pUnit, &tAt, 2, nAncient);
     if (pBoss) {
         CHECK(pBoss->eType == UNIT_MONSTER);

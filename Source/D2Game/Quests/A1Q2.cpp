@@ -620,7 +620,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 //   3=Callback_03 (area entry), 8=Callback_08 (BLOOD RAVEN KILLED),
 //   0xa=Callback_10 (player leaves), 0xb=Callback_11 (Kashya gossip/turn-in),
 //   0xd=Callback_13 (restore flags on load).
-// Sets pSequence, fpActiveFilter, NPC gossip table (Kashya 0x96 / string
+// Sets pSequence, pActiveFilter, NPC gossip table (Kashya 0x96 / string
 // 0x51), nQuestIdReal=QUEST_SistersBurialGrounds, nSequenceQuestId=
 // QUEST_TheSearchForCain (A1Q3), and zeroes the progress flags.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q2.cpp
@@ -640,9 +640,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nQuestIdReal = QUEST_SistersBurialGrounds;
     pQuestData->bIsActive = '\x01';
     D2QuestDataA1Q2Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA1Q2Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q2.cpp", 0x27f);
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->pStatusFilter = 0;
     pQuestData->pQuestSpecificData.pA1Q2 = pQuestSpecificData;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->nInitNo = 4;
     pQuestData->nSequenceQuestId = QUEST_TheSearchForCain;
     pQuestSpecificData->bQuestCompleted = false;

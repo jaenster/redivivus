@@ -27,7 +27,7 @@ typedef uint32_t eD2CollisionShapeType;
 struct D2PathTypeArg {
     /* 0x00 */ D2PathPointStrc tStartCoord; // Search start point (X, Y); CalcPath stores the unit's subtile X | Y << 16 here (0x00649a0a)
     /* 0x04 */ D2PathPointStrc tTargetCoord; // Search target point (X, Y); CalcPath copies nTargetX/nTargetY here as one dword (0x00649a68)
-    /* 0x08 */ struct ROOM * pRoom; // Source room
+    /* 0x08 */ struct ROOM * hRoomStart; // Source room
     /* 0x0C */ struct ROOM * pRoomNext; // Destination room
     /* 0x10 */ int field_0x10; // Unused 4-byte gap: never read or written by any path consumer (CalcPath builder, ResolveTargetPosition, FindAlternate, CanMonsterPathInArea, A* builders). Likely struct-alignment slack. Left unnamed - no evidence for a name.
     /* 0x14 */ uint8_t nIdaStarVariable; // IDA* depth

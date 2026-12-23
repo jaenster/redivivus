@@ -93,7 +93,7 @@ void __stdcall RoomLinkUnitToUpdateList(UNIT * pUnit) {
       exit(-1);
     }
 
-    pUnit->pChangeNextUnit = *ppUpdateListHead;
+    pUnit->ptChangedNext = *ppUpdateListHead;
     *ppUpdateListHead = pUnit;
 }
 
@@ -144,9 +144,9 @@ void __stdcall RoomClearUnitUpdateList(ROOM * pRoom) {
     UNIT* pUnit = *ppUpdateList;
     while (pUnit) {
       UNIT* pNext;
-      pNext = pUnit->pChangeNextUnit;
+      pNext = pUnit->ptChangedNext;
       pUnit->eUnitFlags &= ~UNITFLAG_ISLINKREFRESHMSG;
-      pUnit->pChangeNextUnit = 0;
+      pUnit->ptChangedNext = 0;
       pUnit = pNext;
     }
 
@@ -164,7 +164,7 @@ void __stdcall DrlgRoomRemoveUnitFromUpdateList(UNIT * pUnit) {
 
     ROOM* pRoom = Units::UnitGetRoom(pUnit);
     if (!pRoom) {
-      if (pUnit->pChangeNextUnit) {
+      if (pUnit->ptChangedNext) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138);
         exit(-1);
       }
@@ -179,18 +179,18 @@ void __stdcall DrlgRoomRemoveUnitFromUpdateList(UNIT * pUnit) {
             break;
           }
           pPrevious = pCurrent;
-          pCurrent = pCurrent->pChangeNextUnit;
+          pCurrent = pCurrent->ptChangedNext;
         } while (pCurrent);
 
         if (pCurrent) {
           if (!pPrevious) {
-            *ppUpdateList = pCurrent->pChangeNextUnit;
-            pCurrent->pChangeNextUnit = 0;
+            *ppUpdateList = pCurrent->ptChangedNext;
+            pCurrent->ptChangedNext = 0;
             return;
           }
 
-          pPrevious->pChangeNextUnit = pCurrent->pChangeNextUnit;
-          pCurrent->pChangeNextUnit = 0;
+          pPrevious->ptChangedNext = pCurrent->ptChangedNext;
+          pCurrent->ptChangedNext = 0;
         }
       }
     }

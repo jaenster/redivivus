@@ -38,18 +38,18 @@ inline ::SGAMEDATA * Game() {
 
 inline D2SkillsTxt * SkillTxt(int nSkill) {
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
-    if (nSkill < 0 || nSkill >= pTables->nTxtSkillsCount) {
+    if (nSkill < 0 || nSkill >= pTables->nNumSkills) {
         return nullptr;
     }
     return pTables->pTxtSkills + nSkill;
 }
 
 inline int SkillCount() {
-    return D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount;
+    return D2Common::ITEMS::Items::sgptDataTable->nNumSkills;
 }
 
 inline int StateCount() {
-    return D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize;
+    return D2Common::ITEMS::Items::sgptDataTable->nStates;
 }
 
 inline int MissileCount() {

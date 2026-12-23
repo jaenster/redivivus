@@ -481,10 +481,10 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
     D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     // codegen-chosen: the original's loop shape - every monstats row visited with continue, the control-table search as a while loop with a found flag, and one switch over the trading NPCs with a shared goto arm.
     int nNpcCount = 0;
-    const int nMonStatsTotal = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nMonStatsTotal = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int nMonStatsIdx = 0; nMonStatsIdx < nMonStatsTotal; ++nMonStatsIdx) {
       D2MonStatsTxt* pMonStatsTxtEntry = nullptr;
-      if (nMonStatsIdx >= 0 && nMonStatsIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      if (nMonStatsIdx >= 0 && nMonStatsIdx < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
         pMonStatsTxtEntry = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsIdx];
       }
       int bInteract = 0;
@@ -1122,7 +1122,7 @@ void __stdcall BuildNpcItemTables(int32_t nNpcIndex) {
 
 // One-time startup initializer that walks the full monster stats table and calls BuildNpcItemTables for every monster flagged as interactive (interact != 0). Maps well-known NPC monster IDs (Akara, Charsi, Gheed, Drognan, etc. through Act 5 vendors) to their fixed NPC item table indices (0..0x10). NPCs without a recognised ID are silently skipped.
 void __stdcall InitAllNpcItemTables() {
-    const int32_t nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int32_t nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int32_t nMonIdx = 0; nMonIdx < nMonStatsCount; ++nMonIdx) {
       if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonIdx), interact)) {
         switch (nMonIdx) {

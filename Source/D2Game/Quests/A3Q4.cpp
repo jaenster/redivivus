@@ -682,7 +682,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // 0x1c-byte D2QuestDataA3Q4Strc, installs the NPC gossip table (aNpcGossipData: Meshif 0xf5 str 0x20f
 // menu1, Cain 0xfc str 0x210 menu2), and wires all handlers into the quest dispatch table:
 //   nQuestIdReal = QUEST_TheGoldenBird; nSequenceQuestId = QUEST_SpokeToHratli (prereq).
-//   fpActiveFilter=ActiveFilter, fpStatusFilter=StatusFilter, pSequence=SequenceFilter.
+//   pActiveFilter=ActiveFilter, pStatusFilter=StatusFilter, pSequence=SequenceFilter.
 //   state handlers: [0]=Callback_00(talk) [3]=Callback_03 [4]=Callback_04(item-gained)
 //   [9]=Callback_09(item-lost) [10]=Callback_10 [0xb]=Callback_11(NPC dialog SM)
 //   [0xd]=Callback_13(load-restore) [0xe]=Callback_14(item-recount).
@@ -696,9 +696,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nQuestIdReal = QUEST_TheGoldenBird;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->nInitNo = 0;
-    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->pStatusFilter = StatusFilter;
     pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SpokeToHratli;
     pQuestData->sStateFunctions.fpQuestStateHandler[4] = ItemPickedUpCallback;

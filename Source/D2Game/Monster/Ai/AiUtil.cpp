@@ -548,7 +548,7 @@ uint32_t __fastcall GetThreatLevel(::UNIT * pUnit) {
       case UNIT_MONSTER:
         {
           int pAiGeneral = UnitGetClass(pUnit);
-          D2MonStatsTxt* pMonStatsTxt = pAiGeneral >= 0 && pAiGeneral < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + pAiGeneral : nullptr;
+          D2MonStatsTxt* pMonStatsTxt = pAiGeneral >= 0 && pAiGeneral < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + pAiGeneral : nullptr;
           if (!pMonStatsTxt) {
             return 0;
           }
@@ -906,7 +906,7 @@ static ::UNIT * __stdcall sForEachCallOther(::SGAMEDATA * pGame, D2MonsterAiPara
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nAdjacentRooms);
     for (nRoomIdx = 0; nRoomIdx < nAdjacentRooms; nRoomIdx++) {
       D2ClientStrc** ppClients;
-      nClientsCount = ppAdjacentRooms[nRoomIdx]->nClientsCount;
+      nClientsCount = ppAdjacentRooms[nRoomIdx]->nNumClients;
       ppClients = ppAdjacentRooms[nRoomIdx]->phClients;
       for (nClientIdx = 0; nClientIdx < nClientsCount; nClientIdx++) {
         pOther = GAME::Clients::ClientGetControlUnit(ppClients[nClientIdx], 0);
@@ -946,7 +946,7 @@ static ::UNIT * __stdcall sForEachCallType2(::SGAMEDATA * pGame, D2MonsterAiPara
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
       // codegen-chosen: the room re-read from the list and its client count tested against itself
-      if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(ppRoomList[nRoomIndex]) && (ppRoomList[nRoomIndex]->nClientsCount & ppRoomList[nRoomIndex]->nClientsCount)) {
+      if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(ppRoomList[nRoomIndex]) && (ppRoomList[nRoomIndex]->nNumClients & ppRoomList[nRoomIndex]->nNumClients)) {
         for (pOther = ppRoomList[nRoomIndex]->pUnitList; pOther; pOther = pOther->ptRoomNext) {
           nCallbackResult = (*pFunc)(pGame, pUnit, pOther, pParams);
           if (nCallbackResult) {
@@ -1200,7 +1200,7 @@ BOOL __fastcall HasSkillInSlots(::UNIT * pUnit, int32_t nSkillId) {
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int nClassId = UnitGetClass(pUnit);
-      pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     }
     if (!pMonStatsTxt) {
       return 0;

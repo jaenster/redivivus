@@ -278,7 +278,7 @@ D2LightMapStrc * __fastcall AllocLightMap(::UNIT * pUnit, int32_t nLightType, in
       pLightMap->bFading = 0;
       pLightMap->nBlue = nBlue;
       pLightMap->pPrev = gpLightMap;
-      pLightMap->bPixelMapReady = 0;
+      pLightMap->fStaticValid = 0;
       if (nLightTypeArg == 2) {
         const int nPixelMapDim = nDiameter * 2 + 1;
         pLightMap->pnStaticMap = (int*)D2_ALLOC_AT(nPixelMapDim * nPixelMapDim * sizeof(int), ".\\DRAW\\dLightMap.cpp", 0x116);
@@ -331,7 +331,7 @@ void __fastcall SetRadius(D2LightMapStrc * pLightMap, int32_t nDiameter) {
       return;
     }
 
-    pLightMap->bPixelMapReady = 0;
+    pLightMap->fStaticValid = 0;
     if (pLightMap->pnStaticMap) {
       D2_FREE_AT(pLightMap->pnStaticMap, ".\\DRAW\\dLightMap.cpp", 0x14a);
     }
@@ -898,7 +898,7 @@ static void sApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
       }
     }
 
-    if (pLightMap->bPixelMapReady) {
+    if (pLightMap->fStaticValid) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
       exit(-1);
     }
@@ -915,7 +915,7 @@ static void sApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
       }
     }
 
-    pLightMap->bPixelMapReady = 1;
+    pLightMap->fStaticValid = 1;
 }
 
 static void sApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
@@ -941,7 +941,7 @@ static void sApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
       exit(-1);
     }
 
-    if (!pLightMap->bPixelMapReady) {
+    if (!pLightMap->fStaticValid) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47f);
       exit(-1);
     }
@@ -995,7 +995,7 @@ static void __stdcall sUpdateSingleLight(int nQuality, D2LightMapStrc * pLightMa
     }
     if (pLightMap->nRadiusY != pLightMap->nRadiusX) {
       if (pLightMap->nLightType == 2) {
-        pLightMap->bPixelMapReady = 0;
+        pLightMap->fStaticValid = 0;
         if (pLightMap->pnStaticMap) {
           D2_FREE_AT(pLightMap->pnStaticMap, ".\\DRAW\\dLightMap.cpp", 0x4cc);
         }
@@ -1021,7 +1021,7 @@ static void __stdcall sUpdateSingleLight(int nQuality, D2LightMapStrc * pLightMa
       return;
     }
     if (pLightMap->nLightType == 2) {
-      if (!pLightMap->bPixelMapReady) {
+      if (!pLightMap->fStaticValid) {
         if (!pLightMap->pnStaticMap) {
           nRadius = (pLightMap->nRadiusX >> 3) * 2 + 1;
           pPixelMap = (int*)D2_ALLOC_AT(nRadius * nRadius * sizeof(*pPixelMap), ".\\DRAW\\dLightMap.cpp", 0x4f1);
@@ -1176,7 +1176,7 @@ void __stdcall FreeAll() {
     gpLightMap = 0;
 }
 
-// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks bPixelMapReady=0 so the renderer will rebuild the pixel map for that room on the next frame.
+// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks fStaticValid=0 so the renderer will rebuild the pixel map for that room on the next frame.
 // 1.14d mac: 00061073
 void __fastcall ActCallbackFunc(ROOM * pRoom) {
     for (D2LightMapStrc* pLightMap = gpLightMap; pLightMap; pLightMap = pLightMap->pPrev) {
@@ -1197,13 +1197,13 @@ void __fastcall ActCallbackFunc(ROOM * pRoom) {
           uint32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
           int nRadiusCells = pLightMap->nRadiusX >> 3;
           if (D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nUnitX + nRadiusCells, nUnitY) == pRoom) {
-            pLightMap->bPixelMapReady = 0;
+            pLightMap->fStaticValid = 0;
           } else if (D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nUnitX - nRadiusCells, nUnitY) == pRoom) {
-            pLightMap->bPixelMapReady = 0;
+            pLightMap->fStaticValid = 0;
           } else if (D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nUnitX, nUnitY + nRadiusCells) == pRoom) {
-            pLightMap->bPixelMapReady = 0;
+            pLightMap->fStaticValid = 0;
           } else if (D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nUnitX, nUnitY - nRadiusCells) == pRoom) {
-            pLightMap->bPixelMapReady = 0;
+            pLightMap->fStaticValid = 0;
           }
         }
       }

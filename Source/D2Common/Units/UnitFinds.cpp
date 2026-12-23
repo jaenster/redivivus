@@ -221,9 +221,9 @@ static void sExpandUnitFinds(D2UnitFindDataStrc * pUnitFindData, UNIT * pUnit) {
     }
 
     int nNewSize = pUnitFindData->nUnitFindsSize + 0xf;
-    D2UnitFindsStrc* pNewArray = (D2UnitFindsStrc*)D2_REALLOC_POOL_AT(pUnitFindData->pMemory, pUnitFindData->pUnitsArray, nNewSize * sizeof(pUnitFindData->pUnitsArray->aFoundUnitsList[0]), ".\\UNITS\\UnitFinds.cpp", 0xc5);
+    D2UnitFindsStrc* pNewArray = (D2UnitFindsStrc*)D2_REALLOC_POOL_AT(pUnitFindData->pMemory, pUnitFindData->phUnitsArray, nNewSize * sizeof(pUnitFindData->phUnitsArray->aFoundUnitsList[0]), ".\\UNITS\\UnitFinds.cpp", 0xc5);
     pUnitFindData->nUnitFindsSize = nNewSize;
-    pUnitFindData->pUnitsArray = pNewArray;
+    pUnitFindData->phUnitsArray = pNewArray;
 }
 
 // @sourcefile .\UNITS\UnitFinds.cpp
@@ -235,7 +235,7 @@ void __stdcall InitUnitFindData(D2PoolManagerStrc * pMemPool, D2UnitFindDataStrc
     } else {
       D2UnitFindsStrc* pInitArray;
       pInitArray = D2_NEW_POOL_AT(pMemPool, D2UnitFindsStrc, ".\\UNITS\\UnitFinds.cpp", 0xe4);
-      pUnitFindData->pUnitsArray = pInitArray;
+      pUnitFindData->phUnitsArray = pInitArray;
       if (!pInitArray) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
         exit(-1);
@@ -250,7 +250,7 @@ void __stdcall InitUnitFindData(D2PoolManagerStrc * pMemPool, D2UnitFindDataStrc
       pUnitFindData->nCountedUnits = 0;
       pUnitFindData->nFlags = 0;
       pUnitFindData->nDistance = nDistance;
-      pUnitFindData->fpUnitTest = nfpUnitTest;
+      pUnitFindData->pfnUnitTest = nfpUnitTest;
       pUnitFindData->pUnitFindArg = pUnitFindArg;
       return;
     }
@@ -259,12 +259,12 @@ void __stdcall InitUnitFindData(D2PoolManagerStrc * pMemPool, D2UnitFindDataStrc
 // @sourcefile .\UNITS\UnitFinds.cpp
 // 1.14d mac: 0018db5c
 void __stdcall FreeUnitFindData(D2UnitFindDataStrc * pUnitFindData) {
-    if (!(pUnitFindData && pUnitFindData->pUnitsArray)) {
+    if (!(pUnitFindData && pUnitFindData->phUnitsArray)) {
       return;
     }
 
-    D2_FREE_POOL_AT(pUnitFindData->pMemory, pUnitFindData->pUnitsArray, ".\\UNITS\\UnitFinds.cpp", 0xff);
-    pUnitFindData->pUnitsArray = 0;
+    D2_FREE_POOL_AT(pUnitFindData->pMemory, pUnitFindData->phUnitsArray, ".\\UNITS\\UnitFinds.cpp", 0xff);
+    pUnitFindData->phUnitsArray = 0;
 }
 
 // Predicate callback for the unit-find / nearby-unit search system. Tests one candidate pUnit against the search criteria in pUnitFindArg (center nX/nY, radius nDistance, type/state bitmask nFlags). Rejects on: result array full; out of squared range; unit type not enabled by flags; wrong life/death state (flag 0x1000 inverts to require dead); monster undead-only filter (4); missile non-targetable; not attackable (high bit) / not valid target (0x400); in-town exclusion (0x100); and a line-of-sight wall check (0x200) stepping cells via StepFieldTowardsPoint + CheckCollisionBlockPlayerMissile. Optionally invokes a custom fpUnitTest (0x800). On pass, increments pUnitFindArg->nIndex and returns 1; else 0.
@@ -424,7 +424,7 @@ int32_t __stdcall TestUnit(UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
     return 1;
 }
 
-// Searches the room containing pUnitFindData->pRoom and all adjacent rooms for units passing a caller-supplied filter. If the source room is out of the search range only the source room is checked; otherwise DrlgRoomGetAdjacentRoomsList is used. For each in-range room iterates the room's unit linked-list, calling fpUnitTest (or TestUnit if NULL), accumulating matching units in pUnitFindData->pUnitsArray (auto-expanded via ExpandUnitFinds). Returns and stores the total found count. Aborts with an unrecoverable error if pUnitFindData is NULL or fpUnitTest fails IsBadCodePtr.
+// Searches the room containing pUnitFindData->pRoom and all adjacent rooms for units passing a caller-supplied filter. If the source room is out of the search range only the source room is checked; otherwise DrlgRoomGetAdjacentRoomsList is used. For each in-range room iterates the room's unit linked-list, calling fpUnitTest (or TestUnit if NULL), accumulating matching units in pUnitFindData->phUnitsArray (auto-expanded via ExpandUnitFinds). Returns and stores the total found count. Aborts with an unrecoverable error if pUnitFindData is NULL or fpUnitTest fails IsBadCodePtr.
 // @blizzard UnitFindCullRange
 // 1.14d mac: 0018dbac
 int32_t __stdcall UnitFindCullRange(D2UnitFindDataStrc * pUnitFindData) {
@@ -460,18 +460,18 @@ int32_t __stdcall UnitFindCullRange(D2UnitFindDataStrc * pUnitFindData) {
       while (pUnit) {
         UNIT* pNext = pUnit->ptRoomNext;
         int32_t bMatch;
-        if (pUnitFindData->fpUnitTest) {
-          if (IsBadCodePtr((FARPROC)pUnitFindData->fpUnitTest)) {
+        if (pUnitFindData->pfnUnitTest) {
+          if (IsBadCodePtr((FARPROC)pUnitFindData->pfnUnitTest)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x13e);
             exit(-1);
           }
-          bMatch = pUnitFindData->fpUnitTest(pUnit, pUnitFindData->pUnitFindArg);
+          bMatch = pUnitFindData->pfnUnitTest(pUnit, pUnitFindData->pUnitFindArg);
         } else {
           bMatch = TestUnit(pUnit, pUnitFindData->pUnitFindArg);
         }
 
         if (bMatch) {
-          pUnitFindData->pUnitsArray->aFoundUnitsList[nCount] = pUnit;
+          pUnitFindData->phUnitsArray->aFoundUnitsList[nCount] = pUnit;
           ++nCount;
           if (nCount == pUnitFindData->nUnitFindsSize) {
             sExpandUnitFinds(pUnitFindData, pNext);

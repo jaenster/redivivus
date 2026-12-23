@@ -299,7 +299,7 @@ static uint32_t sCanInterruptSkill(::UNIT * pUnit) {
       eD2Skills eSkillId;
       eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\UnitMode.cpp", 0x2cc);
       D2SkillsTxt* pSkillsTxt;
-      if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) && (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral && UnitGetMode(pUnit) != TownNeutral)) {
+      if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) && (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral && UnitGetMode(pUnit) != TownNeutral)) {
         return 0;
       }
     }
@@ -826,7 +826,7 @@ static BOOL __stdcall sHandleSkillTargetInteraction(eD2UnitModeAction nActionTyp
       }
 
       D2SkillsTxt* pSkillsTxt;
-      if (!pSkill || (eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\UnitMode.cpp", 0x44f) , (int)eSkillId < 0) || !(pSkillsTxt = (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) || !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+      if (!pSkill || (eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\UnitMode.cpp", 0x44f) , (int)eSkillId < 0) || !(pSkillsTxt = (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) || !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
         GAME::Select::UpdateUnitSelection(nullptr);
         return 0;
       }
@@ -974,7 +974,7 @@ void __fastcall ExecuteDeferredAction(::UNIT * pUnit) {
         }
         eD2Skills eSkillId;
         D2SkillsTxt* pSkillsTxt;
-        if (!pSkill || (eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\UnitMode.cpp", 0x44f), (int)eSkillId < 0) || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount || !(pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId) || !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+        if (!pSkill || (eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\UnitMode.cpp", 0x44f), (int)eSkillId < 0) || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills || !(pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId) || !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
           goto clear_selection;
         }
       }

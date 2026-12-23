@@ -91,7 +91,7 @@ void WildernessScope::Enter(int32_t eLevel, int32_t nSpawnMasks) {
     // The server's client update of the next frame (sUpdateClients): the client follows the unit into
     // its new room, which activates and reveals the rooms around it.
     Clients::UpdateSingleClient(m_pGame, m_pClient);
-    m_bMoved = PlayerLevel(m_pPlayer) == eLevel && m_pClient->pRoom == D2Common::Units::UnitGetRoom(m_pPlayer);
+    m_bMoved = PlayerLevel(m_pPlayer) == eLevel && m_pClient->hRoom == D2Common::Units::UnitGetRoom(m_pPlayer);
 }
 
 WildernessScope::~WildernessScope() {
@@ -167,7 +167,7 @@ ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t 
         return nullptr;
     }
     ROOM * pRoom = nullptr;
-    for (D2RoomExStrc * pRoomEx = pEntry->pRoomEx->ptDrlgLevel->pRoomExFirst; pRoomEx && !pRoom; pRoomEx = pRoomEx->pRoomExNext) {
+    for (D2RoomExStrc * pRoomEx = pEntry->pRoomEx->ptDrlgLevel->ptRoomFirst; pRoomEx && !pRoom; pRoomEx = pRoomEx->pRoomExNext) {
         if (!((uint32_t)pRoomEx->eRoomExFlags & 0x800000u)) {
             pRoom = Dungeon::InitRoomEx(pRoomEx);
         }
@@ -212,7 +212,7 @@ UNIT * FindObjectNear(ROOM * pRoom, int32_t nOperateFn) {
                 continue;
             }
             D2ObjectsTxt * pTxt = D2Common::Units::GetObjectTxtRecordFromObject(pUnit);
-            if (pTxt && (uint8_t)pTxt->OperateFn == nOperateFn) {
+            if (pTxt && (uint8_t)pTxt->bOperateFunction == nOperateFn) {
                 return pUnit;
             }
         }
@@ -516,7 +516,7 @@ FrameScope::~FrameScope() {
 
 D2MonStatsTxt * MonStatsRow(int32_t nClass) {
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
-    return pTables && nClass >= 0 && nClass < pTables->nTxtMonStatsSize ? pTables->pTxtMonStats + nClass : nullptr;
+    return pTables && nClass >= 0 && nClass < pTables->nMonsterStats ? pTables->pTxtMonStats + nClass : nullptr;
 }
 
 D2MonStats2Txt * MonStats2Row(int32_t nClass) {
@@ -530,7 +530,7 @@ D2MonStats2Txt * MonStats2Row(int32_t nClass) {
 
 D2SkillsTxt * SkillsRow(int32_t nSkill) {
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
-    return pTables && nSkill >= 0 && nSkill < pTables->nTxtSkillsCount ? pTables->pTxtSkills + nSkill : nullptr;
+    return pTables && nSkill >= 0 && nSkill < pTables->nNumSkills ? pTables->pTxtSkills + nSkill : nullptr;
 }
 
 D2MissilesTxt * MissilesRow(int32_t nMissile) {

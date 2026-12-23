@@ -90,7 +90,7 @@ namespace D2Client::GAME::Game {
     memcpy(pDstArray, pSrcArray, sizeof(pThis->fUniqueSpawn));
     pThis->pNpcControl = pSource->pNpcControl;
     pThis->pArenaCtrl = pSource->pArenaCtrl;
-    pThis->pPartyControl = pSource->pPartyControl;
+    pThis->hParty = pSource->hParty;
     memcpy(pThis->nBossFlagList, pSource->nBossFlagList, sizeof(pThis->nBossFlagList));
     pSrcArray = pSource->nPathCount;
     pDstArray = pThis->nPathCount;

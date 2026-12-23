@@ -526,14 +526,14 @@ inline void __fastcall RotateCellRight(uint32_t dwUnused, D2AutomapCellStrc * * 
       exit(-1);
     } else {
       D2AutomapCellStrc* pRightChild;
-      pRightChild = pNode->pMore;
+      pRightChild = pNode->ptMore;
       if (!pRightChild) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x234);
         exit(-1);
       }
 
-      pNode->pMore = pRightChild->pLess;
-      pRightChild->pLess = pNode;
+      pNode->ptMore = pRightChild->ptLess;
+      pRightChild->ptLess = pNode;
       *ppRootNode = pRightChild;
       return;
     }
@@ -546,14 +546,14 @@ inline void __fastcall RotateCellLeft(uint32_t dwUnused, D2AutomapCellStrc * * p
       exit(-1);
     } else {
       D2AutomapCellStrc* pLeftChild;
-      pLeftChild = pNode->pLess;
+      pLeftChild = pNode->ptLess;
       if (!pLeftChild) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
         exit(-1);
       }
 
-      pNode->pLess = pLeftChild->pMore;
-      pLeftChild->pMore = pNode;
+      pNode->ptLess = pLeftChild->ptMore;
+      pLeftChild->ptMore = pNode;
       *ppRootNode = pLeftChild;
       return;
     }
@@ -563,7 +563,7 @@ void __stdcall RebalanceTreeRight(D2AutomapCellStrc * * ppRootNode) {
     int nBalanceFactor;
     D2AutomapCellStrc* pGrandChild;
     D2AutomapCellStrc* pNode = *ppRootNode;
-    D2AutomapCellStrc* pChild = pNode->pLess;
+    D2AutomapCellStrc* pChild = pNode->ptLess;
     if (pChild->sBalence != -1 && pChild->sBalence != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
       exit(-1);
@@ -574,7 +574,7 @@ void __stdcall RebalanceTreeRight(D2AutomapCellStrc * * ppRootNode) {
       pChild->sBalence = 0;
       RotateCellLeft(0, &pNode);
     } else {
-      pGrandChild = pChild->pMore;
+      pGrandChild = pChild->ptMore;
       nBalanceFactor = (int)pGrandChild->sBalence;
       if (nBalanceFactor != -1) {
         if (nBalanceFactor) {
@@ -592,7 +592,7 @@ void __stdcall RebalanceTreeRight(D2AutomapCellStrc * * ppRootNode) {
       }
 
       pGrandChild->sBalence = 0;
-      RotateCellRight(nBalanceFactor, &pNode->pLess);
+      RotateCellRight(nBalanceFactor, &pNode->ptLess);
       RotateCellLeft(0, &pNode);
     }
 
@@ -604,7 +604,7 @@ void __stdcall RebalanceTreeLeft(D2AutomapCellStrc * * ppCell) {
     int nGrandChildWeight;
     D2AutomapCellStrc* pRightLeft;
     D2AutomapCellStrc* pCell = *ppCell;
-    D2AutomapCellStrc* pRight = pCell->pMore;
+    D2AutomapCellStrc* pRight = pCell->ptMore;
     if (pRight->sBalence != -1 && pRight->sBalence != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x294);
       exit(-1);
@@ -615,7 +615,7 @@ void __stdcall RebalanceTreeLeft(D2AutomapCellStrc * * ppCell) {
       pRight->sBalence = 0;
       RotateCellRight(0, &pCell);
     } else {
-      pRightLeft = pRight->pLess;
+      pRightLeft = pRight->ptLess;
       nGrandChildWeight = (int)pRightLeft->sBalence;
       switch (nGrandChildWeight) {
         case -1:
@@ -633,7 +633,7 @@ void __stdcall RebalanceTreeLeft(D2AutomapCellStrc * * ppCell) {
       }
 
       pRightLeft->sBalence = 0;
-      RotateCellLeft(nGrandChildWeight, &pCell->pMore);
+      RotateCellLeft(nGrandChildWeight, &pCell->ptMore);
       RotateCellRight(0, &pCell);
     }
 
@@ -671,7 +671,7 @@ int32_t __fastcall InsertCellIntoTree(D2AutomapCellStrc * pAutomapCell1, D2Autom
       }
 
       if (nCompare < 0) {
-        nInserted = InsertCellIntoTree(pAutomapCell1, &pNode->pLess);
+        nInserted = InsertCellIntoTree(pAutomapCell1, &pNode->ptLess);
         if (nInserted) {
           switch (pNode->sBalence) {
             case -1:
@@ -688,7 +688,7 @@ int32_t __fastcall InsertCellIntoTree(D2AutomapCellStrc * pAutomapCell1, D2Autom
           }
         }
       } else if (nCompare > 0) {
-        nInserted = InsertCellIntoTree(pAutomapCell1, &pNode->pMore);
+        nInserted = InsertCellIntoTree(pAutomapCell1, &pNode->ptMore);
         if (nInserted) {
           switch (pNode->sBalence) {
             case -1:
@@ -709,8 +709,8 @@ int32_t __fastcall InsertCellIntoTree(D2AutomapCellStrc * pAutomapCell1, D2Autom
       }
     } else {
       pNode = pAutomapCell1;
-      pNode->pLess = 0;
-      pNode->pMore = 0;
+      pNode->ptLess = 0;
+      pNode->ptMore = 0;
       pNode->sBalence = 0;
       nInserted = 1;
     }
@@ -997,8 +997,8 @@ static void sSaveLayerToFile(D2AutomapFileEntryStrc * pEntry) {
 
 // 1.14d mac: 0009b247
 void __fastcall CalcCellTreeSize(D2AutomapCellStrc * pAutomapCell, uint32_t * nSize) {
-    for (; pAutomapCell; pAutomapCell = pAutomapCell->pMore) {
-      CalcCellTreeSize(pAutomapCell->pLess, nSize);
+    for (; pAutomapCell; pAutomapCell = pAutomapCell->ptMore) {
+      CalcCellTreeSize(pAutomapCell->ptLess, nSize);
       if (!*(int*)pAutomapCell) {
         *nSize += 6;
       }
@@ -1007,8 +1007,8 @@ void __fastcall CalcCellTreeSize(D2AutomapCellStrc * pAutomapCell, uint32_t * nS
 
 // 1.14d mac: 0009b271
 void __fastcall SerializeCellTree(D2AutomapCellStrc * pAutomapCell) {
-    for (; pAutomapCell; pAutomapCell = pAutomapCell->pMore) {
-      SerializeCellTree(pAutomapCell->pLess);
+    for (; pAutomapCell; pAutomapCell = pAutomapCell->ptMore) {
+      SerializeCellTree(pAutomapCell->ptLess);
       if (!*(int*)pAutomapCell) {
         uint16_t* pCursor = pClientAutomapCellActual;
         *pCursor++ = pAutomapCell->nCellNo;
@@ -1317,7 +1317,7 @@ void __stdcall RevealUnitsInRoom(ROOM * pRoom, D2AutomapCellStrc * * pAutomapCel
         case UNIT_MONSTER:
           if (pUnit) {
             int nClassId = UnitGetClass(pUnit);
-            if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+            if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
               int nMonStatsEx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
               D2MonStats2Txt* pMonStatsExTxt = nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsEx : nullptr;
               if (pMonStatsExTxt && pMonStatsExTxt->nAutomapCel) {
@@ -1702,7 +1702,7 @@ void __fastcall DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtxStrc * a
     nPosX -= nAutoMapScrollX;
     nPosY -= nAutoMapScrollY;
     if (nPosY >= apDC6Layers->nClipTop) {
-      DrawCellTree(pCell->pLess, apDC6Layers);
+      DrawCellTree(pCell->ptLess, apDC6Layers);
     }
 
     if (nPosY >= apDC6Layers->nClipTop && nPosY <= apDC6Layers->nClipBottom && nPosX >= apDC6Layers->nClipLeft && nPosX <= apDC6Layers->nClipRight) {
@@ -1782,7 +1782,7 @@ void __fastcall DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtxStrc * a
     }
 
     if (nPosY <= apDC6Layers->nClipBottom) {
-      DrawCellTree(pCell->pMore, apDC6Layers);
+      DrawCellTree(pCell->ptMore, apDC6Layers);
     }
 }
 

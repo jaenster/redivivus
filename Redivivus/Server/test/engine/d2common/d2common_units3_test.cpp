@@ -435,7 +435,7 @@ TEST_CASE("d2common: a range cull with flag 0x2000 skips the town's rooms") {
     CHECK(nFound >= 1);
     bool bSeen = false;
     for (int i = 0; i < nFound; i++) {
-        bSeen = bSeen || data.pUnitsArray->aFoundUnitsList[i] == pUnit;
+        bSeen = bSeen || data.phUnitsArray->aFoundUnitsList[i] == pUnit;
     }
     CHECK(bSeen);
     // TestUnit's flag 0x100 refuses units in town.
@@ -491,7 +491,7 @@ TEST_CASE("d2common: size, overlay, corpse and walk speed of a monster whose row
     CHECK(Units::GetOverlayHeight(pUnit) == MonStats2(kSkeleton)->overlayHeight - 1);
 
     // A class past monstats.txt has no monstats2 row: size 0, overlay height 0, no corpse, speed 0.
-    pUnit->nClassId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    pUnit->nClassId = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     CHECK(Units::GetUnitSizeX(pUnit) == 0);
     CHECK(Units::GetUnitSizeY(pUnit) == 0);
     CHECK(Units::GetOverlayHeight(pUnit) == 0);
@@ -513,7 +513,7 @@ TEST_CASE("d2common: size, overlay, corpse and walk speed of a monster whose row
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
     int nNoBit7 = -1;
     int nBit19 = -1;
-    for (int i = 0; i < pTables->nTxtMonStatsSize && (nNoBit7 < 0 || nBit19 < 0); i++) {
+    for (int i = 0; i < pTables->nMonsterStats && (nNoBit7 < 0 || nBit19 < 0); i++) {
         D2MonStats2Txt * p = MonStats2(i);
         if (!p) {
             continue;
@@ -545,7 +545,7 @@ TEST_CASE("d2common: CanSwitchAI is monstats switchai for non-bosses with a walk
     // monstats.txt switchai (flag byte 2 bit 0), not boss (byte 0 bit 6), monstats2 mode bit 2 (WL).
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
     int nYes = 0;
-    for (int i = 0; i < pTables->nTxtMonStatsSize; i++) {
+    for (int i = 0; i < pTables->nMonsterStats; i++) {
         CAPTURE(i);
         D2MonStatsTxt * p = pTables->pTxtMonStats + i;
         const bool bExpected = MT::GetSomeMonsterStatFlag(i, 2) && !(p->aFlagBytes[0] & 0x40) && (p->aFlagBytes[2] & 0x01);
@@ -554,5 +554,5 @@ TEST_CASE("d2common: CanSwitchAI is monstats switchai for non-bosses with a walk
     }
     CHECK(nYes > 0);
     CHECK(Units::CanSwitchAI(-1) == 0);
-    CHECK(Units::CanSwitchAI(pTables->nTxtMonStatsSize) == 0);
+    CHECK(Units::CanSwitchAI(pTables->nMonsterStats) == 0);
 }

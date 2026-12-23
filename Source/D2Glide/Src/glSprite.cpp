@@ -329,19 +329,19 @@ static int sGetSpriteMetadata(D2GfxDataStrc * pGfxData, GlideTexInfoStrc * ppMet
     if (!bSpriteLoaded) {
       return 0;
     }
-    if (!pGfxData->pDC6Block) {
+    if (!pGfxData->hCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
     }
 
     ppMetadata->pSprite = pGfxData;
-    int32_t nDimension = D2CMP::SRC::CelCmp::GetDC6Width(pGfxData->pDC6Block);
+    int32_t nDimension = D2CMP::SRC::CelCmp::GetDC6Width(pGfxData->hCel);
     ppMetadata->nWidth = nDimension;
-    int32_t nDC6OffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pGfxData->pDC6Block);
+    int32_t nDC6OffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pGfxData->hCel);
     ppMetadata->nLeft = nDC6OffsetX;
-    int32_t nDC6Height = D2CMP::SRC::CelCmp::GetDC6Height(pGfxData->pDC6Block);
+    int32_t nDC6Height = D2CMP::SRC::CelCmp::GetDC6Height(pGfxData->hCel);
     ppMetadata->nHeight = nDC6Height;
-    int32_t nDC6OffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pGfxData->pDC6Block);
+    int32_t nDC6OffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pGfxData->hCel);
     ppMetadata->nTop = nDC6OffsetY;
     return 1;
 }
@@ -441,7 +441,7 @@ static void sCalcTextureSize(GlideTexInfoStrc * pTexInfo) {
 
 // Glide texture cache: uploads a DC6 frame to video memory. Determines LOD level based on texture size, allocates cache slot, renders frame to buffer, encrypts with hash, and downloads to TMU via grTexDownloadMipMap.
 static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutlineColor, int32_t nMode, GlideTexInfoStrc * pTexInfo) {
-    DC6Block* pDC6Block = pTexInfo->pSprite->pDC6Block;
+    DC6Block* pDC6Block = pTexInfo->pSprite->hCel;
     if (!pDC6Block) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12d);
         exit(-1);

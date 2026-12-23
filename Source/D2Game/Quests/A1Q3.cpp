@@ -670,7 +670,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     pQuestData->nStateFlagPrev = 1;
 }
 
-// InitData (A1Q3) — quest constructor. Allocates the A1Q3-specific struct (0xa4 bytes), wires up the per-state handler table (slots 0,2,3,4,6,9,10,0xb,0xd,0xe -> the Q03_Callback_* fns), sets pSequence/fpStatusFilter/fpActiveFilter, the Charsi NPC message table (mon 0x9a, string 0x92, menu), nQuestIdReal=ToolsOfTheTrade, nSequenceQuestId=A1Q4 SistersToTheSlaughter, nInitNo=5, bIsActive=true, nStateFlag=0, then zero-inits the struct (bMalusTaken/bCharsiNotified/bQuestAccepted/nMalusMode=0) and resets the participant GUID list. No quest-record writes.
+// InitData (A1Q3) — quest constructor. Allocates the A1Q3-specific struct (0xa4 bytes), wires up the per-state handler table (slots 0,2,3,4,6,9,10,0xb,0xd,0xe -> the Q03_Callback_* fns), sets pSequence/pStatusFilter/pActiveFilter, the Charsi NPC message table (mon 0x9a, string 0x92, menu), nQuestIdReal=ToolsOfTheTrade, nSequenceQuestId=A1Q4 SistersToTheSlaughter, nInitNo=5, bIsActive=true, nStateFlag=0, then zero-inits the struct (bMalusTaken/bCharsiNotified/bQuestAccepted/nMalusMode=0) and resets the participant GUID list. No quest-record writes.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp
 // 1.14d mac: 00219690
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
@@ -702,9 +702,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 #endif
     pQuestData->pQuestSpecificData.pA1Q3 = pQuestSpecificData;
     pQuestData->nStateFlag = 0;
-    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->pStatusFilter = StatusFilter;
     pQuestData->nInitNo = 5;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->nSequenceQuestId = QUEST_SistersToTheSlaughter;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestSpecificData->field_0x00 = 0;

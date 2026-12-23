@@ -110,7 +110,7 @@ void __fastcall BuildJungle(D2DrlgLevelStrc * pLevel) {
     }
 
     D2LevelDefsTxt* pSpiderForestDefs = DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_SpiderForest);
-    int nDifficulty = (int)pLevel->pDrlg->nDifficulty;
+    int nDifficulty = (int)pLevel->ptDrlg->nDifficulty;
     int nLevelWidthCells = pSpiderForestDefs->SizeX[nDifficulty] / 32;
     int nLevelHeightCells = pSpiderForestDefs->SizeY[nDifficulty] / 32;
     int nPresetArrayIdx = 0;
@@ -163,7 +163,7 @@ void __fastcall BuildKurastDocktownBorders(D2DrlgLevelStrc * pLevel) {
     const int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 8 - 1;
     const int nY = pLevel->sCoordinatesAndSize.WorldSize.y / 8 - 1;
     const int nEastEntranceX = nX / 2;
-    const int nPortalX = pLevel->pDrlg->bJungleInterlink ? 1 : nX - 1;
+    const int nPortalX = pLevel->ptDrlg->bJungleInterlink ? 1 : nX - 1;
 
     for (nXIter = 1; nXIter < nX; nXIter++) {
       Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXIter, 0, nXIter == nPortalX ? 0x265U : 0x25dU, -1, 0);
@@ -190,8 +190,8 @@ void __fastcall BuildKurastUpperBorders(D2DrlgLevelStrc * pLevel) {
     int nIter;
     int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 8 - 1;
     int nY = pLevel->sCoordinatesAndSize.WorldSize.y / 8 - 1;
-    int nPortalX1 = pLevel->pDrlg->bJungleInterlink ? 1 : nX - 1;
-    int nPortalX2 = pLevel->pDrlg->bJungleInterlink ? nX - 1 : 1;
+    int nPortalX1 = pLevel->ptDrlg->bJungleInterlink ? 1 : nX - 1;
+    int nPortalX2 = pLevel->ptDrlg->bJungleInterlink ? nX - 1 : 1;
     for (nIter = 1; nIter < nX; nIter++) {
       Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nIter, 0, nIter == nPortalX2 ? 0x273U : 0x26bU, -1, 0);
       Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nIter, nY, nIter == nPortalX1 ? 0x274U : 0x26cU, -1, 0);
@@ -214,7 +214,7 @@ void __fastcall BuildKurastCausewayBorders(D2DrlgLevelStrc * pLevel) {
     int nIter;
     const int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 8 - 1;
     const int nY = pLevel->sCoordinatesAndSize.WorldSize.y / 8 - 1;
-    const int nPortalX = pLevel->pDrlg->bJungleInterlink ? nX - 1 : 1;
+    const int nPortalX = pLevel->ptDrlg->bJungleInterlink ? nX - 1 : 1;
     const int nEntranceX = nX / 2;
 
     for (nIter = 1; nIter < nX; nIter = nIter + 1 + (uint32_t)(nIter == nEntranceX)) {
@@ -244,7 +244,7 @@ namespace D2Common::Drlg::OutJung {
 // @sourcefile .\DRLG\OutJung.cpp
 // 1.14d mac: 001576d1
 void __fastcall SpawnRandomPreset(D2DrlgLevelStrc * pLevel, int32_t nLevelPrestId1, int32_t nLevelPrestId2, int32_t nMaxSpawns) {
-    D2PoolManagerStrc* pMemory = pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pLevel->ptDrlg->pMemoryPool;
     D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     int nVariants = nLevelPrestId2 - nLevelPrestId1 + 1;
     int nSpawned = 0;

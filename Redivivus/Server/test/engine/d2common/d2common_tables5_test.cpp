@@ -373,8 +373,8 @@ TEST_CASE("d2common: hireling rows for a missing id and above every level") {
     for (int nId = 0; nId < 64; ++nId) {
         const D2HirelingTxt * pBest = nullptr;
         for (int i = 0; i < nRows; ++i) {
-            const D2HirelingTxt * p = Data()->pTxtHireling + i;
-            const int nRowId = p->id;
+            const D2HirelingTxt * p = Data()->ptHirelingStats + i;
+            const int nRowId = p->nId;
             const uint16_t nVersion = p->version;
             if (nRowId == nId && nVersion == 100 && (!pBest || p->level >= pBest->level)) {
                 pBest = p;
@@ -386,7 +386,7 @@ TEST_CASE("d2common: hireling rows for a missing id and above every level") {
         CAPTURE(nId);
         const D2HirelingTxt * pGot = MT::GetHirelingText(1, nId, 99);
         REQUIRE(pGot != nullptr);
-        const int nGotId = pGot->id;
+        const int nGotId = pGot->nId;
         CHECK(nGotId == nId);
         const int nGotLevel = pGot->level;
         const int nBestLevel = pBest->level;

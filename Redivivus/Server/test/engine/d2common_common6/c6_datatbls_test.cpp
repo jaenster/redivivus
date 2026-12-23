@@ -229,18 +229,18 @@ TEST_CASE("d2common: c6 tables pettype compiles alike from .txt and .bin and fre
     gbTxtAllocCountHeader = 1;
     DT::AllocTxtPettype(nullptr);
     D2PetTypeTxt * pBin = t.pTxtPetType;
-    int nBin = t.nTxtPetTypeSize;
+    int nBin = t.nPetTypes;
     D2TxtLinkStrc * pBinLink = t.pTxtPetTypeLink;
     REQUIRE(pBin != nullptr);
     CHECK(nBin == ((int32_t *)pBin)[-1]);
-    CHECK(nBin == (int)saved.tables.nTxtPetTypeSize);
+    CHECK(nBin == (int)saved.tables.nPetTypes);
 
     gbTxtAllocCountHeader = 0;
     DT::AllocTxtPettype(nullptr);
     D2PetTypeTxt * pTxt = t.pTxtPetType;
     REQUIRE(pTxt != nullptr);
-    CHECK(t.nTxtPetTypeSize == nBin);
-    if (t.nTxtPetTypeSize == nBin) {
+    CHECK(t.nPetTypes == nBin);
+    if (t.nPetTypes == nBin) {
         for (int r = 0; r < nBin; ++r) {
             CAPTURE(r);
             // Every column AllocTxtPettype parses lies in 0x00..0xBA; the skill list after it is

@@ -144,13 +144,13 @@ void __thiscall InitDarkWandererMapAi(void * pThis, D2MapAIStrc * pMapAI) {
     pQuestSpecificData->bDrlgMapTaken = true;
 }
 
-// A3Q7 / slot QUESTINT_TheGuardian. StatusFilter: quest status-string filter callback (installed by InitData into fpStatusFilter). Stub - always returns false (no special status-bit suppression for this slot).
+// A3Q7 / slot QUESTINT_TheGuardian. StatusFilter: quest status-string filter callback (installed by InitData into pStatusFilter). Stub - always returns false (no special status-bit suppression for this slot).
 // 1.14d mac: 00233cfd
 bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
-// A3Q7 / slot QUESTINT_TheGuardian. ActiveFilter: quest active/monster filter callback (installed by InitData into fpActiveFilter). Stub - always returns false.
+// A3Q7 / slot QUESTINT_TheGuardian. ActiveFilter: quest active/monster filter callback (installed by InitData into pActiveFilter). Stub - always returns false.
 // 1.14d mac: 00233d04
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     return false;
@@ -310,8 +310,8 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pQuestSpecificData.pA3Q7 = pQuestSpecificData;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestData->nQuestIdReal = QUEST_SpokeToHratli;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pQuestSpecificData.pA3Q7->bQuestCompleted = true;
 }
 

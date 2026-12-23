@@ -14,7 +14,7 @@ using namespace d2game_quests_a1;
 namespace {
 
 namespace A1Q5 = D2Game::Quests::QUESTS::A1Q5;
-constexpr int kTowerTome = 8;   // objects.txt 8: TowerTome, OperateFn 6, InitFn 4
+constexpr int kTowerTome = 8;   // objects.txt 8: TowerTome, bOperateFunction 6, bInitFunction 4
 constexpr int kChest = 387;     // objects.txt 387: chest
 constexpr int16_t kAkara = 0x94;
 constexpr int16_t kKashya = 0x96;

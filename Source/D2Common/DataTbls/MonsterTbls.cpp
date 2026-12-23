@@ -108,7 +108,7 @@ void __stdcall AllocTransformArrays(int32_t nMonStatsSize) {
 }
 
 void __stdcall FreeTransformArrays() {
-    for (short int nMonIdx = 0; nMonIdx < sgtDataTables.nTxtMonStatsSize; nMonIdx++) {
+    for (short int nMonIdx = 0; nMonIdx < sgtDataTables.nMonsterStats; nMonIdx++) {
       // codegen-chosen: the class member is carried zero-extended in a 32-bit temporary
       uint16_t nNextInClass = sgtDataTables.pTxtMonStats[nMonIdx].BaseId;
       int nChainId = 0;
@@ -140,7 +140,7 @@ void __stdcall FreeTransformArrays() {
 
 // 1.14d mac: 00146c43
 int32_t __stdcall GetUpgradeDataByMonStatsId(int32_t nMonStatsId, uint32_t * pnMaxChainId, int32_t * pnChainId) {
-    if (nMonStatsId >= 0 && nMonStatsId < sgtDataTables.nTxtMonStatsSize) {
+    if (nMonStatsId >= 0 && nMonStatsId < sgtDataTables.nMonsterStats) {
       if (pnMaxChainId) {
         *pnMaxChainId = (uint32_t)sgtDataTables.pTxtMonStats[nMonStatsId].nMaxChainId;
       }
@@ -450,28 +450,28 @@ void __fastcall AllocTxtMonstats(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     sgtDataTables.pTxtMonStatsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x209);
-    sgtDataTables.pTxtMonStats = (D2MonStatsTxt*)DataTbls::CompileTxt(pMemory, "monstats", monstats, &sgtDataTables.nTxtMonStatsSize, 0x1a8);
+    sgtDataTables.pTxtMonStats = (D2MonStatsTxt*)DataTbls::CompileTxt(pMemory, "monstats", monstats, &sgtDataTables.nMonsterStats, 0x1a8);
 #if !defined(_WIN32) && D2_OS_MAC
     {
       // The 16-bit fields of the record, as offset pairs the Mac build byte-swaps in place.
       int aSwapFields[] = {2, 0x188, 2, 0x18a, 2, 0x18c, 2, 0x18e, 2, 0x190, 2, 0x192, 2, 0x194, 2, 0x196, 0, 0};
-      DataTbls::DATATBLS_SwapTableRecords(aSwapFields, sgtDataTables.nTxtMonStatsSize, sgtDataTables.pTxtMonStats, 0x1a8);
+      DataTbls::DATATBLS_SwapTableRecords(aSwapFields, sgtDataTables.nMonsterStats, sgtDataTables.pTxtMonStats, 0x1a8);
     }
 #endif
-    if (sgtDataTables.nTxtMonStatsSize >= 0x7fff) {
+    if (sgtDataTables.nMonsterStats >= 0x7fff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21c);
       exit(-1);
     }
 
     FreeTransformArrays();
-    AllocTransformArrays(sgtDataTables.nTxtMonStatsSize);
+    AllocTransformArrays(sgtDataTables.nMonsterStats);
 }
 
 // Computes level/difficulty-scaled monster combat stats from monstats.txt + monlvl.txt into the caller-supplied pnOutStats[] array. Inputs: nMonStatsId (monstats row), bIsChampion (selects champion HP/AC/XP/TH/DM column triplet), nDifficultyIdx (0-2, clamped), nMonLevel (clamped to monlvl table), nStatFlags (bitmask 0x1..0x100 selecting which stat groups to fill: HP, AC, XP, to-hit/damage, elemental). Per the monstat noRatio flag, values are either taken raw from the monstats row or scaled against the monlvl base via D2ApplyPercent(base, percent, 100). Returns 1 on success, 0 if the monstats/monlvl row is out of range or null. Pure stat computation; no unit mutation.
 // 1.14d mac: 00147118
 BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, uint32_t nDifficultyIdx, int32_t nMonLevel, uint32_t nStatFlags, D2MonStatsInitStrc * pOutStats) {
     int32_t nScaledStat;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -621,7 +621,7 @@ void __stdcall SetVelocityByIndex(int32_t nMonStatsId, int16_t nVelocity) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ef);
       exit(-1);
     }
-    if (!(nMonStatsId >= 0 && nMonStatsId < sgtDataTables.nTxtMonStatsSize)) {
+    if (!(nMonStatsId >= 0 && nMonStatsId < sgtDataTables.nMonsterStats)) {
       return;
     }
 
@@ -767,14 +767,14 @@ uint16_t * __fastcall GetRandomUniqueAppelation(UNIT * pUnit) {
 // 1.14d mac: 001481fd
 D2ParsedTreasureClassStrc * __fastcall TcExtendTreasureClassSize(char * szText) {
     Fog::Src::Excel::ParseStringField(sgtDataTables.pTxtMonsterTblsLink, szText);
-    uint32_t nAllocMask = sgtDataTables.nParsedTreasureClassSize % 16;
+    uint32_t nAllocMask = sgtDataTables.nTreasureClassExTbl % 16;
     if (!nAllocMask) {
-      sgtDataTables.pParsedTreasureClass = (D2ParsedTreasureClassStrc*)D2_REALLOC_POOL_AT(nullptr, sgtDataTables.pParsedTreasureClass, (sgtDataTables.nParsedTreasureClassSize + 0x10) * sizeof(D2ParsedTreasureClassStrc), ".\\DATATBLS\\MonsterTbls.cpp", 0x3a2);
+      sgtDataTables.pParsedTreasureClass = (D2ParsedTreasureClassStrc*)D2_REALLOC_POOL_AT(nullptr, sgtDataTables.pParsedTreasureClass, (sgtDataTables.nTreasureClassExTbl + 0x10) * sizeof(D2ParsedTreasureClassStrc), ".\\DATATBLS\\MonsterTbls.cpp", 0x3a2);
     }
 
-    memset(sgtDataTables.pParsedTreasureClass + sgtDataTables.nParsedTreasureClassSize, 0, sizeof(D2ParsedTreasureClassStrc));
-    D2ParsedTreasureClassStrc* pNewEntry = sgtDataTables.pParsedTreasureClass + sgtDataTables.nParsedTreasureClassSize;
-    sgtDataTables.nParsedTreasureClassSize++;
+    memset(sgtDataTables.pParsedTreasureClass + sgtDataTables.nTreasureClassExTbl, 0, sizeof(D2ParsedTreasureClassStrc));
+    D2ParsedTreasureClassStrc* pNewEntry = sgtDataTables.pParsedTreasureClass + sgtDataTables.nTreasureClassExTbl;
+    sgtDataTables.nTreasureClassExTbl++;
     return pNewEntry;
 }
 
@@ -1192,7 +1192,7 @@ void __stdcall AllocTxtTreasureClassEx(D2PoolManagerStrc * pMemory) {
 // 1.14d mac: 00149081
 void __stdcall FreeParsedTC() {
     Fog::Src::Excel::FreeTxtLink(sgtDataTables.pTxtMonsterTblsLink);
-    for (int nIdx = 0; nIdx < sgtDataTables.nParsedTreasureClassSize; nIdx++) {
+    for (int nIdx = 0; nIdx < sgtDataTables.nTreasureClassExTbl; nIdx++) {
       if ((void*)sgtDataTables.pParsedTreasureClass[nIdx].pEntries) {
         D2_FREE_POOL_AT(nullptr, (void*)sgtDataTables.pParsedTreasureClass[nIdx].pEntries, ".\\DATATBLS\\MonsterTbls.cpp", 0x643);
       }
@@ -1200,7 +1200,7 @@ void __stdcall FreeParsedTC() {
 
     D2_FREE_POOL_AT(nullptr, sgtDataTables.pParsedTreasureClass, ".\\DATATBLS\\MonsterTbls.cpp", 0x647);
     sgtDataTables.pParsedTreasureClass = 0;
-    sgtDataTables.nParsedTreasureClassSize = 0;
+    sgtDataTables.nTreasureClassExTbl = 0;
 }
 
 D2ParsedTreasureClassStrc * __stdcall TcFindTreasureClassByName(char * szText) {
@@ -1215,7 +1215,7 @@ D2ParsedTreasureClassStrc * __stdcall TcFindTreasureClassByName(char * szText) {
 // TC level-variant selector. TCs with same nGroup form a chain, select best match where TC.nLevel <= nLevel. Linear scan through variants, returns highest applicable TC or base TC if no variants.
 // 1.14d mac: 001483de
 D2ParsedTreasureClassStrc * __stdcall TcGetParsedTreasureClassByLevel(uint16_t nTreasureClassId, int32_t nLevel) {
-    if (nTreasureClassId > 0 && (int)(uint32_t)nTreasureClassId < sgtDataTables.nParsedTreasureClassSize) {
+    if (nTreasureClassId > 0 && (int)(uint32_t)nTreasureClassId < sgtDataTables.nTreasureClassExTbl) {
       D2ParsedTreasureClassStrc* pBestTC = &sgtDataTables.pParsedTreasureClass[nTreasureClassId];
       if (nLevel > 0 && pBestTC->nGroup) {
         for (D2ParsedTreasureClassStrc* pNextTC = pBestTC + 1; pNextTC->nGroup == pBestTC->nGroup; pNextTC++) {
@@ -1346,7 +1346,7 @@ void UnloadMonUModTxt() {
     sgtDataTables.nTxtMonUmodSize = 0;
 }
 
-// Loads and compiles superuniques.txt into sgtDataTables. Declares the column schema (Superunique key, Name string-id, Class->MonStats link, hcIdx, MonSound link, Mod1-3, Min/MaxGrp, AutoPos, EClass, Stacks, Replaceable, Utrans/(N)/(H), TC/(N)/(H)->MonsterTbls links) and a TxtLink, then compiles via CompileTxt into pTxtSuperUniques (cap 0x200 rows). Builds the aTxtSuperUniquesHardcoded[] reverse-lookup array (init -1) mapping each row's hcIdx (<66) to its first row index, then asserts every hardcoded slot was filled (unrecoverable-halt at line 0x782 if any is still -1). Side effect: populates global superunique data table and hardcoded index map. Server-side D2Common DataTbls (MonsterTbls).
+// Loads and compiles superuniques.txt into sgtDataTables. Declares the column schema (Superunique key, Name string-id, Class->MonStats link, hcIdx, MonSound link, Mod1-3, Min/MaxGrp, AutoPos, EClass, Stacks, Replaceable, Utrans/(N)/(H), TC/(N)/(H)->MonsterTbls links) and a TxtLink, then compiles via CompileTxt into pTxtSuperUniques (cap 0x200 rows). Builds the pwSuperUniqueLookup[] reverse-lookup array (init -1) mapping each row's hcIdx (<66) to its first row index, then asserts every hardcoded slot was filled (unrecoverable-halt at line 0x782 if any is still -1). Side effect: populates global superunique data table and hardcoded index map. Server-side D2Common DataTbls (MonsterTbls).
 // 1.14d mac: 00149318
 void __fastcall AllocTxtSuperuniques(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc superuniques[21] = {
@@ -1378,19 +1378,19 @@ void __fastcall AllocTxtSuperuniques(D2PoolManagerStrc * pMemory) {
       sgtDataTables.nTxtSuperUniquesSize = 0x200;
     }
 
-    for (int i = 0; i < (int)(sizeof(sgtDataTables.aTxtSuperUniquesHardcoded) / sizeof(sgtDataTables.aTxtSuperUniquesHardcoded[0])); i++) {
-      sgtDataTables.aTxtSuperUniquesHardcoded[i] = -1;
+    for (int i = 0; i < (int)(sizeof(sgtDataTables.pwSuperUniqueLookup) / sizeof(sgtDataTables.pwSuperUniqueLookup[0])); i++) {
+      sgtDataTables.pwSuperUniqueLookup[i] = -1;
     }
 
     for (int i = 0; i < sgtDataTables.nTxtSuperUniquesSize; i++) {
       uint32_t nHardcodedIdx = (uint32_t)sgtDataTables.pTxtSuperUniques[i].hcIdx;
-      if (nHardcodedIdx <= 65 && (uint16_t)sgtDataTables.aTxtSuperUniquesHardcoded[nHardcodedIdx] == 0xffff) {
-        sgtDataTables.aTxtSuperUniquesHardcoded[nHardcodedIdx] = (short int)i;
+      if (nHardcodedIdx <= 65 && (uint16_t)sgtDataTables.pwSuperUniqueLookup[nHardcodedIdx] == 0xffff) {
+        sgtDataTables.pwSuperUniqueLookup[nHardcodedIdx] = (short int)i;
       }
     }
 
-    for (int i = 0; i < (int)(sizeof(sgtDataTables.aTxtSuperUniquesHardcoded) / sizeof(sgtDataTables.aTxtSuperUniquesHardcoded[0])); i++) {
-      if ((uint16_t)sgtDataTables.aTxtSuperUniquesHardcoded[i] == 0xffff) {
+    for (int i = 0; i < (int)(sizeof(sgtDataTables.pwSuperUniqueLookup) / sizeof(sgtDataTables.pwSuperUniqueLookup[0])); i++) {
+      if ((uint16_t)sgtDataTables.pwSuperUniqueLookup[i] == 0xffff) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x782);
         exit(-1);
       }
@@ -1424,7 +1424,7 @@ int32_t __stdcall GetSuperUniquesTxtCount() {
     return sgtDataTables.nTxtSuperUniquesSize;
 }
 
-// Loads and compiles hireling.txt into sgtDataTables.pTxtHireling (record stride 0x118). Builds the column-binding descriptor (version/id/class/act/difficulty/seller/gold/level, namefirst/namelast, per-level stat-growth columns, 6 skill/mode/chance/level groups linked to the Skills table, hiredesc linked to the HireDesc table, equipment slots) and calls CompileTxt. Afterward initializes the nTxtHirelingIdLines lookup table to -1, resolves namefirst/namelast string-table ids, validates them on expansion games (error-halts on missing/ordering/range violations), and fills the (class,act-difficulty) -> row-index map. __fastcall(pMemory). Side effect: populates global hireling data table.
+// Loads and compiles hireling.txt into sgtDataTables.ptHirelingStats (record stride 0x118). Builds the column-binding descriptor (version/id/class/act/difficulty/seller/gold/level, namefirst/namelast, per-level stat-growth columns, 6 skill/mode/chance/level groups linked to the Skills table, hiredesc linked to the HireDesc table, equipment slots) and calls CompileTxt. Afterward initializes the nTxtHirelingIdLines lookup table to -1, resolves namefirst/namelast string-table ids, validates them on expansion games (error-halts on missing/ordering/range violations), and fills the (class,act-difficulty) -> row-index map. __fastcall(pMemory). Side effect: populates global hireling data table.
 // 1.14d mac: 00149550
 void __fastcall AllocTxtHireling(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc hireling[70] = {
@@ -1499,7 +1499,7 @@ void __fastcall AllocTxtHireling(D2PoolManagerStrc * pMemory) {
       {"shield", FIELDTYPE_INT, 0, 0x74, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgtDataTables.pTxtHireling = (D2HirelingTxt*)DataTbls::CompileTxt(pMemory, "hireling", hireling, &sgtDataTables.nTxtHirelingSize, 0x118);
+    sgtDataTables.ptHirelingStats = (D2HirelingTxt*)DataTbls::CompileTxt(pMemory, "hireling", hireling, &sgtDataTables.nTxtHirelingSize, 0x118);
     for (int nId = 0; nId < 0x100; nId++) {
       sgtDataTables.nTxtHirelingIdLines[nId] = -1;
       sgtDataTables.nTxtHirelingIdLines[0x100 + nId] = -1;
@@ -1508,27 +1508,27 @@ void __fastcall AllocTxtHireling(D2PoolManagerStrc * pMemory) {
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     for (int nCounter = 0; nCounter < sgtDataTables.nTxtHirelingSize; nCounter++) {
       uint16_t* pwStrLookup = 0;
-      sgtDataTables.pTxtHireling[nCounter].nNameFirst = D2Lang::StrTable::strtable::FindString((uint8_t*)sgtDataTables.pTxtHireling[nCounter].namefirst, &pwStrLookup);
-      sgtDataTables.pTxtHireling[nCounter].nNameLast = D2Lang::StrTable::strtable::FindString((uint8_t*)sgtDataTables.pTxtHireling[nCounter].namelast, &pwStrLookup);
+      sgtDataTables.ptHirelingStats[nCounter].wNameFirst = D2Lang::StrTable::strtable::FindString((uint8_t*)sgtDataTables.ptHirelingStats[nCounter].namefirst, &pwStrLookup);
+      sgtDataTables.ptHirelingStats[nCounter].wNameLast = D2Lang::StrTable::strtable::FindString((uint8_t*)sgtDataTables.ptHirelingStats[nCounter].namelast, &pwStrLookup);
       if (bIsExpansion) {
-        if (sgtDataTables.pTxtHireling[nCounter].nNameFirst <= 0) {
+        if (sgtDataTables.ptHirelingStats[nCounter].wNameFirst <= 0) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x816);
           exit(-1);
         }
-        if (sgtDataTables.pTxtHireling[nCounter].nNameLast <= sgtDataTables.pTxtHireling[nCounter].nNameFirst) {
+        if (sgtDataTables.ptHirelingStats[nCounter].wNameLast <= sgtDataTables.ptHirelingStats[nCounter].wNameFirst) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x817);
           exit(-1);
         }
-        if (sgtDataTables.pTxtHireling[nCounter].id >= 0x100) {
+        if (sgtDataTables.ptHirelingStats[nCounter].nId >= 0x100) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x818);
           exit(-1);
         }
       }
 
-      if (sgtDataTables.pTxtHireling[nCounter].id < 0x100) {
-        int nVersion = sgtDataTables.pTxtHireling[nCounter].version >= 100;
-        if (sgtDataTables.nTxtHirelingIdLines[nVersion * 0x100 + sgtDataTables.pTxtHireling[nCounter].id] < 0) {
-          sgtDataTables.nTxtHirelingIdLines[nVersion * 0x100 + sgtDataTables.pTxtHireling[nCounter].id] = nCounter;
+      if (sgtDataTables.ptHirelingStats[nCounter].nId < 0x100) {
+        int nVersion = sgtDataTables.ptHirelingStats[nCounter].version >= 100;
+        if (sgtDataTables.nTxtHirelingIdLines[nVersion * 0x100 + sgtDataTables.ptHirelingStats[nCounter].nId] < 0) {
+          sgtDataTables.nTxtHirelingIdLines[nVersion * 0x100 + sgtDataTables.ptHirelingStats[nCounter].nId] = nCounter;
         }
       }
     }
@@ -1536,7 +1536,7 @@ void __fastcall AllocTxtHireling(D2PoolManagerStrc * pMemory) {
 
 // 1.14d mac: 001497a6
 void __stdcall FreeHirelingTxt() {
-    DataTbls::UnloadBin(sgtDataTables.pTxtHireling);
+    DataTbls::UnloadBin(sgtDataTables.ptHirelingStats);
     sgtDataTables.nTxtHirelingSize = 0;
     int* pIdLine = sgtDataTables.nTxtHirelingIdLines + 0x100;
     do {
@@ -1560,8 +1560,8 @@ D2HirelingTxt * __stdcall GetHirelingText(int32_t bIsExpansion, int32_t nHirelin
     }
 
     for (int i = nLineIdx; i < sgtDataTables.nTxtHirelingSize; i++) {
-      D2HirelingTxt* pEntry = &sgtDataTables.pTxtHireling[i];
-      if (pEntry->id == nHirelingId && pEntry->version == nVersion) {
+      D2HirelingTxt* pEntry = &sgtDataTables.ptHirelingStats[i];
+      if (pEntry->nId == nHirelingId && pEntry->version == nVersion) {
         if (!pResult) {
           pResult = pEntry;
         } else {
@@ -1571,7 +1571,7 @@ D2HirelingTxt * __stdcall GetHirelingText(int32_t bIsExpansion, int32_t nHirelin
 
           pResult = pEntry;
         }
-      } else if (pEntry->id > nHirelingId) {
+      } else if (pEntry->nId > nHirelingId) {
         return pResult;
       }
     }
@@ -1585,12 +1585,12 @@ D2HirelingTxt * __stdcall GetHirelingEntryByNameId(BOOL bIsExpansion, uint16_t n
     uint16_t wVersion = bIsExpansion ? 100 : 0;
     int nStart = 0;
     if (pPrevEntry) {
-      nStart = pPrevEntry - sgtDataTables.pTxtHireling + 1;
+      nStart = pPrevEntry - sgtDataTables.ptHirelingStats + 1;
     }
 
     for (int i = nStart; i < sgtDataTables.nTxtHirelingSize; i++) {
-      if (sgtDataTables.pTxtHireling[i].nNameFirst <= nMercNameId && sgtDataTables.pTxtHireling[i].nNameLast >= nMercNameId && sgtDataTables.pTxtHireling[i].version == wVersion) {
-        pHireling = &sgtDataTables.pTxtHireling[i];
+      if (sgtDataTables.ptHirelingStats[i].wNameFirst <= nMercNameId && sgtDataTables.ptHirelingStats[i].wNameLast >= nMercNameId && sgtDataTables.ptHirelingStats[i].version == wVersion) {
+        pHireling = &sgtDataTables.ptHirelingStats[i];
         break;
       }
     }
@@ -1604,12 +1604,12 @@ D2HirelingTxt * __stdcall GetHirelingEntryByClassId(BOOL bIsExpansion, int32_t n
     uint16_t wVersion = bIsExpansion ? 100 : 0;
     int nStart = 0;
     if (pPrevEntry) {
-      nStart = pPrevEntry - sgtDataTables.pTxtHireling + 1;
+      nStart = pPrevEntry - sgtDataTables.ptHirelingStats + 1;
     }
 
     for (int i = nStart; i < sgtDataTables.nTxtHirelingSize; i++) {
-      if (sgtDataTables.pTxtHireling[i].classId == nClassId && sgtDataTables.pTxtHireling[i].version == wVersion) {
-        pHireling = &sgtDataTables.pTxtHireling[i];
+      if (sgtDataTables.ptHirelingStats[i].classId == nClassId && sgtDataTables.ptHirelingStats[i].version == wVersion) {
+        pHireling = &sgtDataTables.ptHirelingStats[i];
         break;
       }
     }
@@ -1623,13 +1623,13 @@ D2HirelingTxt * __stdcall GetHirelingEntry(int32_t bIsExpansion, int32_t nNpcCla
     uint16_t nVersion = bIsExpansion ? 100 : 0;
     int nIndex = 0;
     if (pPrevEntry) {
-      nIndex = pPrevEntry - sgtDataTables.pTxtHireling + 1;
+      nIndex = pPrevEntry - sgtDataTables.ptHirelingStats + 1;
     }
 
     int nDifficultyId = nDifficulty + 1;
     for (int i = nIndex; i < sgtDataTables.nTxtHirelingSize; i++) {
-      if (sgtDataTables.pTxtHireling[i].seller == nNpcClassId && sgtDataTables.pTxtHireling[i].difficulty == nDifficultyId && sgtDataTables.pTxtHireling[i].version == nVersion) {
-        pEntry = &sgtDataTables.pTxtHireling[i];
+      if (sgtDataTables.ptHirelingStats[i].seller == nNpcClassId && sgtDataTables.ptHirelingStats[i].difficulty == nDifficultyId && sgtDataTables.ptHirelingStats[i].version == nVersion) {
+        pEntry = &sgtDataTables.ptHirelingStats[i];
         break;
       }
     }
@@ -1646,12 +1646,12 @@ D2HirelingTxt * __stdcall GetHirelingDataTable(int32_t nVersion, int32_t nAct, i
     int nIndex = 0;
     int nLevel = 0;
     if (pHirelingTxt) {
-      nIndex = pHirelingTxt - sgtDataTables.pTxtHireling + 1;
+      nIndex = pHirelingTxt - sgtDataTables.ptHirelingStats + 1;
       nLevel = pHirelingTxt->level;
     }
 
     for (int i = nIndex; i < sgtDataTables.nTxtHirelingSize; i++) {
-      D2HirelingTxt* pEntry = &sgtDataTables.pTxtHireling[i];
+      D2HirelingTxt* pEntry = &sgtDataTables.ptHirelingStats[i];
       if (pEntry->act == nAct && pEntry->difficulty == nDifficulty && pEntry->version == nHirelingVersion && (!nLevel || pEntry->level == nLevel)) {
         return pEntry;
       }
@@ -1773,7 +1773,7 @@ D2MonSoundsTxt * __stdcall TxtGetMonSoundsLine(int32_t nSoundId) {
 
 // 1.14d mac: 00149bb3
 D2MonSoundsTxt * __stdcall GetMonSoundsTxtRecord(int32_t nMonStatsId) {
-    if (sgtDataTables.pTxtMonSounds && sgtDataTables.pTxtMonStats && nMonStatsId < sgtDataTables.nTxtMonStatsSize) {
+    if (sgtDataTables.pTxtMonSounds && sgtDataTables.pTxtMonStats && nMonStatsId < sgtDataTables.nMonsterStats) {
       int nMonSoundId;
       nMonSoundId = (int)sgtDataTables.pTxtMonStats[nMonStatsId].MonSound;
       if (nMonSoundId >= 0 && nMonSoundId < sgtDataTables.nTxtMonSoundsSize) {
@@ -2336,7 +2336,7 @@ int32_t __stdcall MapSuperUniqueId(int32_t nType, int32_t nSuperUniqueId) {
       case 0:
         nSuperUniqueId += sgtDataTables.nTxtSuperUniquesSize;
       case 2:
-        nSuperUniqueId += ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+        nSuperUniqueId += ITEMS::Items::sgptDataTable->nMonsterStats;
         break;
     }
 
@@ -2451,19 +2451,19 @@ void __fastcall AllocTxtMonEquip(D2PoolManagerStrc * pMemory) {
       {"mod3", FIELDTYPE_CHAR, 0, 0x19, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgtDataTables.pTxtMonEquip = (D2MonEquipTxt*)DataTbls::CompileTxt(pMemory, "monequip", monequip, &sgtDataTables.nTxtMonEquipSize, 0x1c);
-    if (!(sgtDataTables.nTxtMonEquipSize < 0x7fff)) {
+    sgtDataTables.pTxtMonEquip = (D2MonEquipTxt*)DataTbls::CompileTxt(pMemory, "monequip", monequip, &sgtDataTables.nMonEquip, 0x1c);
+    if (!(sgtDataTables.nMonEquip < 0x7fff)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1c);
       exit(-1);
     }
 
-    for (int nMonStatsId = 0; nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize; nMonStatsId++) {
+    for (int nMonStatsId = 0; nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats; nMonStatsId++) {
       sgtDataTables.pTxtMonStats[nMonStatsId].nMonEquipId = -1;
     }
 
-    for (int nEquipRow = 0; nEquipRow < sgtDataTables.nTxtMonEquipSize; nEquipRow++) {
+    for (int nEquipRow = 0; nEquipRow < sgtDataTables.nMonEquip; nEquipRow++) {
       D2MonEquipTxt* pMonEquipTxt = &sgtDataTables.pTxtMonEquip[nEquipRow];
-      if (pMonEquipTxt->monster >= 0 && pMonEquipTxt->monster < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      if (pMonEquipTxt->monster >= 0 && pMonEquipTxt->monster < ITEMS::Items::sgptDataTable->nMonsterStats) {
         if (sgtDataTables.pTxtMonStats[pMonEquipTxt->monster].nMonEquipId < 0) {
           sgtDataTables.pTxtMonStats[pMonEquipTxt->monster].nMonEquipId = (short int)nEquipRow;
         }
@@ -2490,7 +2490,7 @@ void UnloadMonEquipTxt() {
     }
 
     DataTbls::UnloadBin(sgtDataTables.pTxtMonEquip);
-    sgtDataTables.nTxtMonEquipSize = 0;
+    sgtDataTables.nMonEquip = 0;
 }
 
 // Frees all monster-related data tables from sgtDataTables. Unloads MonEquip, Npc, MonLvl, MonPreset, SuperUniques (+ txt link), MonUmod (+ txt link), MonStats (+ txt link), MonStats2 (+ txt link), MonProp (+ txt link), MonSounds (+ txt link), then delegates to MONSTERTBLS_FreeMonPropTxt, FreeParsedTC, and UnloadUniqueMonsterNameTables. Called during game shutdown or data table reload.
@@ -2498,7 +2498,7 @@ void UnloadMonEquipTxt() {
 void __stdcall UnloadMonsterTxts() {
     if (sgtDataTables.pTxtMonEquip) {
       DataTbls::UnloadBin(sgtDataTables.pTxtMonEquip);
-      sgtDataTables.nTxtMonEquipSize = 0;
+      sgtDataTables.nMonEquip = 0;
     }
 
     DataTbls::UnloadBin(sgtDataTables.pTxtNpc);
@@ -2579,7 +2579,7 @@ void __stdcall AllocItemDropData(D2PoolManagerStrc * pMemory) {
     TcGenerateAutoItemTypeTreasureClasses();
     AllocTxtTreasureClassEx(pMemory);
     AllocParsedTreasureClassDiffActChestABC();
-    if (sgtDataTables.nParsedTreasureClassSize < 0xffff) {
+    if (sgtDataTables.nTreasureClassExTbl < 0xffff) {
       return;
     }
 

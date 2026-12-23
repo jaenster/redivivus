@@ -418,7 +418,7 @@ static inline D2InactiveUnitListStrc * __stdcall sAllocInactiveListForRoom(::SGA
 using ::D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline;
 
 static inline int GetMonBaseIdInline(int nMonsterId) {
-    if (nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       D2MonStatsTxt* pMonStatsTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterId];
       if (pMonStatsTxt) {
         return pMonStatsTxt->BaseId;
@@ -487,7 +487,7 @@ static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2In
 
     if (eUnitType == UNIT_MONSTER) {
       const int nBaseId = GetMonBaseIdInline(UnitGetClass(pUnit));
-      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
         if (nBaseId == 0x44) {
           Ai::AiGeneral::SetAiArgument(pUnit, 3, pInactiveMonRec->nAiArgument);
         } else if (nBaseId == 0x21f) {
@@ -569,7 +569,7 @@ static void sSaveMonsterStateToInactive(D2InactiveMonsterRecordStrc * pInactiveM
 
     if (UnitGetType(pUnit) == UNIT_MONSTER) {
       const int nBaseId = GetMonBaseIdInline(UnitGetClass(pUnit));
-      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
         if (nBaseId == 0x44) {
           pInactiveMonsterRecord->nAiArgument = Ai::AiGeneral::GetAiArgument(pUnit, 3);
         } else if (nBaseId == 0x21f) {
@@ -1301,7 +1301,7 @@ static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, ::UNIT 
 
     nMonStatsExIdx = UnitGetClass(pUnit);
     D2MonStats2Txt* pMonStatsExTxt;
-    if (nMonStatsExIdx < 0 || nMonStatsExIdx >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || !(nMonStatsExIdx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsExIdx].MonStatsEx , pMonStatsExTxt = nMonStatsExIdx >= 0 && nMonStatsExIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExIdx : nullptr) || (cMonStatsExField = pMonStatsExTxt->byRestore , !cMonStatsExField)) {
+    if (nMonStatsExIdx < 0 || nMonStatsExIdx >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats || !(nMonStatsExIdx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsExIdx].MonStatsEx , pMonStatsExTxt = nMonStatsExIdx >= 0 && nMonStatsExIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExIdx : nullptr) || (cMonStatsExField = pMonStatsExTxt->byRestore , !cMonStatsExField)) {
       bShouldSave = FALSE;
     } else if (cMonStatsExField == 2) {
       bShouldSave = TRUE;

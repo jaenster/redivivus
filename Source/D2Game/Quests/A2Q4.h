@@ -75,8 +75,8 @@ BOOL __fastcall IsSanctuaryComplete(::SGAMEDATA * pGame);
 BOOL __fastcall GetSummonerCoords(::SGAMEDATA * pGame, struct D2CoordStrc * pCoord);
 // A2Q4 - CheckJustCompleted. Per-player iterator: reads (queries, does not write) the JustCompleted(0xd) bit of the Sanctuary record for each player. Side-effect-free probe used during the staff-altar operate flow alongside CheckArcaneAndReward/SetCannotComplete.
 BOOL __fastcall CheckJustCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
-// A2Q4 Horazon's Journal operate fn (OperateFn 42, Arcane Sanctuary). Sets the object death/update event, sends NPC-info packet 0x18c, records the room, and if the quest is introduced and below state 5 advances it to 5 and runs the per-player iterators CheckArcaneAndReward, SetCannotComplete and CheckJustCompleted. Reading it opens the way to the Canyon of the Magi.
-// Slot from objects.txt OperateFn 42.
+// A2Q4 Horazon's Journal operate fn (bOperateFunction 42, Arcane Sanctuary). Sets the object death/update event, sends NPC-info packet 0x18c, records the room, and if the quest is introduced and below state 5 advances it to 5 and runs the per-player iterators CheckArcaneAndReward, SetCannotComplete and CheckJustCompleted. Reading it opens the way to the Canyon of the Magi.
+// Slot from objects.txt bOperateFunction 42.
 BOOL __fastcall OperateFuncReadHorazonsJournal(struct D2ObjectOperateFnArg * pOperation);
 // A2Q4 \"The Arcane Sanctuary\" — object init-fn for the Sanctuary portal and Palace Cellar Level 3 objects. Reads the A1Q4 quest-specific sSub to determine whether the object is in LEVEL_ArcaneSanctuary (syncs nPortalGUID[1] slot) or LEVEL_PalaceCellarLevel3 (syncs nObjectOperateState2 slot). Sets the object update flag and schedules its first activation event using the object's FrameCnt[1]. No quest-record state writes.
 void __fastcall InitFuncArcaneSanctuaryPortal(struct D2ObjectInitFnArg * pInitArg);

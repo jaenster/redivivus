@@ -1,7 +1,7 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
 // Operating objects (D2Game ObjectsMode InteractWithObject and the OperateFunc* handlers it
-// dispatches through objects.txt OperateFn): every row of the handlers that need no quest state and
+// dispatches through objects.txt bOperateFunction): every row of the handlers that need no quest state and
 // move no player, operated once from mode 0 by a joined player, checked against the mode and
 // targetable flag the handler's decompilation sets, then run for a second of timers.
 #include "Redivivus/Server/test/engine/d2game_objects/objects_fixture.h"
@@ -68,7 +68,7 @@ TEST_CASE("d2game objects: every quest-free operate handler sets the mode object
     int nOperated = 0;
     for (int nClass = 0; nClass < nRows; nClass++) {
         D2ObjectsTxt * pTxt = ObjTxt(nClass);
-        const Expect * pExpect = ExpectFor((uint8_t)pTxt->OperateFn);
+        const Expect * pExpect = ExpectFor((uint8_t)pTxt->bOperateFunction);
         if (!pExpect || InitNeedsQuests(nClass)) {
             continue;
         }

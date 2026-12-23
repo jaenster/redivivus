@@ -321,9 +321,9 @@ TEST_CASE("d2common: room counters, flags and the dead-GUID ring") {
     // Idle ticks count up while no client is in the room and reset once one is.
     CHECK(Dun::DrlgRoomGetIdleTicks(p) == 1);
     CHECK(Dun::DrlgRoomGetIdleTicks(p) == 2);
-    p->nClientsCount = 1;
+    p->nNumClients = 1;
     CHECK(Dun::DrlgRoomGetIdleTicks(p) == 0);
-    p->nClientsCount = 0;
+    p->nNumClients = 0;
 
     // Four slots, written in turn (DUNGEON 1875).
     for (int i = 1; i <= 6; ++i) {
@@ -445,11 +445,11 @@ TEST_CASE("d2common: a room's client list stays sorted and grows four at a time"
     for (int i = 0; i < 4; ++i) {
         Dun::DrlgRoomAddClientToRoom(p, c[i]);
     }
-    CHECK(p->nClientsCount == 4);
-    CHECK(p->nClientsMax == 4);
+    CHECK(p->nNumClients == 4);
+    CHECK(p->nMaxClients == 4);
     Dun::DrlgRoomAddClientToRoom(p, c[4]);
-    CHECK(p->nClientsCount == 5);
-    CHECK(p->nClientsMax == 8);
+    CHECK(p->nNumClients == 5);
+    CHECK(p->nMaxClients == 8);
     for (int i = 0; i < 5; ++i) {
         CHECK(p->phClients[i] == (D2ClientStrc *)(uintptr_t)(0x100 * (i + 1)));
     }
@@ -458,14 +458,14 @@ TEST_CASE("d2common: a room's client list stays sorted and grows four at a time"
     // A second room with a subset has no client the first lacks, and the other way round it does.
     D2ClientStrc * aOther[2] = {c[0], c[2]};
     u.r.phClients = aOther;
-    u.r.nClientsCount = 2;
+    u.r.nNumClients = 2;
     CHECK_FALSE(Dun::DrlgRoomHasUniqueClient(p, &u.r));
     CHECK(Dun::DrlgRoomHasUniqueClient(&u.r, p));
-    u.r.nClientsCount = 0;
+    u.r.nNumClients = 0;
     CHECK_FALSE(Dun::DrlgRoomHasUniqueClient(p, &u.r));
 
     Dun::DrlgRoomRemoveClientFromRoom(p, c[2]);  // 0x300
-    CHECK(p->nClientsCount == 4);
+    CHECK(p->nNumClients == 4);
     CHECK(p->phClients[0] == (D2ClientStrc *)(uintptr_t)0x100);
     CHECK(p->phClients[1] == (D2ClientStrc *)(uintptr_t)0x200);
     CHECK(p->phClients[2] == (D2ClientStrc *)(uintptr_t)0x400);
@@ -475,7 +475,7 @@ TEST_CASE("d2common: a room's client list stays sorted and grows four at a time"
             Dun::DrlgRoomRemoveClientFromRoom(p, c[i]);
         }
     }
-    CHECK(p->nClientsCount == 0);
+    CHECK(p->nNumClients == 0);
     Fog::Memory::FreeServerMemory(nullptr, p->phClients, (char *)__FILE__, __LINE__, 0);
 }
 

@@ -126,9 +126,9 @@ void __fastcall CancelAndCleanup(D2AsyncData_Line0x128 * pAsyncData) {
       return;
     }
 
-    D2_FREE_POOL_AT(pAsyncData->pMemory, pAsyncData->pReadBuffer, ".\\Src\\AsyncData.cpp", 0xd7);
+    D2_FREE_POOL_AT(pAsyncData->pMemory, pAsyncData->ptBuffer, ".\\Src\\AsyncData.cpp", 0xd7);
     nResultSize = pAsyncData->tCallback.nResultSize;
-    pAsyncData->pReadBuffer = pAsyncData->tCallback.pResultBuffer;
+    pAsyncData->ptBuffer = pAsyncData->tCallback.pResultBuffer;
     pAsyncData->nReadSize = (uint32_t)nResultSize;
     memset(&pAsyncData->tCallback, 0, sizeof(pAsyncData->tCallback));
 }
@@ -215,9 +215,9 @@ D2AsyncData_Line0x128 * __fastcall AllocAsyncDataLine0x128(D2PoolManagerStrc * p
 
       if (pReadBuffer) {
         pAsyncData->dwFlags &= -3;
-        pAsyncData->pReadBuffer = pReadBuffer;
+        pAsyncData->ptBuffer = pReadBuffer;
       } else {
-        pAsyncData->pReadBuffer = Memory::Alloc(pMemory, pAsyncData->nReadSize, szText2, nLine);
+        pAsyncData->ptBuffer = Memory::Alloc(pMemory, pAsyncData->nReadSize, szText2, nLine);
         pAsyncData->dwFlags |= 2;
       }
       if (pCallback) {
@@ -225,9 +225,9 @@ D2AsyncData_Line0x128 * __fastcall AllocAsyncDataLine0x128(D2PoolManagerStrc * p
         pCallback = &pAsyncData->tCallback;
       }
       if (!bAsync || !sgfAsyncDataEnabled) {
-        Source::SFile::ErrorManagerFReadFile(pAsyncData->pFile, pAsyncData->pReadBuffer, pAsyncData->nReadSize, nullptr, (LPOVERLAPPED)0x0, nullptr, nPriority);
+        Source::SFile::ErrorManagerFReadFile(pAsyncData->pFile, pAsyncData->ptBuffer, pAsyncData->nReadSize, nullptr, (LPOVERLAPPED)0x0, nullptr, nPriority);
         if (pCallback && pCallback->pfnCallback) {
-          pCallback->pfnCallback(pAsyncData->pReadBuffer, pAsyncData->nReadSize, pCallback);
+          pCallback->pfnCallback(pAsyncData->ptBuffer, pAsyncData->nReadSize, pCallback);
         }
 
         CancelAndCleanup(pAsyncData);
@@ -242,7 +242,7 @@ D2AsyncData_Line0x128 * __fastcall AllocAsyncDataLine0x128(D2PoolManagerStrc * p
           pAsyncData->pFile = 0;
         }
         if (pAsyncData->dwFlags & 2) {
-          D2_FREE_POOL_AT(pMemory, pAsyncData->pReadBuffer, ".\\Src\\AsyncData.cpp", 0x184);
+          D2_FREE_POOL_AT(pMemory, pAsyncData->ptBuffer, ".\\Src\\AsyncData.cpp", 0x184);
         }
 
         D2_FREE_POOL_AT(pMemory, pAsyncData, ".\\Src\\AsyncData.cpp", 0x186);
@@ -253,7 +253,7 @@ D2AsyncData_Line0x128 * __fastcall AllocAsyncDataLine0x128(D2PoolManagerStrc * p
       pAsyncData->tOverlapped.hEvent = pAsyncData->pSlot->hEvent;
       pFileHandle = pAsyncData->pFile;
       pAsyncData->tOverlapped.Offset = nFileOffset;
-      Source::SFile::ErrorManagerFReadFile(pFileHandle, pAsyncData->pReadBuffer, pAsyncData->nReadSize, nullptr, &pAsyncData->tOverlapped, (D2StormAsyncCompletionStrc*)pCallback, nPriority);
+      Source::SFile::ErrorManagerFReadFile(pFileHandle, pAsyncData->ptBuffer, pAsyncData->nReadSize, nullptr, &pAsyncData->tOverlapped, (D2StormAsyncCompletionStrc*)pCallback, nPriority);
       return pAsyncData;
     }
 }
@@ -313,7 +313,7 @@ void __fastcall SetPriority(D2AsyncData_Line0x128 * pAsyncData, int nPriority) {
     } else {
       if (nPriority != pAsyncData->nPriority) {
         pAsyncData->nPriority = nPriority;
-        Storm::Source::SFile::SetRequestPriorityByBuffer(pAsyncData->pReadBuffer, nPriority);
+        Storm::Source::SFile::SetRequestPriorityByBuffer(pAsyncData->ptBuffer, nPriority);
       }
     }
 }
@@ -356,7 +356,7 @@ void __fastcall DeferPriorityUpdates(BOOL bDefer) {
       while (pEntry) {
         pNext = pEntry->pNextDeferred;
         if (pEntry->nPriority != pEntry->nPriorityBeforeDefer) {
-          Storm::Source::SFile::SetRequestPriorityByBuffer(pEntry->pReadBuffer, pEntry->nPriority);
+          Storm::Source::SFile::SetRequestPriorityByBuffer(pEntry->ptBuffer, pEntry->nPriority);
         }
 
         pEntry->dwFlags &= -9;
@@ -395,7 +395,7 @@ void __fastcall WaitForCompletion(D2AsyncData_Line0x128 * pAsyncData) {
 #if D2_MAC_CARBON
       SFilePrioritizeRequest(pAsyncData->pReadBuffer, 1);
 #else
-      Storm::Source::SFile::SetRequestPriorityByBuffer(pAsyncData->pReadBuffer, 1);
+      Storm::Source::SFile::SetRequestPriorityByBuffer(pAsyncData->ptBuffer, 1);
 #endif
       /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwWaitResult = WaitForSingleObject(pAsyncData->pSlot->hEvent, -1);
       if (dwWaitResult) {
@@ -424,7 +424,7 @@ void * __fastcall GetResult(D2AsyncData_Line0x128 * pAsyncData) {
         exit(-1);
       }
 
-      return pAsyncData->pReadBuffer;
+      return pAsyncData->ptBuffer;
     }
 }
 
@@ -459,8 +459,8 @@ void __thiscall SetResult(D2AsyncData_Line0x128 * pAsyncData, void * pNewBuffer,
         exit(-1);
       }
 
-      D2_FREE_POOL_AT(pAsyncData->pMemory, pAsyncData->pReadBuffer, ".\\Src\\AsyncData.cpp", 0x284);
-      pAsyncData->pReadBuffer = pNewBuffer;
+      D2_FREE_POOL_AT(pAsyncData->pMemory, pAsyncData->ptBuffer, ".\\Src\\AsyncData.cpp", 0x284);
+      pAsyncData->ptBuffer = pNewBuffer;
       pAsyncData->nReadSize = nNewSize;
       return;
     }
@@ -492,19 +492,19 @@ void __fastcall Free(D2AsyncData_Line0x128 * pAsyncData) {
 
       bIsComplete = IsComplete(pAsyncData);
       if (!bIsComplete) {
-        Storm::Source::SFile::CancelAsyncRequestNoReturn(pAsyncData->pReadBuffer);
+        Storm::Source::SFile::CancelAsyncRequestNoReturn(pAsyncData->ptBuffer);
         /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(pAsyncData->pSlot->hEvent, -1);
         CancelAndCleanup(pAsyncData);
       }
       if (pAsyncData->dwFlags & 2) {
-        if (!pAsyncData->pReadBuffer) {
+        if (!pAsyncData->ptBuffer) {
           ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x2c3);
           exit(-1);
         }
 
-        D2_FREE_POOL_AT(pAsyncData->pMemory, pAsyncData->pReadBuffer, ".\\Src\\AsyncData.cpp", 0x2c6);
+        D2_FREE_POOL_AT(pAsyncData->pMemory, pAsyncData->ptBuffer, ".\\Src\\AsyncData.cpp", 0x2c6);
         pAsyncData->dwFlags &= 0xf;
-        pAsyncData->pReadBuffer = 0;
+        pAsyncData->ptBuffer = 0;
       }
 
       D2_FREE_POOL_AT(pAsyncData->pMemory, pAsyncData, ".\\Src\\AsyncData.cpp", 0x2cd);

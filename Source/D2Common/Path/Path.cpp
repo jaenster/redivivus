@@ -363,7 +363,7 @@ void __fastcall CheckPathPointsInRoom(D2DynamicPathStrc * pPath) {
     int nRoomStart;
     ROOM* pRoom;
     D2PathPointStrc* t2_c0 = pPath->PathPoints;
-    pPath->nFlags &= -2;
+    pPath->dwFlags &= -2;
     pRoom = pPath->pRoom;
     i = 0;
     if (pPath->dwPathPoints <= 0) {
@@ -392,7 +392,7 @@ void __fastcall CheckPathPointsInRoom(D2DynamicPathStrc * pPath) {
       return;
     }
 
-    pPath->nFlags |= 1;
+    pPath->dwFlags |= 1;
 }
 
 static void __stdcall sGetTargetCoordinates(int32_t nDirIndex, int32_t * pnOutX, int32_t * pnOutY, int32_t nStepIndex) {
@@ -420,7 +420,7 @@ static void sExtendPathEndpoint(D2PathTypeArg * pPathData)
       while (nDistance < 5) {
         nX += nOffsetX;
         nY += nOffsetY;
-        if (Collision::CheckCollisionBlockPlayerType(pPathData->pRoom, nX, nY, nCollisionPattern, nCollisionMask)) {
+        if (Collision::CheckCollisionBlockPlayerType(pPathData->hRoomStart, nX, nY, nCollisionPattern, nCollisionMask)) {
           break;
         }
 
@@ -474,7 +474,7 @@ static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
 }; D2_STATIC_GUARD(gnObstacleAvoidanceXOffsets, "D2Common::PATH::DynamicPath::sFindAlternateAroundObstacle::gnObstacleAvoidanceXOffsets");
 
     D2DynamicPathStrc* pDynamicPath = pPathState->ptPath;
-    if (pDynamicPath->nFlags & 0x40000) {
+    if (pDynamicPath->dwFlags & 0x40000) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
       exit(-1);
     }
@@ -483,7 +483,7 @@ static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
     uint16_t nStartY = pPathState->tStartCoord.nY;
     uint16_t nTargetX = pPathState->tTargetCoord.nX;
     uint16_t nTargetY = pPathState->tTargetCoord.nY;
-    ROOM* pRoom = pPathState->pRoom;
+    ROOM* pRoom = pPathState->hRoomStart;
     eD2CollisionShapeType nCollisionPattern = pPathState->nCollisionPattern;
     int32_t nCollisionMask = pPathState->nCollisionMask;
     eD2UnitType nUnitType = Units::GetTypeInline(pDynamicPath->hUnit);
@@ -608,7 +608,7 @@ static uint32_t sCanMonsterPathInArea(UNIT * pUnit, uint16_t * pPathData) {
       uint16_t nStartY = pArg->tStartCoord.nY;
       uint16_t nTargetX = pArg->tTargetCoord.nX;
       uint16_t nTargetY = pArg->tTargetCoord.nY;
-      pRoom = Collision::DungeonFindRoomGame(pArg->pRoom, (nTargetX - nStartX) / 2 + nStartX, (nTargetY - nStartY) / 2 + nStartY);
+      pRoom = Collision::DungeonFindRoomGame(pArg->hRoomStart, (nTargetX - nStartX) / 2 + nStartX, (nTargetY - nStartY) / 2 + nStartY);
       pRoom = Collision::DungeonFindRoomGame(pRoom, nTargetX, nTargetY);
     }
 
@@ -623,7 +623,7 @@ void __stdcall FreePath(D2PoolManagerStrc * pMemory, void * pPath) {
 static int32_t sGetMoveTestCollisionMaskFromMonStats(UNIT * pUnit) {
     D2MonStatsTxt* pMonStatsTxt;
     int nMonStatsIdx;
-    if (!pUnit || (nMonStatsIdx = UnitGetClass(pUnit) , nMonStatsIdx < 0) || nMonStatsIdx >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (!pUnit || (nMonStatsIdx = UnitGetClass(pUnit) , nMonStatsIdx < 0) || nMonStatsIdx >= ITEMS::Items::sgptDataTable->nMonsterStats) {
       pMonStatsTxt = 0;
     } else {
       pMonStatsTxt = ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsIdx;
@@ -640,7 +640,7 @@ int32_t __stdcall GetDynamicPathField(int32_t nMonStatsIdx) {
     uint32_t dwMonStats2Flags;
     int nMonStatsExId;
     pMonStatsEx = 0;
-    if (nMonStatsIdx >= 0 && nMonStatsIdx < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nMonStatsIdx >= 0 && nMonStatsIdx < ITEMS::Items::sgptDataTable->nMonsterStats) {
       nMonStatsExId = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsIdx].MonStatsEx;
       pMonStatsEx = nMonStatsExId >= 0 && nMonStatsExId < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExId : nullptr;
     }
@@ -700,7 +700,7 @@ void __fastcall SetDirection(D2DynamicPathStrc * pDynamicPath, uint8_t bRawDirec
     switch (eUnitType) {
       case UNIT_MISSILE:
         {
-          if (pDynamicPath->nFlags & 0x40) {
+          if (pDynamicPath->dwFlags & 0x40) {
             return;
           }
         }
@@ -725,7 +725,7 @@ void __fastcall SetDirection(D2DynamicPathStrc * pDynamicPath, uint8_t bRawDirec
 
 // 1.14d mac: 00180812
 void __stdcall InterpolateDirection(D2DynamicPathStrc * pDynamicPath) {
-    if (!(pDynamicPath->nDirection != pDynamicPath->nNewDirection && !(pDynamicPath->nFlags & 0x40))) {
+    if (!(pDynamicPath->nDirection != pDynamicPath->nNewDirection && !(pDynamicPath->dwFlags & 0x40))) {
       return;
     }
 
@@ -777,23 +777,23 @@ int32_t __stdcall GetAcceleration(D2DynamicPathStrc * pDynamicPath) {
 
 // 1.14d mac: 00180c14
 void __stdcall ZeroPathPointsSize(D2DynamicPathStrc * pDynamicPath) {
-    pDynamicPath->nFlags &= -33;
+    pDynamicPath->dwFlags &= -33;
     pDynamicPath->dwPathPoints = 0;
 }
 
 // 1.14d mac: 001802d1
 void __stdcall SetUnsetFlags0x20(D2DynamicPathStrc * pDynamicPath, int32_t bSet) {
     if (bSet) {
-      pDynamicPath->nFlags |= 0x20;
+      pDynamicPath->dwFlags |= 0x20;
       return;
     }
 
-    pDynamicPath->nFlags &= -33;
+    pDynamicPath->dwFlags &= -33;
 }
 
 // 1.14d mac: 00180c27
 uint32_t __stdcall GetFlags0x20(D2DynamicPathStrc * pDynamicPath) {
-    return pDynamicPath->nFlags & 0x20;
+    return pDynamicPath->dwFlags & 0x20;
 }
 
 // 1.14d mac: 00180c35
@@ -848,7 +848,7 @@ void __stdcall SetNewDirection(D2DynamicPathStrc * pDynamicPath, uint8_t bRawDir
     switch (eUnitType) {
       case UNIT_MISSILE:
         {
-          if (pDynamicPath->nFlags & 0x40) {
+          if (pDynamicPath->dwFlags & 0x40) {
             return;
           }
         }
@@ -1022,29 +1022,29 @@ void __stdcall SetSP1Shifted(D2DynamicPathStrc * pDynamicPath, int32_t nX, int32
 }
 
 uint32_t __stdcall Get0x02Flag(D2DynamicPathStrc * pDynamicPath) {
-    return pDynamicPath->nFlags & 2;
+    return pDynamicPath->dwFlags & 2;
 }
 
 void __stdcall SetUnset0x02Flag(D2DynamicPathStrc * pDynamicPath, BOOL bSetUnset) {
     if (bSetUnset) {
-      pDynamicPath->nFlags |= 2;
+      pDynamicPath->dwFlags |= 2;
       return;
     }
 
-    pDynamicPath->nFlags &= -3;
+    pDynamicPath->dwFlags &= -3;
 }
 
 void __stdcall SetUnset0x04Flag(D2DynamicPathStrc * pDynamicPath, BOOL bSetUnset) {
     if (bSetUnset) {
-      pDynamicPath->nFlags |= 4;
+      pDynamicPath->dwFlags |= 4;
       return;
     }
 
-    pDynamicPath->nFlags &= -5;
+    pDynamicPath->dwFlags &= -5;
 }
 
 uint32_t __stdcall Get0x04Flag(D2DynamicPathStrc * pDynamicPath) {
-    return pDynamicPath->nFlags & 4;
+    return pDynamicPath->dwFlags & 4;
 }
 
 // 1.14d mac: 00180edd
@@ -1184,24 +1184,24 @@ void __stdcall SetPathType(D2DynamicPathStrc * pDynamicPath, int ePathType) {
       // Duriel's charge sets path type 0x65 (005cba56), past both tables; the shipped reads
       // (00648d29, 00648d73) land on zeros in .rdata. Read those zeros here.
       ePathTypeFlags = (uint32_t)ePathType < _countof(PATHTYPEFLAGS) ? PATHTYPEFLAGS[ePathType] : 0;
-      if (ePathTypeFlags & 0x2000 && !(pDynamicPath->nFlags & 0x4000U)) {
-        pDynamicPath->dwPrevPathType = pDynamicPath->ePathType;
+      if (ePathTypeFlags & 0x2000 && !(pDynamicPath->dwFlags & 0x4000U)) {
+        pDynamicPath->ePrevType = pDynamicPath->eType;
       }
-      if (ePathTypeFlags & 0x8000 && !(pDynamicPath->nFlags & 0x10000U)) {
+      if (ePathTypeFlags & 0x8000 && !(pDynamicPath->dwFlags & 0x10000U)) {
         pDynamicPath->nCurrentVelocity = pDynamicPath->dwVelocity;
       }
 
-      pDynamicPath->nFlags = pDynamicPath->nFlags & 0xfff800ffU | ePathTypeFlags;
-      pDynamicPath->ePathType = ePathType;
+      pDynamicPath->dwFlags = pDynamicPath->dwFlags & 0xfff800ffU | ePathTypeFlags;
+      pDynamicPath->eType = ePathType;
       pDynamicPath->nDirOffset = (uint32_t)ePathType < _countof(PATHTYPEPOINTS) ? PATHTYPEPOINTS[ePathType] : 0;
-      if (pDynamicPath->dwPrevPathType == 0xb) {
+      if (pDynamicPath->ePrevType == 0xb) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x871);
         exit(-1);
-      } else if (pDynamicPath->dwPrevPathType == 8) {
+      } else if (pDynamicPath->ePrevType == 8) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x872);
         exit(-1);
       } else {
-        if (!(ePathType != 4 || pDynamicPath->nDistMax < 0x4e)) {
+        if (!(ePathType != 4 || pDynamicPath->bDistMax < 0x4e)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x873);
           exit(-1);
         }
@@ -1217,23 +1217,23 @@ void __stdcall RestoreVelocityAndPathType(D2DynamicPathStrc * pDynamicPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87e);
       exit(-1);
     }
-    if (pDynamicPath->nFlags & 0x8000U) {
+    if (pDynamicPath->dwFlags & 0x8000U) {
       pDynamicPath->dwVelocity = pDynamicPath->nCurrentVelocity;
     }
     if (UnitGetType(pDynamicPath->hUnit) == UNIT_PLAYER) {
       SetPathType(pDynamicPath, 7);
       return;
     }
-    if (!(pDynamicPath->nFlags & 0x2000U)) {
+    if (!(pDynamicPath->dwFlags & 0x2000U)) {
       return;
     }
 
-    SetPathType(pDynamicPath, pDynamicPath->dwPrevPathType);
+    SetPathType(pDynamicPath, pDynamicPath->ePrevType);
 }
 
 // 1.14d mac: 00180ff0
 int __stdcall GetPathType(D2DynamicPathStrc * pDynamicPath) {
-    return pDynamicPath->ePathType;
+    return pDynamicPath->eType;
 }
 
 // 1.14d mac: 00180ffb
@@ -1255,13 +1255,13 @@ void __stdcall OverwriteDistanceAndMaxDistance(D2DynamicPathStrc * pDynamicPath,
       nDistance = 0x4d;
     }
 
-    pDynamicPath->nDistMax = nDistance;
+    pDynamicPath->bDistMax = nDistance;
     pDynamicPath->nDist = nDistance;
 }
 
 // 1.14d mac: 0018103d
 uint8_t __stdcall GetMaxDistance(D2DynamicPathStrc * pDynamicPath) {
-    return pDynamicPath->nDistMax;
+    return pDynamicPath->bDistMax;
 }
 
 // 1.14d mac: 0018104c
@@ -1280,7 +1280,7 @@ eCollisionFlags __stdcall GetCollisionFlag(D2DynamicPathStrc * pDynamicPath) {
 }
 
 void __stdcall SetIdaStarVariable(D2DynamicPathStrc * pDynamicPath, uint8_t bIdaStarVal) {
-    if (pDynamicPath->ePathType) {
+    if (pDynamicPath->eType) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e8);
       exit(-1);
     }
@@ -1295,7 +1295,7 @@ void __stdcall SetIdaStarVariable(D2DynamicPathStrc * pDynamicPath, uint8_t bIda
 // raw address arithmetic instead of indexing it.
 // 1.14d mac: 0018109b
 int32_t __stdcall GetInitCoords(D2DynamicPathStrc * pDynamicPath, D2PathPointStrc * * ppPathPoints) {
-    if (!(pDynamicPath->nFlags & PATH_SAVE_STEPS_MASK)) {
+    if (!(pDynamicPath->dwFlags & PATH_SAVE_STEPS_MASK)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f4);
       exit(-1);
     }
@@ -1305,7 +1305,7 @@ int32_t __stdcall GetInitCoords(D2DynamicPathStrc * pDynamicPath, D2PathPointStr
 }
 
 int32_t __stdcall GetLastInitCoordX(D2DynamicPathStrc * pDynamicPath) {
-    if (!(pDynamicPath->nFlags & PATH_SAVE_STEPS_MASK)) {
+    if (!(pDynamicPath->dwFlags & PATH_SAVE_STEPS_MASK)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x902);
       exit(-1);
     }
@@ -1317,7 +1317,7 @@ int32_t __stdcall GetLastInitCoordX(D2DynamicPathStrc * pDynamicPath) {
 }
 
 int32_t __stdcall GetLastInitCoordY(D2DynamicPathStrc * pDynamicPath) {
-    if (!(pDynamicPath->nFlags & 0x20000U)) {
+    if (!(pDynamicPath->dwFlags & 0x20000U)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x911);
       exit(-1);
     }
@@ -1334,11 +1334,11 @@ void __stdcall SetUnsetFlags0x40(D2DynamicPathStrc * pDynamicPath, int32_t bSet)
       return;
     }
     if (!bSet) {
-      pDynamicPath->nFlags |= 0x40;
+      pDynamicPath->dwFlags |= 0x40;
       return;
     }
 
-    pDynamicPath->nFlags &= -65;
+    pDynamicPath->dwFlags &= -65;
 }
 
 // 1.14d mac: 0018110c
@@ -1525,7 +1525,7 @@ static uint32_t sBuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
     if (!pRoom
         || !(pDynamicPath->tTargetCoord.nX >= pRoom->tCoords.nBackCornerGameX && pDynamicPath->tTargetCoord.nX < pRoom->tCoords.nBackCornerGameX + pRoom->tCoords.nSizeGameX
              && pDynamicPath->tTargetCoord.nY >= pRoom->tCoords.nBackCornerGameY && pDynamicPath->tTargetCoord.nY < pRoom->tCoords.nBackCornerGameY + pRoom->tCoords.nSizeGameY)) {
-      pDynamicPath->nFlags |= 1;
+      pDynamicPath->dwFlags |= 1;
     }
 
     return pDynamicPath->dwPathPoints;
@@ -1614,15 +1614,15 @@ BOOL __stdcall RemoveUnitCollision(UNIT * pUnit, int32_t bForce) {
 }
 
 static int32_t sCalcMissilePath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit) {
-    int ePathType = pDynamicPath->ePathType;
+    int ePathType = pDynamicPath->eType;
     switch (ePathType) {
       case 4:
         {
           if (sBuildDirectPathToTarget(pDynamicPath)) {
-            pDynamicPath->nFlags |= 0x20;
+            pDynamicPath->dwFlags |= 0x20;
             return pDynamicPath->dwPathPoints;
           }
-          pDynamicPath->nFlags &= -33;
+          pDynamicPath->dwFlags &= -33;
           return 0;
         }
       case 10:
@@ -1642,7 +1642,7 @@ static int32_t sCalcMissilePath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit) 
         }
     }
 
-    pDynamicPath->nFlags |= 0x20;
+    pDynamicPath->dwFlags |= 0x20;
     return pDynamicPath->dwPathPoints;
 }
 
@@ -1744,7 +1744,7 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, int3
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e8);
       exit(-1);
     }
-    if (pDynamicPath->nFlags & 0x40000) {
+    if (pDynamicPath->dwFlags & 0x40000) {
       return sCalcMissilePath(pDynamicPath, pUnit);
     }
 
@@ -1768,7 +1768,7 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, int3
       sPathTypeArg.nUnitSize = pDynamicPath->nUnitSize;
       sPathTypeArg.nCollisionPattern = pDynamicPath->nCollisionPattern;
       sPathTypeArg.nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
-      sPathTypeArg.nDistMax = pDynamicPath->nDistMax;
+      sPathTypeArg.nDistMax = pDynamicPath->bDistMax;
       sPathTypeArg.nIdaStarInitCopy = pDynamicPath->nIdaStarVariable;
       sPathTypeArg.nIdaStarVariable = sResolveTargetPosition(&sPathTypeArg, sPathTypeArg.nDistMax);
       if (pDynamicPath->tTargetCoord.nX || pDynamicPath->tTargetCoord.nY) {
@@ -1777,21 +1777,21 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, int3
           int nXDistance = sPathTypeArg.tTargetCoord.nX - sPathTypeArg.tStartCoord.nX;
           int nYDistance = sPathTypeArg.tTargetCoord.nY - sPathTypeArg.tStartCoord.nY;
           if (nXDistance <= 100 && -nXDistance <= 100 && nYDistance <= 100 && -nYDistance <= 100) {
-            sPathTypeArg.pRoom = pDynamicPath->pRoom;
-            sPathTypeArg.pRoomNext = Collision::DungeonFindRoomGame(sPathTypeArg.pRoom, sPathTypeArg.tTargetCoord.nX, sPathTypeArg.tTargetCoord.nY);
-            if (sPathTypeArg.pRoom && sPathTypeArg.pRoomNext
+            sPathTypeArg.hRoomStart = pDynamicPath->pRoom;
+            sPathTypeArg.pRoomNext = Collision::DungeonFindRoomGame(sPathTypeArg.hRoomStart, sPathTypeArg.tTargetCoord.nX, sPathTypeArg.tTargetCoord.nY);
+            if (sPathTypeArg.hRoomStart && sPathTypeArg.pRoomNext
                 && (sCanMonsterPathInArea(pUnit, (uint16_t*)&sPathTypeArg) || bIgnoreAreaCheck)) {
-              sPathTypeArg.ePathType = pDynamicPath->ePathType;
+              sPathTypeArg.ePathType = pDynamicPath->eType;
               pTargetUnit = pDynamicPath->pTargetUnit;
               BOOL bTargetCollisionRemoved = FALSE;
               RemoveUnitCollision(pUnit, 0);
-              if (pTargetUnit && Units::GetUnitSizeX(pTargetUnit) && (pDynamicPath->nFlags & 0x800)) {
+              if (pTargetUnit && Units::GetUnitSizeX(pTargetUnit) && (pDynamicPath->dwFlags & 0x800)) {
                 bTargetCollisionRemoved = RemoveUnitCollision(pTargetUnit, 0);
               }
 
               BOOL bCanProceed = TRUE;
-              if ((pDynamicPath->nFlags & 0x1000)
-                  && Collision::CheckCollisionBlockPlayerType(sPathTypeArg.pRoom, sPathTypeArg.tTargetCoord.nX, sPathTypeArg.tTargetCoord.nY, pDynamicPath->nCollisionPattern, pDynamicPath->nMoveTestCollisionMask)) {
+              if ((pDynamicPath->dwFlags & 0x1000)
+                  && Collision::CheckCollisionBlockPlayerType(sPathTypeArg.hRoomStart, sPathTypeArg.tTargetCoord.nX, sPathTypeArg.tTargetCoord.nY, pDynamicPath->nCollisionPattern, pDynamicPath->nMoveTestCollisionMask)) {
                 bCanProceed = sFindAlternateAroundObstacle(&sPathTypeArg);
               }
 
@@ -1823,7 +1823,7 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, int3
               AddUnitCollision(pUnit);
 
               if (!pDynamicPath->dwPathPoints) {
-                pDynamicPath->nFlags &= ~0x20;
+                pDynamicPath->dwFlags &= ~0x20;
                 return 0;
               }
 
@@ -1833,15 +1833,15 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, int3
                 pDynamicPath->nSavedPathPoints = 0;
                 pDynamicPath->tPrevTargetCoord.nX = pDynamicPath->tTargetCoord.nX;
                 pDynamicPath->tPrevTargetCoord.nY = pDynamicPath->tTargetCoord.nY;
-                if (!(pDynamicPath->nFlags & 0x10) && !pDynamicPath->pTargetUnit) {
+                if (!(pDynamicPath->dwFlags & 0x10) && !pDynamicPath->pTargetUnit) {
                   pDynamicPath->tTargetCoord.nX = pDynamicPath->PathPoints[pDynamicPath->dwPathPoints - 1].nX;
                   pDynamicPath->tTargetCoord.nY = pDynamicPath->PathPoints[pDynamicPath->dwPathPoints - 1].nY;
                 }
 
                 if (pDynamicPath->dwPathPoints) {
-                  pDynamicPath->nFlags |= 0x20;
+                  pDynamicPath->dwFlags |= 0x20;
                 } else {
-                  pDynamicPath->nFlags &= ~0x20;
+                  pDynamicPath->dwFlags &= ~0x20;
                 }
                 return pDynamicPath->dwPathPoints;
               }
@@ -1853,7 +1853,7 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, int3
 
     pDynamicPath->nPathPointIndex = 0;
     pDynamicPath->dwPathPoints = 0;
-    pDynamicPath->nFlags &= ~0x20;
+    pDynamicPath->dwFlags &= ~0x20;
     return 0;
 }
 
@@ -1903,7 +1903,7 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32
         pDynamicPath->nCollisionFlag = COLLIDE_PLAYER;
         pDynamicPath->nMoveTestCollisionMask = PLAYER_COLLISION_DEFAULT;
         SetPathType(pDynamicPath, PATHTYPE_STRAIGHT);
-        pDynamicPath->nDistMax = 73;
+        pDynamicPath->bDistMax = 73;
         pDynamicPath->nIdaStarVariable = 70;
         break;
 
@@ -1914,35 +1914,35 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32
           exit(-1);
         }
 
-        pDynamicPath->nFlags &= 0xFFF800FF;
-        pDynamicPath->ePathType = PATHTYPE_TOWARD;
+        pDynamicPath->dwFlags &= 0xFFF800FF;
+        pDynamicPath->eType = PATHTYPE_TOWARD;
         pDynamicPath->nDirOffset = 0;
-        if (pDynamicPath->dwPrevPathType == PATHTYPE_KNOCKBACK_CLIENT) {
+        if (pDynamicPath->ePrevType == PATHTYPE_KNOCKBACK_CLIENT) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x871);
           exit(-1);
         }
-        if (pDynamicPath->dwPrevPathType == PATHTYPE_KNOCKBACK_SERVER) {
+        if (pDynamicPath->ePrevType == PATHTYPE_KNOCKBACK_SERVER) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x872);
           exit(-1);
         }
 
         int32_t nBaseId = DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
-        if (nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        if (nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nMonsterStats) {
           switch (nBaseId) {
             case MonsterUnitGhost1:
               pUnit->pPath.pDynamicPath->nCollisionPattern = COLLISION_PATTERN_SMALL_NO_PRESENCE;
               pDynamicPath->nMoveTestCollisionMask = COLLISION_LOS_WALL;
-              pDynamicPath->nDistMax = 14;
+              pDynamicPath->bDistMax = 14;
               break;
 
             default:
               pDynamicPath->nMoveTestCollisionMask = sGetMoveTestCollisionMaskFromMonStats(pUnit);
-              pDynamicPath->nDistMax = 14;
+              pDynamicPath->bDistMax = 14;
               break;
           }
         } else {
           pDynamicPath->nMoveTestCollisionMask = sGetMoveTestCollisionMaskFromMonStats(pUnit);
-          pDynamicPath->nDistMax = 14;
+          pDynamicPath->bDistMax = 14;
         }
         break;
       }
@@ -1966,7 +1966,7 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32
     pDynamicPath->ScreenPos.y = nScreenY;
 
     if (bClient) {
-      pDynamicPath->nFlags |= 0x10;
+      pDynamicPath->dwFlags |= 0x10;
     }
 }
 
@@ -2036,7 +2036,7 @@ void __stdcall RestoreMonsterCollision(UNIT * pUnit, int32_t bSkip) {
 
     eD2CollisionShapeType ePattern = GetInteractSize(pUnit, Units::GetUnitSizeX(pUnit));
     int32_t nMonBaseId = DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
-    if (nMonBaseId >= 0 && nMonBaseId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nMonBaseId >= 0 && nMonBaseId < ITEMS::Items::sgptDataTable->nMonsterStats) {
       switch (nMonBaseId) {
         case 0x26:
         case 0x9d:

@@ -164,12 +164,12 @@ void __stdcall ApplySubTileToGrid(int nBaseX, int nBaseY, D2UnkOutdoorStrc * pOu
       uint32_t uWallFlags;
       {
         for (nCol = 0; nCol < pCoords->nWidth; nCol++) {
-          if (pLvlSub->pDrlgFile->nWallLayers) {
+          if (pLvlSub->ptFile->nWallLayers) {
             uWallFlags = DrlgGrid::GetGridFlags(pLvlSub->pWallGrid, nCol + nWorldX, nWorldY + nRow);
           } else {
             uWallFlags = 0;
           }
-          if (pLvlSub->pDrlgFile->nFloorLayers) {
+          if (pLvlSub->ptFile->nFloorLayers) {
             uFloorFlags = DrlgGrid::GetGridFlags(&pLvlSub->pFloorGrid, nCol + nWorldX, nWorldY + nRow);
           } else {
             uFloorFlags = 0;
@@ -295,7 +295,7 @@ BOOL __stdcall CheckSubTileOverlap(int32_t nRoomX, int32_t nRoomY, D2DrlgWallLay
 // Finds adjacent level in vis array, returns bitmask (1 shifted by index+4).
 // 1.14d mac: 0015440c
 int32_t __fastcall GetAdjacentLevelVisMask(D2DrlgLevelStrc * pLevel, D2DrlgLevelStrc * pAdjacentLevel) {
-    int* pVisArray = DrlgRoom::GetVisArrayFromLevelId(pLevel->pDrlg, pLevel->eLevelId);
+    int* pVisArray = DrlgRoom::GetVisArrayFromLevelId(pLevel->ptDrlg, pLevel->eLevelId);
     int nIndex = 0;
     do {
       if (pVisArray[nIndex] == pAdjacentLevel->eLevelId) {
@@ -446,7 +446,7 @@ static int32_t sAllocPresetFileTracker(int32_t nLevelPrestId, D2DrlgLevelStrc * 
     D2DrlgLevelLinkNodeStrc* pNode;
     int nNextIndex;
     D2PoolManagerStrc* pMemory;
-    pMemory = pLevel->pDrlg->pMemoryPool;
+    pMemory = pLevel->ptDrlg->pMemoryPool;
     for (pNode = pLevel->pLevelLinkNodeFirst; pNode; pNode = pNode->pNext) {
       if (pNode->nLevelPrestId == nLevelPrestId) {
         goto next_file;
@@ -634,7 +634,7 @@ void __fastcall SpawnAct12Waypoint(D2DrlgLevelStrc * pLevel) {
     int nLevelId = pLevel->eLevelId;
     D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     if (nLevelId == LEVEL_ColdPlains) {
-      int* pVisArray = DrlgRoom::GetVisArrayFromLevelId(pLevel->pDrlg, nLevelId);
+      int* pVisArray = DrlgRoom::GetVisArrayFromLevelId(pLevel->ptDrlg, nLevelId);
       int nVisIdx;
       for (nVisIdx = 0; nVisIdx < 8; ++nVisIdx) {
         if (pVisArray[nVisIdx] == LEVEL_BloodMoor) {
@@ -854,7 +854,7 @@ void __fastcall AddAct124SecondaryBorder(D2DrlgLevelStrc * pLevel, int32_t nLvlS
 // @sourcefile .\DRLG\Outdoors.cpp
 // 1.14d mac: 001557a7
 void __fastcall InitWithWildernessLevel(D2DrlgLevelStrc * pLevel) {
-    D2DrlgLevelDataWildernessLevel* pDrlgLevelOutdoorsData = D2_NEW_POOL_AT(pLevel->pDrlg->pMemoryPool, D2DrlgLevelDataWildernessLevel, ".\\DRLG\\Outdoors.cpp", 0x34c);
+    D2DrlgLevelDataWildernessLevel* pDrlgLevelOutdoorsData = D2_NEW_POOL_AT(pLevel->ptDrlg->pMemoryPool, D2DrlgLevelDataWildernessLevel, ".\\DRLG\\Outdoors.cpp", 0x34c);
     pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData = pDrlgLevelOutdoorsData;
     memset(pDrlgLevelOutdoorsData, 0, sizeof(D2DrlgLevelDataWildernessLevel));
 }
@@ -862,7 +862,7 @@ void __fastcall InitWithWildernessLevel(D2DrlgLevelStrc * pLevel) {
 // Top-level outdoor level generator. Converts world-size tile coordinates to 8-tile grid units, initialises four DrlgGrid structures (outdoor, preset, and two auxiliary grids), builds the vertex mesh, simplifies outdoor points, then dispatches to the act-specific initialiser (InitAct1-5OutdoorLevel) before calling sCreateOutdoorRoomExGrid. Level 0x86 (Harrogath Exterior) is forced to use the Act 2 (desert) path.
 // 1.14d mac: 00155806
 void __fastcall GenerateLevel(D2DrlgLevelStrc * pLevel) {
-    D2PoolManagerStrc* pMemory = pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pLevel->ptDrlg->pMemoryPool;
     D2DrlgLevelDataWildernessLevel* pDrlgLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     pDrlgLevelData->pGridCoordsCellFlags = 0;
     pDrlgLevelData->pGridCoordsRowOffsets = 0;
@@ -906,7 +906,7 @@ void __fastcall GenerateLevel(D2DrlgLevelStrc * pLevel) {
 // 1.14d mac: 00155c34
 void __fastcall FreeOutdoorLevelData(D2DrlgLevelStrc * pLevel, BOOL bKeepRoomData) {
     D2DrlgLevelDataWildernessLevel* pOutdoorsData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    D2PoolManagerStrc* pMemory = pLevel->pDrlg->pMemoryPool;
+    D2PoolManagerStrc* pMemory = pLevel->ptDrlg->pMemoryPool;
     if (pOutdoorsData->dwFlags & 0x20) {
       pOutdoorsData->dwFlags ^= 0x20;
     }

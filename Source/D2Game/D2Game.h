@@ -1091,10 +1091,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x1A8 */ int Width;
     /* 0x1AC */ int Height;
     /* 0x1B0 */ char Beta;
-    /* 0x1B1 */ uint8_t InitFn;
-    /* 0x1B2 */ uint8_t PopulateFn;
-    /* 0x1B3 */ char OperateFn;
-    /* 0x1B4 */ eD2ObjectClientFn ClientFn;
+    /* 0x1B1 */ uint8_t bInitFunction;
+    /* 0x1B2 */ uint8_t bPopulateFunction;
+    /* 0x1B3 */ char bOperateFunction;
+    /* 0x1B4 */ eD2ObjectClientFn bClientProcessFunction;
     /* 0x1B5 */ bool Overlay;
     /* 0x1B6 */ char BlockMissile;
     /* 0x1B7 */ uint8_t DrawUnder;
@@ -1110,7 +1110,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2ObjectsTxt) == 0x1C0, "D2ObjectsTxt
 #define D2_DEFINED_D2ObjGroupTxt
 struct D2ObjGroupTxt {
     /* 0x00 */ uint32_t dwId[8];
-    /* 0x20 */ uint8_t nDensity[8];
+    /* 0x20 */ uint8_t bDensity[8];
     /* 0x28 */ uint8_t nProbability[8];
     /* 0x30 */ uint8_t nShrines;
     /* 0x31 */ uint8_t nWells;
@@ -1198,7 +1198,7 @@ struct D2PathPosStrc {
 struct D2PathTypeArg {
     /* 0x00 */ D2PathPointStrc tStartCoord; // Search start point (X, Y); CalcPath stores the unit's subtile X | Y << 16 here (0x00649a0a)
     /* 0x04 */ D2PathPointStrc tTargetCoord; // Search target point (X, Y); CalcPath copies nTargetX/nTargetY here as one dword (0x00649a68)
-    /* 0x08 */ struct ROOM * pRoom; // Source room
+    /* 0x08 */ struct ROOM * hRoomStart; // Source room
     /* 0x0C */ struct ROOM * pRoomNext; // Destination room
     /* 0x10 */ int field_0x10; // Unused 4-byte gap: never read or written by any path consumer (CalcPath builder, ResolveTargetPosition, FindAlternate, CanMonsterPathInArea, A* builders). Likely struct-alignment slack. Left unnamed - no evidence for a name.
     /* 0x14 */ uint8_t nIdaStarVariable; // IDA* depth
@@ -1285,7 +1285,7 @@ union uD2QuestArgStrcUnion {
 #define D2_DEFINED_D2QuestArgStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestArgStrc {
     /* 0x00 */ struct SGAMEDATA * pGame;
-    /* 0x04 */ int nEvent;
+    /* 0x04 */ int eCallback;
     /* 0x08 */ struct UNIT * pTarget;
     /* 0x0C */ struct UNIT * pPlayer;
     /* 0x10 */ int field4_0x10;
@@ -1710,7 +1710,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA3Q2Strc {
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
     /* 0x04 */ int32_t nSewerStairsGUID; // GUID of the Kurast sewer stairs object (InitFuncSewerStairs)
-    /* 0x08 */ int32_t nSewerStairsUpdateMode; // Update flag for the sewer stairs; set to 2 once the lever (OperateFn 45) opens them
+    /* 0x08 */ int32_t nSewerStairsUpdateMode; // Update flag for the sewer stairs; set to 2 once the lever (bOperateFunction 45) opens them
     /* 0x0C */ int32_t nKhalimsEyeCount; // Incremented when player finds eye
     /* 0x10 */ int32_t nKhalimsFlailCount; // Khalim's Flail tracking
     /* 0x14 */ int32_t nKhalimsHeartCount; // Khalim's Heart tracking
@@ -1736,10 +1736,10 @@ struct D2QuestDataA3Q3Strc {
     /* 0x05 */ uint8_t bSpawnTimerStarted;
     /* 0x06 */ uint8_t bAltarCanBeActivated;
     /* 0x07 */ uint8_t bGidbinnBroughtToOrmus;
-    /* 0x08 */ int32_t nGidbinnX; // X of the Gidbinn object (objects.txt InitFn 25, InitFuncGidbinn); QuestUpdate passes it as the X of FindRoomBySubtileCoordinates
-    /* 0x0C */ int32_t nGidbinnY; // Y of the Gidbinn object (InitFn 25); the Y of FindRoomBySubtileCoordinates in QuestUpdate
-    /* 0x10 */ int32_t nAltarX; // X of the Gidbinn altar object (InitFn 39, InitFuncGidbinnAltar); GetSerpentLocation returns it as X
-    /* 0x14 */ int32_t nAltarY; // Y of the Gidbinn altar object (InitFn 39); GetSerpentLocation returns it as Y
+    /* 0x08 */ int32_t nGidbinnX; // X of the Gidbinn object (objects.txt bInitFunction 25, InitFuncGidbinn); QuestUpdate passes it as the X of FindRoomBySubtileCoordinates
+    /* 0x0C */ int32_t nGidbinnY; // Y of the Gidbinn object (bInitFunction 25); the Y of FindRoomBySubtileCoordinates in QuestUpdate
+    /* 0x10 */ int32_t nAltarX; // X of the Gidbinn altar object (bInitFunction 39, InitFuncGidbinnAltar); GetSerpentLocation returns it as X
+    /* 0x14 */ int32_t nAltarY; // Y of the Gidbinn altar object (bInitFunction 39); GetSerpentLocation returns it as Y
     /* 0x18 */ bool bSerpentLocationValid; // Checked in GetSerpentLocation and QuestUpdate (byte at +0x18)
     /* 0x19 */ uint8_t field_0x19;
     /* 0x1A */ uint8_t field_0x1A;
@@ -2188,8 +2188,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataStrc {
     /* 0xDC */ struct D2NPCMessageTableStrc * pNpcMessages;
     /* 0xE0 */ eD2Quests nQuestIdReal;
     /* 0xE4 */ eD2Quests nSubQuestId;
-    /* 0xE8 */ bool (__fastcall *fpStatusFilter)(struct D2QuestDataStrc *, struct UNIT *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
-    /* 0xEC */ bool (__fastcall *fpActiveFilter)(struct D2QuestDataStrc *, int32_t, struct UNIT *, struct D2BitBufferStrc *, struct UNIT *);
+    /* 0xE8 */ bool (__fastcall *pStatusFilter)(struct D2QuestDataStrc *, struct UNIT *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
+    /* 0xEC */ bool (__fastcall *pActiveFilter)(struct D2QuestDataStrc *, int32_t, struct UNIT *, struct D2BitBufferStrc *, struct UNIT *);
     /* 0xF0 */ bool (__fastcall *pSequence)(struct D2QuestDataStrc *);
     /* 0xF4 */ struct D2QuestDataStrc * pPrev;
 }; D2_PACKED_END
@@ -2503,7 +2503,7 @@ struct D2TradeItemUidPairStrc {
 #ifndef D2_DEFINED_D2TradeRecordStrc
 #define D2_DEFINED_D2TradeRecordStrc
 struct D2TradeRecordStrc {
-    /* 0x00 */ int32_t nSaveSize;
+    /* 0x00 */ int32_t nSaveLen;
     /* 0x04 */ void * pSaveBuffer;
     /* 0x08 */ struct D2TradeItemUidPairStrc * pUidPairList;
     /* 0x0C */ uint32_t nGoldOffered;

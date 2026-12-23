@@ -602,7 +602,7 @@ static ::UNIT * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, ::UNIT *
     int nSkill = 0xa;
     for (nFindFlags = 0; nFindFlags < sUnitFindData.nCountedUnits; nFindFlags++) {
       int32_t nDistToUnit;
-      pFoundUnit = sUnitFindData.pUnitsArray->aFoundUnitsList[nFindFlags];
+      pFoundUnit = sUnitFindData.phUnitsArray->aFoundUnitsList[nFindFlags];
       nDistToUnit = D2Common::Collision::GetDistanceToXY(pFoundUnit, *pX, *pY);
       bHitTest = UNIT::CUnit::HitTestScreen(pFoundUnit, 0, 0, nullptr);
       if (bHitTest && nDistToUnit < nSkill) {

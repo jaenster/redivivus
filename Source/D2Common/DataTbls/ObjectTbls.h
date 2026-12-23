@@ -25,7 +25,7 @@ struct D2ShrinesTxt;
 #define D2_DEFINED_D2ObjGroupTxt
 struct D2ObjGroupTxt {
     /* 0x00 */ uint32_t dwId[8];
-    /* 0x20 */ uint8_t nDensity[8];
+    /* 0x20 */ uint8_t bDensity[8];
     /* 0x28 */ uint8_t nProbability[8];
     /* 0x30 */ uint8_t nShrines;
     /* 0x31 */ uint8_t nWells;
@@ -36,7 +36,7 @@ struct D2ObjGroupTxt {
 #ifndef D2_DEFINED_D2ShrinesTxt
 #define D2_DEFINED_D2ShrinesTxt
 struct D2ShrinesTxt {
-    /* 0x00 */ uint8_t nCode;
+    /* 0x00 */ uint8_t bCode;
     /* 0x01 */ uint8_t pad0x01[3];
     /* 0x04 */ uint32_t dwArg0;
     /* 0x08 */ uint32_t dwArg1;
@@ -136,10 +136,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x1A8 */ int Width;
     /* 0x1AC */ int Height;
     /* 0x1B0 */ char Beta;
-    /* 0x1B1 */ uint8_t InitFn;
-    /* 0x1B2 */ uint8_t PopulateFn;
-    /* 0x1B3 */ char OperateFn;
-    /* 0x1B4 */ eD2ObjectClientFn ClientFn;
+    /* 0x1B1 */ uint8_t bInitFunction;
+    /* 0x1B2 */ uint8_t bPopulateFunction;
+    /* 0x1B3 */ char bOperateFunction;
+    /* 0x1B4 */ eD2ObjectClientFn bClientProcessFunction;
     /* 0x1B5 */ bool Overlay;
     /* 0x1B6 */ char BlockMissile;
     /* 0x1B7 */ uint8_t DrawUnder;

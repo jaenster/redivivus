@@ -65,7 +65,7 @@ static char gszTxtEventsTableName[7] = { 's', 'k', 'i', 'l', 'l', 's', '\x00' };
 
 // The skills table pointer and its count, members of sgtDataTables (+0xB98, +0xBA0).
 #define gpTxtSkills sgtDataTables.pTxtSkills
-#define gnTxtSkillsCount sgtDataTables.nTxtSkillsCount
+#define gnTxtSkillsCount sgtDataTables.nNumSkills
 
 namespace D2Common::DATATBLS::DataTbls {
 
@@ -365,7 +365,7 @@ D2DifficultyLevelsTxt * __stdcall GetDifficultyLevels(int32_t nDifficulty) {
 
 void __fastcall BuildStatesDataBitMask(D2StatesDataTbls * pStatesData, uint32_t nFlagBit) {
     D2StatesTxt* pTxtStates = MonsterTbls::sgtDataTables.pTxtStates;
-    for (uint32_t nStateIdx = 0; (int)nStateIdx < MonsterTbls::sgtDataTables.nTxtStatesSize; nStateIdx++) {
+    for (uint32_t nStateIdx = 0; (int)nStateIdx < MonsterTbls::sgtDataTables.nStates; nStateIdx++) {
       if ((uint8_t)Fog::BitBuffer::gadwBitMasks[nFlagBit & 7] & *((uint8_t*)pTxtStates[nStateIdx].overlay + ((int)nFlagBit >> 3) + 0xe)) {
         pStatesData->nStateBitmask[(int)nStateIdx >> 5] |= Fog::BitBuffer::gadwBitMasks[nStateIdx & 0x1f];
       }
@@ -374,12 +374,12 @@ void __fastcall BuildStatesDataBitMask(D2StatesDataTbls * pStatesData, uint32_t 
 
 // @sourcefile .\DATATBLS\DataTbls.cpp
 void __fastcall BuildStatesDataList(D2AllStatesDataTbl * * ppAllStatesData, short * pCounter, uint32_t nFlag) {
-    D2AllStatesDataTbl* pAllStates = (D2AllStatesDataTbl*)D2_ALLOC_POOL_AT(nullptr, MonsterTbls::sgtDataTables.nTxtStatesSize * sizeof(D2AllStatesDataTbl), ".\\DATATBLS\\DataTbls.cpp", 0x64b);
+    D2AllStatesDataTbl* pAllStates = (D2AllStatesDataTbl*)D2_ALLOC_POOL_AT(nullptr, MonsterTbls::sgtDataTables.nStates * sizeof(D2AllStatesDataTbl), ".\\DATATBLS\\DataTbls.cpp", 0x64b);
     *ppAllStatesData = pAllStates;
-    memset(pAllStates, 0, MonsterTbls::sgtDataTables.nTxtStatesSize * sizeof(D2AllStatesDataTbl));
+    memset(pAllStates, 0, MonsterTbls::sgtDataTables.nStates * sizeof(D2AllStatesDataTbl));
     D2StatesTxt* pTxtStates = MonsterTbls::sgtDataTables.pTxtStates;
     *pCounter = 0;
-    for (int nStateIdx = 0; nStateIdx < MonsterTbls::sgtDataTables.nTxtStatesSize; nStateIdx++) {
+    for (int nStateIdx = 0; nStateIdx < MonsterTbls::sgtDataTables.nStates; nStateIdx++) {
       if (((uint8_t*)pTxtStates[nStateIdx].overlay)[((int)nFlag >> 3) + 0xe] & Fog::BitBuffer::gadwBitMasks[nFlag & 7]) {
         (*ppAllStatesData)[*pCounter].nStateId = (short int)nStateIdx;
         (*pCounter)++;
@@ -389,13 +389,13 @@ void __fastcall BuildStatesDataList(D2AllStatesDataTbl * * ppAllStatesData, shor
 
 // @sourcefile .\DATATBLS\DataTbls.cpp
 void __fastcall StatesAllocItemTypesStateDataTable(D2AllStatesDataTbl * * ppAllStatesData, short * pCounter, int32_t nOffset) {
-    D2AllStatesDataTbl* pAllocTable = (D2AllStatesDataTbl*)D2_ALLOC_POOL_AT(nullptr, MonsterTbls::sgtDataTables.nTxtStatesSize * sizeof(D2AllStatesDataTbl), ".\\DATATBLS\\DataTbls.cpp", 0x662);
+    D2AllStatesDataTbl* pAllocTable = (D2AllStatesDataTbl*)D2_ALLOC_POOL_AT(nullptr, MonsterTbls::sgtDataTables.nStates * sizeof(D2AllStatesDataTbl), ".\\DATATBLS\\DataTbls.cpp", 0x662);
     *ppAllStatesData = pAllocTable;
-    memset(pAllocTable, 0, MonsterTbls::sgtDataTables.nTxtStatesSize * sizeof(D2AllStatesDataTbl));
+    memset(pAllocTable, 0, MonsterTbls::sgtDataTables.nStates * sizeof(D2AllStatesDataTbl));
     D2StatesTxt* pTxtStates = MonsterTbls::sgtDataTables.pTxtStates;
     *pCounter = 0;
     int nStateIdx = 0;
-    if (MonsterTbls::sgtDataTables.nTxtStatesSize <= 0) {
+    if (MonsterTbls::sgtDataTables.nStates <= 0) {
       return;
     }
 
@@ -408,7 +408,7 @@ void __fastcall StatesAllocItemTypesStateDataTable(D2AllStatesDataTbl * * ppAllS
 
       nStateIdx++;
       pItemTypeField += 0x1e;
-    } while (nStateIdx < MonsterTbls::sgtDataTables.nTxtStatesSize);
+    } while (nStateIdx < MonsterTbls::sgtDataTables.nStates);
 }
 
 static void sGetPlayerClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
@@ -437,7 +437,7 @@ static void sGetMonsterClassIdToName(char * szResult, uint32_t nSize, int32_t nC
       return;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     if (pMonStatsTxt) {
       uint16_t* pwszLocaleName;
       wNameStr = pMonStatsTxt->NameStr;
@@ -1598,8 +1598,8 @@ void __stdcall AllocTxtSkillSkilldesc(D2PoolManagerStrc * pMemory) {
 
     MonsterTbls::sgtDataTables.nPassiveSkillsCount = 0;
     MonsterTbls::sgtDataTables.pTxtSkillDescLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x542);
-    MonsterTbls::sgtDataTables.pTxtSkillDesc = (D2SkillDescTxt*)CompileTxt(pMemory, "skilldesc", pskilldesc, &MonsterTbls::sgtDataTables.nTxtSkillDescSize, 0x120);
-    if (!(MonsterTbls::sgtDataTables.nTxtSkillDescSize < 0x7fff)) {
+    MonsterTbls::sgtDataTables.pTxtSkillDesc = (D2SkillDescTxt*)CompileTxt(pMemory, "skilldesc", pskilldesc, &MonsterTbls::sgtDataTables.nNumSkillDesc, 0x120);
+    if (!(MonsterTbls::sgtDataTables.nNumSkillDesc < 0x7fff)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x544);
       exit(-1);
     }
@@ -1669,7 +1669,7 @@ void __stdcall AllocTxtSkillSkilldesc(D2PoolManagerStrc * pMemory) {
     }
 
     for (int nSkill = 0; nSkill < MonsterTbls::gnTxtSkillsCount; nSkill++) {
-      if (MonsterTbls::gpTxtSkills[nSkill].pettype >= 0 && MonsterTbls::gpTxtSkills[nSkill].pettype < MonsterTbls::sgtDataTables.nTxtPetTypeSize) {
+      if (MonsterTbls::gpTxtSkills[nSkill].pettype >= 0 && MonsterTbls::gpTxtSkills[nSkill].pettype < MonsterTbls::sgtDataTables.nPetTypes) {
         D2PetTypeTxt* pPetTypeTxt = &MonsterTbls::sgtDataTables.pTxtPetType[MonsterTbls::gpTxtSkills[nSkill].pettype];
         if (pPetTypeTxt->nSkillIndexCounter < 15) {
           pPetTypeTxt->nSkillId[pPetTypeTxt->nSkillIndexCounter] = (short int)nSkill;
@@ -1746,7 +1746,7 @@ void __stdcall FreeSkillsTxtTables() {
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTables.pTxtSkillDescLink);
-    MonsterTbls::sgtDataTables.nTxtSkillDescSize = 0;
+    MonsterTbls::sgtDataTables.nNumSkillDesc = 0;
 }
 
 // Loads and parses difficultylevels.txt into sgtDataTables.pTxtDifficultyLevels. Builds the D2BinFieldInputStrc field-binding schema (ResistPenalty, DeathExpPenalty, Uber/UltraCodeOdds, Life/ManaStealDivisor, Monster*Divisor, *DamageBonus/Percent, StaticFieldMin, Gamble* odds, etc., each mapped to its struct offset) and calls CompileTxt (record stride 0x58) to allocate the parsed rows from the pMemory pool. Asserts exactly 3 rows (Normal/Nightmare/Hell), halting with Fog error 0x61f otherwise. Called once during data-table init.
@@ -1861,13 +1861,13 @@ void __fastcall AllocTxtStates(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     MonsterTbls::sgtDataTables.pTxtStatesLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x6c7);
-    MonsterTbls::sgtDataTables.pTxtStates = (D2StatesTxt*)CompileTxt(pMemory, "states", states, &MonsterTbls::sgtDataTables.nTxtStatesSize, 0x3c);
-    if (MonsterTbls::sgtDataTables.nTxtStatesSize >= 0x100) {
+    MonsterTbls::sgtDataTables.pTxtStates = (D2StatesTxt*)CompileTxt(pMemory, "states", states, &MonsterTbls::sgtDataTables.nStates, 0x3c);
+    if (MonsterTbls::sgtDataTables.nStates >= 0x100) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c9);
       exit(-1);
     }
 
-    size_t nMaskBytes = ((MonsterTbls::sgtDataTables.nTxtStatesSize + 0x1f) / 32) * 4;
+    size_t nMaskBytes = ((MonsterTbls::sgtDataTables.nStates + 0x1f) / 32) * 4;
     size_t nAllocSize = nMaskBytes * 40;
     MonsterTbls::sgtDataTables.pStatesDataTbls = (D2StatesDataTbls*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\DataTbls.cpp", 0x6ce);
     memset(MonsterTbls::sgtDataTables.pStatesDataTbls, 0, nAllocSize);
@@ -1950,18 +1950,18 @@ void __fastcall AllocTxtPettype(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     MonsterTbls::sgtDataTables.pTxtPetTypeLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x729);
-    MonsterTbls::sgtDataTables.pTxtPetType = (D2PetTypeTxt*)CompileTxt(pMemory, "pettype", aFieldDefs, &MonsterTbls::sgtDataTables.nTxtPetTypeSize, 0xe0);
-    if (MonsterTbls::sgtDataTables.nTxtPetTypeSize >= 0x100) {
+    MonsterTbls::sgtDataTables.pTxtPetType = (D2PetTypeTxt*)CompileTxt(pMemory, "pettype", aFieldDefs, &MonsterTbls::sgtDataTables.nPetTypes, 0xe0);
+    if (MonsterTbls::sgtDataTables.nPetTypes >= 0x100) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72b);
       exit(-1);
     }
 
-    /* Why it adjust size ? */ MonsterTbls::sgtDataTables.nTxtPetTypeSize = MonsterTbls::sgtDataTables.nTxtPetTypeSize <= 0 ? 0 : MonsterTbls::sgtDataTables.nTxtPetTypeSize;
-    if (MonsterTbls::sgtDataTables.nTxtPetTypeSize < 0x100) {
+    /* Why it adjust size ? */ MonsterTbls::sgtDataTables.nPetTypes = MonsterTbls::sgtDataTables.nPetTypes <= 0 ? 0 : MonsterTbls::sgtDataTables.nPetTypes;
+    if (MonsterTbls::sgtDataTables.nPetTypes < 0x100) {
       return;
     }
 
-    MonsterTbls::sgtDataTables.nTxtPetTypeSize = 0x100;
+    MonsterTbls::sgtDataTables.nPetTypes = 0x100;
 }
 
 // @sourcefile .\DATATBLS\DataTbls.cpp

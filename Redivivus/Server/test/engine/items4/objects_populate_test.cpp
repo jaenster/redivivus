@@ -78,7 +78,7 @@ TEST_CASE("items4: PopulateFromObjGroup runs the entry its seed roll lands on, o
     ROOM * pRoom = tField.Room();
     REQUIRE(pRoom != nullptr);
     // 0x005528e0: roll % 100 against the running sum of PROB0..7; the first entry whose sum passes the
-    // roll runs its objects.txt PopulateFn with DENSITY; an ID of 0 ends the group.
+    // roll runs its objects.txt bPopulateFunction with DENSITY; an ID of 0 ends the group.
     int nRan = 0;
     for (int nGroup = 0; nGroup < 64; nGroup++) {
         const D2ObjGroupTxt * pGroup = D2Common::DATATBLS::ObjectTbls::GetObjGroupTxtRecord(nGroup);

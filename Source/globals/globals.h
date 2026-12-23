@@ -660,8 +660,8 @@ struct D2ClientSpriteLoadStatusStrc {
 #ifndef D2_DEFINED_D2CmdBindingStrc
 #define D2_DEFINED_D2CmdBindingStrc
 struct D2CmdBindingStrc {
-    /* 0x00 */ void (__stdcall *pfnHandler)(); // primary key-command handler; the dispatcher reads it at base + 12*cmd
-    /* 0x04 */ void (__stdcall *pfnAltHandler)(); // alternate handler, assigned into the gpfnMouse*AltHandler globals
+    /* 0x00 */ void (__stdcall *FKeyDown)(); // primary key-command handler; the dispatcher reads it at base + 12*cmd
+    /* 0x04 */ void (__stdcall *FKeyLift)(); // alternate handler, assigned into the gpfnMouse*AltHandler globals
     /* 0x08 */ int32_t nHasParam; // non-zero if the command requires a parameter; checked before dispatch
 };
 #endif // D2_DEFINED_D2CmdBindingStrc

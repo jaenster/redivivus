@@ -239,7 +239,7 @@ TEST_CASE("skills4: Unsummon picks an owned pet whose pet type allows it") {
     // PetType.txt rows with and without the unsummon bit (flag byte 0, bit 3).
     int nYes = -1;
     int nNo = -1;
-    for (int n = 1; n < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize; n++) {
+    for (int n = 1; n < D2Common::ITEMS::Items::sgptDataTable->nPetTypes; n++) {
         D2PetTypeTxt * p = Pets::GetPetTypeTxtById(n);
         if (!p || n == 7) {
             continue;

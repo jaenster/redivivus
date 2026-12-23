@@ -63,7 +63,7 @@ TEST_CASE("d2common: c6 tables monster unloaders free fresh copies of their tabl
     CHECK(t.nTxtSuperUniquesSize == 66);
     CHECK(t.nTxtSuperUniquesSize == live.nTxtSuperUniquesSize);
     for (int i = 0; i < 66; ++i) {
-        CHECK(t.aTxtSuperUniquesHardcoded[i] == live.aTxtSuperUniquesHardcoded[i]);
+        CHECK(t.pwSuperUniqueLookup[i] == live.pwSuperUniqueLookup[i]);
     }
     MT::UnloadSuperUniquesTxt();
     CHECK(t.pTxtSuperUniques == nullptr);
@@ -110,13 +110,13 @@ TEST_CASE("d2common: c6 tables monster unloaders free fresh copies of their tabl
     CHECK(t.nTxtMonLvlSize == 3);
 
     MT::AllocTxtMonEquip(nullptr);
-    CHECK(t.nTxtMonEquipSize == live.nTxtMonEquipSize);
+    CHECK(t.nMonEquip == live.nMonEquip);
     MT::UnloadMonEquipTxt();
-    CHECK(t.nTxtMonEquipSize == 0);
+    CHECK(t.nMonEquip == 0);
     t.pTxtMonEquip = nullptr;
-    t.nTxtMonEquipSize = 3;
+    t.nMonEquip = 3;
     MT::UnloadMonEquipTxt();
-    CHECK(t.nTxtMonEquipSize == 3);
+    CHECK(t.nMonEquip == 3);
 
     MT::AllocTxtNpc(nullptr);
     CHECK(t.nTxtNpcSize == live.nTxtNpcSize);
@@ -126,7 +126,7 @@ TEST_CASE("d2common: c6 tables monster unloaders free fresh copies of their tabl
     int nMonStats = 0;
     t.pTxtMonStats = (D2MonStatsTxt *)CompileBin("monstats", &nMonStats);
     t.pTxtMonStatsLink = Fog::Src::Excel::CreateTxtLinkStrc((char *)__FILE__, __LINE__);
-    CHECK(nMonStats == live.nTxtMonStatsSize);
+    CHECK(nMonStats == live.nMonsterStats);
     MT::UnloadMonStatsTxt();
     CHECK(t.pTxtMonStats == nullptr);
     MT::UnloadMonStatsTxt();

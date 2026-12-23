@@ -30,7 +30,7 @@ struct Tally {
 };
 
 void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int nClass = nFirst; nClass <= nLast && nClass < nRows; nClass++) {
         if (Skips(nClass)) {
             continue;

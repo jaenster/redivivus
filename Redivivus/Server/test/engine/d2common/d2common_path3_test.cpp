@@ -379,7 +379,7 @@ TEST_CASE("d2common: a monster's path to a free point ends there and its walk ke
         REQUIRE(nPoints > 0);
         CHECK((int)nPoints == p->dwPathPoints);
         CHECK(nPoints <= 77);
-        CHECK((p->nFlags & 0x20) != 0);  // path active
+        CHECK((p->dwFlags & 0x20) != 0);  // path active
         CHECK(Dyn::GetFlags0x20(p) != 0);
         // No waypoint lands on a cell blocked for the walker.
         for (uint32_t i = 0; i < nPoints; ++i) {
@@ -446,7 +446,7 @@ TEST_CASE("d2common: walking into the next room moves the unit into that room's 
         Dyn::SetVelocities(p, kSpeed, (char *)__FILE__, __LINE__);
         REQUIRE(Dyn::CalcPath(p, m.pUnit, 1) > 0);
         // CheckPathPointsInRoom flags a path that leaves its room (bit 0).
-        CHECK((p->nFlags & 1) != 0);
+        CHECK((p->dwFlags & 1) != 0);
         int nBad = 0;
         int nBlocked = 0;
         int nOutside = 0;
@@ -461,7 +461,7 @@ TEST_CASE("d2common: walking into the next room moves the unit into that room's 
         // The room it last came from (its start room, or a corner room it cut through).
         CHECK(Dyn::GetNextRoom(p) != nullptr);
         CHECK(Dyn::GetNextRoom(p) != pTargetRoom);
-        CHECK((p->nFlags & 2) != 0);           // room changed
+        CHECK((p->dwFlags & 2) != 0);           // room changed
         CHECK(InUnitList(pTargetRoom, m.pUnit));
         CHECK_FALSE(InUnitList(pRoom, m.pUnit));
     }
@@ -623,7 +623,7 @@ TEST_CASE("d2common: a path towards another monster stops short of it and recalc
         // RecalculatePath on a toward path retargets the saved coordinate and finds a path again
         // unless it already stands there.
         const uint32_t nRecalc = Path::RecalculatePath(m.pUnit, 1);
-        CHECK(p->ePathType != 2);  // 0xd with a target unit, or the 0xf fallback
+        CHECK(p->eType != 2);  // 0xd with a target unit, or the 0xf fallback
         CHECK(nRecalc == (uint32_t)p->dwPathPoints);
     }
     CHECK(tBefore.Same());

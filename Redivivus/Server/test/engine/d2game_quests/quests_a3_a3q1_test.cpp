@@ -419,7 +419,7 @@ TEST_CASE("quests: A3Q1 sequence filter and InitData") {
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[5] == A3Q1::ItemDroppedCallback);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[9] == A3Q1::PlayerDroppedWithQuestItemCallback);
     CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xe] == A3Q1::PlayerJoinedGameCallback);
-    CHECK(pQuest->fpStatusFilter == A3Q1::StatusFilter);
+    CHECK(pQuest->pStatusFilter == A3Q1::StatusFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q1 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q1->bCanComplete == 1);
     CHECK(pQuest->pQuestSpecificData.pA3Q1->nPlayersInArea == 0);
@@ -435,7 +435,7 @@ TEST_CASE("quests: A3Q1 the tome object drops the tome once and opens the hand-i
     D2QuestDataA3Q1Strc * pBlock = pQuest->pQuestSpecificData.pA3Q1;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    // objects.txt row 193 LamTome: OperateFn 28, InitFn 23.
+    // objects.txt row 193 LamTome: bOperateFunction 28, bInitFunction 23.
     ScopedObject tTome(tPlayer, 193);
     REQUIRE(tTome.Get() != nullptr);
     pQuest->bIsNotIntroduction = 1;

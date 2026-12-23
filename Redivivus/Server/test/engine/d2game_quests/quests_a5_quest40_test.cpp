@@ -29,8 +29,8 @@ bool Spoken(TestPlayer & t, int nNpc) {
 TEST_CASE("quests: Quest40 the hardcoded superunique index and the filters") {
     ENGINE_TEST_REQUIRE_DATA();
     // Rows 0..0x41 come from the table; past it -1.
-    CHECK(Q40::SuperUniquesHardcodedGetSuperUniqueIndex(0) == (uint32_t)D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0]);
-    CHECK(Q40::SuperUniquesHardcodedGetSuperUniqueIndex(0x41) == (uint32_t)D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x41]);
+    CHECK(Q40::SuperUniquesHardcodedGetSuperUniqueIndex(0) == (uint32_t)D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0]);
+    CHECK(Q40::SuperUniquesHardcodedGetSuperUniqueIndex(0x41) == (uint32_t)D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x41]);
     CHECK(Q40::SuperUniquesHardcodedGetSuperUniqueIndex(0x42) == 0xffffffffu);
 
     TestPlayer t(1, "qa5q40Filter");

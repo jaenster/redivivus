@@ -336,287 +336,287 @@ static int gaKeyBindingsDefault[285] = {
 D2CmdBindingStrc gaCmdBindings[57] = {
     {
         /* .pfnHandler = */ &D2Client::CmdToggleCharScreen,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleInventory,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdTogglePartyScreen,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleMsgLog,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleQuestLog,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleChatBox,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::UI::ui::ToggleHelpScreen,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleAutomap,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdAutomapCenterOnPlayer2,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdAutomapCycleFade,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdAutomapToggleParty,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdAutomapTogglePartyNames,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleSkillTree,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleSkillSelect,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF1,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF2,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF3,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF4,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF5,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF6,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF7,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF8,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::ui::ToggleBeltRows,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot1Thunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot2Thunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot3Thunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot4Thunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortWalkThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::GAME::Msg::SendPacket0x3f0x1a,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortWalkToEntityThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortRunThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortRunToEntityThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortLeftSkillOnLocThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortLeftSkillOnEntityThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::ToggleRunMode,
-        /* .pfnAltHandler = */ &D2Client::CmdStopRun,
+        /* .FKeyLift = */ &D2Client::CmdStopRun,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::ToggleAlwaysRun,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::SetClickModifier,
-        /* .pfnAltHandler = */ &D2Client::CmdClearClickModifier,
+        /* .FKeyLift = */ &D2Client::CmdClearClickModifier,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdSetHoldAlt,
-        /* .pfnAltHandler = */ &D2Client::CmdReleaseHoldAltAndClearSelection,
+        /* .FKeyLift = */ &D2Client::CmdReleaseHoldAltAndClearSelection,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::GAME::Game::CheckAutomapCenterOnLoadThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::CyclePrevSkill,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::CycleNextSkill,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Text::ClearChatMessagesThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ nullptr,
-        /* .pfnAltHandler = */ &D2Win::Src::D2WinMain::TakeScreenshot,
+        /* .FKeyLift = */ &D2Win::Src::D2WinMain::TakeScreenshot,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Hireables::ToggleHirelingIconsVisibility,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::SwapWeaponSet,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::CmdAutomapToggleLeft,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF9,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF10,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF11,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF12,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF13,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF14,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF15,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF16,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::ToggleMercInventory,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortLeftSkillOnLocExThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::ShowEscMenu,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     }
 }; D2_GLOBAL_GUARD(gaCmdBindings, "gaCmdBindings");
@@ -926,7 +926,7 @@ static inline BOOL sCheckMouseButtonBinding(int32_t nCmdIndex, uint16_t nMouseBu
     switch (nMouseButton) {
       case 0x103:
       case 0x104:
-        if (gaCmdBindings[nCmdIndex].pfnAltHandler) {
+        if (gaCmdBindings[nCmdIndex].FKeyLift) {
           if (pErrorCode) {
             *pErrorCode = 0xf8a;
           }
@@ -940,10 +940,10 @@ static inline BOOL sCheckMouseButtonBinding(int32_t nCmdIndex, uint16_t nMouseBu
 }
 
 int32_t SortCompareInts(D2KeyBindStrc * pA, D2KeyBindStrc * pB) {
-    if (pA->nCmdIndex < pB->nCmdIndex) {
+    if (pA->eCmd < pB->eCmd) {
       return -1;
     }
-    if (pA->nCmdIndex > pB->nCmdIndex) {
+    if (pA->eCmd > pB->eCmd) {
       return 1;
     }
     if (pA->nSlot) {
@@ -965,42 +965,42 @@ void __stdcall RebuildDerivedBindings() {
     sgpfnMouse5DownFn = 0;
     sgpfnMouse5LiftFn = 0;
     for (int i = 0; i < (int)(sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0])); i++) {
-      if (g_KeyBindingsTable[i].wKeyCode > 0xdf && g_KeyBindingsTable[i].nCmdIndex < 0x39) {
+      if (g_KeyBindingsTable[i].wKeyCode > 0xdf && g_KeyBindingsTable[i].eCmd < 0x39) {
         switch (g_KeyBindingsTable[i].wKeyCode) {
           case 0x100:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              sgpfnMouse3DownFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
-              sgpfnMouse3LiftFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].eCmd, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
+              sgpfnMouse3DownFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyDown;
+              sgpfnMouse3LiftFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyLift;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x101:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              sgpfnMouse4DownFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
-              sgpfnMouse4LiftFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].eCmd, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
+              sgpfnMouse4DownFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyDown;
+              sgpfnMouse4LiftFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyLift;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x102:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              sgpfnMouse5DownFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
-              sgpfnMouse5LiftFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].eCmd, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
+              sgpfnMouse5DownFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyDown;
+              sgpfnMouse5LiftFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyLift;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x103:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              sgpfnMouseWheelUpFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].eCmd, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
+              sgpfnMouseWheelUpFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyDown;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x104:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              sgpfnMouseWheelDownFn = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].eCmd, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
+              sgpfnMouseWheelDownFn = gaCmdBindings[g_KeyBindingsTable[i].eCmd].FKeyDown;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
@@ -1150,7 +1150,7 @@ void __fastcall ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
 uint16_t __fastcall GetKeyForCommand(int32_t nCmdIndex, int32_t nSlot) {
     int nIndex = 0;
     PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
-    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
+    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
       if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
@@ -1384,7 +1384,7 @@ BOOL __fastcall SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCod
       if (!sCheckMouseButtonBinding(nCmdIndex, wKeyCode, pErrorCode)) {
         return 0;
       }
-      bError = wKeyCode == 0x2c && gaCmdBindings[nCmdIndex].pfnHandler;
+      bError = wKeyCode == 0x2c && gaCmdBindings[nCmdIndex].FKeyDown;
     }
     if (bError) {
       if (pErrorCode) {
@@ -1402,7 +1402,7 @@ BOOL __fastcall SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCod
       }
     }
     for (int i = 0; i < (int)_countof(g_KeyBindingsTable); i++) {
-      if (g_KeyBindingsTable[i].nCmdIndex == nCmdIndex && g_KeyBindingsTable[i].nSlot == nSlot) {
+      if (g_KeyBindingsTable[i].eCmd == nCmdIndex && g_KeyBindingsTable[i].nSlot == nSlot) {
         g_KeyBindingsTable[i].wKeyCode = wKeyCode;
         return 1;
       }
@@ -1441,7 +1441,7 @@ void __stdcall RevertKeyBindings() {
 void __fastcall UnbindCommand(int32_t nCmdIndex, int32_t nSlot) {
     PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
     do {
-      if (nCmdIndex == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex && nSlot == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot) {
+      if (nCmdIndex == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd && nSlot == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot) {
         ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->wKeyCode = 0xffff;
       }
 
@@ -1454,7 +1454,7 @@ uint32_t __fastcall IsCommandBound(int32_t nCmdIndex, int32_t nSlot) {
     uint16_t wKeyCode;
     int nIndex = 0;
     PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
-    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex != nCmdIndex || *pBinding != nSlot) {
+    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || *pBinding != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + sizeof(D2KeyBindStrc));
       nIndex++;
       if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + offsetof(D2KeyBindStrc, nSlot))) {
@@ -1472,7 +1472,7 @@ uint16_t * __fastcall GetKeyNameForCommand(int32_t nCmdIndex, int32_t nSlot) {
     uint16_t* pName;
     int nIndex = 0;
     PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
-    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
+    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
       if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
@@ -1804,7 +1804,7 @@ uint16_t * __fastcall GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot) {
     nIndex = 0;
     PD2KeyBindSlot pBinding;
     pBinding = &g_KeyBindingsTable[0].nSlot;
-    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
+    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
       if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
@@ -1927,7 +1927,7 @@ void __stdcall WindowsKeyPressedEvent(D2UIMouseMsgStrc * pMsg) {
     int nIndex = 0;
     const D2KeyBindStrc* pBinding = g_KeyBindingsTable;
     const D2KeyBindStrc* pEnd = g_KeyBindingsTable + sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0]);
-    while ((uint32_t)pBinding->wKeyCode != pMsg->nWParam || (nCmdIndex = pBinding->nCmdIndex , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].pfnHandler) {
+    while ((uint32_t)pBinding->wKeyCode != pMsg->nWParam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].FKeyDown) {
       ++pBinding;
       ++nIndex;
       if (reinterpret_cast<intptr_t>(pBinding) >= reinterpret_cast<intptr_t>(pEnd)) {
@@ -1935,17 +1935,17 @@ void __stdcall WindowsKeyPressedEvent(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    /* int nVirtKey for GetKeyState */ if (!((g_KeyBindingsTable[nIndex].wKeyCode != 0x73 || (sKeyState = GetKeyState(0x12) , !(sKeyState & 0x8000))) && (gbKeyBindingsEnabled != 2 || gaCmdBindings[g_KeyBindingsTable[nIndex].nCmdIndex].nHasParam))) {
+    /* int nVirtKey for GetKeyState */ if (!((g_KeyBindingsTable[nIndex].wKeyCode != 0x73 || (sKeyState = GetKeyState(0x12) , !(sKeyState & 0x8000))) && (gbKeyBindingsEnabled != 2 || gaCmdBindings[g_KeyBindingsTable[nIndex].eCmd].nHasParam))) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nIndex].nCmdIndex].pfnHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nIndex].eCmd].FKeyDown);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f6);
       exit(-1);
     }
 
-    gaCmdBindings[g_KeyBindingsTable[nIndex].nCmdIndex].pfnHandler();
+    gaCmdBindings[g_KeyBindingsTable[nIndex].eCmd].FKeyDown();
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -1958,7 +1958,7 @@ void __stdcall InputDispatchKeyCommand(D2UIMouseMsgStrc * pMsg) {
     int nBindingIndex = 0;
     const D2KeyBindStrc* pBinding = g_KeyBindingsTable;
     const D2KeyBindStrc* pEnd = g_KeyBindingsTable + sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0]);
-    while ((uint32_t)pBinding->wKeyCode != pMsg->nWParam || (nCmdIndex = pBinding->nCmdIndex , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].pfnAltHandler) {
+    while ((uint32_t)pBinding->wKeyCode != pMsg->nWParam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].FKeyLift) {
       ++pBinding;
       ++nBindingIndex;
       if (reinterpret_cast<intptr_t>(pBinding) >= reinterpret_cast<intptr_t>(pEnd)) {
@@ -1966,17 +1966,17 @@ void __stdcall InputDispatchKeyCommand(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    if (!(gbKeyBindingsEnabled != 2 || gaCmdBindings[g_KeyBindingsTable[nBindingIndex].nCmdIndex].nHasParam)) {
+    if (!(gbKeyBindingsEnabled != 2 || gaCmdBindings[g_KeyBindingsTable[nBindingIndex].eCmd].nHasParam)) {
       return;
     }
 
-    BOOL bIsBadCode = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nBindingIndex].nCmdIndex].pfnAltHandler);
+    BOOL bIsBadCode = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nBindingIndex].eCmd].FKeyLift);
     if (bIsBadCode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81c);
       exit(-1);
     }
 
-    gaCmdBindings[g_KeyBindingsTable[nBindingIndex].nCmdIndex].pfnAltHandler();
+    gaCmdBindings[g_KeyBindingsTable[nBindingIndex].eCmd].FKeyLift();
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -2050,10 +2050,10 @@ void __stdcall LoadUserKeyBindings() {
           bFound = 0;
           nInnerIndex = 0;
           do {
-            if (bFound || wFileMagic.aBindings[nInnerIndex].nCmdIndex == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 1].nCmdIndex == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 2].nCmdIndex == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 3].nCmdIndex == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 4].nCmdIndex == nCmdIndex) {
+            if (bFound || wFileMagic.aBindings[nInnerIndex].eCmd == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 1].eCmd == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 2].eCmd == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 3].eCmd == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 4].eCmd == nCmdIndex) {
               goto next_command;
             }
-            if (wFileMagic.aBindings[nInnerIndex + 5].nCmdIndex == nCmdIndex) {
+            if (wFileMagic.aBindings[nInnerIndex + 5].eCmd == nCmdIndex) {
               bFound = 1;
             }
 
