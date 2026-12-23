@@ -1563,10 +1563,10 @@ UNIT * __stdcall FindMatchingScrollBook(D2InventoryStrc * pInventory, UNIT * pSc
 }
 
 // 1.14d mac: 00168c91
-static BOOL sPlaceItemInBeltSlot(int * pnBeltType, D2InventoryStrc * pInventory, uint32_t nBeltSlot) {
-    if (pnBeltType && pInventory && pInventory->dwDebugMagicTag == 4 && nBeltSlot <= 0xf) {
+static BOOL sPlaceItemInBeltSlot(D2InventoryStrc * pInventory, UNIT * pUnit, uint32_t nBeltSlot) {
+    if (pInventory && pUnit && pUnit->eType == UNIT_ITEM && nBeltSlot <= 0xf) {
       BOOL nGridResult;
-      nGridResult = sPlaceItemInGrid((D2InventoryStrc*)pnBeltType, (UNIT*)pInventory, nBeltSlot, 0, 1, 0);
+      nGridResult = sPlaceItemInGrid(pInventory, pUnit, nBeltSlot, 0, 1, 0);
       return nGridResult;
     }
 
@@ -1590,7 +1590,7 @@ BOOL __stdcall CanPlaceItemInBelt(D2InventoryStrc * pInventory, UNIT * pUnit, ui
     ITEMS::Items::GetItemsTxtWidthAndHeight(pUnit, (char*)&pUnitSlot, &byItemHeight, ".\\INVENTORY\\Inventory.cpp", 0xaab);
     if ((uint8_t)pUnitSlot == '\x01' && byItemHeight == '\x01') {
       BOOL bPlaceResult;
-      bPlaceResult = sPlaceItemInBeltSlot(&pInventory->dwDebugMagicTag, (D2InventoryStrc*)pUnit, nBeltSlot);
+      bPlaceResult = sPlaceItemInBeltSlot(pInventory, pUnit, nBeltSlot);
       return bPlaceResult;
     }
 
