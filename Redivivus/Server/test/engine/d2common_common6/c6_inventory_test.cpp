@@ -33,7 +33,7 @@ UNIT * NewPlayer(uint32_t nGuid) {
 }
 
 D2ItemInventoryNodeStrc * Node(UNIT * pItem) {
-    return &pItem->pUnitData.pUnitDataItem->sInvNode;
+    return &pItem->uTypeData.pUnitDataItem->sInvNode;
 }
 
 void SetX(UNIT * pItem, int nX) {

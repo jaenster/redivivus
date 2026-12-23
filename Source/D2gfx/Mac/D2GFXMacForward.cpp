@@ -15,7 +15,7 @@ struct Point;
 
 // 1.14d mac: 002b5122
 void DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, uint32_t nColor, uint32_t nAlpha) {
-    RENDERER_CurrentRenderedFunctions->pfnDrawLine(nXStart, nYStart, nXEnd, nYEnd, nColor, nAlpha);
+    gpfnGraphics->pfnDrawLine(nXStart, nYStart, nXEnd, nYEnd, nColor, nAlpha);
 }
 
 // 1.14d mac: 002b5c1c
@@ -24,7 +24,7 @@ void DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, uint32_t nColor, u
 // starts with the init option, g_nRendererInitOption).
 int MacIsFullscreen(void) {
     int bResult = 0;
-    if (RENDERER_CurrentRenderedFunctions != 0) {
+    if (gpfnGraphics != 0) {
         bResult = (&g_nRendererInitOption)[3] == 0;
     }
     return bResult;
@@ -38,24 +38,24 @@ int MacGfxUnknown1(void) {
 // 1.14d mac: 002b5da4
 // This and the next two forward their one argument to the renderer slot.
 int RendererClampMouseEvent(EventRecord* pEvent) {
-    if (RENDERER_CurrentRenderedFunctions != 0) {
-        return RENDERER_CurrentRenderedFunctions->pfnSlot2C(pEvent);
+    if (gpfnGraphics != 0) {
+        return gpfnGraphics->pfnSlot2C(pEvent);
     }
     return 0;
 }
 
 // 1.14d mac: 002b5dc3
 int RendererGlobalToLocal(Point* pPoint) {
-    if (RENDERER_CurrentRenderedFunctions != 0) {
-        return RENDERER_CurrentRenderedFunctions->pfnSlot30(pPoint);
+    if (gpfnGraphics != 0) {
+        return gpfnGraphics->pfnSlot30(pPoint);
     }
     return 0;
 }
 
 // 1.14d mac: 002b5de2
 int RendererLocalToGlobal(Point* pPoint) {
-    if (RENDERER_CurrentRenderedFunctions != 0) {
-        return RENDERER_CurrentRenderedFunctions->pfnSlot34(pPoint);
+    if (gpfnGraphics != 0) {
+        return gpfnGraphics->pfnSlot34(pPoint);
     }
     return 0;
 }

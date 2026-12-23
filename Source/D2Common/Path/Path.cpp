@@ -1413,8 +1413,8 @@ void __stdcall SetUnitCollisionPattern(UNIT * pUnit, int32_t nCollisionPattern) 
 
 // 1.14d mac: 001811e4
 void __stdcall SetOrClearFlag0x2000(UNIT * pUnit, int32_t bSet) {
-    D2DynamicPathStrc* pServerPath = pUnit->pPath.pDynamicPath;
-    if (!pServerPath) {
+    D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a2);
       exit(-1);
     }
@@ -1424,7 +1424,7 @@ void __stdcall SetOrClearFlag0x2000(UNIT * pUnit, int32_t bSet) {
       pUnit->eUnitFlagsEx &= -8193;
     }
 
-    pServerPath->nSavedPathPoints = 0;
+    pPath->nSavedPathPoints = 0;
 }
 
 // 1.14d mac: 0018124b
@@ -1435,18 +1435,18 @@ void __stdcall PeriodicPathRecalc(UNIT * pUnit) {
       return;
     }
 
-    D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (!pDynamicPath) {
+    D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9b5);
       exit(-1);
     }
 
-    pDynamicPath->nSavedPathPoints++;
-    if (pDynamicPath->nSavedPathPoints <= 1) {
+    pPath->nSavedPathPoints++;
+    if (pPath->nSavedPathPoints <= 1) {
       return;
     }
 
-    pDynamicPath->nSavedPathPoints = 0;
+    pPath->nSavedPathPoints = 0;
     _bHasReachedTarget = Path::HasReachedTarget(pUnit);
     if (_bHasReachedTarget) {
       return;

@@ -342,7 +342,7 @@ static char gLogFileNameArray_0__2_[20][16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 static _SYSTEMTIME gLogRealmStartupLocalTime = {}; D2_STATIC_GUARD(gLogRealmStartupLocalTime, "gLogRealmStartupLocalTime");
 static int gLogFileSlotMutex[20] = {}; D2_STATIC_GUARD(gLogFileSlotMutex, "gLogFileSlotMutex");
 static HANDLE gLogWriterThreadHandle = 0; D2_STATIC_GUARD(gLogWriterThreadHandle, "gLogWriterThreadHandle");
-static uint32_t gLogManagerInitialized = 0; D2_STATIC_GUARD(gLogManagerInitialized, "gLogManagerInitialized");
+static uint32_t s_Initialized = 0; D2_STATIC_GUARD(s_Initialized, "s_Initialized");
 static uint32_t gLogFileLastAccessTimeArray[20] = {}; D2_STATIC_GUARD(gLogFileLastAccessTimeArray, "gLogFileLastAccessTimeArray");
 static char gLogFilePathArray[20][260] = {}; D2_STATIC_GUARD(gLogFilePathArray, "gLogFilePathArray");
 static FILE * globalOpenFileHandleArray[20] = {}; D2_STATIC_GUARD(globalOpenFileHandleArray, "globalOpenFileHandleArray");
@@ -1181,7 +1181,7 @@ int32_t __thiscall NormalizeListNodePointer(int32_t pThis, int32_t pNodePtr) {
 void __stdcall ExitOrCrashCleanup() {
     DWORD dwTickCountC;
     intptr_t nQueueCount; // the queue head link word (a TSLink pointer or tag), tested for non-zero
-    if (!gLogManagerInitialized) {
+    if (!s_Initialized) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x1c8);
       exit(-1);
     }
@@ -1370,7 +1370,7 @@ void __stdcall StopLogWriterThread() {
     gLogMessageQueueTotalBytes = 0;
     gLogWriterThreadHandle = (HANDLE)0x0;
     gLogWriterThreadId = 0;
-    gLogManagerInitialized = 0;
+    s_Initialized = 0;
     gLogWriterThreadStopFlag = 0;
     LeaveCriticalSection(&gLogMessageQueueCS);
 }
@@ -1378,7 +1378,7 @@ void __stdcall StopLogWriterThread() {
 void EnqueueLogMessage(char * szText1, char * szText2, void * pData, uint32_t nDataLen, void * pCategory, BOOL bSkipData, int32_t nVerbose) {
     BOOL bIsBadPtr;
     StormLinkStrc** pPrevLink;
-    if (!(!gLogWriterThreadStopFlag && gLogManagerInitialized)) {
+    if (!(!gLogWriterThreadStopFlag && s_Initialized)) {
       return;
     }
     if (!bSkipData) {
@@ -1499,7 +1499,7 @@ DWORD __stdcall LogWriterThreadProc(void * lpThreadParam) {
 }
 
 void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int32_t bAppendNewline, char * szFormat, va_list vaArgs) {
-    if (gLogWriterThreadStopFlag || !gLogManagerInitialized) {
+    if (gLogWriterThreadStopFlag || !s_Initialized) {
       return;
     }
 
@@ -1555,7 +1555,7 @@ void __stdcall StartLogWriterThread() {
 #else
     gLogWriterThreadHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)LogWriterThreadProc, (LPVOID)0x0, 0, &gLogWriterThreadId);
 #endif
-    /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ gLogManagerInitialized = 1;
+    /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ s_Initialized = 1;
     GetLocalTime(&gLogRealmStartupLocalTime);
     for (int i = 0; i < (int)(sizeof(gLogFileSlotMutex) / sizeof(gLogFileSlotMutex[0])); i++) {
       gLogFileSlotMutex[i] = 1;
@@ -1608,22 +1608,22 @@ void LogWithCategory(char * szText1, char * format, ...) {
     EnqueueFormattedLogMessage(szText1, 1, 0, format, __va);
 }
 
-void LogSimple(char * szText, ...) {
+void LogSimple(char * format, ...) {
     va_list __va;
-    va_start(__va, szText);
-    if (!szText) {
+    va_start(__va, format);
+    if (!format) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x162);
       exit(-1);
     }
 
-    EnqueueFormattedLogMessage("", 0, 0, szText, __va);
+    EnqueueFormattedLogMessage("", 0, 0, format, __va);
 }
 
 // 1.14d mac: 002f0238
-void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
+void LogWithCategoryVarArgs(char * szText1, char * format, ...) {
     va_list __va;
-    va_start(__va, szText2);
-    if (!szText2) {
+    va_start(__va, format);
+    if (!format) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x173);
       exit(-1);
     }
@@ -1631,7 +1631,7 @@ void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
       szText1 = "";
     }
 
-    EnqueueFormattedLogMessage(szText1, 0, 0, szText2, __va);
+    EnqueueFormattedLogMessage(szText1, 0, 0, format, __va);
 }
 
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).

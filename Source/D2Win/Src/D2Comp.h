@@ -107,8 +107,8 @@ uint8_t __stdcall GetNumDirections(struct D2CharSelCompStrc * pUnit);
 void __stdcall LoadGuildEmblemIcon(struct D2CharSelCompStrc * pCompUnit, uint8_t byEmblemIcon, uint8_t byPrimaryColor, uint8_t bySecondaryColor);
 void __stdcall LoadAllItemPalettes();
 void __stdcall InitEmblemColorTables();
-int __fastcall DrawUnitNameAndTitle(struct D2CharSelCompStrc * pCompUnit);
-BOOL __fastcall DrawOOGChannelPlayers(struct D2CharSelCompStrc * pA3Q6Data);
+int __fastcall DrawUnitNameAndTitle(struct D2CharSelCompStrc * pCompositeUnit);
+BOOL __fastcall DrawOOGChannelPlayers(struct D2CharSelCompStrc * pCompositeUnit);
 void __stdcall AllocTxtEverythingItems();
 #endif // D2_MODULE_D2Win
 // 16 internal functions (defined in .cpp)

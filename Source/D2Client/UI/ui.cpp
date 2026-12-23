@@ -2827,7 +2827,7 @@ DC6 * pUi_Panel_buysellbtn = 0; D2_GLOBAL_GUARD(pUi_Panel_buysellbtn, "pUi_Panel
 namespace D2Client::UI::ui {
 DC6 * gpDC6CursorIcon = 0; D2_GLOBAL_GUARD(gpDC6CursorIcon, "D2Client::UI::ui::gpDC6CursorIcon");
 } // namespace D2Client::UI::ui
-DC6 * gpLoadingScreenDC6 = 0; D2_GLOBAL_GUARD(gpLoadingScreenDC6, "gpLoadingScreenDC6");
+DC6 * sghLoadScreenProgress = 0; D2_GLOBAL_GUARD(sghLoadScreenProgress, "sghLoadScreenProgress");
 static int nLoadedActNo = 0; D2_STATIC_GUARD(nLoadedActNo, "nLoadedActNo");
 static DC6 * gpDC6YouDiedHardcoreImage = 0; D2_STATIC_GUARD(gpDC6YouDiedHardcoreImage, "gpDC6YouDiedHardcoreImage");
 static DC6 * gpDC6DeathInstructionImage = 0; D2_STATIC_GUARD(gpDC6DeathInstructionImage, "gpDC6DeathInstructionImage");
@@ -4582,9 +4582,9 @@ void __stdcall CleanupAfterLoadingAct() {
     // Static local variables (originally global data)
     static BOOL gbCleanupAfterLoadingActFlag; D2_STATIC_GUARD_BSS(gbCleanupAfterLoadingActFlag, "D2Client::UI::ui::CleanupAfterLoadingAct::gbCleanupAfterLoadingActFlag");
 
-    if (gpLoadingScreenDC6) {
-      Core::Archive::DC6FreeAndDelete(gpLoadingScreenDC6);
-      gpLoadingScreenDC6 = 0;
+    if (sghLoadScreenProgress) {
+      Core::Archive::DC6FreeAndDelete(sghLoadScreenProgress);
+      sghLoadScreenProgress = 0;
       D2Win::Src::D2WinPalette::LoadActPalette((uint8_t)nLoadedActNo);
       D2CMP::Pallete::PaletteSetAct(nLoadedActNo);
       Automap::InitPaletteColors();
@@ -4601,7 +4601,7 @@ void __stdcall CleanupAfterLoadingAct() {
     }
 
     gbCleanupAfterLoadingActFlag = 0;
-    gpLoadingScreenDC6 = 0;
+    sghLoadScreenProgress = 0;
     gnLastOpenPanelId = 0;
 }
 
@@ -4930,7 +4930,7 @@ void __fastcall DrawUnitUnderMouse(::UNIT * pUnit) {
         if (nSubClass & 4) {
           uint16_t wszPortalOwner[0x80];
           Fog::File::CONTAINER_InitializeBuffer(wszPortalOwner, 2, 0x80, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-          D2Lang::Unicode::UNISYS::strcpy(wszText, GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId));
+          D2Lang::Unicode::UNISYS::strcpy(wszText, GetLevelNameByLevelId((eD2LevelId)pUnit->uTypeData.pUnitDataObject->nShrineId));
           if (gnGameType != GT_SINGLE_PLAYER && gnGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
             char szOwner[0x80];
             char* pszOwnerName = GAME::Roster::GetPortalOwnerName(UnitGetId(pUnit));
@@ -5779,7 +5779,7 @@ void __stdcall LoadingsScreen() {
       sprintf(szPath, "%s\\UI\\Loading\\Loadingscreen", "DATA\\GLOBAL");
     }
 
-    gpLoadingScreenDC6 = Core::Archive::ImageLoadDC6Ex(szPath, 0);
+    sghLoadScreenProgress = Core::Archive::ImageLoadDC6Ex(szPath, 0);
     gnLoadScreenAnimFrame = 0;
     gnLastOpenPanelId = 1;
     GAME::Msg::LoadingSetProgressRatio(0, 0);
@@ -5815,9 +5815,9 @@ void __fastcall LoadGame(int32_t bAdvanceFrame) {
       D2Win::Src::D2WinPalette::DrawSetOrReloadPalleteMain();
       bSceneBegun = D2gfx::D2GFX::BeginScene(1, 0, 0, 0);
       if (bSceneBegun) {
-        if (!gpLoadingScreenDC6) {
+        if (!sghLoadScreenProgress) {
           LoadingsScreen();
-          if (!gpLoadingScreenDC6) {
+          if (!sghLoadScreenProgress) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19c2);
             exit(-1);
           }
@@ -5837,12 +5837,12 @@ void __fastcall LoadGame(int32_t bAdvanceFrame) {
           }
         }
 
-        nResult = D2CMP::SRC::CelCmp::ImageGetFramesCount(gpLoadingScreenDC6);
+        nResult = D2CMP::SRC::CelCmp::ImageGetFramesCount(sghLoadScreenProgress);
         if (gnLoadScreenAnimFrame >= nResult) {
           gnLoadScreenAnimFrame = nResult - 1;
         }
 
-        sLoadGfx.pDC6 = gpLoadingScreenDC6;
+        sLoadGfx.pDC6 = sghLoadScreenProgress;
         sLoadGfx.nFrameNumber = gnLoadScreenAnimFrame;
         sLoadGfx.nDirection = 0;
         D2gfx::D2GFX::DrawImage(&sLoadGfx, ui::ScreenSizeX / 2 - 0x80, Inv::ScreenSizeY / 2 + 0x80, -1, DRAW_SOLID, nullptr);

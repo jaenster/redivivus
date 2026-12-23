@@ -1417,13 +1417,13 @@ void __fastcall SetPalShiftIndex(D2GfxInfoStrc * pInfo, int32_t nPalShiftIndex) 
     pInfo->nPalShiftIndex = nPalShiftIndex;
 }
 
-int32_t __fastcall GetPalShiftIndex(D2GfxInfoStrc * pGfxInfo) {
-    if (!pGfxInfo) {
+int32_t __fastcall GetPalShiftIndex(D2GfxInfoStrc * pInfo) {
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0a);
       exit(-1);
     }
 
-    return pGfxInfo->nPalShiftIndex;
+    return pInfo->nPalShiftIndex;
 }
 
 // 1.14d mac: 00067ecb
@@ -2229,7 +2229,7 @@ void __fastcall GetUnitSpriteOffset(::UNIT * pUnit, int byComponent, int32_t * p
     BOOL nFrameShifted;
     ::UNIT* pOwnerUnit;
     D2InventoryStrc* pInventoryUsed;
-    D2GfxDataStrc sSpriteParams;
+    D2GfxDataStrc tCelContext;
     uPathUnion = pUnit->pPath;
     UNIT_TYPE eUnitType = UnitGetType(pUnit);
     int nClassId = UnitGetClass(pUnit);
@@ -2254,21 +2254,21 @@ void __fastcall GetUnitSpriteOffset(::UNIT * pUnit, int byComponent, int32_t * p
       return;
     }
 
-    memset(&sSpriteParams, 0, sizeof(sSpriteParams));
-    if (!GfxUtil::DC6AssignParams(&sSpriteParams, pUnit, nullptr, (uint32_t)D2Common::PATH::DynamicPath::GetDirection(uPathUnion.pDynamicPath), pUnit->nGfxCurrentFrame >> 8, &nFrameResult, (uint8_t)byComponent, -1)) {
+    memset(&tCelContext, 0, sizeof(tCelContext));
+    if (!GfxUtil::DC6AssignParams(&tCelContext, pUnit, nullptr, (uint32_t)D2Common::PATH::DynamicPath::GetDirection(uPathUnion.pDynamicPath), pUnit->nGfxCurrentFrame >> 8, &nFrameResult, (uint8_t)byComponent, -1)) {
       return;
     }
 
-    if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sSpriteParams, 0, 1)) {
+    if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&tCelContext, 0, 1)) {
       return;
     }
-    if (!sSpriteParams.hCel) {
+    if (!tCelContext.hCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7a);
       exit(-1);
     }
 
-    *pOffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(sSpriteParams.hCel);
-    *pOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(sSpriteParams.hCel);
+    *pOffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(tCelContext.hCel);
+    *pOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(tCelContext.hCel);
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
@@ -2752,18 +2752,18 @@ BOOL __fastcall DrawUnitShadow(::UNIT * pUnit) {
     int nOffsetX = 0;
     int nOffsetY = 0;
     if (eUnitType == UNIT_OBJECT) {
-      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
-      if (!pObjectsTxt) {
+      D2ObjectsTxt* pStats = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
+      if (!pStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87a);
         exit(-1);
       }
 
-      if (!pObjectsTxt->Draw || !pObjectsTxt->BlocksLight[nSeqMode]) {
+      if (!pStats->Draw || !pStats->BlocksLight[nSeqMode]) {
         return 0;
       }
 
-      nOffsetX = pObjectsTxt->Xoffset;
-      nOffsetY = pObjectsTxt->Yoffset;
+      nOffsetX = pStats->Xoffset;
+      nOffsetY = pStats->Yoffset;
     }
 
     int nDrawX = nOffsetX - UI::Path::DrawGetWorldOffsetX() + D2Common::Units::GetScreenX(pUnit) + Particle::GetPosXShifted(pUnit);

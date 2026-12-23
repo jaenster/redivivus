@@ -217,15 +217,15 @@ TEST_CASE("items4: FinalizePortalLink leaves a missing, foreign or already linke
     REQUIRE(nOther != 0x3b);
     UNIT * pOther = d2game_objects::SpawnObject(tPlayer.pUnit, nOther, 4, 4);
     REQUIRE(pOther != nullptr);
-    const uint8_t nOtherShrine = pOther->pUnitData.pUnitDataObject->nShrineId;
+    const uint8_t nOtherShrine = pOther->uTypeData.pUnitDataObject->nShrineId;
     OMode::ObjmodeFinalizePortalLink(tPlayer.pGame, tPlayer.pUnit, pOther->dwId, LEVEL_ColdPlains);
-    CHECK(pOther->pUnitData.pUnitDataObject->nShrineId == nOtherShrine);
+    CHECK(pOther->uTypeData.pUnitDataObject->nShrineId == nOtherShrine);
     UNIT * pPortal = d2game_objects::SpawnObject(tPlayer.pUnit, 0x3b, -4, 4);
     REQUIRE(pPortal != nullptr);
     D2Common::Units::SetObjectPortalFlags(pPortal, 1);
-    const uint8_t nShrine = pPortal->pUnitData.pUnitDataObject->nShrineId;
+    const uint8_t nShrine = pPortal->uTypeData.pUnitDataObject->nShrineId;
     OMode::ObjmodeFinalizePortalLink(tPlayer.pGame, tPlayer.pUnit, pPortal->dwId, LEVEL_ColdPlains);
-    CHECK(pPortal->pUnitData.pUnitDataObject->nShrineId == nShrine);
+    CHECK(pPortal->uTypeData.pUnitDataObject->nShrineId == nShrine);
     CHECK(D2Common::Units::GetObjectPortalFlags(pPortal) == 1);
 }
 

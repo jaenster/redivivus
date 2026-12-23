@@ -50,7 +50,7 @@ TEST_CASE("d2common: item data setters and getters round trip on a hand-built it
     CHECK(CItems::GetBodyLocation(pItem) == BODYLOC_L_ARM);
 
     D2SeedStrc * pSeed = CItems::GetItemSeed(pItem);
-    REQUIRE(pSeed == &pItem->pUnitData.pUnitDataItem->sSeed);
+    REQUIRE(pSeed == &pItem->uTypeData.pUnitDataItem->sSeed);
     CItems::ResetItemSeed(pItem);
     const uint32_t nLow = pSeed->nSeedLow;
     const uint32_t nHigh = pSeed->nSeedHigh;
@@ -83,9 +83,9 @@ TEST_CASE("d2common: item data setters and getters round trip on a hand-built it
     CHECK(CItems::GetItemDataItemLevel(pItem) == 1);
     CItems::SetItemDataItemLevel(pItem, 85);
     CHECK(CItems::GetItemDataItemLevel(pItem) == 85);
-    pItem->pUnitData.pUnitDataItem->nItemLevel = -4;
+    pItem->uTypeData.pUnitDataItem->nItemLevel = -4;
     CHECK(CItems::GetItemDataItemLevel(pItem) == 1);
-    const int nStored = pItem->pUnitData.pUnitDataItem->nItemLevel;
+    const int nStored = pItem->uTypeData.pUnitDataItem->nItemLevel;
     CHECK(nStored == 1);     // the getter writes the clamp back
 
     CItems::SetItemDataPage(pItem, INVPAGE_CUBE);
@@ -235,14 +235,14 @@ TEST_CASE("d2common: item data getters give their defaults for a non-item or a n
         CItems::SetUnknown1(p, 1, 2);
         CItems::ResetItemSeed(p);
     }
-    CHECK(pMon->pUnitData.pUnitDataItem == nullptr);   // no item data appeared
+    CHECK(pMon->uTypeData.pUnitDataItem == nullptr);   // no item data appeared
     free(D2cTestUnitOf(pMon));
 }
 
 TEST_CASE("d2common: an item without item data reads as the non-item defaults") {
     D2cTestUnit * t = D2cMakeUnit(UNIT_ITEM, 0, 3);
     UNIT * p = &t->u;
-    REQUIRE(p->pUnitData.pUnitDataItem == nullptr);
+    REQUIRE(p->uTypeData.pUnitDataItem == nullptr);
     CHECK(CItems::GetBodyLocation(p) == BODYLOC_NONE);
     CHECK(CItems::GetItemSeed(p) == nullptr);
     CHECK(CItems::GetItemQuality(p) == QUALITY_NORMAL);
@@ -258,7 +258,7 @@ TEST_CASE("d2common: an item without item data reads as the non-item defaults") 
     CItems::SetUnknown1(p, 1, 2);
     CItems::EditItemDataItemFlag(p, ITEMFLAG_IDENTIFIED, TRUE);
     CItems::EditItemDataD2ItemCmd(p, ITEMCMD_DELETE, TRUE);
-    CHECK(p->pUnitData.pUnitDataItem == nullptr);
+    CHECK(p->uTypeData.pUnitDataItem == nullptr);
     // Free on an item without data only unlinks it from an inventory it is not in.
     CItems::Free(nullptr, p);
     free(t);

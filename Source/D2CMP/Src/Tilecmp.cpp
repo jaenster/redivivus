@@ -893,24 +893,24 @@ void __stdcall FixupMinimalPointersHaltTail(int nLine) {
 
 // Allocates the 128-slot tile hash table (AllocHashTable) and registers every tile of the loaded DT1 library, pTiles[0..nTiles) at a 0x60 stride, with Register; halts on line 0x3b9 (no table) or 0x3ba (null header). Returns the table, which TileProjects Alloc stores as the project node's pHash.
 // Provenance: asm 0060a440..0060a4b6; ECX = header, [ESI+0x10c] count, [ESI+0x110] tile array.
-D2TileLibraryHashStrc * __fastcall RegisterTilesForLookup(D2TileLibraryHeaderStrc * pTileCmpHdr) {
+D2TileLibraryHashStrc * __fastcall RegisterTilesForLookup(D2TileLibraryHeaderStrc * pProject) {
     int iTileIdx;
     D2TileLibraryHashStrc* pFindTile = FindTiles::AllocHashTable();
     if (!pFindTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b9);
       exit(-1);
     } else {
-      if (!pTileCmpHdr) {
+      if (!pProject) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ba);
         exit(-1);
       }
 
       iTileIdx = 0;
-      if (pTileCmpHdr->nTiles > 0) {
+      if (pProject->nTiles > 0) {
         do {
-          FindTiles::Register(pFindTile, &pTileCmpHdr->pTiles[iTileIdx]);
+          FindTiles::Register(pFindTile, &pProject->pTiles[iTileIdx]);
           iTileIdx++;
-        } while (iTileIdx < pTileCmpHdr->nTiles);
+        } while (iTileIdx < pProject->nTiles);
       }
 
       return pFindTile;

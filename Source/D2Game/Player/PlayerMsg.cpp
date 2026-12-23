@@ -1541,7 +1541,7 @@ static int32_t __stdcall sMonsterFindNearbyAllyUnit(::SGAMEDATA * pGame, int32_t
     if (!pAllyUnit) {
       return 1;
     }
-    if (!(UnitGetType(pAllyUnit) == UNIT_MONSTER && pAllyUnit->pUnitData.pUnitDataMonster ? pAllyUnit->pUnitData.pUnitDataMonster->pMonsterAi : 0)) {
+    if (!(UnitGetType(pAllyUnit) == UNIT_MONSTER && pAllyUnit->uTypeData.pUnitDataMonster ? pAllyUnit->uTypeData.pUnitDataMonster->pMonsterAi : 0)) {
       return 3;
     }
 
@@ -3424,7 +3424,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcInteract(::SGAMEDATA * pGame, ::UNI
     if (!pNpc) {
       return SERVERSTATUS_BAD_TARGET;
     }
-    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : 0)) {
+    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.pUnitDataMonster ? pNpc->uTypeData.pUnitDataMonster->pMonsterAi : 0)) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
@@ -3435,8 +3435,8 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcInteract(::SGAMEDATA * pGame, ::UNI
       nNpcPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pNpc);
       nRangeResult = sCheckIfCoordsAreInRange(pUnit, 10, (uint16_t)nNpcPosX, (uint16_t)nNpcPosY);
       if (nRangeResult == SERVERSTATUS_OK) {
-        if (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster) {
-          pNpcAi = pNpc->pUnitData.pUnitDataMonster->pMonsterAi;
+        if (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.pUnitDataMonster) {
+          pNpcAi = pNpc->uTypeData.pUnitDataMonster->pMonsterAi;
         } else {
           pNpcAi = 0;
         }
@@ -3461,7 +3461,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcCancelDialog(::SGAMEDATA * pGame, :
     if (!pNpc) {
       return SERVERSTATUS_BAD_TARGET;
     }
-    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : 0)) {
+    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.pUnitDataMonster ? pNpc->uTypeData.pUnitDataMonster->pMonsterAi : 0)) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
@@ -3470,7 +3470,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcCancelDialog(::SGAMEDATA * pGame, :
       return (eD2ServerIncomingStatus)nActCheckResult;
     }
 
-    Monster::MonsterAI::FreeAndResetAiSub(pGame, pUnit, pNpc, (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : nullptr));
+    Monster::MonsterAI::FreeAndResetAiSub(pGame, pUnit, pNpc, (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.pUnitDataMonster ? pNpc->uTypeData.pUnitDataMonster->pMonsterAi : nullptr));
     return SERVERSTATUS_OK;
 }
 
@@ -4811,13 +4811,13 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, ::
         return SERVERSTATUS_BAD_DATA;
       }
 
-      ::UNIT* pRemoved = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
-      if (!pRemoved) {
+      ::UNIT* pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+      if (!pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182a);
         exit(-1);
       }
 
-      if (pItem != pRemoved) {
+      if (pItem != pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182b);
         exit(-1);
       }

@@ -46,8 +46,8 @@ static inline void ITEM_GetItemsTxt_nWidthAndHeightInline(UNIT * pUnit, uint8_t 
 }
 
 static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(UNIT * pUnit) {
-    if (pUnit && pUnit->eType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->dwItemFlags;
+    if (pUnit && pUnit->eType == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->dwItemFlags;
     }
 
     return 0;
@@ -56,8 +56,8 @@ static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(UNIT * pUni
 // An item-data flag test as the game inlines it: CalcTransactionCost 0062efb0 reads the
 // flags without a null check on the unit.
 static inline uint32_t ITEM_CheckItemDataFlagInline(UNIT * pItem, eD2ItemFlag eItemFlag) {
-    if (pItem->eType == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
-      return pItem->pUnitData.pUnitDataItem->dwItemFlags & eItemFlag;
+    if (pItem->eType == UNIT_ITEM && pItem->uTypeData.pUnitDataItem) {
+      return pItem->uTypeData.pUnitDataItem->dwItemFlags & eItemFlag;
     }
 
     return 0;
@@ -96,8 +96,8 @@ static inline uint32_t BitManipReadInline(D2BitBufferStrc * pBitBuffer, int32_t 
 }
 
 static inline void SetMagixPrefixInline(UNIT * pUnit, int32_t wMagicPrefix, int32_t nIndex) {
-    if (pUnit && pUnit->eType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex] = wMagicPrefix;
+    if (pUnit && pUnit->eType == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      pUnit->uTypeData.pUnitDataItem->wMagicPrefix[nIndex] = wMagicPrefix;
     }
 }
 

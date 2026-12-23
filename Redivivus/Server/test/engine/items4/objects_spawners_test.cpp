@@ -62,7 +62,7 @@ UNIT * Chest(UNIT * pUnit, uint8_t nType, int nDx = 4, int nDy = 4) {
     }
     UNIT * pChest = d2game_objects::SpawnObject(pUnit, nClass, nDx, nDy);
     if (pChest) {
-        pChest->pUnitData.pUnitDataObject->nShrineId = nType;
+        pChest->uTypeData.pUnitDataObject->nShrineId = nType;
     }
     return pChest;
 }

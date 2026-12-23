@@ -85,7 +85,7 @@ void __fastcall ChangeGoldForPlayer(::UNIT * pUnit, eD2UnitStat eUnitStat, int32
 // @sourcefile .\UNIT\Party.cpp
 // 1.14d mac: 00276659
 void __fastcall AllocPartyControl(::SGAMEDATA * pGame) {
-    D2UnitPartyControl* pPartyControl;
+    D2UnitPartyControl* pSystem;
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18);
       exit(-1);
@@ -93,15 +93,15 @@ void __fastcall AllocPartyControl(::SGAMEDATA * pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
       exit(-1);
     } else {
-      pPartyControl = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitPartyControl, ".\\UNIT\\Party.cpp", 0x1a);
-      if (!pPartyControl) {
+      pSystem = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitPartyControl, ".\\UNIT\\Party.cpp", 0x1a);
+      if (!pSystem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b);
         exit(-1);
       }
 
-      memset(pPartyControl, 0, sizeof(*pPartyControl));
-      pPartyControl->nPartyId = 3;
-      pGame->hParty = pPartyControl;
+      memset(pSystem, 0, sizeof(*pSystem));
+      pSystem->nPartyId = 3;
+      pGame->hParty = pSystem;
       return;
     }
 }
@@ -531,7 +531,7 @@ using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 00276c75
 void __fastcall RemoveUnitFromParty(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     uint16_t nPartyId;
-    D2UnitPartyControlSub* pPartySub;
+    D2UnitPartyControlSub* pParty;
     int nUnitGUID;
     D2UnitPartyControlSubSub* pSubSub;
     D2UnitPartyControlSubSub* pPrevSubSub = 0;
@@ -546,18 +546,18 @@ void __fastcall RemoveUnitFromParty(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    pPartySub = sFindPartyControlSub(pGame, nPartyId);
-    if (!pPartySub) {
+    pParty = sFindPartyControlSub(pGame, nPartyId);
+    if (!pParty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138);
       exit(-1);
     }
 
-    for (pSubSub = pPartySub->pSub; pSubSub; pSubSub = pSubSub->pNext) {
+    for (pSubSub = pParty->pSub; pSubSub; pSubSub = pSubSub->pNext) {
       if (pSubSub->nUnitGUID == nUnitGUID) {
         if (pPrevSubSub) {
           pPrevSubSub->pNext = pSubSub->pNext;
         } else {
-          pPartySub->pSub = pSubSub->pNext;
+          pParty->pSub = pSubSub->pNext;
         }
 
         PLAYER::PlayerScreen::SendAllPlayersPartyInfo(pGame, pUnit);

@@ -574,52 +574,52 @@ static uint32_t RunDrawModeGameLoopAlt(int32_t nDrawMode, uint32_t dwRetVal) {
 }
 
 void __fastcall SetUnitFlag(::UNIT * pUnit, uint16_t wFlag, BOOL bSet) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
     if (bSet) {
-      pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags |= wFlag;
+      pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags |= wFlag;
       return;
     }
 
-    pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= ~wFlag;
+    pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= ~wFlag;
 }
 
 void __fastcall SetPlayerPendingInteract(::UNIT * pUnit, int bPendingInteract) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = bPendingInteract;
+    pUnit->uTypeData.ptPlrInfo->bHasPendingInteract = bPendingInteract;
 }
 
 int __fastcall GetPlayerQueuedSkill(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      return pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId;
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      return pUnit->uTypeData.ptPlrInfo->eQueuedSkillId;
     }
 
     return 0;
 }
 
 int __fastcall GetPlayerPendingInteract(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      return pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract;
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      return pUnit->uTypeData.ptPlrInfo->bHasPendingInteract;
     }
 
     return 0;
 }
 
 int __fastcall GetPlayerTargetUnitType(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      return pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType;
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      return pUnit->uTypeData.ptPlrInfo->eTargetUnitType;
     }
 
     return 0;
 }
 
 int __fastcall GetPlayerTargetUnitGUID(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      return pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID;
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      return pUnit->uTypeData.ptPlrInfo->nTargetUnitGUID;
     }
 
     return 0;

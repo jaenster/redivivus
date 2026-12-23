@@ -1786,16 +1786,16 @@ int32_t __fastcall GetRandomCellNo(int32_t nLevelType, int32_t nOrientation, int
     }
 
     int nFirst = gpaAutoMapRelated[nLevelType].nIndex;
-    int nCount = gpaAutoMapRelated[nLevelType].nCount;
+    int nEnd = gpaAutoMapRelated[nLevelType].nCount;
     if (nFirst == -1) {
       return -1;
     }
-    if (nCount == -1) {
+    if (nEnd == -1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53b);
       exit(-1);
     }
 
-    for (int i = nFirst; i < nCount; i++) {
+    for (int i = nFirst; i < nEnd; i++) {
       if (pAutoMapLvlTbls[i].nLevelType == nLevelType && pAutoMapLvlTbls[i].nOrientation == nOrientation
         && (pAutoMapLvlTbls[i].nStyle == 0xff || pAutoMapLvlTbls[i].nStyle == nIndex)
         && (pAutoMapLvlTbls[i].nStartSequence == 0xff || (pAutoMapLvlTbls[i].nStartSequence <= nSubIndex && pAutoMapLvlTbls[i].nEndSequence >= nSubIndex))) {

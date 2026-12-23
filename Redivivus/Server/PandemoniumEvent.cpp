@@ -228,7 +228,7 @@ bool OpenPortal(::SGAMEDATA * pGame, UNIT * pPlayer, eD2LevelId eLevel) {
     if (pPortal) {
         // The level the client names the portal after. The object's init (0x0054fe70) takes it from the
         // level the portal stands in, and for Harrogath that is Nihlathak's Temple.
-        pPortal->pUnitData.pUnitDataObject->nShrineId = (uint8_t)eLevel;
+        pPortal->uTypeData.pUnitDataObject->nShrineId = (uint8_t)eLevel;
     }
     return true;
 }

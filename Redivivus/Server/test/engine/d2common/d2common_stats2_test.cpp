@@ -151,7 +151,7 @@ TEST_CASE("d2common: worn item stats switch on and off with SetItemStatActive") 
     UNIT * item = D2cNewUnit(UNIT_ITEM, 0, 2);
     D2UnitDataItemStrc tData;
     memset(&tData, 0, sizeof(tData));
-    item->pUnitData.pUnitDataItem = &tData;
+    item->uTypeData.pUnitDataItem = &tData;
     SE::SetUnitStat(item, UNITSTAT_strength, 5, 0);
     SE::SetUnitStat(item, UNITSTAT_mindamage, 7, 0);
 
@@ -181,7 +181,7 @@ TEST_CASE("d2common: worn item stats switch on and off with SetItemStatActive") 
 
     SE::SetItemStatActive(nullptr, item, 1);
     SE::SetItemStatActive(pl, nullptr, 1);
-    item->pUnitData.pUnitDataItem = nullptr;
+    item->uTypeData.pUnitDataItem = nullptr;
     D2cFreeUnit(item);
     D2cFreeUnit(pl);
 }

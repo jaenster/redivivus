@@ -315,11 +315,11 @@ namespace D2CMP::DUNGEON::Dungeon {
 // Tail-calls TileProjects::Alloc (already int* returning) and passes its result straight through unmodified to RET.
 int * __stdcall TileProjectAllocSlot(void * pTileProject, char * szFilename);
 uint32_t __stdcall TileProjectFindTilesInAllProjects(void * * ppProjects, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex, struct D2TileLibraryEntryStrc * * pnFoundTiles, uint32_t nMaxTiles);
-int32_t __stdcall GetOrientation(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
-int32_t __stdcall GetIndex(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
-uint32_t __stdcall TileProjectGetTileCount(struct D2TileLibraryEntryStrc * pTileEntry);
-int __stdcall TileProjectGetAnimatedTileDataPtr(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
-int32_t __stdcall GetSubIndex(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
+int32_t __stdcall GetOrientation(struct D2TileLibraryEntryStrc * pTile);
+int32_t __stdcall GetIndex(struct D2TileLibraryEntryStrc * pTile);
+uint32_t __stdcall TileProjectGetTileCount(struct D2TileLibraryEntryStrc * pTile);
+int __stdcall TileProjectGetAnimatedTileDataPtr(struct D2TileLibraryEntryStrc * pTile);
+int32_t __stdcall GetSubIndex(struct D2TileLibraryEntryStrc * pTile);
 int __stdcall TileProjectGetRoofHeightIndex(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
 BYTE * __stdcall TileGetTileFlags(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
 } // namespace D2CMP::DUNGEON::Dungeon
@@ -338,14 +338,14 @@ void __stdcall DrawCelFrameCentered(struct D2GfxDataStrc * pGfxData, int32_t nDr
 // D2CMP exports with C linkage: under /EHsc VC8 then knows they cannot throw, so the spinner
 // constructor (004bc340) gives its spilled DC6 pointer the EH this slot, as 1.14d does.
 extern "C" struct DC6Block * __stdcall GetDC6BlockFromGfxData(struct D2GfxDataStrc * pGfxData);
-extern "C" int32_t __stdcall GetDC6Width(struct DC6Block * pDC6Block);
-extern "C" int32_t __stdcall GetDC6Height(struct DC6Block * pDC6Block);
-int32_t __stdcall GetDC6OffsetX(struct DC6Block * pDC6Block);
-int32_t __stdcall GetDC6OffsetY(struct DC6Block * pDC6Block);
+extern "C" int32_t __stdcall GetDC6Width(struct DC6Block * pCel);
+extern "C" int32_t __stdcall GetDC6Height(struct DC6Block * pCel);
+int32_t __stdcall GetDC6OffsetX(struct DC6Block * pCel);
+int32_t __stdcall GetDC6OffsetY(struct DC6Block * pCel);
 int32_t __stdcall ImageGetFramesCount(struct DC6 * pDC6);
 void __stdcall SetPixelDataFreeCallback(pfnCelPixelDataFree pfnFreeCallback);
 BOOL __stdcall DeleteCellFile(struct DC6 * pDC6);
-uint8_t * __stdcall GetDC6BlockPixelData(struct DC6Block * pDC6Block);
+uint8_t * __stdcall GetDC6BlockPixelData(struct DC6Block * pCel);
 void __stdcall GfxSetSpriteCacheFreeCallback(pfnLruFreeEntry pfnFreeEntry);
 } // namespace D2CMP::SRC::CelCmp
 namespace D2CMP::SRC::FastCmp {

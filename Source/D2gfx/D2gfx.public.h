@@ -240,7 +240,7 @@ extern BYTE * * gpPaletteTable;
 // ppvBits parameter of CreateDIBSection
 extern BYTE * gpRenderBackBufferBits;
 extern D2GfxSettingsStrc * pD2GFXRenderedDataStrc;
-extern D2RendererFunctionsStrc * RENDERER_CurrentRenderedFunctions;
+extern D2RendererFunctionsStrc * gpfnGraphics;
 extern int RENDERER_nWindowHeight;
 extern int RENDERER_nWindowWidth;
 extern D2RendererCoreStrc * RENDERER_SelectedRendererCore;

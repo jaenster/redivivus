@@ -343,14 +343,14 @@ void __stdcall GetCompositeDimensions(uint8_t nDirection, int * pnOffsetX, int *
 
 // 1.14d mac: 0017c276
 void __fastcall SetSuperUniqueName(UNIT * pUnit, uint16_t * wszText) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster && wszText)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster && wszText)) {
       return;
     }
 
     int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszText);
     uint16_t* pNameBuf = (uint16_t*)D2_ALLOC_AT(nStrLen * sizeof(uint16_t) + sizeof(uint16_t), ".\\Monsters\\MONSTERS.CPP", 0xc3);
-    pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.wszMonsterName = pNameBuf;
-    D2Lang::Unicode::UNISYS::strcpy(pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.wszMonsterName, wszText);
+    pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.wszMonsterName = pNameBuf;
+    D2Lang::Unicode::UNISYS::strcpy(pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.wszMonsterName, wszText);
 }
 
 // The unit's UNITFLAG_ISREVIVE bit through an out parameter, as the game expanded it here: the
@@ -524,8 +524,8 @@ void __stdcall OnInitMonster3(UNIT * pUnit, uint32_t dwUnused) {
 
 // The monster components array, as the game expands its getter.
 static inline uint8_t * MONSTERS_GetComponentsInline(UNIT * pUnit) {
-    if (Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->Components;
+    if (Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      return pUnit->uTypeData.pUnitDataMonster->Components;
     }
 
     return nullptr;
@@ -722,9 +722,9 @@ void __stdcall ApplyDifficultyScaling(UNIT * pUnit, int32_t bExpansion, uint8_t 
     Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, (int)pMonStats->aLevel[0] + (uint32_t)byDifficulty * 0x19, 0);
 }
 
-// Computes the monster class id, spawn X/Y position and spawn-mode for a unit that spawns/generates other monsters (super-uniques and generator-type monsters such as nests, spawners, statues, Blood Raven, Maggot Queen, Izual, etc.). Outputs via pnMonId/pnPosX/pnPosY/pdwSpawnMode. Resolves the unit's MonStats BaseId, then switches on it: each generator case picks the spawned monster (via GetMonsterClassByDifficulty/upgrade data, clamped to MonStats table size) and an offset position relative to the parent's path coords, using the unit seed for randomized cases. pfnCallback supplies the class id for hut/NPC cases. Default/unknown returns monId 0, pos (0,0), mode 1. Uses nRandSeed for seeded variants.
+// Computes the monster class id, spawn X/Y position and spawn-mode for a unit that spawns/generates other monsters (super-uniques and generator-type monsters such as nests, spawners, statues, Blood Raven, Maggot Queen, Izual, etc.). Outputs via pnMonId/pnPosX/pnPosY/pdwSpawnMode. Resolves the unit's MonStats BaseId, then switches on it: each generator case picks the spawned monster (via GetMonsterClassByDifficulty/upgrade data, clamped to MonStats table size) and an offset position relative to the parent's path coords, using the unit seed for randomized cases. pfnSpawnClass supplies the class id for hut/NPC cases. Default/unknown returns monId 0, pos (0,0), mode 1. Uses nRandSeed for seeded variants.
 // 1.14d mac: 0017c704
-void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX, uint32_t * pnPosY, eD2MonsterAnimMode * pdwSpawnMode, int32_t nRandSeed, pfnMonsterSpawnClassIdCb pfnCallback) {
+void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX, uint32_t * pnPosY, eD2MonsterAnimMode * pdwSpawnMode, int32_t nRandSeed, pfnMonsterSpawnClassIdCb pfnSpawnClass) {
     using DATATBLS::MonsterTbls::ValidateClassIdInline;
     int32_t nChainId;
     D2DynamicPathStrc* pDynamicPath;
@@ -810,11 +810,11 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
 
       case MonsterUnitNihlathakNPC:
       case MonsterUnitHut:
-        if (pfnCallback) {
-          *pnMonId = pfnCallback(pUnit);
+        if (pfnSpawnClass) {
+          *pnMonId = pfnSpawnClass(pUnit);
         } else {
           *pnMonId = ValidateClassIdInline(MonsterUnitSkeleton1);
-          if (!pfnCallback) {
+          if (!pfnSpawnClass) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 508);
             exit(-1);
           }

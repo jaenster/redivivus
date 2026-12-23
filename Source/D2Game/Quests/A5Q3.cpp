@@ -187,8 +187,8 @@ BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
     if (!pUnit || UnitGetClass(pUnit) != 0x20f) {
       return 0;
     }
-    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      pMonsterAi = pUnit->uTypeData.pUnitDataMonster->pMonsterAi;
     } else {
       pMonsterAi = 0;
     }
@@ -292,10 +292,10 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
 static void __fastcall KillMonsterInstantly(::UNIT * pUnitStrc, D2QuestDataStrc * pQuestData) {
     D2MonsterAiStrc* pMonsterAi;
     D2ModeChangeStrc sKillInfo;
-    if (!pUnitStrc || UnitGetType(pUnitStrc) != UNIT_MONSTER || !pUnitStrc->pUnitData.pUnitDataMonster) {
+    if (!pUnitStrc || UnitGetType(pUnitStrc) != UNIT_MONSTER || !pUnitStrc->uTypeData.pUnitDataMonster) {
       pMonsterAi = 0;
     } else {
-      pMonsterAi = pUnitStrc->pUnitData.pUnitDataMonster->pMonsterAi;
+      pMonsterAi = pUnitStrc->uTypeData.pUnitDataMonster->pMonsterAi;
     }
 
     BOOL bHasAiSub = Monster::MonsterAI::HasAiSub(pMonsterAi);
@@ -328,8 +328,8 @@ static void sCleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
       D2MonsterAiStrc* pMonsterAi;
       pAnyaUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pSpecificData->nFrozenAnyaGUID);
       if (pAnyaUnit) {
-        if (UnitGetType(pAnyaUnit) == UNIT_MONSTER && pAnyaUnit->pUnitData.pUnitDataMonster) {
-          pMonsterAi = pAnyaUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+        if (UnitGetType(pAnyaUnit) == UNIT_MONSTER && pAnyaUnit->uTypeData.pUnitDataMonster) {
+          pMonsterAi = pAnyaUnit->uTypeData.pUnitDataMonster->pMonsterAi;
         } else {
           pMonsterAi = 0;
         }

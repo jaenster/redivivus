@@ -2301,40 +2301,40 @@ DC6Block * __stdcall GetDC6BlockFromGfxData(D2GfxDataStrc * pGfxData) {
     return pDC6->pBlocks[nDirectionIndex * pDC6->nFrames + pGfxData->nFrameNumber];
 }
 
-int32_t __stdcall GetDC6Width(DC6Block * pDC6Block) {
-    if (!pDC6Block) {
+int32_t __stdcall GetDC6Width(DC6Block * pCel) {
+    if (!pCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x57b);
       exit(-1);
     }
 
-    return pDC6Block->nWidth;
+    return pCel->nWidth;
 }
 
-int32_t __stdcall GetDC6Height(DC6Block * pDC6Block) {
-    if (!pDC6Block) {
+int32_t __stdcall GetDC6Height(DC6Block * pCel) {
+    if (!pCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x589);
       exit(-1);
     }
 
-    return pDC6Block->nHeight;
+    return pCel->nHeight;
 }
 
-int32_t __stdcall GetDC6OffsetX(DC6Block * pDC6Block) {
-    if (!pDC6Block) {
+int32_t __stdcall GetDC6OffsetX(DC6Block * pCel) {
+    if (!pCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x597);
       exit(-1);
     }
 
-    return pDC6Block->nOffsetX;
+    return pCel->nOffsetX;
 }
 
-int32_t __stdcall GetDC6OffsetY(DC6Block * pDC6Block) {
-    if (!pDC6Block) {
+int32_t __stdcall GetDC6OffsetY(DC6Block * pCel) {
+    if (!pCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a5);
       exit(-1);
     }
 
-    return pDC6Block->nOffsetY;
+    return pCel->nOffsetY;
 }
 
 intptr_t __stdcall GetDC6BlockDataPointer(intptr_t pFrameBlock) {
@@ -2414,13 +2414,13 @@ BOOL __stdcall DeleteCellFile(DC6 * pDC6) {
     return TRUE;
 }
 
-uint8_t * __stdcall GetDC6BlockPixelData(DC6Block * pDC6Block) {
-    if (!pDC6Block) {
+uint8_t * __stdcall GetDC6BlockPixelData(DC6Block * pCel) {
+    if (!pCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62a);
       exit(-1);
     }
 
-    return (uint8_t*)pDC6Block->nNextBlock;
+    return (uint8_t*)pCel->nNextBlock;
 }
 
 void Unknown1() {

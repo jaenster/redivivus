@@ -719,7 +719,7 @@
       "dh": "68fa3a73",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ESI:4"
         ]
       ]

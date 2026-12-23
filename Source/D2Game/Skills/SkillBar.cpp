@@ -385,8 +385,8 @@ BOOL __fastcall SrvDoFuncTaunt(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
     sCurseArgs.eAuraState = (eD2States)pSkillsTxt->auratargetstate;
     SkillNec::ApplyCurseToUnit(pTarget, &sCurseArgs);
     D2AiGeneralStrc* pMonsterAi;
-    if (UnitGetType(pTarget) == UNIT_MONSTER && pTarget->pUnitData.pUnitDataMonster) {
-      pMonsterAi = pTarget->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (UnitGetType(pTarget) == UNIT_MONSTER && pTarget->uTypeData.pUnitDataMonster) {
+      pMonsterAi = pTarget->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pMonsterAi = 0;
     }

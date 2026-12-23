@@ -516,14 +516,14 @@ static void __stdcall sInitWarpTile(DRLG_ROOM * pRoomExStrc, D2DrlgTileDataStrc 
     pTileData->pNext = pWarp->pTileListSetOnSelect;
     pWarp->pTileListSetOnSelect = pTileData;
 
-    D2LvlWarpTxt* pLvlWarpTxt = pWarp->pLvlWarpTxt;
-    if (!pLvlWarpTxt) {
+    D2LvlWarpTxt* pctWarpDef = pWarp->pLvlWarpTxt;
+    if (!pctWarpDef) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cb);
       exit(-1);
     }
 
-    if (pLvlWarpTxt->LitVersion) {
-      const uint32_t nGridFlags = pLvlWarpTxt->Tiles << 8 | nGridInfo;
+    if (pctWarpDef->LitVersion) {
+      const uint32_t nGridFlags = pctWarpDef->Tiles << 8 | nGridInfo;
       D2TileLibraryEntryStrc* pTileLibEntry = FindHTile(pRoomExStrc, nTileType, nGridFlags);
       D2DrlgTileDataStrc* pWallTile = CreateWallTileData(pRoomExStrc, &pWarp->pTileListClearedOnSelect, pTileData->nPosX + pCoords->WorldPosition.x, pCoords->WorldPosition.y + pTileData->nPosY, nGridFlags, pTileLibEntry, nTileType);
       if (pWallTile) {

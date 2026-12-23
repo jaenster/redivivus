@@ -758,7 +758,7 @@
           "Stack[0x18]:4"
         ],
         [
-          "pfnCallback",
+          "pfnSpawnClass",
           "Stack[0x1c]:4"
         ]
       ]

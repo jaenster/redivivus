@@ -38,7 +38,7 @@ namespace D2Client::UNIT::MonUnique {
 // 004ac730 is the out-of-line copy, with no callers; GetMonUModList and the name-seed and boss-id
 // getters and setters expand it.
 D2UnitDataMonsterStrc * __fastcall GetMonsterData(::UNIT * pUnit) {
-    return pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    return pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : nullptr;
 }
 
 // 1.14d mac: 0011c888 D2Client::UNIT::MonUnique::GetMonUModList
@@ -47,7 +47,7 @@ uint8_t * __fastcall GetMonUModList(::UNIT * pUnit) {
       return nullptr;
     }
 
-    return pUnit->pUnitData.pUnitDataMonster->MonUModList;
+    return pUnit->uTypeData.pUnitDataMonster->MonUModList;
 }
 
 // GetNameSeed as its callers expand it: the monster's name seed, 0 without monster data.
@@ -56,7 +56,7 @@ static inline uint16_t MONUNIQUE_GetNameSeedInline(::UNIT * pUnit) {
       return 0;
     }
 
-    return pUnit->pUnitData.pUnitDataMonster->nNameSeed;
+    return pUnit->uTypeData.pUnitDataMonster->nNameSeed;
 }
 
 // GetBossId as its callers expand it.
@@ -65,7 +65,7 @@ static inline int16_t MONUNIQUE_GetBossIdInline(::UNIT * pUnit) {
       return 0;
     }
 
-    return pUnit->pUnitData.pUnitDataMonster->nBossNo;
+    return pUnit->uTypeData.pUnitDataMonster->nBossNo;
 }
 
 uint16_t __fastcall GetNameSeed(::UNIT * pUnit) {
@@ -73,25 +73,25 @@ uint16_t __fastcall GetNameSeed(::UNIT * pUnit) {
       return 0;
     }
 
-    return pUnit->pUnitData.pUnitDataMonster->nNameSeed;
+    return pUnit->uTypeData.pUnitDataMonster->nNameSeed;
 }
 
 // 1.14d mac: 0011c8a7
 void __fastcall SetNameSeed(::UNIT * pUnit, uint16_t nNameSeed) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataMonster->nNameSeed = nNameSeed;
+    pUnit->uTypeData.pUnitDataMonster->nNameSeed = nNameSeed;
 }
 
 // 1.14d mac: 0011c8c7
 void __fastcall SetBossId(::UNIT * pUnit, int16_t nBossId) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataMonster->nBossNo = nBossId;
+    pUnit->uTypeData.pUnitDataMonster->nBossNo = nBossId;
 }
 
 // 1.14d mac: 0011c8e7
@@ -100,7 +100,7 @@ int16_t __fastcall GetBossId(::UNIT * pUnit) {
       return 0;
     }
 
-    return pUnit->pUnitData.pUnitDataMonster->nBossNo;
+    return pUnit->uTypeData.pUnitDataMonster->nBossNo;
 }
 
 // Registers: pUnit in ECX; nTypeFlagMask in DX is tested against the monster's type flags (callers pass 2, 8, 0x80).
@@ -110,7 +110,7 @@ BOOL __fastcall CheckMonTypeForMonster(::UNIT * pUnit, uint16_t nTypeFlagMask) {
       return 0;
     }
 
-    return (uint32_t)((pUnit->pUnitData.pUnitDataMonster->eMonsterType & nTypeFlagMask) != 0);
+    return (uint32_t)((pUnit->uTypeData.pUnitDataMonster->eMonsterType & nTypeFlagMask) != 0);
 }
 
 // 1.14d mac: 0011c930
@@ -119,7 +119,7 @@ void __fastcall SetUnsetMonsterType(::UNIT * pUnit, uint16_t eMonsterType, BOOL 
       return;
     }
 
-    D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonData = pUnit->uTypeData.pUnitDataMonster;
     if (!pMonData) {
       return;
     }
@@ -137,8 +137,8 @@ void __fastcall MonsterSetUniqueMonsterFlag0x100(::UNIT * pUnit, int32_t bApply)
       return;
     }
 
-    D2UnitDataUnion pMonData = pUnit->pUnitData;
-    if (!pMonData.pUnitDataPlayer) {
+    D2UnitDataUnion pMonData = pUnit->uTypeData;
+    if (!pMonData.ptPlrInfo) {
       return;
     }
     if (bApply) {
@@ -179,7 +179,7 @@ void __fastcall DefineSuperMonster(::UNIT * pUnit, int32_t eModifier, int32_t bA
     D2Lang::toUnicode(Monster::gnMonsterUniqueNameBuffer, szSpace, 2);
     D2SeedStrc* pSeed = &pUnit->sSeed;
     const uint16_t nNameSeed = MONUNIQUE_GetNameSeedInline(pUnit);
-    D2UnitDataMonsterStrc* pMonData = pUnit && D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonData = pUnit && D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : nullptr;
     if (pMonData && (pMonData->eMonsterType & 2)) {
       D2SuperUniquesTxt* pSuperUniqueTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(MONUNIQUE_GetBossIdInline(pUnit));
       if (!pSuperUniqueTxt) {
@@ -277,7 +277,7 @@ void __fastcall ApplyModifierBishbosh(::UNIT * pUnit, int32_t eModifier, int32_t
     CUnit::FreeLightMap(pUnit);
     {
       D2SeedStrc sNewSeed;
-      if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster && pUnit->pUnitData.pUnitDataMonster->eMonsterType & 4) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster && pUnit->uTypeData.pUnitDataMonster->eMonsterType & 4) {
         uSeedStep1 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
         uSeedStep4 = (uSeedStep1 & 0xffffffff) * 0x6ac690c5 + (uSeedStep1 >> 0x20);
         sNewSeed = D2_SEED_NEXT_VAL(uSeedStep4);
@@ -310,11 +310,11 @@ using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 0011d318
 void __fastcall MonUniqueCltClearMonsterOverride(::UNIT * pUnit, int32_t eModifier, int32_t bApply) {
-    if (!(GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataMonster->nDurielUnk = 0;
+    pUnit->uTypeData.pUnitDataMonster->nDurielUnk = 0;
 }
 
 } // namespace D2Client
@@ -465,7 +465,7 @@ static D2_FORCEINLINE int MONUNIQUE_GetUnitTypeOrCount(::UNIT * pUnit) {
 }
 
 static D2_FORCEINLINE D2UnitDataMonsterStrc * MONUNIQUE_GetMonsterDataOfType(::UNIT * pUnit) {
-    return MONUNIQUE_GetUnitTypeOrCount(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    return MONUNIQUE_GetUnitTypeOrCount(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : nullptr;
 }
 
 static D2_FORCEINLINE uint32_t MONUNIQUE_TestMonTypeFlag(::UNIT * pUnit, uint8_t nFlag) {
@@ -752,7 +752,7 @@ void __fastcall DurielDeathAndSpawn(::UNIT * pUnit, int32_t nUMod, int32_t nUnus
       return;
     }
 
-    D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonData = pUnit->uTypeData.pUnitDataMonster;
     if (!pMonData) {
       return;
     }
@@ -788,7 +788,7 @@ static void __stdcall sSpawnDirectionalMissiles(::UNIT * pUnit, eMissilesId eMis
     if (!nToHit) {
       nToHit = 1;
     }
-    if (!(eMissileId != MISSILE_Lightunique || pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster && pUnit->pUnitData.pUnitDataMonster->eMonsterType & 0x100)) {
+    if (!(eMissileId != MISSILE_Lightunique || pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster && pUnit->uTypeData.pUnitDataMonster->eMonsterType & 0x100)) {
       return;
     }
 
@@ -922,8 +922,8 @@ void __fastcall ApplyModifierNihlathak(::UNIT * pUnit, int32_t nUMod, int32_t bI
       nDirX = 0;
       nDirY = 0;
     }
-    if (UnitGetType(pOwnerUnit) == UNIT_MONSTER && pOwnerUnit->pUnitData.pUnitDataMonster) {
-      pMonTypeFlags = &pOwnerUnit->pUnitData.pUnitDataMonster->eMonsterType;
+    if (UnitGetType(pOwnerUnit) == UNIT_MONSTER && pOwnerUnit->uTypeData.pUnitDataMonster) {
+      pMonTypeFlags = &pOwnerUnit->uTypeData.pUnitDataMonster->eMonsterType;
       *pMonTypeFlags |= 0x80;
     }
 
@@ -931,11 +931,11 @@ void __fastcall ApplyModifierNihlathak(::UNIT * pUnit, int32_t nUMod, int32_t bI
     Missile::CreateMissileAtXY(pOwnerUnit, eMissileId, nMissileTargetX - nDirX, nDirY + nMissileTargetY, D2Common::Units::Missile::GetSkillId(pMissileSelf), nOwnerPos);
     nOwnerPos = D2Common::Units::Missile::GetLevel(pMissileSelf);
     Missile::CreateMissileAtXY(pOwnerUnit, eMissileId, nDirX + nMissileTargetX, nMissileTargetY - nDirY, D2Common::Units::Missile::GetSkillId(pMissileSelf), nOwnerPos);
-    if (!(UnitGetType(pOwnerUnit) == UNIT_MONSTER && pOwnerUnit->pUnitData.pUnitDataMonster)) {
+    if (!(UnitGetType(pOwnerUnit) == UNIT_MONSTER && pOwnerUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    pMonTypeFlags = &pOwnerUnit->pUnitData.pUnitDataMonster->eMonsterType;
+    pMonTypeFlags = &pOwnerUnit->uTypeData.pUnitDataMonster->eMonsterType;
     *pMonTypeFlags &= 0xff7f;
 }
 
@@ -1399,7 +1399,7 @@ void __fastcall BuildUniqueName(::UNIT * pUnit, uint16_t * wszText, int32_t nPre
       return;
     }
 
-    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
     if (!pMonsterData) {
       return;
     }
@@ -1477,11 +1477,11 @@ void __fastcall BuildUniqueName(::UNIT * pUnit, uint16_t * wszText, int32_t nPre
 namespace D2Client::UNIT::MonUnique {
 
 void __fastcall SetNameSeed2(::UNIT * pUnit, uint16_t nNameSeed) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataMonster->nNameSeed = nNameSeed;
+    pUnit->uTypeData.pUnitDataMonster->nNameSeed = nNameSeed;
 }
 
 } // namespace D2Client::UNIT::MonUnique

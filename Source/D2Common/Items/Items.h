@@ -472,7 +472,7 @@ int32_t __stdcall IsUseable(struct UNIT * pUnit);
 int32_t __stdcall IsUnique(struct UNIT * pUnit);
 int32_t __stdcall IsQuestItem(struct UNIT * pUnit);
 // Returns max stack size (base from ItemsTxt + stat bonus), capped at 511. Halts if unit is null or not an item.
-int __stdcall GetMaxStack(struct UNIT * pUnit);
+int __stdcall GetMaxStack(struct UNIT * pItem);
 int32_t __stdcall GetItemsTxtSpawnStack(struct UNIT * pUnit);
 int32_t __stdcall GetItemsTxtMinStack(struct UNIT * pUnit);
 uint8_t __stdcall GetItemsTxtQntWarning(struct UNIT * pUnit);

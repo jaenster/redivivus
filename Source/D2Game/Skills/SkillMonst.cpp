@@ -2190,10 +2190,10 @@ BOOL __fastcall SrvDoFuncFireMissileBodyPart10(::SGAMEDATA * pGame, ::UNIT * pUn
     if (!(nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
-    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster) {
       nBodyPartComponent = 0;
     } else {
-      nBodyPartComponent = pUnit->pUnitData.pUnitDataMonster->Components[10];
+      nBodyPartComponent = pUnit->uTypeData.pUnitDataMonster->Components[10];
     }
 
     nMissileId += nBodyPartComponent;
@@ -2236,10 +2236,10 @@ BOOL __fastcall SrvDoFuncFireMissileBodyPart11(::SGAMEDATA * pGame, ::UNIT * pUn
     if (!(nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
-    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster) {
       nBodyPartComponent = 0;
     } else {
-      nBodyPartComponent = pUnit->pUnitData.pUnitDataMonster->Components[0xb];
+      nBodyPartComponent = pUnit->uTypeData.pUnitDataMonster->Components[0xb];
     }
 
     nMissileId += nBodyPartComponent;

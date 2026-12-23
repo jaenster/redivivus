@@ -1056,22 +1056,22 @@ ROOM * __stdcall GetFreeCoordinates(ROOM * pRoom, POINT * pSpawnPoint, POINT * p
     }
 
     const POINT tStart = *pSpawnPoint;
-    POINT* pFieldPath = nullptr;
+    POINT* pField = nullptr;
     if (pFieldCoords) {
-      pFieldPath = DATATBLS::FieldTbls::AllocPoint();
-      if (!pFieldPath) {
+      pField = DATATBLS::FieldTbls::AllocPoint();
+      if (!pField) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x730);
         exit(-1);
       }
 
-      DATATBLS::FieldTbls::SetXY(pFieldPath, pFieldCoords->x, pFieldCoords->y);
+      DATATBLS::FieldTbls::SetXY(pField, pFieldCoords->x, pFieldCoords->y);
     }
 
     pRoom = DungeonFindRoomGame(pRoom, pSpawnPoint->x, pSpawnPoint->y);
     if (pRoom && !CheckCollisionBlockAllWidth(pRoom, pSpawnPoint->x, pSpawnPoint->y, nUnitSize, eCollisionFlag)) {
-      if (!pFieldCoords || !DATATBLS::FieldTbls::TracePathCheckCollision(pFieldPath, pRoom, pSpawnPoint->x, pSpawnPoint->y, eCollisionFlagField)) {
-        if (pFieldPath) {
-          DATATBLS::FieldTbls::FreePoint(pFieldPath);
+      if (!pFieldCoords || !DATATBLS::FieldTbls::TracePathCheckCollision(pField, pRoom, pSpawnPoint->x, pSpawnPoint->y, eCollisionFlagField)) {
+        if (pField) {
+          DATATBLS::FieldTbls::FreePoint(pField);
         }
 
         return pRoom;
@@ -1087,7 +1087,7 @@ ROOM * __stdcall GetFreeCoordinates(ROOM * pRoom, POINT * pSpawnPoint, POINT * p
           if (pFoundRoom) {
             pRoom = pFoundRoom;
             if (!CheckCollisionBlockAllWidth(pFoundRoom, nX, nY, nUnitSize, eCollisionFlag)
-              && (!pFieldCoords || !DATATBLS::FieldTbls::TracePathCheckCollision(pFieldPath, pFoundRoom, nX, nY, eCollisionFlagField))) {
+              && (!pFieldCoords || !DATATBLS::FieldTbls::TracePathCheckCollision(pField, pFoundRoom, nX, nY, eCollisionFlagField))) {
               int nDistX = nX - tStart.x < 0 ? -(nX - tStart.x) : nX - tStart.x;
               int nDistY = nY - tStart.y;
               if (nDistY < 0) {
@@ -1110,7 +1110,7 @@ ROOM * __stdcall GetFreeCoordinates(ROOM * pRoom, POINT * pSpawnPoint, POINT * p
           if (pFoundRoom) {
             pRoom = pFoundRoom;
             if (!CheckCollisionBlockAllWidth(pFoundRoom, nX, nY, nUnitSize, eCollisionFlag)
-              && (!pFieldCoords || !DATATBLS::FieldTbls::TracePathCheckCollision(pFieldPath, pFoundRoom, nX, nY, eCollisionFlagField))) {
+              && (!pFieldCoords || !DATATBLS::FieldTbls::TracePathCheckCollision(pField, pFoundRoom, nX, nY, eCollisionFlagField))) {
               int nDistX = nX - tStart.x;
               if (nDistX < 0) {
                 nDistX = -nDistX;
@@ -1131,8 +1131,8 @@ ROOM * __stdcall GetFreeCoordinates(ROOM * pRoom, POINT * pSpawnPoint, POINT * p
       }
     }
 
-    if (pFieldPath) {
-      DATATBLS::FieldTbls::FreePoint(pFieldPath);
+    if (pField) {
+      DATATBLS::FieldTbls::FreePoint(pField);
     }
 
     if (nBestDist != -1) {

@@ -105,7 +105,7 @@ union D2UnionData0x64 {
 union D2UnitDataUnion {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
-    /* 0x00 */ struct D2UnitDataPlayerStrc * pUnitDataPlayer;
+    /* 0x00 */ struct D2UnitDataPlayerStrc * ptPlrInfo;
     /* 0x00 */ struct D2UnitDataMonsterStrc * pUnitDataMonster;
     /* 0x00 */ struct D2UnitDataObjectStrc * pUnitDataObject;
     /* 0x00 */ struct D2UnitDataMissileStrc * pUnitDataMissile;
@@ -133,7 +133,7 @@ struct UNIT {
     /* 0x08 */ struct D2PoolManagerStrc * pMemory;
     /* 0x0C */ uint32_t dwId;
     /* 0x10 */ uD2UnitMode eAnimMode;
-    /* 0x14 */ D2UnitDataUnion pUnitData;
+    /* 0x14 */ D2UnitDataUnion uTypeData;
     /* 0x18 */ eAct nAct;
     /* 0x19 */ uint8_t unk0x19[3]; // alignment padding
     /* 0x1C */ struct ACT * pDrlgAct;

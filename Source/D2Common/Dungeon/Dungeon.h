@@ -108,7 +108,7 @@ void __stdcall AllocDrlgDelete(struct ROOM * pRoom, UNIT_TYPE eUnitType, int32_t
 // @sourcefile .\DUNGEON\Dungeon.cpp
 void __stdcall DrlgRoomFreeDrlgDelete(struct ROOM * pRoom);
 struct D2DrlgDeleteStrc * __stdcall GetDrlgDeleteFromRoom(struct ROOM * pRoom);
-BOOL __stdcall DrlgRoomTestRoomCanUntile(struct ACT * pDrlgAct, struct ROOM * pRoom);
+BOOL __stdcall DrlgRoomTestRoomCanUntile(struct ACT * pAct, struct ROOM * pRoom);
 // Checks if all near rooms in pRoom's adjacency list have the active flag (0x1) set, and that the count matches the RoomEx near count. Used by SendPacketsToClients.
 BOOL __stdcall DrlgRoomAreAllNearRoomsActive(struct ROOM * pRoom);
 int32_t __stdcall DrlgRoomIsUnitInactiveProcessed(struct ROOM * pRoom);

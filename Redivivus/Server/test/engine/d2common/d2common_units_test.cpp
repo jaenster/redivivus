@@ -508,12 +508,12 @@ TEST_CASE("d2common: small unit getters and setters") {
     UNIT * pMonster = Units::AllocUnit(nullptr, UNIT_MONSTER);
     REQUIRE(pMonster != nullptr);
     CHECK(pMonster->eType == UNIT_MONSTER);
-    CHECK(pMonster->pUnitData.pUnitDataMonster != nullptr);
+    CHECK(pMonster->uTypeData.pUnitDataMonster != nullptr);
     CHECK(pMonster->pPath.pDynamicPath == nullptr);
     Units::Free(pMonster);
     UNIT * pItem = Units::AllocUnit(nullptr, UNIT_ITEM);
     REQUIRE(pItem != nullptr);
-    CHECK(pItem->pUnitData.pUnitDataItem == nullptr);
+    CHECK(pItem->uTypeData.pUnitDataItem == nullptr);
     Units::Free(pItem);
     Units::Free(nullptr);
 }

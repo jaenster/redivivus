@@ -157,9 +157,9 @@ TEST_CASE("d2common: Multiple Shot needs a bow, arrows left in the quiver and it
     SE::SetUnitStat(ama, UNITSTAT_mana, 4 << 8, 0);
 
     // A broken bow fails the type check (*psSkillFields is the skill id, not Attack).
-    bow->pUnitData.pUnitDataItem->dwItemFlags = (eD2ItemFlag)0x100;
+    bow->uTypeData.pUnitDataItem->dwItemFlags = (eD2ItemFlag)0x100;
     CHECK(SK::CanUseSkill(ama, pSkill) == 2);
-    bow->pUnitData.pUnitDataItem->dwItemFlags = (eD2ItemFlag)0;
+    bow->uTypeData.pUnitDataItem->dwItemFlags = (eD2ItemFlag)0;
     // Bash needs a melee weapon (itypea1 mele): a bow is not one.
     D2SkillStrc * pBash = Learn(ama, kBash, 1);
     SE::SetUnitStat(ama, UNITSTAT_mana, 100 << 8, 0);

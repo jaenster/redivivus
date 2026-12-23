@@ -1542,7 +1542,7 @@
       "dh": "c2dbe409",
       "paramStorage": [
         [
-          "pGfxInfo",
+          "pInfo",
           "ECX:4"
         ]
       ]

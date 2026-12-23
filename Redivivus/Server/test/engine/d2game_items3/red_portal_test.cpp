@@ -60,17 +60,17 @@ TEST_CASE("d2game items3: a red portal leads where its level's pair is") {
             continue;
         }
         CHECK(LevelOf(pPortal) == tLink.eFrom);
-        CHECK(pPortal->pUnitData.pUnitDataObject->nShrineId == tLink.eTo);
+        CHECK(pPortal->uTypeData.pUnitDataObject->nShrineId == tLink.eTo);
     }
     // The true Horadric tomb's portal leads to Duriel's Lair, and his lair's back to that tomb.
     const int32_t eTomb = (int32_t)D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pGame->pAct[1]);
     if (eTomb > 0) {
         UNIT * pTomb = SpawnIn(pGame, eTomb);
         REQUIRE(pTomb != nullptr);
-        CHECK(pTomb->pUnitData.pUnitDataObject->nShrineId == LEVEL_DurielsLair);
+        CHECK(pTomb->uTypeData.pUnitDataObject->nShrineId == LEVEL_DurielsLair);
         UNIT * pLair = SpawnIn(pGame, LEVEL_DurielsLair);
         if (pLair) {
-            CHECK(pLair->pUnitData.pUnitDataObject->nShrineId == eTomb);
+            CHECK(pLair->uTypeData.pUnitDataObject->nShrineId == eTomb);
         }
     }
 }
@@ -89,7 +89,7 @@ TEST_CASE("d2game items3: an Act V red portal opens its far end one frame later"
         CAPTURE(tLink.eFrom);
         UNIT * pPortal = SpawnIn(pGame, tLink.eFrom);
         REQUIRE(pPortal != nullptr);
-        CHECK(pPortal->pUnitData.pUnitDataObject->nShrineId == tLink.eTo);
+        CHECK(pPortal->uTypeData.pUnitDataObject->nShrineId == tLink.eTo);
         const size_t nFar = ObjectsOf(kRedPortal, tLink.eTo).size();
         // Event 0xb at the next frame: ObjmodeCreateRedPortal links a portal in the far level,
         // flagged 3 (GetObjectPortalFlags | 3).

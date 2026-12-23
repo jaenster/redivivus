@@ -942,7 +942,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT 
     ::UNIT* pPlayer = GAME::Clients::ClientGetControlUnit(pClient, 0);
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
-        GAME::SCmd::SendAssignPlayer(pClient, UnitGetId(pUnit), UnitGetClass(pUnit), pUnit->pUnitData.pUnitDataPlayer->szCharName, ptCoords.x, ptCoords.y);
+        GAME::SCmd::SendAssignPlayer(pClient, UnitGetId(pUnit), UnitGetClass(pUnit), pUnit->uTypeData.ptPlrInfo->szCharName, ptCoords.x, ptCoords.y);
         break;
       case UNIT_ITEM:
         if (FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)) {
@@ -954,8 +954,8 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT 
         }
         break;
       case UNIT_OBJECT:
-        GAME::SCmd::SendNewObject(pClient, 0x51, UNIT_OBJECT, UnitGetId(pUnit), UnitGetClass(pUnit), ptCoords.x, ptCoords.y, UnitGetMode(pUnit), pUnit->pUnitData.pUnitDataObject->nShrineId);
-        if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->SubClass & 4) {
+        GAME::SCmd::SendNewObject(pClient, 0x51, UNIT_OBJECT, UnitGetId(pUnit), UnitGetClass(pUnit), ptCoords.x, ptCoords.y, UnitGetMode(pUnit), pUnit->uTypeData.pUnitDataObject->nShrineId);
+        if (pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->SubClass & 4) {
           GAME::SCmd::SendSetWarpDest(pClient, pUnit);
           if ((int16_t)nClassId == 0x3b) {
             ::UNIT* pOwner = SUnit::FindPortalOwnerUnit(pGame, pUnit);

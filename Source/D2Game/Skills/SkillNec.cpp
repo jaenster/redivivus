@@ -269,7 +269,7 @@ void __fastcall OnCurseExpire(::UNIT * pUnit, eD2States eState, D2StatListExStrc
 
     UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(UNIT::SUnit::GetGamePointer(pUnit), pUnit, 1, eState);
     if (GetTypeInline(pUnit) == UNIT_MONSTER) {
-      D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+      D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : nullptr;
       D2AiGeneralStrc* pAiGeneral = pMonsterData ? pMonsterData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
       Monster::AI::AttachCorrectAiFuncToMonster(UNIT::SUnit::GetGamePointer(pUnit), pUnit, pAiGeneral, 0);
     }
@@ -384,7 +384,7 @@ void __fastcall AssignCurseAiBehavior(::SGAMEDATA * pGame, ::UNIT * pCaster, ::U
         }
     }
 
-    Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr, nFunctionId);
+    Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster ? pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr, nFunctionId);
 }
 
 // 1.14d mac: 00262cfd
@@ -873,7 +873,7 @@ void __fastcall ApplySummonResistPassive(::UNIT * pUnit, ::UNIT * pSummon) {
 }
 
 static inline void SKILLNEC_SetMonsterComponent(::UNIT * pUnit, int nComponent, uint8_t nValue) {
-    D2UnitDataMonsterStrc* pMonsterData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : nullptr;
     if (pMonsterData) {
       pMonsterData->Components[nComponent] = nValue;
     }
@@ -909,7 +909,7 @@ static void __stdcall sSetSkeletonComponentsByMasteryLvl(int32_t bHasShield, int
       const int nComponent = D2_SeedRoll(&pSeedUnit->sSeed) & 3;
       SKILLNEC_SetMonsterComponent(pSkeletonUnit, 0xb, nComponent);
       SKILLNEC_SetMonsterComponent(pSkeletonUnit, 0xc, nComponent);
-      Monster::AI::SetArgsIfNotNeg0x29a(pSkeletonUnit && UnitGetType(pSkeletonUnit) == UNIT_MONSTER && pSkeletonUnit->pUnitData.pUnitDataMonster ? pSkeletonUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : 0, 1, 0, -0x29a);
+      Monster::AI::SetArgsIfNotNeg0x29a(pSkeletonUnit && UnitGetType(pSkeletonUnit) == UNIT_MONSTER && pSkeletonUnit->uTypeData.pUnitDataMonster ? pSkeletonUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : 0, 1, 0, -0x29a);
     } else {
       const char nRightHand = gaSkeletonComponentsByMasteryLvl[nMasteryLvl][8];
       SKILLNEC_SetMonsterComponent(pSkeletonUnit, 5, nRightHand);

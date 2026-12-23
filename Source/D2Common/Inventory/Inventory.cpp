@@ -65,7 +65,7 @@ void __stdcall Unknown2(D2InventoryStrc * pInventory) {
 
 // The item data of an item unit, NULL for anything else.
 static inline D2UnitDataItemStrc * GetItemDataOrNullInline(UNIT * pUnit) {
-    return (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) ? pUnit->pUnitData.pUnitDataItem : nullptr;
+    return (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) ? pUnit->uTypeData.pUnitDataItem : nullptr;
 }
 
 // The inventory node inside an item's data, NULL when pUnit is not an item.
@@ -79,8 +79,8 @@ static inline D2ItemInventoryNodeStrc * GetItemInvNodeInline(UNIT * pUnit) {
 // Returns the item's inventory node (&pItemData->pInventory, D2UnitDataItemStrc +0x5c), not a D2InventoryStrc; NULL when pUnit is not an item or has no item data. Provenance: 1.14d asm 0063a7f0 ADD EAX,0x5c.
 static D2ItemInventoryNodeStrc * sGetItemInventoryNode(UNIT * pUnit) {
     /* Please note that an item can have an inventory, its called sockets (or a
-                         cube) */ if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return &pUnit->pUnitData.pUnitDataItem->sInvNode;
+                         cube) */ if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return &pUnit->uTypeData.pUnitDataItem->sInvNode;
     }
 
     return nullptr;
@@ -92,7 +92,7 @@ static void sUnlinkItemFromList(UNIT * * pItemListHead, UNIT * pItem) {
       return;
     }
 
-    D2UnitDataItemStrc* pData = pItem->pUnitData.pUnitDataItem;
+    D2UnitDataItemStrc* pData = pItem->uTypeData.pUnitDataItem;
     if (!pData) {
       return;
     }
@@ -108,7 +108,7 @@ static void sUnlinkItemFromList(UNIT * * pItemListHead, UNIT * pItem) {
         *pItemListHead = pNode->pNextItem;
       }
     } else if (UnitGetType(pPrev) == UNIT_ITEM) {
-      D2UnitDataItemStrc* pPrevData = pPrev->pUnitData.pUnitDataItem;
+      D2UnitDataItemStrc* pPrevData = pPrev->uTypeData.pUnitDataItem;
       if (pPrevData) {
         D2ItemInventoryNodeStrc* pPrevNode = &pPrevData->sInvNode;
         if (pPrevNode) {
@@ -123,7 +123,7 @@ static void sUnlinkItemFromList(UNIT * * pItemListHead, UNIT * pItem) {
         pItemListHead[1] = pNode->pPrevItem;
       }
     } else if (UnitGetType(pNext) == UNIT_ITEM) {
-      D2UnitDataItemStrc* pNextData = pNext->pUnitData.pUnitDataItem;
+      D2UnitDataItemStrc* pNextData = pNext->uTypeData.pUnitDataItem;
       if (pNextData) {
         D2ItemInventoryNodeStrc* pNextNode = &pNextData->sInvNode;
         if (pNextNode) {
@@ -166,7 +166,7 @@ static void __stdcall sRemoveItemFromGrid(UNIT * pItem, D2InventoryGridInfoStrc 
       return;
     }
 
-    D2UnitDataItemStrc* pItemData = pItem->pUnitData.pUnitDataItem;
+    D2UnitDataItemStrc* pItemData = pItem->uTypeData.pUnitDataItem;
     if (!pItemData) {
       return;
     }
@@ -182,7 +182,7 @@ static void __stdcall sRemoveItemFromGrid(UNIT * pItem, D2InventoryGridInfoStrc 
         pPageList->pFirstItem = pNode->pNextItemInPage;
       }
     } else if (UnitGetType(pPrev) == UNIT_ITEM) {
-      D2UnitDataItemStrc* pPrevData = pPrev->pUnitData.pUnitDataItem;
+      D2UnitDataItemStrc* pPrevData = pPrev->uTypeData.pUnitDataItem;
       if (pPrevData) {
         D2ItemInventoryNodeStrc* pPrevNode = &pPrevData->sInvNode;
         if (pPrevNode) {
@@ -197,7 +197,7 @@ static void __stdcall sRemoveItemFromGrid(UNIT * pItem, D2InventoryGridInfoStrc 
         pPageList->pLastItem = pNode->pPrevItemInPage;
       }
     } else if (UnitGetType(pNext) == UNIT_ITEM) {
-      D2UnitDataItemStrc* pNextData = pNext->pUnitData.pUnitDataItem;
+      D2UnitDataItemStrc* pNextData = pNext->uTypeData.pUnitDataItem;
       if (pNextData) {
         D2ItemInventoryNodeStrc* pNextNode = &pNextData->sInvNode;
         if (pNextNode) {
@@ -370,11 +370,11 @@ BOOL __stdcall CheckDoItemBelongToInventory(D2InventoryStrc * pInventory, UNIT *
     if (UnitGetType(pUnit) != UNIT_ITEM) {
       return 0;
     }
-    if (!pUnit->pUnitData.pUnitDataItem) {
+    if (!pUnit->uTypeData.pUnitDataItem) {
       return 0;
     }
 
-    D2ItemInventoryNodeStrc* ppInventory = &pUnit->pUnitData.pUnitDataItem->sInvNode;
+    D2ItemInventoryNodeStrc* ppInventory = &pUnit->uTypeData.pUnitDataItem->sInvNode;
     if (!ppInventory) {
       return 0;
     }
@@ -446,14 +446,14 @@ static D2InventoryGridInfoStrc * __stdcall sReinitializeInventoryGrid(int32_t nN
     return pGridInfo;
 }
 
-// Links pItem onto the tail of pInventoryStrc's item linked list (pFirstItem/pLastItem chain). Validates that pItem is a unit of type UNIT_ITEM (eUnitType==4) with valid pUnitData and pStatsEx. Sets pUnitDataItem->pInventory to the previous last item and pStatsEx to the inventory pointer.
+// Links pItem onto the tail of pInventoryStrc's item linked list (pFirstItem/pLastItem chain). Validates that pItem is a unit of type UNIT_ITEM (eUnitType==4) with valid uTypeData and pStatsEx. Sets pUnitDataItem->pInventory to the previous last item and pStatsEx to the inventory pointer.
 // 1.14d mac: 001676b1
 static void sAppendItemToList(D2InventoryStrc * pInventoryStrc, UNIT * pItem) {
     if ((pItem ? UnitGetType(pItem) : NUM_UNITTYPE) != UNIT_ITEM) {
       return;
     }
 
-    D2UnitDataItemStrc* pItemData = pItem->pUnitData.pUnitDataItem;
+    D2UnitDataItemStrc* pItemData = pItem->uTypeData.pUnitDataItem;
     if (!pItemData) {
       return;
     }
@@ -466,7 +466,7 @@ static void sAppendItemToList(D2InventoryStrc * pInventoryStrc, UNIT * pItem) {
     UNIT* pPrevLastItem = pInventoryStrc->pLastItem;
     if (pPrevLastItem) {
       if (UnitGetType(pPrevLastItem) == UNIT_ITEM) {
-        D2UnitDataItemStrc* pLastData = pPrevLastItem->pUnitData.pUnitDataItem;
+        D2UnitDataItemStrc* pLastData = pPrevLastItem->uTypeData.pUnitDataItem;
         if (pLastData) {
           D2ItemInventoryNodeStrc* pLastNode = &pLastData->sInvNode;
           if (pLastNode) {
@@ -488,7 +488,7 @@ static void __stdcall sInsertItemInPageList(D2InventoryStrc * pInventory, UNIT *
       return;
     }
 
-    D2UnitDataItemStrc* pItemData = pItem->pUnitData.pUnitDataItem;
+    D2UnitDataItemStrc* pItemData = pItem->uTypeData.pUnitDataItem;
     if (!pItemData) {
       return;
     }
@@ -501,7 +501,7 @@ static void __stdcall sInsertItemInPageList(D2InventoryStrc * pInventory, UNIT *
     UNIT* pLastUnit = pGridInfo->pLastItem;
     if (pLastUnit) {
       if (UnitGetType(pLastUnit) == UNIT_ITEM) {
-        D2UnitDataItemStrc* pLastData = pLastUnit->pUnitData.pUnitDataItem;
+        D2UnitDataItemStrc* pLastData = pLastUnit->uTypeData.pUnitDataItem;
         if (pLastData) {
           D2ItemInventoryNodeStrc* pLastNode = &pLastData->sInvNode;
           if (pLastNode) {
@@ -1338,11 +1338,11 @@ void __stdcall SetCursorItem(D2InventoryStrc * pInventory, UNIT * pItem) {
     if (!pItem) {
       UNIT* pCursorItem_lcl;
       pCursorItem_lcl = pInventory->pCursorItem;
-      if (pCursorItem_lcl && UnitGetType(pCursorItem_lcl) == UNIT_ITEM && pCursorItem_lcl->pUnitData.pUnitDataItem && (ppInventory = &pCursorItem_lcl->pUnitData.pUnitDataItem->sInvNode , ppInventory != 0)) {
+      if (pCursorItem_lcl && UnitGetType(pCursorItem_lcl) == UNIT_ITEM && pCursorItem_lcl->uTypeData.pUnitDataItem && (ppInventory = &pCursorItem_lcl->uTypeData.pUnitDataItem->sInvNode , ppInventory != 0)) {
         RemoveItemFromInventory(pCursorItem_lcl);
         return;
       }
-    } else if (UnitGetType(pItem) == UNIT_ITEM && pItem->pUnitData.pUnitDataItem && (ppInventory = &pItem->pUnitData.pUnitDataItem->sInvNode , ppInventory != 0)) {
+    } else if (UnitGetType(pItem) == UNIT_ITEM && pItem->uTypeData.pUnitDataItem && (ppInventory = &pItem->uTypeData.pUnitDataItem->sInvNode , ppInventory != 0)) {
       pInventory->pCursorItem = pItem;
       ppInventory->pInventory = pInventory;
     }
@@ -1393,7 +1393,7 @@ UNIT * __stdcall FindBackpackItemForStack(D2InventoryStrc * pInventory, UNIT * p
           return nullptr;
         }
 
-        D2UnitDataItemStrc* pItemData = pItem->pUnitData.pUnitDataItem;
+        D2UnitDataItemStrc* pItemData = pItem->uTypeData.pUnitDataItem;
         if (!pItemData) {
           return nullptr;
         }
@@ -1415,7 +1415,7 @@ UNIT * __stdcall FindBackpackItemForStack(D2InventoryStrc * pInventory, UNIT * p
         return nullptr;
       }
 
-      D2UnitDataItemStrc* pItemData = pItem->pUnitData.pUnitDataItem;
+      D2UnitDataItemStrc* pItemData = pItem->uTypeData.pUnitDataItem;
       if (!pItemData) {
         return nullptr;
       }
@@ -1454,7 +1454,7 @@ UNIT * __stdcall FindEquippedItemForStack(D2InventoryStrc * pInventory, UNIT * p
           return nullptr;
         }
 
-        D2UnitDataItemStrc* pItemData = pItem->pUnitData.pUnitDataItem;
+        D2UnitDataItemStrc* pItemData = pItem->uTypeData.pUnitDataItem;
         if (!pItemData) {
           return nullptr;
         }
@@ -1476,7 +1476,7 @@ UNIT * __stdcall FindEquippedItemForStack(D2InventoryStrc * pInventory, UNIT * p
         return nullptr;
       }
 
-      D2UnitDataItemStrc* pItemData = pItem->pUnitData.pUnitDataItem;
+      D2UnitDataItemStrc* pItemData = pItem->uTypeData.pUnitDataItem;
       if (!pItemData) {
         return nullptr;
       }
@@ -1524,7 +1524,7 @@ UNIT * __stdcall FindMatchingScrollBook(D2InventoryStrc * pInventory, UNIT * pSc
           return nullptr;
         }
 
-        D2UnitDataItemStrc* pItemData = pItem->pUnitData.pUnitDataItem;
+        D2UnitDataItemStrc* pItemData = pItem->uTypeData.pUnitDataItem;
         if (!pItemData) {
           return nullptr;
         }
@@ -1546,7 +1546,7 @@ UNIT * __stdcall FindMatchingScrollBook(D2InventoryStrc * pInventory, UNIT * pSc
         return nullptr;
       }
 
-      D2UnitDataItemStrc* pItemData = pItem->pUnitData.pUnitDataItem;
+      D2UnitDataItemStrc* pItemData = pItem->uTypeData.pUnitDataItem;
       if (!pItemData) {
         return nullptr;
       }
@@ -2104,7 +2104,7 @@ UNIT * __stdcall FindItemByType(D2InventoryStrc * pInventory, int nItemType, UNI
           return nullptr;
         }
 
-        pItemData = pCurItem->pUnitData.pUnitDataItem;
+        pItemData = pCurItem->uTypeData.pUnitDataItem;
         if (!pItemData) {
           return nullptr;
         }
@@ -2133,7 +2133,7 @@ UNIT * __stdcall FindItemByType(D2InventoryStrc * pInventory, int nItemType, UNI
         return nullptr;
       }
 
-      pItemData = pCurItem->pUnitData.pUnitDataItem;
+      pItemData = pCurItem->uTypeData.pUnitDataItem;
       if (!pItemData) {
         return nullptr;
       }
@@ -2171,7 +2171,7 @@ UNIT * __stdcall GetEquippedItemByType(D2InventoryStrc * pInventory, eD2ItemType
           return nullptr;
         }
 
-        D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+        D2UnitDataItemStrc* pItemData = pUnit->uTypeData.pUnitDataItem;
         if (!pItemData) {
           return nullptr;
         }
@@ -2206,7 +2206,7 @@ UNIT * __stdcall GetEquippedItemByType(D2InventoryStrc * pInventory, eD2ItemType
         return nullptr;
       }
 
-      D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+      D2UnitDataItemStrc* pItemData = pUnit->uTypeData.pUnitDataItem;
       if (!pItemData) {
         return nullptr;
       }
@@ -2257,7 +2257,7 @@ UNIT * __stdcall FindItemByCodeInMain(D2InventoryStrc * pInventory, uint32_t nIt
           return nullptr;
         }
 
-        pItemData = pGridInfo->pUnitData.pUnitDataItem;
+        pItemData = pGridInfo->uTypeData.pUnitDataItem;
         if (!pItemData) {
           return nullptr;
         }
@@ -2292,7 +2292,7 @@ UNIT * __stdcall FindItemByCodeInMain(D2InventoryStrc * pInventory, uint32_t nIt
             return nullptr;
           }
 
-          pItemData = pGridInfo->pUnitData.pUnitDataItem;
+          pItemData = pGridInfo->uTypeData.pUnitDataItem;
           if (!pItemData) {
             break;
           }
@@ -2349,7 +2349,7 @@ UNIT * __stdcall FindItemByCodeInStash(D2InventoryStrc * pInventory, uint32_t nI
           return nullptr;
         }
 
-        pItemData = pCurItem->pUnitData.pUnitDataItem;
+        pItemData = pCurItem->uTypeData.pUnitDataItem;
         if (!pItemData) {
           return nullptr;
         }
@@ -2384,7 +2384,7 @@ UNIT * __stdcall FindItemByCodeInStash(D2InventoryStrc * pInventory, uint32_t nI
             return nullptr;
           }
 
-          pItemData = pCurItem->pUnitData.pUnitDataItem;
+          pItemData = pCurItem->uTypeData.pUnitDataItem;
           if (!pItemData) {
             break;
           }
@@ -2456,7 +2456,7 @@ int32_t __stdcall CountEquippedSetItems(D2InventoryStrc * pInventory, int32_t nI
       if (UnitGetType(pUnit) != UNIT_ITEM) {
         return nCount;
       }
-      pItemData = pUnit->pUnitData.pUnitDataItem;
+      pItemData = pUnit->uTypeData.pUnitDataItem;
       if (!pItemData) {
         return nCount;
       }
@@ -4371,7 +4371,7 @@ int32_t __stdcall ItemGetItemDataD2InventoryGridType(UNIT * pUnit) {
 
 static inline D2UnitDataItemStrc * GetItemDataInline(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-        return pUnit->pUnitData.pUnitDataItem;
+        return pUnit->uTypeData.pUnitDataItem;
     }
     return nullptr;
 }

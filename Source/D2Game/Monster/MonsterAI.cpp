@@ -510,8 +510,8 @@ BOOL __fastcall AiSetSwitchAiTargetParams(::UNIT * pUnit, int32_t nSwitchAiMode,
     }
 
     if (sUnitHasSwitchAiSet(pUnit)) {
-      if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-        D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+      if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+        D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
         pMonsterData->nAiRelated2 = nSwitchAiMode;
         pMonsterData->nAiRelated1 = nTargetGUID;
         return 1;
@@ -523,7 +523,7 @@ BOOL __fastcall AiSetSwitchAiTargetParams(::UNIT * pUnit, int32_t nSwitchAiMode,
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-        return pUnit->pUnitData.pUnitDataMonster;
+        return pUnit->uTypeData.pUnitDataMonster;
     }
     return nullptr;
 }
@@ -573,8 +573,8 @@ uint32_t __fastcall NpcStateIsntZero(::UNIT * pUnit, ::UNIT * pPlayer) {
     }
 
     D2MonsterAiStrc* pMonsterAi = nullptr;
-    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      pMonsterAi = pUnit->uTypeData.pUnitDataMonster->pMonsterAi;
     }
     if (!pMonsterAi) {
       return 0;
@@ -603,11 +603,11 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, ::UNIT * pUnit, fpAiClear fpFunc
     uint32_t nUnitGUID;
     UNIT_TYPE eUnitType;
     D2MonsterAiSubStrc* pNext;
-    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    D2MonsterAiStrc* pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+    D2MonsterAiStrc* pMonsterAi = pUnit->uTypeData.pUnitDataMonster->pMonsterAi;
     if (!pMonsterAi) {
       return;
     }
@@ -634,7 +634,7 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, ::UNIT * pUnit, fpAiClear fpFunc
 // codegen-chosen: a forced-inline component setter testing the null-guarded type first, as the original's accessor writes it.
 static D2_FORCEINLINE void MERC_SetMonsterComponent(::UNIT * pUnit, int nComponent, uint8_t nValue) {
     if ((!pUnit ? 6 : (int)UnitGetType(pUnit)) == UNIT_MONSTER) {
-      D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
       if (pMonsterData) {
         pMonsterData->Components[nComponent] = nValue;
       }

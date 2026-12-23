@@ -105,8 +105,8 @@ TEST_CASE("items4: FreeUnusedItems frees the act's ground items whose despawn fr
     if (pGame->dwGameFrame < 16) {
         pGame->dwGameFrame = 16;
     }
-    pOld->pUnitData.pUnitDataItem->nActionStamp = (int)pGame->dwGameFrame;
-    pNew->pUnitData.pUnitDataItem->nActionStamp = (int)pGame->dwGameFrame + 100000;
+    pOld->uTypeData.pUnitDataItem->nActionStamp = (int)pGame->dwGameFrame;
+    pNew->uTypeData.pUnitDataItem->nActionStamp = (int)pGame->dwGameFrame + 100000;
     // Another act that is not loaded is skipped.
     Drop::FreeUnusedItems(pGame, 4);
     if (!pGame->pAct[4]) {

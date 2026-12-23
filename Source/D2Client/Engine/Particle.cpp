@@ -32,17 +32,17 @@ namespace D2Client::Engine::Particle {
 // @sourcefile .\ENGINE\Particle.cpp
 // 1.14d mac: 0006babe
 void __stdcall AllocParticle(::UNIT * pUnit) {
-    D2ParticleStrc* pToken = Gfx::GetParticleFromUnit(pUnit);
-    if (!pToken) {
-      pToken = D2_NEW_AT(D2ParticleStrc, ".\\ENGINE\\Particle.cpp", 0x48);
-      if (!pToken) {
+    D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
+    if (!pParticle) {
+      pParticle = D2_NEW_AT(D2ParticleStrc, ".\\ENGINE\\Particle.cpp", 0x48);
+      if (!pParticle) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
         exit(-1);
       }
     }
 
-    memset(pToken, 0, sizeof(*pToken));
-    Gfx::SetParticle(pUnit, pToken);
+    memset(pParticle, 0, sizeof(*pParticle));
+    Gfx::SetParticle(pUnit, pParticle);
 }
 
 // @sourcefile .\ENGINE\Particle.cpp
@@ -276,18 +276,18 @@ void __stdcall UpdatePosition(::UNIT * pUnit) {
         }
       }
     } else if (nFlags & 0x10) {
-      ::UNIT* pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit);
-      if (pOwner) {
+      ::UNIT* pSourceUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit);
+      if (pSourceUnit) {
         int32_t nSpriteOffsetX = 0;
         int32_t nSpriteOffsetY = 0;
         int nSpriteLayer = 8;
         switch (!pUnit ? NUM_UNITTYPE : UnitGetType(pUnit)) {
           case UNIT_MISSILE:
-            if (UnitGetType(pOwner) != UNIT_MONSTER) {
+            if (UnitGetType(pSourceUnit) != UNIT_MONSTER) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a9);
               exit(-1);
             }
-            if (UnitGetMode(pOwner) == eD2MonsterAnimMode_ns::Death || UnitGetMode(pOwner) == eD2MonsterAnimMode_ns::Dead) {
+            if (UnitGetMode(pSourceUnit) == eD2MonsterAnimMode_ns::Death || UnitGetMode(pSourceUnit) == eD2MonsterAnimMode_ns::Dead) {
               return;
             }
           case UNIT_MONSTER:
@@ -295,14 +295,14 @@ void __stdcall UpdatePosition(::UNIT * pUnit) {
             break;
         }
 
-        Gfx::GetUnitSpriteOffset(pOwner, nSpriteLayer, &nSpriteOffsetX, &nSpriteOffsetY);
+        Gfx::GetUnitSpriteOffset(pSourceUnit, nSpriteLayer, &nSpriteOffsetX, &nSpriteOffsetY);
         pParticle->nX = nSpriteOffsetX;
         pParticle->nScreenOffsetZ = nSpriteOffsetY;
         if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
           pParticle->nScreenOffsetZ += 10;
         }
-        pParticle->nX += GetX(pOwner);
-        pParticle->nScreenOffsetZ += GetScreenZ(pOwner);
+        pParticle->nX += GetX(pSourceUnit);
+        pParticle->nScreenOffsetZ += GetScreenZ(pSourceUnit);
         pParticle->nPosX = pParticle->nX;
         pParticle->nPosY = pParticle->nY;
         D2Common::Drlg::Transform::ScreenToWorldShift5(&pParticle->nPosX, &pParticle->nPosY);

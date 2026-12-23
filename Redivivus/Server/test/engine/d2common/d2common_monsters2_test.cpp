@@ -64,7 +64,7 @@ TestMonster * MakeMonster(int nClassId, int nX, int nY) {
     t->u.eType = UNIT_MONSTER;
     t->u.nClassId = nClassId;
     t->u.pPath.pDynamicPath = &t->path;
-    t->u.pUnitData.pUnitDataMonster = &t->data;
+    t->u.uTypeData.pUnitDataMonster = &t->data;
     t->path.Coords.tFixed.x = (nX << 16) | 0x8000;
     t->path.Coords.tFixed.y = (nY << 16) | 0x8000;
     return t;
@@ -345,7 +345,7 @@ TEST_CASE("d2common: a super-unique name is copied into the monster") {
     Mon::SetSuperUniqueName(&t->u, wszCopy);
     CHECK(t->data.pPathParamOrName.wszMonsterName == nullptr);
     t->u.eType = UNIT_MONSTER;
-    t->u.pUnitData.pUnitDataMonster = nullptr;
+    t->u.uTypeData.pUnitDataMonster = nullptr;
     Mon::SetSuperUniqueName(&t->u, wszCopy);
     Mon::SetSuperUniqueName(nullptr, wszCopy);
     CHECK(t->data.pPathParamOrName.wszMonsterName == nullptr);
@@ -376,7 +376,7 @@ TEST_CASE("d2common: a monster's light radius is its brightest drawn item") {
         CAPTURE(nClass);
         CHECK(Mon::GetMaxLightRadiusFromEquipment(&t->u) == nExpected);
     }
-    t->u.pUnitData.pUnitDataMonster = nullptr;
+    t->u.uTypeData.pUnitDataMonster = nullptr;
     CHECK(Mon::GetMaxLightRadiusFromEquipment(&t->u) == 0);
     t->u.eType = UNIT_PLAYER;
     CHECK(Mon::GetMaxLightRadiusFromEquipment(&t->u) == 0);

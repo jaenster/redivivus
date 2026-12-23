@@ -148,9 +148,9 @@ TEST_CASE("d2common: missile level, skill, frames and flags round trip and clamp
     REQUIRE(t.pTarget != nullptr);
     UNIT * pMissile = FireAt(t, kArrow, 3);
     REQUIRE(pMissile != nullptr);
-    REQUIRE(pMissile->pUnitData.pUnitDataMissile != nullptr);
+    REQUIRE(pMissile->uTypeData.pUnitDataMissile != nullptr);
     D2UnitDataMissileStrc tSaved;
-    memcpy(&tSaved, pMissile->pUnitData.pUnitDataMissile, sizeof(tSaved));
+    memcpy(&tSaved, pMissile->uTypeData.pUnitDataMissile, sizeof(tSaved));
 
     CHECK(Mi::GetClassId(pMissile) == kArrow);
     CHECK(Mi::GetLevel(pMissile) == 3);
@@ -218,11 +218,11 @@ TEST_CASE("d2common: missile level, skill, frames and flags round trip and clamp
     CHECK(Mi::GetStream(pMissile) == &tStream);
 
     // Allocating again keeps the data the missile has.
-    D2UnitDataMissileStrc * pData = pMissile->pUnitData.pUnitDataMissile;
+    D2UnitDataMissileStrc * pData = pMissile->uTypeData.pUnitDataMissile;
     Mi::AllocMissileData(pMissile);
-    CHECK(pMissile->pUnitData.pUnitDataMissile == pData);
+    CHECK(pMissile->uTypeData.pUnitDataMissile == pData);
 
-    memcpy(pMissile->pUnitData.pUnitDataMissile, &tSaved, sizeof(tSaved));
+    memcpy(pMissile->uTypeData.pUnitDataMissile, &tSaved, sizeof(tSaved));
     CHECK(Mi::GetLevel(pMissile) == 3);
 }
 
@@ -231,7 +231,7 @@ TEST_CASE("d2common: missile getters answer defaults for other units and null") 
     D2cScope tScope;
     UNIT * pMonster = D2cSpawnMonster(19, 0, 0);
     REQUIRE(pMonster != nullptr);
-    void * pMonsterData = pMonster->pUnitData.pUnitDataMonster;
+    void * pMonsterData = pMonster->uTypeData.pUnitDataMonster;
     const int16_t nAnimSpeed = pMonster->nAnimSpeed;
     for (UNIT * p : {pMonster, (UNIT *)nullptr}) {
         CHECK(Mi::GetFlags(p) == 0);
@@ -273,14 +273,14 @@ TEST_CASE("d2common: missile getters answer defaults for other units and null") 
         Mi::AllocMissileData(p);
         Mi::FreeMissileData(p);
     }
-    CHECK(pMonster->pUnitData.pUnitDataMonster == pMonsterData);
+    CHECK(pMonster->uTypeData.pUnitDataMonster == pMonsterData);
     CHECK(pMonster->nAnimSpeed == nAnimSpeed);
 
     // A missile without its data: getters default, setters do nothing, damage is at level 0.
     UNIT * pArrow = D2cFire(pMonster, kArrow, 4, D2cX(pMonster) + 6, D2cY(pMonster));
     REQUIRE(pArrow != nullptr);
-    D2UnitDataMissileStrc * pData = pArrow->pUnitData.pUnitDataMissile;
-    pArrow->pUnitData.pUnitDataMissile = nullptr;
+    D2UnitDataMissileStrc * pData = pArrow->uTypeData.pUnitDataMissile;
+    pArrow->uTypeData.pUnitDataMissile = nullptr;
     Mi::SetTotalFrames(pArrow, 5);
     Mi::SetCurrentFrame(pArrow, 5);
     Mi::SetActivateFrame(pArrow, 5);
@@ -304,7 +304,7 @@ TEST_CASE("d2common: missile getters answer defaults for other units and null") 
     tData.nFlags = 5;
     Mi::SetDamageStats(nullptr, pArrow, &tData, 2);
     CHECK(D2cStat(pArrow, UNITSTAT_level) == 2);
-    pArrow->pUnitData.pUnitDataMissile = pData;
+    pArrow->uTypeData.pUnitDataMissile = pData;
     CHECK(Mi::GetLevel(pArrow) == 4);
 }
 
@@ -316,7 +316,7 @@ TEST_CASE("d2common: a missile's owner and homing target are stored by type and 
     UNIT * pMissile = FireAt(t, kArrow, 1);
     REQUIRE(pMissile != nullptr);
     D2UnitDataMissileStrc tSaved;
-    memcpy(&tSaved, pMissile->pUnitData.pUnitDataMissile, sizeof(tSaved));
+    memcpy(&tSaved, pMissile->uTypeData.pUnitDataMissile, sizeof(tSaved));
 
     // missiles.txt arrow has flag bit 0 set: its owner is kept.
     REQUIRE((Txt(kArrow)->aFlagBytes[0] & 1) != 0);
@@ -327,7 +327,7 @@ TEST_CASE("d2common: a missile's owner and homing target are stored by type and 
     CHECK(Mi::CheckUnitIfOwner(pMissile, t.pTarget) == 1);
     CHECK(Mi::CheckUnitIfOwner(pMissile, t.pShooter) == 0);
     Mi::SetOwner(pMissile, nullptr);
-    const int32_t nOwnerGuid = pMissile->pUnitData.pUnitDataMissile->nOwnerGUID;
+    const int32_t nOwnerGuid = pMissile->uTypeData.pUnitDataMissile->nOwnerGUID;
     CHECK(nOwnerGuid == -1);
     CHECK(Mi::CheckUnitIfOwner(pMissile, t.pTarget) == 0);
     Mi::SetOwner(pMissile, t.pShooter);
@@ -355,7 +355,7 @@ TEST_CASE("d2common: a missile's owner and homing target are stored by type and 
     CHECK(nType == UNIT_PLAYER);
     CHECK(nGuid == -1);
 
-    memcpy(pMissile->pUnitData.pUnitDataMissile, &tSaved, sizeof(tSaved));
+    memcpy(pMissile->uTypeData.pUnitDataMissile, &tSaved, sizeof(tSaved));
 }
 
 TEST_CASE("d2common: a missile's size and hit class come from missiles.txt") {

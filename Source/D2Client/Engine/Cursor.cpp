@@ -441,7 +441,7 @@ void __stdcall UIDrawCursorIcon() {
 // 1.14d mac: 00063534
 void __stdcall DrawCursor() {
     int nSpriteLoaded;
-    D2GfxDataStrc sGfxData;
+    D2GfxDataStrc tCelContext;
     int nOutValue;
     ::UNIT* pUnit = pCursorItem;
     if (!gnCursorInitialized) {
@@ -451,17 +451,17 @@ void __stdcall DrawCursor() {
       CursorData[nCursorDataIndex].pFunction();
     } else {
       int32_t nResult;
-      memset(&sGfxData, 0, sizeof(sGfxData));
-      nResult = Engine::GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, 0, 0, &nOutValue, '\x01', -1);
+      memset(&tCelContext, 0, sizeof(tCelContext));
+      nResult = Engine::GfxUtil::DC6AssignParams(&tCelContext, pUnit, nullptr, 0, 0, &nOutValue, '\x01', -1);
       if (nResult) {
-        nSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
+        nSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&tCelContext, 0, 1);
         if (nSpriteLoaded) {
-          if (!sGfxData.hCel) {
+          if (!tCelContext.hCel) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27d);
             exit(-1);
           }
 
-          Engine::Gfx::DrawItemGfx(pCursorItem, gnCursorType - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.hCel) >> 1) + MouseX, MouseY - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.hCel) >> 1));
+          Engine::Gfx::DrawItemGfx(pCursorItem, gnCursorType - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(tCelContext.hCel) >> 1) + MouseX, MouseY - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(tCelContext.hCel) >> 1));
           return;
         }
       }

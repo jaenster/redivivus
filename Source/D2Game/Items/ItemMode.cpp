@@ -196,8 +196,8 @@ void __fastcall Unknown1(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 }
 
 D2MonStatsTxt * __fastcall GetMonsterData(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      return pUnit->uTypeData.pUnitDataMonster->pMonStatsTxt;
     }
 
     return nullptr;
@@ -1957,7 +1957,7 @@ void __fastcall RecalcAndRefreshInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, u
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bc8e3
 void __fastcall DeleteItemFromInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem, int32_t bSendRemovePacket) {
-    ::UNIT* pItemInInv;
+    ::UNIT* pRemove;
     SCLIENT* pClient;
     int32_t nPageResult;
     D2InventoryStrc* pInventory;
@@ -1976,12 +1976,12 @@ void __fastcall DeleteItemFromInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
     }
 
     pInventory = pUnit->pInventory;
-    pItemInInv = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
-    if (!pItemInInv) {
+    pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+    if (!pRemove) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf76);
       exit(-1);
     } else {
-      if (pItem != pItemInInv) {
+      if (pItem != pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf77);
         exit(-1);
       }
@@ -2485,7 +2485,7 @@ BOOL __fastcall TryPlaceInBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemG
 // 1.14d mac: 001be2be
 BOOL __fastcall BeltSwapItem(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemGUID, DWORD nBeltSlot, BOOL * pbBadParams) {
     ::UNIT* pExistingBeltItem;
-    ::UNIT* pInvOwner;
+    ::UNIT* pRemove;
     uint32_t nSlotX;
     BOOL bPlaced;
     int32_t nLine;
@@ -2523,11 +2523,11 @@ BOOL __fastcall BeltSwapItem(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemGUI
       }
 
       pInventory = pUnit->pInventory;
-      pInvOwner = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pExistingBeltItem);
-      if (!pInvOwner) {
+      pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pExistingBeltItem);
+      if (!pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12b8);
         exit(-1);
-      } else if (pExistingBeltItem != pInvOwner) {
+      } else if (pExistingBeltItem != pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12b9);
         exit(-1);
       } else {
@@ -3967,18 +3967,18 @@ void __fastcall RemoveItemFromBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT *
       uint32_t nFlags = 0;
       D2Common::ITEMS::Items::SetServerSideFlag(&nFlags, 0x20, 1);
       GAME::SCmd::SendItemRemoveFromBelt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xc1f), pUnit, pItem, (eD2ItemFlag)nFlags);
-      ::UNIT* pRemoved = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
-      if (!pRemoved) {
+      ::UNIT* pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+      if (!pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc22);
         exit(-1);
       }
-      if (pItem != pRemoved) {
+      if (pItem != pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc23);
         exit(-1);
       }
 
       D2Common::INVENTORY::Inventory::OnBeltChanged(pInventory, D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem));
-      D2Common::Units::ChangeAnimMode(pRemoved, 4);
+      D2Common::Units::ChangeAnimMode(pRemove, 4);
       RemoveItemStates(pUnit, pItem);
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_INVENTORY);
       if (ITEMMODE_ItemToInventoryInline(".\\ITEMS\\ItemMode.cpp", 0xc29, pGame, pUnit, UnitGetId(pItem), 0, 0, 1, 1, nullptr)) {
@@ -4001,7 +4001,7 @@ void __fastcall RemoveItemFromBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT *
 // 1.14d mac: 001bad4c
 BOOL __fastcall TakeItemFromBodyLoc(::SGAMEDATA * pGame, ::UNIT * pUnit, EINVBODYLOC eBodyLoc, int32_t bRemoveItem, uint32_t * pbBadParams) {
     bool bIsDisabled;
-    ::UNIT* pItemInInv;
+    ::UNIT* pRemove;
     int32_t nEquipActionResult;
     eD2ItemTypes eItemType;
     BOOL bHasSocketed;
@@ -4025,8 +4025,8 @@ BOOL __fastcall TakeItemFromBodyLoc(::SGAMEDATA * pGame, ::UNIT * pUnit, EINVBOD
       exit(-1);
     }
 
-    pItemInInv = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
-    if (pItemInInv) {
+    pRemove = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
+    if (pRemove) {
       return 0;
     }
 
@@ -4055,18 +4055,18 @@ BOOL __fastcall TakeItemFromBodyLoc(::SGAMEDATA * pGame, ::UNIT * pUnit, EINVBOD
 
     D2Common::ITEMS::Items::Unknown1(pUnit, pEquippedItem);
     D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pEquippedItem);
-    pItemInInv = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pEquippedItem);
-    if (!pItemInInv) {
+    pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pEquippedItem);
+    if (!pRemove) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc76);
       exit(-1);
     } else {
-      if (pEquippedItem != pItemInInv) {
+      if (pEquippedItem != pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc77);
         exit(-1);
       }
 
       D2Common::INVENTORY::Inventory::Unknown5(pInventory, nBodyLoc);
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pItemInInv);
+      eItemType = D2Common::ITEMS::Items::GetItemDataType(pRemove);
       if (eItemType == ITEMTYPE_Belt) {
         RemoveItemFromBelt(pGame, pUnit, nullptr);
       }
@@ -4170,12 +4170,12 @@ lFailed:
 
     D2Common::ITEMS::Items::Unknown1(pUnit, pBodyLocItem);
     D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pBodyLocItem);
-    ::UNIT* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pBodyLocItem);
-    if (!pRemovedItem) {
+    ::UNIT* pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pBodyLocItem);
+    if (!pRemove) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcee);
       exit(-1);
     }
-    if (pBodyLocItem != pRemovedItem) {
+    if (pBodyLocItem != pRemove) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcef);
       exit(-1);
     }
@@ -4611,13 +4611,13 @@ int __fastcall ExchangeInventoryItem(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD 
     }
 
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    ::UNIT* pRemovedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pDestItem);
-    if (!pRemovedItem) {
+    ::UNIT* pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pDestItem);
+    if (!pRemove) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xf12);
       exit(-1);
     }
 
-    if (pDestItem != pRemovedItem) {
+    if (pDestItem != pRemove) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xf13);
       exit(-1);
     }
@@ -5160,7 +5160,7 @@ BOOL __fastcall PlaceItemInCube(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nCu
 BOOL __fastcall EquipStoredItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnitGUID, EINVBODYLOC eBodyLoc) {
     bool bIsDisabled;
     BOOL nEquipResult;
-    ::UNIT* pVerifiedItem;
+    ::UNIT* pRemove;
     uint32_t bIsCharm;
     int32_t nPageResult;
     D2InventoryStrc* pInventory;
@@ -5192,11 +5192,11 @@ BOOL __fastcall EquipStoredItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUn
     }
 
     pInventory = pUnit->pInventory;
-    pVerifiedItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
-    if (!pVerifiedItem) {
+    pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+    if (!pRemove) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1512);
       exit(-1);
-    } else if (pItem != pVerifiedItem) {
+    } else if (pItem != pRemove) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1513);
       exit(-1);
     } else {

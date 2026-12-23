@@ -356,7 +356,7 @@ TEST_CASE("quests: A1Q4 the guard timer removes Cain from Tristram") {
     // TimerRemoveCainFromTristram: every cain1 handled, the timer flag cleared, done (1). A Cain with
     // no AI sub-state dies (mode Death) and arms the portal.
     pBlock->sSub.bRogueGuardTimerArmed = true;
-    const bool bHadSub = D2Game::Monster::MonsterAI::HasAiSub(tCain.Get()->pUnitData.pUnitDataMonster->pMonsterAi) != 0;
+    const bool bHadSub = D2Game::Monster::MonsterAI::HasAiSub(tCain.Get()->uTypeData.pUnitDataMonster->pMonsterAi) != 0;
     CHECK(A1Q4::TimerRemoveCainFromTristram(tPlayer.pGame, pQuest) == 1);
     CHECK_FALSE(pBlock->sSub.bRogueGuardTimerArmed);
     if (!bHadSub) {

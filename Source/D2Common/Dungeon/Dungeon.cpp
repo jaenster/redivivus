@@ -179,14 +179,14 @@ UNIT * __stdcall TakeStairsInternal(ROOM * pRoom, eD2LevelId eLevelId, D2LvlWarp
 
     int nOrth;
     D2LvlWarpTxt* pWarpTxt;
-    ROOM* pDestRoom = Drlg::DrlgRoom::GetWarpDestinationRoom(pRoom->pRoomEx, eLevelId, &nOrth, &pWarpTxt);
-    if (!pDestRoom) {
+    ROOM* pRoomDest = Drlg::DrlgRoom::GetWarpDestinationRoom(pRoom->pRoomEx, eLevelId, &nOrth, &pWarpTxt);
+    if (!pRoomDest) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x71);
       exit(-1);
     }
 
     UNIT* pWarp;
-    for (pWarp = pDestRoom->pUnitList; pWarp; pWarp = pWarp->ptRoomNext) {
+    for (pWarp = pRoomDest->pUnitList; pWarp; pWarp = pWarp->ptRoomNext) {
       UNIT_TYPE eType = GetTypeInline(pWarp);
       int nClassId = GetClassIdInline(pWarp); // steer-ok: the original reads the type and the class id together, before the type test
       if (eType == UNIT_ROOMTILE && nClassId == nOrth) {
@@ -880,12 +880,12 @@ ROOM * __stdcall DrlgRoomGetActMiscSubA0FromRoom(ACT * pDrlgAct, ROOM * pRoom) {
     }
 }
 
-BOOL __stdcall DrlgRoomTestRoomCanUntile(ACT * pDrlgAct, ROOM * pRoom) {
+BOOL __stdcall DrlgRoomTestRoomCanUntile(ACT * pAct, ROOM * pRoom) {
     BOOL bCanUntile;
-    if (!pDrlgAct) {
+    if (!pAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3dd);
       exit(-1);
-    } else if (pDrlgAct->fClient) {
+    } else if (pAct->fClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3de);
       exit(-1);
     } else {

@@ -829,25 +829,25 @@ static void sApplyStaticLightWithShadow(D2LightMapStrc * pLightMap) {
 }
 
 // 1.14d mac: 000624b1
-static void sApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
-    if (pLightMap->nRadiusX <= 0 || pLightMap->nRadiusX >= 0x100) {
+static void sApplyCollisionOccludedLight(D2LightMapStrc * pLight) {
+    if (pLight->nRadiusX <= 0 || pLight->nRadiusX >= 0x100) {
       return;
     }
 
-    int nCellSpan = pLightMap->nRadiusX * 2 >> 3;
+    int nCellSpan = pLight->nRadiusX * 2 >> 3;
     memset(gLightMapBuffer, 0, 0x1000);
-    int nRadiusCells = pLightMap->nRadiusX >> 3;
-    int nGridCellX = pLightMap->nGridX >> 3;
-    int nGridCellY = pLightMap->nGridY >> 3;
-    if (pLightMap->eUnitType == NUM_UNITTYPE) {
+    int nRadiusCells = pLight->nRadiusX >> 3;
+    int nGridCellX = pLight->nGridX >> 3;
+    int nGridCellY = pLight->nGridY >> 3;
+    if (pLight->eUnitType == NUM_UNITTYPE) {
       return;
     }
 
     ::UNIT* pUnit;
-    if (pLightMap->bServerSideUnit) {
-      pUnit = UNIT::CUnit::FindServerSideUnit(pLightMap->nUnitGUID, pLightMap->eUnitType);
+    if (pLight->bServerSideUnit) {
+      pUnit = UNIT::CUnit::FindServerSideUnit(pLight->nUnitGUID, pLight->eUnitType);
     } else {
-      pUnit = UNIT::CUnit::UnitGetFromId(pLightMap->nUnitGUID, pLightMap->eUnitType);
+      pUnit = UNIT::CUnit::UnitGetFromId(pLight->nUnitGUID, pLight->eUnitType);
     }
     if (!pUnit) {
       return;
@@ -879,43 +879,43 @@ static void sApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
         int nUpY = (nGridCellY + nStep) * 8 + 4;
         int nDnX = (nGridCellX - nStep) * 8 + 4;
         int nDnY = (nGridCellY - nStep) * 8 + 4;
-        sCalcInterpolationDir(nDnX, nBotY, pLightMap);
+        sCalcInterpolationDir(nDnX, nBotY, pLight);
         sInterpolateCell(0x20 - nStep, nLo);
-        sCalcInterpolationDir(nUpX, nBotY, pLightMap);
+        sCalcInterpolationDir(nUpX, nBotY, pLight);
         sInterpolateCell(0x20 + nStep, nLo);
-        sCalcInterpolationDir(nDnX, nTopY, pLightMap);
+        sCalcInterpolationDir(nDnX, nTopY, pLight);
         sInterpolateCell(0x20 - nStep, nHi);
-        sCalcInterpolationDir(nUpX, nTopY, pLightMap);
+        sCalcInterpolationDir(nUpX, nTopY, pLight);
         sInterpolateCell(0x20 + nStep, nHi);
-        sCalcInterpolationDir(nTopX, nDnY, pLightMap);
+        sCalcInterpolationDir(nTopX, nDnY, pLight);
         sInterpolateCell(nHi, 0x20 - nStep);
-        sCalcInterpolationDir(nTopX, nUpY, pLightMap);
+        sCalcInterpolationDir(nTopX, nUpY, pLight);
         sInterpolateCell(nHi, 0x20 + nStep);
-        sCalcInterpolationDir(nBotX, nDnY, pLightMap);
+        sCalcInterpolationDir(nBotX, nDnY, pLight);
         sInterpolateCell(nLo, 0x20 - nStep);
-        sCalcInterpolationDir(nBotX, nUpY, pLightMap);
+        sCalcInterpolationDir(nBotX, nUpY, pLight);
         sInterpolateCell(nLo, 0x20 + nStep);
       }
     }
 
-    if (pLightMap->fStaticValid) {
+    if (pLight->fStaticValid) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
       exit(-1);
     }
-    if (!pLightMap->pnStaticMap) {
+    if (!pLight->pnStaticMap) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x455);
       exit(-1);
     }
 
-    int nOffset = 0x20 - (pLightMap->nRadiusX >> 3);
-    int* pDstPixel = pLightMap->pnStaticMap;
+    int nOffset = 0x20 - (pLight->nRadiusX >> 3);
+    int* pDstPixel = pLight->pnStaticMap;
     for (int nY = 0; nY <= nCellSpan; nY++) {
       for (int nX = 0; nX <= nCellSpan; nX++) {
         *pDstPixel++ = gLightMapBuffer[(nOffset + nY) * 0x40 + nOffset + nX];
       }
     }
 
-    pLightMap->fStaticValid = 1;
+    pLight->fStaticValid = 1;
 }
 
 static void sApplyLightWithPixelMap(D2LightMapStrc * pLight) {

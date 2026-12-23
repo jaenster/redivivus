@@ -7967,12 +7967,12 @@ placed:
         }
       } else {
         if (nPage == 3) {
-          D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pHandItem ? -1 : UnitGetClass(pHandItem));
-          if (!pItemsTxt) {
+          D2ItemsTxt* pItemStats = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pHandItem ? -1 : UnitGetClass(pHandItem));
+          if (!pItemStats) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x163a);
             exit(-1);
           }
-          if (pItemsTxt->dwCode == 0x20786f62) {
+          if (pItemStats->dwCode == 0x20786f62) {
             return 1;
           }
         }

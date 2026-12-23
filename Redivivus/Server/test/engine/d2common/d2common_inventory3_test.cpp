@@ -358,7 +358,7 @@ TEST_CASE("d2common: a two-hander answers for the other arm and its weapon class
     Inv::GetCurrentItemOnBodyLocation(barb, barb->pInventory, &pOut, kRightArm);
     CHECK(pOut == nullptr);
     // A broken item does not count for the weapon class.
-    sword->pUnitData.pUnitDataItem->dwItemFlags = (eD2ItemFlag)0x100;
+    sword->uTypeData.pUnitDataItem->dwItemFlags = (eD2ItemFlag)0x100;
     CHECK(Inv::HasEquippedWeaponClass(pl->pInventory, (int32_t)k1hs) == 0);
     CHECK(Inv::HasEquippedWeaponClass(nullptr, (int32_t)k1hs) == 0);
     D2cFreeItem(sword2);

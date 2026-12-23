@@ -34,8 +34,8 @@ UNIT * NewItem(const char * szCode, int nVersion = kExpansion) {
     UNIT * p = D2cNewItemOfCode(szCode);
     CItems::SetItemDataItemVersion(p, (int16_t)nVersion);
     CItems::SetItemDataItemLevel(p, 30);
-    p->pUnitData.pUnitDataItem->sSeed.nSeedLow = 1;
-    p->pUnitData.pUnitDataItem->sSeed.nSeedHigh = 0;
+    p->uTypeData.pUnitDataItem->sSeed.nSeedLow = 1;
+    p->uTypeData.pUnitDataItem->sSeed.nSeedHigh = 0;
     return p;
 }
 

@@ -424,8 +424,8 @@ BOOL __fastcall RemoveCainFromTristram(::SGAMEDATA * pGame, ::UNIT * pUnit, void
     if (!pUnit || UnitGetClass(pUnit) != 0x92) {
       return 0;
     }
-    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      pMonsterAi = pUnit->uTypeData.pUnitDataMonster->pMonsterAi;
     } else {
       pMonsterAi = 0;
     }

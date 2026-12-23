@@ -2233,8 +2233,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TextStateStrc {
     /* 0x20 */ int aTextStaticPopupRect[2];
     /* 0x28 */ uint8_t pad_0x28[8];
     /* 0x30 */ int nQuestScrollRect;
-    /* 0x34 */ D2ScreenMessageListStrc tScreenMessagesMaybe;
-    /* 0x3A */ D2ScreenMessageListStrc tScreenPartyMessages;
+    /* 0x34 */ D2ScreenMessageListStrc GlobalMessageDisplayList;
+    /* 0x3A */ D2ScreenMessageListStrc QuickMessageDisplayList;
     /* 0x40 */ D2ScreenMessageListStrc tAllMessagesMaybe;
     /* 0x46 */ uint32_t nTextDisplayMode;
     /* 0x4A */ uint32_t bTextScrollBoxVisible;
@@ -2259,7 +2259,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TextStateStrc {
     /* 0x9B */ uint32_t pTextScrollBoxBuffer;
 }; D2_PACKED_END
 namespace D2Client::UI::Text {
-static D2TextStateStrc gTextState = {}; D2_STATIC_GUARD(gTextState, "D2Client::UI::Text::gTextState");
+static D2TextStateStrc sgTextState = {}; D2_STATIC_GUARD(sgTextState, "D2Client::UI::Text::sgTextState");
 } // namespace D2Client::UI::Text
 static D2SCmdPresetTalkMessageListStrc * gpOverHeadStrc = 0; D2_STATIC_GUARD(gpOverHeadStrc, "gpOverHeadStrc");
 static uint32_t gpQuestScrollUI = 0; D2_STATIC_GUARD(gpQuestScrollUI, "gpQuestScrollUI");
@@ -2374,14 +2374,14 @@ static D2_FORCEINLINE void __stdcall TEXT_FreeTextBoxInline(D2TextBoxStrc * pTex
 // 1.14d mac: 000eeff4
 void __stdcall InitTextDisplaySettings() {
     int32_t nDisplayMode;
-    memset(&gTextState, 0, sizeof(gTextState));
+    memset(&sgTextState, 0, sizeof(sgTextState));
     int bReadOk = Storm::Source::SReg::SRegLoadValue("Diablo II", "Text Display Beta", 0, &nDisplayMode);
     if (!bReadOk) {
-      gTextState.nTextDisplayMode = 1;
+      sgTextState.nTextDisplayMode = 1;
       return;
     }
 
-    gTextState.nTextDisplayMode = nDisplayMode;
+    sgTextState.nTextDisplayMode = nDisplayMode;
 }
 
 // 1.14d mac: 000f1265
@@ -2423,7 +2423,7 @@ void __stdcall FreeAllScreenMessages(D2ScreenMessageListStrc * pList) {
 }
 
 void __fastcall SetTextDisplayMode(int32_t nDisplayMode) {
-    gTextState.nTextDisplayMode = nDisplayMode;
+    sgTextState.nTextDisplayMode = nDisplayMode;
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Text Display Beta", 0, nDisplayMode);
 }
 
@@ -2433,7 +2433,7 @@ int __fastcall Unknown1(int nValue) {
 
 // codegen-chosen: a forced-inline draw taking the crop as arguments, which the original computes ahead of the visibility test
 static D2_FORCEINLINE void TEXT_DrawCroppedScrollLine(D2TextLineStrc * pLine, int nY, int nColor, int nCropStart, int nCropHeight) {
-    if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
+    if (sgTextState.nTextDisplayMode || sgTextState.bTextScrollBoxVisible) {
       D2Win::Src::D2WinFont::DrawVerticalCroppedText(pLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, nColor, nCropStart, nCropHeight);
     }
 }
@@ -2474,7 +2474,7 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
       pTextBox->nScrollPos = (nExtra + nElapsed) * pTextBox->nScrollRateCopy;
     }
 
-    if (!gTextState.nTextScrollBoxHeight && (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible)) {
+    if (!sgTextState.nTextScrollBoxHeight && (sgTextState.nTextDisplayMode || sgTextState.bTextScrollBoxVisible)) {
       Engine::Gfx::DrawSolidRectExBySize(gnTextBoxExclusionX, gnScrollingTextBoxTopY - 5, 0x145, 0x7a, 0, DRAW_TRANSPARENT);
       RECT rcFrame;
       rcFrame.left = gnTextBoxExclusionX - 1;
@@ -2494,7 +2494,7 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
       do {
         if (nPos < 0x17800) {
           int nY = Unknown1(nPos);
-          if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
+          if (sgTextState.nTextDisplayMode || sgTextState.bTextScrollBoxVisible) {
             D2Win::Src::D2WinFont::D2WinFontDrawText(pLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 0, 0);
           }
 
@@ -2555,7 +2555,7 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
       if (nTailPos < 0x1c000) {
         int nY = Unknown1(nTailPos + 0x400);
         int nHeight = nY < 0x12 ? nY : 0x12;
-        if (nHeight && (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible)) {
+        if (nHeight && (sgTextState.nTextDisplayMode || sgTextState.bTextScrollBoxVisible)) {
           D2Win::Src::D2WinFont::DrawVerticalCroppedText(pTailLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 3, 0, nHeight);
         }
       }
@@ -2646,17 +2646,17 @@ void __stdcall OnClickCloseNpcDialog(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000ef7e0
 void __fastcall SetNpcMenuSelection(::UNIT * pUnit) {
     if (pUnit) {
-      gTextState.nTextNpcMenuIndex = UnitGetId(pUnit);
-      gTextState.bTextNpcMenuSelection = 1;
+      sgTextState.nTextNpcMenuIndex = UnitGetId(pUnit);
+      sgTextState.bTextNpcMenuSelection = 1;
       return;
     }
 
-    gTextState.bTextNpcMenuSelection = 0;
+    sgTextState.bTextNpcMenuSelection = 0;
 }
 
 // 1.14d mac: 000ef807
 void __stdcall ClearNpcMenuSelection() {
-    gTextState.bTextNpcMenuSelection = 0;
+    sgTextState.bTextNpcMenuSelection = 0;
 }
 
 // 1.14d mac: 000ef691
@@ -2671,7 +2671,7 @@ void __fastcall SetTextEventHandlersRegistered(int bRegister) {
       }
     } else if (bRegister == 1 && !gbTextEventHandlersRegistered) {
       gbTextEventHandlersRegistered = bRegister;
-      gTextState.bTextNpcMenuActive = GetTickCount();
+      sgTextState.bTextNpcMenuActive = GetTickCount();
       _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, 7);
     }
 }
@@ -2724,10 +2724,10 @@ ScreenMessage_t * __fastcall AllocScreenMessage(ScreenMessage_t * ppwszText) {
 void __fastcall InsertScreenMessage(ScreenMessage_t * ppwszText) {
     ScreenMessage_t* pPrev;
     ScreenMessage_t* pNewMessage = AllocScreenMessage(ppwszText);
-    if (gTextState.tAllMessagesMaybe.nCount >= 0x80 && gTextState.tAllMessagesMaybe.pHead) {
+    if (sgTextState.tAllMessagesMaybe.nCount >= 0x80 && sgTextState.tAllMessagesMaybe.pHead) {
       ScreenMessage_t* pCurrent;
       pPrev = 0;
-      pCurrent = gTextState.tAllMessagesMaybe.pHead;
+      pCurrent = sgTextState.tAllMessagesMaybe.pHead;
       while (pCurrent->pNext) {
         pPrev = pCurrent;
         pCurrent = pCurrent->pNext;
@@ -2737,23 +2737,23 @@ void __fastcall InsertScreenMessage(ScreenMessage_t * ppwszText) {
       if (pPrev) {
         pPrev->pNext = 0;
       }
-      if (gTextState.tAllMessagesMaybe.nCount >= 1) {
-        gTextState.tAllMessagesMaybe.nCount--;
+      if (sgTextState.tAllMessagesMaybe.nCount >= 1) {
+        sgTextState.tAllMessagesMaybe.nCount--;
       }
     }
 
-    pNewMessage->pNext = gTextState.tAllMessagesMaybe.pHead;
-    gTextState.tAllMessagesMaybe.nCount++;
-    gTextState.tAllMessagesMaybe.pHead = pNewMessage;
+    pNewMessage->pNext = sgTextState.tAllMessagesMaybe.pHead;
+    sgTextState.tAllMessagesMaybe.nCount++;
+    sgTextState.tAllMessagesMaybe.pHead = pNewMessage;
 }
 
 void __stdcall DrawChatMessages() {
-    if (!gTextState.tScreenMessagesMaybe.nCount) {
+    if (!sgTextState.GlobalMessageDisplayList.nCount) {
       return;
     }
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-    ScreenMessage_t* pMessage = gTextState.tScreenMessagesMaybe.pHead;
+    ScreenMessage_t* pMessage = sgTextState.GlobalMessageDisplayList.pHead;
     int32_t nBaseY = 0x14;
     if (ui::GetUIFlag(UI_HIREABLES)) {
       nBaseY = 0x5f;
@@ -2814,15 +2814,15 @@ void __stdcall DrawChatMessages() {
       }
     }
 
-    pMessage = gTextState.tScreenMessagesMaybe.pHead;
+    pMessage = sgTextState.GlobalMessageDisplayList.pHead;
     ScreenMessage_t* pPrevMessage = nullptr;
     const DWORD dwTick = GetTickCount();
     while (pMessage) {
       if (pMessage->dwMessageExpiration < dwTick) {
-        --gTextState.tScreenMessagesMaybe.nCount;
+        --sgTextState.GlobalMessageDisplayList.nCount;
         ScreenMessage_t* pNext = pMessage->pNext;
-        if (gTextState.tScreenMessagesMaybe.pHead == pMessage) {
-          gTextState.tScreenMessagesMaybe.pHead = pNext;
+        if (sgTextState.GlobalMessageDisplayList.pHead == pMessage) {
+          sgTextState.GlobalMessageDisplayList.pHead = pNext;
         }
         for (int32_t j = 0; j < (int32_t)(sizeof(pMessage->apwszLines) / sizeof(pMessage->apwszLines[0])); ++j) {
           if (pMessage->apwszLines[j]) {
@@ -2844,12 +2844,12 @@ void __stdcall DrawChatMessages() {
 }
 
 void __stdcall DrawPartyMessages() {
-    if (!gTextState.tScreenPartyMessages.nCount) {
+    if (!sgTextState.QuickMessageDisplayList.nCount) {
       return;
     }
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-    ScreenMessage_t* pMessage = gTextState.tScreenPartyMessages.pHead;
+    ScreenMessage_t* pMessage = sgTextState.QuickMessageDisplayList.pHead;
     int32_t nScreenX = 15;
     if (ui::GetUIFlag(UI_NEWSTATS) || ui::GetUIFlag(UI_QUESTLOG)) {
       nScreenX = 100;
@@ -2871,15 +2871,15 @@ void __stdcall DrawPartyMessages() {
       } while (pMessage);
     }
 
-    pMessage = gTextState.tScreenPartyMessages.pHead;
+    pMessage = sgTextState.QuickMessageDisplayList.pHead;
     ScreenMessage_t* pPrevMessage = nullptr;
     const DWORD dwNow = GetTickCount();
     while (pMessage) {
       if (pMessage->dwMessageExpiration < dwNow) {
-        --gTextState.tScreenPartyMessages.nCount;
+        --sgTextState.QuickMessageDisplayList.nCount;
         ScreenMessage_t* pNext = pMessage->pNext;
-        if (gTextState.tScreenPartyMessages.pHead == pMessage) {
-          gTextState.tScreenPartyMessages.pHead = pNext;
+        if (sgTextState.QuickMessageDisplayList.pHead == pMessage) {
+          sgTextState.QuickMessageDisplayList.pHead = pNext;
         }
         for (int32_t j = 0; j < (int32_t)(sizeof(pMessage->apwszLines) / sizeof(pMessage->apwszLines[0])); ++j) {
           if (pMessage->apwszLines[j]) {
@@ -3021,8 +3021,8 @@ void __stdcall FreeStaticTextBox() {
 // 1.14d mac: 000f12cb
 void __stdcall DrawAllMessageLog() {
     ScreenMessage_t* pMessage;
-    for (pMessage = gTextState.tAllMessagesMaybe.pHead; pMessage; pMessage = pMessage->pNext) {
-      gTextState.pTextMessageLogHead->pVtable->AddItem(gTextState.pTextMessageLogHead, pMessage->apwszLines[0], pMessage->apwszLines[1], pMessage->apwszLines[2], pMessage->apwszLines[3], pMessage->apwszLines[4], pMessage->apwszLines[5], 0, pMessage->color, 0, 0xd);
+    for (pMessage = sgTextState.tAllMessagesMaybe.pHead; pMessage; pMessage = pMessage->pNext) {
+      sgTextState.pTextMessageLogHead->pVtable->AddItem(sgTextState.pTextMessageLogHead, pMessage->apwszLines[0], pMessage->apwszLines[1], pMessage->apwszLines[2], pMessage->apwszLines[3], pMessage->apwszLines[4], pMessage->apwszLines[5], 0, pMessage->color, 0, 0xd);
     }
 }
 
@@ -3060,21 +3060,21 @@ void __fastcall PrintGameString(uint16_t * wMessage, uint8_t nColor) {
     }
 
     pNewMsg->color = nColor;
-    if (gTextState.tScreenMessagesMaybe.pHead) {
+    if (sgTextState.GlobalMessageDisplayList.pHead) {
       uint16_t nQueued = 0;
-      ScreenMessage_t* pTailMsg = gTextState.tScreenMessagesMaybe.pHead;
+      ScreenMessage_t* pTailMsg = sgTextState.GlobalMessageDisplayList.pHead;
       while (pTailMsg->pNext) {
         pTailMsg = pTailMsg->pNext;
         nQueued++;
       }
-      if (nQueued != gTextState.tScreenMessagesMaybe.nCount - 1) {
+      if (nQueued != sgTextState.GlobalMessageDisplayList.nCount - 1) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd6c);
         exit(-1);
       }
 
       pTailMsg->pNext = pNewMsg;
     } else {
-      gTextState.tScreenMessagesMaybe.pHead = pNewMsg;
+      sgTextState.GlobalMessageDisplayList.pHead = pNewMsg;
     }
 
     if (pNewMsg->color == 4 && pNewMsg->nLineCount == 1) {
@@ -3085,26 +3085,26 @@ void __fastcall PrintGameString(uint16_t * wMessage, uint8_t nColor) {
     }
 
     InsertScreenMessage(pNewMsg);
-    gTextState.tScreenMessagesMaybe.nCount++;
+    sgTextState.GlobalMessageDisplayList.nCount++;
     int nTotalLines = 0;
-    ScreenMessage_t* pMsg = gTextState.tScreenMessagesMaybe.pHead;
-    if (gTextState.tScreenMessagesMaybe.pHead) {
+    ScreenMessage_t* pMsg = sgTextState.GlobalMessageDisplayList.pHead;
+    if (sgTextState.GlobalMessageDisplayList.pHead) {
       do {
         nTotalLines += pMsg->nLineCount;
         pMsg = pMsg->pNext;
       } while (pMsg);
 
       if (nTotalLines > 0x12) {
-        ScreenMessage_t* pOldestMsg = gTextState.tScreenMessagesMaybe.pHead;
-        gTextState.tScreenMessagesMaybe.pHead = pOldestMsg->pNext;
-        gTextState.tScreenMessagesMaybe.nCount--;
+        ScreenMessage_t* pOldestMsg = sgTextState.GlobalMessageDisplayList.pHead;
+        sgTextState.GlobalMessageDisplayList.pHead = pOldestMsg->pNext;
+        sgTextState.GlobalMessageDisplayList.nCount--;
         sFreeScreenMessage(pOldestMsg);
       }
     }
 
     Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
-    if (ui::GetUIFlag(UI_MSGLOG) && gTextState.pTextMessageLogHead) {
-      gTextState.pTextMessageLogHead->pVtable->Clear(gTextState.pTextMessageLogHead);
+    if (ui::GetUIFlag(UI_MSGLOG) && sgTextState.pTextMessageLogHead) {
+      sgTextState.pTextMessageLogHead->pVtable->Clear(sgTextState.pTextMessageLogHead);
       DrawAllMessageLog();
     }
 
@@ -3159,10 +3159,10 @@ void __fastcall PrintPartyMessage(uint16_t * wszText, uint8_t byColor) {
     }
 
     pNewMsg->color = (uint32_t)byColor;
-    if (gTextState.tScreenPartyMessages.pHead) {
+    if (sgTextState.QuickMessageDisplayList.pHead) {
       nMsgCount = 0;
-      ppNextMsg = &gTextState.tScreenPartyMessages.pHead->pNext;
-      pTailMsg = gTextState.tScreenPartyMessages.pHead;
+      ppNextMsg = &sgTextState.QuickMessageDisplayList.pHead->pNext;
+      pTailMsg = sgTextState.QuickMessageDisplayList.pHead;
       if (*ppNextMsg) {
         do {
           pTailMsg = *ppNextMsg;
@@ -3171,28 +3171,28 @@ void __fastcall PrintPartyMessage(uint16_t * wszText, uint8_t byColor) {
         } while (*ppNextMsg);
       }
 
-      if ((uint16_t)nMsgCount != gTextState.tScreenPartyMessages.nCount - 1) {
+      if ((uint16_t)nMsgCount != sgTextState.QuickMessageDisplayList.nCount - 1) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf1);
         exit(-1);
       }
 
       pTailMsg->pNext = pNewMsg;
     } else {
-      gTextState.tScreenPartyMessages.pHead = pNewMsg;
+      sgTextState.QuickMessageDisplayList.pHead = pNewMsg;
     }
 
-    gTextState.tScreenPartyMessages.nCount++;
+    sgTextState.QuickMessageDisplayList.nCount++;
     InsertScreenMessage(pNewMsg);
-    if (gTextState.tScreenPartyMessages.nCount > 2) {
-      ScreenMessage_t* pOldest = gTextState.tScreenPartyMessages.pHead;
-      gTextState.tScreenPartyMessages.pHead = pOldest->pNext;
+    if (sgTextState.QuickMessageDisplayList.nCount > 2) {
+      ScreenMessage_t* pOldest = sgTextState.QuickMessageDisplayList.pHead;
+      sgTextState.QuickMessageDisplayList.pHead = pOldest->pNext;
       sFreeScreenMessage(pOldest);
-      gTextState.tScreenPartyMessages.nCount--;
+      sgTextState.QuickMessageDisplayList.nCount--;
     }
 
     bIsLineBreak = ui::GetUIFlag(UI_MSGLOG);
-    if (bIsLineBreak && gTextState.pTextMessageLogHead) {
-      gTextState.pTextMessageLogHead->pVtable->Clear(gTextState.pTextMessageLogHead);
+    if (bIsLineBreak && sgTextState.pTextMessageLogHead) {
+      sgTextState.pTextMessageLogHead->pVtable->Clear(sgTextState.pTextMessageLogHead);
       DrawAllMessageLog();
     }
 
@@ -3235,22 +3235,22 @@ void StopScrollingTextSound() {
       gpTextScrollBoxDC6 = 0;
     }
 
-    gTextState.pTextScrollBoxBuffer = 0;
+    sgTextState.pTextScrollBoxBuffer = 0;
 }
 
 uint32_t __stdcall GetTextDisplayMode() {
-    return gTextState.nTextDisplayMode;
+    return sgTextState.nTextDisplayMode;
 }
 
 // 1.14d mac: 000f1bbf
 ::UNIT * __stdcall GetOverheadSpeakerUnit() {
     ::UNIT* pUnit;
-    if (gTextState.nTextNpcInteractGuid) {
-      pUnit = UNIT::CUnit::UnitGetFromId(gTextState.nTextNpcGuid, UNIT_MONSTER);
+    if (sgTextState.nTextNpcInteractGuid) {
+      pUnit = UNIT::CUnit::UnitGetFromId(sgTextState.nTextNpcGuid, UNIT_MONSTER);
       return pUnit;
     }
-    if (gTextState.bTextScrollBoxActive) {
-      pUnit = UNIT::CUnit::UnitGetFromId(gTextState.nOverHeadUnitGUID, UNIT_OBJECT);
+    if (sgTextState.bTextScrollBoxActive) {
+      pUnit = UNIT::CUnit::UnitGetFromId(sgTextState.nOverHeadUnitGUID, UNIT_OBJECT);
       return pUnit;
     }
 
@@ -3570,7 +3570,7 @@ static void __stdcall sSetUnitHoverText(uint32_t dwUnused, char * szText, uint8_
       return;
     }
 
-    D2HoverTextStrc* pHover = D2Common::Chat::Alloc(nullptr, szText, gTextState.nTextOverheadCounter);
+    D2HoverTextStrc* pHover = D2Common::Chat::Alloc(nullptr, szText, sgTextState.nTextOverheadCounter);
     D2Common::Chat::SetLanguageCode(pHover, nLanguageCode);
     if (GetHoverTextOfUnit(pUnit)) {
       D2Common::Chat::Free(nullptr, GetHoverTextOfUnit(pUnit));
@@ -5865,18 +5865,18 @@ void __stdcall CloseScrollingText() {
       gpTextScrollBoxDC6 = 0;
     }
 
-    gTextState.pTextScrollBoxBuffer = 0;
+    sgTextState.pTextScrollBoxBuffer = 0;
     if (gbTextEventHandlersRegistered == 1) {
       nHandlerCount = 7;
       gbTextEventHandlersRegistered = 0;
       _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, nHandlerCount);
     }
-    if (!gTextState.pTextScrollBoxImage) {
+    if (!sgTextState.pTextScrollBoxImage) {
       return;
     }
 
-    GAME::Msg::D2GSSendIntInt(0x31, -1, (uint32_t)gTextState.nTextScrollBoxWidth);
-    gTextState.pTextScrollBoxImage = 0;
+    GAME::Msg::D2GSSendIntInt(0x31, -1, (uint32_t)sgTextState.nTextScrollBoxWidth);
+    sgTextState.pTextScrollBoxImage = 0;
 }
 
 // 1.14d mac: 000f332c
@@ -5958,17 +5958,17 @@ void __stdcall DrawQuestScrollAnimation(int32_t bDraw) {
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(5);
     sGfxData.pDC6 = gpQuestScrollImageBottom;
-    if (!gTextState.nQuestScrollAnimFrame) {
-      gTextState.nQuestScrollAnimFrame = GetTickCount();
-      gTextState.nQuestScrollAnimMaxFrame = 0;
-    } else if (gTextState.nQuestScrollAnimFrame + 50 < GetTickCount()) {
-      gTextState.nQuestScrollAnimFrame = GetTickCount();
-      ++gTextState.nQuestScrollAnimMaxFrame;
+    if (!sgTextState.nQuestScrollAnimFrame) {
+      sgTextState.nQuestScrollAnimFrame = GetTickCount();
+      sgTextState.nQuestScrollAnimMaxFrame = 0;
+    } else if (sgTextState.nQuestScrollAnimFrame + 50 < GetTickCount()) {
+      sgTextState.nQuestScrollAnimFrame = GetTickCount();
+      ++sgTextState.nQuestScrollAnimMaxFrame;
     }
 
     for (int32_t nFrameIdx = 0; nFrameIdx < (int32_t)_countof(gaQuestScrollFrameDelay); ++nFrameIdx) {
-      if (gTextState.nQuestScrollAnimMaxFrame > gaQuestScrollFrameDelay[nFrameIdx]) {
-        int32_t nElapsed = gTextState.nQuestScrollAnimMaxFrame - gaQuestScrollFrameDelay[nFrameIdx];
+      if (sgTextState.nQuestScrollAnimMaxFrame > gaQuestScrollFrameDelay[nFrameIdx]) {
+        int32_t nElapsed = sgTextState.nQuestScrollAnimMaxFrame - gaQuestScrollFrameDelay[nFrameIdx];
         sGfxData.nFrameNumber = nFrameIdx;
         DRAWMODE eDrawMode = DRAW_SOLID;
         if (nElapsed == 1) {
@@ -6048,11 +6048,11 @@ void __stdcall OnPanelUnregister5() {
 
 // 1.14d mac: 000f2f57
 void __stdcall DrawQuestScrollUI() {
-    if (!gTextState.pQuestScrollTextBlock) {
+    if (!sgTextState.pQuestScrollTextBlock) {
       return;
     }
 
-    int nBlockTag = gTextState.pQuestScrollTextBlock->dwCode;
+    int nBlockTag = sgTextState.pQuestScrollTextBlock->dwCode;
     if (nBlockTag == 0x20736b62) {
       DrawQuestScrollAnimation(0);
       return;
@@ -6084,10 +6084,10 @@ void __fastcall HandleScrollLinePacket(D2SCmdQuestDataStrc * pPacket) {
 
 // 1.14d mac: 000f35f7
 void __fastcall OpenQuestScroll(::UNIT * pUnit, D2ItemsTxt * pTextBlock) {
-    gTextState.pQuestScrollTextBlock = pTextBlock;
+    sgTextState.pQuestScrollTextBlock = pTextBlock;
     ui::SetUIFlag(UI_QUESTSCROLL, UI_TOGGLE, 0);
     GAME::Game::UIResetInputState();
-    if (gTextState.pQuestScrollTextBlock->dwCode == 0x20646b62) {
+    if (sgTextState.pQuestScrollTextBlock->dwCode == 0x20646b62) {
       int nUnitId;
       gpQuestScrollUI = 1;
       if (!pUnit) {
@@ -6097,12 +6097,12 @@ void __fastcall OpenQuestScroll(::UNIT * pUnit, D2ItemsTxt * pTextBlock) {
       }
 
       GAME::Msg::D2GSSendInt(0x3e, nUnitId);
-      gTextState.nQuestScrollRect = 0;
+      sgTextState.nQuestScrollRect = 0;
       return;
     }
 
     gpQuestScrollUI = 0;
-    gTextState.nQuestScrollRect = 1;
+    sgTextState.nQuestScrollRect = 1;
 }
 
 // 1.14d mac: 000f3682
@@ -6111,8 +6111,8 @@ uint32_t __stdcall IsScrollingTextActive() {
 }
 
 void __stdcall FreeChatAndLogMessages() {
-    FreeAllScreenMessages(&gTextState.tScreenMessagesMaybe);
-    FreeAllScreenMessages(&gTextState.tAllMessagesMaybe);
+    FreeAllScreenMessages(&sgTextState.GlobalMessageDisplayList);
+    FreeAllScreenMessages(&sgTextState.tAllMessagesMaybe);
 }
 
 // 1.14d mac: 000f38d1
@@ -6123,37 +6123,37 @@ int __stdcall CloseMessageLogDialog() {
 
 // 1.14d mac: 000f36c3
 void __stdcall OpenMessageLogDialog() {
-    if (!gTextState.pDialogHandle) {
-      gTextState.pDialogHandle = Dialog::AllocDialogStrc(5, 0x1e, CloseMessageLogDialog, nullptr, 0, 0, 0, ui::ScreenSizeX - 0x14, Inv::ScreenSizeY - 0x82, 0, 0);
-      Dialog::SetHighlightStyle(gTextState.pDialogHandle, 1);
-      Dialog::AddStringData(gTextState.pDialogHandle, D2Lang::StrTable::strtable::GetLocaleString(0xfc3), 0x15, 0, 4, 1, 0, 0);
-      Dialog::AddStringData(gTextState.pDialogHandle, D2Lang::StrTable::strtable::GetLocaleString(0x1030), Inv::ScreenSizeY - 0xa5, 0, 0, 1, CloseMessageLogDialog, 1);
-      gTextState.pTextMessageLogHead = (::ListBoxWrapper*)new ListBoxWrapperClass(5, 0x41, ui::ScreenSizeX - 0x14, Inv::ScreenSizeY - 200, 2, 0, 0xd, nullptr, true);
-      if (gTextState.pTextMessageLogHead) {
-        Dialog::AllocDialogSub(gTextState.pDialogHandle, gTextState.pTextMessageLogHead, 0x19, 0x1e);
+    if (!sgTextState.pDialogHandle) {
+      sgTextState.pDialogHandle = Dialog::AllocDialogStrc(5, 0x1e, CloseMessageLogDialog, nullptr, 0, 0, 0, ui::ScreenSizeX - 0x14, Inv::ScreenSizeY - 0x82, 0, 0);
+      Dialog::SetHighlightStyle(sgTextState.pDialogHandle, 1);
+      Dialog::AddStringData(sgTextState.pDialogHandle, D2Lang::StrTable::strtable::GetLocaleString(0xfc3), 0x15, 0, 4, 1, 0, 0);
+      Dialog::AddStringData(sgTextState.pDialogHandle, D2Lang::StrTable::strtable::GetLocaleString(0x1030), Inv::ScreenSizeY - 0xa5, 0, 0, 1, CloseMessageLogDialog, 1);
+      sgTextState.pTextMessageLogHead = (::ListBoxWrapper*)new ListBoxWrapperClass(5, 0x41, ui::ScreenSizeX - 0x14, Inv::ScreenSizeY - 200, 2, 0, 0xd, nullptr, true);
+      if (sgTextState.pTextMessageLogHead) {
+        Dialog::AllocDialogSub(sgTextState.pDialogHandle, sgTextState.pTextMessageLogHead, 0x19, 0x1e);
         DrawAllMessageLog();
-        Dialog::SetSelectedLine(gTextState.pDialogHandle, -1);
+        Dialog::SetSelectedLine(sgTextState.pDialogHandle, -1);
       }
     }
 }
 
 void __stdcall FreeMessageLogDialog() {
-    if (gTextState.pDialogHandle) {
-      Dialog::FreeDialogStrc(gTextState.pDialogHandle);
-      gTextState.pDialogHandle = 0;
+    if (sgTextState.pDialogHandle) {
+      Dialog::FreeDialogStrc(sgTextState.pDialogHandle);
+      sgTextState.pDialogHandle = 0;
     }
-    if (!gTextState.pTextMessageLogHead) {
+    if (!sgTextState.pTextMessageLogHead) {
       return;
     }
 
-    gTextState.pTextMessageLogHead->pVtable->ScalarDeletingDestructor(gTextState.pTextMessageLogHead, 1);
-    gTextState.pTextMessageLogHead = 0;
+    sgTextState.pTextMessageLogHead->pVtable->ScalarDeletingDestructor(sgTextState.pTextMessageLogHead, 1);
+    sgTextState.pTextMessageLogHead = 0;
 }
 
 // 1.14d mac: 000f38fd
 void __stdcall ClearChatMessages() {
     ScreenMessage_t* pScreenMessage;
-    for (pScreenMessage = gTextState.tScreenMessagesMaybe.pHead; pScreenMessage; pScreenMessage = pScreenMessage->pNext) {
+    for (pScreenMessage = sgTextState.GlobalMessageDisplayList.pHead; pScreenMessage; pScreenMessage = pScreenMessage->pNext) {
       pScreenMessage->dwMessageExpiration = 0;
     }
 }
@@ -6219,7 +6219,7 @@ void __fastcall SetUnitOverheadFromSoundTable(::UNIT * pUnitAnim, uint32_t nSoun
 
 // 1.14d mac: 000f3a31
 void __stdcall CloseMessageUI() {
-    if (!gTextState.pDialogHandle) {
+    if (!sgTextState.pDialogHandle) {
       return;
     }
 
@@ -6344,21 +6344,21 @@ void __stdcall FreeEverything() {
       D2_FREE_AT(gpStaticTextPopup, ".\\UI\\text.cpp", 0x6e4);
       gpStaticTextPopup = 0;
     }
-    if (gTextState.pDialogHandle) {
-      Dialog::FreeDialogStrc(gTextState.pDialogHandle);
-      gTextState.pDialogHandle = 0;
+    if (sgTextState.pDialogHandle) {
+      Dialog::FreeDialogStrc(sgTextState.pDialogHandle);
+      sgTextState.pDialogHandle = 0;
     }
-    if (gTextState.pTextMessageLogHead) {
-      gTextState.pTextMessageLogHead->pVtable->ScalarDeletingDestructor(gTextState.pTextMessageLogHead, 1);
-      gTextState.pTextMessageLogHead = 0;
+    if (sgTextState.pTextMessageLogHead) {
+      sgTextState.pTextMessageLogHead->pVtable->ScalarDeletingDestructor(sgTextState.pTextMessageLogHead, 1);
+      sgTextState.pTextMessageLogHead = 0;
     }
 
     FreeScrollDC6Images();
     GAME::Select::SetExclusionRect(nullptr);
-    FreeAllScreenMessages(&gTextState.tScreenMessagesMaybe);
-    FreeAllScreenMessages(&gTextState.tScreenPartyMessages);
-    FreeAllScreenMessages(&gTextState.tAllMessagesMaybe);
-    gTextState.pTextScrollBoxBuffer = 0;
+    FreeAllScreenMessages(&sgTextState.GlobalMessageDisplayList);
+    FreeAllScreenMessages(&sgTextState.QuickMessageDisplayList);
+    FreeAllScreenMessages(&sgTextState.tAllMessagesMaybe);
+    sgTextState.pTextScrollBoxBuffer = 0;
 }
 
 static int __stdcall sUpdateScrollingText(int32_t bClose, D2TextBoxStrc * pTextBox) {
@@ -6369,19 +6369,19 @@ static int __stdcall sUpdateScrollingText(int32_t bClose, D2TextBoxStrc * pTextB
     }
 
     int nHandlerCount = D2Sound::Src::D2SoundFast::GetMasterVolume();
-    if (gTextState.pTextScrollBoxBuffer) {
+    if (sgTextState.pTextScrollBoxBuffer) {
       int nSoundPlaying;
-      nSoundPlaying = Sound::GetSoundByIndex(gTextState.pTextScrollBoxBuffer);
+      nSoundPlaying = Sound::GetSoundByIndex(sgTextState.pTextScrollBoxBuffer);
       if (!nSoundPlaying && nHandlerCount) {
         return 1;
       }
     }
 
-    gTextState.pTextScrollBoxBuffer = 0;
+    sgTextState.pTextScrollBoxBuffer = 0;
     BOOL bDrawDone = sDrawScrollingTextBox(pTextBox);
     if (bDrawDone) {
-      gTextState.bTextScrollBoxAnimating = 1;
-      if (!gTextState.nTextNpcInteractGuid && gpTextScrollingBox) {
+      sgTextState.bTextScrollBoxAnimating = 1;
+      if (!sgTextState.nTextNpcInteractGuid && gpTextScrollingBox) {
         FreeTextBox(gpTextScrollingBox);
         gpTextScrollingBox = 0;
         GAME::Select::SetExclusionRect(nullptr);
@@ -6392,14 +6392,14 @@ static int __stdcall sUpdateScrollingText(int32_t bClose, D2TextBoxStrc * pTextB
         nHandlerCount = (*gpTextScrollCompleteCallback)(gpTextScrollCompleteParam, 0, 0);
         return nHandlerCount;
       }
-      if (gTextState.bTextStaticPopupActive == 1) {
-        gTextState.bTextStaticPopupActive = 0;
-      } else if (gTextState.nTextNpcInteractGuid) {
-        npcmenu::CloseScrollAndInteraction(gTextState.nTextNpcGuid);
+      if (sgTextState.bTextStaticPopupActive == 1) {
+        sgTextState.bTextStaticPopupActive = 0;
+      } else if (sgTextState.nTextNpcInteractGuid) {
+        npcmenu::CloseScrollAndInteraction(sgTextState.nTextNpcGuid);
       }
 
       ui::UpdateCursorAnimationTimer();
-      gTextState.nTextNpcInteractGuid = 0;
+      sgTextState.nTextNpcInteractGuid = 0;
       GAME::Select::SetExclusionRect(nullptr);
       if (gbTextEventHandlersRegistered == 1) {
         nCount = 7;
@@ -6414,34 +6414,34 @@ static int __stdcall sUpdateScrollingText(int32_t bClose, D2TextBoxStrc * pTextB
 }
 
 void __stdcall CloseNpcInteraction() {
-    if (gTextState.nTextNpcInteractGuid) {
-      npcmenu::CloseScrollAndInteraction(gTextState.nTextNpcGuid);
+    if (sgTextState.nTextNpcInteractGuid) {
+      npcmenu::CloseScrollAndInteraction(sgTextState.nTextNpcGuid);
     } else {
       CloseScrollingText();
     }
 
     ui::UpdateCursorAnimationTimer();
-    gTextState.nTextNpcInteractGuid = 0;
+    sgTextState.nTextNpcInteractGuid = 0;
 }
 
 // 1.14d mac: 000ef483
 int __stdcall HandleEscapeKey() {
     int nResult = 0;
-    gTextState.bTextScrollBoxAnimating = 1;
-    if (gTextState.nTextNpcInteractGuid || gTextState.bTextScrollBoxActive == 1) {
+    sgTextState.bTextScrollBoxAnimating = 1;
+    if (sgTextState.nTextNpcInteractGuid || sgTextState.bTextScrollBoxActive == 1) {
       if (gpTextScrollCompleteCallback) {
         CloseScrollingText();
         ui::UpdateCursorAnimationTimer();
-        if ((*gpTextScrollCompleteCallback)(gpTextScrollCompleteParam, 1, gTextState.pTextDismissCallback)) {
-          gTextState.pTextDismissCallback = 0;
+        if ((*gpTextScrollCompleteCallback)(gpTextScrollCompleteParam, 1, sgTextState.pTextDismissCallback)) {
+          sgTextState.pTextDismissCallback = 0;
           return 1;
         }
-        if (gTextState.nTextNpcInteractGuid) {
-          npcmenu::CloseScrollAndInteraction(gTextState.nTextNpcGuid);
+        if (sgTextState.nTextNpcInteractGuid) {
+          npcmenu::CloseScrollAndInteraction(sgTextState.nTextNpcGuid);
         }
       } else {
-        if (gTextState.nTextNpcInteractGuid) {
-          npcmenu::CloseScrollAndInteraction(gTextState.nTextNpcGuid);
+        if (sgTextState.nTextNpcInteractGuid) {
+          npcmenu::CloseScrollAndInteraction(sgTextState.nTextNpcGuid);
         } else {
           CloseScrollingText();
         }
@@ -6449,16 +6449,16 @@ int __stdcall HandleEscapeKey() {
         ui::UpdateCursorAnimationTimer();
       }
 
-      gTextState.nTextNpcInteractGuid = 0;
+      sgTextState.nTextNpcInteractGuid = 0;
       if (gbTextEventHandlersRegistered == 1) {
         gbTextEventHandlersRegistered = 0;
         _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, 7);
       }
 
       nResult = 1;
-    } else if (gTextState.bTextStaticPopupActive == 1) {
-      if (gTextState.pTextStaticPopupBox == 1) {
-        gTextState.pTextDismissCallback = 0;
+    } else if (sgTextState.bTextStaticPopupActive == 1) {
+      if (sgTextState.pTextStaticPopupBox == 1) {
+        sgTextState.pTextDismissCallback = 0;
         return 0;
       }
       if (!gpStaticTextPopup) {
@@ -6469,19 +6469,19 @@ int __stdcall HandleEscapeKey() {
       FreeTextBox(gpStaticTextPopup);
       D2_FREE_AT(gpStaticTextPopup, ".\\UI\\text.cpp", 0x949);
       gpStaticTextPopup = 0;
-      gTextState.bTextStaticPopupActive = 0;
-      gTextState.pTextStaticPopupBox = 0;
-      gTextState.pTextDismissCallback = 0;
+      sgTextState.bTextStaticPopupActive = 0;
+      sgTextState.pTextStaticPopupBox = 0;
+      sgTextState.pTextDismissCallback = 0;
       return 1;
     }
 
-    gTextState.pTextDismissCallback = 0;
+    sgTextState.pTextDismissCallback = 0;
     return nResult;
 }
 
 // 1.14d mac: 000efb06
 static void __stdcall sDrawUnitOverheadText(uint16_t * wszText, ::UNIT * pUnit, D2HoverTextStrc * pHoverText, int * pScreenPos) {
-    if (gTextState.nTextOverheadCounter > D2Common::Chat::GetExpireFrame(pHoverText)) {
+    if (sgTextState.nTextOverheadCounter > D2Common::Chat::GetExpireFrame(pHoverText)) {
       D2Common::Chat::Free(nullptr, pHoverText);
       if (pUnit) {
         pUnit->pHoverText = nullptr;
@@ -6501,12 +6501,12 @@ static void __stdcall sDrawUnitOverheadText(uint16_t * wszText, ::UNIT * pUnit, 
     rcBox.left = pScreenPos[0];
     rcBox.bottom = pTextBox->nHeight + pScreenPos[1];
     rcBox.right = pTextBox->nWidth + pScreenPos[0];
-    if (gTextState.bTextOverheadActive < 16 && !sFindNonOverlappingRect(gTextState.bTextOverheadActive, &rcBox)) {
+    if (sgTextState.bTextOverheadActive < 16 && !sFindNonOverlappingRect(sgTextState.bTextOverheadActive, &rcBox)) {
       FreeTextBox(pTextBox);
       return;
     }
 
-    ++gTextState.bTextOverheadActive;
+    ++sgTextState.bTextOverheadActive;
     sDrawTextBoxWithBorderCheck(pTextBox, (int*)&rcBox.left);
     FreeTextBox(pTextBox);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nSavedFont);
@@ -6525,8 +6525,8 @@ void __fastcall DrawMonsterHoverText(::UNIT * pUnit) {
 
     POINT ptScreenPos;
     D2Common::Units::GetScreenCoords(pUnit, &ptScreenPos);
-    ptScreenPos.y += -30 - gTextState.rcTextOverheadRect.top;
-    ptScreenPos.x -= gTextState.rcTextOverheadRect.left;
+    ptScreenPos.y += -30 - sgTextState.rcTextOverheadRect.top;
+    ptScreenPos.x -= sgTextState.rcTextOverheadRect.left;
     switch (Path::DrawGetTypeOfBorder()) {
       case 1:
         ptScreenPos.x -= ui::ScreenSizeX / 4;
@@ -6590,8 +6590,8 @@ void __fastcall DrawObjectHoverText(::UNIT * pUnit) {
 
     POINT ptScreenPos;
     D2Common::Units::GetScreenCoords(pUnit, &ptScreenPos);
-    ptScreenPos.y += -10 - gTextState.rcTextOverheadRect.top;
-    ptScreenPos.x -= gTextState.rcTextOverheadRect.left;
+    ptScreenPos.y += -10 - sgTextState.rcTextOverheadRect.top;
+    ptScreenPos.x -= sgTextState.rcTextOverheadRect.left;
     switch (Path::DrawGetTypeOfBorder()) {
       case 1:
         ptScreenPos.x -= ui::ScreenSizeX / 4;
@@ -6640,37 +6640,37 @@ void __fastcall DrawMessageLogAndOverhead(TVIEWDATA * pGameView) {
     RECT rcView;
     D2CoordStrc tCenter;
     int32_t nErrorLine;
-    gTextState.nTextOverheadCounter++;
+    sgTextState.nTextOverheadCounter++;
     int nVisibleCount = 0;
     GAME::View::GetViewRect(pGameView, (int*)&rcView.left, (int*)&rcView.top, (int*)&rcView.right, (int*)&rcView.bottom);
     GAME::View::GetCenterXY(pGameView, &tCenter.nX, &tCenter.nY);
-    /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&gTextState.rcTextOverheadRect, tCenter.nX, tCenter.nY, tCenter.nX + rcView.right - rcView.left, tCenter.nY + rcView.bottom - rcView.top);
-    if (gTextState.bTextScrollBoxActive == 1) {
+    /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&sgTextState.rcTextOverheadRect, tCenter.nX, tCenter.nY, tCenter.nX + rcView.right - rcView.left, tCenter.nY + rcView.bottom - rcView.top);
+    if (sgTextState.bTextScrollBoxActive == 1) {
       gnTextBoxExclusionLeft[0].left = gnTextBoxExclusionX;
       gnTextBoxExclusionLeft[0].right = gnTextBoxExclusionX + 0x145;
       gnTextBoxExclusionLeft[0].top = gnScrollingTextBoxTopY;
-      gTextState.bTextOverheadActive = 1;
+      sgTextState.bTextOverheadActive = 1;
       gnTextBoxExclusionLeft[0].bottom = gnScrollingTextBoxTopY + 0x70;
     } else {
-      gTextState.bTextOverheadActive = 0;
+      sgTextState.bTextOverheadActive = 0;
     }
 
     UNIT::CUnit::IterateServerUnitsWithCallback((fnUnitIterCallback)DrawMonsterHoverText);
     UNIT::CUnit::IterateMissilesWithCallback((fnUnitIterCallback)DrawObjectHoverText);
     UNIT::CUnit::IterateItemsWithCallback((fnUnitIterCallback)DrawObjectHoverText);
-    if (gTextState.bTextScrollBoxActive == 1 && gpTextScrollingBox && (gpTextScrollingBox->nState == 1 || !gpTextScrollingBox->nState)) {
+    if (sgTextState.bTextScrollBoxActive == 1 && gpTextScrollingBox && (gpTextScrollingBox->nState == 1 || !gpTextScrollingBox->nState)) {
       uint32_t bPlayerDead;
-      nVisibleCount = sUpdateScrollingText(gTextState.bTextScrollBoxAnimating, gpTextScrollingBox);
+      nVisibleCount = sUpdateScrollingText(sgTextState.bTextScrollBoxAnimating, gpTextScrollingBox);
       pNpcUnit = 0;
-      if (gTextState.nTextNpcInteractGuid) {
-        pNpcUnit = UNIT::CUnit::UnitGetFromId(gTextState.nTextNpcGuid, UNIT_MONSTER);
+      if (sgTextState.nTextNpcInteractGuid) {
+        pNpcUnit = UNIT::CUnit::UnitGetFromId(sgTextState.nTextNpcGuid, UNIT_MONSTER);
       }
 
       bPlayerDead = UNIT::Player::IsPlayerDead();
-      if (bPlayerDead || gTextState.nTextNpcInteractGuid && pNpcUnit && UnitGetMode(pNpcUnit) == Kick) {
-        if (gTextState.nTextNpcInteractGuid) {
-          GAME::Msg::D2GSSendIntInt(0x30, 1, gTextState.nTextNpcGuid);
-          npcmenu::ClearHireListAndStopNpcSound(gTextState.nTextNpcGuid);
+      if (bPlayerDead || sgTextState.nTextNpcInteractGuid && pNpcUnit && UnitGetMode(pNpcUnit) == Kick) {
+        if (sgTextState.nTextNpcInteractGuid) {
+          GAME::Msg::D2GSSendIntInt(0x30, 1, sgTextState.nTextNpcGuid);
+          npcmenu::ClearHireListAndStopNpcSound(sgTextState.nTextNpcGuid);
         }
 
         CloseNpcInteraction();
@@ -6681,13 +6681,13 @@ void __fastcall DrawMessageLogAndOverhead(TVIEWDATA * pGameView) {
         }
       }
     }
-    if (gTextState.bTextStaticPopupActive) {
+    if (sgTextState.bTextStaticPopupActive) {
       BOOL bPopupAlive = 1;
-      if (gTextState.pTextStaticPopupBox) {
+      if (sgTextState.pTextStaticPopupBox) {
         if (gdwTextPopupExpireTime < GetTickCount()) {
           bPopupAlive = 0;
         } else {
-          sDrawTextBoxWithBorderCheck(gpStaticTextPopup, gTextState.aTextStaticPopupRect);
+          sDrawTextBoxWithBorderCheck(gpStaticTextPopup, sgTextState.aTextStaticPopupRect);
         }
       } else {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd02);
@@ -6697,17 +6697,17 @@ void __fastcall DrawMessageLogAndOverhead(TVIEWDATA * pGameView) {
 
       if (!bPopupAlive) {
         FreeStaticTextBox();
-        gTextState.bTextStaticPopupActive = 0;
-        gTextState.nTextNpcInteractGuid = 0;
+        sgTextState.bTextStaticPopupActive = 0;
+        sgTextState.nTextNpcInteractGuid = 0;
       }
 
       nVisibleCount += bPopupAlive;
     }
-    if (!nVisibleCount && gTextState.bTextScrollBoxActive == 1) {
-      gTextState.bTextScrollBoxVisible = 0;
-      gTextState.nTextNpcInteractGuid = 0;
-      gTextState.bTextScrollBoxAnimating = 1;
-      gTextState.bTextScrollBoxActive = 0;
+    if (!nVisibleCount && sgTextState.bTextScrollBoxActive == 1) {
+      sgTextState.bTextScrollBoxVisible = 0;
+      sgTextState.nTextNpcInteractGuid = 0;
+      sgTextState.bTextScrollBoxAnimating = 1;
+      sgTextState.bTextScrollBoxActive = 0;
       if (gbTextEventHandlersRegistered == 1) {
         nErrorLine = 7;
         gbTextEventHandlersRegistered = 0;
@@ -6715,26 +6715,26 @@ void __fastcall DrawMessageLogAndOverhead(TVIEWDATA * pGameView) {
       }
     }
 
-    gTextState.bTextScrollBoxAnimating = 0;
+    sgTextState.bTextScrollBoxAnimating = 0;
     BOOL bMsgLogOpen = ui::GetUIFlag(UI_MSGLOG);
     if (!bMsgLogOpen) {
       DrawChatMessages();
       DrawPartyMessages();
     }
-    if (!gTextState.pDialogHandle) {
+    if (!sgTextState.pDialogHandle) {
       return;
     }
 
-    Dialog::DrawBackground(gTextState.pDialogHandle);
+    Dialog::DrawBackground(sgTextState.pDialogHandle);
 }
 
 // 1.14d mac: 000f1648
 void __fastcall ShowNpcDialog(::UNIT * pUnit, uint16_t wDialogStringId, uint32_t dwUnused) {
     ::UNIT* pNpcUnit;
-    gTextState.nTextScrollBoxHeight = 0;
+    sgTextState.nTextScrollBoxHeight = 0;
     gnScrollingTextBoxTopY = 0xc;
     gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
-    gTextState.pTextScrollBoxImage = 0;
+    sgTextState.pTextScrollBoxImage = 0;
     GAME::Game::UIResetInputState();
     if (gpTextScrollBoxDC6 != SOUND_NONE) {
       int nStopResult;
@@ -6746,39 +6746,39 @@ void __fastcall ShowNpcDialog(::UNIT * pUnit, uint16_t wDialogStringId, uint32_t
       gpTextScrollBoxDC6 = SOUND_NONE;
     }
 
-    gTextState.pTextScrollBoxBuffer = 0;
+    sgTextState.pTextScrollBoxBuffer = 0;
     if (!pUnit) {
-      if (gTextState.bTextStaticPopupActive) {
+      if (sgTextState.bTextStaticPopupActive) {
         if (gpStaticTextPopup) {
           TEXT_FreeTextBoxInline(gpStaticTextPopup);
           gpStaticTextPopup = 0;
         }
 
-        gTextState.bTextStaticPopupActive = 0;
+        sgTextState.bTextStaticPopupActive = 0;
       }
 
-      gTextState.nTextNpcInteractGuid = 0;
-      gTextState.nTextNpcGuid = 0;
+      sgTextState.nTextNpcInteractGuid = 0;
+      sgTextState.nTextNpcGuid = 0;
     } else {
-      if (gTextState.nTextNpcInteractGuid) {
-        pNpcUnit = UNIT::CUnit::UnitGetFromId(gTextState.nTextNpcGuid, UNIT_MONSTER);
+      if (sgTextState.nTextNpcInteractGuid) {
+        pNpcUnit = UNIT::CUnit::UnitGetFromId(sgTextState.nTextNpcGuid, UNIT_MONSTER);
         if (pNpcUnit && pNpcUnit != pUnit) {
-          GAME::Msg::D2GSSendIntInt(0x30, 1, gTextState.nTextNpcGuid);
-          npcmenu::ClearHireListAndStopNpcSound(gTextState.nTextNpcGuid);
+          GAME::Msg::D2GSSendIntInt(0x30, 1, sgTextState.nTextNpcGuid);
+          npcmenu::ClearHireListAndStopNpcSound(sgTextState.nTextNpcGuid);
         }
       }
 
-      gTextState.nTextNpcInteractGuid = 1;
-      gTextState.nTextNpcGuid = UnitGetId(pUnit);
+      sgTextState.nTextNpcInteractGuid = 1;
+      sgTextState.nTextNpcGuid = UnitGetId(pUnit);
     }
 
     SetTextBoxExclusionRect();
-    gTextState.nTextScrollBoxWidth = wDialogStringId;
+    sgTextState.nTextScrollBoxWidth = wDialogStringId;
     if (gpTextScrollingBox) {
       return;
     }
 
-    gTextState.bTextScrollBoxAnimating = 0;
+    sgTextState.bTextScrollBoxAnimating = 0;
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
     uint16_t* pwszDialogText = D2Lang::StrTable::strtable::GetLocaleString(wDialogStringId);
     gpTextScrollingBox = AllocTextBox(pwszDialogText, 2);
@@ -6789,34 +6789,34 @@ void __fastcall ShowNpcDialog(::UNIT * pUnit, uint16_t wDialogStringId, uint32_t
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
     Sound::DebugPrintChannels();
-    gTextState.pTextScrollBoxBuffer = 0;
+    sgTextState.pTextScrollBoxBuffer = 0;
     ESOUND nSoundId = UIGetDialogLineCount(wDialogStringId);
     if (nSoundId != SOUND_NONE) {
       UNIT::UnitSnd::StopAllSkillSounds(pUnit);
-      gTextState.pTextScrollBoxBuffer = Sound::SoundPlaySound(nSoundId, UNIT::Player::GetPlayerUnitUI(), 5, 0, 0);
+      sgTextState.pTextScrollBoxBuffer = Sound::SoundPlaySound(nSoundId, UNIT::Player::GetPlayerUnitUI(), 5, 0, 0);
       gpTextScrollBoxDC6 = nSoundId;
     }
 
     int bNeedRegister = !gbTextEventHandlersRegistered;
     gpTextScrollingBox->nState = 0;
-    gTextState.bTextScrollBoxActive = 1;
+    sgTextState.bTextScrollBoxActive = 1;
     if (!bNeedRegister) {
       return;
     }
 
     gbTextEventHandlersRegistered = 1;
-    gTextState.bTextNpcMenuActive = GetTickCount();
+    sgTextState.bTextNpcMenuActive = GetTickCount();
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, 7);
 }
 
 // 1.14d mac: 000f1912
 void __fastcall ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignToPanel, int32_t bShowImage) {
     if (!bAlignToPanel) {
-      gTextState.nTextScrollBoxHeight = 0;
+      sgTextState.nTextScrollBoxHeight = 0;
       gnScrollingTextBoxTopY = 0xc;
       gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
     } else {
-      gTextState.nTextScrollBoxHeight = 1;
+      sgTextState.nTextScrollBoxHeight = 1;
       gnScrollingTextBoxTopY = 0x105 - Inv::gnPanelOffsetY;
       gnTextBoxExclusionX = Inv::gnPanelOffsetX;
     }
@@ -6831,15 +6831,15 @@ void __fastcall ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignToPane
       gpTextScrollBoxDC6 = SOUND_NONE;
     }
 
-    gTextState.pTextScrollBoxBuffer = 0;
-    gTextState.nTextNpcInteractGuid = 0;
+    sgTextState.pTextScrollBoxBuffer = 0;
+    sgTextState.nTextNpcInteractGuid = 0;
     SetTextBoxExclusionRect();
-    gTextState.nTextScrollBoxWidth = wDialogStringId;
+    sgTextState.nTextScrollBoxWidth = wDialogStringId;
     if (gpTextScrollingBox) {
       return;
     }
 
-    gTextState.bTextScrollBoxAnimating = 0;
+    sgTextState.bTextScrollBoxAnimating = 0;
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
     gpTextScrollingBox = AllocTextBox(D2Lang::StrTable::strtable::GetLocaleString(wDialogStringId), 2);
     if (!gpTextScrollingBox) {
@@ -6849,22 +6849,22 @@ void __fastcall ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignToPane
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
     gpTextScrollingBox->nState = 0;
-    gTextState.bTextScrollBoxActive = 1;
-    gTextState.bTextScrollBoxVisible = 1;
+    sgTextState.bTextScrollBoxActive = 1;
+    sgTextState.bTextScrollBoxVisible = 1;
     if (!gbTextEventHandlersRegistered) {
       gbTextEventHandlersRegistered = 1;
-      gTextState.bTextNpcMenuActive = GetTickCount();
+      sgTextState.bTextNpcMenuActive = GetTickCount();
       _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, 7);
     }
 
     ESOUND nSoundId = UIGetDialogLineCount(wDialogStringId);
     if (nSoundId != SOUND_NONE) {
-      gTextState.pTextScrollBoxBuffer = Sound::SoundPlaySound(nSoundId, UNIT::Player::GetPlayerUnitUI(), 5, 0, 0);
+      sgTextState.pTextScrollBoxBuffer = Sound::SoundPlaySound(nSoundId, UNIT::Player::GetPlayerUnitUI(), 5, 0, 0);
       gpTextScrollBoxDC6 = nSoundId;
     }
 
     if ((wDialogStringId == 0x7f || wDialogStringId == 0x4e22 || wDialogStringId == 0x4ec9 || wDialogStringId == 0x4ea3 || wDialogStringId == 0x18c) && bShowImage) {
-      gTextState.pTextScrollBoxImage = 1;
+      sgTextState.pTextScrollBoxImage = 1;
     }
 }
 
@@ -6891,10 +6891,10 @@ void __fastcall ShowStaticTextPopup(uint16_t wStringId) {
     nSavedFont = D2Lang::Unicode::UNISYS::strlen(wszString);
     nSavedFont = (nSavedFont + 0x19) * 200;
     gdwTextPopupExpireTime = GetTickCount() + nSavedFont;
-    gTextState.pTextStaticPopupBox = 1;
-    gTextState.bTextStaticPopupActive = 1;
-    gTextState.aTextStaticPopupRect[1] = 100 - (uint32_t)(gpStaticTextPopup->nHeight >> 2);
-    gTextState.aTextStaticPopupRect[0] = 0x140 - (uint32_t)(gpStaticTextPopup->nWidth >> 1);
+    sgTextState.pTextStaticPopupBox = 1;
+    sgTextState.bTextStaticPopupActive = 1;
+    sgTextState.aTextStaticPopupRect[1] = 100 - (uint32_t)(gpStaticTextPopup->nHeight >> 2);
+    sgTextState.aTextStaticPopupRect[0] = 0x140 - (uint32_t)(gpStaticTextPopup->nWidth >> 1);
 }
 
 using ::D2Common::Units::GetClassIdInline;
@@ -6910,7 +6910,7 @@ void __fastcall HandleOverheadTextPacket(D2SCmdPresetTalkStrc * pPacket) {
         }
 
         sprintf(szMsgBuffer, "%d", (uint32_t)(uint16_t)pPacket->aMessages[0].nMessage);
-        pHoverText = D2Common::Chat::Alloc(nullptr, szMsgBuffer, gTextState.nTextOverheadCounter);
+        pHoverText = D2Common::Chat::Alloc(nullptr, szMsgBuffer, sgTextState.nTextOverheadCounter);
         pUnit->pHoverText = pHoverText;
         return;
       }
@@ -6930,10 +6930,10 @@ void __fastcall HandleOverheadTextPacket(D2SCmdPresetTalkStrc * pPacket) {
         return;
       }
 
-      gTextState.nOverHeadUnitClassId = 0;
-      gTextState.nOverHeadUnitGUID = pPacket->nUnitGUID;
+      sgTextState.nOverHeadUnitClassId = 0;
+      sgTextState.nOverHeadUnitGUID = pPacket->nUnitGUID;
       if (pUnit) {
-        gTextState.nOverHeadUnitClassId = GetClassIdInline(pUnit);
+        sgTextState.nOverHeadUnitClassId = GetClassIdInline(pUnit);
       }
 
       ShowScrollingText(pPacket->aMessages[0].nMessage, 0, 1);
@@ -6948,7 +6948,7 @@ void __fastcall HandleOverheadTextPacket(D2SCmdPresetTalkStrc * pPacket) {
 // 1.14d mac: 000f2e8d
 void __stdcall CloseNpcDialog() {
     CloseScrollingText();
-    gTextState.bTextScrollBoxVisible = 0;
+    sgTextState.bTextScrollBoxVisible = 0;
     if (!gpOverHeadStrc) {
       return;
     }
@@ -6965,13 +6965,13 @@ int __stdcall HandleEscapeKeyThunk() {
 
 // 1.14d mac: 000ef40d
 void __stdcall InputTextDismiss(D2UIMouseMsgStrc * pMsg) {
-    gTextState.bTextScrollBoxVisible = 0;
+    sgTextState.bTextScrollBoxVisible = 0;
     DWORD dwTickCount = GetTickCount();
-    if (dwTickCount - gTextState.bTextNpcMenuActive < 100) {
+    if (dwTickCount - sgTextState.bTextNpcMenuActive < 100) {
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
-      gTextState.pTextDismissCallback = 0;
+      sgTextState.pTextDismissCallback = 0;
       return;
     }
 
@@ -6988,11 +6988,11 @@ void __stdcall InputTextDismiss(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000ef719
 void __stdcall InputTextClickHandler(D2UIMouseMsgStrc * pMsg) {
     ::UNIT* pNpcUnit;
-    gTextState.pTextDismissCallback = 1;
+    sgTextState.pTextDismissCallback = 1;
     ::UNIT* pSelectedUnit = GAME::Select::GetSelectedUnit();
     if (pSelectedUnit) {
-      if (gTextState.nTextNpcInteractGuid) {
-        pSelectedUnit = UNIT::CUnit::UnitGetFromId(gTextState.nTextNpcGuid, UNIT_MONSTER);
+      if (sgTextState.nTextNpcInteractGuid) {
+        pSelectedUnit = UNIT::CUnit::UnitGetFromId(sgTextState.nTextNpcGuid, UNIT_MONSTER);
         pNpcUnit = GAME::Select::GetSelectedUnit();
         if (pSelectedUnit == pNpcUnit) {
           return;
@@ -7000,13 +7000,13 @@ void __stdcall InputTextClickHandler(D2UIMouseMsgStrc * pMsg) {
       }
     } else {
       pSelectedUnit = GAME::Select::GetSelectedUnit();
-      if (!pSelectedUnit && gTextState.bTextNpcMenuSelection != '\0') {
-        pSelectedUnit = UNIT::CUnit::UnitGetFromId(gTextState.nTextNpcMenuIndex, UNIT_MONSTER);
+      if (!pSelectedUnit && sgTextState.bTextNpcMenuSelection != '\0') {
+        pSelectedUnit = UNIT::CUnit::UnitGetFromId(sgTextState.nTextNpcMenuIndex, UNIT_MONSTER);
         if (!pSelectedUnit) {
           return;
         }
 
-        pNpcUnit = UNIT::CUnit::UnitGetFromId(gTextState.nTextNpcGuid, UNIT_MONSTER);
+        pNpcUnit = UNIT::CUnit::UnitGetFromId(sgTextState.nTextNpcGuid, UNIT_MONSTER);
         if (pSelectedUnit != pNpcUnit) {
           return;
         }

@@ -7322,7 +7322,7 @@ void __fastcall RemoveAllOverlays(struct UNIT * pUnit);
 void __fastcall SetCofDataFlags(struct D2GfxInfoStrc * pInfo, DWORD dwCofDataFlags);
 int32_t __fastcall GetCofDataFlags(struct D2GfxInfoStrc * pInfo);
 void __fastcall SetPalShiftIndex(struct D2GfxInfoStrc * pInfo, int32_t nPalShiftIndex);
-int32_t __fastcall GetPalShiftIndex(struct D2GfxInfoStrc * pGfxInfo);
+int32_t __fastcall GetPalShiftIndex(struct D2GfxInfoStrc * pInfo);
 void __fastcall ClearAllModeFlags(struct UNIT * pUnit, int32_t nMaxMode);
 // Builds the COF archive path for a monster COF name index and loads it. The index is a single byte: the prologue does MOVZX EAX, CL before indexing the name table at 0x6d6c30, so the upper 24 bits of ECX are dead.
 void __fastcall LoadMonsterCofArchive(uint8_t nCofNameIndex);

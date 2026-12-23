@@ -1322,7 +1322,7 @@ int32_t __stdcall GetSkillBonus(struct UNIT * pUnit, eD2Skills eSkill);
 void __stdcall SetSkillMode(struct D2SkillStrc * pSkill, uint32_t nMode);
 int32_t __stdcall GetMode(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam1(struct D2SkillStrc * pSkill);
-int32_t __stdcall GetParam2(struct D2SkillStrc * pSkill);
+int32_t __stdcall GetParam2(struct D2SkillStrc * pInfo);
 int32_t __stdcall GetParam3(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam4(struct D2SkillStrc * pSkill);
 void __stdcall SetParam1(struct D2SkillStrc * pSkill, int32_t nPar1);

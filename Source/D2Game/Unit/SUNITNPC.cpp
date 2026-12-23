@@ -360,13 +360,13 @@ static inline uint8_t GetItemStorePage(::UNIT * pItem) {
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // Stack-slot reuse: the low byte of the nItemLevel slot ([ebp+0x14]) holds eStorePage (ItemTypes storepage of the created item, 00576571); then the whole slot holds pCreatedItem->nUnitGUID (005765ea), passed as the item GUID to ItemToInventory.
 // 1.14d mac: 00285707
-::UNIT * __fastcall GenerateNpcItems(::UNIT * pUnit, uint32_t dwItemCode, ::SGAMEDATA * pGame, int32_t bIsVendorItem, eD2ItemQuality eQuality, uint32_t nItemLevel, int32_t nPlayerLevel) {
+::UNIT * __fastcall GenerateNpcItems(::UNIT * pNPC, uint32_t dwItemCode, ::SGAMEDATA * pGame, int32_t bIsVendorItem, eD2ItemQuality eQuality, uint32_t nItemLevel, int32_t nPlayerLevel) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x102);
       exit(-1);
     }
 
-    if (!pUnit) {
+    if (!pNPC) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
       exit(-1);
     }
@@ -407,7 +407,7 @@ static inline uint8_t GetItemStorePage(::UNIT * pItem) {
       int nTry = 0;
       do {
         bAccepted = TRUE;
-        pItem = ITEMS::Items::Drop::CreateFromTemplate(pUnit, nItemId, pGame, 4, eQuality, 0, 1, nItemLevel, 0, 0, 0);
+        pItem = ITEMS::Items::Drop::CreateFromTemplate(pNPC, nItemId, pGame, 4, eQuality, 0, 1, nItemLevel, 0, 0, 0);
         if (D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_LOW) {
           D2LowQualityItemsTxt* pLowQualityTxt = D2Common::DATATBLS::ItemTbls::LowQualityItemsGetLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pItem));
           if (!_stricmp(pLowQualityTxt->Name, "Cracked")) {
@@ -443,21 +443,21 @@ static inline uint8_t GetItemStorePage(::UNIT * pItem) {
       D2Common::ITEMS::Items::SetItemDataPage(pItem, eStorePage);
       RepairItem(pGame, pItem, nullptr);
       const int32_t nItemGUID = UnitGetId(pItem);
-      if (!ITEMS::ItemMode::ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x16c, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), 1, 1, 0)) {
+      if (!ITEMS::ItemMode::ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x16c, pGame, pNPC, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), 1, 1, 0)) {
         if (eStorePage == INVPAGE_TRADEGRID1) {
           D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_TRADEGRID2);
           const int32_t nRetryGUID = UnitGetId(pItem);
-          if (ITEMS::ItemMode::ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x172, pGame, pUnit, nRetryGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), 1, 1, 0)) {
-            SetItemForNpc(pUnit, pItem, pGame, bIsVendorItem, 0);
+          if (ITEMS::ItemMode::ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x172, pGame, pNPC, nRetryGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), 1, 1, 0)) {
+            SetItemForNpc(pNPC, pItem, pGame, bIsVendorItem, 0);
             return pItem;
           }
         }
 
-        sunitproxy::AddItemToNpcProxy(pUnit, pGame, pItem, 0);
+        sunitproxy::AddItemToNpcProxy(pNPC, pGame, pItem, 0);
         return nullptr;
       }
 
-      SetItemForNpc(pUnit, pItem, pGame, bIsVendorItem, 0);
+      SetItemForNpc(pNPC, pItem, pGame, bIsVendorItem, 0);
     }
 
     return pItem;
@@ -1065,7 +1065,7 @@ BOOL __fastcall RefreshHirelingItemStats(::UNIT * pHireling) {
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00287cec
 ::UNIT * __fastcall CreateMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, uint16_t nMercNameId, uint32_t dwHireFlags, uint16_t nNameIdOverride, int32_t nClassIdOverride, int32_t nReplaceFlag) {
-    D2HirelingTxt* pHirelingTxt;
+    D2HirelingTxt* pHireStats;
     D2MercForHire sHireInfo;
     int nSellerNpcIdx;
     ::UNIT* pUnitSave = pUnit;
@@ -1085,22 +1085,22 @@ BOOL __fastcall RefreshHirelingItemStats(::UNIT * pHireling) {
       return nullptr;
     }
     if (nNameIdOverride != 0xffff) {
-      pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(nVersion, (uint32_t)nNameIdOverride, 1);
+      pHireStats = D2Common::DATATBLS::MonsterTbls::GetHirelingText(nVersion, (uint32_t)nNameIdOverride, 1);
     } else {
-      pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingDataTable(nVersion, nMercAct, (uint32_t)pGame->nDifficulty, nullptr);
+      pHireStats = D2Common::DATATBLS::MonsterTbls::GetHirelingDataTable(nVersion, nMercAct, (uint32_t)pGame->nDifficulty, nullptr);
     }
-    if (!pHirelingTxt) {
+    if (!pHireStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x744);
       exit(-1);
     }
 
-    int t2_c5 = pHirelingTxt->seller;
-    uint16_t nNameFirst = pHirelingTxt->wNameFirst;
+    int t2_c5 = pHireStats->seller;
+    uint16_t nNameFirst = pHireStats->wNameFirst;
     nMercActBase = (uint32_t)nNameFirst;
     if (!nClassIdOverride) {
-      nClassIdOverride = pHirelingTxt->classId;
+      nClassIdOverride = pHireStats->classId;
     }
-    if (nMercNameId < nNameFirst || nMercNameId > pHirelingTxt->wNameLast) {
+    if (nMercNameId < nNameFirst || nMercNameId > pHireStats->wNameLast) {
       nMercNameId = nNameFirst;
     }
 
@@ -2076,8 +2076,8 @@ void __fastcall HandleResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 void __fastcall CloseNpcInteraction(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pNpc) {
     SUnit::ClearInteractInfo(pUnit);
     D2MonsterAiStrc* pAi;
-    if (pNpc && UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster) {
-      pAi = pNpc->pUnitData.pUnitDataMonster->pMonsterAi;
+    if (pNpc && UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.pUnitDataMonster) {
+      pAi = pNpc->uTypeData.pUnitDataMonster->pMonsterAi;
     } else {
       pAi = nullptr;
     }
@@ -2109,15 +2109,15 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, ::UNIT * pPlayer, int32_t n
       return;
     }
 
-    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNpcClassId, pGame->nDifficulty, nullptr);
-    if (!pHirelingTxt) {
+    D2HirelingTxt* pHireStats = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNpcClassId, pGame->nDifficulty, nullptr);
+    if (!pHireStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa2);
       exit(-1);
     }
 
-    const int nNameLast = pHirelingTxt->wNameLast;
-    const int nNameFirst = pHirelingTxt->wNameFirst;
-    const int nMercClassId = pHirelingTxt->classId;
+    const int nNameLast = pHireStats->wNameLast;
+    const int nNameFirst = pHireStats->wNameFirst;
+    const int nMercClassId = pHireStats->classId;
     const int nCount = nNameLast - nNameFirst + 1;
     int nName = nNameFirst;
     while (nName <= nNameLast) {
@@ -2514,12 +2514,12 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
       return 0;
     }
 
-    if (UnitGetType(pNpc) != UNIT_MONSTER || !pNpc->pUnitData.pUnitDataMonster || !pNpc->pUnitData.pUnitDataMonster->pMonsterAi) {
+    if (UnitGetType(pNpc) != UNIT_MONSTER || !pNpc->uTypeData.pUnitDataMonster || !pNpc->uTypeData.pUnitDataMonster->pMonsterAi) {
       return 0;
     }
 
     BOOL bSingleInteract = FALSE;
-    if (D2Game::Monster::MonsterAI::CountMonstersByAi(pNpc->pUnitData.pUnitDataMonster->pMonsterAi) == 1) {
+    if (D2Game::Monster::MonsterAI::CountMonstersByAi(pNpc->uTypeData.pUnitDataMonster->pMonsterAi) == 1) {
       bSingleInteract = TRUE;
     }
 

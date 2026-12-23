@@ -40,14 +40,14 @@ static inline D2SkillsTxt * TXT_Skills_GetLineInline(eD2Skills eSkill) {
 }
 
 __attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, UNIT * pUnit, UNIT_TYPE nUnitType, uint32_t nUid) {
-    if (!(pUnit && pUnit->eType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
+    if (!(pUnit && pUnit->eType == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
-    pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = pSkill;
-    pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = nUnitType;
-    pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nUid;
+    pUnit->uTypeData.ptPlrInfo->bHasPendingInteract = 1;
+    pUnit->uTypeData.ptPlrInfo->eQueuedSkillId = pSkill;
+    pUnit->uTypeData.ptPlrInfo->eTargetUnitType = nUnitType;
+    pUnit->uTypeData.ptPlrInfo->nTargetUnitGUID = nUid;
 }
 
 #ifndef D2_DEFINED_INLINE_004a89d0

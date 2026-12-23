@@ -955,7 +955,7 @@ void __fastcall ThinkReanimatedHorde(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
 
 // 1.14d mac: 0029de61
 void __fastcall UpdateClosestTarget(::UNIT * pUnit, ::UNIT * pCandidate) {
-    D2AiGeneralStrc* pAiGeneral = !pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster ? 0 : pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc* pAiGeneral = !pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster ? 0 : pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     if (pCandidate) {
       ::UNIT* pCurrentTarget = UNIT::SUnit::FindUnitFromTable(UNIT::SUnit::GetGamePointer(pUnit), UNIT_MONSTER, pAiGeneral->nArgs[0]);
       if (pCurrentTarget) {
@@ -3185,8 +3185,8 @@ void __fastcall ThinkSpecialCountess(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
     bMoveOk1 = D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, bMoveOk1, nPosCoord);
     ::SGAMEDATA* pGameLocal = pGameSaved;
     if (nHomeGridIdx != bMoveOk1) {
-      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-        pPathParams = pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam;
+      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+        pPathParams = pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.pPathParam;
       } else {
         pPathParams = 0;
       }
@@ -3236,8 +3236,8 @@ void __fastcall ThinkSpecialCountess(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
           return;
         }
       }
-      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-        pPathParams = pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam;
+      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+        pPathParams = pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.pPathParam;
       } else {
         pPathParams = 0;
       }
@@ -3253,7 +3253,7 @@ void __fastcall ThinkSpecialCountess(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
 
     uint32_t nDistToHome = GetDistanceToCoords(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2]);
     if (nDistToHome > 0x28) {
-      D2MonsterPathParamStrc* pMonsterAiParam = UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam : 0;
+      D2MonsterPathParamStrc* pMonsterAiParam = UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster ? pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.pPathParam : 0;
       MonsterMode::SetPathOverrides(pMonsterAiParam, 1, 0, '\0');
       bMoveOk1 = CommandMoveToCoords(pGameLocal, pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2]);
       if (bMoveOk1) {
@@ -4006,7 +4006,7 @@ void __fastcall ThinkNpc(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pA
 
 // 1.14d mac: 002a56c6
 BOOL __fastcall TryDefaultIdleIfNoSub(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    D2MonsterAiStrc* pMonsterAi = !pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster ? 0 : pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+    D2MonsterAiStrc* pMonsterAi = !pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster ? 0 : pUnit->uTypeData.pUnitDataMonster->pMonsterAi;
     BOOL bHasAiSub = MonsterAI::HasAiSub(pMonsterAi);
     if (!bHasAiSub) {
       CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
@@ -4222,8 +4222,8 @@ void __fastcall ThinkNpcOutOfTown(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
       Quests::QUESTS::A5Q3::OnNpcNotifyPlayers(pGame);
     }
     BOOL nQuestResult;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      nQuestResult = MonsterAI::HasAiSub(pUnit->pUnitData.pUnitDataMonster->pMonsterAi);
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      nQuestResult = MonsterAI::HasAiSub(pUnit->uTypeData.pUnitDataMonster->pMonsterAi);
     } else {
       nQuestResult = MonsterAI::HasAiSub(nullptr);
     }
@@ -4447,10 +4447,10 @@ void __fastcall ThinkNavi(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * p
     int32_t nDistToEnemy;
     int nNearestGuid;
     D2AiGeneralStrc* pMonsterAiGeneral;
-    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster) {
       pMonsterAi = 0;
     } else {
-      pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+      pMonsterAi = pUnit->uTypeData.pUnitDataMonster->pMonsterAi;
     }
 
     BOOL bHasAiSub = MonsterAI::HasAiSub(pMonsterAi);
@@ -4686,10 +4686,10 @@ void __fastcall ThinkSpecialTaunt(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
         return;
       }
     }
-    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster) {
       pMonsterAiGeneral = 0;
     } else {
-      pMonsterAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+      pMonsterAiGeneral = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
     AttachCorrectAiFuncToMonster(pGame, pUnit, pMonsterAiGeneral, 0);
@@ -5109,10 +5109,10 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pSource, ::UNIT * pTarget) {
     }
 }
 
-// Monster AI target selection: scans all candidate units to pick the highest-"risk" (threat) target for pUnit. Iterates the game's 8 player/unit node buckets (pGame->pUnitNodes), applying caller-supplied filter callback pUnit2 to each player candidate and scoring live (non-dead) candidates via CalculateRiskAncientsAndDiablo (Ancients/Diablo-aware weighting); tracks the best target and its risk. After the player buckets it also scans monster nodes in the same act, and if the best monster is very close (collision distance <5) but not in melee range, it path-tests toward it and may prefer it. Writes the winning risk score to *param_1_00 and a count to *param_2_00; returns the chosen UNIT* target. Halts (unrecoverable) if pUnit2 is null or a player node holds a non-player.
+// Monster AI target selection: scans all candidate units to pick the highest-"risk" (threat) target for pUnit. Iterates the game's 8 player/unit node buckets (pGame->pUnitNodes), applying caller-supplied filter callback pfnCull to each player candidate and scoring live (non-dead) candidates via CalculateRiskAncientsAndDiablo (Ancients/Diablo-aware weighting); tracks the best target and its risk. After the player buckets it also scans monster nodes in the same act, and if the best monster is very close (collision distance <5) but not in melee range, it path-tests toward it and may prefer it. Writes the winning risk score to *param_1_00 and a count to *param_2_00; returns the chosen UNIT* target. Halts (unrecoverable) if pfnCull is null or a player node holds a non-player.
 // 1.14d mac: 002a7cf7
-::UNIT * __fastcall SelectTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, int * pBestRisk, int * pCandidateCount, D2MonsterAiCmdStrc * pAi, fpAiTargetPredicate pUnit2) {
-    if (!pUnit2) {
+::UNIT * __fastcall SelectTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, int * pBestRisk, int * pCandidateCount, D2MonsterAiCmdStrc * pAi, fpAiTargetPredicate pfnCull) {
+    if (!pfnCull) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37a);
       exit(-1);
     }
@@ -5134,7 +5134,7 @@ BOOL __fastcall IsTargetWithinBossRange(::UNIT * pSource, ::UNIT * pTarget) {
         }
 
         ::UNIT* pCandidate = pNode->pUnit;
-        if (pUnit2(pUnit, pCandidate)) {
+        if (pfnCull(pUnit, pCandidate)) {
           int nRisk;
           if (pCandidate && UnitGetMode(pCandidate) != eD2PlayerAnimMode_ns::Dead && UnitGetMode(pCandidate) != Death) {
             nRisk = CalcRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);

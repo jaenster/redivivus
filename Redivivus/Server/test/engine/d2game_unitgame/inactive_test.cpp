@@ -276,7 +276,7 @@ TEST_CASE("unitgame: a ground item saved with its room comes back with its class
     REQUIRE(pRoom != nullptr);
     const uint32_t nGuid = pItem->dwId;
     const uint32_t nSeed = pItem->nInitSeed;
-    const int32_t nLevel = pItem->pUnitData.pUnitDataItem->nItemLevel;
+    const int32_t nLevel = pItem->uTypeData.pUnitDataItem->nItemLevel;
     const size_t nBefore = InRoom(pRoom, UNIT_ITEM, nClass).size();
 
     Inactive::SaveOrFreeUnit(pWorld->pGame, pItem);
@@ -288,7 +288,7 @@ TEST_CASE("unitgame: a ground item saved with its room comes back with its class
     REQUIRE(tAfter.size() == nBefore);
     bool bSame = false;
     for (UNIT * p : tAfter) {
-        bSame = bSame || (p->nInitSeed == nSeed && p->pUnitData.pUnitDataItem->nItemLevel == nLevel &&
+        bSame = bSame || (p->nInitSeed == nSeed && p->uTypeData.pUnitDataItem->nItemLevel == nLevel &&
                           D2Common::ITEMS::Items::GetItemQuality(p) == QUALITY_SUPERIOR);
     }
     CHECK(bSame);
@@ -331,7 +331,7 @@ TEST_CASE("unitgame: a champion comes back a champion with its name seed") {
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
-    const uint16_t eType = pMon->pUnitData.pUnitDataMonster->eMonsterType;
+    const uint16_t eType = pMon->uTypeData.pUnitDataMonster->eMonsterType;
     REQUIRE((eType & 0x04) != 0);
     Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
     CHECK(Monster(nGuid) == nullptr);
@@ -339,7 +339,7 @@ TEST_CASE("unitgame: a champion comes back a champion with its name seed") {
     UNIT * pBack = Monster(nGuid);
     REQUIRE(pBack != nullptr);
     CHECK(pBack->nClassId == 19);
-    CHECK((pBack->pUnitData.pUnitDataMonster->eMonsterType & 0x04) != 0);
+    CHECK((pBack->uTypeData.pUnitDataMonster->eMonsterType & 0x04) != 0);
     CHECK(D2Game::Monsters::GetNameSeed(pBack) == 0x4321);
 }
 
@@ -362,7 +362,7 @@ TEST_CASE("unitgame: Bishibosh comes back with his superuniques.txt modifiers") 
         UNIT * pBack = Monster(nGuid);
         REQUIRE(pBack != nullptr);
         CHECK(pBack->nClassId == 58);
-        CHECK((pBack->pUnitData.pUnitDataMonster->eMonsterType & 0x02) != 0);
+        CHECK((pBack->uTypeData.pUnitDataMonster->eMonsterType & 0x02) != 0);
         CHECK(D2Game::Monsters::GetMonUModList(pBack)[0] == 8);
         CHECK(D2Game::Monsters::GetMonUModList(pBack)[1] == 9);
     }
@@ -378,7 +378,7 @@ TEST_CASE("unitgame: a shrine comes back with its shrine type") {
     UNIT * pObj = SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, 2, pWorld->nX + 7, pWorld->nY + 3, 0, 0);
     REQUIRE(pObj != nullptr);
     REQUIRE(D2Common::Units::IsShrine(pObj));
-    const uint8_t nShrine = pObj->pUnitData.pUnitDataObject->nShrineId;
+    const uint8_t nShrine = pObj->uTypeData.pUnitDataObject->nShrineId;
     const int nX = X(pObj);
     const int nY = Y(pObj);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pObj);
@@ -391,5 +391,5 @@ TEST_CASE("unitgame: a shrine comes back with its shrine type") {
         }
     }
     REQUIRE(pBack != nullptr);
-    CHECK(pBack->pUnitData.pUnitDataObject->nShrineId == nShrine);
+    CHECK(pBack->uTypeData.pUnitDataObject->nShrineId == nShrine);
 }

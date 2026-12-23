@@ -1166,8 +1166,8 @@ void __fastcall HandleItemToCursor(uint8_t * pBytes) {
     D2UnitDataItemDetailsStrc itemDetails;
     D2InventoryStrc* pInventory;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 8, pBytes[2] - 8, 0, &itemDetails);
-    ::UNIT* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
-    if (!pPlayerUnit_lcl) {
+    ::UNIT* pUnit = Player::GetPlayerUnitUI();
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb0c);
       exit(-1);
     } else {
@@ -1178,15 +1178,15 @@ void __fastcall HandleItemToCursor(uint8_t * pBytes) {
       }
 
       pItem = sCreateItemFromGroundPacket(0, 0, 0, pBytes, &itemDetails);
-      pInventory = pPlayerUnit_lcl->pInventory;
+      pInventory = pUnit->pInventory;
       if (!pInventory) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb13);
         exit(-1);
       }
 
       D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pItem);
-      pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
-      Cursor::ItemSetItemOnHand(pPlayerUnit_lcl);
+      pUnit = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
+      Cursor::ItemSetItemOnHand(pUnit);
       return;
     }
 }
@@ -2261,13 +2261,13 @@ void __fastcall D2GSHandleItemAddQuantity(uint8_t * pPacket) {
       return;
     }
 
-    ::UNIT* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
-    if (!pPlayerUnit_lcl) {
+    ::UNIT* pUnit = Player::GetPlayerUnitUI();
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b3);
       exit(-1);
     } else {
       uint32_t bIsIgnore;
-      pInventory = pPlayerUnit_lcl->pInventory;
+      pInventory = pUnit->pInventory;
       if (!pInventory) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b6);
         exit(-1);

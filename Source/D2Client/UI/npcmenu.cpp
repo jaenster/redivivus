@@ -5083,11 +5083,11 @@ void __fastcall CloseNpcInteraction(int32_t nNpcGUID) {
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       pPlayer = UNIT::Player::GetPlayerUnitUI();
-      if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER && pPlayer->pUnitData.pUnitDataPlayer) {
-        pPlayer->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
-        pPlayer->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
-        pPlayer->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
-        pPlayer->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
+      if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER && pPlayer->uTypeData.ptPlrInfo) {
+        pPlayer->uTypeData.ptPlrInfo->bHasPendingInteract = 0;
+        pPlayer->uTypeData.ptPlrInfo->eQueuedSkillId = 0;
+        pPlayer->uTypeData.ptPlrInfo->eTargetUnitType = 0;
+        pPlayer->uTypeData.ptPlrInfo->nTargetUnitGUID = 0;
       }
     }
 
@@ -5113,8 +5113,8 @@ void __fastcall CloseNpcInteraction(int32_t nNpcGUID) {
     if (!pPlayer) {
       return;
     }
-    if (UnitGetType(pPlayer) == UNIT_MONSTER && pPlayer->pUnitData.pUnitDataMonster) {
-      pPlayer->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= 0xfffe;
+    if (UnitGetType(pPlayer) == UNIT_MONSTER && pPlayer->uTypeData.pUnitDataMonster) {
+      pPlayer->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= 0xfffe;
     }
 
     UNIT::UnitMode::SetAnimMode(pPlayer, eD2PlayerAnimMode_ns::Neutral);
@@ -7006,11 +7006,11 @@ void __fastcall HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnitGUI
     ::UNIT* pNpcUnit = UNIT::CUnit::UnitGetFromId(nUnitGUID, (UNIT_TYPE)nUpdateType);
     if (!pNpcUnit) {
       pNpcUnit = UNIT::Player::GetPlayerUnitUI();
-      if (pNpcUnit && UnitGetType(pNpcUnit) == UNIT_PLAYER && pNpcUnit->pUnitData.pUnitDataPlayer) {
-        pNpcUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
-        pNpcUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
-        pNpcUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
-        pNpcUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
+      if (pNpcUnit && UnitGetType(pNpcUnit) == UNIT_PLAYER && pNpcUnit->uTypeData.ptPlrInfo) {
+        pNpcUnit->uTypeData.ptPlrInfo->bHasPendingInteract = 0;
+        pNpcUnit->uTypeData.ptPlrInfo->eQueuedSkillId = 0;
+        pNpcUnit->uTypeData.ptPlrInfo->eTargetUnitType = 0;
+        pNpcUnit->uTypeData.ptPlrInfo->nTargetUnitGUID = 0;
       }
 
       GAME::Msg::D2GSSendIntInt(0x30, (uint32_t)nActionType, nUnitGUID);

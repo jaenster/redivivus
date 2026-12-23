@@ -152,8 +152,8 @@ namespace D2Game::PLAYER::PlayerModes {
 // Sets the skill a player starts once it reaches its target.
 // 0057ed50 is the out-of-line copy, with no callers; StartModeID expands it (the Mac too).
 void __fastcall PlrModesSetQueuedSkill(::UNIT * pUnit, uint32_t eSkill) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = eSkill;
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      pUnit->uTypeData.ptPlrInfo->eQueuedSkillId = eSkill;
     }
 }
 
@@ -512,13 +512,13 @@ static void __stdcall sPlrModesUnequipAndPrepareItemForDrop(::SGAMEDATA * pGame,
     D2InventoryStrc* pInventory = pUnit->pInventory;
     int32_t bShouldReturnItem = D2Common::ITEMS::Items::Unknown1(pUnit, pUnit2);
     D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pUnit2);
-    ::UNIT* pOwnerUnit = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pUnit2);
-    if (!pOwnerUnit) {
+    ::UNIT* pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pUnit2);
+    if (!pRemove) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x25d);
       exit(-1);
     } else {
       eD2ItemTypes eItemType;
-      if (pUnit2 != pOwnerUnit) {
+      if (pUnit2 != pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x25e);
         exit(-1);
       }
@@ -907,17 +907,17 @@ void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, D
 }
 
 // 1.14d mac: 001fec1d
-void __fastcall PlrModesStartModeWithTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
-    if (!pUnit) {
+void __fastcall PlrModesStartModeWithTarget(::SGAMEDATA * pGame, ::UNIT * pPlayer, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
+    if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x447);
       exit(-1);
     }
 
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, nAnimMode);
-    UNIT::SUnit::InitAnimFrame(pUnit);
-    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-    UNIT::SUnit::ClearAnimTimerEvents(pGame, pUnit);
-    UNIT::SUnit::InitAnimTimerEvents(pGame, pUnit);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pPlayer, nAnimMode);
+    UNIT::SUnit::InitAnimFrame(pPlayer);
+    D2Common::Units::SetCurrentSkill(pPlayer, nullptr);
+    UNIT::SUnit::ClearAnimTimerEvents(pGame, pPlayer);
+    UNIT::SUnit::InitAnimTimerEvents(pGame, pPlayer);
 }
 
 // 1.14d mac: 001fd489
@@ -926,17 +926,17 @@ int32_t __fastcall PlrModesModeCallbackGetHitCast(::SGAMEDATA * pGame, ::UNIT * 
 }
 
 // 1.14d mac: 001fea8b
-void __fastcall PlrModesChangeAnimModeAndResetSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
-    if (!pUnit) {
+void __fastcall PlrModesChangeAnimModeAndResetSkill(::SGAMEDATA * pGame, ::UNIT * pPlayer, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
+    if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x470);
       exit(-1);
     }
 
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, nAnimMode);
-    UNIT::SUnit::InitAnimFrame(pUnit);
-    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-    UNIT::SUnit::ClearAnimTimerEvents(pGame, pUnit);
-    UNIT::SUnit::InitAnimTimerEvents(pGame, pUnit);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pPlayer, nAnimMode);
+    UNIT::SUnit::InitAnimFrame(pPlayer);
+    D2Common::Units::SetCurrentSkill(pPlayer, nullptr);
+    UNIT::SUnit::ClearAnimTimerEvents(pGame, pPlayer);
+    UNIT::SUnit::InitAnimTimerEvents(pGame, pPlayer);
 }
 
 // 1.14d mac: 001feb06
@@ -952,14 +952,14 @@ void __fastcall PlrModesStartCastAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit,
 }
 
 // 1.14d mac: 001feb86
-void __fastcall PlrModesStartCastAtEntity(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nAnimMode, ::UNIT * pTargetUnit) {
+void __fastcall PlrModesStartCastAtEntity(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nAnimMode, ::UNIT * pTarget) {
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, nAnimMode);
-    if (!pTargetUnit) {
+    if (!pTarget) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4bf);
       exit(-1);
     }
 
-    D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
+    D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTarget);
     UNIT::SUnit::InitAnimFrame(pUnit);
     UNIT::SUnit::ClearAnimTimerEvents(pGame, pUnit);
     UNIT::SUnit::InitAnimTimerEvents(pGame, pUnit);
@@ -1579,8 +1579,8 @@ void __fastcall StartModeID(::SGAMEDATA * pGame, ::UNIT * pUnit, D2SkillStrc * p
       return;
     }
     PlrModesSetQueuedSkill(pUnit, 0);
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      pUnit->uTypeData.ptPlrInfo->bHasPendingInteract = 0;
     }
 
     /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nModeIndex].pfnStartMode);
@@ -1632,8 +1632,8 @@ static D2_FORCEINLINE BOOL PLRMODES_HasPendingInteract(::UNIT * pUnit) {
     if (pUnit) {
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
-          if (pUnit->pUnitData.pUnitDataPlayer) {
-            return pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract;
+          if (pUnit->uTypeData.ptPlrInfo) {
+            return pUnit->uTypeData.ptPlrInfo->bHasPendingInteract;
           }
           break;
         case UNIT_MONSTER:
@@ -1648,20 +1648,20 @@ static D2_FORCEINLINE BOOL PLRMODES_HasPendingInteract(::UNIT * pUnit) {
 }
 
 static D2_FORCEINLINE int32_t PLRMODES_GetQueuedSkill(::UNIT * pUnit) {
-    return UnitGetType(pUnit) == UNIT_PLAYER ? (int32_t)pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0;
+    return UnitGetType(pUnit) == UNIT_PLAYER ? (int32_t)pUnit->uTypeData.ptPlrInfo->eQueuedSkillId : 0;
 }
 
 static D2_FORCEINLINE uint32_t PLRMODES_GetPendingTargetType(::UNIT * pUnit) {
-    return UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType : 0;
+    return UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo ? pUnit->uTypeData.ptPlrInfo->eTargetUnitType : 0;
 }
 
 static D2_FORCEINLINE uint32_t PLRMODES_GetPendingTargetGUID(::UNIT * pUnit) {
-    return UnitGetType(pUnit) == UNIT_PLAYER ? (pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID : 0) : 0;
+    return UnitGetType(pUnit) == UNIT_PLAYER ? (pUnit->uTypeData.ptPlrInfo ? pUnit->uTypeData.ptPlrInfo->nTargetUnitGUID : 0) : 0;
 }
 
 static D2_FORCEINLINE void PLRMODES_ClearPendingInteract(::UNIT * pUnit) {
-    if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
+    if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      pUnit->uTypeData.ptPlrInfo->bHasPendingInteract = 0;
     }
 }
 

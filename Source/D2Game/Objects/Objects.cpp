@@ -327,7 +327,7 @@ namespace D2Game::Objects {
         nLine = 2;
       }
 
-      pUnit->pUnitData.pUnitDataObject->nShrineId = (uint8_t)nLine;
+      pUnit->uTypeData.pUnitDataObject->nShrineId = (uint8_t)nLine;
       D2ShrinesTxt* pShrinesTxt = D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(nLine);
       D2Common::Units::SetShrineTxtRecordInObjectData(pUnit, pShrinesTxt);
       return pUnit;
@@ -403,7 +403,7 @@ namespace D2Game::Objects {
 
       UNIT::SUnit::SetSparklyChestFlag(pUnit, '\x01');
       if (eLevelId == LEVEL_TowerCellarLevel5) {
-        pUnit->pUnitData.pUnitDataObject->nShrineId = 3;
+        pUnit->uTypeData.pUnitDataObject->nShrineId = 3;
       }
 
       pUnit->eUnitFlags |= UNITFLAG_OBJPREOPERATE;
@@ -609,7 +609,7 @@ void __fastcall InitObject(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnitGUI
       }
     }
 
-    pUnit->pUnitData.pUnitDataObject->nShrineId = 0;
+    pUnit->uTypeData.pUnitDataObject->nShrineId = 0;
     const int32_t nClassId = UnitGetClass(pUnit);
     GAME::Event::ClearTimerList(pGame, pUnit);
     if ((uint16_t)nClassId >= 0x23d) {
@@ -781,7 +781,7 @@ void __fastcall InitFuncShrine(D2ObjectInitFnArg * pInitArg) {
       nShrineId = 0x12;
     }
 
-    pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = (uint8_t)nShrineId;
+    pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = (uint8_t)nShrineId;
     D2Common::Units::SetShrineTxtRecordInObjectData(pInitArg->pObject, D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(nShrineId));
 }
 
@@ -816,7 +816,7 @@ void __fastcall InitFuncUrn(D2ObjectInitFnArg * pInitArg) {
       nShrineId = (uint8_t)Seed::RollRange(pInitArg->pSeed, 1, 9);
     }
 
-    pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = nShrineId;
+    pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = nShrineId;
 }
 
 // 1.14d mac: 001ed856
@@ -826,7 +826,7 @@ void __fastcall InitFuncGooPile(D2ObjectInitFnArg * pInitArg) {
       nShrineId = 3;
     }
 
-    pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = nShrineId;
+    pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = nShrineId;
 }
 
 // Init callback for lockable chest objects (group 03). Calls Objects_InitFn02 for base setup, then reads the chest's current flags. If the object's txt Lockable flag is set, rolls a seed value against (MonLvl/2 + 8) percent chance; if the roll passes the chest is flagged as locked (bit 0x80). Finally seeds the object's own RNG state with a derived value and writes back the flags.
@@ -836,7 +836,7 @@ void __fastcall InitFuncChest(D2ObjectInitFnArg * pInitArg) {
     uint32_t seedRolled;
     InitFuncUrn(pInitArg);
     uint8_t byChestFlags;
-    byChestFlags = pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId;
+    byChestFlags = pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId;
     eD2LevelId eLevelId;
     eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pInitArg->pRoom);
     D2LevelsTxt* pLevelsTxt;
@@ -855,7 +855,7 @@ void __fastcall InitFuncChest(D2ObjectInitFnArg * pInitArg) {
     pSeedCur = pInitArg->pSeed;
     seedRolled = D2_SeedRoll(pSeedCur);
     D2Common::Seed::InitSeedParam666(&pInitArg->pObject->sSeed, seedRolled % 0xfffe + 1);
-    pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = byChestFlags;
+    pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = byChestFlags;
 }
 
 // 1.14d mac: 001edfd2
@@ -896,77 +896,77 @@ void __fastcall InitFuncPermanentPortal(D2ObjectInitFnArg * pInitArg) {
     eD2LevelId eHoradricTombLevelId = D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pInitArg->pGame->pAct[1]);
     switch (eLevelId) {
       case LEVEL_RogueEncampment:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x27;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x27;
         return;
 
       case LEVEL_MooMooFarm:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 1;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 1;
         return;
 
       case LEVEL_Tristram:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 4;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 4;
         return;
 
       case LEVEL_StonyField:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x26;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x26;
         return;
 
       case LEVEL_ArcaneSanctuary:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x2e;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x2e;
         return;
 
       case LEVEL_CanyonOfTheMagi:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x4a;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x4a;
         return;
 
       case LEVEL_DurielsLair:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = (uint8_t)eHoradricTombLevelId;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = (uint8_t)eHoradricTombLevelId;
         return;
 
       case LEVEL_NihlathaksTemple:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x6d;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x6d;
         return;
 
       case LEVEL_Harrogath:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x79;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x79;
         return;
 
       case LEVEL_Abaddon:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x6f;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x6f;
         return;
 
       case LEVEL_PitOfAcheron:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x70;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x70;
         return;
 
       case LEVEL_InfernalPit:
-        pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x75;
+        pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x75;
         return;
 
       case LEVEL_FrigidHighlands:
-        if (pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId != 0x7d) {
-          pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x7d;
+        if (pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId != 0x7d) {
+          pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x7d;
           GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 0xb, pInitArg->pGame->dwGameFrame + 1, 0, 0);
         }
         return;
 
       case LEVEL_ArreatPlateau:
-        if (pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId != 0x7e) {
-          pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x7e;
+        if (pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId != 0x7e) {
+          pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x7e;
           GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 0xb, pInitArg->pGame->dwGameFrame + 1, 0, 0);
         }
         return;
 
       case LEVEL_FrozenTundra:
-        if (pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId != 0x7f) {
-          pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x7f;
+        if (pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId != 0x7f) {
+          pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x7f;
           GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 0xb, pInitArg->pGame->dwGameFrame + 1, 0, 0);
         }
         return;
 
       default:
         if (eLevelId == eHoradricTombLevelId) {
-          pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = 0x49;
+          pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = 0x49;
         }
     }
 }
@@ -1013,7 +1013,7 @@ void __fastcall InitFuncTownPortal(D2ObjectInitFnArg * pInitArg) {
       exit(-1);
     }
 
-    pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = (uint8_t)eLevelId;
+    pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = (uint8_t)eLevelId;
     if (GetAnimModeInline(pInitArg->pObject) != eD2PlayerAnimMode_ns::Neutral) {
       return;
     }
@@ -2245,7 +2245,7 @@ int32_t __fastcall GetUnitGUIDFromUnitTimerArg(::UNIT * pUnit) {
 
 // 1.14d mac: 001ed75d
 void __fastcall InitFuncWell(D2ObjectInitFnArg * pInitArg) {
-    pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = (char)pInitArg->pObjectTxt->Parm[2] * '\x02';
+    pInitArg->pObject->uTypeData.pUnitDataObject->nShrineId = (char)pInitArg->pObjectTxt->Parm[2] * '\x02';
 }
 
 // Server-side object spawner for one object class in a room. Reads ObjectsTxt for nObjectClassId (size/orientation/selectable), advances the room RNG seed, and decides whether to spawn: a density-region check (CheckDensityThreshold) either forces placement (up to 30 retries) or gates it on nChancePercent vs the seed roll. On success calls PlaceAtBiasedPosition near a spawn point, sets/clears UNITFLAG_TARGETABLE from the Selectable column, and for density spawns remaps to a shrine (sSelectRandomShrineType, ShrinesTxt line 2) and bumps the level spawn count. Finally records the placed object's X/Y into the level RNG point set via AddPointsToLevelRngPoints1.
@@ -2281,11 +2281,11 @@ void __fastcall InitFuncWell(D2ObjectInitFnArg * pInitArg) {
           pObject->eUnitFlags &= ~UNITFLAG_TARGETABLE;
         }
 
-        if (pObject->pUnitData.pUnitDataObject->nShrineId != 2) {
+        if (pObject->uTypeData.pUnitDataObject->nShrineId != 2) {
           if (bForceShrine) {
             sRemapClassIdFromParm(pObject);
             sSelectRandomShrineType(pGame, 1, 2, pRoom);
-            pObject->pUnitData.pUnitDataObject->nShrineId = 2;
+            pObject->uTypeData.pUnitDataObject->nShrineId = 2;
             D2Common::Units::SetShrineTxtRecordInObjectData(pObject, D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(2));
             ObjectsRgn::IncrementLevelSpawnCount(pGame, eLevelId);
           }
@@ -2305,11 +2305,11 @@ void __fastcall InitFuncWell(D2ObjectInitFnArg * pInitArg) {
 // Stores pCoordList (the spawn room's D2RoomCoordListStrc) at monster data +0x50 when pUnit is a monster with unit data.
 // Provenance: asm 00552d64..00552d70 (unit type 1, [unit+0x14]+0x50 = EDX); only caller CreateMonster (005b2e8f) passes the coord list from DrlgRoomGetCoordListFromSubtilePos.
 void __fastcall MonsterSetSpawnCoordList(::UNIT * pUnit, D2RoomCoordListStrc * pCoordList) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataMonster->pVision = (uint8_t*)pCoordList;
+    pUnit->uTypeData.pUnitDataMonster->pVision = (uint8_t*)pCoordList;
 }
 
 void StaticInitGaObjectSpawnOffsetTables() {

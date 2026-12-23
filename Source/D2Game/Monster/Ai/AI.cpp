@@ -5587,7 +5587,7 @@ void __fastcall ThinkAbyssKnight(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     if (nDistance < pMonStats->aip[4][pGame->nDifficulty] && pAiGeneral->nArgs[0] <= 0) {
       pAiGeneral->nArgs[0] = (int)pMonStats->aip[5][pGame->nDifficulty];
     }
-    if (pMonStats->aSkill[0] >= 0 && !pAiGeneral->nArgs[0] && (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster || pUnit->pUnitData.pUnitDataMonster->Components[10] < 4)) {
+    if (pMonStats->aSkill[0] >= 0 && !pAiGeneral->nArgs[0] && (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster || pUnit->uTypeData.pUnitDataMonster->Components[10] < 4)) {
       UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pAttacker, 0, 0);
       pAiGeneral->nArgs[0] = (int)pMonStats->aip[5][pGame->nDifficulty];
       return;
@@ -5731,7 +5731,7 @@ void __fastcall ThinkOblivionKnight(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
           UnitCastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[2], pMonStatsTxt->aSkill[2], pFoundTarget, 0, 0);
           return;
         }
-        if (pMonStatsTxt->aSkill[0] >= 0 && (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster || pUnit->pUnitData.pUnitDataMonster->Components[10] < 4)) {
+        if (pMonStatsTxt->aSkill[0] >= 0 && (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster || pUnit->uTypeData.pUnitDataMonster->Components[10] < 4)) {
           UnitCastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[0], pMonStatsTxt->aSkill[0], pFoundTarget, 0, 0);
           return;
         }

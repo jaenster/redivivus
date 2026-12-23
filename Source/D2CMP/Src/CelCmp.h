@@ -50,14 +50,14 @@ void __stdcall DrawCelFrameCentered(struct D2GfxDataStrc * pGfxData, int32_t nDr
 // D2CMP exports with C linkage: under /EHsc VC8 then knows they cannot throw, so the spinner
 // constructor (004bc340) gives its spilled DC6 pointer the EH this slot, as 1.14d does.
 extern "C" struct DC6Block * __stdcall GetDC6BlockFromGfxData(struct D2GfxDataStrc * pGfxData);
-extern "C" int32_t __stdcall GetDC6Width(struct DC6Block * pDC6Block);
-extern "C" int32_t __stdcall GetDC6Height(struct DC6Block * pDC6Block);
-int32_t __stdcall GetDC6OffsetX(struct DC6Block * pDC6Block);
-int32_t __stdcall GetDC6OffsetY(struct DC6Block * pDC6Block);
+extern "C" int32_t __stdcall GetDC6Width(struct DC6Block * pCel);
+extern "C" int32_t __stdcall GetDC6Height(struct DC6Block * pCel);
+int32_t __stdcall GetDC6OffsetX(struct DC6Block * pCel);
+int32_t __stdcall GetDC6OffsetY(struct DC6Block * pCel);
 int32_t __stdcall ImageGetFramesCount(struct DC6 * pDC6);
 void __stdcall SetPixelDataFreeCallback(pfnCelPixelDataFree pfnFreeCallback);
 BOOL __stdcall DeleteCellFile(struct DC6 * pDC6);
-uint8_t * __stdcall GetDC6BlockPixelData(struct DC6Block * pDC6Block);
+uint8_t * __stdcall GetDC6BlockPixelData(struct DC6Block * pCel);
 void __stdcall GfxSetSpriteCacheFreeCallback(pfnLruFreeEntry pfnFreeEntry);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)

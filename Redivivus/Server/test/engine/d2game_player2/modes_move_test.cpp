@@ -410,7 +410,7 @@ TEST_CASE("d2game player: a walk that ends with a pending interaction resolves i
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     UNIT * pUnit = tPlayer.pUnit;
-    D2UnitDataPlayerStrc * pData = pUnit->pUnitData.pUnitDataPlayer;
+    D2UnitDataPlayerStrc * pData = pUnit->uTypeData.ptPlrInfo;
     // Two walks: one with a queued skill the sorceress lacks (Raise Skeleton, 70), which goes idle;
     // one with no skill (-1), which goes idle and tries InteractOrPick on the target (a missing
     // object: SERVERSTATUS_BAD_TARGET, nothing happens). Either way the pending flag is cleared

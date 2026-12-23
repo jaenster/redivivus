@@ -48,7 +48,7 @@ TEST_CASE("units: every objects.txt row spawns with its row, in a mode the row h
         CHECK(pUnit->eType == UNIT_OBJECT);
         CHECK(pUnit->nClassId == nClass);
         D2ObjectsTxt * pTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClass);
-        CHECK(pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine == pTxt);
+        CHECK(pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine == pTxt);
         CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_OBJECT, nGuid) == pUnit);
         ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
         REQUIRE(pRoom != nullptr);

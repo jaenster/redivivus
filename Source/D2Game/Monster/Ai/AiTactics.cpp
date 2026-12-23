@@ -391,7 +391,7 @@ void __fastcall SetPathOverrides(::UNIT * pUnit, int32_t nPathType, int32_t nVel
       if (nPathType == 1) {
         nPathType = 7;
       }
-      D2UnitDataMonsterStrc* pMonsterData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : nullptr;
       D2MonsterPathParamStrc* pPathParams = pMonsterData ? pMonsterData->pPathParamOrName.pPathParam : nullptr;
       MonsterMode::SetPathOverrides(pPathParams, nPathType, nVelocity, nSteps);
       return;
@@ -793,8 +793,8 @@ int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     if (nFlags & 4) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     }
-    if (nFlags & 1 && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      D2AiGeneralStrc* pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (nFlags & 1 && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      D2AiGeneralStrc* pAiGeneral = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
       if (pAiGeneral) {
         SetUnsetAiFlag(pAiGeneral, 0x40, 1);
       }
@@ -1041,8 +1041,8 @@ int32_t __fastcall CommandRunAwayFromUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, :
       // codegen-chosen: the path-override target is fetched in place, without the null-unit test
       D2MonsterPathParamStrc* pPathParams;
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
-        if (pUnit->pUnitData.pUnitDataMonster) {
-          pPathParams = pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam;
+        if (pUnit->uTypeData.pUnitDataMonster) {
+          pPathParams = pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.pPathParam;
         } else {
           pPathParams = nullptr;
         }

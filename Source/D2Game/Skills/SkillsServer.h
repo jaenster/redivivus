@@ -217,8 +217,8 @@ struct UNIT * __fastcall CreateSummon(::SGAMEDATA * pGame, struct D2MonsterCastP
 struct UNIT * __fastcall DropItemByCode(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t szItemCode, eD2ItemQuality eQuality);
 // Enumerates all units within nDistance of the caster's current target/cursor position and invokes ppfnProc(unit, nSkillLevel) on each. Uses GetTargetOrCursorPos for the origin, finds the best nearby room, runs FindAllMatchingUnitsInNeighboredRooms with nUnitFindFlags, then iterates the result array. Validates ppfnProc with IsBadCodePtr and halts with an unrecoverable error if invalid. Frees the unit-find data after iteration.
 void __fastcall ForEachUnitInRangeCallback(::SGAMEDATA * pGame, int32_t nUnitFindFlags, struct UNIT * pUnit, int32_t nSkillLevel, int32_t nDistance, fnSkillUnitProc ppfnProc);
-// Applies a Baal-wave skill callback to every unit within range of the wave origin. Resolves the AoE radius from the skill TXT if pBaalWaveParam->nDistance is 0, collects matching units via UnitFinds, then invokes fpFunction(pGame, pAttacker, foundUnit, nSkillLevel) for each. Halts with an internal error if pBaalWaveParam is null, fpFunction is null, or IsBadCodePtr returns true.
-void __fastcall ForEachUnitBaalWave(::SGAMEDATA * pGame, struct D2BaalWaveParamStrc * pBaalWaveParam);
+// Applies a Baal-wave skill callback to every unit within range of the wave origin. Resolves the AoE radius from the skill TXT if pEffect->nDistance is 0, collects matching units via UnitFinds, then invokes fpFunction(pGame, pAttacker, foundUnit, nSkillLevel) for each. Halts with an internal error if pEffect is null, fpFunction is null, or IsBadCodePtr returns true.
+void __fastcall ForEachUnitBaalWave(::SGAMEDATA * pGame, struct D2BaalWaveParamStrc * pEffect);
 void __fastcall InitBaalWaveParams(::SGAMEDATA * pGame, int32_t nUnitFindFlags, int32_t nX, int32_t nY, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel, ::fpBaalWaveFunction pfnBaalWave);
 void __fastcall UpdatePassivesAndPets(struct UNIT * pUnit);
 struct D2SkillStrc * __fastcall AllocSkillAndUpdatePassives(struct UNIT * pUnit, eD2Skills eSkill);

@@ -285,14 +285,14 @@ TEST_CASE("loop4 inactive: a town portal stays in the unit table while its room 
     const int nY = Y(pObj);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pObj);
     REQUIRE(pRoom != nullptr);
-    pObj->pUnitData.pUnitDataObject->nShrineId = 3;
+    pObj->uTypeData.pUnitDataObject->nShrineId = 3;
     // SaveOrFreeUnit, class 0x3b: save_and_unlink, UNITFLAGEX_HASBEENDELETED, a record with its GUID,
     // and the unit only leaves its room.
     Inactive::SaveOrFreeUnit(pWorld->pGame, pObj);
     REQUIRE(Find(UNIT_OBJECT, nGuid) == pObj);
     CHECK((pObj->eUnitFlagsEx & UNITFLAGEX_HASBEENDELETED) != 0);
     CHECK(D2Common::Units::UnitGetRoom(pObj) == nullptr);
-    pObj->pUnitData.pUnitDataObject->nShrineId = 0;
+    pObj->uTypeData.pUnitDataObject->nShrineId = 0;
     // RoomInit: the record's 0x100 flag finds the unit by GUID, relocates it into the room at the
     // saved place, sets UNITFLAG_INITSEEDSET and gives back the object's nShrineId.
     pObj->eUnitFlags &= ~UNITFLAG_INITSEEDSET;
@@ -300,7 +300,7 @@ TEST_CASE("loop4 inactive: a town portal stays in the unit table while its room 
     CHECK(Find(UNIT_OBJECT, nGuid) == pObj);
     CHECK(D2Common::Units::UnitGetRoom(pObj) == pRoom);
     CHECK((pObj->eUnitFlags & UNITFLAG_INITSEEDSET) != 0);
-    CHECK(pObj->pUnitData.pUnitDataObject->nShrineId == 3);
+    CHECK(pObj->uTypeData.pUnitDataObject->nShrineId == 3);
     CHECK(X(pObj) == nX);
     CHECK(Y(pObj) == nY);
 }
@@ -329,7 +329,7 @@ TEST_CASE("loop4 inactive: a well refills by the frames its room was away") {
         const int nX = X(pObj);
         const int nY = Y(pObj);
         ROOM * pRoom = D2Common::Units::UnitGetRoom(pObj);
-        pObj->pUnitData.pUnitDataObject->nShrineId = 0;
+        pObj->uTypeData.pUnitDataObject->nShrineId = 0;
         Inactive::SaveOrFreeUnit(pWorld->pGame, pObj);
         const uint32_t nFrame = pWorld->pGame->dwGameFrame;
         pWorld->pGame->dwGameFrame = nFrame + 750 * nAway;
@@ -341,7 +341,7 @@ TEST_CASE("loop4 inactive: a well refills by the frames its room was away") {
             }
         }
         REQUIRE(pBack != nullptr);
-        CHECK((int)pBack->pUnitData.pUnitDataObject->nShrineId == nAway);
+        CHECK((int)pBack->uTypeData.pUnitDataObject->nShrineId == nAway);
         CHECK((int)pBack->eAnimMode.eObjectMode == 2 - nAway);
         std::vector<int> tFrames;
         for (D2TimerStrc * t = SUnit::GetTimerList(pBack); t; t = t->pNextTimerOnUnit) {

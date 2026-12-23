@@ -662,7 +662,7 @@ void __stdcall SetBitAtOffset(char * pBuffer, uint32_t nOffset);
 BOOL __stdcall CheckBitAtOffset(char * pBuffer, int32_t nOffset);
 // NOTE: Return type changed void→uint8_t (1 callers, MEDIUM confidence)
 void __stdcall UnsetBitAtOffset(char * pBuffer, int32_t nOffset);
-void __stdcall InitBitBuffer(struct D2BitBufferStrc * pBitBuffer, uint8_t * pBytes, uint32_t nSize);
+void __stdcall InitBitBuffer(struct D2BitBufferStrc * pBuffer, uint8_t * pBytes, uint32_t nSize);
 int32_t __stdcall GetNextPositon(struct D2BitBufferStrc * pBitBuffer);
 void __stdcall WriteValueToBitBuffer(struct D2BitBufferStrc * pBitBuffer, int32_t nValue, int32_t nSizeInBits);
 uint32_t __stdcall ReadUnsigned(struct D2BitBufferStrc * pBitBuffer, int32_t nSize);
@@ -892,7 +892,7 @@ BOOL __stdcall GetTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, int nRecordId, 
 uint32_t __stdcall AddTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, uint32_t nItemCode);
 int32_t __stdcall GetLinkNodeIndex(struct D2TxtLinkStrc * pLink, char * szItemCode, uint32_t dwUnused);
 // @sourcefile .\Src\Excel\Excel.cpp
-int __stdcall ParseStringField(struct D2TxtLinkStrc * pTxtLink, char * szText);
+int __stdcall ParseStringField(struct D2TxtLinkStrc * pIndex, char * szText);
 // @sourcefile .\Src\Excel\Excel.cpp
 struct D2BinFieldExcelStrc * __stdcall CreateBinFieldExcelAndFillData(char * pD2Archive, size_t nSize);
 // Two passes over the txt rows: pass 1 resolves link-type columns (CODE*/NAME_I*), pass 2 parses every

@@ -845,23 +845,23 @@ int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, UNIT * pUnit, UNIT 
       }
 
       int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->nModMin, pProperty->nModMax);
-      D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
-      if (!pItemsTxt) {
+      D2ItemsTxt* pItemStats = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 960);
         exit(-1);
       }
 
-      uint8_t nMaxDamByte = pItemsTxt->n2HandMaxDam;
-      if (nMaxDamByte <= pItemsTxt->nMaxDam) {
-        nMaxDamByte = pItemsTxt->nMaxDam;
+      uint8_t nMaxDamByte = pItemStats->n2HandMaxDam;
+      if (nMaxDamByte <= pItemStats->nMaxDam) {
+        nMaxDamByte = pItemStats->nMaxDam;
       }
       int32_t nMaxDam = nMaxDamByte;
 
       if (Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) && nMaxDam + nValue * nMaxDam / 100 <= nMaxDam) {
-        if (pItemsTxt->nMinDam) {
+        if (pItemStats->nMinDam) {
           sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
         }
-        if (pItemsTxt->n2HandMinDam) {
+        if (pItemStats->n2HandMinDam) {
           sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_maxdamage, dwStatListFlags);
         }
         if (Items::GetTxtItemTypesThrowable(pItemUnit)) {

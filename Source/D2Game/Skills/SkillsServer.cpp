@@ -1860,7 +1860,7 @@ int32_t __fastcall SetPeriodicStatOrSkillTimer(::SGAMEDATA * pGame, ::UNIT * pUn
         exit(-1);
       }
 
-      pNewPortal->pUnitData.pUnitDataObject->nShrineId = (uint8_t)eSrcLevelId;
+      pNewPortal->uTypeData.pUnitDataObject->nShrineId = (uint8_t)eSrcLevelId;
       byPortalFlags = D2Common::Units::GetObjectPortalFlags(pNewPortal);
       byPortalFlags |= 3;
       D2Common::Units::SetObjectPortalFlags(pNewPortal, byPortalFlags);
@@ -2424,10 +2424,10 @@ static void __stdcall sInitSummonedPet(::UNIT * pUnit, ::SGAMEDATA * pGame, D2Mo
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100c);
         exit(-1);
       }
-      if (!pMonster || UnitGetType(pMonster) != UNIT_MONSTER || !pMonster->pUnitData.pUnitDataMonster) {
+      if (!pMonster || UnitGetType(pMonster) != UNIT_MONSTER || !pMonster->uTypeData.pUnitDataMonster) {
         pMonsterAiGeneral = 0;
       } else {
-        pMonsterAiGeneral = pMonster->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+        pMonsterAiGeneral = pMonster->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
       }
 
       Monster::AI::AttachCorrectAiFuncToMonster(pGame, pMonster, pMonsterAiGeneral, pPetCreation->nFunctionId);
@@ -2528,9 +2528,9 @@ void __fastcall ForEachUnitInRangeCallback(::SGAMEDATA * pGame, int32_t nUnitFin
     D2Common::Units::UnitFinds::FreeUnitFindData(&sUnitFindData);
 }
 
-// Applies a Baal-wave skill callback to every unit within range of the wave origin. Resolves the AoE radius from the skill TXT if pBaalWaveParam->nDistance is 0, collects matching units via UnitFinds, then invokes fpFunction(pGame, pAttacker, foundUnit, nSkillLevel) for each. Halts with an internal error if pBaalWaveParam is null, fpFunction is null, or IsBadCodePtr returns true.
+// Applies a Baal-wave skill callback to every unit within range of the wave origin. Resolves the AoE radius from the skill TXT if pEffect->nDistance is 0, collects matching units via UnitFinds, then invokes fpFunction(pGame, pAttacker, foundUnit, nSkillLevel) for each. Halts with an internal error if pEffect is null, fpFunction is null, or IsBadCodePtr returns true.
 // 1.14d mac: 0026de24
-void __fastcall ForEachUnitBaalWave(::SGAMEDATA * pGame, D2BaalWaveParamStrc * pBaalWaveParam) {
+void __fastcall ForEachUnitBaalWave(::SGAMEDATA * pGame, D2BaalWaveParamStrc * pEffect) {
     int _bIsBadCode;
     bool bIsBadCode;
     int32_t nX;
@@ -2539,43 +2539,43 @@ void __fastcall ForEachUnitBaalWave(::SGAMEDATA * pGame, D2BaalWaveParamStrc * p
     D2UnitFindArgStrc sSkillParam;
     D2UnitFindDataStrc sParam;
     int iUnit;
-    if (!pBaalWaveParam) {
+    if (!pEffect) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x10b8);
       exit(-1);
     } else {
       int32_t nUnusedX;
-      if (!pBaalWaveParam->fpFunction) {
+      if (!pEffect->fpFunction) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x10b9);
         exit(-1);
       }
 
-      nDistance = pBaalWaveParam->nDistance;
+      nDistance = pEffect->nDistance;
       if (!nDistance) {
-        nDistance = D2Common::Skills::GetSkillRange(pBaalWaveParam->eSkillId, pBaalWaveParam->nSkillLevel);
+        nDistance = D2Common::Skills::GetSkillRange(pEffect->eSkillId, pEffect->nSkillLevel);
       }
 
       memset(&sSkillParam, 0, sizeof(sSkillParam));
-      sSkillParam.nFlags = pBaalWaveParam->nUnitFindFlags;
-      sSkillParam.pAttacker = pBaalWaveParam->pAttacker;
-      sSkillParam.nX = pBaalWaveParam->nX;
-      sSkillParam.nY = pBaalWaveParam->nY;
+      sSkillParam.nFlags = pEffect->nUnitFindFlags;
+      sSkillParam.pAttacker = pEffect->pAttacker;
+      sSkillParam.nX = pEffect->nX;
+      sSkillParam.nY = pEffect->nY;
       sSkillParam.nDistance = nDistance;
-      pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pBaalWaveParam->pAttacker), pBaalWaveParam->nX, pBaalWaveParam->nY);
+      pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pEffect->pAttacker), pEffect->nX, pEffect->nY);
       if (!pRoom) {
         return;
       }
 
-      D2Common::Units::UnitFinds::InitUnitFindData(pGame->pMemoryPool, &sParam, pRoom, pBaalWaveParam->nX, pBaalWaveParam->nY, nDistance, nullptr, &sSkillParam);
-      sParam.nFlags = pBaalWaveParam->nUnitFindFlags;
+      D2Common::Units::UnitFinds::InitUnitFindData(pGame->pMemoryPool, &sParam, pRoom, pEffect->nX, pEffect->nY, nDistance, nullptr, &sSkillParam);
+      sParam.nFlags = pEffect->nUnitFindFlags;
       D2Common::Units::UnitFinds::UnitFindCullRange(&sParam);
-      /* FARPROC lpfn for IsBadCodePtr */ _bIsBadCode = IsBadCodePtr((FARPROC)pBaalWaveParam->fpFunction);
+      /* FARPROC lpfn for IsBadCodePtr */ _bIsBadCode = IsBadCodePtr((FARPROC)pEffect->fpFunction);
       if (_bIsBadCode) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x10db);
         exit(-1);
       }
 
       for (iUnit = 0; iUnit < sParam.nCountedUnits; iUnit++) {
-        pBaalWaveParam->fpFunction(pGame, pBaalWaveParam->pAttacker, sParam.phUnitsArray->aFoundUnitsList[iUnit], pBaalWaveParam->nSkillLevel, pBaalWaveParam->nCallbackArg);
+        pEffect->fpFunction(pGame, pEffect->pAttacker, sParam.phUnitsArray->aFoundUnitsList[iUnit], pEffect->nSkillLevel, pEffect->nCallbackArg);
       }
 
       D2Common::Units::UnitFinds::FreeUnitFindData(&sParam);
@@ -4354,7 +4354,7 @@ void __fastcall ApplyStunState(::SGAMEDATA * pGame, ::UNIT * pAttacker, ::UNIT *
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-        return pUnit->pUnitData.pUnitDataMonster;
+        return pUnit->uTypeData.pUnitDataMonster;
     }
     return nullptr;
 }

@@ -29,8 +29,8 @@ UNIT * SpawnShrine(UNIT * pPlayer, int nCode) {
         return nullptr;
     }
     D2Common::Units::SetShrineTxtRecordInObjectData(pShrine, ShrineRow(nCode));
-    pShrine->pUnitData.pUnitDataObject->nShrineId = (uint8_t)nCode;
-    pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID = 0;
+    pShrine->uTypeData.pUnitDataObject->nShrineId = (uint8_t)nCode;
+    pShrine->uTypeData.pUnitDataObject->nActivatingPlayerGUID = 0;
     D2Common::Units::ChangeAnimMode(pShrine, 0);
     return pShrine;
 }
@@ -68,7 +68,7 @@ TEST_CASE("d2game objects: a refill shrine fills life and mana and marks the shr
     CHECK(Stat(tHero.pUnit, UNITSTAT_hitpoints) == StatsEx::GetMaxLifeFromUnit(tHero.pUnit));
     CHECK(Stat(tHero.pUnit, UNITSTAT_mana) == StatsEx::GetMaxManaFromUnit(tHero.pUnit));
     // OperateFuncActivateShrine: activating GUID + 1, mode 1 (operating), the update flag.
-    CHECK(pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID == (int32_t)tHero.pUnit->dwId + 1);
+    CHECK(pShrine->uTypeData.pUnitDataObject->nActivatingPlayerGUID == (int32_t)tHero.pUnit->dwId + 1);
     CHECK(ModeOf(pShrine) == 1);
     CHECK((pShrine->eUnitFlags & UNITFLAG_DOUPDATE) != 0);
     CHECK(pShrine->pHoverText != nullptr);
@@ -287,7 +287,7 @@ TEST_CASE("d2game objects: a portal shrine used in town opens no portal") {
         nPortals += p->nClassId == 0x3b ? 1 : 0;
     }
     CHECK(nPortals == 0);
-    CHECK(pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID == (int32_t)tHero.pUnit->dwId + 1);
+    CHECK(pShrine->uTypeData.pUnitDataObject->nActivatingPlayerGUID == (int32_t)tHero.pUnit->dwId + 1);
 }
 
 TEST_CASE("d2game objects: a shrine reset event returns it to mode 0 after nResetTimeInMins") {
@@ -298,10 +298,10 @@ TEST_CASE("d2game objects: a shrine reset event returns it to mode 0 after nRese
     UNIT * pShrine = SpawnShrine(tHero.pUnit, 1);
     REQUIRE(pShrine != nullptr);
     CHECK(Operate(tHero.pUnit, pShrine));
-    CHECK(pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID != 0);
+    CHECK(pShrine->uTypeData.pUnitDataObject->nActivatingPlayerGUID != 0);
     // Refill: reset time 2 minutes = 2 * 0x4b0 frames + 1 (OperateFuncActivateShrine's event 5).
     Tick(2 * 0x4b0 + 2);
-    CHECK(pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID == 0);
+    CHECK(pShrine->uTypeData.pUnitDataObject->nActivatingPlayerGUID == 0);
 }
 
 TEST_CASE("d2game objects: CanTargetMonster accepts only a hostile living monster standing or walking") {
@@ -341,14 +341,14 @@ TEST_CASE("d2game objects: the monster shrine makes the nearest hostile monster 
     UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY + 1, 1);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2Game::Objects::ObjectsMode::CanTargetMonster(pMon, p) == 1u);
-    REQUIRE((pMon->pUnitData.pUnitDataMonster->eMonsterType & 1) == 0);
+    REQUIRE((pMon->uTypeData.pUnitDataMonster->eMonsterType & 1) == 0);
     // OBJECTSHRINEFUNCTION[20] is ShrinesWarpingShrineFunc (shrines.txt Monster shrine).
     UNIT * pShrine = SpawnShrine(p, 20);
     REQUIRE(pShrine != nullptr);
     Operate(p, pShrine);
     // GetNearestTestedUnit with CanTargetMonster finds it; PromoteToUnique sets the unique type bit
     // (eMonsterType |= 1) and the summoner flag.
-    CHECK((pMon->pUnitData.pUnitDataMonster->eMonsterType & 1) != 0);
+    CHECK((pMon->uTypeData.pUnitDataMonster->eMonsterType & 1) != 0);
     CHECK((pMon->eUnitFlags & UNITFLAG_SUMMONER) != 0);
     // A unique is a boss now, which CanTargetMonster turns away.
     CHECK(D2Game::Objects::ObjectsMode::CanTargetMonster(pMon, p) == 0u);

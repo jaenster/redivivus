@@ -1103,7 +1103,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ],
         [
@@ -1191,7 +1191,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ],
         [
@@ -1299,7 +1299,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pTargetUnit",
+          "pTarget",
           "Stack[0x8]:4"
         ]
       ]

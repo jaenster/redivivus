@@ -919,13 +919,13 @@ void __stdcall OverlayWeather() {
     BOOL bIsRainLevel;
     BOOL bIsMudLevel;
     WEATHER_GetLevelWeatherFlags(&bIsRainLevel, &bIsMudLevel);
-    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (!pPlayer) {
+    ::UNIT* pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+    if (!pCtrlUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x573);
       exit(-1);
     }
 
-    D2SeedStrc* pSeed = &pPlayer->sSeed;
+    D2SeedStrc* pSeed = &pCtrlUnit->sSeed;
     if (gnWeatherTransitionProgress && gbWeatherTransitionTriggered) {
       gbWeatherTransitionTriggered--;
       if (!gbWeatherTransitionTriggered) {

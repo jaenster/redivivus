@@ -122,8 +122,8 @@ TEST_CASE("d2game items3: a belt town portal scroll opens a portal pair that car
     // The player remembers its field portal (GetPlayerUniqueId), which OperateFuncPortal compares.
     CHECK(D2Game::PLAYER::Player::GetPlayerUniqueId(pUnit) == nFieldGuid);
     // Each portal's objects.txt nShrineId slot holds the level it leads to.
-    CHECK(aField[0]->pUnitData.pUnitDataObject->nShrineId == LEVEL_RogueEncampment);
-    CHECK(aTown[0]->pUnitData.pUnitDataObject->nShrineId == LEVEL_ColdPlains);
+    CHECK(aField[0]->uTypeData.pUnitDataObject->nShrineId == LEVEL_RogueEncampment);
+    CHECK(aTown[0]->uTypeData.pUnitDataObject->nShrineId == LEVEL_ColdPlains);
 
     // Through the field portal: beside the town one, marked just_portaled for 75 frames.
     tPlayer.Drain();

@@ -218,9 +218,9 @@ static ::UNIT * __stdcall sRestoreInactiveItem(::SGAMEDATA * pGame, ROOM * pRoom
     nBytesRemaining -= nItemDataSize;
     int nDespawnFrame = pInactiveData->nDespawnTimer;
     if (nDespawnFrame && nDespawnFrame < pGame->dwGameFrame + 15000) {
-      pUnit->pUnitData.pUnitDataItem->nActionStamp = pGame->dwGameFrame + 15000;
+      pUnit->uTypeData.pUnitDataItem->nActionStamp = pGame->dwGameFrame + 15000;
     } else {
-      pUnit->pUnitData.pUnitDataItem->nActionStamp = nDespawnFrame;
+      pUnit->uTypeData.pUnitDataItem->nActionStamp = nDespawnFrame;
     }
     if (!sItemDetails.usedSockets) {
       return pUnit;
@@ -429,8 +429,8 @@ static inline int GetMonBaseIdInline(int nMonsterId) {
 }
 
 static inline uint8_t GetComponent10Inline(::UNIT * pUnit) {
-    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->Components[10];
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      return pUnit->uTypeData.pUnitDataMonster->Components[10];
     }
 
     return 0;
@@ -438,7 +438,7 @@ static inline uint8_t GetComponent10Inline(::UNIT * pUnit) {
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-      return pUnit->pUnitData.pUnitDataMonster;
+      return pUnit->uTypeData.pUnitDataMonster;
     }
 
     return nullptr;
@@ -590,8 +590,8 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 
 static inline D2AiGeneralStrc * GetAiGeneralInline(::UNIT * pUnit) {
-    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      return pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
     return nullptr;
@@ -959,7 +959,7 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                         D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Dead);
                         break;
                     case UNIT_OBJECT:
-                        pUnit->pUnitData.pUnitDataObject->nShrineId = pRecord->nShrineId;
+                        pUnit->uTypeData.pUnitDataObject->nShrineId = pRecord->nShrineId;
                         break;
                 }
             }
@@ -983,7 +983,7 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                             }
                             GAME::Event::SetEvent(pGame, pUnit, 5, nRespawnFrame, 0, 0);
                         }
-                        pUnit->pUnitData.pUnitDataObject->nShrineId = pRecord->nShrineId;
+                        pUnit->uTypeData.pUnitDataObject->nShrineId = pRecord->nShrineId;
                         D2Common::Units::SetShrineTxtRecordInObjectData(pUnit, D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(pRecord->nShrineId));
                     } else if (pObjectsTxt->SubClass & 0x20) {
                         const uint8_t nMaxStage = Objects::GetDoubledTxtSize(pObjectsTxt);
@@ -1006,13 +1006,13 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                                 pUnit->eAnimMode.eObjectMode = Objects::GetDefaultSize() - nStage / pObjectsTxt->Parm[2];
                                 if (UnitGetMode(pUnit) > eD2ObjectAnimMode_ns::Opened) {
                                     pUnit->eAnimMode.eObjectMode = eD2ObjectAnimMode_ns::Neutral;
-                                    pUnit->pUnitData.pUnitDataObject->nShrineId = nMaxStage;
+                                    pUnit->uTypeData.pUnitDataObject->nShrineId = nMaxStage;
                                     break;
                                 }
                             } else {
                                 nStage = pRecord->nShrineId;
                             }
-                            pUnit->pUnitData.pUnitDataObject->nShrineId = nStage;
+                            pUnit->uTypeData.pUnitDataObject->nShrineId = nStage;
                             if (nStage < nMaxStage && nMaxStage - nStage > 0) {
                                 int nEventDelay = nGrowInterval;
                                 int nRemaining = nMaxStage - nStage;
@@ -1024,7 +1024,7 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                             }
                         }
                     } else {
-                        pUnit->pUnitData.pUnitDataObject->nShrineId = pRecord->nShrineId;
+                        pUnit->uTypeData.pUnitDataObject->nShrineId = pRecord->nShrineId;
                         pUnit->uSideData.pServerSide.bSparkChest = (uint8_t)pRecord->nDropItemCode;
                         if (pRecord->nLevelId) {
                             pUnit->dwDropItemCode = pRecord->nLevelId;
@@ -1122,7 +1122,7 @@ static void __stdcall sSaveInactiveUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         }
 
         pRecord->nLevelId = pUnit->dwDropItemCode;
-        pRecord->nShrineId = pUnit->pUnitData.pUnitDataObject->nShrineId;
+        pRecord->nShrineId = pUnit->uTypeData.pUnitDataObject->nShrineId;
         break;
       }
 

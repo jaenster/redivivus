@@ -1156,7 +1156,7 @@ void __fastcall SetPlayerHostileFlag(int32_t nUnitGUID, int32_t nRosterGUID, uin
 // @sourcefile .\GAME\Roster.cpp
 // 1.14d mac: 00075f2b
 void __fastcall AllocRosterOther(int32_t nOwnerGUID, int32_t nRosterGUID) {
-    D2RosterLinkListStrc* pRosterLinkList;
+    D2RosterLinkListStrc* pBody;
     D2RosterStrc* pRoster = sGetRosterPlayerByGUID(nOwnerGUID);
     if (!pRoster) {
       pRoster = D2_NEW_AT(D2RosterStrc, ".\\GAME\\Roster.cpp", 0x686);
@@ -1171,22 +1171,22 @@ void __fastcall AllocRosterOther(int32_t nOwnerGUID, int32_t nRosterGUID) {
       gpRosterOther = pRoster;
     }
 
-    for (pRosterLinkList = pRoster->pRosterLinkList; pRosterLinkList; pRosterLinkList = pRosterLinkList->pNext) {
-      if (pRosterLinkList->nRosterGUID == nRosterGUID) {
+    for (pBody = pRoster->pRosterLinkList; pBody; pBody = pBody->pNext) {
+      if (pBody->nRosterGUID == nRosterGUID) {
         return;
       }
     }
 
-    pRosterLinkList = D2_NEW_AT(D2RosterLinkListStrc, ".\\GAME\\Roster.cpp", 0x697);
-    if (!pRosterLinkList) {
+    pBody = D2_NEW_AT(D2RosterLinkListStrc, ".\\GAME\\Roster.cpp", 0x697);
+    if (!pBody) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x698);
       exit(-1);
     }
 
-    memset(pRosterLinkList, 0, sizeof(*pRosterLinkList));
-    pRosterLinkList->nRosterGUID = nRosterGUID;
-    pRosterLinkList->pNext = pRoster->pRosterLinkList;
-    pRoster->pRosterLinkList = pRosterLinkList;
+    memset(pBody, 0, sizeof(*pBody));
+    pBody->nRosterGUID = nRosterGUID;
+    pBody->pNext = pRoster->pRosterLinkList;
+    pRoster->pRosterLinkList = pBody;
     return;
 }
 

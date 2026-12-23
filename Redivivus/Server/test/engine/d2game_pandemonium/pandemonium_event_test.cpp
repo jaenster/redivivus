@@ -67,7 +67,7 @@ std::vector<int> PortalNames(const UnitScope & tUnits) {
     std::vector<int> a;
     for (UNIT * p : tUnits.AddedOfClass(UNIT_OBJECT, kRedPortal)) {
         if (LevelOf(p) == LEVEL_Harrogath) {
-            a.push_back(p->pUnitData.pUnitDataObject->nShrineId);
+            a.push_back(p->uTypeData.pUnitDataObject->nShrineId);
         }
     }
     std::sort(a.begin(), a.end());
@@ -79,7 +79,7 @@ UNIT * Portal(const UnitScope & tUnits, int nLevel, int nTo) {
     UNIT * pFound = nullptr;
     int nFound = 0;
     for (UNIT * p : tUnits.AddedOfClass(UNIT_OBJECT, kRedPortal)) {
-        if (LevelOf(p) == nLevel && p->pUnitData.pUnitDataObject->nShrineId == nTo) {
+        if (LevelOf(p) == nLevel && p->uTypeData.pUnitDataObject->nShrineId == nTo) {
             pFound = p;
             nFound++;
         }

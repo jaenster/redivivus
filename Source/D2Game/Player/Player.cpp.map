@@ -372,7 +372,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EBX:4"
         ],
         [
@@ -413,7 +413,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDI:4"
         ],
         [

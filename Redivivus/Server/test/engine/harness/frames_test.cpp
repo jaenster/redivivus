@@ -205,7 +205,7 @@ TEST_CASE("harness: FrameScope reaches the 1500-frame pass that frees expired gr
     const uint32_t nGuid = UnitGetId(pItem);
     // Drop::FreeUnusedItems frees a ground item whose nActionStamp is set and not after
     // dwGameFrame; sFreeUnusedItemsPeriodic runs it when dwGameFrame % 1500 == 0.
-    pItem->pUnitData.pUnitDataItem->nActionStamp = (int32_t)pGame->dwGameFrame + 1;
+    pItem->uTypeData.pUnitDataItem->nActionStamp = (int32_t)pGame->dwGameFrame + 1;
     tFrames.RunUntilPeriod(1500);
     CHECK(pGame->dwGameFrame % 1500 == 0);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid) == nullptr);

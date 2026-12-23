@@ -107,9 +107,9 @@ TEST_CASE("d2game items2: KillUnit times an operating object, counts an opened o
     UNIT * pOpened = SpawnAt(t, nRow);
     REQUIRE(pOpened != nullptr);
     D2Common::Units::ChangeAnimMode(pOpened, eD2ObjectAnimMode_ns::Opened);
-    pOpened->pUnitData.pUnitDataObject->nShrineId = 0;
+    pOpened->uTypeData.pUnitDataObject->nShrineId = 0;
     OMode::KillUnit(t.pGame, pOpened);
-    CHECK(pOpened->pUnitData.pUnitDataObject->nShrineId == 1);
+    CHECK(pOpened->uTypeData.pUnitDataObject->nShrineId == 1);
     CHECK(D2Game::GAME::Event::GetTimerFrame(t.pGame, pOpened, 9) == nFrame + 0x19);
     CHECK(ModeOf(pOpened) == eD2ObjectAnimMode_ns::Opened);
 

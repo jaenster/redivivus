@@ -959,18 +959,18 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
 
 // Returns GetMaxValue of the text box's scrollbar; halts (lines 1400/1401) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pTextBox) {
+int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pChild) {
     int32_t nMaxValue;
-    if (!pTextBox) {
+    if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
       exit(-1);
     } else {
-      if (pTextBox->sControl.eType != D2WIN_TEXTBOX) {
+      if (pChild->sControl.eType != D2WIN_TEXTBOX) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
         exit(-1);
       }
 
-      nMaxValue = D2WinScrollbar::GetMaxValue(pTextBox->pScrollbar);
+      nMaxValue = D2WinScrollbar::GetMaxValue(pChild->pScrollbar);
       return nMaxValue;
     }
 }

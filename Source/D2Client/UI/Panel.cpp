@@ -874,8 +874,8 @@ void __stdcall DrawExperienceBar() {
       nItemClassId = UnitGetClass(gpPanelBeltHoverItem);
     }
 
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61d);
       exit(-1);
     }
@@ -1480,12 +1480,12 @@ static void __stdcall sClickBeltRight(uint32_t nBeltSlot, ::UNIT * pUnit, D2Inve
     }
 
     const int nClassId = UnitGetClass(pItem);
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-    if (!pItemTxt) {
+    D2ItemsTxt* pItemStats = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa64);
       exit(-1);
     }
-    if (CheckEquipmentClickable(pItemTxt, pUnit, pItem) != 1) {
+    if (CheckEquipmentClickable(pItemStats, pUnit, pItem) != 1) {
       return;
     }
     if (UNIT::PlayerIsUnInterruptable(pItem)) {

@@ -160,8 +160,8 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2MonsterPathParamStrc) == 0x24, "D
 namespace D2Game::Monster::MonsterMode {
 
 D2MonsterPathParamStrc * __fastcall GetAiParamFromUnit(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      return pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.pPathParam;
     }
 
     return nullptr;
@@ -186,7 +186,7 @@ static void __stdcall sConsumeStoredPosition(int * pX, int * pY, char * szText, 
 using ::D2Common::Units::GetTypeInline;
 // 1.14d mac: 001da750
 void __fastcall ResetEngagedCombatAndStats(::UNIT * pUnit) {
-    D2MonsterPathParamStrc* pAiParam = GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam : nullptr;
+    D2MonsterPathParamStrc* pAiParam = GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster ? pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.pPathParam : nullptr;
     pAiParam->nPathTypeOverride = 0;
     pAiParam->nVelocityOverride = 0;
     pAiParam->nStepsOverride = '\0';
@@ -1083,8 +1083,8 @@ BOOL __fastcall MonmodeStartNeutral(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
     }
 
     D2MonStatsTxt* pMonStats = nullptr;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pMonStats = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      pMonStats = pUnit->uTypeData.pUnitDataMonster->pMonStatsTxt;
     }
     if (!pMonStats) {
       return 1;
@@ -1602,7 +1602,7 @@ int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeSt
       }
 
       D2Common::PATH::DynamicPath::SetDistanceWithChecks(pDynPath, 0x14);
-      pAiParams = UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam : nullptr;
+      pAiParams = UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster ? pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.pPathParam : nullptr;
       sAddGamePathCount((uint32_t)pMonsterKill->nAnimatedMode2, (uint8_t)pMonsterKill->nMonType2, pGame, pUnit, pMonsterKill->nMonType1, pAiParams);
       Monsters::RecalculateCombatStats(pUnit, eTargetMode);
       Monsters::DispatchUModModeStart(pGame, pUnit);

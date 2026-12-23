@@ -991,7 +991,7 @@ void __fastcall SendSetAllSkills(SCLIENT * pClient, ::UNIT * pUnit) {
     int nSkillCountIter;
     eD2Skills eSkillId;
     uint8_t* pSkillEntryBuf;
-    D2SkillListStrc* pSkillsList;
+    D2SkillListStrc* pSkillInfo;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55a);
       exit(-1);
@@ -999,13 +999,13 @@ void __fastcall SendSetAllSkills(SCLIENT * pClient, ::UNIT * pUnit) {
 
     {
       size_t nSize;
-      pSkillsList = pUnit->pSkillsList;
-      if (!pSkillsList) {
+      pSkillInfo = pUnit->pSkillsList;
+      if (!pSkillInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55d);
         exit(-1);
       }
 
-      pSkill = D2Common::Skills::GetFirstSkill(pSkillsList);
+      pSkill = D2Common::Skills::GetFirstSkill(pSkillInfo);
       nSkillCountIter = 0;
       while (pSkill) {
         pSkill = D2Common::Skills::GetNext(pSkill);
@@ -1024,7 +1024,7 @@ void __fastcall SendSetAllSkills(SCLIENT * pClient, ::UNIT * pUnit) {
 
       pPktBuf[1] = (uint8_t)nSkillCountIter;
       *(int*)(pPktBuf + 2) = GetGUIDInline(pUnit);
-      pSkill = D2Common::Skills::GetFirstSkill(pSkillsList);
+      pSkill = D2Common::Skills::GetFirstSkill(pSkillInfo);
       while (pSkill) {
         nSkillCountIter = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
         pSkillEntryBuf[2] = (uint8_t)nSkillCountIter;
@@ -1247,7 +1247,7 @@ static BOOL __stdcall sShouldSendPetLifeUpdate(::UNIT * pRecipient, ::UNIT * pPe
     if (pOwner != pRecipient) {
       return 0;
     }
-    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pPet) == UNIT_MONSTER ? pPet->pUnitData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pPet) == UNIT_MONSTER ? pPet->uTypeData.pUnitDataMonster : nullptr;
     if (!pMonsterData) {
       return 0;
     }
@@ -1847,7 +1847,7 @@ void __fastcall SendSetWarpDest(SCLIENT * pClient, ::UNIT * pUnit) {
     D2SCmdSetWarpDestStrc aPacket;
     aPacket.nPacketId = '`';
     aPacket.nPortalFlags = D2Common::Units::GetObjectPortalFlags(pUnit);
-    aPacket.nDestLevelId = pUnit->pUnitData.pUnitDataObject->nShrineId;
+    aPacket.nDestLevelId = pUnit->uTypeData.pUnitDataObject->nShrineId;
     aPacket.dwUnitGUID = UnitGetId(pUnit);
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 7);
 }
@@ -2336,8 +2336,8 @@ void __fastcall SendAddMonster(SCLIENT * pClient, ::UNIT * pUnit) {
     if (Monster::CheckComponents(pUnit)) {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
       uint8_t* pComponents = nullptr;
-      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-        pComponents = pUnit->pUnitData.pUnitDataMonster->Components;
+      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+        pComponents = pUnit->uTypeData.pUnitDataMonster->Components;
       }
       if (pComponents) {
         for (int i = 0; i < 16; i++) {

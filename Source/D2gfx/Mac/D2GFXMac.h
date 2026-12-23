@@ -44,7 +44,7 @@ struct MacSurface {
     int n0C;       // 0x0C
 };
 
-extern MacRendererFunctions* RENDERER_CurrentRenderedFunctions;
+extern MacRendererFunctions* gpfnGraphics;
 extern MacSurface g_tSurface;
 extern int g_bMacWindowed;
 extern int g_nRendererInitOption;

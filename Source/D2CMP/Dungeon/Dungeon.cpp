@@ -92,61 +92,61 @@ uint32_t __stdcall TileProjectFindTilesInAllProjects(void * * ppProjects, int32_
 }
 
 // 1.14d mac: 00135500
-int32_t __stdcall GetOrientation(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int32_t __stdcall GetOrientation(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nOrientation;
+    return pTile->nOrientation;
 }
 
 // 1.14d mac: 0013553e
-int32_t __stdcall GetIndex(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int32_t __stdcall GetIndex(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nIndex;
+    return pTile->nIndex;
 }
 
 // 1.14d mac: 0013557c
-uint32_t __stdcall TileProjectGetTileCount(D2TileLibraryEntryStrc * pTileEntry) {
-    if (!pTileEntry) {
+uint32_t __stdcall TileProjectGetTileCount(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
       exit(-1);
     }
 
-    return (uint32_t)(uint16_t)pTileEntry->nFlags;
+    return (uint32_t)(uint16_t)pTile->nFlags;
 }
 
-int __stdcall TileProjectGetTileDataPtr(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int __stdcall TileProjectGetTileDataPtr(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7c);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nWidth;
+    return pTile->nWidth;
 }
 
-int __stdcall TileProjectGetAnimatedTileDataPtr(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int __stdcall TileProjectGetAnimatedTileDataPtr(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7d);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nFrame_Rarity;
+    return pTile->nFrame_Rarity;
 }
 
 // 1.14d mac: 001355f9
-int32_t __stdcall GetSubIndex(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int32_t __stdcall GetSubIndex(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nSubIndex;
+    return pTile->nSubIndex;
 }
 
 int __stdcall TileProjectGetTileOrientationIndex(D2TileLibraryEntryStrc * pTileLibraryEntry) {

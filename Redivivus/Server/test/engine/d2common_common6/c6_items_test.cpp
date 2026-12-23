@@ -472,9 +472,9 @@ TEST_CASE("d2common: c6 items item data calls skip units that are not items") {
     // CreateDataItem (0016f7e7) and Free (0016f876) act only on items.
     D2cTestUnit * pMon = D2cMakeUnit(UNIT_MONSTER);
     CItems::CreateDataItem(nullptr, &pMon->u);
-    CHECK(pMon->u.pUnitData.pUnitDataItem == nullptr);
+    CHECK(pMon->u.uTypeData.pUnitDataItem == nullptr);
     CItems::Free(nullptr, &pMon->u);
-    CHECK(pMon->u.pUnitData.pUnitDataItem == nullptr);
+    CHECK(pMon->u.uTypeData.pUnitDataItem == nullptr);
     free(pMon);
 }
 

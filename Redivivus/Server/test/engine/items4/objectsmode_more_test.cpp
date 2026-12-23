@@ -87,7 +87,7 @@ TEST_CASE("items4: a portal object of class 0x179 sends the player to the level 
     UnitScope tScope;
     UNIT * pPortal = d2game_objects::SpawnObject(tPlayer.pUnit, 0x179, 3, 3);
     REQUIRE(pPortal != nullptr);
-    pPortal->pUnitData.pUnitDataObject->nShrineId = LEVEL_BloodMoor;
+    pPortal->uTypeData.pUnitDataObject->nShrineId = LEVEL_BloodMoor;
     D2ObjectOperateFnArg tArg = OperateArg(tPlayer.pUnit, pPortal);
     // OperateFuncActivatePortalObject (0x00584d00): portal flags |= 5; class 0x179 reads the
     // destination from nShrineId (class 100 is Duriel's Lair), SpawnUnit picks a spot in it and the

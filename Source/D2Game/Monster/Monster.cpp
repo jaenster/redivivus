@@ -76,46 +76,46 @@ D2MonPropTxt * __fastcall GetMonPropTxtRecord(int32_t nClassId) {
 
 // 1.14d mac: 001d6e83
 void __fastcall SetAiState(::UNIT * pMonster, int nAiState) {
-    if (!(pMonster && UnitGetType(pMonster) == UNIT_MONSTER && pMonster->pUnitData.pUnitDataMonster)) {
+    if (!(pMonster && UnitGetType(pMonster) == UNIT_MONSTER && pMonster->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    pMonster->pUnitData.pUnitDataMonster->nAiState = nAiState;
+    pMonster->uTypeData.pUnitDataMonster->nAiState = nAiState;
 }
 
 int __fastcall GetAiState(::UNIT * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : 0)) {
       return 1;
     }
 
-    return pUnit->pUnitData.pUnitDataMonster->nAiState;
+    return pUnit->uTypeData.pUnitDataMonster->nAiState;
 }
 
 // 1.14d mac: 001d6ec1
 void __fastcall SetLevelId(::UNIT * pUnit, eD2LevelId eLevel) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataMonster->eLevelId = eLevel;
+    pUnit->uTypeData.pUnitDataMonster->eLevelId = eLevel;
 }
 
 // 1.14d mac: 001d6edf
 eD2LevelId __fastcall GetMonsterArea(::UNIT * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : 0)) {
       return LEVEL_None;
     }
 
-    return pUnit->pUnitData.pUnitDataMonster->eLevelId;
+    return pUnit->uTypeData.pUnitDataMonster->eLevelId;
 }
 
 // 1.14d mac: 001d6efc
 uint32_t __fastcall GetMonsterFlags(::UNIT * pUnit, uint16_t eFlag) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : 0)) {
       return 0;
     }
 
-    return (uint32_t)((pUnit->pUnitData.pUnitDataMonster->nSummonerFlags & eFlag) != 0);
+    return (uint32_t)((pUnit->uTypeData.pUnitDataMonster->nSummonerFlags & eFlag) != 0);
 }
 
 // 1.14d mac: 001d6f24
@@ -124,7 +124,7 @@ void __fastcall SetUnsetSummonerFlags(::UNIT * pUnit, uint16_t nSummonerFlag, BO
       return;
     }
 
-    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
     if (!pMonsterData) {
       return;
     }
@@ -199,7 +199,7 @@ void __fastcall FreeAllResources(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       D2Common::Chat::Free(pGame->pMemoryPool, pUnit->pHoverText);
     }
     if (UnitGetType(pUnit) == UNIT_MONSTER) {
-      D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
       if (pMonsterData) {
         Ai::AiGeneral::FreeMonsterAi(pGame, pMonsterData->pAiGeneralOrClientFlags.pAiGeneral);
         MonsterMode::FreeMonsterMode(pGame, pMonsterData->pPathParamOrName.pPathParam);
@@ -304,11 +304,11 @@ void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDa
     }
 
     memset(pMonsterLevelData, 0, sizeof(*pMonsterLevelData));
-    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
+    D2MonStatsTxt* pMonStatsTxt = pUnit->uTypeData.pUnitDataMonster->pMonStatsTxt;
     if (!pMonStatsTxt) {
       return;
     }
@@ -343,14 +343,14 @@ static D2_FORCEINLINE uint8_t * MonsterComponentsOrNull(::UNIT * pUnit) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       return nullptr;
     }
-    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
     if (!pMonsterData) {
       return nullptr;
     }
     return pMonsterData->Components;
 }
 
-// Randomises the 16 visual component slots of a monster unit. Two paths: if pMonRegionField is 0 or its byte[3] is 0, iterates all 16 component indices via GetComponentsData and seeds each slot by RNG (power-of-two fast-path uses bitmask; otherwise modulo). Writes results into pUnitData->szCharName+4. If pMonRegionField has a count in byte[3], uses RandomRandomNumberSelector to pick one appearance entry from the pMonRegionField table and writes it into pUnitData->sSeed/nPlayerGUID/nModSeed fields. No-ops on null unit or non-monster.
+// Randomises the 16 visual component slots of a monster unit. Two paths: if pMonRegionField is 0 or its byte[3] is 0, iterates all 16 component indices via GetComponentsData and seeds each slot by RNG (power-of-two fast-path uses bitmask; otherwise modulo). Writes results into pUnitData->szCharName+4. If pMonRegionField has a count in byte[3], uses RandomRandomNumberSelector to pick one appearance entry from the pMonRegionField table and writes it into uTypeData->sSeed/nPlayerGUID/nModSeed fields. No-ops on null unit or non-monster.
 // 1.14d mac: 001d7ef2
 void __fastcall RollComponentAppearance(D2MonsterRegionFieldStrc * pMonRegionField, ::UNIT * pUnit) {
     if ((!pUnit ? NUM_UNITTYPE : UnitGetType(pUnit)) != UNIT_MONSTER) {
@@ -380,7 +380,7 @@ BOOL __fastcall CheckComponents(::UNIT * pUnit) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       pComponents = nullptr;
     } else {
-      D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
       if (pMonsterData) {
         pComponents = pMonsterData->Components;
       } else {
@@ -517,7 +517,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
       return;
     }
 
-    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
     if (!pMonsterData) {
       return;
     }
@@ -678,7 +678,7 @@ void __fastcall FillDataMonster(::SGAMEDATA * pGame, ROOM * pRoom, ::UNIT * pUni
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       pUnitDataMonster = 0;
     } else {
-      pUnitDataMonster = pUnit->pUnitData.pUnitDataMonster;
+      pUnitDataMonster = pUnit->uTypeData.pUnitDataMonster;
     }
 
     D2AiGeneralStrc* pAiGeneral = Ai::AiGeneral::AllocAiGeneral(pGame);
@@ -696,17 +696,17 @@ void __fastcall FillDataMonster(::SGAMEDATA * pGame, ROOM * pRoom, ::UNIT * pUni
     pUnitDataMonster->pMonStatsTxt = pMonStatsTxt;
     D2MonsterRegionFieldStrc* pSpawnCountResult = MonsterRegion::InitSpawnCount(pGame->pMonsterRegion, pRoom, pUnit);
     sInitStats(pGame, pRoom, pSpawnCountResult, pUnit);
-    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster) {
       pAiGeneralInit = 0;
     } else {
-      pAiGeneralInit = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+      pAiGeneralInit = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
     AI::AttachCorrectAiFuncToMonster(pGame, pUnit, pAiGeneralInit, 0);
     eD2LevelId eRoomLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (pUnit) {
-      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-        pUnit->pUnitData.pUnitDataMonster->eLevelId = eRoomLevelId;
+      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+        pUnit->uTypeData.pUnitDataMonster->eLevelId = eRoomLevelId;
       }
 
       eAnimMode = UnitGetMode(pUnit);

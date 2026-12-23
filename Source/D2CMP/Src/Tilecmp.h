@@ -127,7 +127,7 @@ void __stdcall FixupMinimalPointers(struct D2TileLibraryHeaderStrc * pProject, s
 void __stdcall FixupMinimalPointersHaltTail(int nLine);
 // Allocates the 128-slot tile hash table (AllocHashTable) and registers every tile of the loaded DT1 library, pTiles[0..nTiles) at a 0x60 stride, with Register; halts on line 0x3b9 (no table) or 0x3ba (null header). Returns the table, which TileProjects Alloc stores as the project node's pHash.
 // Provenance: asm 0060a440..0060a4b6; ECX = header, [ESI+0x10c] count, [ESI+0x110] tile array.
-struct D2TileLibraryHashStrc * __fastcall RegisterTilesForLookup(struct D2TileLibraryHeaderStrc * pTileCmpHdr);
+struct D2TileLibraryHashStrc * __fastcall RegisterTilesForLookup(struct D2TileLibraryHeaderStrc * pProject);
 // Turns each subtile's pPixelData from an offset into a pointer: adds pTile->pSubTiles to
 // pSubTiles[i].pPixelData for i < nSubTiles. AllocEntry calls it right after reading the
 // tile's block data into pSubTiles. Halts on line 0x3c9 if pTile is null.

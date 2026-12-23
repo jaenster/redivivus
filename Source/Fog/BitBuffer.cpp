@@ -114,17 +114,17 @@ void __stdcall XorBuffers(uint8_t * pBufferA, uint32_t * pBufferB, uint8_t * pDe
 }
 
 // 1.14d mac: 002ec750
-void __stdcall InitBitBuffer(D2BitBufferStrc * pBitBuffer, uint8_t * pBytes, uint32_t nSize) {
-    if (!pBitBuffer) {
+void __stdcall InitBitBuffer(D2BitBufferStrc * pBuffer, uint8_t * pBytes, uint32_t nSize) {
+    if (!pBuffer) {
       Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x13c);
       exit(-1);
     }
 
-    pBitBuffer->pBuffer = pBytes;
-    pBitBuffer->nBitLength = nSize * 8;
-    pBitBuffer->nCurByte = 0;
-    pBitBuffer->nCurBit = 0;
-    pBitBuffer->bEnd = 0;
+    pBuffer->pBuffer = pBytes;
+    pBuffer->nBitLength = nSize * 8;
+    pBuffer->nCurByte = 0;
+    pBuffer->nCurBit = 0;
+    pBuffer->bEnd = 0;
 }
 
 // 1.14d mac: 002ec7b0

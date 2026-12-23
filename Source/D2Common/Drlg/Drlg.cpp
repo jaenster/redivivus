@@ -292,7 +292,7 @@ void __fastcall PlayerSetSkillHitFlagAndStoreTarget(UNIT * pUnit, eD2Skills eSki
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
+    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->uTypeData.ptPlrInfo : nullptr;
     if (pPlayerData) {
       pPlayerData->bHasPendingInteract = 1;
     }

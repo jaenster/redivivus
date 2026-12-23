@@ -43,6 +43,8 @@ const struct {
     {"D2DrlgRoomCoordsStrc", "dwYSize", "nSizeGameY"},
     {"D2RoomCollisionGridStrc", "sCoords", "tCoords"},
     {"ROOM", "sCoords", "tCoords"},
+    {"UNIT", "pUnitData", "uTypeData"},
+    {"D2UnitDataUnion", "pUnitDataPlayer", "ptPlrInfo"},
     {"UNIT", "eUnitType", "eType"},
     {"D2QuestDataStrc", "fpSequenceFilter", "pSequence"},
     {"UNIT", "nUnitGUID", "dwId"},

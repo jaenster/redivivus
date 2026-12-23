@@ -29,7 +29,7 @@ TEST_CASE("d2game objects: a well heals Parm1/256 of maximum life and mana and s
     UNIT * pWell = SpawnObject(tPlayer.pUnit, nClass);
     REQUIRE(pWell != nullptr);
     // InitFuncWell: charges = Parm2 * 2.
-    const uint8_t nCharges = pWell->pUnitData.pUnitDataObject->nShrineId;
+    const uint8_t nCharges = pWell->uTypeData.pUnitDataObject->nShrineId;
     CHECK(nCharges == (uint8_t)(pTxt->Parm[2] * 2));
 
     UNIT * p = tPlayer.pUnit;
@@ -43,27 +43,27 @@ TEST_CASE("d2game objects: a well heals Parm1/256 of maximum life and mana and s
     uint32_t nMana = (uint32_t)pTxt->Parm[1] * nMaxMana >> 8;
     CHECK((uint32_t)Stat(p, UNITSTAT_hitpoints) == (nLife < nMaxLife ? nLife : nMaxLife));
     CHECK((uint32_t)Stat(p, UNITSTAT_mana) == (nMana < nMaxMana ? nMana : nMaxMana));
-    CHECK(pWell->pUnitData.pUnitDataObject->nShrineId == nCharges - 1);
+    CHECK(pWell->uTypeData.pUnitDataObject->nShrineId == nCharges - 1);
 
     // A player who needs nothing is not healed and spends no charge.
     SetStat(p, UNITSTAT_hitpoints, (int32_t)nMaxLife);
     SetStat(p, UNITSTAT_mana, (int32_t)nMaxMana);
     SetStat(p, UNITSTAT_stamina, StatsEx::GetMaxStaminaFromUnit(p));
     Operate(p, pWell);
-    CHECK(pWell->pUnitData.pUnitDataObject->nShrineId == nCharges - 1);
+    CHECK(pWell->uTypeData.pUnitDataObject->nShrineId == nCharges - 1);
 
     // The last charge spent; an empty well heals nothing.
     SetStat(p, UNITSTAT_hitpoints, 1 << 8);
     Operate(p, pWell);
-    CHECK(pWell->pUnitData.pUnitDataObject->nShrineId == nCharges - 2);
+    CHECK(pWell->uTypeData.pUnitDataObject->nShrineId == nCharges - 2);
     SetStat(p, UNITSTAT_hitpoints, 1 << 8);
-    if (pWell->pUnitData.pUnitDataObject->nShrineId == 0) {
+    if (pWell->uTypeData.pUnitDataObject->nShrineId == 0) {
         Operate(p, pWell);
         CHECK(Stat(p, UNITSTAT_hitpoints) == 1 << 8);
     }
     // The refill event (event 2 at Parm0 + 1 frames) brings the fill back up over time.
     Tick(pTxt->Parm[0] + 2);
-    CHECK(pWell->pUnitData.pUnitDataObject->nShrineId > 0);
+    CHECK(pWell->uTypeData.pUnitDataObject->nShrineId > 0);
 }
 
 TEST_CASE("d2game objects: a waypoint opens on first use and sends the waypoint list on the next") {

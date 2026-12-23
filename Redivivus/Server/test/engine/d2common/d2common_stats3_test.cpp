@@ -142,7 +142,7 @@ TEST_CASE("d2common: activating or deactivating an unattached item attaches it")
     D2UnitDataItemStrc tData;
     memset(&tData, 0, sizeof(tData));
     UNIT * item = D2cNewUnit(UNIT_ITEM, 0, 2);
-    item->pUnitData.pUnitDataItem = &tData;
+    item->uTypeData.pUnitDataItem = &tData;
     SE::SetUnitStat(item, UNITSTAT_strength, 5, 0);
     SE::SetUnitStat(item, UNITSTAT_mindamage, 7, 0);
     CHECK(SE::ActivateItemStats(pl, item) == 0);
@@ -153,7 +153,7 @@ TEST_CASE("d2common: activating or deactivating an unattached item attaches it")
     CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_strength, 0) == 0);
 
     UNIT * item2 = D2cNewUnit(UNIT_ITEM, 0, 3);
-    item2->pUnitData.pUnitDataItem = &tData;
+    item2->uTypeData.pUnitDataItem = &tData;
     SE::SetUnitStat(item2, UNITSTAT_strength, 2, 0);
     SE::SetUnitStat(item2, UNITSTAT_mindamage, 3, 0);
     CHECK(SE::DeactivateItemStats(pl, item2) == 0);
@@ -161,8 +161,8 @@ TEST_CASE("d2common: activating or deactivating an unattached item attaches it")
     CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_strength, 0) == 2);
     CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mindamage, 0) == 0);
     SE::RemoveFromOwnerAndRecalc(pl, item2);
-    item->pUnitData.pUnitDataItem = nullptr;
-    item2->pUnitData.pUnitDataItem = nullptr;
+    item->uTypeData.pUnitDataItem = nullptr;
+    item2->uTypeData.pUnitDataItem = nullptr;
     D2cFreeUnit(item2);
     D2cFreeUnit(item);
     D2cFreeUnit(pl);

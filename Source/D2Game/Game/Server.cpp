@@ -617,8 +617,8 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, SCLIENT * pClient) {
     D2CorpseStrc* pRoomCorpse;
     uint32_t dwCorpseGUIDArg;
     SCLIENT* pClientOther;
-    ::UNIT* pUnitJoining = Clients::ClientGetControlUnit(pClient, 0);
-    if (!pUnitJoining) {
+    ::UNIT* pNewUnit = Clients::ClientGetControlUnit(pClient, 0);
+    if (!pNewUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a1);
       exit(-1);
     }
@@ -630,7 +630,7 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, SCLIENT * pClient) {
           pUnit = Clients::ClientGetControlUnit(pClientOther, 0);
           if (pUnit) {
             SCmd::SendPlayerJoin(pClient, pUnit, pClientOther);
-            SCmd::SendPlayerJoin(pClientOther, pUnitJoining, pClient);
+            SCmd::SendPlayerJoin(pClientOther, pNewUnit, pClient);
             if (pUnit->pInventory) {
               for (pRoomCorpse = D2Common::INVENTORY::Inventory::GetCorpse(pUnit->pInventory); pRoomCorpse; pRoomCorpse = D2Common::INVENTORY::Inventory::GetNextCorpse(pRoomCorpse)) {
                 dwCorpseGUIDArg = D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pRoomCorpse);
@@ -643,7 +643,7 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, SCLIENT * pClient) {
         }
       }
 
-      SCmd::SendPlayerJoin(pClient, pUnitJoining, pClient);
+      SCmd::SendPlayerJoin(pClient, pNewUnit, pClient);
       Arena::BroadcastScoreOnJoin(pGame, pClient);
       return;
     }

@@ -220,16 +220,16 @@ void __fastcall SendRemoveObjectsForAdjacentRooms(ROOM * pRoom, SCLIENT * pClien
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
     } else {
-      ::UNIT* pPlayerUnit_lcl;
+      ::UNIT* pUnit;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
-      pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
-      if (!pPlayerUnit_lcl) {
+      pUnit = Clients::ClientGetControlUnit(pClient, 0);
+      if (!pUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
         exit(-1);
       }
 
-      ePlayerUnitType = UnitGetType(pPlayerUnit_lcl);
-      nPlayerGUID = UnitGetId(pPlayerUnit_lcl);
+      ePlayerUnitType = UnitGetType(pUnit);
+      nPlayerGUID = UnitGetId(pUnit);
       for (nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx++) {
         for (pDrlgDelete = D2Common::DUNGEON::Dungeon::GetDrlgDeleteFromRoom(ppAdjacentRooms[nRoomIdx]); pDrlgDelete; pDrlgDelete = pDrlgDelete->pNext) {
           if (pDrlgDelete->eUnitType != ePlayerUnitType || pDrlgDelete->nUnitGUID != nPlayerGUID) {
@@ -397,7 +397,7 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, SCLIENT * pClient, eD2LevelId eLe
     ::UNIT* pUnit;
     ROOM* pSpawnRoom;
     ROOM* pRoom;
-    BOOL bCollisionOk;
+    BOOL fRet;
     int32_t eCollisionFlag;
     POINT ptSpawnPos;
     ACT** ppSpawnActOut;
@@ -453,15 +453,15 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, SCLIENT * pClient, eD2LevelId eLe
       nSpawnY = ptSpawnPos.y;
       pDynamicPath = pUnit->pPath.pDynamicPath;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      bCollisionOk = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pUnit, nullptr, 0, 0);
-      if (!bCollisionOk) {
+      fRet = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pUnit, nullptr, 0, 0);
+      if (!fRet) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d1);
         exit(-1);
       }
 
       UNIT::SUnit::UpdateRoomClientVisibility(pGameSave, pUnit, pRoom);
-      bCollisionOk = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pUnit, pSpawnRoom, (uint16_t)nSpawnX, (uint16_t)nSpawnY);
-      if (!bCollisionOk) {
+      fRet = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pUnit, pSpawnRoom, (uint16_t)nSpawnX, (uint16_t)nSpawnY);
+      if (!fRet) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d6);
         exit(-1);
       }

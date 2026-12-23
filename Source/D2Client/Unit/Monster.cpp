@@ -232,8 +232,8 @@ char * gaLanguageNamesMonster[15] = { // 1.14d: 007251e0
 namespace D2Client::UNIT::Monster {
 
 uint32_t __fastcall GetNameModifierStringId(::UNIT * pUnit, uint16_t wMask) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return (uint32_t)(pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags & wMask);
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      return (uint32_t)(pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags & wMask);
     }
 
     return 0;
@@ -245,7 +245,7 @@ void __fastcall SetMonStatsTxtAndType(::UNIT * pUnit, uint16_t wParam) {
       return;
     }
 
-    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
     if (!pMonsterData) {
       return;
     }
@@ -265,7 +265,7 @@ void __fastcall MonsterFreeMonsterPath(::UNIT * pUnit) {
       return;
     }
 
-    D2UnitDataMonsterStrc* nMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* nMonsterData = pUnit->uTypeData.pUnitDataMonster;
     if (!(nMonsterData && nMonsterData->pPathParamOrName.wszMonsterName)) {
       return;
     }
@@ -282,50 +282,50 @@ namespace D2Client::UNIT::Monster {
 // Provenance: 1.14d asm 004ae123 LEA EAX,[ECX+0x30]; all 13 callers store small integers through it.
 // 1.14d mac: 00117f15
 int32_t * __fastcall GetMonsterAi(::UNIT * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : 0)) {
       return nullptr;
     }
 
-    return (int32_t*)&pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+    return (int32_t*)&pUnit->uTypeData.pUnitDataMonster->pMonsterAi;
 }
 
 int32_t __fastcall GetOwnerGUID(::UNIT * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : 0)) {
       return -1;
     }
 
-    return pUnit->pUnitData.pUnitDataMonster->nOwnerGUID;
+    return pUnit->uTypeData.pUnitDataMonster->nOwnerGUID;
 }
 
 // 1.14d mac: 00117f54
 void __fastcall SetOwnerGUID(::UNIT * pUnit, int32_t nOwnerGUID) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataMonster->nOwnerGUID = nOwnerGUID;
+    pUnit->uTypeData.pUnitDataMonster->nOwnerGUID = nOwnerGUID;
 }
 
 // 1.14d mac: 00117f72
 int * __fastcall GetAiDataPtr(::UNIT * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : 0)) {
       return nullptr;
     }
 
-    return &pUnit->pUnitData.pUnitDataMonster->nAiRelated1;
+    return &pUnit->uTypeData.pUnitDataMonster->nAiRelated1;
 }
 
 void __fastcall SetNecroPetGUID(::UNIT * pUnit, int nNecroPetGUID) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataMonster->nNecroPetGUID = nNecroPetGUID;
+    pUnit->uTypeData.pUnitDataMonster->nNecroPetGUID = nNecroPetGUID;
 }
 
 // The GUID of the necromancer who raised the monster, or -1 for a unit that is not a monster.
 int __fastcall GetNecroPetGUID(::UNIT * pUnit) {
-    D2UnitDataMonsterStrc* pMonsterData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : nullptr;
     if (!pMonsterData) {
       return -1;
     }
@@ -729,7 +729,7 @@ void __fastcall FreeMonster(::UNIT * pUnit) {
       return;
     }
 
-    D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonData = pUnit->uTypeData.pUnitDataMonster;
     if (!(pMonData && pMonData->pPathParamOrName.wszMonsterName)) {
       return;
     }
@@ -762,7 +762,7 @@ void __fastcall TransformToClassId(::UNIT * pUnit, int32_t nClassId) {
     }
 
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
-      D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonData = pUnit->uTypeData.pUnitDataMonster;
       if (pMonData && pMonData->pPathParamOrName.wszMonsterName) {
         D2_FREE_AT(pMonData->pPathParamOrName.wszMonsterName, ".\\UNIT\\Monster.cpp", 0x66);
         pMonData->pPathParamOrName.wszMonsterName = 0;
@@ -1636,8 +1636,8 @@ static inline D2MonStats2Txt * MONSTER_GetMonStats2Txt(int32_t nClassId) {
 
 // Nonzero when the monster's client type-flag word (the same word GetNameModifierStringId tests) has bit 0 set.
 static inline uint32_t MONSTER_HasTypeFlag1(::UNIT * pUnit) {
-    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags & 1;
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      return pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags & 1;
     }
 
     return 0;
@@ -2306,9 +2306,9 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
 
 ::UNIT * __fastcall FindOwnerPlayer(::UNIT * pUnit) {
     ::UNIT* pOwnerPlayer;
-    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
       int nUnitGUID;
-      nUnitGUID = pUnit->pUnitData.pUnitDataMonster->nOwnerGUID;
+      nUnitGUID = pUnit->uTypeData.pUnitDataMonster->nOwnerGUID;
       if (nUnitGUID != -1) {
         pOwnerPlayer = CUnit::UnitGetFromId(nUnitGUID, UNIT_PLAYER);
         return pOwnerPlayer;
@@ -2321,9 +2321,9 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
 uint32_t __fastcall NpcmenuParseSpeechData(::UNIT * pUnit, uint8_t * pbNoSpeech, int * pnSpeechResult) {
     *pbNoSpeech = 1;
     *pnSpeechResult = -1;
-    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
       int nSpeechId;
-      nSpeechId = pUnit->pUnitData.pUnitDataMonster->nOwnerGUID;
+      nSpeechId = pUnit->uTypeData.pUnitDataMonster->nOwnerGUID;
       if (nSpeechId != -1) {
         *pnSpeechResult = nSpeechId;
         *pbNoSpeech = 0;
@@ -2426,11 +2426,11 @@ void __fastcall CMonstersSetSpawnerMonsterClass(D2SCmdSetSpawnerMonsterStrc * pP
     } else {
       nNecroPetGUID = (uint32_t)pPacket->wValue;
     }
-    if (!(UnitGetType(pMonsterUnit) == UNIT_MONSTER && pMonsterUnit->pUnitData.pUnitDataMonster)) {
+    if (!(UnitGetType(pMonsterUnit) == UNIT_MONSTER && pMonsterUnit->uTypeData.pUnitDataMonster)) {
       return;
     }
 
-    pMonsterUnit->pUnitData.pUnitDataMonster->nNecroPetGUID = nNecroPetGUID;
+    pMonsterUnit->uTypeData.pUnitDataMonster->nNecroPetGUID = nNecroPetGUID;
 }
 
 // Client-side monster animation tick / end-of-cycle event dispatcher. Fires MonsterMessage(9) when SplEndDeath is set and both target coords are zero at the end of the frame cycle. Then switches on mode (pAnimModeEntry+4): advances the frame, clears collision/size, sets a path-point flag, or resets size to 0x100 depending on mode 0-3.

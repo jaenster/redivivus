@@ -1079,7 +1079,7 @@ uint16_t * __fastcall GetName(::UNIT * pUnit) {
 
     switch (UnitGetType(pUnit)) {
       case UNIT_OBJECT: {
-        if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->OpenWarp && UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Opened) {
+        if (pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->OpenWarp && UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Opened) {
           pRoom = D2Common::Units::UnitGetRoom(pUnit);
           pWarpUnit = sIterateUntilWarp((int*)pRoom->pUnitList);
           if (pWarpUnit) {
@@ -1097,7 +1097,7 @@ uint16_t * __fastcall GetName(::UNIT * pUnit) {
           }
         }
 
-        if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->IsDoor) {
+        if (pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->IsDoor) {
           eD2ObjectAnimMode eMode = UnitGetMode(pUnit);
           uint16_t nStrId = 0xc9b;
           if (eMode == eD2ObjectAnimMode_ns::Special3 || eMode == eD2ObjectAnimMode_ns::Special2) {
@@ -1112,10 +1112,10 @@ uint16_t * __fastcall GetName(::UNIT * pUnit) {
         }
 
         if (D2Common::Units::IsShrine(pUnit)) {
-          return D2Lang::StrTable::strtable::GetLocaleString(pUnit->pUnitData.pUnitDataObject->nShrineId + 0x2a39);
+          return D2Lang::StrTable::strtable::GetLocaleString(pUnit->uTypeData.pUnitDataObject->nShrineId + 0x2a39);
         }
 
-        D2UnitDataObjectStrc* pObjectData = pUnit->pUnitData.pUnitDataObject;
+        D2UnitDataObjectStrc* pObjectData = pUnit->uTypeData.pUnitDataObject;
         if (pObjectData->pTxtObjectsLine->Lockable && pObjectData->nShrineId & 0x80) {
           return D2Lang::StrTable::strtable::GetLocaleString(0xcbe);
         }
@@ -2285,7 +2285,7 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
     pUnit = sInitCommonData(pUnit, nUnitGUID, nClassId, nX, nY, eUnitType, nUnused, nState);
     if (pUnit) {
       BOOL bIsShrine;
-      pUnit->pUnitData.pUnitDataObject->nShrineId = nInteraction;
+      pUnit->uTypeData.pUnitDataObject->nShrineId = nInteraction;
       bIsShrine = D2Common::Units::IsShrine(pUnit);
       if (bIsShrine) {
         Object::SetShrineTextInfo(pUnit);
@@ -2368,7 +2368,7 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
     }
 
     if (pItemSeed && UnitGetType(pUnit) == UNIT_MONSTER) {
-      D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
       if (pMonsterData && pMonsterData->Components) {
         memcpy(pMonsterData->Components, pItemSeed, sizeof(pMonsterData->Components));
       }
@@ -2725,16 +2725,16 @@ static void * keep_004667f0 = (0 ? (sRoomSpawnPresetUnitAtCoords(*(ROOM * *)0, *
 namespace D2Client::UNIT::Player {
 
 uint8_t * __fastcall GetMonsterComponents(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->Components;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      return pUnit->uTypeData.pUnitDataMonster->Components;
     }
 
     return nullptr;
 }
 
 uint16_t * __fastcall GetMonsterOwnerId(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.wszMonsterName;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      return pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.wszMonsterName;
     }
 
     return nullptr;

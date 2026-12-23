@@ -1651,16 +1651,16 @@ void __fastcall InitWithPresetArea(DRLG_LEVEL * pLevel) {
     uint32_t nRandomFile;
     D2PoolManagerStrc* t2_c0 = pLevel->ptDrlg->pMemoryPool;
     D2DrlgLevelDataPresetArea* pDrlgLevelPresetData = D2_NEW_POOL_AT(t2_c0, D2DrlgLevelDataPresetArea, ".\\DRLG\\Preset.cpp", 0xaf9);
-    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::LvlPrestFindLineByLevelId(pLevel->eLevelId);
-    if (!pLvlPrest) {
+    D2LvlPrestTxt* pPresetDef = DATATBLS::LvlTbls::LvlPrestFindLineByLevelId(pLevel->eLevelId);
+    if (!pPresetDef) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xafb);
       exit(-1);
     }
 
     pLevel->pDrlgLevelData.pDrlgLevelPresetData = pDrlgLevelPresetData;
     memset(pDrlgLevelPresetData, 0, sizeof(*pDrlgLevelPresetData));
-    if (pLvlPrest->Files) {
-      nRandomFile = Seed::RandomRandomNumberSelector(&pLevel->sSeed, pLvlPrest->Files);
+    if (pPresetDef->Files) {
+      nRandomFile = Seed::RandomRandomNumberSelector(&pLevel->sSeed, pPresetDef->Files);
       pDrlgLevelPresetData->nPickedFile = nRandomFile;
     } else {
       pDrlgLevelPresetData->nPickedFile = -1;

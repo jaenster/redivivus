@@ -226,8 +226,8 @@ static void sPadTokenString(char * szText1, char * szText2) {
 }
 
 uint8_t __fastcall GetCompositePaletteIndex(::UNIT * pUnit, uint8_t byComponent) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && byComponent < 0x10 && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->Components[byComponent];
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && byComponent < 0x10 && pUnit->uTypeData.pUnitDataMonster) {
+      return pUnit->uTypeData.pUnitDataMonster->Components[byComponent];
     }
 
     return 0;

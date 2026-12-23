@@ -86,8 +86,8 @@ UNIT * NewItem(uint32_t nCode, uint32_t nGuid, int nVersion = kExpansion, uint32
     CItems::SetItemDataItemVersion(pItem, (int16_t)nVersion);
     CItems::SetItemDataItemLevel(pItem, 30);
     CItems::SetItemDataFileIndex(pItem, nFileIndex);
-    pItem->pUnitData.pUnitDataItem->sSeed.nSeedLow = nSeedLo;
-    pItem->pUnitData.pUnitDataItem->sSeed.nSeedHigh = 0;
+    pItem->uTypeData.pUnitDataItem->sSeed.nSeedLow = nSeedLo;
+    pItem->uTypeData.pUnitDataItem->sSeed.nSeedHigh = 0;
     SE::AllocStatListEx(pItem, 0, nullptr, nullptr);
     return pItem;
 }

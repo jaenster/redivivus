@@ -93,7 +93,7 @@ TEST_CASE("d2game items2: a random shrine of each band takes a shrines.txt row o
             // Class 0x88 for every band.
             CHECK(pShrine->eType == UNIT_OBJECT);
             CHECK(pShrine->nClassId == 0x88);
-            const int nRow = pShrine->pUnitData.pUnitDataObject->nShrineId;
+            const int nRow = pShrine->uTypeData.pUnitDataObject->nShrineId;
             CHECK(Contains(b.aRows, b.nRows, nRow));
             aSeen[nRow & 15] = true;
         }

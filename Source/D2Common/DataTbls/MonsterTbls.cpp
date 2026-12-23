@@ -1506,29 +1506,29 @@ void __fastcall AllocTxtHireling(D2PoolManagerStrc * pMemory) {
     }
 
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    for (int nCounter = 0; nCounter < sgtDataTables.nTxtHirelingSize; nCounter++) {
+    for (int ii = 0; ii < sgtDataTables.nTxtHirelingSize; ii++) {
       uint16_t* pwStrLookup = 0;
-      sgtDataTables.ptHirelingStats[nCounter].wNameFirst = D2Lang::StrTable::strtable::FindString((uint8_t*)sgtDataTables.ptHirelingStats[nCounter].namefirst, &pwStrLookup);
-      sgtDataTables.ptHirelingStats[nCounter].wNameLast = D2Lang::StrTable::strtable::FindString((uint8_t*)sgtDataTables.ptHirelingStats[nCounter].namelast, &pwStrLookup);
+      sgtDataTables.ptHirelingStats[ii].wNameFirst = D2Lang::StrTable::strtable::FindString((uint8_t*)sgtDataTables.ptHirelingStats[ii].namefirst, &pwStrLookup);
+      sgtDataTables.ptHirelingStats[ii].wNameLast = D2Lang::StrTable::strtable::FindString((uint8_t*)sgtDataTables.ptHirelingStats[ii].namelast, &pwStrLookup);
       if (bIsExpansion) {
-        if (sgtDataTables.ptHirelingStats[nCounter].wNameFirst <= 0) {
+        if (sgtDataTables.ptHirelingStats[ii].wNameFirst <= 0) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x816);
           exit(-1);
         }
-        if (sgtDataTables.ptHirelingStats[nCounter].wNameLast <= sgtDataTables.ptHirelingStats[nCounter].wNameFirst) {
+        if (sgtDataTables.ptHirelingStats[ii].wNameLast <= sgtDataTables.ptHirelingStats[ii].wNameFirst) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x817);
           exit(-1);
         }
-        if (sgtDataTables.ptHirelingStats[nCounter].nId >= 0x100) {
+        if (sgtDataTables.ptHirelingStats[ii].nId >= 0x100) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x818);
           exit(-1);
         }
       }
 
-      if (sgtDataTables.ptHirelingStats[nCounter].nId < 0x100) {
-        int nVersion = sgtDataTables.ptHirelingStats[nCounter].version >= 100;
-        if (sgtDataTables.nTxtHirelingIdLines[nVersion * 0x100 + sgtDataTables.ptHirelingStats[nCounter].nId] < 0) {
-          sgtDataTables.nTxtHirelingIdLines[nVersion * 0x100 + sgtDataTables.ptHirelingStats[nCounter].nId] = nCounter;
+      if (sgtDataTables.ptHirelingStats[ii].nId < 0x100) {
+        int nVersion = sgtDataTables.ptHirelingStats[ii].version >= 100;
+        if (sgtDataTables.nTxtHirelingIdLines[nVersion * 0x100 + sgtDataTables.ptHirelingStats[ii].nId] < 0) {
+          sgtDataTables.nTxtHirelingIdLines[nVersion * 0x100 + sgtDataTables.ptHirelingStats[ii].nId] = ii;
         }
       }
     }

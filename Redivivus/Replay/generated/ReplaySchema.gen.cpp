@@ -324,7 +324,7 @@ const F kFields10[] = {
     {"pMemory", RP_OFF(R10, pMemory), RP_SIZE(R10, pMemory) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwId", RP_OFF(R10, dwId), RP_SIZE(R10, dwId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eAnimMode", RP_OFF(R10, eAnimMode), RP_SIZE(R10, eAnimMode) / 1, 1, {0, 0, 0}, kUnion, Label::None, 35, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pUnitData", RP_OFF(R10, pUnitData), RP_SIZE(R10, pUnitData) / 1, 1, {0, 0, 0}, kUnion, Label::None, 36, 0, 0, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"uTypeData", RP_OFF(R10, uTypeData), RP_SIZE(R10, uTypeData) / 1, 1, {0, 0, 0}, kUnion, Label::None, 36, 0, 0, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nAct", RP_OFF(R10, nAct), RP_SIZE(R10, nAct) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"unk0x19", RP_OFF(R10, unk0x19), RP_SIZE(R10, unk0x19) / 3, 3, {3, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pDrlgAct", RP_OFF(R10, pDrlgAct), RP_SIZE(R10, pDrlgAct) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 4, (uint32_t)sizeof(ACT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -820,7 +820,7 @@ static_assert(sizeof(R35) == 4, "uD2UnitMode: the i686 layout moved; regenerate 
 using R36 = D2UnitDataUnion;
 // 36: D2UnitDataUnion (i686 4, x86_64 8)
 const F kFields36[] = {
-    {"pUnitDataPlayer", RP_OFF(R36, pUnitDataPlayer), RP_SIZE(R36, pUnitDataPlayer) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 64, (uint32_t)sizeof(D2UnitDataPlayerStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptPlrInfo", RP_OFF(R36, ptPlrInfo), RP_SIZE(R36, ptPlrInfo) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 64, (uint32_t)sizeof(D2UnitDataPlayerStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitDataMonster", RP_OFF(R36, pUnitDataMonster), RP_SIZE(R36, pUnitDataMonster) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 65, (uint32_t)sizeof(D2UnitDataMonsterStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitDataObject", RP_OFF(R36, pUnitDataObject), RP_SIZE(R36, pUnitDataObject) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 66, (uint32_t)sizeof(D2UnitDataObjectStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitDataMissile", RP_OFF(R36, pUnitDataMissile), RP_SIZE(R36, pUnitDataMissile) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 67, (uint32_t)sizeof(D2UnitDataMissileStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -3598,7 +3598,7 @@ const F kFields191[] = {
 static_assert(sizeof(R191) == 12, "D2PetDataStrc: the i686 layout moved; regenerate the replay schema");
 #endif
 
-const UnionCase kCases0[] = {{0, 0, 0}, {1, 1, 1}, {2, 2, 2}, {3, 3, 3}, {4, 4, 4}};  // UNIT.pUnitData
+const UnionCase kCases0[] = {{0, 0, 0}, {1, 1, 1}, {2, 2, 2}, {3, 3, 3}, {4, 4, 4}};  // UNIT.uTypeData
 const UnionCase kCases1[] = {{0, 1, 1}, {1, 1, 1}, {3, 1, 1}, {2, 0, 0}, {4, 0, 0}, {5, 0, 0}};  // UNIT.pPath
 const UnionCase kCases2[] = {{0, 1, 1}, {1, 1, 1}, {2, 1, 1}, {3, 1, 1}, {4, 1, 1}, {5, 1, 1}};  // UNIT.uSideData
 const UnionCase kCases3[] = {{0, 0, 0}, {1, 1, 1}, {2, 2, 2}, {3, 4, 4}, {4, 3, 3}};  // D2InactiveUnitRecordStrc.eAnimMode
@@ -6273,8 +6273,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0x3c85938099b5baf6ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0xfe0c50f6bd6070c5ull};
+        0x58680d5d6e9bfa87ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0x9170c8aeadfb5962ull};
     return s;
 }
 

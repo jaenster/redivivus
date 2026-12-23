@@ -853,15 +853,15 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     sBgGfxData.pDC6 = pDialog->pBackgroundDC6;
     sBgGfxData.nDirection = 0;
     sBgGfxData.nFrameNumber = 0;
-    DC6Block* pBgBlock = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sBgGfxData);
-    if (!pBgBlock) {
+    DC6Block* pCel = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sBgGfxData);
+    if (!pCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b3);
       exit(-1);
     }
 
     LONG nDialogX = nX;
-    pDialog->nBackgroundWidth = D2CMP::SRC::CelCmp::GetDC6Width(pBgBlock);
-    pDialog->nBackgroundHeight = D2CMP::SRC::CelCmp::GetDC6Height(pBgBlock);
+    pDialog->nBackgroundWidth = D2CMP::SRC::CelCmp::GetDC6Width(pCel);
+    pDialog->nBackgroundHeight = D2CMP::SRC::CelCmp::GetDC6Height(pCel);
     pDialog->pCoords.x = nDialogX;
     pDialog->pCoords.y = nDialogY;
     pDialog->pCoords2.x = nDialogX;

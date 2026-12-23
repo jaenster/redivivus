@@ -370,7 +370,7 @@ void __fastcall AttachToHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pHost
             GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
             GAME::Event::TriggerImmediate(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill, nSkillLevel);
             pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
-            Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) ? pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr, 0x10);
+            Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) ? pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr, 0x10);
             break;
           }
     }
@@ -580,8 +580,8 @@ static void __stdcall sTransformMonsterClass(::UNIT * pUnit, DWORD dwSkillLvlOrM
     DWORD nUpgradedClassId = D2Common::Monsters::MONSTERS::GetMonsterClassByDifficulty(nNewClassId, nDifficulty);
     Monster::TransformMonsterClass(pGame, pUnit2, nUpgradedClassId, dwSkillLvlOrMode);
     D2AiGeneralStrc* pMonsterAiGeneral;
-    if (UnitGetType(pUnit2) == UNIT_MONSTER && pUnit2->pUnitData.pUnitDataMonster) {
-      pMonsterAiGeneral = pUnit2->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (UnitGetType(pUnit2) == UNIT_MONSTER && pUnit2->uTypeData.pUnitDataMonster) {
+      pMonsterAiGeneral = pUnit2->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pMonsterAiGeneral = 0;
     }

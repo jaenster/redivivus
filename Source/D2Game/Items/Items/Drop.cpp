@@ -2035,7 +2035,7 @@ void __fastcall DropItem(::SGAMEDATA * pGame, ::UNIT * pSourceUnit, ::UNIT * pUn
     }
 
     int32_t nDespawnFrame = CalcDespawnTimer(pGame, pUnit);
-    pUnit->pUnitData.pUnitDataItem->nActionStamp = nDespawnFrame;
+    pUnit->uTypeData.pUnitDataItem->nActionStamp = nDespawnFrame;
     if (!pSourceUnit) {
       return;
     }
@@ -2077,7 +2077,7 @@ void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct) {
         pUnit = pUnitNext;
         pUnitNext = pUnit->ptRoomNext;
         if (UnitGetType(pUnit) == UNIT_ITEM) {
-          nExpireFrame = pUnit->pUnitData.pUnitDataItem->nActionStamp;
+          nExpireFrame = pUnit->uTypeData.pUnitDataItem->nActionStamp;
           if (nExpireFrame && nExpireFrame <= nGameFrame) {
             FreeGroundItem(pGame, pUnit);
           }

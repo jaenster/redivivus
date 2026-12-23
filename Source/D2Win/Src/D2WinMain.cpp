@@ -256,7 +256,7 @@ static unsigned int gdwLastScreenshotTick = {}; D2_STATIC_GUARD(gdwLastScreensho
 namespace D2Win::Src::D2WinMain {
 
 BOOL __stdcall ClearCurrentRenderedFuncs() {
-    RENDERER_CurrentRenderedFunctions = 0;
+    gpfnGraphics = 0;
     return 1;
 }
 

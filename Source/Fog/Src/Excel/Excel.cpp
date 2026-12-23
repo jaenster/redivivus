@@ -428,14 +428,14 @@ static void __fastcall CheckBytePtr(D2TxtLinkNodeStrc * * ppNode, D2TxtLinkNodeS
 
 // @sourcefile .\Src\Excel\Excel.cpp
 // 1.14d mac: 002f2398
-int __stdcall ParseStringField(D2TxtLinkStrc * pTxtLink, char * szText) {
+int __stdcall ParseStringField(D2TxtLinkStrc * pIndex, char * szText) {
     int nRecordIndex;
-    if (!pTxtLink) {
+    if (!pIndex) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x4b2);
       exit(-1);
     } else {
       uint8_t* pKey;
-      if (pTxtLink->pTxtLinkSub0x08) {
+      if (pIndex->pTxtLinkSub0x08) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x4b6);
         exit(-1);
       }
@@ -444,10 +444,10 @@ int __stdcall ParseStringField(D2TxtLinkStrc * pTxtLink, char * szText) {
       memset(pKey, 0, sizeof(D2TxtLinkNodeStrc));
       Storm::Source::SSTR::SStrCopy(((D2TxtLinkNodeStrc*)pKey)->szText, szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
       String::FogString::SMemStringToUppercase(((D2TxtLinkNodeStrc*)pKey)->szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
-      ((D2TxtLinkNodeStrc*)pKey)->nLinkIndex = pTxtLink->nRecords;
-      CheckBytePtr(&pTxtLink->pTxtLinkNode, (D2TxtLinkNodeStrc*)pKey);
-      nRecordIndex = pTxtLink->nRecords;
-      pTxtLink->nRecords = nRecordIndex + 1;
+      ((D2TxtLinkNodeStrc*)pKey)->nLinkIndex = pIndex->nRecords;
+      CheckBytePtr(&pIndex->pTxtLinkNode, (D2TxtLinkNodeStrc*)pKey);
+      nRecordIndex = pIndex->nRecords;
+      pIndex->nRecords = nRecordIndex + 1;
       return nRecordIndex;
     }
 }

@@ -59,7 +59,7 @@ inline UNIT * MonsterBeside(TestPlayer & tPlayer, uint32_t nClass, int nDx, int 
 }
 
 inline bool HasUmod(UNIT * pMonster, uint8_t nUmod) {
-    const uint8_t * p = pMonster->pUnitData.pUnitDataMonster->MonUModList;
+    const uint8_t * p = pMonster->uTypeData.pUnitDataMonster->MonUModList;
     for (int i = 0; p && i < 9 && p[i]; i++) {
         if (p[i] == nUmod) {
             return true;

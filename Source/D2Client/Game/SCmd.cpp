@@ -1174,14 +1174,14 @@ int32_t __stdcall GetTxtMonStatsSize() {
 }
 
 void __fastcall ClearPlayerTradeFields(::UNIT * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
-    pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
-    pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
-    pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
+    pUnit->uTypeData.ptPlrInfo->bHasPendingInteract = 0;
+    pUnit->uTypeData.ptPlrInfo->eQueuedSkillId = 0;
+    pUnit->uTypeData.ptPlrInfo->eTargetUnitType = 0;
+    pUnit->uTypeData.ptPlrInfo->nTargetUnitGUID = 0;
 }
 
 int GetSkillsCount() {
@@ -1455,14 +1455,14 @@ void __fastcall SCmdStartAct(char * pBytes) {
       eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
       /* timing */ Engine::Gfx::UpdateGfxThrottled((uint32_t)eActNo);
       pUnit = UNIT::Player::GetPlayerUnitUI();
-      if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
+      if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo)) {
         return;
       }
 
-      pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
-      pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
-      pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
-      pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
+      pUnit->uTypeData.ptPlrInfo->bHasPendingInteract = 0;
+      pUnit->uTypeData.ptPlrInfo->eQueuedSkillId = 0;
+      pUnit->uTypeData.ptPlrInfo->eTargetUnitType = 0;
+      pUnit->uTypeData.ptPlrInfo->nTargetUnitGUID = 0;
       return;
     }
 

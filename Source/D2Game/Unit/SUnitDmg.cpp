@@ -410,11 +410,11 @@ void __fastcall StatExpireCallbackResumeAI(::UNIT * pUnit, eD2States eState, D2S
       }
 
       ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
-      if (!(pGame && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+      if (!(pGame && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
         return;
       }
 
-      D2MonStatsTxt* pMonStatsTxt = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
+      D2MonStatsTxt* pMonStatsTxt = pUnit->uTypeData.pUnitDataMonster->pMonStatsTxt;
       if (!pMonStatsTxt) {
         return;
       }
@@ -1326,7 +1326,7 @@ using ::D2Common::Units::GetTypeInline;
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-        return pUnit->pUnitData.pUnitDataMonster;
+        return pUnit->uTypeData.pUnitDataMonster;
     }
     return nullptr;
 }

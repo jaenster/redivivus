@@ -448,9 +448,9 @@ TEST_CASE("d2common: sequence mode, direction and moving checks") {
 TEST_CASE("d2common: AllocPlayerData gives three acts of quests and waypoints, FreePlayerData frees them") {
     ENGINE_TEST_REQUIRE_DATA();
     D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kSorceress, 1);
-    pl->u.pUnitData.pUnitDataPlayer = nullptr;
+    pl->u.uTypeData.ptPlrInfo = nullptr;
     Units::AllocPlayerData(&pl->u);
-    D2UnitDataPlayerStrc * pData = pl->u.pUnitData.pUnitDataPlayer;
+    D2UnitDataPlayerStrc * pData = pl->u.uTypeData.ptPlrInfo;
     REQUIRE(pData != nullptr);
     CHECK(pData->szCharName[0] == '\0');
     for (int i = 0; i < 3; ++i) {
@@ -462,7 +462,7 @@ TEST_CASE("d2common: AllocPlayerData gives three acts of quests and waypoints, F
     CHECK(pData->nPortalFlags != 0);   // the Rogue Encampment's portal flag
     CHECK(pData->nWeaponGUID == 0);
     Units::FreePlayerData(nullptr, &pl->u);
-    CHECK(pl->u.pUnitData.pUnitDataPlayer == nullptr);
+    CHECK(pl->u.uTypeData.ptPlrInfo == nullptr);
     free(pl);
 }
 

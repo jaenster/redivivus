@@ -96,7 +96,7 @@ void __fastcall SetActive(::D2WinTextBox * pTextBox, BOOL bActive);
 void __stdcall Unknown1();
 // Returns GetMaxValue of the text box's scrollbar; halts (lines 1400/1401) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pTextBox);
+int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pChild);
 // Returns GetStyle of the text box's scrollbar; halts (D2WinTextBox.cpp lines 1470/1471, hChild) on NULL or a non-D2WIN_TEXTBOX control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetScrollbarStyle(::D2WinTextBox * pTextBox);

@@ -801,8 +801,8 @@ static void __stdcall sReplaceJerhyn(D2QuestDataStrc * pQuestData, ROOM * pRoom,
       D2MonsterAiStrc* pMonsterAi;
       pSevenTombsData = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pQuestSpecificData->nJerhynMonsterGUID);
       if (pSevenTombsData) {
-        if (UnitGetType(pSevenTombsData) == UNIT_MONSTER && pSevenTombsData->pUnitData.pUnitDataMonster) {
-          pMonsterAi = pSevenTombsData->pUnitData.pUnitDataMonster->pMonsterAi;
+        if (UnitGetType(pSevenTombsData) == UNIT_MONSTER && pSevenTombsData->uTypeData.pUnitDataMonster) {
+          pMonsterAi = pSevenTombsData->uTypeData.pUnitDataMonster->pMonsterAi;
         } else {
           pMonsterAi = 0;
         }
@@ -886,8 +886,8 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
         pA2Q4->bJerhynAiActive = '\0';
       } else {
         D2MonsterAiStrc* pMonsterAi;
-        if (UnitGetType(pJerhyn) == UNIT_MONSTER && pJerhyn->pUnitData.pUnitDataMonster) {
-          pMonsterAi = pJerhyn->pUnitData.pUnitDataMonster->pMonsterAi;
+        if (UnitGetType(pJerhyn) == UNIT_MONSTER && pJerhyn->uTypeData.pUnitDataMonster) {
+          pMonsterAi = pJerhyn->uTypeData.pUnitDataMonster->pMonsterAi;
         } else {
           pMonsterAi = 0;
         }

@@ -264,8 +264,8 @@ D2RoomCoordListStrc * __fastcall GetSpawnCoordList(::UNIT * pUnit) {
       return nullptr;
     }
 
-    if (pUnit->pUnitData.pUnitDataMonster) {
-      return (D2RoomCoordListStrc*)pUnit->pUnitData.pUnitDataMonster->pVision;
+    if (pUnit->uTypeData.pUnitDataMonster) {
+      return (D2RoomCoordListStrc*)pUnit->uTypeData.pUnitDataMonster->pVision;
     }
 
     return nullptr;
@@ -394,25 +394,25 @@ int32_t __fastcall GetCollisionDistanceFromXY(::UNIT * pUnit, int32_t nTargetX, 
 uint32_t __fastcall GetDistanceToCoords(::UNIT * pUnit, int32_t nX, int32_t nY) {
     int nAbsDiffY;
     int nDiffX;
-    D2DynamicPathStrc* pDynamicPath;
+    D2DynamicPathStrc* pPath;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10b);
       exit(-1);
     } else {
       int32_t nDiffY;
-      pDynamicPath = pUnit->pPath.pDynamicPath;
-      if (!pDynamicPath) {
+      pPath = pUnit->pPath.pDynamicPath;
+      if (!pPath) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10e);
         exit(-1);
       }
 
-      nDiffX = D2Common::PATH::DynamicPath::GetXPos(pDynamicPath);
+      nDiffX = D2Common::PATH::DynamicPath::GetXPos(pPath);
       nDiffX -= nX;
       if (nDiffX < 0) {
         nDiffX = -nDiffX;
       }
 
-      nAbsDiffY = D2Common::PATH::DynamicPath::GetYPos(pDynamicPath);
+      nAbsDiffY = D2Common::PATH::DynamicPath::GetYPos(pPath);
       nAbsDiffY -= nY;
       if (nAbsDiffY < 0) {
         nAbsDiffY = -nAbsDiffY;
@@ -1159,7 +1159,7 @@ void __fastcall SetUnsetAiFlags0x20(::UNIT * pUnit, BOOL bSet) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       pAiGeneral = nullptr;
     } else {
-      D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
       pAiGeneral = pMonsterData ? pMonsterData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
     }
     if (bSet) {
@@ -1226,8 +1226,8 @@ void __fastcall SetOwnerGUIDAndType(::UNIT * pUnit, ::UNIT * pOwner) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
-    if (pUnit->pUnitData.pUnitDataMonster) {
-      pAiData = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (pUnit->uTypeData.pUnitDataMonster) {
+      pAiData = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pAiData = 0;
     }
@@ -1538,8 +1538,8 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
         D2UnitNodeStrc* pNode = *ppNodeList;
         pBestTarget = nullptr;
         nBestDist = 35;
-        if (sIsUnitType(pUnit, UNIT_MONSTER) && pUnit->pUnitData.pUnitDataMonster) {
-          D2MonStatsTxt* pMonStatsTxt = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
+        if (sIsUnitType(pUnit, UNIT_MONSTER) && pUnit->uTypeData.pUnitDataMonster) {
+          D2MonStatsTxt* pMonStatsTxt = pUnit->uTypeData.pUnitDataMonster->pMonStatsTxt;
           if (pMonStatsTxt) {
             const uint8_t nAiDist = pMonStatsTxt->aidist[pGame->nDifficulty];
             if (nAiDist) {
@@ -1759,8 +1759,8 @@ void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
     sStateArg.eAuraState = STATE_terror;
     SKILLS::SkillsServer::SetStateWithExpiryTime(&sStateArg);
     D2Common::Units::SetTargetUnitForDynamicUnit(pTargetMonster, pUnit);
-    if (UnitGetType(pTargetMonster) == UNIT_MONSTER && pTargetMonster->pUnitData.pUnitDataMonster) {
-      pMonsterAiGeneral = pTargetMonster->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (UnitGetType(pTargetMonster) == UNIT_MONSTER && pTargetMonster->uTypeData.pUnitDataMonster) {
+      pMonsterAiGeneral = pTargetMonster->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pMonsterAiGeneral = 0;
     }

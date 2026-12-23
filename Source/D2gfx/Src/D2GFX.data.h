@@ -24,7 +24,7 @@ struct D2RendererFunctionsStrc;
 extern D2GfxSettingsStrc D2GFXRenderedData;
 extern BOOL bD2GFX_Windowed;
 extern uint32_t gnD2GFXResolutionMode;
-extern D2RendererFunctionsStrc * RENDERER_CurrentRenderedFunctions;
+extern D2RendererFunctionsStrc * gpfnGraphics;
 extern uint8_t gaDirectDrawDitherPaletteRemap[1024];
 extern D2RenderStatisticsStrc gnTextureMemoryUsageBytes;
 extern D2RendererCoreStrc * RENDERER_SelectedRendererCore;

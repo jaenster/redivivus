@@ -49,11 +49,11 @@ TEST_CASE("monai: a lightning-enchanted burst fires eight bolts at most once in 
     // and the burst flag 0x100 of the monster type set.
     D2Game::Monsters::CastLightningUniqueBolts(pGame, pMon, 0, 1);
     CHECK(MissilesOf(pMon, MISSILE_Lightunique) == 8);
-    CHECK((pMon->pUnitData.pUnitDataMonster->eMonsterType & 0x100) != 0);
+    CHECK((pMon->uTypeData.pUnitDataMonster->eMonsterType & 0x100) != 0);
     // Again in the same frame: no bolts, the flag cleared.
     D2Game::Monsters::CastLightningUniqueBolts(pGame, pMon, 0, 1);
     CHECK(MissilesOf(pMon, MISSILE_Lightunique) == 8);
-    CHECK((pMon->pUnitData.pUnitDataMonster->eMonsterType & 0x100) == 0);
+    CHECK((pMon->uTypeData.pUnitDataMonster->eMonsterType & 0x100) == 0);
 }
 
 TEST_CASE("monai: the bug lightning death burst fires two bolts in each of four directions") {

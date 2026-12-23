@@ -69,8 +69,8 @@ UNIT * NewItem(uint32_t nCode, uint32_t nGuid, int nVersion = kExpansion, int nL
     UNIT * pItem = D2cNewItemByCode(nCode, nGuid, eQuality);
     CItems::SetItemDataItemVersion(pItem, (int16_t)nVersion);
     CItems::SetItemDataItemLevel(pItem, nLevel);
-    pItem->pUnitData.pUnitDataItem->sSeed.nSeedLow = nSeedLo;
-    pItem->pUnitData.pUnitDataItem->sSeed.nSeedHigh = 0;
+    pItem->uTypeData.pUnitDataItem->sSeed.nSeedLow = nSeedLo;
+    pItem->uTypeData.pUnitDataItem->sSeed.nSeedHigh = 0;
     SE::AllocStatListEx(pItem, 0, nullptr, nullptr);
     return pItem;
 }

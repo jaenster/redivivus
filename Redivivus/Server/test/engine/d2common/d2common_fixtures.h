@@ -55,10 +55,10 @@ inline D2cTestUnit * D2cMakeUnit(UNIT_TYPE eType, int nClass = 0, uint32_t nGUID
         t->u.pPath.pStaticPath = &t->stat;
     }
     if (eType == UNIT_PLAYER) {
-        t->u.pUnitData.pUnitDataPlayer = &t->player;
+        t->u.uTypeData.ptPlrInfo = &t->player;
     }
     if (eType == UNIT_OBJECT) {
-        t->u.pUnitData.pUnitDataObject = &t->obj;
+        t->u.uTypeData.pUnitDataObject = &t->obj;
         t->obj.pTxtObjectsLine = &t->objTxt;
     }
     return t;
@@ -132,7 +132,7 @@ inline D2cTestItem * D2cMakeItem(int32_t nClass, uint32_t nGUID) {
     t->u.eType = UNIT_ITEM;
     t->u.nClassId = nClass;
     t->u.dwId = nGUID;
-    t->u.pUnitData.pUnitDataItem = &t->data;
+    t->u.uTypeData.pUnitDataItem = &t->data;
     t->u.pPath.pStaticPath = &t->path;
     t->data.nPlayerGUID = kD2cItemOwnerGUID;
     return t;
@@ -176,7 +176,7 @@ inline void D2cFreeItem(UNIT * pItem) {
 
 // Worn at a body location in equipment mode (itemmodes.txt 1), as the game records it.
 inline void D2cWear(UNIT * pPlayer, UNIT * pItem, int nLoc) {
-    pItem->pUnitData.pUnitDataItem->eBodyLoc = (EINVBODYLOC)nLoc;
+    pItem->uTypeData.pUnitDataItem->eBodyLoc = (EINVBODYLOC)nLoc;
     pItem->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)1;
     REQUIRE(D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pPlayer->pInventory, pItem, nLoc) == 1);
 }

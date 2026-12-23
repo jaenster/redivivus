@@ -298,7 +298,7 @@ TEST_CASE("npc2: Akara heals the hireling with the player") {
     // spawn lands Akara next to the hireling).
     UNIT * pAkara = tAkara.Get();
     D2Game::Monster::MonsterAI::NPCBeginInteractionFromUnit(tPlayer.pGame, tPlayer.pUnit, pAkara,
-                                                            pAkara->pUnitData.pUnitDataMonster->pMonsterAi, 0);
+                                                            pAkara->uTypeData.pUnitDataMonster->pMonsterAi, 0);
     REQUIRE(D2Game::UNIT::SUnit::GetInteractedNpc(tPlayer.pGame, tPlayer.pUnit) == pAkara);
 
     UNIT * pMerc = tHire.pMerc;

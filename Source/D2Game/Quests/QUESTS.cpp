@@ -615,23 +615,23 @@ void __fastcall ProcessQuestTimers(::SGAMEDATA * pGame) {
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00213f25
 void __fastcall AddQuestTimer(D2QuestDataStrc * pQuestData, QUESTUPDATE fpQuestUpdate, int32_t nTimeout) {
-    D2QuestControlStrc* pQuestControl = pQuestData->pGame->pQuestControl;
-    if (!pQuestControl) {
+    D2QuestControlStrc* pQuestHead = pQuestData->pGame->pQuestControl;
+    if (!pQuestHead) {
       return;
     }
-    if (pQuestControl->bExecuting) {
+    if (pQuestHead->bExecuting) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x417);
       exit(-1);
     }
 
-    D2QuestTimerStrc* pExistingTimer = pQuestControl->pTimer;
+    D2QuestTimerStrc* pExistingTimer = pQuestHead->pTimer;
     D2QuestTimerStrc* pNewTimer = D2_NEW_POOL_AT(pQuestData->pGame->pMemoryPool, D2QuestTimerStrc, ".\\QUESTS\\QUESTS.CPP", 0x41a);
     pNewTimer->pNext = pExistingTimer;
     pNewTimer->pfUpdate = fpQuestUpdate;
     pNewTimer->pQuest = pQuestData;
-    pNewTimer->dwTicks = pQuestControl->nTickcount + nTimeout;
+    pNewTimer->dwTicks = pQuestHead->nTickcount + nTimeout;
     pNewTimer->dwTimeout = nTimeout;
-    pQuestControl->pTimer = pNewTimer;
+    pQuestHead->pTimer = pNewTimer;
 }
 
 // Determines the display byte to write into the quest-log packet for a single quest. Reads QUESTSTATE_JustCompleted and QUESTSTATE_CannotCompleteQuestInGame from the bit buffer, applies special-case logic for TheSearchForCain (Cain rescued check) and TheTaintedSun, and writes the resulting state byte into pQuestData2->nQuestNoInternal for the caller to pack into the log packet.
@@ -916,14 +916,14 @@ uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
       return 0;
     }
 
-    D2QuestControlStrc* pQuestControl = pGame->pQuestControl;
-    if (!pQuestControl->bPickedSet) {
+    D2QuestControlStrc* pQuestHead = pGame->pQuestControl;
+    if (!pQuestHead->bPickedSet) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f4);
       exit(-1);
     }
 
     const uint8_t nAct = GAME::Clients::GetAct(UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x7f6));
-    for (D2QuestDataStrc* pQuestData = pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
+    for (D2QuestDataStrc* pQuestData = pQuestHead->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
       if (nAct == pQuestData->nAct) {
         if (pQuestData->pActiveFilter) {
           if (IsBadCodePtr((FARPROC)pQuestData->pActiveFilter)) {

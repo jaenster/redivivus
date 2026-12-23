@@ -1043,13 +1043,13 @@ int32_t __stdcall GetParam1(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187e58
-int32_t __stdcall GetParam2(D2SkillStrc * pSkill) {
-    if (!pSkill) {
+int32_t __stdcall GetParam2(D2SkillStrc * pInfo) {
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5b);
       exit(-1);
     }
 
-    return pSkill->nPar2;
+    return pInfo->nPar2;
 }
 
 // 1.14d mac: 00187e96

@@ -112,8 +112,8 @@ DWORD __stdcall LogWriterThreadProc(void * lpThreadParam);
 void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int32_t bAppendNewline, char * szFormat, va_list vaArgs);
 void __stdcall StartLogWriterThread();
 void LogWithCategory(char * szText1, char * format, ...);
-void LogSimple(char * szText, ...);
-void LogWithCategoryVarArgs(char * szText1, char * szText2, ...);
+void LogSimple(char * format, ...);
+void LogWithCategoryVarArgs(char * szText1, char * format, ...);
 // Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, ExitAtExit at 0x00407f43, pushes nothing.
 void DeleteHighResTimerLock();
 // Atomic 64-bit store of *pllValue into *pllTarget: LOCK CMPXCHG8B retried until it succeeds, so the old value is never kept (ECX=target, EDX=value).

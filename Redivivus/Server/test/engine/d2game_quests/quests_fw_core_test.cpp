@@ -290,7 +290,7 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
     // A monster killer resolves to its owner when the owner type is 0 (a player).
     UNIT * pMinion = MonsterNear(tPlayer, 0, -3, -3);
     REQUIRE(pMinion != nullptr);
-    D2AiGeneralStrc * pAi = pMinion->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc * pAi = pMinion->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     REQUIRE(pAi != nullptr);
     if (pAi->pGame) {
         const int nOwnerWas = pAi->nOwnerGUIDEx;

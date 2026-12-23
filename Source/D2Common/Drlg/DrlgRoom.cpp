@@ -829,18 +829,18 @@ eD2LevelId __fastcall GetWarpDestinationLevel(DRLG_ROOM * pRoomEx, eD2LevelId eL
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25c);
       exit(-1);
     } else {
-      DRLG_ROOM* pDestRoomEx;
-      pDestRoomEx = DUNGEON::Dungeon::GetRoomExFromRoom(pDungeonRoomOther);
-      if (!pDestRoomEx) {
+      DRLG_ROOM* pRoomOther;
+      pRoomOther = DUNGEON::Dungeon::GetRoomExFromRoom(pDungeonRoomOther);
+      if (!pRoomOther) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25e);
         exit(-1);
       } else {
-        if (!pDestRoomEx->ptDrlgLevel) {
+        if (!pRoomOther->ptDrlgLevel) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25f);
           exit(-1);
         }
 
-        return pDestRoomEx->ptDrlgLevel->eLevelId;
+        return pRoomOther->ptDrlgLevel->eLevelId;
       }
     }
 }

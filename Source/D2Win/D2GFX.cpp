@@ -86,7 +86,7 @@ BOOL __stdcall ShutdownSpriteCacheAndWindow() {
 // entry point the cutscene players use (PlaysBlizzardNorthCutScene, sUIMenuPlayCutScene,
 // UIMenuPlayIntroAndReturnToMainScreen, ExitGamePlayCutScene) and it mirrors
 // SetResolutionModeWithEndCutScene @004f9060, which takes the mode as a parameter.
-// 004f5d60 is the driver dispatch through RENDERER_CurrentRenderedFunctions->nfpBeginCutScene
+// 004f5d60 is the driver dispatch through gpfnGraphics->nfpBeginCutScene
 // (BeginCutScene).
 DWORD __stdcall BeginCutSceneAtResolutionMode0() {
     gnResolutionMode = 0;

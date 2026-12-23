@@ -2504,7 +2504,7 @@
           "ECX:4"
         ],
         [
-          "pBaalWaveParam",
+          "pEffect",
           "EDX:4"
         ]
       ]

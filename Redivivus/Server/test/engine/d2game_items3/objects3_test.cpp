@@ -26,8 +26,8 @@ UNIT * SpawnShrine(UNIT * pPlayer, int nCode) {
         return nullptr;
     }
     D2Common::Units::SetShrineTxtRecordInObjectData(pShrine, D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(nCode));
-    pShrine->pUnitData.pUnitDataObject->nShrineId = (uint8_t)nCode;
-    pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID = 0;
+    pShrine->uTypeData.pUnitDataObject->nShrineId = (uint8_t)nCode;
+    pShrine->uTypeData.pUnitDataObject->nActivatingPlayerGUID = 0;
     D2Common::Units::ChangeAnimMode(pShrine, 0);
     return pShrine;
 }
@@ -147,7 +147,7 @@ TEST_CASE("d2game items3: the super chest drops gold, potions or a magic item ev
             continue;
         }
         D2Common::Units::ChangeAnimMode(pChest, 0);
-        pChest->pUnitData.pUnitDataObject->nShrineId = 0;
+        pChest->uTypeData.pUnitDataObject->nShrineId = 0;
         pChest->eUnitFlags |= UNITFLAG_TARGETABLE;
         const size_t nBefore = AddedOfType(tScope, UNIT_ITEM).size();
         CHECK(Operate(pUnit, pChest));

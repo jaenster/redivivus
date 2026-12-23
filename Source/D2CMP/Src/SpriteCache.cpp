@@ -1038,16 +1038,16 @@ void __stdcall CancelPendingLoads() {
 
 static D2SpriteCacheEntryStrc * __stdcall sQuery(int32_t nSize, int32_t bPriority, D2GfxMemoryStrc * pGfxMemory) {
     D2SpriteCacheEntryStrc* nNextNode;
-    D2SpriteCacheEntryStrc* nEntry = 0;
+    D2SpriteCacheEntryStrc* pBlock = 0;
     EnterCriticalSection(&pGfxMemory->lpCriticalSection);
     if (pGfxMemory->nCounter != 0x1400 && pGfxMemory->nUsedMemory + nSize <= pGfxMemory->pMaxMemory) {
-      nEntry = pGfxMemory->pFreeHead;
-      if (!nEntry) {
-        nEntry = 0;
-      } else if (nEntry->dwFlags & 2) {
-        nEntry = 0;
+      pBlock = pGfxMemory->pFreeHead;
+      if (!pBlock) {
+        pBlock = 0;
+      } else if (pBlock->dwFlags & 2) {
+        pBlock = 0;
       } else {
-        nNextNode = nEntry->pNext;
+        nNextNode = pBlock->pNext;
         pGfxMemory->pFreeHead = nNextNode;
         if (nNextNode) {
           nNextNode->pPrev = 0;
@@ -1055,12 +1055,12 @@ static D2SpriteCacheEntryStrc * __stdcall sQuery(int32_t nSize, int32_t bPriorit
           pGfxMemory->pFreeTail = 0;
         }
 
-        nEntry->pNext = 0;
-        nEntry->pPrev = 0;
+        pBlock->pNext = 0;
+        pBlock->pPrev = 0;
       }
 
-      sEvictOldest(bPriority, pGfxMemory, nEntry);
-      if (!nEntry) {
+      sEvictOldest(bPriority, pGfxMemory, pBlock);
+      if (!pBlock) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x993);
         exit(-1);
       }
@@ -1070,7 +1070,7 @@ static D2SpriteCacheEntryStrc * __stdcall sQuery(int32_t nSize, int32_t bPriorit
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pGfxMemory->lpCriticalSection);
-    return nEntry;
+    return pBlock;
 }
 
 // @sourcefile .\SRC\SpriteCache.cpp
@@ -1909,7 +1909,7 @@ int __stdcall GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int3
 // Server sprite precache sync. GuardStack tail confirms BOOL return: GuardStack(1) on two early-out success paths, GuardStack(nLoadResult) on the cache-and-load path, GuardStack(0) on failure.
 BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pCelContext) {
     DC6Block* nDC6BlockResult;
-    D2GfxHashEntryStrc* nHashEntry;
+    D2GfxHashEntryStrc* pHashTableElement;
     uint32_t nPaletteShift;
     uint32_t nDirection;
     uint32_t nDirections;
@@ -1933,9 +1933,9 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pCelContext) {
 
     nFrames = 0;
     nDirections = 0;
-    nHashEntry = GfxHash::FindEntryByGfxData(&gaGfxHashTable, pCelContext, &nFrames, &nDirections, pCodecHeader);
-    if (nHashEntry) {
-      if (nHashEntry->pCacheBlock->tDecode.nFlags & 1) {
+    pHashTableElement = GfxHash::FindEntryByGfxData(&gaGfxHashTable, pCelContext, &nFrames, &nDirections, pCodecHeader);
+    if (pHashTableElement) {
+      if (pHashTableElement->pCacheBlock->tDecode.nFlags & 1) {
         pCelContext->dwRenderFlags |= 4;
       }
 
@@ -1955,8 +1955,8 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pCelContext) {
       }
 
       pCelContext->nDirection = nDirection;
-      nHashEntry = GfxHash::FindEntryByGfxData(&gaGfxHashTable, pCelContext, &nFrames, &nDirections, pCodecHeader);
-      if (!nHashEntry) {
+      pHashTableElement = GfxHash::FindEntryByGfxData(&gaGfxHashTable, pCelContext, &nFrames, &nDirections, pCodecHeader);
+      if (!pHashTableElement) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ab);
         exit(-1);
       }

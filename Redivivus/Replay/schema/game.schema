@@ -141,7 +141,7 @@ txt D2LvlWarpTxt lvlwarp | D2Common::DATATBLS::LvlTbls::sgptWarpDefs | D2Common:
 
 # == UNIT ==
 UNIT.pMemory infra # game pool manager
-when UNIT.pUnitData on eType 0->pUnitDataPlayer 1->pUnitDataMonster 2->pUnitDataObject 3->pUnitDataMissile 4->pUnitDataItem else=skip # warps (5) have no unit data; FreeServerUnit switch SUnit.cpp:2295
+when UNIT.uTypeData on eType 0->ptPlrInfo 1->pUnitDataMonster 2->pUnitDataObject 3->pUnitDataMissile 4->pUnitDataItem else=skip # warps (5) have no unit data; FreeServerUnit switch SUnit.cpp:2295
 UNIT.pDrlgAct backref # pGame->pAct[nAct] SUnit.cpp:1620/2100
 when UNIT.pPath on eType 0,1,3->pDynamicPath 2,4,5->pStaticPath else=skip # Units.cpp GetPrecisionX: dynamic unless OBJECT/ITEM/WARP; FreeServerUnit SUnit.cpp:2301-2332
 UNIT.pAnimSeq txt # Merc::GetSequenceTxt -> MonSeqMonsterTbls.pMonSeqTxt (row of pTxtMonSeq) Units.cpp:1239
@@ -164,7 +164,7 @@ UNIT.pMsgFirst own # queued D2SUnitMsgStrc list: alloc SUnitMsg.cpp:640 / free S
 UNIT.pMsgLast link # tail of the pMsgFirst list
 
 # == D2UnitDataUnion ==
-D2UnitDataUnion.pUnitDataPlayer own # alloc Units::AllocPlayerData Units.cpp:1940 / free Units::FreePlayerData Units.cpp:1985
+D2UnitDataUnion.ptPlrInfo own # alloc Units::AllocPlayerData Units.cpp:1940 / free Units::FreePlayerData Units.cpp:1985
 D2UnitDataUnion.pUnitDataMonster own # alloc Units::AllocUnit Units.cpp:416 / free Units::Free Units.cpp:438
 D2UnitDataUnion.pUnitDataObject own # alloc SUnit.cpp:2146 / free SUnit.cpp:2319
 D2UnitDataUnion.pUnitDataMissile own # alloc Missile.cpp:61 / free Missiles::ClearMissileUnitData SUnit.cpp:2326

@@ -264,13 +264,13 @@ TEST_CASE("loop4 units: RelocateUnitToRoom moves a player and a ground item to t
     REQUIRE(pItemRoom != nullptr);
     D2Common::Units::RemoveCollisionVector(pItem);
     D2Common::Unit::DrlgRoomClearUnitRoomLink(pItem);
-    pItem->pUnitData.pUnitDataItem->nActionStamp = 0;
+    pItem->uTypeData.pUnitDataItem->nActionStamp = 0;
     const int nIx = pItem->pPath.pStaticPath->nPosX;
     const int nIy = pItem->pPath.pStaticPath->nPosY;
     SUnit::RelocateUnitToRoom(tPlayer.pGame, pItem, pItemRoom, nIx + 1, nIy);
     CHECK(D2Common::Units::UnitGetRoom(pItem) == pItemRoom);
     CHECK(pItem->pPath.pStaticPath->nPosX == nIx + 1);
-    CHECK(pItem->pUnitData.pUnitDataItem->nActionStamp ==
+    CHECK(pItem->uTypeData.pUnitDataItem->nActionStamp ==
           D2Game::ITEMS::Items::Drop::CalcDespawnTimer(tPlayer.pGame, pItem));
     d2game_items::FreeGround(pItem);
 }

@@ -83,7 +83,7 @@ TEST_CASE("d2game objects: every quest-free operate handler sets the mode object
         nOperated++;
         const uint32_t nGuid = pObject->dwId;
         pObject->eUnitFlags |= UNITFLAG_TARGETABLE;
-        const bool bLocked = (pObject->pUnitData.pUnitDataObject->nShrineId & 0x80) != 0;
+        const bool bLocked = (pObject->uTypeData.pUnitDataObject->nShrineId & 0x80) != 0;
         Operate(tPlayer.pUnit, pObject);
         const uint32_t eMode = ModeOf(pObject);
         if (pExpect->nOperateFn == 4) {
@@ -140,7 +140,7 @@ TEST_CASE("d2game objects: a locked chest stays shut for a player without a key 
         UNIT * pChest = SpawnObject(tPlayer.pUnit, nClass);
         REQUIRE(pChest != nullptr);
         D2Common::Units::ChangeAnimMode(pChest, 0);
-        pChest->pUnitData.pUnitDataObject->nShrineId |= 0x80;
+        pChest->uTypeData.pUnitDataObject->nShrineId |= 0x80;
         Operate(tPlayer.pUnit, pChest);
         if (nClassOfPlayer == 6) {
             CHECK(ModeOf(pChest) == (pTxt->Mode[1] ? 1u : 2u));

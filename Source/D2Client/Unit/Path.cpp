@@ -169,26 +169,26 @@ void __fastcall ConfirmTarget(::UNIT * pUnit) {
       exit(-1);
     } else {
       {
-        D2DynamicPathStrc* pDynamicPath;
-        pDynamicPath = pUnit->pPath.pDynamicPath;
-        if (!pDynamicPath) {
+        D2DynamicPathStrc* pPath;
+        pPath = pUnit->pPath.pDynamicPath;
+        if (!pPath) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a);
           exit(-1);
         }
 
-        pDataTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath);
+        pDataTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pPath);
         if (!pDataTargetUnit) {
           return;
         }
 
-        D2Common::PATH::DynamicPath::GetTargetTypeAndGUID(pDynamicPath, &eUnitType, &nUnitGUID);
+        D2Common::PATH::DynamicPath::GetTargetTypeAndGUID(pPath, &eUnitType, &nUnitGUID);
         pDataTargetUnit = CUnit::UnitGetFromId(nUnitGUID, eUnitType);
-        pSetTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath);
+        pSetTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pPath);
         if (pDataTargetUnit == pSetTargetUnit) {
           return;
         }
 
-        D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, nullptr);
+        D2Common::PATH::DynamicPath::SetTarget(pPath, nullptr);
         return;
       }
     }

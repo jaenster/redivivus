@@ -4194,7 +4194,7 @@ struct D2UnitDataObjectStrc {
 union D2UnitDataUnion {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
-    /* 0x00 */ struct D2UnitDataPlayerStrc * pUnitDataPlayer;
+    /* 0x00 */ struct D2UnitDataPlayerStrc * ptPlrInfo;
     /* 0x00 */ struct D2UnitDataMonsterStrc * pUnitDataMonster;
     /* 0x00 */ struct D2UnitDataObjectStrc * pUnitDataObject;
     /* 0x00 */ struct D2UnitDataMissileStrc * pUnitDataMissile;
@@ -4605,7 +4605,7 @@ void __stdcall AllocDrlgDelete(struct ROOM * pRoom, UNIT_TYPE eUnitType, int32_t
 // @sourcefile .\DUNGEON\Dungeon.cpp
 void __stdcall DrlgRoomFreeDrlgDelete(struct ROOM * pRoom);
 struct D2DrlgDeleteStrc * __stdcall GetDrlgDeleteFromRoom(struct ROOM * pRoom);
-BOOL __stdcall DrlgRoomTestRoomCanUntile(struct ACT * pDrlgAct, struct ROOM * pRoom);
+BOOL __stdcall DrlgRoomTestRoomCanUntile(struct ACT * pAct, struct ROOM * pRoom);
 // Checks if all near rooms in pRoom's adjacency list have the active flag (0x1) set, and that the count matches the RoomEx near count. Used by SendPacketsToClients.
 BOOL __stdcall DrlgRoomAreAllNearRoomsActive(struct ROOM * pRoom);
 int32_t __stdcall DrlgRoomIsUnitInactiveProcessed(struct ROOM * pRoom);
@@ -4868,7 +4868,7 @@ int32_t __stdcall IsUseable(struct UNIT * pUnit);
 int32_t __stdcall IsUnique(struct UNIT * pUnit);
 int32_t __stdcall IsQuestItem(struct UNIT * pUnit);
 // Returns max stack size (base from ItemsTxt + stat bonus), capped at 511. Halts if unit is null or not an item.
-int __stdcall GetMaxStack(struct UNIT * pUnit);
+int __stdcall GetMaxStack(struct UNIT * pItem);
 int32_t __stdcall GetItemsTxtSpawnStack(struct UNIT * pUnit);
 int32_t __stdcall GetItemsTxtMinStack(struct UNIT * pUnit);
 uint8_t __stdcall GetItemsTxtQntWarning(struct UNIT * pUnit);
@@ -5034,8 +5034,8 @@ void __stdcall GetUpgradeSkillsAndCount(struct UNIT * pUnit, uint32_t * pdwAnimF
 uint32_t __stdcall GetMercType(struct UNIT * pUnit);
 // Scales a non-champion (Align != 1) monster's core combat stats (up to 3 entries from gaDifficultyScalingTable_MonsterApply) by a difficulty-specific percent/divisor pair selected by byDifficulty (1 = first difficulty tier, else second). Also raises the monster's level by byDifficulty*25. Only acts when bExpansion==0 and byDifficulty!=0.
 void __stdcall ApplyDifficultyScaling(struct UNIT * pUnit, int32_t bExpansion, uint8_t byDifficulty);
-// Computes the monster class id, spawn X/Y position and spawn-mode for a unit that spawns/generates other monsters (super-uniques and generator-type monsters such as nests, spawners, statues, Blood Raven, Maggot Queen, Izual, etc.). Outputs via pnMonId/pnPosX/pnPosY/pdwSpawnMode. Resolves the unit's MonStats BaseId, then switches on it: each generator case picks the spawned monster (via GetMonsterClassByDifficulty/upgrade data, clamped to MonStats table size) and an offset position relative to the parent's path coords, using the unit seed for randomized cases. pfnCallback supplies the class id for hut/NPC cases. Default/unknown returns monId 0, pos (0,0), mode 1. Uses nRandSeed for seeded variants.
-void __stdcall GetSpawnParameters(struct UNIT * pUnit, int * pnMonId, uint32_t * pnPosX, uint32_t * pnPosY, eD2MonsterAnimMode * pdwSpawnMode, int32_t nRandSeed, pfnMonsterSpawnClassIdCb pfnCallback);
+// Computes the monster class id, spawn X/Y position and spawn-mode for a unit that spawns/generates other monsters (super-uniques and generator-type monsters such as nests, spawners, statues, Blood Raven, Maggot Queen, Izual, etc.). Outputs via pnMonId/pnPosX/pnPosY/pdwSpawnMode. Resolves the unit's MonStats BaseId, then switches on it: each generator case picks the spawned monster (via GetMonsterClassByDifficulty/upgrade data, clamped to MonStats table size) and an offset position relative to the parent's path coords, using the unit seed for randomized cases. pfnSpawnClass supplies the class id for hut/NPC cases. Default/unknown returns monId 0, pos (0,0), mode 1. Uses nRandSeed for seeded variants.
+void __stdcall GetSpawnParameters(struct UNIT * pUnit, int * pnMonId, uint32_t * pnPosX, uint32_t * pnPosY, eD2MonsterAnimMode * pdwSpawnMode, int32_t nRandSeed, pfnMonsterSpawnClassIdCb pfnSpawnClass);
 } // namespace D2Common::Monsters::MONSTERS
 namespace D2Common::PATH::DynamicPath {
 void __stdcall FreePath(struct D2PoolManagerStrc * pMemory, void * pPath);
@@ -5195,7 +5195,7 @@ int32_t __stdcall GetSkillBonus(struct UNIT * pUnit, eD2Skills eSkill);
 void __stdcall SetSkillMode(struct D2SkillStrc * pSkill, uint32_t nMode);
 int32_t __stdcall GetMode(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam1(struct D2SkillStrc * pSkill);
-int32_t __stdcall GetParam2(struct D2SkillStrc * pSkill);
+int32_t __stdcall GetParam2(struct D2SkillStrc * pInfo);
 int32_t __stdcall GetParam3(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam4(struct D2SkillStrc * pSkill);
 void __stdcall SetParam1(struct D2SkillStrc * pSkill, int32_t nPar1);
@@ -5550,7 +5550,7 @@ void __stdcall AdvanceAnimFrame(struct UNIT * pUnit);
 void __stdcall UpdateAnimSpeed(struct UNIT * pUnit, char * szFile, int32_t nLine);
 // Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
 // @sourcefile .\UNITS\Units.cpp
-BOOL __stdcall InitAnimMode(struct UNIT * pUnitArg);
+BOOL __stdcall InitAnimMode(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall ChangeAnimMode(struct UNIT * pUnit, int32_t nMode);
 } // namespace D2Common::Units

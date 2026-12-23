@@ -49,7 +49,7 @@ TEST_CASE("ai3 umod: a promoted monster is a champion exactly when its first rol
         if (!pMon) {
             continue;
         }
-        D2UnitDataMonsterStrc * pData = pMon->pUnitData.pUnitDataMonster;
+        D2UnitDataMonsterStrc * pData = pMon->uTypeData.pUnitDataMonster;
         REQUIRE(pData != nullptr);
         if (CountMods(pData) != 0 || (pData->eMonsterType & (MONTYPE_CHAMPION | MONTYPE_UNIQUE))) {
             f.Free(pMon);

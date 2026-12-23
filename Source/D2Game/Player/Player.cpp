@@ -213,26 +213,26 @@ void __fastcall MoveToLocationWithTimeout(::SGAMEDATA * pGame, ::UNIT * pUnit, i
 
 // @sourcefile .\PLAYER\Player.cpp
 // 1.14d mac: 001f763d
-static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t bAutoPlace, ::UNIT * pUnit, ::UNIT * pItem) {
+static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t bAutoPlace, ::UNIT * pPlayer, ::UNIT * pItem) {
     int32_t nItemGUID;
     if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
       exit(-1);
     } else {
       int bItemPlaced;
-      if (!pUnit) {
+      if (!pPlayer) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5);
         exit(-1);
       }
 
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_INVENTORY);
       nItemGUID = UnitGetId(pItem);
-      bItemPlaced = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), bAutoPlace, 1, 0);
+      bItemPlaced = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pPlayer, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), bAutoPlace, 1, 0);
       return (uint32_t)(bItemPlaced != 0);
     }
 }
 
-static BOOL __stdcall sEquipItemToBodyLoc(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem) {
+static BOOL __stdcall sEquipItemToBodyLoc(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pItem) {
     BOOL bEquipResult;
     uint32_t dwEquipResultOut;
     uint32_t* pResultOut;
@@ -241,14 +241,14 @@ static BOOL __stdcall sEquipItemToBodyLoc(::SGAMEDATA * pGame, ::UNIT * pUnit, :
       exit(-1);
     } else {
       DWORD nItemGUID;
-      if (!pUnit) {
+      if (!pPlayer) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
         exit(-1);
       }
 
       nItemGUID = UnitGetId(pItem);
       pResultOut = &dwEquipResultOut;
-      bEquipResult = ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, nItemGUID, D2Common::ITEMS::Items::GetBodyLocation(pItem), 1, (BOOL*)pResultOut);
+      bEquipResult = ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pPlayer, nItemGUID, D2Common::ITEMS::Items::GetBodyLocation(pItem), 1, (BOOL*)pResultOut);
       return (uint32_t)(bEquipResult != 0);
     }
 }
@@ -561,14 +561,14 @@ void __fastcall SetUniqueId(::UNIT * pPlayer, uint32_t dwUniqueId) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x240);
       exit(-1);
     } else {
-      D2UnitDataPlayerStrc* pPlayerData;
-      pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
-      if (!pPlayerData) {
+      D2UnitDataPlayerStrc* pPlayerInfo;
+      pPlayerInfo = D2Common::Units::GetPlayerData(pPlayer);
+      if (!pPlayerInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x243);
         exit(-1);
       }
 
-      pPlayerData->dwUniqueId = dwUniqueId;
+      pPlayerInfo->dwUniqueId = dwUniqueId;
       return;
     }
 }
@@ -579,14 +579,14 @@ uint32_t __fastcall GetPlayerUniqueId(::UNIT * pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24d);
       exit(-1);
     } else {
-      D2UnitDataPlayerStrc* pPlayerData;
-      pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
-      if (!pPlayerData) {
+      D2UnitDataPlayerStrc* pPlayerInfo;
+      pPlayerInfo = D2Common::Units::GetPlayerData(pPlayer);
+      if (!pPlayerInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x250);
         exit(-1);
       }
 
-      return pPlayerData->dwUniqueId;
+      return pPlayerInfo->dwUniqueId;
     }
 }
 
@@ -600,14 +600,14 @@ void __fastcall DestroyPortalPair(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25a);
       exit(-1);
     } else {
-      D2UnitDataPlayerStrc* pPlayerData;
-      pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
-      if (!pPlayerData) {
+      D2UnitDataPlayerStrc* pPlayerInfo;
+      pPlayerInfo = D2Common::Units::GetPlayerData(pPlayer);
+      if (!pPlayerInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25d);
         exit(-1);
       }
 
-      pPortal = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pPlayerData->dwUniqueId);
+      pPortal = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pPlayerInfo->dwUniqueId);
       if (!(pPortal && UnitGetClass(pPortal) == 0x3b)) {
         return;
       }
