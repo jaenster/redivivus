@@ -55,6 +55,12 @@ bool IsUrl(const char* sz) {
 // Starts argv[0] in sDir (the current directory when empty) and reaps it on a thread of its
 // own, so it never lingers as a zombie: ShellExecute does not wait.
 bool Spawn(const std::vector<std::string>& aArgs, const std::string& sDir) {
+#if D2_OS_IOS
+    // An iOS application starts no other program.
+    (void)aArgs;
+    (void)sDir;
+    return false;
+#else
     std::vector<char*> aArgv;
     for (const std::string& s : aArgs) {
         aArgv.push_back(const_cast<char*>(s.c_str()));
@@ -77,6 +83,7 @@ bool Spawn(const std::vector<std::string>& aArgs, const std::string& sDir) {
         }
     }).detach();
     return true;
+#endif
 }
 
 }  // namespace

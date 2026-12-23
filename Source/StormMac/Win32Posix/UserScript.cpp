@@ -27,6 +27,9 @@
 //   <ms> menu <title>           choose the menu bar's item with this title, as a click does
 //   <ms> place <x> <y>          move the window to x,y of the screen in points, as dragging its
 //                               title bar does
+//   <ms> touch <down|move|up> <finger> <x> <y>
+//                               a finger, by its number, at a point of the window in points
+//   <ms> button <down|up> <label>  a finger on the touch button with this label ("RMB")
 //   <ms> exit <code>            call exit(code) on the main thread, as the game's fatal paths do
 // The file is read again while the game runs: a line appended later as `+<ms> <verb> ...` runs
 // that long after it is read, so a run can be driven step by step (append, wait for the shot,
@@ -40,7 +43,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if D2_OS_MAC
+#if D2_OS_MAC && !D2_OS_IOS
 #include "Source/StormMac/Win32Posix/Win32PosixMac.h"
 #endif
 
@@ -210,6 +213,40 @@ void Key(Wnd* pWnd, const Step& t, bool bPress, bool bRelease) {
     }
 }
 
+// A finger at a point of the window, as SDL reports one: in fractions of the window.
+void Finger(Wnd* pWnd, const char* szKind, SDL_FingerID nFinger, float fX, float fY) {
+    int nWidth = 1, nHeight = 1;
+    if (pWnd->pSdlWindow) {
+        SDL_GetWindowSize(pWnd->pSdlWindow, &nWidth, &nHeight);
+    }
+    SDL_Event tEvent;
+    SDL_zero(tEvent);
+    tEvent.type = !strcmp(szKind, "down") ? SDL_EVENT_FINGER_DOWN
+                : !strcmp(szKind, "move") ? SDL_EVENT_FINGER_MOTION
+                                          : SDL_EVENT_FINGER_UP;
+    tEvent.tfinger.windowID = pWnd->nSdlId;
+    tEvent.tfinger.fingerID = nFinger;
+    tEvent.tfinger.x = fX / (float)nWidth;
+    tEvent.tfinger.y = fY / (float)nHeight;
+    TranslateSdlEvent(tEvent);
+}
+
+void TouchStep(Wnd* pWnd, const Step& t) {
+    char szKind[8] = "", szLabel[16] = "";
+    float fX = 0, fY = 0;
+    if (!strcmp(t.szVerb, "touch")) {
+        int nFinger = 1;
+        if (sscanf(t.szArg, "%7s %d %f %f", szKind, &nFinger, &fX, &fY) == 4) {
+            Finger(pWnd, szKind, (SDL_FingerID)nFinger, fX, fY);
+        }
+    } else if (sscanf(t.szArg, "%7s %15s", szKind, szLabel) == 2 &&
+               Win32Posix_GetTouchButton(MainWindow(), szLabel, &fX, &fY)) {
+        Finger(pWnd, szKind, 100, fX, fY);
+    } else {
+        fprintf(stderr, "Win32Posix: script: no touch button \"%s\"\n", t.szArg);
+    }
+}
+
 }  // namespace
 
 void RunScript() {
@@ -235,7 +272,7 @@ void RunScript() {
             SDL_zero(tEvent);
             tEvent.type = SDL_EVENT_QUIT;
             TranslateSdlEvent(tEvent);
-#if D2_OS_MAC
+#if D2_OS_MAC && !D2_OS_IOS
         } else if (!strcmp(t.szVerb, "cocoa")) {
             if (!Win32Posix_MacPostKey(t.szArg)) {
                 fprintf(stderr, "Win32Posix: script: no key \"%s\"\n", t.szArg);
@@ -276,6 +313,8 @@ void RunScript() {
         } else if (!strcmp(t.szVerb, "down") || !strcmp(t.szVerb, "up")) {
             Mouse(pWnd, t, false, false);
             Mouse(pWnd, t, true, t.szVerb[0] == 'd');
+        } else if (!strcmp(t.szVerb, "touch") || !strcmp(t.szVerb, "button")) {
+            TouchStep(pWnd, t);
         } else if (!strcmp(t.szVerb, "type")) {
             Text(pWnd, t);
         } else if (!strcmp(t.szVerb, "key")) {

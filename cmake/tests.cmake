@@ -66,7 +66,7 @@ endfunction()
 function(d2_add_layer_tests)
     foreach(_t d2_win32posix_test d2_win32posix_crt_test d2_mpqdir_test d2_smem_test d2_fogmem_test
                d2_scomp_test d2_unicode_format_test d2_sockets_test d2_directsound_test d2_uni_test
-               d2_user_test)
+               d2_user_test d2_touch_test)
         if(TARGET ${_t})
             d2_add_test(${_t} ${_t})
         endif()

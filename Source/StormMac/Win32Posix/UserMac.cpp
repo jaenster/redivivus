@@ -29,7 +29,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if D2_OS_MAC
+#if D2_OS_MAC && !D2_OS_IOS
 #include "Source/StormMac/Win32Posix/Win32PosixMac.h"
 #endif
 
@@ -142,7 +142,7 @@ void RunMacCommand(int nCommand) {
     HWND hMain = MainWindow();
     Wnd* pWnd = WndFromHandle(hMain);
     switch (nCommand) {
-#if D2_OS_MAC
+#if D2_OS_MAC && !D2_OS_IOS
     case kMacCommandQuit: {
         // The way the Dock's Quit and a logout come (UserMessages.cpp).
         fprintf(stderr, "Win32Posix: Quit: the main window is asked to close\n");
@@ -182,7 +182,7 @@ void RunMacCommand(int nCommand) {
 }  // namespace
 
 void ShowSettings() {
-#if D2_OS_MAC
+#if D2_OS_MAC && !D2_OS_IOS
     State& g = G();
     if (!g.bMacSettingsRead) {
         return;
@@ -217,7 +217,7 @@ void ReadMacSettings() {
                 g.nFullscreenChoice ? "full screen" : "as a window");
     }
     g.nCommandEvent = SDL_RegisterEvents(1);
-#if D2_OS_MAC
+#if D2_OS_MAC && !D2_OS_IOS
     Win32Posix_MacInstallMenus();
 #endif
     ShowSettings();
@@ -228,7 +228,7 @@ bool CommandHeld() {
 }
 
 bool FilterMacKey(SDL_KeyboardEvent* pKey) {
-#if D2_OS_MAC
+#if D2_OS_MAC && !D2_OS_IOS
     State& g = G();
     SDL_Scancode nScancode = pKey->scancode;
     if (nScancode == SDL_SCANCODE_LGUI || nScancode == SDL_SCANCODE_RGUI) {
@@ -343,7 +343,7 @@ void KeepWindowPlace(const Wnd* pWnd) {
 
 }  // namespace Win32Posix
 
-#if D2_OS_MAC
+#if D2_OS_MAC && !D2_OS_IOS
 void Win32Posix_MacMenuCommand(int nCommand) {
     using namespace Win32Posix;
     SDL_Event tEvent;

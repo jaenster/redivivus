@@ -20,7 +20,14 @@
 #if defined(__APPLE__)
 #include <mach-o/getsect.h>
 #include <mach/mach.h>
+#if D2_OS_IOS
+// The iOS SDK leaves mach_vm.h out; vm_region_64 is the same call, its types pointer-wide.
+#define mach_vm_address_t vm_address_t
+#define mach_vm_size_t vm_size_t
+#define mach_vm_region vm_region_64
+#else
 #include <mach/mach_vm.h>
+#endif
 #else
 #include <fcntl.h>
 #endif

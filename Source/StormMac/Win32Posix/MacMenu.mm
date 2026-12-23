@@ -12,7 +12,7 @@
 // nothing when the event that chose it is that key; a click on the item runs it.
 //
 // Objective-C with ARC, AppKit only: no Win32 surface here (Win32PosixMac.h is plain C).
-#if !defined(_WIN32) && D2_BACKEND_POSIX && D2_OS_MAC
+#if !defined(_WIN32) && D2_BACKEND_POSIX && D2_OS_MAC && !D2_OS_IOS
 
 #import <AppKit/AppKit.h>
 
@@ -222,4 +222,4 @@ int Win32Posix_MacPostKey(const char* szSpec) {
     return 1;
 }
 
-#endif  // !defined(_WIN32) && D2_BACKEND_POSIX && D2_OS_MAC
+#endif  // !defined(_WIN32) && D2_BACKEND_POSIX && D2_OS_MAC && !D2_OS_IOS

@@ -179,7 +179,13 @@ const std::string& InstallDir() {
     static const std::string sDir = [] {
         const char* szEnv = getenv("D2_INSTALL_DIR");
         std::string s = szEnv && *szEnv ? StripTrailingSlash(szEnv)
+#if D2_OS_IOS
+                                        // The one folder the Files app and the Finder show:
+                                        // the player's MPQs go in and the saves come out there.
+                                        : HomeDir() + "/Documents";
+#else
                                         : AppSupportDir() + "/Diablo II";
+#endif
         MakeDirs(s);
         char szReal[PATH_MAX];
         return std::string(realpath(s.c_str(), szReal) ? szReal : s.c_str());

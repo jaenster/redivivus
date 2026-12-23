@@ -252,7 +252,9 @@ BOOL SetCursorPos(int X, int Y) {
     POINT ptOrigin;
     ClientOrigin(pWnd, &ptOrigin);
     int nX = X - ptOrigin.x, nY = Y - ptOrigin.y;
-    if (!g.bRelative && pWnd->pSdlWindow) {
+    // Under the touch controls there is no system pointer to move, and SDL would report the warp
+    // as a real mouse's motion (HideTouchButtons).
+    if (!g.bRelative && pWnd->pSdlWindow && !TouchOn()) {
         float fX, fY;
         ClientToSdl(pWnd, nX, nY, &fX, &fY);
         SDL_WarpMouseInWindow(pWnd->pSdlWindow, fX, fY);
