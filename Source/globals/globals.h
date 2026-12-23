@@ -885,7 +885,7 @@ struct D2Quest33RewardListStrc {
 
 #ifndef D2_DEFINED_D2QuestIconsPositionningStrc
 #define D2_DEFINED_D2QuestIconsPositionningStrc
-struct D2QuestIconsPositionningStrc {
+struct QUESTLOGBUTTONPOSITIONT {
     /* 0x00 */ int nImagePosX;
     /* 0x04 */ int nImagePosY;
     /* 0x08 */ int nClickAreaX;

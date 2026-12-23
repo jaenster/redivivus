@@ -98,7 +98,7 @@ struct D2GemsTableStrc {
 #endif // D2_DEFINED_D2GemsTableStrc
 
 namespace D2Common::DATATBLS::ItemTbls {
-extern D2RunesTxtTableStrc nTxtRunesSize;
+extern D2RunesTxtTableStrc sgtRuneWordsTblDesc;
 } // namespace D2Common::DATATBLS::ItemTbls
 namespace D2Common::ITEMS::Items {
 extern D2DataTableTxtStrc * sgptDataTable;
@@ -148,8 +148,11 @@ extern D2DataTableTxtStrc sgtDataTables;
 extern unsigned int gnMonItemPercentTxtRecordCount;
 } // namespace D2Common::DATATBLS::MonsterTbls
 namespace D2Common::DATATBLS::ObjectTbls {
-extern D2ObjectsTxt * sgpTxtObjects;
-extern int nTxtObjectsSize;
+struct D2ObjectDataTableStrc {
+    D2ObjectsTxt * pTxtObjects;
+    int nObjectCount;
+};
+extern D2ObjectDataTableStrc sgtObjectDataTable;
 } // namespace D2Common::DATATBLS::ObjectTbls
 namespace D2Common::DATATBLS::OverlayTbls {
 extern uint32_t gaOverlayVariantCodes[43];

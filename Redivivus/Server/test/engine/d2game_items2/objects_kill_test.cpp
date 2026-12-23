@@ -37,7 +37,7 @@ UNIT * SpawnAt(const Spot & t, int nClass) {
 // The first objects.txt row that a plain object can be made of, with or without a Mode[1] (opening)
 // animation; rows with an init function are left out so nothing besides the object is made.
 int FirstPlainRow(bool bWithOpenMode) {
-    const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
+    const int nRows = D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount;
     for (int i = 1; i < nRows; i++) {
         D2ObjectsTxt * p = ObjTxt(i);
         if (p->bInitFunction == 0 && p->bOperateFunction == 0 && p->bPopulateFunction == 0 && (p->Mode[1] != 0) == bWithOpenMode) {

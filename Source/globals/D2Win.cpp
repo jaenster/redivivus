@@ -608,24 +608,13 @@ namespace D2Win::Src::D2WinMain {
 // =============================================================================
 
 POINT gptMouse = { 0, 0 }; D2_GLOBAL_GUARD(gptMouse, "D2Win::Src::D2WinMain::gptMouse");
-D2ControlStrc * pFormsList = 0; D2_GLOBAL_GUARD(pFormsList, "D2Win::Src::D2WinMain::pFormsList");
-D2ControlStrc * pFormUnknown = 0; D2_GLOBAL_GUARD(pFormUnknown, "D2Win::Src::D2WinMain::pFormUnknown");
+D2WindowDataStrc sgtWindowData = {}; D2_GLOBAL_GUARD(sgtWindowData, "D2Win::Src::D2WinMain::sgtWindowData");
 D2ControlStrc * pFormSecond = 0; D2_GLOBAL_GUARD(pFormSecond, "D2Win::Src::D2WinMain::pFormSecond");
 ::D2WinEditBox * pFormTextAndEditBox = 0; D2_GLOBAL_GUARD(pFormTextAndEditBox, "D2Win::Src::D2WinMain::pFormTextAndEditBox");
 D2ControlStrc * gpEscapeButton = 0; D2_GLOBAL_GUARD(gpEscapeButton, "D2Win::Src::D2WinMain::gpEscapeButton");
 D2ControlStrc * pFormImage = 0; D2_GLOBAL_GUARD(pFormImage, "D2Win::Src::D2WinMain::pFormImage");
 
 } // namespace D2Win::Src::D2WinMain
-
-namespace D2Win::Src::D2WinButton {
-
-// =============================================================================
-// Initialized scalars
-// =============================================================================
-
-int gnFormControlCount = 0; D2_GLOBAL_GUARD(gnFormControlCount, "D2Win::Src::D2WinButton::gnFormControlCount");
-
-} // namespace D2Win::Src::D2WinButton
 
 namespace D2Win::Src::D2WinArchive {
 

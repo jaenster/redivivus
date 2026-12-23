@@ -16,7 +16,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2gfx/Src/D2GFX.data.h"
-#include "Source/D2gfx/D2GfxHelperStrc.data.h"
 #include "Source/D2CMP/D2CMP.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Client/Game/Draw.h"
@@ -78,13 +77,9 @@ static uint32_t IsOSCursorVisible = 0x1; D2_STATIC_GUARD(IsOSCursorVisible, "IsO
 static char * gpszDiabloIIClassNameSource = (char*)"Diablo II"; D2_STATIC_GUARD(gpszDiabloIIClassNameSource, "gpszDiabloIIClassNameSource");
 static int gnD2GFX_RequestedScaleFactor = 0x100; D2_STATIC_GUARD(gnD2GFX_RequestedScaleFactor, "gnD2GFX_RequestedScaleFactor");
 static uint32_t gnD2GFX_ActiveScaleFactor = 0x100; D2_STATIC_GUARD(gnD2GFX_ActiveScaleFactor, "gnD2GFX_ActiveScaleFactor");
-static HINSTANCE ghD2GFXInstance = 0; D2_STATIC_GUARD(ghD2GFXInstance, "ghD2GFXInstance");
 namespace D2gfx::D2GFX {
-eD2RendererMode eRendererMode = 0; D2_GLOBAL_GUARD(eRendererMode, "D2gfx::D2GFX::eRendererMode");
+D2GfxSystemStrc gtGfxSystem = {}; D2_GLOBAL_GUARD(gtGfxSystem, "D2gfx::D2GFX::gtGfxSystem");
 } // namespace D2gfx::D2GFX
-BOOL bD2GFX_Windowed = 0; D2_GLOBAL_GUARD(bD2GFX_Windowed, "bD2GFX_Windowed");
-uint32_t gnD2GFXResolutionMode = 0; D2_GLOBAL_GUARD(gnD2GFXResolutionMode, "gnD2GFXResolutionMode");
-HWND hwndD2GFX_Window = 0; D2_GLOBAL_GUARD(hwndD2GFX_Window, "hwndD2GFX_Window");
 #if !defined(_WIN32) && D2_MAC_CARBON
 // The Mac build defines the renderer pointer in the Mac unit (D2GFXMacRenderer.cpp), whose renderer switch addresses it directly.
 extern D2RendererFunctionsStrc * gpfnGraphics;
@@ -126,8 +121,14 @@ namespace D2gfx::D2GFX {
 // also labelled: gPaletteBlendLookupTable
 uint8_t gaPaletteColorLUT[49][256] = {}; D2_GLOBAL_GUARD(gaPaletteColorLUT, "D2gfx::D2GFX::gaPaletteColorLUT");
 } // namespace D2gfx::D2GFX
-static uint8_t * pRenderSurfaceBuffer = 0; D2_STATIC_GUARD(pRenderSurfaceBuffer, "pRenderSurfaceBuffer");
-int32_t gRenderBufferPitch = 0; D2_GLOBAL_GUARD(gRenderBufferPitch, "gRenderBufferPitch");
+// The surface the tile drawing writes to. FillYBufferTable sets it.
+struct D2CmnInfoStrc {
+    uint8_t * pbBuffer;
+    int32_t nPitch;
+    unsigned int nHeight;
+    uint32_t nCookie;
+};
+static D2CmnInfoStrc gtCmnInfo = {}; D2_STATIC_GUARD(gtCmnInfo, "gtCmnInfo");
 namespace D2gfx {
 static int gnTileClipLeft = 0; D2_STATIC_GUARD(gnTileClipLeft, "D2gfx::gnTileClipLeft");
 static int gnMinTileScreenY_b = 0; D2_STATIC_GUARD(gnMinTileScreenY_b, "D2gfx::gnMinTileScreenY_b");
@@ -183,10 +184,10 @@ BOOL __stdcall Release() {
     char szErrorMsg[256];
     char szCaption[256];
     gpfnGraphics->nfpRelease();
-    UnregisterClassA(gpszWindowClassName, ghD2GFXInstance);
+    UnregisterClassA(gpszWindowClassName, gtGfxSystem.hInstance);
     if (ghWndMain) {
       sprintf(szCaption, "Diablo II Critical Error");
-      switch (eRendererMode) {
+      switch (gtGfxSystem.eDispType) {
         case RENDERER_Windowed:
           sprintf(szErrorMsg, "Error 21: A critical error has occurred while initializing windowed mode.");
           break;
@@ -213,16 +214,16 @@ BOOL __stdcall Release() {
 #endif
 
 eD2RendererMode __stdcall GetRendererMode() {
-    return eRendererMode;
+    return gtGfxSystem.eDispType;
 }
 
 eD2RendererMode __stdcall GetWindowed() {
-    return bD2GFX_Windowed;
+    return gtGfxSystem.bWindowed;
 }
 
 // 1.14d mac: 002b4d71
 DWORD __stdcall GetResolutionMode() {
-    return gnD2GFXResolutionMode;
+    return gtGfxSystem.nResolutionMode;
 }
 
 // 1.14d mac: 002b4d82
@@ -237,7 +238,7 @@ BOOL __stdcall GetFixAspect() {
 // Init expands it on both builds; D2Client calls this out-of-line copy.
 // 1.14d mac: 002b4b51
 void __stdcall SetPerspectiveCapable(BOOL bResult) {
-    if (eRendererMode < 4) {
+    if (gtGfxSystem.eDispType < 4) {
       bResult = FALSE;
     }
 
@@ -245,7 +246,7 @@ void __stdcall SetPerspectiveCapable(BOOL bResult) {
 }
 
 uint32_t __stdcall IsWindowMode() {
-    return (uint32_t)(eRendererMode >= 4);
+    return (uint32_t)(gtGfxSystem.eDispType >= 4);
 }
 
 // 1.14d mac: 002b4dae
@@ -381,13 +382,12 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
     /* .nfpDrawBlendedVisTile = */ &D2gfx::DrawBlendedVisTile,
     /* .nfpDrawRoofTile = */ &D2gfx::DrawRoofTile
 }; D2_STATIC_GUARD(gtTileDrawHelpers, "D2gfx::D2GFX::Init::gtTileDrawHelpers");
-    static WNDPROC gpfnWndProc; D2_STATIC_GUARD_BSS(gpfnWndProc, "D2gfx::D2GFX::Init::gpfnWndProc");
 
 #if D2_MAC_CARBON
     // 1.14d mac: 002b4975
     WNDCLASS wndClass;
-    ghD2GFXInstance = hInstance;
-    gpfnWndProc = pfWndProc;
+    gtGfxSystem.hInstance = hInstance;
+    gtGfxSystem.pfnWndProc = pfWndProc;
     wndClass.style = eRenderedMode == DISPLAYTYPE_OPENGL ? 0x20 : 0;
     wndClass.lpfnWndProc = pfWndProc;
     wndClass.cbClsExtra = 0;
@@ -406,8 +406,8 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
       return 0;
     }
 #else
-    ghD2GFXInstance = hInstance;
-    gpfnWndProc = pfWndProc;
+    gtGfxSystem.hInstance = hInstance;
+    gtGfxSystem.pfnWndProc = pfWndProc;
     WNDCLASSA wndClass;
     wndClass.style = eRenderedMode == DISPLAYTYPE_OPENGL ? CS_OWNDC : 0;
     wndClass.lpfnWndProc = pfWndProc;
@@ -415,7 +415,7 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
     wndClass.cbWndExtra = 0;
     wndClass.hInstance = hInstance;
     const int nIconId = Fog::D2CheckExpansionGame() ? 0x67 : 0x66;
-    wndClass.hIcon = (HICON)LoadImageA(ghD2GFXInstance, MAKEINTRESOURCEA(nIconId), IMAGE_ICON, 0, 0, 0);
+    wndClass.hIcon = (HICON)LoadImageA(gtGfxSystem.hInstance, MAKEINTRESOURCEA(nIconId), IMAGE_ICON, 0, 0, 0);
     wndClass.hCursor = LoadCursorA(nullptr, IDC_ARROW);
     wndClass.hbrBackground = (HBRUSH)GetStockObject(NULL_BRUSH);
     wndClass.lpszMenuName = nullptr;
@@ -428,8 +428,8 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
 
     InitRenderFuncs();
     atexit(ResetViewportThunk);
-    eRendererMode = eRenderedMode;
-    bD2GFX_Windowed = bWindowed;
+    gtGfxSystem.eDispType = eRenderedMode;
+    gtGfxSystem.bWindowed = bWindowed;
     if (!SelectRendererInline(eRenderedMode)) {
       return 0;
     }
@@ -561,21 +561,21 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
       exit(-1);
     }
-    if (hwndD2GFX_Window) {
+    if (gtGfxSystem.hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
       exit(-1);
     }
 
-    bD2GFX_Windowed = bWindowed;
-    gnD2GFXResolutionMode = nResolution;
+    gtGfxSystem.bWindowed = bWindowed;
+    gtGfxSystem.nResolutionMode = nResolution;
     WindowRectangle.left = 0;
     WindowRectangle.top = 0;
     GetWindowSizeByResolutionMode(nResolution, (int*)&WindowRectangle.right, (int*)&WindowRectangle.bottom);
     nWindowSizeY = WindowRectangle.bottom;
     dwStyle = 0xcb0000;
-    if (bD2GFX_Windowed != 1) {
+    if (gtGfxSystem.bWindowed != 1) {
       dwStyle = 0x80080000;
-      if (eRendererMode == DISPLAYTYPE_OPENGL) {
+      if (gtGfxSystem.eDispType == DISPLAYTYPE_OPENGL) {
         dwStyle = 0x86080000;
       }
     }
@@ -584,7 +584,7 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
     nWindowWidth = WindowRectangle.right - WindowRectangle.left;
     nWindowHeight = WindowRectangle.bottom - WindowRectangle.top;
     nWindowSizeY = nWindowHeight - nWindowSizeY;
-    if (eRendererMode == DISPLAYTYPE_GLIDE) {
+    if (gtGfxSystem.eDispType == DISPLAYTYPE_GLIDE) {
       nSystemWidth = GetSystemMetrics(0);
       nWindowWidth = 800;
       if (800 < nSystemWidth) {
@@ -598,25 +598,25 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
       }
     }
 
-    hwndD2GFX_Window = CreateWindowEx(0x40000, "Diablo II", gpszWindowTitle, dwStyle, 0, 0, nWindowWidth, nWindowHeight, (HWND)0x0, 0, (int)(intptr_t)ghD2GFXInstance, 0);
-    if (!hwndD2GFX_Window) {
+    gtGfxSystem.hWnd = CreateWindowEx(0x40000, "Diablo II", gpszWindowTitle, dwStyle, 0, 0, nWindowWidth, nWindowHeight, (HWND)0x0, 0, (int)(intptr_t)gtGfxSystem.hInstance, 0);
+    if (!gtGfxSystem.hWnd) {
       DWORD nErrorCode = GetLastError();
       D2Hell::FaultShowFormattedErrorWithArgs(nErrorCode);
       return 0;
     }
 
-    SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, 0, 0, nWindowWidth, nWindowHeight, 0x16);
-    ShowWindow(hwndD2GFX_Window, 1);
-    UpdateWindow(hwndD2GFX_Window);
-    SetFocus(hwndD2GFX_Window);
+    SetWindowPos(gtGfxSystem.hWnd, HWND_NOTOPMOST, 0, 0, nWindowWidth, nWindowHeight, 0x16);
+    ShowWindow(gtGfxSystem.hWnd, 1);
+    UpdateWindow(gtGfxSystem.hWnd);
+    SetFocus(gtGfxSystem.hWnd);
     HideOSCursor();
-    bResult = gpfnGraphics->nfpCreateWindow(hwndD2GFX_Window, gnD2GFXResolutionMode);
+    bResult = gpfnGraphics->nfpCreateWindow(gtGfxSystem.hWnd, gtGfxSystem.nResolutionMode);
     if (!bResult) {
       ghWndMain = 1;
       ShowOSCursor();
-      if (hwndD2GFX_Window) {
-        DestroyWindow(hwndD2GFX_Window);
-        hwndD2GFX_Window = (HWND)0x0;
+      if (gtGfxSystem.hWnd) {
+        DestroyWindow(gtGfxSystem.hWnd);
+        gtGfxSystem.hWnd = (HWND)0x0;
       }
     }
 
@@ -638,24 +638,24 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
       exit(-1);
     }
-    if (hwndD2GFX_Window) {
+    if (gtGfxSystem.hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
       exit(-1);
     }
 
-    bD2GFX_Windowed = bWindowed;
-    gnD2GFXResolutionMode = nResolution;
+    gtGfxSystem.bWindowed = bWindowed;
+    gtGfxSystem.nResolutionMode = nResolution;
     tagRECT WindowRectangle;
     WindowRectangle.left = 0;
     WindowRectangle.top = 0;
     GetWindowSizeByResolutionMode(nResolution, (int*)&WindowRectangle.right, (int*)&WindowRectangle.bottom);
     nWindowSizeY = WindowRectangle.bottom;
     DWORD dwStyle;
-    if (bD2GFX_Windowed == 1) {
+    if (gtGfxSystem.bWindowed == 1) {
       dwStyle = 0xcb0000; // WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX
     } else {
       dwStyle = 0x80080000; // WS_POPUP | WS_SYSMENU
-      if (eRendererMode == DISPLAYTYPE_OPENGL) {
+      if (gtGfxSystem.eDispType == DISPLAYTYPE_OPENGL) {
         dwStyle = 0x86080000; // WS_POPUP | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | WS_SYSMENU
       }
     }
@@ -666,7 +666,7 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
     nWindowSizeY = nWindowHeight - nWindowSizeY;
     int nWindowY = 0;
     int nWindowX = 0;
-    if (bD2GFX_Windowed == 1) {
+    if (gtGfxSystem.bWindowed == 1) {
       tagRECT rcDesktop;
       GetClientRect(GetDesktopWindow(), &rcDesktop);
       nWindowX = (rcDesktop.right - nWindowWidth) >> 1;
@@ -677,7 +677,7 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
       if (nWindowY < 0) {
         nWindowY = 0;
       }
-    } else if (eRendererMode == DISPLAYTYPE_GLIDE) {
+    } else if (gtGfxSystem.eDispType == DISPLAYTYPE_GLIDE) {
       nWindowX = 0;
       nWindowY = 0;
       nWindowWidth = GetSystemMetrics(0 /* SM_CXSCREEN */) > 800 ? GetSystemMetrics(0 /* SM_CXSCREEN */) : 800;
@@ -695,29 +695,29 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
       ChangeDisplaySettingsA(&sDevMode, 0);
     }
 
-    hwndD2GFX_Window = CreateWindowExA(0x40008 /* WS_EX_APPWINDOW | WS_EX_TOPMOST */, szWindowClassName, gpszWindowTitle, dwStyle, nWindowX, nWindowY, nWindowWidth, nWindowHeight, nullptr, nullptr, ghD2GFXInstance, nullptr);
-    if (!hwndD2GFX_Window) {
+    gtGfxSystem.hWnd = CreateWindowExA(0x40008 /* WS_EX_APPWINDOW | WS_EX_TOPMOST */, szWindowClassName, gpszWindowTitle, dwStyle, nWindowX, nWindowY, nWindowWidth, nWindowHeight, nullptr, nullptr, gtGfxSystem.hInstance, nullptr);
+    if (!gtGfxSystem.hWnd) {
       D2Hell::FaultShowFormattedErrorWithArgs(GetLastError());
       return 0;
     }
 
-    ShowWindow(hwndD2GFX_Window, 1 /* SW_SHOWNORMAL */);
-    UpdateWindow(hwndD2GFX_Window);
-    SetFocus(hwndD2GFX_Window);
+    ShowWindow(gtGfxSystem.hWnd, 1 /* SW_SHOWNORMAL */);
+    UpdateWindow(gtGfxSystem.hWnd);
+    SetFocus(gtGfxSystem.hWnd);
     GdiSetBatchLimit(1);
     HideOSCursor();
-    BOOL bResult = gpfnGraphics->nfpCreateWindow(hwndD2GFX_Window, gnD2GFXResolutionMode);
+    BOOL bResult = gpfnGraphics->nfpCreateWindow(gtGfxSystem.hWnd, gtGfxSystem.nResolutionMode);
     if (!bResult) {
       ghWndMain = 1;
       ShowOSCursor();
-      if (hwndD2GFX_Window) {
-        DestroyWindow(hwndD2GFX_Window);
-        hwndD2GFX_Window = nullptr;
+      if (gtGfxSystem.hWnd) {
+        DestroyWindow(gtGfxSystem.hWnd);
+        gtGfxSystem.hWnd = nullptr;
       }
     }
 
     InitWindowSize();
-    SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, 0, 0, nWindowWidth, nWindowHeight, 2 /* SWP_NOMOVE */);
+    SetWindowPos(gtGfxSystem.hWnd, HWND_NOTOPMOST, 0, 0, nWindowWidth, nWindowHeight, 2 /* SWP_NOMOVE */);
     return bResult;
 }
 #endif
@@ -742,12 +742,12 @@ BOOL __stdcall D2GfxDestroyWindow() {
     if (!gpfnGraphics->nfpDestroyWindow()) {
       bSuccess = FALSE;
     }
-    if (hwndD2GFX_Window) {
-      if (!DestroyWindow(hwndD2GFX_Window)) {
+    if (gtGfxSystem.hWnd) {
+      if (!DestroyWindow(gtGfxSystem.hWnd)) {
         bSuccess = FALSE;
       }
 
-      hwndD2GFX_Window = nullptr;
+      gtGfxSystem.hWnd = nullptr;
     }
 
 #if !D2_MAC_CARBON
@@ -761,7 +761,7 @@ void __stdcall OnActivationChange(BOOL bActive) {
 }
 
 HWND __stdcall GetHwnd() {
-    return hwndD2GFX_Window;
+    return gtGfxSystem.hWnd;
 }
 
 int32_t __stdcall GetScreenSize(int * pWidth, int * pHeight) {
@@ -786,7 +786,7 @@ void __stdcall UpdateOSCursorVisibilty(int32_t shouldHide) {
 }
 #else
 void __stdcall UpdateOSCursorVisibilty(int32_t shouldHide) {
-    if (!(bD2GFX_Windowed && eRendererMode != DISPLAYTYPE_GLIDE && eRendererMode != DISPLAYTYPE_OPENGL && eRendererMode != DISPLAYTYPE_DIRECT3D)) {
+    if (!(gtGfxSystem.bWindowed && gtGfxSystem.eDispType != DISPLAYTYPE_GLIDE && gtGfxSystem.eDispType != DISPLAYTYPE_OPENGL && gtGfxSystem.eDispType != DISPLAYTYPE_DIRECT3D)) {
       return;
     }
     if (shouldHide) {
@@ -804,7 +804,7 @@ uint32_t __stdcall IsFullscreen() {
       return bIsFullscreen;
     }
 
-    bIsFullscreen = (uint32_t)!bD2GFX_Windowed;
+    bIsFullscreen = (uint32_t)!gtGfxSystem.bWindowed;
     return bIsFullscreen;
 }
 
@@ -814,7 +814,7 @@ BOOL __stdcall ActivateWindow(BOOL bActive) {
       exit(-1);
     }
 
-    bD2GFX_Windowed = (BOOL)!bActive;
+    gtGfxSystem.bWindowed = (BOOL)!bActive;
     BOOL bResult = gpfnGraphics->nfpActivateWindow(bActive);
     return bResult;
 }
@@ -830,14 +830,14 @@ BOOL __stdcall ResizeWindow(int32_t nResolution, BOOL bForceResize) {
       exit(-1);
     }
 
-    int32_t nOldResolution = gnD2GFXResolutionMode;
+    int32_t nOldResolution = gtGfxSystem.nResolutionMode;
     BOOL bResult = 1;
     if (nOldResolution != nResolution || bForceResize != 0) {
       if (bForceResize == 0 && ((nResolution == 2 && nOldResolution == 1) || (nResolution == 1 && nOldResolution == 2))) {
-        gnD2GFXResolutionMode = nResolution;
+        gtGfxSystem.nResolutionMode = nResolution;
       } else {
-        gnD2GFXResolutionMode = nResolution;
-        if (bD2GFX_Windowed == 1) {
+        gtGfxSystem.nResolutionMode = nResolution;
+        if (gtGfxSystem.bWindowed == 1) {
           rcNewWindow.left = 0;
           rcNewWindow.top = 0;
           GetWindowSizeByResolutionMode(nResolution, (int*)&rcNewWindow.right, (int*)&rcNewWindow.bottom);
@@ -848,8 +848,8 @@ BOOL __stdcall ResizeWindow(int32_t nResolution, BOOL bForceResize) {
           GetWindowSizeByResolutionMode(nResolution, &nWindowWidth, &nWindowHeight);
         }
 
-        SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, 0, 0, nWindowWidth, nWindowHeight, 0x16);
-        bResult = gpfnGraphics->nfpResizeWindow(hwndD2GFX_Window, nResolution);
+        SetWindowPos(gtGfxSystem.hWnd, HWND_NOTOPMOST, 0, 0, nWindowWidth, nWindowHeight, 0x16);
+        bResult = gpfnGraphics->nfpResizeWindow(gtGfxSystem.hWnd, nResolution);
         InitWindowSize();
       }
     }
@@ -863,24 +863,24 @@ BOOL __stdcall ResizeWindow(int32_t nResolution, BOOL bForceResize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e5);
       exit(-1);
     }
-    if (!bForceResize && nResolution == gnD2GFXResolutionMode) {
+    if (!bForceResize && nResolution == gtGfxSystem.nResolutionMode) {
       return 1;
     }
 
-    gnD2GFXResolutionMode = nResolution;
-    if (bD2GFX_Windowed == 1) {
+    gtGfxSystem.nResolutionMode = nResolution;
+    if (gtGfxSystem.bWindowed == 1) {
       tagRECT rcCurrentClient = {0};
-      GetClientRect(hwndD2GFX_Window, &rcCurrentClient);
+      GetClientRect(gtGfxSystem.hWnd, &rcCurrentClient);
       if (rcCurrentClient.right - rcCurrentClient.left <= 0x320 && rcCurrentClient.bottom - rcCurrentClient.top <= 0x258) {
         rcNewWindow.left = 0;
         rcNewWindow.top = 0;
         GetWindowSizeByResolutionMode(nResolution, (int*)&rcNewWindow.right, (int*)&rcNewWindow.bottom);
         /* DWORD dwExStyle for AdjustWindowRectEx */ /* BOOL bMenu for AdjustWindowRectEx */ /* DWORD dwStyle for AdjustWindowRectEx */ /* LPRECT lpRect for AdjustWindowRectEx */ AdjustWindowRectEx(&rcNewWindow, 0xcb0000, 0, 0x40000);
-        /* UINT uFlags for SetWindowPos */ /* int cy for SetWindowPos */ /* int cx for SetWindowPos */ /* int Y for SetWindowPos */ /* int X for SetWindowPos */ /* HWND hWndInsertAfter for SetWindowPos */ /* HWND hWnd for SetWindowPos */ SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, 0, 0, rcNewWindow.right - rcNewWindow.left, rcNewWindow.bottom - rcNewWindow.top, 0x16);
+        /* UINT uFlags for SetWindowPos */ /* int cy for SetWindowPos */ /* int cx for SetWindowPos */ /* int Y for SetWindowPos */ /* int X for SetWindowPos */ /* HWND hWndInsertAfter for SetWindowPos */ /* HWND hWnd for SetWindowPos */ SetWindowPos(gtGfxSystem.hWnd, HWND_NOTOPMOST, 0, 0, rcNewWindow.right - rcNewWindow.left, rcNewWindow.bottom - rcNewWindow.top, 0x16);
       }
     }
 
-    BOOL bResult = gpfnGraphics->nfpResizeWindow(hwndD2GFX_Window, nResolution);
+    BOOL bResult = gpfnGraphics->nfpResizeWindow(gtGfxSystem.hWnd, nResolution);
     InitWindowSize();
     return bResult;
 }
@@ -894,9 +894,9 @@ BOOL __stdcall UpdateWindowSize(int32_t nResolutionMode) {
       exit(-1);
     }
 
-    gnD2GFXResolutionMode = nResolutionMode;
-    if (bD2GFX_Windowed == 1) {
-      HWND hWnd = hwndD2GFX_Window;
+    gtGfxSystem.nResolutionMode = nResolutionMode;
+    if (gtGfxSystem.bWindowed == 1) {
+      HWND hWnd = gtGfxSystem.hWnd;
       RECT rcClient = { 0 };
       GetClientRect(hWnd, &rcClient);
       if (rcClient.right - rcClient.left <= 800 && rcClient.bottom - rcClient.top <= 600) {
@@ -926,7 +926,7 @@ BOOL __stdcall UpdateWindowSize(int32_t nResolutionMode) {
           nY = 0;
         }
 
-        SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, nX, nY, nWidth, nHeight, 0x14);
+        SetWindowPos(gtGfxSystem.hWnd, HWND_NOTOPMOST, nX, nY, nWidth, nHeight, 0x14);
         GetWindowSizeByResolutionMode(nResolutionMode, (int*)&rInitialWindowRect.right, (int*)&rInitialWindowRect.bottom);
         GetWindowRect(hWnd, &rInitialWindowRect);
       }
@@ -1002,14 +1002,14 @@ void __stdcall CloseSmacker(D2SmackerContextStrc * pContext) {
 // Not in the 1.14d Mac binary: the taskbar, the display-mode switch and the iconic state are Windows shell concepts.
 #if defined(_WIN32)
 void __stdcall DrawHideTaskbarAppBars() {
-    if (bD2GFX_Windowed == 1) {
+    if (gtGfxSystem.bWindowed == 1) {
       return;
     }
 
     _AppBarData appBarData;
     memset(&appBarData, 0, sizeof(appBarData));
     appBarData.cbSize = sizeof(appBarData);
-    appBarData.hWnd = hwndD2GFX_Window;
+    appBarData.hWnd = gtGfxSystem.hWnd;
     for (int nEdge = 0; nEdge < (int)_countof(gaD2GFXWindowPlacements); nEdge++) {
       appBarData.uEdge = nEdge;
       HWND hWnd = (HWND)SHAppBarMessage(7, &appBarData);
@@ -1023,7 +1023,7 @@ void __stdcall DrawHideTaskbarAppBars() {
 }
 
 void ResetViewport() {
-    if (bD2GFX_Windowed == 1) {
+    if (gtGfxSystem.bWindowed == 1) {
       return;
     }
 
@@ -1050,20 +1050,20 @@ void ResetViewport() {
 void __stdcall EndCutScene2() {
     BOOL bIsIconic;
     int nCursorDisplayCount;
-    if (!(::EndCutScene2 != D2GFX_EndCutSceneCurrentState && hwndD2GFX_Window)) {
+    if (!(::EndCutScene2 != D2GFX_EndCutSceneCurrentState && gtGfxSystem.hWnd)) {
       return;
     }
     if (!gpfnGraphics) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x169);
       exit(-1);
     }
-    /* HWND hWnd for IsIconic */ if (!(D2GFX_EndCutSceneCurrentState || (bIsIconic = IsIconic(hwndD2GFX_Window) , !bIsIconic))) {
+    /* HWND hWnd for IsIconic */ if (!(D2GFX_EndCutSceneCurrentState || (bIsIconic = IsIconic(gtGfxSystem.hWnd) , !bIsIconic))) {
       return;
     }
 
     ::EndCutScene2 = D2GFX_EndCutSceneCurrentState;
     if (D2GFX_EndCutSceneCurrentState) {
-      /* int nCmdShow for ShowWindow */ /* HWND hWnd for ShowWindow */ ShowWindow(hwndD2GFX_Window, 6);
+      /* int nCmdShow for ShowWindow */ /* HWND hWnd for ShowWindow */ ShowWindow(gtGfxSystem.hWnd, 6);
       ResetViewport();
       do {
         /* BOOL bShow for ShowCursor */ nCursorDisplayCount = ShowCursor(1);
@@ -1075,7 +1075,7 @@ void __stdcall EndCutScene2() {
       } while (nCursorDisplayCount >= 0);
     }
 
-    gpfnGraphics->nfpEndCutScene(hwndD2GFX_Window, gnD2GFXResolutionMode, ::EndCutScene2);
+    gpfnGraphics->nfpEndCutScene(gtGfxSystem.hWnd, gtGfxSystem.nResolutionMode, ::EndCutScene2);
     if (::EndCutScene2) {
       return;
     }
@@ -1088,7 +1088,7 @@ void __stdcall EndCutScene2() {
 #if D2_MAC_CARBON
 // 1.14d mac: 002b5aab
 int32_t __stdcall EndCutSceneReturnSceneState() {
-    if (::EndCutScene2 != D2GFX_EndCutSceneCurrentState && hwndD2GFX_Window) {
+    if (::EndCutScene2 != D2GFX_EndCutSceneCurrentState && gtGfxSystem.hWnd) {
       if (!gpfnGraphics) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x169);
         exit(-1);
@@ -1097,7 +1097,7 @@ int32_t __stdcall EndCutSceneReturnSceneState() {
       // 1.14d mac: 00031564, the layer's IsIconic stub
       if (D2GFX_EndCutSceneCurrentState || Wnd_ReturnZero() == 0) {
         ::EndCutScene2 = D2GFX_EndCutSceneCurrentState;
-        gpfnGraphics->nfpEndCutScene(hwndD2GFX_Window, gnD2GFXResolutionMode, ::EndCutScene2);
+        gpfnGraphics->nfpEndCutScene(gtGfxSystem.hWnd, gtGfxSystem.nResolutionMode, ::EndCutScene2);
         if (!::EndCutScene2) {
           SetPalette((LPPALETTEENTRY)0x0);
           InitWindowSize();
@@ -1125,7 +1125,7 @@ void __stdcall EndCutScene(int32_t nResolution) {
         exit(-1);
       }
     } else {
-      gnD2GFXResolutionMode = nResolution;
+      gtGfxSystem.nResolutionMode = nResolution;
     }
 
     SetPalette((LPPALETTEENTRY)0x0);
@@ -1145,7 +1145,7 @@ void __stdcall EndCutScene(int32_t nResolution) {
 
     EndCutScene2();
     if (::EndCutScene2) {
-      gnD2GFXResolutionMode = nResolution;
+      gtGfxSystem.nResolutionMode = nResolution;
     } else {
       bResizeOk = ResizeWindow(nResolution, 1);
       if (!bResizeOk) {
@@ -1238,7 +1238,7 @@ BOOL __stdcall GetBackBuffer(BYTE * pBuffer) {
 
 // 1.14d mac: 002b50a7
 uint32_t __stdcall IsWindowActive() {
-    return (uint32_t)(eRendererMode >= 4);
+    return (uint32_t)(gtGfxSystem.eDispType >= 4);
 }
 
 void __stdcall DrawRect(RECT * pRect, BYTE nPaletteIndex) {
@@ -1389,7 +1389,7 @@ int DecreaseScaleFactor() {
 
 // 1.14d mac: 002b52cd
 void __stdcall SetPerspectiveScale(int32_t nXScale, int32_t nYScale) {
-    if (!(eRendererMode == DISPLAYTYPE_GLIDE || eRendererMode == DISPLAYTYPE_OPENGL || eRendererMode == DISPLAYTYPE_RAVE || eRendererMode == DISPLAYTYPE_DIRECT3D)) {
+    if (!(gtGfxSystem.eDispType == DISPLAYTYPE_GLIDE || gtGfxSystem.eDispType == DISPLAYTYPE_OPENGL || gtGfxSystem.eDispType == DISPLAYTYPE_RAVE || gtGfxSystem.eDispType == DISPLAYTYPE_DIRECT3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
       exit(-1);
     }
@@ -1406,7 +1406,7 @@ void __stdcall SetPerspectiveScale(int32_t nXScale, int32_t nYScale) {
 
 // 1.14d mac: 002b5366
 uint32_t __stdcall IsInPerspectiveBounds(int32_t nXpos, int32_t nYpos) {
-    if (!(eRendererMode == DISPLAYTYPE_GLIDE || eRendererMode == DISPLAYTYPE_OPENGL || eRendererMode == DISPLAYTYPE_RAVE || eRendererMode == DISPLAYTYPE_DIRECT3D)) {
+    if (!(gtGfxSystem.eDispType == DISPLAYTYPE_GLIDE || gtGfxSystem.eDispType == DISPLAYTYPE_OPENGL || gtGfxSystem.eDispType == DISPLAYTYPE_RAVE || gtGfxSystem.eDispType == DISPLAYTYPE_DIRECT3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
       exit(-1);
     }
@@ -1437,7 +1437,7 @@ uint32_t __stdcall IsInPerspectiveBounds(int32_t nXpos, int32_t nYpos) {
 
 // 1.14d mac: 002b5415
 void __stdcall AdjustPerspectivePosition(int32_t nXpos, int32_t nYpos, int32_t nBais, int * pXAdjust, int * pYAdjust) {
-    if (eRendererMode < 4) {
+    if (gtGfxSystem.eDispType < 4) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
       exit(-1);
     } else {
@@ -1453,7 +1453,7 @@ void __stdcall AdjustPerspectivePosition(int32_t nXpos, int32_t nYpos, int32_t n
 
 // 1.14d mac: 002b548b
 void __stdcall PerspecitveScalePosition(int32_t nXpos, int32_t nYpos, int32_t nAngle, int * pXpos, int * pYpos, BOOL bOrder) {
-    if (!(eRendererMode == DISPLAYTYPE_GLIDE || eRendererMode == DISPLAYTYPE_OPENGL || eRendererMode == DISPLAYTYPE_RAVE || eRendererMode == DISPLAYTYPE_DIRECT3D)) {
+    if (!(gtGfxSystem.eDispType == DISPLAYTYPE_GLIDE || gtGfxSystem.eDispType == DISPLAYTYPE_OPENGL || gtGfxSystem.eDispType == DISPLAYTYPE_RAVE || gtGfxSystem.eDispType == DISPLAYTYPE_DIRECT3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
       exit(-1);
     }
@@ -1467,7 +1467,7 @@ void __stdcall PerspecitveScalePosition(int32_t nXpos, int32_t nYpos, int32_t nA
 }
 
 void __stdcall SetDefaultPerspectiveFactor() {
-    if (!(eRendererMode == DISPLAYTYPE_GLIDE || eRendererMode == DISPLAYTYPE_OPENGL || eRendererMode == DISPLAYTYPE_RAVE || eRendererMode == DISPLAYTYPE_DIRECT3D)) {
+    if (!(gtGfxSystem.eDispType == DISPLAYTYPE_GLIDE || gtGfxSystem.eDispType == DISPLAYTYPE_OPENGL || gtGfxSystem.eDispType == DISPLAYTYPE_RAVE || gtGfxSystem.eDispType == DISPLAYTYPE_DIRECT3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa8);
       exit(-1);
     }
@@ -1560,7 +1560,7 @@ void __fastcall DrawTileSimple(uint8_t * pbSrcBase, uint8_t * pbDstBase, uint8_t
           pbDstPixel[0] = pbPaletteRow[pbSrcPixel[0]];
       }
 
-      pbDstRow += gRenderBufferPitch;
+      pbDstRow += gtCmnInfo.nPitch;
     }
 }
 
@@ -1617,7 +1617,7 @@ void __fastcall DrawTileAdvanced(uint8_t * pbSrcBase, uint8_t * pbDstBase, int32
         pbDstRow[nDstRowOffset] = gaPaletteColorLUT[*pbLightBufPixel][*pbSrcPixel];
       }
 
-      pbDstRow += gRenderBufferPitch;
+      pbDstRow += gtCmnInfo.nPitch;
       nLightAccumX += nLightStepX;
       nLightAccumY += nLightStepY;
       iRowOffset++;
@@ -1631,7 +1631,7 @@ void __fastcall DrawWallTileBasic(uint8_t * pbTileData, uint8_t * pbDstRow, uint
       uint32_t nRunLength = *pbTileData++;
       if (!nSkip && !nRunLength) {
         nRowsLeft--;
-        pbDstRow += gRenderBufferPitch;
+        pbDstRow += gtCmnInfo.nPitch;
         pbDst = pbDstRow;
         continue;
       }
@@ -1719,7 +1719,7 @@ void __fastcall DrawWallTileWithPerspective(uint8_t * pbTileData, uint8_t * pbDs
       if (!nSkipCount && !nRunLength) {
         nLightAccumX += nLightStepX;
         nLightAccumY += nLightStepY;
-        pbDstRow += gRenderBufferPitch;
+        pbDstRow += gtCmnInfo.nPitch;
         nRowsLeft--;
         pbDstWritePtr = pbDstRow;
         pbLineBufRowPtr = gpLineBufferTileArray[nLightAccumX >> D2_SHIFT_COUNT(byShift)] + (nLightAccumY >> D2_SHIFT_COUNT(byShift));
@@ -1813,7 +1813,7 @@ void __fastcall DrawGroundTileBasic(int32_t nClipOriginX, int32_t nScreenYStart,
       if (!nGapPixels && !nPixelCount) {
         iRow++;
         nScreenY++;
-        pbDstRow += gRenderBufferPitch;
+        pbDstRow += gtCmnInfo.nPitch;
         pbDstPixel = pbDstRow;
       } else {
         if (nScreenY >= gnMinTileScreenY) {
@@ -1927,7 +1927,7 @@ void __fastcall DrawGroundTileWithPerspective(int32_t nClipOriginX, int32_t nScr
       if (!nGapPixels && !nPixelCount) {
         iRow++;
         nScreenY++;
-        nDstRowBase += gRenderBufferPitch;
+        nDstRowBase += gtCmnInfo.nPitch;
         pbDstPixel = nDstRowBase;
         nLightAccumX += nLightStepX;
         nLightAccumY += nLightStepY;
@@ -2095,10 +2095,10 @@ void __fastcall FillYBufferFast(int32_t nScreenWidth, int32_t nScreenHeight) {
 namespace D2gfx {
 
 void __stdcall ClearYBuffer() {
-    uint32_t nRowOffset = gRenderBufferPitch * -0x20;
+    uint32_t nRowOffset = gtCmnInfo.nPitch * -0x20;
     uint32_t* pRow = (uint32_t*)gaYBufferRowOffsets;
     do {
-      int32_t nPitch = gRenderBufferPitch;
+      int32_t nPitch = gtCmnInfo.nPitch;
       *pRow = nRowOffset;
       pRow++;
       nRowOffset += nPitch;
@@ -2110,12 +2110,12 @@ void __fastcall DrawVisTile(uint8_t * pbTileData, int32_t nScreenX, int32_t nScr
       return;
     }
 
-    if (!pRenderSurfaceBuffer) {
+    if (!gtCmnInfo.pbBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f4);
       exit(-1);
     }
 
-    uint8_t* pbDstRow = gaYBufferRowOffsets[nScreenY + 0x20] + pRenderSurfaceBuffer + nScreenX;
+    uint8_t* pbDstRow = gaYBufferRowOffsets[nScreenY + 0x20] + gtCmnInfo.pbBuffer + nScreenX;
     uint8_t* pbDstPixel = pbDstRow;
     if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
       int nRowsLeft = 0x20;
@@ -2124,7 +2124,7 @@ void __fastcall DrawVisTile(uint8_t * pbTileData, int32_t nScreenX, int32_t nScr
         int nPixelCount = *pbTileData++;
         if (!nGapPixels && !nPixelCount) {
           nRowsLeft--;
-          pbDstRow += gRenderBufferPitch;
+          pbDstRow += gtCmnInfo.nPitch;
           pbDstPixel = pbDstRow;
         } else {
           pbDstPixel += nGapPixels;
@@ -2142,7 +2142,7 @@ void __fastcall DrawVisTile(uint8_t * pbTileData, int32_t nScreenX, int32_t nScr
         if (!nGapPixels && !nPixelCount) {
           iRow++;
           nRowY++;
-          pbDstRow += gRenderBufferPitch;
+          pbDstRow += gtCmnInfo.nPitch;
           pbDstPixel = pbDstRow;
         } else {
           if (nRowY >= gnMinTileScreenY) {
@@ -2182,8 +2182,8 @@ void __fastcall DrawDrawWallTileWithLighting(uint8_t * nTileDataPtr, int32_t nSc
     }
 
     uint8_t* pPaletteLUT = D2GFX::gaPaletteColorLUT[nLightLevel >> 3];
-    uint8_t* pDst = pRenderSurfaceBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
-    if (!pRenderSurfaceBuffer) {
+    uint8_t* pDst = gtCmnInfo.pbBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
+    if (!gtCmnInfo.pbBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x373);
       exit(-1);
     }
@@ -2221,12 +2221,12 @@ void __fastcall DrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScr
         return;
       }
 
-      if (!pRenderSurfaceBuffer) {
+      if (!gtCmnInfo.pbBuffer) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3be);
         exit(-1);
       }
 
-      uint8_t* pbDstRow = gaYBufferRowOffsets[nScreenY + 0x20] + pRenderSurfaceBuffer + nScreenX;
+      uint8_t* pbDstRow = gaYBufferRowOffsets[nScreenY + 0x20] + gtCmnInfo.pbBuffer + nScreenX;
       if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
         D2GFX::DrawWallTileWithPerspective(pTileData, pbDstRow, nLightX, nLightStepX, nLightY, nLightStepY, 0x20, 8);
       } else {
@@ -2259,12 +2259,12 @@ void __fastcall DrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_
     if (nScreenY < gnMinTileDrawY || nScreenY >= gnTileClipYMin || nScreenX < gnTileInnerClipXMin || nScreenX >= gnTileInnerClipYMin) {
       return;
     }
-    if (!pRenderSurfaceBuffer) {
+    if (!gtCmnInfo.pbBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f8);
       exit(-1);
     }
 
-    uint8_t* pRowDst = gaYBufferRowOffsets[nScreenY + 0x20] + pRenderSurfaceBuffer + nScreenX;
+    uint8_t* pRowDst = gaYBufferRowOffsets[nScreenY + 0x20] + gtCmnInfo.pbBuffer + nScreenX;
     uint8_t* pDst = pRowDst;
     if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
       int nRowsLeft = 0x20;
@@ -2273,7 +2273,7 @@ void __fastcall DrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_
         int nRunLen = *pTileData++;
         if (!nSkip && !nRunLen) {
           --nRowsLeft;
-          pRowDst += gRenderBufferPitch;
+          pRowDst += gtCmnInfo.nPitch;
           pDst = pRowDst;
         } else {
           uint8_t* pRunEnd = pTileData + nRunLen;
@@ -2293,7 +2293,7 @@ void __fastcall DrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_
         if (!nSkip && !nRunLen) {
           ++nRow;
           ++nRowY;
-          pRowDst += gRenderBufferPitch;
+          pRowDst += gtCmnInfo.nPitch;
           pDst = pRowDst;
         } else {
           if (nRowY >= gnMinTileScreenY) {
@@ -2359,12 +2359,12 @@ void __fastcall DrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScr
       return;
     }
 
-    if (!pRenderSurfaceBuffer) {
+    if (!gtCmnInfo.pbBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48b);
       exit(-1);
     }
 
-    uint8_t* pbDstRow = gaYBufferRowOffsets[nScreenY + 0x20] + pRenderSurfaceBuffer + nScreenX;
+    uint8_t* pbDstRow = gaYBufferRowOffsets[nScreenY + 0x20] + gtCmnInfo.pbBuffer + nScreenX;
     uint8_t* pbDstPixel = pbDstRow;
     uint8_t* pbLight = D2GFX::gpLineBufferTileArray[nLightX >> 8][nLightY >> 8];
     if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
@@ -2374,7 +2374,7 @@ void __fastcall DrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScr
         int nPixelCount = *pTileData++;
         if (!nGapPixels && !nPixelCount) {
           nRowsLeft--;
-          pbDstRow += gRenderBufferPitch;
+          pbDstRow += gtCmnInfo.nPitch;
           pbDstPixel = pbDstRow;
           nLightX += nLightStepX;
           nLightY += nLightStepY;
@@ -2401,7 +2401,7 @@ void __fastcall DrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScr
         if (!nGapPixels && !nPixelCount) {
           iRow++;
           nRowY++;
-          pbDstRow += gRenderBufferPitch;
+          pbDstRow += gtCmnInfo.nPitch;
           pbDstPixel = pbDstRow;
           nLightX += nLightStepX;
           nLightY += nLightStepY;
@@ -2484,7 +2484,7 @@ void __fastcall DrawGroundTileWithLight(D2GroundSubTileStrc * pSubTile, int32_t 
 
     int nStartRow = gnMinTileScreenY_b - nScreenY <= 0 ? 0 : gnMinTileScreenY_b - nScreenY;
     int nEndRow = gnMinTileScreenY - nScreenY < 0xf ? gnMinTileScreenY - nScreenY : 0xf;
-    uint8_t* pDstRow = pDstBase + gRenderBufferPitch * nStartRow;
+    uint8_t* pDstRow = pDstBase + gtCmnInfo.nPitch * nStartRow;
     for (int nRow = nStartRow; nRow < nEndRow; nRow++) {
       int nRowX = -(D2GFX::gaGroundTileRowOffsets[nRow] + nScreenX);
       uint8_t* pDst = pDstRow + D2GFX::gaGroundTileRowOffsets[nRow];
@@ -2504,7 +2504,7 @@ void __fastcall DrawGroundTileWithLight(D2GroundSubTileStrc * pSubTile, int32_t 
         }
       }
 
-      pDstRow += gRenderBufferPitch;
+      pDstRow += gtCmnInfo.nPitch;
     }
 }
 
@@ -2520,7 +2520,7 @@ void __fastcall DrawGroundTileWithPerspectiveLight(D2GroundSubTileStrc * pSubTil
 
     int nStartRow = gnMinTileScreenY_b - nScreenY <= 0 ? 0 : gnMinTileScreenY_b - nScreenY;
     int nEndRow = gnMinTileScreenY - nScreenY < 0xf ? gnMinTileScreenY - nScreenY : 0xf;
-    uint8_t* pDstRow = pDstBase + gRenderBufferPitch * nStartRow;
+    uint8_t* pDstRow = pDstBase + gtCmnInfo.nPitch * nStartRow;
     for (int nRow = nStartRow; nRow < nEndRow; nRow++) {
       int nRowX = -(nScreenX + D2GFX::gaGroundTileRowOffsets[nRow]);
       uint8_t* pbLight = D2GFX::gpLineBufferTileArray[nLightX >> 7][nLightY >> 7] + D2GFX::gaGroundTileRowOffsets[nRow];
@@ -2546,7 +2546,7 @@ void __fastcall DrawGroundTileWithPerspectiveLight(D2GroundSubTileStrc * pSubTil
         }
       }
 
-      pDstRow += gRenderBufferPitch;
+      pDstRow += gtCmnInfo.nPitch;
       nLightX += nDeltaX;
       nLightY += nDeltaY;
     }
@@ -2560,10 +2560,10 @@ static inline int D2GFX_AbsLightDelta(int nLight, int nOther) {
 // Renders a single ground tile at isometric coordinates with perspective lighting. Checks collision bounds and dispatches to perspective or flat-shaded path based on RenderMode and quality settings.
 void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t nScreenX, int32_t nScreenY, D2GfxLightExStrc * nLightTablePtr) {
     int nSubTileX = 0;
-    uint8_t* pScreen = gRenderBufferPitch * nScreenY + pRenderSurfaceBuffer + nScreenX;
+    uint8_t* pScreen = gtCmnInfo.nPitch * nScreenY + gtCmnInfo.pbBuffer + nScreenX;
     for (int i = 0; i < nTileBlockPtr->nSubTiles; i++) {
       D2GroundSubTileStrc* pSubTile = &nTileBlockPtr->ptCompArray[i];
-      uint8_t* pDst = pSubTile->nOffsetY * gRenderBufferPitch + pSubTile->nOffsetX + pScreen;
+      uint8_t* pDst = pSubTile->nOffsetY * gtCmnInfo.nPitch + pSubTile->nOffsetX + pScreen;
       if (!(pSubTile->wFormat & 1)) {
         continue;
       }
@@ -2634,7 +2634,7 @@ void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t n
 
 void __stdcall InitRenderFuncs() {
     D2GFX::InitLineBuffer();
-    pRenderSurfaceBuffer = 0;
+    gtCmnInfo.pbBuffer = 0;
 }
 
 void Unknown1() {
@@ -2644,16 +2644,14 @@ void Unknown1() {
 void __fastcall FillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeight, int32_t nCookie) {
     // Static local variables (originally global data)
     static uint32_t fnFillYTableCookie = -0x1; D2_STATIC_GUARD(fnFillYTableCookie, "D2gfx::FillYBufferTable::fnFillYTableCookie");
-    static unsigned int gnRenderSurfaceHeight; D2_STATIC_GUARD_BSS(gnRenderSurfaceHeight, "D2gfx::FillYBufferTable::gnRenderSurfaceHeight");
-    static uint32_t gnFillYBufferCookie; D2_STATIC_GUARD_BSS(gnFillYBufferCookie, "D2gfx::FillYBufferTable::gnFillYBufferCookie");
     static uint32_t gnLastRenderBufferWidth; D2_STATIC_GUARD_BSS(gnLastRenderBufferWidth, "D2gfx::FillYBufferTable::gnLastRenderBufferWidth");
 
-    pRenderSurfaceBuffer = (uint8_t*)ppvBits;
-    gRenderBufferPitch = nWidth;
-    gnRenderSurfaceHeight = nHeight;
-    gnFillYBufferCookie = nCookie;
+    gtCmnInfo.pbBuffer = (uint8_t*)ppvBits;
+    gtCmnInfo.nPitch = nWidth;
+    gtCmnInfo.nHeight = nHeight;
+    gtCmnInfo.nCookie = nCookie;
     if (nWidth != gnLastRenderBufferWidth) {
-      gRenderBufferPitch = nWidth;
+      gtCmnInfo.nPitch = nWidth;
       gnLastRenderBufferWidth = nWidth;
       ClearYBuffer();
     }
@@ -2690,7 +2688,7 @@ void __stdcall InitWindowSize() {
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
-    __frame0.nContrast = eRendererMode != DISPLAYTYPE_GLIDE ? 100 : 0;
+    __frame0.nContrast = gtGfxSystem.eDispType != DISPLAYTYPE_GLIDE ? 100 : 0;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Contrast", 0, (int32_t*)&__frame0.nContrast);
     SetOption(0xb, __frame0.nContrast);
     __frame0.dwGamma = 0x9b;

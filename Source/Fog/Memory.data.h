@@ -24,5 +24,5 @@ typedef void (__fastcall *pfnBlizzardError)(char * szMessage, char * szTitle, ch
 
 namespace Fog::Memory {
 extern pfnBlizzardError gpServerMemHeap;
-extern D2MemoryManagerStrc pGlobalPoolSystem;
+extern D2MemoryManagerStrc sgtMemorySystem;
 } // namespace Fog::Memory

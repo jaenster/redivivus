@@ -900,9 +900,9 @@ BOOL __fastcall HandleKeyPress(::D2WinEditBox * pChild, signed char byKeyChar) {
     }
     if (byKeyChar == 9 && (pChild->nFlags & 4)) {
       if (pChild->fpFilterCallback) {
-        D2WinButton::gnFormControlCount++;
+        D2WinMain::sgtWindowData.deadChildrenLocked++;
         pChild->fpFilterCallback(pChild, pChild->nCursorIndex, (char*)&byKeyChar);
-        D2WinButton::gnFormControlCount--;
+        D2WinMain::sgtWindowData.deadChildrenLocked--;
       }
       return 0;
     }
@@ -1194,9 +1194,9 @@ BOOL __fastcall HandleKeyDown(::D2WinEditBox * pChild, char nVirtualKey) {
       case 0x0d:  // VK_RETURN
         if (pChild->pfnSubmit) {
           const uint32_t bKeepFocus = pChild->nFlags & 2;
-          D2WinButton::gnFormControlCount++;
+          D2WinMain::sgtWindowData.deadChildrenLocked++;
           pChild->pfnSubmit(pChild->wszText);
-          D2WinButton::gnFormControlCount--;
+          D2WinMain::sgtWindowData.deadChildrenLocked--;
           if (!bKeepFocus) {
             goto submitted;
           }
@@ -1205,9 +1205,9 @@ BOOL __fastcall HandleKeyDown(::D2WinEditBox * pChild, char nVirtualKey) {
         break;
       case 0x1b:  // VK_ESCAPE
         if (pChild->pfnSubmit) {
-          D2WinButton::gnFormControlCount++;
+          D2WinMain::sgtWindowData.deadChildrenLocked++;
           pChild->pfnSubmit(nullptr);
-          D2WinButton::gnFormControlCount--;
+          D2WinMain::sgtWindowData.deadChildrenLocked--;
         }
       submitted:
         return 1;

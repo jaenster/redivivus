@@ -247,6 +247,17 @@ extern D2RendererCoreStrc * RENDERER_SelectedRendererCore;
 // struct tagRECT rInitialWindowRect
 // lpRect parameter of GetWindowRect
 extern tagRECT rInitialWindowRect;
+#ifndef D2_DEFINED_D2GfxSystemStrc
+#define D2_DEFINED_D2GfxSystemStrc
+struct D2GfxSystemStrc {
+    HINSTANCE hInstance;
+    WNDPROC pfnWndProc;
+    eD2RendererMode eDispType;
+    BOOL bWindowed;
+    uint32_t nResolutionMode;
+    HWND hWnd;
+};
+#endif // D2_DEFINED_D2GfxSystemStrc
 namespace D2gfx::D2GFX {
-extern eD2RendererMode eRendererMode;
+extern D2GfxSystemStrc gtGfxSystem;
 } // namespace D2gfx::D2GFX

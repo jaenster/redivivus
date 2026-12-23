@@ -115,7 +115,7 @@ void __fastcall SetBounds(::D2WinButton * pButton, int32_t nX, int32_t nY, int32
     pButton->sControl.dwSizeY = nHeight;
 }
 
-// Invokes button click callback (field 9) and optional secondary callback (field 10). Sets active flag (field 0x13) before callback dispatch. Uses global recursion counter gnFormControlCount.
+// Invokes button click callback (field 9) and optional secondary callback (field 10). Sets active flag (field 0x13) before callback dispatch. Uses global recursion counter D2WinMain::sgtWindowData.deadChildrenLocked.
 // 1.14d mac: 00043992
 void __fastcall InvokeClickCallback(D2ControlMsg * ppButton) {
     D2ControlStrc* pBtnData = ppButton->pControl;
@@ -140,9 +140,9 @@ void __fastcall InvokeClickCallback(D2ControlMsg * ppButton) {
     if (pBtnData->fpMouse) {
       D2ControlMsg sMsgBuf;
       sMsgBuf.pControl = ppButton->pControl;
-      gnFormControlCount++;
+      D2WinMain::sgtWindowData.deadChildrenLocked++;
       pBtnData->fpMouse(&sMsgBuf);
-      gnFormControlCount--;
+      D2WinMain::sgtWindowData.deadChildrenLocked--;
     }
 }
 
@@ -174,9 +174,9 @@ BOOL __fastcall HandleMouseWheel(::D2WinButton * pButton, int32_t nWheelDelta) {
       D2ControlMsg sMsg = {0};
       sMsg.pControl = &pButton->sControl;
       if (pButton->sControl.fpOnPress) {
-        gnFormControlCount++;
+        D2WinMain::sgtWindowData.deadChildrenLocked++;
         pButton->sControl.fpOnPress(&sMsg);
-        gnFormControlCount--;
+        D2WinMain::sgtWindowData.deadChildrenLocked--;
       }
     }
 
@@ -341,9 +341,9 @@ BOOL __fastcall Draw(::D2WinButton * pButton) {
       D2ControlMsg sHoverMsg;
       sHoverMsg.pControl = &pButton->sControl;
       sHoverMsg.uLParam = d2_bits_as<D2UIMsgLParamUnion>(pButton->bMouseOver);
-      ++gnFormControlCount;
+      ++D2WinMain::sgtWindowData.deadChildrenLocked;
       pButton->fpHoverCallback(&sHoverMsg);
-      --gnFormControlCount;
+      --D2WinMain::sgtWindowData.deadChildrenLocked;
     }
 
     return 1;
@@ -382,7 +382,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     if (!pfnOnPress) {
       return 1;
     }
-    if (gnFormControlCount <= 0) {
+    if (D2WinMain::sgtWindowData.deadChildrenLocked <= 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x221);
       exit(-1);
     }
@@ -412,7 +412,7 @@ BOOL __stdcall Mouse(D2ControlMsg * pControlMsg) {
       if (pButton->bPressedInside) {
         pfnOnPress = pButton->sControl.fpOnPress;
         if (pfnOnPress) {
-          if (gnFormControlCount <= 0) {
+          if (D2WinMain::sgtWindowData.deadChildrenLocked <= 0) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x243);
             exit(-1);
           }
@@ -445,7 +445,7 @@ BOOL __stdcall HandleHotkey(D2ControlMsg * pControlMsg) {
       pfnPush = pButton->sControl.fpPush;
       if (pfnPush) {
         pButton->nClickAnimState = 1;
-        if (gnFormControlCount <= 0) {
+        if (D2WinMain::sgtWindowData.deadChildrenLocked <= 0) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
           exit(-1);
         }
@@ -454,9 +454,9 @@ BOOL __stdcall HandleHotkey(D2ControlMsg * pControlMsg) {
         if (pButton->sControl.fpMouse) {
           D2ControlMsg sClickMsg;
           sClickMsg.pControl = pControlMsg->pControl;
-          gnFormControlCount++;
+          D2WinMain::sgtWindowData.deadChildrenLocked++;
           pButton->sControl.fpMouse(&sClickMsg);
-          gnFormControlCount--;
+          D2WinMain::sgtWindowData.deadChildrenLocked--;
         }
       }
     }

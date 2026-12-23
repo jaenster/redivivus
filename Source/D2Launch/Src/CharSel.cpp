@@ -1106,7 +1106,7 @@ BOOL __stdcall SelectCharHandler(D2ControlMsg * pControlMsg) {
       return 1;
     }
 
-    MainMenus::D2IniData_launcher->nDifficulty = 0;
+    MainMenus::gptParams->nDifficulty = 0;
     if (nSelectedCharIndex == gnCharSelLoadMoreEntryIndex) {
       if (MainMenus::OogCurrentCharSelectionMode != CHAR_SELECTION_BNET || !gnCharSelLoadedCharCount) {
         MainMenus::UIMenuCreateHeroSinglePlayerThunk(pControlMsg);
@@ -1134,11 +1134,11 @@ BOOL __stdcall SelectCharHandler(D2ControlMsg * pControlMsg) {
       }
 
       if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET || MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET_OPEN_Unsure) {
-        memcpy(MainMenus::D2IniData_launcher->abSelCharEquip1, pSelectedChar->abEquipSlot1, sizeof(MainMenus::D2IniData_launcher->abSelCharEquip1));
-        memcpy(MainMenus::D2IniData_launcher->abSelCharEquip2, pSelectedChar->abEquipSlot2, sizeof(MainMenus::D2IniData_launcher->abSelCharEquip2));
-        MainMenus::D2IniData_launcher->nSelCharLevel = (uint8_t)pSelectedChar->nLevel;
-        MainMenus::D2IniData_launcher->isLadder = pSelectedChar->bAct;
-        MainMenus::D2IniData_launcher->neD2PlayerStatus = pSelectedChar->nCharacterFlags;
+        memcpy(MainMenus::gptParams->abSelCharEquip1, pSelectedChar->abEquipSlot1, sizeof(MainMenus::gptParams->abSelCharEquip1));
+        memcpy(MainMenus::gptParams->abSelCharEquip2, pSelectedChar->abEquipSlot2, sizeof(MainMenus::gptParams->abSelCharEquip2));
+        MainMenus::gptParams->nSelCharLevel = (uint8_t)pSelectedChar->nLevel;
+        MainMenus::gptParams->isLadder = pSelectedChar->bAct;
+        MainMenus::gptParams->neD2PlayerStatus = pSelectedChar->nCharacterFlags;
       }
 
       if (pSelectedChar->nCharacterFlags & 0x20) {
@@ -1152,7 +1152,7 @@ BOOL __stdcall SelectCharHandler(D2ControlMsg * pControlMsg) {
         return 1;
       }
 
-      if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_SP || (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_TCP_IP && MainMenus::D2IniData_launcher->nGAMETYPE == GAMETYPE_LAN_HOST)) {
+      if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_SP || (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_TCP_IP && MainMenus::gptParams->nGAMETYPE == GAMETYPE_LAN_HOST)) {
         int nDifficultyUnlocked = pSelectedChar->nCharacterFlags >> 8 & 0x1f;
         if ((!(pSelectedChar->nCharacterFlags & 0x20) && nDifficultyUnlocked >= 4) || nDifficultyUnlocked >= 5) {
           UIMenuSelectDifficultySinglePlayerOrTcpip(nDifficultyUnlocked, pSelectedChar->nCharacterFlags & 0x20);
@@ -1189,7 +1189,7 @@ void __fastcall UIMenuCallbackSetDificultySingleplayerTcpIp(D2ControlMsg * pCont
       return;
     }
 
-    MainMenus::D2IniData_launcher->nDifficulty = (uint8_t)byDifficulty;
+    MainMenus::gptParams->nDifficulty = (uint8_t)byDifficulty;
     MainMenus::FormsFreeList();
     D2Lang::Unicode::UNISYS::WideToMultiByte(szRealmName, (uint16_t*)pSelectedChar->szCommandStringTable, 0xff);
     MainMenus::SelectedCharBnetSingleTcpIp(pSelectedChar, pSelectedChar->nCharacterFlags, pSelectedChar->ePlayerClassID, szRealmName);
@@ -1932,7 +1932,7 @@ void __stdcall InitCharSelScreen() {
     gnCharSelScrollOffset = 0;
     gpCharSelStatusTextBox = 0;
     gpCharSelScrollbar = 0;
-    MainMenus::D2IniData_launcher->nDifficulty = 0;
+    MainMenus::gptParams->nDifficulty = 0;
     MainMenus::FormsCreateAnyFormFromListExEx(0xa1);
     gpCtlCharSelDeleteButton = MainMenus::FormsCreateAnyFormFromListExEx(0xa2);
     gpCharSelExitButton = MainMenus::FormsCreateAnyFormFromListExEx(0xa3);
@@ -2038,7 +2038,7 @@ void __stdcall UIMenuCharacterSelectAllGameTypes() {
     pTimerControl = (::D2WinTimer*)MainMenus::FormsCreateAnyFormFromListExEx(0x7a);
     D2Win::Src::D2WinTimer::DisableSpaceKey(pTimerControl);
     D2Win::Src::D2WinTimer::SetRepeating(pTimerControl);
-    MainMenus::D2IniData_launcher->nDifficulty = 0;
+    MainMenus::gptParams->nDifficulty = 0;
     gpCharSelExitButton = MainMenus::FormsCreateAnyFormFromListExEx(0x7c);
     gpCtlCharSelDownArrow = (::D2WinButton*)MainMenus::FormsCreateAnyFormFromListExEx(0x7d);
     D2Win::Src::D2WinMain::SetControlVisible((D2ControlStrc*)gpCtlCharSelDownArrow, 0);

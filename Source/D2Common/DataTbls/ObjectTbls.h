@@ -163,7 +163,7 @@ struct D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nIndex);
 int32_t __stdcall GetShrinesSize();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-// Builds the field-descriptor table for Objects.txt (158 columns: name, animation frame counts/deltas, per-mode flags, components, parms, draw/AI function indices, etc.) and compiles it into the global sgpTxtObjects bin table via CompileTxt (row stride 0x1c0). Post-compile per row: zeroes the wide-name buffer, resolves the localized display name from the string table into it, and left-shifts the eight FrameCnt fields by 8 (fixed-point scale). Side-effects: writes sgpTxtObjects / nTxtObjectsSize. __fastcall, pMemory = the data-table memory pool. Called once at data-table load.
+// Builds the field-descriptor table for Objects.txt (158 columns: name, animation frame counts/deltas, per-mode flags, components, parms, draw/AI function indices, etc.) and compiles it into the global sgtObjectDataTable.pTxtObjects bin table via CompileTxt (row stride 0x1c0). Post-compile per row: zeroes the wide-name buffer, resolves the localized display name from the string table into it, and left-shifts the eight FrameCnt fields by 8 (fixed-point scale). Side-effects: writes sgtObjectDataTable.pTxtObjects / sgtObjectDataTable.nObjectCount. __fastcall, pMemory = the data-table memory pool. Called once at data-table load.
 void __fastcall AllocTxtObjects(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeTxtObjects();
 void __stdcall FreeObjGroupTxt();

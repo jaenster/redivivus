@@ -38,7 +38,7 @@ UNIT * SpawnAt(const Spot & t, int nClass) {
 
 // A row with no init, operate or populate function, so making it makes nothing else.
 int PlainRow() {
-    const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
+    const int nRows = D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount;
     for (int i = 1; i < nRows; i++) {
         D2ObjectsTxt * p = ObjTxt(i);
         if (p->bInitFunction == 0 && p->bOperateFunction == 0 && p->bPopulateFunction == 0) {
@@ -107,7 +107,7 @@ TEST_CASE("d2game items2: object 399 starts operating from neutral or opened on 
     Spot t = ColdPlains();
     REQUIRE(t.pRoom != nullptr);
     ControlSeedGuard tSeed(t.pGame);
-    REQUIRE(D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize > 399);
+    REQUIRE(D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount > 399);
     const uint32_t nFrame = t.pGame->dwGameFrame;
     const int aStart[3] = {OBJECT_MODE_NEUTRAL, OBJECT_MODE_OPENED, OBJECT_MODE_SPECIAL0};
     for (int i = 0; i < 3; i++) {

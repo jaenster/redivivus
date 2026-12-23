@@ -53,7 +53,7 @@ typedef void (__fastcall *pfnBlizzardError)(char * szMessage, char * szTitle, ch
 
 namespace Fog::Memory {
 pfnBlizzardError gpServerMemHeap = (pfnBlizzardError)0x1; D2_GLOBAL_GUARD(gpServerMemHeap, "Fog::Memory::gpServerMemHeap");
-D2MemoryManagerStrc pGlobalPoolSystem = {}; D2_GLOBAL_GUARD(pGlobalPoolSystem, "Fog::Memory::pGlobalPoolSystem");
+D2MemoryManagerStrc sgtMemorySystem = {}; D2_GLOBAL_GUARD(sgtMemorySystem, "Fog::Memory::sgtMemorySystem");
 } // namespace Fog::Memory
 
 namespace Fog::Memory {
@@ -470,7 +470,7 @@ void * __fastcall ReallocTrackedAllocation(D2PoolManagerStrc * pManager, void * 
 // pManager (EAX), or the global pool system's first manager when it is null. Nothing in 1.14d calls it.
 static D2PoolManagerStrc * GetPoolManagerOrGlobal(D2PoolManagerStrc * pManager) {
     if (!pManager) {
-      pManager = pGlobalPoolSystem.pManagers;
+      pManager = sgtMemorySystem.pManagers;
     }
 
     return pManager;
@@ -521,7 +521,7 @@ void __fastcall Free(D2PoolManagerStrc * pMemory, void * * pStruct, char * szFil
     uint8_t* pUserPtr;
     D2PoolManagerStrc* pManager = pMemory;
     if (!pMemory) {
-      pManager = pGlobalPoolSystem.pManagers;
+      pManager = sgtMemorySystem.pManagers;
     }
     if (!*pStruct) {
       return;
@@ -561,7 +561,7 @@ void InitMemoryManagers(D2PoolManagerStrc * pMemory) {
     D2PoolBlockStrc* pNextBlock;
     D2PoolManagerStrc* pManager = pMemory;
     if (!pMemory) {
-      pManager = pGlobalPoolSystem.pManagers;
+      pManager = sgtMemorySystem.pManagers;
     }
     if (!pManager->nPools) {
       return;
@@ -614,11 +614,11 @@ void FreeMemoryPool(D2PoolManagerStrc * pMemory) {
     D2PoolBlockStrc* pCurrentBlock;
     uint8_t* pNextOverflow;
     uint8_t* pOverflowNode;
-    if (!pGlobalPoolSystem.bInit) {
+    if (!sgtMemorySystem.bInit) {
       return;
     }
     if (!pMemory) {
-      pMemory = pGlobalPoolSystem.pManagers;
+      pMemory = sgtMemorySystem.pManagers;
     }
     if (!pMemory->nPools) {
       return;
@@ -660,33 +660,33 @@ void FreeMemoryPool(D2PoolManagerStrc * pMemory) {
 
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&pMemory->pSync);
     memset(pMemory, 0, sizeof(D2PoolManagerStrc));
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pGlobalPoolSystem.pSync);
-    pGlobalPoolSystem.nManagerIndex[pGlobalPoolSystem.nFreeManagerIndex] = (uint32_t)((intptr_t)pMemory - (intptr_t)pGlobalPoolSystem.pManagers) / sizeof(D2PoolManagerStrc);
-    pGlobalPoolSystem.nFreeManagerIndex++;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pGlobalPoolSystem.pSync);
-    if (pMemory != pGlobalPoolSystem.pManagers) {
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&sgtMemorySystem.pSync);
+    sgtMemorySystem.nManagerIndex[sgtMemorySystem.nFreeManagerIndex] = (uint32_t)((intptr_t)pMemory - (intptr_t)sgtMemorySystem.pManagers) / sizeof(D2PoolManagerStrc);
+    sgtMemorySystem.nFreeManagerIndex++;
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&sgtMemorySystem.pSync);
+    if (pMemory != sgtMemorySystem.pManagers) {
       return;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ pGlobalPoolSystem.bInit = 0;
-    DeleteCriticalSection(&pGlobalPoolSystem.pSync);
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ sgtMemorySystem.bInit = 0;
+    DeleteCriticalSection(&sgtMemorySystem.pSync);
 }
 
 int InitPoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nMaxBlockSize, int nUnused) {
     if (!pPoolManager) {
-      memset(&pGlobalPoolSystem, 0, sizeof(pGlobalPoolSystem));
-      InitializeCriticalSection(&pGlobalPoolSystem.pSync);
-      pGlobalPoolSystem.bInit = 1;
+      memset(&sgtMemorySystem, 0, sizeof(sgtMemorySystem));
+      InitializeCriticalSection(&sgtMemorySystem.pSync);
+      sgtMemorySystem.bInit = 1;
     }
 
-    EnterCriticalSection(&pGlobalPoolSystem.pSync);
+    EnterCriticalSection(&sgtMemorySystem.pSync);
     D2PoolManagerStrc* pNewManager;
-    if (pGlobalPoolSystem.nFreeManagerIndex) {
-      --pGlobalPoolSystem.nFreeManagerIndex;
-      pNewManager = &pGlobalPoolSystem.pManagers[pGlobalPoolSystem.nManagerIndex[pGlobalPoolSystem.nFreeManagerIndex]];
+    if (sgtMemorySystem.nFreeManagerIndex) {
+      --sgtMemorySystem.nFreeManagerIndex;
+      pNewManager = &sgtMemorySystem.pManagers[sgtMemorySystem.nManagerIndex[sgtMemorySystem.nFreeManagerIndex]];
     } else {
-      if (pGlobalPoolSystem.nManagers >= 8) {
-        LeaveCriticalSection(&pGlobalPoolSystem.pSync);
+      if (sgtMemorySystem.nPoolSystems >= D2POOL_MAX_SYSTEMS) {
+        LeaveCriticalSection(&sgtMemorySystem.pSync);
 #if defined(_WIN32)
         OutOfMemoryHandler("Insufficient pre-allocated pool systems");
         RaiseException(0xe0000001, 0, 0, nullptr);
@@ -694,10 +694,10 @@ int InitPoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nM
         return 0;
       }
 
-      pNewManager = &pGlobalPoolSystem.pManagers[pGlobalPoolSystem.nManagers];
-      ++pGlobalPoolSystem.nManagers;
+      pNewManager = &sgtMemorySystem.pManagers[sgtMemorySystem.nPoolSystems];
+      ++sgtMemorySystem.nPoolSystems;
     }
-    LeaveCriticalSection(&pGlobalPoolSystem.pSync);
+    LeaveCriticalSection(&sgtMemorySystem.pSync);
 
     memset(pNewManager, 0, sizeof(*pNewManager));
     if (pPoolManager) {
@@ -750,7 +750,7 @@ int InitPoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nM
 // 1.14d mac: 002f33fa
 void SetPoolIdForMemoryManager(D2PoolManagerStrc * pMemory, int32_t nPoolId) {
     if (!pMemory) {
-      pMemory = pGlobalPoolSystem.pManagers;
+      pMemory = sgtMemorySystem.pManagers;
     }
     if (!pMemory->nPools) {
       return;
@@ -763,7 +763,7 @@ void SetPoolIdForMemoryManager(D2PoolManagerStrc * pMemory, int32_t nPoolId) {
 
 DWORD GetMemory(D2PoolManagerStrc * pMemory) {
     if (!pMemory) {
-      pMemory = pGlobalPoolSystem.pManagers;
+      pMemory = sgtMemorySystem.pManagers;
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pMemory->pSync);
@@ -774,9 +774,9 @@ DWORD GetMemory(D2PoolManagerStrc * pMemory) {
 
 void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFile, int32_t Line) {
     if (!pMemory) {
-      pMemory = pGlobalPoolSystem.pManagers;
+      pMemory = sgtMemorySystem.pManagers;
     }
-    if (!pGlobalPoolSystem.bInit) {
+    if (!sgtMemorySystem.bInit) {
       InitPoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
     }
     if (pMemory->nPoolId) {
@@ -842,7 +842,7 @@ void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFi
 void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, size_t nAllocSize, char * szFile, int32_t nLine) {
     D2PoolManagerStrc* pManager = pMemory;
     if (!pManager) {
-      pManager = pGlobalPoolSystem.pManagers;
+      pManager = sgtMemorySystem.pManagers;
     }
     if (!pMemoryToRealloc) {
       void* pNew = Memory::Alloc(pMemory, nAllocSize, szFile, nLine);

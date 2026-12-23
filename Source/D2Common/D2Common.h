@@ -5637,7 +5637,7 @@ void __stdcall CopyWaypoint(struct D2WaypointStrc * pWaypoint, struct D2Waypoint
 
 // Globals
 namespace D2Common::DATATBLS::ItemTbls {
-extern D2RunesTxtTableStrc nTxtRunesSize;
+extern D2RunesTxtTableStrc sgtRuneWordsTblDesc;
 } // namespace D2Common::DATATBLS::ItemTbls
 namespace D2Common::ITEMS::Items {
 extern D2DataTableTxtStrc * sgptDataTable;

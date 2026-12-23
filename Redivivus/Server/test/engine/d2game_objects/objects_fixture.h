@@ -29,7 +29,7 @@ inline D2ObjectsTxt * ObjTxt(int nClass) {
 
 // The first objects.txt row with the operate function, or -1.
 inline int FirstWithOperateFn(int nOperateFn, int nFrom = 0) {
-    const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
+    const int nRows = D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount;
     for (int i = nFrom; i < nRows; i++) {
         if ((uint8_t)ObjTxt(i)->bOperateFunction == nOperateFn) {
             return i;

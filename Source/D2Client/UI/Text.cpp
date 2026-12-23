@@ -2216,8 +2216,11 @@ static RECT gnTextBoxExclusionLeft[16] = {}; D2_STATIC_GUARD(gnTextBoxExclusionL
 static RECT gnTextBoxExclusionTop[16] = { 0 }; D2_STATIC_GUARD(gnTextBoxExclusionTop, "gnTextBoxExclusionTop");
 static RECT gnTextBoxExclusionRight[16] = { 0 }; D2_STATIC_GUARD(gnTextBoxExclusionRight, "gnTextBoxExclusionRight");
 static RECT gnTextBoxExclusionBottom[16] = { 0 }; D2_STATIC_GUARD(gnTextBoxExclusionBottom, "gnTextBoxExclusionBottom");
-static D2TextBoxStrc * gpStaticTextPopup = 0; D2_STATIC_GUARD(gpStaticTextPopup, "gpStaticTextPopup");
-static uint32_t gdwTextPopupExpireTime = 0; D2_STATIC_GUARD(gdwTextPopupExpireTime, "gdwTextPopupExpireTime");
+struct D2TextPopupStrc {
+    D2TextBoxStrc * pParsedText;
+    uint32_t dwExpireTime;
+};
+static D2TextPopupStrc sgPopup = {}; D2_STATIC_GUARD(sgPopup, "sgPopup");
 // The text UI state: ONE packed 0x9f-byte object. InitTextDisplaySettings clears it with a single
 // memset(0x007bf1b0, 0, 0x9f) (the Mac SMemZeros the same 0x9f bytes), and members sit at odd addresses
 // (0x007bf23b), which only a packed struct gives.
@@ -3008,14 +3011,14 @@ static bool sConvertCharToWideWithLanguage(uint32_t nLanguage, uint16_t * pwszDe
 }
 
 void __stdcall FreeStaticTextBox() {
-    if (!gpStaticTextPopup) {
+    if (!sgPopup.pParsedText) {
       return;
     }
 
-    D2TextBoxStrc* pPopup = gpStaticTextPopup;
-    sFreeTextLineList(gpStaticTextPopup->pLineList);
+    D2TextBoxStrc* pPopup = sgPopup.pParsedText;
+    sFreeTextLineList(sgPopup.pParsedText->pLineList);
     D2_FREE_AT(pPopup, ".\\UI\\text.cpp", 0x68e);
-    gpStaticTextPopup = 0;
+    sgPopup.pParsedText = 0;
 }
 
 // 1.14d mac: 000f12cb
@@ -6339,10 +6342,10 @@ void __stdcall FreeEverything() {
       sgpTextNodeScrolling = 0;
     }
 
-    if (gpStaticTextPopup) {
-      FreeTextBox(gpStaticTextPopup);
-      D2_FREE_AT(gpStaticTextPopup, ".\\UI\\text.cpp", 0x6e4);
-      gpStaticTextPopup = 0;
+    if (sgPopup.pParsedText) {
+      FreeTextBox(sgPopup.pParsedText);
+      D2_FREE_AT(sgPopup.pParsedText, ".\\UI\\text.cpp", 0x6e4);
+      sgPopup.pParsedText = 0;
     }
     if (sgTextState.pDialogHandle) {
       Dialog::FreeDialogStrc(sgTextState.pDialogHandle);
@@ -6461,14 +6464,14 @@ int __stdcall HandleEscapeKey() {
         sgTextState.pTextDismissCallback = 0;
         return 0;
       }
-      if (!gpStaticTextPopup) {
+      if (!sgPopup.pParsedText) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x947);
         exit(-1);
       }
 
-      FreeTextBox(gpStaticTextPopup);
-      D2_FREE_AT(gpStaticTextPopup, ".\\UI\\text.cpp", 0x949);
-      gpStaticTextPopup = 0;
+      FreeTextBox(sgPopup.pParsedText);
+      D2_FREE_AT(sgPopup.pParsedText, ".\\UI\\text.cpp", 0x949);
+      sgPopup.pParsedText = 0;
       sgTextState.bTextStaticPopupActive = 0;
       sgTextState.pTextStaticPopupBox = 0;
       sgTextState.pTextDismissCallback = 0;
@@ -6684,10 +6687,10 @@ void __fastcall DrawMessageLogAndOverhead(TVIEWDATA * pGameView) {
     if (sgTextState.bTextStaticPopupActive) {
       BOOL bPopupAlive = 1;
       if (sgTextState.pTextStaticPopupBox) {
-        if (gdwTextPopupExpireTime < GetTickCount()) {
+        if (sgPopup.dwExpireTime < GetTickCount()) {
           bPopupAlive = 0;
         } else {
-          sDrawTextBoxWithBorderCheck(gpStaticTextPopup, sgTextState.aTextStaticPopupRect);
+          sDrawTextBoxWithBorderCheck(sgPopup.pParsedText, sgTextState.aTextStaticPopupRect);
         }
       } else {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd02);
@@ -6749,9 +6752,9 @@ void __fastcall ShowNpcDialog(::UNIT * pUnit, uint16_t wDialogStringId, uint32_t
     sgTextState.pTextScrollBoxBuffer = 0;
     if (!pUnit) {
       if (sgTextState.bTextStaticPopupActive) {
-        if (gpStaticTextPopup) {
-          TEXT_FreeTextBoxInline(gpStaticTextPopup);
-          gpStaticTextPopup = 0;
+        if (sgPopup.pParsedText) {
+          TEXT_FreeTextBoxInline(sgPopup.pParsedText);
+          sgPopup.pParsedText = 0;
         }
 
         sgTextState.bTextStaticPopupActive = 0;
@@ -6870,9 +6873,9 @@ void __fastcall ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignToPane
 
 // 1.14d mac: 000f1ada
 void __fastcall ShowStaticTextPopup(uint16_t wStringId) {
-    if (gpStaticTextPopup) {
-      FreeTextBox(gpStaticTextPopup);
-      gpStaticTextPopup = 0;
+    if (sgPopup.pParsedText) {
+      FreeTextBox(sgPopup.pParsedText);
+      sgPopup.pParsedText = 0;
     }
 
     uint16_t* wszString = D2Lang::StrTable::strtable::GetLocaleString(wStringId);
@@ -6881,20 +6884,20 @@ void __fastcall ShowStaticTextPopup(uint16_t wStringId) {
     D2TextLineStrc* pWrappedText = D2Win::Src::D2WinFont::WordWrapString(wszString, &ppTextBox->nLineCount, 0xb4);
     ppTextBox->pLineList = pWrappedText;
     sRecalcTextBoxDimensions(ppTextBox);
-    gpStaticTextPopup = ppTextBox;
+    sgPopup.pParsedText = ppTextBox;
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nSavedFont);
-    if (!gpStaticTextPopup) {
+    if (!sgPopup.pParsedText) {
       return;
     }
 
-    gpStaticTextPopup->nState = 1;
+    sgPopup.pParsedText->nState = 1;
     nSavedFont = D2Lang::Unicode::UNISYS::strlen(wszString);
     nSavedFont = (nSavedFont + 0x19) * 200;
-    gdwTextPopupExpireTime = GetTickCount() + nSavedFont;
+    sgPopup.dwExpireTime = GetTickCount() + nSavedFont;
     sgTextState.pTextStaticPopupBox = 1;
     sgTextState.bTextStaticPopupActive = 1;
-    sgTextState.aTextStaticPopupRect[1] = 100 - (uint32_t)(gpStaticTextPopup->nHeight >> 2);
-    sgTextState.aTextStaticPopupRect[0] = 0x140 - (uint32_t)(gpStaticTextPopup->nWidth >> 1);
+    sgTextState.aTextStaticPopupRect[1] = 100 - (uint32_t)(sgPopup.pParsedText->nHeight >> 2);
+    sgTextState.aTextStaticPopupRect[0] = 0x140 - (uint32_t)(sgPopup.pParsedText->nWidth >> 1);
 }
 
 using ::D2Common::Units::GetClassIdInline;

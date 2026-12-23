@@ -29,7 +29,7 @@ UNIT * SpawnObject(int nClass, int nDx = 4, int nDy = 4) {
 TEST_CASE("units: every objects.txt row spawns with its row, in a mode the row has, and is gone once freed") {
     UNITS_TEST_REQUIRE_WORLD();
     World * pWorld = GetWorld();
-    const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
+    const int nRows = D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount;
     CHECK(nRows == 573);  // objects.txt 1.14d: 573 rows
     int nSpawned = 0;
     for (int nClass = 0; nClass < nRows; nClass++) {

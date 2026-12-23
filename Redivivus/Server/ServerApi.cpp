@@ -48,7 +48,7 @@ struct rd_server {
 };
 
 // Fog's pool managers (Fog/Memory.cpp; its Memory.data.h is Fog's own to include).
-namespace Fog::Memory { extern D2MemoryManagerStrc pGlobalPoolSystem; }
+namespace Fog::Memory { extern D2MemoryManagerStrc sgtMemorySystem; }
 
 namespace Redivivus::Server {
 namespace {
@@ -692,10 +692,10 @@ RD_SERVER_API rd_result RD_CALL rd_server_get_stats(rd_server * pServer, rd_serv
     t.max_pass_us = s.nMaxPassUs;
     // Taken: every manager Fog handed out, less the ones on its free list. Games come and go on
     // this thread, so the two agree here.
-    const D2MemoryManagerStrc & tPools = Fog::Memory::pGlobalPoolSystem;
+    const D2MemoryManagerStrc & tPools = Fog::Memory::sgtMemorySystem;
     t.pool_managers_total = (uint32_t)(sizeof(tPools.pManagers) / sizeof(tPools.pManagers[0]));
     if (tPools.bInit) {
-        t.pool_managers_in_use = (uint32_t)(tPools.nManagers - (int)tPools.nFreeManagerIndex);
+        t.pool_managers_in_use = (uint32_t)(tPools.nPoolSystems - (int)tPools.nFreeManagerIndex);
     }
     memcpy(pOut, &t, pOut->struct_size < sizeof(t) ? pOut->struct_size : sizeof(t));
     return RD_OK;

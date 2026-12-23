@@ -158,8 +158,8 @@ void __stdcall DisconnectFromBnet() {
     }
 
     nCharacterSelectionIndex = 1;
-    MainMenus::D2IniData_launcher->szChannel[0] = 0;
-    /* LPCSTR lpOutputString for OutputDebugStringA */ MainMenus::D2IniData_launcher->szFirstChannel[0] = 0;
+    MainMenus::gptParams->szChannel[0] = 0;
+    /* LPCSTR lpOutputString for OutputDebugStringA */ MainMenus::gptParams->szFirstChannel[0] = 0;
     OutputDebugStringA("Disconnect from BNET\n");
     D2MCPClient::McpConnect::FreeMCP();
     gpBNetCallbacks->pfnDisconnect();
@@ -322,12 +322,12 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * errInfo) {
       pfnOnClose = MainMenus::UIMenuMainMenuAgain;
       break;
       case OOG_ERROR_BNET_ACCOUNT_CHECK:
-        nErrorAddress = Storm::Source::SSTR::SStrCmp(gszOogLastIniStringCache, MainMenus::D2IniData_launcher->szLastBnetAccount, 0x7fffffff);
+        nErrorAddress = Storm::Source::SSTR::SStrCmp(gszOogLastIniStringCache, MainMenus::gptParams->szLastBnetAccount, 0x7fffffff);
       if (!nErrorAddress) {
         gnBnetAccountLoginFailCount++;
       } else {
         gnBnetAccountLoginFailCount = 1;
-        Storm::Source::SSTR::SStrCopy(gszOogLastIniStringCache, MainMenus::D2IniData_launcher->szLastBnetAccount, sizeof(gszOogLastIniStringCache));
+        Storm::Source::SSTR::SStrCopy(gszOogLastIniStringCache, MainMenus::gptParams->szLastBnetAccount, sizeof(gszOogLastIniStringCache));
       }
 
       nTitleStrId = 0x147c;

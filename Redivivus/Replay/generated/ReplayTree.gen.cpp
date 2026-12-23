@@ -141,10 +141,10 @@ bool TreeTxtRange(uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
         return true;
     }
     case 3: {
-        const void * pBase = (const void *)(D2Common::DATATBLS::ObjectTbls::sgpTxtObjects);
+        const void * pBase = (const void *)(D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.pTxtObjects);
         if (!pBase) return false;
         *ppBase = pBase;
-        *pnCount = (uint32_t)(D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize);
+        *pnCount = (uint32_t)(D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount);
         return true;
     }
     case 4: {

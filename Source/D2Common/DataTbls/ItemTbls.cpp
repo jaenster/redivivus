@@ -10,7 +10,6 @@
 #include "Source/D2Common/D2Common.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/D2CommonRoot.h"
-#include "Source/D2Common/DataTbls/ItemTbls.data.h"
 #include "Source/D2Common/DataTbls/TokTbls.data.h"
 #include "Source/D2Common/Logging/ProfCore.data.h"
 #include "Source/D2Headers/D2Arch.h"
@@ -45,12 +44,11 @@ typedef int (__fastcall *CalcGetLinkerIndex_t)(char * szText, int * pOutHasResol
 static unsigned int gItemCommon_i_ItemTypeId = 0x646461; D2_STATIC_GUARD(gItemCommon_i_ItemTypeId, "gItemCommon_i_ItemTypeId");
 static D2ItemsTableStrc sgtItemStatsDataTblDesc = {}; D2_STATIC_GUARD(sgtItemStatsDataTblDesc, "sgtItemStatsDataTblDesc");
 static D2ItemsTableStrc sgpTxtItems = {}; D2_STATIC_GUARD(sgpTxtItems, "sgpTxtItems");
-uint16_t * gpItemIndexOldToCurrent = 0; D2_GLOBAL_GUARD(gpItemIndexOldToCurrent, "gpItemIndexOldToCurrent");
 namespace D2Common::DATATBLS::ItemTbls {
 D2MagicAffixTableStrc sgtMagicItemModsDataTblDesc = {}; D2_GLOBAL_GUARD(sgtMagicItemModsDataTblDesc, "D2Common::DATATBLS::ItemTbls::sgtMagicItemModsDataTblDesc");
 D2MagicAffixTableStrc pTxtMagicAffixes = {}; D2_GLOBAL_GUARD(pTxtMagicAffixes, "D2Common::DATATBLS::ItemTbls::pTxtMagicAffixes");
 D2GemsTableStrc sgtGemItemModsDataTblDesc = {}; D2_GLOBAL_GUARD(sgtGemItemModsDataTblDesc, "D2Common::DATATBLS::ItemTbls::sgtGemItemModsDataTblDesc");
-D2RunesTxtTableStrc nTxtRunesSize = {}; D2_GLOBAL_GUARD(nTxtRunesSize, "D2Common::DATATBLS::ItemTbls::nTxtRunesSize");
+D2RunesTxtTableStrc sgtRuneWordsTblDesc = {}; D2_GLOBAL_GUARD(sgtRuneWordsTblDesc, "D2Common::DATATBLS::ItemTbls::sgtRuneWordsTblDesc");
 } // namespace D2Common::DATATBLS::ItemTbls
 static D2RareAffixTableStrc sgtRareItemModsDataTblDesc = {}; D2_STATIC_GUARD(sgtRareItemModsDataTblDesc, "sgtRareItemModsDataTblDesc");
 static D2RareAffixTableStrc pTxtRareAffixes = {}; D2_STATIC_GUARD(pTxtRareAffixes, "pTxtRareAffixes");
@@ -350,8 +348,8 @@ void __fastcall AllocTxtItems(D2PoolManagerStrc * pMemory) {
       }
     }
 
-    gpItemIndexOldToCurrent = (uint16_t*)D2_ALLOC_POOL_AT(nullptr, sgtItemStatsDataTblDesc.nSize * 2, ".\\DATATBLS\\ItemTbls.cpp", 0x1af);
-    memset(gpItemIndexOldToCurrent, 0, sgtItemStatsDataTblDesc.nSize * 2);
+    sgtItemStatsDataTblDesc.pwIndexOldToCurrent = (uint16_t*)D2_ALLOC_POOL_AT(nullptr, sgtItemStatsDataTblDesc.nSize * 2, ".\\DATATBLS\\ItemTbls.cpp", 0x1af);
+    memset(sgtItemStatsDataTblDesc.pwIndexOldToCurrent, 0, sgtItemStatsDataTblDesc.nSize * 2);
     i = 0;
     if (sgtItemStatsDataTblDesc.nSize <= 0) {
       return;
@@ -361,7 +359,7 @@ void __fastcall AllocTxtItems(D2PoolManagerStrc * pMemory) {
     nTxtByteOffset = 0;
     do {
       if (!pRow->wVersion) {
-        gpItemIndexOldToCurrent[nTxtByteOffset] = (uint16_t)i;
+        sgtItemStatsDataTblDesc.pwIndexOldToCurrent[nTxtByteOffset] = (uint16_t)i;
         nTxtByteOffset++;
       }
 
@@ -377,8 +375,8 @@ void __stdcall FreeTxtItems() {
     if (sgtItemStatsDataTblDesc.ptItemStats) {
       D2_FREE_POOL_AT(nullptr, sgtItemStatsDataTblDesc.ptItemStats, ".\\DATATBLS\\ItemTbls.cpp", 0x1c8);
     }
-    if (gpItemIndexOldToCurrent) {
-      D2_FREE_POOL_AT(nullptr, gpItemIndexOldToCurrent, ".\\DATATBLS\\ItemTbls.cpp", 0x1cb);
+    if (sgtItemStatsDataTblDesc.pwIndexOldToCurrent) {
+      D2_FREE_POOL_AT(nullptr, sgtItemStatsDataTblDesc.pwIndexOldToCurrent, ".\\DATATBLS\\ItemTbls.cpp", 0x1cb);
     }
 
     sgtItemStatsDataTblDesc.ptItemStats = 0;
@@ -399,12 +397,12 @@ uint32_t __stdcall MapOldItemIndexToCurrent(int32_t nOldItemIndex) {
     if (nOldItemIndex < 0) {
       return -1;
     }
-    if (!gpItemIndexOldToCurrent) {
+    if (!sgtItemStatsDataTblDesc.pwIndexOldToCurrent) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e2);
       exit(-1);
     }
 
-    return (uint32_t)gpItemIndexOldToCurrent[nOldItemIndex];
+    return (uint32_t)sgtItemStatsDataTblDesc.pwIndexOldToCurrent[nOldItemIndex];
 }
 
 // 1.14d mac: 00142ba4
@@ -1824,7 +1822,7 @@ static BOOL __stdcall sCheckIfDataFileExists(char * szFileName, D2PoolManagerStr
     return 1;
 }
 
-// Builds the Runes.txt (rune word) data table for D2Common. Defines the column schema (name, rune name, complete/server flags, itype1-6/etype1-3 item-type filters linked to ItemTypes, rune1-6 base codes linked to Items, and 7 t1code/param/min/max stat triplets linked to Properties), loads "runessrv" (.txt/.bin/.xls, halting via Fog ErrorManager if none found), compiles it into pTxtRunes (stride 0x120, count nTxtRunesSize), then resolves each row's "complete" string-table key into its string id at offset 0x82. ECX = pool manager. No return.
+// Builds the Runes.txt (rune word) data table for D2Common. Defines the column schema (name, rune name, complete/server flags, itype1-6/etype1-3 item-type filters linked to ItemTypes, rune1-6 base codes linked to Items, and 7 t1code/param/min/max stat triplets linked to Properties), loads "runessrv" (.txt/.bin/.xls, halting via Fog ErrorManager if none found), compiles it into pTxtRunes (stride 0x120, count sgtRuneWordsTblDesc), then resolves each row's "complete" string-table key into its string id at offset 0x82. ECX = pool manager. No return.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00144ae1
 void __fastcall AllocTxtRunes(D2PoolManagerStrc * pMemory) {
@@ -1900,16 +1898,16 @@ void __fastcall AllocTxtRunes(D2PoolManagerStrc * pMemory) {
         exit(-1);
       }
 
-      nTxtRunesSize.pTable = (D2RunesTxt*)DataTbls::CompileTxt(pMemory, "runes", aFieldDefs, &nTxtRunesSize.nSize, 0x120);
+      sgtRuneWordsTblDesc.pTable = (D2RunesTxt*)DataTbls::CompileTxt(pMemory, "runes", aFieldDefs, &sgtRuneWordsTblDesc.nSize, 0x120);
       pStringOut = 0;
       // codegen-chosen: walk the table by byte offset (table + offset, as the original adds them)
-      if (nRuneIdx < nTxtRunesSize.nSize) {
+      if (nRuneIdx < sgtRuneWordsTblDesc.nSize) {
         pMemory = 0;
         do {
-          ((D2RunesTxt*)((char*)nTxtRunesSize.pTable + (intptr_t)pMemory))->wStringId = D2Lang::StrTable::strtable::FindString((uint8_t*)((D2RunesTxt*)((char*)nTxtRunesSize.pTable + (intptr_t)pMemory))->name, &pStringOut);
+          ((D2RunesTxt*)((char*)sgtRuneWordsTblDesc.pTable + (intptr_t)pMemory))->wStringId = D2Lang::StrTable::strtable::FindString((uint8_t*)((D2RunesTxt*)((char*)sgtRuneWordsTblDesc.pTable + (intptr_t)pMemory))->name, &pStringOut);
           pMemory = (D2PoolManagerStrc*)((char*)pMemory + sizeof(D2RunesTxt));
           nRuneIdx++;
-        } while (nRuneIdx < nTxtRunesSize.nSize);
+        } while (nRuneIdx < sgtRuneWordsTblDesc.nSize);
       }
 
       return;
@@ -1918,23 +1916,23 @@ void __fastcall AllocTxtRunes(D2PoolManagerStrc * pMemory) {
 
 // 1.14d mac: 00144ccc
 void __stdcall FreeRunes() {
-    DataTbls::UnloadBin(nTxtRunesSize.pTable);
+    DataTbls::UnloadBin(sgtRuneWordsTblDesc.pTable);
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTables.pTxtRunesLink);
 }
 
 // 1.14d mac: 00144cff
 D2RunesTxtTableStrc * __stdcall GetRuneTableSize() {
-    return &nTxtRunesSize;
+    return &sgtRuneWordsTblDesc;
 }
 
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00144d10
 void __stdcall CopyRunewordRecord(int32_t nRunewordId, char * pSourceRecord) {
-    if (nTxtRunesSize.nSize <= nRunewordId) {
+    if (sgtRuneWordsTblDesc.nSize <= nRunewordId) {
       size_t nNewAllocSize = (nRunewordId * 9 + 9) * 0x20;
-      void* pOldTable = nTxtRunesSize.pTable;
+      void* pOldTable = sgtRuneWordsTblDesc.pTable;
       if (gbTxtAllocCountHeader) {
-        pOldTable = &nTxtRunesSize.pTable[-1].t1max7;
+        pOldTable = &sgtRuneWordsTblDesc.pTable[-1].t1max7;
         nNewAllocSize += 4;
       }
 
@@ -1944,17 +1942,17 @@ void __stdcall CopyRunewordRecord(int32_t nRunewordId, char * pSourceRecord) {
         pTable = (D2RunesTxt*)((char*)pTable + 4);
       }
 
-      nTxtRunesSize.pTable = pTable;
-      memset(pTable + nTxtRunesSize.nSize, 0, (nRunewordId - nTxtRunesSize.nSize) * sizeof(D2RunesTxt));
-      nTxtRunesSize.nSize = nRunewordId + 1;
+      sgtRuneWordsTblDesc.pTable = pTable;
+      memset(pTable + sgtRuneWordsTblDesc.nSize, 0, (nRunewordId - sgtRuneWordsTblDesc.nSize) * sizeof(D2RunesTxt));
+      sgtRuneWordsTblDesc.nSize = nRunewordId + 1;
     }
 
-    memcpy(&nTxtRunesSize.pTable[nRunewordId], pSourceRecord, sizeof(D2RunesTxt));
+    memcpy(&sgtRuneWordsTblDesc.pTable[nRunewordId], pSourceRecord, sizeof(D2RunesTxt));
 }
 
 D2RunesTxt * __stdcall GetRunewordTxtRecord(int32_t nRunewordId) {
-    if (nRunewordId > 0 && nRunewordId < nTxtRunesSize.nSize) {
-      return nTxtRunesSize.pTable + nRunewordId;
+    if (nRunewordId > 0 && nRunewordId < sgtRuneWordsTblDesc.nSize) {
+      return sgtRuneWordsTblDesc.pTable + nRunewordId;
     }
 
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x972);

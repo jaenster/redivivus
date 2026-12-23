@@ -64,7 +64,7 @@ TEST_CASE("d2game objects: every quest-free operate handler sets the mode object
     OBJECTS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "ObjOperate");
     REQUIRE(tPlayer.Ok());
-    const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
+    const int nRows = D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount;
     int nOperated = 0;
     for (int nClass = 0; nClass < nRows; nClass++) {
         D2ObjectsTxt * pTxt = ObjTxt(nClass);
@@ -176,7 +176,7 @@ TEST_CASE("d2game objects: every object's state goes to a client as a 12-byte SC
     OBJECTS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(0, "ObjState");
     REQUIRE(tPlayer.Ok());
-    const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
+    const int nRows = D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount;
     int nSent = 0;
     for (int nClass = 0; nClass < nRows; nClass++) {
         if (InitNeedsQuests(nClass)) {

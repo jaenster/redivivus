@@ -185,6 +185,7 @@ struct D2ItemsTableStrc {
     /* 0x14 */ int nArmorSize;
     /* 0x18 */ struct D2ItemsTxt * pMisc;
     /* 0x1C */ int nMiscSize;
+    /* 0x20 */ uint16_t * pwIndexOldToCurrent;
 };
 
 #endif // D2_DEFINED_D2ItemsTableStrc

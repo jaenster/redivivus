@@ -33,7 +33,7 @@ namespace D2Launch::MainMenus {
 extern int32_t gaMenuFormFontParamsFont3[2];
 extern int32_t gaMenuFormFontParamsFont2[2];
 extern int32_t gaMenuFormFontParamsFont7[2];
-extern D2IniConfigStrc * D2IniData_launcher;
+extern D2IniConfigStrc * gptParams;
 extern eOogCurrentCharSelectionMode OogCurrentCharSelectionMode;
 } // namespace D2Launch::MainMenus
 #endif // D2_MODULE_D2Launch

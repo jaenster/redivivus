@@ -125,6 +125,7 @@ struct D2ItemsTableStrc {
     /* 0x14 */ int nArmorSize;
     /* 0x18 */ struct D2ItemsTxt * pMisc;
     /* 0x1C */ int nMiscSize;
+    /* 0x20 */ uint16_t * pwIndexOldToCurrent;
 };
 
 #endif // D2_DEFINED_D2ItemsTableStrc
@@ -313,7 +314,7 @@ BOOL __fastcall CheckItemTypeRecursive(int32_t nItemTypeId, int32_t nTargetTypeI
 void __fastcall AllocTxtItemtypes(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 void __stdcall FreeItemTypes();
-// Builds the Runes.txt (rune word) data table for D2Common. Defines the column schema (name, rune name, complete/server flags, itype1-6/etype1-3 item-type filters linked to ItemTypes, rune1-6 base codes linked to Items, and 7 t1code/param/min/max stat triplets linked to Properties), loads "runessrv" (.txt/.bin/.xls, halting via Fog ErrorManager if none found), compiles it into pTxtRunes (stride 0x120, count nTxtRunesSize), then resolves each row's "complete" string-table key into its string id at offset 0x82. ECX = pool manager. No return.
+// Builds the Runes.txt (rune word) data table for D2Common. Defines the column schema (name, rune name, complete/server flags, itype1-6/etype1-3 item-type filters linked to ItemTypes, rune1-6 base codes linked to Items, and 7 t1code/param/min/max stat triplets linked to Properties), loads "runessrv" (.txt/.bin/.xls, halting via Fog ErrorManager if none found), compiles it into pTxtRunes (stride 0x120, count sgtRuneWordsTblDesc), then resolves each row's "complete" string-table key into its string id at offset 0x82. ECX = pool manager. No return.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 void __fastcall AllocTxtRunes(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeRunes();

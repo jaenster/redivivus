@@ -4091,7 +4091,7 @@ static D2ControlStrc * gpCtlCreateCharHardcoreCheckbox = 0; D2_STATIC_GUARD(gpCt
 static ::D2WinButton * gpCtlCreateCharExpansionCheckbox = 0; D2_STATIC_GUARD(gpCtlCreateCharExpansionCheckbox, "gpCtlCreateCharExpansionCheckbox");
 static ::D2WinTextBox * gpCtlCreateCharOKButton = 0; D2_STATIC_GUARD(gpCtlCreateCharOKButton, "gpCtlCreateCharOKButton");
 namespace D2Launch::MainMenus {
-D2IniConfigStrc * D2IniData_launcher = 0; D2_GLOBAL_GUARD(D2IniData_launcher, "D2Launch::MainMenus::D2IniData_launcher");
+D2IniConfigStrc * gptParams = 0; D2_GLOBAL_GUARD(gptParams, "D2Launch::MainMenus::gptParams");
 } // namespace D2Launch::MainMenus
 static ::D2WinTextBox * gpCtlClassDescriptionTooltipPrimary = 0; D2_STATIC_GUARD(gpCtlClassDescriptionTooltipPrimary, "gpCtlClassDescriptionTooltipPrimary");
 static ::D2WinTextBox * gpCtlClassDescriptionTooltipSecondary = 0; D2_STATIC_GUARD(gpCtlClassDescriptionTooltipSecondary, "gpCtlClassDescriptionTooltipSecondary");
@@ -5227,15 +5227,15 @@ void __stdcall UIMenuCreateBattleNetAccount() {
     gpBnetAccountEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x54);
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetAccountEditBox, CheckGameNameChar);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetAccountEditBox, 0x10);
-    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetAccountEditBox, D2IniData_launcher->szLastBnetAccount);
+    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetAccountEditBox, gptParams->szLastBnetAccount);
     gpBnetPasswordEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x55);
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetPasswordEditBox, EditBoxFilterBnetAccountFormsPassword);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetPasswordEditBox, 0xd);
-    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetPasswordEditBox, D2IniData_launcher->szBnetPassword);
+    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetPasswordEditBox, gptParams->szBnetPassword);
     gpBnetPasswordConfirmEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x56);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetPasswordConfirmEditBox, 0xd);
-    if (D2IniData_launcher->szLastBnetAccount[0] != '\0') {
-      if (D2IniData_launcher->szBnetPassword[0] != '\0') {
+    if (gptParams->szLastBnetAccount[0] != '\0') {
+      if (gptParams->szBnetPassword[0] != '\0') {
         D2Win::Src::D2WinMain::SetFocusedControl(&gpBnetPasswordConfirmEditBox->sControl);
       } else {
         D2Win::Src::D2WinMain::SetFocusedControl(&gpBnetPasswordEditBox->sControl);
@@ -5439,7 +5439,7 @@ void __stdcall ValidatePasswordChangeForm() {
 // Provenance: asm 00430750..00430762 (RET 4); fpOnPressCallback of gaPredefinedForms[192]/[194]/[196]; label text set at 00435848.
 // 1.14d mac: 002c3768
 BOOL __stdcall OnPressToggleLadderFlag(D2ControlMsg * pControlMsg) {
-    D2IniData_launcher->eCTEMP_eD2PlayerStatus ^= PLAYERSTATUS_Ladder;
+    gptParams->eCTEMP_eD2PlayerStatus ^= PLAYERSTATUS_Ladder;
     return 1;
 }
 
@@ -5453,7 +5453,7 @@ BOOL __stdcall OnPressToggleExpansionFlag(D2ControlMsg * pControlMsg) {
     }
 
     /* Expansion game: toggle PLAYERSTATUS_Expansion. Label
-                         MAINMENU_ToggleExpansionFlag marks self JNZ target (00430777). */ D2IniData_launcher->eCTEMP_eD2PlayerStatus ^= PLAYERSTATUS_Expansion;
+                         MAINMENU_ToggleExpansionFlag marks self JNZ target (00430777). */ gptParams->eCTEMP_eD2PlayerStatus ^= PLAYERSTATUS_Expansion;
     return 1;
 }
 
@@ -6371,43 +6371,43 @@ int __stdcall CreateGameServerThreadPump(int nFrameIndex) {
 
 // 1.14d mac: 002c7896
 static void sSetSelectedClassInINI(PLAYER_CLASS ePlayerClass) {
-    D2IniData_launcher->eCTEMP_eD2PlayerClassID = ePlayerClass;
-    D2IniData_launcher->bAMAZON = false;
-    D2IniData_launcher->bBARBARIAN = false;
-    D2IniData_launcher->bNECROMANCER = false;
-    D2IniData_launcher->bPALADIN = false;
-    D2IniData_launcher->bSORCERESS = false;
-    D2IniData_launcher->bDRUID = false;
-    D2IniData_launcher->bASSASSIN = false;
+    gptParams->eCTEMP_eD2PlayerClassID = ePlayerClass;
+    gptParams->bAMAZON = false;
+    gptParams->bBARBARIAN = false;
+    gptParams->bNECROMANCER = false;
+    gptParams->bPALADIN = false;
+    gptParams->bSORCERESS = false;
+    gptParams->bDRUID = false;
+    gptParams->bASSASSIN = false;
     if (ePlayerClass == CLASS_AMAZON) {
-      D2IniData_launcher->bAMAZON = true;
+      gptParams->bAMAZON = true;
       return;
     }
     if (ePlayerClass == CLASS_BARBARIAN) {
-      D2IniData_launcher->bBARBARIAN = true;
+      gptParams->bBARBARIAN = true;
       return;
     }
     if (ePlayerClass == CLASS_NECROMANCER) {
-      D2IniData_launcher->bNECROMANCER = true;
+      gptParams->bNECROMANCER = true;
       return;
     }
     if (ePlayerClass == CLASS_PALADIN) {
-      D2IniData_launcher->bPALADIN = true;
+      gptParams->bPALADIN = true;
       return;
     }
     if (ePlayerClass == CLASS_SORCERESS) {
-      D2IniData_launcher->bSORCERESS = true;
+      gptParams->bSORCERESS = true;
       return;
     }
     if (ePlayerClass == CLASS_DRUID) {
-      D2IniData_launcher->bDRUID = true;
+      gptParams->bDRUID = true;
       return;
     }
     if (ePlayerClass != CLASS_ASSASSIN) {
       return;
     }
 
-    D2IniData_launcher->bASSASSIN = true;
+    gptParams->bASSASSIN = true;
 }
 
 BOOL __stdcall OnPressGotoCharacterSelect2(D2ControlMsg * pControlMsg) {
@@ -6464,18 +6464,18 @@ static void sSaveAccountAndPasswordToINI(D2ControlStrc * pAccountEditBox, D2Cont
     uint16_t* pwszValue;
     if (pAccountEditBox) {
       pwszValue = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(pAccountEditBox);
-      D2Lang::Unicode::UNISYS::WideToMultiByte(D2IniData_launcher->szLastBnetAccount, (uint16_t*)pwszValue, 0x100);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(gptParams->szLastBnetAccount, (uint16_t*)pwszValue, 0x100);
     }
     if (!pIpEditBox) {
       return;
     }
 
     pwszValue = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(pIpEditBox);
-    D2Lang::Unicode::UNISYS::WideToMultiByte(D2IniData_launcher->szBnetPassword, (uint16_t*)pwszValue, 0x100);
-    int nPasswordHash = Storm::Source::SSTR::SStrHashHT((uint8_t*)D2IniData_launcher->szBnetPassword);
-    *(int*)D2IniData_launcher->abPasswordHashAndLength = nPasswordHash;
-    uint32_t nPasswordLength = Storm::Source::SSTR::SStrLen(D2IniData_launcher->szBnetPassword);
-    *(uint32_t*)(D2IniData_launcher->abPasswordHashAndLength + 4) = nPasswordLength;
+    D2Lang::Unicode::UNISYS::WideToMultiByte(gptParams->szBnetPassword, (uint16_t*)pwszValue, 0x100);
+    int nPasswordHash = Storm::Source::SSTR::SStrHashHT((uint8_t*)gptParams->szBnetPassword);
+    *(int*)gptParams->abPasswordHashAndLength = nPasswordHash;
+    uint32_t nPasswordLength = Storm::Source::SSTR::SStrLen(gptParams->szBnetPassword);
+    *(uint32_t*)(gptParams->abPasswordHashAndLength + 4) = nPasswordLength;
 }
 
 // Shows password change UI. Sets gbPasswordChangeInProgress flag, creates form with old/new password fields, email input. Validates Battle.net connectivity before showing.
@@ -6508,7 +6508,7 @@ void __stdcall UIMenuChangePassword() {
     gpBnetAccountEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x59);
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetAccountEditBox, CheckGameNameChar);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetAccountEditBox, 0x10);
-    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetAccountEditBox, D2IniData_launcher->szLastBnetAccount);
+    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetAccountEditBox, gptParams->szLastBnetAccount);
     gpBnetPasswordEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x5a);
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetPasswordEditBox, EditBoxFilterBnetAccountFormsPassword);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetPasswordEditBox, 0xd);
@@ -6516,7 +6516,7 @@ void __stdcall UIMenuChangePassword() {
     D2Win::Src::D2WinEditBox::SetMaxLength(gpCtlChangePasswordInput, 0xd);
     gpBnetPasswordConfirmEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x5c);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetPasswordConfirmEditBox, 0xd);
-    if (D2IniData_launcher->szLastBnetAccount[0] != '\0') {
+    if (gptParams->szLastBnetAccount[0] != '\0') {
       D2Win::Src::D2WinMain::SetFocusedControl(&gpBnetPasswordEditBox->sControl);
     } else {
       D2Win::Src::D2WinMain::SetFocusedControl(&gpBnetAccountEditBox->sControl);
@@ -6538,7 +6538,7 @@ BOOL __stdcall OnPressChangePassword(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002c1ee2
 BOOL __stdcall OnPressSaveAccountNameAndShowDisconnected(D2ControlMsg * pControlMsg) {
     uint16_t* pwszSrc = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpBnetAccountEditBox->sControl);
-    D2Lang::Unicode::UNISYS::WideToMultiByte(D2IniData_launcher->szLastBnetAccount, (uint16_t*)pwszSrc, 0x100);
+    D2Lang::Unicode::UNISYS::WideToMultiByte(gptParams->szLastBnetAccount, (uint16_t*)pwszSrc, 0x100);
     UIMenuYouWereDisconnectedFromBattleNet2();
     return 1;
 }
@@ -6614,7 +6614,7 @@ uint32_t __fastcall ConnectToRealm(uint8_t * pszRealmName, int32_t bSilent) {
     uint32_t nResult;
     if (*pszRealmName) {
       uint8_t* pbName;
-      pszIniValue = D2IniData_launcher->szCharacterRealm;
+      pszIniValue = gptParams->szCharacterRealm;
       pbName = pszRealmName;
       if (*pszIniValue != '\0') {
         nCmp = strcmp((char*)pbName, pszIniValue);
@@ -6633,8 +6633,8 @@ uint32_t __fastcall ConnectToRealm(uint8_t * pszRealmName, int32_t bSilent) {
     D2MCPClient::McpConnect::FreeMCP();
     gnMCPConnectThreadHandle = 0;
     if (!*pszRealmName) {
-      D2IniData_launcher->szCharacterRealm[0] = '\0';
-      D2IniData_launcher->szREALM[0] = '\0';
+      gptParams->szCharacterRealm[0] = '\0';
+      gptParams->szREALM[0] = '\0';
       if (!bSilent) {
         FormsFreeList();
       }
@@ -6658,8 +6658,8 @@ uint32_t __fastcall ConnectToRealm(uint8_t * pszRealmName, int32_t bSilent) {
       return 2;
     }
 
-    Storm::Source::SSTR::SStrCopy(D2IniData_launcher->szCharacterRealm, (char*)pszRealmName, 0x100);
-    Storm::Source::SSTR::SStrCopy(D2IniData_launcher->szREALM, (char*)pszRealmName, 0x100);
+    Storm::Source::SSTR::SStrCopy(gptParams->szCharacterRealm, (char*)pszRealmName, 0x100);
+    Storm::Source::SSTR::SStrCopy(gptParams->szREALM, (char*)pszRealmName, 0x100);
     D2MCPClient::McpConnect::MCPConnectCreateThread((uint32_t*)(pnLogonResult + 1));
     nResult = 3;
     if (!bSilent) {
@@ -7125,7 +7125,7 @@ void __stdcall UIMenuMainMenu() {
     D2ControlStrc* pCtlOther;
     char szVersionText[64];
     Launcher::DisconnectFromBnet();
-    D2IniData_launcher->szSERVERIP[0] = '\0';
+    gptParams->szSERVERIP[0] = '\0';
     Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     if (bIsExpansion) {
@@ -7154,7 +7154,7 @@ void __stdcall UIMenuMainMenu() {
     FormsCreateAnyFormFromListExEx(0xf);
     ::D2WinTextBox* pCtlVersionText = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x115);
     uint32_t nVersionLen = Storm::Source::SSTR::SStrPrintf(szVersionText, sizeof(szVersionText), "v %d.%d%c", 1, 0xe, 'd');
-    if (D2IniData_launcher->bBUILD) {
+    if (gptParams->bBUILD) {
       Storm::Source::SSTR::SStrPrintf(szVersionText + nVersionLen, 0x40 - nVersionLen, " %d", 0x47);
     }
 
@@ -7488,13 +7488,13 @@ int __stdcall ClickOnClassCreate(D2ControlMsg * pControlMsg) {
         D2Win::Src::D2WinButton::SetPressed(gpCtlCreateCharExpansionCheckbox, 1);
       }
 
-      D2IniData_launcher->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Expansion;
+      gptParams->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Expansion;
     }
 
     apply_bnet_state:
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
       D2Win::Src::D2WinButton::SetPressed(gpCtlCreateCharLadderCheckbox, 1);
-      D2IniData_launcher->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Ladder;
+      gptParams->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Ladder;
     }
     return 1;
 }
@@ -7607,7 +7607,7 @@ BOOL __stdcall OnPressPlayIntroCinematic(D2ControlMsg * pControlMsg) {
     BOOL bVideoMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles(MainMenus::RequiredUserAction, 0, 0);
     if (!bVideoMpqLoaded) {
       D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
-      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, D2IniData_launcher);
+      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, gptParams);
       return 0;
     }
 
@@ -7621,7 +7621,7 @@ BOOL __stdcall OnPressPlayAct2StartCinematic(D2ControlMsg * pControlMsg) {
     BOOL bVideoMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles(MainMenus::RequiredUserAction, 0, 0);
     if (!bVideoMpqLoaded) {
       D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
-      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, D2IniData_launcher);
+      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, gptParams);
       return 0;
     }
 
@@ -7635,7 +7635,7 @@ BOOL __stdcall OnPressPlayAct3StartCinematic(D2ControlMsg * pControlMsg) {
     BOOL bVideoMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles(MainMenus::RequiredUserAction, 0, 0);
     if (!bVideoMpqLoaded) {
       D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
-      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, D2IniData_launcher);
+      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, gptParams);
       return 0;
     }
 
@@ -7649,7 +7649,7 @@ BOOL __stdcall OnPressPlayAct4StartCinematic(D2ControlMsg * pControlMsg) {
     BOOL bVideoMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles(MainMenus::RequiredUserAction, 0, 0);
     if (!bVideoMpqLoaded) {
       D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
-      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, D2IniData_launcher);
+      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, gptParams);
       return 0;
     }
 
@@ -7663,7 +7663,7 @@ BOOL __stdcall OnPressPlayAct4EndCinematic(D2ControlMsg * pControlMsg) {
     BOOL bVideoMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles(MainMenus::RequiredUserAction, 0, 0);
     if (!bVideoMpqLoaded) {
       D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
-      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, D2IniData_launcher);
+      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, gptParams);
       return 0;
     }
 
@@ -7674,9 +7674,9 @@ BOOL __stdcall OnPressPlayAct4EndCinematic(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002c22a7
 BOOL __stdcall OnPressPlayExpansionIntroCinematic(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
-    BOOL bVideoMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, D2IniData_launcher);
+    BOOL bVideoMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, gptParams);
     if (!bVideoMpqLoaded) {
-      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, D2IniData_launcher);
+      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, gptParams);
     }
 
     sUIMenuPlayCutScene("%s\\video\\%s\\D2x_Intro_%s.bik", pControlMsg);
@@ -7686,9 +7686,9 @@ BOOL __stdcall OnPressPlayExpansionIntroCinematic(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002c2322
 BOOL __stdcall OnPressPlayExpansionOutroCinematic(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
-    BOOL bVideoMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, D2IniData_launcher);
+    BOOL bVideoMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, gptParams);
     if (!bVideoMpqLoaded) {
-      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, D2IniData_launcher);
+      D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, gptParams);
     }
 
     sUIMenuPlayCutScene("%s\\video\\%s\\D2x_Out_%s.bik", pControlMsg);
@@ -7698,7 +7698,7 @@ BOOL __stdcall OnPressPlayExpansionOutroCinematic(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002c21f6
 BOOL __stdcall OnPressReloadMediaMpqAndReturnToMainMenu(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
-    D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, D2IniData_launcher);
+    D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)InsertPlayCd, (::fpRequiredUserAction)InsertExpansionCd, 0, gptParams);
     int nMusicOption = D2Sound::Src::D2SoundFast::GetOptionsMusic();
     if (nMusicOption) {
       D2Sound::Src::D2SoundFast::SetMusicEnabled(1);
@@ -7799,7 +7799,7 @@ BOOL __stdcall UIMenuConnectToServerCallback(D2ControlStrc * pUnusedArg) {
     }
 
     pszResolvedIp = szServerAddress;
-    char* pszServerIpDst = D2IniData_launcher->szSERVERIP;
+    char* pszServerIpDst = gptParams->szSERVERIP;
     strcpy(pszServerIpDst, szServerAddress);
     UIMenuPleaseWaitWithCancelButton();
     D2Win::Src::D2WinMain::MessagePump(ClearLoopFlagPump);
@@ -7821,8 +7821,8 @@ BOOL __stdcall UIMenuConnectToServerCallback(D2ControlStrc * pUnusedArg) {
     FormsFreeList();
     if (!gnMainMenuConnectFlag) {
       OogCurrentCharSelectionMode = CHAR_SELECTION_TCP_IP;
-      D2IniData_launcher->nGAMETYPE = GAMETYPE_LAN_JOIN;
-      D2IniData_launcher->nJOINID = 1;
+      gptParams->nGAMETYPE = GAMETYPE_LAN_JOIN;
+      gptParams->nJOINID = 1;
       D2Sound::Src::D2SoundFast::FadeOutAllSoundEffects();
       FormsFreeLists();
       CharSel::UIMenuCharacterSelectAllGameTypes();
@@ -7870,9 +7870,9 @@ uint32_t __fastcall UpgradeCharacterToExpansion(D2CharSelStrc * pCharSel, uint8_
 int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerStatus pPlayerStatus, PLAYER_CLASS nClassId, char * pRealm) {
     // codegen-chosen: each launch mode keeps its own arena-flag block and exit, as the original duplicates them
     const int bHasRealm = *pRealm != '\0';
-    strcpy(D2IniData_launcher->szNAME, charName->szCharname);
-    strcpy(D2IniData_launcher->szREALM, pRealm);
-    D2IniData_launcher->eCTEMP_eD2PlayerStatus = pPlayerStatus;
+    strcpy(gptParams->szNAME, charName->szCharname);
+    strcpy(gptParams->szREALM, pRealm);
+    gptParams->eCTEMP_eD2PlayerStatus = pPlayerStatus;
     sSetSelectedClassInINI(nClassId);
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_BNET || OogCurrentCharSelectionMode == CHAR_SELECTION_BNET_OPEN_Unsure) {
       if (!Launcher::gpBNetCallbacks->pfnIsSocketConnected()) {
@@ -7880,36 +7880,36 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
         if (!Launcher::ConnectToBattleNet()) {
           return 0;
         }
-        if (!Launcher::EnterEmailMessagePumper(D2IniData_launcher, 0, 0)) {
+        if (!Launcher::EnterEmailMessagePumper(gptParams, 0, 0)) {
           return 0;
         }
       }
     }
 
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_SP) {
-      D2IniData_launcher->nScreenToShow = 1;
+      gptParams->nScreenToShow = 1;
       gnSelectedCharGameState = 1;
-      D2IniData_launcher->nGAMETYPE = GT_SINGLE_PLAYER;
-      D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
+      gptParams->nGAMETYPE = GT_SINGLE_PLAYER;
+      gptParams->eArenaFlags = ARENAFLAG_ClientUpdate;
       if (pPlayerStatus & PLAYERSTATUS_Hardcore) {
-        D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
+        gptParams->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
       }
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
-        D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        gptParams->eArenaFlags |= ARENAFLAG_Expansion;
       }
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
       return 1;
     }
 
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_TCP_IP) {
-      D2IniData_launcher->nScreenToShow = 3;
+      gptParams->nScreenToShow = 3;
       gnSelectedCharGameState = 1;
-      D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
+      gptParams->eArenaFlags = ARENAFLAG_ClientUpdate;
       if (pPlayerStatus & PLAYERSTATUS_Hardcore) {
-        D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
+        gptParams->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
       }
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
-        D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        gptParams->eArenaFlags |= ARENAFLAG_Expansion;
       }
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
       return 1;
@@ -7946,7 +7946,7 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
         return 1;
       }
 
-      D2MCPClient::McpConnect::SendCharLogonThunk(D2IniData_launcher->szNAME);
+      D2MCPClient::McpConnect::SendCharLogonThunk(gptParams->szNAME);
       UIMenuPleaseWaitWithCancelButton();
       D2Win::Src::D2WinMain::MessagePump(PollMCPCharLogonPump);
       const int nJoinResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
@@ -7962,7 +7962,7 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
         uint16_t wszCharName[256];
         Fog::File::CONTAINER_InitializeBuffer(wszPopupMsg, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         Fog::File::CONTAINER_InitializeBuffer(wszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, D2IniData_launcher->szNAME, _countof(wszCharName));
+        D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, gptParams->szNAME, _countof(wszCharName));
         D2MCPClient::McpConnect::FreeMCP();
         D2Lang::Unicode::UNISYS::sprintf(0x100, wszPopupMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), wszCharName);
         FormsFreeList();
@@ -7980,21 +7980,21 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
 
       bNewGame = 0;
     } else {
-      D2IniData_launcher->szCharacterRealm[0] = '\0';
-      D2IniData_launcher->szREALM[0] = '\0';
+      gptParams->szCharacterRealm[0] = '\0';
+      gptParams->szREALM[0] = '\0';
       bNewGame = 1;
     }
 
     if (!bNewGame) {
-      D2IniData_launcher->nScreenToShow = 2;
+      gptParams->nScreenToShow = 2;
     } else {
-      D2IniData_launcher->nScreenToShow = 4;
-      D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
+      gptParams->nScreenToShow = 4;
+      gptParams->eArenaFlags = ARENAFLAG_ClientUpdate;
       if (pPlayerStatus & PLAYERSTATUS_Hardcore) {
-        D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
+        gptParams->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
       }
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
-        D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        gptParams->eArenaFlags |= ARENAFLAG_Expansion;
       }
     }
 
@@ -8177,7 +8177,7 @@ BOOL __stdcall HandlePasswordChange(D2ControlStrc * pControl) {
     }
 
     gnBNetBusyFlag = 0;
-    if (!Launcher::EnterEmailMessagePumper(D2IniData_launcher, 0, 1)) {
+    if (!Launcher::EnterEmailMessagePumper(gptParams, 0, 1)) {
       if (gnBNetBusyFlag) {
         UIMenuChangePassword();
       }
@@ -8185,7 +8185,7 @@ BOOL __stdcall HandlePasswordChange(D2ControlStrc * pControl) {
       return 1;
     }
 
-    Storm::Source::SReg::SRegSaveString("Diablo II", "Last BNet", 0, D2IniData_launcher->szLastBnetAccount);
+    Storm::Source::SReg::SRegSaveString("Diablo II", "Last BNet", 0, gptParams->szLastBnetAccount);
     FormsFreeList();
     CloseAndLaunchCharSelect();
     return 1;
@@ -8219,7 +8219,7 @@ void __stdcall PlaysBlizzardNorthCutScene() {
     uint32_t bBnetIpFlag;
     ARCHIVEREC* pVideoArchive;
     int32_t nLine; // steer-ok: generated form, kept as emitted
-    if (D2IniData_launcher->bShownLogo) {
+    if (gptParams->bShownLogo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d4);
       exit(-1);
     }
@@ -8342,7 +8342,7 @@ void __stdcall UIMenuCreateHeroSinglePlayer() {
     FormsFreeLists();
     gnClassDescriptionTooltipClassId = -1;
     gnClassDescriptionTooltipState = -1;
-    D2IniData_launcher->eCTEMP_eD2PlayerStatus = 0;
+    gptParams->eCTEMP_eD2PlayerStatus = 0;
     SetPaletteForDraw("palette\\fechar\\pal.dat", "palette\\fechar\\pal.pl2");
     FormsCreateAnyFormFromListExEx(0xb1);
     gpCtlClassDescriptionTooltipPrimary = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0xc5);
@@ -8453,7 +8453,7 @@ void __stdcall UIMenuCreateHeroSinglePlayer() {
 
 // 1.14d mac: 002c7f07
 int32_t __fastcall AppModeLauncherReturnAppModeCaller(D2IniConfigStrc * pD2IniData) {
-    D2IniData_launcher = pD2IniData;
+    gptParams = pD2IniData;
     D2Win::D2GFX::UIInit();
     if (!D2Lang::StrTable::strtable::TablesLoadStrings(D2Win::Src::D2WinArchive::GetMemoryPool(), nullptr, Fog::D2CheckExpansionGame())) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x125a);
@@ -8462,12 +8462,12 @@ int32_t __fastcall AppModeLauncherReturnAppModeCaller(D2IniConfigStrc * pD2IniDa
 
     ImageLoadPredefinedImages();
     D2Win::Src::D2WinMain::SetCursorDC6(DC6_CURSOR_ohand);
-    D2IniData_launcher->szChannel[0] = 0;
-    D2IniData_launcher->szFirstChannel[0] = 0;
-    D2IniData_launcher->szGAMENAME[0] = '\0';
-    D2IniData_launcher->szGamePassword[0] = '\0';
+    gptParams->szChannel[0] = 0;
+    gptParams->szFirstChannel[0] = 0;
+    gptParams->szGAMENAME[0] = '\0';
+    gptParams->szGamePassword[0] = '\0';
     if (OogCurrentCharSelectionMode != CHAR_SELECTION_TCP_IP) {
-      D2IniData_launcher->szSERVERIP[0] = '\0';
+      gptParams->szSERVERIP[0] = '\0';
     }
 
     D2Sound::Src::D2SoundFast::InitSoundEffectBuffers();
@@ -8490,7 +8490,7 @@ int32_t __fastcall AppModeLauncherReturnAppModeCaller(D2IniConfigStrc * pD2IniDa
     }
 
     Launcher::gpBNetCallbacks = pD2IniData->pBNetClientCallbacks;
-    uint8_t nScreenToShow = D2IniData_launcher->nScreenToShow;
+    uint8_t nScreenToShow = gptParams->nScreenToShow;
     if (nScreenToShow == 2) {
       if (Launcher::gpBNetCallbacks->pfnIsSocketConnected()) {
         OogCurrentCharSelectionMode = CHAR_SELECTION_BNET;
@@ -8512,17 +8512,17 @@ int32_t __fastcall AppModeLauncherReturnAppModeCaller(D2IniConfigStrc * pD2IniDa
         UIMenuMainMenuAgain();
       }
     } else if (nScreenToShow == 3) {
-      Launcher::InitNetworkLobbyQueue(D2IniData_launcher);
+      Launcher::InitNetworkLobbyQueue(gptParams);
       OogCurrentCharSelectionMode = CHAR_SELECTION_TCP_IP;
       D2Win::D2GFX::SetVideoMode(1);
       UIMenuTCPIPOptions();
     } else {
-      Launcher::InitNetworkLobbyQueue(D2IniData_launcher);
-      if (D2IniData_launcher->bSKIPTOBNET) {
+      Launcher::InitNetworkLobbyQueue(gptParams);
+      if (gptParams->bSKIPTOBNET) {
         int32_t nSkipToOpen = 0;
         Storm::Source::SReg::SRegLoadValue("Diablo II", "Skip To Open", 0, &nSkipToOpen);
-        D2IniData_launcher->bSKIPTOBNET = false;
-        D2IniData_launcher->bShownLogo = 1;
+        gptParams->bSKIPTOBNET = false;
+        gptParams->bShownLogo = 1;
         D2Win::D2GFX::SetVideoMode(1);
 #if !D2_MAC_CARBON
         D2gfx::D2GFX::UpdateWindowSize(1);
@@ -8530,14 +8530,14 @@ int32_t __fastcall AppModeLauncherReturnAppModeCaller(D2IniConfigStrc * pD2IniDa
         OogCurrentCharSelectionMode = nSkipToOpen ? CHAR_SELECTION_BNET_OPEN_Unsure : CHAR_SELECTION_BNET;
         UIMenuMainMenuAgain();
       } else {
-        if (!D2IniData_launcher->bShownLogo) {
+        if (!gptParams->bShownLogo) {
           OogCurrentCharSelectionMode = CHAR_SELECTION_SP;
           D2Win::D2GFX::SetVideoMode(1);
 #if !D2_MAC_CARBON
           D2gfx::D2GFX::UpdateWindowSize(1);
 #endif
           /* Show intro and first screen without menus */ PlaysBlizzardNorthCutScene();
-          D2IniData_launcher->bShownLogo = 1;
+          gptParams->bShownLogo = 1;
         } else {
           OogCurrentCharSelectionMode = CHAR_SELECTION_SP;
           D2Win::D2GFX::SetVideoMode(1);
@@ -8557,7 +8557,7 @@ int32_t __fastcall AppModeLauncherReturnAppModeCaller(D2IniConfigStrc * pD2IniDa
     FormsFreeLists();
     ImageFreePredefinedImages();
     D2Lang::StrTable::strtable::StringTableFreeStringTables();
-    D2IniConfigStrc* pIniData = D2IniData_launcher;
+    D2IniConfigStrc* pIniData = gptParams;
     memset(pIniData->szBnetPassword, 0, sizeof(pIniData->szBnetPassword));
     D2Win::Src::D2WinMain::FreeInGameGFX();
     return gnSelectedCharGameState;
@@ -8633,12 +8633,12 @@ void __stdcall MCPHandleCharCreation() {
       if (nJoinResult) {
         nJoinResult = D2MCPClient::McpConnect::HasPeerName();
         if (nJoinResult) {
-          D2IniData_launcher->nSelCharLevel = 1;
-          Storm::Source::SMem::SMemCopy(D2IniData_launcher->abSelCharEquip1, gaNewCharDefaultEquipTemplate, sizeof(D2IniData_launcher->abSelCharEquip1));
-          Storm::Source::SMem::SMemZero(D2IniData_launcher->abSelCharEquip2, sizeof(D2IniData_launcher->abSelCharEquip2));
-          D2IniData_launcher->isLadder = (bool)((uint8_t)(char)D2IniData_launcher->eCTEMP_eD2PlayerStatus >> 6 & 1);
-          D2IniData_launcher->neD2PlayerStatus = D2IniData_launcher->eCTEMP_eD2PlayerStatus;
-          D2MCPClient::McpConnect::SendCharCreate(D2IniData_launcher->szNAME, (uint32_t)D2IniData_launcher->eCTEMP_eD2PlayerClassID, (uint32_t)D2IniData_launcher->eCTEMP_eD2PlayerStatus);
+          gptParams->nSelCharLevel = 1;
+          Storm::Source::SMem::SMemCopy(gptParams->abSelCharEquip1, gaNewCharDefaultEquipTemplate, sizeof(gptParams->abSelCharEquip1));
+          Storm::Source::SMem::SMemZero(gptParams->abSelCharEquip2, sizeof(gptParams->abSelCharEquip2));
+          gptParams->isLadder = (bool)((uint8_t)(char)gptParams->eCTEMP_eD2PlayerStatus >> 6 & 1);
+          gptParams->neD2PlayerStatus = gptParams->eCTEMP_eD2PlayerStatus;
+          D2MCPClient::McpConnect::SendCharCreate(gptParams->szNAME, (uint32_t)gptParams->eCTEMP_eD2PlayerClassID, (uint32_t)gptParams->eCTEMP_eD2PlayerStatus);
           UIMenuPleaseWaitWithCancelButton();
           D2Win::Src::D2WinMain::MessagePump(PollMCPConnectionPump);
           if (gnMainMenuConnectFlag) {
@@ -8651,7 +8651,7 @@ void __stdcall MCPHandleCharCreation() {
             if (nJoinResult != 0x14) {
               Fog::File::CONTAINER_InitializeBuffer(wszCharNameW, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               nJoinResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
-              Fog::Src::LogManager::LogFileWriteStringToFile("Error from MCP trying to create \'%s\' (err=%d)", D2IniData_launcher->szNAME, nJoinResult);
+              Fog::Src::LogManager::LogFileWriteStringToFile("Error from MCP trying to create \'%s\' (err=%d)", gptParams->szNAME, nJoinResult);
               D2MCPClient::McpConnect::FreeMCP();
               Fog::File::CONTAINER_InitializeBuffer(wszErrorMsg, 2, 0xff, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x145e);
@@ -8659,7 +8659,7 @@ void __stdcall MCPHandleCharCreation() {
               Fog::File::CONTAINER_InitializeBuffer(wszErrorSuffix, 2, 0xff, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x145f);
               D2Lang::Unicode::UNISYS::strcpy(wszErrorSuffix, wszMessage);
-              sprintf(szCharName, "%s", D2IniData_launcher->szNAME);
+              sprintf(szCharName, "%s", gptParams->szNAME);
               D2Lang::toUnicode(wszCharNameW, szCharName, _countof(wszCharNameW));
               D2Lang::Unicode::UNISYS::toUnicode(wszErrorMsg, wszCharNameW);
               D2Lang::Unicode::UNISYS::toUnicode(wszErrorMsg, wszErrorSuffix);
@@ -8670,16 +8670,16 @@ void __stdcall MCPHandleCharCreation() {
             D2MCPClient::McpConnect::FreeMCP();
             Fog::File::CONTAINER_InitializeBuffer(wszPopupText, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
             Fog::File::CONTAINER_InitializeBuffer(wszCharNameForMsg, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-            D2Lang::Unicode::UNISYS::win2Unicode(wszCharNameForMsg, D2IniData_launcher->szNAME, _countof(wszCharNameForMsg));
+            D2Lang::Unicode::UNISYS::win2Unicode(wszCharNameForMsg, gptParams->szNAME, _countof(wszCharNameForMsg));
             D2Lang::Unicode::UNISYS::sprintf(0x100, wszPopupText, D2Lang::StrTable::strtable::GetLocaleString(0x2b33), wszCharNameForMsg);
             ShowPopupDialog(wszPopupText, UIMenuCreateHeroSinglePlayer, 1);
             return;
           }
 
           Launcher::MarkCharacterHardcore(1);
-          Storm::Source::SSTR::SStrCopy(D2IniData_launcher->szREALM, CharSel::GetPreferedRealm(), 0x7fffffff);
-          D2IniData_launcher->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Unk1;
-          D2IniData_launcher->nScreenToShow = 2;
+          Storm::Source::SSTR::SStrCopy(gptParams->szREALM, CharSel::GetPreferedRealm(), 0x7fffffff);
+          gptParams->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Unk1;
+          gptParams->nScreenToShow = 2;
           gnSelectedCharGameState = 3;
         }
 
@@ -8732,9 +8732,9 @@ BOOL __stdcall OnPressLogIn(D2ControlStrc * pControl) {
     }
 
     sSaveAccountAndPasswordToINI(&gpBnetAccountEditBox->sControl, &gpBnetPasswordEditBox->sControl);
-    int nAuthResult = Launcher::EnterEmailMessagePumper(D2IniData_launcher, 0, 0);
+    int nAuthResult = Launcher::EnterEmailMessagePumper(gptParams, 0, 0);
     if (nAuthResult) {
-      Storm::Source::SReg::SRegSaveString("Diablo II", "Last BNet", 0, D2IniData_launcher->szLastBnetAccount);
+      Storm::Source::SReg::SRegSaveString("Diablo II", "Last BNet", 0, gptParams->szLastBnetAccount);
       if (OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
         D2Sound::Src::D2SoundFast::FadeOutAllSoundEffects();
         FormsFreeLists();
@@ -8763,7 +8763,7 @@ BOOL __stdcall OnPressReturnToMainMenuAgain(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002c29d4
 BOOL __stdcall OnPressNewAccountNoticeOk(D2ControlMsg * pControlMsg) {
     gnBNetBusyFlag = 0;
-    int nPumpResult = Launcher::EnterEmailMessagePumper(D2IniData_launcher, 1, 0);
+    int nPumpResult = Launcher::EnterEmailMessagePumper(gptParams, 1, 0);
     if (!nPumpResult) {
       if (gnBNetBusyFlag) {
         UIMenuMainMenuAgain();
@@ -8771,7 +8771,7 @@ BOOL __stdcall OnPressNewAccountNoticeOk(D2ControlMsg * pControlMsg) {
       }
     } else {
       BOOL bResult;
-      Storm::Source::SReg::SRegSaveString("Diablo II", "Last BNet", 0, D2IniData_launcher->szLastBnetAccount);
+      Storm::Source::SReg::SRegSaveString("Diablo II", "Last BNet", 0, gptParams->szLastBnetAccount);
       bResult = SaveFileFindAllSaveFiles();
       if (bResult) {
         D2Sound::Src::D2SoundFast::FadeOutAllSoundEffects();
@@ -8808,33 +8808,33 @@ int __stdcall OnPressBackToMainMenu(int nValue) {
 
 // 1.14d mac: 002c37a0
 BOOL __stdcall OnPressCommitNewCharacterAndStartGame(D2ControlMsg * pControlMsg) {
-    if (D2IniData_launcher->eCTEMP_eD2PlayerClassID == CLASS_ASSASSIN || D2IniData_launcher->eCTEMP_eD2PlayerClassID == CLASS_DRUID) {
-      D2IniData_launcher->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Expansion;
+    if (gptParams->eCTEMP_eD2PlayerClassID == CLASS_ASSASSIN || gptParams->eCTEMP_eD2PlayerClassID == CLASS_DRUID) {
+      gptParams->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Expansion;
     }
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_BNET_OPEN_Unsure) {
       D2MCPClient::McpConnect::FreeMCP();
       Launcher::MarkCharacterHardcore(0);
-      Launcher::InitNewCharacterSaveFile(D2IniData_launcher->szNAME, D2IniData_launcher->eCTEMP_eD2PlayerClassID, (uint8_t*)&D2IniData_launcher->CharSelSaveDataStrc, D2IniData_launcher->eCTEMP_eD2PlayerStatus);
-      Launcher::WriteSaveFileToD2s(D2IniData_launcher->szNAME);
-      D2IniData_launcher->nScreenToShow = 4;
+      Launcher::InitNewCharacterSaveFile(gptParams->szNAME, gptParams->eCTEMP_eD2PlayerClassID, (uint8_t*)&gptParams->CharSelSaveDataStrc, gptParams->eCTEMP_eD2PlayerStatus);
+      Launcher::WriteSaveFileToD2s(gptParams->szNAME);
+      gptParams->nScreenToShow = 4;
       gnSelectedCharGameState = 3;
-      D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
-      D2IniData_launcher->szCharacterRealm[0] = '\0';
-      D2IniData_launcher->szREALM[0] = '\0';
+      gptParams->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
+      gptParams->szCharacterRealm[0] = '\0';
+      gptParams->szREALM[0] = '\0';
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
       return 1;
     }
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_SP) {
-      Launcher::InitNewCharacterSaveFile(D2IniData_launcher->szNAME, D2IniData_launcher->eCTEMP_eD2PlayerClassID, (uint8_t*)&D2IniData_launcher->CharSelSaveDataStrc, D2IniData_launcher->eCTEMP_eD2PlayerStatus);
-      Launcher::WriteSaveFileToD2s(D2IniData_launcher->szNAME);
-      D2IniData_launcher->nScreenToShow = 1;
-      D2IniData_launcher->nGAMETYPE = GT_SINGLE_PLAYER;
-      D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
-        D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
+      Launcher::InitNewCharacterSaveFile(gptParams->szNAME, gptParams->eCTEMP_eD2PlayerClassID, (uint8_t*)&gptParams->CharSelSaveDataStrc, gptParams->eCTEMP_eD2PlayerStatus);
+      Launcher::WriteSaveFileToD2s(gptParams->szNAME);
+      gptParams->nScreenToShow = 1;
+      gptParams->nGAMETYPE = GT_SINGLE_PLAYER;
+      gptParams->eArenaFlags = ARENAFLAG_ClientUpdate;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
+        gptParams->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
       }
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
-        D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        gptParams->eArenaFlags |= ARENAFLAG_Expansion;
       }
 
       gnSelectedCharGameState = 1;
@@ -8843,16 +8843,16 @@ BOOL __stdcall OnPressCommitNewCharacterAndStartGame(D2ControlMsg * pControlMsg)
     }
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_TCP_IP) {
       Launcher::MarkCharacterHardcore(0);
-      Launcher::InitNewCharacterSaveFile(D2IniData_launcher->szNAME, D2IniData_launcher->eCTEMP_eD2PlayerClassID, (uint8_t*)&D2IniData_launcher->CharSelSaveDataStrc, D2IniData_launcher->eCTEMP_eD2PlayerStatus);
-      Launcher::WriteSaveFileToD2s(D2IniData_launcher->szNAME);
-      D2IniData_launcher->nScreenToShow = 3;
+      Launcher::InitNewCharacterSaveFile(gptParams->szNAME, gptParams->eCTEMP_eD2PlayerClassID, (uint8_t*)&gptParams->CharSelSaveDataStrc, gptParams->eCTEMP_eD2PlayerStatus);
+      Launcher::WriteSaveFileToD2s(gptParams->szNAME);
+      gptParams->nScreenToShow = 3;
       gnSelectedCharGameState = 1;
-      D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
-        D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
+      gptParams->eArenaFlags = ARENAFLAG_ClientUpdate;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
+        gptParams->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
       }
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
-        D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        gptParams->eArenaFlags |= ARENAFLAG_Expansion;
       }
 
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
@@ -8881,34 +8881,34 @@ void __stdcall UIMenuConfirmCreateCharacter() {
       UIMenuCreateSmallPopup(wszCharName, FormsFreeList);
       return;
     }
-    if (D2IniData_launcher->eCTEMP_eD2PlayerClassID == CLASS_ASSASSIN || D2IniData_launcher->eCTEMP_eD2PlayerClassID == CLASS_DRUID) {
-      D2IniData_launcher->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Expansion;
+    if (gptParams->eCTEMP_eD2PlayerClassID == CLASS_ASSASSIN || gptParams->eCTEMP_eD2PlayerClassID == CLASS_DRUID) {
+      gptParams->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Expansion;
     }
 
     wszCharName = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpaCharNameBuffers->sControl);
     D2Lang::WideCharToUTF8(szCharNameUtf8, (const UnicodeChar*)wszCharName, 0x100);
-    sprintf(D2IniData_launcher->szNAME, "%s", szCharNameUtf8);
-    D2IniData_launcher->szREALM[0] = '\0';
-    if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+    sprintf(gptParams->szNAME, "%s", szCharNameUtf8);
+    gptParams->szREALM[0] = '\0';
+    if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
       gbCreateCharDialogShown = 1;
     }
-    if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
+    if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
       UIMenuAreYouSureToCreateHardcoreCharacter();
       return;
     }
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_SP) {
       FormsFreeLists();
-      Launcher::InitNewCharacterSaveFile(D2IniData_launcher->szNAME, D2IniData_launcher->eCTEMP_eD2PlayerClassID, (uint8_t*)&D2IniData_launcher->CharSelSaveDataStrc, D2IniData_launcher->eCTEMP_eD2PlayerStatus);
-      Launcher::WriteSaveFileToD2s(D2IniData_launcher->szNAME);
-      D2IniData_launcher->nScreenToShow = 1;
-      D2IniData_launcher->nGAMETYPE = GT_SINGLE_PLAYER;
+      Launcher::InitNewCharacterSaveFile(gptParams->szNAME, gptParams->eCTEMP_eD2PlayerClassID, (uint8_t*)&gptParams->CharSelSaveDataStrc, gptParams->eCTEMP_eD2PlayerStatus);
+      Launcher::WriteSaveFileToD2s(gptParams->szNAME);
+      gptParams->nScreenToShow = 1;
+      gptParams->nGAMETYPE = GT_SINGLE_PLAYER;
       gnSelectedCharGameState = 1;
-      D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
-        D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
+      gptParams->eArenaFlags = ARENAFLAG_ClientUpdate;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
+        gptParams->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
       }
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
-        D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        gptParams->eArenaFlags |= ARENAFLAG_Expansion;
       }
 
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
@@ -8917,16 +8917,16 @@ void __stdcall UIMenuConfirmCreateCharacter() {
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_TCP_IP) {
       FormsFreeLists();
       Launcher::MarkCharacterHardcore(0);
-      Launcher::InitNewCharacterSaveFile(D2IniData_launcher->szNAME, D2IniData_launcher->eCTEMP_eD2PlayerClassID, (uint8_t*)&D2IniData_launcher->CharSelSaveDataStrc, D2IniData_launcher->eCTEMP_eD2PlayerStatus);
-      Launcher::WriteSaveFileToD2s(D2IniData_launcher->szNAME);
-      D2IniData_launcher->nScreenToShow = 3;
+      Launcher::InitNewCharacterSaveFile(gptParams->szNAME, gptParams->eCTEMP_eD2PlayerClassID, (uint8_t*)&gptParams->CharSelSaveDataStrc, gptParams->eCTEMP_eD2PlayerStatus);
+      Launcher::WriteSaveFileToD2s(gptParams->szNAME);
+      gptParams->nScreenToShow = 3;
       gnSelectedCharGameState = 1;
-      D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
-        D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
+      gptParams->eArenaFlags = ARENAFLAG_ClientUpdate;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
+        gptParams->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
       }
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
-        D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        gptParams->eArenaFlags |= ARENAFLAG_Expansion;
       }
 
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
@@ -8936,23 +8936,23 @@ void __stdcall UIMenuConfirmCreateCharacter() {
       FormsFreeLists();
       D2MCPClient::McpConnect::FreeMCP();
       Launcher::MarkCharacterHardcore(0);
-      Launcher::InitNewCharacterSaveFile(D2IniData_launcher->szNAME, D2IniData_launcher->eCTEMP_eD2PlayerClassID, (uint8_t*)&D2IniData_launcher->CharSelSaveDataStrc, D2IniData_launcher->eCTEMP_eD2PlayerStatus);
-      Launcher::WriteSaveFileToD2s(D2IniData_launcher->szNAME);
-      D2IniData_launcher->nSelCharLevel = 1;
-      Storm::Source::SMem::SMemCopy(D2IniData_launcher->abSelCharEquip1, gaNewCharDefaultEquipTemplate, sizeof(D2IniData_launcher->abSelCharEquip1));
-      Storm::Source::SMem::SMemZero(D2IniData_launcher->abSelCharEquip2, sizeof(D2IniData_launcher->abSelCharEquip2));
-      D2IniData_launcher->isLadder = (bool)((uint8_t)(char)D2IniData_launcher->eCTEMP_eD2PlayerStatus >> 6 & 1);
-      D2IniData_launcher->neD2PlayerStatus = D2IniData_launcher->eCTEMP_eD2PlayerStatus;
-      D2IniData_launcher->nScreenToShow = 4;
-      D2IniData_launcher->szCharacterRealm[0] = '\0';
-      D2IniData_launcher->szREALM[0] = '\0';
+      Launcher::InitNewCharacterSaveFile(gptParams->szNAME, gptParams->eCTEMP_eD2PlayerClassID, (uint8_t*)&gptParams->CharSelSaveDataStrc, gptParams->eCTEMP_eD2PlayerStatus);
+      Launcher::WriteSaveFileToD2s(gptParams->szNAME);
+      gptParams->nSelCharLevel = 1;
+      Storm::Source::SMem::SMemCopy(gptParams->abSelCharEquip1, gaNewCharDefaultEquipTemplate, sizeof(gptParams->abSelCharEquip1));
+      Storm::Source::SMem::SMemZero(gptParams->abSelCharEquip2, sizeof(gptParams->abSelCharEquip2));
+      gptParams->isLadder = (bool)((uint8_t)(char)gptParams->eCTEMP_eD2PlayerStatus >> 6 & 1);
+      gptParams->neD2PlayerStatus = gptParams->eCTEMP_eD2PlayerStatus;
+      gptParams->nScreenToShow = 4;
+      gptParams->szCharacterRealm[0] = '\0';
+      gptParams->szREALM[0] = '\0';
       gnSelectedCharGameState = 3;
-      D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
-        D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
+      gptParams->eArenaFlags = ARENAFLAG_ClientUpdate;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
+        gptParams->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
       }
-      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
-        D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      if (gptParams->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        gptParams->eArenaFlags |= ARENAFLAG_Expansion;
       }
 
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
@@ -9251,7 +9251,7 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet() {
     D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
     gpCtlDisconnectDialog = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x134);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlDisconnectDialog, EditboxCallbackMainMenuShowDisconnectMessage);
-    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpCharSelPasswordInputControl, D2IniData_launcher->szLastBnetAccount);
+    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpCharSelPasswordInputControl, gptParams->szLastBnetAccount);
     D2Win::Src::D2WinMain::SetFocusedControl(&gpCharSelPasswordInputControl->sControl);
     D2Win::Src::D2WinEditBox::LinkTabOrder(gpCharSelPasswordInputControl, gpCtlDisconnectDialog);
     D2Win::Src::D2WinEditBox::LinkTabOrder(gpCtlDisconnectDialog, gpCharSelPasswordInputControl);
@@ -9356,7 +9356,7 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet3() {
     pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1468);
     D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
     gpCharSelAccountNameInputControl = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x141);
-    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpCharSelAccountNameInputControl, D2IniData_launcher->szLastBnetAccount);
+    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpCharSelAccountNameInputControl, gptParams->szLastBnetAccount);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpCharSelAccountNameInputControl, 0x10);
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpCharSelAccountNameInputControl, EditBoxFilterCheckCharNameForBnetDisconnect);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpCharSelAccountNameInputControl, EditboxCallbackMainMenuShowDisconnectMessage2);
@@ -9694,7 +9694,7 @@ BOOL MAINMENU_PollInsertCdDialog() {
     if (gbCdCheckPassed[0] == 1) {
       bCdFound = fpLoadVideoMpqCallback(0, 1, 0);
     } else {
-      bCdFound = fpLoadAllMediaMpqCallback(0, 0, 1, D2IniData_launcher);
+      bCdFound = fpLoadAllMediaMpqCallback(0, 0, 1, gptParams);
     }
 
     if (bCdFound) {

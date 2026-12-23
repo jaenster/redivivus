@@ -793,7 +793,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 int c = (int)pU->nClassId;
                 nTotal++;
                 if (t >= 0 && t < 8 && c > aMax[t]) aMax[t] = c;
-                if (t == 2 && (c < 0 || c >= D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize)) {
+                if (t == 2 && (c < 0 || c >= D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount)) {
                     nBad++; if (badType < 0) { badType = t; badCls = c; }
                 }
                 pU = pU->pRoomNext;
@@ -802,7 +802,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         wsprintfA(ro,
             "{\"rooms\":%d,\"units\":%d,\"badobjects\":%d,\"badcls\":%d,\"objtblsize\":%d,"
             "\"maxcls\":[%d,%d,%d,%d,%d,%d,%d,%d]}",
-            nRooms, nTotal, nBad, badCls, D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize,
+            nRooms, nTotal, nBad, badCls, D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount,
             aMax[0], aMax[1], aMax[2], aMax[3], aMax[4], aMax[5], aMax[6], aMax[7]);
         lstrcpynA(reply, ro, replyMax);
         return;
@@ -1344,7 +1344,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             (int)D2Client::GAME::Game::GnRecordingIndex(),
             RENDERER_nWindowWidth, RENDERER_nWindowHeight,
             RENDERER_nWindowHeight + 0x20,
-            (int)D2Win::Src::D2WinMain::D2GFX_eRendererMode, (int)D2gfx::D2GFX::eRendererMode, szFns,
+            (int)D2Win::Src::D2WinMain::D2GFX_eRendererMode, (int)D2gfx::D2GFX::gtGfxSystem.eDispType, szFns,
             D2gfx::gnMinTileDrawY, D2gfx::gnTileClipYMin, D2gfx::gnTileInnerClipXMin,
             D2gfx::gnTileInnerClipYMin, D2gfx::gnTileInnerClipYMinRow,
             D2gfx::D2GFX::gnTileClipBottom, D2gfx::gnMinTileScreenY, D2gfx::D2GFX::gnGfxOverlayMode,

@@ -316,12 +316,12 @@ BOOL __stdcall SetFocusedControl(D2ControlStrc * pControl) {
 
 // 1.14d mac: 0004a9f5
 BOOL __stdcall FormsAddControlToGlobalList(D2ControlStrc * pControl) {
-    if (!pFormsList) {
-      pFormsList = pControl;
+    if (!sgtWindowData.pFormsList) {
+      sgtWindowData.pFormsList = pControl;
       return 1;
     }
 
-    D2ControlStrc* pTail = pFormsList;
+    D2ControlStrc* pTail = sgtWindowData.pFormsList;
     while (pTail->pNext) {
       pTail = pTail->pNext;
     }
@@ -332,10 +332,10 @@ BOOL __stdcall FormsAddControlToGlobalList(D2ControlStrc * pControl) {
 
 BOOL __fastcall FormsAppendFormToDestroyQueue(D2ControlStrc * pControl) {
     pControl->pNext = 0;
-    if (!pFormUnknown) {
-      pFormUnknown = pControl;
+    if (!sgtWindowData.pDeadChildren) {
+      sgtWindowData.pDeadChildren = pControl;
     } else {
-      D2ControlStrc* pTail = pFormUnknown;
+      D2ControlStrc* pTail = sgtWindowData.pDeadChildren;
       while (pTail->pNext) {
         pTail = pTail->pNext;
       }
@@ -350,20 +350,20 @@ BOOL __fastcall FormsAppendFormToDestroyQueue(D2ControlStrc * pControl) {
 // 1.14d mac: 0004a41f
 BOOL __stdcall FreeLeadingFormControls()
 {
-    if (D2WinButton::gnFormControlCount > 0) {
+    if (sgtWindowData.deadChildrenLocked > 0) {
       return 1;
     }
 
-    while (pFormUnknown && !(pFormUnknown->dwState & Fog::BitBuffer::gadwBitMasks[0])) {
-      D2ControlStrc* pNext = pFormUnknown->pNext;
-      D2_FREE_AT(pFormUnknown, ".\\Src\\D2WinMain.cpp", 0x25a);
-      pFormUnknown = pNext;
+    while (sgtWindowData.pDeadChildren && !(sgtWindowData.pDeadChildren->dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+      D2ControlStrc* pNext = sgtWindowData.pDeadChildren->pNext;
+      D2_FREE_AT(sgtWindowData.pDeadChildren, ".\\Src\\D2WinMain.cpp", 0x25a);
+      sgtWindowData.pDeadChildren = pNext;
     }
 
-    while (pFormUnknown && !(pFormUnknown->dwState & Fog::BitBuffer::gadwBitMasks[1])) {
-      D2ControlStrc* pNext = pFormUnknown->pNext;
-      D2_FREE_AT(pFormUnknown, ".\\Src\\D2WinMain.cpp", 0x263);
-      pFormUnknown = pNext;
+    while (sgtWindowData.pDeadChildren && !(sgtWindowData.pDeadChildren->dwState & Fog::BitBuffer::gadwBitMasks[1])) {
+      D2ControlStrc* pNext = sgtWindowData.pDeadChildren->pNext;
+      D2_FREE_AT(sgtWindowData.pDeadChildren, ".\\Src\\D2WinMain.cpp", 0x263);
+      sgtWindowData.pDeadChildren = pNext;
     }
 
     return 1;
@@ -383,12 +383,12 @@ BOOL __stdcall FormsFreeControl(D2ControlStrc * pControl) {
     if (gpEscapeButton == pControl) {
       gpEscapeButton = 0;
     }
-    D2ControlStrc* pPrev = pFormsList;
+    D2ControlStrc* pPrev = sgtWindowData.pFormsList;
     if (!pPrev) {
       return 0;
     }
     if (pPrev == pControl) {
-      pFormsList = pControl->pNext;
+      sgtWindowData.pFormsList = pControl->pNext;
       FormsAppendFormToDestroyQueue(pControl);
       return 1;
     }
@@ -643,7 +643,7 @@ void __stdcall RendererDrawOutOfGameScene() {
       return;
     }
 
-    for (pForm = pFormsList; pForm; pForm = pForm->pNext) {
+    for (pForm = sgtWindowData.pFormsList; pForm; pForm = pForm->pNext) {
       if (pForm->fpDrawEx) {
         pForm->fpDrawEx(pForm);
       }
@@ -682,7 +682,7 @@ void __stdcall RendererDrawOutOfGameScene() {
         } while (nPosition < 0x400);
       }
 
-      for (pForm = pFormsList; pForm; pForm = pForm->pNext) {
+      for (pForm = sgtWindowData.pFormsList; pForm; pForm = pForm->pNext) {
         if (pForm->fpDraw && !(pForm->dwState & Fog::BitBuffer::gadwBitMasks[3])) {
           pForm->fpDraw(pForm);
         }
@@ -693,7 +693,7 @@ void __stdcall RendererDrawOutOfGameScene() {
         D2gfx::D2GFX::DrawSolidRectAlpha(0, 0, nScreenWidth, nScreenHeight, 0, 0x7f);
       }
 
-      for (pForm = pFormsList; pForm; pForm = pForm->pNext) {
+      for (pForm = sgtWindowData.pFormsList; pForm; pForm = pForm->pNext) {
         if (pForm->fpDraw && pForm->dwState & Fog::BitBuffer::gadwBitMasks[3]) {
           pForm->fpDraw(pForm);
         }
@@ -775,14 +775,14 @@ void __stdcall InputFormKeyHandler(PARAMS * pMsg) {
 
     D2ControlStrc* pControl = pFormImage;
     if (!pControl) {
-      pControl = pFormsList;
+      pControl = sgtWindowData.pFormsList;
     }
     for (; pControl; pControl = pControl->pNext) {
       if (pControl->fpListCheck) {
         pMsg->window = (HWND)pControl;
-        D2WinButton::gnFormControlCount++;
+        sgtWindowData.deadChildrenLocked++;
         BOOL bCallbackResult = pControl->fpListCheck((D2ControlMsg*)pMsg);
-        D2WinButton::gnFormControlCount--;
+        sgtWindowData.deadChildrenLocked--;
         if (bCallbackResult) {
           break;
         }
@@ -814,14 +814,14 @@ void __stdcall InputFormKeyDownHandler(PARAMS * pMsg) {
 
     D2ControlStrc* pControl = pFormImage;
     if (!pControl) {
-      pControl = pFormsList;
+      pControl = sgtWindowData.pFormsList;
     }
     for (; pControl; pControl = pControl->pNext) {
       if (pControl->fpKey) {
         pMsg->window = (HWND)pControl;
-        D2WinButton::gnFormControlCount++;
+        sgtWindowData.deadChildrenLocked++;
         BOOL bCallbackResult = pControl->fpKey((D2ControlMsg*)pMsg);
-        D2WinButton::gnFormControlCount--;
+        sgtWindowData.deadChildrenLocked--;
         if (bCallbackResult) {
           break;
         }
@@ -1191,7 +1191,7 @@ void __stdcall InputFormMouseWheel(PARAMS * pMsg) {
     }
 
     ::D2WinScrollbar* pClosestScrollbar = 0;
-    D2ControlStrc* pActiveForm = pFormImage ? pFormImage : pFormsList;
+    D2ControlStrc* pActiveForm = pFormImage ? pFormImage : sgtWindowData.pFormsList;
     if (pActiveForm) {
       D2ControlStrc* pControl = pActiveForm;
       do {
@@ -1294,7 +1294,7 @@ BOOL __stdcall PreSetupBeforeCreatingWindow(HINSTANCE hInstance, eD2RendererMode
 }
 
 BOOL __stdcall FreeInGameGFX() {
-    D2WinButton::gnFormControlCount = 0;
+    sgtWindowData.deadChildrenLocked = 0;
     FreeLeadingFormControls();
     D2WinList::FreePentSpinCursor();
     D2WinFont::FreeFontCache();
@@ -1483,7 +1483,7 @@ void __stdcall InputFormMouseHandler(PARAMS * pMsg) {
     D2ControlStrc* pControl;
     pControl = pFormImage;
     if (!pFormImage) {
-      pControl = pFormsList;
+      pControl = sgtWindowData.pFormsList;
     }
 
     switch (pMsg->message) {
@@ -1503,9 +1503,9 @@ void __stdcall InputFormMouseHandler(PARAMS * pMsg) {
         if (bHit) {
           pMsg->window = (HWND)pControl;
           if (pControl->fpPush) {
-            D2WinButton::gnFormControlCount++;
+            sgtWindowData.deadChildrenLocked++;
             bHandled = pControl->fpPush((D2ControlMsg*)pMsg);
-            D2WinButton::gnFormControlCount--;
+            sgtWindowData.deadChildrenLocked--;
             if (bHandled) {
               break;
             }
@@ -1521,9 +1521,9 @@ void __stdcall InputFormMouseHandler(PARAMS * pMsg) {
       for (; pControl; pControl = pControl->pNext) {
         pMsg->window = (HWND)pControl;
         if (pControl->fpMouse) {
-          D2WinButton::gnFormControlCount++;
+          sgtWindowData.deadChildrenLocked++;
           pControl->fpMouse((D2ControlMsg*)pMsg);
-          D2WinButton::gnFormControlCount--;
+          sgtWindowData.deadChildrenLocked--;
         }
       }
 

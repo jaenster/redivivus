@@ -132,7 +132,7 @@ unit UNIT type=eType guid=dwId
 txt D2MonStatsTxt monstats | D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats | D2Common::ITEMS::Items::sgptDataTable->nMonsterStats
 txt D2MonSeqTxt monseq | D2Common::ITEMS::Items::sgptDataTable->pTxtMonSeq | D2Common::ITEMS::Items::sgptDataTable->nTxtMonSeqSize
 txt D2SkillsTxt skills | D2Common::ITEMS::Items::sgptDataTable->pTxtSkills | D2Common::ITEMS::Items::sgptDataTable->nNumSkills
-txt D2ObjectsTxt objects | D2Common::DATATBLS::ObjectTbls::sgpTxtObjects | D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize
+txt D2ObjectsTxt objects | D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.pTxtObjects | D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount
 txt D2ShrinesTxt shrines | (D2Common::DATATBLS::ObjectTbls::GetShrinesSize() ? D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(0) : nullptr) | D2Common::DATATBLS::ObjectTbls::GetShrinesSize()
 txt D2LvlPrestTxt lvlprest | D2Common::ITEMS::Items::sgptDataTable->pTxtLvlPrest | D2Common::ITEMS::Items::sgptDataTable->nTxtLvlPrestSize
 txt D2LvlMazeTxt lvlmaze | D2Common::DATATBLS::LvlTbls::sgptMazeDefs | D2Common::DATATBLS::LvlTbls::nTxtLvlMazeSize
@@ -243,7 +243,7 @@ D2UnitDataMonsterStrc.pMonsterAi own # free MonsterAI::FreeMonsterAi Monster.cpp
 D2UnitDataMonsterStrc.pVision link as D2RoomCoordListStrc # spawn room's DRLG coord list (MonsterSetSpawnCoordList Objects.cpp:2312), cleared on room change SUnit.cpp:1530
 
 # == D2UnitDataObjectStrc ==
-D2UnitDataObjectStrc.pTxtObjectsLine txt # ObjectsGetLine = sgpTxtObjects + nClassId ObjectTbls.cpp:221
+D2UnitDataObjectStrc.pTxtObjectsLine txt # ObjectsGetLine = sgtObjectDataTable.pTxtObjects + nClassId ObjectTbls.cpp:221
 D2UnitDataObjectStrc.pTxtShrinesLine txt # ShrinesGetLine = pTxtShrines + nShrineId ObjectTbls.cpp:313
 
 # == D2UnitDataMissileStrc ==

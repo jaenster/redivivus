@@ -26,7 +26,7 @@
 #include "Source/Storm/Source/SSTR.h"
 
 namespace Fog::Memory {
-extern D2MemoryManagerStrc pGlobalPoolSystem;
+extern D2MemoryManagerStrc sgtMemorySystem;
 }  // namespace Fog::Memory
 
 // Memory.cpp's few neighbours, reduced to what it asks of them.

@@ -88,7 +88,7 @@ TEST_CASE("d2game objects: every PopulateFn row spawns only objects inside the r
     ::SGAMEDATA * pGame = Town().pGame;
     const std::vector<ROOM *> tRooms = WildRooms();
     REQUIRE_FALSE(tRooms.empty());
-    const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
+    const int nRows = D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount;
     int nSpawned = 0;
     for (ROOM * pRoom : tRooms) {
         const eD2LevelId eLevel = Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -173,7 +173,7 @@ TEST_CASE("d2game objects: PopulateRoomObjects fills wilderness rooms from level
         D2Game::Objects::PopulateRoomObjects(pGame, pRoom);
         for (UNIT * p : AddedOfType(tScope, UNIT_OBJECT)) {
             CHECK(D2Common::Units::UnitGetRoom(p) != nullptr);
-            CHECK(p->nClassId < D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize);
+            CHECK(p->nClassId < D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount);
         }
     }
 }

@@ -268,7 +268,7 @@ TEST_CASE("d2common: monitempercent rows in range and hirelings below id 256") {
 // past the end, grows the table (zeroing the rows between) and the count. The table is put back.
 TEST_CASE("d2common: runeword records are read and copied in place or past the end") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2RunesTxtTableStrc & tRunes = IT::nTxtRunesSize;
+    D2RunesTxtTableStrc & tRunes = IT::sgtRuneWordsTblDesc;
     const int nRunes = tRunes.nSize;
     REQUIRE(nRunes > 3);
     CHECK(IT::GetRunewordTxtRecord(1) == tRunes.pTable + 1);
